@@ -12,9 +12,11 @@ pub mod errors;
 pub mod generated_contracts;
 pub mod generated_product_contracts;
 pub mod ids;
+pub mod identity_contract;
 pub mod instrument_v2;
 pub mod market_v2;
 pub mod numeric;
+pub mod quantity_contract;
 pub mod trace_v2;
 
 pub use commands::{CommandTapeV5, LegacyCommandTapeV4, OrderCommandV5};

@@ -694,6 +694,7 @@ def run_portfolio_target_market_v2(
     cache: NativeExecutionPreparationCache | None = None,
 ) -> RustNativeMarketExecution:
     """Run target units using one canonical V2 market/instrument source."""
+    instruments.validate_execution(market, use_funding=use_funding)
     view, arrays = _v2_market_registry_inputs(market=market, instruments=instruments)
     return run_portfolio_target_market(
         timestamps_ns=view.timestamps_ns,
@@ -742,6 +743,7 @@ def run_shared_portfolio_target_market_v2(
 ) -> RustNativeMarketExecution:
     """Run a planned shared-account portfolio from canonical V2 inputs."""
 
+    instruments.validate_execution(market, use_funding=use_funding)
     view, arrays = _v2_market_registry_inputs(market=market, instruments=instruments)
     return run_shared_portfolio_target_market(
         timestamps_ns=view.timestamps_ns,
@@ -795,6 +797,7 @@ def run_atomic_package_market_v2(
     cache: NativeExecutionPreparationCache | None = None,
 ) -> RustNativeMarketExecution:
     """Run an atomic market package from the same V2 source-of-truth pair."""
+    instruments.validate_execution(market, use_funding=use_funding)
     view, arrays = _v2_market_registry_inputs(market=market, instruments=instruments)
     symbol_ids_array = np.ascontiguousarray(np.asarray(symbol_ids, dtype=np.uint32))
     return run_atomic_package_market(
@@ -842,6 +845,7 @@ def run_bounded_package_market_v2(
 ) -> RustNativeMarketExecution:
     """Run a bounded package from the canonical V2 market/instrument pair."""
 
+    instruments.validate_execution(market, use_funding=use_funding)
     view, arrays = _v2_market_registry_inputs(market=market, instruments=instruments)
     return run_bounded_package_market(
         timestamps_ns=view.timestamps_ns,
@@ -876,6 +880,7 @@ def run_bounded_package_market_scenarios_v2(
 ) -> RustNativeMarketExecution:
     """Run scalar package scenarios from the canonical V2 source pair."""
 
+    instruments.validate_execution(market, use_funding=use_funding)
     view, arrays = _v2_market_registry_inputs(market=market, instruments=instruments)
     return run_bounded_package_market_scenarios(
         timestamps_ns=view.timestamps_ns,

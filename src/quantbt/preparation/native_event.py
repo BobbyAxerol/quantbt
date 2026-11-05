@@ -258,6 +258,15 @@ def prepare_native_event_lifecycle(
         raise ValueError("V2 native-event preparation requires market_handle and instrument_registry together")
 
     if market_handle is not None:
+        instrument_registry.validate_execution(market_handle, use_funding=use_funding)
+        if instrument_registry.canonical_binding is not None:
+            from ..contracts._shared import ContractError
+
+            settlement = instrument_registry.canonical_binding.definitions[0].units.settlement_asset
+            if account.base_currency != settlement:
+                raise ContractError("ACCOUNT_NUMERAIRE_MISMATCH", "account.base_currency", "canonical linear account must use the declared settlement asset; FX is not implicit")
+            if execution.allow_partial_fill:
+                raise ContractError("VOLUME_UNIT_CONVERSION_REQUIRED", "execution.allow_partial_fill", "canonical legacy lowering has no certified base-volume to contract-capacity conversion")
         view = market_handle.execution_view()
         symbol_values = tuple(symbols or view.symbols)
         if symbol_values != view.symbols or symbol_values != instrument_registry.symbols:
@@ -368,6 +377,10 @@ def prepare_native_event_lifecycle(
         fingerprint=instrument_fingerprint,
     )
 
+    if instrument_registry is not None and instrument_registry.canonical_binding is not None:
+        from ..contracts.legacy_validation import validate_canonical_commands
+
+        commands = validate_canonical_commands(commands, instrument_registry)
     effective_commands, preflight = _apply_quantity_preflight(
         index=index,
         commands=commands,

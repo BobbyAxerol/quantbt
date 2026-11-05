@@ -864,6 +864,10 @@ class QuantBTEndpoint:
         qty_step: Optional[Union[float, Dict[str, float]]] = None,
         min_qty: Optional[Union[float, Dict[str, float]]] = None,
         min_notional: Optional[Union[float, Dict[str, float]]] = None,
+        catalog=None,
+        effective_at=None,
+        known_at=None,
+        allow_counterfactual: bool = False,
     ) -> InstrumentRegistryV2:
         """Prepare one canonical V2 venue-rule registry for normalized symbols."""
         return prepare_instrument_registry_v2(
@@ -875,6 +879,10 @@ class QuantBTEndpoint:
             qty_step=qty_step,
             min_qty=min_qty,
             min_notional=min_notional,
+            catalog=catalog,
+            effective_at=effective_at,
+            known_at=known_at,
+            allow_counterfactual=allow_counterfactual,
         )
 
     @classmethod
@@ -887,6 +895,9 @@ class QuantBTEndpoint:
         timing_contract: str = "event_lifecycle_v3_next_open",
         execution_model: Optional[Dict[str, object]] = None,
         metric_contract: str = "standard_daily_v2",
+        catalog=None,
+        boundary_handshake=None,
+        native_module=None,
     ) -> PreparedExecutionPlanV2:
         """Bind matching V2 market/instrument handles before execution."""
         return prepare_execution_plan_v2(
@@ -896,6 +907,9 @@ class QuantBTEndpoint:
             timing_contract=timing_contract,
             execution_model=execution_model,
             metric_contract=metric_contract,
+            catalog=catalog,
+            boundary_handshake=boundary_handshake,
+            native_module=native_module,
         )
 
     def prepare_service_context(

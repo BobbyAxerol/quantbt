@@ -49,6 +49,14 @@ from importlib import import_module
 
 
 _LAZY_EXPORTS = {
+    **{name: (".contracts", name) for name in (
+        "ContractError", "AssetIdentityV1", "InstrumentIdentityV1", "AccountIdentityV1",
+        "PhysicalPositionKeyV1", "AttributionKeyV1", "InstrumentAliasV1", "IdentityRegistryV1",
+        "RevisionWindowV1", "ProfileRefV1", "ProfileRevisionV1", "ProductUnitsV1", "InstrumentDefinitionV1",
+        "InstrumentCatalogV1", "BoundaryHandshakeV1", "ChartFieldContractV1",
+        "DataIntervalV1", "OpeningStateV1", "DataLayerV1", "DataRequirementV1",
+        "DataCapabilityManifestV1", "DataCapabilityRequestV1", "preflight_data_capabilities",
+        "read_mini_bundle", "DecimalQuantumV1", "common_lot_step")},
     **{name: (".diagnostics", name) for name in (
         "AlphaDiagnostics", "AlphaDiagnosticReport", "DiagnosticContext",
         "DiagnosticObservation", "DiagnosticAdvice", "DiagnosticAnalysis",
@@ -720,6 +728,13 @@ __version__ = "1.2.0"
 __author__  = "quantbt"
 
 __all__ = [
+    "ContractError", "AssetIdentityV1", "InstrumentIdentityV1", "AccountIdentityV1",
+    "PhysicalPositionKeyV1", "AttributionKeyV1", "InstrumentAliasV1", "IdentityRegistryV1",
+    "RevisionWindowV1", "ProfileRefV1", "ProfileRevisionV1", "ProductUnitsV1", "InstrumentDefinitionV1",
+    "InstrumentCatalogV1", "BoundaryHandshakeV1", "ChartFieldContractV1", "DataIntervalV1",
+    "OpeningStateV1", "DataLayerV1", "DataRequirementV1", "DataCapabilityManifestV1",
+    "DataCapabilityRequestV1", "preflight_data_capabilities", "read_mini_bundle",
+    "DecimalQuantumV1", "common_lot_step",
     "AlphaDiagnostics", "AlphaDiagnosticReport", "DiagnosticContext",
     "DiagnosticObservation", "DiagnosticAdvice", "DiagnosticAnalysis", "DiagnosticBudget",
     "ReportingRequest", "ReportingContractV1", "ReportingCoverageV1", "ReportingCache",

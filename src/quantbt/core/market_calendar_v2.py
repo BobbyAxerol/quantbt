@@ -47,8 +47,14 @@ class MissingObservationPolicyV1(str, Enum):
 
 def _readonly(values, dtype) -> np.ndarray:
     array = np.ascontiguousarray(values, dtype=dtype)
-    array.setflags(write=False)
-    return array
+    owner = array
+    while isinstance(owner, np.ndarray) and owner.base is not None:
+        owner = owner.base
+    if isinstance(owner, bytes):
+        return array
+    # An owned ndarray with write=False can be made writable again. Seal once
+    # against immutable bytes; subsequent prepared views reuse that allocation.
+    return np.frombuffer(array.tobytes(order="C"), dtype=array.dtype).reshape(array.shape)
 
 
 def _utc_index(index, *, symbol: str) -> pd.DatetimeIndex:
@@ -99,6 +105,16 @@ def _as_missing_policy(value: MissingObservationPolicyV1 | str) -> MissingObserv
         raise ValueError(f"missing_policy must be one of: {allowed}") from exc
 
 
+def _restore_calendar_slots(instance, state, names):
+    from ..contracts._shared import ContractError
+
+    if not isinstance(state, (list, tuple)) or len(state) != len(names):
+        raise ContractError("SCHEMA_VERSION_MISMATCH", "calendar_pickle", "unknown trusted V2 field state")
+    for name, value in zip(names, state):
+        object.__setattr__(instance, name, value)
+    instance.__post_init__()
+
+
 @dataclass(frozen=True, slots=True)
 class SymbolCalendarMapV2:
     """Bidirectional mapping from one source symbol to the canonical clock."""
@@ -110,6 +126,10 @@ class SymbolCalendarMapV2:
     stale: np.ndarray
     tradable: np.ndarray
     dropped_source_rows: int = 0
+
+    def __setstate__(self, state):
+        _restore_calendar_slots(self, state, ("symbol", "canonical_to_local", "local_to_canonical",
+            "observed", "stale", "tradable", "dropped_source_rows"))
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "canonical_to_local", _readonly(self.canonical_to_local, np.int64))
@@ -142,6 +162,10 @@ class CalendarPlanV2:
     symbol_maps: tuple[SymbolCalendarMapV2, ...]
     primary_symbol: Optional[str]
     fingerprint: str
+
+    def __setstate__(self, state):
+        _restore_calendar_slots(self, state, ("timestamps_ns", "symbols", "policy", "missing_policy",
+                                             "symbol_maps", "primary_symbol", "fingerprint"))
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "timestamps_ns", _readonly(self.timestamps_ns, np.int64))
@@ -226,10 +250,37 @@ class PreparedMarketHandleV2:
     fingerprint: str
     source_rows: Mapping[str, int]
     allocation_id: int
+    capability_witness: object = None
     _closed: bool = field(default=False, init=False, repr=False)
+
+    def __setattr__(self, name, value):
+        if name == "capability_witness" and hasattr(self, name):
+            raise AttributeError("prepared capability witness is immutable; prepare a new market handle")
+        object.__setattr__(self, name, value)
+
+    def __setstate__(self, state):
+        from dataclasses import fields
+        from ..contracts._shared import ContractError
+
+        if not isinstance(state, tuple) or len(state) != 2 or state[0] is not None or not isinstance(state[1], dict):
+            raise ContractError("SCHEMA_VERSION_MISMATCH", "prepared_market_pickle", "expected trusted V2 slot state")
+        values = dict(state[1])
+        values.setdefault("capability_witness", None)
+        values.setdefault("_closed", False)
+        if set(values) != {f.name for f in fields(self)}:
+            raise ContractError("SCHEMA_VERSION_MISMATCH", "prepared_market_pickle", "unknown or incomplete market state")
+        for name, value in values.items():
+            object.__setattr__(self, name, value)
+        self.__post_init__()
 
     def __post_init__(self) -> None:
         shape = (self.calendar.n_bars, self.calendar.n_symbols)
+        if self.capability_witness is not None:
+            from ..contracts.bundle import PreparedBundleWitnessV1
+            from ..contracts._shared import ContractError
+
+            if not isinstance(self.capability_witness, PreparedBundleWitnessV1):
+                raise ContractError("INVALID_CAPABILITY_WITNESS", "capability_witness", "expected a typed mini-row witness, not a trusted flag")
         for name in ("opens", "highs", "lows", "closes", "volumes", "funding_rates", "mark_closes"):
             values = _readonly(getattr(self, name), np.float64)
             if values.shape != shape:
@@ -338,6 +389,8 @@ class PreparedMarketHandleV2:
             "nbytes": self.nbytes,
             "source_rows": dict(self.source_rows),
             "all_observed": bool(np.all(self.observed)),
+            **({"data_capability_witness": self.capability_witness.to_dict()}
+               if self.capability_witness is not None else {}),
         }
 
 
@@ -503,6 +556,12 @@ def prepare_market_handle_v2(
             raise ValueError("prepared market handle symbols do not match request")
         return data
 
+    if not isinstance(data, (pd.DataFrame, Mapping)):
+        from ..contracts.market_adapter import prepare_bundle_market
+
+        return prepare_bundle_market(data, symbols=symbols, calendar_policy=policy,
+                                     missing_policy=missing, primary_symbol=primary_symbol,
+                                     cutoff_timestamp=cutoff_timestamp, cache=cache)
     frames = _normalize_frames(data, symbols=symbols, cutoff_timestamp=cutoff_timestamp)
     symbol_values = tuple(sorted(frames))
     source_indexes = {symbol: _utc_index(frame.index, symbol=symbol) for symbol, frame in frames.items()}
