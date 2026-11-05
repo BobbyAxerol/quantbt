@@ -1100,7 +1100,7 @@ class NativeVectorizedBackend:
         contract_sizes = self._contract_size_for_spec(spec, contract_size)
         fee_rates = self._fee_rate_for_spec(spec)
         plan = self._apply_atomic_package_margin_policy(idx, plan, close_dict, contract_sizes, fee_rates, leverage)
-        basis_funding = self._funding_for_spec(spec, funding_rate)
+        basis_funding = self._funding_for_spec(spec, funding_rate if self.config.use_funding else 0.0)
         target_units = {symbol: plan.target_units[symbol] for symbol in symbols}
 
         result = self.run_target_units(
@@ -1178,7 +1178,7 @@ class NativeVectorizedBackend:
         )
         contract_sizes = self._contract_size_for_spec(spec, contract_size)
         fee_rates = self._fee_rate_for_spec(spec)
-        stat_funding = self._funding_for_spec(spec, funding_rate)
+        stat_funding = self._funding_for_spec(spec, funding_rate if self.config.use_funding else 0.0)
         arb_plan = self._apply_atomic_package_margin_policy(
             idx=idx,
             plan=ArbitragePlan(
@@ -1281,7 +1281,7 @@ class NativeVectorizedBackend:
         contract_sizes = self._contract_size_for_spec(spec, contract_size)
         fee_rates = self._fee_rate_for_spec(spec)
         plan = self._apply_atomic_package_margin_policy(idx, plan, close_dict, contract_sizes, fee_rates, leverage)
-        package_funding = self._funding_for_spec(spec, funding_rate)
+        package_funding = self._funding_for_spec(spec, funding_rate if self.config.use_funding else 0.0)
         target_units = {symbol: plan.target_units[symbol] for symbol in symbols}
 
         result = self.run_target_units(
@@ -1581,8 +1581,14 @@ class NativeVectorizedBackend:
     def _funding_for_spec(spec: ArbitrageSpec, funding_rate: Union[float, pd.Series, Dict]):
         funding_symbols = {leg.symbol for leg in spec.legs if leg.funding_enabled}
         if isinstance(funding_rate, dict):
+            missing = funding_symbols - funding_rate.keys()
+            if missing:
+                raise KeyError(
+                    f"funding_rate dict is missing funding-enabled symbol(s) {sorted(missing)!r}; "
+                    "pass 0.0 explicitly or set use_funding=False"
+                )
             return {
-                leg.symbol: funding_rate.get(leg.symbol, 0.0) if leg.symbol in funding_symbols else 0.0
+                leg.symbol: funding_rate[leg.symbol] if leg.symbol in funding_symbols else 0.0
                 for leg in spec.legs
             }
         return {leg.symbol: funding_rate if leg.symbol in funding_symbols else 0.0 for leg in spec.legs}

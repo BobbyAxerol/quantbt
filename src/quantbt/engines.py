@@ -801,6 +801,7 @@ class PortfolioBacktestEngine:
                 execution=self.execution,
                 fee_rate=self.fee_rate or 0.0,
                 use_funding=bool(self.use_funding),
+                funding_rate=self.funding_rate if self.funding_rate is not None else 0.0,
                 alloc_per_trade=self.alloc_per_trade,
                 hedge_type=self.hedge_type,
                 contract_size=self.contract_size or 1.0,

@@ -13,6 +13,14 @@ from typing import Dict, Optional, Union
 import numpy as np
 import pandas as pd
 
+from .funding_clock import (
+    FundingEventRates,
+    LEGACY_FUNDING_STEP_NS,
+    default_funding_events,
+    funding_index,
+    funding_mask,
+)
+
 
 @dataclass(frozen=True)
 class MarketDataSignature:
@@ -97,68 +105,108 @@ def align_series(
 
 
 def prepare_funding(
-    fr_input: Union[float, int, pd.Series, Dict],
+    fr_input: Union[float, int, pd.Series, Dict, FundingEventRates],
     symbols: list,
     idx: pd.DatetimeIndex,
 ) -> Dict[str, pd.Series]:
-    """Align rates, summing all default 8h events in each carried interval.
+    """Align legacy observations or explicitly declared settled event rates.
 
-    Settlement belongs to (previous timestamp, current timestamp]. The kernel
-    values the carried position at the current close; this does not reconstruct
-    intrabar position/mark changes. Explicit event APIs own those finer clocks.
+    Legacy observation settlement belongs to (previous timestamp, current
+    timestamp], using the carried position/current-close proxy in the close
+    kernels. This does not reconstruct intrabar position/mark changes or select
+    a caller's execution phase. Bare Series retain their observation/ffill
+    meaning. FundingEventRates never fills or repeats a supplied settlement;
+    explicit coarse tapes require an entitlement-aware event caller instead.
     """
-    idx = pd.DatetimeIndex(idx)
-    if idx.tz is None:
-        idx = idx.tz_localize("UTC")
-    else:
-        idx = idx.tz_convert("UTC")
-    ns = idx.as_unit("ns").asi8
-    if idx.hasnans or (len(ns) > 1 and np.any(np.diff(ns) <= 0)):
-        raise ValueError("funding calendar must be valid, unique and increasing")
-    step = 8 * 3_600_000_000_000
-    events = (np.arange(ns[0] // step + 1, ns[-1] // step + 1, dtype=np.int64) * step
-              if len(ns) > 1 else np.empty(0, dtype=np.int64))
-    event_index = pd.to_datetime(events, utc=True)
-    event_bars = np.searchsorted(ns, events, side="left")
+    idx = funding_index(idx, name="funding calendar")
+    if len(set(symbols)) != len(symbols):
+        raise ValueError("funding symbols must be unique")
+    if isinstance(fr_input, dict):
+        missing = set(symbols) - fr_input.keys()
+        unknown = fr_input.keys() - set(symbols)
+        if missing:
+            raise KeyError(
+                f"funding_rate dict is missing symbol(s) {sorted(missing)!r}; "
+                "pass 0.0 explicitly or set use_funding=False"
+            )
+        if unknown:
+            raise KeyError(f"funding_rate dict has unknown symbol(s) {sorted(unknown)!r}")
+    event_index, event_bars = None, None
     out: Dict[str, pd.Series] = {}
     for sym in symbols:
-        if isinstance(fr_input, dict):
-            if sym not in fr_input:
-                raise KeyError(
-                    f"funding_rate dict is missing symbol {sym!r}; pass 0.0 explicitly "
-                    "or set use_funding=False to avoid synthetic funding defaults"
-                )
-            val = fr_input[sym]
-        elif isinstance(fr_input, pd.Series):
-            val = fr_input
-        else:
-            val = fr_input
-
-        if val is None or np.isscalar(val):
-            rate = 0.0 if val is None else float(val)
+        val = fr_input[sym] if isinstance(fr_input, dict) else fr_input
+        if isinstance(val, FundingEventRates):
+            out[sym] = _prepare_settled_funding(val, idx)
+            continue
+        if val is None:
+            raise ValueError(f"missing funding rate for {sym!r}; pass 0.0 explicitly")
+        if event_index is None:
+            event_index, event_bars = default_funding_events(idx)
+        if np.isscalar(val):
+            rate = float(val)
             if not np.isfinite(rate):
                 raise ValueError("funding rates must be finite")
             aligned = pd.Series(rate, index=idx)
-            event_rates = np.full(len(events), rate)
+            event_rates = np.full(len(event_index), rate)
         else:
-            source = val.copy(deep=False)
-            source.index = pd.DatetimeIndex(source.index)
-            source.index = (source.index.tz_localize("UTC") if source.index.tz is None
-                            else source.index.tz_convert("UTC"))
-            source = source[~source.index.duplicated(keep="last")].sort_index()
+            source = _funding_rate_series(val)
             aligned = source.reindex(idx, method="ffill").fillna(0.0)
-            event_rates = source.reindex(event_index, method="ffill").fillna(0.0).to_numpy(dtype=float)
-            if not np.isfinite(aligned.to_numpy(dtype=float)).all() or not np.isfinite(event_rates).all():
-                raise ValueError("funding rates must be finite")
-        if len(events):
+            event_rates = source.reindex(event_index, method="ffill").to_numpy(dtype=float)
+            if not np.isfinite(event_rates).all():
+                raise ValueError(f"missing funding rate at required settlement for {sym!r}")
+        if len(event_index):
             values = aligned.to_numpy(dtype=float, copy=True)
             sums = np.bincount(event_bars, weights=event_rates, minlength=len(idx))
+            if not np.isfinite(sums).all():
+                raise ValueError("funding interval sums must be finite")
             bars = np.unique(event_bars)
             values[bars] = sums[bars]
             aligned = pd.Series(values, index=idx)
         out[sym] = aligned
 
     return out
+
+
+def _funding_rate_series(value) -> pd.Series:
+    if not isinstance(value, pd.Series):
+        raise TypeError("funding rates must be scalar, Series or FundingEventRates")
+    source = value.copy(deep=False)
+    # Sorting observations is compatible; duplicate instants are not an event ID.
+    source.index = pd.DatetimeIndex(source.index)
+    source = source.sort_index()
+    source.index = funding_index(source.index, name="funding rate timestamps")
+    values = source.to_numpy(dtype=float)
+    if not np.isfinite(values).all():
+        raise ValueError("funding rates must be finite")
+    return pd.Series(values, index=source.index)
+
+
+def _prepare_settled_funding(value: FundingEventRates, idx: pd.DatetimeIndex) -> pd.Series:
+    if value.rate_unit != "decimal_per_event" or value.data_role != "settled":
+        raise ValueError("FundingEventRates requires settled decimal_per_event rates")
+    if value.contract_version != "settled_events_exact_v1":
+        raise ValueError("unsupported funding event contract version")
+    source = _funding_rate_series(value.rates)
+    if np.any(source.index.asi8 % LEGACY_FUNDING_STEP_NS):
+        raise ValueError("unsupported funding schedule; legacy bar funding supports UTC 00/08/16 only")
+    values = np.zeros(len(idx), dtype=np.float64)
+    if not len(idx):
+        if len(source):
+            raise ValueError("funding events require a nonempty reporting calendar")
+        return pd.Series(values, index=idx)
+    if idx[0] in source.index:
+        raise ValueError("funding event on first bar has no representable carried entitlement")
+    source = source.loc[(source.index > idx[0]) & (source.index <= idx[-1])]
+    bars = np.searchsorted(idx.asi8, source.index.asi8, side="left")
+    if not source.index.equals(idx.take(bars)):
+        raise ValueError(
+            "funding events between reporting bars require an entitlement-aware "
+            "event caller; legacy observation aggregation is not settled-event parity"
+        )
+    values += np.bincount(bars, weights=source.to_numpy(dtype=float), minlength=len(idx))
+    if not np.isfinite(values).all():
+        raise ValueError("funding interval sums must be finite")
+    return pd.Series(values, index=idx)
 
 
 def make_funding_mask(idx: pd.DatetimeIndex) -> np.ndarray:
@@ -168,12 +216,7 @@ def make_funding_mask(idx: pd.DatetimeIndex) -> np.ndarray:
     ``prepare_funding`` aggregates multiple event rates for coarse/gapped bars.
     The first bar is the initial state and has no carried-position settlement.
     """
-    index = pd.DatetimeIndex(idx)
-    index = index.tz_localize("UTC") if index.tz is None else index.tz_convert("UTC")
-    windows = index.as_unit("ns").asi8 // (8 * 3_600_000_000_000)
-    mask  = np.zeros(len(idx), dtype=np.bool_)
-    mask[1:] = windows[1:] != windows[:-1]
-    return mask
+    return funding_mask(idx)
 
 
 def build_tradable_matrix(closes, idx, symbols, market_closes, *, max_stale_bars=0):
