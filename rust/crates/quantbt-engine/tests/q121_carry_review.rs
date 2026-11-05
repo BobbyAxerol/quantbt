@@ -197,7 +197,7 @@ fn combined_transfer_and_income_claims_cannot_share_receivable_backing() {
         s.advance_through(3).is_err(),
         "all100 receivable units have owners; generic payment must reject"
     );
-    let b = s.account.state().balances[&(AccountId(0), CurrencyId(0))];
+    let b = s.account().state().balances[&(AccountId(0), CurrencyId(0))];
     assert_eq!((b.available, b.receivable), (5000, 10000));
 }
 
@@ -218,7 +218,7 @@ fn direct_financial_borrow_accrues_old_principal_before_new_principal() {
         vec![terms(), accrue(1, 2)],
     );
     s.advance_through(2 * DAY).unwrap();
-    let b = s.account.state().balances[&(AccountId(0), CurrencyId(0))];
+    let b = s.account().state().balances[&(AccountId(0), CurrencyId(0))];
     assert_eq!((b.available, b.principal, b.interest), (25000, 20000, 30));
 }
 
@@ -260,7 +260,7 @@ fn late_yield_cannot_substitute_later_inventory_for_entitlement() {
         s.advance_through(20).is_err(),
         "late derived entitlement needs a qualified vintage, not current units"
     );
-    let b = s.account.state().balances[&(AccountId(0), CurrencyId(1))];
+    let b = s.account().state().balances[&(AccountId(0), CurrencyId(1))];
     assert_eq!((b.available, b.receivable), (2000, 0));
 }
 
@@ -307,13 +307,13 @@ fn financial_fact_can_reference_a_committed_carry_event_as_its_cause() {
     );
     s.advance_through(3).unwrap();
     assert_eq!(
-        s.account.state().balances[&(AccountId(0), CurrencyId(0))].available,
+        s.account().state().balances[&(AccountId(0), CurrencyId(0))].available,
         500
     );
 }
 
 #[test]
-fn partial_account_reset_must_not_desynchronize_carry_clock() {
+fn readonly_account_and_joint_checkpoint_keep_clock_and_interest_aligned() {
     let mut s = session(
         15000,
         10000,
@@ -322,10 +322,106 @@ fn partial_account_reset_must_not_desynchronize_carry_clock() {
         vec![terms(), accrue(1, 1), accrue(2, 2)],
     );
     s.advance_through(DAY).unwrap();
-    s.account.reset().unwrap();
+    let mut restored = s.checkpoint().unwrap();
     s.advance_through(2 * DAY).unwrap();
+    restored.advance_through(2 * DAY).unwrap();
     assert_eq!(
-        s.account.state().balances[&(AccountId(0), CurrencyId(0))].interest,
+        s.account().state().balances[&(AccountId(0), CurrencyId(0))].interest,
         20
+    );
+    assert_eq!(s.account().state(), restored.account().state());
+}
+
+#[test]
+fn direct_repay_payment_and_capitalization_split_the_derived_interval() {
+    use FinancialOperationKindV1 as K;
+    for (kind, expected) in [
+        (
+            K::Repay {
+                account: AccountId(0),
+                amount: amount(0, 5000),
+            },
+            (10000, 5000, 15),
+        ),
+        (
+            K::PayInterest {
+                account: AccountId(0),
+                amount: amount(0, 10),
+            },
+            (14990, 10000, 10),
+        ),
+        (
+            K::CapitalizeInterest {
+                account: AccountId(0),
+                amount: amount(0, 10),
+            },
+            (15000, 10010, 10),
+        ),
+    ] {
+        let mut s = session(
+            15000,
+            10000,
+            0,
+            vec![op(1, DAY, kind)],
+            vec![terms(), accrue(1, 2)],
+        );
+        s.advance_through(2 * DAY).unwrap();
+        let b = s.account().state().balances[&(AccountId(0), CurrencyId(0))];
+        assert_eq!((b.available, b.principal, b.interest), expected);
+    }
+}
+
+#[test]
+fn direct_interest_cannot_double_charge_an_owned_interval() {
+    let mut s = session(
+        15000,
+        10000,
+        0,
+        vec![op(
+            1,
+            DAY,
+            FinancialOperationKindV1::AccrueInterest {
+                account: AccountId(0),
+                amount: amount(0, 10),
+            },
+        )],
+        vec![terms(), accrue(1, 2)],
+    );
+    assert!(s.advance_through(2 * DAY).is_err());
+    assert_eq!(
+        s.account().state().balances[&(AccountId(0), CurrencyId(0))].interest,
+        0
+    );
+    assert_eq!(
+        s.carry_state().borrow[&(AccountId(0), CurrencyId(0))].accrued_through,
+        0
+    );
+    assert!(s.checkpoint().is_err());
+}
+
+#[test]
+fn failed_direct_repay_does_not_commit_accrual_or_cursor() {
+    let mut s = session(
+        15000,
+        10000,
+        0,
+        vec![op(
+            1,
+            DAY,
+            FinancialOperationKindV1::Repay {
+                account: AccountId(0),
+                amount: amount(0, 20000),
+            },
+        )],
+        vec![terms(), accrue(1, 2)],
+    );
+    assert!(s.advance_through(2 * DAY).is_err());
+    assert_eq!(
+        s.account().state().balances[&(AccountId(0), CurrencyId(0))].interest,
+        0
+    );
+    assert_eq!(
+        s.carry_state().borrow[&(AccountId(0), CurrencyId(0))].accrued_through,
+        0
     );
 }

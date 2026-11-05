@@ -3,7 +3,7 @@ use crate::account::native_currency::*;
 use quantbt_domain::ids::{AccountId, CurrencyId};
 
 impl CarrySessionV1 {
-    fn accrue_into(
+    pub(crate) fn accrue_into(
         &self,
         event: &CarryEventV1,
         state: &mut CarryStateV1,

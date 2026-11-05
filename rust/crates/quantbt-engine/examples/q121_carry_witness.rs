@@ -117,7 +117,7 @@ fn run(
     }
     session.advance_through(120 * DAY).unwrap();
     let elapsed = start.elapsed().as_secs_f64() * 1000.0;
-    let balance = session.account.state().balances[&(AccountId(0), CurrencyId(0))];
+    let balance = session.account().state().balances[&(AccountId(0), CurrencyId(0))];
     assert_eq!(balance.principal, 11_274_292_487);
     assert_eq!(balance.interest, 0);
     assert_eq!(balance.available, 150 * Q);
@@ -126,9 +126,9 @@ fn run(
     assert!((session.valuation().unwrap().nav.unwrap() - 37.25707513).abs() < 1e-9);
     (
         elapsed,
-        session.account.state().clone(),
-        session.account.postings().len(),
-        session.account.posting_count(),
+        session.account().state().clone(),
+        session.account().postings().len(),
+        session.account().posting_count(),
         session.report.trace.len(),
     )
 }

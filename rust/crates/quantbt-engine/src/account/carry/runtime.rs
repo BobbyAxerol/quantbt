@@ -5,7 +5,7 @@ use std::collections::BTreeMap;
 
 /// Metadata and cursors wrap the existing financial mutation authority.
 pub struct CarrySessionV1 {
-    pub account: FinancialAccountV1,
+    pub(crate) account: FinancialAccountV1,
     pub(crate) state: CarryStateV1,
     pub(crate) frame: FinancialValuationFrameV1,
     pub(crate) mode: FinancialAdmissionV1,
@@ -17,6 +17,7 @@ pub struct CarrySessionV1 {
     pub(crate) frontier: Option<i64>,
     poisoned: bool,
     failed_event: Option<u64>,
+    uncertain_event: Option<u64>,
 }
 
 impl CarrySessionV1 {
@@ -57,7 +58,7 @@ impl CarrySessionV1 {
         let mut events = Vec::new();
         let mut duplicates = 0;
         for (index, op) in request.operations.into_iter().enumerate() {
-            if op.operation_id >= CARRY_OPERATION_BASE
+            if op.operation_id >= (CARRY_OPERATION_BASE / 16)
                 || op.source_event_id >= CARRY_OPERATION_BASE
                 || op.available_at != op.economic_at
             {
@@ -153,6 +154,7 @@ impl CarrySessionV1 {
             frontier: None,
             poisoned: false,
             failed_event: None,
+            uncertain_event: None,
         })
     }
 
@@ -174,22 +176,26 @@ impl CarrySessionV1 {
             let Some(node) = node else {
                 break;
             };
-            let result = if let Some(operation) = self.financial.get(&node.id.0).cloned() {
-                self.validate_financial_dependency(&operation)
-                    .and_then(|()| {
-                        self.account
-                            .apply(&[operation], self.mode, FinancialFaultV1::None)
-                            .map(|_| ())
-                    })
-            } else {
-                let event = self.economic[&node.id.0].clone();
-                self.process(&event)
+            let result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                if let Some(operation) = self.financial.get(&node.id.0).cloned() {
+                    self.process_financial(operation)
+                } else {
+                    let event = self.economic[&node.id.0].clone();
+                    self.process(&event)
+                }
+            })) {
+                Ok(result) => result,
+                Err(_) => {
+                    self.uncertain_event = Some(node.id.0);
+                    Err(FinancialErrorV1::CommittedOutputIncomplete)
+                }
             };
             if let Err(error) = result {
                 self.poisoned = true;
                 self.failed_event = Some(node.id.0);
                 return Err(error);
             }
+            self.account.complete_external_cause(node.id.0);
             self.frontier = Some(node.at.ts.0);
         }
         self.frontier = Some(cutoff);
@@ -215,11 +221,16 @@ impl CarrySessionV1 {
             frontier: self.frontier,
             poisoned: false,
             failed_event: None,
+            uncertain_event: None,
         })
     }
 
     pub fn valuation(&self) -> FinancialResult<FinancialValuationV1> {
         self.account.full_valuation(&self.frame)
+    }
+    /// The account and clock can only be advanced or checkpointed together.
+    pub fn account(&self) -> &FinancialAccountV1 {
+        &self.account
     }
     pub fn carry_state(&self) -> &CarryStateV1 {
         &self.state
@@ -236,7 +247,7 @@ impl CarrySessionV1 {
                     .get(&(account, currency))
                     .is_some_and(|v| v.recalled);
                 let due = if recalled {
-                    add(b.principal, b.interest)?
+                    i128::from(b.principal) + i128::from(b.interest)
                 } else {
                     0
                 };
@@ -250,7 +261,8 @@ impl CarrySessionV1 {
                     principal: b.principal,
                     interest: b.interest,
                     recalled,
-                    due_shortfall: due.saturating_sub(b.available.max(0)).max(0),
+                    due_shortfall: i64::try_from((due - i128::from(b.available.max(0))).max(0))
+                        .map_err(|_| FinancialErrorV1::Overflow)?,
                 })
             })
             .collect()
@@ -282,6 +294,13 @@ impl CarrySessionV1 {
                 report
                     .outstanding
                     .push(format!("funding entitlement{id}: unpaid"));
+            }
+        }
+        for (&id, claim) in &self.state.claims {
+            if claim.remaining != 0 {
+                report
+                    .outstanding
+                    .push(format!("income claim{id}: unpaid={}", claim.remaining));
             }
         }
         for (&(a, i), p) in &self.account.state().positions {
@@ -342,7 +361,10 @@ impl CarrySessionV1 {
             .copied()
             .unwrap_or_default())
     }
-    fn validate_financial_dependency(&self, op: &FinancialOperationV1) -> FinancialResult<()> {
+    pub(crate) fn validate_financial_dependency(
+        &self,
+        op: &FinancialOperationV1,
+    ) -> FinancialResult<()> {
         if matches!(op.kind, FinancialOperationKindV1::Correction { .. })
             && (!self.state.claims.is_empty() || !self.state.redemptions.is_empty())
         {
@@ -361,6 +383,14 @@ impl CarrySessionV1 {
                         .values()
                         .filter(|r| r.account == account && r.output == amount.currency)
                         .map(|r| r.pending),
+                )
+                .chain(
+                    self.account
+                        .state()
+                        .transfer_claims
+                        .values()
+                        .filter(|c| c.from == account && c.amount.currency == amount.currency)
+                        .map(|c| c.amount.count),
                 )
                 .try_fold(0, add)?;
             if self
@@ -429,6 +459,25 @@ impl CarrySessionV1 {
         }
         Ok(())
     }
+    fn failure(self, error: FinancialErrorV1) -> CarryReplayFailureV1 {
+        let mut report = self.finish_report();
+        let ladder = self.liquidity_ladder().unwrap_or_else(|secondary| {
+            report
+                .outstanding
+                .push(format!("liquidity table unavailable: {secondary}"));
+            Vec::new()
+        });
+        CarryReplayFailureV1 {
+            financial: FinancialReplayFailureV1 {
+                error,
+                failed_operation: self.failed_event,
+                uncertain_operation: self.uncertain_event,
+                account: Some(self.account),
+            },
+            report,
+            ladder,
+        }
+    }
 }
 
 #[derive(Debug)]
@@ -462,50 +511,19 @@ pub fn run_financial_carry_v1(
     };
     let mut session = CarrySessionV1::new(request, bundle).map_err(early)?;
     if let Err(error) = session.advance_through(cutoff) {
-        let report = session.finish_report();
-        let ladder = session.liquidity_ladder().map_err(early)?;
-        return Err(CarryReplayFailureV1 {
-            financial: FinancialReplayFailureV1 {
-                error,
-                failed_operation: session.failed_event,
-                uncertain_operation: None,
-                account: Some(session.account),
-            },
-            report,
-            ladder,
-        });
+        return Err(session.failure(error));
     }
     let valuation = match session.valuation() {
         Ok(value) => value,
         Err(error) => {
-            let report = session.finish_report();
-            let ladder = session.liquidity_ladder().map_err(early)?;
-            return Err(CarryReplayFailureV1 {
-                financial: FinancialReplayFailureV1 {
-                    error,
-                    account: Some(session.account),
-                    failed_operation: None,
-                    uncertain_operation: None,
-                },
-                report,
-                ladder,
-            });
+            return Err(session.failure(error));
         }
     };
     let report = session.finish_report();
     let ladder = match session.liquidity_ladder() {
         Ok(value) => value,
         Err(error) => {
-            return Err(CarryReplayFailureV1 {
-                financial: FinancialReplayFailureV1 {
-                    error,
-                    account: Some(session.account),
-                    failed_operation: None,
-                    uncertain_operation: None,
-                },
-                report,
-                ladder: Vec::new(),
-            });
+            return Err(session.failure(error));
         }
     };
     let accepted_operations = session.account.operation_count();

@@ -24,6 +24,7 @@ pub struct FinancialAccountV1 {
     pub(crate) history: Vec<FinancialOperationV1>,
     pub(crate) applied: BTreeMap<u64, FinancialOperationV1>,
     pub(crate) source_applied: BTreeMap<(u64, u32), u64>,
+    completed_external_causes: BTreeSet<u64>,
     pub(crate) retention: FinancialRetentionV1,
     pub(crate) postings: Vec<NativePostingV1>,
     pub(crate) position_postings: Vec<PositionPostingV1>,
@@ -101,6 +102,7 @@ impl FinancialAccountV1 {
             history: Vec::new(),
             applied: BTreeMap::new(),
             source_applied: BTreeMap::new(),
+            completed_external_causes: BTreeSet::new(),
             retention,
             postings: Vec::new(),
             position_postings: Vec::new(),
@@ -204,6 +206,7 @@ impl FinancialAccountV1 {
             }
             if operation.causation_id.is_some_and(|id| {
                 !self.applied.contains_key(&id)
+                    && !self.completed_external_causes.contains(&id)
                     && !journal.operations.iter().any(|v| v.operation_id == id)
             }) {
                 return Err(FinancialErrorV1::InvalidInput("unknown cause"));
@@ -320,6 +323,9 @@ impl FinancialAccountV1 {
     pub fn state(&self) -> &FinancialStateV1 {
         &self.state
     }
+    pub(crate) fn complete_external_cause(&mut self, id: u64) {
+        self.completed_external_causes.insert(id);
+    }
     /// In-process financial checkpoint only. A fresh owner prevents committing
     /// a preview from the original into the restored account (including ABA).
     pub fn fork_checkpoint(&self) -> FinancialResult<Self> {
@@ -329,6 +335,7 @@ impl FinancialAccountV1 {
         copy.history = self.history.clone();
         copy.applied = self.applied.clone();
         copy.source_applied = self.source_applied.clone();
+        copy.completed_external_causes = self.completed_external_causes.clone();
         copy.postings = self.postings.clone();
         copy.position_postings = self.position_postings.clone();
         copy.flows = self.flows.clone();

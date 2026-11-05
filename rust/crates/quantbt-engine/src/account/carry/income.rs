@@ -213,6 +213,11 @@ impl CarrySessionV1 {
                 include_locked,
                 include_reserved,
             } => {
+                if event.economic_at != event.available_at {
+                    return Err(FinancialErrorV1::InvalidInput(
+                        "late yield requires a qualified historical entitlement",
+                    ));
+                }
                 let b = self.balance(*holder, *asset)?;
                 self.balance(*recipient, *reward)?;
                 let count = add(

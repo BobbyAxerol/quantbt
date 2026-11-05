@@ -259,7 +259,7 @@ fn repay(sequence: u64, time: i64, budget: i64) -> CarryEventV1 {
 }
 
 fn balance(session: &CarrySessionV1, account: AccountId, currency: CurrencyId) -> NativeBalanceV1 {
-    session.account.state().balances[&(account, currency)]
+    session.account().state().balances[&(account, currency)]
 }
 
 fn trace(session: &CarrySessionV1, sequence: u64) -> &CarryTraceV1 {
@@ -298,13 +298,16 @@ fn nav(session: &CarrySessionV1, expected: f64) {
 }
 
 fn same_finances(left: &CarrySessionV1, right: &CarrySessionV1) {
-    assert_eq!(left.account.state(), right.account.state());
+    assert_eq!(left.account().state(), right.account().state());
     assert_eq!(left.carry_state(), right.carry_state());
     assert_eq!(
-        left.account.operation_count(),
-        right.account.operation_count()
+        left.account().operation_count(),
+        right.account().operation_count()
     );
-    assert_eq!(left.account.posting_count(), right.account.posting_count());
+    assert_eq!(
+        left.account().posting_count(),
+        right.account().posting_count()
+    );
     assert_eq!(left.valuation().unwrap(), right.valuation().unwrap());
     assert_eq!(
         left.liquidity_ladder().unwrap(),
@@ -328,12 +331,12 @@ fn simple_daily_120_days_retains_principal_and_unpaid_interest() {
         assert_eq!(trace(&carry, day as u64).amount_count, 100_000);
     }
     nav(&carry, 38.0);
-    assert_eq!(carry.account.operation_count(), 120);
+    assert_eq!(carry.account().operation_count(), 120);
     assert_eq!(carry.report.visited, 121);
     assert_eq!(carry.finish_report().pending_events, 0);
     assert!(!carry.finish_report().outstanding.is_empty());
     carry.advance_through(120 * DAY).unwrap();
-    assert_eq!(carry.account.operation_count(), 120); // Repeated frontier is not payment.
+    assert_eq!(carry.account().operation_count(), 120); // Repeated frontier is not payment.
 }
 
 #[test]
@@ -393,7 +396,7 @@ fn native_daily_capitalization_120_days_uses_independent_1e8_count_goldens() {
             "day {day}"
         );
         let daily: Vec<_> = carry
-            .account
+            .account()
             .postings()
             .iter()
             .filter(|posting| posting.economic_at == day * DAY)
@@ -412,8 +415,8 @@ fn native_daily_capitalization_120_days_uses_independent_1e8_count_goldens() {
     assert_eq!(balance(&carry, A, QUOTE).net().unwrap(), 3_725_707_513);
     assert_ne!(expected_principal, 112 * U);
     nav(&carry, 37.25707513);
-    assert_eq!(carry.account.operation_count(), 240);
-    assert_eq!(carry.account.posting_count(), 360);
+    assert_eq!(carry.account().operation_count(), 240);
+    assert_eq!(carry.account().posting_count(), 360);
 }
 
 #[test]
@@ -458,7 +461,7 @@ fn rate_change_and_partial_repayments_recognize_16_point_2_expense_once() {
         16_200_000
     );
     nav(&carry, 33.8);
-    assert_eq!(carry.account.operation_count(), 8);
+    assert_eq!(carry.account().operation_count(), 8);
 }
 
 #[test]
@@ -593,12 +596,12 @@ fn missing_and_stale_rates_fail_while_explicit_zero_is_valid() {
     );
     stale.advance_through(DAY).unwrap();
     assert_eq!(balance(&stale, A, QUOTE).interest, 100_000);
-    let certified_prefix = stale.account.state().clone();
+    let certified_prefix = stale.account().state().clone();
     assert_eq!(
         stale.advance_through(DAY + 1).unwrap_err(),
         FinancialErrorV1::InvalidInput("stale borrow rate")
     );
-    assert_eq!(stale.account.state(), &certified_prefix);
+    assert_eq!(stale.account().state(), &certified_prefix);
     assert_eq!(
         stale.advance_through(2 * DAY).unwrap_err(),
         FinancialErrorV1::Poisoned
@@ -610,7 +613,7 @@ fn missing_and_stale_rates_fail_while_explicit_zero_is_valid() {
     );
     zero.advance_through(DAY).unwrap();
     assert_eq!(trace(&zero, 1).amount_count, 0);
-    assert_eq!(zero.account.operation_count(), 0);
+    assert_eq!(zero.account().operation_count(), 0);
     nav(&zero, 50.0);
 }
 
@@ -738,7 +741,7 @@ fn funding_snapshots_before_after_partial_fill_and_two_instruments_are_distinct(
         (300_000, -400_000, 500_000)
     );
     assert_eq!(trace(&carry, 3).requested_count, -10);
-    assert_eq!(carry.account.state().positions[&(A, PERP_A)].lots, -5);
+    assert_eq!(carry.account().state().positions[&(A, PERP_A)].lots, -5);
     assert_eq!(balance(&carry, A, QUOTE).available, 100_400_000);
     assert_eq!(carry.carry_state().entitlements.len(), 3);
     assert!(
@@ -750,7 +753,7 @@ fn funding_snapshots_before_after_partial_fill_and_two_instruments_are_distinct(
     );
     assert_eq!(carry.report.duplicates, 1);
     assert_eq!(carry.report.visited, 6);
-    assert_eq!(carry.account.operation_count(), 4);
+    assert_eq!(carry.account().operation_count(), 4);
     nav(&carry, 100.4);
 }
 
@@ -1076,7 +1079,7 @@ fn redemption_partial_accept_payment_cancel_preserves_pending_nav_not_spendabili
         (0, 208_000_000, 2 * U)
     );
     assert_eq!(trace(&carry, 5).disposition, CarryDispositionV1::Rejected);
-    assert_eq!(carry.account.operation_count(), 4);
+    assert_eq!(carry.account().operation_count(), 4);
     assert!(!carry.finish_report().outstanding.is_empty());
     assert_eq!(carry.finish_report().pending_events, 0);
     nav(&carry, 1_020.0);
@@ -1123,7 +1126,7 @@ fn redemption_capacity_and_expired_acceptance_leave_lock_until_explicit_cancel()
     carry.advance_through(30).unwrap();
     assert_eq!(balance(&carry, A, RECEIPT).available, 10 * U);
     assert_eq!(balance(&carry, A, RECEIPT).locked, 0);
-    assert_eq!(carry.account.operation_count(), 2);
+    assert_eq!(carry.account().operation_count(), 2);
 }
 
 #[test]
@@ -1208,7 +1211,7 @@ fn transfer_claim_partial_credit_refund_and_withdrawal_block_do_not_reuse_money(
     assert_eq!(balance(&carry, A, QUOTE).receivable, 23 * Q);
     assert_eq!(balance(&carry, B, QUOTE).available, 15 * Q);
     assert_eq!(
-        carry.account.state().transfer_claims[&event_id(0)]
+        carry.account().state().transfer_claims[&event_id(0)]
             .amount
             .count,
         23 * Q
@@ -1222,8 +1225,8 @@ fn transfer_claim_partial_credit_refund_and_withdrawal_block_do_not_reuse_money(
     carry.advance_through(60).unwrap();
     assert_eq!(balance(&carry, A, QUOTE).available, 83 * Q);
     assert_eq!(balance(&carry, A, QUOTE).receivable, 0);
-    assert!(carry.account.state().transfer_claims.is_empty());
-    assert_eq!(carry.account.operation_count(), 4);
+    assert!(carry.account().state().transfer_claims.is_empty());
+    assert_eq!(carry.account().operation_count(), 4);
     nav(&carry, 98.0); // Failure refunded only23; fee2 was paid exactly once.
 }
 
@@ -1272,12 +1275,12 @@ fn checkpoints_before_accrual_after_accrual_and_pending_redemption_match_one_sho
         balance(&one_shot, A, BASE).fields(),
         [2 * U, 0, 0, 0, 0, 412_000_000, 0]
     );
-    assert_eq!(one_shot.account.operation_count(), 5);
+    assert_eq!(one_shot.account().operation_count(), 5);
     nav(&one_shot, 1_069.9);
     for cutoff in [0, DAY / 2 + 1, DAY] {
         let mut prefix = checkpoint_packet(FinancialRetentionV1::Audit);
         prefix.advance_through(cutoff).unwrap();
-        let before = prefix.account.state().clone();
+        let before = prefix.account().state().clone();
         if cutoff == DAY {
             assert_eq!(balance(&prefix, A, QUOTE).interest, 100_000);
             assert_eq!(balance(&prefix, A, QUOTE).available, 150 * Q);
@@ -1288,11 +1291,11 @@ fn checkpoints_before_accrual_after_accrual_and_pending_redemption_match_one_sho
         }
         let mut restored = prefix.checkpoint().unwrap();
         restored.advance_through(2 * DAY).unwrap();
-        assert_eq!(prefix.account.state(), &before); // Fork cannot mutate parent.
+        assert_eq!(prefix.account().state(), &before); // Fork cannot mutate parent.
         prefix.advance_through(2 * DAY).unwrap();
         same_finances(&restored, &one_shot);
         same_finances(&prefix, &one_shot);
-        assert_eq!(restored.account.postings(), one_shot.account.postings());
+        assert_eq!(restored.account().postings(), one_shot.account().postings());
         assert_eq!(restored.finish_report(), one_shot.finish_report());
         assert_eq!(prefix.finish_report(), one_shot.finish_report());
     }
@@ -1307,8 +1310,8 @@ fn score_and_audit_retention_keep_identical_financial_and_liquidity_results() {
     same_finances(&score, &audit);
     assert!(score.report.trace.is_empty());
     assert_eq!(audit.report.trace.len(), 6);
-    assert!(score.account.postings().is_empty());
-    assert!(!audit.account.postings().is_empty());
+    assert!(score.account().postings().is_empty());
+    assert!(!audit.account().postings().is_empty());
     let score_report = score.finish_report();
     let audit_report = audit.finish_report();
     assert_eq!(score_report.visited, audit_report.visited);
@@ -1371,14 +1374,14 @@ fn future_rate_ratio_and_financial_fill_mutations_leave_same_replay_prefix() {
     assert_eq!(left.finish_report().pending_events, 4); // Three carry rows + one fill.
     assert_eq!(balance(&left, A, QUOTE).interest, 100_000);
     assert_eq!(left.carry_state().share_ratios[&RECEIPT].1, decimal("1"));
-    assert!(left.account.state().positions.is_empty());
+    assert!(left.account().state().positions.is_empty());
     nav(&left, 1_049.9);
     left.advance_through(3 * DAY).unwrap();
     right.advance_through(3 * DAY).unwrap();
     assert_eq!(balance(&left, A, QUOTE).interest, 400_000);
     assert_eq!(balance(&right, A, QUOTE).interest, 1_100_000);
-    assert_eq!(left.account.state().positions[&(A, PERP_A)].lots, -3);
-    assert_eq!(right.account.state().positions[&(A, PERP_A)].lots, -10);
+    assert_eq!(left.account().state().positions[&(A, PERP_A)].lots, -3);
+    assert_eq!(right.account().state().positions[&(A, PERP_A)].lots, -10);
     nav(&left, 1_069.6);
     nav(&right, 1_548.9);
 }

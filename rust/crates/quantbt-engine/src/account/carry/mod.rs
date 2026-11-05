@@ -1,5 +1,6 @@
 //! Sparse economic lifecycle; owns no second balance book or strategy loop.
 mod borrowing;
+mod financial;
 mod income;
 mod math;
 mod runtime;
