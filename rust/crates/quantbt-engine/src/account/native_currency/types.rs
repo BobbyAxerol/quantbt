@@ -246,6 +246,22 @@ pub enum FinancialOperationKindV1 {
         account: AccountId,
         amount: ResourceAmountV1,
     },
+    /// Actual quantity transformation, not investor capital or a market fill.
+    InventoryTransform {
+        account: AccountId,
+        currency: CurrencyId,
+        available_delta: i64,
+        locked_delta: i64,
+    },
+    /// Actual asset conversion/redemption fact; quote/eligibility is owned by
+    /// the versioned lifecycle, not by an invented synthetic market order.
+    AssetConversion {
+        account: AccountId,
+        input: ResourceAmountV1,
+        output: ResourceAmountV1,
+        from_locked: bool,
+        to_receivable: bool,
+    },
     /// Settled capital flow; delayed transfers are explicit later lifecycle events.
     Capital {
         from: Option<AccountId>,

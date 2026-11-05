@@ -349,6 +349,35 @@ impl DecimalQuantumV1 {
         )
     }
 
+    /// Exact time-weighted products, with rational day-count rather than a
+    /// rounded decimal dt/year. Cancellation precedes checked multiplication.
+    pub fn product_ratio_count(
+        self,
+        factors: &[ExactDecimalV1],
+        numerator: i64,
+        denominator: i64,
+        mode: RoundingMode,
+    ) -> NumericResult<i64> {
+        if denominator <= 0 || factors.is_empty() || factors.len() > 8 {
+            return Err(error("INVALID_NUMBER", "product ratio"));
+        }
+        let mut n = i128::from(numerator);
+        let mut d = i128::from(denominator);
+        for factor in factors {
+            let value = factor.ratio();
+            let left = gcd(n.abs(), value.denominator);
+            let right = gcd(value.numerator.abs(), d);
+            n = checked((n / left).checked_mul(value.numerator / right))?;
+            d = checked((d / right).checked_mul(value.denominator / left))?;
+        }
+        let step = self.step.ratio();
+        let left = gcd(n.abs(), step.numerator);
+        let right = gcd(step.denominator, d);
+        n = checked((n / left).checked_mul(step.denominator / right))?;
+        d = checked((d / right).checked_mul(step.numerator / left))?;
+        rounded(n, d, mode)
+    }
+
     pub fn quantize(
         self,
         value: ExactDecimalV1,

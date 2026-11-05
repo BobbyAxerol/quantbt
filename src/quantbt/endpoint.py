@@ -1370,10 +1370,19 @@ class QuantBTEndpoint:
         fills were generated. `accounting_backend="numba_v1"` preserves the
         historical single-symbol comparator. `"rust_v2"` selects the typed
         linear gross-cross authority with explicit funding replay support.
+        ``"native_currency_v1"`` accepts only ``financial_request=`` with the
+        typed native-currency/carry contract, not a candle replay or matcher.
         """
         backend = str(accounting_backend).lower().strip()
+        if backend == "native_currency_v1":
+            if kwargs or funding_phase != "after_fills_at_close" or liquidation_fee_rate != 0.0 or invariant_checks is not None:
+                raise ValueError("native_currency_v1 account/fees/clocks belong to financial_request; bar/account factory overrides are unsupported")
+            if report_level not in {"score", "compact", "audit"}:
+                raise ValueError("native_currency_v1 supports score, compact or audit")
+            return cls(_config_from_kwargs(mode="fill_replay", backend="native_event", sizing="explicit_fills",
+                report_level=report_level, metadata={"fill_replay_accounting_backend":backend,"financial_contract":"native_currency_v1"}))
         if backend not in {"numba_v1", "rust_v2"}:
-            raise ValueError("accounting_backend must be numba_v1 or rust_v2")
+            raise ValueError("accounting_backend must be numba_v1, rust_v2 or native_currency_v1")
         phase = str(funding_phase).lower().strip()
         if phase not in {"before_fills_at_close", "after_fills_at_close"}:
             raise ValueError("funding_phase must be before_fills_at_close or after_fills_at_close")
@@ -2362,6 +2371,7 @@ class QuantBTEndpoint:
         calendar_contract: str = "legacy_v1",
         *,
         meta_history=None,
+        financial_request=None,
     ):
         """
         Run the configured backtest and store the result.
@@ -2395,6 +2405,20 @@ class QuantBTEndpoint:
             Optional symbol override for this run.
         """
         mode = self.config.mode.lower().strip()
+        financial_backend = self.config.metadata.get("fill_replay_accounting_backend") == "native_currency_v1"
+        if financial_request is not None or financial_backend:
+            if mode != "fill_replay" or not financial_backend:
+                raise ValueError("financial_request requires fill_replay(accounting_backend='native_currency_v1')")
+            if any(value is not None for value in (data, signal, signal_col, positions, orders, order_commands, strategy,
+                    basket, closes, highs, lows, hedge_ratios, datetime_index, symbols, params, param_ranges, chain,
+                    instruments, packages, strategy_run, intent, intent_cols, session_tape, funding_event_timestamps,
+                    funding_event_rates, fill_replay, funding_replay, underlying, hedge_policy, net_option_delta,
+                    settlement_events, conversion_rates, prepared_cache, prepared_market, prepared_instruments, meta_history)) or calendar_contract != "legacy_v1":
+                raise ValueError("financial_request is the sole native-currency execution input; mixed bar/strategy inputs are unsupported")
+            from .backends.financial_replay_adapter import run_native_financial_replay
+            self.result = None
+            self.result = run_native_financial_replay(financial_request, report_level=self.config.report_level)
+            return self.result
         if meta_history is not None and mode != "walk_forward":
             raise ValueError("META_ROUTE_UNSUPPORTED: meta_history is a walk_forward runtime handle")
         if mode == "options":
@@ -2570,6 +2594,10 @@ class QuantBTEndpoint:
         RuntimeError
             If no backtest has been run yet.
         """
+        if self.config.metadata.get("fill_replay_accounting_backend") == "native_currency_v1":
+            if reporting is not None or scope != "auto":
+                raise ValueError("native-currency financial replay has no qualified performance-return panel")
+            return self._require_result().summary()
         if reporting is not None:
             from .metrics.reporting.public import reporting_metadata
             return reporting_metadata(self._require_result(), reporting, scope=scope)
@@ -2597,6 +2625,8 @@ class QuantBTEndpoint:
         """
         Plot cumulative return and drawdown for the latest result.
         """
+        if self.config.metadata.get("fill_replay_accounting_backend") == "native_currency_v1":
+            raise ValueError("native-currency replay has no qualified performance-return plot; use full_report() and native financial tables")
         if reporting is not None:
             from .metrics.reporting.public import plot_completed_report
             return plot_completed_report(self._require_result(), reporting, scope=scope, theme=theme, figsize=figsize)
@@ -2608,6 +2638,8 @@ class QuantBTEndpoint:
         """
         Render the full QuantBT tearsheet for the latest result.
         """
+        if self.config.metadata.get("fill_replay_accounting_backend") == "native_currency_v1":
+            raise ValueError("native-currency replay has no qualified performance-return tearsheet")
         from .viz import tearsheet as _tearsheet
 
         return _tearsheet(self._require_result(), theme=theme, benchmark=benchmark, scope=scope)

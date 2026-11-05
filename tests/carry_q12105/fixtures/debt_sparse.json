@@ -1,0 +1,104 @@
+{
+  "schema": "q12105.reference.v1",
+  "pack_id": "ADP-SPARSE-Q12105-DEBT-SYNTHETIC",
+  "evidence_status": "EXPECTED_DATA_ONLY_TESTS_NOT_RUN",
+  "provenance": {
+    "classification": "PUBLIC_SYNTHETIC",
+    "source": "Hand-authored principal/rate examples and exact discrete formulas from Q121-05 and guide42.2; no venue borrowing terms or private inputs.",
+    "guide_sections": ["9", "10.3", "30.2", "30.6", "Q121-05.I", "37-43"],
+    "profile_scope": "Bounded authorized opening debt only. No collateral-sensitive approval, recursive credit, grace/quota, liquidation, or venue support is claimed."
+  },
+  "numeric_contract": {
+    "intermediate_decimal_precision": 512,
+    "encoding": "Financial values are decimal strings. Daily schedule row IDs, seconds and phase sequences are deterministic.",
+    "units": {"principal_interest_cash_expense": "QUOTE units", "rate": "decimal per day, not APR/APY", "day": "exact 86400 synthetic seconds"},
+    "rounding_layer": "Per daily accrual posting. Capitalization and repayment reclassify already recognized liabilities and do not recognize a second expense."
+  },
+  "expansion_contract": "reference_trace expands every daily event with exact amounts. Fine-quantum capitalization uses closed-form prior principal100*(1.001)^(n-1), interest100*0.001*(1.001)^(n-1), then a separate same-time capitalization row. This compact fixture is not a dense market archive. Literal witnesses below are selected checkpoints, not the complete calculated trace.",
+  "limitations": ["All execution/verification is deferred. No native or checkpoint equivalence has been tested.", "The 1e-360 quantum is intentionally synthetic, not a currency or venue precision claim. It preserves all finite decimals of the120-period polynomial exactly at precision512.", "A rounded capitalizing profile cannot reuse the unrounded closed form; it requires an explicit independently calculated posting tape."],
+  "cases": [
+    {
+      "case_id": "simple_120_days",
+      "kind": "daily_debt",
+      "profile_id": "generic-simple-daily-v1",
+      "rounding": "ROUND_HALF_EVEN",
+      "amount_quantum": "0.01",
+      "opening_cash": "150",
+      "principal": "100",
+      "daily_rate": "0.001",
+      "rate_unit": "decimal_per_day",
+      "days": 120,
+      "daily_capitalization": false,
+      "expected_row_count": 120,
+      "hand_calculation": "Each daily interest is0.10; principal stays100; accrued interest120*0.10=12; debt112; cash150; NAV38 versus opening50. No payment occurs at run end.",
+      "schedule_witnesses": {
+        "day-001-accrue": {"amount": "0.10", "principal": "100", "interest": "0.10", "expense_total": "0.10", "nav": "49.90", "cash_delta": "0"},
+        "day-060-accrue": {"amount": "0.10", "principal": "100", "interest": "6", "expense_total": "6", "debt_total": "106", "nav": "44"},
+        "day-120-accrue": {"amount": "0.10", "principal": "100", "interest": "12", "expense_total": "12", "debt_total": "112", "cash": "150", "nav": "38", "nav_delta": "-0.10"}
+      }
+    },
+    {
+      "case_id": "capitalized_120_days_exact_finite_decimal",
+      "kind": "daily_debt",
+      "profile_id": "generic-explicit-daily-capitalization-v1",
+      "rounding": "ROUND_HALF_EVEN",
+      "amount_quantum": "1e-360",
+      "opening_cash": "150",
+      "principal": "100",
+      "daily_rate": "0.001",
+      "rate_unit": "decimal_per_day",
+      "days": 120,
+      "daily_capitalization": true,
+      "expected_row_count": 240,
+      "exact_terminal_formulas": {"principal": "100 * (1001/1000)^120", "interest": "0", "expense_total": "100 * (1001/1000)^120 - 100", "nav": "150 - 100 * (1001/1000)^120"},
+      "hand_calculation": "Day1 recognizes0.100 expense before capitalizing to100.100. Day2 recognizes0.100100 before capitalizing to100.200100. Day3 recognizes0.100200100 before capitalizing to100.300300100. Final debt is100*(1.001)^120, not112; reference_trace emits its full exact decimal and all240 event rows without a terminal payment.",
+      "schedule_witnesses": {
+        "day-001-accrue": {"amount": "0.100", "principal": "100", "interest": "0.100", "expense_total": "0.100", "nav": "49.900", "nav_delta": "-0.100"},
+        "day-001-capitalize": {"amount": "0.100", "principal": "100.100", "interest": "0", "expense_total": "0.100", "nav": "49.900", "nav_delta": "0", "cash_delta": "0"},
+        "day-002-accrue": {"amount": "0.100100", "principal": "100.100", "interest": "0.100100", "expense_total": "0.200100", "nav": "49.799900"},
+        "day-002-capitalize": {"principal": "100.200100", "interest": "0", "nav_delta": "0"},
+        "day-003-accrue": {"amount": "0.100200100", "principal": "100.200100", "interest": "0.100200100", "expense_total": "0.300300100", "nav": "49.699699900"},
+        "day-003-capitalize": {"principal": "100.300300100", "interest": "0", "nav_delta": "0"},
+        "day-120-capitalize": {"cash": "150", "interest": "0", "nav_delta": "0", "cash_delta": "0"}
+      }
+    },
+    {
+      "case_id": "round_each_of_ten_daily_accruals_not_the_sum",
+      "kind": "daily_debt",
+      "profile_id": "generic-cent-rounded-simple-daily-v1",
+      "rounding": "ROUND_HALF_EVEN",
+      "amount_quantum": "0.01",
+      "opening_cash": "54",
+      "principal": "4",
+      "daily_rate": "0.001",
+      "rate_unit": "decimal_per_day",
+      "days": 10,
+      "daily_capitalization": false,
+      "expected_row_count": 10,
+      "hand_calculation": "Each raw0.004 rounds to0.00, so all ten posted amounts and total expense are0.00. Round-once(10*0.004)=0.04 is a different contract, not an optimization.",
+      "schedule_witnesses": {
+        "day-001-accrue": {"raw_amount": "0.004", "amount": "0.00", "interest": "0", "nav": "50"},
+        "day-010-accrue": {"raw_amount": "0.004", "amount": "0.00", "interest": "0", "expense_total": "0", "raw_prefix_interest": "0.04", "aggregate_rounded_interest": "0.04", "nav": "50"}
+      }
+    },
+    {
+      "case_id": "rate_change_partial_interest_and_principal_payments_120_days",
+      "kind": "debt_events",
+      "profile_id": "generic-simple-daily-interest-first-v1",
+      "rounding": "ROUND_HALF_EVEN",
+      "amount_quantum": "0.01",
+      "rate_unit": "decimal_per_day",
+      "clock_contract": "Accrue completed old-rate days before boundary payments; new rate becomes known/effective only after those microsteps. Interval aggregation is exact because each daily amount is on the currency lattice and principal/rate are constant within each interval.",
+      "hand_calculation": "Days1..30:100*.001*30=3. Pay2 interest, then pay21=1 interest+20 principal. New principal80 and rate.002: days31..60 cost4.8. Pay14.8=4.8 interest+10 principal. Days61..120:70*.002*60=8.4. Expense16.2 once; cash112.2; principal70; interest8.4; NAV33.8.",
+      "events": [
+        {"event_id": "day30-old-rate-accrue", "economic_second": 2592000, "sequence": 0, "kind": "accrue", "elapsed_days": 30, "before": {"cash": "150", "principal": "100", "interest": "0", "expense_total": "0", "daily_rate": "0.001"}, "expected": {"amount": "3", "cash": "150", "principal": "100", "interest": "3", "expense_total": "3", "nav": "47", "nav_delta": "-3"}},
+        {"event_id": "day30-pay-part-of-interest", "economic_second": 2592000, "sequence": 1, "kind": "repay_interest_first", "requested_payment": "2", "before": {"cash": "150", "principal": "100", "interest": "3", "expense_total": "3", "daily_rate": "0.001"}, "expected": {"amount": "2", "interest_paid": "2", "principal_paid": "0", "cash": "148", "principal": "100", "interest": "1", "expense_total": "3", "nav": "47", "nav_delta": "0"}},
+        {"event_id": "day30-pay-interest-and-principal", "economic_second": 2592000, "sequence": 2, "kind": "repay_interest_first", "requested_payment": "21", "before": {"cash": "148", "principal": "100", "interest": "1", "expense_total": "3", "daily_rate": "0.001"}, "expected": {"amount": "21", "interest_paid": "1", "principal_paid": "20", "cash": "127", "principal": "80", "interest": "0", "expense_total": "3", "nav": "47", "nav_delta": "0"}},
+        {"event_id": "day30-known-rate-change", "economic_second": 2592000, "sequence": 3, "kind": "rate_change", "known_at_second": 2592000, "new_daily_rate": "0.002", "before": {"cash": "127", "principal": "80", "interest": "0", "expense_total": "3", "daily_rate": "0.001"}, "expected": {"status": "RATE_CHANGED_NO_POSTING", "amount": "0", "daily_rate": "0.002", "interest": "0", "expense_total": "3", "nav": "47", "nav_delta": "0"}},
+        {"event_id": "day60-new-rate-accrue", "economic_second": 5184000, "sequence": 0, "kind": "accrue", "elapsed_days": 30, "before": {"cash": "127", "principal": "80", "interest": "0", "expense_total": "3", "daily_rate": "0.002"}, "expected": {"amount": "4.80", "cash": "127", "principal": "80", "interest": "4.8", "expense_total": "7.8", "nav": "42.2", "nav_delta": "-4.8"}},
+        {"event_id": "day60-partial-principal-pay", "economic_second": 5184000, "sequence": 1, "kind": "repay_interest_first", "requested_payment": "14.8", "before": {"cash": "127", "principal": "80", "interest": "4.8", "expense_total": "7.8", "daily_rate": "0.002"}, "expected": {"interest_paid": "4.8", "principal_paid": "10", "cash": "112.2", "principal": "70", "interest": "0", "expense_total": "7.8", "nav": "42.2", "nav_delta": "0"}},
+        {"event_id": "day120-retain-outstanding-debt", "economic_second": 10368000, "sequence": 0, "kind": "accrue", "elapsed_days": 60, "before": {"cash": "112.2", "principal": "70", "interest": "0", "expense_total": "7.8", "daily_rate": "0.002"}, "expected": {"amount": "8.4", "cash": "112.2", "principal": "70", "interest": "8.4", "expense_total": "16.2", "debt_total": "78.4", "nav": "33.8", "nav_delta": "-8.4"}}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+# Q121-05 Carry And Availability Contract V1
+
+Status: implemented, final local qualification pending. No automatic/public
+profile promotion, version bump, CI or publication is authorized by this file.
+
+## Ownership And Actual Bindings
+
+The existing `FinancialAccountV1` is the only balance/posting authority.
+`account::carry::CarrySessionV1` adds bounded lifecycle metadata and cursors,
+not another cash book. It uses the existing Q121-03 `CausalClock`, exact Q121-02
+quantum primitives and Q121-04 financial transaction journal. No Python financial
+loop, provider request, market fill fabrication or strategy rewrite is involved.
+
+The existing typed `FinancialReplayRequest` has an optional immutable
+`CarryBundle`. Python lowers it once; Rust owns the run. The native function
+remains `_quantbt_native.run_financial_account_v1`. A wheel lacking that function
+fails explicitly; no fallback to a bar engine is used.
+
+Public explicit binding:
+
+```python
+endpoint = QuantBTEndpoint.fill_replay(
+    accounting_backend="native_currency_v1", report_level="audit"
+)
+result = endpoint.simulate(financial_request=request)
+native = result.native
+summary = endpoint.full_report()
+```
+
+`request` is a `quantbt.core.financial_replay.FinancialReplayRequest`, containing
+all opening balances, native units, products, actual financial facts and carry
+events. Its retention must match the endpoint. Mixing bar/strategy inputs or
+factory account overrides is refused. This is financial replay, **not matching
+or policy replay**, and its result is `NativeFinancialReplayResult`, not a
+fabricated bar equity/return series. Performance metrics/plots require the later
+qualified canonical return-panel service. Legacy numba_v1/rust_v2 remain unchanged.
+
+## Identity And Clock
+
+`CarryEvent` contains event ID, semantic source ID/sequence, economic/availability/
+received time, causal references, microstep, revision, action and actual fee rows.
+The caller compiles stable entity bindings; a ticker alias is not an event ID.
+Exact duplicate events are ignored; conflicting bodies/revisions fail. Different
+instruments at one timestamp remain distinct.
+
+The qualified profile uses exchange-local financial facts, where supplied fills'
+economic and availability times coincide. Client receive times are separate
+metadata; this adapter is not a new strategy callback context. Late recorded
+fills requiring a reconstructed earlier entitlement are refused by this profile,
+not assigned current/future quantities. Funding entitlement is captured on actual
+inventory at its declared boundary. Boundary-first and explicit causal/source
+ordering come from Q121-03; an after-fill snapshot uses a later logical microstep
+or a declared cause. Raw list insertion order is not an entitlement policy.
+
+Terms become effective when known in this initial borrow profile. Late revised
+terms and forward-announcement activation are not silently backfilled. They
+require a separately qualified profile/dependency policy. Estimated funding is
+an observation only; final payment cannot appear before its own event frontier.
+
+Financial input IDs occupy values below `2^62`; carry event IDs are disjoint and
+below `2^58`, with source IDs greater than zero. Generated posting fragments use
+`2^62 + event_id * 16 + slot`, linked by correlation ID. This gives one identity
+per financial fragment without treating one provider event as independent fills.
+Capacity, timestamp density, source constraints and microsteps are bounded.
+
+## Rates And Debt
+
+Rate strings are decimal fractions, not percentages. Supported laws:
+
+- `per_period`: `principal * rate * elapsed_ns / declared_period_ns`.
+- `nominal_apr`: the same exact rational law with an explicit annual day-count
+  denominator; it is not a universal APR/8760 convention.
+- `effective_apy`: `(1 + APY) ** (elapsed_ns / declared_year_ns) - 1`, under the
+  declared binary exponentiation/quantum booking boundary, not simple APR.
+
+Rates, free quota, capacity, grace, freshness and an optional per-accrual-event
+minimum are explicit. Positive eligible accrual may be raised to that minimum;
+zero rate, zero eligible debt or zero elapsed time cannot create a minimum charge.
+The minimum is **not** a claim of a venue's hourly/monthly charging convention.
+
+Accrual rounds once per registered event. Ten0.004 amounts at cent quantum may
+post zero; they cannot be replaced with one0.04 debit. Rate/principal changes
+first accrue the completed old interval, then change terms/quantity. Capitalizing
+recognized interest moves it to principal without a second expense. Reports do
+not capitalize debt. Static and current exogenous capacities both bound new
+modeled borrowing; shrinking capacity does not erase existing debt.
+
+Repayment has a maximum budget, interest-first/principal-first order and an
+explicit partial-payment policy. Only actual available currency is used.
+Recall records an obligation/shortfall; it does not liquidate unrelated assets,
+execute FX or infer collateral-sensitive borrowing. Tiered/nonlinear policies
+outside the declared free-quota/flat-rate profile fail instead of being relabeled.
+
+## Funding Entitlement And Corrections
+
+Linear funding payment is `-actual_lots * quantity_quantum * multiplier *
+reference_price * final_decimal_rate`, rounded in the settlement currency. The
+entitlement stores actual lots and requested lots separately. A later fill,
+predicted rate or final target cannot rewrite that snapshot.
+
+`FundingEstimate` does not pay. `FundingPayment` consumes its entitlement once.
+`FundingCorrection` identifies the original payment and advances its revision;
+it appends only corrected-minus-old cash at the new frontier. Original trace and
+source references remain. The policy ID is
+`retain_observed_entitlement_v1`: historical fill corrections do not silently
+recompute the already-observed entitlement. Recomputing entitlements from restated
+holdings requires a different approved policy. No strategy/RNG/matcher replay is
+performed. Other externally derived carry facts need explicit authorized input;
+unknown dependency revisions fail closed.
+
+## Distribution, Rebase And Share Value
+
+Distribution uses actual eligible available units plus explicitly eligible locked/
+reserved units. A reward may accrue to a different recipient account/currency;
+the fixed per-unit reward conversion is declared, never inferred from FX. It
+creates a receivable first. Payment replaces that claim with available assets;
+it creates no second income. Partial unpaid claims survive terminal reporting.
+
+Rebase changes native owned units. The qualified profile refuses native debt or
+live reservations in that same rebasing asset without a matching transformation
+policy. Locked redemption quantities are transformed together with custody when
+`include_locked=True`. Rounding is per identified custody component, including
+unallocated locked inventory; pending already-accepted output claims do not also
+rebase. Original requested units, issuer capacity and quote terms are not silently
+expanded. Rebase/cancel cannot strand an unrecorded locked remainder.
+
+Share-rate yield keeps units fixed and changes receipt value relative to its
+underlying. It is not a cash reward or quantity rebase. One-level positive ratios
+are supported; cycles/nested ratios and zero-value recovery conventions require
+another explicit profile. FX freshness is inherited from the underlying price;
+a ratio update does not refresh a stale market mark. Debt, interest, existing
+reward claims and actual linear hedge exposure remain in whole-account value.
+
+## Redemption, Conversion And Transfers
+
+Redemption request validates units/minimum/quote/capacity and locks owned input.
+Accepting an actual partial consumes locked input into a single output-currency
+receivable using declared ratio/quantum; it never counts both representations.
+Payment reduces that claim and credits cash. Cancel returns only still-locked
+input; already-accepted pending output remains a claim. Expired quotes, blocked
+withdrawals, zero rounded output and insufficient capacity do not produce fills.
+Fees are actual native-currency postings, not a quote-equivalent reward hack.
+
+Transfers use the Q121-04 source-owned claim index. Request moves source available
+cash to a receivable; destination receives nothing yet. Actual partial credit
+moves value and linked capital flow to destination. Return/refund restores only
+the remaining claim, never historical fees. Receiver-paid fees must be explicit
+fee facts on that account. Same-currency1:1 transfer is a declared financial
+model, not blockchain/bridge finality or exchange-native atomicity.
+
+## Liquidity, Terminal State And Recovery
+
+Available/reserved/locked cash, receivables and debt are separate. The native
+liquidity table exposes due recall shortfall without subtracting reservations
+twice. Receivables are not available cash or automatically converted funding.
+Forecast scenarios are not actual funds. Positive NAV can coexist with a due
+currency shortfall; there is no universal buying-power or forced-conversion rule.
+
+`COMPLETE` refers to the financial tape, not a closed strategy. The separate
+lifecycle status lists debt, claims, locks, positions, reservations and future
+events. Truncation never forces repayment, free close or settlement. Score keeps
+required counters and terminal obligations while omitting per-event audit rows.
+Compact/audit follow the same financial logic.
+
+`CarrySessionV1::checkpoint()` is an opaque **in-process Rust financial/lifecycle
+checkpoint**: it includes clock, pending input nodes, rate/entitlement/claim state
+and the full financial authority, with a fresh preview owner. It does not certify
+Python strategy serialization, process recovery or exact full-WFO continuation.
+Structural failure poisons reuse and exposes the committed financial/telemetry
+prefix. All postcommit facts remain; a dirty retry is not a new run.
+
+## Public Compatibility Scope
+
+Existing target/portfolio/event/package callers share funding preparation.
+`FundingEventRates` is a versioned settled-event input requiring exact timestamp
+alignment on the legacy UTC00/08/16 schedule; it never forward-fills payments.
+Unexpressible off-bar schedules use the explicit economic-event contract or fail.
+Bare Series remain observations under the declared close-proxy interval model;
+coarse rate sums are not a universal event-reference-price certificate. Missing
+enabled bindings are errors; explicit zero and disabled funding remain distinct.
+
+New mixed-currency debt/yield/redemption execution during arbitrary callback,
+intrabar or package matching is not inferred from this adapter. Those actual
+lowering/risk/product integrations remain Q121-06/07/08/11/12/15. They must reuse
+these financial/carry laws and requalify their full packet; helper conformance
+does not promote a different public execution route.

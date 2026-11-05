@@ -2,6 +2,7 @@
 use numpy::{Element, PyArray1, PyArrayMethods};
 use pyo3::prelude::*;
 use quantbt_engine::account::native_currency::*;
+use quantbt_engine::account::carry::{CarryReportV1,LiquidityPointV1};
 
 fn readonly<'py, T: Element>(py: Python<'py>, values: Vec<T>) -> Bound<'py, PyArray1<T>> {
     let result = PyArray1::from_vec(py, values);
@@ -52,6 +53,22 @@ pub struct FinancialReplayOutputCore {
     position_realized_counts: Vec<i64>,
     liquidity_counts: Vec<i64>,
     transfer_claims: Vec<i64>,
+    #[pyo3(get)]
+    pub carry_visited: usize,
+    #[pyo3(get)]
+    pub carry_observations: usize,
+    #[pyo3(get)]
+    pub carry_shortfalls: usize,
+    #[pyo3(get)]
+    pub carry_rejected: usize,
+    #[pyo3(get)]
+    pub carry_pending_events: usize,
+    #[pyo3(get)]
+    pub lifecycle_status: &'static str,
+    #[pyo3(get)]
+    pub carry_outstanding: Vec<String>,
+    carry_trace: Vec<i64>,
+    carry_liquidity: Vec<i64>,
 }
 
 impl FinancialReplayOutputCore {
@@ -99,6 +116,8 @@ impl FinancialReplayOutputCore {
             position_realized_counts: Vec::new(),
             liquidity_counts: Vec::new(),
             transfer_claims: Vec::new(),
+            carry_visited:0,carry_observations:0,carry_shortfalls:0,carry_rejected:0,carry_pending_events:0,
+            lifecycle_status:"NOT_REQUESTED",carry_outstanding:Vec::new(),carry_trace:Vec::new(),carry_liquidity:Vec::new(),
         };
         if let Some(valuation) = valuation {
             for (id, nav) in &valuation.accounts {
@@ -194,10 +213,32 @@ impl FinancialReplayOutputCore {
         }
         result
     }
+
+    pub(crate) fn attach_carry(&mut self, report:CarryReportV1, ladder:Vec<LiquidityPointV1>) {
+        self.carry_visited=report.visited;
+        self.carry_observations=report.observations;
+        self.carry_shortfalls=report.shortfalls;
+        self.carry_rejected=report.rejected;
+        self.carry_pending_events=report.pending_events;
+        self.lifecycle_status=if report.outstanding.is_empty() && report.pending_events==0 {"NO_OUTSTANDING_OBLIGATIONS"}else{"OUTSTANDING_OR_CENSORED"};
+        self.carry_outstanding=report.outstanding;
+        for row in report.trace {
+            self.carry_trace.extend([row.event_id as i64,row.economic_at,row.available_at,row.account.map_or(-1,|a|i64::from(a.0)),
+                row.currency.map_or(-1,|c|i64::from(c.0)),row.eligible_count,row.amount_count,row.requested_count,row.disposition as i64]);
+        }
+        for row in ladder {
+            self.carry_liquidity.extend([i64::from(row.account.0),i64::from(row.currency.0),row.available,row.reserved,row.locked,
+                row.receivable,row.principal,row.interest,i64::from(row.recalled),row.due_shortfall]);
+        }
+    }
 }
 
 #[pymethods]
 impl FinancialReplayOutputCore {
+    #[getter]
+    fn carry_trace<'py>(&self,py:Python<'py>)->Bound<'py,PyArray1<i64>> {readonly(py,self.carry_trace.clone())}
+    #[getter]
+    fn carry_liquidity<'py>(&self,py:Python<'py>)->Bound<'py,PyArray1<i64>> {readonly(py,self.carry_liquidity.clone())}
     #[getter]
     fn balance_keys<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<u32>> {
         readonly(py, self.balance_keys.clone())

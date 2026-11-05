@@ -17,6 +17,7 @@ mod session_runtime;
 mod financial_request;
 mod financial_output;
 mod financial_replay;
+mod carry_request;
 use reactive_numeric::{
     ReactiveCancellationTokenCore, ReactiveCandidateBatchContextV1,
     ReactiveCandidateBatchRunOutputCore, ReactiveCandidateBatchRunnerCore,

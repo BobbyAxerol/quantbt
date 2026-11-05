@@ -126,6 +126,31 @@ impl FinancialAccountV1 {
                     output_credit.insert(amount.currency, amount.count);
                 }
             }
+            K::InventoryTransform { account, currency, available_delta, locked_delta } => {
+                self.validate_key((*account, *currency))?;
+                journal.change(self, op, (*account, *currency), B::Available, *available_delta)?;
+                journal.change(self, op, (*account, *currency), B::Locked, *locked_delta)?;
+                if journal.balance(self, (*account,*currency)).available < 0 {
+                    if mode==FinancialAdmissionV1::ModelProposal {return Err(FinancialErrorV1::InsufficientSpendable);}
+                    journal.discrepancies.push(FinancialDiscrepancyV1::CurrencyShortfall((*account,*currency)));
+                }
+                if *available_delta > 0 { output_credit.insert(*currency, *available_delta); }
+            }
+            K::AssetConversion { account, input, output, from_locked, to_receivable } => {
+                self.positive(*account, *input)?;
+                self.positive(*account, *output)?;
+                if input.currency == output.currency {
+                    return Err(FinancialErrorV1::InvalidInput("conversion assets must differ"));
+                }
+                if *from_locked {
+                    journal.change(self, op, (*account, input.currency), B::Locked, negate(input.count)?)?;
+                } else {
+                    self.spend(journal, op, *account, *input, mode, false)?;
+                }
+                journal.change(self, op, (*account, output.currency),
+                    if *to_receivable { B::Receivable } else { B::Available }, output.count)?;
+                if !to_receivable { output_credit.insert(output.currency, output.count); }
+            }
             K::Capital { from, to, amount } => {
                 if from == to || (from.is_none() && to.is_none()) {
                     return Err(FinancialErrorV1::InvalidInput("capital scopes"));
@@ -658,6 +683,8 @@ fn operation_account(op: &FinancialOperationV1) -> FinancialResult<quantbt_domai
         | K::SettlePayable { account, .. }
         | K::Lock { account, .. }
         | K::Unlock { account, .. }
+        | K::InventoryTransform { account, .. }
+        | K::AssetConversion { account, .. }
         | K::SpotFill { account, .. }
         | K::PositionFill { account, .. }
         | K::Fee { account }

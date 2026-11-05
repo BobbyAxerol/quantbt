@@ -1,0 +1,89 @@
+{
+  "schema": "q12105.reference.v1",
+  "pack_id": "ADP-RECEIPT-Q12105-YIELD-SYNTHETIC",
+  "evidence_status": "EXPECTED_DATA_ONLY_TESTS_NOT_RUN",
+  "provenance": {
+    "classification": "PUBLIC_SYNTHETIC",
+    "source": "Hand-authored equivalent2-percent yield forms plus the guide38.2 debt-adjusted exposure example. No issuer, exchange, receipt market, private alpha, or observed data.",
+    "guide_sections": ["10.4", "30.2", "30.11", "Q121-05.W03", "37", "38.2", "38.8", "40", "42", "43"],
+    "profile_scope": "Generic distribution, rebase and fixed-unit/share-rate primitives v1. Every label is freely renameable; no ticker-specific rule."
+  },
+  "numeric_contract": {
+    "intermediate_decimal_precision": 512,
+    "encoding": "All financial values are decimal strings; each growth/payment is a separate supplied event.",
+    "units": {"units": "receipt units", "ratio": "BASE per receipt", "base_cash_reward_claim_debt": "BASE units", "hedge_base": "signed BASE exposure of an actual linear hedge", "price": "QUOTE per BASE", "nav": "QUOTE", "delta_base": "BASE sensitivity to QUOTE/BASE spot price"},
+    "rounding_layer": "Distribution rounds BASE entitlement; rebase rounds receipt quantity; share-rate growth rounds BASE/receipt ratio. No other yield channel is added."
+  },
+  "valuation_contract": "At fixed supplied price100, NAV=(units*ratio+base_cash+reward_claim-base_debt)*100. Hedge price equals entry, so linear hedge UPL=0 and no full derivative notional enters NAV. Delta adds actual hedge_base to the same net underlying amount. Base debt includes principal plus accrued interest; claim and paid reward are alternative ownership states.",
+  "limitations": ["This is valuation/entitlement arithmetic on supplied actual positions, not hedge execution, margin eligibility or issuer calibration.", "All reference/native/rename/prefix checks are NOT_RUN. Future known-at revisions require the native actor-view harness.", "All growth examples are exactly on their declared grids. Equivalent NAV is conditional on the declared marks, no fees, no defaults, and equal economic entitlement."],
+  "cases": [
+    {
+      "case_id": "distribution_claim_then_two_partial_payments",
+      "kind": "yield",
+      "profile_id": "generic-distribution-v1",
+      "yield_model": "distribution",
+      "labels": {"receipt": "SYNTH-DIST", "underlying": "BASE", "reporting": "QUOTE"},
+      "rounding": "ROUND_HALF_EVEN",
+      "amount_quantum": "0.000001",
+      "unit_quantum": "0.000001",
+      "ratio_quantum": "0.000001",
+      "quote_per_base": "100",
+      "clock_contract": "Claim recognized at entitlement; neither requested nor delayed payment is spendable. Each actual payment consumes that same claim. No market bar is required.",
+      "hand_calculation": "Before:10+0.03-8.05=1.98 BASE value, NAV198; hedge-2.15 gives delta-0.17. Entitle0.20 BASE: NAV218 and delta+0.03. Pay0.08 then0.12: cash0.11 then0.23, claim0.12 then0; NAV218 and delta0.03 at each payment, no new income.",
+      "events": [
+        {"event_id": "distribution-entitlement", "economic_second": 86400, "sequence": 0, "kind": "growth", "period_yield_decimal": "0.02", "known_at_second": 86400, "before": {"units": "10", "ratio": "1", "base_cash": "0.03", "reward_claim": "0", "base_debt": "8.05", "hedge_base": "-2.15"}, "expected": {"units": "10", "ratio": "1", "base_cash": "0.03", "reward_claim": "0.20", "recognized_yield_base": "0.20", "payment_base": "0", "spendable_base": "0.03", "nav": "218", "nav_delta": "20", "delta_base": "0.03", "delta_change": "0.20"}},
+        {"event_id": "distribution-partial-payment", "economic_second": 172800, "sequence": 0, "kind": "payment", "paid_base": "0.08", "before": {"units": "10", "ratio": "1", "base_cash": "0.03", "reward_claim": "0.20", "base_debt": "8.05", "hedge_base": "-2.15"}, "expected": {"units": "10", "ratio": "1", "base_cash": "0.11", "reward_claim": "0.12", "recognized_yield_base": "0", "payment_base": "0.08", "spendable_base": "0.11", "nav": "218", "nav_delta": "0", "delta_base": "0.03", "delta_change": "0"}},
+        {"event_id": "distribution-remaining-payment", "economic_second": 259200, "sequence": 0, "kind": "payment", "paid_base": "0.12", "before": {"units": "10", "ratio": "1", "base_cash": "0.11", "reward_claim": "0.12", "base_debt": "8.05", "hedge_base": "-2.15"}, "expected": {"base_cash": "0.23", "reward_claim": "0", "recognized_yield_base": "0", "payment_base": "0.12", "spendable_base": "0.23", "nav": "218", "nav_delta": "0", "delta_base": "0.03", "delta_change": "0"}}
+      ]
+    },
+    {
+      "case_id": "rebase_changes_units_not_ratio_or_cash_reward",
+      "kind": "yield",
+      "profile_id": "generic-rebase-v1",
+      "yield_model": "rebase",
+      "labels": {"receipt": "SYNTH-REBASE", "underlying": "BASE", "reporting": "QUOTE"},
+      "rounding": "ROUND_HALF_EVEN",
+      "amount_quantum": "0.000001",
+      "unit_quantum": "0.000001",
+      "ratio_quantum": "0.000001",
+      "quote_per_base": "100",
+      "hand_calculation": "10 receipt units rebase by1.02 to10.2; ratio remains1, reward claim0, cash0.03. Net underlying2.18 gives NAV218; subtract hedge2.15 to get delta0.03. Adding a cash reward as well would double count20 QUOTE.",
+      "events": [
+        {"event_id": "rebase-entitlement", "economic_second": 86400, "sequence": 0, "kind": "growth", "period_yield_decimal": "0.02", "known_at_second": 86400, "before": {"units": "10", "ratio": "1", "base_cash": "0.03", "reward_claim": "0", "base_debt": "8.05", "hedge_base": "-2.15"}, "expected": {"units": "10.2", "ratio": "1", "base_cash": "0.03", "reward_claim": "0", "recognized_yield_base": "0.20", "payment_base": "0", "spendable_base": "0.03", "nav": "218", "nav_delta": "20", "delta_base": "0.03", "delta_change": "0.20"}},
+        {"event_id": "rebase-later-report-no-extra-yield", "economic_second": 172800, "sequence": 0, "kind": "valuation_only", "before": {"units": "10.2", "ratio": "1", "base_cash": "0.03", "reward_claim": "0", "base_debt": "8.05", "hedge_base": "-2.15"}, "expected": {"units": "10.2", "ratio": "1", "recognized_yield_base": "0", "payment_base": "0", "nav": "218", "nav_delta": "0", "delta_base": "0.03"}}
+      ]
+    },
+    {
+      "case_id": "fixed_units_share_rate_growth_and_residual_change",
+      "kind": "yield",
+      "profile_id": "generic-fixed-unit-share-rate-v1",
+      "yield_model": "share_rate",
+      "labels": {"receipt": "SYNTH-SHARE", "underlying": "BASE", "reporting": "QUOTE"},
+      "rounding": "ROUND_HALF_EVEN",
+      "amount_quantum": "0.000001",
+      "unit_quantum": "0.000001",
+      "ratio_quantum": "0.000001",
+      "quote_per_base": "100",
+      "hand_calculation": "Units stay10; ratio1->1.02 produces0.2 BASE yield, NAV218, delta0.03 with reward asset0.03, debt8.05 and hedge-2.15. Next known ratio update1.02->1.03 adds0.10 BASE valuation yield, NAV10 and delta0.10: resulting NAV228 and delta0.13. Neither update is a cash payment or hedge fill.",
+      "events": [
+        {"event_id": "share-rate-entitlement", "economic_second": 86400, "sequence": 0, "kind": "growth", "period_yield_decimal": "0.02", "known_at_second": 86400, "before": {"units": "10", "ratio": "1", "base_cash": "0.03", "reward_claim": "0", "base_debt": "8.05", "hedge_base": "-2.15"}, "expected": {"units": "10", "ratio": "1.02", "base_cash": "0.03", "reward_claim": "0", "recognized_yield_base": "0.2", "payment_base": "0", "spendable_base": "0.03", "nav": "218", "nav_delta": "20", "delta_base": "0.03", "delta_change": "0.2"}},
+        {"event_id": "share-rate-next-known-valuation", "economic_second": 172800, "sequence": 0, "kind": "ratio_update", "known_at_second": 172800, "new_ratio": "1.03", "before": {"units": "10", "ratio": "1.02", "base_cash": "0.03", "reward_claim": "0", "base_debt": "8.05", "hedge_base": "-2.15"}, "expected": {"units": "10", "ratio": "1.03", "base_cash": "0.03", "reward_claim": "0", "recognized_yield_base": "0.10", "payment_base": "0", "nav": "228", "nav_delta": "10", "delta_base": "0.13", "delta_change": "0.10"}}
+      ]
+    },
+    {
+      "case_id": "renamed_share_same_arithmetic",
+      "kind": "yield",
+      "profile_id": "generic-fixed-unit-share-rate-v1",
+      "yield_model": "share_rate",
+      "labels": {"receipt": "RECEIPT-RENAMED", "underlying": "TOKEN-X", "reporting": "TOKEN-Y"},
+      "rounding": "ROUND_HALF_EVEN",
+      "amount_quantum": "0.000001",
+      "unit_quantum": "0.000001",
+      "ratio_quantum": "0.000001",
+      "quote_per_base": "100",
+      "events": [
+        {"event_id": "renamed-share-entitlement", "economic_second": 86400, "sequence": 0, "kind": "growth", "period_yield_decimal": "0.02", "before": {"units": "10", "ratio": "1", "base_cash": "0.03", "reward_claim": "0", "base_debt": "8.05", "hedge_base": "-2.15"}, "expected": {"units": "10", "ratio": "1.02", "base_cash": "0.03", "reward_claim": "0", "recognized_yield_base": "0.2", "nav": "218", "nav_delta": "20", "delta_base": "0.03"}}
+      ]
+    }
+  ]
+}

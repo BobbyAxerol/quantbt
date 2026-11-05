@@ -11,35 +11,35 @@ use std::sync::Arc;
 fn error(message: impl std::fmt::Display) -> PyErr {
     PyValueError::new_err(message.to_string())
 }
-fn integer(value: &Bound<'_, PyAny>) -> PyResult<i64> {
+pub(crate) fn integer(value: &Bound<'_, PyAny>) -> PyResult<i64> {
     if value.is_instance_of::<PyBool>() {
         return Err(error("boolean is not an exact financial count/ID"));
     }
     value.extract()
 }
-fn int_attr(value: &Bound<'_, PyAny>, name: &str) -> PyResult<i64> {
+pub(crate) fn int_attr(value: &Bound<'_, PyAny>, name: &str) -> PyResult<i64> {
     integer(&value.getattr(name)?)
 }
-fn unsigned(value: i64) -> PyResult<u64> {
+pub(crate) fn unsigned(value: i64) -> PyResult<u64> {
     u64::try_from(value).map_err(error)
 }
-fn physical(value: i64) -> PyResult<AccountId> {
+pub(crate) fn physical(value: i64) -> PyResult<AccountId> {
     Ok(AccountId(u32::try_from(value).map_err(error)?))
 }
-fn currency(value: i64) -> PyResult<CurrencyId> {
+pub(crate) fn currency(value: i64) -> PyResult<CurrencyId> {
     Ok(CurrencyId(u16::try_from(value).map_err(error)?))
 }
-fn instrument(value: i64) -> PyResult<InstrumentId> {
+pub(crate) fn instrument(value: i64) -> PyResult<InstrumentId> {
     Ok(InstrumentId(u32::try_from(value).map_err(error)?))
 }
-fn exact(value: &Bound<'_, PyAny>, name: &str) -> PyResult<ExactDecimalV1> {
+pub(crate) fn exact(value: &Bound<'_, PyAny>, name: &str) -> PyResult<ExactDecimalV1> {
     value
         .getattr(name)?
         .extract::<String>()?
         .parse()
         .map_err(error)
 }
-fn ints(value: &Bound<'_, PyAny>) -> PyResult<Vec<i64>> {
+pub(crate) fn ints(value: &Bound<'_, PyAny>) -> PyResult<Vec<i64>> {
     value.try_iter()?.map(|v| integer(&v?)).collect()
 }
 fn optional_id(value: &Bound<'_, PyAny>, name: &str) -> PyResult<Option<u64>> {

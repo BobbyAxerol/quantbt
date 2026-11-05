@@ -1,0 +1,35 @@
+"""Immutable economic-event inputs for the shared native financial authority.
+
+No provider I/O, strategy execution or financial calculation occurs here.
+Payload units/kinds are versioned in docs/upgrades/q121-05/carry_contracts.md.
+"""
+from dataclasses import dataclass, field
+
+
+@dataclass(frozen=True, slots=True)
+class CarryEvent:
+    event_id: int
+    kind: str
+    payload: tuple[int, ...]
+    economic_at: int
+    available_at: int
+    source_id: int
+    source_sequence: int
+    rate: str = "0"
+    reference: str = "0"
+    law: str = "per_period"
+    received_at: int | None = None
+    microstep: int = 0
+    revision: int = 0
+    causes: tuple[int, ...] = ()
+    fees: tuple[tuple[int, int, int], ...] = ()
+
+
+@dataclass(frozen=True, slots=True)
+class CarryBundle:
+    events: tuple[CarryEvent, ...]
+    maximum_events: int = 100_000
+    max_events_per_timestamp: int = 1024
+    max_microstep: int = 64
+    correction_policy: str = "retain_observed_entitlement_v1"
+    schema_version: int = field(default=1, init=False)

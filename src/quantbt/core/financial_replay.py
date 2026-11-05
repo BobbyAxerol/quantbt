@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from typing import Any
+from .carry import CarryBundle
 
 
 @dataclass(frozen=True, slots=True)
@@ -92,6 +93,7 @@ class FinancialReplayRequest:
     admission: str = "recorded_fact"
     retention: str = "score"
     maximum_operations: int = 100_000
+    carry_bundle: CarryBundle | None = None
     schema_version: int = field(default=1, init=False)
 
 

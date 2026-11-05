@@ -320,6 +320,25 @@ impl FinancialAccountV1 {
     pub fn state(&self) -> &FinancialStateV1 {
         &self.state
     }
+    /// In-process financial checkpoint only. A fresh owner prevents committing
+    /// a preview from the original into the restored account (including ABA).
+    pub fn fork_checkpoint(&self) -> FinancialResult<Self> {
+        if self.poisoned { return Err(FinancialErrorV1::Poisoned); }
+        let mut copy = Self::new(Arc::clone(&self.plan), self.opening.clone(), self.retention)?;
+        copy.state = self.state.clone();
+        copy.history = self.history.clone();
+        copy.applied = self.applied.clone();
+        copy.source_applied = self.source_applied.clone();
+        copy.postings = self.postings.clone();
+        copy.position_postings = self.position_postings.clone();
+        copy.flows = self.flows.clone();
+        copy.discrepancies = self.discrepancies.clone();
+        copy.generation = self.generation;
+        copy.last_committed = self.last_committed;
+        copy.last_available_at = self.last_available_at;
+        copy.posting_count = self.posting_count;
+        Ok(copy)
+    }
     pub fn postings(&self) -> &[NativePostingV1] {
         &self.postings
     }

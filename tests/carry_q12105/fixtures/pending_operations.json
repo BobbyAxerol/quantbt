@@ -1,0 +1,74 @@
+{
+  "schema": "q12105.reference.v1",
+  "pack_id": "ADP-RECEIPT-Q12105-PENDING-SYNTHETIC",
+  "evidence_status": "EXPECTED_DATA_ONLY_TESTS_NOT_RUN",
+  "provenance": {
+    "classification": "PUBLIC_SYNTHETIC",
+    "source": "Hand-authored disjoint ownership snapshots following guide10.5/30.2/30.4/30.9; no real transfer network, receipt issuer, venue, private alpha, or private data.",
+    "guide_sections": ["9.5", "10.5", "30.2", "30.4", "30.9", "Q121-05.W04", "37-43"],
+    "profile_scope": "Generic delayed transfer/redemption v1. Submitted is not settled; fee is charged once; failure returns only actual remainder."
+  },
+  "numeric_contract": {
+    "intermediate_decimal_precision": 512,
+    "encoding": "All amounts are decimal strings; timestamps are synthetic integer seconds.",
+    "units": {"transfer_buckets": "BASE units", "receipt_buckets": "receipt units", "redemption_claim_and_payment": "BASE units", "base_per_receipt": "BASE per receipt", "quote_per_base": "QUOTE per BASE", "nav_conservation_residual": "QUOTE", "spend_shortfall": "units of the selected spend bucket"},
+    "rounding_layer": "Explicit fee already lies on the base quantum. All quantities, ratios and partial outputs are exact on their synthetic lattices."
+  },
+  "snapshot_contract": "Before and after are supplied facts, not instructions for another ledger. Each snapshot contains disjoint ownership buckets. Locked inventory contributes NAV until replaced by a claim; submitted claims replace inventory, never supplement it. A spend_request is an affordability probe only and does not debit the supplied after snapshot. conservation_residual=after_NAV-before_NAV+event_fee*price must be0.",
+  "limitations": ["Reference validates amounts, valuation and availability only; it does not execute a state machine, settle a transfer, enforce finality or prove native admission.", "Claims have face-value valuation, no haircut, no FX move, and no reward eligibility while pending. Redemption claim is fixed in BASE at acceptance, not revalued by a future receipt ratio.", "Native/public-route binding, failure handling, terminal retention and checkpoint/resume remain NOT_RUN."],
+  "cases": [
+    {
+      "case_id": "transfer_locked_in_transit_partial_terminal_pending",
+      "kind": "pending",
+      "profile_id": "generic-delayed-transfer-v1",
+      "operation_family": "transfer",
+      "source_account": "source-synthetic",
+      "destination_account": "destination-synthetic",
+      "valuation_scope": "Both accounts plus their single in-transit claim, counted once.",
+      "rounding": "ROUND_HALF_EVEN",
+      "amount_quantum": "0.01",
+      "quote_per_base": "1",
+      "terminal_policy": "MARK_ONLY_KEEP_CLAIM_23_NO_FORCED_SETTLEMENT",
+      "hand_calculation": "Start100. Lock40 leaves60 source-spendable, NAV100. Submission replaces locked40 with claim38 and fee2: NAV98. Deliver15: destination15, claim23, source60, NAV98. Destination cannot spend20: short5 despite aggregate NAV98. Terminal claim23 is retained, not credited to either wallet.",
+      "events": [
+        {"event_id": "transfer-request-lock40", "economic_second": 10, "sequence": 0, "operation_state": "LOCKED", "fee_base": "0", "before": {"source_available": "100", "source_locked": "0", "claim": "0", "destination_available": "0"}, "after": {"source_available": "60", "source_locked": "40", "claim": "0", "destination_available": "0"}, "spend_request": {"bucket": "source", "amount": "61"}, "expected": {"nav": "100", "nav_delta": "0", "spendable": {"source": "60", "destination": "0"}, "outstanding_claim_base": "0", "conservation_residual": "0", "spend_allowed": false, "shortfall": "1"}},
+        {"event_id": "transfer-submit-net-claim38", "economic_second": 20, "sequence": 0, "operation_state": "IN_TRANSIT", "fee_base": "2", "before": {"source_available": "60", "source_locked": "40", "claim": "0", "destination_available": "0"}, "after": {"source_available": "60", "source_locked": "0", "claim": "38", "destination_available": "0"}, "spend_request": {"bucket": "destination", "amount": "1"}, "expected": {"nav": "98", "nav_delta": "-2", "fee_base": "2", "spendable": {"source": "60", "destination": "0"}, "outstanding_claim_base": "38", "conservation_residual": "0", "spend_allowed": false, "shortfall": "1"}},
+        {"event_id": "transfer-deliver15", "economic_second": 86400, "sequence": 0, "operation_state": "PARTIALLY_SETTLED", "fee_base": "0", "before": {"source_available": "60", "source_locked": "0", "claim": "38", "destination_available": "0"}, "after": {"source_available": "60", "source_locked": "0", "claim": "23", "destination_available": "15"}, "spend_request": {"bucket": "destination", "amount": "15"}, "expected": {"nav": "98", "nav_delta": "0", "spendable": {"source": "60", "destination": "15"}, "outstanding_claim_base": "23", "conservation_residual": "0", "spend_allowed": true, "shortfall": "0"}},
+        {"event_id": "transfer-terminal-pending-not-spendable", "economic_second": 604800, "sequence": 0, "operation_state": "PENDING_CLAIM", "fee_base": "0", "before": {"source_available": "60", "source_locked": "0", "claim": "23", "destination_available": "15"}, "after": {"source_available": "60", "source_locked": "0", "claim": "23", "destination_available": "15"}, "spend_request": {"bucket": "destination", "amount": "20"}, "expected": {"nav": "98", "nav_delta": "0", "outstanding_claim_base": "23", "spendable": {"source": "60", "destination": "15"}, "conservation_residual": "0", "spend_allowed": false, "shortfall": "5"}}
+      ]
+    },
+    {
+      "case_id": "transfer_failed_remainder_does_not_refund_historical_fee",
+      "kind": "pending",
+      "profile_id": "generic-delayed-transfer-v1",
+      "operation_family": "transfer",
+      "rounding": "ROUND_HALF_EVEN",
+      "amount_quantum": "0.01",
+      "quote_per_base": "1",
+      "opening_state_mode": "SUPPLIED_SYNTHETIC_PARTIAL_SNAPSHOT",
+      "historical_fee_already_paid_base": "2",
+      "hand_calculation": "From prior partial state source60/destination15/claim23, failure returns23 only: source83/destination15/claim0. NAV98; historical fee2 is neither refunded nor expensed twice.",
+      "events": [
+        {"event_id": "transfer-failed-return23", "economic_second": 691200, "sequence": 0, "operation_state": "FAILED_REMAINDER_RETURNED", "fee_base": "0", "before": {"source_available": "60", "source_locked": "0", "claim": "23", "destination_available": "15"}, "after": {"source_available": "83", "source_locked": "0", "claim": "0", "destination_available": "15"}, "expected": {"nav": "98", "nav_delta": "0", "fee_base": "0", "outstanding_claim_base": "0", "spendable": {"source": "83", "destination": "15"}, "conservation_residual": "0"}}
+      ]
+    },
+    {
+      "case_id": "redemption_inventory_replaced_by_fixed_base_claim_partial_payment",
+      "kind": "pending",
+      "profile_id": "generic-fixed-claim-redemption-v1",
+      "operation_family": "redemption",
+      "rounding": "ROUND_HALF_EVEN",
+      "amount_quantum": "0.000001",
+      "base_per_receipt": "1.02",
+      "quote_per_base": "100",
+      "terminal_policy": "MARK_ONLY_KEEP_BASE_CLAIM_4.10",
+      "hand_calculation": "10 receipts at1.02 BASE and100 QUOTE/BASE are1020 QUOTE. Lock6 leaves4 spendable receipts, no spendable BASE. Acceptance removes locked6 and creates6*1.02-0.02=6.10 BASE claim; fee value2, NAV1018. Pay2 BASE: claim4.10, underlying available2, remaining receipts4 worth408 QUOTE; NAV408+410+200=1018. Spending3 BASE is blocked by shortfall1, not funded by the claim or receipt valuation.",
+      "events": [
+        {"event_id": "redeem-lock-six", "economic_second": 10, "sequence": 0, "operation_state": "LOCKED", "fee_base": "0", "before": {"receipt_available": "10", "receipt_locked": "0", "claim_base": "0", "underlying_available": "0"}, "after": {"receipt_available": "4", "receipt_locked": "6", "claim_base": "0", "underlying_available": "0"}, "spend_request": {"bucket": "underlying", "amount": "1"}, "expected": {"nav": "1020", "nav_delta": "0", "outstanding_claim_base": "0", "spendable": {"receipt": "4", "underlying": "0"}, "conservation_residual": "0", "spend_allowed": false, "shortfall": "1"}},
+        {"event_id": "redeem-accept-replace-inventory", "economic_second": 20, "sequence": 0, "operation_state": "PENDING_CLAIM", "fee_base": "0.02", "before": {"receipt_available": "4", "receipt_locked": "6", "claim_base": "0", "underlying_available": "0"}, "after": {"receipt_available": "4", "receipt_locked": "0", "claim_base": "6.10", "underlying_available": "0"}, "spend_request": {"bucket": "receipt", "amount": "5"}, "expected": {"nav": "1018", "nav_delta": "-2", "fee_base": "0.02", "outstanding_claim_base": "6.10", "spendable": {"receipt": "4", "underlying": "0"}, "conservation_residual": "0", "spend_allowed": false, "shortfall": "1"}},
+        {"event_id": "redeem-pay-two-base", "economic_second": 259200, "sequence": 0, "operation_state": "PARTIALLY_SETTLED", "fee_base": "0", "before": {"receipt_available": "4", "receipt_locked": "0", "claim_base": "6.10", "underlying_available": "0"}, "after": {"receipt_available": "4", "receipt_locked": "0", "claim_base": "4.10", "underlying_available": "2"}, "spend_request": {"bucket": "underlying", "amount": "2"}, "expected": {"nav": "1018", "nav_delta": "0", "outstanding_claim_base": "4.10", "spendable": {"receipt": "4", "underlying": "2"}, "conservation_residual": "0", "spend_allowed": true, "shortfall": "0"}},
+        {"event_id": "redeem-terminal-block-projected-spend", "economic_second": 604800, "sequence": 0, "operation_state": "PENDING_CLAIM", "fee_base": "0", "before": {"receipt_available": "4", "receipt_locked": "0", "claim_base": "4.10", "underlying_available": "2"}, "after": {"receipt_available": "4", "receipt_locked": "0", "claim_base": "4.10", "underlying_available": "2"}, "spend_request": {"bucket": "underlying", "amount": "3"}, "expected": {"nav": "1018", "nav_delta": "0", "outstanding_claim_base": "4.10", "spendable": {"receipt": "4", "underlying": "2"}, "conservation_residual": "0", "spend_allowed": false, "shortfall": "1"}}
+      ]
+    }
+  ]
+}
