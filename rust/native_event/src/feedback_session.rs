@@ -263,11 +263,11 @@ impl NativeFeedbackSessionCore {
     }
 
     fn runtime_status<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
-        let status = self
+        let session = self
             .session
             .as_ref()
-            .ok_or_else(|| PyRuntimeError::new_err("feedback session is closed"))?
-            .runtime_status();
+            .ok_or_else(|| PyRuntimeError::new_err("feedback session is closed"))?;
+        let status = session.runtime_status();
         let value = PyDict::new(py);
         value.set_item("schema", "quantbt.session_runtime_status.v1")?;
         value.set_item("epoch", status.epoch)?;
@@ -277,6 +277,9 @@ impl NativeFeedbackSessionCore {
         value.set_item("tentative_bar", status.tentative_bar)?;
         value.set_item("uncertain_bar", status.uncertain_bar)?;
         value.set_item("ready", status.ready)?;
+        value.set_item("equity", session.equity)?;
+        value.set_item("positions", session.positions.clone())?;
+        value.set_item("liquidated", session.liquidated)?;
         value.set_item("failure", status.failure.map(|error| error.to_string()))?;
         value.set_item(
             "checkpoint_scope",

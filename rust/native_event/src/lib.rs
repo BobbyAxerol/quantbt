@@ -13,6 +13,7 @@ mod qms_numeric;
 mod reactive_hot_loop;
 mod reactive_numeric;
 mod reactive_score;
+mod session_runtime;
 use reactive_numeric::{
     ReactiveCancellationTokenCore, ReactiveCandidateBatchContextV1,
     ReactiveCandidateBatchRunOutputCore, ReactiveCandidateBatchRunnerCore,
@@ -7727,7 +7728,7 @@ impl FullReactiveSessionCore {
                 codes_shape[0],
                 self.inner.output_mask,
             )
-            .map_err(pyo3::exceptions::PyValueError::new_err)?;
+            .map_err(|message| session_runtime::step_error(py, &self.inner, message))?;
         full_step_payload(py, result)
     }
 
@@ -7773,7 +7774,7 @@ impl FullReactiveSessionCore {
                 codes_shape[0],
                 mask,
             )
-            .map_err(pyo3::exceptions::PyValueError::new_err)?;
+            .map_err(|message| session_runtime::step_error(py, &self.inner, message))?;
         let changed_positions = self
             .inner
             .positions
@@ -7863,6 +7864,11 @@ impl FullReactiveSessionCore {
 
     fn engine_scan_counters(&self) -> (u64, u64, u64) {
         self.inner.engine_scan_counters()
+    }
+
+    /// Inspect committed/uncertain execution state without advancing the session.
+    fn runtime_status<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+        session_runtime::status_payload(py, &self.inner)
     }
 
     /// Cold-path reset/derived-account observability for reusable reactive

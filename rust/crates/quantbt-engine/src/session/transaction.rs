@@ -151,6 +151,9 @@ impl FullSession {
         }
         self.runtime.commit(transaction.bar);
         self.bar_transaction = None;
+        self.runtime
+            .ensure_ready()
+            .map_err(|error| error.to_string())?;
         Ok(())
     }
 

@@ -1083,12 +1083,15 @@ impl FullSession {
             || contract_sizes.len() != n_symbols
             || leverages.len() != n_symbols
             || fee_rates.len() != n_symbols
+            || !initial_capital.is_finite()
+            || !maintenance_ratio.is_finite()
+            || !slippage.is_finite()
             || initial_capital <= 0.0
             || maintenance_ratio < 0.0
             || slippage < 0.0
-            || contract_sizes.iter().any(|v| *v <= 0.0)
-            || leverages.iter().any(|v| *v <= 0.0)
-            || fee_rates.iter().any(|v| *v < 0.0)
+            || contract_sizes.iter().any(|v| !v.is_finite() || *v <= 0.0)
+            || leverages.iter().any(|v| !v.is_finite() || *v <= 0.0)
+            || fee_rates.iter().any(|v| !v.is_finite() || *v < 0.0)
         {
             return Err("invalid full-contract account or execution parameters".to_owned());
         }
@@ -2468,6 +2471,9 @@ impl FullSession {
                 if self.bar_transaction.is_none() {
                     self.runtime.commit(bar);
                 }
+                self.runtime
+                    .ensure_ready()
+                    .map_err(|error| error.to_string())?;
                 Ok(step)
             }
             Ok(Err(message)) => {
@@ -3427,6 +3433,9 @@ impl FullSession {
             output.liquidation_bar = step.liquidation_bar;
             output.liquidation_reason = step.liquidation_reason;
         }
+        self.runtime
+            .ensure_ready()
+            .map_err(|error| error.to_string())?;
         Ok(output)
     }
 
@@ -3611,6 +3620,7 @@ impl FullSession {
             );
             if let Err(error) = observation {
                 self.terminal_capture = None;
+                self.mark_output_incomplete(error.clone());
                 return Err(error);
             }
         }
@@ -3640,6 +3650,9 @@ impl FullSession {
             canceled_count: score.canceled_count,
             liquidated: score.liquidated,
         }));
+        self.runtime
+            .ensure_ready()
+            .map_err(|error| error.to_string())?;
         match requirements.profile {
             StaticOutputProfile::Score => Ok(NativeExecutionOutputV1::Score(score)),
             StaticOutputProfile::Compact => Ok(NativeExecutionOutputV1::Compact(Box::new(
@@ -3723,7 +3736,23 @@ impl FullSession {
         for bar in 0..n_bars {
             commands.clear();
             if bar > 0 {
-                command_provider(bar, self, &mut commands)?;
+                let supplied = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                    command_provider(bar, self, &mut commands)
+                }));
+                match supplied {
+                    Ok(Ok(())) => (),
+                    Ok(Err(error)) => {
+                        self.mark_output_incomplete(error.clone());
+                        return Err(error);
+                    }
+                    Err(_) => {
+                        let message =
+                            "native command provider panic contained; reset required".to_owned();
+                        self.runtime
+                            .fail(RuntimeErrorCodeV1::Panic, message.clone());
+                        return Err(message);
+                    }
+                }
                 command_count = command_count
                     .checked_add(commands.len())
                     .ok_or_else(|| "dynamic native command count overflow".to_owned())?;
@@ -3768,11 +3797,15 @@ impl FullSession {
             score.liquidated = step.liquidated;
             score.liquidation_bar = step.liquidation_bar;
             score.liquidation_reason = step.liquidation_reason;
-            metric_reducer.observe(
+            let observation = metric_reducer.observe(
                 self.timestamp_ns(bar),
                 step.equity,
                 self.gross_exposure(bar, step.equity),
-            )?;
+            );
+            if let Err(error) = observation {
+                self.mark_output_incomplete(error.clone());
+                return Err(error);
+            }
         }
         score.final_positions = self.positions.clone();
         score.metric_contract = self.metric_contract;
@@ -3809,6 +3842,9 @@ impl FullSession {
                 }))
             }
         };
+        self.runtime
+            .ensure_ready()
+            .map_err(|error| error.to_string())?;
         Ok((output, command_count))
     }
 }

@@ -72,6 +72,8 @@ pub(super) struct SessionRuntimeV1 {
     cancellation: CancellationHandleV1,
     deadline: Option<Instant>,
     uncertain_bar: Option<usize>,
+    #[cfg(test)]
+    interrupt_at_next_commit: bool,
 }
 
 impl Default for SessionRuntimeV1 {
@@ -83,6 +85,8 @@ impl Default for SessionRuntimeV1 {
             cancellation: CancellationHandleV1(Arc::new(AtomicBool::new(false))),
             deadline: None,
             uncertain_bar: None,
+            #[cfg(test)]
+            interrupt_at_next_commit: false,
         }
     }
 }
@@ -123,6 +127,14 @@ impl SessionRuntimeV1 {
     }
     pub(super) fn commit(&mut self, bar: usize) {
         self.committed_bar = Some(bar);
+        #[cfg(test)]
+        if self.interrupt_at_next_commit {
+            self.interrupt_at_next_commit = false;
+            self.cancellation.cancel();
+        }
+    }
+    pub(super) fn deadline(&self) -> Option<Instant> {
+        self.deadline
     }
     pub(super) fn uncertain(&mut self, bar: usize) {
         self.uncertain_bar = Some(bar);
@@ -142,6 +154,10 @@ impl SessionRuntimeV1 {
 }
 
 impl FullSession {
+    #[must_use]
+    pub fn deadline(&self) -> Option<Instant> {
+        self.runtime.deadline()
+    }
     #[must_use]
     pub fn cancellation_handle(&self) -> CancellationHandleV1 {
         self.runtime.cancellation.clone()
@@ -244,5 +260,39 @@ mod tests {
         assert_eq!(engine.positions, vec![0.]);
         assert!(engine.runtime_status().ready);
         assert_eq!(engine.runtime_status().committed_bar, Some(1));
+    }
+
+    #[test]
+    fn cancel_arriving_during_final_commit_cannot_publish_success() {
+        let mut engine = session();
+        engine.step(0, &[], &[], &[], 0).unwrap();
+        engine.runtime.interrupt_at_next_commit = true;
+        assert!(engine.step(1, &[], &[], &[], 0).is_err());
+        let status = engine.runtime_status();
+        assert_eq!(status.committed_bar, Some(1));
+        assert_eq!(status.next_bar, 2);
+        assert_eq!(status.failure.unwrap().code, RuntimeErrorCodeV1::Canceled);
+        assert_eq!(engine.equity, 20_000.);
+    }
+
+    #[test]
+    fn cancel_arriving_during_explicit_commit_does_not_reopen_or_rollback_transaction() {
+        let mut engine = session();
+        engine.step(0, &[], &[], &[], 0).unwrap();
+        engine.begin_bar_transaction(1).unwrap();
+        let mut codes = [0; CODE_WIDTH];
+        codes[2] = 1;
+        codes[6] = 123;
+        codes[7..11].fill(-1);
+        engine.step(1, &codes, &[1., 0., 0.], &[-1], 1).unwrap();
+        engine.runtime.interrupt_at_next_commit = true;
+        assert!(engine.commit_bar_transaction().is_err());
+        let status = engine.runtime_status();
+        assert_eq!(status.committed_bar, Some(1));
+        assert_eq!(status.tentative_bar, None);
+        assert_eq!(status.failure.unwrap().code, RuntimeErrorCodeV1::Canceled);
+        assert_eq!(engine.positions, vec![1.]);
+        assert_eq!(engine.equity, 20_000.);
+        assert!(engine.abort_bar_transaction().is_err());
     }
 }

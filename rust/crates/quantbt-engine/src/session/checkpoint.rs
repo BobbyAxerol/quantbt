@@ -134,8 +134,12 @@ impl FullSession {
                 message: "checkpoint requires the same immutable market, economics, caller codec and a pristine target".to_owned(),
                 committed_bar: status.committed_bar });
         }
+        let target_reset_count = self.session_reset_count;
+        let target_deadline = self.runtime.deadline();
         checkpoint.state.restore(self);
+        self.session_reset_count = target_reset_count;
         self.runtime.restore_watermark(checkpoint.committed_bar);
+        self.set_deadline(target_deadline);
         Ok(checkpoint.caller.clone())
     }
 }

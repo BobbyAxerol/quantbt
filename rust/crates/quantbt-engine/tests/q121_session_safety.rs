@@ -1,4 +1,6 @@
+use quantbt_domain::commands::LegacyCommandTapeV4;
 use quantbt_domain::ids::TimestampNs;
+use quantbt_engine::StaticOutputProfile;
 use quantbt_engine::session::causal_clock::{
     ActorV1, ClockConfigV1, ClockEventV1, ClockInstantV1, ClockPhaseV1, EventIdV1, EventTimesV1,
     PhasePolicyIdV1, SourceIdV1,
@@ -269,4 +271,148 @@ fn same_owner_checkpoint_retains_pending_events_and_transaction_retry_restores_c
     original.reset();
     assert_eq!(original.causal_clock().unwrap().pending_len(), 0);
     assert!(original.causal_clock().unwrap().frontier().is_none());
+}
+
+#[test]
+fn post_commit_reducer_failure_preserves_financial_facts_and_poisons_static_and_dynamic() {
+    let tape = Arc::new(
+        FullMarketData::new(
+            vec![0, 2, 1, 3],
+            vec![100.; 4],
+            vec![100.; 4],
+            vec![100.; 4],
+            vec![100.; 4],
+            vec![100.; 4],
+            vec![0.; 4],
+            vec![false; 4],
+            1,
+        )
+        .unwrap(),
+    );
+    let mut codes = [0; CODE_WIDTH];
+    codes[2] = 1;
+    codes[6] = 123;
+    codes[7..11].fill(-1);
+    let commands = LegacyCommandTapeV4 {
+        offsets_by_bar: &[0, 0, 1, 1, 1],
+        codes: &codes,
+        values: &[2., 0., 0.],
+        expiry: &[-1],
+        n_bars: 4,
+    }
+    .translate(1)
+    .unwrap();
+    for dynamic in [false, true] {
+        let mut engine = session(tape.clone());
+        let result = if dynamic {
+            engine
+                .run_typed_dynamic_output_v1(StaticOutputProfile::Audit, |bar, _, out| {
+                    out.extend_from_slice(commands.commands_at(bar));
+                    Ok(())
+                })
+                .map(|_| ())
+        } else {
+            engine.run_typed_audit_v1(&commands).map(|_| ())
+        };
+        assert!(result.is_err());
+        assert_eq!(engine.runtime_status().committed_bar, Some(2));
+        assert_eq!(
+            engine.runtime_status().failure.unwrap().code,
+            RuntimeErrorCodeV1::OutputIncomplete
+        );
+        assert_eq!(engine.positions, vec![2.]);
+        assert_eq!(engine.equity, 19_999.92);
+        assert!(
+            engine
+                .checkpoint_session(CallerStateV1::new("test.v1".into(), vec![]).unwrap())
+                .is_err()
+        );
+        assert!(engine.step(3, &[], &[], &[], 0).is_err());
+    }
+}
+
+#[test]
+fn command_provider_failure_or_panic_does_not_authorize_resume_or_retry() {
+    for panic in [false, true] {
+        let mut engine = session(market());
+        let result = engine.run_typed_dynamic_output_v1(StaticOutputProfile::Score, |_, _, _| {
+            if panic {
+                panic!("fault at provider boundary");
+            }
+            Err("fault at provider boundary".to_owned())
+        });
+        assert!(result.is_err());
+        assert!(!engine.runtime_status().ready);
+        assert_eq!(engine.runtime_status().committed_bar, Some(0));
+        assert_eq!(engine.equity, 20_000.);
+    }
+}
+
+#[test]
+fn checkpoint_restore_preserves_target_lifetime_and_operational_deadline() {
+    let tape = market();
+    let mut original = session(tape.clone());
+    run(&mut original, 0, false);
+    let snap = original
+        .checkpoint_session(CallerStateV1::new("test.v1".into(), vec![]).unwrap())
+        .unwrap();
+    let mut target = session(tape);
+    for _ in 0..5 {
+        target.reset();
+    }
+    let end = Instant::now() + std::time::Duration::from_secs(60);
+    target.set_deadline(Some(end));
+    target.restore_session(&snap, "test.v1").unwrap();
+    assert_eq!(target.session_reset_count(), 5);
+    assert_eq!(target.runtime_status().epoch, 6);
+    assert_eq!(target.deadline(), Some(end));
+    run(&mut target, 1, false);
+}
+
+#[test]
+fn nonfinite_account_seed_parameters_fail_before_session_creation() {
+    for bad in [f64::NAN, f64::INFINITY, f64::NEG_INFINITY] {
+        assert!(
+            FullSession::new(
+                market(),
+                vec![1.],
+                vec![bad],
+                vec![0.],
+                20_000.,
+                0.,
+                0.,
+                false
+            )
+            .is_err()
+        );
+        assert!(
+            FullSession::new(
+                market(),
+                vec![bad],
+                vec![1.],
+                vec![0.],
+                20_000.,
+                0.,
+                0.,
+                false
+            )
+            .is_err()
+        );
+        assert!(
+            FullSession::new(
+                market(),
+                vec![1.],
+                vec![1.],
+                vec![bad],
+                20_000.,
+                0.,
+                0.,
+                false
+            )
+            .is_err()
+        );
+        assert!(
+            FullSession::new(market(), vec![1.], vec![1.], vec![0.], bad, 0., 0., false).is_err()
+        );
+    }
 }
