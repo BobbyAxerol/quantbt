@@ -35,3 +35,17 @@ def test_generic_context_has_owned_immutable_visible_row_after_copy_or_pickle(tr
             owner = owner.base
         assert isinstance(owner, bytes)
         assert len(owner) == array.nbytes
+
+
+@pytest.mark.parametrize("backend", ["python", "rust"])
+def test_public_generic_context_reports_visible_snapshot_copy_bytes(backend):
+    from quantbt import QuantBTEndpoint
+    class Idle:
+        def on_bar_close(self, context): return ()
+    index = pd.date_range("2024-01-01", periods=5, freq="h", tz="UTC")
+    frame = pd.DataFrame({"open":100., "high":101., "low":99., "close":100., "volume":100.}, index=index)
+    result = QuantBTEndpoint.native_event_strategy(initial_capital=20_000., use_funding=False,
+        native_backend=backend, report_level="minimal", reactive_runtime="legacy_python_loop").simulate(
+            data=frame, symbols=["X"], strategy=Idle())
+    counters = result.metadata["execution_counters"]
+    assert counters["context_market_snapshot_copy_bytes"] == counters["contexts_materialized"] * 40

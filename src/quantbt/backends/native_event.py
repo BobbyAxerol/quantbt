@@ -1187,6 +1187,9 @@ class _NativeEventReactiveSession:
         materialized = int(self._timestamp_materialization_counter[0])
         self.execution_counters["timestamp_objects_materialized"] = materialized
         self.execution_counters["timestamp_objects_materialized_during_run"] = materialized
+        self.execution_counters["context_market_snapshot_copy_bytes"] = (
+            int(self.execution_counters["contexts_materialized"]) * len(self.symbols) * 5 * 8
+        )
 
     def _process_single_bar(self, bar: int) -> None:
         if self.liquidated:

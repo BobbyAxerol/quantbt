@@ -3023,6 +3023,11 @@ class RustReactiveSessionAdapter:
         self.fills_by_bar.clear()
         self.events_by_bar.clear()
 
+    def finalize_context_observability(self) -> None:
+        self.execution_counters["context_market_snapshot_copy_bytes"] = (
+            int(self.execution_counters["contexts_materialized"]) * len(self.symbols) * 5 * 8
+        )
+
     def context(self, bar: int) -> NativeStrategyContext:
         self.process_bar(bar)
         self.execution_counters["contexts_materialized"] += 1
