@@ -1,0 +1,67 @@
+"""Use only two retained test libraries without importing a secondary environment."""
+from __future__ import annotations
+
+import base64
+import csv
+import hashlib
+import importlib.abc
+import importlib.machinery
+import json
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[2]
+SITE = ROOT / ".maturin/qms08/release-regression-v1/lib/python3.12/site-packages"
+LANE = ROOT / ".maturin/q121-03/attempt-001"
+LIBRARIES = {"hypothesis": "6.168.3", "sortedcontainers": "2.4.0"}
+HELPERS = {"_hypothesis_globals", "_hypothesis_pytestplugin", "_hypothesis_ftz_detector"}
+
+
+class TestLibraryFinder(importlib.abc.MetaPathFinder):
+    def find_spec(self, fullname, path=None, target=None):
+        if path is None and (fullname in LIBRARIES or fullname in HELPERS):
+            return importlib.machinery.PathFinder.find_spec(fullname, [str(SITE)])
+        return None
+
+
+def verify():
+    pins = {}
+    for name, version in LIBRARIES.items():
+        metadata = SITE / f"{name}-{version}.dist-info"
+        with (metadata / "RECORD").open(newline="") as stream:
+            for relative, encoded, _size in csv.reader(stream):
+                path = SITE / relative
+                allowed_helper = name == "hypothesis" and relative in {helper+".py" for helper in HELPERS}
+                if not encoded or not (relative.startswith(name+"/") or relative.startswith(metadata.name+"/") or allowed_helper):
+                    continue
+                algorithm, expected = encoded.split("=", 1)
+                if algorithm != "sha256" or path.is_symlink() or not path.is_file():
+                    raise ValueError("retained test library has an unsupported record")
+                actual = hashlib.sha256(path.read_bytes()).digest()
+                if base64.urlsafe_b64encode(actual).decode().rstrip("=") != expected:
+                    raise ValueError(f"retained test library changed: {relative}")
+                pins[str(path.relative_to(ROOT))] = actual.hex()
+        if not any(key.startswith(str((SITE/name).relative_to(ROOT))+"/") for key in pins):
+            raise ValueError("empty test library witness")
+    receipt = {"schema": "quantbt.q12103.offline_test_libraries.v1", "versions": LIBRARIES,
+        "files": pins, "policy": "NAME_RESTRICTED_RETAINED_TEST_ONLY_NO_ENVIRONMENT_INSTALL"}
+    receipt_path = LANE / "offline-test-libraries-v2.json"
+    if receipt_path.exists():
+        if json.loads(receipt_path.read_text()) != receipt:
+            raise ValueError("test library pins changed between runs")
+    else:
+        with receipt_path.open("x") as stream:
+            json.dump(receipt, stream, sort_keys=True, indent=2)
+            stream.write("\n")
+
+
+def main():
+    verify()
+    sys.meta_path.insert(0, TestLibraryFinder())
+    import pytest
+    return pytest.main(["-p", "_hypothesis_pytestplugin", "--hypothesis-seed=731",
+                        "-p", "no:cacheprovider", *sys.argv[1:]])
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

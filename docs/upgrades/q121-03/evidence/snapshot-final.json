@@ -1,0 +1,29 @@
+{
+  "child_high_water_rss_bytes": 302751744,
+  "command": [
+    "/root/bobby/pool_alpha/.venv/bin/python",
+    "-B",
+    "tools/q121_runtime/pytest_runner.py",
+    "-q",
+    "tests/native_event/test_q12103_context_snapshot.py",
+    "tests/native_event/test_reactive_callback_contract.py",
+    "tests/native_event/test_reactive_accounting_parity.py",
+    "tests/native_event/test_reactive_lifecycle_parity.py",
+    "tests/test_perf_03_reactive_boundary.py",
+    "--basetemp",
+    ".maturin/q121-03/attempt-001/scratch/pytest/snapshot-final",
+    "--junitxml",
+    ".maturin/q121-03/attempt-001/snapshot-final.xml"
+  ],
+  "exit_code": 0,
+  "log_sha256": "cd76e34b5ef9b22c8c260232d0ca884d7044823a8b202c6b965f6324230ffc71",
+  "observed_tree_peak_rss_bytes": 296607744,
+  "publication": "NOT_AUTHORIZED",
+  "schema": "quantbt.q12103.command.v1",
+  "source_pins_sha256": "40dee4b2094f7f5c2a5c46bac0a444ac78537d0395bc1578214886db4a09e764",
+  "source_scope": "RUST_PYTHON_TESTS_TOOLS",
+  "source_unchanged": true,
+  "status": "PASS",
+  "stop_reason": null,
+  "wall_seconds": 8.316049057990313
+}

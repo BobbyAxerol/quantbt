@@ -1,0 +1,108 @@
+"""Host-verified cleanup of only the registered Q121-03 reproducible scratch."""
+from __future__ import annotations
+import argparse
+from datetime import datetime, timezone
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+
+ROOT = Path(__file__).resolve().parents[2]
+LANE = ROOT / ".maturin/q121-03/attempt-001"
+NAMES = ("cargo", "pytest", "numba", "hypothesis", "native-import", "native-import-v2", "native-import-v3")
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def save(path, value):
+    with path.open("x") as stream:
+        json.dump(value, stream, indent=2, sort_keys=True, allow_nan=False)
+        stream.write("\n")
+
+
+def protected():
+    names = subprocess.check_output(["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z", "--",
+        "src", "rust", "tests/contracts", "tests/native_event", "tools/q121_runtime", "AGENTS.md", "pyproject.toml", "uv.lock"], cwd=ROOT).decode().split("\0")
+    paths = {ROOT/name for name in names if name and (ROOT/name).is_file()}
+    paths.update(path for path in LANE.rglob("*") if path.is_file() and not path.is_relative_to(LANE/"scratch"))
+    paths.update(ROOT/path for path in (
+        "upgrade/QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md",
+        "upgrade/QUANTBT_HISTORICAL_DATA_REQUIREMENTS_ARB_EXECUTION_V1_VI.md",
+        ".maturin/release120-20261023/public-core/quantbt_engine-1.2.0-py3-none-any.whl",
+        ".maturin/release120-20261023/public-native/quantbt_native-0.4.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    ))
+    library = json.loads((LANE/"offline-test-libraries-v2.json").read_text())
+    for name, expected in library["files"].items():
+        if digest(ROOT/name) != expected: raise ValueError("borrowed test library changed")
+        paths.add(ROOT/name)
+    return {str(path.relative_to(ROOT)): digest(path) for path in sorted(paths)}
+
+
+def host_owners(roots):
+    if Path("/proc/1/comm").read_text().strip() != "systemd":
+        raise ValueError("host PID visibility required; sandbox PID view is insufficient")
+    busy, checked = [], 0
+    for process in Path("/proc").iterdir():
+        if not process.name.isdigit() or int(process.name) == os.getpid(): continue
+        try:
+            checked += 1
+            text = (process/"cmdline").read_bytes().replace(b"\0", b" ").decode(errors="replace")
+            maps = (process/"maps").read_text()
+            links = []
+            for path in [process/"cwd", *(process/"fd").iterdir()]:
+                try: links.append(os.readlink(path))
+                except FileNotFoundError: pass
+            if any(str(root) in text or str(root) in maps or any(str(root) in link for link in links) for root in roots):
+                busy.append(int(process.name))
+        except (FileNotFoundError, ProcessLookupError): pass
+        except PermissionError as error:
+            raise ValueError(f"host owner visibility incomplete for PID{process.name}") from error
+    return checked, busy
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--execute", action="store_true")
+    args = parser.parse_args()
+    if (LANE/"cleanup.json").exists(): raise ValueError("cleanup receipt exists; do not overwrite")
+    roots = [LANE/"scratch"/name for name in NAMES]
+    for path in roots:
+        if path.is_symlink() or path.resolve() != path:
+            raise ValueError("unreviewed/symlinked cleanup root")
+        subprocess.run(["git", "check-ignore", "-q", str(path.relative_to(ROOT))], cwd=ROOT, check=True)
+    expected = json.loads((ROOT/"docs/upgrades/q121-03/test_execution_plan.json").read_text())["scratch_inventory"]
+    if {str(path.relative_to(ROOT)) for path in roots} != set(expected):
+        raise ValueError("registered scratch inventory differs")
+    pins = protected()
+    save(LANE/"cleanup-protected-pins.json", pins)
+    checked, busy = host_owners(roots)
+    if busy: raise ValueError(f"scratch owners still active: {busy}")
+    before = os.statvfs(ROOT)
+    removed = []
+    if args.execute:
+        for path in roots:
+            if path.exists():
+                shutil.rmtree(path)
+                removed.append(str(path.relative_to(ROOT)))
+    mismatches = [name for name, sha in pins.items() if not (ROOT/name).is_file() or digest(ROOT/name) != sha]
+    after = os.statvfs(ROOT)
+    result = {"schema": "quantbt.q12103.cleanup.v1", "captured_utc": datetime.now(timezone.utc).isoformat(),
+        "executed": args.execute, "host_pid1": "systemd", "host_pids_checked": checked, "busy_owners": busy,
+        "removed_paths": removed, "protected_files": len(pins), "protected_mismatches": mismatches,
+        "source_unchanged": not mismatches,
+        "before_available_bytes": before.f_bavail*before.f_frsize, "after_available_bytes": after.f_bavail*after.f_frsize,
+        "observed_free_bytes_delta": after.f_bavail*after.f_frsize-before.f_bavail*before.f_frsize,
+        "after_free_inodes": after.f_favail,
+        "status": "PASS" if args.execute and not mismatches and not busy else "NOT_EXECUTED_OR_FAILED",
+        "preserved": "all source, artifacts, receipts, existing environments/offline libraries, private data and unrelated services",
+        "delegates_closed": ["01a1acb2-1be2-7740-845a-94c954a69a69", "01a1acb2-1c50-73a0-881b-d4eb07d917aa"]}
+    save(LANE/"cleanup.json", result)
+    print(json.dumps(result, sort_keys=True))
+    return 0 if result["status"] == "PASS" else 1
+
+
+if __name__ == "__main__": raise SystemExit(main())

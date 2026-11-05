@@ -1,0 +1,23 @@
+{
+  "child_high_water_rss_bytes": 330002432,
+  "command": [
+    "/root/bobby/pool_alpha/.venv/bin/python",
+    "-B",
+    "tools/q121_runtime/probe.py",
+    "--name",
+    "costsfinal",
+    "--candidate-revision",
+    "3"
+  ],
+  "exit_code": 0,
+  "log_sha256": "eec716126f0c1e724c92430bee17acb85d2f09d38d16430fe792878f956d6cfd",
+  "observed_tree_peak_rss_bytes": 680148992,
+  "publication": "NOT_AUTHORIZED",
+  "schema": "quantbt.q12103.command.v1",
+  "source_pins_sha256": "2767e0bc455ce5fb648b641fada974bb4edc952da8af3ae5d06915caff6055ef",
+  "source_scope": "RUST_PYTHON_TESTS_TOOLS",
+  "source_unchanged": true,
+  "status": "PASS",
+  "stop_reason": null,
+  "wall_seconds": 729.9937429749989
+}

@@ -1,0 +1,500 @@
+{
+  "approved_pair": {
+    "core": "1.2.1",
+    "native": "0.4.4"
+  },
+  "artifact_scope": "isolated local0.4.3 filename candidate by exact hash; no release qualification",
+  "branch": "feat/v1.2.1-economics-apf",
+  "captured_at": "2026-11-06T01:51:12.535605+07:00",
+  "cleanup": {
+    "after_available_bytes": 16268533760,
+    "after_free_inodes": 6227438,
+    "before_available_bytes": 15932563456,
+    "busy_owners": [],
+    "captured_utc": "2026-11-05T18:51:07.779713+00:00",
+    "delegates_closed": [
+      "01a1acb2-1be2-7740-845a-94c954a69a69",
+      "01a1acb2-1c50-73a0-881b-d4eb07d917aa"
+    ],
+    "executed": true,
+    "host_pid1": "systemd",
+    "host_pids_checked": 160,
+    "observed_free_bytes_delta": 335970304,
+    "preserved": "all source, artifacts, receipts, existing environments/offline libraries, private data and unrelated services",
+    "protected_files": 797,
+    "protected_mismatches": [],
+    "removed_paths": [
+      ".maturin/q121-03/attempt-001/scratch/cargo",
+      ".maturin/q121-03/attempt-001/scratch/pytest",
+      ".maturin/q121-03/attempt-001/scratch/numba",
+      ".maturin/q121-03/attempt-001/scratch/hypothesis",
+      ".maturin/q121-03/attempt-001/scratch/native-import",
+      ".maturin/q121-03/attempt-001/scratch/native-import-v2",
+      ".maturin/q121-03/attempt-001/scratch/native-import-v3"
+    ],
+    "schema": "quantbt.q12103.cleanup.v1",
+    "source_unchanged": true,
+    "status": "PASS"
+  },
+  "closed_findings": [
+    "generic writable/shared row views and copy/pickle",
+    "batch context mutable arrays",
+    "late cancellation and poison diagnostics",
+    "staged command partial ingest/discard",
+    "reset token lifetime",
+    "capacity release erasing scheduled commands",
+    "postcommit reducer/provider errors",
+    "final ordinary and explicit-transaction interrupt checks",
+    "target checkpoint reset/deadline metadata",
+    "nonfinite account seed parameters",
+    "legacy FFI committed/uncertain status",
+    "stale public API inventory"
+  ],
+  "commands": {
+    "cost-final": {
+      "child_high_water_rss_bytes": 330002432,
+      "command": [
+        "/root/bobby/pool_alpha/.venv/bin/python",
+        "-B",
+        "tools/q121_runtime/probe.py",
+        "--name",
+        "costsfinal",
+        "--candidate-revision",
+        "3"
+      ],
+      "exit_code": 0,
+      "log_sha256": "eec716126f0c1e724c92430bee17acb85d2f09d38d16430fe792878f956d6cfd",
+      "observed_tree_peak_rss_bytes": 680148992,
+      "publication": "NOT_AUTHORIZED",
+      "schema": "quantbt.q12103.command.v1",
+      "source_pins_sha256": "2767e0bc455ce5fb648b641fada974bb4edc952da8af3ae5d06915caff6055ef",
+      "source_scope": "RUST_PYTHON_TESTS_TOOLS",
+      "source_unchanged": true,
+      "status": "PASS",
+      "stop_reason": null,
+      "wall_seconds": 729.9937429749989
+    },
+    "final-targeted": {
+      "child_high_water_rss_bytes": 419344384,
+      "command": [
+        "/root/bobby/pool_alpha/.venv/bin/python",
+        "-B",
+        "tools/q121_runtime/pytest_runner.py",
+        "-q",
+        "tests/contracts",
+        "tests/native_event/test_q12103_ffi.py",
+        "tests/native_event/test_q12103_checkpoint.py",
+        "tests/native_event/test_q12103_context_snapshot.py",
+        "tests/native_event/test_q12103_legacy_status.py",
+        "tests/mode5/test_transactional_feedback.py",
+        "tests/test_perf_03_reactive_boundary.py",
+        "tests/test_acc01_event_vectorized.py",
+        "tests/test_acc01_clocks_funding.py",
+        "--basetemp",
+        ".maturin/q121-03/attempt-001/scratch/pytest/final-targeted",
+        "--junitxml",
+        ".maturin/q121-03/attempt-001/final-targeted.xml"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e7c3d8f1f26437e04cde1eaa10e9dabcac88aba9394a4fb8372dd4e4e77e5596",
+      "observed_tree_peak_rss_bytes": 491933696,
+      "publication": "NOT_AUTHORIZED",
+      "schema": "quantbt.q12103.command.v1",
+      "source_pins_sha256": "caa3a8bf122ce7f476701a83e69cf2fe6d169c25d061a2caac9cdc251adba1ed",
+      "source_scope": "RUST_PYTHON_TESTS_TOOLS",
+      "source_unchanged": true,
+      "status": "PASS",
+      "stop_reason": null,
+      "wall_seconds": 44.85486314701848
+    },
+    "nativebuild-003": {
+      "child_high_water_rss_bytes": 706072576,
+      "command": [
+        "/root/bobby/pool_alpha/.venv/bin/python",
+        "-m",
+        "maturin",
+        "build",
+        "--release",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "rust/native_event/Cargo.toml",
+        "--out",
+        ".maturin/q121-03/attempt-001/native-wheel-v3",
+        "--interpreter",
+        "/root/bobby/pool_alpha/.venv/bin/python",
+        "--compatibility",
+        "linux"
+      ],
+      "exit_code": 0,
+      "log_sha256": "5f9f965387d5c8f9f6e5d18178f0eb617a1c04543cd1ad300a87a77f0826c9f8",
+      "observed_tree_peak_rss_bytes": 47611904,
+      "publication": "NOT_AUTHORIZED",
+      "schema": "quantbt.q12103.command.v1",
+      "source_pins_sha256": "b4def6da71397e7f8e3d31c729b2cc05d293d36146d76c7d05043af17b756123",
+      "source_scope": "RUST_ONLY",
+      "source_unchanged": true,
+      "status": "PASS",
+      "stop_reason": null,
+      "wall_seconds": 83.46705926500726
+    },
+    "regression-004": {
+      "child_high_water_rss_bytes": 568131584,
+      "command": [
+        "/root/bobby/pool_alpha/.venv/bin/python",
+        "-B",
+        "tools/q121_runtime/pytest_runner.py",
+        "-q",
+        "tests/native_event",
+        "tests/test_phase62_reactive_numeric_coruntime.py",
+        "tests/test_phase63_sparse_block_reactive.py",
+        "tests/test_perf_02_session_reuse.py",
+        "tests/test_perf_03_reactive_boundary.py",
+        "tests/test_phase75_reactive_scalar_retention.py",
+        "tests/test_phase76_reactive_wfo.py",
+        "tests/mode5/test_transactional_feedback.py",
+        "--basetemp",
+        ".maturin/q121-03/attempt-001/scratch/pytest/regression-004",
+        "--junitxml",
+        ".maturin/q121-03/attempt-001/regression-004.xml"
+      ],
+      "exit_code": 0,
+      "log_sha256": "619828b1b680d0990bbd4d51604e50ffc17bab57fbd18f4645118e6a0827158c",
+      "observed_tree_peak_rss_bytes": 608247808,
+      "publication": "NOT_AUTHORIZED",
+      "schema": "quantbt.q12103.command.v1",
+      "source_pins_sha256": "3eda5a6263a5922284893b7090e4347b096713773fb6283841bf021cb6c6a8c3",
+      "source_scope": "RUST_PYTHON_TESTS_TOOLS",
+      "source_unchanged": true,
+      "status": "PASS",
+      "stop_reason": null,
+      "wall_seconds": 250.80321459501283
+    },
+    "rust-final": {
+      "child_high_water_rss_bytes": 326586368,
+      "command": [
+        "cargo",
+        "test",
+        "--manifest-path",
+        "rust/Cargo.toml",
+        "--offline",
+        "--locked",
+        "-p",
+        "quantbt-engine",
+        "-p",
+        "quantbt-domain",
+        "-p",
+        "quantbt-execution",
+        "-p",
+        "quantbt-batch",
+        "-p",
+        "quantbt-portfolio",
+        "-p",
+        "quantbt-package",
+        "-p",
+        "quantbt-strategy-ir",
+        "--",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "log_sha256": "fd844b6603ded8becfa61222385900c411b1dc92b8784f76ee07a6ee2bfdab4c",
+      "observed_tree_peak_rss_bytes": 121503744,
+      "publication": "NOT_AUTHORIZED",
+      "schema": "quantbt.q12103.command.v1",
+      "source_pins_sha256": "b4def6da71397e7f8e3d31c729b2cc05d293d36146d76c7d05043af17b756123",
+      "source_scope": "RUST_ONLY",
+      "source_unchanged": true,
+      "status": "PASS",
+      "stop_reason": null,
+      "wall_seconds": 27.90505319897784
+    },
+    "snapshot-final": {
+      "child_high_water_rss_bytes": 302751744,
+      "command": [
+        "/root/bobby/pool_alpha/.venv/bin/python",
+        "-B",
+        "tools/q121_runtime/pytest_runner.py",
+        "-q",
+        "tests/native_event/test_q12103_context_snapshot.py",
+        "tests/native_event/test_reactive_callback_contract.py",
+        "tests/native_event/test_reactive_accounting_parity.py",
+        "tests/native_event/test_reactive_lifecycle_parity.py",
+        "tests/test_perf_03_reactive_boundary.py",
+        "--basetemp",
+        ".maturin/q121-03/attempt-001/scratch/pytest/snapshot-final",
+        "--junitxml",
+        ".maturin/q121-03/attempt-001/snapshot-final.xml"
+      ],
+      "exit_code": 0,
+      "log_sha256": "cd76e34b5ef9b22c8c260232d0ca884d7044823a8b202c6b965f6324230ffc71",
+      "observed_tree_peak_rss_bytes": 296607744,
+      "publication": "NOT_AUTHORIZED",
+      "schema": "quantbt.q12103.command.v1",
+      "source_pins_sha256": "40dee4b2094f7f5c2a5c46bac0a444ac78537d0395bc1578214886db4a09e764",
+      "source_scope": "RUST_PYTHON_TESTS_TOOLS",
+      "source_unchanged": true,
+      "status": "PASS",
+      "stop_reason": null,
+      "wall_seconds": 8.316049057990313
+    },
+    "witness-final": {
+      "child_high_water_rss_bytes": 32432128,
+      "command": [
+        "cargo",
+        "run",
+        "--manifest-path",
+        "rust/Cargo.toml",
+        "--offline",
+        "--locked",
+        "-p",
+        "quantbt-engine",
+        "--example",
+        "q121_runtime_witness"
+      ],
+      "exit_code": 0,
+      "log_sha256": "8546a7a1093e121ee3586f8c42f83561ed39887a0af0a4a569ea4f6255c9918d",
+      "observed_tree_peak_rss_bytes": 22904832,
+      "publication": "NOT_AUTHORIZED",
+      "schema": "quantbt.q12103.command.v1",
+      "source_pins_sha256": "b4def6da71397e7f8e3d31c729b2cc05d293d36146d76c7d05043af17b756123",
+      "source_scope": "RUST_ONLY",
+      "source_unchanged": true,
+      "status": "PASS",
+      "stop_reason": null,
+      "wall_seconds": 0.228740637016017
+    }
+  },
+  "failed_receipts_retained": {
+    "context-after-fix": {
+      "exit_code": 0,
+      "receipt": ".maturin/q121-03/attempt-001/context-after-fix/receipt.json",
+      "status": "FAIL_RETAINED"
+    },
+    "context-before-fix": {
+      "exit_code": 1,
+      "receipt": ".maturin/q121-03/attempt-001/context-before-fix/receipt.json",
+      "status": "FAIL_RETAINED"
+    },
+    "cost-001": {
+      "exit_code": 1,
+      "receipt": ".maturin/q121-03/attempt-001/cost-001/receipt.json",
+      "status": "FAIL_RETAINED"
+    },
+    "cost-002": {
+      "exit_code": -15,
+      "receipt": ".maturin/q121-03/attempt-001/cost-002/receipt.json",
+      "status": "FAIL_RETAINED"
+    },
+    "ffi-before-fix": {
+      "exit_code": 1,
+      "receipt": ".maturin/q121-03/attempt-001/ffi-before-fix/receipt.json",
+      "status": "FAIL_RETAINED"
+    },
+    "regression-001": {
+      "exit_code": 2,
+      "receipt": ".maturin/q121-03/attempt-001/regression-001/receipt.json",
+      "status": "FAIL_RETAINED"
+    },
+    "regression-002": {
+      "exit_code": 1,
+      "receipt": ".maturin/q121-03/attempt-001/regression-002/receipt.json",
+      "status": "FAIL_RETAINED"
+    },
+    "regression-003": {
+      "exit_code": 1,
+      "receipt": ".maturin/q121-03/attempt-001/regression-003/receipt.json",
+      "status": "FAIL_RETAINED"
+    },
+    "rust-002": {
+      "exit_code": 101,
+      "receipt": ".maturin/q121-03/attempt-001/rust-002/receipt.json",
+      "status": "FAIL_RETAINED"
+    }
+  },
+  "independent_account_oracle": {
+    "absolute_tolerance_quote": "1e-10",
+    "actual": {
+      "committed_bar_after_output_failure": 2,
+      "entry_contracts": 2,
+      "entry_equity_quote": 19999.92,
+      "entry_fee_quote": 0.08,
+      "final_equity_quote": 19999.719999999998,
+      "funding_paid_quote": 0.2,
+      "output_complete": false,
+      "price_quote_per_contract": 100,
+      "resumed_equity_quote": 19999.719999999998
+    },
+    "expected_final_equity_quote": "19999.7200"
+  },
+  "known_unresolved_in_scope_correctness_findings": [],
+  "limitations": [
+    "opaque in-process checkpoint only; arbitrary Python/driver and durable whole-run serialization refused",
+    "clock metadata is not a new financial posting engine",
+    "existing OHLC execution is bar-conditional, not observed tick causal",
+    "Hypothesis6.168.3 is retained within pyproject bounds, not the exact6.164.0 lock; final locked release tests remain16",
+    "no new venue profile, economic edge, remote CI or public release claim"
+  ],
+  "native_candidate": {
+    "files": {
+      "_quantbt_native/__init__.py": "0f126297d1089905c778923e8b3afa883aa815b2a5e5b7ef208185d66bf9a1f9",
+      "_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so": "b6e57e026437d9d06a9e9f6a20955b5bcca2018e285eef5e26a438f11253c7ee"
+    },
+    "schema": "quantbt.q12103.native_candidate.v1",
+    "scope": "LOCAL_SOURCE_CANDIDATE_NOT_RELEASE_VERSION_OR_WHEEL_CERTIFICATION",
+    "site_packages_modified": false,
+    "wheel": ".maturin/q121-03/attempt-001/native-wheel-v3/quantbt_native-0.4.3-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "7c4e301f0d8ff21ca68af58c24d7096b1b3aa91507efdf5af27e20d9dd568965"
+  },
+  "next_decision": "OWNER_REVIEW_THEN_SEPARATE_Q121_04_APPROVAL",
+  "open_review_items": [
+    {
+      "id": "Q12103-COST-01",
+      "policy": "Keep original p50+5%/p95+10%/RSS+10% targets and all outcomes. Do not infer causes from endpoint timing alone or promote a universal no-regression claim.",
+      "status": "OWNER_REVIEW_REQUIRED",
+      "workloads": [
+        "generic_callback",
+        "static_commands"
+      ]
+    }
+  ],
+  "performance": {
+    "generic_callback": {
+      "callbacks_equal": true,
+      "default_budget": "NOT_MET",
+      "financial_equal": true,
+      "ratios": {
+        "max_peak_rss_bytes": 1.0221014812851548,
+        "p50_ms": 1.1239704804070396,
+        "p95_ms": 1.1177558127962546
+      },
+      "timing": {
+        "B0": {
+          "max_peak_rss_bytes": 278175744,
+          "p50_ms": 14232.550040999999,
+          "p95_ms": 15136.493867050001
+        },
+        "candidate": {
+          "max_peak_rss_bytes": 284323840,
+          "p50_ms": 15996.966107,
+          "p95_ms": 16918.90400525
+        }
+      }
+    },
+    "numeric_every_bar": {
+      "callbacks_equal": true,
+      "default_budget": "PASS",
+      "financial_equal": true,
+      "ratios": {
+        "max_peak_rss_bytes": 1.016637537427685,
+        "p50_ms": 0.9570776991064658,
+        "p95_ms": 0.8065533620900004
+      },
+      "timing": {
+        "B0": {
+          "max_peak_rss_bytes": 302321664,
+          "p50_ms": 318.007917,
+          "p95_ms": 459.08643055000005
+        },
+        "candidate": {
+          "max_peak_rss_bytes": 307351552,
+          "p50_ms": 304.35828549999997,
+          "p95_ms": 370.27770405
+        }
+      }
+    },
+    "static_commands": {
+      "callbacks_equal": true,
+      "default_budget": "NOT_MET",
+      "financial_equal": true,
+      "ratios": {
+        "max_peak_rss_bytes": 1.025834627823474,
+        "p50_ms": 1.0803851673825333,
+        "p95_ms": 1.01880030335834
+      },
+      "timing": {
+        "B0": {
+          "max_peak_rss_bytes": 321691648,
+          "p50_ms": 206.474441,
+          "p95_ms": 302.4862281
+        },
+        "candidate": {
+          "max_peak_rss_bytes": 330002432,
+          "p50_ms": 223.0719235,
+          "p95_ms": 308.17306095000004
+        }
+      }
+    }
+  },
+  "performance_budget_misses": [
+    "generic_callback",
+    "static_commands"
+  ],
+  "performance_scope": "End-to-end public fixed controls; process RSS is a cumulative high-water mark across workloads. This is not isolated kernel timing or full-WFO qualification.",
+  "phase": "Q121-03",
+  "publication_status": "NOT_AUTHORIZED_NOT_RUN",
+  "push_status": "NOT_AUTHORIZED_NOT_RUN",
+  "remote_status": "NOT_RUN",
+  "rust_unique_cases": 182,
+  "schema": "quantbt.phase_report.q12103.v1",
+  "source_commit_at_report": "c7ee540fda5a51b8ea0292d824d1a068498affa7",
+  "status": "CORRECTNESS_QUALIFIED_COST_REVIEW_REQUIRED",
+  "test_count_policy": "Python sets overlap; do not sum them as independent experiments",
+  "tests": {
+    "final-targeted": {
+      "cases": 818,
+      "errors": 0,
+      "failed": 0,
+      "passed": 818,
+      "skipped": []
+    },
+    "regression-004": {
+      "cases": 470,
+      "errors": 0,
+      "failed": 0,
+      "passed": 468,
+      "skipped": [
+        {
+          "case": "test_native_event_rust_vs_replay_randomized",
+          "reason": "rust native-event routing is not exposed until Phase 44"
+        },
+        {
+          "case": "test_native_event_backend_version_mismatch_falls_back",
+          "reason": "version mismatch fallback requires a native wheel test fixture"
+        }
+      ]
+    },
+    "snapshot-final": {
+      "cases": 39,
+      "errors": 0,
+      "failed": 0,
+      "passed": 39,
+      "skipped": []
+    }
+  },
+  "work_packages": [
+    {
+      "id": "Q121-03-W01",
+      "status": "COMPLETE_FOR_FOUNDATION_SCOPE"
+    },
+    {
+      "id": "Q121-03-W02",
+      "status": "COMPLETE_FOR_FOUNDATION_SCOPE"
+    },
+    {
+      "id": "Q121-03-W03",
+      "status": "COMPLETE_FOR_FOUNDATION_SCOPE"
+    },
+    {
+      "id": "Q121-03-W04",
+      "status": "COMPLETE_FOR_FOUNDATION_SCOPE"
+    },
+    {
+      "id": "Q121-03-W05",
+      "status": "COMPLETE_FOR_FOUNDATION_SCOPE"
+    },
+    {
+      "id": "Q121-03-W06",
+      "status": "COMPLETE_FOR_FOUNDATION_SCOPE"
+    }
+  ]
+}

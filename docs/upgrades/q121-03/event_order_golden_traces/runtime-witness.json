@@ -1,0 +1,123 @@
+{
+  "account": {
+    "committed_bar_after_output_failure": 2,
+    "entry_contracts": 2,
+    "entry_equity_quote": 19999.92,
+    "entry_fee_quote": 0.08,
+    "final_equity_quote": 19999.719999999998,
+    "funding_paid_quote": 0.2,
+    "output_complete": false,
+    "price_quote_per_contract": 100,
+    "resumed_equity_quote": 19999.719999999998
+  },
+  "boundary_ids": [
+    20,
+    21,
+    22,
+    1
+  ],
+  "boundary_trace": [
+    {
+      "actor": "Exchange",
+      "available_ns": 10,
+      "dispatch_ns": 10,
+      "economic_ns": 10,
+      "id": 20,
+      "microstep": 0,
+      "phase": "FundingBoundary",
+      "received_ns": 12
+    },
+    {
+      "actor": "Exchange",
+      "available_ns": 10,
+      "dispatch_ns": 10,
+      "economic_ns": 10,
+      "id": 21,
+      "microstep": 0,
+      "phase": "ExpiryBoundary",
+      "received_ns": 12
+    },
+    {
+      "actor": "Exchange",
+      "available_ns": 10,
+      "dispatch_ns": 10,
+      "economic_ns": 10,
+      "id": 22,
+      "microstep": 0,
+      "phase": "CancelEffective",
+      "received_ns": 12
+    },
+    {
+      "actor": "Exchange",
+      "available_ns": 10,
+      "dispatch_ns": 10,
+      "economic_ns": 10,
+      "id": 1,
+      "microstep": 0,
+      "phase": "Execution",
+      "received_ns": 12
+    }
+  ],
+  "hedge_ids": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "hedge_trace": [
+    {
+      "actor": "Exchange",
+      "available_ns": 10,
+      "dispatch_ns": 10,
+      "economic_ns": 10,
+      "id": 1,
+      "microstep": 0,
+      "phase": "Execution",
+      "received_ns": 12
+    },
+    {
+      "actor": "Native",
+      "available_ns": 10,
+      "dispatch_ns": 10,
+      "economic_ns": 10,
+      "id": 2,
+      "microstep": 0,
+      "phase": "Feedback",
+      "received_ns": 12
+    },
+    {
+      "actor": "Native",
+      "available_ns": 10,
+      "dispatch_ns": 10,
+      "economic_ns": 10,
+      "id": 3,
+      "microstep": 0,
+      "phase": "Decision",
+      "received_ns": 12
+    },
+    {
+      "actor": "Exchange",
+      "available_ns": 10,
+      "dispatch_ns": 10,
+      "economic_ns": 10,
+      "id": 4,
+      "microstep": 0,
+      "phase": "CommandArrival",
+      "received_ns": 12
+    },
+    {
+      "actor": "Exchange",
+      "available_ns": 10,
+      "dispatch_ns": 10,
+      "economic_ns": 10,
+      "id": 5,
+      "microstep": 0,
+      "phase": "Execution",
+      "received_ns": 12
+    }
+  ],
+  "limits": "modeled ordering and existing linear account; no new financial domain or durable resume",
+  "schema": "quantbt.q12103.runtime_witness.v1",
+  "status": "PASS"
+}

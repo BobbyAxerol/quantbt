@@ -30,11 +30,30 @@
     "public_endpoint_defaults_changed": false,
     "arbitrary_python_strategy_resume": "UNSUPPORTED_UNLESS_CERTIFIED_STATE_CONTRACT"
   },
+  "fixed_controls": {
+    "public_workloads": ["generic_callback", "numeric_every_bar", "static_commands"],
+    "bars": 100000,
+    "warmups_per_arm": 3,
+    "paired_alternating_repetitions": 20,
+    "comparison": "isolated installed B0 core1.2.0/native0.4.3 versus source plus exact local candidate",
+    "financial_fingerprint_required": true,
+    "kernel_mode": "single_pass",
+    "audit_mode": "native_trace",
+    "routing_smoke_before_measurement": "one sample per arm/workload, admission only",
+    "same_contract_p50_ratio_max": 1.05,
+    "same_contract_p95_ratio_max": 1.10,
+    "rss_ratio_max": 1.10,
+    "new_correctness_contract": "visible-row sealing cost disclosed separately; never hide it under Rust kernel timing",
+    "claim": "bounded fixed-control regression, not WFO speedup or release certification"
+  },
   "scratch_inventory": [
     ".maturin/q121-03/attempt-001/scratch/cargo",
     ".maturin/q121-03/attempt-001/scratch/pytest",
     ".maturin/q121-03/attempt-001/scratch/numba",
-    ".maturin/q121-03/attempt-001/scratch/native-import"
+    ".maturin/q121-03/attempt-001/scratch/hypothesis",
+    ".maturin/q121-03/attempt-001/scratch/native-import",
+    ".maturin/q121-03/attempt-001/scratch/native-import-v2",
+    ".maturin/q121-03/attempt-001/scratch/native-import-v3"
   ],
   "retain": [
     "source, Git and unrelated user edits",
@@ -43,6 +62,9 @@
     "existing environments, market/alpha data and offline dependencies"
   ],
   "cleanup_gate": "Exact ignored inactive paths only; host PID/FD checks, protected hashes before/after, actual free-space delta. No broad cache/service cleanup.",
+  "offline_test_library_amendment": "Use retained hypothesis6.168.3 and sortedcontainers2.4.0 through a name-restricted loader after RECORD hash verification. No install, dependency lock change or whole secondary site-packages on sys.path. This test-tool version is within pyproject bounds but differs from the exact lock; report it, not a locked release qualification.",
+  "fork_test_host_amendment": "The installed Arrow allocator starts jemalloc_bg_thd during pandas import. Use its actual JE_ARROW_MALLOC_CONF=background_thread:false in owned test children and verify the kernel thread count; never relax the production fork guard or stop another service.",
+  "cost_fixture_amendment": "Retain cost001 (wrong factory, no measurements) and cost002 (omitted single_pass, own group stopped after712s, no qualified summary). Correct only public route/kernel binding to existing single_pass/native_trace for BOTH arms, before any qualified outcome; append/flush each sample. Keep100k bars,20 pairs,3warmups, thresholds/economics unchanged.",
   "not_run_is_pass": false,
   "publication_authorized": false
 }

@@ -17,7 +17,17 @@ cases,0skips, and18pure-Rust tests in both debug/release. Cleanup/documentation
 closeout is recorded in the [Q121-02 report](../docs/upgrades/q121-02/phase-report.md).
 Candidate pair1.2.1/0.4.4 is owner-approved; schemas/API/ABI are independently
 versioned. No new native wheel, ledger, matcher, optimizer study, data acquisition,
-remote workflow or release. Q121-03..16 remain NOT_STARTED / APPROVAL_PENDING.
+remote workflow or release. That checkpoint did not activate Q121-03..16.
+
+**Current Q121-03 checkpoint (2026-11-06, Asia/Saigon):** foundation implementation
+and local correctness qualification complete; status is
+CORRECTNESS_QUALIFIED_COST_REVIEW_REQUIRED, not unconditional PASS. Final Rust
+182pass; targeted Python818pass/0skip plus39pass final snapshot delta; sets
+overlap. Generic/static p50 costs exceed registered budgets; numeric passes.
+See [actual costs, scope and receipts](../docs/upgrades/q121-03/phase-report.md).
+Host cleanup removes only registered scratch, preserving797protected files.
+Financial domains04+, optimizer studies, remote workflows, version/capability
+promotion and publication remain unapproved; the installed baseline is unchanged.
 
 **Planning checkpoint (2026-11-05, Asia/Saigon; historical):** the owner requests the
 complete 16-phase Q121 roadmap and the seven reviewed contract clarifications,
@@ -40083,7 +40093,10 @@ NOT_STARTED with individual approvals PENDING and implementation gates NOT_RUN.
 <a id="q121-upgrade-scope"></a>
 ## QuantBT 1.2.1 - Economics, Multi-Leg Execution, APF And Domain Visualization
 
-**Status:** PLAN_WRITTEN / PHASE_APPROVALS_PENDING / IMPLEMENTATION_NOT_STARTED.
+**Current status:** Q121-01/02 PHASE_REVIEW_READY; Q121-03 correctness qualified,
+cost review required. Q121-04..16 NOT_STARTED / APPROVAL_PENDING.
+**Original planning checkpoint:** PLAN_WRITTEN / PHASE_APPROVALS_PENDING /
+IMPLEMENTATION_NOT_STARTED (historical, superseded by the current phase map).
 **Owner request:** 2026-11-05, Asia/Saigon. Add the 16 existing guide phases,
 the reviewed economic/reporting clarifications and usable domain-specific plots.
 The guide remains the detailed implementation reference, not a claim of runtime
@@ -40132,15 +40145,16 @@ Q121-01 reproduces actual source and installed behavior before assigning bugs.
 <a id="q121-phase-map"></a>
 ### Q121 Phase Map And Approval Order
 
-The owner approves Q121-01 on2026-11-05; its inventory/repro work is PHASE_REVIEW_READY.
-All other rows retain approval PENDING, execution NOT_STARTED and tests NOT_RUN.
-Planning completion does not advance a runtime row to PASS.
+The owner approved Q121-01/02/03 individually. Rows01/02 are PHASE_REVIEW_READY;
+row03 retains an explicit cost review, not an unconditional PASS. Rows04..16
+retain approval PENDING, execution NOT_STARTED and tests NOT_RUN. Planning or
+foundation tests do not advance a later financial-domain row to PASS.
 
 | Phase | Scope | Direct dependencies | Current status |
 |---|---|---|---|
 | [Q121-01](#q121-01) | Baseline, five issues, contracts and acceptance freeze | Approved workspace/source | PHASE_REVIEW_READY |
 | [Q121-02](#q121-02) | Identity, units, numeric/data/profile contracts | 01 | PHASE_REVIEW_READY |
-| [Q121-03](#q121-03) | Rust session, causal scheduler, FFI and recovery safety | 01,02 | NOT_STARTED |
+| [Q121-03](#q121-03) | Rust session, causal scheduler, FFI and recovery safety | 01,02 | CORRECTNESS_QUALIFIED_COST_REVIEW_REQUIRED |
 | [Q121-04](#q121-04) | Account ledger, valuation, reservations and FillReplay | 02,03 | NOT_STARTED |
 | [Q121-05](#q121-05) | Funding, borrowing, yield, conversions and transfers | 03,04 | NOT_STARTED |
 | [Q121-06](#q121-06) | Product lifecycle, settlement and options exposure | 02,04,05 | NOT_STARTED |
@@ -40604,7 +40618,14 @@ the owner must separately approve the next Rust-session/scheduler foundation.
 <a id="q121-03"></a>
 ### Phase Q121-03 - Rust Session, Causal Scheduler And FFI Safety Foundation
 
-**Status:** NOT_STARTED / APPROVAL_PENDING / TESTS_NOT_RUN / NO_CAPABILITY_PROMOTED.
+**Status:** APPROVED / CORRECTNESS_QUALIFIED_COST_REVIEW_REQUIRED /
+LOCAL_TESTS_RECORDED / NO_CAPABILITY_PROMOTED.
+**Owner approval:** 2026-11-05, implement Q121-03 only. No push, remote CI,
+release or Q121-04 activation. Preserve the unrelated historical plan edit.
+**Admission:** reuse the primary CPython3.12 environment, offline Rust toolchain
+and existing FullSession/co-runtime. Register resource/test/cleanup inventory in
+[Q121-03 execution plan](../docs/upgrades/q121-03/test_execution_plan.json)
+before execution; no optimizer or new financial research study.
 **Goal:** extend the existing Rust runtime with safe causal actor views, financial
 event ordering, session ownership and honest failure/recovery boundaries.
 **Entry / Dependencies:** owner approval03; Q121-01/02 contracts and immutable
@@ -40671,6 +40692,72 @@ source/native hashes and unclosed integration rows. Approval04 remains separate.
 **Commit Boundary / Rollback:** focused scheduler/ownership, FFI, then recovery
 patches with tests; explicit contract/workload selection for fallback and no
 retry of committed financial work. Preserve all old failure/source receipts.
+
+**Implementation / Qualification Journal - 2026-11-06, Asia/Saigon:**
+
+- W01: existing FullSession owns optional versioned causal metadata clock;
+  cause/source edges precede phase/tie, physical operations cannot precede
+  economic time, actors have availability/receive/logical knowledge frontiers.
+  Future-known announcements remain visible; unseen suffix/late correction,
+  generated microstep/capacity and120-day sparse exact traces pass. No second
+  financial engine or new observed-tick causality claim.
+- W02/W03: scenario-local ownership/reset epochs and stale-token isolation;
+  immutable owned generic visible-row and numeric batch arrays, including
+  deepcopy/pickle; whole-batch structural validation before staging application.
+  Callback failure discards only unsubmitted rows; business rejection remains
+  individual, not invented all-or-none. New work is in focused modules.
+- W04/W05: panic/invariant/cancel/deadline/output failure paths retain first
+  failure, committed/uncertain watermark and actual financial facts. Tests
+  cover ordinary and explicit-transaction final-commit interruption, provider
+  failure and legacy FFI diagnostics. Actual PyO3.29 lock/borrow/detach topology
+  and bounded re-entry/cancel witnesses pass; no arbitrary Python parallel claim.
+- W06: reuse existing tentative transaction state; opaque in-process checkpoint
+  preserves session state, optional clock and explicit bounded caller codec.
+  Dirty targets, market/economics/schema mismatch and portable export refuse.
+  Arbitrary Python/driver/reducer/full-WFO durable continuation is not certified;
+  future financial state04..11 must extend these same ownership/snapshot proofs.
+- Final Rust182pass; final targeted Python818pass/0skip and39pass/0skip snapshot
+  delta. Broader earlier checkpoint468pass/2historical skips; final safety deltas
+  are covered separately. Overlapping Python sets are not added as independent
+  studies. Offline retained Hypothesis6.168.3 is RECORD-verified/name-restricted
+  and within project bounds, but differs from exact lock6.164.0; final locked
+  release matrix remains separate. No dependency or environment installation.
+- Independent emitted ordering/account witness passes: quote equity19999.72
+  after fee0.08/funding0.20; one-shot/resumed exact, Decimal oracle tolerance
+  1e-10quote. Final native wheel SHA256
+  7c4e301f0d8ff21ca68af58c24d7096b1b3aa91507efdf5af27e20d9dd568965;
+  isolated local0.4.3development filename is not approved release0.4.4.
+- Cost control:100k bars,3warmups/arm,20alternating measured pairs, single_pass,
+  native_trace, thread1; all accounting hashes/callback counts equal. p50 B0 ->
+  candidate: generic14232.550 ->15996.966ms(+12.40%); numeric318.008 ->304.358ms
+  (-4.29%); static206.474 ->223.072ms(+8.04%). RSS high-water ratios+2.21%,
+  +1.66%,+2.58%. Generic p95+11.78%; static p95+1.88%. Original p50+5%/
+  p95+10%/RSS+10% targets remain unchanged; generic/static NOT_MET.
+- **Open review Q12103-COST-01:** local correctness is qualified with no known
+  unresolved in-scope correctness defect, but no unconditional phase exit or
+  universal no-regression claim. Owner must review a bounded performance-only
+  follow-up versus the disclosed safety cost before closure; no silent waiver.
+  Endpoint timings alone do not prove causal attribution of the regression.
+- Failed repro/build/test/benchmark receipts remain failed. An invalid cost
+  fixture selected replay_certified; its verified owned process group was
+  stopped, then both final arms explicitly used single_pass. No optimizer rerun
+  or scientific/economic/endpoint-default change. Original guide, lockfiles,
+  account arithmetic and owner historical edit remain protected.
+- Host cleanup checks160PIDs, removes only seven registered inactive scratch
+  trees, verifies797protected files unchanged; actual free-space delta
+  335970304bytes to16268533760bytes available. Source/artifacts/evidence/private
+  data/environments/services remain. Both delegates and all required owners are
+  terminal. Architecture/API inventory/docs anchors/whitespace gates pass.
+
+**Current evidence:** [readable report](../docs/upgrades/q121-03/phase-report.md),
+[machine report](../docs/upgrades/q121-03/phase-report.json),
+[requirement mapping](../docs/upgrades/q121-03/acceptance_coverage_matrix.json),
+[golden runtime witness](../docs/upgrades/q121-03/event_order_golden_traces/runtime-witness.json),
+[exact cost samples](../docs/upgrades/q121-03/evidence/fixed-control-cost.json),
+[cleanup](../docs/upgrades/q121-03/evidence/cleanup.json).
+Focused implementation commits40fab6a/078a43e/14c2b90/cf16f78/c7ee540 remain
+local. Q121-04 entry requires separate owner approval after this cost review;
+no push, CI, merge, version bump or publication has run.
 
 ---
 
