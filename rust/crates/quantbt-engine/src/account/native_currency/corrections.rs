@@ -1,0 +1,181 @@
+//! Corrections rebuild financial facts only on the cold path. Original
+//! as-observed journals remain immutable; no market/strategy execution replay.
+use super::{
+    transaction::{FinancialAccountV1, FinancialJournalV1},
+    types::*,
+};
+use std::collections::{BTreeMap, BTreeSet};
+use std::sync::Arc;
+
+impl FinancialAccountV1 {
+    pub(crate) fn stage_correction(
+        &self,
+        journal: &mut FinancialJournalV1,
+        correction: &FinancialOperationV1,
+        target: u64,
+        replacement: &FinancialOperationV1,
+    ) -> FinancialResult<()> {
+        if !journal.operations.is_empty() {
+            return Err(FinancialErrorV1::UnsupportedCorrection);
+        }
+        let original = self
+            .applied
+            .get(&target)
+            .ok_or(FinancialErrorV1::UnsupportedCorrection)?;
+        let mut replacements: BTreeMap<u64, FinancialOperationV1> = BTreeMap::new();
+        for operation in &self.history {
+            if let FinancialOperationKindV1::Correction {
+                target,
+                replacement,
+            } = &operation.kind
+            {
+                replacements.insert(*target, (**replacement).clone());
+            }
+        }
+        let previous = replacements.get(&target).unwrap_or(original);
+        if replacement.operation_id != target
+            || replacement.source_event_id != original.source_event_id
+            || replacement.economic_at != original.economic_at
+            || replacement.definition_revision != original.definition_revision
+            || replacement.revision
+                != previous
+                    .revision
+                    .checked_add(1)
+                    .ok_or(FinancialErrorV1::Overflow)?
+            || replacement.available_at != correction.available_at
+            || !same_fill_scope(&original.kind, &replacement.kind)
+        {
+            return Err(FinancialErrorV1::UnsupportedCorrection);
+        }
+        replacements.insert(target, replacement.clone());
+        let mut restated = FinancialAccountV1::new(
+            Arc::clone(&self.plan),
+            self.opening.clone(),
+            FinancialRetentionV1::Score,
+        )?;
+        for original in &self.history {
+            if matches!(original.kind, FinancialOperationKindV1::Correction { .. }) {
+                continue;
+            }
+            let mut fact = replacements
+                .get(&original.operation_id)
+                .unwrap_or(original)
+                .clone();
+            // This is the restated accounting lens, not a synthetic historical
+            // decision vintage. Only the immutable correction retains receive time.
+            fact.available_at = original.available_at;
+            fact.causation_id = original.causation_id;
+            restated.apply(
+                &[fact],
+                FinancialAdmissionV1::RecordedFact,
+                FinancialFaultV1::None,
+            )?;
+        }
+        let balance_keys: BTreeSet<_> = self
+            .state
+            .balances
+            .keys()
+            .chain(restated.state.balances.keys())
+            .copied()
+            .collect();
+        let buckets = [
+            BalanceBucketV1::Available,
+            BalanceBucketV1::Reserved,
+            BalanceBucketV1::Locked,
+            BalanceBucketV1::Principal,
+            BalanceBucketV1::Interest,
+            BalanceBucketV1::Receivable,
+            BalanceBucketV1::Payable,
+        ];
+        for key in balance_keys {
+            let old = self.state.balances.get(&key).copied().unwrap_or_default();
+            let new = restated
+                .state
+                .balances
+                .get(&key)
+                .copied()
+                .unwrap_or_default();
+            for ((old, new), bucket) in old.fields().into_iter().zip(new.fields()).zip(buckets) {
+                let delta = i64::try_from(i128::from(new) - i128::from(old))
+                    .map_err(|_| FinancialErrorV1::Overflow)?;
+                journal.change(self, correction, key, bucket, delta)?;
+            }
+        }
+        let position_keys: BTreeSet<_> = self
+            .state
+            .positions
+            .keys()
+            .chain(restated.state.positions.keys())
+            .copied()
+            .collect();
+        for key in position_keys {
+            let before = self.state.positions.get(&key).copied().unwrap_or_default();
+            let after = restated
+                .state
+                .positions
+                .get(&key)
+                .copied()
+                .unwrap_or_default();
+            if before != after {
+                journal.positions.insert(key, after);
+                if journal.retention == FinancialRetentionV1::Audit {
+                    journal.position_postings.push(PositionPostingV1 {
+                        operation_id: correction.operation_id,
+                        source_event_id: correction.source_event_id,
+                        economic_at: correction.economic_at,
+                        available_at: correction.available_at,
+                        key,
+                        before,
+                        after,
+                    });
+                }
+            }
+        }
+        for id in self
+            .state
+            .reservations
+            .keys()
+            .chain(restated.state.reservations.keys())
+        {
+            journal
+                .reservations
+                .insert(*id, restated.state.reservations.get(id).cloned());
+        }
+        journal.discrepancies.extend(restated.discrepancies);
+        Ok(())
+    }
+}
+
+fn same_fill_scope(old: &FinancialOperationKindV1, new: &FinancialOperationKindV1) -> bool {
+    use FinancialOperationKindV1 as K;
+    match (old, new) {
+        (
+            K::SpotFill {
+                account: a,
+                base: b,
+                quote: c,
+                ..
+            },
+            K::SpotFill {
+                account: x,
+                base: y,
+                quote: z,
+                ..
+            },
+        ) => (a, b, c) == (x, y, z),
+        (
+            K::PositionFill {
+                account: a,
+                instrument: b,
+                ..
+            },
+            K::PositionFill {
+                account: x,
+                instrument: y,
+                ..
+            },
+        ) => (a, b) == (x, y),
+        (K::Fee { account: a }, K::Fee { account: b }) => a == b,
+        _ => false,
+    }
+}

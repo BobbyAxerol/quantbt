@@ -1,0 +1,474 @@
+use std::collections::{BTreeMap, BTreeSet};
+use std::sync::{
+    Arc,
+    atomic::{AtomicU64, Ordering},
+};
+
+use super::types::*;
+
+static NEXT_OWNER: AtomicU64 = AtomicU64::new(1);
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct FinancialStateV1 {
+    pub balances: BTreeMap<BalanceKeyV1, NativeBalanceV1>,
+    pub positions: BTreeMap<PositionKeyV1, FinancialPositionV1>,
+    pub reservations: BTreeMap<u64, FinancialReservationV1>,
+}
+
+#[derive(Debug)]
+pub struct FinancialAccountV1 {
+    pub(crate) plan: SharedFinancialPlanV1,
+    pub(crate) state: FinancialStateV1,
+    pub(crate) opening: FinancialStateV1,
+    pub(crate) history: Vec<FinancialOperationV1>,
+    pub(crate) applied: BTreeMap<u64, FinancialOperationV1>,
+    pub(crate) source_applied: BTreeMap<(u64, u32), u64>,
+    pub(crate) retention: FinancialRetentionV1,
+    pub(crate) postings: Vec<NativePostingV1>,
+    pub(crate) position_postings: Vec<PositionPostingV1>,
+    pub(crate) flows: Vec<CapitalFlowV1>,
+    pub(crate) discrepancies: Vec<FinancialDiscrepancyV1>,
+    pub(crate) generation: u64,
+    pub(crate) last_committed: Option<u64>,
+    pub(crate) last_available_at: Option<i64>,
+    pub(crate) poisoned: bool,
+    pub(crate) posting_count: u64,
+    pub(crate) owner: u64,
+}
+
+pub(crate) struct FinancialJournalV1 {
+    pub balances: BTreeMap<BalanceKeyV1, NativeBalanceV1>,
+    pub positions: BTreeMap<PositionKeyV1, FinancialPositionV1>,
+    pub reservations: BTreeMap<u64, Option<FinancialReservationV1>>,
+    pub operations: Vec<FinancialOperationV1>,
+    pub postings: Vec<NativePostingV1>,
+    pub position_postings: Vec<PositionPostingV1>,
+    pub flows: Vec<CapitalFlowV1>,
+    pub discrepancies: Vec<FinancialDiscrepancyV1>,
+    pub posting_count: u64,
+    pub retention: FinancialRetentionV1,
+    pub fault: FinancialFaultV1,
+}
+
+pub struct FinancialPreviewV1 {
+    owner: u64,
+    generation: u64,
+    journal: FinancialJournalV1,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct FinancialCommitV1 {
+    pub applied_operations: usize,
+    pub posting_count: u64,
+    pub last_committed_operation: Option<u64>,
+}
+
+impl FinancialAccountV1 {
+    pub fn new(
+        plan: SharedFinancialPlanV1,
+        opening: FinancialStateV1,
+        retention: FinancialRetentionV1,
+    ) -> FinancialResult<Self> {
+        if plan.accounts.is_empty()
+            || plan.currencies.is_empty()
+            || plan.maximum_operations == 0
+            || plan.currencies.len() > u16::MAX as usize
+            || plan.accounts.iter().copied().collect::<BTreeSet<_>>().len() != plan.accounts.len()
+            || plan.currencies.iter().any(|c| c.principal_limit < 0)
+        {
+            return Err(FinancialErrorV1::InvalidInput("financial plan"));
+        }
+        for instrument in &plan.instruments {
+            if instrument.settlement.0 as usize >= plan.currencies.len()
+                || decimal_float(instrument.multiplier)? <= 0.0
+                || matches!(
+                    instrument.price_domain,
+                    quantbt_domain::quantity_contract::PriceDomain::Bounded
+                )
+            {
+                return Err(FinancialErrorV1::InvalidInput("instrument definition"));
+            }
+        }
+        let owner = NEXT_OWNER
+            .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |v| v.checked_add(1))
+            .map_err(|_| FinancialErrorV1::Overflow)?;
+        let account = Self {
+            plan,
+            state: opening.clone(),
+            opening,
+            history: Vec::new(),
+            applied: BTreeMap::new(),
+            source_applied: BTreeMap::new(),
+            retention,
+            postings: Vec::new(),
+            position_postings: Vec::new(),
+            flows: Vec::new(),
+            discrepancies: Vec::new(),
+            generation: 0,
+            last_committed: None,
+            last_available_at: None,
+            poisoned: false,
+            posting_count: 0,
+            owner,
+        };
+        for (&key, balance) in &account.state.balances {
+            account.validate_key(key)?;
+            if [
+                balance.reserved,
+                balance.locked,
+                balance.principal,
+                balance.interest,
+                balance.receivable,
+                balance.payable,
+            ]
+            .iter()
+            .any(|v| *v < 0)
+            {
+                return Err(FinancialErrorV1::InvalidInput("opening liability/custody"));
+            }
+            balance.net()?;
+        }
+        for (&(physical, instrument), position) in &account.state.positions {
+            account.validate_position(physical, instrument)?;
+            if !position.average_entry.is_finite()
+                || (position.lots == 0 && position.average_entry != 0.0)
+            {
+                return Err(FinancialErrorV1::InvalidInput("opening position"));
+            }
+        }
+        account.assert_reservations()?;
+        Ok(account)
+    }
+
+    pub fn preview_batch(
+        &self,
+        operations: &[FinancialOperationV1],
+        mode: FinancialAdmissionV1,
+        fault: FinancialFaultV1,
+    ) -> FinancialResult<FinancialPreviewV1> {
+        if self.poisoned {
+            return Err(FinancialErrorV1::Poisoned);
+        }
+        let mut journal = FinancialJournalV1::new(self.retention, fault);
+        let mut seen = BTreeSet::new();
+        let mut frontier = self.last_available_at;
+        for operation in operations {
+            if !seen.insert(operation.operation_id) {
+                return Err(FinancialErrorV1::DuplicateConflict);
+            }
+            if let Some(old) = self.applied.get(&operation.operation_id) {
+                if old != operation {
+                    return Err(FinancialErrorV1::DuplicateConflict);
+                }
+                continue;
+            }
+            if self
+                .source_applied
+                .contains_key(&(operation.source_event_id, operation.revision))
+                || journal.operations.iter().any(|v| {
+                    v.source_event_id == operation.source_event_id
+                        && v.revision == operation.revision
+                })
+            {
+                return Err(FinancialErrorV1::DuplicateConflict);
+            }
+            if self
+                .history
+                .len()
+                .checked_add(journal.operations.len())
+                .is_none_or(|n| n >= self.plan.maximum_operations)
+            {
+                return Err(FinancialErrorV1::Capacity);
+            }
+            if operation.available_at < operation.economic_at
+                || frontier.is_some_and(|v| v > operation.available_at)
+            {
+                return Err(FinancialErrorV1::InvalidInput("operation knowledge order"));
+            }
+            if operation.causation_id.is_some_and(|id| {
+                !self.applied.contains_key(&id)
+                    && !journal.operations.iter().any(|v| v.operation_id == id)
+            }) {
+                return Err(FinancialErrorV1::InvalidInput("unknown cause"));
+            }
+            if fault == FinancialFaultV1::AfterValidate {
+                return Err(FinancialErrorV1::InjectedPrecommit);
+            }
+            self.stage_operation(&mut journal, operation, mode)?;
+            if fault == FinancialFaultV1::AfterPostings {
+                return Err(FinancialErrorV1::InjectedPrecommit);
+            }
+            journal.operations.push(operation.clone());
+            frontier = Some(operation.available_at);
+        }
+        if matches!(
+            fault,
+            FinancialFaultV1::AfterReserve | FinancialFaultV1::AfterRiskPreview
+        ) {
+            return Err(FinancialErrorV1::InvalidInput(
+                "requested fault stage is not visited by this batch",
+            ));
+        }
+        Ok(FinancialPreviewV1 {
+            owner: self.owner,
+            generation: self.generation,
+            journal,
+        })
+    }
+
+    pub fn commit(
+        &mut self,
+        preview: FinancialPreviewV1,
+        fault: FinancialFaultV1,
+    ) -> FinancialResult<FinancialCommitV1> {
+        if self.poisoned {
+            return Err(FinancialErrorV1::Poisoned);
+        }
+        if preview.owner != self.owner || preview.generation != self.generation {
+            return Err(FinancialErrorV1::StalePreview);
+        }
+        if fault == FinancialFaultV1::BeforeCommit {
+            return Err(FinancialErrorV1::InjectedPrecommit);
+        }
+        let journal = preview.journal;
+        let applied_operations = journal.operations.len();
+        let new_count = self
+            .posting_count
+            .checked_add(journal.posting_count)
+            .ok_or(FinancialErrorV1::Overflow)?;
+        let new_generation = self
+            .generation
+            .checked_add(u64::from(applied_operations > 0))
+            .ok_or(FinancialErrorV1::Overflow)?;
+        for (key, value) in journal.balances {
+            self.state.balances.insert(key, value);
+        }
+        for (key, value) in journal.positions {
+            self.state.positions.insert(key, value);
+        }
+        for (key, value) in journal.reservations {
+            if let Some(value) = value {
+                self.state.reservations.insert(key, value);
+            } else {
+                self.state.reservations.remove(&key);
+            }
+        }
+        for operation in journal.operations {
+            self.last_committed = Some(operation.operation_id);
+            self.last_available_at = Some(operation.available_at);
+            self.applied
+                .insert(operation.operation_id, operation.clone());
+            self.source_applied.insert(
+                (operation.source_event_id, operation.revision),
+                operation.operation_id,
+            );
+            self.history.push(operation);
+        }
+        self.postings.extend(journal.postings);
+        self.position_postings.extend(journal.position_postings);
+        self.flows.extend(journal.flows);
+        self.discrepancies.extend(journal.discrepancies);
+        self.posting_count = new_count;
+        self.generation = new_generation;
+        if matches!(
+            fault,
+            FinancialFaultV1::AfterCommit | FinancialFaultV1::RequiredOutput
+        ) {
+            self.poisoned = true;
+            return Err(FinancialErrorV1::CommittedOutputIncomplete);
+        }
+        Ok(FinancialCommitV1 {
+            applied_operations,
+            posting_count: self.posting_count,
+            last_committed_operation: self.last_committed,
+        })
+    }
+
+    pub fn apply(
+        &mut self,
+        operations: &[FinancialOperationV1],
+        mode: FinancialAdmissionV1,
+        fault: FinancialFaultV1,
+    ) -> FinancialResult<FinancialCommitV1> {
+        let preview = self.preview_batch(operations, mode, fault)?;
+        self.commit(preview, fault)
+    }
+    pub fn state(&self) -> &FinancialStateV1 {
+        &self.state
+    }
+    pub fn postings(&self) -> &[NativePostingV1] {
+        &self.postings
+    }
+    pub fn position_postings(&self) -> &[PositionPostingV1] {
+        &self.position_postings
+    }
+    pub fn flows(&self) -> &[CapitalFlowV1] {
+        &self.flows
+    }
+    pub fn discrepancies(&self) -> &[FinancialDiscrepancyV1] {
+        &self.discrepancies
+    }
+    pub const fn posting_count(&self) -> u64 {
+        self.posting_count
+    }
+    pub const fn poisoned(&self) -> bool {
+        self.poisoned
+    }
+    pub const fn last_committed_operation(&self) -> Option<u64> {
+        self.last_committed
+    }
+    pub fn operation_count(&self) -> usize {
+        self.history.len()
+    }
+    pub fn reset(&mut self) -> FinancialResult<()> {
+        *self = Self::new(Arc::clone(&self.plan), self.opening.clone(), self.retention)?;
+        Ok(())
+    }
+    pub(crate) fn validate_key(&self, key: BalanceKeyV1) -> FinancialResult<()> {
+        if !self.plan.accounts.contains(&key.0) {
+            return Err(FinancialErrorV1::UnknownAccount);
+        }
+        if key.1.0 as usize >= self.plan.currencies.len() {
+            return Err(FinancialErrorV1::UnknownCurrency);
+        }
+        Ok(())
+    }
+    pub(crate) fn validate_position(
+        &self,
+        account: quantbt_domain::ids::AccountId,
+        instrument: quantbt_domain::ids::InstrumentId,
+    ) -> FinancialResult<()> {
+        if !self.plan.accounts.contains(&account) {
+            return Err(FinancialErrorV1::UnknownAccount);
+        }
+        if instrument.0 as usize >= self.plan.instruments.len() {
+            return Err(FinancialErrorV1::UnknownInstrument);
+        }
+        Ok(())
+    }
+    pub fn assert_reservations(&self) -> FinancialResult<()> {
+        let mut totals: BTreeMap<BalanceKeyV1, i64> = BTreeMap::new();
+        for (&id, reservation) in &self.state.reservations {
+            if id != reservation.id {
+                return Err(FinancialErrorV1::InvalidReservation);
+            }
+            let mut unique = BTreeSet::new();
+            for amount in &reservation.remaining {
+                let key = (reservation.account, amount.currency);
+                self.validate_key(key)?;
+                if amount.count <= 0 || !unique.insert(amount.currency) {
+                    return Err(FinancialErrorV1::InvalidReservation);
+                }
+                totals.insert(
+                    key,
+                    add(totals.get(&key).copied().unwrap_or(0), amount.count)?,
+                );
+            }
+        }
+        for (&key, balance) in &self.state.balances {
+            if balance.reserved != totals.remove(&key).unwrap_or(0) {
+                return Err(FinancialErrorV1::InvalidReservation);
+            }
+        }
+        if totals.values().any(|v| *v != 0) {
+            return Err(FinancialErrorV1::InvalidReservation);
+        }
+        Ok(())
+    }
+}
+
+impl FinancialJournalV1 {
+    fn new(retention: FinancialRetentionV1, fault: FinancialFaultV1) -> Self {
+        Self {
+            balances: BTreeMap::new(),
+            positions: BTreeMap::new(),
+            reservations: BTreeMap::new(),
+            operations: Vec::new(),
+            postings: Vec::new(),
+            position_postings: Vec::new(),
+            flows: Vec::new(),
+            discrepancies: Vec::new(),
+            posting_count: 0,
+            retention,
+            fault,
+        }
+    }
+    pub(crate) fn hit(&self, point: FinancialFaultV1) -> FinancialResult<()> {
+        if self.fault == point {
+            Err(FinancialErrorV1::InjectedPrecommit)
+        } else {
+            Ok(())
+        }
+    }
+    pub(crate) fn balance(
+        &self,
+        account: &FinancialAccountV1,
+        key: BalanceKeyV1,
+    ) -> NativeBalanceV1 {
+        self.balances
+            .get(&key)
+            .or_else(|| account.state.balances.get(&key))
+            .copied()
+            .unwrap_or_default()
+    }
+    pub(crate) fn reservation(
+        &self,
+        account: &FinancialAccountV1,
+        id: u64,
+    ) -> Option<FinancialReservationV1> {
+        self.reservations
+            .get(&id)
+            .cloned()
+            .unwrap_or_else(|| account.state.reservations.get(&id).cloned())
+    }
+    pub(crate) fn change(
+        &mut self,
+        account: &FinancialAccountV1,
+        operation: &FinancialOperationV1,
+        key: BalanceKeyV1,
+        bucket: BalanceBucketV1,
+        delta: i64,
+    ) -> FinancialResult<()> {
+        account.validate_key(key)?;
+        if delta == 0 {
+            return Ok(());
+        }
+        let mut balance = self.balance(account, key);
+        let value = match bucket {
+            BalanceBucketV1::Available => &mut balance.available,
+            BalanceBucketV1::Reserved => &mut balance.reserved,
+            BalanceBucketV1::Locked => &mut balance.locked,
+            BalanceBucketV1::Principal => &mut balance.principal,
+            BalanceBucketV1::Interest => &mut balance.interest,
+            BalanceBucketV1::Receivable => &mut balance.receivable,
+            BalanceBucketV1::Payable => &mut balance.payable,
+        };
+        let before = *value;
+        *value = add(before, delta)?;
+        if bucket != BalanceBucketV1::Available && *value < 0 {
+            return Err(FinancialErrorV1::InsufficientLiability);
+        }
+        let after = *value;
+        balance.net()?;
+        self.balances.insert(key, balance);
+        self.posting_count = self
+            .posting_count
+            .checked_add(1)
+            .ok_or(FinancialErrorV1::Overflow)?;
+        if self.retention == FinancialRetentionV1::Audit {
+            self.postings.push(NativePostingV1 {
+                operation_id: operation.operation_id,
+                source_event_id: operation.source_event_id,
+                economic_at: operation.economic_at,
+                available_at: operation.available_at,
+                definition_revision: operation.definition_revision,
+                account: key.0,
+                currency: key.1,
+                bucket,
+                before_count: before,
+                after_count: after,
+            });
+        }
+        Ok(())
+    }
+}

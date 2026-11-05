@@ -83,6 +83,20 @@ impl ExactDecimalV1 {
         self.scale
     }
 
+    pub fn checked_mul(self, other: Self) -> NumericResult<Self> {
+        Self::new(
+            checked(self.coefficient.checked_mul(other.coefficient))?,
+            self.scale + other.scale,
+        )
+    }
+
+    pub fn checked_add(self, other: Self) -> NumericResult<Self> {
+        let scale = self.scale.max(other.scale);
+        let left = checked(self.coefficient.checked_mul(pow10(scale - self.scale)?))?;
+        let right = checked(other.coefficient.checked_mul(pow10(scale - other.scale)?))?;
+        Self::new(checked(left.checked_add(right))?, scale)
+    }
+
     fn ratio(self) -> Rational {
         Rational::new(self.coefficient, 10_i128.pow(self.scale))
     }
