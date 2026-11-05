@@ -49,3 +49,13 @@ def test_public_generic_context_reports_visible_snapshot_copy_bytes(backend):
             data=frame, symbols=["X"], strategy=Idle())
     counters = result.metadata["execution_counters"]
     assert counters["context_market_snapshot_copy_bytes"] == counters["contexts_materialized"] * 40
+
+
+@pytest.mark.parametrize("dtype", [np.float64, np.float32, np.int64, np.bool_])
+def test_context_snapshot_keeps_shape_dtype_and_values_for_nonstandard_rows(dtype):
+    source = np.asarray([[0,1],[1,0]], dtype=dtype)
+    value = context(source.reshape(1,2,2))
+    assert value.close.shape == (2,2)
+    assert value.close.dtype == source.dtype
+    np.testing.assert_array_equal(value.close, source)
+    with pytest.raises(ValueError): value.close.setflags(write=True)
