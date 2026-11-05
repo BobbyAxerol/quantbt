@@ -40,10 +40,14 @@
     ".maturin/q121-04/attempt-001/scratch/pytest",
     ".maturin/q121-04/attempt-001/scratch/numba",
     ".maturin/q121-04/attempt-001/scratch/hypothesis",
-    ".maturin/q121-04/attempt-001/scratch/native-import"
+    ".maturin/q121-04/attempt-001/scratch/native-import",
+    ".maturin/q121-04/attempt-001/scratch/native-import-v2",
+    ".maturin/q121-04/attempt-001/scratch/native-import-v3",
+    ".maturin/q121-04/attempt-001/scratch/native-import-v4"
   ],
   "retain": ["source/Git/user changes", "all failed/passing receipts, logs, pins and exact wheels", "environments/offline dependencies/private evidence"],
   "cleanup": "Host PID/maps/FD check, exact ignored inactive paths only, protected hashes before/after, actual filesystem delta; no global caches/services/private data removal.",
   "not_claimed": ["observed venue matching", "rate accrual calendars/risk/liquidation/product lifecycle not implemented until later phases", "automatic full-WFO durable checkpoint", "public advanced-endpoint promotion", "remote or installed-release certification"],
-  "skipped_or_failed_is_pass": false
+  "skipped_or_failed_is_pass": false,
+  "candidate_amendment": "Register v2/v3/v4 isolated imports before extraction; preserve every earlier wheel/proof as historical. Same4GiB scratch/64MiB retention/5GiB reserve, no extra environment or publication. Final proof loads exact v4 after signed-posting rounding and required source/destination transfer-claim postings; no lifecycle schedule generation."
 }

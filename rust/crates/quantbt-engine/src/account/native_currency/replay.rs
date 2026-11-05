@@ -98,6 +98,14 @@ pub fn run_financial_replay_v1(
             uncertain_operation: None,
         });
     }
+    if let Err(error) = account.assert_claims() {
+        return Err(FinancialReplayFailureV1 {
+            error,
+            account: Some(account),
+            failed_operation: None,
+            uncertain_operation: None,
+        });
+    }
     let valuation = match account.full_valuation(&request.valuation) {
         Ok(value) => value,
         Err(error) => {

@@ -129,6 +129,25 @@ fn operation(value: &Bound<'_, PyAny>, depth: u32) -> PyResult<FinancialOperatio
                 count: *count,
             },
         },
+        ("transfer_pending", [id, from, to, asset, count]) => {
+            K::TransferPending(FinancialTransferClaimV1 {
+                claim_id: unsigned(*id)?,
+                from: physical(*from)?,
+                to: physical(*to)?,
+                amount: ResourceAmountV1 {
+                    currency: currency(*asset)?,
+                    count: *count,
+                },
+            })
+        }
+        ("settle_transfer", [id, count]) => K::SettleTransfer {
+            claim_id: unsigned(*id)?,
+            count: *count,
+        },
+        ("return_transfer", [id, count]) => K::ReturnTransfer {
+            claim_id: unsigned(*id)?,
+            count: *count,
+        },
         ("spot_fill", [account, base, quote, base_count]) => K::SpotFill {
             account: physical(*account)?,
             base: currency(*base)?,
@@ -289,6 +308,7 @@ pub(crate) fn lower(value: &Bound<'_, PyAny>) -> PyResult<FinancialReplayRequest
         balances: BTreeMap::new(),
         positions: BTreeMap::new(),
         reservations: BTreeMap::new(),
+        transfer_claims: BTreeMap::new(),
     };
     for row in value.getattr("opening_balances")?.try_iter()? {
         let row = row?;
@@ -347,7 +367,43 @@ pub(crate) fn lower(value: &Bound<'_, PyAny>) -> PyResult<FinancialReplayRequest
             return Err(error("duplicate opening position"));
         }
     }
+    for row in value.getattr("opening_reservations")?.try_iter()? {
+        let row = row?;
+        let reservation = FinancialReservationV1 {
+            id: unsigned(int_attr(&row, "reservation_id")?)?,
+            account: physical(int_attr(&row, "account")?)?,
+            parent_id: unsigned(int_attr(&row, "parent_id")?)?,
+            package_id: unsigned(int_attr(&row, "package_id")?)?,
+            remaining: resources(&row.getattr("resources")?)?,
+        };
+        if opening
+            .reservations
+            .insert(reservation.id, reservation)
+            .is_some()
+        {
+            return Err(error("duplicate opening reservation"));
+        }
+    }
     let mut operations = Vec::new();
+    for row in value.getattr("opening_transfer_claims")?.try_iter()? {
+        let row = row?;
+        let claim = FinancialTransferClaimV1 {
+            claim_id: unsigned(int_attr(&row, "claim_id")?)?,
+            from: physical(int_attr(&row, "source_account")?)?,
+            to: physical(int_attr(&row, "destination_account")?)?,
+            amount: ResourceAmountV1 {
+                currency: currency(int_attr(&row, "currency")?)?,
+                count: int_attr(&row, "count")?,
+            },
+        };
+        if opening
+            .transfer_claims
+            .insert(claim.claim_id, claim)
+            .is_some()
+        {
+            return Err(error("duplicate opening transfer claim"));
+        }
+    }
     for row in value.getattr("operations")?.try_iter()? {
         if operations.len() >= maximum_operations {
             return Err(error("operation tape exceeds capacity"));

@@ -83,20 +83,6 @@ impl ExactDecimalV1 {
         self.scale
     }
 
-    pub fn checked_mul(self, other: Self) -> NumericResult<Self> {
-        Self::new(
-            checked(self.coefficient.checked_mul(other.coefficient))?,
-            self.scale + other.scale,
-        )
-    }
-
-    pub fn checked_add(self, other: Self) -> NumericResult<Self> {
-        let scale = self.scale.max(other.scale);
-        let left = checked(self.coefficient.checked_mul(pow10(scale - self.scale)?))?;
-        let right = checked(other.coefficient.checked_mul(pow10(scale - other.scale)?))?;
-        Self::new(checked(left.checked_add(right))?, scale)
-    }
-
     fn ratio(self) -> Rational {
         Rational::new(self.coefficient, 10_i128.pow(self.scale))
     }
@@ -303,6 +289,57 @@ impl DecimalQuantumV1 {
                 .checked_mul(pow10(value.scale.saturating_sub(self.step.scale))?),
         )?;
         rounded(numerator, denominator, mode)
+    }
+
+    /// Book an exact product once, without prematurely rounding a subquantum
+    /// intermediate back into the 18-decimal ingress representation.
+    pub fn product_count(
+        self,
+        factors: &[ExactDecimalV1],
+        mode: RoundingMode,
+    ) -> NumericResult<i64> {
+        if factors.is_empty() || factors.len() > 3 {
+            return Err(error("INVALID_NUMBER", "product factors"));
+        }
+        if factors.iter().any(|factor| factor.coefficient == 0) {
+            return Ok(0);
+        }
+        let mut coefficient = 1_i128;
+        let mut scale = 0;
+        for factor in factors {
+            coefficient = checked(coefficient.checked_mul(factor.coefficient))?;
+            scale += factor.scale;
+        }
+        if scale <= self.step.scale {
+            return rounded(
+                checked(coefficient.checked_mul(pow10(self.step.scale - scale)?))?,
+                self.step.coefficient,
+                mode,
+            );
+        }
+        let denominator = 10_u128
+            .checked_pow(scale - self.step.scale)
+            .and_then(|power| (self.step.coefficient as u128).checked_mul(power));
+        if let Some(denominator) = denominator.filter(|v| *v <= i128::MAX as u128) {
+            return rounded(coefficient, denominator as i128, mode);
+        }
+        // A larger denominator makes |quotient|<1. If it exceeds u128 as well,
+        // it also exceeds twice every permitted signed-128 numerator.
+        let magnitude = coefficient.unsigned_abs();
+        let increment = match mode {
+            RoundingMode::Exact if magnitude != 0 => return Err(error("OFF_GRID", "value")),
+            RoundingMode::Floor => coefficient < 0,
+            RoundingMode::Ceiling => coefficient > 0,
+            RoundingMode::HalfEven => {
+                denominator.is_some_and(|denominator| magnitude > denominator - magnitude)
+            }
+            _ => false,
+        };
+        Ok(if increment {
+            if coefficient < 0 { -1 } else { 1 }
+        } else {
+            0
+        })
     }
 
     pub fn amount(self, count: i64) -> NumericResult<ExactDecimalV1> {

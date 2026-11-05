@@ -164,6 +164,16 @@ impl FinancialAccountV1 {
                 .reservations
                 .insert(*id, restated.state.reservations.get(id).cloned());
         }
+        for id in self
+            .state
+            .transfer_claims
+            .keys()
+            .chain(restated.state.transfer_claims.keys())
+        {
+            journal
+                .transfer_claims
+                .insert(*id, restated.state.transfer_claims.get(id).cloned());
+        }
         journal.discrepancies.extend(restated.discrepancies);
         Ok(())
     }

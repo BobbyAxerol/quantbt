@@ -36,6 +36,24 @@ class FinancialPrice:
 
 
 @dataclass(frozen=True, slots=True)
+class FinancialOpeningReservation:
+    reservation_id: int
+    account: int
+    parent_id: int
+    package_id: int
+    resources: tuple[tuple[int, int], ...]
+
+
+@dataclass(frozen=True, slots=True)
+class FinancialOpeningTransferClaim:
+    claim_id: int
+    source_account: int
+    destination_account: int
+    currency: int
+    count: int
+
+
+@dataclass(frozen=True, slots=True)
 class FinancialOperation:
     operation_id: int
     source_event_id: int
@@ -65,6 +83,8 @@ class FinancialReplayRequest:
     instruments: tuple[FinancialInstrument, ...] = ()
     opening_balances: tuple[tuple[int, int, tuple[int, ...]], ...] = ()
     opening_positions: tuple[tuple[int, int, int, float, int], ...] = ()
+    opening_reservations: tuple[FinancialOpeningReservation, ...] = ()
+    opening_transfer_claims: tuple[FinancialOpeningTransferClaim, ...] = ()
     marks: tuple[FinancialPrice | None, ...] = ()
     haircuts: tuple[float, ...] = ()
     locked_collateral: tuple[bool, ...] = ()

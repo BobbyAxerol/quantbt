@@ -72,7 +72,7 @@ def main():
     global LANE
     LANE = ROOT / ".maturin" / args.phase / "attempt-001"
     if (LANE/"cleanup.json").exists(): raise ValueError("cleanup receipt exists; do not overwrite")
-    names = NAMES if args.phase == "q121-03" else ("cargo", "pytest", "numba", "hypothesis", "native-import")
+    names = NAMES if args.phase == "q121-03" else ("cargo", "pytest", "numba", "hypothesis", "native-import", "native-import-v2", "native-import-v3", "native-import-v4")
     roots = [LANE/"scratch"/name for name in names]
     for path in roots:
         if path.is_symlink() or path.resolve() != path:
@@ -104,7 +104,8 @@ def main():
         "status": "PASS" if args.execute and not mismatches and not busy else "NOT_EXECUTED_OR_FAILED",
         "preserved": "all source, artifacts, receipts, existing environments/offline libraries, private data and unrelated services",
         "delegates_closed": (["01a1acb2-1be2-7740-845a-94c954a69a69", "01a1acb2-1c50-73a0-881b-d4eb07d917aa"] if args.phase == "q121-03"
-            else ["01a1ad15-e0a0-7a83-8ed8-54d39d389c20", "01a1ad17-19a2-77a3-9f25-e692a90583d5"])}
+            else ["01a1ad39-1fa4-7070-b465-6e2018d6e6d0"]),
+        "earlier_delegate_registry_status": (None if args.phase == "q121-03" else {"01a1ad15-e0a0-7a83-8ed8-54d39d389c20":"NOT_FOUND_AT_TERMINAL_CHECK", "01a1ad17-19a2-77a3-9f25-e692a90583d5":"NOT_FOUND_AT_TERMINAL_CHECK"})}
     save(LANE/"cleanup.json", result)
     print(json.dumps(result, sort_keys=True))
     return 0 if result["status"] == "PASS" else 1

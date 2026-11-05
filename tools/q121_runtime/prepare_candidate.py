@@ -12,9 +12,11 @@ LANE = ROOT / ".maturin/q121-03/attempt-001"
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--revision", type=int, choices=(1,2,3), default=1)
+    parser.add_argument("--revision", type=int, choices=(1,2,3,4), default=1)
     parser.add_argument("--phase", choices=("q121-03", "q121-04"), default="q121-03")
     args = parser.parse_args()
+    if args.phase=="q121-03" and args.revision>3:
+        raise ValueError("candidate revision not registered for Q121-03")
     global LANE
     LANE = ROOT / ".maturin" / args.phase / "attempt-001"
     suffix = "" if args.revision == 1 else f"-v{args.revision}"

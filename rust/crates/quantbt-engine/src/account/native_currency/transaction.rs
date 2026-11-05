@@ -13,6 +13,7 @@ pub struct FinancialStateV1 {
     pub balances: BTreeMap<BalanceKeyV1, NativeBalanceV1>,
     pub positions: BTreeMap<PositionKeyV1, FinancialPositionV1>,
     pub reservations: BTreeMap<u64, FinancialReservationV1>,
+    pub transfer_claims: BTreeMap<u64, FinancialTransferClaimV1>,
 }
 
 #[derive(Debug)]
@@ -40,6 +41,7 @@ pub(crate) struct FinancialJournalV1 {
     pub balances: BTreeMap<BalanceKeyV1, NativeBalanceV1>,
     pub positions: BTreeMap<PositionKeyV1, FinancialPositionV1>,
     pub reservations: BTreeMap<u64, Option<FinancialReservationV1>>,
+    pub transfer_claims: BTreeMap<u64, Option<FinancialTransferClaimV1>>,
     pub operations: Vec<FinancialOperationV1>,
     pub postings: Vec<NativePostingV1>,
     pub position_postings: Vec<PositionPostingV1>,
@@ -146,6 +148,7 @@ impl FinancialAccountV1 {
             }
         }
         account.assert_reservations()?;
+        account.assert_claims()?;
         Ok(account)
     }
 
@@ -267,6 +270,13 @@ impl FinancialAccountV1 {
                 self.state.reservations.remove(&key);
             }
         }
+        for (id, value) in journal.transfer_claims {
+            if let Some(value) = value {
+                self.state.transfer_claims.insert(id, value);
+            } else {
+                self.state.transfer_claims.remove(&id);
+            }
+        }
         for operation in journal.operations {
             self.last_committed = Some(operation.operation_id);
             self.last_available_at = Some(operation.available_at);
@@ -334,6 +344,22 @@ impl FinancialAccountV1 {
     pub fn operation_count(&self) -> usize {
         self.history.len()
     }
+    pub fn liquidity(&self, key: BalanceKeyV1) -> FinancialResult<NativeLiquidityV1> {
+        self.validate_key(key)?;
+        let balance = self.state.balances.get(&key).copied().unwrap_or_default();
+        Ok(NativeLiquidityV1 {
+            available_balance: balance.available,
+            spendable_count: balance.available.max(0),
+            reserved_count: balance.reserved,
+            locked_count: balance.locked,
+            borrow_capacity_count: self.plan.currencies[key.1.0 as usize]
+                .principal_limit
+                .saturating_sub(balance.principal)
+                .max(0),
+            withdrawable_count: None,
+            available_margin_count: None,
+        })
+    }
     pub fn reset(&mut self) -> FinancialResult<()> {
         *self = Self::new(Arc::clone(&self.plan), self.opening.clone(), self.retention)?;
         Ok(())
@@ -389,6 +415,37 @@ impl FinancialAccountV1 {
         }
         Ok(())
     }
+    pub fn assert_claims(&self) -> FinancialResult<()> {
+        let mut totals: BTreeMap<BalanceKeyV1, i64> = BTreeMap::new();
+        for (&id, claim) in &self.state.transfer_claims {
+            self.validate_key((claim.from, claim.amount.currency))?;
+            self.validate_key((claim.to, claim.amount.currency))?;
+            if id != claim.claim_id || claim.from == claim.to || claim.amount.count <= 0 {
+                return Err(FinancialErrorV1::InvalidInput("transfer claim"));
+            }
+            let key = (claim.from, claim.amount.currency);
+            totals.insert(
+                key,
+                add(totals.get(&key).copied().unwrap_or(0), claim.amount.count)?,
+            );
+        }
+        for (key, amount) in totals {
+            if self
+                .state
+                .balances
+                .get(&key)
+                .copied()
+                .unwrap_or_default()
+                .receivable
+                < amount
+            {
+                return Err(FinancialErrorV1::InvalidInput(
+                    "claim exceeds receivable custody",
+                ));
+            }
+        }
+        Ok(())
+    }
 }
 
 impl FinancialJournalV1 {
@@ -397,6 +454,7 @@ impl FinancialJournalV1 {
             balances: BTreeMap::new(),
             positions: BTreeMap::new(),
             reservations: BTreeMap::new(),
+            transfer_claims: BTreeMap::new(),
             operations: Vec::new(),
             postings: Vec::new(),
             position_postings: Vec::new(),
@@ -434,6 +492,42 @@ impl FinancialJournalV1 {
             .get(&id)
             .cloned()
             .unwrap_or_else(|| account.state.reservations.get(&id).cloned())
+    }
+    pub(crate) fn claim(
+        &self,
+        account: &FinancialAccountV1,
+        id: u64,
+    ) -> Option<FinancialTransferClaimV1> {
+        self.transfer_claims
+            .get(&id)
+            .cloned()
+            .unwrap_or_else(|| account.state.transfer_claims.get(&id).cloned())
+    }
+    pub(crate) fn protected_claims(
+        &self,
+        account: &FinancialAccountV1,
+        key: BalanceKeyV1,
+    ) -> FinancialResult<i64> {
+        let mut total = 0;
+        for (&id, old) in &account.state.transfer_claims {
+            if let Some(claim) = self
+                .transfer_claims
+                .get(&id)
+                .map_or(Some(old), |value| value.as_ref())
+                && (claim.from, claim.amount.currency) == key
+            {
+                total = add(total, claim.amount.count)?;
+            }
+        }
+        for (&id, claim) in &self.transfer_claims {
+            if !account.state.transfer_claims.contains_key(&id)
+                && let Some(claim) = claim
+                && (claim.from, claim.amount.currency) == key
+            {
+                total = add(total, claim.amount.count)?;
+            }
+        }
+        Ok(total)
     }
     pub(crate) fn change(
         &mut self,

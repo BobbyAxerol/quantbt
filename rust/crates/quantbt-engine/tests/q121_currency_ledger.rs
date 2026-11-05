@@ -78,6 +78,7 @@ fn opening(a_quote: i64, b_quote: i64) -> FinancialStateV1 {
         balances,
         positions: BTreeMap::new(),
         reservations: BTreeMap::new(),
+        transfer_claims: BTreeMap::new(),
     }
 }
 

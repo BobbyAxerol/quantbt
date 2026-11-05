@@ -65,10 +65,12 @@ def main():
     parser.add_argument("--phase", choices=("q121-03", "q121-04"), default="q121-03")
     parser.add_argument("--timeout", type=int, default=900)
     parser.add_argument("--candidate", action="store_true")
-    parser.add_argument("--candidate-revision", type=int, choices=(1,2,3), default=1)
+    parser.add_argument("--candidate-revision", type=int, choices=(1,2,3,4), default=1)
     parser.add_argument("--rust-only", action="store_true", help="Pin only Rust build inputs; never claim a core source certificate")
     parser.add_argument("command", nargs=argparse.REMAINDER)
     args = parser.parse_args()
+    if args.phase=="q121-03" and args.candidate_revision>3:
+        raise ValueError("candidate revision not registered for Q121-03")
     global LANE
     LANE = ROOT / ".maturin" / args.phase / "attempt-001"
     if not args.name.replace("-", "").isalnum() or not 0 < args.timeout <= 900:

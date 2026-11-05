@@ -47,6 +47,11 @@ pub struct FinancialReplayOutputCore {
     position_posting_keys: Vec<i64>,
     position_posting_lots: Vec<i64>,
     position_posting_basis: Vec<f64>,
+    reservation_metadata: Vec<i64>,
+    reservation_resources: Vec<i64>,
+    position_realized_counts: Vec<i64>,
+    liquidity_counts: Vec<i64>,
+    transfer_claims: Vec<i64>,
 }
 
 impl FinancialReplayOutputCore {
@@ -89,6 +94,11 @@ impl FinancialReplayOutputCore {
             position_posting_keys: Vec::new(),
             position_posting_lots: Vec::new(),
             position_posting_basis: Vec::new(),
+            reservation_metadata: Vec::new(),
+            reservation_resources: Vec::new(),
+            position_realized_counts: Vec::new(),
+            liquidity_counts: Vec::new(),
+            transfer_claims: Vec::new(),
         };
         if let Some(valuation) = valuation {
             for (id, nav) in &valuation.accounts {
@@ -100,11 +110,47 @@ impl FinancialReplayOutputCore {
         for (key, balance) in &account.state().balances {
             result.balance_keys.extend([key.0.0, u32::from(key.1.0)]);
             result.balance_counts.extend(balance.fields());
+            if let Ok(liquidity) = account.liquidity(*key) {
+                result.liquidity_counts.extend([
+                    liquidity.available_balance,
+                    liquidity.spendable_count,
+                    liquidity.reserved_count,
+                    liquidity.locked_count,
+                    liquidity.borrow_capacity_count,
+                ]);
+            }
         }
         for (key, position) in &account.state().positions {
             result.position_keys.extend([key.0.0, key.1.0]);
             result.position_lots.push(position.lots);
             result.position_basis.push(position.average_entry);
+            result
+                .position_realized_counts
+                .push(position.realized_native_count);
+        }
+        for reservation in account.state().reservations.values() {
+            result.reservation_metadata.extend([
+                reservation.id as i64,
+                i64::from(reservation.account.0),
+                reservation.parent_id as i64,
+                reservation.package_id as i64,
+            ]);
+            for amount in &reservation.remaining {
+                result.reservation_resources.extend([
+                    reservation.id as i64,
+                    i64::from(amount.currency.0),
+                    amount.count,
+                ]);
+            }
+        }
+        for claim in account.state().transfer_claims.values() {
+            result.transfer_claims.extend([
+                claim.claim_id as i64,
+                i64::from(claim.from.0),
+                i64::from(claim.to.0),
+                i64::from(claim.amount.currency.0),
+                claim.amount.count,
+            ]);
         }
         for posting in account.postings() {
             result.posting_metadata.extend([
@@ -207,5 +253,33 @@ impl FinancialReplayOutputCore {
     #[getter]
     fn position_posting_basis<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<f64>> {
         readonly(py, self.position_posting_basis.clone())
+    }
+    #[getter]
+    fn reservation_metadata<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<i64>> {
+        readonly(py, self.reservation_metadata.clone())
+    }
+    #[getter]
+    fn reservation_resources<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<i64>> {
+        readonly(py, self.reservation_resources.clone())
+    }
+    #[getter]
+    fn position_realized_counts<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<i64>> {
+        readonly(py, self.position_realized_counts.clone())
+    }
+    #[getter]
+    fn liquidity_counts<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<i64>> {
+        readonly(py, self.liquidity_counts.clone())
+    }
+    #[getter]
+    fn withdrawable_status(&self) -> &'static str {
+        "UNAVAILABLE_WITHOUT_QUALIFIED_RISK_PROFILE"
+    }
+    #[getter]
+    fn available_margin_status(&self) -> &'static str {
+        "UNAVAILABLE_WITHOUT_QUALIFIED_RISK_PROFILE"
+    }
+    #[getter]
+    fn transfer_claims<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<i64>> {
+        readonly(py, self.transfer_claims.clone())
     }
 }

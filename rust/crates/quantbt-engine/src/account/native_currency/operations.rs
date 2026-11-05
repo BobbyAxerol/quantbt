@@ -25,7 +25,15 @@ impl FinancialAccountV1 {
             }
             return self.stage_correction(journal, op, *target, replacement);
         }
-        let physical = operation_account(op)?;
+        let physical = match &op.kind {
+            K::SettleTransfer { claim_id, .. } | K::ReturnTransfer { claim_id, .. } => {
+                journal
+                    .claim(self, *claim_id)
+                    .ok_or(FinancialErrorV1::InvalidInput("unknown transfer claim"))?
+                    .from
+            }
+            _ => operation_account(op)?,
+        };
         if !matches!(op.kind, K::Release { .. }) && !self.plan.accounts.contains(&physical) {
             return Err(FinancialErrorV1::UnknownAccount);
         }
@@ -95,6 +103,13 @@ impl FinancialAccountV1 {
             K::SettleReceivable { account, amount } => {
                 self.positive(*account, *amount)?;
                 let key = (*account, amount.currency);
+                if add(journal.balance(self, key).receivable, negate(amount.count)?)?
+                    < journal.protected_claims(self, key)?
+                {
+                    return Err(FinancialErrorV1::InvalidInput(
+                        "transfer claim requires its declared destination",
+                    ));
+                }
                 journal.change(self, op, key, B::Receivable, negate(amount.count)?)?;
                 journal.change(self, op, key, B::Available, amount.count)?;
                 output_credit.insert(amount.currency, amount.count);
@@ -134,6 +149,78 @@ impl FinancialAccountV1 {
                     amount: *amount,
                 });
             }
+            K::TransferPending(claim) => {
+                self.positive(claim.from, claim.amount)?;
+                self.validate_key((claim.to, claim.amount.currency))?;
+                if claim.from==claim.to || journal.claim(self,claim.claim_id).is_some() || self.opening.transfer_claims.contains_key(&claim.claim_id)
+                    || self.history.iter().chain(journal.operations.iter()).any(|old|matches!(&old.kind,K::TransferPending(old) if old.claim_id==claim.claim_id)) {
+                    return Err(FinancialErrorV1::InvalidInput("duplicate/invalid transfer claim"));
+                }
+                self.spend(journal, op, claim.from, claim.amount, mode, false)?;
+                journal.change(
+                    self,
+                    op,
+                    (claim.from, claim.amount.currency),
+                    B::Receivable,
+                    claim.amount.count,
+                )?;
+                journal
+                    .transfer_claims
+                    .insert(claim.claim_id, Some(claim.clone()));
+            }
+            K::SettleTransfer { claim_id, count } | K::ReturnTransfer { claim_id, count } => {
+                let mut claim = journal
+                    .claim(self, *claim_id)
+                    .ok_or(FinancialErrorV1::InvalidInput("unknown transfer claim"))?;
+                if *count <= 0 || *count > claim.amount.count {
+                    return Err(FinancialErrorV1::InvalidInput(
+                        "transfer amount outside pending claim",
+                    ));
+                }
+                journal.change(
+                    self,
+                    op,
+                    (claim.from, claim.amount.currency),
+                    B::Receivable,
+                    negate(*count)?,
+                )?;
+                let recipient = if matches!(op.kind, K::SettleTransfer { .. }) {
+                    claim.to
+                } else {
+                    claim.from
+                };
+                journal.change(
+                    self,
+                    op,
+                    (recipient, claim.amount.currency),
+                    B::Available,
+                    *count,
+                )?;
+                if recipient == physical {
+                    output_credit.insert(claim.amount.currency, *count);
+                }
+                if recipient != claim.from {
+                    journal.flows.push(CapitalFlowV1 {
+                        operation_id: op.operation_id,
+                        economic_at: op.economic_at,
+                        from: Some(claim.from),
+                        to: Some(claim.to),
+                        amount: ResourceAmountV1 {
+                            currency: claim.amount.currency,
+                            count: *count,
+                        },
+                    });
+                }
+                claim.amount.count -= *count;
+                journal.transfer_claims.insert(
+                    *claim_id,
+                    if claim.amount.count > 0 {
+                        Some(claim)
+                    } else {
+                        None
+                    },
+                );
+            }
             K::SpotFill {
                 account,
                 base,
@@ -150,9 +237,14 @@ impl FinancialAccountV1 {
                     .quantum
                     .amount(*base_count)?;
                 let quote_spec = &self.plan.currencies[quote.0 as usize];
-                let quote_count = quote_spec
-                    .quantum
-                    .count(base_amount.checked_mul(*price)?, quote_spec.rounding)?;
+                let quote_count = quote_spec.quantum.product_count(
+                    &[
+                        base_amount,
+                        *price,
+                        quantbt_domain::quantity_contract::ExactDecimalV1::new(-1, 0)?,
+                    ],
+                    quote_spec.rounding,
+                )?;
                 if quote_count == 0 {
                     return Err(FinancialErrorV1::InvalidInput("zero rounded notional"));
                 }
@@ -160,7 +252,7 @@ impl FinancialAccountV1 {
                     (
                         ResourceAmountV1 {
                             currency: *quote,
-                            count: quote_count,
+                            count: negate(quote_count)?,
                         },
                         ResourceAmountV1 {
                             currency: *base,
@@ -175,7 +267,7 @@ impl FinancialAccountV1 {
                         },
                         ResourceAmountV1 {
                             currency: *quote,
-                            count: negate(quote_count)?,
+                            count: quote_count,
                         },
                     )
                 };
@@ -236,17 +328,16 @@ impl FinancialAccountV1 {
                 let cash = if definition.product == FinancialProductV1::Linear {
                     realized
                 } else {
-                    spec.quantum
-                        .count(
-                            definition
-                                .quantity_quantum
-                                .amount(*lots)?
-                                .checked_mul(*price)?
-                                .checked_mul(definition.multiplier)?,
-                            spec.rounding,
-                        )?
-                        .checked_neg()
-                        .ok_or(FinancialErrorV1::Overflow)?
+                    let quantity = definition.quantity_quantum.amount(*lots)?;
+                    let signed_cash_quantity =
+                        quantbt_domain::quantity_contract::ExactDecimalV1::new(
+                            -quantity.coefficient(),
+                            quantity.scale(),
+                        )?;
+                    spec.quantum.product_count(
+                        &[signed_cash_quantity, *price, definition.multiplier],
+                        spec.rounding,
+                    )?
                 };
                 if cash < 0 {
                     self.spend(
@@ -288,6 +379,7 @@ impl FinancialAccountV1 {
                 if !op.fees.is_empty()
                     || op.reservation.is_some()
                     || journal.reservation(self, reservation.id).is_some()
+                    || self.opening.reservations.contains_key(&reservation.id)
                     || self
                         .history
                         .iter()
@@ -371,7 +463,7 @@ impl FinancialAccountV1 {
         }
         self.stage_fees(journal, op, physical, mode, &mut output_credit)?;
         if let Some(use_) = &op.reservation {
-            self.finalize_reservation(journal, op, use_, mode)?;
+            self.finalize_reservation(journal, op, use_, mode, physical)?;
         }
         Ok(())
     }
@@ -483,12 +575,13 @@ impl FinancialAccountV1 {
         op: &FinancialOperationV1,
         use_: &ReservationUseV1,
         mode: FinancialAdmissionV1,
+        physical: quantbt_domain::ids::AccountId,
     ) -> FinancialResult<()> {
         let mut reservation = match journal.reservation(self, use_.id) {
             Some(reservation) => reservation,
             None if mode == FinancialAdmissionV1::RecordedFact => FinancialReservationV1 {
                 id: use_.id,
-                account: operation_account(op)?,
+                account: physical,
                 parent_id: 0,
                 package_id: 0,
                 remaining: Vec::new(),
@@ -571,6 +664,12 @@ fn operation_account(op: &FinancialOperationV1) -> FinancialResult<quantbt_domai
         | K::SettledCashflow { account, .. } => *account,
         K::Capital { from, to, .. } => from.or(*to).ok_or(FinancialErrorV1::UnknownAccount)?,
         K::Reserve(r) => r.account,
+        K::TransferPending(claim) => claim.from,
+        K::SettleTransfer { .. } | K::ReturnTransfer { .. } => {
+            return Err(FinancialErrorV1::InvalidInput(
+                "transfer claim owner lookup required",
+            ));
+        }
         K::Release { .. } => return Ok(quantbt_domain::ids::AccountId(0)),
         K::Correction { .. } => return Err(FinancialErrorV1::UnsupportedCorrection),
     })

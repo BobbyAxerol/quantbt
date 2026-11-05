@@ -14,6 +14,7 @@ pub type FinancialResult<T> = Result<T, FinancialErrorV1>;
 pub enum FinancialErrorV1 {
     InvalidInput(&'static str),
     Overflow,
+    NumericContract(&'static str, &'static str),
     UnknownAccount,
     UnknownCurrency,
     UnknownInstrument,
@@ -36,8 +37,12 @@ impl std::fmt::Display for FinancialErrorV1 {
 }
 impl std::error::Error for FinancialErrorV1 {}
 impl From<quantbt_domain::quantity_contract::NumericError> for FinancialErrorV1 {
-    fn from(_: quantbt_domain::quantity_contract::NumericError) -> Self {
-        Self::Overflow
+    fn from(error: quantbt_domain::quantity_contract::NumericError) -> Self {
+        if error.code == "NUMERIC_OVERFLOW" {
+            Self::Overflow
+        } else {
+            Self::NumericContract(error.code, error.field)
+        }
     }
 }
 
@@ -135,6 +140,18 @@ pub struct FinancialPositionV1 {
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct NativeLiquidityV1 {
+    pub available_balance: i64,
+    pub spendable_count: i64,
+    pub reserved_count: i64,
+    pub locked_count: i64,
+    pub borrow_capacity_count: i64,
+    /// No venue withdrawal/margin profile is inferred from economic NAV.
+    pub withdrawable_count: Option<i64>,
+    pub available_margin_count: Option<i64>,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum BalanceBucketV1 {
     Available,
     Reserved,
@@ -158,6 +175,15 @@ pub struct FinancialReservationV1 {
     pub parent_id: u64,
     pub package_id: u64,
     pub remaining: Vec<ResourceAmountV1>,
+}
+
+/// An index into receivable custody, never another NAV asset on top of it.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct FinancialTransferClaimV1 {
+    pub claim_id: u64,
+    pub from: AccountId,
+    pub to: AccountId,
+    pub amount: ResourceAmountV1,
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -225,6 +251,15 @@ pub enum FinancialOperationKindV1 {
         from: Option<AccountId>,
         to: Option<AccountId>,
         amount: ResourceAmountV1,
+    },
+    TransferPending(FinancialTransferClaimV1),
+    SettleTransfer {
+        claim_id: u64,
+        count: i64,
+    },
+    ReturnTransfer {
+        claim_id: u64,
+        count: i64,
     },
     SpotFill {
         account: AccountId,

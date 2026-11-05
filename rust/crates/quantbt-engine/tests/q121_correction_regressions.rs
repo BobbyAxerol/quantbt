@@ -41,6 +41,7 @@ fn account_with_wallet(cash: i64, linear: bool) -> FinancialAccountV1 {
             )]),
             positions: BTreeMap::new(),
             reservations: BTreeMap::new(),
+            transfer_claims: BTreeMap::new(),
         },
         FinancialRetentionV1::Audit,
     )
@@ -361,4 +362,53 @@ fn historical_release_after_a_corrected_exhaustion_is_a_zero_refund() {
     );
     assert!(ledger.state().reservations.is_empty());
     ledger.assert_reservations().unwrap();
+}
+
+#[test]
+fn exact_product_rounds_only_once_even_below_the_ingress_decimal_scale() {
+    let cent = DecimalQuantumV1::new("0.01".parse().unwrap()).unwrap();
+    let factors = [
+        "0.001".parse().unwrap(),
+        "0.000000000000000001".parse().unwrap(),
+    ];
+    assert_eq!(
+        cent.product_count(&factors, RoundingMode::HalfEven)
+            .unwrap(),
+        0
+    );
+    assert_eq!(
+        cent.product_count(&factors, RoundingMode::Ceiling).unwrap(),
+        1
+    );
+    let negative = [
+        "-0.001".parse().unwrap(),
+        "0.000000000000000001".parse().unwrap(),
+    ];
+    assert_eq!(
+        cent.product_count(&negative, RoundingMode::Floor).unwrap(),
+        -1
+    );
+    let tiny = ["0.000000000000000001".parse().unwrap(); 3];
+    assert_eq!(
+        cent.product_count(&tiny, RoundingMode::HalfEven).unwrap(),
+        0
+    );
+    assert_eq!(cent.product_count(&tiny, RoundingMode::Ceiling).unwrap(), 1);
+    assert!(cent.product_count(&tiny, RoundingMode::Exact).is_err());
+    assert_eq!(
+        cent.product_count(
+            &["0.005".parse().unwrap(), "1".parse().unwrap()],
+            RoundingMode::HalfEven
+        )
+        .unwrap(),
+        0
+    );
+    assert_eq!(
+        cent.product_count(
+            &["0.015".parse().unwrap(), "1".parse().unwrap()],
+            RoundingMode::HalfEven
+        )
+        .unwrap(),
+        2
+    );
 }
