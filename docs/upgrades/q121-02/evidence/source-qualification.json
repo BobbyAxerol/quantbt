@@ -1,0 +1,125 @@
+{
+  "candidate_pair": {
+    "artifact_built": false,
+    "core": "1.2.1",
+    "native": "0.4.4"
+  },
+  "captured_utc": "2026-11-05T16:26:12.366045+00:00",
+  "child_high_water_rss_bytes": 331784192,
+  "phase": "Q121-02",
+  "publication_status": "NOT_AUTHORIZED",
+  "raw_receipt_sha256": "dfda4a5f1598951b2f44098924a5720554ff55eaad99817c716093c32be39f90",
+  "remote_status": "NOT_RUN",
+  "results": [
+    {
+      "command": [
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/contracts",
+        "--basetemp",
+        "${CHECKOUT}/.maturin/q121-02/attempt-001/scratch/pytest/source003-contracts",
+        "--junitxml",
+        "${CHECKOUT}/.maturin/q121-02/attempt-001/source003/contracts.xml"
+      ],
+      "exit_code": 0,
+      "junit": {
+        "cases": 385,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      "log_sha256": "01d9c1ff4c34caf4e3897dbe9b5acf5a2979a5c413d5fac508f4946c24172e31",
+      "name": "contracts",
+      "observed_parent_peak_rss_bytes": 288956416,
+      "status": "PASS",
+      "stop_reason": null,
+      "wall_seconds": 8.829891845001839
+    },
+    {
+      "command": [
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_phase58_market_calendar_instrument_v2.py",
+        "tests/test_acc01_event_vectorized.py",
+        "tests/test_acc01_clocks_funding.py",
+        "tests/upgrade/test_q121_baseline.py",
+        "--basetemp",
+        "${CHECKOUT}/.maturin/q121-02/attempt-001/scratch/pytest/source003-regression",
+        "--junitxml",
+        "${CHECKOUT}/.maturin/q121-02/attempt-001/source003/regression.xml"
+      ],
+      "exit_code": 0,
+      "junit": {
+        "cases": 381,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      "log_sha256": "eaa12e6c1d51e75466fbc28bc84f8ce73ab882ba575817ce6deec1a2f199258b",
+      "name": "regression",
+      "observed_parent_peak_rss_bytes": 330010624,
+      "status": "PASS",
+      "stop_reason": null,
+      "wall_seconds": 11.553213391045574
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--manifest-path",
+        "rust/Cargo.toml",
+        "--offline",
+        "--locked",
+        "-p",
+        "quantbt-domain",
+        "--",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "log_sha256": "3f3613a5b1a18fc552668e148316e2c1cdd80fa4a8c86b39af539bd842042e5d",
+      "name": "rustdomain",
+      "observed_parent_peak_rss_bytes": 30171136,
+      "status": "PASS",
+      "stop_reason": null,
+      "wall_seconds": 0.253281106997747
+    },
+    {
+      "command": [
+        "-B",
+        "tools/check_module_architecture.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "4ad282d45a23c171cf9ae7baebfaa86e70ab5ba4896a484643f27a6edb92c344",
+      "name": "architecture",
+      "observed_parent_peak_rss_bytes": 16396288,
+      "status": "PASS",
+      "stop_reason": null,
+      "wall_seconds": 0.2531641550012864
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "whitespace",
+      "observed_parent_peak_rss_bytes": 10924032,
+      "status": "PASS",
+      "stop_reason": null,
+      "wall_seconds": 0.10224235797068104
+    }
+  ],
+  "schema": "quantbt.q12102.qualification.v1",
+  "scope": "SOURCE_INGRESS_AND_EXISTING_V2_REGRESSION_NOT_NEW_NATIVE_EXECUTION",
+  "source_commit": "15c6a7e",
+  "source_pin_count": 494,
+  "source_pin_digest": "e07566760e628e6036db889a9a0692b2072e16c85448767bc03d646cdcc88be8",
+  "source_unchanged_during_run": true,
+  "status": "PASS"
+}

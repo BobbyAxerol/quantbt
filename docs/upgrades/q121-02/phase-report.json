@@ -1,0 +1,164 @@
+{
+  "allowed_claims": [
+    "stable_identity_and_definition_separation",
+    "typed_exact_numeric_policy_and_primitives",
+    "versioned_profile_data_and_handshake_validation",
+    "legacy_default_registry_B0_equality",
+    "single_linear_execution_rename_witness",
+    "affected_local_source_regression"
+  ],
+  "approved_pair": {
+    "core": "1.2.1",
+    "native": "0.4.4"
+  },
+  "base_commit": "496842d8cb653ce481a8e83fd3d7739ba7e52cf7",
+  "branch": "feat/v1.2.1-economics-apf",
+  "captured_at": "2026-11-05T23:41:18.136433+07:00",
+  "cleanup": {
+    "free_bytes_after": 16317521920,
+    "observed_free_bytes_delta": 75276288,
+    "protected_file_count": 560,
+    "receipt": "evidence/cleanup.json",
+    "retained_lane_bytes_before_cleanup_receipt": 886115,
+    "status": "PASS"
+  },
+  "extra_guards": [
+    "account_numeraire_mismatch",
+    "multi_settlement_asset_legacy_account",
+    "uncertified_partial_fill_volume_conversion",
+    "unconsumed_financial_layers",
+    "unknown_schema_or_descriptor",
+    "immutable_array_and_witness_custody"
+  ],
+  "guide_hashes": {
+    "upgrade/QUANTBT_HISTORICAL_DATA_REQUIREMENTS_ARB_EXECUTION_V1_VI.md": "25dd71769e22a01894c1fe8144bf7b98356994929c06f5d46ed38a97dddf55fa",
+    "upgrade/QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md": "436752f1b60877f24bfe8453b9e99f9abdf34bade345839b4cb7ab3f633955bc"
+  },
+  "implementation_commit": "15c6a7eaf7e06e65290ce56edcb3ad8d6294e6f5",
+  "in_scope_open_correctness_findings": [],
+  "installed_baseline_pair": {
+    "core": "1.2.0",
+    "native": "0.4.3"
+  },
+  "new_artifact_status": "NOT_BUILT",
+  "next_decision": "OWNER_REVIEW_AND_SEPARATE_Q121_03_APPROVAL",
+  "not_allowed_claims": [
+    "all_guide_requirements_full_PASS",
+    "new_native_0.4.4_installed",
+    "inverse_quanto_debt_hedge_execution",
+    "observed_venue_or_queue_priority_certification",
+    "automatic_restore_or_full_WFO_checkpoint",
+    "private_alpha_economics",
+    "WFO_or_kernel_speedup",
+    "remote_CI_or_public_release_certification"
+  ],
+  "performance": {
+    "B0_core_distribution": "1.2.0",
+    "arrays_equal": true,
+    "bundle_manifest_sha256": "68298792c7de771b9f9949676b968747986bf6490bfbfe2a00e746c1d3bb4b67",
+    "cache_limit": "market allocation reused; bounded actual byte verification still happens at ingress",
+    "decoded_json_bytes": 9481,
+    "legacy_B0_default_fingerprint_equal": true,
+    "new_native_FFI_calls": 0,
+    "numpy_threads": 1,
+    "prepared_array_bytes": 258,
+    "raw_receipt_sha256": "2a2308dae9fee1274b4079cc562f6b91a256f59d73ed765c72cf57e5c17a9f65",
+    "repetitions": 20,
+    "schema": "quantbt.q12102.preparation_cost.v1",
+    "scope": "2_INSTRUMENTS_2_BARS_PREPARATION_ONLY_NOT_PUBLIC_WFO_BENCHMARK",
+    "source_commit": "15c6a7e",
+    "source_pin_digest": "e07566760e628e6036db889a9a0692b2072e16c85448767bc03d646cdcc88be8",
+    "speedup_claim": false,
+    "status": "PASS",
+    "timing_ms": {
+      "legacy_frame": {
+        "max": 5.46624,
+        "min": 2.81044,
+        "p50": 3.178647,
+        "p95": 4.3281837
+      },
+      "verified_bundle_cache": {
+        "max": 8.602902,
+        "min": 6.138071,
+        "p50": 6.653308,
+        "p95": 8.534815499999999
+      },
+      "verified_bundle_fresh": {
+        "max": 28.331864,
+        "min": 17.679338,
+        "p50": 20.5738985,
+        "p95": 22.334142550000006
+      }
+    },
+    "warmups": 3
+  },
+  "phase": "Q121-02",
+  "public_synthetic_pack": {
+    "instruments": 2,
+    "rows": 13,
+    "scope": "CONSUMER_SUBSET_NOT_FINANCIAL_CHAIN"
+  },
+  "publication_status": "NOT_AUTHORIZED_NOT_RUN",
+  "push_status": "NOT_AUTHORIZED_NOT_RUN",
+  "remaining_phase_dependencies": [
+    "Q121-03 scheduler/session foundation and later product/financial/matching/APF phases"
+  ],
+  "remote_status": "NOT_RUN",
+  "review_findings_closed": [
+    "raw_exact_value_float_coercion",
+    "midrun_newly_known_definition",
+    "bundle_catalog_asset_and_scale_join",
+    "canonical_tick_and_max_order_constraints",
+    "stale_replaced_binding_hash",
+    "trusted_legacy_slot_migration"
+  ],
+  "schema": "quantbt.phase_report.q12102.v1",
+  "scope": "LOCAL_SOURCE_BOUNDARY_QUALIFIED_NO_NEW_FINANCIAL_CAPABILITY_PROMOTED",
+  "source_qualification": "evidence/source-qualification.json",
+  "status": "PHASE_REVIEW_READY",
+  "tests": {
+    "optional_phase59": {
+      "reason": "existing parent environment lacks hypothesis",
+      "receipt_retained": true,
+      "status": "NOT_RUN_COLLECTION_BLOCKED"
+    },
+    "pure_rust_profiles": [
+      "debug",
+      "release"
+    ],
+    "pure_rust_unique_cases": 18,
+    "python_affected_regression_cases": 381,
+    "python_contract_cases": 385,
+    "python_skipped": 0,
+    "python_total_cases": 766,
+    "shared_finite_corpus_rows": 125,
+    "source_pins": 494,
+    "source_unchanged_during_gate": true
+  },
+  "work_packages": [
+    {
+      "id": "Q121-02-W01",
+      "scope_status": "COMPLETE_FOR_APPROVED_BOUNDARY_SCOPE"
+    },
+    {
+      "id": "Q121-02-W02",
+      "scope_status": "COMPLETE_FOR_APPROVED_BOUNDARY_SCOPE"
+    },
+    {
+      "id": "Q121-02-W03",
+      "scope_status": "COMPLETE_FOR_APPROVED_BOUNDARY_SCOPE"
+    },
+    {
+      "id": "Q121-02-W04",
+      "scope_status": "COMPLETE_FOR_APPROVED_BOUNDARY_SCOPE"
+    },
+    {
+      "id": "Q121-02-W05",
+      "scope_status": "COMPLETE_FOR_APPROVED_BOUNDARY_SCOPE"
+    },
+    {
+      "id": "Q121-02-W06",
+      "scope_status": "COMPLETE_FOR_APPROVED_BOUNDARY_SCOPE"
+    }
+  ]
+}

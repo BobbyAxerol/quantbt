@@ -1,0 +1,25 @@
+{
+  "collection_performed": false,
+  "companion": {
+    "path": "upgrade/QUANTBT_HISTORICAL_DATA_REQUIREMENTS_ARB_EXECUTION_V1_VI.md",
+    "sha256": "25dd71769e22a01894c1fe8144bf7b98356994929c06f5d46ed38a97dddf55fa"
+  },
+  "guide": {
+    "path": "upgrade/QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md",
+    "sha256": "436752f1b60877f24bfe8453b9e99f9abdf34bade345839b4cb7ab3f633955bc"
+  },
+  "missing_data": [
+    "observed BTC/ETH execution slices",
+    "venue rule vintages",
+    "real L2/debt/settlement/fixing coverage"
+  ],
+  "owner": "data_agent_acquires_QuantBT_consumes",
+  "producer_consumer_deltas": [
+    "permanent product identity separated from illustrative versioned funding ID",
+    "strict decimal-string JSON mini adapter",
+    "effective and knowledge/availability roles explicit",
+    "actual row coverage/sequence/visible-size checks",
+    "restore/prefix modes schema-only rejected by mini reader"
+  ],
+  "schema": "quantbt.q12102.data_requirements_delta.v1"
+}

@@ -1,0 +1,134 @@
+{
+  "rows": [
+    {
+      "evidence_class": "EXECUTION_SUBSET",
+      "expected": "public alias/asset/venue rename + common-grid metadata change preserves single-instrument equity/positions/fees",
+      "full_requirement_status": "PARTIAL_OR_LATER_PHASE_NOT_FULL_PASS",
+      "limit": "multi-venue economic scheduler not certified",
+      "requirements": [
+        "T01",
+        "T77"
+      ]
+    },
+    {
+      "evidence_class": "SCHEMA_GUARD",
+      "expected": "signed/zero/bounded domains and inverse/quanto prerequisites",
+      "full_requirement_status": "PARTIAL_OR_LATER_PHASE_NOT_FULL_PASS",
+      "limit": "nonlinear execution belongs to06",
+      "requirements": [
+        "T02",
+        "E121-02",
+        "E121-14"
+      ]
+    },
+    {
+      "evidence_class": "NUMERIC_ORACLE",
+      "expected": "common lot0.30; capacity0.50; unequal native/package ratios",
+      "full_requirement_status": "PARTIAL_OR_LATER_PHASE_NOT_FULL_PASS",
+      "limit": "actual multi-leg fills belong to08/11",
+      "requirements": [
+        "T03",
+        "E121-03"
+      ]
+    },
+    {
+      "evidence_class": "BUDGET_GUARD",
+      "expected": "fee-inclusive non-quote conversion rejected, no gross-base next-leg claim",
+      "full_requirement_status": "PARTIAL_OR_LATER_PHASE_NOT_FULL_PASS",
+      "limit": "base fee posting and consumption not run",
+      "requirements": [
+        "T04"
+      ]
+    },
+    {
+      "evidence_class": "REVISION_GUARD",
+      "expected": "stable physical key, immutable vintages, knowledge/effective lookup, dynamic runtime refusal",
+      "full_requirement_status": "PARTIAL_OR_LATER_PHASE_NOT_FULL_PASS",
+      "limit": "pending-order revision processing belongs to06/08",
+      "requirements": [
+        "T05",
+        "T76",
+        "E121-01",
+        "E121-23",
+        "API-07"
+      ]
+    },
+    {
+      "evidence_class": "DATA_GUARD",
+      "expected": "missing mark/FX requirements fail; settlement mismatch no implicit FX",
+      "full_requirement_status": "PARTIAL_OR_LATER_PHASE_NOT_FULL_PASS",
+      "limit": "valuation ledger belongs to04/06",
+      "requirements": [
+        "T06"
+      ]
+    },
+    {
+      "evidence_class": "UNSUPPORTED_LOWERING_GUARD",
+      "expected": "unconsumed product/carry/profile policy cannot enter legacy linear execution",
+      "full_requirement_status": "PARTIAL_OR_LATER_PHASE_NOT_FULL_PASS",
+      "limit": "dated funding/index execution not certified",
+      "requirements": [
+        "T07",
+        "T08"
+      ]
+    },
+    {
+      "evidence_class": "HANDSHAKE_GUARD",
+      "expected": "independent schema/API/ABI/capability mismatches; actual installed0.4.3 lacks Q121 descriptor",
+      "full_requirement_status": "PARTIAL_OR_LATER_PHASE_NOT_FULL_PASS",
+      "limit": "candidate0.4.4 native wheel not built",
+      "requirements": [
+        "R121-01"
+      ]
+    },
+    {
+      "evidence_class": "PREFIX_DATA_GUARD",
+      "expected": "UTC-ns, causal vintages, actual availability, assessment vs strategy roles; no bfill",
+      "full_requirement_status": "PARTIAL_OR_LATER_PHASE_NOT_FULL_PASS",
+      "limit": "causal event scheduler/funding events belong to03/05",
+      "requirements": [
+        "R121-11",
+        "CAU-03",
+        "CAU-05",
+        "CAU-07"
+      ]
+    },
+    {
+      "evidence_class": "BOUND_ROOT_GUARD",
+      "expected": "explicit root and checksummed snapshot; no newest-file resolver",
+      "full_requirement_status": "PARTIAL_OR_LATER_PHASE_NOT_FULL_PASS",
+      "limit": "APF multi-root RunKey conflict handling belongs to13",
+      "requirements": [
+        "API-03"
+      ]
+    },
+    {
+      "evidence_class": "UNIT_DEPTH_GUARD",
+      "expected": "explicit native units, source sequence, price-region visible-size bounds",
+      "full_requirement_status": "PARTIAL_OR_LATER_PHASE_NOT_FULL_PASS",
+      "limit": "hedge/atomic matching or fill success not certified",
+      "requirements": [
+        "HDA-04",
+        "HDA-11",
+        "LEG-06",
+        "ATM-01",
+        "ATM-06"
+      ]
+    },
+    {
+      "evidence_class": "CONSUMER_GUARD",
+      "expected": "missing layer vs explicit zero, borrow rate vs capacity, opening-state and coverage witnesses",
+      "full_requirement_status": "PARTIAL_OR_LATER_PHASE_NOT_FULL_PASS",
+      "limit": "financial postings/settlement/account invariants for new products belong to04-12",
+      "requirements": [
+        "ECO-05",
+        "ECO-08",
+        "ECO-12",
+        "ACC-02",
+        "ACC-03",
+        "ACC-11"
+      ]
+    }
+  ],
+  "schema": "quantbt.q12102.acceptance_coverage.v1"
+}

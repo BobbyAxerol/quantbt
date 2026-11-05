@@ -2,13 +2,22 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Execution checkpoint (2026-11-05, UTC):** the owner approves Q121-01 only.
-Its baseline/inventory/reproduction lane is PHASE_REVIEW_READY; Q121-02..16 remain
-NOT_STARTED / APPROVAL_PENDING. No financial-runtime patch, optimizer study,
-data acquisition, build, remote workflow or publication is authorized.
+**Q121-01 checkpoint (2026-11-05, UTC; historical):** the owner initially approved
+Q121-01 only. Its baseline/inventory/reproduction lane is PHASE_REVIEW_READY.
+This checkpoint did not authorize later phases, financial-runtime patches,
+optimizer studies, data acquisition, builds, remote workflows or publication.
 The [Q121-01 report](../docs/upgrades/q121-01/phase-report.md) records67distinct
 latest passing cases, preserved failures, seven issue observations on B0/B1,
 19source bindings and the five acceptance manifests. No new capability is promoted.
+
+**Current Q121-02 checkpoint (2026-11-05, Asia/Saigon):** approved boundary source
+is implemented on the same dev-derived branch, base496842d, source15c6a7e.
+Final source qualification is PASS:385contract +381affected-regression Python
+cases,0skips, and18pure-Rust tests in both debug/release. Cleanup/documentation
+closeout is recorded in the [Q121-02 report](../docs/upgrades/q121-02/phase-report.md).
+Candidate pair1.2.1/0.4.4 is owner-approved; schemas/API/ABI are independently
+versioned. No new native wheel, ledger, matcher, optimizer study, data acquisition,
+remote workflow or release. Q121-03..16 remain NOT_STARTED / APPROVAL_PENDING.
 
 **Planning checkpoint (2026-11-05, Asia/Saigon; historical):** the owner requests the
 complete 16-phase Q121 roadmap and the seven reviewed contract clarifications,
@@ -53,10 +62,13 @@ research evidence, not a replacement score, live allocator or trading service.
 `feat/v1.2.1-economics-apf`, created from local `dev`; the approved execution
 baseline, source/artifact equivalence and any remote drift must be established
 in Q121-01 rather than inferred from that branch name. Target core version is
-1.2.1; native/package/schema/ABI versions are separately decided and certified.
+1.2.1; the owner now approves native0.4.4 as its candidate pair. Package,
+request/result schemas and ABI remain independently versioned and certified.
 The old native 0.4.3 artifact does not gain new capabilities from this plan.
-No financial-runtime patch, alpha change, data acquisition, optimizer, build, workflow,
-push, merge, tag, live action or PyPI publication is authorized here.
+The original planning task authorized no implementation. Q121-02 now permits
+its typed boundary changes and bounded Rust-domain unit compilation only;
+no new financial engine, alpha change, data acquisition, optimizer, native wheel,
+workflow, push, merge, tag, live action or PyPI publication is authorized here.
 
 ## Previous Mode 5 Diagnostics-First Upgrade - Historical Checkpoints
 
@@ -40127,7 +40139,7 @@ Planning completion does not advance a runtime row to PASS.
 | Phase | Scope | Direct dependencies | Current status |
 |---|---|---|---|
 | [Q121-01](#q121-01) | Baseline, five issues, contracts and acceptance freeze | Approved workspace/source | PHASE_REVIEW_READY |
-| [Q121-02](#q121-02) | Identity, units, numeric/data/profile contracts | 01 | NOT_STARTED |
+| [Q121-02](#q121-02) | Identity, units, numeric/data/profile contracts | 01 | PHASE_REVIEW_READY |
 | [Q121-03](#q121-03) | Rust session, causal scheduler, FFI and recovery safety | 01,02 | NOT_STARTED |
 | [Q121-04](#q121-04) | Account ledger, valuation, reservations and FillReplay | 02,03 | NOT_STARTED |
 | [Q121-05](#q121-05) | Funding, borrowing, yield, conversions and transfers | 03,04 | NOT_STARTED |
@@ -40455,7 +40467,8 @@ artifacts/data block the appropriate row; no new capability is promoted here.
 new financial behavior remains later-phase NOT_IMPLEMENTED, not a hidden fix.
 **Journal / Report / Review:** [shared journal](#q121-journal-contract), all six
 WPs, actual repro expected/actual, issue-source distinction, guide hash, affected
-scope and next decisions. Owner approval still required to start Q121-02.
+scope and next decisions. At this historical handoff, separate owner approval
+was required for Q121-02; that approval was subsequently granted on2026-11-05.
 **Commit Boundary / Rollback:** baseline manifests, tiny repro fixtures and
 sanitized documentation in coherent commits; preserve unrelated edits. Revert
 planning/test additions if required; no production-state migration or remote action.
@@ -40465,7 +40478,15 @@ planning/test additions if required; no production-state migration or remote act
 <a id="q121-02"></a>
 ### Phase Q121-02 - Stable Identities, Typed Units And Data-Profile Contracts
 
-**Status:** NOT_STARTED / APPROVAL_PENDING / TESTS_NOT_RUN / NO_CAPABILITY_PROMOTED.
+**Status:** OWNER_APPROVED / PHASE_REVIEW_READY / LOCAL_BOUNDARY_GATES_PASS /
+CLEANUP_PASS / NO_NEW_FINANCIAL_CAPABILITY_PROMOTED.
+**Execution admission:** owner approval2026-11-05UTC, base496842d; preserve the
+existing owner plan hunk and prior receipts. One test/numeric worker,1GiB RSS,
+60s/control,600s/suite,32MiB retained and384MiB own scratch;512MiB incremental
+peak plus5GiB disk reserve. Existing parent project environment only. Bounded
+Rust-domain unit compilation is allowed; no extension/wheel build unless a
+changed boundary test requires it and admission is recorded. Register attempt001
+before tests, keep data/alphas read-only and perform terminal host-aware cleanup.
 **Goal:** prevent unit, identity, vintage and data-capability ambiguity at ingress;
 enable the same instrument-agnostic economic contract across supported routes.
 **Entry / Dependencies:** reviewed Q121-01 baseline/scope, owner approval02,
@@ -40534,6 +40555,49 @@ downstream invalidations; no automatic start of03.
 **Commit Boundary / Rollback:** schema/registry and focused adapter/test changes
 separately; explicit versioned readers and retained original artifacts/data permit
 rollback. Do not rewrite user datasets or historical receipts in place.
+
+**Execution journal (2026-11-05, Asia/Saigon):** approved pair1.2.1/0.4.4,
+legacy native API0.4/core ABI0.5 and independent boundary schemas are frozen;
+installed/package baseline remains1.2.0/0.4.3. Source15c6a7e extends existing
+preparation/public ingress, not financial state machines or WFO methodology.
+Stable IDs and effective/knowledge revisions, exact lots/rounding/overflow,
+explicit product prerequisites, profile applicability, verified mini rows and
+handshake/downgrade errors are implemented in focused shared modules.
+
+Review closed six concrete boundary gaps: raw exact values hidden by float
+projection, newly known mid-run revisions, missing asset/scale joins, ignored
+canonical tick/max constraints, stale replaced bindings and legacy slot migration.
+Market/calendar copy/pickle restores reseal immutable buffers; ordinary witness
+assignment cannot change provenance under the same prepared key. Unsupported
+partial-fill volume conversion and unconsumed financial layers fail closed.
+
+Final source003:385new contract +381affected-regression Python cases PASS,
+zero failures/errors/skips;18pure-Rust cases PASS in debug and the same18in
+release. Architecture/whitespace pass;494source pins unchanged during the gate.
+Shared125-case Python/Rust corpus is not counted as independent financial studies.
+One optional broader Phase59 collection lacked hypothesis and remains NOT_RUN;
+all required02 controls/affected suites passed. All intermediate failures remain.
+
+The13-row/two-instrument ADP-CORE consumer subset is synthetic, not a posting/
+matching or observed-venue certificate. Nonlinear execution, definition-change
+scheduling, debt/settlement/hedging/APF financial rows remain assigned to later
+phases in the coverage matrix. No new native wheel, private alpha, optimizer,
+data collection, remote action or publication occurred. No in-scope boundary
+correctness finding remains open; no universal financial/support claim is made.
+
+Preparation-only20-repeat cost: existing frame p50~3.18ms; verified fresh~20.57ms;
+verified cache hit~6.65ms on two instruments/two bars. Arrays and legacy default
+registry fingerprints match isolated B0. This is validation overhead, not a
+WFO/kernel speedup. Source gate child high-water~316.4MiB, not host-wide RSS.
+Host-aware cleanup removed only the three registered inactive scratch paths,
+verified560preserved hashes and observed75,276,288bytes recovery; current env,
+offline dependencies, source and all receipts remain. Local retained lane~0.85MiB.
+
+Full [report](../docs/upgrades/q121-02/phase-report.md),
+[strict receipt](../docs/upgrades/q121-02/evidence/source-qualification.json),
+[contracts/migration](../docs/upgrades/q121-02/README.md) and
+[cleanup](../docs/upgrades/q121-02/cleanup.md). Review-ready does not authorize03;
+the owner must separately approve the next Rust-session/scheduler foundation.
 
 ---
 
@@ -42089,9 +42153,9 @@ the existing owner edit and full prior historical body apart from the top-level
 live-to-history label. Private alphas, evidence, data and credentials are not
 added to Git/package outputs.
 
-**Current next step:** owner reviews [Q121-01 closeout](../docs/upgrades/q121-01/phase-report.md)
-and separately approves [Q121-02](#q121-02). Q121-01 was explicitly approved
-and executed after the planning checkpoint. No following phase, native/core
-version change or remote/release action starts automatically. Subsequent
+**Current next step:** owner reviews [Q121-02 closeout](../docs/upgrades/q121-02/phase-report.md)
+and separately approves [Q121-03](#q121-03). Q121-01/02 were explicitly approved
+and executed after the planning checkpoint. The candidate pair is frozen, not
+built/published. No following phase or remote/release action starts automatically. Subsequent
 approvals, scope changes and actual receipts remain append-only under the shared
 journal/report contract, preserving failed and partial attempts.

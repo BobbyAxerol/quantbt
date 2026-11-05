@@ -1,0 +1,9 @@
+{
+  "current_pack": "tests/fixtures/q12102_data/adp_core",
+  "data_source": "SYNTHETIC",
+  "economic_strategy_evidence": "NOT_RUN_NOT_REQUIRED_FOR_BOUNDARY_PHASE",
+  "event_convention": "[start,end)",
+  "inherits": "docs/upgrades/q121-01/evidence/acceptance_data_manifest.json",
+  "observed_integration": "NOT_RUN",
+  "schema": "quantbt.q12102.acceptance_data_manifest.v1"
+}

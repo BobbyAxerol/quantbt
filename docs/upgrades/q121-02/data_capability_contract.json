@@ -1,0 +1,418 @@
+{
+  "clocks": "UTC-ns_int64_half_open_intervals",
+  "limits": {
+    "combined_json_bytes": 1048576,
+    "rows": 4096
+  },
+  "no_implicit_substitutions": [
+    "missing_to_zero",
+    "rate_for_capacity",
+    "last_book_across_gap",
+    "latest_rule_for_history",
+    "mark_or_FX_peg",
+    "flat_for_open_campaign"
+  ],
+  "observed_venue_status": "NOT_QUALIFIED",
+  "projection": "confirmed_close_labelled_OHLCV_no_delayed_availability",
+  "provider_status": "NO_PROVIDER_OR_DOWNLOAD_ADDED",
+  "qualifications": [
+    "manifest_declaration",
+    "actual_checksummed_rows",
+    "execution_capability_separate"
+  ],
+  "schema": "quantbt.q12102.data_contract.v1",
+  "schemas": {
+    "DataCapabilityManifestV1": [
+      {
+        "name": "dataset_id",
+        "required": true,
+        "type": "str"
+      },
+      {
+        "name": "layers",
+        "required": true,
+        "type": "tuple[DataLayerV1, ...]"
+      },
+      {
+        "name": "opening_state",
+        "required": true,
+        "type": "OpeningStateV1"
+      },
+      {
+        "name": "rows_sha256",
+        "required": true,
+        "type": "str"
+      },
+      {
+        "name": "row_count",
+        "required": true,
+        "type": "int"
+      },
+      {
+        "name": "rules_basis",
+        "required": false,
+        "type": "str"
+      },
+      {
+        "name": "time_unit",
+        "required": false,
+        "type": "str"
+      },
+      {
+        "name": "schema",
+        "required": false,
+        "type": "str"
+      }
+    ],
+    "DataCapabilityRequestV1": [
+      {
+        "name": "interval",
+        "required": true,
+        "type": "DataIntervalV1"
+      },
+      {
+        "name": "requirements",
+        "required": true,
+        "type": "tuple[DataRequirementV1, ...]"
+      },
+      {
+        "name": "opening_state_mode",
+        "required": true,
+        "type": "str"
+      },
+      {
+        "name": "fidelity",
+        "required": false,
+        "type": "str"
+      },
+      {
+        "name": "warmup_ns",
+        "required": false,
+        "type": "int"
+      },
+      {
+        "name": "allow_current_rules_counterfactual",
+        "required": false,
+        "type": "bool"
+      },
+      {
+        "name": "max_rows",
+        "required": false,
+        "type": "int"
+      },
+      {
+        "name": "max_bytes",
+        "required": false,
+        "type": "int"
+      },
+      {
+        "name": "schema",
+        "required": false,
+        "type": "str"
+      },
+      {
+        "name": "knowledge_cutoff_ns",
+        "required": false,
+        "type": "int | None"
+      }
+    ],
+    "DataIntervalV1": [
+      {
+        "name": "start_ns",
+        "required": true,
+        "type": "int"
+      },
+      {
+        "name": "end_ns",
+        "required": true,
+        "type": "int"
+      }
+    ],
+    "DataLayerV1": [
+      {
+        "name": "instrument_id",
+        "required": true,
+        "type": "str"
+      },
+      {
+        "name": "kind",
+        "required": true,
+        "type": "str"
+      },
+      {
+        "name": "unit",
+        "required": true,
+        "type": "str"
+      },
+      {
+        "name": "role",
+        "required": true,
+        "type": "str"
+      },
+      {
+        "name": "intervals",
+        "required": true,
+        "type": "tuple[DataIntervalV1, ...]"
+      },
+      {
+        "name": "record_count",
+        "required": true,
+        "type": "int"
+      },
+      {
+        "name": "max_staleness_ns",
+        "required": true,
+        "type": "int"
+      },
+      {
+        "name": "observation",
+        "required": true,
+        "type": "str"
+      },
+      {
+        "name": "representation",
+        "required": true,
+        "type": "str"
+      },
+      {
+        "name": "gap_intervals",
+        "required": false,
+        "type": "tuple[DataIntervalV1, ...]"
+      },
+      {
+        "name": "sequence_policy",
+        "required": false,
+        "type": "str"
+      },
+      {
+        "name": "sequence_scope",
+        "required": false,
+        "type": "str | None"
+      },
+      {
+        "name": "starting_snapshot_ref",
+        "required": false,
+        "type": "str | None"
+      },
+      {
+        "name": "min_levels",
+        "required": false,
+        "type": "int"
+      },
+      {
+        "name": "min_visible_size",
+        "required": false,
+        "type": "Decimal"
+      },
+      {
+        "name": "size_unit",
+        "required": false,
+        "type": "str | None"
+      },
+      {
+        "name": "size_region",
+        "required": false,
+        "type": "str | None"
+      },
+      {
+        "name": "clock_role",
+        "required": false,
+        "type": "str"
+      },
+      {
+        "name": "profile_id",
+        "required": false,
+        "type": "str | None"
+      },
+      {
+        "name": "rate_basis",
+        "required": false,
+        "type": "str | None"
+      },
+      {
+        "name": "timestamp_resolution_ns",
+        "required": false,
+        "type": "int"
+      },
+      {
+        "name": "update_semantics",
+        "required": false,
+        "type": "str"
+      },
+      {
+        "name": "book_price_min",
+        "required": false,
+        "type": "Decimal | None"
+      },
+      {
+        "name": "book_price_max",
+        "required": false,
+        "type": "Decimal | None"
+      },
+      {
+        "name": "allow_negative_borrow_rate",
+        "required": false,
+        "type": "bool"
+      },
+      {
+        "name": "base_asset_id",
+        "required": false,
+        "type": "str | None"
+      },
+      {
+        "name": "quote_asset_id",
+        "required": false,
+        "type": "str | None"
+      },
+      {
+        "name": "settlement_asset_id",
+        "required": false,
+        "type": "str | None"
+      },
+      {
+        "name": "price_scale",
+        "required": false,
+        "type": "Decimal"
+      },
+      {
+        "name": "quantity_scale",
+        "required": false,
+        "type": "Decimal"
+      }
+    ],
+    "DataRequirementV1": [
+      {
+        "name": "instrument_id",
+        "required": true,
+        "type": "str"
+      },
+      {
+        "name": "kind",
+        "required": true,
+        "type": "str"
+      },
+      {
+        "name": "unit",
+        "required": true,
+        "type": "str"
+      },
+      {
+        "name": "role",
+        "required": true,
+        "type": "str"
+      },
+      {
+        "name": "max_staleness_ns",
+        "required": true,
+        "type": "int"
+      },
+      {
+        "name": "representation",
+        "required": true,
+        "type": "str"
+      },
+      {
+        "name": "allowed_observations",
+        "required": false,
+        "type": "tuple[str, ...]"
+      },
+      {
+        "name": "min_levels",
+        "required": false,
+        "type": "int"
+      },
+      {
+        "name": "min_visible_size",
+        "required": false,
+        "type": "Decimal"
+      },
+      {
+        "name": "size_unit",
+        "required": false,
+        "type": "str | None"
+      },
+      {
+        "name": "size_region",
+        "required": false,
+        "type": "str | None"
+      },
+      {
+        "name": "clock_role",
+        "required": false,
+        "type": "str"
+      },
+      {
+        "name": "profile_id",
+        "required": false,
+        "type": "str | None"
+      },
+      {
+        "name": "rate_basis",
+        "required": false,
+        "type": "str | None"
+      },
+      {
+        "name": "book_price_min",
+        "required": false,
+        "type": "Decimal | None"
+      },
+      {
+        "name": "book_price_max",
+        "required": false,
+        "type": "Decimal | None"
+      },
+      {
+        "name": "allow_negative_borrow_rate",
+        "required": false,
+        "type": "bool"
+      },
+      {
+        "name": "base_asset_id",
+        "required": false,
+        "type": "str | None"
+      },
+      {
+        "name": "quote_asset_id",
+        "required": false,
+        "type": "str | None"
+      },
+      {
+        "name": "settlement_asset_id",
+        "required": false,
+        "type": "str | None"
+      },
+      {
+        "name": "price_scale",
+        "required": false,
+        "type": "Decimal"
+      },
+      {
+        "name": "quantity_scale",
+        "required": false,
+        "type": "Decimal"
+      }
+    ],
+    "OpeningStateV1": [
+      {
+        "name": "mode",
+        "required": true,
+        "type": "str"
+      },
+      {
+        "name": "artifact_ref",
+        "required": false,
+        "type": "str | None"
+      },
+      {
+        "name": "sha256",
+        "required": false,
+        "type": "str | None"
+      },
+      {
+        "name": "certification_ref",
+        "required": false,
+        "type": "str | None"
+      }
+    ]
+  }
+}
