@@ -1,0 +1,111 @@
+{
+  "failed": 0,
+  "historical_invocation_entries": 201,
+  "historical_receipts": [
+    {
+      "case_entries": 4,
+      "failed_or_error_entries": 0,
+      "later_exact_passing_matches": 0,
+      "receipt_id": "lifecycle-regression.xml",
+      "sha256": "04d0987da69e657c5ef7e30ea956911ca138cb9d6ea653c5c5d46621dcc4797b"
+    },
+    {
+      "case_entries": 4,
+      "failed_or_error_entries": 0,
+      "later_exact_passing_matches": 0,
+      "receipt_id": "portfolio-regression.xml",
+      "sha256": "c8bb0b58a0fd744f4f766479c1d7dbb8923987cb46a39fb02dcb6b234fb139e5"
+    },
+    {
+      "case_entries": 6,
+      "failed_or_error_entries": 0,
+      "later_exact_passing_matches": 0,
+      "receipt_id": "sampler-factory.xml",
+      "sha256": "8e11e9c31b3a8a8a86afbd960fdb6351dc9fafd0a9d16e617f61d32b016c7298"
+    },
+    {
+      "case_entries": 23,
+      "failed_or_error_entries": 0,
+      "later_exact_passing_matches": 0,
+      "receipt_id": "unit-001.xml",
+      "sha256": "b60a7c257e83bc604b814f3cb188ceb0b227d553f3dfd5dc387702293c48d851"
+    },
+    {
+      "case_entries": 29,
+      "failed_or_error_entries": 0,
+      "later_exact_passing_matches": 0,
+      "receipt_id": "unit-002.xml",
+      "sha256": "f412ce73123077a593c01034c88f5043767843a280d3cf6a832896e5305d2c25"
+    },
+    {
+      "case_entries": 29,
+      "failed_or_error_entries": 0,
+      "later_exact_passing_matches": 0,
+      "receipt_id": "unit-003.xml",
+      "sha256": "22b2fc480693e8e7322239379e2f6433473ab561c87b7da93b4283c8ba1eafe3"
+    },
+    {
+      "case_entries": 53,
+      "failed_or_error_entries": 22,
+      "later_exact_passing_matches": 22,
+      "receipt_id": "unit-004.xml",
+      "sha256": "49d38c6ddc7a82a61bf13ef03da7d047d6baf9fa796c2b500413c0a0db7e2acb"
+    },
+    {
+      "case_entries": 53,
+      "failed_or_error_entries": 0,
+      "later_exact_passing_matches": 0,
+      "receipt_id": "unit-005.xml",
+      "sha256": "58082daaac6989633f30dda90f52ba91cd395abf8756b9ac794798ec6776836a"
+    }
+  ],
+  "latest_suites": [
+    {
+      "case_count": 53,
+      "failures": 0,
+      "receipt_id": "unit-005.xml",
+      "sha256": "58082daaac6989633f30dda90f52ba91cd395abf8756b9ac794798ec6776836a",
+      "skips": 0
+    },
+    {
+      "case_count": 4,
+      "failures": 0,
+      "receipt_id": "portfolio-regression.xml",
+      "sha256": "c8bb0b58a0fd744f4f766479c1d7dbb8923987cb46a39fb02dcb6b234fb139e5",
+      "skips": 0
+    },
+    {
+      "case_count": 4,
+      "failures": 0,
+      "receipt_id": "lifecycle-regression.xml",
+      "sha256": "04d0987da69e657c5ef7e30ea956911ca138cb9d6ea653c5c5d46621dcc4797b",
+      "skips": 0
+    },
+    {
+      "case_count": 6,
+      "failures": 0,
+      "receipt_id": "sampler-factory.xml",
+      "sha256": "8e11e9c31b3a8a8a86afbd960fdb6351dc9fafd0a9d16e617f61d32b016c7298",
+      "skips": 0
+    }
+  ],
+  "native_builds": 0,
+  "new_installs": 0,
+  "not_independent_statistical_samples": true,
+  "not_run": [
+    "fresh clean installation",
+    "sdist rebuild",
+    "all310 economics requirements",
+    "venue matching",
+    "all four sampler searches",
+    "remote matrix"
+  ],
+  "optimizer_studies": 0,
+  "passed": 67,
+  "private_alpha_runs": 0,
+  "remote_actions": [],
+  "schema": "quantbt.q121.test_results.v1",
+  "skipped": 0,
+  "status": "PASS_LATEST_REGISTERED_SCOPE",
+  "unique_latest_cases": 67
+}

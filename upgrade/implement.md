@@ -3,9 +3,12 @@
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
 **Execution checkpoint (2026-11-05, UTC):** the owner approves Q121-01 only.
-Its baseline/inventory/reproduction lane is IN_PROGRESS; Q121-02..16 remain
+Its baseline/inventory/reproduction lane is PHASE_REVIEW_READY; Q121-02..16 remain
 NOT_STARTED / APPROVAL_PENDING. No financial-runtime patch, optimizer study,
 data acquisition, build, remote workflow or publication is authorized.
+The [Q121-01 report](../docs/upgrades/q121-01/phase-report.md) records67distinct
+latest passing cases, preserved failures, seven issue observations on B0/B1,
+19source bindings and the five acceptance manifests. No new capability is promoted.
 
 **Planning checkpoint (2026-11-05, Asia/Saigon; historical):** the owner requests the
 complete 16-phase Q121 roadmap and the seven reviewed contract clarifications,
@@ -52,7 +55,7 @@ baseline, source/artifact equivalence and any remote drift must be established
 in Q121-01 rather than inferred from that branch name. Target core version is
 1.2.1; native/package/schema/ABI versions are separately decided and certified.
 The old native 0.4.3 artifact does not gain new capabilities from this plan.
-No source patch, alpha change, data acquisition, optimizer, build, workflow,
+No financial-runtime patch, alpha change, data acquisition, optimizer, build, workflow,
 push, merge, tag, live action or PyPI publication is authorized here.
 
 ## Previous Mode 5 Diagnostics-First Upgrade - Historical Checkpoints
@@ -40117,13 +40120,13 @@ Q121-01 reproduces actual source and installed behavior before assigning bugs.
 <a id="q121-phase-map"></a>
 ### Q121 Phase Map And Approval Order
 
-The owner approves Q121-01 on2026-11-05; its inventory/repro work is IN_PROGRESS.
+The owner approves Q121-01 on2026-11-05; its inventory/repro work is PHASE_REVIEW_READY.
 All other rows retain approval PENDING, execution NOT_STARTED and tests NOT_RUN.
 Planning completion does not advance a runtime row to PASS.
 
-| Phase | Scope | Direct dependencies | Initial status |
+| Phase | Scope | Direct dependencies | Current status |
 |---|---|---|---|
-| [Q121-01](#q121-01) | Baseline, five issues, contracts and acceptance freeze | Approved workspace/source | IN_PROGRESS |
+| [Q121-01](#q121-01) | Baseline, five issues, contracts and acceptance freeze | Approved workspace/source | PHASE_REVIEW_READY |
 | [Q121-02](#q121-02) | Identity, units, numeric/data/profile contracts | 01 | NOT_STARTED |
 | [Q121-03](#q121-03) | Rust session, causal scheduler, FFI and recovery safety | 01,02 | NOT_STARTED |
 | [Q121-04](#q121-04) | Account ledger, valuation, reservations and FillReplay | 02,03 | NOT_STARTED |
@@ -40361,7 +40364,7 @@ to bypass a test or rewrite historical receipts to match new source.
 <a id="q121-01"></a>
 ### Phase Q121-01 - Baseline, Five-Issue Reproduction And Release-Contract Freeze
 
-**Status:** OWNER_APPROVED / IN_PROGRESS / NO_CAPABILITY_PROMOTED.
+**Status:** OWNER_APPROVED_IMPLEMENTATION / PHASE_REVIEW_READY / NO_CAPABILITY_PROMOTED.
 **Execution admission:** owner approval2026-11-05UTC; base626805e on the
 dev-derived `feat/v1.2.1-economics-apf` branch. Preserve the owner's existing
 plan hunk; register attempt001 and protected hashes before runtime probes.
@@ -40370,6 +40373,25 @@ One numeric/financial worker,1GiB working RSS,60s/control,600s/suite,
 No new environment, dependency installation or native build. Read-only source
 review may be delegated; phase implementation and final reconciliation stay
 with the primary agent. Actual results and exceptions are recorded append-only.
+**Execution closeout (2026-11-05, UTC):** all six WPs are reconciled in the
+[phase report](../docs/upgrades/q121-01/phase-report.md) and
+[strict JSON](../docs/upgrades/q121-01/evidence/phase-report.json).
+B0 is the existing non-editable core1.2.0/native0.4.3 environment; the stale
+repo-local editable1.1.1/native0.4.2 environment is excluded.387core and2native
+retained-wheel members match; seven issue subcases have identical B0/B1
+observations. Daily funding's narrow control is ALREADY_FIXED; alias/debt/
+triangle/joint-path and receipt/APF gaps retain their distinct dispositions,
+not a financial-fix claim. An explicit static Rust/Python public control passes.
+67distinct latest cases PASS;201historical invocation entries are not independent
+tests. The22failed/error entries from the locator attempt are preserved and
+have22later exact passing matches. Three independently reviewed tooling gaps
+are closed with mutation coverage; the initial review/failed receipts remain.
+19actual source bindings,16candidate capability groups/eight concrete tuples,
+310NOT_RUN full requirements,96WPs and14NOT_MEASURED workload plans are recorded.
+Two current light/dark images are baseline-only. Cleanup uses host PID/open-file
+checks, verifies117protected pins and observes7,155,712free bytes recovered.
+Q121-02 must separately freeze candidate native/schema/API/ABI and qualify
+consumer/data contracts; no new boundary or phase is activated by this closeout.
 **Goal:** establish the actual source/artifact/runtime baseline and freeze an
 auditable release scope, required evidence and bounded test/benchmark plan.
 **Entry / Dependencies:** explicit owner approval for Q121-01; approved dev-derived
@@ -40406,7 +40428,9 @@ account mode separately; risk hedging is not same-symbol hedge-mode inventory.
 
 **Tests / Acceptance:** guide T79/T74, R121-15/16; smoke E121-22/29/39 and
 I72-01; V1.4 Q121/ACC-01/09/12 and ECO-01/07. Test input/manifest fail-closed
-and detect a deliberate source/route mismatch. Future tests are NOT_RUN now.
+and detect a deliberate source/route mismatch. These are now exercised within
+the stated baseline/provenance/inventory scope; broader financial/integration
+requirements remain NOT_RUN in their owning phases, not blanket PASS.
 Requirement and pilot counts must map real behaviors, not sum repeated invocations.
 
 **Charts / Researcher Output:** [VIS-01..05](#q121-visual-contract) inventory; capture existing quick_plot/
@@ -42036,8 +42060,10 @@ V1.4 guide and supplied companion; scoped secret/whitespace, private-alpha
 exclusion and protected guide/history/owner-edit checks also pass.
 The earlier110-check receipt retains109PASS and its then-missing-document block;
 it is historical evidence, not relabeled as a newly passing execution receipt.
-All phase approvals, runtime/math/financial/plot/package tests and performance
-measurements remain pending. No economic, native or release claim is inferred.
+At this historical planning checkpoint, phase approvals and runtime/math/
+financial/plot/package tests and performance measurements were pending.
+Later Q121-01 baseline execution has its own linked receipts, not authority
+derived from these documentation checks. No release claim is inferred.
 
 **Companion handoff follow-up (2026-11-05, UTC):** DOCUMENT_RECEIVED_HASH_MATCHED.
 The owner supplied the exact
@@ -42063,8 +42089,9 @@ the existing owner edit and full prior historical body apart from the top-level
 live-to-history label. Private alphas, evidence, data and credentials are not
 added to Git/package outputs.
 
-**Next step:** owner reviews and explicitly approves [Q121-01](#q121-01).
-No phase starts, native/core version changes or remote/release actions occur
-automatically after this planning commit. Subsequent phase approvals, scope
-changes and actual execution receipts are recorded append-only under the shared
-journal/report contract, preserving all failed or partial attempts.
+**Current next step:** owner reviews [Q121-01 closeout](../docs/upgrades/q121-01/phase-report.md)
+and separately approves [Q121-02](#q121-02). Q121-01 was explicitly approved
+and executed after the planning checkpoint. No following phase, native/core
+version change or remote/release action starts automatically. Subsequent
+approvals, scope changes and actual receipts remain append-only under the shared
+journal/report contract, preserving failed and partial attempts.

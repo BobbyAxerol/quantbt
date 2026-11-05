@@ -1,0 +1,120 @@
+{
+  "clarifications": [
+    {
+      "contract": "No-fill/no-trade does not mean zero MTM, carry or FX return.",
+      "id": "ADJ-01",
+      "phases": [
+        4,
+        13,
+        14
+      ],
+      "status": "FROZEN_REQUIREMENT_NOT_IMPLEMENTED"
+    },
+    {
+      "contract": "Flow-adjusted unitNAV or explicit flow-aware returns/DD; preserve cashflows=none legacy reporting.",
+      "id": "ADJ-02",
+      "phases": [
+        4,
+        13,
+        14,
+        15
+      ],
+      "status": "FROZEN_REQUIREMENT_NOT_IMPLEMENTED"
+    },
+    {
+      "contract": "Quote trade-notional versus fee-inclusive budget and fee/remainder currencies are explicit.",
+      "id": "ADJ-03",
+      "phases": [
+        2,
+        4,
+        8,
+        11
+      ],
+      "status": "FROZEN_REQUIREMENT_NOT_IMPLEMENTED"
+    },
+    {
+      "contract": "Native risk/obligation numeraire is independent of display currency.",
+      "id": "ADJ-04",
+      "phases": [
+        2,
+        6,
+        7,
+        11,
+        13
+      ],
+      "status": "FROZEN_REQUIREMENT_NOT_IMPLEMENTED"
+    },
+    {
+      "contract": "Fill corrections retain observed/revised history and explicit downstream carry/settlement effects.",
+      "id": "ADJ-05",
+      "phases": [
+        3,
+        4,
+        5,
+        6,
+        8,
+        13
+      ],
+      "status": "FROZEN_REQUIREMENT_NOT_IMPLEMENTED"
+    },
+    {
+      "contract": "Bounded credit mechanics do not certify later collateral-sensitive borrowing integration.",
+      "id": "ADJ-06",
+      "phases": [
+        5,
+        7,
+        11,
+        12
+      ],
+      "status": "FROZEN_REQUIREMENT_NOT_IMPLEMENTED"
+    },
+    {
+      "contract": "Negative equity/DD above100% retained; no silent change to WFO metric contracts.",
+      "id": "ADJ-07",
+      "phases": [
+        4,
+        7,
+        13,
+        14,
+        15
+      ],
+      "status": "FROZEN_REQUIREMENT_NOT_IMPLEMENTED"
+    }
+  ],
+  "decisions": [
+    {
+      "decision": "B0 installed/noneditable exact artifact, B1 explicit source; exclude stale repo venv",
+      "id": "ADR-Q121-01-BASELINE"
+    },
+    {
+      "decision": "reuse existing public forms/defaults and economic authorities; version new semantics, never preserve a known bug as financial parity",
+      "id": "ADR-Q121-01-COMPAT"
+    },
+    {
+      "decision": "Data Layer owns acquisition; no network in execution; stable identity takes precedence over companion sketch",
+      "id": "ADR-Q121-01-DATA"
+    },
+    {
+      "decision": "freeze guide31.7 same-contract ratio defaults; actual performance comparisons remain NOT_MEASURED",
+      "id": "ADR-Q121-01-PERF"
+    }
+  ],
+  "downstream_actions": [
+    {
+      "id": "NATIVE-VERSION",
+      "owner_phase": "Q121-02",
+      "status": "DESIGN_DECISION_REQUIRED_BEFORE_BOUNDARY_CHANGE"
+    },
+    {
+      "id": "DOC-PROMOTION-VERSION",
+      "owner_phase": "Q121-15/16",
+      "paths": [
+        "docs/native/public_rust_promotion.md",
+        "docs/architecture/native-rust.md"
+      ],
+      "status": "KNOWN_DOC_DRIFT"
+    }
+  ],
+  "implemented_financial_changes": [],
+  "schema": "quantbt.semantic_change_register.v1"
+}

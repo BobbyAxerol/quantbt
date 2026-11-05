@@ -1,0 +1,308 @@
+{
+  "companion": {
+    "path": "upgrade/QUANTBT_HISTORICAL_DATA_REQUIREMENTS_ARB_EXECUTION_V1_VI.md",
+    "sha256": "25dd71769e22a01894c1fe8144bf7b98356994929c06f5d46ed38a97dddf55fa"
+  },
+  "consumer_status": "PROPOSED_HANDSHAKE_RECONCILE_ACTUAL_OUTPUTS_IN_Q121_02",
+  "data_requirements_delta": [
+    "actual immutable producer manifest/schema and coverage",
+    "source/definition versus stable identity mapping",
+    "available/known/effective times and units",
+    "opening state and gap/depth/size evidence"
+  ],
+  "download_or_collector_run": false,
+  "packs": [
+    {
+      "allowed_claims": [
+        "requirements and ownership registered"
+      ],
+      "classification": "SYNTHETIC_OR_OBSERVED_MUST_BE_SEPARATELY_DECLARED",
+      "id": "ADP-CORE",
+      "local_provider_inventory": "NOT_PERFORMED; not a claim that local data is absent",
+      "not_allowed_claims": [
+        "venue-exact",
+        "hidden queue",
+        "all-size depth",
+        "historical profile qualified"
+      ],
+      "observed_data_status": "NOT_RUN_NO_OBSERVED_PACK_ADMITTED_IN_Q121_01",
+      "opening_state": "START_FLAT_BY_DESIGN / RESTORE_CERTIFIED_SNAPSHOT / REPLAY_PREFIX; choose explicitly per fixture",
+      "owner_phases": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "purpose": "tiny independent units/postings/clock expectations",
+      "required_envelope": [
+        "instrument_id",
+        "definition_revision",
+        "quantity_unit",
+        "price_role",
+        "event_ts",
+        "available_at",
+        "effective_from",
+        "known_from",
+        "source_digest",
+        "missing_reason"
+      ],
+      "status": "SYNTHETIC_BASELINE_CONTROLS_ONLY"
+    },
+    {
+      "allowed_claims": [
+        "requirements and ownership registered"
+      ],
+      "classification": "SYNTHETIC_OR_OBSERVED_MUST_BE_SEPARATELY_DECLARED",
+      "id": "ADP-L2",
+      "local_provider_inventory": "NOT_PERFORMED; not a claim that local data is absent",
+      "not_allowed_claims": [
+        "venue-exact",
+        "hidden queue",
+        "all-size depth",
+        "historical profile qualified"
+      ],
+      "observed_data_status": "NOT_RUN_NO_OBSERVED_PACK_ADMITTED_IN_Q121_01",
+      "opening_state": "START_FLAT_BY_DESIGN / RESTORE_CERTIFIED_SNAPSHOT / REPLAY_PREFIX; choose explicitly per fixture",
+      "owner_phases": [
+        2,
+        9,
+        10
+      ],
+      "purpose": "qualified snapshot/deltas/trades, sequence/depth/cadence/size",
+      "required_envelope": [
+        "instrument_id",
+        "definition_revision",
+        "quantity_unit",
+        "price_role",
+        "event_ts",
+        "available_at",
+        "effective_from",
+        "known_from",
+        "source_digest",
+        "missing_reason"
+      ],
+      "status": "REQUIREMENTS_REGISTERED_NOT_QUALIFIED"
+    },
+    {
+      "allowed_claims": [
+        "requirements and ownership registered"
+      ],
+      "classification": "SYNTHETIC_OR_OBSERVED_MUST_BE_SEPARATELY_DECLARED",
+      "id": "ADP-CARRY",
+      "local_provider_inventory": "NOT_PERFORMED; not a claim that local data is absent",
+      "not_allowed_claims": [
+        "venue-exact",
+        "hidden queue",
+        "all-size depth",
+        "historical profile qualified"
+      ],
+      "observed_data_status": "NOT_RUN_NO_OBSERVED_PACK_ADMITTED_IN_Q121_01",
+      "opening_state": "START_FLAT_BY_DESIGN / RESTORE_CERTIFIED_SNAPSHOT / REPLAY_PREFIX; choose explicitly per fixture",
+      "owner_phases": [
+        5,
+        12
+      ],
+      "purpose": "entitlement/rates/ref prices/opening positions and sparse events",
+      "required_envelope": [
+        "instrument_id",
+        "definition_revision",
+        "quantity_unit",
+        "price_role",
+        "event_ts",
+        "available_at",
+        "effective_from",
+        "known_from",
+        "source_digest",
+        "missing_reason"
+      ],
+      "status": "REQUIREMENTS_REGISTERED_NOT_QUALIFIED"
+    },
+    {
+      "allowed_claims": [
+        "requirements and ownership registered"
+      ],
+      "classification": "SYNTHETIC_OR_OBSERVED_MUST_BE_SEPARATELY_DECLARED",
+      "id": "ADP-RECEIPT",
+      "local_provider_inventory": "NOT_PERFORMED; not a claim that local data is absent",
+      "not_allowed_claims": [
+        "venue-exact",
+        "hidden queue",
+        "all-size depth",
+        "historical profile qualified"
+      ],
+      "observed_data_status": "NOT_RUN_NO_OBSERVED_PACK_ADMITTED_IN_Q121_01",
+      "opening_state": "START_FLAT_BY_DESIGN / RESTORE_CERTIFIED_SNAPSHOT / REPLAY_PREFIX; choose explicitly per fixture",
+      "owner_phases": [
+        5,
+        6,
+        7,
+        11,
+        12
+      ],
+      "purpose": "share/rebase/reward/debt/claim/liquidity",
+      "required_envelope": [
+        "instrument_id",
+        "definition_revision",
+        "quantity_unit",
+        "price_role",
+        "event_ts",
+        "available_at",
+        "effective_from",
+        "known_from",
+        "source_digest",
+        "missing_reason"
+      ],
+      "status": "REQUIREMENTS_REGISTERED_NOT_QUALIFIED"
+    },
+    {
+      "allowed_claims": [
+        "requirements and ownership registered"
+      ],
+      "classification": "SYNTHETIC_OR_OBSERVED_MUST_BE_SEPARATELY_DECLARED",
+      "id": "ADP-NLEG",
+      "local_provider_inventory": "NOT_PERFORMED; not a claim that local data is absent",
+      "not_allowed_claims": [
+        "venue-exact",
+        "hidden queue",
+        "all-size depth",
+        "historical profile qualified"
+      ],
+      "observed_data_status": "NOT_RUN_NO_OBSERVED_PACK_ADMITTED_IN_Q121_01",
+      "opening_state": "START_FLAT_BY_DESIGN / RESTORE_CERTIFIED_SNAPSHOT / REPLAY_PREFIX; choose explicitly per fixture",
+      "owner_phases": [
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "purpose": "actual net currency outputs/fees/lots/partials/settlement",
+      "required_envelope": [
+        "instrument_id",
+        "definition_revision",
+        "quantity_unit",
+        "price_role",
+        "event_ts",
+        "available_at",
+        "effective_from",
+        "known_from",
+        "source_digest",
+        "missing_reason"
+      ],
+      "status": "REQUIREMENTS_REGISTERED_NOT_QUALIFIED"
+    },
+    {
+      "allowed_claims": [
+        "requirements and ownership registered"
+      ],
+      "classification": "SYNTHETIC_OR_OBSERVED_MUST_BE_SEPARATELY_DECLARED",
+      "id": "ADP-DATED",
+      "local_provider_inventory": "NOT_PERFORMED; not a claim that local data is absent",
+      "not_allowed_claims": [
+        "venue-exact",
+        "hidden queue",
+        "all-size depth",
+        "historical profile qualified"
+      ],
+      "observed_data_status": "NOT_RUN_NO_OBSERVED_PACK_ADMITTED_IN_Q121_01",
+      "opening_state": "START_FLAT_BY_DESIGN / RESTORE_CERTIFIED_SNAPSHOT / REPLAY_PREFIX; choose explicitly per fixture",
+      "owner_phases": [
+        6,
+        7,
+        12
+      ],
+      "purpose": "expiry/fixing/publication/payment and hedge residual",
+      "required_envelope": [
+        "instrument_id",
+        "definition_revision",
+        "quantity_unit",
+        "price_role",
+        "event_ts",
+        "available_at",
+        "effective_from",
+        "known_from",
+        "source_digest",
+        "missing_reason"
+      ],
+      "status": "REQUIREMENTS_REGISTERED_NOT_QUALIFIED"
+    },
+    {
+      "allowed_claims": [
+        "requirements and ownership registered"
+      ],
+      "classification": "SYNTHETIC_OR_OBSERVED_MUST_BE_SEPARATELY_DECLARED",
+      "id": "ADP-APF",
+      "local_provider_inventory": "NOT_PERFORMED; not a claim that local data is absent",
+      "not_allowed_claims": [
+        "venue-exact",
+        "hidden queue",
+        "all-size depth",
+        "historical profile qualified"
+      ],
+      "observed_data_status": "NOT_RUN_NO_OBSERVED_PACK_ADMITTED_IN_Q121_01",
+      "opening_state": "START_FLAT_BY_DESIGN / RESTORE_CERTIFIED_SNAPSHOT / REPLAY_PREFIX; choose explicitly per fixture",
+      "owner_phases": [
+        13,
+        14
+      ],
+      "purpose": "sealed return/equity/flow/capital/lineage artifacts",
+      "required_envelope": [
+        "instrument_id",
+        "definition_revision",
+        "quantity_unit",
+        "price_role",
+        "event_ts",
+        "available_at",
+        "effective_from",
+        "known_from",
+        "source_digest",
+        "missing_reason"
+      ],
+      "status": "REQUIREMENTS_REGISTERED_NOT_QUALIFIED"
+    },
+    {
+      "allowed_claims": [
+        "requirements and ownership registered"
+      ],
+      "classification": "SYNTHETIC_OR_OBSERVED_MUST_BE_SEPARATELY_DECLARED",
+      "id": "ADP-SPARSE",
+      "local_provider_inventory": "NOT_PERFORMED; not a claim that local data is absent",
+      "not_allowed_claims": [
+        "venue-exact",
+        "hidden queue",
+        "all-size depth",
+        "historical profile qualified"
+      ],
+      "observed_data_status": "NOT_RUN_NO_OBSERVED_PACK_ADMITTED_IN_Q121_01",
+      "opening_state": "START_FLAT_BY_DESIGN / RESTORE_CERTIFIED_SNAPSHOT / REPLAY_PREFIX; choose explicitly per fixture",
+      "owner_phases": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        12,
+        15
+      ],
+      "purpose": "sparse120-day accrual/expiry/correction/checkpoint boundaries",
+      "required_envelope": [
+        "instrument_id",
+        "definition_revision",
+        "quantity_unit",
+        "price_role",
+        "event_ts",
+        "available_at",
+        "effective_from",
+        "known_from",
+        "source_digest",
+        "missing_reason"
+      ],
+      "status": "REQUIREMENTS_REGISTERED_NOT_QUALIFIED"
+    }
+  ],
+  "schema": "quantbt.acceptance_data_manifest.v1_4"
+}

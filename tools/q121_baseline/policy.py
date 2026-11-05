@@ -46,7 +46,7 @@ WORKLOADS = (
     ("options", "options", 1000, "same premium/currency/settlement/margin and hedge contract", "minimal,audit"),
     ("wfo_five_modes", "wfo", 4096, "fixed16-candidate synthetic small-fold roster; modes1..5 separately", "score,selected_audit"),
     ("diagnostics_mode5", "mode5", 4096, "same sealed observations/geometry/objectives/selectors/sampler sequence", "diagnostics,decision"),
-    ("plot_report", "diagnostics", 4096, "same completed account/retained ledgers; numerical versus rendering costs separate", "json,light_png,dark_png"),
+    ("plot_report", "reporting_renderer", 4096, "same completed account/retained ledgers; numerical versus rendering costs separate", "json,light_png,dark_png"),
     ("new_finance_sparse", "arbitrage", 120, "120 simulated days; explicit carry/claims/expiry/debt; no dense/no-cost substitute", "score,audit"),
     ("apf", "apf", 4096, "same artifact/return/flow/overlap/estimator/allocation contract", "json,panels,optional_png"),
 )

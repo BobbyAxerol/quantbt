@@ -1,0 +1,356 @@
+{
+  "baseline_native": "0.4.3",
+  "candidate_native": "NEW_ARTIFACT_REQUIRED",
+  "candidate_native_decision": "Q121-02 must freeze package/API/schema/ABI versions before changing the boundary; no reuse of baseline wheel for new capabilities",
+  "current_platform_scope": "Linux x86_64 glibc CPython3.11-3.13; Ubuntu22.04/24.04 qualification stays future",
+  "no_scope_demotion_without_owner": true,
+  "not_implicitly_promoted": [
+    "same_symbol_hedge_inventory",
+    "isolated_collateral_liquidation",
+    "historical_venue_exact_PM",
+    "uncertified_RFQ",
+    "all_strategy_checkpoint_restore"
+  ],
+  "public_defaults_changed": false,
+  "required_contract_tuples": [
+    {
+      "account": "single_quote_gross_cross",
+      "carry": "explicit_events_or_declared_interval_compatibility",
+      "execution": "close_target; Python/Numba and explicit Rust as separately qualified",
+      "fees": "one_way_execution_notional",
+      "id": "LINEAR-CLOSE",
+      "inventory": "netting_per_instrument",
+      "products": [
+        "linear_quote_settled"
+      ]
+    },
+    {
+      "account": "single_quote_gross_cross",
+      "execution": "v2-close OR v3-next-open, never conflated",
+      "feedback": "declared actor clock; arbitrary callbacks remain Python-owned",
+      "id": "EVENT-V2-V3",
+      "inventory": "netting",
+      "products": [
+        "linear_quote_settled"
+      ]
+    },
+    {
+      "account": "native_currency_asset_debt_claim_book",
+      "borrow": "authorization_capacity_rate_units_and_repayment_required",
+      "funding": "no_spot_funding",
+      "id": "SPOT-CREDIT",
+      "inventory": "net_spot_inventory_with_explicit_debt",
+      "products": [
+        "fully_funded_spot",
+        "bounded_credit_spot"
+      ]
+    },
+    {
+      "account": "native_base_wallet_plus_liabilities",
+      "id": "INVERSE",
+      "products": [
+        "fixed_quote_face_base_settled_inverse"
+      ],
+      "risk": "whole_account_native_numeraire_and_declared_factors",
+      "valuation": "reciprocal_payoff_plus_reporting_FX"
+    },
+    {
+      "account": "native_currency_assets_debt_claims",
+      "execution": "actual_net_output_dependent_or_prefunded_independent; no_implicit_venue_atomicity",
+      "id": "NLEG-RECEIPT",
+      "partition": "explicit_venue_entity_account",
+      "products": [
+        "3plus_currency_graph",
+        "rebase_receipt",
+        "nonrebase_share"
+      ],
+      "settlement": "spendable_after_finality_only"
+    },
+    {
+      "account": "one_authoritative_ledger_and_declared_currency_valuation",
+      "id": "OPTIONS-EUROPEAN",
+      "lifecycle": "expiry_fixing_publication_payment_separate",
+      "products": [
+        "European_premium_option",
+        "spot_or_perp_hedge"
+      ],
+      "risk": "declared_scenario_profile_not_venue_exact",
+      "unsupported": "American_physical_quanto_subtypes_require_separate_profile_certification"
+    },
+    {
+      "atomicity": "SIM_ACCOUNT_TRANSACTION / VENUE_MATCHED_PACKAGE / SETTLEMENT_FINALITY separately",
+      "execution": "qualified_synthetic_or_observed_book_and_declared_queue_latency",
+      "id": "L2-PARENT-RFQ",
+      "parent": "original_target_vs_matched_portion_vs_remaining",
+      "venue_claim": "firm_valid_accessible_profile_only"
+    },
+    {
+      "authority": "no_order_capital_or_score_mutation",
+      "id": "APF-READONLY",
+      "input": "sealed_returns_equity_flow_capital_lineage_with_role_overlap",
+      "intervention": "read_only_research_plan_and_authoritative_replay_request",
+      "return_basis": "simple_capital_aggregation; eligible_log_dependence"
+    }
+  ],
+  "rows": [
+    {
+      "account_policy": "declare product/currency/partition-specific tuple; no blanket isolated/hedging/PM support",
+      "binding_id": "target",
+      "contract": "gross-cross/netting close-target; explicit native shapes only",
+      "current_maturity": "SOURCE_INVENTORIED; consult source map and issue dispositions",
+      "data_profile_claim": "DECLARED_MODEL_ONLY_UNTIL_ROW_QUALIFIED",
+      "id": "linear_targets",
+      "owner_phases": [
+        "Q121-02",
+        "Q121-04",
+        "Q121-08",
+        "Q121-15"
+      ],
+      "promotion": "NOT_PROMOTED",
+      "scope": "CORE_REQUIRED"
+    },
+    {
+      "account_policy": "declare product/currency/partition-specific tuple; no blanket isolated/hedging/PM support",
+      "binding_id": "arbitrage",
+      "contract": "native-currency spot assets/debt and inverse payoff required; current generic path is linear",
+      "current_maturity": "SOURCE_INVENTORIED; consult source map and issue dispositions",
+      "data_profile_claim": "DECLARED_MODEL_ONLY_UNTIL_ROW_QUALIFIED",
+      "id": "spot_debt_inverse",
+      "owner_phases": [
+        "Q121-02",
+        "Q121-04",
+        "Q121-05",
+        "Q121-06",
+        "Q121-07",
+        "Q121-12"
+      ],
+      "promotion": "NOT_PROMOTED",
+      "scope": "CORE_REQUIRED"
+    },
+    {
+      "account_policy": "declare product/currency/partition-specific tuple; no blanket isolated/hedging/PM support",
+      "binding_id": "arbitrage",
+      "contract": "actual entitlement and settlement; fixed-position daily pass does not close all funding",
+      "current_maturity": "SOURCE_INVENTORIED; consult source map and issue dispositions",
+      "data_profile_claim": "DECLARED_MODEL_ONLY_UNTIL_ROW_QUALIFIED",
+      "id": "funding_basis_calendar",
+      "owner_phases": [
+        "Q121-05",
+        "Q121-06",
+        "Q121-12",
+        "Q121-15"
+      ],
+      "promotion": "NOT_PROMOTED",
+      "scope": "RELEASE_TARGET"
+    },
+    {
+      "account_policy": "declare product/currency/partition-specific tuple; no blanket isolated/hedging/PM support",
+      "binding_id": "arbitrage",
+      "contract": "same-account primitives; no duplicate standalone capital",
+      "current_maturity": "SOURCE_INVENTORIED; consult source map and issue dispositions",
+      "data_profile_claim": "DECLARED_MODEL_ONLY_UNTIL_ROW_QUALIFIED",
+      "id": "spot_perp_stat_arb_basket",
+      "owner_phases": [
+        "Q121-04",
+        "Q121-05",
+        "Q121-11",
+        "Q121-12"
+      ],
+      "promotion": "NOT_PROMOTED",
+      "scope": "RELEASE_TARGET"
+    },
+    {
+      "account_policy": "declare product/currency/partition-specific tuple; no blanket isolated/hedging/PM support",
+      "binding_id": "arbitrage",
+      "contract": "currency-flow actual net outputs; existing schema guard is not execution",
+      "current_maturity": "SOURCE_INVENTORIED; consult source map and issue dispositions",
+      "data_profile_claim": "DECLARED_MODEL_ONLY_UNTIL_ROW_QUALIFIED",
+      "id": "nleg_triangle",
+      "owner_phases": [
+        "Q121-08",
+        "Q121-09",
+        "Q121-11",
+        "Q121-12"
+      ],
+      "promotion": "NOT_PROMOTED",
+      "scope": "RELEASE_TARGET"
+    },
+    {
+      "account_policy": "declare product/currency/partition-specific tuple; no blanket isolated/hedging/PM support",
+      "binding_id": "arbitrage",
+      "contract": "separate venue/account spendability and non-atomic fills; currently schema-only",
+      "current_maturity": "SOURCE_INVENTORIED; consult source map and issue dispositions",
+      "data_profile_claim": "DECLARED_MODEL_ONLY_UNTIL_ROW_QUALIFIED",
+      "id": "prefunded_cross_venue",
+      "owner_phases": [
+        "Q121-05",
+        "Q121-07",
+        "Q121-11",
+        "Q121-12"
+      ],
+      "promotion": "NOT_PROMOTED",
+      "scope": "RELEASE_TARGET"
+    },
+    {
+      "account_policy": "declare product/currency/partition-specific tuple; no blanket isolated/hedging/PM support",
+      "binding_id": "arbitrage",
+      "contract": "rebase/share/claim/debt exposures; no reward-to-funding workaround",
+      "current_maturity": "SOURCE_INVENTORIED; consult source map and issue dispositions",
+      "data_profile_claim": "DECLARED_MODEL_ONLY_UNTIL_ROW_QUALIFIED",
+      "id": "receipt_debt_hedge",
+      "owner_phases": [
+        "Q121-05",
+        "Q121-06",
+        "Q121-07",
+        "Q121-11",
+        "Q121-12"
+      ],
+      "promotion": "NOT_PROMOTED",
+      "scope": "RELEASE_TARGET"
+    },
+    {
+      "account_policy": "declare product/currency/partition-specific tuple; no blanket isolated/hedging/PM support",
+      "binding_id": "static_event",
+      "contract": "TIF/reduce/post/partial/amend/cancel under qualified matching scope",
+      "current_maturity": "SOURCE_INVENTORIED; consult source map and issue dispositions",
+      "data_profile_claim": "DECLARED_MODEL_ONLY_UNTIL_ROW_QUALIFIED",
+      "id": "orders_lifecycle",
+      "owner_phases": [
+        "Q121-03",
+        "Q121-04",
+        "Q121-08"
+      ],
+      "promotion": "NOT_PROMOTED",
+      "scope": "CORE_REQUIRED"
+    },
+    {
+      "account_policy": "declare product/currency/partition-specific tuple; no blanket isolated/hedging/PM support",
+      "binding_id": "static_event",
+      "contract": "BBO/bracket/chase/iceberg/trailing/TWAP; current bracket is not all algorithms",
+      "current_maturity": "SOURCE_INVENTORIED; consult source map and issue dispositions",
+      "data_profile_claim": "DECLARED_MODEL_ONLY_UNTIL_ROW_QUALIFIED",
+      "id": "bbo_parent_algorithms",
+      "owner_phases": [
+        "Q121-08",
+        "Q121-09",
+        "Q121-10",
+        "Q121-12"
+      ],
+      "promotion": "NOT_PROMOTED",
+      "scope": "RELEASE_TARGET"
+    },
+    {
+      "account_policy": "declare product/currency/partition-specific tuple; no blanket isolated/hedging/PM support",
+      "binding_id": "options",
+      "contract": "existing Python option ledger retained; joint option/hedge finance requires qualification",
+      "current_maturity": "SOURCE_INVENTORIED; consult source map and issue dispositions",
+      "data_profile_claim": "DECLARED_MODEL_ONLY_UNTIL_ROW_QUALIFIED",
+      "id": "european_options_hedge",
+      "owner_phases": [
+        "Q121-04",
+        "Q121-06",
+        "Q121-07",
+        "Q121-11",
+        "Q121-12"
+      ],
+      "promotion": "NOT_PROMOTED",
+      "scope": "RELEASE_TARGET"
+    },
+    {
+      "account_policy": "declare product/currency/partition-specific tuple; no blanket isolated/hedging/PM support",
+      "binding_id": "portfolio",
+      "contract": "joint value/risk/reservations; gross-cross is not portfolio margin",
+      "current_maturity": "SOURCE_INVENTORIED; consult source map and issue dispositions",
+      "data_profile_claim": "DECLARED_MODEL_ONLY_UNTIL_ROW_QUALIFIED",
+      "id": "scenario_margin",
+      "owner_phases": [
+        "Q121-04",
+        "Q121-05",
+        "Q121-06",
+        "Q121-07"
+      ],
+      "promotion": "NOT_PROMOTED",
+      "scope": "CORE_REQUIRED"
+    },
+    {
+      "account_policy": "declare product/currency/partition-specific tuple; no blanket isolated/hedging/PM support",
+      "binding_id": "arbitrage",
+      "contract": "versioned profile/data/firm-access evidence; NOT_VENUE_EXACT at baseline",
+      "current_maturity": "SOURCE_INVENTORIED; consult source map and issue dispositions",
+      "data_profile_claim": "DECLARED_MODEL_ONLY_UNTIL_ROW_QUALIFIED",
+      "id": "historical_venue_pm_rfq",
+      "owner_phases": [
+        "Q121-07",
+        "Q121-09",
+        "Q121-11",
+        "Q121-12"
+      ],
+      "promotion": "NOT_PROMOTED",
+      "scope": "PROFILE_GATED"
+    },
+    {
+      "account_policy": "declare product/currency/partition-specific tuple; no blanket isolated/hedging/PM support",
+      "binding_id": "options",
+      "contract": "only lifecycle-certified subtype; existing unsupported guards preserved",
+      "current_maturity": "SOURCE_INVENTORIED; consult source map and issue dispositions",
+      "data_profile_claim": "DECLARED_MODEL_ONLY_UNTIL_ROW_QUALIFIED",
+      "id": "american_physical_quanto",
+      "owner_phases": [
+        "Q121-02",
+        "Q121-06",
+        "Q121-12"
+      ],
+      "promotion": "NOT_PROMOTED",
+      "scope": "PROFILE_GATED"
+    },
+    {
+      "account_policy": "declare product/currency/partition-specific tuple; no blanket isolated/hedging/PM support",
+      "binding_id": "arbitrage",
+      "contract": "generic schema/guard boundary required; no CLOB or NAV surrogate support",
+      "current_maturity": "SOURCE_INVENTORIED; consult source map and issue dispositions",
+      "data_profile_claim": "DECLARED_MODEL_ONLY_UNTIL_ROW_QUALIFIED",
+      "id": "amm_dex_chain",
+      "owner_phases": [
+        "Q121-02",
+        "Q121-11",
+        "Q121-12"
+      ],
+      "promotion": "NOT_PROMOTED",
+      "scope": "EXTENSION_GUARDED"
+    },
+    {
+      "account_policy": "declare product/currency/partition-specific tuple; no blanket isolated/hedging/PM support",
+      "binding_id": "options",
+      "contract": "entitlement interfaces, not an automatic product capability",
+      "current_maturity": "SOURCE_INVENTORIED; consult source map and issue dispositions",
+      "data_profile_claim": "DECLARED_MODEL_ONLY_UNTIL_ROW_QUALIFIED",
+      "id": "corporate_complex_deliverables",
+      "owner_phases": [
+        "Q121-02",
+        "Q121-06",
+        "Q121-12"
+      ],
+      "promotion": "NOT_PROMOTED",
+      "scope": "EXTENSION_GUARDED"
+    },
+    {
+      "account_policy": "declare product/currency/partition-specific tuple; no blanket isolated/hedging/PM support",
+      "binding_id": "apf",
+      "contract": "read-only folder/frame dependence/marginal/replay service; existing diagnostics adjacent only",
+      "current_maturity": "SOURCE_INVENTORIED; consult source map and issue dispositions",
+      "data_profile_claim": "DECLARED_MODEL_ONLY_UNTIL_ROW_QUALIFIED",
+      "id": "apf_contribution",
+      "owner_phases": [
+        "Q121-13",
+        "Q121-14",
+        "Q121-15",
+        "Q121-16"
+      ],
+      "promotion": "NOT_PROMOTED",
+      "scope": "RELEASE_TARGET"
+    }
+  ],
+  "schema": "quantbt.release_capability_matrix.v1",
+  "status": "FROZEN_CANDIDATE_SCOPE_NOT_RELEASE_APPROVAL",
+  "target_core": "1.2.1"
+}
