@@ -1,0 +1,12 @@
+{
+  "schema": "quantbt.q12104.pilot_registry.v1",
+  "scope": "FINANCIAL_FOUNDATION_NOT_ALPHA_ECONOMICS",
+  "private_alphas_accessed": false,
+  "optimizer_studies": 0,
+  "observed_venue_pilots": 0,
+  "pilots": [
+    {"id": "PUBLIC_SYNTHETIC_FIXED_FINANCIAL_PACKET", "route": "quantbt.core.financial_replay.run_financial_replay", "witness": "tests/accounting_q12104/test_native_generated_reconciliation.py", "status": "QUALIFIED_FINANCIAL_ONLY", "contains": ["native debt", "spot", "linear actual hedge", "premium position", "marked claim/payment", "actual fee"]},
+    {"id": "PUBLIC_FIXED_ACCOUNT_COST", "route": "Rust q121_account_witness", "witness": "evidence/fixed-account-cost.json", "status": "QUALIFIED_BOUNDED_COST_ONLY", "contains": ["10000 operations/run", "16 physical accounts", "16 currencies", "cached/full valuation equality"]}
+  ],
+  "later_owners": {"Q121-12": "Arbitrage-family and actual public strategy pilots", "Q121-15": "Cross-route/WFO performance and rendering", "Q121-16": "Final installed/release qualification"}
+}

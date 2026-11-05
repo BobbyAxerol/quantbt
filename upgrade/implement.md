@@ -29,6 +29,19 @@ Host cleanup removes only registered scratch, preserving797protected files.
 Financial domains04+, optimizer studies, remote workflows, version/capability
 promotion and publication remain unapproved; the installed baseline is unchanged.
 
+**Owner disposition and Q121-04 admission (2026-11-06, Asia/Saigon):** the owner
+explicitly defers Q12103-COST-01 until the execution flow is more complete;
+original generic/static NOT_MET budgets and receipts remain, not relabelled PASS.
+The owner separately approves Q121-04 ledger/valuation/reservation/FillReplay
+work. Q121-04 is now **PHASE_REVIEW_READY** for its explicit financial contract:
+58 native-account tests,211 pure-Rust tests and566 affected Python regressions
+PASS; no final skip. See the [report](../docs/upgrades/q121-04/phase-report.md),
+[requirement slices](../docs/upgrades/q121-04/acceptance_coverage_matrix.json) and
+[test/resource/cleanup registration](../docs/upgrades/q121-04/test_execution_plan.json).
+Host cleanup preserved805hashed files and recovered587,911,168bytes. Later
+financial-domain, public-route and installed-release laws are not certified by
+this foundation. No Q121-05+, push, workflow or release is authorized.
+
 **Planning checkpoint (2026-11-05, Asia/Saigon; historical):** the owner requests the
 complete 16-phase Q121 roadmap and the seven reviewed contract clarifications,
 including domain-aware plotting/reporting. This authorizes documentation only.
@@ -40093,8 +40106,9 @@ NOT_STARTED with individual approvals PENDING and implementation gates NOT_RUN.
 <a id="q121-upgrade-scope"></a>
 ## QuantBT 1.2.1 - Economics, Multi-Leg Execution, APF And Domain Visualization
 
-**Current status:** Q121-01/02 PHASE_REVIEW_READY; Q121-03 correctness qualified,
-cost review required. Q121-04..16 NOT_STARTED / APPROVAL_PENDING.
+**Current status:** Q121-01/02/04 PHASE_REVIEW_READY; Q121-03 correctness qualified,
+original cost misses retained and optimization owner-deferred. Q121-05..16
+NOT_STARTED / APPROVAL_PENDING. Foundation approval is not later-domain promotion.
 **Original planning checkpoint:** PLAN_WRITTEN / PHASE_APPROVALS_PENDING /
 IMPLEMENTATION_NOT_STARTED (historical, superseded by the current phase map).
 **Owner request:** 2026-11-05, Asia/Saigon. Add the 16 existing guide phases,
@@ -40155,7 +40169,7 @@ foundation tests do not advance a later financial-domain row to PASS.
 | [Q121-01](#q121-01) | Baseline, five issues, contracts and acceptance freeze | Approved workspace/source | PHASE_REVIEW_READY |
 | [Q121-02](#q121-02) | Identity, units, numeric/data/profile contracts | 01 | PHASE_REVIEW_READY |
 | [Q121-03](#q121-03) | Rust session, causal scheduler, FFI and recovery safety | 01,02 | CORRECTNESS_QUALIFIED_COST_REVIEW_REQUIRED |
-| [Q121-04](#q121-04) | Account ledger, valuation, reservations and FillReplay | 02,03 | NOT_STARTED |
+| [Q121-04](#q121-04) | Account ledger, valuation, reservations and FillReplay | 02,03 | PHASE_REVIEW_READY |
 | [Q121-05](#q121-05) | Funding, borrowing, yield, conversions and transfers | 03,04 | NOT_STARTED |
 | [Q121-06](#q121-06) | Product lifecycle, settlement and options exposure | 02,04,05 | NOT_STARTED |
 | [Q121-07](#q121-07) | Margin, collateral, currency liquidity and risk actions | 04,05,06 | NOT_STARTED |
@@ -40764,7 +40778,11 @@ no push, CI, merge, version bump or publication has run.
 <a id="q121-04"></a>
 ### Phase Q121-04 - Account Ledger, Valuation, Reservations And FillReplay Authority
 
-**Status:** NOT_STARTED / APPROVAL_PENDING / TESTS_NOT_RUN / NO_CAPABILITY_PROMOTED.
+**Status:** PHASE_REVIEW_READY / LOCAL_FINANCIAL_FOUNDATION_QUALIFIED / NO_CAPABILITY_PROMOTED.
+**Owner approval:** Q121-04 only; Q121-03 cost review explicitly deferred while
+preserving original NOT_MET evidence. No scientific-method changes, Q121-05,
+public capability/version promotion, push/CI/merge/tag/publication.
+**Execution registration:** [bounded test/resource/cleanup plan](../docs/upgrades/q121-04/test_execution_plan.json).
 **Goal:** establish auditable financial state transitions and reconciliation for
 mixed assets, liabilities, claims, positions and capital without duplicate authority.
 **Entry / Dependencies:** approval04 and reviewed Q121-02/03 units/ownership/
@@ -40838,6 +40856,55 @@ output retention, numerical tolerances and first divergence; owner reviews05 ent
 **Commit Boundary / Rollback:** focused ledger/state, operations, replay and
 output adapters in tested commits; versioned old/new contracts and retained
 exact artifacts for reproduction. No rewrite of recorded history or alpha code.
+
+**Final local journal (2026-11-06, Asia/Saigon):** W01..W06 complete within the
+explicit native-currency financial contract. The [full report](../docs/upgrades/q121-04/phase-report.md),
+[machine receipt](../docs/upgrades/q121-04/phase-report.json),
+[posting contract](../docs/upgrades/q121-04/financial_operation_spec.md),
+[correction ADR](../docs/upgrades/q121-04/correction_dependency_adr.md),
+[reconciliation](../docs/upgrades/q121-04/account_reconciliation_report.json),
+[data manifest](../docs/upgrades/q121-04/acceptance_data_manifest.json) and
+[coverage matrix](../docs/upgrades/q121-04/acceptance_coverage_matrix.json) bind
+actual source, typed request/output, exact local wheel/extension hashes and
+37scoped requirement slices. Downstream rows remain NOT_RUN, not full-chain PASS.
+
+- Authority: focused Rust modules inside existing account substrate, reuse pure
+  position-delta law, typed Python packing only. Legacy linear/default public
+  routes, WFO methodology and installed1.2.0/0.4.3 pair remain unchanged.
+- Numerical witnesses: borrow100 NAVdelta0; accrue2.50/pay/repay NAV997.50;
+  buy2BASE with0.002BASE fee owns1.998; FX167.80->169.75->184.75; capital
+  1000->1150 with external150/PnL0; source-owned transfer claim counted once;
+  receipt500-debt400-hedge100 delta0, hedge500 leaves-400; triangle100->97.0299.
+  Mixed actual spot/linear/premium/debt/claim packet reconciles at each prefix.
+- Validation: final58native Python +211pure-Rust +566affected Python regression
+  PASS, no skip. Four Decimal packs,12cases,50ordered events; generated64-prefix
+  sequences across three retentions. Exact count/ID equality; analytical NAV
+  abs1e-9+rel1e-12 in declared reporting units. Pre/postcommit faults, stale/reset
+  previews, source/revision deduplication, corrections, fees and cash partitions
+  are tested. Closed review findings retain red-before/green-after receipts.
+- Work/cost:10,000fixed operations/run,16accounts x16currencies,313valuation calls,
+  3warmups/20paired repetitions. Cached/full financial equality; p50
+  113.825/164.612ms,1.446x within this workload only. No public WFO speedup claim;
+  Q121-03 old-control NOT_MET evidence remains owner-deferred, not PASS.
+- Resources: build child high-water about709MiB, final regression sampled tree
+  about572MiB; one build/test owner/thread. Host cleanup checked164PIDs, removed
+  eight exact registered scratch paths, preserved805hashes with zero mismatches,
+  recovered587,911,168bytes and left16,211,496,960bytes available. Retained lane
+  evidence about6.8MiB/64MiB. Source, exact artifacts, receipts and offline tools
+  preserved; no alpha access, environment install, service stop or broad purge.
+- Final readback: module architecture and public API inventory PASS without
+  threshold changes; phase JSON, docs/guide/plan anchors, privacy and whitespace
+  checked. Source-qualified native wheel remains local0.4.3 filename candidate,
+  not publication0.4.4 or installed-release proof. Final lock/remote gate belongs16.
+- Correctness disposition: zero known unresolved findings in the implemented04
+  contract. Financial facts are not venue risk/withdrawal authorization, product
+  lifecycle, matcher/package execution or a qualified return/APF service. Those
+  explicit downstream dependencies remain05/06/07/08/09/11/12/13/15/16, not hidden
+  debt or a claim of early support. Owner approval05 is still required.
+- Local commits: `8a0fdf8` registration, `639d510` financial authority,
+  `241b222` typed adapter/oracles, `a98faf5` correction/fee closure,
+  `40026e4` signed rounding/transfer claim certification. Documentation closeout
+  follows as a separate local commit. No push/CI/merge/tag/version/publication.
 
 
 ---

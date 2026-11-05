@@ -1,0 +1,48 @@
+{
+  "data_class": "PUBLIC_SYNTHETIC_EXACT_FINANCIAL_FACTS",
+  "execution_receipt": "evidence/native-qualified.json",
+  "fixture_metadata": "Original HAND_EXPECTATIONS_TESTS_NOT_RUN denotes authored expectations; final execution is certified by separate immutable receipts, not rewritten fixture history.",
+  "fixtures": {
+    "tests/accounting_q12104/fixtures/debt_fx.json": {
+      "cases": [
+        "borrow_accrue_partial_pay_repay",
+        "opening_debt_capitalized_interest",
+        "foreign_asset_debt_claim_fx",
+        "missing_fx_is_not_zero"
+      ],
+      "events": 14,
+      "sha256": "e533a91f5ec9e17059d476ccc714f97858bb70f1401f655929842ada466e5b84"
+    },
+    "tests/accounting_q12104/fixtures/linear_replay.json": {
+      "cases": [
+        "linear_multiplier_scale_reduce_reverse",
+        "recorded_fill_fact_risk_audit_idempotency"
+      ],
+      "events": 16,
+      "sha256": "e83fe0ea0940c9004e8a47709130827a79f34777a66ad4cba790e5d92c7ec80f"
+    },
+    "tests/accounting_q12104/fixtures/scoped_capital.json": {
+      "cases": [
+        "capital_parent_scope",
+        "capital_A_scope",
+        "capital_B_scope",
+        "capital_event_time_fx"
+      ],
+      "events": 12,
+      "sha256": "0dc456a978612df4b99f7bd89b085889e47c09943298b6491de2bed71fc5d4bb"
+    },
+    "tests/accounting_q12104/fixtures/spot_reservations.json": {
+      "cases": [
+        "spot_buy_two_base_fee",
+        "reserved_budget_is_not_owned_base"
+      ],
+      "events": 8,
+      "sha256": "6d34ff31ffc515775fcbebe055cbfc3d227102e0c1861003581f7e23bd9f85cb"
+    }
+  },
+  "identity_join": "Exact typed request + currency/instrument quantum/definition + source manifest + artifact hash",
+  "observed_depth": false,
+  "opening_mode": "Explicit native snapshot or start-flat financial input; not arbitrary strategy/session recovery",
+  "private_data": false,
+  "schema": "quantbt.q12104.acceptance_data.v1"
+}

@@ -1,4 +1,4 @@
-"""Host-verified cleanup of only the registered Q121-03 reproducible scratch."""
+"""Host-verified cleanup of only registered Q121 foundation scratch paths."""
 from __future__ import annotations
 import argparse
 from datetime import datetime, timezone
