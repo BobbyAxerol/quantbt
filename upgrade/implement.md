@@ -18,6 +18,14 @@ Its bytes remain unchanged. The [local execution contract](#q121-execution-contr
 records owner-requested clarifications and visualization requirements; these
 extend the existing work packages, not the number of phases or guide records.
 
+**Historical-data companion:** the owner has now supplied
+[Data Layer handoff V1](QUANTBT_HISTORICAL_DATA_REQUIREMENTS_ARB_EXECUTION_V1_VI.md).
+Its SHA-256 matches the V1.4 guide's pinned source:
+`25dd71769e22a01894c1fe8144bf7b98356994929c06f5d46ed38a97dddf55fa`.
+The missing-document dependency is resolved; actual data, consumer schemas and
+coverage remain subject to Q121-01/02 and the relevant domain-phase gates.
+This is a requirements handoff, not authorization to collect data or start a phase.
+
 **Navigation:** [scope/approval](#q121-upgrade-scope),
 [phase map](#q121-phase-map), [contract amendments](#q121-owner-amendments),
 [domain plots](#q121-visual-contract), [journal/review](#q121-journal-contract),
@@ -40185,9 +40193,14 @@ same-symbol hedge-mode inventory or a venue's isolated-liquidation semantics.
    review cannot hide mandatory unresolved rows behind a generic PASS.
 6. Use guide ADP-CORE/L2/CARRY/RECEIPT/NLEG/DATED/APF/SPARSE packs and validated
    opening state: start-flat by design, certified snapshot or prefix replay.
-   The historical-data companion is an external dependency to resolve/pin in01/02;
-   absence is not permission to invent fields, download inside the run or stop
-   unrelated pure-economic oracle work. Send versioned DataRequirementsDelta.
+   The [historical-data companion](QUANTBT_HISTORICAL_DATA_REQUIREMENTS_ARB_EXECUTION_V1_VI.md)
+   is received and hash-pinned. In01/02 reconcile its envelope/units/time (9),
+   capability manifest (11), proposed consumer handshake (13) and mini-bundle
+   requirements (15) with actual producer outputs. Document receipt does not
+   qualify data or implement the proposed API. Send versioned DataRequirementsDelta
+   for unresolved fields; do not invent data, download inside a run or stop
+   unrelated pure-economic oracle work. Data-agent HD work packages/HDT requirements
+   remain separate from the96QuantBT WPs and310guide records.
 7. Test ladder is tiny numerical trace, targeted state/property/mutation,
    same-contract differential, short public pilot, bounded soak/performance,
    and installed consumer where affected. Fixtures cover exact intermediate
@@ -40352,7 +40365,8 @@ workspace and source/artifact read access. Planning-branch creation is not that 
 [scope29](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#v13-decision),
 [test/traceability34-35](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#v13-tests),
 [handoff37](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#v14-handoff),
-[phase amendments43](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#v14-phase-binding).
+[phase amendments43](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#v14-phase-binding),
+[data-agent boundary and handoff, companion1/9/11/13/15](QUANTBT_HISTORICAL_DATA_REQUIREMENTS_ARB_EXECUTION_V1_VI.md).
 
 **Scope / Non-Goals:** inventory and tiny repros, no financial implementation,
 default/version changes, new optimizer study, live/provider calls or publication.
@@ -40423,7 +40437,8 @@ actual existing schemas and resolved data-agent/consumer handshake owners.
 [artifact/data26-27](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#chapter-26),
 [canonical economics30](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#v13-economics),
 [mini packs37](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#v14-handoff),
-[hedge units38](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#v14-hedge).
+[hedge units38](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#v14-hedge),
+[data envelope/manifest/consumer/mini bundles, companion9/11/13/15](QUANTBT_HISTORICAL_DATA_REQUIREMENTS_ARB_EXECUTION_V1_VI.md).
 
 **Scope / Non-Goals:** extend actual registry/request boundaries, not full fixed-
 point storage, new downloader, one account per ticker or unconditional venue support.
@@ -40443,8 +40458,13 @@ Freeze the permitted quantity/price/rate domains before new financial operations
 **Domain Decisions / Owner Amendments:** ADJ-03/04 units are explicit at the
 boundary; define quote-spend/gross-fee budget roles before08. Register ADJ-02/07
 report-view identities now without claiming their APF reducers implemented.
-Historical companion not present in the approved inputs needs a pinned external
-handoff/delta, not a made-up local link or a downloader in the engine.
+The received companion defines requirements, not a qualified dataset or an
+implemented consumer API; reconcile actual schema/producer capabilities and
+record versioned deltas. Its V1 funding sketch's version-containing instrument
+identifier is illustrative: the consumer mapping must obey the V1.4 stable
+InstrumentId/definition-revision separation, preserving raw source identity.
+Do not copy that sketch into a conflicting identity contract or add a downloader
+to the engine. Keep the supplied companion bytes unchanged.
 
 **Tests / Acceptance:** guide T01..08/T76/T77, E121-01/02/03/14/23,
 R121-01/11, API-03/07; V1.4 HDA-04/11, LEG-06, ATM-01/06,
@@ -41994,33 +42014,37 @@ tests, mathematical conformance, market backtests, benchmarks, installed wheels,
 remote CI and publication remain NOT_RUN / NOT_AUTHORIZED by this planning task.
 
 **Verification status (2026-11-05, Asia/Saigon):**
-STRUCTURE_AND_PLAN_LINKS_PASS / EXTERNAL_COMPANION_PENDING. Bounded verification
+STRUCTURE_AND_PLAN_LINKS_PASS / COMPANION_SOURCE_HANDOFF_PASS. Bounded verification
 finds exactly16ordered phases,96distinct original WPs, all15required fields and
 direct detailed-guide links per phase,310original guide records, seven ADJ and
-five VIS controls. Unified-plan local links/anchors, authorized-document secret
-scan, private-alpha exclusion, protected guide/history/owner-edit bytes and
-scoped whitespace checks pass. The local110-check receipt has109PASS and one
-explicit external-input block below; this is not a blanket guide-link PASS.
+five VIS controls. Follow-up local links/anchors pass for the unified plan,
+V1.4 guide and supplied companion; scoped secret/whitespace, private-alpha
+exclusion and protected guide/history/owner-edit checks also pass.
+The earlier110-check receipt retains109PASS and its then-missing-document block;
+it is historical evidence, not relabeled as a newly passing execution receipt.
 All phase approvals, runtime/math/financial/plot/package tests and performance
 measurements remain pending. No economic, native or release claim is inferred.
 
-**External guide dependency:** EXTERNAL_INPUT_PENDING. The unchanged supplied
-guide links to `QUANTBT_HISTORICAL_DATA_REQUIREMENTS_ARB_EXECUTION_V1_VI.md`,
-which is not delivered in this checkout. Its stated source SHA-256 is
+**Companion handoff follow-up (2026-11-05, UTC):** DOCUMENT_RECEIVED_HASH_MATCHED.
+The owner supplied the exact
+[historical-data companion](QUANTBT_HISTORICAL_DATA_REQUIREMENTS_ARB_EXECUTION_V1_VI.md);
+its observed SHA-256 matches all corresponding V1.4 source-manifest references:
 `25dd71769e22a01894c1fe8144bf7b98356994929c06f5d46ed38a97dddf55fa`.
-Resolve/pin the actual companion or obtain an owner-approved equivalent handoff
-in Q121-01/02 before dependent data/profile certification. No placeholder,
-substitute spec or reconstructed source is certified. The supplied-guide link
-gate remains blocked for this reference; it is not counted as PASS and does
-not invalidate unrelated economic fixture planning. All unified-plan links are
-checked separately. The initial combined failed check is retained in the local
-planning receipts; original guide bytes and obligations are unchanged.
+Q121-01/02 now link directly to the handoff. Data acquisition/collector ownership
+stays with the separate Data Layer agent; QuantBT owns consumer validation and
+execution/accounting. Actual bundles, provider coverage and proposed
+MarketDataSource/DataCapabilityManifest contracts are NOT_QUALIFIED here.
+The missing-document blocker is resolved, not transformed into data-integration
+PASS. Initial missing-input/combined failed receipts remain unchanged; the new
+bounded documentation-only check and no-scratch cleanup receipt are retained
+separately under the ignored local planning lane.
 
 **Preservation/format:** detailed guide SHA-256 is
 `436752f1b60877f24bfe8453b9e99f9abdf34bade345839b4cb7ab3f633955bc`.
 Retain its exact bytes, including original Markdown/LaTeX line-end spacing;
-the narrowly scoped .gitattributes entry follows the existing guide-preservation
-pattern, without relaxing source or unified-plan whitespace checks. Preserve
+the narrowly scoped .gitattributes entries for the guide and supplied companion
+follow the existing guide-preservation pattern, without relaxing source or
+unified-plan whitespace checks. Preserve
 the existing owner edit and full prior historical body apart from the top-level
 live-to-history label. Private alphas, evidence, data and credentials are not
 added to Git/package outputs.

@@ -11,3 +11,4 @@ benchmarks/diagnostics/shared_alpha_diagnostics_native_pair_mismatch.xml whitesp
 # Preserve the owner guide's exact bytes and intentional Markdown hard breaks.
 upgrade/QUANTBT_MODE5_UPGRADE_V1_DIAGNOSTICS_FIRST_GUIDE_VI.md whitespace=-blank-at-eol
 upgrade/QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md whitespace=-blank-at-eol
+upgrade/QUANTBT_HISTORICAL_DATA_REQUIREMENTS_ARB_EXECUTION_V1_VI.md whitespace=-blank-at-eol
