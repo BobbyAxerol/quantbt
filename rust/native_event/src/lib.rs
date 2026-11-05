@@ -9809,6 +9809,7 @@ fn _quantbt_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_class::<prepared_evaluation::NativePreparedEvaluationMatrixCore>()?;
     module.add_class::<NativeExecutionTemplateCore>()?;
     module.add_class::<feedback_session::NativeFeedbackSessionCore>()?;
+    module.add_class::<feedback_session::NativeSessionCheckpointCore>()?;
     module.add_class::<feedback_session::FeedbackStepCore>()?;
     module.add_class::<NativeExecutionRequestCore>()?;
     module.add_class::<NativePackageScenarioBatchCore>()?;

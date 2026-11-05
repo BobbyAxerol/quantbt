@@ -14,6 +14,7 @@ import numpy as np
 import pandas as pd
 
 from .orders import OrderCommand
+from .context_snapshot import seal_context_market
 from .schema import OrderSide
 from ..errors import EngineErrorContext, StrategyCallbackError
 
@@ -165,6 +166,17 @@ class NativeStrategyContext:
         repr=False,
         compare=False,
     )
+
+    def __post_init__(self) -> None:
+        seal_context_market(self)
+
+    def __getstate__(self):
+        return self.__dict__.copy()
+
+    def __setstate__(self, state) -> None:
+        for name, value in state.items():
+            object.__setattr__(self, name, value)
+        seal_context_market(self)
 
     @classmethod
     def from_timestamp_ns(

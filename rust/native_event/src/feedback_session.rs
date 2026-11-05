@@ -1,14 +1,29 @@
 //! Private same-bar feedback binding over the canonical FullSession kernel.
 
 use numpy::{PyReadonlyArray1, PyReadonlyArray2, PyUntypedArrayMethods};
-use pyo3::exceptions::{PyRuntimeError, PyValueError};
+use pyo3::exceptions::{PyRuntimeError, PyTypeError, PyValueError};
 use pyo3::prelude::*;
-use pyo3::types::PyType;
+use pyo3::types::{PyBytes, PyDict, PyType};
 use quantbt_engine::{
-    CODE_WIDTH, FullSession, FullStepResult, OUTPUT_EVENTS, OUTPUT_FILLS, StepBuffers, VALUE_WIDTH,
+    CODE_WIDTH, CallerStateV1, FullSession, FullStepResult, OUTPUT_EVENTS, OUTPUT_FILLS,
+    SessionCheckpointV1, StepBuffers, VALUE_WIDTH,
 };
 
 use crate::NativeExecutionTemplateCore;
+
+#[pyclass(frozen, skip_from_py_object)]
+pub(crate) struct NativeSessionCheckpointCore {
+    inner: SessionCheckpointV1,
+}
+
+#[pymethods]
+impl NativeSessionCheckpointCore {
+    fn __reduce__(&self) -> PyResult<()> {
+        Err(PyTypeError::new_err(
+            "in-process session checkpoint is not a durable whole-run serializer",
+        ))
+    }
+}
 
 #[pyclass(frozen, get_all, skip_from_py_object)]
 #[derive(Debug, PartialEq)]
@@ -214,6 +229,60 @@ impl NativeFeedbackSessionCore {
     fn close(&mut self) {
         self.session = None;
         self.buffers = StepBuffers::default();
+    }
+
+    fn checkpoint(
+        &self,
+        caller_schema: String,
+        caller_state: &[u8],
+    ) -> PyResult<NativeSessionCheckpointCore> {
+        let caller = CallerStateV1::new(caller_schema, caller_state.to_vec())
+            .map_err(PyValueError::new_err)?;
+        let session = self
+            .session
+            .as_ref()
+            .ok_or_else(|| PyRuntimeError::new_err("feedback session is closed"))?;
+        session
+            .checkpoint_session(caller)
+            .map(|inner| NativeSessionCheckpointCore { inner })
+            .map_err(|error| PyValueError::new_err(error.to_string()))
+    }
+
+    fn restore<'py>(
+        &mut self,
+        py: Python<'py>,
+        checkpoint: PyRef<'_, NativeSessionCheckpointCore>,
+        caller_schema: &str,
+    ) -> PyResult<Bound<'py, PyBytes>> {
+        let state = self
+            .open_mut()?
+            .restore_session(&checkpoint.inner, caller_schema)
+            .map_err(|error| PyValueError::new_err(error.to_string()))?;
+        self.buffers.clear();
+        Ok(PyBytes::new(py, state.bytes()))
+    }
+
+    fn runtime_status<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+        let status = self
+            .session
+            .as_ref()
+            .ok_or_else(|| PyRuntimeError::new_err("feedback session is closed"))?
+            .runtime_status();
+        let value = PyDict::new(py);
+        value.set_item("schema", "quantbt.session_runtime_status.v1")?;
+        value.set_item("epoch", status.epoch)?;
+        value.set_item("committed_bar", status.committed_bar)?;
+        value.set_item("next_bar", status.next_bar)?;
+        value.set_item("pending_orders", status.pending_orders)?;
+        value.set_item("tentative_bar", status.tentative_bar)?;
+        value.set_item("uncertain_bar", status.uncertain_bar)?;
+        value.set_item("ready", status.ready)?;
+        value.set_item("failure", status.failure.map(|error| error.to_string()))?;
+        value.set_item(
+            "checkpoint_scope",
+            "in_process_full_session_plus_explicit_caller_codec",
+        )?;
+        Ok(value)
     }
 
     #[getter]

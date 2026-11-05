@@ -3991,6 +3991,10 @@ class RustReactiveNumericCoRuntime:
 
     def reset(self) -> None:
         self._core.reset()
+        self._cancellation_token = (
+            self._core.cancellation_token()
+            if hasattr(self._core, "cancellation_token") else None
+        )
 
     def release_excess_capacity(self, max_capacity: int) -> None:
         self._core.release_excess_capacity(int(max_capacity))
@@ -4258,6 +4262,10 @@ class RustReactiveCandidateBatchCoRuntime:
 
     def reset(self) -> None:
         self._core.reset()
+        self._cancellation_tokens = (
+            tuple(self._core.cancellation_tokens())
+            if hasattr(self._core, "cancellation_tokens") else ()
+        )
 
 
 __all__ = [
