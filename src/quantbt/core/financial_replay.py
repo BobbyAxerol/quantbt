@@ -1,0 +1,92 @@
+"""Explicit native-currency financial replay; no matching or Python ledger.
+
+This opt-in internal contract does not change the legacy fill_replay endpoint.
+Currency amounts are integer counts of the declared quantum. Price strings are
+exact ingress values; product analytics retain the declared binary pricing law.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Any
+
+
+@dataclass(frozen=True, slots=True)
+class FinancialCurrency:
+    quantum: str
+    rounding: str = "half_even"
+    principal_limit: int = 0
+
+
+@dataclass(frozen=True, slots=True)
+class FinancialInstrument:
+    settlement: int
+    quantity_quantum: str
+    multiplier: str = "1"
+    product: str = "linear"
+    price_domain: str = "positive"
+
+
+@dataclass(frozen=True, slots=True)
+class FinancialPrice:
+    value: float
+    economic_at: int
+    available_at: int
+    revision: int = 0
+    maximum_age_ns: int = 0
+
+
+@dataclass(frozen=True, slots=True)
+class FinancialOperation:
+    operation_id: int
+    source_event_id: int
+    kind: str
+    payload: tuple[int, ...]
+    economic_at: int
+    available_at: int
+    price: str = "0"
+    fees: tuple[tuple[int, int, int], ...] = ()
+    resources: tuple[tuple[int, int], ...] = ()
+    reservation_id: int | None = None
+    causation_id: int | None = None
+    correlation_id: int = 0
+    definition_revision: int = 0
+    revision: int = 0
+    replacement: FinancialOperation | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class FinancialReplayRequest:
+    accounts: tuple[int, ...]
+    currencies: tuple[FinancialCurrency, ...]
+    operations: tuple[FinancialOperation, ...]
+    as_of: int
+    reporting_currency: int
+    fx: tuple[FinancialPrice | None, ...]
+    instruments: tuple[FinancialInstrument, ...] = ()
+    opening_balances: tuple[tuple[int, int, tuple[int, ...]], ...] = ()
+    opening_positions: tuple[tuple[int, int, int, float, int], ...] = ()
+    marks: tuple[FinancialPrice | None, ...] = ()
+    haircuts: tuple[float, ...] = ()
+    locked_collateral: tuple[bool, ...] = ()
+    profile_revision: int = 0
+    admission: str = "recorded_fact"
+    retention: str = "score"
+    maximum_operations: int = 100_000
+    schema_version: int = field(default=1, init=False)
+
+
+def run_financial_replay(request: FinancialReplayRequest) -> Any:
+    """One native batch call; returned typed SoA buffers own immutable storage.
+
+    Recorded facts preserve fills and expose modeled currency/capacity
+    discrepancies. Model proposals enforce the declared cash/reservation/credit
+    constraints, not a venue margin engine. Missing valuation is explicit None.
+    """
+    if not isinstance(request, FinancialReplayRequest):
+        raise TypeError("FinancialReplayRequest is required")
+    import _quantbt_native as native
+
+    execute = getattr(native, "run_financial_account_v1", None)
+    if execute is None:
+        raise RuntimeError("native wheel lacks financial-account request v1; no legacy fallback")
+    return execute(request)

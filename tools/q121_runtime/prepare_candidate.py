@@ -13,7 +13,10 @@ LANE = ROOT / ".maturin/q121-03/attempt-001"
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--revision", type=int, choices=(1,2,3), default=1)
+    parser.add_argument("--phase", choices=("q121-03", "q121-04"), default="q121-03")
     args = parser.parse_args()
+    global LANE
+    LANE = ROOT / ".maturin" / args.phase / "attempt-001"
     suffix = "" if args.revision == 1 else f"-v{args.revision}"
     wheels = list((LANE / f"native-wheel{suffix}").glob("*.whl"))
     if len(wheels) != 1:
@@ -38,7 +41,7 @@ def main():
             files[name] = hashlib.sha256(data).hexdigest()
     if sum(name.endswith(".so") for name in files) != 1:
         raise ValueError("one native extension expected")
-    receipt = {"schema": "quantbt.q12103.native_candidate.v1", "wheel": str(wheels[0].relative_to(ROOT)),
+    receipt = {"schema": f"quantbt.{args.phase.replace('-', '')}.native_candidate.v1", "wheel": str(wheels[0].relative_to(ROOT)),
         "wheel_sha256": hashlib.sha256(wheels[0].read_bytes()).hexdigest(), "files": files,
         "scope": "LOCAL_SOURCE_CANDIDATE_NOT_RELEASE_VERSION_OR_WHEEL_CERTIFICATION",
         "site_packages_modified": False}

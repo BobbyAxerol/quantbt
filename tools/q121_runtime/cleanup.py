@@ -26,7 +26,7 @@ def save(path, value):
 
 def protected():
     names = subprocess.check_output(["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z", "--",
-        "src", "rust", "tests/contracts", "tests/native_event", "tools/q121_runtime", "AGENTS.md", "pyproject.toml", "uv.lock"], cwd=ROOT).decode().split("\0")
+        "src", "rust", "tests/contracts", "tests/native_event", "tests/accounting_q12104", "tools/q121_runtime", "AGENTS.md", "pyproject.toml", "uv.lock"], cwd=ROOT).decode().split("\0")
     paths = {ROOT/name for name in names if name and (ROOT/name).is_file()}
     paths.update(path for path in LANE.rglob("*") if path.is_file() and not path.is_relative_to(LANE/"scratch"))
     paths.update(ROOT/path for path in (
@@ -67,14 +67,18 @@ def host_owners(roots):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--execute", action="store_true")
+    parser.add_argument("--phase", choices=("q121-03", "q121-04"), default="q121-03")
     args = parser.parse_args()
+    global LANE
+    LANE = ROOT / ".maturin" / args.phase / "attempt-001"
     if (LANE/"cleanup.json").exists(): raise ValueError("cleanup receipt exists; do not overwrite")
-    roots = [LANE/"scratch"/name for name in NAMES]
+    names = NAMES if args.phase == "q121-03" else ("cargo", "pytest", "numba", "hypothesis", "native-import")
+    roots = [LANE/"scratch"/name for name in names]
     for path in roots:
         if path.is_symlink() or path.resolve() != path:
             raise ValueError("unreviewed/symlinked cleanup root")
         subprocess.run(["git", "check-ignore", "-q", str(path.relative_to(ROOT))], cwd=ROOT, check=True)
-    expected = json.loads((ROOT/"docs/upgrades/q121-03/test_execution_plan.json").read_text())["scratch_inventory"]
+    expected = json.loads((ROOT/"docs/upgrades"/args.phase/"test_execution_plan.json").read_text())["scratch_inventory"]
     if {str(path.relative_to(ROOT)) for path in roots} != set(expected):
         raise ValueError("registered scratch inventory differs")
     pins = protected()
@@ -90,7 +94,7 @@ def main():
                 removed.append(str(path.relative_to(ROOT)))
     mismatches = [name for name, sha in pins.items() if not (ROOT/name).is_file() or digest(ROOT/name) != sha]
     after = os.statvfs(ROOT)
-    result = {"schema": "quantbt.q12103.cleanup.v1", "captured_utc": datetime.now(timezone.utc).isoformat(),
+    result = {"schema": f"quantbt.{args.phase.replace('-', '')}.cleanup.v1", "captured_utc": datetime.now(timezone.utc).isoformat(),
         "executed": args.execute, "host_pid1": "systemd", "host_pids_checked": checked, "busy_owners": busy,
         "removed_paths": removed, "protected_files": len(pins), "protected_mismatches": mismatches,
         "source_unchanged": not mismatches,
@@ -99,7 +103,8 @@ def main():
         "after_free_inodes": after.f_favail,
         "status": "PASS" if args.execute and not mismatches and not busy else "NOT_EXECUTED_OR_FAILED",
         "preserved": "all source, artifacts, receipts, existing environments/offline libraries, private data and unrelated services",
-        "delegates_closed": ["01a1acb2-1be2-7740-845a-94c954a69a69", "01a1acb2-1c50-73a0-881b-d4eb07d917aa"]}
+        "delegates_closed": (["01a1acb2-1be2-7740-845a-94c954a69a69", "01a1acb2-1c50-73a0-881b-d4eb07d917aa"] if args.phase == "q121-03"
+            else ["01a1ad15-e0a0-7a83-8ed8-54d39d389c20", "01a1ad17-19a2-77a3-9f25-e692a90583d5"])}
     save(LANE/"cleanup.json", result)
     print(json.dumps(result, sort_keys=True))
     return 0 if result["status"] == "PASS" else 1

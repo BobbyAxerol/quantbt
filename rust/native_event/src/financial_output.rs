@@ -1,0 +1,211 @@
+//! Cold-path typed SoA adaptation; no Python audit dictionaries per posting.
+use numpy::{Element, PyArray1, PyArrayMethods};
+use pyo3::prelude::*;
+use quantbt_engine::account::native_currency::*;
+
+fn readonly<'py, T: Element>(py: Python<'py>, values: Vec<T>) -> Bound<'py, PyArray1<T>> {
+    let result = PyArray1::from_vec(py, values);
+    drop(result.readwrite().make_nonwriteable());
+    result
+}
+
+#[pyclass(frozen, module = "_quantbt_native")]
+pub struct FinancialReplayOutputCore {
+    #[pyo3(get)]
+    pub schema_version: u32,
+    #[pyo3(get)]
+    pub nav: Option<f64>,
+    #[pyo3(get)]
+    pub collateral_adjusted_value: Option<f64>,
+    #[pyo3(get)]
+    pub accepted_operations: usize,
+    #[pyo3(get)]
+    pub duplicate_operations: Option<usize>,
+    #[pyo3(get)]
+    pub posting_count: u64,
+    #[pyo3(get)]
+    pub audit_posting_rows: usize,
+    #[pyo3(get)]
+    pub last_committed_operation: Option<u64>,
+    #[pyo3(get)]
+    pub status: &'static str,
+    #[pyo3(get)]
+    pub valuation_issues: Vec<String>,
+    #[pyo3(get)]
+    pub risk_discrepancies: Vec<String>,
+    balance_keys: Vec<u32>,
+    balance_counts: Vec<i64>,
+    position_keys: Vec<u32>,
+    position_lots: Vec<i64>,
+    position_basis: Vec<f64>,
+    posting_metadata: Vec<i64>,
+    posting_counts: Vec<i64>,
+    capital_flows: Vec<i64>,
+    account_ids: Vec<u32>,
+    account_nav: Vec<f64>,
+    account_nav_valid: Vec<bool>,
+    position_posting_keys: Vec<i64>,
+    position_posting_lots: Vec<i64>,
+    position_posting_basis: Vec<f64>,
+}
+
+impl FinancialReplayOutputCore {
+    pub(crate) fn adapt(
+        account: &FinancialAccountV1,
+        valuation: Option<&FinancialValuationV1>,
+        accepted: usize,
+        duplicates: Option<usize>,
+        status: &'static str,
+    ) -> Self {
+        let mut result = Self {
+            schema_version: 1,
+            nav: valuation.and_then(|v| v.nav),
+            collateral_adjusted_value: valuation.and_then(|v| v.collateral_adjusted_value),
+            accepted_operations: accepted,
+            duplicate_operations: duplicates,
+            posting_count: account.posting_count(),
+            audit_posting_rows: account.postings().len(),
+            last_committed_operation: account.last_committed_operation(),
+            status,
+            valuation_issues: valuation.map_or_else(Vec::new, |v| {
+                v.issues.iter().map(|v| format!("{v:?}")).collect()
+            }),
+            risk_discrepancies: account
+                .discrepancies()
+                .iter()
+                .map(|v| format!("{v:?}"))
+                .collect(),
+            balance_keys: Vec::new(),
+            balance_counts: Vec::new(),
+            position_keys: Vec::new(),
+            position_lots: Vec::new(),
+            position_basis: Vec::new(),
+            posting_metadata: Vec::new(),
+            posting_counts: Vec::new(),
+            capital_flows: Vec::new(),
+            account_ids: Vec::new(),
+            account_nav: Vec::new(),
+            account_nav_valid: Vec::new(),
+            position_posting_keys: Vec::new(),
+            position_posting_lots: Vec::new(),
+            position_posting_basis: Vec::new(),
+        };
+        if let Some(valuation) = valuation {
+            for (id, nav) in &valuation.accounts {
+                result.account_ids.push(id.0);
+                result.account_nav.push(nav.unwrap_or(0.0));
+                result.account_nav_valid.push(nav.is_some());
+            }
+        }
+        for (key, balance) in &account.state().balances {
+            result.balance_keys.extend([key.0.0, u32::from(key.1.0)]);
+            result.balance_counts.extend(balance.fields());
+        }
+        for (key, position) in &account.state().positions {
+            result.position_keys.extend([key.0.0, key.1.0]);
+            result.position_lots.push(position.lots);
+            result.position_basis.push(position.average_entry);
+        }
+        for posting in account.postings() {
+            result.posting_metadata.extend([
+                posting.operation_id as i64,
+                posting.source_event_id as i64,
+                posting.economic_at,
+                posting.available_at,
+                i64::from(posting.account.0),
+                i64::from(posting.currency.0),
+                posting.bucket as i64,
+            ]);
+            result
+                .posting_counts
+                .extend([posting.before_count, posting.after_count]);
+        }
+        for flow in account.flows() {
+            result.capital_flows.extend([
+                flow.operation_id as i64,
+                flow.economic_at,
+                flow.from.map_or(-1, |v| i64::from(v.0)),
+                flow.to.map_or(-1, |v| i64::from(v.0)),
+                i64::from(flow.amount.currency.0),
+                flow.amount.count,
+            ]);
+        }
+        for posting in account.position_postings() {
+            result.position_posting_keys.extend([
+                posting.operation_id as i64,
+                posting.source_event_id as i64,
+                posting.economic_at,
+                posting.available_at,
+                i64::from(posting.key.0.0),
+                i64::from(posting.key.1.0),
+            ]);
+            result
+                .position_posting_lots
+                .extend([posting.before.lots, posting.after.lots]);
+            result
+                .position_posting_basis
+                .extend([posting.before.average_entry, posting.after.average_entry]);
+        }
+        result
+    }
+}
+
+#[pymethods]
+impl FinancialReplayOutputCore {
+    #[getter]
+    fn balance_keys<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<u32>> {
+        readonly(py, self.balance_keys.clone())
+    }
+    #[getter]
+    fn balance_counts<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<i64>> {
+        readonly(py, self.balance_counts.clone())
+    }
+    #[getter]
+    fn position_keys<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<u32>> {
+        readonly(py, self.position_keys.clone())
+    }
+    #[getter]
+    fn position_lots<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<i64>> {
+        readonly(py, self.position_lots.clone())
+    }
+    #[getter]
+    fn position_basis<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<f64>> {
+        readonly(py, self.position_basis.clone())
+    }
+    #[getter]
+    fn posting_metadata<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<i64>> {
+        readonly(py, self.posting_metadata.clone())
+    }
+    #[getter]
+    fn posting_counts<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<i64>> {
+        readonly(py, self.posting_counts.clone())
+    }
+    #[getter]
+    fn capital_flows<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<i64>> {
+        readonly(py, self.capital_flows.clone())
+    }
+    #[getter]
+    fn account_ids<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<u32>> {
+        readonly(py, self.account_ids.clone())
+    }
+    #[getter]
+    fn account_nav<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<f64>> {
+        readonly(py, self.account_nav.clone())
+    }
+    #[getter]
+    fn account_nav_valid<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<bool>> {
+        readonly(py, self.account_nav_valid.clone())
+    }
+    #[getter]
+    fn position_posting_keys<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<i64>> {
+        readonly(py, self.position_posting_keys.clone())
+    }
+    #[getter]
+    fn position_posting_lots<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<i64>> {
+        readonly(py, self.position_posting_lots.clone())
+    }
+    #[getter]
+    fn position_posting_basis<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<f64>> {
+        readonly(py, self.position_posting_basis.clone())
+    }
+}

@@ -7,12 +7,16 @@ import hashlib
 import importlib.abc
 import importlib.machinery
 import json
+import os
 from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 SITE = ROOT / ".maturin/qms08/release-regression-v1/lib/python3.12/site-packages"
-LANE = ROOT / ".maturin/q121-03/attempt-001"
+PHASE = os.environ.get("Q121_QUALIFICATION_PHASE", "q121-03")
+if PHASE not in {"q121-03", "q121-04"}:
+    raise ValueError("unknown qualification phase")
+LANE = ROOT / ".maturin" / PHASE / "attempt-001"
 LIBRARIES = {"hypothesis": "6.168.3", "sortedcontainers": "2.4.0"}
 HELPERS = {"_hypothesis_globals", "_hypothesis_pytestplugin", "_hypothesis_ftz_detector"}
 
@@ -43,7 +47,7 @@ def verify():
                 pins[str(path.relative_to(ROOT))] = actual.hex()
         if not any(key.startswith(str((SITE/name).relative_to(ROOT))+"/") for key in pins):
             raise ValueError("empty test library witness")
-    receipt = {"schema": "quantbt.q12103.offline_test_libraries.v1", "versions": LIBRARIES,
+    receipt = {"schema": f"quantbt.{PHASE.replace('-', '')}.offline_test_libraries.v1", "versions": LIBRARIES,
         "files": pins, "policy": "NAME_RESTRICTED_RETAINED_TEST_ONLY_NO_ENVIRONMENT_INSTALL"}
     receipt_path = LANE / "offline-test-libraries-v2.json"
     if receipt_path.exists():

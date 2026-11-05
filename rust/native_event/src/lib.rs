@@ -14,6 +14,9 @@ mod reactive_hot_loop;
 mod reactive_numeric;
 mod reactive_score;
 mod session_runtime;
+mod financial_request;
+mod financial_output;
+mod financial_replay;
 use reactive_numeric::{
     ReactiveCancellationTokenCore, ReactiveCandidateBatchContextV1,
     ReactiveCandidateBatchRunOutputCore, ReactiveCandidateBatchRunnerCore,
@@ -9790,6 +9793,8 @@ fn _quantbt_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(semantic_descriptor, module)?)?;
     module.add_function(wrap_pyfunction!(product_descriptor, module)?)?;
     module.add_function(wrap_pyfunction!(run_fill_replay_v2_native, module)?)?;
+    module.add_function(wrap_pyfunction!(financial_replay::run_financial_account_v1, module)?)?;
+    module.add_class::<financial_output::FinancialReplayOutputCore>()?;
     module.add_function(wrap_pyfunction!(native_portfolio_target_preflight, module)?)?;
     module.add_function(wrap_pyfunction!(
         native_package_transaction_preflight,

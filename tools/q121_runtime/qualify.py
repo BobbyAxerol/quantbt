@@ -1,4 +1,4 @@
-"""Bounded, serial local Q121-03 commands with immutable source/command receipts."""
+"""Bounded, serial local Q121 foundation commands with immutable receipts."""
 from __future__ import annotations
 
 import argparse
@@ -22,7 +22,7 @@ def digest(path):
 
 
 def pins(rust_only=False):
-    scope = ["rust"] if rust_only else ["rust", "src", "tests/native_event", "tests/contracts", "tools/q121_runtime"]
+    scope = ["rust"] if rust_only else ["rust", "src", "tests/native_event", "tests/contracts", "tests/accounting_q12104", "tools/q121_runtime"]
     names = subprocess.check_output(["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z",
         "--", *scope], cwd=ROOT).decode().split("\0")
     return {name: digest(ROOT / name) for name in sorted(set(names)) if name and (ROOT / name).is_file()}
@@ -62,12 +62,15 @@ def owned_rss(pid):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--name", required=True)
+    parser.add_argument("--phase", choices=("q121-03", "q121-04"), default="q121-03")
     parser.add_argument("--timeout", type=int, default=900)
     parser.add_argument("--candidate", action="store_true")
     parser.add_argument("--candidate-revision", type=int, choices=(1,2,3), default=1)
     parser.add_argument("--rust-only", action="store_true", help="Pin only Rust build inputs; never claim a core source certificate")
     parser.add_argument("command", nargs=argparse.REMAINDER)
     args = parser.parse_args()
+    global LANE
+    LANE = ROOT / ".maturin" / args.phase / "attempt-001"
     if not args.name.replace("-", "").isalnum() or not 0 < args.timeout <= 900:
         raise ValueError("bounded command name/time required")
     command = args.command[1:] if args.command[:1] == ["--"] else args.command
@@ -77,13 +80,14 @@ def main():
     free = os.statvfs(ROOT)
     if free.f_bavail * free.f_frsize < RESERVE + 4 * 1024**3 or free.f_favail < 10_000:
         raise ValueError("disk/inode admission failed")
-    plan = json.loads((ROOT / "docs/upgrades/q121-03/test_execution_plan.json").read_text())
+    plan_path = ROOT / "docs/upgrades" / args.phase / "test_execution_plan.json"
+    plan = json.loads(plan_path.read_text())
     output = LANE / args.name
     output.mkdir(exist_ok=False)
     source = pins(args.rust_only)
     save(output / "source-pins.json", source)
     save(output / "entry.json", {"captured_utc": datetime.now(timezone.utc).isoformat(),
-        "command": command, "plan_sha256": digest(ROOT / "docs/upgrades/q121-03/test_execution_plan.json"),
+        "command": command, "plan_sha256": digest(plan_path),
         "free_bytes": free.f_bavail * free.f_frsize, "free_inodes": free.f_favail, "limits": plan["limits"]})
     scratch = LANE / "scratch"
     (scratch / "pytest").mkdir(parents=True, exist_ok=True)
@@ -92,6 +96,7 @@ def main():
         OMP_NUM_THREADS="1", MKL_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", NUMBA_NUM_THREADS="1",
         NUMEXPR_NUM_THREADS="1", JE_ARROW_MALLOC_CONF="background_thread:false",
         NUMBA_CACHE_DIR=str(scratch / "numba"), PYTHONDONTWRITEBYTECODE="1")
+    env["Q121_QUALIFICATION_PHASE"] = args.phase
     env["HYPOTHESIS_STORAGE_DIRECTORY"] = str(scratch / "hypothesis")
     env["PYTHONPATH"] = str(ROOT / "src")
     if args.candidate:
@@ -114,7 +119,7 @@ def main():
             time.sleep(.1)
         code = process.wait()
     unchanged = source == pins(args.rust_only)
-    result = {"schema": "quantbt.q12103.command.v1", "command": command, "exit_code": code,
+    result = {"schema": f"quantbt.{args.phase.replace('-', '')}.command.v1", "command": command, "exit_code": code,
         "source_unchanged": unchanged, "observed_tree_peak_rss_bytes": peak,
         "source_scope": "RUST_ONLY" if args.rust_only else "RUST_PYTHON_TESTS_TOOLS",
         "wall_seconds": time.monotonic() - started, "stop_reason": reason,
