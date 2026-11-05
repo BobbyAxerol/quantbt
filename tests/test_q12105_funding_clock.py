@@ -213,13 +213,14 @@ def test_public_exact_events_use_actual_quantized_carried_quantity_before_rebala
     np.testing.assert_allclose(result.equity, [1000, 1000, 1000.3, 1000.5])
 
 
-def test_public_vectorized_target_route_consumes_settled_events_without_repetition():
+@pytest.mark.parametrize("runtime", ["numba", "rust"])
+def test_public_vectorized_target_route_consumes_settled_events_without_repetition(runtime):
     index = pd.date_range("2024-01-01", periods=5, freq="8h", tz="UTC")
     prices = {"RENAMED": pd.Series(100.0, index=index)}
     result = BacktestEngineV2(
         datetime_index=index, target_units={"RENAMED": pd.Series([0, -3, -1, 0, 0], index=index)},
         closes=prices, highs=prices, lows=prices,
-        backend="native_vectorized", target_runtime="numba",
+        backend="native_vectorized", target_runtime=runtime,
         account=AccountConfig(initial_capital=1000.0), fee_rate=0.0,
         use_funding=True, contract_size=1.0,
         funding_rate={"RENAMED": FundingEventRates(pd.Series([0.001, 0.002], index=index[2:4]))},
@@ -228,12 +229,13 @@ def test_public_vectorized_target_route_consumes_settled_events_without_repetiti
     np.testing.assert_allclose(result.equity, [1000, 1000, 1000.3, 1000.5, 1000.5])
 
 
-def test_public_event_orders_receive_carry_on_actual_filled_three_not_later_close():
+@pytest.mark.parametrize("runtime", ["python", "rust"])
+def test_public_event_orders_receive_carry_on_actual_filled_three_not_later_close(runtime):
     index = pd.date_range("2024-01-01", periods=4, freq="8h", tz="UTC")
     prices = {"INSTRUMENT": pd.Series(100.0, index=index)}
     backend = NativeEventBackend(NativeEventConfig(
         account=AccountConfig(initial_capital=1000.0),
-        native_backend="python", use_funding=True,
+        native_backend=runtime, use_funding=True,
     ))
     result = backend.run_orders(
         datetime_index=index, closes=prices, highs=prices, lows=prices,

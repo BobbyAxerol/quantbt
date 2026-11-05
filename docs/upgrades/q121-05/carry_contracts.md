@@ -15,6 +15,8 @@ The existing typed `FinancialReplayRequest` has an optional immutable
 `CarryBundle`. Python lowers it once; Rust owns the run. The native function
 remains `_quantbt_native.run_financial_account_v1`. A wheel lacking that function
 fails explicitly; no fallback to a bar engine is used.
+Carry additionally requires native `FINANCIAL_CARRY_SCHEMA_VERSION == 1`, checked
+before execution; an older financial-account-only wheel cannot ignore the bundle.
 
 Public explicit binding:
 
@@ -57,11 +59,15 @@ terms and forward-announcement activation are not silently backfilled. They
 require a separately qualified profile/dependency policy. Estimated funding is
 an observation only; final payment cannot appear before its own event frontier.
 
-Financial input IDs occupy values below `2^62`; carry event IDs are disjoint and
+Financial operation IDs occupy values below `2^58` (source IDs below `2^62`);
+carry event IDs are disjoint and
 below `2^58`, with source IDs greater than zero. Generated posting fragments use
 `2^62 + event_id * 16 + slot`, linked by correlation ID. This gives one identity
 per financial fragment without treating one provider event as independent fills.
 Capacity, timestamp density, source constraints and microsteps are bounded.
+Completed carry nodes remain valid causal references for later financial facts;
+they are not fabricated zero-value financial operations. An unknown/uncommitted
+node still fails admission.
 
 ## Rates And Debt
 
@@ -84,6 +90,11 @@ first accrue the completed old interval, then change terms/quantity. Capitalizin
 recognized interest moves it to principal without a second expense. Reports do
 not capitalize debt. Static and current exogenous capacities both bound new
 modeled borrowing; shrinking capacity does not erase existing debt.
+Supplied borrow/repay/interest-payment/capitalization facts also close the old
+derived interval atomically before changing principal or interest. A failed fact
+commits neither the staged expense nor its cursor. Direct `accrue_interest` on an
+interval already owned by this derived profile is refused as ambiguous, rather
+than charging it twice. A supplied recorded fact is not model borrow permission.
 
 Repayment has a maximum budget, interest-first/principal-first order and an
 explicit partial-payment policy. Only actual available currency is used.
@@ -115,6 +126,9 @@ reserved units. A reward may accrue to a different recipient account/currency;
 the fixed per-unit reward conversion is declared, never inferred from FX. It
 creates a receivable first. Payment replaces that claim with available assets;
 it creates no second income. Partial unpaid claims survive terminal reporting.
+Late derived yield without a qualified historical inventory snapshot is refused;
+current holdings cannot substitute for the earlier entitlement. Combined income,
+redemption and transfer claim owners protect the same receivable custody jointly.
 
 Rebase changes native owned units. The qualified profile refuses native debt or
 live reservations in that same rebasing asset without a matching transformation
@@ -123,6 +137,8 @@ policy. Locked redemption quantities are transformed together with custody when
 unallocated locked inventory; pending already-accepted output claims do not also
 rebase. Original requested units, issuer capacity and quote terms are not silently
 expanded. Rebase/cancel cannot strand an unrecorded locked remainder.
+Direct unlock, locked-input conversion or inventory transformation cannot consume
+custody already assigned to a live redemption. Its lifecycle must release it.
 
 Share-rate yield keeps units fixed and changes receipt value relative to its
 underlying. It is not a cash reward or quantity rebase. One-level positive ratios
@@ -162,12 +178,26 @@ events. Truncation never forces repayment, free close or settlement. Score keeps
 required counters and terminal obligations while omitting per-event audit rows.
 Compact/audit follow the same financial logic.
 
+Canonical cold-path fields are typed native buffers, not a second cashflow
+calculation. `carry_trace` has width9: event ID, economic time, availability time,
+account ID, currency ID, eligible count, booked count, requested count and
+disposition. Unbound account/currency use `-1`. `carry_liquidity` has width10:
+account, currency, available, reserved, locked, receivable, principal, interest,
+recalled flag and due-currency shortfall. `carry_outstanding`, required counters
+and lifecycle status remain available in score mode. No bar frequency is encoded
+as an entitlement multiplier.
+
 `CarrySessionV1::checkpoint()` is an opaque **in-process Rust financial/lifecycle
 checkpoint**: it includes clock, pending input nodes, rate/entitlement/claim state
 and the full financial authority, with a fresh preview owner. It does not certify
 Python strategy serialization, process recovery or exact full-WFO continuation.
 Structural failure poisons reuse and exposes the committed financial/telemetry
 prefix. All postcommit facts remain; a dirty retry is not a new run.
+The session exposes a read-only account view; a caller cannot reset or mutate the
+financial authority independently of the clock and lifecycle metadata.
+An unexpected dispatch panic poisons both the lifecycle owner and financial
+authority, preserving the actual committed prefix and uncertain event identity.
+A secondary liquidity-table error does not discard that committed account.
 
 ## Public Compatibility Scope
 

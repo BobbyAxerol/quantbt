@@ -104,7 +104,8 @@ def main():
         "status": "PASS" if args.execute and not mismatches and not busy else "NOT_EXECUTED_OR_FAILED",
         "preserved": "all source, artifacts, receipts, existing environments/offline libraries, private data and unrelated services",
         "delegates_closed": (["01a1acb2-1be2-7740-845a-94c954a69a69", "01a1acb2-1c50-73a0-881b-d4eb07d917aa"] if args.phase == "q121-03"
-            else (["01a1ad39-1fa4-7070-b465-6e2018d6e6d0"] if args.phase == "q121-04" else [])),
+            else (["01a1ad39-1fa4-7070-b465-6e2018d6e6d0"] if args.phase == "q121-04"
+                else ["01a1add8-8457-77a2-8c80-4dca1a78d0ea", "01a1add8-84fc-79e2-9674-295aeeb1aa93", "01a1ae05-06b5-7ae1-8b93-97bfab72f267"])),
         "earlier_delegate_registry_status": ({"01a1ad15-e0a0-7a83-8ed8-54d39d389c20":"NOT_FOUND_AT_TERMINAL_CHECK", "01a1ad17-19a2-77a3-9f25-e692a90583d5":"NOT_FOUND_AT_TERMINAL_CHECK"} if args.phase == "q121-04" else None)}
     save(LANE/"cleanup.json", result)
     print(json.dumps(result, sort_keys=True))

@@ -195,3 +195,55 @@ def test_failed_lifecycle_event_returns_committed_financial_and_telemetry_prefix
     assert partial.balance_counts.tolist() == [15000, 0, 0, 10000, 10, 0, 0]
     assert partial.carry_visited == 2 and partial.lifecycle_status == "CARRY_INCOMPLETE"
     assert failure.value.failed_operation == 1002
+
+
+def test_direct_financial_borrow_uses_old_principal_for_completed_interval():
+    operation = FinancialOperation(1, 1, "borrow", (0, 0, 10000), DAY, DAY)
+    result = run_financial_replay(request([terms(), event(1, "accrue", (0, 0, 0), 2*DAY)],
+        as_of=2*DAY, operations=(operation,)))
+    assert result.balance_counts.tolist() == [25000, 0, 0, 20000, 30, 0, 0]
+
+
+@pytest.mark.parametrize("kind,payload,rate", [("yield_accrual", (0, 0, 0, 0, 0, 0), "0.1"), ("rebase", (0, 0, 0), "1.1")])
+def test_late_yield_fails_without_using_later_inventory(kind, payload, rate):
+    row = replace(event(0, kind, payload, 10, rate=rate), available_at=20)
+    with pytest.raises(ValueError, match="historical entitlement") as failure:
+        run_financial_replay(request([row], as_of=20))
+    assert failure.value.quantbt_financial_partial.balance_counts.tolist() == [15000, 0, 0, 10000, 0, 0, 0]
+
+
+def test_actual_financial_cause_can_reference_a_completed_carry_node():
+    rows = [event(0, "yield_accrual", (0, 0, 0, 0, 0, 0), 1, rate="0.1"),
+        event(1, "claim_payment", (1000, 1500), 2)]
+    operation = FinancialOperation(1, 1, "capital", (0, -1, 0, 500), 3, 3, causation_id=1001)
+    result = run_financial_replay(request(rows, as_of=3, operations=(operation,)))
+    assert result.balance_counts.tolist() == [16000, 0, 0, 10000, 0, 0, 0]
+
+
+def test_explicit_funding_schedule_can_change_from_eight_hour_to_hourly_without_bars():
+    hour = DAY // 24
+    rows = []
+    for i, (h, rate) in enumerate(((8, "0.001"), (16, "0.001"), (17, "0.002"), (18, "-0.001"))):
+        rows.extend([event(2*i, "funding_entitlement", (0, 0, -10), h*hour, reference="100"),
+                     event(2*i+1, "funding_payment", (1000+2*i,), h*hour, rate=rate)])
+    base = request(rows, as_of=18*hour, currencies=(FinancialCurrency("0.000001"),),
+        opening_balances=((0, 0, (1_000_000_000, 0, 0, 0, 0, 0, 0)),),
+        instruments=(FinancialInstrument(0, "1"),), opening_positions=((0, 0, -3, 100.0, 0),),
+        marks=(FinancialPrice(100.0, 0, 0, maximum_age_ns=DAY),))
+    result = run_financial_replay(base)
+    assert result.nav == pytest.approx(1000.9)
+    assert result.carry_visited == 8
+    assert result.carry_trace.reshape(-1, 9)[1::2, 6].tolist() == [300000, 300000, 600000, -300000]
+
+
+@pytest.mark.parametrize("advertised", [0, 2])
+def test_old_or_incompatible_native_cannot_silently_ignore_carry(monkeypatch, advertised):
+    import sys
+    from types import SimpleNamespace
+    called = []
+    fake = SimpleNamespace(FINANCIAL_CARRY_SCHEMA_VERSION=advertised,
+                           run_financial_account_v1=lambda req: called.append(req))
+    monkeypatch.setitem(sys.modules, "_quantbt_native", fake)
+    with pytest.raises(RuntimeError, match="financial-carry schema"):
+        run_financial_replay(request([terms()]))
+    assert called == []
