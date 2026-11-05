@@ -10,6 +10,7 @@ import re
 import subprocess
 
 from .bindings import source_bindings
+from .admission import admit_capture, load_receipts
 from .capture import ROOT, write
 from .catalogue import COMPANION, COMPANION_SHA, GUIDE, GUIDE_SHA, digest, guide_records, guide_work_packages
 from .coverage import coverage_rows, validate_manifests
@@ -60,7 +61,8 @@ def test_plan() -> dict:
             "evidence_count_policy": "pytest cases, actual financial invocations and requirement rows counted separately"}
 
 
-def build(root: Path, capture: dict) -> dict:
+def build(root: Path, capture: dict, *, receipts: dict | None = None, assembly_only: bool = False) -> dict:
+    admission = {"status": "SYNTHETIC_ASSEMBLY_ONLY_NOT_QUALIFIED"} if assembly_only else admit_capture(root, capture, receipts or {})
     guide = root / "upgrade" / GUIDE
     if digest(root / "upgrade" / COMPANION) != COMPANION_SHA:
         raise ValueError("historical companion hash differs from owner input")
@@ -69,10 +71,12 @@ def build(root: Path, capture: dict) -> dict:
     wps = guide_work_packages(guide)
     for row in wps:
         if row["phase"] == "Q121-01":
-            row["status"] = "REVIEW_READY_BASELINE_SCOPE_ONLY"
+            row["status"] = "DRAFT_ASSEMBLY_ONLY" if assembly_only else "REVIEW_READY_BASELINE_SCOPE_ONLY"
     b0 = capture["b0"]
     env = b0["prefix"]
-    baseline = {"schema": "quantbt.baseline_manifest.v1", "approved_source_base": capture["source_commit"],
+    baseline = {"schema": "quantbt.baseline_manifest.v1", "approved_source_base": "626805e88da14c92057f2db113c6766a923ea40f",
+                "captured_source_commit": capture["source_commit"],
+                "evidence_admission": admission,
                 "branch": "feat/v1.2.1-economics-apf", "b0": portable(b0, root, env),
                 "b1": portable(capture["b1"], root, env), "b2": capture["candidate_b2"],
                 "guide_sha256": GUIDE_SHA, "companion_sha256": COMPANION_SHA,
@@ -126,7 +130,8 @@ def build(root: Path, capture: dict) -> dict:
                       "classification": "SYNTHETIC_OR_OBSERVED_MUST_BE_SEPARATELY_DECLARED",
                       "opening_state": "START_FLAT_BY_DESIGN / RESTORE_CERTIFIED_SNAPSHOT / REPLAY_PREFIX; choose explicitly per fixture",
                       "required_envelope": ["instrument_id", "definition_revision", "quantity_unit", "price_role", "event_ts", "available_at", "effective_from", "known_from", "source_digest", "missing_reason"],
-                      "observed_data_status": "BLOCKED_DATA_NOT_DELIVERED_FOR_THIS_PHASE",
+                      "observed_data_status": "NOT_RUN_NO_OBSERVED_PACK_ADMITTED_IN_Q121_01",
+                      "local_provider_inventory": "NOT_PERFORMED; not a claim that local data is absent",
                       "allowed_claims": ["requirements and ownership registered"],
                       "not_allowed_claims": ["venue-exact", "hidden queue", "all-size depth", "historical profile qualified"]})
     observations = capture["observations"]
@@ -193,7 +198,7 @@ def main():
     if not any(output.is_relative_to(ROOT / prefix) for prefix in (".maturin/q121-01", "docs/upgrades/q121-01")):
         raise ValueError("output is outside registered evidence roots")
     output.mkdir(parents=True, exist_ok=True)
-    documents = build(ROOT, json.loads(args.capture.read_text()))
+    documents = build(ROOT, json.loads(args.capture.read_text()), receipts=load_receipts(args.capture.parent))
     for name, value in documents.items():
         write(output / name, value)
     print(json.dumps({"status": "MANIFESTS_VALIDATED_NO_PROMOTION", "documents": len(documents),

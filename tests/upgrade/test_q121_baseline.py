@@ -5,11 +5,14 @@ from pathlib import Path
 import io
 import stat
 import zipfile
+import json
+import sys
 
 import pytest
 
 from tools.q121_baseline.bindings import source_bindings
-from tools.q121_baseline.capture import validate_wheel_members
+from tools.q121_baseline import admission
+from tools.q121_baseline.capture import probe_command, validate_wheel_members
 from tools.q121_baseline.catalogue import COMPANION, COMPANION_SHA, GUIDE, checked_binding, digest, guide_records, guide_work_packages
 from tools.q121_baseline.coverage import phases_for, validate_manifests
 from tools.q121_baseline.manifests import build, issue_intake, portable
@@ -26,7 +29,7 @@ def documents():
                "b1": identity, "candidate_b2": {"status": "NOT_BUILT_NOT_AUTHORIZED"},
                "artifacts": [], "protected_runtime_source": {}, "fresh_process_identity_repeated": True,
                "b0_b1_observations_equal": True, "observations": {"results": []}}
-    return build(ROOT, capture)
+    return build(ROOT, capture, assembly_only=True)
 
 
 def test_original_guide_and_companion_are_exact_owner_bytes():
@@ -125,6 +128,7 @@ def test_private_absolute_environment_paths_are_portable():
 
 
 def test_future_phase_work_and_measures_stay_unrun(documents):
+    assert documents["baseline_manifest.json"]["evidence_admission"]["status"] == "SYNTHETIC_ASSEMBLY_ONLY_NOT_QUALIFIED"
     assert all(row["status"] == "PLANNED" for row in documents["work_package_tracker.json"]["rows"] if row["phase"] != "Q121-01")
     assert all(row["status"] == "NOT_MEASURED" for row in documents["benchmark_plan.json"]["workloads"])
     assert documents["benchmark_plan.json"]["policy"]["existing_fast_path_median_ratio_max"] == 1.05
@@ -151,3 +155,84 @@ def test_malformed_wheel_inventory_is_not_a_passing_zero_member_proof(mutation):
     stream.seek(0)
     with zipfile.ZipFile(stream) as reader, pytest.raises(ValueError):
         validate_wheel_members(reader)
+
+
+@pytest.mark.parametrize("mutation", ["empty_release", "demoted_scope", "dropped_tuple", "empty_certification",
+                                     "certification_pass", "certification_scope", "future_wp_approved"])
+def test_review_scope_counterexamples_now_fail_closed(documents, mutation):
+    d = deepcopy(documents)
+    if mutation == "empty_release": d["release_capability_matrix.json"]["rows"] = []
+    elif mutation == "demoted_scope": d["release_capability_matrix.json"]["rows"][4]["scope"] = "EXTENSION_GUARDED"
+    elif mutation == "dropped_tuple": d["release_capability_matrix.json"]["required_contract_tuples"].pop()
+    elif mutation == "empty_certification": d["certification_scope_matrix.json"]["rows"] = []
+    elif mutation == "certification_pass": d["certification_scope_matrix.json"]["rows"][0]["contract_conformance"] = "PASS"
+    elif mutation == "certification_scope": d["certification_scope_matrix.json"]["rows"][0]["scope"] = "EXTENSION_GUARDED"
+    elif mutation == "future_wp_approved": d["work_package_tracker.json"]["rows"][6]["status"] = "APPROVED"
+    assert validate_manifests(ROOT, d)
+
+
+@pytest.fixture
+def synthetic_admission(monkeypatch):
+    # Fabricated unit inputs test admission rules; never become phase receipts.
+    monkeypatch.setattr(admission, "source_inventory", lambda root: {"synthetic.py": "a" * 64})
+    monkeypatch.setattr(admission, "artifact_hashes", lambda root: {"core.whl": "b" * 64, "native.whl": "c" * 64})
+    identity = {"prefix": sys.prefix, "modules": {"quantbt": str(Path(sys.prefix) / "lib/site-packages/quantbt/__init__.py")},
+                "imported_core_version": "1.2.0", "distributions": {"quantbt-engine": {"editable": False}},
+                "native": {"available": True, "compatible": True, "executable": True, "version": "0.4.3", "binary_sha256": {"synthetic.so": "d" * 64}}}
+    observations = {"results": [{"id": key, "actual": {"unit_fixture": True}, "expected": {"unit_fixture": True}} for key in sorted(admission.CASE_IDS)]}
+    capture = {"schema": "quantbt.q121.baseline_capture.v1", "status": "BASELINE_CAPTURED_NO_CAPABILITY_PROMOTION",
+               "source_commit": "a" * 40, "fresh_process_identity_repeated": True, "b0_b1_observations_equal": True,
+               "protected_runtime_source": {"synthetic.py": "a" * 64}, "b0": deepcopy(identity), "b1": deepcopy(identity),
+               "observations": deepcopy(observations),
+               "artifacts": [{"filename": name, "sha256": sha, "status": "LOCAL_RETAINED_ARTIFACT_MATCH", "installed_members_checked": 1,
+                              "installed_mismatches": [], "source_differences": []} for name, sha in admission.artifact_hashes(ROOT).items()]}
+    capture["b1"]["modules"]["quantbt"] = str(ROOT / "src/quantbt/__init__.py")
+    receipts = {}
+    for label in admission.LABELS:
+        script = "identity_probe.py" if "identity" in label else "repros.py"
+        receipts[label] = {"label": label, "exit_code": 0, "script_unchanged": True,
+                           "script_sha256": digest(ROOT / "tools/q121_baseline" / script), "cwd": "/tmp",
+                           "command": probe_command(sys.executable, ROOT, script[:-3], checkout=label.startswith("b1-"), identity="identity" in label),
+                           "source_path_injection": "NONE_INSTALLED_B0" if label.startswith("b0-") else "EXPLICIT_B1_ONLY",
+                           "stdout": json.dumps(capture[label[:2]] if "identity" in label else observations)}
+    return capture, receipts
+
+
+def test_synthetic_admission_rule_fixture_is_consistent(synthetic_admission):
+    capture, receipts = synthetic_admission
+    assert admission.admit_capture(ROOT, capture, receipts)["status"] == "PASS_CAPTURE_PROVENANCE_ONLY"
+
+
+@pytest.mark.parametrize("mutation", ["empty_artifacts", "empty_results", "false_equality", "stale_source", "stale_script",
+                                     "missing_worker", "failed_worker", "altered_actual", "stale_artifact", "zero_members",
+                                     "bad_origin", "editable", "incompatible_native", "fake_command", "wrong_b1_origin"])
+def test_production_capture_rejects_review_counterexamples(synthetic_admission, mutation):
+    capture, receipts = synthetic_admission
+    if mutation == "empty_artifacts": capture["artifacts"] = []
+    elif mutation == "empty_results":
+        receipts["b0-observations"]["stdout"] = receipts["b1-observations"]["stdout"] = '{"results": []}'
+    elif mutation == "false_equality": capture["b0_b1_observations_equal"] = False
+    elif mutation == "stale_source": capture["protected_runtime_source"]["synthetic.py"] = "x"
+    elif mutation == "stale_script": receipts["b0-observations"]["script_sha256"] = "x"
+    elif mutation == "missing_worker": receipts.pop("b0-identity-repeat")
+    elif mutation == "failed_worker": receipts["b0-identity"]["exit_code"] = 1
+    elif mutation == "altered_actual": capture["observations"]["results"][0]["actual"] = {"changed": True}
+    elif mutation == "stale_artifact": capture["artifacts"][0]["sha256"] = "x"
+    elif mutation == "zero_members": capture["artifacts"][0]["installed_members_checked"] = 0
+    elif mutation == "bad_origin": capture["b0"]["modules"]["quantbt"] = str(ROOT / "src/quantbt/__init__.py")
+    elif mutation == "editable": capture["b0"]["distributions"]["quantbt-engine"]["editable"] = True
+    elif mutation == "incompatible_native": capture["b0"]["native"]["executable"] = False
+    elif mutation == "fake_command": receipts["b0-identity"]["command"] = [sys.executable, "-I", "-B"]
+    elif mutation == "wrong_b1_origin": capture["b1"]["modules"]["quantbt"] = str(Path(sys.prefix) / "lib/quantbt/__init__.py")
+    if mutation in ("bad_origin", "editable", "incompatible_native", "wrong_b1_origin"):
+        label = "b1" if mutation == "wrong_b1_origin" else "b0"
+        receipts[label + "-identity"]["stdout"] = receipts[label + "-identity-repeat"]["stdout"] = json.dumps(capture[label])
+    with pytest.raises(ValueError, match="capture admission"):
+        admission.admit_capture(ROOT, capture, receipts)
+
+
+def test_bounded_package_map_does_not_invent_a_generic_arbitrage_edge():
+    row = next(row for row in source_bindings(ROOT) if row["id"] == "bounded_package")
+    assert row["public_entry"].endswith("native_portfolio_package.run_bounded_package_market")
+    assert row["public_binding"]["path"] == "src/quantbt/backends/native_portfolio_package.py"
+    assert row["financial_or_policy_authority"]["path"] == "rust/crates/quantbt-execution/src/lib.rs"

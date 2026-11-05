@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 
 from .catalogue import FAMILIES, checked_binding, digest
+from .policy import CAPABILITIES, CONTRACT_TUPLE_IDS
 
 
 def phases_for(row: dict) -> list[int]:
@@ -111,11 +112,32 @@ def validate_manifests(root: Path, documents: dict) -> list[str]:
             errors.append(f"route/authority mismatch: {row['id']}")
         if row["status"] != "NOT_RUN" or any(value != "NOT_RUN" for value in row["evidence_axes"].values()):
             errors.append(f"baseline cannot promote full requirement: {row['id']}")
-    for row in documents["release_capability_matrix.json"]["rows"]:
+    release = documents["release_capability_matrix.json"]
+    expected_caps = {key: (scope, binding) for key, scope, binding, _, _ in CAPABILITIES}
+    release_rows = release["rows"]
+    if len(release_rows) != len(expected_caps) or {row["id"] for row in release_rows} != set(expected_caps):
+        errors.append("missing or duplicate frozen release capability")
+    for row in release_rows:
         if row["binding_id"] not in ids or row["promotion"] != "NOT_PROMOTED":
             errors.append(f"invalid release capability binding/promotion: {row['id']}")
+        if expected_caps.get(row["id"]) != (row["scope"], row["binding_id"]):
+            errors.append(f"release scope/binding demotion or drift: {row['id']}")
+    tuples = release["required_contract_tuples"]
+    if len(tuples) != len(CONTRACT_TUPLE_IDS) or {row["id"] for row in tuples} != CONTRACT_TUPLE_IDS:
+        errors.append("frozen concrete contract tuple roster changed")
+    certificates = documents["certification_scope_matrix.json"]["rows"]
+    if len(certificates) != len(expected_caps) or {row["capability_id"] for row in certificates} != set(expected_caps):
+        errors.append("certification roster differs from frozen release scope")
+    for row in certificates:
+        expected = expected_caps.get(row["capability_id"])
+        if not expected or row["scope"] != expected[0] or row["promotion"] != "NOT_PROMOTED":
+            errors.append("certification scope/promotion drift")
+        if (row["contract_conformance"], row["observed_data_integration"], row["empirical_model_calibration"]) != ("NOT_RUN_FOR_Q121_TARGET", "NOT_RUN", "NOT_RUN"):
+            errors.append("baseline cannot promote certification evidence axes")
     wps = documents["work_package_tracker.json"]["rows"]
     expected_wps = {f"Q121-{p:02}-W{w:02}" for p in range(1, 17) for w in range(1, 7)}
     if len(wps) != 96 or {row["id"] for row in wps} != expected_wps:
         errors.append("work-package inventory must contain original96 IDs")
+    if any(row["status"] != "PLANNED" for row in wps if row["phase"] != "Q121-01"):
+        errors.append("future work package status advanced without approval")
     return errors

@@ -34,6 +34,14 @@ def source_inventory(root: Path) -> dict:
     return {path: digest(root / path) for path in paths if path and (root / path).is_file()}
 
 
+def probe_command(python: str, root: Path, module: str, *, checkout=False, identity=False) -> list[str]:
+    script = str(root / "tools/q121_baseline" / f"{module}.py")
+    prefix = f"sys.path.insert(0,{str(root / 'src')!r});" if checkout else ""
+    expression = ("import sys,runpy,json;" + prefix + f"ns=runpy.run_path({script!r});"
+                  + "print(json.dumps(ns['" + ("probe" if identity else "run") + "'](),allow_nan=False,sort_keys=True))")
+    return [python, "-I", "-B", "-c", expression]
+
+
 def validate_wheel_members(wheel: zipfile.ZipFile) -> list[str]:
     infos = wheel.infolist()
     names = [info.filename for info in infos]
@@ -100,10 +108,7 @@ def capture(output: Path) -> dict:
     def run(label: str, module: str, checkout: bool = False, identity: bool = False):
         script = str(root / "tools/q121_baseline" / f"{module}.py")
         script_sha = digest(Path(script))
-        prefix = f"sys.path.insert(0,{str(root / 'src')!r});" if checkout else ""
-        expression = ("import sys,runpy,json;" + prefix + f"ns=runpy.run_path({script!r});"
-                      + "print(json.dumps(ns['" + ("probe" if identity else "run") + "'](),allow_nan=False,sort_keys=True))")
-        command = [sys.executable, "-I", "-B", "-c", expression]
+        command = probe_command(sys.executable, root, module, checkout=checkout, identity=identity)
         start = time.perf_counter()
         try:
             completed = subprocess.run(command, cwd="/tmp", env=env, capture_output=True, text=True, timeout=60)

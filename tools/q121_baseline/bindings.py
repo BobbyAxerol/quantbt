@@ -32,8 +32,8 @@ ROUTES = (
      "src/quantbt/core/event.py", "def _engine_event_v1(", "Frozen generated orders use compatibility run_orders; policy metadata is not venue atomicity"),
     ("arbitrage", "QuantBTEndpoint.arbitrage", "src/quantbt/backends/native_vectorized.py", "def run_package_arbitrage(",
      "src/quantbt/core/vectorized.py", "def _engine_units_v2(", "Basis/stat-arb/calendar/funding/spot-perp/index variants use existing linear targets; new currency graph absent"),
-    ("bounded_package", "QuantBTEndpoint.arbitrage", "src/quantbt/preparation/native_package_requests.py", "def prepare_package_market_v2_request(",
-     "rust/crates/quantbt-package/src/v2.rs", "pub fn execute_package_market_v2(", "Existing lower-level typed bounded package; not generic triangle/cross-venue public execution"),
+    ("bounded_package", "quantbt.backends.native_portfolio_package.run_bounded_package_market", "src/quantbt/preparation/native_package_requests.py", "def prepare_package_market_v2_request(",
+     "rust/crates/quantbt-execution/src/lib.rs", "fn execute_package_market_v2(", "Exported bounded helper uses FullSession commitment; NOT reached by generic arbitrage facade"),
     ("options", "QuantBTEndpoint.options", "src/quantbt/backends/native_option.py", "def run(",
      "src/quantbt/options/ledger.py", "class OptionLedger", "Current option finance authority is Python preview/commit ledger; unified option/perp book is a target"),
     ("wfo", "QuantBTEndpoint.walk_forward", "src/quantbt/walkforward.py", "class WalkForwardEngine",
@@ -52,6 +52,8 @@ def source_bindings(root: Path) -> list[dict]:
     for key, public, path, symbol, owner_path, owner_symbol, limit in ROUTES:
         public_path = "src/quantbt/diagnostics/assessment.py" if public == "AlphaDiagnostics" else "src/quantbt/endpoint.py"
         public_symbol = "class AlphaDiagnostics" if public == "AlphaDiagnostics" else "def " + public.split(".")[-1] + "("
+        if key == "bounded_package":
+            public_path = "src/quantbt/backends/native_portfolio_package.py"
         rows.append({"id": key, "public_entry": public,
                      "public_binding": checked_binding(root, public_path, public_symbol),
                      "lowering": checked_binding(root, path, symbol),

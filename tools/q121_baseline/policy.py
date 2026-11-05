@@ -21,6 +21,9 @@ CAPABILITIES = (
     ("apf_contribution", "RELEASE_TARGET", "apf", [13, 14, 15, 16], "read-only folder/frame dependence/marginal/replay service; existing diagnostics adjacent only"),
 )
 
+CONTRACT_TUPLE_IDS = {"LINEAR-CLOSE", "EVENT-V2-V3", "SPOT-CREDIT", "INVERSE",
+                      "NLEG-RECEIPT", "OPTIONS-EUROPEAN", "L2-PARENT-RFQ", "APF-READONLY"}
+
 SEMANTICS = (
     ("ADJ-01", [4, 13, 14], "No-fill/no-trade does not mean zero MTM, carry or FX return."),
     ("ADJ-02", [4, 13, 14, 15], "Flow-adjusted unitNAV or explicit flow-aware returns/DD; preserve cashflows=none legacy reporting."),
