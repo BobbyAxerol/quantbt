@@ -9775,6 +9775,7 @@ fn run_full_tape_profile(
 
 #[pymodule]
 fn _quantbt_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
+    module.add("FINANCIAL_CARRY_SCHEMA_VERSION", quantbt_engine::account::carry::CARRY_SCHEMA_V1)?;
     module.add(
         "PCT_EQUITY_ACCEPTED_QTY_ACTIVITY_V1",
         "accepted_qty_position_states_v1",

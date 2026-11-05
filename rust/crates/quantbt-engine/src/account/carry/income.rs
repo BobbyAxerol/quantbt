@@ -290,6 +290,11 @@ impl CarrySessionV1 {
                 ratio,
                 include_locked,
             } => {
+                if event.economic_at != event.available_at {
+                    return Err(FinancialErrorV1::InvalidInput(
+                        "late rebase requires a qualified historical entitlement",
+                    ));
+                }
                 let b = self.balance(*account, *asset)?;
                 if b.reserved != 0
                     || b.principal != 0

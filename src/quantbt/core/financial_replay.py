@@ -111,4 +111,6 @@ def run_financial_replay(request: FinancialReplayRequest) -> Any:
     execute = getattr(native, "run_financial_account_v1", None)
     if execute is None:
         raise RuntimeError("native wheel lacks financial-account request v1; no legacy fallback")
+    if request.carry_bundle is not None and getattr(native, "FINANCIAL_CARRY_SCHEMA_VERSION", 0) != request.carry_bundle.schema_version:
+        raise RuntimeError("native wheel lacks compatible financial-carry schema; no silent carry fallback")
     return execute(request)
