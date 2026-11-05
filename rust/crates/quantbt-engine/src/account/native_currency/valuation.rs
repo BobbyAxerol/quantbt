@@ -269,12 +269,7 @@ impl FinancialAccountV1 {
                 accounts.insert(key.0, None);
                 continue;
             };
-            let valid = match definition.price_domain {
-                quantbt_domain::quantity_contract::PriceDomain::Positive => mark.value > 0.0,
-                quantbt_domain::quantity_contract::PriceDomain::Nonnegative => mark.value >= 0.0,
-                quantbt_domain::quantity_contract::PriceDomain::Signed => true,
-                _ => false,
-            };
+            let valid = definition.accepts_price(mark.value);
             if !valid {
                 return Err(FinancialErrorV1::InvalidInput("mark domain"));
             }

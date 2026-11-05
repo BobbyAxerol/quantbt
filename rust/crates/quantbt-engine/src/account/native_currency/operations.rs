@@ -4,8 +4,7 @@ use super::{
     types::*,
 };
 use quantbt_domain::enums::Side;
-use quantbt_domain::quantity_contract::PriceDomain;
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 impl FinancialAccountV1 {
     pub(crate) fn stage_operation(
@@ -30,7 +29,7 @@ impl FinancialAccountV1 {
         if !matches!(op.kind, K::Release { .. }) && !self.plan.accounts.contains(&physical) {
             return Err(FinancialErrorV1::UnknownAccount);
         }
-        let mut output_credit = None;
+        let mut output_credit = BTreeMap::new();
         match &op.kind {
             K::Borrow { account, amount } => {
                 self.positive(*account, *amount)?;
@@ -47,6 +46,7 @@ impl FinancialAccountV1 {
                 journal.hit(FinancialFaultV1::AfterRiskPreview)?;
                 journal.change(self, op, key, B::Available, amount.count)?;
                 journal.change(self, op, key, B::Principal, amount.count)?;
+                output_credit.insert(amount.currency, amount.count);
             }
             K::Repay { account, amount } => {
                 self.positive(*account, *amount)?;
@@ -97,7 +97,7 @@ impl FinancialAccountV1 {
                 let key = (*account, amount.currency);
                 journal.change(self, op, key, B::Receivable, negate(amount.count)?)?;
                 journal.change(self, op, key, B::Available, amount.count)?;
-                output_credit = Some(amount.currency);
+                output_credit.insert(amount.currency, amount.count);
             }
             K::Lock { account, amount } | K::Unlock { account, amount } => {
                 self.positive(*account, *amount)?;
@@ -108,6 +108,7 @@ impl FinancialAccountV1 {
                 } else {
                     journal.change(self, op, key, B::Locked, negate(amount.count)?)?;
                     journal.change(self, op, key, B::Available, amount.count)?;
+                    output_credit.insert(amount.currency, amount.count);
                 }
             }
             K::Capital { from, to, amount } => {
@@ -121,6 +122,9 @@ impl FinancialAccountV1 {
                 if let Some(to) = to {
                     self.positive(*to, *amount)?;
                     journal.change(self, op, (*to, amount.currency), B::Available, amount.count)?;
+                    if from.is_none() {
+                        output_credit.insert(amount.currency, amount.count);
+                    }
                 }
                 journal.flows.push(CapitalFlowV1 {
                     operation_id: op.operation_id,
@@ -183,7 +187,7 @@ impl FinancialAccountV1 {
                     B::Available,
                     received.count,
                 )?;
-                output_credit = Some(received.currency);
+                output_credit.insert(received.currency, received.count);
             }
             K::PositionFill {
                 account,
@@ -197,12 +201,7 @@ impl FinancialAccountV1 {
                 }
                 let definition = &self.plan.instruments[instrument.0 as usize];
                 let fill_price = decimal_float(*price)?;
-                let price_valid = match definition.price_domain {
-                    PriceDomain::Positive => fill_price > 0.0,
-                    PriceDomain::Nonnegative => fill_price >= 0.0,
-                    PriceDomain::Signed => true,
-                    PriceDomain::Bounded => false,
-                };
+                let price_valid = definition.accepts_price(fill_price);
                 if !price_valid {
                     return Err(FinancialErrorV1::InvalidInput("position price domain"));
                 }
@@ -263,7 +262,9 @@ impl FinancialAccountV1 {
                     )?;
                 } else {
                     journal.change(self, op, (*account, currency), B::Available, cash)?;
-                    output_credit = Some(currency);
+                    if cash > 0 {
+                        output_credit.insert(currency, cash);
+                    }
                 }
                 let after = FinancialPositionV1 {
                     lots: new_lots,
@@ -322,9 +323,15 @@ impl FinancialAccountV1 {
                 if !op.fees.is_empty() || op.reservation.is_some() {
                     return Err(FinancialErrorV1::InvalidReservation);
                 }
-                let reservation = journal
-                    .reservation(self, *id)
-                    .ok_or(FinancialErrorV1::InvalidReservation)?;
+                let reservation = match journal.reservation(self, *id) {
+                    Some(reservation) => reservation,
+                    None if mode == FinancialAdmissionV1::RecordedFact => {
+                        // Already exhausted/terminal resources refund zero.
+                        journal.reservations.insert(*id, None);
+                        return Ok(());
+                    }
+                    None => return Err(FinancialErrorV1::InvalidReservation),
+                };
                 for amount in &reservation.remaining {
                     let key = (reservation.account, amount.currency);
                     journal.change(self, op, key, B::Reserved, negate(amount.count)?)?;
@@ -357,40 +364,14 @@ impl FinancialAccountV1 {
                         B::Available,
                         amount.count,
                     )?;
+                    output_credit.insert(amount.currency, amount.count);
                 }
             }
             K::Correction { .. } => unreachable!(),
         }
-        let mut fees = BTreeSet::new();
-        for fee in &op.fees {
-            if !fees.insert(fee.source_id) {
-                return Err(FinancialErrorV1::InvalidInput("duplicate fee source"));
-            }
-            self.validate_key((physical, fee.currency))?;
-            if fee.count >= 0 {
-                self.spend(
-                    journal,
-                    op,
-                    physical,
-                    ResourceAmountV1 {
-                        currency: fee.currency,
-                        count: fee.count,
-                    },
-                    mode,
-                    output_credit == Some(fee.currency),
-                )?;
-            } else {
-                journal.change(
-                    self,
-                    op,
-                    (physical, fee.currency),
-                    B::Available,
-                    negate(fee.count)?,
-                )?;
-            }
-        }
+        self.stage_fees(journal, op, physical, mode, &mut output_credit)?;
         if let Some(use_) = &op.reservation {
-            self.finalize_reservation(journal, op, use_)?;
+            self.finalize_reservation(journal, op, use_, mode)?;
         }
         Ok(())
     }
@@ -407,7 +388,7 @@ impl FinancialAccountV1 {
         Ok(())
     }
 
-    fn spend(
+    pub(super) fn spend(
         &self,
         journal: &mut FinancialJournalV1,
         op: &FinancialOperationV1,
@@ -427,9 +408,24 @@ impl FinancialAccountV1 {
         if let Some(use_) = &op.reservation
             && !from_received
         {
-            let mut reservation = journal
-                .reservation(self, use_.id)
-                .ok_or(FinancialErrorV1::InvalidReservation)?;
+            let mut reservation = match journal.reservation(self, use_.id) {
+                Some(reservation) => reservation,
+                None if mode == FinancialAdmissionV1::RecordedFact => {
+                    // The fact still spends its real account. A zero-funded
+                    // temporary view never invents collateral or resurrects an order.
+                    journal
+                        .discrepancies
+                        .push(FinancialDiscrepancyV1::ReservationOverrun(use_.id));
+                    FinancialReservationV1 {
+                        id: use_.id,
+                        account,
+                        parent_id: 0,
+                        package_id: 0,
+                        remaining: Vec::new(),
+                    }
+                }
+                None => return Err(FinancialErrorV1::InvalidReservation),
+            };
             if reservation.account != account {
                 return Err(FinancialErrorV1::InvalidReservation);
             }
@@ -486,25 +482,54 @@ impl FinancialAccountV1 {
         journal: &mut FinancialJournalV1,
         op: &FinancialOperationV1,
         use_: &ReservationUseV1,
+        mode: FinancialAdmissionV1,
     ) -> FinancialResult<()> {
-        let mut reservation = journal
-            .reservation(self, use_.id)
-            .ok_or(FinancialErrorV1::InvalidReservation)?;
+        let mut reservation = match journal.reservation(self, use_.id) {
+            Some(reservation) => reservation,
+            None if mode == FinancialAdmissionV1::RecordedFact => FinancialReservationV1 {
+                id: use_.id,
+                account: operation_account(op)?,
+                parent_id: 0,
+                package_id: 0,
+                remaining: Vec::new(),
+            },
+            None => return Err(FinancialErrorV1::InvalidReservation),
+        };
         let mut unique = BTreeSet::new();
+        let mut funded_remainder = Vec::new();
         for required in &use_.required_remainder {
-            if required.count <= 0
-                || !unique.insert(required.currency)
-                || !reservation
-                    .remaining
-                    .iter()
-                    .any(|v| v.currency == required.currency && v.count >= required.count)
-            {
+            self.validate_key((reservation.account, required.currency))?;
+            if required.count <= 0 || !unique.insert(required.currency) {
                 return Err(FinancialErrorV1::InvalidReservation);
+            }
+            let available = reservation
+                .remaining
+                .iter()
+                .find(|v| v.currency == required.currency)
+                .map_or(0, |v| v.count);
+            let funded = required.count.min(available);
+            if funded < required.count {
+                if mode == FinancialAdmissionV1::ModelProposal {
+                    return Err(FinancialErrorV1::InvalidReservation);
+                }
+                journal
+                    .discrepancies
+                    .push(FinancialDiscrepancyV1::UnfundedRemainder {
+                        id: use_.id,
+                        currency: required.currency,
+                        required: required.count,
+                        funded,
+                    });
+            }
+            if funded > 0 {
+                funded_remainder.push(ResourceAmountV1 {
+                    currency: required.currency,
+                    count: funded,
+                });
             }
         }
         for resource in &reservation.remaining {
-            let required = use_
-                .required_remainder
+            let required = funded_remainder
                 .iter()
                 .find(|v| v.currency == resource.currency)
                 .map_or(0, |v| v.count);
@@ -513,7 +538,7 @@ impl FinancialAccountV1 {
             journal.change(self, op, key, BalanceBucketV1::Reserved, negate(released)?)?;
             journal.change(self, op, key, BalanceBucketV1::Available, released)?;
         }
-        reservation.remaining = use_.required_remainder.clone();
+        reservation.remaining = funded_remainder;
         journal.reservations.insert(
             use_.id,
             if reservation.remaining.is_empty() {

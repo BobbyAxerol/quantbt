@@ -68,6 +68,17 @@ pub struct FinancialInstrumentV1 {
     pub product: FinancialProductV1,
     pub price_domain: PriceDomain,
 }
+impl FinancialInstrumentV1 {
+    pub fn accepts_price(&self, value: f64) -> bool {
+        value.is_finite()
+            && match self.price_domain {
+                PriceDomain::Positive => value > 0.0,
+                PriceDomain::Nonnegative => value >= 0.0,
+                PriceDomain::Signed => true,
+                PriceDomain::Bounded => false,
+            }
+    }
+}
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct FinancialPlanV1 {
@@ -290,6 +301,12 @@ pub enum FinancialDiscrepancyV1 {
     CurrencyShortfall(BalanceKeyV1),
     BorrowLimit(BalanceKeyV1),
     ReservationOverrun(u64),
+    UnfundedRemainder {
+        id: u64,
+        currency: quantbt_domain::ids::CurrencyId,
+        required: i64,
+        funded: i64,
+    },
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]

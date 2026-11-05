@@ -1,6 +1,7 @@
 //! Native-currency authority in the existing account substrate. Legacy fast
 //! accounts remain explicit contracts, never simultaneous shadow authorities.
 mod corrections;
+mod fees;
 mod operations;
 mod replay;
 mod transaction;

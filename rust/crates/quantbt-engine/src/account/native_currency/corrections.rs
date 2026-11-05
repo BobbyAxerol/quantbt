@@ -61,10 +61,33 @@ impl FinancialAccountV1 {
                 .get(&original.operation_id)
                 .unwrap_or(original)
                 .clone();
+            // An authoritative corrected quantity of zero is a bust/void.
+            // Any separately declared retained fee is still a real fee fact.
+            let void_account = match fact.kind {
+                FinancialOperationKindV1::SpotFill {
+                    account,
+                    base_count: 0,
+                    ..
+                } => Some(account),
+                FinancialOperationKindV1::PositionFill {
+                    account, lots: 0, ..
+                } => Some(account),
+                _ => None,
+            };
+            if let Some(account) = void_account {
+                fact.kind = FinancialOperationKindV1::Fee { account };
+            }
+            // Source corrections revise financial fills, not the already
+            // observed parent resource/remainder decisions. A void must still
+            // execute the original terminal release, including a zero-fee bust.
+            fact.reservation = original.reservation.clone();
             // This is the restated accounting lens, not a synthetic historical
             // decision vintage. Only the immutable correction retains receive time.
             fact.available_at = original.available_at;
-            fact.causation_id = original.causation_id;
+            // The original graph was validated when committed. Corrections are
+            // omitted only in this mathematical restatement lens, so a fact
+            // caused by one must not be rejected as a new historical decision.
+            fact.causation_id = None;
             restated.apply(
                 &[fact],
                 FinancialAdmissionV1::RecordedFact,

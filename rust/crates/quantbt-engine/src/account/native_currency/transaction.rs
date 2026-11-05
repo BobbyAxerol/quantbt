@@ -127,11 +127,20 @@ impl FinancialAccountV1 {
                 return Err(FinancialErrorV1::InvalidInput("opening liability/custody"));
             }
             balance.net()?;
+            for count in balance.fields() {
+                account.plan.currencies[key.1.0 as usize]
+                    .quantum
+                    .amount(count)?;
+            }
         }
         for (&(physical, instrument), position) in &account.state.positions {
             account.validate_position(physical, instrument)?;
             if !position.average_entry.is_finite()
                 || (position.lots == 0 && position.average_entry != 0.0)
+                || position.lots.unsigned_abs() > 9_007_199_254_740_991
+                || (position.lots != 0
+                    && !account.plan.instruments[instrument.0 as usize]
+                        .accepts_price(position.average_entry))
             {
                 return Err(FinancialErrorV1::InvalidInput("opening position"));
             }
@@ -162,13 +171,18 @@ impl FinancialAccountV1 {
                 }
                 continue;
             }
-            if self
+            let previous_source = self
                 .source_applied
-                .contains_key(&(operation.source_event_id, operation.revision))
-                || journal.operations.iter().any(|v| {
-                    v.source_event_id == operation.source_event_id
-                        && v.revision == operation.revision
-                })
+                .range((operation.source_event_id, 0)..=(operation.source_event_id, u32::MAX))
+                .next_back();
+            let linked_revision = matches!(&operation.kind,FinancialOperationKindV1::Correction{target,..}
+                if self.applied.get(target).is_some_and(|original|original.source_event_id==operation.source_event_id)
+                    && previous_source.is_some_and(|((_,revision),_)|operation.revision>*revision));
+            if (previous_source.is_some() && !linked_revision)
+                || journal
+                    .operations
+                    .iter()
+                    .any(|v| v.source_event_id == operation.source_event_id)
             {
                 return Err(FinancialErrorV1::DuplicateConflict);
             }
