@@ -425,3 +425,54 @@ fn failed_direct_repay_does_not_commit_accrual_or_cursor() {
         0
     );
 }
+
+#[test]
+fn direct_locked_inventory_mutations_cannot_spend_redemption_owned_custody() {
+    use FinancialOperationKindV1 as K;
+    for kind in [
+        K::Unlock {
+            account: AccountId(0),
+            amount: amount(1, 1000),
+        },
+        K::InventoryTransform {
+            account: AccountId(0),
+            currency: CurrencyId(1),
+            available_delta: 1000,
+            locked_delta: -1000,
+        },
+        K::AssetConversion {
+            account: AccountId(0),
+            input: amount(1, 1000),
+            output: amount(0, 1000),
+            from_locked: true,
+            to_receivable: false,
+        },
+    ] {
+        let mut s = session(
+            0,
+            0,
+            1000,
+            vec![op(1, 2, kind)],
+            vec![event(
+                0,
+                1,
+                CarryActionV1::RedeemRequest {
+                    account: AccountId(0),
+                    asset: CurrencyId(1),
+                    output: CurrencyId(0),
+                    count: 1000,
+                    ratio: "1".parse().unwrap(),
+                    expires_at: 10,
+                    capacity: 1000,
+                    minimum: 1,
+                },
+            )],
+        );
+        assert!(s.advance_through(2).is_err());
+        assert_eq!(
+            s.account().state().balances[&(AccountId(0), CurrencyId(1))].locked,
+            1000
+        );
+        assert_eq!(s.carry_state().redemptions[&1000].locked, 1000);
+    }
+}

@@ -6,6 +6,8 @@ mod math;
 mod runtime;
 mod transfers;
 mod types;
+#[cfg(test)]
+mod test_safety;
 
 pub use runtime::*;
 pub use types::*;

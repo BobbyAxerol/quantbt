@@ -176,20 +176,14 @@ impl CarrySessionV1 {
             let Some(node) = node else {
                 break;
             };
-            let result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-                if let Some(operation) = self.financial.get(&node.id.0).cloned() {
-                    self.process_financial(operation)
+            let result = self.guarded_dispatch(node.id.0, |session| {
+                if let Some(operation) = session.financial.get(&node.id.0).cloned() {
+                    session.process_financial(operation)
                 } else {
-                    let event = self.economic[&node.id.0].clone();
-                    self.process(&event)
+                    let event = session.economic[&node.id.0].clone();
+                    session.process(&event)
                 }
-            })) {
-                Ok(result) => result,
-                Err(_) => {
-                    self.uncertain_event = Some(node.id.0);
-                    Err(FinancialErrorV1::CommittedOutputIncomplete)
-                }
-            };
+            });
             if let Err(error) = result {
                 self.poisoned = true;
                 self.failed_event = Some(node.id.0);
@@ -202,6 +196,22 @@ impl CarrySessionV1 {
         self.frame.as_of = cutoff;
         self.refresh_share_values()?;
         Ok(())
+    }
+    pub(super) fn guarded_dispatch(
+        &mut self,
+        id: u64,
+        handler: impl FnOnce(&mut Self) -> FinancialResult<()>,
+    ) -> FinancialResult<()> {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| handler(self))) {
+            Ok(result) => result,
+            Err(_) => {
+                self.poisoned = true;
+                self.account.poisoned = true;
+                self.failed_event = Some(id);
+                self.uncertain_event = Some(id);
+                Err(FinancialErrorV1::CommittedOutputIncomplete)
+            }
+        }
     }
 
     pub fn checkpoint(&self) -> FinancialResult<Self> {
@@ -401,6 +411,46 @@ impl CarrySessionV1 {
             {
                 return Err(FinancialErrorV1::InvalidInput(
                     "lifecycle claim requires its payment event",
+                ));
+            }
+        }
+        let locked_debit = match op.kind {
+            FinancialOperationKindV1::Unlock { account, amount } => {
+                Some((account, amount.currency, amount.count))
+            }
+            FinancialOperationKindV1::InventoryTransform {
+                account,
+                currency,
+                locked_delta,
+                ..
+            } if locked_delta < 0 => Some((
+                account,
+                currency,
+                locked_delta
+                    .checked_neg()
+                    .ok_or(FinancialErrorV1::Overflow)?,
+            )),
+            FinancialOperationKindV1::AssetConversion {
+                account,
+                input,
+                from_locked: true,
+                ..
+            } => Some((account, input.currency, input.count)),
+            _ => None,
+        };
+        if let Some((account, currency, count)) = locked_debit {
+            let protected = self
+                .state
+                .redemptions
+                .values()
+                .filter(|r| r.account == account && r.asset == currency)
+                .map(|r| r.locked)
+                .try_fold(0, add)?;
+            if i128::from(self.balance(account, currency)?.locked) - i128::from(count)
+                < i128::from(protected)
+            {
+                return Err(FinancialErrorV1::InvalidInput(
+                    "locked redemption requires its lifecycle event",
                 ));
             }
         }
