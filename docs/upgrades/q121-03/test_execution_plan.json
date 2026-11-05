@@ -1,0 +1,48 @@
+{
+  "schema": "quantbt.q12103.test_execution_plan.v1",
+  "status": "REGISTERED_BEFORE_EXECUTION",
+  "owner_approval": "Q121-03 only; local source/native qualification",
+  "baseline_commit": "acebe2c",
+  "python": "/root/bobby/pool_alpha/.venv/bin/python",
+  "limits": {
+    "build_jobs": 1,
+    "numeric_threads_per_process": 1,
+    "concurrent_build_or_test_owners": 1,
+    "owned_rss_bytes": 2147483648,
+    "scratch_bytes": 4294967296,
+    "retained_bytes": 67108864,
+    "disk_reserve_bytes": 5368709120,
+    "per_suite_timeout_seconds": 900,
+    "native_build_timeout_seconds": 900,
+    "network": false
+  },
+  "suite_order": [
+    "tiny deterministic Rust session/event contracts",
+    "targeted generated differential and failure/reset/resume cases",
+    "FFI snapshot/staging/cancel and bounded deadlock controls",
+    "affected Python/native regression and architecture/docs checks",
+    "fixed-control preparation/projection/reset/boundary measurements"
+  ],
+  "scope": {
+    "financial_semantics_changed": false,
+    "new_optimizer_runs": 0,
+    "new_environments": 0,
+    "public_endpoint_defaults_changed": false,
+    "arbitrary_python_strategy_resume": "UNSUPPORTED_UNLESS_CERTIFIED_STATE_CONTRACT"
+  },
+  "scratch_inventory": [
+    ".maturin/q121-03/attempt-001/scratch/cargo",
+    ".maturin/q121-03/attempt-001/scratch/pytest",
+    ".maturin/q121-03/attempt-001/scratch/numba",
+    ".maturin/q121-03/attempt-001/scratch/native-import"
+  ],
+  "retain": [
+    "source, Git and unrelated user edits",
+    "all passing and failed receipts, logs, JUnit and source pins",
+    "exact native candidate artifact if built and its checksums",
+    "existing environments, market/alpha data and offline dependencies"
+  ],
+  "cleanup_gate": "Exact ignored inactive paths only; host PID/FD checks, protected hashes before/after, actual free-space delta. No broad cache/service cleanup.",
+  "not_run_is_pass": false,
+  "publication_authorized": false
+}

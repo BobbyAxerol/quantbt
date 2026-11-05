@@ -10,7 +10,9 @@ pub(super) struct BarTransaction {
     checkpoint: MutableBarCheckpoint,
 }
 
-struct MutableBarCheckpoint {
+#[derive(Clone)]
+pub(super) struct MutableBarCheckpoint {
+    causal_clock: Option<super::causal_clock::CausalClock>,
     positions: Vec<f64>,
     equity: f64,
     liquidated: bool,
@@ -37,8 +39,9 @@ struct MutableBarCheckpoint {
 }
 
 impl MutableBarCheckpoint {
-    fn capture(session: &FullSession) -> Self {
+    pub(super) fn capture(session: &FullSession) -> Self {
         Self {
+            causal_clock: session.causal_clock.clone(),
             positions: session.positions.clone(),
             equity: session.equity,
             liquidated: session.liquidated,
@@ -65,7 +68,8 @@ impl MutableBarCheckpoint {
         }
     }
 
-    fn restore(&self, session: &mut FullSession) {
+    pub(super) fn restore(&self, session: &mut FullSession) {
+        session.causal_clock.clone_from(&self.causal_clock);
         session.positions.clone_from(&self.positions);
         session.equity = self.equity;
         session.liquidated = self.liquidated;
@@ -102,6 +106,9 @@ impl FullSession {
     /// Checkpoint only the next local bar. Static terminal capture is not
     /// rewindable and cannot coexist with an interactive transaction.
     pub fn begin_bar_transaction(&mut self, bar: usize) -> Result<(), String> {
+        self.runtime
+            .ensure_ready()
+            .map_err(|error| error.to_string())?;
         self.ensure_no_bar_transaction()?;
         if self.terminal_capture.is_some() {
             return Err("bar transaction cannot overlap static terminal capture".to_owned());
@@ -119,6 +126,9 @@ impl FullSession {
     /// Restore the same pre-bar state after a tentative step or failed step.
     /// The checkpoint stays open; neither prior bars nor market ownership move.
     pub fn retry_bar_transaction(&mut self) -> Result<(), String> {
+        self.runtime
+            .ensure_ready()
+            .map_err(|error| error.to_string())?;
         let transaction = self
             .bar_transaction
             .take()
@@ -129,6 +139,9 @@ impl FullSession {
     }
 
     pub fn commit_bar_transaction(&mut self) -> Result<(), String> {
+        self.runtime
+            .ensure_ready()
+            .map_err(|error| error.to_string())?;
         let transaction = self
             .bar_transaction
             .as_ref()
@@ -136,6 +149,7 @@ impl FullSession {
         if self.last_bar != Some(transaction.bar) {
             return Err("bar transaction must be stepped before commit".to_owned());
         }
+        self.runtime.commit(transaction.bar);
         self.bar_transaction = None;
         Ok(())
     }

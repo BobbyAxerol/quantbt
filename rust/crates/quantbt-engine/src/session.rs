@@ -10,6 +10,12 @@ use std::sync::Arc;
 
 mod transaction;
 use transaction::BarTransaction;
+pub mod causal_clock;
+mod checkpoint;
+pub mod runtime;
+mod scheduler;
+pub use checkpoint::{CallerStateV1, SessionCheckpointV1};
+pub use runtime::{CancellationHandleV1, RuntimeErrorCodeV1, RuntimeFailureV1, RuntimeStatusV1};
 
 use crate::execution_model::{
     ExecutionClockStateV1, ExecutionModelPlanV1, ExecutionModelV1, FillCostInputV1, FillDecisionV1,
@@ -1021,6 +1027,8 @@ pub struct FullSession {
     relationship_scan_count: u64,
     last_bar: Option<usize>,
     bar_transaction: Option<Box<BarTransaction>>,
+    runtime: runtime::SessionRuntimeV1,
+    causal_clock: Option<causal_clock::CausalClock>,
     pub compaction_count: u64,
     pub terminal_orders_removed: u64,
 }
@@ -1126,6 +1134,8 @@ impl FullSession {
             relationship_scan_count: 0,
             last_bar: None,
             bar_transaction: None,
+            runtime: runtime::SessionRuntimeV1::default(),
+            causal_clock: None,
             compaction_count: 0,
             terminal_orders_removed: 0,
         })
@@ -1146,7 +1156,12 @@ impl FullSession {
     }
 
     pub fn reset(&mut self) {
+        self.runtime.reset();
+        if let Some(clock) = &mut self.causal_clock {
+            clock.reset();
+        }
         self.bar_transaction = None;
+        self.positions.resize(self.market.n_symbols, 0.0);
         self.positions.fill(0.0);
         self.equity = self.initial_capital;
         self.liquidated = false;
@@ -2414,6 +2429,75 @@ impl FullSession {
         materialize_rows: bool,
         buffers: &mut StepBuffers,
     ) -> Result<FullStepResult, String> {
+        self.runtime
+            .ensure_ready()
+            .map_err(|error| error.to_string())?;
+        // Shape/clock errors are structural, before any account mutation. Use
+        // checked arithmetic so malicious lengths never overflow at the FFI.
+        if bar >= self.n_bars() || bar != self.next_bar() {
+            return Err("bar_index must be the next bar inside the prepared tape".to_owned());
+        }
+        if command_count.checked_mul(CODE_WIDTH) != Some(codes.len())
+            || command_count.checked_mul(VALUE_WIDTH) != Some(values.len())
+            || expiry.len() != command_count
+        {
+            return Err("full command buffers do not match command count".to_owned());
+        }
+        if self
+            .active_bar_transaction()
+            .is_some_and(|active| active != bar)
+        {
+            return Err(
+                "commit or abort the current bar transaction before another bar".to_owned(),
+            );
+        }
+        let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+            self.step_inner(
+                bar,
+                codes,
+                values,
+                expiry,
+                command_count,
+                output_mask,
+                materialize_rows,
+                buffers,
+            )
+        }));
+        match result {
+            Ok(Ok(step)) => {
+                if self.bar_transaction.is_none() {
+                    self.runtime.commit(bar);
+                }
+                Ok(step)
+            }
+            Ok(Err(message)) => {
+                self.runtime.uncertain(bar);
+                self.runtime
+                    .fail(RuntimeErrorCodeV1::Invariant, message.clone());
+                Err(message)
+            }
+            Err(_) => {
+                self.runtime.uncertain(bar);
+                let message = "native session panic contained; reset required".to_owned();
+                self.runtime
+                    .fail(RuntimeErrorCodeV1::Panic, message.clone());
+                Err(message)
+            }
+        }
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn step_inner(
+        &mut self,
+        bar: usize,
+        codes: &[i64],
+        values: &[f64],
+        expiry: &[i64],
+        command_count: usize,
+        output_mask: u8,
+        materialize_rows: bool,
+        buffers: &mut StepBuffers,
+    ) -> Result<FullStepResult, String> {
         if self
             .active_bar_transaction()
             .is_some_and(|transaction_bar| transaction_bar != bar)
@@ -3237,8 +3321,8 @@ impl FullSession {
             || ptr
                 .windows(2)
                 .any(|pair| pair[1] < pair[0] || pair[1] > command_count as i64)
-            || codes.len() != command_count * CODE_WIDTH
-            || values.len() != command_count * VALUE_WIDTH
+            || command_count.checked_mul(CODE_WIDTH) != Some(codes.len())
+            || command_count.checked_mul(VALUE_WIDTH) != Some(values.len())
             || expiry.len() != command_count
         {
             return Err("invalid full command tape ABI 0.4 input".to_owned());
