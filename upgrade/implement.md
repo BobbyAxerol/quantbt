@@ -2,7 +2,12 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Planning checkpoint (2026-11-05, Asia/Saigon):** the owner requests the
+**Execution checkpoint (2026-11-05, UTC):** the owner approves Q121-01 only.
+Its baseline/inventory/reproduction lane is IN_PROGRESS; Q121-02..16 remain
+NOT_STARTED / APPROVAL_PENDING. No financial-runtime patch, optimizer study,
+data acquisition, build, remote workflow or publication is authorized.
+
+**Planning checkpoint (2026-11-05, Asia/Saigon; historical):** the owner requests the
 complete 16-phase Q121 roadmap and the seven reviewed contract clarifications,
 including domain-aware plotting/reporting. This authorizes documentation only.
 Q121-01..16 are **NOT_STARTED / APPROVAL_PENDING / TESTS_NOT_RUN**; no new
@@ -40112,12 +40117,13 @@ Q121-01 reproduces actual source and installed behavior before assigning bugs.
 <a id="q121-phase-map"></a>
 ### Q121 Phase Map And Approval Order
 
-All rows initially have approval PENDING, execution NOT_STARTED and required
-tests NOT_RUN. Planning completion does not advance a runtime row to PASS.
+The owner approves Q121-01 on2026-11-05; its inventory/repro work is IN_PROGRESS.
+All other rows retain approval PENDING, execution NOT_STARTED and tests NOT_RUN.
+Planning completion does not advance a runtime row to PASS.
 
 | Phase | Scope | Direct dependencies | Initial status |
 |---|---|---|---|
-| [Q121-01](#q121-01) | Baseline, five issues, contracts and acceptance freeze | Approved workspace/source | NOT_STARTED |
+| [Q121-01](#q121-01) | Baseline, five issues, contracts and acceptance freeze | Approved workspace/source | IN_PROGRESS |
 | [Q121-02](#q121-02) | Identity, units, numeric/data/profile contracts | 01 | NOT_STARTED |
 | [Q121-03](#q121-03) | Rust session, causal scheduler, FFI and recovery safety | 01,02 | NOT_STARTED |
 | [Q121-04](#q121-04) | Account ledger, valuation, reservations and FillReplay | 02,03 | NOT_STARTED |
@@ -40355,7 +40361,15 @@ to bypass a test or rewrite historical receipts to match new source.
 <a id="q121-01"></a>
 ### Phase Q121-01 - Baseline, Five-Issue Reproduction And Release-Contract Freeze
 
-**Status:** NOT_STARTED / APPROVAL_PENDING / TESTS_NOT_RUN / NO_CAPABILITY_PROMOTED.
+**Status:** OWNER_APPROVED / IN_PROGRESS / NO_CAPABILITY_PROMOTED.
+**Execution admission:** owner approval2026-11-05UTC; base626805e on the
+dev-derived `feat/v1.2.1-economics-apf` branch. Preserve the owner's existing
+plan hunk; register attempt001 and protected hashes before runtime probes.
+One numeric/financial worker,1GiB working RSS,60s/control,600s/suite,
+32MiB retained/64MiB own scratch,128MiB peak incremental disk plus5GiB reserve.
+No new environment, dependency installation or native build. Read-only source
+review may be delegated; phase implementation and final reconciliation stay
+with the primary agent. Actual results and exceptions are recorded append-only.
 **Goal:** establish the actual source/artifact/runtime baseline and freeze an
 auditable release scope, required evidence and bounded test/benchmark plan.
 **Entry / Dependencies:** explicit owner approval for Q121-01; approved dev-derived
