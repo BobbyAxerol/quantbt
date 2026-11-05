@@ -26,7 +26,7 @@ def save(path, value):
 
 def protected():
     names = subprocess.check_output(["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z", "--",
-        "src", "rust", "tests/contracts", "tests/native_event", "tests/accounting_q12104", "tools/q121_runtime", "AGENTS.md", "pyproject.toml", "uv.lock"], cwd=ROOT).decode().split("\0")
+        "src", "rust", "tests/contracts", "tests/native_event", "tests/accounting_q12104", "tests/carry_q12105", "tests/test_q12105_funding_clock.py", "tools/q121_runtime", "AGENTS.md", "pyproject.toml", "uv.lock"], cwd=ROOT).decode().split("\0")
     paths = {ROOT/name for name in names if name and (ROOT/name).is_file()}
     paths.update(path for path in LANE.rglob("*") if path.is_file() and not path.is_relative_to(LANE/"scratch"))
     paths.update(ROOT/path for path in (
@@ -67,7 +67,7 @@ def host_owners(roots):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--execute", action="store_true")
-    parser.add_argument("--phase", choices=("q121-03", "q121-04"), default="q121-03")
+    parser.add_argument("--phase", choices=("q121-03", "q121-04", "q121-05"), default="q121-03")
     args = parser.parse_args()
     global LANE
     LANE = ROOT / ".maturin" / args.phase / "attempt-001"
@@ -104,8 +104,8 @@ def main():
         "status": "PASS" if args.execute and not mismatches and not busy else "NOT_EXECUTED_OR_FAILED",
         "preserved": "all source, artifacts, receipts, existing environments/offline libraries, private data and unrelated services",
         "delegates_closed": (["01a1acb2-1be2-7740-845a-94c954a69a69", "01a1acb2-1c50-73a0-881b-d4eb07d917aa"] if args.phase == "q121-03"
-            else ["01a1ad39-1fa4-7070-b465-6e2018d6e6d0"]),
-        "earlier_delegate_registry_status": (None if args.phase == "q121-03" else {"01a1ad15-e0a0-7a83-8ed8-54d39d389c20":"NOT_FOUND_AT_TERMINAL_CHECK", "01a1ad17-19a2-77a3-9f25-e692a90583d5":"NOT_FOUND_AT_TERMINAL_CHECK"})}
+            else (["01a1ad39-1fa4-7070-b465-6e2018d6e6d0"] if args.phase == "q121-04" else [])),
+        "earlier_delegate_registry_status": ({"01a1ad15-e0a0-7a83-8ed8-54d39d389c20":"NOT_FOUND_AT_TERMINAL_CHECK", "01a1ad17-19a2-77a3-9f25-e692a90583d5":"NOT_FOUND_AT_TERMINAL_CHECK"} if args.phase == "q121-04" else None)}
     save(LANE/"cleanup.json", result)
     print(json.dumps(result, sort_keys=True))
     return 0 if result["status"] == "PASS" else 1

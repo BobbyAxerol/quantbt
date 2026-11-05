@@ -1,0 +1,18 @@
+{
+  "schema": "quantbt.q12105.test_execution_plan.v1",
+  "status": "REGISTERED_BEFORE_EXECUTION",
+  "approval": "Q121-05 only, local implementation and qualification; no06+, push/CI/release",
+  "baseline_commit": "6d428fa",
+  "approved_future_pair": {"core": "1.2.1", "native": "0.4.4"},
+  "version_bump_in_this_phase": false,
+  "limits": {"cpu_threads": 1, "concurrent_build_or_test_owners": 1, "working_rss_bytes": 2147483648, "scratch_bytes": 4294967296, "retained_bytes": 67108864, "disk_reserve_bytes": 5368709120, "suite_timeout_seconds": 900, "network": false, "new_environments": 0, "optimizer_or_private_alpha_runs": 0},
+  "entry_observations": {"available_disk_bytes": 16202452992, "free_inodes": 6226469, "ram_available_bytes": 7403773952},
+  "suite_order": ["tiny funding/borrow/yield/claim/conversion exact witnesses", "sparse120-day/rate-change/rounding/partial/pending/terminal/checkpoint and future-mutation controls", "actual typed native carry replay and public funding route controls", "affected account/event/portfolio/package/target and WFO regression", "bounded sparse event cost/retention, source/artifact reconciliation and host-verified cleanup"],
+  "numeric_contract": "Exact Q121-02 native quantum counts per event, no aggregate-then-round substitution; declared simple-per-period/nominal-APR/effective-APY laws differ. Derived valuation abs1e-9+rel1e-12 in its named unit, no count/ID/order tolerance.",
+  "benchmark": {"class": "BOUNDED_SPARSE_ECONOMIC_EVENT_NOT_WFO_SPEEDUP", "simulated_days": 120, "warmups": 3, "measured_repetitions": 20, "random_seed": 731, "financial_equality_required": true, "claims": "Measure actual visited events, retained outputs and fresh/reused equality; no new absolute latency promise or relabeling of Q121-03 NOT_MET."},
+  "scratch_inventory": [".maturin/q121-05/attempt-001/scratch/cargo", ".maturin/q121-05/attempt-001/scratch/pytest", ".maturin/q121-05/attempt-001/scratch/numba", ".maturin/q121-05/attempt-001/scratch/hypothesis", ".maturin/q121-05/attempt-001/scratch/native-import", ".maturin/q121-05/attempt-001/scratch/native-import-v2", ".maturin/q121-05/attempt-001/scratch/native-import-v3", ".maturin/q121-05/attempt-001/scratch/native-import-v4"],
+  "retain": ["source/Git/unrelated user changes", "all failed/passing logs, receipts, exact artifacts and pins", "existing environments and offline dependencies", "all private source/data/evidence"],
+  "cleanup": "Host-visible PID/maps/FD admission, exact ignored inactive paths only, before/after protected hashes and actual filesystem delta. No service control, whole-cache removal or broad deletes.",
+  "not_claimed": ["venue-exact rates/eligibility/calibration without data", "collateral-sensitive borrowing before07/11/12", "arbitrary Python or full-WFO durable recovery", "observed matching or public release qualification"],
+  "skip_or_failed_is_pass": false
+}
