@@ -60,9 +60,10 @@ impl CarrySessionV1 {
                 }
             }
         }
+        let (source, economic, available) =
+            (operation.operation_id, operation.economic_at, operation.available_at);
         operations.push(operation);
-        self.account
-            .apply(&operations, self.mode, FinancialFaultV1::None)?;
+        self.commit_account_effects(source, economic, available, None, &operations)?;
         self.state = state;
         Ok(())
     }

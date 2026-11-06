@@ -1,4 +1,6 @@
 //! Literal receive/projection controls, executed only by the main test owner.
+#[path = "account_feedback_tests.rs"]
+mod account_feedback_tests;
 use super::*;
 use quantbt_domain::{
     ids::{AccountId, CurrencyId},

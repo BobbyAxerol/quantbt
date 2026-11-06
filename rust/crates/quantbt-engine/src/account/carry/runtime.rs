@@ -320,6 +320,12 @@ impl CarrySessionV1 {
     }
     pub fn finish_report(&self) -> CarryReportV1 {
         let mut report = self.report.clone();
+        if let Some(orders) = &self.order_execution {
+            match orders.output(&self.account, self.retention) {
+                Ok(output) => report.order_execution = Some(output),
+                Err(error) => report.outstanding.push(format!("order output unavailable: {error}")),
+            }
+        }
         report.product_state=self.state.products.clone();
         report.pending_events = self.clock.pending_len();
         for (&(a, c), b) in &self.account.state().balances {
@@ -374,6 +380,14 @@ impl CarrySessionV1 {
             }
         }
         report
+    }
+
+    pub fn finish_report_checked(&self) -> FinancialResult<CarryReportV1> {
+        let report = self.finish_report();
+        if self.order_execution.is_some() && report.order_execution.is_none() {
+            return Err(FinancialErrorV1::CommittedOutputIncomplete);
+        }
+        Ok(report)
     }
 
     pub(crate) fn operation(
@@ -552,8 +566,8 @@ impl CarrySessionV1 {
             operations.push(fee);
         }
         if !operations.is_empty() {
-            self.account
-                .apply(&operations, self.mode, FinancialFaultV1::None)?;
+            self.commit_account_effects(event.event_id, event.economic_at,
+                event.available_at, Some(event.received_at), &operations)?;
         }
         self.state = state;
         self.frame = frame;
@@ -629,7 +643,10 @@ pub fn run_financial_carry_v1(
             return Err(session.failure(error));
         }
     };
-    let report = session.finish_report();
+    let report = match session.finish_report_checked() {
+        Ok(report) => report,
+        Err(error) => return Err(session.failure(error)),
+    };
     let ladder = match session.liquidity_ladder() {
         Ok(value) => value,
         Err(error) => {

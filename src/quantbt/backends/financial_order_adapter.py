@@ -1,0 +1,118 @@
+"""Order callbacks stage intent; the existing Rust owner executes every fact."""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Any
+
+from ..core.financial_replay import FinancialReplayRequest, native_financial_module, run_financial_replay
+from ..core.order_execution import OrderExecutionCommand
+from .financial_replay_adapter import adapt_native_financial_result
+
+
+@dataclass(frozen=True, slots=True)
+class FinancialOrderContext:
+    """Received facts only. No market suffix, native session or actual account.
+
+    ``observations`` is a frozen native SoA snapshot. Counts retain their native
+    quantum and validity mask; received inventory is not current venue inventory.
+    Commands remain unsubmitted until the callback returns successfully.
+    """
+
+    observations: Any
+    _maximum: int
+    _commands: list[OrderExecutionCommand] = field(default_factory=list, repr=False)
+
+    @property
+    def received_at(self):
+        return self.observations.received_at
+
+    @property
+    def decision_id(self):
+        return self.observations.decision_id
+
+    def known_balance_count(self, account: int, currency: int, bucket: int = 0):
+        """Received native counts (bucket0 is available), or None if unrepresentable."""
+        for value, limit in ((account, (1 << 32)-1), (currency, (1 << 16)-1), (bucket, 6)):
+            if type(value) is not int or not 0 <= value <= limit:
+                raise ValueError("known balance lookup requires exact nonnegative account/currency/bucket IDs")
+        return self.observations.known_balance_count(account, currency, bucket)
+
+    def known_position_count(self, account: int, instrument: int):
+        """Received contract-lot knowledge, never current exchange inventory."""
+        for value in (account, instrument):
+            if type(value) is not int or not 0 <= value < (1 << 32):
+                raise ValueError("known position lookup requires exact uint32 IDs")
+        return self.observations.known_position_count(account, instrument)
+
+    def submit(self, command: OrderExecutionCommand) -> None:
+        if not isinstance(command, OrderExecutionCommand):
+            raise TypeError("submit requires OrderExecutionCommand")
+        if len(self._commands) >= self._maximum:
+            raise ValueError("callback command capacity exceeded")
+        self._commands.append(command)
+
+    def _finished_commands(self, returned):
+        if returned is not None:
+            if self._commands:
+                raise ValueError("use context.submit or returned commands, not both")
+            if type(returned) not in (tuple, list):
+                raise TypeError("callback must return None or a command tuple/list")
+            for command in returned:
+                self.submit(command)
+        return tuple(self._commands)
+
+
+def run_native_financial_orders(request, *, strategy, input_mode, report_level):
+    if not isinstance(request, FinancialReplayRequest) or request.order_bundle is None:
+        raise TypeError("native financial orders require FinancialReplayRequest with order_bundle")
+    if request.retention != report_level:
+        raise ValueError("financial_request.retention must match endpoint profile")
+    if input_mode not in {"strategy", "orders"}:
+        raise ValueError("financial order input_mode must be strategy or orders")
+    callback = None if strategy is None else getattr(strategy, "on_order_event", None)
+    if input_mode == "strategy" and not callable(callback):
+        raise TypeError("financial order strategy must implement on_order_event(context)")
+    if input_mode == "orders" and strategy is not None:
+        raise ValueError("static financial order input does not accept strategy")
+    calls = 0
+    if input_mode == "orders":
+        native = run_financial_replay(request)
+    else:
+        module = native_financial_module(request)
+        factory = getattr(module, "NativeFeedbackSessionCore", None)
+        if factory is None or not hasattr(factory, "from_financial_request"):
+            raise RuntimeError("native wheel lacks financial feedback owner; no callback replay fallback")
+        owner = factory.from_financial_request(request)
+        try:
+            while (observation := owner.advance_orders()) is not None:
+                context = FinancialOrderContext(observation, request.order_bundle.profile.maximum_commands_per_callback)
+                try:
+                    returned = callback(context)
+                    commands = context._finished_commands(returned)
+                except BaseException as error:
+                    try:
+                        owner.fail_order_callback()
+                        partial = owner.financial_result()
+                        setattr(error, "quantbt_financial_partial", partial)
+                    except Exception as reporting_error:
+                        error.add_note(f"financial callback stopped; partial adaptation failed: {type(reporting_error).__name__}")
+                    raise
+                calls += 1
+                owner.submit_orders(commands)
+            native = owner.financial_result()
+        finally:
+            owner.close()
+    bundle = request.order_bundle
+    return adapt_native_financial_result(request, native, extra_metadata={
+        "engine_id": "native_currency_order_events_v1",
+        "matching_certified": False,
+        "matching_status": "MODELED_ORDER_PROFILE_V1_CANDIDATE",
+        "order_schema": bundle.schema_version,
+        "order_profile_revision": bundle.profile.revision,
+        "order_report_mode": bundle.profile.report_mode,
+        "order_input_mode": input_mode,
+        "callback_invocations": calls,
+        "callback_ownership": "PYTHON_USER_LOGIC_RECEIVED_FACTS_ONLY" if callback is not None else "NO_USER_CALLBACK",
+        "risk_execution_status": "NATIVE_FUNDS_ONLY_NO_MARGIN_PROXY" if bundle.initial_risk is None else "FIXED_COMPLETION_ENVELOPE_PREFLIGHT_ONLY",
+        "economic_fidelity": "DECLARED_SYNTHETIC_OPPORTUNITIES_NOT_VENUE_CALIBRATION",
+    })

@@ -254,6 +254,7 @@ pub struct CarryTraceV1 {
 }
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct CarryReportV1 {
+    pub order_execution: Option<crate::orders::execution_v1::OrderExecutionOutputV1>,
     pub product_trace: Vec<crate::account::products::ProductTraceV1>,
     pub product_state: crate::account::products::ProductStateV1,
     pub visited: usize,

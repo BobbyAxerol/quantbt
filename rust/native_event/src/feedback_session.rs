@@ -10,6 +10,7 @@ use quantbt_engine::{
 };
 
 use crate::NativeExecutionTemplateCore;
+use crate::feedback_financial::FinancialFeedbackOwner;
 
 #[pyclass(frozen, skip_from_py_object)]
 pub(crate) struct NativeSessionCheckpointCore {
@@ -89,22 +90,51 @@ impl FeedbackStepCore {
 
 #[pyclass]
 pub(crate) struct NativeFeedbackSessionCore {
-    session: Option<FullSession>,
+    pub(super) session: Option<FeedbackOwner>,
     buffers: StepBuffers,
+}
+
+pub(super) enum FeedbackOwner {
+    Legacy(FullSession),
+    Financial(FinancialFeedbackOwner),
 }
 
 impl NativeFeedbackSessionCore {
     fn wrap(session: FullSession) -> Self {
         Self {
-            session: Some(session),
+            session: Some(FeedbackOwner::Legacy(session)),
             buffers: StepBuffers::default(),
         }
     }
 
     fn open_mut(&mut self) -> PyResult<&mut FullSession> {
-        self.session
-            .as_mut()
-            .ok_or_else(|| PyRuntimeError::new_err("feedback session is closed"))
+        match self.session.as_mut() {
+            Some(FeedbackOwner::Legacy(session)) => Ok(session),
+            Some(FeedbackOwner::Financial(_)) => Err(PyRuntimeError::new_err(
+                "legacy bar transaction API is not a committed financial callback",
+            )),
+            None => Err(PyRuntimeError::new_err("feedback session is closed")),
+        }
+    }
+
+    fn open_ref(&self) -> PyResult<&FullSession> {
+        match self.session.as_ref() {
+            Some(FeedbackOwner::Legacy(session)) => Ok(session),
+            Some(FeedbackOwner::Financial(_)) => Err(PyRuntimeError::new_err(
+                "legacy FullSession operation is unavailable for financial callbacks",
+            )),
+            None => Err(PyRuntimeError::new_err("feedback session is closed")),
+        }
+    }
+
+    fn financial_mut(&mut self) -> PyResult<&mut FinancialFeedbackOwner> {
+        match self.session.as_mut() {
+            Some(FeedbackOwner::Financial(session)) => Ok(session),
+            Some(FeedbackOwner::Legacy(_)) => Err(PyRuntimeError::new_err(
+                "financial callback API requires financial_request",
+            )),
+            None => Err(PyRuntimeError::new_err("feedback session is closed")),
+        }
     }
 
     fn execute_step(
@@ -118,10 +148,13 @@ impl NativeFeedbackSessionCore {
         {
             return Err("feedback command buffers do not match command count".to_owned());
         }
-        let session = self
-            .session
-            .as_mut()
-            .ok_or_else(|| "feedback session is closed".to_owned())?;
+        let session = match self.session.as_mut() {
+            Some(FeedbackOwner::Legacy(session)) => session,
+            Some(FeedbackOwner::Financial(_)) => {
+                return Err("financial fills cannot enter tentative bar retry".to_owned());
+            }
+            None => return Err("feedback session is closed".to_owned()),
+        };
         let bar = session
             .active_bar_transaction()
             .ok_or_else(|| "begin a bar transaction before step".to_owned())?;
@@ -162,6 +195,41 @@ impl NativeFeedbackSessionCore {
 
 #[pymethods]
 impl NativeFeedbackSessionCore {
+    #[classmethod]
+    fn from_financial_request(
+        _cls: &Bound<'_, PyType>,
+        request: &Bound<'_, PyAny>,
+    ) -> PyResult<Self> {
+        Ok(Self {
+            session: Some(FeedbackOwner::Financial(FinancialFeedbackOwner::new(
+                request,
+            )?)),
+            buffers: StepBuffers::default(),
+        })
+    }
+
+    fn advance_orders(
+        &mut self,
+        py: Python<'_>,
+    ) -> PyResult<Option<crate::order_output::OrderDecisionCore>> {
+        self.financial_mut()?.advance(py)
+    }
+
+    fn submit_orders(&mut self, py: Python<'_>, commands: &Bound<'_, PyAny>) -> PyResult<()> {
+        self.financial_mut()?.submit(py, commands)
+    }
+
+    fn fail_order_callback(&mut self) -> PyResult<()> {
+        self.financial_mut()?.fail_callback()
+    }
+
+    fn financial_result(
+        &mut self,
+        py: Python<'_>,
+    ) -> PyResult<crate::financial_output::FinancialReplayOutputCore> {
+        self.financial_mut()?.result(py)
+    }
+
     #[classmethod]
     fn from_template(
         _cls: &Bound<'_, PyType>,
@@ -238,10 +306,7 @@ impl NativeFeedbackSessionCore {
     ) -> PyResult<NativeSessionCheckpointCore> {
         let caller = CallerStateV1::new(caller_schema, caller_state.to_vec())
             .map_err(PyValueError::new_err)?;
-        let session = self
-            .session
-            .as_ref()
-            .ok_or_else(|| PyRuntimeError::new_err("feedback session is closed"))?;
+        let session = self.open_ref()?;
         session
             .checkpoint_session(caller)
             .map(|inner| NativeSessionCheckpointCore { inner })
@@ -263,10 +328,7 @@ impl NativeFeedbackSessionCore {
     }
 
     fn runtime_status<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
-        let session = self
-            .session
-            .as_ref()
-            .ok_or_else(|| PyRuntimeError::new_err("feedback session is closed"))?;
+        let session = self.open_ref()?;
         let status = session.runtime_status();
         let value = PyDict::new(py);
         value.set_item("schema", "quantbt.session_runtime_status.v1")?;
@@ -290,9 +352,6 @@ impl NativeFeedbackSessionCore {
 
     #[getter]
     fn next_bar(&self) -> PyResult<usize> {
-        self.session
-            .as_ref()
-            .map(FullSession::next_bar)
-            .ok_or_else(|| PyRuntimeError::new_err("feedback session is closed"))
+        self.open_ref().map(FullSession::next_bar)
     }
 }

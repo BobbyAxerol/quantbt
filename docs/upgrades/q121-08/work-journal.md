@@ -301,3 +301,40 @@ The reactive cold reducer now recognizes autonomous cancellation naming the
 order directly, so no-fill FOK terminal state no longer reports pending.
 Actual quantities, fees, positions, margins and FIRST/FULL activation expectations
 are unchanged. Legacy IOC terminal/remainder conventions remain versioned.
+
+### Candidate V2 And Public Projection Controls
+
+The optimized v2 build is admitted with `--locked --offline`, the existing
+single-owner tooling and registered scratch, without environment installation.
+Before its public tests, register high-uint64 command/task round-trip and native
+boundary rejection of boolean/float IDs/latencies. A malformed cold request may
+not be silently coerced; partial knowledge arrays must remain readonly/masked.
+Account receipt tests use a1.00 income credit and a0.10 funding debit, no fills,
+actual10/received12, all three output retentions, future cash mutation and dirty
+callback handling. Final audit must preserve source IDs, native operation IDs,
+economic/available/received times and delivery state; score/compact omit rows
+explicitly but retain counts. No new optimizer or empirical venue claim follows.
+
+The v2 native build/extract pass at Rust manifest
+`413ad9b43755b74192546d7da588452a5d6e53a09649da032a8f307c0699d024`.
+Exact private CPython3.12 wheel SHA256:
+`bac6260611371dbb1ffcaba36451407d7f63a1948740dfc15978c5aeb9711fdc`;
+extension SHA256:
+`347cdf6708ae95cad82ef3b52a484acb6e0fd0fa7391a7c88314e39c1177e4e9`.
+Build147.64s, sampled process-tree RSS920,899,584bytes, scratch949,735,424bytes;
+these are guarded resource observations, not an old/new speed comparison.
+
+`public-account-receipts-002` passes64 contract/public cases,0 skips, at manifest
+`83d604bd5da74a89939ccdb6ef15e0af65757636424aeb492858fbe6aae96543`;
+log SHA256 `e9c005e541ef9ccca81c7b838203e0ce0ce22989d6ce2f7dbfa91cae83f778ff`.
+The actual public funding debit0.10 and income credit1.00 are unknown at11,
+known12, with final cash19,999.90/20,001.00 and zero fills. Future cash mutation
+leaves prior decisions unchanged; callback failure keeps committed cash and no
+staged order99. The existing27 BASE-seconds/30% partial-hedge golden is rerun
+on v2, not assumed from v1. High-u64 command/task/revision IDs round-trip exactly;
+legacy signed reservation metadata refuses overflow. Tampered Python bool/float
+IDs/latency are rejected by the native cold reader. Array masks/readonly and all
+retentions pass. Architecture gate passes without threshold/exception changes.
+Source imports plus unpacked native artifact are not an installed/public release
+certificate. Fee/definition rows and final specialized overlap/regression/cost/
+cleanup remain open; this checkpoint neither closes08 nor begins09.

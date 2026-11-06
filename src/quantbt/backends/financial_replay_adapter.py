@@ -54,6 +54,22 @@ class NativeFinancialReplayResult:
         if self.metadata.get("risk_schema") is not None:
             report["risk"] = self.native.risk_summary()
             report["risk_configuration"] = json.loads(self.metadata["risk_configuration_json"])
+        if self.metadata.get("order_schema") is not None:
+            orders = self.native.order_execution
+            if orders is None:
+                raise RuntimeError("native order run did not return required order observations")
+            report["orders"] = {
+                "schema_version": orders.schema_version,
+                "profile_revision": orders.profile_revision,
+                "order_count": orders.order_count,
+                "command_count": orders.command_count,
+                "report_count": orders.report_count,
+                "original_fill_count": orders.original_fill_count,
+                "correction_count": orders.correction_count,
+                "rejected_command_count": orders.rejected_count,
+                "report_detail_status": "AVAILABLE" if orders.reports_available else "OMITTED_BY_RETENTION",
+                "completion_unit_policy": "DECLARED_DEMAND_UNIT_NOT_SUM_OF_MIXED_LEGS",
+            }
         return report
 
 
@@ -62,8 +78,15 @@ def run_native_financial_replay(request, *, report_level):
         raise TypeError("financial_request must be FinancialReplayRequest")
     if request.retention != report_level:
         raise ValueError("financial_request.retention must match endpoint report_level")
+    if request.order_bundle is not None:
+        raise ValueError("fill_replay is accounting from facts, not matching; use event_driven with native_currency_v1 for order_bundle")
     native = run_financial_replay(request)
-    return NativeFinancialReplayResult(native, MappingProxyType({
+    return adapt_native_financial_result(request, native)
+
+
+def adapt_native_financial_result(request, native, *, extra_metadata=None):
+    """One cold reporting adapter for replay and the order-session variant."""
+    metadata = {
         "engine_id": "native_currency_financial_events_v1",
         "financial_contract": "native_currency_v1",
         "backend": "rust",
@@ -80,4 +103,6 @@ def run_native_financial_replay(request, *, report_level):
         "correction_policy": ("retain_observed_v1" if request.product_bundle is not None
             else None if request.carry_bundle is None else request.carry_bundle.correction_policy),
         "performance_status": "UNAVAILABLE_WITHOUT_CANONICAL_ACCOUNT_RETURN_PANEL",
-    }))
+    }
+    metadata.update(extra_metadata or {})
+    return NativeFinancialReplayResult(native, MappingProxyType(metadata))

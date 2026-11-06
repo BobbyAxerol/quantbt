@@ -2,6 +2,7 @@
 //! scheduler, cash book, venue service or callback-side matching loop.
 
 mod admission;
+mod account_feedback;
 mod control;
 mod dispatch;
 mod emission;

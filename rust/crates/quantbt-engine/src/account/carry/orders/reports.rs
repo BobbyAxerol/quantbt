@@ -289,7 +289,7 @@ impl OrderExecutionStateV1 {
             .checked_add(1)
             .ok_or(FinancialErrorV1::Overflow)?;
         let ids = self.report_ids_by_order.get(&report.order_id);
-        if self.reports.len()
+        if self.reports.len() + self.account_reports.len()
             >= self.profile.maximum_orders * self.profile.maximum_reports_per_order
             || ids.is_some_and(|ids| ids.len() >= self.profile.maximum_reports_per_order)
         {

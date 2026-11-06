@@ -1,0 +1,196 @@
+//! Deliver non-order financial journal effects through the same actor clock.
+
+use crate::{
+    account::{carry::*, native_currency::*},
+    orders::{execution_v1::*, received_v1::ReceivedFinancialFactV1},
+    session::causal_clock::*,
+};
+use quantbt_domain::ids::TimestampNs;
+
+impl CarrySessionV1 {
+    /// Carry events supply their real receive clock. Direct recorded financial
+    /// operations have no receive field, so this modeled order profile uses its
+    /// explicitly declared feedback latency, never the current physical state.
+    pub(in crate::account::carry) fn commit_account_effects(
+        &mut self,
+        source_event_id: u64,
+        economic_at: i64,
+        available_at: i64,
+        received_at: Option<i64>,
+        operations: &[FinancialOperationV1],
+    ) -> FinancialResult<()> {
+        if self.order_execution.is_none() {
+            return self
+                .account
+                .apply(operations, self.mode, FinancialFaultV1::None)
+                .map(|_| ());
+        }
+        let preview = self
+            .account
+            .preview_batch(operations, self.mode, FinancialFaultV1::None)?;
+        let effects = preview.effects(&self.account)?;
+        if effects.balances.is_empty() && effects.positions.is_empty() {
+            self.account.commit(preview, FinancialFaultV1::None)?;
+            return Ok(());
+        }
+        let order = self
+            .order_execution
+            .as_ref()
+            .expect("configured order owner");
+        let received_at = match received_at {
+            Some(at) => at,
+            None => available_at
+                .checked_add(order.profile.feedback_latency_ns)
+                .ok_or(FinancialErrorV1::Overflow)?,
+        };
+        let report_id = order.next_account_report;
+        let next_id = report_id.checked_add(1).ok_or(FinancialErrorV1::Overflow)?;
+        let generation = order
+            .generation
+            .checked_add(1)
+            .ok_or(FinancialErrorV1::Overflow)?;
+        if order.reports.len() + order.account_reports.len()
+            >= order.profile.maximum_orders * order.profile.maximum_reports_per_order
+        {
+            return Err(FinancialErrorV1::Capacity);
+        }
+        if available_at < economic_at || received_at < available_at {
+            return Err(FinancialErrorV1::InvalidInput("account feedback times"));
+        }
+        let feedback_event_id = order.next_event;
+        feedback_event_id
+            .checked_add(1)
+            .filter(|id| *id < (1 << 58))
+            .ok_or(FinancialErrorV1::Capacity)?;
+        let times = EventTimesV1 {
+            economic: TimestampNs(economic_at),
+            available: TimestampNs(available_at),
+            received: TimestampNs(received_at),
+        };
+        let frontier = self
+            .clock
+            .frontier()
+            .ok_or(FinancialErrorV1::InvalidInput("account feedback frontier"))?;
+        if times.received < frontier.ts {
+            return Err(FinancialErrorV1::InvalidInput(
+                "retrograde account feedback",
+            ));
+        }
+        let microstep = if times.received == frontier.ts {
+            frontier
+                .microstep
+                .checked_add(1)
+                .ok_or(FinancialErrorV1::Overflow)?
+        } else {
+            0
+        };
+        let node = ClockEventV1 {
+            id: EventIdV1(feedback_event_id),
+            source: SourceIdV1((1 << 63) | feedback_event_id),
+            source_sequence: 0,
+            actor: ActorV1::Client,
+            times,
+            at: ClockInstantV1 {
+                ts: times.received,
+                microstep,
+            },
+            phase: ClockPhaseV1::Feedback,
+            causes: vec![EventIdV1(source_event_id)],
+        };
+        self.clock
+            .clone()
+            .schedule_generated_batch(ActorV1::Exchange, &[node])
+            .map_err(|_| FinancialErrorV1::InvalidInput("account feedback causal batch"))?;
+        let (_, effects) = self
+            .account
+            .commit_observed(preview, FinancialFaultV1::None)?;
+        // No scheduler mutation occurs between the preflight and this publish.
+        self.schedule_order_actions(
+            ActorV1::Exchange,
+            source_event_id,
+            vec![(OrderActionV1::AccountFeedback { report_id }, times)],
+        )?;
+        let order = self
+            .order_execution
+            .as_mut()
+            .expect("configured order owner");
+        order.account_reports.insert(
+            report_id,
+            PendingAccountReportV1 {
+                report: ReceivedAccountReportV1 {
+                    report_id,
+                    source_event_id,
+                    operation_ids: operations.iter().map(|op| op.operation_id).collect(),
+                    economic_at,
+                    available_at,
+                    received_at,
+                },
+                effects,
+                feedback_event_id,
+                delivered: false,
+            },
+        );
+        order.next_account_report = next_id;
+        order.generation = generation;
+        Ok(())
+    }
+
+    pub(super) fn receive_account_report(
+        &mut self,
+        report_id: u64,
+        event: &CarryEventV1,
+    ) -> FinancialResult<()> {
+        let order = self
+            .order_execution
+            .as_ref()
+            .ok_or(FinancialErrorV1::InvalidInput("orders not configured"))?;
+        let pending = order
+            .account_reports
+            .get(&report_id)
+            .ok_or(FinancialErrorV1::InvalidInput("unknown account report"))?;
+        if pending.feedback_event_id != event.event_id
+            || self.economic.get(&event.event_id) != Some(event)
+            || event.action != CarryActionV1::Order(OrderActionV1::AccountFeedback { report_id })
+            || event.economic_at != pending.report.economic_at
+            || event.available_at != pending.report.available_at
+            || event.received_at != pending.report.received_at
+        {
+            return Err(FinancialErrorV1::DuplicateConflict);
+        }
+        if pending.delivered {
+            return Ok(());
+        }
+        let frontier = self.clock.frontier().ok_or(FinancialErrorV1::InvalidInput(
+            "missing account receive frontier",
+        ))?;
+        if frontier.ts.0 != event.received_at || frontier.microstep != event.microstep {
+            return Err(FinancialErrorV1::InvalidInput("account receive frontier"));
+        }
+        let generation = order
+            .generation
+            .checked_add(1)
+            .ok_or(FinancialErrorV1::Overflow)?;
+        let fact = ReceivedFinancialFactV1 {
+            report_id,
+            economic_at: pending.report.economic_at,
+            available_at: pending.report.available_at,
+            received_at: pending.report.received_at,
+            effects: pending.effects.clone(),
+        };
+        let order = self
+            .order_execution
+            .as_mut()
+            .expect("configured order owner");
+        if !order.received.deliver(fact, event.received_at)? {
+            return Err(FinancialErrorV1::DuplicateConflict);
+        }
+        order
+            .account_reports
+            .get_mut(&report_id)
+            .expect("account report")
+            .delivered = true;
+        order.received_account_report_ids.push(report_id);
+        order.generation = generation;
+        Ok(())
+    }
+}

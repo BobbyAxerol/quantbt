@@ -145,6 +145,9 @@ pub enum OrderActionV1 {
     Feedback {
         report_id: u64,
     },
+    AccountFeedback {
+        report_id: u64,
+    },
     Decision {
         decision_id: u64,
     },
@@ -168,7 +171,9 @@ impl OrderActionV1 {
         match self {
             Self::Configure { .. } | Self::Opportunity(_) => (Actor::Exchange, Phase::Observation),
             Self::Submit(_) | Self::Decision { .. } => (Actor::Client, Phase::Decision),
-            Self::Feedback { .. } => (Actor::Client, Phase::Feedback),
+            Self::Feedback { .. } | Self::AccountFeedback { .. } => {
+                (Actor::Client, Phase::Feedback)
+            }
             Self::CommandArrival(OrderCommandV1 {
                 kind: OrderCommandKindV1::Cancel { .. },
                 ..
@@ -270,4 +275,17 @@ pub struct OrderDecisionViewV1 {
     pub known_positions: Vec<(AccountId, InstrumentId, i128)>,
     pub delivered_financial_reports: usize,
     pub received_reports: Vec<ReceivedOrderReportV1>,
+    pub received_account_reports: Vec<ReceivedAccountReportV1>,
+}
+
+/// A delivered native journal fact. Operation IDs identify the existing
+/// financial postings; this does not create an order or another cash book.
+#[derive(Clone, Debug, PartialEq)]
+pub struct ReceivedAccountReportV1 {
+    pub report_id: u64,
+    pub source_event_id: u64,
+    pub operation_ids: Vec<u64>,
+    pub economic_at: i64,
+    pub available_at: i64,
+    pub received_at: i64,
 }

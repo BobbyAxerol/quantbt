@@ -105,13 +105,8 @@ class FinancialReplayRequest:
     schema_version: int = field(default=1, init=False)
 
 
-def run_financial_replay(request: FinancialReplayRequest) -> Any:
-    """One native batch call; returned typed SoA buffers own immutable storage.
-
-    Recorded facts preserve fills and expose modeled currency/capacity
-    discrepancies. Model proposals enforce the declared cash/reservation/credit
-    constraints, not a venue margin engine. Missing valuation is explicit None.
-    """
+def native_financial_module(request: FinancialReplayRequest) -> Any:
+    """Check one shared native boundary without executing a financial run."""
     if not isinstance(request, FinancialReplayRequest):
         raise TypeError("FinancialReplayRequest is required")
     import _quantbt_native as native
@@ -127,4 +122,15 @@ def run_financial_replay(request: FinancialReplayRequest) -> Any:
         raise RuntimeError("native wheel lacks compatible financial-risk schema; no silent gross fallback")
     if request.order_bundle is not None and getattr(native, "ORDER_EXECUTION_SCHEMA_VERSION", 0) != request.order_bundle.schema_version:
         raise RuntimeError("native wheel lacks compatible order-execution schema; no silent replay-only fallback")
-    return execute(request)
+    if request.order_bundle is not None and request.order_bundle.initial_risk is not None and getattr(native, "FINANCIAL_RISK_SCHEMA_VERSION", 0) != request.order_bundle.initial_risk.schema_version:
+        raise RuntimeError("native wheel lacks compatible initial order-risk schema; no silent margin proxy")
+    return native
+
+
+def run_financial_replay(request: FinancialReplayRequest) -> Any:
+    """One native batch call; typed outputs own immutable storage.
+
+    Recorded facts preserve actual fills and discrepancies. Model proposals
+    enforce declared native funds/risk, not an inferred venue margin model.
+    """
+    return native_financial_module(request).run_financial_account_v1(request)

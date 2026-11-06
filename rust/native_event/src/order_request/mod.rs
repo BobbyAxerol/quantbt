@@ -1,0 +1,201 @@
+//! Cold, opt-in lowering into existing CarrySession actions. Intentionally unwired.
+//!
+//! Proposed OrderExecutionBundle fields (defaults apply only to absent attrs):
+//! maximum_events: int = 65_536, max_events_per_timestamp: int = 4_096,
+//! max_microstep: int = 1_024. Event/density bounds are 1..=1_000_000;
+//! microstep is 0..=u32::MAX. Effective limits are minima with existing carry.
+//! maximum_events includes financial inputs, setup, decisions and generated
+//! nodes retained by the existing clock; no automatic capacity growth occurs.
+//!
+//! Setup is event 2^56. Decision ordinal n (1-based, tuple order) is both event
+//! and decision ID 2^56+n. Each internal source is 2^63|event_id, sequence zero.
+//! External fields are preserved; setup is their sole added causal dependency.
+mod commands;
+mod guards;
+mod limits;
+mod model;
+mod parse;
+
+use guards::{INTERNAL_SOURCE, SETUP_ID};
+use limits::Limits;
+use parse::*;
+use pyo3::prelude::*;
+use quantbt_engine::{
+    account::{carry::*, native_currency::FinancialReplayRequestV1, risk::RiskRequestV1},
+    orders::execution_v1::*,
+};
+
+/// Initial admission risk is not the final-report risk snapshot. Decode both
+/// with the same shared schema and keep the original observation vintages.
+pub(crate) fn initial_risk(
+    request: &Bound<'_, PyAny>,
+    native: &FinancialReplayRequestV1,
+) -> PyResult<Option<RiskRequestV1>> {
+    let Some(bundle) = optional_attr(request, "order_bundle")? else {
+        return Ok(None);
+    };
+    if bundle.is_none() {
+        return Ok(None);
+    }
+    let Some(value) = optional_attr(&bundle, "initial_risk")? else {
+        return Ok(None);
+    };
+    let mut frame = native.valuation.clone();
+    frame.as_of = signed(&bundle, "started_at")?;
+    crate::risk_request::lower_record(&value, &frame, &native.plan)
+}
+
+pub(crate) fn callback_commands(
+    values: &Bound<'_, PyAny>,
+    maximum: usize,
+) -> PyResult<Vec<OrderCommandV1>> {
+    use pyo3::types::PyTuple;
+    if !values.is_exact_instance_of::<PyTuple>() {
+        return Err(error("callback commands must be an immutable tuple"));
+    }
+    let values = values.cast::<PyTuple>()?;
+    if values.len() > maximum {
+        return Err(error("callback command capacity"));
+    }
+    values.iter().map(|row| commands::command(&row)).collect()
+}
+
+fn internal(id: u64, at: i64, action: OrderActionV1) -> CarryEventV1 {
+    CarryEventV1 {
+        event_id: id,
+        source_id: INTERNAL_SOURCE | id,
+        source_sequence: 0,
+        economic_at: at,
+        available_at: at,
+        received_at: at,
+        microstep: 0,
+        revision: 0,
+        causes: if id == SETUP_ID {
+            vec![]
+        } else {
+            vec![SETUP_ID]
+        },
+        fees: vec![],
+        action: CarryActionV1::Order(action),
+    }
+}
+
+fn external(
+    row: &Bound<'_, PyAny>,
+    action: OrderActionV1,
+    started_at: i64,
+    limits: Limits,
+) -> PyResult<CarryEventV1> {
+    let economic_at = signed(row, "economic_at")?;
+    let available_at = signed(row, "available_at")?;
+    let received_at = signed(row, "received_at")?;
+    if economic_at > available_at || available_at > received_at || available_at < started_at {
+        return Err(error(
+            "event times require economic_at <= available_at <= received_at and available_at >= started_at",
+        ));
+    }
+    let microstep = small(row, "microstep")?;
+    if microstep > limits.max_microstep {
+        return Err(error("external microstep exceeds combined max_microstep"));
+    }
+    Ok(CarryEventV1 {
+        event_id: bounded(row, "event_id", 0, SETUP_ID - 1)?,
+        source_id: bounded(row, "source_id", 1, INTERNAL_SOURCE - 1)?,
+        source_sequence: unsigned(row, "source_sequence")?,
+        economic_at,
+        available_at,
+        received_at,
+        microstep,
+        revision: 0,
+        causes: vec![SETUP_ID],
+        fees: vec![],
+        action: CarryActionV1::Order(action),
+    })
+}
+
+/// Returns false only when order_bundle is absent/None. On any error, carry is
+/// unchanged. Call once after financial/risk/carry/product lowering, before
+/// constructing the existing CarrySession; this function creates no runtime.
+pub(crate) fn merge(
+    request: &Bound<'_, PyAny>,
+    native: &FinancialReplayRequestV1,
+    risk: Option<&RiskRequestV1>,
+    carry: &mut Option<CarryBundleV1>,
+) -> PyResult<bool> {
+    let Some(bundle) = optional_attr(request, "order_bundle")? else {
+        return Ok(false);
+    };
+    if bundle.is_none() {
+        return Ok(false);
+    }
+    if unsigned(&bundle, "schema_version")? != 1 {
+        return Err(error("unsupported schema_version"));
+    }
+    let limits = Limits::read(&bundle, carry.as_ref())?;
+    let scheduled = rows(&bundle, "scheduled_commands", limits.maximum_events)?;
+    let opportunities = rows(&bundle, "opportunities", limits.maximum_events)?;
+    let decisions = rows(&bundle, "decision_times", limits.maximum_events)?;
+    limits.input_size(&[
+        native.operations.len(),
+        carry.as_ref().map_or(0, |bundle| bundle.events.len()),
+        1,
+        scheduled.len(),
+        opportunities.len(),
+        decisions.len(),
+    ])?;
+    let started_at = signed(&bundle, "started_at")?;
+    guards::external_inputs(native, risk, carry.as_ref(), started_at)?;
+    let profile = model::profile(&bundle.getattr("profile")?)?;
+    let instruments = model::instruments(&bundle, &native.plan)?;
+    let mut added = Vec::with_capacity(1 + scheduled.len() + opportunities.len() + decisions.len());
+    added.push(internal(
+        SETUP_ID,
+        started_at,
+        OrderActionV1::Configure {
+            profile: profile.clone(),
+            instruments,
+            // Keep its own risk numeraire, frame, scenarios and currency rules.
+            risk: risk.map(|request| Box::new(request.clone())),
+        },
+    ));
+    for row in scheduled.iter() {
+        let command = commands::command(&row.getattr("command")?)?;
+        let event = external(&row, OrderActionV1::Submit(command), started_at, limits)?;
+        if let CarryActionV1::Order(OrderActionV1::Submit(command)) = &event.action {
+            commands::scheduled_time(command, &profile, event.received_at)?;
+        }
+        added.push(event);
+    }
+    for row in opportunities.iter() {
+        let action = OrderActionV1::Opportunity(commands::opportunity(&row)?);
+        added.push(external(&row, action, started_at, limits)?);
+    }
+    for (index, value) in decisions.iter().enumerate() {
+        let at = integer(&value, "decision_times item")?;
+        if at < started_at {
+            return Err(error("decision time precedes started_at"));
+        }
+        let id = SETUP_ID
+            .checked_add(index as u64 + 1)
+            .filter(|id| *id < (1 << 57))
+            .ok_or_else(|| error("decision namespace capacity"))?;
+        added.push(internal(
+            id,
+            at,
+            OrderActionV1::Decision { decision_id: id },
+        ));
+    }
+    guards::combined(native, carry.as_ref(), &added, limits)?;
+    let target = carry.get_or_insert_with(|| CarryBundleV1 {
+        version: 1,
+        events: Vec::new(),
+        maximum_events: limits.maximum_events,
+        max_events_per_timestamp: limits.max_events_per_timestamp,
+        max_microstep: limits.max_microstep,
+    });
+    target.maximum_events = limits.maximum_events;
+    target.max_events_per_timestamp = limits.max_events_per_timestamp;
+    target.max_microstep = limits.max_microstep;
+    target.events.extend(added);
+    Ok(true)
+}

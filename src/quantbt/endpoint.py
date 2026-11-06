@@ -1449,6 +1449,7 @@ class QuantBTEndpoint:
         input_mode: str = "strategy",
         profile: Union[str, NativeEventProfile] = NativeEventProfile.RESEARCH,
         backend: str = "auto",
+        accounting_backend: Optional[str] = None,
         **kwargs,
     ) -> "QuantBTEndpoint":
         """Create the stable public native-event facade.
@@ -1488,6 +1489,22 @@ class QuantBTEndpoint:
         ... )
         >>> result = endpoint.simulate(data=data, order_commands=commands)
         """
+
+        if accounting_backend is not None:
+            if accounting_backend != "native_currency_v1" or str(backend).lower().strip() != "rust":
+                raise ValueError("native-currency order opt-in requires accounting_backend='native_currency_v1' and backend='rust'")
+            if kwargs:
+                raise ValueError("native-currency order economics/clocks belong to financial_request; factory account/bar overrides are unsupported")
+            selected_mode = str(input_mode).lower().strip()
+            if selected_mode not in {"strategy", "orders"}:
+                raise ValueError("input_mode must be 'strategy' or 'orders'")
+            selected_profile = _normalize_native_event_profile(profile)
+            level = {NativeEventProfile.RESEARCH: "compact", NativeEventProfile.OPTIMIZE: "score", NativeEventProfile.AUDIT: "audit"}[selected_profile]
+            return cls(_config_from_kwargs(mode="orders" if selected_mode == "orders" else "native_event_strategy",
+                backend="native_event", native_backend="rust", report_level=level,
+                metadata={"financial_contract": "native_currency_v1", "event_accounting_backend": "native_currency_v1",
+                    "financial_order_input_mode": selected_mode,
+                    "event_driven_facade": {"input_mode": selected_mode, "profile": selected_profile.value, "backend": "rust"}}))
 
         resolved = _resolve_event_driven_kwargs(
             input_mode=input_mode,
@@ -2406,6 +2423,19 @@ class QuantBTEndpoint:
         """
         mode = self.config.mode.lower().strip()
         financial_backend = self.config.metadata.get("fill_replay_accounting_backend") == "native_currency_v1"
+        financial_orders = self.config.metadata.get("event_accounting_backend") == "native_currency_v1"
+        if financial_orders:
+            if any(value is not None for value in (data, signal, signal_col, positions, orders, order_commands,
+                    basket, closes, highs, lows, hedge_ratios, datetime_index, symbols, params, param_ranges, chain,
+                    instruments, packages, strategy_run, intent, intent_cols, session_tape, funding_event_timestamps,
+                    funding_event_rates, fill_replay, funding_replay, underlying, hedge_policy, net_option_delta,
+                    settlement_events, conversion_rates, prepared_cache, prepared_market, prepared_instruments, meta_history)) or calendar_contract != "legacy_v1":
+                raise ValueError("native-currency orders accept only financial_request and the selected strategy; mixed bar/tape inputs are unsupported")
+            from .backends.financial_order_adapter import run_native_financial_orders
+            self.result = None
+            self.result = run_native_financial_orders(financial_request, strategy=strategy,
+                input_mode=self.config.metadata["financial_order_input_mode"], report_level=self.config.report_level)
+            return self.result
         if financial_request is not None or financial_backend:
             if mode != "fill_replay" or not financial_backend:
                 raise ValueError("financial_request requires fill_replay(accounting_backend='native_currency_v1')")
@@ -2594,7 +2624,7 @@ class QuantBTEndpoint:
         RuntimeError
             If no backtest has been run yet.
         """
-        if self.config.metadata.get("fill_replay_accounting_backend") == "native_currency_v1":
+        if self.config.metadata.get("financial_contract") == "native_currency_v1":
             if reporting is not None or scope != "auto":
                 raise ValueError("native-currency financial replay has no qualified performance-return panel")
             return self._require_result().summary()
@@ -2612,6 +2642,11 @@ class QuantBTEndpoint:
         This intentionally mirrors the convenience style of legacy
         `BacktestEngine.analyze()` without forcing a plot.
         """
+        if self.config.metadata.get("financial_contract") == "native_currency_v1":
+            import json
+            rpt = self.full_report(trading_days=trading_days, scope=scope, reporting=reporting)
+            print(json.dumps(rpt, indent=2, allow_nan=False))
+            return rpt
         if reporting is not None:
             from .metrics.reporting.public import format_reporting_report
             rpt = self.full_report(scope=scope, reporting=reporting)
@@ -2625,7 +2660,7 @@ class QuantBTEndpoint:
         """
         Plot cumulative return and drawdown for the latest result.
         """
-        if self.config.metadata.get("fill_replay_accounting_backend") == "native_currency_v1":
+        if self.config.metadata.get("financial_contract") == "native_currency_v1":
             raise ValueError("native-currency replay has no qualified performance-return plot; use full_report() and native financial tables")
         if reporting is not None:
             from .metrics.reporting.public import plot_completed_report
@@ -2638,7 +2673,7 @@ class QuantBTEndpoint:
         """
         Render the full QuantBT tearsheet for the latest result.
         """
-        if self.config.metadata.get("fill_replay_accounting_backend") == "native_currency_v1":
+        if self.config.metadata.get("financial_contract") == "native_currency_v1":
             raise ValueError("native-currency replay has no qualified performance-return tearsheet")
         from .viz import tearsheet as _tearsheet
 

@@ -41,6 +41,14 @@ pub(crate) struct PendingOrderReportV1 {
     pub delivered: bool,
 }
 
+#[derive(Clone)]
+pub(crate) struct PendingAccountReportV1 {
+    pub report: ReceivedAccountReportV1,
+    pub effects: FinancialEffectsV1,
+    pub feedback_event_id: u64,
+    pub delivered: bool,
+}
+
 /// There is no simultaneous FullSession order arena in this financial variant.
 /// Terminal records remain bounded here for late reports/corrections until the
 /// run ends; only active indexes participate in matching, never history scans.
@@ -58,6 +66,9 @@ pub struct OrderExecutionStateV1 {
     pub(crate) reports: BTreeMap<u64, PendingOrderReportV1>,
     pub(crate) report_ids_by_order: BTreeMap<u64, Vec<u64>>,
     pub(crate) received_report_ids: Vec<u64>,
+    pub(crate) account_reports: BTreeMap<u64, PendingAccountReportV1>,
+    pub(crate) received_account_report_ids: Vec<u64>,
+    pub(crate) next_account_report: u64,
     pub(crate) execution_operations: BTreeMap<(u64, u64), Option<(u64, u64)>>,
     pub(crate) received: ReceivedProjectionV1,
     pub(crate) next_priority: u64,
@@ -127,6 +138,9 @@ impl OrderExecutionStateV1 {
             reports: BTreeMap::new(),
             report_ids_by_order: BTreeMap::new(),
             received_report_ids: Vec::new(),
+            account_reports: BTreeMap::new(),
+            received_account_report_ids: Vec::new(),
+            next_account_report: 1 << 63,
             execution_operations: BTreeMap::new(),
             next_priority: 0,
             next_report: 1,

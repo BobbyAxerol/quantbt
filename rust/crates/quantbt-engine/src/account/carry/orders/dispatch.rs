@@ -69,6 +69,21 @@ impl CarrySessionV1 {
                     )?;
                 }
             }
+            OrderActionV1::AccountFeedback { report_id } => {
+                self.receive_account_report(*report_id, event)?;
+                if self.order_callbacks {
+                    self.schedule_order_actions(
+                        crate::session::causal_clock::ActorV1::Client,
+                        event.event_id,
+                        vec![(
+                            OrderActionV1::Decision {
+                                decision_id: event.event_id,
+                            },
+                            super::metadata::event_times(event),
+                        )],
+                    )?;
+                }
+            }
             OrderActionV1::ObservedReport {
                 report,
                 admission,

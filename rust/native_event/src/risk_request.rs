@@ -169,6 +169,16 @@ pub(crate) fn lower(
     plan: &FinancialPlanV1,
 ) -> PyResult<Option<RiskRequestV1>> {
     let v = v.getattr("risk_request")?;
+    lower_record(&v, template, plan)
+}
+
+/// The same cold risk decoder binds an order's initial snapshot and the final
+/// report separately. Their frontiers must be supplied explicitly by the owner.
+pub(crate) fn lower_record(
+    v: &Bound<'_, PyAny>,
+    template: &FinancialValuationFrameV1,
+    plan: &FinancialPlanV1,
+) -> PyResult<Option<RiskRequestV1>> {
     if v.is_none() {
         return Ok(None);
     }

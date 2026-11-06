@@ -160,6 +160,11 @@ impl CarrySessionV1 {
                 .collect(),
             delivered_financial_reports: order.received.delivered_count(),
             received_reports: order.received_reports_snapshot(),
+            received_account_reports: order
+                .received_account_report_ids
+                .iter()
+                .map(|id| order.account_reports[id].report.clone())
+                .collect(),
         })
     }
 }

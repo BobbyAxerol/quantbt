@@ -3,17 +3,29 @@ use pyo3::{exceptions::PyValueError, prelude::*};
 use quantbt_engine::account::carry::run_financial_carry_v1;
 use quantbt_engine::account::native_currency::run_financial_replay_v1;
 
+pub(crate) fn lower_request(
+    request: &Bound<'_, PyAny>,
+) -> PyResult<(
+    quantbt_engine::account::native_currency::FinancialReplayRequestV1,
+    Option<quantbt_engine::account::carry::CarryBundleV1>,
+    Option<quantbt_engine::account::risk::RiskRequestV1>,
+    bool,
+)> {
+    let mut carry = carry_request::lower(request)?;
+    let native = financial_request::lower(request)?;
+    crate::product_request::merge(request, &native.valuation, &mut carry)?;
+    let risk = crate::risk_request::lower(request, &native.valuation, &native.plan)?;
+    let initial = crate::order_request::initial_risk(request, &native)?;
+    let has_orders = crate::order_request::merge(request, &native, initial.as_ref(), &mut carry)?;
+    Ok((native, carry, risk, has_orders))
+}
+
 #[pyfunction]
 pub(crate) fn run_financial_account_v1(
     py: Python<'_>,
     request: &Bound<'_, PyAny>,
 ) -> PyResult<FinancialReplayOutputCore> {
-    let mut carry = carry_request::lower(request)?;
-    let native_request = financial_request::lower(request)?;
-    crate::product_request::merge(request, &native_request.valuation, &mut carry)?;
-    let risk_request =
-        crate::risk_request::lower(request, &native_request.valuation, &native_request.plan)?;
-    let request = native_request;
+    let (request, carry, risk_request, _) = lower_request(request)?;
     let output = py.detach(|| {
         let executed = if let Some(bundle) = carry {
             run_financial_carry_v1(request, bundle)

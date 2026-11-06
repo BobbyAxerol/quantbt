@@ -49,6 +49,7 @@ pub struct FinancialReplayOutputCore {
     position_posting_lots: Vec<i64>,
     position_posting_basis: Vec<f64>,
     reservation_metadata: Vec<i64>,
+    reservation_metadata_u64: Vec<u64>,
     reservation_resources: Vec<i64>,
     position_realized_counts: Vec<i64>,
     liquidity_counts: Vec<i64>,
@@ -91,6 +92,7 @@ pub struct FinancialReplayOutputCore {
     #[pyo3(get)]
     pub product_risk_base_nav: Option<f64>,
     pub(crate) financial_risk: Option<quantbt_engine::account::risk::RiskReportV1>,
+    pub(crate) order_execution: Option<quantbt_engine::orders::execution_v1::OrderExecutionOutputV1>,
 }
 
 impl FinancialReplayOutputCore {
@@ -134,6 +136,7 @@ impl FinancialReplayOutputCore {
             position_posting_lots: Vec::new(),
             position_posting_basis: Vec::new(),
             reservation_metadata: Vec::new(),
+            reservation_metadata_u64: Vec::new(),
             reservation_resources: Vec::new(),
             position_realized_counts: Vec::new(),
             liquidity_counts: Vec::new(),
@@ -145,6 +148,7 @@ impl FinancialReplayOutputCore {
             product_risk_as_of:None,product_risk_event_id:None,product_risk_base_nav:None,
             product_profile_meta:vec![],product_profile_strike:vec![],
             financial_risk:None,
+            order_execution:None,
         };
         if let Some(valuation) = valuation {
             for (id, nav) in &valuation.accounts {
@@ -175,6 +179,7 @@ impl FinancialReplayOutputCore {
                 .push(position.realized_native_count);
         }
         for reservation in account.state().reservations.values() {
+            result.reservation_metadata_u64.extend([reservation.id, u64::from(reservation.account.0), reservation.parent_id, reservation.package_id]);
             result.reservation_metadata.extend([
                 reservation.id as i64,
                 i64::from(reservation.account.0),
@@ -242,6 +247,7 @@ impl FinancialReplayOutputCore {
     }
 
     pub(crate) fn attach_carry(&mut self, report:CarryReportV1, ladder:Vec<LiquidityPointV1>) {
+        self.order_execution = report.order_execution.clone();
         self.attach_product(&report.product_state,&report.product_trace);
         self.carry_visited=report.visited;
         self.carry_observations=report.observations;
@@ -263,6 +269,10 @@ impl FinancialReplayOutputCore {
 
 #[pymethods]
 impl FinancialReplayOutputCore {
+    #[getter]
+    fn order_execution(&self) -> Option<crate::order_output::OrderExecutionOutputCore> {
+        self.order_execution.as_ref().map(crate::order_output::OrderExecutionOutputCore::adapt)
+    }
     #[getter]
     fn carry_trace<'py>(&self,py:Python<'py>)->Bound<'py,PyArray1<i64>> {readonly(py,self.carry_trace.clone())}
     #[getter] fn product_trace_metadata<'py>(&self,py:Python<'py>)->Bound<'py,PyArray1<i64>> {readonly(py,self.product_trace_meta.clone())}
@@ -337,9 +347,14 @@ impl FinancialReplayOutputCore {
         readonly(py, self.position_posting_basis.clone())
     }
     #[getter]
-    fn reservation_metadata<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<i64>> {
-        readonly(py, self.reservation_metadata.clone())
+    fn reservation_metadata<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyArray1<i64>>> {
+        if self.reservation_metadata_u64.iter().any(|id| *id > i64::MAX as u64) {
+            return Err(pyo3::exceptions::PyValueError::new_err("legacy signed reservation metadata cannot represent these IDs; use reservation_metadata_u64"));
+        }
+        Ok(readonly(py, self.reservation_metadata.clone()))
     }
+    #[getter]
+    fn reservation_metadata_u64<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<u64>> {readonly(py, self.reservation_metadata_u64.clone())}
     #[getter]
     fn reservation_resources<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<i64>> {
         readonly(py, self.reservation_resources.clone())

@@ -1,0 +1,108 @@
+//! Cold, typed observations of the existing order/account owners.
+use super::*;
+use crate::{account::native_currency::*, orders::lifecycle_v1::*};
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct OrderCommandObservationV1 {
+    pub command: OrderCommandV1,
+    pub requested_at: i64,
+    pub early_rejection: Option<&'static str>,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct OrderFinalObservationV1 {
+    pub current_request: OrderPlaceV1,
+    pub lifecycle: LifecycleV1,
+    pub pending_action: Option<PendingActionV1>,
+    pub quantities: QuantityStateV1,
+    pub actual_fill_lots: i64,
+    pub reservation_id: Option<u64>,
+    pub reserved_resources: Vec<ResourceAmountV1>,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct OrderExecutionOutputV1 {
+    pub schema_version: u32,
+    pub profile: OrderExecutionProfileV1,
+    pub instruments: Vec<OrderInstrumentBindingV1>,
+    pub commands: Vec<OrderCommandObservationV1>,
+    pub orders: Vec<OrderFinalObservationV1>,
+    pub report_count: usize,
+    pub original_fill_count: usize,
+    pub correction_count: usize,
+    pub rejected_count: usize,
+    pub reports: Option<Vec<OrderReportV1>>,
+    pub account_report_count: usize,
+    pub delivered_account_report_count: usize,
+    pub account_reports: Option<Vec<(ReceivedAccountReportV1, bool)>>,
+    pub callback_failed: bool,
+}
+
+impl OrderExecutionStateV1 {
+    pub fn output(
+        &self,
+        account: &FinancialAccountV1,
+        retention: FinancialRetentionV1,
+    ) -> FinancialResult<OrderExecutionOutputV1> {
+        if account.owner != self.owner {
+            return Err(FinancialErrorV1::StalePreview);
+        }
+        let orders = self
+            .orders
+            .iter()
+            .map(|(_, order)| OrderFinalObservationV1 {
+                current_request: order.place.clone(),
+                lifecycle: order.lifecycle.lifecycle(),
+                pending_action: order.lifecycle.pending_action(),
+                quantities: order.lifecycle.quantities(),
+                actual_fill_lots: order.actual_fill_lots,
+                reservation_id: order.reservation_id,
+                reserved_resources: order
+                    .reservation_id
+                    .and_then(|id| account.state().reservations.get(&id))
+                    .map_or_else(Vec::new, |row| row.remaining.clone()),
+            })
+            .collect();
+        let report_count = self.reports.len();
+        let count = |kind| {
+            self.reports
+                .values()
+                .filter(|row| row.report.kind == kind)
+                .count()
+        };
+        Ok(OrderExecutionOutputV1 {
+            schema_version: ORDER_EXECUTION_SCHEMA_V1,
+            profile: self.profile.clone(),
+            instruments: self.bindings.values().cloned().collect(),
+            commands: self
+                .commands
+                .values()
+                .map(|row| OrderCommandObservationV1 {
+                    command: row.command.clone(),
+                    requested_at: row.requested_at,
+                    early_rejection: row.early_rejection,
+                })
+                .collect(),
+            orders,
+            report_count,
+            original_fill_count: count(OrderReportKindV1::Filled),
+            correction_count: count(OrderReportKindV1::Corrected),
+            rejected_count: count(OrderReportKindV1::Rejected),
+            reports: (retention == FinancialRetentionV1::Audit).then(|| {
+                self.reports
+                    .values()
+                    .map(|row| row.report.clone())
+                    .collect()
+            }),
+            account_report_count: self.account_reports.len(),
+            delivered_account_report_count: self.received_account_report_ids.len(),
+            account_reports: (retention == FinancialRetentionV1::Audit).then(|| {
+                self.account_reports
+                    .values()
+                    .map(|row| (row.report.clone(), row.delivered))
+                    .collect()
+            }),
+            callback_failed: self.callback_failed,
+        })
+    }
+}
