@@ -1387,7 +1387,8 @@ class _NativeEventReactiveSession:
                 self._cancel_state(bar, state, "cancel", ORDER_STATUS_CANCELED, command)
                 continue
 
-            qty = float(state.working_qty)
+            original_working_qty = float(state.working_qty)
+            qty = original_working_qty
             side_sign = command.side.sign
             if command.reduce_only:
                 current = self.current_pos[state.symbol_col]
@@ -1396,6 +1397,11 @@ class _NativeEventReactiveSession:
                     self._cancel_state(bar, state, "cancel", ORDER_STATUS_CANCELED, command)
                     continue
                 qty = min(qty, abs(current))
+
+            parent_fully_filled = qty + 1e-12 >= original_working_qty
+            if command.tif is TimeInForce.FOK and not parent_fully_filled:
+                self._cancel_state(bar, state, "cancel", ORDER_STATUS_CANCELED, command)
+                continue
 
             delta = qty * side_sign
             cs = float(self.contract_sizes[state.symbol_col])
@@ -1454,19 +1460,24 @@ class _NativeEventReactiveSession:
                 self.fills.append(fill)
             self._event(bar, command, "fill", ORDER_STATUS_FILLED)
             self._terminalize_state(state)
-            self._activate_children(bar, state)
+            self._activate_children(bar, state, parent_fully_filled)
             self._cancel_oco_siblings(bar, state)
 
-    def _activate_children(self, bar: int, parent: _ReactiveOrderState) -> None:
+    def _activate_children(
+        self, bar: int, parent: _ReactiveOrderState, parent_fully_filled: bool
+    ) -> None:
         parent_id = parent.command.order_id
         if not parent_id:
             return
         children = self.children_by_parent_id.get(parent_id, ())
         for child in tuple(children):
             if child.waiting_parent and child.command.parent_order_id == parent_id:
-                if child.command.activation_policy in (
-                    OrderActivationPolicy.ON_PARENT_FIRST_FILL,
-                    OrderActivationPolicy.ON_PARENT_FULL_FILL,
+                if (
+                    child.command.activation_policy is OrderActivationPolicy.ON_PARENT_FIRST_FILL
+                    or (
+                        child.command.activation_policy is OrderActivationPolicy.ON_PARENT_FULL_FILL
+                        and parent_fully_filled
+                    )
                 ):
                     child.waiting_parent = False
                     child.active = True
@@ -5497,6 +5508,11 @@ class NativeEventBackend:
                 target_events.setdefault(event.target_order_id, []).append(event)
                 if event.event_name in {"cancel", "replace"}:
                     canceled_ids.add(event.target_order_id)
+            if event.event_name in {"cancel", "expire"} and event.status == ORDER_STATUS_CANCELED:
+                # Native autonomous cancellation names the order, not a target.
+                canceled_id = event.target_order_id if event.target_order_id is not None else event.order_id
+                if canceled_id is not None:
+                    canceled_ids.add(canceled_id)
             if event.event_name == "reject":
                 rejected_ids.add(event.order_id or event.target_order_id)
         active = {snapshot.order_id: snapshot for snapshot in getattr(session, "_active_snapshot_cache", ())}

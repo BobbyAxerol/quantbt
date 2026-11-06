@@ -915,7 +915,8 @@ def _engine_event_v2(
                 )
                 continue
 
-            qty = working_qty[oid]
+            original_working_qty = working_qty[oid]
+            qty = original_working_qty
             if command_reduce_only[oid] == 1:
                 current = current_pos[sym]
                 if current == 0.0 or (current > 0.0 and side > 0) or (current < 0.0 and side < 0):
@@ -932,6 +933,18 @@ def _engine_event_v2(
                 max_reduce = abs(current)
                 if qty > max_reduce:
                     qty = max_reduce
+
+            parent_fully_filled = qty + 1e-12 >= original_working_qty
+            if tif == TIF_FOK and not parent_fully_filled:
+                active[oid] = 0
+                command_status[oid] = ORDER_STATUS_CANCELED
+                canceled_bar[i] += 1
+                event_count = _record_order_event(
+                    event_count, event_bar, event_command, event_type,
+                    event_status, event_related_command, i, oid,
+                    ORDER_EVENT_CANCEL, ORDER_STATUS_CANCELED, -1,
+                )
+                continue
 
             delta = qty * side
             cs = contract_sizes[sym]
@@ -981,7 +994,10 @@ def _engine_event_v2(
                 if waiting_parent[child] == 1 and command_parent_order_id[child] == order_id:
                     if (
                         command_activation[child] == ACTIVATION_ON_PARENT_FIRST_FILL
-                        or command_activation[child] == ACTIVATION_ON_PARENT_FULL_FILL
+                        or (
+                            command_activation[child] == ACTIVATION_ON_PARENT_FULL_FILL
+                            and parent_fully_filled
+                        )
                     ):
                         waiting_parent[child] = 0
                         active[child] = 1

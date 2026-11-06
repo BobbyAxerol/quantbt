@@ -227,3 +227,77 @@ controls do not waive them. Initial order risk is a separate frozen snapshot at
 started_at, not a final-report risk frame silently moved into the past. Clock
 capacity is explicit and bounded; future generated nodes cannot grow it.
 No08 exit,09 start, wheel build, remote workflow or publication has occurred.
+
+### FFI Integration Admission And Remaining Projection Check
+
+The first actual FFI compile, `native-order-ffi-check-001`, is FAIL_RETAINED
+because main integration duplicated two bounded received-count getter methods
+also supplied in the delegate's final follow-up. Source pins remained unchanged
+during that command; no competing build/test owner ran. Main removed its duplicate
+definitions and closed all current delegates. `native-order-ffi-check-002`
+then passes the full native binding compile at Rust manifest
+`0bcd8bbc3e85587b5eb2142bf05e53622c96e565d3cea4d8ffaaa8499840d819`.
+This is compilation, not a public execution or wheel certificate.
+
+The private optimized candidate is now building under the same guarded owner;
+no site-packages, environment, package version or remote state is changed.
+Registered public controls execute guide39.2 through a real strategy, derive
+hedge/replacement from received facts, check27 BASE*seconds and30% primary
+completion, and mutate a visited future opportunity without changing earlier
+decisions. Static retention and callback-exception controls are separate.
+
+Source review found another combination that must not be called complete:
+the new client projection currently receives order effects, but non-order
+carry/direct financial effects still need their explicit receive notification.
+Actual account accounting already owns those effects; the missing piece is
+actor delivery, not another financial engine or an assumed zero cash change.
+This is retained as an in-scope08 integration item before promotion. The
+[candidate public contract](public-order-contract.md) labels that limit and the
+remaining fee/definition/combination/performance/cleanup obligations.
+
+### Received Account Effects Admission
+
+Private candidate v1 public order controls pass50 cases in
+`public-financial-orders-002`; the first attempt's wrong suffix expectation is
+retained. Legacy overlap has22 passing and10 failing cases in
+`public-legacy-acceptance-001`: eight static report-name assumptions and two
+reactive terminal-report discrepancies; all failures remain evidence.
+
+Before modifying the account observer, register these expected controls:
+committed income/funding at10 received12 is absent at11 and present at12;
+carry uses its supplied receive clock, direct operations explicitly use the
+modeled profile feedback latency. Changed future cash does not change earlier
+decisions. Shared order/account receipt capacity and clock failure must reject
+before financial commit; receive retries do not double credit. Callback failure
+after receipt preserves actual cash and discards unsubmitted commands. No-fill
+cash changes stay visible; this is not an invented fill or performance return.
+Use touched effects from the existing account journal and the same scheduler.
+Source operation IDs and economic/available/received clocks must be inspectable.
+No new ledger, financial replay, environment or service operation is admitted.
+
+Two disjoint author-only delegates handle legacy report reconciliation and a
+pure effective-rule component. Main remains the sole locked build/test owner;
+source-changing delegates will be paused/closed before a qualifying command.
+
+`rust-account-receipts-001` retained236 passing cases and one failing capacity
+fixture: its second supposedly independent income reused the first financial
+source identity, so duplicate-conflict correctly preceded capacity admission.
+The fixture now gives each independent income its own source ID. Money, clocks,
+limits and expected capacity/noncommit assertions are unchanged. The effective
+rule author was stopped after saving an unwired draft; all delegates are closed
+before further qualification. No draft is counted as implementation evidence.
+
+The corrected account-receipt native library suite passes237 cases in
+`rust-account-receipts-002` (manifest
+`371e9668778ff9aef7a99df130499c78c626a819b9d329045e729f313c201412`),
+0 ignored. This covers touched effects and shared capacity/clock noncommit,
+not yet candidate-v2 FFI execution. The retained first failure is not rewritten.
+
+`public-legacy-acceptance-002` passes the acceptance and affected lifecycle
+suites with both explicit Python/Rust routes. It loads the exact v1 private
+native artifact, not the newly modified account observer. Static Rust's numeric
+`order_report` is read under its real schema; no order event is fabricated.
+The reactive cold reducer now recognizes autonomous cancellation naming the
+order directly, so no-fill FOK terminal state no longer reports pending.
+Actual quantities, fees, positions, margins and FIRST/FULL activation expectations
+are unchanged. Legacy IOC terminal/remainder conventions remain versioned.
