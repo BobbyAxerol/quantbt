@@ -16,7 +16,8 @@ def main(argv=None):
     parser.add_argument("--output", help="new report directory outside source roots")
     args = parser.parse_args(argv)
     from .safe_io import strict_json
-    payload = Path(args.plan).read_bytes()
+    with Path(args.plan).open("rb") as stream:
+        payload = stream.read(1024**2+1)
     if len(payload) > 1024**2:
         parser.error("plan exceeds 1 MiB budget")
     config = strict_json(payload)

@@ -145,3 +145,20 @@ def scan_drawdown(observations, contract, *, backend="python", retain_episodes=F
         numbers = np.frombuffer(numbers.tobytes(), np.float64).reshape(-1, 3)
         episodes = DrawdownEpisodes(integers, numbers)
     return summary, episodes
+
+
+def scan_ordered_mark_depth(times_ns, equity):
+    """Shared DD law for APF's ordered same-timestamp flow-boundary marks.
+
+    Legacy V1 observations still require strictly increasing timestamps. The
+    separately versioned flow adapter owns microstep ordering before this call.
+    No timestamp is perturbed to manufacture a clock or hide an extremum.
+    """
+    times, marks = np.asarray(times_ns), np.asarray(equity, dtype=np.float64)
+    if (times.ndim != 1 or marks.ndim != 1 or not len(times) or len(times) != len(marks)
+            or times.dtype.kind not in "iu" or np.any(times[1:] < times[:-1])
+            or not np.isfinite(marks).all() or marks[0] <= 0):
+        raise ValueError("ordered finite mark path with positive opening NAV required")
+    summary, _, _ = _scan(memoryview(np.asarray(times, dtype=np.int64)), memoryview(marks),
+                         float(marks[0]), int(times[0]), 0., False)
+    return float(summary[0])

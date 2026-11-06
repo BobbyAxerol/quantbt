@@ -1,6 +1,7 @@
 """Detached APF results, bounded table pages and explicit new-root exports."""
 from dataclasses import dataclass
 from hashlib import sha256
+from html import escape
 
 from quantbt.mode5.dossier.records import Record
 
@@ -32,7 +33,7 @@ class APFResult:
                 status=data["status"], counts=data["comparability"]["counts"],
                 panels=[dict(series_id=sha256(Record.of(p["manifest"]).payload.encode()).hexdigest(),
                     status=p["panel"]["status"], metrics=p["panel"]["metrics"],
-                    reasons=p["panel"]["reasons"]) for p in data["series"]],
+                    reasons=sorted({reason.split(":",1)[0] for reason in p["panel"]["reasons"]})) for p in data["series"]],
                 limitations=data["limitations"])
         return data
 
@@ -44,7 +45,9 @@ class APFResult:
         integer(limit, "page limit", minimum=1)
         if limit > 1000:
             raise EvidenceError("page limit exceeds 1000; request another explicit page")
-        rows = next(s["panel"]["rows"] for s in self.record.data["series"] if s["manifest"]["key"] == run_key)
+        rows = next((s["panel"]["rows"] for s in self.record.data["series"] if s["manifest"]["key"] == run_key), None)
+        if rows is None:
+            raise EvidenceError("page requires an exact result RunKey")
         return Record.of(dict(rows=rows[offset:offset+limit], total_rows=len(rows), offset=offset,
             next_offset=offset+limit if offset+limit < len(rows) else None,
             result_id=self.identity))
@@ -59,9 +62,11 @@ class APFResult:
             def show(key):
                 m = p["metrics"][key]
                 return f"{m['value']:.6g}" if m["value"] is not None else "UNAVAILABLE: " + str(m["reason"])
-            name = s["manifest"]["key"]["run_id"].replace("|", "\\|").replace("\n", " ")
+            def safe(value):
+                return escape(value).replace("|", "\\|").replace("\n", " ").replace("\r", " ")
+            name = safe(s["manifest"]["key"]["run_id"])
             lines.append("| " + " | ".join((name, p["status"], show("total_return"),
-                show("investment_max_drawdown"), ", ".join(p["reasons"]) or "none for Level R")) + " |")
+                show("investment_max_drawdown"), safe(", ".join(p["reasons"])) or "none for Level R")) + " |")
         lines += ["", "Physical funds, unit NAV, exposure and replay eligibility remain distinct.", ""]
         lines += ["- " + value for value in data["limitations"]]
         return "\n".join(lines) + "\n"

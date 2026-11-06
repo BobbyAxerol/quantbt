@@ -1,5 +1,6 @@
 """Availability, source-revision, scope and FX checks for APF normalization."""
 from math import isclose
+from bisect import bisect_right
 
 from .contracts import integer, number, text
 from .errors import EvidenceError
@@ -87,20 +88,31 @@ class FXView:
             if source is None or source["kind"] != "fx" or source["revision"] != row["revision"]:
                 raise EvidenceError("FX source revision absent from manifest")
             self.rows.append(row)
+        self.rows = sorted([r for r in self.rows if r["native_currency"] == self.native
+            and r["reporting_currency"] == self.report and r["available_at_ns"] <= self.cutoff],
+            key=lambda r: (r["time_ns"],r["available_at_ns"]))
+        self.times = [r["time_ns"] for r in self.rows]
 
     def at(self, time_ns, available_ns):
         if self.native == self.report:
             return 1.
-        eligible = [r for r in self.rows if r["native_currency"] == self.native
-            and r["reporting_currency"] == self.report and r["time_ns"] <= time_ns
-            and r["available_at_ns"] <= min(available_ns, self.cutoff)
-            and time_ns-r["time_ns"] <= r["max_age_ns"]]
+        # Typical monotone histories resolve in O(log n), without scanning the
+        # complete FX tape again for every account mark.
+        eligible, latest = [], None
+        for i in range(bisect_right(self.times, time_ns)-1, -1, -1):
+            row = self.rows[i]
+            if latest is not None and (row["time_ns"], row["available_at_ns"]) < latest:
+                break
+            if row["available_at_ns"] <= min(available_ns, self.cutoff):
+                latest = row["time_ns"],row["available_at_ns"]
+                eligible.append(row)
         if not eligible:
             raise EvidenceError("FX_MISSING_OR_STALE")
-        latest = max((r["time_ns"], r["available_at_ns"]) for r in eligible)
         rates = {r["rate"] for r in eligible if (r["time_ns"], r["available_at_ns"]) == latest}
         if len(rates) != 1:
             raise EvidenceError("FX_REVISION_CONFLICT")
+        if any(time_ns-r["time_ns"] > r["max_age_ns"] for r in eligible):
+            raise EvidenceError("FX_MISSING_OR_STALE")
         return rates.pop()
 
 

@@ -30,6 +30,10 @@ def digest(path):
 def pins(rust_only=False, tools_only=False):
     scope = (["tools/q121_runtime", "tests/contracts/test_q121_runtime_owner.py", "tests/liquidity_q12109/test_observed_normalization.py"] if tools_only else
         ["rust"] if rust_only else ["rust", "src", "tests/native_event", "tests/contracts", "tests/accounting_q12104", "tests/carry_q12105", "tests/products_q12106", "tests/risk_q12107", "tests/orders_q12108", "tests/liquidity_q12109", "tests/algorithms_q12110", "tests/packages_q12111", "tests/families_q12112", "tests/apf_q12113", "tests/options", "tests/test_q12105_funding_clock.py", "tools/q121_runtime"])
+    if LANE.parent.name == "q121-13" and not rust_only and not tools_only:
+        scope += ["tests/metrics", "tests/diagnostics", "tools/check_module_architecture.py",
+                  "docs/upgrades/q121-13/folder_and_frames_examples.py", "pyproject.toml", "MANIFEST.in",
+                  "README.md", "LICENSE", "CHANGELOG.md"]
     names = subprocess.check_output(["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z",
         "--", *scope], cwd=ROOT).decode().split("\0")
     return {name: digest(ROOT / name) for name in sorted(set(names)) if name and (ROOT / name).is_file()}

@@ -73,6 +73,7 @@
       "select_target_moneyness_option"
     ],
     "results_and_reports": [
+      "APFResult",
       "BacktestResult",
       "BacktestResultV2",
       "HedgePathResult",
@@ -137,6 +138,19 @@
     "DiagnosticAdvice",
     "DiagnosticAnalysis",
     "DiagnosticBudget",
+    "QuantBTDiagnostics",
+    "APF",
+    "APFPlan",
+    "APFResult",
+    "EvidenceBudget",
+    "EvidenceBundle",
+    "EvidenceManifest",
+    "RunKey",
+    "DirectoryEvidenceSource",
+    "InMemoryEvidenceSource",
+    "ResolverEvidenceSource",
+    "LegacyEvidenceAdapter",
+    "evidence_from_backtest_result",
     "ReportingRequest",
     "ReportingContractV1",
     "ReportingCoverageV1",
@@ -660,5 +674,5 @@
   ],
   "schema": "quantbt-public-api-inventory-v1",
   "source": "src/quantbt/__init__.py",
-  "source_sha256": "ad9f4af3abc981852e7ebf988eb31c389259a06dba28f6d0a39084f094f6b457"
+  "source_sha256": "467d5bd3e1d7bcf3cd8b2f5ca1a34e41fe4d8e9f5f3e70ce27fce12556a41623"
 }

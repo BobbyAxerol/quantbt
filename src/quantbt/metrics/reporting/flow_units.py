@@ -39,6 +39,17 @@ class UnitInterval:
     simple_return: float
     log_return: float | None
     log_reason: str | None
+    boundary_unit_navs: tuple[tuple[float, float | None], ...] = ()
+    terminal_boundary_index: int | None = None
+    terminal_reason: str | None = None
+
+
+@dataclass(frozen=True)
+class ExactBoundary:
+    pre_nav: float
+    post_nav: float
+    external_flow: float
+    investment_event: bool = False
 
 
 def exact_interval(units, opening_unit_nav, closing_equity, boundaries):
@@ -53,24 +64,47 @@ denominator. Further intervals require an explicit recapitalization segment.
         raise ValueError("nonfinite unitization inputs")
     if units <= 0 or opening_unit_nav <= 0:
         raise ValueError("NONPOSITIVE_CAPITAL_CONTINUATION")
-    for pre, post, flow in boundaries:
+    observed = []
+    for index, boundary in enumerate(boundaries):
+        if not isinstance(boundary, ExactBoundary):
+            boundary = ExactBoundary(*boundary)
+        pre, post, flow = boundary.pre_nav, boundary.post_nav, boundary.external_flow
         if not all(math.isfinite(v) for v in (pre, post, flow)):
             raise ValueError("NONFINITE_FLOW_BOUNDARY")
-        if not math.isclose(post, pre + flow, rel_tol=1e-12, abs_tol=1e-12):
+        if not boundary.investment_event and not math.isclose(post, pre + flow, rel_tol=1e-12, abs_tol=1e-12):
             raise ValueError("FLOW_VALUATION_RECONCILIATION_FAILED")
-        if pre <= 0 or post <= 0:
-            raise ValueError("NONPOSITIVE_FLOW_BOUNDARY_REQUIRES_NEW_SEGMENT")
         unit_nav = pre / units
+        if not math.isfinite(unit_nav) or pre > 0 and unit_nav <= 0:
+            raise ValueError("UNITIZATION_NUMERIC_DOMAIN")
+        if pre <= 0:
+            observed.append((unit_nav, None))
+            return UnitInterval(units, unit_nav, unit_nav/opening_unit_nav-1, None,
+                "NONPOSITIVE_GROSS_RETURN", tuple(observed), index, "NONPOSITIVE_FLOW_BOUNDARY_REQUIRES_NEW_SEGMENT")
+        if boundary.investment_event:
+            post_nav = post / units
+            observed.append((unit_nav, post_nav))
+            if post <= 0:
+                return UnitInterval(units, post_nav, post_nav/opening_unit_nav-1, None,
+                    "NONPOSITIVE_GROSS_RETURN", tuple(observed), index, "NONPOSITIVE_FLOW_BOUNDARY_REQUIRES_NEW_SEGMENT")
+            continue
+        if post <= 0:
+            observed.append((unit_nav, None))
+            return UnitInterval(units, unit_nav, unit_nav/opening_unit_nav-1,
+                math.log(unit_nav/opening_unit_nav), None, tuple(observed), index,
+                "FULL_REDEMPTION_SCOPE_END_REQUIRED" if post == 0 else "INVALID_REDEMPTION_CAPITAL")
         units += flow / unit_nav
         if not math.isfinite(units) or units <= 0:
             raise ValueError("INVALID_UNIT_COUNT")
+        observed.append((unit_nav, post / units))
     unit_nav = closing_equity / units
+    if closing_equity > 0 and unit_nav <= 0:
+        raise ValueError("UNITIZATION_NUMERIC_DOMAIN")
     gross = unit_nav / opening_unit_nav
     simple = gross - 1
     if not all(math.isfinite(v) for v in (unit_nav, gross, simple)):
         raise ValueError("UNITIZATION_NUMERIC_OVERFLOW")
     return UnitInterval(units, unit_nav, simple, math.log(gross) if gross > 0 else None,
-                        None if gross > 0 else "NONPOSITIVE_GROSS_RETURN")
+                        None if gross > 0 else "NONPOSITIVE_GROSS_RETURN", tuple(observed))
 
 
 def reduce_unit_path(times_ns, unit_nav, contract):
@@ -84,8 +118,16 @@ def reduce_unit_path(times_ns, unit_nav, contract):
         raise TypeError("versioned flow-aware reporting contract required")
     times = np.asarray(times_ns, dtype=np.int64)
     nav = np.asarray(unit_nav, dtype=np.float64)
+    opening_nav, opening_time = float(nav[0]), int(times[0])
+    from .drawdown import scan_ordered_mark_depth
+    depth = scan_ordered_mark_depth(times, nav)
+    # V1 account observations require strict timestamps. Unit-boundary events
+    # can share a timestamp: retain the last mark for elapsed growth, while the
+    # shared DD kernel above sees every ordered observed extremum.
+    selected = np.r_[times[1:] != times[:-1], True]
+    times, nav = times[selected], nav[selected]
     baseline = ReportingContractV1(scope="full", unit="account_period", currency="UNIT_NAV",
-        baseline_equity=float(nav[0]), baseline_time_ns=int(times[0]), scope_end_ns=int(times[-1]),
+        baseline_equity=opening_nav, baseline_time_ns=opening_time, scope_end_ns=int(times[-1]),
         sampling="observed_bar", annual_periods=float(contract.year_days), equity_clock="recorded_event",
         calendar_year_days=float(contract.year_days), min_cagr_days=0.)
     coverage = ReportingCoverageV1(result_identity=contract.identity, producer="canonical_exact_unitization",
@@ -93,5 +135,7 @@ def reduce_unit_path(times_ns, unit_nav, contract):
         reason="APF returns are not a closed-trade/action ledger")
     report = reduce_account(AccountObservations(times_ns=times, equity=nav, coverage=coverage), baseline)
     wanted = {"account.total_return", "account.cagr_elapsed", "drawdown.max_depth"}
-    return {m.metric_id.removeprefix("reporting."): m.to_metadata() for m in report.metrics
-            if m.metric_id.removeprefix("reporting.") in wanted}
+    result = {m.metric_id.removeprefix("reporting."): m.to_metadata() for m in report.metrics
+              if m.metric_id.removeprefix("reporting.") in wanted}
+    result["drawdown.max_depth"]["value"] = depth
+    return result
