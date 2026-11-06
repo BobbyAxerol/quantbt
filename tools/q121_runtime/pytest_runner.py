@@ -14,7 +14,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 SITE = ROOT / ".maturin/qms08/release-regression-v1/lib/python3.12/site-packages"
 PHASE = os.environ.get("Q121_QUALIFICATION_PHASE", "q121-03")
-if PHASE not in {"q121-03", "q121-04", "q121-05", "q121-06", "q121-07", "q121-08", "q121-09", "q121-10", "q121-11", "q121-12"}:
+if PHASE not in {"q121-03", "q121-04", "q121-05", "q121-06", "q121-07", "q121-08", "q121-09", "q121-10", "q121-11", "q121-12", "q121-13"}:
     raise ValueError("unknown qualification phase")
 LANE = ROOT / ".maturin" / PHASE / "attempt-001"
 LIBRARIES = {"hypothesis": "6.168.3", "sortedcontainers": "2.4.0"}
@@ -63,7 +63,7 @@ def main():
     verify()
     sys.meta_path.insert(0, TestLibraryFinder())
     import pytest
-    temporary = [f"--basetemp={LANE / 'scratch/pytest/cases'}"] if PHASE in {"q121-10", "q121-11", "q121-12"} else []
+    temporary = [f"--basetemp={LANE / 'scratch/pytest/cases'}"] if PHASE in {"q121-10", "q121-11", "q121-12", "q121-13"} else []
     return pytest.main(["-p", "_hypothesis_pytestplugin", "--hypothesis-seed=731",
                         "-p", "no:cacheprovider", *temporary, *sys.argv[1:]])
 

@@ -1,0 +1,15 @@
+{
+  "schema": "quantbt.q12113.test_execution_plan.v1",
+  "status": "OWNER_APPROVED_IMPLEMENTATION_ADMITTED_TESTS_NOT_RUN",
+  "baseline": "b618ca6",
+  "limits": {"cpu_threads": 1, "concurrent_build_or_test_owners": 1, "working_rss_bytes": 2147483648, "scratch_bytes": 4294967296, "retained_bytes": 67108864, "disk_reserve_bytes": 5368709120, "suite_timeout_seconds": 900, "network": "NONE", "new_environments": 0, "optimizer_or_private_alpha_runs": 0},
+  "scratch_inventory": [".maturin/q121-13/attempt-001/scratch/cargo", ".maturin/q121-13/attempt-001/scratch/pytest", ".maturin/q121-13/attempt-001/scratch/numba", ".maturin/q121-13/attempt-001/scratch/hypothesis", ".maturin/q121-13/attempt-001/scratch/native-import", ".maturin/q121-13/attempt-001/scratch/native-import-v2", ".maturin/q121-13/attempt-001/scratch/native-import-v3", ".maturin/q121-13/attempt-001/scratch/native-import-v4", ".maturin/q121-13/attempt-001/scratch/core-build", ".maturin/q121-13/attempt-001/scratch/core-consumer"],
+  "library_limits": {"catalog_entries": 256, "manifest_bytes": 1048576, "artifact_bytes": 16777216, "total_source_bytes": 67108864, "rows_per_artifact": 100000, "cache_bytes": 16777216, "scan_entries": 4096},
+  "owner_lock": ".maturin/q121-runtime-owner.lock",
+  "execution_owner": "MAIN_ONLY",
+  "delegates": "AUTHOR_OR_READ_ONLY_NO_IMPORT_TEST_BUILD_NETWORK",
+  "suite_classes": ["TINY_DOMAIN", "SPARSE_LONG_HORIZON", "SOURCE_SECURITY_AND_VINTAGE", "CROSS_SOURCE_PARITY", "BOUNDED_RESOURCE_SOAK", "INSTALLED_CONSUMER_IF_APPROVED"],
+  "native_build": "NOT_NEEDED_NO_FINANCIAL_SOURCE_CHANGE",
+  "skip_or_timeout_is_pass": false,
+  "publication": "NOT_AUTHORIZED"
+}

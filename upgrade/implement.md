@@ -42127,7 +42127,11 @@ No push, main merge, issue closure, default/score/production-setting change, rel
 <a id="q121-13"></a>
 ### Phase Q121-13 - APF Evidence, Archive Sources And Canonical Return Service
 
-**Status:** NOT_STARTED / APPROVAL_PENDING / TESTS_NOT_RUN / NO_CAPABILITY_PROMOTED.
+**Status:** OWNER_APPROVED / IMPLEMENTATION_IN_PROGRESS / TESTS_NOT_RUN / NO_CAPABILITY_PROMOTED.
+**Current admission:** Q121-13 only, from `b618ca6` on
+`feat/v1.2.1-economics-apf`; Q121-14/15/16, remote CI and publication are not
+activated. Owner approved the separately versioned exact-only TWR contract and
+fail-closed FX/revision policies below. Historical receipts remain unchanged.
 **Goal:** qualify immutable research/execution evidence and normalize comparable
 returns through one read-only service without inventing sleeve economics.
 **Entry / Dependencies:** Q121-02, Q121-03, Q121-04; individual owner approval,
@@ -42161,6 +42165,17 @@ alpha import/unpickle, account mutation, portal database, HTTP service or deploy
 | Q121-13-W06 | **Cache/performance/contracts** - Column pruning, shared panels, exact incremental invalidation and schema migration fixtures. Key flows/FX/roles/valuation/source revisions and chart-view versions; changed sample universe invalidates affected covariance/panels. | Bounded reads and work counters; stale correction/flow/FX/role caches fail mutation controls; fresh versus incremental data/status parity; no normalization-triggered backtest. |
 
 **Domain Decisions / Owner Amendments:**
+- Q121-13 owner approval: `net_mtm_twr_v1` is additive, with exact pre/post-flow
+  valuations and unit issuance/redemption at pre-flow unit NAV. Existing
+  `ReportingContractV1.cashflows="none"` remains unchanged. No Modified Dietz or
+  inferred cashflow/peg/attribution fallback. Externality follows declared scope;
+  internal transfers require linked evidence for both legs. Nonpositive equity
+  is retained; recapitalization starts an explicit new segment.
+- Owner-approved FX/revision policy: caller supplies versioned, availability-
+  qualified FX, independently declared reporting/risk numeraires, and source
+  dependencies for corrected fills/fees/derived facts. Unknown reconciliation
+  blocks affected normalization. Old observed vintages are immutable; no
+  automatic financial replay or restatement of independently sourced carry.
 - ADJ-01 is binding: no fills/trades is not a zero-return rule. W03/W04 retain
   open-position MTM, carry, rewards and FX; true flat-valid and unavailable differ.
 - ADJ-02: W03 must obtain owner approval for flow classification, boundary
