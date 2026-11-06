@@ -1,0 +1,14 @@
+{
+  "schema": "quantbt.q12107.qualification_selection.v1",
+  "commands": {
+    "nativebuild-final": "nativebuild-003",
+    "rust-final": "rust-final-v3",
+    "native-final": "native-final-v3",
+    "regression-final": "regression-final-v3",
+    "risk-cost": "risk-cost",
+    "architecture": "architecture"
+  },
+  "candidate_receipt": "native-candidate-v3.json",
+  "junit": {"native": "native-final-v3", "regression": "regression-final-v3"},
+  "policy": "Only PASS immutable receipts with exact current source pins; no relabeling of earlier source or failures"
+}

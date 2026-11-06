@@ -4,6 +4,14 @@
   "inputs": ["exact native counts and independent Decimal/Fraction goldens", "supplied joint mark/FX/collateral scenarios", "dated synthetic profile fixtures", "retained Q121-06 inverse/option FD witnesses where identity matches"],
   "private_account_calls": false,
   "historical_venue_rules": "NOT_ACQUIRED_NOT_CERTIFIED",
+  "actual_pack_bindings": [
+    {"pack_id": "ADP-CORE_Q12107_RISK", "classification": "PUBLIC_SYNTHETIC", "opening_state": "explicit validated balances/positions/basis/reservations in typed request, not an external account snapshot", "units": "native cent counts unless fixture declares other quantum; risk-currency float analytics", "clocks": "economic/available/profile/due timestamps explicitly supplied in fixture ns", "expected_source": "tests/risk_q12107/goldens.py", "expected_sha256": "b573420d43d6bbd07caac5d47ff7d63aceab3a8a96bcc4ce676983ef2db3b1f0", "authoring_notes": "tests/risk_q12107/EXPECTED_CALCULATIONS.txt", "authoring_notes_sha256": "ab6315c8550d800f42ca5d4cf96801a5e8e4369c188ca413b173f2ddd4751db9", "authoring_note_role": "historical pre-execution expected calculations; actual outcomes are final-source JUnit"},
+    {"pack_id": "ADP-DATED_Q12106_REVALIDATED", "classification": "PUBLIC_SYNTHETIC_AND_EXPLICIT_MODEL_PRICING", "source": "tests/products_q12106", "status": "REVALIDATED_CURRENT_NATIVE_WITHIN_EXISTING_NUMERIC_CONTRACT"},
+    {"pack_id": "ADP-CARRY_SPARSE_Q12105_REVALIDATED", "classification": "PUBLIC_SYNTHETIC", "source": "tests/carry_q12105", "status": "REVALIDATED_CURRENT_NATIVE_CARRY_AUTHORITY"}
+  ],
+  "actual_source_manifest": "2865f409c10bce7ea6c91d91044509d7b6af4c73daeafe717361cb9f1905ed89",
+  "actual_public_cases": ".maturin/q121-07/attempt-001/native-final-v3.xml",
+  "source_inputs_read_only": true,
   "historical_companion": {"path": "upgrade/QUANTBT_HISTORICAL_DATA_REQUIREMENTS_ARB_EXECUTION_V1_VI.md", "sha256": "25dd71769e22a01894c1fe8144bf7b98356994929c06f5d46ed38a97dddf55fa"},
   "future_data_policy": "request/frontier eligibility enforced, no backfill from later revisions"
 }

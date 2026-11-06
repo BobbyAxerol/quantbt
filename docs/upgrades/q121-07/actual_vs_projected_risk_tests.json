@@ -1,0 +1,11 @@
+{
+  "schema": "quantbt.q12107.risk_views.v1",
+  "status": "LOCAL_PUBLIC_CONFORMANCE_PASS",
+  "proof": ".maturin/q121-07/attempt-001/native-final-v3.xml",
+  "tests": ["test_actual_plus_two_pending_minus_one_does_not_rewrite_actual_greeks", "test_actual_two_projected_one_keep_distinct_point_one_bands", "test_adverse_envelope_includes_loss_on_partial_completion_not_just_all_done", "test_unfundable_joint_completion_is_rejected_not_a_fictional_fill", "test_auxiliary_reservation_of_other_account_cannot_fund_completion"],
+  "actual_delta": 2,
+  "projected_delta": 1,
+  "completion_budget": "8 packets =>256 independent subset snapshots; failed completion explicit",
+  "adverse_is_componentwise_not_realized_path": true,
+  "actual_orders_and_cancel_effective_execution": "INTEGRATION_PENDING"
+}

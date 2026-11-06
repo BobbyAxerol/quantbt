@@ -1,0 +1,14 @@
+{
+  "schema": "quantbt.q12107.resource_reconciliation.v1",
+  "status": "CORRECTED_OBSERVER_FINAL_SOURCE_QUALIFIED",
+  "old_sampled_tree_peaks": "remain undercounted and not resource certificates; original receipts retained",
+  "corrected_observer_proof": "owner-contract-002:15 passed including nonleader-thread child traversal",
+  "final_proofs": ["rust-final-v3", "nativebuild-003", "native-final-v3", "regression-final-v3", "risk-cost", "architecture"],
+  "observed_final_native_build_tree_peak_rss_bytes": 837300224,
+  "observed_final_rust_tree_peak_rss_bytes": 654778368,
+  "observed_final_regression_tree_peak_rss_bytes": 741871616,
+  "observed_scratch_peak_bytes": 858357760,
+  "limits": {"owned_rss_bytes": 2147483648, "scratch_bytes": 4294967296},
+  "budget_or_tolerance_relaxed": false,
+  "source_or_scientific_waiver": false
+}

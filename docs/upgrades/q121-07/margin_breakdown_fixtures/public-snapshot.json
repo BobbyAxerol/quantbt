@@ -1,0 +1,2660 @@
+{
+  "churn_audit": {
+    "carry_events": 0,
+    "carry_rejected": 0,
+    "carry_shortfalls": 0,
+    "collateral_adjusted_value": 20103.0,
+    "financial_contract": "native_currency_v1",
+    "financial_status": "COMPLETE",
+    "lifecycle_status": "NOT_REQUESTED",
+    "nav": 20103.0,
+    "outstanding": [],
+    "performance_status": "UNAVAILABLE_WITHOUT_CANONICAL_ACCOUNT_RETURN_PANEL",
+    "risk": {
+      "actual": {
+        "flags": {
+          "borrow_recall_pending": false,
+          "currency_shortfall": false,
+          "margin_breach": false,
+          "negative_nav": false,
+          "settlement_pending": false,
+          "unavailable": false
+        },
+        "status": "SolventAndLiquid",
+        "units": [
+          {
+            "account": 0,
+            "currency_exposures": [
+              [
+                0,
+                20000.0
+              ],
+              [
+                1,
+                1.0
+              ]
+            ],
+            "currency_shortfall_risk_value": 0.0,
+            "eligible_collateral": 20103.0,
+            "factors": [],
+            "flags": {
+              "borrow_recall_pending": false,
+              "currency_shortfall": false,
+              "margin_breach": false,
+              "negative_nav": false,
+              "settlement_pending": false,
+              "unavailable": false
+            },
+            "gross_exposure": 402.0,
+            "initial_margin": 73.0,
+            "initial_shortfall": 0.0,
+            "issues": [],
+            "liquidity": [
+              {
+                "available_count": 2000000,
+                "currency": 0,
+                "due_outflow_count": 0,
+                "eligible_settled_inflow_count": 0,
+                "horizon": 10,
+                "liquidity_count": 2000000,
+                "locked_count": 0,
+                "recalled": false,
+                "reserved_count": 0,
+                "settlement_pending": false,
+                "shortfall_count": 0,
+                "shortfall_risk_value": 0.0
+              },
+              {
+                "available_count": 200,
+                "currency": 1,
+                "due_outflow_count": 0,
+                "eligible_settled_inflow_count": 0,
+                "horizon": 10,
+                "liquidity_count": 200,
+                "locked_count": 0,
+                "recalled": false,
+                "reserved_count": 0,
+                "settlement_pending": false,
+                "shortfall_count": 0,
+                "shortfall_risk_value": 0.0
+              }
+            ],
+            "maintenance_margin": 58.400000000000006,
+            "maintenance_shortfall": 0.0,
+            "method": "Scenario",
+            "nav": 20103.0,
+            "position_lots": [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                -2
+              ]
+            ],
+            "profile_id": 7001,
+            "profile_revision": 1,
+            "scenarios": [
+              {
+                "collateral_loss": 23.0,
+                "eligible_collateral": 20080.0,
+                "loss": 23.0,
+                "nav": 20080.0,
+                "nav_loss": 23.0,
+                "scenario_id": 0
+              },
+              {
+                "collateral_loss": 73.0,
+                "eligible_collateral": 20030.0,
+                "loss": 73.0,
+                "nav": 20030.0,
+                "nav_loss": 73.0,
+                "scenario_id": 1
+              }
+            ],
+            "status": "SolventAndLiquid"
+          }
+        ]
+      },
+      "adverse": [
+        {
+          "account": 0,
+          "flags": {
+            "borrow_recall_pending": false,
+            "currency_shortfall": false,
+            "margin_breach": false,
+            "negative_nav": false,
+            "settlement_pending": false,
+            "unavailable": false
+          },
+          "maximum_currency_shortfall_risk_value": 0.0,
+          "maximum_initial_shortfall": 0.0,
+          "maximum_maintenance_shortfall": 0.0,
+          "minimum_collateral": 20103.0,
+          "minimum_nav": 20103.0,
+          "status": "SolventAndLiquid"
+        }
+      ],
+      "as_of": 10,
+      "completion_paths": [
+        {
+          "completed_commitments": [],
+          "completed_mask": 0,
+          "rejection": null,
+          "snapshot": {
+            "flags": {
+              "borrow_recall_pending": false,
+              "currency_shortfall": false,
+              "margin_breach": false,
+              "negative_nav": false,
+              "settlement_pending": false,
+              "unavailable": false
+            },
+            "status": "SolventAndLiquid",
+            "units": [
+              {
+                "account": 0,
+                "currency_exposures": [
+                  [
+                    0,
+                    20000.0
+                  ],
+                  [
+                    1,
+                    1.0
+                  ]
+                ],
+                "currency_shortfall_risk_value": 0.0,
+                "eligible_collateral": 20103.0,
+                "factors": [],
+                "flags": {
+                  "borrow_recall_pending": false,
+                  "currency_shortfall": false,
+                  "margin_breach": false,
+                  "negative_nav": false,
+                  "settlement_pending": false,
+                  "unavailable": false
+                },
+                "gross_exposure": 402.0,
+                "initial_margin": 73.0,
+                "initial_shortfall": 0.0,
+                "issues": [],
+                "liquidity": [
+                  {
+                    "available_count": 2000000,
+                    "currency": 0,
+                    "due_outflow_count": 0,
+                    "eligible_settled_inflow_count": 0,
+                    "horizon": 10,
+                    "liquidity_count": 2000000,
+                    "locked_count": 0,
+                    "recalled": false,
+                    "reserved_count": 0,
+                    "settlement_pending": false,
+                    "shortfall_count": 0,
+                    "shortfall_risk_value": 0.0
+                  },
+                  {
+                    "available_count": 200,
+                    "currency": 1,
+                    "due_outflow_count": 0,
+                    "eligible_settled_inflow_count": 0,
+                    "horizon": 10,
+                    "liquidity_count": 200,
+                    "locked_count": 0,
+                    "recalled": false,
+                    "reserved_count": 0,
+                    "settlement_pending": false,
+                    "shortfall_count": 0,
+                    "shortfall_risk_value": 0.0
+                  }
+                ],
+                "maintenance_margin": 58.400000000000006,
+                "maintenance_shortfall": 0.0,
+                "method": "Scenario",
+                "nav": 20103.0,
+                "position_lots": [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    1,
+                    -2
+                  ]
+                ],
+                "profile_id": 7001,
+                "profile_revision": 1,
+                "scenarios": [
+                  {
+                    "collateral_loss": 23.0,
+                    "eligible_collateral": 20080.0,
+                    "loss": 23.0,
+                    "nav": 20080.0,
+                    "nav_loss": 23.0,
+                    "scenario_id": 0
+                  },
+                  {
+                    "collateral_loss": 73.0,
+                    "eligible_collateral": 20030.0,
+                    "loss": 73.0,
+                    "nav": 20030.0,
+                    "nav_loss": 73.0,
+                    "scenario_id": 1
+                  }
+                ],
+                "status": "SolventAndLiquid"
+              }
+            ]
+          }
+        }
+      ],
+      "execution_integration_pending": true,
+      "planner": {
+        "actions": [],
+        "attempted": 0,
+        "cancel_commitments": [],
+        "ranked_action_ids": [],
+        "restrict_new_risk": [],
+        "retry_budget": 0,
+        "status": "NotRequested"
+      },
+      "projected": {
+        "completed_commitments": [],
+        "completed_mask": 0,
+        "rejection": null,
+        "snapshot": {
+          "flags": {
+            "borrow_recall_pending": false,
+            "currency_shortfall": false,
+            "margin_breach": false,
+            "negative_nav": false,
+            "settlement_pending": false,
+            "unavailable": false
+          },
+          "status": "SolventAndLiquid",
+          "units": [
+            {
+              "account": 0,
+              "currency_exposures": [
+                [
+                  0,
+                  20000.0
+                ],
+                [
+                  1,
+                  1.0
+                ]
+              ],
+              "currency_shortfall_risk_value": 0.0,
+              "eligible_collateral": 20103.0,
+              "factors": [],
+              "flags": {
+                "borrow_recall_pending": false,
+                "currency_shortfall": false,
+                "margin_breach": false,
+                "negative_nav": false,
+                "settlement_pending": false,
+                "unavailable": false
+              },
+              "gross_exposure": 402.0,
+              "initial_margin": 73.0,
+              "initial_shortfall": 0.0,
+              "issues": [],
+              "liquidity": [
+                {
+                  "available_count": 2000000,
+                  "currency": 0,
+                  "due_outflow_count": 0,
+                  "eligible_settled_inflow_count": 0,
+                  "horizon": 10,
+                  "liquidity_count": 2000000,
+                  "locked_count": 0,
+                  "recalled": false,
+                  "reserved_count": 0,
+                  "settlement_pending": false,
+                  "shortfall_count": 0,
+                  "shortfall_risk_value": 0.0
+                },
+                {
+                  "available_count": 200,
+                  "currency": 1,
+                  "due_outflow_count": 0,
+                  "eligible_settled_inflow_count": 0,
+                  "horizon": 10,
+                  "liquidity_count": 200,
+                  "locked_count": 0,
+                  "recalled": false,
+                  "reserved_count": 0,
+                  "settlement_pending": false,
+                  "shortfall_count": 0,
+                  "shortfall_risk_value": 0.0
+                }
+              ],
+              "maintenance_margin": 58.400000000000006,
+              "maintenance_shortfall": 0.0,
+              "method": "Scenario",
+              "nav": 20103.0,
+              "position_lots": [
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  -2
+                ]
+              ],
+              "profile_id": 7001,
+              "profile_revision": 1,
+              "scenarios": [
+                {
+                  "collateral_loss": 23.0,
+                  "eligible_collateral": 20080.0,
+                  "loss": 23.0,
+                  "nav": 20080.0,
+                  "nav_loss": 23.0,
+                  "scenario_id": 0
+                },
+                {
+                  "collateral_loss": 73.0,
+                  "eligible_collateral": 20030.0,
+                  "loss": 73.0,
+                  "nav": 20030.0,
+                  "nav_loss": 73.0,
+                  "scenario_id": 1
+                }
+              ],
+              "status": "SolventAndLiquid"
+            }
+          ]
+        }
+      },
+      "risk_currency": 0,
+      "schema_version": 1
+    },
+    "risk_configuration": {
+      "action_definitions": [],
+      "actual_execution": "INTEGRATION_PENDING_Q121_08_11_12",
+      "as_of": 10,
+      "currency_quantum": [
+        "0.01",
+        "0.01"
+      ],
+      "profiles": [
+        {
+          "account": 0,
+          "available_at": 0,
+          "collateral": [
+            {
+              "currency": 0,
+              "locked_eligible": false,
+              "mode": "marginal",
+              "tiers": [
+                {
+                  "factor": 1.0,
+                  "upper_bound": null
+                }
+              ]
+            },
+            {
+              "currency": 1,
+              "locked_eligible": false,
+              "mode": "marginal",
+              "tiers": [
+                {
+                  "factor": 1.0,
+                  "upper_bound": null
+                }
+              ]
+            }
+          ],
+          "effective_at": 0,
+          "margin": {
+            "initial_addon": 0.0,
+            "initial_floor": 0.0,
+            "initial_rate": 1.0,
+            "maintenance_addon": 0.0,
+            "maintenance_floor": 0.0,
+            "maintenance_rate": 0.8
+          },
+          "maximum_age_ns": 100,
+          "method": "scenario",
+          "profile_id": 7001,
+          "revision": 1
+        }
+      ],
+      "ranking": [
+        "priority ascending",
+        "maintenance deficit reduction descending",
+        "currency shortfall reduction descending",
+        "actual fee cost ascending",
+        "action ID ascending"
+      ],
+      "retry_budget": null,
+      "risk_currency": 0,
+      "scenario_ids": [
+        0,
+        1
+      ],
+      "schema_version": 1,
+      "source_role": "SUPPLIED_MODEL_NOT_VENUE_CERTIFICATE"
+    }
+  },
+  "churn_compact": {
+    "carry_events": 0,
+    "carry_rejected": 0,
+    "carry_shortfalls": 0,
+    "collateral_adjusted_value": 20103.0,
+    "financial_contract": "native_currency_v1",
+    "financial_status": "COMPLETE",
+    "lifecycle_status": "NOT_REQUESTED",
+    "nav": 20103.0,
+    "outstanding": [],
+    "performance_status": "UNAVAILABLE_WITHOUT_CANONICAL_ACCOUNT_RETURN_PANEL",
+    "risk": {
+      "actual": {
+        "flags": {
+          "borrow_recall_pending": false,
+          "currency_shortfall": false,
+          "margin_breach": false,
+          "negative_nav": false,
+          "settlement_pending": false,
+          "unavailable": false
+        },
+        "status": "SolventAndLiquid",
+        "units": [
+          {
+            "account": 0,
+            "currency_exposures": [
+              [
+                0,
+                20000.0
+              ],
+              [
+                1,
+                1.0
+              ]
+            ],
+            "currency_shortfall_risk_value": 0.0,
+            "eligible_collateral": 20103.0,
+            "factors": [],
+            "flags": {
+              "borrow_recall_pending": false,
+              "currency_shortfall": false,
+              "margin_breach": false,
+              "negative_nav": false,
+              "settlement_pending": false,
+              "unavailable": false
+            },
+            "gross_exposure": 402.0,
+            "initial_margin": 73.0,
+            "initial_shortfall": 0.0,
+            "issues": [],
+            "liquidity": [
+              {
+                "available_count": 2000000,
+                "currency": 0,
+                "due_outflow_count": 0,
+                "eligible_settled_inflow_count": 0,
+                "horizon": 10,
+                "liquidity_count": 2000000,
+                "locked_count": 0,
+                "recalled": false,
+                "reserved_count": 0,
+                "settlement_pending": false,
+                "shortfall_count": 0,
+                "shortfall_risk_value": 0.0
+              },
+              {
+                "available_count": 200,
+                "currency": 1,
+                "due_outflow_count": 0,
+                "eligible_settled_inflow_count": 0,
+                "horizon": 10,
+                "liquidity_count": 200,
+                "locked_count": 0,
+                "recalled": false,
+                "reserved_count": 0,
+                "settlement_pending": false,
+                "shortfall_count": 0,
+                "shortfall_risk_value": 0.0
+              }
+            ],
+            "maintenance_margin": 58.400000000000006,
+            "maintenance_shortfall": 0.0,
+            "method": "Scenario",
+            "nav": 20103.0,
+            "position_lots": [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                -2
+              ]
+            ],
+            "profile_id": 7001,
+            "profile_revision": 1,
+            "scenarios": [
+              {
+                "collateral_loss": 23.0,
+                "eligible_collateral": 20080.0,
+                "loss": 23.0,
+                "nav": 20080.0,
+                "nav_loss": 23.0,
+                "scenario_id": 0
+              },
+              {
+                "collateral_loss": 73.0,
+                "eligible_collateral": 20030.0,
+                "loss": 73.0,
+                "nav": 20030.0,
+                "nav_loss": 73.0,
+                "scenario_id": 1
+              }
+            ],
+            "status": "SolventAndLiquid"
+          }
+        ]
+      },
+      "adverse": [
+        {
+          "account": 0,
+          "flags": {
+            "borrow_recall_pending": false,
+            "currency_shortfall": false,
+            "margin_breach": false,
+            "negative_nav": false,
+            "settlement_pending": false,
+            "unavailable": false
+          },
+          "maximum_currency_shortfall_risk_value": 0.0,
+          "maximum_initial_shortfall": 0.0,
+          "maximum_maintenance_shortfall": 0.0,
+          "minimum_collateral": 20103.0,
+          "minimum_nav": 20103.0,
+          "status": "SolventAndLiquid"
+        }
+      ],
+      "as_of": 10,
+      "completion_paths": [
+        {
+          "completed_commitments": [],
+          "completed_mask": 0,
+          "rejection": null,
+          "snapshot": {
+            "flags": {
+              "borrow_recall_pending": false,
+              "currency_shortfall": false,
+              "margin_breach": false,
+              "negative_nav": false,
+              "settlement_pending": false,
+              "unavailable": false
+            },
+            "status": "SolventAndLiquid",
+            "units": [
+              {
+                "account": 0,
+                "currency_exposures": [
+                  [
+                    0,
+                    20000.0
+                  ],
+                  [
+                    1,
+                    1.0
+                  ]
+                ],
+                "currency_shortfall_risk_value": 0.0,
+                "eligible_collateral": 20103.0,
+                "factors": [],
+                "flags": {
+                  "borrow_recall_pending": false,
+                  "currency_shortfall": false,
+                  "margin_breach": false,
+                  "negative_nav": false,
+                  "settlement_pending": false,
+                  "unavailable": false
+                },
+                "gross_exposure": 402.0,
+                "initial_margin": 73.0,
+                "initial_shortfall": 0.0,
+                "issues": [],
+                "liquidity": [
+                  {
+                    "available_count": 2000000,
+                    "currency": 0,
+                    "due_outflow_count": 0,
+                    "eligible_settled_inflow_count": 0,
+                    "horizon": 10,
+                    "liquidity_count": 2000000,
+                    "locked_count": 0,
+                    "recalled": false,
+                    "reserved_count": 0,
+                    "settlement_pending": false,
+                    "shortfall_count": 0,
+                    "shortfall_risk_value": 0.0
+                  },
+                  {
+                    "available_count": 200,
+                    "currency": 1,
+                    "due_outflow_count": 0,
+                    "eligible_settled_inflow_count": 0,
+                    "horizon": 10,
+                    "liquidity_count": 200,
+                    "locked_count": 0,
+                    "recalled": false,
+                    "reserved_count": 0,
+                    "settlement_pending": false,
+                    "shortfall_count": 0,
+                    "shortfall_risk_value": 0.0
+                  }
+                ],
+                "maintenance_margin": 58.400000000000006,
+                "maintenance_shortfall": 0.0,
+                "method": "Scenario",
+                "nav": 20103.0,
+                "position_lots": [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    1,
+                    -2
+                  ]
+                ],
+                "profile_id": 7001,
+                "profile_revision": 1,
+                "scenarios": [
+                  {
+                    "collateral_loss": 23.0,
+                    "eligible_collateral": 20080.0,
+                    "loss": 23.0,
+                    "nav": 20080.0,
+                    "nav_loss": 23.0,
+                    "scenario_id": 0
+                  },
+                  {
+                    "collateral_loss": 73.0,
+                    "eligible_collateral": 20030.0,
+                    "loss": 73.0,
+                    "nav": 20030.0,
+                    "nav_loss": 73.0,
+                    "scenario_id": 1
+                  }
+                ],
+                "status": "SolventAndLiquid"
+              }
+            ]
+          }
+        }
+      ],
+      "execution_integration_pending": true,
+      "planner": {
+        "actions": [],
+        "attempted": 0,
+        "cancel_commitments": [],
+        "ranked_action_ids": [],
+        "restrict_new_risk": [],
+        "retry_budget": 0,
+        "status": "NotRequested"
+      },
+      "projected": {
+        "completed_commitments": [],
+        "completed_mask": 0,
+        "rejection": null,
+        "snapshot": {
+          "flags": {
+            "borrow_recall_pending": false,
+            "currency_shortfall": false,
+            "margin_breach": false,
+            "negative_nav": false,
+            "settlement_pending": false,
+            "unavailable": false
+          },
+          "status": "SolventAndLiquid",
+          "units": [
+            {
+              "account": 0,
+              "currency_exposures": [
+                [
+                  0,
+                  20000.0
+                ],
+                [
+                  1,
+                  1.0
+                ]
+              ],
+              "currency_shortfall_risk_value": 0.0,
+              "eligible_collateral": 20103.0,
+              "factors": [],
+              "flags": {
+                "borrow_recall_pending": false,
+                "currency_shortfall": false,
+                "margin_breach": false,
+                "negative_nav": false,
+                "settlement_pending": false,
+                "unavailable": false
+              },
+              "gross_exposure": 402.0,
+              "initial_margin": 73.0,
+              "initial_shortfall": 0.0,
+              "issues": [],
+              "liquidity": [
+                {
+                  "available_count": 2000000,
+                  "currency": 0,
+                  "due_outflow_count": 0,
+                  "eligible_settled_inflow_count": 0,
+                  "horizon": 10,
+                  "liquidity_count": 2000000,
+                  "locked_count": 0,
+                  "recalled": false,
+                  "reserved_count": 0,
+                  "settlement_pending": false,
+                  "shortfall_count": 0,
+                  "shortfall_risk_value": 0.0
+                },
+                {
+                  "available_count": 200,
+                  "currency": 1,
+                  "due_outflow_count": 0,
+                  "eligible_settled_inflow_count": 0,
+                  "horizon": 10,
+                  "liquidity_count": 200,
+                  "locked_count": 0,
+                  "recalled": false,
+                  "reserved_count": 0,
+                  "settlement_pending": false,
+                  "shortfall_count": 0,
+                  "shortfall_risk_value": 0.0
+                }
+              ],
+              "maintenance_margin": 58.400000000000006,
+              "maintenance_shortfall": 0.0,
+              "method": "Scenario",
+              "nav": 20103.0,
+              "position_lots": [
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  -2
+                ]
+              ],
+              "profile_id": 7001,
+              "profile_revision": 1,
+              "scenarios": [
+                {
+                  "collateral_loss": 23.0,
+                  "eligible_collateral": 20080.0,
+                  "loss": 23.0,
+                  "nav": 20080.0,
+                  "nav_loss": 23.0,
+                  "scenario_id": 0
+                },
+                {
+                  "collateral_loss": 73.0,
+                  "eligible_collateral": 20030.0,
+                  "loss": 73.0,
+                  "nav": 20030.0,
+                  "nav_loss": 73.0,
+                  "scenario_id": 1
+                }
+              ],
+              "status": "SolventAndLiquid"
+            }
+          ]
+        }
+      },
+      "risk_currency": 0,
+      "schema_version": 1
+    },
+    "risk_configuration": {
+      "action_definitions": [],
+      "actual_execution": "INTEGRATION_PENDING_Q121_08_11_12",
+      "as_of": 10,
+      "currency_quantum": [
+        "0.01",
+        "0.01"
+      ],
+      "profiles": [
+        {
+          "account": 0,
+          "available_at": 0,
+          "collateral": [
+            {
+              "currency": 0,
+              "locked_eligible": false,
+              "mode": "marginal",
+              "tiers": [
+                {
+                  "factor": 1.0,
+                  "upper_bound": null
+                }
+              ]
+            },
+            {
+              "currency": 1,
+              "locked_eligible": false,
+              "mode": "marginal",
+              "tiers": [
+                {
+                  "factor": 1.0,
+                  "upper_bound": null
+                }
+              ]
+            }
+          ],
+          "effective_at": 0,
+          "margin": {
+            "initial_addon": 0.0,
+            "initial_floor": 0.0,
+            "initial_rate": 1.0,
+            "maintenance_addon": 0.0,
+            "maintenance_floor": 0.0,
+            "maintenance_rate": 0.8
+          },
+          "maximum_age_ns": 100,
+          "method": "scenario",
+          "profile_id": 7001,
+          "revision": 1
+        }
+      ],
+      "ranking": [
+        "priority ascending",
+        "maintenance deficit reduction descending",
+        "currency shortfall reduction descending",
+        "actual fee cost ascending",
+        "action ID ascending"
+      ],
+      "retry_budget": null,
+      "risk_currency": 0,
+      "scenario_ids": [
+        0,
+        1
+      ],
+      "schema_version": 1,
+      "source_role": "SUPPLIED_MODEL_NOT_VENUE_CERTIFICATE"
+    }
+  },
+  "churn_score": {
+    "carry_events": 0,
+    "carry_rejected": 0,
+    "carry_shortfalls": 0,
+    "collateral_adjusted_value": 20103.0,
+    "financial_contract": "native_currency_v1",
+    "financial_status": "COMPLETE",
+    "lifecycle_status": "NOT_REQUESTED",
+    "nav": 20103.0,
+    "outstanding": [],
+    "performance_status": "UNAVAILABLE_WITHOUT_CANONICAL_ACCOUNT_RETURN_PANEL",
+    "risk": {
+      "actual": {
+        "flags": {
+          "borrow_recall_pending": false,
+          "currency_shortfall": false,
+          "margin_breach": false,
+          "negative_nav": false,
+          "settlement_pending": false,
+          "unavailable": false
+        },
+        "status": "SolventAndLiquid",
+        "units": [
+          {
+            "account": 0,
+            "currency_exposures": [
+              [
+                0,
+                20000.0
+              ],
+              [
+                1,
+                1.0
+              ]
+            ],
+            "currency_shortfall_risk_value": 0.0,
+            "eligible_collateral": 20103.0,
+            "factors": [],
+            "flags": {
+              "borrow_recall_pending": false,
+              "currency_shortfall": false,
+              "margin_breach": false,
+              "negative_nav": false,
+              "settlement_pending": false,
+              "unavailable": false
+            },
+            "gross_exposure": 402.0,
+            "initial_margin": 73.0,
+            "initial_shortfall": 0.0,
+            "issues": [],
+            "liquidity": [
+              {
+                "available_count": 2000000,
+                "currency": 0,
+                "due_outflow_count": 0,
+                "eligible_settled_inflow_count": 0,
+                "horizon": 10,
+                "liquidity_count": 2000000,
+                "locked_count": 0,
+                "recalled": false,
+                "reserved_count": 0,
+                "settlement_pending": false,
+                "shortfall_count": 0,
+                "shortfall_risk_value": 0.0
+              },
+              {
+                "available_count": 200,
+                "currency": 1,
+                "due_outflow_count": 0,
+                "eligible_settled_inflow_count": 0,
+                "horizon": 10,
+                "liquidity_count": 200,
+                "locked_count": 0,
+                "recalled": false,
+                "reserved_count": 0,
+                "settlement_pending": false,
+                "shortfall_count": 0,
+                "shortfall_risk_value": 0.0
+              }
+            ],
+            "maintenance_margin": 58.400000000000006,
+            "maintenance_shortfall": 0.0,
+            "method": "Scenario",
+            "nav": 20103.0,
+            "position_lots": [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                -2
+              ]
+            ],
+            "profile_id": 7001,
+            "profile_revision": 1,
+            "scenarios": [
+              {
+                "collateral_loss": 23.0,
+                "eligible_collateral": 20080.0,
+                "loss": 23.0,
+                "nav": 20080.0,
+                "nav_loss": 23.0,
+                "scenario_id": 0
+              },
+              {
+                "collateral_loss": 73.0,
+                "eligible_collateral": 20030.0,
+                "loss": 73.0,
+                "nav": 20030.0,
+                "nav_loss": 73.0,
+                "scenario_id": 1
+              }
+            ],
+            "status": "SolventAndLiquid"
+          }
+        ]
+      },
+      "adverse": [
+        {
+          "account": 0,
+          "flags": {
+            "borrow_recall_pending": false,
+            "currency_shortfall": false,
+            "margin_breach": false,
+            "negative_nav": false,
+            "settlement_pending": false,
+            "unavailable": false
+          },
+          "maximum_currency_shortfall_risk_value": 0.0,
+          "maximum_initial_shortfall": 0.0,
+          "maximum_maintenance_shortfall": 0.0,
+          "minimum_collateral": 20103.0,
+          "minimum_nav": 20103.0,
+          "status": "SolventAndLiquid"
+        }
+      ],
+      "as_of": 10,
+      "completion_paths": [
+        {
+          "completed_commitments": [],
+          "completed_mask": 0,
+          "rejection": null,
+          "snapshot": {
+            "flags": {
+              "borrow_recall_pending": false,
+              "currency_shortfall": false,
+              "margin_breach": false,
+              "negative_nav": false,
+              "settlement_pending": false,
+              "unavailable": false
+            },
+            "status": "SolventAndLiquid",
+            "units": [
+              {
+                "account": 0,
+                "currency_exposures": [
+                  [
+                    0,
+                    20000.0
+                  ],
+                  [
+                    1,
+                    1.0
+                  ]
+                ],
+                "currency_shortfall_risk_value": 0.0,
+                "eligible_collateral": 20103.0,
+                "factors": [],
+                "flags": {
+                  "borrow_recall_pending": false,
+                  "currency_shortfall": false,
+                  "margin_breach": false,
+                  "negative_nav": false,
+                  "settlement_pending": false,
+                  "unavailable": false
+                },
+                "gross_exposure": 402.0,
+                "initial_margin": 73.0,
+                "initial_shortfall": 0.0,
+                "issues": [],
+                "liquidity": [
+                  {
+                    "available_count": 2000000,
+                    "currency": 0,
+                    "due_outflow_count": 0,
+                    "eligible_settled_inflow_count": 0,
+                    "horizon": 10,
+                    "liquidity_count": 2000000,
+                    "locked_count": 0,
+                    "recalled": false,
+                    "reserved_count": 0,
+                    "settlement_pending": false,
+                    "shortfall_count": 0,
+                    "shortfall_risk_value": 0.0
+                  },
+                  {
+                    "available_count": 200,
+                    "currency": 1,
+                    "due_outflow_count": 0,
+                    "eligible_settled_inflow_count": 0,
+                    "horizon": 10,
+                    "liquidity_count": 200,
+                    "locked_count": 0,
+                    "recalled": false,
+                    "reserved_count": 0,
+                    "settlement_pending": false,
+                    "shortfall_count": 0,
+                    "shortfall_risk_value": 0.0
+                  }
+                ],
+                "maintenance_margin": 58.400000000000006,
+                "maintenance_shortfall": 0.0,
+                "method": "Scenario",
+                "nav": 20103.0,
+                "position_lots": [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    1,
+                    -2
+                  ]
+                ],
+                "profile_id": 7001,
+                "profile_revision": 1,
+                "scenarios": [
+                  {
+                    "collateral_loss": 23.0,
+                    "eligible_collateral": 20080.0,
+                    "loss": 23.0,
+                    "nav": 20080.0,
+                    "nav_loss": 23.0,
+                    "scenario_id": 0
+                  },
+                  {
+                    "collateral_loss": 73.0,
+                    "eligible_collateral": 20030.0,
+                    "loss": 73.0,
+                    "nav": 20030.0,
+                    "nav_loss": 73.0,
+                    "scenario_id": 1
+                  }
+                ],
+                "status": "SolventAndLiquid"
+              }
+            ]
+          }
+        }
+      ],
+      "execution_integration_pending": true,
+      "planner": {
+        "actions": [],
+        "attempted": 0,
+        "cancel_commitments": [],
+        "ranked_action_ids": [],
+        "restrict_new_risk": [],
+        "retry_budget": 0,
+        "status": "NotRequested"
+      },
+      "projected": {
+        "completed_commitments": [],
+        "completed_mask": 0,
+        "rejection": null,
+        "snapshot": {
+          "flags": {
+            "borrow_recall_pending": false,
+            "currency_shortfall": false,
+            "margin_breach": false,
+            "negative_nav": false,
+            "settlement_pending": false,
+            "unavailable": false
+          },
+          "status": "SolventAndLiquid",
+          "units": [
+            {
+              "account": 0,
+              "currency_exposures": [
+                [
+                  0,
+                  20000.0
+                ],
+                [
+                  1,
+                  1.0
+                ]
+              ],
+              "currency_shortfall_risk_value": 0.0,
+              "eligible_collateral": 20103.0,
+              "factors": [],
+              "flags": {
+                "borrow_recall_pending": false,
+                "currency_shortfall": false,
+                "margin_breach": false,
+                "negative_nav": false,
+                "settlement_pending": false,
+                "unavailable": false
+              },
+              "gross_exposure": 402.0,
+              "initial_margin": 73.0,
+              "initial_shortfall": 0.0,
+              "issues": [],
+              "liquidity": [
+                {
+                  "available_count": 2000000,
+                  "currency": 0,
+                  "due_outflow_count": 0,
+                  "eligible_settled_inflow_count": 0,
+                  "horizon": 10,
+                  "liquidity_count": 2000000,
+                  "locked_count": 0,
+                  "recalled": false,
+                  "reserved_count": 0,
+                  "settlement_pending": false,
+                  "shortfall_count": 0,
+                  "shortfall_risk_value": 0.0
+                },
+                {
+                  "available_count": 200,
+                  "currency": 1,
+                  "due_outflow_count": 0,
+                  "eligible_settled_inflow_count": 0,
+                  "horizon": 10,
+                  "liquidity_count": 200,
+                  "locked_count": 0,
+                  "recalled": false,
+                  "reserved_count": 0,
+                  "settlement_pending": false,
+                  "shortfall_count": 0,
+                  "shortfall_risk_value": 0.0
+                }
+              ],
+              "maintenance_margin": 58.400000000000006,
+              "maintenance_shortfall": 0.0,
+              "method": "Scenario",
+              "nav": 20103.0,
+              "position_lots": [
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  -2
+                ]
+              ],
+              "profile_id": 7001,
+              "profile_revision": 1,
+              "scenarios": [
+                {
+                  "collateral_loss": 23.0,
+                  "eligible_collateral": 20080.0,
+                  "loss": 23.0,
+                  "nav": 20080.0,
+                  "nav_loss": 23.0,
+                  "scenario_id": 0
+                },
+                {
+                  "collateral_loss": 73.0,
+                  "eligible_collateral": 20030.0,
+                  "loss": 73.0,
+                  "nav": 20030.0,
+                  "nav_loss": 73.0,
+                  "scenario_id": 1
+                }
+              ],
+              "status": "SolventAndLiquid"
+            }
+          ]
+        }
+      },
+      "risk_currency": 0,
+      "schema_version": 1
+    },
+    "risk_configuration": {
+      "action_definitions": [],
+      "actual_execution": "INTEGRATION_PENDING_Q121_08_11_12",
+      "as_of": 10,
+      "currency_quantum": [
+        "0.01",
+        "0.01"
+      ],
+      "profiles": [
+        {
+          "account": 0,
+          "available_at": 0,
+          "collateral": [
+            {
+              "currency": 0,
+              "locked_eligible": false,
+              "mode": "marginal",
+              "tiers": [
+                {
+                  "factor": 1.0,
+                  "upper_bound": null
+                }
+              ]
+            },
+            {
+              "currency": 1,
+              "locked_eligible": false,
+              "mode": "marginal",
+              "tiers": [
+                {
+                  "factor": 1.0,
+                  "upper_bound": null
+                }
+              ]
+            }
+          ],
+          "effective_at": 0,
+          "margin": {
+            "initial_addon": 0.0,
+            "initial_floor": 0.0,
+            "initial_rate": 1.0,
+            "maintenance_addon": 0.0,
+            "maintenance_floor": 0.0,
+            "maintenance_rate": 0.8
+          },
+          "maximum_age_ns": 100,
+          "method": "scenario",
+          "profile_id": 7001,
+          "revision": 1
+        }
+      ],
+      "ranking": [
+        "priority ascending",
+        "maintenance deficit reduction descending",
+        "currency shortfall reduction descending",
+        "actual fee cost ascending",
+        "action ID ascending"
+      ],
+      "retry_budget": null,
+      "risk_currency": 0,
+      "scenario_ids": [
+        0,
+        1
+      ],
+      "schema_version": 1,
+      "source_role": "SUPPLIED_MODEL_NOT_VENUE_CERTIFICATE"
+    }
+  },
+  "stable_audit": {
+    "carry_events": 0,
+    "carry_rejected": 0,
+    "carry_shortfalls": 0,
+    "collateral_adjusted_value": 20100.0,
+    "financial_contract": "native_currency_v1",
+    "financial_status": "COMPLETE",
+    "lifecycle_status": "NOT_REQUESTED",
+    "nav": 20100.0,
+    "outstanding": [],
+    "performance_status": "UNAVAILABLE_WITHOUT_CANONICAL_ACCOUNT_RETURN_PANEL",
+    "risk": {
+      "actual": {
+        "flags": {
+          "borrow_recall_pending": false,
+          "currency_shortfall": false,
+          "margin_breach": false,
+          "negative_nav": false,
+          "settlement_pending": false,
+          "unavailable": false
+        },
+        "status": "SolventAndLiquid",
+        "units": [
+          {
+            "account": 0,
+            "currency_exposures": [
+              [
+                0,
+                20000.0
+              ],
+              [
+                1,
+                1.0
+              ]
+            ],
+            "currency_shortfall_risk_value": 0.0,
+            "eligible_collateral": 20100.0,
+            "factors": [],
+            "flags": {
+              "borrow_recall_pending": false,
+              "currency_shortfall": false,
+              "margin_breach": false,
+              "negative_nav": false,
+              "settlement_pending": false,
+              "unavailable": false
+            },
+            "gross_exposure": 400.0,
+            "initial_margin": 70.0,
+            "initial_shortfall": 0.0,
+            "issues": [],
+            "liquidity": [
+              {
+                "available_count": 2000000,
+                "currency": 0,
+                "due_outflow_count": 0,
+                "eligible_settled_inflow_count": 0,
+                "horizon": 10,
+                "liquidity_count": 2000000,
+                "locked_count": 0,
+                "recalled": false,
+                "reserved_count": 0,
+                "settlement_pending": false,
+                "shortfall_count": 0,
+                "shortfall_risk_value": 0.0
+              },
+              {
+                "available_count": 200,
+                "currency": 1,
+                "due_outflow_count": 0,
+                "eligible_settled_inflow_count": 0,
+                "horizon": 10,
+                "liquidity_count": 200,
+                "locked_count": 0,
+                "recalled": false,
+                "reserved_count": 0,
+                "settlement_pending": false,
+                "shortfall_count": 0,
+                "shortfall_risk_value": 0.0
+              }
+            ],
+            "maintenance_margin": 56.0,
+            "maintenance_shortfall": 0.0,
+            "method": "Scenario",
+            "nav": 20100.0,
+            "position_lots": [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                -2
+              ]
+            ],
+            "profile_id": 7001,
+            "profile_revision": 1,
+            "scenarios": [
+              {
+                "collateral_loss": 20.0,
+                "eligible_collateral": 20080.0,
+                "loss": 20.0,
+                "nav": 20080.0,
+                "nav_loss": 20.0,
+                "scenario_id": 0
+              },
+              {
+                "collateral_loss": 70.0,
+                "eligible_collateral": 20030.0,
+                "loss": 70.0,
+                "nav": 20030.0,
+                "nav_loss": 70.0,
+                "scenario_id": 1
+              }
+            ],
+            "status": "SolventAndLiquid"
+          }
+        ]
+      },
+      "adverse": [
+        {
+          "account": 0,
+          "flags": {
+            "borrow_recall_pending": false,
+            "currency_shortfall": false,
+            "margin_breach": false,
+            "negative_nav": false,
+            "settlement_pending": false,
+            "unavailable": false
+          },
+          "maximum_currency_shortfall_risk_value": 0.0,
+          "maximum_initial_shortfall": 0.0,
+          "maximum_maintenance_shortfall": 0.0,
+          "minimum_collateral": 20100.0,
+          "minimum_nav": 20100.0,
+          "status": "SolventAndLiquid"
+        }
+      ],
+      "as_of": 10,
+      "completion_paths": [
+        {
+          "completed_commitments": [],
+          "completed_mask": 0,
+          "rejection": null,
+          "snapshot": {
+            "flags": {
+              "borrow_recall_pending": false,
+              "currency_shortfall": false,
+              "margin_breach": false,
+              "negative_nav": false,
+              "settlement_pending": false,
+              "unavailable": false
+            },
+            "status": "SolventAndLiquid",
+            "units": [
+              {
+                "account": 0,
+                "currency_exposures": [
+                  [
+                    0,
+                    20000.0
+                  ],
+                  [
+                    1,
+                    1.0
+                  ]
+                ],
+                "currency_shortfall_risk_value": 0.0,
+                "eligible_collateral": 20100.0,
+                "factors": [],
+                "flags": {
+                  "borrow_recall_pending": false,
+                  "currency_shortfall": false,
+                  "margin_breach": false,
+                  "negative_nav": false,
+                  "settlement_pending": false,
+                  "unavailable": false
+                },
+                "gross_exposure": 400.0,
+                "initial_margin": 70.0,
+                "initial_shortfall": 0.0,
+                "issues": [],
+                "liquidity": [
+                  {
+                    "available_count": 2000000,
+                    "currency": 0,
+                    "due_outflow_count": 0,
+                    "eligible_settled_inflow_count": 0,
+                    "horizon": 10,
+                    "liquidity_count": 2000000,
+                    "locked_count": 0,
+                    "recalled": false,
+                    "reserved_count": 0,
+                    "settlement_pending": false,
+                    "shortfall_count": 0,
+                    "shortfall_risk_value": 0.0
+                  },
+                  {
+                    "available_count": 200,
+                    "currency": 1,
+                    "due_outflow_count": 0,
+                    "eligible_settled_inflow_count": 0,
+                    "horizon": 10,
+                    "liquidity_count": 200,
+                    "locked_count": 0,
+                    "recalled": false,
+                    "reserved_count": 0,
+                    "settlement_pending": false,
+                    "shortfall_count": 0,
+                    "shortfall_risk_value": 0.0
+                  }
+                ],
+                "maintenance_margin": 56.0,
+                "maintenance_shortfall": 0.0,
+                "method": "Scenario",
+                "nav": 20100.0,
+                "position_lots": [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    1,
+                    -2
+                  ]
+                ],
+                "profile_id": 7001,
+                "profile_revision": 1,
+                "scenarios": [
+                  {
+                    "collateral_loss": 20.0,
+                    "eligible_collateral": 20080.0,
+                    "loss": 20.0,
+                    "nav": 20080.0,
+                    "nav_loss": 20.0,
+                    "scenario_id": 0
+                  },
+                  {
+                    "collateral_loss": 70.0,
+                    "eligible_collateral": 20030.0,
+                    "loss": 70.0,
+                    "nav": 20030.0,
+                    "nav_loss": 70.0,
+                    "scenario_id": 1
+                  }
+                ],
+                "status": "SolventAndLiquid"
+              }
+            ]
+          }
+        }
+      ],
+      "execution_integration_pending": true,
+      "planner": {
+        "actions": [],
+        "attempted": 0,
+        "cancel_commitments": [],
+        "ranked_action_ids": [],
+        "restrict_new_risk": [],
+        "retry_budget": 0,
+        "status": "NotRequested"
+      },
+      "projected": {
+        "completed_commitments": [],
+        "completed_mask": 0,
+        "rejection": null,
+        "snapshot": {
+          "flags": {
+            "borrow_recall_pending": false,
+            "currency_shortfall": false,
+            "margin_breach": false,
+            "negative_nav": false,
+            "settlement_pending": false,
+            "unavailable": false
+          },
+          "status": "SolventAndLiquid",
+          "units": [
+            {
+              "account": 0,
+              "currency_exposures": [
+                [
+                  0,
+                  20000.0
+                ],
+                [
+                  1,
+                  1.0
+                ]
+              ],
+              "currency_shortfall_risk_value": 0.0,
+              "eligible_collateral": 20100.0,
+              "factors": [],
+              "flags": {
+                "borrow_recall_pending": false,
+                "currency_shortfall": false,
+                "margin_breach": false,
+                "negative_nav": false,
+                "settlement_pending": false,
+                "unavailable": false
+              },
+              "gross_exposure": 400.0,
+              "initial_margin": 70.0,
+              "initial_shortfall": 0.0,
+              "issues": [],
+              "liquidity": [
+                {
+                  "available_count": 2000000,
+                  "currency": 0,
+                  "due_outflow_count": 0,
+                  "eligible_settled_inflow_count": 0,
+                  "horizon": 10,
+                  "liquidity_count": 2000000,
+                  "locked_count": 0,
+                  "recalled": false,
+                  "reserved_count": 0,
+                  "settlement_pending": false,
+                  "shortfall_count": 0,
+                  "shortfall_risk_value": 0.0
+                },
+                {
+                  "available_count": 200,
+                  "currency": 1,
+                  "due_outflow_count": 0,
+                  "eligible_settled_inflow_count": 0,
+                  "horizon": 10,
+                  "liquidity_count": 200,
+                  "locked_count": 0,
+                  "recalled": false,
+                  "reserved_count": 0,
+                  "settlement_pending": false,
+                  "shortfall_count": 0,
+                  "shortfall_risk_value": 0.0
+                }
+              ],
+              "maintenance_margin": 56.0,
+              "maintenance_shortfall": 0.0,
+              "method": "Scenario",
+              "nav": 20100.0,
+              "position_lots": [
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  -2
+                ]
+              ],
+              "profile_id": 7001,
+              "profile_revision": 1,
+              "scenarios": [
+                {
+                  "collateral_loss": 20.0,
+                  "eligible_collateral": 20080.0,
+                  "loss": 20.0,
+                  "nav": 20080.0,
+                  "nav_loss": 20.0,
+                  "scenario_id": 0
+                },
+                {
+                  "collateral_loss": 70.0,
+                  "eligible_collateral": 20030.0,
+                  "loss": 70.0,
+                  "nav": 20030.0,
+                  "nav_loss": 70.0,
+                  "scenario_id": 1
+                }
+              ],
+              "status": "SolventAndLiquid"
+            }
+          ]
+        }
+      },
+      "risk_currency": 0,
+      "schema_version": 1
+    },
+    "risk_configuration": {
+      "action_definitions": [],
+      "actual_execution": "INTEGRATION_PENDING_Q121_08_11_12",
+      "as_of": 10,
+      "currency_quantum": [
+        "0.01",
+        "0.01"
+      ],
+      "profiles": [
+        {
+          "account": 0,
+          "available_at": 0,
+          "collateral": [
+            {
+              "currency": 0,
+              "locked_eligible": false,
+              "mode": "marginal",
+              "tiers": [
+                {
+                  "factor": 1.0,
+                  "upper_bound": null
+                }
+              ]
+            },
+            {
+              "currency": 1,
+              "locked_eligible": false,
+              "mode": "marginal",
+              "tiers": [
+                {
+                  "factor": 1.0,
+                  "upper_bound": null
+                }
+              ]
+            }
+          ],
+          "effective_at": 0,
+          "margin": {
+            "initial_addon": 0.0,
+            "initial_floor": 0.0,
+            "initial_rate": 1.0,
+            "maintenance_addon": 0.0,
+            "maintenance_floor": 0.0,
+            "maintenance_rate": 0.8
+          },
+          "maximum_age_ns": 100,
+          "method": "scenario",
+          "profile_id": 7001,
+          "revision": 1
+        }
+      ],
+      "ranking": [
+        "priority ascending",
+        "maintenance deficit reduction descending",
+        "currency shortfall reduction descending",
+        "actual fee cost ascending",
+        "action ID ascending"
+      ],
+      "retry_budget": null,
+      "risk_currency": 0,
+      "scenario_ids": [
+        0,
+        1
+      ],
+      "schema_version": 1,
+      "source_role": "SUPPLIED_MODEL_NOT_VENUE_CERTIFICATE"
+    }
+  },
+  "stable_compact": {
+    "carry_events": 0,
+    "carry_rejected": 0,
+    "carry_shortfalls": 0,
+    "collateral_adjusted_value": 20100.0,
+    "financial_contract": "native_currency_v1",
+    "financial_status": "COMPLETE",
+    "lifecycle_status": "NOT_REQUESTED",
+    "nav": 20100.0,
+    "outstanding": [],
+    "performance_status": "UNAVAILABLE_WITHOUT_CANONICAL_ACCOUNT_RETURN_PANEL",
+    "risk": {
+      "actual": {
+        "flags": {
+          "borrow_recall_pending": false,
+          "currency_shortfall": false,
+          "margin_breach": false,
+          "negative_nav": false,
+          "settlement_pending": false,
+          "unavailable": false
+        },
+        "status": "SolventAndLiquid",
+        "units": [
+          {
+            "account": 0,
+            "currency_exposures": [
+              [
+                0,
+                20000.0
+              ],
+              [
+                1,
+                1.0
+              ]
+            ],
+            "currency_shortfall_risk_value": 0.0,
+            "eligible_collateral": 20100.0,
+            "factors": [],
+            "flags": {
+              "borrow_recall_pending": false,
+              "currency_shortfall": false,
+              "margin_breach": false,
+              "negative_nav": false,
+              "settlement_pending": false,
+              "unavailable": false
+            },
+            "gross_exposure": 400.0,
+            "initial_margin": 70.0,
+            "initial_shortfall": 0.0,
+            "issues": [],
+            "liquidity": [
+              {
+                "available_count": 2000000,
+                "currency": 0,
+                "due_outflow_count": 0,
+                "eligible_settled_inflow_count": 0,
+                "horizon": 10,
+                "liquidity_count": 2000000,
+                "locked_count": 0,
+                "recalled": false,
+                "reserved_count": 0,
+                "settlement_pending": false,
+                "shortfall_count": 0,
+                "shortfall_risk_value": 0.0
+              },
+              {
+                "available_count": 200,
+                "currency": 1,
+                "due_outflow_count": 0,
+                "eligible_settled_inflow_count": 0,
+                "horizon": 10,
+                "liquidity_count": 200,
+                "locked_count": 0,
+                "recalled": false,
+                "reserved_count": 0,
+                "settlement_pending": false,
+                "shortfall_count": 0,
+                "shortfall_risk_value": 0.0
+              }
+            ],
+            "maintenance_margin": 56.0,
+            "maintenance_shortfall": 0.0,
+            "method": "Scenario",
+            "nav": 20100.0,
+            "position_lots": [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                -2
+              ]
+            ],
+            "profile_id": 7001,
+            "profile_revision": 1,
+            "scenarios": [
+              {
+                "collateral_loss": 20.0,
+                "eligible_collateral": 20080.0,
+                "loss": 20.0,
+                "nav": 20080.0,
+                "nav_loss": 20.0,
+                "scenario_id": 0
+              },
+              {
+                "collateral_loss": 70.0,
+                "eligible_collateral": 20030.0,
+                "loss": 70.0,
+                "nav": 20030.0,
+                "nav_loss": 70.0,
+                "scenario_id": 1
+              }
+            ],
+            "status": "SolventAndLiquid"
+          }
+        ]
+      },
+      "adverse": [
+        {
+          "account": 0,
+          "flags": {
+            "borrow_recall_pending": false,
+            "currency_shortfall": false,
+            "margin_breach": false,
+            "negative_nav": false,
+            "settlement_pending": false,
+            "unavailable": false
+          },
+          "maximum_currency_shortfall_risk_value": 0.0,
+          "maximum_initial_shortfall": 0.0,
+          "maximum_maintenance_shortfall": 0.0,
+          "minimum_collateral": 20100.0,
+          "minimum_nav": 20100.0,
+          "status": "SolventAndLiquid"
+        }
+      ],
+      "as_of": 10,
+      "completion_paths": [
+        {
+          "completed_commitments": [],
+          "completed_mask": 0,
+          "rejection": null,
+          "snapshot": {
+            "flags": {
+              "borrow_recall_pending": false,
+              "currency_shortfall": false,
+              "margin_breach": false,
+              "negative_nav": false,
+              "settlement_pending": false,
+              "unavailable": false
+            },
+            "status": "SolventAndLiquid",
+            "units": [
+              {
+                "account": 0,
+                "currency_exposures": [
+                  [
+                    0,
+                    20000.0
+                  ],
+                  [
+                    1,
+                    1.0
+                  ]
+                ],
+                "currency_shortfall_risk_value": 0.0,
+                "eligible_collateral": 20100.0,
+                "factors": [],
+                "flags": {
+                  "borrow_recall_pending": false,
+                  "currency_shortfall": false,
+                  "margin_breach": false,
+                  "negative_nav": false,
+                  "settlement_pending": false,
+                  "unavailable": false
+                },
+                "gross_exposure": 400.0,
+                "initial_margin": 70.0,
+                "initial_shortfall": 0.0,
+                "issues": [],
+                "liquidity": [
+                  {
+                    "available_count": 2000000,
+                    "currency": 0,
+                    "due_outflow_count": 0,
+                    "eligible_settled_inflow_count": 0,
+                    "horizon": 10,
+                    "liquidity_count": 2000000,
+                    "locked_count": 0,
+                    "recalled": false,
+                    "reserved_count": 0,
+                    "settlement_pending": false,
+                    "shortfall_count": 0,
+                    "shortfall_risk_value": 0.0
+                  },
+                  {
+                    "available_count": 200,
+                    "currency": 1,
+                    "due_outflow_count": 0,
+                    "eligible_settled_inflow_count": 0,
+                    "horizon": 10,
+                    "liquidity_count": 200,
+                    "locked_count": 0,
+                    "recalled": false,
+                    "reserved_count": 0,
+                    "settlement_pending": false,
+                    "shortfall_count": 0,
+                    "shortfall_risk_value": 0.0
+                  }
+                ],
+                "maintenance_margin": 56.0,
+                "maintenance_shortfall": 0.0,
+                "method": "Scenario",
+                "nav": 20100.0,
+                "position_lots": [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    1,
+                    -2
+                  ]
+                ],
+                "profile_id": 7001,
+                "profile_revision": 1,
+                "scenarios": [
+                  {
+                    "collateral_loss": 20.0,
+                    "eligible_collateral": 20080.0,
+                    "loss": 20.0,
+                    "nav": 20080.0,
+                    "nav_loss": 20.0,
+                    "scenario_id": 0
+                  },
+                  {
+                    "collateral_loss": 70.0,
+                    "eligible_collateral": 20030.0,
+                    "loss": 70.0,
+                    "nav": 20030.0,
+                    "nav_loss": 70.0,
+                    "scenario_id": 1
+                  }
+                ],
+                "status": "SolventAndLiquid"
+              }
+            ]
+          }
+        }
+      ],
+      "execution_integration_pending": true,
+      "planner": {
+        "actions": [],
+        "attempted": 0,
+        "cancel_commitments": [],
+        "ranked_action_ids": [],
+        "restrict_new_risk": [],
+        "retry_budget": 0,
+        "status": "NotRequested"
+      },
+      "projected": {
+        "completed_commitments": [],
+        "completed_mask": 0,
+        "rejection": null,
+        "snapshot": {
+          "flags": {
+            "borrow_recall_pending": false,
+            "currency_shortfall": false,
+            "margin_breach": false,
+            "negative_nav": false,
+            "settlement_pending": false,
+            "unavailable": false
+          },
+          "status": "SolventAndLiquid",
+          "units": [
+            {
+              "account": 0,
+              "currency_exposures": [
+                [
+                  0,
+                  20000.0
+                ],
+                [
+                  1,
+                  1.0
+                ]
+              ],
+              "currency_shortfall_risk_value": 0.0,
+              "eligible_collateral": 20100.0,
+              "factors": [],
+              "flags": {
+                "borrow_recall_pending": false,
+                "currency_shortfall": false,
+                "margin_breach": false,
+                "negative_nav": false,
+                "settlement_pending": false,
+                "unavailable": false
+              },
+              "gross_exposure": 400.0,
+              "initial_margin": 70.0,
+              "initial_shortfall": 0.0,
+              "issues": [],
+              "liquidity": [
+                {
+                  "available_count": 2000000,
+                  "currency": 0,
+                  "due_outflow_count": 0,
+                  "eligible_settled_inflow_count": 0,
+                  "horizon": 10,
+                  "liquidity_count": 2000000,
+                  "locked_count": 0,
+                  "recalled": false,
+                  "reserved_count": 0,
+                  "settlement_pending": false,
+                  "shortfall_count": 0,
+                  "shortfall_risk_value": 0.0
+                },
+                {
+                  "available_count": 200,
+                  "currency": 1,
+                  "due_outflow_count": 0,
+                  "eligible_settled_inflow_count": 0,
+                  "horizon": 10,
+                  "liquidity_count": 200,
+                  "locked_count": 0,
+                  "recalled": false,
+                  "reserved_count": 0,
+                  "settlement_pending": false,
+                  "shortfall_count": 0,
+                  "shortfall_risk_value": 0.0
+                }
+              ],
+              "maintenance_margin": 56.0,
+              "maintenance_shortfall": 0.0,
+              "method": "Scenario",
+              "nav": 20100.0,
+              "position_lots": [
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  -2
+                ]
+              ],
+              "profile_id": 7001,
+              "profile_revision": 1,
+              "scenarios": [
+                {
+                  "collateral_loss": 20.0,
+                  "eligible_collateral": 20080.0,
+                  "loss": 20.0,
+                  "nav": 20080.0,
+                  "nav_loss": 20.0,
+                  "scenario_id": 0
+                },
+                {
+                  "collateral_loss": 70.0,
+                  "eligible_collateral": 20030.0,
+                  "loss": 70.0,
+                  "nav": 20030.0,
+                  "nav_loss": 70.0,
+                  "scenario_id": 1
+                }
+              ],
+              "status": "SolventAndLiquid"
+            }
+          ]
+        }
+      },
+      "risk_currency": 0,
+      "schema_version": 1
+    },
+    "risk_configuration": {
+      "action_definitions": [],
+      "actual_execution": "INTEGRATION_PENDING_Q121_08_11_12",
+      "as_of": 10,
+      "currency_quantum": [
+        "0.01",
+        "0.01"
+      ],
+      "profiles": [
+        {
+          "account": 0,
+          "available_at": 0,
+          "collateral": [
+            {
+              "currency": 0,
+              "locked_eligible": false,
+              "mode": "marginal",
+              "tiers": [
+                {
+                  "factor": 1.0,
+                  "upper_bound": null
+                }
+              ]
+            },
+            {
+              "currency": 1,
+              "locked_eligible": false,
+              "mode": "marginal",
+              "tiers": [
+                {
+                  "factor": 1.0,
+                  "upper_bound": null
+                }
+              ]
+            }
+          ],
+          "effective_at": 0,
+          "margin": {
+            "initial_addon": 0.0,
+            "initial_floor": 0.0,
+            "initial_rate": 1.0,
+            "maintenance_addon": 0.0,
+            "maintenance_floor": 0.0,
+            "maintenance_rate": 0.8
+          },
+          "maximum_age_ns": 100,
+          "method": "scenario",
+          "profile_id": 7001,
+          "revision": 1
+        }
+      ],
+      "ranking": [
+        "priority ascending",
+        "maintenance deficit reduction descending",
+        "currency shortfall reduction descending",
+        "actual fee cost ascending",
+        "action ID ascending"
+      ],
+      "retry_budget": null,
+      "risk_currency": 0,
+      "scenario_ids": [
+        0,
+        1
+      ],
+      "schema_version": 1,
+      "source_role": "SUPPLIED_MODEL_NOT_VENUE_CERTIFICATE"
+    }
+  },
+  "stable_score": {
+    "carry_events": 0,
+    "carry_rejected": 0,
+    "carry_shortfalls": 0,
+    "collateral_adjusted_value": 20100.0,
+    "financial_contract": "native_currency_v1",
+    "financial_status": "COMPLETE",
+    "lifecycle_status": "NOT_REQUESTED",
+    "nav": 20100.0,
+    "outstanding": [],
+    "performance_status": "UNAVAILABLE_WITHOUT_CANONICAL_ACCOUNT_RETURN_PANEL",
+    "risk": {
+      "actual": {
+        "flags": {
+          "borrow_recall_pending": false,
+          "currency_shortfall": false,
+          "margin_breach": false,
+          "negative_nav": false,
+          "settlement_pending": false,
+          "unavailable": false
+        },
+        "status": "SolventAndLiquid",
+        "units": [
+          {
+            "account": 0,
+            "currency_exposures": [
+              [
+                0,
+                20000.0
+              ],
+              [
+                1,
+                1.0
+              ]
+            ],
+            "currency_shortfall_risk_value": 0.0,
+            "eligible_collateral": 20100.0,
+            "factors": [],
+            "flags": {
+              "borrow_recall_pending": false,
+              "currency_shortfall": false,
+              "margin_breach": false,
+              "negative_nav": false,
+              "settlement_pending": false,
+              "unavailable": false
+            },
+            "gross_exposure": 400.0,
+            "initial_margin": 70.0,
+            "initial_shortfall": 0.0,
+            "issues": [],
+            "liquidity": [
+              {
+                "available_count": 2000000,
+                "currency": 0,
+                "due_outflow_count": 0,
+                "eligible_settled_inflow_count": 0,
+                "horizon": 10,
+                "liquidity_count": 2000000,
+                "locked_count": 0,
+                "recalled": false,
+                "reserved_count": 0,
+                "settlement_pending": false,
+                "shortfall_count": 0,
+                "shortfall_risk_value": 0.0
+              },
+              {
+                "available_count": 200,
+                "currency": 1,
+                "due_outflow_count": 0,
+                "eligible_settled_inflow_count": 0,
+                "horizon": 10,
+                "liquidity_count": 200,
+                "locked_count": 0,
+                "recalled": false,
+                "reserved_count": 0,
+                "settlement_pending": false,
+                "shortfall_count": 0,
+                "shortfall_risk_value": 0.0
+              }
+            ],
+            "maintenance_margin": 56.0,
+            "maintenance_shortfall": 0.0,
+            "method": "Scenario",
+            "nav": 20100.0,
+            "position_lots": [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                -2
+              ]
+            ],
+            "profile_id": 7001,
+            "profile_revision": 1,
+            "scenarios": [
+              {
+                "collateral_loss": 20.0,
+                "eligible_collateral": 20080.0,
+                "loss": 20.0,
+                "nav": 20080.0,
+                "nav_loss": 20.0,
+                "scenario_id": 0
+              },
+              {
+                "collateral_loss": 70.0,
+                "eligible_collateral": 20030.0,
+                "loss": 70.0,
+                "nav": 20030.0,
+                "nav_loss": 70.0,
+                "scenario_id": 1
+              }
+            ],
+            "status": "SolventAndLiquid"
+          }
+        ]
+      },
+      "adverse": [
+        {
+          "account": 0,
+          "flags": {
+            "borrow_recall_pending": false,
+            "currency_shortfall": false,
+            "margin_breach": false,
+            "negative_nav": false,
+            "settlement_pending": false,
+            "unavailable": false
+          },
+          "maximum_currency_shortfall_risk_value": 0.0,
+          "maximum_initial_shortfall": 0.0,
+          "maximum_maintenance_shortfall": 0.0,
+          "minimum_collateral": 20100.0,
+          "minimum_nav": 20100.0,
+          "status": "SolventAndLiquid"
+        }
+      ],
+      "as_of": 10,
+      "completion_paths": [
+        {
+          "completed_commitments": [],
+          "completed_mask": 0,
+          "rejection": null,
+          "snapshot": {
+            "flags": {
+              "borrow_recall_pending": false,
+              "currency_shortfall": false,
+              "margin_breach": false,
+              "negative_nav": false,
+              "settlement_pending": false,
+              "unavailable": false
+            },
+            "status": "SolventAndLiquid",
+            "units": [
+              {
+                "account": 0,
+                "currency_exposures": [
+                  [
+                    0,
+                    20000.0
+                  ],
+                  [
+                    1,
+                    1.0
+                  ]
+                ],
+                "currency_shortfall_risk_value": 0.0,
+                "eligible_collateral": 20100.0,
+                "factors": [],
+                "flags": {
+                  "borrow_recall_pending": false,
+                  "currency_shortfall": false,
+                  "margin_breach": false,
+                  "negative_nav": false,
+                  "settlement_pending": false,
+                  "unavailable": false
+                },
+                "gross_exposure": 400.0,
+                "initial_margin": 70.0,
+                "initial_shortfall": 0.0,
+                "issues": [],
+                "liquidity": [
+                  {
+                    "available_count": 2000000,
+                    "currency": 0,
+                    "due_outflow_count": 0,
+                    "eligible_settled_inflow_count": 0,
+                    "horizon": 10,
+                    "liquidity_count": 2000000,
+                    "locked_count": 0,
+                    "recalled": false,
+                    "reserved_count": 0,
+                    "settlement_pending": false,
+                    "shortfall_count": 0,
+                    "shortfall_risk_value": 0.0
+                  },
+                  {
+                    "available_count": 200,
+                    "currency": 1,
+                    "due_outflow_count": 0,
+                    "eligible_settled_inflow_count": 0,
+                    "horizon": 10,
+                    "liquidity_count": 200,
+                    "locked_count": 0,
+                    "recalled": false,
+                    "reserved_count": 0,
+                    "settlement_pending": false,
+                    "shortfall_count": 0,
+                    "shortfall_risk_value": 0.0
+                  }
+                ],
+                "maintenance_margin": 56.0,
+                "maintenance_shortfall": 0.0,
+                "method": "Scenario",
+                "nav": 20100.0,
+                "position_lots": [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    1,
+                    -2
+                  ]
+                ],
+                "profile_id": 7001,
+                "profile_revision": 1,
+                "scenarios": [
+                  {
+                    "collateral_loss": 20.0,
+                    "eligible_collateral": 20080.0,
+                    "loss": 20.0,
+                    "nav": 20080.0,
+                    "nav_loss": 20.0,
+                    "scenario_id": 0
+                  },
+                  {
+                    "collateral_loss": 70.0,
+                    "eligible_collateral": 20030.0,
+                    "loss": 70.0,
+                    "nav": 20030.0,
+                    "nav_loss": 70.0,
+                    "scenario_id": 1
+                  }
+                ],
+                "status": "SolventAndLiquid"
+              }
+            ]
+          }
+        }
+      ],
+      "execution_integration_pending": true,
+      "planner": {
+        "actions": [],
+        "attempted": 0,
+        "cancel_commitments": [],
+        "ranked_action_ids": [],
+        "restrict_new_risk": [],
+        "retry_budget": 0,
+        "status": "NotRequested"
+      },
+      "projected": {
+        "completed_commitments": [],
+        "completed_mask": 0,
+        "rejection": null,
+        "snapshot": {
+          "flags": {
+            "borrow_recall_pending": false,
+            "currency_shortfall": false,
+            "margin_breach": false,
+            "negative_nav": false,
+            "settlement_pending": false,
+            "unavailable": false
+          },
+          "status": "SolventAndLiquid",
+          "units": [
+            {
+              "account": 0,
+              "currency_exposures": [
+                [
+                  0,
+                  20000.0
+                ],
+                [
+                  1,
+                  1.0
+                ]
+              ],
+              "currency_shortfall_risk_value": 0.0,
+              "eligible_collateral": 20100.0,
+              "factors": [],
+              "flags": {
+                "borrow_recall_pending": false,
+                "currency_shortfall": false,
+                "margin_breach": false,
+                "negative_nav": false,
+                "settlement_pending": false,
+                "unavailable": false
+              },
+              "gross_exposure": 400.0,
+              "initial_margin": 70.0,
+              "initial_shortfall": 0.0,
+              "issues": [],
+              "liquidity": [
+                {
+                  "available_count": 2000000,
+                  "currency": 0,
+                  "due_outflow_count": 0,
+                  "eligible_settled_inflow_count": 0,
+                  "horizon": 10,
+                  "liquidity_count": 2000000,
+                  "locked_count": 0,
+                  "recalled": false,
+                  "reserved_count": 0,
+                  "settlement_pending": false,
+                  "shortfall_count": 0,
+                  "shortfall_risk_value": 0.0
+                },
+                {
+                  "available_count": 200,
+                  "currency": 1,
+                  "due_outflow_count": 0,
+                  "eligible_settled_inflow_count": 0,
+                  "horizon": 10,
+                  "liquidity_count": 200,
+                  "locked_count": 0,
+                  "recalled": false,
+                  "reserved_count": 0,
+                  "settlement_pending": false,
+                  "shortfall_count": 0,
+                  "shortfall_risk_value": 0.0
+                }
+              ],
+              "maintenance_margin": 56.0,
+              "maintenance_shortfall": 0.0,
+              "method": "Scenario",
+              "nav": 20100.0,
+              "position_lots": [
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  -2
+                ]
+              ],
+              "profile_id": 7001,
+              "profile_revision": 1,
+              "scenarios": [
+                {
+                  "collateral_loss": 20.0,
+                  "eligible_collateral": 20080.0,
+                  "loss": 20.0,
+                  "nav": 20080.0,
+                  "nav_loss": 20.0,
+                  "scenario_id": 0
+                },
+                {
+                  "collateral_loss": 70.0,
+                  "eligible_collateral": 20030.0,
+                  "loss": 70.0,
+                  "nav": 20030.0,
+                  "nav_loss": 70.0,
+                  "scenario_id": 1
+                }
+              ],
+              "status": "SolventAndLiquid"
+            }
+          ]
+        }
+      },
+      "risk_currency": 0,
+      "schema_version": 1
+    },
+    "risk_configuration": {
+      "action_definitions": [],
+      "actual_execution": "INTEGRATION_PENDING_Q121_08_11_12",
+      "as_of": 10,
+      "currency_quantum": [
+        "0.01",
+        "0.01"
+      ],
+      "profiles": [
+        {
+          "account": 0,
+          "available_at": 0,
+          "collateral": [
+            {
+              "currency": 0,
+              "locked_eligible": false,
+              "mode": "marginal",
+              "tiers": [
+                {
+                  "factor": 1.0,
+                  "upper_bound": null
+                }
+              ]
+            },
+            {
+              "currency": 1,
+              "locked_eligible": false,
+              "mode": "marginal",
+              "tiers": [
+                {
+                  "factor": 1.0,
+                  "upper_bound": null
+                }
+              ]
+            }
+          ],
+          "effective_at": 0,
+          "margin": {
+            "initial_addon": 0.0,
+            "initial_floor": 0.0,
+            "initial_rate": 1.0,
+            "maintenance_addon": 0.0,
+            "maintenance_floor": 0.0,
+            "maintenance_rate": 0.8
+          },
+          "maximum_age_ns": 100,
+          "method": "scenario",
+          "profile_id": 7001,
+          "revision": 1
+        }
+      ],
+      "ranking": [
+        "priority ascending",
+        "maintenance deficit reduction descending",
+        "currency shortfall reduction descending",
+        "actual fee cost ascending",
+        "action ID ascending"
+      ],
+      "retry_budget": null,
+      "risk_currency": 0,
+      "scenario_ids": [
+        0,
+        1
+      ],
+      "schema_version": 1,
+      "source_role": "SUPPLIED_MODEL_NOT_VENUE_CERTIFICATE"
+    }
+  }
+}

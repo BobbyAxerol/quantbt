@@ -40130,7 +40130,10 @@ original cost misses retained and optimization owner-deferred. Q121-05 has scope
 local lifecycle/funding qualification; mixed carry/matching integration remains
 explicitly downstream, not public promotion. Q121-06 has local supplied-product
 financial qualification with baseline validator/operational limits retained for
-owner review, not unconditional all-route PASS. Q121-07..16 NOT_STARTED /
+owner review, not unconditional all-route PASS. Q121-07 fixed-snapshot risk is
+locally qualified with final-source receipts and cleanup. Owner-approved08/09
+remain sequential:08 is next;09 waits for08's exit gate.
+Q121-10..16 NOT_STARTED /
 APPROVAL_PENDING. Foundation approval is not later-domain promotion.
 **Original planning checkpoint:** PLAN_WRITTEN / PHASE_APPROVALS_PENDING /
 IMPLEMENTATION_NOT_STARTED (historical, superseded by the current phase map).
@@ -40195,9 +40198,9 @@ foundation tests do not advance a later financial-domain row to PASS.
 | [Q121-04](#q121-04) | Account ledger, valuation, reservations and FillReplay | 02,03 | PHASE_REVIEW_READY |
 | [Q121-05](#q121-05) | Funding, borrowing, yield, conversions and transfers | 03,04 | LOCAL_FINANCIAL_QUALIFIED / W06_MIXED_INTEGRATION_PENDING |
 | [Q121-06](#q121-06) | Product lifecycle, settlement and options exposure | 02,04,05 | LOCAL_FINANCIAL_QUALIFIED / OWNER_REVIEW_READY / LEGACY_GATE16_PENDING |
-| [Q121-07](#q121-07) | Margin, collateral, currency liquidity and risk actions | 04,05,06 | NOT_STARTED |
-| [Q121-08](#q121-08) | Orders, acceptance, TIF and actual feedback | 03,04,06,07 | NOT_STARTED |
-| [Q121-09](#q121-09) | Liquidity, queue, latency and matching costs | 02,03,08 | NOT_STARTED |
+| [Q121-07](#q121-07) | Margin, collateral, currency liquidity and risk actions | 04,05,06 | LOCAL_FIXED_SNAPSHOT_RISK_QUALIFIED / EXECUTION_INTEGRATION_PENDING_08_11_12 |
+| [Q121-08](#q121-08) | Orders, acceptance, TIF and actual feedback | 03,04,06,07 | OWNER_APPROVED_QUEUED |
+| [Q121-09](#q121-09) | Liquidity, queue, latency and matching costs | 02,03,08 | OWNER_APPROVED_QUEUED |
 | [Q121-10](#q121-10) | BBO, bracket/OCO, trailing, chase, iceberg and TWAP | 08,09 | NOT_STARTED |
 | [Q121-11](#q121-11) | Multi-leg graph, commitments, spread and RFQ | 04,05,06,07,08,09,10 | NOT_STARTED |
 | [Q121-12](#q121-12) | Arbitrage-family and public-route conformance | 05,06,07,08,09,10,11 | NOT_STARTED |
@@ -41232,8 +41235,8 @@ evidence/readers. No forced migration into an unsupported convention or release.
 <a id="q121-07"></a>
 ### Phase Q121-07 - Margin, Collateral, Currency Liquidity And Liquidation Policy
 
-**Status:** IN_PROGRESS / OWNER_APPROVED_07_THROUGH_09_SEQUENTIAL /
-REGISTRATION_FROZEN / TESTS_NOT_RUN / NO_CAPABILITY_PROMOTED.
+**Status:** LOCAL_FIXED_SNAPSHOT_RISK_QUALIFIED / CLEANUP_PASS /
+ACTUAL_EXECUTION_INTEGRATION_PENDING_08_11_12 / NO_PUBLIC_PROMOTION.
 **Current Admission:** owner approved07, then08, then09 with dependency gates;
 08/09 remain queued until the preceding gate passes. Frozen arithmetic and
 resource/test admission are in [ADR007](../docs/adr/ADR-Q121-007-risk-liquidity-and-planning.md)
@@ -41282,7 +41285,8 @@ testing; no favorable correlation assumption or wider tolerance after a failure.
 
 **Tests / Acceptance:** guide T11..15/T58..60/T64;
 E121-19/27/28/29/30/44; R121-09 and issue71B. V1.4 HDA-05/06/07/14/16,
-LEG-09, ATM-06 and CAU-07. Numerical expectations remain planned, not measured.
+LEG-09, ATM-06 and CAU-07. These were registered expectations before execution;
+current measured outcomes and downstream limits are in the exit review below.
 - Equal opposite linear positions on the same common price path have zero
   ideal price PnL, not necessarily zero required margin/cost/carry. An independent
   basis/FX/collateral shock can create real loss and must remain visible.
@@ -41328,12 +41332,47 @@ profile provenance, three evidence axes, chart view scope and pending integratio
 planner and fixture/cache commits; explicit profile/version switches, no silent
 PM-to-gross fallback or historical-fact rewrites. No remote/live/release action.
 
+**Current Journal / Exit Review - 2026-11-06, Asia/Saigon:** owner-approved07
+scope is complete;08 is already approved next,09 remains queued behind08.
+[Full report](../docs/upgrades/q121-07/phase-report.md),
+[strict JSON](../docs/upgrades/q121-07/phase-report.json),
+[coverage](../docs/upgrades/q121-07/acceptance_coverage_matrix.json),
+[risk contracts](../docs/upgrades/q121-07/risk_contracts.md) and
+[cleanup](../docs/maintenance/Q121_07_CLEANUP.md) carry the exact scope.
+Shared Rust financial authority owns snapshot/preview/collateral/scenarios/
+liquidity/planning; one existing public financial request call returns typed
+read-only values and cold explanations. Final current-source565 financial/risk
+Python cases (202 new risk cases),1,307 affected regression cases and282 Rust
+cases pass, with no skipped cases in those executed suites. Three known inherited
+tests remain explicitly deselected/non-PASS, not waived into release evidence.
+Four runtime gaps were reproduced and fixed: direct commitment/account mismatch,
+new-borrow IM deficit, fee-only rebate falsely ranked as hedge, and zero-cash-fill
+foreign-reservation release. Failed receipts and corrected invalid fixture
+attempts remain; no estimator/threshold/tolerance was loosened. The threaded
+process-tree RSS observer was corrected and the final suites requalified; old
+undercounted samples are not resource certificates.
+
+The exact local CPython3.12 candidate wheel SHA256 is
+`40bd00866f8f30358fea6692689fba0b0afeb33a2bb242481d14e6625a9c38b0`;
+source Python plus unpacked native proof is not installed/remote/public proof.
+Fresh tiny public snapshots measured p50 0.121–0.223ms and p95 0.154–0.250ms,
+not a WFO or old/new speed claim. Actual/projected/adverse state, factor bands,
+unknown intervals, per-currency counts, profile/tier definitions and action
+priority/cost/rejection are inspectable. Cleanup checked148 host PIDs and893
+protected hashes, recovered802,238,464bytes and left16,032,440,320bytes available;
+all exact wheels/logs/failures and prior/private inputs remain. No known unresolved
+in-scope correctness defect remains; historical venue PM and full order/financing/
+liquidation integration remain explicit downstream limits. Q121-03 performance
+NOT_MET and gate16 inherited validators remain unchanged. No push/CI/version/
+release or unrelated service action occurred.
+
 ---
 
 <a id="q121-08"></a>
 ### Phase Q121-08 - Order Lifecycle, Acceptance, TIF And Actual Feedback
 
-**Status:** NOT_STARTED / APPROVAL_PENDING / TESTS_NOT_RUN / NO_CAPABILITY_PROMOTED.
+**Status:** OWNER_APPROVED_QUEUED / NOT_STARTED / WAITING_Q121_07_GATE /
+TESTS_NOT_RUN / NO_CAPABILITY_PROMOTED.
 **Goal:** correctly transform submitted commands into accepted revisions,
 actual fills, remaining resources and actor-eligible feedback through existing
 order/account authority, not requested quantity or optimistic adapter simulation.
@@ -41431,7 +41470,8 @@ or alter user alpha. No automatic push, merge, publication or live order.
 <a id="q121-09"></a>
 ### Phase Q121-09 - Liquidity, Queue, Latency and Fill/Slippage Models
 
-**Status:** NOT_STARTED / APPROVAL_PENDING / TESTS_NOT_RUN / NO_CAPABILITY_PROMOTED.
+**Status:** OWNER_APPROVED_QUEUED / NOT_STARTED / WAITING_Q121_08_GATE /
+TESTS_NOT_RUN / NO_CAPABILITY_PROMOTED.
 **Goal:** Reuse or extend fill-model contracts to measure completion and size effects without inventing order-book history from OHLCV.
 Keep fast deterministic execution first-class, with distinct L1, L2 and synthetic-depth fidelity and evidence scopes.
 

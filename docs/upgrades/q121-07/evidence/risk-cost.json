@@ -1,0 +1,20 @@
+{
+  "child_high_water_rss_bytes": 212176896,
+  "command": [
+    "/root/bobby/pool_alpha/.venv/bin/python",
+    "tools/q121_runtime/risk_measure.py"
+  ],
+  "exit_code": 0,
+  "log_sha256": "4ad19cb801668bf295df609a2fc0273d36db23d957610548055d1a6e69b75f5a",
+  "observed_scratch_peak_bytes": 801107968,
+  "observed_tree_peak_rss_bytes": 208908288,
+  "publication": "NOT_AUTHORIZED",
+  "schema": "quantbt.q12107.command.v1",
+  "single_owner_lock": ".maturin/q121-runtime-owner.lock",
+  "source_pins_sha256": "2865f409c10bce7ea6c91d91044509d7b6af4c73daeafe717361cb9f1905ed89",
+  "source_scope": "RUST_PYTHON_TESTS_TOOLS",
+  "source_unchanged": true,
+  "status": "PASS",
+  "stop_reason": null,
+  "wall_seconds": 2.636650640051812
+}

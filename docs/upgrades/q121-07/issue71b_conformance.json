@@ -1,0 +1,9 @@
+{
+  "schema": "quantbt.q12107.issue71b.v1",
+  "status": "PASS_JOINT_FIXED_STATE_MODEL_CONFORMANCE",
+  "contract": "equal/opposite positions on same joint path, then independent basis shock",
+  "expected": {"common_path_price_loss": 0, "basis_shock_price_loss": 20, "initial_margin_with_declared_floor_addon": 32, "maintenance_margin": 21},
+  "public_test": "tests/risk_q12107/test_scenarios_and_paths.py::test_joint_opposites_cancel_common_path_but_not_independent_basis_shock",
+  "proof": ".maturin/q121-07/attempt-001/native-final-v3.xml",
+  "claims_not_allowed": ["risk-free real hedge", "zero margin by default", "independent OHLC extrema as realized liquidation", "historical venue PM or GitHub issue closure"]
+}

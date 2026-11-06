@@ -1,0 +1,9 @@
+{
+  "schema": "quantbt.q12107.data_delta.v1",
+  "local_conformance": "complete on public synthetic snapshots and supplied profile/scenario inputs",
+  "missing_for_venue_exact": ["authorized dated collateral eligibility and tiers", "venue account/netting mode and risk-unit merge rules", "IM/MM scenario/offset/addon reference fixtures", "actual account-specific borrowing capacity and recall rules", "matching and liquidation execution evidence"],
+  "source_owner": "historical-data companion, not native risk runtime",
+  "downloads_or_private_calls_made": false,
+  "engine_network_io": false,
+  "affected_claim": "historical venue portfolio-margin/execution exactness unavailable, no gross fallback"
+}

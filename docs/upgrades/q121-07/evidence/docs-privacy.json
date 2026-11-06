@@ -1,0 +1,17 @@
+{
+  "links": [],
+  "pins": {
+    "docs/adr/ADR-Q121-007-risk-liquidity-and-planning.md": "a9096d54b70f474939eb1b67d9e957c91552f9d0b08a24657ca59650ebb5f5db",
+    "docs/maintenance/Q121_07_CLEANUP.md": "b77febd8ed769c6493c98e280c21f44f2b6fd581f7c7c4d89878d20b28e61859",
+    "docs/upgrades/q121-07/liquidation_policy.md": "cdfca4b54d93619db5f4604fc41dccf2bba7373dd403fd9cfd7da3df34c2b49c",
+    "docs/upgrades/q121-07/phase-report.md": "e8f5ac5adb2d160529f8c4e4b2f4c9061dc3c6779100ccb8c7d1b5395e071864",
+    "docs/upgrades/q121-07/risk_contracts.md": "0f039ad688bbf4aa5e7d323d8871e7d5e5ff8fd4b415916e2f1ea5ed1d73165d",
+    "docs/upgrades/q121-07/venue_profile_evidence_gaps.md": "bc84bf9590766da43e8df49c449c81485b811a3d1bdbc434284536176a84d9eb",
+    "upgrade/QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md": "436752f1b60877f24bfe8453b9e99f9abdf34bade345839b4cb7ab3f633955bc",
+    "upgrade/implement.md": "16f0f09b5cff4b197f27d28bcc8cb8a9927dae056b19ece69c9e065764b3f4a4"
+  },
+  "privacy": [],
+  "schema": "quantbt.q12107.docs_privacy.v1",
+  "source_unchanged": true,
+  "status": "PASS"
+}

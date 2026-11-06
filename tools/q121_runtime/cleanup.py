@@ -71,6 +71,12 @@ def main():
     args = parser.parse_args()
     global LANE
     LANE = ROOT / ".maturin" / args.phase / "attempt-001"
+    delegates = None
+    if args.phase == "q121-07":
+        registry = json.loads((ROOT/"docs/upgrades/q121-07/delegate_registry.json").read_text())
+        if any(row["status"] != "CLOSED" for row in registry["delegates"]):
+            raise ValueError("phase delegates must be terminal and closed before cleanup")
+        delegates = [row["id"] for row in registry["delegates"]]
     if (LANE/"cleanup.json").exists(): raise ValueError("cleanup receipt exists; do not overwrite")
     names = NAMES if args.phase == "q121-03" else ("cargo", "pytest", "numba", "hypothesis", "native-import", "native-import-v2", "native-import-v3", "native-import-v4")
     roots = [LANE/"scratch"/name for name in names]
@@ -103,7 +109,7 @@ def main():
         "after_free_inodes": after.f_favail,
         "status": "PASS" if args.execute and not mismatches and not busy else "NOT_EXECUTED_OR_FAILED",
         "preserved": "all source, artifacts, receipts, existing environments/offline libraries, private data and unrelated services",
-        "delegates_closed": (["01a1acb2-1be2-7740-845a-94c954a69a69", "01a1acb2-1c50-73a0-881b-d4eb07d917aa"] if args.phase == "q121-03"
+        "delegates_closed": delegates if delegates is not None else (["01a1acb2-1be2-7740-845a-94c954a69a69", "01a1acb2-1c50-73a0-881b-d4eb07d917aa"] if args.phase == "q121-03"
             else (["01a1ad39-1fa4-7070-b465-6e2018d6e6d0"] if args.phase == "q121-04"
                 else (["01a1add8-8457-77a2-8c80-4dca1a78d0ea", "01a1add8-84fc-79e2-9674-295aeeb1aa93", "01a1ae05-06b5-7ae1-8b93-97bfab72f267"] if args.phase=="q121-05"
                     else ["01a1ae35-30c9-7871-aa51-ebb83a6f6993", "01a1ae39-477d-72b3-b88b-1d348d3711c9", "01a1ae5c-d2c6-7ed3-afc5-b9fcba4c2254"]))),

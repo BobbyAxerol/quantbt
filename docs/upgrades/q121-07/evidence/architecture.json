@@ -1,0 +1,21 @@
+{
+  "child_high_water_rss_bytes": 19087360,
+  "command": [
+    "/root/bobby/pool_alpha/.venv/bin/python",
+    "-B",
+    "tools/check_module_architecture.py"
+  ],
+  "exit_code": 0,
+  "log_sha256": "4ad282d45a23c171cf9ae7baebfaa86e70ab5ba4896a484643f27a6edb92c344",
+  "observed_scratch_peak_bytes": 801107968,
+  "observed_tree_peak_rss_bytes": 16482304,
+  "publication": "NOT_AUTHORIZED",
+  "schema": "quantbt.q12107.command.v1",
+  "single_owner_lock": ".maturin/q121-runtime-owner.lock",
+  "source_pins_sha256": "2865f409c10bce7ea6c91d91044509d7b6af4c73daeafe717361cb9f1905ed89",
+  "source_scope": "RUST_PYTHON_TESTS_TOOLS",
+  "source_unchanged": true,
+  "status": "PASS",
+  "stop_reason": null,
+  "wall_seconds": 0.4287190409959294
+}
