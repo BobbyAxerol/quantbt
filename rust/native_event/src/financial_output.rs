@@ -69,6 +69,27 @@ pub struct FinancialReplayOutputCore {
     pub carry_outstanding: Vec<String>,
     carry_trace: Vec<i64>,
     carry_liquidity: Vec<i64>,
+    pub(crate) product_trace_meta: Vec<i64>,
+    pub(crate) product_trace_basis: Vec<f64>,
+    pub(crate) product_claims: Vec<i64>,
+    pub(crate) product_basis_keys: Vec<u32>,
+    pub(crate) product_trade_basis: Vec<f64>,
+    pub(crate) product_risk_meta: Vec<i64>,
+    pub(crate) product_risk_values: Vec<f64>,
+    pub(crate) product_risk_valid: Vec<bool>,
+    pub(crate) product_scenario_ids: Vec<u64>,
+    pub(crate) product_scenario_values: Vec<f64>,
+    pub(crate) product_scenario_valid: Vec<bool>,
+    #[pyo3(get)]
+    pub product_status: Vec<String>,
+    pub(crate) product_profile_meta: Vec<i64>,
+    pub(crate) product_profile_strike: Vec<f64>,
+    #[pyo3(get)]
+    pub product_risk_as_of: Option<i64>,
+    #[pyo3(get)]
+    pub product_risk_event_id: Option<u64>,
+    #[pyo3(get)]
+    pub product_risk_base_nav: Option<f64>,
 }
 
 impl FinancialReplayOutputCore {
@@ -118,6 +139,10 @@ impl FinancialReplayOutputCore {
             transfer_claims: Vec::new(),
             carry_visited:0,carry_observations:0,carry_shortfalls:0,carry_rejected:0,carry_pending_events:0,
             lifecycle_status:"NOT_REQUESTED",carry_outstanding:Vec::new(),carry_trace:Vec::new(),carry_liquidity:Vec::new(),
+            product_trace_meta:vec![],product_trace_basis:vec![],product_claims:vec![],product_basis_keys:vec![],product_trade_basis:vec![],
+            product_risk_meta:vec![],product_risk_values:vec![],product_risk_valid:vec![],product_scenario_ids:vec![],product_scenario_values:vec![],product_scenario_valid:vec![],product_status:vec![],
+            product_risk_as_of:None,product_risk_event_id:None,product_risk_base_nav:None,
+            product_profile_meta:vec![],product_profile_strike:vec![],
         };
         if let Some(valuation) = valuation {
             for (id, nav) in &valuation.accounts {
@@ -215,6 +240,7 @@ impl FinancialReplayOutputCore {
     }
 
     pub(crate) fn attach_carry(&mut self, report:CarryReportV1, ladder:Vec<LiquidityPointV1>) {
+        self.attach_product(&report.product_state,&report.product_trace);
         self.carry_visited=report.visited;
         self.carry_observations=report.observations;
         self.carry_shortfalls=report.shortfalls;
@@ -237,6 +263,19 @@ impl FinancialReplayOutputCore {
 impl FinancialReplayOutputCore {
     #[getter]
     fn carry_trace<'py>(&self,py:Python<'py>)->Bound<'py,PyArray1<i64>> {readonly(py,self.carry_trace.clone())}
+    #[getter] fn product_trace_metadata<'py>(&self,py:Python<'py>)->Bound<'py,PyArray1<i64>> {readonly(py,self.product_trace_meta.clone())}
+    #[getter] fn product_trace_basis<'py>(&self,py:Python<'py>)->Bound<'py,PyArray1<f64>> {readonly(py,self.product_trace_basis.clone())}
+    #[getter] fn product_pending_claims<'py>(&self,py:Python<'py>)->Bound<'py,PyArray1<i64>> {readonly(py,self.product_claims.clone())}
+    #[getter] fn product_basis_keys<'py>(&self,py:Python<'py>)->Bound<'py,PyArray1<u32>> {readonly(py,self.product_basis_keys.clone())}
+    #[getter] fn product_trade_basis<'py>(&self,py:Python<'py>)->Bound<'py,PyArray1<f64>> {readonly(py,self.product_trade_basis.clone())}
+    #[getter] fn product_risk_metadata<'py>(&self,py:Python<'py>)->Bound<'py,PyArray1<i64>> {readonly(py,self.product_risk_meta.clone())}
+    #[getter] fn product_risk_values<'py>(&self,py:Python<'py>)->Bound<'py,PyArray1<f64>> {readonly(py,self.product_risk_values.clone())}
+    #[getter] fn product_risk_valid<'py>(&self,py:Python<'py>)->Bound<'py,PyArray1<bool>> {readonly(py,self.product_risk_valid.clone())}
+    #[getter] fn product_profile_metadata<'py>(&self,py:Python<'py>)->Bound<'py,PyArray1<i64>> {readonly(py,self.product_profile_meta.clone())}
+    #[getter] fn product_profile_strike<'py>(&self,py:Python<'py>)->Bound<'py,PyArray1<f64>> {readonly(py,self.product_profile_strike.clone())}
+    #[getter] fn product_scenario_ids<'py>(&self,py:Python<'py>)->Bound<'py,PyArray1<u64>> {readonly(py,self.product_scenario_ids.clone())}
+    #[getter] fn product_scenario_values<'py>(&self,py:Python<'py>)->Bound<'py,PyArray1<f64>> {readonly(py,self.product_scenario_values.clone())}
+    #[getter] fn product_scenario_valid<'py>(&self,py:Python<'py>)->Bound<'py,PyArray1<bool>> {readonly(py,self.product_scenario_valid.clone())}
     #[getter]
     fn carry_liquidity<'py>(&self,py:Python<'py>)->Bound<'py,PyArray1<i64>> {readonly(py,self.carry_liquidity.clone())}
     #[getter]

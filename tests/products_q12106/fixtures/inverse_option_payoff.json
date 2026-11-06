@@ -1,0 +1,165 @@
+{
+  "schema": "q12106.reference.v1",
+  "pack_id": "Q12106-INVERSE-COIN-OPTION-PAYOFF-PUBLIC-SYNTHETIC",
+  "evidence_status": "EXPECTED_DATA_ONLY_TESTS_NOT_RUN",
+  "provenance": {
+    "classification": "PUBLIC_SYNTHETIC",
+    "source": "User-specified long call premium0.06 BASE, entry100 and fixing120, plus hand-chosen short put and FX/payment extensions. Expected arithmetic only; no production imports, venue observations, private data or alpha.",
+    "guide_sections": ["6", "16.1", "16.3", "16.6", "30.3", "30.5", "38.3", "38.4", "Q121-06.W03", "Q121-06.I"],
+    "qualification": "NOT_EXECUTED_NOT_A_NATIVE_OR_PUBLIC_ROUTE_CERTIFICATE"
+  },
+  "convention": {
+    "profile_id": "synthetic-european-inverse-coin-cash-v1",
+    "exercise": "EUROPEAN",
+    "delivery": "CASH_IN_BASE_NO_PHYSICAL_UNDERLYING_TRANSFER",
+    "premium_currency": "BASE",
+    "settlement_currency": "BASE",
+    "reporting_currency": "QUOTE",
+    "unit_payoff_base_per_contract": "payout_base_per_contract * max(Sfix-K,0)/Sfix for CALL; payout_base_per_contract * max(K-Sfix,0)/Sfix for PUT. Sfix>0. This is not the inverse-futures 1/P0-1/S payoff.",
+    "premium_paid": "Entry cash=-q*p0 BASE. Full marked asset/liability=q*mark BASE. Final signed gross BASE payoff transfers to claim and then cash once.",
+    "futures_style": "No upfront premium debit or full option asset. Value=q*(mark-last_basis) BASE. Interim variation is paid in BASE and resets basis. Final settlement=q*(unit_payoff-last_basis), not another full gross payout.",
+    "fixed_claim_fx": "Fix the BASE entitlement once at official fixing. V_QUOTE=current_FX*(wallet_BASE+position_value_BASE+signed_claim_BASE). At later payment FX, keep the same BASE claim; neither refix the option payoff nor freeze its QUOTE value.",
+    "zero_costs": "Fees, interest, funding and discounting are explicitly0. Opening wallet1 BASE is supplied owned inventory.",
+    "profile_isolation": "This new explicit kind=inverse_option is an additive bounded financial law. Existing generic profile guard fixtures are unchanged; unspecified INVERSE_OPTION/COIN_OPTION tuples remain unsupported without this law. No broader capability promotion."
+  },
+  "numeric_contract": {
+    "encoding": "Analytic economics are exact decimal or reduced-fraction strings. Rounded posted counts are signed JSON integers. Expected objects are subset witnesses; compare numeric strings by rational value and arrays in order.",
+    "analytic": "Never quantize payoff, total value or analytic wallet. 20/120=1/6 remains exact.",
+    "rounded": "quantum_BASE=1e-12, explicit ROUND_HALF_EVEN. Round each native premium/variation/final entitlement once to integer counts; payment transfers those SAME recognized counts. Sum booked counts, do not reround an ideal aggregate wallet.",
+    "mtm": "Unposted option MTM is exact, not a booked cash amount. Rounded NAV revalues booked wallet/claim counts plus unposted MTM. Its difference from analytic NAV is a rounding residual, not new strategy income.",
+    "gross_counts": "signed_gross_payoff_base_counts is a comparison witness, NOT an additional posting under FUTURES_STYLE.",
+    "units": {"contracts": "signed CONTRACT", "payout_base_per_contract": "BASE/CONTRACT payout scale", "entry_premium_base_per_contract": "BASE/CONTRACT", "pre_expiry_mark_base_per_contract": "BASE/CONTRACT", "settlement_basis_base_per_contract": "BASE/CONTRACT, FUTURES_STYLE only", "strike": "QUOTE/BASE", "fixing_price": "QUOTE/BASE, official payout denominator", "entry_price": "QUOTE/BASE reporting FX", "pre_expiry_price": "QUOTE/BASE reporting FX", "recognition_price": "QUOTE/BASE reporting FX", "payment_price": "QUOTE/BASE reporting FX", "wallet_base": "BASE", "position_value_base": "BASE", "signed_claim_base": "BASE; positive receivable, negative payable", "nav_quote": "QUOTE", "all_base_counts": "signed integer count *0.000000000001 BASE", "rounding_error_base": "BASE, booked amount minus exact analytic amount"}
+  },
+  "clock_contract": {
+    "last_trading_second": 18,
+    "fixing_window_start_second": 19,
+    "fixing_window_end_and_expiry_second": 20,
+    "stage_times": {
+      "entry": {"economic_second": 0, "known_second": 0, "paid_second": 0, "note": "FUTURES_STYLE cashflow0 means no premium transfer."},
+      "before_expiry": {"economic_second": 10, "known_second": 10, "paid_second": null},
+      "interim_variation_paid": {"economic_second": 11, "known_second": 11, "paid_second": 11},
+      "expired_fixing_not_known": {"economic_second": 20, "known_second": 20, "paid_second": null, "note": "expiry_observed_price is a separate known FX mark, NOT a substitute official fixing. Retained unknown entitlement keeps NAV null."},
+      "terminal_value_before_claim_transfer": {"economic_second": 20, "known_second": 21, "paid_second": null, "sequence": 0, "note": "Expired terminal financial value, not an active tradable option or an extra income posting."},
+      "expiry_recognized": {"economic_second": 20, "known_second": 21, "paid_second": null, "sequence": 1},
+      "payment_before": {"economic_second": 25, "known_second": 25, "paid_second": null, "sequence": 0, "note": "Revalue the already-fixed BASE claim at separately supplied current FX before transferring cash."},
+      "expiry_paid": {"economic_second": 25, "known_second": 25, "paid_second": 25, "sequence": 1}
+    }
+  },
+  "limitations": [
+    "NEW_CASE_EXPECTED_ONLY. No reference evaluation, JSON execution, native comparison, test, build, environment launch, CI, push or release was run for this addition.",
+    "This exact European coin-cash payout and explicit rounding policy only; not universal inverse/quanto/physical/American support or venue-exact historical precision.",
+    "Pre-expiry coin marks are supplied synthetic valuation facts, not executable prices, calibrated volatility surfaces or a Greek model.",
+    "A fixed BASE claim retains FX exposure after expiry. This differs from the fixed QUOTE claim in mixed_expiry_hedge.json; do not silently reuse its zero current-spot claim delta.",
+    "No margin, collateral, solvency, order matching, correction/replay or runtime lifecycle integration is certified. Existing files other than additive oracle evaluation support are unchanged."
+  ],
+  "cases": [
+    {
+      "case_id": "SYNTH-INVERSE-CALL-20300131-PREMIUM-LONG",
+      "kind": "inverse_option",
+      "inputs": {"financial_model": "PREMIUM_PAID", "right": "CALL", "contracts": "1", "payout_base_per_contract": "1", "wallet_base": "1", "strike": "100", "entry_price": "100", "entry_premium_base_per_contract": "0.06", "pre_expiry_price": "110", "pre_expiry_mark_base_per_contract": "0.10", "expiry_observed_price": "120", "fixing_price": "120", "recognition_price": "120", "payment_price": "150", "quantum_base": "0.000000000001", "rounding": "ROUND_HALF_EVEN"},
+      "hand_calculation": "Entry:wallet1-0.06=47/50 BASE; plus option0.06 gives NAV100 QUOTE atFX100. Before expiry:(0.94+0.10)*110=114.4. Official payoff=(120-100)/120=1/6 BASE. Recognize:0.94+1/6=83/75 BASE, NAV132.8 atFX120. Native option PnL=1/6-0.06=8/75; translated12.8 plus original-wallet FX gain20 gives total PnL32.8. At payment FX150, keep claim1/6 (worth25 QUOTE):NAV166 before AND after payment. Do not recompute payoff as50/150. Round1/6 to166666666667 counts; final wallet1106666666667 counts, rounding error+1/3000000000000 BASE.",
+      "expected": {
+        "analytic": {"unit_payoff_base_per_contract": "1/6", "signed_gross_payoff_base": "1/6", "premium_cashflow_base": "-0.06", "interim_variation_base": "0", "final_settlement_base": "1/6", "final_wallet_base": "83/75", "native_pnl_base": "8/75", "opening_nav_quote": "100", "wallet_fx_pnl_to_recognition_quote": "20", "native_pnl_at_recognition_quote": "12.8", "recognition_pnl_quote": "32.8", "rows": [
+          {"stage": "entry", "wallet_base": "0.94", "wallet_quote": "94", "position_value_base": "0.06", "signed_claim_base": "0", "nav_quote": "100", "cash_delta_base": "-0.06"},
+          {"stage": "before_expiry", "wallet_base": "0.94", "wallet_quote": "103.4", "position_value_base": "0.10", "nav_quote": "114.4"},
+          {"stage": "expired_fixing_not_known", "wallet_base": "0.94", "contracts": "0", "position_value_base": null, "signed_claim_base": null, "nav_quote": null},
+          {"stage": "terminal_value_before_claim_transfer", "wallet_base": "0.94", "position_value_base": "1/6", "signed_claim_base": "0", "nav_quote": "132.8"},
+          {"stage": "expiry_recognized", "wallet_base": "0.94", "position_value_base": "0", "signed_claim_base": "1/6", "total_base": "83/75", "nav_quote": "132.8", "cash_delta_base": "0", "recognized_settlement_base": "1/6"},
+          {"stage": "payment_before", "fx_quote_per_base": "150", "wallet_base": "0.94", "wallet_quote": "141", "signed_claim_base": "1/6", "nav_quote": "166"},
+          {"stage": "expiry_paid", "wallet_base": "83/75", "signed_claim_base": "0", "nav_quote": "166", "cash_delta_base": "1/6"}
+        ]},
+        "rounded": {"quantum_base": "0.000000000001", "rounding": "ROUND_HALF_EVEN", "premium_cashflow_base_counts": -60000000000, "signed_gross_payoff_base_counts": 166666666667, "interim_variation_base_counts": 0, "final_settlement_base_counts": 166666666667, "final_wallet_base_counts": 1106666666667, "native_pnl_base_counts": 106666666667, "final_settlement_rounding_error_base": "1/3000000000000", "final_wallet_rounding_error_base": "1/3000000000000", "rows": [
+          {"stage": "entry", "wallet_base_counts": 940000000000, "signed_claim_base_counts": 0, "cash_delta_base_counts": -60000000000, "nav_quote": "100", "nav_minus_analytic_quote": "0"},
+          {"stage": "before_expiry", "wallet_base_counts": 940000000000, "nav_quote": "114.4", "nav_minus_analytic_quote": "0"},
+          {"stage": "expired_fixing_not_known", "wallet_base_counts": 940000000000, "signed_claim_base_counts": null, "nav_quote": null, "nav_minus_analytic_quote": null},
+          {"stage": "terminal_value_before_claim_transfer", "wallet_base_counts": 940000000000, "signed_claim_base_counts": 0, "unposted_position_value_base": "1/6", "nav_quote": "132.8", "nav_minus_analytic_quote": "0"},
+          {"stage": "expiry_recognized", "wallet_base_counts": 940000000000, "signed_claim_base_counts": 166666666667, "recognized_settlement_base_counts": 166666666667, "nav_quote": "132.80000000004", "nav_minus_analytic_quote": "0.00000000004"},
+          {"stage": "payment_before", "wallet_base_counts": 940000000000, "signed_claim_base_counts": 166666666667, "nav_quote": "166.00000000005", "nav_minus_analytic_quote": "0.00000000005"},
+          {"stage": "expiry_paid", "wallet_base_counts": 1106666666667, "signed_claim_base_counts": 0, "cash_delta_base_counts": 166666666667, "nav_quote": "166.00000000005", "nav_minus_analytic_quote": "0.00000000005"}
+        ]}
+      }
+    },
+    {
+      "case_id": "SYNTH-INVERSE-CALL-20300131-FUTURES-LONG",
+      "kind": "inverse_option",
+      "inputs": {"financial_model": "FUTURES_STYLE", "right": "CALL", "contracts": "1", "payout_base_per_contract": "1", "wallet_base": "1", "strike": "100", "entry_price": "100", "entry_premium_base_per_contract": "0.06", "pre_expiry_price": "110", "pre_expiry_mark_base_per_contract": "0.10", "expiry_observed_price": "120", "fixing_price": "120", "recognition_price": "120", "payment_price": "150", "quantum_base": "0.000000000001", "rounding": "ROUND_HALF_EVEN"},
+      "hand_calculation": "No entry premium cash. Mark0.10 gives variation0.10-0.06=0.04 BASE; pay it into wallet1.04 and reset basis0.10. Final variation1/6-0.10=1/15 BASE, not another1/6. Total native PnL0.04+1/15=8/75, final wallet83/75. AtFX120 NAV132.8; at paymentFX150 NAV166 on either side of payment. Rounded final variation66666666667 counts plus wallet1040000000000 gives1106666666667 counts.",
+      "expected": {
+        "analytic": {"unit_payoff_base_per_contract": "1/6", "signed_gross_payoff_base": "1/6", "premium_cashflow_base": "0", "interim_variation_base": "0.04", "final_settlement_base": "1/15", "final_wallet_base": "83/75", "native_pnl_base": "8/75", "opening_nav_quote": "100", "wallet_fx_pnl_to_recognition_quote": "20", "native_pnl_at_recognition_quote": "12.8", "recognition_pnl_quote": "32.8", "rows": [
+          {"stage": "entry", "wallet_base": "1", "settlement_basis_base_per_contract": "0.06", "position_value_base": "0", "nav_quote": "100", "cash_delta_base": "0"},
+          {"stage": "before_expiry", "wallet_base": "1", "position_value_base": "0.04", "nav_quote": "114.4"},
+          {"stage": "interim_variation_paid", "wallet_base": "1.04", "settlement_basis_base_per_contract": "0.10", "position_value_base": "0", "cash_delta_base": "0.04", "nav_quote": "114.4"},
+          {"stage": "expired_fixing_not_known", "wallet_base": "1.04", "signed_claim_base": null, "nav_quote": null},
+          {"stage": "terminal_value_before_claim_transfer", "wallet_base": "1.04", "position_value_base": "1/15", "signed_claim_base": "0", "nav_quote": "132.8"},
+          {"stage": "expiry_recognized", "wallet_base": "1.04", "signed_claim_base": "1/15", "total_base": "83/75", "nav_quote": "132.8", "recognized_settlement_base": "1/15"},
+          {"stage": "payment_before", "fx_quote_per_base": "150", "wallet_base": "1.04", "signed_claim_base": "1/15", "nav_quote": "166"},
+          {"stage": "expiry_paid", "wallet_base": "83/75", "signed_claim_base": "0", "cash_delta_base": "1/15", "nav_quote": "166"}
+        ]},
+        "rounded": {"quantum_base": "0.000000000001", "rounding": "ROUND_HALF_EVEN", "premium_cashflow_base_counts": 0, "signed_gross_payoff_base_counts": 166666666667, "interim_variation_base_counts": 40000000000, "final_settlement_base_counts": 66666666667, "final_wallet_base_counts": 1106666666667, "native_pnl_base_counts": 106666666667, "final_settlement_rounding_error_base": "1/3000000000000", "final_wallet_rounding_error_base": "1/3000000000000", "rows": [
+          {"stage": "entry", "wallet_base_counts": 1000000000000, "cash_delta_base_counts": 0, "nav_quote": "100"},
+          {"stage": "before_expiry", "wallet_base_counts": 1000000000000, "nav_quote": "114.4"},
+          {"stage": "interim_variation_paid", "wallet_base_counts": 1040000000000, "cash_delta_base_counts": 40000000000, "nav_quote": "114.4"},
+          {"stage": "expired_fixing_not_known", "wallet_base_counts": 1040000000000, "signed_claim_base_counts": null, "nav_quote": null},
+          {"stage": "terminal_value_before_claim_transfer", "wallet_base_counts": 1040000000000, "unposted_position_value_base": "1/15", "nav_quote": "132.8", "nav_minus_analytic_quote": "0"},
+          {"stage": "expiry_recognized", "wallet_base_counts": 1040000000000, "signed_claim_base_counts": 66666666667, "recognized_settlement_base_counts": 66666666667, "nav_quote": "132.80000000004", "nav_minus_analytic_quote": "0.00000000004"},
+          {"stage": "payment_before", "wallet_base_counts": 1040000000000, "signed_claim_base_counts": 66666666667, "nav_quote": "166.00000000005", "nav_minus_analytic_quote": "0.00000000005"},
+          {"stage": "expiry_paid", "wallet_base_counts": 1106666666667, "signed_claim_base_counts": 0, "cash_delta_base_counts": 66666666667, "nav_quote": "166.00000000005", "nav_minus_analytic_quote": "0.00000000005"}
+        ]}
+      }
+    },
+    {
+      "case_id": "SYNTH-INVERSE-PUT-20300131-PREMIUM-SHORT",
+      "kind": "inverse_option",
+      "inputs": {"financial_model": "PREMIUM_PAID", "right": "PUT", "contracts": "-1", "payout_base_per_contract": "1", "wallet_base": "1", "strike": "100", "entry_price": "100", "entry_premium_base_per_contract": "0.06", "pre_expiry_price": "90", "pre_expiry_mark_base_per_contract": "0.15", "expiry_observed_price": "80", "fixing_price": "80", "recognition_price": "80", "payment_price": "100", "quantum_base": "0.000000000001", "rounding": "ROUND_HALF_EVEN"},
+      "hand_calculation": "Receive0.06 BASE and carry liability-0.06:wallet1.06, NAV100. At mark0.15 andFX90:(1.06-0.15)*90=81.9. Official unit payoff(100-80)/80=1/4 BASE; short signed payable=-1/4. Total1.06-0.25=0.81 BASE, NAV64.8 atFX80. Native PnL-0.19*80=-15.2 plus wallet FX loss-20 gives PnL-35.2. At paymentFX100 the payable remains-0.25 BASE (not zero at current price100), NAV81 before/after paying. All amounts are exact1e-12 multiples.",
+      "expected": {
+        "analytic": {"unit_payoff_base_per_contract": "1/4", "signed_gross_payoff_base": "-1/4", "premium_cashflow_base": "0.06", "interim_variation_base": "0", "final_settlement_base": "-1/4", "final_wallet_base": "0.81", "native_pnl_base": "-0.19", "opening_nav_quote": "100", "wallet_fx_pnl_to_recognition_quote": "-20", "native_pnl_at_recognition_quote": "-15.2", "recognition_pnl_quote": "-35.2", "rows": [
+          {"stage": "entry", "wallet_base": "1.06", "position_value_base": "-0.06", "nav_quote": "100", "cash_delta_base": "0.06"},
+          {"stage": "before_expiry", "wallet_base": "1.06", "wallet_quote": "95.4", "position_value_base": "-0.15", "nav_quote": "81.9"},
+          {"stage": "expired_fixing_not_known", "wallet_base": "1.06", "signed_claim_base": null, "nav_quote": null},
+          {"stage": "terminal_value_before_claim_transfer", "wallet_base": "1.06", "position_value_base": "-1/4", "nav_quote": "64.8"},
+          {"stage": "expiry_recognized", "wallet_base": "1.06", "position_value_base": "0", "signed_claim_base": "-1/4", "total_base": "0.81", "nav_quote": "64.8", "recognized_settlement_base": "-1/4"},
+          {"stage": "payment_before", "fx_quote_per_base": "100", "wallet_base": "1.06", "wallet_quote": "106", "signed_claim_base": "-1/4", "nav_quote": "81"},
+          {"stage": "expiry_paid", "wallet_base": "0.81", "signed_claim_base": "0", "cash_delta_base": "-1/4", "nav_quote": "81"}
+        ]},
+        "rounded": {"quantum_base": "0.000000000001", "rounding": "ROUND_HALF_EVEN", "premium_cashflow_base_counts": 60000000000, "signed_gross_payoff_base_counts": -250000000000, "interim_variation_base_counts": 0, "final_settlement_base_counts": -250000000000, "final_wallet_base_counts": 810000000000, "native_pnl_base_counts": -190000000000, "final_settlement_rounding_error_base": "0", "final_wallet_rounding_error_base": "0", "rows": [
+          {"stage": "entry", "wallet_base_counts": 1060000000000, "cash_delta_base_counts": 60000000000, "nav_quote": "100", "nav_minus_analytic_quote": "0"},
+          {"stage": "before_expiry", "wallet_base_counts": 1060000000000, "nav_quote": "81.9", "nav_minus_analytic_quote": "0"},
+          {"stage": "expired_fixing_not_known", "wallet_base_counts": 1060000000000, "signed_claim_base_counts": null, "nav_quote": null},
+          {"stage": "terminal_value_before_claim_transfer", "wallet_base_counts": 1060000000000, "unposted_position_value_base": "-1/4", "nav_quote": "64.8", "nav_minus_analytic_quote": "0"},
+          {"stage": "expiry_recognized", "wallet_base_counts": 1060000000000, "signed_claim_base_counts": -250000000000, "recognized_settlement_base_counts": -250000000000, "nav_quote": "64.8", "nav_minus_analytic_quote": "0"},
+          {"stage": "payment_before", "wallet_base_counts": 1060000000000, "signed_claim_base_counts": -250000000000, "nav_quote": "81", "nav_minus_analytic_quote": "0"},
+          {"stage": "expiry_paid", "wallet_base_counts": 810000000000, "signed_claim_base_counts": 0, "cash_delta_base_counts": -250000000000, "nav_quote": "81", "nav_minus_analytic_quote": "0"}
+        ]}
+      }
+    },
+    {
+      "case_id": "SYNTH-INVERSE-PUT-20300131-FUTURES-SHORT",
+      "kind": "inverse_option",
+      "inputs": {"financial_model": "FUTURES_STYLE", "right": "PUT", "contracts": "-1", "payout_base_per_contract": "1", "wallet_base": "1", "strike": "100", "entry_price": "100", "entry_premium_base_per_contract": "0.06", "pre_expiry_price": "90", "pre_expiry_mark_base_per_contract": "0.15", "expiry_observed_price": "80", "fixing_price": "80", "recognition_price": "80", "payment_price": "100", "quantum_base": "0.000000000001", "rounding": "ROUND_HALF_EVEN"},
+      "hand_calculation": "No premium receipt or full option liability at entry. Interim variation=-(0.15-0.06)=-0.09 BASE; wallet0.91 and reset basis0.15. Final variation=-(0.25-0.15)=-0.10 BASE, not gross-0.25 again. Total native PnL-0.19 and final wallet0.81; NAV64.8 atFX80 and81 atpaymentFX100, exactly the premium-paid final economics with different cash timing.",
+      "expected": {
+        "analytic": {"unit_payoff_base_per_contract": "1/4", "signed_gross_payoff_base": "-1/4", "premium_cashflow_base": "0", "interim_variation_base": "-0.09", "final_settlement_base": "-0.10", "final_wallet_base": "0.81", "native_pnl_base": "-0.19", "opening_nav_quote": "100", "wallet_fx_pnl_to_recognition_quote": "-20", "native_pnl_at_recognition_quote": "-15.2", "recognition_pnl_quote": "-35.2", "rows": [
+          {"stage": "entry", "wallet_base": "1", "settlement_basis_base_per_contract": "0.06", "position_value_base": "0", "nav_quote": "100", "cash_delta_base": "0"},
+          {"stage": "before_expiry", "wallet_base": "1", "position_value_base": "-0.09", "nav_quote": "81.9"},
+          {"stage": "interim_variation_paid", "wallet_base": "0.91", "settlement_basis_base_per_contract": "0.15", "position_value_base": "0", "cash_delta_base": "-0.09", "nav_quote": "81.9"},
+          {"stage": "expired_fixing_not_known", "wallet_base": "0.91", "signed_claim_base": null, "nav_quote": null},
+          {"stage": "terminal_value_before_claim_transfer", "wallet_base": "0.91", "position_value_base": "-0.10", "nav_quote": "64.8"},
+          {"stage": "expiry_recognized", "wallet_base": "0.91", "signed_claim_base": "-0.10", "total_base": "0.81", "nav_quote": "64.8", "recognized_settlement_base": "-0.10"},
+          {"stage": "payment_before", "fx_quote_per_base": "100", "wallet_base": "0.91", "signed_claim_base": "-0.10", "nav_quote": "81"},
+          {"stage": "expiry_paid", "wallet_base": "0.81", "signed_claim_base": "0", "cash_delta_base": "-0.10", "nav_quote": "81"}
+        ]},
+        "rounded": {"quantum_base": "0.000000000001", "rounding": "ROUND_HALF_EVEN", "premium_cashflow_base_counts": 0, "signed_gross_payoff_base_counts": -250000000000, "interim_variation_base_counts": -90000000000, "final_settlement_base_counts": -100000000000, "final_wallet_base_counts": 810000000000, "native_pnl_base_counts": -190000000000, "final_settlement_rounding_error_base": "0", "final_wallet_rounding_error_base": "0", "rows": [
+          {"stage": "entry", "wallet_base_counts": 1000000000000, "cash_delta_base_counts": 0, "nav_quote": "100"},
+          {"stage": "before_expiry", "wallet_base_counts": 1000000000000, "nav_quote": "81.9"},
+          {"stage": "interim_variation_paid", "wallet_base_counts": 910000000000, "cash_delta_base_counts": -90000000000, "nav_quote": "81.9"},
+          {"stage": "expired_fixing_not_known", "wallet_base_counts": 910000000000, "signed_claim_base_counts": null, "nav_quote": null},
+          {"stage": "terminal_value_before_claim_transfer", "wallet_base_counts": 910000000000, "unposted_position_value_base": "-0.10", "nav_quote": "64.8", "nav_minus_analytic_quote": "0"},
+          {"stage": "expiry_recognized", "wallet_base_counts": 910000000000, "signed_claim_base_counts": -100000000000, "recognized_settlement_base_counts": -100000000000, "nav_quote": "64.8", "nav_minus_analytic_quote": "0"},
+          {"stage": "payment_before", "wallet_base_counts": 910000000000, "signed_claim_base_counts": -100000000000, "nav_quote": "81", "nav_minus_analytic_quote": "0"},
+          {"stage": "expiry_paid", "wallet_base_counts": 810000000000, "signed_claim_base_counts": 0, "cash_delta_base_counts": -100000000000, "nav_quote": "81", "nav_minus_analytic_quote": "0"}
+        ]}
+      }
+    }
+  ]
+}

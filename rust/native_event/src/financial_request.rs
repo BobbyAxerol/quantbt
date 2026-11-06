@@ -236,7 +236,7 @@ fn operation(value: &Bound<'_, PyAny>, depth: u32) -> PyResult<FinancialOperatio
     })
 }
 
-fn price(value: &Bound<'_, PyAny>) -> PyResult<Option<FinancialPriceV1>> {
+pub(crate) fn price(value: &Bound<'_, PyAny>) -> PyResult<Option<FinancialPriceV1>> {
     if value.is_none() {
         return Ok(None);
     }
@@ -288,6 +288,7 @@ pub(crate) fn lower(value: &Bound<'_, PyAny>) -> PyResult<FinancialReplayRequest
             let product = match row.getattr("product")?.extract::<String>()?.as_str() {
                 "linear" => FinancialProductV1::Linear,
                 "premium" => FinancialProductV1::Premium,
+                "inverse" => FinancialProductV1::Inverse,
                 _ => return Err(error("unsupported financial product")),
             };
             Ok(FinancialInstrumentV1 {

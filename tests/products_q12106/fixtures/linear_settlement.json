@@ -1,0 +1,91 @@
+{
+  "schema": "q12106.reference.v1",
+  "pack_id": "Q12106-LINEAR-SETTLEMENT-PUBLIC-SYNTHETIC",
+  "evidence_status": "EXPECTED_DATA_ONLY_TESTS_NOT_RUN",
+  "provenance": {
+    "classification": "PUBLIC_SYNTHETIC",
+    "source": "Hand-calculated guide examples and explicitly declared extensions; no venue/private/alpha observations.",
+    "guide_sections": ["6", "10.6", "30.3", "Q121-06.W01", "Q121-06.I"]
+  },
+  "numeric_contract": {
+    "encoding": "Exact decimal or reduced-fraction strings; integer clocks/counts.",
+    "rounding": "IDEAL_EXACT_NO_QUANTIZATION; no venue booking precision is certified.",
+    "units": {"wallet": "QUOTE", "available_cash": "QUOTE, excluding all pending claims", "contracts": "signed CONTRACT", "base_per_contract": "BASE/CONTRACT", "basis": "QUOTE/BASE", "price": "QUOTE/BASE", "upl": "QUOTE", "signed_claim": "QUOTE; positive receivable, negative payable", "nav": "QUOTE", "recognized_variation": "QUOTE"}
+  },
+  "clock_contract": "Integer seconds from synthetic epoch 0. economic_second is the mark/entitlement/payment event time; known_second is publication availability; paid_second is actual native cash movement or null. Recognition at known time is not spendability. Separate fixing from publication and payment.",
+  "limitations": [
+    "Opening positions are supplied filled facts; no matcher, margin, liquidation, carry, correction or replay behavior is certified.",
+    "Settlement keeps actual contracts, campaign_id and fill_count. Close alone adds a fill. Roll is absent.",
+    "The signed-price extension is a declared SIGNED linear profile, not permission for negative reciprocal/log prices."
+  ],
+  "cases": [
+    {
+      "case_id": "guide_cash_variation_then_close",
+      "kind": "linear",
+      "instrument_id": "SYNTH-LINEAR-20300131",
+      "price_domain": "STRICT_POSITIVE",
+      "inputs": {"wallet": "1000", "contracts": "1", "base_per_contract": "1", "basis": "100", "opening_fill_count": 1, "campaign_id": "linear-campaign-1"},
+      "hand_calculation": "1*1*(110-100)=10. Variation moves 10 from UPL to cash and resets basis110: NAV1010. At105, UPL=-5 and NAV1005. Closing transfers -5 to cash, not another -10 or +10 income.",
+      "events": [
+        {"event_id": "mark110", "kind": "mark", "price": "110", "economic_second": 5, "known_second": 5, "paid_second": null},
+        {"event_id": "settle110", "kind": "variation", "price": "110", "payment": "IMMEDIATE", "economic_second": 10, "known_second": 11, "paid_second": 11},
+        {"event_id": "mark105", "kind": "mark", "price": "105", "economic_second": 15, "known_second": 15, "paid_second": null},
+        {"event_id": "close105", "kind": "close", "price": "105", "economic_second": 20, "known_second": 20, "paid_second": 20}
+      ],
+      "expected": {"rows": [
+        {"event_id": "mark110", "wallet": "1000", "available_cash": "1000", "contracts": "1", "basis": "100", "upl": "10", "signed_claim": "0", "nav": "1010", "cash_delta": "0", "recognized_variation": "0", "fill_count": 1, "campaign_id": "linear-campaign-1", "pnl_since_open": "10"},
+        {"event_id": "settle110", "wallet": "1010", "available_cash": "1010", "contracts": "1", "basis": "110", "upl": "0", "signed_claim": "0", "nav": "1010", "cash_delta": "10", "recognized_variation": "10", "fill_count": 1, "campaign_id": "linear-campaign-1", "pnl_since_open": "10"},
+        {"event_id": "mark105", "wallet": "1010", "available_cash": "1010", "contracts": "1", "basis": "110", "upl": "-5", "signed_claim": "0", "nav": "1005", "cash_delta": "0", "recognized_variation": "0", "fill_count": 1, "campaign_id": "linear-campaign-1", "pnl_since_open": "5"},
+        {"event_id": "close105", "wallet": "1005", "available_cash": "1005", "contracts": "0", "basis": null, "upl": "0", "signed_claim": "0", "nav": "1005", "cash_delta": "-5", "recognized_variation": "0", "fill_count": 2, "campaign_id": "linear-campaign-1", "pnl_since_open": "5"}
+      ]}
+    },
+    {
+      "case_id": "pending_receivable_partial_payment_not_cash",
+      "kind": "linear",
+      "instrument_id": "SYNTH-LINEAR-20300131-DELAYED",
+      "inputs": {"wallet": "1000", "contracts": "1", "base_per_contract": "1", "basis": "100", "opening_fill_count": 1, "campaign_id": "linear-campaign-delayed"},
+      "hand_calculation": "At recognition, 1000 cash +10 receivable +0 UPL=1010, not 1020. Later105:1000+10-5=1005. Paying4 then6 changes cash/claim only:1004+6-5=1005 then1010+0-5=1005.",
+      "events": [
+        {"event_id": "recognize10", "kind": "variation", "price": "110", "payment": "DEFERRED", "economic_second": 10, "known_second": 11, "paid_second": null},
+        {"event_id": "mark105_pending", "kind": "mark", "price": "105", "economic_second": 15, "known_second": 15, "paid_second": null},
+        {"event_id": "pay4", "kind": "payment", "amount": "4", "economic_second": 20, "known_second": 20, "paid_second": 20},
+        {"event_id": "pay6", "kind": "payment", "amount": "6", "economic_second": 25, "known_second": 25, "paid_second": 25}
+      ],
+      "expected": {"rows": [
+        {"event_id": "recognize10", "wallet": "1000", "available_cash": "1000", "basis": "110", "upl": "0", "receivable": "10", "payable": "0", "signed_claim": "10", "nav": "1010", "cash_delta": "0", "recognized_variation": "10", "fill_count": 1},
+        {"event_id": "mark105_pending", "wallet": "1000", "available_cash": "1000", "basis": "110", "upl": "-5", "signed_claim": "10", "nav": "1005", "cash_delta": "0", "fill_count": 1},
+        {"event_id": "pay4", "wallet": "1004", "available_cash": "1004", "basis": "110", "upl": "-5", "signed_claim": "6", "nav": "1005", "cash_delta": "4", "fill_count": 1},
+        {"event_id": "pay6", "wallet": "1010", "available_cash": "1010", "basis": "110", "upl": "-5", "signed_claim": "0", "nav": "1005", "cash_delta": "6", "fill_count": 1}
+      ]}
+    },
+    {
+      "case_id": "negative_variation_payable_and_zero_variation",
+      "kind": "linear",
+      "instrument_id": "SYNTH-LINEAR-20300131-PAYABLE",
+      "inputs": {"wallet": "1000", "contracts": "1", "base_per_contract": "1", "basis": "100", "opening_fill_count": 1, "campaign_id": "linear-campaign-negative"},
+      "hand_calculation": "Loss10 becomes payable10, not a zero-clipped receivable. At95 NAV1000-10+5=995; paying10 gives990+5=995. Settlement at unchanged basis90 recognizes exactly0 and does not erase the payable.",
+      "events": [
+        {"event_id": "recognize_minus10", "kind": "variation", "price": "90", "payment": "DEFERRED", "economic_second": 10, "known_second": 11, "paid_second": null},
+        {"event_id": "zero_variation", "kind": "variation", "price": "90", "payment": "DEFERRED", "economic_second": 12, "known_second": 12, "paid_second": null},
+        {"event_id": "mark95", "kind": "mark", "price": "95", "economic_second": 15, "known_second": 15, "paid_second": null},
+        {"event_id": "pay_minus10", "kind": "payment", "amount": "-10", "economic_second": 25, "known_second": 25, "paid_second": 25}
+      ],
+      "expected": {"rows": [
+        {"event_id": "recognize_minus10", "wallet": "1000", "basis": "90", "upl": "0", "signed_claim": "-10", "receivable": "0", "payable": "10", "nav": "990", "recognized_variation": "-10", "cash_delta": "0"},
+        {"event_id": "zero_variation", "wallet": "1000", "basis": "90", "signed_claim": "-10", "nav": "990", "recognized_variation": "0", "cash_delta": "0"},
+        {"event_id": "mark95", "wallet": "1000", "basis": "90", "upl": "5", "signed_claim": "-10", "nav": "995"},
+        {"event_id": "pay_minus10", "wallet": "990", "available_cash": "990", "basis": "90", "upl": "5", "signed_claim": "0", "nav": "995", "cash_delta": "-10", "pnl_since_open": "-5"}
+      ]}
+    },
+    {
+      "case_id": "explicit_signed_price_and_quantity_multiplier",
+      "kind": "linear",
+      "instrument_id": "SYNTH-SIGNED-LINEAR-20300131",
+      "price_domain": "SIGNED",
+      "inputs": {"wallet": "1000", "contracts": "3", "base_per_contract": "0.1", "basis": "10", "opening_fill_count": 1, "campaign_id": "signed-campaign"},
+      "hand_calculation": "3 contracts *0.1 BASE/contract *(-5-10) QUOTE/BASE=-4.5 QUOTE, not -45 or -450.",
+      "events": [{"event_id": "signed_mark_minus5", "kind": "mark", "price": "-5", "economic_second": 5, "known_second": 5, "paid_second": null}],
+      "expected": {"rows": [{"event_id": "signed_mark_minus5", "wallet": "1000", "contracts": "3", "upl": "-4.5", "nav": "995.5", "pnl_since_open": "-4.5"}]}
+    }
+  ]
+}

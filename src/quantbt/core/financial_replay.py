@@ -9,6 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any
 from .carry import CarryBundle
+from .product_lifecycle import ProductBundle
 
 
 @dataclass(frozen=True, slots=True)
@@ -94,6 +95,7 @@ class FinancialReplayRequest:
     retention: str = "score"
     maximum_operations: int = 100_000
     carry_bundle: CarryBundle | None = None
+    product_bundle: ProductBundle | None = None
     schema_version: int = field(default=1, init=False)
 
 
@@ -113,4 +115,6 @@ def run_financial_replay(request: FinancialReplayRequest) -> Any:
         raise RuntimeError("native wheel lacks financial-account request v1; no legacy fallback")
     if request.carry_bundle is not None and getattr(native, "FINANCIAL_CARRY_SCHEMA_VERSION", 0) != request.carry_bundle.schema_version:
         raise RuntimeError("native wheel lacks compatible financial-carry schema; no silent carry fallback")
+    if request.product_bundle is not None and getattr(native, "FINANCIAL_PRODUCT_SCHEMA_VERSION", 0) != request.product_bundle.schema_version:
+        raise RuntimeError("native wheel lacks compatible product-lifecycle schema; no silent product fallback")
     return execute(request)

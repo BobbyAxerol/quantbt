@@ -8,8 +8,10 @@ pub(crate) fn run_financial_account_v1(
     py: Python<'_>,
     request: &Bound<'_, PyAny>,
 ) -> PyResult<FinancialReplayOutputCore> {
-    let carry = carry_request::lower(request)?;
-    let request = financial_request::lower(request)?;
+    let mut carry = carry_request::lower(request)?;
+    let native_request = financial_request::lower(request)?;
+    crate::product_request::merge(request,&native_request.valuation,&mut carry)?;
+    let request = native_request;
     let output = py.detach(|| if let Some(bundle)=carry {
         run_financial_carry_v1(request,bundle).map(|(output,report,ladder)|(output,Some((report,ladder))))
             .map_err(|failure|(failure.financial,Some((failure.report,failure.ladder))))
