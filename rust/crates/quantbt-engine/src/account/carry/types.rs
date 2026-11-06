@@ -278,4 +278,6 @@ pub struct LiquidityPointV1 {
     pub interest: i64,
     pub recalled: bool,
     pub due_shortfall: i64,
+    /// Current authorized source terms, not a risk-side replacement credit book.
+    pub borrow_terms: Option<BorrowTermsV1>,
 }

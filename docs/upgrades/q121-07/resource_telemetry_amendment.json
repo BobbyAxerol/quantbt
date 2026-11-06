@@ -1,0 +1,12 @@
+{
+  "schema": "quantbt.q12107.resource_telemetry_amendment.v1",
+  "affected_receipts": ["rust-risk-001", "rust-risk-002"],
+  "finding": "Process-tree polling read only leader-task children; Cargo can spawn compiler children from other tasks, causing sampled aggregate RSS undercount",
+  "retained_child_high_water_rss_bytes": {"rust-risk-001": 629649408, "rust-risk-002": 633671680},
+  "scientific_test_outcome": {"rust-risk-001": "FAIL_RETAINED fixture horizon", "rust-risk-002": "117 unit tests passed; resource qualification requires corrected final observer"},
+  "correction": "Traverse children of every process task; add threaded-child regression; rerun current final native/Rust qualification under corrected observer",
+  "old_receipts_modified": false,
+  "budget_changed": false,
+  "resource_claim_from_affected_sampled_tree_peak": "NOT_ALLOWED",
+  "status": "RECONCILIATION_PENDING_FINAL_GATES"
+}

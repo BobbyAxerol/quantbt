@@ -4,6 +4,7 @@
 //! declared model/source (for example the existing Python Black76 model).
 
 use std::collections::BTreeSet;
+use quantbt_domain::ids::AccountId;
 
 use crate::account::native_currency::{
     FinancialAccountV1, FinancialErrorV1, FinancialProductV1, FinancialResult,
@@ -87,11 +88,38 @@ pub fn evaluate_product_risk_v1(
     frame: &FinancialValuationFrameV1,
     request: &ProductRiskRequestV1,
 ) -> FinancialResult<ProductRiskOutputV1> {
+    evaluate_scoped_risk(account, frame, request, None)
+}
+
+/// The same whole-value derivative law restricted to a physical account.
+/// This is not collateral netting and never constructs a second account book.
+pub fn evaluate_account_product_risk_v1(
+    account: &FinancialAccountV1,
+    frame: &FinancialValuationFrameV1,
+    request: &ProductRiskRequestV1,
+    physical: AccountId,
+) -> FinancialResult<ProductRiskOutputV1> {
+    if !account.plan.accounts.contains(&physical) { return Err(FinancialErrorV1::UnknownAccount); }
+    evaluate_scoped_risk(account, frame, request, Some(physical))
+}
+
+fn evaluate_scoped_risk(
+    account: &FinancialAccountV1,
+    frame: &FinancialValuationFrameV1,
+    request: &ProductRiskRequestV1,
+    physical: Option<AccountId>,
+) -> FinancialResult<ProductRiskOutputV1> {
     validate_request(account, frame, request)?;
-    let base = account.full_valuation(frame)?;
+    let mut base = account.full_valuation(frame)?;
+    if let Some(id) = physical {
+        base.nav = base.accounts.get(&id).copied().flatten();
+        base.exposures.retain(|e| e.account == id);
+        base.positions.retain(|p| p.key.0 == id);
+    }
     let mut scenarios = Vec::with_capacity(request.scenarios.len());
     for (id, scenario) in &request.scenarios {
-        scenarios.push((*id, account.full_valuation(scenario)?.nav));
+        let value = account.full_valuation(scenario)?;
+        scenarios.push((*id, physical.map_or(value.nav, |p| value.accounts.get(&p).copied().flatten())));
     }
     let mut factors = Vec::with_capacity(request.factors.len());
     for factor in &request.factors {

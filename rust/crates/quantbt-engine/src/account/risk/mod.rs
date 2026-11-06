@@ -1,0 +1,22 @@
+//! Q121-07 fixed-snapshot risk; execution integration remains Q121-08/11/12.
+mod assessment;
+mod cache;
+mod envelope;
+mod liquidity;
+mod planner;
+mod types;
+mod validation;
+
+pub use assessment::assess_risk_v1;
+pub use cache::RiskCacheV1;
+pub use types::*;
+pub use validation::validate_risk_request_v1;
+
+#[cfg(test)]
+mod test_cache;
+#[cfg(test)]
+mod test_planner;
+#[cfg(test)]
+mod test_support;
+#[cfg(test)]
+mod tests;

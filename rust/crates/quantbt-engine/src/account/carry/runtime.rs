@@ -283,6 +283,7 @@ impl CarrySessionV1 {
                     recalled,
                     due_shortfall: i64::try_from((due - i128::from(b.available.max(0))).max(0))
                         .map_err(|_| FinancialErrorV1::Overflow)?,
+                    borrow_terms: self.state.borrow.get(&(account, currency)).map(|v| v.terms.clone()),
                 })
             })
             .collect()
