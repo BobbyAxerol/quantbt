@@ -72,6 +72,10 @@ class NativeFinancialReplayResult:
             }
             liquidity = getattr(orders, "liquidity", None)
             algorithms = getattr(orders, "algorithms", None)
+            packages = getattr(orders, "packages", None)
+            if packages is not None:
+                from ._package_reporting import package_summary
+                report["packages"] = package_summary(packages)
             if algorithms is not None:
                 from ._algorithm_reporting import algorithm_summary
                 report["algorithms"] = algorithm_summary(algorithms)

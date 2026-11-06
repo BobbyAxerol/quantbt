@@ -29,7 +29,7 @@ def digest(path):
 
 def pins(rust_only=False, tools_only=False):
     scope = (["tools/q121_runtime", "tests/contracts/test_q121_runtime_owner.py", "tests/liquidity_q12109/test_observed_normalization.py"] if tools_only else
-        ["rust"] if rust_only else ["rust", "src", "tests/native_event", "tests/contracts", "tests/accounting_q12104", "tests/carry_q12105", "tests/products_q12106", "tests/risk_q12107", "tests/orders_q12108", "tests/liquidity_q12109", "tests/algorithms_q12110", "tests/options", "tests/test_q12105_funding_clock.py", "tools/q121_runtime"])
+        ["rust"] if rust_only else ["rust", "src", "tests/native_event", "tests/contracts", "tests/accounting_q12104", "tests/carry_q12105", "tests/products_q12106", "tests/risk_q12107", "tests/orders_q12108", "tests/liquidity_q12109", "tests/algorithms_q12110", "tests/packages_q12111", "tests/options", "tests/test_q12105_funding_clock.py", "tools/q121_runtime"])
     names = subprocess.check_output(["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z",
         "--", *scope], cwd=ROOT).decode().split("\0")
     return {name: digest(ROOT / name) for name in sorted(set(names)) if name and (ROOT / name).is_file()}
@@ -90,7 +90,7 @@ def scratch_bytes(root):
 def run(lock_fd):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--name", required=True)
-    parser.add_argument("--phase", choices=("q121-03", "q121-04", "q121-05", "q121-06", "q121-07", "q121-08", "q121-09", "q121-10"), default="q121-03")
+    parser.add_argument("--phase", choices=("q121-03", "q121-04", "q121-05", "q121-06", "q121-07", "q121-08", "q121-09", "q121-10", "q121-11"), default="q121-03")
     parser.add_argument("--timeout", type=int, default=900)
     parser.add_argument("--candidate", action="store_true")
     parser.add_argument("--candidate-revision", type=int, choices=(1,2,3,4,5,6,7), default=1)
@@ -102,7 +102,9 @@ def run(lock_fd):
         raise ValueError("qualification source scopes are mutually exclusive")
     if args.phase=="q121-03" and args.candidate_revision>3:
         raise ValueError("candidate revision not registered for Q121-03")
-    if args.phase!="q121-08" and args.candidate_revision>4:
+    if args.phase=="q121-11" and args.candidate_revision>5:
+        raise ValueError("Q121-11 revisions above5 are not registered")
+    if args.phase not in {"q121-08", "q121-11"} and args.candidate_revision>4:
         raise ValueError("candidate revisions5..7 registered only for Q121-08 correctness closure")
     global LANE
     LANE = ROOT / ".maturin" / args.phase / "attempt-001"
@@ -133,7 +135,7 @@ def run(lock_fd):
         NUMEXPR_NUM_THREADS="1", JE_ARROW_MALLOC_CONF="background_thread:false",
         NUMBA_CACHE_DIR=str(scratch / "numba"), PYTHONDONTWRITEBYTECODE="1")
     env["Q121_QUALIFICATION_PHASE"] = args.phase
-    if args.phase == "q121-10":
+    if args.phase in {"q121-10", "q121-11"}:
         temporary = scratch / "pytest" / "tmp"
         temporary.mkdir(parents=True, exist_ok=True)
         env["TMPDIR"] = str(temporary)

@@ -18,6 +18,7 @@ from typing import Literal, TYPE_CHECKING
 from ..contracts.numeric import validate_rate
 
 if TYPE_CHECKING:
+    from .package_execution import PackageExecutionBundle
     from .order_algorithms import ExecutionAlgorithmBundle
     from .liquidity_execution import LiquidityExecutionBundle
     from .risk import RiskRequest
@@ -346,6 +347,7 @@ class OrderExecutionBundle:
     definition_events: tuple[OrderExecutionDefinition, ...] = ()
     liquidity_bundle: LiquidityExecutionBundle | None = None
     algorithm_bundle: ExecutionAlgorithmBundle | None = None
+    package_bundle: PackageExecutionBundle | None = None
     schema_version: int = field(default=1, init=False)
 
     def __post_init__(self) -> None:
@@ -354,6 +356,10 @@ class OrderExecutionBundle:
         from .liquidity_execution import LiquidityExecutionBundle
         liquidity_events = ()
         algorithm_events = ()
+        package_events = ()
+        if self.package_bundle is not None:
+            from ._package_compatibility import validate_package_combinations
+            package_events = validate_package_combinations(self)
         if self.algorithm_bundle is not None:
             if not isinstance(self.algorithm_bundle, ExecutionAlgorithmBundle):
                 raise TypeError("algorithm_bundle must be an ExecutionAlgorithmBundle")
@@ -396,7 +402,7 @@ class OrderExecutionBundle:
         _tuple(self.scheduled_commands, "scheduled_commands", OrderExecutionScheduledCommand)
         _tuple(self.opportunities, "opportunities", OrderExecutionOpportunity)
         _tuple(self.decision_times, "decision_times", int)
-        if 1 + (self.liquidity_bundle is not None) + (self.algorithm_bundle is not None) + len(algorithm_events) + len(liquidity_events) + len(self.fee_profiles) + len(self.definition_events) + len(self.scheduled_commands) + len(self.opportunities) + len(self.decision_times) > self.maximum_events:
+        if 1 + (self.package_bundle is not None) + len(package_events) + (self.liquidity_bundle is not None) + (self.algorithm_bundle is not None) + len(algorithm_events) + len(liquidity_events) + len(self.fee_profiles) + len(self.definition_events) + len(self.scheduled_commands) + len(self.opportunities) + len(self.decision_times) > self.maximum_events:
             raise ValueError("order inputs exceed maximum_events before generated events")
         _integer(self.started_at, "started_at", _I64_MIN, _I64_MAX)
         for instant in self.decision_times:

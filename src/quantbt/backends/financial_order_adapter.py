@@ -124,4 +124,10 @@ def run_native_financial_orders(request, *, strategy, input_mode, report_level):
         "algorithm_schema": None if bundle.algorithm_bundle is None else bundle.algorithm_bundle.schema_version,
         "algorithm_authority": "NOT_CONFIGURED" if bundle.algorithm_bundle is None else "RUST_TASK_CONTROL_EXISTING_FINANCIAL_OWNER",
         "algorithm_profile_scope": "GENERIC_MODELED_NOT_VENUE_NATIVE_CERTIFICATION",
+        "package_schema": None if bundle.package_bundle is None else bundle.package_bundle.schema_version,
+        "package_authority": "NOT_CONFIGURED" if bundle.package_bundle is None else "RUST_COORDINATOR_EXISTING_FINANCIAL_OWNER",
+        "package_profile_scope": "GENERIC_MODELED_NOT_OBSERVED_NATIVE_SPREAD_OR_VENUE_RFQ",
+        "package_risk_execution": "NOT_CONFIGURED" if bundle.package_bundle is None else
+            "DECLARED_RECOVERY_ORDERS_WITH_ACTUAL_FILLS" if any(p.risk_recovery for p in bundle.package_bundle.plans)
+            else "DECLARED_GRAPH_AND_ORDER_ADMISSION_NOT_AUTOMATIC_RISK_PLANNER",
     })
