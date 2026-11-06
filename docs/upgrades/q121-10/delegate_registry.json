@@ -1,0 +1,13 @@
+{
+  "schema": "quantbt.q12110.delegate_registry.v1",
+  "build_test_owner": "MAIN_ONLY_SHARED_OS_FLOCK",
+  "delegates": [
+    {
+      "id": "01a1b086-10a7-76f0-86a7-8552f0d078ff",
+      "status": "CLOSED",
+      "scope": "Read-only source inventory; author one inventory document only",
+      "write_scope": ["docs/upgrades/q121-10/source-inventory.md"],
+      "tests_builds_imports_network_allowed": false
+    }
+  ]
+}

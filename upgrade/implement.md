@@ -41696,7 +41696,14 @@ historical authoring checkpoints without overwriting their original disposition.
 <a id="q121-10"></a>
 ### Phase Q121-10 - BBO Policies, Bracket/OCO, Trailing, Chase and Iceberg
 
-**Status:** NOT_STARTED / APPROVAL_PENDING / TESTS_NOT_RUN / NO_CAPABILITY_PROMOTED.
+**Status:** OWNER_PHASE_APPROVED / ADMISSION_IN_PROGRESS / PROFILE_FREEZE_PENDING / TESTS_NOT_RUN / NO_CAPABILITY_PROMOTED.
+**Current Admission (2026-11-06, Asia/Saigon):** Owner approved this phase after
+Q121-09 closed at `49a73e4`. Read the linked guide/contracts and preserve the
+unrelated owner plan edit. [Contract freeze](../docs/upgrades/q121-10/contract-freeze.md)
+records source/resource inventory and two pending owner confirmations for
+protection/OCO, resolve-time and slicing/remainder semantics before expected
+traces or runtime changes. This checkpoint is not implementation or exit PASS;
+no build/test, push, CI, version activation or downstream phase is claimed.
 **Goal:** Make parent algorithms executable through actual orders/fills, shared quantity budgets and deadline economics, with explicit client/native actor views.
 Native/synthetic policies remain distinct profiles and share the existing financial authority rather than owning cash, positions or synthetic fills.
 
