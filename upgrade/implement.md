@@ -40220,8 +40220,8 @@ foundation tests do not advance a later financial-domain row to PASS.
 | [Q121-07](#q121-07) | Margin, collateral, currency liquidity and risk actions | 04,05,06 | LOCAL_FIXED_SNAPSHOT_RISK_QUALIFIED / EXECUTION_INTEGRATION_PENDING_08_11_12 |
 | [Q121-08](#q121-08) | Orders, acceptance, TIF and actual feedback | 03,04,06,07 | LOCAL_SCOPED_PASS / ACTUAL_PUBLIC_BINDINGS / NO_RELEASE_PROMOTION |
 | [Q121-09](#q121-09) | Liquidity, queue, latency and matching costs | 02,03,08 | LOCAL_SCOPED_PASS / OBSERVED_TAKER_SLICE_PASS / CALIBRATION_NOT_CERTIFIED |
-| [Q121-10](#q121-10) | BBO, bracket/OCO, trailing, chase, iceberg and TWAP | 08,09 | NOT_STARTED |
-| [Q121-11](#q121-11) | Multi-leg graph, commitments, spread and RFQ | 04,05,06,07,08,09,10 | NOT_STARTED |
+| [Q121-10](#q121-10) | BBO, bracket/OCO, trailing, chase, iceberg and TWAP | 08,09 | LOCAL_SCOPED_PASS / GENERIC_POLICY_AND_REUSED_OBSERVED_SLICE |
+| [Q121-11](#q121-11) | Multi-leg graph, commitments, spread and RFQ | 04,05,06,07,08,09,10 | LOCAL_SCOPED_PASS / GENERIC_MODELED / OWNER_REVIEW_READY |
 | [Q121-12](#q121-12) | Arbitrage-family and public-route conformance | 05,06,07,08,09,10,11 | NOT_STARTED |
 | [Q121-13](#q121-13) | APF artifacts, archives and canonical return service | 02,03,04 | NOT_STARTED |
 | [Q121-14](#q121-14) | APF dependence, marginal economics and replay bridge | 13; joint replay also 11,12 | NOT_STARTED |
@@ -41842,7 +41842,13 @@ unapproved downstream work, not hidden current PASS claims.
 <a id="q121-11"></a>
 ### Phase Q121-11 - Multi-Leg Graph, Package Coordination, Native Spread and RFQ
 
-**Status:** NOT_STARTED / APPROVAL_PENDING / TESTS_NOT_RUN / NO_CAPABILITY_PROMOTED.
+**Status:** LOCAL_SCOPED_PASS / OWNER_REVIEW_READY / NO_RELEASE_PROMOTION.
+**Current Admission (2026-11-06 UTC):** Owner approved Q121-11 after Q121-10 and
+explicitly approved both quantity/recovery/hedge and atomic/RFQ/resource questions.
+[Contract freeze](../docs/upgrades/q121-11/contract-freeze.md),
+[execution plan](../docs/upgrades/q121-11/test_execution_plan.json) and
+[journal](../docs/upgrades/q121-11/work-journal.md) bind the current scope. No
+downstream phase, new data/network, version activation, push/CI/release admitted.
 **Goal:** Use one coordinator for trading and financial-operation legs, actual-fill-dependent hedges and residual recovery through the canonical account/risk authority.
 Close N-leg primitives before family facades, with distinct matching, simulated-account transaction and settlement/finality contracts.
 
@@ -41939,6 +41945,46 @@ Keep contract conformance, observed integration and empirical calibration status
 **Commit Boundary / Rollback:** After approval, use coherent graph/policy, hedge/recovery and RFQ/account-integration/evidence commits; do not bundle numeric/methodology/default changes.
 Version typed package/atomicity/hedge contracts and profile flags; rollback restores prior immutable plans/specs for reproduction, never fabricates undo of committed actual fills or settlement facts.
 Retain old/failed evidence, guard future affected requests and record any compensation separately; no automatic push, main merge, issue closure, release or live action.
+
+**Current Local Exit Receipt (2026-11-06 UTC):** W01-W06 qualified on the
+explicitly approved generic modeled contracts through the existing public
+financial `event_driven` route and CarrySessionV1/FinancialAccountV1 authority.
+[Phase report](../docs/upgrades/q121-11/phase-report.md),
+[machine report](../docs/upgrades/q121-11/phase-report.json),
+[actual coverage](../docs/upgrades/q121-11/acceptance_coverage_matrix.json) and
+[local qualification](../docs/upgrades/q121-11/local_qualification.json) bind the
+actual results, not310planned records or96work packages. Final Rust370tests,
+public649tests and affected2380tests PASS; mandatory package skips0. The broader
+optional regression retained two legacy Nautilus-options failures, reproduced
+unchanged on baseline d7b5145 and explicitly deselected only in the passing
+affected gate. They remain [open external findings](../docs/upgrades/q121-11/out_of_scope_findings.md),
+not a claim that every repository test is green.
+
+Candidate005 closes the newly caught native-available/client-received residual
+clock defect; its extension hash is
+`fb7c1f7f20d1f2f304e41a8925682ea04cc31316b7ff2456dc1e6a3779749a0e`.
+Rust/source manifests are
+`57315ac8d836befcb53a0fccfbd2e4e6018b77c93ef0d8a3991d7cd437ef9a1a`
+and`448e4e68fbf41a3adbb9ff442e2729a072ea449613669d3e29f55aa35d578f76`.
+Eleven retained actual public packets reconcile triangle97.0299A, unswept
+49.5A+288.06C, actual hedge integral27BASE*seconds, quote matched2/target5,
+financed final NAV55 and recall cash shortfall91. Precommit stages1..7 and
+postcommit stage8 preserve their distinct rollback/commit semantics.
+Typed readonly view data and [source-revision rights](../docs/upgrades/q121-11/source_revision_dependencies.md)
+retain actual/known/projected/adverse risk, mandate/quote/commit IDs and incomplete
+obligations. Adverse expansion is audit-only, bounded full-fill subsets at frozen
+prices with explicit unavailable statuses, not universal completion prediction.
+
+Three tiny public cost workloads each have3warmups+15measured fresh accounts;
+execution p50 is1.400ms triangle,2.471ms hedge/cancel,0.539ms modeled atomic quote.
+These are candidate costs, not a matched-baseline speedup or full-WFO benchmark.
+[Host cleanup](../docs/maintenance/Q121_11_CLEANUP.md) verifies1267protected files,
+157host processes and0mismatches/busy owners, recovering254136320available bytes.
+Receipts, failures, exact wheels and private inputs stay intact; no new data or
+environment, push/CI/version activation/issue closure/publication occurred.
+No known unresolved in-scope correctness defect remains within the declared local
+contracts. Q121-12 family pilots, Q121-13/14 APF/replay and Q121-15/16 installed,
+render/remote/release coverage remain separate unapproved work, not early PASS.
 
 ---
 

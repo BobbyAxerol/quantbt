@@ -2,6 +2,18 @@
 
 QuantBT separates signal sizing from order execution.
 
+## Candidate Native Package Coordination
+
+The Q121-11 opt-in source candidate uses
+`FinancialReplayRequest.order_bundle.package_bundle` on the existing native
+financial `event_driven` route. It coordinates trade/carry nodes and actual
+available resources in one account authority; it does not change legacy fill
+defaults. See the [package contract](upgrades/q121-11/package_graph_spec.md) and
+[atomic/RFQ boundaries](upgrades/q121-11/atomic_transaction_boundaries.md).
+Modeled firm quotes are not observed venue RFQ/native-spread certification.
+This is not an announcement that the published native wheel supports the new
+schema; capability checking rejects older wheels rather than silently falling back.
+
 ## Legacy Single-Symbol Engine
 
 `BacktestEngine` converts `Position` into target units according to

@@ -1,1 +1,15 @@
-{"schema":"quantbt.q12111.acceptance_data.v1","status":"REGISTERED_NOT_EXECUTED","packs":[{"id":"ADP-NLEG-TINY","classification":"SYNTHETIC_HAND_ORACLES","opening":"explicit balances/positions/debt/claims and market snapshot","units":"native currency counts, exact ticks/lots, signed nanosecond clocks","coverage":"net-output3/4leg, partial/cancel, atomic-fault, modeled firm quote"},{"id":"ADP-CARRY-SPARSE","classification":"SYNTHETIC_SCHEDULED_OBLIGATIONS","coverage":"actual financing/recall/claims and risk shocks between fills"}],"new_downloads":false,"private_data":false,"observed_rfq_or_native_spread":"NOT_ADMITTED_NO_QUALIFIED_PACK"}
+{
+  "schema": "quantbt.q12111.acceptance_data.v1",
+  "status": "EXECUTED_PUBLIC_SYNTHETIC_CONFORMANCE",
+  "packs": [
+    {"id": "ADP-NLEG-TINY", "classification": "SYNTHETIC_HAND_ORACLES", "opening": "explicit balances/positions/debt/claims and market snapshot", "units": "native currency counts, exact ticks/lots, signed nanosecond clocks", "coverage": "net-output3/4leg, partial/cancel, atomic-fault, modeled firm quote"},
+    {"id": "ADP-CARRY-SPARSE", "classification": "SYNTHETIC_SCHEDULED_OBLIGATIONS", "coverage": "actual financing/recall/claims, risk shocks between fills and sparse100day residual scaling"}
+  ],
+  "public_packet_manifest": ".maturin/q121-11/attempt-001/domain-evidence-v5/manifest.json",
+  "actual_retained_public_packets": 11,
+  "native_extension_sha256": "fb7c1f7f20d1f2f304e41a8925682ea04cc31316b7ff2456dc1e6a3779749a0e",
+  "new_downloads": false,
+  "private_data": false,
+  "observed_rfq_or_native_spread": "NOT_ADMITTED_NO_QUALIFIED_PACK",
+  "empirical_calibration": "NOT_CERTIFIED"
+}

@@ -1,0 +1,94 @@
+{
+  "broader_optional_regression": "TWO_REPRODUCED_BASELINE_FAILURES_NOT_PASS",
+  "candidate": {
+    "files": {
+      "_quantbt_native/__init__.py": "0f126297d1089905c778923e8b3afa883aa815b2a5e5b7ef208185d66bf9a1f9",
+      "_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so": "fb7c1f7f20d1f2f304e41a8925682ea04cc31316b7ff2456dc1e6a3779749a0e"
+    },
+    "schema": "quantbt.q12111.native_candidate.v1",
+    "scope": "LOCAL_SOURCE_CANDIDATE_NOT_RELEASE_VERSION_OR_WHEEL_CERTIFICATION",
+    "site_packages_modified": false,
+    "wheel": ".maturin/q121-11/attempt-001/native-wheel-v5/quantbt_native-0.4.3-cp312-cp312-manylinux_2_34_x86_64.whl",
+    "wheel_sha256": "82922d8f084e93b95b270f0fb6b6f8a258b5ffddef98bac6222d10e906626e7f"
+  },
+  "cleanup": {
+    "after_available_bytes": 15662723072,
+    "after_free_inodes": 6221742,
+    "before_available_bytes": 15408586752,
+    "busy_owners": [],
+    "captured_utc": "2026-11-06T17:04:44.481651+00:00",
+    "delegates_closed": [
+      "01a1b14b-550c-7a61-83ac-cd0586347f1c",
+      "01a1b15a-5adb-7492-b7c3-4211fa9c6d46",
+      "01a1b15d-fac4-79c1-ba29-08a5310a89eb"
+    ],
+    "earlier_delegate_registry_status": null,
+    "executed": true,
+    "host_pid1": "systemd",
+    "host_pids_checked": 157,
+    "observed_free_bytes_delta": 254136320,
+    "preserved": "all source, artifacts, receipts, existing environments/offline libraries, private data and unrelated services",
+    "protected_files": 1267,
+    "protected_mismatches": [],
+    "removed_paths": [
+      ".maturin/q121-11/attempt-001/scratch/cargo",
+      ".maturin/q121-11/attempt-001/scratch/pytest",
+      ".maturin/q121-11/attempt-001/scratch/numba",
+      ".maturin/q121-11/attempt-001/scratch/native-import",
+      ".maturin/q121-11/attempt-001/scratch/native-import-v2",
+      ".maturin/q121-11/attempt-001/scratch/native-import-v3",
+      ".maturin/q121-11/attempt-001/scratch/native-import-v4",
+      ".maturin/q121-11/attempt-001/scratch/native-import-v5"
+    ],
+    "schema": "quantbt.q12111.cleanup.v1",
+    "single_owner_lock": ".maturin/q121-runtime-owner.lock",
+    "source_unchanged": true,
+    "status": "PASS"
+  },
+  "empirical_calibration": "NOT_CERTIFIED",
+  "evidence_manifest": ".maturin/q121-11/attempt-001/domain-evidence-v5/manifest.json",
+  "installed_remote_release": "NOT_RUN_NOT_AUTHORIZED",
+  "legacy_baseline_comparison": {
+    "archive_sha256": "a5524ffb46c97c554d9a33a3ffe91489317ed34744ccb5462f7b089b99a8d395",
+    "baseline_commit": "d7b5145d7b1b7f09d8829e8d6f1b5e06ab29d3bc",
+    "failures": [
+      "test_nautilus_option_two_leg_spread_and_settlement",
+      "test_nautilus_option_underlying_delta_hedge_is_labelled_future_work"
+    ],
+    "outstanding_scope": "LEGACY_NAUTILUS_OPTIONS_NOT_Q12111_PACKAGE_COORDINATION",
+    "production_source_modified": false,
+    "schema": "quantbt.q12111.legacy_baseline_comparison.v1",
+    "status": "TWO_PREEXISTING_FAILURES_REPRODUCED_NOT_TEST_PASS",
+    "test_sha256": "403e1dbda400b45da63ea43fbbe41862c0ee99ca1598adf7d4403761e2131e58"
+  },
+  "new_downloads": false,
+  "new_environments": 0,
+  "observed_native_rfq": "NOT_CERTIFIED_NO_QUALIFIED_PACK",
+  "private_data": false,
+  "receipt_paths": {
+    "architecture-certified": ".maturin/q121-11/attempt-001/architecture-certified/receipt.json",
+    "candidate-extract-certified": ".maturin/q121-11/attempt-001/candidate-extract-certified/receipt.json",
+    "legacy-baseline-check": ".maturin/q121-11/attempt-001/legacy-baseline-check/receipt.json",
+    "native-build-certified": ".maturin/q121-11/attempt-001/native-build-certified/receipt.json",
+    "package-cost-certified": ".maturin/q121-11/attempt-001/package-cost-certified/receipt.json",
+    "public-certified": ".maturin/q121-11/attempt-001/public-certified/receipt.json",
+    "public-evidence-certified": ".maturin/q121-11/attempt-001/public-evidence-certified/receipt.json",
+    "regression-certified": ".maturin/q121-11/attempt-001/regression-certified/receipt.json",
+    "rust-domain-certified": ".maturin/q121-11/attempt-001/rust-domain-certified/receipt.json"
+  },
+  "rust_tests": 370,
+  "schema": "quantbt.q12111.local_contract_certificate.v1",
+  "status": "PASS_WITHIN_GENERIC_MODELED_LOCAL_SCOPE",
+  "tests": {
+    "affected_regression": {
+      "cases": 2380,
+      "failed": 0,
+      "skipped": 0
+    },
+    "package": {
+      "cases": 649,
+      "failed": 0,
+      "skipped": 0
+    }
+  }
+}

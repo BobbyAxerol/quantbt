@@ -1,0 +1,61 @@
+{
+  "first_divergence": "NONE_ON_TESTED_PACKETS_NOT_ALL_POSSIBLE_INPUTS",
+  "packets": [
+    {
+      "fixture": "declared_risk_recovery",
+      "path": ".maturin/q121-11/attempt-001/domain-evidence-v5/declared_risk_recovery.json",
+      "sha256": "e91c613cdbc55f94bee3704e09fa81214a00f5fe792aa3938d75c984e78190c3"
+    },
+    {
+      "fixture": "financed5leg",
+      "path": ".maturin/q121-11/attempt-001/domain-evidence-v5/financed5leg.json",
+      "sha256": "946ec1c371a6bbe93fa863c2cd12a208b5d7524df22debaad095b1fc06d48337"
+    },
+    {
+      "fixture": "firm_rfq_partial",
+      "path": ".maturin/q121-11/attempt-001/domain-evidence-v5/firm_rfq_partial.json",
+      "sha256": "faf71e840e55dbf240aa3a4d8e3ced92cde46dfa1b261849b14e7d07dedc6b5a"
+    },
+    {
+      "fixture": "hedge_100day_sparse",
+      "path": ".maturin/q121-11/attempt-001/domain-evidence-v5/hedge_100day_sparse.json",
+      "sha256": "58592fda41eebd31e0cca338ec006f70959ee547b30df55cfaf136c770ac4f45"
+    },
+    {
+      "fixture": "hedge_partial_cancel_effective",
+      "path": ".maturin/q121-11/attempt-001/domain-evidence-v5/hedge_partial_cancel_effective.json",
+      "sha256": "71479aa8beeb324e6837c8848edbdc16026c4206c706221cdb59544e864e537b"
+    },
+    {
+      "fixture": "hedge_partial_cancel_pending",
+      "path": ".maturin/q121-11/attempt-001/domain-evidence-v5/hedge_partial_cancel_pending.json",
+      "sha256": "e0883a5775f25888595ce29cb4c98ea0ad462a943d79462392955425c04e88ef"
+    },
+    {
+      "fixture": "joint_risk_accepted",
+      "path": ".maturin/q121-11/attempt-001/domain-evidence-v5/joint_risk_accepted.json",
+      "sha256": "99ee5591257effecf8dfb18c7328120ff430942ba30586aca4c36d5bc21332f8"
+    },
+    {
+      "fixture": "joint_risk_rejected",
+      "path": ".maturin/q121-11/attempt-001/domain-evidence-v5/joint_risk_rejected.json",
+      "sha256": "544e4ff418f54445a8384149d9a6f631f7db1847dc1bc2b79b1e67778f20e135"
+    },
+    {
+      "fixture": "redemption4leg",
+      "path": ".maturin/q121-11/attempt-001/domain-evidence-v5/redemption4leg.json",
+      "sha256": "821bb69258d73191f08c8452193b1c699e1f049ee47f7b3591fe07c497968c8a"
+    },
+    {
+      "fixture": "triangle3_fee",
+      "path": ".maturin/q121-11/attempt-001/domain-evidence-v5/triangle3_fee.json",
+      "sha256": "d47580d0d77aeb467274d5089edf72b54c73c601f4cffbecd48440f7e6d15fbb"
+    },
+    {
+      "fixture": "triangle3_leftover",
+      "path": ".maturin/q121-11/attempt-001/domain-evidence-v5/triangle3_leftover.json",
+      "sha256": "67d67a8bcb5d555c7ef0374f96013663d4bf6478e8442b7b6a8bf7ab83eaf60d"
+    }
+  ],
+  "schema": "quantbt.q12111.trace_index.v1"
+}
