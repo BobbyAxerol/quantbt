@@ -10,7 +10,13 @@ from pathlib import Path
 import resource
 import signal
 import subprocess
+import sys
 import time
+
+try:
+    from .owner import runtime_owner
+except ImportError:
+    from owner import runtime_owner
 
 ROOT = Path(__file__).resolve().parents[2]
 LANE = ROOT / ".maturin/q121-03/attempt-001"
@@ -21,8 +27,9 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def pins(rust_only=False):
-    scope = ["rust"] if rust_only else ["rust", "src", "tests/native_event", "tests/contracts", "tests/accounting_q12104", "tests/carry_q12105", "tests/products_q12106", "tests/options", "tests/test_q12105_funding_clock.py", "tools/q121_runtime"]
+def pins(rust_only=False, tools_only=False):
+    scope = (["tools/q121_runtime", "tests/contracts/test_q121_runtime_owner.py"] if tools_only else
+        ["rust"] if rust_only else ["rust", "src", "tests/native_event", "tests/contracts", "tests/accounting_q12104", "tests/carry_q12105", "tests/products_q12106", "tests/risk_q12107", "tests/options", "tests/test_q12105_funding_clock.py", "tools/q121_runtime"])
     names = subprocess.check_output(["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z",
         "--", *scope], cwd=ROOT).decode().split("\0")
     return {name: digest(ROOT / name) for name in sorted(set(names)) if name and (ROOT / name).is_file()}
@@ -59,16 +66,34 @@ def owned_rss(pid):
     return total
 
 
-def main():
+def scratch_bytes(root):
+    seen, total = set(), 0
+    for directory, _folders, files in os.walk(root):
+        for name in files:
+            try:
+                info = (Path(directory) / name).stat(follow_symlinks=False)
+            except FileNotFoundError:
+                continue
+            identity = (info.st_dev, info.st_ino)
+            if identity not in seen:
+                seen.add(identity)
+                total += info.st_blocks * 512
+    return total
+
+
+def run(lock_fd):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--name", required=True)
-    parser.add_argument("--phase", choices=("q121-03", "q121-04", "q121-05", "q121-06"), default="q121-03")
+    parser.add_argument("--phase", choices=("q121-03", "q121-04", "q121-05", "q121-06", "q121-07"), default="q121-03")
     parser.add_argument("--timeout", type=int, default=900)
     parser.add_argument("--candidate", action="store_true")
     parser.add_argument("--candidate-revision", type=int, choices=(1,2,3,4), default=1)
     parser.add_argument("--rust-only", action="store_true", help="Pin only Rust build inputs; never claim a core source certificate")
+    parser.add_argument("--tools-only", action="store_true", help="Pin only the serial-owner harness and its unit tests")
     parser.add_argument("command", nargs=argparse.REMAINDER)
     args = parser.parse_args()
+    if args.rust_only and args.tools_only:
+        raise ValueError("qualification source scopes are mutually exclusive")
     if args.phase=="q121-03" and args.candidate_revision>3:
         raise ValueError("candidate revision not registered for Q121-03")
     global LANE
@@ -86,7 +111,7 @@ def main():
     plan = json.loads(plan_path.read_text())
     output = LANE / args.name
     output.mkdir(exist_ok=False)
-    source = pins(args.rust_only)
+    source = pins(args.rust_only, args.tools_only)
     save(output / "source-pins.json", source)
     save(output / "entry.json", {"captured_utc": datetime.now(timezone.utc).isoformat(),
         "command": command, "plan_sha256": digest(plan_path),
@@ -105,25 +130,38 @@ def main():
         suffix = "" if args.candidate_revision == 1 else f"-v{args.candidate_revision}"
         env["PYTHONPATH"] = str(scratch / f"native-import{suffix}") + os.pathsep + env["PYTHONPATH"]
     started, peak, reason = time.monotonic(), 0, None
+    scratch_peak, last_scan = 0, 0.0
     with (output / "command.log").open("x") as log:
-        process = subprocess.Popen(command, cwd=ROOT, env=env, start_new_session=True, stdout=log, stderr=subprocess.STDOUT)
-        while process.poll() is None:
-            peak = max(peak, owned_rss(process.pid))
-            fs = os.statvfs(ROOT)
-            if peak > RSS or time.monotonic() - started > args.timeout or fs.f_bavail * fs.f_frsize < RESERVE:
-                reason = "RESOURCE_GUARD"
+        process = subprocess.Popen(command, cwd=ROOT, env=env, start_new_session=True, stdout=log, stderr=subprocess.STDOUT, pass_fds=(lock_fd,))
+        try:
+            while process.poll() is None:
+                peak = max(peak, owned_rss(process.pid))
+                now = time.monotonic()
+                if now - last_scan >= 1:
+                    scratch_peak = max(scratch_peak, scratch_bytes(scratch))
+                    last_scan = now
+                fs = os.statvfs(ROOT)
+                if peak > RSS or now - started > args.timeout or fs.f_bavail * fs.f_frsize < RESERVE or scratch_peak > plan["limits"]["scratch_bytes"]:
+                    reason = "RESOURCE_GUARD"
+                    break
+                time.sleep(.1)
+        except BaseException as error:
+            reason = f"OWNER_INTERRUPTED:{type(error).__name__}"
+        finally:
+            if process.poll() is None:
                 os.killpg(process.pid, signal.SIGTERM)
                 try:
                     process.wait(timeout=5)
                 except subprocess.TimeoutExpired:
                     os.killpg(process.pid, signal.SIGKILL)
-                break
-            time.sleep(.1)
-        code = process.wait()
-    unchanged = source == pins(args.rust_only)
+            code = process.wait()
+            scratch_peak = max(scratch_peak, scratch_bytes(scratch))
+    unchanged = source == pins(args.rust_only, args.tools_only)
     result = {"schema": f"quantbt.{args.phase.replace('-', '')}.command.v1", "command": command, "exit_code": code,
         "source_unchanged": unchanged, "observed_tree_peak_rss_bytes": peak,
-        "source_scope": "RUST_ONLY" if args.rust_only else "RUST_PYTHON_TESTS_TOOLS",
+        "single_owner_lock": ".maturin/q121-runtime-owner.lock",
+        "observed_scratch_peak_bytes": scratch_peak,
+        "source_scope": "TOOLS_ONLY" if args.tools_only else "RUST_ONLY" if args.rust_only else "RUST_PYTHON_TESTS_TOOLS",
         "wall_seconds": time.monotonic() - started, "stop_reason": reason,
         "log_sha256": digest(output / "command.log"), "source_pins_sha256": digest(output / "source-pins.json"),
         "child_high_water_rss_bytes": resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss * 1024,
@@ -132,6 +170,19 @@ def main():
     save(output / "receipt.json", result)
     print(json.dumps(result, sort_keys=True))
     return 0 if result["status"] == "PASS" else 1
+
+
+def main():
+    phase = sys.argv[sys.argv.index("--phase") + 1] if "--phase" in sys.argv else "q121-03"
+    (ROOT / ".maturin").mkdir(exist_ok=True)
+    def interrupted(_signum, _frame):
+        raise InterruptedError("qualification owner interrupted")
+    previous = signal.signal(signal.SIGTERM, interrupted)
+    try:
+        with runtime_owner(ROOT / ".maturin/q121-runtime-owner.lock", phase=phase, command=sys.argv[1:], inherit_to_child=True) as owner:
+            return run(owner["lock_fd"])
+    finally:
+        signal.signal(signal.SIGTERM, previous)
 
 
 if __name__ == "__main__":

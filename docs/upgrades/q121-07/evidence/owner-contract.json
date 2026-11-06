@@ -1,0 +1,24 @@
+{
+  "child_high_water_rss_bytes": 55083008,
+  "command": [
+    "/root/bobby/pool_alpha/.venv/bin/python",
+    "tools/q121_runtime/pytest_runner.py",
+    "-q",
+    "tests/contracts/test_q121_runtime_owner.py",
+    "--basetemp=.maturin/q121-07/attempt-001/scratch/pytest/owner",
+    "--junitxml=.maturin/q121-07/attempt-001/owner-tests.xml"
+  ],
+  "exit_code": 0,
+  "log_sha256": "1ca077c2ebd8061ff04005144e98195bd3ff2353f24dd7be97d759b04622df3f",
+  "observed_scratch_peak_bytes": 57344,
+  "observed_tree_peak_rss_bytes": 79261696,
+  "publication": "NOT_AUTHORIZED",
+  "schema": "quantbt.q12107.command.v1",
+  "single_owner_lock": ".maturin/q121-runtime-owner.lock",
+  "source_pins_sha256": "35143464cb165fe25a161a334eb8df89762b358ffd102e81c7c2c8baade1775e",
+  "source_scope": "TOOLS_ONLY",
+  "source_unchanged": true,
+  "status": "PASS",
+  "stop_reason": null,
+  "wall_seconds": 2.4321320159942843
+}
