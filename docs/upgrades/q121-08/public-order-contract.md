@@ -1,6 +1,6 @@
 # Q121-08 Candidate Public Order Contract
 
-Status: integration in progress, not a phase exit or public release certificate.
+Status: locally scoped source/public-route proof; not a public release certificate.
 The authoritative scope is [phase08](../../../upgrade/implement.md#q121-08) and
 [ADR008](../../adr/ADR-Q121-008-order-acceptance-and-feedback.md).
 
@@ -111,9 +111,8 @@ combinations reject pending additional reconciliation. Legacy versioned IOC
 terminal/remainder conventions are not relabeled as the new lifecycle contract.
 Actual quantities and child activation are checked independently.
 
-Candidate v2 now has actual public proof for order feedback and non-order
-account receipts in score/compact/audit, as scoped in the journal. Before08 exit,
-remaining work includes fee-tier/definition-change rows, specialized route
-overlap, the final combination matrix, affected
-regression, cost controls and host-verified cleanup. Until those gates pass, the
-candidate metadata does not claim completed matching certification.
+Candidate v7 has actual public proof for order/account feedback, effective rules,
+declared specialized-route overlap, affected regression and cost controls. The
+[phase report](phase-report.md) and its strict JSON bind final source, terminal
+cleanup and artifact identities. Candidate metadata remains unpromoted: local
+conformance is not detailed09 matching, downstream integration or release proof.

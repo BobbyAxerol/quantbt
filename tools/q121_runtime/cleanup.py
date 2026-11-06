@@ -8,6 +8,12 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import sys
+
+try:
+    from .owner import runtime_owner
+except ImportError:
+    from owner import runtime_owner
 
 ROOT = Path(__file__).resolve().parents[2]
 LANE = ROOT / ".maturin/q121-03/attempt-001"
@@ -64,7 +70,7 @@ def host_owners(roots):
     return checked, busy
 
 
-def main():
+def run():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--execute", action="store_true")
     parser.add_argument("--phase", choices=("q121-03", "q121-04", "q121-05", "q121-06", "q121-07", "q121-08"), default="q121-03")
@@ -79,6 +85,8 @@ def main():
         delegates = [row["id"] for row in registry["delegates"]]
     if (LANE/"cleanup.json").exists(): raise ValueError("cleanup receipt exists; do not overwrite")
     names = NAMES if args.phase == "q121-03" else ("cargo", "pytest", "numba", "hypothesis", "native-import", "native-import-v2", "native-import-v3", "native-import-v4")
+    if args.phase == "q121-08":
+        names = (*names, "native-import-v5", "native-import-v6", "native-import-v7")
     roots = [LANE/"scratch"/name for name in names]
     for path in roots:
         if path.is_symlink() or path.resolve() != path:
@@ -102,6 +110,7 @@ def main():
     after = os.statvfs(ROOT)
     result = {"schema": f"quantbt.{args.phase.replace('-', '')}.cleanup.v1", "captured_utc": datetime.now(timezone.utc).isoformat(),
         "executed": args.execute, "host_pid1": "systemd", "host_pids_checked": checked, "busy_owners": busy,
+        "single_owner_lock": ".maturin/q121-runtime-owner.lock",
         "removed_paths": removed, "protected_files": len(pins), "protected_mismatches": mismatches,
         "source_unchanged": not mismatches,
         "before_available_bytes": before.f_bavail*before.f_frsize, "after_available_bytes": after.f_bavail*after.f_frsize,
@@ -117,6 +126,12 @@ def main():
     save(LANE/"cleanup.json", result)
     print(json.dumps(result, sort_keys=True))
     return 0 if result["status"] == "PASS" else 1
+
+
+def main():
+    with runtime_owner(ROOT/".maturin/q121-runtime-owner.lock",
+        phase="q121-cleanup", command=sys.argv):
+        return run()
 
 
 if __name__ == "__main__": raise SystemExit(main())

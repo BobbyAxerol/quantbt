@@ -506,3 +506,22 @@ nonexistent public `result.turnover` attribute; the actual public path is
 asserts16 actual fills from the lifecycle counter and separately records
 materialized fill rows, so compact omission cannot masquerade as zero activity.
 No benchmark samples/value receipt was published by the failed driver.
+
+Final evidence capture is registered before execution: four tiny existing public
+fixtures retain actual SoA facts for guide39.2, fee tiers, definition cancel and
+one-order FOK noncommit. No optimizer/private alpha or new native source change.
+The existing cost values remain immutable. A separate analyzer marks unequal
+materialized artifacts NOT_COMPARABLE and suppresses their ratios; public callback
+cells retain the measured slower Rust costs. Four pure analyzer negatives/controls
+join the final affected regression. Cleanup runs only after these consumers exit.
+
+Final capture passes on exact v7 and retains four actual public traces, including
+guide39.2 residual27BASE-seconds and30% primary completion. The final affected
+suite now passes672 cases,0 skips; native library/coupled set passes268,0 ignored.
+Architecture and scoped plan/guide/docs links pass without a threshold change.
+The raw cost receipt remains immutable; its original blanket wording is narrowed
+by a new analysis artifact. Research/static is NOT_COMPARABLE (Python0 versus
+Rust16 materialized fills), with ratios unavailable. Current matched callback
+Rust p50 is1.696x research and1.770x audit Python; static/audit ratio0.836. None
+is a WFO, historical-speedup or venue claim. Q12103 NOT_MET stays assigned to13.
+The future driver wording is corrected, without rerunning or rewriting samples.

@@ -93,7 +93,7 @@ def run(lock_fd):
     parser.add_argument("--phase", choices=("q121-03", "q121-04", "q121-05", "q121-06", "q121-07", "q121-08"), default="q121-03")
     parser.add_argument("--timeout", type=int, default=900)
     parser.add_argument("--candidate", action="store_true")
-    parser.add_argument("--candidate-revision", type=int, choices=(1,2,3,4), default=1)
+    parser.add_argument("--candidate-revision", type=int, choices=(1,2,3,4,5,6,7), default=1)
     parser.add_argument("--rust-only", action="store_true", help="Pin only Rust build inputs; never claim a core source certificate")
     parser.add_argument("--tools-only", action="store_true", help="Pin only the serial-owner harness and its unit tests")
     parser.add_argument("command", nargs=argparse.REMAINDER)
@@ -102,6 +102,8 @@ def run(lock_fd):
         raise ValueError("qualification source scopes are mutually exclusive")
     if args.phase=="q121-03" and args.candidate_revision>3:
         raise ValueError("candidate revision not registered for Q121-03")
+    if args.phase!="q121-08" and args.candidate_revision>4:
+        raise ValueError("candidate revisions5..7 registered only for Q121-08 correctness closure")
     global LANE
     LANE = ROOT / ".maturin" / args.phase / "attempt-001"
     if not args.name.replace("-", "").isalnum() or not 0 < args.timeout <= 900:
