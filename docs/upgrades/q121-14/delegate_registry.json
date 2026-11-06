@@ -1,1 +1,1 @@
-{"schema":"quantbt.q12114.delegates.v1","runtime_owner":"MAIN_ONLY","delegates":[{"id":"01a1b31f-bdf1-73d1-a670-b8a282b7c510","role":"READ_ONLY_EXISTING_ALLOCATOR_AND_REPLAY_MAP","status":"ACTIVE","execution":"FORBIDDEN"}]}
+{"schema":"quantbt.q12114.delegates.v1","runtime_owner":"MAIN_ONLY","delegates":[{"id":"01a1b31f-bdf1-73d1-a670-b8a282b7c510","role":"READ_ONLY_EXISTING_ALLOCATOR_AND_REPLAY_MAP","status":"CLOSED","execution":"FORBIDDEN"},{"id":"01a1b324-3ea3-7593-ad07-2d66b114602b","role":"AUTHOR_DEPENDENCE_MODULE_AND_TESTS","status":"CLOSED","execution":"FORBIDDEN"}]}
