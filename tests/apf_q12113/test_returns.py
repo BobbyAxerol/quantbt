@@ -10,7 +10,7 @@ from quantbt.diagnostics.apf.contracts import EvidenceBundle, EvidenceManifest
 from quantbt.diagnostics.apf.normalization import normalize
 from quantbt.metrics.reporting.flow_units import exact_interval
 
-from .fixtures import DAY, YEAR, bundle, flow, flow_manifest, manifest, mark, plan
+from .fixtures import DAY, YEAR, bundle, flow, flow_manifest, manifest, mark, plan, reseal
 
 
 def test_no_flow_and_canonical_metrics():
@@ -64,7 +64,7 @@ def test_no_negative_denominator_continuation_and_explicit_recap():
     assert "NONPOSITIVE_CAPITAL_CONTINUATION" in p["rows"][-1]["reasons"]
     d = bundle((100.,-50.,10.), times=(0,DAY,YEAR)).record.data
     d["tables"]["economic_path"][-1]["segment_id"] = "recap2"
-    p = normalize(EvidenceBundle.from_frames(d["manifest"], **d["tables"]), plan()).data
+    p = normalize(reseal(d), plan()).data
     assert p["rows"][-1]["unit_nav"] == 1
     assert p["metrics"]["total_return"]["value"] is None
     assert "EXPLICIT_SEGMENT_BOUNDARY_NO_STITCHING" in p["reasons"]
@@ -113,7 +113,7 @@ def test_internal_transfer_has_linked_legs_and_scope_is_not_a_label():
 def test_missing_not_flat_zero(bad):
     d = bundle().record.data
     d["tables"]["economic_path"][-1]["status"] = bad
-    p = normalize(EvidenceBundle.from_frames(d["manifest"],**d["tables"]),plan()).data
+    p = normalize(reseal(d),plan()).data
     assert p["rows"][-1]["simple_net_return"] is None
     assert p["metrics"]["total_return"]["value"] is None
     good = normalize(bundle((100.,100.)),plan()).data

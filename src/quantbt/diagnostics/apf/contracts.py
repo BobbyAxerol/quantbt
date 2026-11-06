@@ -72,7 +72,7 @@ class EvidenceManifest:
         required = {"schema", "key", "alpha", "scope", "clock", "stage", "execution_environment",
                     "promotion_stage", "evidence_role", "observation_status", "status", "economics",
                     "reconciliation", "source_revisions", "supersedes", "worker_attempt", "research_attempt"}
-        if set(d) - {"data_role_intervals", "runtime"} != required or d["schema"] != MANIFEST_SCHEMA:
+        if set(d) - {"data_role_intervals", "runtime", "table_digest"} != required or d["schema"] != MANIFEST_SCHEMA:
             raise EvidenceError("exact run_evidence.v1 manifest required")
         RunKey(**d["key"])
         a = d["alpha"]
@@ -149,6 +149,8 @@ class EvidenceManifest:
         if d["reconciliation"] not in {"RECONCILED", "UNRECONCILED", "UNKNOWN"}:
             raise EvidenceError("explicit reconciliation status required")
         _revisions(d["source_revisions"])
+        if "table_digest" in d:
+            sha(d["table_digest"])
         if "runtime" in d:
             r = d["runtime"]
             if type(r) is not dict or set(r) != {"engine_version", "native_version", "source_digest", "data_snapshot_digest", "instrument_profile"}:
@@ -209,6 +211,8 @@ class EvidenceBundle:
         for rows in d["tables"].values():
             if type(rows) is not list or any(type(row) is not dict for row in rows):
                 raise EvidenceError("complete structured table rows required")
+        if d["manifest"].get("table_digest") != digest(d["tables"]):
+            raise EvidenceError("semantic table digest missing or differs from manifest")
 
     @classmethod
     def from_frames(cls, manifest, **tables):
@@ -217,7 +221,12 @@ class EvidenceBundle:
         for name, value in tables.items():
             # Dataframe conversion is an input adapter only, not numerical authority.
             rows[name] = value.to_dict(orient="records") if hasattr(value, "columns") else value
-        return cls(Record.of(dict(schema=BUNDLE_SCHEMA, manifest=manifest.record.data, tables=rows)))
+        bound = manifest.record.data
+        actual = digest(rows)
+        if "table_digest" in bound and bound["table_digest"] != actual:
+            raise EvidenceError("manifest table digest conflicts with supplied frames; use an explicit new revision/template")
+        bound["table_digest"] = actual
+        return cls(Record.of(dict(schema=BUNDLE_SCHEMA, manifest=bound, tables=rows)))
 
     @property
     def manifest(self):

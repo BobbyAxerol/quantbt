@@ -53,3 +53,10 @@ def flow(time, quantity, pre, post, *, source="investor", target="account", kind
     return dict(flow_id="f1", time_ns=time, sequence=sequence, available_at_ns=time,
         kind=kind, from_scope=source, to_scope=target, quantity=quantity, currency="USD",
         pre_equity=pre, post_equity=post, legs=[], source_id="flows", revision="1", **kwargs)
+
+
+def reseal(data):
+    """Explicit synthetic mutation admission; never bypass a retained digest."""
+    meta = deepcopy(data["manifest"])
+    meta.pop("table_digest",None)
+    return EvidenceBundle.from_frames(meta,**data["tables"])

@@ -8,7 +8,7 @@ from quantbt.diagnostics.apf import (EvidenceBundle, InMemoryEvidenceSource, Qua
 from quantbt.diagnostics.apf.normalization import normalize
 from quantbt.metrics.reporting.flow_units import exact_interval
 
-from .fixtures import DAY, YEAR, bundle, flow, flow_manifest, manifest, plan
+from .fixtures import DAY, YEAR, bundle, flow, flow_manifest, manifest, plan, reseal
 
 
 def test_flow_boundary_peak_is_not_hidden_from_drawdown():
@@ -44,7 +44,7 @@ def test_explicit_recap_preserves_old_segment_boundary_loss():
     f = flow(YEAR//2,150.,-50.,100.)
     d = bundle((100.,100.),meta=flow_manifest(),cashflows=[f]).record.data
     d["tables"]["economic_path"][-1]["segment_id"] = "recapitalized"
-    p = normalize(EvidenceBundle.from_frames(d["manifest"],**d["tables"]),plan()).data
+    p = normalize(reseal(d),plan()).data
     old = [r for r in p["unit_path"] if r["segment_id"] == "s1"]
     assert old[-1]["simple_net_return"] == -1.5
     assert old[-1]["unit_nav"] == -.5
@@ -87,7 +87,7 @@ def test_unavailable_valuation_is_masked_from_all_physical_outputs():
     b = bundle((100.,200.))
     d = b.record.data
     d["tables"]["economic_path"][-1]["available_at_ns"] = YEAR+1
-    p = normalize(EvidenceBundle.from_frames(d["manifest"],**d["tables"]),plan()).data
+    p = normalize(reseal(d),plan()).data
     assert p["rows"][-1]["native_equity"] is None
     assert p["rows"][-1]["physical_equity"] is None
     assert p["metrics"]["physical_funds_growth"]["value"] is None
@@ -157,7 +157,7 @@ def test_exposure_availability_follows_returned_values_not_empty_table_presence(
     assert not p["fields_available"]["exposure"]
     d = bundle().record.data
     d["tables"]["economic_path"][-1]["active_exposure"] = 1
-    p = normalize(EvidenceBundle.from_frames(d["manifest"],**d["tables"]),plan()).data
+    p = normalize(reseal(d),plan()).data
     assert p["fields_available"]["exposure"]
 
 

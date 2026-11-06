@@ -61,6 +61,8 @@ def _manifest(value, budget):
     if len(value.record.payload.encode("utf-8")) > budget.max_manifest_bytes:
         raise ResourceLimit("manifest byte budget exceeded")
     copied = EvidenceManifest(Record(value.record.payload))
+    if "table_digest" not in copied.record.data:
+        raise EvidenceError("source manifest requires a semantic table digest before catalog admission")
     if copied.identity != value.identity:
         raise EvidenceConflict("manifest identity differs from immutable content")
     return copied
