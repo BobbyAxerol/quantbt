@@ -1,0 +1,27 @@
+{
+  "allowed_claim": "BOUNDED_POLICY_CONFORMANCE_AND_REUSED_OBSERVED_INTEGRATION",
+  "packs": [
+    {
+      "classification": "SYNTHETIC_HAND_ORACLES",
+      "id": "ADP-CORE-TINY-POLICIES",
+      "identity": {
+        "path": ".maturin/q121-10/attempt-001/final-public-regression-002/receipt.json",
+        "sha256": "72309b3c05dcbe44e5ca852b43365f142187fec4a5270f4fdb622e72c5e0f747"
+      },
+      "units": "explicit integer ticks/lots/native currency counts/ns"
+    },
+    {
+      "classification": "ONE_PRIOR_ACTUAL_PUBLIC_SLICE_TWO_MODELED_POLICY_SCENARIOS",
+      "id": "ADP-L2-PRIOR-SLICE",
+      "identity": {
+        "path": ".maturin/q121-10/attempt-001/observed-policy-proof-v2.json",
+        "sha256": "a02c351e6d99475bf78d520771f064ea14419849718619ffb02c382cf2696fcf"
+      },
+      "new_download": false,
+      "raw_parser_rerun": false,
+      "source_events": 131
+    }
+  ],
+  "private_alphas_or_data": false,
+  "schema": "quantbt.q12110.acceptance_data.v1"
+}

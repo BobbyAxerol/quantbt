@@ -12,8 +12,8 @@
     {
       "id": "01a1b090-5fa7-7fb3-9fe7-8f3352026a9b",
       "status": "CLOSED",
-      "scope": "Pure Rust bounded parent controller and exact oracle sources; MAIN executes",
-      "write_scope": ["rust/crates/quantbt-engine/src/orders/algorithms_v1", "rust/crates/quantbt-engine/src/orders/mod.rs"],
+      "scope": "Authoring and two read-only integration reviews completed; MAIN reproduced and addressed report identity, Definition wake, report frontier and admission-capacity findings",
+      "write_scope": [],
       "tests_builds_imports_network_allowed": false
     }
   ]

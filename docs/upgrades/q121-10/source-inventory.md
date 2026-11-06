@@ -1,5 +1,10 @@
 # Q121-10 Source Inventory
 
+**Historical admission snapshot:** the status and missing-policy descriptions
+below describe source inspection before owner contract approval. They are not
+the current implementation/support status. The terminal disposition lives in
+the [phase report](phase-report.md); historical findings/receipts are retained.
+
 2026-11-06 Asia/Saigon. Branch: `feat/v1.2.1-economics-apf`.
 **AUTHOR-ONLY / SOURCE_INSPECTION_ONLY / TESTS_NOT_RUN / NO_CAPABILITY_PROMOTED.**
 MAIN's [contract freeze](contract-freeze.md) remains pending owner answers.

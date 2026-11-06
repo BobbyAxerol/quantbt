@@ -1,0 +1,24 @@
+{
+  "artifact": {
+    "files": {
+      "_quantbt_native/__init__.py": "0f126297d1089905c778923e8b3afa883aa815b2a5e5b7ef208185d66bf9a1f9",
+      "_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so": "280a2733c3284cef5d07f1b58142f8fd45e76f35868d3b33ac04546d39a7fe18"
+    },
+    "schema": "quantbt.q12110.native_candidate.v1",
+    "scope": "LOCAL_SOURCE_CANDIDATE_NOT_RELEASE_VERSION_OR_WHEEL_CERTIFICATION",
+    "site_packages_modified": false,
+    "wheel": ".maturin/q121-10/attempt-001/native-wheel-v3/quantbt_native-0.4.3-cp312-cp312-manylinux_2_34_x86_64.whl",
+    "wheel_sha256": "2cb1d34641d554ba0f74ba16015e2ff3fcaa770f26a4edbe9779889fe855effa"
+  },
+  "contract_conformance": "LOCAL_GENERIC_POLICY_PASS",
+  "cost": {
+    "path": ".maturin/q121-10/attempt-001/policy-cost-v2.json",
+    "sha256": "353e7dc838bf4b52a7e21e25c6e85492e91c717878230826ce798287c95ca1e4"
+  },
+  "empirical_model_calibration": "NOT_CERTIFIED",
+  "installed_remote_release": "Q12115_16_NOT_RUN_NOT_AUTHORIZED",
+  "observed_data_integration": "ONE_PRIOR_SLICE_BBO_AND_VISIBLE_SLICING_PASS",
+  "package_family_integration": "Q12111_12_NOT_RUN",
+  "schema": "quantbt.q12110.three_axes.v1",
+  "venue_native_api": "NOT_CLAIMED"
+}

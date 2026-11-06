@@ -1,0 +1,186 @@
+# Public Policy Examples
+
+Q121-10 source candidate, not a published-package or venue certificate. The
+installed native module must advertise `ORDER_ALGORITHMS_SCHEMA_VERSION=1`.
+An older wheel fails explicitly; no hidden Python callback implementation is
+substituted. Follow the phase report for the exact locally tested artifact.
+
+## Ownership And Locus
+
+Use the existing `QuantBTEndpoint.event_driven` financial-order route. Every
+policy runs through the existing Rust `CarrySessionV1`, admission, liquidity,
+fees, reservations and financial ledger. There is no policy-owned account.
+
+`locus="client"` is a Rust controller consuming received client facts, not a
+Python strategy translation. `locus="native"` is a generic modeled exchange-local
+controller, **not** a claim that a venue offers this order type or payload.
+Native commands are local after initial arrival; client commands incur the
+declared submit/cancel/amend latencies. Arbitrary `on_order_event` user code
+remains Python and receives only eligible facts through the unchanged strategy
+route. Native parent loops do not require a Python callback per quote/reprice.
+
+## Complete BBO Fixture
+
+This executable synthetic fixture buys five BASE lots at the actual ask100,
+not the requested limit as an invented fill. Times are integer nanoseconds;
+price/quantity quantums and native-currency quantums are separately declared.
+
+```python
+from quantbt import QuantBTEndpoint
+from quantbt.core.financial_replay import (
+    FinancialCurrency, FinancialPrice, FinancialReplayRequest,
+)
+from quantbt.core.liquidity_execution import (
+    LiquidityExecutionBundle, LiquidityExecutionEvent,
+    LiquidityExecutionLevel, LiquidityExecutionProfile,
+)
+from quantbt.core.order_algorithms import (
+    AlgorithmBbo, BboReference, ExecutionAlgorithmBundle, ExecutionAlgorithmTask,
+)
+from quantbt.core.order_execution import (
+    OrderExecutionBundle, OrderExecutionCommand,
+    OrderExecutionInstrument, OrderExecutionProfile,
+)
+
+reference = BboReference(same_side=False, level=1, offset_ticks=0,
+    maximum_age_ns=1000, resolve="decision")
+place = OrderExecutionCommand(command_id=100, order_id=100, task_id=77,
+    revision_id=1, action="place", account=0, symbol=0, side=1,
+    style="limit", price_ticks=100, tif="gtc", demand_unit="lots",
+    demand_count=5, reduce_only=False, post_only=False)
+task = ExecutionAlgorithmTask(policy_id=1, profile_revision=1, locus="client",
+    starts_at=2, submit_at=2, deadline_at=90, maximum_actions=32,
+    command_id_base=1000, template=place, policy=AlgorithmBbo(reference=reference))
+book = LiquidityExecutionEvent(event_id=1, source_id=71, source_sequence=1,
+    economic_at=1, available_at=1, received_at=1, symbol=0, epoch=1,
+    sequence=1, kind="snapshot", levels=(
+        LiquidityExecutionLevel(side=1, price_ticks=99, lots=10),
+        LiquidityExecutionLevel(side=-1, price_ticks=100, lots=10)))
+orders = OrderExecutionBundle(
+    profile=OrderExecutionProfile(revision=1, maximum_orders=32,
+        maximum_reports_per_order=64, maximum_commands_per_callback=8,
+        submit_latency_ns=0, cancel_latency_ns=0, amend_latency_ns=0,
+        feedback_latency_ns=0),
+    instruments=(OrderExecutionInstrument(symbol=0, definition_revision=1,
+        kind="spot", base=1, quote=0, price_quantum="1", quantity_quantum="1",
+        minimum_lots=1, maximum_lots=1000, minimum_quote_notional_count=0,
+        lower_price_ticks=1, upper_price_ticks=1000),),
+    liquidity_bundle=LiquidityExecutionBundle(
+        profile=LiquidityExecutionProfile(revision=1, model_id=1,
+            fidelity="synthetic", maximum_age_ns=1000, maximum_levels=10),
+        events=(book,)),
+    algorithm_bundle=ExecutionAlgorithmBundle(tasks=(task,)))
+price = lambda value: FinancialPrice(value, 0, 0, maximum_age_ns=1000)
+request = FinancialReplayRequest(accounts=(0,),
+    currencies=(FinancialCurrency("1"), FinancialCurrency("1")), operations=(),
+    as_of=100, reporting_currency=0, fx=(price(1.0), price(100.0)),
+    opening_balances=((0, 0, (20000, 0, 0, 0, 0, 0, 0)),),
+    retention="audit", admission="model_proposal", order_bundle=orders)
+endpoint = QuantBTEndpoint.event_driven(input_mode="orders", profile="audit",
+    backend="rust", accounting_backend="native_currency_v1")
+result = endpoint.simulate(financial_request=request)
+assert result.nav == 20000
+print(result.summary()["algorithms"])
+```
+
+Same-side buy references bid-k; sell references ask-k. Opposite-side reverses
+those choices. k is a one-based distinct price level, not queue position.
+Zero-size tombstones are not ranks; stale/invalid positive levels are not
+skipped to reveal unqualified deeper levels. Missing/stale selected depth gives
+an explicit incomplete policy reason. Offsets are signed encoding ticks;
+buy limits round down and sell limits up to the effective tick multiple.
+The actual fill role/price/fees still come from matching/admission.
+
+## Replace The Policy Explicitly
+
+These fragments replace `task.policy` using `dataclasses.replace`, then replace
+the nested algorithm/order/request bundles. They do not mutate a live run.
+
+```python
+from dataclasses import replace
+from quantbt.core.order_algorithms import (
+    AlgorithmBracket, AlgorithmChase, AlgorithmSlicing, AlgorithmTrailing,
+    ExecutionAlgorithmObservation, ProfitTarget, TrailingDistance,
+)
+
+chase = AlgorithmChase(reference=replace(reference, same_side=True),
+    cadence_ns=5, max_attempts=4, max_distance_ticks=20)
+iceberg = AlgorithmSlicing(child_count=2, minimum_child_count=1,
+    cadence_ns=5, twap=False)  # Visible slicing, not a hidden-reserve queue.
+twap = replace(iceberg, twap=True, random_seed=731)  # Randomization is opt-in.
+bracket = AlgorithmBracket(activation="incremental", oco="fill", source="last",
+    stop_ticks=95, take_profits=(
+        ProfitTarget(trigger_ticks=110, limit_ticks=110, lots=2),
+        ProfitTarget(trigger_ticks=120, limit_ticks=120, lots=3)))
+trailing = AlgorithmTrailing(source="last",
+    distance=TrailingDistance(kind="ticks", value=5))
+tick = ExecutionAlgorithmObservation(event_id=3, source_id=72,
+    source_sequence=1, economic_at=10, available_at=10, received_at=12,
+    symbol=0, source="last", price_ticks=94)
+selected_task = replace(task, policy=bracket)
+selected_orders = replace(orders, algorithm_bundle=ExecutionAlgorithmBundle(
+    tasks=(selected_task,), observations=(tick,)))
+selected_request = replace(request, order_bundle=selected_orders)
+```
+
+Prices above are absolute encoding counts. `TrailingDistance(kind="ppm",
+value=50000)` means5% of the favorable extreme, with distance rounded upward to
+an encoding count. It is not5% of account equity. Stop/TP triggers require the
+selected Last/Mark/Index observations; they never substitute a missing feed or
+read candle extrema. Source clocks and book clocks retain their separate roles.
+Triggering a stop-limit does not imply a fill through a gap.
+
+## Timing And Budget Rules
+
+- Decision fixes the first reference at `starts_at`; Refresh resolves at
+  `submit_at`. Arrival requires native locus and includes the initial declared
+  submit delay once. Subsequent native child/reprice actions are local modeled
+  actions, not repeated client round trips. No venue cadence is inferred.
+- Chase cadence begins at actual initial release. TWAP remains anchored to the
+  requested `submit_at` and skips missed slots without bursts; visible non-TWAP
+  slicing measures cadence from actual release. Both retain one visible live
+  child, including submit-pending and cancel-pending commitments.
+- Chase never silently markets a remainder. Deadline/max attempts/distance
+  stop with an honest remainder; terminal cancels retain actual latency.
+- Bracket protection is a virtual conditional graph until a child is emitted.
+  It follows actual eligible entry lots, not the original unfilled request.
+  `incremental` activates on partial execution; `full_or_cancel` waits for full
+  execution or terminal partial entry knowledge.
+- Fill-OCO and trigger-OCO are distinct generic profiles. Split exits and a
+  triggered stop share one actual-lot budget; there is no simultaneous shared
+  spot stop/TP reservation. A fill-OCO stop can remain waiting behind working
+  TP commitments. The report exposes this protection gap, not a fake fill.
+- Random child size uses an explicit semantic seed and the bounded size policy.
+  Independent runs reset mutable policy, order, financial and RNG state.
+- Child quote budgets retain `quote_notional` or `quote_fee_inclusive` units;
+  never read them as lot counts. Per-fill fee currencies and actual gross lots
+  remain separate. Below-minimum amounts remain explicit unfilled demand.
+- Task target is immutable in this v1 profile. Original target/revision remains
+  the denominator through child cancel/amend/replacement. External child cancels
+  are supported; external child place-ID collisions and external amendments of
+  policy-owned children reject. Policy-owned chase amendments use real accepted
+  revisions and keep the old order after rejection.
+- Spot protection is long-only; short protection uses a position instrument,
+  not a fictitious negative spot holding. Nonzero base-denominated spot fees
+  require a net-acquired protection contract and are explicitly unsupported in
+  this profile. Quote/third-currency fees still use the financial owner. This
+  guard does not restrict ordinary BBO/chase/slicing fee contracts.
+
+## Read The Result
+
+`result.native.order_execution.algorithms` exposes readonly typed buffers with
+`array_schema`, masks and names. `result.summary()["algorithms"]` is a cold JSON-
+safe view with original target, actual entry completion, actor-known counts,
+working/pending/unreleased/terminal demand, protection quantities and limitations.
+
+Actual entry-task completion is **not** protection flatness, spendable received
+assets, hedge/package completion or full account lifecycle completion. A client
+may still know zero fills when the cold financial owner already executed them.
+Audit traces include references, trigger/evaluation times, revisions and actual
+report IDs; details omitted by score/compact remain unavailable, not empty audit
+certificates. Trace truncation has an explicit dropped count/status.
+
+The fixture's BASE valuation100 is deliberately fixed for reporting; quotes are
+not automatically valuation/FX updates. Supply eligible financial valuation
+events for a changing mark. No Sharpe/win-rate/account-return panel is invented
+from terminal NAV, and no partial account is forced flat at the horizon.

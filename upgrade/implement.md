@@ -41696,14 +41696,20 @@ historical authoring checkpoints without overwriting their original disposition.
 <a id="q121-10"></a>
 ### Phase Q121-10 - BBO Policies, Bracket/OCO, Trailing, Chase and Iceberg
 
-**Status:** OWNER_PHASE_APPROVED / ADMISSION_IN_PROGRESS / PROFILE_FREEZE_PENDING / TESTS_NOT_RUN / NO_CAPABILITY_PROMOTED.
+**Status:** LOCAL_SCOPED_PHASE_PASS / HOST_CLEANUP_COMPLETE / NO_CAPABILITY_PROMOTED.
 **Current Admission (2026-11-06, Asia/Saigon):** Owner approved this phase after
 Q121-09 closed at `49a73e4`. Read the linked guide/contracts and preserve the
 unrelated owner plan edit. [Contract freeze](../docs/upgrades/q121-10/contract-freeze.md)
-records source/resource inventory and two pending owner confirmations for
-protection/OCO, resolve-time and slicing/remainder semantics before expected
-traces or runtime changes. This checkpoint is not implementation or exit PASS;
-no build/test, push, CI, version activation or downstream phase is claimed.
+records source/resource inventory; owner has now explicitly approved both
+protection/OCO/resolve-time and slicing/remainder/resource contracts. Bounded
+implementation and source-bound tests were admitted. Subsequent checkpoints
+are recorded in the [work journal](../docs/upgrades/q121-10/work-journal.md).
+Rust/public gates, exact final-source reconciliation and terminal host cleanup
+now pass. Current scope/receipts are in the
+[phase report](../docs/upgrades/q121-10/phase-report.md) and
+[terminal journal](../docs/upgrades/q121-10/terminal-journal.md), which supersede
+historical admission checkpoints without rewriting them. No push, CI, version
+activation or downstream phase is admitted.
 **Goal:** Make parent algorithms executable through actual orders/fills, shared quantity budgets and deadline economics, with explicit client/native actor views.
 Native/synthetic policies remain distinct profiles and share the existing financial authority rather than owning cash, positions or synthetic fills.
 
@@ -41741,7 +41747,10 @@ Do not turn a schema, gateway acknowledgment, trigger or terminal child into evi
 - ADJ-05 -> W02/W05: Consume canonical fill revisions idempotently and reconcile protection/remaining budgets; dependent carry/settlement/reward corrections remain owned by Q121-05/06/11, not an algorithm-local PnL patch.
 - ADJ-01 -> W06: No child fills or a canceled task does not prove a flat financial path; open inventory, fees, marks/FX and scheduled obligations still affect the account.
 
-**Tests / Acceptance:** All examples and test outcomes remain planned; no test execution is authorized by this draft.
+**Tests / Acceptance:** The expectations below were registered before execution;
+owner approval above authorized this phase's bounded tests. Actual current
+receipts and scope are reconciled in the phase report, not inferred from this
+list or inherited requirement counts.
 Inherited: `T33-T40/T66`; `E121-32/33/34/35/36`; `R121-03/05/12`, retaining amount/unit/event-order assertions and Chapter 20.11 prerequisites.
 V1.4: `HDA-09`; `LEG-03/10/11`; `ATM-10`; `CAU-04`; `ECO-03` retain the guide mappings and cross-phase status separation.
 Planned expected BBO mapping: same-side buy=bid-k, sell=ask-k; opposite-side buy=ask-k, sell=bid-k, resolved only at the selected eligible observation frontier.
@@ -41775,7 +41784,12 @@ Preserve V1.4 `algorithm_actor_views.json` and `parent_budget_race_traces/` in t
 Add a focused planned parent-policy view-data/denominator specification, linking each panel to existing task/fill/ledger fields rather than creating a second simulator.
 Public examples must specify required data, effective profile, execution locus, activation, failure/remainder behavior and actual route binding; examples are not permission to trade live.
 
-**Performance / Resources / Cleanup:** Use [q121-execution-contract](#q121-execution-contract); no tests, jobs, build/install, financial optimizer or live account action is authorized by planning.
+**Performance / Resources / Cleanup:** Use [q121-execution-contract](#q121-execution-contract).
+Owner approved one numeric thread, RSS<=2GiB, scratch<=4GiB, retained<=64MiB,
+disk reserve>=5GiB, and only exact registered scratch cleanup. Planning alone
+never authorizes jobs/builds; this phase's later approval does. No financial
+optimizer, new data/network, live account action, push/CI/release or downstream
+phase is authorized.
 After approval, freeze CPU/RAM/wall-time/output/disk-byte/inode limits and an exact cleanup inventory; use tiny -> targeted property/differential -> short public pilot -> justified bounded churn.
 Profile native generic reprice/child loops versus required strategy callbacks, event counts, revisions/cancels, FFI copies, RSS and audit bytes on the same task/market tape.
 Preserve decision/wake/callback obligations when reducing Python overhead; compare equal costs/fidelity/retention, fresh/reused sessions and failures as well as successful fills.
@@ -41790,7 +41804,9 @@ Mandatory `NOT_RUN`, `SKIP/SKIPPED`, missing data or timeout cannot become PASS;
 Do not hide a target-reuse/protection defect as unsupported; required generic policies cannot be demoted to schema-only to finish the phase.
 Native venue exactness remains profile-gated; synthetic OCO, visible slicing and bar-conditional trailing make no universal/live-market promise.
 
-**Journal / Report / Review:** Use [q121-journal-contract](#q121-journal-contract), Chapter 35 and V1.4 Chapter 43; actual execution/review fields remain pending.
+**Journal / Report / Review:** Use [q121-journal-contract](#q121-journal-contract),
+Chapter35 and V1.4 Chapter43. Actual source/receipts and review outcomes are now
+reconciled in the linked phase report and work journal.
 Record every WP's expected versus actual task quantities, policy decisions/fees, first divergent command/fill/feedback event, original/revised demand and unresolved remainder.
 Pin reviewed SHA, source/native/policy/profile/data hashes, actor views, actual public route, per-policy resources and allowed/not-allowed conclusions.
 Keep conformance, observed integration and empirical calibration statuses separate; preserve negative traces, migration decisions, next evidence and downstream blockers.
@@ -41799,6 +41815,27 @@ Keep conformance, observed integration and empirical calibration statuses separa
 Use immutable typed algorithm policy IDs/versioned profiles and explicit enable flags; disabling an algorithm must preserve simple market/limit routes.
 Rollback restores the prior policy artifact and stops future affected commands; it cannot delete committed fills, rewind parent facts or relabel native/modeled evidence.
 No automatic push, main merge, issue closure, release, live-venue order or default promotion.
+
+**Local Closeout (2026-11-06 UTC):** Six generic policies execute on the existing
+Rust financial-order authority, with readonly typed outputs and cold summaries.
+Final gates:356Rust tests and1637Python/public tests PASS, zero mandatory skips;
+36retention/preparation cost cells PASS; BBO and visible-slicing replay of one
+retained131-event public slice PASS. Exact native candidate003 matches Rust
+manifest `6627e97b7862a7f1046a6226fa9692500d4f756b1109290f520c1fed01cfea24`;
+final public/test/tool manifest is
+`4d7cb40715d9fc7bd2585127c52c1a8f288cc259f3f980d1c7659dcf162079fe`.
+Current runtime commit is `11dd212`; all failed/intermediate receipts remain.
+The six-policy catalog, completion/actor views, trace indexes and five phase-local
+handoff manifests resolve to actual public traces, not guide record counts.
+[Cleanup](../docs/maintenance/Q121_10_CLEANUP.md) checked162host processes and1177
+protected files, zero mismatches/busy owners, recovering700194816available bytes.
+No known unresolved correctness blocker remains within this declared local
+generic profile. Native venue APIs are NOT_CLAIMED; spot protection is long-only
+with nonzero base-fee protection guarded, while position-short controls pass.
+Fill-OCO pending-protection gaps remain explicit; parent-entry completion is not
+package/account completion. No empirical queue calibration, installed/remote or
+renderer/release certification is implied. Q121-11/12/15/16 remain separately
+unapproved downstream work, not hidden current PASS claims.
 
 ---
 

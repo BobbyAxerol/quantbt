@@ -1,0 +1,18 @@
+{
+  "canonical_buffer_artifact": {
+    "path": ".maturin/q121-10/attempt-001/policy-cost-v2-traces.json",
+    "sha256": "3b4cec6a15d83b9c16b23431749117d65b236c673934eddb6c9f32bc9c063814"
+  },
+  "independent_scenarios": false,
+  "policies": [
+    "bracket",
+    "iceberg",
+    "twap"
+  ],
+  "race_oracles": "tests/algorithms_q12110/test_q12110_public.py and test_q12110_boundaries.py",
+  "schema": "quantbt.q12110.trace_index.v1",
+  "test_receipt": {
+    "path": ".maturin/q121-10/attempt-001/final-public-regression-002/receipt.json",
+    "sha256": "72309b3c05dcbe44e5ca852b43365f142187fec4a5270f4fdb622e72c5e0f747"
+  }
+}

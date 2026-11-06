@@ -74,3 +74,24 @@ Example level semantics:
 
 Safety orders are detected from `High`/`Low` and filled at their grid trigger
 price. Multiple levels can fill in the same bar.
+
+## Typed Financial Parent Policies (Q121-10 Candidate)
+
+This is a separate opt-in event/currency contract, not a change to the legacy
+bar rules above. `OrderExecutionBundle.algorithm_bundle` accepts versioned BBO,
+chase, bracket/OCO, trailing, visible slicing and TWAP tasks on the existing
+`event_driven(accounting_backend="native_currency_v1")` financial-order route.
+It requires the candidate native algorithm-schema capability; older wheels
+reject explicitly. This source capability is not yet a published release claim.
+
+Partial fills, working/pending quantities and fees come from the same financial
+owner as ordinary typed orders. Client received facts differ from generic
+modeled native-local facts. Stop triggers use explicit ordered Last/Mark/Index
+observations, not inferred candle extrema. Deadline/max attempts do not silently
+market a remainder. Visible slicing is not a hidden-reserve queue; generic
+native locus is not a verified venue-native API.
+
+See [runnable examples and limits](upgrades/q121-10/policy_examples.md),
+[protection/OCO profiles](upgrades/q121-10/oco_bracket_profiles.md) and
+[canonical result fields](upgrades/q121-10/view-data-spec.md). Installed artifact,
+renderer and release certification remain separate downstream gates.
