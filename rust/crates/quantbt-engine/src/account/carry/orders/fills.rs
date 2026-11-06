@@ -44,6 +44,22 @@ impl CarrySessionV1 {
                 "fill without accepted revision",
             ))?
             .id;
+        let execution_value = match next.lifecycle.report_mode() {
+            ReportModeV1::Incremental => ExecutionValueV1::Incremental {
+                fill: FillIdV1(report_id),
+                quantity: u64::try_from(quantity).map_err(|_| FinancialErrorV1::Overflow)?,
+                price_count: opportunity.price_ticks,
+            },
+            ReportModeV1::Cumulative => ExecutionValueV1::Cumulative {
+                sequence: report_id,
+                quantity: next
+                    .lifecycle
+                    .quantities()
+                    .filled
+                    .checked_add(quantity as u64)
+                    .ok_or(FinancialErrorV1::Overflow)?,
+            },
+        };
         next.lifecycle
             .apply_report(
                 ExecutionReportV1 {
@@ -53,12 +69,7 @@ impl CarrySessionV1 {
                     order_revision: revision,
                     times: event_times(event),
                     economic_ordinal: Some(self.order_ordinal()?),
-                    value: ExecutionValueV1::Incremental {
-                        fill: FillIdV1(report_id),
-                        quantity: u64::try_from(quantity)
-                            .map_err(|_| FinancialErrorV1::Overflow)?,
-                        price_count: opportunity.price_ticks,
-                    },
+                    value: execution_value,
                 },
                 ReportAdmissionV1::Original,
             )
@@ -93,6 +104,7 @@ impl CarrySessionV1 {
         fill.available_at = event.available_at;
         fill.causation_id = Some(event.event_id);
         fill.correlation_id = next.place.order_id;
+        let financial_operation_id = fill.operation_id;
         let actual_fees = fill.fees.clone();
         operations.push(fill);
         let reduce_finished = next.place.reduce_only && self.reducible_order_lots(&old)? == lots;
@@ -164,6 +176,10 @@ impl CarrySessionV1 {
         self.consume_order_operations(operations.len())?;
         self.install_order(handle, next.clone())?;
         let state = self.order_execution.as_mut().expect("order owner");
+        state.execution_operations.insert(
+            (next.place.order_id, report_id),
+            Some((financial_operation_id, financial_operation_id)),
+        );
         let liquidity = state
             .current_liquidity
             .get_mut(&(opportunity.symbol, opportunity.side))

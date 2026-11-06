@@ -69,13 +69,11 @@ impl CarrySessionV1 {
                     )?;
                 }
             }
-            // These branches are deliberately unpromoted until financial/
-            // matching integration is completed and certified in this phase.
-            OrderActionV1::ObservedReport { .. } => {
-                return Err(FinancialErrorV1::InvalidInput(
-                    "order execution branch not yet qualified",
-                ));
-            }
+            OrderActionV1::ObservedReport {
+                report,
+                admission,
+                operation,
+            } => self.order_observed_report(event, report, *admission, operation.as_ref())?,
         }
         self.report.visited += 1;
         self.report.last_event = Some(event.event_id);

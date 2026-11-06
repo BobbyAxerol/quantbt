@@ -9,6 +9,7 @@ mod fills;
 mod financial;
 mod matching;
 mod metadata;
+mod observed;
 mod quantities;
 mod reports;
 mod resources;

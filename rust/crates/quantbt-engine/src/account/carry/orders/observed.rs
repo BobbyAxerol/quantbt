@@ -1,0 +1,241 @@
+//! Recorded executions remain native financial facts, not risk proposals or
+//! reconstructed fills. Source quantity notices alone cannot invent cash.
+mod binding;
+use super::metadata::order_error;
+use crate::{
+    account::{carry::*, native_currency::*},
+    orders::{execution_v1::*, lifecycle_v1::*},
+};
+
+impl CarrySessionV1 {
+    pub(super) fn order_observed_report(
+        &mut self,
+        event: &CarryEventV1,
+        report: &ExecutionReportV1,
+        admission: ReportAdmissionV1,
+        operation: Option<&FinancialOperationV1>,
+    ) -> FinancialResult<()> {
+        if (
+            report.times.economic.0,
+            report.times.available.0,
+            report.times.received.0,
+        ) != (event.economic_at, event.available_at, event.received_at)
+        {
+            return Err(FinancialErrorV1::InvalidInput(
+                "execution report/event clocks differ",
+            ));
+        }
+        let (handle, old) = self.order_snapshot(report.order.0)?;
+        if old.quote_budget.is_some() {
+            return Err(FinancialErrorV1::InvalidInput(
+                "recorded quote-budget executions require a qualified source unit contract",
+            ));
+        }
+        if report.economic_ordinal.is_some() {
+            return Err(FinancialErrorV1::InvalidInput(
+                "external source cannot assign native economic ordinal",
+            ));
+        }
+        let mut native_report = *report;
+        let ordinal_source = match admission {
+            ReportAdmissionV1::AuthorizedCorrection { previous } => previous,
+            _ => report.id,
+        };
+        native_report.economic_ordinal = match old
+            .lifecycle
+            .report_history()
+            .iter()
+            .find(|row| row.report.id == ordinal_source)
+        {
+            Some(old) => old.report.economic_ordinal,
+            None if event.economic_at == event.available_at => Some(self.order_ordinal()?),
+            None => None,
+        };
+        let mut next = old.clone();
+        let effect = next
+            .lifecycle
+            .apply_report(native_report, admission)
+            .map_err(order_error)?;
+        let key = (report.order.0, report.id.0);
+        if !effect.quantities.applied {
+            return self.validate_execution_retry(key, operation);
+        }
+        if self
+            .order_execution
+            .as_ref()
+            .expect("order owner")
+            .execution_operations
+            .len()
+            >= self
+                .order_execution
+                .as_ref()
+                .expect("order owner")
+                .profile
+                .maximum_orders
+                * self
+                    .order_execution
+                    .as_ref()
+                    .expect("order owner")
+                    .profile
+                    .maximum_reports_per_order
+        {
+            return Err(FinancialErrorV1::Capacity);
+        }
+        let correction = matches!(admission, ReportAdmissionV1::AuthorizedCorrection { .. });
+        if correction && old.lifecycle.lifecycle().is_working() {
+            return Err(FinancialErrorV1::InvalidInput(
+                "working-order correction requires qualified reserve/action reconciliation",
+            ));
+        }
+        let delta = i64::try_from(effect.quantities.filled_delta)
+            .map_err(|_| FinancialErrorV1::Overflow)?;
+        next.actual_fill_lots = old
+            .actual_fill_lots
+            .checked_add(delta)
+            .filter(|lots| *lots >= 0)
+            .ok_or(FinancialErrorV1::Overflow)?;
+        let mut public = self.base_order_report(
+            event,
+            Some(&next),
+            next.place.order_id,
+            next.last_command_id,
+            if correction {
+                OrderReportKindV1::Corrected
+            } else if delta == 0 {
+                OrderReportKindV1::Reconciled
+            } else {
+                OrderReportKindV1::Filled
+            },
+            correction.then_some("AUTHORIZED_EXECUTION_CORRECTION"),
+        )?;
+        public.received_at = report.times.received.0;
+        let mut operations = Vec::new();
+        let mut link = None;
+        if let Some(operation) = operation {
+            let (price_ticks, fees, root) =
+                self.bind_recorded_execution(&old, report, admission, delta, operation)?;
+            let mut actual = operation.clone();
+            if !correction {
+                self.attach_recorded_remainder(&old, &next, event, &mut actual)?;
+            }
+            public.fill_price_ticks = Some(price_ticks);
+            public.fees = fees;
+            // Actual source role is absent, not guessed from fee sign or price.
+            link = Some((actual.operation_id, root));
+            operations.push(actual);
+        } else if delta != 0 || correction {
+            return Err(FinancialErrorV1::InvalidInput(
+                "quantity-changing execution requires an actual financial fact",
+            ));
+        }
+        let packet =
+            self.prepare_order_financial(&operations, FinancialAdmissionV1::RecordedFact)?;
+        self.preflight_order_report(event.event_id, &public)?;
+        let effects = self.commit_order_financial(packet)?;
+        if next
+            .reservation_id
+            .is_some_and(|id| !self.account.state().reservations.contains_key(&id))
+        {
+            next.reservation_id = None;
+        }
+        self.install_order(handle, next)?;
+        self.order_execution
+            .as_mut()
+            .expect("order owner")
+            .execution_operations
+            .insert(key, link);
+        self.publish_order_report(event.event_id, public, effects)
+    }
+
+    fn validate_execution_retry(
+        &self,
+        key: (u64, u64),
+        operation: Option<&FinancialOperationV1>,
+    ) -> FinancialResult<()> {
+        match (
+            self.order_execution
+                .as_ref()
+                .expect("order owner")
+                .execution_operations
+                .get(&key),
+            operation,
+        ) {
+            (Some(None), None) => Ok(()),
+            (Some(Some((id, _))), Some(operation)) => {
+                if operation.reservation.is_some() {
+                    return Err(FinancialErrorV1::DuplicateConflict);
+                }
+                let mut original = self
+                    .account
+                    .applied
+                    .get(id)
+                    .ok_or(FinancialErrorV1::InvalidInput(
+                        "execution lost financial identity",
+                    ))?
+                    .clone();
+                // Reservation usage is native-owned metadata, not part of the
+                // external immutable source fact. All money/source fields match.
+                original.reservation = None;
+                if original == *operation {
+                    Ok(())
+                } else {
+                    Err(FinancialErrorV1::DuplicateConflict)
+                }
+            }
+            _ => Err(FinancialErrorV1::DuplicateConflict),
+        }
+    }
+
+    fn attach_recorded_remainder(
+        &self,
+        old: &NativeOrderV1,
+        next: &NativeOrderV1,
+        event: &CarryEventV1,
+        operation: &mut FinancialOperationV1,
+    ) -> FinancialResult<()> {
+        if operation.reservation.is_some() {
+            return Err(FinancialErrorV1::InvalidInput(
+                "source execution cannot assign a native order reserve",
+            ));
+        }
+        let Some(id) = old.reservation_id else {
+            return Ok(());
+        };
+        let reservation = self
+            .account
+            .state()
+            .reservations
+            .get(&id)
+            .ok_or(FinancialErrorV1::InvalidReservation)?;
+        operation.reservation = Some(ReservationUseV1 {
+            id,
+            required_remainder: reservation.remaining.clone(),
+        });
+        // Probe the authoritative journal to observe spending from this token;
+        // this provisional calculation is never committed or reported.
+        let preview = self.account.preview_batch(
+            &[operation.clone()],
+            FinancialAdmissionV1::RecordedFact,
+            FinancialFaultV1::None,
+        )?;
+        let funded = preview
+            .projected_reservation(&self.account, id)?
+            .map_or(vec![], |row| row.remaining);
+        operation
+            .reservation
+            .as_mut()
+            .expect("native reserve")
+            .required_remainder = funded;
+        let required = if next.lifecycle.lifecycle().is_working() {
+            self.order_required_resources_after(next, event, &[operation.clone()])?
+        } else {
+            vec![]
+        };
+        operation
+            .reservation
+            .as_mut()
+            .expect("native reserve")
+            .required_remainder = required;
+        Ok(())
+    }
+}

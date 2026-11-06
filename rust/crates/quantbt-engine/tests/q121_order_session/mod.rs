@@ -18,6 +18,7 @@ pub fn quantum(value: &str) -> DecimalQuantumV1 {
 
 pub fn profile() -> OrderExecutionProfileV1 {
     OrderExecutionProfileV1 {
+        report_mode: quantbt_engine::orders::lifecycle_v1::ReportModeV1::Incremental,
         revision: 1,
         maximum_orders: 32,
         maximum_reports_per_order: 64,

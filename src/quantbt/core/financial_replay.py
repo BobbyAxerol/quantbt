@@ -13,6 +13,7 @@ from .product_lifecycle import ProductBundle
 
 if TYPE_CHECKING:
     from .risk import RiskRequest
+    from .order_execution import OrderExecutionBundle
 
 
 @dataclass(frozen=True, slots=True)
@@ -100,6 +101,7 @@ class FinancialReplayRequest:
     carry_bundle: CarryBundle | None = None
     product_bundle: ProductBundle | None = None
     risk_request: RiskRequest | None = None
+    order_bundle: OrderExecutionBundle | None = None
     schema_version: int = field(default=1, init=False)
 
 
@@ -123,4 +125,6 @@ def run_financial_replay(request: FinancialReplayRequest) -> Any:
         raise RuntimeError("native wheel lacks compatible product-lifecycle schema; no silent product fallback")
     if request.risk_request is not None and getattr(native, "FINANCIAL_RISK_SCHEMA_VERSION", 0) != request.risk_request.schema_version:
         raise RuntimeError("native wheel lacks compatible financial-risk schema; no silent gross fallback")
+    if request.order_bundle is not None and getattr(native, "ORDER_EXECUTION_SCHEMA_VERSION", 0) != request.order_bundle.schema_version:
+        raise RuntimeError("native wheel lacks compatible order-execution schema; no silent replay-only fallback")
     return execute(request)

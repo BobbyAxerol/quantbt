@@ -187,3 +187,43 @@ The actual fill preflight includes its final remainder re-reservation. Public
 FFI/static/callback/reactive/intrabar proof, runtime observed corrections, fee-tier
 and definition-change rows, full output/matrix/compatibility, matched cost checks
 and phase cleanup remain open. Component commits do not close08 or start09.
+
+### Recorded Executions And Quantity Notice Checkpoint
+
+The unreleased profile now declares incremental/cumulative source algebra.
+`rust-recorded-order-002` passes240 cases (232 engine-library,3 original coupled,
+5 recorded/cumulative controls),0 failed/ignored; these overlap earlier suites.
+Its Rust source manifest is
+`2c3668431be1cfbf4b824be0bb0d2f61ff65ba340bdc3f61163036b743975073`,
+log SHA256 `14ed7b5bb519e2ab843526751d462b7c25419b1905ede4a666b4c4a66086f7d6`.
+`rust-recorded-order-001` remains the earlier four-recorded-control PASS, not
+another independent experiment. No failed receipt was overwritten.
+
+Across score/compact/audit, cumulative1/2/3 plus retry and a repeated total
+produce exactly BASE300 native counts and QUOTE97000 from100000, with reserve0.
+The native synthetic matcher also emits cumulative1/3 while actual increments
+remain1/2. Quantity notices cannot invent financial fills; missing detail and
+mismatched report/financial lots stop explicitly without posting phantom money.
+
+The overtaking-ack control has actual gross3 at10, client execution detail only
+at30, cancel-effective24 and ack26. At the27 decision the ack's quantity fields
+are unavailable and client BASE is still unknown, not imported from the physical
+account. A terminal correction known40/received42 changes the recorded execution
+to2 units at9: final BASE200, QUOTE98200, actual lots2, correction delta-1,
+terminal remainder8, reserve0. The saved27 decision is unchanged. Monetary/basis
+restatement uses Q121-04's existing native journal, not strategy/execution replay.
+
+`python-order-records-003` passes43 immutable/structural/handshake cases. Its
+Rust/Python/test/tool source manifest is
+`28221732a5b3655e5d5448558a42a11aa2458c5408a9db41b1eb37b678f95a6d`.
+It verifies that an old native module cannot silently ignore order opt-in.
+New cold lowering files are present but still unwired/uncompiled by the engine
+commands above; they have no FFI certificate or promoted capability yet.
+
+Working-order, quote-budget and nonlatest-cumulative correction combinations
+remain explicit unsupported source contracts, per the registered ADR. Managed
+product/carry correction restrictions inherited from05/06 remain in force; these
+controls do not waive them. Initial order risk is a separate frozen snapshot at
+started_at, not a final-report risk frame silently moved into the past. Clock
+capacity is explicit and bounded; future generated nodes cannot grow it.
+No08 exit,09 start, wheel build, remote workflow or publication has occurred.

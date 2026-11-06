@@ -113,3 +113,46 @@ def test_synthetic_opportunity_is_not_a_prescribed_fill_and_retains_clocks():
         opportunities=(opportunity,))
     assert not bundle.scheduled_commands
     assert bundle.opportunities[0].received_at == 12
+
+
+@pytest.mark.parametrize("field,value", [
+    ("maximum_events", 0), ("maximum_events", True), ("maximum_events", 1_000_001),
+    ("max_events_per_timestamp", 0), ("max_events_per_timestamp", 1.0),
+    ("max_microstep", -1), ("max_microstep", 1 << 32),
+])
+def test_clock_capacity_is_exact_bounded_and_not_automatically_grown(field, value):
+    with pytest.raises((TypeError, ValueError)):
+        OrderExecutionBundle(profile=profile(), instruments=(instrument(),), **{field: value})
+
+
+def test_input_capacity_counts_setup_before_any_generated_execution():
+    with pytest.raises(ValueError, match="maximum_events"):
+        OrderExecutionBundle(profile=profile(), instruments=(instrument(),), maximum_events=1,
+            scheduled_commands=(scheduled(),))
+
+
+@pytest.mark.parametrize("mode", ["unknown", None, 0])
+def test_report_mode_is_explicit_and_never_inferred_from_source_field_names(mode):
+    with pytest.raises(ValueError):
+        replace(profile(), report_mode=mode)
+
+
+def test_cumulative_mode_is_an_explicit_frozen_contract():
+    value = replace(profile(), report_mode="cumulative")
+    assert pickle.loads(pickle.dumps(value)).report_mode == "cumulative"
+
+
+def test_old_wheel_cannot_silently_ignore_an_opted_in_order_bundle(monkeypatch):
+    import sys
+    from types import SimpleNamespace
+    from quantbt.core.financial_replay import FinancialReplayRequest, FinancialCurrency, run_financial_replay
+
+    calls = []
+    monkeypatch.setitem(sys.modules, "_quantbt_native",
+        SimpleNamespace(run_financial_account_v1=lambda request: calls.append(request)))
+    request = FinancialReplayRequest(accounts=(0,), currencies=(FinancialCurrency("0.01"),),
+        operations=(), as_of=12, reporting_currency=0, fx=(),
+        order_bundle=OrderExecutionBundle(profile=profile(), instruments=(instrument(),)))
+    with pytest.raises(RuntimeError, match="order-execution schema"):
+        run_financial_replay(request)
+    assert calls == []

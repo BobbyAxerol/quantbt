@@ -18,6 +18,7 @@ fn session(per_order: usize, events: usize, microsteps: u32) -> CarrySessionV1 {
         principal_limit: 0,
     };
     let profile = OrderExecutionProfileV1 {
+        report_mode: crate::orders::lifecycle_v1::ReportModeV1::Incremental,
         revision: 1,
         maximum_orders: 2,
         maximum_reports_per_order: per_order,

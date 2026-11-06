@@ -216,6 +216,7 @@ pub(super) fn fixture(cash: i64, lots: i64) -> (CarrySessionV1, NativeOrderV1) {
     session.order_execution = Some(
         OrderExecutionStateV1::new(
             OrderExecutionProfileV1 {
+                report_mode: crate::orders::lifecycle_v1::ReportModeV1::Incremental,
                 revision: 1,
                 maximum_orders: 32,
                 maximum_reports_per_order: 16,

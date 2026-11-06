@@ -58,6 +58,7 @@ pub struct OrderExecutionStateV1 {
     pub(crate) reports: BTreeMap<u64, PendingOrderReportV1>,
     pub(crate) report_ids_by_order: BTreeMap<u64, Vec<u64>>,
     pub(crate) received_report_ids: Vec<u64>,
+    pub(crate) execution_operations: BTreeMap<(u64, u64), Option<(u64, u64)>>,
     pub(crate) received: ReceivedProjectionV1,
     pub(crate) next_priority: u64,
     pub(crate) next_report: u64,
@@ -126,6 +127,7 @@ impl OrderExecutionStateV1 {
             reports: BTreeMap::new(),
             report_ids_by_order: BTreeMap::new(),
             received_report_ids: Vec::new(),
+            execution_operations: BTreeMap::new(),
             next_priority: 0,
             next_report: 1,
             // Distinct from user operations (<2^58) and carry postings (>=2^62).

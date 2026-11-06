@@ -10,6 +10,7 @@ pub const ORDER_EXECUTION_SCHEMA_V1: u32 = 1;
 #[derive(Clone, Debug, PartialEq)]
 pub struct OrderExecutionProfileV1 {
     pub revision: u64,
+    pub report_mode: crate::orders::lifecycle_v1::ReportModeV1,
     pub maximum_orders: usize,
     pub maximum_reports_per_order: usize,
     pub maximum_commands_per_callback: usize,
@@ -185,6 +186,8 @@ pub enum OrderReportKindV1 {
     Accepted,
     Rejected,
     Filled,
+    Corrected,
+    Reconciled,
     CancelPending,
     Canceled,
     AmendPending,

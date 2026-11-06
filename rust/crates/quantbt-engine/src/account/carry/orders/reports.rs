@@ -211,7 +211,10 @@ impl OrderExecutionStateV1 {
             let mut prefix = None;
             for id in ids {
                 let pending = &self.reports[id];
-                if pending.report.kind == OrderReportKindV1::Filled {
+                if matches!(
+                    pending.report.kind,
+                    OrderReportKindV1::Filled | OrderReportKindV1::Corrected
+                ) {
                     if !pending.delivered {
                         break;
                     }
@@ -347,19 +350,26 @@ impl OrderExecutionStateV1 {
                 .actual_fill_lots
                 .checked_sub(previous.map_or(0, |old| old.actual_fill_lots))
                 .ok_or(FinancialErrorV1::Overflow)?;
-            report.execution_detail_watermark = if report.kind == OrderReportKindV1::Filled {
+            report.execution_detail_watermark = if matches!(
+                report.kind,
+                OrderReportKindV1::Filled | OrderReportKindV1::Corrected
+            ) {
                 Some(report.report_id)
             } else {
                 previous.and_then(|old| old.execution_detail_watermark)
             };
         }
-        if report.kind != OrderReportKindV1::Filled
-            && (report.fill_delta_lots != 0
-                || report.fill_price_ticks.is_some()
-                || report.liquidity_role.is_some()
-                || !report.fees.is_empty())
-            || report.kind == OrderReportKindV1::Filled
-                && report.fill_price_ticks.is_none_or(|price| price <= 0)
+        if !matches!(
+            report.kind,
+            OrderReportKindV1::Filled | OrderReportKindV1::Corrected
+        ) && (report.fill_delta_lots != 0
+            || report.fill_price_ticks.is_some()
+            || report.liquidity_role.is_some()
+            || !report.fees.is_empty())
+            || matches!(
+                report.kind,
+                OrderReportKindV1::Filled | OrderReportKindV1::Corrected
+            ) && report.fill_price_ticks.is_none_or(|price| price <= 0)
         {
             return Err(FinancialErrorV1::InvalidInput(
                 "order execution detail attribution",

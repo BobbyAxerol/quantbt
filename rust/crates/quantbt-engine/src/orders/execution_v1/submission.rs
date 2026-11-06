@@ -9,7 +9,7 @@ use crate::{
         budget_v1::OrderQuoteBudgetV1,
         lifecycle_v1::{
             CommandIdV1, CommandKindV1, CommandRequestV1, HistoryLimitsV1, OrderErrorV1, OrderIdV1,
-            OrderRevisionIdV1, OrderTermsV1, ReportModeV1, SingleOrderV1, TaskIdV1,
+            OrderRevisionIdV1, OrderTermsV1, SingleOrderV1, TaskIdV1,
         },
     },
 };
@@ -87,7 +87,7 @@ impl OrderExecutionStateV1 {
                         let mut lifecycle = SingleOrderV1::new(
                             OrderIdV1(order_id),
                             TaskIdV1(place.task_id),
-                            ReportModeV1::Incremental,
+                            self.profile.report_mode,
                             limits,
                         )
                         .map_err(|_| FinancialErrorV1::InvalidInput("order history limits"))?;

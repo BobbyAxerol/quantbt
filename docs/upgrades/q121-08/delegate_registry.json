@@ -10,6 +10,7 @@
     {"id": "01a1af12-7562-7663-87ff-3d016151d757", "role": "atomic generated-event batch primitive in existing causal clock", "status": "CLOSED", "build_test_permission": false},
     {"id": "01a1af1c-2f58-7ea2-97bf-a13b124a95c5", "role": "native FullSession partial-parent and reduce-only FOK bug fixes", "status": "CLOSED", "build_test_permission": false},
     {"id": "01a1af38-dbac-7b80-8c8f-b9c5c0151d71", "role": "received order report projection and bounded metadata", "status": "CLOSED", "build_test_permission": false},
-    {"id": "01a1af3a-237a-7d51-bfba-216c7ec14b53", "role": "shared risk completion preflight helper and independent cases", "status": "CLOSED", "build_test_permission": false}
+    {"id": "01a1af3a-237a-7d51-bfba-216c7ec14b53", "role": "shared risk completion preflight helper and independent cases", "status": "CLOSED", "build_test_permission": false},
+    {"id": "01a1af4c-4d18-71b3-bb12-d164dba0ee04", "role": "cold order-request lowering into existing native financial boundary", "status": "CLOSED", "build_test_permission": false}
   ]
 }

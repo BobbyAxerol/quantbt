@@ -66,6 +66,17 @@ unfilled accepted demand under the declared price/fee bound. Terminal dust and
 unspent quote remain explicit; neither means 100% completion. Fee minimum and
 per-fill rounding apply at each actual fill, so splitting is not presumed free.
 
+The unreleased modeled profile explicitly chooses incremental or cumulative
+source-report algebra. Synthetic matching emits that chosen representation;
+recorded cumulative snapshots require the corresponding actual financial delta
+before quantity can change. Repeated totals without a new execution reconcile
+quantity only. A source cannot assign the native owner's economic ordinal.
+Actual financial corrections retain original as-observed resource decisions;
+the runtime first qualifies terminal lots-denominated orders and the latest
+cumulative snapshot. Working-order/quote-budget/nonlatest-cumulative correction
+combinations remain explicit errors until their additional unit/resource
+reconciliation is qualified, not an assumed Cartesian capability.
+
 Registered tiny oracles (prices/amounts in stated native units):
 
 - Quote-notional100 at price10, multiplier1, fee1% in quote: base10, quote debit101.

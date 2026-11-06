@@ -27,6 +27,24 @@ pub struct FinancialPositionEffectV1 {
 }
 
 impl FinancialPreviewV1 {
+    /// Owner-checked reservation projection for sizing an actual fill's
+    /// remainder. This observes the same journal; it is not a second reserve.
+    pub(crate) fn projected_reservation(
+        &self,
+        owner: &FinancialAccountV1,
+        id: u64,
+    ) -> FinancialResult<Option<super::FinancialReservationV1>> {
+        if self.owner != owner.owner || self.generation != owner.generation || owner.poisoned {
+            return Err(FinancialErrorV1::StalePreview);
+        }
+        Ok(self
+            .journal
+            .reservations
+            .get(&id)
+            .cloned()
+            .unwrap_or_else(|| owner.state.reservations.get(&id).cloned()))
+    }
+
     /// Capture only the journal's touched values, after preview and before
     /// commit. The caller may publish these facts only after commit succeeds.
     /// A stale/foreign preview cannot expose effects under another account.

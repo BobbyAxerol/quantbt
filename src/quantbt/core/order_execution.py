@@ -7,14 +7,18 @@ UTC nanoseconds. Collection inputs must be tuples, not mutable lists.
 
 Only cold structural validation lives here. Native code owns admission, matching,
 rounding, reservations, accounting, command retries and received-fact projection.
-No callback/context contract or FinancialReplayRequest integration is defined.
+Native capability checks guard FinancialReplayRequest integration; public-route
+promotion and actual callback certification remain separate gates.
 """
 from __future__ import annotations
 
 from dataclasses import dataclass, field
 import re
-from typing import Literal
+from typing import Literal, TYPE_CHECKING
 from ..contracts.numeric import validate_rate
+
+if TYPE_CHECKING:
+    from .risk import RiskRequest
 
 __all__ = [
     "OrderExecutionProfile", "OrderExecutionInstrument", "OrderExecutionFee",
@@ -89,8 +93,10 @@ class OrderExecutionProfile:
     cancel_latency_ns: int
     amend_latency_ns: int
     feedback_latency_ns: int
+    report_mode: Literal["incremental", "cumulative"] = "incremental"
 
     def __post_init__(self) -> None:
+        _choice(self.report_mode, "report_mode", ("incremental", "cumulative"))
         _integer(self.revision, "revision")
         _integer(self.maximum_orders, "maximum_orders", 1, 4096)
         _integer(self.maximum_reports_per_order, "maximum_reports_per_order", 1, 4096)
@@ -325,9 +331,22 @@ class OrderExecutionBundle:
     opportunities: tuple[OrderExecutionOpportunity, ...] = ()
     decision_times: tuple[int, ...] = ()
     started_at: int = 0
+    maximum_events: int = 65_536
+    max_events_per_timestamp: int = 4_096
+    max_microstep: int = 1_024
+    initial_risk: RiskRequest | None = None
     schema_version: int = field(default=1, init=False)
 
     def __post_init__(self) -> None:
+        _integer(self.maximum_events, "maximum_events", 1, 1_000_000)
+        _integer(self.max_events_per_timestamp, "max_events_per_timestamp", 1, 1_000_000)
+        _integer(self.max_microstep, "max_microstep", 0, _U32_MAX)
+        if self.initial_risk is not None:
+            from .risk import RiskRequest
+            if not isinstance(self.initial_risk, RiskRequest):
+                raise TypeError("initial_risk must be a RiskRequest")
+            if self.initial_risk.frame.as_of != self.started_at:
+                raise ValueError("initial_risk frontier must equal started_at, not final-report as_of")
         if not isinstance(self.profile, OrderExecutionProfile):
             raise TypeError("profile must be an OrderExecutionProfile")
         _tuple(self.instruments, "instruments", OrderExecutionInstrument, 256)
@@ -336,6 +355,8 @@ class OrderExecutionBundle:
         _tuple(self.scheduled_commands, "scheduled_commands", OrderExecutionScheduledCommand)
         _tuple(self.opportunities, "opportunities", OrderExecutionOpportunity)
         _tuple(self.decision_times, "decision_times", int)
+        if 1 + len(self.scheduled_commands) + len(self.opportunities) + len(self.decision_times) > self.maximum_events:
+            raise ValueError("order inputs exceed maximum_events before generated events")
         _integer(self.started_at, "started_at", _I64_MIN, _I64_MAX)
         for instant in self.decision_times:
             _integer(instant, "decision_times item", self.started_at, _I64_MAX)
