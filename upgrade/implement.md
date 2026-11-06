@@ -41991,18 +41991,27 @@ render/remote/release coverage remain separate unapproved work, not early PASS.
 <a id="q121-12"></a>
 ### Phase Q121-12 - Arbitrage-Family Closure and Instrument-Agnostic Conformance
 
-**Status:** IMPLEMENTED_AND_TESTED_WITHIN_DECLARED_LOCAL_PACKETS / PARTIAL_MANDATORY_W01_LATE_ENTITLEMENT_BLOCKED / NO_CAPABILITY_PROMOTED.
-**Current Receipt:** The [local report](../docs/upgrades/q121-12/phase-report.md)
-and [qualification index](../docs/upgrades/q121-12/local_qualification.json)
-record3228passing scoped tests, two separately disclosed optional baseline
-Nautilus exclusions,15public synthetic account packets and45matched retention
-cost cells. Existing arbitrage/options/portfolio facades share one native
-financial owner; source-matched Q121-11 candidate005 is reused without rebuild.
-**Exit remains blocked:** late-published historical funding entitlement still
-rejects. Owner contract decision is pending; its rejection witness is not W01
-completion. Selected inverse valuation/variation settlement is tested, not
-inverse order matching. Observed/venue calibration and Q121-15/16 installed,
-render, remote/release gates are not claimed. Q121-13 has not started.
+**Status:** LOCAL_DECLARED_SCOPE_CLOSED / W01_APPROVED_HISTORICAL_FUNDING_CLOSED / NO_CAPABILITY_PROMOTED.
+**Current Receipt:** The [current report](../docs/upgrades/q121-12/late_entitlement_report.md)
+and [qualification](../docs/upgrades/q121-12/late_entitlement_qualification.json)
+record3252passing selected Python tests and400Rust tests, two separately
+disclosed optional baseline Nautilus exclusions,16public synthetic account
+packets and48matched retention cost cells. All15prior-family financial buffers
+match exactly; native revision2 is freshly rebuilt from the changed Rust source.
+The original [partial receipt](../docs/upgrades/q121-12/local_qualification.json)
+and failed/historical evidence remain unchanged.
+**Approved W01 Closure:** Actual lots at the economic boundary come from
+committed canonical history, excluding equal-time fills under the historical
+before-fill convention. Sealed entitlements survive later fill corrections;
+only explicit funding-correction adjusts payment. Incomplete/poisoned history
+and ambiguous terminal-settlement phase rights reject instead of guessing.
+The [approved contract](../docs/upgrades/q121-12/late_entitlement_contract.md)
+and named host-verified cleanup receipt bind this continuation. Cleanup preserved
+1314files with zero mismatches and recovered569,831,424actual bytes.
+Selected inverse valuation/variation settlement is tested, not inverse order
+matching. Observed/venue calibration and Q121-15/16 installed/render/remote/release
+gates are not claimed. No known in-scope correctness blocker remains; Q121-13
+has not started and still requires separate owner approval.
 **Current Admission:** Owner approved Q121-12 after Q121-11. The
 [contract freeze](../docs/upgrades/q121-12/contract-freeze.md),
 [execution budget](../docs/upgrades/q121-12/test_execution_plan.json) and

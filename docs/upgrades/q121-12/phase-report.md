@@ -1,6 +1,11 @@
 # Q121-12 Local Implementation Report
 
-**Current disposition: PARTIAL; mandatory late funding entitlement is blocked
+**Historical round1 report.** The W01 blocker below was subsequently approved
+and closed in the [current continuation report](late_entitlement_report.md) and
+[latest qualification](late_entitlement_qualification.json). Preserve the
+original partial reasoning/results below; they are not the current phase status.
+
+**Round1 disposition: PARTIAL; mandatory late funding entitlement was blocked
 pending owner semantics. The whole phase has not passed its exit gate.**
 
 Source branch `feat/v1.2.1-economics-apf`; baseline134c69e; family integration

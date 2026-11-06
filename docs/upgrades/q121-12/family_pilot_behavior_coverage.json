@@ -181,5 +181,8 @@
       "sha256": "e09427271b8b96c86f39b3c88cfed71333df6136d9d39ed74271e07dd7a1557b"
     }
   ],
-  "schema": "quantbt.q12112.pilot_behavior.v1"
+  "schema": "quantbt.q12112.pilot_behavior.v1",
+  "status_role": "HISTORICAL_ROUND1",
+  "current_results": "economic_family_fixture_results-current.json",
+  "current_qualification": "late_entitlement_qualification.json"
 }

@@ -1,4 +1,6 @@
 {
+  "status_role": "HISTORICAL_ROUND1",
+  "current_dispositions": "issue68_71_public_regressions-current.json",
   "github_issue_closure": "NOT_PERFORMED",
   "rows": [
     {

@@ -1,5 +1,7 @@
 {
   "schema": "quantbt.q12112.coverage.v1",
+  "status_role": "HISTORICAL_ROUND1; use current_matrix for present qualification",
+  "current_matrix": "acceptance_coverage_matrix-current.json",
   "status": "PARTIAL_MANDATORY_W01_LATE_ENTITLEMENT_BLOCKED",
   "work_packages": [
     {"id":"W01", "scope":"funding/basis/spot-perp", "status":"PARTIAL",

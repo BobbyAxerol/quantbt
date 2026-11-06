@@ -1,5 +1,7 @@
 {
-  "contract_conformance": "PARTIAL_MANDATORY_LATE_ENTITLEMENT_BLOCKED_OWNER_CONTRACT_PENDING",
+  "contract_conformance": "PASS_DECLARED_GENERIC_MODELED_LOCAL_SCOPE",
+  "current_qualification": "late_entitlement_qualification.json",
+  "historical_partial": "local_qualification.json",
   "empirical_calibration": "NOT_CERTIFIED",
   "facade_integration": "PASS_ON_TESTED_EXPLICIT_TYPED_REQUESTS",
   "installed_render_remote": "Q12115_16_NOT_RUN",

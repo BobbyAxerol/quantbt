@@ -8,6 +8,21 @@ insufficient history. [Contract/admission](late_entitlement_contract.md) records
 the bounded continuation. Existing partial receipts stay historical; new source,
 native revision2 and named cleanup receipts will qualify this change separately.
 
+Continuation completed: Rust400passed; final Python3252passed with2known optional
+Nautilus baseline failures separately deselected, no failed/skipped mandatory
+cases. Native revision2 built offline from matching Rust pins;66focused public
+tests and16packets/48retention cells pass. All15prior-family NAV/balance/position/
+carry/order buffers match exactly. Commits26afe71and1fcc9e3 separate core from
+public capability/consumer work. No fee, account rounding, sampler or strategy
+semantics were changed outside the approved historical entitlement contract.
+
+Named cleanup checked159host PIDs,1314protected files,0mismatches and recovered
+569,831,424bytes. New terminal qualification is
+[late_entitlement_qualification.json](late_entitlement_qualification.json);
+original partial/cleanup receipts remain. No unapproved Q121-13, push, remote CI,
+release or publication occurred. Q121-12 is closed within its declared local
+generic modeled scope; profile/installed/remote limits remain explicit.
+
 ## Shared Family Route Integration
 
 Authored typed immutable identity bindings and a cold adapter shared by the

@@ -87,5 +87,8 @@ synthetic examples plus matched retention measurements, not a user-alpha study.
   hedge, debt and product claims remain in the native result.
 - Returns/TWR/DD remain unavailable without the later canonical account-return
   panel. Physical NAV, flows and native due amounts remain available.
-- Late-published historical funding entitlement is still a mandatory blocked
-  contract. A rejection witness is not full W01 or phase completion.
+- Late-published historical funding requires native historical-entitlement
+  capabilityV1. It uses committed actual lots at the economic boundary, not
+  current/publication-time or requested lots. Sealed entitlements require an
+  explicit funding-correction to adjust payment. Ambiguous terminal-settlement
+  histories fail closed; see the [current report](../late_entitlement_report.md).

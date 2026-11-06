@@ -1,0 +1,161 @@
+{
+  "candidate": {
+    "files": {
+      "_quantbt_native/__init__.py": "0f126297d1089905c778923e8b3afa883aa815b2a5e5b7ef208185d66bf9a1f9",
+      "_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so": "d04644f8b1073aff878db186c56c03a8c8ffe7458d578729bedc7d9ad94fe926"
+    },
+    "schema": "quantbt.q12112.native_candidate.v1",
+    "scope": "LOCAL_SOURCE_CANDIDATE_NOT_RELEASE_VERSION_OR_WHEEL_CERTIFICATION",
+    "site_packages_modified": false,
+    "source_matched_reuse": null,
+    "wheel": ".maturin/q121-12/attempt-001/native-wheel-v2/quantbt_native-0.4.3-cp312-cp312-manylinux_2_34_x86_64.whl",
+    "wheel_sha256": "a52a0a9d55edcb0d6f87c32f4f71a0716134fcc6a20569f19fb99930bccbd024"
+  },
+  "cleanup": {
+    "after_available_bytes": 15594618880,
+    "after_free_inodes": 6221293,
+    "before_available_bytes": 15024787456,
+    "busy_owners": [],
+    "captured_utc": "2026-11-06T19:26:43.865371+00:00",
+    "delegates_closed": [
+      "01a1b20e-2468-7fd2-b36b-cbeb590d5f6b",
+      "01a1b20e-24ea-7c32-9f75-58614a0f39a2",
+      "01a1b20e-2557-70d0-83de-621a2f54e4bd"
+    ],
+    "earlier_delegate_registry_status": null,
+    "executed": true,
+    "host_pid1": "systemd",
+    "host_pids_checked": 159,
+    "observed_free_bytes_delta": 569831424,
+    "preserved": "all source, artifacts, receipts, existing environments/offline libraries, private data and unrelated services",
+    "protected_files": 1314,
+    "protected_mismatches": [],
+    "removed_paths": [
+      ".maturin/q121-12/attempt-001/scratch/cargo",
+      ".maturin/q121-12/attempt-001/scratch/pytest",
+      ".maturin/q121-12/attempt-001/scratch/numba",
+      ".maturin/q121-12/attempt-001/scratch/native-import-v2"
+    ],
+    "schema": "quantbt.q12112.cleanup.v1",
+    "single_owner_lock": ".maturin/q121-runtime-owner.lock",
+    "source_unchanged": true,
+    "status": "PASS"
+  },
+  "contract": "docs/upgrades/q121-12/late_entitlement_contract.md",
+  "contract_sha256": "b93c782220a5791667856c2e4e2a6bb66ec63650c5ae445f2dd42d5860076707",
+  "historical_packets_preserved": [
+    {
+      "compared": "exact NAV/native balance counts/positions/carry/order buffers",
+      "first_divergence": null,
+      "id": "basis"
+    },
+    {
+      "compared": "exact NAV/native balance counts/positions/carry/order buffers",
+      "first_divergence": null,
+      "id": "funding"
+    },
+    {
+      "compared": "exact NAV/native balance counts/positions/carry/order buffers",
+      "first_divergence": null,
+      "id": "financed_spot_perp"
+    },
+    {
+      "compared": "exact NAV/native balance counts/positions/carry/order buffers",
+      "first_divergence": null,
+      "id": "calendar_roll"
+    },
+    {
+      "compared": "exact NAV/native balance counts/positions/carry/order buffers",
+      "first_divergence": null,
+      "id": "stat_pair"
+    },
+    {
+      "compared": "exact NAV/native balance counts/positions/carry/order buffers",
+      "first_divergence": null,
+      "id": "basket"
+    },
+    {
+      "compared": "exact NAV/native balance counts/positions/carry/order buffers",
+      "first_divergence": null,
+      "id": "triangle"
+    },
+    {
+      "compared": "exact NAV/native balance counts/positions/carry/order buffers",
+      "first_divergence": null,
+      "id": "triangle_partial"
+    },
+    {
+      "compared": "exact NAV/native balance counts/positions/carry/order buffers",
+      "first_divergence": null,
+      "id": "prefunded"
+    },
+    {
+      "compared": "exact NAV/native balance counts/positions/carry/order buffers",
+      "first_divergence": null,
+      "id": "transfer"
+    },
+    {
+      "compared": "exact NAV/native balance counts/positions/carry/order buffers",
+      "first_divergence": null,
+      "id": "receipt_distribution"
+    },
+    {
+      "compared": "exact NAV/native balance counts/positions/carry/order buffers",
+      "first_divergence": null,
+      "id": "receipt_rebase"
+    },
+    {
+      "compared": "exact NAV/native balance counts/positions/carry/order buffers",
+      "first_divergence": null,
+      "id": "receipt_share"
+    },
+    {
+      "compared": "exact NAV/native balance counts/positions/carry/order buffers",
+      "first_divergence": null,
+      "id": "european_option"
+    },
+    {
+      "compared": "exact NAV/native balance counts/positions/carry/order buffers",
+      "first_divergence": null,
+      "id": "joint_margin"
+    }
+  ],
+  "limits": [
+    "declared complete opening state and canonical history are caller requirements",
+    "ambiguous same-boundary/backdated terminal settlement rights fail closed",
+    "inverse valuation/variation settlement only; inverse order matching not qualified",
+    "existing explicit timely causal/microstep snapshots unchanged",
+    "observed venue/profile calibration, installed/remote/render/release remain Q12115_16"
+  ],
+  "mandatory_open": [],
+  "new_environments": 0,
+  "new_manifest": ".maturin/q121-12/attempt-001/family-evidence-v3/manifest.json",
+  "new_market_downloads": 0,
+  "next_phase_started": false,
+  "prior_partial_receipt": "docs/upgrades/q121-12/local_qualification.json",
+  "private_alpha_runs": 0,
+  "publication": "NOT_AUTHORIZED",
+  "receipts": {
+    "late-architecture": ".maturin/q121-12/attempt-001/late-architecture/receipt.json",
+    "late-final-source": ".maturin/q121-12/attempt-001/late-final-source/receipt.json",
+    "late-native-build": ".maturin/q121-12/attempt-001/late-native-build/receipt.json",
+    "late-native-extract": ".maturin/q121-12/attempt-001/late-native-extract/receipt.json",
+    "late-public-evidence": ".maturin/q121-12/attempt-001/late-public-evidence/receipt.json",
+    "late-rust-certified-v2": ".maturin/q121-12/attempt-001/late-rust-certified-v2/receipt.json"
+  },
+  "schema": "quantbt.q12112.historical_funding_closure.v1",
+  "status": "PASS_DECLARED_GENERIC_MODELED_LOCAL_SCOPE",
+  "tests": {
+    "failed": 0,
+    "optional_baseline_nautilus_deselected": 2,
+    "python_passed": 3252,
+    "rust_passed": 400,
+    "rust_suite_counts": [
+      374,
+      16,
+      9,
+      1
+    ],
+    "skipped": 0
+  }
+}

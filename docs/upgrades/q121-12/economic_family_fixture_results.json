@@ -1,4 +1,6 @@
 {
+  "status_role": "HISTORICAL_ROUND1",
+  "current_results": "economic_family_fixture_results-current.json",
   "independent_reference": {
     "exact_terminal_A": "970299/10000",
     "external_engine_parity": "NOT_RUN_NOT_CLAIMED",

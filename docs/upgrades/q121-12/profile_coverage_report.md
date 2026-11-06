@@ -15,10 +15,12 @@ references describe a request; they do not certify a venue's historical rules.
 | Margin | Supplied gross/scenario risk; actual hedge-close witness | Universal venue PM, hedge inventory or isolated liquidation |
 | Metrics/plots | Physical NAV and explicit native statuses, view-data specification | Flow-adjusted TWR/DD or certified rendered charts before later phases |
 
-Late-published historical funding entitlement is mandatory and remains blocked
-pending an explicit owner contract decision. Its explicit rejection test is a
-limitation witness. It is neither a successful late-entitlement execution nor
-permission to downgrade the frozen release scope. Whole-phase exit remains open.
+Late-published historical funding was the mandatory round1 blocker. The owner
+approved the contract and the [current qualification](late_entitlement_qualification.json)
+closes it through actual prior-lot cashflow tests on the rebuilt native artifact.
+The old partial receipt/rejection witness remains historical, not a scope
+downgrade. Ambiguous terminal-settlement phase rights still reject explicitly
+under the approved fail-closed rule; no unsupported product rights are inferred.
 
 Private alphas and market/provider credentials are not used. The generic public
 policies exist to exercise actual events, not to demonstrate alpha profitability.

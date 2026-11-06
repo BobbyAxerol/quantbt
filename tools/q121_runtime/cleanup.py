@@ -78,6 +78,7 @@ def host_owners(roots):
 def run():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--execute", action="store_true")
+    parser.add_argument("--round", choices=("late-entitlement",), help="Named Q121-12 continuation; preserve the original cleanup receipt")
     parser.add_argument("--phase", choices=("q121-03", "q121-04", "q121-05", "q121-06", "q121-07", "q121-08", "q121-09", "q121-10", "q121-11", "q121-12"), default="q121-03")
     args = parser.parse_args()
     global LANE
@@ -88,7 +89,10 @@ def run():
         if any(row["status"] != "CLOSED" for row in registry["delegates"]):
             raise ValueError("phase delegates must be terminal and closed before cleanup")
         delegates = [row["id"] for row in registry["delegates"]]
-    if (LANE/"cleanup.json").exists(): raise ValueError("cleanup receipt exists; do not overwrite")
+    if args.round and args.phase != "q121-12":
+        raise ValueError("named continuation registered only for Q121-12")
+    suffix = "" if args.round is None else "-" + args.round
+    if (LANE/f"cleanup{suffix}.json").exists(): raise ValueError("cleanup receipt exists; do not overwrite")
     names = NAMES if args.phase == "q121-03" else ("cargo", "pytest", "numba", "hypothesis", "native-import", "native-import-v2", "native-import-v3", "native-import-v4")
     if args.phase == "q121-08":
         names = (*names, "native-import-v5", "native-import-v6", "native-import-v7")
@@ -105,7 +109,7 @@ def run():
     if {str(path.relative_to(ROOT)) for path in roots} != set(expected):
         raise ValueError("registered scratch inventory differs")
     pins = protected()
-    save(LANE/"cleanup-protected-pins.json", pins)
+    save(LANE/f"cleanup-protected-pins{suffix}.json", pins)
     checked, busy = host_owners(roots)
     if busy: raise ValueError(f"scratch owners still active: {busy}")
     before = os.statvfs(ROOT)
@@ -132,7 +136,7 @@ def run():
                 else (["01a1add8-8457-77a2-8c80-4dca1a78d0ea", "01a1add8-84fc-79e2-9674-295aeeb1aa93", "01a1ae05-06b5-7ae1-8b93-97bfab72f267"] if args.phase=="q121-05"
                     else ["01a1ae35-30c9-7871-aa51-ebb83a6f6993", "01a1ae39-477d-72b3-b88b-1d348d3711c9", "01a1ae5c-d2c6-7ed3-afc5-b9fcba4c2254"]))),
         "earlier_delegate_registry_status": ({"01a1ad15-e0a0-7a83-8ed8-54d39d389c20":"NOT_FOUND_AT_TERMINAL_CHECK", "01a1ad17-19a2-77a3-9f25-e692a90583d5":"NOT_FOUND_AT_TERMINAL_CHECK"} if args.phase == "q121-04" else None)}
-    save(LANE/"cleanup.json", result)
+    save(LANE/f"cleanup{suffix}.json", result)
     print(json.dumps(result, sort_keys=True))
     return 0 if result["status"] == "PASS" else 1
 

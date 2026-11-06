@@ -1,6 +1,8 @@
 {
   "legacy_linear_scope": "VALID_LINEAR_ONLY_NO_SILENT_SPOT_DEBT_INVERSE_OR_YIELD",
   "phase_status": "PARTIAL_MANDATORY_LATE_ENTITLEMENT_BLOCKED_OWNER_CONTRACT_PENDING",
+  "status_role": "HISTORICAL_ROUND1; use current_matrix for present qualification",
+  "current_matrix": "arb_family_capability_matrix-current.json",
   "rows": [
     {
       "authority": "CarrySessionV1/FinancialAccountV1",

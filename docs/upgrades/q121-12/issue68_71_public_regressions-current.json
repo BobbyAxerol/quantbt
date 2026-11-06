@@ -1,0 +1,15 @@
+{
+  "schema":"quantbt.q12112.current_issue_dispositions.v1",
+  "qualification":"late_entitlement_qualification.json",
+  "historical":"issue68_71_public_regressions.json",
+  "rows":[
+    {"issue":68,"status":"PASS_DECLARED_MODELED_SCOPE","evidence":"strict funding binding; intraday/daily compatibility regression; actual historical entitlement and explicit corrections, including after actual exit"},
+    {"issue":69,"status":"PASS_DECLARED_MODELED_SCOPE","evidence":"legacy silent spot/debt proxy rejected; actual native borrowing, interest, partial obligations and repay tested"},
+    {"issue":70,"status":"PASS_DECLARED_MODELED_SCOPE","evidence":"actual three/four-currency net-output conversion; native input/output/third-asset fees; leftover and partition/transfer states"},
+    {"issue":"71A","status":"PASS_DECLARED_MODELED_SCOPE","evidence":"distribution/rebase/share, actual hedge resize, debt/recall, redemption claim and repay; no funding surrogate"},
+    {"issue":"71B","status":"PASS_DECLARED_SCENARIO_SCOPE_NOT_VENUE_EXACT_PM","evidence":"actual hedge close can increase joint scenario requirement; no universal mark/tier/liquidation claim"},
+    {"issue":72,"status":"Q12113_14_16_NOT_STARTED_NOT_CLOSED_HERE"}
+  ],
+  "github_issue_closure":"NOT_PERFORMED",
+  "profile_limits":"see profile_coverage_report.md and late_entitlement_contract.md"
+}
