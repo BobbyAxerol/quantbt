@@ -1,6 +1,6 @@
-# Q121-09 Proposed Liquidity Reconciliation Contract
+# Q121-09 Liquidity Reconciliation Contract
 
-**Status: OWNER_CONTRACT_APPROVED / IMPLEMENTATION_PENDING / NOT_TESTED.**
+**Status: OWNER_APPROVED / LOCAL_CONTRACT_GATES_PASS / FINAL_CLEANUP_PENDING.**
 Owner approved the recommended shared-liquidity/sequence/gap/reset/model contract
 on2026-11-06 Asia/Saigon. Versioned details below register its implementation
 before outcomes; this approval is not a passing runtime oracle.
@@ -123,5 +123,7 @@ No chart/report calculates an alternative cash account.
 ## Approval And Evidence Boundary
 
 The recommended contract is owner-approved; any different scientific policy
-still needs explicit version/review. Implementation, contract-conformance, observed-data integration and
-empirical calibration are four separate statuses. No current09 gate is PASS.
+still needs explicit version/review. Implementation, contract-conformance,
+observed-data integration and empirical calibration are separate statuses.
+The final [phase report](phase-report.md) is authoritative for source/artifact,
+terminal cleanup and claim-specific scope. Local matching is not venue calibration.

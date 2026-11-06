@@ -1,0 +1,21 @@
+{
+  "schema": "quantbt.q12109.fidelity_bridge.v1",
+  "status": "LOCAL_FINANCIAL_AND_CONTRACT_QUALIFIED_NOT_VENUE_MODEL_CALIBRATION",
+  "comparability": {
+    "financial": "Compare the exact same actual fills/cashflows/valuation",
+    "execution": "Requires the same model and information; never force L1/L2/bar parity",
+    "policy": "Requires the same received feedback and eligibility; full input tape is not client knowledge"
+  },
+  "witnesses": [
+    {"source": "test_fok_multilevel_real_prices_retention_and_shared_account", "expected": "3@100 + 2@101, NAV19998 at mark100, fee0, all three retentions"},
+    {"source": "test_depth_cap_never_reveals_deeper_levels_after_top_consumption", "expected": "Configured displayed-depth cap applies before residual filtering; no hidden tail"},
+    {"source": "test_actual_per_level_fees_are_separate_and_never_spread_double_charge", "expected": "NAV19996 with two separately posted minimum fees; no additional spread/slippage"},
+    {"source": "test_bar_close_capacity_cannot_be_spent_by_new_order_after_close", "expected": "No fill from a completed bar for a newly arrived order"},
+    {"source": "test_public_actual_feedback_trace_39_2_has_27_base_seconds_and_thirty_percent_primary_completion", "expected": "Current-artifact inherited Q12108 hedge/late-cancel residual trace retained; no parent/package promotion"},
+    {"source": "observed-slice/financial-depth-boundaries-v2.json", "expected": "Actual public ten-level source:131917/131918lots, one lot unfilled, depth cost1.294494USDT, exact native cash counts"}
+  ],
+  "cost": {"source": ".maturin/q121-09/attempt-001/public-cost-v2.json", "cells": 18, "warmups": 1, "repeats": 9, "numeric_threads": 1, "interpretation": "Descriptive full public cost, no cross-version or Python-comparator speedup claim"},
+  "known_performance_limits": ["state/clock preview cloning", "per-run native input lowering", "no universal prepared-request speedup", "no distributed/stochastic throughput certification"],
+  "calibration": "No live queue/impact/latency fit; current additional impact is OFF",
+  "downstream": "Q12110/11/12 and15/16 keep their own gates"
+}

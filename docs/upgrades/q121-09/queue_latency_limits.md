@@ -1,6 +1,6 @@
-# Q121-09 Proposed Queue, Latency And Bar Limits
+# Q121-09 Queue, Latency And Bar Limits
 
-**Status: OWNER_CONTRACT_APPROVED / IMPLEMENTATION_PENDING / TESTS_NOT_RUN.**
+**Status: OWNER_APPROVED / LOCAL_CONTRACT_GATES_PASS / FINAL_CLEANUP_PENDING.**
 Owner approved the recommended contract on2026-11-06 Asia/Saigon. No settings
 here change the legacy default. This accompanies the versioned
 [replenishment contract](liquidity_replenishment_contract.md).
@@ -24,6 +24,13 @@ historical profile evidence.
 This can underfill relative to a live order. Report the assumption, known depth,
 missing trade direction/order, reset and sensitivity; do not tune cancellation
 allocation against the evaluation outcomes.
+
+Qualify each print against its exact source observation and own-order priority
+cutoff, then execute through the shared clock after cancel/expiry boundaries.
+Later same-time arrivals cannot use that earlier print or receive ahead-credit
+from it. A resting limit requires passive print evidence; only entry/reprice can
+act as a new taker. Unsupported reset prices lose their queue estimate, not the
+real working order/reservation; the valid new epoch can continue safely.
 
 ## Latency Proposal
 

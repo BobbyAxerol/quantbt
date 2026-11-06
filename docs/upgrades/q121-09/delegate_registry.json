@@ -4,7 +4,7 @@
   "delegates": [
     {"id": "01a1afcb-d861-7de0-915d-4a4c8d07b561", "status": "CLOSED", "scope": "Existing source/test inventory only; completed source report reviewed by main", "write_scope": [], "tests_builds_imports_allowed": false},
     {"id": "01a1b009-de3b-75b2-a106-bbac696a98e1", "status": "CLOSED", "scope": "Python records and disjoint report batch-preflight authored; execution MAIN only", "write_scope": ["rust/crates/quantbt-engine/src/account/carry/orders/reports.rs", "rust/crates/quantbt-engine/src/account/carry/orders/reports_tests.rs"], "tests_builds_imports_allowed": false},
-    {"id": "01a1b009-deb4-7ee1-9201-814ec61677cb", "status": "READ_ONLY_REVIEW", "scope": "Pure module authoring completed; bounded review of MAIN integration, no edits/execution", "write_scope": [], "tests_builds_imports_allowed": false},
+    {"id": "01a1b009-deb4-7ee1-9201-814ec61677cb", "status": "CLOSED", "scope": "Corrective qualified-print tokens/cursor test sources authored, no executions", "write_scope": ["rust/crates/quantbt-engine/src/orders/liquidity_v1"], "tests_builds_imports_allowed": false},
     {"id": "01a1b009-df39-7dc3-abe5-0c1bf5cd9c93", "status": "CLOSED", "scope": "Public acquisition/parser/test sources authored; network execution MAIN only", "write_scope": ["tools/q121_runtime/observed_slice.py", "tools/q121_runtime/observed_binance.py", "tests/liquidity_q12109/test_observed_normalization.py"], "tests_builds_imports_allowed": false}
   ]
 }

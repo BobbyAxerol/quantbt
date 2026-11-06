@@ -1,6 +1,6 @@
 {
   "schema": "quantbt.q12109.observed_mini_slice_qualification.v1",
-  "status": "SOURCE_ADMITTED_FINANCIAL_PROOF_PENDING",
+  "status": "OBSERVED_TAKER_SOURCE_AND_FINANCIAL_LOCAL_PASS",
   "captured_local_date": "2026-11-06 Asia/Saigon",
   "venue": "BINANCE_SPOT",
   "symbol": "ETHUSDT",
@@ -25,7 +25,10 @@
   "normalized_proof_sha256": "4655a9f8f954ad69fd0599266763258d180b6c1c0eb7d8e91967cacae65b92b2",
   "normalization_receipt": ".maturin/q121-09/attempt-001/observed-slice/attempt-002/normalization.json",
   "official_source": "https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/ws-streams/~",
-  "claims": {"ingestion_and_sequence_admission": true, "financial_replay": false, "passive_queue_calibration": false, "impact_calibration": false, "exchange_local_latency_calibration": false},
+  "financial_proof": ".maturin/q121-09/attempt-001/observed-slice/financial-proof-v2.json",
+  "depth_boundary_proof": ".maturin/q121-09/attempt-001/observed-slice/financial-depth-boundaries-v2.json",
+  "native_wheel_sha256": "d2db3e195c7932e22160524b20e3e872965dcb8eed02db377ee3a0405472d2ec",
+  "claims": {"ingestion_and_sequence_admission": true, "financial_replay": true, "passive_queue_calibration": false, "impact_calibration": false, "exchange_local_latency_calibration": false},
   "scope": "Public displayed spot book, bounded initial band; outside-band liquidity unknown; current rules at retrieval, not historical profiles",
-  "cleanup": "Pending proof and exact host-verified raw removal; preserve checksums, failures and compact reproducible proof facts"
+  "cleanup": "Terminal raw removal and retained custody are recorded by the final phase report/cleanup receipt; this checkpoint does not assert deletion in advance"
 }

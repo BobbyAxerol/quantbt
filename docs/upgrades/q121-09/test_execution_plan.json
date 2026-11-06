@@ -21,6 +21,7 @@
   "owner_lock": ".maturin/q121-runtime-owner.lock",
   "owner_approval": {"received_local_date": "2026-11-06 Asia/Saigon", "contract": "Duyet contract khuyen nghi: shared run liquidity, no duplicate refill, sequence/gap/reset, conservative FIFO, explicit synthetic path/participation and no future observations", "data": "Owner authorizes downloading a small public slice and deleting it after use", "new_scientific_defaults": false},
   "download_budget": {"maximum_raw_bytes": 8388608, "maximum_duration_seconds": 60, "maximum_attempts": 3, "credentials": false, "private_endpoints": false, "cleanup": "Exact acquired raw/scratch only after proof; retain checksums/provenance/quality/results and necessary compact public proof facts, not an unused archive"},
+  "cost_protocol": {"warmups": 1, "repeats": 9, "source_orders_depth_cells": [[1, 1, 1], [128, 1, 1], [128, 8, 10]], "retention": ["score", "compact", "audit"], "preparation": ["fresh_cold_request", "reused_immutable_python_request"], "p95": "nearest rank; descriptive small sample", "public_native_reset_or_streaming_claim": false},
   "planned_ladder_after_freeze": ["independent tiny quantity/cost/book oracle", "Rust shared-owner and rollback tests", "public-route actual replay and causal mutations", "bounded size and fidelity comparisons", "affected regression and host-verified cleanup"],
   "numeric_contract": "Exact price ticks, lot/amount counts and identities; declared analytic tolerance only, no silent float ID/lot conversion",
   "observed_pack_admission": "NOT_ADMITTED_FROM_EXISTING_HANDOFFS",

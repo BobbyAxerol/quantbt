@@ -1,0 +1,59 @@
+# Explicit Finite Liquidity Candidate
+
+Local Q121-09 source/native candidate only. This does not change a published
+default or certify live queue, impact, latency or account-access policies.
+Use the existing `QuantBTEndpoint.event_driven(...,
+accounting_backend="native_currency_v1")` route and its typed financial request.
+The private native candidate must expose `LIQUIDITY_EXECUTION_SCHEMA_VERSION=1`;
+an old wheel rejects this option instead of silently changing execution fidelity.
+
+```python
+from quantbt.core.liquidity_execution import (
+    LiquidityExecutionBundle, LiquidityExecutionEvent,
+    LiquidityExecutionLevel, LiquidityExecutionProfile,
+)
+
+liquidity = LiquidityExecutionBundle(
+    profile=LiquidityExecutionProfile(
+        revision=1, model_id=1, fidelity="synthetic",
+        maximum_levels=10, maximum_age_ns=1_000_000_000,
+    ),
+    events=(LiquidityExecutionEvent(
+        event_id=1, source_id=71, source_sequence=1,
+        economic_at=1, available_at=1, received_at=1,
+        kind="snapshot", symbol=0, epoch=1, sequence=1,
+        levels=(LiquidityExecutionLevel(side=-1, price_ticks=100, lots=3),),
+    ),),
+)
+# Supply this as OrderExecutionBundle(..., liquidity_bundle=liquidity).
+# Its instrument defines the exact price/quantity quantums; integers above
+# are ticks/lots, NOT currency notionals. Do not also supply opportunities.
+```
+
+Scheduled static commands use one native call. Optional user callbacks remain
+Python logic over received readonly facts, while Rust owns the clock, money,
+reservations, order lifecycle, book and shared print/depth budgets. Callback
+decision times remain explicit; a depth update does not silently add decisions.
+
+An arriving/repriced limit can take eligible depth at entry. Once resting, it
+requires modeled passive print evidence and cannot become a fresh taker merely
+because a later observed quote moved. Price/size amendments update estimates at
+their effective boundary; cancellation/expiry takes priority before same-time
+execution. Unsupported queue prices remain working but unestimated/unfilled.
+FOK is per order, not a spread/package atomicity claim. Quote-budget dust retains
+its explicit native demand-unit classification rather than becoming extra lots.
+
+For `bar_conditional`, declare `participation_ppm` explicitly. Volume capacity is
+known only at close and is shared across both sides. Orders must be eligible
+strictly before close. An IOC arriving before an unavailable close cannot wait
+for future capacity, and a new post-close IOC cannot spend that historical bar.
+This is not the separate intrabar/session endpoint contract.
+
+Every fresh run owns mutable execution state. Reuse immutable request objects,
+not mutable accounts/strategies/cursors across runs. Financial callback sessions
+retain their existing no-replay/reset boundary; no new public prepared cache,
+dirty-session retry or WFO capability is implied here.
+
+See [model contract](liquidity_replenishment_contract.md),
+[queue/latency limits](queue_latency_limits.md), [view fields](view-data-spec.md)
+and [source-bound phase report](phase-report.md) for qualifications and limits.

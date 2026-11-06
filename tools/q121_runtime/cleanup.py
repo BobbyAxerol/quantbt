@@ -32,7 +32,7 @@ def save(path, value):
 
 def protected():
     names = subprocess.check_output(["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z", "--",
-        "src", "rust", "tests/contracts", "tests/native_event", "tests/accounting_q12104", "tests/carry_q12105", "tests/products_q12106", "tests/risk_q12107", "tests/orders_q12108", "tests/options", "tests/test_q12105_funding_clock.py", "tools/q121_runtime", "AGENTS.md", "pyproject.toml", "uv.lock"], cwd=ROOT).decode().split("\0")
+        "src", "rust", "tests/contracts", "tests/native_event", "tests/accounting_q12104", "tests/carry_q12105", "tests/products_q12106", "tests/risk_q12107", "tests/orders_q12108", "tests/liquidity_q12109", "tests/options", "tests/test_q12105_funding_clock.py", "tools/q121_runtime", "AGENTS.md", "pyproject.toml", "uv.lock", "docs/upgrades/q121-09"], cwd=ROOT).decode().split("\0")
     paths = {ROOT/name for name in names if name and (ROOT/name).is_file()}
     paths.update(path for path in LANE.rglob("*") if path.is_file() and not path.is_relative_to(LANE/"scratch"))
     paths.update(ROOT/path for path in (
@@ -73,12 +73,12 @@ def host_owners(roots):
 def run():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--execute", action="store_true")
-    parser.add_argument("--phase", choices=("q121-03", "q121-04", "q121-05", "q121-06", "q121-07", "q121-08"), default="q121-03")
+    parser.add_argument("--phase", choices=("q121-03", "q121-04", "q121-05", "q121-06", "q121-07", "q121-08", "q121-09"), default="q121-03")
     args = parser.parse_args()
     global LANE
     LANE = ROOT / ".maturin" / args.phase / "attempt-001"
     delegates = None
-    if args.phase in {"q121-07", "q121-08"}:
+    if args.phase in {"q121-07", "q121-08", "q121-09"}:
         registry = json.loads((ROOT/"docs/upgrades"/args.phase/"delegate_registry.json").read_text())
         if any(row["status"] != "CLOSED" for row in registry["delegates"]):
             raise ValueError("phase delegates must be terminal and closed before cleanup")
@@ -87,6 +87,8 @@ def run():
     names = NAMES if args.phase == "q121-03" else ("cargo", "pytest", "numba", "hypothesis", "native-import", "native-import-v2", "native-import-v3", "native-import-v4")
     if args.phase == "q121-08":
         names = (*names, "native-import-v5", "native-import-v6", "native-import-v7")
+    if args.phase == "q121-09":
+        names = (*names, "observed-raw")
     roots = [LANE/"scratch"/name for name in names]
     for path in roots:
         if path.is_symlink() or path.resolve() != path:

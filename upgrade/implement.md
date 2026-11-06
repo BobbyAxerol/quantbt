@@ -10,9 +10,12 @@ its declared downstream owners. See [Q121-07 report](../docs/upgrades/q121-07/ph
 Q121-08 has LOCAL_SCOPED_PASS for actual CarrySession/FFI/public static/callback
 and specialized-route overlap:672 Python/268 Rust cases, exact v7 and terminal
 host cleanup. [08 report](../docs/upgrades/q121-08/phase-report.md) keeps cost
-regressions, failures and downstream limits explicit. Q121-09 is approved/queued;
-its source/data preflight is recorded, while dependent replenishment/path
-expectations await the requested owner freeze.
+regressions, failures and downstream limits explicit. Q121-09 now has
+LOCAL_SCOPED_PASS after the owner-approved model contract,1119Python/329Rust
+cases, exact private v2 and bounded actual public taker replay. Host cleanup
+preserves1101hashes and removes the owner-approved raw slice/build scratch.
+[09 report](../docs/upgrades/q121-09/phase-report.md) separates contract,
+observed integration and empirical calibration; no live queue/impact claim.
 No10+, private alpha, optimizer study,
 service stop, new environment, push/CI/merge/tag/version or publication is
 authorized by this package. Earlier checkpoints below retain their historical
@@ -40216,7 +40219,7 @@ foundation tests do not advance a later financial-domain row to PASS.
 | [Q121-06](#q121-06) | Product lifecycle, settlement and options exposure | 02,04,05 | LOCAL_FINANCIAL_QUALIFIED / OWNER_REVIEW_READY / LEGACY_GATE16_PENDING |
 | [Q121-07](#q121-07) | Margin, collateral, currency liquidity and risk actions | 04,05,06 | LOCAL_FIXED_SNAPSHOT_RISK_QUALIFIED / EXECUTION_INTEGRATION_PENDING_08_11_12 |
 | [Q121-08](#q121-08) | Orders, acceptance, TIF and actual feedback | 03,04,06,07 | LOCAL_SCOPED_PASS / ACTUAL_PUBLIC_BINDINGS / NO_RELEASE_PROMOTION |
-| [Q121-09](#q121-09) | Liquidity, queue, latency and matching costs | 02,03,08 | PREFLIGHT_ONLY / OWNER_MODEL_FREEZE_PENDING |
+| [Q121-09](#q121-09) | Liquidity, queue, latency and matching costs | 02,03,08 | LOCAL_SCOPED_PASS / OBSERVED_TAKER_SLICE_PASS / CALIBRATION_NOT_CERTIFIED |
 | [Q121-10](#q121-10) | BBO, bracket/OCO, trailing, chase, iceberg and TWAP | 08,09 | NOT_STARTED |
 | [Q121-11](#q121-11) | Multi-leg graph, commitments, spread and RFQ | 04,05,06,07,08,09,10 | NOT_STARTED |
 | [Q121-12](#q121-12) | Arbitrage-family and public-route conformance | 05,06,07,08,09,10,11 | NOT_STARTED |
@@ -41548,9 +41551,9 @@ preflight; owner replenishment/path/queue freeze remains required before depende
 <a id="q121-09"></a>
 ### Phase Q121-09 - Liquidity, Queue, Latency and Fill/Slippage Models
 
-**Status:** OWNER_APPROVED_PREFLIGHT_ONLY / Q121_08_LOCAL_GATE_CLOSED /
-WAITING_OWNER_REPLENISHMENT_PATH_QUEUE_FREEZE /
-TESTS_NOT_RUN / NO_CAPABILITY_PROMOTED.
+**Status:** PHASE_REVIEW_READY / LOCAL_SCOPED_PASS / OWNER_CONTRACT_APPROVED /
+OBSERVED_TAKER_MINI_SLICE_PASS / EMPIRICAL_MODEL_CALIBRATION_NOT_CERTIFIED /
+HOST_CLEANUP_PASS / NO_DEFAULT_OR_DOWNSTREAM_CAPABILITY_PROMOTED.
 **Goal:** Reuse or extend fill-model contracts to measure completion and size effects without inventing order-book history from OHLCV.
 Keep fast deterministic execution first-class, with distinct L1, L2 and synthetic-depth fidelity and evidence scopes.
 
@@ -41587,7 +41590,8 @@ Do not change strategy methodology, use independent wick extrema as realized liq
 - ADJ-05 -> W01/W05: Record the dependency graph from market/fill/profile/calibration revisions to generated fills, reactive decisions and reports; invalidate affected artifacts, preserving old facts and as-observed decisions.
 - ADJ-01 -> W06: No fills/trades does not imply zero account returns; retain MTM/FX, debt, funding, reward and fee effects supported by the account contract.
 
-**Tests / Acceptance:** All items below are planned requirements, not executed or passing tests.
+**Tests / Acceptance:** The requirement register below is planned scope; actual
+source-bound scope/results are recorded in the [09 report](../docs/upgrades/q121-09/phase-report.md).
 Inherited: `T37/T41-T48/T72`; `E121-29/32/37/38`; `R121-03/07/12/14/16`, with Chapter 20.11 metamorphic prerequisites and Chapter 34 mutation/oracle obligations.
 V1.4: `HDA-12`; `LEG-08`; `ATM-02/05`; `CAU-05/08/13/14/16`; `ECO-08`; `ACC-02` retain their guide mappings.
 W02/W03 define the native-FOK liquidity side of ATM-05; Q121-11 closes the spread-profile/package integration, so a local preview does not certify that downstream route.
@@ -41661,6 +41665,31 @@ The proposed [replenishment policy](../docs/upgrades/q121-09/liquidity_replenish
 and [queue/latency/bar limits](../docs/upgrades/q121-09/queue_latency_limits.md)
 make the pending scientific choices explicit; both remain PROPOSED, not approved
 runtime semantics, expected test outcomes or an implementation certificate.
+
+**09 terminal checkpoint (2026-11-06,Asia/Saigon):** owner approved the exact
+shared-liquidity/replenishment/queue/bar contract and a small credential-free
+public capture.1119Python and329Rust tests pass, no skip/ignored; actual public
+static/callback depth/FIFO/FOK/limit/causal/retention traces and independent
+128-event seeded D/C/A oracles bind private native v2 at code commit `90a58b5`.
+The initial wheel's five real review counterexamples remain failed receipts;
+current source fixes stale amended queues, resting-order taker conversion,
+cancel/expiry execution phase, late bar-capacity use and incomplete queue reset.
+Multi-level basis/effects and N+1 precommit headroom use the existing money owner.
+Observed Binance ETHUSDT snapshot plus130updates/209trades is a single captured
+slice, not independent market experiments: five size scenarios use the same
+131-event taker tape, exact native money/lot oracles, explicit unknown tail and
+two separately declared account capitals. No passive/impact/latency calibration.
+One owner/thread,18descriptive cost cells, unchanged endpoints/defaults; no private
+alpha/optimizer/environment/remote work. [Cleanup](../docs/maintenance/Q121_09_CLEANUP.md)
+checks149host PIDs/1101protected hashes, recovers1,088,045,056bytes and deletes
+downloaded raw/scratch while retaining exact normalized execution facts, hashes,
+all failed receipts and both wheels. Artifact reload needs re-extraction.
+The source inventory/proposed checkpoint above remains historical; final current
+disposition is the [phase report](../docs/upgrades/q121-09/phase-report.md), not
+those pre-cleanup status headers.09 closes only its actual declared capability;
+10+ and remote/installed/release still require separate owner approval.
+[Terminal journal](../docs/upgrades/q121-09/terminal-journal.md) closes the
+historical authoring checkpoints without overwriting their original disposition.
 
 ---
 

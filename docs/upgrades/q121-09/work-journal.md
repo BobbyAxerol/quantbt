@@ -94,3 +94,41 @@ No private account, collector service, remote CI, release or phase10 is authoriz
   actual-slice financial proof, size/cost measurements and cleanup remain open.
 - A bare `python` formatting invocation was unavailable; no files changed in
   that invocation. Scoped formatting used the existing absolute tooling Python.
+
+## 2026-11-06 Asia/Saigon - Public Integration And Size-Pilot Admission
+
+- Native wheel001 builds offline in228.13seconds under945,070,080bytes observed
+  tree RSS. It is a private source candidate, never installed or published.
+- Public depth002:30tests PASS. First two quote-budget fixture expectations were
+  inadmissible at the existing market price upper bound1000; the bounded limit100
+  control now tests budget/dust semantics. Initial failures are retained.
+- Actual observed finance001:131source events and three sizes100/1,000/10,000lots
+  match exact depth/cash/NAV oracles. These happen to fit entirely at the first
+  ask; no multi-level observed claim is inferred from them.
+- Before an additional finance call, register two geometry-only boundary cases:
+  best-ask capacity+1 and top-ten capacity+1, same captured book/clock/fee model.
+  Use a separate hypothetical100,000,000USDT account to isolate depth from funding
+  constraints; this is not the20,000USDT research cohort or venue eligibility.
+  Expected per-level fills/counts are exact. Float NAV comparison is bounded to
+  two binary64ULPs at that larger reporting magnitude (2e-8USDT), not a money
+  count tolerance. No download, calibration fitting or optimizer is repeated.
+- Revert only incidental rustfmt churn in the inherited carry runtime, retaining
+  the one as-of argument change. Final artifact must certify this final source.
+
+## 2026-11-06 Asia/Saigon - Review Counterexamples, Not Phase Exit
+
+- Two resting/amend public tests and three boundary/reset tests reproduce real
+  failures in private wheel001. All red receipts retained with stable pins.
+  These are new-profile defects, not waived by304unit/30public passing cases.
+- Correct within approved semantics: accepted amendments remove/update old queue
+  estimates before finance commit; a resting limit cannot become a new taker
+  on a later quote; passive matching must use Execution after cancel/expiry;
+  close-conditioned volume is restricted to pre-close eligible orders; an
+  unsupported queue price remains unmatched without poisoning a valid reset.
+- Add explicit N+1 order/report generation and operation-ID headroom before
+  finance/book commit. No tolerance, money formula or scientific gate relaxed.
+- The earlier bar-capacity control used a post-close IOC, contrary to the frozen
+  pre-close policy; replace its eligible control with a pre-close GTC and retain
+  a dedicated forbidden post-close IOC negative test. Initial receipts remain.
+- MAIN owns integration; one delegate authors only sealed qualified-print tokens
+  and pure cursor tests. No testing/build while these source pins are changing.
