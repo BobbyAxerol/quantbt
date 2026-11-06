@@ -1,5 +1,6 @@
 """Run current functional regressions while retaining exact historical locks."""
 from pathlib import Path
+import argparse
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
@@ -14,6 +15,9 @@ HISTORICAL = {
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output",default="final-functional-regression",choices=("final-functional-regression","final-functional-regression-v2"))
+    output = parser.parse_args().output
     cases = ET.parse(LANE/"boundary-rights-regression-v3/junit.xml").getroot().iter("testcase")
     deselect = []
     for case in cases:
@@ -25,7 +29,7 @@ def main():
     if len(deselect) != 31:
         raise ValueError("historical non-PASS set changed; review instead of broad exclusion")
     command = [sys.executable,"tools/q121_runtime/pytest_runner.py","-q","tests/apf_q12113","tests/metrics",
-        *deselect,"--junitxml="+str(LANE/"final-functional-regression/junit.xml")]
+        *deselect,"--junitxml="+str(LANE/output/"junit.xml")]
     return subprocess.call(command,cwd=ROOT)
 
 

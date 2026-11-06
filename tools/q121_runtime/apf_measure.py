@@ -1,6 +1,7 @@
 """Registered small public APF workload; no simulation/optimizer or private input."""
 from __future__ import annotations
 from dataclasses import asdict
+import argparse
 import json
 import math
 from pathlib import Path
@@ -13,6 +14,9 @@ LANE = ROOT/".maturin/q121-13/attempt-001"
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--round",default="v1",choices=("v1","v2"))
+    label = parser.parse_args().round
     import runpy
     from quantbt import APFPlan,EvidenceBundle,QuantBTDiagnostics,InMemoryEvidenceSource,DirectoryEvidenceSource
     from quantbt.diagnostics.apf import export_evidence
@@ -21,6 +25,7 @@ def main():
     day, repeats, cells = 86_400_000_000_000, 5, []
     for size in (100,2000):
         m = json.loads(json.dumps(base["manifest"]))
+        m.pop("table_digest",None)
         m["clock"].update(end_ns=(size-1)*day,watermark_ns=(size-1)*day,available_at_ns=(size-1)*day,frequency_ns=day)
         m["economics"].update(flow_contract="ATTESTED_NONE",flow_attestation="c"*64)
         m["evidence_role"] = "strict_OOS"
@@ -45,7 +50,7 @@ def main():
             payload = cached.to_json()
             timings["serialization"].append(time.perf_counter()-start)
             retained = cached
-        scratch = LANE/"scratch/pytest"/f"measure-{size}"
+        scratch = LANE/"scratch/pytest"/f"measure-{label}-{size}"
         scratch.mkdir(exist_ok=False)
         archive = export_evidence(bundle,scratch/"archive")
         directory = DirectoryEvidenceSource(archive)
@@ -73,9 +78,11 @@ def main():
         sources="PUBLIC_SYNTHETIC_NO_ALPHA_OR_EXECUTION",threads=1,
         limitations=["Not a WFO, Rust or version-to-version speed comparison.",
             "Fresh means new service with prepared in-memory evidence, not interpreter cold import.",
+            "to_json measures immutable JSON readback; canonical encoding is included in each service request.",
             "Five repeats describe this host, not a precise tail-latency estimate.",
             "Source revalidation remains on cache-hit requests; no financial execution is skipped."])
-    (LANE/"apf-performance.json").write_text(json.dumps(output,sort_keys=True,indent=2,allow_nan=False)+"\n")
+    name = "apf-performance.json" if label == "v1" else "apf-performance-v2.json"
+    (LANE/name).write_text(json.dumps(output,sort_keys=True,indent=2,allow_nan=False)+"\n")
     print(json.dumps(dict(rows=[c["rows"] for c in cells],financial_replays=0,parity="PASS")))
 
 
