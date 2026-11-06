@@ -198,8 +198,12 @@ impl CarrySessionV1 {
         // The declared profile is cancel-all, not an inferred venue migration.
         // Each cancellation is a real commit. A later structural failure stops
         // the session with those facts retained, never a fake atomic rollback.
+        let mut activation = event.clone();
+        // The definition retains its historical effective/available clocks;
+        // cancellation is a NEW action at the actual exchange-known frontier.
+        activation.economic_at = event.available_at;
         for (id, _) in plan.orders {
-            self.terminate_order(event, id, "DEFINITION_CHANGED_CANCEL_ALL")?;
+            self.terminate_order(&activation, id, "DEFINITION_CHANGED_CANCEL_ALL")?;
         }
         let state = self.order_execution.as_mut().expect("order owner");
         state.bindings.insert(symbol, definition.binding.clone());

@@ -98,7 +98,35 @@ impl CarrySessionV1 {
                     effect.before = value.after;
                 }
             }
-            for amount in required_spending(&effects)? {
+            let mut spending = required_spending(&effects)?;
+            if math.quote_principal_sign < 0 {
+                let extra = math
+                    .split_quote_principal_debit_bound(lots, price)?
+                    .checked_sub(math.amounts(lots, price)?.notional_count)
+                    .filter(|value| *value >= 0)
+                    .ok_or(FinancialErrorV1::Overflow)?;
+                if extra > 0 {
+                    let currency = quantbt_domain::ids::CurrencyId(
+                        u16::try_from(math.quote_currency)
+                            .map_err(|_| FinancialErrorV1::UnknownCurrency)?,
+                    );
+                    if let Some(amount) = spending
+                        .iter_mut()
+                        .find(|amount| amount.currency == currency)
+                    {
+                        amount.count = amount
+                            .count
+                            .checked_add(extra)
+                            .ok_or(FinancialErrorV1::Overflow)?;
+                    } else {
+                        spending.push(ResourceAmountV1 {
+                            currency,
+                            count: extra,
+                        });
+                    }
+                }
+            }
+            for amount in spending {
                 worst
                     .entry(amount.currency)
                     .and_modify(|value: &mut i64| *value = (*value).max(amount.count))

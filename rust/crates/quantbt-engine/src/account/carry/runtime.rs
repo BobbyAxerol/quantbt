@@ -18,6 +18,7 @@ pub struct CarrySessionV1 {
     pub(super) order_execution: Option<crate::orders::execution_v1::OrderExecutionStateV1>,
     pub(super) order_callbacks: bool,
     pub(super) dispatch_times: Option<EventTimesV1>,
+    pub(super) liquidity_retries: std::collections::BTreeSet<u64>,
     pub(super) poisoned: bool,
     pub(super) failed_event: Option<u64>,
     pub(super) uncertain_event: Option<u64>,
@@ -61,6 +62,8 @@ impl CarrySessionV1 {
         let mut events = Vec::new();
         let mut duplicates = 0;
         let mut product_managed = std::collections::BTreeSet::new();
+        let mut liquidity_identities = BTreeMap::new();
+        let mut liquidity_retries = std::collections::BTreeSet::new();
         for (index, op) in request.operations.into_iter().enumerate() {
             if op.operation_id >= (CARRY_OPERATION_BASE / 16)
                 || op.source_event_id >= CARRY_OPERATION_BASE
@@ -117,6 +120,15 @@ impl CarrySessionV1 {
                 duplicates += 1;
                 continue;
             }
+            if let CarryActionV1::Order(crate::orders::execution_v1::OrderActionV1::Opportunity(ref opportunity)) = event.action {
+                let identity = (opportunity.clone(), event.economic_at, event.available_at, event.received_at);
+                if let Some(old) = liquidity_identities.insert(opportunity.liquidity_id, identity.clone()) {
+                    if old != identity {
+                        return Err(FinancialErrorV1::InvalidInput("conflicting liquidity source identity"));
+                    }
+                    liquidity_retries.insert(event.event_id);
+                }
+            }
             let (actor, phase) = match &event.action {
                 CarryActionV1::Order(action) => action.actor_phase(),
                 _ => (ActorV1::Exchange, match event.action {
@@ -172,6 +184,7 @@ impl CarrySessionV1 {
             order_execution: None,
             order_callbacks: false,
             dispatch_times: None,
+            liquidity_retries,
             poisoned: false,
             failed_event: None,
             uncertain_event: None,
@@ -273,6 +286,7 @@ impl CarrySessionV1 {
             order_execution,
             order_callbacks: self.order_callbacks,
             dispatch_times: self.dispatch_times,
+            liquidity_retries: self.liquidity_retries.clone(),
             poisoned: false,
             failed_event: None,
             uncertain_event: None,

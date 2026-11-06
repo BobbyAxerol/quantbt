@@ -1,5 +1,50 @@
 use super::*;
 
+#[test]
+fn principal_reservation_bounds_all_small_valid_partitions_for_each_rounding_policy() {
+    for rounding in [
+        RoundingMode::HalfEven,
+        RoundingMode::Floor,
+        RoundingMode::Ceiling,
+        RoundingMode::TowardZero,
+        RoundingMode::Exact,
+    ] {
+        for price in [decimal("1.5"), decimal("2.5")] {
+            let mut m = math(0, OrderFeeBasisV1::QuoteNotional, "0");
+            m.quantity_quantum = DecimalQuantumV1::new(decimal("1")).unwrap();
+            m.quote = currency("1");
+            m.quote.rounding = rounding;
+            m.currencies[0] = m.quote.clone();
+            m.fees.clear();
+            m.quote_principal_sign = -1;
+            let step = m.exact_lot_multiple(price).unwrap();
+            for total in 1..=12 {
+                let bound = m
+                    .split_quote_principal_debit_bound(total * step, price)
+                    .unwrap();
+                let mut worst = vec![0; total as usize + 1];
+                for n in 1..=total {
+                    worst[n as usize] = (1..=n)
+                        .map(|blocks| {
+                            worst[(n - blocks) as usize]
+                                + m.amounts(blocks * step, price).unwrap().notional_count
+                        })
+                        .max()
+                        .unwrap();
+                }
+                assert!(
+                    bound >= worst[total as usize],
+                    "{rounding:?}/{price:?}/{total}"
+                );
+            }
+            for sign in [0, 1] {
+                m.quote_principal_sign = sign;
+                assert_eq!(m.split_quote_principal_debit_bound(step, price).unwrap(), 0);
+            }
+        }
+    }
+}
+
 fn decimal(value: &str) -> ExactDecimalV1 {
     value.parse().unwrap()
 }

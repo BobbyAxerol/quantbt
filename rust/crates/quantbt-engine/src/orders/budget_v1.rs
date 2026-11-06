@@ -275,6 +275,34 @@ impl OrderFillMathV1 {
             .collect()
     }
 
+    /// Principal bound for a spot buy. Positive rounding of an aggregate
+    /// notional is not additive across partial fills; round each exact minimum
+    /// block upward for reservation without changing actual execution amounts.
+    pub fn split_quote_principal_debit_bound(
+        &self,
+        lots: i64,
+        price: ExactDecimalV1,
+    ) -> FinancialResult<i64> {
+        let step = self.exact_lot_multiple(price)?;
+        if lots <= 0 || lots % step != 0 {
+            return Err(FinancialErrorV1::InvalidInput(
+                "principal reserve requires exact positive lot blocks",
+            ));
+        }
+        if self.quote_principal_sign >= 0 {
+            return Ok(0);
+        }
+        let block = self.quote.quantum.product_ratio_count(
+            &[self.quantity_quantum.step(), price, self.multiplier],
+            step,
+            1,
+            RoundingMode::Ceiling,
+        )?;
+        block
+            .checked_mul(lots / step)
+            .ok_or(FinancialErrorV1::Overflow)
+    }
+
     /// Bounded logarithmic sizing in lot counts. Anticipated rebates do not
     /// finance extra accepted size; actual signed rebates still post in account.
     pub fn affordable_lots(

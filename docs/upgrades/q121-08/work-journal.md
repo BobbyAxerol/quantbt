@@ -436,3 +436,73 @@ Cartesian certificate. The separate `public-liquidity-identity-repro-001` is
 FAIL_RETAINED: one negative fails because the replaced old ID is accepted again;
 the exact retry positive passes. The known identity gap therefore blocks08 exit
 despite the647 passing cases. No result is hidden/deselected into a full PASS.
+
+The identity correction validates the immutable input fact namespace at the
+existing CarrySession boundary, before account creation: one globally distinct
+liquidity ID binds one exact opportunity and all three source clocks. An exact
+retry stays valid; changed content/clock or another-symbol reuse rejects rather
+than minting liquidity. The basic08 input tape is immutable;09 must preserve
+this identity rule for its additional streaming/replenishment model, separately.
+One further exact candidate slot5 is registered within the SAME resource caps,
+for this actual native source correction. Older artifacts/failure receipts remain.
+
+The cost control uses513 deterministic hourly bars, market reversals every32
+decisions,20,000 capital/leverage3/fee0.0004/slippage0/funding-off and the existing
+v3-next-open contract. For each research/audit retention and static/generic
+input, compare explicit current Python/Numba and Rust on identical data, account,
+commands and requested output. Warm3, measure20; strategy state is fresh every
+run and all513 callbacks are counted. Check equity, actual positions, fees,
+funding, turnover and margin outside timing under the registered tolerance.
+This is current matched public cost, not an old/new speedup, WFO or new financial
+request versus legacy-fidelity claim. No optimizer or private alpha is used.
+
+Final read-only review registered two additional source-derived witnesses, not
+yet execution-qualified: definition effective10/available20 with order accepted15
+must cancel/release at actual activation20, retaining definition10 as provenance;
+and fee-free spot quantity2 at1.5, currency quantum1/HalfEven, requires reserve4
+for possible split1+1 debits2+2, not aggregate3. Cash3 must reject admission under
+the conservative split profile. Reproduce before fixing; do not change actual
+per-fill principal rounding. The reviewer made no edits/tests and is closed.
+The v5 source identity guard also needs exact-retry no-op after a superseding
+quote at later microsteps of the same source timestamp, not just a cold conflict
+check. The first two identity controls pass; the new microstep control fails
+with3 fills instead of2 and remains FAIL_RETAINED.
+
+Both read-only-review witnesses are reproduced by actual v5 public calls in
+`public-review-witnesses-repro-005`: delayed definition raises invalid lifecycle
+transition; cash3 demand incorrectly has reject-count0 rather than rejecting
+the required reserve4. The fixes preserve source definition10/20 while posting
+new cancellation at activation20; bound split principal upward for reservation
+only; and classify exact repeated liquidity facts as no-op nodes without
+restoring superseded budgets. Repeated outer event IDs are deduplicated first,
+so the original opportunity is not incorrectly suppressed.
+
+`rust-final-review-closure-001` passes the library and all five coupled08 test
+targets at manifest `055d73529b3dfacb6c1601ff1e8ab73ab34926fc2701c72991c3a31334f46452`.
+The principal bound has an independent all-small-partitions oracle across five
+rounding policies; actual native per-fill cash rounding is not replaced. This
+is not yet final public proof. Register exact candidate slot6, SAME caps and
+retained old failures/artifacts, before its build. No additional author is active.
+
+The analogous modeled-match clock is registered for an additional tiny probe:
+opportunity source-economic10/available12, order accepted11. The newly generated
+modeled execution must occur at the exchange-known execution frontier12, not be
+backdated to the source opportunity10; fill feedback should be14. This does not
+retime authoritative recorded executions, which retain their supplied actual
+economic time. Keep source-observation time distinct from a new action's time.
+
+`public-final-review-probe-006` passes the five earlier review/identity controls
+but retains a failure for the new delayed-opportunity clock: invalid lifecycle
+transition when source10/available12 tries to fill an order accepted11. The
+modeled opportunity now schedules its NEW match with economic=exchange-known
+available frontier12; source timestamps remain in the original input. Recorded
+execution facts are untouched. Qualify the resulting exact source before exit.
+
+`final-public-regression-007` passes668 cases,0 skips, on exact v7 candidate,
+including all newly retained review and identity regressions and15 OS-owner
+controls. The first cost driver is FAIL_RETAINED because it looked for a
+nonexistent public `result.turnover` attribute; the actual public path is
+`result.diagnostics["turnover"]`. Only the measurement reader changes. It also
+asserts16 actual fills from the lifecycle counter and separately records
+materialized fill rows, so compact omission cannot masquerade as zero activity.
+No benchmark samples/value receipt was published by the failed driver.

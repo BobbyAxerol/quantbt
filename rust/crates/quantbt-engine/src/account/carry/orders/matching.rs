@@ -11,6 +11,11 @@ impl CarrySessionV1 {
         event: &CarryEventV1,
         opportunity: &OrderOpportunityV1,
     ) -> FinancialResult<()> {
+        // Cold source identity has already certified this exact repeated fact.
+        // Even a late microstep retry must not restore a superseded budget.
+        if self.liquidity_retries.contains(&event.event_id) {
+            return Ok(());
+        }
         let state = self
             .order_execution
             .as_ref()
@@ -44,6 +49,10 @@ impl CarrySessionV1 {
                 return Ok(()); // A retry cannot replenish consumed liquidity.
             }
         }
+        let mut match_times = event_times(event);
+        // A synthetic match is a NEW action at the exchange-known frontier,
+        // not a recorded execution at the source observation's older time.
+        match_times.economic = match_times.available;
         self.schedule_order_actions(
             ActorV1::Exchange,
             event.event_id,
@@ -51,7 +60,7 @@ impl CarrySessionV1 {
                 OrderActionV1::Match {
                     liquidity_id: opportunity.liquidity_id,
                 },
-                event_times(event),
+                match_times,
             )],
         )?;
         self.order_execution

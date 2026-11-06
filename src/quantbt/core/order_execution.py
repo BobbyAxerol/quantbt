@@ -287,6 +287,10 @@ class OrderExecutionOpportunity:
     Identity/clocks follow ScheduledCommand. Liquidity ID is uint64, symbol
     uint32, side +1 buy/-1 sell, price ticks/lots positive int64, and maximum age
     nonnegative int64 nanoseconds. Native eligibility consumes the shared lots.
+    The modeled opportunity is not an authoritative execution fact. Matching
+    creates a new action at the exchange-known availability frontier; maximum
+    age is measured since eligibility, not a calibrated observed-book quote age.
+    Recorded executions retain their actual source times in their own contract.
     """
 
     event_id: int
