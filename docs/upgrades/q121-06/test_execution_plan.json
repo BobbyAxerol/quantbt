@@ -1,0 +1,18 @@
+{
+  "schema": "quantbt.q12106.test_execution_plan.v1",
+  "status": "REGISTERED_BEFORE_EXECUTION",
+  "approval": "Q121-06 only; no07+, push/CI/release/private-alpha or observed-data acquisition",
+  "baseline_commit": "fcc6f05",
+  "approved_future_pair": {"core": "1.2.1", "native": "0.4.4"},
+  "version_bump_in_this_phase": false,
+  "entry_observations": {"available_disk_bytes": 16138207232, "free_inodes": 6225648, "ram_available_bytes": 7277727744},
+  "limits": {"cpu_threads": 1, "concurrent_build_or_test_owners": 1, "working_rss_bytes": 2147483648, "scratch_bytes": 4294967296, "retained_bytes": 67108864, "disk_reserve_bytes": 5368709120, "suite_timeout_seconds": 900, "network": false, "new_environments": 0, "optimizer_or_private_alpha_runs": 0},
+  "suite_order": ["independent supplied-input settlement/inverse/option numerical fixtures", "tiny native product lifecycle, fixing/payout/duplicate/error/retention/checkpoint controls", "fixed full-value risk, three-step finite difference and nonlinear shocks", "exact local native candidate and actual public financial replay, existing option lifecycle parity", "affected carry/account/options/clock/WFO regression", "bounded sparse120-day and fixed-state request cost, source/artifact reconciliation, host-verified cleanup"],
+  "numeric_contract": {"counts_ids_order": "exact, zero tolerance", "booking": "existing native quantum/rounding per event; inverse recurring decimals use independent rounded count goldens, residual disclosed", "valuation": "abs1e-8+rel1e-12 in reporting unit", "smooth_delta_fd": "three valid relative bumps1e-3/1e-4/1e-5 of factor; abs1e-6+rel1e-5 unless declared analytical exact fixture", "smooth_gamma_fd": "abs1e-5+rel1e-3; report all three steps, no policy rerun", "kink_or_invalid_domain": "one-sided comparison or explicit unavailable, not zero"},
+  "benchmark": {"scope": "SPARSE_PRODUCT_LIFECYCLE_AND_FIXED_NATIVE_VALUATION_NOT_WFO_SPEEDUP", "simulated_days": 120, "warmups": 3, "measured_repetitions": 20, "seed": 731, "retention_parity_required": true, "baseline_policy": "same supplied inputs and retained outputs; no latency promise or relabeling of Q12103 NOT_MET"},
+  "scratch_inventory": [".maturin/q121-06/attempt-001/scratch/cargo", ".maturin/q121-06/attempt-001/scratch/pytest", ".maturin/q121-06/attempt-001/scratch/numba", ".maturin/q121-06/attempt-001/scratch/hypothesis", ".maturin/q121-06/attempt-001/scratch/native-import", ".maturin/q121-06/attempt-001/scratch/native-import-v2", ".maturin/q121-06/attempt-001/scratch/native-import-v3", ".maturin/q121-06/attempt-001/scratch/native-import-v4"],
+  "retain": ["all source/Git/unrelated owner hunk", "all failed/passing logs, pins and exact candidate wheels", "prior scientific evidence, private data and existing environments/offline dependencies"],
+  "cleanup": "Exact ignored inactive roots only after terminal owners; host PID/maps/FD checks, protected hashes and actual free-byte delta; no service control or broad purge",
+  "inherited_open_gates": ["Q12105 W06 mixed carry/matching lowering remains downstream", "historical QMS source certificate is FAIL_RETAINED, not a current release certificate; reconcile in16", "Q12103 generic/static costs owner-deferred; never relabel PASS"],
+  "skip_or_failure_is_pass": false
+}

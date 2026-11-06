@@ -22,7 +22,7 @@ def digest(path):
 
 
 def pins(rust_only=False):
-    scope = ["rust"] if rust_only else ["rust", "src", "tests/native_event", "tests/contracts", "tests/accounting_q12104", "tests/carry_q12105", "tests/test_q12105_funding_clock.py", "tools/q121_runtime"]
+    scope = ["rust"] if rust_only else ["rust", "src", "tests/native_event", "tests/contracts", "tests/accounting_q12104", "tests/carry_q12105", "tests/products_q12106", "tests/options", "tests/test_q12105_funding_clock.py", "tools/q121_runtime"]
     names = subprocess.check_output(["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z",
         "--", *scope], cwd=ROOT).decode().split("\0")
     return {name: digest(ROOT / name) for name in sorted(set(names)) if name and (ROOT / name).is_file()}
@@ -62,7 +62,7 @@ def owned_rss(pid):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--name", required=True)
-    parser.add_argument("--phase", choices=("q121-03", "q121-04", "q121-05"), default="q121-03")
+    parser.add_argument("--phase", choices=("q121-03", "q121-04", "q121-05", "q121-06"), default="q121-03")
     parser.add_argument("--timeout", type=int, default=900)
     parser.add_argument("--candidate", action="store_true")
     parser.add_argument("--candidate-revision", type=int, choices=(1,2,3,4), default=1)
