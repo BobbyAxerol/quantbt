@@ -2,6 +2,64 @@ use super::test_support::*;
 use super::*;
 
 #[test]
+fn reserve_covers_split_fee_rounding_when_one_lot_fee_rounds_to_zero() {
+    let (mut session, _) = fixture(1000, 0);
+    let fee = crate::orders::budget_v1::OrderFeeRuleV1 {
+        currency: 0,
+        basis: crate::orders::budget_v1::OrderFeeBasisV1::QuoteNotional,
+        rate: "0.002".parse().unwrap(),
+        minimum_count: 0,
+    };
+    let binding = session
+        .order_execution
+        .as_mut()
+        .unwrap()
+        .bindings
+        .get_mut(&0)
+        .unwrap();
+    binding.maker_fees = vec![fee];
+    binding.taker_fees = vec![fee];
+    let binding = binding.clone();
+    let order = working_order(777, 1, 30);
+    let event = crate::account::carry::CarryEventV1 {
+        event_id: 77,
+        source_id: 1,
+        source_sequence: 0,
+        economic_at: 100,
+        available_at: 100,
+        received_at: 100,
+        microstep: 0,
+        revision: 0,
+        causes: vec![],
+        fees: vec![],
+        action: crate::account::carry::CarryActionV1::Order(OrderActionV1::Decision {
+            decision_id: 77,
+        }),
+    };
+    let math = crate::orders::execution_v1::financial::fill_math(
+        &binding,
+        OrderLiquidityRoleV1::Taker,
+        1,
+        &session.account.plan,
+    )
+    .unwrap();
+    let price = "100".parse().unwrap();
+    assert_eq!(math.amounts(1, price).unwrap().fees, vec![(0, 0)]);
+    assert_eq!(math.amounts(30, price).unwrap().fees, vec![(0, 6)]);
+    // Ten3-lot fills each round0.6 to1 native count: total10, not6 or0.
+    let actual_split_fee = 10 * math.amounts(3, price).unwrap().fees[0].1;
+    assert_eq!(actual_split_fee, 10);
+    let resources = session.order_required_resources(&order, &event).unwrap();
+    assert!(
+        resources
+            .iter()
+            .any(|r| r.currency == USD && r.count >= actual_split_fee),
+        "reserve must cover the declared per-fill rounding, resources={resources:?}"
+    );
+    assert_eq!(session.account.operation_count(), 0);
+}
+
+#[test]
 fn close_under_initial_deficit_uses_risk_numeraire_and_does_not_mutate() {
     let (session, candidate) = fixture(70, 10);
     let operation = proposed(&session, &candidate, 100);

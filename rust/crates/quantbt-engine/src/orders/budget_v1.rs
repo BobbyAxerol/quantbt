@@ -231,6 +231,50 @@ impl OrderFillMathV1 {
         Ok(multiple)
     }
 
+    /// Conservative reservation, NOT actual fee posting. On each exact tradable
+    /// lattice block, ceil the positive unrounded fee before multiplying. Any
+    /// partition into larger fills is bounded by that sum, including when the
+    /// configured per-fill rounding makes a minimum block's actual fee zero.
+    pub fn split_fee_debit_bounds(
+        &self,
+        lots: i64,
+        price: ExactDecimalV1,
+    ) -> FinancialResult<Vec<(u32, i64)>> {
+        let step = self.exact_lot_multiple(price)?;
+        if lots <= 0 || lots % step != 0 {
+            return Err(FinancialErrorV1::InvalidInput(
+                "fee reserve requires exact positive lot blocks",
+            ));
+        }
+        let quantity = self.quantity_quantum.step();
+        self.fees
+            .iter()
+            .map(|fee| {
+                if fee.rate.coefficient() < 0 {
+                    return Ok((fee.currency, 0));
+                }
+                let currency = &self.currencies[fee.currency as usize];
+                let factors = match fee.basis {
+                    OrderFeeBasisV1::QuoteNotional => {
+                        vec![quantity, price, self.multiplier, fee.rate]
+                    }
+                    OrderFeeBasisV1::BaseQuantity => vec![quantity, self.multiplier, fee.rate],
+                    OrderFeeBasisV1::NativePerLot => vec![fee.rate],
+                };
+                let per_block = currency
+                    .quantum
+                    .product_ratio_count(&factors, step, 1, RoundingMode::Ceiling)?
+                    .max(fee.minimum_count);
+                Ok((
+                    fee.currency,
+                    per_block
+                        .checked_mul(lots / step)
+                        .ok_or(FinancialErrorV1::Overflow)?,
+                ))
+            })
+            .collect()
+    }
+
     /// Bounded logarithmic sizing in lot counts. Anticipated rebates do not
     /// finance extra accepted size; actual signed rebates still post in account.
     pub fn affordable_lots(

@@ -51,8 +51,7 @@ impl CarrySessionV1 {
             if lots == 0 {
                 continue;
             }
-            let step = math.exact_lot_multiple(price)?;
-            let block = math.amounts(step, price)?;
+            let fee_bounds = math.split_fee_debit_bounds(lots, price)?;
             let mut op = crate::orders::execution_v1::financial::fill_operation(
                 binding,
                 role,
@@ -69,13 +68,8 @@ impl CarrySessionV1 {
                 event.economic_at,
             )?;
             op.available_at = event.available_at;
-            for (fee, (_, per_block)) in op.fees.iter_mut().zip(block.fees) {
-                fee.count = fee.count.max(0).max(
-                    per_block
-                        .max(0)
-                        .checked_mul(lots / step)
-                        .ok_or(FinancialErrorV1::Overflow)?,
-                );
+            for (fee, (_, bound)) in op.fees.iter_mut().zip(fee_bounds) {
+                fee.count = fee.count.max(0).max(bound);
             }
             // RecordedFact is a noncommitting calculation here: the proposed
             // reservation below still has to pass ModelProposal spendability.

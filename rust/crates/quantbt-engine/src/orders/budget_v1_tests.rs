@@ -36,6 +36,39 @@ fn budget(mode: OrderQuoteBudgetModeV1) -> OrderQuoteBudgetV1 {
 }
 
 #[test]
+fn split_reservation_bounds_all_small_partitions_without_changing_actual_fee_rounding() {
+    for basis in [
+        OrderFeeBasisV1::QuoteNotional,
+        OrderFeeBasisV1::BaseQuantity,
+        OrderFeeBasisV1::NativePerLot,
+    ] {
+        for rate in ["0", "0.002", "0.01", "0.4", "-0.002"] {
+            let mut m = math(0, basis, rate);
+            for minimum in [0, 1, 3] {
+                m.fees[0].minimum_count = minimum;
+                for total in 1..=20 {
+                    let bound = m.split_fee_debit_bounds(total, decimal("100")).unwrap()[0].1;
+                    let mut worst = vec![0; total as usize + 1];
+                    for n in 1..=total {
+                        worst[n as usize] = (1..=n)
+                            .map(|fill| {
+                                worst[(n - fill) as usize]
+                                    + m.amounts(fill, decimal("100")).unwrap().fees[0].1.max(0)
+                            })
+                            .max()
+                            .unwrap();
+                    }
+                    assert!(
+                        bound >= worst[total as usize],
+                        "{basis:?}/{rate}/{minimum}/{total}"
+                    );
+                }
+            }
+        }
+    }
+}
+
+#[test]
 fn trade_notional_is_not_fee_inclusive() {
     let m = math(0, OrderFeeBasisV1::QuoteNotional, "0.01");
     let lots = m

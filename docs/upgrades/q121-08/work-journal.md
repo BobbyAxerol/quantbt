@@ -338,3 +338,61 @@ retentions pass. Architecture gate passes without threshold/exception changes.
 Source imports plus unpacked native artifact are not an installed/public release
 certificate. Fee/definition rows and final specialized overlap/regression/cost/
 cleanup remain open; this checkpoint neither closes08 nor begins09.
+
+### Effective Fee And Definition Execution Admission
+
+Register the bounded modeled rules before new execution tests: cumulative gross
+quote volume is account/currency scoped, starts from explicitly supplied committed
+history and advances only after this run's actual modeled order fills commit.
+The threshold-crossing fill uses the pre-fill tier. Maker/taker roles, signed
+rebates, minimum fees and native rounding remain per actual fill. Schedules must
+be BOTH effective and available at the dispatched execution's own clocks, not
+the final horizon or client receipt. Failed FOK/financial preflight earns no tier
+credit. Direct market-fact/recorded-correction combinations require explicit
+volume reconciliation and reject, not stale or fabricated volume credit.
+
+Definition updates use the explicit cancel-all working-order policy. Stable
+symbol/instrument IDs and immutable canonical price/quantity encoding remain;
+tradable tick increment is a positive multiple of those price counts. Pending
+submissions therefore cannot reinterpret the same integer price after a tick
+change. Product/quantity rebasing is not inferred here. Each cancellation is a
+real committed fact; a structural failure stops the run with prior effects
+retained, not an advertised atomic venue migration. Old-tick quotes are discarded
+when constraints change. Report IDs join their applied definition revision;
+final definition history includes clock/alias/tick evidence without duplicating
+holdings. No implicit rule-feed is exposed to the client callback as future data.
+
+Expected public controls before outcomes: first3units at100 with1% fee crosses
+30,000 native quote-count threshold; a subsequent2-unit maker rebate-0.1% and
+0.5-unit taker fill using a later effective/available0.2% schedule must post
+fees300,-20,10counts, gross executed volume55,000counts and NAV19,997.10.
+A tick-multiple5 update cancels working old-grid demand; a new off-grid request
+rejects and a valid canonical price is unchanged. Renaming does not create a
+second inventory. Future fee/definition changes cannot alter earlier decisions.
+Pure transition revalidation is not promoted as a working-order runtime policy.
+
+Fee review found a concrete reserve-bound counterexample to test before fixing:
+at price100, quantity quantum1, currency quantum1, HalfEven and fee0.002,
+one lot rounds fee0 and30 lots fee6, but ten3-lot fills charge10. The earlier
+max(aggregate fee, minimum-block rounded fee times block count) is not a
+conservative bound. Register an actual `order_required_resources` witness that
+must reserve at least10 without financial mutation. A fix must bound fractional
+per-block fees upward for reservation ONLY; actual per-fill rounding/fees,
+positions and realized PnL must stay unchanged. No tolerance/gate relaxation.
+
+The first exact-name reserve reproduction command exited0 but selected0 tests:
+the short test name did not match Rust's fully qualified path. Its immutable
+command receipt is retained and is NOT counted as a passing test/reproduction.
+Rerun with the complete module path before changing the reserve calculation.
+
+`rust-split-fee-reserve-repro-002` selects the actual test and fails with
+reserved6 versus required split fees10; the failed receipt is retained.
+`rust-split-fee-closure-001` then passes250 library cases,0 skips/ignored, at
+manifest `a06f20753885894fd6e70b340435d3b81cad24ee50050e57487180006074e3e7`.
+The fix uses an upward-rounded positive fee bound for each exact lattice block
+in reservation only. Actual `amounts()` still produces fees0/6/1 for1/30/3lots.
+A dynamic-programming oracle exhausts all partitions up to20lots across three
+fee bases, five signed/zero rates and three minima; no actual fee/money equation
+is replaced. This conservative reserve may exceed the tightest attainable fee
+total; it cannot fund extra exposure using anticipated rebates. Effective-rule
+execution/public certification remains separate and incomplete.
