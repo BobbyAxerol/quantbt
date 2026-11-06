@@ -9783,6 +9783,7 @@ fn run_full_tape_profile(
 #[pymodule]
 fn _quantbt_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add("FINANCIAL_CARRY_SCHEMA_VERSION", quantbt_engine::account::carry::CARRY_SCHEMA_V1)?;
+    module.add("FUNDING_ENTITLEMENT_HISTORY_SCHEMA_VERSION", quantbt_engine::account::carry::FUNDING_ENTITLEMENT_HISTORY_SCHEMA_V1)?;
     module.add("FINANCIAL_RISK_SCHEMA_VERSION", quantbt_engine::account::risk::RISK_SCHEMA_V1)?;
     module.add("FINANCIAL_PRODUCT_SCHEMA_VERSION", 1u32)?;
     module.add("ORDER_EXECUTION_SCHEMA_VERSION", quantbt_engine::orders::execution_v1::ORDER_EXECUTION_SCHEMA_V1)?;

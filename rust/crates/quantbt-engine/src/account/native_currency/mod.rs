@@ -3,6 +3,7 @@
 mod corrections;
 mod effects;
 mod fees;
+mod history;
 mod operations;
 mod product_operations;
 mod replay;
@@ -21,3 +22,5 @@ pub use valuation::*;
 
 #[cfg(test)]
 mod observed_preview_tests;
+#[cfg(test)]
+mod history_tests;

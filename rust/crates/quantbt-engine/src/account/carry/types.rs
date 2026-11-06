@@ -6,6 +6,7 @@ use quantbt_domain::{
 use std::collections::BTreeMap;
 
 pub const CARRY_SCHEMA_V1: u32 = 1;
+pub const FUNDING_ENTITLEMENT_HISTORY_SCHEMA_V1: u32 = 1;
 pub const CARRY_OPERATION_BASE: u64 = 1 << 62;
 
 #[derive(Clone, Copy, Debug, PartialEq)]

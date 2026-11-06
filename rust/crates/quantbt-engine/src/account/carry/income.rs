@@ -73,18 +73,16 @@ impl CarrySessionV1 {
                 self.balance(*account, spec.settlement)?;
                 if spec.product != FinancialProductV1::Linear
                     || decimal_float(*reference)? <= 0.0
-                    || event.available_at != event.economic_at
                 {
                     return Err(FinancialErrorV1::InvalidInput(
-                        "funding needs local linear entitlement and valid reference",
+                        "funding needs linear entitlement and valid reference",
                     ));
                 }
-                let lots = self
-                    .account
-                    .state()
-                    .positions
-                    .get(&(*account, *instrument))
-                    .map_or(0, |p| p.lots);
+                let lots = if event.available_at == event.economic_at {
+                    self.account.state().positions.get(&(*account, *instrument)).map_or(0, |p| p.lots)
+                } else {
+                    self.account.position_lots_before(*account, *instrument, event.economic_at, event.available_at)?
+                };
                 state.entitlements.insert(
                     event.event_id,
                     FundingEntitlementV1 {

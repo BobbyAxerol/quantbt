@@ -1,5 +1,13 @@
 # Q121-12 Work Journal
 
+## Owner-Approved W01 Continuation
+
+Owner approved actual historical lots, funding-before-fill at equal timestamp,
+sealed entitlements with explicit-only funding correction, and fail-closed
+insufficient history. [Contract/admission](late_entitlement_contract.md) records
+the bounded continuation. Existing partial receipts stay historical; new source,
+native revision2 and named cleanup receipts will qualify this change separately.
+
 ## Shared Family Route Integration
 
 Authored typed immutable identity bindings and a cold adapter shared by the
