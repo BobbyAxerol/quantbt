@@ -7,10 +7,12 @@ sequential Q121-07 ->08 ->09 overnight package, with a gate between phases.
 Q121-07 is closed in its fixed-snapshot scope at `0a05b27`, including exact local
 artifact checks, regression and host cleanup; actual execution integration keeps
 its declared downstream owners. See [Q121-07 report](../docs/upgrades/q121-07/phase-report.md).
-Q121-08 is IN_PROGRESS: canonical order/budget/received-fact components are unit
-qualified, but actual CarrySession/FFI/public callback integration and its exit
-gate are not yet qualified. [Live08 journal](../docs/upgrades/q121-08/work-journal.md).
-Q121-09 is approved/queued, not started. No10+, private alpha, optimizer study,
+Q121-08 has LOCAL_SCOPED_PASS for actual CarrySession/FFI/public static/callback
+and specialized-route overlap:672 Python/268 Rust cases, exact v7 and terminal
+host cleanup. [08 report](../docs/upgrades/q121-08/phase-report.md) keeps cost
+regressions, failures and downstream limits explicit. Q121-09 is approved/queued;
+its dependent replenishment/path expectations await the requested owner freeze.
+No10+, private alpha, optimizer study,
 service stop, new environment, push/CI/merge/tag/version or publication is
 authorized by this package. Earlier checkpoints below retain their historical
 approval scopes; Q121-03 cost NOT_MET and named legacy non-PASS cases are not waived.
@@ -40212,7 +40214,7 @@ foundation tests do not advance a later financial-domain row to PASS.
 | [Q121-05](#q121-05) | Funding, borrowing, yield, conversions and transfers | 03,04 | LOCAL_FINANCIAL_QUALIFIED / W06_MIXED_INTEGRATION_PENDING |
 | [Q121-06](#q121-06) | Product lifecycle, settlement and options exposure | 02,04,05 | LOCAL_FINANCIAL_QUALIFIED / OWNER_REVIEW_READY / LEGACY_GATE16_PENDING |
 | [Q121-07](#q121-07) | Margin, collateral, currency liquidity and risk actions | 04,05,06 | LOCAL_FIXED_SNAPSHOT_RISK_QUALIFIED / EXECUTION_INTEGRATION_PENDING_08_11_12 |
-| [Q121-08](#q121-08) | Orders, acceptance, TIF and actual feedback | 03,04,06,07 | IN_PROGRESS / FOUNDATION_UNIT_QUALIFIED / PUBLIC_INTEGRATION_PENDING |
+| [Q121-08](#q121-08) | Orders, acceptance, TIF and actual feedback | 03,04,06,07 | LOCAL_SCOPED_PASS / ACTUAL_PUBLIC_BINDINGS / NO_RELEASE_PROMOTION |
 | [Q121-09](#q121-09) | Liquidity, queue, latency and matching costs | 02,03,08 | OWNER_APPROVED_QUEUED |
 | [Q121-10](#q121-10) | BBO, bracket/OCO, trailing, chase, iceberg and TWAP | 08,09 | NOT_STARTED |
 | [Q121-11](#q121-11) | Multi-leg graph, commitments, spread and RFQ | 04,05,06,07,08,09,10 | NOT_STARTED |
@@ -41384,10 +41386,9 @@ release or unrelated service action occurred.
 <a id="q121-08"></a>
 ### Phase Q121-08 - Order Lifecycle, Acceptance, TIF And Actual Feedback
 
-**Status:** OWNER_APPROVED_IN_PROGRESS / Q121_07_GATE_CLOSED_0a05b27 /
-FOUNDATION_UNIT_QUALIFIED / PUBLIC_ORDER_ACCOUNT_COMPONENT_QUALIFIED /
-EFFECTIVE_RULES_AND_FINAL_ROUTE_GATE_PENDING /
-NO_CAPABILITY_PROMOTED.
+**Status:** LOCAL_SCOPED_PASS / PHASE_REVIEW_READY /
+ACTUAL_PUBLIC_STATIC_CALLBACK_AND_SPECIALIZED_OVERLAP_QUALIFIED /
+HOST_CLEANUP_PASS / NO_CAPABILITY_PROMOTED.
 **Goal:** correctly transform submitted commands into accepted revisions,
 actual fills, remaining resources and actor-eligible feedback through existing
 order/account authority, not requested quantity or optimistic adapter simulation.
@@ -41525,12 +41526,29 @@ and host-verified cleanup.08 is still IN_PROGRESS;09 remains queued behind its
 exit gate. Existing Q121-03 cost NOT_MET and historical gate16 validators remain
 explicit, not converted into PASS.
 
+**Final08 local disposition (Asia/Saigon,2026-11-06; supersedes checkpoint status,
+not historical receipts):** all six scoped WPs have actual source-bound evidence;
+672 affected Python cases and268 native library/coupled cases pass,0 skipped/
+ignored. [Report](../docs/upgrades/q121-08/phase-report.md) and strict JSON cover
+public static/received-fact callback, fee tiers/definitions, legacy and existing
+R1/sparse/intrabar overlap. Guide39.2 gives27BASE-seconds/30% primary completion.
+Reproduced reserve, source-ID and backdated-action defects are fixed; all failures
+remain. Current matched callback Rust costs are slower and stay assigned to13;
+research/static output mismatch is NOT_COMPARABLE, not a speedup claim.
+[Host cleanup](../docs/maintenance/Q121_08_CLEANUP.md) checks147PIDs/1,239 hashes,
+recovers1,092,784,128bytes and retains exact v7/all failures. Cold-report empty-
+target metadata was corrected with its initial payload retained, without changing
+672/268 or production/artifact hashes. LOCAL_SCOPED_PASS allows sequential09
+preflight; owner replenishment/path/queue freeze remains required before dependent
+09 expectations. No new public matching, venue, installed or release promotion.
+
 ---
 
 <a id="q121-09"></a>
 ### Phase Q121-09 - Liquidity, Queue, Latency and Fill/Slippage Models
 
-**Status:** OWNER_APPROVED_QUEUED / NOT_STARTED / WAITING_Q121_08_GATE /
+**Status:** OWNER_APPROVED_QUEUED / NOT_STARTED / Q121_08_LOCAL_GATE_CLOSED /
+WAITING_OWNER_REPLENISHMENT_PATH_QUEUE_FREEZE /
 TESTS_NOT_RUN / NO_CAPABILITY_PROMOTED.
 **Goal:** Reuse or extend fill-model contracts to measure completion and size effects without inventing order-book history from OHLCV.
 Keep fast deterministic execution first-class, with distinct L1, L2 and synthetic-depth fidelity and evidence scopes.

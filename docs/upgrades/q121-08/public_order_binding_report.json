@@ -1,0 +1,17 @@
+{
+  "financial_callback": "Actual receive-driven Python strategy, staged failure and account/order receipts",
+  "financial_static": "Actual one-batch partial orders in score/compact/audit",
+  "legacy": "Explicit Python/Rust static and callback original-demand FOK/parent activation",
+  "not_claimed": [
+    "every new financial-request combination on old bar routes",
+    "venue queue realism",
+    "installed or release certification"
+  ],
+  "reactive_intrabar": "Existing R1/sparse/intent/session same-contract overlap only",
+  "receipt": {
+    "path": ".maturin/q121-08/attempt-001/final-public-regression-008/receipt.json",
+    "sha256": "83a2bbb93054f1dd8a9de737417b51b21802743e31bb7acfbc570b26dac67410"
+  },
+  "schema": "quantbt.q12108.public_bindings.v1",
+  "status": "LOCAL_SCOPED_PASS"
+}

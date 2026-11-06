@@ -525,3 +525,14 @@ Rust16 materialized fills), with ratios unavailable. Current matched callback
 Rust p50 is1.696x research and1.770x audit Python; static/audit ratio0.836. None
 is a WFO, historical-speedup or venue claim. Q12103 NOT_MET stays assigned to13.
 The future driver wording is corrected, without rerunning or rewriting samples.
+
+Terminal host cleanup passes:147PIDs,1,239 unchanged protected files,15 closed
+delegates,1,092,784,128bytes actually recovered. All artifacts/failures remain.
+Final cold report initially overclassified empty Rust targets as empty commands;
+its exact initial payload is retained at SHA256
+`d7061345e8d64f00d78b2d1b9ca08ca417a18bddb65b94f5e6d5e6cb29ba75ab`.
+The reviewed metadata-only fix counts all selected targets before excluding a
+command. Only one command selected zero tests; final672/268 counts are unchanged.
+The post-cleanup tool amendment is reconciled explicitly; runtime/artifact pins
+are unchanged. Local scoped08 gate closes; detailed09 assumptions still require
+the requested owner freeze before dependent expectations. No10 or remote action.

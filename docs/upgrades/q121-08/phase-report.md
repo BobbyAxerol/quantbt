@@ -2,8 +2,8 @@
 
 ## Status And Scope
 
-Source/tests are locally qualified for the declared order contract. Terminal
-cleanup and final evidence reconciliation must pass before sequential09 begins.
+Status: **PHASE_REVIEW_READY / LOCAL_SCOPED_PASS**. Source/tests, terminal host
+cleanup and final evidence reconciliation qualify the declared order contract.
 This is not installed, remote, venue or release qualification. No default,
 version, alpha, optimizer, service or public distribution was changed.
 
@@ -145,8 +145,10 @@ still merits profiling; no financial or output data was dropped for speed.
 
 One flocked owner, one numeric/Rust-test thread. Current build sampled tree RSS
 925,290,496bytes; final public340,758,528; native tests862,752,768. Scratch is
-within4GiB and retained evidence within64MiB; operational exit requires the
-host-checked cleanup receipt, including actual byte/inode readback.
+within4GiB and retained evidence is about19MiB, below64MiB. Host cleanup checked147
+PIDs and1,239 protected hashes, with no mismatch or busy owner. Actual free-space
+recovery was1,092,784,128bytes, leaving15,897,530,368bytes and6,223,500 free inodes.
+All15 delegates are closed. See [cleanup](../../maintenance/Q121_08_CLEANUP.md).
 
 ## Usability, Limitations And Next Evidence
 
@@ -174,3 +176,13 @@ failures, zero-selected-test exclusions and cleanup. Generated trace copies use
 small public fixtures only. Reproduction requires restoring the exact retained
 wheel after the ignored candidate import scratch is cleaned; the project
 environment and offline dependencies are not removed.
+
+An initial cold report mistakenly classified six commands with both empty and
+nonempty Rust targets as wholly zero-selected. Its exact original is retained
+under `phase-report-attempt-001.json` in the ignored lane, SHA256
+`d7061345e8d64f00d78b2d1b9ca08ca417a18bddb65b94f5e6d5e6cb29ba75ab`.
+The current report excludes only the one genuinely zero-selected command;
+nonempty historical targets retain their evidence. Final672/268 counts never
+included those historical commands. This metadata-only correction changes the
+cold report tool after cleanup; the explicit reconciliation verifies every
+other protected file and all production source/artifacts unchanged.

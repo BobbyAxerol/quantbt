@@ -1,0 +1,6 @@
+{
+  "path": "actual_feedback_golden_traces/partial-hedge.json",
+  "schema": "quantbt.q12108.trace_reference.v1",
+  "scope": "Same canonical trace; no duplicate account or independent experiment",
+  "sha256": "ce365bc484c732ecb3f1fa729a3ae194162b5e7c62aa3e12fba1b8fa39523b9f"
+}

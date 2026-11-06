@@ -84,8 +84,11 @@ def main():
         if receipt["status"] != "PASS":
             failure_refs.append({**ref(path), "status": receipt["status"]})
         log = path.parent / "command.log"
-        if log.exists() and re.search(r"running 0 tests|no tests ran", log.read_text()):
-            zero_test_refs.append({**ref(path), "test_evidence_status": "EXCLUDED_ZERO_SELECTED_TESTS"})
+        if log.exists():
+            text = log.read_text()
+            totals = list(map(int, re.findall(r"running (\d+) tests?", text)))
+            if re.search(r"no tests ran", text) or (totals and sum(totals) == 0):
+                zero_test_refs.append({**ref(path), "test_evidence_status": "EXCLUDED_ZERO_SELECTED_TESTS"})
     cost = read(LANE / "order-public-cost-analysis.json")
     bindings = {"schema": "quantbt.q12108.public_bindings.v1", "status": "LOCAL_SCOPED_PASS",
         "receipt": ref(LANE / "final-public-regression-008/receipt.json"),
