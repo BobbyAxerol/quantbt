@@ -1,0 +1,12 @@
+{
+  "schema": "quantbt.q12106.report_renderer_amendment.v1",
+  "status": "REPORT_ONLY_RECOVERY_NO_FINANCIAL_RERUN",
+  "path": "tools/q121_runtime/product_report.py",
+  "before_sha256": "ed7b2805aed625a1ba54a337f99506f879a3bf043b1a023af9d215782861ffb3",
+  "after_sha256": "5b290506a3b1fe40fe3b0255231280786cd37be409772b620a3e6a04cb636255",
+  "archived_source": ".maturin/q121-06/attempt-001/product-report-v1.py",
+  "failure": "FileExistsError: evidence/product-cost.json was used for both command receipt and benchmark values",
+  "repair": "Separate product-cost-values.json; resume only byte-equivalent parsed JSON outputs; reject different existing evidence",
+  "pin_policy": "Only this named renderer transition may differ from pre-render pins. Every runtime/test/Rust/other-tool pin remains exact; cleanup's original source-unchanged observation remains historical.",
+  "scope": "No estimator, prices, events, accounting, tests, wheel or scientific evidence changed; no claim tests executed with the later renderer"
+}

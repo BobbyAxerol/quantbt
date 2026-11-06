@@ -50,6 +50,17 @@ qualification and explicit downstream boundaries are recorded in the
 precedes tests/builds. Reuse04 ledger and03 clock, no private-alpha access,
 new environment, methodology change,06+, push/CI or publication.
 
+**Current Q121-06 checkpoint (2026-11-06, Asia/Saigon):** owner-approved product
+lifecycle/settlement/risk implemented and locally qualified on supplied inputs.
+363native/Python cases,255Rust and1292affected functional regressions PASS;
+three named exclusions remain non-PASS (historical source certificate and two
+pre-existing optional Nautilus validation tests). The
+[phase report](../docs/upgrades/q121-06/phase-report.md) records full scope,
+artifact hashes, red/green fixes, retained operational deviation/renderer repair
+and host-verified cleanup. No all-evaluator, venue-data or release promotion.
+Owner reviews06, including its brief two-owner execution overlap;07..16 still
+need separate approval. No push/CI/merge/tag/version/publication.
+
 **Planning checkpoint (2026-11-05, Asia/Saigon; historical):** the owner requests the
 complete 16-phase Q121 roadmap and the seven reviewed contract clarifications,
 including domain-aware plotting/reporting. This authorizes documentation only.
@@ -40117,7 +40128,9 @@ NOT_STARTED with individual approvals PENDING and implementation gates NOT_RUN.
 **Current status:** Q121-01/02/04 PHASE_REVIEW_READY; Q121-03 correctness qualified,
 original cost misses retained and optimization owner-deferred. Q121-05 has scoped
 local lifecycle/funding qualification; mixed carry/matching integration remains
-explicitly downstream, not public promotion. Q121-06..16 NOT_STARTED /
+explicitly downstream, not public promotion. Q121-06 has local supplied-product
+financial qualification with baseline validator/operational limits retained for
+owner review, not unconditional all-route PASS. Q121-07..16 NOT_STARTED /
 APPROVAL_PENDING. Foundation approval is not later-domain promotion.
 **Original planning checkpoint:** PLAN_WRITTEN / PHASE_APPROVALS_PENDING /
 IMPLEMENTATION_NOT_STARTED (historical, superseded by the current phase map).
@@ -40181,7 +40194,7 @@ foundation tests do not advance a later financial-domain row to PASS.
 | [Q121-03](#q121-03) | Rust session, causal scheduler, FFI and recovery safety | 01,02 | CORRECTNESS_QUALIFIED_COST_REVIEW_REQUIRED |
 | [Q121-04](#q121-04) | Account ledger, valuation, reservations and FillReplay | 02,03 | PHASE_REVIEW_READY |
 | [Q121-05](#q121-05) | Funding, borrowing, yield, conversions and transfers | 03,04 | LOCAL_FINANCIAL_QUALIFIED / W06_MIXED_INTEGRATION_PENDING |
-| [Q121-06](#q121-06) | Product lifecycle, settlement and options exposure | 02,04,05 | NOT_STARTED |
+| [Q121-06](#q121-06) | Product lifecycle, settlement and options exposure | 02,04,05 | LOCAL_FINANCIAL_QUALIFIED / OWNER_REVIEW_READY / LEGACY_GATE16_PENDING |
 | [Q121-07](#q121-07) | Margin, collateral, currency liquidity and risk actions | 04,05,06 | NOT_STARTED |
 | [Q121-08](#q121-08) | Orders, acceptance, TIF and actual feedback | 03,04,06,07 | NOT_STARTED |
 | [Q121-09](#q121-09) | Liquidity, queue, latency and matching costs | 02,03,08 | NOT_STARTED |
@@ -41076,7 +41089,13 @@ caches. Preserve old artifacts/financial facts; no private API, push or release.
 <a id="q121-06"></a>
 ### Phase Q121-06 - Product Lifecycle, Variation Settlement And Options Conventions
 
-**Status:** NOT_STARTED / APPROVAL_PENDING / TESTS_NOT_RUN / NO_CAPABILITY_PROMOTED.
+**Status:** IMPLEMENTED / LOCAL_FINANCIAL_QUALIFIED / OWNER_REVIEW_READY /
+OPERATIONAL_DEVIATION_RETAINED / NO_RELEASE_PROMOTION.
+**Registration:** [test/resource/cleanup plan](../docs/upgrades/q121-06/test_execution_plan.json),
+[product/valuation implementation ADR](../docs/adr/ADR-Q121-006-product-lifecycle-and-risk.md).
+**Current Report:** [domain/tests/cost/limits](../docs/upgrades/q121-06/phase-report.md),
+[requirement slices](../docs/upgrades/q121-06/acceptance_coverage_matrix.json),
+[machine report](../docs/upgrades/q121-06/phase-report.json).
 **Goal:** preserve economic value/basis across periodic settlement, expiry and
 mixed option/spot/perp lifecycles with explicit payoff, currency and Greek units.
 **Entry / Dependencies:** individual owner approval06; Q121-02/04/05 reviewed
@@ -41161,6 +41180,52 @@ supported subtype, chart basis and evidence axes; owner approves07 separately.
 **Commit Boundary / Rollback:** focused settlement/calendar, convention/Greeks,
 then mixed fixture/adapter commits; version product contracts and preserve old
 evidence/readers. No forced migration into an unsupported convention or release.
+
+**Execution Journal (2026-11-06, Asia/Saigon):**
+- Baseline fcc6f05; registration91c7ea9 precedes implementation/tests. Reused
+  03causal clock/04native ledger/05carry session, actual financial replay binding
+  and existing cold Black76 source. No second ledger, financial bridge, private
+  alpha, optimizer, new environment, external data fetch or service control.
+- W01..06 supplied-financial slices implemented. Rust owns products, variation,
+  official fixing/expiry, claims/payment, basis and full-value risk. European
+  cash linear/inverse long/short call/put have numerical oracles. Unsupported
+  American/quanto/physical/unknown transformations fail explicitly; no broad
+  enum-only capability or automatic hedge flatten/roll. Mixed matching remains
+  07/08/11/12/15 work, not all public-evaluator or whole-WFO promotion.
+- 55independent Fraction/Decimal hand cases across8packs;363native/Python PASS,
+  0skip. Full-value delta/gamma uses3registered relative bumps, FX cross terms,
+  debt/claims and frozen actual state; vega/theta do not post cash. Risk output
+  includes own event/as-of/baseNAV and source-unit/status. Native traces expose
+  fixing versus market mark, trade/settlement basis and pending availability.
+- Independent review reproduced and corrected unqualified cross-currency
+  linear payout, late termination inventory and short scenario-shape panic.
+  Boundary tests fixed late variation with exact-boundary fills. Prior failed
+  build/fixture/review receipts remain FAIL_RETAINED, not overwritten.
+- Final255Rust PASS across7crates, matching native build/test source manifest
+  2197178d170bb887a2d72888771dad497a849cbf5f5ff92fbc1350c18c7261b1.
+  Existing account/portfolio/package/options/clock/reactive/WFO regression:
+  1292PASS/0skip/3explicit deselections. Historical source-certificate failure
+  remains16; two optional Nautilus quote-surrogate tests fail on installed
+  baseline too, with relevant source bytes unchanged from entry. These are
+  recorded non-PASS validator coverage, not new product-runtime regressions.
+- Exact local wheel SHA256
+  ee2e906bcc4c08b810373822c013c76712e6ba3c7ebea832651f1ddd2b83df23;
+  extension9d6bd3dda7b67e85024423f861b23f26f286e45dc0e58bd9c1f32ae986894083.
+  No installed environment replacement or1.2.1/0.4.4 release certificate; local
+  metadata/locks remain1.2.0/0.4.3. Source schemas/handshake are separately versioned.
+- Sparse120days/242events,3warmups+20samples each: score/compact/audit p50
+  3.665/3.314/3.850ms; p954.279/5.164/5.156ms including lowering/native/output,
+  not import/fixture/rendering. No old/new/WFO speedup; Q12103 NOT_MET retained.
+- Operation deviation retained for owner review: Rust and regression owners
+  overlapped15.856seconds versus planned serial execution; do not label that
+  resource execution fully conformant. Subsequent benchmark/check/cleanup was
+  serial. A report-only filename collision was recovered with original renderer
+  source and failed receipt retained; no test/runtime/wheel/economics changed.
+- Host cleanup checked164PIDs, no busy owners, preserved879hashes, removed
+  only registered existing scratch and recovered839802880bytes. Remaining disk
+  16076247040bytes, retained lane about4.83MiB including exact artifacts/failures.
+  Primary tooling/offline dependencies, prior/private evidence and owner hunk
+  remain. No automatic07, push, workflow, merge, tag or publication.
 
 ---
 

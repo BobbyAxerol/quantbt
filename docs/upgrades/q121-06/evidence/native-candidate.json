@@ -1,0 +1,11 @@
+{
+  "files": {
+    "_quantbt_native/__init__.py": "0f126297d1089905c778923e8b3afa883aa815b2a5e5b7ef208185d66bf9a1f9",
+    "_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so": "9d6bd3dda7b67e85024423f861b23f26f286e45dc0e58bd9c1f32ae986894083"
+  },
+  "schema": "quantbt.q12106.native_candidate.v1",
+  "scope": "LOCAL_SOURCE_CANDIDATE_NOT_RELEASE_VERSION_OR_WHEEL_CERTIFICATION",
+  "site_packages_modified": false,
+  "wheel": ".maturin/q121-06/attempt-001/native-wheel-v3/quantbt_native-0.4.3-cp312-cp312-manylinux_2_34_x86_64.whl",
+  "wheel_sha256": "ee2e906bcc4c08b810373822c013c76712e6ba3c7ebea832651f1ddd2b83df23"
+}

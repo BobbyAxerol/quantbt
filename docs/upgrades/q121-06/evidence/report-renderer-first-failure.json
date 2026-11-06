@@ -1,0 +1,10 @@
+{
+  "schema": "quantbt.q12106.reporting_failure.v1",
+  "status": "FAIL_RETAINED",
+  "command": "/root/bobby/pool_alpha/.venv/bin/python -B tools/q121_runtime/product_report.py",
+  "exit_code": 1,
+  "error": "FileExistsError: docs/upgrades/q121-06/evidence/product-cost.json",
+  "source_sha256": "ed7b2805aed625a1ba54a337f99506f879a3bf043b1a023af9d215782861ffb3",
+  "scope": "Report-wrapper failure after financial qualification; no finance/test replay",
+  "recovery": "../report_renderer_amendment.json"
+}

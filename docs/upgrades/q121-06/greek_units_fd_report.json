@@ -1,0 +1,38 @@
+{
+  "schema": "quantbt.q12106.greek_fd.v1",
+  "status": "PASS_LOCAL_FIXED_STATE_SUPPLIED_MODEL",
+  "price_relative_bumps": [
+    0.001,
+    0.0001,
+    0.00001
+  ],
+  "reference_price": 100,
+  "price_bumps": [
+    0.1,
+    0.01,
+    0.001
+  ],
+  "delta_tolerance": {
+    "absolute": 0.000001,
+    "relative": 0.00001
+  },
+  "gamma_tolerance": {
+    "absolute": 0.00001,
+    "relative": 0.001
+  },
+  "evidence": [
+    "evidence/native-qualified.json",
+    "evidence/product-rust-qualified-final.json"
+  ],
+  "coverage": [
+    "Linear/inverse call/put long/short, premium/futures styles",
+    "Wallet/debt/interest/claim and three-currency FX curvature/cross terms",
+    "Three-step vega and elapsed-year theta first derivatives; supplied time/vol curvature aggregation is not an analytic higher-order Greek certificate",
+    "Inverse wallet plus UPL, native rounding residual",
+    "Local zero delta with nonzero finite-shock PnL"
+  ],
+  "limits": [
+    "Kink policy uses explicit source smooth flag; not a unique ATM expiry derivative",
+    "No learned surface historical-fit qualification, margin/optimal hedge or venue-exact model claim"
+  ]
+}

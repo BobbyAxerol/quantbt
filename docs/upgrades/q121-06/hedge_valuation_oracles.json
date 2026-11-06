@@ -1,0 +1,20 @@
+{
+  "schema": "quantbt.q12106.hedge_oracles.v1",
+  "independent_reference": "tests/products_q12106/reference_oracle.py; exact fractions/Decimal, no production imports",
+  "cases": [
+    {
+      "case": "inverse_wallet_and_UPL",
+      "ideal": "Wallet1 BASE, face-100 QUOTE, basis100 -> quote NAV100 at80/100/125; full delta0",
+      "settlement110": "Ideal wallet10/11 BASE; native1e-12 books -90909090909 cash counts",
+      "residual": "Actual wallet909090909091 counts, quote NAV100.00000000001 and small positive delta residual"
+    },
+    {
+      "case": "expiry_residual_hedge",
+      "expected": "Only option closes; actual existing hedge remains at original basis"
+    },
+    {
+      "case": "local_zero_not_finite_neutral",
+      "expected": "Fixed actual hedge can have delta0 while full scenario revaluation changes NAV"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "schema": "quantbt.q12106.unsupported_fixtures.v1",
+  "tests": [
+    "tests/products_q12106/test_public_product_runtime.py::test_unsupported_conventions_fail_before_execution",
+    "tests/products_q12106/test_public_product_runtime.py::test_product_schema_guard_prevents_older_native_silent_drop",
+    "tests/products_q12106/test_review_regressions.py"
+  ],
+  "guarded_profiles": ["American", "quanto", "physical", "unqualified cross-currency linear future", "unknown economic transformation", "historical settlement vintage without qualified state", "malformed risk scenario dimensions"],
+  "numerical_oracle": "../../../../tests/products_q12106/fixtures/unsupported_conventions.json",
+  "meaning": "Explicit refusal is not executable support. Actual test receipts are separate; expected-data fixture labels remain historical."
+}

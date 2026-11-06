@@ -1,0 +1,17 @@
+{
+  "schema": "quantbt.q12106.greek_units.v1",
+  "units": [
+    "reporting currency / price",
+    "reporting currency / absolute volatility",
+    "reporting currency / elapsed year",
+    "reporting currency / FX unit"
+  ],
+  "gamma": "reporting currency per squared factor unit",
+  "wallet_and_product_rule": "delta=V'X+VX'; gamma=V''X+2V'X'+VX''; native value includes debt/claims exactly once",
+  "vega_per_vol_point": "absolute-vol derivative /100",
+  "theta": "elapsed-year derivative, no cash posting",
+  "unknown_policy": "None plus validity and missing/unavailable/stale/nonsmooth status; never assumed zero",
+  "source": "Supplied native marks/derivatives or existing cold Python Black76; not a new Rust pricer",
+  "state": "Actual positions, native balances, debt, claims and basis frozen; no strategy rerun",
+  "risk_frontier": "Scenarios retain observed as_of; risk event/base NAV not confused with later terminal"
+}

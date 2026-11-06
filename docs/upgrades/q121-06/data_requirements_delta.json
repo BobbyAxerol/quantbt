@@ -1,0 +1,15 @@
+{
+  "schema": "quantbt.q12106.data_delta.v1",
+  "companion": "../../../upgrade/QUANTBT_HISTORICAL_DATA_REQUIREMENTS_ARB_EXECUTION_V1_VI.md",
+  "companion_sha256": "25dd71769e22a01894c1fe8144bf7b98356994929c06f5d46ed38a97dddf55fa",
+  "new_downloads": 0,
+  "supplied_inputs": [
+    "Stable actual instrument ID and native quantity/multiplier/currency definitions",
+    "Official fixing value, window, effective time, publication time and revision",
+    "Last-trade/expiry/payment calendar; separate mark and fixing roles",
+    "Option exercise/delivery/premium/settlement conventions",
+    "Fixed-state model/venue mark/derivative provenance; FX and staleness"
+  ],
+  "absent_policy": "Block affected exact claim; never last-close/backfill missing fixing or future surface",
+  "tiny_bundle": "tests/products_q12106/fixtures; synthetic, not venue coverage"
+}
