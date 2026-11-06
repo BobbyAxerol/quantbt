@@ -10,6 +10,7 @@
 //! Setup is event 2^56. Decision ordinal n (1-based, tuple order) is both event
 //! and decision ID 2^56+n. Each internal source is 2^63|event_id, sequence zero.
 //! External fields are preserved; setup is their sole added causal dependency.
+mod algorithms;
 mod commands;
 mod guards;
 mod limits;
@@ -141,6 +142,12 @@ pub(crate) fn merge(
     let definitions = rows(&bundle, "definition_events", 4096)?;
     let liquidity_bundle =
         optional_attr(&bundle, "liquidity_bundle")?.filter(|value| !value.is_none());
+    let algorithm_bundle =
+        optional_attr(&bundle, "algorithm_bundle")?.filter(|value| !value.is_none());
+    let algorithm_rows = algorithm_bundle
+        .as_ref()
+        .map(|value| rows(value, "observations", 100_000))
+        .transpose()?;
     let liquidity_rows = match &liquidity_bundle {
         Some(value) => {
             if unsigned(value, "schema_version")? != 1 || !opportunities.is_empty() {
@@ -162,6 +169,7 @@ pub(crate) fn merge(
         fee_profiles.len(),
         definitions.len(),
         liquidity_rows.as_ref().map_or(0, |value| value.len() + 1),
+        algorithm_rows.as_ref().map_or(0, |value| value.len() + 1),
     ])?;
     let started_at = signed(&bundle, "started_at")?;
     guards::external_inputs(native, risk, carry.as_ref(), started_at)?;
@@ -179,12 +187,40 @@ pub(crate) fn merge(
         },
     ));
     const LIQUIDITY_SETUP_ID: u64 = SETUP_ID + (1 << 54);
+    const ALGORITHM_SETUP_ID: u64 = SETUP_ID + (1 << 53);
     if let Some(value) = &liquidity_bundle {
         added.push(internal(
             LIQUIDITY_SETUP_ID,
             started_at,
             OrderActionV1::ConfigureLiquidity(liquidity::spec(&value.getattr("profile")?)?),
         ));
+    }
+    if let Some(value) = &algorithm_bundle {
+        let specs = algorithms::specs(value, &scheduled, started_at, native.valuation.as_of)?;
+        if specs.iter().any(|spec| {
+            !added.iter().any(|event| {
+                matches!(&event.action,
+            CarryActionV1::Order(OrderActionV1::Configure { instruments, .. })
+            if instruments.iter().any(|binding| binding.symbol == spec.template.symbol))
+            })
+        }) {
+            return Err(error("algorithm instrument not bound"));
+        }
+        added.push(internal(
+            ALGORITHM_SETUP_ID,
+            started_at,
+            OrderActionV1::ConfigureAlgorithms(specs),
+        ));
+        if let Some(values) = &algorithm_rows {
+            for row in values.iter() {
+                added.push(external(
+                    &row,
+                    algorithms::observation(&row)?,
+                    started_at,
+                    limits,
+                )?);
+            }
+        }
     }
     for (index, row) in fee_profiles.iter().enumerate() {
         // High setup subrange leaves existing decision IDs stable. The shared
@@ -237,6 +273,22 @@ pub(crate) fn merge(
                 event.causes.push(LIQUIDITY_SETUP_ID);
             }
         }
+    }
+    if algorithm_bundle.is_some() {
+        for event in &mut added {
+            if event.event_id != SETUP_ID
+                && event.event_id != LIQUIDITY_SETUP_ID
+                && event.event_id != ALGORITHM_SETUP_ID
+            {
+                event.causes.push(ALGORITHM_SETUP_ID);
+            }
+        }
+    }
+    if let Some(specs) = added.iter().find_map(|row| match &row.action {
+        CarryActionV1::Order(OrderActionV1::ConfigureAlgorithms(specs)) => Some(specs),
+        _ => None,
+    }) {
+        algorithms::financial_combinations(specs, &added)?;
     }
     guards::combined(native, carry.as_ref(), &added, limits)?;
     let target = carry.get_or_insert_with(|| CarryBundleV1 {

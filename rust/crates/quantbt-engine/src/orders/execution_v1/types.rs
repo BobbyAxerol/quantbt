@@ -144,6 +144,19 @@ pub enum OrderActionV1 {
         price_tick_multiple: i64,
     },
     ConfigureLiquidity(crate::orders::liquidity_v1::LiquiditySpecV1),
+    ConfigureAlgorithms(Vec<crate::orders::algorithms_v1::AlgorithmSpecV1>),
+    AlgorithmWake {
+        policy_id: u64,
+        locus: crate::orders::algorithms_v1::AlgorithmLocusV1,
+    },
+    AlgorithmObservation {
+        symbol: u32,
+        source: crate::orders::algorithms_v1::TriggerSourceV1,
+        price_ticks: i64,
+    },
+    AlgorithmObservationFeedback {
+        source_event_id: u64,
+    },
     Liquidity(crate::orders::liquidity_v1::LiquidityBookEventV1),
     LiquidityMatch {
         symbol: u32,
@@ -194,12 +207,22 @@ impl OrderActionV1 {
             | Self::ConfigureFees { .. }
             | Self::Definition { .. }
             | Self::ConfigureLiquidity(_)
+            | Self::ConfigureAlgorithms(_)
+            | Self::AlgorithmObservation { .. }
             | Self::Liquidity(_)
             | Self::Opportunity(_) => (Actor::Exchange, Phase::Observation),
             Self::Submit(_) | Self::Decision { .. } => (Actor::Client, Phase::Decision),
+            Self::AlgorithmWake { locus, .. } => (
+                match locus {
+                    crate::orders::algorithms_v1::AlgorithmLocusV1::Client => Actor::Client,
+                    crate::orders::algorithms_v1::AlgorithmLocusV1::Native => Actor::Native,
+                },
+                Phase::Decision,
+            ),
             Self::Feedback { .. }
             | Self::AccountFeedback { .. }
             | Self::LiquidityFeedback { .. } => (Actor::Client, Phase::Feedback),
+            Self::AlgorithmObservationFeedback { .. } => (Actor::Client, Phase::Feedback),
             Self::CommandArrival(OrderCommandV1 {
                 kind: OrderCommandKindV1::Cancel { .. },
                 ..

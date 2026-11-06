@@ -121,4 +121,7 @@ def run_native_financial_orders(request, *, strategy, input_mode, report_level):
         "liquidity_model_id": None if liquidity is None else liquidity.profile.model_id,
         "queue_scope": "NOT_CONFIGURED" if liquidity is None else "CONSERVATIVE_DISPLAYED_FIFO_MODEL_NOT_VENUE_QUEUE",
         "empirical_model_calibration": "NOT_CERTIFIED",
+        "algorithm_schema": None if bundle.algorithm_bundle is None else bundle.algorithm_bundle.schema_version,
+        "algorithm_authority": "NOT_CONFIGURED" if bundle.algorithm_bundle is None else "RUST_TASK_CONTROL_EXISTING_FINANCIAL_OWNER",
+        "algorithm_profile_scope": "GENERIC_MODELED_NOT_VENUE_NATIVE_CERTIFICATION",
     })

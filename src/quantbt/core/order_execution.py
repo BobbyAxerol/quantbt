@@ -18,6 +18,7 @@ from typing import Literal, TYPE_CHECKING
 from ..contracts.numeric import validate_rate
 
 if TYPE_CHECKING:
+    from .order_algorithms import ExecutionAlgorithmBundle
     from .liquidity_execution import LiquidityExecutionBundle
     from .risk import RiskRequest
     from .order_execution_rules import OrderExecutionFeeProfile, OrderExecutionDefinition
@@ -344,12 +345,32 @@ class OrderExecutionBundle:
     fee_profiles: tuple[OrderExecutionFeeProfile, ...] = ()
     definition_events: tuple[OrderExecutionDefinition, ...] = ()
     liquidity_bundle: LiquidityExecutionBundle | None = None
+    algorithm_bundle: ExecutionAlgorithmBundle | None = None
     schema_version: int = field(default=1, init=False)
 
     def __post_init__(self) -> None:
+        from .order_algorithms import ExecutionAlgorithmBundle
         from .order_execution_rules import OrderExecutionFeeProfile, OrderExecutionDefinition
         from .liquidity_execution import LiquidityExecutionBundle
         liquidity_events = ()
+        algorithm_events = ()
+        if self.algorithm_bundle is not None:
+            if not isinstance(self.algorithm_bundle, ExecutionAlgorithmBundle):
+                raise TypeError("algorithm_bundle must be an ExecutionAlgorithmBundle")
+            algorithm_events = self.algorithm_bundle.observations
+            for task in self.algorithm_bundle.tasks:
+                if task.starts_at < self.started_at:
+                    raise ValueError("algorithm starts_at must not precede order setup")
+                if task.template.symbol not in {item.symbol for item in self.instruments}:
+                    raise ValueError("algorithm symbol must bind an order instrument")
+                for row in self.scheduled_commands:
+                    command = row.command
+                    if task.command_id_base <= command.command_id <= task.command_id_base + task.maximum_actions:
+                        raise ValueError("scheduled command overlaps algorithm command range")
+                    if command.action == "place" and task.template.order_id <= command.order_id <= task.template.order_id + task.maximum_actions:
+                        raise ValueError("scheduled place overlaps algorithm child range")
+                    if command.action == "amend" and task.template.order_id <= command.order_id <= task.template.order_id + task.maximum_actions:
+                        raise ValueError("external algorithm child amendment unsupported; policy owns revisions")
         if self.liquidity_bundle is not None:
             if not isinstance(self.liquidity_bundle, LiquidityExecutionBundle):
                 raise TypeError("liquidity_bundle must be a LiquidityExecutionBundle")
@@ -375,13 +396,18 @@ class OrderExecutionBundle:
         _tuple(self.scheduled_commands, "scheduled_commands", OrderExecutionScheduledCommand)
         _tuple(self.opportunities, "opportunities", OrderExecutionOpportunity)
         _tuple(self.decision_times, "decision_times", int)
-        if 1 + (self.liquidity_bundle is not None) + len(liquidity_events) + len(self.fee_profiles) + len(self.definition_events) + len(self.scheduled_commands) + len(self.opportunities) + len(self.decision_times) > self.maximum_events:
+        if 1 + (self.liquidity_bundle is not None) + (self.algorithm_bundle is not None) + len(algorithm_events) + len(liquidity_events) + len(self.fee_profiles) + len(self.definition_events) + len(self.scheduled_commands) + len(self.opportunities) + len(self.decision_times) > self.maximum_events:
             raise ValueError("order inputs exceed maximum_events before generated events")
         _integer(self.started_at, "started_at", _I64_MIN, _I64_MAX)
         for instant in self.decision_times:
             _integer(instant, "decision_times item", self.started_at, _I64_MAX)
         if any(event.symbol not in {item.symbol for item in self.instruments} for event in liquidity_events):
             raise ValueError("liquidity event symbol must bind an order instrument")
-        for events in (self.scheduled_commands, self.opportunities, self.definition_events, liquidity_events):
+        if any(event.symbol not in {item.symbol for item in self.instruments} for event in algorithm_events):
+            raise ValueError("algorithm observation symbol must bind an order instrument")
+        for events in (self.scheduled_commands, self.opportunities, self.definition_events, liquidity_events, algorithm_events):
             if any(event.available_at < self.started_at for event in events):
                 raise ValueError("event available_at must not precede started_at")
+        if self.algorithm_bundle is not None:
+            from ._order_algorithm_compatibility import validate_algorithm_combinations
+            validate_algorithm_combinations(self)

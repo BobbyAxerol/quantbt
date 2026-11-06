@@ -132,6 +132,10 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
             and request.order_bundle.liquidity_bundle is not None
             and getattr(native, "LIQUIDITY_EXECUTION_SCHEMA_VERSION", 0) != 1):
         raise RuntimeError("native wheel lacks compatible liquidity-execution schema; no synthetic/depth fallback")
+    if (request.order_bundle is not None
+            and request.order_bundle.algorithm_bundle is not None
+            and getattr(native, "ORDER_ALGORITHMS_SCHEMA_VERSION", 0) != 1):
+        raise RuntimeError("native wheel lacks compatible order-algorithms schema; no callback-policy fallback")
     return native
 
 

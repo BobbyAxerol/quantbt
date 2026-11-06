@@ -38,12 +38,16 @@ impl CarrySessionV1 {
                 opening_volume_count,
                 schedules,
             } => {
+                self.check_algorithm_fee_update(*scope, schedules)?;
                 self.configure_order_fees(*scope, *opening_volume_count, schedules)?;
             }
             OrderActionV1::Definition {
                 definition,
                 price_tick_multiple,
-            } => self.replace_order_definition(event, definition, *price_tick_multiple)?,
+            } => {
+                self.check_algorithm_definition(&definition.binding)?;
+                self.replace_order_definition(event, definition, *price_tick_multiple)?;
+            }
             OrderActionV1::Decision { decision_id } => {
                 let order = self
                     .order_execution
@@ -59,6 +63,18 @@ impl CarrySessionV1 {
             }
             OrderActionV1::CommandArrival(command) => self.order_command_arrival(event, command)?,
             OrderActionV1::ConfigureLiquidity(spec) => self.configure_liquidity(spec)?,
+            OrderActionV1::ConfigureAlgorithms(specs) => self.configure_algorithms(event, specs)?,
+            OrderActionV1::AlgorithmWake { policy_id, locus } => {
+                self.algorithm_wake(event, *policy_id, *locus)?
+            }
+            OrderActionV1::AlgorithmObservation {
+                symbol,
+                source,
+                price_ticks,
+            } => self.algorithm_observation(event, *symbol, *source, *price_ticks)?,
+            OrderActionV1::AlgorithmObservationFeedback { source_event_id } => {
+                self.receive_algorithm_observation(event, *source_event_id)?
+            }
             OrderActionV1::Liquidity(book) => self.process_liquidity(event, book)?,
             OrderActionV1::LiquidityMatch { symbol } => self.match_liquidity(event, *symbol)?,
             OrderActionV1::LiquidityPrint { source_event_id } => {
@@ -110,6 +126,7 @@ impl CarrySessionV1 {
                 operation,
             } => self.order_observed_report(event, report, *admission, operation.as_ref())?,
         }
+        self.refresh_algorithms(event, action)?;
         self.report.visited += 1;
         self.report.last_event = Some(event.event_id);
         Ok(())

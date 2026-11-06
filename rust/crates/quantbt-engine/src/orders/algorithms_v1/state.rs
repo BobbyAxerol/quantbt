@@ -199,6 +199,20 @@ impl AlgorithmStateV1 {
         self.children.iter().any(|child| child.place.order_id == id)
     }
 
+    pub fn has_report(&self, id: u64) -> bool {
+        self.reports.contains_key(&id)
+    }
+    pub fn report_capacity(&self) -> usize {
+        (self.spec.maximum_actions * 16).min(MAXIMUM_ALGORITHM_REPORTS_V1)
+    }
+
+    /// A previously delivered quantity-unknown notice can become usable only
+    /// at this current actor frontier, never its old transport timestamp.
+    pub fn establish_frontier(&mut self, at: i64) -> FinancialResult<()> {
+        self.advance(at)?;
+        self.refresh_projection()
+    }
+
     /// MAIN supplies only a cancel identity already present in an actor-eligible
     /// canonical report. This never imports undelivered command/account state.
     pub fn observe_external_cancel(&mut self, command: &OrderCommandV1) -> FinancialResult<()> {

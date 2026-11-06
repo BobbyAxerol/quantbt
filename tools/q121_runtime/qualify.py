@@ -133,6 +133,10 @@ def run(lock_fd):
         NUMEXPR_NUM_THREADS="1", JE_ARROW_MALLOC_CONF="background_thread:false",
         NUMBA_CACHE_DIR=str(scratch / "numba"), PYTHONDONTWRITEBYTECODE="1")
     env["Q121_QUALIFICATION_PHASE"] = args.phase
+    if args.phase == "q121-10":
+        temporary = scratch / "pytest" / "tmp"
+        temporary.mkdir(parents=True, exist_ok=True)
+        env["TMPDIR"] = str(temporary)
     env["HYPOTHESIS_STORAGE_DIRECTORY"] = str(scratch / "hypothesis")
     env["PYTHONPATH"] = str(ROOT / "src")
     if args.candidate:

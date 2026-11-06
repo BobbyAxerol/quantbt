@@ -83,6 +83,8 @@ pub struct OrderExecutionStateV1 {
     pub(crate) liquidity_arrivals: std::collections::BTreeSet<u64>,
     pub(crate) liquidity_arrived_at: BTreeMap<u64, i64>,
     pub(crate) liquidity_prints: BTreeMap<u64, crate::orders::liquidity_v1::QualifiedQueueTradeV1>,
+    pub(crate) algorithms: BTreeMap<u64, crate::orders::algorithms_v1::AlgorithmStateV1>,
+    pub(crate) algorithm_timers: std::collections::BTreeSet<(u64, i64)>,
     pub(crate) reports: BTreeMap<u64, PendingOrderReportV1>,
     pub(crate) report_ids_by_order: BTreeMap<u64, Vec<u64>>,
     pub(crate) received_report_ids: Vec<u64>,
@@ -158,6 +160,8 @@ impl OrderExecutionStateV1 {
             liquidity_arrivals: Default::default(),
             liquidity_arrived_at: Default::default(),
             liquidity_prints: Default::default(),
+            algorithms: Default::default(),
+            algorithm_timers: Default::default(),
             definition_history: instruments
                 .iter()
                 .map(|(&symbol, binding)| {

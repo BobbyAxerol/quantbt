@@ -89,6 +89,52 @@ impl CarrySessionV1 {
         commands: &[OrderCommandV1],
         at: i64,
     ) -> FinancialResult<()> {
+        if let Some(order) = &self.order_execution {
+            for command in commands {
+                for state in order.algorithms.values() {
+                    let spec = state.spec();
+                    if (spec.command_id_base..=spec.command_id_base + spec.maximum_actions as u64)
+                        .contains(&command.command_id)
+                        || matches!(&command.kind, OrderCommandKindV1::Place(place)
+                            if (spec.template.order_id..=spec.template.order_id + spec.maximum_actions as u64).contains(&place.order_id))
+                    {
+                        return Err(FinancialErrorV1::InvalidInput(
+                            "external command overlaps algorithm namespace",
+                        ));
+                    }
+                    if matches!(&command.kind, OrderCommandKindV1::Amend { order_id, .. }
+                        if (spec.template.order_id..=spec.template.order_id + spec.maximum_actions as u64).contains(order_id))
+                    {
+                        return Err(FinancialErrorV1::InvalidInput(
+                            "external algorithm child amendment unsupported; policy owns revisions",
+                        ));
+                    }
+                }
+            }
+        }
+        self.stage_actor_order_commands(cause, commands, at, ActorV1::Client, false)
+    }
+
+    pub(super) fn stage_actor_order_commands(
+        &mut self,
+        cause: u64,
+        commands: &[OrderCommandV1],
+        at: i64,
+        by: ActorV1,
+        local: bool,
+    ) -> FinancialResult<()> {
+        self.stage_actor_order_step(cause, commands, at, by, local, Vec::new())
+    }
+
+    pub(super) fn stage_actor_order_step(
+        &mut self,
+        cause: u64,
+        commands: &[OrderCommandV1],
+        at: i64,
+        by: ActorV1,
+        local: bool,
+        extra: Vec<(OrderActionV1, EventTimesV1)>,
+    ) -> FinancialResult<()> {
         let order = self
             .order_execution
             .as_ref()
@@ -96,10 +142,14 @@ impl CarrySessionV1 {
         let prepared = order.prepare_submissions(commands, at)?;
         let mut actions = Vec::with_capacity(prepared.commands().len());
         for row in prepared.commands() {
-            let latency = match row.command.kind {
-                OrderCommandKindV1::Place(_) => order.profile.submit_latency_ns,
-                OrderCommandKindV1::Cancel { .. } => order.profile.cancel_latency_ns,
-                OrderCommandKindV1::Amend { .. } => order.profile.amend_latency_ns,
+            let latency = if local {
+                0
+            } else {
+                match row.command.kind {
+                    OrderCommandKindV1::Place(_) => order.profile.submit_latency_ns,
+                    OrderCommandKindV1::Cancel { .. } => order.profile.cancel_latency_ns,
+                    OrderCommandKindV1::Amend { .. } => order.profile.amend_latency_ns,
+                }
             };
             let effective = at.checked_add(latency).ok_or(FinancialErrorV1::Overflow)?;
             actions.push((
@@ -111,7 +161,8 @@ impl CarrySessionV1 {
                 },
             ));
         }
-        self.schedule_order_actions(ActorV1::Client, cause, actions)?;
+        actions.extend(extra);
+        self.schedule_order_actions(by, cause, actions)?;
         self.order_execution
             .as_mut()
             .expect("configured order owner")

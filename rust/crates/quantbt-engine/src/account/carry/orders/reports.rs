@@ -34,6 +34,7 @@ impl CarrySessionV1 {
         let mut cursor = OrderReportCursorV1::new(order, cause);
         let mut next_event = order.next_event;
         let mut nodes = Vec::new();
+        let mut prospective = Vec::new();
         for input in reports {
             let (new, report) = cursor.prepare(input)?;
             if !new {
@@ -73,10 +74,12 @@ impl CarrySessionV1 {
                 phase: ClockPhaseV1::Feedback,
                 causes: vec![EventIdV1(cause)],
             });
+            prospective.push(report);
         }
         if nodes.is_empty() {
             return Ok(());
         }
+        self.preflight_algorithm_reports(cause, &prospective, &mut next_event, &mut nodes)?;
         self.clock
             .clone()
             .schedule_generated_batch(ActorV1::Exchange, &nodes)

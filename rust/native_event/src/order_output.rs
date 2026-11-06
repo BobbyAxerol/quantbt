@@ -22,6 +22,7 @@ use numpy::{Element, PyArray1, PyArrayMethods};
 use pyo3::prelude::*;
 
 mod account;
+mod algorithms;
 mod codes;
 mod commands;
 mod decision;
@@ -34,6 +35,7 @@ mod orders;
 mod reports;
 mod rules;
 
+pub use algorithms::AlgorithmExecutionCore;
 pub use decision::OrderDecisionCore;
 pub use execution::OrderExecutionOutputCore;
 

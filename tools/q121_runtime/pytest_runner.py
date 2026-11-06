@@ -63,8 +63,9 @@ def main():
     verify()
     sys.meta_path.insert(0, TestLibraryFinder())
     import pytest
+    temporary = [f"--basetemp={LANE / 'scratch/pytest/cases'}"] if PHASE == "q121-10" else []
     return pytest.main(["-p", "_hypothesis_pytestplugin", "--hypothesis-seed=731",
-                        "-p", "no:cacheprovider", *sys.argv[1:]])
+                        "-p", "no:cacheprovider", *temporary, *sys.argv[1:]])
 
 
 if __name__ == "__main__":

@@ -25,6 +25,29 @@ impl AlgorithmStateV1 {
             && report.actual_fill_lots == 0
             && (report.terminal_unfilled_count == count(child.place.demand)
                 || report.terminal_unfilled_count == 0);
+        let retained_rejection = child.terminal
+            && child.accepted == 0
+            && child.filled == 0
+            && child.lots == 0
+            && child.working == 0
+            && child
+                .last_report_key
+                .and_then(|(_, id)| self.reports.get(&id))
+                .is_some_and(|known| {
+                    known.order_id == report.order_id
+                        && known.kind == OrderReportKindV1::Rejected
+                        && known.accepted_count == 0
+                        && known.filled_count == 0
+                        && known.working_count == 0
+                        && known.actual_fill_lots == 0
+                        && known.terminal_unfilled_count == report.terminal_unfilled_count
+                })
+            && report.kind == OrderReportKindV1::Rejected
+            && report.accepted_count == 0
+            && report.filled_count == 0
+            && report.working_count == 0
+            && report.actual_fill_lots == 0
+            && report.terminal_unfilled_count == count(child.place.demand);
         if report
             .task_id
             .is_some_and(|value| value != self.spec.template.task_id)
@@ -49,7 +72,7 @@ impl AlgorithmStateV1 {
         ]
         .iter()
         .any(|value| *value < 0)
-            || (!place_rejection
+            || (!(place_rejection || retained_rejection)
                 && i128::from(report.filled_count)
                     + i128::from(report.working_count)
                     + i128::from(report.terminal_unfilled_count)
@@ -75,6 +98,10 @@ impl AlgorithmStateV1 {
                 OrderReportKindV1::CancelPending
                     | OrderReportKindV1::Canceled
                     | OrderReportKindV1::Rejected
+                    | OrderReportKindV1::Filled
+                    | OrderReportKindV1::Corrected
+                    | OrderReportKindV1::Reconciled
+                    | OrderReportKindV1::Expired
             );
         if !command_known && !external_cancel_known {
             return Err(Error::InvalidInput("algorithm report command identity"));

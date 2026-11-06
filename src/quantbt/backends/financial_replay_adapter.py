@@ -71,6 +71,10 @@ class NativeFinancialReplayResult:
                 "completion_unit_policy": "DECLARED_DEMAND_UNIT_NOT_SUM_OF_MIXED_LEGS",
             }
             liquidity = getattr(orders, "liquidity", None)
+            algorithms = getattr(orders, "algorithms", None)
+            if algorithms is not None:
+                from ._algorithm_reporting import algorithm_summary
+                report["algorithms"] = algorithm_summary(algorithms)
             if liquidity is not None:
                 report["liquidity"] = {
                     "schema_version": liquidity.schema_version,

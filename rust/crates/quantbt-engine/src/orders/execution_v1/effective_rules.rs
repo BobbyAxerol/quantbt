@@ -113,6 +113,13 @@ pub struct SelectedOrderFeesV1<'a> {
 }
 
 impl EffectiveFeeRulesV1 {
+    pub(crate) fn references_currency(&self, currency: u32) -> bool {
+        self.schedules.iter().flat_map(|schedule| &schedule.tiers).any(|tier| {
+            [&tier.maker_override, &tier.taker_override].into_iter().flatten().any(|rules| {
+                rules.iter().any(|fee| fee.currency == currency && (fee.minimum_count != 0 || fee.rate.coefficient() != 0))
+            })
+        })
+    }
     pub fn new(
         scope: FeeVolumeScopeV1,
         schedules: Vec<EffectiveFeeScheduleV1>,

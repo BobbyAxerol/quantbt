@@ -381,6 +381,35 @@ fn business_place_rejection_keeps_original_terminal_demand() {
 }
 
 #[test]
+fn external_cancel_after_place_rejection_preserves_terminal_demand() {
+    let mut state = state(bbo());
+    decide(&mut state, 0, 100);
+    let mut rejected = notice(&state, 0, 1, OrderReportKindV1::Rejected, 0, 0, 0, 10, 1);
+    rejected.accepted_count = 0;
+    state.on_report(&rejected).unwrap();
+    let cancel = OrderCommandV1 {
+        command_id: 9000,
+        kind: OrderCommandKindV1::Cancel { order_id: 100 },
+    };
+    state.observe_external_cancel(&cancel).unwrap();
+    let mut snapshot = rejected;
+    snapshot.report_id = 2;
+    snapshot.command_id = 9000;
+    snapshot.economic_at = 2;
+    snapshot.available_at = 2;
+    snapshot.received_at = 2;
+    snapshot.reason = Some("ORDER_NOT_WORKING");
+    state.on_report(&snapshot).unwrap();
+    assert_eq!(state.output().terminal_unfilled_count, 10);
+    assert_eq!(state.output().filled_count, 0);
+    assert!(state.output().children[0].terminal);
+    let mut invalid = snapshot;
+    invalid.report_id = 3;
+    invalid.terminal_unfilled_count = 9;
+    assert!(state.on_report(&invalid).is_err());
+}
+
+#[test]
 fn chase_waits_for_effective_ack_and_rejection_keeps_old_price() {
     let mut state = state(spec(AlgorithmPolicyV1::Chase {
         reference: reference(ReferenceResolveV1::Refresh),
@@ -760,6 +789,49 @@ fn prior_known_price_triggers_only_when_partial_entry_becomes_known() {
                 ..
             }
         )));
+}
+
+#[test]
+fn newly_unmasked_quantity_snapshot_uses_gap_closure_not_old_receipt_time() {
+    let mut value = bracket(OcoCancelV1::Fill, ProtectionActivationV1::PartialFill);
+    value.locus = AlgorithmLocusV1::Client;
+    let mut state = state(value);
+    decide(&mut state, 0, 100);
+    report(
+        &mut state,
+        0,
+        1,
+        OrderReportKindV1::Accepted,
+        0,
+        0,
+        10,
+        0,
+        1,
+    );
+    state.on_observation(TriggerSourceV1::Last, 90, 13).unwrap();
+    let mut now_usable = notice(&state, 0, 2, OrderReportKindV1::Filled, 3, 3, 7, 0, 10);
+    now_usable.received_at = 12;
+    state.establish_frontier(30).unwrap();
+    state.on_report(&now_usable).unwrap();
+    assert!(state.output().stop_triggered);
+    assert!(
+        state
+            .output()
+            .trace
+            .iter()
+            .filter(|row| matches!(
+                row.kind,
+                AlgorithmTraceKindV1::ProtectionActivated | AlgorithmTraceKindV1::Trigger { .. }
+            ))
+            .all(|row| row.at == 30)
+    );
+    assert!(state.output().trace.iter().any(|row| matches!(
+        row.kind,
+        AlgorithmTraceKindV1::ProtectionEvaluation {
+            observed_at: 13,
+            ..
+        }
+    ) && row.at == 30));
 }
 
 #[test]
