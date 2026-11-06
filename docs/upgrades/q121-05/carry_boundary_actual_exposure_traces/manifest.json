@@ -1,0 +1,9 @@
+{
+  "actual": "../financing_claim_traces/actual_short3_requested10.json",
+  "actual_lots": -3,
+  "additional_boundaries": "Rust q121_carry_lifecycle funding snapshots before/after partial fill, two instruments, future mutations",
+  "expected_payment_native": "0.30",
+  "proof": "../evidence/native-qualified.json",
+  "requested_lots": -10,
+  "schema": "quantbt.q12105.boundary_trace.v1"
+}

@@ -1,0 +1,142 @@
+{
+  "columns": [
+    "account",
+    "currency",
+    "available",
+    "reserved",
+    "locked",
+    "receivable",
+    "principal",
+    "interest",
+    "recalled",
+    "due_shortfall"
+  ],
+  "forecast_is_cash": false,
+  "nav_is_spendable": false,
+  "rows": {
+    "actual_short3_requested10": {
+      "native_width10": [
+        0,
+        0,
+        1000300000,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "quantum": [
+        "0.000001"
+      ],
+      "trace": "financing_claim_traces/actual_short3_requested10.json"
+    },
+    "debt120_capitalize_False": {
+      "native_width10": [
+        0,
+        0,
+        15000000000,
+        0,
+        0,
+        0,
+        10000000000,
+        1200000000,
+        0,
+        0
+      ],
+      "quantum": [
+        "0.00000001"
+      ],
+      "trace": "financing_claim_traces/debt120_capitalize_False.json"
+    },
+    "debt120_capitalize_True": {
+      "native_width10": [
+        0,
+        0,
+        15000000000,
+        0,
+        0,
+        0,
+        11274292487,
+        0,
+        0,
+        0
+      ],
+      "quantum": [
+        "0.00000001"
+      ],
+      "trace": "financing_claim_traces/debt120_capitalize_True.json"
+    },
+    "partial_transfer_retained_fee": {
+      "native_width10": [
+        0,
+        0,
+        7800,
+        0,
+        0,
+        500,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1500,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "quantum": [
+        "0.01"
+      ],
+      "trace": "financing_claim_traces/partial_transfer_retained_fee.json"
+    },
+    "pending_redemption_not_spendable": {
+      "native_width10": [
+        0,
+        0,
+        100000,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        600,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        200,
+        0,
+        0,
+        208,
+        0,
+        0,
+        0,
+        0
+      ],
+      "quantum": [
+        "0.01",
+        "0.01",
+        "0.01"
+      ],
+      "trace": "financing_claim_traces/pending_redemption_not_spendable.json"
+    }
+  },
+  "schema": "quantbt.q12105.liquidity.v1",
+  "withdrawable_and_margin": "UNAVAILABLE_WITHOUT_RISK_PROFILE"
+}

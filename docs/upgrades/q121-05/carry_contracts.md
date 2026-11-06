@@ -1,7 +1,8 @@
 # Q121-05 Carry And Availability Contract V1
 
-Status: implemented, final local qualification pending. No automatic/public
-profile promotion, version bump, CI or publication is authorized by this file.
+Status: local financial lifecycle qualified; W06 mixed carry/matching integration
+remains explicitly pending. See the [actual phase report](phase-report.md).
+No automatic/public profile promotion, version bump, CI or publication is authorized.
 
 ## Ownership And Actual Bindings
 

@@ -1,0 +1,244 @@
+{
+  "policy": "slice-level only; NOT_EVALUATED/pending rows never promoted by helper tests; no full chain certificate",
+  "rows": [
+    {
+      "proof": "evidence/native-qualified.json; evidence/rust-qualified.json",
+      "qualified_slice": "Supplied local financial/event profile, exact counts, sparse clocks, duplicate/retention/checkpoint guards; not a full venue or strategy engine",
+      "remaining_dependency": null,
+      "requirement_id": "T17",
+      "status": "PASS_FINANCIAL_PRIMITIVE_SLICE"
+    },
+    {
+      "proof": "evidence/native-qualified.json; evidence/rust-qualified.json",
+      "qualified_slice": "Supplied local financial/event profile, exact counts, sparse clocks, duplicate/retention/checkpoint guards; not a full venue or strategy engine",
+      "remaining_dependency": null,
+      "requirement_id": "T18",
+      "status": "PASS_FINANCIAL_PRIMITIVE_SLICE"
+    },
+    {
+      "proof": "evidence/native-qualified.json; evidence/rust-qualified.json",
+      "qualified_slice": "Supplied local financial/event profile, exact counts, sparse clocks, duplicate/retention/checkpoint guards; not a full venue or strategy engine",
+      "remaining_dependency": null,
+      "requirement_id": "T19",
+      "status": "PASS_FINANCIAL_PRIMITIVE_SLICE"
+    },
+    {
+      "proof": "evidence/native-qualified.json; evidence/rust-qualified.json",
+      "qualified_slice": "Supplied local financial/event profile, exact counts, sparse clocks, duplicate/retention/checkpoint guards; not a full venue or strategy engine",
+      "remaining_dependency": null,
+      "requirement_id": "T20",
+      "status": "PASS_FINANCIAL_PRIMITIVE_SLICE"
+    },
+    {
+      "proof": "evidence/native-qualified.json; evidence/rust-qualified.json",
+      "qualified_slice": "Supplied local financial/event profile, exact counts, sparse clocks, duplicate/retention/checkpoint guards; not a full venue or strategy engine",
+      "remaining_dependency": null,
+      "requirement_id": "T21",
+      "status": "PASS_FINANCIAL_PRIMITIVE_SLICE"
+    },
+    {
+      "proof": "evidence/native-qualified.json; evidence/rust-qualified.json",
+      "qualified_slice": "Supplied local financial/event profile, exact counts, sparse clocks, duplicate/retention/checkpoint guards; not a full venue or strategy engine",
+      "remaining_dependency": null,
+      "requirement_id": "T22",
+      "status": "PASS_FINANCIAL_PRIMITIVE_SLICE"
+    },
+    {
+      "proof": "evidence/native-qualified.json; evidence/rust-qualified.json",
+      "qualified_slice": "Supplied local financial/event profile, exact counts, sparse clocks, duplicate/retention/checkpoint guards; not a full venue or strategy engine",
+      "remaining_dependency": null,
+      "requirement_id": "T23",
+      "status": "PASS_FINANCIAL_PRIMITIVE_SLICE"
+    },
+    {
+      "proof": "evidence/native-qualified.json; evidence/rust-qualified.json",
+      "qualified_slice": "Supplied local financial/event profile, exact counts, sparse clocks, duplicate/retention/checkpoint guards; not a full venue or strategy engine",
+      "remaining_dependency": null,
+      "requirement_id": "T24",
+      "status": "PASS_FINANCIAL_PRIMITIVE_SLICE"
+    },
+    {
+      "proof": "evidence/native-qualified.json; evidence/rust-qualified.json",
+      "qualified_slice": "Supplied local financial/event profile, exact counts, sparse clocks, duplicate/retention/checkpoint guards; not a full venue or strategy engine",
+      "remaining_dependency": null,
+      "requirement_id": "E121-15",
+      "status": "PASS_FINANCIAL_PRIMITIVE_SLICE"
+    },
+    {
+      "proof": "evidence/native-qualified.json; evidence/rust-qualified.json",
+      "qualified_slice": "Supplied local financial/event profile, exact counts, sparse clocks, duplicate/retention/checkpoint guards; not a full venue or strategy engine",
+      "remaining_dependency": null,
+      "requirement_id": "E121-16",
+      "status": "PASS_FINANCIAL_PRIMITIVE_SLICE"
+    },
+    {
+      "proof": "evidence/native-qualified.json; evidence/rust-qualified.json",
+      "qualified_slice": "Supplied local financial/event profile, exact counts, sparse clocks, duplicate/retention/checkpoint guards; not a full venue or strategy engine",
+      "remaining_dependency": null,
+      "requirement_id": "E121-17",
+      "status": "PASS_FINANCIAL_PRIMITIVE_SLICE"
+    },
+    {
+      "proof": "evidence/native-qualified.json; evidence/rust-qualified.json",
+      "qualified_slice": "Supplied local financial/event profile, exact counts, sparse clocks, duplicate/retention/checkpoint guards; not a full venue or strategy engine",
+      "remaining_dependency": null,
+      "requirement_id": "E121-18",
+      "status": "PASS_FINANCIAL_PRIMITIVE_SLICE"
+    },
+    {
+      "proof": "evidence/native-qualified.json; evidence/rust-qualified.json",
+      "qualified_slice": "Supplied local financial/event profile, exact counts, sparse clocks, duplicate/retention/checkpoint guards; not a full venue or strategy engine",
+      "remaining_dependency": null,
+      "requirement_id": "E121-20",
+      "status": "PASS_FINANCIAL_PRIMITIVE_SLICE"
+    },
+    {
+      "proof": "evidence/native-qualified.json; evidence/rust-qualified.json",
+      "qualified_slice": "Supplied local financial/event profile, exact counts, sparse clocks, duplicate/retention/checkpoint guards; not a full venue or strategy engine",
+      "remaining_dependency": null,
+      "requirement_id": "E121-31",
+      "status": "PASS_FINANCIAL_PRIMITIVE_SLICE"
+    },
+    {
+      "proof": "evidence/native-qualified.json; evidence/rust-qualified.json",
+      "qualified_slice": "Supplied local financial/event profile, exact counts, sparse clocks, duplicate/retention/checkpoint guards; not a full venue or strategy engine",
+      "remaining_dependency": null,
+      "requirement_id": "R121-11",
+      "status": "PASS_FINANCIAL_PRIMITIVE_SLICE"
+    },
+    {
+      "proof": "evidence/native-qualified.json; evidence/rust-qualified.json",
+      "qualified_slice": "Supplied local financial/event profile, exact counts, sparse clocks, duplicate/retention/checkpoint guards; not a full venue or strategy engine",
+      "remaining_dependency": null,
+      "requirement_id": "R121-12",
+      "status": "PASS_FINANCIAL_PRIMITIVE_SLICE"
+    },
+    {
+      "proof": "evidence/native-qualified.json; evidence/rust-qualified.json",
+      "qualified_slice": "Supplied local financial/event profile, exact counts, sparse clocks, duplicate/retention/checkpoint guards; not a full venue or strategy engine",
+      "remaining_dependency": null,
+      "requirement_id": "Q121/ACC-04",
+      "status": "PASS_FINANCIAL_PRIMITIVE_SLICE"
+    },
+    {
+      "proof": "evidence/native-qualified.json; evidence/rust-qualified.json",
+      "qualified_slice": "Supplied local financial/event profile, exact counts, sparse clocks, duplicate/retention/checkpoint guards; not a full venue or strategy engine",
+      "remaining_dependency": null,
+      "requirement_id": "Q121/ACC-05",
+      "status": "PASS_FINANCIAL_PRIMITIVE_SLICE"
+    },
+    {
+      "proof": "evidence/native-qualified.json; evidence/rust-qualified.json",
+      "qualified_slice": "Supplied local financial/event profile, exact counts, sparse clocks, duplicate/retention/checkpoint guards; not a full venue or strategy engine",
+      "remaining_dependency": null,
+      "requirement_id": "Q121/ACC-06",
+      "status": "PASS_FINANCIAL_PRIMITIVE_SLICE"
+    },
+    {
+      "proof": "evidence/native-qualified.json",
+      "qualified_slice": "Actual public target/portfolio/event/package bindings; fixed exposure/carry and explicit errors. Legacy close-proxy aggregation is not event-price fidelity",
+      "remaining_dependency": "12/15/16 broader mixed execution and WFO",
+      "requirement_id": "E121-22",
+      "status": "PASS_PUBLIC_LEGACY_FUNDING_SLICE"
+    },
+    {
+      "proof": "evidence/native-qualified.json; evidence/rust-qualified.json",
+      "qualified_slice": "Whole valuation/debt/claim eligibility and known-at prefixes; due-currency shortfall and pending payment retained",
+      "remaining_dependency": "06/07/11/12/15 product/risk/actual execution/actor integration",
+      "requirement_id": "T56",
+      "status": "PASS_BOUNDED_SLICE_DOWNSTREAM_PENDING"
+    },
+    {
+      "proof": "evidence/native-qualified.json; evidence/rust-qualified.json",
+      "qualified_slice": "Whole valuation/debt/claim eligibility and known-at prefixes; due-currency shortfall and pending payment retained",
+      "remaining_dependency": "06/07/11/12/15 product/risk/actual execution/actor integration",
+      "requirement_id": "HDA-02",
+      "status": "PASS_BOUNDED_SLICE_DOWNSTREAM_PENDING"
+    },
+    {
+      "proof": "evidence/native-qualified.json; evidence/rust-qualified.json",
+      "qualified_slice": "Whole valuation/debt/claim eligibility and known-at prefixes; due-currency shortfall and pending payment retained",
+      "remaining_dependency": "06/07/11/12/15 product/risk/actual execution/actor integration",
+      "requirement_id": "HDA-03",
+      "status": "PASS_BOUNDED_SLICE_DOWNSTREAM_PENDING"
+    },
+    {
+      "proof": "evidence/native-qualified.json; evidence/rust-qualified.json",
+      "qualified_slice": "Whole valuation/debt/claim eligibility and known-at prefixes; due-currency shortfall and pending payment retained",
+      "remaining_dependency": "06/07/11/12/15 product/risk/actual execution/actor integration",
+      "requirement_id": "HDA-13",
+      "status": "PASS_BOUNDED_SLICE_DOWNSTREAM_PENDING"
+    },
+    {
+      "proof": "evidence/native-qualified.json; evidence/rust-qualified.json",
+      "qualified_slice": "Whole valuation/debt/claim eligibility and known-at prefixes; due-currency shortfall and pending payment retained",
+      "remaining_dependency": "06/07/11/12/15 product/risk/actual execution/actor integration",
+      "requirement_id": "E121-19",
+      "status": "PASS_BOUNDED_SLICE_DOWNSTREAM_PENDING"
+    },
+    {
+      "proof": "evidence/native-qualified.json; evidence/rust-qualified.json",
+      "qualified_slice": "Whole valuation/debt/claim eligibility and known-at prefixes; due-currency shortfall and pending payment retained",
+      "remaining_dependency": "06/07/11/12/15 product/risk/actual execution/actor integration",
+      "requirement_id": "E121-44",
+      "status": "PASS_BOUNDED_SLICE_DOWNSTREAM_PENDING"
+    },
+    {
+      "proof": "evidence/native-qualified.json; evidence/rust-qualified.json",
+      "qualified_slice": "Whole valuation/debt/claim eligibility and known-at prefixes; due-currency shortfall and pending payment retained",
+      "remaining_dependency": "06/07/11/12/15 product/risk/actual execution/actor integration",
+      "requirement_id": "ATM-12",
+      "status": "PASS_BOUNDED_SLICE_DOWNSTREAM_PENDING"
+    },
+    {
+      "proof": "evidence/native-qualified.json; evidence/rust-qualified.json",
+      "qualified_slice": "Whole valuation/debt/claim eligibility and known-at prefixes; due-currency shortfall and pending payment retained",
+      "remaining_dependency": "06/07/11/12/15 product/risk/actual execution/actor integration",
+      "requirement_id": "CAU-06",
+      "status": "PASS_BOUNDED_SLICE_DOWNSTREAM_PENDING"
+    },
+    {
+      "proof": "evidence/native-qualified.json; evidence/rust-qualified.json",
+      "qualified_slice": "Whole valuation/debt/claim eligibility and known-at prefixes; due-currency shortfall and pending payment retained",
+      "remaining_dependency": "06/07/11/12/15 product/risk/actual execution/actor integration",
+      "requirement_id": "CAU-07",
+      "status": "PASS_BOUNDED_SLICE_DOWNSTREAM_PENDING"
+    },
+    {
+      "proof": "evidence/rust-qualified.json",
+      "qualified_slice": "Static/dynamic capacity, finite event/operation/microstep limits; no recursive financing engine claimed",
+      "remaining_dependency": "11/12 multi-leg cycle execution",
+      "requirement_id": "E121-43",
+      "status": "PASS_BOUNDED_CREDIT_GUARDS_NOT_CYCLE_EXECUTION"
+    },
+    {
+      "proof": "evidence/regression-qualified.json",
+      "qualified_slice": "Legacy schedule/native-meta/prepared pool/measurement behavior tested against exact candidate; no carry-enabled WFO claim",
+      "remaining_dependency": "15 full carry/new economic route WFO and reset/deployment separation",
+      "requirement_id": "T69",
+      "status": "EXISTING_WFO_FUNCTIONAL_REGRESSION_ONLY"
+    },
+    {
+      "proof": "evidence/regression-qualified.json",
+      "qualified_slice": "Legacy schedule/native-meta/prepared pool/measurement behavior tested against exact candidate; no carry-enabled WFO claim",
+      "remaining_dependency": "15 full carry/new economic route WFO and reset/deployment separation",
+      "requirement_id": "R121-13",
+      "status": "EXISTING_WFO_FUNCTIONAL_REGRESSION_ONLY"
+    },
+    {
+      "proof": "financing_claim_traces/manifest.json",
+      "qualified_slice": "Partial transfer/redemption primitives do not certify a triangle/four-leg graph",
+      "remaining_dependency": "11/12 actual multi-leg execution",
+      "requirement_id": "LEG-05",
+      "status": "NOT_EVALUATED_FULL_CHAIN"
+    },
+    {
+      "proof": "financing_claim_traces/manifest.json",
+      "qualified_slice": "Partial transfer/redemption primitives do not certify a triangle/four-leg graph",
+      "remaining_dependency": "11/12 actual multi-leg execution",
+      "requirement_id": "LEG-07",
+      "status": "NOT_EVALUATED_FULL_CHAIN"
+    }
+  ],
+  "schema": "quantbt.q12105.acceptance_coverage.v1"
+}

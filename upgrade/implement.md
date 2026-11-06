@@ -42,6 +42,14 @@ Host cleanup preserved805hashed files and recovered587,911,168bytes. Later
 financial-domain, public-route and installed-release laws are not certified by
 this foundation. No Q121-05+, push, workflow or release is authorized.
 
+**Q121-05 admission (2026-11-06, Asia/Saigon):** owner approved only funding,
+borrowing, yield, conversion and transfer lifecycle. Its scoped local financial
+qualification and explicit downstream boundaries are recorded in the
+[phase report](../docs/upgrades/q121-05/phase-report.md). The
+[execution/resource/cleanup registration](../docs/upgrades/q121-05/test_execution_plan.json)
+precedes tests/builds. Reuse04 ledger and03 clock, no private-alpha access,
+new environment, methodology change,06+, push/CI or publication.
+
 **Planning checkpoint (2026-11-05, Asia/Saigon; historical):** the owner requests the
 complete 16-phase Q121 roadmap and the seven reviewed contract clarifications,
 including domain-aware plotting/reporting. This authorizes documentation only.
@@ -40107,8 +40115,10 @@ NOT_STARTED with individual approvals PENDING and implementation gates NOT_RUN.
 ## QuantBT 1.2.1 - Economics, Multi-Leg Execution, APF And Domain Visualization
 
 **Current status:** Q121-01/02/04 PHASE_REVIEW_READY; Q121-03 correctness qualified,
-original cost misses retained and optimization owner-deferred. Q121-05..16
-NOT_STARTED / APPROVAL_PENDING. Foundation approval is not later-domain promotion.
+original cost misses retained and optimization owner-deferred. Q121-05 has scoped
+local lifecycle/funding qualification; mixed carry/matching integration remains
+explicitly downstream, not public promotion. Q121-06..16 NOT_STARTED /
+APPROVAL_PENDING. Foundation approval is not later-domain promotion.
 **Original planning checkpoint:** PLAN_WRITTEN / PHASE_APPROVALS_PENDING /
 IMPLEMENTATION_NOT_STARTED (historical, superseded by the current phase map).
 **Owner request:** 2026-11-05, Asia/Saigon. Add the 16 existing guide phases,
@@ -40170,7 +40180,7 @@ foundation tests do not advance a later financial-domain row to PASS.
 | [Q121-02](#q121-02) | Identity, units, numeric/data/profile contracts | 01 | PHASE_REVIEW_READY |
 | [Q121-03](#q121-03) | Rust session, causal scheduler, FFI and recovery safety | 01,02 | CORRECTNESS_QUALIFIED_COST_REVIEW_REQUIRED |
 | [Q121-04](#q121-04) | Account ledger, valuation, reservations and FillReplay | 02,03 | PHASE_REVIEW_READY |
-| [Q121-05](#q121-05) | Funding, borrowing, yield, conversions and transfers | 03,04 | NOT_STARTED |
+| [Q121-05](#q121-05) | Funding, borrowing, yield, conversions and transfers | 03,04 | LOCAL_FINANCIAL_QUALIFIED / W06_MIXED_INTEGRATION_PENDING |
 | [Q121-06](#q121-06) | Product lifecycle, settlement and options exposure | 02,04,05 | NOT_STARTED |
 | [Q121-07](#q121-07) | Margin, collateral, currency liquidity and risk actions | 04,05,06 | NOT_STARTED |
 | [Q121-08](#q121-08) | Orders, acceptance, TIF and actual feedback | 03,04,06,07 | NOT_STARTED |
@@ -40912,7 +40922,12 @@ actual source, typed request/output, exact local wheel/extension hashes and
 <a id="q121-05"></a>
 ### Phase Q121-05 - Funding, Borrowing, Yield, Conversion And Transfer Lifecycle
 
-**Status:** NOT_STARTED / APPROVAL_PENDING / TESTS_NOT_RUN / NO_CAPABILITY_PROMOTED.
+**Status:** APPROVED / LOCAL_FINANCIAL_QUALIFIED / W06_MIXED_INTEGRATION_PENDING /
+OWNER_REVIEW_PENDING / NO_AUTO_CAPABILITY_PROMOTED.
+**Execution registration:** [bounded tests and terminal cleanup](../docs/upgrades/q121-05/test_execution_plan.json).
+**Actual qualification:** [phase report](../docs/upgrades/q121-05/phase-report.md),
+[strict report](../docs/upgrades/q121-05/phase-report.json) and
+[requirement slices](../docs/upgrades/q121-05/acceptance_coverage_matrix.json).
 **Goal:** apply non-bar financial events to actual eligible inventory, debt and
 claims with correct native-currency timing, expense recognition and spendability.
 **Entry / Dependencies:** Q121-03 and Q121-04 reviewed; individual owner approval05,
@@ -40953,7 +40968,10 @@ does not certify collateral-sensitive borrowing before07/11/12 integration.
 
 **Tests / Acceptance:** inherited T17..24/T56/T69;
 E121-15/16/17/18/19/20/22/31/43/44; R121-11/12/13. V1.4 HDA-02/03/13,
-LEG-05/07, ATM-12, CAU-06/07 and Q121/ACC-04/05/06. These remain NOT_RUN.
+LEG-05/07, ATM-12, CAU-06/07 and Q121/ACC-04/05/06. Final local slice results
+and explicit full-chain pending rows are in the34-row coverage matrix, not
+blanket PASS for these requirement families. The examples below retain their
+original planned-expectation role; actual quantums/counts are in the report.
 - Planned expected: short3 contracts, multiplier1, reference100, rate0.001
   receives0.3, not1.0 from requested10; independent instruments retain own IDs.
 - Planned expected: debt100 at simple0.001/day for120 daily events accrues12;
@@ -41001,6 +41019,57 @@ entitlement/obligations, missing-data impact, three evidence axes and next gates
 **Commit Boundary / Rollback:** coherent funding, debt, yield/claims and public
 integration commits after approval; version contracts and invalidate dependent
 caches. Preserve old artifacts/financial facts; no private API, push or release.
+
+**Execution Journal (2026-11-06, Asia/Saigon):**
+- Owner approval05 only, baseline6d428fa, same dev-derived feature branch.
+  Reused03 clock/02 quantum/04 ledger. No second cash book, per-phase FFI bridge,
+  private alpha, new environment, optimizer, service control or external fetch.
+- W01..05 local supplied-input financial contracts implemented and qualified.
+  W06 has actual public financial replay plus target/portfolio/event/package
+  legacy funding controls. **Arbitrary mixed carry during matching remains
+  pending06/07/08/11/12/15**; this is not an all-evaluator or whole-WFO promotion.
+  Read the boundary before owner phase disposition; no full-chain row is inferred
+  from helper/financial replay tests.
+- Rust owns immutable typed carry events and lifecycle state across one batch;
+  score/compact/audit have identical economics and mandatory terminal obligations.
+  Financial carry schema1 must be explicitly advertised by the loaded wheel.
+  Missing/incompatible capability fails before dispatch, not silent fallback.
+- Four independent Decimal packs/12 hand cases, actual native sparse120-day,
+  partial funding/payment, rate/rounding, known-at mutation, custody/shortfall and
+  joint-checkpoint tests. A symbolic1e-360 case is analytical-only, not native
+  scale support; native capitalized goldens use independent1e-8 per-event counts.
+- Initial locked-rebase failure retained. Five independent review reproductions
+  failed before fixes; corrected joint receivable backing, old-principal accrual,
+  late derived entitlement, cross-node causation and account-only reset access.
+  Further red/green tests protect redemption locks and postcommit panic poison.
+- Final exact candidate:170Python PASS/0skip;237pure-Rust PASS across seven
+  crates. Functional account/portfolio/package/reactive/clock/WFO regression:
+  952PASS/0skip,1explicitly deselected historical source-certificate test.
+  Its initial failure remains FAIL_RETAINED: inventory bytes already equal05
+  entry. Twelve other first-regression failures loaded old QMS06dev2; exact
+  current artifact wiring resolved them. No historical verifier/receipt was
+  rewritten, and the source-certificate row remains gate16, not PASS.
+- Build/test share final Rust manifest SHA256
+  e014e4b955b3db25e45beb722ad99579c6593ab79e649e819777bca652c3c801.
+  Final wheel SHA256
+  3b23f54cfb931c64c86a11d00076e9f72a17377a675309aab12ec6e6eb000aea;
+  extension56f27523f3c0506c28eaddba5a27f1a62f71dc0ad7d3ed413c5cd720640374b9.
+  Local filename0.4.3 does not certify the future0.4.4 release or installed matrix.
+- Sparse workload:120days/121economic nodes/240financial operations/360postings,
+  3warmups/20repetitions. Score p50/p95=0.682644/0.852358ms; audit
+  0.721089/0.936361ms; checkpoint0.765323/1.015044ms. Fixture construction,
+  FFI/report rendering excluded. No old/new or WFO/callback speedup claim;
+  Q12103 generic/static NOT_MET remains owner-deferred.
+- Host cleanup checked172PIDs, no busy owners, preserved844hashes, removed only
+  registered inactive scratch and recovered728,535,040bytes. Remaining available
+  16,140,746,752bytes; retained lane7.23MiB including every exact wheel/failure.
+  The primary environment/offline dependencies/private evidence remain intact.
+- Architecture/API inventory PASS without threshold edits. Guide/companion/
+  rules/locks unchanged; final documentation/anchors/JSON/privacy/source and
+  retained-artifact readback PASS, with the unrelated owner hunk preserved.
+  Source-ready/local financial qualification is separate from full W06,
+  observed venue, remote, installed release and publication qualification.
+  Q121-06 still requires separate owner approval; no push/CI/merge/tag/version.
 
 ---
 

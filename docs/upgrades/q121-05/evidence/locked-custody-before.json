@@ -1,0 +1,29 @@
+{
+  "child_high_water_rss_bytes": 154415104,
+  "command": [
+    "cargo",
+    "test",
+    "--manifest-path",
+    "rust/Cargo.toml",
+    "--offline",
+    "--locked",
+    "-p",
+    "quantbt-engine",
+    "--test",
+    "q121_carry_review",
+    "direct_locked_inventory",
+    "--",
+    "--test-threads=1"
+  ],
+  "exit_code": 101,
+  "log_sha256": "8e559e7f97ed42ca94c32d7a592689f7d071b4a84c3fed337315c9e5de5a4569",
+  "observed_tree_peak_rss_bytes": 32116736,
+  "publication": "NOT_AUTHORIZED",
+  "schema": "quantbt.q12105.command.v1",
+  "source_pins_sha256": "7aa7a10be672c73e4cb78034ea1ea2342b6125a4f59b1daca0b8103ac024642f",
+  "source_scope": "RUST_ONLY",
+  "source_unchanged": true,
+  "status": "FAIL_RETAINED",
+  "stop_reason": null,
+  "wall_seconds": 0.9311133379815146
+}
