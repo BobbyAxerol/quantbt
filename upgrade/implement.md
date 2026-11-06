@@ -42339,7 +42339,13 @@ original evidence and recorded facts. No automatic push, main merge or release.
 <a id="q121-14"></a>
 ### Phase Q121-14 - APF Dependence, Marginal Economics And Research-Execution Audit
 
-**Status:** NOT_STARTED / APPROVAL_PENDING / TESTS_NOT_RUN / NO_CAPABILITY_PROMOTED.
+**Status:** OWNER_APPROVED / IMPLEMENTATION_ADMITTED / TESTS_NOT_RUN / NO_CAPABILITY_PROMOTED.
+**Current admission (2026-11-06, Asia/Saigon):** owner approved Q121-14 after
+Q121-13, source baseline `9800fea`, branch `feat/v1.2.1-economics-apf`.
+The owner-approved synthetic mandate/statistics and operational budget are
+frozen in [registration](../docs/upgrades/q121-14/test_execution_plan.json).
+No private alpha, new data, native rebuild, optimizer tournament, remote CI,
+version activation or release is authorized. Q121-15/16 remain unstarted.
 **Goal:** assess candidate value under a registered portfolio mandate, funding
 policy and evidence scope, not correlation alone or an in-sample optimizer gain.
 **Entry / Dependencies:** Q121-13 and individual owner approval. Qualified
@@ -42374,6 +42380,21 @@ portfolio mutation or permission to launch a private-alpha optimizer/study.
 | Q121-14-W06 | **Dossier and decisions** - Vector verdicts, primary endpoint plus non-inferiority, multiple baseline identities, evidence refs, plot data and remediation checklist. Assemble researcher-facing dashboards from canonical fields, not a second metric engine. | No score/capital mutation; unknown effect stays INCONCLUSIVE, not no-edge; positive/null/negative controls and scoped numerical/visual parity evidence retained. |
 
 **Domain Decisions / Owner Amendments:**
+- Approved synthetic controls: common capital20,000USD, diversifier/replacement,
+  daily rebalanced grid0/5/10%, explicit cash/cost/reserve assumptions and
+  P0/Pcash/Pnew/specific replacement. Primary mean net return/day, hurdle0.5bps;
+  non-inferiority DD+0.02 and loss-ES+0.002. These are fixture recipes, not
+  global product defaults, capital recommendations or user-alpha economics.
+- Approved statistics:128daily train/256evaluation observations; shrink-diagonal
+  covariance0.10; factor/allocator fit train-only; Pearson/Spearman, lags-2..+2,
+  rolling32; worst10% ES with fractional mass/ties and minimum tail-mass4.
+  MI only explicit discrete/binned recipe without jitter. Paired blocks8days,
+  1,024draws, seed731, family95%, minimum16evaluation blocks. Frozen-outcome CI
+  is conditional-on-fit, not refitted-procedure uncertainty. Prefix fit uses
+  separately admitted available snapshots, not hindsight full-run rows.
+- Operational admission: one numeric thread/runtime owner,2GiBRSS,4GiBscratch,
+  64MiBretained,5GiBfree reserve; no new environment/network. Synthetic tiny
+  actual replay may reuse the exact Q121-12 native artifact, not rebuild it.
 - OPEN before W02/W03: owner fixes mandate/candidate role, cash versus replacement
   versus new-capital funding, rebalance horizon, cost/risk constraints, size grid,
   primary utility/materiality/non-inferiority and selection/confirmation roles.
