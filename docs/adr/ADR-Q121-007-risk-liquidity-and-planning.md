@@ -53,6 +53,19 @@ model completions are explicit rejected paths, not fictional fills. Actual
 residual/Greeks remain Q121-06 fixed-state outputs; pending orders never overwrite
 them. No quantities of different factors are summed as one residual.
 
+Live commitment packets are single-physical-account fill/spot/fee/borrow/repay/
+interest/reservation proposals. Cross-account or lifecycle/correction operations
+require their owning runtime, not a commitment label charging another account.
+
+Each optional residual mandate declares physical account, the existing Q121-06
+factor derivatives/unit, target and nonnegative tolerance. The same whole-value
+chain rule is scoped to that physical account and evaluated independently for
+actual and completion snapshots. Band membership is unavailable when delta is
+unavailable. A typed piecewise-constant reducer integrates absolute actual
+residual over economic time, retaining unknown intervals separately. It never
+integrates projected inventory as actual or crosses factor/numeraire identity.
+These fields implement the07 residual-band requirement, not a new Greek model.
+
 ## Liquidity And Planning
 
 Available already excludes reserved/locked funds. For each currency and horizon:
@@ -77,6 +90,17 @@ new currency shortfall, exceeding declared capacity or failing financial apply.
 No action may rely solely on a reduce-only label. No improving feasible action
 means STALLED; negative NAV remains unresolved, not reset to zero. Retry budget
 is explicit and does not recursively execute policy. Terminal obligations remain.
+
+Fees/releases are auxiliary: an executable action packet must contain its
+principal repayment/borrow/position/spot operation. A fee-only rebate is not a
+zero-capacity hedge. Reservation finalization validates the operation's physical
+owner even when its price PnL and fees are zero; foreign resources cannot be
+released by a metadata reference. Structurally invalid resource bindings are
+rejected atomically, consistently with existing nonzero-spend ownership checks.
+
+Borrow actions also cannot increase an initial-collateral deficit, even when
+they repair a due-currency shortfall while maintenance remains covered. This is
+new-credit admission, not a restriction on valid risk-reducing closes below IM.
 
 ## Cache, Numerical And Evidence Policy
 

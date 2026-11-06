@@ -153,11 +153,31 @@ fn evaluate(
                 action,
                 RiskActionDispositionV1::RejectedUnavailable,
                 Some(error),
-            ))
+            ));
         }
     };
     if preview.flags.unavailable {
         let mut result = rejected(action, RiskActionDispositionV1::RejectedUnavailable, None);
+        result.preview = Some(preview);
+        return Ok(result);
+    }
+    if action.kind == RiskActionKindV1::Borrow
+        && actual
+            .units
+            .iter()
+            .zip(&preview.units)
+            .any(|(before, after)| {
+                before
+                    .initial_shortfall
+                    .zip(after.initial_shortfall)
+                    .is_none_or(|(a, b)| b > a + tolerance(a, b))
+            })
+    {
+        let mut result = rejected(
+            action,
+            RiskActionDispositionV1::RejectedCredit,
+            Some(FinancialErrorV1::BorrowCapacity),
+        );
         result.preview = Some(preview);
         return Ok(result);
     }
@@ -269,6 +289,15 @@ fn packet_disposition(action: &RiskActionPacketV1) -> Option<RiskActionDispositi
         {
             return Some(RiskActionDispositionV1::RejectedCapacity);
         }
+    }
+    let has_primary_operation = action.operations.iter().any(|op| {
+        !matches!(
+            op.kind,
+            FinancialOperationKindV1::Fee { .. } | FinancialOperationKindV1::Release { .. }
+        )
+    });
+    if !has_primary_operation {
+        return Some(RiskActionDispositionV1::RejectedOperation);
     }
     if seen.len() != action.capacities.len() {
         return Some(RiskActionDispositionV1::RejectedCapacity);

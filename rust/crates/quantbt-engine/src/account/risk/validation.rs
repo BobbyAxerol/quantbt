@@ -134,6 +134,7 @@ pub fn validate_risk_request_v1(
             return invalid("risk commitment identity/charges");
         }
         validate_packet(&commitment.operations)?;
+        validate_commitment_owner(account, commitment)?;
         for operation in &commitment.operations {
             if !operation_ids.insert(operation.operation_id) {
                 return invalid("risk commitment operation identity");
@@ -177,6 +178,45 @@ pub fn validate_risk_request_v1(
             {
                 return invalid("risk credit terms");
             }
+        }
+    }
+    Ok(())
+}
+
+fn validate_commitment_owner(
+    account: &FinancialAccountV1,
+    packet: &RiskCommitmentV1,
+) -> FinancialResult<()> {
+    use FinancialOperationKindV1 as K;
+    for operation in &packet.operations {
+        let owner = match &operation.kind {
+            K::PositionFill { account, .. }
+            | K::SpotFill { account, .. }
+            | K::Fee { account }
+            | K::Borrow { account, .. }
+            | K::Repay { account, .. }
+            | K::PayInterest { account, .. } => *account,
+            K::Reserve(reservation) => reservation.account,
+            K::Release { id } => account
+                .state
+                .reservations
+                .get(id)
+                .map(|r| r.account)
+                .or_else(|| {
+                    packet.operations.iter().find_map(|op| match &op.kind {
+                        K::Reserve(r) if r.id == *id => Some(r.account),
+                        _ => None,
+                    })
+                })
+                .ok_or(FinancialErrorV1::InvalidReservation)?,
+            _ => {
+                return invalid(
+                    "unsupported risk commitment operation; lifecycle authority required",
+                );
+            }
+        };
+        if owner != packet.account {
+            return invalid("risk commitment physical account mismatch");
         }
     }
     Ok(())

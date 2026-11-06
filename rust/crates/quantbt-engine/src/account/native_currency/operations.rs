@@ -616,6 +616,9 @@ impl FinancialAccountV1 {
             },
             None => return Err(FinancialErrorV1::InvalidReservation),
         };
+        if reservation.account != physical {
+            return Err(FinancialErrorV1::InvalidReservation);
+        }
         let mut unique = BTreeSet::new();
         let mut funded_remainder = Vec::new();
         for required in &use_.required_remainder {
