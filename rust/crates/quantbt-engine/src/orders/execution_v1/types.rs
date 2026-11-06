@@ -143,6 +143,17 @@ pub enum OrderActionV1 {
         /// Tradable tick increment in immutable price-encoding counts.
         price_tick_multiple: i64,
     },
+    ConfigureLiquidity(crate::orders::liquidity_v1::LiquiditySpecV1),
+    Liquidity(crate::orders::liquidity_v1::LiquidityBookEventV1),
+    LiquidityMatch {
+        symbol: u32,
+    },
+    LiquidityPrint {
+        source_event_id: u64,
+    },
+    LiquidityFeedback {
+        source_event_id: u64,
+    },
     Submit(OrderCommandV1),
     CommandArrival(OrderCommandV1),
     Opportunity(OrderOpportunityV1),
@@ -182,17 +193,22 @@ impl OrderActionV1 {
             Self::Configure { .. }
             | Self::ConfigureFees { .. }
             | Self::Definition { .. }
+            | Self::ConfigureLiquidity(_)
+            | Self::Liquidity(_)
             | Self::Opportunity(_) => (Actor::Exchange, Phase::Observation),
             Self::Submit(_) | Self::Decision { .. } => (Actor::Client, Phase::Decision),
-            Self::Feedback { .. } | Self::AccountFeedback { .. } => {
-                (Actor::Client, Phase::Feedback)
-            }
+            Self::Feedback { .. }
+            | Self::AccountFeedback { .. }
+            | Self::LiquidityFeedback { .. } => (Actor::Client, Phase::Feedback),
             Self::CommandArrival(OrderCommandV1 {
                 kind: OrderCommandKindV1::Cancel { .. },
                 ..
             }) => (Actor::Exchange, Phase::CancelEffective),
             Self::CommandArrival(_) => (Actor::Exchange, Phase::CommandArrival),
-            Self::Match { .. } | Self::ObservedReport { .. } => (Actor::Exchange, Phase::Execution),
+            Self::Match { .. }
+            | Self::LiquidityMatch { .. }
+            | Self::LiquidityPrint { .. }
+            | Self::ObservedReport { .. } => (Actor::Exchange, Phase::Execution),
             Self::Expire { .. } => (Actor::Exchange, Phase::ExpiryBoundary),
         }
     }
@@ -289,6 +305,8 @@ pub struct OrderDecisionViewV1 {
     pub delivered_financial_reports: usize,
     pub received_reports: Vec<ReceivedOrderReportV1>,
     pub received_account_reports: Vec<ReceivedAccountReportV1>,
+    /// Source-only received depth; consumption overlay is never client-known.
+    pub known_liquidity: Vec<crate::orders::liquidity_v1::LiquidityLevelViewV1>,
 }
 
 /// A delivered native journal fact. Operation IDs identify the existing

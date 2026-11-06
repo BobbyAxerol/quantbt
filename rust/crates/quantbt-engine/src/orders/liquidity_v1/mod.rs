@@ -20,7 +20,9 @@ mod transaction;
 mod types;
 
 pub use book::LiquidityStateV1;
-pub use queue::{QueueStateV1, QueueTradeCursorV1, QueueTradePlanV1, QueueTradeStepPlanV1};
+pub use queue::{
+    QualifiedQueueTradeV1, QueueStateV1, QueueTradeCursorV1, QueueTradePlanV1, QueueTradeStepPlanV1,
+};
 pub use transaction::{LiquidityConsumptionPlanV1, commit_liquidity_and_queue_v1};
 pub use types::*;
 

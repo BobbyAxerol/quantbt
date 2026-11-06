@@ -1,14 +1,17 @@
 //! Order control extends the existing causal/financial session. No additional
 //! scheduler, cash book, venue service or callback-side matching loop.
 
-mod admission;
 mod account_feedback;
+mod admission;
 mod control;
+mod depth_fills;
 mod dispatch;
-mod emission;
 mod effective_rules;
+mod emission;
 mod fills;
 mod financial;
+mod liquidity;
+mod liquidity_queue;
 mod matching;
 mod metadata;
 mod observed;

@@ -189,7 +189,7 @@ impl CarrySessionV1 {
         Ok(())
     }
 
-    fn would_self_trade(&self, order: &NativeOrderV1) -> FinancialResult<bool> {
+    pub(super) fn would_self_trade(&self, order: &NativeOrderV1) -> FinancialResult<bool> {
         let state = self.order_execution.as_ref().expect("order owner");
         Ok(state
             .indexes

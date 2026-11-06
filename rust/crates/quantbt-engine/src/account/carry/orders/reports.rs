@@ -9,56 +9,77 @@ use quantbt_domain::ids::TimestampNs;
 use std::collections::BTreeMap;
 
 impl CarrySessionV1 {
-    /// Call with the final report BEFORE committing its financial transaction.
-    /// No intervening clock/report publication is permitted before publish.
-    /// This probes only clock metadata, never clones or projects the account.
+    /// Single-report compatibility wrapper over the complete packet preflight.
     pub(super) fn preflight_order_report(
         &self,
         cause: u64,
         report: &OrderReportV1,
     ) -> FinancialResult<()> {
+        self.preflight_order_reports(cause, std::slice::from_ref(report))
+    }
+
+    /// Call with the final ordered packet BEFORE committing its finances.
+    /// Publish the same sequence without intervening clock/report mutation.
+    /// Only touched report metadata and one clock probe are staged, not money,
+    /// orders or retained report history. Exact retries consume no capacity.
+    pub(super) fn preflight_order_reports(
+        &self,
+        cause: u64,
+        reports: &[OrderReportV1],
+    ) -> FinancialResult<()> {
         let order = self
             .order_execution
             .as_ref()
             .ok_or(FinancialErrorV1::InvalidInput("orders not configured"))?;
-        let mut report = report.clone();
-        if !order.prepare_report_metadata(cause, &mut report)? {
+        let mut cursor = OrderReportCursorV1::new(order, cause);
+        let mut next_event = order.next_event;
+        let mut nodes = Vec::new();
+        for input in reports {
+            let (new, report) = cursor.prepare(input)?;
+            if !new {
+                continue;
+            }
+            let id = next_event;
+            next_event = id
+                .checked_add(1)
+                .filter(|end| *end < (1 << 58))
+                .ok_or(FinancialErrorV1::Capacity)?;
+            let frontier = self.clock.frontier().ok_or(FinancialErrorV1::InvalidInput(
+                "missing order clock frontier",
+            ))?;
+            let at = TimestampNs(report.received_at);
+            if at < frontier.ts {
+                return Err(FinancialErrorV1::InvalidInput(
+                    "retrograde generated order event",
+                ));
+            }
+            // Publication schedules without dispatching between reports: every
+            // node uses this same real frontier, not the preceding receipt.
+            let microstep = if at == frontier.ts {
+                frontier
+                    .microstep
+                    .checked_add(1)
+                    .ok_or(FinancialErrorV1::Overflow)?
+            } else {
+                0
+            };
+            nodes.push(ClockEventV1 {
+                id: EventIdV1(id),
+                source: SourceIdV1((1 << 63) | id),
+                source_sequence: 0,
+                actor: ActorV1::Client,
+                times: report_times(&report),
+                at: ClockInstantV1 { ts: at, microstep },
+                phase: ClockPhaseV1::Feedback,
+                causes: vec![EventIdV1(cause)],
+            });
+        }
+        if nodes.is_empty() {
             return Ok(());
         }
-        let id = order.next_event;
-        id.checked_add(1)
-            .filter(|end| *end < (1 << 58))
-            .ok_or(FinancialErrorV1::Capacity)?;
-        let frontier = self.clock.frontier().ok_or(FinancialErrorV1::InvalidInput(
-            "missing order clock frontier",
-        ))?;
-        let at = TimestampNs(report.received_at);
-        if at < frontier.ts {
-            return Err(FinancialErrorV1::InvalidInput(
-                "retrograde generated order event",
-            ));
-        }
-        let microstep = if at == frontier.ts {
-            frontier
-                .microstep
-                .checked_add(1)
-                .ok_or(FinancialErrorV1::Overflow)?
-        } else {
-            0
-        };
-        let node = ClockEventV1 {
-            id: EventIdV1(id),
-            source: SourceIdV1((1 << 63) | id),
-            source_sequence: 0,
-            actor: ActorV1::Client,
-            times: report_times(&report),
-            at: ClockInstantV1 { ts: at, microstep },
-            phase: ClockPhaseV1::Feedback,
-            causes: vec![EventIdV1(cause)],
-        };
         self.clock
             .clone()
-            .schedule_generated_batch(ActorV1::Exchange, &[node])
+            .schedule_generated_batch(ActorV1::Exchange, &nodes)
             .map_err(|_| FinancialErrorV1::InvalidInput("generated order causal batch"))
     }
 
@@ -272,34 +293,16 @@ impl OrderExecutionStateV1 {
         cause: u64,
         report: &mut OrderReportV1,
     ) -> FinancialResult<bool> {
-        if report.report_id == 0 {
-            report.report_id = self.next_report;
-        }
-        if let Some(old) = self.reports.get(&report.report_id) {
-            report.fill_delta_lots = old.report.fill_delta_lots;
-            report.execution_detail_watermark = old.report.execution_detail_watermark;
-            return if old.report == *report && old.cause == cause {
-                Ok(false)
-            } else {
-                Err(FinancialErrorV1::DuplicateConflict)
-            };
-        }
-        if report.report_id != self.next_report {
-            return Err(FinancialErrorV1::InvalidInput("order report ID sequence"));
-        }
-        self.next_report
-            .checked_add(1)
-            .ok_or(FinancialErrorV1::Overflow)?;
-        self.generation
-            .checked_add(1)
-            .ok_or(FinancialErrorV1::Overflow)?;
-        let ids = self.report_ids_by_order.get(&report.order_id);
-        if self.reports.len() + self.account_reports.len()
-            >= self.profile.maximum_orders * self.profile.maximum_reports_per_order
-            || ids.is_some_and(|ids| ids.len() >= self.profile.maximum_reports_per_order)
-        {
-            return Err(FinancialErrorV1::Capacity);
-        }
+        let (new, normalized) = OrderReportCursorV1::new(self, cause).prepare(report)?;
+        *report = normalized;
+        Ok(new)
+    }
+
+    fn validate_report_metadata(
+        &self,
+        report: &mut OrderReportV1,
+        previous: Option<OrderReportMetadataV1<'_>>,
+    ) -> FinancialResult<()> {
         if report.order_id > i64::MAX as u64
             || report.available_at < report.economic_at
             || report.received_at < report.available_at
@@ -322,12 +325,6 @@ impl OrderExecutionStateV1 {
                 "order report identity/time/quantity",
             ));
         }
-        let previous = ids
-            .into_iter()
-            .flatten()
-            .rev()
-            .map(|id| &self.reports[id].report)
-            .find(|old| bound_identity(old));
         if !bound_identity(report) {
             if report.kind != OrderReportKindV1::Rejected
                 || report.actual_fill_lots != 0
@@ -342,10 +339,10 @@ impl OrderExecutionStateV1 {
             report.execution_detail_watermark = None;
         } else {
             if previous.is_some_and(|old| {
-                old.task_id != report.task_id
-                    || old.account != report.account
-                    || old.symbol != report.symbol
-                    || old.side != report.side
+                old.input.task_id != report.task_id
+                    || old.input.account != report.account
+                    || old.input.symbol != report.symbol
+                    || old.input.side != report.side
             }) {
                 return Err(FinancialErrorV1::InvalidInput(
                     "changed order report identity",
@@ -353,7 +350,7 @@ impl OrderExecutionStateV1 {
             }
             report.fill_delta_lots = report
                 .actual_fill_lots
-                .checked_sub(previous.map_or(0, |old| old.actual_fill_lots))
+                .checked_sub(previous.map_or(0, |old| old.input.actual_fill_lots))
                 .ok_or(FinancialErrorV1::Overflow)?;
             report.execution_detail_watermark = if matches!(
                 report.kind,
@@ -380,7 +377,142 @@ impl OrderExecutionStateV1 {
                 "order execution detail attribution",
             ));
         }
-        Ok(true)
+        Ok(())
+    }
+}
+
+#[derive(Clone, Copy)]
+struct OrderReportMetadataV1<'a> {
+    input: &'a OrderReportV1,
+    report_id: u64,
+    fill_delta_lots: i64,
+    execution_detail_watermark: Option<u64>,
+}
+
+impl<'a> OrderReportMetadataV1<'a> {
+    fn new(input: &'a OrderReportV1, normalized: &OrderReportV1) -> Self {
+        Self {
+            input,
+            report_id: normalized.report_id,
+            fill_delta_lots: normalized.fill_delta_lots,
+            execution_detail_watermark: normalized.execution_detail_watermark,
+        }
+    }
+
+    fn retry(self, cause: u64, old_cause: u64, report: &mut OrderReportV1) -> FinancialResult<()> {
+        report.fill_delta_lots = self.fill_delta_lots;
+        report.execution_detail_watermark = self.execution_detail_watermark;
+        let mut expected = self.input.clone();
+        expected.report_id = self.report_id;
+        expected.fill_delta_lots = self.fill_delta_lots;
+        expected.execution_detail_watermark = self.execution_detail_watermark;
+        if expected == *report && old_cause == cause {
+            Ok(())
+        } else {
+            Err(FinancialErrorV1::DuplicateConflict)
+        }
+    }
+}
+
+struct TouchedOrderReportsV1<'a> {
+    count: usize,
+    last_bound: Option<OrderReportMetadataV1<'a>>,
+}
+
+struct OrderReportCursorV1<'a> {
+    state: &'a OrderExecutionStateV1,
+    cause: u64,
+    next_report: u64,
+    generation: u64,
+    touched: BTreeMap<u64, TouchedOrderReportsV1<'a>>,
+    // Only this packet's inputs are borrowed, with publisher-assigned outputs.
+    // Retain earlier packet IDs for exact retries even after a later same-order
+    // report; full retained history and financial effects are never cloned.
+    staged: BTreeMap<u64, OrderReportMetadataV1<'a>>,
+}
+
+impl<'a> OrderReportCursorV1<'a> {
+    fn new(state: &'a OrderExecutionStateV1, cause: u64) -> Self {
+        Self {
+            state,
+            cause,
+            next_report: state.next_report,
+            generation: state.generation,
+            touched: BTreeMap::new(),
+            staged: BTreeMap::new(),
+        }
+    }
+
+    fn prepare(&mut self, input: &'a OrderReportV1) -> FinancialResult<(bool, OrderReportV1)> {
+        let mut report = input.clone();
+        if report.report_id == 0 {
+            report.report_id = self.next_report;
+        }
+        if let Some(old) = self.state.reports.get(&report.report_id) {
+            OrderReportMetadataV1::new(&old.report, &old.report).retry(
+                self.cause,
+                old.cause,
+                &mut report,
+            )?;
+            return Ok((false, report));
+        }
+        if let Some(old) = self.staged.get(&report.report_id) {
+            old.retry(self.cause, self.cause, &mut report)?;
+            return Ok((false, report));
+        }
+        if report.report_id != self.next_report {
+            return Err(FinancialErrorV1::InvalidInput("order report ID sequence"));
+        }
+        let next_report = self
+            .next_report
+            .checked_add(1)
+            .ok_or(FinancialErrorV1::Overflow)?;
+        let generation = self
+            .generation
+            .checked_add(1)
+            .ok_or(FinancialErrorV1::Overflow)?;
+        let ids = self.state.report_ids_by_order.get(&report.order_id);
+        let touched = self.touched.get(&report.order_id);
+        let count = touched.map_or_else(|| ids.map_or(0, Vec::len), |row| row.count);
+        let total = self
+            .state
+            .reports
+            .len()
+            .checked_add(self.state.account_reports.len())
+            .and_then(|count| count.checked_add(self.staged.len()))
+            .ok_or(FinancialErrorV1::Capacity)?;
+        if total >= self.state.profile.maximum_orders * self.state.profile.maximum_reports_per_order
+            || count >= self.state.profile.maximum_reports_per_order
+        {
+            return Err(FinancialErrorV1::Capacity);
+        }
+        let previous = match touched {
+            Some(row) => row.last_bound,
+            None => ids
+                .into_iter()
+                .flatten()
+                .rev()
+                .map(|id| &self.state.reports[id].report)
+                .find(|old| bound_identity(old))
+                .map(|old| OrderReportMetadataV1::new(old, old)),
+        };
+        self.state.validate_report_metadata(&mut report, previous)?;
+        let metadata = OrderReportMetadataV1::new(input, &report);
+        self.touched.insert(
+            report.order_id,
+            TouchedOrderReportsV1 {
+                count: count + 1,
+                last_bound: if bound_identity(&report) {
+                    Some(metadata)
+                } else {
+                    previous
+                },
+            },
+        );
+        self.staged.insert(report.report_id, metadata);
+        self.next_report = next_report;
+        self.generation = generation;
+        Ok((true, report))
     }
 }
 

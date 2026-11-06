@@ -84,7 +84,7 @@ pub(super) struct BarFact {
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct LiquidityStateV1 {
-    owner: u64,
+    pub(super) owner: u64,
     pub(super) spec: LiquiditySpecV1,
     pub(super) generation: u64,
     pub(super) counters: LiquidityCountersV1,

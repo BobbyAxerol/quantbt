@@ -76,10 +76,28 @@ pub(super) fn candidate_account(
     operations: &[FinancialOperationV1],
     at: i64,
 ) -> FinancialResult<AccountId> {
+    candidate_account_inner(account, operations, at, false)
+}
+
+pub(super) fn candidate_depth_account(
+    account: &FinancialAccountV1,
+    operations: &[FinancialOperationV1],
+    at: i64,
+) -> FinancialResult<AccountId> {
+    candidate_account_inner(account, operations, at, true)
+}
+
+fn candidate_account_inner(
+    account: &FinancialAccountV1,
+    operations: &[FinancialOperationV1],
+    at: i64,
+    allow_price_levels: bool,
+) -> FinancialResult<AccountId> {
     if operations.is_empty() || operations.len() > RISK_MAX_PACKET_OPERATIONS_V1 {
         return Err(FinancialErrorV1::Capacity);
     }
     let mut principal = None;
+    let mut principal_shape = None;
     let mut ids = BTreeSet::new();
     for operation in operations {
         if operation.available_at != at || operation.economic_at > at {
@@ -90,12 +108,36 @@ pub(super) fn candidate_account(
         {
             return Err(FinancialErrorV1::DuplicateConflict);
         }
-        if let FinancialOperationKindV1::PositionFill { account, .. }
-        | FinancialOperationKindV1::SpotFill { account, .. } = operation.kind
-        {
-            if principal.replace(account).is_some() {
-                return invalid("order risk supports one principal fill per packet");
+        let shape = match operation.kind {
+            FinancialOperationKindV1::PositionFill {
+                account,
+                instrument,
+                lots,
+                ..
+            } => Some((account, 1_u8, u32::from(instrument.0), 0_u32, lots.signum())),
+            FinancialOperationKindV1::SpotFill {
+                account,
+                base,
+                quote,
+                base_count,
+                ..
+            } => Some((
+                account,
+                0_u8,
+                u32::from(base.0),
+                u32::from(quote.0),
+                base_count.signum(),
+            )),
+            _ => None,
+        };
+        if let Some(shape) = shape {
+            if principal.is_some() && (!allow_price_levels || principal_shape != Some(shape)) {
+                return invalid(
+                    "order risk packet needs one same-side principal across price levels",
+                );
             }
+            principal = Some(shape.0);
+            principal_shape = Some(shape);
         }
     }
     let physical = principal.ok_or(FinancialErrorV1::InvalidInput(

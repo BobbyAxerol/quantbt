@@ -1,0 +1,263 @@
+//! Native reconstruction and causal source projections over the shared order
+//! owner. A received book is a source-only view, never a second execution book.
+use super::metadata::*;
+use crate::{
+    account::{carry::*, native_currency::*},
+    orders::{execution_v1::*, liquidity_v1::*},
+    session::causal_clock::ActorV1,
+};
+
+impl CarrySessionV1 {
+    pub(super) fn configure_liquidity(&mut self, spec: &LiquiditySpecV1) -> FinancialResult<()> {
+        let state = self
+            .order_execution
+            .as_mut()
+            .ok_or(FinancialErrorV1::InvalidInput("orders not configured"))?;
+        if state.liquidity.is_some()
+            || !state.commands.is_empty()
+            || !state.current_liquidity.is_empty()
+        {
+            return Err(FinancialErrorV1::InvalidInput(
+                "liquidity configuration lifetime",
+            ));
+        }
+        let book = LiquidityStateV1::new(spec.clone())?;
+        state.received_liquidity = Some(LiquidityStateV1::new(spec.clone())?);
+        state.liquidity = Some(book);
+        Ok(())
+    }
+
+    pub(super) fn process_liquidity(
+        &mut self,
+        event: &CarryEventV1,
+        row: &LiquidityBookEventV1,
+    ) -> FinancialResult<()> {
+        let state = self
+            .order_execution
+            .as_ref()
+            .ok_or(FinancialErrorV1::InvalidInput("orders not configured"))?;
+        if !state.bindings.contains_key(&row.symbol) {
+            return Err(FinancialErrorV1::InvalidInput("liquidity symbol binding"));
+        }
+        let mut book = state
+            .liquidity
+            .clone()
+            .ok_or(FinancialErrorV1::InvalidInput("liquidity not configured"))?;
+        let applied = book.apply(row, event.available_at)?;
+        let mut queue = state.liquidity_queue.clone();
+        if applied == LiquidityApplyV1::Gap {
+            queue.invalidate(row.symbol, event.available_at)?;
+        }
+        if applied == LiquidityApplyV1::Applied
+            && matches!(row.kind, LiquidityEventKindV1::Snapshot { reset: true })
+        {
+            let estimates = row.levels.clone();
+            // A reset may not manufacture zero ahead at a truncated/unknown
+            // working price. Such orders remain invalid until supported.
+            for order in queue
+                .orders()?
+                .into_iter()
+                .filter(|order| order.symbol == row.symbol)
+            {
+                if !estimates
+                    .iter()
+                    .any(|level| level.side == order.side && level.price_ticks == order.price_ticks)
+                {
+                    // Drop the unsupported estimate, NOT the real order/reserve.
+                    queue.cancel(order.order_id, event.available_at)?;
+                }
+            }
+            queue.reset_symbol(row.symbol, row.epoch, &estimates, event.available_at)?;
+        }
+        let print = if applied == LiquidityApplyV1::Applied
+            && matches!(row.kind, LiquidityEventKindV1::Trade { .. })
+        {
+            Some(queue.qualify_trade(&book, row, event.available_at)?)
+        } else {
+            None
+        };
+        let mut times = event_times(event);
+        times.economic = times.available;
+        self.schedule_order_actions(
+            ActorV1::Exchange,
+            event.event_id,
+            vec![
+                (
+                    OrderActionV1::LiquidityFeedback {
+                        source_event_id: event.event_id,
+                    },
+                    event_times(event),
+                ),
+                (
+                    if print.is_some() {
+                        OrderActionV1::LiquidityPrint {
+                            source_event_id: event.event_id,
+                        }
+                    } else {
+                        OrderActionV1::LiquidityMatch { symbol: row.symbol }
+                    },
+                    times,
+                ),
+            ],
+        )?;
+        let state = self.order_execution.as_mut().expect("orders");
+        state.liquidity = Some(book);
+        state.liquidity_queue = queue;
+        if let Some(print) = print {
+            state.liquidity_prints.insert(event.event_id, print);
+        }
+        Ok(())
+    }
+
+    pub(super) fn receive_liquidity(
+        &mut self,
+        event: &CarryEventV1,
+        source_event_id: u64,
+    ) -> FinancialResult<()> {
+        let source = self
+            .economic
+            .get(&source_event_id)
+            .ok_or(FinancialErrorV1::InvalidInput("liquidity source event"))?;
+        let CarryActionV1::Order(OrderActionV1::Liquidity(row)) = &source.action else {
+            return Err(FinancialErrorV1::InvalidInput(
+                "liquidity receipt source kind",
+            ));
+        };
+        if (source.economic_at, source.available_at, source.received_at)
+            != (event.economic_at, event.available_at, event.received_at)
+        {
+            return Err(FinancialErrorV1::DuplicateConflict);
+        }
+        self.order_execution
+            .as_mut()
+            .expect("orders")
+            .received_liquidity
+            .as_mut()
+            .expect("book projection")
+            .apply(row, source.available_at)?;
+        Ok(())
+    }
+
+    pub(super) fn book_would_take(&self, order: &NativeOrderV1, at: i64) -> FinancialResult<bool> {
+        let Some(book) = self
+            .order_execution
+            .as_ref()
+            .and_then(|state| state.liquidity.as_ref())
+        else {
+            return Ok(false);
+        };
+        Ok(book
+            .levels_for(order.place.symbol, order.place.side, limit(order), at)
+            .is_ok_and(|rows| !rows.is_empty()))
+    }
+
+    pub(super) fn match_liquidity(
+        &mut self,
+        event: &CarryEventV1,
+        symbol: u32,
+    ) -> FinancialResult<()> {
+        let state = self
+            .order_execution
+            .as_ref()
+            .ok_or(FinancialErrorV1::InvalidInput("orders not configured"))?;
+        let handles = state.indexes.active_priority_handles();
+        for handle in handles {
+            let Some(order) = self
+                .order_execution
+                .as_ref()
+                .expect("orders")
+                .orders
+                .get(handle)
+                .cloned()
+            else {
+                continue;
+            };
+            if order.place.symbol != symbol {
+                continue;
+            }
+            let state = self.order_execution.as_mut().expect("orders");
+            let arrival = state.liquidity_arrivals.remove(&order.place.order_id);
+            let bar = state
+                .liquidity
+                .as_ref()
+                .expect("book")
+                .symbol_view(symbol)
+                .and_then(|source| source.bar);
+            if let Some(bar) = bar {
+                if state
+                    .liquidity_arrived_at
+                    .get(&order.place.order_id)
+                    .is_none_or(|at| *at >= bar.close_at)
+                {
+                    if matches!(
+                        order.place.tif,
+                        OrderTimeInForceV1::Ioc | OrderTimeInForceV1::Fok
+                    ) {
+                        self.terminate_order(
+                            event,
+                            order.place.order_id,
+                            "ORDER_NOT_ELIGIBLE_BEFORE_BAR_CLOSE",
+                        )?;
+                    }
+                    continue;
+                }
+            } else if matches!(order.place.style, OrderStyleV1::Limit { .. }) && !arrival {
+                self.rest_liquidity_order(event, &order)?;
+                continue;
+            }
+            let levels = self
+                .order_execution
+                .as_ref()
+                .expect("orders")
+                .liquidity
+                .as_ref()
+                .expect("book")
+                .levels_for(symbol, order.place.side, limit(&order), event.available_at);
+            // Invalid/unknown/stale is unavailable, not infinite liquidity. A
+            // resting GTC survives, while IOC/FOK cannot wait for a future book.
+            let levels = match levels {
+                Ok(levels) => levels,
+                Err(FinancialErrorV1::InvalidInput(_)) => Vec::new(),
+                Err(error) => return Err(error),
+            };
+            let immediate = matches!(
+                order.place.tif,
+                OrderTimeInForceV1::Ioc | OrderTimeInForceV1::Fok
+            );
+            if order.place.post_only || levels.is_empty() {
+                if immediate {
+                    self.terminate_order(
+                        event,
+                        order.place.order_id,
+                        "NO_ELIGIBLE_IMMEDIATE_LIQUIDITY",
+                    )?;
+                } else {
+                    self.rest_liquidity_order(event, &order)?;
+                }
+                continue;
+            }
+            if self.would_self_trade(&order)? {
+                self.terminate_order(event, order.place.order_id, "STP_CANCEL_TAKER")?;
+                continue;
+            }
+            self.fill_depth_order(
+                event,
+                handle,
+                order.clone(),
+                &levels,
+                OrderLiquidityRoleV1::Taker,
+                true,
+            )?;
+            let (_, next) = self.order_snapshot(order.place.order_id)?;
+            self.rest_liquidity_order(event, &next)?;
+        }
+        Ok(())
+    }
+}
+
+fn limit(order: &NativeOrderV1) -> Option<i64> {
+    match order.place.style {
+        OrderStyleV1::Market => None,
+        OrderStyleV1::Limit { price_ticks } => Some(price_ticks),
+    }
+}

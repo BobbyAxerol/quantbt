@@ -43,6 +43,16 @@ pub struct OrderExecutionOutputV1 {
     pub delivered_account_report_count: usize,
     pub account_reports: Option<Vec<(ReceivedAccountReportV1, bool)>>,
     pub callback_failed: bool,
+    pub liquidity: Option<LiquidityExecutionOutputV1>,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct LiquidityExecutionOutputV1 {
+    pub spec: crate::orders::liquidity_v1::LiquiditySpecV1,
+    pub counters: crate::orders::liquidity_v1::LiquidityCountersV1,
+    pub queue_counters: crate::orders::liquidity_v1::QueueCountersV1,
+    pub levels: Option<Vec<crate::orders::liquidity_v1::LiquidityLevelViewV1>>,
+    pub queue: Option<Vec<crate::orders::liquidity_v1::QueueOrderViewV1>>,
 }
 
 impl OrderExecutionStateV1 {
@@ -50,6 +60,7 @@ impl OrderExecutionStateV1 {
         &self,
         account: &FinancialAccountV1,
         retention: FinancialRetentionV1,
+        as_of: i64,
     ) -> FinancialResult<OrderExecutionOutputV1> {
         if account.owner != self.owner {
             return Err(FinancialErrorV1::StalePreview);
@@ -122,6 +133,24 @@ impl OrderExecutionStateV1 {
                     .collect()
             }),
             callback_failed: self.callback_failed,
+            liquidity: self
+                .liquidity
+                .as_ref()
+                .map(|book| {
+                    Ok::<_, FinancialErrorV1>(LiquidityExecutionOutputV1 {
+                        spec: book.spec().clone(),
+                        counters: book.counters(),
+                        queue_counters: self.liquidity_queue.counters(),
+                        levels: (retention == FinancialRetentionV1::Audit)
+                            .then(|| book.snapshots_at(as_of)),
+                        queue: if retention == FinancialRetentionV1::Audit {
+                            Some(self.liquidity_queue.orders()?)
+                        } else {
+                            None
+                        },
+                    })
+                })
+                .transpose()?,
         })
     }
 }

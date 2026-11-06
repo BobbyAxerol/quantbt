@@ -226,6 +226,30 @@ impl CarrySessionV1 {
         state: &mut CarryStateV1,
         op: &FinancialOperationV1,
     ) -> FinancialResult<()> {
+        let before = if let FinancialOperationKindV1::PositionFill {
+            account,
+            instrument,
+            ..
+        } = op.kind
+        {
+            self.account
+                .state()
+                .positions
+                .get(&(account, instrument))
+                .copied()
+                .unwrap_or_default()
+        } else {
+            FinancialPositionV1::default()
+        };
+        self.update_trade_basis_from_position(state, op, before)
+    }
+
+    pub(crate) fn update_trade_basis_from_position(
+        &self,
+        state: &mut CarryStateV1,
+        op: &FinancialOperationV1,
+        old: FinancialPositionV1,
+    ) -> FinancialResult<()> {
         if let FinancialOperationKindV1::PositionFill {
             account,
             instrument,
@@ -235,13 +259,6 @@ impl CarrySessionV1 {
             && state.products.managed.contains(&instrument)
         {
             let key = (account, instrument);
-            let old = self
-                .account
-                .state()
-                .positions
-                .get(&key)
-                .copied()
-                .unwrap_or_default();
             let d = &self.account.plan.instruments[instrument.0 as usize];
             let basis = state
                 .products

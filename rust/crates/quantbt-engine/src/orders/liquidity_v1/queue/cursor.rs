@@ -12,6 +12,7 @@ pub struct QueueTradeCursorV1 {
     remaining_lots: i64,
     priority_cutoff: u64,
     closed: bool,
+    qualified: Option<QualifiedQueueTradeV1>,
 }
 
 impl QueueTradeCursorV1 {
@@ -42,8 +43,32 @@ impl QueueTradeCursorV1 {
     pub fn known_at(&self) -> i64 {
         self.known_at
     }
+    /// Fixed source eligibility time; known_at() is the execution/cancel clock.
+    pub fn source_known_at(&self) -> i64 {
+        self.qualified
+            .as_ref()
+            .map_or(self.known_at, |token| token.source_known_at)
+    }
     pub fn is_closed(&self) -> bool {
         self.closed
+    }
+
+    pub(super) fn from_qualified(token: &QualifiedQueueTradeV1, execution_at: i64) -> Self {
+        Self {
+            event: Arc::clone(&token.event),
+            trade_id: token.trade_id,
+            fact: token.fact.clone(),
+            known_at: execution_at,
+            remaining_lots: token.fact.lots,
+            priority_cutoff: token.priority_cutoff,
+            closed: false,
+            qualified: Some(token.clone()),
+        }
+    }
+
+    fn eligible(&self, entry: &Segment) -> bool {
+        matches!(entry, Segment::Own { priority, known_at, .. }
+            if *priority < self.priority_cutoff && *known_at <= self.source_known_at())
     }
 }
 
@@ -76,7 +101,8 @@ impl QueueStateV1 {
     /// Opens ONE print globally. This registers identity/budget only: no external
     /// estimate or own quantity is consumed until commit_step. Reopening the
     /// active exact print returns its CURRENT cursor; a closed retry is a no-op.
-    /// The caller must finish/invalidate this print before advancing source data.
+    /// This API stays strict-current; deferred dispatch uses qualify_trade and
+    /// begin_qualified_trade instead.
     pub fn begin_trade(
         &mut self,
         book: &LiquidityStateV1,
@@ -84,31 +110,44 @@ impl QueueStateV1 {
         known_at: i64,
     ) -> FinancialResult<QueueTradeCursorV1> {
         let (trade_id, fact) = super::trade::current_print(book, event, known_at)?;
-        if let Some(cursor) = &self.active_cursor {
-            return if cursor.event.as_ref() == event && cursor.known_at == known_at {
-                Ok(cursor.clone())
+        self.open_cursor(QueueTradeCursorV1 {
+            event: Arc::new(event.clone()),
+            trade_id,
+            remaining_lots: fact.lots,
+            fact,
+            known_at,
+            priority_cutoff: self.next_priority,
+            closed: false,
+            qualified: None,
+        })
+    }
+
+    pub(super) fn open_cursor(
+        &mut self,
+        mut cursor: QueueTradeCursorV1,
+    ) -> FinancialResult<QueueTradeCursorV1> {
+        if let Some(active) = &self.active_cursor {
+            return if active.event.as_ref() == cursor.event.as_ref()
+                && active.known_at == cursor.known_at
+                && active.priority_cutoff == cursor.priority_cutoff
+                && active.qualified == cursor.qualified
+            {
+                Ok(active.clone())
             } else {
                 invalid("another print cursor is active")
             };
         }
-        let key = (event.symbol, event.epoch, trade_id);
+        let key = (cursor.symbol(), cursor.epoch(), cursor.trade_id);
         let duplicate = if let Some(previous) = self.prints.get(&key) {
-            if previous != &fact {
+            if previous != &cursor.fact {
                 return Err(FinancialErrorV1::DuplicateConflict);
             }
             true
         } else {
             false
         };
-        let cursor = QueueTradeCursorV1 {
-            event: Arc::new(event.clone()),
-            trade_id,
-            remaining_lots: if duplicate { 0 } else { fact.lots },
-            fact,
-            known_at,
-            priority_cutoff: self.next_priority,
-            closed: duplicate,
-        };
+        cursor.remaining_lots = if duplicate { 0 } else { cursor.fact.lots };
+        cursor.closed = duplicate;
         if duplicate {
             return Ok(cursor);
         }
@@ -116,7 +155,7 @@ impl QueueStateV1 {
             return Err(FinancialErrorV1::Capacity);
         }
         let mut next = self.clone();
-        next.advance_source(event.symbol, event.epoch, known_at)?;
+        next.advance_source(cursor.symbol(), cursor.epoch(), cursor.known_at)?;
         next.active_cursor = Some(cursor.clone());
         increment(&mut next.counters.trades, 1)?;
         increment(&mut next.generation, 1)?;
@@ -132,7 +171,11 @@ impl QueueStateV1 {
         book: &LiquidityStateV1,
         cursor: &QueueTradeCursorV1,
     ) -> FinancialResult<QueueTradeStepPlanV1> {
-        super::trade::current_print(book, cursor.event.as_ref(), cursor.known_at)?;
+        if let Some(token) = &cursor.qualified {
+            token.validate(book, cursor.known_at)?;
+        } else {
+            super::trade::current_print(book, cursor.event.as_ref(), cursor.known_at)?;
+        }
         if cursor.closed {
             let key = (cursor.symbol(), cursor.epoch(), cursor.trade_id);
             if self.active_cursor.is_some() || self.prints.get(&key) != Some(&cursor.fact) {
@@ -183,6 +226,13 @@ impl QueueStateV1 {
             .clone()
             .ok_or(FinancialErrorV1::StalePreview)?;
         let key = (cursor.symbol(), -cursor.fact.side, cursor.fact.price);
+        if !self
+            .groups
+            .get(&key)
+            .is_some_and(|group| group.iter().any(|entry| cursor.eligible(entry)))
+        {
+            return Ok((None, self.close_active_cursor()?));
+        }
         let mut grant = None;
         if let Some(mut group) = self.groups.remove(&key) {
             while cursor.remaining_lots > 0 {
@@ -214,7 +264,8 @@ impl QueueStateV1 {
                         priority,
                         known_at,
                     } => {
-                        if priority >= cursor.priority_cutoff || known_at > cursor.known_at {
+                        if priority >= cursor.priority_cutoff || known_at > cursor.source_known_at()
+                        {
                             group.push_front(Segment::Own {
                                 id,
                                 lots,
@@ -264,12 +315,10 @@ impl QueueStateV1 {
                 self.groups.insert(key, group);
             }
         }
-        let has_eligible_own = self.groups.get(&key).is_some_and(|group| {
-            group.iter().any(|entry| {
-                matches!(entry, Segment::Own { priority, known_at, .. }
-                if *priority < cursor.priority_cutoff && *known_at <= cursor.known_at)
-            })
-        });
+        let has_eligible_own = self
+            .groups
+            .get(&key)
+            .is_some_and(|group| group.iter().any(|entry| cursor.eligible(entry)));
         self.active_cursor = Some(cursor.clone());
         if cursor.remaining_lots == 0 || !has_eligible_own {
             cursor = self.close_active_cursor()?;

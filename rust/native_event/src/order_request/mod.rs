@@ -13,6 +13,7 @@
 mod commands;
 mod guards;
 mod limits;
+mod liquidity;
 mod model;
 mod parse;
 mod rules;
@@ -138,6 +139,19 @@ pub(crate) fn merge(
     let decisions = rows(&bundle, "decision_times", limits.maximum_events)?;
     let fee_profiles = rows(&bundle, "fee_profiles", 16)?;
     let definitions = rows(&bundle, "definition_events", 4096)?;
+    let liquidity_bundle =
+        optional_attr(&bundle, "liquidity_bundle")?.filter(|value| !value.is_none());
+    let liquidity_rows = match &liquidity_bundle {
+        Some(value) => {
+            if unsigned(value, "schema_version")? != 1 || !opportunities.is_empty() {
+                return Err(error(
+                    "unsupported liquidity schema or mixed opportunity budgets",
+                ));
+            }
+            Some(rows(value, "events", 100_000)?)
+        }
+        None => None,
+    };
     limits.input_size(&[
         native.operations.len(),
         carry.as_ref().map_or(0, |bundle| bundle.events.len()),
@@ -147,6 +161,7 @@ pub(crate) fn merge(
         decisions.len(),
         fee_profiles.len(),
         definitions.len(),
+        liquidity_rows.as_ref().map_or(0, |value| value.len() + 1),
     ])?;
     let started_at = signed(&bundle, "started_at")?;
     guards::external_inputs(native, risk, carry.as_ref(), started_at)?;
@@ -163,6 +178,14 @@ pub(crate) fn merge(
             risk: risk.map(|request| Box::new(request.clone())),
         },
     ));
+    const LIQUIDITY_SETUP_ID: u64 = SETUP_ID + (1 << 54);
+    if let Some(value) = &liquidity_bundle {
+        added.push(internal(
+            LIQUIDITY_SETUP_ID,
+            started_at,
+            OrderActionV1::ConfigureLiquidity(liquidity::spec(&value.getattr("profile")?)?),
+        ));
+    }
     for (index, row) in fee_profiles.iter().enumerate() {
         // High setup subrange leaves existing decision IDs stable. The shared
         // setup cause still orders configuration before any command arrival.
@@ -188,6 +211,11 @@ pub(crate) fn merge(
         let action = OrderActionV1::Opportunity(commands::opportunity(&row)?);
         added.push(external(&row, action, started_at, limits)?);
     }
+    if let Some(values) = liquidity_rows {
+        for row in values.iter() {
+            added.push(external(&row, liquidity::event(&row)?, started_at, limits)?);
+        }
+    }
     for (index, value) in decisions.iter().enumerate() {
         let at = integer(&value, "decision_times item")?;
         if at < started_at {
@@ -202,6 +230,13 @@ pub(crate) fn merge(
             at,
             OrderActionV1::Decision { decision_id: id },
         ));
+    }
+    if liquidity_bundle.is_some() {
+        for event in &mut added {
+            if event.event_id != SETUP_ID && event.event_id != LIQUIDITY_SETUP_ID {
+                event.causes.push(LIQUIDITY_SETUP_ID);
+            }
+        }
     }
     guards::combined(native, carry.as_ref(), &added, limits)?;
     let target = carry.get_or_insert_with(|| CarryBundleV1 {

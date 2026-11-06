@@ -58,6 +58,15 @@ impl CarrySessionV1 {
                 order.paused_for_callback = self.order_callbacks;
             }
             OrderActionV1::CommandArrival(command) => self.order_command_arrival(event, command)?,
+            OrderActionV1::ConfigureLiquidity(spec) => self.configure_liquidity(spec)?,
+            OrderActionV1::Liquidity(book) => self.process_liquidity(event, book)?,
+            OrderActionV1::LiquidityMatch { symbol } => self.match_liquidity(event, *symbol)?,
+            OrderActionV1::LiquidityPrint { source_event_id } => {
+                self.execute_liquidity_print(event, *source_event_id)?
+            }
+            OrderActionV1::LiquidityFeedback { source_event_id } => {
+                self.receive_liquidity(event, *source_event_id)?
+            }
             OrderActionV1::Opportunity(opportunity) => {
                 self.order_opportunity(event, opportunity)?
             }

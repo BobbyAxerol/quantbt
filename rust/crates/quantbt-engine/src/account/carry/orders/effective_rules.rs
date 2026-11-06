@@ -59,10 +59,19 @@ impl CarrySessionV1 {
         &self,
         order: &NativeOrderV1,
     ) -> FinancialResult<OrderInstrumentBindingV1> {
+        self.order_binding_with_volume(order, None)
+    }
+
+    pub(super) fn order_binding_with_volume(
+        &self,
+        order: &NativeOrderV1,
+        staged_volume: Option<&CommittedFeeVolumeV1>,
+    ) -> FinancialResult<OrderInstrumentBindingV1> {
         let mut binding = self.order_binding(order)?.clone();
         let currency = self.order_quote_currency(&binding)?;
         let state = self.order_execution.as_ref().expect("order owner");
         if let Some((rules, volume)) = state.fee_rules.get(&(order.place.account, currency)) {
+            let volume = staged_volume.unwrap_or(volume);
             let times = self.dispatch_times.ok_or(FinancialErrorV1::InvalidInput(
                 "missing fee execution frontier",
             ))?;
@@ -96,7 +105,7 @@ impl CarrySessionV1 {
         Ok(binding)
     }
 
-    fn order_quote_currency(
+    pub(super) fn order_quote_currency(
         &self,
         binding: &OrderInstrumentBindingV1,
     ) -> FinancialResult<CurrencyId> {

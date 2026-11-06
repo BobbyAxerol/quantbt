@@ -339,7 +339,7 @@ impl CarrySessionV1 {
     pub fn finish_report(&self) -> CarryReportV1 {
         let mut report = self.report.clone();
         if let Some(orders) = &self.order_execution {
-            match orders.output(&self.account, self.retention) {
+            match orders.output(&self.account, self.retention, self.frame.as_of) {
                 Ok(output) => report.order_execution = Some(output),
                 Err(error) => report.outstanding.push(format!("order output unavailable: {error}")),
             }

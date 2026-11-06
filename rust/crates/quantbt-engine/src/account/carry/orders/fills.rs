@@ -169,6 +169,7 @@ impl CarrySessionV1 {
             "IMMEDIATE_REMAINDER_CANCELED"
         });
         let report = self.fill_report(event, &next, opportunity, &actual_fees, terminal_reason)?;
+        self.preflight_order_install(1, operations.len())?;
         self.preflight_order_report(event.event_id, &report)?;
         let next_volume = self.prepare_fee_volume(&old, amounts.notional_count)?;
         // No liquidity, order or money changes until all native accounting
@@ -234,6 +235,7 @@ impl CarrySessionV1 {
         }
         let (packet, count) = self.prepare_order_reservation(&old, &mut next, event)?;
         let report = self.terminal_report(event, &next, expired, reason)?;
+        self.preflight_order_install(1, count)?;
         self.preflight_order_report(event.event_id, &report)?;
         let effects = self.commit_order_financial(packet)?;
         self.consume_order_operations(count)?;

@@ -3,6 +3,7 @@ use crate::account::native_currency::FinancialErrorV1;
 
 mod book_oracles;
 mod cursor_oracles;
+mod qualified_oracles;
 mod queue_oracles;
 mod retained_bounds;
 mod transactions;

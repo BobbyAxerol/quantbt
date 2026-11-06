@@ -18,6 +18,25 @@ impl CarrySessionV1 {
         operations: &[FinancialOperationV1],
         at: i64,
     ) -> FinancialResult<()> {
+        self.check_order_risk_inner(candidate, operations, at, false)
+    }
+
+    pub(super) fn check_depth_order_risk(
+        &self,
+        candidate: &NativeOrderV1,
+        operations: &[FinancialOperationV1],
+        at: i64,
+    ) -> FinancialResult<()> {
+        self.check_order_risk_inner(candidate, operations, at, true)
+    }
+
+    fn check_order_risk_inner(
+        &self,
+        candidate: &NativeOrderV1,
+        operations: &[FinancialOperationV1],
+        at: i64,
+        allow_price_levels: bool,
+    ) -> FinancialResult<()> {
         if self.poisoned {
             return Err(FinancialErrorV1::Poisoned);
         }
@@ -32,7 +51,11 @@ impl CarrySessionV1 {
         }
         let excluded_order_id = Some(candidate.place.order_id);
         let operations = candidate_operations(&self.account, candidate, operations)?;
-        let physical = candidate_account(&self.account, &operations, at)?;
+        let physical = if allow_price_levels {
+            candidate_depth_account(&self.account, &operations, at)?
+        } else {
+            candidate_account(&self.account, &operations, at)?
+        };
         if physical != candidate.place.account {
             return invalid("order risk candidate physical account mismatch");
         }
@@ -42,6 +65,7 @@ impl CarrySessionV1 {
         let Some(template) = orders.risk.as_deref() else {
             // No margin proxy or display-FX buying power for an unconfigured
             // account. An isolated native-funded close needs no margin formula.
+            let mut projected_closes = std::collections::BTreeMap::new();
             for operation in &operations {
                 if let FinancialOperationKindV1::PositionFill {
                     account,
@@ -50,15 +74,25 @@ impl CarrySessionV1 {
                     ..
                 } = operation.kind
                 {
-                    let before = self
+                    let original = self
                         .account
                         .state()
                         .positions
                         .get(&(account, instrument))
                         .map_or(0, |position| position.lots);
-                    if !strict_close(before, i128::from(before) + i128::from(lots)) {
+                    let before = projected_closes
+                        .get(&(account, instrument))
+                        .copied()
+                        .unwrap_or(i128::from(original));
+                    let after = before
+                        .checked_add(i128::from(lots))
+                        .ok_or(FinancialErrorV1::Overflow)?;
+                    let before_count =
+                        i64::try_from(before).map_err(|_| FinancialErrorV1::Overflow)?;
+                    if !strict_close(before_count, after) {
                         return invalid("position-risk-increasing order requires configured risk");
                     }
+                    projected_closes.insert((account, instrument), after);
                     for handle in orders.indexes.active_priority_iter() {
                         let pending = orders
                             .orders
@@ -243,7 +277,9 @@ mod request;
 
 use completion::{ReduceOnlyCompletion, check_reduce_only_completions, completion};
 use policy::{check_transition, strict_close};
-use request::{candidate_account, candidate_operations, order_risk_request};
+use request::{
+    candidate_account, candidate_depth_account, candidate_operations, order_risk_request,
+};
 
 #[cfg(test)]
 mod test_support;

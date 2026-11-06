@@ -6,6 +6,27 @@ use crate::{
 use quantbt_domain::ids::{ExternalOrderId, OrderHandle, SymbolId, TimestampNs};
 
 impl CarrySessionV1 {
+    pub(super) fn preflight_order_install(
+        &self,
+        reports: usize,
+        operations: usize,
+    ) -> FinancialResult<()> {
+        let state = self
+            .order_execution
+            .as_ref()
+            .ok_or(FinancialErrorV1::InvalidInput("orders not configured"))?;
+        state
+            .generation
+            .checked_add(reports as u64)
+            .and_then(|value| value.checked_add(1))
+            .ok_or(FinancialErrorV1::Overflow)?;
+        state
+            .next_operation
+            .checked_add(operations as u64)
+            .filter(|end| *end < (1 << 62))
+            .ok_or(FinancialErrorV1::Capacity)?;
+        Ok(())
+    }
     pub(super) fn order_snapshot(&self, id: u64) -> FinancialResult<(OrderHandle, NativeOrderV1)> {
         let state = self
             .order_execution
@@ -30,6 +51,7 @@ impl CarrySessionV1 {
         handle: OrderHandle,
         order: NativeOrderV1,
     ) -> FinancialResult<()> {
+        let at = self.dispatch_times.map(|times| times.available.0);
         let state = self
             .order_execution
             .as_mut()
@@ -41,6 +63,11 @@ impl CarrySessionV1 {
             .generation
             .checked_add(1)
             .ok_or(FinancialErrorV1::Overflow)?;
+        if !order.lifecycle.lifecycle().is_working() {
+            if let Some(at) = at {
+                state.liquidity_queue.cancel(order.place.order_id, at)?;
+            }
+        }
         state.indexes.remove(handle);
         state.indexes.insert(
             handle,
@@ -67,7 +94,19 @@ impl CarrySessionV1 {
     ) -> FinancialResult<crate::orders::lifecycle_v1::EconomicOrdinalV1> {
         u64::try_from(self.clock.dispatched_count())
             .ok()
-            .and_then(|n| n.checked_mul(4))
+            .and_then(|n| {
+                n.checked_mul(
+                    if self
+                        .order_execution
+                        .as_ref()
+                        .is_some_and(|order| order.liquidity.is_some())
+                    {
+                        4096
+                    } else {
+                        4
+                    },
+                )
+            })
             .map(crate::orders::lifecycle_v1::EconomicOrdinalV1)
             .ok_or(FinancialErrorV1::Overflow)
     }

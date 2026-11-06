@@ -16,6 +16,7 @@ use quantbt_engine::orders::execution_v1::{ORDER_EXECUTION_SCHEMA_V1, OrderDecis
 /// Received quantities remain masked when execution details have not arrived.
 #[pyclass(frozen, module = "_quantbt_native")]
 pub struct OrderDecisionCore {
+    pub(super) known_liquidity: Vec<quantbt_engine::orders::liquidity_v1::LiquidityLevelViewV1>,
     #[pyo3(get)]
     pub schema_version: u32,
     #[pyo3(get)]
@@ -44,6 +45,7 @@ pub struct OrderDecisionCore {
 impl OrderDecisionCore {
     pub(crate) fn adapt(view: &OrderDecisionViewV1) -> Self {
         let mut result = Self {
+            known_liquidity: view.known_liquidity.clone(),
             schema_version: ORDER_EXECUTION_SCHEMA_V1,
             decision_id: view.decision_id,
             event_id: view.event_id,
@@ -105,6 +107,34 @@ impl OrderDecisionCore {
 #[pymethods]
 impl OrderDecisionCore {
     #[getter]
+    fn known_liquidity_keys<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<u64>> {
+        readonly(
+            py,
+            self.known_liquidity
+                .iter()
+                .flat_map(|v| [u64::from(v.symbol), v.epoch, v.sequence])
+                .collect(),
+        )
+    }
+    #[getter]
+    fn known_liquidity_sides<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<i8>> {
+        readonly(py, self.known_liquidity.iter().map(|v| v.side).collect())
+    }
+    #[getter]
+    fn known_liquidity_values<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<i64>> {
+        readonly(
+            py,
+            self.known_liquidity
+                .iter()
+                .flat_map(|v| [v.price_ticks, v.displayed_lots, v.known_at])
+                .collect(),
+        )
+    }
+    #[getter]
+    fn known_liquidity_valid<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<bool>> {
+        readonly(py, self.known_liquidity.iter().map(|v| v.valid).collect())
+    }
+    #[getter]
     /// (getter, dtype, width, ordered columns); masks align with value buffers.
     fn array_schema(&self) -> Vec<ArraySchema> {
         let balances = &[
@@ -141,6 +171,7 @@ impl OrderDecisionCore {
             ),
         ];
         result.extend(reports::schemas("received_report"));
+        result.extend(super::known_liquidity::schemas());
         result
     }
     #[getter]

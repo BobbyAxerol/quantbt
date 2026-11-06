@@ -1,4 +1,4 @@
-"""Cold Q121-09 input contracts, not native matching or financial evidence."""
+"""Cold Q121-09 input contracts; unique name for cross-phase collection."""
 import copy
 from dataclasses import FrozenInstanceError, fields, replace
 import pickle

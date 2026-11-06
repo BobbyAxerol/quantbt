@@ -77,6 +77,12 @@ pub struct OrderExecutionStateV1 {
     pub(crate) indexes: LifecycleIndexes,
     pub(crate) commands: BTreeMap<u64, super::submission::SubmittedCommandV1>,
     pub(crate) current_liquidity: BTreeMap<(u32, i8), OpportunityStateV1>,
+    pub(crate) liquidity: Option<crate::orders::liquidity_v1::LiquidityStateV1>,
+    pub(crate) received_liquidity: Option<crate::orders::liquidity_v1::LiquidityStateV1>,
+    pub(crate) liquidity_queue: crate::orders::liquidity_v1::QueueStateV1,
+    pub(crate) liquidity_arrivals: std::collections::BTreeSet<u64>,
+    pub(crate) liquidity_arrived_at: BTreeMap<u64, i64>,
+    pub(crate) liquidity_prints: BTreeMap<u64, crate::orders::liquidity_v1::QualifiedQueueTradeV1>,
     pub(crate) reports: BTreeMap<u64, PendingOrderReportV1>,
     pub(crate) report_ids_by_order: BTreeMap<u64, Vec<u64>>,
     pub(crate) received_report_ids: Vec<u64>,
@@ -146,6 +152,12 @@ impl OrderExecutionStateV1 {
             indexes: LifecycleIndexes::with_symbols(256),
             received: ReceivedProjectionV1::new(account.state(), as_of, maximum_reports)?,
             profile,
+            liquidity: None,
+            received_liquidity: None,
+            liquidity_queue: crate::orders::liquidity_v1::QueueStateV1::new(),
+            liquidity_arrivals: Default::default(),
+            liquidity_arrived_at: Default::default(),
+            liquidity_prints: Default::default(),
             definition_history: instruments
                 .iter()
                 .map(|(&symbol, binding)| {

@@ -146,6 +146,10 @@ impl CarrySessionV1 {
             decision_id,
             event_id,
             received_at,
+            known_liquidity: order
+                .received_liquidity
+                .as_ref()
+                .map_or_else(Vec::new, |book| book.snapshots_at(received_at)),
             known_balances: order
                 .received
                 .balances

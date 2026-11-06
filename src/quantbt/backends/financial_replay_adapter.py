@@ -70,6 +70,23 @@ class NativeFinancialReplayResult:
                 "report_detail_status": "AVAILABLE" if orders.reports_available else "OMITTED_BY_RETENTION",
                 "completion_unit_policy": "DECLARED_DEMAND_UNIT_NOT_SUM_OF_MIXED_LEGS",
             }
+            liquidity = getattr(orders, "liquidity", None)
+            if liquidity is not None:
+                report["liquidity"] = {
+                    "schema_version": liquidity.schema_version,
+                    "profile_revision": liquidity.revision,
+                    "model_id": liquidity.model_id,
+                    "fidelity": liquidity.fidelity,
+                    "maximum_levels_per_side": liquidity.maximum_levels,
+                    "maximum_age_ns": liquidity.maximum_age_ns,
+                    "participation_ppm": liquidity.participation_ppm,
+                    "counters": dict(zip(liquidity.counter_names, liquidity.counters, strict=True)),
+                    "queue_counters": dict(zip(liquidity.queue_counter_names, liquidity.queue_counters, strict=True)),
+                    "detail_status": "AVAILABLE" if liquidity.level_values is not None else "OMITTED_BY_RETENTION",
+                    "queue_scope": self.metadata.get("queue_scope"),
+                    "calibration_status": self.metadata.get("empirical_model_calibration"),
+                    "cost_policy": "ACTUAL_FILL_PRICES_PLUS_POSTED_FEES_NO_ADDITIONAL_IMPACT",
+                }
         return report
 
 

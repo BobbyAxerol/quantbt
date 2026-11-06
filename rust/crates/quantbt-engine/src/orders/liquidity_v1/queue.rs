@@ -2,8 +2,10 @@ use super::*;
 use std::collections::{BTreeMap, BTreeSet, VecDeque};
 
 mod cursor;
+mod qualified;
 mod trade;
 pub use cursor::{QueueTradeCursorV1, QueueTradeStepPlanV1};
+pub use qualified::QualifiedQueueTradeV1;
 
 #[cfg(test)]
 mod bounds;

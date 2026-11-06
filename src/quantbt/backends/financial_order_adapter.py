@@ -103,6 +103,7 @@ def run_native_financial_orders(request, *, strategy, input_mode, report_level):
         finally:
             owner.close()
     bundle = request.order_bundle
+    liquidity = bundle.liquidity_bundle
     return adapt_native_financial_result(request, native, extra_metadata={
         "engine_id": "native_currency_order_events_v1",
         "matching_certified": False,
@@ -114,5 +115,10 @@ def run_native_financial_orders(request, *, strategy, input_mode, report_level):
         "callback_invocations": calls,
         "callback_ownership": "PYTHON_USER_LOGIC_RECEIVED_FACTS_ONLY" if callback is not None else "NO_USER_CALLBACK",
         "risk_execution_status": "NATIVE_FUNDS_ONLY_NO_MARGIN_PROXY" if bundle.initial_risk is None else "FIXED_COMPLETION_ENVELOPE_PREFLIGHT_ONLY",
-        "economic_fidelity": "DECLARED_SYNTHETIC_OPPORTUNITIES_NOT_VENUE_CALIBRATION",
+        "economic_fidelity": "DECLARED_SYNTHETIC_OPPORTUNITIES_NOT_VENUE_CALIBRATION" if liquidity is None else liquidity.profile.fidelity,
+        "liquidity_schema": None if liquidity is None else liquidity.schema_version,
+        "liquidity_profile_revision": None if liquidity is None else liquidity.profile.revision,
+        "liquidity_model_id": None if liquidity is None else liquidity.profile.model_id,
+        "queue_scope": "NOT_CONFIGURED" if liquidity is None else "CONSERVATIVE_DISPLAYED_FIFO_MODEL_NOT_VENUE_QUEUE",
+        "empirical_model_calibration": "NOT_CERTIFIED",
     })

@@ -6,6 +6,7 @@ use std::collections::BTreeSet;
 
 pub(super) struct PreparedOrderFinancialV1 {
     pub preview: FinancialPreviewV1,
+    pub operation_effects: Vec<(u64, FinancialEffectsV1)>,
     state: CarryStateV1,
     clock_dispatches: usize,
 }
@@ -16,8 +17,26 @@ impl CarrySessionV1 {
         operations: &[FinancialOperationV1],
         mode: FinancialAdmissionV1,
     ) -> FinancialResult<PreparedOrderFinancialV1> {
+        self.prepare_order_financial_inner(operations, mode, false)
+    }
+
+    pub(super) fn prepare_order_financial_observed(
+        &self,
+        operations: &[FinancialOperationV1],
+        mode: FinancialAdmissionV1,
+    ) -> FinancialResult<PreparedOrderFinancialV1> {
+        self.prepare_order_financial_inner(operations, mode, true)
+    }
+
+    fn prepare_order_financial_inner(
+        &self,
+        operations: &[FinancialOperationV1],
+        mode: FinancialAdmissionV1,
+        capture_effects: bool,
+    ) -> FinancialResult<PreparedOrderFinancialV1> {
         let mut state = self.state.clone();
         let mut positions = BTreeSet::new();
+        let mut repeated_position = false;
         for operation in operations {
             match operation.kind {
                 FinancialOperationKindV1::SpotFill { .. }
@@ -30,12 +49,8 @@ impl CarrySessionV1 {
                     instrument,
                     ..
                 } => {
-                    // This08 matcher is single-price.09 adds a multi-depth
-                    // financial packet with per-operation basis observation.
                     if !positions.insert((account, instrument)) {
-                        return Err(FinancialErrorV1::InvalidInput(
-                            "multi-price position packet requires qualified basis observer",
-                        ));
+                        repeated_position = true;
                     }
                 }
                 _ => {
@@ -45,13 +60,46 @@ impl CarrySessionV1 {
                 }
             }
             self.validate_financial_dependency(operation)?;
-            self.update_trade_basis(&mut state, operation)?;
         }
-        let preview = self
-            .account
-            .preview_batch(operations, mode, FinancialFaultV1::None)?;
+        let mut operation_effects = Vec::new();
+        let preview = if capture_effects || repeated_position {
+            self.account.preview_batch_observed(
+                operations,
+                mode,
+                FinancialFaultV1::None,
+                &mut |operation, effects| {
+                    if let FinancialOperationKindV1::PositionFill {
+                        account,
+                        instrument,
+                        ..
+                    } = operation.kind
+                    {
+                        let before = effects
+                            .positions
+                            .iter()
+                            .find(|effect| effect.key == (account, instrument))
+                            .ok_or(FinancialErrorV1::InvalidInput(
+                                "missing per-operation position observation",
+                            ))?
+                            .before;
+                        self.update_trade_basis_from_position(&mut state, operation, before)?;
+                    }
+                    if capture_effects {
+                        operation_effects.push((operation.operation_id, effects));
+                    }
+                    Ok(())
+                },
+            )?
+        } else {
+            for operation in operations {
+                self.update_trade_basis(&mut state, operation)?;
+            }
+            self.account
+                .preview_batch(operations, mode, FinancialFaultV1::None)?
+        };
         Ok(PreparedOrderFinancialV1 {
             preview,
+            operation_effects,
             state,
             clock_dispatches: self.clock.dispatched_count(),
         })

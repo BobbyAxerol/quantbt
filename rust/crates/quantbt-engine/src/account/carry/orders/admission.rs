@@ -137,6 +137,26 @@ impl CarrySessionV1 {
             return self.emit_command_rejection(event, command, Some(&next), reason);
         }
         let (packet, count) = prepared.expect("preflighted order reservation");
+        let new_priority = matches!(
+            effect.priority,
+            PriorityEffectV1::Acquired(_) | PriorityEffectV1::Lost { .. }
+        );
+        let next_priority = self.order_execution.as_ref().expect("orders").next_priority;
+        if new_priority {
+            next_priority
+                .checked_add(1)
+                .ok_or(FinancialErrorV1::Overflow)?;
+        }
+        self.preflight_order_install(1, count)?;
+        let queue = if self
+            .order_execution
+            .as_ref()
+            .is_some_and(|state| state.liquidity.is_some())
+        {
+            Some(self.queue_for_order(event, &next, new_priority)?)
+        } else {
+            None
+        };
         let acceptance = self.command_acceptance_report(event, command, &next)?;
         self.preflight_order_report(event.event_id, &acceptance)?;
         let effects = self.commit_order_financial(packet)?;
@@ -154,8 +174,28 @@ impl CarrySessionV1 {
         }
         self.install_order(handle, next.clone())?;
         self.emit_command_acceptance(event, command, &next, effects)?;
+        if let Some(queue) = queue {
+            let state = self.order_execution.as_mut().expect("orders");
+            state.liquidity_queue = queue;
+            if new_priority && next.lifecycle.lifecycle().is_working() {
+                state.liquidity_arrivals.insert(id);
+                state.liquidity_arrived_at.insert(id, event.available_at);
+            }
+        }
         if next.lifecycle.lifecycle().is_working() {
             let mut actions = Vec::new();
+            if self
+                .order_execution
+                .as_ref()
+                .is_some_and(|state| state.liquidity.is_some())
+            {
+                actions.push((
+                    OrderActionV1::LiquidityMatch {
+                        symbol: next.place.symbol,
+                    },
+                    event_times(event),
+                ));
+            }
             if matches!(command.kind, OrderCommandKindV1::Place(_)) {
                 if let OrderTimeInForceV1::Gtd { expires_at } = next.place.tif {
                     actions.push((
@@ -186,14 +226,15 @@ impl CarrySessionV1 {
             }
             // IOC/FOK with no currently eligible opportunity terminate at the
             // arrival frontier; they do not wait for a future favorable quote.
-            if actions
-                .iter()
-                .all(|(action, _)| !matches!(action, OrderActionV1::Match { .. }))
-                && matches!(
-                    next.place.tif,
-                    OrderTimeInForceV1::Ioc | OrderTimeInForceV1::Fok
+            if actions.iter().all(|(action, _)| {
+                !matches!(
+                    action,
+                    OrderActionV1::Match { .. } | OrderActionV1::LiquidityMatch { .. }
                 )
-            {
+            }) && matches!(
+                next.place.tif,
+                OrderTimeInForceV1::Ioc | OrderTimeInForceV1::Fok
+            ) {
                 return self.terminate_order(event, id, "NO_IMMEDIATE_LIQUIDITY");
             }
             self.schedule_order_actions(ActorV1::Exchange, event.event_id, actions)?;
@@ -290,18 +331,20 @@ impl CarrySessionV1 {
             return Ok(Some("REDUCE_ONLY_NO_INVENTORY"));
         }
         if order.place.post_only
-            && self
-                .order_execution
-                .as_ref()
-                .expect("order owner")
-                .current_liquidity
-                .values()
-                .any(|row| {
-                    row.opportunity.role == OrderLiquidityRoleV1::Taker
-                        && row.remaining_lots > 0
-                        && event.available_at - row.available_at <= row.opportunity.maximum_age_ns
-                        && price_eligible(order, &row.opportunity)
-                })
+            && (self.book_would_take(order, event.available_at)?
+                || self
+                    .order_execution
+                    .as_ref()
+                    .expect("order owner")
+                    .current_liquidity
+                    .values()
+                    .any(|row| {
+                        row.opportunity.role == OrderLiquidityRoleV1::Taker
+                            && row.remaining_lots > 0
+                            && event.available_at - row.available_at
+                                <= row.opportunity.maximum_age_ns
+                            && price_eligible(order, &row.opportunity)
+                    }))
         {
             return Ok(Some("POST_ONLY_WOULD_TAKE"));
         }

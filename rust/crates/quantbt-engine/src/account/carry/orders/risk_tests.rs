@@ -1,5 +1,118 @@
 use super::test_support::*;
 use super::*;
+use quantbt_domain::ids::InstrumentId;
+
+#[test]
+fn install_and_report_headroom_is_checked_together_before_financial_commit() {
+    let (mut session, _) = fixture(20000, 0);
+    let original = session.account.state().clone();
+    session.order_execution.as_mut().unwrap().generation = u64::MAX - 2;
+    assert_eq!(
+        session.preflight_order_install(2, 3),
+        Err(FinancialErrorV1::Overflow)
+    );
+    assert_eq!(session.preflight_order_install(1, 3), Ok(()));
+    assert_eq!(session.account.state(), &original);
+    assert_eq!(session.account.operation_count(), 0);
+    session.order_execution.as_mut().unwrap().next_operation = (1 << 62) - 3;
+    assert_eq!(
+        session.preflight_order_install(1, 3),
+        Err(FinancialErrorV1::Capacity)
+    );
+    assert_eq!(session.account.state(), &original);
+}
+
+#[test]
+fn depth_risk_accepts_only_same_principal_side_with_legacy_guard_preserved() {
+    let (session, _) = fixture(20000, 0);
+    let candidate = working_order(40, 1, 5);
+    let binding = session.order_binding(&candidate).unwrap();
+    let operations = [
+        fill_operation(
+            binding,
+            OrderLiquidityRoleV1::Taker,
+            &session.account.plan,
+            A,
+            2,
+            100,
+            801,
+            100,
+        )
+        .unwrap(),
+        fill_operation(
+            binding,
+            OrderLiquidityRoleV1::Taker,
+            &session.account.plan,
+            A,
+            3,
+            101,
+            802,
+            100,
+        )
+        .unwrap(),
+    ];
+    assert!(
+        session
+            .check_order_risk(&candidate, &operations, 100)
+            .is_err()
+    );
+    assert_eq!(
+        session.check_depth_order_risk(&candidate, &operations, 100),
+        Ok(())
+    );
+    let mut changed = operations.clone();
+    if let FinancialOperationKindV1::PositionFill { ref mut lots, .. } = changed[1].kind {
+        *lots = -3;
+    }
+    assert!(
+        session
+            .check_depth_order_risk(&candidate, &changed, 100)
+            .is_err()
+    );
+    assert_eq!(session.account.operation_count(), 0);
+}
+
+#[test]
+fn multi_price_close_cannot_reverse_without_risk_by_checking_each_old_position_again() {
+    let (mut session, _) = fixture(20000, 5);
+    session.order_execution.as_mut().unwrap().risk = None;
+    let mut candidate = working_order(40, -1, 6);
+    candidate.place.reduce_only = true;
+    let binding = session.order_binding(&candidate).unwrap();
+    let operations = [
+        fill_operation(
+            binding,
+            OrderLiquidityRoleV1::Taker,
+            &session.account.plan,
+            A,
+            -3,
+            100,
+            801,
+            100,
+        )
+        .unwrap(),
+        fill_operation(
+            binding,
+            OrderLiquidityRoleV1::Taker,
+            &session.account.plan,
+            A,
+            -3,
+            99,
+            802,
+            100,
+        )
+        .unwrap(),
+    ];
+    assert!(
+        session
+            .check_depth_order_risk(&candidate, &operations, 100)
+            .is_err()
+    );
+    assert_eq!(
+        session.account.state().positions[&(A, InstrumentId(0))].lots,
+        5
+    );
+}
 
 #[test]
 fn reserve_covers_split_fee_rounding_when_one_lot_fee_rounds_to_zero() {

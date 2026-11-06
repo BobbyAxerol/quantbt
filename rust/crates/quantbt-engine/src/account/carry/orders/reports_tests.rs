@@ -500,3 +500,489 @@ fn financial_report_requires_real_account_metadata() {
     assert_eq!(s.clock, clock);
     assert_eq!(order(&s).next_report_id(), 2);
 }
+
+fn preflight_packet_unchanged(
+    s: &CarrySessionV1,
+    cause: u64,
+    reports: &[OrderReportV1],
+) -> FinancialResult<()> {
+    let clock = s.clock.clone();
+    let counters = |s: &CarrySessionV1| {
+        let order = order(s);
+        (
+            order.next_report,
+            order.generation,
+            order.next_event,
+            order.next_operation,
+            order.reports.len(),
+            order.account_reports.len(),
+            order.report_ids_by_order.len(),
+            order.received_report_ids.len(),
+            order.received.delivered_count(),
+            s.economic.len(),
+            s.account.operation_count(),
+        )
+    };
+    let before = counters(s);
+    let quote = s.account.state().balances[&(ACCOUNT, QUOTE)].clone();
+    let base = s.account.state().balances.get(&(ACCOUNT, BASE)).cloned();
+    let result = s.preflight_order_reports(cause, reports);
+    assert_eq!(s.clock, clock);
+    assert_eq!(counters(s), before);
+    assert_eq!(s.account.state().balances[&(ACCOUNT, QUOTE)], quote);
+    assert_eq!(
+        s.account.state().balances.get(&(ACCOUNT, BASE)),
+        base.as_ref()
+    );
+    result
+}
+
+#[test]
+fn multi_level_report_metadata_matches_sequential_publication() {
+    let mut s = session(8, 64, 8);
+    let cause = pop(&mut s);
+    s.publish_order_report(
+        cause.event_id,
+        report(1, OrderReportKindV1::Accepted, 10, 12, 0),
+        empty_effects(),
+    )
+    .unwrap();
+    let mut packet = [
+        report(0, OrderReportKindV1::Filled, 10, 12, 3),
+        report(3, OrderReportKindV1::Filled, 10, 14, 7),
+        report(0, OrderReportKindV1::Filled, 10, 13, 10),
+        report(5, OrderReportKindV1::Reconciled, 10, 15, 10),
+    ];
+    packet[1].fill_price_ticks = Some(11);
+    packet[2].fill_price_ticks = Some(12);
+    for row in &mut packet {
+        row.fill_delta_lots = -999;
+        row.execution_detail_watermark = Some(u64::MAX);
+    }
+    let input = packet.clone();
+    let normalized: Vec<_> = {
+        let mut cursor = OrderReportCursorV1::new(order(&s), cause.event_id);
+        packet
+            .iter()
+            .map(|row| {
+                let (new, normalized) = cursor.prepare(row).unwrap();
+                assert!(new);
+                normalized
+            })
+            .collect()
+    };
+    assert_eq!(
+        normalized
+            .iter()
+            .map(|row| (
+                row.report_id,
+                row.fill_delta_lots,
+                row.execution_detail_watermark
+            ))
+            .collect::<Vec<_>>(),
+        vec![
+            (2, 3, Some(2)),
+            (3, 4, Some(3)),
+            (4, 3, Some(4)),
+            (5, 0, Some(4))
+        ]
+    );
+    assert_eq!(
+        preflight_packet_unchanged(&s, cause.event_id, &packet),
+        Ok(())
+    );
+    assert_eq!(packet, input);
+    // Report-only publication control; depth/financial packet proof is separate.
+    for (raw, expected) in packet.into_iter().zip(normalized) {
+        s.publish_order_report(cause.event_id, raw, empty_effects())
+            .unwrap();
+        assert_eq!(order(&s).order_report(expected.report_id), Some(&expected));
+    }
+    assert_eq!(order(&s).next_report, 6);
+    assert_eq!(order(&s).generation, 5);
+    assert_eq!(s.account.operation_count(), 0);
+}
+
+#[test]
+fn packet_metadata_tracks_each_touched_order_and_skips_unbound_rejections() {
+    let mut s = session(8, 64, 8);
+    let cause = pop(&mut s);
+    let mut second = report(0, OrderReportKindV1::Filled, 10, 12, 5);
+    second.order_id = 8;
+    let packet = [
+        report(0, OrderReportKindV1::Filled, 10, 12, 2),
+        second,
+        rejection(0, 10, 12),
+        report(0, OrderReportKindV1::Filled, 10, 12, 6),
+        report(0, OrderReportKindV1::Canceled, 10, 12, 6),
+    ];
+    assert_eq!(
+        preflight_packet_unchanged(&s, cause.event_id, &packet),
+        Ok(())
+    );
+    for raw in packet {
+        s.publish_order_report(cause.event_id, raw, empty_effects())
+            .unwrap();
+    }
+    let metadata: Vec<_> = (1..=5)
+        .map(|id| {
+            let row = order(&s).order_report(id).unwrap();
+            (
+                row.order_id,
+                row.fill_delta_lots,
+                row.execution_detail_watermark,
+            )
+        })
+        .collect();
+    assert_eq!(
+        metadata,
+        vec![
+            (7, 2, Some(1)),
+            (8, 5, Some(2)),
+            (7, 0, None),
+            (7, 4, Some(4)),
+            (7, 0, Some(4)),
+        ]
+    );
+}
+
+#[test]
+fn later_packet_metadata_failure_does_not_stage_a_partial_prefix() {
+    let mut s = session(8, 64, 8);
+    let cause = pop(&mut s);
+    let first = report(0, OrderReportKindV1::Filled, 10, 12, 3);
+    for (mut second, error) in [
+        (
+            report(3, OrderReportKindV1::Filled, 10, 12, 7),
+            FinancialErrorV1::InvalidInput("order report ID sequence"),
+        ),
+        (
+            report(0, OrderReportKindV1::Accepted, 10, 12, 7),
+            FinancialErrorV1::InvalidInput("order execution detail attribution"),
+        ),
+        (
+            report(0, OrderReportKindV1::Filled, 10, 12, 7),
+            FinancialErrorV1::InvalidInput("changed order report identity"),
+        ),
+    ] {
+        if error == FinancialErrorV1::InvalidInput("changed order report identity") {
+            second.task_id = Some(999);
+        }
+        let packet = [first.clone(), second];
+        assert_eq!(
+            preflight_packet_unchanged(&s, cause.event_id, &packet),
+            Err(error)
+        );
+        assert!(order(&s).reports.is_empty());
+    }
+}
+
+#[test]
+fn packet_counts_existing_and_staged_per_order_reports() {
+    let mut s = session(2, 64, 8);
+    let cause = pop(&mut s);
+    s.publish_order_report(
+        cause.event_id,
+        report(1, OrderReportKindV1::Accepted, 10, 12, 0),
+        empty_effects(),
+    )
+    .unwrap();
+    let packet = [
+        report(0, OrderReportKindV1::Filled, 10, 12, 3),
+        report(0, OrderReportKindV1::Filled, 10, 12, 10),
+    ];
+    assert_eq!(
+        preflight_packet_unchanged(&s, cause.event_id, &packet[..1]),
+        Ok(())
+    );
+    assert_eq!(
+        preflight_packet_unchanged(&s, cause.event_id, &packet),
+        Err(FinancialErrorV1::Capacity)
+    );
+    assert_eq!(order(&s).report_ids_by_order[&7], vec![1]);
+}
+
+#[test]
+fn packet_global_capacity_includes_account_reports_and_other_orders() {
+    let mut s = session(2, 64, 8);
+    let cause = pop(&mut s);
+    // Seed one retained account fact without another financial transaction.
+    let id = 1 << 63;
+    s.order_execution.as_mut().unwrap().account_reports.insert(
+        id,
+        PendingAccountReportV1 {
+            report: ReceivedAccountReportV1 {
+                report_id: id,
+                source_event_id: cause.event_id,
+                operation_ids: vec![],
+                economic_at: 10,
+                available_at: 10,
+                received_at: 12,
+            },
+            effects: empty_effects(),
+            feedback_event_id: 0,
+            delivered: false,
+        },
+    );
+    let packet: Vec<_> = [7, 8, 7, 8]
+        .into_iter()
+        .map(|order_id| {
+            let mut row = rejection(0, 10, 12);
+            row.order_id = order_id;
+            row
+        })
+        .collect();
+    assert_eq!(
+        preflight_packet_unchanged(&s, cause.event_id, &packet[..3]),
+        Ok(())
+    );
+    assert_eq!(
+        preflight_packet_unchanged(&s, cause.event_id, &packet),
+        Err(FinancialErrorV1::Capacity)
+    );
+    assert_eq!(order(&s).account_reports.len(), 1);
+    assert!(order(&s).reports.is_empty());
+}
+
+#[test]
+fn packet_clock_probe_reserves_all_nodes_not_one_report_at_a_time() {
+    let packet = [rejection(0, 10, 12), rejection(0, 10, 12)];
+    for events in [4, 5] {
+        let mut s = session(8, events, 8);
+        let cause = pop(&mut s);
+        assert_eq!(
+            preflight_packet_unchanged(&s, cause.event_id, &packet[..1]),
+            Ok(())
+        );
+        let expected = if events == 4 {
+            Err(FinancialErrorV1::InvalidInput(
+                "generated order causal batch",
+            ))
+        } else {
+            Ok(())
+        };
+        assert_eq!(
+            preflight_packet_unchanged(&s, cause.event_id, &packet),
+            expected
+        );
+    }
+}
+
+#[test]
+fn packet_clock_probe_counts_same_timestamp_nodes_without_advancing_microsteps() {
+    let mut s = session(32, 64, 1);
+    let cause = pop(&mut s);
+    let packet = vec![rejection(0, 10, 10); 16];
+    assert_eq!(
+        preflight_packet_unchanged(&s, cause.event_id, &packet[..15]),
+        Ok(())
+    );
+    assert_eq!(
+        preflight_packet_unchanged(&s, cause.event_id, &packet),
+        Err(FinancialErrorV1::InvalidInput(
+            "generated order causal batch"
+        ))
+    );
+}
+
+#[test]
+fn packet_feedback_uses_real_receipt_times_frontier_microstep_and_cause() {
+    let mut s = session(8, 64, 1);
+    let cause = pop(&mut s);
+    let packet = [rejection(0, 10, 12), rejection(0, 10, 10)];
+    let start = order(&s).next_event;
+    assert_eq!(
+        preflight_packet_unchanged(&s, cause.event_id, &packet),
+        Ok(())
+    );
+    for raw in packet {
+        s.publish_order_report(cause.event_id, raw, empty_effects())
+            .unwrap();
+    }
+    for (offset, received, microstep) in [(0, 12, 0), (1, 10, 1)] {
+        let event = &s.economic[&(start + offset)];
+        assert_eq!(event.received_at, received);
+        assert_eq!(event.available_at, 10);
+        assert_eq!(event.economic_at, 10);
+        assert_eq!(event.microstep, microstep);
+        assert_eq!(event.causes, vec![cause.event_id]);
+        assert_eq!(event.source_id, (1 << 63) | (start + offset));
+        assert_eq!(event.source_sequence, 0);
+        assert_eq!(
+            order(&s).reports[&(offset + 1)].feedback_event_id,
+            start + offset
+        );
+    }
+    assert_eq!(order(&s).next_event, start + 2);
+    let node = s.clock.pop_next().unwrap().unwrap();
+    assert_eq!(node.id, EventIdV1(start + 1));
+    assert_eq!(node.actor, ActorV1::Client);
+    assert_eq!(node.phase, ClockPhaseV1::Feedback);
+    assert_eq!(
+        node.at,
+        ClockInstantV1 {
+            ts: TimestampNs(10),
+            microstep: 1
+        }
+    );
+}
+
+#[test]
+fn packet_second_node_microstep_or_undispatched_cause_failure_is_atomic() {
+    let mut s = session(8, 64, 0);
+    let cause = pop(&mut s);
+    let packet = [rejection(0, 10, 12), rejection(0, 10, 10)];
+    assert_eq!(
+        preflight_packet_unchanged(&s, cause.event_id, &packet[..1]),
+        Ok(())
+    );
+    assert_eq!(
+        preflight_packet_unchanged(&s, cause.event_id, &packet),
+        Err(FinancialErrorV1::InvalidInput(
+            "generated order causal batch"
+        ))
+    );
+    assert_eq!(
+        preflight_packet_unchanged(&s, 2, &packet[..1]),
+        Err(FinancialErrorV1::InvalidInput(
+            "generated order causal batch"
+        ))
+    );
+}
+
+#[test]
+fn packet_later_report_and_generation_overflow_fail_before_publication() {
+    for generation_overflow in [false, true] {
+        let mut s = session(8, 64, 8);
+        let cause = pop(&mut s);
+        let state = s.order_execution.as_mut().unwrap();
+        if generation_overflow {
+            state.generation = u64::MAX - 1;
+        } else {
+            state.next_report = u64::MAX - 1;
+        }
+        let packet = [rejection(0, 10, 12), rejection(0, 10, 12)];
+        assert_eq!(
+            preflight_packet_unchanged(&s, cause.event_id, &packet[..1]),
+            Ok(())
+        );
+        assert_eq!(
+            preflight_packet_unchanged(&s, cause.event_id, &packet),
+            Err(FinancialErrorV1::Overflow)
+        );
+    }
+}
+
+#[test]
+fn packet_generated_event_namespace_exhaustion_counts_each_new_report() {
+    let mut s = session(8, 64, 8);
+    let cause = pop(&mut s);
+    s.order_execution.as_mut().unwrap().next_event = (1 << 58) - 2;
+    let packet = [rejection(0, 10, 12), rejection(0, 10, 12)];
+    assert_eq!(
+        preflight_packet_unchanged(&s, cause.event_id, &packet[..1]),
+        Ok(())
+    );
+    assert_eq!(
+        preflight_packet_unchanged(&s, cause.event_id, &packet),
+        Err(FinancialErrorV1::Capacity)
+    );
+    s.order_execution.as_mut().unwrap().next_event = u64::MAX;
+    assert_eq!(
+        preflight_packet_unchanged(&s, cause.event_id, &packet[..1]),
+        Err(FinancialErrorV1::Capacity)
+    );
+}
+
+#[test]
+fn packet_retries_of_earlier_staged_reports_are_exact_and_do_not_rewind_metadata() {
+    let mut s = session(3, 6, 8);
+    let cause = pop(&mut s);
+    let first = report(0, OrderReportKindV1::Filled, 10, 12, 3);
+    let mut retry = first.clone();
+    retry.report_id = 1;
+    retry.fill_delta_lots = -999;
+    retry.execution_detail_watermark = Some(u64::MAX);
+    let packet = [
+        first,
+        report(2, OrderReportKindV1::Filled, 10, 12, 10),
+        retry,
+        report(0, OrderReportKindV1::Canceled, 10, 12, 10),
+    ];
+    let normalized: Vec<_> = {
+        let mut cursor = OrderReportCursorV1::new(order(&s), cause.event_id);
+        packet
+            .iter()
+            .map(|row| cursor.prepare(row).unwrap())
+            .collect()
+    };
+    assert_eq!(
+        normalized
+            .iter()
+            .map(|(new, row)| (
+                *new,
+                row.report_id,
+                row.fill_delta_lots,
+                row.execution_detail_watermark
+            ))
+            .collect::<Vec<_>>(),
+        vec![
+            (true, 1, 3, Some(1)),
+            (true, 2, 7, Some(2)),
+            (false, 1, 3, Some(1)),
+            (true, 3, 0, Some(2))
+        ]
+    );
+    assert_eq!(
+        preflight_packet_unchanged(&s, cause.event_id, &packet),
+        Ok(())
+    );
+    let start = order(&s).next_event;
+    for row in packet.iter().cloned() {
+        s.publish_order_report(cause.event_id, row, empty_effects())
+            .unwrap();
+    }
+    assert_eq!(order(&s).reports.len(), 3);
+    assert_eq!(order(&s).next_report, 4);
+    assert_eq!(order(&s).generation, 3);
+    assert_eq!(order(&s).next_event, start + 3);
+    assert_eq!(
+        order(&s)
+            .order_report(3)
+            .unwrap()
+            .execution_detail_watermark,
+        Some(2)
+    );
+    let mut conflict = packet[2].clone();
+    conflict.fill_price_ticks = Some(11);
+    assert_eq!(
+        preflight_packet_unchanged(&s, cause.event_id, &[conflict]),
+        Err(FinancialErrorV1::DuplicateConflict)
+    );
+}
+
+#[test]
+fn committed_retry_stays_noop_at_capacity_and_saturated_cursors() {
+    let mut s = session(1, 4, 8);
+    let cause = pop(&mut s);
+    let raw = report(1, OrderReportKindV1::Filled, 10, 12, 3);
+    s.publish_order_report(cause.event_id, raw.clone(), empty_effects())
+        .unwrap();
+    let state = s.order_execution.as_mut().unwrap();
+    state.next_report = u64::MAX;
+    state.generation = u64::MAX;
+    state.next_event = u64::MAX;
+    assert_eq!(
+        preflight_packet_unchanged(&s, cause.event_id, &[raw.clone(), raw.clone()]),
+        Ok(())
+    );
+    assert_eq!(
+        preflight_packet_unchanged(&s, 2, std::slice::from_ref(&raw)),
+        Err(FinancialErrorV1::DuplicateConflict)
+    );
+    s.publish_order_report(cause.event_id, raw, empty_effects())
+        .unwrap();
+    assert_eq!(order(&s).reports.len(), 1);
+    assert_eq!(order(&s).generation, u64::MAX);
+    assert_eq!(preflight_packet_unchanged(&s, 999, &[]), Ok(()));
+}
