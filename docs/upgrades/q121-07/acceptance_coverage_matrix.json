@@ -1,0 +1,11 @@
+{
+  "schema": "quantbt.q12107.acceptance_coverage.v1",
+  "status": "REGISTERED_NOT_EXECUTED",
+  "rows": [
+    {"ids": ["T11", "T12", "T13", "T14", "T15"], "controls": "quota, tiers, liability exposure, shared reservations, physical partitions", "status": "PLANNED"},
+    {"ids": ["T58", "T59", "T60", "E121-27", "E121-28", "E121-29", "R121-09"], "controls": "post-fill preview, closing hedge, joint shocks, cache equality", "status": "PLANNED"},
+    {"ids": ["E121-19", "E121-30", "E121-44", "HDA-14", "HDA-16", "CAU-07"], "controls": "due/recall, commitments, terminal obligations, partitions, residual views, vintages", "status": "PLANNED"},
+    {"ids": ["HDA-05", "HDA-06", "HDA-07"], "controls": "reuse qualified fixed-state inverse/option derivatives, add scenario collateral assessment", "status": "REUSE_REQUIRES_IDENTITY_CHECK"},
+    {"ids": ["T64", "LEG-09", "ATM-06"], "controls": "07 arithmetic/planner/fee preview only; actual execution and atomic liquidity pending08/11/12", "status": "INTEGRATION_PENDING"}
+  ]
+}

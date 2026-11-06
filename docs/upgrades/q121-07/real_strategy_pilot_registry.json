@@ -1,0 +1,8 @@
+{
+  "schema": "quantbt.q12107.pilot_registry.v1",
+  "role": "FIXED_SNAPSHOT_DOMAIN_CONTROLS",
+  "private_alpha_or_optimizer_runs": 0,
+  "pilots": ["common-path opposite legs plus basis shock", "inverse wallet/debt fixed-state shocks", "short option with offset hedge", "cross-account currency recall with positive global NAV", "pending hedge and adverse completion packets"],
+  "profitability_condition": "NOT_APPLICABLE",
+  "observed_venue_pilot": "NOT_CLAIMED"
+}

@@ -1,0 +1,9 @@
+{
+  "schema": "quantbt.q12107.acceptance_data.v1",
+  "role": "SYNTHETIC_CONFORMANCE_NOT_OBSERVED_MARKET",
+  "inputs": ["exact native counts and independent Decimal/Fraction goldens", "supplied joint mark/FX/collateral scenarios", "dated synthetic profile fixtures", "retained Q121-06 inverse/option FD witnesses where identity matches"],
+  "private_account_calls": false,
+  "historical_venue_rules": "NOT_ACQUIRED_NOT_CERTIFIED",
+  "historical_companion": {"path": "upgrade/QUANTBT_HISTORICAL_DATA_REQUIREMENTS_ARB_EXECUTION_V1_VI.md", "sha256": "25dd71769e22a01894c1fe8144bf7b98356994929c06f5d46ed38a97dddf55fa"},
+  "future_data_policy": "request/frontier eligibility enforced, no backfill from later revisions"
+}

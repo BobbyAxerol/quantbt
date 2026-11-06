@@ -1,0 +1,8 @@
+{
+  "schema": "quantbt.q12107.certification_scope.v1",
+  "source_scope": "APPROVED_Q12107_FIXED_STATE_RISK",
+  "target": ["native gross/scenario arithmetic", "currency obligations and carry-recall assessment", "exact financial preview and bounded planner", "cache/recompute equality", "existing public fill_replay financial-request integration"],
+  "not_certified": ["historical venue portfolio margin", "isolated or same-instrument hedge inventory", "actual liquidation/conversion financing execution pending08/11/12", "new return panels or private-alpha economics", "remote manylinux/public artifacts"],
+  "defaults_or_versions_changed": false,
+  "status": "PENDING_ACTUAL_RECEIPTS"
+}

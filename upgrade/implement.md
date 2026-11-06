@@ -41232,7 +41232,15 @@ evidence/readers. No forced migration into an unsupported convention or release.
 <a id="q121-07"></a>
 ### Phase Q121-07 - Margin, Collateral, Currency Liquidity And Liquidation Policy
 
-**Status:** NOT_STARTED / APPROVAL_PENDING / TESTS_NOT_RUN / NO_CAPABILITY_PROMOTED.
+**Status:** IN_PROGRESS / OWNER_APPROVED_07_THROUGH_09_SEQUENTIAL /
+REGISTRATION_FROZEN / TESTS_NOT_RUN / NO_CAPABILITY_PROMOTED.
+**Current Admission:** owner approved07, then08, then09 with dependency gates;
+08/09 remain queued until the preceding gate passes. Frozen arithmetic and
+resource/test admission are in [ADR007](../docs/adr/ADR-Q121-007-risk-liquidity-and-planning.md)
+and [execution plan](../docs/upgrades/q121-07/test_execution_plan.json).
+One OS-locked build/test owner, one numeric thread,2GiB owned RSS,4GiB scratch,
+5GiB disk reserve. No10, service control, alpha changes, push/CI or publication.
+Q121-06 non-PASS receipts remain non-PASS; no correctness waiver is implied.
 **Goal:** certify joint-risk/collateral/currency-liquidity arithmetic and action
 planning without confusing global hedge neutrality, collateral value and cash.
 **Entry / Dependencies:** individual approval07 and reviewed Q121-04/05/06,
