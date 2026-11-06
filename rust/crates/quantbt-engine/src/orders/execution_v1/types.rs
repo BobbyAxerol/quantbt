@@ -128,6 +128,41 @@ pub struct OrderOpportunityV1 {
 /// is explicit at the owner, not inferred from callback order or host timing.
 #[derive(Clone, Debug, PartialEq)]
 pub enum OrderActionV1 {
+    ConfigurePackages(Vec<crate::orders::packages_v1::PackageSpecV1>),
+    PackageWake {
+        package_id: u64,
+        locus: crate::orders::algorithms_v1::AlgorithmLocusV1,
+    },
+    PackageFinancial {
+        package_id: u64,
+        node_id: u64,
+        action: Box<crate::account::carry::CarryActionV1>,
+        fees: Vec<crate::account::native_currency::FinancialFeeV1>,
+    },
+    PackageFinancialFeedback {
+        package_id: u64,
+        node_id: u64,
+    },
+    PackageAtomic {
+        package_id: u64,
+        quote_id: Option<u64>,
+        units: i64,
+    },
+    PackageAtomicFeedback {
+        package_id: u64,
+        units: i64,
+        success: bool,
+    },
+    PackageQuote(crate::orders::packages_v1::PackageQuoteV1),
+    PackageRiskUpdate(Box<crate::account::risk::RiskRequestV1>),
+    PackageHedgeUpdate {
+        package_id: u64,
+        revision: u64,
+        hedge: Box<crate::orders::packages_v1::PackageHedgeV1>,
+    },
+    PackageValuationFeedback {
+        source_event_id: u64,
+    },
     Configure {
         profile: OrderExecutionProfileV1,
         instruments: Vec<OrderInstrumentBindingV1>,
@@ -208,11 +243,15 @@ impl OrderActionV1 {
             | Self::Definition { .. }
             | Self::ConfigureLiquidity(_)
             | Self::ConfigureAlgorithms(_)
+            | Self::ConfigurePackages(_)
+            | Self::PackageQuote(_)
+            | Self::PackageRiskUpdate(_)
+            | Self::PackageHedgeUpdate { .. }
             | Self::AlgorithmObservation { .. }
             | Self::Liquidity(_)
             | Self::Opportunity(_) => (Actor::Exchange, Phase::Observation),
             Self::Submit(_) | Self::Decision { .. } => (Actor::Client, Phase::Decision),
-            Self::AlgorithmWake { locus, .. } => (
+            Self::AlgorithmWake { locus, .. } | Self::PackageWake { locus, .. } => (
                 match locus {
                     crate::orders::algorithms_v1::AlgorithmLocusV1::Client => Actor::Client,
                     crate::orders::algorithms_v1::AlgorithmLocusV1::Native => Actor::Native,
@@ -223,6 +262,12 @@ impl OrderActionV1 {
             | Self::AccountFeedback { .. }
             | Self::LiquidityFeedback { .. } => (Actor::Client, Phase::Feedback),
             Self::AlgorithmObservationFeedback { .. } => (Actor::Client, Phase::Feedback),
+            Self::PackageFinancialFeedback { .. }
+            | Self::PackageValuationFeedback { .. }
+            | Self::PackageAtomicFeedback { .. } => (Actor::Client, Phase::Feedback),
+            Self::PackageFinancial { .. } | Self::PackageAtomic { .. } => {
+                (Actor::Exchange, Phase::Execution)
+            }
             Self::CommandArrival(OrderCommandV1 {
                 kind: OrderCommandKindV1::Cancel { .. },
                 ..

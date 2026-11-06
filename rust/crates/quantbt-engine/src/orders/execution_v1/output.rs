@@ -45,6 +45,7 @@ pub struct OrderExecutionOutputV1 {
     pub callback_failed: bool,
     pub liquidity: Option<LiquidityExecutionOutputV1>,
     pub algorithms: Vec<super::algorithm_output::AlgorithmExecutionOutputV1>,
+    pub packages: Vec<super::package_output::PackageExecutionOutputV1>,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -135,6 +136,7 @@ impl OrderExecutionStateV1 {
             }),
             callback_failed: self.callback_failed,
             algorithms: self.algorithm_output(retention, as_of)?,
+            packages: self.package_output(account,retention,as_of)?,
             liquidity: self
                 .liquidity
                 .as_ref()

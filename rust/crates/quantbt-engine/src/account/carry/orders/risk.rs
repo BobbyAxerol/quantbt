@@ -62,6 +62,13 @@ impl CarrySessionV1 {
         for operation in &operations {
             self.validate_financial_dependency(operation)?;
         }
+        // Only a disposable package transaction workspace sets this flag.
+        // Native spendable/fee/reservation checks still run; one final joint
+        // risk comparison is mandatory before the workspace can be promoted.
+        if orders.package_atomic_preview && orders.risk.is_some() {
+            self.account.preview_batch(&operations,FinancialAdmissionV1::ModelProposal,FinancialFaultV1::None)?;
+            return Ok(());
+        }
         let Some(template) = orders.risk.as_deref() else {
             // No margin proxy or display-FX buying power for an unconfigured
             // account. An isolated native-funded close needs no margin formula.

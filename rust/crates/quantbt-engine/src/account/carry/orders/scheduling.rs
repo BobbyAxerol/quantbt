@@ -91,6 +91,14 @@ impl CarrySessionV1 {
     ) -> FinancialResult<()> {
         if let Some(order) = &self.order_execution {
             for command in commands {
+                for package in order.packages.values() {
+                    for node in &package.spec.nodes {
+                        let crate::orders::packages_v1::PackageLegActionV1::Trade(template)=&node.action else{continue};
+                        let OrderCommandKindV1::Place(p)=&template.kind else{continue};
+                        let target=match &command.kind{OrderCommandKindV1::Place(p)=>p.order_id,OrderCommandKindV1::Cancel{order_id}|OrderCommandKindV1::Amend{order_id,..}=>*order_id};
+                        if (template.command_id..=template.command_id+package.spec.maximum_steps as u64+package.spec.maximum_attempts as u64+32).contains(&command.command_id)||!matches!(command.kind,OrderCommandKindV1::Cancel{..})&&(p.order_id..=p.order_id+package.spec.maximum_attempts as u64+2).contains(&target){return Err(FinancialErrorV1::InvalidInput("external command overlaps package-owned namespace"));}
+                    }
+                }
                 for state in order.algorithms.values() {
                     let spec = state.spec();
                     if (spec.command_id_base..=spec.command_id_base + spec.maximum_actions as u64)

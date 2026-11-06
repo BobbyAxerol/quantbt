@@ -6,6 +6,8 @@ use crate::account::native_currency::{
     PositionKeyV1,
 };
 use std::collections::BTreeMap;
+#[path = "received_valuation.rs"]
+mod valuation;
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct ReceivedFinancialFactV1 {

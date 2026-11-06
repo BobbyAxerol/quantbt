@@ -1,0 +1,333 @@
+use super::*;
+use crate::account::risk::*;
+
+impl CarrySessionV1 {
+    pub(super) fn package_node_cancels(
+        &self,
+        state: &mut PackageStateV1,
+        node: &PackageLegV1,
+        at: i64,
+    ) -> FinancialResult<Vec<OrderCommandV1>> {
+        let PackageLegActionV1::Trade(template) = &node.action else {
+            return Ok(vec![]);
+        };
+        let order = self.order_execution.as_ref().expect("orders");
+        let mut result = Vec::new();
+        let ids = state.nodes[&node.node_id].orders.clone();
+        for id in ids {
+            let mut one = PackageLegStateV1::default();
+            one.orders.push(id);
+            if self
+                .package_order_counts(&one, state.spec.locus == AlgorithmLocusV1::Native)?
+                .2
+                == 0
+            {
+                continue;
+            }
+            // Until receipt/effectiveness, a cancel does not release commitment.
+            if order.commands.values().any(
+                |r| matches!(r.command.kind,OrderCommandKindV1::Cancel{order_id} if order_id==id),
+            ) {
+                continue;
+            }
+            if state.steps >= state.spec.maximum_steps {
+                state.reason = Some("PACKAGE_CANCEL_BUDGET_EXHAUSTED");
+                break;
+            }
+            let command_id = template
+                .command_id
+                .checked_add(state.spec.maximum_attempts as u64 + state.steps as u64 + 1)
+                .ok_or(FinancialErrorV1::Overflow)?;
+            result.push(OrderCommandV1 {
+                command_id,
+                kind: OrderCommandKindV1::Cancel { order_id: id },
+            });
+            state.steps += 1;
+            state.trace(
+                at,
+                Some(node.node_id),
+                Some(id),
+                "CANCEL_REQUEST",
+                0,
+                None,
+                self.retention == FinancialRetentionV1::Audit,
+            );
+        }
+        Ok(result)
+    }
+    pub(super) fn package_cancels(
+        &self,
+        state: &mut PackageStateV1,
+        at: i64,
+    ) -> FinancialResult<Vec<OrderCommandV1>> {
+        let mut result = Vec::new();
+        for node in state.spec.nodes.clone() {
+            result.extend(self.package_node_cancels(state, &node, at)?);
+        }
+        Ok(result)
+    }
+    pub(super) fn package_risk_breached(
+        &self,
+        state: &PackageStateV1,
+        at: i64,
+    ) -> FinancialResult<bool> {
+        let order = self.order_execution.as_ref().expect("orders");
+        let source = if state.spec.locus == AlgorithmLocusV1::Native {
+            order.risk.as_deref()
+        } else {
+            order.package_client_risk.as_deref()
+        };
+        let mut request = source
+            .ok_or(FinancialErrorV1::InvalidInput(
+                "package risk recovery requires configured risk",
+            ))?
+            .clone();
+        request.frame.as_of = at;
+        request.planner = None;
+        request.commitments.clear();
+        request.horizons.clear();
+        for s in &mut request.scenarios {
+            s.frame.as_of = at;
+        }
+        let snapshot = if state.spec.locus == AlgorithmLocusV1::Native {
+            assess_risk_v1(&self.account, &request, &self.liquidity_ladder()?)?.actual
+        } else {
+            self.package_known_account()?
+                .actual_risk(&request, &order.package_client_recalls)?
+        };
+        let flags = &snapshot.flags;
+        if flags.unavailable {
+            return invalid("package recovery risk unavailable");
+        }
+        Ok(flags.margin_breach
+            || flags.currency_shortfall
+            || flags.borrow_recall_pending
+            || flags.negative_nav)
+    }
+    pub(in crate::account::carry::orders) fn package_risk_update(
+        &mut self,
+        event: &CarryEventV1,
+        request: &RiskRequestV1,
+    ) -> FinancialResult<()> {
+        if request.frame.as_of != event.available_at
+            || !request.commitments.is_empty()
+            || request.planner.is_some()
+        {
+            return invalid("risk update requires current fixed-state contract");
+        }
+        assess_risk_v1(&self.account, request, &self.liquidity_ladder()?)?;
+        let order = self
+            .order_execution
+            .as_ref()
+            .ok_or(FinancialErrorV1::InvalidInput("orders not configured"))?;
+        if order.risk.as_deref().is_some_and(|r| {
+            r.frame.reporting_currency != request.frame.reporting_currency
+                || request.profiles.iter().any(|p| {
+                    r.profiles.iter().any(|old| {
+                        old.account == p.account
+                            && (p.profile_id != old.profile_id || p.revision < old.revision)
+                    })
+                })
+        }) {
+            return invalid("risk update identity/revision/numeraire");
+        }
+        self.schedule_order_actions(
+            ActorV1::Exchange,
+            event.event_id,
+            vec![(
+                OrderActionV1::PackageValuationFeedback {
+                    source_event_id: event.event_id,
+                },
+                EventTimesV1 {
+                    economic: TimestampNs(event.economic_at),
+                    available: TimestampNs(event.available_at),
+                    received: TimestampNs(event.received_at),
+                },
+            )],
+        )?;
+        self.order_execution.as_mut().expect("orders").risk = Some(Box::new(request.clone()));
+        Ok(())
+    }
+    pub(in crate::account::carry::orders) fn package_hedge_update(
+        &mut self,
+        event: &CarryEventV1,
+        id: u64,
+        revision: u64,
+        hedge: &PackageHedgeV1,
+    ) -> FinancialResult<()> {
+        let order = self
+            .order_execution
+            .as_ref()
+            .ok_or(FinancialErrorV1::InvalidInput("orders not configured"))?;
+        let old = order
+            .packages
+            .get(&id)
+            .ok_or(FinancialErrorV1::InvalidInput("unknown package"))?;
+        let mut spec = old.spec.clone();
+        if revision <= spec.profile_revision {
+            return invalid("hedge revision must advance");
+        }
+        let original = spec
+            .hedge
+            .as_ref()
+            .ok_or(FinancialErrorV1::InvalidInput("missing hedge"))?;
+        if original.node_id != hedge.node_id
+            || original.factor.factor_id != hedge.factor.factor_id
+            || original.factor.unit != hedge.factor.unit
+            || original.risk_currency != hedge.risk_currency
+        {
+            return invalid("hedge revision identity");
+        }
+        spec.hedge = Some(hedge.clone());
+        spec.profile_revision = revision;
+        // Validation of an update must not reinterpret the original start as a new admission.
+        self.validate_package_spec(&spec, spec.starts_at)?;
+        self.schedule_order_actions(
+            ActorV1::Exchange,
+            event.event_id,
+            vec![(
+                OrderActionV1::PackageValuationFeedback {
+                    source_event_id: event.event_id,
+                },
+                EventTimesV1 {
+                    economic: TimestampNs(event.economic_at),
+                    available: TimestampNs(event.available_at),
+                    received: TimestampNs(event.received_at),
+                },
+            )],
+        )?;
+        if spec.locus == AlgorithmLocusV1::Native {
+            self.order_execution
+                .as_mut()
+                .expect("orders")
+                .packages
+                .get_mut(&id)
+                .expect("package")
+                .spec = spec;
+        }
+        Ok(())
+    }
+    pub(in crate::account::carry::orders) fn package_valuation_feedback(
+        &mut self,
+        _event: &CarryEventV1,
+        source_id: u64,
+    ) -> FinancialResult<()> {
+        let source = self
+            .economic
+            .get(&source_id)
+            .ok_or(FinancialErrorV1::InvalidInput("unknown valuation source"))?
+            .clone();
+        let order = self.order_execution.as_mut().expect("orders");
+        let recall = match &source.action {
+            CarryActionV1::Recall { account, currency } => Some((*account, *currency)),
+            CarryActionV1::Order(OrderActionV1::PackageFinancial { action, .. }) => match &**action
+            {
+                CarryActionV1::Recall { account, currency } => Some((*account, *currency)),
+                _ => None,
+            },
+            _ => None,
+        };
+        if let Some(key) = recall {
+            order.package_client_recalls.insert(key);
+        }
+        match source.action {
+            CarryActionV1::Order(OrderActionV1::PackageRiskUpdate(r)) => {
+                order.package_client_frame = Some(r.frame.clone());
+                order.package_client_risk = Some(r);
+            }
+            CarryActionV1::Order(OrderActionV1::PackageHedgeUpdate {
+                package_id,
+                revision,
+                hedge,
+            }) => {
+                let state = order
+                    .packages
+                    .get_mut(&package_id)
+                    .ok_or(FinancialErrorV1::InvalidInput("unknown package"))?;
+                if state.spec.locus == AlgorithmLocusV1::Client
+                    && revision > state.spec.profile_revision
+                {
+                    state.spec.hedge = Some(*hedge);
+                    state.spec.profile_revision = revision;
+                }
+            }
+            _ => {
+                if let Some(frame) = order.package_frames.get(&source_id) {
+                    if order
+                        .package_client_frame
+                        .as_ref()
+                        .is_none_or(|f| f.as_of <= frame.as_of)
+                    {
+                        order.package_client_frame = Some(frame.clone());
+                    }
+                }
+            }
+        }
+        Ok(())
+    }
+
+    pub(in crate::account::carry) fn package_after_carry(
+        &mut self,
+        event: &CarryEventV1,
+    ) -> FinancialResult<()> {
+        let Some(order) = &self.order_execution else {
+            return Ok(());
+        };
+        if order.packages.is_empty() {
+            return Ok(());
+        }
+        let at = event.available_at;
+        let mut frame = order
+            .risk
+            .as_deref()
+            .map_or_else(|| self.frame.clone(), |r| r.frame.clone());
+        frame.as_of = at;
+        frame.instrument_marks = self.frame.instrument_marks.clone();
+        if frame.reporting_currency == self.frame.reporting_currency {
+            frame.fx_to_reporting = self.frame.fx_to_reporting.clone();
+        }
+        let mut actions = Vec::new();
+        let ids: Vec<_> = order
+            .packages
+            .values()
+            .filter(|s| {
+                s.spec.locus == AlgorithmLocusV1::Native
+                    && !s.stopped
+                    && at >= s.spec.starts_at
+                    && at <= s.spec.deadline_at
+                    && !order.package_timers.contains(&(s.spec.package_id, at))
+            })
+            .map(|s| s.spec.package_id)
+            .collect();
+        for id in &ids {
+            actions.push((
+                OrderActionV1::PackageWake {
+                    package_id: *id,
+                    locus: AlgorithmLocusV1::Native,
+                },
+                times(at),
+            ));
+        }
+        actions.push((
+            OrderActionV1::PackageValuationFeedback {
+                source_event_id: event.event_id,
+            },
+            EventTimesV1 {
+                economic: TimestampNs(event.economic_at),
+                available: TimestampNs(at),
+                received: TimestampNs(event.received_at),
+            },
+        ));
+        self.schedule_order_actions(ActorV1::Exchange, event.event_id, actions)?;
+        let order = self.order_execution.as_mut().expect("orders");
+        order.package_frames.insert(event.event_id, frame.clone());
+        if let Some(r) = &mut order.risk {
+            r.frame = frame;
+        }
+        order
+            .package_timers
+            .extend(ids.into_iter().map(|id| (id, at)));
+        self.observe_package_physical(at)?;
+        Ok(())
+    }
+}

@@ -64,6 +64,42 @@ impl CarrySessionV1 {
             OrderActionV1::CommandArrival(command) => self.order_command_arrival(event, command)?,
             OrderActionV1::ConfigureLiquidity(spec) => self.configure_liquidity(spec)?,
             OrderActionV1::ConfigureAlgorithms(specs) => self.configure_algorithms(event, specs)?,
+            OrderActionV1::ConfigurePackages(specs) => self.configure_packages(event, specs)?,
+            OrderActionV1::PackageWake { package_id, locus } => {
+                self.package_wake(event, *package_id, *locus)?
+            }
+            OrderActionV1::PackageFinancial {
+                package_id,
+                node_id,
+                action,
+                fees,
+            } => self.package_financial(event, *package_id, *node_id, action, fees)?,
+            OrderActionV1::PackageFinancialFeedback {
+                package_id,
+                node_id,
+            } => self.package_financial_feedback(event, *package_id, *node_id)?,
+            OrderActionV1::PackageAtomic {
+                package_id,
+                quote_id,
+                units,
+            } => self.package_atomic(event, *package_id, *quote_id, *units)?,
+            OrderActionV1::PackageAtomicFeedback {
+                package_id,
+                units,
+                success,
+            } => self.package_atomic_feedback(event, *package_id, *units, *success)?,
+            OrderActionV1::PackageQuote(quote) => self.package_quote(event, quote)?,
+            OrderActionV1::PackageRiskUpdate(request) => {
+                self.package_risk_update(event, request)?
+            }
+            OrderActionV1::PackageHedgeUpdate {
+                package_id,
+                revision,
+                hedge,
+            } => self.package_hedge_update(event, *package_id, *revision, hedge)?,
+            OrderActionV1::PackageValuationFeedback { source_event_id } => {
+                self.package_valuation_feedback(event, *source_event_id)?
+            }
             OrderActionV1::AlgorithmWake { policy_id, locus } => {
                 self.algorithm_wake(event, *policy_id, *locus)?
             }
@@ -127,6 +163,7 @@ impl CarrySessionV1 {
             } => self.order_observed_report(event, report, *admission, operation.as_ref())?,
         }
         self.refresh_algorithms(event, action)?;
+        self.refresh_packages(event, action)?;
         self.report.visited += 1;
         self.report.last_event = Some(event.event_id);
         Ok(())

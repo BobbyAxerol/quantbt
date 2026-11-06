@@ -5,6 +5,7 @@ mod algorithm_output;
 pub mod effective_rules;
 pub mod financial;
 mod output;
+pub mod package_output;
 mod state;
 mod submission;
 mod types;

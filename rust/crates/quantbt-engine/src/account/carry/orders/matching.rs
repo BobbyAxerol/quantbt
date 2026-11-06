@@ -83,6 +83,13 @@ impl CarrySessionV1 {
         event: &CarryEventV1,
         liquidity_id: u64,
     ) -> FinancialResult<()> {
+        // Firm package allocations are consumed only by the atomic workspace,
+        // never by arrival-generated matches against the public shared book.
+        if event.causes.iter().any(|cause| self.economic.get(cause).is_some_and(|source| {
+            matches!(source.action, CarryActionV1::Order(OrderActionV1::PackageAtomic { quote_id: Some(_), .. }))
+        })) {
+            return Ok(());
+        }
         let state = self
             .order_execution
             .as_ref()

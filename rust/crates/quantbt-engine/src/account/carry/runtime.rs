@@ -543,7 +543,7 @@ impl CarrySessionV1 {
         }
         Ok(())
     }
-    fn process(&mut self, event: &CarryEventV1) -> FinancialResult<()> {
+    pub(in crate::account::carry) fn process(&mut self, event: &CarryEventV1) -> FinancialResult<()> {
         if let CarryActionV1::Order(action) = &event.action {
             return self.order_event(event, action);
         }
@@ -599,6 +599,7 @@ impl CarrySessionV1 {
             if let Some(row)=product_row {self.report.product_trace.push(row);}
             self.report.trace.push(trace);
         }
+        self.package_after_carry(event)?;
         Ok(())
     }
     fn failure(self, error: FinancialErrorV1) -> CarryReplayFailureV1 {

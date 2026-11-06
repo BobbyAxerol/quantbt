@@ -5,6 +5,7 @@ use super::*;
 use crate::{
     account::native_currency::{
         FinancialAccountV1, FinancialEffectsV1, FinancialErrorV1, FinancialResult,
+        FinancialValuationFrameV1,
     },
     orders::{
         ExternalOrderAliases, LifecycleIndexes, OrderArena, budget_v1::OrderQuoteBudgetV1,
@@ -85,6 +86,16 @@ pub struct OrderExecutionStateV1 {
     pub(crate) liquidity_prints: BTreeMap<u64, crate::orders::liquidity_v1::QualifiedQueueTradeV1>,
     pub(crate) algorithms: BTreeMap<u64, crate::orders::algorithms_v1::AlgorithmStateV1>,
     pub(crate) algorithm_timers: std::collections::BTreeSet<(u64, i64)>,
+    pub(crate) packages: BTreeMap<u64, crate::orders::packages_v1::PackageStateV1>,
+    pub(crate) package_timers: std::collections::BTreeSet<(u64, i64)>,
+    pub(crate) package_quotes: BTreeMap<u64, crate::orders::packages_v1::PackageQuoteStateV1>,
+    pub(crate) package_client_frame: Option<FinancialValuationFrameV1>,
+    pub(crate) package_client_risk: Option<Box<crate::account::risk::RiskRequestV1>>,
+    pub(crate) package_frames: BTreeMap<u64, FinancialValuationFrameV1>,
+    pub(crate) package_client_recalls:
+        std::collections::BTreeSet<crate::account::native_currency::BalanceKeyV1>,
+    pub(crate) received_opening: crate::account::native_currency::FinancialStateV1,
+    pub(crate) package_atomic_preview: bool,
     pub(crate) reports: BTreeMap<u64, PendingOrderReportV1>,
     pub(crate) report_ids_by_order: BTreeMap<u64, Vec<u64>>,
     pub(crate) received_report_ids: Vec<u64>,
@@ -162,6 +173,15 @@ impl OrderExecutionStateV1 {
             liquidity_prints: Default::default(),
             algorithms: Default::default(),
             algorithm_timers: Default::default(),
+            packages: Default::default(),
+            package_timers: Default::default(),
+            package_quotes: Default::default(),
+            package_client_frame: None,
+            package_atomic_preview: false,
+            package_client_risk: None,
+            package_frames: Default::default(),
+            package_client_recalls: Default::default(),
+            received_opening: account.state().clone(),
             definition_history: instruments
                 .iter()
                 .map(|(&symbol, binding)| {

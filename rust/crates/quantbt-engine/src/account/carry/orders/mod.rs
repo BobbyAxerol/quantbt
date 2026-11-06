@@ -17,6 +17,7 @@ mod liquidity;
 mod liquidity_queue;
 mod matching;
 mod metadata;
+mod packages;
 mod observed;
 mod quantities;
 mod reports;

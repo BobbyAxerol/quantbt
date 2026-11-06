@@ -9,6 +9,8 @@ mod replay;
 mod transaction;
 mod types;
 mod valuation;
+mod observed_view;
+pub(crate) use observed_view::FinancialObservedViewV1;
 
 pub use effects::*;
 pub(crate) use product_operations::product_position_delta;
