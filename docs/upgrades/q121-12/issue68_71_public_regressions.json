@@ -1,0 +1,32 @@
+{
+  "github_issue_closure": "NOT_PERFORMED",
+  "rows": [
+    {
+      "issue": 68,
+      "status": "PASS_TESTED_BINDINGS_AND_NONZERO_ACTUAL_FUNDING; LATE_ENTITLEMENT_STILL_BLOCKED",
+      "witness": "tests/test_q12105_funding_clock.py + families_q12112/test_public_families.py"
+    },
+    {
+      "baseline_retained": ".maturin/q121-12/attempt-001/issue69-legacy-baseline/command.log",
+      "issue": 69,
+      "status": "LEGACY_MISACCOUNTING_REJECTED_AND_NATIVE_BORROW_REPAY_QUALIFIED_WITHIN_SCOPE"
+    },
+    {
+      "issue": 70,
+      "status": "EXECUTABLE_SYNTHETIC_THREE_FOUR_CURRENCY_ACTUAL_FLOW_NOT_ALL_VENUES"
+    },
+    {
+      "issue": "71A",
+      "status": "RECEIPT_DISTRIBUTION_REBASE_SHARE_DEBT_HEDGE_REDemption_TESTED"
+    },
+    {
+      "issue": "71B",
+      "status": "JOINT_RISK_ACTUAL_HEDGE_CLOSE_INCREASE_TESTED_NOT_VENUE_EXACT_PM"
+    },
+    {
+      "issue": 72,
+      "status": "Q12113_14_16_PENDING_NOT_CLOSED_HERE"
+    }
+  ],
+  "schema": "quantbt.q12112.issue_dispositions.v1"
+}

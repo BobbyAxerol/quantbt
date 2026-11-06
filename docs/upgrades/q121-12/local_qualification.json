@@ -1,0 +1,48 @@
+{
+  "candidate": {
+    "files": {
+      "_quantbt_native/__init__.py": "0f126297d1089905c778923e8b3afa883aa815b2a5e5b7ef208185d66bf9a1f9",
+      "_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so": "fb7c1f7f20d1f2f304e41a8925682ea04cc31316b7ff2456dc1e6a3779749a0e"
+    },
+    "schema": "quantbt.q12112.native_candidate.v1",
+    "scope": "LOCAL_SOURCE_CANDIDATE_NOT_RELEASE_VERSION_OR_WHEEL_CERTIFICATION",
+    "site_packages_modified": false,
+    "source_matched_reuse": {
+      "build_receipt": ".maturin/q121-11/attempt-001/native-build-certified/receipt.json",
+      "rust_source_pins_sha256": "57315ac8d836befcb53a0fccfbd2e4e6018b77c93ef0d8a3991d7cd437ef9a1a"
+    },
+    "wheel": ".maturin/q121-11/attempt-001/native-wheel-v5/quantbt_native-0.4.3-cp312-cp312-manylinux_2_34_x86_64.whl",
+    "wheel_sha256": "82922d8f084e93b95b270f0fb6b6f8a258b5ffddef98bac6222d10e906626e7f"
+  },
+  "empirical_calibration": "NOT_CERTIFIED",
+  "installed_remote_release": "Q12115_16_NOT_RUN",
+  "mandatory_open": [
+    {
+      "behavior": "late available_at funding entitlement currently rejects rather than resolving historical actual lots",
+      "counts_as_completion": false,
+      "id": "W01-LATE-ENTITLEMENT",
+      "status": "BLOCKED_PENDING_OWNER_SEMANTICS",
+      "witness": "tests/families_q12112/test_funding_calendar.py::test_w01_late_historical_entitlement_is_an_explicit_execution_blocker"
+    }
+  ],
+  "manifest": ".maturin/q121-12/attempt-001/family-evidence-v2/manifest.json",
+  "new_builds": 0,
+  "new_environments": 0,
+  "observed_integration": "NOT_ADMITTED_NO_QUALIFIED_FAMILY_PACK",
+  "private_data": false,
+  "publication": "NOT_AUTHORIZED",
+  "receipts": {
+    "architecture-001": ".maturin/q121-12/attempt-001/architecture-001/receipt.json",
+    "candidate-restore-001": ".maturin/q121-12/attempt-001/candidate-restore-001/receipt.json",
+    "family-evidence-002": ".maturin/q121-12/attempt-001/family-evidence-002/receipt.json",
+    "final-source-tests-001": ".maturin/q121-12/attempt-001/final-source-tests-001/receipt.json"
+  },
+  "schema": "quantbt.q12112.local_qualification.v1",
+  "status": "PARTIAL_MANDATORY_LATE_ENTITLEMENT_BLOCKED_OWNER_CONTRACT_PENDING",
+  "tests": {
+    "failed": 0,
+    "optional_known_baseline_nautilus_cases_deselected": 2,
+    "passed": 3228,
+    "skipped": 0
+  }
+}

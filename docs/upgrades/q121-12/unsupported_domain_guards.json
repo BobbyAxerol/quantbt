@@ -1,0 +1,70 @@
+{
+  "rows": [
+    {
+      "domain": "amm",
+      "status": "EXPLICIT_REJECTION_TESTED_NOT_EXECUTION_SUPPORT"
+    },
+    {
+      "domain": "chain_finality",
+      "status": "EXPLICIT_REJECTION_TESTED_NOT_EXECUTION_SUPPORT"
+    },
+    {
+      "domain": "gas",
+      "status": "EXPLICIT_REJECTION_TESTED_NOT_EXECUTION_SUPPORT"
+    },
+    {
+      "domain": "reorg",
+      "status": "EXPLICIT_REJECTION_TESTED_NOT_EXECUTION_SUPPORT"
+    },
+    {
+      "domain": "bridge",
+      "status": "EXPLICIT_REJECTION_TESTED_NOT_EXECUTION_SUPPORT"
+    },
+    {
+      "domain": "flash_loan",
+      "status": "EXPLICIT_REJECTION_TESTED_NOT_EXECUTION_SUPPORT"
+    },
+    {
+      "domain": "lp",
+      "status": "EXPLICIT_REJECTION_TESTED_NOT_EXECUTION_SUPPORT"
+    },
+    {
+      "domain": "corporate_actions",
+      "status": "EXPLICIT_REJECTION_TESTED_NOT_EXECUTION_SUPPORT"
+    },
+    {
+      "domain": "coupons",
+      "status": "EXPLICIT_REJECTION_TESTED_NOT_EXECUTION_SUPPORT"
+    },
+    {
+      "domain": "complex_deliverables",
+      "status": "EXPLICIT_REJECTION_TESTED_NOT_EXECUTION_SUPPORT"
+    },
+    {
+      "domain": "american_exercise",
+      "status": "EXPLICIT_REJECTION_TESTED_NOT_EXECUTION_SUPPORT"
+    },
+    {
+      "domain": "physical_delivery",
+      "status": "EXPLICIT_REJECTION_TESTED_NOT_EXECUTION_SUPPORT"
+    },
+    {
+      "domain": "quanto",
+      "status": "EXPLICIT_REJECTION_TESTED_NOT_EXECUTION_SUPPORT"
+    },
+    {
+      "domain": "historical_venue_exact",
+      "status": "EXPLICIT_REJECTION_TESTED_NOT_EXECUTION_SUPPORT"
+    },
+    {
+      "domain": "observed_rfq",
+      "status": "EXPLICIT_REJECTION_TESTED_NOT_EXECUTION_SUPPORT"
+    },
+    {
+      "domain": "observed_native_spread",
+      "status": "EXPLICIT_REJECTION_TESTED_NOT_EXECUTION_SUPPORT"
+    }
+  ],
+  "schema": "quantbt.q12112.guard_matrix.v1",
+  "witness": "tests/families_q12112/test_family_contracts.py::test_guard_rejection_is_not_support"
+}

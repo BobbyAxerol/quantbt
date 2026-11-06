@@ -1792,6 +1792,13 @@ class QuantBTEndpoint:
                 "route": "run_basis_arbitrage",
                 "sizing": "target_notional_to_base_qty or target_base_qty; linear contracts only",
             },
+            "FamilyExecutionSpec": {
+                "status": "opt_in_local_candidate_partial_phase_qualification",
+                "backends": "rust; accounting_backend=native_currency_v1",
+                "route": "existing_native_financial_orders",
+                "sizing": "explicit native lots/currency counts; no legacy spec translation",
+                "limits": "declared modeled profiles only; late historical funding entitlement blocked; no installed/release certificate",
+            },
             "StatArbPairSpec": {
                 "status": "supported",
                 "backends": "native_event,native_vectorized,nautilus",

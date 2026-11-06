@@ -41991,7 +41991,18 @@ render/remote/release coverage remain separate unapproved work, not early PASS.
 <a id="q121-12"></a>
 ### Phase Q121-12 - Arbitrage-Family Closure and Instrument-Agnostic Conformance
 
-**Status:** OWNER_PHASE_APPROVED / IMPLEMENTATION_ADMITTED / TESTS_NOT_RUN / NO_CAPABILITY_PROMOTED.
+**Status:** IMPLEMENTED_AND_TESTED_WITHIN_DECLARED_LOCAL_PACKETS / PARTIAL_MANDATORY_W01_LATE_ENTITLEMENT_BLOCKED / NO_CAPABILITY_PROMOTED.
+**Current Receipt:** The [local report](../docs/upgrades/q121-12/phase-report.md)
+and [qualification index](../docs/upgrades/q121-12/local_qualification.json)
+record3228passing scoped tests, two separately disclosed optional baseline
+Nautilus exclusions,15public synthetic account packets and45matched retention
+cost cells. Existing arbitrage/options/portfolio facades share one native
+financial owner; source-matched Q121-11 candidate005 is reused without rebuild.
+**Exit remains blocked:** late-published historical funding entitlement still
+rejects. Owner contract decision is pending; its rejection witness is not W01
+completion. Selected inverse valuation/variation settlement is tested, not
+inverse order matching. Observed/venue calibration and Q121-15/16 installed,
+render, remote/release gates are not claimed. Q121-13 has not started.
 **Current Admission:** Owner approved Q121-12 after Q121-11. The
 [contract freeze](../docs/upgrades/q121-12/contract-freeze.md),
 [execution budget](../docs/upgrades/q121-12/test_execution_plan.json) and

@@ -23,6 +23,30 @@ rejection test is a blocker witness, not W01 completion. Owner contract question
 is pending; do not label the whole phase PASS. No new native build was needed
 for this Python facade integration and no observed/native-venue claim follows.
 
+## Final Selected Source Gate And Evidence
+
+`final-source-tests-001`:3228passed,2known optional baseline Nautilus cases
+deselected,0skipped; source unchanged;40.596s wrapper wall and738,660,352bytes
+observed tree peak RSS. `architecture-001` passes without raising limits.
+The185new family tests cover input/output/third-asset fees and a four-currency
+cycle as well as the family and causal witnesses described above.
+
+`family-evidence-002` retains15actual packets and45matched retention cost cells;
+V2 pins the extension itself (`fb7c1f7f...`), separately from its Python loader.
+V1 is retained with its original mislabeled loader-hash field and is not used
+as native provenance. No financial execution changed between these manifests.
+The [qualification index](local_qualification.json) deliberately remains PARTIAL
+because W01 historical entitlement is pending, despite passing selected tests.
+
+## Resource Release
+
+Host PID/FD/maps cleanup reviewed160PIDs, found no busy scratch owner and
+preserved1239protected files with zero mismatches. Removed exact ignored pytest,
+Numba and extracted-native scratch only. Observed free-space recovery9,641,984
+bytes,15,613,071,360bytes available afterward. Native rerun requires exact-wheel
+restoration. The owner plan hunk and before/after plan hash are unchanged at
+cleanup; this operational PASS does not unblock W01 or certify the whole phase.
+
 1. Owner approved phase12 after the scoped Q121-11 local receipt134c69e. Read
    plan/linked guide, frozen release matrix, product/package foundations and
    architecture/cleanup contracts. Existing owner plan hunk stays preserved.
