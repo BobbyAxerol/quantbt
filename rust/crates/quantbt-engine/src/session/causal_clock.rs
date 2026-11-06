@@ -13,6 +13,8 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use quantbt_domain::ids::TimestampNs;
 
+mod generated;
+
 pub const CAUSAL_CLOCK_VERSION_V1: u16 = 1;
 
 /// Assigned from semantic identity, never an alias, worker, or admission index.
@@ -307,6 +309,10 @@ impl CausalClock {
         self.entries.len() - self.dispatched_count
     }
 
+    pub const fn dispatched_count(&self) -> usize {
+        self.dispatched_count
+    }
+
     pub const fn frontier(&self) -> Option<ClockInstantV1> {
         self.last
     }
@@ -351,46 +357,6 @@ impl CausalClock {
         }
         self.sealed_through = Some(cutoff);
         Ok(())
-    }
-
-    /// Generate only from dispatched facts known at the generating actor's own
-    /// frontier. Later microstep OR positive latency is mandatory relative to the
-    /// current clock, not just an old cause. The target actor may be different.
-    pub fn schedule_generated(
-        &mut self,
-        by: ActorV1,
-        event: ClockEventV1,
-    ) -> Result<(), ClockErrorV1> {
-        if event.causes.len() > self.config.max_causes_per_event {
-            return Err(ClockErrorV1::CauseCapacityExceeded(event.id));
-        }
-        if event.causes.is_empty() {
-            return Err(ClockErrorV1::GeneratedWithoutCause(event.id));
-        }
-        let frontier = self
-            .actor_frontier(by)
-            .ok_or(ClockErrorV1::UnknownActorFrontier(by))?;
-        for cause in &event.causes {
-            let entry = self
-                .entries
-                .get(cause)
-                .ok_or(ClockErrorV1::UnknownCause(*cause))?;
-            if !entry.dispatched {
-                return Err(ClockErrorV1::UndispatchedCause(*cause));
-            }
-            if entry.event.times.known_at(by) > frontier.ts
-                || entry.dispatch_order > self.actor_knowledge_watermarks[by.index()]
-            {
-                return Err(ClockErrorV1::CauseNotKnown {
-                    cause: *cause,
-                    actor: by,
-                });
-            }
-        }
-        if self.last.is_none_or(|last| event.at <= last) {
-            return Err(ClockErrorV1::GeneratedNotLater(event.id));
-        }
-        self.admit(std::slice::from_ref(&event), true)
     }
 
     /// Dispatch metadata only. A bounded ready-set scan chooses logical time,
