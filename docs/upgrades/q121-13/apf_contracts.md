@@ -1,6 +1,8 @@
 # APF Evidence And Return Contracts
 
-Status: implementation in progress; this document is not a test receipt.
+Status: implemented; current certification is in [the phase report](phase-report.md)
+and [source-final qualification](local_qualification.json). This specification
+is not itself an execution receipt.
 Authoritative scope: [Q121-13](../../../upgrade/implement.md#q121-13) and
 [guide Q121-13](../../../upgrade/QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-13).
 
@@ -24,6 +26,11 @@ New contracts represent previously absent semantics, not a second account:
 `FlowAwareReportingContractV1`. Every run binds namespace/producer/run/revision,
 alpha code/lineage/parameter digest or schedule, physical reporting scope,
 source revisions, stage, data role, observation vintage and committed watermark.
+Resolved source manifests require a semantic `table_digest`. Frame admission
+creates it from canonical table content; a retained digest cannot silently be
+replaced when data changes. Resolver outputs must match their admitted manifest.
+An unbound manifest is an explicit frame-admission template, not a certified
+catalog entry. Revisions preserve old bound inputs.
 Explicit `data_role_intervals` preserve mixed IS/OOS roles; folder names never
 grant causal rights. Content hashes establish identity, not external truth.
 
@@ -41,6 +48,9 @@ return is `closing_unit_NAV / opening_unit_NAV - 1`; log is defined only for a
 strictly positive gross return. Total return, elapsed CAGR and investment DD
 use that same unit path. A nanosecond year is explicitly `year_days * 86400s`;
 the default registered here is365 days, not an unstated trading-day conversion.
+Boundary reconciliation uses relative tolerance only, not an absolute currency
+epsilon. Log returns derive from positive unit NAVs directly, so simple-return
+rounding near-1 does not turn a tiny positive NAV into bankruptcy.
 
 Flows at an observation timestamp use explicit microstep `sequence`; beginning,
 middle and end of period are not interchangeable. A scope-entry baseline is a
@@ -90,6 +100,12 @@ same immutable `EvidenceBundle`. Unknown formats, pickle/alpha execution,
 traversal/symlinks and conflicting identities are rejected. Source roots are
 read-only. Resolvers are trusted caller code, not a sandbox for arbitrary Python.
 No built-in HTTP, database, live credential or deployment dependency is added.
+Current storage is bounded JSON tables, not a universal Parquet/CSV reader.
+Legacy/result adapters project the declared canonical columns; catalog discovery
+reads metadata before selected-run artifacts. A JSON prefix must itself be a
+complete table. Producers must retain immutable revision files/chunks; mutating
+an earlier JSON array in place is not append-only evidence. Pinned RunKeys are
+required; automatic best-run/latest-representative selection is not activated.
 
 Cache identity includes the entire evidence and plan, including flow/FX/role/
 revision/clock/view versions. Cache hits do not bypass source admission. Sample
@@ -102,3 +118,11 @@ new output root outside source archives and commits only after durable files.
 Public disclosure omits private account/run detail. Chart consumers read fields;
 they do not recalculate financial paths. Shared rendering certification remains
 Q121-15/16.
+
+Unit/physical boundary paths inherit their parent manifest's knowledge vintage
+and snapshot identity. They are chart/DD observations, not permission to backdate
+an allocator to each economic timestamp. Fine-grained return rows retain their
+own availability too; causal consumers must satisfy both parent and row rights.
+Exposure table presence alone never certifies Level E. Exact/full redemption
+requires an explicit scope-end/segment treatment; the service preserves its
+pre-redemption unit path and does not invent a100% investment loss.

@@ -1,0 +1,34 @@
+{
+  "artifacts": {
+    ".maturin/q121-13/attempt-001/core-artifacts-v3/quantbt_engine-1.2.0-py3-none-any.whl": "93cd4dd18caac08aaf3b8002907d19e1c4a334a478cbd67ac8a584ed843c274f",
+    ".maturin/q121-13/attempt-001/core-artifacts-v3/quantbt_engine-1.2.0.tar.gz": "4f01eea86793d19d336fbcbd618350f59908523e434635795081a9e482308c79"
+  },
+  "commands": {
+    "api-inventory-check-v3": {
+      "path": ".maturin/q121-13/attempt-001/api-inventory-check-v3/receipt.json",
+      "sha256": "7078fb41cd2b7e647a09f7aff02264f703ad1dfd475059d9707b510330174d40"
+    },
+    "architecture-final-v3": {
+      "path": ".maturin/q121-13/attempt-001/architecture-final-v3/receipt.json",
+      "sha256": "ef199d99563f5e71ab4f33e46d9952755469ee456d97401d5c102532e9d43dda"
+    },
+    "final-functional-regression-v3": {
+      "path": ".maturin/q121-13/attempt-001/final-functional-regression-v3/receipt.json",
+      "sha256": "275d24c0edd616259ac15a2e848187d313671f4f4b8ae009e1d10d54159a236b"
+    },
+    "installed-core-v3": {
+      "path": ".maturin/q121-13/attempt-001/installed-core-v3/receipt.json",
+      "sha256": "5c8d2c141cd0108b007532373f84a1ef33f89971e50cb0bacbe7950ceb002db5"
+    },
+    "public-workload-measure-v3": {
+      "path": ".maturin/q121-13/attempt-001/public-workload-measure-v3/receipt.json",
+      "sha256": "6c08f49bfbb618a94be764ca4509f9c4963b1e6a1aa22bdbdc7ab3bdf3637306"
+    }
+  },
+  "financial_sources": "RUST_CORE_BACKENDS_WFO_OPTIMIZATION_AND_LEGACY_METRICS_UNCHANGED_FROM_B618CA6",
+  "installed_proof": ".maturin/q121-13/attempt-001/core-package-v3.json",
+  "native": "EXACT_Q12112_CANDIDATE002_RETAINED_NOT_IMPORTED_OR_REBUILT",
+  "package_source_files": 440,
+  "schema": "quantbt.q12113.source_receipts.v1",
+  "source_pins": "0370fa882d6f885f90f2f6f660a67d76c12c8235acc69f433b388927b21124b6"
+}

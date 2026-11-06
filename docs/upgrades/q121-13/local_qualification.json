@@ -1,0 +1,234 @@
+{
+  "artifacts": {
+    ".maturin/q121-13/attempt-001/core-artifacts-v3/quantbt_engine-1.2.0-py3-none-any.whl": "93cd4dd18caac08aaf3b8002907d19e1c4a334a478cbd67ac8a584ed843c274f",
+    ".maturin/q121-13/attempt-001/core-artifacts-v3/quantbt_engine-1.2.0.tar.gz": "4f01eea86793d19d336fbcbd618350f59908523e434635795081a9e482308c79"
+  },
+  "baseline": "b618ca6",
+  "cleanup": {
+    "after_available_bytes": 15520870400,
+    "after_free_inodes": 6220847,
+    "before_available_bytes": 15450804224,
+    "busy_owners": [],
+    "captured_utc": "2026-11-06T22:49:52.425194+00:00",
+    "delegates_closed": [
+      "01a1b29d-3b98-7670-9820-2c5350036142",
+      "01a1b2ae-826e-79b1-b49c-d16db2d780d7",
+      "01a1b2c0-efac-7df3-a781-5bebeadd1540"
+    ],
+    "earlier_delegate_registry_status": null,
+    "executed": true,
+    "host_pid1": "systemd",
+    "host_pids_checked": 176,
+    "observed_free_bytes_delta": 70066176,
+    "preserved": "all source, artifacts, receipts, existing environments/offline libraries, private data and unrelated services",
+    "protected_files": 1370,
+    "protected_mismatches": [],
+    "removed_paths": [
+      ".maturin/q121-13/attempt-001/scratch/pytest",
+      ".maturin/q121-13/attempt-001/scratch/numba",
+      ".maturin/q121-13/attempt-001/scratch/core-build",
+      ".maturin/q121-13/attempt-001/scratch/core-consumer"
+    ],
+    "schema": "quantbt.q12113.cleanup.v1",
+    "single_owner_lock": ".maturin/q121-runtime-owner.lock",
+    "source_unchanged": true,
+    "status": "PASS"
+  },
+  "financial_replays": 0,
+  "future": "Q12114_15_16_NOT_STARTED",
+  "historical_nonpass": [
+    {
+      "class": "tests.metrics.test_boundaries",
+      "name": "test_t01_t08_every_existing_production_byte_is_unchanged[rust/crates/quantbt-domain/src/lib.rs]",
+      "status": "FAIL_RETAINED_HISTORICAL_SOURCE_LOCK_NOT_CURRENT_FINANCIAL_PARITY"
+    },
+    {
+      "class": "tests.metrics.test_boundaries",
+      "name": "test_t01_t08_every_existing_production_byte_is_unchanged[rust/crates/quantbt-domain/src/numeric.rs]",
+      "status": "FAIL_RETAINED_HISTORICAL_SOURCE_LOCK_NOT_CURRENT_FINANCIAL_PARITY"
+    },
+    {
+      "class": "tests.metrics.test_boundaries",
+      "name": "test_t01_t08_every_existing_production_byte_is_unchanged[rust/crates/quantbt-engine/src/account/mod.rs]",
+      "status": "FAIL_RETAINED_HISTORICAL_SOURCE_LOCK_NOT_CURRENT_FINANCIAL_PARITY"
+    },
+    {
+      "class": "tests.metrics.test_boundaries",
+      "name": "test_t01_t08_every_existing_production_byte_is_unchanged[rust/crates/quantbt-engine/src/orders/mod.rs]",
+      "status": "FAIL_RETAINED_HISTORICAL_SOURCE_LOCK_NOT_CURRENT_FINANCIAL_PARITY"
+    },
+    {
+      "class": "tests.metrics.test_boundaries",
+      "name": "test_t01_t08_every_existing_production_byte_is_unchanged[rust/crates/quantbt-engine/src/session.rs]",
+      "status": "FAIL_RETAINED_HISTORICAL_SOURCE_LOCK_NOT_CURRENT_FINANCIAL_PARITY"
+    },
+    {
+      "class": "tests.metrics.test_boundaries",
+      "name": "test_t01_t08_every_existing_production_byte_is_unchanged[rust/native_event/src/lib.rs]",
+      "status": "FAIL_RETAINED_HISTORICAL_SOURCE_LOCK_NOT_CURRENT_FINANCIAL_PARITY"
+    },
+    {
+      "class": "tests.metrics.test_boundaries",
+      "name": "test_t01_t08_every_existing_production_byte_is_unchanged[rust/native_event/src/reactive_numeric.rs]",
+      "status": "FAIL_RETAINED_HISTORICAL_SOURCE_LOCK_NOT_CURRENT_FINANCIAL_PARITY"
+    },
+    {
+      "class": "tests.metrics.test_boundaries",
+      "name": "test_t01_t08_every_existing_production_byte_is_unchanged[src/quantbt/__init__.py]",
+      "status": "FAIL_RETAINED_HISTORICAL_SOURCE_LOCK_NOT_CURRENT_FINANCIAL_PARITY"
+    },
+    {
+      "class": "tests.metrics.test_boundaries",
+      "name": "test_t01_t08_every_existing_production_byte_is_unchanged[src/quantbt/backends/_native_event_rust.py]",
+      "status": "FAIL_RETAINED_HISTORICAL_SOURCE_LOCK_NOT_CURRENT_FINANCIAL_PARITY"
+    },
+    {
+      "class": "tests.metrics.test_boundaries",
+      "name": "test_t01_t08_every_existing_production_byte_is_unchanged[src/quantbt/backends/native_event.py]",
+      "status": "FAIL_RETAINED_HISTORICAL_SOURCE_LOCK_NOT_CURRENT_FINANCIAL_PARITY"
+    },
+    {
+      "class": "tests.metrics.test_boundaries",
+      "name": "test_t01_t08_every_existing_production_byte_is_unchanged[src/quantbt/backends/native_portfolio_package.py]",
+      "status": "FAIL_RETAINED_HISTORICAL_SOURCE_LOCK_NOT_CURRENT_FINANCIAL_PARITY"
+    },
+    {
+      "class": "tests.metrics.test_boundaries",
+      "name": "test_t01_t08_every_existing_production_byte_is_unchanged[src/quantbt/backends/native_vectorized.py]",
+      "status": "FAIL_RETAINED_HISTORICAL_SOURCE_LOCK_NOT_CURRENT_FINANCIAL_PARITY"
+    },
+    {
+      "class": "tests.metrics.test_boundaries",
+      "name": "test_t01_t08_every_existing_production_byte_is_unchanged[src/quantbt/core/event.py]",
+      "status": "FAIL_RETAINED_HISTORICAL_SOURCE_LOCK_NOT_CURRENT_FINANCIAL_PARITY"
+    },
+    {
+      "class": "tests.metrics.test_boundaries",
+      "name": "test_t01_t08_every_existing_production_byte_is_unchanged[src/quantbt/core/instrument_registry_v2.py]",
+      "status": "FAIL_RETAINED_HISTORICAL_SOURCE_LOCK_NOT_CURRENT_FINANCIAL_PARITY"
+    },
+    {
+      "class": "tests.metrics.test_boundaries",
+      "name": "test_t01_t08_every_existing_production_byte_is_unchanged[src/quantbt/core/market_calendar_v2.py]",
+      "status": "FAIL_RETAINED_HISTORICAL_SOURCE_LOCK_NOT_CURRENT_FINANCIAL_PARITY"
+    },
+    {
+      "class": "tests.metrics.test_boundaries",
+      "name": "test_t01_t08_every_existing_production_byte_is_unchanged[src/quantbt/core/prepared_execution_v2.py]",
+      "status": "FAIL_RETAINED_HISTORICAL_SOURCE_LOCK_NOT_CURRENT_FINANCIAL_PARITY"
+    },
+    {
+      "class": "tests.metrics.test_boundaries",
+      "name": "test_t01_t08_every_existing_production_byte_is_unchanged[src/quantbt/core/preprocessor.py]",
+      "status": "FAIL_RETAINED_HISTORICAL_SOURCE_LOCK_NOT_CURRENT_FINANCIAL_PARITY"
+    },
+    {
+      "class": "tests.metrics.test_boundaries",
+      "name": "test_t01_t08_every_existing_production_byte_is_unchanged[src/quantbt/core/reactive.py]",
+      "status": "FAIL_RETAINED_HISTORICAL_SOURCE_LOCK_NOT_CURRENT_FINANCIAL_PARITY"
+    },
+    {
+      "class": "tests.metrics.test_boundaries",
+      "name": "test_t01_t08_every_existing_production_byte_is_unchanged[src/quantbt/endpoint.py]",
+      "status": "FAIL_RETAINED_HISTORICAL_SOURCE_LOCK_NOT_CURRENT_FINANCIAL_PARITY"
+    },
+    {
+      "class": "tests.metrics.test_boundaries",
+      "name": "test_t01_t08_every_existing_production_byte_is_unchanged[src/quantbt/engines.py]",
+      "status": "FAIL_RETAINED_HISTORICAL_SOURCE_LOCK_NOT_CURRENT_FINANCIAL_PARITY"
+    },
+    {
+      "class": "tests.metrics.test_boundaries",
+      "name": "test_t01_t08_every_existing_production_byte_is_unchanged[src/quantbt/preparation/native_event.py]",
+      "status": "FAIL_RETAINED_HISTORICAL_SOURCE_LOCK_NOT_CURRENT_FINANCIAL_PARITY"
+    },
+    {
+      "class": "tests.metrics.test_reporting_conformance",
+      "name": "test_met02_t08_t10_protected_sources_privacy_no_hot_consumer_or_oracle_import",
+      "status": "FAIL_RETAINED_HISTORICAL_SOURCE_LOCK_NOT_CURRENT_FINANCIAL_PARITY"
+    },
+    {
+      "class": "tests.metrics.test_source_amendments",
+      "name": "test_current_source_is_exact_final_reviewed_blob[rust/crates/quantbt-engine/src/output/mod.rs]",
+      "status": "FAIL_RETAINED_HISTORICAL_SOURCE_LOCK_NOT_CURRENT_FINANCIAL_PARITY"
+    },
+    {
+      "class": "tests.metrics.test_source_amendments",
+      "name": "test_current_source_is_exact_final_reviewed_blob[rust/crates/quantbt-engine/src/output/static_tape.rs]",
+      "status": "FAIL_RETAINED_HISTORICAL_SOURCE_LOCK_NOT_CURRENT_FINANCIAL_PARITY"
+    },
+    {
+      "class": "tests.metrics.test_source_amendments",
+      "name": "test_current_source_is_exact_final_reviewed_blob[rust/crates/quantbt-engine/src/session.rs]",
+      "status": "FAIL_RETAINED_HISTORICAL_SOURCE_LOCK_NOT_CURRENT_FINANCIAL_PARITY"
+    },
+    {
+      "class": "tests.metrics.test_source_amendments",
+      "name": "test_current_source_is_exact_final_reviewed_blob[rust/crates/quantbt-execution/src/lib.rs]",
+      "status": "FAIL_RETAINED_HISTORICAL_SOURCE_LOCK_NOT_CURRENT_FINANCIAL_PARITY"
+    },
+    {
+      "class": "tests.metrics.test_source_amendments",
+      "name": "test_current_source_is_exact_final_reviewed_blob[rust/crates/quantbt-execution/src/target.rs]",
+      "status": "FAIL_RETAINED_HISTORICAL_SOURCE_LOCK_NOT_CURRENT_FINANCIAL_PARITY"
+    },
+    {
+      "class": "tests.metrics.test_source_amendments",
+      "name": "test_current_source_is_exact_final_reviewed_blob[rust/native_event/src/lib.rs]",
+      "status": "FAIL_RETAINED_HISTORICAL_SOURCE_LOCK_NOT_CURRENT_FINANCIAL_PARITY"
+    },
+    {
+      "class": "tests.metrics.test_source_amendments",
+      "name": "test_current_source_is_exact_final_reviewed_blob[src/quantbt/backends/_native_event_rust.py]",
+      "status": "FAIL_RETAINED_HISTORICAL_SOURCE_LOCK_NOT_CURRENT_FINANCIAL_PARITY"
+    },
+    {
+      "class": "tests.metrics.test_source_amendments",
+      "name": "test_current_source_is_exact_final_reviewed_blob[src/quantbt/backends/native_event.py]",
+      "status": "FAIL_RETAINED_HISTORICAL_SOURCE_LOCK_NOT_CURRENT_FINANCIAL_PARITY"
+    },
+    {
+      "class": "tests.metrics.test_source_amendments",
+      "name": "test_current_source_is_exact_final_reviewed_blob[src/quantbt/optimization/wfo_study.py]",
+      "status": "FAIL_RETAINED_HISTORICAL_SOURCE_LOCK_NOT_CURRENT_FINANCIAL_PARITY"
+    }
+  ],
+  "installed_scope": "CPYTHON312_LOCAL_CLEAN_WHEEL_TARGET; SDIST_SOURCE_EXACT; NOT_FINAL_RELEASE_PAIR",
+  "native_builds": 0,
+  "new_environments": 0,
+  "private_data": false,
+  "publication": "NOT_AUTHORIZED",
+  "receipts": {
+    "api-inventory-check-v3": {
+      "path": ".maturin/q121-13/attempt-001/api-inventory-check-v3/receipt.json",
+      "sha256": "7078fb41cd2b7e647a09f7aff02264f703ad1dfd475059d9707b510330174d40"
+    },
+    "architecture-final-v3": {
+      "path": ".maturin/q121-13/attempt-001/architecture-final-v3/receipt.json",
+      "sha256": "ef199d99563f5e71ab4f33e46d9952755469ee456d97401d5c102532e9d43dda"
+    },
+    "final-functional-regression-v3": {
+      "path": ".maturin/q121-13/attempt-001/final-functional-regression-v3/receipt.json",
+      "sha256": "275d24c0edd616259ac15a2e848187d313671f4f4b8ae009e1d10d54159a236b"
+    },
+    "installed-core-v3": {
+      "path": ".maturin/q121-13/attempt-001/installed-core-v3/receipt.json",
+      "sha256": "5c8d2c141cd0108b007532373f84a1ef33f89971e50cb0bacbe7950ceb002db5"
+    },
+    "public-workload-measure-v3": {
+      "path": ".maturin/q121-13/attempt-001/public-workload-measure-v3/receipt.json",
+      "sha256": "6c08f49bfbb618a94be764ca4509f9c4963b1e6a1aa22bdbdc7ab3bdf3637306"
+    }
+  },
+  "schema": "quantbt.q12113.local_qualification.v1",
+  "source_pins_sha256": "0370fa882d6f885f90f2f6f660a67d76c12c8235acc69f433b388927b21124b6",
+  "source_scope": "CURRENT_PHASE_SOURCE_AND_FUNCTIONAL_GATES_NOT_REWRITTEN_MET_HISTORY",
+  "status": "LOCAL_SCOPED_PASS",
+  "tests": {
+    "apf_passed": 91,
+    "failed": 0,
+    "historical_source_lock_cases_deselected": 31,
+    "selected_passed": 1108,
+    "skipped": 0
+  }
+}

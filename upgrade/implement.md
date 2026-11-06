@@ -2,7 +2,24 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Latest authorized state (2026-11-06, Asia/Saigon):** the owner approved the
+**Latest authorized state (2026-11-06, UTC):** owner-approved Q121-13 has
+**LOCAL_SCOPED_PASS / HOST_CLEANUP_COMPLETE / OWNER_REVIEW_READY**, based on
+the [phase report](../docs/upgrades/q121-13/phase-report.md) and
+[source-final receipt](../docs/upgrades/q121-13/local_qualification.json).
+Read-only folder/frame/resolver evidence and exact-only return normalization
+are qualified; this is not Q121-14 statistics/allocator, rendering or release.
+Final source:1,108 selected Python cases PASS, including91 APF cases,0fail/skip;
+31 historical MET byte-lock cases remain non-PASS and explicitly deselected,
+not waived or changed into financial parity. The final release-source gate must
+reconcile them before publication. Installed core wheel/example/CLI parity and
+source-exact sdist passed locally; no Rust rebuild or financial replay occurred.
+The [cleanup](../docs/maintenance/Q121_13_CLEANUP.md) preserves1,370 hashes and
+recovers70,066,176bytes. Q121-12's owner-approved historical-funding continuation
+is [locally closed](../docs/upgrades/q121-12/late_entitlement_report.md).
+Q121-14/15/16 remain NOT_STARTED/APPROVAL_PENDING. No push, workflow, version
+activation, merge, tag or publication is authorized by this checkpoint.
+
+**Historical authorized checkpoint (2026-11-06, Asia/Saigon):** the owner approved the
 sequential Q121-07 ->08 ->09 overnight package, with a gate between phases.
 Q121-07 is closed in its fixed-snapshot scope at `0a05b27`, including exact local
 artifact checks, regression and host cleanup; actual execution integration keeps
@@ -40144,16 +40161,14 @@ NOT_STARTED with individual approvals PENDING and implementation gates NOT_RUN.
 <a id="q121-upgrade-scope"></a>
 ## QuantBT 1.2.1 - Economics, Multi-Leg Execution, APF And Domain Visualization
 
-**Current status:** Q121-01/02/04 PHASE_REVIEW_READY; Q121-03 correctness qualified,
-original cost misses retained and optimization owner-deferred. Q121-05 has scoped
-local lifecycle/funding qualification; mixed carry/matching integration remains
-explicitly downstream, not public promotion. Q121-06 has local supplied-product
-financial qualification with baseline validator/operational limits retained for
-owner review, not unconditional all-route PASS. Q121-07 fixed-snapshot risk is
-locally qualified with final-source receipts and cleanup. Owner-approved08/09
-remain sequential:08 is next;09 waits for08's exit gate.
-Q121-10..16 NOT_STARTED /
-APPROVAL_PENDING. Foundation approval is not later-domain promotion.
+**Current status:** Q121-01..13 have individually authorized local checkpoints
+as recorded in the phase map below. Q121-03's original cost misses and named
+historical source/optional-validator non-PASS cases remain explicit; scoped
+foundation and modeled-domain qualification is not unrestricted venue/release
+promotion. Q121-12 historical funding is locally closed; Q121-13 now qualifies
+the read-only APF evidence/returns layer, not downstream statistics or replay.
+Q121-14..16 remain NOT_STARTED / APPROVAL_PENDING. No remote/release workflow
+or public version activation follows automatically from these local gates.
 **Original planning checkpoint:** PLAN_WRITTEN / PHASE_APPROVALS_PENDING /
 IMPLEMENTATION_NOT_STARTED (historical, superseded by the current phase map).
 **Owner request:** 2026-11-05, Asia/Saigon. Add the 16 existing guide phases,
@@ -40204,10 +40219,11 @@ Q121-01 reproduces actual source and installed behavior before assigning bugs.
 <a id="q121-phase-map"></a>
 ### Q121 Phase Map And Approval Order
 
-The owner approved Q121-01/02/03 individually. Rows01/02 are PHASE_REVIEW_READY;
-row03 retains an explicit cost review, not an unconditional PASS. Rows04..16
-retain approval PENDING, execution NOT_STARTED and tests NOT_RUN. Planning or
-foundation tests do not advance a later financial-domain row to PASS.
+The owner approved Q121-01..13 sequentially, with their scoped exit gates.
+Row03 retains an owner-deferred cost review, not an unconditional PASS. Only
+rows14..16 remain unapproved and unstarted. Historical non-PASS receipts retain
+their original status; foundation tests do not certify downstream financial,
+statistical, rendering or release claims.
 
 | Phase | Scope | Direct dependencies | Current status |
 |---|---|---|---|
@@ -40222,8 +40238,8 @@ foundation tests do not advance a later financial-domain row to PASS.
 | [Q121-09](#q121-09) | Liquidity, queue, latency and matching costs | 02,03,08 | LOCAL_SCOPED_PASS / OBSERVED_TAKER_SLICE_PASS / CALIBRATION_NOT_CERTIFIED |
 | [Q121-10](#q121-10) | BBO, bracket/OCO, trailing, chase, iceberg and TWAP | 08,09 | LOCAL_SCOPED_PASS / GENERIC_POLICY_AND_REUSED_OBSERVED_SLICE |
 | [Q121-11](#q121-11) | Multi-leg graph, commitments, spread and RFQ | 04,05,06,07,08,09,10 | LOCAL_SCOPED_PASS / GENERIC_MODELED / OWNER_REVIEW_READY |
-| [Q121-12](#q121-12) | Arbitrage-family and public-route conformance | 05,06,07,08,09,10,11 | NOT_STARTED |
-| [Q121-13](#q121-13) | APF artifacts, archives and canonical return service | 02,03,04 | NOT_STARTED |
+| [Q121-12](#q121-12) | Arbitrage-family and public-route conformance | 05,06,07,08,09,10,11 | LOCAL_DECLARED_SCOPE_CLOSED / HISTORICAL_FUNDING_CLOSED / NO_PROMOTION |
+| [Q121-13](#q121-13) | APF artifacts, archives and canonical return service | 02,03,04 | LOCAL_SCOPED_PASS / HOST_CLEANUP_COMPLETE / OWNER_REVIEW_READY |
 | [Q121-14](#q121-14) | APF dependence, marginal economics and replay bridge | 13; joint replay also 11,12 | NOT_STARTED |
 | [Q121-15](#q121-15) | Public/WFO integration, performance and domain plot closure | 12,13,14 | NOT_STARTED |
 | [Q121-16](#q121-16) | Independent review, installed artifacts, docs and handoff | 12,13,14,15 | NOT_STARTED |
@@ -42127,7 +42143,13 @@ No push, main merge, issue closure, default/score/production-setting change, rel
 <a id="q121-13"></a>
 ### Phase Q121-13 - APF Evidence, Archive Sources And Canonical Return Service
 
-**Status:** OWNER_APPROVED / IMPLEMENTATION_IN_PROGRESS / TESTS_NOT_RUN / NO_CAPABILITY_PROMOTED.
+**Status:** LOCAL_SCOPED_PASS / HOST_CLEANUP_COMPLETE / OWNER_REVIEW_READY / NO_CAPABILITY_PROMOTED.
+**Current receipt:** [report](../docs/upgrades/q121-13/phase-report.md),
+[qualification](../docs/upgrades/q121-13/local_qualification.json),
+[API map](../docs/upgrades/q121-13/apf_public_api_map.json) and
+[cleanup](../docs/maintenance/Q121_13_CLEANUP.md). Public API is additive and
+read-only; no financial execution, Mode4/5, sampler, Ridge or legacy scientific
+metric contract was changed. Q121-14/15/16 remain individually unapproved.
 **Current admission:** Q121-13 only, from `b618ca6` on
 `feat/v1.2.1-economics-apf`; Q121-14/15/16, remote CI and publication are not
 activated. Owner approved the separately versioned exact-only TWR contract and
@@ -42212,7 +42234,9 @@ consumer/replay requirements retain their owning phases and integration statuses
 - Planned expected only: positive peak100 -> equity-50 preserves DD150% and
   crossing loss; log/CAGR outside their domains return null with reasons.
 - ADJ/VIS controls are child evidence, not additions to310 requirement records
-  or96 WPs. All examples/tests above remain planned, not executed or passed.
+  or96 WPs. These were registered expectations, not test counts. Their actual
+  phase13 numerical/status and acceptance evidence is now in the current
+  qualification; downstream statistical/replay rows retain their owning gates.
 
 **Charts / Researcher Output:** use the [shared visual contract](#q121-visual-contract).
 W01/W03/W05 supply run_key, snapshot/revision/digests, scope/account, interval and
@@ -42268,6 +42292,47 @@ parity and separate conformance/observed-integration/calibration evidence axes.
 adapters, normalization and service/cache commits; preserve the owner's plan hunk.
 Use typed version/contract flags and new output revisions; preserve prior readers,
 original evidence and recorded facts. No automatic push, main merge or release.
+
+**Current Journal / Exit Review (2026-11-06 UTC):**
+- Source baseline `b618ca6`; scoped commits introduce immutable evidence/return
+  contracts, safe sources, exact flow unitization, role/knowledge qualification,
+  cache invalidation and the installed local public example. Domain decisions
+  above were owner-approved before implementation. V1 no-flow reporting and
+  actual account/order/Rust/WFO/optimization sources remain byte-unchanged.
+- Peer review caught and tests fixed pre-flow DD extrema, old crossing losses
+  at recapitalization, mixed IS/OOS boundaries, future physical marks and public
+  eligibility disclosures. Resolver/cache evidence now binds actual canonical
+  table content; flow/FX revisions preserve old reports. Tiny-currency boundaries
+  use relative-only reconciliation; positive tiny NAVs keep valid log returns.
+- Final v3 functional, architecture, API inventory, installed core and measured
+  public workload share source-pins SHA256
+  `0370fa882d6f885f90f2f6f660a67d76c12c8235acc69f433b388927b21124b6`.
+  Functional run:1,108PASS including91APF,0fail/skip. Earlier31 historical MET
+  byte-lock failures are retained/deselected, not PASS; final-release source
+  qualification must reconcile them. No all-repository-green claim.
+- Independent amounts: deposit50 into100 then close165 gives TWR10% versus
+  physical65%; pre-flow peak200 then deposit100/close225 preserves25% unit DD;
+  equity100 ->-50 preserves-150% return/DD150% with invalid log/CAGR reasons.
+  Decimal100 subcases count as one test, not100 distinct pytest cases.
+- Offline private core candidate still has metadata1.2.0;440 package source/
+  resource files match wheel and sdist. Clean CPython3.12 wheel target runs
+  folder/frame/CLI with identical canonical JSON; sdist is source-exact, not a
+  clean sdist-installed or final1.2.1/0.4.4 public-pair certificate. No native
+  import/rebuild, new environment, network or optimizer/financial replay.
+- Measured one-thread/five-repeat synthetic public requests:100rows fresh/
+  cached/directory p50=40.31/25.37/55.21ms;2,000rows=798.56/595.15/996.52ms.
+  Encoding is inside service cost; `to_json()` is immutable JSON readback.
+  Source validation remains on cache hits;9hits/1normalization per cell.
+  These are not WFO/Rust/version speedup claims. Source final peaks and all
+  repeats/statuses are retained in [performance](../docs/upgrades/q121-13/performance.json).
+- Terminal host cleanup checked176PIDs, verified1,370 protected hashes and
+  recovered70,066,176bytes. Removed only four existing registered scratch roots;
+  all artifacts/source/failure receipts/private inputs/existing environments
+  remain. Delegates are closed and no service was stopped.
+- Limits are explicit: pinned runs, bounded JSON sources, trusted resolver,
+  exact-only TWR and explicit redemption/recap segments. LevelE/X, APF deeper
+  statistics/contribution, certified rendering and public release are not
+  claimed by this scoped return layer. Q121-14 is the next approval request.
 
 ---
 

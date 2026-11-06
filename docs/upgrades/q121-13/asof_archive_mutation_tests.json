@@ -1,0 +1,32 @@
+{
+  "cases": [
+    "test_flow_boundary_peak_is_not_hidden_from_drawdown",
+    "test_investment_event_boundary_can_reveal_drawdown_without_investor_flow",
+    "test_insolvency_before_deposit_retains_crossing_not_fake_recapitalized_growth",
+    "test_explicit_recap_preserves_old_segment_boundary_loss",
+    "test_full_withdrawal_is_not_a_100_percent_investment_loss",
+    "test_same_timestamp_boundary_peak_and_opening_baseline_are_retained",
+    "test_straddling_is_oos_is_not_labeled_strict_oos",
+    "test_unavailable_valuation_is_masked_from_all_physical_outputs",
+    "test_incomplete_physical_horizon_not_reported_as_full_period",
+    "test_future_revision_mutation_cannot_change_asof_membership_or_result",
+    "test_baseline_existing_alpha_requires_explicit_update_action",
+    "test_simple_capital_algebra_is_not_a_log_mix",
+    "test_public_summary_keeps_requested_role_support_without_private_ids",
+    "test_exposure_availability_follows_returned_values_not_empty_table_presence",
+    "test_non_economic_capital_denominator_does_not_become_twr",
+    "test_shared_account_without_sleeve_attribution_stays_account_only",
+    "test_retired_alias_and_worker_retry_do_not_inflate_lineages_or_disappear",
+    "test_export_failure_never_leaves_a_successful_commit"
+  ],
+  "certificate": "CATALOG_VINTAGE_RETURN_MASKS_AND_ROLE_ELIGIBILITY; NOT_Q12114_ALLOCATOR_FIT",
+  "invariants": [
+    "unseen_revision_cannot_change_old_membership_or_result",
+    "original_snapshot_immutable_after_restatement",
+    "no_future_fx_join_or_peg",
+    "straddling_is_oos_requires_boundary_valuation",
+    "negative_crossing_survives_recap"
+  ],
+  "schema": "quantbt.q12113.asof_mutations.v1",
+  "status": "PASS_WITHIN_SCOPE"
+}
