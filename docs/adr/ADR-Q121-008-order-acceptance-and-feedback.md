@@ -17,6 +17,15 @@ New semantics require a version/capability check, explicit opt-in and actual
 public-route proof. Enum presence, helper replay or a generated static tape is
 not a reactive execution certificate.
 
+The reviewed integration uses mutually exclusive session variants, not two
+accounts synchronized in Python. The native-currency variant extends the existing
+`CarrySessionV1` dispatcher with order/receive/decision actions; it owns the same
+`FinancialAccountV1` and Q121-03 clock. The existing feedback FFI wrapper may host
+that variant, but its legacy tentative-bar rewind MUST NOT rewind a committed
+financial fill. Client state is a received-fact projection, never an unfiltered
+read of exchange state. The actual public event-driven opt-in must call the user
+strategy at those receive/decision frontiers; a prescribed fill tape is not enough.
+
 ## Frozen Modeled Profile
 
 This is a deterministic synthetic/replay contract, not an OKX/Binance profile.
@@ -84,6 +93,12 @@ the same explicitly identified ownership scope; no self-cross fills or fees.
 Unsupported combinations, reference levels, trigger feeds and market-to-limit
 profiles fail explicitly. An unsupported venue-native OCO is not synthetic OCO.
 
+Reduce-only does not redefine the requested denominator: accepted target10 with
+only3 reducible units may execute at most3 and must retain terminal remainder7,
+not claim10 filled. Under FOK, inability to execute the whole accepted10 means
+zero commit. Original task demand and accepted order demand remain separately
+reported if a declared admission policy revises the latter.
+
 One FOK's preview failure leaves account, reserve, order demand and simulated
 liquidity unchanged. Two independent FOKs are NOT an atomic package. A successful
 callback with one business-rejected command keeps other accepted command effects;
@@ -98,6 +113,27 @@ actual facts; client strategy/getters see only facts available to that actor.
 As-observed decisions stay immutable when a correction arrives. A restated
 analysis is labeled as such and cannot replace historical causal decisions.
 Price corrections delegate monetary/basis/entitlement effects to Q121-04/05/06.
+
+A cancel acknowledgement may overtake an execution report. For this modeled
+profile it exposes terminal status and the execution-detail watermark, not
+unreceived fill prices/fees or an unfiltered account snapshot. Client cumulative
+quantity/remainder fields remain explicitly unavailable until that execution
+prefix is received; unavailable is not zero. Known inventory is labeled as
+received-execution knowledge, not a guarantee of current exchange inventory.
+The final audit keeps authoritative physical quantities separately. This avoids
+both leaking an unreceived fill through acknowledgement totals and encouraging
+replacement sizing from a falsely complete client position. A later venue
+profile that includes executions inside acknowledgements must declare their
+logical identities and reconcile their eventual separate reports exactly once.
+
+For the new opt-in order profile, external event IDs are below2^56 and external
+source IDs below2^63. Setup/decision nodes use the2^56 namespace, generated
+order/feedback events the2^57 namespace, and order financial operations start
+at2^61 (carry financial operations retain2^62). Capacity checks prevent overlap.
+This reservation avoids assigning earlier generated IDs by scanning unseen
+future IDs. Existing legacy/carry contracts keep their old ID bounds. Numeric
+order IDs stay within the existing nonnegative int64 alias-index range; command,
+task and revision identities remain distinct uint64 values, never float IDs.
 
 Required public/reactive golden trace (guide39.2): primary target10 fills3 at10;
 client learns at12 and requests hedge-3; actual hedge fills-2 at16; cancel requested

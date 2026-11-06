@@ -349,6 +349,29 @@ impl DecimalQuantumV1 {
         )
     }
 
+    /// Smallest positive integer multiplier that makes this product an exact
+    /// count of the declared quantum. Useful for exact-currency order sizing;
+    /// no binary float or linear lot scan is needed.
+    pub fn product_count_step(self, factors: &[ExactDecimalV1]) -> NumericResult<i64> {
+        if factors.is_empty() || factors.len() > 8 {
+            return Err(error("INVALID_NUMBER", "product lattice"));
+        }
+        if factors.iter().any(|value| value.coefficient == 0) { return Ok(1); }
+        let (mut numerator, mut denominator) = (1_i128, 1_i128);
+        for value in factors.iter().map(|value| value.ratio()).chain(core::iter::once({
+            let step = self.step.ratio();
+            Rational::new(step.denominator, step.numerator)
+        })) {
+            let a = value.numerator.abs();
+            let b = value.denominator;
+            let left = gcd(numerator, b);
+            let right = gcd(a, denominator);
+            numerator = checked((numerator / left).checked_mul(a / right))?;
+            denominator = checked((denominator / right).checked_mul(b / left))?;
+        }
+        checked_count(denominator)
+    }
+
     /// Exact time-weighted products, with rational day-count rather than a
     /// rounded decimal dt/year. Cancellation precedes checked multiplication.
     pub fn product_ratio_count(

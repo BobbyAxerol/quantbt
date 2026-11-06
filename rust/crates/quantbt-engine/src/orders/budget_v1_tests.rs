@@ -1,5 +1,4 @@
 use super::*;
-use quantbt_domain::quantity_contract::RoundingMode;
 
 fn decimal(value: &str) -> ExactDecimalV1 {
     value.parse().unwrap()
@@ -17,6 +16,7 @@ fn math(fee_currency: u32, basis: OrderFeeBasisV1, rate: &str) -> OrderFillMathV
         multiplier: decimal("1"),
         quote_currency: 0,
         quote: currency("0.01"),
+        quote_principal_sign: 0,
         currencies: vec![currency("0.01"), currency("0.01"), currency("0.001")],
         fees: vec![OrderFeeRuleV1 {
             currency: fee_currency,
@@ -144,4 +144,34 @@ fn invalid_bindings_and_negative_budget_fail() {
     b.spent_notional_count = -1;
     assert!(b.remaining().is_err());
     assert!(m.affordable_lots(b, 0, decimal("10")).is_err());
+}
+
+#[test]
+fn exact_cash_policy_searches_the_valid_lot_lattice() {
+    let mut m = math(0, OrderFeeBasisV1::QuoteNotional, "0");
+    m.quote.rounding = RoundingMode::Exact;
+    m.currencies[0].rounding = RoundingMode::Exact;
+    m.quantity_quantum = DecimalQuantumV1::new(decimal("1")).unwrap();
+    assert_eq!(m.exact_lot_multiple(decimal("0.015")).unwrap(), 2);
+    let b = OrderQuoteBudgetV1 {
+        target_count: 3,
+        spent_notional_count: 0,
+        spent_quote_fee_debit_count: 0,
+        mode: OrderQuoteBudgetModeV1::TradeNotional,
+    };
+    assert_eq!(m.affordable_lots(b, 5, decimal("0.015")).unwrap(), 2);
+    assert_eq!(m.amounts(2, decimal("0.015")).unwrap().notional_count, 3);
+    assert!(m.amounts(1, decimal("0.015")).is_err());
+}
+
+#[test]
+fn directed_cash_rounding_respects_the_actual_signed_principal() {
+    let mut m = math(0, OrderFeeBasisV1::QuoteNotional, "0");
+    m.quantity_quantum = DecimalQuantumV1::new(decimal("1")).unwrap();
+    m.quote.rounding = RoundingMode::Floor;
+    m.currencies[0].rounding = RoundingMode::Floor;
+    m.quote_principal_sign = -1;
+    assert_eq!(m.amounts(1, decimal("0.015")).unwrap().notional_count, 2);
+    m.quote_principal_sign = 1;
+    assert_eq!(m.amounts(1, decimal("0.015")).unwrap().notional_count, 1);
 }

@@ -1,0 +1,218 @@
+use crate::orders::budget_v1::{OrderFeeRuleV1, OrderQuoteBudgetModeV1};
+use quantbt_domain::{
+    ids::{AccountId, CurrencyId, InstrumentId},
+    quantity_contract::DecimalQuantumV1,
+};
+
+pub const ORDER_EXECUTION_SCHEMA_V1: u32 = 1;
+
+/// A profile is a modeled rule, never an inferred current venue specification.
+#[derive(Clone, Debug, PartialEq)]
+pub struct OrderExecutionProfileV1 {
+    pub revision: u64,
+    pub maximum_orders: usize,
+    pub maximum_reports_per_order: usize,
+    pub maximum_commands_per_callback: usize,
+    pub submit_latency_ns: i64,
+    pub cancel_latency_ns: i64,
+    pub amend_latency_ns: i64,
+    pub feedback_latency_ns: i64,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum OrderInstrumentKindV1 {
+    Spot { base: CurrencyId, quote: CurrencyId },
+    Position { instrument: InstrumentId },
+}
+
+/// Instrument references bind the already compiled financial plan. Quote-price
+/// ticks and quantity lots remain separate dimensions even when both are ints.
+#[derive(Clone, Debug, PartialEq)]
+pub struct OrderInstrumentBindingV1 {
+    pub symbol: u32,
+    pub definition_revision: u64,
+    pub kind: OrderInstrumentKindV1,
+    pub price_quantum: DecimalQuantumV1,
+    pub quantity_quantum: DecimalQuantumV1,
+    pub minimum_lots: i64,
+    pub maximum_lots: i64,
+    pub minimum_quote_notional_count: i64,
+    pub lower_price_ticks: Option<i64>,
+    pub upper_price_ticks: Option<i64>,
+    pub maker_fees: Vec<OrderFeeRuleV1>,
+    pub taker_fees: Vec<OrderFeeRuleV1>,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum OrderDemandV1 {
+    /// Contracts for a position instrument, base-lot units for a spot pair.
+    Lots(i64),
+    Quote {
+        count: i64,
+        mode: OrderQuoteBudgetModeV1,
+    },
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum OrderStyleV1 {
+    Market,
+    Limit { price_ticks: i64 },
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum OrderTimeInForceV1 {
+    Gtc,
+    Ioc,
+    Fok,
+    Gtd { expires_at: i64 },
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct OrderPlaceV1 {
+    pub order_id: u64,
+    pub task_id: u64,
+    pub revision_id: u64,
+    pub account: AccountId,
+    pub symbol: u32,
+    pub side: i8,
+    pub style: OrderStyleV1,
+    pub tif: OrderTimeInForceV1,
+    pub demand: OrderDemandV1,
+    pub reduce_only: bool,
+    pub post_only: bool,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum OrderCommandKindV1 {
+    Place(OrderPlaceV1),
+    Cancel {
+        order_id: u64,
+    },
+    /// The new accepted total, never the requested new leaves quantity.
+    Amend {
+        order_id: u64,
+        revision_id: u64,
+        total: OrderDemandV1,
+        price_ticks: Option<i64>,
+    },
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct OrderCommandV1 {
+    pub command_id: u64,
+    pub kind: OrderCommandKindV1,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum OrderLiquidityRoleV1 {
+    Maker,
+    Taker,
+}
+
+/// An explicit bounded synthetic execution opportunity, not a prescribed fill.
+/// The session must have a real eligible order and pass financial admission.
+/// All orders share its remaining lot budget; capacity is not per-order.
+#[derive(Clone, Debug, PartialEq)]
+pub struct OrderOpportunityV1 {
+    pub liquidity_id: u64,
+    pub symbol: u32,
+    pub side: i8,
+    pub price_ticks: i64,
+    pub lots: i64,
+    pub role: OrderLiquidityRoleV1,
+    pub maximum_age_ns: i64,
+}
+
+/// Events are dispatched by CarrySession's Q121-03 clock. Actor/phase mapping
+/// is explicit at the owner, not inferred from callback order or host timing.
+#[derive(Clone, Debug, PartialEq)]
+pub enum OrderActionV1 {
+    Configure {
+        profile: OrderExecutionProfileV1,
+        instruments: Vec<OrderInstrumentBindingV1>,
+        risk: Option<Box<crate::account::risk::RiskRequestV1>>,
+    },
+    Submit(OrderCommandV1),
+    CommandArrival(OrderCommandV1),
+    Opportunity(OrderOpportunityV1),
+    Match {
+        liquidity_id: u64,
+    },
+    Expire {
+        order_id: u64,
+    },
+    Feedback {
+        report_id: u64,
+    },
+    Decision {
+        decision_id: u64,
+    },
+    ObservedReport {
+        report: crate::orders::lifecycle_v1::ExecutionReportV1,
+        admission: crate::orders::lifecycle_v1::ReportAdmissionV1,
+        /// Incremental recorded executions/corrections bind their exact actual
+        /// financial fact. Cumulative notices alone never invent a fill price.
+        operation: Option<crate::account::native_currency::FinancialOperationV1>,
+    },
+}
+
+impl OrderActionV1 {
+    pub fn actor_phase(
+        &self,
+    ) -> (
+        crate::session::causal_clock::ActorV1,
+        crate::session::causal_clock::ClockPhaseV1,
+    ) {
+        use crate::session::causal_clock::{ActorV1 as Actor, ClockPhaseV1 as Phase};
+        match self {
+            Self::Configure { .. } | Self::Opportunity(_) => (Actor::Exchange, Phase::Observation),
+            Self::Submit(_) | Self::Decision { .. } => (Actor::Client, Phase::Decision),
+            Self::Feedback { .. } => (Actor::Client, Phase::Feedback),
+            Self::CommandArrival(OrderCommandV1 {
+                kind: OrderCommandKindV1::Cancel { .. },
+                ..
+            }) => (Actor::Exchange, Phase::CancelEffective),
+            Self::CommandArrival(_) => (Actor::Exchange, Phase::CommandArrival),
+            Self::Match { .. } | Self::ObservedReport { .. } => (Actor::Exchange, Phase::Execution),
+            Self::Expire { .. } => (Actor::Exchange, Phase::ExpiryBoundary),
+        }
+    }
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum OrderReportKindV1 {
+    Submitted,
+    Accepted,
+    Rejected,
+    Filled,
+    CancelPending,
+    Canceled,
+    AmendPending,
+    Amended,
+    Expired,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct OrderReportV1 {
+    pub report_id: u64,
+    pub order_id: u64,
+    pub task_id: u64,
+    pub command_id: u64,
+    pub revision_id: u64,
+    pub kind: OrderReportKindV1,
+    pub economic_at: i64,
+    pub available_at: i64,
+    pub received_at: i64,
+    pub symbol: u32,
+    pub account: AccountId,
+    pub side: i8,
+    pub accepted_count: i64,
+    pub filled_count: i64,
+    pub working_count: i64,
+    pub terminal_unfilled_count: i64,
+    pub actual_fill_lots: i64,
+    pub fill_price_ticks: Option<i64>,
+    pub liquidity_role: Option<OrderLiquidityRoleV1>,
+    pub fees: Vec<(CurrencyId, i64)>,
+    pub reason: Option<&'static str>,
+}

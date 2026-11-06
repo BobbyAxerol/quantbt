@@ -2,6 +2,19 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
+**Latest authorized state (2026-11-06, Asia/Saigon):** the owner approved the
+sequential Q121-07 ->08 ->09 overnight package, with a gate between phases.
+Q121-07 is closed in its fixed-snapshot scope at `0a05b27`, including exact local
+artifact checks, regression and host cleanup; actual execution integration keeps
+its declared downstream owners. See [Q121-07 report](../docs/upgrades/q121-07/phase-report.md).
+Q121-08 is IN_PROGRESS: canonical order/budget/received-fact components are unit
+qualified, but actual CarrySession/FFI/public callback integration and its exit
+gate are not yet qualified. [Live08 journal](../docs/upgrades/q121-08/work-journal.md).
+Q121-09 is approved/queued, not started. No10+, private alpha, optimizer study,
+service stop, new environment, push/CI/merge/tag/version or publication is
+authorized by this package. Earlier checkpoints below retain their historical
+approval scopes; Q121-03 cost NOT_MET and named legacy non-PASS cases are not waived.
+
 **Q121-01 checkpoint (2026-11-05, UTC; historical):** the owner initially approved
 Q121-01 only. Its baseline/inventory/reproduction lane is PHASE_REVIEW_READY.
 This checkpoint did not authorize later phases, financial-runtime patches,
@@ -40199,7 +40212,7 @@ foundation tests do not advance a later financial-domain row to PASS.
 | [Q121-05](#q121-05) | Funding, borrowing, yield, conversions and transfers | 03,04 | LOCAL_FINANCIAL_QUALIFIED / W06_MIXED_INTEGRATION_PENDING |
 | [Q121-06](#q121-06) | Product lifecycle, settlement and options exposure | 02,04,05 | LOCAL_FINANCIAL_QUALIFIED / OWNER_REVIEW_READY / LEGACY_GATE16_PENDING |
 | [Q121-07](#q121-07) | Margin, collateral, currency liquidity and risk actions | 04,05,06 | LOCAL_FIXED_SNAPSHOT_RISK_QUALIFIED / EXECUTION_INTEGRATION_PENDING_08_11_12 |
-| [Q121-08](#q121-08) | Orders, acceptance, TIF and actual feedback | 03,04,06,07 | OWNER_APPROVED_QUEUED |
+| [Q121-08](#q121-08) | Orders, acceptance, TIF and actual feedback | 03,04,06,07 | IN_PROGRESS / FOUNDATION_UNIT_QUALIFIED / PUBLIC_INTEGRATION_PENDING |
 | [Q121-09](#q121-09) | Liquidity, queue, latency and matching costs | 02,03,08 | OWNER_APPROVED_QUEUED |
 | [Q121-10](#q121-10) | BBO, bracket/OCO, trailing, chase, iceberg and TWAP | 08,09 | NOT_STARTED |
 | [Q121-11](#q121-11) | Multi-leg graph, commitments, spread and RFQ | 04,05,06,07,08,09,10 | NOT_STARTED |
@@ -41372,7 +41385,8 @@ release or unrelated service action occurred.
 ### Phase Q121-08 - Order Lifecycle, Acceptance, TIF And Actual Feedback
 
 **Status:** OWNER_APPROVED_IN_PROGRESS / Q121_07_GATE_CLOSED_0a05b27 /
-CONTRACT_AND_RESOURCE_REGISTRATION / TESTS_NOT_RUN / NO_CAPABILITY_PROMOTED.
+FOUNDATION_UNIT_QUALIFIED / PUBLIC_RUNTIME_INTEGRATION_PENDING /
+NO_CAPABILITY_PROMOTED.
 **Goal:** correctly transform submitted commands into accepted revisions,
 actual fills, remaining resources and actor-eligible feedback through existing
 order/account authority, not requested quantity or optimistic adapter simulation.
@@ -41475,7 +41489,13 @@ pins `0a05b27`, one numeric/build-test owner,2GiB RSS/4GiB scratch/5GiB reserve,
 exact scratch inventory and retained failures. Initial source review confirms the
 legacy arena uses leaves-quantity amendments and immediate bar-boundary actions;
 those old contracts are not silently relabeled as the new asynchronous profile.
-No08 financial tests, implementation certificate or09 launch is claimed here.
+At that admission no08 financial tests, implementation certificate or09 launch
+were claimed. Subsequent component qualification is recorded in the
+[08 work journal](../docs/upgrades/q121-08/work-journal.md):272 native engine
+tests,21 domain/lattice cases and30 immutable-request cases pass at their pinned
+foundation identities; sets are described without counting reruns as new
+experiments. Real public/reactive trace39.2, integrated order/risk/reservations,
+final matrix/regression, resources/cleanup and the08 exit gate remain open.
 
 ---
 

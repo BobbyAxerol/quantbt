@@ -126,6 +126,7 @@ def run(lock_fd):
     (scratch / "pytest").mkdir(parents=True, exist_ok=True)
     env = dict(os.environ, CARGO_BUILD_JOBS="1", CARGO_TARGET_DIR=str(scratch / "cargo"),
         CARGO_INCREMENTAL="0", PYO3_PYTHON="/root/bobby/pool_alpha/.venv/bin/python",
+        RUST_TEST_THREADS="1",
         OMP_NUM_THREADS="1", MKL_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", NUMBA_NUM_THREADS="1",
         NUMEXPR_NUM_THREADS="1", JE_ARROW_MALLOC_CONF="background_thread:false",
         NUMBA_CACHE_DIR=str(scratch / "numba"), PYTHONDONTWRITEBYTECODE="1")
@@ -166,6 +167,7 @@ def run(lock_fd):
     result = {"schema": f"quantbt.{args.phase.replace('-', '')}.command.v1", "command": command, "exit_code": code,
         "source_unchanged": unchanged, "observed_tree_peak_rss_bytes": peak,
         "single_owner_lock": ".maturin/q121-runtime-owner.lock",
+        "rust_test_threads": env["RUST_TEST_THREADS"],
         "observed_scratch_peak_bytes": scratch_peak,
         "source_scope": "TOOLS_ONLY" if args.tools_only else "RUST_ONLY" if args.rust_only else "RUST_PYTHON_TESTS_TOOLS",
         "wall_seconds": time.monotonic() - started, "stop_reason": reason,

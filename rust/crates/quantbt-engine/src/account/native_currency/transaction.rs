@@ -54,9 +54,9 @@ pub(crate) struct FinancialJournalV1 {
 }
 
 pub struct FinancialPreviewV1 {
-    owner: u64,
-    generation: u64,
-    journal: FinancialJournalV1,
+    pub(super) owner: u64,
+    pub(super) generation: u64,
+    pub(super) journal: FinancialJournalV1,
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]

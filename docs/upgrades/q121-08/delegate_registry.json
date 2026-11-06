@@ -3,6 +3,9 @@
   "main_is_sole_build_test_owner": true,
   "delegates": [
     {"id": "01a1aee1-b3fe-7f22-aaed-135ea16cc390", "role": "read-only actual-source/architecture/public-route review", "status": "CLOSED", "build_test_permission": false},
-    {"id": "01a1aee6-d0e5-7eb3-a31f-5f30798b0db7", "role": "pure per-order lifecycle algebra author; no arena/account or execution permission", "status": "HOLD_SOURCE_QUALIFICATION", "build_test_permission": false}
+    {"id": "01a1aee6-d0e5-7eb3-a31f-5f30798b0db7", "role": "pure per-order lifecycle algebra author; no arena/account or execution permission", "status": "CLOSED", "build_test_permission": false},
+    {"id": "01a1aef0-b4cb-7b81-914d-ed47d9104e21", "role": "exact financial-operation binding helper author; no account/order owner or execution permission", "status": "CLOSED", "build_test_permission": false},
+    {"id": "01a1aefe-774f-74d3-b8f9-5276676cbf8d", "role": "Python immutable order request records author only", "status": "CLOSED", "build_test_permission": false},
+    {"id": "01a1af0a-f277-70b1-abdc-ff4c4319d8b2", "role": "mechanical organization of13 existing financial helper test bodies", "status": "CLOSED", "build_test_permission": false}
   ]
 }

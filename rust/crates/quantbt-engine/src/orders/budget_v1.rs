@@ -1,7 +1,7 @@
 //! Exact per-fill order arithmetic; the financial account remains the posting owner.
 
 use crate::account::native_currency::{FinancialErrorV1, FinancialResult, NativeCurrencySpecV1};
-use quantbt_domain::quantity_contract::{DecimalQuantumV1, ExactDecimalV1};
+use quantbt_domain::quantity_contract::{DecimalQuantumV1, ExactDecimalV1, RoundingMode};
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum OrderFeeBasisV1 {
@@ -25,6 +25,9 @@ pub struct OrderFillMathV1 {
     pub multiplier: ExactDecimalV1,
     pub quote_currency: u32,
     pub quote: NativeCurrencySpecV1,
+    /// Actual principal cash direction: -1 debit, +1 credit,0 for derivative
+    /// notional without principal exchange. Directed rounding is side-sensitive.
+    pub quote_principal_sign: i8,
     pub currencies: Vec<NativeCurrencySpecV1>,
     pub fees: Vec<OrderFeeRuleV1>,
 }
@@ -108,6 +111,7 @@ impl OrderQuoteBudgetV1 {
 impl OrderFillMathV1 {
     pub fn validate(&self) -> FinancialResult<()> {
         if self.multiplier.coefficient() <= 0
+            || !(-1..=1).contains(&self.quote_principal_sign)
             || self.fees.len() > 16
             || self.currencies.len() > 256
             || self.currencies.get(self.quote_currency as usize) != Some(&self.quote)
@@ -130,12 +134,24 @@ impl OrderFillMathV1 {
             ));
         }
         let quantity = self.quantity_quantum.step();
-        let notional_count = self.quote.quantum.product_ratio_count(
-            &[quantity, price, self.multiplier],
-            lots,
-            1,
-            self.quote.rounding,
-        )?;
+        let signed_lots = lots
+            .checked_mul(if self.quote_principal_sign == 0 {
+                1
+            } else {
+                i64::from(self.quote_principal_sign)
+            })
+            .ok_or(FinancialErrorV1::Overflow)?;
+        let notional_count = self
+            .quote
+            .quantum
+            .product_ratio_count(
+                &[quantity, price, self.multiplier],
+                signed_lots,
+                1,
+                self.quote.rounding,
+            )?
+            .checked_abs()
+            .ok_or(FinancialErrorV1::Overflow)?;
         if notional_count <= 0 {
             return Err(FinancialErrorV1::InvalidInput("zero quote after rounding"));
         }
@@ -171,6 +187,50 @@ impl OrderFillMathV1 {
         })
     }
 
+    /// Exact posting policies can impose a coarser fill lattice than the
+    /// instrument lot alone. Return its minimum lot-count multiple, preserving
+    /// currency policy instead of replacing an off-grid amount by an epsilon.
+    pub fn exact_lot_multiple(&self, price: ExactDecimalV1) -> FinancialResult<i64> {
+        self.validate()?;
+        if price.coefficient() <= 0 {
+            return Err(FinancialErrorV1::InvalidInput(
+                "positive order price required",
+            ));
+        }
+        let quantity = self.quantity_quantum.step();
+        let mut multiple = 1_i64;
+        let mut include = |step: i64| -> FinancialResult<()> {
+            let (mut a, mut b) = (multiple, step);
+            while b != 0 {
+                (a, b) = (b, a % b);
+            }
+            multiple = (multiple / a)
+                .checked_mul(step)
+                .ok_or(FinancialErrorV1::Overflow)?;
+            Ok(())
+        };
+        if self.quote.rounding == RoundingMode::Exact {
+            include(
+                self.quote
+                    .quantum
+                    .product_count_step(&[quantity, price, self.multiplier])?,
+            )?;
+        }
+        for fee in &self.fees {
+            let currency = &self.currencies[fee.currency as usize];
+            if currency.rounding != RoundingMode::Exact {
+                continue;
+            }
+            let factors = match fee.basis {
+                OrderFeeBasisV1::QuoteNotional => vec![quantity, price, self.multiplier, fee.rate],
+                OrderFeeBasisV1::BaseQuantity => vec![quantity, self.multiplier, fee.rate],
+                OrderFeeBasisV1::NativePerLot => vec![fee.rate],
+            };
+            include(currency.quantum.product_count_step(&factors)?)?;
+        }
+        Ok(multiple)
+    }
+
     /// Bounded logarithmic sizing in lot counts. Anticipated rebates do not
     /// finance extra accepted size; actual signed rebates still post in account.
     pub fn affordable_lots(
@@ -184,10 +244,11 @@ impl OrderFillMathV1 {
             return Err(FinancialErrorV1::InvalidInput("order budget bound/price"));
         }
         let available = budget.remaining()?;
-        let (mut low, mut high) = (0_i64, maximum_lots);
+        let step = self.exact_lot_multiple(price)?;
+        let (mut low, mut high) = (0_i64, maximum_lots / step);
         while low < high {
             let middle = low + (high - low) / 2 + (high - low) % 2;
-            let amounts = self.amounts(middle, price);
+            let amounts = self.amounts(middle * step, price);
             let fits = match amounts {
                 Ok(ref fill) => budget.consumed_by(fill)? <= available,
                 Err(FinancialErrorV1::Overflow) => false,
@@ -203,6 +264,7 @@ impl OrderFillMathV1 {
                 high = middle - 1;
             }
         }
+        let low = low * step;
         if low > 0
             && matches!(
                 self.amounts(low, price),

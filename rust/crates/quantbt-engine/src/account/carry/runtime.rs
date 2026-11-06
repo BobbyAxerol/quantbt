@@ -10,14 +10,14 @@ pub struct CarrySessionV1 {
     pub(crate) frame: FinancialValuationFrameV1,
     pub(crate) mode: FinancialAdmissionV1,
     pub(crate) retention: FinancialRetentionV1,
-    clock: CausalClock,
-    financial: BTreeMap<u64, FinancialOperationV1>,
-    economic: BTreeMap<u64, CarryEventV1>,
+    pub(super) clock: CausalClock,
+    pub(super) financial: BTreeMap<u64, FinancialOperationV1>,
+    pub(super) economic: BTreeMap<u64, CarryEventV1>,
     pub report: CarryReportV1,
     pub(crate) frontier: Option<i64>,
-    poisoned: bool,
-    failed_event: Option<u64>,
-    uncertain_event: Option<u64>,
+    pub(super) poisoned: bool,
+    pub(super) failed_event: Option<u64>,
+    pub(super) uncertain_event: Option<u64>,
 }
 
 impl CarrySessionV1 {
@@ -186,25 +186,31 @@ impl CarrySessionV1 {
             let Some(node) = node else {
                 break;
             };
-            let result = self.guarded_dispatch(node.id.0, |session| {
-                if let Some(operation) = session.financial.get(&node.id.0).cloned() {
-                    session.process_financial(operation)
-                } else {
-                    let event = session.economic[&node.id.0].clone();
-                    session.process(&event)
-                }
-            });
-            if let Err(error) = result {
-                self.poisoned = true;
-                self.failed_event = Some(node.id.0);
-                return Err(error);
-            }
-            self.account.complete_external_cause(node.id.0);
-            self.frontier = Some(node.at.ts.0);
+            self.dispatch_node(&node)?;
         }
         self.frontier = Some(cutoff);
         self.frame.as_of = cutoff;
         self.refresh_share_values()?;
+        Ok(())
+    }
+    /// One existing economic dispatch boundary, shared by whole-run execution
+    /// and actor-paused session adapters. Neither owner replays prior finance.
+    pub(super) fn dispatch_node(&mut self, node: &ClockEventV1) -> FinancialResult<()> {
+        let result = self.guarded_dispatch(node.id.0, |session| {
+            if let Some(operation) = session.financial.get(&node.id.0).cloned() {
+                session.process_financial(operation)
+            } else {
+                let event = session.economic[&node.id.0].clone();
+                session.process(&event)
+            }
+        });
+        if let Err(error) = result {
+            self.poisoned = true;
+            self.failed_event = Some(node.id.0);
+            return Err(error);
+        }
+        self.account.complete_external_cause(node.id.0);
+        self.frontier = Some(node.at.ts.0);
         Ok(())
     }
     pub(super) fn guarded_dispatch(

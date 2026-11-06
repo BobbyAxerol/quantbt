@@ -1,0 +1,143 @@
+//! Scenario-local order metadata over the existing arena/index substrate.
+//! Monetary balances/positions are owned exclusively by FinancialAccountV1.
+
+use super::*;
+use crate::{
+    account::native_currency::{
+        FinancialAccountV1, FinancialEffectsV1, FinancialErrorV1, FinancialResult,
+    },
+    orders::{
+        ExternalOrderAliases, LifecycleIndexes, OrderArena, budget_v1::OrderQuoteBudgetV1,
+        lifecycle_v1::SingleOrderV1, received_v1::ReceivedProjectionV1,
+    },
+};
+use std::collections::BTreeMap;
+
+#[derive(Clone)]
+pub(crate) struct NativeOrderV1 {
+    pub place: OrderPlaceV1,
+    pub lifecycle: SingleOrderV1,
+    pub quote_budget: Option<OrderQuoteBudgetV1>,
+    pub actual_fill_lots: i64,
+    pub reservation_id: Option<u64>,
+    pub sequence: u64,
+    pub reserve_price_ticks: i64,
+    pub last_command_id: u64,
+}
+
+#[derive(Clone)]
+pub(crate) struct OpportunityStateV1 {
+    pub opportunity: OrderOpportunityV1,
+    pub available_at: i64,
+    pub remaining_lots: i64,
+}
+
+#[derive(Clone)]
+pub(crate) struct PendingOrderReportV1 {
+    pub report: OrderReportV1,
+    pub effects: FinancialEffectsV1,
+    pub delivered: bool,
+}
+
+/// There is no simultaneous FullSession order arena in this financial variant.
+/// Terminal records remain bounded here for late reports/corrections until the
+/// run ends; only active indexes participate in matching, never history scans.
+#[derive(Clone)]
+pub struct OrderExecutionStateV1 {
+    pub(crate) profile: OrderExecutionProfileV1,
+    pub(crate) bindings: BTreeMap<u32, OrderInstrumentBindingV1>,
+    pub(crate) orders: OrderArena<NativeOrderV1>,
+    pub(crate) aliases: ExternalOrderAliases,
+    pub(crate) indexes: LifecycleIndexes,
+    pub(crate) commands: BTreeMap<u64, OrderCommandV1>,
+    pub(crate) current_liquidity: BTreeMap<(u32, i8), OpportunityStateV1>,
+    pub(crate) reports: BTreeMap<u64, PendingOrderReportV1>,
+    pub(crate) received: ReceivedProjectionV1,
+    pub(crate) next_priority: u64,
+    pub(crate) next_report: u64,
+    pub(crate) next_operation: u64,
+    pub(crate) next_event: u64,
+    pub(crate) last_decision: Option<(u64, i64)>,
+    pub(crate) paused_for_callback: bool,
+    pub(crate) callback_failed: bool,
+    pub(crate) risk: Option<Box<crate::account::risk::RiskRequestV1>>,
+}
+
+impl OrderExecutionStateV1 {
+    pub fn new(
+        profile: OrderExecutionProfileV1,
+        bindings: Vec<OrderInstrumentBindingV1>,
+        risk: Option<Box<crate::account::risk::RiskRequestV1>>,
+        account: &FinancialAccountV1,
+        as_of: i64,
+    ) -> FinancialResult<Self> {
+        if profile.maximum_orders == 0
+            || profile.maximum_orders > 4096
+            || profile.maximum_reports_per_order == 0
+            || profile.maximum_reports_per_order > 4096
+            || profile.maximum_commands_per_callback == 0
+            || profile.maximum_commands_per_callback > 256
+            || profile
+                .maximum_orders
+                .checked_mul(profile.maximum_reports_per_order)
+                .is_none_or(|v| v > 1_000_000)
+            || [
+                profile.submit_latency_ns,
+                profile.cancel_latency_ns,
+                profile.amend_latency_ns,
+                profile.feedback_latency_ns,
+            ]
+            .iter()
+            .any(|value| *value < 0)
+            || bindings.is_empty()
+            || bindings.len() > 256
+            || account.operation_count() != 0
+        {
+            return Err(FinancialErrorV1::InvalidInput(
+                "order profile/initialization bounds",
+            ));
+        }
+        let mut instruments = BTreeMap::new();
+        for binding in bindings {
+            super::financial::validate_binding(&binding, &account.plan)?;
+            if binding.symbol >= 256 || instruments.insert(binding.symbol, binding).is_some() {
+                return Err(FinancialErrorV1::InvalidInput("order symbol binding"));
+            }
+        }
+        let maximum_reports = profile.maximum_orders * profile.maximum_reports_per_order;
+        Ok(Self {
+            orders: OrderArena::new(profile.maximum_orders, profile.maximum_orders as u64),
+            aliases: ExternalOrderAliases::default(),
+            indexes: LifecycleIndexes::with_symbols(256),
+            received: ReceivedProjectionV1::new(account.state(), as_of, maximum_reports)?,
+            profile,
+            bindings: instruments,
+            commands: BTreeMap::new(),
+            current_liquidity: BTreeMap::new(),
+            reports: BTreeMap::new(),
+            next_priority: 0,
+            next_report: 1,
+            // Distinct from user operations (<2^58) and carry postings (>=2^62).
+            next_operation: 1 << 61,
+            // Generated event namespace remains below the carry ingress bound.
+            next_event: 1 << 57,
+            last_decision: None,
+            paused_for_callback: false,
+            callback_failed: false,
+            risk,
+        })
+    }
+
+    pub fn profile(&self) -> &OrderExecutionProfileV1 {
+        &self.profile
+    }
+    pub fn received(&self) -> &ReceivedProjectionV1 {
+        &self.received
+    }
+    pub fn callback_failed(&self) -> bool {
+        self.callback_failed
+    }
+    pub fn order_count(&self) -> usize {
+        self.orders.len()
+    }
+}
