@@ -15,7 +15,7 @@ LANE = ROOT/".maturin/q121-13/attempt-001"
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--round",default="v1",choices=("v1","v2"))
+    parser.add_argument("--round",default="v1",choices=("v1","v2","v3"))
     label = parser.parse_args().round
     import runpy
     from quantbt import APFPlan,EvidenceBundle,QuantBTDiagnostics,InMemoryEvidenceSource,DirectoryEvidenceSource
@@ -81,7 +81,7 @@ def main():
             "to_json measures immutable JSON readback; canonical encoding is included in each service request.",
             "Five repeats describe this host, not a precise tail-latency estimate.",
             "Source revalidation remains on cache-hit requests; no financial execution is skipped."])
-    name = "apf-performance.json" if label == "v1" else "apf-performance-v2.json"
+    name = "apf-performance.json" if label == "v1" else "apf-performance-"+label+".json"
     (LANE/name).write_text(json.dumps(output,sort_keys=True,indent=2,allow_nan=False)+"\n")
     print(json.dumps(dict(rows=[c["rows"] for c in cells],financial_replays=0,parity="PASS")))
 

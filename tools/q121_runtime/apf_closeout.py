@@ -31,24 +31,24 @@ def save(name, value):
 
 def main():
     qualify.LANE = LANE
-    names = ("final-functional-regression-v2","architecture-final-v2","api-inventory-check-v2",
-             "installed-core-v2","public-workload-measure-v2")
+    names = ("final-functional-regression-v3","architecture-final-v3","api-inventory-check-v3",
+             "installed-core-v3","public-workload-measure-v3")
     receipts = {name:read(LANE/name/"receipt.json") for name in names}
     for name,r in receipts.items():
         if r["status"] != "PASS" or not r["source_unchanged"] or sha(LANE/name/"command.log") != r["log_sha256"]:
             raise ValueError("failed/tampered required receipt: "+name)
-    if read(LANE/"final-functional-regression-v2/source-pins.json") != qualify.pins():
+    if read(LANE/"final-functional-regression-v3/source-pins.json") != qualify.pins():
         raise ValueError("source changed after final scoped regression")
     cleanup = read(LANE/"cleanup.json")
     if cleanup["status"] != "PASS" or cleanup["protected_mismatches"]:
         raise ValueError("cleanup not qualified")
-    current = list(ET.parse(LANE/"final-functional-regression-v2/junit.xml").getroot().iter("testcase"))
+    current = list(ET.parse(LANE/"final-functional-regression-v3/junit.xml").getroot().iter("testcase"))
     if any(c.find("failure") is not None or c.find("error") is not None or c.find("skipped") is not None for c in current):
         raise ValueError("selected failures/skips cannot become PASS")
     old = list(ET.parse(LANE/"boundary-rights-regression-v3/junit.xml").getroot().iter("testcase"))
     historical = [{"class":c.attrib["classname"],"name":c.attrib["name"],"status":"FAIL_RETAINED_HISTORICAL_SOURCE_LOCK_NOT_CURRENT_FINANCIAL_PARITY"}
                   for c in old if c.find("failure") is not None or c.find("error") is not None]
-    package = read(LANE/"core-package-v2.json")
+    package = read(LANE/"core-package-v3.json")
     for name,digest in package["artifacts"].items():
         if sha(ROOT/name) != digest:
             raise ValueError("artifact changed")
@@ -59,7 +59,7 @@ def main():
     tests = dict(selected_passed=len(current),apf_passed=len(apf),failed=0,skipped=0,
                  historical_source_lock_cases_deselected=len(historical))
     base = dict(schema="quantbt.q12113.local_qualification.v1",status="LOCAL_SCOPED_PASS",
-        baseline="b618ca6",tests=tests,source_pins_sha256=sha(LANE/"final-functional-regression-v2/source-pins.json"),
+        baseline="b618ca6",tests=tests,source_pins_sha256=sha(LANE/"final-functional-regression-v3/source-pins.json"),
         receipts={name:{"path":str((LANE/name/"receipt.json").relative_to(ROOT)),"sha256":sha(LANE/name/"receipt.json")}
                   for name in names},artifacts=package["artifacts"],cleanup=cleanup,
         historical_nonpass=historical,source_scope="CURRENT_PHASE_SOURCE_AND_FUNCTIONAL_GATES_NOT_REWRITTEN_MET_HISTORY",
@@ -69,7 +69,7 @@ def main():
     save("local_qualification.json",base)
     save("apf_source_contract_receipts.json",dict(schema="quantbt.q12113.source_receipts.v1",
         source_pins=base["source_pins_sha256"],commands=base["receipts"],artifacts=package["artifacts"],
-        package_source_files=len(package["source_files"]),installed_proof=str((LANE/"core-package-v2.json").relative_to(ROOT)),
+        package_source_files=len(package["source_files"]),installed_proof=str((LANE/"core-package-v3.json").relative_to(ROOT)),
         native="EXACT_Q12112_CANDIDATE002_RETAINED_NOT_IMPORTED_OR_REBUILT",
         financial_sources="RUST_CORE_BACKENDS_WFO_OPTIMIZATION_AND_LEGACY_METRICS_UNCHANGED_FROM_B618CA6"))
     tests_by_file = {}
@@ -112,7 +112,7 @@ def main():
         installed_public="LOCAL_CP312_EXACT_CORE_WHEEL_ONLY",release="Q12116_NOT_RUN_NOT_AUTHORIZED"))
     save("real_strategy_pilot_registry.json",dict(schema="quantbt.q12113.pilots.v1",
         classification="READ_ONLY_ARTIFACT_PILOT_NOT_AN_ALPHA_RUN",financial_invocations=0,
-        example="folder_and_frames_examples.py",installed_receipt=base["receipts"]["installed-core-v2"],
+        example="folder_and_frames_examples.py",installed_receipt=base["receipts"]["installed-core-v3"],
         private_alpha=False,profitability_claim=False))
     save("apf_public_api_map.json",dict(schema="quantbt.q12113.api_map.v1",
         service="quantbt.diagnostics.QuantBTDiagnostics",alias="quantbt.diagnostics.apf.APF",
@@ -121,7 +121,7 @@ def main():
         results=["APFResult.to_dict","to_json","markdown","page","export"],
         cli="python -m quantbt.diagnostics.apf",example="folder_and_frames_examples.py",
         selection="PINNED_RUN_SET_ONLY_NO_BEST_RUN_OR_AUTO_REPRESENTATIVE_SELECTION",
-        package_consumer=base["receipts"]["installed-core-v2"],
+        package_consumer=base["receipts"]["installed-core-v3"],
         deeper_analytics="Q12114_NOT_IMPLEMENTED_BY_THIS_PHASE"))
     save("canonical_view_manifest.json",dict(schema="quantbt.q12113.views.v1",
         numerical_owner="metrics.reporting.flow_units + shared drawdown kernel",
@@ -134,7 +134,7 @@ def main():
         source_kinds=["valuation","fill","fee","carry","settlement","reward","flow","fx","capital"],
         vintage="ORIGINAL_SNAPSHOTS_IMMUTABLE; RESTATEMENTS_NEW_RUNKEY_REVISION",
         derived_finance="NO_IMPLICIT_REPLAY_OR_RECOMPUTATION",witness="asof_archive_mutation_tests.json"))
-    save("performance.json",read(LANE/"apf-performance-v2.json"))
+    save("performance.json",read(LANE/"apf-performance-v3.json"))
     save("latest_receipt.json",dict(schema="quantbt.q12113.latest.v1",qualification="local_qualification.json",
         sha256=sha(DOC/"local_qualification.json"),status=base["status"],publication="NOT_AUTHORIZED"))
     print(json.dumps(dict(status=base["status"],tests=tests,artifacts=package["artifacts"]),sort_keys=True))

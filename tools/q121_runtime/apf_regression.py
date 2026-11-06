@@ -16,7 +16,7 @@ HISTORICAL = {
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output",default="final-functional-regression",choices=("final-functional-regression","final-functional-regression-v2"))
+    parser.add_argument("--output",default="final-functional-regression",choices=("final-functional-regression","final-functional-regression-v2","final-functional-regression-v3"))
     output = parser.parse_args().output
     cases = ET.parse(LANE/"boundary-rights-regression-v3/junit.xml").getroot().iter("testcase")
     deselect = []
