@@ -5,6 +5,7 @@ copied into that owner at admission; no caller-owned mutable buffers are cached.
 """
 from dataclasses import asdict, dataclass
 from math import isfinite
+from hashlib import sha256
 
 from quantbt.mode5.dossier.records import Record
 from quantbt.mode5.diagnostics.identity import digest
@@ -169,7 +170,7 @@ class EvidenceManifest:
 
     @property
     def identity(self):
-        return self.record.identity
+        return sha256(self.record.payload.encode()).hexdigest()
 
 
 def _revisions(rows):
@@ -234,7 +235,7 @@ class EvidenceBundle:
 
     @property
     def identity(self):
-        return self.record.identity
+        return sha256(self.record.payload.encode()).hexdigest()
 
 
 @dataclass(frozen=True)

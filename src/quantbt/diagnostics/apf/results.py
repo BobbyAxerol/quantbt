@@ -23,7 +23,7 @@ class APFResult:
 
     @property
     def identity(self):
-        return self.record.identity
+        return sha256(self.record.payload.encode()).hexdigest()
 
     def to_dict(self, *, public=False):
         data = self.record.data
@@ -46,7 +46,7 @@ class APFResult:
         return data
 
     def to_json(self, *, public=False):
-        return Record.of(self.to_dict(public=public)).payload
+        return Record.of(self.to_dict(public=True)).payload if public else self.record.payload
 
     def page(self, run_key, *, offset=0, limit=1000):
         integer(offset, "page offset", minimum=0)

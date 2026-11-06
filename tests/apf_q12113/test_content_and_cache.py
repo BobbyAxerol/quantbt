@@ -28,6 +28,15 @@ def test_manifest_pin_rejects_semantic_table_tampering_and_resolver_relabel():
         ResolverEvidenceSource(Resolver()).catalog(YEAR).snapshot((original.manifest.key,))
 
 
+def test_immutable_payload_fast_identity_and_export_match_canonical_record():
+    original = bundle()
+    assert original.identity == original.record.identity
+    assert original.manifest.identity == original.manifest.record.identity
+    r = QuantBTDiagnostics(InMemoryEvidenceSource((original,))).apf(runs=(original.manifest.key,),plan=plan())
+    assert r.identity == r.record.identity
+    assert r.to_json() == Record.of(r.to_dict()).payload
+
+
 def revised(meta):
     result = deepcopy(meta)
     result.pop("table_digest",None)

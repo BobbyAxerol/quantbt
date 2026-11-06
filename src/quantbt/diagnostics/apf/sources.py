@@ -106,9 +106,19 @@ def _bundle(value, manifest, budget, usage):
 class _MemoryEntry:
     manifest: EvidenceManifest
     bundle: EvidenceBundle
+    rows: int
+    bytes: int
+    max_table_bytes: int
 
     def load(self, budget, usage):
-        return _bundle(self.bundle, self.manifest, budget, usage)
+        # Admission already detached and validated this immutable Record. Only
+        # accounting for the current request's resource budget repeats here.
+        if self.rows > budget.max_rows or self.max_table_bytes > budget.max_artifact_bytes:
+            raise ResourceLimit("prepared evidence exceeds current request budget")
+        if len(self.manifest.record.payload.encode()) > budget.max_manifest_bytes:
+            raise ResourceLimit("prepared manifest exceeds current request budget")
+        usage.take(self.bytes)
+        return self.bundle, self.rows
 
 
 @dataclass(frozen=True)
@@ -274,7 +284,11 @@ class InMemoryEvidenceSource:
                 raise ResourceLimit("bundle byte budget exceeded")
             usage.take(len(bundle.record.payload.encode("utf-8")))
             copied = EvidenceBundle(Record(bundle.record.payload))
-            entries.append(_MemoryEntry(_manifest(copied.manifest, self.budget), copied))
+            manifest = _manifest(copied.manifest, self.budget)
+            admission = ByteBudget(self.budget.max_total_bytes)
+            copied, rows = _bundle(copied, manifest, self.budget, admission)
+            maximum = max(len(Record.of({"rows":r}).payload.encode()) for r in copied.record.data["tables"].values())
+            entries.append(_MemoryEntry(manifest, copied, rows, admission.used, maximum))
         self._entries = tuple(entries)
 
     def catalog(self, asof_ns, selection_mode="pinned_run_set"):
