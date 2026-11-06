@@ -57,6 +57,7 @@ impl CarrySessionV1 {
         let mut economic = BTreeMap::new();
         let mut events = Vec::new();
         let mut duplicates = 0;
+        let mut product_managed = std::collections::BTreeSet::new();
         for (index, op) in request.operations.into_iter().enumerate() {
             if op.operation_id >= (CARRY_OPERATION_BASE / 16)
                 || op.source_event_id >= CARRY_OPERATION_BASE
@@ -92,6 +93,10 @@ impl CarrySessionV1 {
             });
         }
         for event in bundle.events {
+            if let CarryActionV1::Product(crate::account::products::ProductActionV1::Define(ref profile)) = event.action {
+                if profile.instrument.0 as usize >= request.plan.instruments.len() {return Err(FinancialErrorV1::UnknownInstrument);}
+                product_managed.insert(profile.instrument);
+            }
             if financial.contains_key(&event.event_id)
                 || event.event_id >= (CARRY_OPERATION_BASE / 16)
                 || event.source_id == 0
@@ -113,7 +118,10 @@ impl CarrySessionV1 {
                 CarryActionV1::FundingEntitlement { .. } => ClockPhaseV1::FundingBoundary,
                 CarryActionV1::FundingEstimate { .. }
                 | CarryActionV1::FxObservation { .. }
-                | CarryActionV1::MarkObservation { .. } => ClockPhaseV1::Observation,
+                | CarryActionV1::MarkObservation { .. }
+                | CarryActionV1::Product(crate::account::products::ProductActionV1::Define(_))
+                | CarryActionV1::Product(crate::account::products::ProductActionV1::Fixing { .. })
+                | CarryActionV1::Product(crate::account::products::ProductActionV1::Halt { .. }) => ClockPhaseV1::Observation,
                 _ => ClockPhaseV1::Scheduled,
             };
             events.push(ClockEventV1 {
@@ -138,9 +146,11 @@ impl CarrySessionV1 {
             .admit_batch(&events)
             .map_err(|_| FinancialErrorV1::InvalidInput("carry causal/source ordering"))?;
         let account = FinancialAccountV1::new(request.plan, request.opening, request.retention)?;
+        let mut state=CarryStateV1::default();
+        state.products.managed=product_managed;
         Ok(Self {
             account,
-            state: CarryStateV1::default(),
+            state,
             frame: request.valuation,
             mode: request.admission,
             retention: request.retention,
@@ -236,7 +246,7 @@ impl CarrySessionV1 {
     }
 
     pub fn valuation(&self) -> FinancialResult<FinancialValuationV1> {
-        self.account.full_valuation(&self.frame)
+        self.account.full_valuation(&self.product_frame(&self.state,&self.frame,self.frame.as_of))
     }
     /// The account and clock can only be advanced or checkpointed together.
     pub fn account(&self) -> &FinancialAccountV1 {
@@ -279,6 +289,7 @@ impl CarrySessionV1 {
     }
     pub fn finish_report(&self) -> CarryReportV1 {
         let mut report = self.report.clone();
+        report.product_state=self.state.products.clone();
         report.pending_events = self.clock.pending_len();
         for (&(a, c), b) in &self.account.state().balances {
             if b.principal != 0
@@ -312,6 +323,9 @@ impl CarrySessionV1 {
                     .outstanding
                     .push(format!("income claim{id}: unpaid={}", claim.remaining));
             }
+        }
+        for (&id,claim) in &self.state.products.claims {
+            if claim.remaining!=0 {report.outstanding.push(format!("product settlement{id}: unpaid={}",claim.remaining));}
         }
         for (&(a, i), p) in &self.account.state().positions {
             if p.lots != 0 {
@@ -375,6 +389,7 @@ impl CarrySessionV1 {
         &self,
         op: &FinancialOperationV1,
     ) -> FinancialResult<()> {
+        self.validate_product_financial(op)?;
         if matches!(op.kind, FinancialOperationKindV1::Correction { .. })
             && (!self.state.claims.is_empty() || !self.state.redemptions.is_empty())
         {
@@ -402,6 +417,8 @@ impl CarrySessionV1 {
                         .filter(|c| c.from == account && c.amount.currency == amount.currency)
                         .map(|c| c.amount.count),
                 )
+                .chain(self.state.products.claims.values()
+                    .filter(|c|c.account==account && c.currency==amount.currency && c.remaining>0).map(|c|c.remaining))
                 .try_fold(0, add)?;
             if self
                 .balance(account, amount.currency)?
@@ -412,6 +429,13 @@ impl CarrySessionV1 {
                 return Err(FinancialErrorV1::InvalidInput(
                     "lifecycle claim requires its payment event",
                 ));
+            }
+        }
+        if let FinancialOperationKindV1::SettlePayable{account,amount}=op.kind {
+            let protected=self.state.products.claims.values().filter(|c|c.account==account && c.currency==amount.currency && c.remaining<0)
+                .try_fold(0i128,|sum,c|sum.checked_add(-i128::from(c.remaining)).ok_or(FinancialErrorV1::Overflow))?;
+            if i128::from(self.balance(account,amount.currency)?.payable)-i128::from(amount.count)<protected {
+                return Err(FinancialErrorV1::InvalidInput("product payable requires its settlement payment"));
             }
         }
         let locked_debit = match op.kind {
@@ -473,7 +497,8 @@ impl CarrySessionV1 {
             disposition: CarryDispositionV1::Applied,
         };
         let mut operations = Vec::new();
-        let handled = self.borrowing(event, &mut state, &mut operations, &mut trace)?
+        let product_row=self.product_event(event,&mut state,&mut frame,&mut operations,&mut trace)?;
+        let handled = product_row.is_some() || self.borrowing(event, &mut state, &mut operations, &mut trace)?
             || self.income(event, &mut state, &mut frame, &mut operations, &mut trace)?
             || self.transfers(event, &mut state, &mut operations, &mut trace)?;
         if !handled {
@@ -505,6 +530,7 @@ impl CarrySessionV1 {
         self.report.shortfalls += usize::from(trace.disposition == CarryDispositionV1::Shortfall);
         self.report.rejected += usize::from(trace.disposition == CarryDispositionV1::Rejected);
         if self.retention != FinancialRetentionV1::Score {
+            if let Some(row)=product_row {self.report.product_trace.push(row);}
             self.report.trace.push(trace);
         }
         Ok(())

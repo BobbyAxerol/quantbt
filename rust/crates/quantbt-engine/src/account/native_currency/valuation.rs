@@ -249,14 +249,10 @@ impl FinancialAccountV1 {
                 FinancialValuationIssueV1::UnavailableFx(currency),
                 &mut issues,
             );
-            let native = mark.map(|mark| {
-                quantity
-                    * multiplier
-                    * (if definition.product == FinancialProductV1::Linear {
-                        mark.value - position.average_entry
-                    } else {
-                        mark.value
-                    })
+            let native = mark.map(|mark| quantity * multiplier * match definition.product {
+                FinancialProductV1::Linear => mark.value-position.average_entry,
+                FinancialProductV1::Premium => mark.value,
+                FinancialProductV1::Inverse => 1.0/position.average_entry-1.0/mark.value,
             });
             positions.push(PositionExposureV1 {
                 key,

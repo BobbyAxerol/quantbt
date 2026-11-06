@@ -58,11 +58,13 @@ pub struct NativeCurrencySpecV1 {
 pub enum FinancialProductV1 {
     Linear,
     Premium,
+    Inverse,
 }
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum SettledCashflowChannelV1 {
     Funding,
     Income,
+    Settlement,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -289,6 +291,15 @@ pub enum FinancialOperationKindV1 {
         instrument: InstrumentId,
         lots: i64,
         price: ExactDecimalV1,
+    },
+    /// Product-owned settlement fact; no market fill or implicit hedge close.
+    PositionSettlement {
+        account: AccountId,
+        instrument: InstrumentId,
+        price: ExactDecimalV1,
+        payout: ResourceAmountV1,
+        close: bool,
+        pending: bool,
     },
     Fee {
         account: AccountId,

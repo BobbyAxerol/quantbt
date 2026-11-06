@@ -30,6 +30,7 @@ pub struct BorrowTermsV1 {
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum CarryActionV1 {
+    Product(crate::account::products::ProductActionV1),
     BorrowTerms {
         account: AccountId,
         currency: CurrencyId,
@@ -219,6 +220,7 @@ pub struct RedemptionV1 {
 }
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct CarryStateV1 {
+    pub products: crate::account::products::ProductStateV1,
     pub borrow: BTreeMap<BalanceKeyV1, BorrowStateV1>,
     pub entitlements: BTreeMap<u64, FundingEntitlementV1>,
     pub funding_payments: BTreeMap<u64, FundingPaymentStateV1>,
@@ -251,6 +253,8 @@ pub struct CarryTraceV1 {
 }
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct CarryReportV1 {
+    pub product_trace: Vec<crate::account::products::ProductTraceV1>,
+    pub product_state: crate::account::products::ProductStateV1,
     pub visited: usize,
     pub duplicates: usize,
     pub observations: usize,

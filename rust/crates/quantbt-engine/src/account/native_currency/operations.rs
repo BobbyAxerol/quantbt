@@ -3,7 +3,6 @@ use super::{
     transaction::{FinancialAccountV1, FinancialJournalV1},
     types::*,
 };
-use quantbt_domain::enums::Side;
 use std::collections::{BTreeMap, BTreeSet};
 
 impl FinancialAccountV1 {
@@ -336,11 +335,11 @@ impl FinancialAccountV1 {
                 let old_qty = decimal_float(definition.quantity_quantum.amount(old.lots)?)?;
                 let qty = decimal_float(definition.quantity_quantum.amount(*lots)?)?;
                 let multiplier = decimal_float(definition.multiplier)?;
-                let delta = super::super::positions::preview_position_delta(
+                let delta = super::product_operations::product_position_delta(
+                    definition.product,
                     old_qty,
                     old.average_entry,
-                    if *lots > 0 { Side::Buy } else { Side::Sell },
-                    qty.abs(),
+                    qty,
                     fill_price,
                     multiplier,
                 );
@@ -350,7 +349,7 @@ impl FinancialAccountV1 {
                 let currency = definition.settlement;
                 let spec = &self.plan.currencies[currency.0 as usize];
                 let realized = book_float(spec, delta.realized_pnl)?;
-                let cash = if definition.product == FinancialProductV1::Linear {
+                let cash = if definition.product != FinancialProductV1::Premium {
                     realized
                 } else {
                     let quantity = definition.quantity_quantum.amount(*lots)?;
@@ -399,6 +398,10 @@ impl FinancialAccountV1 {
                         after,
                     });
                 }
+            }
+            K::PositionSettlement { payout, pending, .. } => {
+                self.stage_product_settlement(journal,op,mode)?;
+                if !pending && payout.count>0 {output_credit.insert(payout.currency,payout.count);}
             }
             K::Reserve(reservation) => {
                 if !op.fees.is_empty()
@@ -687,6 +690,7 @@ fn operation_account(op: &FinancialOperationV1) -> FinancialResult<quantbt_domai
         | K::AssetConversion { account, .. }
         | K::SpotFill { account, .. }
         | K::PositionFill { account, .. }
+        | K::PositionSettlement { account, .. }
         | K::Fee { account }
         | K::SettledCashflow { account, .. } => *account,
         K::Capital { from, to, .. } => from.or(*to).ok_or(FinancialErrorV1::UnknownAccount)?,

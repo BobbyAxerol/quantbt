@@ -3,6 +3,7 @@
 mod corrections;
 mod fees;
 mod operations;
+mod product_operations;
 mod replay;
 mod transaction;
 mod types;
@@ -12,3 +13,4 @@ pub use replay::*;
 pub use transaction::*;
 pub use types::*;
 pub use valuation::*;
+pub(crate) use product_operations::product_position_delta;

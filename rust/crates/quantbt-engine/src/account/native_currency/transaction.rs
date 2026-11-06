@@ -84,6 +84,8 @@ impl FinancialAccountV1 {
         for instrument in &plan.instruments {
             if instrument.settlement.0 as usize >= plan.currencies.len()
                 || decimal_float(instrument.multiplier)? <= 0.0
+                || (instrument.product == FinancialProductV1::Inverse
+                    && instrument.price_domain != quantbt_domain::quantity_contract::PriceDomain::Positive)
                 || matches!(
                     instrument.price_domain,
                     quantbt_domain::quantity_contract::PriceDomain::Bounded

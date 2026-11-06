@@ -23,6 +23,7 @@ impl CarrySessionV1 {
             _ => None,
         };
         let mut state = self.state.clone();
+        self.update_trade_basis(&mut state, &operation)?;
         let mut operations = Vec::new();
         if let Some((account, currency)) = key
             && state.borrow.contains_key(&(account, currency))
