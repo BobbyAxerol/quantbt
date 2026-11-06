@@ -1,4 +1,5 @@
 pub mod algorithms_v1;
+pub mod packages_v1;
 pub mod aliases;
 pub mod arena;
 pub mod budget_v1;
