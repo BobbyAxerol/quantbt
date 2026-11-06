@@ -4,6 +4,8 @@ use crate::{account::native_currency::*, orders::packages_v1::*};
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct PackageExecutionOutputV1 {
+    pub matches: Vec<PackageMatchV1>,
+    pub adverse: PackageAdverseV1,
     pub state: PackageStateV1,
     pub as_of: i64,
     pub audit: bool,
@@ -12,6 +14,33 @@ pub struct PackageExecutionOutputV1 {
     pub lifecycle_complete: bool,
     pub sweep_complete: Option<bool>,
     pub balances: Vec<(quantbt_domain::ids::CurrencyId, NativeBalanceV1)>,
+}
+#[derive(Clone, Debug, PartialEq)]
+pub struct PackageMatchV1 {
+    pub source_event_id: u64,
+    pub quote_id: Option<u64>,
+    pub units: i64,
+    pub economic_at: i64,
+    pub available_at: i64,
+}
+#[derive(Clone, Debug, PartialEq)]
+pub struct PackageAdverseV1 {
+    pub status: &'static str,
+    pub minimum: Option<f64>,
+    pub maximum: Option<f64>,
+    pub paths: usize,
+    pub rejected: usize,
+}
+impl PackageAdverseV1 {
+    pub fn unavailable(status: &'static str) -> Self {
+        Self {
+            status,
+            minimum: None,
+            maximum: None,
+            paths: 0,
+            rejected: 0,
+        }
+    }
 }
 #[derive(Clone, Debug, PartialEq)]
 pub struct PackageActualLegV1 {
@@ -160,6 +189,8 @@ impl OrderExecutionStateV1 {
                 state.trace.clear();
             }
             rows.push(PackageExecutionOutputV1 {
+                matches: vec![],
+                adverse: PackageAdverseV1::unavailable("SESSION_ADAPTATION_REQUIRED"),
                 state,
                 as_of,
                 audit: retention == FinancialRetentionV1::Audit,
@@ -169,6 +200,7 @@ impl OrderExecutionStateV1 {
                     && !live
                     && !liabilities
                     && sweep != Some(false)
+                    && package.physical_valid_until.is_none_or(|end| as_of < end)
                     && package.spec.hedge.as_ref().is_none_or(|h| {
                         package
                             .physical_actual_residual

@@ -13,6 +13,8 @@ use quantbt_engine::orders::execution_v1::OrderExecutionOutputV1;
 #[pyclass(frozen, module = "_quantbt_native")]
 pub struct OrderExecutionOutputCore {
     #[pyo3(get)]
+    pub packages: Option<super::packages::PackageExecutionCore>,
+    #[pyo3(get)]
     pub algorithms: Option<super::algorithms::AlgorithmExecutionCore>,
     #[pyo3(get)]
     pub liquidity: Option<super::liquidity::LiquidityExecutionCore>,
@@ -73,6 +75,7 @@ impl OrderExecutionOutputCore {
         let profile = &output.profile;
         let (report_mode_code, report_mode) = codes::report_mode(profile.report_mode);
         Self {
+            packages:(!output.packages.is_empty()).then(||super::packages::PackageExecutionCore::adapt(&output.packages)),
             algorithms: (!output.algorithms.is_empty())
                 .then(|| super::algorithms::AlgorithmExecutionCore::adapt(&output.algorithms)),
             liquidity: output

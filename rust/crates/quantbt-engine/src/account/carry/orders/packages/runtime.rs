@@ -41,6 +41,9 @@ impl CarrySessionV1 {
                 .map_or_else(|| self.frame.clone(), |r| r.frame.clone()),
         );
         order.package_client_risk = order.risk.clone();
+        let mut display = self.frame.clone();
+        display.as_of = event.available_at;
+        order.package_client_display_frame = Some(display);
         order
             .package_timers
             .extend(specs.iter().map(|s| (s.package_id, s.starts_at)));
@@ -69,6 +72,14 @@ impl CarrySessionV1 {
             return invalid("package actor mismatch");
         }
         self.sync_package_reports(&mut next, at)?;
+        if next.stopped {
+            self.order_execution
+                .as_mut()
+                .expect("orders")
+                .packages
+                .insert(id, next);
+            return Ok(());
+        }
         next.failed |= next
             .spec
             .nodes
@@ -92,7 +103,24 @@ impl CarrySessionV1 {
                     false
                 };
                 if risk_breach {
-                    commands.extend(self.package_cancels(&mut next, at)?);
+                    for node in next
+                        .spec
+                        .nodes
+                        .clone()
+                        .iter()
+                        .filter(|node| {
+                            !node.recovery
+                                && next
+                                    .spec
+                                    .hedge
+                                    .as_ref()
+                                    .is_none_or(|h| h.node_id != node.node_id)
+                        })
+                        .cloned()
+                        .collect::<Vec<_>>()
+                    {
+                        commands.extend(self.package_node_cancels(&mut next, &node, at)?);
+                    }
                     next.reason = Some("PACKAGE_RISK_RECOVERY");
                 }
                 let nodes = next.spec.nodes.clone();
@@ -284,7 +312,14 @@ impl CarrySessionV1 {
         event: &CarryEventV1,
         action: &OrderActionV1,
     ) -> FinancialResult<()> {
-        self.observe_package_physical(event.available_at.max(event.received_at))?;
+        let at = EventTimesV1 {
+            economic: TimestampNs(event.economic_at),
+            available: TimestampNs(event.available_at),
+            received: TimestampNs(event.received_at),
+        }
+        .known_at(action.actor_phase().0)
+        .0;
+        self.observe_package_physical(at)?;
         if matches!(
             action,
             OrderActionV1::ConfigurePackages(_) | OrderActionV1::PackageWake { .. }
@@ -325,7 +360,6 @@ impl CarrySessionV1 {
         if !(client || native) {
             return Ok(());
         }
-        let at = event.available_at.max(event.received_at);
         let pending: Vec<_> = order
             .packages
             .values()

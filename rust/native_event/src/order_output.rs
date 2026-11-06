@@ -23,6 +23,7 @@ use pyo3::prelude::*;
 
 mod account;
 mod algorithms;
+mod packages;
 mod codes;
 mod commands;
 mod decision;
@@ -36,6 +37,7 @@ mod reports;
 mod rules;
 
 pub use algorithms::AlgorithmExecutionCore;
+pub use packages::PackageExecutionCore;
 pub use decision::OrderDecisionCore;
 pub use execution::OrderExecutionOutputCore;
 

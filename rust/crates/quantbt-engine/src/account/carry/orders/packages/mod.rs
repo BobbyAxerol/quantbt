@@ -1,4 +1,5 @@
 //! Package orchestration emits commands into the existing financial session.
+mod adverse;
 mod atomic;
 #[cfg(test)]
 mod atomic_tests;
@@ -9,6 +10,7 @@ mod runtime;
 mod sync;
 mod trade;
 mod validation;
+mod views;
 
 use crate::{
     account::{carry::*, native_currency::*},

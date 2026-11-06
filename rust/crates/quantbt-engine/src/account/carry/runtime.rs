@@ -340,7 +340,11 @@ impl CarrySessionV1 {
         let mut report = self.report.clone();
         if let Some(orders) = &self.order_execution {
             match orders.output(&self.account, self.retention, self.frame.as_of) {
-                Ok(output) => report.order_execution = Some(output),
+                Ok(mut output) => {
+                    let mut matches=self.package_match_sources();
+                    for row in &mut output.packages {row.adverse=self.package_adverse_report(&row.state,self.frame.as_of);row.matches=matches.remove(&row.state.spec.package_id).unwrap_or_default();}
+                    report.order_execution = Some(output)
+                },
                 Err(error) => report.outstanding.push(format!("order output unavailable: {error}")),
             }
         }
@@ -570,6 +574,7 @@ impl CarrySessionV1 {
         if !handled {
             return Err(FinancialErrorV1::InvalidInput("unsupported carry action"));
         }
+        let package_delta=self.package_frame_delta(&frame)?;
         if !event.fees.is_empty() {
             let mut fee = Self::operation(
                 event,
@@ -599,7 +604,7 @@ impl CarrySessionV1 {
             if let Some(row)=product_row {self.report.product_trace.push(row);}
             self.report.trace.push(trace);
         }
-        self.package_after_carry(event)?;
+        self.package_after_carry(event,package_delta)?;
         Ok(())
     }
     fn failure(self, error: FinancialErrorV1) -> CarryReplayFailureV1 {

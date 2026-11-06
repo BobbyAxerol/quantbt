@@ -202,6 +202,19 @@ impl CarrySessionV1 {
             if state.residual.is_none() {
                 state.residual = Some(ResidualAccumulatorV1::new(identity)?);
             }
+            if let Some(end) = state.physical_valid_until.filter(|end| {
+                *end <= at && state.physical_observed_at.is_some_and(|last| last < *end)
+            }) {
+                state.residual.as_mut().expect("residual").observe(
+                    identity,
+                    ResidualObservationV1 {
+                        economic_at: end,
+                        actual_delta: None,
+                        target: h.target,
+                        tolerance: h.tolerance,
+                    },
+                )?;
+            }
             state.residual.as_mut().expect("residual").observe(
                 identity,
                 ResidualObservationV1 {
@@ -212,6 +225,12 @@ impl CarrySessionV1 {
                 },
             )?;
             state.physical_actual_residual = delta.map(|d| d - h.target);
+            state.physical_observed_at = Some(at);
+            state.physical_valid_until = if delta.is_some() {
+                Some(self.package_factor_valid_until(&state)?)
+            } else {
+                None
+            };
             self.order_execution
                 .as_mut()
                 .expect("orders")
@@ -219,5 +238,44 @@ impl CarrySessionV1 {
                 .insert(state.spec.package_id, state);
         }
         Ok(())
+    }
+    fn package_factor_valid_until(&self, state: &PackageStateV1) -> FinancialResult<i64> {
+        let h = state.spec.hedge.as_ref().expect("hedge");
+        let order = self.order_execution.as_ref().expect("orders");
+        let frame = order.risk.as_deref().map_or(&self.frame, |r| &r.frame);
+        let mut end = i128::from(h.factor.economic_at) + i128::from(h.factor.maximum_age_ns) + 1;
+        let mut price = |p: Option<FinancialPriceV1>| -> FinancialResult<()> {
+            let p = p.ok_or(FinancialErrorV1::InvalidInput(
+                "missing priced residual witness",
+            ))?;
+            end = end.min(i128::from(p.economic_at) + i128::from(p.maximum_age_ns) + 1);
+            Ok(())
+        };
+        for (&(account, currency), b) in &self.account.state().balances {
+            if account != state.spec.account {
+                continue;
+            }
+            let net = i128::from(b.available)
+                + i128::from(b.reserved)
+                + i128::from(b.locked)
+                + i128::from(b.receivable)
+                - i128::from(b.principal)
+                - i128::from(b.interest)
+                - i128::from(b.payable);
+            if net != 0 {
+                price(frame.fx_to_reporting[currency.0 as usize])?;
+            }
+        }
+        for (&(account, instrument), p) in &self.account.state().positions {
+            if account == state.spec.account && p.lots != 0 {
+                price(frame.instrument_marks[instrument.0 as usize])?;
+                price(
+                    frame.fx_to_reporting[self.account.plan.instruments[instrument.0 as usize]
+                        .settlement
+                        .0 as usize],
+                )?;
+            }
+        }
+        Ok(end.clamp(i128::from(i64::MIN), i128::from(i64::MAX)) as i64)
     }
 }

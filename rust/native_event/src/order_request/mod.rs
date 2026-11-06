@@ -16,6 +16,7 @@ mod guards;
 mod limits;
 mod liquidity;
 mod model;
+mod packages;
 mod parse;
 mod rules;
 
@@ -144,6 +145,8 @@ pub(crate) fn merge(
         optional_attr(&bundle, "liquidity_bundle")?.filter(|value| !value.is_none());
     let algorithm_bundle =
         optional_attr(&bundle, "algorithm_bundle")?.filter(|value| !value.is_none());
+    let package_bundle =
+        optional_attr(&bundle, "package_bundle")?.filter(|value| !value.is_none());
     let algorithm_rows = algorithm_bundle
         .as_ref()
         .map(|value| rows(value, "observations", 100_000))
@@ -267,10 +270,16 @@ pub(crate) fn merge(
             OrderActionV1::Decision { decision_id: id },
         ));
     }
+    if let Some(value) = &package_bundle {
+        packages::merge(value, &scheduled, native, started_at, limits,
+            carry.as_ref().map_or(0, |bundle| bundle.events.len()), &mut added)?;
+    }
     if liquidity_bundle.is_some() {
         for event in &mut added {
             if event.event_id != SETUP_ID && event.event_id != LIQUIDITY_SETUP_ID {
-                event.causes.push(LIQUIDITY_SETUP_ID);
+                if !event.causes.contains(&LIQUIDITY_SETUP_ID) {
+                    event.causes.push(LIQUIDITY_SETUP_ID);
+                }
             }
         }
     }
@@ -280,7 +289,9 @@ pub(crate) fn merge(
                 && event.event_id != LIQUIDITY_SETUP_ID
                 && event.event_id != ALGORITHM_SETUP_ID
             {
-                event.causes.push(ALGORITHM_SETUP_ID);
+                if !event.causes.contains(&ALGORITHM_SETUP_ID) {
+                    event.causes.push(ALGORITHM_SETUP_ID);
+                }
             }
         }
     }

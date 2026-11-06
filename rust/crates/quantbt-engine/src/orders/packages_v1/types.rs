@@ -191,6 +191,8 @@ pub struct PackageStateV1 {
     pub actual_residual: Option<f64>,
     pub projected_residual: Option<f64>,
     pub physical_actual_residual: Option<f64>,
+    pub physical_observed_at: Option<i64>,
+    pub physical_valid_until: Option<i64>,
     pub residual: Option<crate::account::products::residual::ResidualAccumulatorV1>,
     pub fault_stage: Option<u8>,
 }
@@ -260,6 +262,8 @@ impl PackageStateV1 {
             actual_residual: None,
             projected_residual: None,
             physical_actual_residual: None,
+            physical_observed_at: None,
+            physical_valid_until: None,
             residual: None,
             fault_stage: None,
         })
@@ -289,5 +293,33 @@ impl PackageStateV1 {
             count,
             reason,
         });
+    }
+    pub fn residual_statistics(
+        &self,
+        at: i64,
+    ) -> FinancialResult<Option<crate::account::products::residual::ResidualStatisticsV1>> {
+        let Some(mut reducer) = self.residual.clone() else {
+            return Ok(None);
+        };
+        if let Some(end) = self
+            .physical_valid_until
+            .filter(|end| *end <= at && self.physical_observed_at.is_some_and(|last| last < *end))
+        {
+            let h = self
+                .spec
+                .hedge
+                .as_ref()
+                .ok_or(FinancialErrorV1::InvalidInput("missing residual mandate"))?;
+            reducer.observe(
+                reducer.identity,
+                crate::account::products::residual::ResidualObservationV1 {
+                    economic_at: end,
+                    actual_delta: None,
+                    target: h.target,
+                    tolerance: h.tolerance,
+                },
+            )?;
+        }
+        reducer.statistics_through(at).map(Some)
     }
 }

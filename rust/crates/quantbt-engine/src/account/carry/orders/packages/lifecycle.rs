@@ -25,9 +25,17 @@ impl CarrySessionV1 {
                 continue;
             }
             // Until receipt/effectiveness, a cancel does not release commitment.
-            if order.commands.values().any(
-                |r| matches!(r.command.kind,OrderCommandKindV1::Cancel{order_id} if order_id==id),
-            ) {
+            if order.commands.values().any(|r| {
+                matches!(r.command.kind,OrderCommandKindV1::Cancel{order_id} if order_id==id)
+                    && !order.reports.values().any(|p| {
+                        (state.spec.locus == AlgorithmLocusV1::Native || p.delivered)
+                            && p.report.command_id == r.command.command_id
+                            && matches!(
+                                p.report.kind,
+                                OrderReportKindV1::Rejected | OrderReportKindV1::Canceled
+                            )
+                    })
+            }) {
                 continue;
             }
             if state.steps >= state.spec.maximum_steps {
@@ -131,6 +139,10 @@ impl CarrySessionV1 {
         }) {
             return invalid("risk update identity/revision/numeraire");
         }
+        let revision = order
+            .package_risk_revision
+            .checked_add(1)
+            .ok_or(FinancialErrorV1::Overflow)?;
         self.schedule_order_actions(
             ActorV1::Exchange,
             event.event_id,
@@ -145,7 +157,12 @@ impl CarrySessionV1 {
                 },
             )],
         )?;
-        self.order_execution.as_mut().expect("orders").risk = Some(Box::new(request.clone()));
+        let order = self.order_execution.as_mut().expect("orders");
+        order.risk = Some(Box::new(request.clone()));
+        order.package_risk_revision = revision;
+        order
+            .package_risk_revisions
+            .insert(event.event_id, revision);
         Ok(())
     }
     pub(in crate::account::carry::orders) fn package_hedge_update(
@@ -232,8 +249,22 @@ impl CarrySessionV1 {
         }
         match source.action {
             CarryActionV1::Order(OrderActionV1::PackageRiskUpdate(r)) => {
-                order.package_client_frame = Some(r.frame.clone());
-                order.package_client_risk = Some(r);
+                let revision = *order.package_risk_revisions.get(&source_id).ok_or(
+                    FinancialErrorV1::InvalidInput("risk packet missing source vintage"),
+                )?;
+                if revision > order.package_client_risk_revision {
+                    let mut r = *r;
+                    if let Some(known) = &order.package_client_frame {
+                        PackageFrameDeltaV1::preserve_newer_known(
+                            &mut r.frame,
+                            known,
+                            source.available_at,
+                        )?;
+                    }
+                    order.package_client_frame = Some(r.frame.clone());
+                    order.package_client_risk = Some(Box::new(r));
+                    order.package_client_risk_revision = revision;
+                }
             }
             CarryActionV1::Order(OrderActionV1::PackageHedgeUpdate {
                 package_id,
@@ -252,13 +283,19 @@ impl CarrySessionV1 {
                 }
             }
             _ => {
-                if let Some(frame) = order.package_frames.get(&source_id) {
-                    if order
-                        .package_client_frame
-                        .as_ref()
-                        .is_none_or(|f| f.as_of <= frame.as_of)
-                    {
-                        order.package_client_frame = Some(frame.clone());
+                if let Some(delta) = order.package_frames.get(&source_id) {
+                    let mut display = order.package_client_display_frame.clone().ok_or(
+                        FinancialErrorV1::InvalidInput("missing received display frame"),
+                    )?;
+                    let mut risk = order.package_client_frame.clone().ok_or(
+                        FinancialErrorV1::InvalidInput("missing received risk frame"),
+                    )?;
+                    delta.apply_display(&mut display, _event.received_at)?;
+                    delta.apply_risk(&display, &mut risk, _event.received_at)?;
+                    order.package_client_display_frame = Some(display);
+                    order.package_client_frame = Some(risk.clone());
+                    if let Some(request) = &mut order.package_client_risk {
+                        request.frame = risk;
                     }
                 }
             }
@@ -269,6 +306,7 @@ impl CarrySessionV1 {
     pub(in crate::account::carry) fn package_after_carry(
         &mut self,
         event: &CarryEventV1,
+        delta: Option<PackageFrameDeltaV1>,
     ) -> FinancialResult<()> {
         let Some(order) = &self.order_execution else {
             return Ok(());
@@ -282,10 +320,10 @@ impl CarrySessionV1 {
             .as_deref()
             .map_or_else(|| self.frame.clone(), |r| r.frame.clone());
         frame.as_of = at;
-        frame.instrument_marks = self.frame.instrument_marks.clone();
-        if frame.reporting_currency == self.frame.reporting_currency {
-            frame.fx_to_reporting = self.frame.fx_to_reporting.clone();
-        }
+        let delta = delta.ok_or(FinancialErrorV1::InvalidInput(
+            "missing package source frame delta",
+        ))?;
+        delta.apply_risk(&self.frame, &mut frame, at)?;
         let mut actions = Vec::new();
         let ids: Vec<_> = order
             .packages
@@ -320,7 +358,7 @@ impl CarrySessionV1 {
         ));
         self.schedule_order_actions(ActorV1::Exchange, event.event_id, actions)?;
         let order = self.order_execution.as_mut().expect("orders");
-        order.package_frames.insert(event.event_id, frame.clone());
+        order.package_frames.insert(event.event_id, delta);
         if let Some(r) = &mut order.risk {
             r.frame = frame;
         }
@@ -329,5 +367,18 @@ impl CarrySessionV1 {
             .extend(ids.into_iter().map(|id| (id, at)));
         self.observe_package_physical(at)?;
         Ok(())
+    }
+    pub(in crate::account::carry) fn package_frame_delta(
+        &self,
+        after: &FinancialValuationFrameV1,
+    ) -> FinancialResult<Option<PackageFrameDeltaV1>> {
+        if self
+            .order_execution
+            .as_ref()
+            .is_none_or(|o| o.packages.is_empty())
+        {
+            return Ok(None);
+        }
+        PackageFrameDeltaV1::between(&self.frame, after).map(Some)
     }
 }

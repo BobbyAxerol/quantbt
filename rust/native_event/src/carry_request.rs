@@ -16,7 +16,7 @@ fn flag(value: i64) -> PyResult<bool> {
     }
 }
 
-fn lower_event(row: &Bound<'_, PyAny>) -> PyResult<CarryEventV1> {
+pub(crate) fn lower_event(row: &Bound<'_, PyAny>) -> PyResult<CarryEventV1> {
     let payload = ints(&row.getattr("payload")?)?;
     let kind = row.getattr("kind")?.extract::<String>()?;
     let rate = exact(row, "rate")?;
