@@ -102,6 +102,11 @@ impl CarrySessionV1 {
             .order_execution
             .as_mut()
             .expect("configured order owner");
+        if let Some(binding) = report.symbol.and_then(|symbol| order.bindings.get(&symbol)) {
+            order
+                .report_definitions
+                .insert(report.report_id, binding.definition_revision);
+        }
         order
             .report_ids_by_order
             .entry(report.order_id)

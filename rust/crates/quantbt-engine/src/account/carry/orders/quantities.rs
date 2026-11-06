@@ -22,9 +22,9 @@ impl CarrySessionV1 {
         role: OrderLiquidityRoleV1,
         maximum: i64,
     ) -> FinancialResult<i64> {
-        let binding = self.order_binding(order)?;
+        let binding = self.effective_order_binding(order)?;
         let math = crate::orders::execution_v1::financial::fill_math(
-            binding,
+            &binding,
             role,
             order.place.side,
             &self.account.plan,

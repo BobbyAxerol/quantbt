@@ -61,6 +61,7 @@ pub struct OrderExecutionOutputCore {
     pub(super) instruments: InstrumentColumns,
     pub(super) reports: Option<ReportColumns>,
     pub(super) account_reports: Option<super::account::AccountReportColumns>,
+    pub(super) rule_columns: super::rules::RuleColumns,
 }
 
 impl OrderExecutionOutputCore {
@@ -98,6 +99,7 @@ impl OrderExecutionOutputCore {
                 .account_reports
                 .as_deref()
                 .map(super::account::AccountReportColumns::adapt),
+            rule_columns: super::rules::RuleColumns::adapt(output),
         }
     }
 }

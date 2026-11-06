@@ -227,6 +227,14 @@ impl CarrySessionV1 {
             return Ok(Some("POST_ONLY_STYLE_TIF_UNSUPPORTED"));
         }
         if let OrderStyleV1::Limit { price_ticks } = order.place.style {
+            let multiple = self
+                .order_execution
+                .as_ref()
+                .expect("order owner")
+                .price_tick_multiples[&order.place.symbol];
+            if price_ticks % multiple != 0 {
+                return Ok(Some("PRICE_TICK_GRID"));
+            }
             if binding.lower_price_ticks.is_some_and(|v| price_ticks < v)
                 || binding.upper_price_ticks.is_some_and(|v| price_ticks > v)
             {
@@ -313,7 +321,7 @@ impl CarrySessionV1 {
                 FinancialOperationKindV1::Release { id },
             )?);
         }
-        let binding = self.order_binding(order)?;
+        let binding = self.effective_order_binding(order)?;
         let role = if order.place.post_only {
             OrderLiquidityRoleV1::Maker
         } else {
@@ -326,7 +334,7 @@ impl CarrySessionV1 {
         };
         let lots = self.demand_lots(order, order.reserve_price_ticks, role, cap)?;
         let mut operation = crate::orders::execution_v1::financial::fill_operation(
-            binding,
+            &binding,
             role,
             &self.account.plan,
             order.place.account,

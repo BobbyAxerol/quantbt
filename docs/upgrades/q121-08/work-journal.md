@@ -396,3 +396,43 @@ fee bases, five signed/zero rates and three minima; no actual fee/money equation
 is replaced. This conservative reserve may exceed the tightest attainable fee
 total; it cannot fund extra exposure using anticipated rebates. Effective-rule
 execution/public certification remains separate and incomplete.
+
+`public-effective-rules-003` passes71 public/contract cases on exact v3 wheel
+`1279217ddd04b825e729fa20fdea8b5f8f50958389b59586f7b67954e9dd4f80`,
+extension `2f17bd97d64e0c840d208fb537951fbec2b0c577a775e07e2e4dc4d57f9a63f4`.
+This includes actual fees300/-20/10counts and volume55,000, NAV19,997.10,
+FOK one-lot short noncommit, cancel-all tick revision, off-grid rejection,
+stable canonical fill100.00, rename without duplicate BASE and output definition
+provenance. Broader mutation/unfunded-fee/checkpoint controls remain in progress.
+The first native checkpoint harness compile used the financial account method
+name on CarrySession; it is retained FAIL_RETAINED. Only that test call is fixed
+to the actual existing `checkpoint()` API, with expected money/volume unchanged.
+
+### Late Resource And Identity Review (Before Final08 Gate)
+
+The native checkpoint control now passes. It restores the same account, volume
+tier, order/receive state and future clock: final QUOTE96,975counts, BASE300counts
+and gross fee volume3,000counts match exactly. This is native static checkpoint
+proof, not support for checkpointing arbitrary Python strategy state. The
+additional v3 public fee tests pass9 cases, including future-schedule mutation
+and unfunded fee increase cancellation with zero fill/volume credit. The newer
+unused-currency guard still requires its current candidate proof.
+
+Before exit, register a source-identity negative: liquidity ID reused after a
+different opportunity with changed availability/content must not mint a fresh
+budget. Exact retry of the same source fact remains idempotent. Inspect both
+the native input boundary and actual matching, not only the most-recent quote.
+This identity check does not certify09 depth/replenishment or queue assumptions.
+
+`public-financial-overlap-regression-004` passes647 cases with0 skips, covering
+all new valid fee/definition/public controls, financial/carry/product/risk suites,
+explicit Python/Rust legacy acceptance and actual existing R1/sparse/intrabar
+overlap. It loads v4 wheel
+`7d042316f17b024abf3bb105bcaf46ed2a15129c6a8cb7979774e0e1234ccc37`,
+extension `ed44b9659791c81b2a8e82a65abef215981b3690f0f7c0677d3609dc0e0401e3`,
+at receipt manifest `4dec2906f2697ad43d8b54847b2a3ff52ce9bd9c8867188c612a12f9d79b5153`.
+This is a bounded affected suite, not a complete release suite or every-profile
+Cartesian certificate. The separate `public-liquidity-identity-repro-001` is
+FAIL_RETAINED: one negative fails because the replaced old ID is accepted again;
+the exact retry positive passes. The known identity gap therefore blocks08 exit
+despite the647 passing cases. No result is hidden/deselected into a full PASS.

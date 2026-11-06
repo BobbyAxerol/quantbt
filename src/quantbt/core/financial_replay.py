@@ -124,6 +124,10 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
         raise RuntimeError("native wheel lacks compatible order-execution schema; no silent replay-only fallback")
     if request.order_bundle is not None and request.order_bundle.initial_risk is not None and getattr(native, "FINANCIAL_RISK_SCHEMA_VERSION", 0) != request.order_bundle.initial_risk.schema_version:
         raise RuntimeError("native wheel lacks compatible initial order-risk schema; no silent margin proxy")
+    if (request.order_bundle is not None
+            and (request.order_bundle.fee_profiles or request.order_bundle.definition_events)
+            and getattr(native, "ORDER_EFFECTIVE_RULES_SCHEMA_VERSION", 0) != 1):
+        raise RuntimeError("native wheel lacks compatible effective order-rule schema; no silent fee/definition fallback")
     return native
 
 

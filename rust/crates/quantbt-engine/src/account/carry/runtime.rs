@@ -17,6 +17,7 @@ pub struct CarrySessionV1 {
     pub(crate) frontier: Option<i64>,
     pub(super) order_execution: Option<crate::orders::execution_v1::OrderExecutionStateV1>,
     pub(super) order_callbacks: bool,
+    pub(super) dispatch_times: Option<EventTimesV1>,
     pub(super) poisoned: bool,
     pub(super) failed_event: Option<u64>,
     pub(super) uncertain_event: Option<u64>,
@@ -170,6 +171,7 @@ impl CarrySessionV1 {
             frontier: None,
             order_execution: None,
             order_callbacks: false,
+            dispatch_times: None,
             poisoned: false,
             failed_event: None,
             uncertain_event: None,
@@ -207,6 +209,7 @@ impl CarrySessionV1 {
     /// One existing economic dispatch boundary, shared by whole-run execution
     /// and actor-paused session adapters. Neither owner replays prior finance.
     pub(super) fn dispatch_node(&mut self, node: &ClockEventV1) -> FinancialResult<()> {
+        self.dispatch_times = Some(node.times);
         // The clock has dispatched this real cause. A failed order handler
         // poisons the session, so no dependent operation can continue from it.
         if self.economic.get(&node.id.0).is_some_and(|event| matches!(event.action, CarryActionV1::Order(_))) {
@@ -269,6 +272,7 @@ impl CarrySessionV1 {
             frontier: self.frontier,
             order_execution,
             order_callbacks: self.order_callbacks,
+            dispatch_times: self.dispatch_times,
             poisoned: false,
             failed_event: None,
             uncertain_event: None,

@@ -15,6 +15,13 @@ impl CarrySessionV1 {
         admission: ReportAdmissionV1,
         operation: Option<&FinancialOperationV1>,
     ) -> FinancialResult<()> {
+        if self.order_execution.as_ref().is_some_and(|state| {
+            !state.fee_rules.is_empty() || state.definition_history.len() != state.bindings.len()
+        }) {
+            return Err(FinancialErrorV1::InvalidInput(
+                "recorded executions require explicit fee-volume/definition revision reconciliation",
+            ));
+        }
         if (
             report.times.economic.0,
             report.times.available.0,

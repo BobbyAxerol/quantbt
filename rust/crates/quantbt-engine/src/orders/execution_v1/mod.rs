@@ -1,6 +1,7 @@
 //! Typed order execution descriptors for the existing native session owners.
 //! No cash/position book, Python bridge or duplicate market loader lives here.
 
+pub mod effective_rules;
 pub mod financial;
 mod output;
 mod state;

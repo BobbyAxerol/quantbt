@@ -30,6 +30,7 @@ mod execution_api;
 mod instruments;
 mod orders;
 mod reports;
+mod rules;
 
 pub use decision::OrderDecisionCore;
 pub use execution::OrderExecutionOutputCore;

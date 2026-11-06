@@ -25,6 +25,13 @@ pub struct OrderExecutionOutputV1 {
     pub schema_version: u32,
     pub profile: OrderExecutionProfileV1,
     pub instruments: Vec<OrderInstrumentBindingV1>,
+    pub definition_history: Vec<(super::effective_rules::EffectiveOrderDefinitionV1, i64)>,
+    pub report_definitions: Option<Vec<(u64, u64)>>,
+    pub fee_volumes: Vec<(
+        quantbt_domain::ids::AccountId,
+        quantbt_domain::ids::CurrencyId,
+        i64,
+    )>,
     pub commands: Vec<OrderCommandObservationV1>,
     pub orders: Vec<OrderFinalObservationV1>,
     pub report_count: usize,
@@ -74,6 +81,18 @@ impl OrderExecutionStateV1 {
             schema_version: ORDER_EXECUTION_SCHEMA_V1,
             profile: self.profile.clone(),
             instruments: self.bindings.values().cloned().collect(),
+            definition_history: self.definition_history.clone(),
+            report_definitions: (retention == FinancialRetentionV1::Audit).then(|| {
+                self.report_definitions
+                    .iter()
+                    .map(|(&report, &definition)| (report, definition))
+                    .collect()
+            }),
+            fee_volumes: self
+                .fee_rules
+                .iter()
+                .map(|(&(a, c), (_, volume))| (a, c, volume.count()))
+                .collect(),
             commands: self
                 .commands
                 .values()

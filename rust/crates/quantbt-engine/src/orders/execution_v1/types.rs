@@ -133,6 +133,16 @@ pub enum OrderActionV1 {
         instruments: Vec<OrderInstrumentBindingV1>,
         risk: Option<Box<crate::account::risk::RiskRequestV1>>,
     },
+    ConfigureFees {
+        scope: super::effective_rules::FeeVolumeScopeV1,
+        opening_volume_count: i64,
+        schedules: Vec<super::effective_rules::EffectiveFeeScheduleV1>,
+    },
+    Definition {
+        definition: super::effective_rules::EffectiveOrderDefinitionV1,
+        /// Tradable tick increment in immutable price-encoding counts.
+        price_tick_multiple: i64,
+    },
     Submit(OrderCommandV1),
     CommandArrival(OrderCommandV1),
     Opportunity(OrderOpportunityV1),
@@ -169,7 +179,10 @@ impl OrderActionV1 {
     ) {
         use crate::session::causal_clock::{ActorV1 as Actor, ClockPhaseV1 as Phase};
         match self {
-            Self::Configure { .. } | Self::Opportunity(_) => (Actor::Exchange, Phase::Observation),
+            Self::Configure { .. }
+            | Self::ConfigureFees { .. }
+            | Self::Definition { .. }
+            | Self::Opportunity(_) => (Actor::Exchange, Phase::Observation),
             Self::Submit(_) | Self::Decision { .. } => (Actor::Client, Phase::Decision),
             Self::Feedback { .. } | Self::AccountFeedback { .. } => {
                 (Actor::Client, Phase::Feedback)

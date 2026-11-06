@@ -112,10 +112,7 @@ impl CarrySessionV1 {
             if request.commitments.len() + 1 >= RISK_MAX_COMMITMENTS_V1 {
                 return invalid("order risk completion envelope exceeds eight packets");
             }
-            let binding = orders
-                .bindings
-                .get(&pending.place.symbol)
-                .ok_or(FinancialErrorV1::InvalidInput("missing order risk binding"))?;
+            let binding = self.effective_order_binding(pending)?;
             let role = if pending.place.post_only {
                 OrderLiquidityRoleV1::Maker
             } else if binding.maker_fees == binding.taker_fees {
@@ -170,7 +167,7 @@ impl CarrySessionV1 {
                 return Err(FinancialErrorV1::Capacity);
             }
             let mut operation = fill_operation(
-                binding,
+                &binding,
                 role,
                 &self.account.plan,
                 pending.place.account,

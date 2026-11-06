@@ -15,9 +15,9 @@ impl CarrySessionV1 {
         lots: i64,
         immediate: bool,
     ) -> FinancialResult<()> {
-        let binding = self.order_binding(&old)?;
+        let binding = self.effective_order_binding(&old)?;
         let math = crate::orders::execution_v1::financial::fill_math(
-            binding,
+            &binding,
             opportunity.role,
             old.place.side,
             &self.account.plan,
@@ -87,7 +87,7 @@ impl CarrySessionV1 {
             )?);
         }
         let mut fill = crate::orders::execution_v1::financial::fill_operation(
-            binding,
+            &binding,
             opportunity.role,
             &self.account.plan,
             next.place.account,
@@ -170,12 +170,20 @@ impl CarrySessionV1 {
         });
         let report = self.fill_report(event, &next, opportunity, &actual_fees, terminal_reason)?;
         self.preflight_order_report(event.event_id, &report)?;
+        let next_volume = self.prepare_fee_volume(&old, amounts.notional_count)?;
         // No liquidity, order or money changes until all native accounting
         // operations (including the actual per-fill fee) have previewed.
         let effects = self.commit_order_financial(prepared)?;
         self.consume_order_operations(operations.len())?;
         self.install_order(handle, next.clone())?;
         let state = self.order_execution.as_mut().expect("order owner");
+        if let Some((key, volume)) = next_volume {
+            state
+                .fee_rules
+                .get_mut(&key)
+                .expect("qualified fee scope")
+                .1 = volume;
+        }
         state.execution_operations.insert(
             (next.place.order_id, report_id),
             Some((financial_operation_id, financial_operation_id)),

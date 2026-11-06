@@ -21,6 +21,7 @@ impl CarrySessionV1 {
             .ok_or(FinancialErrorV1::InvalidInput("opportunity symbol"))?;
         if opportunity.lots < 0
             || opportunity.price_ticks <= 0
+            || opportunity.price_ticks % state.price_tick_multiples[&opportunity.symbol] != 0
             || ![-1, 1].contains(&opportunity.side)
             || opportunity.maximum_age_ns < 0
             || binding

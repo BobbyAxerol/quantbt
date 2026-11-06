@@ -41385,7 +41385,8 @@ release or unrelated service action occurred.
 ### Phase Q121-08 - Order Lifecycle, Acceptance, TIF And Actual Feedback
 
 **Status:** OWNER_APPROVED_IN_PROGRESS / Q121_07_GATE_CLOSED_0a05b27 /
-FOUNDATION_UNIT_QUALIFIED / PUBLIC_RUNTIME_INTEGRATION_PENDING /
+FOUNDATION_UNIT_QUALIFIED / PUBLIC_ORDER_ACCOUNT_COMPONENT_QUALIFIED /
+EFFECTIVE_RULES_AND_FINAL_ROUTE_GATE_PENDING /
 NO_CAPABILITY_PROMOTED.
 **Goal:** correctly transform submitted commands into accepted revisions,
 actual fills, remaining resources and actor-eligible feedback through existing
@@ -41501,6 +41502,28 @@ qualifies343 native cases at its pinned source, including actual CarrySession
 accept/fill/cancel/FOK/received-callback controls. This is not the public route
 gate: FFI, runtime observed corrections, remaining fee/definition rows and final
 phase certification remain open.09 is still queued, not started.
+
+**Later08 component checkpoint (Asia/Saigon, 2026-11-06; not phase exit):**
+Commits `d5ba6dd` and `7115e5a` add actual public native-currency static orders,
+received-fact callbacks and non-order cash notifications without another ledger
+or scheduler. The v2 public suite passes64 cases, the legacy acceptance/lifecycle
+suite65, and the native account-receipt library suite237 at their separately
+pinned identities; overlapping suites are not additive independent evidence.
+Guide39.2 produces27 BASE-seconds residual and30% actual primary completion;
+funding/income actual10/received12 and future-mutation/dirty-callback/high-u64
+controls pass. No installed/remote/public release follows from source imports
+plus the exact private wheel. [Contract](../docs/upgrades/q121-08/public-order-contract.md),
+[matrix](../docs/upgrades/q121-08/order_combination_matrix.json) and
+[journal](../docs/upgrades/q121-08/work-journal.md) retain scope and failed receipts.
+
+`af73851` fixes a reproduced fractional split-fee reserve bound:30lots fee6
+versus ten3lot fills fee10. Upward bounds change reservation only, not actual
+fee rounding;250 library cases pass at the registered source, including exhaustive
+small partition oracles. Effective fee-tier/working-definition execution remains
+under qualification, along with specialized route overlap, final regression/cost
+and host-verified cleanup.08 is still IN_PROGRESS;09 remains queued behind its
+exit gate. Existing Q121-03 cost NOT_MET and historical gate16 validators remain
+explicit, not converted into PASS.
 
 ---
 

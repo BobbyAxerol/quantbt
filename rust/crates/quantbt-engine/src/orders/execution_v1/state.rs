@@ -58,6 +58,20 @@ pub struct OrderExecutionStateV1 {
     pub(crate) generation: u64,
     pub(crate) profile: OrderExecutionProfileV1,
     pub(crate) bindings: BTreeMap<u32, OrderInstrumentBindingV1>,
+    pub(crate) definitions: BTreeMap<u32, super::effective_rules::EffectiveOrderDefinitionV1>,
+    pub(crate) price_tick_multiples: BTreeMap<u32, i64>,
+    pub(crate) definition_history: Vec<(super::effective_rules::EffectiveOrderDefinitionV1, i64)>,
+    pub(crate) report_definitions: BTreeMap<u64, u64>,
+    pub(crate) fee_rules: BTreeMap<
+        (
+            quantbt_domain::ids::AccountId,
+            quantbt_domain::ids::CurrencyId,
+        ),
+        (
+            super::effective_rules::EffectiveFeeRulesV1,
+            super::effective_rules::CommittedFeeVolumeV1,
+        ),
+    >,
     pub(crate) orders: OrderArena<NativeOrderV1>,
     pub(crate) aliases: ExternalOrderAliases,
     pub(crate) indexes: LifecycleIndexes,
@@ -132,7 +146,44 @@ impl OrderExecutionStateV1 {
             indexes: LifecycleIndexes::with_symbols(256),
             received: ReceivedProjectionV1::new(account.state(), as_of, maximum_reports)?,
             profile,
+            definition_history: instruments
+                .iter()
+                .map(|(&symbol, binding)| {
+                    (
+                        super::effective_rules::EffectiveOrderDefinitionV1 {
+                            stamp: super::effective_rules::EffectiveRuleStampV1 {
+                                revision: binding.definition_revision,
+                                effective_at: as_of,
+                                available_at: as_of,
+                            },
+                            display_alias: format!("symbol:{symbol}"),
+                            binding: binding.clone(),
+                        },
+                        1,
+                    )
+                })
+                .collect(),
+            report_definitions: BTreeMap::new(),
+            definitions: instruments
+                .iter()
+                .map(|(&symbol, binding)| {
+                    (
+                        symbol,
+                        super::effective_rules::EffectiveOrderDefinitionV1 {
+                            stamp: super::effective_rules::EffectiveRuleStampV1 {
+                                revision: binding.definition_revision,
+                                effective_at: as_of,
+                                available_at: as_of,
+                            },
+                            display_alias: format!("symbol:{symbol}"),
+                            binding: binding.clone(),
+                        },
+                    )
+                })
+                .collect(),
+            price_tick_multiples: instruments.keys().map(|symbol| (*symbol, 1)).collect(),
             bindings: instruments,
+            fee_rules: BTreeMap::new(),
             commands: BTreeMap::new(),
             current_liquidity: BTreeMap::new(),
             reports: BTreeMap::new(),

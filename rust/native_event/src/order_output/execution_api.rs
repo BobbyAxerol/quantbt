@@ -25,12 +25,48 @@ impl OrderExecutionOutputCore {
         result.extend(instruments::schemas());
         result.extend(reports::schemas("report"));
         result.extend(super::account::schemas());
+        result.extend(super::rules::schemas());
         result
     }
     #[getter]
     /// Explicit (code, native-spelling name) pairs grouped by enum field.
     fn enum_schema(&self) -> Vec<EnumSchema> {
         codes::schema()
+    }
+    #[getter]
+    fn definition_keys<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<u32>> {
+        readonly(py, self.rule_columns.definition_keys.clone())
+    }
+    #[getter]
+    fn definition_ids<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<u64>> {
+        readonly(py, self.rule_columns.definition_ids.clone())
+    }
+    #[getter]
+    fn definition_times<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<i64>> {
+        readonly(py, self.rule_columns.definition_times.clone())
+    }
+    #[getter]
+    fn definition_tick_multiples<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<i64>> {
+        readonly(py, self.rule_columns.definition_tick_multiples.clone())
+    }
+    #[getter]
+    fn definition_aliases(&self) -> Vec<String> {
+        self.rule_columns.definition_aliases.clone()
+    }
+    #[getter]
+    fn report_definitions<'py>(&self, py: Python<'py>) -> Option<Bound<'py, PyArray1<u64>>> {
+        self.rule_columns
+            .report_definitions
+            .as_ref()
+            .map(|rows| readonly(py, rows.clone()))
+    }
+    #[getter]
+    fn fee_volume_keys<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<u32>> {
+        readonly(py, self.rule_columns.fee_volume_keys.clone())
+    }
+    #[getter]
+    fn fee_volume_counts<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<i64>> {
+        readonly(py, self.rule_columns.fee_volume_counts.clone())
     }
     #[getter]
     fn account_report_ids<'py>(&self, py: Python<'py>) -> Option<Bound<'py, PyArray1<u64>>> {

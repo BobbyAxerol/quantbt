@@ -33,6 +33,17 @@ impl CarrySessionV1 {
                 let at = event.available_at.max(event.received_at);
                 self.stage_order_commands(event.event_id, std::slice::from_ref(command), at)?;
             }
+            OrderActionV1::ConfigureFees {
+                scope,
+                opening_volume_count,
+                schedules,
+            } => {
+                self.configure_order_fees(*scope, *opening_volume_count, schedules)?;
+            }
+            OrderActionV1::Definition {
+                definition,
+                price_tick_multiple,
+            } => self.replace_order_definition(event, definition, *price_tick_multiple)?,
             OrderActionV1::Decision { decision_id } => {
                 let order = self
                     .order_execution

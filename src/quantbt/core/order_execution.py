@@ -19,6 +19,7 @@ from ..contracts.numeric import validate_rate
 
 if TYPE_CHECKING:
     from .risk import RiskRequest
+    from .order_execution_rules import OrderExecutionFeeProfile, OrderExecutionDefinition
 
 __all__ = [
     "OrderExecutionProfile", "OrderExecutionInstrument", "OrderExecutionFee",
@@ -335,9 +336,14 @@ class OrderExecutionBundle:
     max_events_per_timestamp: int = 4_096
     max_microstep: int = 1_024
     initial_risk: RiskRequest | None = None
+    fee_profiles: tuple[OrderExecutionFeeProfile, ...] = ()
+    definition_events: tuple[OrderExecutionDefinition, ...] = ()
     schema_version: int = field(default=1, init=False)
 
     def __post_init__(self) -> None:
+        from .order_execution_rules import OrderExecutionFeeProfile, OrderExecutionDefinition
+        _tuple(self.fee_profiles, "fee_profiles", OrderExecutionFeeProfile, 16)
+        _tuple(self.definition_events, "definition_events", OrderExecutionDefinition, 4096)
         _integer(self.maximum_events, "maximum_events", 1, 1_000_000)
         _integer(self.max_events_per_timestamp, "max_events_per_timestamp", 1, 1_000_000)
         _integer(self.max_microstep, "max_microstep", 0, _U32_MAX)
@@ -355,11 +361,11 @@ class OrderExecutionBundle:
         _tuple(self.scheduled_commands, "scheduled_commands", OrderExecutionScheduledCommand)
         _tuple(self.opportunities, "opportunities", OrderExecutionOpportunity)
         _tuple(self.decision_times, "decision_times", int)
-        if 1 + len(self.scheduled_commands) + len(self.opportunities) + len(self.decision_times) > self.maximum_events:
+        if 1 + len(self.fee_profiles) + len(self.definition_events) + len(self.scheduled_commands) + len(self.opportunities) + len(self.decision_times) > self.maximum_events:
             raise ValueError("order inputs exceed maximum_events before generated events")
         _integer(self.started_at, "started_at", _I64_MIN, _I64_MAX)
         for instant in self.decision_times:
             _integer(instant, "decision_times item", self.started_at, _I64_MAX)
-        for events in (self.scheduled_commands, self.opportunities):
+        for events in (self.scheduled_commands, self.opportunities, self.definition_events):
             if any(event.available_at < self.started_at for event in events):
                 raise ValueError("event available_at must not precede started_at")

@@ -23,7 +23,7 @@ impl CarrySessionV1 {
         event: &CarryEventV1,
         prefix: &[FinancialOperationV1],
     ) -> FinancialResult<Vec<ResourceAmountV1>> {
-        let binding = self.order_binding(order)?;
+        let binding = self.effective_order_binding(order)?;
         let ticks = order.reserve_price_ticks;
         let mut worst = std::collections::BTreeMap::new();
         let before = self
@@ -36,7 +36,7 @@ impl CarrySessionV1 {
             .effects(&self.account)?;
         for role in [OrderLiquidityRoleV1::Maker, OrderLiquidityRoleV1::Taker] {
             let math = crate::orders::execution_v1::financial::fill_math(
-                binding,
+                &binding,
                 role,
                 order.place.side,
                 &self.account.plan,
@@ -53,7 +53,7 @@ impl CarrySessionV1 {
             }
             let fee_bounds = math.split_fee_debit_bounds(lots, price)?;
             let mut op = crate::orders::execution_v1::financial::fill_operation(
-                binding,
+                &binding,
                 role,
                 &self.account.plan,
                 order.place.account,

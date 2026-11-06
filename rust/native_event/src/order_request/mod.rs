@@ -1,4 +1,4 @@
-//! Cold, opt-in lowering into existing CarrySession actions. Intentionally unwired.
+//! Cold, opt-in lowering into the existing CarrySession actor/financial owner.
 //!
 //! Proposed OrderExecutionBundle fields (defaults apply only to absent attrs):
 //! maximum_events: int = 65_536, max_events_per_timestamp: int = 4_096,
@@ -15,6 +15,7 @@ mod guards;
 mod limits;
 mod model;
 mod parse;
+mod rules;
 
 use guards::{INTERNAL_SOURCE, SETUP_ID};
 use limits::Limits;
@@ -135,6 +136,8 @@ pub(crate) fn merge(
     let scheduled = rows(&bundle, "scheduled_commands", limits.maximum_events)?;
     let opportunities = rows(&bundle, "opportunities", limits.maximum_events)?;
     let decisions = rows(&bundle, "decision_times", limits.maximum_events)?;
+    let fee_profiles = rows(&bundle, "fee_profiles", 16)?;
+    let definitions = rows(&bundle, "definition_events", 4096)?;
     limits.input_size(&[
         native.operations.len(),
         carry.as_ref().map_or(0, |bundle| bundle.events.len()),
@@ -142,6 +145,8 @@ pub(crate) fn merge(
         scheduled.len(),
         opportunities.len(),
         decisions.len(),
+        fee_profiles.len(),
+        definitions.len(),
     ])?;
     let started_at = signed(&bundle, "started_at")?;
     guards::external_inputs(native, risk, carry.as_ref(), started_at)?;
@@ -158,6 +163,19 @@ pub(crate) fn merge(
             risk: risk.map(|request| Box::new(request.clone())),
         },
     ));
+    for (index, row) in fee_profiles.iter().enumerate() {
+        // High setup subrange leaves existing decision IDs stable. The shared
+        // setup cause still orders configuration before any command arrival.
+        added.push(internal(
+            SETUP_ID + (1 << 55) + index as u64,
+            started_at,
+            rules::fees(&row)?,
+        ));
+    }
+    for row in definitions.iter() {
+        let action = rules::definition(&row, &native.plan)?;
+        added.push(external(&row, action, started_at, limits)?);
+    }
     for row in scheduled.iter() {
         let command = commands::command(&row.getattr("command")?)?;
         let event = external(&row, OrderActionV1::Submit(command), started_at, limits)?;

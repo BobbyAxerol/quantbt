@@ -35,7 +35,7 @@ pub(super) fn profile(row: &Bound<'_, PyAny>) -> PyResult<OrderExecutionProfileV
     })
 }
 
-fn fees(row: &Bound<'_, PyAny>, name: &str) -> PyResult<Vec<OrderFeeRuleV1>> {
+pub(super) fn fees(row: &Bound<'_, PyAny>, name: &str) -> PyResult<Vec<OrderFeeRuleV1>> {
     rows(row, name, 16)?
         .iter()
         .map(|row| {
@@ -70,52 +70,59 @@ pub(super) fn instruments(
         if !symbols.insert(symbol) {
             return Err(error("duplicate instrument symbol"));
         }
-        let kind = match text(&row, "kind")?.as_str() {
-            "spot" => {
-                absent(&row, &["instrument"])?;
-                OrderInstrumentKindV1::Spot {
-                    base: currency(signed(&row, "base")?)?,
-                    quote: currency(signed(&row, "quote")?)?,
-                }
-            }
-            "position" => {
-                absent(&row, &["base", "quote"])?;
-                OrderInstrumentKindV1::Position {
-                    instrument: instrument(signed(&row, "instrument")?)?,
-                }
-            }
-            _ => return Err(error("unsupported instrument kind")),
-        };
-        let binding = OrderInstrumentBindingV1 {
-            symbol,
-            definition_revision: unsigned(&row, "definition_revision")?,
-            kind,
-            price_quantum: DecimalQuantumV1::new(exact(&row, "price_quantum")?).map_err(error)?,
-            quantity_quantum: DecimalQuantumV1::new(exact(&row, "quantity_quantum")?)
-                .map_err(error)?,
-            minimum_lots: count(&row, "minimum_lots", 1)?,
-            maximum_lots: count(&row, "maximum_lots", 1)?,
-            minimum_quote_notional_count: count(&row, "minimum_quote_notional_count", 0)?,
-            lower_price_ticks: optional_count(&row, "lower_price_ticks", 1)?,
-            upper_price_ticks: optional_count(&row, "upper_price_ticks", 1)?,
-            maker_fees: fees(&row, "maker_fees")?,
-            taker_fees: fees(&row, "taker_fees")?,
-        };
-        // Shared validation owns exact spot/base-lattice and position-grid
-        // compatibility, native fee currencies and supported product domains.
-        quantbt_engine::orders::execution_v1::financial::validate_binding(&binding, plan)
-            .map_err(error)?;
-        binding
-            .quantity_quantum
-            .amount(binding.maximum_lots)
-            .map_err(error)?;
-        for ticks in [binding.lower_price_ticks, binding.upper_price_ticks]
-            .into_iter()
-            .flatten()
-        {
-            binding.price_quantum.amount(ticks).map_err(error)?;
-        }
-        result.push(binding);
+        result.push(instrument_binding(&row, plan)?);
     }
     Ok(result)
+}
+
+pub(super) fn instrument_binding(
+    row: &Bound<'_, PyAny>,
+    plan: &FinancialPlanV1,
+) -> PyResult<OrderInstrumentBindingV1> {
+    let symbol = bounded(row, "symbol", 0, 255)? as u32;
+    let kind = match text(row, "kind")?.as_str() {
+        "spot" => {
+            absent(&row, &["instrument"])?;
+            OrderInstrumentKindV1::Spot {
+                base: currency(signed(&row, "base")?)?,
+                quote: currency(signed(&row, "quote")?)?,
+            }
+        }
+        "position" => {
+            absent(&row, &["base", "quote"])?;
+            OrderInstrumentKindV1::Position {
+                instrument: instrument(signed(&row, "instrument")?)?,
+            }
+        }
+        _ => return Err(error("unsupported instrument kind")),
+    };
+    let binding = OrderInstrumentBindingV1 {
+        symbol,
+        definition_revision: unsigned(&row, "definition_revision")?,
+        kind,
+        price_quantum: DecimalQuantumV1::new(exact(&row, "price_quantum")?).map_err(error)?,
+        quantity_quantum: DecimalQuantumV1::new(exact(&row, "quantity_quantum")?).map_err(error)?,
+        minimum_lots: count(&row, "minimum_lots", 1)?,
+        maximum_lots: count(&row, "maximum_lots", 1)?,
+        minimum_quote_notional_count: count(&row, "minimum_quote_notional_count", 0)?,
+        lower_price_ticks: optional_count(&row, "lower_price_ticks", 1)?,
+        upper_price_ticks: optional_count(&row, "upper_price_ticks", 1)?,
+        maker_fees: fees(&row, "maker_fees")?,
+        taker_fees: fees(&row, "taker_fees")?,
+    };
+    // Shared validation owns exact spot/base-lattice and position-grid
+    // compatibility, native fee currencies and supported product domains.
+    quantbt_engine::orders::execution_v1::financial::validate_binding(&binding, plan)
+        .map_err(error)?;
+    binding
+        .quantity_quantum
+        .amount(binding.maximum_lots)
+        .map_err(error)?;
+    for ticks in [binding.lower_price_ticks, binding.upper_price_ticks]
+        .into_iter()
+        .flatten()
+    {
+        binding.price_quantum.amount(ticks).map_err(error)?;
+    }
+    Ok(binding)
 }
