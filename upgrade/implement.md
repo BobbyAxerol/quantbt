@@ -41991,7 +41991,14 @@ render/remote/release coverage remain separate unapproved work, not early PASS.
 <a id="q121-12"></a>
 ### Phase Q121-12 - Arbitrage-Family Closure and Instrument-Agnostic Conformance
 
-**Status:** NOT_STARTED / APPROVAL_PENDING / TESTS_NOT_RUN / NO_CAPABILITY_PROMOTED.
+**Status:** OWNER_PHASE_APPROVED / IMPLEMENTATION_ADMITTED / TESTS_NOT_RUN / NO_CAPABILITY_PROMOTED.
+**Current Admission:** Owner approved Q121-12 after Q121-11. The
+[contract freeze](../docs/upgrades/q121-12/contract-freeze.md),
+[execution budget](../docs/upgrades/q121-12/test_execution_plan.json) and
+[journal](../docs/upgrades/q121-12/work-journal.md) bind local work. Reuse one
+source-matched native financial authority across existing facades; no new
+unit-NAV methodology, data acquisition, private alpha run, downstream phase,
+push/CI/version activation or release is admitted here.
 **Goal:** Close real endpoint-family economics on the shared QuantBT contract spine, not helper/spec presence or synthetic NAV surrogates.
 Every required family needs a golden actual-account trace and an applicable bounded public-route pilot, with behavior rather than profitability as acceptance.
 

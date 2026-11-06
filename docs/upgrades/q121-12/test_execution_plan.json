@@ -1,0 +1,14 @@
+{
+  "schema": "quantbt.q12112.test_execution_plan.v1",
+  "status": "OWNER_PHASE_APPROVED_IMPLEMENTATION_ADMITTED_TESTS_NOT_RUN",
+  "baseline": "134c69e",
+  "limits": {"cpu_threads": 1, "concurrent_build_or_test_owners": 1, "working_rss_bytes": 2147483648, "scratch_bytes": 4294967296, "retained_bytes": 67108864, "disk_reserve_bytes": 5368709120, "suite_timeout_seconds": 900, "network": "NONE", "new_environments": 0, "optimizer_or_private_alpha_runs": 0},
+  "scratch_inventory": [".maturin/q121-12/attempt-001/scratch/cargo", ".maturin/q121-12/attempt-001/scratch/pytest", ".maturin/q121-12/attempt-001/scratch/numba", ".maturin/q121-12/attempt-001/scratch/hypothesis", ".maturin/q121-12/attempt-001/scratch/native-import", ".maturin/q121-12/attempt-001/scratch/native-import-v2", ".maturin/q121-12/attempt-001/scratch/native-import-v3", ".maturin/q121-12/attempt-001/scratch/native-import-v4"],
+  "owner_lock": ".maturin/q121-runtime-owner.lock",
+  "execution_owner": "MAIN_ONLY",
+  "suite_classes": ["TINY_DOMAIN", "PUBLIC_FAMILY_POLICY_PILOT", "PREFIX_RETENTION_COMMON_CONTRACT", "SPARSE_LONG_HORIZON", "BOUNDED_MATCHED_COST"],
+  "initial_native_candidate": "EXACT_Q12111_CANDIDATE005_RESTORE_ONLY_IF_RUST_PINS_MATCH",
+  "observed_venue_rfq": "NOT_ADMITTED_NO_QUALIFIED_INPUT",
+  "skip_or_timeout_is_pass": false,
+  "publication": "NOT_AUTHORIZED"
+}

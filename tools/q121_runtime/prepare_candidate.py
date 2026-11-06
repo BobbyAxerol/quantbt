@@ -13,7 +13,8 @@ LANE = ROOT / ".maturin/q121-03/attempt-001"
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--revision", type=int, choices=(1,2,3,4,5,6,7), default=1)
-    parser.add_argument("--phase", choices=("q121-03", "q121-04", "q121-05", "q121-06", "q121-07", "q121-08", "q121-09", "q121-10", "q121-11"), default="q121-03")
+    parser.add_argument("--phase", choices=("q121-03", "q121-04", "q121-05", "q121-06", "q121-07", "q121-08", "q121-09", "q121-10", "q121-11", "q121-12"), default="q121-03")
+    parser.add_argument("--reuse-q12111", action="store_true", help="Restore exact candidate005 only with unchanged Rust build inputs")
     args = parser.parse_args()
     if args.phase=="q121-03" and args.revision>3:
         raise ValueError("candidate revision not registered for Q121-03")
@@ -25,6 +26,25 @@ def main():
     LANE = ROOT / ".maturin" / args.phase / "attempt-001"
     suffix = "" if args.revision == 1 else f"-v{args.revision}"
     wheels = list((LANE / f"native-wheel{suffix}").glob("*.whl"))
+    reused = None
+    if args.reuse_q12111:
+        if args.phase != "q121-12" or args.revision != 1:
+            raise ValueError("reuse is registered only for initial Q121-12 candidate")
+        from qualify import pins
+        prior = ROOT/".maturin/q121-11/attempt-001"
+        source = json.loads((prior/"native-build-certified/source-pins.json").read_text())
+        build = json.loads((prior/"native-build-certified/receipt.json").read_text())
+        candidate = json.loads((prior/"native-candidate-v5.json").read_text())
+        if build["status"] != "PASS" or source != pins(rust_only=True):
+            raise ValueError("prior native artifact does not match current Rust source")
+        wheel = ROOT/candidate["wheel"]
+        if hashlib.sha256(wheel.read_bytes()).hexdigest() != candidate["wheel_sha256"]:
+            raise ValueError("prior native artifact hash changed")
+        if wheels:
+            raise ValueError("do not mix reuse and new native artifacts")
+        wheels = [wheel]
+        reused = {"build_receipt": str((prior/"native-build-certified/receipt.json").relative_to(ROOT)),
+                  "rust_source_pins_sha256": build["source_pins_sha256"]}
     if len(wheels) != 1:
         raise ValueError("one exact freshly built native wheel required")
     target = LANE / f"scratch/native-import{suffix}"
@@ -50,7 +70,7 @@ def main():
     receipt = {"schema": f"quantbt.{args.phase.replace('-', '')}.native_candidate.v1", "wheel": str(wheels[0].relative_to(ROOT)),
         "wheel_sha256": hashlib.sha256(wheels[0].read_bytes()).hexdigest(), "files": files,
         "scope": "LOCAL_SOURCE_CANDIDATE_NOT_RELEASE_VERSION_OR_WHEEL_CERTIFICATION",
-        "site_packages_modified": False}
+        "site_packages_modified": False, "source_matched_reuse": reused}
     with (LANE / f"native-candidate{suffix}.json").open("x") as stream:
         json.dump(receipt, stream, sort_keys=True, indent=2)
         stream.write("\n")
