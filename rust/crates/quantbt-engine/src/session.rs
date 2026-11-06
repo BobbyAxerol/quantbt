@@ -12,6 +12,8 @@ mod transaction;
 use transaction::BarTransaction;
 pub mod causal_clock;
 mod checkpoint;
+#[cfg(test)]
+mod q121_order_semantics_tests;
 pub mod runtime;
 mod scheduler;
 pub use checkpoint::{CallerStateV1, SessionCheckpointV1};
@@ -2271,7 +2273,12 @@ impl FullSession {
         }
     }
 
-    fn activate_children(&mut self, parent_id: i64, sink: &mut DetailSink<'_>) {
+    fn activate_children(
+        &mut self,
+        parent_id: i64,
+        parent_fully_filled: bool,
+        sink: &mut DetailSink<'_>,
+    ) {
         self.lifecycle_candidates.clear();
         self.lifecycle_indexes
             .append_children_of(ExternalOrderId(parent_id), &mut self.lifecycle_candidates);
@@ -2285,7 +2292,8 @@ impl FullSession {
             if child.waiting_parent
                 && child.parent_id == parent_id
                 && (child.activation as i64 == ACTIVATION_ON_PARENT_FIRST_FILL
-                    || child.activation as i64 == ACTIVATION_ON_PARENT_FULL_FILL)
+                    || (child.activation as i64 == ACTIVATION_ON_PARENT_FULL_FILL
+                        && parent_fully_filled))
             {
                 if let Some(child_mut) = self.orders.get_mut(handle) {
                     child_mut.waiting_parent = false;
@@ -3035,8 +3043,10 @@ impl FullSession {
                 cursor += 1;
                 continue;
             };
+            // Completion uses accepted leaves, not the reduce-only clipped preview.
+            let partial = fill.quantity + 1e-12 < order.qty;
             // FOK must not reserve/consume partial synthetic liquidity.
-            if order.tif as i64 == TIF_FOK && fill.partial {
+            if order.tif as i64 == TIF_FOK && partial {
                 self.release_order(handle);
                 canceled += 1;
                 Self::add_event(
@@ -3122,9 +3132,9 @@ impl FullSession {
                 -1,
                 order.symbol as i64,
             );
-            self.activate_children(order.order_id, &mut sink);
+            self.activate_children(order.order_id, !partial, &mut sink);
             canceled += self.cancel_oco_siblings(order.oco_id, order.order_id, &mut sink);
-            if fill.partial {
+            if partial {
                 if order.tif as i64 == TIF_IOC {
                     self.release_order_with_terminal(handle, STATUS_CANCELED, EVENT_CANCEL, qty, 0);
                     canceled += 1;
