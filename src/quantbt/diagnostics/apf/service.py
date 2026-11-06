@@ -36,15 +36,18 @@ class QuantBTDiagnostics:
             return self._cache[key]
         panel = normalize(bundle, plan)
         self.work["normalizations"] += 1
-        size = len(panel.payload.encode())
+        self._retain(key,panel)
+        return panel
+
+    def _retain(self, key, record):
+        size = len(record.payload.encode())
         if size <= self.budget.cache_bytes:
             while self._cache and self._bytes + size > self.budget.cache_bytes:
                 _, removed = self._cache.popitem(last=False)
                 self._bytes -= len(removed.payload.encode())
                 self.work["cache_evictions"] += 1
-            self._cache[key] = panel
+            self._cache[key] = record
             self._bytes += size
-        return panel
 
     def prepare_returns(self, *, runs, plan, baseline=None, candidate=None, constituent_action=None):
         if not isinstance(plan, APFPlan) or type(runs) is not tuple or any(not isinstance(r, RunKey) for r in runs):
@@ -98,7 +101,34 @@ class QuantBTDiagnostics:
 
     def apf(self, *, runs, plan, **options):
         """APF alias into the same service, not a second numerical implementation."""
-        return self.prepare_returns(runs=runs, plan=plan, **options)
+        recipe = options.pop("analysis_recipe",None)
+        if recipe is None:
+            return self.prepare_returns(runs=runs, plan=plan, **options)
+        from .research import build_research
+        research_options = {name:options.pop(name) for name in ("mandate","training","execution_bridge") if name in options}
+        candidate,baseline = options.get("candidate"),options.get("baseline")
+        if baseline is None:
+            options.pop("candidate",None)
+        result = self.prepare_returns(runs=runs,plan=plan,**options)
+        from .recipes import APFMandate, APFRecipe
+        if not isinstance(recipe,APFRecipe) or not isinstance(candidate,RunKey):
+            raise TypeError("typed APFRecipe and candidate RunKey required")
+        for name,kind in (("mandate",APFMandate),("training",APFResult),("execution_bridge",Record)):
+            if research_options.get(name) is not None and not isinstance(research_options[name],kind):
+                raise TypeError("typed research option required: "+name)
+        key = digest(dict(qualified=result.identity,recipe=recipe.identity,
+            training=getattr(research_options.get("training"),"identity",None),
+            mandate=getattr(research_options.get("mandate"),"identity",None),
+            bridge=getattr(research_options.get("execution_bridge"),"identity",None),
+            candidate=getattr(candidate,"identity",None),schema="quantbt.apf_research.v1"))
+        if key in self._cache:
+            self.work["analysis_cache_hits"] = self.work.get("analysis_cache_hits",0)+1
+            self._cache.move_to_end(key)
+            return APFResult(self._cache[key],result.protected_roots)
+        enriched = build_research(result,recipe=recipe,candidate=candidate,baseline=baseline,**research_options)
+        self.work["analysis_runs"] = self.work.get("analysis_runs",0)+1
+        self._retain(key,enriched.record)
+        return enriched
 
     @property
     def retained_cache_bytes(self):

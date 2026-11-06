@@ -13,8 +13,9 @@ LANE = ROOT / ".maturin/q121-03/attempt-001"
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--revision", type=int, choices=(1,2,3,4,5,6,7), default=1)
-    parser.add_argument("--phase", choices=("q121-03", "q121-04", "q121-05", "q121-06", "q121-07", "q121-08", "q121-09", "q121-10", "q121-11", "q121-12"), default="q121-03")
+    parser.add_argument("--phase", choices=("q121-03", "q121-04", "q121-05", "q121-06", "q121-07", "q121-08", "q121-09", "q121-10", "q121-11", "q121-12", "q121-14"), default="q121-03")
     parser.add_argument("--reuse-q12111", action="store_true", help="Restore exact candidate005 only with unchanged Rust build inputs")
+    parser.add_argument("--reuse-q12112", action="store_true", help="Restore exact historical-funding candidate002; no rebuild")
     args = parser.parse_args()
     if args.phase=="q121-03" and args.revision>3:
         raise ValueError("candidate revision not registered for Q121-03")
@@ -27,6 +28,22 @@ def main():
     suffix = "" if args.revision == 1 else f"-v{args.revision}"
     wheels = list((LANE / f"native-wheel{suffix}").glob("*.whl"))
     reused = None
+    if args.reuse_q12112:
+        if args.phase != "q121-14" or args.revision != 1 or args.reuse_q12111:
+            raise ValueError("Q121-12 reuse is registered only for Q121-14 candidate001")
+        from qualify import pins
+        prior = ROOT/".maturin/q121-12/attempt-001"
+        source = json.loads((prior/"late-native-build/source-pins.json").read_text())
+        build = json.loads((prior/"late-native-build/receipt.json").read_text())
+        candidate = json.loads((prior/"native-candidate-v2.json").read_text())
+        if build["status"] != "PASS" or source != pins(rust_only=True):
+            raise ValueError("Q121-12 native artifact no longer matches Rust source")
+        wheel = ROOT/candidate["wheel"]
+        if hashlib.sha256(wheel.read_bytes()).hexdigest() != candidate["wheel_sha256"] or wheels:
+            raise ValueError("exact native artifact custody failed")
+        wheels = [wheel]
+        reused = {"build_receipt":str((prior/"late-native-build/receipt.json").relative_to(ROOT)),
+                  "rust_source_pins_sha256":build["source_pins_sha256"]}
     if args.reuse_q12111:
         if args.phase != "q121-12" or args.revision != 1:
             raise ValueError("reuse is registered only for initial Q121-12 candidate")

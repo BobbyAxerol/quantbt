@@ -29,7 +29,7 @@ class APFResult:
         data = self.record.data
         if public:
             # Disclosure is deliberately reduced, not a disguised reloadable receipt.
-            return dict(schema="quantbt.apf_public_summary.v1", result_id=self.identity,
+            summary = dict(schema="quantbt.apf_public_summary.v1", result_id=self.identity,
                 status=data["status"], counts=data["comparability"]["counts"],
                 requested_eligibility=dict(purpose=data["plan"]["purpose"],allowed_roles=data["plan"]["allowed_roles"],
                     allowed_stages=data["plan"]["allowed_stages"],
@@ -43,6 +43,12 @@ class APFResult:
                     status=p["panel"]["status"], metrics=p["panel"]["metrics"],
                     reasons=sorted({reason.split(":",1)[0] for reason in p["panel"]["reasons"]})) for p in data["series"]],
                 limitations=data["limitations"])
+            if "analysis" in data:
+                summary["analysis"] = dict(status=data["analysis"]["status"],support=data["analysis"]["support"],
+                    contribution=[dict(size=r["size"],status=r["status"],verdicts={k:v["verdict"] for k,v in r.get("contrasts",{}).items()})
+                        for r in data["analysis"]["contribution"]["surface"]],
+                    scope="RETURN_SCREEN_NOT_EXECUTION_OR_AUTOMATIC_APPROVAL")
+            return summary
         return data
 
     def to_json(self, *, public=False):
@@ -77,14 +83,27 @@ class APFResult:
                 show("investment_max_drawdown"), safe(", ".join(p["reasons"])) or "none for Level R")) + " |")
         lines += ["", "Physical funds, unit NAV, exposure and replay eligibility remain distinct.", ""]
         lines += ["- " + value for value in data["limitations"]]
+        if "analysis" in data:
+            from .research_views import markdown_analysis
+            lines += ["",markdown_analysis(data["analysis"])]
         return "\n".join(lines) + "\n"
 
-    def export(self, output_root, *, public=False, max_bytes=64*1024**2):
+    def export(self, output_root, *, public=False, max_bytes=64*1024**2, include_tables=False):
         """Write only an explicit new report directory; commit marker is last."""
         payload = self.to_json(public=public).encode()
         values = {"report.json": payload}
         if not public:
             values["report.md"] = self.markdown().encode()
+            if include_tables:
+                from .research_views import surface_parquet
+                values["marginal_allocation_surface.parquet"] = surface_parquet(self.record.data.get("analysis"))
+        elif include_tables:
+            raise EvidenceError("public summary cannot export private candidate/baseline tables")
         marker = Record.of({name: sha256(value).hexdigest() for name, value in values.items()}).payload.encode()
         return write_new_directory(output_root, values, marker=marker,
             protected_roots=self.protected_roots, max_bytes=max_bytes)
+
+    def plot(self, *, theme="light", size=None):
+        """Representative research views; Q121-15/16 own final renderer integration."""
+        from .research_views import plot_analysis
+        return plot_analysis(self.record.data.get("analysis"),theme=theme,size=size)

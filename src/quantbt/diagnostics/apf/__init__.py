@@ -6,6 +6,8 @@ from .contracts import APFPlan, EvidenceBudget, EvidenceBundle, EvidenceManifest
 from .errors import ArchiveSecurityError, EvidenceConflict, EvidenceError, ResourceLimit
 from .exports import export_evidence
 from .results import APFResult
+from .recipes import APFMandate, APFRecipe
+from .bridge import ExecutionEvidence, reconcile_execution, replay_request_manifest
 from .service import QuantBTDiagnostics
 from .sources import DirectoryEvidenceSource, InMemoryEvidenceSource, ResolverEvidenceSource
 
@@ -14,4 +16,5 @@ APF = QuantBTDiagnostics
 __all__ = ["APF", "QuantBTDiagnostics", "APFPlan", "APFResult", "EvidenceBudget", "EvidenceBundle",
     "EvidenceManifest", "RunKey", "PortfolioBaseline", "DirectoryEvidenceSource", "InMemoryEvidenceSource", "ResolverEvidenceSource",
     "LegacyEvidenceAdapter", "evidence_from_backtest_result", "resample_returns", "ArchiveSecurityError",
-    "EvidenceConflict", "EvidenceError", "ResourceLimit", "export_evidence"]
+    "EvidenceConflict", "EvidenceError", "ResourceLimit", "export_evidence", "APFRecipe", "APFMandate",
+    "ExecutionEvidence", "reconcile_execution", "replay_request_manifest"]
