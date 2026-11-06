@@ -66,7 +66,7 @@ fn resources(value: &Bound<'_, PyAny>) -> PyResult<Vec<ResourceAmountV1>> {
         .collect()
 }
 
-fn operation(value: &Bound<'_, PyAny>, depth: u32) -> PyResult<FinancialOperationV1> {
+pub(crate) fn operation(value: &Bound<'_, PyAny>, depth: u32) -> PyResult<FinancialOperationV1> {
     if depth > 1 {
         return Err(error("nested correction is unsupported"));
     }

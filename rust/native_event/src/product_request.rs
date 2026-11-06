@@ -52,16 +52,9 @@ fn profile(v: &Bound<'_, PyAny>) -> PyResult<ProductProfileV1> {
         allow_early_termination: v.getattr("allow_early_termination")?.extract()?,
     })
 }
-fn risk(v: &Bound<'_, PyAny>, frame: &FinancialValuationFrameV1) -> PyResult<ProductRiskRequestV1> {
-    if v.getattr("source_role")?.extract::<String>()? != "supplied_or_model_fixed_state_v1" {
-        return Err(err("unsupported risk source role"));
-    }
-    let mut factors = Vec::new();
-    let mut scenarios = Vec::new();
-    for row in v.getattr("factors")?.try_iter()? {
-        let row = row?;
-        if factors.len() >= PRODUCT_RISK_MAX_FACTORS_V1 {
-            return Err(err("risk factor capacity"));
+pub(crate) fn factor(row: &Bound<'_, PyAny>, currencies: usize, instruments: usize) -> PyResult<ProductFactorV1> {
+        for (name, size) in [("fx_d1", currencies), ("fx_d2", currencies), ("mark_d1", instruments), ("mark_d2", instruments)] {
+            if row.getattr(name)?.len()? != size { return Err(err("risk factor dimensions")); }
         }
         let unit = match row.getattr("unit")?.extract::<String>()?.as_str() {
             "price" => 0,
@@ -70,7 +63,7 @@ fn risk(v: &Bound<'_, PyAny>, frame: &FinancialValuationFrameV1) -> PyResult<Pro
             "fx" => 3,
             _ => return Err(err("unknown factor unit")),
         };
-        factors.push(ProductFactorV1 {
+        Ok(ProductFactorV1 {
             factor_id: unsigned(int_attr(&row, "factor_id")?)?,
             unit,
             economic_at: int_attr(&row, "economic_at")?,
@@ -81,7 +74,19 @@ fn risk(v: &Bound<'_, PyAny>, frame: &FinancialValuationFrameV1) -> PyResult<Pro
             fx_d2: row.getattr("fx_d2")?.extract()?,
             mark_d1: row.getattr("mark_d1")?.extract()?,
             mark_d2: row.getattr("mark_d2")?.extract()?,
-        });
+        })
+}
+fn risk(v: &Bound<'_, PyAny>, frame: &FinancialValuationFrameV1) -> PyResult<ProductRiskRequestV1> {
+    if v.getattr("source_role")?.extract::<String>()? != "supplied_or_model_fixed_state_v1" {
+        return Err(err("unsupported risk source role"));
+    }
+    let mut factors = Vec::new();
+    let mut scenarios = Vec::new();
+    for row in v.getattr("factors")?.try_iter()? {
+        if factors.len() >= PRODUCT_RISK_MAX_FACTORS_V1 {
+            return Err(err("risk factor capacity"));
+        }
+        factors.push(factor(&row?, frame.fx_to_reporting.len(), frame.instrument_marks.len())?);
     }
     for row in v.getattr("scenarios")?.try_iter()? {
         let row = row?;

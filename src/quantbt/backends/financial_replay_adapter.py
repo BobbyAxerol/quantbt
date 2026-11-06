@@ -2,8 +2,10 @@
 from dataclasses import dataclass
 from types import MappingProxyType
 from typing import Any, Mapping
+import json
 
 from ..core.financial_replay import FinancialReplayRequest, run_financial_replay
+from ._risk_reporting import risk_configuration_json
 
 
 @dataclass(frozen=True, slots=True)
@@ -49,6 +51,9 @@ class NativeFinancialReplayResult:
                 "product_basis_keys": self.native.product_basis_keys.reshape(-1, 2).tolist(),
                 "product_trade_basis": self.native.product_trade_basis.tolist(),
             })
+        if self.metadata.get("risk_schema") is not None:
+            report["risk"] = self.native.risk_summary()
+            report["risk_configuration"] = json.loads(self.metadata["risk_configuration_json"])
         return report
 
 
@@ -67,6 +72,9 @@ def run_native_financial_replay(request, *, report_level):
         "retention": request.retention,
         "carry_schema": None if request.carry_bundle is None else request.carry_bundle.schema_version,
         "product_schema": None if request.product_bundle is None else request.product_bundle.schema_version,
+        "risk_schema": None if request.risk_request is None else request.risk_request.schema_version,
+        "risk_execution_status": "NOT_REQUESTED" if request.risk_request is None else "PLANNING_ONLY_EXECUTION_INTEGRATION_PENDING",
+        "risk_configuration_json": risk_configuration_json(request),
         "instrument_units": tuple((i, d.settlement, d.quantity_quantum, d.multiplier, d.product, d.price_domain)
             for i, d in enumerate(request.instruments)),
         "correction_policy": ("retain_observed_v1" if request.product_bundle is not None

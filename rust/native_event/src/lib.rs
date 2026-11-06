@@ -20,6 +20,8 @@ mod financial_replay;
 mod carry_request;
 mod product_request;
 mod product_output;
+mod risk_request;
+mod risk_output;
 use reactive_numeric::{
     ReactiveCancellationTokenCore, ReactiveCandidateBatchContextV1,
     ReactiveCandidateBatchRunOutputCore, ReactiveCandidateBatchRunnerCore,
@@ -9778,6 +9780,7 @@ fn run_full_tape_profile(
 #[pymodule]
 fn _quantbt_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add("FINANCIAL_CARRY_SCHEMA_VERSION", quantbt_engine::account::carry::CARRY_SCHEMA_V1)?;
+    module.add("FINANCIAL_RISK_SCHEMA_VERSION", quantbt_engine::account::risk::RISK_SCHEMA_V1)?;
     module.add("FINANCIAL_PRODUCT_SCHEMA_VERSION", 1u32)?;
     module.add(
         "PCT_EQUITY_ACCEPTED_QTY_ACTIVITY_V1",

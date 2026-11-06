@@ -1,7 +1,7 @@
-use crate::{financial_output::FinancialReplayOutputCore, financial_request, carry_request};
+use crate::{carry_request, financial_output::FinancialReplayOutputCore, financial_request};
 use pyo3::{exceptions::PyValueError, prelude::*};
-use quantbt_engine::account::native_currency::run_financial_replay_v1;
 use quantbt_engine::account::carry::run_financial_carry_v1;
+use quantbt_engine::account::native_currency::run_financial_replay_v1;
 
 #[pyfunction]
 pub(crate) fn run_financial_account_v1(
@@ -10,49 +10,85 @@ pub(crate) fn run_financial_account_v1(
 ) -> PyResult<FinancialReplayOutputCore> {
     let mut carry = carry_request::lower(request)?;
     let native_request = financial_request::lower(request)?;
-    crate::product_request::merge(request,&native_request.valuation,&mut carry)?;
+    crate::product_request::merge(request, &native_request.valuation, &mut carry)?;
+    let risk_request =
+        crate::risk_request::lower(request, &native_request.valuation, &native_request.plan)?;
     let request = native_request;
-    let output = py.detach(|| if let Some(bundle)=carry {
-        run_financial_carry_v1(request,bundle).map(|(output,report,ladder)|(output,Some((report,ladder))))
-            .map_err(|failure|(failure.financial,Some((failure.report,failure.ladder))))
-    } else {
-        run_financial_replay_v1(request).map(|output|(output,None)).map_err(|failure|(failure,None))
+    let output = py.detach(|| {
+        let executed = if let Some(bundle) = carry {
+            run_financial_carry_v1(request, bundle)
+                .map(|(output, report, ladder)| (output, Some((report, ladder))))
+                .map_err(|failure| (failure.financial, Some((failure.report, failure.ladder))))
+        } else {
+            run_financial_replay_v1(request)
+                .map(|output| (output, None))
+                .map_err(|failure| (failure, None))
+        };
+        executed.map(|(output, carry)| {
+            let ladder = carry
+                .as_ref()
+                .map_or(&[][..], |(_, ladder)| ladder.as_slice());
+            let risk = risk_request.as_ref().map(|request| {
+                quantbt_engine::account::risk::assess_risk_v1(&output.account, request, ladder)
+            });
+            (output, carry, risk)
+        })
     });
     match output {
-        Ok((output,carry)) => {
+        Ok((output, carry, risk)) => {
             let mut result = FinancialReplayOutputCore::adapt(
-            &output.account,
-            Some(&output.valuation),
-            output.accepted_operations,
-            Some(output.duplicate_operations),
-            if output.valuation.nav.is_some() {
-                "COMPLETE"
-            } else {
-                "UNPRICEABLE"
-            },
+                &output.account,
+                Some(&output.valuation),
+                output.accepted_operations,
+                Some(output.duplicate_operations),
+                if output.valuation.nav.is_some() {
+                    "COMPLETE"
+                } else {
+                    "UNPRICEABLE"
+                },
             );
-            if let Some((report,ladder))=carry {result.attach_carry(report,ladder);}
+            if let Some((report, ladder)) = carry {
+                result.attach_carry(report, ladder);
+            }
+            match risk {
+                Some(Ok(risk)) => result.financial_risk = Some(risk),
+                Some(Err(error)) => {
+                    let error = PyValueError::new_err(format!(
+                        "risk assessment failed after financial replay: {error}"
+                    ));
+                    let _ = error
+                        .value(py)
+                        .setattr("quantbt_financial_partial", Py::new(py, result)?);
+                    return Err(error);
+                }
+                None => (),
+            }
             Ok(result)
-        },
-        Err((failure,carry)) => {
+        }
+        Err((failure, carry)) => {
             let error = PyValueError::new_err(failure.to_string());
             if let Some(account) = failure.account {
                 let mut partial = FinancialReplayOutputCore::adapt(
-                        &account,
-                        None,
-                        account.operation_count(),
-                        None,
-                        "INCOMPLETE",
-                    );
-                if let Some((report,ladder))=carry {partial.attach_carry(report,ladder);partial.lifecycle_status="CARRY_INCOMPLETE";}
-                let partial=Py::new(py,partial)?;
+                    &account,
+                    None,
+                    account.operation_count(),
+                    None,
+                    "INCOMPLETE",
+                );
+                if let Some((report, ladder)) = carry {
+                    partial.attach_carry(report, ladder);
+                    partial.lifecycle_status = "CARRY_INCOMPLETE";
+                }
+                let partial = Py::new(py, partial)?;
                 let _ = error
                     .value(py)
                     .setattr("quantbt_financial_partial", partial);
                 let _ = error
                     .value(py)
                     .setattr("uncertain_operation", failure.uncertain_operation);
-                let _ = error.value(py).setattr("failed_operation",failure.failed_operation);
+                let _ = error
+                    .value(py)
+                    .setattr("failed_operation", failure.failed_operation);
             }
             Err(error)
         }

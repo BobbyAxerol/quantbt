@@ -90,6 +90,7 @@ pub struct FinancialReplayOutputCore {
     pub product_risk_event_id: Option<u64>,
     #[pyo3(get)]
     pub product_risk_base_nav: Option<f64>,
+    pub(crate) financial_risk: Option<quantbt_engine::account::risk::RiskReportV1>,
 }
 
 impl FinancialReplayOutputCore {
@@ -143,6 +144,7 @@ impl FinancialReplayOutputCore {
             product_risk_meta:vec![],product_risk_values:vec![],product_risk_valid:vec![],product_scenario_ids:vec![],product_scenario_values:vec![],product_scenario_valid:vec![],product_status:vec![],
             product_risk_as_of:None,product_risk_event_id:None,product_risk_base_nav:None,
             product_profile_meta:vec![],product_profile_strike:vec![],
+            financial_risk:None,
         };
         if let Some(valuation) = valuation {
             for (id, nav) in &valuation.accounts {
@@ -349,6 +351,21 @@ impl FinancialReplayOutputCore {
     #[getter]
     fn liquidity_counts<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<i64>> {
         readonly(py, self.liquidity_counts.clone())
+    }
+    fn risk_summary<'py>(&self, py: Python<'py>) -> PyResult<Option<Bound<'py, pyo3::types::PyDict>>> {
+        self.financial_risk.as_ref().map(|risk| crate::risk_output::report(py, risk)).transpose()
+    }
+    #[getter]
+    fn risk_unit_keys<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<u32>> {
+        readonly(py, self.financial_risk.as_ref().map_or_else(Vec::new, |r| r.actual.units.iter().map(|u| u.account.0).collect()))
+    }
+    #[getter]
+    fn risk_unit_values<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<f64>> {
+        readonly(py, self.financial_risk.as_ref().map_or_else(Vec::new, |r| r.actual.units.iter().flat_map(crate::risk_output::unit_values).map(|v| v.unwrap_or(0.0)).collect()))
+    }
+    #[getter]
+    fn risk_unit_valid<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<bool>> {
+        readonly(py, self.financial_risk.as_ref().map_or_else(Vec::new, |r| r.actual.units.iter().flat_map(crate::risk_output::unit_values).map(|v| v.is_some()).collect()))
     }
     #[getter]
     fn withdrawable_status(&self) -> &'static str {
