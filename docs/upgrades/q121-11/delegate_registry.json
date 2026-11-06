@@ -1,0 +1,5 @@
+{
+  "schema": "quantbt.q12111.delegate_registry.v1",
+  "build_test_owner": "MAIN_ONLY_SHARED_OS_FLOCK",
+  "delegates": [{"id": "01a1b14b-550c-7a61-83ac-cd0586347f1c", "status": "AUTHOR_ONLY", "scope": "Read-only W06 inventory completed; pure exact numeric helper authoring", "write_scope": ["rust/crates/quantbt-engine/src/orders/packages_v1/math.rs", "rust/crates/quantbt-engine/src/orders/packages_v1/math_tests.rs"], "tests_builds_imports_network_allowed": false}]
+}
