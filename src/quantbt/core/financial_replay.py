@@ -111,6 +111,11 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
         raise TypeError("FinancialReplayRequest is required")
     import _quantbt_native as native
 
+    from .carry import requires_historical_funding
+    if (requires_historical_funding(request.carry_bundle)
+            and getattr(native, "FUNDING_ENTITLEMENT_HISTORY_SCHEMA_VERSION", 0) != 1):
+        raise RuntimeError("native wheel lacks historical funding entitlement v1; no current-position or zero fallback")
+
     execute = getattr(native, "run_financial_account_v1", None)
     if execute is None:
         raise RuntimeError("native wheel lacks financial-account request v1; no legacy fallback")

@@ -118,6 +118,15 @@ def _product(identifier, kind, payload=(), at=0, **changes):
     return ProductEvent(**values)
 
 
+def late_after_exit(*, retention="audit", as_of=50):
+    """Actual short2 at funding15, exits31, entitlement35, payment40."""
+    value = carry_round_trip(retention=retention, as_of=as_of)
+    events = tuple(replace(event, available_at=35, received_at=36) if event.kind == "funding_entitlement"
+        else replace(event, economic_at=40, available_at=40, received_at=40) if event.kind == "funding_payment"
+        else event for event in value.carry_bundle.events)
+    return replace(value, carry_bundle=replace(value.carry_bundle, events=events))
+
+
 def calendar_expiry(*, as_of=28, roll=False, retention="audit", fixing="110"):
     """Actual near/far contracts; near cash claim never closes the far hedge."""
     profiles = (ProductProfile(0, "linear_future", 0, 0, 19, 20, 20, 20, 25),

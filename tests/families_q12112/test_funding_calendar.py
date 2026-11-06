@@ -48,9 +48,12 @@ def test_w01_predicted_rate_is_not_cash_and_delayed_receipt_uses_actual_two():
     assert accrued.native.order_execution.original_fill_count == 2
 
 
-def test_w01_late_historical_entitlement_is_an_explicit_execution_blocker():
-    with pytest.raises(ValueError, match="funding needs local linear entitlement"):
-        run(carry_round_trip(late_entitlement=True))
+def test_w01_late_historical_entitlement_matches_actual_two_contracts():
+    result = run(carry_round_trip(late_entitlement=True), family="spot_perp_cash_carry")
+    assert balances(result)[(0, 0)] == (99_200, 0, 0, 0, 0, 0, 0)
+    assert result.native.order_execution.original_fill_count == 4
+    payment = next(row for row in result.native.carry_trace.reshape(-1, 9).tolist() if row[0] == 20_012)
+    assert payment[5:8] == [-2, 20, 10]
 
 
 def test_w01_flat_market_inventory_does_not_erase_debt_before_repayment():

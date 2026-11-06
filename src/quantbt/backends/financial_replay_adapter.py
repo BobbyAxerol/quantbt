@@ -30,6 +30,8 @@ class NativeFinancialReplayResult:
             "outstanding": list(self.native.carry_outstanding),
             "performance_status": "UNAVAILABLE_WITHOUT_CANONICAL_ACCOUNT_RETURN_PANEL",
         }
+        if "funding_entitlement_policy" in self.metadata:
+            report["funding_entitlement_policy"] = self.metadata["funding_entitlement_policy"]
         if self.metadata.get("family_schema") is not None:
             report["family"] = {key: self.metadata[key] for key in (
                 "family", "family_schema", "family_facade", "family_spec_digest",
@@ -117,7 +119,10 @@ def run_native_financial_replay(request, *, report_level):
 
 def adapt_native_financial_result(request, native, *, extra_metadata=None):
     """One cold reporting adapter for replay and the order-session variant."""
+    from ..core.carry import requires_historical_funding
     metadata = {
+        "funding_entitlement_policy": "historical_actual_lots_v1" if requires_historical_funding(
+            request.carry_bundle) else "declared_timely_snapshot_phase_v1",
         "engine_id": "native_currency_financial_events_v1",
         "financial_contract": "native_currency_v1",
         "backend": "rust",

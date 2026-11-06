@@ -33,3 +33,9 @@ class CarryBundle:
     max_microstep: int = 64
     correction_policy: str = "retain_observed_entitlement_v1"
     schema_version: int = field(default=1, init=False)
+
+
+def requires_historical_funding(carry_bundle):
+    """Cold capability requirement for exogenous entitlement input events."""
+    events = () if carry_bundle is None else carry_bundle.events
+    return any(event.kind == "funding_entitlement" and event.available_at > event.economic_at for event in events)

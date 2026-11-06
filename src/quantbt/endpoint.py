@@ -1793,11 +1793,11 @@ class QuantBTEndpoint:
                 "sizing": "target_notional_to_base_qty or target_base_qty; linear contracts only",
             },
             "FamilyExecutionSpec": {
-                "status": "opt_in_local_candidate_partial_phase_qualification",
+                "status": "opt_in_local_source_candidate",
                 "backends": "rust; accounting_backend=native_currency_v1",
                 "route": "existing_native_financial_orders",
                 "sizing": "explicit native lots/currency counts; no legacy spec translation",
-                "limits": "declared modeled profiles only; late historical funding entitlement blocked; no installed/release certificate",
+                "limits": "declared modeled profiles only; late funding requires historical entitlement v1 capability; no installed/release certificate",
             },
             "StatArbPairSpec": {
                 "status": "supported",

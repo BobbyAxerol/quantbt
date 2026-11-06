@@ -22,7 +22,7 @@ from quantbt import QuantBTEndpoint
 from quantbt.contracts._shared import canonical_json
 from quantbt.core.financial_replay import native_financial_module
 from tests.families_q12112.funding_calendar import (
-    calendar_expiry, carry_round_trip, partial_basket, stat_pair, PrefixRatioPolicy,
+    calendar_expiry, carry_round_trip, late_after_exit, partial_basket, stat_pair, PrefixRatioPolicy,
 )
 from tests.families_q12112.receipt_options import option_request, receipt_request, joint_request
 from tests.families_q12112.support import balances, run
@@ -72,13 +72,17 @@ def packet(result):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--historical-funding", action="store_true", help="Include approved delayed entitlement closure on the new candidate")
     args = parser.parse_args()
     output = args.output.resolve()
     if not output.is_relative_to(ROOT / ".maturin/q121-12/attempt-001"):
         raise ValueError("registered phase output required")
     output.mkdir(exist_ok=False)
     records, cost = [], []
-    for name, family, builder, expected_nav, policy, partitions in cases():
+    fixtures = cases()
+    if args.historical_funding:
+        fixtures += (("funding_after_exit", "spot_perp_cash_carry", late_after_exit, 992.0, None, None),)
+    for name, family, builder, expected_nav, policy, partitions in fixtures:
         value = builder()
         facade = "options" if family == "european_options_hedge" else None
         result = run(value, family=family, facade=facade,
@@ -139,7 +143,8 @@ def main():
         "independent_reference":{"method":"stdlib Fraction three-leg output-fee arithmetic",
             "exact_terminal_A":str(reference), "first_divergence":None,
             "external_engine_parity":"NOT_RUN_NOT_CLAIMED"},
-        "open_mandatory_contract":"LATE_FUNDING_ENTITLEMENT_OWNER_DECISION_PENDING",
+        "funding_entitlement_history_schema":getattr(module, "FUNDING_ENTITLEMENT_HISTORY_SCHEMA_VERSION", 0),
+        "open_mandatory_contract":None if args.historical_funding else "HISTORICAL_RUN_BEFORE_OWNER_LATE_ENTITLEMENT_APPROVAL",
         "observed_integration":"NOT_ADMITTED_NO_NEW_MARKET_DATA", "remote_installed_release":"NOT_RUN"})
     print(json.dumps({"status":"PASS_ON_TESTED_PACKETS", "packets":len(records), "cost_cells":len(cost)}))
 
