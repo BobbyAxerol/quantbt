@@ -11,7 +11,8 @@ Q121-08 has LOCAL_SCOPED_PASS for actual CarrySession/FFI/public static/callback
 and specialized-route overlap:672 Python/268 Rust cases, exact v7 and terminal
 host cleanup. [08 report](../docs/upgrades/q121-08/phase-report.md) keeps cost
 regressions, failures and downstream limits explicit. Q121-09 is approved/queued;
-its dependent replenishment/path expectations await the requested owner freeze.
+its source/data preflight is recorded, while dependent replenishment/path
+expectations await the requested owner freeze.
 No10+, private alpha, optimizer study,
 service stop, new environment, push/CI/merge/tag/version or publication is
 authorized by this package. Earlier checkpoints below retain their historical
@@ -40215,7 +40216,7 @@ foundation tests do not advance a later financial-domain row to PASS.
 | [Q121-06](#q121-06) | Product lifecycle, settlement and options exposure | 02,04,05 | LOCAL_FINANCIAL_QUALIFIED / OWNER_REVIEW_READY / LEGACY_GATE16_PENDING |
 | [Q121-07](#q121-07) | Margin, collateral, currency liquidity and risk actions | 04,05,06 | LOCAL_FIXED_SNAPSHOT_RISK_QUALIFIED / EXECUTION_INTEGRATION_PENDING_08_11_12 |
 | [Q121-08](#q121-08) | Orders, acceptance, TIF and actual feedback | 03,04,06,07 | LOCAL_SCOPED_PASS / ACTUAL_PUBLIC_BINDINGS / NO_RELEASE_PROMOTION |
-| [Q121-09](#q121-09) | Liquidity, queue, latency and matching costs | 02,03,08 | OWNER_APPROVED_QUEUED |
+| [Q121-09](#q121-09) | Liquidity, queue, latency and matching costs | 02,03,08 | PREFLIGHT_ONLY / OWNER_MODEL_FREEZE_PENDING |
 | [Q121-10](#q121-10) | BBO, bracket/OCO, trailing, chase, iceberg and TWAP | 08,09 | NOT_STARTED |
 | [Q121-11](#q121-11) | Multi-leg graph, commitments, spread and RFQ | 04,05,06,07,08,09,10 | NOT_STARTED |
 | [Q121-12](#q121-12) | Arbitrage-family and public-route conformance | 05,06,07,08,09,10,11 | NOT_STARTED |
@@ -41547,7 +41548,7 @@ preflight; owner replenishment/path/queue freeze remains required before depende
 <a id="q121-09"></a>
 ### Phase Q121-09 - Liquidity, Queue, Latency and Fill/Slippage Models
 
-**Status:** OWNER_APPROVED_QUEUED / NOT_STARTED / Q121_08_LOCAL_GATE_CLOSED /
+**Status:** OWNER_APPROVED_PREFLIGHT_ONLY / Q121_08_LOCAL_GATE_CLOSED /
 WAITING_OWNER_REPLENISHMENT_PATH_QUEUE_FREEZE /
 TESTS_NOT_RUN / NO_CAPABILITY_PROMOTED.
 **Goal:** Reuse or extend fill-model contracts to measure completion and size effects without inventing order-book history from OHLCV.
@@ -41643,6 +41644,19 @@ Keep `CONTRACT_CONFORMANCE`, `OBSERVED_DATA_INTEGRATION` and `EMPIRICAL_MODEL_CA
 Version typed fidelity/model contracts and guard changed behavior explicitly; preserve simple routes and immutable old results instead of relabeling them venue-exact.
 Rollback restores the previous model/spec artifact and disables the affected profile; it never rewrites the source tape, committed financial facts or failed receipts.
 No push, main merge, release, live venue action or public capability promotion follows automatically.
+
+**09 preflight checkpoint (Asia/Saigon,2026-11-06; not phase exit):** approved08
+gate is closed at `7e5c38d`. [Source inventory](../docs/upgrades/q121-09/source-integration-inventory.md)
+maps existing session/arena/clock/financial-preview reuse and the real multi-depth/
+per-operation-basis dependency. [Data inventory](../docs/upgrades/q121-09/data-admission-inventory.json)
+pins six handoff/companion inputs; the current13-row admitted fixture is synthetic,
+not observed L2. No global host-data-absence claim, private storage scan or download.
+[Registration](../docs/upgrades/q121-09/test_execution_plan.json) retains one
+owner/thread,2GiB RSS/4GiB scratch/5GiB reserve; no09 scratch/model test/build has
+been created/run. The read-only sidecar is closed. Owner replenishment/reset/
+queue/path freeze and actual observed pack remain requested inputs before their
+dependent expectations/claims; synthetic checks cannot silently replace them.
+[Journal](../docs/upgrades/q121-09/work-journal.md) records this partial preflight.
 
 ---
 

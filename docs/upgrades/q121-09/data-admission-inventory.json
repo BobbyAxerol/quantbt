@@ -1,0 +1,29 @@
+{
+  "schema": "quantbt.q12109.data_admission_inventory.v1",
+  "status": "PREFLIGHT_ONLY_NOT_OBSERVED_QUALIFICATION",
+  "scope": "Existing QuantBT handoff manifests and the registered public Q12102 fixture; no scan of private alpha/market storage or other repository",
+  "source_review": {
+    "companion": "upgrade/QUANTBT_HISTORICAL_DATA_REQUIREMENTS_ARB_EXECUTION_V1_VI.md",
+    "companion_sha256": "25dd71769e22a01894c1fe8144bf7b98356994929c06f5d46ed38a97dddf55fa",
+    "sections": ["6.1-6.4 book/trade integrity", "13.1-13.2 bounded consumer/preflight", "15 mini evidence packs"],
+    "guide": "upgrade/QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-09"
+  },
+  "inputs_reviewed": [
+    {"path": "docs/upgrades/q121-01/evidence/acceptance_data_manifest.json", "sha256": "cfc53b9685622e92c89e9d3eb292edf47292c87f974e9b08b82791f54759b4a7", "finding": "ADP-L2 requirements registered; local provider inventory not performed; no observed pack admitted"},
+    {"path": "docs/upgrades/q121-02/acceptance_data_manifest.json", "sha256": "2e4e766abd123535ff00dc16280f93a2aba19a957854d54805e8dc35298db42d", "finding": "Synthetic ADP-CORE only, observed integration NOT_RUN"},
+    {"path": "docs/upgrades/q121-02/data_capability_contract.json", "sha256": "eea4e7f187a7d2dbf998ac526cca92b0e8624b46c8185b89c9f2204c3bd25dc6", "finding": "Typed sequence/depth/units/gap/staleness declarations exist; this is not observed replay evidence"},
+    {"path": "tests/fixtures/q12102_data/adp_core/manifest.json", "sha256": "68298792c7de771b9f9949676b968747986bf6490bfbfe2a00e746c1d3bb4b67", "finding": "13 synthetic rows, no book/trade layer"},
+    {"path": "tests/fixtures/q12102_data/adp_core/rows.json", "sha256": "cdf17620f5a7c03f9d348cee38a666f0e7f4c8be03a3be917063686320f357ad", "finding": "Exact rows hash agrees with fixture manifest"}
+  ],
+  "observed_mini_slice": {
+    "status": "NOT_ADMITTED",
+    "reason": "No immutable observed ADP-L2 payload/checksum/coverage pack is referenced by these handoffs",
+    "global_absence_claim": false,
+    "needed": ["actual raw/normalized slice and hashes", "starting snapshot and valid sequence chain", "native price/quantity units and definition", "exchange/available/receive timestamps and cadence", "gap/reset/truncation/accessibility coverage", "linked trade IDs/aggressor evidence and source rule vintage"],
+    "data_owner": "Separate Data Layer producer; QuantBT consumes the handoff, not downloader credentials"
+  },
+  "allowed_now": ["Source/contract inventory", "Propose versioned semantics for owner review", "Plan independent tiny synthetic monetary/control tests after contract freeze"],
+  "not_allowed_claims": ["Observed L2 integration PASS", "Live queue or impact calibrated", "L1 or OHLC implies level5", "Data absent everywhere on host"],
+  "download_or_collector_run": false,
+  "tests_or_models_executed": false
+}

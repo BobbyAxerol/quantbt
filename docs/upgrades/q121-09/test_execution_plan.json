@@ -1,0 +1,27 @@
+{
+  "schema": "quantbt.q12109.test_execution_plan.v1",
+  "status": "PREFLIGHT_REGISTERED_MODEL_EXPECTATIONS_NOT_FROZEN",
+  "approved_sequence": "Q12107 -> Q12108 -> Q12109; no Q12110",
+  "approved_base_sha": "7e5c38d",
+  "execution_allowed_now": ["read-only source/data inventory", "bounded hash/JSON/docs admission checks"],
+  "execution_not_yet_admitted": ["financial/model expected-value tests before owner semantics freeze", "native build", "observed-data claim without admitted pack"],
+  "limits": {"cpu_threads": 1, "concurrent_build_or_test_owners": 1, "working_rss_bytes": 2147483648, "scratch_bytes": 4294967296, "retained_bytes": 67108864, "disk_reserve_bytes": 5368709120, "suite_timeout_seconds": 900, "network": false, "new_environments": 0, "optimizer_or_private_alpha_runs": 0},
+  "scratch_inventory": [
+    ".maturin/q121-09/attempt-001/scratch/cargo",
+    ".maturin/q121-09/attempt-001/scratch/pytest",
+    ".maturin/q121-09/attempt-001/scratch/numba",
+    ".maturin/q121-09/attempt-001/scratch/hypothesis",
+    ".maturin/q121-09/attempt-001/scratch/native-import",
+    ".maturin/q121-09/attempt-001/scratch/native-import-v2",
+    ".maturin/q121-09/attempt-001/scratch/native-import-v3",
+    ".maturin/q121-09/attempt-001/scratch/native-import-v4"
+  ],
+  "scratch_status": "NOT_CREATED_BY_PREFLIGHT",
+  "owner_lock": ".maturin/q121-runtime-owner.lock",
+  "owner_decisions_required": ["replenishment and absolute/delta reconciliation", "reset/gap/duplicate and queue priority rules", "bar path/participation/impact/fit-cutoff assumptions"],
+  "planned_ladder_after_freeze": ["independent tiny quantity/cost/book oracle", "Rust shared-owner and rollback tests", "public-route actual replay and causal mutations", "bounded size and fidelity comparisons", "affected regression and host-verified cleanup"],
+  "numeric_contract": "Exact price ticks, lot/amount counts and identities; declared analytic tolerance only, no silent float ID/lot conversion",
+  "observed_pack_admission": "NOT_ADMITTED_FROM_EXISTING_HANDOFFS",
+  "skip_or_not_run_is_pass": false,
+  "publication": "NOT_AUTHORIZED"
+}

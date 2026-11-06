@@ -1,0 +1,7 @@
+{
+  "schema": "quantbt.q12109.delegate_registry.v1",
+  "build_test_owner": "MAIN_ONLY_SHARED_OS_FLOCK",
+  "delegates": [
+    {"id": "01a1afcb-d861-7de0-915d-4a4c8d07b561", "status": "CLOSED", "scope": "Existing source/test inventory only; completed source report reviewed by main", "write_scope": [], "tests_builds_imports_allowed": false}
+  ]
+}
