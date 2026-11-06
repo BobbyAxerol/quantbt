@@ -47,7 +47,7 @@ impl CarrySessionV1 {
                     .ok_or(FinancialErrorV1::InvalidInput("missing official fixing"))?;
                 let close = !matches!(action, A::Variation { .. });
                 let terminate = matches!(action, A::Terminate { .. });
-                if !close
+                if (!close || terminate)
                     && (f.economic_at != event.economic_at
                         || state
                             .products
@@ -60,7 +60,7 @@ impl CarrySessionV1 {
                             }))
                 {
                     return Err(FinancialErrorV1::InvalidInput(
-                        "late variation requires unchanged qualified position vintage",
+                        "late settlement requires unchanged qualified position vintage",
                     ));
                 }
                 if f.instrument != *instrument

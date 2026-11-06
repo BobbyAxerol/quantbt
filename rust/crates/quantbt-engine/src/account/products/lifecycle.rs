@@ -51,6 +51,7 @@ impl CarrySessionV1 {
                             || decimal_float(p.strike)? != 0.0))
                     || (p.kind.inverse_option() && p.quote == p.settlement)
                     || (p.kind == ProductKindV1::InverseFuture && p.quote == p.settlement)
+                    || (p.kind == ProductKindV1::LinearFuture && p.quote != p.settlement)
                     || (p.kind.option() && !p.kind.inverse_option() && p.quote != p.settlement)
                 {
                     return Err(FinancialErrorV1::InvalidInput(
@@ -138,6 +139,11 @@ impl CarrySessionV1 {
                 let risk_frame = self.product_frame(state, frame, event.available_at);
                 let mut request = request.clone();
                 for (_, scenario) in &mut request.scenarios {
+                    if scenario.instrument_marks.len() != self.account.plan.instruments.len()
+                        || scenario.fx_to_reporting.len() != self.account.plan.currencies.len()
+                    {
+                        return Err(FinancialErrorV1::InvalidInput("risk scenario dimensions"));
+                    }
                     if scenario.as_of != event.available_at {
                         return Err(FinancialErrorV1::InvalidInput(
                             "risk scenario knowledge frontier",

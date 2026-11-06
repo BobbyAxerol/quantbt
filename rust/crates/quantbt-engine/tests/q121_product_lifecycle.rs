@@ -1075,7 +1075,7 @@ fn delayed_variation_keeps_mark_role_and_requires_unchanged_position_vintage() {
         assert_eq!(
             s.advance_through(12),
             Err(FinancialErrorV1::InvalidInput(
-                "late variation requires unchanged qualified position vintage"
+                "late settlement requires unchanged qualified position vintage"
             )),
             "changed_at={changed_at}"
         );

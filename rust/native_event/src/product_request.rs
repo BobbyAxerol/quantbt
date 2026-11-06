@@ -100,6 +100,11 @@ fn risk(v: &Bound<'_, PyAny>, frame: &FinancialValuationFrameV1) -> PyResult<Pro
             .try_iter()?
             .map(|r| price(&r?))
             .collect::<PyResult<_>>()?;
+        if f.instrument_marks.len() != frame.instrument_marks.len()
+            || f.fx_to_reporting.len() != frame.fx_to_reporting.len()
+        {
+            return Err(err("risk scenario dimensions"));
+        }
         scenarios.push((unsigned(int_attr(&row, "scenario_id")?)?, f));
     }
     Ok(ProductRiskRequestV1 { factors, scenarios })
