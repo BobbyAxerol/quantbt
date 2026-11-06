@@ -1,0 +1,17 @@
+"""Read-only Alpha-Portfolio Fit evidence and exact return normalization."""
+from .adapters import LegacyEvidenceAdapter, evidence_from_backtest_result
+from .baseline import PortfolioBaseline
+from .clock_views import resample_returns
+from .contracts import APFPlan, EvidenceBudget, EvidenceBundle, EvidenceManifest, RunKey
+from .errors import ArchiveSecurityError, EvidenceConflict, EvidenceError, ResourceLimit
+from .exports import export_evidence
+from .results import APFResult
+from .service import QuantBTDiagnostics
+from .sources import DirectoryEvidenceSource, InMemoryEvidenceSource, ResolverEvidenceSource
+
+APF = QuantBTDiagnostics
+
+__all__ = ["APF", "QuantBTDiagnostics", "APFPlan", "APFResult", "EvidenceBudget", "EvidenceBundle",
+    "EvidenceManifest", "RunKey", "PortfolioBaseline", "DirectoryEvidenceSource", "InMemoryEvidenceSource", "ResolverEvidenceSource",
+    "LegacyEvidenceAdapter", "evidence_from_backtest_result", "resample_returns", "ArchiveSecurityError",
+    "EvidenceConflict", "EvidenceError", "ResourceLimit", "export_evidence"]

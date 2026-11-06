@@ -60,7 +60,9 @@ _LAZY_EXPORTS = {
     **{name: (".diagnostics", name) for name in (
         "AlphaDiagnostics", "AlphaDiagnosticReport", "DiagnosticContext",
         "DiagnosticObservation", "DiagnosticAdvice", "DiagnosticAnalysis",
-        "DiagnosticBudget",
+        "DiagnosticBudget", "QuantBTDiagnostics", "APF", "APFPlan", "APFResult", "EvidenceBudget",
+        "EvidenceBundle", "EvidenceManifest", "RunKey", "DirectoryEvidenceSource", "InMemoryEvidenceSource",
+        "ResolverEvidenceSource", "LegacyEvidenceAdapter", "evidence_from_backtest_result",
     )},
     "ReportingRequest": (".metrics.reporting.request", "ReportingRequest"),
     "ReportingContractV1": (".metrics.report_contracts", "ReportingContractV1"),
@@ -737,6 +739,9 @@ __all__ = [
     "DecimalQuantumV1", "common_lot_step",
     "AlphaDiagnostics", "AlphaDiagnosticReport", "DiagnosticContext",
     "DiagnosticObservation", "DiagnosticAdvice", "DiagnosticAnalysis", "DiagnosticBudget",
+    "QuantBTDiagnostics", "APF", "APFPlan", "APFResult", "EvidenceBudget", "EvidenceBundle",
+    "EvidenceManifest", "RunKey", "DirectoryEvidenceSource", "InMemoryEvidenceSource",
+    "ResolverEvidenceSource", "LegacyEvidenceAdapter", "evidence_from_backtest_result",
     "ReportingRequest", "ReportingContractV1", "ReportingCoverageV1", "ReportingCache",
     # engines
     "BacktestEngine",
