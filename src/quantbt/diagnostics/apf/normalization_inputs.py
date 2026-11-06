@@ -152,7 +152,7 @@ def external_amount(flow, manifest):
             raise EvidenceError("INTERNAL_TRANSFER_LINKAGE_MISSING")
         if (len({r["link_id"] for r in legs}) != 1 or not all(r["link_id"] for r in legs)
                 or len({r["scope_id"] for r in legs}) != 2
-                or any(r["scope_id"] not in expected or not isclose(number(r["amount"]), expected[r["scope_id"]], rel_tol=1e-12, abs_tol=1e-12) for r in legs)):
+                or any(r["scope_id"] not in expected or not isclose(number(r["amount"]), expected[r["scope_id"]], rel_tol=1e-12, abs_tol=0.) for r in legs)):
             raise EvidenceError("INTERNAL_TRANSFER_RECONCILIATION_FAILED")
         return 0.
     if flow["kind"] == "DEPOSIT" and not inside_to or flow["kind"] == "WITHDRAWAL" and not inside_from:

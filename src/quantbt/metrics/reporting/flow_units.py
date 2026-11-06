@@ -71,7 +71,7 @@ denominator. Further intervals require an explicit recapitalization segment.
         pre, post, flow = boundary.pre_nav, boundary.post_nav, boundary.external_flow
         if not all(math.isfinite(v) for v in (pre, post, flow)):
             raise ValueError("NONFINITE_FLOW_BOUNDARY")
-        if not boundary.investment_event and not math.isclose(post, pre + flow, rel_tol=1e-12, abs_tol=1e-12):
+        if not boundary.investment_event and not math.isclose(post, pre + flow, rel_tol=1e-12, abs_tol=0.):
             raise ValueError("FLOW_VALUATION_RECONCILIATION_FAILED")
         unit_nav = pre / units
         if not math.isfinite(unit_nav) or pre > 0 and unit_nav <= 0:

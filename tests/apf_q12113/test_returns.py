@@ -171,6 +171,21 @@ def test_decimal_independent_unitization_oracle_100_seeds():
         assert actual.simple_return == pytest.approx(float(expected),abs=2e-14)
 
 
+def test_boundary_reconciliation_has_no_absolute_currency_epsilon():
+    with pytest.raises(ValueError,match="RECONCILIATION"):
+        exact_interval(1e-13,1.,3e-13,((1e-13,3e-13,1e-13),))
+    base = exact_interval(100.,1.,165.,((100.,150.,50.),))
+    tiny = exact_interval(1e-13,1.,1.65e-13,((1e-13,1.5e-13,5e-14),))
+    assert tiny.simple_return == pytest.approx(base.simple_return,abs=2e-14)
+
+
+def test_positive_tiny_nav_is_not_mislabeled_bankrupt_by_rounded_simple_return():
+    p = normalize(bundle((100.,1e-18)),plan()).data
+    assert p["unit_path"][-1]["unit_nav"] > 0
+    assert p["unit_path"][-1]["log_net_return"] == pytest.approx(math.log(1e-20))
+    assert p["unit_path"][-1]["log_reason"] is None
+
+
 def test_constant_scale_log_and_simple_invariance():
     a = normalize(bundle((100.,80.,110.),times=(0,DAY,YEAR)),plan()).data
     b = normalize(bundle((10000.,8000.,11000.),times=(0,DAY,YEAR)),plan()).data

@@ -60,13 +60,16 @@ def _unit_mark(path, time_ns, nav, segment, origin, event_ref=None):
     if nav is None:
         return
     previous = path[-1] if path and path[-1]["segment_id"] == segment else None
-    simple = nav/previous["unit_nav"]-1 if previous and previous["unit_nav"] > 0 else None
+    gross = nav/previous["unit_nav"] if previous and previous["unit_nav"] > 0 else None
+    simple = gross-1 if gross is not None and isfinite(gross) else None
     from math import log
+    log_return = log(nav)-log(previous["unit_nav"]) if previous and previous["unit_nav"] > 0 and nav > 0 else None
     path.append(dict(time_ns=time_ns, unit_nav=nav, segment_id=segment, origin=origin, event_ref=event_ref,
         peak_unit_nav=max(previous["peak_unit_nav"],nav) if previous else nav,
         investment_drawdown=1-nav/max(previous["peak_unit_nav"],nav) if previous else 0.,
-        simple_net_return=simple, log_net_return=log(1+simple) if simple is not None and simple > -1 else None,
-        log_reason="NONPOSITIVE_GROSS_RETURN" if simple is not None and simple <= -1 else None))
+        simple_net_return=simple, log_net_return=log_return,
+        simple_reason="NUMERIC_OVERFLOW" if gross is not None and not isfinite(gross) else None,
+        log_reason="NONPOSITIVE_GROSS_RETURN" if previous and previous["unit_nav"] > 0 and nav <= 0 else None))
 
 
 def _role(point, previous, manifest):
