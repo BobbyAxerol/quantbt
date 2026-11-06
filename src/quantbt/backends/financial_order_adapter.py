@@ -62,7 +62,7 @@ class FinancialOrderContext:
         return tuple(self._commands)
 
 
-def run_native_financial_orders(request, *, strategy, input_mode, report_level):
+def run_native_financial_orders(request, *, strategy, input_mode, report_level, command_validator=None):
     if not isinstance(request, FinancialReplayRequest) or request.order_bundle is None:
         raise TypeError("native financial orders require FinancialReplayRequest with order_bundle")
     if request.retention != report_level:
@@ -89,6 +89,8 @@ def run_native_financial_orders(request, *, strategy, input_mode, report_level):
                 try:
                     returned = callback(context)
                     commands = context._finished_commands(returned)
+                    if command_validator is not None:
+                        command_validator(commands)
                 except BaseException as error:
                     try:
                         owner.fail_order_callback()

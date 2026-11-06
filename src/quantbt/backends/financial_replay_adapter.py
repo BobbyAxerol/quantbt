@@ -30,6 +30,12 @@ class NativeFinancialReplayResult:
             "outstanding": list(self.native.carry_outstanding),
             "performance_status": "UNAVAILABLE_WITHOUT_CANONICAL_ACCOUNT_RETURN_PANEL",
         }
+        if self.metadata.get("family_schema") is not None:
+            report["family"] = {key: self.metadata[key] for key in (
+                "family", "family_schema", "family_facade", "family_spec_digest",
+                "family_binding_status", "family_profile_scope", "family_certification",
+                "family_financial_owner", "family_source_role")}
+            report["family"]["definition"] = json.loads(self.metadata["financial_family_json"])
         if self.metadata.get("product_schema") is not None:
             valid = self.native.product_risk_valid.tolist()
             report.update({

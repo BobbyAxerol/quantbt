@@ -7502,19 +7502,8 @@ class NativeEventBackend:
 
     @staticmethod
     def _funding_for_spec(spec: ArbitrageSpec, funding_rate: Union[float, pd.Series, Dict]):
-        funding_symbols = {leg.symbol for leg in spec.legs if leg.funding_enabled}
-        if isinstance(funding_rate, dict):
-            missing = funding_symbols - funding_rate.keys()
-            if missing:
-                raise KeyError(
-                    f"funding_rate dict is missing funding-enabled symbol(s) {sorted(missing)!r}; "
-                    "pass 0.0 explicitly or set use_funding=False"
-                )
-            return {
-                leg.symbol: funding_rate[leg.symbol] if leg.symbol in funding_symbols else 0.0
-                for leg in spec.legs
-            }
-        return {leg.symbol: funding_rate if leg.symbol in funding_symbols else 0.0 for leg in spec.legs}
+        from .linear_arbitrage_validation import linear_arbitrage_funding
+        return linear_arbitrage_funding(spec, funding_rate)
 
     @staticmethod
     def _stat_arb_basket_from_spec(spec: StatArbPairSpec) -> BasketSpec:

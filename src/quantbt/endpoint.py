@@ -1589,6 +1589,24 @@ class QuantBTEndpoint:
         Required `backtest()` inputs:
         `chain`, `instruments`, and optional `packages`.
         """
+        if "accounting_backend" in kwargs or "financial_family" in kwargs:
+            from .backends.financial_family_factory import family_config_values
+            overrides = {name: value for name, value in {
+                "option_config": option_config, "option_execution": option_execution,
+                "option_margin": option_margin, "fee_schedule": fee_schedule,
+                "initial_balances": initial_balances, "conversion_rates": conversion_rates,
+                "settlement_policy": settlement_policy, "external_margin_validator": external_margin_validator,
+                "max_spread_bps": max_spread_bps, "max_source_latency_ns": max_source_latency_ns,
+            }.items() if value is not None}
+            overrides.update({name: value for name, value, default in (
+                ("reporting_currency", reporting_currency, "USD"), ("settle_expired", settle_expired, False),
+                ("allow_future_then_cash_research", allow_future_then_cash_research, False),
+                ("require_venue_exact_margin", require_venue_exact_margin, False),
+                ("liquidate_on_maintenance_breach", liquidate_on_maintenance_breach, True),
+            ) if value != default})
+            return cls(_config_from_kwargs(**family_config_values(kwargs.get("financial_family"),
+                facade="options", backend=backend, default_backend="native_option", kwargs=kwargs,
+                legacy_overrides=overrides)))
         if backend.lower().strip() != "native_option":
             raise ValueError("options endpoint currently supports backend='native_option' only")
         metadata = dict(kwargs.pop("metadata", {}))
@@ -1739,6 +1757,12 @@ class QuantBTEndpoint:
         generic package route because they require specialized account,
         sequence, latency, or Greek-aware engines.
         """
+        if "accounting_backend" in kwargs or "financial_family" in kwargs:
+            from .backends.financial_family_factory import family_config_values
+            if "financial_family" in kwargs:
+                raise ValueError("arbitrage native-currency intent uses spec=FamilyExecutionSpec, not a second financial_family")
+            return cls(_config_from_kwargs(**family_config_values(spec, facade="arbitrage",
+                arb_type=arb_type, backend=backend, default_backend="native_event", kwargs=kwargs)))
         metadata = dict(kwargs.pop("metadata", {}))
         metadata["arb_type"] = arb_type
         return cls(
@@ -1961,6 +1985,12 @@ class QuantBTEndpoint:
         `positions_df.columns` are symbols and `data_dict[symbol]` is an OHLCV
         DataFrame. The endpoint wraps `PortfolioBacktestEngine`.
         """
+        if "accounting_backend" in kwargs or "financial_family" in kwargs:
+            from .backends.financial_family_factory import family_config_values
+            overrides = {} if portfolio_mode == "longshort" else {"portfolio_mode": portfolio_mode}
+            return cls(_config_from_kwargs(**family_config_values(kwargs.get("financial_family"),
+                facade="portfolio", backend=backend, default_backend="native_portfolio", kwargs=kwargs,
+                legacy_overrides=overrides)))
         return cls(_config_from_kwargs(mode="portfolio", backend=backend, portfolio_mode=portfolio_mode, **kwargs))
 
     @classmethod
@@ -2433,8 +2463,15 @@ class QuantBTEndpoint:
                 raise ValueError("native-currency orders accept only financial_request and the selected strategy; mixed bar/tape inputs are unsupported")
             from .backends.financial_order_adapter import run_native_financial_orders
             self.result = None
-            self.result = run_native_financial_orders(financial_request, strategy=strategy,
-                input_mode=self.config.metadata["financial_order_input_mode"], report_level=self.config.report_level)
+            family_spec = self.config.metadata.get("financial_family_spec")
+            if family_spec is not None:
+                from .backends.financial_family_runtime import run_native_family
+                self.result = run_native_family(family_spec, financial_request, strategy=strategy,
+                    facade=mode, input_mode=self.config.metadata["financial_order_input_mode"],
+                    report_level=self.config.report_level)
+            else:
+                self.result = run_native_financial_orders(financial_request, strategy=strategy,
+                    input_mode=self.config.metadata["financial_order_input_mode"], report_level=self.config.report_level)
             return self.result
         if financial_request is not None or financial_backend:
             if mode != "fill_replay" or not financial_backend:
@@ -3779,6 +3816,8 @@ class QuantBTEndpoint:
                 "Arbitrage endpoint supports BasisArbitrageSpec, StatArbPairSpec, and package-style Phase G specs; "
                 f"got {type(spec).__name__}"
             )
+        from .backends.linear_arbitrage_validation import validate_linear_arbitrage_spec
+        validate_linear_arbitrage_spec(spec)
         backend = _resolve_backend(self.config)
         if backend not in ("native_event", "native_vectorized", "nautilus"):
             raise NotImplementedError("Phase F arbitrage endpoint supports backend='native_event', 'native_vectorized', or 'nautilus'")
