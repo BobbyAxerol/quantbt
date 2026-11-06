@@ -11,6 +11,7 @@
   "suite_classes": ["TINY_DOMAIN", "SPARSE_LONG_HORIZON", "SOURCE_SECURITY_AND_VINTAGE", "CROSS_SOURCE_PARITY", "BOUNDED_RESOURCE_SOAK", "INSTALLED_CONSUMER_IF_APPROVED"],
   "native_build": "NOT_NEEDED_NO_FINANCIAL_SOURCE_CHANGE",
   "installed_consumer": "OWNER_APPROVED_CORE_WHEEL_SDIST_OFFLINE_CLEAN_TARGET_NO_NATIVE_REBUILD",
+  "benchmark_registration": {"rows": [100, 2000], "repeats": 5, "same_snapshot_plan": true, "measure": ["fresh_service_prepared_frames", "cached_service_source_revalidation", "serialization", "directory_catalog", "directory_full_request"], "p95": "nearest-rank; five repetitions descriptive only", "comparison": "FRESH_VS_CACHE_NOT_VERSION_SPEEDUP"},
   "skip_or_timeout_is_pass": false,
   "publication": "NOT_AUTHORIZED"
 }

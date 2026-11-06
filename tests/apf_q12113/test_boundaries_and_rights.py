@@ -167,3 +167,37 @@ def test_non_economic_capital_denominator_does_not_become_twr():
     p = normalize(bundle(meta=m),plan()).data
     assert "INCOMPATIBLE_CAPITAL_BASIS" in p["reasons"]
     assert p["metrics"]["total_return"]["value"] is None
+
+
+def test_shared_account_without_sleeve_attribution_stays_account_only():
+    m = manifest()
+    m["scope"]["kind"] = "SLEEVE"
+    p = normalize(bundle(meta=m),plan()).data
+    assert "ATTRIBUTION_UNAVAILABLE" in p["reasons"]
+    assert p["metrics"]["total_return"]["value"] is None
+    assert normalize(bundle(),plan()).data["status"] == "SUPPORTED_RETURN"
+
+
+def test_retired_alias_and_worker_retry_do_not_inflate_lineages_or_disappear():
+    a = manifest(run="a",promotion_stage="retired")
+    b = manifest(run="b",promotion_stage="retired")
+    b["alpha"]["family_id"],b["alpha"]["lineage_id"] = a["alpha"]["family_id"],a["alpha"]["lineage_id"]
+    b["worker_attempt"],b["research_attempt"] = "retry2",a["research_attempt"]
+    first,second = bundle(meta=a),bundle(meta=b)
+    r = QuantBTDiagnostics(InMemoryEvidenceSource((first,second))).apf(
+        runs=(first.manifest.key,second.manifest.key),plan=plan())
+    assert r.to_dict()["comparability"]["counts"] == dict(runs=2,families=1,lineages=1,research_attempts=1)
+
+
+def test_export_failure_never_leaves_a_successful_commit(tmp_path,monkeypatch):
+    import os
+    b = bundle()
+    r = QuantBTDiagnostics(InMemoryEvidenceSource((b,))).apf(runs=(b.manifest.key,),plan=plan())
+    original = b.identity
+    def failure(_fd):
+        raise OSError("synthetic durable-write failure")
+    monkeypatch.setattr(os,"fsync",failure)
+    with pytest.raises(OSError):
+        r.export(tmp_path/"failed")
+    assert not (tmp_path/"failed/COMMITTED").exists()
+    assert b.identity == original

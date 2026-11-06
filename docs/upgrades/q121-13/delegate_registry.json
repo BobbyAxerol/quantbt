@@ -1,0 +1,9 @@
+{
+  "schema": "quantbt.q12113.delegates.v1",
+  "execution_owner": "MAIN_ONLY",
+  "delegates": [
+    {"id": "01a1b29d-3b98-7670-9820-2c5350036142", "role": "source reconciliation then disjoint source/security test author", "status": "CLOSED", "execution": "NONE"},
+    {"id": "01a1b2ae-826e-79b1-b49c-d16db2d780d7", "role": "read-only numerical and rights review; five counterexamples converted to tests", "status": "CLOSED", "execution": "NONE"},
+    {"id": "01a1b2c0-efac-7df3-a781-5bebeadd1540", "role": "read-only recap/public-eligibility/exposure review; three counterexamples converted to tests", "status": "CLOSED", "execution": "NONE"}
+  ]
+}

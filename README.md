@@ -19,6 +19,23 @@ score/compact profiles retain only their documented outputs, not full audit data
 from quantbt import QuantBTEndpoint
 ```
 
+### APF Evidence And Returns (Unreleased Q121 Candidate)
+
+`QuantBTDiagnostics` / `APF` provide opt-in, read-only qualification of retained
+account evidence from folders, frames or a caller-provided resolver. The same
+service supplies exact flow-adjusted simple/log returns, unit NAV, investment
+drawdown, separate physical-funds views, provenance and unavailable reasons.
+It does not rerun a strategy, alter scores/capital, assume stablecoin pegs or
+turn full-sample calibration into OOS evidence. Missing flows or valuation
+boundaries block exact TWR rather than being guessed.
+
+See the [APF contracts and limits](docs/upgrades/q121-13/apf_contracts.md),
+[folder/frame example](docs/upgrades/q121-13/folder_and_frames_examples.py) and
+[migration guide](docs/upgrades/q121-13/legacy_archive_migration.md).
+Dependence/contribution/replay analytics and final release certification retain
+their separately approved Q121-14/15/16 gates. These branch additions do not
+claim that the currently published package already contains them.
+
 ## Install
 
 ```bash
