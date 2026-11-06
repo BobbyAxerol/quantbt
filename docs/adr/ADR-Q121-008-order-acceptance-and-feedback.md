@@ -47,6 +47,9 @@ trade notional plus debits in that quote currency. A base-paid fee reduces net
 base received, not quote spent; a third-currency fee needs its own available
 balance/reservation and cannot be treated as quote by display-FX conversion.
 Negative maker rebates remain signed financial facts, not negative quantity.
+Anticipated rebates do not finance extra accepted size: fee-inclusive preview
+counts positive quote fee debits; actual signed rebates still post once in the
+financial authority. This conservative sizing rule is explicit, not venue mapping.
 
 Use the shared instrument quantity quantum and shared native-currency rounding
 policy. Quantities round down to tradable lots before preview. Reserve only the

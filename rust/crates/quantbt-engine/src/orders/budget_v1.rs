@@ -1,0 +1,220 @@
+//! Exact per-fill order arithmetic; the financial account remains the posting owner.
+
+use crate::account::native_currency::{FinancialErrorV1, FinancialResult, NativeCurrencySpecV1};
+use quantbt_domain::quantity_contract::{DecimalQuantumV1, ExactDecimalV1};
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum OrderFeeBasisV1 {
+    QuoteNotional,
+    BaseQuantity,
+    /// A declared native-asset-per-lot rate, not an inferred FX conversion.
+    NativePerLot,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct OrderFeeRuleV1 {
+    pub currency: u32,
+    pub basis: OrderFeeBasisV1,
+    pub rate: ExactDecimalV1,
+    pub minimum_count: i64,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct OrderFillMathV1 {
+    pub quantity_quantum: DecimalQuantumV1,
+    pub multiplier: ExactDecimalV1,
+    pub quote_currency: u32,
+    pub quote: NativeCurrencySpecV1,
+    pub currencies: Vec<NativeCurrencySpecV1>,
+    pub fees: Vec<OrderFeeRuleV1>,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct OrderFillAmountsV1 {
+    pub lots: i64,
+    pub notional_count: i64,
+    /// Each fee keeps its own native currency and sign; never convert for spending.
+    pub fees: Vec<(u32, i64)>,
+    pub quote_fee_debit_count: i64,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum OrderQuoteBudgetModeV1 {
+    TradeNotional,
+    FeeInclusive,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct OrderQuoteBudgetV1 {
+    pub target_count: i64,
+    pub spent_notional_count: i64,
+    pub spent_quote_fee_debit_count: i64,
+    pub mode: OrderQuoteBudgetModeV1,
+}
+
+impl OrderQuoteBudgetV1 {
+    pub fn remaining(self) -> FinancialResult<i64> {
+        if self.target_count < 0
+            || self.spent_notional_count < 0
+            || self.spent_quote_fee_debit_count < 0
+        {
+            return Err(FinancialErrorV1::InvalidInput(
+                "negative quote budget or spend",
+            ));
+        }
+        let spent = i128::from(self.spent_notional_count)
+            + if self.mode == OrderQuoteBudgetModeV1::FeeInclusive {
+                i128::from(self.spent_quote_fee_debit_count)
+            } else {
+                0
+            };
+        i64::try_from(i128::from(self.target_count) - spent)
+            .ok()
+            .filter(|remaining| *remaining >= 0)
+            .ok_or(FinancialErrorV1::InvalidInput("quote budget overrun"))
+    }
+
+    pub fn consumed_by(self, fill: &OrderFillAmountsV1) -> FinancialResult<i64> {
+        fill.notional_count
+            .checked_add(if self.mode == OrderQuoteBudgetModeV1::FeeInclusive {
+                fill.quote_fee_debit_count
+            } else {
+                0
+            })
+            .ok_or(FinancialErrorV1::Overflow)
+    }
+
+    pub fn commit(&mut self, fill: &OrderFillAmountsV1) -> FinancialResult<()> {
+        if fill.notional_count < 0
+            || fill.quote_fee_debit_count < 0
+            || self.consumed_by(fill)? > self.remaining()?
+        {
+            return Err(FinancialErrorV1::InvalidInput("quote budget overrun"));
+        }
+        let notional = self
+            .spent_notional_count
+            .checked_add(fill.notional_count)
+            .ok_or(FinancialErrorV1::Overflow)?;
+        let fees = self
+            .spent_quote_fee_debit_count
+            .checked_add(fill.quote_fee_debit_count)
+            .ok_or(FinancialErrorV1::Overflow)?;
+        self.spent_notional_count = notional;
+        self.spent_quote_fee_debit_count = fees;
+        Ok(())
+    }
+}
+
+impl OrderFillMathV1 {
+    pub fn validate(&self) -> FinancialResult<()> {
+        if self.multiplier.coefficient() <= 0
+            || self.fees.len() > 16
+            || self.currencies.len() > 256
+            || self.currencies.get(self.quote_currency as usize) != Some(&self.quote)
+        {
+            return Err(FinancialErrorV1::InvalidInput("order money binding"));
+        }
+        for fee in &self.fees {
+            if fee.minimum_count < 0 || fee.currency as usize >= self.currencies.len() {
+                return Err(FinancialErrorV1::InvalidInput("order fee currency/minimum"));
+            }
+        }
+        Ok(())
+    }
+
+    pub fn amounts(&self, lots: i64, price: ExactDecimalV1) -> FinancialResult<OrderFillAmountsV1> {
+        self.validate()?;
+        if lots <= 0 || price.coefficient() <= 0 {
+            return Err(FinancialErrorV1::InvalidInput(
+                "positive order lots/price required",
+            ));
+        }
+        let quantity = self.quantity_quantum.step();
+        let notional_count = self.quote.quantum.product_ratio_count(
+            &[quantity, price, self.multiplier],
+            lots,
+            1,
+            self.quote.rounding,
+        )?;
+        if notional_count <= 0 {
+            return Err(FinancialErrorV1::InvalidInput("zero quote after rounding"));
+        }
+        let mut fees = Vec::with_capacity(self.fees.len());
+        let mut quote_fee_debit_count = 0_i64;
+        for fee in &self.fees {
+            let currency = &self.currencies[fee.currency as usize];
+            let factors = match fee.basis {
+                OrderFeeBasisV1::QuoteNotional => vec![quantity, price, self.multiplier, fee.rate],
+                OrderFeeBasisV1::BaseQuantity => vec![quantity, self.multiplier, fee.rate],
+                OrderFeeBasisV1::NativePerLot => vec![fee.rate],
+            };
+            let raw = currency
+                .quantum
+                .product_ratio_count(&factors, lots, 1, currency.rounding)?;
+            let count = if fee.rate.coefficient() < 0 {
+                raw.min(-fee.minimum_count)
+            } else {
+                raw.max(fee.minimum_count)
+            };
+            if fee.currency == self.quote_currency {
+                quote_fee_debit_count = quote_fee_debit_count
+                    .checked_add(count.max(0))
+                    .ok_or(FinancialErrorV1::Overflow)?;
+            }
+            fees.push((fee.currency, count));
+        }
+        Ok(OrderFillAmountsV1 {
+            lots,
+            notional_count,
+            fees,
+            quote_fee_debit_count,
+        })
+    }
+
+    /// Bounded logarithmic sizing in lot counts. Anticipated rebates do not
+    /// finance extra accepted size; actual signed rebates still post in account.
+    pub fn affordable_lots(
+        &self,
+        budget: OrderQuoteBudgetV1,
+        maximum_lots: i64,
+        price: ExactDecimalV1,
+    ) -> FinancialResult<i64> {
+        self.validate()?;
+        if maximum_lots < 0 || price.coefficient() <= 0 {
+            return Err(FinancialErrorV1::InvalidInput("order budget bound/price"));
+        }
+        let available = budget.remaining()?;
+        let (mut low, mut high) = (0_i64, maximum_lots);
+        while low < high {
+            let middle = low + (high - low) / 2 + (high - low) % 2;
+            let amounts = self.amounts(middle, price);
+            let fits = match amounts {
+                Ok(ref fill) => budget.consumed_by(fill)? <= available,
+                Err(FinancialErrorV1::Overflow) => false,
+                // Subquantum values are not a tradable fill, but can lie below
+                // valid larger quantities. Treat them as affordable for search;
+                // final validation below prevents a zero-value execution.
+                Err(FinancialErrorV1::InvalidInput("zero quote after rounding")) => true,
+                Err(error) => return Err(error),
+            };
+            if fits {
+                low = middle;
+            } else {
+                high = middle - 1;
+            }
+        }
+        if low > 0
+            && matches!(
+                self.amounts(low, price),
+                Err(FinancialErrorV1::InvalidInput("zero quote after rounding"))
+            )
+        {
+            return Ok(0);
+        }
+        Ok(low)
+    }
+}
+
+#[cfg(test)]
+#[path = "budget_v1_tests.rs"]
+mod tests;
