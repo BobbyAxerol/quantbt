@@ -1,6 +1,6 @@
 # Q121-10 Contract Freeze
 
-2026-11-06 Asia/Saigon. **PHASE_APPROVED / PROFILE_FREEZE_PENDING**.
+2026-11-06 Asia/Saigon. **PHASE_AND_PROFILE_APPROVED / IMPLEMENTATION_IN_PROGRESS**.
 This is an admission checkpoint, not an implementation/test certificate.
 
 ## Authority And Source
@@ -21,10 +21,11 @@ This is an admission checkpoint, not an implementation/test certificate.
   `25dd71769e22a01894c1fe8144bf7b98356994929c06f5d46ed38a97dddf55fa`.
 - Preserve the unrelated owner edit near plan line34716. Do not stage/revert it.
 
-## Proposed Semantics Awaiting Owner Confirmation
+## Owner-Approved Semantics
 
-Two concise approval questions were submitted before implementing these new
-runtime choices. No answer is inferred from a preselected option.
+Owner explicitly answered both questions: "Duyet contract khuyen nghi" and
+"Duyet cau hinh khuyen nghi". This freezes the following semantics and resource
+budget before expected traces and new runtime implementation.
 
 1. BBO same-side buy=bid-k/sell=ask-k, opposite-side buy=ask-k/sell=bid-k;
    general k, not queue rank. Decision-fixed, arrival-resolved and refresh-before-
@@ -78,7 +79,7 @@ Read-only admission observed15,824,515,072available bytes,6,222,762free inodes
 and8,199,643,136available RAM bytes. These are a checkpoint, not future capacity
 guarantees. No build/test/import/network owner has been launched in Q121-10.
 
-Proposed inherited limits: one OS-flocked MAIN executor and one numeric thread,
+Approved inherited limits: one OS-flocked MAIN executor and one numeric thread,
 RSS2GiB, scratch4GiB, retained64MiB, disk reserve5GiB, per-command timeout900s.
 No new environment, private-alpha execution, fresh market download, push, CI,
 merge, tag, live action or publication. Register exact scratch paths before any
@@ -91,11 +92,12 @@ installed candidate; a new proof needs registered extraction/build as applicable
 ## Current Disposition
 
 Reviewed [source inventory](source-inventory.md); its author-only delegate is
-closed. It identifies actual reusable APIs and the missing financial-route
-policy ingress, task conservation and market/timer wakes. No executable owners
-or scratch were created, so this checkpoint requires no resource deletion.
+closed. It identified reusable APIs and the then-missing financial-route
+policy ingress, task conservation and market/timer wakes. Initial admission
+created no executable owners or scratch; approved execution now uses only the
+registered Q121-10 lane. Terminal cleanup is still required before phase exit.
 
-Source inventory/admission only. New policy implementation, tests, artifact,
-performance, financial/public-route validation and phase exit are **NOT_RUN**.
-The pending freeze is an explicit entry decision, not a completed capability or
-a technical defect hidden behind a PASS label.
+Admission/freeze complete. Rust source gate `rust-oracles-004` passed352tests;
+`cold-contracts-001` passed450Python contracts/owner tests. The first Rust fixture
+failure remains retained. Native artifact, performance, public-route validation
+and phase exit remain **NOT_RUN** until their own source-bound receipts exist.

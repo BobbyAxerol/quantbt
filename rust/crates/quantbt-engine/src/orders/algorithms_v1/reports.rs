@@ -1,0 +1,241 @@
+use super::{state::ExitFamily, validation::*, *};
+use crate::account::native_currency::{FinancialErrorV1 as Error, FinancialResult};
+use crate::orders::execution_v1::*;
+
+impl AlgorithmStateV1 {
+    pub(super) fn apply_report(&mut self, report: &OrderReportV1) -> FinancialResult<()> {
+        let bound = (self.spec.maximum_actions * 16).min(MAXIMUM_ALGORITHM_REPORTS_V1);
+        if self.reports.len() >= bound || report.fees.len() > 16 {
+            return Err(Error::Capacity);
+        }
+        let index = self
+            .children
+            .iter()
+            .position(|child| child.place.order_id == report.order_id)
+            .ok_or(Error::InvalidInput("algorithm unknown child report"))?;
+        let child = &self.children[index];
+        let place_rejection = report.kind == OrderReportKindV1::Rejected
+            && child.pending.as_ref().is_some_and(|pending| {
+                pending.kind == AlgorithmPendingV1::Submit
+                    && pending.command_id == report.command_id
+            })
+            && report.accepted_count == 0
+            && report.filled_count == 0
+            && report.working_count == 0
+            && report.actual_fill_lots == 0
+            && (report.terminal_unfilled_count == count(child.place.demand)
+                || report.terminal_unfilled_count == 0);
+        if report
+            .task_id
+            .is_some_and(|value| value != self.spec.template.task_id)
+            || report
+                .symbol
+                .is_some_and(|value| value != self.spec.template.symbol)
+            || report
+                .account
+                .is_some_and(|value| value != self.spec.template.account)
+            || report.side.is_some_and(|value| value != child.place.side)
+            || report.available_at < report.economic_at
+            || report.received_at < report.available_at
+        {
+            return Err(Error::InvalidInput("algorithm report identity/times"));
+        }
+        if [
+            report.accepted_count,
+            report.filled_count,
+            report.working_count,
+            report.terminal_unfilled_count,
+            report.actual_fill_lots,
+        ]
+        .iter()
+        .any(|value| *value < 0)
+            || (!place_rejection
+                && i128::from(report.filled_count)
+                    + i128::from(report.working_count)
+                    + i128::from(report.terminal_unfilled_count)
+                    != i128::from(report.accepted_count))
+            || report.accepted_count > count(child.place.demand)
+            || (matches!(child.place.demand, OrderDemandV1::Lots(_))
+                && report.filled_count != report.actual_fill_lots)
+        {
+            return Err(Error::InvalidInput("algorithm canonical quantity snapshot"));
+        }
+        let command_known = self.commands.iter().any(|command| {
+            command.command_id == report.command_id
+                && match &command.kind {
+                    OrderCommandKindV1::Place(place) => place.order_id == report.order_id,
+                    OrderCommandKindV1::Amend { order_id, .. }
+                    | OrderCommandKindV1::Cancel { order_id } => *order_id == report.order_id,
+                }
+        });
+        let external_cancel_known = self.external_cancels.get(&report.command_id)
+            == Some(&report.order_id)
+            && matches!(
+                report.kind,
+                OrderReportKindV1::CancelPending
+                    | OrderReportKindV1::Canceled
+                    | OrderReportKindV1::Rejected
+            );
+        if !command_known && !external_cancel_known {
+            return Err(Error::InvalidInput("algorithm report command identity"));
+        }
+        let supplied_at = self.actor_at(report);
+        let at = supplied_at.max(self.frontier.unwrap_or(supplied_at));
+        self.advance(at)?;
+        // Catch-up may include a historical now-known notice. Record its retry
+        // identity, but never replace a newer publisher snapshot with that row.
+        let key = (report.available_at, report.report_id);
+        let stale = self.children[index]
+            .last_report_key
+            .is_some_and(|old| key < old);
+        if !stale {
+            self.apply_child_snapshot(index, report, key, at)?;
+        }
+        self.reports.insert(report.report_id, report.clone());
+        self.push_trace(
+            at,
+            Some(report.order_id),
+            AlgorithmTraceKindV1::Report {
+                report_id: report.report_id,
+                kind: report.kind,
+            },
+        );
+        self.reconcile_protection_activation(at)?;
+        self.reconcile_protection_rearm(at)?;
+        self.evaluate_known_protection(at)?;
+        let (filled, _, committed) = self.entry_totals()?;
+        if i128::from(filled) + i128::from(committed) > i128::from(count(self.spec.template.demand))
+        {
+            self.stop(
+                "KNOWN_TARGET_OVERRUN",
+                AlgorithmCancelCauseV1::ProtectionCorrection,
+                at,
+            );
+        }
+        let (_, entry_lots, _) = self.entry_totals()?;
+        let (exit_lots, exit_commitment) = self.exit_totals()?;
+        if protective(&self.spec.policy)
+            && i128::from(exit_lots) + i128::from(exit_commitment) > i128::from(entry_lots)
+        {
+            // An authoritative correction cannot be undone here. Preserve it,
+            // stop creating exits, and ask the owner to cancel excess exposure.
+            self.stop(
+                "KNOWN_PROTECTION_CORRECTION_EXCESS",
+                AlgorithmCancelCauseV1::ProtectionCorrection,
+                at,
+            );
+        }
+        Ok(())
+    }
+
+    fn apply_child_snapshot(
+        &mut self,
+        index: usize,
+        report: &OrderReportV1,
+        key: (i64, u64),
+        at: i64,
+    ) -> FinancialResult<()> {
+        let child = &mut self.children[index];
+        if (report.filled_count < child.filled || report.actual_fill_lots < child.lots)
+            && !matches!(
+                report.kind,
+                OrderReportKindV1::Corrected | OrderReportKindV1::Reconciled
+            )
+        {
+            return Err(Error::InvalidInput(
+                "algorithm cumulative regression without correction",
+            ));
+        }
+        let matching = child
+            .pending
+            .as_ref()
+            .is_some_and(|row| row.command_id == report.command_id);
+        let pending_kind = child.pending.as_ref().map(|row| row.kind);
+        let place_rejected = matching
+            && pending_kind == Some(AlgorithmPendingV1::Submit)
+            && report.kind == OrderReportKindV1::Rejected;
+        if matching && report.kind == OrderReportKindV1::Amended {
+            let pending = child
+                .pending
+                .as_ref()
+                .ok_or(Error::InvalidInput("algorithm amendment state"))?;
+            if pending.kind != AlgorithmPendingV1::Amend || report.revision_id != pending.revision {
+                return Err(Error::InvalidInput("algorithm amendment revision"));
+            }
+            if let Some(price_ticks) = pending.price {
+                child.place.style = OrderStyleV1::Limit { price_ticks };
+            }
+            child.place.revision_id = pending.revision;
+        }
+        let prior_lots = child.lots;
+        child.accepted = report.accepted_count;
+        child.filled = report.filled_count;
+        child.lots = report.actual_fill_lots;
+        child.working = report.working_count;
+        child.last_report_key = Some(key);
+        let closed = matches!(
+            report.kind,
+            OrderReportKindV1::Canceled | OrderReportKindV1::Expired
+        ) || place_rejected
+            || (report.accepted_count > 0
+                && report.working_count == 0
+                && report.filled_count + report.terminal_unfilled_count == report.accepted_count);
+        // A terminal snapshot is authoritative; a late pending notice must not
+        // resurrect it. Corrections may change fills, never invent new leaves.
+        child.terminal |= closed;
+        if child.terminal {
+            child.pending = None;
+            child.working = 0;
+        } else if (pending_kind == Some(AlgorithmPendingV1::Submit) && report.accepted_count > 0)
+            || (matching
+                && matches!(
+                    report.kind,
+                    OrderReportKindV1::Accepted
+                        | OrderReportKindV1::Amended
+                        | OrderReportKindV1::Rejected
+                ))
+        {
+            child.pending = None;
+        }
+        let cancel_rejected = matching
+            && pending_kind == Some(AlgorithmPendingV1::Cancel)
+            && report.kind == OrderReportKindV1::Rejected;
+        let role = child.role;
+        let positive_fill = child.lots > prior_lots;
+        if positive_fill && role != AlgorithmChildRoleV1::Entry {
+            self.protection_fill(role, at);
+        }
+        if cancel_rejected {
+            self.stop(
+                "KNOWN_CANCEL_REJECTED",
+                AlgorithmCancelCauseV1::ProtectionCorrection,
+                at,
+            );
+        }
+        Ok(())
+    }
+
+    fn protection_fill(&mut self, role: AlgorithmChildRoleV1, at: i64) {
+        let oco = match self.spec.policy {
+            AlgorithmPolicyV1::Bracket { oco, .. } => oco,
+            _ => return,
+        };
+        if oco != OcoCancelV1::Fill {
+            return;
+        }
+        let stop_filled = role == AlgorithmChildRoleV1::Stop;
+        if stop_filled {
+            self.protection.winner = Some(ExitFamily::Stop);
+        }
+        for index in 0..self.children.len() {
+            let sibling = match self.children[index].role {
+                AlgorithmChildRoleV1::Entry => stop_filled,
+                AlgorithmChildRoleV1::Stop => !stop_filled,
+                AlgorithmChildRoleV1::TakeProfit { .. } => stop_filled,
+            };
+            if sibling {
+                self.request_cancel(index, AlgorithmCancelCauseV1::OcoFill, at);
+            }
+        }
+    }
+}

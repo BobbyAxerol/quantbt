@@ -1,0 +1,899 @@
+//! Pure, hand-sized quantity/command oracles. These do not create an account.
+use super::*;
+use crate::account::native_currency::FinancialErrorV1;
+use crate::orders::{budget_v1::OrderQuoteBudgetModeV1, execution_v1::*, liquidity_v1::*};
+use quantbt_domain::ids::AccountId;
+
+fn reference(resolve: ReferenceResolveV1) -> BboReferenceV1 {
+    BboReferenceV1 {
+        same_side: true,
+        level: 1,
+        offset_ticks: 0,
+        maximum_age_ns: 1_000,
+        resolve,
+    }
+}
+
+fn spec(policy: AlgorithmPolicyV1) -> AlgorithmSpecV1 {
+    AlgorithmSpecV1 {
+        policy_id: 7,
+        profile_revision: 3,
+        locus: AlgorithmLocusV1::Native,
+        starts_at: 0,
+        submit_at: 0,
+        deadline_at: 100,
+        maximum_actions: 32,
+        command_id_base: 1_000,
+        template: OrderPlaceV1 {
+            order_id: 100,
+            task_id: 9,
+            revision_id: 1,
+            account: AccountId(0),
+            symbol: 2,
+            side: 1,
+            style: OrderStyleV1::Limit { price_ticks: 100 },
+            tif: OrderTimeInForceV1::Gtc,
+            demand: OrderDemandV1::Lots(10),
+            reduce_only: false,
+            post_only: false,
+        },
+        policy,
+    }
+}
+
+fn bbo() -> AlgorithmSpecV1 {
+    spec(AlgorithmPolicyV1::Bbo {
+        reference: reference(ReferenceResolveV1::Refresh),
+    })
+}
+
+fn state(spec: AlgorithmSpecV1) -> AlgorithmStateV1 {
+    let mut state = AlgorithmStateV1::new(spec).unwrap();
+    state.initialize_submit_latency(0).unwrap();
+    state
+}
+
+fn row(side: i8, price: i64, at: i64) -> LiquidityLevelViewV1 {
+    LiquidityLevelViewV1 {
+        symbol: 2,
+        side,
+        price_ticks: price,
+        displayed_lots: 10,
+        consumed_lots: 10,
+        available_lots: 0,
+        epoch: 1,
+        sequence: 1,
+        valid: true,
+        known_at: at,
+    }
+}
+
+fn decide(state: &mut AlgorithmStateV1, at: i64, bid: i64) -> AlgorithmDecisionV1 {
+    state
+        .decide(at, &[row(1, bid, at), row(-1, bid + 2, at)], 1)
+        .unwrap()
+}
+
+fn placed(decision: &AlgorithmDecisionV1, index: usize) -> &OrderPlaceV1 {
+    match &decision.commands[index].kind {
+        OrderCommandKindV1::Place(place) => place,
+        other => panic!("expected Place, got {other:?}"),
+    }
+}
+
+fn notice(
+    state: &AlgorithmStateV1,
+    child: usize,
+    id: u64,
+    kind: OrderReportKindV1,
+    filled: i64,
+    lots: i64,
+    working: i64,
+    terminal: i64,
+    at: i64,
+) -> OrderReportV1 {
+    let child = &state.children[child];
+    let command = state
+        .commands
+        .iter()
+        .rev()
+        .find(|command| match &command.kind {
+            OrderCommandKindV1::Place(place) => place.order_id == child.place.order_id,
+            OrderCommandKindV1::Cancel { order_id }
+            | OrderCommandKindV1::Amend { order_id, .. } => *order_id == child.place.order_id,
+        })
+        .unwrap();
+    let revision_id = if kind == OrderReportKindV1::Amended {
+        child.pending.as_ref().unwrap().revision
+    } else {
+        child.place.revision_id
+    };
+    OrderReportV1 {
+        report_id: id,
+        order_id: child.place.order_id,
+        task_id: Some(child.place.task_id),
+        command_id: command.command_id,
+        revision_id,
+        kind,
+        economic_at: at,
+        available_at: at,
+        received_at: at,
+        symbol: Some(2),
+        account: Some(AccountId(0)),
+        side: Some(child.place.side),
+        accepted_count: super::validation::count(child.place.demand),
+        filled_count: filled,
+        working_count: working,
+        terminal_unfilled_count: terminal,
+        actual_fill_lots: lots,
+        fill_delta_lots: 0,
+        execution_detail_watermark: None,
+        fill_price_ticks: None,
+        liquidity_role: None,
+        fees: Vec::new(),
+        reason: None,
+    }
+}
+
+fn report(
+    state: &mut AlgorithmStateV1,
+    child: usize,
+    id: u64,
+    kind: OrderReportKindV1,
+    filled: i64,
+    lots: i64,
+    working: i64,
+    terminal: i64,
+    at: i64,
+) {
+    let report = notice(state, child, id, kind, filled, lots, working, terminal, at);
+    state.on_report(&report).unwrap();
+}
+
+fn bracket(oco: OcoCancelV1, activation: ProtectionActivationV1) -> AlgorithmSpecV1 {
+    spec(AlgorithmPolicyV1::Bracket {
+        activation,
+        oco,
+        source: TriggerSourceV1::Last,
+        stop_ticks: 95,
+        stop_limit_ticks: Some(94),
+        take_profits: vec![
+            ProfitTargetV1 {
+                trigger_ticks: 110,
+                limit_ticks: 109,
+                lots: 4,
+            },
+            ProfitTargetV1 {
+                trigger_ticks: 120,
+                limit_ticks: 119,
+                lots: 6,
+            },
+        ],
+    })
+}
+
+#[test]
+fn general_rank_side_mapping_and_source_not_consumption_overlay() {
+    for (side, same_side, expected) in [
+        (1, true, 98),
+        (1, false, 104),
+        (-1, true, 104),
+        (-1, false, 98),
+    ] {
+        let mut spec = bbo();
+        spec.template.side = side;
+        spec.policy = AlgorithmPolicyV1::Bbo {
+            reference: BboReferenceV1 {
+                same_side,
+                level: 2,
+                ..reference(ReferenceResolveV1::Refresh)
+            },
+        };
+        let mut state = state(spec);
+        let decision = state
+            .decide(
+                0,
+                &[
+                    row(-1, 104, 0),
+                    row(1, 98, 0),
+                    row(-1, 102, 0),
+                    row(1, 100, 0),
+                ],
+                1,
+            )
+            .unwrap();
+        assert_eq!(
+            placed(&decision, 0).style,
+            OrderStyleV1::Limit {
+                price_ticks: expected
+            }
+        );
+    }
+}
+
+#[test]
+fn tombstones_are_not_ranks_but_invalid_positive_levels_are_not_skipped() {
+    let mut tombstone = row(1, 101, 0);
+    tombstone.displayed_lots = 0;
+    let mut state = state(bbo());
+    let decision = state.decide(0, &[tombstone, row(1, 100, 0)], 1).unwrap();
+    assert_eq!(
+        placed(&decision, 0).style,
+        OrderStyleV1::Limit { price_ticks: 100 }
+    );
+    let mut invalid = row(1, 101, 0);
+    invalid.valid = false;
+    let mut state = self::state(bbo());
+    assert!(
+        state
+            .decide(0, &[invalid, row(1, 100, 0)], 1)
+            .unwrap()
+            .commands
+            .is_empty()
+    );
+    assert_eq!(
+        state.output().reason,
+        Some("REFERENCE_STALE_OR_UNAVAILABLE")
+    );
+}
+
+#[test]
+fn decision_refresh_and_arrival_have_distinct_frontiers() {
+    for (resolve, expected, emission_at) in [
+        (ReferenceResolveV1::Decision, 100, 5),
+        (ReferenceResolveV1::Refresh, 110, 5),
+        (ReferenceResolveV1::Arrival, 120, 8),
+    ] {
+        let mut spec = spec(AlgorithmPolicyV1::Bbo {
+            reference: reference(resolve),
+        });
+        spec.submit_at = 5;
+        let mut state = AlgorithmStateV1::new(spec).unwrap();
+        state.initialize_submit_latency(3).unwrap();
+        assert!(decide(&mut state, 0, 100).commands.is_empty());
+        let at_submit = decide(&mut state, 5, 110);
+        let decision = if resolve == ReferenceResolveV1::Arrival {
+            assert!(at_submit.commands.is_empty());
+            assert_eq!(at_submit.next_wake_at, Some(8));
+            decide(&mut state, 8, 120)
+        } else {
+            at_submit
+        };
+        assert_eq!(
+            placed(&decision, 0).style,
+            OrderStyleV1::Limit {
+                price_ticks: expected
+            }
+        );
+        assert_eq!(
+            decision.arrival_resolved,
+            resolve == ReferenceResolveV1::Arrival
+        );
+        assert_eq!(state.output().known_at, Some(emission_at));
+    }
+}
+
+#[test]
+fn deadline_before_arrival_refuses_without_submission() {
+    let mut spec = spec(AlgorithmPolicyV1::Bbo {
+        reference: reference(ReferenceResolveV1::Arrival),
+    });
+    spec.submit_at = 5;
+    spec.deadline_at = 7;
+    let mut state = AlgorithmStateV1::new(spec).unwrap();
+    state.initialize_submit_latency(3).unwrap();
+    assert!(decide(&mut state, 7, 100).commands.is_empty());
+    assert_eq!(state.output().terminal_unfilled_count, 10);
+    assert_eq!(state.output().reason, Some("DEADLINE_INCOMPLETE"));
+}
+
+#[test]
+fn chase_and_slicing_first_arrival_never_skip_client_transport_delay() {
+    for policy in [
+        AlgorithmPolicyV1::Chase {
+            reference: reference(ReferenceResolveV1::Arrival),
+            cadence_ns: 10,
+            max_attempts: 3,
+            max_distance_ticks: 20,
+        },
+        AlgorithmPolicyV1::Slicing {
+            reference: Some(reference(ReferenceResolveV1::Arrival)),
+            child_count: 2,
+            minimum_child_count: 1,
+            cadence_ns: 10,
+            random_seed: None,
+            twap: false,
+        },
+    ] {
+        let mut value = spec(policy);
+        value.submit_at = 5;
+        let mut state = AlgorithmStateV1::new(value).unwrap();
+        state.initialize_submit_latency(3).unwrap();
+        assert!(decide(&mut state, 0, 100).commands.is_empty());
+        assert!(decide(&mut state, 5, 110).commands.is_empty());
+        let decision = decide(&mut state, 8, 120);
+        assert_eq!(
+            placed(&decision, 0).style,
+            OrderStyleV1::Limit { price_ticks: 120 }
+        );
+        assert!(decision.arrival_resolved);
+    }
+}
+
+#[test]
+fn failed_decision_is_atomic_and_quote_missing_is_a_policy_refusal() {
+    let mut spec = bbo();
+    spec.policy = AlgorithmPolicyV1::Bbo {
+        reference: BboReferenceV1 {
+            offset_ticks: i64::MAX,
+            ..reference(ReferenceResolveV1::Refresh)
+        },
+    };
+    let mut state = state(spec);
+    let before = state.clone();
+    assert_eq!(
+        state.decide(0, &[row(1, 100, 0)], 1),
+        Err(FinancialErrorV1::Overflow)
+    );
+    assert_eq!(state, before);
+    let mut missing = self::state(bbo());
+    assert!(missing.decide(0, &[], 1).unwrap().commands.is_empty());
+    assert_eq!(missing.output().reason, Some("REFERENCE_DEPTH_UNAVAILABLE"));
+}
+
+#[test]
+fn exact_report_retries_conflict_and_catchup_never_regress_quantities() {
+    let mut value = bbo();
+    value.locus = AlgorithmLocusV1::Client;
+    let mut state = state(value);
+    decide(&mut state, 0, 100);
+    let accepted = notice(&state, 0, 1, OrderReportKindV1::Accepted, 0, 0, 10, 0, 1);
+    state.on_report(&accepted).unwrap();
+    report(&mut state, 0, 3, OrderReportKindV1::Filled, 3, 3, 7, 0, 3);
+    let before = state.clone();
+    state.on_report(&accepted).unwrap();
+    assert_eq!(state, before);
+    let mut conflict = accepted.clone();
+    conflict.reason = Some("CHANGED");
+    assert_eq!(
+        state.on_report(&conflict),
+        Err(FinancialErrorV1::DuplicateConflict)
+    );
+    assert_eq!(state, before);
+    let mut catchup = accepted;
+    catchup.report_id = 2;
+    catchup.available_at = 2;
+    catchup.received_at = 4;
+    state.on_report(&catchup).unwrap();
+    assert_eq!(state.output().filled_count, 3);
+    assert_eq!(state.output().known_at, Some(4));
+}
+
+#[test]
+fn business_place_rejection_keeps_original_terminal_demand() {
+    let mut state = state(bbo());
+    decide(&mut state, 0, 100);
+    let mut rejected = notice(&state, 0, 1, OrderReportKindV1::Rejected, 0, 0, 0, 10, 1);
+    rejected.accepted_count = 0;
+    state.on_report(&rejected).unwrap();
+    assert_eq!(state.output().terminal_unfilled_count, 10);
+    assert_eq!(state.output().status, AlgorithmStatusV1::Incomplete);
+}
+
+#[test]
+fn chase_waits_for_effective_ack_and_rejection_keeps_old_price() {
+    let mut state = state(spec(AlgorithmPolicyV1::Chase {
+        reference: reference(ReferenceResolveV1::Refresh),
+        cadence_ns: 10,
+        max_attempts: 3,
+        max_distance_ticks: 5,
+    }));
+    decide(&mut state, 0, 100);
+    report(
+        &mut state,
+        0,
+        1,
+        OrderReportKindV1::Accepted,
+        0,
+        0,
+        10,
+        0,
+        1,
+    );
+    assert!(matches!(
+        decide(&mut state, 10, 102).commands[0].kind,
+        OrderCommandKindV1::Amend {
+            price_ticks: Some(102),
+            ..
+        }
+    ));
+    assert_eq!(state.output().children[0].accepted_price_ticks, Some(100));
+    assert!(decide(&mut state, 11, 103).commands.is_empty());
+    report(
+        &mut state,
+        0,
+        2,
+        OrderReportKindV1::Rejected,
+        0,
+        0,
+        10,
+        0,
+        12,
+    );
+    assert_eq!(state.output().children[0].accepted_price_ticks, Some(100));
+    decide(&mut state, 20, 103);
+    report(
+        &mut state,
+        0,
+        3,
+        OrderReportKindV1::Amended,
+        0,
+        0,
+        10,
+        0,
+        21,
+    );
+    assert_eq!(state.output().children[0].accepted_price_ticks, Some(103));
+    let stopped = decide(&mut state, 30, 104);
+    assert!(matches!(
+        stopped.commands[0].kind,
+        OrderCommandKindV1::Cancel { .. }
+    ));
+    assert_eq!(state.output().reason, Some("MAXIMUM_ATTEMPTS"));
+    assert!(decide(&mut state, 31, 110).commands.is_empty());
+}
+
+#[test]
+fn chase_distance_never_escalates_to_market() {
+    let mut state = state(spec(AlgorithmPolicyV1::Chase {
+        reference: reference(ReferenceResolveV1::Refresh),
+        cadence_ns: 10,
+        max_attempts: 3,
+        max_distance_ticks: 2,
+    }));
+    decide(&mut state, 0, 100);
+    report(
+        &mut state,
+        0,
+        1,
+        OrderReportKindV1::Accepted,
+        0,
+        0,
+        10,
+        0,
+        1,
+    );
+    let decision = decide(&mut state, 10, 103);
+    assert_eq!(decision.commands.len(), 1);
+    assert!(matches!(
+        decision.commands[0].kind,
+        OrderCommandKindV1::Cancel { order_id: 100 }
+    ));
+    assert_eq!(state.output().reason, Some("MAXIMUM_DISTANCE"));
+}
+
+fn slicing(quote: bool, seed: Option<u64>) -> AlgorithmSpecV1 {
+    let mut spec = spec(AlgorithmPolicyV1::Slicing {
+        reference: None,
+        child_count: if quote { 40 } else { 4 },
+        minimum_child_count: 1,
+        cadence_ns: 10,
+        random_seed: seed,
+        twap: true,
+    });
+    if quote {
+        spec.template.demand = OrderDemandV1::Quote {
+            count: 100,
+            mode: OrderQuoteBudgetModeV1::FeeInclusive,
+        };
+    }
+    spec
+}
+
+#[test]
+fn cancel_pending_and_late_fill_do_not_reuse_slice_budget() {
+    let mut state = state(slicing(false, None));
+    assert_eq!(
+        placed(&decide(&mut state, 0, 100), 0).demand,
+        OrderDemandV1::Lots(4)
+    );
+    report(&mut state, 0, 1, OrderReportKindV1::Accepted, 0, 0, 4, 0, 1);
+    assert!(matches!(
+        decide(&mut state, 10, 100).commands[0].kind,
+        OrderCommandKindV1::Cancel { .. }
+    ));
+    report(&mut state, 0, 2, OrderReportKindV1::Filled, 2, 2, 2, 0, 11);
+    assert!(decide(&mut state, 11, 100).commands.is_empty());
+    assert_eq!(
+        (
+            state.output().filled_count,
+            state.output().pending_count,
+            state.output().unreleased_count
+        ),
+        (2, 2, 6)
+    );
+    report(
+        &mut state,
+        0,
+        3,
+        OrderReportKindV1::Canceled,
+        3,
+        3,
+        0,
+        1,
+        12,
+    );
+    let replacement = decide(&mut state, 12, 100);
+    assert_eq!(placed(&replacement, 0).order_id, 101);
+    assert_eq!(placed(&replacement, 0).demand, OrderDemandV1::Lots(4));
+    assert_eq!(
+        (
+            state.output().filled_count,
+            state.output().pending_count,
+            state.output().unreleased_count
+        ),
+        (3, 4, 3)
+    );
+    assert_eq!(replacement.next_wake_at, Some(100));
+}
+
+#[test]
+fn quote_slices_keep_original_budget_unit_and_actual_lots_separate() {
+    let mut state = state(slicing(true, None));
+    decide(&mut state, 0, 100);
+    report(
+        &mut state,
+        0,
+        1,
+        OrderReportKindV1::Accepted,
+        0,
+        0,
+        40,
+        0,
+        1,
+    );
+    decide(&mut state, 10, 100);
+    report(
+        &mut state,
+        0,
+        2,
+        OrderReportKindV1::Canceled,
+        35,
+        3,
+        0,
+        5,
+        12,
+    );
+    let decision = decide(&mut state, 12, 100);
+    assert_eq!(
+        placed(&decision, 0).demand,
+        OrderDemandV1::Quote {
+            count: 40,
+            mode: OrderQuoteBudgetModeV1::FeeInclusive
+        }
+    );
+    let out = state.output();
+    assert_eq!(
+        (
+            out.filled_count,
+            out.actual_fill_lots,
+            out.pending_count,
+            out.unreleased_count
+        ),
+        (35, 3, 40, 25)
+    );
+    assert_eq!(out.original_target_count, 100);
+    assert_eq!(
+        out.unit,
+        AlgorithmQuantityUnitV1::QuoteCount {
+            mode: OrderQuoteBudgetModeV1::FeeInclusive
+        }
+    );
+}
+
+#[test]
+fn random_size_is_opt_in_seeded_and_bounded() {
+    for (seed, expected) in [(None, 5), (Some(0), 5), (Some(1), 2)] {
+        let mut spec = spec(AlgorithmPolicyV1::Slicing {
+            reference: None,
+            child_count: 5,
+            minimum_child_count: 2,
+            cadence_ns: 10,
+            random_seed: seed,
+            twap: false,
+        });
+        spec.template.demand = OrderDemandV1::Lots(20);
+        let mut state = state(spec);
+        assert_eq!(
+            placed(&decide(&mut state, 0, 100), 0).demand,
+            OrderDemandV1::Lots(expected)
+        );
+    }
+}
+
+#[test]
+fn client_deadline_is_known_incomplete_until_late_terminal_feedback() {
+    let mut spec = bbo();
+    spec.locus = AlgorithmLocusV1::Client;
+    spec.deadline_at = 5;
+    let mut state = state(spec);
+    decide(&mut state, 0, 100);
+    report(&mut state, 0, 1, OrderReportKindV1::Filled, 2, 2, 8, 0, 1);
+    let cancel = decide(&mut state, 5, 100);
+    assert_eq!(cancel.commands.len(), 1);
+    assert_eq!(
+        (
+            state.output().pending_count,
+            state.output().terminal_unfilled_count
+        ),
+        (8, 0)
+    );
+    assert_eq!(state.output().knowledge, AlgorithmKnowledgeV1::ActorKnown);
+    assert!(decide(&mut state, 6, 100).commands.is_empty());
+    report(&mut state, 0, 2, OrderReportKindV1::Canceled, 3, 3, 0, 7, 8);
+    assert_eq!(
+        (
+            state.output().filled_count,
+            state.output().terminal_unfilled_count
+        ),
+        (3, 7)
+    );
+    assert_eq!(state.output().status, AlgorithmStatusV1::Incomplete);
+}
+
+#[test]
+fn fill_oco_partial_tp_then_stop_never_cancels_or_borrows_before_fill() {
+    let mut state = state(bracket(
+        OcoCancelV1::Fill,
+        ProtectionActivationV1::PartialFill,
+    ));
+    decide(&mut state, 0, 100);
+    report(&mut state, 0, 1, OrderReportKindV1::Filled, 10, 10, 0, 0, 1);
+    state.on_observation(TriggerSourceV1::Last, 110, 2).unwrap();
+    let tp = decide(&mut state, 2, 100);
+    assert_eq!(placed(&tp, 0).demand, OrderDemandV1::Lots(4));
+    assert!(placed(&tp, 0).reduce_only);
+    report(&mut state, 1, 2, OrderReportKindV1::Filled, 2, 2, 2, 0, 3);
+    state.on_observation(TriggerSourceV1::Last, 90, 4).unwrap();
+    let stop = decide(&mut state, 4, 100);
+    assert_eq!(stop.commands.len(), 1);
+    assert_eq!(placed(&stop, 0).demand, OrderDemandV1::Lots(6));
+    assert_eq!(
+        placed(&stop, 0).style,
+        OrderStyleV1::Limit { price_ticks: 94 }
+    );
+    assert_eq!(state.output().pending_protection_lots, 2);
+    report(&mut state, 2, 3, OrderReportKindV1::Filled, 3, 3, 3, 0, 5);
+    let oco = decide(&mut state, 5, 100);
+    assert_eq!(oco.commands.len(), 1);
+    assert!(matches!(
+        oco.commands[0].kind,
+        OrderCommandKindV1::Cancel { order_id: 101 }
+    ));
+    assert_eq!(
+        state.output().children[1].cancel_cause,
+        Some(AlgorithmCancelCauseV1::OcoFill)
+    );
+    report(&mut state, 1, 4, OrderReportKindV1::Canceled, 3, 3, 0, 1, 6);
+    let replacement = decide(&mut state, 6, 100);
+    assert_eq!(placed(&replacement, 0).demand, OrderDemandV1::Lots(1));
+    let out = state.output();
+    assert_eq!(
+        (
+            out.exit_fill_lots,
+            out.exit_committed_lots,
+            out.open_protection_lots
+        ),
+        (6, 4, 4)
+    );
+}
+
+#[test]
+fn fully_committed_tp_leaves_stop_waiting_not_fabricated_protection() {
+    let mut state = state(bracket(
+        OcoCancelV1::Fill,
+        ProtectionActivationV1::PartialFill,
+    ));
+    decide(&mut state, 0, 100);
+    report(&mut state, 0, 1, OrderReportKindV1::Filled, 10, 10, 0, 0, 1);
+    state.on_observation(TriggerSourceV1::Last, 120, 2).unwrap();
+    assert_eq!(decide(&mut state, 2, 100).commands.len(), 2);
+    state.on_observation(TriggerSourceV1::Last, 90, 3).unwrap();
+    assert!(decide(&mut state, 3, 100).commands.is_empty());
+    assert_eq!(
+        (
+            state.output().pending_protection_lots,
+            state.output().exit_fill_lots
+        ),
+        (10, 0)
+    );
+    assert!(
+        state
+            .output()
+            .children
+            .iter()
+            .all(|child| child.cancel_cause.is_none())
+    );
+}
+
+#[test]
+fn trigger_oco_rearms_remaining_stop_after_partial_tp_actual_knowledge() {
+    let mut state = state(bracket(
+        OcoCancelV1::Trigger,
+        ProtectionActivationV1::PartialFill,
+    ));
+    decide(&mut state, 0, 100);
+    report(&mut state, 0, 1, OrderReportKindV1::Filled, 10, 10, 0, 0, 1);
+    state.on_observation(TriggerSourceV1::Last, 110, 2).unwrap();
+    decide(&mut state, 2, 100);
+    report(&mut state, 1, 2, OrderReportKindV1::Filled, 2, 2, 2, 0, 3);
+    assert_eq!(state.output().protection_revision, 1);
+    state.on_observation(TriggerSourceV1::Last, 90, 4).unwrap();
+    let stop = decide(&mut state, 4, 100);
+    assert_eq!(placed(&stop, 0).demand, OrderDemandV1::Lots(6));
+    assert!(state.output().stop_triggered);
+    assert_eq!(
+        state.output().children[1].cancel_cause,
+        Some(AlgorithmCancelCauseV1::OcoTrigger)
+    );
+}
+
+#[test]
+fn prior_known_price_triggers_only_when_partial_entry_becomes_known() {
+    let mut state = state(bracket(
+        OcoCancelV1::Fill,
+        ProtectionActivationV1::PartialFill,
+    ));
+    decide(&mut state, 0, 100);
+    state.on_observation(TriggerSourceV1::Last, 90, 1).unwrap();
+    assert!(!state.output().stop_triggered);
+    report(&mut state, 0, 1, OrderReportKindV1::Filled, 3, 3, 7, 0, 5);
+    assert!(state.output().stop_triggered);
+    let decision = decide(&mut state, 5, 100);
+    assert_eq!(placed(&decision, 0).demand, OrderDemandV1::Lots(3));
+    assert!(state.output().trace.iter().any(|row| row.at == 5
+        && matches!(
+            row.kind,
+            AlgorithmTraceKindV1::ProtectionEvaluation {
+                observed_at: 1,
+                price_ticks: 90,
+                ..
+            }
+        )));
+}
+
+#[test]
+fn activation_variants_never_protect_unfilled_entry_quantity() {
+    for activation in [
+        ProtectionActivationV1::FullFill,
+        ProtectionActivationV1::ParentTerminalWithFill,
+    ] {
+        let mut state = state(bracket(OcoCancelV1::Fill, activation));
+        decide(&mut state, 0, 100);
+        report(&mut state, 0, 1, OrderReportKindV1::Filled, 3, 3, 7, 0, 1);
+        state.on_observation(TriggerSourceV1::Last, 90, 2).unwrap();
+        assert!(!state.output().protection_activated);
+        report(&mut state, 0, 2, OrderReportKindV1::Canceled, 3, 3, 0, 7, 3);
+        assert_eq!(
+            state.output().protection_activated,
+            activation == ProtectionActivationV1::ParentTerminalWithFill
+        );
+        let decision = decide(&mut state, 3, 100);
+        if activation == ProtectionActivationV1::ParentTerminalWithFill {
+            assert_eq!(placed(&decision, 0).demand, OrderDemandV1::Lots(3));
+        } else {
+            assert!(decision.commands.is_empty());
+        }
+    }
+}
+
+#[test]
+fn ordered_trailing_selected_source_and_gap_trigger_do_not_invent_a_fill() {
+    let mut state = state(spec(AlgorithmPolicyV1::Trailing {
+        source: TriggerSourceV1::Last,
+        activation_ticks: Some(105),
+        distance: TrailingDistanceV1::Ticks(5),
+        stop_limit_offset_ticks: Some(2),
+    }));
+    decide(&mut state, 0, 100);
+    report(&mut state, 0, 1, OrderReportKindV1::Filled, 10, 10, 0, 0, 1);
+    state.on_observation(TriggerSourceV1::Last, 110, 2).unwrap();
+    state
+        .on_observation(TriggerSourceV1::Index, 200, 3)
+        .unwrap();
+    assert_eq!(
+        (
+            state.output().trailing_extreme_ticks,
+            state.output().trailing_stop_ticks
+        ),
+        (Some(110), Some(105))
+    );
+    state.on_observation(TriggerSourceV1::Last, 90, 4).unwrap();
+    let child = decide(&mut state, 4, 100);
+    assert_eq!(
+        placed(&child, 0).style,
+        OrderStyleV1::Limit { price_ticks: 103 }
+    );
+    assert_eq!(
+        (
+            state.output().exit_fill_lots,
+            state.output().open_protection_lots
+        ),
+        (0, 10)
+    );
+    let before = state.clone();
+    assert!(state.on_observation(TriggerSourceV1::Last, 120, 3).is_err());
+    assert_eq!(state, before);
+}
+
+#[test]
+fn trailing_can_activate_from_a_price_known_before_fill_receipt() {
+    let mut state = state(spec(AlgorithmPolicyV1::Trailing {
+        source: TriggerSourceV1::Mark,
+        activation_ticks: None,
+        distance: TrailingDistanceV1::Ppm(100_000),
+        stop_limit_offset_ticks: None,
+    }));
+    decide(&mut state, 0, 100);
+    state.on_observation(TriggerSourceV1::Mark, 111, 1).unwrap();
+    report(&mut state, 0, 1, OrderReportKindV1::Filled, 3, 3, 7, 0, 5);
+    assert_eq!(
+        (
+            state.output().trailing_extreme_ticks,
+            state.output().trailing_stop_ticks
+        ),
+        (Some(111), Some(99))
+    );
+    assert!(!state.output().stop_triggered);
+}
+
+#[test]
+fn audit_suppression_and_bounded_trace_do_not_change_report_identity() {
+    let mut state = state(bbo());
+    state.set_audit(false);
+    decide(&mut state, 0, 100);
+    let report = notice(&state, 0, 1, OrderReportKindV1::Accepted, 0, 0, 10, 0, 1);
+    state.on_report(&report).unwrap();
+    let before = state.clone();
+    state.on_report(&report).unwrap();
+    assert_eq!(state, before);
+    assert!(state.output().trace.is_empty());
+    assert!(!state.output().audit_enabled);
+    let mut spec = bbo();
+    spec.maximum_actions = 2;
+    let mut bounded = self::state(spec);
+    for at in 0..100 {
+        bounded
+            .on_observation(TriggerSourceV1::Last, 100, at)
+            .unwrap();
+    }
+    assert_eq!(
+        (bounded.output().trace.len(), bounded.output().trace_dropped),
+        (48, 52)
+    );
+}
+
+#[test]
+fn preflight_signed_time_id_ranges_and_unsupported_quote_protection() {
+    let mut signed = bbo();
+    signed.starts_at = -20;
+    signed.submit_at = -10;
+    signed.deadline_at = -1;
+    let mut signed = state(signed);
+    assert_eq!(placed(&decide(&mut signed, -10, 100), 0).order_id, 100);
+    assert_eq!(signed.output().known_at, Some(-10));
+    for base in [i64::MAX as u64, u64::MAX] {
+        let mut invalid = bbo();
+        invalid.command_id_base = base;
+        assert!(AlgorithmStateV1::new(invalid).is_err());
+    }
+    let mut invalid = bbo();
+    invalid.maximum_actions = 1;
+    assert!(AlgorithmStateV1::new(invalid).is_err());
+    let mut invalid = bracket(OcoCancelV1::Fill, ProtectionActivationV1::PartialFill);
+    invalid.template.demand = OrderDemandV1::Quote {
+        count: 100,
+        mode: OrderQuoteBudgetModeV1::TradeNotional,
+    };
+    assert!(AlgorithmStateV1::new(invalid).is_err());
+}

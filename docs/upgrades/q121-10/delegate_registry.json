@@ -5,8 +5,15 @@
     {
       "id": "01a1b086-10a7-76f0-86a7-8552f0d078ff",
       "status": "CLOSED",
-      "scope": "Read-only source inventory; author one inventory document only",
-      "write_scope": ["docs/upgrades/q121-10/source-inventory.md"],
+      "scope": "Inventory completed; resumed for disjoint Python cold policy records/tests, MAIN executes",
+      "write_scope": ["src/quantbt/core/order_algorithms.py", "tests/algorithms_q12110/test_q12110_contracts.py"],
+      "tests_builds_imports_network_allowed": false
+    },
+    {
+      "id": "01a1b090-5fa7-7fb3-9fe7-8f3352026a9b",
+      "status": "CLOSED",
+      "scope": "Pure Rust bounded parent controller and exact oracle sources; MAIN executes",
+      "write_scope": ["rust/crates/quantbt-engine/src/orders/algorithms_v1", "rust/crates/quantbt-engine/src/orders/mod.rs"],
       "tests_builds_imports_network_allowed": false
     }
   ]
