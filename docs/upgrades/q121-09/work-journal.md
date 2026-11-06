@@ -61,3 +61,36 @@ priority, source ordering ambiguity, inherited clocks, explicit finite-volume
 participation and causal versus bar-conditional feedback. No default rate/path,
 impact fit, expected-value oracle or model is activated. These documents make
 the pending owner choice concrete; they do not substitute for that choice.
+
+## Owner Resume And Acquisition Amendment - 2026-11-06, Asia/Saigon
+
+Owner explicitly answered "Duyet contract khuyen nghi" and authorized downloading
+a small public slice, deleting it after use. This resolves the contract/data-path
+decision blocker; actual network/integrity/observed proof remains unperformed.
+The versioned clip overlay, conservative FIFO, gap/reset, explicit participation/
+path and no-future-observation contract is admitted before new outcomes. No
+legacy default changes or live calibration claim follows. Acquisition is limited
+to60seconds/8MiB/three bounded attempts, public market endpoints with no credentials.
+Raw scratch is registered for terminal cleanup; source hashes/provenance/quality,
+actual proof results and necessary compact public witness facts remain retained.
+No private account, collector service, remote CI, release or phase10 is authorized.
+## 2026-11-06 Asia/Saigon - Implementation And First Oracle Checkpoint
+
+- Owner-approved09 proceeds after closed07/08. Three author-only delegates are
+  terminal/closed; MAIN is the only build/test/network owner under the shared
+  inode-preserving flock. No new environment, dependency or private alpha run.
+- Parser83tests PASS; actual public slice attempt001 retained DNS failure.
+  Authorized network attempt002 captured297,831bytes over14.11seconds:134depth
+  messages and209trades. Offline normalization admits130depth updates/3,815rows,
+  four stale messages, contiguous source chain and ten supported levels per side.
+  This is taker-source admission, NOT financial/queue/impact calibration PASS.
+- Rust initial compile/type/import failures retained; the ordered-duplicate
+  update oracle was aligned with the cold ordered-update contract, while
+  duplicate snapshot levels still reject. No threshold or money oracle changed.
+- `rust-unit-004`:304/304library tests PASS, zero ignored; same-journal sequential
+  price/basis observations and bounded book/queue/cursor rollback included.
+  `python-contracts-001`:406cold/parser tests PASS. Source manifests and all
+  failed receipts remain in the ignored attempt lane. Public FFI integration,
+  actual-slice financial proof, size/cost measurements and cleanup remain open.
+- A bare `python` formatting invocation was unavailable; no files changed in
+  that invocation. Scoped formatting used the existing absolute tooling Python.

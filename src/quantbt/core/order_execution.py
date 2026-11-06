@@ -18,6 +18,7 @@ from typing import Literal, TYPE_CHECKING
 from ..contracts.numeric import validate_rate
 
 if TYPE_CHECKING:
+    from .liquidity_execution import LiquidityExecutionBundle
     from .risk import RiskRequest
     from .order_execution_rules import OrderExecutionFeeProfile, OrderExecutionDefinition
 
@@ -342,10 +343,19 @@ class OrderExecutionBundle:
     initial_risk: RiskRequest | None = None
     fee_profiles: tuple[OrderExecutionFeeProfile, ...] = ()
     definition_events: tuple[OrderExecutionDefinition, ...] = ()
+    liquidity_bundle: LiquidityExecutionBundle | None = None
     schema_version: int = field(default=1, init=False)
 
     def __post_init__(self) -> None:
         from .order_execution_rules import OrderExecutionFeeProfile, OrderExecutionDefinition
+        from .liquidity_execution import LiquidityExecutionBundle
+        liquidity_events = ()
+        if self.liquidity_bundle is not None:
+            if not isinstance(self.liquidity_bundle, LiquidityExecutionBundle):
+                raise TypeError("liquidity_bundle must be a LiquidityExecutionBundle")
+            if self.opportunities:
+                raise ValueError("liquidity_bundle cannot mix with legacy opportunities")
+            liquidity_events = self.liquidity_bundle.events
         _tuple(self.fee_profiles, "fee_profiles", OrderExecutionFeeProfile, 16)
         _tuple(self.definition_events, "definition_events", OrderExecutionDefinition, 4096)
         _integer(self.maximum_events, "maximum_events", 1, 1_000_000)
@@ -365,11 +375,13 @@ class OrderExecutionBundle:
         _tuple(self.scheduled_commands, "scheduled_commands", OrderExecutionScheduledCommand)
         _tuple(self.opportunities, "opportunities", OrderExecutionOpportunity)
         _tuple(self.decision_times, "decision_times", int)
-        if 1 + len(self.fee_profiles) + len(self.definition_events) + len(self.scheduled_commands) + len(self.opportunities) + len(self.decision_times) > self.maximum_events:
+        if 1 + (self.liquidity_bundle is not None) + len(liquidity_events) + len(self.fee_profiles) + len(self.definition_events) + len(self.scheduled_commands) + len(self.opportunities) + len(self.decision_times) > self.maximum_events:
             raise ValueError("order inputs exceed maximum_events before generated events")
         _integer(self.started_at, "started_at", _I64_MIN, _I64_MAX)
         for instant in self.decision_times:
             _integer(instant, "decision_times item", self.started_at, _I64_MAX)
-        for events in (self.scheduled_commands, self.opportunities, self.definition_events):
+        if any(event.symbol not in {item.symbol for item in self.instruments} for event in liquidity_events):
+            raise ValueError("liquidity event symbol must bind an order instrument")
+        for events in (self.scheduled_commands, self.opportunities, self.definition_events, liquidity_events):
             if any(event.available_at < self.started_at for event in events):
                 raise ValueError("event available_at must not precede started_at")

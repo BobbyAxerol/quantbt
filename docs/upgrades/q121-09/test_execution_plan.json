@@ -1,11 +1,11 @@
 {
   "schema": "quantbt.q12109.test_execution_plan.v1",
-  "status": "PREFLIGHT_REGISTERED_MODEL_EXPECTATIONS_NOT_FROZEN",
+  "status": "OWNER_CONTRACT_APPROVED_IMPLEMENTATION_ADMITTED",
   "approved_sequence": "Q12107 -> Q12108 -> Q12109; no Q12110",
   "approved_base_sha": "7e5c38d",
-  "execution_allowed_now": ["read-only source/data inventory", "bounded hash/JSON/docs admission checks"],
-  "execution_not_yet_admitted": ["financial/model expected-value tests before owner semantics freeze", "native build", "observed-data claim without admitted pack"],
-  "limits": {"cpu_threads": 1, "concurrent_build_or_test_owners": 1, "working_rss_bytes": 2147483648, "scratch_bytes": 4294967296, "retained_bytes": 67108864, "disk_reserve_bytes": 5368709120, "suite_timeout_seconds": 900, "network": false, "new_environments": 0, "optimizer_or_private_alpha_runs": 0},
+  "execution_allowed_now": ["scoped Q12109 implementation/oracles/regression/public proof", "one-owner offline native build when source changes require it", "bounded credential-free public market slice download explicitly approved by owner"],
+  "execution_not_yet_admitted": ["remote CI/push/merge/release", "private account or trading API", "observed/calibrated claim without actual evidence", "Q12110"],
+  "limits": {"cpu_threads": 1, "concurrent_build_or_test_owners": 1, "working_rss_bytes": 2147483648, "scratch_bytes": 4294967296, "retained_bytes": 67108864, "disk_reserve_bytes": 5368709120, "suite_timeout_seconds": 900, "network": "ONE_SMALL_PUBLIC_MARKET_SLICE_ONLY", "new_environments": 0, "optimizer_or_private_alpha_runs": 0},
   "scratch_inventory": [
     ".maturin/q121-09/attempt-001/scratch/cargo",
     ".maturin/q121-09/attempt-001/scratch/pytest",
@@ -14,11 +14,13 @@
     ".maturin/q121-09/attempt-001/scratch/native-import",
     ".maturin/q121-09/attempt-001/scratch/native-import-v2",
     ".maturin/q121-09/attempt-001/scratch/native-import-v3",
-    ".maturin/q121-09/attempt-001/scratch/native-import-v4"
+    ".maturin/q121-09/attempt-001/scratch/native-import-v4",
+    ".maturin/q121-09/attempt-001/scratch/observed-raw"
   ],
-  "scratch_status": "NOT_CREATED_BY_PREFLIGHT",
+  "scratch_status": "REGISTERED_BEFORE_IMPLEMENTATION_RUNS",
   "owner_lock": ".maturin/q121-runtime-owner.lock",
-  "owner_decisions_required": ["replenishment and absolute/delta reconciliation", "reset/gap/duplicate and queue priority rules", "bar path/participation/impact/fit-cutoff assumptions"],
+  "owner_approval": {"received_local_date": "2026-11-06 Asia/Saigon", "contract": "Duyet contract khuyen nghi: shared run liquidity, no duplicate refill, sequence/gap/reset, conservative FIFO, explicit synthetic path/participation and no future observations", "data": "Owner authorizes downloading a small public slice and deleting it after use", "new_scientific_defaults": false},
+  "download_budget": {"maximum_raw_bytes": 8388608, "maximum_duration_seconds": 60, "maximum_attempts": 3, "credentials": false, "private_endpoints": false, "cleanup": "Exact acquired raw/scratch only after proof; retain checksums/provenance/quality/results and necessary compact public proof facts, not an unused archive"},
   "planned_ladder_after_freeze": ["independent tiny quantity/cost/book oracle", "Rust shared-owner and rollback tests", "public-route actual replay and causal mutations", "bounded size and fidelity comparisons", "affected regression and host-verified cleanup"],
   "numeric_contract": "Exact price ticks, lot/amount counts and identities; declared analytic tolerance only, no silent float ID/lot conversion",
   "observed_pack_admission": "NOT_ADMITTED_FROM_EXISTING_HANDOFFS",

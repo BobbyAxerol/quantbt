@@ -1,7 +1,9 @@
 # Q121-09 Proposed Liquidity Reconciliation Contract
 
-**Status: PROPOSED / OWNER_FREEZE_PENDING / NOT_IMPLEMENTED_OR_TESTED.**
-This is a decision document, not approved runtime behavior or a passing oracle.
+**Status: OWNER_CONTRACT_APPROVED / IMPLEMENTATION_PENDING / NOT_TESTED.**
+Owner approved the recommended shared-liquidity/sequence/gap/reset/model contract
+on2026-11-06 Asia/Saigon. Versioned details below register its implementation
+before outcomes; this approval is not a passing runtime oracle.
 It elaborates W01/W03 of [phase09](../../../upgrade/implement.md#q121-09).
 The [source inventory](source-integration-inventory.md) describes what exists.
 
@@ -24,7 +26,7 @@ instrument definition. Unknown depth is not infinite capacity or observed zero.
 
 ## Recommended Versioned Overlay Policy
 
-Proposed policy name: `displayed_overlay_clip_v1`; not a registered public enum.
+Versioned implementation policy: `displayed_overlay_clip_v1`; not a venue enum.
 
 1. Normalize an eligible absolute update to `D_new`; a genuine delta first
    computes `D_new = D_old + delta` in exact arithmetic. Negative result is an
@@ -44,8 +46,7 @@ unit. It is a declared approximation, not hidden-order reconstruction. A stricte
 persistent-consumption-until-reset policy is a different possible model, with
 more starvation; it must not be silently substituted after results are seen.
 
-No numerical expected traces are frozen by this draft. After owner approval,
-independent small-book oracles must exercise unchanged snapshots, increases,
+Independent small-book oracles will now register and exercise unchanged snapshots, increases,
 decreases below the overlay, delete/re-add, partial fills and failed precommit.
 
 ## Identity, Sequence, Gaps And Reset
@@ -121,6 +122,6 @@ No chart/report calculates an alternative cash account.
 
 ## Approval And Evidence Boundary
 
-The owner must approve this policy or select another before dependent tests or
-evaluations. Implementation, contract-conformance, observed-data integration and
+The recommended contract is owner-approved; any different scientific policy
+still needs explicit version/review. Implementation, contract-conformance, observed-data integration and
 empirical calibration are four separate statuses. No current09 gate is PASS.

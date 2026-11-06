@@ -79,6 +79,40 @@ impl FinancialPreviewV1 {
 }
 
 impl FinancialAccountV1 {
+    pub(crate) fn staged_effects(
+        &self,
+        previous_balances: &std::collections::BTreeMap<BalanceKeyV1, NativeBalanceV1>,
+        previous_positions: &std::collections::BTreeMap<PositionKeyV1, FinancialPositionV1>,
+        journal: &super::transaction::FinancialJournalV1,
+    ) -> FinancialEffectsV1 {
+        FinancialEffectsV1 {
+            balances: journal
+                .balances
+                .iter()
+                .filter_map(|(&key, &after)| {
+                    let before = previous_balances
+                        .get(&key)
+                        .or_else(|| self.state.balances.get(&key))
+                        .copied()
+                        .unwrap_or_default();
+                    (before != after).then_some(FinancialBalanceEffectV1 { key, before, after })
+                })
+                .collect(),
+            positions: journal
+                .positions
+                .iter()
+                .filter_map(|(&key, &after)| {
+                    let before = previous_positions
+                        .get(&key)
+                        .or_else(|| self.state.positions.get(&key))
+                        .copied()
+                        .unwrap_or_default();
+                    (before != after).then_some(FinancialPositionEffectV1 { key, before, after })
+                })
+                .collect(),
+        }
+    }
+
     /// Return observable effects only after the same financial transaction has
     /// committed successfully. A rejected preview cannot emit phantom feedback.
     pub fn commit_observed(

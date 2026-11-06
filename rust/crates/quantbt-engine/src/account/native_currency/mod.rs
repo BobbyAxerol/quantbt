@@ -10,9 +10,12 @@ mod transaction;
 mod types;
 mod valuation;
 
-pub use replay::*;
 pub use effects::*;
+pub(crate) use product_operations::product_position_delta;
+pub use replay::*;
 pub use transaction::*;
 pub use types::*;
 pub use valuation::*;
-pub(crate) use product_operations::product_position_delta;
+
+#[cfg(test)]
+mod observed_preview_tests;

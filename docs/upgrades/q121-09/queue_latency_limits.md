@@ -1,7 +1,8 @@
 # Q121-09 Proposed Queue, Latency And Bar Limits
 
-**Status: PROPOSED / OWNER_FREEZE_PENDING / TESTS_NOT_RUN.**
-No settings here change the runtime/default. This accompanies the proposed
+**Status: OWNER_CONTRACT_APPROVED / IMPLEMENTATION_PENDING / TESTS_NOT_RUN.**
+Owner approved the recommended contract on2026-11-06 Asia/Saigon. No settings
+here change the legacy default. This accompanies the versioned
 [replenishment contract](liquidity_replenishment_contract.md).
 
 ## Conservative Queue Proposal
@@ -53,7 +54,7 @@ on final OHLC is `BAR_CONDITIONAL`, even if its event objects have timestamps;
 a genuinely causal synthetic generator must be independent of unseen source
 suffixes and pass the corresponding mutation tests. Do not choose high-first
 versus low-first after seeing which benefits the strategy. No default path or
-participation number is frozen by this draft.
+participation number is silently selected; each new profile must declare it.
 
 Joint-factor/basis scenarios must declare shared shocks and actual leg signs;
 independent high/low extrema remain stress bounds, not simultaneous realized

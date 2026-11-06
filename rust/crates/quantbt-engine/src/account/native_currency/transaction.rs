@@ -85,7 +85,8 @@ impl FinancialAccountV1 {
             if instrument.settlement.0 as usize >= plan.currencies.len()
                 || decimal_float(instrument.multiplier)? <= 0.0
                 || (instrument.product == FinancialProductV1::Inverse
-                    && instrument.price_domain != quantbt_domain::quantity_contract::PriceDomain::Positive)
+                    && instrument.price_domain
+                        != quantbt_domain::quantity_contract::PriceDomain::Positive)
                 || matches!(
                     instrument.price_domain,
                     quantbt_domain::quantity_contract::PriceDomain::Bounded
@@ -162,6 +163,33 @@ impl FinancialAccountV1 {
         mode: FinancialAdmissionV1,
         fault: FinancialFaultV1,
     ) -> FinancialResult<FinancialPreviewV1> {
+        self.preview_batch_inner(operations, mode, fault, None)
+    }
+
+    /// Observe authoritative per-operation deltas in this same uncommitted
+    /// journal. Failure drops the preview; nothing is published or posted.
+    pub(crate) fn preview_batch_observed(
+        &self,
+        operations: &[FinancialOperationV1],
+        mode: FinancialAdmissionV1,
+        fault: FinancialFaultV1,
+        observer: &mut dyn FnMut(
+            &FinancialOperationV1,
+            super::FinancialEffectsV1,
+        ) -> FinancialResult<()>,
+    ) -> FinancialResult<FinancialPreviewV1> {
+        self.preview_batch_inner(operations, mode, fault, Some(observer))
+    }
+
+    fn preview_batch_inner(
+        &self,
+        operations: &[FinancialOperationV1],
+        mode: FinancialAdmissionV1,
+        fault: FinancialFaultV1,
+        mut observer: Option<
+            &mut dyn FnMut(&FinancialOperationV1, super::FinancialEffectsV1) -> FinancialResult<()>,
+        >,
+    ) -> FinancialResult<FinancialPreviewV1> {
         if self.poisoned {
             return Err(FinancialErrorV1::Poisoned);
         }
@@ -216,9 +244,18 @@ impl FinancialAccountV1 {
             if fault == FinancialFaultV1::AfterValidate {
                 return Err(FinancialErrorV1::InjectedPrecommit);
             }
+            let before = observer
+                .as_ref()
+                .map(|_| (journal.balances.clone(), journal.positions.clone()));
             self.stage_operation(&mut journal, operation, mode)?;
             if fault == FinancialFaultV1::AfterPostings {
                 return Err(FinancialErrorV1::InjectedPrecommit);
+            }
+            if let (Some(observe), Some((balances, positions))) = (observer.as_mut(), before) {
+                observe(
+                    operation,
+                    self.staged_effects(&balances, &positions, &journal),
+                )?;
             }
             journal.operations.push(operation.clone());
             frontier = Some(operation.available_at);
@@ -331,7 +368,9 @@ impl FinancialAccountV1 {
     /// In-process financial checkpoint only. A fresh owner prevents committing
     /// a preview from the original into the restored account (including ABA).
     pub fn fork_checkpoint(&self) -> FinancialResult<Self> {
-        if self.poisoned { return Err(FinancialErrorV1::Poisoned); }
+        if self.poisoned {
+            return Err(FinancialErrorV1::Poisoned);
+        }
         let mut copy = Self::new(Arc::clone(&self.plan), self.opening.clone(), self.retention)?;
         copy.state = self.state.clone();
         copy.history = self.history.clone();
