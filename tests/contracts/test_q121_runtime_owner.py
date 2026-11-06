@@ -11,6 +11,8 @@ import selectors
 import signal
 import subprocess
 import sys
+import threading
+from queue import Queue
 
 import pytest
 
@@ -253,3 +255,24 @@ def test_child_descriptor_keeps_owner_until_child_reaped(owner, tmp_path):
         if child is not None:
             child.communicate(input=b"x", timeout=TIMEOUT)
     assert _attempt(path, "q121-08").returncode == 0
+
+
+def test_resource_owner_includes_children_spawned_from_nonleader_thread(monkeypatch):
+    monkeypatch.syspath_prepend(str(OWNER_PATH.parents[2]))
+    from tools.q121_runtime.qualify import descendants
+    ready = Queue()
+    def launch():
+        process = subprocess.Popen([sys.executable, "-I", "-c", "import sys; sys.stdin.read(1)"], stdin=subprocess.PIPE)
+        ready.put(process)
+        process.wait(timeout=TIMEOUT)
+    thread = threading.Thread(target=launch)
+    thread.start()
+    process = ready.get(timeout=TIMEOUT)
+    try:
+        leader_children = Path(f"/proc/{os.getpid()}/task/{os.getpid()}/children").read_text().split()
+        assert str(process.pid) not in leader_children
+        assert process.pid in descendants(os.getpid())
+    finally:
+        process.communicate(input=b"x", timeout=TIMEOUT)
+        thread.join(timeout=TIMEOUT)
+    assert not thread.is_alive()

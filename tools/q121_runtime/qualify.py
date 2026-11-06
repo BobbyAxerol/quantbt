@@ -49,7 +49,13 @@ def descendants(pid):
             continue
         found.add(current)
         try:
-            pending.extend(map(int, Path(f"/proc/{current}/task/{current}/children").read_text().split()))
+            # Cargo and other threaded owners can spawn from non-leader tasks.
+            # Linux exposes children per task, not only under task/<pid>.
+            for task in Path(f"/proc/{current}/task").iterdir():
+                try:
+                    pending.extend(map(int, (task / "children").read_text().split()))
+                except (FileNotFoundError, ProcessLookupError):
+                    pass
         except (FileNotFoundError, ProcessLookupError):
             pass
     return found
