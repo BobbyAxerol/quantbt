@@ -1,0 +1,7 @@
+{
+  "schema": "quantbt.q12108.delegates.v1",
+  "main_is_sole_build_test_owner": true,
+  "delegates": [
+    {"id": "01a1aee1-b3fe-7f22-aaed-135ea16cc390", "role": "read-only actual-source/architecture/public-route review", "status": "ACTIVE", "build_test_permission": false}
+  ]
+}

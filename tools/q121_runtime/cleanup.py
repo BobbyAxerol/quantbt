@@ -26,7 +26,7 @@ def save(path, value):
 
 def protected():
     names = subprocess.check_output(["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z", "--",
-        "src", "rust", "tests/contracts", "tests/native_event", "tests/accounting_q12104", "tests/carry_q12105", "tests/products_q12106", "tests/risk_q12107", "tests/options", "tests/test_q12105_funding_clock.py", "tools/q121_runtime", "AGENTS.md", "pyproject.toml", "uv.lock"], cwd=ROOT).decode().split("\0")
+        "src", "rust", "tests/contracts", "tests/native_event", "tests/accounting_q12104", "tests/carry_q12105", "tests/products_q12106", "tests/risk_q12107", "tests/orders_q12108", "tests/options", "tests/test_q12105_funding_clock.py", "tools/q121_runtime", "AGENTS.md", "pyproject.toml", "uv.lock"], cwd=ROOT).decode().split("\0")
     paths = {ROOT/name for name in names if name and (ROOT/name).is_file()}
     paths.update(path for path in LANE.rglob("*") if path.is_file() and not path.is_relative_to(LANE/"scratch"))
     paths.update(ROOT/path for path in (
@@ -67,13 +67,13 @@ def host_owners(roots):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--execute", action="store_true")
-    parser.add_argument("--phase", choices=("q121-03", "q121-04", "q121-05", "q121-06", "q121-07"), default="q121-03")
+    parser.add_argument("--phase", choices=("q121-03", "q121-04", "q121-05", "q121-06", "q121-07", "q121-08"), default="q121-03")
     args = parser.parse_args()
     global LANE
     LANE = ROOT / ".maturin" / args.phase / "attempt-001"
     delegates = None
-    if args.phase == "q121-07":
-        registry = json.loads((ROOT/"docs/upgrades/q121-07/delegate_registry.json").read_text())
+    if args.phase in {"q121-07", "q121-08"}:
+        registry = json.loads((ROOT/"docs/upgrades"/args.phase/"delegate_registry.json").read_text())
         if any(row["status"] != "CLOSED" for row in registry["delegates"]):
             raise ValueError("phase delegates must be terminal and closed before cleanup")
         delegates = [row["id"] for row in registry["delegates"]]

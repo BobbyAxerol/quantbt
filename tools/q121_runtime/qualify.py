@@ -29,7 +29,7 @@ def digest(path):
 
 def pins(rust_only=False, tools_only=False):
     scope = (["tools/q121_runtime", "tests/contracts/test_q121_runtime_owner.py"] if tools_only else
-        ["rust"] if rust_only else ["rust", "src", "tests/native_event", "tests/contracts", "tests/accounting_q12104", "tests/carry_q12105", "tests/products_q12106", "tests/risk_q12107", "tests/options", "tests/test_q12105_funding_clock.py", "tools/q121_runtime"])
+        ["rust"] if rust_only else ["rust", "src", "tests/native_event", "tests/contracts", "tests/accounting_q12104", "tests/carry_q12105", "tests/products_q12106", "tests/risk_q12107", "tests/orders_q12108", "tests/options", "tests/test_q12105_funding_clock.py", "tools/q121_runtime"])
     names = subprocess.check_output(["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z",
         "--", *scope], cwd=ROOT).decode().split("\0")
     return {name: digest(ROOT / name) for name in sorted(set(names)) if name and (ROOT / name).is_file()}
@@ -90,7 +90,7 @@ def scratch_bytes(root):
 def run(lock_fd):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--name", required=True)
-    parser.add_argument("--phase", choices=("q121-03", "q121-04", "q121-05", "q121-06", "q121-07"), default="q121-03")
+    parser.add_argument("--phase", choices=("q121-03", "q121-04", "q121-05", "q121-06", "q121-07", "q121-08"), default="q121-03")
     parser.add_argument("--timeout", type=int, default=900)
     parser.add_argument("--candidate", action="store_true")
     parser.add_argument("--candidate-revision", type=int, choices=(1,2,3,4), default=1)

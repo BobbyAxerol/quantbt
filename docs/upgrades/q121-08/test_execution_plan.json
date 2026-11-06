@@ -1,0 +1,18 @@
+{
+  "schema": "quantbt.q12108.test_execution_plan.v1",
+  "status": "REGISTERED_BEFORE_EXECUTION",
+  "approval": "Sequential07->08->09;07closed0a05b27; no10 or remote/release",
+  "baseline_commit": "0a05b27",
+  "entry_observations": {"available_disk_bytes": 16020418560, "free_inodes": 6224474, "ram_available_bytes": 8213880832},
+  "limits": {"cpu_threads": 1, "concurrent_build_or_test_owners": 1, "working_rss_bytes": 2147483648, "scratch_bytes": 4294967296, "retained_bytes": 67108864, "disk_reserve_bytes": 5368709120, "suite_timeout_seconds": 900, "network": false, "new_environments": 0, "optimizer_or_private_alpha_runs": 0},
+  "contract": "docs/adr/ADR-Q121-008-order-acceptance-and-feedback.md",
+  "numeric_contract": {"native_amounts_ids_times": "exact", "analytics": "abs1e-8+rel1e-12", "legacy": "unchanged versioned contracts; differences explicitly labeled"},
+  "suite_order": ["independent transition/quantity/fee-budget goldens", "arena/index/actual-account integration", "TIF/races/correction/rollback negatives", "actual public static/generic/reactive/intrabar bindings", "affected financial/risk/carry/product/legacy regression", "matched command and every-bar callback controls", "host-verified cleanup and source/artifact readback"],
+  "benchmark": {"warmups": 3, "measured_repetitions": 20, "scope": "same semantic contract, outputs and actor visibility; no WFO or venue realism claim"},
+  "scratch_inventory": [".maturin/q121-08/attempt-001/scratch/cargo", ".maturin/q121-08/attempt-001/scratch/pytest", ".maturin/q121-08/attempt-001/scratch/numba", ".maturin/q121-08/attempt-001/scratch/hypothesis", ".maturin/q121-08/attempt-001/scratch/native-import", ".maturin/q121-08/attempt-001/scratch/native-import-v2", ".maturin/q121-08/attempt-001/scratch/native-import-v3", ".maturin/q121-08/attempt-001/scratch/native-import-v4"],
+  "retain": ["all source and unrelated owner hunk", "all pass/failure logs and exact artifacts", "private evidence, current environment and offline dependencies"],
+  "inherited_non_pass": ["historical QMS source certificate", "two legacy optional Nautilus surrogate validators", "Q12103 generic/static cost NOT_MET"],
+  "cleanup": "registered inactive ignored scratch only; host PID/maps/FD checks and protected hashes; closed delegates",
+  "skip_or_failure_is_pass": false,
+  "publication": "NOT_AUTHORIZED"
+}

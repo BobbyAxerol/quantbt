@@ -41371,8 +41371,8 @@ release or unrelated service action occurred.
 <a id="q121-08"></a>
 ### Phase Q121-08 - Order Lifecycle, Acceptance, TIF And Actual Feedback
 
-**Status:** OWNER_APPROVED_QUEUED / NOT_STARTED / WAITING_Q121_07_GATE /
-TESTS_NOT_RUN / NO_CAPABILITY_PROMOTED.
+**Status:** OWNER_APPROVED_IN_PROGRESS / Q121_07_GATE_CLOSED_0a05b27 /
+CONTRACT_AND_RESOURCE_REGISTRATION / TESTS_NOT_RUN / NO_CAPABILITY_PROMOTED.
 **Goal:** correctly transform submitted commands into accepted revisions,
 actual fills, remaining resources and actor-eligible feedback through existing
 order/account authority, not requested quantity or optimistic adapter simulation.
@@ -41464,6 +41464,18 @@ NOT_RUN/SKIP/timeouts are not passing evidence.
 feedback and public adapter tests in coherent commits after approval; typed
 legacy/new contracts and explicit compatibility flags, never undo committed facts
 or alter user alpha. No automatic push, merge, publication or live order.
+
+**Current Admission (Asia/Saigon, 2026-11-06):** Q121-07 closed before08 entry.
+The owner-approved sequential overnight package also includes09, still gated by08.
+[ADR008](../docs/adr/ADR-Q121-008-order-acceptance-and-feedback.md) freezes units,
+fee-inclusive versus trade-notional budgets, total-size amendment, pending-cancel
+resources, correction identities and actor-visible feedback before new test
+outcomes. [Execution registration](../docs/upgrades/q121-08/test_execution_plan.json)
+pins `0a05b27`, one numeric/build-test owner,2GiB RSS/4GiB scratch/5GiB reserve,
+exact scratch inventory and retained failures. Initial source review confirms the
+legacy arena uses leaves-quantity amendments and immediate bar-boundary actions;
+those old contracts are not silently relabeled as the new asynchronous profile.
+No08 financial tests, implementation certificate or09 launch is claimed here.
 
 ---
 
