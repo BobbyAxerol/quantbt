@@ -47,3 +47,17 @@ bytes,6,223,430 free inodes and no scratch created. No09 model/financial tests o
 builds were run. Documentation/JSON/hash checks do not count as monetary tests.
 The owner has also been asked for an existing observed ADP-L2 handoff path; no
 downloader/credentials/provider work is inferred from missing input references.
+
+## Proposed Modeling Decisions - Not A Runtime Freeze
+
+The [overlay contract](liquidity_replenishment_contract.md) now states the exact
+recommended candidate rule: observed `D`, consumed `C`, accessible `A=D-C`, with
+`C_new=min(C_old,D_new)` after a genuine absolute/delta source update. Unchanged
+snapshots cannot refill; delete/re-add and certified epoch resync have explicit
+assumptions/limits. This is a proposal, not newly approved semantics or evidence.
+
+[Queue/latency/bar limits](queue_latency_limits.md) records risk-averse modeled
+priority, source ordering ambiguity, inherited clocks, explicit finite-volume
+participation and causal versus bar-conditional feedback. No default rate/path,
+impact fit, expected-value oracle or model is activated. These documents make
+the pending owner choice concrete; they do not substitute for that choice.

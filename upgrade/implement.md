@@ -41657,6 +41657,10 @@ been created/run. The read-only sidecar is closed. Owner replenishment/reset/
 queue/path freeze and actual observed pack remain requested inputs before their
 dependent expectations/claims; synthetic checks cannot silently replace them.
 [Journal](../docs/upgrades/q121-09/work-journal.md) records this partial preflight.
+The proposed [replenishment policy](../docs/upgrades/q121-09/liquidity_replenishment_contract.md)
+and [queue/latency/bar limits](../docs/upgrades/q121-09/queue_latency_limits.md)
+make the pending scientific choices explicit; both remain PROPOSED, not approved
+runtime semantics, expected test outcomes or an implementation certificate.
 
 ---
 
