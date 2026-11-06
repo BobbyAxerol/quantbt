@@ -40,6 +40,19 @@ def test_insolvency_before_deposit_retains_crossing_not_fake_recapitalized_growt
     assert "NONPOSITIVE_FLOW_BOUNDARY_REQUIRES_NEW_SEGMENT" in p["reasons"]
 
 
+def test_explicit_recap_preserves_old_segment_boundary_loss():
+    f = flow(YEAR//2,150.,-50.,100.)
+    d = bundle((100.,100.),meta=flow_manifest(),cashflows=[f]).record.data
+    d["tables"]["economic_path"][-1]["segment_id"] = "recapitalized"
+    p = normalize(EvidenceBundle.from_frames(d["manifest"],**d["tables"]),plan()).data
+    old = [r for r in p["unit_path"] if r["segment_id"] == "s1"]
+    assert old[-1]["simple_net_return"] == -1.5
+    assert old[-1]["unit_nav"] == -.5
+    assert p["unit_path"][-1]["unit_nav"] == 1
+    assert p["metrics"]["investment_max_drawdown"]["value"] == 1.5
+    assert p["metrics"]["total_return"]["value"] is None
+
+
 def test_full_withdrawal_is_not_a_100_percent_investment_loss():
     f = flow(YEAR,100.,100.,0.,source="account",target="investor",kind="WITHDRAWAL")
     p = normalize(bundle((100.,0.),meta=flow_manifest(),cashflows=[f]),plan()).data
@@ -127,3 +140,30 @@ def test_simple_capital_algebra_is_not_a_log_mix():
     incorrect_log_mix = math.expm1(.5*math.log1p(.5)+.5*math.log1p(-.5))
     assert simple == 0 and incorrect_log_mix == pytest.approx(-.13397459621556135)
     # Only algebra is checked here; no Q121-14 portfolio execution is claimed.
+
+
+def test_public_summary_keeps_requested_role_support_without_private_ids():
+    a = bundle((100.,101.,110.),times=(0,DAY,YEAR),meta=manifest(evidence_role="IS"))
+    b = bundle((100.,101.,110.),times=(0,DAY,YEAR),meta=manifest(run="b",evidence_role="IS"))
+    r = QuantBTDiagnostics(InMemoryEvidenceSource((a,b))).apf(runs=(a.manifest.key,b.manifest.key),plan=plan())
+    p = r.to_dict(public=True)
+    pair = p["requested_eligibility"]["comparisons"][0]
+    assert pair["status"] == "DESCRIPTIVE_ONLY" and pair["eligible_overlap"] == 0
+    assert p["panels"][0]["data_role"] == "IS"
+
+
+def test_exposure_availability_follows_returned_values_not_empty_table_presence():
+    p = normalize(bundle(exposure=[]),plan()).data
+    assert not p["fields_available"]["exposure"]
+    d = bundle().record.data
+    d["tables"]["economic_path"][-1]["active_exposure"] = 1
+    p = normalize(EvidenceBundle.from_frames(d["manifest"],**d["tables"]),plan()).data
+    assert p["fields_available"]["exposure"]
+
+
+def test_non_economic_capital_denominator_does_not_become_twr():
+    m = manifest()
+    m["economics"]["capital_basis"] = "GROSS_NOTIONAL"
+    p = normalize(bundle(meta=m),plan()).data
+    assert "INCOMPATIBLE_CAPITAL_BASIS" in p["reasons"]
+    assert p["metrics"]["total_return"]["value"] is None

@@ -2,14 +2,15 @@
 from math import isfinite
 
 from quantbt.metrics.reporting.flow_units import (
-    ExactBoundary, FlowAwareReportingContractV1, exact_interval, reduce_unit_path,
+    FlowAwareReportingContractV1, exact_interval, reduce_unit_path,
 )
 from quantbt.metrics.reporting.drawdown import scan_ordered_mark_depth
 from quantbt.mode5.dossier.records import Record
 
 from .contracts import APFPlan, EvidenceBundle, number
 from .errors import EvidenceError
-from .normalization_inputs import FXView, clock, external_amount, revision_reasons, validate_points
+from .normalization_inputs import FXView, clock, revision_reasons, validate_points
+from .normalization_boundaries import collect_boundaries
 
 DAY_NS = 86_400_000_000_000
 
@@ -110,7 +111,6 @@ def normalize(bundle: EvidenceBundle, plan: APFPlan):
     for point in points:
         if point["time_ns"] > plan.asof_ns:
             break
-        current_clock = clock(point)
         reasons = list(global_reasons)
         physical = None
         if point["available_at_ns"] > plan.asof_ns:
@@ -124,35 +124,24 @@ def normalize(bundle: EvidenceBundle, plan: APFPlan):
             except (EvidenceError, OverflowError):
                 reasons.append("FX_MISSING_OR_STALE")
                 physical = None
-        boundaries, boundary_flows, external = [], [], 0.
-        while cursor < len(flows) and clock(flows[cursor]) <= current_clock:
-            flow = flows[cursor]
-            cursor += 1
-            if previous is None or clock(flow) <= clock(previous):
-                reasons.append("FLOW_OUTSIDE_OBSERVED_BOUNDARY")
-                continue
-            if flow["available_at_ns"] > min(plan.asof_ns, point["available_at_ns"]):
-                reasons.append("FLOW_NOT_AVAILABLE_AT_VALUATION")
-                continue
-            try:
-                amount = external_amount(flow, m)
-                if amount or flow["pre_equity"] is not None and flow["post_equity"] is not None:
-                    rate = fx.at(flow["time_ns"], flow["available_at_ns"])
-                    pre, post = number(flow["pre_equity"]), number(flow["post_equity"])
-                    investment = flow["kind"] in {"FUNDING", "FEE", "INTEREST", "REWARD", "PNL", "BORROW_PRINCIPAL"}
-                    before, after, amount_report = number(pre*rate), number(post*rate), number(amount*rate)
-                    boundaries.append(ExactBoundary(before, after, amount_report, investment))
-                    boundary_flows.append(flow)
-                    physical_path.extend(((flow["time_ns"], before), (flow["time_ns"], after)))
-                    external = number(external + amount_report)
-            except (EvidenceError, OverflowError) as error:
-                reasons.append(str(error))
+        batch = collect_boundaries(flows, cursor, previous, point, fx, m, plan)
+        cursor, boundaries, boundary_flows, external = batch.next_cursor, batch.boundaries, batch.flows, batch.external_flow
+        reasons.extend(batch.reasons)
+        physical_path.extend(batch.physical_marks)
         new_segment = previous is None or point["segment_id"] != previous["segment_id"]
         if new_segment:
             if point["segment_id"] in segment_seen:
                 raise EvidenceError("segment identity cannot be reused after discontinuity")
             segment_seen.add(point["segment_id"])
             if previous is not None:
+                if boundaries and units is not None and previous_nav is not None and previous_nav > 0 and not global_reasons and not batch.reasons:
+                    try:
+                        old = exact_interval(units, previous_nav, boundaries[-1].post_nav, boundaries)
+                        for flow, navs in zip(boundary_flows, old.boundary_unit_navs):
+                            for side, value in zip(("PRE_FLOW", "POST_FLOW"), navs):
+                                _unit_mark(unit_path, flow["time_ns"], value, previous["segment_id"], side, flow["flow_id"])
+                    except ValueError as error:
+                        reasons.append(str(error))
                 reasons.append("EXPLICIT_SEGMENT_BOUNDARY_NO_STITCHING")
             terminal = False
             units = physical if physical is not None and physical > 0 and not [r for r in reasons if r != "EXPLICIT_SEGMENT_BOUNDARY_NO_STITCHING"] else None
@@ -246,7 +235,8 @@ def normalize(bundle: EvidenceBundle, plan: APFPlan):
         unit_path=unit_path,
         physical_path=[dict(time_ns=t, physical_equity=value) for t,value in physical_path],
         fields_available={"returns": bool(valid), "physical_equity": any(r["physical_equity"] is not None for r in rows),
-                          "exposure": "exposure" in tables, "replay": False},
+                          "exposure": any(r["active_exposure"] is not None and r["valuation_status"] == "VALID" for r in rows),
+                          "exposure_table_present_unqualified": "exposure" in tables, "replay": False},
         limits=["Read-only account normalization, not sleeve attribution or executable joint replay.",
                 "Investment metrics use unit NAV; physical-funds metrics are separately labelled.",
                 "No closed-trade/action metrics are inferred from a return panel."]))

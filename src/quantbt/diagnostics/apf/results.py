@@ -31,7 +31,15 @@ class APFResult:
             # Disclosure is deliberately reduced, not a disguised reloadable receipt.
             return dict(schema="quantbt.apf_public_summary.v1", result_id=self.identity,
                 status=data["status"], counts=data["comparability"]["counts"],
+                requested_eligibility=dict(purpose=data["plan"]["purpose"],allowed_roles=data["plan"]["allowed_roles"],
+                    allowed_stages=data["plan"]["allowed_stages"],
+                    comparisons=[dict(status=p["status"],simple_overlap=p["simple_overlap"],
+                        eligible_overlap=p["eligible_overlap"],role_eligibility=p["role_eligibility"],
+                        warnings=[w.split(":",1)[0] for w in p["warnings"]]) for p in data["comparability"]["pairs"]]),
                 panels=[dict(series_id=sha256(Record.of(p["manifest"]).payload.encode()).hexdigest(),
+                    stage=p["manifest"]["stage"],data_role=p["manifest"]["evidence_role"],
+                    observation_status=p["manifest"]["observation_status"],
+                    qualified_intervals=p["panel"]["qualified_intervals"],
                     status=p["panel"]["status"], metrics=p["panel"]["metrics"],
                     reasons=sorted({reason.split(":",1)[0] for reason in p["panel"]["reasons"]})) for p in data["series"]],
                 limitations=data["limitations"])

@@ -72,6 +72,15 @@ class QuantBTDiagnostics:
             plan=asdict(plan), plan_id=plan.identity,
             snapshot_id=digest([b.identity for b in bundles]),
             series=[dict(manifest=b.manifest.record.data, panel=p.data) for b, p in zip(bundles, panels)],
+            input_inventory=[dict(run_key=b.manifest.record.data["key"],
+                retained_tables=sorted(b.record.data["tables"]),
+                runtime_metadata=b.manifest.record.data.get("runtime"),
+                runtime_status="RETAINED_WITH_EXPLICIT_UNKNOWNS" if "runtime" in b.manifest.record.data else "UNAVAILABLE_NOT_INFERRED",
+                exposure_status="RETURNED_OBSERVATIONS_ONLY_NOT_LEVEL_E_CERTIFICATION",
+                parameter_schedule="DIGEST_ONLY" if b.manifest.record.data["alpha"]["parameter_binding"]["kind"] == "SCHEDULE"
+                    and "parameter_activations" not in b.record.data["tables"] else "DECLARED_BINDING",
+                next_inputs=["Supply engine/native/source/data/instrument provenance for implementation comparison."]
+                    if "runtime" not in b.manifest.record.data else []) for b in bundles],
             comparability=compared.data,
             baseline_preflight=baseline_check,
             field_manifest=dict(version="canonical_apf.v1", return_basis=plan.normalization,
