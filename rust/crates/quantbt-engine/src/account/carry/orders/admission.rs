@@ -1,0 +1,349 @@
+use super::{
+    metadata::*,
+    quantities::{business_error, price_eligible},
+};
+use crate::{
+    account::{carry::*, native_currency::*},
+    orders::{execution_v1::*, lifecycle_v1::*},
+    session::causal_clock::*,
+};
+use quantbt_domain::ids::TimestampNs;
+
+impl CarrySessionV1 {
+    pub(super) fn order_command_arrival(
+        &mut self,
+        event: &CarryEventV1,
+        command: &OrderCommandV1,
+    ) -> FinancialResult<()> {
+        let state = self
+            .order_execution
+            .as_ref()
+            .ok_or(FinancialErrorV1::InvalidInput("orders not configured"))?;
+        let submitted = state
+            .commands
+            .get(&command.command_id)
+            .ok_or(FinancialErrorV1::InvalidInput(
+                "unsubmitted order command arrival",
+            ))?
+            .clone();
+        if submitted.command != *command || event.economic_at < submitted.requested_at {
+            return Err(FinancialErrorV1::DuplicateConflict);
+        }
+        if state.reports.values().any(|row| {
+            row.report.command_id == command.command_id
+                && matches!(
+                    row.report.kind,
+                    OrderReportKindV1::Accepted
+                        | OrderReportKindV1::Rejected
+                        | OrderReportKindV1::Canceled
+                        | OrderReportKindV1::Amended
+                )
+        }) {
+            return Ok(());
+        }
+        let id = match command.kind {
+            OrderCommandKindV1::Place(ref p) => p.order_id,
+            OrderCommandKindV1::Cancel { order_id }
+            | OrderCommandKindV1::Amend { order_id, .. } => order_id,
+        };
+        let known = self.order_snapshot(id).ok();
+        if let Some(reason) = submitted.early_rejection {
+            return self.emit_command_rejection(
+                event,
+                command,
+                known.as_ref().map(|(_, order)| order),
+                reason,
+            );
+        }
+        let (handle, old) = known.ok_or(FinancialErrorV1::InvalidInput(
+            "admitted command lost order",
+        ))?;
+        let mut next = old.clone();
+        let resolution = CommandResolutionV1 {
+            command: CommandIdV1(command.command_id),
+            times: event_times(event),
+            economic_ordinal: Some(self.order_ordinal()?),
+            decision: CommandDecisionV1::Accept,
+        };
+        let effect = next.lifecycle.resolve(resolution).map_err(order_error)?;
+        let mut reason = match effect.outcome {
+            CommandOutcomeV1::Rejected(RejectionReasonV1::TotalBelowFilled { .. }) => {
+                Some("AMEND_TOTAL_BELOW_FILLED")
+            }
+            CommandOutcomeV1::Rejected(_) => Some("ORDER_ALREADY_TERMINAL"),
+            _ => None,
+        };
+        if reason.is_none() {
+            if let OrderCommandKindV1::Amend {
+                total,
+                price_ticks,
+                revision_id,
+                ..
+            } = command.kind
+            {
+                next.place.demand = total;
+                next.place.revision_id = revision_id;
+                if let Some(ticks) = price_ticks {
+                    next.place.style = OrderStyleV1::Limit { price_ticks: ticks };
+                }
+                if let Some(budget) = &mut next.quote_budget {
+                    budget.target_count = match total {
+                        OrderDemandV1::Quote { count, .. } => count,
+                        _ => unreachable!(),
+                    };
+                }
+            }
+            if !matches!(command.kind, OrderCommandKindV1::Cancel { .. })
+                && next.lifecycle.lifecycle().is_working()
+            {
+                reason = self.validate_working_order(&mut next, event)?;
+                if reason.is_none() {
+                    let operations = self.order_completion_proposal(&next, event)?;
+                    if let Err(error) =
+                        self.check_order_risk(&next, &operations, event.available_at)
+                    {
+                        reason = match error {
+                            FinancialErrorV1::InvalidInput(message) => Some(message),
+                            error => match business_error(&error) {
+                                Some(value) => Some(value),
+                                None => return Err(error),
+                            },
+                        };
+                    }
+                }
+            }
+        }
+        let mut prepared = None;
+        if reason.is_none() {
+            match self.prepare_order_reservation(&old, &mut next, event) {
+                Ok(packet) => prepared = Some(packet),
+                Err(error) => match business_error(&error) {
+                    Some(value) => reason = Some(value),
+                    None => return Err(error),
+                },
+            }
+        }
+        if let Some(reason) = reason {
+            // Resolve the original pending action as rejected. The accepted
+            // revision and reserve remain untouched by a failed amendment.
+            next = old.clone();
+            next.lifecycle
+                .resolve(CommandResolutionV1 {
+                    decision: CommandDecisionV1::Reject(RejectionReasonV1::Admission(1)),
+                    ..resolution
+                })
+                .map_err(order_error)?;
+            self.install_order(handle, next.clone())?;
+            return self.emit_command_rejection(event, command, Some(&next), reason);
+        }
+        let (packet, count) = prepared.expect("preflighted order reservation");
+        let acceptance = self.command_acceptance_report(event, command, &next)?;
+        self.preflight_order_report(event.event_id, &acceptance)?;
+        let effects = self.commit_order_financial(packet)?;
+        self.consume_order_operations(count)?;
+        if matches!(
+            effect.priority,
+            PriorityEffectV1::Acquired(_) | PriorityEffectV1::Lost { .. }
+        ) {
+            let state = self.order_execution.as_mut().expect("order owner");
+            next.sequence = state.next_priority;
+            state.next_priority = state
+                .next_priority
+                .checked_add(1)
+                .ok_or(FinancialErrorV1::Overflow)?;
+        }
+        self.install_order(handle, next.clone())?;
+        self.emit_command_acceptance(event, command, &next, effects)?;
+        if next.lifecycle.lifecycle().is_working() {
+            let mut actions = Vec::new();
+            if matches!(command.kind, OrderCommandKindV1::Place(_)) {
+                if let OrderTimeInForceV1::Gtd { expires_at } = next.place.tif {
+                    actions.push((
+                        OrderActionV1::Expire { order_id: id },
+                        EventTimesV1 {
+                            economic: TimestampNs(expires_at),
+                            available: TimestampNs(expires_at),
+                            received: TimestampNs(expires_at),
+                        },
+                    ));
+                }
+            }
+            for row in self
+                .order_execution
+                .as_ref()
+                .expect("order owner")
+                .current_liquidity
+                .values()
+            {
+                if price_eligible(&next, &row.opportunity) {
+                    actions.push((
+                        OrderActionV1::Match {
+                            liquidity_id: row.opportunity.liquidity_id,
+                        },
+                        event_times(event),
+                    ));
+                }
+            }
+            // IOC/FOK with no currently eligible opportunity terminate at the
+            // arrival frontier; they do not wait for a future favorable quote.
+            if actions
+                .iter()
+                .all(|(action, _)| !matches!(action, OrderActionV1::Match { .. }))
+                && matches!(
+                    next.place.tif,
+                    OrderTimeInForceV1::Ioc | OrderTimeInForceV1::Fok
+                )
+            {
+                return self.terminate_order(event, id, "NO_IMMEDIATE_LIQUIDITY");
+            }
+            self.schedule_order_actions(ActorV1::Exchange, event.event_id, actions)?;
+        }
+        Ok(())
+    }
+
+    fn validate_working_order(
+        &self,
+        order: &mut NativeOrderV1,
+        event: &CarryEventV1,
+    ) -> FinancialResult<Option<&'static str>> {
+        if !self.account.plan.accounts.contains(&order.place.account) {
+            return Ok(Some("UNKNOWN_ACCOUNT"));
+        }
+        let binding = match self.order_binding(order) {
+            Ok(value) => value,
+            Err(_) => return Ok(Some("UNKNOWN_SYMBOL")),
+        };
+        if matches!(order.place.tif, OrderTimeInForceV1::Gtd {expires_at} if expires_at <= event.economic_at)
+        {
+            return Ok(Some("EXPIRED_ON_ARRIVAL"));
+        }
+        if order.place.post_only
+            && (matches!(order.place.style, OrderStyleV1::Market)
+                || matches!(
+                    order.place.tif,
+                    OrderTimeInForceV1::Ioc | OrderTimeInForceV1::Fok
+                ))
+        {
+            return Ok(Some("POST_ONLY_STYLE_TIF_UNSUPPORTED"));
+        }
+        if let OrderStyleV1::Limit { price_ticks } = order.place.style {
+            if binding.lower_price_ticks.is_some_and(|v| price_ticks < v)
+                || binding.upper_price_ticks.is_some_and(|v| price_ticks > v)
+            {
+                return Ok(Some("PRICE_BAND"));
+            }
+        }
+        order.reserve_price_ticks = match (
+            order.place.side,
+            order.place.style,
+            binding.upper_price_ticks,
+        ) {
+            (1, OrderStyleV1::Limit { price_ticks }, upper) => {
+                upper.map_or(price_ticks, |v| v.min(price_ticks))
+            }
+            (_, _, Some(upper)) => upper,
+            (_, OrderStyleV1::Limit { price_ticks }, None)
+                if binding.maker_fees.is_empty() && binding.taker_fees.is_empty() =>
+            {
+                price_ticks
+            }
+            _ => return Ok(Some("UNBOUNDED_ORDER_PRICE")),
+        };
+        let lots = self.demand_lots(
+            order,
+            order.reserve_price_ticks,
+            OrderLiquidityRoleV1::Taker,
+            binding.maximum_lots,
+        )?;
+        if lots < binding.minimum_lots {
+            return Ok(Some("QUANTITY_MINIMUM"));
+        }
+        if matches!(order.place.demand, OrderDemandV1::Lots(total) if total > binding.maximum_lots)
+        {
+            return Ok(Some("QUANTITY_MAXIMUM"));
+        }
+        let math = crate::orders::execution_v1::financial::fill_math(
+            binding,
+            OrderLiquidityRoleV1::Taker,
+            order.place.side,
+            &self.account.plan,
+        )?;
+        if math
+            .amounts(
+                lots,
+                binding.price_quantum.amount(order.reserve_price_ticks)?,
+            )?
+            .notional_count
+            < binding.minimum_quote_notional_count
+        {
+            return Ok(Some("NOTIONAL_MINIMUM"));
+        }
+        if order.place.reduce_only && self.reducible_order_lots(order)? == 0 {
+            return Ok(Some("REDUCE_ONLY_NO_INVENTORY"));
+        }
+        if order.place.post_only
+            && self
+                .order_execution
+                .as_ref()
+                .expect("order owner")
+                .current_liquidity
+                .values()
+                .any(|row| {
+                    row.opportunity.role == OrderLiquidityRoleV1::Taker
+                        && row.remaining_lots > 0
+                        && event.available_at - row.available_at <= row.opportunity.maximum_age_ns
+                        && price_eligible(order, &row.opportunity)
+                })
+        {
+            return Ok(Some("POST_ONLY_WOULD_TAKE"));
+        }
+        Ok(None)
+    }
+
+    fn order_completion_proposal(
+        &self,
+        order: &NativeOrderV1,
+        event: &CarryEventV1,
+    ) -> FinancialResult<Vec<FinancialOperationV1>> {
+        let mut operations = Vec::new();
+        if let Some(id) = order.reservation_id {
+            operations.push(self.order_operation(
+                0,
+                event,
+                FinancialOperationKindV1::Release { id },
+            )?);
+        }
+        let binding = self.order_binding(order)?;
+        let role = if order.place.post_only {
+            OrderLiquidityRoleV1::Maker
+        } else {
+            OrderLiquidityRoleV1::Taker
+        };
+        let cap = if order.place.reduce_only {
+            self.reducible_order_lots(order)?
+        } else {
+            binding.maximum_lots
+        };
+        let lots = self.demand_lots(order, order.reserve_price_ticks, role, cap)?;
+        let mut operation = crate::orders::execution_v1::financial::fill_operation(
+            binding,
+            role,
+            &self.account.plan,
+            order.place.account,
+            lots * i64::from(order.place.side),
+            order.reserve_price_ticks,
+            self.order_execution
+                .as_ref()
+                .expect("order owner")
+                .next_operation
+                .checked_add(operations.len() as u64)
+                .ok_or(FinancialErrorV1::Overflow)?,
+            event.economic_at,
+        )?;
+        operation.available_at = event.available_at;
+        operation.causation_id = Some(event.event_id);
+        operation.correlation_id = order.place.order_id;
+        operations.push(operation);
+        Ok(operations)
+    }
+}

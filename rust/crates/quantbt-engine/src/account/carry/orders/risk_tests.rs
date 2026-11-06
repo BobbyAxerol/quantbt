@@ -1,0 +1,351 @@
+use super::test_support::*;
+use super::*;
+
+#[test]
+fn close_under_initial_deficit_uses_risk_numeraire_and_does_not_mutate() {
+    let (session, candidate) = fixture(70, 10);
+    let operation = proposed(&session, &candidate, 100);
+    let state = session.account.state().clone();
+    let next = session.order_execution.as_ref().unwrap().next_operation;
+    assert_eq!(
+        session.check_order_risk(&candidate, &[operation], 100),
+        Ok(())
+    );
+    assert_eq!(session.account.state(), &state);
+    assert_eq!(session.account.operation_count(), 0);
+    assert_eq!(
+        session.order_execution.as_ref().unwrap().next_operation,
+        next
+    );
+}
+
+#[test]
+fn native_fee_cannot_worsen_maintenance_deficit() {
+    let (session, candidate) = fixture(70, 10);
+    let mut operation = proposed(&session, &candidate, 100);
+    operation.fees.push(FinancialFeeV1 {
+        currency: USD,
+        count: 40,
+        source_id: 0,
+    });
+    assert_eq!(
+        session.check_order_risk(&candidate, &[operation], 100),
+        invalid("order risk worsens maintenance deficit")
+    );
+}
+
+#[test]
+fn fee_cannot_create_a_due_currency_shortfall_even_when_margin_improves() {
+    let (mut session, candidate) = fixture(70, 10);
+    session
+        .order_execution
+        .as_mut()
+        .unwrap()
+        .risk
+        .as_mut()
+        .unwrap()
+        .obligations
+        .push(RiskObligationV1 {
+            obligation_id: 1,
+            account: A,
+            currency: USD,
+            count: 70,
+            due_at: 100,
+            available_at: 100,
+            kind: RiskObligationKindV1::ExternalOutflow,
+        });
+    let mut operation = proposed(&session, &candidate, 100);
+    operation.fees.push(FinancialFeeV1 {
+        currency: USD,
+        count: 1,
+        source_id: 0,
+    });
+    assert_eq!(
+        session.check_order_risk(&candidate, &[operation], 100),
+        invalid("order risk introduces native currency shortfall")
+    );
+}
+
+#[test]
+fn initial_deficit_close_is_not_rejected_just_because_its_fee_increases_im_shortfall() {
+    let (session, _) = fixture(70, 10);
+    let candidate = working_order(100, -1, 1);
+    let mut operation = proposed(&session, &candidate, 100);
+    operation.fees.push(FinancialFeeV1 {
+        currency: USD,
+        count: 20,
+        source_id: 0,
+    });
+    // IM deficit grows30 ->40, but MM stays covered and absolute lots fall10 ->9.
+    assert_eq!(
+        session.check_order_risk(&candidate, &[operation], 100),
+        Ok(())
+    );
+}
+
+#[test]
+fn pending_and_candidate_are_checked_jointly_not_only_separately() {
+    let (mut session, _) = fixture(120, 10);
+    let candidate = working_order(100, 1, 1);
+    let operation = proposed(&session, &candidate, 100);
+    assert_eq!(
+        session.check_order_risk(&candidate, &[operation.clone()], 100),
+        Ok(())
+    );
+    pending(&mut session, working_order(101, 1, 2));
+    assert_eq!(
+        session.check_order_risk(&candidate, &[operation], 100),
+        invalid("order risk initial deficit requires a nonreversing risk reduction")
+    );
+}
+
+#[test]
+fn reversal_does_not_receive_the_deficit_reduction_exception() {
+    let (session, _) = fixture(10, 10);
+    let candidate = working_order(100, -1, 15);
+    assert_eq!(
+        session.check_order_risk(&candidate, &[proposed(&session, &candidate, 100)], 100),
+        invalid("order risk initial deficit requires a nonreversing risk reduction")
+    );
+}
+
+#[test]
+fn no_risk_allows_isolated_close_but_not_position_increase() {
+    let (mut session, candidate) = fixture(70, 10);
+    session.order_execution.as_mut().unwrap().risk = None;
+    assert_eq!(
+        session.check_order_risk(&candidate, &[proposed(&session, &candidate, 100)], 100),
+        Ok(())
+    );
+    let increase = working_order(100, 1, 2);
+    assert_eq!(
+        session.check_order_risk(&increase, &[proposed(&session, &increase, 100)], 100),
+        invalid("position-risk-increasing order requires configured risk")
+    );
+    pending(&mut session, working_order(101, -1, 2));
+    assert_eq!(
+        session.check_order_risk(&candidate, &[proposed(&session, &candidate, 100)], 100),
+        invalid("pending position completion requires configured risk")
+    );
+}
+
+#[test]
+fn spot_without_risk_has_only_native_spendability_not_display_fx_credit() {
+    let (mut session, _) = fixture(70, 0);
+    session.order_execution.as_mut().unwrap().risk = None;
+    let mut candidate = working_order(100, 1, 1);
+    candidate.place.symbol = 1;
+    assert_eq!(
+        session.check_order_risk(&candidate, &[proposed(&session, &candidate, 100)], 100),
+        Err(FinancialErrorV1::InsufficientSpendable)
+    );
+}
+
+#[test]
+fn unavailable_profile_and_stale_mark_are_explicit_errors() {
+    let (mut session, candidate) = fixture(70, 10);
+    session
+        .order_execution
+        .as_mut()
+        .unwrap()
+        .risk
+        .as_mut()
+        .unwrap()
+        .profiles[0]
+        .maximum_age_ns = 0;
+    assert_eq!(
+        session.check_order_risk(&candidate, &[proposed(&session, &candidate, 101)], 101),
+        invalid("order risk valuation/profile unavailable")
+    );
+    let (mut session, candidate) = fixture(70, 10);
+    session
+        .order_execution
+        .as_mut()
+        .unwrap()
+        .risk
+        .as_mut()
+        .unwrap()
+        .frame
+        .instrument_marks[0]
+        .as_mut()
+        .unwrap()
+        .maximum_age_ns = 0;
+    assert_eq!(
+        session.check_order_risk(&candidate, &[proposed(&session, &candidate, 101)], 101),
+        invalid("order risk valuation/profile unavailable")
+    );
+}
+
+#[test]
+fn frontier_advance_never_refreshes_observation_vintages() {
+    let (session, _) = fixture(70, 10);
+    let mut template = session
+        .order_execution
+        .as_ref()
+        .unwrap()
+        .risk
+        .as_ref()
+        .unwrap()
+        .as_ref()
+        .clone();
+    template.scenarios.push(RiskScenarioV1 {
+        scenario_id: 1,
+        frame: template.frame.clone(),
+        collateral_factors: vec![1.0; 2],
+    });
+    template.scenarios[0].frame.instrument_marks[0]
+        .as_mut()
+        .unwrap()
+        .available_at = 150;
+    let advanced = order_risk_request(&template, 110).unwrap();
+    assert_eq!(advanced.frame.as_of, 110);
+    assert_eq!(advanced.scenarios[0].frame.as_of, 110);
+    assert_eq!(
+        advanced.frame.instrument_marks,
+        template.frame.instrument_marks
+    );
+    assert_eq!(
+        advanced.frame.fx_to_reporting,
+        template.frame.fx_to_reporting
+    );
+    assert_eq!(advanced.profiles, template.profiles);
+    assert_eq!(
+        advanced.scenarios[0].frame.instrument_marks,
+        template.scenarios[0].frame.instrument_marks
+    );
+    assert_eq!(advanced.horizons, vec![110, 200]);
+    assert_eq!(template.frame.as_of, 100);
+}
+
+#[test]
+fn template_commitments_are_not_silently_duplicated_or_dropped() {
+    let (mut session, candidate) = fixture(70, 10);
+    let operation = proposed(&session, &candidate, 100);
+    session
+        .order_execution
+        .as_mut()
+        .unwrap()
+        .risk
+        .as_mut()
+        .unwrap()
+        .commitments
+        .push(RiskCommitmentV1 {
+            commitment_id: 7,
+            account: A,
+            operations: vec![operation.clone()],
+            initial_charge: 1.0,
+            maintenance_charge: 0.5,
+        });
+    assert_eq!(
+        session.check_order_risk(&candidate, &[operation], 100),
+        invalid("order risk template commitments lack accepted-order identity mapping")
+    );
+}
+
+#[test]
+fn eight_pending_packets_plus_candidate_are_explicitly_unsupported() {
+    let (mut session, candidate) = fixture(10000, 10);
+    for id in 101..109 {
+        pending(&mut session, working_order(id, 1, 1));
+    }
+    assert_eq!(
+        session.check_order_risk(&candidate, &[proposed(&session, &candidate, 100)], 100),
+        invalid("order risk completion envelope exceeds eight packets")
+    );
+}
+
+#[test]
+fn pending_reduce_only_demand_above_inventory_is_explicitly_unqualified() {
+    let (mut session, candidate) = fixture(1000, 3);
+    let mut order = working_order(101, -1, 10);
+    order.place.reduce_only = true;
+    pending(&mut session, order);
+    assert_eq!(
+        session.check_order_risk(&candidate, &[proposed(&session, &candidate, 100)], 100),
+        invalid("pending reduce-only completion requires path-dependent sizing")
+    );
+}
+
+#[test]
+fn individually_reducible_orders_cannot_reverse_in_a_completion_combination() {
+    let (mut session, mut candidate) = fixture(1000, 3);
+    candidate.place.reduce_only = true;
+    let mut order = working_order(101, -1, 2);
+    order.place.reduce_only = true;
+    pending(&mut session, order);
+    assert_eq!(
+        session.check_order_risk(&candidate, &[proposed(&session, &candidate, 100)], 100),
+        invalid("pending reduce-only completion requires path-dependent sizing")
+    );
+}
+
+#[test]
+fn candidate_is_excluded_and_live_reservation_remainder_is_preserved() {
+    let (mut session, mut candidate) = fixture(70, 10);
+    let mut reserve = proposed(&session, &candidate, 100);
+    reserve.operation_id = 1;
+    reserve.source_event_id = 1;
+    reserve.kind = FinancialOperationKindV1::Reserve(FinancialReservationV1 {
+        id: 55,
+        account: A,
+        parent_id: 100,
+        package_id: 0,
+        remaining: vec![ResourceAmountV1 {
+            currency: USD,
+            count: 5,
+        }],
+    });
+    session
+        .account
+        .apply(
+            &[reserve],
+            FinancialAdmissionV1::ModelProposal,
+            FinancialFaultV1::None,
+        )
+        .unwrap();
+    candidate.reservation_id = Some(55);
+    pending(&mut session, candidate.clone());
+    let mut operation = proposed(&session, &candidate, 100);
+    operation.fees.push(FinancialFeeV1 {
+        currency: USD,
+        count: 3,
+        source_id: 0,
+    });
+    operation.reservation = Some(ReservationUseV1 {
+        id: 55,
+        required_remainder: vec![ResourceAmountV1 {
+            currency: USD,
+            count: 1,
+        }],
+    });
+    let state = session.account.state().clone();
+    assert_eq!(
+        session.check_order_risk(&candidate, &[operation], 100),
+        Ok(())
+    );
+    assert_eq!(session.account.state(), &state);
+}
+
+#[test]
+fn provisional_token_is_not_treated_as_funded_money() {
+    let (session, mut candidate) = fixture(70, 10);
+    candidate.reservation_id = Some(55);
+    let mut operation = proposed(&session, &candidate, 100);
+    operation.reservation = Some(ReservationUseV1 {
+        id: 55,
+        required_remainder: vec![],
+    });
+    assert_eq!(
+        session.check_order_risk(&candidate, &[operation.clone()], 100),
+        Ok(())
+    );
+    operation.fees.push(FinancialFeeV1 {
+        currency: ALT,
+        count: 1,
+        source_id: 0,
+    });
+    assert_eq!(
+        session.check_order_risk(&candidate, &[operation], 100),
+        Err(FinancialErrorV1::InsufficientSpendable)
+    );
+}

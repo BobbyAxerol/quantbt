@@ -3,6 +3,8 @@
 
 pub mod financial;
 mod state;
+mod submission;
 mod types;
 pub use state::OrderExecutionStateV1;
+pub(crate) use state::{NativeOrderV1, OpportunityStateV1, PendingOrderReportV1};
 pub use types::*;

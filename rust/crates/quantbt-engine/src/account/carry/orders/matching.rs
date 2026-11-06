@@ -1,0 +1,209 @@
+use super::{metadata::*, quantities::price_eligible};
+use crate::{
+    account::{carry::*, native_currency::*},
+    orders::execution_v1::*,
+    session::causal_clock::ActorV1,
+};
+
+impl CarrySessionV1 {
+    pub(super) fn order_opportunity(
+        &mut self,
+        event: &CarryEventV1,
+        opportunity: &OrderOpportunityV1,
+    ) -> FinancialResult<()> {
+        let state = self
+            .order_execution
+            .as_ref()
+            .ok_or(FinancialErrorV1::InvalidInput("orders not configured"))?;
+        let binding = state
+            .bindings
+            .get(&opportunity.symbol)
+            .ok_or(FinancialErrorV1::InvalidInput("opportunity symbol"))?;
+        if opportunity.lots < 0
+            || opportunity.price_ticks <= 0
+            || ![-1, 1].contains(&opportunity.side)
+            || opportunity.maximum_age_ns < 0
+            || binding
+                .lower_price_ticks
+                .is_some_and(|v| opportunity.price_ticks < v)
+            || binding
+                .upper_price_ticks
+                .is_some_and(|v| opportunity.price_ticks > v)
+        {
+            return Err(FinancialErrorV1::InvalidInput(
+                "modeled opportunity units/price/age",
+            ));
+        }
+        let key = (opportunity.symbol, opportunity.side);
+        if let Some(old) = state.current_liquidity.get(&key) {
+            if old.opportunity.liquidity_id == opportunity.liquidity_id {
+                if old.opportunity != *opportunity || old.available_at != event.available_at {
+                    return Err(FinancialErrorV1::DuplicateConflict);
+                }
+                return Ok(()); // A retry cannot replenish consumed liquidity.
+            }
+        }
+        self.schedule_order_actions(
+            ActorV1::Exchange,
+            event.event_id,
+            vec![(
+                OrderActionV1::Match {
+                    liquidity_id: opportunity.liquidity_id,
+                },
+                event_times(event),
+            )],
+        )?;
+        self.order_execution
+            .as_mut()
+            .expect("order owner")
+            .current_liquidity
+            .insert(
+                key,
+                OpportunityStateV1 {
+                    opportunity: opportunity.clone(),
+                    available_at: event.available_at,
+                    remaining_lots: opportunity.lots,
+                },
+            );
+        Ok(())
+    }
+
+    pub(super) fn order_match(
+        &mut self,
+        event: &CarryEventV1,
+        liquidity_id: u64,
+    ) -> FinancialResult<()> {
+        let state = self
+            .order_execution
+            .as_ref()
+            .ok_or(FinancialErrorV1::InvalidInput("orders not configured"))?;
+        let Some((&key, opportunity)) = state
+            .current_liquidity
+            .iter()
+            .find(|(_, row)| row.opportunity.liquidity_id == liquidity_id)
+        else {
+            return Ok(());
+        };
+        let opportunity = opportunity.clone();
+        let handles = state.indexes.active_priority_handles();
+        for handle in handles {
+            let Some(order) = self
+                .order_execution
+                .as_ref()
+                .expect("order owner")
+                .orders
+                .get(handle)
+                .cloned()
+            else {
+                continue;
+            };
+            if !price_eligible(&order, &opportunity.opportunity) {
+                continue;
+            }
+            let immediate = matches!(
+                order.place.tif,
+                OrderTimeInForceV1::Ioc | OrderTimeInForceV1::Fok
+            );
+            let stale = i128::from(event.available_at) - i128::from(opportunity.available_at)
+                > i128::from(opportunity.opportunity.maximum_age_ns);
+            if stale
+                || (order.place.post_only
+                    && opportunity.opportunity.role == OrderLiquidityRoleV1::Taker)
+            {
+                if immediate {
+                    self.terminate_order(
+                        event,
+                        order.place.order_id,
+                        "NO_ELIGIBLE_IMMEDIATE_LIQUIDITY",
+                    )?;
+                }
+                continue;
+            }
+            if opportunity.opportunity.role == OrderLiquidityRoleV1::Taker
+                && self.would_self_trade(&order)?
+            {
+                self.terminate_order(event, order.place.order_id, "STP_CANCEL_TAKER")?;
+                continue;
+            }
+            let remaining = self
+                .order_execution
+                .as_ref()
+                .expect("order owner")
+                .current_liquidity[&key]
+                .remaining_lots;
+            let binding = self.order_binding(&order)?;
+            let whole = self.demand_lots(
+                &order,
+                opportunity.opportunity.price_ticks,
+                opportunity.opportunity.role,
+                binding.maximum_lots,
+            )?;
+            let reducible = if order.place.reduce_only {
+                self.reducible_order_lots(&order)?
+            } else {
+                i64::MAX
+            };
+            let lots = self.demand_lots(
+                &order,
+                opportunity.opportunity.price_ticks,
+                opportunity.opportunity.role,
+                remaining.min(reducible),
+            )?;
+            let fok_incomplete = matches!(order.place.tif, OrderTimeInForceV1::Fok)
+                && (lots != whole
+                    || whole == 0
+                    || matches!(order.place.demand, OrderDemandV1::Lots(_) if whole as u64 != order.lifecycle.quantities().leaves));
+            if fok_incomplete || lots == 0 {
+                if immediate || reducible == 0 {
+                    self.terminate_order(
+                        event,
+                        order.place.order_id,
+                        if fok_incomplete {
+                            "FOK_INSUFFICIENT_ELIGIBLE_QUANTITY"
+                        } else {
+                            "NO_TRADABLE_REMAINDER"
+                        },
+                    )?;
+                }
+                continue;
+            }
+            self.fill_order_opportunity(
+                event,
+                handle,
+                order,
+                &opportunity.opportunity,
+                lots,
+                immediate,
+            )?;
+        }
+        Ok(())
+    }
+
+    fn would_self_trade(&self, order: &NativeOrderV1) -> FinancialResult<bool> {
+        let state = self.order_execution.as_ref().expect("order owner");
+        Ok(state
+            .indexes
+            .active_priority_iter()
+            .filter_map(|handle| state.orders.get(handle))
+            .any(|other| {
+                other.place.order_id != order.place.order_id
+                    && other.place.symbol == order.place.symbol
+                    && other.place.account == order.place.account
+                    && other.place.side == -order.place.side
+                    && other.sequence < order.sequence
+                    && match (order.place.style, other.place.style) {
+                        (_, OrderStyleV1::Market) | (OrderStyleV1::Market, _) => true,
+                        (
+                            OrderStyleV1::Limit { price_ticks: a },
+                            OrderStyleV1::Limit { price_ticks: b },
+                        ) => {
+                            if order.place.side == 1 {
+                                a >= b
+                            } else {
+                                a <= b
+                            }
+                        }
+                    }
+            }))
+    }
+}

@@ -36,6 +36,8 @@ pub(crate) struct OpportunityStateV1 {
 pub(crate) struct PendingOrderReportV1 {
     pub report: OrderReportV1,
     pub effects: FinancialEffectsV1,
+    pub cause: u64,
+    pub feedback_event_id: u64,
     pub delivered: bool,
 }
 
@@ -44,20 +46,25 @@ pub(crate) struct PendingOrderReportV1 {
 /// run ends; only active indexes participate in matching, never history scans.
 #[derive(Clone)]
 pub struct OrderExecutionStateV1 {
+    pub(crate) owner: u64,
+    pub(crate) generation: u64,
     pub(crate) profile: OrderExecutionProfileV1,
     pub(crate) bindings: BTreeMap<u32, OrderInstrumentBindingV1>,
     pub(crate) orders: OrderArena<NativeOrderV1>,
     pub(crate) aliases: ExternalOrderAliases,
     pub(crate) indexes: LifecycleIndexes,
-    pub(crate) commands: BTreeMap<u64, OrderCommandV1>,
+    pub(crate) commands: BTreeMap<u64, super::submission::SubmittedCommandV1>,
     pub(crate) current_liquidity: BTreeMap<(u32, i8), OpportunityStateV1>,
     pub(crate) reports: BTreeMap<u64, PendingOrderReportV1>,
+    pub(crate) report_ids_by_order: BTreeMap<u64, Vec<u64>>,
+    pub(crate) received_report_ids: Vec<u64>,
     pub(crate) received: ReceivedProjectionV1,
     pub(crate) next_priority: u64,
     pub(crate) next_report: u64,
     pub(crate) next_operation: u64,
     pub(crate) next_event: u64,
     pub(crate) last_decision: Option<(u64, i64)>,
+    pub(crate) last_decision_event: Option<u64>,
     pub(crate) paused_for_callback: bool,
     pub(crate) callback_failed: bool,
     pub(crate) risk: Option<Box<crate::account::risk::RiskRequestV1>>,
@@ -106,6 +113,8 @@ impl OrderExecutionStateV1 {
         }
         let maximum_reports = profile.maximum_orders * profile.maximum_reports_per_order;
         Ok(Self {
+            owner: account.owner,
+            generation: 0,
             orders: OrderArena::new(profile.maximum_orders, profile.maximum_orders as u64),
             aliases: ExternalOrderAliases::default(),
             indexes: LifecycleIndexes::with_symbols(256),
@@ -115,6 +124,8 @@ impl OrderExecutionStateV1 {
             commands: BTreeMap::new(),
             current_liquidity: BTreeMap::new(),
             reports: BTreeMap::new(),
+            report_ids_by_order: BTreeMap::new(),
+            received_report_ids: Vec::new(),
             next_priority: 0,
             next_report: 1,
             // Distinct from user operations (<2^58) and carry postings (>=2^62).
@@ -122,6 +133,7 @@ impl OrderExecutionStateV1 {
             // Generated event namespace remains below the carry ingress bound.
             next_event: 1 << 57,
             last_decision: None,
+            last_decision_event: None,
             paused_for_callback: false,
             callback_failed: false,
             risk,
@@ -133,6 +145,9 @@ impl OrderExecutionStateV1 {
     }
     pub fn received(&self) -> &ReceivedProjectionV1 {
         &self.received
+    }
+    pub fn next_report_id(&self) -> u64 {
+        self.next_report
     }
     pub fn callback_failed(&self) -> bool {
         self.callback_failed

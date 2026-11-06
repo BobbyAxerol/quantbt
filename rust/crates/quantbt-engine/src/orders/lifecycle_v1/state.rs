@@ -156,13 +156,32 @@ impl SingleOrderV1 {
         self.apply_expiry(times, Some(economic_ordinal))
     }
 
+    /// An owner-certified IOC/STP/venue cancellation fact, not an invented
+    /// successful client cancel command. Pending command identities survive.
+    pub fn cancel_effective_with_ordinal(
+        &mut self,
+        times: EventTimesV1,
+        economic_ordinal: EconomicOrdinalV1,
+    ) -> OrderResultV1<QuantityChangeV1> {
+        self.apply_closure(times, Some(economic_ordinal), TerminalReasonV1::Canceled)
+    }
+
     fn apply_expiry(
         &mut self,
         times: EventTimesV1,
         economic_ordinal: Option<EconomicOrdinalV1>,
     ) -> OrderResultV1<QuantityChangeV1> {
+        self.apply_closure(times, economic_ordinal, TerminalReasonV1::Expired)
+    }
+
+    fn apply_closure(
+        &mut self,
+        times: EventTimesV1,
+        economic_ordinal: Option<EconomicOrdinalV1>,
+        reason: TerminalReasonV1,
+    ) -> OrderResultV1<QuantityChangeV1> {
         let terminal = TerminalStateV1 {
-            reason: TerminalReasonV1::Expired,
+            reason,
             times,
             economic_ordinal,
         };

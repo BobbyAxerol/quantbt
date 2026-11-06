@@ -30,6 +30,7 @@ pub struct BorrowTermsV1 {
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum CarryActionV1 {
+    Order(crate::orders::execution_v1::OrderActionV1),
     Product(crate::account::products::ProductActionV1),
     BorrowTerms {
         account: AccountId,

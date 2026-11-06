@@ -15,6 +15,8 @@ pub struct CarrySessionV1 {
     pub(super) economic: BTreeMap<u64, CarryEventV1>,
     pub report: CarryReportV1,
     pub(crate) frontier: Option<i64>,
+    pub(super) order_execution: Option<crate::orders::execution_v1::OrderExecutionStateV1>,
+    pub(super) order_callbacks: bool,
     pub(super) poisoned: bool,
     pub(super) failed_event: Option<u64>,
     pub(super) uncertain_event: Option<u64>,
@@ -114,7 +116,9 @@ impl CarrySessionV1 {
                 duplicates += 1;
                 continue;
             }
-            let phase = match event.action {
+            let (actor, phase) = match &event.action {
+                CarryActionV1::Order(action) => action.actor_phase(),
+                _ => (ActorV1::Exchange, match event.action {
                 CarryActionV1::FundingEntitlement { .. } => ClockPhaseV1::FundingBoundary,
                 CarryActionV1::FundingEstimate { .. }
                 | CarryActionV1::FxObservation { .. }
@@ -123,19 +127,21 @@ impl CarrySessionV1 {
                 | CarryActionV1::Product(crate::account::products::ProductActionV1::Fixing { .. })
                 | CarryActionV1::Product(crate::account::products::ProductActionV1::Halt { .. }) => ClockPhaseV1::Observation,
                 _ => ClockPhaseV1::Scheduled,
+                }),
             };
             events.push(ClockEventV1 {
                 id: EventIdV1(event.event_id),
                 source: SourceIdV1(event.source_id),
                 source_sequence: event.source_sequence,
-                actor: ActorV1::Exchange,
+                actor,
                 times: EventTimesV1 {
                     economic: TimestampNs(event.economic_at),
                     available: TimestampNs(event.available_at),
                     received: TimestampNs(event.received_at),
                 },
                 at: ClockInstantV1 {
-                    ts: TimestampNs(event.available_at),
+                    ts: EventTimesV1 {economic: TimestampNs(event.economic_at), available: TimestampNs(event.available_at),
+                        received: TimestampNs(event.received_at)}.known_at(actor),
                     microstep: event.microstep,
                 },
                 phase,
@@ -162,6 +168,8 @@ impl CarrySessionV1 {
                 ..Default::default()
             },
             frontier: None,
+            order_execution: None,
+            order_callbacks: false,
             poisoned: false,
             failed_event: None,
             uncertain_event: None,
@@ -169,6 +177,9 @@ impl CarrySessionV1 {
     }
 
     pub fn advance_through(&mut self, cutoff: i64) -> FinancialResult<()> {
+        if self.order_callbacks {
+            return Err(FinancialErrorV1::InvalidInput("callback session requires actor-paused advance"));
+        }
         if self.poisoned {
             return Err(FinancialErrorV1::Poisoned);
         }
@@ -196,6 +207,11 @@ impl CarrySessionV1 {
     /// One existing economic dispatch boundary, shared by whole-run execution
     /// and actor-paused session adapters. Neither owner replays prior finance.
     pub(super) fn dispatch_node(&mut self, node: &ClockEventV1) -> FinancialResult<()> {
+        // The clock has dispatched this real cause. A failed order handler
+        // poisons the session, so no dependent operation can continue from it.
+        if self.economic.get(&node.id.0).is_some_and(|event| matches!(event.action, CarryActionV1::Order(_))) {
+            self.account.complete_external_cause(node.id.0);
+        }
         let result = self.guarded_dispatch(node.id.0, |session| {
             if let Some(operation) = session.financial.get(&node.id.0).cloned() {
                 session.process_financial(operation)
@@ -234,8 +250,14 @@ impl CarrySessionV1 {
         if self.poisoned {
             return Err(FinancialErrorV1::Poisoned);
         }
+        let account = self.account.fork_checkpoint()?;
+        let mut order_execution = self.order_execution.clone();
+        if let Some(order) = &mut order_execution {
+            order.owner = account.owner;
+            order.generation = order.generation.checked_add(1).ok_or(FinancialErrorV1::Overflow)?;
+        }
         Ok(Self {
-            account: self.account.fork_checkpoint()?,
+            account,
             state: self.state.clone(),
             frame: self.frame.clone(),
             mode: self.mode,
@@ -245,6 +267,8 @@ impl CarrySessionV1 {
             economic: self.economic.clone(),
             report: self.report.clone(),
             frontier: self.frontier,
+            order_execution,
+            order_callbacks: self.order_callbacks,
             poisoned: false,
             failed_event: None,
             uncertain_event: None,
@@ -488,6 +512,9 @@ impl CarrySessionV1 {
         Ok(())
     }
     fn process(&mut self, event: &CarryEventV1) -> FinancialResult<()> {
+        if let CarryActionV1::Order(action) = &event.action {
+            return self.order_event(event, action);
+        }
         // Only bounded lifecycle metadata is staged; the financial authority
         // uses its existing touched-key journal, never a full-account clone.
         let mut state = self.state.clone();

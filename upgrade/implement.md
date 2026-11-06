@@ -41496,6 +41496,11 @@ tests,21 domain/lattice cases and30 immutable-request cases pass at their pinned
 foundation identities; sets are described without counting reruns as new
 experiments. Real public/reactive trace39.2, integrated order/risk/reservations,
 final matrix/regression, resources/cleanup and the08 exit gate remain open.
+The subsequent [native coupled checkpoint](../docs/upgrades/q121-08/work-journal.md#native-coupled-checkpoint-not-public-promotion)
+qualifies343 native cases at its pinned source, including actual CarrySession
+accept/fill/cancel/FOK/received-callback controls. This is not the public route
+gate: FFI, runtime observed corrections, remaining fee/definition rows and final
+phase certification remain open.09 is still queued, not started.
 
 ---
 

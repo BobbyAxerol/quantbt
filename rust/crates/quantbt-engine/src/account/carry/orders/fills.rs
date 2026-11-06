@@ -1,0 +1,219 @@
+use super::{metadata::*, quantities::business_error};
+use crate::{
+    account::{carry::*, native_currency::*},
+    orders::{execution_v1::*, lifecycle_v1::*},
+};
+use quantbt_domain::ids::OrderHandle;
+
+impl CarrySessionV1 {
+    pub(super) fn fill_order_opportunity(
+        &mut self,
+        event: &CarryEventV1,
+        handle: OrderHandle,
+        old: NativeOrderV1,
+        opportunity: &OrderOpportunityV1,
+        lots: i64,
+        immediate: bool,
+    ) -> FinancialResult<()> {
+        let binding = self.order_binding(&old)?;
+        let math = crate::orders::execution_v1::financial::fill_math(
+            binding,
+            opportunity.role,
+            old.place.side,
+            &self.account.plan,
+        )?;
+        let amounts = math.amounts(lots, binding.price_quantum.amount(opportunity.price_ticks)?)?;
+        let mut next = old.clone();
+        let quantity = match &mut next.quote_budget {
+            Some(budget) => {
+                let spent = budget.consumed_by(&amounts)?;
+                budget.commit(&amounts)?;
+                spent
+            }
+            None => lots,
+        };
+        let report_id = self
+            .order_execution
+            .as_ref()
+            .expect("order owner")
+            .next_report;
+        let revision = next
+            .lifecycle
+            .current_revision()
+            .ok_or(FinancialErrorV1::InvalidInput(
+                "fill without accepted revision",
+            ))?
+            .id;
+        next.lifecycle
+            .apply_report(
+                ExecutionReportV1 {
+                    order: OrderIdV1(next.place.order_id),
+                    id: ReportIdV1(report_id),
+                    revision: ReportRevisionV1(0),
+                    order_revision: revision,
+                    times: event_times(event),
+                    economic_ordinal: Some(self.order_ordinal()?),
+                    value: ExecutionValueV1::Incremental {
+                        fill: FillIdV1(report_id),
+                        quantity: u64::try_from(quantity)
+                            .map_err(|_| FinancialErrorV1::Overflow)?,
+                        price_count: opportunity.price_ticks,
+                    },
+                },
+                ReportAdmissionV1::Original,
+            )
+            .map_err(order_error)?;
+        next.actual_fill_lots = next
+            .actual_fill_lots
+            .checked_add(lots)
+            .ok_or(FinancialErrorV1::Overflow)?;
+        let mut operations = Vec::new();
+        if let Some(id) = old.reservation_id {
+            operations.push(self.order_operation(
+                0,
+                event,
+                FinancialOperationKindV1::Release { id },
+            )?);
+        }
+        let mut fill = crate::orders::execution_v1::financial::fill_operation(
+            binding,
+            opportunity.role,
+            &self.account.plan,
+            next.place.account,
+            lots * i64::from(next.place.side),
+            opportunity.price_ticks,
+            self.order_execution
+                .as_ref()
+                .expect("order owner")
+                .next_operation
+                .checked_add(operations.len() as u64)
+                .ok_or(FinancialErrorV1::Overflow)?,
+            event.economic_at,
+        )?;
+        fill.available_at = event.available_at;
+        fill.causation_id = Some(event.event_id);
+        fill.correlation_id = next.place.order_id;
+        let actual_fees = fill.fees.clone();
+        operations.push(fill);
+        let reduce_finished = next.place.reduce_only && self.reducible_order_lots(&old)? == lots;
+        let terminate = (immediate || reduce_finished) && next.lifecycle.lifecycle().is_working();
+        if terminate {
+            next.lifecycle
+                .cancel_effective_with_ordinal(
+                    event_times(event),
+                    EconomicOrdinalV1(self.order_ordinal()?.0 + 1),
+                )
+                .map_err(order_error)?;
+        }
+        let resources = if next.lifecycle.lifecycle().is_working() {
+            self.order_required_resources_after(&next, event, &operations)?
+        } else {
+            vec![]
+        };
+        next.reservation_id = None;
+        if !resources.is_empty() {
+            let reservation_id = self
+                .order_execution
+                .as_ref()
+                .expect("order owner")
+                .next_operation
+                .checked_add(operations.len() as u64)
+                .ok_or(FinancialErrorV1::Overflow)?;
+            operations.push(self.order_operation(
+                operations.len() as u64,
+                event,
+                FinancialOperationKindV1::Reserve(FinancialReservationV1 {
+                    id: reservation_id,
+                    account: next.place.account,
+                    parent_id: next.place.task_id,
+                    package_id: 0,
+                    remaining: resources,
+                }),
+            )?);
+            next.reservation_id = Some(reservation_id);
+        }
+        if let Err(error) = self.check_order_risk(&old, &operations, event.available_at) {
+            return match error {
+                FinancialErrorV1::InvalidInput(reason) => {
+                    self.terminate_order(event, old.place.order_id, reason)
+                }
+                error => match business_error(&error) {
+                    Some(reason) => self.terminate_order(event, old.place.order_id, reason),
+                    None => Err(error),
+                },
+            };
+        }
+        let prepared =
+            match self.prepare_order_financial(&operations, FinancialAdmissionV1::ModelProposal) {
+                Ok(value) => value,
+                Err(error) => match business_error(&error) {
+                    Some(reason) => return self.terminate_order(event, old.place.order_id, reason),
+                    None => return Err(error),
+                },
+            };
+        let terminal_reason = terminate.then_some(if reduce_finished {
+            "REDUCE_ONLY_REMAINDER_CANCELED"
+        } else {
+            "IMMEDIATE_REMAINDER_CANCELED"
+        });
+        let report = self.fill_report(event, &next, opportunity, &actual_fees, terminal_reason)?;
+        self.preflight_order_report(event.event_id, &report)?;
+        // No liquidity, order or money changes until all native accounting
+        // operations (including the actual per-fill fee) have previewed.
+        let effects = self.commit_order_financial(prepared)?;
+        self.consume_order_operations(operations.len())?;
+        self.install_order(handle, next.clone())?;
+        let state = self.order_execution.as_mut().expect("order owner");
+        let liquidity = state
+            .current_liquidity
+            .get_mut(&(opportunity.symbol, opportunity.side))
+            .ok_or(FinancialErrorV1::InvalidInput("fill lost shared liquidity"))?;
+        liquidity.remaining_lots = liquidity
+            .remaining_lots
+            .checked_sub(lots)
+            .filter(|v| *v >= 0)
+            .ok_or(FinancialErrorV1::Overflow)?;
+        self.emit_order_fill(
+            event,
+            &next,
+            opportunity,
+            lots,
+            actual_fees,
+            effects,
+            terminal_reason,
+        )
+    }
+
+    pub(super) fn terminate_order(
+        &mut self,
+        event: &CarryEventV1,
+        id: u64,
+        reason: &'static str,
+    ) -> FinancialResult<()> {
+        let (handle, old) = self.order_snapshot(id)?;
+        if !old.lifecycle.lifecycle().is_working() {
+            return Ok(());
+        }
+        let mut next = old.clone();
+        let expired = matches!(
+            event.action,
+            CarryActionV1::Order(OrderActionV1::Expire { .. })
+        );
+        if expired {
+            next.lifecycle
+                .expire_with_ordinal(event_times(event), self.order_ordinal()?)
+                .map_err(order_error)?;
+        } else {
+            next.lifecycle
+                .cancel_effective_with_ordinal(event_times(event), self.order_ordinal()?)
+                .map_err(order_error)?;
+        }
+        let (packet, count) = self.prepare_order_reservation(&old, &mut next, event)?;
+        let report = self.terminal_report(event, &next, expired, reason)?;
+        self.preflight_order_report(event.event_id, &report)?;
+        let effects = self.commit_order_financial(packet)?;
+        self.consume_order_operations(count)?;
+        self.install_order(handle, next.clone())?;
+        self.emit_order_terminal(event, &next, expired, reason, effects)
+    }
+}

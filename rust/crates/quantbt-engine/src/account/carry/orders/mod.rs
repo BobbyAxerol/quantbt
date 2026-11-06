@@ -1,0 +1,16 @@
+//! Order control extends the existing causal/financial session. No additional
+//! scheduler, cash book, venue service or callback-side matching loop.
+
+mod admission;
+mod control;
+mod dispatch;
+mod emission;
+mod fills;
+mod financial;
+mod matching;
+mod metadata;
+mod quantities;
+mod reports;
+mod resources;
+mod risk;
+mod scheduling;

@@ -1,0 +1,256 @@
+//! Order admission policy over Q121-07's exact, bounded completion envelope.
+
+use crate::{
+    account::{carry::CarrySessionV1, native_currency::*, risk::*},
+    orders::execution_v1::{financial::fill_operation, *},
+};
+use std::collections::BTreeSet;
+
+impl CarrySessionV1 {
+    /// Check one exact prospective fill packet, without posting or allocating IDs.
+    /// Include any reservation replacement/release in `operations`; replacing a
+    /// candidate removes only its completion, never its actual reserved resources.
+    /// All packet operations must be available at `at`. The caller still owns
+    /// eligibility, reduce-only, price bounds, FOK atomicity and final preview.
+    pub(super) fn check_order_risk(
+        &self,
+        candidate: &NativeOrderV1,
+        operations: &[FinancialOperationV1],
+        at: i64,
+    ) -> FinancialResult<()> {
+        if self.poisoned {
+            return Err(FinancialErrorV1::Poisoned);
+        }
+        let orders = self
+            .order_execution
+            .as_ref()
+            .ok_or(FinancialErrorV1::InvalidInput(
+                "order risk requires configured orders",
+            ))?;
+        if !candidate.lifecycle.lifecycle().is_working() {
+            return invalid("order risk candidate must have accepted working terms");
+        }
+        let excluded_order_id = Some(candidate.place.order_id);
+        let operations = candidate_operations(&self.account, candidate, operations)?;
+        let physical = candidate_account(&self.account, &operations, at)?;
+        if physical != candidate.place.account {
+            return invalid("order risk candidate physical account mismatch");
+        }
+        for operation in &operations {
+            self.validate_financial_dependency(operation)?;
+        }
+        let Some(template) = orders.risk.as_deref() else {
+            // No margin proxy or display-FX buying power for an unconfigured
+            // account. An isolated native-funded close needs no margin formula.
+            for operation in &operations {
+                if let FinancialOperationKindV1::PositionFill {
+                    account,
+                    instrument,
+                    lots,
+                    ..
+                } = operation.kind
+                {
+                    let before = self
+                        .account
+                        .state()
+                        .positions
+                        .get(&(account, instrument))
+                        .map_or(0, |position| position.lots);
+                    if !strict_close(before, i128::from(before) + i128::from(lots)) {
+                        return invalid("position-risk-increasing order requires configured risk");
+                    }
+                    for handle in orders.indexes.active_priority_iter() {
+                        let pending = orders
+                            .orders
+                            .get(handle)
+                            .ok_or(FinancialErrorV1::InvalidInput("stale order risk index"))?;
+                        if Some(pending.place.order_id) == excluded_order_id
+                            || !pending.lifecycle.lifecycle().is_working()
+                            || pending.lifecycle.quantities().working == 0
+                            || pending.place.account != account
+                        {
+                            continue;
+                        }
+                        let binding = orders
+                            .bindings
+                            .get(&pending.place.symbol)
+                            .ok_or(FinancialErrorV1::InvalidInput("missing order risk binding"))?;
+                        if binding.kind == (OrderInstrumentKindV1::Position { instrument }) {
+                            return invalid("pending position completion requires configured risk");
+                        }
+                    }
+                }
+            }
+            self.account.preview_batch(
+                &operations,
+                FinancialAdmissionV1::ModelProposal,
+                FinancialFaultV1::None,
+            )?;
+            return Ok(());
+        };
+
+        let mut request = order_risk_request(template, at)?;
+        let mut used_ids = BTreeSet::new();
+        for operation in &operations {
+            used_ids.insert(operation.operation_id);
+            used_ids.insert(operation.source_event_id);
+        }
+        let mut next_id = orders.next_operation;
+        let mut reductions = Vec::new();
+        for handle in orders.indexes.active_priority_iter() {
+            let pending = orders
+                .orders
+                .get(handle)
+                .ok_or(FinancialErrorV1::InvalidInput("stale order risk index"))?;
+            if Some(pending.place.order_id) == excluded_order_id
+                || !pending.lifecycle.lifecycle().is_working()
+                || pending.lifecycle.quantities().working == 0
+            {
+                continue;
+            }
+            // Reserve a commitment slot for the candidate as well.
+            if request.commitments.len() + 1 >= RISK_MAX_COMMITMENTS_V1 {
+                return invalid("order risk completion envelope exceeds eight packets");
+            }
+            let binding = orders
+                .bindings
+                .get(&pending.place.symbol)
+                .ok_or(FinancialErrorV1::InvalidInput("missing order risk binding"))?;
+            let role = if pending.place.post_only {
+                OrderLiquidityRoleV1::Maker
+            } else if binding.maker_fees == binding.taker_fees {
+                OrderLiquidityRoleV1::Taker
+            } else {
+                return invalid("pending order risk completion has ambiguous fee role");
+            };
+            let requested_lots = self.demand_lots(
+                pending,
+                pending.reserve_price_ticks,
+                role,
+                binding.maximum_lots,
+            )?;
+            let lots = if pending.place.reduce_only {
+                let capped = self.demand_lots(
+                    pending,
+                    pending.reserve_price_ticks,
+                    role,
+                    self.reducible_order_lots(pending)?,
+                )?;
+                if capped != requested_lots {
+                    return invalid(
+                        "pending reduce-only completion requires path-dependent sizing",
+                    );
+                }
+                if let OrderInstrumentKindV1::Position { instrument } = binding.kind {
+                    reductions.push(ReduceOnlyCompletion {
+                        bit: 1 << request.commitments.len(),
+                        account: pending.place.account,
+                        instrument,
+                    });
+                }
+                capped
+            } else {
+                requested_lots
+            };
+            if lots == 0 {
+                return invalid("pending order risk completion is untradable dust");
+            }
+            while used_ids.contains(&next_id)
+                || self.account.applied.contains_key(&next_id)
+                || self
+                    .account
+                    .source_applied
+                    .range((next_id, 0)..=(next_id, u32::MAX))
+                    .next()
+                    .is_some()
+            {
+                next_id = next_id.checked_add(1).ok_or(FinancialErrorV1::Overflow)?;
+            }
+            if !((1_u64 << 61)..(1_u64 << 62)).contains(&next_id) {
+                return Err(FinancialErrorV1::Capacity);
+            }
+            let mut operation = fill_operation(
+                binding,
+                role,
+                &self.account.plan,
+                pending.place.account,
+                lots.checked_mul(i64::from(pending.place.side))
+                    .ok_or(FinancialErrorV1::Overflow)?,
+                pending.reserve_price_ticks,
+                next_id,
+                at,
+            )?;
+            used_ids.insert(next_id);
+            operation.reservation = pending.reservation_id.map(|id| ReservationUseV1 {
+                id,
+                required_remainder: Vec::new(),
+            });
+            self.validate_financial_dependency(&operation)?;
+            request.commitments.push(RiskCommitmentV1 {
+                commitment_id: pending.place.order_id,
+                account: pending.place.account,
+                operations: vec![operation],
+                // The exact fill is valued in every subset. Do not also invent
+                // an order margin charge from notional or a reservation amount.
+                initial_charge: 0.0,
+                maintenance_charge: 0.0,
+            });
+        }
+        let candidate_bit = 1_usize << request.commitments.len();
+        if candidate.place.reduce_only {
+            if let OrderInstrumentKindV1::Position { instrument } =
+                self.order_binding(candidate)?.kind
+            {
+                reductions.push(ReduceOnlyCompletion {
+                    bit: candidate_bit,
+                    account: physical,
+                    instrument,
+                });
+            }
+        }
+        let candidate_id = (0..=RISK_MAX_COMMITMENTS_V1 as u64)
+            .find(|id| {
+                request
+                    .commitments
+                    .iter()
+                    .all(|packet| packet.commitment_id != *id)
+            })
+            .ok_or(FinancialErrorV1::Capacity)?;
+        request.commitments.push(RiskCommitmentV1 {
+            commitment_id: candidate_id,
+            account: physical,
+            operations,
+            initial_charge: 0.0,
+            maintenance_charge: 0.0,
+        });
+        let report = assess_risk_v1(&self.account, &request, &self.liquidity_ladder()?)?;
+        check_reduce_only_completions(&report, &reductions)?;
+        // Q121-07 enumerates masks in ascending order, with the candidate last
+        // in each packet sequence. No extra account-fork loop is needed here.
+        for mask in 0..candidate_bit {
+            let before = completion(&report, mask)?;
+            let after = completion(&report, mask | candidate_bit)?;
+            check_transition(before, after)?;
+        }
+        Ok(())
+    }
+}
+
+fn invalid<T>(message: &'static str) -> FinancialResult<T> {
+    Err(FinancialErrorV1::InvalidInput(message))
+}
+
+mod completion;
+mod policy;
+mod request;
+
+use completion::{ReduceOnlyCompletion, check_reduce_only_completions, completion};
+use policy::{check_transition, strict_close};
+use request::{candidate_account, candidate_operations, order_risk_request};
+
+#[cfg(test)]
+mod test_support;
+
+#[cfg(test)]
+#[path = "risk_tests.rs"]
+mod tests;

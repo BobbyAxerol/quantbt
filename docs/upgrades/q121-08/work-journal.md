@@ -111,3 +111,79 @@ bytes and scratch601,911,296bytes remain within the registered ceilings.
 `serial-owner-final-001` separately passes15 OS-owner supervision tests under the
 current harness. Current documentation-link/anchor and module-architecture
 checks pass. These commands are component receipts, not an08 phase exit.
+
+### Integrated Order Admission Registration
+
+The existing CarrySession is being extended with the actual order arena,
+command-arrival/match/feedback nodes and the same native-currency journal. The
+new opt-in modeled profile reserves native spending at its declared upper price
+and per-fill fee bound; it does not infer venue execution from an OHLC touch.
+Positive per-fill rounding/minima are bounded conservatively by exact tradable
+lot blocks; anticipated rebates do not finance admission. Fee-inclusive quote
+spend remains capped in its own currency, not by reporting-FX conversion.
+The reservation preview is not an additional PnL/account engine. Actual fills
+release/re-reserve the accepted remainder in one existing financial journal.
+
+Before the first coupled-order test outcomes, registered controls assert:
+two competing GTC orders share three actual lots; a cancel requested at20 is
+not effective until24; a failed four-lot FOK leaves three lots for a separate
+three-lot FOK; actual fill at10 is absent from the client view at11 and present
+at12; a dirty callback cannot retry and cannot rewind that fill. Native request
+records and synthetic opportunity tapes are not public-FFI route certificates.
+Each report distinguishes actual cumulative lots, demand-unit consumption and
+client-known quantities. A cancellation acknowledgement that overtakes fill
+details masks its quantity fields until the received execution prefix is complete.
+
+The preceding `rust-order-session-001` failure is retained: three new static
+audit fixtures placed an entry at bar0, which is reserved for the initial
+snapshot in that runner. Their calendars now contain the explicit empty initial
+bar; expected quantities, fees and accounting were not changed. The corrected
+`rust-order-session-002` passes207 engine-library cases with one Rust test thread,
+but predates the coupled admission/matching work above. It is not an08 exit.
+Public routing/FFI, observed-report corrections, final source-bound regression,
+performance/resource receipts and cleanup remain open;09 has not started.
+
+### Native Coupled Checkpoint, Not Public Promotion
+
+`rust-integrated-order-001` is FAIL_RETAINED: one newly authored spot-risk test
+fixture seeded a flat derivative with a nonzero entry basis. The existing
+financial opening-state guard correctly rejected it before the intended test.
+The fixture now uses entry0 only when quantity0; no financial formula, expected
+cash/position or tolerance was changed. The other231 library cases passed in
+that attempt; the coupled integration executable had not run yet.
+
+After that fixture correction and removal of three unused imports,
+`rust-integrated-order-002` passes232 engine-library cases plus the three actual
+CarrySession order tests. `rust-integrated-regression-001` passes343 unique native
+cases across domain/engine library and integration suites, with0 failed/ignored.
+These sets overlap; do not add their totals. Both final commands pin Rust source
+manifest `2f9524968d12be77fe271d9e23014d7b1b8ebe612e80375827d9cf91de120526`.
+The regression log hash is
+`4afdb35457c83e26782c50160c1ea716f06bf6df682f11cca40d9ac93dd0b222`.
+The integrated command sampled777,302,016bytes aggregate owned RSS and
+679,251,968bytes scratch; both below the registered2GiB/4GiB bounds. One
+OS-locked owner and one Rust/numeric test thread were enforced. This is not a
+matched old/new performance benchmark. `integrated-architecture-001` passes
+without raising module limits. New responsibilities remain in focused modules.
+
+Exact coupled outcomes: two two-lot spot orders consume a shared three-lot
+opportunity as2+1, leaving one lot reserved until cancel-effective24 (request20,
+receive26). QUOTE cash100000counts ends97000, BASE ends300counts, reserve0.
+A separate four-lot FOK fails against capacity3 without consuming it; the
+independent three-lot FOK then fills3. A client callback cannot see the
+time10/gross3 fill at11; it sees received BASE300counts at12. Deliberately failing
+that callback retains the actual fill and forbids retry, even with score output
+and no audit postings. Nine received-report controls cover duplicate/conflicting
+publication, overtaking acknowledgements and masked execution-detail prefixes.
+Sixteen shared-risk controls cover completion envelopes, risk/display-numeraire
+separation, observation vintages, native-currency shortfall and nonreversing
+reductions under an existing initial-margin deficit.
+
+Risk completion scope here is explicitly fixed-price whole packets in the
+shared envelope order. Ambiguous fee-role completions, unmapped external
+commitments and path-dependent reduce-only completions reject explicitly; no
+arbitrary execution-permutation, queue/depth or venue-exact certificate follows.
+The actual fill preflight includes its final remainder re-reservation. Public
+FFI/static/callback/reactive/intrabar proof, runtime observed corrections, fee-tier
+and definition-change rows, full output/matrix/compatibility, matched cost checks
+and phase cleanup remain open. Component commits do not close08 or start09.

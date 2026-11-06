@@ -1,0 +1,180 @@
+//! Reserve native debits under the declared fill-price/per-fill-fee bound.
+//! Financial preview, not an order-side currency conversion, determines debits.
+use super::financial::{PreparedOrderFinancialV1, required_spending};
+use crate::{
+    account::{carry::*, native_currency::*},
+    orders::execution_v1::*,
+};
+
+impl CarrySessionV1 {
+    /// Conservative per-fill fee/rounding bound: every tradable exact lattice
+    /// block can be a separate fill. Rebates cannot fund an acceptance reserve.
+    pub(super) fn order_required_resources(
+        &self,
+        order: &NativeOrderV1,
+        event: &CarryEventV1,
+    ) -> FinancialResult<Vec<ResourceAmountV1>> {
+        self.order_required_resources_after(order, event, &[])
+    }
+
+    pub(super) fn order_required_resources_after(
+        &self,
+        order: &NativeOrderV1,
+        event: &CarryEventV1,
+        prefix: &[FinancialOperationV1],
+    ) -> FinancialResult<Vec<ResourceAmountV1>> {
+        let binding = self.order_binding(order)?;
+        let ticks = order.reserve_price_ticks;
+        let mut worst = std::collections::BTreeMap::new();
+        let before = self
+            .account
+            .preview_batch(
+                prefix,
+                FinancialAdmissionV1::RecordedFact,
+                FinancialFaultV1::None,
+            )?
+            .effects(&self.account)?;
+        for role in [OrderLiquidityRoleV1::Maker, OrderLiquidityRoleV1::Taker] {
+            let math = crate::orders::execution_v1::financial::fill_math(
+                binding,
+                role,
+                order.place.side,
+                &self.account.plan,
+            )?;
+            let price = binding.price_quantum.amount(ticks)?;
+            let cap = if order.place.reduce_only {
+                self.reducible_order_lots(order)?
+            } else {
+                binding.maximum_lots
+            };
+            let lots = self.demand_lots(order, ticks, role, cap)?;
+            if lots == 0 {
+                continue;
+            }
+            let step = math.exact_lot_multiple(price)?;
+            let block = math.amounts(step, price)?;
+            let mut op = crate::orders::execution_v1::financial::fill_operation(
+                binding,
+                role,
+                &self.account.plan,
+                order.place.account,
+                lots * i64::from(order.place.side),
+                ticks,
+                self.order_execution
+                    .as_ref()
+                    .expect("order owner")
+                    .next_operation
+                    .checked_add(prefix.len() as u64)
+                    .ok_or(FinancialErrorV1::Overflow)?,
+                event.economic_at,
+            )?;
+            op.available_at = event.available_at;
+            for (fee, (_, per_block)) in op.fees.iter_mut().zip(block.fees) {
+                fee.count = fee.count.max(0).max(
+                    per_block
+                        .max(0)
+                        .checked_mul(lots / step)
+                        .ok_or(FinancialErrorV1::Overflow)?,
+                );
+            }
+            // RecordedFact is a noncommitting calculation here: the proposed
+            // reservation below still has to pass ModelProposal spendability.
+            let mut operations = prefix.to_vec();
+            operations.push(op);
+            let preview = self.account.preview_batch(
+                &operations,
+                FinancialAdmissionV1::RecordedFact,
+                FinancialFaultV1::None,
+            )?;
+            let mut effects = preview.effects(&self.account)?;
+            // A suffix can bring a touched balance back to its original value;
+            // the whole preview then omits it. Restore that key before taking
+            // the prefix-relative delta, otherwise receipts could hide debits.
+            for old in &before.balances {
+                if !effects.balances.iter().any(|row| row.key == old.key) {
+                    effects.balances.push(FinancialBalanceEffectV1 {
+                        key: old.key,
+                        before: old.before,
+                        after: old.before,
+                    });
+                }
+            }
+            for effect in &mut effects.balances {
+                if let Some(value) = before.balances.iter().find(|old| old.key == effect.key) {
+                    effect.before = value.after;
+                }
+            }
+            for amount in required_spending(&effects)? {
+                worst
+                    .entry(amount.currency)
+                    .and_modify(|value: &mut i64| *value = (*value).max(amount.count))
+                    .or_insert(amount.count);
+            }
+        }
+        if let Some(budget) = order.quote_budget {
+            if budget.mode == crate::orders::budget_v1::OrderQuoteBudgetModeV1::FeeInclusive {
+                if let OrderInstrumentKindV1::Spot { quote, .. } = binding.kind {
+                    if order.place.side == 1 {
+                        if let Some(value) = worst.get_mut(&quote) {
+                            *value = (*value).min(budget.remaining()?);
+                        }
+                    }
+                }
+            }
+        }
+        Ok(worst
+            .into_iter()
+            .map(|(currency, count)| ResourceAmountV1 { currency, count })
+            .collect())
+    }
+
+    /// Release/re-reserve is one financial journal. Failed amendment therefore
+    /// retains its original reserve and working revision in the live owner.
+    pub(super) fn prepare_order_reservation(
+        &self,
+        old: &NativeOrderV1,
+        new: &mut NativeOrderV1,
+        event: &CarryEventV1,
+    ) -> FinancialResult<(PreparedOrderFinancialV1, usize)> {
+        let mut operations = Vec::new();
+        if let Some(id) = old.reservation_id {
+            operations.push(self.order_operation(
+                operations.len() as u64,
+                event,
+                FinancialOperationKindV1::Release { id },
+            )?);
+        }
+        let remaining = if new.lifecycle.lifecycle().is_working() {
+            self.order_required_resources(new, event)?
+        } else {
+            vec![]
+        };
+        new.reservation_id = None;
+        if !remaining.is_empty() {
+            let id = self
+                .order_execution
+                .as_ref()
+                .expect("order owner")
+                .next_operation
+                .checked_add(operations.len() as u64)
+                .ok_or(FinancialErrorV1::Overflow)?;
+            let reservation = FinancialReservationV1 {
+                id,
+                account: new.place.account,
+                parent_id: new.place.task_id,
+                package_id: 0,
+                remaining,
+            };
+            operations.push(self.order_operation(
+                operations.len() as u64,
+                event,
+                FinancialOperationKindV1::Reserve(reservation),
+            )?);
+            new.reservation_id = Some(id);
+        }
+        let count = operations.len();
+        let packet =
+            self.prepare_order_financial(&operations, FinancialAdmissionV1::ModelProposal)?;
+        Ok((packet, count))
+    }
+}

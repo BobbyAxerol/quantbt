@@ -196,23 +196,75 @@ pub enum OrderReportKindV1 {
 pub struct OrderReportV1 {
     pub report_id: u64,
     pub order_id: u64,
-    pub task_id: u64,
+    pub task_id: Option<u64>,
     pub command_id: u64,
     pub revision_id: u64,
     pub kind: OrderReportKindV1,
     pub economic_at: i64,
     pub available_at: i64,
     pub received_at: i64,
-    pub symbol: u32,
-    pub account: AccountId,
-    pub side: i8,
+    pub symbol: Option<u32>,
+    pub account: Option<AccountId>,
+    pub side: Option<i8>,
+    pub accepted_count: i64,
+    pub filled_count: i64,
+    pub working_count: i64,
+    pub terminal_unfilled_count: i64,
+    /// Immutable cumulative actual lots, retained for audit, not client getters.
+    pub actual_fill_lots: i64,
+    /// Publisher-assigned actual lot delta for this report (side is separate).
+    pub fill_delta_lots: i64,
+    /// Publisher-assigned last fill-detail report included in these counters.
+    pub execution_detail_watermark: Option<u64>,
+    pub fill_price_ticks: Option<i64>,
+    pub liquidity_role: Option<OrderLiquidityRoleV1>,
+    pub fees: Vec<(CurrencyId, i64)>,
+    pub reason: Option<&'static str>,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct OrderReportQuantitiesV1 {
     pub accepted_count: i64,
     pub filled_count: i64,
     pub working_count: i64,
     pub terminal_unfilled_count: i64,
     pub actual_fill_lots: i64,
+}
+
+/// Received execution knowledge, not current exchange inventory. Audit absolute
+/// counters are deliberately absent when an earlier execution detail is missing.
+#[derive(Clone, Debug, PartialEq)]
+pub struct ReceivedOrderReportV1 {
+    pub report_id: u64,
+    pub order_id: u64,
+    pub task_id: Option<u64>,
+    pub command_id: u64,
+    pub revision_id: u64,
+    pub kind: OrderReportKindV1,
+    pub economic_at: i64,
+    pub available_at: i64,
+    pub received_at: i64,
+    pub symbol: Option<u32>,
+    pub account: Option<AccountId>,
+    pub side: Option<i8>,
+    pub known_quantities: Option<OrderReportQuantitiesV1>,
+    pub fill_delta_lots: i64,
+    pub execution_detail_watermark: Option<u64>,
     pub fill_price_ticks: Option<i64>,
     pub liquidity_role: Option<OrderLiquidityRoleV1>,
     pub fees: Vec<(CurrencyId, i64)>,
     pub reason: Option<&'static str>,
+}
+
+/// An owned snapshot of received facts. No exchange-state getter, valuation,
+/// margin calculation or future market arrays are embedded in this context.
+#[derive(Clone, Debug, PartialEq)]
+pub struct OrderDecisionViewV1 {
+    pub decision_id: u64,
+    pub event_id: u64,
+    pub received_at: i64,
+    pub known_balances: Vec<(AccountId, CurrencyId, [i128; 7])>,
+    pub known_positions: Vec<(AccountId, InstrumentId, i128)>,
+    pub delivered_financial_reports: usize,
+    pub received_reports: Vec<ReceivedOrderReportV1>,
 }
