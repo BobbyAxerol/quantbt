@@ -20,6 +20,18 @@ def plotted(count=12):
     return DomainView("portfolio", "portfolio", "full", tuple(panels))
 
 
+def test_positive_equity_is_not_flattened_by_a_forced_zero_axis():
+    from quantbt.viz.domain_renderer import _utc_label
+
+    series = DomainSeries("equity", "Actual equity", np.array([10, 20]), np.array([20_000., 20_100.]), "USD")
+    view = DomainView("account", "account", "full", (DomainPanel("equity", "Equity", "USD", (series,)),))
+    figure = render_domain_view(view)
+    assert figure.axes[0].get_ylim()[0] > 19_000.
+    np.testing.assert_array_equal(figure.axes[0].lines[0].get_ydata(), series.y)
+    assert "000000000 ns" not in _utc_label(1_735_689_600_000_000_000)
+    assert "000000017 ns" in _utc_label(1_735_689_600_000_000_017)
+
+
 @pytest.mark.parametrize("figsize", ((8, 6), (14, 9)))
 @pytest.mark.parametrize("theme", ("dark", "light"))
 def test_many_panels_paginate_preserving_every_artist_and_canvas(figsize, theme):

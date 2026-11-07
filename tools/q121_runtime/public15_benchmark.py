@@ -605,7 +605,9 @@ def main():
             "admission_only": args.smoke, "profiler_used": False, "raw_samples_sha256": file_hash(output / "samples.jsonl"),
             "shard_policy": "use --aggregate; never pool smoke/cold/warmups or duplicate global indices; identical host/harness/source/native/contract/fixture pins required",
             "unsupported_fixtures": {name: description for name, (_, description) in ROSTER.items() if description.startswith("UNSUPPORTED")}})
-        print(encode({"output": str(output), "errors": len(errors), "comparisons": summary}), flush=True)
+        brief = {name: [{key: row.get(key) for key in ("comparator", "gate", "ratios")}
+                        for row in comparisons] for name, comparisons in summary.items()}
+        print(encode({"output": str(output), "errors": len(errors), "comparisons": brief}), flush=True)
         bad = any(item["gate"] in {"REGRESSION", "NOT_COMPARABLE_CONTRACT_MISMATCH", "ERROR_NO_MATCHED_SAMPLES"}
                   for comparisons in summary.values() for item in comparisons)
         return 1 if errors or bad or not unchanged else 0

@@ -17,7 +17,7 @@ def example(output):
                             close=close, volume=10_000.), index=index)
     signal = pd.Series(np.where(np.arange(len(index)) % 32 < 16, 1., -1.), index=index)
     endpoint = QuantBTEndpoint.pct_equity(initial_capital=20_000., leverage=1.,
-        alloc_per_trade=.1, fee_rate=.0004, target_runtime="numba")
+        alloc_per_trade=.1, fee=.0008, fee_rate=.0004, target_runtime="rust", report_level="audit")
     result = endpoint.backtest(data=data, signal=signal, symbols=["SYNTHETIC"])
     financial_before = result.equity.copy(deep=True)
     figures = []

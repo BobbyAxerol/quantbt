@@ -34,7 +34,7 @@ def _color(series, palette, theme):
 def _utc_label(timestamp):
     seconds, nanos = divmod(int(timestamp), 1_000_000_000)
     stamp = datetime.fromtimestamp(seconds, timezone.utc)
-    return stamp.strftime("%Y-%m-%d\n%H:%M:%S UTC") + f"\n{nanos:09d} ns"
+    return stamp.strftime("%Y-%m-%d\n%H:%M:%S UTC") + (f"\n{nanos:09d} ns" if nanos else "")
 
 
 def _table(ax, tile, palette):
@@ -112,7 +112,11 @@ def _panel(ax, tile, palette, theme, slot):
         caption += "; selected ticks, complete category key on continuation pages"
     caption = fill(caption, text_width(slot[2] - .8))
     ax.set_xlabel(caption + ("\n" + tile.caption if tile.caption else ""), fontsize=8)
-    ax.axhline(0, color=palette["reference"], linewidth=.6, linestyle=":")
+    absolute_nav = panel.key == "equity" or panel.key.endswith((":unit", ":physical"))
+    if absolute_nav:
+        ax.ticklabel_format(axis="y", style="plain", useOffset=False)
+    else:
+        ax.axhline(0, color=palette["reference"], linewidth=.6, linestyle=":")
     if "drawdown" in panel.title.lower():
         ax.invert_yaxis()
         if panel.unit == "fraction":

@@ -8,7 +8,7 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parents[2]
 BASE = "cd508830ba370de7a36a4558e7e48f77d8cad7ac"
-MANIFEST = ROOT / "docs/upgrades/q121-15/source_authority_changes_v3.json"
+MANIFEST = ROOT / "docs/upgrades/q121-15/source_authority_changes_v4.json"
 GROUPS = {
     "legacy_bartouch_compatibility_not_new_accounting": (
         "rust/crates/quantbt-engine/src/session.rs",

@@ -49,6 +49,23 @@ def save(path, value):
         stream.write("\n")
 
 
+def save_source_pins(path, value):
+    if LANE.parent.name != "q121-15":
+        return save(path, value)
+    data = (json.dumps(value, sort_keys=True, indent=2, allow_nan=False) + "\n").encode()
+    store = LANE / "source-pin-sets"
+    store.mkdir(exist_ok=True)
+    shared = store / (hashlib.sha256(data).hexdigest() + ".json")
+    if shared.exists():
+        if shared.is_symlink() or shared.read_bytes() != data:
+            raise ValueError("source pin content-addressed custody failed")
+    else:
+        with shared.open("xb") as stream:
+            stream.write(data)
+        shared.chmod(0o444)
+    os.link(shared, path)
+
+
 def descendants(pid):
     pending, found = [pid], set()
     while pending:
@@ -130,7 +147,7 @@ def run(lock_fd):
     output = LANE / args.name
     output.mkdir(exist_ok=False)
     source = pins(args.rust_only, args.tools_only)
-    save(output / "source-pins.json", source)
+    save_source_pins(output / "source-pins.json", source)
     save(output / "entry.json", {"captured_utc": datetime.now(timezone.utc).isoformat(),
         "command": command, "plan_sha256": digest(plan_path),
         "free_bytes": free.f_bavail * free.f_frsize, "free_inodes": free.f_favail, "limits": plan["limits"]})
