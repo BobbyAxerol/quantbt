@@ -181,3 +181,27 @@ from this execution journal.
   The already completed low-churn aggregation remains self-contained; it is
   not pooled with a different harness identity. Subsequent workloads retain
   their own exact registration and are synthesized as separate comparisons.
+
+## Mature Meta And Final Actual Producers
+
+- `mature-event-meta-current`:40PASS across generic callback/command Python
+  andRust plus reset-flat W3. `mature-v3-meta-current`:12PASS for the actual
+  generic v3-next-open Python/Rust clocks. These include mature fit/rank,
+  applied parameters, raw measurement/account reconstruction, off/shadow RNG
+  and unavailable/future market/label/model rejection.
+- Scalar three-cutoff matrix:127PASS/3SKIP; portfolio/basket/arbitrage/delivery:
+  92PASS/12SKIP. All these skips explicitly reject comparing their own account
+  to an inapplicable same-close scalar scorer. Their original-account checks
+  run; the skipped comparisons are not PASS or missing engine implementation.
+- Actual renderer coverage now additionally executes generic callback,
+  activation-time command tape, numeric reactive, Mode1/4/5, APF and a selected
+  diagnostics-first Mode5 procedure. No financial source patch was needed.
+  Initial test receipts retain duplicate profile/report-level rejection, an
+  entry mistakenly placed at initial-state bar0, and a full-result witness
+  backdated before the actual search. Correct fixtures honor the existing
+  factory/activation/availability contracts, not weakened production guards.
+- `public-final-source-v5`:128PASS in133.29s pytest time; whole source pin
+  `fb88af231a012eea799268d2d7206c2d147840491e5d6f069105d0a33bfdfec2`.
+  Rendering does not repeat analysis/calibration, mutate the original record
+  or present full-development evidence as independent OOS. This replaces no
+  original receipt and does not complete the remaining performance/cleanup.

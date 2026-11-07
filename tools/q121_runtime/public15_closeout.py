@@ -19,7 +19,7 @@ PRIMARY = (
     "wfo_mode5", "plot_report",
 )
 PROOFS = (
-    "public-final-source-v4", "benchmark-interrupt-regression", "closeout-evidence-tests",
+    "public-final-source-v5", "benchmark-interrupt-regression", "closeout-evidence-tests",
     "native-regression-final",
     "producer-review-and-safe-process", "diagnostics-regression-current",
     "metrics-regression-scoped", "mature-event-meta-current", "mature-v3-meta-current",
@@ -68,6 +68,10 @@ def receipt(path):
     junit = directory / "junit.xml"
     if junit.exists():
         row["junit"] = {**reference(junit), **junit_counts(junit)}
+        row["unexecuted"] = [dict(name=case.attrib.get("name"),
+                                  reason=case.find("skipped").attrib.get("message", ""))
+                             for case in ET.parse(junit).getroot().iter("testcase")
+                             if case.find("skipped") is not None]
         if value["status"] == "PASS" and (row["junit"]["failed"] or row["junit"]["errors"]):
             raise ValueError("passing receipt contradicts JUnit")
     return row
