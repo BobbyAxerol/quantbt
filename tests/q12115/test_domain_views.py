@@ -308,6 +308,9 @@ def test_incompatible_units_and_bad_preset_are_rejected():
         build_domain_view(completed(), preset="invented")
     with pytest.raises(ValueError, match="completed result required"):
         build_domain_view(None)
+    for preset in ("apf", "wfo"):
+        with pytest.raises(TypeError, match="terminal financial snapshot"):
+            build_domain_view(financial(), preset=preset)
 
 
 def test_module_level_imports_do_not_load_matplotlib():

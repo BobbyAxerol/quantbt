@@ -35,6 +35,8 @@ def build_domain_view(result, *, preset="account", scope="auto"):
         return DomainView("apf", preset, scope, tuple(panels), identity,
                           ("Unit NAV and physical funds are separate canonical facts",))
     if metadata.get("financial_contract") == "native_currency_v1":
+        if preset in {"apf", "wfo"}:
+            raise TypeError("terminal financial snapshot cannot supply an APF or WFO analysis")
         if scope not in {"auto", "full"}:
             raise ValueError("native financial snapshot has no test/OOS return scope")
         from .domain_financial import financial_panels
