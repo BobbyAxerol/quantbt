@@ -27,7 +27,7 @@ PROOFS = (
     "current-financial-boundaries", "core-public-gallery-v2", "architecture-gate",
     "public-api-inventory", "domain-public-gallery-v2",
     "retention-amendment-tests", "acceptance-composition-current",
-    "acceptance-final-reconciliation", "q121-data-handshake-current",
+    "acceptance-final-reconciliation", "q121-data-handshake-current", "collector-final-tests",
 )
 
 
@@ -142,13 +142,14 @@ def benchmark_inventory():
     return rows
 
 
-def warm_rows(source):
+def warm_rows(source, workload):
     source = Path(source)
     data = load(source)
     paths = ([Path(v["directory"]) / "samples.jsonl" for v in data["sources"]]
              if "sources" in data else [source.parent / "samples.jsonl"])
     return [row for path in paths for line in path.read_text().splitlines()
-            if (row := json.loads(line)).get("type") == "sample" and not row.get("warmup")]
+            if (row := json.loads(line)).get("type") == "sample" and not row.get("warmup")
+            and row["workload"] == workload]
 
 
 def disclose_latency(benchmarks):
@@ -156,11 +157,11 @@ def disclose_latency(benchmarks):
         from .public15_benchmark import compare
     else:
         from public15_benchmark import compare
-    for cells in benchmarks.values():
+    for name, cells in benchmarks.items():
         warm = cells["warm"]
         if "path" not in warm:
             continue
-        samples = warm_rows(ROOT / warm["path"])
+        samples = warm_rows(ROOT / warm["path"], name)
         warm["descriptive_reanalysis"] = dict(
             original_comparisons_preserved=True,
             scope="Same registered bootstrap on retained raw rows; no execution or replacement of original gates",
@@ -173,7 +174,7 @@ def memory_samples(benchmarks):
     for name, cells in benchmarks.items():
         if "path" not in cells["warm"]:
             continue
-        samples = [v for v in warm_rows(ROOT / cells["warm"]["path"]) if v.get("arm") == "B2"]
+        samples = [v for v in warm_rows(ROOT / cells["warm"]["path"], name) if v.get("arm") == "B2"]
         samples.sort(key=lambda v: v["repetition"])
         rows[name] = dict(samples=len(samples), first_rss_after_bytes=samples[0]["rss_after_bytes"],
             last_rss_after_bytes=samples[-1]["rss_after_bytes"],
