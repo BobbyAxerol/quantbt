@@ -401,8 +401,8 @@ def result_evidence(result, case):
         finance[field]["source"] = "native payload" if payload is not None else "public result"
     source = payload if payload is not None else metadata
     counters = actual_counters(result, case, payload, metadata)
-    if finance["positions"]["nonzero_values"] == 0:
-        raise ValueError("registered active fixture produced no observed position")
+    if finance["positions"]["nonzero_values"] == 0 and counters["fills"] is None:
+        raise ValueError("registered active fixture has neither observed position nor an actual fill witness")
     if counters["fills"] is not None and counters["fills"] == 0:
         raise ValueError("registered active fixture produced no actual fill")
     resolved = {key: value for key, value in source.items() if isinstance(value, (str, int, bool, float, dict)) and

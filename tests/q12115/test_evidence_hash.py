@@ -39,3 +39,18 @@ def test_timedelta_and_integer_hashes_keep_their_declared_types():
     assert financial_vector(clock)["sha256"] != financial_vector(clock.asi8)["sha256"]
     large = np.asarray([2**60, 2**60+1], dtype=np.int64)
     assert financial_vector(large)["sha256"] != financial_vector(large[::-1])["sha256"]
+
+
+def test_same_bar_round_trip_is_not_rejected_as_inactive():
+    from tests.q12115.test_domain_views import completed
+    from tools.q121_runtime.public15_cases import Case
+    from tools.q121_runtime.public15_worker import result_evidence
+
+    result = completed((100., 100.))
+    result.positions.iloc[:, :] = 0.
+    result.metadata["observed_total_fill_count"] = 2
+    case = Case(None, {"report_level": "audit"}, commands=2)
+    assert result_evidence(result, case)["fills"] == 2
+    result.metadata["observed_total_fill_count"] = 0
+    with pytest.raises(ValueError, match="no actual fill"):
+        result_evidence(result, case)
