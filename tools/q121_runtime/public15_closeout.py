@@ -25,7 +25,7 @@ PROOFS = (
     "metrics-regression-scoped", "mature-event-meta-current", "mature-v3-meta-current",
     "mature-scalar-meta-current", "mature-package-meta-current", "mature-intrabar-meta-current",
     "current-financial-boundaries", "core-public-gallery-v2", "architecture-gate",
-    "public-api-inventory",
+    "public-api-inventory", "domain-public-gallery-v2",
 )
 
 
