@@ -15,6 +15,14 @@ while a governed Rust/PyO3 companion accelerates certified event workloads.
 Completed research/audit runs use the shared result/report surface. Explicit
 score/compact profiles retain only their documented outputs, not full audit data.
 
+This branch prepares **core 1.2.1 / native 0.4.4**, not a publication receipt.
+The Q121 candidate adds typed native-currency ledger/debt/carry/product/order/
+liquidity/package contracts and read-only APF evidence analysis. Capability,
+data fidelity and accounting scope are explicit: modeled execution is not a
+venue-calibrated exchange simulator. See the
+[Q121 qualification scope](docs/upgrades/q121-16/registration.md) and
+[public contract boundaries](docs/upgrades/q121-15/qualification_boundaries.md).
+
 ```python
 from quantbt import QuantBTEndpoint
 ```
@@ -44,8 +52,8 @@ See the [research contracts](docs/upgrades/q121-14/research_contract.md),
 [qualification status](docs/upgrades/q121-14/phase-report.md). `APFRecipe` and
 `APFMandate` are available from `quantbt.diagnostics.apf`. Capturing an explicitly
 requested native replay is separate from the read-only analyzer; normalization
-never triggers execution. Final shared rendering/performance and installed
-release certification retain Q121-15/16 gates. These branch additions do not
+never triggers execution. Shared rendering/performance has a scoped Q121-15
+disposition; installed release certification belongs to Q121-16. These additions do not
 claim that the currently published package already contains them.
 
 ### Canonical Domain Plots (Unreleased Q121 Candidate)
@@ -97,10 +105,11 @@ Release pair declared by this source revision:
 
 | Distribution | Version | Purpose |
 |---|---:|---|
-| `quantbt-engine` | `1.2.0` | Public API, Python/Numba engines, reports, compatibility oracle |
-| `quantbt-native` | `0.4.3` | Internal PyO3 extension, including default QMS numerics and prepared witnesses |
+| `quantbt-engine` | `1.2.1` candidate | Public API, Python/Numba engines, APF, reports and compatibility oracle |
+| `quantbt-native` | `0.4.4` candidate | Internal PyO3 extension, Q121 typed native contracts and existing QMS capabilities |
 
-The previous release pair was `1.1.1 / 0.4.2`. QMS is opt-in: enabling its
+The preceding published pair is recorded as `1.2.0 / 0.4.3` in retained release
+evidence; this table does not verify a live package index. QMS is opt-in: enabling its
 compiled capability does not enable meta selection or change an existing
 endpoint/account policy. See the
 [QMS release handoff](docs/meta_selection/RELEASE_HANDOFF.md) for exact artifact,

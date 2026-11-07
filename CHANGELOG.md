@@ -4,6 +4,30 @@ All notable changes to `quantbt-engine` are documented here.
 
 ## [Unreleased]
 
+### Candidate Core 1.2.1 / Native 0.4.4
+
+- Added explicit versioned Q121 native-currency account, valuation,
+  reservations, borrowing/carry, product settlement, order/liquidity and
+  multi-leg contracts. Synthetic conformance, observed-slice integration
+  and empirical calibration remain separate evidence axes; no general
+  venue-exact, isolated/hedge-inventory or hidden-queue claim is implied.
+- Added read-only APF folder/frame/resolver evidence and exact flow-adjusted
+  returns, causal dependence/contribution analysis and explicit replay bridge.
+  Unknown flows/FX/revisions fail closed; physical funds and investment unit NAV
+  remain distinct. APF does not change capital, scores or default allocation.
+- Added opt-in canonical result/endpoint plotting via keyword-only `view`,
+  `preset` and `export`, both themes and PNG/SVG/PDF through lazy Matplotlib.
+  Rendering consumes retained facts and never reruns execution.
+- Improved measured generic callback throughput and prepared APF reuse without
+  a blanket speed claim. Q121-15 retains 7 passing and 27 inconclusive warm
+  comparisons; its scoped owner disposition does not relabel statistical gates.
+  A narrow legacy BarTouch partial reduce-only lifecycle repair is included;
+  the candidate is not described as universally financial-source-unchanged.
+- Preserve existing WFO methodology/defaults and legacy APIs. Native-currency
+  financial-request WFO rejects explicitly: no historical NAV scorer is inferred
+  from terminal snapshots. Current local installed-pair qualification belongs to
+  Q121-16; remote matrices, release and public consumers require later approval.
+
 ## [1.2.0] - 2026-10-23
 
 ### Core 1.2.0 / Native 0.4.3
