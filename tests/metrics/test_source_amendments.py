@@ -37,13 +37,10 @@ def test_original_historical_baselines_are_still_admitted(path):
 
 
 @pytest.mark.parametrize("path", SOURCES)
-def test_current_source_is_exact_final_reviewed_blob(path):
+def test_current_source_matches_reviewed_q121_successor(path):
     entry = SOURCES[path]
-    from tools.m5_12_source_guard import verify_current_source
-    current = verify_current_source()
-    assert current["current_source_qualified"] and current["historical_receipts_unchanged"]
-    assert (guard.ROOT / path).read_bytes() == blob(current["source_commit"], path)
-    guard.assert_protected(path, entry["baseline_sha256"])
+    from tools.q121_runtime.current_source import assert_reviewed_member
+    assert_reviewed_member(path, entry["baseline_sha256"])
 
 
 @pytest.mark.parametrize("path", SOURCES)

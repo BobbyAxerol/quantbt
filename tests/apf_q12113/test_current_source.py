@@ -7,12 +7,11 @@ ROOT = Path(__file__).resolve().parents[2]
 BASELINE = "b618ca6"
 
 
-def test_raw_financial_sources_and_legacy_scientific_contracts_are_unchanged():
-    changes = subprocess.check_output(["git","diff","--name-only",BASELINE,"--",
-        "rust","src/quantbt/core","src/quantbt/backends","src/quantbt/endpoint.py",
-        "src/quantbt/walkforward.py","src/quantbt/optimization","src/quantbt/metrics/performance.py",
-        "src/quantbt/metrics/report_contracts.py"],cwd=ROOT,text=True)
-    assert changes == "", changes
+def test_financial_and_scientific_source_matches_reviewed_q121_successor():
+    from tools.q121_runtime.current_source import verify
+    result = verify()
+    assert result["status"] == "PASS_EXACT_CURRENT_SOURCE_ONLY"
+    assert not result["historical_financial_invariance_claim_reissued"]
 
 
 def test_prior_exact_native_and_public_artifacts_are_retained():

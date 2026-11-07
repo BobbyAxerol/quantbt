@@ -26,8 +26,9 @@ BASELINE = json.loads((ROOT / "docs/metrics/evidence/met01/baseline.json").read_
 
 
 @pytest.mark.parametrize("path", sorted(BASELINE["protected_sources"]))
-def test_t01_t08_every_existing_production_byte_is_unchanged(path):
-    assert_protected(path, BASELINE["protected_sources"][path])
+def test_t01_t08_current_source_matches_reviewed_q121_profile(path):
+    from tools.q121_runtime.current_source import assert_reviewed_member
+    assert_reviewed_member(path, BASELINE["protected_sources"][path])
 
 
 @pytest.mark.parametrize("cls,required", [

@@ -1,0 +1,134 @@
+"""Strict current-source qualification, not historical financial invariance."""
+from __future__ import annotations
+
+import argparse
+from dataclasses import dataclass
+from functools import lru_cache
+import hashlib
+import json
+from pathlib import Path, PurePosixPath
+import subprocess
+import time
+from types import MappingProxyType
+
+ROOT = Path(__file__).resolve().parents[2]
+MANIFEST = "docs/upgrades/q121-16-1/current_source_contract.json"
+MANIFEST_SHA256 = "66e5f5f2dc741899242557de2c12430a2f87fe739404548970049453ca92ca5d"
+SCOPES = ("src", "rust", "contracts", "pyproject.toml", "uv.lock", "MANIFEST.in")
+
+
+def sha(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def safe_file(root: Path, name: str) -> Path:
+    relative = PurePosixPath(name)
+    if not name or relative.is_absolute() or ".." in relative.parts or relative.as_posix() != name:
+        raise ValueError("noncanonical source/evidence path")
+    path = root / name
+    if path.is_symlink() or path.resolve() != path or not path.is_file():
+        raise ValueError(f"missing/non-file source: {name}")
+    return path
+
+
+def working_names(root: Path, scopes) -> set[str]:
+    raw = subprocess.check_output(["git", "ls-files", "--cached", "--others",
+        "--exclude-standard", "-z", "--", *scopes], cwd=root)
+    return {name.decode() for name in raw.split(b"\0") if name}
+
+
+@dataclass(frozen=True)
+class SourceProfile:
+    root: Path
+    source_commit: str
+    members: MappingProxyType
+    historical_inputs: MappingProxyType
+    legacy_expectations: MappingProxyType
+
+    def assert_member(self, name: str, expected_legacy: str | None = None) -> bytes:
+        if name not in self.members:
+            raise AssertionError(f"unreviewed source path: {name}")
+        if expected_legacy is not None and expected_legacy not in self.legacy_expectations.get(name, ()):
+            raise AssertionError(f"unreviewed historical expectation: {name}")
+        value = safe_file(self.root, name).read_bytes()
+        if sha(value) != self.members[name]:
+            raise AssertionError(f"unreviewed current source bytes: {name}")
+        return value
+
+    def verify(self) -> dict:
+        started = time.perf_counter()
+        names = working_names(self.root, SCOPES)
+        if names != set(self.members):
+            raise AssertionError(f"unreviewed/missing current source paths: {sorted(names ^ set(self.members))}")
+        total = 0
+        for name in sorted(names):
+            total += len(self.assert_member(name))
+        for name, digest in self.historical_inputs.items():
+            if sha(safe_file(self.root, name).read_bytes()) != digest:
+                raise AssertionError(f"historical input changed: {name}")
+        return dict(schema="quantbt.q121161.source_qualification.v1",
+            status="PASS_EXACT_CURRENT_SOURCE_ONLY", source_commit=self.source_commit,
+            pair={"core": "1.2.1", "native": "0.4.4"}, members=len(names),
+            source_bytes_checked=total, inventory_scans=1, seconds=time.perf_counter()-started,
+            historical_inputs_checked=len(self.historical_inputs),
+            historical_financial_invariance_claim_reissued=False,
+            native_artifacts_qualified=False, publication="NOT_AUTHORIZED")
+
+
+@lru_cache(maxsize=2)
+def _decode_profile(root: Path, raw: bytes) -> SourceProfile:
+    from tools.portfolio_repair_source_guard import _committed_source_hashes
+    value = json.loads(raw)
+    if (value["schema"] != "quantbt.q121161.current_source_contract.v1"
+            or value["identity"] != "q121161-source-only-1.2.1-0.4.4"
+            or value["pair"] != {"core": "1.2.1", "native": "0.4.4"}
+            or tuple(value["scopes"]) != SCOPES):
+        raise AssertionError("current source profile identity/schema differs")
+    commit = value["source_commit"]
+    if len(commit) != 40 or any(c not in "0123456789abcdef" for c in commit):
+        raise AssertionError("current source commit identity differs")
+    # Batch immutable Git blobs once; never cache acceptance of current files.
+    if _committed_source_hashes(commit, list(SCOPES)) != value["members"]:
+        raise AssertionError("current source manifest does not match committed blobs")
+    expected = {}
+    for name, digest in value["historical_inputs"].items():
+        content = safe_file(root, name).read_bytes()
+        if sha(content) != digest:
+            raise AssertionError(f"historical input changed: {name}")
+        old = json.loads(content)
+        if "protected_sources" in old:
+            for path, previous in old["protected_sources"].items():
+                expected.setdefault(path, set()).add(previous)
+        if name.endswith("met-source-amendment-v1.json"):
+            for path, entry in old["sources"].items():
+                expected.setdefault(path, set()).add(entry["baseline_sha256"])
+    return SourceProfile(root, commit, MappingProxyType(dict(value["members"])),
+        MappingProxyType(dict(value["historical_inputs"])),
+        MappingProxyType({name: frozenset(hashes) for name, hashes in expected.items()}))
+
+
+def profile() -> SourceProfile:
+    raw = safe_file(ROOT, MANIFEST).read_bytes()
+    if sha(raw) != MANIFEST_SHA256:
+        raise AssertionError("current source contract digest differs")
+    return _decode_profile(ROOT, raw)
+
+
+def assert_reviewed_member(name: str, expected_legacy: str | None = None) -> bytes:
+    return profile().assert_member(name, expected_legacy)
+
+
+def verify() -> dict:
+    return profile().verify()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", required=True)
+    args = parser.parse_args()
+    if args.check:
+        print(json.dumps(verify(), sort_keys=True, allow_nan=False))
+
+
+if __name__ == "__main__":
+    main()

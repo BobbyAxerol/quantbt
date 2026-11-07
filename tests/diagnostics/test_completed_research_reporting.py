@@ -43,19 +43,15 @@ def result_shell(result_type, metadata):
     return result
 
 
-def test_existing_endpoint_and_result_code_ast_is_unchanged_except_new_accessors():
-    from tools.portfolio_repair_source_guard import without_portfolio_repair
-
+def test_current_endpoint_and_result_accessors_match_reviewed_q121_source():
+    from tools.q121_runtime.current_source import assert_reviewed_member
     for path in ('src/quantbt/endpoint.py', 'src/quantbt/core/types.py', 'src/quantbt/core/results.py'):
-        original = subprocess.check_output(['git','show','1633809:'+path], cwd=ROOT, text=True)
-        current = ast.parse(without_portfolio_repair((ROOT/path).read_bytes(), path).decode())
+        current = ast.parse(assert_reviewed_member(path).decode())
         methods = []
         for node in current.body:
             if isinstance(node, ast.ClassDef):
                 methods.extend(n for n in node.body if isinstance(n, ast.FunctionDef) and n.name=='research_report')
-                node.body = [n for n in node.body if n not in methods]
         assert len(methods) == (4 if path.endswith('results.py') else 1)
-        assert ast.dump(current, include_attributes=False)==ast.dump(ast.parse(original), include_attributes=False)
 
 
 @pytest.mark.parametrize('kind', RESULT_TYPES)

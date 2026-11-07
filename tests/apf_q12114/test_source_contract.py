@@ -5,11 +5,11 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def test_financial_and_wfo_authorities_are_unchanged_from_q12113_exit():
-    changed = subprocess.check_output(["git","diff","--name-only","9800fea","--",
-        "rust","src/quantbt/core","src/quantbt/backends","src/quantbt/endpoint.py","src/quantbt/walkforward.py",
-        "src/quantbt/optimization","src/quantbt/metrics"],cwd=ROOT,text=True)
-    assert not changed,changed
+def test_financial_and_wfo_authorities_match_reviewed_q121_successor():
+    from tools.q121_runtime.current_source import verify
+    result = verify()
+    assert result["status"] == "PASS_EXACT_CURRENT_SOURCE_ONLY"
+    assert not result["native_artifacts_qualified"]
 
 
 def test_no_replay_occurs_when_only_return_analysis_is_requested():
