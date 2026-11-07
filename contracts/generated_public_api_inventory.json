@@ -674,5 +674,5 @@
   ],
   "schema": "quantbt-public-api-inventory-v1",
   "source": "src/quantbt/__init__.py",
-  "source_sha256": "467d5bd3e1d7bcf3cd8b2f5ca1a34e41fe4d8e9f5f3e70ce27fce12556a41623"
+  "source_sha256": "e9a61266d8935cde3538754a60fca5292ee8a5bed54fac340b4d3dbbb042e25e"
 }
