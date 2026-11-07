@@ -3,7 +3,7 @@
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
 **Latest authorized state - Q121-16:** **LOCAL_CANDIDATE_QUALIFIED_SCOPED /
-WAITING_OWNER_SCOPE_REVIEW / TERMINAL_CLEANUP_PENDING / NO_CAPABILITY_PROMOTED**.
+HOST_CLEANUP_COMPLETE / WAITING_OWNER_SCOPE_REVIEW / NO_CAPABILITY_PROMOTED**.
 The owner accepted Q121-15's scoped source/correctness/measurement handoff:
 7/34 warm performance comparisons PASS and27 INCONCLUSIVE stay unchanged;
 this is not a blanket performance PASS or a retrospective threshold waiver.
@@ -13,6 +13,9 @@ core1.2.1/native0.4.4, installed consumers, docs, visual outputs and handoff.
 See [Q121-15 terminal report](../docs/upgrades/q121-15/phase_report.md) and
 [Q121-16 registration](../docs/upgrades/q121-16/registration.md) and
 [current local handoff](../docs/upgrades/q121-16/release_candidate_report.md).
+[Terminal receipt](../docs/upgrades/q121-16/terminal_receipt.json) rechecks4,390
+protected files; host cleanup recovers591,634,432bytes and keeps46.44MiBretained
+under64MiB. Installed sites are removed and require fresh installation for rerun.
 CI, push, merge, tags, publication and production activation remain unauthorized.
 
 **Previous authorized state - Q121-14:** **LOCAL_SCOPED_PASS /
@@ -40205,8 +40208,8 @@ synthetic dependence/contribution and generic native replay-bridge controls,
 with observed venue/user-alpha claims explicitly unqualified and absolute
 APF costs retained. Q121-15 now has owner-accepted scoped disposition, preserving
 7PASS/27INCONCLUSIVE performance comparisons. Q121-16 is approved LOCAL; exact
-1.2.1/0.4.4 wheel/sdist consumers and selected regressions qualify locally; final
-scope review and host terminal cleanup remain distinct. No remote/release workflow
+1.2.1/0.4.4 wheel/sdist consumers and selected regressions qualify locally; host
+terminal cleanup is complete and final scope review remains distinct. No remote/release workflow
 or public version activation follows automatically.
 **Original planning checkpoint:** PLAN_WRITTEN / PHASE_APPROVALS_PENDING /
 IMPLEMENTATION_NOT_STARTED (historical, superseded by the current phase map).
@@ -40282,7 +40285,7 @@ statistical, rendering or release claims.
 | [Q121-13](#q121-13) | APF artifacts, archives and canonical return service | 02,03,04 | LOCAL_SCOPED_PASS / HOST_CLEANUP_COMPLETE / OWNER_REVIEW_READY |
 | [Q121-14](#q121-14) | APF dependence, marginal economics and replay bridge | 13; joint replay also 11,12 | LOCAL_SCOPED_PASS / HOST_CLEANUP_COMPLETE / OWNER_REVIEW_READY |
 | [Q121-15](#q121-15) | Public/WFO integration, performance and domain plot closure | 12,13,14 | OWNER_ACCEPTED_SCOPED_DISPOSITION / CLEANUP_PASS / 27_COST_COMPARISONS_INCONCLUSIVE |
-| [Q121-16](#q121-16) | Independent review, installed artifacts, docs and handoff | 12,13,14,15 | LOCAL_CANDIDATE_QUALIFIED_SCOPED / OWNER_SCOPE_REVIEW / TERMINAL_CLEANUP_PENDING |
+| [Q121-16](#q121-16) | Independent review, installed artifacts, docs and handoff | 12,13,14,15 | LOCAL_CANDIDATE_QUALIFIED_SCOPED / HOST_CLEANUP_COMPLETE / OWNER_SCOPE_REVIEW |
 
 Parallel work requires separate owner-approved phases and disjoint ownership;
 dependency readiness alone is not authorization. APF descriptive contracts can
@@ -42788,12 +42791,14 @@ affected certificates. No automatic push, main merge, CI, release or default pro
 <a id="q121-16"></a>
 ### Phase Q121-16 - Independent Validation, Package/Docs And Release-Candidate Handoff
 
-**Status:** LOCAL_CANDIDATE_QUALIFIED_SCOPED / WAITING_OWNER_SCOPE_REVIEW / TERMINAL_CLEANUP_PENDING / NO_CAPABILITY_PROMOTED.
+**Status:** LOCAL_CANDIDATE_QUALIFIED_SCOPED / HOST_CLEANUP_COMPLETE / WAITING_OWNER_SCOPE_REVIEW / NO_CAPABILITY_PROMOTED.
 **Current local handoff:** [human report](../docs/upgrades/q121-16/release_candidate_report.md),
 [candidate snapshot](../docs/upgrades/q121-16/release_candidate_report.json),
 [current capability matrix](../docs/upgrades/q121-16/release_capability_matrix.json),
 [five-manifest reconciliation](../docs/upgrades/q121-16/five_manifest_reconciliation.json) and
-[test/mutation index](../docs/upgrades/q121-16/full_test_and_mutation_index.json).
+[test/mutation index](../docs/upgrades/q121-16/full_test_and_mutation_index.json),
+[terminal receipt](../docs/upgrades/q121-16/terminal_receipt.json) and
+[host cleanup](../docs/maintenance/Q121_16_CLEANUP.md).
 Core v3 wheel/sdist and sdist-built wheel contain467canonical package members;
 each base consumer validates354loaded module origins. Both installed artifacts
 additionally execute10family/policy facade-versus-generic controls. These are
@@ -42806,7 +42811,10 @@ draft-link failure stays FAIL_RETAINED. Groups overlap and are not summed.
 The310-record join has157directly named current-witness rows;153retain scoped
 phase/suite bindings, not invented per-record PASS. Mandatory unqualified profile
 claims still need evidence/disposition. No current whole-guide/universal release
-acceptance is inferred. Final host cleanup gets a new terminal receipt; no CI,
+acceptance is inferred. Host cleanup PASS and terminal custody reverify4,390files,
+recover591,634,432bytes and retain48,693,248bytes under64MiB; cleaned consumers
+are not claimed to remain installed. Final source/467package members, five sdist
+packaging inputs, offline102-package lock and scoped docs/anchors PASS. No CI,
 push, merge, tag, public index proof or publication is authorized.
 **Goal:** independently qualify the exact candidate package and its public/
 visual outputs with honest capability-scoped evidence, then wait for owner review.
