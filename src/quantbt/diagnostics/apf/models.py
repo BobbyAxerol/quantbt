@@ -5,8 +5,9 @@ import numpy as np
 from quantbt.mode5.dossier.records import Record
 
 from .contracts import RunKey
+from .allocation_groups import grouped_weights, identical_columns
 from .errors import EvidenceError
-from .research_inputs import aligned, series_map, training_keys
+from .research_inputs import aligned, compatible_plans, series_map, training_keys
 
 
 def covariance(values, shrinkage):
@@ -15,23 +16,31 @@ def covariance(values, shrinkage):
         raise EvidenceError("explicit shrinkage fraction in [0,1] required")
     if x.ndim != 2 or len(x) < 2 or not x.shape[1] or not np.isfinite(x).all():
         raise EvidenceError("finite complete joint simple-return sample required")
-    centered = x-x.mean(axis=0)
+    representatives,assignments = identical_columns(x)
+    unique = x[:,representatives]
+    centered = unique-unique.mean(axis=0)
     sample = centered.T@centered/(len(x)-1)
-    matrix = (1-shrinkage)*sample+shrinkage*np.diag(np.diag(sample))
+    reduced = (1-shrinkage)*sample+shrinkage*np.diag(np.diag(sample))
+    matrix = reduced[np.ix_(assignments,assignments)]
+    if not np.isfinite(matrix).all():
+        raise EvidenceError("covariance numeric overflow; no clipping or invalid JSON")
     eigen = np.linalg.eigvalsh(matrix)
     if eigen.min() < -1e-12*max(float(np.max(np.abs(matrix))),1e-300):
         raise EvidenceError("non-PSD optimizer matrix; pairwise heatmaps are not joint covariance")
-    positive = eigen[eigen>0]
+    positive = eigen[eigen>np.finfo(float).eps*max(float(np.max(np.abs(matrix))),1e-300)*len(eigen)]
     return dict(matrix=matrix.tolist(),eigenvalues=eigen.tolist(),observations=len(x),
         estimator="sample_ddof1_shrink_diagonal_v1",shrinkage=shrinkage,
         condition=float(eigen.max()/positive.min()) if len(positive) and len(positive)==len(eigen) else None,
-        status="PSD" if len(positive)==len(eigen) else "PSD_SINGULAR_NO_INVERSE_CLAIM")
+        status="PSD" if len(positive)==len(eigen) else "PSD_SINGULAR_NO_INVERSE_CLAIM",
+        exact_clone_groups=assignments,regularization_basis="UNIQUE_TRAIN_RETURN_PATHS_THEN_LIFT; NO_FAKE_CLONE_DECORRELATION")
 
 
 def risk_components(matrix, weights):
     c, w = np.asarray(matrix,dtype=float),np.asarray(weights,dtype=float)
-    if w.ndim != 1 or not len(w) or c.shape != (len(w),len(w)) or not np.isfinite(c).all() or not np.isfinite(w).all() or not np.allclose(c,c.T):
+    if w.ndim != 1 or not len(w) or c.shape != (len(w),len(w)) or not np.isfinite(c).all() or not np.isfinite(w).all():
         raise EvidenceError("symmetric finite covariance and aligned risk weights required")
+    if np.max(np.abs(c-c.T)) > 1e-12*max(float(np.max(np.abs(c))),1e-300):
+        raise EvidenceError("symmetric covariance required; no absolute currency tolerance")
     if np.linalg.eigvalsh(c).min() < -1e-12*max(float(np.max(np.abs(c))),1e-300):
         raise EvidenceError("PSD covariance required")
     components = w*(c@w)
@@ -45,21 +54,8 @@ def risk_components(matrix, weights):
         negative_components="RETAINED_HEDGE_CONTRIBUTIONS_NOT_CLIPPED",drawdown_attribution="NONADDITIVE_NO_EULER_CLAIM")
 
 
-def _weights(values, recipe):
-    n = values.shape[1]
-    if recipe.allocator == "equal_weight":
-        scores = np.ones(n)
-    else:
-        vol = np.std(values,axis=0,ddof=1)
-        scores = np.divide(1.,vol,out=np.zeros(n),where=vol>0)
-    raw = scores/scores.sum() if scores.sum()>0 else np.zeros(n)
-    weights = np.minimum(raw,recipe.max_weight)
-    return dict(weights=weights.tolist(),cash_weight=float(1-weights.sum()),
-        policy=recipe.allocator,cap=recipe.max_weight,
-        status="FROZEN_RESEARCH_COMPARATOR_NOT_OPTIMUM",constraint_policy="LONG_ONLY_CAP_EXCESS_TO_CASH_NO_REOPTIMIZATION")
-
-
 def fit_research(training, evaluation, keys, recipe):
+    compatible_plans(training,evaluation)
     current = series_map(evaluation)
     selected = training_keys(training,current,keys,recipe.evaluation_start_ns)
     start = max(series_map(training)[key]["manifest"]["clock"]["start_ns"] for key in selected)
@@ -73,13 +69,15 @@ def fit_research(training, evaluation, keys, recipe):
         snapshot_id=panel["snapshot_id"],fit_available_at_ns=training.record.data["plan"]["asof_ns"],
         interval=[start,end],intervals=panel["intervals"],run_keys=[asdict(k) for k in keys],
         train_run_keys=[asdict(k) for k in selected],recipe_id=recipe.identity,
-        covariance=covariance(x,recipe.shrinkage),weights=_weights(x,recipe),
+        covariance=covariance(x,recipe.shrinkage),weights=grouped_weights(x,
+            [s["manifest"]["alpha"]["lineage_id"] for s in panel["series"]],recipe),
         observations=len(x),selection="NO_EVALUATION_OUTCOMES_CONSUMED"))
 
 
 def replication(training, evaluation, candidate, references, recipe):
     if not references:
         return dict(status="UNAVAILABLE",reason="EXPLICIT_FACTOR_OR_INCUMBENT_ROSTER_REQUIRED")
+    compatible_plans(training,evaluation)
     keys = (*references,candidate)
     selected = training_keys(training,series_map(evaluation),keys,recipe.evaluation_start_ns)
     start = max(series_map(training)[k]["manifest"]["clock"]["start_ns"] for k in selected)

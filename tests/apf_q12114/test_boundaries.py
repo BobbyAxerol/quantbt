@@ -74,6 +74,11 @@ def test_paired_block_indices_share_shocks_and_do_not_wrap_or_scramble_inside_bl
     assert ci["status"]=="VALID"
     assert ci["intervals"]==dict(mean_return=[0.,0.],max_drawdown=[0.,0.],loss_es=[0.,0.])
     assert "CONDITIONAL_ON_FIT" in ci["scope"]
+    cache = {}
+    same = contrast_intervals(shock,shock,recipe,family_size=6,work_cache=cache)
+    assert same==ci
+    assert len(cache)==2  # one immutable index panel, one content-keyed risk path
+    assert contrast_intervals(shock,shock,recipe,family_size=6,work_cache=cache)==ci
 
 
 def test_materiality_is_not_a_demand_for_every_period_to_be_profitable():
@@ -84,7 +89,7 @@ def test_materiality_is_not_a_demand_for_every_period_to_be_profitable():
     assert np.count_nonzero(x<0)==128
 
 
-def test_economic_aliases_and_capital_scale_do_not_inflate_independence():
+def test_capital_scale_preserves_return_risk_metrics():
     options,_ = study()
     a = execute(options).to_dict()["analysis"]
     scaled,_ = study(scale=200000.)
@@ -93,3 +98,23 @@ def test_economic_aliases_and_capital_scale_do_not_inflate_independence():
     bm = b["contribution"]["surface"][1]["pnew"]["metrics"]
     for key in ("period.mean_arithmetic","account.total_return","drawdown.max_depth"):
         assert am[key]["value"] == pytest.approx(bm[key]["value"],abs=1e-12)
+
+
+def test_clone_splits_do_not_create_regularized_covariance_or_budget_benefit():
+    from quantbt.diagnostics.apf.allocation_groups import grouped_weights
+    from quantbt.diagnostics.apf.models import risk_components
+    options,_ = study()
+    recipe = options["analysis_recipe"]
+    x = np.resize([-.01,.02,.005,-.003],128)
+    y = np.resize([.003,-.002,.004,-.001],128)
+    original = np.column_stack((x,y))
+    alias = np.column_stack((x,x,y))
+    a = grouped_weights(original,["a","b"],recipe)
+    b = grouped_weights(alias,["a","a","b"],recipe)
+    np.testing.assert_allclose(original@a["weights"],alias@b["weights"],rtol=1e-14,atol=0)
+    ra = risk_components(covariance(original,.1)["matrix"],a["weights"])
+    rb = risk_components(covariance(alias,.1)["matrix"],b["weights"])
+    assert ra["variance"] == pytest.approx(rb["variance"],rel=1e-14)
+    assert len(b["groups"])==2
+    with pytest.raises(EvidenceError,match="symmetric"):
+        risk_components([[1e-10,1e-10],[0,1e-10]],[.5,.5])

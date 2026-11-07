@@ -1,5 +1,6 @@
 """Paired contiguous-block outcome uncertainty with an explicit attempt family."""
 import numpy as np
+from hashlib import sha256
 
 from quantbt.metrics.reporting.drawdown import scan_ordered_mark_depth
 from quantbt.mode5.statistics.tails import expected_shortfall
@@ -25,7 +26,7 @@ def _risk(values, tail_mass):
         expected_shortfall(-values,1-tail_mass).value)
 
 
-def contrast_intervals(left, right, recipe, *, family_size):
+def contrast_intervals(left, right, recipe, *, family_size, work_cache=None):
     a,b = np.asarray(left,dtype=float),np.asarray(right,dtype=float)
     n = len(a)
     base = dict(status="INSUFFICIENT",observations=n,temporal_blocks=n//recipe.block_size,
@@ -40,11 +41,21 @@ def contrast_intervals(left, right, recipe, *, family_size):
     alpha = (1-recipe.confidence)/(2*family_size)
     if recipe.draws*alpha < 1:
         return base | dict(reason="MONTE_CARLO_TAIL_RESOLUTION_INSUFFICIENT",expected_tail_draws=recipe.draws*alpha)
+    cache = {} if work_cache is None else work_cache
+    index_key = ("indices",n,recipe.identity)
+    if index_key not in cache:
+        cache[index_key] = paired_indices(n,recipe)
+    indices = cache[index_key]
+    def risks(values):
+        key = ("risk",n,recipe.identity,sha256(values.tobytes()).hexdigest())
+        if key not in cache:
+            cache[key] = [_risk(values[row],recipe.tail_mass) for row in indices]
+        return cache[key]
+    left_risk,right_risk = risks(a),risks(b)
     samples = []
     invalid = 0
-    for indices in paired_indices(n,recipe):
-        x,y = a[indices],b[indices]
-        rx,ry = _risk(x,recipe.tail_mass),_risk(y,recipe.tail_mass)
+    for row,rx,ry in zip(indices,left_risk,right_risk):
+        x,y = a[row],b[row]
         if rx is None or ry is None or rx[1] is None or ry[1] is None:
             invalid += 1
         else:

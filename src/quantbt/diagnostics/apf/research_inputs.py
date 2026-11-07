@@ -29,6 +29,11 @@ def aligned(result, keys, start, end):
         if key not in series:
             raise EvidenceError("exact pinned run missing from qualified panel")
         s = series[key]
+        clock = s["manifest"]["clock"]
+        if clock["calendar"] != plan["calendar"] or clock["frequency_ns"] != plan["frequency_ns"]:
+            raise EvidenceError("incompatible calendar/frequency; explicit requalification/resampling required")
+        if plan["purpose"] in {"CONTRIBUTION","REPLICATION"} and s["manifest"]["economics"]["risk_numeraire"] != plan["risk_numeraire"]:
+            raise EvidenceError("risk numeraire must be qualified before contribution/replication")
         rows = {}
         denied = 0
         for r in s["panel"]["rows"]:
@@ -73,3 +78,10 @@ def training_keys(training, evaluation_series, keys, cutoff):
             raise EvidenceError("training vintage was not available at fit cutoff")
         resolved.append(matches[0])
     return tuple(resolved)
+
+
+def compatible_plans(training, evaluation):
+    a,b = training.record.data["plan"],evaluation.record.data["plan"]
+    fields = ("reporting_currency","risk_numeraire","calendar","frequency_ns","normalization","year_days")
+    if any(a[k] != b[k] for k in fields):
+        raise EvidenceError("training/evaluation normalized reporting contracts differ; requalification required")

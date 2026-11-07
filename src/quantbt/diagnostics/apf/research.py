@@ -32,8 +32,10 @@ def _pair(panel, recipe):
         result["rolling"] = dict(status="BLOCKED",reason="COMPLETE_CALENDAR_REQUIRED")
     a,b = panel["series"]
     result.update(calendar_complete=panel["complete"],intervals=panel["intervals"],
+        exact_observed_return_clone=bool(np.array_equal(x[:,0],x[:,1])),
         same_lineage=a["manifest"]["alpha"]["lineage_id"]==b["manifest"]["alpha"]["lineage_id"],
         exclusions=panel["excluded"],causal_claim="DESCRIPTIVE_PAIRED_RETURNS_NOT_DEPLOYMENT_PERMISSION")
+    result["active_only"]["basis"] = "REPORTED_ACTIVE_EXPOSURE_NONZERO_NOT_LEG_LEVEL_POSITION_OR_FILL_CERTIFICATION"
     dd = [[r["investment_drawdown"] for r in rows] for rows in panel["rows"]]
     if all(v is not None for col in dd for v in col):
         result["drawdown_overlap"] = dict(observations=len(x),both_underwater=float(np.mean((np.asarray(dd[0])>0)&(np.asarray(dd[1])>0))),
@@ -106,7 +108,17 @@ def build_research(result, *, recipe, candidate, baseline=None, mandate=None, tr
     if execution_bridge is not None:
         if not isinstance(execution_bridge,Record) or execution_bridge.data.get("schema") != "quantbt.apf_execution_bridge.v1":
             raise EvidenceError("explicit qualified execution bridge Record required")
-        bridge = execution_bridge.data
+        from .bridge import validate_execution_bridge
+        bridge = validate_execution_bridge(execution_bridge)
+        if bridge["asof_ns"] > result.record.data["plan"]["asof_ns"]:
+            raise EvidenceError("bridge knowledge frontier exceeds dossier cutoff")
+        candidate_manifest = series[candidate]["manifest"]
+        expected = dict(alpha_code_digest=candidate_manifest["alpha"]["code_digest"],
+            parameter_digest=candidate_manifest["alpha"]["parameter_binding"]["digest"],
+            scope_id=candidate_manifest["scope"]["scope_id"],currency=result.record.data["plan"]["reporting_currency"],
+            risk_numeraire=result.record.data["plan"]["risk_numeraire"])
+        if any(binding[k] != v for binding in (bridge["expected_bindings"],bridge["observed_bindings"]) for k,v in expected.items()):
+            raise EvidenceError("bridge candidate identity/scope/units do not match the dossier")
     data = result.record.data
     data["analysis"] = dict(schema="quantbt.apf_research.v1",purpose=purpose,recipe=asdict(recipe),recipe_id=recipe.identity,
         status="QUALIFIED_RESEARCH_DOSSIER_NOT_AUTOMATIC_APPROVAL",candidate=asdict(candidate),
@@ -121,4 +133,7 @@ def build_research(result, *, recipe, candidate, baseline=None, mandate=None, tr
             "Supply actual shared-account replay for executable conclusions.",
             "Learning-procedure uncertainty requires a separately registered refit experiment."],
         score_or_capital_mutation=False)
+    data["analysis"]["return_novelty"] = ("EXACT_OBSERVED_CLONE_REWEIGHTING_NOT_NEW_RETURN_DIVERSIFIER"
+        if any(p["diagnostics"].get("exact_observed_return_clone") for p in dependence)
+        else "NO_EXACT_CLONE_FOUND_NOT_INDEPENDENCE_PROOF")
     return APFResult(Record.of(data),result.protected_roots)

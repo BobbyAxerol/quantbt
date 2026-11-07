@@ -89,13 +89,15 @@ def reconcile_execution(expected, observed, *, mode, asof_ns):
         if x != y:
             gaps.append(dict(event_id=key,expected=x,observed=y,deltas=delta,unexplained_or_unavailable=missing,
                 interpretation="EXPLANATORY_DISCREPANCY_NOT_IDENTIFIED_CAUSAL_ATTRIBUTION"))
+    complete = bool(left) and all(all(row[name] is not None for name in MEASURES) for row in left.values())
     return Record.of(dict(schema="quantbt.apf_execution_bridge.v1",status="BLOCKED" if blockers else "EXPLANATORY_COMPARISON",
         mode=mode,asof_ns=asof_ns,expected_id=expected.record.identity,observed_id=observed.record.identity,
+        expected_bindings=a["bindings"],observed_bindings=b["bindings"],
         binding_differences=bound,blockers=sorted(set(blockers)),discrepancies=gaps,first_divergence=gaps[0] if gaps else None,
         observed_events_retained=len(right),source_revisions=[a["source_revisions"],b["source_revisions"]],
+        financial_fields_complete=complete,
         evidence_class="MODELED_CONTROL" if "modeled_control" in (a["observation_status"],b["observation_status"]) else "SUPPLIED_OBSERVATIONS",
-        claims=dict(financial_reconciliation=mode=="recorded_fill_accounting" and not blockers and not gaps and bool(left)
-                and all(all(row[name] is not None for name in MEASURES) for row in left.values()),
+        claims=dict(financial_reconciliation=mode=="recorded_fill_accounting" and not blockers and not gaps and not bound and complete,
             simulator_fill_generation_verified=False,policy_rerun_question=mode=="policy_replay",
             actual_venue_parity=False,automatic_account_or_score_writes=False),
         limitations=["Observed fills are retained, never removed to match a simulator.",
@@ -104,11 +106,49 @@ def reconcile_execution(expected, observed, *, mode, asof_ns):
             "Missing event identifiers/fields remain unexplained; no residual is silently allocated."]))
 
 
+def validate_execution_bridge(record):
+    if not isinstance(record,Record):
+        raise EvidenceError("immutable bridge result required")
+    d = record.data
+    required = {"schema","mode","asof_ns","expected_bindings","observed_bindings","claims",
+        "discrepancies","blockers","binding_differences","observed_events_retained","financial_fields_complete","status"}
+    if not required <= set(d) or d["schema"] != "quantbt.apf_execution_bridge.v1" or d["mode"] not in KINDS-{"observed_record"}:
+        raise EvidenceError("complete versioned bridge result required")
+    integer(d["asof_ns"])
+    integer(d["observed_events_retained"],"observed event count",minimum=0)
+    if type(d["financial_fields_complete"]) is not bool or type(d["blockers"]) is not list or type(d["discrepancies"]) is not list:
+        raise EvidenceError("typed bridge completeness/blocker/discrepancy fields required")
+    for binding in (d["expected_bindings"],d["observed_bindings"]):
+        if type(binding) is not dict or set(binding) != BINDINGS:
+            raise EvidenceError("both bridge identity maps required")
+        for name,value in binding.items():
+            sha(value) if name.endswith("digest") else text(value,name)
+    a,b = d["expected_bindings"],d["observed_bindings"]
+    actual = {k:dict(expected=a[k],observed=b[k]) for k in BINDINGS if a[k] != b[k]}
+    if actual != d["binding_differences"]:
+        raise EvidenceError("bridge binding differences do not reconcile both identity maps")
+    claims = d["claims"]
+    names = {"financial_reconciliation","simulator_fill_generation_verified","policy_rerun_question","actual_venue_parity","automatic_account_or_score_writes"}
+    if type(claims) is not dict or set(claims) != names or any(type(v) is not bool for v in claims.values()):
+        raise EvidenceError("exact boolean replay claim vector required")
+    if claims["simulator_fill_generation_verified"] or claims["actual_venue_parity"] or claims["automatic_account_or_score_writes"]:
+        raise EvidenceError("this bridge contract does not certify matching/venue parity or authorize writes")
+    if claims["policy_rerun_question"] != (d["mode"]=="policy_replay"):
+        raise EvidenceError("policy claim must match the declared bridge question")
+    if d["status"] != ("BLOCKED" if d["blockers"] else "EXPLANATORY_COMPARISON"):
+        raise EvidenceError("bridge status contradicts blockers")
+    if claims["financial_reconciliation"] and (d["mode"] != "recorded_fill_accounting" or actual or d["blockers"] or d["discrepancies"] or not d["financial_fields_complete"] or d["observed_events_retained"]<=0):
+        raise EvidenceError("positive financial bridge claim contradicts retained evidence")
+    return d
+
+
 def replay_request_manifest(*, bindings, mode, request_digest, native_artifact_digest, state_dependent):
     if set(bindings) != BINDINGS or mode not in KINDS-{"observed_record"}:
         raise EvidenceError("fully bound explicit replay request required")
     for value in (request_digest,native_artifact_digest):
         sha(value)
+    for name,value in bindings.items():
+        sha(value) if name.endswith("digest") else text(value,name)
     if type(state_dependent) is not bool:
         raise EvidenceError("explicit reactive/exogenous policy contract required")
     if state_dependent and mode == "observed_intent_execution":

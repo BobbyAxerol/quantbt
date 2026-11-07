@@ -47,6 +47,8 @@ def _weights(base, cash, candidate_index, keys, size, mandate):
         cash_control[j] -= size
         control_cash += size
     new[candidate_index] += size
+    if new[candidate_index] > mandate.candidate_cap:
+        return None,"FINAL_CANDIDATE_WEIGHT_CAP"
     if new_cash < mandate.reserve_floor:
         return None,"RESERVE_CONSTRAINT"
     return (new,new_cash,cash_control,control_cash),None
@@ -61,7 +63,7 @@ def contribution(result, keys, candidate, baseline, mandate, recipe):
     if candidate not in keys:
         raise EvidenceError("exact candidate required")
     pairs = result.record.data["comparability"]["pairs"]
-    if any(p["reasons"] for p in pairs):
+    if any(set(p["reasons"])-{"NONPOSITIVE_EQUITY_LOG_PANEL_BLOCKED"} for p in pairs):
         return dict(status="BLOCKED",reason="COMPARABILITY_REQUIRES_ECONOMICS_OR_REPLAY",surface=[])
     base,cash = baseline_weights(baseline,keys,mandate.initial_capital)
     rows,x = panel["intervals"],panel["values"]
@@ -72,7 +74,7 @@ def contribution(result, keys, candidate, baseline, mandate, recipe):
     p0_summary = reduce(p0)
     # Two paired contrasts x three registered endpoints for every attempted size.
     family_size = max(1,6*sum(s>0 for s in mandate.sizes))
-    surface, attempts = [],[]
+    surface, attempts, work_cache = [],[],{}
     for size in mandate.sizes:
         allocated,reason = _weights(base,cash,keys.index(candidate),keys,size,mandate)
         attempts.append(dict(size=size,recipe=recipe.identity,mandate=mandate.identity,
@@ -87,7 +89,7 @@ def contribution(result, keys, candidate, baseline, mandate, recipe):
         new_summary, cash_summary = reduce(new),reduce(control)
         contrasts = {}
         for label,other,other_summary in (("new_minus_p0",p0,p0_summary),("new_minus_cash",control,cash_summary)):
-            ci = contrast_intervals(new,other,recipe,family_size=family_size) if size else dict(status="NOT_TESTED_ZERO_SIZE",reason="IDENTITY_CONTROL")
+            ci = contrast_intervals(new,other,recipe,family_size=family_size,work_cache=work_cache) if size else dict(status="NOT_TESTED_ZERO_SIZE",reason="IDENTITY_CONTROL")
             contrasts[label] = dict(intervals=ci,verdict=decision(ci,mandate),
                 deltas={name:(value(new_summary,key)-value(other_summary,key)
                     if value(new_summary,key) is not None and value(other_summary,key) is not None else None)
