@@ -1,7 +1,8 @@
 # Q121-14 APF Research Contract
 
-Status: implementation and qualification in progress. This document is not a
-passing receipt. Scope follows [the unified plan](../../../upgrade/implement.md#q121-14)
+Status: implemented; terminal qualification is recorded separately in the
+[phase report](phase-report.md), not certified by this specification alone.
+Scope follows [the unified plan](../../../upgrade/implement.md#q121-14)
 and [the authoritative guide](../../../upgrade/QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-14).
 
 ## Public Service And Ownership

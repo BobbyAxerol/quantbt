@@ -1,0 +1,23 @@
+{
+  "canonical_artifacts": {
+    ".maturin/q121-14/attempt-001/contribution-dark.png": "9890e2e4c0df263c6f74f95ec1abd9d8a7ee370696aeb9b37e81f33b76ae5a89",
+    ".maturin/q121-14/attempt-001/contribution-light.png": "db193fe603107ff6d479a9e71145118f389b91b4ad5699a3dcfcb71395b90c57",
+    ".maturin/q121-14/attempt-001/positioning-dark.png": "395a6ce9f5e6f2948b566f3e0422edc970da03d7ad69227ede3851304ab81459",
+    ".maturin/q121-14/attempt-001/positioning-light.png": "0409035aff310a539b95fd0b136e58d1a0b3593a1a6a21808fe8bf93197e4b4c",
+    ".maturin/q121-14/attempt-001/public-report/COMMITTED": "4151ec3a1695cf1998cb81052232f10fc856674e38dc1c703b2794f5c21b6871",
+    ".maturin/q121-14/attempt-001/public-report/marginal_allocation_surface.parquet": "ddfa41c18a9db09c05cf0a329dae077eac3910ce22f9b480b1cbb7c276dd358a",
+    ".maturin/q121-14/attempt-001/public-report/report.json": "18465413bd52fe995715d195c4fcc2ed62ccf1c33e4bf557a7960a598c78c13a",
+    ".maturin/q121-14/attempt-001/public-report/report.md": "3647d47869ab5e978acb77c4120ee09490252829ba04e7658257363caa8ee568"
+  },
+  "representative_artist_parity": "PASS",
+  "result_id": "18465413bd52fe995715d195c4fcc2ed62ccf1c33e4bf557a7960a598c78c13a",
+  "schema": "quantbt.q12114.view_manifest.v1",
+  "shared_renderer_and_installed": "Q12115_16_PENDING",
+  "views": [
+    "contribution_light_dark",
+    "positioning_light_dark",
+    "registered_surface",
+    "factor_and_fit",
+    "execution_first_divergence"
+  ]
+}

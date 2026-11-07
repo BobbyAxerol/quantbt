@@ -2,7 +2,28 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Latest authorized state (2026-11-06, UTC):** owner-approved Q121-13 has
+**Latest authorized state - Q121-14:** **LOCAL_SCOPED_PASS /
+HOST_CLEANUP_COMPLETE / OWNER_REVIEW_READY** for the approved public synthetic
+APF dependence/contribution/replay-bridge scope. See the
+[phase report](../docs/upgrades/q121-14/phase-report.md),
+[exact qualification](../docs/upgrades/q121-14/local_qualification.json) and
+[51-row scoped requirement map](../docs/upgrades/q121-14/acceptance_coverage_matrix.json).
+Final functional1,192PASS (69Q121-14),plus37selected native resource/funding
+regressions,0fail/skip;31historical MET byte locks remain explicitly non-PASS.
+Controls distinguish useful contribution,cash dilution,clone reweighting and
+harmful tail;8registered noise seeds are inconclusive,not a universal error-rate
+or user-alpha edge certificate. Actual shared-native liquidity/collateral/
+borrowing and fresh-policy pilots are separate from analytical mixtures.
+Fresh/prepared APF costs are public,including the2k-cell cache-locality limit;
+raw account/Rust/WFO/metrics authorities and defaults are unchanged. A narrow
+[MET consumer guard amendment](../docs/upgrades/q121-14/qualification_guard_amendment.md)
+is source-reconciled without rerunning unchanged scientific work.
+[Host cleanup](../docs/maintenance/Q121_14_CLEANUP.md) preserves1,359hashes,
+recovers14,036,992bytes and keeps failed receipts/exact artifacts/environments.
+Q121-15/16 remain NOT_STARTED/APPROVAL_PENDING; no remote workflow,version
+activation,merge,tag or publication is authorized.
+
+**Historical Q121-13 checkpoint (2026-11-06, UTC):** owner-approved Q121-13 has
 **LOCAL_SCOPED_PASS / HOST_CLEANUP_COMPLETE / OWNER_REVIEW_READY**, based on
 the [phase report](../docs/upgrades/q121-13/phase-report.md) and
 [source-final receipt](../docs/upgrades/q121-13/local_qualification.json).
@@ -40161,13 +40182,15 @@ NOT_STARTED with individual approvals PENDING and implementation gates NOT_RUN.
 <a id="q121-upgrade-scope"></a>
 ## QuantBT 1.2.1 - Economics, Multi-Leg Execution, APF And Domain Visualization
 
-**Current status:** Q121-01..13 have individually authorized local checkpoints
+**Current status:** Q121-01..14 have individually authorized local checkpoints
 as recorded in the phase map below. Q121-03's original cost misses and named
 historical source/optional-validator non-PASS cases remain explicit; scoped
 foundation and modeled-domain qualification is not unrestricted venue/release
 promotion. Q121-12 historical funding is locally closed; Q121-13 now qualifies
-the read-only APF evidence/returns layer, not downstream statistics or replay.
-Q121-14..16 remain NOT_STARTED / APPROVAL_PENDING. No remote/release workflow
+the read-only APF evidence/returns layer. Q121-14 now qualifies the registered
+synthetic dependence/contribution and generic native replay-bridge controls,
+with observed venue/user-alpha claims explicitly unqualified and absolute
+APF costs retained. Q121-15/16 remain NOT_STARTED / APPROVAL_PENDING. No remote/release workflow
 or public version activation follows automatically from these local gates.
 **Original planning checkpoint:** PLAN_WRITTEN / PHASE_APPROVALS_PENDING /
 IMPLEMENTATION_NOT_STARTED (historical, superseded by the current phase map).
@@ -40240,7 +40263,7 @@ statistical, rendering or release claims.
 | [Q121-11](#q121-11) | Multi-leg graph, commitments, spread and RFQ | 04,05,06,07,08,09,10 | LOCAL_SCOPED_PASS / GENERIC_MODELED / OWNER_REVIEW_READY |
 | [Q121-12](#q121-12) | Arbitrage-family and public-route conformance | 05,06,07,08,09,10,11 | LOCAL_DECLARED_SCOPE_CLOSED / HISTORICAL_FUNDING_CLOSED / NO_PROMOTION |
 | [Q121-13](#q121-13) | APF artifacts, archives and canonical return service | 02,03,04 | LOCAL_SCOPED_PASS / HOST_CLEANUP_COMPLETE / OWNER_REVIEW_READY |
-| [Q121-14](#q121-14) | APF dependence, marginal economics and replay bridge | 13; joint replay also 11,12 | NOT_STARTED |
+| [Q121-14](#q121-14) | APF dependence, marginal economics and replay bridge | 13; joint replay also 11,12 | LOCAL_SCOPED_PASS / HOST_CLEANUP_COMPLETE / OWNER_REVIEW_READY |
 | [Q121-15](#q121-15) | Public/WFO integration, performance and domain plot closure | 12,13,14 | NOT_STARTED |
 | [Q121-16](#q121-16) | Independent review, installed artifacts, docs and handoff | 12,13,14,15 | NOT_STARTED |
 
@@ -42339,7 +42362,7 @@ original evidence and recorded facts. No automatic push, main merge or release.
 <a id="q121-14"></a>
 ### Phase Q121-14 - APF Dependence, Marginal Economics And Research-Execution Audit
 
-**Status:** OWNER_APPROVED / IMPLEMENTATION_ADMITTED / TESTS_NOT_RUN / NO_CAPABILITY_PROMOTED.
+**Status:** LOCAL_SCOPED_PASS / HOST_CLEANUP_COMPLETE / OWNER_REVIEW_READY / NO_CAPABILITY_PROMOTED.
 **Current admission (2026-11-06, Asia/Saigon):** owner approved Q121-14 after
 Q121-13, source baseline `9800fea`, branch `feat/v1.2.1-economics-apf`.
 The owner-approved synthetic mandate/statistics and operational budget are
@@ -42395,12 +42418,12 @@ portfolio mutation or permission to launch a private-alpha optimizer/study.
 - Operational admission: one numeric thread/runtime owner,2GiBRSS,4GiBscratch,
   64MiBretained,5GiBfree reserve; no new environment/network. Synthetic tiny
   actual replay may reuse the exact Q121-12 native artifact, not rebuild it.
-- OPEN before W02/W03: owner fixes mandate/candidate role, cash versus replacement
-  versus new-capital funding, rebalance horizon, cost/risk constraints, size grid,
-  primary utility/materiality/non-inferiority and selection/confirmation roles.
-- OPEN before W01/W03: recipe-level support, lead/lag/frequency ladder, MI
-  eligibility, ES tail/tie rules, blocking and multiple-attempt inference policy;
-  no universal sample cutoff, mandatory research method or seed chosen to pass.
+- CLOSED for this registered synthetic study: owner-fixed candidate role,
+  funding/rebalance/cost/risk rules, size grid, primary endpoint, materiality and
+  non-inferiority above. Future caller mandates remain explicit, not defaults.
+- CLOSED for this registered study: owner-fixed support, lags/frequency, MI,
+  ES/ties, paired blocks and family inference above. These are not universal
+  sample cutoffs or an automatic research-method choice for arbitrary alpha.
 - ADJ-01/02: W01/W02/W06 consume13 qualified returns; inactivity is not a flat
   path. TWR return/CAGR/DD use the same unit NAV; physical equity/flows/capital
   remain distinct. Unknown flows or approximate Dietz cannot become exact TWR.
@@ -42486,13 +42509,72 @@ is a blocker, not a harmless unsupported note. Negative/inconclusive verdicts st
 Record reviewed SHA and source/plan/attempt/data/artifact pins; expected versus
 actual and first divergence for statistics, controls, replay and plots. Report
 contribution under which policy, intervals/materiality/support, risk/cost/capacity
-effects, failed scenarios and three evidence axes; independent review is pending.
+effects, failed scenarios and three evidence axes; record the independent
+review's actual scope rather than imply final release review.
 
 **Commit Boundary / Rollback:** after approval, coherent dependence, marginal/
 inference, replay-bridge and dossier commits preserve each WP's ownership.
 Typed purpose/recipe/replay flags and immutable result revisions permit qualified
 descriptive fallback without changing the primary question or old facts. No
 push, main merge, capital write or release follows automatically.
+
+**Executed Q121-14 Journal / Local Exit:**
+- Baseline`9800fea`; implementation commits`052036c`,`85533a4`,`c885663`,
+  `4d06af6`; final guard/verification`22f24ec`. Full final producer pins
+  `76978615bac1d6051a0d88fa6c69a4aab89bd3a05551172cbfac2252142826bf`.
+  [Local qualification](../docs/upgrades/q121-14/local_qualification.json),
+  [report](../docs/upgrades/q121-14/phase-report.md),
+  [scope axes](../docs/upgrades/q121-14/certification_scope_matrix.json),
+  [static review](../docs/upgrades/q121-14/peer-review.md) and
+  [coverage](../docs/upgrades/q121-14/acceptance_coverage_matrix.json) retain
+  the difference between numerical controls,generic native execution,observed
+  venue calibration and future release evidence. Requirements are not test counts.
+- W01..03:qualified13 returns feed signed dependence/MI/tail/activity,train-only
+  covariance/factor span and capped equal/inverse-vol research comparators.
+  Registered P0/Pcash/Pnew/replacement cells retain all sizes,cost/funding roles,
+  support and conditional-on-fit intervals. No new universal optimal solver,
+  continuous MI model,score/capital writer or unapproved alpha study.
+- W04..05:actual exact-native shared-liquidity/equal-total-capital runs produce
+  onefill/NAV9,900 versus independent twofills/sumNAV9,800; fresh low-cash policy
+  changes commands rather than replaying rich-account tapes. Historical funding
+  reachesNAV1,000.2 flat. Additional37native resource/funding cases pass actual
+  joint risk,collateral,borrow/recall and pending settlement controls. Captured
+  request/result,identity/revision/received-prefix and first-divergence guards
+  prevent backdated NAV or terminal-only evidence from claiming full accounting/
+  execution/policy parity. No venue-native/public-user strategy certificate.
+- W06:one canonical immutable result suppliesJSON/Markdown/Parquet and light/
+  dark representative plots; frames/folder/CLI,copy/pickle and artist values
+  reconcile. Approved useful/cash/clone/harmful and8noise-seed controls are
+  retained without new optimizer/finance inside the return analyzer. At10%,
+  useful synthetic primary gain is3.5bps/day versusP0 and4.25versusPcash;
+  cash addszero; noise remainsINCONCLUSIVE. These are not market-edge estimates.
+- Final functional1,192PASS (69phase14),37fresh native regressions PASS,
+  nofailure/skip.31historical MET source byte locks stay non-PASS for release
+  reconciliation. The first final-functional failure is preserved:one approved
+  APF post-run metric consumer was absent from a historical no-consumer guard.
+  The exact one-path amendment preserves all production/scientific bytes and
+  every old receipt; final regression uses a new immutable receipt directory.
+- Fresh/prepared p50:384rows5.478s/0.305s;2,048rows28.186s/26.927s.
+  The2kresult causes23LRUevictions in16MiB and is cost-only; no general speedup
+  or hidden budget increase. Drawdown/tail/bootstrap,serialization/cache locality
+  and full rendering costs remain explicit Q121-15 performance work,not a new
+  financial defect. Rendering latency was not isolated from control production.
+- No native rebuild; exact private12wheel SHA
+  `a52a0a9d55edcb0d6f87c32f4f71a0716134fcc6a20569f19fb99930bccbd024` reused.
+  Observed maximum owned sum-RSS1,429,229,568bytes and scratch13,455,360bytes
+  stay within2GiB/4GiB. All three delegates closed. Host cleanup checks151PIDs,
+  preserves1,359files and recovers14,036,992bytes; artifacts,receipts,source,
+  primary/offline environments and private data remain. See
+  [cleanup](../docs/maintenance/Q121_14_CLEANUP.md).
+- Terminal readback PASS:all1,359protected hashes,final production/source pins,
+  eight Markdown link/anchor targets,finite JSON and exact report/Parquet copy
+  hashes. Retained lane/docs12,812,288unique allocated bytes stay below64MiB;
+  all scratch is absent and all three failure receipts remain immutable.
+- No known unresolved correctness defect within the admitted14scope.
+  I72-18 observed venue/netting and ACC-10private-alpha qualification are not
+  represented as full PASS by generic controls. Missing producer facts stay
+  unavailable; shared renderer/full WFO and installed/remote/public closure
+  remain15/16. No capability/default/version or release is promoted.
 
 ---
 
