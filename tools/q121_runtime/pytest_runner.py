@@ -85,8 +85,14 @@ def main():
     sys.meta_path.insert(0, TestLibraryFinder())
     import pytest
     temporary = [f"--basetemp={LANE / 'scratch/pytest/cases'}"] if PHASE in {"q121-10", "q121-11", "q121-12", "q121-13", "q121-14", "q121-15"} else []
+    class Progress:
+        def pytest_runtest_logstart(self, nodeid, location):
+            if PHASE == "q121-15":
+                path = LANE / "scratch/pytest/active_test.json"
+                path.write_text(json.dumps({"nodeid": nodeid, "phase": PHASE}, sort_keys=True))
+
     return pytest.main(["-p", "_hypothesis_pytestplugin", "--hypothesis-seed=731",
-                        "-p", "no:cacheprovider", *temporary, *sys.argv[1:]])
+                        "-p", "no:cacheprovider", *temporary, *sys.argv[1:]], plugins=[Progress()])
 
 
 if __name__ == "__main__":

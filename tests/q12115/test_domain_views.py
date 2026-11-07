@@ -293,8 +293,8 @@ def test_export_never_follows_or_replaces_an_existing_destination_symlink(tmp_pa
 def test_unavailable_panel_renders_reason_without_fake_artists():
     view = build_domain_view(completed((100.,)), preset="event")
     figure = render_domain_view(view)
-    index = next(i for i, p in enumerate(view.panels) if p.key == "fills")
-    axis = figure.axes[index]
+    axis = next(axis for page in figure.quantbt_pages for axis in page.axes
+                if getattr(axis, "quantbt_source_key", None) == "fills")
     assert not axis.lines and not axis.collections
     assert any("UNAVAILABLE" in text.get_text() for text in axis.texts)
 

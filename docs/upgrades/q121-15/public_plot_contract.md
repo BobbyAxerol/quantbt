@@ -63,6 +63,18 @@ Each panel is AVAILABLE, PARTIAL or UNAVAILABLE with a reason. Unsupported or
 omitted facts remain visible, not zeros. These limitations are separate from
 financial engine correctness and private-alpha qualification.
 
+Intrabar, event and reactive presets retain the available actual quantity,
+fees, funding and margin paths. Intrabar rejection bits are decoded from the
+producer enum as boolean flags; the original rejection counter remains separate,
+not reconstructed by summing flags. Zero stop/TP slots have no independent
+active-validity witness in the current producer: they are not certified zero
+prices, and the projection reports PARTIAL where ambiguity remains. Original
+diagnostics are not rewritten. Options use the timestamped margin timeline,
+not untimed instrument-margin detail. Financial views retain original carry
+shortfalls/outstanding obligations, product/risk/order observations and valuation
+issues as separate facts in their producer units, without summing mixed counts
+or creating a historical NAV path.
+
 ## Evidence
 
 Run [the public synthetic example](public_example.py) only within the registered

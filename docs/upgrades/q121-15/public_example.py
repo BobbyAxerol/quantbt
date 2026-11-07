@@ -10,6 +10,7 @@ from quantbt import QuantBTEndpoint
 
 def example(output):
     output = Path(output)
+    output.mkdir(parents=True, exist_ok=False)
     index = pd.date_range("2025-01-01", periods=128, freq="h", tz="UTC")
     close = 100. + np.sin(np.arange(len(index)) / 9.) * 3.
     data = pd.DataFrame(dict(open=close, high=close + 1., low=close - 1.,
