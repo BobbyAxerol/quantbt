@@ -14,11 +14,11 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 SITE = ROOT / ".maturin/qms08/release-regression-v1/lib/python3.12/site-packages"
 PHASE = os.environ.get("Q121_QUALIFICATION_PHASE", "q121-03")
-if PHASE not in {"q121-03", "q121-04", "q121-05", "q121-06", "q121-07", "q121-08", "q121-09", "q121-10", "q121-11", "q121-12", "q121-13", "q121-14", "q121-15"}:
+if PHASE not in {"q121-03", "q121-04", "q121-05", "q121-06", "q121-07", "q121-08", "q121-09", "q121-10", "q121-11", "q121-12", "q121-13", "q121-14", "q121-15", "q121-16"}:
     raise ValueError("unknown qualification phase")
 LANE = ROOT / ".maturin" / PHASE / "attempt-001"
 LIBRARIES = {"hypothesis": "6.168.3", "sortedcontainers": "2.4.0"}
-if PHASE == "q121-15":
+if PHASE in {"q121-15", "q121-16"}:
     LIBRARIES["cmaes"] = "0.12.0"
 HELPERS = {"_hypothesis_globals", "_hypothesis_pytestplugin", "_hypothesis_ftz_detector"}
 
@@ -59,7 +59,7 @@ def verify():
         with receipt_path.open("x") as stream:
             json.dump(receipt, stream, sort_keys=True, indent=2)
             stream.write("\n")
-    if PHASE == "q121-15":
+    if PHASE in {"q121-15", "q121-16"}:
         # Spawned scheduler/checkpoint consumers need both the exact optional
         # package and its metadata, never a second environment on sys.path.
         target = LANE / "scratch/pytest/optional-dependencies"

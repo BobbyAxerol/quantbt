@@ -38,6 +38,8 @@ def pins(rust_only=False, tools_only=False):
         scope += ["tests/apf_q12114","docs/upgrades/q121-14/public_example.py"]
     if LANE.parent.name in {"q121-15", "q121-16"} and not rust_only and not tools_only:
         scope += ["tests", "docs/upgrades/q121-15/public_example.py"]
+    if LANE.parent.name == "q121-16" and not tools_only:
+        scope += ["contracts", "tools/generate_product_contracts.py", "uv.lock"]
     names = subprocess.check_output(["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z",
         "--", *scope], cwd=ROOT).decode().split("\0")
     return {name: digest(ROOT / name) for name in sorted(set(names)) if name and (ROOT / name).is_file()}
@@ -180,9 +182,17 @@ def run(lock_fd):
     env["PYTHONPATH"] = str(ROOT / "src")
     if args.candidate:
         suffix = "" if args.candidate_revision == 1 else f"-v{args.candidate_revision}"
+        if args.phase == "q121-16":
+            selected = json.loads((LANE / "installed-wheel.json").read_text())
+            for name, expected in selected["native_members"].items():
+                path = scratch / "native-import" / name
+                if not path.is_file() or path.is_symlink() or digest(path) != expected:
+                    raise ValueError("selected native candidate missing/changed; never fall through to old installed native")
+            env["QUANTBT_REPAIR_NATIVE_SHA256"] = next(value for name, value in selected["native_members"].items() if name.endswith(".so"))
         env["PYTHONPATH"] = str(scratch / f"native-import{suffix}") + os.pathsep + env["PYTHONPATH"]
     started, peak, reason = time.monotonic(), 0, None
     scratch_peak, last_scan = 0, 0.0
+    extra_scratch = [Path(p) for p in plan.get("external_scratch", [])]
     with (output / "command.log").open("x") as log:
         process = subprocess.Popen(command, cwd=ROOT, env=env, start_new_session=True, stdout=log, stderr=subprocess.STDOUT, pass_fds=(lock_fd,))
         try:
@@ -190,10 +200,11 @@ def run(lock_fd):
                 peak = max(peak, owned_rss(process.pid))
                 now = time.monotonic()
                 if now - last_scan >= 1:
-                    scratch_peak = max(scratch_peak, scratch_bytes(scratch))
+                    scratch_peak = max(scratch_peak, scratch_bytes(scratch) + sum(scratch_bytes(p) for p in extra_scratch))
                     last_scan = now
                 fs = os.statvfs(ROOT)
-                if peak > RSS or now - started > args.timeout or fs.f_bavail * fs.f_frsize < RESERVE or scratch_peak > plan["limits"]["scratch_bytes"]:
+                retained = scratch_bytes(LANE) - scratch_bytes(scratch) if args.phase == "q121-16" else 0
+                if peak > RSS or now - started > args.timeout or fs.f_bavail * fs.f_frsize < RESERVE or scratch_peak > plan["limits"]["scratch_bytes"] or retained > limits["retained_bytes"]:
                     reason = "RESOURCE_GUARD"
                     break
                 time.sleep(.1)
@@ -207,7 +218,7 @@ def run(lock_fd):
                 except subprocess.TimeoutExpired:
                     os.killpg(process.pid, signal.SIGKILL)
             code = process.wait()
-            scratch_peak = max(scratch_peak, scratch_bytes(scratch))
+            scratch_peak = max(scratch_peak, scratch_bytes(scratch) + sum(scratch_bytes(p) for p in extra_scratch))
     unchanged = source == pins(args.rust_only, args.tools_only)
     result = {"schema": f"quantbt.{args.phase.replace('-', '')}.command.v1", "command": command, "exit_code": code,
         "source_unchanged": unchanged, "observed_tree_peak_rss_bytes": peak,
