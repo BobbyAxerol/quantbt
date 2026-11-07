@@ -9,6 +9,16 @@ import xml.etree.ElementTree as ET
 
 from tools.q121_runtime.current_source import safe_file, sha
 
+# Standalone historical guards have reviewed successors, not reusable old cases.
+# Imported dependencies are still checked even if they appear in this list.
+NON_REUSED_TEST_DEFINITIONS = frozenset({
+    "tests/apf_q12113/test_current_source.py", "tests/apf_q12114/test_source_contract.py",
+    "tests/diagnostics/test_completed_research_reporting.py", "tests/metrics/test_boundaries.py",
+    "tests/metrics/test_reporting_conformance.py", "tests/metrics/test_source_amendments.py",
+    "tests/options/test_nautilus_options.py", "tests/q12116/test_installed_probe.py",
+    "tests/q12116/test_historical_lock_scope.py", "tests/test_version_pair_120.py",
+})
+
 
 class EvidenceIndex:
     def __init__(self, root: Path, production: dict[str, str]):
@@ -49,9 +59,9 @@ class EvidenceIndex:
         if any(pins.get(name) != digest for name, digest in self.production.items()):
             raise ValueError("retained command production source differs from current profile")
         for support, digest in pins.items():
-            # Other standalone tests can have later receipts. Shared fixtures,
-            # data and conftest still bind every reused execution.
-            if support.startswith("tests/") and not Path(support).name.startswith("test_"):
+            # Bind bare/dynamic fixture imports conservatively through the
+            # whole retained test inventory, including test_* helper modules.
+            if support.startswith("tests/") and support not in NON_REUSED_TEST_DEFINITIONS:
                 self.read(support, digest)
         self.read(base + "/command.log", receipt["log_sha256"])
         # JUnit may be shared by several requirement rows; parse exactly once.
@@ -111,6 +121,12 @@ class EvidenceIndex:
                 continue
             for execution in executions:
                 if execution["status"] == "PASS" and execution["pins"].get(path) == sha(raw):
+                    if path in NON_REUSED_TEST_DEFINITIONS:
+                        continue
+                    for parent in (Path(path).parent, *Path(path).parent.parents):
+                        conftest = (parent / "conftest.py").as_posix()
+                        if (self.root / conftest).exists():
+                            self.read(conftest, execution["pins"].get(conftest, "MISSING_CONFTEST_PIN"))
                     dependencies = self.check_imported_support(path, execution["pins"])
                     matches.append(dict(node=key, definition_sha256=sha(ast.get_source_segment(
                         raw.decode(), fn).encode()), test_file_sha256=sha(raw),

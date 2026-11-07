@@ -102,8 +102,15 @@ def test_changed_imported_fixture_is_not_a_standalone_test_exemption(retained):
     raw_receipt = json.dumps(receipt).encode()
     (root / "run/receipt.json").write_bytes(raw_receipt)
     group["command"]["sha256"] = digest(raw_receipt)
-    index = load(retained)
     helper.write_text("amount = 99\n")
+    with pytest.raises(ValueError, match="hash mismatch"):
+        load(retained)
+
+
+def test_new_implicit_conftest_invalidates_retained_fixture_context(retained):
+    root, _, _ = retained
+    index = load(retained)
+    (root / "tests/conftest.py").write_text("def pytest_configure(config):\n    pass\n")
     with pytest.raises(ValueError, match="hash mismatch"):
         index.witness("tests/test_control.py::test_amount")
 
