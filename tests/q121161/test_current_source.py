@@ -121,3 +121,15 @@ def test_historical_receipt_changes_fail_even_on_reused_profile(tmp_path, monkey
     record.write_bytes(b'{"status":"PASS"}')
     with pytest.raises(AssertionError, match="historical input"):
         value.verify()
+
+
+def test_47_historical_failures_have_exact_nonempty_successor_inventory():
+    mapping = json.loads((guard.ROOT / "docs/upgrades/q121-16-1/source_lock_successors.json").read_text())
+    entry = mapping["historical_inventory"]
+    raw = (guard.ROOT / entry["path"]).read_bytes()
+    assert hashlib.sha256(raw).hexdigest() == entry["sha256"]
+    original = json.loads(raw)["rows"]
+    assert len(original) == len(mapping["rows"]) == 47
+    assert {r["historical_node"]: r["historical_receipt"] for r in mapping["rows"]} == original
+    assert len({r["current_node"] for r in mapping["rows"]}) == 47
+    assert mapping["historical_status"] == "HISTORICAL_NOT_PASS_UNCHANGED"
