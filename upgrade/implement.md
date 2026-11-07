@@ -2,7 +2,18 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Latest authorized state - Q121-16:** **LOCAL_CANDIDATE_QUALIFIED_SCOPED /
+**Latest authorized state - Q121-16.1:** **LOCAL_SCOPE_COMPLETE /
+HOST_CLEANUP_COMPLETE / OWNER_REVIEW_READY / NO_CAPABILITY_PROMOTED**.
+The [current report](../docs/upgrades/q121-16-1/phase_report.md) reconciles all310
+records without rewriting history:91of153previous suite-bound rows now have
+direct assertion slices; the others have specific downstream gates. Current
+stricter join has232direct-slice records, not232whole-requirement PASS claims.
+All47source-lock successors and optional/negative guards pass in the112-case
+final suite. API/accounting source is unchanged; host cleanup recovered9,674,752
+bytes with4,057protected files unchanged. Q121-16.2..16.8 remain unapproved;
+no CI/push/build/publish is authorized by this closeout.
+
+**Historical authorized state - Q121-16:** **LOCAL_CANDIDATE_QUALIFIED_SCOPED /
 HOST_CLEANUP_COMPLETE / OWNER_ACCEPTED_SCOPED_LOCAL_DISPOSITION / NO_CAPABILITY_PROMOTED**.
 The owner accepted Q121-15's scoped source/correctness/measurement handoff:
 7/34 warm performance comparisons PASS and27 INCONCLUSIVE stay unchanged;
@@ -26,7 +37,8 @@ The [follow-up acceptance plan](#q121-followup-acceptance) and
 [test-gap review](../docs/upgrades/q121-16/acceptance_gap_review.md) propose eight
 separately approved subphases to close traceability, financial WFO, real-market
 public-alpha, execution, APF, performance and final artifact gaps. The owner has
-now approved Q121-16.1 LOCAL execution only;16.2..16.8 remain proposed. No new
+approved Q121-16.1 LOCAL execution only; it is now complete in its registered
+scope.16.2..16.8 remain proposed. No new
 data acquisition, CI/push, publication or broader capability promotion is approved.
 
 **Previous authorized state - Q121-14:** **LOCAL_SCOPED_PASS /
@@ -43009,7 +43021,7 @@ installed. No automatic push, main merge, tag, CI, release or production activat
 <a id="q121-followup-acceptance"></a>
 ### Q121 Follow-Up Acceptance - Current Debt, Public Alphas And Real Data
 
-**Status:** Q121-16.1_APPROVED_LOCAL_IN_PROGRESS / OTHER_SUBPHASES_PROPOSED.
+**Status:** Q121-16.1_LOCAL_SCOPE_COMPLETE_OWNER_REVIEW_READY / OTHER_SUBPHASES_PROPOSED.
 **Authority:** the owner requests a detailed assessment of existing/missing
 tests and smaller phases to close acceptance, with public simulated strategies
 executed through QuantBT on real data. This is planning permission only.
@@ -43033,7 +43045,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 
 | Subphase | Existing owners | Specific debt / acceptance target | Status |
 |---|---|---|---|
-| [Q121-16.1](#q121-16-1) |01..16;16-W01/W04/W05 | 153 suite-bound records,47 historical locks, two optional baseline failures, stale current-view descriptions | OWNER_APPROVED_LOCAL / IN_PROGRESS |
+| [Q121-16.1](#q121-16-1) |01..16;16-W01/W04/W05 |153records reconciled to direct slices or specific downstream gates;47lock successors; optional fixtures; current projection |LOCAL_SCOPE_COMPLETE / OWNER_REVIEW_READY |
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | PROPOSED_NOT_STARTED |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | PROPOSED_NOT_STARTED |
 | [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | PROPOSED_NOT_STARTED |
@@ -43185,7 +43197,7 @@ build, data download, consumer scratch, CI or publication ran; cleanup not neede
 <a id="q121-16-1"></a>
 #### Phase Q121-16.1 - Acceptance Reconciliation, Current-Source Gates And Missing Witnesses
 
-**Status:** OWNER_APPROVED_LOCAL / IN_PROGRESS / NO_CAPABILITY_PROMOTION.
+**Status:** LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_COMPLETE / OWNER_REVIEW_READY / NO_CAPABILITY_PROMOTION.
 **Current registration:** [scope/resource/cleanup](../docs/upgrades/q121-16-1/registration.md)
 and [test execution plan](../docs/upgrades/q121-16-1/test_execution_plan.json).
 **Goal:** establish which requirements are actually covered, which need a test
@@ -43229,6 +43241,24 @@ optional dependencies must not masquerade as satisfied release requirements.
 current statuses and first divergence, source pins and cleanup receipt.
 **Commit Boundary / Rollback:** scoped mapping/test-guard/optional-fix commits;
 preserve owner plan hunk, old receipts and any separately approved behavior flags.
+
+**Terminal Journal - Q121-16.1:** A/B reconciled310rows, including91newly direct
+slices among153suite-bound rows;62remaining original suite-bound rows have exact
+expected clauses and downstream owners, not inferred runtime failures. Stricter
+source/dependency join reissues141of157previously named records;16others remain
+explicitly unjoined. Total232direct-slice rows/517distinct retained identities is
+not a whole-guide or independent-market-study count. C/D/E pass112targeted cases,
+including all47source successors and the entire optional options file. Original
+20,000spread correctly rejects IM32,000; separate40,000positive case settles to
+48,970. No production/API/accounting or methodology changes. Full current join
+uses720inputs,5JUnit parses,90AST parses, zero optimizer/financial-study reruns;
+27benchmark INCONCLUSIVE results remain unchanged. Historical/native failed
+commands, skips and incomplete180slock rerun remain non-PASS. Host cleanup checks
+159PIDs/4,057protected files, zero mismatch,9,674,752bytes recovered. See the
+[phase report](../docs/upgrades/q121-16-1/phase_report.md),
+[source/optional proof](../docs/upgrades/q121-16-1/SOURCE_AND_OPTIONAL.md) and
+[cleanup](../docs/maintenance/Q121_16_1_CLEANUP.md). Remaining financial/observed/
+WFO/platform gates stay in separately approved16.2..16.8; no new scope activated.
 
 <a id="q121-16-2"></a>
 #### Phase Q121-16.2 - Financial Public Transport, Recorded Facts And Canonical NAV History

@@ -1,0 +1,38 @@
+{
+  "schema": "quantbt.q121161.local_qualification.v1",
+  "status": "LOCAL_SCOPE_COMPLETE_HOST_CLEANUP_COMPLETE_OWNER_REVIEW_READY",
+  "pair": {"core": "1.2.1", "native": "0.4.4"},
+  "source_commit": "9a86be119667e99297ef7243f540ce9501d550e6",
+  "production_members_unchanged": 767,
+  "public_api_changed": false,
+  "accounting_changed": false,
+  "new_native_artifact_qualification": false,
+  "final_targeted_tests": {"passed": 112, "failed": 0, "skipped": 0},
+  "historical_lock_successors": 47,
+  "historical_failures_rewritten": false,
+  "requirements": {
+    "total": 310,
+    "original_suite_bound": 153,
+    "original_suite_bound_with_new_direct_slices": 91,
+    "original_suite_bound_with_specific_downstream_gates": 62,
+    "current_direct_slice_records": 232,
+    "distinct_retained_case_identities": 517,
+    "whole_requirement_passes_claimed": 0,
+    "case_count_is_independent_market_study_count": false
+  },
+  "join_cost": {"financial_runs": 0, "optimizer_attempts": 0, "unique_files_read": 720, "junit_parses": 5, "ast_parses": 90},
+  "prior_27_performance_inconclusive": "UNCHANGED",
+  "observed_and_calibration_promotion": "NOT_GRANTED",
+  "lane": ".maturin/q121-16-1/attempt-001",
+  "proofs": {
+    "final-targeted-tests-v5/receipt.json": "d9a112795c4303b83df8aaf8d26ec7a45fd1a2e0d32f7c6c07be2705b1b3e2b5",
+    "projection-final-v4/current_projection.json": "3b3a937beeaa8b9fe1430d4a0a8b8fa7f8b6db95b38cbf00d748eb94098e28f5",
+    "final-readback.json": "e9ceee55af8d07bad0f03581606776c0452a387edd2d7f3e5b07bbb3e45cefe8",
+    "cleanup.json": "29a9edecf0852fb0bff1b2240f835de06f4b0ab8354b80899b12149237da3478"
+  },
+  "cleanup": {"status": "PASS", "host_pids_checked": 159, "protected_files": 4057, "protected_mismatches": 0, "observed_free_bytes_delta": 9674752, "environments_removed": 0, "services_stopped": 0},
+  "next_subphase": "Q121-16.2_REQUIRES_SEPARATE_APPROVAL",
+  "push": "NOT_AUTHORIZED",
+  "remote": "NOT_RUN_NOT_AUTHORIZED",
+  "publication": "NOT_AUTHORIZED"
+}
