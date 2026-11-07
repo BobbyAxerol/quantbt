@@ -99,4 +99,7 @@ def financial_panels(result):
             facts=facts + tuple((name, str(value)) for name, value in row.get("counts", {}).items())))
     if not packages and not algorithms:
         panels.append(unavailable("completion", "Execution / package completion", "No retained completion witness"))
+    from .domain_financial_detail import financial_detail_panels
+
+    panels.extend(financial_detail_panels(summary, native))
     return panels

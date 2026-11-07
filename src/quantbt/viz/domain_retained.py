@@ -4,7 +4,7 @@ import numpy as np
 
 from .domain_data import (clock_ns, frame_panel, metadata_of, series_panel, source_frame,
                           unavailable, unit_for)
-from .domain_types import DomainSeries
+from .domain_types import DomainPanel, DomainSeries
 
 
 def exposure_panels(result):
@@ -37,8 +37,12 @@ def cost_panels(result):
         if isinstance(value, pd.Series) and len(value):
             series.append(DomainSeries(name, name.title() + " (posted sign)", clock_ns(value.index),
                                        value.to_numpy(), unit, role="cost"))
+    margin = getattr(result, "margin", None)
+    timeline = source_frame(result, "margin_timeline_report")
+    if isinstance(timeline, pd.DataFrame) and not timeline.empty:
+        margin = timeline
     return [series_panel("costs", "Recorded fees / funding", unit, series),
-            frame_panel("margin", "Recorded margin", getattr(result, "margin", None), unit=unit,
+            frame_panel("margin", "Recorded margin", margin, unit=unit,
                         columns=("initial_margin", "maintenance_margin"), role="pending")]
 
 
@@ -81,8 +85,41 @@ def intrabar_panels(result):
             if column in frame:
                 # Intrabar producers encode an inactive level as zero.
                 frame.loc[flat & frame[column].eq(0.), column] = np.nan
-    return [frame_panel("levels", "Recorded active stop / take-profit", frame,
-        unit="instrument price", columns=columns, role="pending")]
+    encoded = 0
+    if isinstance(frame, pd.DataFrame):
+        frame = frame.copy(deep=True)
+        for column in ("active_stop", "active_take_profit"):
+            if column in frame:
+                zero = frame[column].eq(0.)
+                encoded += int(zero.sum())
+                frame.loc[zero, column] = np.nan
+    levels = frame_panel("levels", "Recorded active stop / take-profit", frame,
+        unit="instrument price", columns=columns, role="pending")
+    if encoded and levels.series:
+        levels = DomainPanel(levels.key, levels.title, levels.unit, levels.series,
+            status="PARTIAL", reason="Producer zero encodes inactive levels without an active-validity mask; "
+            "zero-valued stop/TP observations are not certified price levels",
+            facts=(("Encoded zero slots not plotted", str(encoded)),))
+    return [levels]
+
+
+def rejection_panel(result, preset):
+    import pandas as pd
+
+    frame = getattr(result, "diagnostics", None)
+    if preset == "intrabar" and isinstance(frame, pd.DataFrame) and "event_flags" in frame:
+        from ..core.intrabar_reference import IntrabarEventFlag
+
+        flag = ((frame["event_flags"].to_numpy(dtype=np.int64) & int(IntrabarEventFlag.REJECTED)) != 0).astype(float)
+        series = DomainSeries("rejected_flag", "Rejected entry flag", clock_ns(frame.index), flag,
+            "boolean producer flag", role="pending", kind="scatter")
+        total = metadata_of(result).get("rejected_count")
+        return DomainPanel("rejections", "Recorded rejected entries", series.unit, (series,),
+            facts=(("Original rejected_count", "UNAVAILABLE" if total is None else str(total)),
+                   ("Scope", "Per-bar flag, not reconstructed order count")))
+    return frame_panel("rejections", "Recorded rejected / canceled actions", frame,
+        unit="count or producer rejection flag", columns=("rejected_orders", "rejected_rebalances", "canceled_orders"),
+        role="pending", kind="scatter")
 
 
 def arbitrage_panels(result):
@@ -139,7 +176,7 @@ def option_panels(result):
 
 def retained_panels(result, preset):
     panels = []
-    if preset in {"target", "portfolio", "arbitrage", "options"}:
+    if preset in {"target", "portfolio", "arbitrage", "options", "intrabar", "event", "reactive"}:
         panels.extend(exposure_panels(result))
         panels.extend(cost_panels(result))
     if preset in {"event", "intrabar", "reactive", "arbitrage", "options", "replay"}:
@@ -159,9 +196,7 @@ def retained_panels(result, preset):
         else:
             panels.append(unavailable("portfolio_pnl", "Recorded attribution", "Canonical portfolio PnL omitted by retention"))
     if preset in {"target", "portfolio", "event", "reactive", "intrabar"}:
-        panels.append(frame_panel("rejections", "Recorded rejected / canceled actions", getattr(result, "diagnostics", None),
-            unit="count or producer rejection flag", columns=("rejected_orders", "rejected_rebalances", "canceled_orders"),
-            role="pending", kind="scatter"))
+        panels.append(rejection_panel(result, preset))
     if preset == "options":
         panels.extend(option_panels(result))
     if preset == "reactive":

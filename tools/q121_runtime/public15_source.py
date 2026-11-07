@@ -8,7 +8,7 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parents[2]
 BASE = "cd508830ba370de7a36a4558e7e48f77d8cad7ac"
-MANIFEST = ROOT / "docs/upgrades/q121-15/source_authority_changes_v2.json"
+MANIFEST = ROOT / "docs/upgrades/q121-15/source_authority_changes_v3.json"
 GROUPS = {
     "legacy_bartouch_compatibility_not_new_accounting": (
         "rust/crates/quantbt-engine/src/session.rs",
@@ -25,7 +25,7 @@ GROUPS = {
         *("src/quantbt/viz/" + name + ".py" for name in (
             "domain_account", "domain_apf", "domain_api", "domain_data", "domain_financial",
             "domain_layout", "domain_renderer", "domain_research", "domain_retained",
-            "domain_types", "domain_views", "domain_wfo"))),
+            "domain_types", "domain_views", "domain_wfo", "domain_financial_detail"))),
     "apf_validation_cache_and_identical_depth_recurrence": (
         "src/quantbt/diagnostics/apf/service.py", "src/quantbt/metrics/reporting/drawdown.py"),
 }
