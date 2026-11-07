@@ -21,7 +21,7 @@ def main():
     current = str(ROOT/"src")
     sys.path[:] = [p for p in sys.path if p!=current]
     if arm!="B0":
-        sys.path.insert(0,str(LANE/"scratch/native-import"))
+        sys.path.insert(0,str(LANE/"scratch"/("native-import-v2" if arm=="B2" else "native-import")))
         sys.path.insert(0,str(LANE/"scratch/source-b1/src") if arm=="B1" else current)
     namespace = runpy.run_path(str(ROOT/"tools/q121_runtime/probe.py"))
     stream = io.StringIO()
