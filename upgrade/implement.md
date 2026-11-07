@@ -22,6 +22,11 @@ only this scoped local handoff: 157/310 records have directly named witnesses;
 153 retain phase/suite bindings. Broader observed/calibration claims still need
 review. This additive approval does not rewrite historical receipts or make the
 whole guide PASS; all 27 Q121-15 benchmark INCONCLUSIVE results remain unchanged.
+The [follow-up acceptance plan](#q121-followup-acceptance) and
+[test-gap review](../docs/upgrades/q121-16/acceptance_gap_review.md) propose eight
+separately approved subphases to close traceability, financial WFO, real-market
+public-alpha, execution, APF, performance and final artifact gaps. They are
+PLAN_ONLY; no new implementation, data acquisition, CI or publication is approved.
 
 **Previous authorized state - Q121-14:** **LOCAL_SCOPED_PASS /
 HOST_CLEANUP_COMPLETE / OWNER_REVIEW_READY** for the approved public synthetic
@@ -42997,6 +43002,472 @@ docs/examples and handoff commits stage only their scope; preserve old plan hunk
 Typed contract/route flags and retained exact prior artifacts support approved
 rollback without rewriting original/revised facts or declaring cleaned consumers
 installed. No automatic push, main merge, tag, CI, release or production activation.
+
+---
+
+<a id="q121-followup-acceptance"></a>
+### Q121 Follow-Up Acceptance - Current Debt, Public Alphas And Real Data
+
+**Status:** PLAN_ONLY / OWNER_APPROVAL_REQUIRED_PER_SUBPHASE / TESTS_NOT_RUN.
+**Authority:** the owner requests a detailed assessment of existing/missing
+tests and smaller phases to close acceptance, with public simulated strategies
+executed through QuantBT on real data. This is planning permission only.
+The accepted Q121-16 local disposition and all old receipts remain unchanged.
+**Assessment:** [phase-by-phase gap review](../docs/upgrades/q121-16/acceptance_gap_review.md).
+
+These eight acceptance subphases attach to the existing Q121 owners and
+Q121-16-W01..W06. They do not renumber the guide's16phases, add to its96original
+WPs or manufacture new passes among310requirements. The authoritative
+[guide43.1](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#v14-phase-binding)
+still governs dependency/claim separation. Missing required release behavior
+does not become optional by calling it a limit. New financial-request/WFO and
+public report-ingestion behavior needs its own approved semantics before code.
+
+| Subphase | Existing owners | Specific debt / acceptance target | Status |
+|---|---|---|---|
+| [Q121-16.1](#q121-16-1) |01..16;16-W01/W04/W05 | 153 suite-bound records,47 historical locks, two optional baseline failures, stale current-view descriptions | PROPOSED_NOT_STARTED |
+| [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | PROPOSED_NOT_STARTED |
+| [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | PROPOSED_NOT_STARTED |
+| [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | PROPOSED_NOT_STARTED |
+| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | PROPOSED_NOT_STARTED |
+| [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | PROPOSED_NOT_STARTED |
+| [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
+| [Q121-16.8](#q121-16-8) |16-W01..W06 | Final-source artifacts, applicable coverage, separately authorized remote gate and handoff | PROPOSED_NOT_STARTED |
+
+**Common Admission And Scientific Contract:**
+- First resolve existing assertions, exact source/artifact/data/clock/retention
+  identity and successor precedence. Reuse equivalent completed evidence;
+  execute only uncovered or invalidated branches, not all private-alpha studies.
+- Keep contract conformance, observed integration, empirical calibration and
+  platform qualification separate. A public synthetic alpha uses the real
+  engine; its fills are modeled unless they are authoritative supplied facts.
+  Record model assumptions per field, not only one label for the entire pack.
+- Preregister symbols, half-open windows, data roles, universe/expiry selection,
+  activity/lifecycle support, attempts/seeds, metrics, estimators and gates before
+  outcomes. No profitable-alpha gate, threshold/seed fishing or silent shortening.
+  A null/negative economic result can qualify correct software; absent evidence
+  cannot qualify an unvisited execution or calibration profile.
+- Proposed long-horizon public alpha admission: two complete calendar years,
+  >=30actual fills and >=20closed campaigns where applicable; carry crosses
+  >=20genuine events, dated products >=3registered roll/expiry cycles. These
+  are proposed minimum supports, not approval to launch or tune for activity.
+- Use the existing ETHUSDT1h 2020-01-01..2026-10-01 snapshot only after checksum,
+  coverage and permitted-use admission. Prefer its monthly/730D/57fold protocol
+  for matched existing WFO controls; preserve the730D/calendar distinction.
+  New full WFO studies use >=128attempts/fold; formal Mode5 >=256attempts/study.
+  Select representative complete studies, not every family x mode x sampler.
+  Routing/negative/oracle fixtures remain small when search is not being tested.
+- Proposed default resources: one numeric thread and one heavy build/test owner,
+  RSS<=2GiB, scratch<=4GiB, retained<=64MiB/lane and deduplicated shared new
+  retention<=256MiB. Require free disk >=forecast peak+5GiB, explicit wall-time,
+  data/export/inode ceilings and inactive cleanup inventory before each tranche.
+  These are proposals requiring approval, not increases granted by old receipts.
+- A failed guard retains its receipt; stop before exhaustion. Save compact
+  finance/decision facts before rendering. No per-trial repeated full JSON tapes,
+  global cache removal, private-alpha disclosure, main environment changes or
+  unrelated service termination. Follow [cleanup](../docs/BUILD_TEST_CLEANUP.md)
+  after every tranche, including failures; keep artifact/log/input custody.
+- Remote CI, push/merge/tags, publication, issue closure, defaults and production
+  activation remain separately authorized. No subphase can waive another gate.
+
+**Planning Verification:** scoped Markdown links/anchors and whitespace PASS;
+structure preserves16original phases,96original WPs and310records, with eight
+ordered approval subphases and15required fields each. Current157named rows and
+historical guide/receipt hashes reconcile. Runtime/tests/workflows and the owner
+plan hunk are unchanged. These checks qualify the plan, not any new runtime,
+economic, observed-data, calibration, performance or artifact behavior. No new
+build, data download, consumer scratch, CI or publication ran; cleanup not needed.
+
+<a id="q121-16-1"></a>
+#### Phase Q121-16.1 - Acceptance Reconciliation, Current-Source Gates And Missing Witnesses
+
+**Status:** PROPOSED_NOT_STARTED / OWNER_APPROVAL_REQUIRED.
+**Goal:** establish which requirements are actually covered, which need a test
+and which need implementation/data; close test-infrastructure debt before finance.
+**Entry / Dependencies:** accepted local Q121-16 handoff, current source/dirty
+tree, preserved310-row overlay, candidate tests and explicit subphase approval.
+**Detailed Guide:** [01.A-I](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-01),
+[16.A-I](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-16),
+[register34](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#v13-tests),
+[governance35](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#v13-governance),
+[43](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#v14-phase-binding).
+**Scope / Non-Goals:** evidence/current test guards and exact missing controls;
+no new accounting convention, option model, WFO algorithm or external-engine claim.
+**To-Do / Guide Work Packages:**
+| Task | Work | Acceptance evidence |
+|---|---|---|
+| A | Resolve all153suite-bound rows, prioritizing ATM12/LEG/API, to actual test assertions, contract tuples, expected amounts and executed receipts. | Each required row has direct evidence or a specific uncovered branch/implementation/data blocker; no suite-directory-as-whole-row PASS. |
+| B | Create a derived current projection with explicit snapshot -> supplement -> compound proof -> installed successor -> owner disposition precedence. | IOC/STP/TOTAL/net-fee facts no longer appear simultaneously missing and closed; historical JSON hashes unchanged. |
+| C | Migrate47old byte/AST checks into immutable historical proof plus strict current source/allowlist and semantic checks. | Current allowed changes pass; extra/missing production edits, stale wheels or altered estimator/source hashes fail; no relaxed catch-all bypass. |
+| D | Reproduce the two optional Nautilus failures on current supported contracts; resolve an actual adapter defect or version stale fixture expectations with rationale. | Supported optional tests pass or remain explicit dependency blockers; no removal/deselection to manufacture all-suite green, no mocked external financial parity. |
+| E | Execute the exact missing oracle/state branches discovered by A; add manifest and test-selection completeness checks. | Commands select nonzero intended cases; missing receipts or orphan required rows fail; no duplicate count inflation. |
+**Domain Decisions / Owner Amendments:** classify F01..F03 from the review;
+new economic semantics go back to owner approval before expected outputs change.
+**Tests / Acceptance:** current projection precedence, hash/receipt/node identity,
+empty selection, unknown exclusions, missing mappings, tampered locks, version
+and artifact mismatch, supported optional integration and fresh docs/API gates.
+**Charts / Researcher Output:** machine-readable requirement/current-status
+table with per-row claim boundaries and a readable unresolved-work list.
+**Deliverables:** current assertion/receipt join, debt register with downstream
+owners, source-guard successor, optional-adapter resolution and selected test log.
+**Performance / Resources / Cleanup:** common budget; reuse receipts before
+test execution, no package/native rebuild unless a real affected source changes.
+**Exit Gate:** no unexplained suite-only required row; every uncovered item has
+a concrete dependent test/implementation gate; no unresolved in-scope guard/test
+defect, no old failure rewritten and no current unsupported claim promoted.
+**Technical Debt / Limits:** legacy external-engine parity and unavailable
+optional dependencies must not masquerade as satisfied release requirements.
+**Journal / Report / Review:** record exact nodes/contracts, historical versus
+current statuses and first divergence, source pins and cleanup receipt.
+**Commit Boundary / Rollback:** scoped mapping/test-guard/optional-fix commits;
+preserve owner plan hunk, old receipts and any separately approved behavior flags.
+
+<a id="q121-16-2"></a>
+#### Phase Q121-16.2 - Financial Public Transport, Recorded Facts And Canonical NAV History
+
+**Status:** PROPOSED_NOT_STARTED / NEW_CONTRACT_APPROVAL_REQUIRED.
+**Goal:** close the input/output prerequisites that prevent broader truthful
+public financial/WFO evaluation, without a second account or per-event replay.
+**Entry / Dependencies:**16.1 mapping/debt freeze; approved request/report/NAV
+sampling semantics before implementation; same existing financial authority.
+**Detailed Guide:** [02.A-I](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-02),
+[03.A-I](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-03),
+[04.A-I](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-04),
+[08.A-I](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-08),
+[13.A-I](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-13),
+[causality40](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#v14-causality).
+**Scope / Non-Goals:** a versioned adapter into existing native financial
+transport, narrow public recorded-report normalization, canonical observations;
+no new ledger/matcher, arbitrary unvalidated reports or automatic capability inference.
+**To-Do / Guide Work Packages:**
+| Task | Work | Acceptance evidence |
+|---|---|---|
+| A | Freeze actual component/envelope versions, optional fields and compatibility; implement the advertised canonical reader by lowering to the same authority. | Old/mismatched wheels fail before mutation; equivalent component/envelope requests have identical native state, postings and clocks. |
+| B | Expose only approved recorded fact shapes already supported by the core; define source/revision/cumulative identities and supported corrections. | Cumulative1/2/3+retry posts3, TOTAL10->8 after3leaves5; no second hedge/fee, unknown/unsupported report shapes reject. |
+| C | Add native typed NAV/wallet/UPL/debt/claim/flow observations at declared event/grid boundaries with economic/available/source clocks and validity. | Opening/closing, no-fill MTM/carry and pre/post-flow snapshots reconcile; no fabricated intermediate path or future mark. |
+| D | Define score/compact/audit retention and online reducer needs; omit optional audit rows, never required obligations or score inputs. | Same financial outcomes and valid scalar metrics across retentions; unavailable facts carry reasons rather than zeros. |
+| E | Extend ownership/checkpoint/reset and source invalidation for the new buffers; retain one-call static/batch lowering where valid. | Copy/pickle sealing, lease/reset/stale token and mutated-future-prefix tests; no account/RNG contamination. |
+**Domain Decisions / Owner Amendments:** NAV sampling grid, mark/FX staleness,
+external flows, recorded corrections and failure-after-commit must be approved
+before goldens; no Sharpe from terminal NAV, no retrospective policy rewrite.
+**Tests / Acceptance:** independent per-currency ledger/NAV and flow oracles;
+financial versus execution/policy parity separated; sparse/multi-event/same-clock,
+negative NAV, unknown marks, partial funding/settlement and postcommit fault cases.
+**Charts / Researcher Output:** canonical NAV history plus native balances,
+obligations, flow and unavailable-status tables; financial facts, not new metrics.
+**Deliverables:** approved contract/ADR, typed request/output adapter, direct
+mutation/oracle cases, API/capability/migration docs and affected native proof.
+**Performance / Resources / Cleanup:** common budget; prepare immutable inputs
+once; bounded buffers/online metrics; rebuild native only after source freeze and
+disk admission, exact artifact retained and scratch cleaned after verification.
+**Exit Gate:** real reader/report/history path, strict negotiation and
+independent accounting/retention parity pass; no in-scope source defect remains.
+WFO support itself waits16.3, not a capability inferred from these buffers.
+**Technical Debt / Limits:** arbitrary external reports, durable whole-program
+restore and inverse matching are not smuggled into a narrow transport contract.
+**Journal / Report / Review:** record before/after public capabilities, exact
+schema/source/native hashes, rows/bytes/FFI counts and failed/successor receipts.
+**Commit Boundary / Rollback:** separate contract, native observation/reader,
+Python adapter and qualification commits; versioned opt-in, unchanged legacy defaults.
+
+<a id="q121-16-3"></a>
+#### Phase Q121-16.3 - Financial WFO, Public Route Parity And Mature Meta Qualification
+
+**Status:** PROPOSED_NOT_STARTED / WFO_SEMANTICS_APPROVAL_REQUIRED.
+**Goal:** replace the current financial-request WFO blocker with an explicitly
+supported shared-runtime adapter and qualify realistic existing-route studies.
+**Entry / Dependencies:**16.1/16.2 pass; approved trial/deployment boundaries,
+native state continuation and scorer contract; data/window/resource admission.
+**Detailed Guide:** [03.A-I](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-03),
+[05.A-I](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-05),
+[12.A-I](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-12),
+[15.A-I](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-15),
+[integration41](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#v14-integration),
+[meta guide](QUANTBT_1_1_1_META_SELECTION_AND_SAMPLER_MODULE_GUIDE_V1_1_VI.md),
+[Mode5 guide](QUANTBT_MODE5_UPGRADE_V1_DIAGNOSTICS_FIRST_GUIDE_VI.md).
+**Scope / Non-Goals:** existing WFO planning/preparation/evaluation SPI, native
+financial request lowering and declared public strategy examples; no new
+optimizer, Ridge tuning, meta activation on unsupported methods or account stitching.
+**To-Do / Guide Work Packages:**
+| Task | Work | Acceptance evidence |
+|---|---|---|
+| A | Freeze independent candidate resets versus deployment account/order/debt/claim carry; pending commitments/funding at fold boundaries and terminal policies. | One continuous deployment authority or an explicitly declared reset segment, never sum/concat of independently capitalized equities; unsupported tuples reject before search. |
+| B | Wire financial request preparation, native observations and existing metric reducer/scorer through the common evaluation adapter. | Direct original-account IS/forward replay matches objective, sample units, activity, fills/fees and selected applied params. |
+| C | Qualify all five existing modes on applicable route/schedule contracts; meta only on already approved causal Mode1/Mode4 contracts. | Mode5 full-development is not causal historical deployment; Mode2 proxy/bootstrap assumptions are explicit; no blanket five-mode meta claim. |
+| D | Run one simple public TA and one financial carry strategy on qualified real data with >=128attempts/fold; Mode5 formal control >=256attempts. | >=12matured origins before fit/rank checks and >=12evaluation origins spanning>=365days where claimed; meaningful nonflat activity/support, original off/shadow/active ledgers retained. |
+| E | Cross-route controls cover pct-equity/targets, intrabar intent/session, callback, commands, numeric/W3 and financial families only where economics overlap. | Same clock/sizing/protection before parity; W3 remains certified reset-flat unless separately approved, not silently made continuous. |
+| F | Exercise market/label/model/profile future mutations, correction arrival during search, cached/fresh, seeded ask/tell/prune and exact sampler continuation. | Earlier causal pools/labels/RNG/decisions unchanged; changes to permitted prefix facts give sensitive positive controls; no full-WFO recovery claim from sampler state. |
+**Domain Decisions / Owner Amendments:** register snapshots, calendar windows,
+candidate schedules, data rights, reducer contract and terminal obligations before
+finance. Keep original Ridge/objectives/samplers/defaults; compare policies on
+the same candidate pool when measuring meta rather than generation differences.
+**Tests / Acceptance:** financial boundary state, current and future labels,
+measurement/accounting independent replay, liquidation/nonflat/debt/transfer cases,
+five-mode route matrix and four-sampler compatibility/continuation where exposed.
+**Charts / Researcher Output:** per-fold IS/forward/decay, R/Q/decomposition,
+activity/exposure, distribution/uncertainty, params/pool/model/why-selected and
+continuous-account metrics; separate improvements from merely lower IS scores.
+**Deliverables:** approved financial WFO contract, shared adapter, public alpha
+examples, mature/no-leakage matrix and compact researcher-readable/JSON report.
+**Performance / Resources / Cleanup:** common budget; fixed-control runtime
+admission before studies, at most representative full studies; reuse existing
+qualified old evidence but do not substitute its private alpha for new public pilots.
+**Exit Gate:** supported native-currency WFO runs end-to-end with correct
+measurement/accounting/maturity and no leakage; unsupported combinations stay
+explicit. Return/decay need not improve to pass software correctness.
+**Technical Debt / Limits:** insufficient calendar/activity/model support blocks
+that empirical claim; no new meta mode, automatic scientific gate waiver or
+portable whole-financial-WFO recovery inferred from this integration.
+**Journal / Report / Review:** full attempted-work ledger, registered versus
+actual supports, trial lineage/hashes, actual native owner, retained negative
+results and per-tranche cleanup; no misleading aggregate final-equity-only verdict.
+**Commit Boundary / Rollback:** isolate contract/adapter, state-boundary fixes,
+tests and real-data receipt commits; retain opt-in and exact previous route behavior.
+
+<a id="q121-16-4"></a>
+#### Phase Q121-16.4 - Economic Family Campaigns And Public Alpha Real-Market Acceptance
+
+**Status:** PROPOSED_NOT_STARTED / PILOT_AND_DATA_PROTOCOL_APPROVAL_REQUIRED.
+**Goal:** exercise required families as complete researcher-like campaigns,
+not only tiny goldens, with observed market inputs and disclosed model assumptions.
+**Entry / Dependencies:**16.1/16.2;16.3 when a pilot uses WFO; qualified data
+packs, original source metadata and fixed public strategy recipes before outcomes.
+**Detailed Guide:** [04.A-I](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-04),
+[05.A-I](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-05),
+[06.A-I](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-06),
+[07.A-I](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-07),
+[12.A-I](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-12),
+[hedge38](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#v14-hedge),
+[data companion](QUANTBT_HISTORICAL_DATA_REQUIREMENTS_ARB_EXECUTION_V1_VI.md).
+**Scope / Non-Goals:** all required named families under their supported
+profiles; publicly specified example alphas on real prices/rates/fixings where
+available, not private alpha disclosure or an invented venue/issuer history.
+**To-Do / Guide Work Packages:**
+| Task | Work | Acceptance evidence |
+|---|---|---|
+| A | Admit MDP-BTC/ETH/TRI/EXPIRY/RECEIPT or equivalent packs with stable IDs, exact units, opening inventory/debt/claims, gaps and observation rights. | Real and modeled columns distinguished; missing capacity/rate/mark/FX/fixing blocks its capability rather than zero/last-close substitution. |
+| B | Run public funding/basis/financed spot-perp, lagged stat-pair and shared basket recipes; include nonflat opening state and existing debt. | Cash/UPL/fees/funding/interest/claim/FX/rounding bridge at every checkpoint, not only terminal NAV. |
+| C | Run dated calendar roll and European option/perp pilots over registered actual expiries; pending settlement and surviving hedge retained. | >=3registered lifecycle cycles, official fixing/publication timing, no continuous-contract fake fills or doubled settlement income. |
+| D | Run quote-budget triangle, prefunded cross-venue and receipt/debt/hedge campaigns with partials, fee currencies and recovery. | Downstream legs spend actual net received resources; separate venue cash, no free credit/transfer or forgotten liability. |
+| E | Stress rate/profile/FX/mark gaps, recall, adverse partials, liquidation actions and terminal pending obligations using the same authority. | Independent local event oracles and full recomputation; precommit rollback differs from postcommit preservation; fixed-fact cost identities separated from changed reactive policy outcomes. |
+| F | Bind same supported policy/request through actual family and generic facades; audit economic distribution/activity across declared regimes. | Policy/execution/financial parity assessed separately; rename/unit scaling metamorphisms and future-fixing/ratio/reward mutations retain prior facts. |
+**Domain Decisions / Owner Amendments:** approve the public recipes and support
+minima in the review; real borrow/receipt/fee/risk facts are not fabricated if
+provider history is absent. Hybrid modeled pilots do not clear observed-profile gates.
+**Tests / Acceptance:** two-year campaign support where admitted, >=30actual
+fills/>=20closed campaigns when applicable, >=20carry boundaries and required
+dated cycles; literal event goldens plus generated compositions. No positive-PnL gate.
+**Charts / Researcher Output:** equity/NAV versus spendable currency, attribution,
+actual/projected risk and residual exposure-duration, cost/interest/settlement,
+funding eligibility and regime/activity panels with explicit support/missing facts.
+**Deliverables:** public recipe registry, per-family data manifest, actual
+route/accounting/causal proofs, economic reports and updated capability-specific claims.
+**Performance / Resources / Cleanup:** common budget; freeze source once per
+tranche, share immutable market packs, preserve compact financial witnesses;
+small provider jobs only after admission, no network acquisition in engine loops.
+**Exit Gate:** every required family has admitted public campaign evidence,
+ledger reconciliation and measured support, or an explicit owner-reviewed
+BLOCKED target; blocked mandatory targets do not receive full-guide PASS.
+**Technical Debt / Limits:** lack of real receipt/credit/RFQ data is a concrete
+data dependency with an affected claim, not permission to substitute an unrelated symbol.
+**Journal / Report / Review:** report periods, actual fills/cycles, source/model
+labels, positive/negative/inactive outcomes, financial first divergence and cleanup.
+**Commit Boundary / Rollback:** public examples/tests and evidence separately;
+production fixes narrowly scoped with red/green independent accounting proof.
+
+<a id="q121-16-5"></a>
+#### Phase Q121-16.5 - Observed Liquidity, Parent/Package Coverage And Calibratable Costs
+
+**Status:** PROPOSED_NOT_STARTED / OBSERVED_AND_CALIBRATION_PROTOCOL_APPROVAL_REQUIRED.
+**Goal:** extend execution acceptance beyond one14-second taker slice, close
+unvisited parent/package combinations and calibrate only identifiable components.
+**Entry / Dependencies:**16.1/16.2; admitted observed packs and frozen model/
+public task definitions;16.4 shared economic campaigns where applicable.
+**Detailed Guide:** [08.A-I](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-08),
+[09.A-I](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-09),
+[10.A-I](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-10),
+[11.A-I](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-11),
+[legs39](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#v14-legs-atomic),
+[data companion](QUANTBT_HISTORICAL_DATA_REQUIREMENTS_ARB_EXECUTION_V1_VI.md).
+**Scope / Non-Goals:** existing six algorithms, supported hedge/atomic/recovery
+policies and real book/trade integration; no L3/hidden-queue fabrication, no
+unapproved impact solver or venue RFQ access inferred from independent books.
+**To-Do / Guide Work Packages:**
+| Task | Work | Acceptance evidence |
+|---|---|---|
+| A | Register six disjoint observed windows across>=3dates, depth/size/age regimes and source completeness; reuse the old slice only as its own historical cell. | Sequence/gap/reset/depth/clock assertions and genuine sufficient event support; no outcome-picked favorable window. |
+| B | Execute BBO/bracket/OCO/trailing/chase/slicing/TWAP tasks plus rejection/incomplete cases with actual native commands and feedback. | Working/cancel-pending budgets, late fills, reduce-only fees, split TP/protection and explicit remainder behavior reconcile; each claimed algorithm meets registered task/fill support. |
+| C | Combine sequential/concurrent/hedge/atomic/RFQ cases with debt/risk/fee currencies and fault injection. | ATM/LEG named direct assertions, residual duration/shortage, exact rollback before commit and no rollback of committed independent fills. |
+| D | Compare depth walking, spread and commission to independent observable-side calculations; freeze any eligible calibration fit on train and test on held-out dates. | Proper target/provenance and parameter/RNG/as-of pins; observed integration is not automatically calibration. |
+| E | Assess additional impact/latency/queue identifiability before fitting; implement only separately approved component profiles with real targets. | No own hypothetical fill truth from public L2; absent target returns NOT_IDENTIFIABLE and blocks that calibration claim, never a synthetic-trained PASS. |
+**Domain Decisions / Owner Amendments:** stop/OCO failure during working TP,
+spot base-fee protection and other current limitations need an approved behavior
+contract before implementation; unsafe defaults cannot be hidden by a favorable pilot.
+**Tests / Acceptance:** >=100admitted tasks and>=30actual fills per claimed
+algorithm across its registered windows; cases for no fill, stale/L1-level5,
+depth exhaustion, gap/reset, repeated snapshot, shared liquidity and cancel races.
+Supplement with forced synthetic branch oracles without relabeling them observed.
+**Charts / Researcher Output:** completion/rejection/remaining distributions,
+effective/received latency, price-cost attribution, hedge residual-duration,
+protection gaps and prediction/calibration support/error tables.
+**Deliverables:** observed-window manifest, algorithm/package coverage, named
+ATM/LEG proofs, component calibration/disposition and readable residual-risk report.
+**Performance / Resources / Cleanup:** common budget; bounded slice size and
+event caps before download/normalization; no broad history backfill. Retain exact
+necessary normalized facts and provenance, deduplicate, then cleanup inactive raw scratch.
+**Exit Gate:** required generic policies/package contracts pass conformance and
+registered observed integration; every calibration claim has a legitimate
+held-out target or remains unpromoted with explicit impact on required release scope.
+**Technical Debt / Limits:** simulated atomicity is not venue matching/finality;
+firm RFQ/native-spread or venue PM needs its own evidence, not an alias of this PASS.
+**Journal / Report / Review:** record all tasks, failed/unfilled/partial cases,
+actual source windows, model parameters, uncertainty, source/native pins and cleanup.
+**Commit Boundary / Rollback:** separate policy correctness fixes from any
+approved calibration/performance change; retain explicit model/profile versions.
+
+<a id="q121-16-6"></a>
+#### Phase Q121-16.6 - APF Real Archives, Marginal Economics And Researcher Output Acceptance
+
+**Status:** PROPOSED_NOT_STARTED / RESEARCH_PROTOCOL_APPROVAL_REQUIRED.
+**Goal:** prove the full archive -> diagnostics/APF -> decision explanation ->
+explicit execution-replay workflow on actual generated strategy evidence.
+**Entry / Dependencies:**16.2 histories and16.3/16.4 public pilot outputs;
+16.1 source/manifest precedence; role/flow/FX and research protocol frozen.
+**Detailed Guide:** [13.A-I](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-13),
+[14.A-I](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-14),
+[15.A-I](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-15),
+[APF32](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#v13-apf),
+[governance35](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#v13-governance).
+**Scope / Non-Goals:** current APF/metrics/diagnostics/reporting and explicit
+shared-account replay, not an automatic allocator, automatic sampler router or
+a new universal evidence-of-edge claim from correlation.
+**To-Do / Guide Work Packages:**
+| Task | Work | Acceptance evidence |
+|---|---|---|
+| A | Produce frame/folder/resolver/CLI examples from real16.3/16.4 outputs with committed prefixes, revisions and actual data roles. | Same canonical result identity; incomplete archives, symlink/traversal, future revisions and mismatched lineage reject. |
+| B | Reconcile raw NAV versus exact unit NAV, external/internal flows, FX, bankruptcy/recap and closed-trade/action availability. | Independent matched-convention metric oracles; no invented ledger, deposit-as-alpha, fee double-charge or horizon mismatch. |
+| C | Register P0/Pcash/Pnew/replacement on shared capital, train/evaluation and funding/opportunity costs; measure realized replay separately from return screening. | Clone/cash dilution/null controls retained; shared-liquidity/debt constraints and changed-state fresh policies affect actual execution truthfully. |
+| D | Audit dependence/tail/factor/lag/activity/regime diagnostics, support and uncertainty with prospective Monte Carlo resolution. | Frozen estimators and fit-only-train; choose draws before outcomes with sufficient adjusted-tail resolution, keeping original1024-draw historical conclusions unchanged. |
+| E | Exercise JSON/Markdown/tables/quick_plot/notebook and light/dark PNG/SVG/PDF from the same facts, including long labels and missing/negative paths. | Numeric artists/tables/exports agree, nonblank/domain-appropriate layouts, no execution replay or hidden metric authority while drawing. |
+**Domain Decisions / Owner Amendments:** preregister research endpoint/hurdle,
+family corrections and CI support; distinguish frozen-outcome CI from refitted
+procedure uncertainty. Do not invent Sharpe/decay/allocator gains from insufficient support.
+**Tests / Acceptance:** real-archive future-mutation/cache rights, source revision
+dependency, return/ledger units, null/missing facts, deepcopy/pickle immutability,
+stressed plots, selected original-account replay and no autonomous financial actions.
+**Charts / Researcher Output:** complete annual/regime/consistency/robustness,
+R/Q/decay and why-selected explanation where applicable; contribution versus
+cash/reweighting, baseline identities, missing evidence and actionable next steps.
+**Deliverables:** runnable public end-to-end APF examples, canonical reports,
+independent numeric/visual proof, source revisions and researcher acceptance checklist.
+**Performance / Resources / Cleanup:** common budget; reuse completed pilot
+outputs, no private optimizer rerun; lazy exports, compact columns and shared
+immutable archives, preserve necessary image/hash witnesses before cleanup.
+**Exit Gate:** researcher can reproduce the result from exact archived inputs
+with correct rights/units and explicit limits; all in-scope numeric/visual/cache
+defects closed. Economic benefit is reported honestly, not required to be positive.
+**Technical Debt / Limits:** no unsupported capital basis, no every-storage-format
+claim and no generalization of a conditional research result to all alphas.
+**Journal / Report / Review:** baseline versus candidate facts, support/uncertainty,
+separate screen/financial/execution/policy divergence, rendered evidence and cleanup.
+**Commit Boundary / Rollback:** separate reducers/cache fixes from pure layouts;
+retain versioned metric contracts and original scientific receipts.
+
+<a id="q121-16-7"></a>
+#### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
+
+**Status:** PROPOSED_NOT_STARTED / BENCHMARK_PROTOCOL_APPROVAL_REQUIRED.
+**Goal:** resolve current measurable performance risks with actual work,
+correctness-first optimization and sufficient full-study evidence.
+**Entry / Dependencies:**16.1..16.6 final relevant code/contracts qualified;
+exact B0/entry/current artifacts, common workload/retention and new protocol frozen.
+**Detailed Guide:** [03.A-I](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-03),
+[09.A-I](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-09),
+[15.A-I](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-15),
+[tests42](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#v14-testplan),
+[Q121-15 measurements](../docs/upgrades/q121-15/performance_report.md).
+**Scope / Non-Goals:** performance-only changes after domain behavior passes;
+no smaller trials/horizon, hidden output dropping, callback-policy changes or
+comparison of a new financial domain against an inequivalent old linear proxy.
+**To-Do / Guide Work Packages:**
+| Task | Work | Acceptance evidence |
+|---|---|---|
+| A | Recover exact valid historical counters where present; otherwise register new independently observable work counters under a prospective measurement contract. | Historical27INCONCLUSIVE stay unchanged; no invented zero counters or retrospective gate replacement. |
+| B | Separate packing/preparation, Python callback/context, native matching/risk/carry, reduction and rendering costs. | Profiled diagnostic work does not enter uninstrumented timing samples; copy/FFI/allocations and actual fills/commands match per contract. |
+| C | Optimize measured static/target/report/risk hotspots via prepared immutable reuse, bounded scratch and native batching. | RNG/ask-tell/params/objective/postings/clocks/hash parity; no new mutable cross-trial cache or unsafe zero-copy lifetime. |
+| D | Remeasure comparable public controls with warm paired repeats and separate fresh processes; run representative full128+-attempt/fold studies with mature meta off/on. | Per-workload p50/p95/RSS/work/support, all slow/noisy rows visible; five-mode16-attempt global fixture not substituted for mature causal WFO. |
+| E | Measure APF/plot/report overhead and sustained reuse/reset/cancel/failed-output paths, including resource reclamation. | Rendered and nonrendered facts agree; no leaked workers/state, no claim that cached-request speed equals all changing studies. |
+**Domain Decisions / Owner Amendments:** retain the existing comparable-path
+limits p50<=1.05x, p95<=1.10x and RSS<=1.10x unless owner prospectively chooses a
+different measurement contract; freeze repeats/statistics/intervals before new
+measurements. Unsupported historical comparisons stay NOT_COMPARABLE.
+**Tests / Acceptance:** same-economics financial/policy/method parity before
+timing, work-counter integrity, missing/noisy/outlier handling, cancellation,
+memory plateau, cold/prepared identity and actual full-study resource accounting.
+**Charts / Researcher Output:** per-route speed/cost/RSS breakdown, intervals,
+supports and regression causes; no single headline hiding slower workloads.
+**Deliverables:** matched raw samples and summary, work ledger, targeted
+performance commits, original versus new verdicts, resource/cleanup proof.
+**Performance / Resources / Cleanup:** common budget; register per-run wall time
+from fixed candidate pilots, preserve original reps, do not extend on exhaustion
+without approval; serial builds and exact inactive scratch cleanup between lanes.
+**Exit Gate:** every required comparable workload has a supported verdict;
+unresolved regression/noisy evidence needs explicit owner disposition, not
+silent PASS. Missing baseline capability is not scored as zero baseline cost.
+**Technical Debt / Limits:** optimal throughput is not a universal provable
+endpoint; an open required performance gate remains open despite other gains.
+**Journal / Report / Review:** exact source/artifact/platform/clock/retention,
+actual work, distributions, first divergence, guard failures and cleanup.
+**Commit Boundary / Rollback:** one measured hotspot per coherent performance
+commit; revert only that new optimization through approved flags/artifact selection.
+
+<a id="q121-16-8"></a>
+#### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
+
+**Status:** PROPOSED_NOT_STARTED / REMOTE_AND_PUBLICATION_APPROVALS_SEPARATE.
+**Goal:** certify the final accepted release scope on exact artifacts after
+follow-up changes, with no stale source certificate or platform overclaim.
+**Entry / Dependencies:**16.1..16.7 relevant gates closed or explicit scoped
+owner dispositions; frozen mandatory tuples and remaining profile decisions.
+**Detailed Guide:** [16.A-I](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-16),
+[release35.8](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#v13-governance),
+[final43.4](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#v14-phase-binding),
+[cleanup](../docs/BUILD_TEST_CLEANUP.md).
+**Scope / Non-Goals:** exact final core/native artifacts, installed public
+consumers and handoff; remote runs/publication remain explicit later actions,
+not automatic consequences of a source or local test PASS.
+**To-Do / Guide Work Packages:**
+| Task | Work | Acceptance evidence |
+|---|---|---|
+| A | Freeze source/build/toolchain/dependency/schema locks and compare changed inputs against all affected earlier certificates. | Reuse unaffected proofs by exact identity; changes invalidate the affected source/native/metric/method/plot proof, not just a cosmetic hash update. |
+| B | Build/reuse exact unpublished1.2.1/0.4.4 wheel/sdist/native artifacts; install wheel and sdist-built core outside checkout with canonical native origins. | Final public alpha/family/WFO/APF/report examples execute from installed artifacts; no source-path/site-packages patch or private members. |
+| C | Validate all applicable310records and96original WPs against final current evidence, source, installed scopes and data/profile axes. | No required row silently suite-bound/blocked-as-PASS; no all310claim if mandatory scope remains unqualified. |
+| D | Prepare current-source CI and manylinux producer/consumer commands; dispatch Ubuntu22.04/24.04 x CPython3.11/3.12/3.13 only on separate explicit remote approval. | All six actual receipts and artifact/runtime/import identities needed for that platform claim; localcp312manylinux2_34tag is not portability proof. |
+| E | Reconcile README/API/migration/benchmark/research examples, release limitations, rollback and owner handoff. | Docs describe actual opt-ins/defaults/errors, data/calibration scope, exact versions and per-workload non-PASS; broken links/private data fail. |
+| F | Preserve final artifacts/receipts and cleanup all registered inactive build/consumer scratch; present release sequence for separate approval. | Source/log/artifact hashes unchanged after host-visible cleanup; consumers removed are not claimed installed; native -> core -> public proof only after publication approval. |
+**Domain Decisions / Owner Amendments:** current accepted local disposition
+does not certify new source or broad observed profiles. Confirm the still-
+unpublished pair before producer work; if publication state changes externally,
+stop rather than overwrite an existing artifact or assume version availability.
+**Tests / Acceptance:** installed representative long-study outputs and exact
+short executable controls; source-guard negatives, handshake mismatch, all required
+regressions, numerical/visual/privacy/export, locked dependencies and approved matrix.
+**Charts / Researcher Output:** current release claim matrix, final test/support
+coverage, per-route examples and complete numeric/visual/economic limitations.
+**Deliverables:** final three-axis matrix, direct evidence join, exact artifact
+and consumer proofs, docs/release checklist, independent review and cleanup receipt.
+**Performance / Resources / Cleanup:** common admission, sequential producers/
+consumers, forecast build peak plus5GiB reserve, retain exact raw receipts and
+compact example archives; no duplicating all long financial study payloads per consumer.
+**Exit Gate:** no known unresolved in-scope correctness defect; every mandatory
+accepted target has contract/public/installed/docs proof and truthful platform/data
+status. Publication and production activation are still separate owner decisions.
+**Technical Debt / Limits:** genuinely unidentifiable/unsupported optional
+profiles keep guard/version/status; they cannot be hidden under release-ready wording.
+**Journal / Report / Review:** exact final identities, covered/missing tuples,
+all failures/dispositions and remaining remote/public approvals, resource custody.
+**Commit Boundary / Rollback:** scoped final-source/docs/wiring/handoff commits;
+do not push/merge/tag/publish under this planning request or mutate historical receipts.
 
 ---
 
