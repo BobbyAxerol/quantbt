@@ -42595,7 +42595,7 @@ push, main merge, capital write or release follows automatically.
 <a id="q121-15"></a>
 ### Phase Q121-15 - Native Performance, WFO Integration And Full Public Result Closure
 
-**Status:** SOURCE_AND_MEASUREMENTS_COMPLETE / PERFORMANCE_DISPOSITION_PENDING / CLEANUP_PENDING / NO_CAPABILITY_PROMOTED.
+**Status:** SOURCE_AND_MEASUREMENTS_COMPLETE / CLEANUP_PASS / PERFORMANCE_DISPOSITION_PENDING / NO_CAPABILITY_PROMOTED.
 **Current admission:** owner approves15 on baseline`cd50883`,same dev-derived
 branch. [Registration](../docs/upgrades/q121-15/test_execution_plan.json) freezes
 same-contract p50<=1.05,p95<=1.10,RSS<=1.10 and one numeric thread,2GiBRSS,
@@ -42633,8 +42633,12 @@ APF384/2048fresh/prepared canonical results match;2048prepared p50 falls from
 and collector8PASS. Overlapping counts are not summed. Full
 [performance summary](../docs/upgrades/q121-15/performance_summary.json) and
 [evidence index](../docs/upgrades/q121-15/evidence_index.json) preserve raw refs.
-Original failed/partial receipts remain; final host cleanup and an explicit
-owner performance disposition are still required before phase exit/16 approval.
+Original failed/partial receipts remain. Host cleanup PASS verifies2410protected
+files and leaves75.25MiBretained under96MiB; the original cleanup and subsequent
+terminal-harness corrective checkpoint stay separate. See the
+[final report/journal continuation](../docs/upgrades/q121-15/phase_report.md) and
+[terminal receipt](../docs/upgrades/q121-15/terminal_receipt.json).
+Explicit owner performance disposition is still required before phase exit/16 approval.
 **Goal:** close full public-route/WFO correctness and measured performance,
 including real shared plot rendering, without changing financial or research methodology.
 **Entry / Dependencies:** Q121-12, Q121-13, Q121-14 and individual owner approval;
