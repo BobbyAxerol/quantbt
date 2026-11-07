@@ -124,7 +124,7 @@ def benchmark_inventory():
     # One final core tree is required; older rows remain retained but cannot
     # silently replace a final-source measurement.
     from public15_worker import tree_identity
-    final_core = tree_identity(ROOT / "src")
+    final_core = tree_identity(ROOT / "src/quantbt")
     rows = {}
     for name in PRIMARY:
         warm = [v for v in candidates[name] if v["arm_identities"]["B2"]["core_tree_sha256"] == final_core]
