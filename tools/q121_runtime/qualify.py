@@ -30,15 +30,15 @@ def digest(path):
 def pins(rust_only=False, tools_only=False):
     scope = (["tools/q121_runtime", "tests/contracts/test_q121_runtime_owner.py", "tests/liquidity_q12109/test_observed_normalization.py"] if tools_only else
         ["rust"] if rust_only else ["rust", "src", "tests/native_event", "tests/contracts", "tests/accounting_q12104", "tests/carry_q12105", "tests/products_q12106", "tests/risk_q12107", "tests/orders_q12108", "tests/liquidity_q12109", "tests/algorithms_q12110", "tests/packages_q12111", "tests/families_q12112", "tests/apf_q12113", "tests/options", "tests/test_q12105_funding_clock.py", "tools/q121_runtime"])
-    if LANE.parent.name in {"q121-13","q121-14","q121-15","q121-16","q121-16-1"} and not rust_only and not tools_only:
+    if LANE.parent.name in {"q121-13","q121-14","q121-15","q121-16","q121-16-1","q121-16-2"} and not rust_only and not tools_only:
         scope += ["tests/metrics", "tests/diagnostics", "tools/check_module_architecture.py",
                   "docs/upgrades/q121-13/folder_and_frames_examples.py", "pyproject.toml", "MANIFEST.in",
                   "README.md", "LICENSE", "CHANGELOG.md"]
-    if LANE.parent.name in {"q121-14","q121-15","q121-16","q121-16-1"} and not rust_only and not tools_only:
+    if LANE.parent.name in {"q121-14","q121-15","q121-16","q121-16-1","q121-16-2"} and not rust_only and not tools_only:
         scope += ["tests/apf_q12114","docs/upgrades/q121-14/public_example.py"]
-    if LANE.parent.name in {"q121-15", "q121-16", "q121-16-1"} and not rust_only and not tools_only:
+    if LANE.parent.name in {"q121-15", "q121-16", "q121-16-1", "q121-16-2"} and not rust_only and not tools_only:
         scope += ["tests", "docs/upgrades/q121-15/public_example.py"]
-    if LANE.parent.name in {"q121-16", "q121-16-1"} and not tools_only:
+    if LANE.parent.name in {"q121-16", "q121-16-1", "q121-16-2"} and not tools_only:
         scope += ["contracts", "tools/generate_product_contracts.py", "uv.lock"]
     names = subprocess.check_output(["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z",
         "--", *scope], cwd=ROOT).decode().split("\0")
@@ -52,7 +52,7 @@ def save(path, value):
 
 
 def save_source_pins(path, value):
-    if LANE.parent.name not in {"q121-15", "q121-16", "q121-16-1"}:
+    if LANE.parent.name not in {"q121-15", "q121-16", "q121-16-1", "q121-16-2"}:
         return save(path, value)
     data = (json.dumps(value, sort_keys=True, indent=2, allow_nan=False) + "\n").encode()
     store = LANE / "source-pin-sets"
@@ -135,7 +135,7 @@ def retained_bytes(root):
 def run(lock_fd):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--name", required=True)
-    parser.add_argument("--phase", choices=("q121-03", "q121-04", "q121-05", "q121-06", "q121-07", "q121-08", "q121-09", "q121-10", "q121-11", "q121-12", "q121-13", "q121-14", "q121-15", "q121-16", "q121-16-1"), default="q121-03")
+    parser.add_argument("--phase", choices=("q121-03", "q121-04", "q121-05", "q121-06", "q121-07", "q121-08", "q121-09", "q121-10", "q121-11", "q121-12", "q121-13", "q121-14", "q121-15", "q121-16", "q121-16-1", "q121-16-2"), default="q121-03")
     parser.add_argument("--timeout", type=int, default=900)
     parser.add_argument("--candidate", action="store_true")
     parser.add_argument("--candidate-revision", type=int, choices=(1,2,3,4,5,6,7), default=1)
@@ -190,11 +190,11 @@ def run(lock_fd):
         NUMEXPR_NUM_THREADS="1", JE_ARROW_MALLOC_CONF="background_thread:false",
         NUMBA_CACHE_DIR=str(scratch / "numba"), PYTHONDONTWRITEBYTECODE="1")
     env["Q121_QUALIFICATION_PHASE"] = args.phase
-    if args.phase in {"q121-14", "q121-15", "q121-16", "q121-16-1"}:
+    if args.phase in {"q121-14", "q121-15", "q121-16", "q121-16-1", "q121-16-2"}:
         env["MPLCONFIGDIR"] = str(scratch/"pytest/matplotlib")
         env["ARROW_NUM_THREADS"] = "1"
         env["ARROW_IO_THREADS"] = "1"
-    if args.phase in {"q121-10", "q121-11", "q121-12", "q121-13", "q121-14", "q121-15", "q121-16", "q121-16-1"}:
+    if args.phase in {"q121-10", "q121-11", "q121-12", "q121-13", "q121-14", "q121-15", "q121-16", "q121-16-1", "q121-16-2"}:
         temporary = scratch / "pytest" / "tmp"
         temporary.mkdir(parents=True, exist_ok=True)
         env["TMPDIR"] = str(temporary)
@@ -209,6 +209,15 @@ def run(lock_fd):
                 if not path.is_file() or path.is_symlink() or digest(path) != expected:
                     raise ValueError("selected native candidate missing/changed; never fall through to old installed native")
             env["QUANTBT_REPAIR_NATIVE_SHA256"] = next(value for name, value in selected["native_members"].items() if name.endswith(".so"))
+        if args.phase == "q121-16-2":
+            selected = json.loads((LANE / f"native-candidate{suffix}.json").read_text())
+            if digest(ROOT / selected["wheel"]) != selected["wheel_sha256"]:
+                raise ValueError("registered native artifact changed")
+            for name, expected in selected["files"].items():
+                path = scratch / f"native-import{suffix}" / name
+                if not path.is_file() or path.is_symlink() or digest(path) != expected:
+                    raise ValueError("native candidate missing/changed; no installed fallback")
+            env["QUANTBT_REPAIR_NATIVE_SHA256"] = next(value for name, value in selected["files"].items() if name.endswith(".so"))
         env["PYTHONPATH"] = str(scratch / f"native-import{suffix}") + os.pathsep + env["PYTHONPATH"]
     started, peak, reason = time.monotonic(), 0, None
     scratch_peak, last_scan = 0, 0.0
@@ -223,7 +232,7 @@ def run(lock_fd):
                     scratch_peak = max(scratch_peak, scratch_bytes(scratch) + sum(scratch_bytes(p) for p in extra_scratch))
                     last_scan = now
                 fs = os.statvfs(ROOT)
-                retained = retained_bytes(LANE) if args.phase in {"q121-16", "q121-16-1"} else 0
+                retained = retained_bytes(LANE) if args.phase in {"q121-16", "q121-16-1", "q121-16-2"} else 0
                 if peak > RSS or now - started > args.timeout or fs.f_bavail * fs.f_frsize < RESERVE or scratch_peak > plan["limits"]["scratch_bytes"] or retained > limits["retained_bytes"]:
                     reason = "RESOURCE_GUARD"
                     break

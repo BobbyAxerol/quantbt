@@ -43046,7 +43046,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | Subphase | Existing owners | Specific debt / acceptance target | Status |
 |---|---|---|---|
 | [Q121-16.1](#q121-16-1) |01..16;16-W01/W04/W05 |153records reconciled to direct slices or specific downstream gates;47lock successors; optional fixtures; current projection |LOCAL_SCOPE_COMPLETE / OWNER_REVIEW_READY |
-| [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | PROPOSED_NOT_STARTED |
+| [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | OWNER_APPROVED_LOCAL / CONTRACT_FREEZE_IN_PROGRESS |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | PROPOSED_NOT_STARTED |
 | [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | PROPOSED_NOT_STARTED |
 | [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | PROPOSED_NOT_STARTED |
@@ -43263,7 +43263,14 @@ WFO/platform gates stay in separately approved16.2..16.8; no new scope activated
 <a id="q121-16-2"></a>
 #### Phase Q121-16.2 - Financial Public Transport, Recorded Facts And Canonical NAV History
 
-**Status:** PROPOSED_NOT_STARTED / NEW_CONTRACT_APPROVAL_REQUIRED.
+**Status:** OWNER_APPROVED_LOCAL / CONTRACT_FREEZE_IN_PROGRESS.
+**Current Registration:** [scope/resource/cleanup](../docs/upgrades/q121-16-2/registration.md)
+and [test plan](../docs/upgrades/q121-16-2/test_execution_plan.json).
+The owner approved this subphase, then explicitly approved opt-in NAV sampling
+at opening/event/grid boundaries with actual pre/post external-flow snapshots,
+existing clocks and invalidity reasons. Transport/report/retention decisions
+are submitted for separate semantic freeze before related expected traces.
+16.3..16.8 remain unstarted; no CI/push/publication or future-phase approval.
 **Goal:** close the input/output prerequisites that prevent broader truthful
 public financial/WFO evaluation, without a second account or per-event replay.
 **Entry / Dependencies:**16.1 mapping/debt freeze; approved request/report/NAV
