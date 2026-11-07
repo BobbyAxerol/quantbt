@@ -17,6 +17,15 @@ Python policy code on the declared schedule. There is no claim of compiling
 Python callbacks into Rust or reducing actual wake/fill/command counts.
 Payload lookup/default/error behavior has direct mapping/typed witnesses.
 
+The current B2 instrumented control retains100,000 `_consume_step` calls and
+4.0552s cumulative there, versusB124.0477s. Its financial hash matches B1;
+generic/numeric/static callback counts remain100,000/100,000/0. The recorded
+context-market snapshot-copy counter is unchanged at4,000,040bytes for generic
+and zero for the numeric/static controls. These are that producer's counters,
+not a measurement of every process allocation or a universal zero-copy claim.
+The complete profiled controls take48.8353s(B1) and17.5147s(B2) for generic;
+profiling changes runtime and these values are not the unprofiled gate.
+
 ## APF
 
 Source, role, cutoff and budget validation still precede cache access. The

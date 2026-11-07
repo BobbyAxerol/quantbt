@@ -1,0 +1,36 @@
+{
+  "schema": "quantbt.q12115.renderer_visual_qa.v1",
+  "status": "SOURCE_NUMERIC_AND_REPRESENTATIVE_VISUAL_REVIEW_COMPLETE",
+  "installed_release": "NOT_QUALIFIED_Q12116",
+  "publication": "NOT_AUTHORIZED",
+  "source_manifest": "docs/upgrades/q121-15/source_authority_changes_v4.json",
+  "numeric_proof": ".maturin/q121-15/attempt-001/public-final-source-v5/receipt.json",
+  "gallery_proof": ".maturin/q121-15/attempt-001/domain-public-gallery-v2/receipt.json",
+  "gallery_manifest": ".maturin/q121-15/attempt-001/domain-gallery-v2/manifest.json",
+  "review_state": "New review record; the original gallery manifest's creation-time PENDING flag is not rewritten",
+  "representative_review": [
+    {"producer": "native financial calendar/roll", "themes": ["light", "dark"], "files": ["financial-light.png", "financial-dark.png"], "observations": "Terminal facts and producer units are readable; no fictitious NAV curve; unavailable performance and outstanding lifecycle remain explicit."},
+    {"producer": "actual APF analysis", "themes": ["light", "dark"], "files": ["apf-light.png", "apf-dark.png"], "observations": "Unit NAV, investment drawdown and physical funds are separate; source role/revision retained; legends are outside data axes."},
+    {"producer": "actual diagnostics-first Mode 5 selection", "themes": ["light", "dark"], "files": ["mode5-light.png", "mode5-dark.png"], "observations": "Environment Sharpe, return, drawdown and utility keep their own units; full-development scope remains explicit; categorical labels wrap without overlap."}
+  ],
+  "coverage": {
+    "representative_human_reviewed_images": 6,
+    "pixel_checked_pages_in_domain_gallery": 46,
+    "retained_domain_png_bytes": 503796,
+    "gallery_size_inches": [14, 9],
+    "scope": "Every generated page pixel-checked; only representative first pages manually reviewed, not all pages or all possible user layouts."
+  },
+  "target_export_review": {
+    "proof": ".maturin/q121-15/attempt-001/core-public-gallery-v2/receipt.json",
+    "directory": ".maturin/q121-15/attempt-001/public-gallery-v2",
+    "manually_reviewed": ["target-light.page-001.png", "target-dark.page-002.png"],
+    "formats_executed": ["PNG", "SVG", "PDF"],
+    "observations": "Complete absolute equity range is visible, DD and costs/margin remain separate, unavailable desired quantity is not inferred, and legends do not overlap the shown data."
+  },
+  "other_controls": [
+    "Actual public producer-to-artist parity without executing or reducing reports during drawing.",
+    "Both themes, bounded fonts, long labels/tables and many-series pagination.",
+    "Empty/single/missing and negative-NAV/DD-above-100-percent observations.",
+    "Atomic per-file export, no overwrite, rollback of only owned links and protected APF roots."
+  ]
+}
