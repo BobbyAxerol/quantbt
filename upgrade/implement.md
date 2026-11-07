@@ -2,8 +2,8 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Latest authorized state - Q121-16:** **OWNER_APPROVED_LOCAL / IN_PROGRESS /
-INSTALLED_ARTIFACTS_PENDING / NO_CAPABILITY_PROMOTED**.
+**Latest authorized state - Q121-16:** **LOCAL_CANDIDATE_QUALIFIED_SCOPED /
+WAITING_OWNER_SCOPE_REVIEW / TERMINAL_CLEANUP_PENDING / NO_CAPABILITY_PROMOTED**.
 The owner accepted Q121-15's scoped source/correctness/measurement handoff:
 7/34 warm performance comparisons PASS and27 INCONCLUSIVE stay unchanged;
 this is not a blanket performance PASS or a retrospective threshold waiver.
@@ -11,7 +11,8 @@ Q121-15 source, measurements and host cleanup are complete; original receipts
 remain historical. Q121-16 independently qualifies the exact local candidate
 core1.2.1/native0.4.4, installed consumers, docs, visual outputs and handoff.
 See [Q121-15 terminal report](../docs/upgrades/q121-15/phase_report.md) and
-[Q121-16 registration](../docs/upgrades/q121-16/registration.md).
+[Q121-16 registration](../docs/upgrades/q121-16/registration.md) and
+[current local handoff](../docs/upgrades/q121-16/release_candidate_report.md).
 CI, push, merge, tags, publication and production activation remain unauthorized.
 
 **Previous authorized state - Q121-14:** **LOCAL_SCOPED_PASS /
@@ -40202,8 +40203,11 @@ promotion. Q121-12 historical funding is locally closed; Q121-13 now qualifies
 the read-only APF evidence/returns layer. Q121-14 now qualifies the registered
 synthetic dependence/contribution and generic native replay-bridge controls,
 with observed venue/user-alpha claims explicitly unqualified and absolute
-APF costs retained. Q121-15/16 remain NOT_STARTED / APPROVAL_PENDING. No remote/release workflow
-or public version activation follows automatically from these local gates.
+APF costs retained. Q121-15 now has owner-accepted scoped disposition, preserving
+7PASS/27INCONCLUSIVE performance comparisons. Q121-16 is approved LOCAL; exact
+1.2.1/0.4.4 wheel/sdist consumers and selected regressions qualify locally; final
+scope review and host terminal cleanup remain distinct. No remote/release workflow
+or public version activation follows automatically.
 **Original planning checkpoint:** PLAN_WRITTEN / PHASE_APPROVALS_PENDING /
 IMPLEMENTATION_NOT_STARTED (historical, superseded by the current phase map).
 **Owner request:** 2026-11-05, Asia/Saigon. Add the 16 existing guide phases,
@@ -40254,9 +40258,10 @@ Q121-01 reproduces actual source and installed behavior before assigning bugs.
 <a id="q121-phase-map"></a>
 ### Q121 Phase Map And Approval Order
 
-The owner approved Q121-01..13 sequentially, with their scoped exit gates.
-Row03 retains an owner-deferred cost review, not an unconditional PASS. Only
-rows14..16 remain unapproved and unstarted. Historical non-PASS receipts retain
+The owner approved Q121-01..16 sequentially, with their scoped exit gates.
+Row03 retains an owner-deferred cost review, not an unconditional PASS. Row15
+has accepted scoped disposition; row16 remains local handoff/review, not release.
+Historical non-PASS receipts retain
 their original status; foundation tests do not certify downstream financial,
 statistical, rendering or release claims.
 
@@ -40276,8 +40281,8 @@ statistical, rendering or release claims.
 | [Q121-12](#q121-12) | Arbitrage-family and public-route conformance | 05,06,07,08,09,10,11 | LOCAL_DECLARED_SCOPE_CLOSED / HISTORICAL_FUNDING_CLOSED / NO_PROMOTION |
 | [Q121-13](#q121-13) | APF artifacts, archives and canonical return service | 02,03,04 | LOCAL_SCOPED_PASS / HOST_CLEANUP_COMPLETE / OWNER_REVIEW_READY |
 | [Q121-14](#q121-14) | APF dependence, marginal economics and replay bridge | 13; joint replay also 11,12 | LOCAL_SCOPED_PASS / HOST_CLEANUP_COMPLETE / OWNER_REVIEW_READY |
-| [Q121-15](#q121-15) | Public/WFO integration, performance and domain plot closure | 12,13,14 | NOT_STARTED |
-| [Q121-16](#q121-16) | Independent review, installed artifacts, docs and handoff | 12,13,14,15 | NOT_STARTED |
+| [Q121-15](#q121-15) | Public/WFO integration, performance and domain plot closure | 12,13,14 | OWNER_ACCEPTED_SCOPED_DISPOSITION / CLEANUP_PASS / 27_COST_COMPARISONS_INCONCLUSIVE |
+| [Q121-16](#q121-16) | Independent review, installed artifacts, docs and handoff | 12,13,14,15 | LOCAL_CANDIDATE_QUALIFIED_SCOPED / OWNER_SCOPE_REVIEW / TERMINAL_CLEANUP_PENDING |
 
 Parallel work requires separate owner-approved phases and disjoint ownership;
 dependency readiness alone is not authorization. APF descriptive contracts can
@@ -42636,7 +42641,8 @@ files and leaves75.25MiBretained under96MiB; the original cleanup and subsequent
 terminal-harness corrective checkpoint stay separate. See the
 [final report/journal continuation](../docs/upgrades/q121-15/phase_report.md) and
 [terminal receipt](../docs/upgrades/q121-15/terminal_receipt.json).
-Explicit owner performance disposition is still required before phase exit/16 approval.
+The historical report awaited owner disposition; the owner has now accepted the
+scoped handoff and approved16LOCAL. Original performance statuses are not changed.
 **Goal:** close full public-route/WFO correctness and measured performance,
 including real shared plot rendering, without changing financial or research methodology.
 **Entry / Dependencies:** Q121-12, Q121-13, Q121-14 and individual owner approval;
@@ -42782,7 +42788,26 @@ affected certificates. No automatic push, main merge, CI, release or default pro
 <a id="q121-16"></a>
 ### Phase Q121-16 - Independent Validation, Package/Docs And Release-Candidate Handoff
 
-**Status:** OWNER_APPROVED_LOCAL / IN_PROGRESS / INSTALLED_TESTS_PENDING / NO_CAPABILITY_PROMOTED.
+**Status:** LOCAL_CANDIDATE_QUALIFIED_SCOPED / WAITING_OWNER_SCOPE_REVIEW / TERMINAL_CLEANUP_PENDING / NO_CAPABILITY_PROMOTED.
+**Current local handoff:** [human report](../docs/upgrades/q121-16/release_candidate_report.md),
+[candidate snapshot](../docs/upgrades/q121-16/release_candidate_report.json),
+[current capability matrix](../docs/upgrades/q121-16/release_capability_matrix.json),
+[five-manifest reconciliation](../docs/upgrades/q121-16/five_manifest_reconciliation.json) and
+[test/mutation index](../docs/upgrades/q121-16/full_test_and_mutation_index.json).
+Core v3 wheel/sdist and sdist-built wheel contain467canonical package members;
+each base consumer validates354loaded module origins. Both installed artifacts
+additionally execute10family/policy facade-versus-generic controls. These are
+bounded synthetic contracts, not observed/calibrated venue or private-alpha proof.
+Current financial2037PASS, reporting1393PASS/47historical source locks non-PASS,
+public WFO314PASS, mature379PASS/27inapplicable scalar-reference SKIP,
+visual/harness336PASS, legacy173+10successor PASS, Rust380PASS. Native has1196
+functional PASS/2historical SKIP plus1exact metadata/docs successor PASS; original
+draft-link failure stays FAIL_RETAINED. Groups overlap and are not summed.
+The310-record join has157directly named current-witness rows;153retain scoped
+phase/suite bindings, not invented per-record PASS. Mandatory unqualified profile
+claims still need evidence/disposition. No current whole-guide/universal release
+acceptance is inferred. Final host cleanup gets a new terminal receipt; no CI,
+push, merge, tag, public index proof or publication is authorized.
 **Goal:** independently qualify the exact candidate package and its public/
 visual outputs with honest capability-scoped evidence, then wait for owner review.
 **Entry / Dependencies:** Q121-12, Q121-13, Q121-14, Q121-15 and individual owner approval;
@@ -42828,7 +42853,10 @@ tags/main merge, activation, trades/borrowing/transfers and private research nee
   Ubuntu22.04/24.04 remote matrix remains NOT_RUN, separately authorized later.
   [Registration](../docs/upgrades/q121-16/registration.md) freezes scope,
   resource limits, cleanup inventory and evidence boundaries before execution.
-- OPEN before W02: owner selects the future clean core/native pair, exact
+- W02 resolution: owner approved core1.2.1/native0.4.4; exact artifact/source
+  identities and local installed wheel/sdist receipts are in
+  [installed artifact receipts](../docs/upgrades/q121-16/installed_artifact_receipts.json).
+  The original planning obligation was to select the future clean pair, exact
   candidate SHA, platform/Python/ABI support and dependency locks. Pin build
   inputs, protocol/schema and artifacts independently; historical core1.2.0/
   native0.4.3 remains historical B0 evidence, not a silently reused new candidate.
@@ -42839,9 +42867,12 @@ tags/main merge, activation, trades/borrowing/transfers and private research nee
   wheels from this Linux-only evidence. Remote execution still needs approval.
   New native capabilities need an appropriate new version/handshake and fresh
   artifacts; never overwrite published native0.4.3 or reuse its certificate by name.
-- OPEN before W01/W03: pin independent primary-reference revisions, adapter/
-  fixture scope and external engine versions; compare only common units/timing/
-  fee/risk/fidelity contracts. An unspecified remote/latest reference is not a pin.
+- W01/W03 reference disposition: independent Fraction/Decimal/literal oracles
+  and fixture/source hashes are pinned in the current local index and installed
+  Python3.12.13environment receipts. No new external-engine comparison is claimed;
+  legacy mocked Nautilus acceptance is not external financial parity. Future
+  external comparisons must pin versions and common units/timing/fee/risk/fidelity;
+  unspecified remote/latest references are not evidence.
 - ADJ-01/02/07: W01/W03/W05 certify no-fill MTM/carry, coherent flow-adjusted
   unit-NAV return/CAGR/DD versus physical-funds views, terminal loss/DD>100% and
   null-domain reasons. Old no-flow reporting and WFO supplement bounds remain
@@ -42910,7 +42941,8 @@ Final clean-process smoke/E2E/resource checks use the same exact candidate,
 including measured render/export overhead, not a pre-last-patch source receipt.
 Preserve failed evidence, private data and exact wheel/sdist logs/hashes; only
 reviewed inactive reproducible scratch is eligible for cleanup with a receipt.
-This plan authorizes no build/install, test, optimizer, CI or release execution.
+The original planning checkpoint authorized no execution. The subsequent owner
+approval permits Q121-16 LOCAL build/install/tests only; no optimizer, CI or release.
 
 **Exit Gate:** every mandatory target row closes independent contract/public/
 installed/docs/visual gates with reproducible evidence and no unresolved in-scope
@@ -42985,7 +43017,7 @@ the existing owner edit and full prior historical body apart from the top-level
 live-to-history label. Private alphas, evidence, data and credentials are not
 added to Git/package outputs.
 
-**Current next step:** owner reviews [Q121-02 closeout](../docs/upgrades/q121-02/phase-report.md)
+**Historical planning next step (not current authorization):** owner reviews [Q121-02 closeout](../docs/upgrades/q121-02/phase-report.md)
 and separately approves [Q121-03](#q121-03). Q121-01/02 were explicitly approved
 and executed after the planning checkpoint. The candidate pair is frozen, not
 built/published. No following phase or remote/release action starts automatically. Subsequent

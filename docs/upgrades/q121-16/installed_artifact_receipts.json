@@ -1,0 +1,190 @@
+{
+  "schema": "quantbt.q12116.installed_artifact_receipts.v1",
+  "status": "PASS_LOCAL_BOUNDED_INSTALLED_PAIR",
+  "pair": {
+    "core": "1.2.1",
+    "native": "0.4.4"
+  },
+  "package_source_members": 467,
+  "core_artifacts": {
+    ".maturin/q121-16/attempt-001/artifacts-core-v3/quantbt_engine-1.2.1-py3-none-any.whl": "30229ff6794c53e1a7c4ea14364037706d8eed0f0067fd0a0a01fdebec129b33",
+    ".maturin/q121-16/attempt-001/artifacts-core-v3/quantbt_engine-1.2.1.tar.gz": "cb2b78d3256124fb6009100e7f1ce09dc8196c0db5fdfd02c4829b59d6c2408f",
+    ".maturin/q121-16/attempt-001/artifacts-sdist-wheel-v3/quantbt_engine-1.2.1-py3-none-any.whl": "d4a9f4084a30c2ad1be606d73369ecf7f057a136046935e5c69ab0a6a63b9186"
+  },
+  "native_artifact": {
+    "path": ".maturin/q121-16/attempt-001/artifacts-native/quantbt_native-0.4.4-cp312-cp312-manylinux_2_34_x86_64.whl",
+    "sha256": "03156032f84357b0c328b66a7f5fa84260ddb28a80554b788a495a0b6646671f"
+  },
+  "consumers": {
+    "sdist": {
+      "canonical_reader": {
+        "descriptor_present": false,
+        "financial_transport_capability_inferred": false,
+        "native_reader": "canonical_execution_envelope",
+        "rejection_code": "SCHEMA_HANDSHAKE_REQUIRED",
+        "rejection_message": "SCHEMA_HANDSHAKE_REQUIRED: native_reader: legacy native has no Q121 handshake; do not infer support from package version; Correct the declared inputs or request a supported contract",
+        "request_schema": "quantbt.execution_request.q121.v1",
+        "status": "NOT_SUPPORTED"
+      },
+      "module_origins": 354,
+      "receipt": {
+        "path": ".maturin/q121-16/attempt-001/installed-sdist-proof-final.json",
+        "sha256": "71ed67ec251daeb6f7b1a8dbd3e960f1ff974a35a0e7c17b3113603af43bc192"
+      },
+      "resources": {
+        "files": 171,
+        "peak_rss_bytes": 685240320,
+        "retained_bytes": 10672052,
+        "retained_limit_bytes": 67108864,
+        "timing_scope": "single descriptive execution; render_export_ns includes real result API exports, not parity inspection",
+        "wall_ns": 116587926493
+      },
+      "sections": [
+        "account",
+        "apf",
+        "financial",
+        "mode5"
+      ],
+      "status": "PASS_BOUNDED_SYNTHETIC_CONSUMER",
+      "transport": {
+        "component_schemas": {
+          "FINANCIAL_CARRY_SCHEMA_VERSION": 1,
+          "FINANCIAL_PRODUCT_SCHEMA_VERSION": 1,
+          "FINANCIAL_RISK_SCHEMA_VERSION": 1,
+          "FUNDING_ENTITLEMENT_HISTORY_SCHEMA_VERSION": 1,
+          "LIQUIDITY_EXECUTION_SCHEMA_VERSION": 1,
+          "ORDER_ALGORITHMS_SCHEMA_VERSION": 1,
+          "ORDER_EFFECTIVE_RULES_SCHEMA_VERSION": 1,
+          "ORDER_EXECUTION_SCHEMA_VERSION": 1,
+          "PACKAGE_EXECUTION_SCHEMA_VERSION": 1
+        },
+        "entrypoint": "run_financial_account_v1",
+        "expected_product_descriptor_sha256": "3191fb53ba60053205fcc51d0a2e12533d0adfa27dfba9f5757d25e36523727b",
+        "product_descriptor": {
+          "command_abi": "full-command-v1",
+          "core_package_version": "1.2.1",
+          "descriptor_version": "native-event-product-v1",
+          "lifecycle_registry_fingerprint": "601d639f1c398ac81f3c8231c30d067372c80e71ae4e5f097182f00c5c91f05d",
+          "native_package_version": "0.4.4",
+          "native_protocol_max": 1,
+          "native_protocol_min": 1,
+          "product_registry_fingerprint": "4e64b2f641b6c7e46cd5d20963506a7fc79097a10e78f0041a6ca319ff426cd9",
+          "result_abi": "native-event-result-v1",
+          "strategy_ir": "native-strategy-ir-v1",
+          "trace_schema": "canonical-execution-trace-v1"
+        },
+        "product_descriptor_sha256": "3191fb53ba60053205fcc51d0a2e12533d0adfa27dfba9f5757d25e36523727b"
+      },
+      "unit_interval": {
+        "absolute_error": 0,
+        "api": "quantbt.metrics.reporting.flow_units.exact_interval",
+        "expected_log_return": -921.0340371976183,
+        "inputs": [
+          1,
+          1e+200,
+          1e-200,
+          []
+        ],
+        "log_reason": null,
+        "log_return": -921.0340371976183,
+        "sha256": "9d5679310ccffe45cbf10f8ee9a7180c5c8ce5f7953363f7d470673e35a43161"
+      },
+      "versions": {
+        "core_abi": "0.5",
+        "core_distribution": "1.2.1",
+        "core_module": "1.2.1",
+        "native_api": "0.4",
+        "native_distribution": "0.4.4",
+        "native_function": "0.4.4",
+        "native_module": "0.4.4"
+      }
+    },
+    "wheel": {
+      "canonical_reader": {
+        "descriptor_present": false,
+        "financial_transport_capability_inferred": false,
+        "native_reader": "canonical_execution_envelope",
+        "rejection_code": "SCHEMA_HANDSHAKE_REQUIRED",
+        "rejection_message": "SCHEMA_HANDSHAKE_REQUIRED: native_reader: legacy native has no Q121 handshake; do not infer support from package version; Correct the declared inputs or request a supported contract",
+        "request_schema": "quantbt.execution_request.q121.v1",
+        "status": "NOT_SUPPORTED"
+      },
+      "module_origins": 354,
+      "receipt": {
+        "path": ".maturin/q121-16/attempt-001/installed-wheel-proof-final.json",
+        "sha256": "c50bbdb4859217afdc693ff699a29483b7d1c0eef0bbcd76e1ca49a29a6b0c0b"
+      },
+      "resources": {
+        "files": 171,
+        "peak_rss_bytes": 660856832,
+        "retained_bytes": 10672046,
+        "retained_limit_bytes": 67108864,
+        "timing_scope": "single descriptive execution; render_export_ns includes real result API exports, not parity inspection",
+        "wall_ns": 112537198171
+      },
+      "sections": [
+        "account",
+        "apf",
+        "financial",
+        "mode5"
+      ],
+      "status": "PASS_BOUNDED_SYNTHETIC_CONSUMER",
+      "transport": {
+        "component_schemas": {
+          "FINANCIAL_CARRY_SCHEMA_VERSION": 1,
+          "FINANCIAL_PRODUCT_SCHEMA_VERSION": 1,
+          "FINANCIAL_RISK_SCHEMA_VERSION": 1,
+          "FUNDING_ENTITLEMENT_HISTORY_SCHEMA_VERSION": 1,
+          "LIQUIDITY_EXECUTION_SCHEMA_VERSION": 1,
+          "ORDER_ALGORITHMS_SCHEMA_VERSION": 1,
+          "ORDER_EFFECTIVE_RULES_SCHEMA_VERSION": 1,
+          "ORDER_EXECUTION_SCHEMA_VERSION": 1,
+          "PACKAGE_EXECUTION_SCHEMA_VERSION": 1
+        },
+        "entrypoint": "run_financial_account_v1",
+        "expected_product_descriptor_sha256": "3191fb53ba60053205fcc51d0a2e12533d0adfa27dfba9f5757d25e36523727b",
+        "product_descriptor": {
+          "command_abi": "full-command-v1",
+          "core_package_version": "1.2.1",
+          "descriptor_version": "native-event-product-v1",
+          "lifecycle_registry_fingerprint": "601d639f1c398ac81f3c8231c30d067372c80e71ae4e5f097182f00c5c91f05d",
+          "native_package_version": "0.4.4",
+          "native_protocol_max": 1,
+          "native_protocol_min": 1,
+          "product_registry_fingerprint": "4e64b2f641b6c7e46cd5d20963506a7fc79097a10e78f0041a6ca319ff426cd9",
+          "result_abi": "native-event-result-v1",
+          "strategy_ir": "native-strategy-ir-v1",
+          "trace_schema": "canonical-execution-trace-v1"
+        },
+        "product_descriptor_sha256": "3191fb53ba60053205fcc51d0a2e12533d0adfa27dfba9f5757d25e36523727b"
+      },
+      "unit_interval": {
+        "absolute_error": 0,
+        "api": "quantbt.metrics.reporting.flow_units.exact_interval",
+        "expected_log_return": -921.0340371976183,
+        "inputs": [
+          1,
+          1e+200,
+          1e-200,
+          []
+        ],
+        "log_reason": null,
+        "log_return": -921.0340371976183,
+        "sha256": "9d5679310ccffe45cbf10f8ee9a7180c5c8ce5f7953363f7d470673e35a43161"
+      },
+      "versions": {
+        "core_abi": "0.5",
+        "core_distribution": "1.2.1",
+        "core_module": "1.2.1",
+        "native_api": "0.4",
+        "native_distribution": "0.4.4",
+        "native_function": "0.4.4",
+        "native_module": "0.4.4"
+      }
+    }
+  },
+  "source": "Exact package source/metadata/member checks plus independent installed consumers; no checkout production imports",
+  "scope": "CPython3.12/Linux x86_64/manylinux2.34 only; dependencies reused offline, not a clean public resolver certificate",
+  "remote_matrix": "NOT_RUN_NOT_AUTHORIZED",
+  "publication": "NOT_AUTHORIZED"
+}

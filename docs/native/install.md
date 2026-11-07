@@ -14,13 +14,21 @@ required native numeric capabilities need the exact compatible companion:
 pip install quantbt-engine
 ```
 
-The prepared next pair is `quantbt-engine==1.2.0` with
-`quantbt-native==0.4.3`; it is not published yet. The documented predecessor
-is `1.1.1 / 0.4.2`. This page is not a live index check.
+The approved local candidate pair is `quantbt-engine==1.2.1` with
+`quantbt-native==0.4.4`. Local qualification is governed by the
+[Q121-16 registration](../upgrades/q121-16/registration.md); this page is not
+an installed-pair certificate or a live index check. Remote qualification,
+TestPyPI/PyPI publication and public-consumer proof remain
+`NOT_RUN / NOT_AUTHORIZED` for this candidate.
+
+Historical `1.2.0 / 0.4.3` source/artifact qualification remains in the
+[release120 report](../mode5/M5_12_RELEASE120_REPORT.md), under its original
+scope and statuses. It is not qualification of the new pair. The earlier
+documented `1.1.1 / 0.4.2` pair remains historical context.
 See the [QMS release handoff](../meta_selection/RELEASE_HANDOFF.md) and
 [M5-12 preparation](../mode5/M5_12_PREPARATION.md) for the earlier1.1.2local
-qualification. The1.2.0candidate requires fresh exact source/artifact gates;
-same native version alone does not authenticate its generated product metadata.
+qualification. The 1.2.1 candidate requires fresh exact source/artifact gates;
+a native version alone does not authenticate its generated product metadata.
 The core declares the companion as a direct,
 platform-marked dependency, so a normal supported consumer command remains:
 
@@ -29,6 +37,10 @@ pip install quantbt-engine
 # or, in a fresh Poetry project:
 poetry add quantbt-engine
 ```
+
+These unpinned index commands do not select or prove the local candidate.
+Do not assume they resolve `1.2.1 / 0.4.4` before separately approved
+publication and exact-pair public-consumer proof.
 
 On Linux x86_64 / glibc / CPython 3.11-3.13, the resolver installs a matching
 **pre-built** manylinux wheel. It is not a portable blanket acceleration, and
@@ -69,16 +81,18 @@ except PackageNotFoundError:
 PY
 ```
 
-After this pair is published, supported Linux output must contain:
+For an exact local candidate install, or after separately approved publication
+of this pair, supported Linux output must contain:
 
 ```text
-quantbt-engine: 1.2.0
-quantbt-native: 0.4.3
+quantbt-engine: 1.2.1
+quantbt-native: 0.4.4
 ```
 
 The native package being installed does not mean every endpoint executes in
 Rust. Promotion is decided per workload after version, ABI, capability,
-contract, and scale checks.
+contract, and scale checks. Local CPython 3.12/Linux x86_64 evidence does not
+qualify the remote CPython 3.11-3.13 / Ubuntu 22.04-24.04 consumer matrix.
 
 ## Local staged verification
 

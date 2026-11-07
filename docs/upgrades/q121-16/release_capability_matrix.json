@@ -1,0 +1,676 @@
+{
+  "capabilities": [
+    {
+      "baseline_contract": "gross-cross/netting close-target; explicit native shapes only",
+      "contract_conformance": "QUALIFIED_NAMED_MODELED_TUPLES",
+      "current_test_index": "full_test_and_mutation_index.json",
+      "empirical_model_calibration": "NOT_CERTIFIED",
+      "id": "linear_targets",
+      "installed_scope": "EXACT_SOURCE_MEMBER_AND_SELECTED_PUBLIC_CONSUMER_PROOF",
+      "observed_data_integration": "NOT_CERTIFIED_FOR_THIS_FAMILY",
+      "original_scope": {
+        "path": "docs/upgrades/q121-16/certification_scope_matrix.json",
+        "sha256": "9c0621d6cc423b1fca375a86fbb37bb30caa6f3263178e7880e1e9fab19b3a38"
+      },
+      "scope_class": "CORE_REQUIRED",
+      "whole_market_or_all_tuple_pass": false
+    },
+    {
+      "baseline_contract": "native-currency spot assets/debt and inverse payoff required; current generic path is linear",
+      "contract_conformance": "QUALIFIED_NAMED_MODELED_TUPLES",
+      "current_test_index": "full_test_and_mutation_index.json",
+      "empirical_model_calibration": "NOT_CERTIFIED",
+      "id": "spot_debt_inverse",
+      "installed_scope": "EXACT_SOURCE_MEMBER_AND_SELECTED_PUBLIC_CONSUMER_PROOF",
+      "observed_data_integration": "NOT_CERTIFIED_FOR_THIS_FAMILY",
+      "original_scope": {
+        "path": "docs/upgrades/q121-16/certification_scope_matrix.json",
+        "sha256": "9c0621d6cc423b1fca375a86fbb37bb30caa6f3263178e7880e1e9fab19b3a38"
+      },
+      "scope_class": "CORE_REQUIRED",
+      "whole_market_or_all_tuple_pass": false
+    },
+    {
+      "baseline_contract": "actual entitlement and settlement; fixed-position daily pass does not close all funding",
+      "contract_conformance": "QUALIFIED_NAMED_MODELED_TUPLES",
+      "current_test_index": "full_test_and_mutation_index.json",
+      "empirical_model_calibration": "NOT_CERTIFIED",
+      "id": "funding_basis_calendar",
+      "installed_scope": "EXACT_SOURCE_MEMBER_AND_SELECTED_PUBLIC_CONSUMER_PROOF",
+      "observed_data_integration": "NOT_CERTIFIED_FOR_THIS_FAMILY",
+      "original_scope": {
+        "path": "docs/upgrades/q121-16/certification_scope_matrix.json",
+        "sha256": "9c0621d6cc423b1fca375a86fbb37bb30caa6f3263178e7880e1e9fab19b3a38"
+      },
+      "scope_class": "RELEASE_TARGET",
+      "whole_market_or_all_tuple_pass": false
+    },
+    {
+      "baseline_contract": "same-account primitives; no duplicate standalone capital",
+      "contract_conformance": "QUALIFIED_NAMED_MODELED_TUPLES",
+      "current_test_index": "full_test_and_mutation_index.json",
+      "empirical_model_calibration": "NOT_CERTIFIED",
+      "id": "spot_perp_stat_arb_basket",
+      "installed_scope": "EXACT_SOURCE_MEMBER_AND_SELECTED_PUBLIC_CONSUMER_PROOF",
+      "observed_data_integration": "NOT_CERTIFIED_FOR_THIS_FAMILY",
+      "original_scope": {
+        "path": "docs/upgrades/q121-16/certification_scope_matrix.json",
+        "sha256": "9c0621d6cc423b1fca375a86fbb37bb30caa6f3263178e7880e1e9fab19b3a38"
+      },
+      "scope_class": "RELEASE_TARGET",
+      "whole_market_or_all_tuple_pass": false
+    },
+    {
+      "baseline_contract": "currency-flow actual net outputs; existing schema guard is not execution",
+      "contract_conformance": "QUALIFIED_NAMED_MODELED_TUPLES",
+      "current_test_index": "full_test_and_mutation_index.json",
+      "empirical_model_calibration": "NOT_CERTIFIED",
+      "id": "nleg_triangle",
+      "installed_scope": "EXACT_SOURCE_MEMBER_AND_SELECTED_PUBLIC_CONSUMER_PROOF",
+      "observed_data_integration": "NOT_CERTIFIED_FOR_THIS_FAMILY",
+      "original_scope": {
+        "path": "docs/upgrades/q121-16/certification_scope_matrix.json",
+        "sha256": "9c0621d6cc423b1fca375a86fbb37bb30caa6f3263178e7880e1e9fab19b3a38"
+      },
+      "scope_class": "RELEASE_TARGET",
+      "whole_market_or_all_tuple_pass": false
+    },
+    {
+      "baseline_contract": "separate venue/account spendability and non-atomic fills; currently schema-only",
+      "contract_conformance": "QUALIFIED_NAMED_MODELED_TUPLES",
+      "current_test_index": "full_test_and_mutation_index.json",
+      "empirical_model_calibration": "NOT_CERTIFIED",
+      "id": "prefunded_cross_venue",
+      "installed_scope": "EXACT_SOURCE_MEMBER_AND_SELECTED_PUBLIC_CONSUMER_PROOF",
+      "observed_data_integration": "NOT_CERTIFIED_FOR_THIS_FAMILY",
+      "original_scope": {
+        "path": "docs/upgrades/q121-16/certification_scope_matrix.json",
+        "sha256": "9c0621d6cc423b1fca375a86fbb37bb30caa6f3263178e7880e1e9fab19b3a38"
+      },
+      "scope_class": "RELEASE_TARGET",
+      "whole_market_or_all_tuple_pass": false
+    },
+    {
+      "baseline_contract": "rebase/share/claim/debt exposures; no reward-to-funding workaround",
+      "contract_conformance": "QUALIFIED_NAMED_MODELED_TUPLES",
+      "current_test_index": "full_test_and_mutation_index.json",
+      "empirical_model_calibration": "NOT_CERTIFIED",
+      "id": "receipt_debt_hedge",
+      "installed_scope": "EXACT_SOURCE_MEMBER_AND_SELECTED_PUBLIC_CONSUMER_PROOF",
+      "observed_data_integration": "NOT_CERTIFIED_FOR_THIS_FAMILY",
+      "original_scope": {
+        "path": "docs/upgrades/q121-16/certification_scope_matrix.json",
+        "sha256": "9c0621d6cc423b1fca375a86fbb37bb30caa6f3263178e7880e1e9fab19b3a38"
+      },
+      "scope_class": "RELEASE_TARGET",
+      "whole_market_or_all_tuple_pass": false
+    },
+    {
+      "baseline_contract": "TIF/reduce/post/partial/amend/cancel under qualified matching scope",
+      "contract_conformance": "QUALIFIED_NAMED_MODELED_TUPLES",
+      "current_test_index": "full_test_and_mutation_index.json",
+      "empirical_model_calibration": "NOT_CERTIFIED",
+      "id": "orders_lifecycle",
+      "installed_scope": "EXACT_SOURCE_MEMBER_AND_SELECTED_PUBLIC_CONSUMER_PROOF",
+      "observed_data_integration": "NOT_CERTIFIED_FOR_THIS_FAMILY",
+      "original_scope": {
+        "path": "docs/upgrades/q121-16/certification_scope_matrix.json",
+        "sha256": "9c0621d6cc423b1fca375a86fbb37bb30caa6f3263178e7880e1e9fab19b3a38"
+      },
+      "scope_class": "CORE_REQUIRED",
+      "whole_market_or_all_tuple_pass": false
+    },
+    {
+      "baseline_contract": "BBO/bracket/chase/iceberg/trailing/TWAP; current bracket is not all algorithms",
+      "contract_conformance": "QUALIFIED_NAMED_MODELED_TUPLES",
+      "current_test_index": "full_test_and_mutation_index.json",
+      "empirical_model_calibration": "NOT_CERTIFIED",
+      "id": "bbo_parent_algorithms",
+      "installed_scope": "EXACT_SOURCE_MEMBER_AND_SELECTED_PUBLIC_CONSUMER_PROOF",
+      "observed_data_integration": "NOT_CERTIFIED_FOR_THIS_FAMILY",
+      "original_scope": {
+        "path": "docs/upgrades/q121-16/certification_scope_matrix.json",
+        "sha256": "9c0621d6cc423b1fca375a86fbb37bb30caa6f3263178e7880e1e9fab19b3a38"
+      },
+      "scope_class": "RELEASE_TARGET",
+      "whole_market_or_all_tuple_pass": false
+    },
+    {
+      "baseline_contract": "existing Python option ledger retained; joint option/hedge finance requires qualification",
+      "contract_conformance": "QUALIFIED_NAMED_MODELED_TUPLES",
+      "current_test_index": "full_test_and_mutation_index.json",
+      "empirical_model_calibration": "NOT_CERTIFIED",
+      "id": "european_options_hedge",
+      "installed_scope": "EXACT_SOURCE_MEMBER_AND_SELECTED_PUBLIC_CONSUMER_PROOF",
+      "observed_data_integration": "NOT_CERTIFIED_FOR_THIS_FAMILY",
+      "original_scope": {
+        "path": "docs/upgrades/q121-16/certification_scope_matrix.json",
+        "sha256": "9c0621d6cc423b1fca375a86fbb37bb30caa6f3263178e7880e1e9fab19b3a38"
+      },
+      "scope_class": "RELEASE_TARGET",
+      "whole_market_or_all_tuple_pass": false
+    },
+    {
+      "baseline_contract": "joint value/risk/reservations; gross-cross is not portfolio margin",
+      "contract_conformance": "QUALIFIED_NAMED_MODELED_TUPLES",
+      "current_test_index": "full_test_and_mutation_index.json",
+      "empirical_model_calibration": "NOT_CERTIFIED",
+      "id": "scenario_margin",
+      "installed_scope": "EXACT_SOURCE_MEMBER_AND_SELECTED_PUBLIC_CONSUMER_PROOF",
+      "observed_data_integration": "NOT_CERTIFIED_FOR_THIS_FAMILY",
+      "original_scope": {
+        "path": "docs/upgrades/q121-16/certification_scope_matrix.json",
+        "sha256": "9c0621d6cc423b1fca375a86fbb37bb30caa6f3263178e7880e1e9fab19b3a38"
+      },
+      "scope_class": "CORE_REQUIRED",
+      "whole_market_or_all_tuple_pass": false
+    },
+    {
+      "baseline_contract": "versioned profile/data/firm-access evidence; NOT_VENUE_EXACT at baseline",
+      "contract_conformance": "PROFILE_GUARD_ONLY_NOT_EXECUTION",
+      "current_test_index": "full_test_and_mutation_index.json",
+      "empirical_model_calibration": "NOT_CERTIFIED",
+      "id": "historical_venue_pm_rfq",
+      "installed_scope": "NO_EXECUTION_PROMOTION",
+      "observed_data_integration": "NOT_CERTIFIED_FOR_THIS_FAMILY",
+      "original_scope": {
+        "path": "docs/upgrades/q121-16/certification_scope_matrix.json",
+        "sha256": "9c0621d6cc423b1fca375a86fbb37bb30caa6f3263178e7880e1e9fab19b3a38"
+      },
+      "scope_class": "PROFILE_GATED",
+      "whole_market_or_all_tuple_pass": false
+    },
+    {
+      "baseline_contract": "only lifecycle-certified subtype; existing unsupported guards preserved",
+      "contract_conformance": "PROFILE_GUARD_ONLY_NOT_EXECUTION",
+      "current_test_index": "full_test_and_mutation_index.json",
+      "empirical_model_calibration": "NOT_CERTIFIED",
+      "id": "american_physical_quanto",
+      "installed_scope": "NO_EXECUTION_PROMOTION",
+      "observed_data_integration": "NOT_CERTIFIED_FOR_THIS_FAMILY",
+      "original_scope": {
+        "path": "docs/upgrades/q121-16/certification_scope_matrix.json",
+        "sha256": "9c0621d6cc423b1fca375a86fbb37bb30caa6f3263178e7880e1e9fab19b3a38"
+      },
+      "scope_class": "PROFILE_GATED",
+      "whole_market_or_all_tuple_pass": false
+    },
+    {
+      "baseline_contract": "generic schema/guard boundary required; no CLOB or NAV surrogate support",
+      "contract_conformance": "PROFILE_GUARD_ONLY_NOT_EXECUTION",
+      "current_test_index": "full_test_and_mutation_index.json",
+      "empirical_model_calibration": "NOT_CERTIFIED",
+      "id": "amm_dex_chain",
+      "installed_scope": "NO_EXECUTION_PROMOTION",
+      "observed_data_integration": "NOT_CERTIFIED_FOR_THIS_FAMILY",
+      "original_scope": {
+        "path": "docs/upgrades/q121-16/certification_scope_matrix.json",
+        "sha256": "9c0621d6cc423b1fca375a86fbb37bb30caa6f3263178e7880e1e9fab19b3a38"
+      },
+      "scope_class": "EXTENSION_GUARDED",
+      "whole_market_or_all_tuple_pass": false
+    },
+    {
+      "baseline_contract": "entitlement interfaces, not an automatic product capability",
+      "contract_conformance": "PROFILE_GUARD_ONLY_NOT_EXECUTION",
+      "current_test_index": "full_test_and_mutation_index.json",
+      "empirical_model_calibration": "NOT_CERTIFIED",
+      "id": "corporate_complex_deliverables",
+      "installed_scope": "NO_EXECUTION_PROMOTION",
+      "observed_data_integration": "NOT_CERTIFIED_FOR_THIS_FAMILY",
+      "original_scope": {
+        "path": "docs/upgrades/q121-16/certification_scope_matrix.json",
+        "sha256": "9c0621d6cc423b1fca375a86fbb37bb30caa6f3263178e7880e1e9fab19b3a38"
+      },
+      "scope_class": "EXTENSION_GUARDED",
+      "whole_market_or_all_tuple_pass": false
+    },
+    {
+      "baseline_contract": "read-only folder/frame dependence/marginal/replay service; existing diagnostics adjacent only",
+      "contract_conformance": "QUALIFIED_NAMED_MODELED_TUPLES",
+      "current_test_index": "full_test_and_mutation_index.json",
+      "empirical_model_calibration": "NOT_CERTIFIED",
+      "id": "apf_contribution",
+      "installed_scope": "EXACT_SOURCE_MEMBER_AND_SELECTED_PUBLIC_CONSUMER_PROOF",
+      "observed_data_integration": "NOT_CERTIFIED_FOR_THIS_FAMILY",
+      "original_scope": {
+        "path": "docs/upgrades/q121-16/certification_scope_matrix.json",
+        "sha256": "9c0621d6cc423b1fca375a86fbb37bb30caa6f3263178e7880e1e9fab19b3a38"
+      },
+      "scope_class": "RELEASE_TARGET",
+      "whole_market_or_all_tuple_pass": false
+    }
+  ],
+  "current_family_proofs": {
+    "sdist": {
+      "families": [
+        {
+          "actual_fills": 4,
+          "expected_nav": 991.8,
+          "facade_sha256": "14171fc33042a3d75b0326d9de3d5967749b9af53a5323c55d80d2929974d6c5",
+          "family": "basis",
+          "nav": 991.8,
+          "same_request_generic_sha256": "14171fc33042a3d75b0326d9de3d5967749b9af53a5323c55d80d2929974d6c5"
+        },
+        {
+          "actual_fills": 4,
+          "expected_nav": 992.0,
+          "facade_sha256": "5848fde2249f1988a15f078f2e5a74e55d09468c192fd6a63285e6d6dd31dd7c",
+          "family": "funding",
+          "nav": 992.0,
+          "same_request_generic_sha256": "5848fde2249f1988a15f078f2e5a74e55d09468c192fd6a63285e6d6dd31dd7c"
+        },
+        {
+          "actual_fills": 4,
+          "expected_nav": 988.0,
+          "facade_sha256": "21da1c28b9af8e6705b39d6e9d8b2d2e4ce1b33784ba3bc4ebe2b18fb9d96a66",
+          "family": "spot_perp_cash_carry",
+          "nav": 988.0,
+          "same_request_generic_sha256": "21da1c28b9af8e6705b39d6e9d8b2d2e4ce1b33784ba3bc4ebe2b18fb9d96a66"
+        },
+        {
+          "actual_fills": 4,
+          "expected_nav": 1007.0,
+          "facade_sha256": "6e74f3d91ea26f06ef4802f9e460ba4fb7f095b8db17b290aa06179db96e52ce",
+          "family": "calendar_spread",
+          "nav": 1007.0,
+          "same_request_generic_sha256": "6e74f3d91ea26f06ef4802f9e460ba4fb7f095b8db17b290aa06179db96e52ce"
+        },
+        {
+          "actual_fills": 2,
+          "expected_nav": 149.2,
+          "facade_sha256": "eda9b98b338a28615a2769be2cd756885d86aecce70f61f4894befc1df8383a7",
+          "family": "index_basket",
+          "nav": 149.2,
+          "same_request_generic_sha256": "eda9b98b338a28615a2769be2cd756885d86aecce70f61f4894befc1df8383a7"
+        },
+        {
+          "actual_fills": 5,
+          "expected_nav": 1045.846,
+          "facade_sha256": "64ba609fceaf7fa03300bcdb07742b141816243be94451fe25c4a4bd1087c1b2",
+          "family": "receipt_debt_hedge",
+          "nav": 1045.846,
+          "same_request_generic_sha256": "64ba609fceaf7fa03300bcdb07742b141816243be94451fe25c4a4bd1087c1b2"
+        },
+        {
+          "actual_fills": 2,
+          "expected_nav": 999.8,
+          "facade_sha256": "44f00ee0314ee49b078dbce992d52aa43e88069248bb600446b19cffe7570ad4",
+          "family": "european_options_hedge",
+          "nav": 999.8,
+          "same_request_generic_sha256": "44f00ee0314ee49b078dbce992d52aa43e88069248bb600446b19cffe7570ad4"
+        },
+        {
+          "actual_fills": 3,
+          "expected_nav": 97.0299,
+          "facade_sha256": "fd62960399081fea0a76893aa304e0f7f3f082ac0c648559047ad1ec3b92c8ec",
+          "family": "triangular",
+          "nav": 97.0299,
+          "same_request_generic_sha256": "fd62960399081fea0a76893aa304e0f7f3f082ac0c648559047ad1ec3b92c8ec"
+        },
+        {
+          "actual_fills": 2,
+          "expected_nav": 1199.96,
+          "facade_sha256": "56dc54d56a11bcfef05cc8c9c451c88e07ff1d5f82097b61969a3408e80dc26a",
+          "family": "cross_exchange",
+          "nav": 1199.96,
+          "same_request_generic_sha256": "56dc54d56a11bcfef05cc8c9c451c88e07ff1d5f82097b61969a3408e80dc26a"
+        },
+        {
+          "decisions": [
+            [
+              6,
+              0,
+              null
+            ],
+            [
+              8,
+              0,
+              null
+            ],
+            [
+              8,
+              0,
+              [
+                4,
+                7,
+                8,
+                -2
+              ]
+            ],
+            [
+              10,
+              3,
+              [
+                4,
+                7,
+                8,
+                -2
+              ]
+            ],
+            [
+              10,
+              3,
+              [
+                4,
+                7,
+                8,
+                -2
+              ]
+            ],
+            [
+              12,
+              3,
+              [
+                4,
+                7,
+                8,
+                -2
+              ]
+            ],
+            [
+              20,
+              3,
+              [
+                4,
+                7,
+                8,
+                -2
+              ]
+            ],
+            [
+              35,
+              3,
+              [
+                4,
+                7,
+                8,
+                -2
+              ]
+            ]
+          ],
+          "expected_nav": 997,
+          "family": "stat_arb_pair",
+          "financial_sha256": "93cca6a06fe57a3e2ea64242b9bfa0ded04f4e1e6b5f4e26f8b073fe1ca84a69",
+          "nav": 997.0,
+          "position_lots": [
+            3,
+            -6
+          ]
+        }
+      ],
+      "guard": {
+        "path": ".maturin/q121-16/attempt-001/installed-sdist-families/receipt.json",
+        "sha256": "db808f7d501b2ab1f3a9b67a6ebb6bec7c1880614e091105f98679461c722964"
+      },
+      "module_origins_checked": 218,
+      "proof": {
+        "path": ".maturin/q121-16/attempt-001/installed-sdist-families.json",
+        "sha256": "5fc5d2ca0a0813470ac24bfaa56ec0fc3ae6d924198a807f17c9594fababd21b"
+      }
+    },
+    "wheel": {
+      "families": [
+        {
+          "actual_fills": 4,
+          "expected_nav": 991.8,
+          "facade_sha256": "14171fc33042a3d75b0326d9de3d5967749b9af53a5323c55d80d2929974d6c5",
+          "family": "basis",
+          "nav": 991.8,
+          "same_request_generic_sha256": "14171fc33042a3d75b0326d9de3d5967749b9af53a5323c55d80d2929974d6c5"
+        },
+        {
+          "actual_fills": 4,
+          "expected_nav": 992.0,
+          "facade_sha256": "5848fde2249f1988a15f078f2e5a74e55d09468c192fd6a63285e6d6dd31dd7c",
+          "family": "funding",
+          "nav": 992.0,
+          "same_request_generic_sha256": "5848fde2249f1988a15f078f2e5a74e55d09468c192fd6a63285e6d6dd31dd7c"
+        },
+        {
+          "actual_fills": 4,
+          "expected_nav": 988.0,
+          "facade_sha256": "21da1c28b9af8e6705b39d6e9d8b2d2e4ce1b33784ba3bc4ebe2b18fb9d96a66",
+          "family": "spot_perp_cash_carry",
+          "nav": 988.0,
+          "same_request_generic_sha256": "21da1c28b9af8e6705b39d6e9d8b2d2e4ce1b33784ba3bc4ebe2b18fb9d96a66"
+        },
+        {
+          "actual_fills": 4,
+          "expected_nav": 1007.0,
+          "facade_sha256": "6e74f3d91ea26f06ef4802f9e460ba4fb7f095b8db17b290aa06179db96e52ce",
+          "family": "calendar_spread",
+          "nav": 1007.0,
+          "same_request_generic_sha256": "6e74f3d91ea26f06ef4802f9e460ba4fb7f095b8db17b290aa06179db96e52ce"
+        },
+        {
+          "actual_fills": 2,
+          "expected_nav": 149.2,
+          "facade_sha256": "eda9b98b338a28615a2769be2cd756885d86aecce70f61f4894befc1df8383a7",
+          "family": "index_basket",
+          "nav": 149.2,
+          "same_request_generic_sha256": "eda9b98b338a28615a2769be2cd756885d86aecce70f61f4894befc1df8383a7"
+        },
+        {
+          "actual_fills": 5,
+          "expected_nav": 1045.846,
+          "facade_sha256": "64ba609fceaf7fa03300bcdb07742b141816243be94451fe25c4a4bd1087c1b2",
+          "family": "receipt_debt_hedge",
+          "nav": 1045.846,
+          "same_request_generic_sha256": "64ba609fceaf7fa03300bcdb07742b141816243be94451fe25c4a4bd1087c1b2"
+        },
+        {
+          "actual_fills": 2,
+          "expected_nav": 999.8,
+          "facade_sha256": "44f00ee0314ee49b078dbce992d52aa43e88069248bb600446b19cffe7570ad4",
+          "family": "european_options_hedge",
+          "nav": 999.8,
+          "same_request_generic_sha256": "44f00ee0314ee49b078dbce992d52aa43e88069248bb600446b19cffe7570ad4"
+        },
+        {
+          "actual_fills": 3,
+          "expected_nav": 97.0299,
+          "facade_sha256": "fd62960399081fea0a76893aa304e0f7f3f082ac0c648559047ad1ec3b92c8ec",
+          "family": "triangular",
+          "nav": 97.0299,
+          "same_request_generic_sha256": "fd62960399081fea0a76893aa304e0f7f3f082ac0c648559047ad1ec3b92c8ec"
+        },
+        {
+          "actual_fills": 2,
+          "expected_nav": 1199.96,
+          "facade_sha256": "56dc54d56a11bcfef05cc8c9c451c88e07ff1d5f82097b61969a3408e80dc26a",
+          "family": "cross_exchange",
+          "nav": 1199.96,
+          "same_request_generic_sha256": "56dc54d56a11bcfef05cc8c9c451c88e07ff1d5f82097b61969a3408e80dc26a"
+        },
+        {
+          "decisions": [
+            [
+              6,
+              0,
+              null
+            ],
+            [
+              8,
+              0,
+              null
+            ],
+            [
+              8,
+              0,
+              [
+                4,
+                7,
+                8,
+                -2
+              ]
+            ],
+            [
+              10,
+              3,
+              [
+                4,
+                7,
+                8,
+                -2
+              ]
+            ],
+            [
+              10,
+              3,
+              [
+                4,
+                7,
+                8,
+                -2
+              ]
+            ],
+            [
+              12,
+              3,
+              [
+                4,
+                7,
+                8,
+                -2
+              ]
+            ],
+            [
+              20,
+              3,
+              [
+                4,
+                7,
+                8,
+                -2
+              ]
+            ],
+            [
+              35,
+              3,
+              [
+                4,
+                7,
+                8,
+                -2
+              ]
+            ]
+          ],
+          "expected_nav": 997,
+          "family": "stat_arb_pair",
+          "financial_sha256": "93cca6a06fe57a3e2ea64242b9bfa0ded04f4e1e6b5f4e26f8b073fe1ca84a69",
+          "nav": 997.0,
+          "position_lots": [
+            3,
+            -6
+          ]
+        }
+      ],
+      "guard": {
+        "path": ".maturin/q121-16/attempt-001/installed-wheel-families/receipt.json",
+        "sha256": "2543208a0144a0793e7b3163c236592eeb3c0d489de01328dd2e3ea9aa34f3ab"
+      },
+      "module_origins_checked": 218,
+      "proof": {
+        "path": ".maturin/q121-16/attempt-001/installed-wheel-families.json",
+        "sha256": "3933b6981eb2b950de8be5b4840a90457d1fde9330de8a13641b18b5357990c6"
+      }
+    }
+  },
+  "explicit_limits": {
+    "arbitrary_python_full_wfo_resume": {
+      "status": "NOT_CLAIMED",
+      "supported_slice": "registered sampler/checkpoint and in-process state only"
+    },
+    "canonical_native_envelope": {
+      "actual_financial_transport": "run_financial_account_v1 plus independent component schemas",
+      "guard": "SCHEMA_HANDSHAKE_REQUIRED",
+      "status": "NOT_SUPPORTED_GUARD_QUALIFIED"
+    },
+    "distinct_pluggable_impact_model": {
+      "status": "NOT_QUALIFIED_NO_PUBLIC_PROFILE",
+      "supported_slice": "walked-book limit and separate fees"
+    },
+    "external_recorded_report_injection": {
+      "status": "RUST_CORE_RECORDED_CONTRACT_QUALIFIED_NOT_PUBLIC_PYTHON_INJECTION"
+    },
+    "native_currency_financial_wfo": {
+      "guard": "WFO_NATIVE_CURRENCY_UNSUPPORTED",
+      "status": "OWNER_APPROVED_NOT_SUPPORTED"
+    }
+  },
+  "installed_artifacts": {
+    "path": "docs/upgrades/q121-16/installed_artifact_receipts.json",
+    "sha256": "4c104521a9b62bcf234d0fdd5540b75b2d181c1b25d55dc09b5ab5c272e24e6f"
+  },
+  "observed_retained_slice": {
+    "not_claimed": [
+      "issue-family observed packs",
+      "exact hidden queue",
+      "live hypothetical fills",
+      "all sizes/regimes",
+      "empirical queue/impact/latency calibration"
+    ],
+    "same_slice_reuse_not_independent_evidence": true,
+    "source": "docs/upgrades/q121-09/observed_mini_slice_qualification.json",
+    "status": "RETAINED_ONE_BOUNDED_ETHUSDT_DISPLAYED_SPOT_TAKER_SLICE"
+  },
+  "pair": {
+    "core": "1.2.1",
+    "native": "0.4.4"
+  },
+  "performance": {
+    "current_installed_timing": "DESCRIPTIVE_SMOKE_NOT_SPEEDUP",
+    "original_gates_preserved": true,
+    "prior_q12115_inconclusive": 27,
+    "prior_q12115_pass": 7
+  },
+  "publication": "NOT_AUTHORIZED",
+  "remote_matrix": "Ubuntu22.04/24.04 x CPython3.11/3.12/3.13 NOT_RUN_NOT_AUTHORIZED",
+  "schema": "quantbt.q12116.release_capabilities.v1",
+  "source": {
+    "baseline": "0128b04",
+    "changed_members": {
+      "rust/Cargo.lock": {
+        "after": "78021634003f2cd183545775238aa880ca0db643597a5c17de2d02052fb0f5d9",
+        "before": "7486accbda79ef28dce12f853ba461a9c7900c1ae34cb794e9825b287b01f5ba"
+      },
+      "rust/crates/quantbt-domain/src/generated_product_contracts.rs": {
+        "after": "f624b0ad289a32a1f599ebc083f62ec72ef878747e8577766a0f5be5e65118fc",
+        "before": "272881d7c6a8a4fc8e48ac85c96e5cbcfb72f7047f747c492d6b74c82de38c50"
+      },
+      "rust/native_event/Cargo.toml": {
+        "after": "65d32578545f66cc708bc1c2782e069920587df6d99d6385a75b71a5aec513df",
+        "before": "9b51ebe5c2230347624ba4e6fe9d3112d6d4ff6f409a9673e382297dee795b14"
+      },
+      "rust/native_event/pyproject.toml": {
+        "after": "0580820b8607ecda0bd11bbe2750c055c239ff7d8ba942bb6916a66fe779e03c",
+        "before": "cf3042e0dabe0b1a3866d491a667466537e722d4fa9291300330a940fedbd0a7"
+      },
+      "src/quantbt/__init__.py": {
+        "after": "e9a61266d8935cde3538754a60fca5292ee8a5bed54fac340b4d3dbbb042e25e",
+        "before": "467d5bd3e1d7bcf3cd8b2f5ca1a34e41fe4d8e9f5f3e70ce27fce12556a41623"
+      },
+      "src/quantbt/core/generated_product_contracts.py": {
+        "after": "0860c824a968774495c82d2e36e0a5e083fdf59354900034d47fcfed2489e777",
+        "before": "4e80d105ab50a5bb323ae7663d509f9304502d3f71336aaf65e0ba2a5ac9c7ee"
+      },
+      "src/quantbt/metrics/reporting/flow_units.py": {
+        "after": "8acdab73a3c4f800e3f99c217bd804802f0c9357092af7013bb65a90f2e8dc2f",
+        "before": "53a443738689d0816986d6ec870c6f4622c612687c76174ef7ebf444147920c8"
+      }
+    },
+    "financial_execution_source": "RAW_ACCOUNTING_BYTE_UNCHANGED; REPORTING_POSITIVE_QUOTIENT_UNDERFLOW_CORRECTION",
+    "historical_receipts": "RETAINED_NOT_RELABELED",
+    "historical_source_members_verified": 31,
+    "pair": {
+      "core": "1.2.1",
+      "native": "0.4.4"
+    },
+    "publication": "NOT_AUTHORIZED",
+    "schema": "quantbt.q12116.source_successor.v1",
+    "status": "PASS_NARROW_REPORTING_AND_VERSION_ENVELOPE"
+  },
+  "status": "LOCAL_CANDIDATE_SCOPED_WAITING_OWNER_REVIEW",
+  "three_axis_policy": "Conformance, observed integration and model calibration are independent; named tuple proof is not every profile"
+}

@@ -1,0 +1,57 @@
+{
+  "ACC01_ACC12": "Actual hashes and310 distinct IDs joined; owner scoped acceptance remains distinct from count inflation",
+  "manifests": {
+    "acceptance_coverage_matrix": {
+      "final": {
+        "path": "docs/upgrades/q121-16/final_coverage_overlay.json",
+        "sha256": "c4cb6cc1822e5a74c0175526ff643b27eb1e1b40d98d15aca959fd8cf1514693"
+      },
+      "snapshot": {
+        "path": "docs/upgrades/q121-16/acceptance_closure_v1_4.json",
+        "sha256": "4f6841b27b9226c1b25ba478895b28390523edb658d3791f1d975a503763b933"
+      }
+    },
+    "acceptance_data_manifest": {
+      "final": "final_coverage_overlay.json; installed artifact consumer source hashes",
+      "snapshot": {
+        "path": "docs/upgrades/q121-16/acceptance_data_manifest.json",
+        "sha256": "8a7d0ae63f9ad19392ef94872c8dcc781b521de7c30ef27451f7611ffa6ae7d5"
+      }
+    },
+    "certification_scope_matrix": {
+      "final": {
+        "path": "docs/upgrades/q121-16/release_capability_matrix.json",
+        "sha256": "7df197406dbfe1c099aa8f9dc96e8a95fc0d9ebadfad4b2bdce23a419c81de6d"
+      },
+      "snapshot": {
+        "path": "docs/upgrades/q121-16/certification_scope_matrix.json",
+        "sha256": "9c0621d6cc423b1fca375a86fbb37bb30caa6f3263178e7880e1e9fab19b3a38"
+      }
+    },
+    "real_strategy_pilot_registry": {
+      "final": {
+        "path": "docs/upgrades/q121-16/documentation_example_results.json",
+        "sha256": "c84bb6d4b3d4ca46969252f0d2dccb4e8b59ea8c7ecfcc251015b48e2701e39f"
+      },
+      "private_alpha_runs": 0,
+      "snapshot": {
+        "path": "docs/upgrades/q121-16/real_strategy_pilot_registry.json",
+        "sha256": "96a96925be19fe6289d8cc8cedf513cc6b2bf624507683995804074363a59ad8"
+      }
+    },
+    "test_execution_plan": {
+      "actual": {
+        "path": "docs/upgrades/q121-16/full_test_and_mutation_index.json",
+        "sha256": "630b39844e49109a7b35b99518d7095f0ff12d592b5a53498d43f91678fe2aed"
+      },
+      "plan": {
+        "path": "docs/upgrades/q121-16/test_execution_plan.json",
+        "sha256": "e76deefa37eafb641ef066aa29e8f4923d1c04934497401210c657424a953f47"
+      }
+    }
+  },
+  "preservation": "All frozen baseline manifests and intermediate evidence snapshots remain unchanged",
+  "remote_public": "NOT_RUN_NOT_AUTHORIZED",
+  "schema": "quantbt.q12116.five_manifests.v1",
+  "status": "CURRENT_LOCAL_EVIDENCE_JOIN_NOT_UNIVERSAL_ACCEPTANCE"
+}

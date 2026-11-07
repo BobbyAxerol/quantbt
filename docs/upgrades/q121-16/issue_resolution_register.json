@@ -1,0 +1,2052 @@
+{
+  "schema": "quantbt.q12116.issue_resolution_review.v1",
+  "status": "BOUNDED_SOURCE_EVIDENCE_REVIEW_COMPLETE; LOCAL_CANDIDATE_HANDOFF_NOT_CERTIFIED",
+  "review_scope": {
+    "repository_root": "/root/bobby/pool_alpha/quantbt",
+    "authorized_by": "Current owner request: Q121-16 approved LOCAL; this delegate may create only review_scope.md and issue_resolution_register.json.",
+    "write_allowlist": [
+      "docs/upgrades/q121-16/review_scope.md",
+      "docs/upgrades/q121-16/issue_resolution_register.json"
+    ],
+    "tests_executed": 0,
+    "builds_executed": 0,
+    "project_imports": 0,
+    "network_used": false,
+    "commit_created": false,
+    "method": "Local source/test-definition reads, retained command/JUnit/report inspection, JSON inventory, and read-only SHA-256 comparisons. Existing tests are not execution receipts; historical receipt scope is not final-candidate scope.",
+    "parent_activity": "Parent is preparing exact core1.2.1/native0.4.4 builds. Owner says version/generated-registry updates do not change economic behavior. Concurrent parent edits are preserved.",
+    "prohibited_actions": [
+      "rewrite prior receipts",
+      "edit README/CHANGELOG/plan/source",
+      "tests/builds by this delegate",
+      "remote qualification",
+      "CI/push/merge/tag/publish",
+      "private-alpha studies",
+      "issue closure"
+    ]
+  },
+  "authority": {
+    "reference_ids": [
+      "agents",
+      "plan",
+      "guide",
+      "companion",
+      "registration",
+      "phase16_plan"
+    ],
+    "guide_sections": [
+      "Q121-16.A-I",
+      "20.9-20.11",
+      "22",
+      "28",
+      "33",
+      "34",
+      "35.8",
+      "36",
+      "37-44"
+    ],
+    "precedence": "Current scoped owner instructions; V1.4 chapters37-44; nonconflicting chapters29-36; chapters1-28.",
+    "guide_reference_arithmetic": "32 PASS_REFERENCE_ONLY in chapter44.3 is not QuantBT engine acceptance or market execution.",
+    "owner_dispositions": [
+      {
+        "subject": "Q121-15",
+        "status": "OWNER_ACCEPTED_SCOPED_HANDOFF",
+        "source": "Current owner message and registration",
+        "retained_performance": {
+          "pass": 7,
+          "inconclusive": 27
+        },
+        "meaning": "No conversion of INCONCLUSIVE, failed, skipped or deselected receipts to PASS. Not a statistical/performance PASS."
+      },
+      {
+        "subject": "Q121-16",
+        "status": "OWNER_APPROVED_LOCAL",
+        "pair": {
+          "core": "1.2.1",
+          "native": "0.4.4"
+        },
+        "local_scope": "CPython3.12 Linux x86_64 only; exact builds/installed proof owned by parent."
+      },
+      {
+        "subject": "native-currency financial-request WFO",
+        "status": "OWNER_APPROVED_NOT_SUPPORTED",
+        "guard": "WFO_NATIVE_CURRENCY_UNSUPPORTED",
+        "reference_ids": [
+          "registration",
+          "phase15_capabilities",
+          "wfo_guard",
+          "test_wfo"
+        ]
+      }
+    ]
+  },
+  "source_snapshot": {
+    "captured_utc": "2026-11-07T13:55:50.043Z",
+    "review_entry_head": "0128b0417b3e790777810edd5834592564c7a8e0",
+    "observed_head": "3aef56a87e87943537351a266bd52f5eed19c253",
+    "branch": "feat/v1.2.1-economics-apf",
+    "consistency": "Read-only, non-atomic snapshot while parent updates candidate. Per-path SHA-256 pins below identify reviewed bytes; HEAD alone is not a clean-candidate certificate.",
+    "preexisting_or_concurrent_status": [
+      " M CHANGELOG.md",
+      " M README.md",
+      " M contracts/generated_product_manifest.json",
+      " M contracts/native_event_product_registry.json",
+      " M docs/contracts/generated_product_compatibility.md",
+      " M pyproject.toml",
+      " M rust/Cargo.lock",
+      " M rust/crates/quantbt-domain/src/generated_product_contracts.rs",
+      " M rust/native_event/Cargo.toml",
+      " M rust/native_event/pyproject.toml",
+      " M src/quantbt/__init__.py",
+      " M src/quantbt/core/generated_product_contracts.py",
+      " M tests/corpus/generated/product_contract_cases.json",
+      " M tools/q121_runtime/pytest_runner.py",
+      " M tools/q121_runtime/qualify.py",
+      " M upgrade/implement.md",
+      " M uv.lock",
+      "?? tests/q12116/"
+    ],
+    "registry_versions": {
+      "core_package": {
+        "distribution": "quantbt-engine",
+        "version": "1.2.1",
+        "python_requires": ">=3.11,<3.14"
+      },
+      "native_package": {
+        "distribution": "quantbt-native",
+        "version": "0.4.4",
+        "published": false,
+        "release_policy": "qms_r03_prepared_only_manylinux_x86_64_cpython_311_313"
+      },
+      "native_protocol": {
+        "minimum": 1,
+        "maximum": 1
+      },
+      "command_abi": {
+        "current": "full-command-v1",
+        "accepted": [
+          "full-command-v1"
+        ]
+      },
+      "result_abi": {
+        "current": "native-event-result-v1",
+        "accepted": [
+          "native-event-result-v1"
+        ]
+      },
+      "trace_schema": {
+        "current": "canonical-execution-trace-v1",
+        "readable_release_lines": 2
+      },
+      "strategy_ir": {
+        "current": "native-strategy-ir-v1",
+        "accepted": [
+          "native-strategy-ir-v1"
+        ]
+      },
+      "capability_descriptor": {
+        "current": "workload-capability-v1"
+      }
+    },
+    "declared_pair_status": "LOCAL_CANDIDATE_METADATA_UPDATED; NOT_PUBLISHED_OR_INSTALLED_CERTIFIED",
+    "historical_private_native": {
+      "files": {
+        "_quantbt_native/__init__.py": "0f126297d1089905c778923e8b3afa883aa815b2a5e5b7ef208185d66bf9a1f9",
+        "_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so": "c8c298b6a927aae3d390a1397c9521fdda0a7de8ef95076590e309344b380d59"
+      },
+      "schema": "quantbt.q12115.native_candidate.v1",
+      "scope": "LOCAL_SOURCE_CANDIDATE_NOT_RELEASE_VERSION_OR_WHEEL_CERTIFICATION",
+      "site_packages_modified": false,
+      "source_matched_reuse": null,
+      "wheel": ".maturin/q121-15/attempt-001/native-wheel-v2/quantbt_native-0.4.3-cp312-cp312-manylinux_2_34_x86_64.whl",
+      "wheel_sha256": "8dedbb1051c03a45d963a888eddf4f0a4f449e41a137fca05db4e3f6199b4f6c"
+    },
+    "source_comparison": {
+      "narrow_scope_members": 31,
+      "narrow_scope_mismatches": [],
+      "public5_selected_entries": 1427,
+      "public5_mismatches": [
+        {
+          "path": "pyproject.toml",
+          "receipt_sha256": "9874eaa94b46776ef818c5c6ae1f71b39db1805dfaa354cedb90e1401f85b18f",
+          "current_sha256": "53079d65a14039a2cf7c2cec65fea817146c6d4940f657b83f6016131b00d404"
+        },
+        {
+          "path": "rust/Cargo.lock",
+          "receipt_sha256": "7486accbda79ef28dce12f853ba461a9c7900c1ae34cb794e9825b287b01f5ba",
+          "current_sha256": "78021634003f2cd183545775238aa880ca0db643597a5c17de2d02052fb0f5d9"
+        },
+        {
+          "path": "rust/crates/quantbt-domain/src/generated_product_contracts.rs",
+          "receipt_sha256": "272881d7c6a8a4fc8e48ac85c96e5cbcfb72f7047f747c492d6b74c82de38c50",
+          "current_sha256": "f624b0ad289a32a1f599ebc083f62ec72ef878747e8577766a0f5be5e65118fc"
+        },
+        {
+          "path": "rust/native_event/Cargo.toml",
+          "receipt_sha256": "9b51ebe5c2230347624ba4e6fe9d3112d6d4ff6f409a9673e382297dee795b14",
+          "current_sha256": "65d32578545f66cc708bc1c2782e069920587df6d99d6385a75b71a5aec513df"
+        },
+        {
+          "path": "rust/native_event/pyproject.toml",
+          "receipt_sha256": "cf3042e0dabe0b1a3866d491a667466537e722d4fa9291300330a940fedbd0a7",
+          "current_sha256": "0580820b8607ecda0bd11bbe2750c055c239ff7d8ba942bb6916a66fe779e03c"
+        },
+        {
+          "path": "src/quantbt/__init__.py",
+          "receipt_sha256": "467d5bd3e1d7bcf3cd8b2f5ca1a34e41fe4d8e9f5f3e70ce27fce12556a41623",
+          "current_sha256": "e9a61266d8935cde3538754a60fca5292ee8a5bed54fac340b4d3dbbb042e25e"
+        },
+        {
+          "path": "src/quantbt/core/generated_product_contracts.py",
+          "receipt_sha256": "4e80d105ab50a5bb323ae7663d509f9304502d3f71336aaf65e0ba2a5ac9c7ee",
+          "current_sha256": "0860c824a968774495c82d2e36e0a5e083fdf59354900034d47fcfed2489e777"
+        },
+        {
+          "path": "tests/corpus/generated/product_contract_cases.json",
+          "receipt_sha256": "12d4c6cb5de77839760a75efd52a23209a4db04f931c0c2525e3c03429d0f6b9",
+          "current_sha256": "6d02c8a4455d60c22b64a07ab524b2fd256079872036d08816049ea1505ae929"
+        },
+        {
+          "path": "tests/q12115/test_closeout_evidence.py",
+          "receipt_sha256": "27e9288381c46010f51f1e6ac85c5cee75562a8839676ab7c7118249531cdbcf",
+          "current_sha256": "9ea25052328a8e5a1a9cc26292731c9cf890cd393776a7e77c12771d744d2213"
+        }
+      ]
+    },
+    "comparison_interpretation": "All31 narrow Q12115 production-scope members match. Nine selected old public5 source/test/build pins differ, including version/registry inputs and a terminal evidence test. This is dependency invalidation, not evidence of an economic regression. Parent must bind affected current source/build/consumer receipts; no blanket invalidation or full optimizer rerun is inferred. Later parent APF log-underflow correction is separately pinned in parent_execution_addendum; original nine-path comparison remains a timestamped observation, not the final full-source diff.",
+    "initial_mutable_authority_pins": {
+      "registration": {
+        "path": "docs/upgrades/q121-16/registration.md",
+        "sha256": "486c875540abc3a66bd430936f75a7225afe0662697d8ba5752f7f6fe3a174db"
+      },
+      "phase16_plan": {
+        "path": "docs/upgrades/q121-16/test_execution_plan.json",
+        "sha256": "e1814b8ea8ab52507d8159612b723e3bb2ec75d6a9323676c12a62d712a29365"
+      }
+    }
+  },
+  "status_rules": {
+    "axis_statuses": [
+      "NOT_RUN",
+      "PASS_WITHIN_SCOPE",
+      "FAIL",
+      "BLOCKED_DATA",
+      "NOT_APPLICABLE"
+    ],
+    "retained_pass": "PASS_WITHIN_SCOPE here means only the named retained fixture/contract at its captured source/private artifact. It does not qualify the changed public pair.",
+    "not_run": "No execution evidence for the stated lane, not a runtime failure or proof inputs do not exist.",
+    "blocked_data": "Use only for a claimed observed/profile lane lacking an admitted pack; not to block independent synthetic accounting work.",
+    "not_applicable": "Needs per-capability rationale; never a waiver for a mandatory supported route.",
+    "unsupported": "A tested rejection can establish guard conformance, not execution support. Owner-approved unsupported WFO is not a missing implementation to silently fill.",
+    "parity": "Financial, execution and policy parity are separate. Same terminal NAV is not full ledger, matching, policy or return-history parity.",
+    "counts": "310 requirement records, 96 work packages, parameterized cases and reused receipts are not independent market experiments or PASS counts."
+  },
+  "requirement_inventory": {
+    "reference_id": "baseline_coverage",
+    "declared_records": 310,
+    "actual_records": 310,
+    "unique_ids": 310,
+    "inherited_records": 230,
+    "supplemental_records": 80,
+    "work_packages": 96,
+    "ranges": {
+      "T": {
+        "first": "T01",
+        "last": "T80",
+        "records": 80
+      },
+      "I72": {
+        "first": "I72-01",
+        "last": "I72-22",
+        "records": 22
+      },
+      "API": {
+        "first": "API-01",
+        "last": "API-40",
+        "records": 40
+      },
+      "E121": {
+        "first": "E121-01",
+        "last": "E121-48",
+        "records": 48
+      },
+      "R121": {
+        "first": "R121-01",
+        "last": "R121-16",
+        "records": 16
+      },
+      "A121": {
+        "first": "A121-01",
+        "last": "A121-24",
+        "records": 24
+      },
+      "HDA": {
+        "first": "HDA-01",
+        "last": "HDA-16",
+        "records": 16
+      },
+      "LEG": {
+        "first": "LEG-01",
+        "last": "LEG-12",
+        "records": 12
+      },
+      "ATM": {
+        "first": "ATM-01",
+        "last": "ATM-12",
+        "records": 12
+      },
+      "CAU": {
+        "first": "CAU-01",
+        "last": "CAU-16",
+        "records": 16
+      },
+      "ECO": {
+        "first": "ECO-01",
+        "last": "ECO-12",
+        "records": 12
+      },
+      "ACC": {
+        "first": "ACC-01",
+        "last": "ACC-12",
+        "records": 12
+      }
+    },
+    "baseline_status_counts": {
+      "NOT_RUN": 310
+    },
+    "baseline_axes": "All310 frozen baseline rows have NOT_RUN on all three axes; mutation/review fields are not final closure. These are historical planning statuses, not a claim no successor tests ran.",
+    "direct_phase16_owner_binding_ids": [
+      "T73",
+      "T74",
+      "T75",
+      "T76",
+      "T77",
+      "T78",
+      "T79",
+      "T80",
+      "I72-01",
+      "I72-02",
+      "I72-03",
+      "I72-04",
+      "I72-05",
+      "I72-06",
+      "I72-07",
+      "I72-08",
+      "I72-09",
+      "I72-10",
+      "I72-11",
+      "I72-12",
+      "I72-13",
+      "I72-14",
+      "I72-15",
+      "I72-16",
+      "I72-17",
+      "I72-18",
+      "I72-19",
+      "I72-20",
+      "I72-21",
+      "I72-22",
+      "API-01",
+      "API-02",
+      "API-03",
+      "API-04",
+      "API-05",
+      "API-06",
+      "API-07",
+      "API-08",
+      "API-09",
+      "API-10",
+      "API-11",
+      "API-12",
+      "API-13",
+      "API-14",
+      "API-15",
+      "API-16",
+      "API-17",
+      "API-18",
+      "API-19",
+      "API-20",
+      "API-21",
+      "API-22",
+      "API-23",
+      "API-24",
+      "API-25",
+      "API-26",
+      "API-27",
+      "API-28",
+      "API-29",
+      "API-30",
+      "API-31",
+      "API-32",
+      "API-33",
+      "API-34",
+      "API-35",
+      "API-36",
+      "API-37",
+      "API-38",
+      "API-39",
+      "API-40",
+      "R121-01",
+      "R121-15",
+      "R121-16",
+      "A121-24",
+      "LEG-12",
+      "ATM-08",
+      "CAU-16",
+      "ECO-01",
+      "ECO-05",
+      "ECO-09",
+      "ECO-10",
+      "ECO-11",
+      "ECO-12",
+      "ACC-01",
+      "ACC-08",
+      "ACC-09",
+      "ACC-10",
+      "ACC-11",
+      "ACC-12"
+    ],
+    "direct_owner_binding_limit": "Baseline phase routing is not the complete applicability rule: guide16 requires all applicable inherited and supplemental records.",
+    "successor_maps": [
+      {
+        "reference_id": "phase02_coverage",
+        "rows": 12,
+        "meaning": "Boundary subsets, explicitly PARTIAL_OR_LATER_PHASE_NOT_FULL_PASS."
+      },
+      {
+        "reference_id": "phase12_coverage",
+        "rows": 6,
+        "row_kind": "work_packages",
+        "meaning": "Current generic family contract closure, not six guide-record or market certificates."
+      },
+      {
+        "reference_id": "phase13_coverage",
+        "rows": 52,
+        "meaning": "Read-only APF source scope; no new independent requirement records."
+      },
+      {
+        "reference_id": "phase14_coverage",
+        "rows": 51,
+        "meaning": "Local APF controls/replay mappings; no new independent requirement records."
+      },
+      {
+        "reference_id": "phase15_coverage",
+        "rows": 40,
+        "meaning": "Named source witnesses plus current_reconciliation H01-H08; old missing-witness rows remain historical."
+      }
+    ],
+    "final_310_join_status": "NOT_COMPLETE_IN_REVIEWED_EVIDENCE; parent must reconcile applicability, actual route/oracle, command/result, mutations, source/artifact/data pins and three axes per mandatory row.",
+    "complete_records_are_not_pass": true
+  },
+  "five_manifest_inventory": [
+    {
+      "name": "acceptance_data_manifest.json",
+      "baseline": "baseline_data",
+      "baseline_inventory": "Eight pack IDs: CORE/L2/CARRY/RECEIPT/NLEG/DATED/APF/SPARSE; planning/limited baseline controls, not eight observed certificates.",
+      "successors": [
+        "phase12_data",
+        "phase13_data",
+        "phase09_observed"
+      ],
+      "current": "Family16 synthetic packets; APF synthetic artifacts; one separate bounded ETHUSDT spot taker slice. No issue-specific observed family/APF archive admitted.",
+      "mandatory_gap": "Final candidate input/profile/opening-state/hash and allowed-claim overlay must resolve actual packets, not just baseline pack IDs.",
+      "requirements": [
+        "ACC-01",
+        "ACC-03",
+        "ACC-09",
+        "ACC-11",
+        "ECO-08"
+      ]
+    },
+    {
+      "name": "acceptance_coverage_matrix.json",
+      "baseline": "baseline_coverage",
+      "successors": [
+        "phase02_coverage",
+        "phase12_coverage",
+        "phase13_coverage",
+        "phase14_coverage",
+        "phase15_coverage"
+      ],
+      "current": "310 unique baseline records, all historical NOT_RUN; heterogeneous successor subsets require joining, not summing.",
+      "mandatory_gap": "No final all-applicable requirement-to-current-candidate evidence closure in the reviewed chain.",
+      "requirements": [
+        "ACC-01",
+        "ACC-09",
+        "ACC-11",
+        "ACC-12"
+      ]
+    },
+    {
+      "name": "real_strategy_pilot_registry.json",
+      "baseline": "baseline_pilots",
+      "successors": [
+        "phase12_pilots",
+        "phase13_pilots"
+      ],
+      "current": "Seven baseline controls; 10 declared generic family categories/16 current packets; APF read-only artifact pilot. Private alpha runs0. Generic policies exercise actual events, not user alpha.",
+      "mandatory_gap": "Measure required behaviors and link exact source/params/data/route/output for mandatory pilots; obtain explicit owner scope disposition where required real-use/observed pilots remain absent. Local-phase approval alone is not a waiver.",
+      "requirements": [
+        "ACC-10",
+        "LEG-12",
+        "ECO-01"
+      ]
+    },
+    {
+      "name": "test_execution_plan.json",
+      "baseline": "baseline_execution",
+      "successors": [
+        "phase12_execution",
+        "phase16_plan"
+      ],
+      "current": "Parent local plan freezes one owner/thread, 2GiB RSS, 4GiB scratch, 64MiB retained, 5GiB reserve, 900s command timeout. Registration is not a command receipt.",
+      "mandatory_gap": "Exact candidate commands/oracles/results/source/artifact pins, resource and cleanup receipts after final affected patch. This review runs none.",
+      "requirements": [
+        "ACC-01",
+        "ACC-08",
+        "ACC-11",
+        "R121-16"
+      ]
+    },
+    {
+      "name": "certification_scope_matrix.json",
+      "baseline": "baseline_scope",
+      "baseline_inventory": "16 capability rows, not final certificates.",
+      "successors": [
+        "phase12_scope",
+        "phase13_scope",
+        "phase14_scope",
+        "phase09_claims",
+        "phase15_capabilities"
+      ],
+      "current": "Separate contract, observed and calibration scopes exist by phase; installed-pair scope still pending.",
+      "mandatory_gap": "Final candidate capability/profile certificate must reconcile supported/guarded tuples and per-axis evidence; no global PASS.",
+      "requirements": [
+        "ACC-12",
+        "ECO-05",
+        "ECO-12"
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "id": "ISS68",
+      "number": 68,
+      "title": "Funding clock, entitlement and strict symbol binding",
+      "intake": {
+        "body_present": true,
+        "body_sha256": "6f8e3545ccb721c33abb85c69404e0dc29910b39b3f800d77133be148c686767",
+        "canonical_record_sha256": "720bcbaf01e3973214526610fdc541dce0c44185623bf3044afd5209226fadd5",
+        "comments_in_export": 0,
+        "number": 68,
+        "snapshot_state": "open"
+      },
+      "current_candidate_qualification": "NOT_RUN_IN_THIS_REVIEW; parent exact builds/consumers pending at snapshot",
+      "github_action": "NONE",
+      "disposition": "RETAINED_DECLARED_CONTRACT_FIX; FINAL_PAIR_PENDING",
+      "baseline": {
+        "reference": "baseline_issues",
+        "daily": "ALREADY_FIXED for fixed positions/constant-price daily vs hourly control; funding total6.",
+        "alias": "PRESENT: wrong alias accepted, valid funding-2 versus wrong alias0.",
+        "first_divergence": "NativeVectorizedBackend._funding_for_spec defaulted an absent enabled key to0."
+      },
+      "actual_public_routes": [
+        "QuantBTEndpoint.arbitrage('funding', legacy spec, backend='native_vectorized'/'native_event') strict binding",
+        "QuantBTEndpoint.portfolio with supported explicit funding inputs",
+        "QuantBTEndpoint.arbitrage('spot_perp_cash_carry', FamilyExecutionSpec, accounting_backend='native_currency_v1', backend='rust').simulate(financial_request=...)",
+        "QuantBTEndpoint.fill_replay(accounting_backend='native_currency_v1').simulate(financial_request=...) for recorded historical lots"
+      ],
+      "source_refs": [
+        "endpoint",
+        "family_runtime"
+      ],
+      "test_nodes": [
+        "tests/test_q12105_funding_clock.py::test_public_issue68_package_rejects_missing_enabled_binding",
+        "tests/test_q12105_funding_clock.py::test_public_explicit_events_are_once_only_across_reporting_clocks",
+        "tests/test_q12105_funding_clock.py::test_public_exact_events_use_actual_quantized_carried_quantity_before_rebalance",
+        "tests/families_q12112/test_public_families.py::test_unknown_extra_funding_alias_is_not_dropped",
+        "tests/families_q12112/test_late_entitlement.py::test_public_spot_perp_entitlement_published_after_exit_uses_actual_past_two",
+        "tests/families_q12112/test_late_entitlement.py::test_latest_known_revision_seals_lots_and_later_fill_correction_cannot_rewrite_funding"
+      ],
+      "retained_evidence_refs": [
+        "phase12_issues",
+        "phase12_qualification",
+        "phase12_receipt",
+        "phase12_xml",
+        "phase15_native",
+        "phase15_native_xml"
+      ],
+      "expected_actual": {
+        "historical_after_exit": {
+          "positions": "flat",
+          "fills": 4,
+          "nav_before": 991.8,
+          "nav_after": 992,
+          "entitled_lots": -2,
+          "payment_native_count": 20
+        },
+        "recorded_fill_nav": 1000.2
+      },
+      "first_divergence": {
+        "retained_new_scope": null,
+        "basis": "Exact native-lot/cashflow witnesses in retained source gates; not rerun here."
+      },
+      "axes": {
+        "contract_conformance": {
+          "status": "PASS_WITHIN_SCOPE",
+          "scope": "Strict identity, actual prior-lot entitlement, asynchronous cash posting, explicit-zero/missing distinction and declared reporting clocks.",
+          "provenance": "RETAINED_EXECUTION_NOT_A_NEW_RUN_OR_FINAL_PAIR_CERTIFICATE"
+        },
+        "observed_data_integration": {
+          "status": "NOT_RUN",
+          "scope": "No qualified issue-specific observed family/archive admitted in the reviewed chain."
+        },
+        "empirical_model_calibration": {
+          "status": "NOT_RUN",
+          "scope": "No issue-specific eligible venue/model calibration cohort or error certificate."
+        }
+      },
+      "limits": [
+        "Old Q12112 late-entitlement rejection blocker is superseded by late_entitlement_qualification; old partial receipt remains unchanged.",
+        "Arbitrary coarse-bar aggregation with changing exposure is not certified by fixed-lot daily equivalence.",
+        "Final versus estimated funding signal visibility is not a generic built-in forecast service.",
+        "Native-currency WFO remains unsupported, not implicitly qualified by funding source tests."
+      ],
+      "blockers": [
+        "M01",
+        "M02",
+        "M03",
+        "M05",
+        "M06"
+      ]
+    },
+    {
+      "id": "ISS69",
+      "number": 69,
+      "title": "Spot inventory, borrowing, native debt and repayment",
+      "intake": {
+        "body_present": true,
+        "body_sha256": "e6aa1d738d119db57199a48ee8156f73f74f796c8aa3045a5cbb823e3ecca806",
+        "canonical_record_sha256": "e736d33f63c4d150d101a63630ce99d783d808fd2ef3dfccb08f86e300dfb2b5",
+        "comments_in_export": 0,
+        "number": 69,
+        "snapshot_state": "open"
+      },
+      "current_candidate_qualification": "NOT_RUN_IN_THIS_REVIEW; parent exact builds/consumers pending at snapshot",
+      "github_action": "NONE",
+      "disposition": "LEGACY_PROXY_REJECTED; RETAINED_NATIVE_DEBT_CONFORMANCE; FINAL_PAIR_PENDING",
+      "baseline": {
+        "reference": "baseline_issues",
+        "status": "PRESENT",
+        "observed": "Spot short accepted without capacity; borrow0 and borrow0.365 both kept equity1000.",
+        "first_divergence": "SpotPerpCashCarrySpec lowered to linear quantities without native spot/debt postings."
+      },
+      "actual_public_routes": [
+        "QuantBTEndpoint.arbitrage('spot_perp_cash_carry', FamilyExecutionSpec, accounting_backend='native_currency_v1', backend='rust')",
+        "QuantBTEndpoint.portfolio(financial_family=..., accounting_backend='native_currency_v1', backend='rust') through the same native owner"
+      ],
+      "source_refs": [
+        "endpoint",
+        "family_runtime",
+        "legacy_spot_guard"
+      ],
+      "test_nodes": [
+        "tests/families_q12112/test_public_families.py::test_legacy_spot_credit_cannot_be_run_as_linear_pnl",
+        "tests/families_q12112/test_funding_calendar.py::test_w01_actual_spot_perp_cash_fees_funding_and_repayment",
+        "tests/families_q12112/test_funding_calendar.py::test_w01_flat_market_inventory_does_not_erase_debt_before_repayment",
+        "tests/families_q12112/test_public_families.py::test_existing_facades_execute_declared_family_on_same_financial_owner"
+      ],
+      "retained_evidence_refs": [
+        "phase12_qualification",
+        "phase12_coverage",
+        "phase12_packet_manifest",
+        "phase15_native"
+      ],
+      "expected_actual": {
+        "financed_spot_perp": {
+          "actual_fills": 4,
+          "terminal_nav": 988
+        },
+        "unfinanced_funding": {
+          "actual_fills": 4,
+          "terminal_nav": 992
+        },
+        "legacy_proxy_error": "ARBITRAGE_NATIVE_CURRENCY_REQUIRED"
+      },
+      "first_divergence": {
+        "retained_new_scope": null,
+        "basis": "Literal native balances/debt/repay and guard assertions in retained source gates."
+      },
+      "axes": {
+        "contract_conformance": {
+          "status": "PASS_WITHIN_SCOPE",
+          "scope": "Declared modeled borrowing, interest, capacity, surviving debt, actual spot/perp fills and repay on a shared native ledger.",
+          "provenance": "RETAINED_EXECUTION_NOT_A_NEW_RUN_OR_FINAL_PAIR_CERTIFICATE"
+        },
+        "observed_data_integration": {
+          "status": "NOT_RUN",
+          "scope": "No qualified issue-specific observed family/archive admitted in the reviewed chain."
+        },
+        "empirical_model_calibration": {
+          "status": "NOT_RUN",
+          "scope": "No issue-specific eligible venue/model calibration cohort or error certificate."
+        }
+      },
+      "limits": [
+        "No universal historical venue credit/margin profile or live borrow availability.",
+        "A flat inventory does not erase principal/interest/shortfall.",
+        "Legacy proxy rejection is guard success, not automatic translation of every old spot spec."
+      ],
+      "blockers": [
+        "M01",
+        "M02",
+        "M03",
+        "M06"
+      ]
+    },
+    {
+      "id": "ISS70",
+      "number": 70,
+      "title": "Executable triangular and N-leg net-output currency flow",
+      "intake": {
+        "body_present": true,
+        "body_sha256": "538fcd09420a2d13f39fcd779db6d830c5179bda3388c60cf082d8f3070c169a",
+        "canonical_record_sha256": "3534085a3b5ecae9e3e00a6dbe235e44ee17bc9159f155afde33c66454ae4f8b",
+        "comments_in_export": 0,
+        "number": 70,
+        "snapshot_state": "open"
+      },
+      "current_candidate_qualification": "NOT_RUN_IN_THIS_REVIEW; parent exact builds/consumers pending at snapshot",
+      "github_action": "NONE",
+      "disposition": "RETAINED_PUBLIC_MODELED_EXECUTION; NOT_VENUE_ATOMIC; FINAL_PAIR_PENDING",
+      "baseline": {
+        "reference": "baseline_issues",
+        "status": "PRESENT",
+        "first_divergence": "Schema-only triangular guard before actual executable currency cycle."
+      },
+      "actual_public_routes": [
+        "QuantBTEndpoint.arbitrage('triangular', FamilyExecutionSpec, accounting_backend='native_currency_v1', backend='rust').simulate(financial_request=...)",
+        "Four-currency/input-output-third-asset fee boundary controls use the generic portfolio facade through tests/families_q12112/support.py::run; they are not all triangular-facade witnesses."
+      ],
+      "source_refs": [
+        "endpoint",
+        "family_runtime",
+        "test_family_support"
+      ],
+      "test_nodes": [
+        "tests/families_q12112/test_triangle_venues.py::test_triangle_net_output_reuses_common_owner_through_arbitrage",
+        "tests/families_q12112/test_triangle_venues.py::test_independent_fraction_reference_preserves_fees_and_first_divergence",
+        "tests/families_q12112/test_triangle_venues.py::test_four_currency_cycle_posts_four_actual_net_outputs_with_rounding_dust",
+        "tests/families_q12112/test_triangle_venues.py::test_input_output_and_third_asset_fees_use_physical_currency",
+        "tests/families_q12112/test_triangle_venues.py::test_primary_fill_cannot_prefund_the_other_venue_instantly",
+        "tests/families_q12112/test_triangle_venues.py::test_transfer_requires_actual_finality_and_received_full_balance"
+      ],
+      "retained_evidence_refs": [
+        "phase12_issues",
+        "phase12_packet_manifest",
+        "phase12_receipt",
+        "phase15_native"
+      ],
+      "expected_actual": {
+        "full_cycle": {
+          "start_A": 100,
+          "received_B": 198,
+          "received_C": 588.06,
+          "terminal_A": 97.0299,
+          "actual_fills": 3
+        },
+        "partial_last_leg": {
+          "spendable_A": 49.5,
+          "remaining_C": 288.06,
+          "marked_NAV_A": 97.51,
+          "completion": "INCOMPLETE_A_ONLY_CYCLE"
+        },
+        "four_currency_control": {
+          "actual_fills": 4,
+          "terminal_A": 96.0596
+        }
+      },
+      "first_divergence": {
+        "retained_new_scope": null,
+        "basis": "Independent Fraction arithmetic plus actual native integer balances, not three PLACE commands alone."
+      },
+      "axes": {
+        "contract_conformance": {
+          "status": "PASS_WITHIN_SCOPE",
+          "scope": "Modeled actual net output, fees in physical currencies, dust, partials, venue partitions and transfer finality.",
+          "provenance": "RETAINED_EXECUTION_NOT_A_NEW_RUN_OR_FINAL_PAIR_CERTIFICATE"
+        },
+        "observed_data_integration": {
+          "status": "NOT_RUN",
+          "scope": "No qualified issue-specific observed family/archive admitted in the reviewed chain."
+        },
+        "empirical_model_calibration": {
+          "status": "NOT_RUN",
+          "scope": "No issue-specific eligible venue/model calibration cohort or error certificate."
+        }
+      },
+      "limits": [
+        "Four-currency/control facade scope must not be relabeled all-family LEG-12 parity.",
+        "SIM_ACCOUNT_TRANSACTION, VENUE_MATCHED_PACKAGE and SETTLEMENT_FINALITY are independent.",
+        "No cross-venue atomicity, observed native spread/RFQ access, exact queue or profitable-arbitrage claim."
+      ],
+      "blockers": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M06"
+      ]
+    },
+    {
+      "id": "ISS71A",
+      "number": 71,
+      "title": "Receipt/rebase/share exposure, debt and actual hedge lifecycle",
+      "intake": {
+        "body_present": true,
+        "body_sha256": "37b7a53362dafff7e4f73c17ff5274a4089d345bee695d578336cbfeba661b4f",
+        "canonical_record_sha256": "8cfc6d9591328a9010b204b4a5001bc49929b47981715ff83fd98ab0a458aed7",
+        "comments_in_export": 0,
+        "number": 71,
+        "snapshot_state": "open"
+      },
+      "current_candidate_qualification": "NOT_RUN_IN_THIS_REVIEW; parent exact builds/consumers pending at snapshot",
+      "github_action": "NONE",
+      "disposition": "RETAINED_GENERIC_RECEIPT_CONFORMANCE; PRIVATE_REPORTER_NOT_REPRODUCED",
+      "baseline": {
+        "reference": "baseline_issues",
+        "status": "DOC_GAP",
+        "first_divergence": "Linear fixed-quantity proxy had no generic receipt/debt/reward ledger; ratio1 to1.02 leaves delta0.02."
+      },
+      "actual_public_routes": [
+        "QuantBTEndpoint.arbitrage('receipt_debt_hedge', FamilyExecutionSpec, accounting_backend='native_currency_v1', backend='rust')",
+        "Generic portfolio native-currency facade for detailed boundary oracles; fill_replay for supplied financial facts"
+      ],
+      "source_refs": [
+        "endpoint",
+        "family_runtime",
+        "test_receipt"
+      ],
+      "test_nodes": [
+        "tests/families_q12112/test_receipt_options.py::test_receipt_hand_trace_preserves_full_debt_adjusted_exposure",
+        "tests/families_q12112/test_receipt_options.py::test_receipt_locked_redemption_partial_payment_is_not_spendable_claim",
+        "tests/families_q12112/test_receipt_options.py::test_receipt_registered_native_policy_pilot_matches_literal_actual_fills",
+        "tests/families_q12112/test_receipt_options.py::test_receipt_pilot_retention_and_symbol_keys_do_not_change_native_economics"
+      ],
+      "retained_evidence_refs": [
+        "phase12_issues",
+        "phase12_packet_manifest",
+        "phase12_qualification",
+        "phase15_native"
+      ],
+      "expected_actual": {
+        "forms": [
+          "distribution",
+          "rebase",
+          "share"
+        ],
+        "actual_fills": 5,
+        "fill_tape": [
+          [
+            5,
+            0,
+            200
+          ],
+          [
+            8,
+            1,
+            1000
+          ],
+          [
+            10,
+            2,
+            -200
+          ],
+          [
+            22,
+            2,
+            -100
+          ],
+          [
+            38,
+            2,
+            8
+          ]
+        ],
+        "terminal_nav": 1045.846,
+        "terminal_hedge_lots": -292,
+        "actual_residual": 0,
+        "account_flat": false,
+        "intermediate_delta": {
+          "at21": 1,
+          "at36": -0.08
+        },
+        "carry_rejected": 1
+      },
+      "first_divergence": {
+        "retained_new_scope": null,
+        "basis": "Literal frozen-state exposure, debt/claim balances and actual hedge/repay traces; scope does not reproduce private reporter economics."
+      },
+      "axes": {
+        "contract_conformance": {
+          "status": "PASS_WITHIN_SCOPE",
+          "scope": "Generic declared distribution/rebase/share, debt-adjusted exposure, actual hedge resize, delayed redemption/repayment and explicit shortfall.",
+          "provenance": "RETAINED_EXECUTION_NOT_A_NEW_RUN_OR_FINAL_PAIR_CERTIFICATE"
+        },
+        "observed_data_integration": {
+          "status": "NOT_RUN",
+          "scope": "No qualified issue-specific observed family/archive admitted in the reviewed chain."
+        },
+        "empirical_model_calibration": {
+          "status": "NOT_RUN",
+          "scope": "No issue-specific eligible venue/model calibration cohort or error certificate."
+        }
+      },
+      "private_scope": {
+        "private_reporter_scripts_read": false,
+        "private_alpha_runs": 0,
+        "BETH_ETH_issuer_or_observed_execution": "NOT_CERTIFIED",
+        "workaround": "Sweeping rewards into funding is not canonical receipt economics."
+      },
+      "limits": [
+        "No universal delta0 gate: whole economic assets/debt/claims, factors and numeraire matter.",
+        "Working/projected hedge commitments cannot remove actual filled exposure.",
+        "Package lifecycle complete is not account-flat, debt-free or risk-free."
+      ],
+      "blockers": [
+        "M01",
+        "M02",
+        "M03",
+        "M06"
+      ]
+    },
+    {
+      "id": "ISS71B",
+      "number": 71,
+      "title": "Coherent joint-path risk versus independent-extrema stress",
+      "intake": {
+        "body_present": true,
+        "body_sha256": "37b7a53362dafff7e4f73c17ff5274a4089d345bee695d578336cbfeba661b4f",
+        "canonical_record_sha256": "8cfc6d9591328a9010b204b4a5001bc49929b47981715ff83fd98ab0a458aed7",
+        "comments_in_export": 0,
+        "number": 71,
+        "snapshot_state": "open"
+      },
+      "current_candidate_qualification": "NOT_RUN_IN_THIS_REVIEW; parent exact builds/consumers pending at snapshot",
+      "github_action": "NONE",
+      "disposition": "RETAINED_SCENARIO_CONFORMANCE; NO_UNIVERSAL_REALIZED_LIQUIDATION_FIX_CLAIM",
+      "baseline": {
+        "reference": "baseline_issues",
+        "status": "PRESENT",
+        "first_divergence": "Independent long-low/short-high stress triggered liquidation before a coherent identical joint path.",
+        "observed": "Conservative OHLC convention, not proof of simultaneous observed prices."
+      },
+      "actual_public_routes": [
+        "Public native-currency portfolio/options family through declared joint scenario risk",
+        "Historical PortfolioBacktestEngine/native_portfolio conservative OHLC behavior remains a separate contract"
+      ],
+      "source_refs": [
+        "endpoint",
+        "test_joint",
+        "test_receipt"
+      ],
+      "test_nodes": [
+        "tests/risk_q12107/test_scenarios_and_paths.py::test_joint_opposites_cancel_common_path_but_not_independent_basis_shock",
+        "tests/families_q12112/test_receipt_options.py::test_joint_option_perp_risk_increases_when_actual_hedge_is_closed",
+        "tests/families_q12112/test_receipt_options.py::test_option_local_zero_delta_retains_nonzero_finite_shock_and_expiry_residual"
+      ],
+      "retained_evidence_refs": [
+        "phase07_joint",
+        "phase12_issues",
+        "phase12_qualification",
+        "phase15_boundaries",
+        "phase15_native"
+      ],
+      "expected_actual": {
+        "joint_fixed_state": {
+          "common_path_price_loss": 0,
+          "basis_shock_price_loss": 20,
+          "initial_margin_with_floor_addon": 32,
+          "maintenance_margin": 21
+        },
+        "integration": "Actual hedge close increases the declared joint scenario requirement; local delta0 can retain finite-shock/expiry risk."
+      },
+      "first_divergence": {
+        "retained_new_scope": null,
+        "basis": "Scenario model oracles, not an observed liquidation path or equivalence to every legacy OHLC route."
+      },
+      "axes": {
+        "contract_conformance": {
+          "status": "PASS_WITHIN_SCOPE",
+          "scope": "Declared coherent joint fixed-state and package-risk model with independent basis/option shocks.",
+          "provenance": "RETAINED_EXECUTION_NOT_A_NEW_RUN_OR_FINAL_PAIR_CERTIFICATE"
+        },
+        "observed_data_integration": {
+          "status": "NOT_RUN",
+          "scope": "No qualified issue-specific observed family/archive admitted in the reviewed chain."
+        },
+        "empirical_model_calibration": {
+          "status": "NOT_RUN",
+          "scope": "No issue-specific eligible venue/model calibration cohort or error certificate."
+        }
+      },
+      "limits": [
+        "Independent-extrema stress is not realized simultaneous loss.",
+        "No close-only workaround or disabled liquidation is certified.",
+        "Venue-exact PM, isolated liquidation, mark/tier calibration and private reporter reproduction remain unqualified."
+      ],
+      "blockers": [
+        "M01",
+        "M02",
+        "M03",
+        "M06"
+      ]
+    },
+    {
+      "id": "ISS72",
+      "number": 72,
+      "title": "Read-only APF dependence, contribution and execution audit",
+      "intake": {
+        "body_present": false,
+        "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "canonical_record_sha256": "784d5d0cbcad519dcff2bfe104cd989baddfe03a31ffe08264e9c238c3c39fcb",
+        "comments_in_export": 0,
+        "number": 72,
+        "snapshot_state": "open"
+      },
+      "current_candidate_qualification": "Parent42 independent source controls and corrected corev3 producer PASS; final-pair installed public consumers pending/not certified by this review.",
+      "github_action": "NONE",
+      "disposition": "RETAINED_PUBLIC_APF_SOURCE_SCOPE_IMPLEMENTED; FINAL_PAIR_AND_OBSERVED_ARCHIVES_PENDING",
+      "baseline": {
+        "reference": "baseline_issues",
+        "status": "DOC_GAP",
+        "first_divergence": "APF surface absent at baseline; existing diagnostics were not the proposed APF service.",
+        "intake_limit": "Original issue has body=null and no comments; detailed APF design is the owner's guide expansion, not quoted issue-body content."
+      },
+      "actual_public_routes": [
+        "quantbt.diagnostics.QuantBTDiagnostics.catalog/qualify/prepare_returns/apf",
+        "quantbt.diagnostics.apf.APF alias",
+        "DirectoryEvidenceSource / InMemoryEvidenceSource / ResolverEvidenceSource",
+        "python -m quantbt.diagnostics.apf (retained CLI command only, not run here)",
+        "APFResult and ResearchDecisionReport exports/plots; actual public native replay is explicit, never implicit APF execution"
+      ],
+      "source_refs": [
+        "apf_service",
+        "apf_sources",
+        "apf_cli",
+        "phase16_underflow_source"
+      ],
+      "test_nodes": [
+        "tests/apf_q12114/test_dependence.py::test_exact_clone_and_signed_negative_hedge_have_same_mi_ln_two",
+        "tests/apf_q12114/test_research.py::test_mixture_uses_simple_returns_and_existing_metric_authority",
+        "tests/apf_q12114/test_research.py::test_cash_dilution_is_not_candidate_edge",
+        "tests/apf_q12114/test_native_replay.py::test_actual_shared_liquidity_and_equal_total_capital_differ_from_independent_sleeves",
+        "tests/apf_q12114/test_native_replay.py::test_changed_capital_requires_fresh_reactive_policy_not_static_commands",
+        "tests/apf_q12114/test_review_regressions.py::test_raw_bridge_record_cannot_preserve_positive_claim_after_observed_identity_changes",
+        "tests/apf_q12114/test_review_regressions.py::test_terminal_bankruptcy_only_blocks_logs_not_solvent_simple_portfolio",
+        "tests/q12116/test_independent_returns.py::test_strictly_positive_nav_ratio_underflow_does_not_invent_bankruptcy"
+      ],
+      "retained_evidence_refs": [
+        "phase13_api",
+        "phase13_coverage",
+        "phase13_qualification",
+        "phase13_installed",
+        "phase14_coverage",
+        "phase14_qualification",
+        "phase14_receipt",
+        "phase14_cli",
+        "phase14_bridge",
+        "phase14_controls",
+        "phase14_oracles",
+        "phase15_public",
+        "phase15_reporting_failed",
+        "phase16_red",
+        "phase16_green",
+        "phase16_green_xml",
+        "phase16_core_build",
+        "phase16_artifacts"
+      ],
+      "expected_actual": {
+        "flow_unitization": {
+          "opening": 100,
+          "deposit": 50,
+          "closing": 165,
+          "TWR": 0.1,
+          "physical_funds_growth": 0.65
+        },
+        "negative_equity": {
+          "opening": 100,
+          "closing": -50,
+          "simple_return": -1.5,
+          "drawdown": 1.5,
+          "log_and_CAGR": "NULL_WITH_DOMAIN_REASON"
+        },
+        "equal_total_capital_replay": {
+          "capital": 10000,
+          "shared": {
+            "fills": 1,
+            "nav": 9900
+          },
+          "independent_sleeves": {
+            "fills": 2,
+            "summed_nav": 9800
+          }
+        },
+        "noise_controls": "Eight registered seeds731..738 remain INCONCLUSIVE, not an empirical universal error-rate certificate.",
+        "positive_NAV_quotient_underflow": {
+          "NAVs": [
+            1,
+            1e+200,
+            1e-200
+          ],
+          "expected_log": "log(1e-200)-log(1e200)",
+          "rounded_simple_return": -1,
+          "log_reason": null,
+          "parent_source_witness": "phase16_green"
+        }
+      },
+      "first_divergence": {
+        "retained_new_scope": null,
+        "basis": "Local APF numerical/source/bridge controls; supplied terminal NAV alone remains insufficient for full reconciliation."
+      },
+      "axes": {
+        "contract_conformance": {
+          "status": "PASS_WITHIN_SCOPE",
+          "scope": "Read-only canonical returns, exact flows/revisions, dependence/contribution controls, source roles and scoped explicit shared-account replay.",
+          "provenance": "RETAINED_EXECUTION_NOT_A_NEW_RUN_OR_FINAL_PAIR_CERTIFICATE"
+        },
+        "observed_data_integration": {
+          "status": "NOT_RUN",
+          "scope": "No qualified issue-specific observed family/archive admitted in the reviewed chain."
+        },
+        "empirical_model_calibration": {
+          "status": "NOT_RUN",
+          "scope": "No issue-specific eligible venue/model calibration cohort or error certificate."
+        }
+      },
+      "calibration_subscope": {
+        "archive_protocol": "NOT_APPLICABLE: deterministic read-only source protocol is not a queue/latency model.",
+        "research_estimators": "NOT_RUN for market/general error calibration; bounded synthetic null controls only."
+      },
+      "limits": [
+        "Q12113 installed-core-v3 is private metadata-version1.2.0 CPython3.12 core-only; native not imported; it does not qualify final1.2.1/0.4.4 or sdist installation.",
+        "Passing APF cases inside reporting-regression-current do not make its failed parent command PASS.",
+        "No fake sleeve NAV, weighted-log portfolio accounting, automatic best-run selection, score/allocation mutation, deployment or profitable-alpha claim.",
+        "Final installed folder/frame/CLI/notebook and renderer/export parity are still separate gates.",
+        "Later genuine positive-unit-NAV log-underflow correction invalidates earlier core/APF artifact proof; native and accounting methodology are unchanged. Corev3 production is not installed consumer qualification."
+      ],
+      "blockers": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M06",
+        "M07"
+      ]
+    },
+    {
+      "id": "ISS30",
+      "number": 30,
+      "title": "Closed native order-lifecycle regression context",
+      "intake": {
+        "body_present": true,
+        "body_sha256": "7a30e1922a18e68631508dd959308be364c44117e014205de43d69f088678ffb",
+        "canonical_record_sha256": "87b889f4d45503fc5634d1cc75fe7c5edbbabb8321dadfab84ef907dfabb18be",
+        "comments_in_export": 0,
+        "number": 30,
+        "snapshot_state": "closed"
+      },
+      "current_candidate_qualification": "NOT_RUN_IN_THIS_REVIEW; parent exact builds/consumers pending at snapshot",
+      "github_action": "NONE",
+      "disposition": "PRESERVE_CLOSED_SNAPSHOT; SELECTED_HISTORICAL_REGRESSION_EVIDENCE_ONLY",
+      "baseline": {
+        "reference": "baseline_lifecycle_receipt",
+        "status": "PASS_SELECTED_FOUR_CASES_AT_Q12101",
+        "first_divergence": null
+      },
+      "actual_public_routes": [
+        "QuantBTEndpoint.orders(backend='native_event', orders=..., engine_version='v2')",
+        "QuantBTEndpoint.native_event_strategy for legacy deterministic lifecycle; current Rust/native strategy route has its own contract"
+      ],
+      "source_refs": [
+        "endpoint",
+        "test_lifecycle",
+        "test_lifecycle_kernel"
+      ],
+      "test_nodes": [
+        "tests/test_phase30c_native_event_endpoint_lifecycle.py::test_endpoint_native_event_lifecycle_accepts_order_commands",
+        "tests/test_phase30c_native_event_endpoint_lifecycle.py::test_endpoint_orders_v2_converts_legacy_intents_to_lifecycle_place_commands",
+        "tests/test_phase30c_native_event_endpoint_lifecycle.py::test_endpoint_native_event_bracket_uses_parent_oco_lifecycle",
+        "tests/test_phase30c_native_event_endpoint_lifecycle.py::test_endpoint_orders_nautilus_accepts_order_commands_via_package_payload",
+        "tests/test_phase30b_native_event_lifecycle_kernel.py::test_event_v2_replace_cancels_old_slot_and_fills_replacement",
+        "tests/test_phase30b_native_event_lifecycle_kernel.py::test_event_v2_reduce_only_clips_to_existing_position_size"
+      ],
+      "retained_evidence_refs": [
+        "baseline_lifecycle_receipt",
+        "baseline_lifecycle_xml",
+        "phase15_native"
+      ],
+      "expected_actual": {
+        "historical_selected_cases": 4,
+        "failures": 0,
+        "deselected": 1,
+        "nautilus_case_scope": "Mocked package-payload adapter acceptance; not an external Nautilus differential run."
+      },
+      "first_divergence": {
+        "retained_selected_scope": null,
+        "current_complete_legacy_scope": "NOT_MEASURED_HERE"
+      },
+      "axes": {
+        "contract_conformance": {
+          "status": "PASS_WITHIN_SCOPE",
+          "scope": "Four historical public lifecycle/legacy conversion/parent-OCO/payload adapter cases only; modern native regression is a different source corpus.",
+          "provenance": "RETAINED_EXECUTION_NOT_A_NEW_RUN_OR_FINAL_PAIR_CERTIFICATE"
+        },
+        "observed_data_integration": {
+          "status": "NOT_RUN",
+          "scope": "No qualified issue-specific observed family/archive admitted in the reviewed chain."
+        },
+        "empirical_model_calibration": {
+          "status": "NOT_RUN",
+          "scope": "No issue-specific eligible venue/model calibration cohort or error certificate."
+        }
+      },
+      "limits": [
+        "Q12115 native group covers tests/native_event, families_q12112 and packages_q12111, not the root tests/test_phase30* suites.",
+        "Current-source full legacy lifecycle receipt not located in this reviewed chain; test definitions alone are not a PASS.",
+        "Original deterministic OHLC lifecycle scope did not certify real queue, network latency or market impact."
+      ],
+      "blockers": [
+        "M01",
+        "M02",
+        "M03",
+        "M05"
+      ]
+    },
+    {
+      "id": "ISS41",
+      "number": 41,
+      "title": "Closed portfolio accounting, reversal, risk-parity and masks regression context",
+      "intake": {
+        "body_present": true,
+        "body_sha256": "335d9a050448b61e1750f267c3a57941596a236221057af6aa9dbb164ad6382d",
+        "canonical_record_sha256": "4ecfd2fcb606ec008581020ee0caac24d7662b09faa6a4a833b26a32c2e201c1",
+        "comments_in_export": 1,
+        "number": 41,
+        "snapshot_state": "closed"
+      },
+      "current_candidate_qualification": "NOT_RUN_IN_THIS_REVIEW; parent exact builds/consumers pending at snapshot",
+      "github_action": "NONE",
+      "disposition": "PRESERVE_CLOSED_SNAPSHOT; HISTORICAL_SUBSET_AND_CURRENT_TEST_DEFINITIONS_NOT_BLANKET_PASS",
+      "baseline": {
+        "reference": "baseline_portfolio_receipt",
+        "status": "PASS_SELECTED_FOUR_CASES_AT_Q12101",
+        "first_divergence": null
+      },
+      "actual_public_routes": [
+        "PortfolioBacktestEngine(backend='native_portfolio')",
+        "QuantBTEndpoint.portfolio with existing sizing/fee/slippage conventions; risk-parity planner remains distinct from shared-account execution"
+      ],
+      "source_refs": [
+        "endpoint",
+        "test_phase41",
+        "test_portfolio"
+      ],
+      "test_nodes": [
+        "tests/test_portfolio_account_review_fixes.py::test_opposite_side_execution_fees_match_actual_leg_prices",
+        "tests/test_portfolio_account_review_fixes.py::test_partial_reduction_below_im_is_accepted_above_maintenance",
+        "tests/test_phase11_portfolio_institutional_scenarios.py::test_phase41_portfolio_turnover_uses_traded_delta_for_reversals",
+        "tests/test_phase11_portfolio_institutional_scenarios.py::test_phase41_portfolio_slippage_is_charged_for_all_trade_directions",
+        "tests/test_phase11_portfolio_institutional_scenarios.py::test_phase41_portfolio_reversal_gate_includes_post_cost_equity_even_when_gross_unchanged",
+        "tests/test_phase11_portfolio_institutional_scenarios.py::test_phase41_risk_parity_has_causal_warmup_without_backward_fill",
+        "tests/test_phase11_portfolio_institutional_scenarios.py::test_phase41_stale_price_and_asynchronous_calendar_rebalance_is_rejected_with_reason",
+        "tests/test_phase11_portfolio_institutional_scenarios.py::test_phase41_portfolio_reconciliation_report_balances_costs_positions_and_pnl"
+      ],
+      "retained_evidence_refs": [
+        "baseline_portfolio_receipt",
+        "baseline_portfolio_xml",
+        "phase15_causality"
+      ],
+      "expected_actual": {
+        "historical_selected_cases": 4,
+        "failures": 0,
+        "deselected": 44,
+        "defined_but_not_newly_executed_oracles": {
+          "reversal_turnover": [
+            0,
+            100,
+            200,
+            100
+          ],
+          "turnover_total": 400,
+          "slippage": [
+            0,
+            0.1,
+            0.1,
+            0.1,
+            0.1
+          ],
+          "terminal_equity": 9999.6
+        }
+      },
+      "first_divergence": {
+        "retained_selected_scope": null,
+        "current_complete_issue_scope": "NOT_MEASURED_HERE"
+      },
+      "axes": {
+        "contract_conformance": {
+          "status": "PASS_WITHIN_SCOPE",
+          "scope": "Historical selected funding/opposite-side-fee/partial-reduction regressions only. Current phase41 reversal/slippage/warmup/mask oracle definitions exist; no complete current-pair receipt is claimed.",
+          "provenance": "RETAINED_EXECUTION_NOT_A_NEW_RUN_OR_FINAL_PAIR_CERTIFICATE"
+        },
+        "observed_data_integration": {
+          "status": "NOT_RUN",
+          "scope": "No qualified issue-specific observed family/archive admitted in the reviewed chain."
+        },
+        "empirical_model_calibration": {
+          "status": "NOT_RUN",
+          "scope": "No issue-specific eligible venue/model calibration cohort or error certificate."
+        }
+      },
+      "limits": [
+        "Q12115 mature portfolio/package meta-selection tests do not automatically execute all root phase41 accounting tests.",
+        "A comment count of1 is in the issue export, but comment body is absent and unreviewed.",
+        "No reopen, live issue refresh or invented first divergence."
+      ],
+      "blockers": [
+        "M01",
+        "M02",
+        "M03",
+        "M05"
+      ]
+    }
+  ],
+  "unsupported_and_scope_limits": [
+    {
+      "id": "U01",
+      "tuple": "native_currency_v1 financial_request passed to walk_forward",
+      "status": "OWNER_APPROVED_NOT_SUPPORTED",
+      "guard": "WFO_NATIVE_CURRENCY_UNSUPPORTED",
+      "proof_refs": [
+        "wfo_guard",
+        "test_wfo",
+        "phase15_public"
+      ],
+      "requirements": [
+        "T75",
+        "ECO-06"
+      ],
+      "not_a_mandatory_feature_gap": true,
+      "meaning": "Guard before study/strategy/work; no terminal-NAV-to-Sharpe fabrication, legacy accounting fallback or continuity adapter."
+    },
+    {
+      "id": "U02",
+      "tuple": "builtin dynamic_refit/namespace_only schedules; generic bar-open/funding-forecast callback service",
+      "status": "NOT_EXPOSED_NOT_SUPPORTED",
+      "proof_refs": [
+        "phase15_coverage"
+      ],
+      "meaning": "H06/H07 scope limits, not outstanding implementations of promised built-in APIs. Fixed schedules and on_bar_close/mature models retain actual scoped proofs."
+    },
+    {
+      "id": "U03",
+      "tuple": "inverse order matching, observed firm RFQ/native spread, venue-exact PM; unqualified product/AMM/bridge profiles",
+      "status": "PROFILE_GATED_OR_EXTENSION_GUARDED",
+      "proof_refs": [
+        "phase12_profile",
+        "phase12_guards"
+      ],
+      "meaning": "Recorded inverse valuation/settlement is not inverse order execution. Generic spread/RFQ contracts are not venue access. No unapproved requirement downgrade; claiming a profile makes its data/contract gates mandatory."
+    },
+    {
+      "id": "U04",
+      "tuple": "arbitrary durable full-WFO/session restore, OS-OOM/crash/fsync survival",
+      "status": "NOT_CERTIFIED_BY_SUPPORTED_CHECKPOINT_OR_SINK_SCOPE",
+      "proof_refs": [
+        "phase15_coverage"
+      ],
+      "meaning": "Supported opaque session/sampler continuation and synchronous sink prefixes do not establish arbitrary Python state serialization or crash durability."
+    },
+    {
+      "id": "U05",
+      "tuple": "all-family observed integration and empirical venue calibration",
+      "status": "NOT_RUN_OR_BLOCKED_FOR_CLAIMED_PROFILE",
+      "proof_refs": [
+        "phase12_scope",
+        "phase13_scope",
+        "phase14_scope",
+        "phase09_claims"
+      ],
+      "meaning": "No observed family/APF archives admitted. Q12109 has one bounded ETHUSDT displayed-spot taker slice, not zero observed evidence globally, and not issue-family calibration."
+    },
+    {
+      "id": "U06",
+      "tuple": "remote CPython3.11/3.13 and Ubuntu22.04/24.04 six-cell qualification; other platforms",
+      "status": "NOT_RUN_NOT_AUTHORIZED_IN_LOCAL_SCOPE",
+      "proof_refs": [
+        "registration",
+        "phase16_plan"
+      ],
+      "meaning": "Do not call remote support qualified or silently change advertised support. Not a blocker to honestly bounded local CPython3.12 handoff; blocks broader qualification claims."
+    }
+  ],
+  "mandatory_gaps_to_parent": [
+    {
+      "id": "M01",
+      "status": "OPEN_FINAL_SOURCE_BINDING",
+      "work_packages": [
+        "Q121-16-W02",
+        "Q121-16-W05"
+      ],
+      "requirements": [
+        "ACC-11",
+        "ECO-05",
+        "R121-01"
+      ],
+      "gap": "Bind the final current candidate/source/registry/dependency freeze, including the later genuine flow_units log-underflow correction. The earlier version-only comparison is historical; new corev3/source42 receipts must replace affected core/APF proof, not native economic evidence wholesale.",
+      "required_evidence": "New candidate/source/artifact dependency record and affected compatibility/source checks. Reuse unchanged economic evidence explicitly; do not rerun optimizers merely for counts.",
+      "not_implied": "No economic behavior regression found from version-only metadata differences."
+    },
+    {
+      "id": "M02",
+      "status": "PRODUCERS_PASS; INSTALLED_CONSUMER_QUALIFICATION_NOT_REVIEWED",
+      "work_packages": [
+        "Q121-16-W02"
+      ],
+      "requirements": [
+        "T74",
+        "R121-15",
+        "ECO-05",
+        "ACC-11"
+      ],
+      "gap": "Parent native0.4.4 and corrected corev3 wheel/sdist/sdist-wheel producers PASS with467 source files and member comparisons. Successful final-pair outside-checkout wheel/sdist public consumers, origins and mismatch evidence are not yet reviewed. Last inspected install-wheel-v3 invocation is FAIL_RETAINED, not installed PASS.",
+      "required_evidence": "Actual exact-artifact digests, producer logs, source-member/privacy checks and clean CPython3.12 Linux consumers for both wheel and sdist path. Historical core1.2.0/native0.4.3-named private artifacts are not substitutes."
+    },
+    {
+      "id": "M03",
+      "status": "OPEN_EVIDENCE_RECONCILIATION",
+      "work_packages": [
+        "Q121-16-W04",
+        "Q121-16-W05"
+      ],
+      "requirements": [
+        "ACC-01",
+        "ACC-09",
+        "ACC-11",
+        "ACC-12"
+      ],
+      "gap": "The310-row baseline is a NOT_RUN plan, and phase subsets are not a final joined all-applicable coverage/capability certificate across five manifests.",
+      "required_evidence": "Per mandatory row: applicability and owner disposition, actual public route/contract tuple, independent oracle, expected/actual/first divergence, retained command/JUnit/mutation and source/data/artifact references, each evidence axis. N/A requires rationale. Avoid blanket tests-missing inference from stale rows."
+    },
+    {
+      "id": "M04",
+      "status": "42_INDEPENDENT_SOURCE_TESTS_PASS; FINAL_INDEX_AND_REFERENCE_DISPOSITION_PENDING",
+      "work_packages": [
+        "Q121-16-W01",
+        "Q121-16-W05"
+      ],
+      "requirements": [
+        "ECO-11",
+        "ACC-09",
+        "ATM-08",
+        "CAU-16"
+      ],
+      "gap": "Parent42 independent return/render/revision/support/source/harness tests PASS after a genuine log-underflow fix, with red36/3FAIL preserved. Remaining final index must join these to supported financial/causal/postcommit/differential scope and exact artifact consumers; no external-reference or installed PASS follows from the42 count.",
+      "required_evidence": "Pin available primary/reference revision and applicable common units/timing/fees; give first divergence and explicit external unavailability/exclusion. Bind postcommit audit failure/watermarks and supported causality tests to final scope. Preserve two optional Q12112 Nautilus exclusions; mocked adapter acceptance is not differential parity.",
+      "limit": "Do not expand supported semantics or widen epsilon/override fees to manufacture parity."
+    },
+    {
+      "id": "M05",
+      "status": "CURRENT_COMPLETE_LEGACY_REGRESSION_RECEIPT_NOT_LOCATED",
+      "work_packages": [
+        "Q121-16-W04"
+      ],
+      "requirements": [
+        "T73",
+        "ECO-01",
+        "ACC-09"
+      ],
+      "gap": "Closed #30/#41 actual test owners are located, but the reviewed chain has only selected historical four-case root suites; Q12115 native/mature suites do not cover all those roots.",
+      "required_evidence": "Parent map an existing affected-current-source receipt or run a focused approved legacy public lifecycle/portfolio accounting set. Include reversal costs, post-cost gate, causal risk-parity/masks and lifecycle/reduce-only/parent-OCO contracts; installed pair still M02. No newly established runtime defect is alleged."
+    },
+    {
+      "id": "M06",
+      "status": "OWNER_SCOPE_OR_INPUT_DECISION_WHERE_MANDATORY",
+      "work_packages": [
+        "Q121-16-W04",
+        "Q121-16-W05",
+        "Q121-16-W06"
+      ],
+      "requirements": [
+        "LEG-12",
+        "ACC-10",
+        "ACC-12"
+      ],
+      "gap": "Generic synthetic family pilots are not private real-alpha/observed family certification. Mandatory real-use/observed lanes need exact evidence or explicit capability-scoped owner disposition; general local approval does not certify them.",
+      "required_evidence": "Final matrix distinguishes generic policy, private alpha, observed integration and calibration; record actual behavioral coverage and allowed claims. Missing qualified inputs block only promised observed/profile claims. Synthetic source/ledger work remains independently usable.",
+      "not_required_for_declared_model": "Universal venue calibration, years of L2 and profitable alpha are not prerequisites for declared synthetic model conformance."
+    },
+    {
+      "id": "M07",
+      "status": "NOT_RUN_FINAL_PAIR_DOCS_AND_VISUALS",
+      "work_packages": [
+        "Q121-16-W03"
+      ],
+      "requirements": [
+        "ECO-09",
+        "ECO-10",
+        "A121-24",
+        "ACC-09"
+      ],
+      "gap": "Public docs/examples and installed APF folder/frame/CLI/notebook-service, financial/WFO and shared renderer/export numeric/artist/image parity need exact final-pair receipts. Prior APF core-only install and source gallery are scoped prior evidence.",
+      "required_evidence": "Installed canonical producer/result consumers; flow-adjusted NAV versus physical funds, no-fill carry/MTM, DD>100%, null domains, gaps, retained/unavailable facts, both themes/layouts and PNG plus supported SVG/PDF. Final renderer/font/backend/export dimensions and optional-dependency availability. Charts never certify matching."
+    },
+    {
+      "id": "M08",
+      "status": "OPEN_TERMINAL_HANDOFF",
+      "work_packages": [
+        "Q121-16-W05",
+        "Q121-16-W06"
+      ],
+      "requirements": [
+        "ACC-08",
+        "ACC-11",
+        "ACC-12"
+      ],
+      "gap": "Final local capability/release matrix, tested rollback/compatibility scope, evidence/resource/cleanup index and independent reviewer/final owner decision remain parent deliverables.",
+      "required_evidence": "Final reviewed source and artifact hashes with limitations/invalidations; preserve original receipts. Current two-file source review is not final phase acceptance or authorization to publish.",
+      "performance_disposition": "Q12115 owner-accepted27 INCONCLUSIVE comparisons remain INCONCLUSIVE; not re-opened here as missing approval and not performance PASS."
+    }
+  ],
+  "superseded_findings_not_current_blockers": [
+    {
+      "item": "Q12112 W01 late historical entitlement",
+      "current": "Closed within declared modeled scope by phase12_qualification and actual prior-lot/after-exit public tests; old partials preserved."
+    },
+    {
+      "item": "Q12115 H01/H02/H03",
+      "current": "Executed composition/fresh-policy/synchronous-sink successors. No generic cache, fsync or OS-crash claim."
+    },
+    {
+      "item": "Q12115 H05/H08",
+      "current": "Current-source handshake/data successor321PASS with one old-install-only deselection; final changed-pair M01/M02 remains."
+    },
+    {
+      "item": "Q12115 H06/H07",
+      "current": "Explicit public scope limits/unsupported schedules, not a promised dynamic API implementation gap."
+    },
+    {
+      "item": "Q12115 H04 performance disposition",
+      "current": "Owner accepted scoped handoff;7PASS/27INCONCLUSIVE unchanged. No waiver or new performance PASS inferred."
+    }
+  ],
+  "custody": {
+    "issue_source": "Pinned local guide embedded export only; live GitHub not consulted.",
+    "original_standalone_export_sha256_reported_by_guide": "f10e878c9db2a66bec945f66686fcaac920bb21a83e13c045fb5057686eccc3b",
+    "embedded_export_sha256_retained": "1a1dab8cd1d29bc34b9344c634df3d14310b71b990ae8f0772e6ec7af43fb5b9",
+    "standalone_original_bytes_verified": false,
+    "issue41_comment_body_reviewed": false,
+    "private_reporter_scripts_read": false,
+    "local_ignored_evidence": "Retained .maturin paths are local scientific/command artifacts, not package resources or distributable private payloads.",
+    "no_new_execution_receipt": "This JSON is a source/evidence review, not a forged build/test receipt.",
+    "final_owner_review": "PENDING_FOR_FINAL_LOCAL_CANDIDATE; no merge/tag/CI/remote/publication authorization."
+  },
+  "references": {
+    "agents": {
+      "path": "AGENTS.md",
+      "sha256": "bbfe9a1a0446e0e3e4d6549079fef74fab67a82519345409fe2d05eee460c0bf"
+    },
+    "plan": {
+      "path": "upgrade/implement.md",
+      "sha256": "d63aaccc71dcbc021069f45e9fa82e11e44be3bb63877c67bce01afaeac9a0e1"
+    },
+    "guide": {
+      "path": "upgrade/QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md",
+      "sha256": "436752f1b60877f24bfe8453b9e99f9abdf34bade345839b4cb7ab3f633955bc"
+    },
+    "companion": {
+      "path": "upgrade/QUANTBT_HISTORICAL_DATA_REQUIREMENTS_ARB_EXECUTION_V1_VI.md",
+      "sha256": "25dd71769e22a01894c1fe8144bf7b98356994929c06f5d46ed38a97dddf55fa"
+    },
+    "registration": {
+      "path": "docs/upgrades/q121-16/registration.md",
+      "sha256": "85600cca2dafb892bf727ee9ec5f56871dc652047a882ef3b671f6d86f7b8484"
+    },
+    "phase16_plan": {
+      "path": "docs/upgrades/q121-16/test_execution_plan.json",
+      "sha256": "de334a9db1125a46976adb2f159070ee3153ec04535cd1cfad64ca597bc5a27d"
+    },
+    "baseline_issues": {
+      "path": "docs/upgrades/q121-01/evidence/issue_repro_matrix.json",
+      "sha256": "73f8d7055588b6699637ddea58bea2945eb668ef7d763937d31831daef1cbc2c"
+    },
+    "baseline_data": {
+      "path": "docs/upgrades/q121-01/evidence/acceptance_data_manifest.json",
+      "sha256": "cfc53b9685622e92c89e9d3eb292edf47292c87f974e9b08b82791f54759b4a7"
+    },
+    "baseline_coverage": {
+      "path": "docs/upgrades/q121-01/evidence/acceptance_coverage_matrix.json",
+      "sha256": "bcde46fd8ed60cf96ca74f61138cb43fc1e2ba14a768b0c554bab76e527e4d8c"
+    },
+    "baseline_pilots": {
+      "path": "docs/upgrades/q121-01/evidence/real_strategy_pilot_registry.json",
+      "sha256": "03a428c12d89e42aa0861ff68e1aa312d58fbb5d0e62174bb5803b74a51770f6"
+    },
+    "baseline_execution": {
+      "path": "docs/upgrades/q121-01/evidence/test_execution_plan.json",
+      "sha256": "155f832a5a07a2a114cc729f204864c614509ba381a586566543bea0c25c8e78"
+    },
+    "baseline_scope": {
+      "path": "docs/upgrades/q121-01/evidence/certification_scope_matrix.json",
+      "sha256": "8ccfb687eb394e682068c8f6ea3ebdc2aea93469a5be7ffc4087f27b13e59ed0"
+    },
+    "baseline_portfolio_receipt": {
+      "path": ".maturin/q121-01/attempt-001/portfolio-regression-command.json",
+      "sha256": "ca7dc8d2fe83ca6c72be4615de5eb81495c8b7c2fb5e5d139f403278d11eeaeb"
+    },
+    "baseline_portfolio_xml": {
+      "path": ".maturin/q121-01/attempt-001/portfolio-regression.xml",
+      "sha256": "c8bb0b58a0fd744f4f766479c1d7dbb8923987cb46a39fb02dcb6b234fb139e5"
+    },
+    "baseline_lifecycle_receipt": {
+      "path": ".maturin/q121-01/attempt-001/lifecycle-regression-command.json",
+      "sha256": "46a358e3e7cade4a8d8428fcfd6fb2b53a658fee7503c777dfa8cc9b2605a836"
+    },
+    "baseline_lifecycle_xml": {
+      "path": ".maturin/q121-01/attempt-001/lifecycle-regression.xml",
+      "sha256": "04d0987da69e657c5ef7e30ea956911ca138cb9d6ea653c5c5d46621dcc4797b"
+    },
+    "phase02_coverage": {
+      "path": "docs/upgrades/q121-02/acceptance_coverage_matrix.json",
+      "sha256": "97393a45412be99a6bbc88aab3525edca73f365659e76bb6f09d8147e0233a21"
+    },
+    "phase05_issues": {
+      "path": "docs/upgrades/q121-05/issue68_69_71a_repro_results.json",
+      "sha256": "b1c50c37ca4a81eac0c26b7d9a0ecb7e942ebdada6c158df1485d765ac5ab5de"
+    },
+    "phase07_joint": {
+      "path": "docs/upgrades/q121-07/issue71b_conformance.json",
+      "sha256": "237056880a6904d4abc4c124b5a1102f9c59abdab400d80033259dc2962aff89"
+    },
+    "phase09_observed": {
+      "path": "docs/upgrades/q121-09/observed_mini_slice_qualification.json",
+      "sha256": "e5e82c56c85292d66b0e47fdcebce29a1ee4b19ae66594a7bc3286df5a1979f7"
+    },
+    "phase09_claims": {
+      "path": "docs/upgrades/q121-09/synthetic_vs_observed_claim_matrix.json",
+      "sha256": "0c16e764930c0e2232b6131d6031f0d91d2c88ba8ed37976273018c3d68073d5"
+    },
+    "phase12_issues": {
+      "path": "docs/upgrades/q121-12/issue68_71_public_regressions-current.json",
+      "sha256": "4d3ace0247de9c4fb63097a5cd0d015e852343477189899c1cf866c22ea22236"
+    },
+    "phase12_qualification": {
+      "path": "docs/upgrades/q121-12/late_entitlement_qualification.json",
+      "sha256": "f9aa899b2b492d3e1783d344cf60f70df3dce551796f5b935dd1189da5084f4b"
+    },
+    "phase12_coverage": {
+      "path": "docs/upgrades/q121-12/acceptance_coverage_matrix-current.json",
+      "sha256": "91b99181471000230954efcdb888e32d170a899676ade5eb19942cd50f1bfa56"
+    },
+    "phase12_data": {
+      "path": "docs/upgrades/q121-12/acceptance_data_manifest.json",
+      "sha256": "993051b43d6685d4fa1f69093a17851abac662a75f1b2419f9984777ed060531"
+    },
+    "phase12_pilots": {
+      "path": "docs/upgrades/q121-12/real_strategy_pilot_registry.json",
+      "sha256": "5c8a97d5ff283f6150b76b7ec6fa3665cceac0f65e87bb7d6ee8d4314dd7e307"
+    },
+    "phase12_execution": {
+      "path": "docs/upgrades/q121-12/test_execution_plan.json",
+      "sha256": "87b058784b83e987fde7ddd6d2dc48f9ec825330e980a06141f859f1124a8e9a"
+    },
+    "phase12_scope": {
+      "path": "docs/upgrades/q121-12/certification_scope_matrix.json",
+      "sha256": "2b7e899813efbdc32e020d536d78c4eeb13394bb4bddc70ec2864432ddf6c5dd"
+    },
+    "phase12_profile": {
+      "path": "docs/upgrades/q121-12/profile_coverage_report.md",
+      "sha256": "1ba16328d7109c210cb7581e01f60a7ab713f16fedaaed67096dddb4c1dcc2d3"
+    },
+    "phase12_guards": {
+      "path": "docs/upgrades/q121-12/unsupported_domain_guards.json",
+      "sha256": "4046124a73b652562a12ff7aa88c7b36771ab75d08b1e385538704f366d92da9"
+    },
+    "phase12_packet_manifest": {
+      "path": ".maturin/q121-12/attempt-001/family-evidence-v3/manifest.json",
+      "sha256": "dfb250510858878b3fb0401db9e8fd504b80914f99d611e58223c269b64fc42b"
+    },
+    "phase12_receipt": {
+      "path": ".maturin/q121-12/attempt-001/late-final-source/receipt.json",
+      "sha256": "614552e273e1d70f16979e23736fad526d0e165d5c048c85cb611cfcca8ed14d"
+    },
+    "phase12_xml": {
+      "path": ".maturin/q121-12/attempt-001/late-final-source/junit.xml",
+      "sha256": "a4c9ae1e2b6137ad49a7da825f11d0b4358ecaaef2200d40f96f126a4bf20fb9"
+    },
+    "phase13_api": {
+      "path": "docs/upgrades/q121-13/apf_public_api_map.json",
+      "sha256": "455426c43961042045dec34b6bea1fac63ad515c4835fc13a3139b4048d5e7b7"
+    },
+    "phase13_coverage": {
+      "path": "docs/upgrades/q121-13/acceptance_coverage_matrix.json",
+      "sha256": "f7899c6b08db8461c2477cb3c2a38284c71064e0dc453dfe0011e4b7340e6d3f"
+    },
+    "phase13_data": {
+      "path": "docs/upgrades/q121-13/acceptance_data_manifest.json",
+      "sha256": "0c3b68e5cd834053bbd26cd4b797fdbb37554d4b17f1b1939250c784797b7697"
+    },
+    "phase13_pilots": {
+      "path": "docs/upgrades/q121-13/real_strategy_pilot_registry.json",
+      "sha256": "8e74366e8ace4c50ba7af594bf814bdf3959be4894a045d97ac4df2aa779d521"
+    },
+    "phase13_scope": {
+      "path": "docs/upgrades/q121-13/certification_scope_matrix.json",
+      "sha256": "a97c02a8fae143bea347179fe9dcc5fd05e00b1f87af8a1f713a6b74810c55af"
+    },
+    "phase13_qualification": {
+      "path": "docs/upgrades/q121-13/local_qualification.json",
+      "sha256": "cf784fcda0607795b15b2aa2a789e7e8ba16a8a2bde8fa6ae7a610096b4979d5"
+    },
+    "phase13_example": {
+      "path": "docs/upgrades/q121-13/folder_and_frames_examples.py",
+      "sha256": "6e96e9e845b4f084e0b3f211806d03f282216ec06e997d988c9611cfd263218e"
+    },
+    "phase13_installed": {
+      "path": ".maturin/q121-13/attempt-001/installed-core-v3/receipt.json",
+      "sha256": "5c8d2c141cd0108b007532373f84a1ef33f89971e50cb0bacbe7950ceb002db5"
+    },
+    "phase14_coverage": {
+      "path": "docs/upgrades/q121-14/acceptance_coverage_matrix.json",
+      "sha256": "86e27efcfbc1989fa9b2072a6a64f5134d6727a0146086286551480d38f0d648"
+    },
+    "phase14_scope": {
+      "path": "docs/upgrades/q121-14/certification_scope_matrix.json",
+      "sha256": "5957c920a7658f5d8e08e7afbc3552efe3ce17ae1d82ebaed1d4acf8e0779187"
+    },
+    "phase14_qualification": {
+      "path": "docs/upgrades/q121-14/local_qualification.json",
+      "sha256": "aa3da2d7e648d37188982a402abca41cab202fcdade7c24e15d7e16b0c7c46a6"
+    },
+    "phase14_bridge": {
+      "path": "docs/upgrades/q121-14/apf_causality_execution_bridge.json",
+      "sha256": "9ba8b0291e6257b5bdd8eed77457388b0a7317cc75818d9d4b008346d66de19c"
+    },
+    "phase14_controls": {
+      "path": "docs/upgrades/q121-14/apf_controls_results.json",
+      "sha256": "999106795fbbd55f76447c507ca5fa4d3b1d3d79ccb9dbc4b3d709669f451926"
+    },
+    "phase14_oracles": {
+      "path": "docs/upgrades/q121-14/apf_mathematical_oracles.json",
+      "sha256": "a7e54fc6b9b39ad237401a539a4d9fce044f2791ade6f6d97583d1cc1d794b9c"
+    },
+    "phase14_review": {
+      "path": "docs/upgrades/q121-14/peer-review.md",
+      "sha256": "c5736becb254220a058dd425b5af1fbda499df8a03b3fa1a0201ad986249995a"
+    },
+    "phase14_receipt": {
+      "path": ".maturin/q121-14/attempt-001/final-functional-v2/receipt.json",
+      "sha256": "0506665cbd0e9dc0dbae2e65f5e3d48e80263b928365863195a9da661ff456f2"
+    },
+    "phase14_cli": {
+      "path": ".maturin/q121-14/attempt-001/public-controls-and-cli/receipt.json",
+      "sha256": "bd3b9466bdda4da6e9f582335a85a847543ddbe2409afd289d171f814cb07fea"
+    },
+    "phase15_coverage": {
+      "path": "docs/upgrades/q121-15/acceptance_coverage.json",
+      "sha256": "a6665a2a8f7bf58e50fec962df38e1d14a47c084c980e077a6070518fba9a402"
+    },
+    "phase15_coverage_notes": {
+      "path": "docs/upgrades/q121-15/acceptance_coverage.md",
+      "sha256": "d2b66b4b3a44b604e4871cf872de983985434c47340abf7614cd52bd8ff7f3b8"
+    },
+    "phase15_scope": {
+      "path": "docs/upgrades/q121-15/qualification_boundaries.md",
+      "sha256": "04eef37844fd6db108dac7c423ffd81b116d6514d5a38a15c027e4a0e3955bd0"
+    },
+    "phase15_capabilities": {
+      "path": "docs/upgrades/q121-15/public_capability_resolution.json",
+      "sha256": "db1f19887e00423825a73c5502b6375fb86b91de4f1fd65b1ba224fab50becf2"
+    },
+    "phase15_source_scope": {
+      "path": "docs/upgrades/q121-15/source_authority_changes_v4.json",
+      "sha256": "d6c1fcc3f55ee629ab9668b8c1eda9689d13acb36de2cabfcc703b7d3919e574"
+    },
+    "phase15_routes": {
+      "path": "docs/upgrades/q121-15/ecosystem_route_conformance.json",
+      "sha256": "627264f1d0a4ff5773871bfc0746440bae4c0c2e1a63fd7a7f10ed3210d42c23"
+    },
+    "phase15_causality": {
+      "path": "docs/upgrades/q121-15/wfo_causal_no_regression.json",
+      "sha256": "8ba3aa24a932dec0b1c1e4c81f99bb4d5507113b9e70745f57c781e928f9b363"
+    },
+    "phase15_terminal": {
+      "path": "docs/upgrades/q121-15/terminal_receipt.json",
+      "sha256": "ff6544cf024d6d3169d1150afcb6ab3842e39851a66662668b2e5158c3a59f53"
+    },
+    "phase15_performance": {
+      "path": "docs/upgrades/q121-15/performance_summary.json",
+      "sha256": "381b96c60b021380540f018980eaceefc966ff4af91a40bd986beb39ff4b363a"
+    },
+    "phase15_report": {
+      "path": "docs/upgrades/q121-15/phase_report.md",
+      "sha256": "b4e8781dffa06a74a8451ae58e8841e7d35ab0532d5df20855c214efc573c715"
+    },
+    "phase15_native": {
+      "path": ".maturin/q121-15/attempt-001/native-regression-final/receipt.json",
+      "sha256": "f9b7dd76e2cf262b3ebb49bf4a54f1c31721a8f48e8e39fb0597272df3716d46"
+    },
+    "phase15_native_xml": {
+      "path": ".maturin/q121-15/attempt-001/native-regression-final/junit.xml",
+      "sha256": "2bd47a5bd0fa17f41d085625688da5f9ace9291053f27963315d5be5b2474772"
+    },
+    "phase15_public": {
+      "path": ".maturin/q121-15/attempt-001/public-final-source-v5/receipt.json",
+      "sha256": "8317d703e2fd948eba928e65788547f3bbdc823eadae0743611f1dde8887ccd5"
+    },
+    "phase15_public_xml": {
+      "path": ".maturin/q121-15/attempt-001/public-final-source-v5/junit.xml",
+      "sha256": "025063fed5bba6993c69ccfa9f09f08e373d46336831a91715fd473621193fcf"
+    },
+    "phase15_public_pins": {
+      "path": ".maturin/q121-15/attempt-001/public-final-source-v5/source-pins.json",
+      "sha256": "fb88af231a012eea799268d2d7206c2d147840491e5d6f069105d0a33bfdfec2"
+    },
+    "phase15_candidate": {
+      "path": ".maturin/q121-15/attempt-001/native-candidate-v2.json",
+      "sha256": "b8df0cbc217f3345a8b981bfaf36f5ef508ce3c98ffb7eec3e8a195f4c8c0378"
+    },
+    "phase15_boundaries": {
+      "path": ".maturin/q121-15/attempt-001/current-financial-boundaries/receipt.json",
+      "sha256": "70bd5170211686db4c3e4f93a02b93e507be61fd22a28596d9440c4507efeff7"
+    },
+    "phase15_composition": {
+      "path": ".maturin/q121-15/attempt-001/acceptance-final-reconciliation/receipt.json",
+      "sha256": "91c31a73b9d8ae6226a7a04ad134cfafb5ef97e01b8b25750887498eb489847a"
+    },
+    "phase15_sink": {
+      "path": ".maturin/q121-15/attempt-001/acceptance-composition-current/receipt.json",
+      "sha256": "81219f6c6d712eca2373f4be2685b1a7c11cc0137515475f17133f333442bfcb"
+    },
+    "phase15_handshake": {
+      "path": ".maturin/q121-15/attempt-001/q121-data-handshake-current/receipt.json",
+      "sha256": "31bed09fa5476f7ca7b977bd549f333ff6d930acd02d08d2d3a311ea25d5a5d1"
+    },
+    "phase15_reporting_failed": {
+      "path": ".maturin/q121-15/attempt-001/reporting-regression-current/receipt.json",
+      "sha256": "ccadb010bb8035a0bd77f03496dc8e06e8c5149bd26e5caa2b155e4e6d6711b6"
+    },
+    "endpoint": {
+      "path": "src/quantbt/endpoint.py",
+      "sha256": "d828d609cfbee9dc22a963a3a023a85455adbdf3151596e729ca4a6d2fdc0c96"
+    },
+    "wfo_guard": {
+      "path": "src/quantbt/wfo_execution.py",
+      "sha256": "0bb5c364712a7ce799a4ee4c5e40bc1a22c37655315eb69ac8a43a69b4543578"
+    },
+    "family_runtime": {
+      "path": "src/quantbt/backends/financial_family_runtime.py",
+      "sha256": "18dde22cbf352ef0c4ec2a887bdb3d3cf99d03028c529d66b761ac2ccabe23b7"
+    },
+    "legacy_spot_guard": {
+      "path": "src/quantbt/backends/linear_arbitrage_validation.py",
+      "sha256": "543d3080c77cc43b1c59790641d75ef7faeaba8bf4b11faf04bf28867f13f22c"
+    },
+    "apf_service": {
+      "path": "src/quantbt/diagnostics/apf/service.py",
+      "sha256": "69a5e243f2bfa0b31b0083bdae265e923e12785c9e28df3c46b19560d65a3c2b"
+    },
+    "apf_sources": {
+      "path": "src/quantbt/diagnostics/apf/sources.py",
+      "sha256": "81642c1eb02994c0d7de5f02841c3e610b842ddecc8d00ac2fdc7a06efd31f62"
+    },
+    "apf_cli": {
+      "path": "src/quantbt/diagnostics/apf/__main__.py",
+      "sha256": "318ffb1b81041a3b4fca20f33ddcc48449e38cea7ba93a44c27c4d49f28a88e7"
+    },
+    "test_funding": {
+      "path": "tests/test_q12105_funding_clock.py",
+      "sha256": "9307a99ad6090f3896d1587335512bf775bfcd569088e4543aa037a52e7b7407"
+    },
+    "test_families": {
+      "path": "tests/families_q12112/test_public_families.py",
+      "sha256": "9eab606610cbf830efb0cc264d5f97bac61d0d96a4b94b0883b6036c70904622"
+    },
+    "test_family_support": {
+      "path": "tests/families_q12112/support.py",
+      "sha256": "3594e6253fea2aca7729510c27338fdb499bee5b3ab057656fb57051249a061e"
+    },
+    "test_late_funding": {
+      "path": "tests/families_q12112/test_late_entitlement.py",
+      "sha256": "03637c1756c0cf23b33c12101bcff68f7fb5dba28d35d65524dc544b7cf24114"
+    },
+    "test_carry": {
+      "path": "tests/families_q12112/test_funding_calendar.py",
+      "sha256": "4eb81edbc241fd2344ed2f0730f33fdeee8f5952184e7af71e9158cf6eb303d1"
+    },
+    "test_triangle": {
+      "path": "tests/families_q12112/test_triangle_venues.py",
+      "sha256": "0d900731f061902aaf90eb706e47bff3202a33ff4b3a2e658b0f38150489d3fc"
+    },
+    "test_receipt": {
+      "path": "tests/families_q12112/test_receipt_options.py",
+      "sha256": "b7119dc49c6d3ebb74aa242ba9ff142daaca66564d9e83de81a63660b50cb285"
+    },
+    "test_joint": {
+      "path": "tests/risk_q12107/test_scenarios_and_paths.py",
+      "sha256": "1328caa92e93c3e4ba3682bb674f65de4b026c2350d58cfd90ede473ba9a246f"
+    },
+    "test_wfo": {
+      "path": "tests/q12115/test_wfo_contracts.py",
+      "sha256": "27ced5afb845f32d70994a398ed5cca9a4826d55ea4e0710af6bd93e5e4a4daa"
+    },
+    "test_phase41": {
+      "path": "tests/test_phase11_portfolio_institutional_scenarios.py",
+      "sha256": "57f103bb9c745dc2c35ab9a6b0893a9f74f6121a81db706783ca26e64354262f"
+    },
+    "test_portfolio": {
+      "path": "tests/test_portfolio_account_review_fixes.py",
+      "sha256": "c259a217e3ddf700cf6a79b93bc777b44bd162d4f5e939e4eb2b3d05aa93f9ea"
+    },
+    "test_lifecycle": {
+      "path": "tests/test_phase30c_native_event_endpoint_lifecycle.py",
+      "sha256": "ce84d919197d1573f212993c6378e88bc72cd4eb03c0ab133ae6152c6b3c16d8"
+    },
+    "test_lifecycle_kernel": {
+      "path": "tests/test_phase30b_native_event_lifecycle_kernel.py",
+      "sha256": "d7fd17ac63bae3e1cd4cac25960d05451eaaf830727e2c00051ef8aff87ae4a1"
+    },
+    "test_apf_native": {
+      "path": "tests/apf_q12114/test_native_replay.py",
+      "sha256": "9fcc74400b128fd2577070ed0f6c90e6ce8acc12ab0033bc6a7fe8b029e3af6b"
+    },
+    "test_apf_research": {
+      "path": "tests/apf_q12114/test_research.py",
+      "sha256": "3a45da513e7dbdb932c3a58d34a15683f070218c5a643d7296784fc38670a06d"
+    },
+    "test_apf_dependence": {
+      "path": "tests/apf_q12114/test_dependence.py",
+      "sha256": "db8fca824121d392b1e9d6670e736e2c92d84783ca3491c5a9e31e02a9125b7e"
+    },
+    "test_apf_review": {
+      "path": "tests/apf_q12114/test_review_regressions.py",
+      "sha256": "7bdd7b738b9d7c1ef9c0ec13e076f422175d3aba92cf9f59d7a125ffa544e5d6"
+    },
+    "core_project": {
+      "path": "pyproject.toml",
+      "sha256": "53079d65a14039a2cf7c2cec65fea817146c6d4940f657b83f6016131b00d404"
+    },
+    "native_project": {
+      "path": "rust/native_event/pyproject.toml",
+      "sha256": "0580820b8607ecda0bd11bbe2750c055c239ff7d8ba942bb6916a66fe779e03c"
+    },
+    "product_registry": {
+      "path": "contracts/native_event_product_registry.json",
+      "sha256": "cae34506fa37f02c3a8b48de64f1fd2a5676fc15a2d807248c51c095e9478ca2"
+    },
+    "phase16_underflow_source": {
+      "path": "src/quantbt/metrics/reporting/flow_units.py",
+      "sha256": "8acdab73a3c4f800e3f99c217bd804802f0c9357092af7013bb65a90f2e8dc2f"
+    },
+    "phase16_return_tests": {
+      "path": "tests/q12116/test_independent_returns.py",
+      "sha256": "aa1a35efb0a394f4437d3161f381e095c473cfddee88de97bcd7d2cc88d3b78a"
+    },
+    "phase16_source_tests": {
+      "path": "tests/q12116/test_source_successor.py",
+      "sha256": "cb7ee37ab2dbcf2fafafd8c3bf3d332e2425ae01023ca8c82ae36621d306bf97"
+    },
+    "phase16_red": {
+      "path": ".maturin/q121-16/attempt-001/independent-challenge-red/receipt.json",
+      "sha256": "342b7a4df0504043aeeae0ed8661f0d3782fa747dc7ff9f0158855913dc27106"
+    },
+    "phase16_red_xml": {
+      "path": ".maturin/q121-16/attempt-001/independent-red.xml",
+      "sha256": "5bea6f965114a5313f6e3e9d98bce864589d880d429ab6562a244ab5809d3213"
+    },
+    "phase16_green": {
+      "path": ".maturin/q121-16/attempt-001/independent-challenge-green/receipt.json",
+      "sha256": "25368f2822668d7381bf2641a17a0fd8230b3e739b02c5b76397316f19ff8003"
+    },
+    "phase16_green_xml": {
+      "path": ".maturin/q121-16/attempt-001/independent-green.xml",
+      "sha256": "d3f518eab655de97a1a82aad05fccd4ccc46354e7f3b6b89c9726a7130ed4b2c"
+    },
+    "phase16_green_pins": {
+      "path": ".maturin/q121-16/attempt-001/independent-challenge-green/source-pins.json",
+      "sha256": "8ae53b1b14ac5ab86c179a4c9646933e4aaf5fa2d96c45d9268c144d65ac0c9a"
+    },
+    "phase16_native_build": {
+      "path": ".maturin/q121-16/attempt-001/native-build-v1/receipt.json",
+      "sha256": "f3209d2d439bab4acb66ea5d18881b06e85ded16c656432ee433bdfcbab62f94"
+    },
+    "phase16_core_build": {
+      "path": ".maturin/q121-16/attempt-001/core-build-final-v3/receipt.json",
+      "sha256": "cdfae132f702fe1387c9ed7506f0bb8edc4dfe9e650b11f9b6036c47ffb2c356"
+    },
+    "phase16_artifacts": {
+      "path": ".maturin/q121-16/attempt-001/core-artifacts-v3.json",
+      "sha256": "22523376acf73038a63c07e6b1347119fca4f568489575ae854066f6c98af774"
+    },
+    "phase16_install_failed": {
+      "path": ".maturin/q121-16/attempt-001/install-wheel-v3/receipt.json",
+      "sha256": "2deb30baec8ea58b2f110d70fa4c96e09778e3a032821e737f3315b7bd650169"
+    }
+  },
+  "parent_execution_addendum": {
+    "captured_utc": "2026-11-07T14:03:23.627Z",
+    "execution_owner": "PARENT_NOT_THIS_REVIEW",
+    "genuine_source_correction": {
+      "path": "src/quantbt/metrics/reporting/flow_units.py",
+      "defect": "Strictly positive finite unit NAVs1e200 to1e-200 have a quotient that underflows to0; prior branch incorrectly made an available log return null/nonpositive.",
+      "correction": "Use log(unit_nav)-log(opening_unit_nav) only when the positive quotient underflows; retain ordinary quotient/log bits and actual negative-equity policy.",
+      "expected": "log(1e-200)-log(1e200); positive unit NAV, rounded simple return-1, finite log with no log_reason.",
+      "affected_claims": "APF return-normalization and its installed exports; not native/Rust accounting, objective or WFO methodology.",
+      "prior_artifacts": "v1/recovery core artifacts are historical, not final-source proof."
+    },
+    "independent_source_tests": {
+      "receipt": "phase16_green",
+      "junit": "phase16_green_xml",
+      "passed": 42,
+      "failures": 0,
+      "skipped": 0,
+      "source_pins": "phase16_green_pins",
+      "source_pins_sha256": "8ae53b1b14ac5ab86c179a4c9646933e4aaf5fa2d96c45d9268c144d65ac0c9a",
+      "red": {
+        "receipt": "phase16_red",
+        "junit": "phase16_red_xml",
+        "cases": 36,
+        "failures": 3,
+        "status": "FAIL_RETAINED"
+      },
+      "qualification": "SOURCE_INDEPENDENT_RENDER_RETURN_REVISION_SUPPORT_AND_HARNESS; NOT_INSTALLED_PAIR_PASS"
+    },
+    "native_build": {
+      "reference_id": "phase16_native_build",
+      "status": "PASS",
+      "scope": "Offline local CPython3.12 native0.4.4 producer; not installed consumer."
+    },
+    "core_build_v3": {
+      "reference_id": "phase16_core_build",
+      "status": "PASS",
+      "artifact_manifest": "phase16_artifacts",
+      "artifact_digests": {
+        ".maturin/q121-16/attempt-001/artifacts-core-v3/quantbt_engine-1.2.1-py3-none-any.whl": "30229ff6794c53e1a7c4ea14364037706d8eed0f0067fd0a0a01fdebec129b33",
+        ".maturin/q121-16/attempt-001/artifacts-core-v3/quantbt_engine-1.2.1.tar.gz": "cb2b78d3256124fb6009100e7f1ce09dc8196c0db5fdfd02c4829b59d6c2408f",
+        ".maturin/q121-16/attempt-001/artifacts-sdist-wheel-v3/quantbt_engine-1.2.1-py3-none-any.whl": "d4a9f4084a30c2ad1be606d73369ecf7f057a136046935e5c69ab0a6a63b9186"
+      },
+      "source_files": 467,
+      "private_members": false,
+      "sdist_rebuilt_package_and_metadata_equal": true,
+      "qualification": "Producer/member/source comparison PASS; not outside-checkout installed financial/API/visual PASS."
+    },
+    "last_inspected_install_command": {
+      "reference_id": "phase16_install_failed",
+      "status": "FAIL_RETAINED",
+      "meaning": "A failed installation invocation is retained; subsequent successful installation or installed consumer results are not certified by this review."
+    },
+    "broad_native_regression": "Parent reports running; NOT_COMPLETE_OR_PROMOTED_BY_THIS_REVIEW.",
+    "original_metadata_note": "Owner's version/registry-only no-economic-change statement remains true for that earlier delta; this later genuine numerical reporting correction is separately disclosed.",
+    "remaining": "M01/M02/M03/M04/M05/M06/M07/M08 require only their remaining final bindings, supported-scope evidence or owner decisions; source42/build PASS does not erase installed/family/profile gaps."
+  }
+}

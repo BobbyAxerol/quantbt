@@ -1,0 +1,155 @@
+# Q121-16 Journal
+
+## Approved Entry
+
+Owner approved Q121-15 scoped disposition and local Q121-16. Original27
+INCONCLUSIVE comparisons remain inconclusive. Entry0128b04; registration
+commit3aef56a; no remote/release authorization. The unrelated owner plan edit
+is preserved outside every scoped commit.
+
+## Candidate Pair And Artifacts
+
+Pair1.2.1/0.4.4 and generated product registry/lock metadata updated together;
+the existing Python102-package lock and Rust dependencies remain unchanged
+apart from local package versions. Offline lock check and generator check pass.
+Native build PASS:239.015s, observed tree peak1,004,191,744bytes. This is a local
+CPython3.12/manylinux2.34 artifact, not six-cell manylinux/public qualification.
+
+Core initial PEP517-hook wrapper shared setuptools command state, leaving its
+sdist in `bdist_wheel`. Original FAIL remains; exact retained artifact recovered
+after current-source comparison. Hooks now use independent fresh interpreters.
+Corev1 is not final-source evidence after the subsequent reporting correction.
+
+## Independent Challenge And Narrow Correction
+
+Independent red run:33PASS/3FAIL. Two failures inspected the center title even
+though the renderer deliberately uses a left title; assertions corrected to
+the actual slot. One genuine defect: positive finite unit NAV quotient can
+underflow to0, wrongly assigning NONPOSITIVE_GROSS_RETURN. Log-difference
+fallback applies only to that branch; normal quotient/log bits and negative-NAV
+policies remain unchanged. A full-redemption regression also exercises it.
+Green:42PASS/0FAIL/0SKIP. Accounting/Rust/WFO/objective unchanged. Corev3 wheel,
+sdist and sdist-built wheel reproduce467 package source/resource members and
+metadata exactly; private-member scan PASS. Native is not rebuilt unnecessarily.
+
+## Installer Preflights
+
+Retain failed installer invocations: UV initially attempted its readonly default
+cache, then selected systemPython3.10 outside the project. Explicit lane cache
+and interpreter remove those ambiguities. An empty target/lock from the failed
+preflight is not a valid consumer and was not reused as one. Fresh final roots
+are independently registered. `install-wheel-final` PASS uses Python3.12 and
+exact corev3/native0.4.4 with no dependency downloads or primary-env modification.
+
+The first broad-native invocation was interrupted after detecting that its
+candidate had not yet been installed. It has no completion receipt/certificate;
+entry/source pins/log remain. The successor checks selected native member hashes
+before executing tests, preventing silent use of old installed native code.
+
+## In Progress
+
+Exact-candidate native regression, installed consumer probes, current legacy
+issues, final coverage/migration/visual index and host cleanup remain separate
+work. Source/producers are not installed, observed, calibration or publication
+certificates. No test or skip count is reinterpreted as independent economics.
+
+## Exact Installed Pair And Current Regressions
+
+Fresh outside-checkout wheel and sdist-built-wheel consumers both PASS, with354
+loaded QuantBT/native module origins checked in each target. Corev3/native0.4.4
+execute public account/APF/financial-family/Mode5 examples, including actual
+cross-mode donor proposals. Both themes export PNG/SVG/PDF and compare canonical
+tables to artist data; rendering does not change the retained financial result.
+The actual financial component transport is distinguished from the absent
+canonical-envelope reader, which still rejects SCHEMA_HANDSHAKE_REQUIRED.
+
+Current financial group:2037PASS. Public WFO group:314PASS. Legacy first run
+has173PASS and10setup errors caused by an absent selected-native hash environment
+variable; an explicit exact-artifact successor passes those10controls. The
+original failed command is retained, not rewritten.
+
+The first broad native run found one stale generated API-inventory hash after
+the authorized version change; the generator refreshed identity without changing
+the566exports. Reporting found only additional version-metadata byte locks, not
+numerical divergences; they require a narrow source-successor receipt rather
+than pretending historical source is unchanged. Stable terminal successors
+remain separately identified.
+
+## Bounded Mature-Test Sharding
+
+One mature-meta pytest process was gracefully interrupted before the registered
+900scommand ceiling. Only the validated owned pytest child received SIGINT;
+no unrelated kernel/service was touched. The original command remains
+FAIL_RETAINED/exit2, with202PASS,6SKIP and no test failure/error in its JUnit.
+All406collected node identities are frozen. Remaining cases are partitioned
+96/96/6, preserving order; completed cases are not rerun. This is test-case
+sharding, not optimizer checkpoint or financial/account recovery. A final exact
+union check must reject missing/duplicate/foreign cases and retain skips.
+
+## Compound Native Public Challenges
+
+Eight additional deterministic public-route controls PASS on the selected native
+artifact. IOC fills3/10with fee1, retains terminal7and incomplete package; own
+crossing order rejects STP_CANCEL_TAKER without income; observed-L1 cannot be
+extended to level5. A quote-funded two-level buy spends32, acquires3gross BASE,
+pays1.5BASEand lets its dependent leg sell only1.5net, ending at83from100.
+The same net exposure hedges3lots at0.5BASE/lot, not6gross lots. A hedge shortage
+keeps the committed primary and270e-9BASE*seconds residual under its explicit
+deadline/abandon rule. Cumulative-mode exact opportunity retry during late cancel
+does not duplicate commands, physical fills, fees or report clocks. A supplied
+prefix policy has identical financial arrays via family facade and generic route.
+
+Original unsuccessful challenge receipts remain. Initial expectations incorrectly
+included accepted-report zero deltas as fills and assumed an uncreated zero
+position row; assertions now filter actual fill code and compare absent inventory
+as absent, not fabricate a ledger row. The fee-bearing hedge first declared only
+taker fees; native correctly rejected ambiguous pending-risk completion. The
+fixture now explicitly declares equal maker/taker fees, without bypassing that
+guard. No production patch or weakened financial tolerance was made for these
+controls. Exact source-report deduplication and modeled opportunity retry remain
+different contracts; this is not arbitrary external-report injection support.
+
+## Final Source, Public Families And Documentation
+
+Stable reporting:1393PASS/47historical-source-lock deselections. Actual Rust
+execution:375library+5recorded-order tests PASS, including TOTALamend10->8after3
+filled and cumulative1/2/3with retry/repeated totals. A build was first stopped
+by RESOURCE_GUARD; old receipt lacks a trigger-detail sample. Inspection found
+that retained usage subtracted two scans of changing Cargo scratch. The new
+single-scope retained scan excludes scratch directly;19archive/resource/owner
+controls and the subsequent Rust build PASS without increasing any budget.
+
+Stable native broad execution:1196PASS/2SKIP/1draft-doc-link failure. The failing
+node was the combined generated/architecture/benchmark/docs gate: three report
+links appeared before their files existed. Fix draft ordering, then rerun exactly
+that node:1PASS. Original failed command stays failed. Final documentation and
+anchors are checked again after all real reports exist; no placeholder evidence
+or full optimizer rerun was used.
+
+Both installed artifacts additionally execute10family/policy controls, including
+triangular, prefunded cross-venue, receipt/debt/hedge and European options; each
+compares the same request with the generic native financial owner. No private
+alpha, new search study or observed/calibration claim. Their tool is committed
+separately and all module origins remain inside the exact outside target.
+
+The initial evidence-wrapper expected abbreviated statusPASSinstead of the actual
+PASS_BOUNDED_SYNTHETIC_CONSUMER. Its failed receipt remains; recovery verifies the
+existing test index and exact full status, with no finance/test rerun. A generated
+reference review initially classified directories as non-files. The corrected
+current document checks14recorded directory member sets directly; all match.
+Only four file-reference occurrences changed (current plan/registration/harness),
+not the protected financial source. Provisional JSON predecessors are retained.
+
+## Retention And Handoff
+
+Consumer output archive PASS:40,990,024original bytes preserved as8,686,345bytes,
+with content-identical internal hardlinks and every extracted member verified.
+Failed probe output remains alongside final light/dark PNG/SVG/PDF and the small
+review gallery. Exact package artifacts, command logs, JUnit and prior evidence
+remain protected. Host cleanup and terminal custody are separate final receipts;
+cleaned consumers must be freshly installed before another execution.
+
+The310-record/five-manifest join has157directly named current-witness rows and
+153phase/suite-scoped rows. No blanket310PASS, venue calibration, private-alpha
+pilot or full native-currency WFO claim. Final scope acceptance, remote source-lock
+migration/six-cell qualification and publication remain separate owner decisions.

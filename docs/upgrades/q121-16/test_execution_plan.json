@@ -3,6 +3,16 @@
   "phase": "Q121-16",
   "authorization": "OWNER_APPROVED_LOCAL_ONLY",
   "entry_commit": "0128b04",
+  "external_scratch": [
+    "/tmp/quantbt-q12116-attempt-001/consumer-wheel",
+    "/tmp/quantbt-q12116-attempt-001/consumer-sdist",
+    "/tmp/quantbt-q12116-attempt-001/consumer-wheel-final",
+    "/tmp/quantbt-q12116-attempt-001/consumer-sdist-final"
+  ],
+  "internal_scratch_children": [
+    "cargo", "core-build", "sdist-build", "native-import", "pytest", "numba",
+    "hypothesis", "uv-cache", "core-build-v3", "sdist-build-v3"
+  ],
   "pair": {"core": "1.2.1", "native": "0.4.4"},
   "limits": {
     "numeric_threads": 1,
