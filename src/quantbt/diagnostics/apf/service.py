@@ -137,10 +137,15 @@ class QuantBTDiagnostics:
         if key in self._cache:
             self.work["analysis_cache_hits"] = self.work.get("analysis_cache_hits",0)+1
             self._cache.move_to_end(key)
-            roots = tuple(str(root) for root in getattr(self.source,"protected_roots",()))
+            roots = tuple(dict.fromkeys(str(root) for root in (
+                *getattr(self.source,"protected_roots",()),
+                *getattr(research_options.get("training"),"protected_roots",()))))
             return APFResult(self._cache[key],roots)
         result = self._prepare_validated(bundles,runs=runs,plan=plan,**options)
         enriched = build_research(result,recipe=recipe,candidate=candidate,baseline=baseline,**research_options)
+        roots = tuple(dict.fromkeys((*enriched.protected_roots,
+            *getattr(research_options.get("training"),"protected_roots",()))))
+        enriched = APFResult(enriched.record, roots)
         self.work["analysis_runs"] = self.work.get("analysis_runs",0)+1
         self._retain(key,enriched.record)
         return enriched

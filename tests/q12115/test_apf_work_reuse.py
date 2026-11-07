@@ -59,3 +59,23 @@ def test_cache_clear_and_wrong_typed_options_still_fail_closed():
         execute(options)
     options["service"].clear()
     assert options["service"].retained_cache_bytes==0
+
+
+def test_fresh_and_cached_analysis_protect_both_training_and_evaluation_sources(tmp_path):
+    from types import SimpleNamespace
+    from quantbt.diagnostics.apf.results import APFResult
+    from quantbt.diagnostics.apf.errors import ArchiveSecurityError
+
+    options, _ = study()
+    evaluation, training = tmp_path / "evaluation", tmp_path / "training"
+    evaluation.mkdir()
+    training.mkdir()
+    original = options["service"].source
+    options["service"].source = SimpleNamespace(catalog=original.catalog, protected_roots=(str(evaluation),))
+    options["training"] = APFResult(options["training"].record, (str(training),))
+    for _ in range(2):
+        result = execute(options)
+        assert set(result.protected_roots) == {str(evaluation), str(training)}
+        for root in (evaluation, training):
+            with pytest.raises(ArchiveSecurityError):
+                result.plot(view="canonical", export=root / "output.png")
