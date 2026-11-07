@@ -1,0 +1,34 @@
+{
+  "schema": "quantbt.q12115.wfo_causal_no_regression.v1",
+  "status": "PASS_WITHIN_DECLARED_SYNTHETIC_CONTRACTS",
+  "source_manifest": "docs/upgrades/q121-15/source_authority_changes_v4.json",
+  "native_receipt": ".maturin/q121-15/attempt-001/native-candidate-v2.json",
+  "publication": "NOT_AUTHORIZED",
+  "proof_groups": [
+    {"receipt": "public-final-source-v5", "scope": "Mode1 global/per-fold-decay/nested-causal; Mode4 global/per-fold-causal; Mode5 full-development; prepared/reference asks, tells, parameters, trial ledgers and finance"},
+    {"receipt": "mature-event-meta-current", "passed": 40, "scope": "generic callback and command Python/Rust plus numeric W3; actual mature fit/rank and independent measurement/account rebuild"},
+    {"receipt": "mature-v3-meta-current", "passed": 12, "scope": "generic v3-next-open Python/Rust mature fit/rank; actual boundary metadata, off/shadow RNG and future mutation"},
+    {"receipt": "mature-scalar-meta-current", "passed": 127, "skipped": 3, "scope": "signal_notional, notional, unit, pct_equity and DCA at three cutoffs"},
+    {"receipt": "mature-package-meta-current", "passed": 92, "skipped": 12, "scope": "portfolio, basket, arbitrage and delivery/roll at three cutoffs"},
+    {"receipt": "mature-intrabar-meta-current", "passed": 23, "skipped": 3, "scope": "intrabar original account at three cutoffs"},
+    {"receipt": "wfo-regression-v2", "scope": "313 tests pass; original process-path failure retained, not an overall PASS"},
+    {"receipt": "producer-review-and-safe-process", "scope": "corrected actual process four-sampler matrix plus producer projection checks"}
+  ],
+  "mature_protocol": {"minimum_origins": 12, "lambda": 10, "scalar_package_intrabar_cutoffs_utc": ["2022-04-30", "2023-04-30", "2024-04-30"], "event_and_v3_mature_cutoffs_utc": ["2022-04-30"], "data": "public synthetic", "economic_superiority_claim": false},
+  "verified_properties": [
+    "Models and full eligible-pool predictions exist; selected params are actually applied, not only fallback-tested.",
+    "Future OHLCV/funding and unavailable labels/artifacts do not change an earlier eligible decision.",
+    "Late corrections and labels published during search are excluded from the frozen fit; permitted correction positive controls remain sensitive.",
+    "Original IS/forward Sharpe, sample count/std and activity contract reconcile with independent endpoint execution.",
+    "Off/shadow preserve original search and global RNG; cached/uncached and native/reference policy/account witnesses agree.",
+    "Caller history/pool ordering and ties preserve the declared total decision rule.",
+    "Generic continuous deployment and W3 segmented reset-flat accounting remain different contracts."
+  ],
+  "skip_disposition": "18 comparisons with an inapplicable same-close scalar scorer stay SKIPPED. The affected DCA/portfolio/package/intrabar original-account tests ran; no skipped comparison is called PASS.",
+  "limits": [
+    "Global or full-development procedures are not relabeled causal historical deployment.",
+    "Sampler exact continuation is not automatic full-WFO financial-state recovery.",
+    "No new continuous W3 carry, arbitrary meta-mode activation or native-currency financial-request WFO is certified.",
+    "These controls do not measure market edge, general model quality or mature-meta performance on private alphas."
+  ]
+}

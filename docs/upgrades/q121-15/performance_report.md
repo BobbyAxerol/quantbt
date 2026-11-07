@@ -38,8 +38,8 @@ does not certify the remaining routes. The full source-bound evidence is
 
 ## Pending Measurements
 
-High-churn generic callback, numeric reactive controls, static/target/pct-equity,
-shared portfolio, intrabar, bounded package, options, all five public WFO modes
+High-churn generic/numeric callback, target/pct-equity, shared portfolio,
+intrabar, bounded package, all five public WFO modes
 and reporting have their own registered rows. Final-source warm/cold completion,
 APF fresh/prepared costs and resource synthesis remain open at this checkpoint.
 Earlier short/noisy fast-route results remain retained and INCONCLUSIVE; they
@@ -50,3 +50,37 @@ The registered five cold samples are descriptive and do not replace the warm
 twenty-pair gate. APF new capabilities have no B0 implementation; unavailable
 is not a zero-cost or passing comparison. APF research costs retain the exact
 Q121-14 request and five descriptive repetitions, not a new economics study.
+
+## Additional Completed Warm Rows
+
+Each row below has twenty pairs on the final production source. Ratios are
+B2 time divided by baseline time; lower is faster. Command success means
+measurements were retained, not that every statistical gate passed.
+
+| Workload | B0 p50 | B1 p50 | B2 p50 | B2/B0 Gate | B2/B1 Gate |
+|---|---|---|---|---|---|
+| Numeric every-bar, 100k | 348.264 ms | 334.337 ms | 330.971 ms | PASS | PASS |
+| Static commands, 100k | 214.472 ms | 237.843 ms | 246.740 ms | INCONCLUSIVE | INCONCLUSIVE |
+| Options, 1k snapshots | 1321.389 ms | 1320.758 ms | 1299.555 ms | INCONCLUSIVE | PASS |
+
+Static-command point estimates are slower: p50 ratio1.1505 versusB0 and1.0374
+versusB1. Its respective p95 ratios are1.2066 and1.1090; wide confidence
+intervals cross the frozen boundaries. These are not reported as no-regression
+PASS, nor offset by the faster generic callback. The raw final-source summary
+is `public15-benchmarks/warm-fast-final/summary.json` in the retained lane.
+
+## What The WFO Timing Fixture Means
+
+The registered matched five-mode performance fixture is a complete public
+`walk_forward.backtest` with4,096daily bars and16TPE attempted proposals in a
+finite16-point space. Duplicates remain; this is not an exhaustive grid. It
+uses global selection, native-prepared WFO off, execution reuse off, full trial
+ledger and compact financial retention. Mode2 uses its declared proxy scorer;
+the other modes use endpoint scoring. These settings are identical across arms.
+
+Consequently these timings do not certify mature-meta latency, arbitrary
+strategies, the best available prepared/batch configuration, causal retraining
+speed or every sampler/profile combination. Those contracts have separate
+functional, maturity, RNG and information-rights evidence. Mode5 timing is
+full-development calibration, not independent OOS. No new native-currency WFO
+route is timed or inferred from a terminal balance.
