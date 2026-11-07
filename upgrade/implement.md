@@ -3,7 +3,7 @@
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
 **Latest authorized state - Q121-16:** **LOCAL_CANDIDATE_QUALIFIED_SCOPED /
-HOST_CLEANUP_COMPLETE / WAITING_OWNER_SCOPE_REVIEW / NO_CAPABILITY_PROMOTED**.
+HOST_CLEANUP_COMPLETE / OWNER_ACCEPTED_SCOPED_LOCAL_DISPOSITION / NO_CAPABILITY_PROMOTED**.
 The owner accepted Q121-15's scoped source/correctness/measurement handoff:
 7/34 warm performance comparisons PASS and27 INCONCLUSIVE stay unchanged;
 this is not a blanket performance PASS or a retrospective threshold waiver.
@@ -17,6 +17,11 @@ See [Q121-15 terminal report](../docs/upgrades/q121-15/phase_report.md) and
 protected files; host cleanup recovers591,634,432bytes and keeps46.44MiBretained
 under64MiB. Installed sites are removed and require fresh installation for rerun.
 CI, push, merge, tags, publication and production activation remain unauthorized.
+The [owner disposition](../docs/upgrades/q121-16/owner_disposition.json) accepts
+only this scoped local handoff: 157/310 records have directly named witnesses;
+153 retain phase/suite bindings. Broader observed/calibration claims still need
+review. This additive approval does not rewrite historical receipts or make the
+whole guide PASS; all 27 Q121-15 benchmark INCONCLUSIVE results remain unchanged.
 
 **Previous authorized state - Q121-14:** **LOCAL_SCOPED_PASS /
 HOST_CLEANUP_COMPLETE / OWNER_REVIEW_READY** for the approved public synthetic
@@ -40209,8 +40214,9 @@ with observed venue/user-alpha claims explicitly unqualified and absolute
 APF costs retained. Q121-15 now has owner-accepted scoped disposition, preserving
 7PASS/27INCONCLUSIVE performance comparisons. Q121-16 is approved LOCAL; exact
 1.2.1/0.4.4 wheel/sdist consumers and selected regressions qualify locally; host
-terminal cleanup is complete and final scope review remains distinct. No remote/release workflow
-or public version activation follows automatically.
+terminal cleanup is complete and the owner accepts the scoped local disposition.
+Whole-guide acceptance and broader observed/calibration review remain distinct.
+No remote/release workflow or public version activation follows automatically.
 **Original planning checkpoint:** PLAN_WRITTEN / PHASE_APPROVALS_PENDING /
 IMPLEMENTATION_NOT_STARTED (historical, superseded by the current phase map).
 **Owner request:** 2026-11-05, Asia/Saigon. Add the 16 existing guide phases,
@@ -40263,7 +40269,8 @@ Q121-01 reproduces actual source and installed behavior before assigning bugs.
 
 The owner approved Q121-01..16 sequentially, with their scoped exit gates.
 Row03 retains an owner-deferred cost review, not an unconditional PASS. Row15
-has accepted scoped disposition; row16 remains local handoff/review, not release.
+has accepted scoped disposition; row16 has owner-accepted scoped local handoff,
+not whole-guide/profile promotion or release approval.
 Historical non-PASS receipts retain
 their original status; foundation tests do not certify downstream financial,
 statistical, rendering or release claims.
@@ -40285,7 +40292,7 @@ statistical, rendering or release claims.
 | [Q121-13](#q121-13) | APF artifacts, archives and canonical return service | 02,03,04 | LOCAL_SCOPED_PASS / HOST_CLEANUP_COMPLETE / OWNER_REVIEW_READY |
 | [Q121-14](#q121-14) | APF dependence, marginal economics and replay bridge | 13; joint replay also 11,12 | LOCAL_SCOPED_PASS / HOST_CLEANUP_COMPLETE / OWNER_REVIEW_READY |
 | [Q121-15](#q121-15) | Public/WFO integration, performance and domain plot closure | 12,13,14 | OWNER_ACCEPTED_SCOPED_DISPOSITION / CLEANUP_PASS / 27_COST_COMPARISONS_INCONCLUSIVE |
-| [Q121-16](#q121-16) | Independent review, installed artifacts, docs and handoff | 12,13,14,15 | LOCAL_CANDIDATE_QUALIFIED_SCOPED / HOST_CLEANUP_COMPLETE / OWNER_SCOPE_REVIEW |
+| [Q121-16](#q121-16) | Independent review, installed artifacts, docs and handoff | 12,13,14,15 | LOCAL_CANDIDATE_QUALIFIED_SCOPED / HOST_CLEANUP_COMPLETE / OWNER_ACCEPTED_SCOPED_LOCAL_DISPOSITION / NO_CAPABILITY_PROMOTED |
 
 Parallel work requires separate owner-approved phases and disjoint ownership;
 dependency readiness alone is not authorization. APF descriptive contracts can
@@ -42791,7 +42798,7 @@ affected certificates. No automatic push, main merge, CI, release or default pro
 <a id="q121-16"></a>
 ### Phase Q121-16 - Independent Validation, Package/Docs And Release-Candidate Handoff
 
-**Status:** LOCAL_CANDIDATE_QUALIFIED_SCOPED / HOST_CLEANUP_COMPLETE / WAITING_OWNER_SCOPE_REVIEW / NO_CAPABILITY_PROMOTED.
+**Status:** LOCAL_CANDIDATE_QUALIFIED_SCOPED / HOST_CLEANUP_COMPLETE / OWNER_ACCEPTED_SCOPED_LOCAL_DISPOSITION / NO_CAPABILITY_PROMOTED.
 **Current local handoff:** [human report](../docs/upgrades/q121-16/release_candidate_report.md),
 [candidate snapshot](../docs/upgrades/q121-16/release_candidate_report.json),
 [current capability matrix](../docs/upgrades/q121-16/release_capability_matrix.json),
@@ -42799,6 +42806,12 @@ affected certificates. No automatic push, main merge, CI, release or default pro
 [test/mutation index](../docs/upgrades/q121-16/full_test_and_mutation_index.json),
 [terminal receipt](../docs/upgrades/q121-16/terminal_receipt.json) and
 [host cleanup](../docs/maintenance/Q121_16_CLEANUP.md).
+The additive [owner disposition](../docs/upgrades/q121-16/owner_disposition.json)
+records acceptance of this limited local handoff, not a 310-record/whole-guide
+PASS or acceptance of unqualified observed/calibration profiles. Historical
+terminal/source-pin receipts retain their original pending-review state; current
+approval metadata and human documentation are a docs-only continuation, not a
+new source/artifact certificate or a rerun of the historical protected-file scan.
 Core v3 wheel/sdist and sdist-built wheel contain467canonical package members;
 each base consumer validates354loaded module origins. Both installed artifacts
 additionally execute10family/policy facade-versus-generic controls. These are
@@ -42852,6 +42865,15 @@ tags/main merge, activation, trades/borrowing/transfers and private research nee
 | Q121-16-W06 | **Reviewer/owner handoff** - Independent reviewer receipt, phase-report index, approved/merged hashes when permitted and final package validation status. Present exact pair/source/visual-export certification and explicit remaining owner decisions. | Actual reviewed SHA/receipt and artifact digests; WAITING_OWNER_REVIEW/READY_FOR_RELEASE_REVIEW are not published; no mainnet/release action or unearned approval. |
 
 **Domain Decisions / Owner Amendments:**
+- Current owner approval accepts Q121-16 local qualification only within the
+  tested scope, explicitly retaining 157 direct named-witness records and 153
+  phase/suite-bound records. Broader observed/calibration claims remain review
+  required; Q121-15's 27 benchmark INCONCLUSIVE results remain unchanged. This
+  approval does not authorize CI, push, merge, tags, publication, production
+  activation or any new capability promotion. Record it additively in the
+  [owner disposition](../docs/upgrades/q121-16/owner_disposition.json), preserving
+  all original receipts and the unrelated owner plan edit. No runtime/build
+  rerun, new consumer environment or cleanup is required for this docs-only step.
 - Owner approved the scoped Q121-15 disposition and local Q121-16 execution.
   Keep all27 inconclusive performance comparisons and historical failures;
   acceptance authorizes handoff, not relabeling old statistical gates PASS.

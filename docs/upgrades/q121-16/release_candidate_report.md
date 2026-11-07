@@ -1,6 +1,9 @@
 # Q121-16 Local Candidate Handoff
 
-Status: **LOCAL_CANDIDATE_QUALIFIED_SCOPED / WAITING_OWNER_SCOPE_REVIEW**.
+Status: **LOCAL_CANDIDATE_QUALIFIED_SCOPED / OWNER_ACCEPTED_SCOPED_LOCAL_DISPOSITION / NO_CAPABILITY_PROMOTED**.
+The [owner disposition](owner_disposition.json) records subsequent acceptance of
+this limited local handoff only. Broader observed/calibration claims still need
+review; Q121-15's 27 INCONCLUSIVE benchmark comparisons remain unchanged.
 The operational exit is recorded separately in `terminal_receipt.json` after host
 cleanup; the generated pre-cleanup JSON is an evidence snapshot, not that receipt.
 This is not publication,
@@ -112,7 +115,11 @@ The final join has 157 records with directly resolved current named witnesses;
 the remaining 153 retain phase/suite-scoped bindings, not fabricated per-record
 PASS. This is evidence granularity and claim review, not proof that 153 runtime
 features failed. Broader mandatory profile claims still require their own
-evidence/disposition; the owner has not yet accepted this final scope matrix.
+evidence/disposition. The owner accepts this scoped local disposition, not the
+whole matrix as PASS, broader profile promotion or publication. The additive
+approval binds the unchanged historical receipts; their original pending-review
+statuses remain historical. Current human-document/approval updates do not claim
+to repeat the prior source/artifact qualification or protected-file scan.
 
 Observed history includes one bounded ETHUSDT displayed-spot taker slice from
 Q121-09, not issue-family/queue/latency/impact calibration. Model-based spread/RFQ,
@@ -142,3 +149,5 @@ original facts; there was no deployment in this phase.
 Final cleanup, current source/artifact hashes, final test counts and remaining
 scope decisions are appended through the terminal JSON/receipt, never by turning
 an old failed command into PASS.
+This subsequent approval-only continuation created no build/test scratch or
+consumer environment and required no additional resource cleanup.
