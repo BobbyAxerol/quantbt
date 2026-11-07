@@ -2,19 +2,17 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Latest authorized state - Q121-15:** **OWNER_APPROVED / IN_PROGRESS /
-PUBLIC_SOURCE_CHECKS_PASS / FULL_PERFORMANCE_AND_CLOSEOUT_PENDING**.
-The approved source scope includes additive canonical views and the explicit
-native-currency/WFO NOT_SUPPORTED guard, not a new financial-WFO scorer.
-Current groups have111Q121-15PASS,1,197nativePASS/2historicalSKIP,
-313WFO PASS plus the separately passing corrected process matrix,
-234diagnosticPASS and1,010numerical metricPASS. These overlapping groups are
-not summed as unique tests. Historical source/AST locks retain their non-PASS
-receipts and exact successor scope; no blanket financial-unchanged claim.
-The [phase journal](../docs/upgrades/q121-15/journal.md) and
-[current source manifest](../docs/upgrades/q121-15/source_authority_changes_v4.json)
-record evidence and limits. Full paired/cold costs, final synthesis and host
-cleanup remain open. Q121-16, CI, push and publication are not authorized.
+**Latest authorized state - Q121-16:** **OWNER_APPROVED_LOCAL / IN_PROGRESS /
+INSTALLED_ARTIFACTS_PENDING / NO_CAPABILITY_PROMOTED**.
+The owner accepted Q121-15's scoped source/correctness/measurement handoff:
+7/34 warm performance comparisons PASS and27 INCONCLUSIVE stay unchanged;
+this is not a blanket performance PASS or a retrospective threshold waiver.
+Q121-15 source, measurements and host cleanup are complete; original receipts
+remain historical. Q121-16 independently qualifies the exact local candidate
+core1.2.1/native0.4.4, installed consumers, docs, visual outputs and handoff.
+See [Q121-15 terminal report](../docs/upgrades/q121-15/phase_report.md) and
+[Q121-16 registration](../docs/upgrades/q121-16/registration.md).
+CI, push, merge, tags, publication and production activation remain unauthorized.
 
 **Previous authorized state - Q121-14:** **LOCAL_SCOPED_PASS /
 HOST_CLEANUP_COMPLETE / OWNER_REVIEW_READY** for the approved public synthetic
@@ -42595,7 +42593,7 @@ push, main merge, capital write or release follows automatically.
 <a id="q121-15"></a>
 ### Phase Q121-15 - Native Performance, WFO Integration And Full Public Result Closure
 
-**Status:** SOURCE_AND_MEASUREMENTS_COMPLETE / CLEANUP_PASS / PERFORMANCE_DISPOSITION_PENDING / NO_CAPABILITY_PROMOTED.
+**Status:** SOURCE_AND_MEASUREMENTS_COMPLETE / CLEANUP_PASS / OWNER_ACCEPTED_SCOPED_DISPOSITION / NO_CAPABILITY_PROMOTED.
 **Current admission:** owner approves15 on baseline`cd50883`,same dev-derived
 branch. [Registration](../docs/upgrades/q121-15/test_execution_plan.json) freezes
 same-contract p50<=1.05,p95<=1.10,RSS<=1.10 and one numeric thread,2GiBRSS,
@@ -42784,7 +42782,7 @@ affected certificates. No automatic push, main merge, CI, release or default pro
 <a id="q121-16"></a>
 ### Phase Q121-16 - Independent Validation, Package/Docs And Release-Candidate Handoff
 
-**Status:** NOT_STARTED / APPROVAL_PENDING / TESTS_NOT_RUN / NO_CAPABILITY_PROMOTED.
+**Status:** OWNER_APPROVED_LOCAL / IN_PROGRESS / INSTALLED_TESTS_PENDING / NO_CAPABILITY_PROMOTED.
 **Goal:** independently qualify the exact candidate package and its public/
 visual outputs with honest capability-scoped evidence, then wait for owner review.
 **Entry / Dependencies:** Q121-12, Q121-13, Q121-14, Q121-15 and individual owner approval;
@@ -42821,6 +42819,15 @@ tags/main merge, activation, trades/borrowing/transfers and private research nee
 | Q121-16-W06 | **Reviewer/owner handoff** - Independent reviewer receipt, phase-report index, approved/merged hashes when permitted and final package validation status. Present exact pair/source/visual-export certification and explicit remaining owner decisions. | Actual reviewed SHA/receipt and artifact digests; WAITING_OWNER_REVIEW/READY_FOR_RELEASE_REVIEW are not published; no mainnet/release action or unearned approval. |
 
 **Domain Decisions / Owner Amendments:**
+- Owner approved the scoped Q121-15 disposition and local Q121-16 execution.
+  Keep all27 inconclusive performance comparisons and historical failures;
+  acceptance authorizes handoff, not relabeling old statistical gates PASS.
+  Pair core1.2.1/native0.4.4 is approved; preserve current API0.4/core ABI0.5
+  and independently versioned Q121 capabilities. Only the current local
+  CPython3.12/Linux artifact can be certified here; the supported3.11-3.13 /
+  Ubuntu22.04/24.04 remote matrix remains NOT_RUN, separately authorized later.
+  [Registration](../docs/upgrades/q121-16/registration.md) freezes scope,
+  resource limits, cleanup inventory and evidence boundaries before execution.
 - OPEN before W02: owner selects the future clean core/native pair, exact
   candidate SHA, platform/Python/ABI support and dependency locks. Pin build
   inputs, protocol/schema and artifacts independently; historical core1.2.0/
