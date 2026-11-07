@@ -25,8 +25,9 @@ whole guide PASS; all 27 Q121-15 benchmark INCONCLUSIVE results remain unchanged
 The [follow-up acceptance plan](#q121-followup-acceptance) and
 [test-gap review](../docs/upgrades/q121-16/acceptance_gap_review.md) propose eight
 separately approved subphases to close traceability, financial WFO, real-market
-public-alpha, execution, APF, performance and final artifact gaps. They are
-PLAN_ONLY; no new implementation, data acquisition, CI or publication is approved.
+public-alpha, execution, APF, performance and final artifact gaps. The owner has
+now approved Q121-16.1 LOCAL execution only;16.2..16.8 remain proposed. No new
+data acquisition, CI/push, publication or broader capability promotion is approved.
 
 **Previous authorized state - Q121-14:** **LOCAL_SCOPED_PASS /
 HOST_CLEANUP_COMPLETE / OWNER_REVIEW_READY** for the approved public synthetic
@@ -43008,7 +43009,7 @@ installed. No automatic push, main merge, tag, CI, release or production activat
 <a id="q121-followup-acceptance"></a>
 ### Q121 Follow-Up Acceptance - Current Debt, Public Alphas And Real Data
 
-**Status:** PLAN_ONLY / OWNER_APPROVAL_REQUIRED_PER_SUBPHASE / TESTS_NOT_RUN.
+**Status:** Q121-16.1_APPROVED_LOCAL_IN_PROGRESS / OTHER_SUBPHASES_PROPOSED.
 **Authority:** the owner requests a detailed assessment of existing/missing
 tests and smaller phases to close acceptance, with public simulated strategies
 executed through QuantBT on real data. This is planning permission only.
@@ -43016,7 +43017,11 @@ The accepted Q121-16 local disposition and all old receipts remain unchanged.
 **Assessment:** [phase-by-phase gap review](../docs/upgrades/q121-16/acceptance_gap_review.md).
 The owner additionally requests [performance/resource work in every subphase](#q121-followup-optimization-contract)
 and [actual public strategy execution](#q121-followup-public-strategies), not
-only helper/oracle tests. Both additions remain proposed for renewed approval.
+only helper/oracle tests. The initial proposal is superseded by the approval below.
+**Current execution approval:** the owner approved the amended plan and
+Q121-16.1 LOCAL only. Its [registration](../docs/upgrades/q121-16-1/registration.md)
+and [budget](../docs/upgrades/q121-16-1/test_execution_plan.json) govern execution.
+Q121-16.2..16.8 remain separately approval-gated; no CI/push/publication approval.
 
 These eight acceptance subphases attach to the existing Q121 owners and
 Q121-16-W01..W06. They do not renumber the guide's16phases, add to its96original
@@ -43028,7 +43033,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 
 | Subphase | Existing owners | Specific debt / acceptance target | Status |
 |---|---|---|---|
-| [Q121-16.1](#q121-16-1) |01..16;16-W01/W04/W05 | 153 suite-bound records,47 historical locks, two optional baseline failures, stale current-view descriptions | PROPOSED_NOT_STARTED |
+| [Q121-16.1](#q121-16-1) |01..16;16-W01/W04/W05 | 153 suite-bound records,47 historical locks, two optional baseline failures, stale current-view descriptions | OWNER_APPROVED_LOCAL / IN_PROGRESS |
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | PROPOSED_NOT_STARTED |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | PROPOSED_NOT_STARTED |
 | [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | PROPOSED_NOT_STARTED |
@@ -43180,7 +43185,9 @@ build, data download, consumer scratch, CI or publication ran; cleanup not neede
 <a id="q121-16-1"></a>
 #### Phase Q121-16.1 - Acceptance Reconciliation, Current-Source Gates And Missing Witnesses
 
-**Status:** PROPOSED_NOT_STARTED / OWNER_APPROVAL_REQUIRED.
+**Status:** OWNER_APPROVED_LOCAL / IN_PROGRESS / NO_CAPABILITY_PROMOTION.
+**Current registration:** [scope/resource/cleanup](../docs/upgrades/q121-16-1/registration.md)
+and [test execution plan](../docs/upgrades/q121-16-1/test_execution_plan.json).
 **Goal:** establish which requirements are actually covered, which need a test
 and which need implementation/data; close test-infrastructure debt before finance.
 **Entry / Dependencies:** accepted local Q121-16 handoff, current source/dirty
