@@ -2,7 +2,21 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Latest authorized state - Q121-16.1:** **LOCAL_SCOPE_COMPLETE /
+**Latest authorized state - Q121-16.2:** **NAV_LOCAL_QUALIFIED /
+WHOLE_PHASE_OPEN / TRANSPORT_REPORT_SEMANTICS_PENDING**.
+The owner approved native observations using existing clocks, explicit opening/
+event/grid boundaries, pre/post capital snapshots and invalid NAV reasons.
+See the [registration](../docs/upgrades/q121-16-2/registration.md),
+[NAV contract](../docs/upgrades/q121-16-2/nav_contract.md) and
+[usage](../docs/upgrades/q121-16-2/NAV_USAGE.md).
+The [NAV report](../docs/upgrades/q121-16-2/nav_report.md) records291Python and
+133Rust cases PASS, exact source/native binding, legacy/retention parity,
+checkpoint/copy/pickle/future-mutation and committed-output failure witnesses.
+The transport/recorded-report freeze is still awaiting its separate answer;
+this is not a whole-phase exit or financial-WFO promotion.16.3..16.8 and
+CI/push/merge/tag/publication remain unauthorized.
+
+**Historical authorized state - Q121-16.1:** **LOCAL_SCOPE_COMPLETE /
 HOST_CLEANUP_COMPLETE / OWNER_REVIEW_READY / NO_CAPABILITY_PROMOTED**.
 The [current report](../docs/upgrades/q121-16-1/phase_report.md) reconciles all310
 records without rewriting history:91of153previous suite-bound rows now have
@@ -43021,7 +43035,7 @@ installed. No automatic push, main merge, tag, CI, release or production activat
 <a id="q121-followup-acceptance"></a>
 ### Q121 Follow-Up Acceptance - Current Debt, Public Alphas And Real Data
 
-**Status:** Q121-16.1_LOCAL_SCOPE_COMPLETE_OWNER_REVIEW_READY / OTHER_SUBPHASES_PROPOSED.
+**Status:** Q121-16.1_LOCAL_SCOPE_COMPLETE / Q121-16.2_LOCAL_IN_PROGRESS / LATER_SUBPHASES_PROPOSED.
 **Authority:** the owner requests a detailed assessment of existing/missing
 tests and smaller phases to close acceptance, with public simulated strategies
 executed through QuantBT on real data. This is planning permission only.
@@ -43030,10 +43044,12 @@ The accepted Q121-16 local disposition and all old receipts remain unchanged.
 The owner additionally requests [performance/resource work in every subphase](#q121-followup-optimization-contract)
 and [actual public strategy execution](#q121-followup-public-strategies), not
 only helper/oracle tests. The initial proposal is superseded by the approval below.
-**Current execution approval:** the owner approved the amended plan and
-Q121-16.1 LOCAL only. Its [registration](../docs/upgrades/q121-16-1/registration.md)
-and [budget](../docs/upgrades/q121-16-1/test_execution_plan.json) govern execution.
-Q121-16.2..16.8 remain separately approval-gated; no CI/push/publication approval.
+**Current execution approval:** the owner approved Q121-16.1 (locally complete)
+and then Q121-16.2 LOCAL with explicit opt-in NAV semantics. The current
+[registration](../docs/upgrades/q121-16-2/registration.md) and
+[budget](../docs/upgrades/q121-16-2/test_execution_plan.json) govern16.2.
+Transport/report semantic freeze is pending;16.3..16.8 remain separately
+approval-gated. No CI/push/publication approval.
 
 These eight acceptance subphases attach to the existing Q121 owners and
 Q121-16-W01..W06. They do not renumber the guide's16phases, add to its96original
@@ -43046,7 +43062,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | Subphase | Existing owners | Specific debt / acceptance target | Status |
 |---|---|---|---|
 | [Q121-16.1](#q121-16-1) |01..16;16-W01/W04/W05 |153records reconciled to direct slices or specific downstream gates;47lock successors; optional fixtures; current projection |LOCAL_SCOPE_COMPLETE / OWNER_REVIEW_READY |
-| [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | OWNER_APPROVED_LOCAL / CONTRACT_FREEZE_IN_PROGRESS |
+| [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | NAV_LOCAL_QUALIFIED / TRANSPORT_REPORT_FREEZE_PENDING / WHOLE_PHASE_OPEN |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | PROPOSED_NOT_STARTED |
 | [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | PROPOSED_NOT_STARTED |
 | [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | PROPOSED_NOT_STARTED |
@@ -43263,7 +43279,7 @@ WFO/platform gates stay in separately approved16.2..16.8; no new scope activated
 <a id="q121-16-2"></a>
 #### Phase Q121-16.2 - Financial Public Transport, Recorded Facts And Canonical NAV History
 
-**Status:** OWNER_APPROVED_LOCAL / CONTRACT_FREEZE_IN_PROGRESS.
+**Status:** OWNER_APPROVED_LOCAL / NAV_LOCAL_QUALIFIED / TRANSPORT_REPORT_FREEZE_PENDING / WHOLE_PHASE_OPEN.
 **Current Registration:** [scope/resource/cleanup](../docs/upgrades/q121-16-2/registration.md)
 and [test plan](../docs/upgrades/q121-16-2/test_execution_plan.json).
 The owner approved this subphase, then explicitly approved opt-in NAV sampling
@@ -43317,6 +43333,33 @@ restore and inverse matching are not smuggled into a narrow transport contract.
 schema/source/native hashes, rows/bytes/FFI counts and failed/successor receipts.
 **Commit Boundary / Rollback:** separate contract, native observation/reader,
 Python adapter and qualification commits; versioned opt-in, unchanged legacy defaults.
+
+**NAV Component Journal (owner-approved local continuation):**
+Production `80530b8` adds typed opt-in snapshots to the same native replay/carry/
+order authority, with no per-prefix finance replay. Current final252public/
+contract/accounting Python cases plus39source/owner/APF cases PASS;97account
+unit and36native integration cases PASS, without counting earlier reruns twice.
+Controls reconcile no-fill MTM1000->1010, pre/post-capital990->1190 and debt/
+claim terminal1192; score/compact/audit and observation-disabled states match.
+Same-clock callback grids, native checkpoint isolation, future mutation,
+immutable deepcopy/pickle, stale/missing/negative NAV and final-buffer poisoning
+are covered. Final native wheel SHA256
+`b8207ede7e57ebf6a652db3aa49d4210d7cb1f638c02c7aa63237dd27ceac583`
+is source-bound; the773-member current guard permits exactly18NAV source paths,
+retaining Q121-16.1's767-member manifest and failed receipts unchanged.
+The [NAV report](../docs/upgrades/q121-16-2/nav_report.md) and
+[usage](../docs/upgrades/q121-16-2/NAV_USAGE.md) distinguish financial facts from
+TWR/scoring and expose price/revision/clock witnesses. A/B envelope and new
+recorded-report ingress are not implemented pending the submitted semantic
+freeze; wider D/E qualification follows their implementation. No whole16.2
+exit, financial WFO, new strategy/optimizer, CI/push or publication is claimed.
+Registered scratch is cleaned between local rounds; exact restoration of the
+same wheel/import hashes is qualified without rebuild or receipt replacement.
+The [component receipt](../docs/upgrades/q121-16-2/nav_component_receipt.json) and
+[host cleanup](../docs/maintenance/Q121_16_2_NAV_CLEANUP.md) retain all evidence,
+verify zero protected mismatch and record763,994,112bytes first-round recovery
+plus5,914,624bytes after restoration. Retained7,573,504bytes is below64MiB.
+Whole16.2 remains open pending transport/report freeze; no new phase activated.
 
 <a id="q121-16-3"></a>
 #### Phase Q121-16.3 - Financial WFO, Public Route Parity And Mature Meta Qualification

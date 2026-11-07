@@ -33,8 +33,13 @@ times, kinds = history.buffers["clocks"], history.buffers["kinds"]
 
 Times are explicit UTC nanoseconds, not automatically inferred bar timestamps.
 `clocks` columns are sampled/economic/available/received; `identities` columns
-are event/source/sequence. Native scheduler source IDs are not ticker names or
-substitutes for financial-operation source-event IDs in the posting tables.
+are event-identity/source-identity/sequence. In direct financial replay these
+are the operation ID, its declared source-event ID and zero (no source sequence
+was supplied). In causal carry/order execution they are the native clock's
+event ID, SourceId and source sequence. These two source namespaces must not be
+joined as if interchangeable feed IDs. Boundary rows have zero identities.
+Direct facts have no receive field, so their received clock equals availability;
+causal events retain their declared receive clock, including delayed receipt.
 
 Kinds: 0 opening, 1 committed event, 2 pre-capital, 3 post-capital, 4 grid,
 5 closing. Grid rows follow all events at their timestamp. Paused callbacks do

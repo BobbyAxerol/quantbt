@@ -1,0 +1,68 @@
+{
+  "artifact_scope": "LOCAL_CPYTHON312_ONLY_NOT_PUBLIC_CERTIFICATION",
+  "available_bytes": 14406971392,
+  "cleanup_path": ".maturin/q121-16-2/attempt-001/cleanup-nav-final.json",
+  "financial_wfo": "NOT_ACTIVATED",
+  "free_inodes": 6217519,
+  "future_phases": "NOT_AUTHORIZED",
+  "proofs": {
+    "native-account-regression-final": {
+      "path": ".maturin/q121-16-2/attempt-001/native-account-regression-final/receipt.json",
+      "sha256": "827128221260823d0beb7df9c57ef0c8ee0959b02a49734e2c6ef8cbf73979c0"
+    },
+    "native-nav-build-v2": {
+      "path": ".maturin/q121-16-2/attempt-001/native-nav-build-v2/receipt.json",
+      "sha256": "ce73593300c288ff67ac5f3b4cc4504336254f1765b343c16998941a46ef6e1b"
+    },
+    "native-nav-suites-final": {
+      "path": ".maturin/q121-16-2/attempt-001/native-nav-suites-final/receipt.json",
+      "sha256": "b453572605752865455d6333c341b452c7c3bcb4dd26094ecaf23c8032578169"
+    },
+    "nav-architecture": {
+      "path": ".maturin/q121-16-2/attempt-001/nav-architecture/receipt.json",
+      "sha256": "088bca9944b5e30b4a54a2f3dd6887d5f2b083b1f3dc962397645ac48af8d602"
+    },
+    "nav-docs-links": {
+      "path": ".maturin/q121-16-2/attempt-001/nav-docs-links/receipt.json",
+      "sha256": "481d2bde61aea7c6d44a56286dae9e49207fd0f79dfa7e1d488fd806b88ae799"
+    },
+    "nav-restore-exact": {
+      "path": ".maturin/q121-16-2/attempt-001/nav-restore-exact/receipt.json",
+      "sha256": "694a2a17366e2f3ab5a6ce453c85356e80b23aa197b4ed0e333b9236f4addfc0"
+    },
+    "nav-restored-import": {
+      "path": ".maturin/q121-16-2/attempt-001/nav-restored-import/receipt.json",
+      "sha256": "483522075626a58e8d2ed86c779bf701cc1efcdd2362143729ff22694ddf9b71"
+    },
+    "nav-stable-final": {
+      "path": ".maturin/q121-16-2/attempt-001/nav-stable-final/receipt.json",
+      "sha256": "359db017977a6136dc158d23abd21b8df3e2d28c5f4701f2b98eb5f43e619f8b"
+    }
+  },
+  "publication": "NOT_AUTHORIZED",
+  "python_cases": 291,
+  "retained_bytes": 7573504,
+  "rust_cases": 133,
+  "schema": "quantbt.q121162.nav_component_receipt.v1",
+  "source": {
+    "historical_financial_invariance_claim_reissued": false,
+    "historical_inputs_checked": 6,
+    "inventory_scans": 1,
+    "members": 773,
+    "native_artifacts_qualified": false,
+    "pair": {
+      "core": "1.2.1",
+      "native": "0.4.4"
+    },
+    "publication": "NOT_AUTHORIZED",
+    "schema": "quantbt.q121162.source_qualification.v1",
+    "seconds": 0.3130891459877603,
+    "source_bytes_checked": 10245811,
+    "source_commit": "80530b883b8dfd63a768b0d327bbe176691f0d4e",
+    "status": "PASS_EXACT_CURRENT_SOURCE_ONLY"
+  },
+  "status": "NAV_LOCAL_QUALIFIED",
+  "wheel": ".maturin/q121-16-2/attempt-001/native-wheel-v2/quantbt_native-0.4.4-cp312-cp312-manylinux_2_34_x86_64.whl",
+  "wheel_sha256": "b8207ede7e57ebf6a652db3aa49d4210d7cb1f638c02c7aa63237dd27ceac583",
+  "whole_phase_status": "OPEN_TRANSPORT_REPORT_FREEZE_PENDING"
+}
