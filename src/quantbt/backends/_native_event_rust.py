@@ -46,6 +46,7 @@ from ..errors import CommandValidationError, EngineErrorContext, NativeProtocolE
 from ..preparation.cache import ResetScope
 from ..strategies.commands import CommandBatchView
 from .native_audit_projection import command_terminal_report, legacy_liquidity, terminal_columns, terminal_fill_summary
+from .native_step_access import step_access
 
 
 RUST_NATIVE_API_VERSION = "0.4"
@@ -2466,6 +2467,8 @@ class RustReactiveSessionAdapter:
         tape; this method makes explicit Rust follow that exact exchange-rule
         contract without changing the command tape or endpoint API.
         """
+        if not commands:
+            return ()
         if not self.constraints.enabled:
             self.execution_counters["constraint_preflight_skipped"] += int(bool(commands))
             return tuple(commands)
@@ -2750,24 +2753,25 @@ class RustReactiveSessionAdapter:
             )
 
     def _consume_step(self, bar: int, payload) -> None:
+        read, has = step_access(payload)
         projection = self._projection
-        projection.equity = float(_step_value(payload, "equity", 0.0))
+        projection.equity = float(read("equity", 0.0))
         if self._full_contract:
-            positions = _step_value(payload, "positions")
+            positions = read("positions", None)
             if positions is not None:
                 projection.positions[:] = np.asarray(positions, dtype=np.float64)
         else:
-            projection.positions[0] = float(_step_value(payload, "position", 0.0))
-        fee = float(_step_value(payload, "fee", 0.0))
-        turnover = float(_step_value(payload, "turnover", 0.0))
-        funding = float(_step_value(payload, "funding", 0.0)) if self._full_contract else 0.0
-        initial_margin = float(_step_value(payload, "initial_margin", 0.0))
-        maintenance_margin = float(_step_value(payload, "maintenance_margin", 0.0))
+            projection.positions[0] = float(read("position", 0.0))
+        fee = float(read("fee", 0.0))
+        turnover = float(read("turnover", 0.0))
+        funding = float(read("funding", 0.0)) if self._full_contract else 0.0
+        initial_margin = float(read("initial_margin", 0.0))
+        maintenance_margin = float(read("maintenance_margin", 0.0))
         projection.initial_margin = initial_margin
         projection.maintenance_margin = maintenance_margin
-        projection.total_fee = float(_step_value(payload, "total_fee", projection.total_fee + fee))
-        projection.total_turnover = float(_step_value(payload, "total_turnover", projection.total_turnover + turnover))
-        projection.total_funding = float(_step_value(payload, "total_funding", projection.total_funding + funding))
+        projection.total_fee = float(read("total_fee", projection.total_fee + fee))
+        projection.total_turnover = float(read("total_turnover", projection.total_turnover + turnover))
+        projection.total_funding = float(read("total_funding", projection.total_funding + funding))
         if self.equity_path is not None:
             self.equity_path[bar] = projection.equity
         if self.pos_path is not None:
@@ -2782,9 +2786,9 @@ class RustReactiveSessionAdapter:
             self.initial_margin_path[bar] = initial_margin
         if self.maintenance_margin_path is not None:
             self.maintenance_margin_path[bar] = maintenance_margin
-        projection.liquidated = bool(_step_value(payload, "liquidated", False))
-        projection.liquidation_bar = int(_step_value(payload, "liquidation_bar", -1))
-        projection.liquidation_reason = int(_step_value(payload, "liquidation_reason", 0))
+        projection.liquidated = bool(read("liquidated", False))
+        projection.liquidation_bar = int(read("liquidation_bar", -1))
+        projection.liquidation_reason = int(read("liquidation_reason", 0))
         if self.online_score is not None:
             self.online_score.observe(
                 self.idx.asi8[bar],
@@ -2793,22 +2797,22 @@ class RustReactiveSessionAdapter:
                 initial_margin,
                 maintenance_margin,
             )
-        reported_fill_count = _step_has(payload, "fill_count")
-        reported_event_counts = _step_has(payload, "event_count")
+        reported_fill_count = has("fill_count")
+        reported_event_counts = has("event_count")
         if reported_fill_count:
-            projection.fill_count = int(_step_value(payload, "fill_end", projection.fill_count + int(_step_value(payload, "fill_count", 0))))
+            projection.fill_count = int(read("fill_end", projection.fill_count + int(read("fill_count", 0))))
         if reported_event_counts:
-            projection.event_count = int(_step_value(payload, "event_end", projection.event_count + int(_step_value(payload, "event_count", 0))))
-            rejected = int(_step_value(payload, "rejected_count", 0))
-            canceled = int(_step_value(payload, "canceled_count", 0))
-            projection.rejected_count = int(_step_value(payload, "total_rejected", projection.rejected_count + rejected))
-            projection.canceled_count = int(_step_value(payload, "total_canceled", projection.canceled_count + canceled))
+            projection.event_count = int(read("event_end", projection.event_count + int(read("event_count", 0))))
+            rejected = int(read("rejected_count", 0))
+            canceled = int(read("canceled_count", 0))
+            projection.rejected_count = int(read("total_rejected", projection.rejected_count + rejected))
+            projection.canceled_count = int(read("total_canceled", projection.canceled_count + canceled))
             if self.rejected_bar is not None:
                 self.rejected_bar[bar] += rejected
             if self.canceled_bar is not None:
                 self.canceled_bar[bar] += canceled
         fills = []
-        for fill_row in (_step_value(payload, "fills") or ()):
+        for fill_row in (read("fills", None) or ()):
             if self._full_contract:
                 order_code, symbol_code, side_sign, qty, price, fee = fill_row
                 symbol = self.symbols[int(symbol_code)]
@@ -2836,7 +2840,7 @@ class RustReactiveSessionAdapter:
         if fills:
             self.fills_by_bar[bar] = fills
         events = []
-        for event_row in (_step_value(payload, "events") or ()):
+        for event_row in (read("events", None) or ()):
             if self._full_contract:
                 event_kind, status, order_code, target_code = event_row[:4]
                 reject_code = int(event_row[5]) if len(event_row) > 5 else 0
@@ -2879,27 +2883,27 @@ class RustReactiveSessionAdapter:
                 self.events.append(event)
         if events:
             self.events_by_bar[bar] = events
-        snapshots = self._decode_active_order_rows(_step_value(payload, "active_orders") or ())
+        snapshots = self._decode_active_order_rows(read("active_orders", None) or ())
         if self.emit_context_active_orders:
             self._active_snapshot_cache = snapshots
             self.execution_counters["active_snapshot_materializations"] += 1
         else:
             self._active_snapshot_cache = self.empty_active_orders
         projection.fill_cursor = (
-            int(_step_value(payload, "fill_begin", max(0, projection.fill_count - len(fills)))),
-            int(_step_value(payload, "fill_end", projection.fill_count)),
+            int(read("fill_begin", max(0, projection.fill_count - len(fills)))),
+            int(read("fill_end", projection.fill_count)),
         )
         projection.event_cursor = (
-            int(_step_value(payload, "event_begin", max(0, projection.event_count - len(events)))),
-            int(_step_value(payload, "event_end", projection.event_count)),
+            int(read("event_begin", max(0, projection.event_count - len(events)))),
+            int(read("event_end", projection.event_count)),
         )
         projection.order_delta_cursor = (
-            int(_step_value(payload, "order_delta_begin", projection.event_cursor[0])),
-            int(_step_value(payload, "order_delta_end", projection.event_cursor[1])),
+            int(read("order_delta_begin", projection.event_cursor[0])),
+            int(read("order_delta_end", projection.event_cursor[1])),
         )
         projection.position_delta_cursor = (
-            int(_step_value(payload, "position_delta_begin", 0)),
-            int(_step_value(payload, "position_delta_end", 0)),
+            int(read("position_delta_begin", 0)),
+            int(read("position_delta_end", 0)),
         )
         self.execution_counters["order_delta_rows"] += projection.order_delta_cursor[1] - projection.order_delta_cursor[0]
         self.execution_counters["position_delta_rows"] += projection.position_delta_cursor[1] - projection.position_delta_cursor[0]

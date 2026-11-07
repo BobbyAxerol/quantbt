@@ -159,6 +159,7 @@ def scan_ordered_mark_depth(times_ns, equity):
             or times.dtype.kind not in "iu" or np.any(times[1:] < times[:-1])
             or not np.isfinite(marks).all() or marks[0] <= 0):
         raise ValueError("ordered finite mark path with positive opening NAV required")
-    summary, _, _ = _scan(memoryview(np.asarray(times, dtype=np.int64)), memoryview(marks),
-                         float(marks[0]), int(times[0]), 0., False)
-    return float(summary[0])
+    # The ordered-mark view asks only for maximum depth, not episode clocks.
+    # Same recurrence as _scan: a positive opening peak, updated before depth.
+    peaks = np.maximum.accumulate(marks)
+    return float(np.max(1. - marks / peaks))

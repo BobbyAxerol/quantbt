@@ -49,7 +49,7 @@ class QuantBTDiagnostics:
             self._cache[key] = record
             self._bytes += size
 
-    def prepare_returns(self, *, runs, plan, baseline=None, candidate=None, constituent_action=None):
+    def _validated_snapshot(self, runs, plan):
         if not isinstance(plan, APFPlan) or type(runs) is not tuple or any(not isinstance(r, RunKey) for r in runs):
             raise TypeError("explicit immutable run-key tuple and APFPlan required")
         if not runs or len(runs) > self.budget.max_runs or len(set(runs)) != len(runs):
@@ -66,6 +66,14 @@ class QuantBTDiagnostics:
             total += len(bundle.record.payload.encode())
             if total > self.budget.max_total_bytes or any(len(v) > self.budget.max_rows for v in bundle.record.data["tables"].values()):
                 raise ResourceLimit("source snapshot byte/row budget exceeded")
+        return bundles
+
+    def prepare_returns(self, *, runs, plan, baseline=None, candidate=None, constituent_action=None):
+        bundles = self._validated_snapshot(runs,plan)
+        return self._prepare_validated(bundles,runs=runs,plan=plan,baseline=baseline,
+            candidate=candidate,constituent_action=constituent_action)
+
+    def _prepare_validated(self, bundles, *, runs, plan, baseline=None, candidate=None, constituent_action=None):
         panels = tuple(self._panel(bundle, plan) for bundle in bundles)
         compared = comparability(bundles, panels, plan)
         baseline_check = baseline_guard(baseline, candidate, bundles, plan, constituent_action)
@@ -106,17 +114,22 @@ class QuantBTDiagnostics:
             return self.prepare_returns(runs=runs, plan=plan, **options)
         from .research import build_research
         research_options = {name:options.pop(name) for name in ("mandate","training","execution_bridge") if name in options}
+        unknown = set(options)-{"baseline","candidate","constituent_action"}
+        if unknown:
+            raise TypeError("unexpected APF return option: "+sorted(unknown)[0])
         candidate,baseline = options.get("candidate"),options.get("baseline")
         if baseline is None:
             options.pop("candidate",None)
-        result = self.prepare_returns(runs=runs,plan=plan,**options)
         from .recipes import APFMandate, APFRecipe
         if not isinstance(recipe,APFRecipe) or not isinstance(candidate,RunKey):
             raise TypeError("typed APFRecipe and candidate RunKey required")
         for name,kind in (("mandate",APFMandate),("training",APFResult),("execution_bridge",Record)):
             if research_options.get(name) is not None and not isinstance(research_options[name],kind):
                 raise TypeError("typed research option required: "+name)
-        key = digest(dict(qualified=result.identity,recipe=recipe.identity,
+        bundles = self._validated_snapshot(runs,plan)
+        baseline_check = baseline_guard(baseline,options.get("candidate"),bundles,plan,options.get("constituent_action"))
+        key = digest(dict(snapshot=[b.identity for b in bundles],plan=plan.identity,
+            baseline=baseline_check,recipe=recipe.identity,
             training=getattr(research_options.get("training"),"identity",None),
             mandate=getattr(research_options.get("mandate"),"identity",None),
             bridge=getattr(research_options.get("execution_bridge"),"identity",None),
@@ -124,7 +137,9 @@ class QuantBTDiagnostics:
         if key in self._cache:
             self.work["analysis_cache_hits"] = self.work.get("analysis_cache_hits",0)+1
             self._cache.move_to_end(key)
-            return APFResult(self._cache[key],result.protected_roots)
+            roots = tuple(str(root) for root in getattr(self.source,"protected_roots",()))
+            return APFResult(self._cache[key],roots)
+        result = self._prepare_validated(bundles,runs=runs,plan=plan,**options)
         enriched = build_research(result,recipe=recipe,candidate=candidate,baseline=baseline,**research_options)
         self.work["analysis_runs"] = self.work.get("analysis_runs",0)+1
         self._retain(key,enriched.record)
