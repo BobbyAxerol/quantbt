@@ -42600,6 +42600,12 @@ push, main merge, capital write or release follows automatically.
 branch. [Registration](../docs/upgrades/q121-15/test_execution_plan.json) freezes
 same-contract p50<=1.05,p95<=1.10,RSS<=1.10 and one numeric thread,2GiBRSS,
 4GiBscratch,64MiBretained,5GiBfree reserve before production patches.
+**Owner retention amendment:** the separate
+[96MiB amendment](../docs/upgrades/q121-15/retention_amendment_v2.json) applies
+only to subsequent commands after exact source-pin deduplication. The frozen
+64MiB plan, failed JUnit and retained-guard failure remain unchanged. No timing,
+RSS, scratch, methodology, CI or release gate is waived. Expected final retained
+usage is75--85MiB; actual usage and cleanup must still be reported.
 The owner separately approves additive keyword-only view/preset/export with
 legacy defaults preserved. Public synthetic integration only; no private alpha,
 network,new environment,CI,push,version activation or publication.16 unstarted.

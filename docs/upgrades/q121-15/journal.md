@@ -205,3 +205,17 @@ from this execution journal.
   Rendering does not repeat analysis/calibration, mutate the original record
   or present full-development evidence as independent OOS. This replaces no
   original receipt and does not complete the remaining performance/cleanup.
+
+## Owner-Approved Retention Amendment
+
+- The64MiB retained guard stopped `warm-wfo34-final`; original registration,
+  partial rows and `FAIL_RETAINED` receipt remain intact. No financial failure
+  or complete twenty-pair certificate is inferred from this interrupted shard.
+- The owner approves96MiB retained only. The original plan hash and all other
+  limits/gates remain frozen; subsequent entries bind a separate amendment hash.
+  Byte-identical historical source pins will share storage, preserving every
+  original path/content hash. Failed JUnit/log evidence is not deleted.
+- Timing confidence intervals are now also disclosed when actual counters are
+  unavailable, with a separate descriptive latency/RSS-only classification.
+  The overall same-work gate remains INCONCLUSIVE; missing counters are never0.
+  Original measurements/summary gates are not rewritten or selectively pooled.

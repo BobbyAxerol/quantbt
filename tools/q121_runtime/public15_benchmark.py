@@ -22,15 +22,17 @@ import time
 
 if __package__:
     from .public15_cases import ALIASES, ROSTER
+    from .public15_resources import APPROVED_RETAINED, resource_policy
 else:
     from public15_cases import ALIASES, ROSTER
+    from public15_resources import APPROVED_RETAINED, resource_policy
 
 ROOT = Path(__file__).resolve().parents[2]
 LANE = ROOT / ".maturin/q121-15/attempt-001"
 ARMS = ("B0", "B1", "B2")
 THREADS = ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS",
            "NUMBA_NUM_THREADS", "NUMEXPR_NUM_THREADS", "ARROW_NUM_THREADS", "ARROW_IO_THREADS")
-RSS, SCRATCH, RETAINED, RESERVE = 2 * 1024**3, 4 * 1024**3, 64 * 1024**2, 5 * 1024**3
+RSS, SCRATCH, RETAINED, RESERVE = 2 * 1024**3, 4 * 1024**3, APPROVED_RETAINED, 5 * 1024**3
 FINANCIAL_HASH_SCHEMA = "quantbt.public15.financial.typed.v3"
 COUNTER_SCHEMA = "quantbt.public15.actual_counters.v2"
 
@@ -84,7 +86,8 @@ def host_identity():
 
 def harness_identity():
     return {path.name: file_hash(path) for path in (Path(__file__), Path(__file__).with_name("public15_cases.py"),
-                                                 Path(__file__).with_name("public15_worker.py"))}
+                                                 Path(__file__).with_name("public15_worker.py"),
+                                                 Path(__file__).with_name("public15_resources.py"))}
 
 
 def qualification_fd():
@@ -144,7 +147,7 @@ class Guard:
             if allocated(LANE / "scratch") > SCRATCH:
                 raise OSError("4GiB scratch guard")
             if allocated(LANE, exclude_scratch=True) > RETAINED:
-                raise OSError("64MiB retained lane guard")
+                raise OSError("96MiB owner-amended retained lane guard")
 
 
 class Worker:
@@ -269,9 +272,6 @@ def compare(rows, baseline, total, smoke, cold):
         if cold and not any(mismatches.values()) and not smoke:
             result["gate"] = "DESCRIPTIVE_COLD_FRESH_PROCESS_NOT_WARM_GATE"
         return result
-    if any(unavailable.values()):
-        result["gate"] = "INCONCLUSIVE_ACTUAL_COUNTERS_UNAVAILABLE"
-        return result
     rng = random.Random(731)
     bootstrap = {"p50_ns": [], "p95_ns": []}
     for _ in range(2000):
@@ -291,6 +291,10 @@ def compare(rows, baseline, total, smoke, cold):
         result["gate"] = "PASS_SAME_CONTRACT_REGISTERED_WARM_BUDGET"
     else:
         result["gate"] = "INCONCLUSIVE_BENCHMARK"
+    if any(unavailable.values()):
+        result["latency_rss_only_gate"] = result["gate"]
+        result["gate"] = "INCONCLUSIVE_ACTUAL_COUNTERS_UNAVAILABLE"
+        result["latency_scope"] = "Descriptive timing/RSS only; unavailable work counters prevent a full same-work certificate"
     return result
 
 
@@ -334,6 +338,7 @@ def aggregate_shards(args, guard):
         shard_pins = {key: registration[key] for key in ("plan_sha256", "inherited_plan_sha256", "harness_sha256",
             "limits", "numeric_threads", "order", "native_policy", "partitions", "host_identity",
             "financial_hash_schema", "counter_schema")}
+        shard_pins["resource_amendment"] = registration.get("resource_amendment")
         if shard_pins["financial_hash_schema"] != FINANCIAL_HASH_SCHEMA or shard_pins["counter_schema"] != COUNTER_SCHEMA:
             raise ValueError("financial/counter evidence schema mismatch")
         if shard_pins["plan_sha256"] != file_hash(ROOT / "docs/upgrades/q121-15/test_execution_plan.json") or shard_pins["inherited_plan_sha256"] != file_hash(ROOT / "docs/upgrades/q121-01/evidence/benchmark_plan.json"):
@@ -489,7 +494,8 @@ def main():
     plan, inherited = json.loads(plan_path.read_text()), json.loads(inherited_path.read_text())
     expected = {"cpu_threads": 1, "working_rss_bytes": RSS, "scratch_bytes": SCRATCH,
                 "retained_bytes": RETAINED, "disk_reserve_bytes": RESERVE}
-    if any(plan["limits"].get(key) != value for key, value in expected.items()):
+    effective, amendment = resource_policy(ROOT)
+    if any(effective.get(key) != value for key, value in expected.items()):
         raise ValueError("registered resource limits differ from this bounded controller")
     if (plan["benchmarks"]["warmups"], plan["benchmarks"]["paired_alternating_repeats"],
         plan["benchmarks"]["cold_fresh_process_repeats"]) != (3, 20, 5):
@@ -511,7 +517,8 @@ def main():
     harness = harness_identity()
     save(output / "registration.json", {"schema": "quantbt.q12115.public_benchmark.v2", "workloads": workloads,
         "plan_sha256": file_hash(plan_path), "inherited_plan_sha256": file_hash(inherited_path), "harness_sha256": harness,
-        "limits": expected, "registered_total": total, "start": args.start, "pairs": pairs,
+        "limits": expected, "resource_amendment": amendment,
+        "registered_total": total, "start": args.start, "pairs": pairs,
         "warmups_per_arm_this_shard": 0 if args.smoke or args.cold else 3,
         "measurement": "cold_fresh_process" if args.cold else "warm_public_call",
         "numeric_threads": 1, "admission_only": args.smoke,

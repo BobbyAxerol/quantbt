@@ -144,13 +144,21 @@ def run(lock_fd):
         raise ValueError("disk/inode admission failed")
     plan_path = ROOT / "docs/upgrades" / args.phase / "test_execution_plan.json"
     plan = json.loads(plan_path.read_text())
+    limits, amendment = plan["limits"], None
+    if args.phase == "q121-15":
+        try:
+            from .public15_resources import resource_policy
+        except ImportError:
+            from public15_resources import resource_policy
+        limits, amendment = resource_policy(ROOT)
     output = LANE / args.name
     output.mkdir(exist_ok=False)
     source = pins(args.rust_only, args.tools_only)
     save_source_pins(output / "source-pins.json", source)
     save(output / "entry.json", {"captured_utc": datetime.now(timezone.utc).isoformat(),
         "command": command, "plan_sha256": digest(plan_path),
-        "free_bytes": free.f_bavail * free.f_frsize, "free_inodes": free.f_favail, "limits": plan["limits"]})
+        "free_bytes": free.f_bavail * free.f_frsize, "free_inodes": free.f_favail,
+        "limits": limits, "resource_amendment": amendment})
     scratch = LANE / "scratch"
     (scratch / "pytest").mkdir(parents=True, exist_ok=True)
     env = dict(os.environ, CARGO_BUILD_JOBS="1", CARGO_TARGET_DIR=str(scratch / "cargo"),
