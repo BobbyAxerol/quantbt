@@ -52,6 +52,12 @@ class ExactBoundary:
     investment_event: bool = False
 
 
+def _positive_unit_log(unit_nav, opening_unit_nav):
+    gross = unit_nav / opening_unit_nav
+    # Positive finite NAVs can have a quotient below float64's smallest value.
+    return math.log(gross) if gross > 0 else math.log(unit_nav) - math.log(opening_unit_nav)
+
+
 def exact_interval(units, opening_unit_nav, closing_equity, boundaries):
     """Boundaries are ordered (pre-flow NAV, post-flow NAV, external amount).
 
@@ -90,7 +96,7 @@ denominator. Further intervals require an explicit recapitalization segment.
         if post <= 0:
             observed.append((unit_nav, None))
             return UnitInterval(units, unit_nav, unit_nav/opening_unit_nav-1,
-                math.log(unit_nav/opening_unit_nav), None, tuple(observed), index,
+                _positive_unit_log(unit_nav, opening_unit_nav), None, tuple(observed), index,
                 "FULL_REDEMPTION_SCOPE_END_REQUIRED" if post == 0 else "INVALID_REDEMPTION_CAPITAL")
         units += flow / unit_nav
         if not math.isfinite(units) or units <= 0:
@@ -103,8 +109,8 @@ denominator. Further intervals require an explicit recapitalization segment.
     simple = gross - 1
     if not all(math.isfinite(v) for v in (unit_nav, gross, simple)):
         raise ValueError("UNITIZATION_NUMERIC_OVERFLOW")
-    return UnitInterval(units, unit_nav, simple, math.log(gross) if gross > 0 else None,
-                        None if gross > 0 else "NONPOSITIVE_GROSS_RETURN", tuple(observed))
+    return UnitInterval(units, unit_nav, simple, _positive_unit_log(unit_nav, opening_unit_nav) if unit_nav > 0 else None,
+                        None if unit_nav > 0 else "NONPOSITIVE_GROSS_RETURN", tuple(observed))
 
 
 def reduce_unit_path(times_ns, unit_nav, contract):
