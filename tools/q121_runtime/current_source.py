@@ -12,8 +12,8 @@ import time
 from types import MappingProxyType
 
 ROOT = Path(__file__).resolve().parents[2]
-MANIFEST = "docs/upgrades/q121-16-1/current_source_contract.json"
-MANIFEST_SHA256 = "66e5f5f2dc741899242557de2c12430a2f87fe739404548970049453ca92ca5d"
+MANIFEST = "docs/upgrades/q121-16-2/current_source_contract.json"
+MANIFEST_SHA256 = "80184cd178ce98cf413269522aeebfd3b07c184abbabb328af2f12e35840cc94"
 SCOPES = ("src", "rust", "contracts", "pyproject.toml", "uv.lock", "MANIFEST.in")
 
 
@@ -66,7 +66,7 @@ class SourceProfile:
         for name, digest in self.historical_inputs.items():
             if sha(safe_file(self.root, name).read_bytes()) != digest:
                 raise AssertionError(f"historical input changed: {name}")
-        return dict(schema="quantbt.q121161.source_qualification.v1",
+        return dict(schema="quantbt.q121162.source_qualification.v1",
             status="PASS_EXACT_CURRENT_SOURCE_ONLY", source_commit=self.source_commit,
             pair={"core": "1.2.1", "native": "0.4.4"}, members=len(names),
             source_bytes_checked=total, inventory_scans=1, seconds=time.perf_counter()-started,
@@ -79,11 +79,23 @@ class SourceProfile:
 def _decode_profile(root: Path, raw: bytes) -> SourceProfile:
     from tools.portfolio_repair_source_guard import _committed_source_hashes
     value = json.loads(raw)
-    if (value["schema"] != "quantbt.q121161.current_source_contract.v1"
-            or value["identity"] != "q121161-source-only-1.2.1-0.4.4"
+    if (value["schema"] != "quantbt.q121162.current_source_contract.v1"
+            or value["identity"] != "q121162-nav-source-only-1.2.1-0.4.4"
             or value["pair"] != {"core": "1.2.1", "native": "0.4.4"}
             or tuple(value["scopes"]) != SCOPES):
         raise AssertionError("current source profile identity/schema differs")
+    parent_name = "docs/upgrades/q121-16-1/current_source_contract.json"
+    parent_sha = "66e5f5f2dc741899242557de2c12430a2f87fe739404548970049453ca92ca5d"
+    if value.get("parent_contract") != parent_name or value.get("parent_sha256") != parent_sha:
+        raise AssertionError("source successor parent binding differs")
+    raw_parent = safe_file(root, parent_name).read_bytes()
+    if sha(raw_parent) != parent_sha:
+        raise AssertionError("historical source contract changed")
+    parent = json.loads(raw_parent)
+    delta = {name for name in set(value["members"]) | set(parent["members"])
+        if value["members"].get(name) != parent["members"].get(name)}
+    if delta != set(value["approved_delta"]) or len(delta) != 18:
+        raise AssertionError("unreviewed source successor delta")
     commit = value["source_commit"]
     if len(commit) != 40 or any(c not in "0123456789abcdef" for c in commit):
         raise AssertionError("current source commit identity differs")
