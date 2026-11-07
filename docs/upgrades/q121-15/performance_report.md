@@ -1,6 +1,7 @@
 # Q121-15 Public Performance
 
-Status: **MEASUREMENT_IN_PROGRESS**, not a phase or release certificate.
+Status: **MEASUREMENTS_COMPLETE / PERFORMANCE_OWNER_REVIEW**, not a phase
+exit or release certificate. No performance threshold has been waived.
 Frozen registration: [test_execution_plan.json](test_execution_plan.json).
 See [qualification boundaries](qualification_boundaries.md) and
 [optimization scope](optimization_ablation.md).
@@ -36,14 +37,29 @@ pairs. Each threshold is evaluated independently; faster callback execution
 does not certify the remaining routes. The full source-bound evidence is
 `.maturin/q121-15/attempt-001/public15-benchmarks/warm-generic-low-complete/aggregation.json`.
 
-## Pending Measurements
+High-churn generic callback also completes20paired triplets, with25,000actual
+fills/commands per run. Four shards retain36separate warmup rows; warmups and
+the earlier interrupted partial study are excluded from measurement aggregation.
 
-High-churn generic callback, the five-sample cold matrix, remaining APF
-fresh/prepared costs and final resource synthesis remain open at this checkpoint.
-Numeric high-churn, target/pct-equity, shared portfolio, intrabar, bounded
-package, all five WFO modes and reporting now have twenty final-core warm pairs.
-Earlier short/noisy fast-route results remain retained and INCONCLUSIVE; they
-are not silently promoted to PASS or used as the final-source matrix.
+| Comparator | Baseline p50 | B2 p50 | p50 ratio, 95% interval | p95 ratio, 95% interval | RSS ratio | Gate |
+|---|---|---|---|---|---|---|
+| B2/B0 | 20.9916 s | 16.8836 s | 0.8043 [0.7796, 0.8186] | 0.8038 [0.7554, 0.8233] | 1.0169 | PASS |
+| B2/B1 | 23.4546 s | 16.8836 s | 0.7198 [0.7061, 0.7396] | 0.7268 [0.7081, 0.7513] | 0.9830 | PASS |
+
+Financial buffers and actual counters match. Source:
+`public15-benchmarks/warm-generic-high-complete-v2/aggregation.json`.
+
+## Measurement Completion
+
+All 17 primary workloads have 20 final-core warm pairs and five cold samples
+per arm. APF fresh/prepared requests are complete at both registered sizes.
+Financial hashes match throughout; all recorded WFO lineage hashes also match.
+Earlier smoke, partial and superseded-source studies remain retained and are
+not pooled into the final matrix. Resource/cleanup status is separate.
+
+Of 34 warm comparisons, seven PASS, 22 are inconclusive because historical
+actual counters are unavailable, and five have inconclusive timing intervals.
+Descriptive timing-only reanalysis does not upgrade any of these gates.
 
 Cold means a fresh interpreter, not a flushed operating-system page cache.
 The registered five cold samples are descriptive and do not replace the warm
@@ -121,3 +137,64 @@ RSS, scratch, disk reserve, methods or performance gates. Exact pin deduplicatio
 preserves83 paths/hashes and recovers4,472,832 allocated/available bytes. Failed
 JUnit remains intact. The worker's64MiB logical per-result output ceiling is
 distinct from the amended96MiB total on-disk lane budget; it remains unchanged.
+
+## APF Fresh And Prepared Request Costs
+
+Same Q121-14 three-run request, train128,1,024draws/seed731, five descriptive
+repetitions per section. Canonical outputs match acrossB1/B2 and across each
+repeat. There are zero financial replays. B0 has no APF implementation and is
+not assigned zero cost or a passing comparison.
+
+| Rows/run | B1 fresh p50 | B2 fresh p50 | B1 prepared p50 | B2 prepared p50 |
+|---|---:|---:|---:|---:|
+| 384 | 4.1951 s | 3.4666 s | 298.588 ms | 66.534 ms |
+| 2048 | 22.1726 s | 16.1307 s | 21.0945 s | 338.9998 ms |
+
+At2,048rows, both arms retain exactly14,816,525cache bytes under the unchanged
+budget. B1 records6analyses/18normalizations/23evictions; B2 records1analysis,
+3normalizations,5analysis-cache hits and3evictions. B2 reauthorizes before
+returning an existing result, avoiding redundant input/panel work that displaced
+the reusable result. It does not skip authorization, alter the bootstrap or
+replay finance. Observed process peak492.81MiB(B1) versus464.36MiB(B2) is
+descriptive, not a20-pair memory gate. The prepared request is62.23x faster on
+this identical repeated request, not on changing requests or full WFO runs.
+
+Sources are `apf-{384,2048}-{B1,B2}.json` in the retained lane. New observations
+also flush compact per-repeat hash/timing witnesses before final output, outside
+the timed public call. Original B1/384 historical measurement stays unchanged;
+this five-repeat cost study is not paired into the registered fast-path gate.
+
+## Complete Warm Matrix
+
+`IC` = unavailable historical actual counters; `IN` = timing interval crosses
+the registered limit. Both mean INCONCLUSIVE, not PASS or proof of regression.
+Gate columns are B2/B0 then B2/B1. Ratios below one are faster; p50 alone
+does not decide the gate. Full p95, confidence intervals, RSS, cold timings
+and evidence hashes are in [the machine-readable summary](performance_summary.json).
+
+| Workload | B2 p50 ms | p50 B2/B0 | p50 B2/B1 | Gates |
+|---|---:|---:|---:|---|
+| bounded_package | 12.540 | 0.9580 | 0.9733 | IC/IC |
+| generic_callback | 9236.642 | 0.6052 | 0.5310 | PASS/PASS |
+| generic_high_churn | 16883.615 | 0.8043 | 0.7198 | PASS/PASS |
+| intrabar | 193.574 | 1.0481 | 0.9984 | IC/IC |
+| numeric_every_bar | 330.971 | 0.9503 | 0.9899 | PASS/PASS |
+| numeric_high_churn | 505.708 | 1.0684 | 1.0036 | IN/IN |
+| options | 1299.555 | 0.9835 | 0.9839 | IN/PASS |
+| pct_transition | 358.051 | 1.1866 | 1.1285 | IC/IC |
+| plot_report | 570.427 | 0.9463 | 1.0054 | IC/IC |
+| shared_portfolio | 81.245 | 0.9552 | 1.0056 | IC/IC |
+| static_commands | 246.740 | 1.1505 | 1.0374 | IN/IN |
+| target_units | 310.114 | 1.0899 | 1.0253 | IC/IC |
+| wfo_mode1 | 931.119 | 1.0465 | 0.9943 | IC/IC |
+| wfo_mode2 | 917.884 | 0.9829 | 1.0833 | IC/IC |
+| wfo_mode3 | 906.074 | 0.9565 | 0.9975 | IC/IC |
+| wfo_mode4 | 1185.175 | 0.9942 | 1.0216 | IC/IC |
+| wfo_mode5 | 765.220 | 0.9573 | 1.0219 | IC/IC |
+
+Point estimates for pct-equity, static commands and target units are slower;
+they are not hidden or offset against callback/APF gains. Working-RSS ratios
+use maximum pre/post sampled process RSS, distinct from kernel high-watermark
+and the separate owned-process resource guard. These repeated-run observations
+are not an unlimited-duration leak proof. No native-currency WFO or mature-meta
+speed claim follows from the five-mode timing fixture described above.

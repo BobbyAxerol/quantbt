@@ -6,67 +6,155 @@
   "publication": "NOT_AUTHORIZED",
   "routes": [
     {
-      "public": ["QuantBTEndpoint.pct_equity", "QuantBTEndpoint.signal_notional"],
+      "public": [
+        "QuantBTEndpoint.pct_equity",
+        "QuantBTEndpoint.signal_notional"
+      ],
       "authority": "existing selected vectorized/target financial backend; configuration remains explicit",
-      "canonical_presets": ["account", "target"],
-      "evidence": ["public-final-source-v4", "native-regression-final", "tests/test_phase74_public_wfo_native.py"],
+      "canonical_presets": [
+        "account",
+        "target"
+      ],
+      "evidence": [
+        "public-final-source-v5",
+        "native-regression-final",
+        "tests/test_phase74_public_wfo_native.py"
+      ],
       "timing_limit": "target_units performance calls public backend helper; not an identical generic endpoint policy"
     },
     {
-      "public": ["QuantBTEndpoint.portfolio", "MultiSymbolPortfolio"],
+      "public": [
+        "QuantBTEndpoint.portfolio",
+        "MultiSymbolPortfolio"
+      ],
       "authority": "existing shared-account contract; no sum of independent account equities",
-      "canonical_presets": ["portfolio"],
-      "evidence": ["public-final-source-v4", "producer-review-and-safe-process"],
+      "canonical_presets": [
+        "portfolio"
+      ],
+      "evidence": [
+        "public-final-source-v5",
+        "producer-review-and-safe-process"
+      ],
       "timing_limit": "shared_portfolio performance is the explicit native helper contract"
     },
     {
-      "public": ["QuantBTEndpoint.event_driven", "QuantBTEndpoint.orders", "QuantBTEndpoint.native_event_strategy"],
+      "public": [
+        "QuantBTEndpoint.event_driven",
+        "QuantBTEndpoint.orders",
+        "QuantBTEndpoint.native_event_strategy"
+      ],
       "authority": "existing declared clock/backend; arbitrary Python policy remains Python",
-      "canonical_presets": ["event", "reactive"],
-      "evidence": ["native-regression-final", "public-final-source-v4"],
+      "canonical_presets": [
+        "event",
+        "reactive"
+      ],
+      "evidence": [
+        "native-regression-final",
+        "public-final-source-v5"
+      ],
       "retention": "actual native fill total is separate from retained audit rows"
     },
     {
-      "public": ["QuantBTEndpoint.intrabar_bracket", "QuantBTEndpoint.intrabar_bracket_rust"],
+      "public": [
+        "QuantBTEndpoint.intrabar_bracket",
+        "QuantBTEndpoint.intrabar_bracket_rust"
+      ],
       "authority": "existing intrabar intent/session and bracket semantics",
-      "canonical_presets": ["intrabar"],
-      "evidence": ["public-final-source-v4", "producer-review-and-safe-process"],
+      "canonical_presets": [
+        "intrabar"
+      ],
+      "evidence": [
+        "public-final-source-v5",
+        "producer-review-and-safe-process"
+      ],
       "projection_limit": "ambiguous producer zero stop/TP slots are PARTIAL, not certified active zero prices"
     },
     {
-      "public": ["QuantBTEndpoint.basket", "QuantBTEndpoint.arbitrage"],
+      "public": [
+        "QuantBTEndpoint.basket",
+        "QuantBTEndpoint.arbitrage"
+      ],
       "authority": "existing supported family/lowering and generic native-currency request contracts",
-      "canonical_presets": ["arbitrage", "financial"],
-      "evidence": ["native-regression-final", "public-final-source-v4"],
+      "canonical_presets": [
+        "arbitrage",
+        "financial"
+      ],
+      "evidence": [
+        "native-regression-final",
+        "public-final-source-v5"
+      ],
       "timing_limit": "bounded_package helper does not certify a different public family or venue-native quote model"
     },
     {
-      "public": ["QuantBTEndpoint.options"],
+      "public": [
+        "QuantBTEndpoint.options"
+      ],
       "authority": "existing option backend/conventions; no inferred common linear-product economics",
-      "canonical_presets": ["options"],
-      "evidence": ["public-final-source-v4", "producer-review-and-safe-process"],
+      "canonical_presets": [
+        "options"
+      ],
+      "evidence": [
+        "public-final-source-v5",
+        "producer-review-and-safe-process"
+      ],
       "projection": "retained timestamped margin_timeline_report; not untimed instrument margin"
     },
     {
-      "public": ["QuantBTEndpoint.fill_replay", "QuantBTEndpoint.event_driven(accounting_backend=native_currency_v1)"],
+      "public": [
+        "QuantBTEndpoint.fill_replay",
+        "QuantBTEndpoint.event_driven(accounting_backend=native_currency_v1)"
+      ],
       "authority": "exact selected native financial request/result; fill replay is accounting from supplied facts, not matching",
-      "canonical_presets": ["replay", "financial"],
-      "evidence": ["native-regression-final", "public-final-source-v4"],
+      "canonical_presets": [
+        "replay",
+        "financial"
+      ],
+      "evidence": [
+        "native-regression-final",
+        "public-final-source-v5"
+      ],
       "projection_limit": "terminal NAV and raw-unit financial facts only when no historical NAV series is retained"
     },
     {
-      "public": ["QuantBTEndpoint.walk_forward", "prepare_reactive_walk_forward"],
+      "public": [
+        "QuantBTEndpoint.walk_forward",
+        "prepare_reactive_walk_forward"
+      ],
       "authority": "existing evaluation, schedule, sampler and account-boundary contracts",
-      "canonical_presets": ["wfo"],
-      "evidence": ["public-final-source-v4", "wfo-regression-v2", "producer-review-and-safe-process"],
-      "limits": ["global/full-development is not causal historical deployment", "W3 reset-flat is not continuous carry", "sampler continuation is not full account-state recovery"]
+      "canonical_presets": [
+        "wfo"
+      ],
+      "evidence": [
+        "public-final-source-v5",
+        "wfo-regression-v2",
+        "producer-review-and-safe-process"
+      ],
+      "limits": [
+        "global/full-development is not causal historical deployment",
+        "W3 reset-flat is not continuous carry",
+        "sampler continuation is not full account-state recovery"
+      ]
     },
     {
-      "public": ["QuantBTDiagnostics.apf", "APFResult.plot", "ResearchDecisionReport.plot"],
+      "public": [
+        "QuantBTDiagnostics.apf",
+        "APFResult.plot",
+        "ResearchDecisionReport.plot"
+      ],
       "authority": "existing authorized canonical result/report, no execution or new financial reducer in plotting",
-      "canonical_presets": ["apf", "wfo"],
-      "evidence": ["public-final-source-v4", "reporting-regression-current"],
-      "limits": ["authorization is rechecked", "physical funds and flow-adjusted unit NAV stay separate", "historical byte-lock failures are retained, not overall PASS"]
+      "canonical_presets": [
+        "apf",
+        "wfo"
+      ],
+      "evidence": [
+        "public-final-source-v5",
+        "reporting-regression-current"
+      ],
+      "limits": [
+        "authorization is rechecked",
+        "physical funds and flow-adjusted unit NAV stay separate",
+        "historical byte-lock failures are retained, not overall PASS"
+      ]
     }
   ],
   "explicit_unsupported": [

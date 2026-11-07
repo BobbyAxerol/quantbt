@@ -42595,7 +42595,7 @@ push, main merge, capital write or release follows automatically.
 <a id="q121-15"></a>
 ### Phase Q121-15 - Native Performance, WFO Integration And Full Public Result Closure
 
-**Status:** OWNER_APPROVED / IN_PROGRESS / PUBLIC_VIEWS_IMPLEMENTED / REGRESSION_AND_MEASUREMENT_RUNNING / NO_CAPABILITY_PROMOTED.
+**Status:** SOURCE_AND_MEASUREMENTS_COMPLETE / PERFORMANCE_DISPOSITION_PENDING / CLEANUP_PENDING / NO_CAPABILITY_PROMOTED.
 **Current admission:** owner approves15 on baseline`cd50883`,same dev-derived
 branch. [Registration](../docs/upgrades/q121-15/test_execution_plan.json) freezes
 same-contract p50<=1.05,p95<=1.10,RSS<=1.10 and one numeric thread,2GiBRSS,
@@ -42623,6 +42623,18 @@ boundary suite has198PASS. A separate
 [acceptance reconciliation](../docs/upgrades/q121-15/acceptance_coverage.md)
 records40requirements and focused witness/disposition work before exit; it is
 not a blanket certification or installed-artifact proof.
+**Current measured disposition:** all17primary workloads have20warm pairs and
+5cold samples/arm; no financial/retained-WFO-lineage mismatch. Seven of34warm
+comparisons PASS;22remain counter-unavailable and5timing-INCONCLUSIVE. These
+are not waived, not REGRESSION findings, and not an all-route speed certificate.
+APF384/2048fresh/prepared canonical results match;2048prepared p50 falls from
+21.0945s to0.3390s with unchanged cache bytes. Current numeric/data/handshake:
+321PASS/1old-install-specific deselection; focused composed acceptance16PASS
+and collector8PASS. Overlapping counts are not summed. Full
+[performance summary](../docs/upgrades/q121-15/performance_summary.json) and
+[evidence index](../docs/upgrades/q121-15/evidence_index.json) preserve raw refs.
+Original failed/partial receipts remain; final host cleanup and an explicit
+owner performance disposition are still required before phase exit/16 approval.
 **Goal:** close full public-route/WFO correctness and measured performance,
 including real shared plot rendering, without changing financial or research methodology.
 **Entry / Dependencies:** Q121-12, Q121-13, Q121-14 and individual owner approval;

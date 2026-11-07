@@ -238,3 +238,26 @@ from this execution journal.
 - Built-in dynamic model triggers and generic bar-open/funding-forecast signal
   APIs are not claimed. Fixed schedules and existing actor/data-availability
   proofs retain their exact scope; unsupported schedules reject before work.
+
+## Final Measurement And Collector Reconciliation
+
+- All17primary workloads complete20warm pairs and5fresh-interpreter samples
+  per arm, with unchanged financial hashes and recorded WFO lineage. Seven
+  warm comparisons PASS;22lack old actual counters and5have noisy timing
+  intervals. Neither source/command PASS nor a faster median waives these gates.
+- APF384/2048 both sizes complete. Canonical output and cache capacity match;
+  2048prepared p50 falls21.0945s->0.3390s, fresh22.1726s->16.1307s. This is
+  five-repeat descriptive request cost, not a changing-candidate WFO speedup.
+- Collector review found a real assembly defect before publishing: multi-case
+  raw files were not filtered per workload. A red witness retains1FAIL/7PASS;
+  after the narrow filter fix8PASS. Actual raw data/engine/methods are unchanged.
+  Final memory summaries contain exactly20B2observations for each workload,
+  not a combined count from neighboring cases. Descriptive CI reanalysis keeps
+  original comparisons/gates intact and drops warmups explicitly.
+- `final-evidence-reconciliation`:PASS, no missing proof or warm/cold cell.
+  Generated full artifacts live under `closeout-v1`; compact public summaries
+  retain exact hash references without distributing local raw receipts.
+  `public-evidence-summary`:PASS. Source status is
+  SOURCE_QUALIFIED_PERFORMANCE_OWNER_REVIEW, not unconditional phase exit.
+- Host-verified cleanup remains the last operational step; no Q121-16,
+  installed candidate, CI, push or release is authorized.

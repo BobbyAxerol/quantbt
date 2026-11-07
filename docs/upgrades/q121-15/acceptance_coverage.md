@@ -1,6 +1,6 @@
 # Q121-15 Acceptance Coverage
 
-Status: **source-scope review; performance and closeout pending**, not a phase
+Status: **source-scope reconciled; performance owner review**, not a phase
 exit or release certificate. This documentation-only review ran no tests,
 imports, builds, benchmarks or hash verifier. Main measurements continue in
 their separate serial lane. The detailed requirement-to-test/proof index is
@@ -23,11 +23,12 @@ Proof keys resolve to exact receipt/JUnit/pin paths in the JSON. Individual
 passing cases in `wfo_failed` or `reporting_failed` **do not** make those
 commands PASS. Skips/deselections remain unexecuted; counts overlap.
 
-The [public5 receipt](../../../.maturin/q121-15/attempt-001/public-final-source-v5/receipt.json)
-records 128 passing cases; [native](../../../.maturin/q121-15/attempt-001/native-regression-final/receipt.json)
-records 1197 passed/two historical skips;
-[boundaries](../../../.maturin/q121-15/attempt-001/current-financial-boundaries/receipt.json)
-records 198 passed. Source tests with `installed` in their names are not an
+The local `public-final-source-v5/receipt.json` records 128 passing cases;
+`native-regression-final/receipt.json` records 1197 passed/two historical skips;
+`current-financial-boundaries/receipt.json` records 198 passed. These are local
+paths under `.maturin/q121-15/attempt-001`, not distributed package resources;
+exact references/hashes are retained in the machine-readable evidence index.
+Source tests with `installed` in their names are not an
 outside-checkout installation certificate. Each receipt covers its captured
 source/binary only; historical foundation reuse needs affected-owner review.
 
@@ -114,7 +115,7 @@ case). These are current source witnesses, not an installed candidate proof.
 | H01 | Dict and typed adapters: liquidation -> reset -> tiny run matches fresh; equity999.9, IM20, position1. Old output remains unchanged. |
 | H02 | Fresh policy on reused immutable preparation repeats exactly; fee and slippage shocks change decisions and actual early positions. Existing template-content/foreign-owner checks stay in force. No arbitrary external cache certificate. |
 | H03 | Synchronous slow hook cannot publish/commit before returning; full/failing/canceled sinks keep truthful prefixes/failure. No disk fsync, crash durability or OS-OOM survival claim. |
-| H04 | All17 warm rows now have20 pairs; cold/APF/resource synthesis still pending. Inconclusive gates are not waived. |
+| H04 | All 17 warm rows have 20 pairs; all 17 cold rows have five samples/arm; APF complete. Seven warm comparisons PASS, 27 INCONCLUSIVE; no threshold waived. Cleanup has its own receipt. |
 | H05/H08 | Current numeric/data/profile/handshake matrix PASS. Published-old-extension-specific case is not executed on a private new binary and is not counted PASS. |
 | H06 | Generic public callback is bar-close, not a built-in bar-open/funding-forecast signal service. Causal-clock/data-availability proofs remain scoped to their actual contracts. |
 | H07 | Built-in `dynamic_refit`/`namespace_only` schedules reject explicitly. Existing fixed schedules and mature Ridge do not certify an unexposed dynamic trigger API. |
