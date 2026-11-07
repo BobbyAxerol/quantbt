@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import resource
 import runpy
@@ -12,7 +13,7 @@ import time
 from public15_worker import LANE, ROOT, assert_origins, isolate, tree_identity
 
 
-def samples(call):
+def samples(call, *, label=None, journal=None):
     result, elapsed, witnesses = None, [], []
     for _ in range(5):
         start = time.perf_counter_ns()
@@ -21,6 +22,12 @@ def samples(call):
         text = result if isinstance(result, str) else result.to_json()
         witnesses.append(dict(result_id=getattr(result, "identity", None),
                               canonical_sha256=hashlib.sha256(text.encode()).hexdigest()))
+        if journal is not None:
+            journal.write(json.dumps(dict(section=label, index=len(elapsed)-1,
+                wall_ns=elapsed[-1], **witnesses[-1]), sort_keys=True, allow_nan=False) + "\n")
+            journal.flush()
+            os.fsync(journal.fileno())
+            print(json.dumps(dict(section=label, completed=len(elapsed), registered=5)), flush=True)
     if any(value != witnesses[0] for value in witnesses):
         raise ValueError("measured APF samples changed canonical output")
     return result, dict(raw_ns=elapsed, p50_ns=statistics.median(elapsed),
@@ -39,12 +46,14 @@ def main():
 
     example = ROOT / "docs/upgrades/q121-14/public_example.py"
     service, options, full, _, _ = runpy.run_path(str(example))["request"](rows=args.rows)
-    fresh, fresh_time = samples(lambda: QuantBTDiagnostics(InMemoryEvidenceSource(full)).apf(**options))
-    prepared = service.apf(**options)
-    cached, cached_time = samples(lambda: service.apf(**options))
-    if fresh.to_json() != prepared.to_json() or fresh.to_json() != cached.to_json():
-        raise ValueError("fresh/prepared request changed canonical output")
-    _, json_time = samples(cached.to_json)
+    with (LANE / f"apf-{args.rows}-{args.source}-samples.jsonl").open("x") as journal:
+        fresh, fresh_time = samples(lambda: QuantBTDiagnostics(InMemoryEvidenceSource(full)).apf(**options),
+                                    label="fresh", journal=journal)
+        prepared = service.apf(**options)
+        cached, cached_time = samples(lambda: service.apf(**options), label="prepared", journal=journal)
+        if fresh.to_json() != prepared.to_json() or fresh.to_json() != cached.to_json():
+            raise ValueError("fresh/prepared request changed canonical output")
+        _, json_time = samples(cached.to_json, label="json_readback", journal=journal)
     output = dict(schema="quantbt.q12115.apf_cost.v1", identity=identity,
         example_sha256=hashlib.sha256(example.read_bytes()).hexdigest(), rows=args.rows,
         runs=3, train_rows=128, draws=1024, repeats=5, threads=1,
