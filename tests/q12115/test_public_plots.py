@@ -5,13 +5,16 @@ import pandas as pd
 import pytest
 
 from quantbt import QuantBTEndpoint
+from quantbt.core.results import BacktestResultV2
+from quantbt.core.types import BacktestResult
 from quantbt.viz.domain_views import build_domain_view
 from tests.q12115.test_domain_views import completed, panel
 
 
 @pytest.mark.parametrize("method", ("quick_plot", "tearsheet"))
-def test_endpoint_and_result_share_artists_without_execution(tmp_path, monkeypatch, method):
-    result = completed((100., 90., 110.))
+@pytest.mark.parametrize("cls", (BacktestResult, BacktestResultV2))
+def test_endpoint_and_result_share_artists_without_execution(tmp_path, monkeypatch, method, cls):
+    result = completed((100., 90., 110.), cls=cls)
     endpoint = QuantBTEndpoint.pct_equity()
     endpoint._result = result
     monkeypatch.setattr(endpoint, "_require_result", lambda: result)

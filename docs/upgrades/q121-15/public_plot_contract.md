@@ -5,7 +5,7 @@ belongs to Q121-16; no published-package or venue-calibration claim follows.
 
 ## Public Calls
 
-Completed `QuantBTEndpoint` and `BacktestResultV2` expose keyword-only `view`,
+Completed `QuantBTEndpoint`, `BacktestResult`, and `BacktestResultV2` expose keyword-only `view`,
 `preset`, and `export` on their existing `quick_plot` / `tearsheet` methods.
 Legacy `BacktestEngine` / `MultiSymbolPortfolio` expose the same opt-in through
 `analyze` / `tearsheet`. Their canonical branch requires an already completed
@@ -46,6 +46,10 @@ WFO projects original selected candidate/params and producer IS/forward/decay
 metrics. A matched R/Q contrast requires the authorized research report and is
 not inferred from a single selected series. Fold diagnostic accounts are not
 stitched into equity, and Mode 5 full-development calibration is not OOS.
+Native-currency financial requests do not currently have a certified WFO
+window/scorer/continuity adapter. WFO rejects that tuple before expensive work
+with `WFO_NATIVE_CURRENCY_UNSUPPORTED`; existing bars/commands/intent WFO
+routes remain separate supported contracts. Terminal NAV is not a Sharpe path.
 
 An existing `ResearchDecisionReport` also exposes
 `report.plot(access=the_original_access_policy, theme="light")`. It checks the

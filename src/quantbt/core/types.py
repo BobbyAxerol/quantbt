@@ -88,8 +88,13 @@ class BacktestResult:
         print(format_metrics_report(report))
         return report
 
-    def quick_plot(self, theme: str = "dark", figsize: tuple = (14, 6), scope: str = "auto", *, reporting=None):
+    def quick_plot(self, theme: str = "dark", figsize: tuple = (14, 6), scope: str = "auto", *, reporting=None,
+                   view=None, preset=None, export=None):
         """Plot cumulative return and drawdown for this result."""
+        if view is not None or preset is not None or export is not None:
+            from ..viz.domain_api import plot_domain_result
+            return plot_domain_result(self, view=view, preset=preset, export=export, reporting=reporting,
+                                      scope=scope, theme=theme, figsize=figsize)
         if reporting is not None:
             from ..metrics.reporting.public import plot_completed_report
             return plot_completed_report(self, reporting, scope=scope, theme=theme, figsize=figsize)
@@ -97,8 +102,16 @@ class BacktestResult:
 
         return quick_plot(self, theme=theme, figsize=figsize, scope=scope)
 
-    def tearsheet(self, theme: str = "dark", benchmark=None, scope: str = "auto"):
+    def tearsheet(self, theme: str = "dark", benchmark=None, scope: str = "auto", *,
+                  view=None, preset=None, export=None, figsize=None):
         """Render the QuantBT tearsheet for this result."""
+        if view is not None or preset is not None or export is not None:
+            if benchmark is not None:
+                raise ValueError("domain comparisons require canonical baseline data")
+            from ..viz.domain_api import plot_domain_result
+            return plot_domain_result(self, view=view, preset=preset, export=export,
+                                      scope=scope, theme=theme, figsize=figsize or (14, 9))
         from ..viz import tearsheet
 
-        return tearsheet(self, theme=theme, benchmark=benchmark, scope=scope)
+        options = {} if figsize is None else {"figsize": figsize}
+        return tearsheet(self, theme=theme, benchmark=benchmark, scope=scope, **options)

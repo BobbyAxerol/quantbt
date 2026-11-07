@@ -67,6 +67,10 @@ and availability. Missing audit detail is not zero activity. A native-currency
 financial snapshot does not imply a historical NAV/Sharpe path; APF unit NAV and
 physical funds remain separate. WFO scope/selection views require their retained
 canonical evidence rather than stitching independent fold-account equity.
+Native-currency financial requests are not a supported WFO tuple: a preflight
+`WFO_NATIVE_CURRENCY_UNSUPPORTED` error prevents terminal NAV from being used
+as a nonexistent Sharpe path. Existing bars/commands/intent WFO contracts are
+qualified separately.
 Source qualification is Q121-15; installed-package/export qualification remains
 Q121-16. These options are not a claim about the currently published package.
 
