@@ -289,3 +289,11 @@ class ResearchDecisionReport:
     def to_markdown(self,*,private=False,detail=False):
         from .render import markdown
         return markdown(self.to_dict(private=private,detail=detail))
+
+    def plot(self, *, access, theme="dark", figsize=(14,9), export=None, private=False):
+        """Render original authorized R/Q or environment facts; no new reduction."""
+        from ...viz.domain_research import build_research_view
+        from ...viz.domain_renderer import render_domain_view
+
+        view = build_research_view(self,access=access,private=private)
+        return render_domain_view(view,theme=theme,figsize=figsize,export=export)

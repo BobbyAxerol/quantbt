@@ -436,12 +436,18 @@ class BacktestEngine:
         trading_days: int = 365,
         theme:        str = "dark",
         figsize:      tuple = (14, 6),
-    ) -> None:
+        *, view=None, preset=None, export=None,
+    ):
         """
         Print a concise performance report, then show cumulative return + drawdown.
         """
+        if view is not None or preset is not None or export is not None:
+            if self._result is None:
+                raise RuntimeError("completed result required; canonical plotting never runs a backtest")
+            from .viz.domain_api import plot_domain_result
+            return plot_domain_result(self._result, theme=theme, figsize=figsize,
+                                      view=view, preset=preset, export=export)
         from .viz.plots import quick_plot
-
         self.print_metrics(trading_days=trading_days)
         quick_plot(self.result, theme=theme, figsize=figsize)
 
@@ -489,16 +495,26 @@ class BacktestEngine:
         figsize:      tuple = (18, 24),
         trading_days: int = 365,
         benchmark:    Optional[pd.Series] = None,
-    ) -> None:
+        *, view=None, preset=None, export=None,
+    ):
         """Full dashboard.  Optional; call explicitly when needed."""
+        domain = view is not None or preset is not None or export is not None
+        if domain and self._result is None:
+            raise RuntimeError("completed result required; canonical plotting never runs a backtest")
+        if domain:
+            if benchmark is not None:
+                raise ValueError("domain comparisons require canonical baseline data")
+            from .viz.domain_api import plot_domain_result
+            return plot_domain_result(self._result, theme=theme, figsize=figsize,
+                                      view=view, preset=preset, export=export)
         from .viz.plots import tearsheet as _tearsheet
-
-        _tearsheet(
-            self.result,
+        return _tearsheet(
+            self._result if domain else self.result,
             theme        = theme,
             figsize      = figsize,
             trading_days = trading_days,
             benchmark    = benchmark,
+            view=view, preset=preset, export=export,
         )
 
     def export_trade_log(

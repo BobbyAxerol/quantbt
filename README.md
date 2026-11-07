@@ -48,6 +48,28 @@ never triggers execution. Final shared rendering/performance and installed
 release certification retain Q121-15/16 gates. These branch additions do not
 claim that the currently published package already contains them.
 
+### Canonical Domain Plots (Unreleased Q121 Candidate)
+
+Completed endpoints and results accept additive keyword-only `view`, `preset`
+and `export` options. Legacy calls retain their existing behavior. Explicit
+canonical calls return a Matplotlib Figure without showing it or rerunning
+execution; Matplotlib remains optional and is imported only when rendering.
+
+```python
+# endpoint has already completed simulate()/backtest().
+figure = endpoint.quick_plot(view="canonical", preset="portfolio", theme="light")
+# Export only to an explicit, new .png, .svg or .pdf path:
+figure = endpoint.quick_plot(view="canonical", preset="event", export="event-audit.png")
+```
+
+Panels use retained account, position, cost and domain facts with explicit units
+and availability. Missing audit detail is not zero activity. A native-currency
+financial snapshot does not imply a historical NAV/Sharpe path; APF unit NAV and
+physical funds remain separate. WFO scope/selection views require their retained
+canonical evidence rather than stitching independent fold-account equity.
+Source qualification is Q121-15; installed-package/export qualification remains
+Q121-16. These options are not a claim about the currently published package.
+
 ## Install
 
 ```bash

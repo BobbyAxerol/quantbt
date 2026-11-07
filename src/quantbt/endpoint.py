@@ -2700,10 +2700,16 @@ class QuantBTEndpoint:
         print(format_metrics_report(rpt))
         return rpt
 
-    def quick_plot(self, theme: str = "dark", figsize: tuple = (14, 6), scope: str = "auto", *, reporting=None):
+    def quick_plot(self, theme: str = "dark", figsize: tuple = (14, 6), scope: str = "auto", *, reporting=None,
+                   view=None, preset=None, export=None):
         """
-        Plot cumulative return and drawdown for the latest result.
+        Plot the completed result; explicit view='canonical' returns a domain
+        Figure with optional preset/export, without re-running execution.
         """
+        if view is not None or preset is not None or export is not None:
+            from .viz.domain_api import plot_domain_result
+            return plot_domain_result(self._require_result(),view=view,preset=preset,export=export,
+                reporting=reporting,scope=scope,theme=theme,figsize=figsize)
         if self.config.metadata.get("financial_contract") == "native_currency_v1":
             raise ValueError("native-currency replay has no qualified performance-return plot; use full_report() and native financial tables")
         if reporting is not None:
@@ -2713,15 +2719,23 @@ class QuantBTEndpoint:
 
         return _quick_plot(self._require_result(), theme=theme, figsize=figsize, scope=scope)
 
-    def tearsheet(self, theme: str = "dark", benchmark=None, scope: str = "auto"):
+    def tearsheet(self, theme: str = "dark", benchmark=None, scope: str = "auto", *,
+                  view=None, preset=None, export=None, figsize=None):
         """
         Render the full QuantBT tearsheet for the latest result.
         """
+        if view is not None or preset is not None or export is not None:
+            if benchmark is not None:
+                raise ValueError("domain comparisons require canonical baseline data, not an unqualified benchmark Series")
+            from .viz.domain_api import plot_domain_result
+            return plot_domain_result(self._require_result(),view=view,preset=preset,export=export,
+                scope=scope,theme=theme,figsize=figsize or (14,9))
         if self.config.metadata.get("financial_contract") == "native_currency_v1":
             raise ValueError("native-currency replay has no qualified performance-return tearsheet")
         from .viz import tearsheet as _tearsheet
 
-        return _tearsheet(self._require_result(), theme=theme, benchmark=benchmark, scope=scope)
+        options = {} if figsize is None else {"figsize":figsize}
+        return _tearsheet(self._require_result(), theme=theme, benchmark=benchmark, scope=scope,**options)
 
     def export_orders(self, path: Union[str, Path]) -> None:
         """

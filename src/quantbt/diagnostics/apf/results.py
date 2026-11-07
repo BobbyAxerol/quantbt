@@ -103,7 +103,23 @@ class APFResult:
         return write_new_directory(output_root, values, marker=marker,
             protected_roots=self.protected_roots, max_bytes=max_bytes)
 
-    def plot(self, *, theme="light", size=None, view="contribution"):
-        """Representative research views; Q121-15/16 own final renderer integration."""
+    def plot(self, *, theme="light", size=None, view="contribution", preset=None, export=None,
+             figsize=(14,9)):
+        """Legacy research views or an explicit shared canonical domain view."""
+        if export is not None:
+            from pathlib import Path
+            target = Path(export).resolve()
+            if any(target.is_relative_to(Path(root).resolve()) for root in self.protected_roots):
+                raise ArchiveSecurityError("plot export must not write into a protected evidence source")
+        if view in {"canonical","domain"} or preset is not None:
+            if size is not None:
+                raise ValueError("canonical APF view retains the full surface; use contribution view for one size")
+            from ...viz.domain_api import plot_domain_result
+            return plot_domain_result(self,view="canonical",preset=preset or "apf",export=export,
+                theme=theme,figsize=figsize)
         from .research_views import plot_analysis
-        return plot_analysis(self.record.data.get("analysis"),theme=theme,size=size,view=view)
+        figure = plot_analysis(self.record.data.get("analysis"),theme=theme,size=size,view=view)
+        if export is not None:
+            from ...viz.domain_renderer import export_figure
+            export_figure(figure,export)
+        return figure

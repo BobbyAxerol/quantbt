@@ -17,6 +17,16 @@ class NativeFinancialReplayResult:
     def nav(self):
         return self.native.nav
 
+    def quick_plot(self, theme="dark", figsize=(14,9), scope="auto", *,
+                   view="canonical", preset=None, export=None):
+        """Explicit native financial tables; terminal NAV is not a TWR path."""
+        from ..viz.domain_api import plot_domain_result
+        return plot_domain_result(self,view=view,preset=preset,export=export,
+            theme=theme,figsize=figsize,scope=scope)
+
+    def tearsheet(self, theme="dark", *, figsize=(14,9), view="canonical", preset=None, export=None):
+        return self.quick_plot(theme=theme,figsize=figsize,view=view,preset=preset,export=export)
+
     def summary(self):
         report = {
             "financial_contract": "native_currency_v1",
@@ -129,6 +139,9 @@ def adapt_native_financial_result(request, native, *, extra_metadata=None):
         "matching_certified": False,
         "bar_clock": "NOT_APPLICABLE_EXPLICIT_ECONOMIC_EVENTS",
         "retention": request.retention,
+        "valuation_asof_ns": int(request.as_of),
+        "reporting_numeraire": f"currency:{request.reporting_currency}",
+        "currency_units": tuple((i,d.quantum,d.rounding) for i,d in enumerate(request.currencies)),
         "carry_schema": None if request.carry_bundle is None else request.carry_bundle.schema_version,
         "product_schema": None if request.product_bundle is None else request.product_bundle.schema_version,
         "risk_schema": None if request.risk_request is None else request.risk_request.schema_version,

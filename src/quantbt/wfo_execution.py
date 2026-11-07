@@ -24,6 +24,11 @@ def validate_execution_route(config, wf):
         "event_driven": {"native_event_strategy"}, "order_commands": {"orders"}, "delivery_arbitrage": {"orders"}}
     if endpoint is None or endpoint.mode not in expected[wf.target_mode]:
         raise ValueError("execution endpoint and WFO route are incompatible")
+    if endpoint.metadata.get("financial_contract") == "native_currency_v1":
+        raise NotImplementedError("WFO_NATIVE_CURRENCY_UNSUPPORTED: walk_forward cannot lower bars/windows "
+            "to native_currency_v1 financial_request or infer a Sharpe path from terminal NAV. "
+            "Use event_driven with an explicit financial_request for standalone execution, or a "
+            "certified legacy event/intrabar WFO execution endpoint; no accounting fallback is performed.")
     if wf.fold_account_policy != "carry_position" or wf.scoring_backend != "endpoint":
         raise NotImplementedError("execution WFO v1 requires endpoint scoring and continuous carry_position")
     if wf.optimization_mode == "mode_2_sbb":

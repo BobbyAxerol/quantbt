@@ -5442,6 +5442,7 @@ class NativeEventBackend:
             "liquidation_reason": int(session.liquidation_reason),
             "lifecycle_counters": lifecycle_counters,
             "execution_counters": dict(getattr(session, "execution_counters", {})),
+            "observed_total_fill_count": int(session.fill_count),
             "single_pass_accounting_source": "reactive_session_state",
             "single_pass_replay_certified": bool(replay_result is not None),
             "event_clock_contract": clock.to_metadata(),

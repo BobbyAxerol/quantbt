@@ -1,0 +1,68 @@
+# Canonical Domain Views
+
+This is an unreleased Q121 source contract. Installed artifact certification
+belongs to Q121-16; no published-package or venue-calibration claim follows.
+
+## Public Calls
+
+Completed `QuantBTEndpoint` and `BacktestResultV2` expose keyword-only `view`,
+`preset`, and `export` on their existing `quick_plot` / `tearsheet` methods.
+Legacy `BacktestEngine` / `MultiSymbolPortfolio` expose the same opt-in through
+`analyze` / `tearsheet`. Their canonical branch requires an already completed
+result and never implicitly runs a backtest. Existing no-option calls retain
+their original display/return behavior.
+
+`view="canonical"` returns a headless Matplotlib Figure. Presets are `account`,
+`target`, `portfolio`, `event`, `intrabar`, `reactive`, `arbitrage`, `options`,
+`financial`, `replay`, `wfo`, and `apf`. The preset chooses a projection, not an
+execution engine. Incompatible financial/APF result types fail explicitly.
+Matplotlib is optional and lazy on the canonical path; no new dependency is
+added. An explicit new PNG/SVG/PDF target is atomically published; existing
+files are not overwritten. APF protected input roots cannot be export targets.
+The first Figure exposes every page as `figure.quantbt_pages`; exact output
+names are returned in `figure.quantbt_export_paths`. A multipage PNG/SVG uses
+numbered `.page-001` siblings, while PDF retains all pages in one file. Each
+file is atomically published; a numbered set is not a filesystem-wide atomic
+transaction, and publication failure rolls back only this call's own links.
+
+## Authority And Scope
+
+The immutable typed `DomainView` snapshot copies retained observations and
+validity masks. Header changes are detected and bytes-backed arrays remain
+read-only after deepcopy/pickle. Gaps, negative NAV and drawdown above 100% are
+retained. Account drawdown uses the existing observed-mark law with explicit
+initial capital, not the first post-fee mark. No engine, objective, fit, report
+reduction or missing trade reconstruction is invoked by a view adapter.
+
+Each currency/instrument quantity has its own panel. Financial replay currently
+retains terminal NAV rather than a historical NAV path: its view therefore
+shows terminal financial facts and raw integer native balances/lots. Counts
+are not converted using a possibly stale instrument/currency definition.
+Explicit effective-as-of unit qualification is required for conversion.
+
+APF projects the existing canonical unit NAV, investment drawdown and separate
+physical-funds panel; terminal snapshots cannot acquire TWR from plotting.
+WFO projects original selected candidate/params and producer IS/forward/decay
+metrics. A matched R/Q contrast requires the authorized research report and is
+not inferred from a single selected series. Fold diagnostic accounts are not
+stitched into equity, and Mode 5 full-development calibration is not OOS.
+
+An existing `ResearchDecisionReport` also exposes
+`report.plot(access=the_original_access_policy, theme="light")`. It checks the
+same authorization again and projects retained native/proposed/applied R, Q and
+IS contribution on their original validity masks. Mode 5 projects the selected
+dictionary's retained environment facts instead. It never recomputes R/Q from
+an incomplete account or grants a broader cutoff/data role.
+
+The renderer does not infer missing audit, wake, policy or settlement facts.
+Each panel is AVAILABLE, PARTIAL or UNAVAILABLE with a reason. Unsupported or
+omitted facts remain visible, not zeros. These limitations are separate from
+financial engine correctness and private-alpha qualification.
+
+## Evidence
+
+Run [the public synthetic example](public_example.py) only within the registered
+serial qualification owner. The tests compare artists against snapshot arrays,
+check both themes and static formats, and retain numeric and image evidence.
+Performance receipts distinguish legacy rendering, canonical rendering and
+execution without rendering. No render speed is attributed to the engine.

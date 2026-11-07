@@ -627,9 +627,15 @@ class MultiSymbolPortfolio:
             print(f"  {key:<{col_width}}  {val}")
         print()
 
-    def analyze(self, theme: str = "dark", figsize: tuple = (14, 6)) -> None:
+    def analyze(self, theme: str = "dark", figsize: tuple = (14, 6), *,
+                view=None, preset=None, export=None):
+        if view is not None or preset is not None or export is not None:
+            if self._result is None:
+                raise RuntimeError("completed result required; canonical plotting never runs a backtest")
+            from .viz.domain_api import plot_domain_result
+            return plot_domain_result(self._result, theme=theme, figsize=figsize,
+                                      view=view, preset=preset, export=export)
         from .viz.plots import quick_plot
-
         self.print_metrics()
         quick_plot(self.result, theme=theme, figsize=figsize)
 
@@ -638,15 +644,25 @@ class MultiSymbolPortfolio:
         theme:     str   = "dark",
         figsize:   tuple = (16, 20),
         benchmark: Optional[pd.Series] = None,
-    ) -> None:
+        *, view=None, preset=None, export=None,
+    ):
+        domain = view is not None or preset is not None or export is not None
+        if domain and self._result is None:
+            raise RuntimeError("completed result required; canonical plotting never runs a backtest")
+        if domain:
+            if benchmark is not None:
+                raise ValueError("domain comparisons require canonical baseline data")
+            from .viz.domain_api import plot_domain_result
+            return plot_domain_result(self._result, theme=theme, figsize=figsize,
+                                      view=view, preset=preset, export=export)
         from .viz.plots import tearsheet as _tearsheet
-
-        _tearsheet(
-            self.result,
+        return _tearsheet(
+            self._result if domain else self.result,
             theme        = theme,
             figsize      = figsize,
             trading_days = self.trading_days,
             benchmark    = benchmark,
+            view=view, preset=preset, export=export,
         )
 
     def hitrate_per_symbol(self) -> Dict[str, Tuple[float, float]]:
