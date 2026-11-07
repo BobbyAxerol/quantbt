@@ -25,7 +25,7 @@ database, mandatory sklearn/solver or new Rust bridge.
 | Return/DD/Sharpe/Sortino/PF | MET `AccountObservations`, `ReturnObservations`, `reduce_account` |
 | Fractional empirical ES | Existing `mode5.statistics.tails.expected_shortfall` |
 | Common sample and research covariance | Explicit complete-joint APF extension; parameter-cloud geometry covariance is not reused as return covariance |
-| Allocator | Frozen equal-weight/inverse-vol comparator with long-only cap and excess to cash; no constrained optimal solver found or claimed |
+| Allocator | Frozen equal-weight/inverse-vol comparator with lineage/exact-clone budget groups, long-only cap and excess to cash; no constrained optimal solver found or claimed |
 | Factor/statistical span | Train-only OLS, signed span versus a separately labeled feasible projection; no alpha certificate from intercept |
 | Financial execution | Existing `FinancialReplayRequest`, native account/order/package runtime and public `QuantBTEndpoint` routes |
 | Fixed intents versus policy | Existing scheduled commands versus fresh `strategy.on_order_event` with received state |
@@ -88,6 +88,15 @@ scope/units, source revisions and observation vintage. Accounting-from-fills,
 observed-intent execution and policy rerun are different questions. The bridge
 reports first divergence and unexplained quantities/costs; it never removes
 observed facts or forces an explanatory residual into a causal allocation.
+
+Native projection requires `FinancialExecutionWitness` from the explicitly
+requested `capture_financial_execution(endpoint, request, strategy=...)` call.
+An old result cannot be supplied with a different/earlier request. Currency
+indices map to evidence currency names explicitly. Both bridge identity maps
+and positive-claim consistency are checked before dossier attachment. Initial
+definition-only projection rejects dynamic definition events rather than using
+the wrong per-report quantity/price units. Explicit producer-supplied revised
+event evidence remains available through the general bridge contract.
 
 Replay requests are immutable, explicitly unexecuted manifests. Actual runs use
 QuantBT outside the analyzer. Changed account/fill state requires a fresh

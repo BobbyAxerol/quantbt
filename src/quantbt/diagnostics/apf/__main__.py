@@ -8,26 +8,69 @@ from .service import QuantBTDiagnostics
 from .sources import DirectoryEvidenceSource
 
 
+def _config(path):
+    from .safe_io import strict_json
+    with Path(path).open("rb") as stream:
+        payload = stream.read(1024**2+1)
+    if len(payload)>1024**2:
+        raise ValueError("APF config exceeds 1MiB")
+    return strict_json(payload)
+
+
+def _plan(config):
+    for name in ("allowed_roles","allowed_stages"):
+        if name in config:
+            config[name] = tuple(config[name])
+    return APFPlan(**config)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Read-only APF evidence and exact canonical returns")
     parser.add_argument("--root", action="append", required=True)
     parser.add_argument("--plan", required=True, help="explicit APFPlan JSON")
     parser.add_argument("--run", action="append", required=True, help="RunKey JSON, repeat per run")
     parser.add_argument("--output", help="new report directory outside source roots")
+    parser.add_argument("--analysis-recipe",help="explicit APFRecipe JSON; no implicit research activation")
+    parser.add_argument("--candidate",help="exact candidate RunKey JSON")
+    parser.add_argument("--baseline",help="PortfolioBaseline JSON")
+    parser.add_argument("--mandate",help="APFMandate JSON")
+    parser.add_argument("--training",help="available prefix roots/runs/plan JSON")
+    parser.add_argument("--constituent-action",choices=("new_candidate","replace_current_version","incremental_weight_change"))
     args = parser.parse_args(argv)
-    from .safe_io import strict_json
-    with Path(args.plan).open("rb") as stream:
-        payload = stream.read(1024**2+1)
-    if len(payload) > 1024**2:
-        parser.error("plan exceeds 1 MiB budget")
-    config = strict_json(payload)
-    for name in ("allowed_roles", "allowed_stages"):
-        if name in config:
-            config[name] = tuple(config[name])
-    plan = APFPlan(**config)
+    plan = _plan(_config(args.plan))
     runs = tuple(RunKey(**json.loads(raw)) for raw in args.run)
     service = QuantBTDiagnostics(DirectoryEvidenceSource(args.root))
-    result = service.apf(runs=runs, plan=plan)
+    options = {}
+    if args.analysis_recipe:
+        from .recipes import APFMandate, APFRecipe
+        from .baseline import PortfolioBaseline
+        config = _config(args.analysis_recipe)
+        for name in ("lags","mi_bins"):
+            if name in config:
+                config[name] = tuple(config[name])
+        if "factor_runs" in config:
+            config["factor_runs"] = tuple(RunKey(**k) for k in config["factor_runs"])
+        options["analysis_recipe"] = APFRecipe(**config)
+        if not args.candidate:
+            parser.error("research needs an explicit --candidate")
+        options["candidate"] = RunKey(**json.loads(args.candidate))
+        if args.baseline:
+            options["baseline"] = PortfolioBaseline.from_dict(_config(args.baseline))
+        if args.mandate:
+            config = _config(args.mandate)
+            config["sizes"] = tuple(config["sizes"])
+            if config.get("replacement") is not None:
+                config["replacement"] = RunKey(**config["replacement"])
+            options["mandate"] = APFMandate(**config)
+        if args.training:
+            config = _config(args.training)
+            train = QuantBTDiagnostics(DirectoryEvidenceSource(config["roots"]))
+            options["training"] = train.prepare_returns(runs=tuple(RunKey(**k) for k in config["runs"]),plan=_plan(config["plan"]))
+        if args.constituent_action:
+            options["constituent_action"] = args.constituent_action
+    elif any((args.candidate,args.baseline,args.mandate,args.training,args.constituent_action)):
+        parser.error("research options require --analysis-recipe; return-only calls are unchanged")
+    result = service.apf(runs=runs, plan=plan,**options)
     if args.output:
         result.export(args.output)
     print(result.to_json())

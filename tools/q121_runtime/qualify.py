@@ -141,6 +141,10 @@ def run(lock_fd):
         NUMEXPR_NUM_THREADS="1", JE_ARROW_MALLOC_CONF="background_thread:false",
         NUMBA_CACHE_DIR=str(scratch / "numba"), PYTHONDONTWRITEBYTECODE="1")
     env["Q121_QUALIFICATION_PHASE"] = args.phase
+    if args.phase == "q121-14":
+        env["MPLCONFIGDIR"] = str(scratch/"pytest/matplotlib")
+        env["ARROW_NUM_THREADS"] = "1"
+        env["ARROW_IO_THREADS"] = "1"
     if args.phase in {"q121-10", "q121-11", "q121-12", "q121-13", "q121-14"}:
         temporary = scratch / "pytest" / "tmp"
         temporary.mkdir(parents=True, exist_ok=True)

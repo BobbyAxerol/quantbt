@@ -161,3 +161,9 @@ def test_representative_view_artists_use_canonical_paths_without_recomputation()
         assert len(set(fig.canvas.buffer_rgba().cast("B"))) > 20
         assert len(fig.axes[0].get_legend().get_texts())==3
         plt.close(fig)
+        positioning = r.plot(theme=theme,view="positioning")
+        expected_pair = r.to_dict()["analysis"]["dependence"][0]["diagnostics"]
+        assert positioning.axes[0].patches[0].get_height() == expected_pair["unconditional"]["pearson_simple"]["value"]
+        assert positioning.axes[1].get_ylabel()=="nats (unsigned)"
+        positioning.canvas.draw()
+        plt.close(positioning)

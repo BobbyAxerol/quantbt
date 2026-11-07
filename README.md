@@ -32,8 +32,20 @@ boundaries block exact TWR rather than being guessed.
 See the [APF contracts and limits](docs/upgrades/q121-13/apf_contracts.md),
 [folder/frame example](docs/upgrades/q121-13/folder_and_frames_examples.py) and
 [migration guide](docs/upgrades/q121-13/legacy_archive_migration.md).
-Dependence/contribution/replay analytics and final release certification retain
-their separately approved Q121-14/15/16 gates. These branch additions do not
+The Q121-14 candidate adds an explicit `analysis_recipe` to the same service:
+signed dependence and tail/activity panels, available-prefix factor/covariance
+fits, common-capital P0/Pcash/Pnew controls, paired-block uncertainty and
+separate execution discrepancies. The frozen research grid is not an automatic
+allocator. Cash dilution, duplicate lineages and return-screen versus actual
+shared-account replay remain visible.
+
+See the [research contracts](docs/upgrades/q121-14/research_contract.md),
+[runnable synthetic example](docs/upgrades/q121-14/public_example.py) and
+[qualification status](docs/upgrades/q121-14/phase-report.md). `APFRecipe` and
+`APFMandate` are available from `quantbt.diagnostics.apf`. Capturing an explicitly
+requested native replay is separate from the read-only analyzer; normalization
+never triggers execution. Final shared rendering/performance and installed
+release certification retain Q121-15/16 gates. These branch additions do not
 claim that the currently published package already contains them.
 
 ## Install

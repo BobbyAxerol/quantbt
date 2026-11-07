@@ -103,7 +103,7 @@ class APFResult:
         return write_new_directory(output_root, values, marker=marker,
             protected_roots=self.protected_roots, max_bytes=max_bytes)
 
-    def plot(self, *, theme="light", size=None):
+    def plot(self, *, theme="light", size=None, view="contribution"):
         """Representative research views; Q121-15/16 own final renderer integration."""
         from .research_views import plot_analysis
-        return plot_analysis(self.record.data.get("analysis"),theme=theme,size=size)
+        return plot_analysis(self.record.data.get("analysis"),theme=theme,size=size,view=view)
