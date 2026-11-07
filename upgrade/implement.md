@@ -42613,9 +42613,16 @@ network,new environment,CI,push,version activation or publication.16 unstarted.
 [canonical view contract](../docs/upgrades/q121-15/public_plot_contract.md).
 Local commits`8de81da`,`536d155`,`c22a8b2` implement measured-hotspot patches,
 APF export protection and public canonical views. Historical`integration-v4`
-retains86PASS; current`public-final-source-v4` has111PASS, and the fresh native
+retains86PASS; current`public-final-source-v5` has128PASS, and the fresh native
 broad run has1197PASS/2historicalSKIP. Final methodology/performance synthesis
 and cleanup remain separate gates, not inferred from these checks.
+The current maturity witnesses additionally retain40event,12generic-v3,
+127scalar,92portfolio/package and23intrabar passing cases (overlapping groups;
+18inapplicable scalar-reference comparisons remain SKIP). The current financial
+boundary suite has198PASS. A separate
+[acceptance reconciliation](../docs/upgrades/q121-15/acceptance_coverage.md)
+records40requirements and focused witness/disposition work before exit; it is
+not a blanket certification or installed-artifact proof.
 **Goal:** close full public-route/WFO correctness and measured performance,
 including real shared plot rendering, without changing financial or research methodology.
 **Entry / Dependencies:** Q121-12, Q121-13, Q121-14 and individual owner approval;

@@ -26,6 +26,8 @@ PROOFS = (
     "mature-scalar-meta-current", "mature-package-meta-current", "mature-intrabar-meta-current",
     "current-financial-boundaries", "core-public-gallery-v2", "architecture-gate",
     "public-api-inventory", "domain-public-gallery-v2",
+    "retention-amendment-tests", "acceptance-composition-current",
+    "acceptance-final-reconciliation", "q121-data-handshake-current",
 )
 
 
@@ -140,18 +142,38 @@ def benchmark_inventory():
     return rows
 
 
+def warm_rows(source):
+    source = Path(source)
+    data = load(source)
+    paths = ([Path(v["directory"]) / "samples.jsonl" for v in data["sources"]]
+             if "sources" in data else [source.parent / "samples.jsonl"])
+    return [row for path in paths for line in path.read_text().splitlines()
+            if (row := json.loads(line)).get("type") == "sample" and not row.get("warmup")]
+
+
+def disclose_latency(benchmarks):
+    if __package__:
+        from .public15_benchmark import compare
+    else:
+        from public15_benchmark import compare
+    for cells in benchmarks.values():
+        warm = cells["warm"]
+        if "path" not in warm:
+            continue
+        samples = warm_rows(ROOT / warm["path"])
+        warm["descriptive_reanalysis"] = dict(
+            original_comparisons_preserved=True,
+            scope="Same registered bootstrap on retained raw rows; no execution or replacement of original gates",
+            analysis_harness=reference(Path(__file__).with_name("public15_benchmark.py")),
+            comparisons=[compare(samples, arm, 20, False, False) for arm in ("B0", "B1")])
+
+
 def memory_samples(benchmarks):
     rows = {}
     for name, cells in benchmarks.items():
         if "path" not in cells["warm"]:
             continue
-        source = ROOT / cells["warm"]["path"]
-        data = load(source)
-        paths = ([Path(v["directory"]) / "samples.jsonl" for v in data["sources"]]
-                 if "sources" in data else [source.parent / "samples.jsonl"])
-        samples = [load_row for path in paths for line in path.read_text().splitlines()
-                   if (load_row := json.loads(line)).get("type") == "sample"
-                   and not load_row.get("warmup") and load_row.get("arm") == "B2"]
+        samples = [v for v in warm_rows(ROOT / cells["warm"]["path"]) if v.get("arm") == "B2"]
         samples.sort(key=lambda v: v["repetition"])
         rows[name] = dict(samples=len(samples), first_rss_after_bytes=samples[0]["rss_after_bytes"],
             last_rss_after_bytes=samples[-1]["rss_after_bytes"],
@@ -179,6 +201,7 @@ def main():
     from public15_source import verify
     authority = verify()
     proofs, benchmarks = proof_inventory(), benchmark_inventory()
+    disclose_latency(benchmarks)
     commands = {p.parent.name: receipt(p) for p in sorted(LANE.glob("*/receipt.json"))}
     missing = [name for name, value in proofs.items() if value["status"] != "PASS"]
     missing_benchmarks = [name + ":" + kind for name, cells in benchmarks.items()

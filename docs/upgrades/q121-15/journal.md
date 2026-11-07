@@ -219,3 +219,22 @@ from this execution journal.
   unavailable, with a separate descriptive latency/RSS-only classification.
   The overall same-work gate remains INCONCLUSIVE; missing counters are never0.
   Original measurements/summary gates are not rewritten or selectively pooled.
+- `retention-amendment-tests`:4PASS. `pin-deduplication-v2`:PASS;83 source-pin
+  paths/hash values preserved,4,472,832 allocated bytes and the same actual
+  available-space increase observed. No JUnit/log/artifact was removed.
+- `warm-wfo345-report-v2`:20 final-core matched repetitions each forMode3/4/5
+  and reporting; financial hashes/lineage match. Full gates remain INCONCLUSIVE
+  because historical actual counters are unavailable and latency intervals
+  cross limits. The command PASS certifies collection/custody, not those gates.
+- High-churn generic callback:four bounded five-pair shards completed and
+  aggregated with unique indices0..19, identical host/harness/core/native pins,
+  and36 disclosed warmup rows. Both comparisons PASS; no partial old shard enters.
+  B0/B1/B2 median20.9916/23.4546/16.8836s; B2 ratios0.8043/0.7198.
+- Documentation review maps40acceptance items. Focused composition14PASS and
+  final reconciliation16PASS (overlap) close reset-after-liquidation, changed
+  fee/slippage policy decisions and synchronous slow/failing sink witnesses.
+  Current numeric/data/handshake321PASS; one old-installed-extension-only case
+  is explicitly deselected on the private candidate. No accounting/Rust patch.
+- Built-in dynamic model triggers and generic bar-open/funding-forecast signal
+  APIs are not claimed. Fixed schedules and existing actor/data-availability
+  proofs retain their exact scope; unsupported schedules reject before work.

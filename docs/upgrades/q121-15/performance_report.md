@@ -38,10 +38,10 @@ does not certify the remaining routes. The full source-bound evidence is
 
 ## Pending Measurements
 
-High-churn generic/numeric callback, target/pct-equity, shared portfolio,
-intrabar, bounded package, all five public WFO modes
-and reporting have their own registered rows. Final-source warm/cold completion,
-APF fresh/prepared costs and resource synthesis remain open at this checkpoint.
+High-churn generic callback, the five-sample cold matrix, remaining APF
+fresh/prepared costs and final resource synthesis remain open at this checkpoint.
+Numeric high-churn, target/pct-equity, shared portfolio, intrabar, bounded
+package, all five WFO modes and reporting now have twenty final-core warm pairs.
 Earlier short/noisy fast-route results remain retained and INCONCLUSIVE; they
 are not silently promoted to PASS or used as the final-source matrix.
 
@@ -84,3 +84,40 @@ speed or every sampler/profile combination. Those contracts have separate
 functional, maturity, RNG and information-rights evidence. Mode5 timing is
 full-development calibration, not independent OOS. No new native-currency WFO
 route is timed or inferred from a terminal balance.
+
+## Additional Final-Core Warm Measurements
+
+Each row has20 matched repetitions; p50 values below are public-call milliseconds.
+Financial hashes match. WFO lineage, ask/tell order, duplicates and pruning
+also match. Missing historical counters remain unavailable, not inferred zeros.
+
+| Workload | B0 p50 ms | B1 p50 ms | B2 p50 ms | Full gate |
+|---|---:|---:|---:|---|
+| WFO Mode1 | 889.73 | 936.47 | 931.12 | INCONCLUSIVE: counters |
+| WFO Mode2 proxy | 933.84 | 847.29 | 917.88 | INCONCLUSIVE: counters |
+| WFO Mode3 | 947.24 | 908.34 | 906.07 | INCONCLUSIVE: counters and latency interval |
+| WFO Mode4 | 1192.12 | 1160.17 | 1185.18 | INCONCLUSIVE: counters and latency interval |
+| WFO Mode5 | 799.38 | 748.81 | 765.22 | INCONCLUSIVE: counters and latency interval |
+| Plot/report | 602.80 | 567.37 | 570.43 | INCONCLUSIVE: counters and latency interval |
+
+Mode3/4/5 and reporting retain the original20-pair timing intervals even when
+counters are absent. Their descriptive latency/RSS-only classifications do
+not replace the overall counter-unavailable gate. Report p95 ratios are1.1688
+versusB0 and1.1399 versusB1, with intervals crossing the frozen limits; faster
+median versusB0 is not a tail-latency PASS. Sources:
+`public15-benchmarks/warm-wfo12-final/summary.json` and
+`public15-benchmarks/warm-wfo345-report-v2/summary.json`.
+
+The six extended rows also retain their actual point estimates, including
+slower p50 for target-units and pct-equity; no callback speedup offsets them.
+Their source is `public15-benchmarks/warm-extended-final/summary.json`.
+
+## Retention Amendment
+
+The original64MiB guard failure remains retained; partial Mode3/4 samples from
+that failed command do not enter the completed replacement study. The owner
+approves [96MiB retained only](retention_amendment_v2.json), without changing
+RSS, scratch, disk reserve, methods or performance gates. Exact pin deduplication
+preserves83 paths/hashes and recovers4,472,832 allocated/available bytes. Failed
+JUnit remains intact. The worker's64MiB logical per-result output ceiling is
+distinct from the amended96MiB total on-disk lane budget; it remains unchanged.
