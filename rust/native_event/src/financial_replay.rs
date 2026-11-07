@@ -1,7 +1,7 @@
 use crate::{carry_request, financial_output::FinancialReplayOutputCore, financial_request};
 use pyo3::{exceptions::PyValueError, prelude::*};
-use quantbt_engine::account::carry::run_financial_carry_v1;
-use quantbt_engine::account::native_currency::run_financial_replay_v1;
+use quantbt_engine::account::carry::run_observed_financial_carry_v1;
+use quantbt_engine::account::native_currency::{run_observed_financial_replay_v1, FinancialObservationPlanV1};
 
 pub(crate) fn lower_request(
     request: &Bound<'_, PyAny>,
@@ -10,6 +10,7 @@ pub(crate) fn lower_request(
     Option<quantbt_engine::account::carry::CarryBundleV1>,
     Option<quantbt_engine::account::risk::RiskRequestV1>,
     bool,
+    Option<FinancialObservationPlanV1>,
 )> {
     let mut carry = carry_request::lower(request)?;
     let native = financial_request::lower(request)?;
@@ -17,7 +18,8 @@ pub(crate) fn lower_request(
     let risk = crate::risk_request::lower(request, &native.valuation, &native.plan)?;
     let initial = crate::order_request::initial_risk(request, &native)?;
     let has_orders = crate::order_request::merge(request, &native, initial.as_ref(), &mut carry)?;
-    Ok((native, carry, risk, has_orders))
+    let observations = crate::financial_observations::lower(request, native.valuation.as_of)?;
+    Ok((native, carry, risk, has_orders, observations))
 }
 
 #[pyfunction]
@@ -25,14 +27,14 @@ pub(crate) fn run_financial_account_v1(
     py: Python<'_>,
     request: &Bound<'_, PyAny>,
 ) -> PyResult<FinancialReplayOutputCore> {
-    let (request, carry, risk_request, _) = lower_request(request)?;
+    let (request, carry, risk_request, _, observations) = lower_request(request)?;
     let output = py.detach(|| {
         let executed = if let Some(bundle) = carry {
-            run_financial_carry_v1(request, bundle)
+            run_observed_financial_carry_v1(request, bundle, observations)
                 .map(|(output, report, ladder)| (output, Some((report, ladder))))
                 .map_err(|failure| (failure.financial, Some((failure.report, failure.ladder))))
         } else {
-            run_financial_replay_v1(request)
+            run_observed_financial_replay_v1(request, observations)
                 .map(|output| (output, None))
                 .map_err(|failure| (failure, None))
         };
@@ -59,6 +61,7 @@ pub(crate) fn run_financial_account_v1(
                     "UNPRICEABLE"
                 },
             );
+            result.observations = output.observations;
             if let Some((report, ladder)) = carry {
                 result.attach_carry(report, ladder);
             }
@@ -87,6 +90,7 @@ pub(crate) fn run_financial_account_v1(
                     None,
                     "INCOMPLETE",
                 );
+                partial.observations = failure.observations;
                 if let Some((report, ladder)) = carry {
                     partial.attach_carry(report, ladder);
                     partial.lifecycle_status = "CARRY_INCOMPLETE";

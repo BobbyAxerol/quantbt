@@ -80,7 +80,7 @@ struct PositionValueKey {
     fx: FinancialPriceV1,
     profile: u64,
 }
-#[derive(Default)]
+#[derive(Clone, Default)]
 pub struct FinancialValuationCacheV1 {
     balances: BTreeMap<BalanceKeyV1, (BalanceValueKey, (f64, f64))>,
     positions: BTreeMap<PositionKeyV1, (PositionValueKey, f64)>,

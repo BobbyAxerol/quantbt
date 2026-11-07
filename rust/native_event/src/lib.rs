@@ -18,6 +18,7 @@ mod session_runtime;
 mod financial_request;
 mod financial_output;
 mod financial_replay;
+mod financial_observations;
 mod carry_request;
 mod product_request;
 mod product_output;
@@ -9812,6 +9813,8 @@ fn _quantbt_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(run_fill_replay_v2_native, module)?)?;
     module.add_function(wrap_pyfunction!(financial_replay::run_financial_account_v1, module)?)?;
     module.add_class::<financial_output::FinancialReplayOutputCore>()?;
+    module.add_class::<financial_observations::FinancialObservationOutputCore>()?;
+    module.add("FINANCIAL_OBSERVATION_SCHEMA_VERSION", 1_u32)?;
     module.add_function(wrap_pyfunction!(native_portfolio_target_preflight, module)?)?;
     module.add_function(wrap_pyfunction!(
         native_package_transaction_preflight,

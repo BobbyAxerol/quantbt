@@ -74,6 +74,7 @@ impl CarrySessionV1 {
         self.frontier = Some(horizon);
         self.frame.as_of = horizon;
         self.refresh_share_values()?;
+        self.flush_observation_grids(horizon, true)?;
         Ok(None)
     }
 

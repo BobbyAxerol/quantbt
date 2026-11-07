@@ -11,6 +11,8 @@ mod transaction;
 mod types;
 mod valuation;
 mod observed_view;
+mod observations;
+pub use observations::*;
 pub(crate) use observed_view::FinancialObservedViewV1;
 
 pub use effects::*;

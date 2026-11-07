@@ -5,6 +5,7 @@ mod income;
 mod math;
 mod orders;
 mod runtime;
+mod observations;
 mod transfers;
 mod types;
 #[cfg(test)]

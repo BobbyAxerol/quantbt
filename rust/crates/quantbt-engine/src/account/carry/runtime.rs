@@ -22,6 +22,7 @@ pub struct CarrySessionV1 {
     pub(super) poisoned: bool,
     pub(super) failed_event: Option<u64>,
     pub(super) uncertain_event: Option<u64>,
+    pub(crate) observations: Option<FinancialObservationHistoryV1>,
 }
 
 impl CarrySessionV1 {
@@ -188,6 +189,7 @@ impl CarrySessionV1 {
             poisoned: false,
             failed_event: None,
             uncertain_event: None,
+            observations: None,
         })
     }
 
@@ -217,11 +219,13 @@ impl CarrySessionV1 {
         self.frontier = Some(cutoff);
         self.frame.as_of = cutoff;
         self.refresh_share_values()?;
+        self.flush_observation_grids(cutoff, true)?;
         Ok(())
     }
     /// One existing economic dispatch boundary, shared by whole-run execution
     /// and actor-paused session adapters. Neither owner replays prior finance.
     pub(super) fn dispatch_node(&mut self, node: &ClockEventV1) -> FinancialResult<()> {
+        let external_flow = self.observation_dispatch_start(node)?;
         self.dispatch_times = Some(node.times);
         // The clock has dispatched this real cause. A failed order handler
         // poisons the session, so no dependent operation can continue from it.
@@ -243,6 +247,7 @@ impl CarrySessionV1 {
         }
         self.account.complete_external_cause(node.id.0);
         self.frontier = Some(node.at.ts.0);
+        self.observation_dispatch_end(node, external_flow)?;
         Ok(())
     }
     pub(super) fn guarded_dispatch(
@@ -290,6 +295,7 @@ impl CarrySessionV1 {
             poisoned: false,
             failed_event: None,
             uncertain_event: None,
+            observations: self.observations.clone(),
         })
     }
 
@@ -621,6 +627,7 @@ impl CarrySessionV1 {
                 failed_operation: self.failed_event,
                 uncertain_operation: self.uncertain_event,
                 account: Some(self.account),
+                observations: self.observations,
             },
             report,
             ladder,
@@ -646,6 +653,14 @@ pub fn run_financial_carry_v1(
     ),
     CarryReplayFailureV1,
 > {
+    run_observed_financial_carry_v1(request, bundle, None)
+}
+
+pub fn run_observed_financial_carry_v1(
+    request: FinancialReplayRequestV1,
+    bundle: CarryBundleV1,
+    observations: Option<FinancialObservationPlanV1>,
+) -> Result<(FinancialReplayOutputV1, CarryReportV1, Vec<LiquidityPointV1>), CarryReplayFailureV1> {
     let cutoff = request.valuation.as_of;
     let early = |error| CarryReplayFailureV1 {
         financial: FinancialReplayFailureV1 {
@@ -653,14 +668,19 @@ pub fn run_financial_carry_v1(
             account: None,
             failed_operation: None,
             uncertain_operation: None,
+            observations: None,
         },
         report: CarryReportV1::default(),
         ladder: Vec::new(),
     };
     let mut session = CarrySessionV1::new(request, bundle).map_err(early)?;
+    if let Some(plan) = observations {
+        if let Err(error) = session.enable_observations(plan) {return Err(session.failure(error));}
+    }
     if let Err(error) = session.advance_through(cutoff) {
         return Err(session.failure(error));
     }
+    if let Err(error) = session.finish_observations(cutoff) {return Err(session.failure(error));}
     let valuation = match session.valuation() {
         Ok(value) => value,
         Err(error) => {
@@ -684,6 +704,7 @@ pub fn run_financial_carry_v1(
             valuation,
             accepted_operations,
             duplicate_operations: report.duplicates,
+            observations: session.observations,
         },
         report,
         ladder,

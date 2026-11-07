@@ -12,6 +12,7 @@ fn readonly<'py, T: Element>(py: Python<'py>, values: Vec<T>) -> Bound<'py, PyAr
 
 #[pyclass(frozen, module = "_quantbt_native")]
 pub struct FinancialReplayOutputCore {
+    pub(crate) observations: Option<FinancialObservationHistoryV1>,
     #[pyo3(get)]
     pub schema_version: u32,
     #[pyo3(get)]
@@ -104,6 +105,7 @@ impl FinancialReplayOutputCore {
         status: &'static str,
     ) -> Self {
         let mut result = Self {
+            observations: None,
             schema_version: 1,
             nav: valuation.and_then(|v| v.nav),
             collateral_adjusted_value: valuation.and_then(|v| v.collateral_adjusted_value),
@@ -269,6 +271,10 @@ impl FinancialReplayOutputCore {
 
 #[pymethods]
 impl FinancialReplayOutputCore {
+    #[getter]
+    fn observation_history(&self) -> Option<crate::financial_observations::FinancialObservationOutputCore> {
+        self.observations.as_ref().map(crate::financial_observations::FinancialObservationOutputCore::adapt)
+    }
     #[getter]
     fn order_execution(&self) -> Option<crate::order_output::OrderExecutionOutputCore> {
         self.order_execution.as_ref().map(crate::order_output::OrderExecutionOutputCore::adapt)

@@ -17,7 +17,7 @@ pub(super) struct FinancialFeedbackOwner {
 
 impl FinancialFeedbackOwner {
     pub fn new(request: &Bound<'_, PyAny>) -> PyResult<Self> {
-        let (native, carry, final_risk, orders) = crate::financial_replay::lower_request(request)?;
+        let (native, carry, final_risk, orders, observations) = crate::financial_replay::lower_request(request)?;
         if !orders {
             return Err(PyValueError::new_err(
                 "financial feedback requires an order_bundle",
@@ -29,6 +29,9 @@ impl FinancialFeedbackOwner {
             carry.ok_or_else(|| PyValueError::new_err("missing order causal bundle"))?,
         )
         .map_err(|error| PyValueError::new_err(error.to_string()))?;
+        if let Some(plan) = observations {
+            session.enable_observations(plan).map_err(|e| PyValueError::new_err(e.to_string()))?;
+        }
         session
             .enable_order_callbacks()
             .map_err(|error| PyValueError::new_err(error.to_string()))?;
@@ -107,6 +110,10 @@ impl FinancialFeedbackOwner {
                 "actual financial result is unavailable to an active client callback",
             ));
         }
+        if self.done {
+            self.session.finish_observations(self.horizon)
+                .map_err(|error| self.error_with_partial(py, error))?;
+        }
         let valuation = if self.done {
             Some(
                 self.session
@@ -129,6 +136,7 @@ impl FinancialFeedbackOwner {
                 "UNPRICEABLE"
             },
         );
+        output.observations = self.session.observation_history().cloned();
         output.attach_carry(
             self.session
                 .finish_report_checked()
@@ -164,6 +172,7 @@ impl FinancialFeedbackOwner {
             None,
             "INCOMPLETE",
         );
+        partial.observations = self.session.observation_history().cloned();
         // Error artifacts keep actual committed financial facts. Reporting
         // failures do not authorize a second strategy or execution run.
         if let Ok(ladder) = self.session.liquidity_ladder() {

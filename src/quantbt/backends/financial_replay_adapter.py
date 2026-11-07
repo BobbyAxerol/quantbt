@@ -1,17 +1,21 @@
 """Cold public fill-replay adapter for the explicit native-currency contract."""
 from dataclasses import dataclass
 from types import MappingProxyType
-from typing import Any, Mapping
+from typing import Any, Mapping, TYPE_CHECKING
 import json
 
 from ..core.financial_replay import FinancialReplayRequest, run_financial_replay
 from ._risk_reporting import risk_configuration_json
+
+if TYPE_CHECKING:
+    from .financial_observations import FinancialObservationHistory
 
 
 @dataclass(frozen=True, slots=True)
 class NativeFinancialReplayResult:
     native: Any
     metadata: Mapping[str, Any]
+    observation_history: "FinancialObservationHistory | None" = None
 
     @property
     def nav(self):
@@ -40,6 +44,15 @@ class NativeFinancialReplayResult:
             "outstanding": list(self.native.carry_outstanding),
             "performance_status": "UNAVAILABLE_WITHOUT_CANONICAL_ACCOUNT_RETURN_PANEL",
         }
+        if self.observation_history is not None:
+            history = self.observation_history
+            report["financial_observations"] = {
+                "schema_version": history.schema_version,
+                "complete": history.complete,
+                "snapshot_count": len(history.buffers["nav"]),
+                "valid_snapshot_count": int(history.buffers["valid"].sum()),
+                "flow_return_status": "FACTS_ONLY_REQUIRES_FLOW_AND_COST_RECONCILIATION",
+            }
         if "funding_entitlement_policy" in self.metadata:
             report["funding_entitlement_policy"] = self.metadata["funding_entitlement_policy"]
         if self.metadata.get("family_schema") is not None:
@@ -154,4 +167,12 @@ def adapt_native_financial_result(request, native, *, extra_metadata=None):
         "performance_status": "UNAVAILABLE_WITHOUT_CANONICAL_ACCOUNT_RETURN_PANEL",
     }
     metadata.update(extra_metadata or {})
-    return NativeFinancialReplayResult(native, MappingProxyType(metadata))
+    history = None
+    if request.observation_plan is not None:
+        from .financial_observations import FinancialObservationHistory
+        raw = native.observation_history
+        if raw is None:
+            raise RuntimeError("requested native observation history is missing; no replay fallback")
+        history = FinancialObservationHistory.from_native(raw)
+        metadata["financial_observation_schema"] = history.schema_version
+    return NativeFinancialReplayResult(native, MappingProxyType(metadata), history)
