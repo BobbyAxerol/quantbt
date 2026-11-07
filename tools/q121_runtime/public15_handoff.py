@@ -4,6 +4,7 @@ import argparse
 from collections import Counter
 import json
 import os
+import sys
 from pathlib import Path
 
 try:
@@ -61,8 +62,10 @@ def summarize():
     print(json.dumps(dict(workloads=len(rows), warm_pairs=20, cold_per_arm=5, gates=dict(gates))))
 
 
-def terminal():
-    cleanup_path, pins_path = LANE / "cleanup.json", LANE / "cleanup-protected-pins.json"
+def terminal(cleanup_round=None):
+    suffix = "" if cleanup_round is None else "-" + cleanup_round
+    cleanup_path = LANE / f"cleanup{suffix}.json"
+    pins_path = LANE / f"cleanup-protected-pins{suffix}.json"
     cleanup, pins = load(cleanup_path), load(pins_path)
     if cleanup["status"] != "PASS" or not cleanup["executed"] or cleanup["busy_owners"]:
         raise ValueError("host cleanup did not pass")
@@ -91,10 +94,13 @@ def terminal():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--terminal", action="store_true")
+    parser.add_argument("--cleanup-round", choices=("terminal-handoff",))
     args = parser.parse_args()
+    if args.cleanup_round and not args.terminal:
+        parser.error("--cleanup-round requires --terminal")
     if args.terminal:
-        with runtime_owner(ROOT / ".maturin/q121-runtime-owner.lock", phase="q12115-terminal", command=[]):
-            terminal()
+        with runtime_owner(ROOT / ".maturin/q121-runtime-owner.lock", phase="q12115-terminal", command=sys.argv):
+            terminal(args.cleanup_round)
     else:
         summarize()
 

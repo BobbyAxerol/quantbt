@@ -95,7 +95,8 @@ def host_owners(roots):
 def run():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--execute", action="store_true")
-    parser.add_argument("--round", choices=("late-entitlement",), help="Named Q121-12 continuation; preserve the original cleanup receipt")
+    parser.add_argument("--round", choices=("late-entitlement", "terminal-handoff"),
+                        help="Named continuation; preserve every earlier cleanup receipt")
     parser.add_argument("--phase", choices=("q121-03", "q121-04", "q121-05", "q121-06", "q121-07", "q121-08", "q121-09", "q121-10", "q121-11", "q121-12", "q121-13", "q121-14", "q121-15"), default="q121-03")
     args = parser.parse_args()
     global LANE
@@ -106,8 +107,9 @@ def run():
         if any(row["status"] != "CLOSED" for row in registry["delegates"]):
             raise ValueError("phase delegates must be terminal and closed before cleanup")
         delegates = [row["id"] for row in registry["delegates"]]
-    if args.round and args.phase != "q121-12":
-        raise ValueError("named continuation registered only for Q121-12")
+    if args.round and (args.phase, args.round) not in {
+            ("q121-12", "late-entitlement"), ("q121-15", "terminal-handoff")}:
+        raise ValueError("named cleanup continuation not registered for this phase")
     suffix = "" if args.round is None else "-" + args.round
     if (LANE/f"cleanup{suffix}.json").exists(): raise ValueError("cleanup receipt exists; do not overwrite")
     names = NAMES if args.phase == "q121-03" else ("cargo", "pytest", "numba", "hypothesis", "native-import", "native-import-v2", "native-import-v3", "native-import-v4")
