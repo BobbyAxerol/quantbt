@@ -203,6 +203,52 @@ historical scientific/failed evidence and referenced artifacts.
 The [cleanup runbook](../../BUILD_TEST_CLEANUP.md) applies after every tranche,
 including failures. This planning review creates no build/data/consumer scratch.
 
+## Requested Performance And Actual-Strategy Amendment
+
+Status: **PROPOSED_FOR_RENEWED_APPROVAL**, not a measured optimization result.
+The [unified optimization contract](../../../upgrade/implement.md#q121-followup-optimization-contract)
+now makes performance/resource work part of every subphase, not only 16.7:
+
+| Subphase | Concrete optimization and proof |
+|---|---|
+| 16.1 | Hash/node/receipt index once, reuse existing evidence; avoid repeated whole-log scans and duplicate test selection. |
+| 16.2 | Typed SoA ingress/observations, minimal FFI and bounded online reduction; preserve independent ledger/history/retention parity. |
+| 16.3 | Shared prepared market/calendar/rates, exact dependency-aware indicator cache, candidate batches and certified full-IS/shard reuse; preserve asks/tells/RNG and permitted prefixes. |
+| 16.4 | Appropriate target/intrabar/native-family endpoint per public recipe, sparse economic events and selected audit; no feedback removal to gain speed. |
+| 16.5 | Shared immutable market facts, scenario-local queue/depletion, measured active-order/changed-level indexing and incremental staging; preserve fill/cancel/fault behavior. |
+| 16.6 | Rights-checked cache reuse, shared panels/reducers, pruned columns, lazy plots/streamed exports and separate report costs. |
+| 16.7 | Final public full-study ablations, isolated latency and separate guarded parallel throughput; no smaller trials/data or shifted gates. |
+| 16.8 | One exact artifact build/source freeze, shared immutable offline dependency cache, sequential isolated consumers and dependency-scoped requalification. |
+
+Each subphase profiles fixed saved candidates before optimizer work. Record
+preparation, indicator, packing/FFI, native matching/account/carry/risk, score and
+report/export separately, along with actual work, copies/allocations, p50/p95,
+process-tree RSS, bounded cache/soak behavior and cleanup. No guaranteed speedup
+is proposed; comparable p50 +5% / p95 +10% / RSS +10% limits remain prospective
+gates, with the old 27 INCONCLUSIVE results preserved.
+
+The proposed coordinator starts with one financial worker and admits at most
+two independent alpha/scenario workers after a pilot, under the same total
+2 GiB owned RSS and >=512 MiB host RAM available. Each study has one numeric
+thread and unchanged observation order; builds and controlled latency runs are
+exclusive. Throughput under parallel load is not single-run latency. Reset
+account/orders/debt/claims/liquidity/model/reducer/RNG state completely before
+any session/scratch reuse; never share mutable simulation state across workers.
+
+Actual strategy implementations are mandatory in the approved execution
+subphases, not supplied by a mocked result or a hand-authored order count. The
+agent first writes public deterministic **P-TA** channel/ATR, **P-CARRY** known-
+prefix funding/basis, **P-PAIR/BASKET**, **P-EXEC** task policies and bounded
+**P-LIFECYCLE** roll/option/receipt examples through existing APIs. Details and
+endpoint selection are in the [strategy acceptance contract](../../../upgrade/implement.md#q121-followup-public-strategies).
+The protected/unprotected TA variants are not treated as equivalent backtests;
+future settled funding is never a pre-boundary signal. A tiny oracle/control
+and fixed-candidate admission pilot precede the existing registered long-study
+supports, not replace them. No strategy code or financial study is run by this
+amendment. If public examples cannot express a required stateful behavior,
+request a minimal sanitized or privately supplied owner example explicitly;
+do not import, log or distribute the existing private alpha pool by assumption.
+
 Planning-only checks PASS: scoped links/anchors, whitespace, eight ordered
 subphases with 15 fields each, preserved original 16/96/310 inventory and unchanged
 historical guide/receipt hashes. No runtime/economic test or new data qualification

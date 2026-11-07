@@ -43014,6 +43014,9 @@ tests and smaller phases to close acceptance, with public simulated strategies
 executed through QuantBT on real data. This is planning permission only.
 The accepted Q121-16 local disposition and all old receipts remain unchanged.
 **Assessment:** [phase-by-phase gap review](../docs/upgrades/q121-16/acceptance_gap_review.md).
+The owner additionally requests [performance/resource work in every subphase](#q121-followup-optimization-contract)
+and [actual public strategy execution](#q121-followup-public-strategies), not
+only helper/oracle tests. Both additions remain proposed for renewed approval.
 
 These eight acceptance subphases attach to the existing Q121 owners and
 Q121-16-W01..W06. They do not renumber the guide's16phases, add to its96original
@@ -43070,6 +43073,102 @@ public report-ingestion behavior needs its own approved semantics before code.
 - Remote CI, push/merge/tags, publication, issue closure, defaults and production
   activation remain separately authorized. No subphase can waive another gate.
 
+<a id="q121-followup-optimization-contract"></a>
+**Cross-Phase Speed And Resource Contract - Proposed For Approval:**
+- Start each implementation subphase with a fixed-candidate profile, not a new
+  optimizer. Separate data read/resample/prepare, indicator/strategy preparation,
+  packing/FFI, matching/account/risk/carry, score reduction and cold report/export.
+  Record actual calls, bytes copied, visited events/orders and retained bytes.
+  Reference tiny controls alone do not certify whole-study speed or memory.
+- Prepare market/calendar/instrument/rate plans once per declared lifetime;
+  share only immutable inputs across independent workers. Indicator caches must
+  declare exact parameter dependencies, data/version/definition/profile identity
+  and permitted prefix/cutoff. Reuse must pass cached/fresh and future-mutation
+  controls; never share mutable account/orders/liquidity/model/RNG state.
+- Static/typed strategies should use one native execution call/run or a bounded
+  batch when equivalent. Feedback-dependent strategies retain actual engine
+  feedback; use typed minimal contexts and incremental command staging where
+  measured, not fabricated fills or full-prefix replays for apparent parity.
+  Arbitrary Python callbacks are not promised a one-call or compiled-Rust route.
+- Reuse Rust sessions/scratch only with certified complete reset: quantities,
+  debts/claims/reservations, pending orders, consumed liquidity, cursors, model/
+  reducer buffers and RNG all have independent-run witnesses. Pool lifetime,
+  eviction/reset/clear and cancellation/poison behavior must be explicit.
+- Scores use existing numeric reducers/typed buffers and omit unrequested
+  optional audit rows. Preserve mandatory obligations, objective inputs, trial
+  lineage and enough selected/exception evidence for independent certification.
+  No trial-time DataFrame/PyDict/audit replay when the declared score contract
+  does not need them; full reports/audit remain available on requested final runs.
+- Avoid duplicate work only under proven identity: equivalent deterministic
+  full-IS/single-shard scoring, unchanged feature preparation, tape packing and
+  result projections. Cache keys include the full required role/cutoff/account/
+  execution/metric contract; never merge observations or skip RNG/ask-tell work.
+- Proposed scheduling: start with one financial worker; allow at most two
+  independent alpha/scenario workers only after a memory/CPU pilot, within the
+  same total2GiB owned-RSS cap and with>=512MiB host RAM available. Each study
+  keeps one numeric thread and its original sampler observation order. One
+  coordinator owns the queue; builds and controlled latency benchmarks are
+  exclusive. Use bounded batches/backpressure, not all-cores oversubscription.
+  Any more workers or larger budget requires a new prospective approval.
+- Use compact typed/columnar results and content-addressed immutable market/
+  artifact references; compress/archive cold outputs after mandatory evidence
+  is sealed. Deduplicate identical immutable pins, not live writable files.
+  Do not retain repeated full snapshots or per-trial plots. Clean each completed
+  tranche before the next admission; keep all referenced scientific/failed proof.
+- Measure p50/p95/max, process-tree RSS, steady-state/cache high-water and bytes
+  reclaimed, fresh versus prepared and score versus audit/report separately.
+  A reuse soak must reach a declared bounded memory plateau rather than grow
+  with trial/fold count. End-to-end cost includes final adaptation/reporting;
+  kernel timings and parallel throughput have separately labeled scopes.
+- Correctness/no-leakage gates precede accepting every optimization. Preserve
+  quantities/postings/fills, fees/funding, event order, objective/RNG/selection
+  under the same contract. Keep comparable-path p50<=1.05x, p95<=1.10x and
+  RSS<=1.10x gates; freeze repeats and tolerances before measurements. No
+  guaranteed speedup multiplier or resource reduction is claimed before data.
+  Local before/after ablations happen in each subphase;16.7 is the combined
+  final-source closure, not the first time performance is considered.
+
+<a id="q121-followup-public-strategies"></a>
+**Actual Strategy Acceptance - Proposed Public Examples And Fallback:**
+- The agent writes small deterministic public strategy implementations using
+  the current strategy contracts, not a separate simulator. Strategy version,
+  parameters/ranges, sizing, clocks, fees/slippage/funding, terminal policy and
+  snapshot are frozen before runs. The owner need not disclose a private alpha
+  for these baseline tests. No strategy source is implemented by this plan edit.
+- **P-TA:** lagged channel breakout with ATR protection. At bar-close, compare
+  close with the preceding channel excluding the current bar; submit for the
+  declared next-open clock. Use target/vectorized execution for the unprotected
+  variant, intrabar intent/session for SL/TP, and callback/command/numeric routes
+  only where their declared behavior matches. Do not force every test through
+  generic event-driven or claim parity across different protection/path semantics.
+- **P-CARRY:** known-prefix funding/basis carry, observed spot/perp inputs,
+  declared credit/capacity and actual-fill hedge/repay. Decisions use only known
+  forecasts or an explicitly specified lagged predictor; future settled funding
+  is accounting input at its boundary, not a signal available beforehand.
+- **P-PAIR/BASKET:** lagged spread reversion and simple risk-budget basket;
+  ratios/volatility use the permitted prefix, with no all-history fitted beta.
+  Shared-account resources and opposing sides must be exercised explicitly.
+- **P-EXEC:** public execution-task policies for BBO/OCO/trailing/chase/slicing/
+  TWAP and conversion/package recovery. Use observed windows for market inputs;
+  real modeled order acceptance/fills/reservations and feedback drive decisions.
+  These are execution policies, not evidence of alpha profitability.
+- **P-LIFECYCLE:** small dated roll/European option hedge and receipt/debt/hedge
+  examples from admitted contracts. Use actual lifecycle facts when present;
+  modeled borrow/issuer rules retain field-level labels. Do not fabricate a
+  fixing, tradable continuous future or receipt history to fill data gaps.
+- Each implementation gets tiny independent oracle and causal/retention/reset
+  controls, then a few fixed candidate pilots for correctness/runtime admission,
+  then the registered long-horizon/full-trial study. Pilot timings determine
+  scheduling/time caps, not favorable parameters or reduced study coverage.
+  At least one requested score run and a selected full audit are reconciled;
+  report actual engine/backend and no-fill/reject/partial paths as well as fills.
+- Reuse the earlier proposed time/trial/activity supports; a cheap smoke does
+  not replace the full study. Alpha returns need not be positive to certify
+  execution. If these public examples cannot express a required strategy state,
+  stop and ask for a minimal sanitized example or an owner-supplied private
+  alpha before that test. Private code/data stay ignored, outside artifacts and
+  public logs; only an approved sanitized witness can enter public evidence.
+
 **Planning Verification:** scoped Markdown links/anchors and whitespace PASS;
 structure preserves16original phases,96original WPs and310records, with eight
 ordered approval subphases and15required fields each. Current157named rows and
@@ -43112,6 +43211,8 @@ table with per-row claim boundaries and a readable unresolved-work list.
 owners, source-guard successor, optional-adapter resolution and selected test log.
 **Performance / Resources / Cleanup:** common budget; reuse receipts before
 test execution, no package/native rebuild unless a real affected source changes.
+Build a content-hash/node index once and resolve repeated bindings from it;
+measure index scan/output size and avoid recursively reparsing logs per row.
 **Exit Gate:** no unexplained suite-only required row; every uncovered item has
 a concrete dependent test/implementation gate; no unresolved in-scope guard/test
 defect, no old failure rewritten and no current unsupported claim promoted.
@@ -43160,6 +43261,9 @@ mutation/oracle cases, API/capability/migration docs and affected native proof.
 **Performance / Resources / Cleanup:** common budget; prepare immutable inputs
 once; bounded buffers/online metrics; rebuild native only after source freeze and
 disk admission, exact artifact retained and scratch cleaned after verification.
+Measure ingress packing/copy/FFI counts and output allocations; prefer typed SoA
+and incremental native observations with existing online reducers. Static requests
+cross once/run; no Python per-event history reconstruction or default audit replay.
 **Exit Gate:** real reader/report/history path, strict negotiation and
 independent accounting/retention parity pass; no in-scope source defect remains.
 WFO support itself waits16.3, not a capability inferred from these buffers.
@@ -43212,6 +43316,11 @@ examples, mature/no-leakage matrix and compact researcher-readable/JSON report.
 **Performance / Resources / Cleanup:** common budget; fixed-control runtime
 admission before studies, at most representative full studies; reuse existing
 qualified old evidence but do not substitute its private alpha for new public pilots.
+Apply [cross-phase optimization](#q121-followup-optimization-contract): share
+prepared markets/calendars and certified feature caches, stage/batch candidates
+within unchanged ask/tell order and use native score retention. Test any full-IS/
+single-shard reuse against the original deterministic measurement contract.
+Use P-TA/P-CARRY first; do not substitute a fast target for required fill feedback.
 **Exit Gate:** supported native-currency WFO runs end-to-end with correct
 measurement/accounting/maturity and no leakage; unsupported combinations stay
 explicit. Return/decay need not improve to pass software correctness.
@@ -43265,6 +43374,10 @@ route/accounting/causal proofs, economic reports and updated capability-specific
 **Performance / Resources / Cleanup:** common budget; freeze source once per
 tranche, share immutable market packs, preserve compact financial witnesses;
 small provider jobs only after admission, no network acquisition in engine loops.
+Choose the least expensive endpoint that preserves each P-TA/P-CARRY/P-PAIR/
+P-LIFECYCLE recipe. Prepare once across fixed pilots, use sparse native economic
+events and selected audit traces; two independent financial workers only under
+the shared guard. Report preparation versus actual financial execution cost.
 **Exit Gate:** every required family has admitted public campaign evidence,
 ledger reconciliation and measured support, or an explicit owner-reviewed
 BLOCKED target; blocked mandatory targets do not receive full-guide PASS.
@@ -43315,6 +43428,10 @@ ATM/LEG proofs, component calibration/disposition and readable residual-risk rep
 **Performance / Resources / Cleanup:** common budget; bounded slice size and
 event caps before download/normalization; no broad history backfill. Retain exact
 necessary normalized facts and provenance, deduplicate, then cleanup inactive raw scratch.
+Reuse immutable normalized book facts but reset scenario-local depletion/queue;
+profile active-order indexes, changed-level work and bounded batch staging before
+changing layout. Compare static P-EXEC batch and feedback-dependent paths only
+when policy semantics match; retain fault/cancel/partial parity under optimization.
 **Exit Gate:** required generic policies/package contracts pass conformance and
 registered observed integration; every calibration claim has a legitimate
 held-out target or remains unpromoted with explicit impact on required release scope.
@@ -43363,6 +43480,10 @@ independent numeric/visual proof, source revisions and researcher acceptance che
 **Performance / Resources / Cleanup:** common budget; reuse completed pilot
 outputs, no private optimizer rerun; lazy exports, compact columns and shared
 immutable archives, preserve necessary image/hash witnesses before cleanup.
+Authorize each cache hit under current rights before reuse; prune unused columns,
+share normalized panels/reducer outputs and stream bounded exports. Build plots
+only on requested summaries/final results, not every trial. Measure cold and
+prepared service, reduction, materialization, rendering and export separately.
 **Exit Gate:** researcher can reproduce the result from exact archived inputs
 with correct rights/units and explicit limits; all in-scope numeric/visual/cache
 defects closed. Economic benefit is reported honestly, not required to be positive.
@@ -43411,6 +43532,10 @@ performance commits, original versus new verdicts, resource/cleanup proof.
 **Performance / Resources / Cleanup:** common budget; register per-run wall time
 from fixed candidate pilots, preserve original reps, do not extend on exhaustion
 without approval; serial builds and exact inactive scratch cleanup between lanes.
+Combine each earlier optimization's ablation on final source; include public
+P-TA/P-CARRY/P-EXEC full-workload witnesses. Keep isolated latency measurements
+exclusive; measure guarded two-worker throughput separately, with total CPU/RSS
+and the same completed work, not as a replacement latency or speedup certificate.
 **Exit Gate:** every required comparable workload has a supported verdict;
 unresolved regression/noisy evidence needs explicit owner disposition, not
 silent PASS. Missing baseline capability is not scored as zero baseline cost.
@@ -43459,6 +43584,10 @@ and consumer proofs, docs/release checklist, independent review and cleanup rece
 **Performance / Resources / Cleanup:** common admission, sequential producers/
 consumers, forecast build peak plus5GiB reserve, retain exact raw receipts and
 compact example archives; no duplicating all long financial study payloads per consumer.
+Build each exact artifact once per relevant source freeze; reuse immutable
+offline dependencies and reinstall isolated consumers sequentially. Exercise
+short actual strategy controls plus verified long-study outputs; re-run finance
+only where changed source/artifact dependencies invalidate its proof.
 **Exit Gate:** no known unresolved in-scope correctness defect; every mandatory
 accepted target has contract/public/installed/docs proof and truthful platform/data
 status. Publication and production activation are still separate owner decisions.
