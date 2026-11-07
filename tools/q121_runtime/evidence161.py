@@ -28,6 +28,7 @@ class EvidenceIndex:
         self.jsons = {}
         self.trees = {}
         self.cases = {}
+        self.absent_conftests = set()
         self.counts = Counter()
 
     def read(self, name: str, digest: str | None = None) -> bytes:
@@ -127,6 +128,8 @@ class EvidenceIndex:
                         conftest = (parent / "conftest.py").as_posix()
                         if (self.root / conftest).exists():
                             self.read(conftest, execution["pins"].get(conftest, "MISSING_CONFTEST_PIN"))
+                        else:
+                            self.absent_conftests.add(conftest)
                     dependencies = self.check_imported_support(path, execution["pins"])
                     matches.append(dict(node=key, definition_sha256=sha(ast.get_source_segment(
                         raw.decode(), fn).encode()), test_file_sha256=sha(raw),
@@ -206,3 +209,5 @@ class EvidenceIndex:
         for name, raw in self.content.items():
             if sha(safe_file(self.root, name).read_bytes()) != sha(raw):
                 raise ValueError(f"input mutated during evidence join: {name}")
+        if any((self.root / name).exists() for name in self.absent_conftests):
+            raise ValueError("implicit conftest inventory changed during evidence join")

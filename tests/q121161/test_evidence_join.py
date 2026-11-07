@@ -115,6 +115,15 @@ def test_new_implicit_conftest_invalidates_retained_fixture_context(retained):
         index.witness("tests/test_control.py::test_amount")
 
 
+def test_late_implicit_conftest_cannot_enter_after_witness_join(retained):
+    root, _, _ = retained
+    index = load(retained)
+    assert index.witness("tests/test_control.py::test_amount")
+    (root / "conftest.py").write_text("# new implicit fixture context\n")
+    with pytest.raises(ValueError, match="inventory changed"):
+        index.verify_unchanged()
+
+
 def test_required_parameter_branch_cannot_be_substituted_with_other_pass(retained):
     root, _, group = retained
     xml = b'<testsuites><testcase classname="tests.test_control" name="test_amount[7]"/></testsuites>'
