@@ -211,6 +211,16 @@ def run(lock_fd):
             env["QUANTBT_REPAIR_NATIVE_SHA256"] = next(value for name, value in selected["native_members"].items() if name.endswith(".so"))
         if args.phase == "q121-16-2":
             selected = json.loads((LANE / f"native-candidate{suffix}.json").read_text())
+            binding = selected["source_matched_reuse"]
+            if not binding:
+                raise ValueError("candidate lacks a passing build/source binding")
+            build_path = ROOT / binding["build_receipt"]
+            build = json.loads(build_path.read_text())
+            source_path = build_path.parent / "source-pins.json"
+            if (build["status"] != "PASS" or not build["source_unchanged"]
+                    or digest(source_path) != binding["rust_source_pins_sha256"]
+                    or json.loads(source_path.read_text()) != pins(rust_only=True)):
+                raise ValueError("native candidate is stale for current Rust source")
             if digest(ROOT / selected["wheel"]) != selected["wheel_sha256"]:
                 raise ValueError("registered native artifact changed")
             for name, expected in selected["files"].items():

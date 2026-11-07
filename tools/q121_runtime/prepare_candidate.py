@@ -16,6 +16,8 @@ def main():
     parser.add_argument("--phase", choices=("q121-03", "q121-04", "q121-05", "q121-06", "q121-07", "q121-08", "q121-09", "q121-10", "q121-11", "q121-12", "q121-14", "q121-15", "q121-16-2"), default="q121-03")
     parser.add_argument("--reuse-q12111", action="store_true", help="Restore exact candidate005 only with unchanged Rust build inputs")
     parser.add_argument("--reuse-q12112", action="store_true", help="Restore exact historical-funding candidate002; no rebuild")
+    parser.add_argument("--build-receipt", help="Exact passing source-bound Q121-16.2 build receipt")
+    parser.add_argument("--restore", action="store_true", help="Recreate cleaned Q121-16.2 staging; never rewrite its sealed receipt")
     args = parser.parse_args()
     if args.phase=="q121-03" and args.revision>3:
         raise ValueError("candidate revision not registered for Q121-03")
@@ -26,6 +28,14 @@ def main():
     global LANE
     LANE = ROOT / ".maturin" / args.phase / "attempt-001"
     suffix = "" if args.revision == 1 else f"-v{args.revision}"
+    receipt_path = LANE / f"native-candidate{suffix}.json"
+    previous = None
+    if args.restore:
+        if args.phase != "q121-16-2" or receipt_path.is_symlink():
+            raise ValueError("restoration requires an exact Q121-16.2 candidate receipt")
+        previous = json.loads(receipt_path.read_text())
+    elif receipt_path.exists():
+        raise ValueError("candidate receipt exists; use explicit verified restoration, not overwrite")
     wheels = list((LANE / f"native-wheel{suffix}").glob("*.whl"))
     reused = None
     if args.reuse_q12112:
@@ -64,6 +74,27 @@ def main():
                   "rust_source_pins_sha256": build["source_pins_sha256"]}
     if len(wheels) != 1:
         raise ValueError("one exact freshly built native wheel required")
+    if args.phase == "q121-16-2":
+        import qualify
+        qualify.LANE = LANE
+        build_path = ROOT / (args.build_receipt or "")
+        if build_path.is_symlink() or build_path.resolve() != build_path or not build_path.is_relative_to(LANE):
+            raise ValueError("Q121-16.2 requires an exact local build receipt")
+        build = json.loads(build_path.read_text())
+        source_path = build_path.parent / "source-pins.json"
+        if (build["status"] != "PASS" or not build["source_unchanged"]
+                or hashlib.sha256(source_path.read_bytes()).hexdigest() != build["source_pins_sha256"]
+                or json.loads(source_path.read_text()) != qualify.pins(rust_only=True)):
+            raise ValueError("native build/source binding differs; no stale artifact reuse")
+        command = build["command"]
+        if "--out" not in command or ROOT / command[command.index("--out")+1] != wheels[0].parent:
+            raise ValueError("native wheel is not from the registered build output")
+        reused = {"build_receipt": str(build_path.relative_to(ROOT)),
+            "rust_source_pins_sha256": build["source_pins_sha256"]}
+        if previous is not None and (previous["wheel"] != str(wheels[0].relative_to(ROOT))
+                or previous["wheel_sha256"] != hashlib.sha256(wheels[0].read_bytes()).hexdigest()
+                or previous["source_matched_reuse"] != reused):
+            raise ValueError("restoration artifact/source differs from the sealed candidate")
     target = LANE / f"scratch/native-import{suffix}"
     target.mkdir(parents=True, exist_ok=False)
     files = {}
@@ -88,9 +119,13 @@ def main():
         "wheel_sha256": hashlib.sha256(wheels[0].read_bytes()).hexdigest(), "files": files,
         "scope": "LOCAL_SOURCE_CANDIDATE_NOT_RELEASE_VERSION_OR_WHEEL_CERTIFICATION",
         "site_packages_modified": False, "source_matched_reuse": reused}
-    with (LANE / f"native-candidate{suffix}.json").open("x") as stream:
-        json.dump(receipt, stream, sort_keys=True, indent=2)
-        stream.write("\n")
+    if previous is not None:
+        if previous != receipt:
+            raise ValueError("restored native members differ from sealed candidate")
+    else:
+        with receipt_path.open("x") as stream:
+            json.dump(receipt, stream, sort_keys=True, indent=2)
+            stream.write("\n")
     print(json.dumps(receipt, sort_keys=True))
 
 

@@ -36,7 +36,7 @@ contract/oracle outputs and compact timing/work counters. Freeze source before
 each command. Never modify an old receipt or source while a qualifier runs.
 
 Only these ignored inactive scratch children are eligible for cleanup:
-`cargo`, `native-import`, `pytest`, `numba`, `hypothesis`, `matplotlib`.
+`cargo`, `native-import`, `native-import-v2`, `pytest`, `numba`, `hypothesis`, `matplotlib`.
 No external scratch or new full dependency environment is planned. Native wheel
 staging must verify exact artifact/import identities without site-packages edits.
 Cleanup requires host PID/cwd/fd/maps checks, the common runtime-owner lock and

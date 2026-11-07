@@ -4,7 +4,7 @@
   "entry_commit": "751e3c2",
   "authorization": "OWNER_APPROVED_LOCAL_ONLY",
   "pair": {"core": "1.2.1", "native": "0.4.4"},
-  "internal_scratch_children": ["cargo", "native-import", "pytest", "numba", "hypothesis", "matplotlib"],
+  "internal_scratch_children": ["cargo", "native-import", "native-import-v2", "pytest", "numba", "hypothesis", "matplotlib"],
   "external_scratch": [],
   "limits": {
     "numeric_threads": 1,

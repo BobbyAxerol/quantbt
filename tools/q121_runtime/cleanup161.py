@@ -1,9 +1,10 @@
-"""Remove only the registered inactive Q121-16.1 fixture scratch."""
+"""Remove only a registered inactive Q121 follow-up scratch inventory."""
 from __future__ import annotations
 
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -17,7 +18,7 @@ NAMES = ("pytest", "numba", "hypothesis", "matplotlib")
 
 
 def inventory():
-    plan = json.loads((ROOT / "docs/upgrades/q121-16-1/test_execution_plan.json").read_text())
+    plan = json.loads((ROOT / "docs/upgrades" / LANE.parent.name / "test_execution_plan.json").read_text())
     if plan["internal_scratch_children"] != list(NAMES) or plan["external_scratch"]:
         raise ValueError("registered cleanup inventory changed")
     selected = [LANE / "scratch" / name for name in NAMES]
@@ -27,25 +28,34 @@ def inventory():
         subprocess.run(["git", "check-ignore", "-q", str(path.relative_to(ROOT))], cwd=ROOT, check=True)
     names = subprocess.check_output(["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z"], cwd=ROOT).decode().split("\0")
     paths = {ROOT / name for name in names if name and (ROOT / name).is_file()}
-    for lane in (LANE, ROOT / ".maturin/q121-16/attempt-001"):
+    for lane in (LANE, ROOT / ".maturin/q121-16/attempt-001", ROOT / ".maturin/q121-16-1/attempt-001"):
         paths.update(p for p in lane.rglob("*") if p.is_file() and not p.is_relative_to(lane / "scratch"))
     return selected, {str(p.relative_to(ROOT)): sha(safe_file(ROOT, str(p.relative_to(ROOT))).read_bytes()) for p in sorted(paths)}
 
 
 def main():
+    global LANE, NAMES
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--execute", action="store_true", required=True)
-    parser.parse_args()
-    output = LANE / "cleanup.json"
+    parser.add_argument("--phase", choices=("q121-16-1", "q121-16-2"), default="q121-16-1")
+    parser.add_argument("--label", default="")
+    args = parser.parse_args()
+    if args.label and not re.fullmatch(r"[a-z0-9-]{1,40}", args.label):
+        raise ValueError("invalid cleanup receipt label")
+    LANE = ROOT / ".maturin" / args.phase / "attempt-001"
+    if args.phase == "q121-16-2":
+        NAMES = ("cargo", "native-import", "native-import-v2", "pytest", "numba", "hypothesis", "matplotlib")
+    suffix = "-" + args.label if args.label else ""
+    output = LANE / f"cleanup{suffix}.json"
     if output.exists():
         raise ValueError("never overwrite cleanup evidence")
-    with runtime_owner(ROOT / ".maturin/q121-runtime-owner.lock", phase="q121161-cleanup", command=sys.argv):
+    with runtime_owner(ROOT / ".maturin/q121-runtime-owner.lock", phase=args.phase+"-cleanup", command=sys.argv):
         selected, pins = inventory()
         checked, busy = host_owners(selected)
         if busy:
             raise ValueError(f"scratch is active: {busy}")
         before = os.statvfs(ROOT)
-        with (LANE / "cleanup-protected-pins.json").open("x") as stream:
+        with (LANE / f"cleanup-protected-pins{suffix}.json").open("x") as stream:
             json.dump(pins, stream, indent=2, sort_keys=True)
             stream.write("\n")
         removed = []
@@ -55,7 +65,7 @@ def main():
                 removed.append(str(path.relative_to(ROOT)))
         changed = [name for name, value in pins.items() if sha(safe_file(ROOT, name).read_bytes()) != value]
         after = os.statvfs(ROOT)
-        value = dict(schema="quantbt.q121161.cleanup.v1", status="PASS" if not changed else "FAIL_RETAINED",
+        value = dict(schema="quantbt."+args.phase.replace("-", "")+".cleanup.v1", status="PASS" if not changed else "FAIL_RETAINED",
             host_pids_checked=checked, host_pid1="systemd", busy_owners=busy,
             protected_files=len(pins), protected_mismatches=changed, removed_paths=removed,
             before_available_bytes=before.f_bavail * before.f_frsize,
