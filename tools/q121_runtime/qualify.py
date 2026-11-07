@@ -114,6 +114,24 @@ def scratch_bytes(root):
     return total
 
 
+def retained_bytes(root):
+    """Do not subtract separate scans of concurrently changing build scratch."""
+    seen, total = set(), 0
+    for directory, folders, files in os.walk(root):
+        if Path(directory) == root:
+            folders[:] = [name for name in folders if name != "scratch"]
+        for name in files:
+            try:
+                info = (Path(directory) / name).stat(follow_symlinks=False)
+            except FileNotFoundError:
+                continue
+            identity = (info.st_dev, info.st_ino)
+            if identity not in seen:
+                seen.add(identity)
+                total += info.st_blocks * 512
+    return total
+
+
 def run(lock_fd):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--name", required=True)
@@ -203,7 +221,7 @@ def run(lock_fd):
                     scratch_peak = max(scratch_peak, scratch_bytes(scratch) + sum(scratch_bytes(p) for p in extra_scratch))
                     last_scan = now
                 fs = os.statvfs(ROOT)
-                retained = scratch_bytes(LANE) - scratch_bytes(scratch) if args.phase == "q121-16" else 0
+                retained = retained_bytes(LANE) if args.phase == "q121-16" else 0
                 if peak > RSS or now - started > args.timeout or fs.f_bavail * fs.f_frsize < RESERVE or scratch_peak > plan["limits"]["scratch_bytes"] or retained > limits["retained_bytes"]:
                     reason = "RESOURCE_GUARD"
                     break
