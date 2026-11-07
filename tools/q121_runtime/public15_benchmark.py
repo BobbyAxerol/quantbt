@@ -20,7 +20,10 @@ import subprocess
 import sys
 import time
 
-from public15_cases import ALIASES, ROSTER
+if __package__:
+    from .public15_cases import ALIASES, ROSTER
+else:
+    from public15_cases import ALIASES, ROSTER
 
 ROOT = Path(__file__).resolve().parents[2]
 LANE = ROOT / ".maturin/q121-15/attempt-001"
@@ -30,6 +33,14 @@ THREADS = ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS",
 RSS, SCRATCH, RETAINED, RESERVE = 2 * 1024**3, 4 * 1024**3, 64 * 1024**2, 5 * 1024**3
 FINANCIAL_HASH_SCHEMA = "quantbt.public15.financial.typed.v3"
 COUNTER_SCHEMA = "quantbt.public15.actual_counters.v2"
+
+
+class BenchmarkInterrupted(RuntimeError):
+    """Do not use InterruptedError: selectors treats it as a retryable EINTR."""
+
+
+def interrupted(_signum, _frame):
+    raise BenchmarkInterrupted("controller interrupted; retaining partial evidence")
 
 
 def encode(value):
@@ -534,9 +545,6 @@ def main():
         row = worker.read()
         row.update(arm=worker.arm, repetition=repetition, warmup=warmup, session=token)
         return row
-
-    def interrupted(_signum, _frame):
-        raise InterruptedError("controller interrupted; retaining partial evidence")
 
     previous = signal.signal(signal.SIGTERM, interrupted)
     try:
