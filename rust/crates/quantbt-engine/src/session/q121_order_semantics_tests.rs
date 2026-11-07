@@ -263,6 +263,37 @@ fn reduce_only_fok_requires_original_accepted_demand_but_exact_reduction_works()
 }
 
 #[test]
+fn legacy_bar_touch_clips_once_without_changing_fok_accepted_demand() {
+    for (entry_side, exit_side) in [(Side::Buy, Side::Sell), (Side::Sell, Side::Buy)] {
+        for tif in [TimeInForce::Gtc, TimeInForce::Ioc, TimeInForce::Fok] {
+            let mut engine = session(&[100.0, 100.0, 100.0]);
+            engine.set_execution_model(ExecutionModelPlanV1::legacy(0.0).unwrap()).unwrap();
+            let entry = step(&mut engine, 0, &[place(1, entry_side, 3.0)]);
+            assert_fills(&entry, &[(1, entry_side, 3.0)]);
+            let exit = OrderCommandV5 {
+                tif: Some(tif), reduce_only: true, ..place(2, exit_side, 10.0)
+            };
+            let result = step(&mut engine, 1, &[exit]);
+            if tif == TimeInForce::Fok {
+                assert_fills(&result, &[]);
+                assert_eq!(result.canceled_count, 1);
+                assert_eq!(result.positions[0].abs(), 3.0);
+                assert_eq!(result.equity, 9_997.0);
+            } else {
+                assert_fills(&result, &[(2, exit_side, 3.0)]);
+                assert_eq!(result.canceled_count, 0);
+                assert_eq!(result.positions, vec![0.0]);
+                assert_eq!(result.equity, 9_994.0);
+            }
+            assert_eq!(engine.orders_len(), 0);
+            let after = step(&mut engine, 2, &[]);
+            assert_eq!(after.event_count, 0);
+            assert_eq!(after.canceled_count, 0);
+        }
+    }
+}
+
+#[test]
 fn non_fok_reduce_only_never_overcloses_or_loses_terminal_remainder() {
     for (entry_side, exit_side) in [(Side::Buy, Side::Sell), (Side::Sell, Side::Buy)] {
         for tif in [TimeInForce::Gtc, TimeInForce::Ioc] {

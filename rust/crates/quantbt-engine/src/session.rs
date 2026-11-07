@@ -3134,7 +3134,9 @@ impl FullSession {
             );
             self.activate_children(order.order_id, !partial, &mut sink);
             canceled += self.cancel_oco_siblings(order.oco_id, order.order_id, &mut sink);
-            if partial {
+            // Legacy BarTouch fills a reduce-only order once at its clipped
+            // quantity. Explicit cost/participation models retain accepted leaves.
+            if partial && !self.execution_model.is_legacy_equivalent() {
                 if order.tif as i64 == TIF_IOC {
                     self.release_order_with_terminal(handle, STATUS_CANCELED, EVENT_CANCEL, qty, 0);
                     canceled += 1;
