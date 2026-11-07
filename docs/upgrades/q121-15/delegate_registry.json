@@ -1,0 +1,8 @@
+{
+  "schema": "quantbt.q12115.delegates.v1",
+  "execution_owner": "MAIN_ONLY",
+  "delegates": [
+    {"id": "01a1b528-27cc-7ab1-ada9-76ed29ec57c0", "role": "static public result/renderer map; no runtime", "status": "RUNNING"},
+    {"id": "01a1b528-283d-7b71-a91e-4a447b794898", "role": "static WFO/causal proof map; no runtime", "status": "RUNNING"}
+  ]
+}

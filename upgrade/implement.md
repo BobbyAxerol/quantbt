@@ -42581,7 +42581,14 @@ push, main merge, capital write or release follows automatically.
 <a id="q121-15"></a>
 ### Phase Q121-15 - Native Performance, WFO Integration And Full Public Result Closure
 
-**Status:** NOT_STARTED / APPROVAL_PENDING / TESTS_NOT_RUN / NO_CAPABILITY_PROMOTED.
+**Status:** OWNER_APPROVED / IN_PROGRESS / BASELINE_ADMISSION / NO_CAPABILITY_PROMOTED.
+**Current admission:** owner approves15 on baseline`cd50883`,same dev-derived
+branch. [Registration](../docs/upgrades/q121-15/test_execution_plan.json) freezes
+same-contract p50<=1.05,p95<=1.10,RSS<=1.10 and one numeric thread,2GiBRSS,
+4GiBscratch,64MiBretained,5GiBfree reserve before production patches.
+The owner separately approves additive keyword-only view/preset/export with
+legacy defaults preserved. Public synthetic integration only; no private alpha,
+network,new environment,CI,push,version activation or publication.16 unstarted.
 **Goal:** close full public-route/WFO correctness and measured performance,
 including real shared plot rendering, without changing financial or research methodology.
 **Entry / Dependencies:** Q121-12, Q121-13, Q121-14 and individual owner approval;

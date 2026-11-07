@@ -30,12 +30,14 @@ def digest(path):
 def pins(rust_only=False, tools_only=False):
     scope = (["tools/q121_runtime", "tests/contracts/test_q121_runtime_owner.py", "tests/liquidity_q12109/test_observed_normalization.py"] if tools_only else
         ["rust"] if rust_only else ["rust", "src", "tests/native_event", "tests/contracts", "tests/accounting_q12104", "tests/carry_q12105", "tests/products_q12106", "tests/risk_q12107", "tests/orders_q12108", "tests/liquidity_q12109", "tests/algorithms_q12110", "tests/packages_q12111", "tests/families_q12112", "tests/apf_q12113", "tests/options", "tests/test_q12105_funding_clock.py", "tools/q121_runtime"])
-    if LANE.parent.name in {"q121-13","q121-14"} and not rust_only and not tools_only:
+    if LANE.parent.name in {"q121-13","q121-14","q121-15"} and not rust_only and not tools_only:
         scope += ["tests/metrics", "tests/diagnostics", "tools/check_module_architecture.py",
                   "docs/upgrades/q121-13/folder_and_frames_examples.py", "pyproject.toml", "MANIFEST.in",
                   "README.md", "LICENSE", "CHANGELOG.md"]
-    if LANE.parent.name == "q121-14" and not rust_only and not tools_only:
+    if LANE.parent.name in {"q121-14","q121-15"} and not rust_only and not tools_only:
         scope += ["tests/apf_q12114","docs/upgrades/q121-14/public_example.py"]
+    if LANE.parent.name == "q121-15" and not rust_only and not tools_only:
+        scope += ["tests", "docs/upgrades/q121-15/public_example.py"]
     names = subprocess.check_output(["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z",
         "--", *scope], cwd=ROOT).decode().split("\0")
     return {name: digest(ROOT / name) for name in sorted(set(names)) if name and (ROOT / name).is_file()}
@@ -96,7 +98,7 @@ def scratch_bytes(root):
 def run(lock_fd):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--name", required=True)
-    parser.add_argument("--phase", choices=("q121-03", "q121-04", "q121-05", "q121-06", "q121-07", "q121-08", "q121-09", "q121-10", "q121-11", "q121-12", "q121-13", "q121-14"), default="q121-03")
+    parser.add_argument("--phase", choices=("q121-03", "q121-04", "q121-05", "q121-06", "q121-07", "q121-08", "q121-09", "q121-10", "q121-11", "q121-12", "q121-13", "q121-14", "q121-15"), default="q121-03")
     parser.add_argument("--timeout", type=int, default=900)
     parser.add_argument("--candidate", action="store_true")
     parser.add_argument("--candidate-revision", type=int, choices=(1,2,3,4,5,6,7), default=1)
@@ -141,11 +143,11 @@ def run(lock_fd):
         NUMEXPR_NUM_THREADS="1", JE_ARROW_MALLOC_CONF="background_thread:false",
         NUMBA_CACHE_DIR=str(scratch / "numba"), PYTHONDONTWRITEBYTECODE="1")
     env["Q121_QUALIFICATION_PHASE"] = args.phase
-    if args.phase == "q121-14":
+    if args.phase in {"q121-14", "q121-15"}:
         env["MPLCONFIGDIR"] = str(scratch/"pytest/matplotlib")
         env["ARROW_NUM_THREADS"] = "1"
         env["ARROW_IO_THREADS"] = "1"
-    if args.phase in {"q121-10", "q121-11", "q121-12", "q121-13", "q121-14"}:
+    if args.phase in {"q121-10", "q121-11", "q121-12", "q121-13", "q121-14", "q121-15"}:
         temporary = scratch / "pytest" / "tmp"
         temporary.mkdir(parents=True, exist_ok=True)
         env["TMPDIR"] = str(temporary)

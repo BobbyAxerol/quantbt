@@ -13,7 +13,7 @@ LANE = ROOT / ".maturin/q121-03/attempt-001"
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--revision", type=int, choices=(1,2,3,4,5,6,7), default=1)
-    parser.add_argument("--phase", choices=("q121-03", "q121-04", "q121-05", "q121-06", "q121-07", "q121-08", "q121-09", "q121-10", "q121-11", "q121-12", "q121-14"), default="q121-03")
+    parser.add_argument("--phase", choices=("q121-03", "q121-04", "q121-05", "q121-06", "q121-07", "q121-08", "q121-09", "q121-10", "q121-11", "q121-12", "q121-14", "q121-15"), default="q121-03")
     parser.add_argument("--reuse-q12111", action="store_true", help="Restore exact candidate005 only with unchanged Rust build inputs")
     parser.add_argument("--reuse-q12112", action="store_true", help="Restore exact historical-funding candidate002; no rebuild")
     args = parser.parse_args()
@@ -29,8 +29,8 @@ def main():
     wheels = list((LANE / f"native-wheel{suffix}").glob("*.whl"))
     reused = None
     if args.reuse_q12112:
-        if args.phase != "q121-14" or args.revision != 1 or args.reuse_q12111:
-            raise ValueError("Q121-12 reuse is registered only for Q121-14 candidate001")
+        if args.phase not in {"q121-14", "q121-15"} or args.revision != 1 or args.reuse_q12111:
+            raise ValueError("Q121-12 reuse requires the registered Q121-14/15 candidate001")
         from qualify import pins
         prior = ROOT/".maturin/q121-12/attempt-001"
         source = json.loads((prior/"late-native-build/source-pins.json").read_text())

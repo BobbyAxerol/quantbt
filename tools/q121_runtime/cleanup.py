@@ -34,10 +34,12 @@ def protected():
     names = subprocess.check_output(["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z", "--",
         "src", "rust", "tests/contracts", "tests/native_event", "tests/accounting_q12104", "tests/carry_q12105", "tests/products_q12106", "tests/risk_q12107", "tests/orders_q12108", "tests/liquidity_q12109", "tests/algorithms_q12110", "tests/packages_q12111", "tests/families_q12112", "tests/options", "tests/test_q12105_funding_clock.py", "tools/q121_runtime", "AGENTS.md", "pyproject.toml", "uv.lock", "docs/upgrades/q121-01", "docs/upgrades/q121-09", "docs/upgrades/q121-10", "docs/upgrades/q121-11", "docs/upgrades/q121-12"], cwd=ROOT).decode().split("\0")
     paths = {ROOT/name for name in names if name and (ROOT/name).is_file()}
-    if LANE.parent.name in {"q121-13","q121-14"}:
+    if LANE.parent.name in {"q121-13","q121-14","q121-15"}:
         prefixes = ("tests/apf_q12113", "tests/metrics", "tests/diagnostics", "docs/upgrades/q121-13")
-        if LANE.parent.name == "q121-14":
+        if LANE.parent.name in {"q121-14","q121-15"}:
             prefixes += ("tests/apf_q12114","docs/upgrades/q121-14")
+        if LANE.parent.name == "q121-15":
+            prefixes += ("tests/q12115", "docs/upgrades/q121-15")
         for prefix in prefixes:
             paths.update(path for path in (ROOT/prefix).rglob("*") if path.is_file() and "__pycache__" not in path.parts)
         paths.update(ROOT/path for path in (
@@ -90,12 +92,12 @@ def run():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--execute", action="store_true")
     parser.add_argument("--round", choices=("late-entitlement",), help="Named Q121-12 continuation; preserve the original cleanup receipt")
-    parser.add_argument("--phase", choices=("q121-03", "q121-04", "q121-05", "q121-06", "q121-07", "q121-08", "q121-09", "q121-10", "q121-11", "q121-12", "q121-13", "q121-14"), default="q121-03")
+    parser.add_argument("--phase", choices=("q121-03", "q121-04", "q121-05", "q121-06", "q121-07", "q121-08", "q121-09", "q121-10", "q121-11", "q121-12", "q121-13", "q121-14", "q121-15"), default="q121-03")
     args = parser.parse_args()
     global LANE
     LANE = ROOT / ".maturin" / args.phase / "attempt-001"
     delegates = None
-    if args.phase in {"q121-07", "q121-08", "q121-09", "q121-10", "q121-11", "q121-12", "q121-13", "q121-14"}:
+    if args.phase in {"q121-07", "q121-08", "q121-09", "q121-10", "q121-11", "q121-12", "q121-13", "q121-14", "q121-15"}:
         registry = json.loads((ROOT/"docs/upgrades"/args.phase/"delegate_registry.json").read_text())
         if any(row["status"] != "CLOSED" for row in registry["delegates"]):
             raise ValueError("phase delegates must be terminal and closed before cleanup")
@@ -113,6 +115,8 @@ def run():
         names = (*names, "observed-raw")
     if args.phase == "q121-13":
         names = (*names, "core-build", "core-consumer")
+    if args.phase == "q121-15":
+        names = (*names, "source-b1")
     roots = [LANE/"scratch"/name for name in names]
     for path in roots:
         if path.is_symlink() or path.resolve() != path:
