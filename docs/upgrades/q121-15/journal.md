@@ -157,3 +157,27 @@ from this execution journal.
   read-only content-addressed hard links with identical bytes and individual
   command paths; old receipts are untouched. Complete comparison data remains
   in immutable JSON, while stdout prints only a compact index/ratios.
+
+## Paired Callback And Harness Cancellation
+
+- Two complete low-churn shards retain twenty alternating B0/B1/B2 triplets.
+  The immutable `warm-generic-low-complete` aggregation verifies every source,
+  contract, finance/counter hash and unique sample index. B2 median9.2366s
+  compares withB015.2627s andB117.3941s. Both frozen warm-budget gates PASS;
+  this does not certify other workloads or a new release.
+- The initial high-churn ten-pair shard was stopped deliberately after its
+  observed triplet cost forecast exceeded a bounded command. It remains
+  `FAIL_RETAINED`, not a completed shard and not part of warm aggregation.
+  The same twenty-pair target will use five-pair shards with their own disclosed
+  warmups. No trial, clock, finance, callback, command or fill policy changes.
+- Stop handling exposed a measurement-harness defect: `InterruptedError` from
+  SIGTERM can be swallowed by the standard-library selector's EINTR retry.
+  The handler now raises a distinct RuntimeError subclass. Two tests reproduce
+  both the old swallowed exception and the corrected propagated cancellation.
+  SIGINT unwound the old controller; host PID checks found all its workers
+  reaped and unrelated services untouched. The attempted later signal found
+  no remaining controller. Original raw samples/log/exit-2 receipt stay intact.
+- This cancellation-only harness revision changes its evidence identity.
+  The already completed low-churn aggregation remains self-contained; it is
+  not pooled with a different harness identity. Subsequent workloads retain
+  their own exact registration and are synthesized as separate comparisons.
