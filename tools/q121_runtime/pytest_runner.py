@@ -1,4 +1,4 @@
-"""Use only two retained test libraries without importing a secondary environment."""
+"""Use name-restricted retained test libraries, never a secondary environment."""
 from __future__ import annotations
 
 import base64
@@ -18,6 +18,8 @@ if PHASE not in {"q121-03", "q121-04", "q121-05", "q121-06", "q121-07", "q121-08
     raise ValueError("unknown qualification phase")
 LANE = ROOT / ".maturin" / PHASE / "attempt-001"
 LIBRARIES = {"hypothesis": "6.168.3", "sortedcontainers": "2.4.0"}
+if PHASE == "q121-15":
+    LIBRARIES["cmaes"] = "0.12.0"
 HELPERS = {"_hypothesis_globals", "_hypothesis_pytestplugin", "_hypothesis_ftz_detector"}
 
 
@@ -49,7 +51,7 @@ def verify():
             raise ValueError("empty test library witness")
     receipt = {"schema": f"quantbt.{PHASE.replace('-', '')}.offline_test_libraries.v1", "versions": LIBRARIES,
         "files": pins, "policy": "NAME_RESTRICTED_RETAINED_TEST_ONLY_NO_ENVIRONMENT_INSTALL"}
-    receipt_path = LANE / "offline-test-libraries-v2.json"
+    receipt_path = LANE / ("offline-test-libraries-v3.json" if PHASE == "q121-15" else "offline-test-libraries-v2.json")
     if receipt_path.exists():
         if json.loads(receipt_path.read_text()) != receipt:
             raise ValueError("test library pins changed between runs")
@@ -57,6 +59,25 @@ def verify():
         with receipt_path.open("x") as stream:
             json.dump(receipt, stream, sort_keys=True, indent=2)
             stream.write("\n")
+    if PHASE == "q121-15":
+        # Spawned scheduler/checkpoint consumers need both the exact optional
+        # package and its metadata, never a second environment on sys.path.
+        target = LANE / "scratch/pytest/optional-dependencies"
+        for relative, expected in pins.items():
+            original = ROOT / relative
+            name = original.relative_to(SITE)
+            if name.parts[0] not in {"cmaes", "cmaes-0.12.0.dist-info"}:
+                continue
+            destination = target / name
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            if destination.exists():
+                if hashlib.sha256(destination.read_bytes()).hexdigest() != expected:
+                    raise ValueError("isolated optional dependency changed")
+            else:
+                with destination.open("xb") as stream:
+                    stream.write(original.read_bytes())
+        sys.path.insert(0, str(target))
+        os.environ["PYTHONPATH"] = str(target) + os.pathsep + os.environ.get("PYTHONPATH", "")
 
 
 def main():

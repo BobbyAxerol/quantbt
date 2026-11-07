@@ -59,10 +59,14 @@ def protected():
         ".maturin/release120-20261023/public-core/quantbt_engine-1.2.0-py3-none-any.whl",
         ".maturin/release120-20261023/public-native/quantbt_native-0.4.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
     ))
-    library = json.loads((LANE/"offline-test-libraries-v2.json").read_text())
-    for name, expected in library["files"].items():
-        if digest(ROOT/name) != expected: raise ValueError("borrowed test library changed")
-        paths.add(ROOT/name)
+    library_receipts = [LANE/"offline-test-libraries-v2.json"]
+    if LANE.parent.name == "q121-15":
+        library_receipts.append(LANE/"offline-test-libraries-v3.json")
+    for receipt in library_receipts:
+        library = json.loads(receipt.read_text())
+        for name, expected in library["files"].items():
+            if digest(ROOT/name) != expected: raise ValueError("borrowed test library changed")
+            paths.add(ROOT/name)
     return {str(path.relative_to(ROOT)): digest(path) for path in sorted(paths)}
 
 
