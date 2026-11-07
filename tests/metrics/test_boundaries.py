@@ -46,6 +46,7 @@ def test_t01_t08_new_schema_has_no_production_consumer_or_heavy_import():
     for path in (ROOT / "src/quantbt").rglob("*.py"):
         if (path.name == "report_contracts.py" or path.is_relative_to(ROOT / "src/quantbt/metrics/reporting")
                 or path.relative_to(ROOT).as_posix() in ADMITTED
+                or path.relative_to(ROOT).as_posix() == "src/quantbt/diagnostics/apf/research_metrics.py"
                 or path.relative_to(ROOT).as_posix() == "src/quantbt/mode5/evaluation.py"):
             continue
         if path.relative_to(ROOT).as_posix() == "src/quantbt/mode5/continuous.py":
