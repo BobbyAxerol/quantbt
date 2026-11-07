@@ -33,6 +33,10 @@ read-only after deepcopy/pickle. Gaps, negative NAV and drawdown above 100% are
 retained. Account drawdown uses the existing observed-mark law with explicit
 initial capital, not the first post-fee mark. No engine, objective, fit, report
 reduction or missing trade reconstruction is invoked by a view adapter.
+Absolute equity, unit NAV and physical-funds lines autoscale to all retained
+observations rather than being forced to include zero. No values or extrema
+are clipped or rebased. Exact nanosecond clocks remain in the snapshot; only
+redundant all-zero fractional seconds are omitted from whole-second tick labels.
 
 Each currency/instrument quantity has its own panel. Financial replay currently
 retains terminal NAV rather than a historical NAV path: its view therefore

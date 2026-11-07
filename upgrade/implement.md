@@ -2,7 +2,21 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Latest authorized state - Q121-14:** **LOCAL_SCOPED_PASS /
+**Latest authorized state - Q121-15:** **OWNER_APPROVED / IN_PROGRESS /
+PUBLIC_SOURCE_CHECKS_PASS / FULL_PERFORMANCE_AND_CLOSEOUT_PENDING**.
+The approved source scope includes additive canonical views and the explicit
+native-currency/WFO NOT_SUPPORTED guard, not a new financial-WFO scorer.
+Current groups have111Q121-15PASS,1,197nativePASS/2historicalSKIP,
+313WFO PASS plus the separately passing corrected process matrix,
+234diagnosticPASS and1,010numerical metricPASS. These overlapping groups are
+not summed as unique tests. Historical source/AST locks retain their non-PASS
+receipts and exact successor scope; no blanket financial-unchanged claim.
+The [phase journal](../docs/upgrades/q121-15/journal.md) and
+[current source manifest](../docs/upgrades/q121-15/source_authority_changes_v4.json)
+record evidence and limits. Full paired/cold costs, final synthesis and host
+cleanup remain open. Q121-16, CI, push and publication are not authorized.
+
+**Previous authorized state - Q121-14:** **LOCAL_SCOPED_PASS /
 HOST_CLEANUP_COMPLETE / OWNER_REVIEW_READY** for the approved public synthetic
 APF dependence/contribution/replay-bridge scope. See the
 [phase report](../docs/upgrades/q121-14/phase-report.md),
@@ -42581,7 +42595,7 @@ push, main merge, capital write or release follows automatically.
 <a id="q121-15"></a>
 ### Phase Q121-15 - Native Performance, WFO Integration And Full Public Result Closure
 
-**Status:** OWNER_APPROVED / IN_PROGRESS / BASELINE_ADMISSION / NO_CAPABILITY_PROMOTED.
+**Status:** OWNER_APPROVED / IN_PROGRESS / PUBLIC_VIEWS_IMPLEMENTED / REGRESSION_AND_MEASUREMENT_RUNNING / NO_CAPABILITY_PROMOTED.
 **Current admission:** owner approves15 on baseline`cd50883`,same dev-derived
 branch. [Registration](../docs/upgrades/q121-15/test_execution_plan.json) freezes
 same-contract p50<=1.05,p95<=1.10,RSS<=1.10 and one numeric thread,2GiBRSS,
@@ -42589,6 +42603,13 @@ same-contract p50<=1.05,p95<=1.10,RSS<=1.10 and one numeric thread,2GiBRSS,
 The owner separately approves additive keyword-only view/preset/export with
 legacy defaults preserved. Public synthetic integration only; no private alpha,
 network,new environment,CI,push,version activation or publication.16 unstarted.
+**Current journal:** [execution and retained failures](../docs/upgrades/q121-15/journal.md),
+[canonical view contract](../docs/upgrades/q121-15/public_plot_contract.md).
+Local commits`8de81da`,`536d155`,`c22a8b2` implement measured-hotspot patches,
+APF export protection and public canonical views. Historical`integration-v4`
+retains86PASS; current`public-final-source-v4` has111PASS, and the fresh native
+broad run has1197PASS/2historicalSKIP. Final methodology/performance synthesis
+and cleanup remain separate gates, not inferred from these checks.
 **Goal:** close full public-route/WFO correctness and measured performance,
 including real shared plot rendering, without changing financial or research methodology.
 **Entry / Dependencies:** Q121-12, Q121-13, Q121-14 and individual owner approval;
@@ -42622,9 +42643,9 @@ arbitrary-Python compilation claim or microbenchmark-only certification.
 | Q121-15-W06 | **Combined qualification** - Paired B0/B1/B2 workloads, cold/warm/end-to-end, CPU/memory budget, ablation and locked thresholds. Qualify full public WFO/reactive runs and actual endpoint-to-renderer paths with rendering on/off disclosed. | Per-target PASS/REGRESSION/INCONCLUSIVE evidence; actual counters/p95/RSS and uncertainty; no headline multiplier, cached-only claim or economics/output reduction to meet gates. |
 
 **Domain Decisions / Owner Amendments:**
-- OPEN before W01/W05: bind `src/quantbt/viz/plots.py`, `themes.py`,
+- OWNER_APPROVED before W01/W05: bind `src/quantbt/viz/plots.py`, `themes.py`,
   `metrics/reporting/plot.py`, result/endpoint quick_plot and analyze/tearsheet.
-  Approve additive typed view/preset/export API preserving legacy behavior and actual imports.
+  Additive typed view/preset/export API preserves legacy behavior and actual imports.
 - W05 uses optional Matplotlib with shared light/dark legends/layout and
   compatible PNG/SVG/PDF; no new dependency, server or portal without later ADR.
 - ADJ-01/02/07: W01/W04/W05 preserve no-fill MTM/carry, physical-funds versus
@@ -42633,9 +42654,16 @@ arbitrary-Python compilation claim or microbenchmark-only certification.
 - ADJ-03/04/05/06: W01/W03 use approved quote/fee/remainder and risk-numeraire
   contracts; revision changes invalidate dependent carry/settlement/reward/views.
   Borrowing integration needs07/11/12, not phase05 bounded-credit evidence alone.
-- OPEN before W06: freeze host, concurrency, retained outputs, route thresholds
+- OWNER_APPROVED before W06: freeze host, concurrency, retained outputs, route thresholds
   and changed-economics comparisons. Guide proposed median<=1.05, p95<=1.10,
   RSS<=1.10 ratios require the01 freeze or a prior ADR, not hindsight relaxation.
+- Native-currency financial-request WFO has no certified window lowering/NAV
+  history scorer. An explicit pre-work guard rejects this unsupported tuple;
+  it does not qualify a new financial-WFO procedure. Existing legacy event,
+  intrabar and numeric WFO contracts are tested separately. The owner approves
+  this qualification-plus-guard scope and NOT_SUPPORTED disposition. A future
+  financial-request objective/continuity extension requires a separate contract;
+  it is not an unimplemented Q121-15 WFO capability claim.
 - Choose the future owner-approved core/native candidate pair and source/ABI/
   schema/lock pins before its consumer runs. Historical native0.4.3 receipts may
   identify B0 only; no implicit reuse as the new candidate's qualification.
