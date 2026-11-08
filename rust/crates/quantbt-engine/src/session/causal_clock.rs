@@ -363,6 +363,8 @@ impl CausalClock {
     /// policy phase, numeric source ID/sequence, then semantic event ID. Source
     /// sequence and explicit causes are eligibility constraints, not tie keys.
     pub fn pop_next(&mut self) -> Result<Option<ClockEventV1>, ClockErrorV1> {
+        #[cfg(feature = "runtime-profiling")]
+        let _profile = crate::runtime_profile::Span::new("clock.pop", self.entries.len());
         let cutoff = self.sealed_through.ok_or(ClockErrorV1::UnsealedClock)?;
         let next = self
             .entries
@@ -446,7 +448,11 @@ impl CausalClock {
         }
         // Stage bounded clock metadata only. Rebuild and validate source edges
         // before publication, including edges involving already-dispatched rows.
-        let mut staged = self.clone();
+        let mut staged = {
+            #[cfg(feature = "runtime-profiling")]
+            let _profile = crate::runtime_profile::Span::new("clock.admit_clone", self.entries.len());
+            self.clone()
+        };
         for event in events {
             if staged.entries.contains_key(&event.id) {
                 return Err(ClockErrorV1::DuplicateEvent(event.id));
@@ -468,6 +474,8 @@ impl CausalClock {
     }
 
     fn validate_graph(&mut self) -> Result<(), ClockErrorV1> {
+        #[cfg(feature = "runtime-profiling")]
+        let _profile = crate::runtime_profile::Span::new("clock.validate_graph", self.entries.len());
         let mut streams = BTreeMap::new();
         let mut timestamp_counts = BTreeMap::new();
         for entry in self.entries.values_mut() {

@@ -19,6 +19,8 @@ pub(super) struct FinancialFeedbackOwner {
 
 impl FinancialFeedbackOwner {
     pub fn new(request: &Bound<'_, PyAny>) -> PyResult<Self> {
+        #[cfg(feature = "runtime-profiling")]
+        quantbt_engine::runtime_profile::reset();
         let (native, carry, final_risk, orders, observations) = crate::financial_replay::lower_request(request)?;
         if !orders {
             return Err(PyValueError::new_err(
@@ -173,6 +175,8 @@ impl FinancialFeedbackOwner {
                 );
             }
         }
+        #[cfg(feature = "runtime-profiling")]
+        quantbt_engine::runtime_profile::dump();
         Ok(output)
     }
 

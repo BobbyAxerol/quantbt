@@ -124,6 +124,8 @@ impl CarrySessionV1 {
     }
 
     pub fn order_decision_view(&self) -> FinancialResult<OrderDecisionViewV1> {
+        #[cfg(feature = "runtime-profiling")]
+        let _profile = crate::runtime_profile::Span::new("orders.decision_view", 1);
         let order = self
             .order_execution
             .as_ref()

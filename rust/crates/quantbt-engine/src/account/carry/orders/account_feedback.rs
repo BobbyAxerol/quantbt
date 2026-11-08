@@ -19,6 +19,8 @@ impl CarrySessionV1 {
         received_at: Option<i64>,
         operations: &[FinancialOperationV1],
     ) -> FinancialResult<()> {
+        #[cfg(feature = "runtime-profiling")]
+        let _profile = crate::runtime_profile::Span::new("orders.account_commit_inclusive", operations.len());
         if self.order_execution.is_none() {
             return self
                 .account
@@ -97,10 +99,14 @@ impl CarrySessionV1 {
             phase: ClockPhaseV1::Feedback,
             causes: vec![EventIdV1(source_event_id)],
         };
-        self.clock
-            .clone()
-            .schedule_generated_batch(ActorV1::Exchange, &[node])
+        let mut preflight = {
+            #[cfg(feature = "runtime-profiling")]
+            let _profile = crate::runtime_profile::Span::new("orders.account_preflight_clone", 1);
+            self.clock.clone()
+        };
+        preflight.schedule_generated_batch(ActorV1::Exchange, &[node])
             .map_err(|_| FinancialErrorV1::InvalidInput("account feedback causal batch"))?;
+        drop(preflight);
         let (_, effects) = self
             .account
             .commit_observed(preview, FinancialFaultV1::None)?;

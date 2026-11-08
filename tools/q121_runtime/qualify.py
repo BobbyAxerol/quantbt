@@ -153,8 +153,8 @@ def run(lock_fd):
     if args.phase == "q121-16-1" and (args.candidate or args.rust_only):
         raise ValueError("Q121-16.1 authorizes no native build/import staging")
     if args.phase == "q121-16-3" and (
-            args.candidate_revision not in {1, 2} or (args.rust_only and args.candidate)):
-        raise ValueError("Q121-16.3 admits reused candidate001 or source-bound observation candidate002 only")
+            args.candidate_revision not in {1, 2, 3, 4} or (args.rust_only and args.candidate)):
+        raise ValueError("Q121-16.3 admits only registered native candidates001..004")
     if args.phase=="q121-03" and args.candidate_revision>3:
         raise ValueError("candidate revision not registered for Q121-03")
     if args.phase=="q121-11" and args.candidate_revision>5:
@@ -208,6 +208,7 @@ def run(lock_fd):
         env["TMPDIR"] = str(temporary)
     env["HYPOTHESIS_STORAGE_DIRECTORY"] = str(scratch / "hypothesis")
     env["PYTHONPATH"] = str(ROOT / "src")
+    candidate_provenance = None
     if args.candidate:
         suffix = "" if args.candidate_revision == 1 else f"-v{args.candidate_revision}"
         if args.phase == "q121-16":
@@ -231,6 +232,17 @@ def run(lock_fd):
                 raise ValueError("native candidate is stale for current Rust source")
             if digest(ROOT / selected["wheel"]) != selected["wheel_sha256"]:
                 raise ValueError("registered native artifact changed")
+            if args.phase == "q121-16-3" and args.candidate_revision in {3, 4}:
+                expected_role = "PROFILING_ONLY" if args.candidate_revision == 3 else "NON_PROFILING_LOCAL_CANDIDATE"
+                if selected.get("build_role") != expected_role:
+                    raise ValueError("native profile/default role changed")
+                try:
+                    from .prepare_candidate import validate_build_features
+                except ImportError:
+                    from prepare_candidate import validate_build_features
+                validate_build_features(args.candidate_revision, build["command"])
+                candidate_provenance = {"revision": args.candidate_revision, "build_role": expected_role,
+                    "wheel_sha256": selected["wheel_sha256"], "build_receipt": binding["build_receipt"]}
             for name, expected in selected["files"].items():
                 path = scratch / f"native-import{suffix}" / name
                 if not path.is_file() or path.is_symlink() or digest(path) != expected:
@@ -278,6 +290,8 @@ def run(lock_fd):
         "child_high_water_rss_bytes": resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss * 1024,
         "status": "PASS" if code == 0 and unchanged and reason is None else "FAIL_RETAINED",
         "publication": "NOT_AUTHORIZED"}
+    if candidate_provenance is not None:
+        result["native_candidate"] = candidate_provenance
     save(output / "receipt.json", result)
     print(json.dumps(result, sort_keys=True))
     return 0 if result["status"] == "PASS" else 1

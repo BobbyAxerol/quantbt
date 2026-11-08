@@ -5,7 +5,7 @@
   "semantic_freeze": "OWNER_APPROVED_ACCOUNT_DAILY_SCORER_EXACT_FLOW_2026_11_08",
   "authorization": "OWNER_APPROVED_LOCAL_ONLY",
   "pair": {"core": "1.2.1", "native": "0.4.4"},
-  "internal_scratch_children": ["cargo", "native-import", "native-import-v2", "pytest", "numba", "hypothesis", "matplotlib", "download-staging"],
+  "internal_scratch_children": ["cargo", "native-import", "native-import-v2", "native-import-v3", "native-import-v4", "pytest", "numba", "hypothesis", "matplotlib", "download-staging"],
   "external_scratch": [],
   "limits": {
     "numeric_threads": 1,
@@ -30,7 +30,7 @@
     "activity_support": "MEASURE_ACTUAL_DO_NOT_INFER_FROM_CALENDAR",
     "optimizer_execution": "NOT_STARTED"
   },
-  "native_build": "OWNER_APPROVED_FX_MARK_OBSERVATION_SPECIALIZATION_CANDIDATE002_AFTER_SOURCE_FREEZE_AND_ADMISSION",
+  "native_build": "OWNER_APPROVED_SCHEDULER_TRANSACTION_PROFILE003_AND_DEFAULT_CANDIDATE004_AFTER_SOURCE_FREEZE_AND_ADMISSION",
   "network": "BOUNDED_PUBLIC_HISTORICAL_PACK_ONLY_AFTER_SOURCE_LIST_FREEZE",
   "remote_matrix": "NOT_RUN_NOT_AUTHORIZED",
   "publication": "NOT_AUTHORIZED",

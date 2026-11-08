@@ -46,7 +46,7 @@ def main():
     if args.phase == "q121-16-2":
         NAMES = ("cargo", "native-import", "native-import-v2", "native-import-v3", "native-import-v4", "pytest", "numba", "hypothesis", "matplotlib")
     if args.phase == "q121-16-3":
-        NAMES = ("cargo", "native-import", "native-import-v2", "pytest", "numba", "hypothesis", "matplotlib", "download-staging")
+        NAMES = ("cargo", "native-import", "native-import-v2", "native-import-v3", "native-import-v4", "pytest", "numba", "hypothesis", "matplotlib", "download-staging")
     suffix = "-" + args.label if args.label else ""
     output = LANE / f"cleanup{suffix}.json"
     if output.exists():

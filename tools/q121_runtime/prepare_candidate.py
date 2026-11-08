@@ -17,9 +17,15 @@ def validate_q121163(args):
         raise ValueError("unregistered Q121-16.3 reuse source")
     if args.revision == 1 and args.reuse_q121162 and not args.build_receipt:
         return
-    if args.revision == 2 and not args.reuse_q121162 and args.build_receipt:
+    if args.revision in {2, 3, 4} and not args.reuse_q121162 and args.build_receipt:
         return
-    raise ValueError("Q121-16.3 requires exact reused candidate001 or source-bound new candidate002")
+    raise ValueError("Q121-16.3 requires exact reuse001 or registered source-bound candidate002..004")
+
+
+def validate_build_features(revision, command):
+    features = command[command.index("--features")+1] if "--features" in command else None
+    if (revision == 3 and features != "runtime-profiling") or (revision != 3 and features is not None):
+        raise ValueError("profile003/default candidate feature role mismatch")
 
 
 def main():
@@ -108,7 +114,7 @@ def main():
                   "rust_source_pins_sha256": build["source_pins_sha256"]}
     if len(wheels) != 1:
         raise ValueError("one exact freshly built native wheel required")
-    if args.phase == "q121-16-2" or (args.phase == "q121-16-3" and args.revision == 2):
+    if args.phase == "q121-16-2" or (args.phase == "q121-16-3" and args.revision in {2, 3, 4}):
         import qualify
         qualify.LANE = LANE
         build_path = ROOT / (args.build_receipt or "")
@@ -121,6 +127,8 @@ def main():
                 or json.loads(source_path.read_text()) != qualify.pins(rust_only=True)):
             raise ValueError("native build/source binding differs; no stale artifact reuse")
         command = build["command"]
+        if args.phase == "q121-16-3":
+            validate_build_features(args.revision, command)
         if "--out" not in command or ROOT / command[command.index("--out")+1] != wheels[0].parent:
             raise ValueError("native wheel is not from the registered build output")
         reused = {"build_receipt": str(build_path.relative_to(ROOT)),
@@ -153,6 +161,8 @@ def main():
         "wheel_sha256": hashlib.sha256(wheels[0].read_bytes()).hexdigest(), "files": files,
         "scope": "LOCAL_SOURCE_CANDIDATE_NOT_RELEASE_VERSION_OR_WHEEL_CERTIFICATION",
         "site_packages_modified": False, "source_matched_reuse": reused}
+    if args.phase == "q121-16-3" and args.revision in {3, 4}:
+        receipt["build_role"] = "PROFILING_ONLY" if args.revision == 3 else "NON_PROFILING_LOCAL_CANDIDATE"
     if previous is not None:
         if previous != receipt:
             raise ValueError("restored native members differ from sealed candidate")

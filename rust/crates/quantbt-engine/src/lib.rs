@@ -16,6 +16,10 @@ pub mod orders;
 pub mod output;
 pub mod session;
 
+#[cfg(feature = "runtime-profiling")]
+#[doc(hidden)]
+pub mod runtime_profile;
+
 pub mod generated_contracts {
     pub use quantbt_domain::generated_contracts::*;
 }

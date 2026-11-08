@@ -8,6 +8,7 @@ publish = false
 default = ["qms-numeric-candidate", "qms-prepared-witness-candidate"]
 qms-numeric-candidate = []
 qms-prepared-witness-candidate = []
+runtime-profiling = ["quantbt-engine/runtime-profiling"]
 
 [lib]
 name = "_quantbt_native"

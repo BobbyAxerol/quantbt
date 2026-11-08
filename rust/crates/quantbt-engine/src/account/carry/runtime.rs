@@ -559,7 +559,11 @@ impl CarrySessionV1 {
         }
         let state = match &event.action {
             CarryActionV1::FxObservation { .. } | CarryActionV1::MarkObservation { .. } => None,
-            _ => Some(self.state.clone()),
+            _ => {
+                #[cfg(feature = "runtime-profiling")]
+                let _profile = crate::runtime_profile::Span::new("carry.lifecycle_clone", 1);
+                Some(self.state.clone())
+            },
         };
         self.process_staged(event, state)
     }
@@ -571,7 +575,11 @@ impl CarrySessionV1 {
         // Only bounded lifecycle metadata is staged; the financial authority
         // uses its existing touched-key journal, never a full-account clone.
         // Price observations borrow lifecycle state and stage only the frame.
-        let mut frame = self.frame.clone();
+        let mut frame = {
+            #[cfg(feature = "runtime-profiling")]
+            let _profile = crate::runtime_profile::Span::new("carry.frame_clone", 1);
+            self.frame.clone()
+        };
         let mut trace = CarryTraceV1 {
             event_id: event.event_id,
             economic_at: event.economic_at,

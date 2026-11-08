@@ -36,6 +36,8 @@ impl CarrySessionV1 {
         &mut self,
         clock: FinancialObservationClockV1,
     ) -> FinancialResult<()> {
+        #[cfg(feature = "runtime-profiling")]
+        let _profile = crate::runtime_profile::Span::new("financial.observation_capture", 1);
         let Some(mut history) = self.observations.take() else {
             return Ok(());
         };

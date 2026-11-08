@@ -6,6 +6,9 @@ license.workspace = true
 repository.workspace = true
 publish = false
 
+[features]
+runtime-profiling = []
+
 [dependencies]
 quantbt-domain = { path = "../quantbt-domain" }
 
