@@ -4,6 +4,12 @@ Status2026-11-08 (Asia/Saigon): **PARTIAL_LOCAL / PHASE_GATE_OPEN**. This is an 
 receipt index, not the final phase certificate or a production support claim.
 Only Q121-16.3is authorized. No CI, push, release, publication or16.4activation.
 
+Latest [queue/output admission](QUEUE_OUTPUT_ADMISSION_REPORT.md):
+**NOT_ADMITTED**. Public exit feedback is corrected/versioned, but the real
+order-risk snapshot expires independently of NAV mark/FX updates. Original
+730Daccounting reconciles exactly; that does not qualify a strategy unable to
+exit/re-enter under the stale-risk profile. Output/timeout budgets are also open.
+
 ## Current Scope
 
 The explicit typed financial provider/window goes through the existing
@@ -75,6 +81,11 @@ bind the current non-profiling candidate004; candidate002/003remain historical.
 | `scheduler-default-differential-90d-01` |All-output parity PASS |Same complete snapshots; matched p50 15.849to0.648s, process peak RSS277.56to275.65MB. |
 | `public-carry-fixed-pilot-03` |All three730Dcontrols complete |22.43s pilot/25.05s wrapper, original300s guard; one VALID/two ZERO_VARIANCE, explicit null undefined Sharpe, zero optimizer attempts. |
 | `scheduler-default-python-regression-01` |500PASS,44.68s pytest |Current004financial WFO/carry/packages/orders/recorded/observation/tool scope, unchanged source; not a long-study economic result. |
+| `queue-carry-exit-oracles-01` / `queue-carry-exit-diagnostic-01` |FAIL_RETAINED |Original8hrisk frame causes expected exit/retry requests to reject; actual rejection reasons retained, no optimizer. |
+| `queue-carry-exit-oracles-02` |21PASS |Corrected literal exit/retry policy and native known-constant-price accounting; separate stale original-profile witness, not real-profile economic PASS. |
+| `queue-output-fixed-controls-02` |Bounded command PASS, admission NOT_ADMITTED |112source/preparation windows,24actual real-data controls; zero optimizer attempts. Independent730Dcash/funding/NAV bridge diff0. |
+| `queue-output-reconcile-01` |Reconciliation PASS, admission NOT_ADMITTED |Original receipt/log custody and complete work/storage forecast; no old measurement rewritten or output discarded. |
+| `queue-source-python-regression-02` |515PASS,37.56s pytest |Current corrected/versioned sample source with unchanged Rust candidate004; includes history-identity, exit and forecast controls. |
 
 The initial hybrid snapshot ordering failure and initial public-dispatch/test
 fixture failures remain `FAIL_RETAINED`. Passing successors do not rewrite them.
@@ -104,6 +115,11 @@ implicit stablecoin peg or forward-filled financial valuation is authorized.
 
 ## Still Open Before Q121-16.3 Exit
 
+- Explicit fresh order-risk observation integration before P-CARRY economics;
+  current configured risk snapshot is not automatically refreshed by NAV prices.
+  Source clocks/staleness and old fixed-frame behavior must stay explicit.
+- Complete lossless writer/output and command-time admission within approved
+  limits, or owner-approved amendments. Current64MiB/900s limits are not raised.
 - Remaining mature mutation axes and real-study support; the synthetic mature
   software witness above does not certify the pending public-alpha economics.
 - Same-contract mode/schedule/sampler/continuation qualification; financial

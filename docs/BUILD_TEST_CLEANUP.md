@@ -7,7 +7,16 @@ failed runs. It is not a financial, empirical, remote or release certificate.
 The [unified plan](../upgrade/implement.md#mandatory-buildtest-cleanup-gate) and
 [workspace rules](../AGENTS.md#build-and-test-cleanup) govern this procedure.
 
-Latest local financial-WFO scheduler round:
+Latest local financial-WFO queue/output admission round:
+[Q121-16.3 queue admission cleanup](maintenance/Q121_16_3_QUEUE_ADMISSION_CLEANUP.md)
+checks 148 host PIDs and 5,118 protected files, removes only inactive native
+staging/test/JIT scratch and recovers 5,251,072 bytes (5.01 MiB) immediately.
+Exact artifacts, source/data, all failed/passing receipts and primary/offline
+environments remain. Available space is 14,595,624,960 bytes after cleanup.
+No optimizer or publication ran; stale order-risk observations and long-run
+output/command admission remain open, independently of operational cleanup PASS.
+
+Earlier local financial-WFO scheduler round:
 [Q121-16.3 scheduler cleanup](maintenance/Q121_16_3_SCHEDULER_CLEANUP.md)
 records two host-verified exact removals,5,010terminal protected references,
 174.71MiB immediate recovery and successful exact-wheel restoration/cold import.

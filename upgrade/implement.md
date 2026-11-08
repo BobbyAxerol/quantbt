@@ -14,13 +14,20 @@ studies. See [registration](../docs/upgrades/q121-16-3/registration.md),
 [contract](../docs/upgrades/q121-16-3/financial_wfo_contract.md) and
 [qualification map](../docs/upgrades/q121-16-3/qualification_map.md).
 The [integration progress](../docs/upgrades/q121-16-3/INTEGRATION_PROGRESS.md)
-records500current-candidate Python tests PASS,382Rust engine unit tests PASS
-and exact old/new native-output/score parity across all retentions, not a
+records515current-source Python tests PASS;382unchanged Rust engine unit tests
+are reused from the scheduler round, not rebuilt or added to a unique total.
+The local financial work/output forecast is NOT_ADMITTED: the corrected public
+carry sample needs explicit fresh order-risk observations, and the conservative
+output/command forecast does not fit the current approved limits. Independent
+first-control fill/fee/funding/posting reconciliation matches all730daily NAVs
+with zero difference. See the [current admission report](../docs/upgrades/q121-16-3/QUEUE_OUTPUT_ADMISSION_REPORT.md).
+The earlier scheduler round retains exact old/new native-output/score parity
+across all retentions, not a
 phase-wide unique-test sum. The non-profiling local native candidate004is
 source/build/wheel-bound. The [scheduler result](../docs/upgrades/q121-16-3/SCHEDULER_TRANSACTION_REPORT.md)
 records matched30D/90Dp50of1.337to0.199s/15.849to0.648s; these are bounded
-controls, not a full-WFO speedup claim. The original three730Dcarry controls
-now finish in22.43s total under the unchanged300s guard; two remain explicitly
+controls, not a full-WFO speedup claim. At that original source, three730Dcarry
+controls finish in22.43s total under the unchanged300s guard; two remain explicitly
 ZERO_VARIANCE. Earlier negative timings/timeouts remain retained. Synthetic
 mature off/shadow/active tests do not substitute for registered real-study
 support. Hybrid facts retain31missing and8excluded spot hours. Long-queue
@@ -43582,6 +43589,45 @@ Architecture/default-candidate cold restoration PASS. The
 across two exact removals; retained22.64MiB, available13.63GiB. All round
 workers are terminal. No known unresolved correctness defect was found in
 this bounded optimization; unrun parent gates are not waived by these results.
+
+**Queue/Output Admission Continuation (2026-11-08, Asia/Saigon):** owner approved
+forecasting before long execution, with economics/accounting first. The
+[bounded registration](../docs/upgrades/q121-16-3/queue_output_admission_registration.md)
+reuses completed first-fold pilots, adds predetermined middle/late controls,
+validates all28calendar/source windows, checks independent accounting and
+counts search/forward/labels/final-account work separately. No optimizer,
+scientific/default/budget relaxation,16.4activation or publication is started.
+The existing900s command guard must be reconciled with the measured long-work
+forecast before a queue can be admitted. Historical failed receipts stay intact.
+
+**Queue/Output Admission Result:**112original IS/forward source-preparation
+windows PASS and24new fixed real-data executions complete; optimizer attempts0.
+The owner-approved sample exit correction is in`b0af1ba`;`fdb6113`gives it explicit
+recipe/provider/strategy identity`q121-public-carry-actual-exit-v2`, preventing
+old-history reuse. Native literal constant-price partial/retry accounting passes;
+the original8hour risk frame separately rejects later real-profile exits as
+stale. NAV mark/FX updates are not an order-risk-frame refresh. No real age or
+margin gate was relaxed and no risk-observation integration is silently enabled.
+Independent actual-fill/fee/funding wallet audit reconciles2190entitlements,
+2201posting rows and730daily NAVs with0.0max difference on the original control;
+this does not certify realized-close basis or complete strategy economics.
+Current source regression`queue-source-python-regression-02`has515PASS/37.56s
+pytest on exact candidate004. Earlier failed harness/native-profile tests remain
+FAIL_RETAINED; positive known-constant test fixtures do not waive real-profile
+freshness. Work ceiling is7168Mode4slots plus an upper512representativeMode5slots,
+8756physical-account planning ceiling including panel unions/replays. This is
+not extra optimizer authorization. Conservative measured-payload/lineage storage
+exceeds64MiBbefore final audits; guards and budgets stay unchanged. Current
+carry timings are not a target-economics ETA. The
+[full admission report](../docs/upgrades/q121-16-3/QUEUE_OUTPUT_ADMISSION_REPORT.md)
+records pending risk-observation approval and output/timeout decisions. Study,
+parent gate,16.4and publication remain unstarted/open as applicable.
+The same-source architecture gate PASS accompanies the 515-test regression.
+[Terminal queue-admission cleanup](../docs/maintenance/Q121_16_3_QUEUE_ADMISSION_CLEANUP.md)
+checks 148 host PIDs and 5,118 protected files with no mismatch, removes only
+inactive native/test/JIT staging and recovers 5,251,072 bytes immediately.
+Artifacts, source/data and every failed receipt remain; no environment or service
+is removed. Cleanup PASS does not change economic admission or phase status.
 
 <a id="q121-16-4"></a>
 #### Phase Q121-16.4 - Economic Family Campaigns And Public Alpha Real-Market Acceptance
