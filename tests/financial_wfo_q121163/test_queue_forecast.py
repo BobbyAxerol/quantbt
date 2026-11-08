@@ -4,7 +4,7 @@ from types import SimpleNamespace
 import pandas as pd
 import pytest
 
-from tools.q121_runtime.wfo163_queue_forecast import encoded_size, runtime_forecast, work_inventory
+from tools.q121_runtime.wfo163_queue_forecast import encoded_size, runtime_forecast, storage_forecast, work_inventory
 from tools.q121_runtime.wfo163_carry_admission import exit_controls
 
 
@@ -52,6 +52,19 @@ def test_lossless_storage_measure_rejects_nonfinite_json():
         encoded_size({"bad": float("nan")})
 
 
+def test_storage_forecast_keeps_undefined_population_and_reports_missing_outputs():
+    work = work_inventory(folds())
+    cells = [dict(recipe=r, scope=s, executed=True) for r in ("ta", "carry") for s in ("is", "mode5")]
+    samples = [dict(json_bytes=43000, gzip_bytes=3400) for _ in cells]
+    report = storage_forecast(work, cells, samples, existing_bytes=24*1024**2)
+    assert not report["fits_even_before_remaining_outputs"]
+    assert report["admission"].startswith("NOT_ADMITTED")
+    assert sum(r["attempts"] for r in report["rows"]) == 7680
+    assert "final audit" in report["excluded_not_zero"]
+    with pytest.raises(ValueError, match="lineage"):
+        storage_forecast(work, cells, samples[:1], existing_bytes=0)
+
+
 def test_corrected_policy_preserves_backing_and_recovers_actual_residual():
     # The failed predecessor is preserved in the original admission receipt.
     control = exit_controls()
@@ -60,3 +73,16 @@ def test_corrected_policy_preserves_backing_and_recovers_actual_residual():
     assert control["residual_short"]["emitted"] == [
         dict(symbol=1, side=1, lots=10, reduce_only=True)]
     assert not control["native_accounting_defect_demonstrated"]
+
+
+def test_shared_calendar_admission_requires_no_dummy_financial_execution():
+    from examples.q121_public_ta import make_endpoint, strategy
+    from quantbt.walkforward import WalkForwardEngine
+    from tools.q121_runtime.wfo163_queue_probe import calendar_only_scorer
+    index = pd.date_range("2020-01-01T01:00Z", "2024-05-01T00:00Z", freq="h")
+    engine = WalkForwardEngine(strategy=strategy, config=make_endpoint().config.walkforward_config,
+        scorer=calendar_only_scorer)
+    actual = engine.build_folds(index)
+    assert len(actual) == 28 and len(actual[0].train_index) == 730*24
+    with pytest.raises(AssertionError, match="must not invoke"):
+        calendar_only_scorer()

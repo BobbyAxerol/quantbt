@@ -84,3 +84,37 @@ def runtime_forecast(work, cells):
         serial_planning_seconds=sum(v["planning_seconds"] for v in estimates.values()),
         interpretation="CONDITIONAL_FIXED_CONTROL_EXTRAPOLATION_NOT_ETA_OR_CI",
         excludes="new mutation matrices, failed-command retries, source qualification and cleanup")
+
+
+def storage_forecast(work, cells, samples, *, existing_bytes):
+    measured = [c for c in cells if c["executed"] and not c.get("historical_receipt_reuse")]
+    if len(measured) != len(samples):
+        raise ValueError("storage unit sample lineage is incomplete")
+    rows = []
+    for recipe in ("ta", "carry"):
+        for scope in ("is", "mode5"):
+            units = [s for c, s in zip(measured, samples, strict=True)
+                     if c["recipe"] == recipe and c["scope"] == scope]
+            if not units:
+                raise ValueError("storage forecast cannot invent missing measurements")
+            attempts = work["per_recipe"]["proposal_slots" if scope == "is" else "mode5_proposal_slots"]
+            raw, packed = max(s["json_bytes"] for s in units), max(s["gzip_bytes"] for s in units)
+            # Explicit planning reserve, NOT measured trial-table or writer size.
+            overhead = 8192
+            rows.append(dict(recipe=recipe, scope=scope, attempts=attempts,
+                largest_measured_payload_json_bytes=raw,
+                largest_measured_payload_gzip_bytes=packed,
+                lineage_reserve_bytes_per_attempt=overhead,
+                planned_json_bytes=attempts*(raw+overhead),
+                planned_lossless_bytes=attempts*(packed+overhead)))
+    packed = sum(row["planned_lossless_bytes"] for row in rows)
+    return dict(rows=rows, existing_retained_bytes=existing_bytes,
+        planned_attempt_json_bytes=sum(row["planned_json_bytes"] for row in rows),
+        planned_attempt_lossless_bytes=packed,
+        existing_plus_planned_attempt_bytes=existing_bytes+packed,
+        current_retained_limit_bytes=64*1024**2,
+        fits_even_before_remaining_outputs=existing_bytes+packed <= 64*1024**2,
+        excluded_not_zero="final audit buffers, history/model exports, logs and qualification receipts",
+        interpretation="MEASURED_PAYLOAD_PLUS_DECLARED_RESERVE_NOT_COMPLETE_WRITER_CERTIFICATE",
+        strategy="common history checkpoints once; snapshots reference IDs; lossless daily evidence; canonical arrays once",
+        admission="NOT_ADMITTED_NO_OUTPUT_DROPPED_OR_LIMIT_RAISED")
