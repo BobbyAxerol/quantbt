@@ -12,9 +12,9 @@ from tools.q121_runtime import current_source as guard
 def test_exact_current_source_is_not_a_reissued_financial_or_artifact_certificate():
     result = guard.verify()
     assert result["status"] == "PASS_EXACT_CURRENT_SOURCE_ONLY"
-    # Current NAV successor adds six bounded modules/tests; the historical
-    # 767-member contract remains immutable and independently hash-checked.
-    assert result["members"] == 773
+    # Four transport modules extend the NAV successor; both historical
+    # 767/773-member contracts remain immutable and hash-checked.
+    assert result["members"] == 777
     assert result["inventory_scans"] == 1
     assert not result["historical_financial_invariance_claim_reissued"]
     assert not result["native_artifacts_qualified"]
