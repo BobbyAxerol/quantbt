@@ -220,3 +220,38 @@ despite a216.261544USDhigher active final account than native. Neither result
 is substituted for the other; absent per-fold cash-return/closed-action inputs
 remain unavailable. All1,648current source-pin members still match. Carry
 studies and whole-phase/terminal-cleanup exits remain pending.
+
+### Final Review Scope, Not Duplicate Search
+
+Readback of `study-qualification-final-03/junit.xml` identifies20passing cases
+under these six existing witness names (included in1,614, not added to it):
+
+- Financial: `test_mature_financial_runner_really_fits_and_ranks_without_legacy_label_family`
+  and `test_shadow_preserves_original_pools_applied_params_and_continuous_account`.
+- Intrabar/session: `test_e06_off_shadow_search_and_rng_are_unchanged` and
+  `test_e06_actual_mature_model_and_original_raw_measurement`, each over four
+  declared backend/session cells.
+- Callback/commands/reset-flat W3: `test_e07_off_shadow_exact_search_rng_accounts`
+  and `test_e07_full_pool_fit_rank_actual_applied_params`, each over five cells.
+
+These are original-account bounded software controls. They are not extra real
+full-study arms, economic replications, or proof that every raw fixture buffer
+survives pytest scratch cleanup. The real studies preserve active ledgers and
+explicit same-pool native counterfactual execution. Do not rename those as an
+independently executed off/shadow optimizer, or rerun full optimizers merely to
+duplicate an already registered pool.
+
+Before parent exit, complete the A--F evidence/reuse table: bind applicable
+legacy target/proxy and fresh-process sampler witnesses to their actual
+dependencies, distinguish same-process native-score continuation from generic
+fresh-process continuation, and resolve any required durable bounded-arm raw
+export separately from assertion/JUnit evidence. Dated-profile rejection is a
+negative capability boundary, not successful arbitrary profile mutation proof.
+Keep explicit guards for financial Mode2, nonscalar Mode1meta and diagnostics-
+first financial Mode5. Existing27performance INCONCLUSIVE outcomes remain.
+
+Carry results, resource/work totals, modeling/clock limitations and host terminal
+cleanup must then be reviewed together. Recorded historical-replay readiness
+does not establish observed venue publication latency. Descriptive support is
+not a registered CI or superiority test. None of this review starts16.4or grants
+remote/publication approval.
