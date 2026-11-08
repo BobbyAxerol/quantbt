@@ -369,7 +369,20 @@ impl CarrySessionV1 {
                 trace.currency = Some(*asset);
                 trace.disposition = CarryDispositionV1::Observation;
             }
-            A::FxObservation {
+            _ => return self.price_observation(event, state, frame, trace),
+        }
+        Ok(true)
+    }
+
+    pub(in crate::account::carry) fn price_observation(
+        &self,
+        event: &CarryEventV1,
+        state: &CarryStateV1,
+        frame: &mut FinancialValuationFrameV1,
+        trace: &mut CarryTraceV1,
+    ) -> FinancialResult<bool> {
+        match &event.action {
+            CarryActionV1::FxObservation {
                 asset,
                 value,
                 maximum_age_ns,
@@ -389,7 +402,7 @@ impl CarrySessionV1 {
                 trace.currency = Some(*asset);
                 trace.disposition = CarryDispositionV1::Observation;
             }
-            A::MarkObservation {
+            CarryActionV1::MarkObservation {
                 instrument,
                 value,
                 maximum_age_ns,

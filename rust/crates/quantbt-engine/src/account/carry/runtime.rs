@@ -557,9 +557,20 @@ impl CarrySessionV1 {
         if let CarryActionV1::Order(action) = &event.action {
             return self.order_event(event, action);
         }
+        let state = match &event.action {
+            CarryActionV1::FxObservation { .. } | CarryActionV1::MarkObservation { .. } => None,
+            _ => Some(self.state.clone()),
+        };
+        self.process_staged(event, state)
+    }
+    fn process_staged(
+        &mut self,
+        event: &CarryEventV1,
+        mut state: Option<CarryStateV1>,
+    ) -> FinancialResult<()> {
         // Only bounded lifecycle metadata is staged; the financial authority
         // uses its existing touched-key journal, never a full-account clone.
-        let mut state = self.state.clone();
+        // Price observations borrow lifecycle state and stage only the frame.
         let mut frame = self.frame.clone();
         let mut trace = CarryTraceV1 {
             event_id: event.event_id,
@@ -573,10 +584,15 @@ impl CarrySessionV1 {
             disposition: CarryDispositionV1::Applied,
         };
         let mut operations = Vec::new();
-        let product_row=self.product_event(event,&mut state,&mut frame,&mut operations,&mut trace)?;
-        let handled = product_row.is_some() || self.borrowing(event, &mut state, &mut operations, &mut trace)?
-            || self.income(event, &mut state, &mut frame, &mut operations, &mut trace)?
-            || self.transfers(event, &mut state, &mut operations, &mut trace)?;
+        let (product_row, handled) = if let Some(state) = &mut state {
+            let product_row=self.product_event(event,state,&mut frame,&mut operations,&mut trace)?;
+            let handled = product_row.is_some() || self.borrowing(event, state, &mut operations, &mut trace)?
+                || self.income(event, state, &mut frame, &mut operations, &mut trace)?
+                || self.transfers(event, state, &mut operations, &mut trace)?;
+            (product_row, handled)
+        } else {
+            (None, self.price_observation(event, &self.state, &mut frame, &mut trace)?)
+        };
         if !handled {
             return Err(FinancialErrorV1::InvalidInput("unsupported carry action"));
         }
@@ -598,7 +614,9 @@ impl CarrySessionV1 {
             self.commit_account_effects(event.event_id, event.economic_at,
                 event.available_at, Some(event.received_at), &operations)?;
         }
-        self.state = state;
+        if let Some(state) = state {
+            self.state = state;
+        }
         self.frame = frame;
         self.report.visited += 1;
         self.report.last_event = Some(event.event_id);
@@ -634,6 +652,10 @@ impl CarrySessionV1 {
         }
     }
 }
+
+#[cfg(test)]
+#[path = "price_observation_tests.rs"]
+mod price_observation_tests;
 
 #[derive(Debug)]
 pub struct CarryReplayFailureV1 {
