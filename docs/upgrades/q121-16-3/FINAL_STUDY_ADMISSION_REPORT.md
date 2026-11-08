@@ -191,3 +191,22 @@ The supervisor records per-study failure/completion and only invokes terminal
 cleanup after child owners exit. Later phases/remote/publication remain
 NOT_AUTHORIZED; review actual attempts, maturity, accounting and support before
 closing Q121-16.3.
+
+### First Two Study Receipts
+
+At the2026-11-08T22:02UTCprogress checkpoint:
+
+| Study | Receipt | Actual registered attempts | Original-account qualification |
+|---|---|---:|---|
+| TA Mode4 |PASS,494.47s wrapper|3,584=28x128;1,959COMPLETE/1,625PRUNED|Applied score/audit, original final-account replay and same-pool native score/audit match. |
+| TA Mode5 |PASS,39.38s wrapper|256;77COMPLETE/179PRUNED;9post-search rows retained separately|Full-development score/audit and original final-account replay match. |
+| Carry Mode4 |RUNNING|Do not infer final work from partial logs.|Native trials execute; final replay/support pending. |
+| Carry Mode5 |QUEUED_NOT_STARTED|256planned, not executed yet.|Pending. |
+
+TA Mode4has15actually learned origins with at least12matured origins before fit;
+15paired valid/active origins span425days. Its report therefore says
+`SUPPORTED_DESCRIPTIVE_ONLY`, with uncertainty
+`NOT_ESTIMATED_NO_REGISTERED_CI_PROTOCOL`. This is not a statistical superiority
+or venue-calibration claim. TA Mode5remains retrospective, not causal OOS.
+The individual study receipts do not grant a whole-phase exit while carry,
+combined report and terminal cleanup are pending.

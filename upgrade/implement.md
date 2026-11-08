@@ -43741,6 +43741,17 @@ to completed trials. Prior6.56s is deducted; all budgets/methodology remain.
 Actual folds/maturity/support, final accounting/replay, phase report and terminal
 cleanup remain open. No automatic Q121-16.4or CI/release/publication activation.
 
+**First Actual Study Milestone (2026-11-08T22:02UTC):** TA Mode4PASS with
+28x128=3,584attempts (1,959COMPLETE/1,625PRUNED),494.47s wrapper. Applied
+score/audit, original final replay and same-pool native accounts match. Actual
+learned support is15origins, minimum12matured before fit, paired valid/active
+span425days; descriptive only, no unregistered CI/superiority claim. TA Mode5
+PASS with256attempts (77COMPLETE/179PRUNED),9separate retained post-search rows,
+39.38s wrapper; original/full-development replay parity PASS, not causal OOS.
+Carry Mode4is running; Carry Mode5queued. Neither carry, combined phase exit
+nor terminal cleanup is preemptively marked PASS. See
+[current report](../docs/upgrades/q121-16-3/FINAL_STUDY_ADMISSION_REPORT.md).
+
 <a id="q121-16-4"></a>
 #### Phase Q121-16.4 - Economic Family Campaigns And Public Alpha Real-Market Acceptance
 
