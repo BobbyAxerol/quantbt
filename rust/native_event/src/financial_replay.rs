@@ -12,6 +12,8 @@ pub(crate) fn lower_request(
     bool,
     Option<FinancialObservationPlanV1>,
 )> {
+    let component = crate::financial_transport::component(request)?;
+    let request = &component;
     let mut carry = carry_request::lower(request)?;
     let native = financial_request::lower(request)?;
     crate::product_request::merge(request, &native.valuation, &mut carry)?;

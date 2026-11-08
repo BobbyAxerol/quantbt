@@ -19,6 +19,7 @@ mod model;
 mod packages;
 mod parse;
 mod rules;
+mod recorded;
 
 use guards::{INTERNAL_SOURCE, SETUP_ID};
 use limits::Limits;
@@ -141,12 +142,21 @@ pub(crate) fn merge(
     let decisions = rows(&bundle, "decision_times", limits.maximum_events)?;
     let fee_profiles = rows(&bundle, "fee_profiles", 16)?;
     let definitions = rows(&bundle, "definition_events", 4096)?;
+    let reports = optional_attr(&bundle, "recorded_reports")?
+        .map(|_| rows(&bundle, "recorded_reports", limits.maximum_events))
+        .transpose()?;
     let liquidity_bundle =
         optional_attr(&bundle, "liquidity_bundle")?.filter(|value| !value.is_none());
     let algorithm_bundle =
         optional_attr(&bundle, "algorithm_bundle")?.filter(|value| !value.is_none());
     let package_bundle =
         optional_attr(&bundle, "package_bundle")?.filter(|value| !value.is_none());
+    let recorded = reports.as_ref().is_some_and(|rows| !rows.is_empty());
+    if recorded && (!opportunities.is_empty() || liquidity_bundle.is_some()
+        || algorithm_bundle.is_some() || package_bundle.is_some()
+        || !fee_profiles.is_empty() || !definitions.is_empty()) {
+        return Err(error("recorded reports cannot mix synthetic execution or fee/definition revisions"));
+    }
     let algorithm_rows = algorithm_bundle
         .as_ref()
         .map(|value| rows(value, "observations", 100_000))
@@ -171,6 +181,7 @@ pub(crate) fn merge(
         decisions.len(),
         fee_profiles.len(),
         definitions.len(),
+        reports.as_ref().map_or(0, |value| value.len()),
         liquidity_rows.as_ref().map_or(0, |value| value.len() + 1),
         algorithm_rows.as_ref().map_or(0, |value| value.len() + 1),
     ])?;
@@ -240,6 +251,14 @@ pub(crate) fn merge(
     }
     for row in scheduled.iter() {
         let command = commands::command(&row.getattr("command")?)?;
+        if recorded {
+            let lots = match &command.kind {
+                OrderCommandKindV1::Place(intent) => matches!(intent.demand, OrderDemandV1::Lots(_)),
+                OrderCommandKindV1::Amend { total, .. } => matches!(total, OrderDemandV1::Lots(_)),
+                OrderCommandKindV1::Cancel { .. } => true,
+            };
+            if !lots { return Err(error("recorded reports require lots-based commands")); }
+        }
         let event = external(&row, OrderActionV1::Submit(command), started_at, limits)?;
         if let CarryActionV1::Order(OrderActionV1::Submit(command)) = &event.action {
             commands::scheduled_time(command, &profile, event.received_at)?;
@@ -249,6 +268,11 @@ pub(crate) fn merge(
     for row in opportunities.iter() {
         let action = OrderActionV1::Opportunity(commands::opportunity(&row)?);
         added.push(external(&row, action, started_at, limits)?);
+    }
+    if let Some(values) = reports {
+        for row in values.iter() {
+            added.push(external(&row, recorded::action(&row, profile.report_mode)?, started_at, limits)?);
+        }
     }
     if let Some(values) = liquidity_rows {
         for row in values.iter() {

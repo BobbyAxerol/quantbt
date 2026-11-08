@@ -278,10 +278,14 @@ def test_public_plan_checks_native_handshake_before_execution():
             boundary_handshake=BoundaryHandshakeV1(), native_module=SimpleNamespace(__version__="0.4.3"))
 
 
-def test_actual_installed_old_extension_does_not_advertise_q121_handshake():
+def test_actual_extension_cannot_infer_unimplemented_numeric_reader_from_financial_handshake():
     import _quantbt_native
 
-    with pytest.raises(ContractError, match="SCHEMA_HANDSHAKE_REQUIRED"):
+    # Historical wheels have no reader. The financial-only successor still
+    # cannot grant a numeric prepared-request capability from the schema name.
+    code = ("MISSING_NATIVE_CAPABILITY" if hasattr(_quantbt_native, "q121_boundary_descriptor")
+            else "SCHEMA_HANDSHAKE_REQUIRED")
+    with pytest.raises(ContractError, match=code):
         require_native_boundary(BoundaryHandshakeV1(required_capabilities=("q121.numeric.v1",)), _quantbt_native)
 
 

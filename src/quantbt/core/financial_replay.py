@@ -109,9 +109,14 @@ class FinancialReplayRequest:
 
 def native_financial_module(request: FinancialReplayRequest) -> Any:
     """Check one shared native boundary without executing a financial run."""
-    if not isinstance(request, FinancialReplayRequest):
-        raise TypeError("FinancialReplayRequest is required")
+    from .financial_transport import FinancialExecutionRequestV1, financial_component
+    envelope = FinancialExecutionRequestV1.from_mapping(request) if type(request) is dict else request
+    request = financial_component(envelope)
     import _quantbt_native as native
+
+    if type(envelope) is FinancialExecutionRequestV1:
+        from ..contracts.compatibility import require_native_boundary
+        require_native_boundary(envelope.handshake, native)
 
     if request.observation_plan is not None:
         if not isinstance(request.observation_plan, FinancialObservationPlan):
@@ -136,6 +141,9 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
         raise RuntimeError("native wheel lacks compatible financial-risk schema; no silent gross fallback")
     if request.order_bundle is not None and getattr(native, "ORDER_EXECUTION_SCHEMA_VERSION", 0) != request.order_bundle.schema_version:
         raise RuntimeError("native wheel lacks compatible order-execution schema; no silent replay-only fallback")
+    if (request.order_bundle is not None and request.order_bundle.recorded_reports
+            and getattr(native, "ORDER_RECORDED_REPORT_SCHEMA_VERSION", 0) != 1):
+        raise RuntimeError("native wheel lacks recorded order reports v1; no synthetic fill fallback")
     if request.order_bundle is not None and request.order_bundle.initial_risk is not None and getattr(native, "FINANCIAL_RISK_SCHEMA_VERSION", 0) != request.order_bundle.initial_risk.schema_version:
         raise RuntimeError("native wheel lacks compatible initial order-risk schema; no silent margin proxy")
     if (request.order_bundle is not None

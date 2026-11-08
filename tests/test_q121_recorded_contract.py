@@ -18,7 +18,7 @@ def report(**changes):
     {"received_at":1},{"economic_at":2.0},{"quantity_lots":-1},
     {"quantity_lots":0},{"fill_id":None},{"price_ticks":0},
     {"mode":"unknown"},{"cumulative_sequence":1},{"previous_report_id":1},
-    {"report_revision":1},{"operation":object()},
+    {"report_revision":1},{"report_revision":1<<32},{"operation":object()},
 ])
 def test_invalid_report_shape_rejects(changes):
     with pytest.raises((TypeError,ValueError)): report(**changes)

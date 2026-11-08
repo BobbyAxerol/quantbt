@@ -63,9 +63,11 @@ class FinancialOrderContext:
 
 
 def run_native_financial_orders(request, *, strategy, input_mode, report_level, command_validator=None):
-    if not isinstance(request, FinancialReplayRequest) or request.order_bundle is None:
+    from ..core.financial_transport import financial_component
+    component = financial_component(request)
+    if component.order_bundle is None:
         raise TypeError("native financial orders require FinancialReplayRequest with order_bundle")
-    if request.retention != report_level:
+    if component.retention != report_level:
         raise ValueError("financial_request.retention must match endpoint profile")
     if input_mode not in {"strategy", "orders"}:
         raise ValueError("financial order input_mode must be strategy or orders")
@@ -85,7 +87,7 @@ def run_native_financial_orders(request, *, strategy, input_mode, report_level, 
         owner = factory.from_financial_request(request)
         try:
             while (observation := owner.advance_orders()) is not None:
-                context = FinancialOrderContext(observation, request.order_bundle.profile.maximum_commands_per_callback)
+                context = FinancialOrderContext(observation, component.order_bundle.profile.maximum_commands_per_callback)
                 try:
                     returned = callback(context)
                     commands = context._finished_commands(returned)
@@ -104,7 +106,7 @@ def run_native_financial_orders(request, *, strategy, input_mode, report_level, 
             native = owner.financial_result()
         finally:
             owner.close()
-    bundle = request.order_bundle
+    bundle = component.order_bundle
     liquidity = bundle.liquidity_bundle
     return adapt_native_financial_result(request, native, extra_metadata={
         "engine_id": "native_currency_order_events_v1",
@@ -117,7 +119,10 @@ def run_native_financial_orders(request, *, strategy, input_mode, report_level, 
         "callback_invocations": calls,
         "callback_ownership": "PYTHON_USER_LOGIC_RECEIVED_FACTS_ONLY" if callback is not None else "NO_USER_CALLBACK",
         "risk_execution_status": "NATIVE_FUNDS_ONLY_NO_MARGIN_PROXY" if bundle.initial_risk is None else "FIXED_COMPLETION_ENVELOPE_PREFLIGHT_ONLY",
-        "economic_fidelity": "DECLARED_SYNTHETIC_OPPORTUNITIES_NOT_VENUE_CALIBRATION" if liquidity is None else liquidity.profile.fidelity,
+        "economic_fidelity": "CALLER_RECORDED_FACTS_NOT_AUTHENTICATED_VENUE_DATA" if bundle.recorded_reports else
+            "DECLARED_SYNTHETIC_OPPORTUNITIES_NOT_VENUE_CALIBRATION" if liquidity is None else liquidity.profile.fidelity,
+        "recorded_report_schema": 1 if bundle.recorded_reports else None,
+        "recorded_report_inputs": len(bundle.recorded_reports),
         "liquidity_schema": None if liquidity is None else liquidity.schema_version,
         "liquidity_profile_revision": None if liquidity is None else liquidity.profile.revision,
         "liquidity_model_id": None if liquidity is None else liquidity.profile.model_id,

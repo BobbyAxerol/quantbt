@@ -47,8 +47,9 @@ class OrderExecutionRecordedReport:
     def __post_init__(self) -> None:
         _event(self)
         _integer(self.order_id, "order_id", high=_I64_MAX)
-        for name in ("report_id", "order_revision_id", "report_revision"):
+        for name in ("report_id", "order_revision_id"):
             _integer(getattr(self, name), name)
+        _integer(self.report_revision, "report_revision", high=(1 << 32) - 1)
         _choice(self.mode, "mode", ("incremental", "cumulative"))
         _integer(self.quantity_lots, "quantity_lots", high=_I64_MAX)
         if self.operation is not None and type(self.operation) is not FinancialOperation:

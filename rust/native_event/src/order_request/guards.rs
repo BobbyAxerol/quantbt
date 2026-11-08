@@ -35,7 +35,7 @@ fn reservation(value: u64) -> PyResult<()> {
     Ok(())
 }
 
-fn operation(op: &FinancialOperationV1, depth: usize) -> PyResult<()> {
+pub(super) fn operation(op: &FinancialOperationV1, depth: usize) -> PyResult<()> {
     if depth > 1 {
         return Err(error("nested financial correction is unsupported"));
     }

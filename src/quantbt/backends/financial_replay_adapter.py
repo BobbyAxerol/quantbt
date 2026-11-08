@@ -130,11 +130,11 @@ class NativeFinancialReplayResult:
 
 
 def run_native_financial_replay(request, *, report_level):
-    if not isinstance(request, FinancialReplayRequest):
-        raise TypeError("financial_request must be FinancialReplayRequest")
-    if request.retention != report_level:
+    from ..core.financial_transport import financial_component
+    component = financial_component(request)
+    if component.retention != report_level:
         raise ValueError("financial_request.retention must match endpoint report_level")
-    if request.order_bundle is not None:
+    if component.order_bundle is not None:
         raise ValueError("fill_replay is accounting from facts, not matching; use event_driven with native_currency_v1 for order_bundle")
     native = run_financial_replay(request)
     return adapt_native_financial_result(request, native)
@@ -143,6 +143,9 @@ def run_native_financial_replay(request, *, report_level):
 def adapt_native_financial_result(request, native, *, extra_metadata=None):
     """One cold reporting adapter for replay and the order-session variant."""
     from ..core.carry import requires_historical_funding
+    from ..core.financial_transport import FinancialExecutionRequestV1, financial_component
+    envelope = FinancialExecutionRequestV1.from_mapping(request) if type(request) is dict else request
+    request = financial_component(envelope)
     metadata = {
         "funding_entitlement_policy": "historical_actual_lots_v1" if requires_historical_funding(
             request.carry_bundle) else "declared_timely_snapshot_phase_v1",
@@ -166,6 +169,13 @@ def adapt_native_financial_result(request, native, *, extra_metadata=None):
             else None if request.carry_bundle is None else request.carry_bundle.correction_policy),
         "performance_status": "UNAVAILABLE_WITHOUT_CANONICAL_ACCOUNT_RETURN_PANEL",
     }
+    if type(envelope) is FinancialExecutionRequestV1:
+        metadata.update({
+            "financial_transport_schema": envelope.schema_version,
+            "financial_transport_request_schema": envelope.handshake.request_schema,
+            "financial_transport_capabilities": envelope.handshake.required_capabilities,
+            "financial_transport_fingerprint": envelope.handshake.fingerprint,
+        })
     metadata.update(extra_metadata or {})
     history = None
     if request.observation_plan is not None:

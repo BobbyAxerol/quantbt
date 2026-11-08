@@ -19,6 +19,7 @@ mod financial_request;
 mod financial_output;
 mod financial_replay;
 mod financial_observations;
+mod financial_transport;
 mod carry_request;
 mod product_request;
 mod product_output;
@@ -9788,6 +9789,7 @@ fn _quantbt_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add("FINANCIAL_RISK_SCHEMA_VERSION", quantbt_engine::account::risk::RISK_SCHEMA_V1)?;
     module.add("FINANCIAL_PRODUCT_SCHEMA_VERSION", 1u32)?;
     module.add("ORDER_EXECUTION_SCHEMA_VERSION", quantbt_engine::orders::execution_v1::ORDER_EXECUTION_SCHEMA_V1)?;
+    module.add("ORDER_RECORDED_REPORT_SCHEMA_VERSION", 1u32)?;
     module.add("LIQUIDITY_EXECUTION_SCHEMA_VERSION", 1u32)?;
     module.add("ORDER_ALGORITHMS_SCHEMA_VERSION", 1u32)?;
     module.add("PACKAGE_EXECUTION_SCHEMA_VERSION", 1u32)?;
@@ -9812,6 +9814,7 @@ fn _quantbt_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(product_descriptor, module)?)?;
     module.add_function(wrap_pyfunction!(run_fill_replay_v2_native, module)?)?;
     module.add_function(wrap_pyfunction!(financial_replay::run_financial_account_v1, module)?)?;
+    module.add_function(wrap_pyfunction!(financial_transport::q121_boundary_descriptor, module)?)?;
     module.add_class::<financial_output::FinancialReplayOutputCore>()?;
     module.add_class::<financial_observations::FinancialObservationOutputCore>()?;
     module.add("FINANCIAL_OBSERVATION_SCHEMA_VERSION", 1_u32)?;

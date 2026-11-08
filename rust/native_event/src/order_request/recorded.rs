@@ -1,0 +1,80 @@
+//! Source reports enter the existing lifecycle normalizer, never the matcher.
+use super::{guards, parse::*};
+use pyo3::prelude::*;
+use quantbt_domain::ids::TimestampNs;
+use quantbt_engine::{
+    account::native_currency::FinancialOperationKindV1,
+    orders::{execution_v1::OrderActionV1, lifecycle_v1::*},
+    session::causal_clock::EventTimesV1,
+};
+
+pub(super) fn action(row: &Bound<'_, PyAny>, mode: ReportModeV1) -> PyResult<OrderActionV1> {
+    if unsigned(row, "schema_version")? != 1 {
+        return Err(error("unsupported recorded report schema_version"));
+    }
+    let revision = small(row, "report_revision")?;
+    let quantity = bounded(row, "quantity_lots", 0, i64::MAX as u64)?;
+    let value = match text(row, "mode")?.as_str() {
+        "incremental" if mode == ReportModeV1::Incremental => {
+            absent(row, &["cumulative_sequence"])?;
+            if revision == 0 && quantity == 0 {
+                return Err(error("original incremental report quantity must be positive"));
+            }
+            ExecutionValueV1::Incremental {
+                fill: FillIdV1(unsigned(row, "fill_id")?),
+                quantity,
+                price_count: count(row, "price_ticks", 1)?,
+            }
+        }
+        "cumulative" if mode == ReportModeV1::Cumulative => {
+            absent(row, &["fill_id", "price_ticks", "previous_report_id"])?;
+            if revision != 0 {
+                return Err(error("cumulative correction is not supported by this adapter"));
+            }
+            ExecutionValueV1::Cumulative {
+                sequence: unsigned(row, "cumulative_sequence")?,
+                quantity,
+            }
+        }
+        _ => return Err(error("recorded report mode must match profile.report_mode")),
+    };
+    let raw = row.getattr("operation")?;
+    let operation = if raw.is_none() { None } else {
+        let op = crate::financial_request::operation(&raw, 0)?;
+        guards::operation(&op, 0)?;
+        if op.reservation.is_some() {
+            return Err(error("recorded operation reservation is native-owned"));
+        }
+        Some(op)
+    };
+    let admission = if revision == 0 {
+        absent(row, &["previous_report_id"])?;
+        if operation.as_ref().is_some_and(|op| !matches!(op.kind,
+            FinancialOperationKindV1::SpotFill { .. } | FinancialOperationKindV1::PositionFill { .. })) {
+            return Err(error("original report requires actual fill operation"));
+        }
+        ReportAdmissionV1::Original
+    } else {
+        if !operation.as_ref().is_some_and(|op| matches!(op.kind, FinancialOperationKindV1::Correction { .. })) {
+            return Err(error("report correction requires explicit financial correction"));
+        }
+        ReportAdmissionV1::AuthorizedCorrection { previous: ReportIdV1(unsigned(row, "previous_report_id")?) }
+    };
+    Ok(OrderActionV1::ObservedReport {
+        report: ExecutionReportV1 {
+            order: OrderIdV1(bounded(row, "order_id", 0, i64::MAX as u64)?),
+            id: ReportIdV1(unsigned(row, "report_id")?),
+            revision: ReportRevisionV1(revision),
+            order_revision: OrderRevisionIdV1(unsigned(row, "order_revision_id")?),
+            times: EventTimesV1 {
+                economic: TimestampNs(signed(row, "economic_at")?),
+                available: TimestampNs(signed(row, "available_at")?),
+                received: TimestampNs(signed(row, "received_at")?),
+            },
+            economic_ordinal: None,
+            value,
+        },
+        admission,
+        operation,
+    })
+}

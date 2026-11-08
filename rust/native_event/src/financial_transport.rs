@@ -1,0 +1,68 @@
+//! Financial-only Q121 envelope reader. Versions alone grant no other reader.
+use pyo3::{exceptions::PyValueError, prelude::*, types::{PyDict, PyInt, PyString, PyTuple}};
+
+const VERSIONS: [(&str, &str); 7] = [
+    ("request_schema", "quantbt.execution_request.q121.v1"),
+    ("result_schema", "quantbt.execution_result.q121.v1"),
+    ("instrument_schema", "quantbt.instrument_definition.v1"),
+    ("data_schema", "quantbt.data_capability_manifest.v1"),
+    ("numeric_policy", "quantbt.numeric_policy.v1"),
+    ("native_api", crate::API_VERSION),
+    ("core_abi", crate::INTERNAL_ABI_VERSION),
+];
+const CAPABILITIES: [&str; 13] = [
+    "financial_envelope_v1", "financial_account_v1", "financial_carry_v1",
+    "financial_products_v1", "financial_risk_v1", "order_execution_v1",
+    "order_recorded_reports_v1", "financial_observations_v1",
+    "order_effective_rules_v1", "liquidity_execution_v1", "order_algorithms_v1",
+    "package_execution_v1", "historical_funding_entitlement_v1",
+];
+
+fn error(message: impl std::fmt::Display) -> PyErr {
+    PyValueError::new_err(format!("financial envelope: {message}"))
+}
+
+#[pyfunction]
+pub(crate) fn q121_boundary_descriptor(py: Python<'_>) -> PyResult<Bound<'_, PyDict>> {
+    let out = PyDict::new(py);
+    for (field, value) in VERSIONS { out.set_item(field, value)?; }
+    out.set_item("required_capabilities", CAPABILITIES.to_vec())?;
+    Ok(out)
+}
+
+/// One cold component walk before lowering; no runtime or account exists here.
+pub(crate) fn component<'py>(request: &Bound<'py, PyAny>) -> PyResult<Bound<'py, PyAny>> {
+    let module = request.py().import("quantbt.core.financial_transport")?;
+    let class = module.getattr("FinancialExecutionRequestV1")?;
+    let envelope = if request.is_exact_instance_of::<PyDict>() {
+        class.call_method1("from_mapping", (request,))?
+    } else if request.get_type().is(&class) {
+        request.clone()
+    } else {
+        if request.hasattr("financial")? || request.hasattr("handshake")? {
+            return Err(error("expected exact FinancialExecutionRequestV1 or strict envelope mapping"));
+        }
+        // The explicit legacy component path retains its existing lowering.
+        return Ok(request.clone());
+    };
+    let schema = envelope.getattr("schema_version")?;
+    if !schema.is_exact_instance_of::<PyInt>() || schema.extract::<u32>()? != 1 {
+        return Err(error("unsupported schema_version"));
+    }
+    envelope.call_method0("validate_components")?;
+    let handshake = envelope.getattr("handshake")?;
+    for (field, expected) in VERSIONS {
+        let value = handshake.getattr(field)?;
+        if !value.is_exact_instance_of::<PyString>() || value.extract::<String>()? != expected {
+            return Err(error(format!("unsupported {field}")));
+        }
+    }
+    let caps = handshake.getattr("required_capabilities")?;
+    if !caps.is_exact_instance_of::<PyTuple>() { return Err(error("capabilities must be a tuple")); }
+    for value in caps.cast::<PyTuple>()?.iter() {
+        if !value.is_exact_instance_of::<PyString>() { return Err(error("invalid capability type")); }
+        let cap = value.extract::<String>()?;
+        if !CAPABILITIES.contains(&cap.as_str()) { return Err(error(format!("unsupported capability {cap}"))); }
+    }
+    envelope.getattr("financial")
+}
