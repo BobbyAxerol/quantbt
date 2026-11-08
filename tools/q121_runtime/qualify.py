@@ -28,7 +28,7 @@ def digest(path):
 
 
 def pins(rust_only=False, tools_only=False):
-    scope = (["tools/q121_runtime", "tests/tools/test_wfo163_observation_compare.py", "tests/tools/test_wfo163_candidate.py", "tests/tools/test_wfo163_boundary.py", "tests/contracts/test_q121_runtime_owner.py", "tests/contracts/test_q121163_data_collection.py", "tests/contracts/test_q121163_market_facts.py", "tests/contracts/test_q121163_hybrid_facts.py", "tests/liquidity_q12109/test_observed_normalization.py"] if tools_only else
+    scope = (["tools/q121_runtime", "tests/tools/test_wfo163_study_archive.py", "tests/tools/test_wfo163_observation_compare.py", "tests/tools/test_wfo163_candidate.py", "tests/tools/test_wfo163_boundary.py", "tests/contracts/test_q121_runtime_owner.py", "tests/contracts/test_q121163_data_collection.py", "tests/contracts/test_q121163_market_facts.py", "tests/contracts/test_q121163_hybrid_facts.py", "tests/liquidity_q12109/test_observed_normalization.py"] if tools_only else
         ["rust"] if rust_only else ["rust", "src", "tests/native_event", "tests/contracts", "tests/accounting_q12104", "tests/carry_q12105", "tests/products_q12106", "tests/risk_q12107", "tests/orders_q12108", "tests/liquidity_q12109", "tests/algorithms_q12110", "tests/packages_q12111", "tests/families_q12112", "tests/apf_q12113", "tests/options", "tests/test_q12105_funding_clock.py", "tools/q121_runtime"])
     if LANE.parent.name in {"q121-13","q121-14","q121-15","q121-16","q121-16-1","q121-16-2","q121-16-3"} and not rust_only and not tools_only:
         scope += ["tests/metrics", "tests/diagnostics", "tools/check_module_architecture.py",
@@ -146,6 +146,8 @@ def run(lock_fd):
     parser.add_argument("--candidate-revision", type=int, choices=(1,2,3,4,5,6,7), default=1)
     parser.add_argument("--rust-only", action="store_true", help="Pin only Rust build inputs; never claim a core source certificate")
     parser.add_argument("--tools-only", action="store_true", help="Pin only the serial-owner harness and its unit tests")
+    parser.add_argument("--optional-deps", action="store_true", help="Use only the RECORD-verified local Q121-16.3 sampler dependency staging")
+    parser.add_argument("--study-class", choices=("carry-mode4", "carry-mode5", "ta-mode4", "ta-mode5"))
     parser.add_argument("command", nargs=argparse.REMAINDER)
     args = parser.parse_args()
     if args.rust_only and args.tools_only:
@@ -163,11 +165,27 @@ def run(lock_fd):
         raise ValueError("candidate revisions5..7 registered only for Q121-08 correctness closure")
     global LANE
     LANE = ROOT / ".maturin" / args.phase / "attempt-001"
-    if not args.name.replace("-", "").isalnum() or not 0 < args.timeout <= 900:
+    study = None
+    if args.study_class:
+        if not args.candidate or args.candidate_revision != 5 or args.tools_only or args.rust_only:
+            raise ValueError("long studies require full-source candidate005 qualification")
+        try:
+            from .wfo163_resources import study_policy
+        except ImportError:
+            from wfo163_resources import study_policy
+        study = study_policy(ROOT, args.phase, args.study_class)
+    ceiling = 900 if study is None else study["maximum_seconds"]
+    if not args.name.replace("-", "").isalnum() or not 0 < args.timeout <= ceiling:
         raise ValueError("bounded command name/time required")
     command = args.command[1:] if args.command[:1] == ["--"] else args.command
     if not command:
         raise ValueError("explicit command required")
+    if study is not None:
+        try:
+            from .wfo163_resources import validate_study_command
+        except ImportError:
+            from wfo163_resources import validate_study_command
+        validate_study_command(command, args.study_class)
     LANE.mkdir(parents=True, exist_ok=True)
     free = os.statvfs(ROOT)
     if free.f_bavail * free.f_frsize < RESERVE + 4 * 1024**3 or free.f_favail < 10_000:
@@ -184,11 +202,13 @@ def run(lock_fd):
     output = LANE / args.name
     output.mkdir(exist_ok=False)
     source = pins(args.rust_only, args.tools_only)
+    if study is not None and source != json.loads((ROOT/study["source_pins"]).read_text()):
+        raise ValueError("long study source differs from final admission")
     save_source_pins(output / "source-pins.json", source)
     save(output / "entry.json", {"captured_utc": datetime.now(timezone.utc).isoformat(),
         "command": command, "plan_sha256": digest(plan_path),
         "free_bytes": free.f_bavail * free.f_frsize, "free_inodes": free.f_favail,
-        "limits": limits, "resource_amendment": amendment})
+        "limits": limits, "resource_amendment": amendment, "study_admission": study})
     scratch = LANE / "scratch"
     (scratch / "pytest").mkdir(parents=True, exist_ok=True)
     env = dict(os.environ, CARGO_BUILD_JOBS="1", CARGO_TARGET_DIR=str(scratch / "cargo"),
@@ -208,6 +228,20 @@ def run(lock_fd):
         env["TMPDIR"] = str(temporary)
     env["HYPOTHESIS_STORAGE_DIRECTORY"] = str(scratch / "hypothesis")
     env["PYTHONPATH"] = str(ROOT / "src")
+    optional_provenance = None
+    if args.optional_deps:
+        if args.phase != "q121-16-3":
+            raise ValueError("optional dependency staging is registered only for Q121-16.3")
+        optional = json.loads((LANE/"optional-deps-v1.json").read_text())
+        if optional["name"] != "cmaes" or optional["version"] != "0.12.0":
+            raise ValueError("unregistered optional qualification dependency")
+        for name, expected in optional["members"].items():
+            path = ROOT/name
+            if path.is_symlink() or not path.is_file() or digest(path) != expected:
+                raise ValueError("optional qualification dependency missing/changed")
+        env["PYTHONPATH"] = str(ROOT/optional["target"])+os.pathsep+env["PYTHONPATH"]
+        optional_provenance = dict(name=optional["name"], version=optional["version"],
+            manifest_sha256=digest(LANE/"optional-deps-v1.json"), verified_members=len(optional["members"]))
     candidate_provenance = None
     if args.candidate:
         suffix = "" if args.candidate_revision == 1 else f"-v{args.candidate_revision}"
@@ -292,6 +326,10 @@ def run(lock_fd):
         "publication": "NOT_AUTHORIZED"}
     if candidate_provenance is not None:
         result["native_candidate"] = candidate_provenance
+    if optional_provenance is not None:
+        result["optional_dependency"] = optional_provenance
+    if study is not None:
+        result["study_admission"] = study
     save(output / "receipt.json", result)
     print(json.dumps(result, sort_keys=True))
     return 0 if result["status"] == "PASS" else 1

@@ -279,7 +279,8 @@ registered real-market R/Q confidence or deployment evidence. Read the
 
 ## Invalid Price Trials
 
-Default WFO behavior remains fail-fast. Causal Mode 4 execution routes may
+Default WFO behavior remains fail-fast. Causal Mode 4 (`per_fold_causal`) and
+legacy Mode 5 (`global`, without `mode5_calibration`) execution routes may
 explicitly set
 `optimization_config={"invalid_execution_intent_policy": "prune_nonpositive_price_v1"}`.
 A strategy adapter must identify a finite non-positive requested limit/stop/
@@ -287,13 +288,19 @@ amend price and raise `quantbt.core.wfo_failures.NonPositiveExecutionPrice`
 with its value, field, order type and aware timestamp. QuantBT does not infer
 this disposition by matching arbitrary `ValueError` text.
 
-Only the current IS optimizer handles this typed failure as a pruned attempted
+Only the current search optimizer handles this typed failure as a pruned attempted
 trial. It records `NON_POSITIVE_EXECUTION_PRICE` and the original invalid value;
 no order is repaired, no objective of zero is fabricated, and the row cannot
 become an eligible meta candidate or label. Unknown errors, NaN/inf and resource
 failures remain fatal. A forward-realization failure cannot prune/reselect a
 parameter set after observing its OOS performance. Observer failures keep their
 existing publication/status handling.
+
+In legacy Mode 5 the search uses the declared full-development account, not
+causal OOS. Pruned attempts still count toward the full requested budget (for
+example256); this option does not activate diagnostics-first Mode 5 or authorize
+filtering a realized deployment outcome. Other mode/schedule combinations and
+nonexecution targets reject this opt-in before search.
 
 The nondefault policy changes admissibility and is bound into meta-family
 compatibility, so histories from another policy are not silently mixed. Default

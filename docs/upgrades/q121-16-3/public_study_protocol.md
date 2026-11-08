@@ -34,7 +34,10 @@ This document does not report a finance outcome or authorize16.4or publication.
    candidates on the actual prepared pack. Pilot is not an optimizer study.
 3. Measure preparation, request/native/adapter/reducer costs, actual activity,
    RSS and retained-output forecast. Admit a long queue only within the
-   approved2GiB/4GiB/64MiB/reserve5GiB limits. A forecast is not an ETA promise.
+   approved2GiB/4GiB/reserve5GiB limits. The original64MiBretained limit is
+   superseded by the owner's conditional128MiB/18h
+   [study amendment](study_resource_amendment.json) only after final admission.
+   A forecast is not an ETA promise.
 4. Execute admitted studies with frozen manifests and compact work receipts.
    Preserve failures and all128attempt dispositions; financial invalidity must
    not silently become label0, a profitable observation or a reduced budget.
@@ -81,3 +84,14 @@ No fetching occurs inside a candidate/scorer loop. W3 remains reset-flat.
   The old stale-risk blocker is closed in this contract; long output/command,
   mature empirical support and final-source phase qualification remain open.
 - Current technical witness index: [integration progress](INTEGRATION_PROGRESS.md).
+
+## Approved Final Search Guard And Admission Successor
+
+The P-TA opt-in finite-nonpositive-price policy now also permits legacy
+Mode5/global search, as explicitly approved in
+[the source-bound amendment](mode5_price_policy_amendment.json). Only typed
+finite price<=0 failures are pruned; all attempts/reasons remain retained.
+Defaults, scientific selection, accounting and the exact native005artifact are
+unchanged. No retrospective Mode5 result is relabeled causal or independent OOS.
+The [final admission report](FINAL_STUDY_ADMISSION_REPORT.md) supersedes old
+stale-risk timing/output forecasts; old failures/receipts stay unchanged.

@@ -118,3 +118,22 @@ def test_future_price_mutation_preserves_earlier_mature_pool_snapshot_and_decisi
         assert left["tasks"][i].candidates == right["tasks"][i].candidates
     # A mutation in permitted later facts must actually change financial data.
     assert not np.array_equal(original.score.nav, changed.score.nav)
+
+
+def test_shared_study_report_reads_actual_mature_native_evidence(runs, tmp_path):
+    import json
+    from tools.q121_runtime.wfo163_study import ArchivedHistory
+    from tools.q121_runtime.wfo163_study_archive import StudyEvidenceArchive
+    from tools.q121_runtime.wfo163_study_reporting import report_mode4
+    archive = StudyEvidenceArchive(tmp_path/"evidence", maximum_bytes=4*1024**2, codec="xz")
+    history = ArchivedHistory(archive, tmp_path)
+    revision = runs["active"][1].metadata["walk_forward"]["meta_selection"]["observed_revisions"][0]
+    history.append(revision)
+    assert archive.read("revision:"+revision.revision_id).row_count > 0
+    assert json.loads((tmp_path/"origin-00.json").read_text())["revision_id"] == revision.revision_id
+    support = report_mode4(runs["active"][1], tmp_path)
+    detail = json.loads((tmp_path/"decision-report.json").read_text())
+    assert support["learned_origins"] > 0 and support["minimum_actual_matured_before_fit"] >= 12
+    assert detail["payload"]["rows"]
+    assert (tmp_path/"decision-report.md").stat().st_size > 0
+    assert support["uncertainty"] == "NOT_ESTIMATED_NO_REGISTERED_CI_PROTOCOL"
