@@ -61,13 +61,21 @@ def test_first_day_loss_not_dropped_and_interest_not_external_capital():
     assert score.total_return == pytest.approx(-0.01)
 
 
-def test_attached_deposit_fee_is_blocked_not_zero_or_capital_return():
+@pytest.mark.parametrize("fee", [1, -1])
+def test_attached_deposit_fee_and_rebate_are_investment_return_once(fee):
     value = request(operations=(FinancialOperation(1, 11, "capital", (-1, 0, 0, 100),
+        DAY//2, DAY//2, fees=((0, fee, 99),)),))
+    result, score = execute(value)
+    assert result.nav == 1100-fee and score.status is FinancialWfoStatus.VALID
+    np.testing.assert_allclose(score.returns, [-fee/1100., 0.], atol=2e-16)
+
+
+def test_withdrawal_fee_is_paid_after_units_redeemed():
+    value = request(operations=(FinancialOperation(1, 11, "capital", (0, -1, 0, 100),
         DAY//2, DAY//2, fees=((0, 1, 99),)),))
     result, score = execute(value)
-    assert result.nav == 1099
-    assert score.reason == "UNSUPPORTED_WITH_ATTACHED_FLOW_FEES"
-    assert score.raw_sharpe is None and np.isnan(score.returns).all()
+    assert result.nav == 899 and score.status is FinancialWfoStatus.VALID
+    np.testing.assert_allclose(score.returns, [-1/900., 0.], atol=2e-16)
 
 
 def test_nonpositive_native_nav_is_retained_not_a_finite_meta_label():

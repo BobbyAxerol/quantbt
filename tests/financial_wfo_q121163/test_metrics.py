@@ -187,16 +187,30 @@ def test_ordered_same_time_capital_changes_are_not_net_aggregated():
 
 
 @pytest.mark.parametrize("fee", [(0, 10, 7), (0, -10, 7), (1, 10, 7)])
-def test_attached_flow_fee_count_blocks_even_when_currency_index_is_zero(fee):
+def test_attached_flow_fee_and_rebate_use_post_capital_units(fee):
     currencies = (FinancialCurrency("1"), FinancialCurrency("0.01"))
-    request, result = _capital(fees=(fee,), post=150.0, close=165.0,
+    cost = fee[1] * (1.0 if fee[0] == 0 else 0.02)
+    post, close = 160.0-cost, (160.0-cost)*1.1
+    request, result = _capital(fees=(fee,), post=post, close=close,
         currencies=currencies, fx=(FinancialPrice(1.0, 0, 0), FinancialPrice(2.0, 0, 0)))
+    b = result.observation_history.buffers
+    n = len(b["nav"])
+    for name in ("price_keys", "price_clocks", "price_revisions", "price_values"):
+        b[name] = np.repeat(b[name], 2, axis=0)
+    b["price_offsets"] = np.arange(n+1, dtype=np.int64)*2
+    b["price_keys"][1::2, 1] = 1
+    b["price_values"][1::2] = 2.0
     score = _score(result, request)
-    assert score.status is Status.UNSUPPORTED_WITH_ATTACHED_FLOW_FEES
-    assert score.reason == "UNSUPPORTED_WITH_ATTACHED_FLOW_FEES"
-    assert np.isnan(score.returns).all()
+    assert score.status is Status.VALID
+    np.testing.assert_allclose(score.returns, (close*110/160/100-1, 0.), atol=2e-15)
+    np.testing.assert_equal(score.physical_nav, (100.0, 110.0, post, close, close, close))
+
+
+def test_attached_fee_does_not_waive_unexplained_post_flow_loss():
+    request, result = _capital(fees=((0, 1, 7),), post=150.0)
+    score = _score(result, request)
+    assert score.status is Status.INVALID and score.reason == "FLOW_FEE_RECONCILIATION_FAILED"
     assert score.raw_sharpe is None
-    np.testing.assert_equal(score.physical_nav, (100.0, 110.0, 150.0, 165.0, 165.0, 165.0))
 
 
 def test_zero_fee_in_other_currency_does_not_block_capital():

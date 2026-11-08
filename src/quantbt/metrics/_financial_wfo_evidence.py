@@ -224,6 +224,32 @@ def _same_prices(b, before, after):
         fail("prices", "a capital boundary changed valuation witnesses")
 
 
+def _capital_fee(b, row, operation, request):
+    total, seen = 0.0, set()
+    for fee in operation.fees:
+        if (type(fee) is not tuple or len(fee) != 3
+                or any(type(v) is not int for v in fee)):
+            fail("capital_fees", "expected currency/count/source identity tuples")
+        currency, count, source = fee
+        if not 0 <= currency < len(request.currencies) or source < 0 or source in seen:
+            fail("capital_fees", "invalid currency or duplicate fee source")
+        seen.add(source)
+        if count == 0:
+            continue
+        try:
+            quantum = Decimal(request.currencies[currency].quantum)
+            if not quantum.is_finite() or quantum <= 0:
+                raise ValueError("invalid fee quantum")
+            total += float(quantum * count) * _fx(b, row, currency, request.reporting_currency)
+        except (InvalidOperation, ValueError, OverflowError) as error:
+            if isinstance(error, MissingEvidence):
+                raise
+            fail("capital_fees", f"invalid exact fee amount: {error}")
+    if not math.isfinite(total):
+        raise MissingEvidence("FLOW_FEE_NUMERIC_DOMAIN")
+    return total
+
+
 def capital_boundaries(evidence, request):
     b, flows = evidence.buffers, evidence.flows
     operations = {}
@@ -263,8 +289,6 @@ def capital_boundaries(evidence, request):
             fail("capital_flows", "capital operation identity/source/clock binding failed")
         if evidence.reason(before) or evidence.reason(after):
             raise MissingEvidence("INVALID_FLOW_BOUNDARY_VALUATION")
-        if any(fee[1] != 0 for fee in op.fees):
-            raise MissingEvidence("UNSUPPORTED_WITH_ATTACHED_FLOW_FEES")
         _same_prices(b, before, after)
         fx = _fx(b, before, currency, request.reporting_currency)
         if fx != _fx(b, after, currency, request.reporting_currency):
@@ -279,7 +303,18 @@ def capital_boundaries(evidence, request):
         if not math.isfinite(amount) or amount <= 0:
             raise MissingEvidence("FLOW_NUMERIC_DOMAIN")
         external = amount if source == -1 else -amount if destination == -1 else 0.0
-        pairs[after] = ExactBoundary(float(b["nav"][before]), float(b["nav"][after]), external)
+        pre, post = float(b["nav"][before]), float(b["nav"][after])
+        fee = _capital_fee(b, before, op, request)
+        if fee == 0:
+            pairs[after] = (ExactBoundary(pre, post, external),)
+        else:
+            capital_nav = pre + external
+            if not math.isfinite(capital_nav) or not math.isclose(post, capital_nav-fee, rel_tol=1e-12, abs_tol=0.):
+                raise MissingEvidence("FLOW_FEE_RECONCILIATION_FAILED")
+            # Native stages capital first, then fees. Only unitization uses the
+            # known capital component; physical marks remain native pre/post.
+            pairs[after] = (ExactBoundary(pre, capital_nav, external),
+                ExactBoundary(capital_nav, post, 0.0, investment_event=True))
     posts = set(map(int, np.flatnonzero(b["kinds"] == 3)))
     if posts != set(pairs) or used_ids != set(range(len(flows))):
         raise MissingEvidence("MISSING_EXACT_CAPITAL_FLOW_BOUNDARIES")

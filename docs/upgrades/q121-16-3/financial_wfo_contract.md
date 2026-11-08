@@ -42,6 +42,17 @@ not external capital only when their full within-scope linkage is established.
 Investment fees/funding/interest remain returns, not capital injections. Missing
 flow information blocks exact measurement; Modified Dietz is not introduced.
 
+For attached capital fees/rebates, the existing native authority stages capital
+before `stage_fees` in the same atomic operation. At unchanged boundary prices,
+reconcile `post_NAV = pre_NAV + external_flow - scoped_net_fee`. Issue/redeem
+units at pre-flow NAV using the known capital leg; then retain the native net
+post-operation NAV as investment economics. Reuse the existing exact-boundary
+unitizer for these ordered components. This does not create an execution mark
+or subtract fees a second time. Unknown fee currency/FX, unmatched costs,
+source corrections or invalid capital continuation block exact measurement.
+The initial fee-blocking proof remains a historical receipt, not a new PASS
+for fee-bearing flows until the added independent controls are run.
+
 Bankruptcy/nonpositive NAV is retained as an adverse financial fact. No
 continuation through an invalid capital denominator, artificial zero label,
 log/CAGR on nonpositive capital, or removal of the bad outcome. Insufficient

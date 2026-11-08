@@ -156,7 +156,7 @@ def financial_wfo_request_identity(request):
 def _source_identity(evidence, request_fingerprint, times, opening):
     return identity(dict(metric=METRIC_IDENTITY, request=request_fingerprint,
         opening_at_ns=opening, annual_periods=365, risk_free_per_period=0,
-        variance_ddof=1, flow_policy="net_mtm_twr_v1_exact_fee_free_capital",
+        variance_ddof=1, flow_policy="net_mtm_twr_v1_reconciled_postcapital_fees",
         complete=evidence.complete, issues=evidence.issues), times, evidence.flows,
         *evidence.buffers.values())
 
@@ -222,8 +222,8 @@ def _periods(evidence, selected, boundaries):
             if invalid is not None:
                 break
             if row in boundaries:
-                exact.append(boundaries[row])
-                if boundaries[row].pre_nav <= 0 or boundaries[row].post_nav <= 0:
+                exact.extend(boundaries[row])
+                if any(item.pre_nav <= 0 or item.post_nav <= 0 for item in boundaries[row]):
                     closing = boundaries[row].post_nav
                     break
             elif b["nav"][row] <= 0 and b["kinds"][row] != 2:
@@ -282,7 +282,7 @@ def score_financial_wfo(result, request, expected_grid_times_ns, opening_at_ns):
 
     Daily endpoints are consecutive UTC midnights, starting one complete day
     after the separately observed opening. Native capital rows must be bound
-    to exact adjacent pre/post snapshots and their fee-free source operations.
+    to exact adjacent pre/post snapshots and reconciled source operations/fees.
     Missing economic evidence yields typed INVALID; malformed evidence raises
     ContractError. No external-flow or post-bankruptcy return is invented.
     """
