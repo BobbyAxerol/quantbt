@@ -81,8 +81,7 @@ impl CarrySessionV1 {
         }
         self.preflight_algorithm_reports(cause, &prospective, &mut next_event, &mut nodes)?;
         self.clock
-            .clone()
-            .schedule_generated_batch(ActorV1::Exchange, &nodes)
+            .preflight_generated_batch(ActorV1::Exchange, &nodes)
             .map_err(|_| FinancialErrorV1::InvalidInput("generated order causal batch"))
     }
 

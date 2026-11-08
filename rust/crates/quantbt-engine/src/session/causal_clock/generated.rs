@@ -29,6 +29,24 @@ impl CausalClock {
         self.admit(events, true)
     }
 
+    /// Immutable preflight for a financial owner before committing effects.
+    /// Publication repeats the same bounded checks on the unchanged clock.
+    pub(crate) fn preflight_generated_batch(
+        &self, by: ActorV1, events: &[ClockEventV1],
+    ) -> Result<(), ClockErrorV1> {
+        if events.is_empty() {
+            return Ok(());
+        }
+        for event in events {
+            self.validate_generated(by, event)?;
+        }
+        self.validate_admission_header(events, true)?;
+        if self.prepare_generated_append(events).is_some() {
+            return Ok(());
+        }
+        self.clone().admit_full(events)
+    }
+
     fn validate_generated(&self, by: ActorV1, event: &ClockEventV1) -> Result<(), ClockErrorV1> {
         if event.causes.len() > self.config.max_causes_per_event {
             return Err(ClockErrorV1::CauseCapacityExceeded(event.id));

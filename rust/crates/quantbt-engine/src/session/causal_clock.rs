@@ -14,6 +14,9 @@ use std::collections::{BTreeMap, BTreeSet};
 use quantbt_domain::ids::TimestampNs;
 
 mod generated;
+mod ready;
+mod append;
+use ready::ReadyIndex;
 
 pub const CAUSAL_CLOCK_VERSION_V1: u16 = 1;
 
@@ -266,6 +269,7 @@ pub struct CausalClock {
     actor_frontiers: [Option<ClockInstantV1>; 3],
     actor_knowledge_watermarks: [usize; 3],
     dispatched_count: usize,
+    index: ReadyIndex,
 }
 
 impl CausalClock {
@@ -284,6 +288,7 @@ impl CausalClock {
             actor_frontiers: [None; 3],
             actor_knowledge_watermarks: [0; 3],
             dispatched_count: 0,
+            index: ReadyIndex::default(),
         })
     }
 
@@ -303,6 +308,7 @@ impl CausalClock {
         self.actor_frontiers = [None; 3];
         self.actor_knowledge_watermarks = [0; 3];
         self.dispatched_count = 0;
+        self.index = ReadyIndex::default();
     }
 
     pub fn pending_len(&self) -> usize {
@@ -359,37 +365,18 @@ impl CausalClock {
         Ok(())
     }
 
-    /// Dispatch metadata only. A bounded ready-set scan chooses logical time,
+    /// Dispatch metadata only. A dependency-ready index chooses logical time,
     /// policy phase, numeric source ID/sequence, then semantic event ID. Source
     /// sequence and explicit causes are eligibility constraints, not tie keys.
     pub fn pop_next(&mut self) -> Result<Option<ClockEventV1>, ClockErrorV1> {
         #[cfg(feature = "runtime-profiling")]
         let _profile = crate::runtime_profile::Span::new("clock.pop", self.entries.len());
         let cutoff = self.sealed_through.ok_or(ClockErrorV1::UnsealedClock)?;
-        let next = self
-            .entries
-            .values()
-            .filter(|entry| {
-                !entry.dispatched
-                    && entry.event.at.ts <= cutoff
-                    && entry
-                        .predecessors
-                        .iter()
-                        .all(|id| self.entries[id].dispatched)
-            })
-            .min_by_key(|entry| {
-                let event = &entry.event;
-                (
-                    event.at,
-                    entry.priority,
-                    event.source,
-                    event.source_sequence,
-                    event.id,
-                )
-            })
-            .map(|entry| entry.event.clone());
+        let next = self.index.ready.first()
+            .filter(|key| key.0.ts <= cutoff)
+            .map(|key| self.entries[&key.4].event.clone());
         let Some(event) = next else {
-            if self
+            if self.pending_len() != 0 && self
                 .entries
                 .values()
                 .any(|entry| !entry.dispatched && entry.event.at.ts <= cutoff)
@@ -411,10 +398,22 @@ impl CausalClock {
         self.last = Some(event.at);
         self.actor_frontiers[event.actor.index()] = Some(event.at);
         self.actor_knowledge_watermarks[event.actor.index()] = self.dispatched_count;
+        self.index.dispatched(&self.entries, event.id);
         Ok(Some(event))
     }
 
     fn admit(&mut self, events: &[ClockEventV1], generated: bool) -> Result<(), ClockErrorV1> {
+        self.validate_admission_header(events, generated)?;
+        if generated {
+            if let Some(plan) = self.prepare_generated_append(events) {
+                self.apply_generated_append(plan);
+                return Ok(());
+            }
+        }
+        self.admit_full(events)
+    }
+
+    fn validate_admission_header(&self, events: &[ClockEventV1], generated: bool) -> Result<(), ClockErrorV1> {
         if events.len() > self.config.max_events.saturating_sub(self.entries.len()) {
             return Err(ClockErrorV1::CapacityExceeded);
         }
@@ -446,6 +445,10 @@ impl CausalClock {
                 return Err(ClockErrorV1::SealedInput(event.id));
             }
         }
+        Ok(())
+    }
+
+    fn admit_full(&mut self, events: &[ClockEventV1]) -> Result<(), ClockErrorV1> {
         // Stage bounded clock metadata only. Rebuild and validate source edges
         // before publication, including edges involving already-dispatched rows.
         let mut staged = {
@@ -469,6 +472,7 @@ impl CausalClock {
             );
         }
         staged.validate_graph()?;
+        staged.index = ReadyIndex::from_entries(&staged.entries);
         *self = staged;
         Ok(())
     }
@@ -561,3 +565,7 @@ impl CausalClock {
 #[cfg(test)]
 #[path = "causal_clock_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "causal_clock/differential_tests.rs"]
+mod differential_tests;
