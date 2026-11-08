@@ -78,6 +78,9 @@ only actual excess short; keep a latched exit until both executable legs are
 flat, retry residual at later available action frontiers, no assumed fill or
 silent market order. IOC/zero-latency and single-attempt frontier guards remain.
 No core/range/fee/sampler/Ridge change. Dust below the declared lot stays owned.
+The corrected public recipe/provider and explicit strategy version use
+`q121-public-carry-actual-exit-v2`; old strategy/history identities are not
+silently compatible. This is not a core/native package version change.
 
 Old carry pilot/timing receipts are historical, not current-source evidence.
 Measure its three first-fold controls again after the fix; reuse only unchanged

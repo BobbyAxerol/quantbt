@@ -11,6 +11,7 @@ from ._q121_carry_inputs import CarryFacts,make_request
 from ._q121_carry_policy import CarryPolicy,DAY,HOUR,validate_params
 
 PARAM_RANGES = {"funding_lookback":(3,60,3),"entry_bps":(0.,2.,.1)}
+RECIPE_ID = "q121-public-carry-actual-exit-v2"
 
 
 def make_provider(facts):
@@ -27,12 +28,14 @@ def make_provider(facts):
         request = make_request(facts,value)
         return FinancialWfoExecutionV1(request=request,
             strategy_factory=lambda:CarryPolicy(facts,value.policies))
-    return FinancialWfoProviderV1(provider_id="q121-public-carry-v1",
+    return FinancialWfoProviderV1(provider_id=RECIPE_ID,
         economics_id=financial_wfo_economics_identity(reference),build=build)
 
 
 def make_strategy(provider):
     class PublicCarry:
+        strategy_version = RECIPE_ID
+
         def build_signal(self,*,data,params,train_index,test_index,fold):
             return FinancialWfoWindowV1(route="event_driven",index=test_index,provider=provider,
                 params=params,interval_ns=HOUR,source_signature=market_signature(data,test_index))

@@ -146,3 +146,15 @@ def test_independent_net_and_half_even_quantum_oracle():
     assert count(Decimal("0.000000005")) == 0
     assert count(Decimal("0.000000015")) == 2
     assert count(Decimal("-0.000000015")) == -2
+
+
+def test_corrected_recipe_has_an_explicit_new_history_identity(monkeypatch):
+    from examples.q121_public_carry import RECIPE_ID, make_strategy
+    from quantbt.core.wfo_contracts import strategy_fingerprint
+    provider = make_provider(facts())
+    strategy = make_strategy(provider)
+    current = strategy_fingerprint(strategy)
+    assert provider.provider_id == strategy.strategy_version == RECIPE_ID
+    assert RECIPE_ID != "q121-public-carry-v1"
+    monkeypatch.setattr(strategy, "strategy_version", "q121-public-carry-v1")
+    assert strategy_fingerprint(strategy) != current

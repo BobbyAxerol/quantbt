@@ -6,6 +6,8 @@ handling, with owner approval. Later native exit tests also establish that the
 configured order-risk snapshot becomes stale: NAV mark/FX streams do not replace
 that separately declared initial frame. No real-data age limit is relaxed.
 The required risk-observation integration is not qualified by the old pilot.
+Corrected sample identity: `q121-public-carry-actual-exit-v2`, also an explicit
+strategy version. Do not import old `q121-public-carry-v1` history as compatible.
 The [fixed-pilot result](SCHEDULER_TRANSACTION_REPORT.md) retains one valid and
 two zero-variance controls; it does not certify adequate strategy activity,
 alpha edge or a long WFO study. No native profile promotion is made here.
