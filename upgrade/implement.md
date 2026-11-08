@@ -14,17 +14,21 @@ studies. See [registration](../docs/upgrades/q121-16-3/registration.md),
 [contract](../docs/upgrades/q121-16-3/financial_wfo_contract.md) and
 [qualification map](../docs/upgrades/q121-16-3/qualification_map.md).
 The [integration progress](../docs/upgrades/q121-16-3/INTEGRATION_PROGRESS.md)
-records515current-source Python tests PASS;382unchanged Rust engine unit tests
-are reused from the scheduler round, not rebuilt or added to a unique total.
-The local financial work/output forecast is NOT_ADMITTED: the corrected public
-carry sample needs explicit fresh order-risk observations, and the conservative
-output/command forecast does not fit the current approved limits. Independent
-first-control fill/fee/funding/posting reconciliation matches all730daily NAVs
-with zero difference. See the [current admission report](../docs/upgrades/q121-16-3/QUEUE_OUTPUT_ADMISSION_REPORT.md).
+records 1,389 final-source Python tests and 388 Rust engine unit tests PASS,
+separate overlapping layers rather than a phase-wide unique total. The approved
+[risk-observation integration](../docs/upgrades/q121-16-3/RISK_OBSERVATIONS_REPORT.md)
+closes the stale order-risk blocker via explicit committed-price opt-in without
+changing source age/margin/profile rules. Exact non-profiling candidate 005 is
+source/build/wheel-bound. Six real controls include full-development activity;
+independent actual-fill/funding/realized-close accounting matches all 730 daily
+NAVs within 1e-8 (maximum error about 1.09e-11, integer counts exact). Long work/
+output/command admission is still NOT_ADMITTED; no optimizer has run. The earlier
+[admission report](../docs/upgrades/q121-16-3/QUEUE_OUTPUT_ADMISSION_REPORT.md)
+retains its original old-profile measurements/failures, not current economics.
 The earlier scheduler round retains exact old/new native-output/score parity
 across all retentions, not a
-phase-wide unique-test sum. The non-profiling local native candidate004is
-source/build/wheel-bound. The [scheduler result](../docs/upgrades/q121-16-3/SCHEDULER_TRANSACTION_REPORT.md)
+phase-wide unique-test sum. Its non-profiling candidate004 remains historical.
+The [scheduler result](../docs/upgrades/q121-16-3/SCHEDULER_TRANSACTION_REPORT.md)
 records matched30D/90Dp50of1.337to0.199s/15.849to0.648s; these are bounded
 controls, not a full-WFO speedup claim. At that original source, three730Dcarry
 controls finish in22.43s total under the unchanged300s guard; two remain explicitly
@@ -43628,6 +43632,37 @@ checks 148 host PIDs and 5,118 protected files with no mismatch, removes only
 inactive native/test/JIT staging and recovers 5,251,072 bytes immediately.
 Artifacts, source/data and every failed receipt remain; no environment or service
 is removed. Cleanup PASS does not change economic admission or phase status.
+
+**Owner-Approved Risk-Observation Continuation:** after the queue admission
+report, the owner approves an explicit opt-in/versioned integration of committed
+available risk prices and native proof, not the long optimizer. The
+[frozen amendment](../docs/upgrades/q121-16-3/risk_observation_registration.md)
+keeps original age/margin/profile clocks, rejects future/missing/numeraire or
+unsupported combinations, and requires a new exact candidate005 plus rollback,
+accounting and compatibility tests. No automatic freshness extension, old-history
+reuse, later subphase, CI or publication is approved. Initial status: IN_PROGRESS.
+
+**Risk-Observation Result:** bounded local integration PASS in `f41347d`, not
+parent phase completion or long-study admission. The typed optional plan keeps
+fixed-frame defaults, uses only committed prices, clamps age to the initial and
+source limits, preserves risk rules and rejects unsupported numeraires/products/
+advanced inputs. The sample is versioned `q121-public-carry-committed-risk-v3`;
+old histories are not reused. Native 005 has exact source/build/wheel binding.
+`risk-observations-rust-01`: 388 PASS. Final
+`risk-observations-public-regression-02`: 1,389 PASS / 42.18s pytest;
+architecture PASS shares final pins
+`cfddfce393d378c365079365177da2f6d3cc176b677e12cb2163d05f1f823857`.
+Six real controls complete in 58.76s wrapper, including first-IS 54 fills and
+full-development 270 fills. The actual-fill oracle now covers realized closes,
+quote fees/funding and 730 daily wallets/positions/NAVs; integer counts exact,
+maximum NAV error 1.0913936421275139e-11 under the registered 1e-8 quantum bound.
+Two fixture/planning harness failures remain FAIL_RETAINED, not native failures
+or altered scientific gates. See [complete scope/result](../docs/upgrades/q121-16-3/RISK_OBSERVATIONS_REPORT.md).
+[Host cleanup](../docs/maintenance/Q121_16_3_RISK_OBSERVATIONS_CLEANUP.md)
+checks 147 PIDs / 5,199 protected files, zero mismatches; immediate recovery
+227,516,416 bytes, retained 29.32 MiB. Artifacts/data/all receipts remain; no
+service/environment removed. Long output/command budgets, mature real studies,
+remaining parent qualification and16.4..16.8/CI/publication remain open/unstarted.
 
 <a id="q121-16-4"></a>
 #### Phase Q121-16.4 - Economic Family Campaigns And Public Alpha Real-Market Acceptance

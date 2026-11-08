@@ -1,12 +1,21 @@
 # Public P-CARRY Recipe Registration
 
-Status: **OWNER_APPROVED_EXIT_CORRECTION / LONG_ECONOMICS_BLOCKED_BY_RISK_OBSERVATIONS**.
+Status: **COMMITTED_RISK_INTEGRATION_LOCAL_PASS / LONG_QUEUE_NOT_ADMITTED**.
+The owner-approved [risk-observation contract](order_risk_observations_contract.md)
+now uses committed source prices under the original 8-hour age budget. Its
+[native/public proof](RISK_OBSERVATIONS_REPORT.md) has six real fixed controls,
+including active full development and independent actual-fill accounting.
+Current recipe/provider/strategy identity is `q121-public-carry-committed-risk-v3`;
+old v1/v2 histories are not silently compatible. Output/time and full-study
+support gates remain open. No venue-calibration or economic-superiority claim.
+
+Historical admission context:
 The queue admission round found and corrected the sample exit's actual-fill
 handling, with owner approval. Later native exit tests also establish that the
 configured order-risk snapshot becomes stale: NAV mark/FX streams do not replace
 that separately declared initial frame. No real-data age limit is relaxed.
 The required risk-observation integration is not qualified by the old pilot.
-Corrected sample identity: `q121-public-carry-actual-exit-v2`, also an explicit
+Earlier corrected sample identity: `q121-public-carry-actual-exit-v2`, also an explicit
 strategy version. Do not import old `q121-public-carry-v1` history as compatible.
 The [fixed-pilot result](SCHEDULER_TRANSACTION_REPORT.md) retains one valid and
 two zero-variance controls; it does not certify adequate strategy activity,
@@ -69,8 +78,10 @@ perpetual marks refresh at funding/daily checkpoints and action opens. Declared
 maximum age is8hours; missing observations do not reset that clock. A required
 daily close must have an actual source candle, even if an older native FX is
 not yet stale. Cash numeraire identity1 is not a cross-currency FX assumption.
-Gross risk uses100% initial/0.5% maintenance rates in the existing native fixed
-completion-envelope preflight. This is not a continuous venue margin/liquidation
+Gross risk uses100% initial/0.5% maintenance rates in the existing native
+completion-envelope preflight, with explicit committed-price opt-in for this
+sample. Risk rules/profile clocks and initial per-slot age budgets do not refresh.
+This is not a continuous venue margin/liquidation
 engine, a loan facility or a claim of observed funding mark prices.
 
 The exact terminal May1boundary is outside the existing half-open funding pack.

@@ -1,6 +1,10 @@
 # Queue, Output And Economic Admission
 
 Status: **FORECAST_RECONCILED / CARRY_ECONOMICS_NOT_ADMITTED**.
+This is the historical pre-integration round. The subsequently owner-approved
+[risk-observation integration](RISK_OBSERVATIONS_REPORT.md) closes its stale-risk
+blocker within the bounded contract; output/command and long-study gates remain
+open. Keep the original measurements and failures below as historical evidence.
 This is a local Q121-16.3 continuation, not phase completion or release approval.
 Follow the [registration](queue_output_admission_registration.md) and
 [unchanged study protocol](public_study_protocol.md). No optimizer was started.

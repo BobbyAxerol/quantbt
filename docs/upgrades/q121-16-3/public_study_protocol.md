@@ -67,11 +67,17 @@ No fetching occurs inside a candidate/scorer loop. W3 remains reset-flat.
   not itself admit a long queue: retained-output/work forecasts and activity
   support remain required. No full-WFO runtime/economic result is inferred.
 - Long study/Mode5control: NOT_STARTED.
-- Current [queue/output admission](QUEUE_OUTPUT_ADMISSION_REPORT.md): NOT_ADMITTED.
+- Historical [queue/output admission](QUEUE_OUTPUT_ADMISSION_REPORT.md): NOT_ADMITTED.
   Owner-approved actual-fill exit/retry correction has a new explicit strategy/
   provider identity, so old history cannot silently transfer. Real8hrisk snapshot
   expires separately from NAV observations; no larger age limit is authorized.
   Independent original730Daccounting matches all daily NAVs, but that does not
   qualify later trading or the zero-fill full-development control. Correct
   risk-observation support and full output/timeout admission precede long work.
+- Current [risk-observation integration](RISK_OBSERVATIONS_REPORT.md): bounded
+  local PASS with explicit v3 identity, unchanged 8-hour source-age gate and new
+  native candidate 005. Six real fixed controls include actual late trading,
+  full-development activity and independently reconciled first-IS accounting.
+  The old stale-risk blocker is closed in this contract; long output/command,
+  mature empirical support and final-source phase qualification remain open.
 - Current technical witness index: [integration progress](INTEGRATION_PROGRESS.md).

@@ -7,7 +7,15 @@ failed runs. It is not a financial, empirical, remote or release certificate.
 The [unified plan](../upgrade/implement.md#mandatory-buildtest-cleanup-gate) and
 [workspace rules](../AGENTS.md#build-and-test-cleanup) govern this procedure.
 
-Latest local financial-WFO queue/output admission round:
+Latest local financial-WFO risk-observation round:
+[Q121-16.3 risk-observation cleanup](maintenance/Q121_16_3_RISK_OBSERVATIONS_CLEANUP.md)
+checks 147 host PIDs and 5,199 protected files with no mismatch, removes only
+inactive registered build/import/test/JIT scratch and recovers 227,516,416 bytes
+(216.98 MiB) immediately. Retained lane is 29.32 MiB; artifacts, source/data and
+every failed/passing receipt remain. No environment or service is removed.
+Bounded risk integration passes; long queue and parent phase gates stay open.
+
+Earlier local financial-WFO queue/output admission round:
 [Q121-16.3 queue admission cleanup](maintenance/Q121_16_3_QUEUE_ADMISSION_CLEANUP.md)
 checks 148 host PIDs and 5,118 protected files, removes only inactive native
 staging/test/JIT scratch and recovers 5,251,072 bytes (5.01 MiB) immediately.

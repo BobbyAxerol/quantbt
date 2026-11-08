@@ -4,11 +4,13 @@ Status2026-11-08 (Asia/Saigon): **PARTIAL_LOCAL / PHASE_GATE_OPEN**. This is an 
 receipt index, not the final phase certificate or a production support claim.
 Only Q121-16.3is authorized. No CI, push, release, publication or16.4activation.
 
-Latest [queue/output admission](QUEUE_OUTPUT_ADMISSION_REPORT.md):
-**NOT_ADMITTED**. Public exit feedback is corrected/versioned, but the real
-order-risk snapshot expires independently of NAV mark/FX updates. Original
-730Daccounting reconciles exactly; that does not qualify a strategy unable to
-exit/re-enter under the stale-risk profile. Output/timeout budgets are also open.
+Latest [risk-observation integration](RISK_OBSERVATIONS_REPORT.md): bounded
+**LOCAL_PASS**, exact candidate 005, 388 Rust / 1,389 final Python tests PASS.
+Explicit committed-price opt-in closes the stale-risk integration blocker;
+original 8-hour maximum age and margin/profile rules remain. Six real controls
+include full-development activity and independently reconciled realized-close
+accounting. Historical [queue/output admission](QUEUE_OUTPUT_ADMISSION_REPORT.md)
+stays retained; long command/output and parent empirical gates remain open.
 
 ## Current Scope
 
@@ -86,6 +88,12 @@ bind the current non-profiling candidate004; candidate002/003remain historical.
 | `queue-output-fixed-controls-02` |Bounded command PASS, admission NOT_ADMITTED |112source/preparation windows,24actual real-data controls; zero optimizer attempts. Independent730Dcash/funding/NAV bridge diff0. |
 | `queue-output-reconcile-01` |Reconciliation PASS, admission NOT_ADMITTED |Original receipt/log custody and complete work/storage forecast; no old measurement rewritten or output discarded. |
 | `queue-source-python-regression-02` |515PASS,37.56s pytest |Current corrected/versioned sample source with unchanged Rust candidate004; includes history-identity, exit and forecast controls. |
+| `risk-observations-rust-01` |388PASS |Current Rust engine, including opt-in repricing/age/rule/missing/future/checkpoint/rollback cases. |
+| `risk-observations-native-build-01` / `risk-observations-candidate-01` |Build/binding PASS |New non-profiling source-bound 005, offline, primary environment unchanged. |
+| `risk-observations-fx-oracle-02` |158PASS |Source-accurate actual-fill oracle and required-FX/strict transport tests; earlier fixture failure retained. |
+| `risk-observations-real-fixed-02` |Six bounded real controls PASS |Full-development 270 fills; first IS 54 fills and all 730 daily NAVs reconcile within original quantum; no optimizer. |
+| `risk-observations-public-regression-02` |1389PASS,42.18s pytest |Final financial WFO/carry/packages/orders/strict transport/observation/tool source, exact 005; no phase-wide count sum. |
+| `risk-observations-architecture-01` |Architecture PASS |Same final source pins; no threshold increase. |
 
 The initial hybrid snapshot ordering failure and initial public-dispatch/test
 fixture failures remain `FAIL_RETAINED`. Passing successors do not rewrite them.
@@ -115,9 +123,8 @@ implicit stablecoin peg or forward-filled financial valuation is authorized.
 
 ## Still Open Before Q121-16.3 Exit
 
-- Explicit fresh order-risk observation integration before P-CARRY economics;
-  current configured risk snapshot is not automatically refreshed by NAV prices.
-  Source clocks/staleness and old fixed-frame behavior must stay explicit.
+- Registered real-study/mature support and complete final-source qualification;
+  the new bounded committed-risk proof does not itself complete those studies.
 - Complete lossless writer/output and command-time admission within approved
   limits, or owner-approved amendments. Current64MiB/900s limits are not raised.
 - Remaining mature mutation axes and real-study support; the synthetic mature
