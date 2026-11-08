@@ -21,7 +21,8 @@ def market():
     return pd.DataFrame({"close": 100.+np.arange(len(index)) % 7}, index=index)
 
 
-def execute(mode, frame, *, history=None, split="2021-03-01T01:00Z"):
+def execute(mode, frame, *, history=None, split="2021-03-01T01:00Z",
+            clock=None, financial_provider=None):
     def prepare(value):
         request = build(value).request
         operations = []
@@ -36,7 +37,7 @@ def execute(mode, frame, *, history=None, split="2021-03-01T01:00Z"):
                         "accrue_receivable" if amount > 0 else "accrue_interest", (0,0,abs(amount)),
                         at-HOUR, at-HOUR))
         return FinancialWfoExecutionV1(request=replace(request, operations=tuple(operations)))
-    owner = replace(provider(), build=prepare)
+    owner = replace(provider(), build=prepare) if financial_provider is None else financial_provider
     class DeclaredFacts:
         def build_signal(self, *, data, params, train_index, test_index, fold):
             return FinancialWfoWindowV1(route="event_driven", index=test_index, provider=owner,
@@ -56,7 +57,7 @@ def execute(mode, frame, *, history=None, split="2021-03-01T01:00Z"):
         optuna_trials=8, random_seed=731, optimization_config=options)
     context = MetaHistoryContext(MetaHistory() if history is None else history,
         "q121163-synthetic", "DECLARED-INCOME", "1h", "mature-v1",
-        clock=lambda fold, stage, elapsed: fold.train_index[-1]+pd.Timedelta(
+        clock=clock if clock is not None else lambda fold, stage, elapsed: fold.train_index[-1]+pd.Timedelta(
             seconds={"search":10,"fit":20,"seal":30}[stage]))
     result = endpoint.backtest(data=frame, param_ranges={"scale":(1,3)},
         **({"meta_history":context} if mode != "off" else {}))
