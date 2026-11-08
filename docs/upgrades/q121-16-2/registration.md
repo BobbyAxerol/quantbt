@@ -1,7 +1,7 @@
 # Q121-16.2 Local Registration
 
 Entry commit: `751e3c2`, branch `feat/v1.2.1-economics-apf`.
-Status: **OWNER_APPROVED_LOCAL_ENTRY / CONTRACT_FREEZE_IN_PROGRESS**.
+Status: **OWNER_APPROVED_LOCAL_CONTINUATION / CONTRACT_FROZEN**.
 Only Q121-16.2 is authorized;16.3..16.8 remain unstarted and separately gated.
 The unrelated historical owner edit in `upgrade/implement.md` is preserved.
 
@@ -18,6 +18,19 @@ actual committed native snapshots, separate pre/post external-flow snapshots,
 existing clocks and explicit missing/stale validity. Legacy remains unchanged.
 Transport/report/retention semantics were submitted separately and must be
 recorded before expected traces or related financial implementation.
+
+## Approved Continuation (2026-11-08, Asia/Saigon)
+
+Entry `16b14f1`; the owner explicitly approved the remaining four contracts:
+versioned envelope with strict unknown field/schema/capability rejection before
+mutation; recorded reports through existing dedup/cumulative/correction authority;
+requested score observations retained independently of optional audit; and
+checkpoint/reset/immutable/source-invalidation isolation without account/order/RNG
+sharing. See [transport/report contract](transport_contract.md). This supersedes
+the pending semantic-freeze label above, not the immutable NAV receipts.
+No16.3, financial WFO, durable recovery, remote or publication is authorized.
+Admission for this continuation:14,866,464,768available bytes/6,217,506free inodes.
+The existing budget is unchanged; build/test commands remain serial and offline.
 
 ## Resource Admission
 
@@ -36,7 +49,8 @@ contract/oracle outputs and compact timing/work counters. Freeze source before
 each command. Never modify an old receipt or source while a qualifier runs.
 
 Only these ignored inactive scratch children are eligible for cleanup:
-`cargo`, `native-import`, `native-import-v2`, `pytest`, `numba`, `hypothesis`, `matplotlib`.
+`cargo`, `native-import`, `native-import-v2`, `native-import-v3`, `native-import-v4`,
+`pytest`, `numba`, `hypothesis`, `matplotlib`.
 No external scratch or new full dependency environment is planned. Native wheel
 staging must verify exact artifact/import identities without site-packages edits.
 Cleanup requires host PID/cwd/fd/maps checks, the common runtime-owner lock and

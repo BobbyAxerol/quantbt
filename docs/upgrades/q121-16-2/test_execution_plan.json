@@ -2,9 +2,11 @@
   "schema": "quantbt.q121162.test_execution_plan.v1",
   "phase": "Q121-16.2",
   "entry_commit": "751e3c2",
+  "continuation_entry_commit": "16b14f1",
+  "semantic_freeze": "OWNER_APPROVED_TRANSPORT_RECORDED_RETENTION_OWNERSHIP_2026_11_08",
   "authorization": "OWNER_APPROVED_LOCAL_ONLY",
   "pair": {"core": "1.2.1", "native": "0.4.4"},
-  "internal_scratch_children": ["cargo", "native-import", "native-import-v2", "pytest", "numba", "hypothesis", "matplotlib"],
+  "internal_scratch_children": ["cargo", "native-import", "native-import-v2", "native-import-v3", "native-import-v4", "pytest", "numba", "hypothesis", "matplotlib"],
   "external_scratch": [],
   "limits": {
     "numeric_threads": 1,

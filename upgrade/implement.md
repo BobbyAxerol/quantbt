@@ -3,7 +3,7 @@
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
 **Latest authorized state - Q121-16.2:** **NAV_LOCAL_QUALIFIED /
-WHOLE_PHASE_OPEN / TRANSPORT_REPORT_SEMANTICS_PENDING**.
+WHOLE_PHASE_IN_PROGRESS / TRANSPORT_REPORT_CONTRACT_APPROVED**.
 The owner approved native observations using existing clocks, explicit opening/
 event/grid boundaries, pre/post capital snapshots and invalid NAV reasons.
 See the [registration](../docs/upgrades/q121-16-2/registration.md),
@@ -12,8 +12,9 @@ See the [registration](../docs/upgrades/q121-16-2/registration.md),
 The [NAV report](../docs/upgrades/q121-16-2/nav_report.md) records291Python and
 133Rust cases PASS, exact source/native binding, legacy/retention parity,
 checkpoint/copy/pickle/future-mutation and committed-output failure witnesses.
-The transport/recorded-report freeze is still awaiting its separate answer;
-this is not a whole-phase exit or financial-WFO promotion.16.3..16.8 and
+The owner has now approved the [transport/report contract](../docs/upgrades/q121-16-2/transport_contract.md)
+and remaining retention/ownership closure. This is not a whole-phase exit or
+financial-WFO promotion.16.3..16.8 and
 CI/push/merge/tag/publication remain unauthorized.
 
 **Historical authorized state - Q121-16.1:** **LOCAL_SCOPE_COMPLETE /
@@ -43062,7 +43063,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | Subphase | Existing owners | Specific debt / acceptance target | Status |
 |---|---|---|---|
 | [Q121-16.1](#q121-16-1) |01..16;16-W01/W04/W05 |153records reconciled to direct slices or specific downstream gates;47lock successors; optional fixtures; current projection |LOCAL_SCOPE_COMPLETE / OWNER_REVIEW_READY |
-| [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | NAV_LOCAL_QUALIFIED / TRANSPORT_REPORT_FREEZE_PENDING / WHOLE_PHASE_OPEN |
+| [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | NAV_LOCAL_QUALIFIED / TRANSPORT_REPORT_CONTRACT_APPROVED / REMAINDER_IN_PROGRESS |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | PROPOSED_NOT_STARTED |
 | [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | PROPOSED_NOT_STARTED |
 | [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | PROPOSED_NOT_STARTED |
@@ -43279,13 +43280,15 @@ WFO/platform gates stay in separately approved16.2..16.8; no new scope activated
 <a id="q121-16-2"></a>
 #### Phase Q121-16.2 - Financial Public Transport, Recorded Facts And Canonical NAV History
 
-**Status:** OWNER_APPROVED_LOCAL / NAV_LOCAL_QUALIFIED / TRANSPORT_REPORT_FREEZE_PENDING / WHOLE_PHASE_OPEN.
+**Status:** OWNER_APPROVED_LOCAL / NAV_LOCAL_QUALIFIED / TRANSPORT_REPORT_CONTRACT_APPROVED / REMAINDER_IN_PROGRESS.
 **Current Registration:** [scope/resource/cleanup](../docs/upgrades/q121-16-2/registration.md)
 and [test plan](../docs/upgrades/q121-16-2/test_execution_plan.json).
 The owner approved this subphase, then explicitly approved opt-in NAV sampling
 at opening/event/grid boundaries with actual pre/post external-flow snapshots,
-existing clocks and invalidity reasons. Transport/report/retention decisions
-are submitted for separate semantic freeze before related expected traces.
+existing clocks and invalidity reasons. On2026-11-08(Asia/Saigon), the owner
+approved the [transport/report/retention/ownership freeze](../docs/upgrades/q121-16-2/transport_contract.md)
+before related expected traces and implementation. The earlier NAV component
+receipts remain historical and unchanged.
 16.3..16.8 remain unstarted; no CI/push/publication or future-phase approval.
 **Goal:** close the input/output prerequisites that prevent broader truthful
 public financial/WFO evaluation, without a second account or per-event replay.
