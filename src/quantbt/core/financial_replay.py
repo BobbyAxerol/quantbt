@@ -141,6 +141,14 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
         raise RuntimeError("native wheel lacks compatible financial-risk schema; no silent gross fallback")
     if request.order_bundle is not None and getattr(native, "ORDER_EXECUTION_SCHEMA_VERSION", 0) != request.order_bundle.schema_version:
         raise RuntimeError("native wheel lacks compatible order-execution schema; no silent replay-only fallback")
+    if request.order_bundle is not None and request.order_bundle.risk_observation_plan is not None:
+        request.order_bundle.risk_observation_plan.validate_bundle(request.order_bundle)
+        if request.product_bundle is not None:
+            raise ValueError("committed order-risk observations v1 do not support product-managed marks")
+        if request.order_bundle.initial_risk.frame.risk_currency != request.reporting_currency:
+            raise ValueError("committed order-risk prices require the declared risk/reporting numeraire to match")
+        if getattr(native, "ORDER_RISK_OBSERVATION_SCHEMA_VERSION", 0) != 1:
+            raise RuntimeError("native wheel lacks order-risk observations v1; no stale-frame or timestamp fallback")
     if (request.order_bundle is not None and request.order_bundle.recorded_reports
             and getattr(native, "ORDER_RECORDED_REPORT_SCHEMA_VERSION", 0) != 1):
         raise RuntimeError("native wheel lacks recorded order reports v1; no synthetic fill fallback")

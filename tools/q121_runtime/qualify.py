@@ -153,13 +153,13 @@ def run(lock_fd):
     if args.phase == "q121-16-1" and (args.candidate or args.rust_only):
         raise ValueError("Q121-16.1 authorizes no native build/import staging")
     if args.phase == "q121-16-3" and (
-            args.candidate_revision not in {1, 2, 3, 4} or (args.rust_only and args.candidate)):
-        raise ValueError("Q121-16.3 admits only registered native candidates001..004")
+            args.candidate_revision not in {1, 2, 3, 4, 5} or (args.rust_only and args.candidate)):
+        raise ValueError("Q121-16.3 admits only registered native candidates001..005")
     if args.phase=="q121-03" and args.candidate_revision>3:
         raise ValueError("candidate revision not registered for Q121-03")
     if args.phase=="q121-11" and args.candidate_revision>5:
         raise ValueError("Q121-11 revisions above5 are not registered")
-    if args.phase not in {"q121-08", "q121-11"} and args.candidate_revision>4:
+    if args.phase not in {"q121-08", "q121-11", "q121-16-3"} and args.candidate_revision>4:
         raise ValueError("candidate revisions5..7 registered only for Q121-08 correctness closure")
     global LANE
     LANE = ROOT / ".maturin" / args.phase / "attempt-001"
@@ -232,7 +232,7 @@ def run(lock_fd):
                 raise ValueError("native candidate is stale for current Rust source")
             if digest(ROOT / selected["wheel"]) != selected["wheel_sha256"]:
                 raise ValueError("registered native artifact changed")
-            if args.phase == "q121-16-3" and args.candidate_revision in {3, 4}:
+            if args.phase == "q121-16-3" and args.candidate_revision in {3, 4, 5}:
                 expected_role = "PROFILING_ONLY" if args.candidate_revision == 3 else "NON_PROFILING_LOCAL_CANDIDATE"
                 if selected.get("build_role") != expected_role:
                     raise ValueError("native profile/default role changed")

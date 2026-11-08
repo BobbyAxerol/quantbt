@@ -17,9 +17,9 @@ def validate_q121163(args):
         raise ValueError("unregistered Q121-16.3 reuse source")
     if args.revision == 1 and args.reuse_q121162 and not args.build_receipt:
         return
-    if args.revision in {2, 3, 4} and not args.reuse_q121162 and args.build_receipt:
+    if args.revision in {2, 3, 4, 5} and not args.reuse_q121162 and args.build_receipt:
         return
-    raise ValueError("Q121-16.3 requires exact reuse001 or registered source-bound candidate002..004")
+    raise ValueError("Q121-16.3 requires exact reuse001 or registered source-bound candidate002..005")
 
 
 def validate_build_features(revision, command):
@@ -42,7 +42,9 @@ def main():
         raise ValueError("candidate revision not registered for Q121-03")
     if args.phase=="q121-11" and args.revision>5:
         raise ValueError("Q121-11 revisions above5 are not registered")
-    if args.phase not in {"q121-08", "q121-11"} and args.revision>4:
+    if args.phase == "q121-16-3" and args.revision > 5:
+        raise ValueError("Q121-16.3 revisions above5 are not registered")
+    if args.phase not in {"q121-08", "q121-11", "q121-16-3"} and args.revision>4:
         raise ValueError("candidate revisions5..7 registered only for Q121-08 correctness closure")
     validate_q121163(args)
     if args.reuse_q121162 and args.phase != "q121-16-3":
@@ -114,7 +116,7 @@ def main():
                   "rust_source_pins_sha256": build["source_pins_sha256"]}
     if len(wheels) != 1:
         raise ValueError("one exact freshly built native wheel required")
-    if args.phase == "q121-16-2" or (args.phase == "q121-16-3" and args.revision in {2, 3, 4}):
+    if args.phase == "q121-16-2" or (args.phase == "q121-16-3" and args.revision in {2, 3, 4, 5}):
         import qualify
         qualify.LANE = LANE
         build_path = ROOT / (args.build_receipt or "")
@@ -161,7 +163,7 @@ def main():
         "wheel_sha256": hashlib.sha256(wheels[0].read_bytes()).hexdigest(), "files": files,
         "scope": "LOCAL_SOURCE_CANDIDATE_NOT_RELEASE_VERSION_OR_WHEEL_CERTIFICATION",
         "site_packages_modified": False, "source_matched_reuse": reused}
-    if args.phase == "q121-16-3" and args.revision in {3, 4}:
+    if args.phase == "q121-16-3" and args.revision in {3, 4, 5}:
         receipt["build_role"] = "PROFILING_ONLY" if args.revision == 3 else "NON_PROFILING_LOCAL_CANDIDATE"
     if previous is not None:
         if previous != receipt:

@@ -9790,6 +9790,7 @@ fn _quantbt_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add("FINANCIAL_PRODUCT_SCHEMA_VERSION", 1u32)?;
     module.add("ORDER_EXECUTION_SCHEMA_VERSION", quantbt_engine::orders::execution_v1::ORDER_EXECUTION_SCHEMA_V1)?;
     module.add("ORDER_RECORDED_REPORT_SCHEMA_VERSION", 1u32)?;
+    module.add("ORDER_RISK_OBSERVATION_SCHEMA_VERSION", 1u32)?;
     module.add("LIQUIDITY_EXECUTION_SCHEMA_VERSION", 1u32)?;
     module.add("ORDER_ALGORITHMS_SCHEMA_VERSION", 1u32)?;
     module.add("PACKAGE_EXECUTION_SCHEMA_VERSION", 1u32)?;

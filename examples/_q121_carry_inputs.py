@@ -6,6 +6,7 @@ from quantbt.core.carry import CarryBundle, CarryEvent
 from quantbt.core.financial_observations import FinancialObservationPlan
 from quantbt.core.financial_replay import FinancialCurrency, FinancialInstrument, FinancialPrice, FinancialReplayRequest
 from quantbt.core.order_execution import OrderExecutionBundle, OrderExecutionFee, OrderExecutionInstrument, OrderExecutionOpportunity, OrderExecutionProfile
+from quantbt.core.order_risk_observations import OrderRiskObservationPlan
 from quantbt.core.risk import CollateralSchedule, CollateralTier, MarginParameters, RiskFrame, RiskProfile, RiskRequest
 
 from ._q121_carry_policy import DAY,HOUR
@@ -121,6 +122,7 @@ def make_request(facts, value):
         sorted(events,key=lambda row:(row.available_at,row.event_id))))
     bundle = OrderExecutionBundle(profile=profile,instruments=bindings,started_at=start,
         opportunities=tuple(opportunities),decision_times=actions,initial_risk=risk,
+        risk_observation_plan=OrderRiskObservationPlan(),
         maximum_events=100_000)
     return FinancialReplayRequest(accounts=(0,),currencies=(FinancialCurrency("0.00000001"),)*2,
         operations=(),as_of=end,reporting_currency=0,fx=fx,marks=marks,

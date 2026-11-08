@@ -89,7 +89,7 @@ def test_original_native_actual_feedback_fees_funding_and_daily_nav(retention):
     # payments of0.19992, zero basis PnL at the constant100 source prices.
     assert result.nav == pytest.approx(19998.60056,abs=1e-8,rel=0)
     assert result.native.position_lots.tolist() == [-19992]
-    assert result.metadata["risk_execution_status"] == "FIXED_COMPLETION_ENVELOPE_PREFLIGHT_ONLY"
+    assert result.metadata["risk_execution_status"] == "COMMITTED_CARRY_PRICES_COMPLETION_ENVELOPE_V1"
     assert result.metadata["financial_wfo_economics_id"] == make_provider(facts()).economics_id
     if retention == "audit":
         orders = result.native.order_execution

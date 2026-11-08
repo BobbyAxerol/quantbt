@@ -130,7 +130,7 @@ impl CarrySessionV1 {
             return Ok(());
         };
 
-        let mut request = order_risk_request(template, at)?;
+        let mut request = self.current_order_risk_request(template, at)?;
         let mut used_ids = BTreeSet::new();
         for operation in &operations {
             used_ids.insert(operation.operation_id);
@@ -279,6 +279,7 @@ fn invalid<T>(message: &'static str) -> FinancialResult<T> {
 }
 
 mod completion;
+mod observations;
 mod policy;
 mod request;
 
@@ -294,3 +295,6 @@ mod test_support;
 #[cfg(test)]
 #[path = "risk_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+mod observation_tests;

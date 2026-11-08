@@ -20,6 +20,7 @@ mod packages;
 mod parse;
 mod rules;
 mod recorded;
+mod risk_observations;
 
 use guards::{INTERNAL_SOURCE, SETUP_ID};
 use limits::Limits;
@@ -137,6 +138,11 @@ pub(crate) fn merge(
         return Err(error("unsupported schema_version"));
     }
     let limits = Limits::read(&bundle, carry.as_ref())?;
+    let risk_observations = risk_observations::source(&bundle, risk, native)?;
+    if risk_observations.is_some()
+        && optional_attr(request, "product_bundle")?.is_some_and(|v| !v.is_none()) {
+        return Err(error("committed order-risk observations do not support product-managed marks"));
+    }
     let scheduled = rows(&bundle, "scheduled_commands", limits.maximum_events)?;
     let opportunities = rows(&bundle, "opportunities", limits.maximum_events)?;
     let decisions = rows(&bundle, "decision_times", limits.maximum_events)?;
@@ -176,6 +182,7 @@ pub(crate) fn merge(
         native.operations.len(),
         carry.as_ref().map_or(0, |bundle| bundle.events.len()),
         1,
+        usize::from(risk_observations.is_some()),
         scheduled.len(),
         opportunities.len(),
         decisions.len(),
@@ -202,6 +209,11 @@ pub(crate) fn merge(
     ));
     const LIQUIDITY_SETUP_ID: u64 = SETUP_ID + (1 << 54);
     const ALGORITHM_SETUP_ID: u64 = SETUP_ID + (1 << 53);
+    const RISK_OBSERVATIONS_SETUP_ID: u64 = SETUP_ID + (1 << 52);
+    if let Some(source) = risk_observations {
+        added.push(internal(RISK_OBSERVATIONS_SETUP_ID, started_at,
+            OrderActionV1::ConfigureRiskObservations(source)));
+    }
     if let Some(value) = &liquidity_bundle {
         added.push(internal(
             LIQUIDITY_SETUP_ID,
@@ -297,6 +309,13 @@ pub(crate) fn merge(
     if let Some(value) = &package_bundle {
         packages::merge(value, &scheduled, native, started_at, limits,
             carry.as_ref().map_or(0, |bundle| bundle.events.len()), &mut added)?;
+    }
+    if risk_observations.is_some() {
+        for event in &mut added {
+            if event.event_id != SETUP_ID && event.event_id != RISK_OBSERVATIONS_SETUP_ID {
+                event.causes.push(RISK_OBSERVATIONS_SETUP_ID);
+            }
+        }
     }
     if liquidity_bundle.is_some() {
         for event in &mut added {

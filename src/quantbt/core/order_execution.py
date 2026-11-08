@@ -24,6 +24,7 @@ if TYPE_CHECKING:
     from .risk import RiskRequest
     from .order_execution_rules import OrderExecutionFeeProfile, OrderExecutionDefinition
     from .order_recorded import OrderExecutionRecordedReport
+    from .order_risk_observations import OrderRiskObservationPlan
 
 __all__ = [
     "OrderExecutionProfile", "OrderExecutionInstrument", "OrderExecutionFee",
@@ -344,6 +345,7 @@ class OrderExecutionBundle:
     max_events_per_timestamp: int = 4_096
     max_microstep: int = 1_024
     initial_risk: RiskRequest | None = None
+    risk_observation_plan: OrderRiskObservationPlan | None = None
     fee_profiles: tuple[OrderExecutionFeeProfile, ...] = ()
     definition_events: tuple[OrderExecutionDefinition, ...] = ()
     liquidity_bundle: LiquidityExecutionBundle | None = None
@@ -357,6 +359,11 @@ class OrderExecutionBundle:
         from .order_execution_rules import OrderExecutionFeeProfile, OrderExecutionDefinition
         from .liquidity_execution import LiquidityExecutionBundle
         from .order_recorded import OrderExecutionRecordedReport
+        from .order_risk_observations import OrderRiskObservationPlan
+        if self.risk_observation_plan is not None:
+            if type(self.risk_observation_plan) is not OrderRiskObservationPlan:
+                raise TypeError("risk_observation_plan must be OrderRiskObservationPlan")
+            self.risk_observation_plan.validate_bundle(self)
         _tuple(self.recorded_reports, "recorded_reports", OrderExecutionRecordedReport)
         if self.recorded_reports:
             if (self.opportunities or self.liquidity_bundle is not None
@@ -416,7 +423,7 @@ class OrderExecutionBundle:
         _tuple(self.scheduled_commands, "scheduled_commands", OrderExecutionScheduledCommand)
         _tuple(self.opportunities, "opportunities", OrderExecutionOpportunity)
         _tuple(self.decision_times, "decision_times", int)
-        if 1 + len(self.recorded_reports) + (self.package_bundle is not None) + len(package_events) + (self.liquidity_bundle is not None) + (self.algorithm_bundle is not None) + len(algorithm_events) + len(liquidity_events) + len(self.fee_profiles) + len(self.definition_events) + len(self.scheduled_commands) + len(self.opportunities) + len(self.decision_times) > self.maximum_events:
+        if 1 + (self.risk_observation_plan is not None) + len(self.recorded_reports) + (self.package_bundle is not None) + len(package_events) + (self.liquidity_bundle is not None) + (self.algorithm_bundle is not None) + len(algorithm_events) + len(liquidity_events) + len(self.fee_profiles) + len(self.definition_events) + len(self.scheduled_commands) + len(self.opportunities) + len(self.decision_times) > self.maximum_events:
             raise ValueError("order inputs exceed maximum_events before generated events")
         _integer(self.started_at, "started_at", _I64_MIN, _I64_MAX)
         for instant in self.decision_times:

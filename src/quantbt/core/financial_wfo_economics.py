@@ -39,6 +39,14 @@ def financial_wfo_economics_identity(value):
         orders.schema_version, orders.profile, orders.instruments,
         _fixed_order_risk_contract(orders.initial_risk),
     )
+    if orders is not None and orders.risk_observation_plan is not None:
+        risk = orders.initial_risk
+        if risk.frame.risk_currency != request.reporting_currency:
+            raise NotImplementedError("FINANCIAL_WFO_PROFILE_UNSUPPORTED: order-risk price numeraire differs")
+        def ages(prices):
+            return tuple(None if p is None else p.maximum_age_ns for p in prices)
+        order_contract += (orders.risk_observation_plan,
+                           ages(risk.frame.fx), ages(risk.frame.marks))
     # Product/risk-dependent WFO needs an explicit nominal profile projection;
     # hashing a dated future frame would silently contaminate the family.
     if request.product_bundle is not None or request.risk_request is not None:

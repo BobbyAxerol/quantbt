@@ -168,6 +168,7 @@ pub enum OrderActionV1 {
         instruments: Vec<OrderInstrumentBindingV1>,
         risk: Option<Box<crate::account::risk::RiskRequestV1>>,
     },
+    ConfigureRiskObservations(OrderRiskObservationSourceV1),
     ConfigureFees {
         scope: super::effective_rules::FeeVolumeScopeV1,
         opening_volume_count: i64,
@@ -239,6 +240,7 @@ impl OrderActionV1 {
         use crate::session::causal_clock::{ActorV1 as Actor, ClockPhaseV1 as Phase};
         match self {
             Self::Configure { .. }
+            | Self::ConfigureRiskObservations(_)
             | Self::ConfigureFees { .. }
             | Self::Definition { .. }
             | Self::ConfigureLiquidity(_)
@@ -280,6 +282,12 @@ impl OrderActionV1 {
             Self::Expire { .. } => (Actor::Exchange, Phase::ExpiryBoundary),
         }
     }
+}
+
+/// Opt-in schema 1; prices come only from the existing committed carry frame.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum OrderRiskObservationSourceV1 {
+    CommittedCarryPricesV1,
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]

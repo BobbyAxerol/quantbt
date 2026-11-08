@@ -80,13 +80,14 @@ def test_missing_hedge_quote_keeps_spot_backing_and_residual_short_retry_is_latc
     assert context.commands[-1].demand_count == 4
 
 
-def native_exit_result(missing=None, partial=False, *, constant_risk=True):
+def native_exit_result(missing=None, partial=False, *, constant_risk=True,
+                       observed_risk=False, retention="audit"):
     source = facts()
     if missing:
         source = replace(source, **{missing: tuple(r for r in getattr(source, missing)
             if r[0] != 5*DAY+HOUR)})
     owner = make_provider(source)
-    if partial or constant_risk:
+    if partial or constant_risk or not observed_risk:
         original = owner.build
         def build(value):
             execution = original(value)
@@ -103,10 +104,14 @@ def native_exit_result(missing=None, partial=False, *, constant_risk=True):
                     marks=tuple(replace(p, maximum_age_ns=8*DAY) for p in risk.frame.marks))
                 risk = replace(risk, frame=frame)
             return replace(execution, request=replace(request,
-                order_bundle=replace(request.order_bundle, opportunities=opportunities, initial_risk=risk)))
-        owner = replace(owner, build=build)
+                order_bundle=replace(request.order_bundle, opportunities=opportunities, initial_risk=risk,
+                    risk_observation_plan=request.order_bundle.risk_observation_plan if observed_risk else None)))
+        from quantbt.core.financial_wfo_economics import financial_wfo_economics_identity
+        reference = build(SimpleNamespace(period=policies()[0].period, policies=policies(), retention=retention))
+        owner = replace(owner, build=build, economics_id=financial_wfo_economics_identity(reference.request))
     endpoint = QuantBTEndpoint.event_driven(input_mode="strategy", backend="rust",
-        accounting_backend="native_currency_v1", profile="audit")
+        accounting_backend="native_currency_v1",
+        profile={"audit":"audit", "compact":"research", "score":"optimize"}[retention])
     window = FinancialWfoWindowV1(route="event_driven", provider=owner,
         params=policies()[0].params, interval_ns=HOUR, source_signature="b"*64,
         index=pd.date_range("1970-01-03T01:00Z", "1970-01-09T00:00Z", freq="h"))

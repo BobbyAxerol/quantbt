@@ -11,7 +11,7 @@ from ._q121_carry_inputs import CarryFacts,make_request
 from ._q121_carry_policy import CarryPolicy,DAY,HOUR,validate_params
 
 PARAM_RANGES = {"funding_lookback":(3,60,3),"entry_bps":(0.,2.,.1)}
-RECIPE_ID = "q121-public-carry-actual-exit-v2"
+RECIPE_ID = "q121-public-carry-committed-risk-v3"
 
 
 def make_provider(facts):

@@ -117,6 +117,7 @@ pub struct OrderExecutionStateV1 {
     pub(crate) paused_for_callback: bool,
     pub(crate) callback_failed: bool,
     pub(crate) risk: Option<Box<crate::account::risk::RiskRequestV1>>,
+    pub(crate) risk_observations: Option<OrderRiskObservationSourceV1>,
 }
 
 impl OrderExecutionStateV1 {
@@ -181,6 +182,7 @@ impl OrderExecutionStateV1 {
             package_timers: Default::default(),
             package_quotes: Default::default(),
             package_client_frame: None,
+            risk_observations: None,
             package_atomic_preview: false,
             package_client_risk: None,
             package_risk_revision: 0,

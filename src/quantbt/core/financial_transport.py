@@ -15,7 +15,7 @@ from typing import Literal, Union, get_args, get_origin, get_type_hints
 from ..contracts._shared import ContractError
 from ..contracts.compatibility import BoundaryHandshakeV1
 from . import carry, financial_observations, liquidity_execution
-from . import order_algorithms, order_execution, package_execution, product_lifecycle, risk
+from . import order_algorithms, order_execution, order_risk_observations, package_execution, product_lifecycle, risk
 from .financial_replay import FinancialReplayRequest
 
 __all__ = ["FinancialExecutionRequestV1", "financial_component"]
@@ -26,6 +26,7 @@ _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     "order_execution_v1", "order_recorded_reports_v1", "financial_observations_v1",
     "order_effective_rules_v1", "liquidity_execution_v1", "order_algorithms_v1",
     "package_execution_v1", "historical_funding_entitlement_v1",
+    "order_risk_observations_v1",
 ))
 _HANDSHAKE_DEFAULT = BoundaryHandshakeV1()
 _HANDSHAKE_FIELDS = frozenset(item.name for item in fields(BoundaryHandshakeV1))
@@ -35,7 +36,7 @@ _ENVELOPE_FIELDS = frozenset(("schema_version", "handshake", "financial"))
 _COMPONENT_MODULES = (
     "financial_replay", "financial_observations", "carry", "product_lifecycle", "risk",
     "order_execution", "order_execution_rules", "order_recorded", "order_algorithms", "liquidity_execution",
-    "package_execution", "package_events",
+    "package_execution", "package_events", "order_risk_observations",
 )
 
 
@@ -98,6 +99,10 @@ def _required_capabilities(financial: FinancialReplayRequest) -> tuple[str, ...]
         if orders.initial_risk is not None:
             _root(orders.initial_risk, risk.RiskRequest, prefix + "initial_risk")
             required.add("financial_risk_v1")
+        if orders.risk_observation_plan is not None:
+            _root(orders.risk_observation_plan, order_risk_observations.OrderRiskObservationPlan,
+                  prefix + "risk_observation_plan")
+            required.add("order_risk_observations_v1")
         if (_tuple(orders.fee_profiles, prefix + "fee_profiles")
                 or _tuple(orders.definition_events, prefix + "definition_events")):
             required.add("order_effective_rules_v1")
