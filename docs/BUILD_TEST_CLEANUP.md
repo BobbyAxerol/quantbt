@@ -7,7 +7,14 @@ failed runs. It is not a financial, empirical, remote or release certificate.
 The [unified plan](../upgrade/implement.md#mandatory-buildtest-cleanup-gate) and
 [workspace rules](../AGENTS.md#build-and-test-cleanup) govern this procedure.
 
-Latest local financial-WFO risk-observation round:
+Latest local financial-WFO study admission round:
+[Q121-16.3 study admission/first-launch cleanup](maintenance/Q121_16_3_STUDY_ADMISSION_CLEANUP.md)
+records three host-verified exact scratch removals, zero protected mismatches
+and unchanged artifacts/data/failures. Corrected-source tests pass1,614cases;
+fresh queuev2is admitted/running, not study-complete. Native staging was restored
+from the same wheel for that active queue; terminal cleanup is still pending.
+
+Earlier local financial-WFO risk-observation round:
 [Q121-16.3 risk-observation cleanup](maintenance/Q121_16_3_RISK_OBSERVATIONS_CLEANUP.md)
 checks 147 host PIDs and 5,199 protected files with no mismatch, removes only
 inactive registered build/import/test/JIT scratch and recovers 227,516,416 bytes

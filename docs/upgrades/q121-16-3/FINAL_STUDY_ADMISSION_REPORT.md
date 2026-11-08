@@ -1,6 +1,6 @@
 # Q121-16.3 Final Study Admission
 
-Current status: LOGGER_SUCCESSOR_1614_TESTS_PASS / ADMISSION_V2_PENDING.
+Current status: ADMITTED_PUBLIC_STUDIES_RUNNING / PHASE_EXIT_OPEN.
 This is not a long-study result or whole-phase PASS. Q121-16.4 is not started.
 
 ## Corrected Runtime, Not Stale-Risk Timing
@@ -171,3 +171,23 @@ Counts include the previous witnesses; do not add1,605or65again.
 Corrected-source admissionv2, host cleanup and actual study outputs remain
 separate gates. The frozen18hqueue, attempts, economics and modeling limits
 are not changed by this source certificate.
+
+## Current Admitted Execution
+
+`study-architecture-final-02`, `study-docs-privacy-final-02` and
+`study-admission-seal-02` PASS on the corrected source. The new sealed
+`final-study-admission-v2.json` preserves admissionv1and all failed receipts.
+Commit`81b2192`binds the logger repair and fresh successor controller; no push,
+CI or publication. The
+[host cleanup receipt](../../maintenance/Q121_16_3_STUDY_ADMISSION_CLEANUP.md)
+records exact cleanup/restoration before launch.
+
+Fresh queuev2started at2026-11-08T21:51:18.076424UTC, supervisor PID3479285,
+under `.maturin/q121-16-3/attempt-001/public-study-queue-v2/`. Order remains
+TA Mode4, TA Mode5, carry Mode4, carry Mode5, one financial worker/thread.
+The first typed-price attempt is correctly PRUNED and later COMPLETE attempts
+now run; no study/phase PASS or realized benefit is inferred from startup.
+The supervisor records per-study failure/completion and only invokes terminal
+cleanup after child owners exit. Later phases/remote/publication remain
+NOT_AUTHORIZED; review actual attempts, maturity, accounting and support before
+closing Q121-16.3.

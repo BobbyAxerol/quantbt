@@ -2,7 +2,7 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Latest authorized state - Q121-16.3:** **LOGGER_SUCCESSOR_1614_TESTS_PASS / ADMISSION_V2_PENDING**.
+**Latest authorized state - Q121-16.3:** **ADMITTED_PUBLIC_STUDIES_RUNNING / PHASE_EXIT_OPEN**.
 The owner approved independent candidate/forward accounts, one continuous native
 deployment account retaining positions/orders/reservations/debt/claims, and
 terminal valuation without implicit flattening or debt removal. The separately
@@ -26,7 +26,7 @@ output/command admission is superseded by the owner's conditional18h/128MiB
 study amendment. The historical1,605case qualification/admission preceded a
 first launch that stopped on the legacy tuple-space logger's first-PRUNED bug;
 no candidate or fold completed. Its narrow logging successor passes1,614final
-cases; fresh version-2 admission is pending. See
+cases; fresh version-2 admission/host cleanup pass and the queue is running. See
 [current admission](../docs/upgrades/q121-16-3/FINAL_STUDY_ADMISSION_REPORT.md).
 The earlier
 [admission report](../docs/upgrades/q121-16-3/QUEUE_OUTPUT_ADMISSION_REPORT.md)
@@ -43441,7 +43441,7 @@ performance INCONCLUSIVE outcomes are not waived.16.3has not started.
 <a id="q121-16-3"></a>
 #### Phase Q121-16.3 - Financial WFO, Public Route Parity And Mature Meta Qualification
 
-**Status:** LOGGER_SUCCESSOR_1614_TESTS_PASS / ADMISSION_V2_PENDING.
+**Status:** ADMITTED_PUBLIC_STUDIES_RUNNING / PHASE_EXIT_OPEN.
 **Goal:** replace the current financial-request WFO blocker with an explicitly
 supported shared-runtime adapter and qualify realistic existing-route studies.
 **Entry / Dependencies:**16.1/16.2 pass; approved trial/deployment boundaries,
@@ -43729,6 +43729,17 @@ remain. Peak RSS535,658,496bytes; exact native005and source-pin SHA
 This supersedes old source only for the declared local gate, not old receipts.
 No new finance/model/native semantics. Admissionv2, actual studies/support,
 terminal cleanup and whole-phase exit remain separate pending gates.
+
+**Current Fresh Queue:** `81b2192`binds the corrected logger/controller.
+Architecture02/docs-privacy02/admission-seal02PASS on corrected final source;
+v1receipts/admission stay unchanged. Host cleanup02checks148PIDs/5,402protected
+files, zero mismatch, recovers12,492,800bytes; exact native005restorePASS.
+See [cleanup](../docs/maintenance/Q121_16_3_STUDY_ADMISSION_CLEANUP.md).
+Fresh queuev2starts2026-11-08T21:51:18.076424UTC, PID3479285, TA Mode4first,
+then TA Mode5/carry Mode4/carry Mode5. The first typed-price prune now continues
+to completed trials. Prior6.56s is deducted; all budgets/methodology remain.
+Actual folds/maturity/support, final accounting/replay, phase report and terminal
+cleanup remain open. No automatic Q121-16.4or CI/release/publication activation.
 
 <a id="q121-16-4"></a>
 #### Phase Q121-16.4 - Economic Family Campaigns And Public Alpha Real-Market Acceptance
