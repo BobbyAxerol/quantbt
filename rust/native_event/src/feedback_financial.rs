@@ -6,6 +6,7 @@ use pyo3::{
     prelude::*,
 };
 use quantbt_engine::account::{carry::CarrySessionV1, native_currency::*, risk::*};
+use quantbt_engine::{account::carry::CarryActionV1, orders::execution_v1::{OrderActionV1, OrderCommandKindV1, OrderDemandV1}};
 
 pub(super) struct FinancialFeedbackOwner {
     session: CarrySessionV1,
@@ -13,6 +14,7 @@ pub(super) struct FinancialFeedbackOwner {
     final_risk: Option<RiskRequestV1>,
     done: bool,
     failed: bool,
+    recorded_reports: bool,
 }
 
 impl FinancialFeedbackOwner {
@@ -24,6 +26,8 @@ impl FinancialFeedbackOwner {
             ));
         }
         let horizon = native.valuation.as_of;
+        let recorded_reports = carry.as_ref().is_some_and(|bundle| bundle.events.iter().any(|row|
+            matches!(&row.action, CarryActionV1::Order(OrderActionV1::ObservedReport { .. }))));
         let mut session = CarrySessionV1::new(
             native,
             carry.ok_or_else(|| PyValueError::new_err("missing order causal bundle"))?,
@@ -41,6 +45,7 @@ impl FinancialFeedbackOwner {
             final_risk,
             done: false,
             failed: false,
+            recorded_reports,
         })
     }
 
@@ -82,6 +87,14 @@ impl FinancialFeedbackOwner {
                 return Err(error);
             }
         };
+        if self.recorded_reports && commands.iter().any(|command| match &command.kind {
+            OrderCommandKindV1::Place(intent) => !matches!(intent.demand, OrderDemandV1::Lots(_)),
+            OrderCommandKindV1::Amend { total, .. } => !matches!(total, OrderDemandV1::Lots(_)),
+            OrderCommandKindV1::Cancel { .. } => false,
+        }) {
+            self.stop_failed_callback();
+            return Err(PyValueError::new_err("recorded reports require lots-based callback commands; no funds reserved"));
+        }
         match py.detach(|| self.session.submit_order_commands(&commands)) {
             Ok(()) => Ok(()),
             Err(error) => {

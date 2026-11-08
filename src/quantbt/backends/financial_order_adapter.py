@@ -63,7 +63,9 @@ class FinancialOrderContext:
 
 
 def run_native_financial_orders(request, *, strategy, input_mode, report_level, command_validator=None):
-    from ..core.financial_transport import financial_component
+    from ..core.financial_transport import FinancialExecutionRequestV1, financial_component
+    if type(request) is dict:
+        request = FinancialExecutionRequestV1.from_mapping(request)
     component = financial_component(request)
     if component.order_bundle is None:
         raise TypeError("native financial orders require FinancialReplayRequest with order_bundle")
@@ -111,7 +113,7 @@ def run_native_financial_orders(request, *, strategy, input_mode, report_level, 
     return adapt_native_financial_result(request, native, extra_metadata={
         "engine_id": "native_currency_order_events_v1",
         "matching_certified": False,
-        "matching_status": "MODELED_ORDER_PROFILE_V1_CANDIDATE",
+        "matching_status": "RECORDED_FACTS_NO_SYNTHETIC_MATCHING" if bundle.recorded_reports else "MODELED_ORDER_PROFILE_V1_CANDIDATE",
         "order_schema": bundle.schema_version,
         "order_profile_revision": bundle.profile.revision,
         "order_report_mode": bundle.profile.report_mode,

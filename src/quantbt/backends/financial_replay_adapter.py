@@ -130,7 +130,9 @@ class NativeFinancialReplayResult:
 
 
 def run_native_financial_replay(request, *, report_level):
-    from ..core.financial_transport import financial_component
+    from ..core.financial_transport import FinancialExecutionRequestV1, financial_component
+    if type(request) is dict:
+        request = FinancialExecutionRequestV1.from_mapping(request)
     component = financial_component(request)
     if component.retention != report_level:
         raise ValueError("financial_request.retention must match endpoint report_level")

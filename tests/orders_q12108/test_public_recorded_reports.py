@@ -102,7 +102,10 @@ def test_cumulative_retry_dedup_retention_and_single_static_execution(retention,
     if transport=="mapping":
         value={"schema_version":1,"financial":component,"handshake":asdict(value.handshake)}
     result=endpoint(retention).simulate(financial_request=value)
-    assert len(calls)==1 and calls[0] is value
+    assert len(calls)==1
+    if transport=="mapping":
+        assert type(calls[0]) is FinancialExecutionRequestV1 and calls[0].financial is component
+    else: assert calls[0] is value
     assert len(walks)==(0 if transport=="legacy" else 1)
     assert balances(result.native)=={(0,0):(97000,0,0,0,0,0,0),(0,1):(300,0,0,0,0,0,0)}
     assert result.nav==1000
@@ -114,6 +117,7 @@ def test_cumulative_retry_dedup_retention_and_single_static_execution(retention,
     assert not result.observation_history.buffers["nav"].flags.writeable
     assert result.metadata["callback_invocations"]==0
     assert result.metadata["economic_fidelity"]=="CALLER_RECORDED_FACTS_NOT_AUTHENTICATED_VENUE_DATA"
+    assert result.metadata["matching_status"]=="RECORDED_FACTS_NO_SYNTHETIC_MATCHING"
     if transport!="legacy":
         assert "order_recorded_reports_v1" in result.metadata["financial_transport_capabilities"]
 
@@ -258,3 +262,37 @@ def test_missing_actual_native_capability_fails_before_native_execution(monkeypa
     monkeypatch.setattr(native,"run_financial_account_v1",forbidden)
     with pytest.raises(ContractError,match="MISSING_NATIVE_CAPABILITY"):
         endpoint().simulate(financial_request=value)
+
+
+def test_callback_cannot_replace_mapping_to_relabel_executed_result():
+    component=request(decisions=(0,))
+    envelope=FinancialExecutionRequestV1(financial=component)
+    mapping={"schema_version":1,"handshake":envelope.handshake,"financial":component}
+    class MutateMapping:
+        def on_order_event(self,context):
+            mapping["financial"]=replace(component,as_of=999,observation_plan=None)
+    result=endpoint(mode="strategy").simulate(financial_request=mapping,strategy=MutateMapping())
+    assert mapping["financial"].as_of==999
+    assert result.metadata["valuation_asof_ns"]==50
+    assert result.observation_history is not None
+    assert balances(result.native)[(0,1)][0]==300
+
+
+@pytest.mark.parametrize("action",["place","amend"])
+def test_recorded_callback_rejects_quote_budget_before_reserving_or_mutating_orders(action):
+    import _quantbt_native as native
+    q=request(commands=(),decisions=(0,))
+    owner=native.NativeFeedbackSessionCore.from_financial_request(FinancialExecutionRequestV1(financial=q))
+    try:
+        assert owner.advance_orders() is not None
+        command=(replace(place(),demand_unit="quote_notional",demand_count=3000) if action=="place" else
+                 OrderExecutionCommand(command_id=20,action="amend",order_id=10,
+                    revision_id=2,demand_unit="quote_notional",demand_count=3000))
+        with pytest.raises(ValueError,match="lots-based callback"):
+            owner.submit_orders((command,))
+        partial=owner.financial_result()
+        assert balances(partial)=={(0,0):(100000,0,0,0,0,0,0)}
+        assert partial.order_execution.order_ids.size==0
+        assert partial.order_execution.original_fill_count==0
+        with pytest.raises(RuntimeError): owner.advance_orders()
+    finally: owner.close()
