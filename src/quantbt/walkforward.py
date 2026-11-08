@@ -617,10 +617,17 @@ class WalkForwardConfig:
         invalid_intent = self.metadata.get("invalid_execution_intent_policy", "raise")
         if invalid_intent not in {"raise", "prune_nonpositive_price_v1"}:
             raise ValueError("invalid_execution_intent_policy must be raise or prune_nonpositive_price_v1")
+        price_pruning_schedule = (
+            (schedule == "per_fold_causal" and opt_mode == "mode_4_is_only_robust")
+            or (schedule == "global" and opt_mode == "mode_5_full_robust"
+                and self.mode5_calibration is None)
+        )
         if invalid_intent != "raise" and (
-                schedule != "per_fold_causal" or opt_mode != "mode_4_is_only_robust"
+                not price_pruning_schedule
                 or self.target_mode not in {"intrabar", "event_driven", "order_commands", "delivery_arbitrage"}):
-            raise NotImplementedError("non-positive-price pruning requires causal Mode 4 execution WFO")
+            raise NotImplementedError(
+                "non-positive-price pruning requires causal Mode 4 or legacy global Mode 5 execution WFO"
+            )
 
         financial_undefined = self.metadata.get("financial_undefined_is_policy", "raise")
         if type(financial_undefined) is not str or financial_undefined not in {
