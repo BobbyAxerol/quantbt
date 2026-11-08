@@ -210,3 +210,13 @@ TA Mode4has15actually learned origins with at least12matured origins before fit;
 or venue-calibration claim. TA Mode5remains retrospective, not causal OOS.
 The individual study receipts do not grant a whole-phase exit while carry,
 combined report and terminal cleanup are pending.
+
+The [completed TA result/readback report](TA_STUDY_RESULTS.md) now separates
+matched fold R/Q from original continuous-account results and retrospective
+Mode5calibration. It verifies all99final archive chunks by compressed/original
+byte hashes and all28recorded decision clocks without rerunning finance or
+optimization. The15learned TA origins have mean R-0.424060 and Q-1.330282,
+despite a216.261544USDhigher active final account than native. Neither result
+is substituted for the other; absent per-fold cash-return/closed-action inputs
+remain unavailable. All1,648current source-pin members still match. Carry
+studies and whole-phase/terminal-cleanup exits remain pending.

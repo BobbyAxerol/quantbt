@@ -43752,6 +43752,19 @@ Carry Mode4is running; Carry Mode5queued. Neither carry, combined phase exit
 nor terminal cleanup is preemptively marked PASS. See
 [current report](../docs/upgrades/q121-16-3/FINAL_STUDY_ADMISSION_REPORT.md).
 
+**Completed TA Evidence Readback:** the
+[TA report](../docs/upgrades/q121-16-3/TA_STUDY_RESULTS.md) and
+[machine summary](../docs/upgrades/q121-16-3/ta_study_readback.json) retain
+both negative fold-level results and the separate continuous account. Among15
+model-ready origins, meanR=-0.424060, meanQ=-1.330282,7Qhelps/8harms;
+active final equity19,202.496122versus native18,986.234578is not called a decay
+improvement. Original actual fills/fees/terminal inventory are read from the
+sealed audit, not invented closed-action metrics. All99final archive chunks,
+28recorded cutoff/seal/action/maturity rows and1,648source pins pass readback.
+This adds0optimizer/accounts/fits/mutation runs, changes no frozen source or
+receipt and does not replace bounded future-mutation proof. Carry, combined
+phase synthesis and terminal host cleanup remain pending;16.4is not started.
+
 <a id="q121-16-4"></a>
 #### Phase Q121-16.4 - Economic Family Campaigns And Public Alpha Real-Market Acceptance
 
