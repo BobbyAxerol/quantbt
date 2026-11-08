@@ -20,13 +20,33 @@ Architecture ownership, strategy/engine separation, schedule ADR and cleanup
 rules remain binding. Reuse the existing native financial owner, canonical
 observations, reporting reducers, preparation/evaluation SPI and sampler bridge.
 
-The owner approved three additional decisions on2026-11-08UTC:
+The owner approved these additional decisions on2026-11-08UTC:
 
 1. Independent candidate/forward accounts versus continuous deployment state;
    no implicit terminal flatten or debt removal; W3 unchanged reset-flat.
 2. Versioned daily financial scorer and exact-only flow normalization.
 3. Bounded public historical pack acquisition; admission/hash/clocks before
    study. Unknown publication/borrow/credit facts remain modeled or blocked.
+4. Hybrid P-CARRY profile: real prices/rates, explicit malformed/missing spot
+   gaps and modeled availability/rules/fees/credit; not venue calibration.
+5. Explicit opening/closing/first-action clocks; closing valuation/passive
+   economics remain, no closing decision/order or backdated computation.
+6. Public channel/ATR and funding-lookback recipes and the single bounded
+   May2024funding supplement for May1closing only; no suffix into signals.
+7. Opt-in undefined IS pruning only for ZERO_VARIANCE/INSUFFICIENT_SAMPLE,
+   preserving attempt/status/reason/evidence. Forward and all other financial
+   invalidity are not pruning-authorized.
+8. Funding preserves exact source calc_time, including millisecond offsets;
+   modeled entitlement/payment use that instant, not a rounded00/08/16clock.
+   Records after an account close belong to the next interval. TheMay1closing
+   supplement is exactly timestamped00:00. Required references use prior closes.
+9. P-TA retains its approved grid and uses existing opt-in finite nonpositive
+   price pruning during IS search. No clipping, finite zero score or discarded
+   attempt; all other exceptions remain fatal.
+10. After the730Dcarry pilot hit300seconds, the owner approved a narrow native
+    FX/mark observation specialization avoiding unrelated lifecycle-state clones,
+    exact differential/rollback/retention checks and a new local0.4.4candidate.
+    This is not a version/ABI change, economics waiver or Rust-wide rewrite.
 
 See [financial contract](financial_wfo_contract.md). Source mapping and reuse
 limits are recorded in [qualification map](qualification_map.md).
@@ -44,7 +64,7 @@ free inodes>=10,000. Forecast incremental peak<=4GiB; recheck before execution.
 No modification of the primary environment or unapproved dependency install.
 
 Lane: `.maturin/q121-16-3/attempt-001`. Eligible reproducible ignored scratch
-children, only after host PID/cwd/fd/maps checks: `cargo`, `native-import`,
+children, only after host PID/cwd/fd/maps checks: `cargo`, `native-import`, `native-import-v2`,
 `pytest`, `numba`, `hypothesis`, `matplotlib`, `download-staging`.
 No other path is deletion-authorized by this inventory. Historical artifacts,
 scientific/private inputs, source pins, logs, receipts and necessary normalized
@@ -73,3 +93,12 @@ reviewed inactive redundant staging, never the sole evidence copy.
 No premature optimization study, reduced panel/maturity/trial count, retuning
 from outcomes, second account engine, independent-capital equity stitching,
 automatic full-WFO recovery, CI/push/release or later subphase activation.
+
+## Approved Public Study Continuation
+
+The owner subsequently approved [the real-study calendar/budget](public_study_protocol.md):
+ETHUSDT1h2020--04/2024, rolling730D/monthly28origins,128attempts/fold,
+seed731, unchangedTPE/Ridge and is_subperiods1;128/256formal work is admitted
+only after public recipe tests and fixed-candidate resource pilots. Original
+registration statements above remain historical; this amendment is not a
+financial-study PASS or a waiver of actual maturity/activity/calendar support.

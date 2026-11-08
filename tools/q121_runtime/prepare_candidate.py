@@ -10,6 +10,18 @@ ROOT = Path(__file__).resolve().parents[2]
 LANE = ROOT / ".maturin/q121-03/attempt-001"
 
 
+def validate_q121163(args):
+    if args.phase != "q121-16-3":
+        return
+    if args.reuse_q12111 or args.reuse_q12112:
+        raise ValueError("unregistered Q121-16.3 reuse source")
+    if args.revision == 1 and args.reuse_q121162 and not args.build_receipt:
+        return
+    if args.revision == 2 and not args.reuse_q121162 and args.build_receipt:
+        return
+    raise ValueError("Q121-16.3 requires exact reused candidate001 or source-bound new candidate002")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--revision", type=int, choices=(1,2,3,4,5,6,7), default=1)
@@ -17,8 +29,8 @@ def main():
     parser.add_argument("--reuse-q12111", action="store_true", help="Restore exact candidate005 only with unchanged Rust build inputs")
     parser.add_argument("--reuse-q12112", action="store_true", help="Restore exact historical-funding candidate002; no rebuild")
     parser.add_argument("--reuse-q121162", action="store_true", help="Stage exact Q121-16.2 candidate004 only with unchanged native build inputs")
-    parser.add_argument("--build-receipt", help="Exact passing source-bound Q121-16.2 build receipt")
-    parser.add_argument("--restore", action="store_true", help="Recreate cleaned Q121-16.2 staging; never rewrite its sealed receipt")
+    parser.add_argument("--build-receipt", help="Exact passing source-bound local build receipt")
+    parser.add_argument("--restore", action="store_true", help="Recreate exact cleaned staging; never rewrite its sealed receipt")
     args = parser.parse_args()
     if args.phase=="q121-03" and args.revision>3:
         raise ValueError("candidate revision not registered for Q121-03")
@@ -26,9 +38,7 @@ def main():
         raise ValueError("Q121-11 revisions above5 are not registered")
     if args.phase not in {"q121-08", "q121-11"} and args.revision>4:
         raise ValueError("candidate revisions5..7 registered only for Q121-08 correctness closure")
-    if args.phase == "q121-16-3" and (args.revision != 1 or not args.reuse_q121162
-            or args.reuse_q12111 or args.reuse_q12112 or args.build_receipt or args.restore):
-        raise ValueError("Q121-16.3 initial candidate requires only explicit exact Q121-16.2 reuse")
+    validate_q121163(args)
     if args.reuse_q121162 and args.phase != "q121-16-3":
         raise ValueError("Q121-16.2 reuse is registered only for Q121-16.3")
     global LANE
@@ -37,8 +47,8 @@ def main():
     receipt_path = LANE / f"native-candidate{suffix}.json"
     previous = None
     if args.restore:
-        if args.phase != "q121-16-2" or receipt_path.is_symlink():
-            raise ValueError("restoration requires an exact Q121-16.2 candidate receipt")
+        if args.phase not in {"q121-16-2","q121-16-3"} or receipt_path.is_symlink():
+            raise ValueError("restoration requires an exact registered candidate receipt")
         previous = json.loads(receipt_path.read_text())
     elif receipt_path.exists():
         raise ValueError("candidate receipt exists; use explicit verified restoration, not overwrite")
@@ -98,12 +108,12 @@ def main():
                   "rust_source_pins_sha256": build["source_pins_sha256"]}
     if len(wheels) != 1:
         raise ValueError("one exact freshly built native wheel required")
-    if args.phase == "q121-16-2":
+    if args.phase == "q121-16-2" or (args.phase == "q121-16-3" and args.revision == 2):
         import qualify
         qualify.LANE = LANE
         build_path = ROOT / (args.build_receipt or "")
         if build_path.is_symlink() or build_path.resolve() != build_path or not build_path.is_relative_to(LANE):
-            raise ValueError("Q121-16.2 requires an exact local build receipt")
+            raise ValueError("native candidate requires an exact local build receipt")
         build = json.loads(build_path.read_text())
         source_path = build_path.parent / "source-pins.json"
         if (build["status"] != "PASS" or not build["source_unchanged"]
