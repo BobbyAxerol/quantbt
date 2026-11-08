@@ -5,6 +5,23 @@ from ..metrics._financial_wfo_identity import request_identity
 from .financial_transport import financial_component
 
 
+def _fixed_order_risk_contract(risk):
+    if risk is None:
+        return None
+    # Dated marks/FX belong to the exact request witness. Only this bounded,
+    # opening-effective rule profile has a nominal cross-window projection.
+    if (risk.scenarios or risk.obligations or risk.horizons or risk.commitments
+            or risk.planner is not None or risk.factor_bands or not risk.profiles):
+        raise NotImplementedError("FINANCIAL_WFO_PROFILE_UNSUPPORTED: advanced order-risk family required")
+    at = risk.frame.as_of
+    if any(p.effective_at != at or p.available_at != at for p in risk.profiles):
+        raise NotImplementedError("FINANCIAL_WFO_PROFILE_UNSUPPORTED: dated order-risk rule history")
+    profiles = tuple((p.account, p.profile_id, p.revision, p.maximum_age_ns,
+        p.method, p.collateral, p.margin) for p in risk.profiles)
+    return ("fixed-opening-completion-envelope-v1", risk.schema_version,
+        risk.frame.risk_currency, profiles)
+
+
 def financial_wfo_economics_identity(value):
     """Bind actual account definitions, opening state and execution rules.
 
@@ -14,13 +31,17 @@ def financial_wfo_economics_identity(value):
     """
     request = financial_component(value)
     orders, carry = request.order_bundle, request.carry_bundle
+    if orders is not None and (orders.fee_profiles or orders.definition_events
+            or orders.algorithm_bundle is not None or orders.package_bundle is not None
+            or orders.liquidity_bundle is not None):
+        raise NotImplementedError("FINANCIAL_WFO_PROFILE_UNSUPPORTED: effective rules/algorithm/package/liquidity family required")
     order_contract = None if orders is None else (
-        orders.schema_version, orders.profile, orders.instruments, orders.initial_risk,
+        orders.schema_version, orders.profile, orders.instruments,
+        _fixed_order_risk_contract(orders.initial_risk),
     )
     # Product/risk-dependent WFO needs an explicit nominal profile projection;
     # hashing a dated future frame would silently contaminate the family.
-    if request.product_bundle is not None or request.risk_request is not None or (
-            orders is not None and orders.initial_risk is not None):
+    if request.product_bundle is not None or request.risk_request is not None:
         raise NotImplementedError("FINANCIAL_WFO_PROFILE_UNSUPPORTED: product/risk profile family required")
     return request_identity(("quantbt.financial_wfo.economics.v1", request.accounts,
         request.currencies, request.reporting_currency, request.instruments,

@@ -66,6 +66,30 @@ compatible just because parameter dictionaries or clock dates match.
 
 ## Mode And Causality Rights
 
+### Explicit Financial Window Clocks
+
+The owner separately approved these clocks on2026-11-08UTC. Each diagnostic
+and deployment period declares its opening, closing and first permitted action.
+The closing native valuation includes committed passive economics, pending fills
+and reports under the existing event clock. It cannot generate a new strategy
+decision or order. Callback delivery at closing does not bypass that rule.
+Selected policy inputs must be available at the cutoff; completion/seal precedes
+the first permitted action. Late computation must fail/wait under the declared
+contract, never backdate a decision or silently move the evaluation horizon.
+
+An hourly close-boundary calendar may begin at01:00and end at00:00so the opening
+is explicitly the preceding midnight, the final daily NAV closes the full day,
+and the scheduler retains its existing strict cutoff/seal-before-first-test-row
+rights. Source bar-open/close/publication mappings remain separate facts to bind
+in each recipe. This does not change legacy WFO clocks or authorize filling data
+gaps. An incomplete daily interval/shard is rejected, not rounded or truncated.
+
+Nominal financial compatibility binds actual account definitions, opening state
+and execution rules before native mutation. Exact dated facts/request identity
+remain a separate witness. Product/risk-dependent nominal profile projections
+are not certified by the initial financial-window adapter; unsupported tuples
+must reject rather than hash a future dated frame into an earlier family.
+
 - Modes1/3/4/5 may use a financial adapter only where their existing schedule
   and metric requirements are supported. Mode1outer-decay/global semantics are
   not renamed causal; genuine nested validation stays inside current outer IS.

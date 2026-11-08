@@ -6,14 +6,45 @@ import numpy as np
 
 from ..core.financial_wfo import FinancialWfoProviderV1
 from ..financial_wfo import FinancialWfoWindowV1
-from ..metrics.financial_wfo import FinancialWfoStatus
+from ..metrics.financial_wfo import FinancialWfoScore, FinancialWfoStatus
 from ..wfo_execution import execute_window
 
 
 class FinancialWfoMeasurementError(ValueError):
-    def __init__(self, score):
+    def __init__(self, score, *, context=None, fold_id=None):
         self.score = score
+        self.context, self.fold_id = context, fold_id
         super().__init__(f"FINANCIAL_WFO_MEASUREMENT_{score.status.value}: {score.reason}")
+
+    def undefined_is_metadata(self):
+        score = self.score
+        if (self.context != "anti-leakage in-sample search" and not (
+                type(self.context) is str and self.context.startswith("is-only robustness subperiod "))):
+            return None
+        if (type(score) is not FinancialWfoScore or score.status not in {
+                FinancialWfoStatus.ZERO_VARIANCE, FinancialWfoStatus.INSUFFICIENT}):
+            return None
+        score.validate_snapshot()
+        if replace(score).identity != score.identity:
+            raise ValueError("financial score identity changed")
+        if (not score.valid.all() or score.bankruptcy_at_ns is not None
+                or any(s is not FinancialWfoStatus.VALID for s in score.sample_status)):
+            return None
+        # Daily evidence is retained verbatim; the score identity also binds the
+        # original physical observations without duplicating their event tape.
+        return dict(schema="financial-wfo-undefined-is-v1", status=score.status.value,
+            outcome_status="NO_VARIANCE" if score.status is FinancialWfoStatus.ZERO_VARIANCE
+                else "INSUFFICIENT_SAMPLE",
+            reason=score.reason, metric_identity=score.metric_identity,
+            score_identity=score.identity, source_identity=score.source_identity,
+            context=self.context, fold_id=self.fold_id, raw_sharpe=None,
+            opening_at_ns=score.opening_at_ns, opening_nav=score.opening_nav,
+            sample_count=score.sample_count, original_fill_count=score.original_fill_count,
+            physical_observation_count=len(score.physical_times_ns),
+            end_times_ns=score.end_times_ns.tolist(), nav=score.nav.tolist(),
+            unit_nav=score.unit_nav.tolist(), returns=score.returns.tolist(),
+            valid=score.valid.tolist(), sample_status=[s.value for s in score.sample_status],
+            sample_reasons=list(score.sample_reasons))
 
 
 class FinancialWfoEndpointScorerV1:
@@ -36,6 +67,8 @@ class FinancialWfoEndpointScorerV1:
             from ..optimization.meta_selection.financial_metrics import FinancialMetricAdapterV1
             self._meta_adapter = FinancialMetricAdapterV1()
         self.market_data = market.get("market_data")
+        from ..core.financial_wfo_clock import FinancialCausalDeadlineV1
+        self._deadline = FinancialCausalDeadlineV1()
         self._stats = dict(schema="financial-wfo-scorer-v1", financial_delegate_calls=0,
             prepare_and_execute_seconds=0., metric_report_seconds=0., financial_replays=0,
             market_cache_entries=0, scalar_placeholders=0, released_after_run=False)
@@ -43,6 +76,12 @@ class FinancialWfoEndpointScorerV1:
     def bind_walkforward_context(self, context):
         self.market_data = context.data
         self._stats["walkforward_context_signature"] = context.signature
+
+    def begin_causal_fold(self,fold):
+        self._deadline.begin(fold)
+
+    def seal_causal_fold(self,fold):
+        self._deadline.seal(fold)
 
     def validate_walkforward_plan(self, index, folds):
         from ..core.financial_wfo import FinancialWfoPeriodV1
@@ -79,7 +118,7 @@ class FinancialWfoEndpointScorerV1:
         score = result.score
         if score.status is not FinancialWfoStatus.VALID:
             # No fabricated zero label or silent legacy metric fallback.
-            raise FinancialWfoMeasurementError(score)
+            raise FinancialWfoMeasurementError(score, context=context, fold_id=fold.fold_id)
         if self.wf_config.min_trades_per_year is not None:
             raise NotImplementedError("financial WFO activity is native fills, not the legacy closed-trade penalty")
         row = dict(sharpe=score.raw_sharpe, trade_count=float("nan"), turnover=float("nan"),
@@ -100,8 +139,13 @@ class FinancialWfoEndpointScorerV1:
     def wfo_execution_reuse_contract(self):
         return None
 
+    def deterministic_is_shard_reuse_contract(self):
+        if self.wf_config.metadata.get("deterministic_is_shard_reuse") != "no_rng_v1":
+            return None
+        return {"schema":"deterministic-is-shard-reuse-v1", "no_rng":True}
+
     def prepared_cache_metadata(self):
-        return dict(self._stats)
+        return dict(self._stats,financial_selection_clocks=tuple(self._deadline.records))
 
     def release_prepared_state(self):
         self.market_data = None

@@ -622,6 +622,16 @@ class WalkForwardConfig:
                 or self.target_mode not in {"intrabar", "event_driven", "order_commands", "delivery_arbitrage"}):
             raise NotImplementedError("non-positive-price pruning requires causal Mode 4 execution WFO")
 
+        financial_undefined = self.metadata.get("financial_undefined_is_policy", "raise")
+        if type(financial_undefined) is not str or financial_undefined not in {
+                "raise", "prune_undefined_v1"}:
+            raise ValueError("financial_undefined_is_policy must be raise or prune_undefined_v1")
+        if financial_undefined != "raise" and (
+                self.scoring_backend.lower().strip() != "endpoint" or self.target_mode != "event_driven"
+                or opt_mode not in {"mode_1_decay", "mode_3_flat_minima", "mode_4_is_only_robust", "mode_5_full_robust"}
+                or self.optuna_trials <= 0 or self.mode5_calibration is not None):
+            raise NotImplementedError("financial undefined IS pruning requires an optimizing financial endpoint scorer")
+
         calendar_contract = str(self.calendar_contract).lower().strip()
         if calendar_contract not in {"exact_v2", "intersection_v2", "legacy_v1"}:
             raise ValueError("calendar_contract must be exact_v2, intersection_v2, or legacy_v1")
@@ -1042,6 +1052,10 @@ class WalkForwardEngine:
             is_pool_observer.validate(self.config, scorer)
         if self.config.scoring_backend == "endpoint" and self.scorer is None:
             raise ValueError("scoring_backend='endpoint' requires a scorer callback")
+        if self.config.metadata.get("financial_undefined_is_policy", "raise") != "raise":
+            from .backends.financial_wfo_scorer import FinancialWfoEndpointScorerV1
+            if type(self.scorer) is not FinancialWfoEndpointScorerV1:
+                raise NotImplementedError("financial undefined IS pruning requires FinancialWfoEndpointScorerV1")
         if self.config.scoring_backend == "proxy" and self.config.proxy_validation_mode == "enforce" and self.native_scorer is None:
             raise ValueError(
                 "proxy_validation_mode='enforce' requires a native_scorer; "
@@ -1610,6 +1624,9 @@ class WalkForwardEngine:
         inner_fold_rows: List[Dict[str, Any]] = []
 
         for fold in folds:
+            begin_causal = getattr(self.scorer, "begin_causal_fold", None)
+            if schedule == "per_fold_causal" and callable(begin_causal):
+                begin_causal(fold)
             if self._meta_runtime is not None:
                 self._meta_runtime.begin_fold(fold)
             fold_seed = _derive_fold_seed(self.config.random_seed, fold.fold_id)
@@ -1705,6 +1722,9 @@ class WalkForwardEngine:
             )
             if self._meta_runtime is not None:
                 selected = self._meta_runtime.select(fold, selected)
+            seal_causal = getattr(self.scorer, "seal_causal_fold", None)
+            if schedule == "per_fold_causal" and callable(seal_causal):
+                seal_causal(fold)
             params_by_fold[int(fold.fold_id)] = dict(selected.params)
 
             out = self._call_strategy(data=data, params=dict(selected.params), fold=fold)
@@ -1843,6 +1863,8 @@ class WalkForwardEngine:
 
         records: List[WalkForwardTrialRecord] = []
         seen_params = set()
+        financial_undefined = self.config.metadata.get("financial_undefined_is_policy", "raise")
+        from .backends.financial_wfo_scorer import FinancialWfoMeasurementError
         compact_ledger = bool(self.config.metadata.get("compact_trial_ledger", True))
         study_seed = int(self.config.random_seed if random_seed is None else random_seed)
         study_identifier = int(study_id)
@@ -1859,12 +1881,15 @@ class WalkForwardEngine:
             if not hasattr(self, "_sampler_studies"):
                 self._sampler_studies = []
 
-        def rejected_record(trial, params, reason, *, failure=None):
+        def rejected_record(trial, params, reason, *, failure=None, financial_failure=None):
             trial.set_user_attr("qms_rejection_reason", reason)
+            unavailable = np.nan if financial_failure is not None else 0.0
             records.append(WalkForwardTrialRecord(trial_id=int(trial.number), params=dict(params),
-                objective=-np.inf, mean_is_sharpe=0.0, mean_oos_sharpe=0.0, mean_decay=0.0,
-                std_decay=0.0, fold_metrics=[], pruned=True,
+                objective=-np.inf, mean_is_sharpe=unavailable, mean_oos_sharpe=unavailable,
+                mean_decay=unavailable, std_decay=unavailable, fold_metrics=[], pruned=True,
                 selection_metadata={"reason": reason, "state": "PRUNED",
+                    **({"stage": "is_search", "financial_undefined_measurement": financial_failure}
+                       if financial_failure is not None else {}),
                     **({"invalid_execution_intent": failure} if failure is not None else {})}))
             raise optuna.TrialPruned(reason)
 
@@ -1910,6 +1935,14 @@ class WalkForwardEngine:
                         execution_seed=study_seed,
                         study_id=study_identifier,
                     )
+            except FinancialWfoMeasurementError as error:
+                if financial_undefined != "prune_undefined_v1":
+                    raise
+                failure = error.undefined_is_metadata()
+                if failure is None:
+                    raise
+                trial.set_user_attr("financial_undefined_measurement", failure)
+                rejected_record(trial, params, error.score.reason, financial_failure=failure)
             except Exception as error:
                 failure = nonpositive_price_cause(error)
                 if (self.config.metadata.get("invalid_execution_intent_policy", "raise")
@@ -1945,9 +1978,9 @@ class WalkForwardEngine:
         study = optuna.create_study(direction="maximize", sampler=sampler, pruner=pruner)
         if bridge:
             bridge.enqueue(study, self.config.sampler_warm_start)
-        if bridge:
+        if bridge or financial_undefined != "raise":
             from .optimization.wfo_study import logging_completed
-        callbacks = [logging_callback if bridge is None else logging_completed]
+        callbacks = [logging_completed if bridge or financial_undefined != "raise" else logging_callback]
         if self.config.optuna_early_stopping is not None:
             callbacks.append(EarlyStoppingCallback(self.config.optuna_early_stopping))
         study.optimize(
@@ -2165,6 +2198,9 @@ class WalkForwardEngine:
                     "is_required_trades": required_trades,
                     "is_trade_penalty": penalty,
                     "oos_evaluated": False,
+                    **{key: is_metrics[key] for key in ("financial_metric_identity",
+                        "financial_metric_status", "original_fill_count", "activity_definition")
+                        if key in is_metrics},
                     **({"meta_observation": is_metrics["meta_observation"]}
                        if "meta_observation" in is_metrics else {}),
                     **shard_stats,
@@ -5784,6 +5820,9 @@ def _config_hash(config: WalkForwardConfig, *, strategy_rng: bool = False) -> st
     if invalid_intent != "raise" and not strategy_rng:
         # Admission changes provenance, not the RNG of an otherwise valid call.
         payload["invalid_execution_intent_policy"] = invalid_intent
+    financial_undefined = config.metadata.get("financial_undefined_is_policy", "raise")
+    if financial_undefined != "raise" and not strategy_rng:
+        payload["financial_undefined_is_policy"] = financial_undefined
     if config.sampler_config is not None or config.sampler_warm_start or config.parameter_constraints or config.result_constraints:
         payload["sampler_policy"] = {
             "config": None if config.sampler_config is None else config.sampler_config.metadata(),

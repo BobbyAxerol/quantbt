@@ -1,0 +1,62 @@
+# Q121-16.3 Public Study Protocol
+
+Calendar/budget status: **OWNER_APPROVED_2026_11_08**. Recipe code/ranges,
+modeled fact clocks and fixed-candidate admission must be sealed before study.
+This document does not report a finance outcome or authorize16.4or publication.
+
+## Approved Schedule And Scientific Baseline
+
+- ETHUSDT1h, retained official source pack2020-01through2024-04; raw archive
+  custody and normalized-prefix identity remain separate.
+- IS rolling730D, monthly OOS from2022-01,28origins through2024-04. On the
+  explicit financial hourly close-boundary calendar, split starts
+  `2022-01-01T01:00:00Z`; final closing valuation is `2024-05-01T00:00:00Z`.
+  Required economic facts at that exact boundary must be admitted separately
+  if not covered by the half-open calculation-time pack. Do not assume a
+  missing terminal funding event is zero or move the horizon silently.
+-128attempts/fold, seed731, legacyTPE, no early stopping, warm start or new
+  model/hyperparameter search. Mode4/per_fold_causal; is_subperiods1.
+- Existing native robust selection and Ridge origin-sumV1 remain unchanged.
+  Compare native/meta on the same pool; report any repeated execution cost
+  rather than claiming seed equality alone proves pool identity.
+- At least12eligible matured origins before fit/rank; claimed paired empirical
+  evaluation requires at least12valid origins spanning at least365days.
+  Calendar coverage is not actual label/activity support. Report each shortfall.
+- Representative Mode5control256attempts on its declared full-development
+  account, clearly retrospective, not historical causal or independent OOS.
+
+## Execution Order
+
+1. Freeze public P-TA/P-CARRY code/parameters, account/sizing/fees, sampled
+   clocks, missing-data rights, financial source/profile and undefined-outcome
+   policies. No outcome-driven retuning or private alpha substitution.
+2. Literal policy/clock/unit and independent accounting tests, followed by fixed
+   candidates on the actual prepared pack. Pilot is not an optimizer study.
+3. Measure preparation, request/native/adapter/reducer costs, actual activity,
+   RSS and retained-output forecast. Admit a long queue only within the
+   approved2GiB/4GiB/64MiB/reserve5GiB limits. A forecast is not an ETA promise.
+4. Execute admitted studies with frozen manifests and compact work receipts.
+   Preserve failures and all128attempt dispositions; financial invalidity must
+   not silently become label0, a profitable observation or a reduced budget.
+5. Reconcile independent diagnostic accounts and the one continuous deployment;
+   retain remaining obligations instead of implicitly flattening/canceling.
+6. Report per-fold IS/forward, R/Q/decay decomposition, consistency/activity,
+   uncertainty and costs. Negative economics is evidence, not permission to
+   replace the objective or select a favorable seed/window.
+
+## Data And Modeling Limits
+
+The owner approved real-price/rate plus modeled execution, not a venue-calibrated
+profile.31missing and8malformed-close excluded spot hours remain explicit.
+The normalized funding rows are calculation facts only. Borrow/credit, fee/rule
+history, publication/receipt and required mark/FX conventions must be declared;
+not inferred from a ZIP timestamp, stablecoin peg or later market observation.
+No fetching occurs inside a candidate/scorer loop. W3 remains reset-flat.
+
+## Current Work State
+
+- Calendar/budget: approved.
+- Normalized real facts: available, no financial study profile PASS inferred.
+- Public recipes: implementation/admission pending.
+- Long study/Mode5control: NOT_STARTED.
+- Current technical witness index: [integration progress](INTEGRATION_PROGRESS.md).

@@ -31,8 +31,8 @@ def build(value):
             operations.append(FinancialOperation(len(operations)+1, len(operations)+1,
                 "accrue_receivable" if amount > 0 else "accrue_interest", (0, 0, abs(amount)),
                 at-HOUR, at-HOUR))
-    bundle = OrderExecutionBundle(profile=OrderExecutionProfile(revision=1, maximum_orders=16,
-        maximum_reports_per_order=16, maximum_commands_per_callback=4, submit_latency_ns=0,
+    bundle = OrderExecutionBundle(profile=OrderExecutionProfile(revision=1, maximum_orders=128,
+        maximum_reports_per_order=64, maximum_commands_per_callback=4, submit_latency_ns=0,
         cancel_latency_ns=0, amend_latency_ns=0, feedback_latency_ns=0),
         instruments=(OrderExecutionInstrument(symbol=0, definition_revision=1, kind="spot", base=1,
             quote=0, price_quantum="1", quantity_quantum="1", minimum_lots=1,

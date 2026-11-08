@@ -130,6 +130,9 @@ class PublicMetaRuntime:
         invalid_intent = c.metadata.get("invalid_execution_intent_policy", "raise")
         if invalid_intent != "raise":
             anchor_policy["invalid_execution_intent_policy"] = invalid_intent
+        financial_undefined = c.metadata.get("financial_undefined_is_policy", "raise")
+        if financial_undefined != "raise":
+            anchor_policy["financial_undefined_is_policy"] = financial_undefined
         from .nested import family_policy, is_nested
         if is_nested(c):
             anchor_policy.update(family_policy(c))

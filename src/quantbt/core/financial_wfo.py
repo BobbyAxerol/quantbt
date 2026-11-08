@@ -127,6 +127,8 @@ class FinancialWfoProviderV1:
             raise ValueError("financial WFO request must preserve the approved account and daily measurement horizon")
         bundle = request.order_bundle
         if bundle is not None:
+            if bundle.algorithm_bundle is not None or bundle.package_bundle is not None:
+                raise NotImplementedError("FINANCIAL_WFO_PROFILE_UNSUPPORTED: autonomous order clocks not certified")
             closing = value.period.closing_at_ns
             boundaries = {policy.period.closing_at_ns for policy in value.policies}
             if any(t >= closing or t in boundaries or not any(
