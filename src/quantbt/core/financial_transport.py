@@ -1,0 +1,289 @@
+"""Narrow typed financial envelope, not a generic JSON or financial decoder.
+
+Header validation is separate from the immutable component walk. The native
+cold reader calls validate_components once before lowering the existing request
+and independently checks its compiled boundary descriptor before execution.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field, fields, is_dataclass
+from functools import lru_cache
+from importlib import import_module
+from types import UnionType
+from typing import Literal, Union, get_args, get_origin, get_type_hints
+
+from ..contracts._shared import ContractError
+from ..contracts.compatibility import BoundaryHandshakeV1
+from . import carry, financial_observations, liquidity_execution
+from . import order_algorithms, order_execution, package_execution, product_lifecycle, risk
+from .financial_replay import FinancialReplayRequest
+
+__all__ = ["FinancialExecutionRequestV1", "financial_component"]
+
+_BASE_CAPABILITIES = frozenset(("financial_envelope_v1", "financial_account_v1"))
+_SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
+    "financial_carry_v1", "financial_products_v1", "financial_risk_v1",
+    "order_execution_v1", "order_recorded_reports_v1", "financial_observations_v1",
+    "order_effective_rules_v1", "liquidity_execution_v1", "order_algorithms_v1",
+    "package_execution_v1", "historical_funding_entitlement_v1",
+))
+_HANDSHAKE_DEFAULT = BoundaryHandshakeV1()
+_HANDSHAKE_FIELDS = frozenset(item.name for item in fields(BoundaryHandshakeV1))
+_VERSION_FIELDS = tuple(name for name in BoundaryHandshakeV1.__dataclass_fields__
+                        if name != "required_capabilities")
+_ENVELOPE_FIELDS = frozenset(("schema_version", "handshake", "financial"))
+_COMPONENT_MODULES = (
+    "financial_replay", "financial_observations", "carry", "product_lifecycle", "risk",
+    "order_execution", "order_execution_rules", "order_recorded", "order_algorithms", "liquidity_execution",
+    "package_execution", "package_events",
+)
+
+
+def _error(path: str, message: str) -> ContractError:
+    return ContractError("INVALID_FINANCIAL_COMPONENT", path, message)
+
+
+def _state(value: object, names: frozenset[str], path: str) -> None:
+    state = getattr(value, "__dict__", None)
+    if state is not None and (type(state) is not dict or set(state) != names):
+        raise _error(path, "record state must contain only its declared fields")
+
+
+def _schema(value: object, path: str) -> None:
+    version = getattr(value, "schema_version", None)
+    if type(version) is not int or version != 1:
+        raise ContractError("SCHEMA_VERSION_MISMATCH", path + ".schema_version", "expected version 1")
+
+
+def _root(value: object, record_type: type, path: str) -> None:
+    if type(value) is not record_type:
+        raise _error(path, f"expected exact {record_type.__name__}")
+    _state(value, frozenset(item.name for item in fields(record_type)), path)
+    _schema(value, path)
+
+
+def _tuple(value: object, path: str) -> tuple:
+    if type(value) is not tuple:
+        raise _error(path, "expected an immutable tuple")
+    return value
+
+
+def _required_capabilities(financial: FinancialReplayRequest) -> tuple[str, ...]:
+    _root(financial, FinancialReplayRequest, "financial")
+    required = set(_BASE_CAPABILITIES)
+    for name, record_type, capability in (
+        ("carry_bundle", carry.CarryBundle, "financial_carry_v1"),
+        ("product_bundle", product_lifecycle.ProductBundle, "financial_products_v1"),
+        ("risk_request", risk.RiskRequest, "financial_risk_v1"),
+        ("observation_plan", financial_observations.FinancialObservationPlan, "financial_observations_v1"),
+        ("order_bundle", order_execution.OrderExecutionBundle, "order_execution_v1"),
+    ):
+        component = getattr(financial, name)
+        if component is not None:
+            _root(component, record_type, "financial." + name)
+            required.add(capability)
+    if financial.carry_bundle is not None:
+        # Entitlement history depends on these event clocks, not just bundle presence.
+        for event in _tuple(financial.carry_bundle.events, "financial.carry_bundle.events"):
+            if type(event) is not carry.CarryEvent or type(event.kind) is not str:
+                raise _error("financial.carry_bundle.events", "expected exact CarryEvent records")
+            if event.kind == "funding_entitlement":
+                if type(event.economic_at) is not int or type(event.available_at) is not int:
+                    raise _error("financial.carry_bundle.events", "entitlement clocks must be Python ints")
+                if event.available_at > event.economic_at:
+                    required.add("historical_funding_entitlement_v1")
+    orders = financial.order_bundle
+    if orders is not None:
+        prefix = "financial.order_bundle."
+        if orders.initial_risk is not None:
+            _root(orders.initial_risk, risk.RiskRequest, prefix + "initial_risk")
+            required.add("financial_risk_v1")
+        if (_tuple(orders.fee_profiles, prefix + "fee_profiles")
+                or _tuple(orders.definition_events, prefix + "definition_events")):
+            required.add("order_effective_rules_v1")
+        if _tuple(getattr(orders, "recorded_reports", ()), prefix + "recorded_reports"):
+            required.add("order_recorded_reports_v1")
+        for name, record_type, capability in (
+            ("liquidity_bundle", liquidity_execution.LiquidityExecutionBundle, "liquidity_execution_v1"),
+            ("algorithm_bundle", order_algorithms.ExecutionAlgorithmBundle, "order_algorithms_v1"),
+            ("package_bundle", package_execution.PackageExecutionBundle, "package_execution_v1"),
+        ):
+            component = getattr(orders, name)
+            if component is not None:
+                _root(component, record_type, prefix + name)
+                required.add(capability)
+        if orders.package_bundle is not None and _tuple(
+                orders.package_bundle.risk_updates, prefix + "package_bundle.risk_updates"):
+            required.add("financial_risk_v1")
+    return tuple(sorted(required))
+
+
+def _validate_handshake(handshake: object, required: tuple[str, ...]) -> None:
+    if type(handshake) is not BoundaryHandshakeV1:
+        raise ContractError("SCHEMA_HANDSHAKE_REQUIRED", "handshake", "expected exact BoundaryHandshakeV1")
+    _state(handshake, _HANDSHAKE_FIELDS, "handshake")
+    for name in _VERSION_FIELDS:
+        value = getattr(handshake, name)
+        if type(value) is not str or value != getattr(_HANDSHAKE_DEFAULT, name):
+            raise ContractError("SCHEMA_VERSION_MISMATCH", "handshake." + name,
+                                "expected the default boundary schema/API/ABI")
+    caps = _tuple(handshake.required_capabilities, "handshake.required_capabilities")
+    if any(type(capability) is not str for capability in caps):
+        raise _error("handshake.required_capabilities", "capabilities must be exact strings")
+    if len(set(caps)) != len(caps):
+        raise ContractError("DUPLICATE_CAPABILITY", "handshake.required_capabilities", "capabilities must be unique")
+    unknown = sorted(set(caps) - _SUPPORTED_CAPABILITIES)
+    if unknown:
+        raise ContractError("UNSUPPORTED_CAPABILITY", "handshake.required_capabilities", ", ".join(unknown))
+    missing = sorted(set(required) - set(caps))
+    if missing:
+        raise ContractError("MISSING_REQUIRED_CAPABILITY", "handshake.required_capabilities", ", ".join(missing))
+
+
+@lru_cache(maxsize=1)
+def _component_contracts() -> dict:
+    modules = tuple(import_module("." + name, __package__) for name in _COMPONENT_MODULES)
+    records = {
+        value for module in modules for value in vars(module).values()
+        if isinstance(value, type) and is_dataclass(value)
+        and value.__module__ == module.__name__ and value.__dataclass_params__.frozen
+    }
+    namespace = {record.__name__: record for record in records}
+    contracts = {}
+    for record in records:
+        module = next(module for module in modules if module.__name__ == record.__module__)
+        hints = get_type_hints(record, globalns=vars(module), localns=namespace)
+        contracts[record] = tuple((item, hints[item.name]) for item in fields(record))
+    return contracts
+
+
+def _matches(value: object, expected: object) -> bool:
+    origin, arguments = get_origin(expected), get_args(expected)
+    if origin in (Union, UnionType):
+        return any(_matches(value, item) for item in arguments)
+    if origin is Literal:
+        return any(type(value) is type(item) and value == item for item in arguments)
+    if origin is tuple:
+        return type(value) is tuple
+    if expected is float:
+        return type(value) in (int, float)
+    return type(value) is expected
+
+
+def _validate_tree(value: object, expected: object, path: str,
+                   contracts: dict, active: set, checked: set) -> None:
+    if not _matches(value, expected):
+        raise _error(path, f"expected immutable typed {expected}")
+    origin, arguments = get_origin(expected), get_args(expected)
+    if origin in (Union, UnionType):
+        expected = next(item for item in arguments if _matches(value, item))
+        origin, arguments = get_origin(expected), get_args(expected)
+    if origin is Literal or expected in (str, int, float, bool, type(None)):
+        return
+    identity = (id(value), expected)
+    if id(value) in active:
+        raise _error(path, "cyclic component records are unsupported")
+    if identity in checked:
+        return
+    active.add(id(value))
+    try:
+        if origin is tuple:
+            if len(arguments) == 2 and arguments[1] is Ellipsis:
+                for index, item in enumerate(value):
+                    _validate_tree(item, arguments[0], f"{path}[{index}]", contracts, active, checked)
+            else:
+                if len(value) != len(arguments):
+                    raise _error(path, "tuple width differs from the declared schema")
+                for index, (item, item_type) in enumerate(zip(value, arguments)):
+                    _validate_tree(item, item_type, f"{path}[{index}]", contracts, active, checked)
+        else:
+            if type(value) not in contracts:
+                raise _error(path, "record type is not an allowed financial component")
+            contract = contracts[type(value)]
+            _state(value, frozenset(item.name for item, _ in contract), path)
+            for item, item_type in contract:
+                child = getattr(value, item.name)
+                if item.name == "schema_version":
+                    _schema(value, path)
+                _validate_tree(child, item_type, path + "." + item.name, contracts, active, checked)
+    except AttributeError as error:
+        raise _error(path, "component record has an incomplete field state") from error
+    finally:
+        active.remove(id(value))
+    checked.add(identity)
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class FinancialExecutionRequestV1:
+    """Opt-in envelope retaining the exact existing financial request object.
+
+    Construction and validate check headers and used-component roots only.
+    validate_components is the strict cold-ingress walk, not a per-bridge copy.
+    Native capability negotiation remains mandatory and is not inferred here.
+    """
+
+    financial: FinancialReplayRequest
+    handshake: BoundaryHandshakeV1 | None = None
+    schema_version: int = field(default=1, init=False)
+
+    def __post_init__(self) -> None:
+        if self.handshake is None:
+            object.__setattr__(self, "handshake", BoundaryHandshakeV1(
+                required_capabilities=_required_capabilities(self.financial)))
+        self.validate()
+
+    def validate(self) -> None:
+        """Recheck headers, root schemas and requirements, including tampering."""
+        if type(self) is not FinancialExecutionRequestV1:
+            raise _error("financial_request", "expected exact FinancialExecutionRequestV1")
+        _state(self, _ENVELOPE_FIELDS, "financial_request")
+        _schema(self, "financial_request")
+        _validate_handshake(self.handshake, _required_capabilities(self.financial))
+
+    def validate_components(self) -> None:
+        """Validate immutable field types once at native cold ingress, not economics."""
+        self.validate()
+        _validate_tree(self.financial, FinancialReplayRequest, "financial",
+                       _component_contracts(), set(), set())
+
+    @classmethod
+    def from_mapping(cls, value: dict) -> FinancialExecutionRequestV1:
+        """Read exactly three envelope fields; financial must already be typed.
+
+        Only a complete typed handshake or an exact eight-field dict is read.
+        A handshake dict may use a list of strings, normalized to a sealed tuple.
+        This method does not deserialize financial JSON or arbitrary objects.
+        """
+        if cls is not FinancialExecutionRequestV1:
+            raise _error("financial_request", "envelope subclasses are unsupported")
+        if (type(value) is not dict or any(type(key) is not str for key in value)
+                or set(value) != _ENVELOPE_FIELDS):
+            raise _error("financial_request", "expected exactly schema_version, handshake and financial")
+        if type(value["schema_version"]) is not int or value["schema_version"] != 1:
+            raise ContractError("SCHEMA_VERSION_MISMATCH", "schema_version", "expected version 1")
+        handshake = value["handshake"]
+        if type(handshake) is dict:
+            if (any(type(key) is not str for key in handshake)
+                    or set(handshake) != _HANDSHAKE_FIELDS):
+                raise _error("handshake", "every boundary schema/API/ABI/capability field is required")
+            if any(type(handshake[name]) is not str for name in _VERSION_FIELDS):
+                raise _error("handshake", "boundary versions must be exact strings")
+            caps = handshake["required_capabilities"]
+            if type(caps) not in (tuple, list) or any(type(cap) is not str for cap in caps):
+                raise _error("handshake.required_capabilities", "expected a tuple or list of exact strings")
+            handshake = BoundaryHandshakeV1(**handshake)
+        if type(handshake) is not BoundaryHandshakeV1:
+            raise ContractError("SCHEMA_HANDSHAKE_REQUIRED", "handshake", "expected a complete boundary handshake")
+        return cls(financial=value["financial"], handshake=handshake)
+
+
+def financial_component(value: object) -> FinancialReplayRequest:
+    """Unwrap a checked envelope, preserving the legacy component-direct path."""
+    if type(value) is dict:
+        return FinancialExecutionRequestV1.from_mapping(value).financial
+    if type(value) is FinancialExecutionRequestV1:
+        value.validate()
+        return value.financial
+    if isinstance(value, FinancialReplayRequest):
+        return value
+    raise _error("financial_request", "expected a strict envelope dict, FinancialExecutionRequestV1 or FinancialReplayRequest")

@@ -23,6 +23,7 @@ if TYPE_CHECKING:
     from .liquidity_execution import LiquidityExecutionBundle
     from .risk import RiskRequest
     from .order_execution_rules import OrderExecutionFeeProfile, OrderExecutionDefinition
+    from .order_recorded import OrderExecutionRecordedReport
 
 __all__ = [
     "OrderExecutionProfile", "OrderExecutionInstrument", "OrderExecutionFee",
@@ -348,12 +349,25 @@ class OrderExecutionBundle:
     liquidity_bundle: LiquidityExecutionBundle | None = None
     algorithm_bundle: ExecutionAlgorithmBundle | None = None
     package_bundle: PackageExecutionBundle | None = None
+    recorded_reports: tuple[OrderExecutionRecordedReport, ...] = ()
     schema_version: int = field(default=1, init=False)
 
     def __post_init__(self) -> None:
         from .order_algorithms import ExecutionAlgorithmBundle
         from .order_execution_rules import OrderExecutionFeeProfile, OrderExecutionDefinition
         from .liquidity_execution import LiquidityExecutionBundle
+        from .order_recorded import OrderExecutionRecordedReport
+        _tuple(self.recorded_reports, "recorded_reports", OrderExecutionRecordedReport)
+        if self.recorded_reports:
+            if (self.opportunities or self.liquidity_bundle is not None
+                    or self.algorithm_bundle is not None or self.package_bundle is not None):
+                raise ValueError("recorded_reports cannot mix with synthetic execution inputs")
+            if self.fee_profiles or self.definition_events:
+                raise ValueError("recorded fee-volume/definition revisions are not supported")
+            if any(row.mode != self.profile.report_mode for row in self.recorded_reports):
+                raise ValueError("recorded report mode must match profile.report_mode")
+            if any(row.command.demand_unit not in (None, "lots") for row in self.scheduled_commands):
+                raise ValueError("recorded reports require lots-based commands")
         liquidity_events = ()
         algorithm_events = ()
         package_events = ()
@@ -402,7 +416,7 @@ class OrderExecutionBundle:
         _tuple(self.scheduled_commands, "scheduled_commands", OrderExecutionScheduledCommand)
         _tuple(self.opportunities, "opportunities", OrderExecutionOpportunity)
         _tuple(self.decision_times, "decision_times", int)
-        if 1 + (self.package_bundle is not None) + len(package_events) + (self.liquidity_bundle is not None) + (self.algorithm_bundle is not None) + len(algorithm_events) + len(liquidity_events) + len(self.fee_profiles) + len(self.definition_events) + len(self.scheduled_commands) + len(self.opportunities) + len(self.decision_times) > self.maximum_events:
+        if 1 + len(self.recorded_reports) + (self.package_bundle is not None) + len(package_events) + (self.liquidity_bundle is not None) + (self.algorithm_bundle is not None) + len(algorithm_events) + len(liquidity_events) + len(self.fee_profiles) + len(self.definition_events) + len(self.scheduled_commands) + len(self.opportunities) + len(self.decision_times) > self.maximum_events:
             raise ValueError("order inputs exceed maximum_events before generated events")
         _integer(self.started_at, "started_at", _I64_MIN, _I64_MAX)
         for instant in self.decision_times:
@@ -411,7 +425,7 @@ class OrderExecutionBundle:
             raise ValueError("liquidity event symbol must bind an order instrument")
         if any(event.symbol not in {item.symbol for item in self.instruments} for event in algorithm_events):
             raise ValueError("algorithm observation symbol must bind an order instrument")
-        for events in (self.scheduled_commands, self.opportunities, self.definition_events, liquidity_events, algorithm_events):
+        for events in (self.recorded_reports, self.scheduled_commands, self.opportunities, self.definition_events, liquidity_events, algorithm_events):
             if any(event.available_at < self.started_at for event in events):
                 raise ValueError("event available_at must not precede started_at")
         if self.algorithm_bundle is not None:
