@@ -7,6 +7,14 @@ failed runs. It is not a financial, empirical, remote or release certificate.
 The [unified plan](../upgrade/implement.md#mandatory-buildtest-cleanup-gate) and
 [workspace rules](../AGENTS.md#build-and-test-cleanup) govern this procedure.
 
+Latest local financial-WFO observation round:
+[Q121-16.3 observation cleanup](maintenance/Q121_16_3_OBSERVATION_CLEANUP.md)
+records exact inactive build/import/test removal, verified wheel restoration and
+cold import, 4,914 terminal protected-file checks and 168.6875 MiB total observed
+free-space recovery. Primary/offline environments, artifacts, source, market data
+and failures remain. This operational PASS does not close the long carry pilot
+or performance gate; Q121-16.3 stays open and no optimizer queue was launched.
+
 Latest local package cleanup:
 [M5-12](maintenance/M5_12_CLEANUP.md) records terminal wheel/sdist consumers,
 exact artifact/input custody,619,225,088bytes recovered at final cleanup and

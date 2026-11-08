@@ -159,6 +159,7 @@ def compare(output):
         p50_seconds=medians, p95_seconds=tails, bounded_p50_ratio=medians[1] / medians[0],
         peak_rss_bytes=[r["peak_rss_bytes"] for r in results],
         performance_scope="FIXED_30D_REAL_INPUT_EXECUTION_PLUS_REDUCTION_NOT_FULL_WFO",
+        performance_disposition="BOUNDED_MEASUREMENT_NOT_ALL_WORKLOAD_PERFORMANCE_GATE",
         study_attempts=0, publication="NOT_AUTHORIZED")
     with (output / "comparison.json").open("x") as stream:
         json.dump(report, stream, sort_keys=True, indent=2, allow_nan=False)

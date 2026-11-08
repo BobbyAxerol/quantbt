@@ -57,6 +57,11 @@ No fetching occurs inside a candidate/scorer loop. W3 remains reset-flat.
 
 - Calendar/budget: approved.
 - Normalized real facts: available, no financial study profile PASS inferred.
-- Public recipes: implementation/admission pending.
+- Public recipes: implemented with literal/actual-native unit witnesses. Fixed
+  P-TA730Dcontrols completed (two valid, one retained invalid price); P-CARRY
+  first730Dcontrol hit its300second guard. The approved native observation
+  specialization passes artifact parity, but the repeated730Dcontrol also hits
+  the guard. Long carry study remains NOT_ADMITTED; no useful speedup or elapsed
+  completion time has been certified.
 - Long study/Mode5control: NOT_STARTED.
 - Current technical witness index: [integration progress](INTEGRATION_PROGRESS.md).

@@ -2,7 +2,7 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Latest authorized state - Q121-16.3:** **APPROVED_LOCAL / CONTRACT_AND_DATA_ADMISSION_IN_PROGRESS**.
+**Latest authorized state - Q121-16.3:** **LOCAL_INTEGRATION_PARTIAL / MATURE_AND_REAL_STUDY_GATES_OPEN**.
 The owner approved independent candidate/forward accounts, one continuous native
 deployment account retaining positions/orders/reservations/debt/claims, and
 terminal valuation without implicit flattening or debt removal. The separately
@@ -13,7 +13,15 @@ Bounded public historical data acquisition is approved; pack admission precedes
 studies. See [registration](../docs/upgrades/q121-16-3/registration.md),
 [contract](../docs/upgrades/q121-16-3/financial_wfo_contract.md) and
 [qualification map](../docs/upgrades/q121-16-3/qualification_map.md).
-No16.3financial study, test PASS or capability promotion is claimed by this entry.
+The [integration progress](../docs/upgrades/q121-16-3/INTEGRATION_PROGRESS.md)
+records498current-candidate Python tests PASS,45Rust tests PASS and exact
+old/new native-output/score parity, not a phase-wide unique-test sum. Local
+native candidate002is source/build/wheel-bound. Synthetic mature off/shadow/
+active tests do not substitute for registered real-study support. Hybrid facts
+retain31missing and8excluded spot hours. The carry730Dpilot still hits its300s
+guard, and30Dp50regresses; this is not performance or capability promotion.
+The observation round cleanup/restoration proof passes; the parent phase exit,
+real studies, remaining matrix and final-source qualification remain open.
 Q121-16.4..16.8, CI/push/merge/tag/publication remain unauthorized.
 
 **Historical authorized state - Q121-16.2:** **LOCAL_SCOPE_COMPLETE /
@@ -43082,7 +43090,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 |---|---|---|---|
 | [Q121-16.1](#q121-16-1) |01..16;16-W01/W04/W05 |153records reconciled to direct slices or specific downstream gates;47lock successors; optional fixtures; current projection |LOCAL_SCOPE_COMPLETE / OWNER_REVIEW_READY |
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
-| [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | PROPOSED_NOT_STARTED |
+| [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_INTEGRATION_PARTIAL; MATURE/REAL_STUDY_GATES_OPEN |
 | [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | PROPOSED_NOT_STARTED |
 | [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | PROPOSED_NOT_STARTED |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | PROPOSED_NOT_STARTED |
@@ -43412,7 +43420,7 @@ performance INCONCLUSIVE outcomes are not waived.16.3has not started.
 <a id="q121-16-3"></a>
 #### Phase Q121-16.3 - Financial WFO, Public Route Parity And Mature Meta Qualification
 
-**Status:** APPROVED_LOCAL / CONTRACT_AND_DATA_ADMISSION_IN_PROGRESS.
+**Status:** LOCAL_INTEGRATION_PARTIAL / MATURE_AND_REAL_STUDY_GATES_OPEN.
 **Goal:** replace the current financial-request WFO blocker with an explicitly
 supported shared-runtime adapter and qualify realistic existing-route studies.
 **Entry / Dependencies:**16.1/16.2 pass; approved trial/deployment boundaries,
@@ -43482,6 +43490,58 @@ No private alpha source was opened; no optimizer/account execution/build or
 network data pack has run at registration. Read-only source/receipt review is
 not a passing16.3certificate. Proposed exact recipe/window/source manifests
 must be frozen before financial outcomes; support failures stay visible.
+
+**Explicit Clock / Integration Journal (2026-11-08, UTC):** owner approval
+adds explicit financial opening/closing/first-action clocks and the hybrid data
+profile with raw retained, malformed spot-close rows excluded and gaps explicit.
+Commits`83f923f`,`bcc6d41`,`b4ffc4a`,`fc30b64` implement versioned daily/exact-flow
+measurement, independent-versus-continuous typed windows, immutable prefix fact
+ownership, actual economics/request binding and original-native WFO delegation.
+`financial-public-wfo-integration-02` has111PASS; architecture03PASS uses the same
+source-pin SHA807d648051ff86458cfd7db0151e4dfe1a425f15a690d45b5bd091c32687db99.
+`hybrid-source-oracles-02` has70PASS under its narrower tool scope. Original
+failed invocations remain FAIL_RETAINED. The real normalized pack has156archive
+sources/37,968perpetual hours/4,746funding calculation records, with31missing and
+8excluded spot hours retained in its gap map. This is not an observed credit,
+publication, fee/rule or financial-study profile certificate. Native candidate004
+from16.2is reused by exact build-source/wheel/extension hashes; no Rust build or
+primary-environment change. Mature fit/rank/future-mutation, public recipes and
+registered long studies, final-source/route/sampler qualification and cleanup
+remain open. See [interim scope/evidence/limits](../docs/upgrades/q121-16-3/INTEGRATION_PROGRESS.md).
+
+**Public Recipe / Observation Performance Journal (2026-11-08, UTC):**
+Owner-approved explicit funding milliseconds, undefined-IS pruning and finite
+nonpositive P-TA price pruning preserve the128attempt budget and original
+scientific contracts. Commit`678812e` records those public recipes and financial
+clock/rule integration;`financial-python-source-final-04` has225PASS in51.77s
+pytest with unchanged-source receipt. The two valid P-TA730Dcontrols preserve
+their prior account hashes; the third retains a typed invalid-price disposition.
+The P-CARRY730Dpilot remains FAIL_RETAINED at300.54seconds with no completed
+account inferred. Bounded30Dprofiling identified native execution cost; it is
+not a substitute study. Owner approval then permits only FX/mark observation
+lifecycle-clone avoidance, exact differential/rollback/retention tests and new
+local native0.4.4candidate002, documented in the
+[specialization registration](../docs/upgrades/q121-16-3/observation_specialization.md).
+Commit`5b38c84` binds the new candidate to its own source/build/wheel receipt;
+old candidate001 remains historical and cannot certify changed Rust source.
+No recipe/horizon/trials/ABI, CI/publication or16.4activation change is approved.
+
+**Observation Specialization Result (2026-11-08, UTC):** commit`fa3aa88`
+passes4Rust differential tests(including1,152seeded cases) and41selected original
+lifecycle tests. Source-bound local native candidate002build, old/new all-native-
+field/financial-score parity over score/compact/audit and498current-candidate
+Python regression tests PASS. This is **not performance closure**: the fixed30D
+p50 increases1.001632to1.210455seconds; the repeated730Dcarry control again hits
+300.435seconds before completion. No optimizer queue was launched and no runtime
+guard/scientific scope was relaxed. Additional90Dprofiling records11.286seconds
+inside native advance out of12.565seconds execution/binding; it does not identify
+an individual Rust root cause. Broader scheduler/transaction optimization is not
+silently authorized. See the
+[full measured result](../docs/upgrades/q121-16-3/OBSERVATION_SPECIALIZATION_REPORT.md).
+Two host-verified cleanup rounds preserve all protected hashes and recover
+176,881,664bytes; exact-wheel restoration/cold import PASS before staging is
+removed again. Q121-16.3remains OPEN for performance admission, real studies,
+remaining matrix/source qualification and final report;16.4remains unstarted.
 
 <a id="q121-16-4"></a>
 #### Phase Q121-16.4 - Economic Family Campaigns And Public Alpha Real-Market Acceptance
