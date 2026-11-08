@@ -13,9 +13,10 @@ LANE = ROOT / ".maturin/q121-03/attempt-001"
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--revision", type=int, choices=(1,2,3,4,5,6,7), default=1)
-    parser.add_argument("--phase", choices=("q121-03", "q121-04", "q121-05", "q121-06", "q121-07", "q121-08", "q121-09", "q121-10", "q121-11", "q121-12", "q121-14", "q121-15", "q121-16-2"), default="q121-03")
+    parser.add_argument("--phase", choices=("q121-03", "q121-04", "q121-05", "q121-06", "q121-07", "q121-08", "q121-09", "q121-10", "q121-11", "q121-12", "q121-14", "q121-15", "q121-16-2", "q121-16-3"), default="q121-03")
     parser.add_argument("--reuse-q12111", action="store_true", help="Restore exact candidate005 only with unchanged Rust build inputs")
     parser.add_argument("--reuse-q12112", action="store_true", help="Restore exact historical-funding candidate002; no rebuild")
+    parser.add_argument("--reuse-q121162", action="store_true", help="Stage exact Q121-16.2 candidate004 only with unchanged native build inputs")
     parser.add_argument("--build-receipt", help="Exact passing source-bound Q121-16.2 build receipt")
     parser.add_argument("--restore", action="store_true", help="Recreate cleaned Q121-16.2 staging; never rewrite its sealed receipt")
     args = parser.parse_args()
@@ -25,6 +26,11 @@ def main():
         raise ValueError("Q121-11 revisions above5 are not registered")
     if args.phase not in {"q121-08", "q121-11"} and args.revision>4:
         raise ValueError("candidate revisions5..7 registered only for Q121-08 correctness closure")
+    if args.phase == "q121-16-3" and (args.revision != 1 or not args.reuse_q121162
+            or args.reuse_q12111 or args.reuse_q12112 or args.build_receipt or args.restore):
+        raise ValueError("Q121-16.3 initial candidate requires only explicit exact Q121-16.2 reuse")
+    if args.reuse_q121162 and args.phase != "q121-16-3":
+        raise ValueError("Q121-16.2 reuse is registered only for Q121-16.3")
     global LANE
     LANE = ROOT / ".maturin" / args.phase / "attempt-001"
     suffix = "" if args.revision == 1 else f"-v{args.revision}"
@@ -38,6 +44,24 @@ def main():
         raise ValueError("candidate receipt exists; use explicit verified restoration, not overwrite")
     wheels = list((LANE / f"native-wheel{suffix}").glob("*.whl"))
     reused = None
+    if args.reuse_q121162:
+        import qualify
+        qualify.LANE = LANE
+        prior = ROOT / ".maturin/q121-16-2/attempt-001"
+        candidate_path = prior / "native-candidate-v4.json"
+        candidate = json.loads(candidate_path.read_text())
+        reused = candidate["source_matched_reuse"]
+        build_path = ROOT / reused["build_receipt"]
+        source_path = build_path.parent / "source-pins.json"
+        build = json.loads(build_path.read_text())
+        if (not build["source_unchanged"] or build["status"] != "PASS"
+                or hashlib.sha256(source_path.read_bytes()).hexdigest() != reused["rust_source_pins_sha256"]
+                or json.loads(source_path.read_text()) != qualify.pins(rust_only=True)):
+            raise ValueError("Q121-16.2 native build/source binding changed; no stale reuse")
+        wheel = ROOT / candidate["wheel"]
+        if wheels or wheel.is_symlink() or hashlib.sha256(wheel.read_bytes()).hexdigest() != candidate["wheel_sha256"]:
+            raise ValueError("exact Q121-16.2 wheel custody failed")
+        wheels = [wheel]
     if args.reuse_q12112:
         if args.phase not in {"q121-14", "q121-15"} or args.revision != 1 or args.reuse_q12111:
             raise ValueError("Q121-12 reuse requires the registered Q121-14/15 candidate001")

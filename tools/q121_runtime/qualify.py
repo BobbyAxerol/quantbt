@@ -28,7 +28,7 @@ def digest(path):
 
 
 def pins(rust_only=False, tools_only=False):
-    scope = (["tools/q121_runtime", "tests/contracts/test_q121_runtime_owner.py", "tests/contracts/test_q121163_data_collection.py", "tests/liquidity_q12109/test_observed_normalization.py"] if tools_only else
+    scope = (["tools/q121_runtime", "tests/contracts/test_q121_runtime_owner.py", "tests/contracts/test_q121163_data_collection.py", "tests/contracts/test_q121163_market_facts.py", "tests/liquidity_q12109/test_observed_normalization.py"] if tools_only else
         ["rust"] if rust_only else ["rust", "src", "tests/native_event", "tests/contracts", "tests/accounting_q12104", "tests/carry_q12105", "tests/products_q12106", "tests/risk_q12107", "tests/orders_q12108", "tests/liquidity_q12109", "tests/algorithms_q12110", "tests/packages_q12111", "tests/families_q12112", "tests/apf_q12113", "tests/options", "tests/test_q12105_funding_clock.py", "tools/q121_runtime"])
     if LANE.parent.name in {"q121-13","q121-14","q121-15","q121-16","q121-16-1","q121-16-2","q121-16-3"} and not rust_only and not tools_only:
         scope += ["tests/metrics", "tests/diagnostics", "tools/check_module_architecture.py",
@@ -147,8 +147,8 @@ def run(lock_fd):
         raise ValueError("qualification source scopes are mutually exclusive")
     if args.phase == "q121-16-1" and (args.candidate or args.rust_only):
         raise ValueError("Q121-16.1 authorizes no native build/import staging")
-    if args.phase == "q121-16-3" and (args.candidate or args.rust_only):
-        raise ValueError("Q121-16.3 candidate/build staging needs its exact source/artifact admission")
+    if args.phase == "q121-16-3" and (args.rust_only or args.candidate_revision != 1):
+        raise ValueError("Q121-16.3 currently admits only exact reused candidate001; no native build")
     if args.phase=="q121-03" and args.candidate_revision>3:
         raise ValueError("candidate revision not registered for Q121-03")
     if args.phase=="q121-11" and args.candidate_revision>5:
@@ -211,7 +211,7 @@ def run(lock_fd):
                 if not path.is_file() or path.is_symlink() or digest(path) != expected:
                     raise ValueError("selected native candidate missing/changed; never fall through to old installed native")
             env["QUANTBT_REPAIR_NATIVE_SHA256"] = next(value for name, value in selected["native_members"].items() if name.endswith(".so"))
-        if args.phase == "q121-16-2":
+        if args.phase in {"q121-16-2", "q121-16-3"}:
             selected = json.loads((LANE / f"native-candidate{suffix}.json").read_text())
             binding = selected["source_matched_reuse"]
             if not binding:
