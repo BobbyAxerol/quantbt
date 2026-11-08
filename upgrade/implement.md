@@ -43083,7 +43083,7 @@ installed. No automatic push, main merge, tag, CI, release or production activat
 <a id="q121-followup-acceptance"></a>
 ### Q121 Follow-Up Acceptance - Current Debt, Public Alphas And Real Data
 
-**Status:** Q121-16.1_LOCAL_SCOPE_COMPLETE / Q121-16.2_LOCAL_IN_PROGRESS / LATER_SUBPHASES_PROPOSED.
+**Status:** Q121-16.1_AND_16.2_LOCAL_SCOPE_COMPLETE / Q121-16.3_PUBLIC_STUDIES_RUNNING / Q121-16.4_APPROVED_PREPARATION_ONLY / LATER_SUBPHASES_PROPOSED.
 **Authority:** the owner requests a detailed assessment of existing/missing
 tests and smaller phases to close acceptance, with public simulated strategies
 executed through QuantBT on real data. This is planning permission only.
@@ -43092,12 +43092,15 @@ The accepted Q121-16 local disposition and all old receipts remain unchanged.
 The owner additionally requests [performance/resource work in every subphase](#q121-followup-optimization-contract)
 and [actual public strategy execution](#q121-followup-public-strategies), not
 only helper/oracle tests. The initial proposal is superseded by the approval below.
-**Current execution approval:** the owner approved Q121-16.1 (locally complete)
-and then Q121-16.2 LOCAL with explicit opt-in NAV semantics. The current
-[registration](../docs/upgrades/q121-16-2/registration.md) and
-[budget](../docs/upgrades/q121-16-2/test_execution_plan.json) govern16.2.
-Transport/report semantic freeze is pending;16.3..16.8 remain separately
-approval-gated. No CI/push/publication approval.
+**Current execution approval:** Q121-16.1/16.2are locally complete in their
+recorded scopes. Q121-16.3has admitted public studies running under its exact
+source/resource freeze; see its [current report](../docs/upgrades/q121-16-3/FINAL_STUDY_ADMISSION_REPORT.md).
+The owner now approves Q121-16.4with sequential financial handoff after16.3,
+explicit hybrid profile limits and bounded public discovery after16.3closeout.
+Its [registration](../docs/upgrades/q121-16-4/registration.md) permits only
+read-only inventory/docs preparation while that queue is active. Actual new
+recipe/data/pilot admission remains required;16.5..16.8and CI/push/publication
+are not activated. Historical journals/receipts below remain unchanged.
 
 These eight acceptance subphases attach to the existing Q121 owners and
 Q121-16-W01..W06. They do not renumber the guide's16phases, add to its96original
@@ -43111,8 +43114,8 @@ public report-ingestion behavior needs its own approved semantics before code.
 |---|---|---|---|
 | [Q121-16.1](#q121-16-1) |01..16;16-W01/W04/W05 |153records reconciled to direct slices or specific downstream gates;47lock successors; optional fixtures; current projection |LOCAL_SCOPE_COMPLETE / OWNER_REVIEW_READY |
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
-| [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_INTEGRATION_PARTIAL; MATURE/REAL_STUDY_GATES_OPEN |
-| [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | PROPOSED_NOT_STARTED |
+| [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | ADMITTED_PUBLIC_STUDIES_RUNNING / PHASE_EXIT_OPEN |
+| [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | OWNER_APPROVED_READ_ONLY_PREPARATION / FINANCIAL_ENTRY_PENDING_16.3 |
 | [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | PROPOSED_NOT_STARTED |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | PROPOSED_NOT_STARTED |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
@@ -43768,7 +43771,10 @@ phase synthesis and terminal host cleanup remain pending;16.4is not started.
 <a id="q121-16-4"></a>
 #### Phase Q121-16.4 - Economic Family Campaigns And Public Alpha Real-Market Acceptance
 
-**Status:** PROPOSED_NOT_STARTED / PILOT_AND_DATA_PROTOCOL_APPROVAL_REQUIRED.
+**Status:** OWNER_APPROVED_READ_ONLY_PREPARATION / WAIT_Q121_16_3_CLOSEOUT_AND_RECIPE_ADMISSION.
+**Current registration:** [scope/architecture/admission/cleanup](../docs/upgrades/q121-16-4/registration.md),
+[retained-data inventory](../docs/upgrades/q121-16-4/data_intake.json) and
+[74-card acceptance intake](../docs/upgrades/q121-16-4/acceptance_intake.json).
 **Goal:** exercise required families as complete researcher-like campaigns,
 not only tiny goldens, with observed market inputs and disclosed model assumptions.
 **Entry / Dependencies:**16.1/16.2;16.3 when a pilot uses WFO; qualified data
@@ -43819,6 +43825,22 @@ data dependency with an affected claim, not permission to substitute an unrelate
 labels, positive/negative/inactive outcomes, financial first divergence and cleanup.
 **Commit Boundary / Rollback:** public examples/tests and evidence separately;
 production fixes narrowly scoped with red/green independent accounting proof.
+
+**Owner-Approved Entry / Data Intake:** the owner approves16.4following the
+recommended sequential handoff after16.3. While its live source/financial
+owner is active, only read-only inventory and unpinned docs are prepared;
+no runtime/test/tool/example edits, new account/optimizer/build or cleanup of
+active staging. The owner separately approves explicit hybrid fees/credit/
+rules with mandatory true-product/price/expiry/fixing/clock blockers intact,
+and public discovery after16.3closeout capped at32requests/16MiB, no credentials
+or bulk backfill. Discovery and new financial runs have not been executed.
+Raw custody checks156retained archive/checksum pairs plus the closing funding
+archive with no missing/hash mismatch; two legacy ETH/BTC tapes each have37,968
+contiguous valid OHLC rows. These price/custody checks are not new campaign or
+observed-profile admission. All74primary intake cards map exactly once; four
+also need16.6consumer evidence without reassigning/waiving their old clauses.
+The1,648members frozen for16.3still match. Separate concrete recipe/data/pilot
+admission precedes finance; no full-phase PASS or16.5/CI/publication activation.
 
 <a id="q121-16-5"></a>
 #### Phase Q121-16.5 - Observed Liquidity, Parent/Package Coverage And Calibratable Costs

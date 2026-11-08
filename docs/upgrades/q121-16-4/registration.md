@@ -1,0 +1,166 @@
+# Q121-16.4 Economic Campaign Admission
+
+Status: OWNER_APPROVED / READ_ONLY_PREPARATION_IN_PROGRESS.
+Financial execution: NOT_STARTED / WAIT_Q121_16_3_CLOSEOUT_AND_RECIPE_ADMISSION.
+Entry reviewed at commit `23138a96cda40e2ebff8839c62feade0b753016d` on branch
+`feat/v1.2.1-economics-apf`; core 1.2.1 / native 0.4.4 unchanged.
+
+## Authority And Dependencies
+
+The owner approves [Q121-16.4](../../../upgrade/implement.md#q121-16-4), after
+the explicitly recommended sequential handoff from Q121-16.3. While its live
+study queue holds the source/financial owner, this phase only reads sources,
+manifests, archived facts and current resource state, and writes unpinned docs.
+It does not edit runtime/tests/tools/examples, open another financial worker,
+change its admission-bound documents, or delete active staging.
+
+The owner separately approves an explicit hybrid profile for missing historical
+fees, credit/capacity and rules. This does not waive actual product identity,
+market/expiry/fixing/clock prerequisites; quota is finite and explicit. Missing
+receipt observations cannot be manufactured from ETH, nor fixing from last
+close. A later modeled sensitivity is not an observed issuer/venue certificate.
+The owner also approves bounded public-source discovery after Q121-16.3
+closeout: at most 32 requests / 16 MiB body bytes, no credentials or bulk
+backfill; present the resulting manifest/collection scope before wider work.
+This prospective approval has not been executed. No network call or new data
+collection has run here.
+
+Authoritative guides, read before this registration:
+
+- [Q121-04](../../../upgrade/QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-04): postings, reservations, valuation and independent fixed-fact reconciliation.
+- [Q121-05](../../../upgrade/QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-05): actual entitlement, debt/claims, spendability and sparse economic clocks.
+- [Q121-06](../../../upgrade/QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-06): actual dated products, fixing/payment and option conventions.
+- [Q121-07](../../../upgrade/QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-07): supplied risk profiles, actual versus projected exposure and feasible recovery.
+- [Q121-12](../../../upgrade/QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-12): complete public family campaigns, not schema-only integration.
+- [Hedge chapter 38](../../../upgrade/QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#v14-hedge) and the [historical-data companion](../../../upgrade/QUANTBT_HISTORICAL_DATA_REQUIREMENTS_ARB_EXECUTION_V1_VI.md): actual-filled debt-adjusted exposure, data dependency closure, field-level provenance and missing-data policy.
+
+The companion SHA-256 is
+`25dd71769e22a01894c1fe8144bf7b98356994929c06f5d46ed38a97dddf55fa`;
+guide SHA-256 is
+`436752f1b60877f24bfe8453b9e99f9abdf34bade345839b4cb7ab3f633955bc`.
+The historical texts are not rewritten to suggest their original test/data
+requirements have now passed.
+
+## Work Packages And Approval Boundaries
+
+| WP | Current admission work | Before financial execution / exit |
+|---|---|---|
+| A: data | [Inventory](data_intake.json) distinguishes verified retained bytes, legacy prices and missing handoffs. | Admit actual snapshot/units/clocks/gaps and complete each recipe's dependency graph. A filename or checksum alone is not financial admission. |
+| B: carry/pair/basket | Map current public family bindings, native authority and existing oracles. | Freeze public policies, initial assets/debt, financing/hedge rules, activity support and per-checkpoint expected bridges; then literal controls and fixed pilots. |
+| C: dated lifecycle | Record actual near/far, expiry, fixing, premium and payment prerequisites. | Register at least three genuine cycles, including universe/selection rights, before outcomes. No continuous-contract execution or inferred fixing. |
+| D: conversion/venues/receipt | Distinguish native package resource graphs from feedback-dependent policy. | Freeze net-output lots, fee currencies, prefunding, credit/transfer/recovery and receipt obligations; actual downstream consumption must reconcile. |
+| E: adverse state | Carry known stale/missing/recall/partial/liquidation and terminal claims into the test design. | Independent literal amounts/status/order plus generated compositions; precommit rollback and postcommit preservation are different checks. |
+| F: public bindings | [Acceptance intake](acceptance_intake.json) maps all 74 primary scope cards without claiming PASS. | Compare the same exact request/policy through applicable family and generic facades; retain financial, execution and policy parity separately. |
+
+Q121-16.3's completed optimizer/economic evidence is reused only under exact
+recipe/data/account/source/metric identity. Do not repeat its TA or Carry
+optimizer studies to add a family label. Its generic Carry run does not by
+itself prove `QuantBTEndpoint.arbitrage` family execution, financed borrowing,
+basket, dated settlement or receipt economics.
+
+## Existing Public Architecture, Not A New Simulator
+
+Use the existing `FamilyExecutionSpec` and asset/account/instrument bindings in
+`quantbt.core.financial_family`, plus an exact `FinancialReplayRequest` with
+`OrderExecutionBundle`. Current family validation accepts that typed request;
+it does not silently accept a dict or the generic financial transport envelope.
+Do not claim that generic transport qualification covers a family shape it
+cannot express.
+
+| Family | Existing public route | Native execution / admission note |
+|---|---|---|
+| `funding`, `basis`, `spot_perp_cash_carry` | `QuantBTEndpoint.arbitrage(arb_type=..., spec=...)` | Actual spot assets, derivative positions, funding and explicit borrow/repay; cash-only Carry is not financed Carry. |
+| `stat_arb_pair`, `index_basket` | `QuantBTEndpoint.arbitrage(arb_type=..., spec=...)` | Prefix-owned ratio/forecast; at least three bound instruments for basket. No full-history fitted beta. |
+| `calendar_spread` | `QuantBTEndpoint.arbitrage(arb_type=..., spec=...)` | Actual near/far IDs and product definition/fixing/expiry/payment events. |
+| `triangular` | `QuantBTEndpoint.arbitrage(arb_type="triangular", spec=...)` | Exactly three edges/assets; sequential package resources spend actual net output. Four-currency cycle is a separate portfolio packet. |
+| `cross_exchange` | `QuantBTEndpoint.arbitrage(arb_type="cross_exchange", spec=...)` | Prefunded independent accounts, or explicit received-credit-dependent transfer policy; no global cash pool. |
+| `receipt_debt_hedge` | `QuantBTEndpoint.arbitrage(arb_type="receipt_debt_hedge", spec=...)` | Distinguish receipt market price, issuer ratio/reward/claims and actual base debt. |
+| `european_options_hedge` | `QuantBTEndpoint.options(financial_family=...)` | Supplied option definitions/values/fixings, premium/payoff and surviving hedge in one account authority. |
+| `portfolio` | `QuantBTEndpoint.portfolio(financial_family=...)` | Shared resources, joint supplied risk frames, and supported extra composed packets. |
+
+All use explicit `accounting_backend="native_currency_v1"`, `backend="rust"`
+and `.simulate(financial_request=request)`, with matching request/facade
+retention. `CarrySessionV1` / `FinancialAccountV1` remain authoritative. Use
+batched orders/native package graphs when the policy is genuinely exogenous;
+`input_mode="strategy"` and actual `on_order_event` feedback when decisions
+depend on received fills/equity/resources. No vectorized proxy replaces those
+economics. Generic comparison uses the same financial request, not a different
+bar-fill policy. This is a source map, not new execution or speed evidence.
+
+Selected inverse valuation/settlement has a separate recorded-state witness;
+inverse order execution is not silently enabled. Gross/scenario supplied risk
+is not venue-exact PM, isolated collateral or same-symbol hedge inventory.
+Ordinary gross-risk observations and package risk updates are distinct existing
+contracts. No automatic liquidation or unsupported late-yield entitlement is
+inferred from their presence.
+
+## Prospective Scientific Freeze
+
+Before each tranche, present and seal a finite recipe/data protocol containing:
+
+1. Stable IDs, source ranges, data roles, universe/listing and actual expiry
+   selection; explicit price/FX/mark/fixing/availability and gap policies.
+2. Decision, activation, economic and received-state clocks; preload and fit
+   rights for pair ratios/volatility, with future-mutation positive controls.
+3. Initial capital and every nonflat asset/position/debt/claim, account-local
+   budgets, sizing/lot/multiplier/fee currencies, finite capacity, risk frames,
+   recovery and terminal obligations. Quote USDT is not silently USD.
+4. A campaign definition tied to actual fills and cleared obligations. A
+   settlement is not automatically a closed trade; partial fills and surviving
+   hedge/debt/claims must not inflate completed-campaign counts.
+5. Two complete calendar years where admitted; at least 30 actual fills and
+   20 closed campaigns where applicable, 20 genuine carry boundaries and
+   three registered dated cycles. Report activity shortfalls without selecting
+   new favorable dates, seeds or thresholds to make support pass.
+6. Declared per-event/currency tolerance and independent expected arithmetic,
+   then full/cache, retention, rename/unit-scale and source-mutation controls.
+   Facade equality alone is not an independent financial oracle.
+
+No optimizer/search/model tournament is planned for this execution acceptance
+phase. A later WFO-specific extension needs its own rationale and budget; it
+does not follow automatically from an example's existence. No new estimator,
+CI or positive-economics gate is introduced by this registration.
+
+## Resources And Cleanup
+
+This admission round performs only bounded metadata/hash/CSV reads and docs
+validation. It creates no build, installed consumer, native staging or financial
+scratch. Existing market archives, old evidence, exact artifacts and active
+Q121-16.3 scratch are protected. No cleanup target is deleted here.
+
+After Q121-16.3 exits and its cleanup is verified, propose an initial serial
+pilot cap before launch: one numeric thread, aggregate owned RSS at most 2 GiB,
+scratch at most 4 GiB, retained at most 64 MiB for this lane, minimum 5 GiB
+free beyond the incremental peak forecast and at least 512 MiB available RAM.
+Exact commands, per-command/queue duration, provider object/byte ceilings and
+retention inventory need admission; the old 16.3 18-hour/128-MiB exception
+does not transfer. Do not admit two financial workers without a measured pilot
+and prospective shared-budget approval.
+
+Measure preparation/packing/native/reducer/report costs and actual visited
+work, not language-based performance promises. Reuse immutable sources/plans
+but never account/orders/liquidity/debt/RNG state. Preserve physical accounting
+before rendering and cleanup only exact inactive reproducible scratch with
+host PID/FD/maps and protected hash checks.
+
+## Current Evidence And Next Gate
+
+Admission inventory verifies 156 existing archive/checksum pairs plus one
+boundary-only funding archive; there are zero missing/hash-mismatched members.
+Two retained legacy ETH/BTC price CSVs each have 37,968 hourly rows with no
+non-hourly transition or invalid OHLC row. This does not certify their absent
+historical instrument/rate/rule/profile fields for a new campaign.
+
+All 1,648 Q121-16.3 frozen source members still match. New phase docs and the
+plan are outside those pins. No test, financial account, model fit, optimizer,
+network call or build ran for this registration. It is not whole-phase PASS,
+observed integration, calibration or a release certificate.
+
+The [readback summary](admission_readback.json) records these intake checks,
+zero new financial/test/network work, and the no-scratch/no-deletion disposition.
+The checks are metadata and document validation, not new financial test cases.
+
+Next: close Q121-16.3 without rerunning completed studies; execute the separately
+approved bounded discovery/handoff preflight; then seal actual per-family
+recipe/data/pilot admission. Q121-16.5 onward, CI/push/merge/tags and publication
+remain unapproved.
