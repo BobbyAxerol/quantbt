@@ -7,7 +7,15 @@ failed runs. It is not a financial, empirical, remote or release certificate.
 The [unified plan](../upgrade/implement.md#mandatory-buildtest-cleanup-gate) and
 [workspace rules](../AGENTS.md#build-and-test-cleanup) govern this procedure.
 
-Latest local financial-WFO observation round:
+Latest local financial-WFO scheduler round:
+[Q121-16.3 scheduler cleanup](maintenance/Q121_16_3_SCHEDULER_CLEANUP.md)
+records two host-verified exact removals,5,010terminal protected references,
+174.71MiB immediate recovery and successful exact-wheel restoration/cold import.
+Retained evidence is22.64MiB and final available space13.63GiB. All artifacts,
+market data, failures and primary/offline environments remain. The fixed730D
+pilot now completes; long studies and parent Q121-16.3 gates remain open.
+
+Earlier local financial-WFO observation round:
 [Q121-16.3 observation cleanup](maintenance/Q121_16_3_OBSERVATION_CLEANUP.md)
 records exact inactive build/import/test removal, verified wheel restoration and
 cold import, 4,914 terminal protected-file checks and 168.6875 MiB total observed

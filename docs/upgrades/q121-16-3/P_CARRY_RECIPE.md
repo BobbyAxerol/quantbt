@@ -1,7 +1,9 @@
 # Public P-CARRY Recipe Registration
 
-Status: **OWNER_APPROVED_RECIPE_2026_11_08 / PILOT_NOT_YET_QUALIFIED**. No financial
-outcome, alpha-edge claim or native profile promotion is made by this registration.
+Status: **OWNER_APPROVED_RECIPE_2026_11_08 / FIXED_PILOT_COMPLETED / LONG_QUEUE_PENDING**.
+The [fixed-pilot result](SCHEDULER_TRANSACTION_REPORT.md) retains one valid and
+two zero-variance controls; it does not certify adequate strategy activity,
+alpha edge or a long WFO study. No native profile promotion is made here.
 The study calendar/budget is separately [approved](public_study_protocol.md).
 
 ## Public Policy

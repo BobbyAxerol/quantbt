@@ -14,14 +14,18 @@ studies. See [registration](../docs/upgrades/q121-16-3/registration.md),
 [contract](../docs/upgrades/q121-16-3/financial_wfo_contract.md) and
 [qualification map](../docs/upgrades/q121-16-3/qualification_map.md).
 The [integration progress](../docs/upgrades/q121-16-3/INTEGRATION_PROGRESS.md)
-records498current-candidate Python tests PASS,45Rust tests PASS and exact
-old/new native-output/score parity, not a phase-wide unique-test sum. Local
-native candidate002is source/build/wheel-bound. Synthetic mature off/shadow/
-active tests do not substitute for registered real-study support. Hybrid facts
-retain31missing and8excluded spot hours. The carry730Dpilot still hits its300s
-guard, and30Dp50regresses; this is not performance or capability promotion.
-The observation round cleanup/restoration proof passes; the parent phase exit,
-real studies, remaining matrix and final-source qualification remain open.
+records500current-candidate Python tests PASS,382Rust engine unit tests PASS
+and exact old/new native-output/score parity across all retentions, not a
+phase-wide unique-test sum. The non-profiling local native candidate004is
+source/build/wheel-bound. The [scheduler result](../docs/upgrades/q121-16-3/SCHEDULER_TRANSACTION_REPORT.md)
+records matched30D/90Dp50of1.337to0.199s/15.849to0.648s; these are bounded
+controls, not a full-WFO speedup claim. The original three730Dcarry controls
+now finish in22.43s total under the unchanged300s guard; two remain explicitly
+ZERO_VARIANCE. Earlier negative timings/timeouts remain retained. Synthetic
+mature off/shadow/active tests do not substitute for registered real-study
+support. Hybrid facts retain31missing and8excluded spot hours. Long-queue
+forecast/admission, real studies, remaining matrix and final-source phase
+qualification remain open. No optimizer queue has started.
 Q121-16.4..16.8, CI/push/merge/tag/publication remain unauthorized.
 
 **Historical authorized state - Q121-16.2:** **LOCAL_SCOPE_COMPLETE /
@@ -43542,6 +43546,42 @@ Two host-verified cleanup rounds preserve all protected hashes and recover
 176,881,664bytes; exact-wheel restoration/cold import PASS before staging is
 removed again. Q121-16.3remains OPEN for performance admission, real studies,
 remaining matrix/source qualification and final report;16.4remains unstarted.
+
+**Scheduler/Transaction Continuation (2026-11-08, Asia/Saigon):** owner approved
+deep Rust profiling and performance-only scheduler/transaction optimization
+before any long study. The [registered continuation](../docs/upgrades/q121-16-3/scheduler_specialization_registration.md)
+keeps the original recipe/trials/horizon/300-second pilot guard, uses profile-only
+candidate003 and non-profiling candidate004, both local0.4.4. Commit`c8fb88b`
+adds non-default profiling;22focused artifact/oracle tests PASS. On the fixed90D
+real-input control, execution/binding11.815s contains graph validation5.732s,
+admission clone1.770s and dispatch1.009s; lifecycle clone0.0089s is not dominant.
+These spans may overlap financial-commit inclusive timing and are not summed
+as exclusive percentages. Next implementation targets dependency-ready dispatch,
+generated-source append admission and immutable financial preflight, preserving
+original scan/clone/graph as an independent differential oracle/fallback.
+No performance gate, long-study admission, later phase or release PASS is inferred.
+
+**Scheduler/Transaction Result (2026-11-08, Asia/Saigon):** commit`28de318`
+adds derived dependency-ready dispatch, generated-source append validation and
+immutable financial preflight; arbitrary/splicing/invalid inputs retain the
+original clone/full-graph validator and exact errors. All382Rust engine unit
+tests PASS. Commit`49058fc` adds strict historical/default artifact comparison.
+Non-profiling candidate004is bound to source/build/wheel, distinct from the
+profile-only003. Complete native/score fields match historical002on30Dand90D
+across score/compact/audit; matched p50improves6.72x/24.47x on those controls
+only. The original three730Dcarry controls now complete in22.43s total
+(25.05s wrapper), unchanged300s guard, with one VALID/two ZERO_VARIANCE outcomes;
+no undefined score0, implicit flatten or activity-support claim. Current native
+Python regression has500PASS/44.68s pytest. Old timeouts remain censored failures,
+not exact speedup denominators. See [measured scope and limits](../docs/upgrades/q121-16-3/SCHEDULER_TRANSACTION_REPORT.md).
+Long-queue work/output admission and all uncompleted16.3empirical/matrix/phase
+gates remain open; no optimizer,16.4activation, CI, push or release was run.
+Architecture/default-candidate cold restoration PASS. The
+[scheduler cleanup](../docs/maintenance/Q121_16_3_SCHEDULER_CLEANUP.md) verifies
+5,000/5,010protected files with149/145host PIDs and recovers183,197,696bytes
+across two exact removals; retained22.64MiB, available13.63GiB. All round
+workers are terminal. No known unresolved correctness defect was found in
+this bounded optimization; unrun parent gates are not waived by these results.
 
 <a id="q121-16-4"></a>
 #### Phase Q121-16.4 - Economic Family Campaigns And Public Alpha Real-Market Acceptance

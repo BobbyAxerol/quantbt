@@ -58,10 +58,13 @@ No fetching occurs inside a candidate/scorer loop. W3 remains reset-flat.
 - Calendar/budget: approved.
 - Normalized real facts: available, no financial study profile PASS inferred.
 - Public recipes: implemented with literal/actual-native unit witnesses. Fixed
-  P-TA730Dcontrols completed (two valid, one retained invalid price); P-CARRY
-  first730Dcontrol hit its300second guard. The approved native observation
-  specialization passes artifact parity, but the repeated730Dcontrol also hits
-  the guard. Long carry study remains NOT_ADMITTED; no useful speedup or elapsed
-  completion time has been certified.
+  P-TA730Dcontrols completed (two valid, one retained invalid price). The two
+  earlier P-CARRY300second guard failures remain historical censored results.
+  The owner-approved [scheduler continuation](SCHEDULER_TRANSACTION_REPORT.md)
+  now completes all three original730Dcontrols in22.43s total under the same
+  guard, with one VALID/two ZERO_VARIANCE outcomes. Exact all-output artifact
+  parity and bounded30D/90Dmeasurements pass. Fixed-control performance does
+  not itself admit a long queue: retained-output/work forecasts and activity
+  support remain required. No full-WFO runtime/economic result is inferred.
 - Long study/Mode5control: NOT_STARTED.
 - Current technical witness index: [integration progress](INTEGRATION_PROGRESS.md).

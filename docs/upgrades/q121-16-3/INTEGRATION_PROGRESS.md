@@ -1,6 +1,6 @@
 # Financial WFO Integration Progress
 
-Status2026-11-08UTC: **PARTIAL_LOCAL / PHASE_GATE_OPEN**. This is an interim
+Status2026-11-08 (Asia/Saigon): **PARTIAL_LOCAL / PHASE_GATE_OPEN**. This is an interim
 receipt index, not the final phase certificate or a production support claim.
 Only Q121-16.3is authorized. No CI, push, release, publication or16.4activation.
 
@@ -39,6 +39,9 @@ allocate daily fees without evidence or call native fill counts closed trades.
 All paths below are local ignored evidence under
 `.maturin/q121-16-3/attempt-001/`. Counts from overlapping invocations are not
 added into a phase-wide unique-test total.
+Rows are historical invocations: source/current-candidate claims apply to each
+recorded run, not automatically to a later changed source. The final rows below
+bind the current non-profiling candidate004; candidate002/003remain historical.
 
 | Invocation | Actual result | Scope |
 |---|---|---|
@@ -65,6 +68,13 @@ added into a phase-wide unique-test total.
 | `public-carry-fixed-pilot-02` |FAIL_RETAINED,300.435s guard |Candidate002also stops before the first730Dcontrol completes; other two controls not reached, long study NOT_ADMITTED. |
 | `native-observation-python-regression-01` |498PASS,57.11s pytest |Current candidate002financial WFO/carry/package/order/recorded/observation/tool scope, same source pins as artifact differential. |
 | `carry-observation-profile-90d-01` |Bounded profile PASS |VALID90Dmeasurement;2fills,90daily/4,607physical observations; native advance11.286s of12.565s execution/binding. Not a real-study or scheduler-root-cause certificate. |
+| `scheduler-rust-profile-90d-01` |Actual Rust profile PASS |Full graph5.732s, admission clone1.770s, dispatch1.009s; nested/inclusive spans are not summed. Profile-only003is not a performance/release candidate. |
+| `scheduler-indexed-rust-regression-01` |382PASS |Whole engine unit suite including original scan/clone/graph differential, errors/trace/knowledge, rollback, checkpoint/reset and derived-index checks. |
+| `scheduler-default-wheel-build-01` |PASS |Exact current Rust-source/build/wheel binding, default non-profiling candidate004; primary environment unchanged. |
+| `scheduler-default-differential-30d-01` |All-output parity PASS |Score/compact/audit and fresh-account determinism; matched p50 execution+reduction1.337to0.199s, bounded control only. |
+| `scheduler-default-differential-90d-01` |All-output parity PASS |Same complete snapshots; matched p50 15.849to0.648s, process peak RSS277.56to275.65MB. |
+| `public-carry-fixed-pilot-03` |All three730Dcontrols complete |22.43s pilot/25.05s wrapper, original300s guard; one VALID/two ZERO_VARIANCE, explicit null undefined Sharpe, zero optimizer attempts. |
+| `scheduler-default-python-regression-01` |500PASS,44.68s pytest |Current004financial WFO/carry/packages/orders/recorded/observation/tool scope, unchanged source; not a long-study economic result. |
 
 The initial hybrid snapshot ordering failure and initial public-dispatch/test
 fixture failures remain `FAIL_RETAINED`. Passing successors do not rewrite them.
@@ -75,6 +85,9 @@ The new build/parity outcome must have its own receipt; the old candidate is
 historical rather than a current-source certificate after Rust changes.
 No primary environment modification is authorized.
 See the [complete specialization result and measured limits](OBSERVATION_SPECIALIZATION_REPORT.md).
+Its negative timings and old guard failures remain unchanged. The owner-approved
+successor [scheduler/transaction result](SCHEDULER_TRANSACTION_REPORT.md) closes
+this fixed-pilot runtime blocker, not the remaining long-study/phase gates.
 
 ## Real Data Rights
 
@@ -96,7 +109,8 @@ implicit stablecoin peg or forward-filled financial valuation is authorized.
 - Same-contract mode/schedule/sampler/continuation qualification; financial
   Mode2and non-scalar meta Mode1remain unsupported. W3 remains reset-flat.
 - Exact P-TA/P-CARRY recipes/ranges and the funding-clock clarification are
-  owner-approved; finish fixed-candidate runtime/activity admission,
+  owner-approved; fixed runtime controls completed, but finish queue/output
+  forecast and actual activity/support admission,
   then registered128attempts/fold and representative256attempt Mode5control.
 - Native state carry/accounting witnesses with obligations, shared prepared
   ownership and the complete researcher report; no terminal-equity-only claim.
@@ -107,6 +121,11 @@ The observation round has its own [terminal cleanup](../../maintenance/Q121_16_3
 and verified exact-wheel staging restoration proof. This closes that round's
 operational inventory, not the parent phase or its unresolved performance and
 real-study gates. No long optimizer queue was started.
+The later [scheduler round cleanup](../../maintenance/Q121_16_3_SCHEDULER_CLEANUP.md)
+also passes exact-wheel restoration and two host-verified removals, preserving
+all5,010terminal protected references and recovering174.71MiB across cleanup
+actions. The fixed-pilot runtime blocker is now resolved; parent empirical and
+long-queue admission gates remain open as detailed above.
 
 Initial meta financial calendar support is explicit hourly01:00..00:00full UTC
 days. Misaligned shards are rejected before search, not rounded. Simple opening-

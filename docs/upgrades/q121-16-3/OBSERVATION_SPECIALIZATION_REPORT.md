@@ -1,6 +1,11 @@
 # Native FX/Mark Observation Specialization
 
 Status: **CORRECTNESS_PARITY_PASS / PERFORMANCE_NOT_CLOSED / Q121-16.3_OPEN**.
+
+Historical round result, retained unchanged in meaning. The separately approved
+[scheduler/transaction successor](SCHEDULER_TRANSACTION_REPORT.md) now passes
+bounded artifact comparisons and the original730Dfixed pilot. It does not turn
+this round's negative timings/timeouts into PASS or certify the parent phase.
 Local candidate only; not a phase-wide performance certificate or release.
 
 ## Implementation And Artifact
