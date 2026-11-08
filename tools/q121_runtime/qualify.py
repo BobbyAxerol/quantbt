@@ -28,7 +28,7 @@ def digest(path):
 
 
 def pins(rust_only=False, tools_only=False):
-    scope = (["tools/q121_runtime", "tests/contracts/test_q121_runtime_owner.py", "tests/contracts/test_q121163_data_collection.py", "tests/contracts/test_q121163_market_facts.py", "tests/contracts/test_q121163_hybrid_facts.py", "tests/liquidity_q12109/test_observed_normalization.py"] if tools_only else
+    scope = (["tools/q121_runtime", "tests/tools/test_wfo163_boundary.py", "tests/contracts/test_q121_runtime_owner.py", "tests/contracts/test_q121163_data_collection.py", "tests/contracts/test_q121163_market_facts.py", "tests/contracts/test_q121163_hybrid_facts.py", "tests/liquidity_q12109/test_observed_normalization.py"] if tools_only else
         ["rust"] if rust_only else ["rust", "src", "tests/native_event", "tests/contracts", "tests/accounting_q12104", "tests/carry_q12105", "tests/products_q12106", "tests/risk_q12107", "tests/orders_q12108", "tests/liquidity_q12109", "tests/algorithms_q12110", "tests/packages_q12111", "tests/families_q12112", "tests/apf_q12113", "tests/options", "tests/test_q12105_funding_clock.py", "tools/q121_runtime"])
     if LANE.parent.name in {"q121-13","q121-14","q121-15","q121-16","q121-16-1","q121-16-2","q121-16-3"} and not rust_only and not tools_only:
         scope += ["tests/metrics", "tests/diagnostics", "tools/check_module_architecture.py",
@@ -40,6 +40,11 @@ def pins(rust_only=False, tools_only=False):
         scope += ["tests", "docs/upgrades/q121-15/public_example.py"]
     if LANE.parent.name in {"q121-16", "q121-16-1", "q121-16-2", "q121-16-3"} and not tools_only:
         scope += ["contracts", "tools/generate_product_contracts.py", "uv.lock"]
+    if LANE.parent.name == "q121-16-3" and not rust_only and not tools_only:
+        scope += ["examples/q121_public_ta.py", "examples/q121_public_carry.py",
+                  "examples/_q121_carry_inputs.py", "examples/_q121_carry_policy.py"]
+    if LANE.parent.name == "q121-16-3" and not rust_only:
+        scope += ["docs/upgrades/q121-16-3/boundary_supplement_registration.md"]
     names = subprocess.check_output(["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z",
         "--", *scope], cwd=ROOT).decode().split("\0")
     return {name: digest(ROOT / name) for name in sorted(set(names)) if name and (ROOT / name).is_file()}
