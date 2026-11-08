@@ -33,21 +33,42 @@ class CarryPolicy:
         self.primary_day = self.exit_day = None
         self.hedged_lots_requested = 0
         self.last_hedge_at = None
+        self.last_reduce_at = None
+        self.exiting = False
         self.decisions = []
 
     def _intent(self, context, symbol, side, lots, *, budget=False, reduce=False):
-        identifier = self.next_id
-        self.next_id += 1
         price = self.prices[symbol].get(context.received_at)
         if price is None:
-            return  # No fabricated quote or execution for a missing source open.
+            return False  # No fabricated quote or execution for a missing source open.
         ticks = Decimal(price)*100
         if ticks != ticks.to_integral_value():
             raise ValueError("P-CARRY action open is off its declared price grid")
+        identifier = self.next_id
+        self.next_id += 1
         context.submit(OrderExecutionCommand(command_id=identifier,action="place",order_id=identifier,
             task_id=identifier,revision_id=1,account=0,symbol=symbol,side=side,style="limit",price_ticks=int(ticks),
             tif="ioc",demand_unit="quote_fee_inclusive" if budget else "lots",
             demand_count=ENTRY_BUDGET_COUNTS if budget else lots,reduce_only=reduce,post_only=False))
+        return True
+
+    def _exit(self, context, day, lots, hedge):
+        at = context.received_at
+        # IOC/zero-latency profile: at most one attempt per leg/frontier. Never
+        # infer a filled spot sale from its submitted or accepted quantity.
+        surplus_short = max(0, -hedge-lots)
+        if surplus_short and self.last_reduce_at != at:
+            if self._intent(context,1,1,surplus_short,reduce=True):
+                self.last_reduce_at = at
+        if surplus_short or self.last_reduce_at == at:
+            return
+        if lots and self.exit_day != day:
+            if hedge and at not in self.prices[1]:
+                return  # Do not intentionally sell backing without a hedge quote.
+            if self._intent(context,0,-1,lots):
+                self.exit_day = day
+        if not lots and not hedge:
+            self.exiting = False
 
     def on_order_event(self, context):
         at = context.received_at
@@ -82,12 +103,11 @@ class CarryPolicy:
         if hedge > 0:
             raise ValueError("P-CARRY cannot silently repair an unexpected long perpetual")
         self.decisions.append((at,int(base),int(hedge),str(forecast)))
-        if lots and forecast <= threshold/2:
-            if self.exit_day != day:
-                self.exit_day = day
-                self._intent(context,0,-1,lots)
-                if hedge:
-                    self._intent(context,1,1,-hedge,reduce=True)
+        if (lots or hedge) and forecast <= threshold/2:
+            self.exiting = True
+        if self.exiting or (not lots and hedge < 0):
+            self.exiting = True
+            self._exit(context,day,lots,hedge)
             return
         if not lots and not hedge and forecast > threshold and self.primary_day != day and at in self.spot_times:
             self.primary_day = day

@@ -1,6 +1,11 @@
 # Public P-CARRY Recipe Registration
 
-Status: **OWNER_APPROVED_RECIPE_2026_11_08 / FIXED_PILOT_COMPLETED / LONG_QUEUE_PENDING**.
+Status: **OWNER_APPROVED_EXIT_CORRECTION / LONG_ECONOMICS_BLOCKED_BY_RISK_OBSERVATIONS**.
+The queue admission round found and corrected the sample exit's actual-fill
+handling, with owner approval. Later native exit tests also establish that the
+configured order-risk snapshot becomes stale: NAV mark/FX streams do not replace
+that separately declared initial frame. No real-data age limit is relaxed.
+The required risk-observation integration is not qualified by the old pilot.
 The [fixed-pilot result](SCHEDULER_TRANSACTION_REPORT.md) retains one valid and
 two zero-variance controls; it does not certify adequate strategy activity,
 alpha edge or a long WFO study. No native profile promotion is made here.
@@ -19,6 +24,12 @@ The study calendar/budget is separately [approved](public_study_protocol.md).
   when the forecast is at/below half that threshold. `entry_bps`:0..2bps/event,
   step0.1. Hysteresis is fixed, not a third fitted parameter.420feasible parameter
   dictionaries;128attempts are not a promise of128unique candidates.
+- A latched exit sells executable actual spot first, then reduces only the
+  short lots exceeding actual remaining spot backing. Submitted/accepted sale
+  is not a fill. Missing hedge quote preserves backing; missing spot quote does
+  not close a matched hedge. Partial/rejected legs remain and retry at later
+  daily action frontiers; IOC/zero-latency limits one attempt per leg/frontier.
+  Residual short is repaired before any new entry. Lot dust remains owned.
 - Decision cutoff daily00:00UTC, first order action01:00UTC after a sealed
   decision. Actual-fill feedback determines hedge/exit quantity. Missing spot
   source bars provide no new execution opportunity. No future high/low/volume
