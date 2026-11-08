@@ -1,6 +1,7 @@
 """Generate a reviewed transport successor without rewriting NAV source custody."""
 from __future__ import annotations
 
+import argparse
 import json
 import subprocess
 
@@ -20,9 +21,17 @@ APPROVED={
 }
 
 
-def generate():
-    raw=safe_file(ROOT,PARENT).read_bytes()
-    if sha(raw)!=PARENT_SHA: raise ValueError("historical NAV contract changed")
+def generate(revision=1):
+    parent_name,parent_sha,output,approved,identity=PARENT,PARENT_SHA,OUTPUT,APPROVED,"q121162-transport-source-only-1.2.1-0.4.4"
+    if revision==2:
+        parent_name="docs/upgrades/q121-16-2/transport_source_contract.json"
+        parent_sha="27666f967a91f30d31d146ea7ba87fd38c052b0213efba54d5a6d2c6bdb0cade"
+        output="docs/upgrades/q121-16-2/transport_source_contract_v2.json"
+        approved={"rust/native_event/src/feedback_financial.rs",
+            "src/quantbt/backends/financial_order_adapter.py", "src/quantbt/backends/financial_replay_adapter.py"}
+        identity="q121162-transport-owner-source-only-1.2.1-0.4.4"
+    raw=safe_file(ROOT,parent_name).read_bytes()
+    if sha(raw)!=parent_sha: raise ValueError("historical parent contract changed")
     parent=json.loads(raw)
     commit=subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip()
     members=_committed_source_hashes(commit,list(SCOPES))
@@ -31,20 +40,23 @@ def generate():
         if sha(safe_file(ROOT,name).read_bytes())!=digest: raise ValueError("uncommitted production: "+name)
     changed={name for name in set(members)|set(parent["members"])
              if members.get(name)!=parent["members"].get(name)}
-    if changed!=APPROVED: raise ValueError("unreviewed/missing delta: "+str(sorted(changed^APPROVED)))
+    if changed!=approved: raise ValueError("unreviewed/missing delta: "+str(sorted(changed^approved)))
     historical=dict(parent["historical_inputs"])
-    historical[PARENT]=PARENT_SHA
+    historical[parent_name]=parent_sha
     value=dict(schema="quantbt.q121162.current_source_contract.v1",
-        identity="q121162-transport-source-only-1.2.1-0.4.4",pair=parent["pair"],
+        identity=identity,pair=parent["pair"],
         scopes=list(SCOPES),source_commit=commit,members=members,historical_inputs=historical,
-        parent_contract=PARENT,parent_sha256=PARENT_SHA,approved_delta=sorted(APPROVED),
+        parent_contract=parent_name,parent_sha256=parent_sha,approved_delta=sorted(approved),
         scope="FINANCIAL_TRANSPORT_RECORDED_NAV_SOURCE_NOT_FINANCIAL_WFO_OR_RELEASE")
-    path=ROOT/OUTPUT
+    path=ROOT/output
     with path.open("x") as stream:
         json.dump(value,stream,sort_keys=True,indent=2)
         stream.write("\n")
-    print(json.dumps(dict(path=OUTPUT,sha256=sha(path.read_bytes()),members=len(members),
+    print(json.dumps(dict(path=output,sha256=sha(path.read_bytes()),members=len(members),
                          source_commit=commit,approved_delta=len(changed))))
 
 
-if __name__=="__main__": generate()
+if __name__=="__main__":
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--revision",type=int,choices=(1,2),default=1)
+    generate(parser.parse_args().revision)

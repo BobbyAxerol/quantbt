@@ -5,6 +5,7 @@ import pytest
 
 from tools.q121_runtime import acceptance161 as acceptance
 from tools.q121_runtime.evidence161 import EvidenceIndex
+from tools.q121_runtime.current_source import ROOT
 
 
 def digest(raw):
@@ -162,7 +163,17 @@ def test_skipped_exact_case_stays_non_pass_even_with_reviewed_exclusion(retained
 
 @pytest.fixture(scope="module")
 def actual():
-    return acceptance.build()
+    # This fixture describes the sealed 16.1 projection, not the new source.
+    # Rejoining its old receipts against 16.2 must continue to fail closed.
+    path=ROOT/".maturin/q121-16-1/attempt-001/projection-final-v4/current_projection.json"
+    raw=path.read_bytes()
+    assert digest(raw)=="3b3a937beeaa8b9fe1430d4a0a8b8fa7f8b6db95b38cbf00d748eb94098e28f5"
+    return json.loads(raw)
+
+
+def test_historical_join_cannot_certify_the_changed_live_production_profile():
+    with pytest.raises(ValueError,match="production source differs"):
+        acceptance.build()
 
 
 def test_all_310_rows_have_explicit_assertions_or_specific_next_gate(actual):
@@ -190,7 +201,7 @@ def test_no_orphan_unknown_duplicate_rows_or_empty_inventory(actual):
 
 
 def test_precedence_preserves_history_and_does_not_promote_owner_or_installed_axes(actual):
-    assert actual["precedence"] == acceptance.PRECEDENCE
+    assert tuple(actual["precedence"]) == acceptance.PRECEDENCE
     assert actual["snapshot_mutation"] is False
     assert actual["owner_disposition"] == "OWNER_ACCEPTED_SCOPED_LOCAL_DISPOSITION"
     assert actual["performance_27_inconclusive"] == "UNCHANGED"

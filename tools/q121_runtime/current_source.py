@@ -12,8 +12,8 @@ import time
 from types import MappingProxyType
 
 ROOT = Path(__file__).resolve().parents[2]
-MANIFEST = "docs/upgrades/q121-16-2/transport_source_contract.json"
-MANIFEST_SHA256 = "27666f967a91f30d31d146ea7ba87fd38c052b0213efba54d5a6d2c6bdb0cade"
+MANIFEST = "docs/upgrades/q121-16-2/transport_source_contract_v2.json"
+MANIFEST_SHA256 = "a0bff182c4af46c49112e9819e34683052e711cffd86db3769657532c76d80e3"
 SCOPES = ("src", "rust", "contracts", "pyproject.toml", "uv.lock", "MANIFEST.in")
 
 
@@ -80,12 +80,12 @@ def _decode_profile(root: Path, raw: bytes) -> SourceProfile:
     from tools.portfolio_repair_source_guard import _committed_source_hashes
     value = json.loads(raw)
     if (value["schema"] != "quantbt.q121162.current_source_contract.v1"
-            or value["identity"] != "q121162-transport-source-only-1.2.1-0.4.4"
+            or value["identity"] != "q121162-transport-owner-source-only-1.2.1-0.4.4"
             or value["pair"] != {"core": "1.2.1", "native": "0.4.4"}
             or tuple(value["scopes"]) != SCOPES):
         raise AssertionError("current source profile identity/schema differs")
-    parent_name = "docs/upgrades/q121-16-2/current_source_contract.json"
-    parent_sha = "80184cd178ce98cf413269522aeebfd3b07c184abbabb328af2f12e35840cc94"
+    parent_name = "docs/upgrades/q121-16-2/transport_source_contract.json"
+    parent_sha = "27666f967a91f30d31d146ea7ba87fd38c052b0213efba54d5a6d2c6bdb0cade"
     if value.get("parent_contract") != parent_name or value.get("parent_sha256") != parent_sha:
         raise AssertionError("source successor parent binding differs")
     raw_parent = safe_file(root, parent_name).read_bytes()
@@ -94,7 +94,7 @@ def _decode_profile(root: Path, raw: bytes) -> SourceProfile:
     parent = json.loads(raw_parent)
     delta = {name for name in set(value["members"]) | set(parent["members"])
         if value["members"].get(name) != parent["members"].get(name)}
-    if delta != set(value["approved_delta"]) or len(delta) != 12:
+    if delta != set(value["approved_delta"]) or len(delta) != 3:
         raise AssertionError("unreviewed source successor delta")
     commit = value["source_commit"]
     if len(commit) != 40 or any(c not in "0123456789abcdef" for c in commit):
