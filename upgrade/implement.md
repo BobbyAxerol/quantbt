@@ -2,7 +2,21 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Latest authorized state - Q121-16.2:** **LOCAL_SCOPE_COMPLETE /
+**Latest authorized state - Q121-16.3:** **APPROVED_LOCAL / CONTRACT_AND_DATA_ADMISSION_IN_PROGRESS**.
+The owner approved independent candidate/forward accounts, one continuous native
+deployment account retaining positions/orders/reservations/debt/claims, and
+terminal valuation without implicit flattening or debt removal. The separately
+approved versioned financial scorer uses explicit UTC daily native NAV, opening
+baseline,365annualization/zero risk-free/ddof1 and existing exact TWR only with
+reconciled flow boundaries. Existing WFO scientific contracts stay unchanged.
+Bounded public historical data acquisition is approved; pack admission precedes
+studies. See [registration](../docs/upgrades/q121-16-3/registration.md),
+[contract](../docs/upgrades/q121-16-3/financial_wfo_contract.md) and
+[qualification map](../docs/upgrades/q121-16-3/qualification_map.md).
+No16.3financial study, test PASS or capability promotion is claimed by this entry.
+Q121-16.4..16.8, CI/push/merge/tag/publication remain unauthorized.
+
+**Historical authorized state - Q121-16.2:** **LOCAL_SCOPE_COMPLETE /
 HOST_CLEANUP_PASS / OWNER_REVIEW_READY**.
 The owner approved native observations using existing clocks, explicit opening/
 event/grid boundaries, pre/post capital snapshots and invalid NAV reasons.
@@ -43398,7 +43412,7 @@ performance INCONCLUSIVE outcomes are not waived.16.3has not started.
 <a id="q121-16-3"></a>
 #### Phase Q121-16.3 - Financial WFO, Public Route Parity And Mature Meta Qualification
 
-**Status:** PROPOSED_NOT_STARTED / WFO_SEMANTICS_APPROVAL_REQUIRED.
+**Status:** APPROVED_LOCAL / CONTRACT_AND_DATA_ADMISSION_IN_PROGRESS.
 **Goal:** replace the current financial-request WFO blocker with an explicitly
 supported shared-runtime adapter and qualify realistic existing-route studies.
 **Entry / Dependencies:**16.1/16.2 pass; approved trial/deployment boundaries,
@@ -43453,6 +43467,21 @@ actual supports, trial lineage/hashes, actual native owner, retained negative
 results and per-tranche cleanup; no misleading aggregate final-equity-only verdict.
 **Commit Boundary / Rollback:** isolate contract/adapter, state-boundary fixes,
 tests and real-data receipt commits; retain opt-in and exact previous route behavior.
+
+**Admission Journal (2026-11-08, UTC):** owner approval starts16.3from
+`e4d4584b827bd53619a8f767dc0fc2f721b72d37`;16.4..16.8remain unstarted.
+The owner separately approved candidate reset versus continuous deployment,
+versioned daily NAV/exact-flow scorer, and bounded public historical data
+collection with admission before study. The
+[registered contract](../docs/upgrades/q121-16-3/financial_wfo_contract.md)
+preserves all existing modes/Ridge/sampler defaults. Inventory confirms the
+existing execution scorer cannot consume a financial result merely by exposing
+terminal NAV. Previously reviewed real ETH prices are available, but inspected
+manifests do not certify a complete observed spot/perp funding/credit pack.
+No private alpha source was opened; no optimizer/account execution/build or
+network data pack has run at registration. Read-only source/receipt review is
+not a passing16.3certificate. Proposed exact recipe/window/source manifests
+must be frozen before financial outcomes; support failures stay visible.
 
 <a id="q121-16-4"></a>
 #### Phase Q121-16.4 - Economic Family Campaigns And Public Alpha Real-Market Acceptance
