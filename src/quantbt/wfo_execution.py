@@ -22,10 +22,15 @@ def validate_execution_route(config, wf):
     endpoint = config.wfo_execution_config
     expected = {"intrabar": {"intrabar_bracket", "intrabar_bracket_reference", "intrabar_bracket_rust"},
         "event_driven": {"native_event_strategy"}, "order_commands": {"orders"}, "delivery_arbitrage": {"orders"}}
-    if endpoint is None or endpoint.mode not in expected[wf.target_mode]:
+    financial = endpoint is not None and endpoint.metadata.get("financial_contract") == "native_currency_v1"
+    allowed = {"orders", "native_event_strategy"} if financial and wf.target_mode == "event_driven" else expected[wf.target_mode]
+    if endpoint is None or endpoint.mode not in allowed:
         raise ValueError("execution endpoint and WFO route are incompatible")
     if endpoint.metadata.get("financial_contract") == "native_currency_v1":
-        raise NotImplementedError("WFO_NATIVE_CURRENCY_UNSUPPORTED: walk_forward cannot lower bars/windows "
+        from .core.financial_wfo import FinancialWfoProviderV1
+        if wf.target_mode != "event_driven" or type(config.wfo_financial_provider) is not FinancialWfoProviderV1:
+            raise NotImplementedError("WFO_NATIVE_CURRENCY_UNSUPPORTED: an explicit FinancialWfoProviderV1 "
+            "is required; walk_forward cannot lower ordinary bars/windows "
             "to native_currency_v1 financial_request or infer a Sharpe path from terminal NAV. "
             "Use event_driven with an explicit financial_request for standalone execution, or a "
             "certified legacy event/intrabar WFO execution endpoint; no accounting fallback is performed.")
@@ -216,6 +221,9 @@ def assemble_final_execution(strategy, **kwargs):
 
 def stitch_execution_windows(outputs, index):
     parts = tuple(outputs)
+    from .financial_wfo import FinancialWfoWindowV1, stitch_financial_windows
+    if any(isinstance(p, FinancialWfoWindowV1) for p in parts):
+        return stitch_financial_windows(parts, index)
     route = parts[0].route
     covered = pd.DatetimeIndex([] , tz="UTC")
     for p in parts:
@@ -353,11 +361,17 @@ def execute_window(config, data, output, *, symbols=None):
     from .endpoint import QuantBTEndpoint
     if not isinstance(output, WfoExecutionWindow):
         raise TypeError("execution WFO requires WfoExecutionWindow, not position/signal output")
+    from .financial_wfo import FinancialWfoWindowV1
+    if isinstance(output, FinancialWfoWindowV1):
+        from .backends.financial_wfo_runtime import execute_financial_window
+        return execute_financial_window(config, output)
     expected = {"intrabar": {"intrabar_bracket", "intrabar_bracket_reference", "intrabar_bracket_rust"},
                 "event_driven": {"native_event_strategy"},
                 "order_commands": {"orders"}, "delivery_arbitrage": {"orders"}}
     if config.mode not in expected[output.route]:
         raise ValueError("execution endpoint and WFO route are incompatible")
+    if config.metadata.get("financial_contract") == "native_currency_v1":
+        raise TypeError("native-currency WFO cannot execute an ordinary bar/callback window")
     endpoint = QuantBTEndpoint(config)
     frame = ({s: f.loc[output.index] for s, f in data.items()}
              if isinstance(data, dict) else data.loc[output.index])

@@ -20,6 +20,7 @@ class InputKind(str, Enum):
     INTRABAR_INTENT = "intrabar_intent"
     ORDER_COMMANDS = "order_commands"
     REACTIVE_WINDOW = "reactive_window"
+    FINANCIAL_REQUEST = "financial_request"
 
 
 class EvaluationStage(str, Enum):

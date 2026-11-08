@@ -169,7 +169,7 @@ class PublicMetaRuntime:
             ),
             digest(
                 {
-                    "diagnostics": "reset_flat",
+                    "diagnostics": getattr(scorer, "meta_diagnostic_account_policy", "reset_flat"),
                     "final": c.fold_account_policy,
                     "intent": c.intent_contract.metadata(),
                 }

@@ -1,4 +1,5 @@
 from dataclasses import replace
+from types import SimpleNamespace
 
 import numpy as np
 import pandas as pd
@@ -10,6 +11,7 @@ from quantbt.core.financial_wfo import (
     FinancialWfoBuildRequestV1, FinancialWfoExecutionV1, FinancialWfoPeriodV1,
     FinancialWfoPolicyV1, FinancialWfoProviderV1,
 )
+from quantbt.core.financial_wfo_economics import financial_wfo_economics_identity
 from quantbt.financial_wfo import FinancialWfoWindowV1, stitch_financial_windows
 
 HOUR, DAY = 3_600_000_000_000, 86_400_000_000_000
@@ -34,6 +36,10 @@ def builder(value):
             grid_times=value.period.daily_grid)))
 
 
+def provider_id():
+    return financial_wfo_economics_identity(builder(SimpleNamespace(period=period(), retention="score")).request)
+
+
 def test_period_grid_and_clock_rejection():
     p = period()
     assert p.daily_grid == (DAY, 2*DAY)
@@ -48,7 +54,7 @@ def test_diagnostic_typed_request_no_execution_or_mutable_state():
     def prepare(value):
         calls.append(value)
         return builder(value)
-    provider = FinancialWfoProviderV1(provider_id="public-ta-v1", economics_id="e"*64, build=prepare)
+    provider = FinancialWfoProviderV1(provider_id="public-ta-v1", economics_id=provider_id(), build=prepare)
     w = window(provider)
     run = w.prepare("score")
     assert calls[0].account_role == "independent_diagnostic"
@@ -65,7 +71,7 @@ def test_final_build_is_one_continuous_request_not_reset_equity_stitch():
     def prepare(value):
         calls.append(value)
         return builder(value)
-    provider = FinancialWfoProviderV1(provider_id="public-carry-v1", economics_id="e"*64, build=prepare)
+    provider = FinancialWfoProviderV1(provider_id="public-carry-v1", economics_id=provider_id(), build=prepare)
     first = window(provider)
     second = window(provider, "2022-01-03T01:00Z", "2022-01-05T00:00Z", signature="b"*64)
     full = pd.date_range("2020-01-01T01:00Z", "2022-01-05T00:00Z", freq="h")
@@ -80,7 +86,7 @@ def test_final_build_is_one_continuous_request_not_reset_equity_stitch():
 
 
 def test_nonconsecutive_or_different_owner_windows_cannot_be_stitched():
-    provider = FinancialWfoProviderV1(provider_id="v1", economics_id="e"*64, build=builder)
+    provider = FinancialWfoProviderV1(provider_id="v1", economics_id=provider_id(), build=builder)
     first = window(provider)
     gap = window(provider, "2022-01-04T01:00Z", "2022-01-06T00:00Z")
     with pytest.raises(ValueError, match="continuous"):
@@ -92,7 +98,7 @@ def test_nonconsecutive_or_different_owner_windows_cannot_be_stitched():
 
 
 def test_provider_cannot_shift_score_horizon_or_return_account_results():
-    w = window(FinancialWfoProviderV1(provider_id="v1", economics_id="e"*64, build=builder))
+    w = window(FinancialWfoProviderV1(provider_id="v1", economics_id=provider_id(), build=builder))
     wrong = replace(w.provider, build=lambda value: FinancialWfoExecutionV1(
         request=replace(builder(value).request, as_of=value.period.closing_at_ns+HOUR)))
     with pytest.raises(ValueError, match="horizon"):
@@ -102,7 +108,7 @@ def test_provider_cannot_shift_score_horizon_or_return_account_results():
 
 
 def test_window_calendar_slice_cannot_import_outside_or_incomplete_days():
-    provider = FinancialWfoProviderV1(provider_id="v1", economics_id="e"*64, build=builder)
+    provider = FinancialWfoProviderV1(provider_id="v1", economics_id=provider_id(), build=builder)
     w = window(provider)
     with pytest.raises(ValueError, match="authorized"):
         w.slice(pd.date_range("2021-01-01", periods=2, freq="h", tz="UTC"))

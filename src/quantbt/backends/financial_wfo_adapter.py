@@ -29,7 +29,7 @@ def execute_financial_wfo_account(endpoint, request, *, strategy=None):
     component = financial_component(request)
     mode = endpoint.config.mode
     contract = endpoint.config.metadata.get("financial_contract")
-    if contract != "native_currency_v1" or mode not in {"fill_replay", "native_event_strategy"}:
+    if contract != "native_currency_v1" or mode not in {"fill_replay", "orders", "native_event_strategy"}:
         raise ValueError("financial WFO requires the explicit native-currency financial endpoint")
     if component.observation_plan is None:
         raise ValueError("financial WFO requires requested native observations before execution")

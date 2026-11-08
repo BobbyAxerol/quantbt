@@ -1,0 +1,108 @@
+"""Shared WFO scorer for explicitly planned original native financial accounts."""
+from dataclasses import replace
+from time import perf_counter
+
+import numpy as np
+
+from ..core.financial_wfo import FinancialWfoProviderV1
+from ..financial_wfo import FinancialWfoWindowV1
+from ..metrics.financial_wfo import FinancialWfoStatus
+from ..wfo_execution import execute_window
+
+
+class FinancialWfoMeasurementError(ValueError):
+    def __init__(self, score):
+        self.score = score
+        super().__init__(f"FINANCIAL_WFO_MEASUREMENT_{score.status.value}: {score.reason}")
+
+
+class FinancialWfoEndpointScorerV1:
+    meta_route_id = "native-financial-window-v1"
+    meta_account_authority = "ORIGINAL_NATIVE_FINANCIAL_SESSION"
+    meta_diagnostic_account_policy = "declared_independent_opening_state_v1"
+    mode5_metric_policy = None
+    _meta_witness = None
+
+    def __init__(self, *, config, wf_config, symbols=None, meta_metric_support=False, **market):
+        self.config, self.wf_config = config, wf_config
+        self.provider = config.wfo_financial_provider
+        if type(self.provider) is not FinancialWfoProviderV1:
+            raise TypeError("financial WFO requires an explicit typed provider")
+        self.score_config = replace(config.wfo_execution_config, report_level="score")
+        self.symbols = list(symbols or config.symbols or [self.provider.provider_id])
+        self.meta_metric_support = bool(meta_metric_support)
+        self._meta_economics_id = self.provider.economics_id
+        if self.meta_metric_support:
+            from ..optimization.meta_selection.financial_metrics import FinancialMetricAdapterV1
+            self._meta_adapter = FinancialMetricAdapterV1()
+        self.market_data = market.get("market_data")
+        self._stats = dict(schema="financial-wfo-scorer-v1", financial_delegate_calls=0,
+            prepare_and_execute_seconds=0., metric_report_seconds=0., financial_replays=0,
+            market_cache_entries=0, scalar_placeholders=0, released_after_run=False)
+
+    def bind_walkforward_context(self, context):
+        self.market_data = context.data
+        self._stats["walkforward_context_signature"] = context.signature
+
+    def validate_walkforward_plan(self, index, folds):
+        from ..core.financial_wfo import FinancialWfoPeriodV1
+        from ..walkforward import _split_index_into_subperiods
+        if self.wf_config.scoring_trading_days != 365 or self.wf_config.min_trades_per_year is not None:
+            raise ValueError("financial WFO requires daily365 and no legacy trade-frequency penalty")
+        if self.wf_config.mode5_calibration is not None:
+            raise NotImplementedError("financial WFO has no certified diagnostics-first Mode5 metric projection")
+        for fold in folds:
+            calendars = [fold.train_index, fold.test_index]
+            if self.wf_config.optimization_mode == "mode_4_is_only_robust":
+                calendars.extend(_split_index_into_subperiods(fold.train_index, self.wf_config.is_subperiods))
+            for calendar in calendars:
+                if len(calendar) < 2 or str(calendar.tz) != "UTC":
+                    raise ValueError("financial WFO requires exact UTC calendars")
+                values = calendar.as_unit("ns").asi8
+                interval = int(values[1]-values[0])
+                if np.any(np.diff(values) != interval):
+                    raise ValueError("financial WFO calendar contains missing execution intervals")
+                FinancialWfoPeriodV1(opening_at_ns=int(values[0])-interval,
+                    closing_at_ns=int(values[-1]), first_action_at_ns=int(values[0]), interval_ns=interval)
+
+    def __call__(self, *, data, output, index, fold, params, context, trading_days,
+                 _quantbt_prepared_window=None):
+        if (type(output) is not FinancialWfoWindowV1 or output.provider is not self.provider
+                or not output.params == params):
+            raise ValueError("financial WFO payload must bind the configured provider and applied params")
+        if trading_days != 365:
+            raise ValueError("financial WFO scorer is versioned to UTC daily annualization 365")
+        start = perf_counter()
+        result = execute_window(self.score_config, data, output.slice(index), symbols=self.symbols)
+        self._stats["prepare_and_execute_seconds"] += perf_counter()-start
+        self._stats["financial_delegate_calls"] += 1
+        score = result.score
+        if score.status is not FinancialWfoStatus.VALID:
+            # No fabricated zero label or silent legacy metric fallback.
+            raise FinancialWfoMeasurementError(score)
+        if self.wf_config.min_trades_per_year is not None:
+            raise NotImplementedError("financial WFO activity is native fills, not the legacy closed-trade penalty")
+        row = dict(sharpe=score.raw_sharpe, trade_count=float("nan"), turnover=float("nan"),
+            mean_return=score.mean_return, volatility=float(np.std(score.returns, ddof=1)),
+            max_drawdown_pct=100.*score.max_drawdown, profit_factor=float("nan"),
+            financial_metric_status=score.status.value, financial_metric_identity=score.identity,
+            original_fill_count=score.original_fill_count, activity_definition="native_original_fill_count_v1")
+        if self.meta_metric_support:
+            from ..optimization.meta_selection.common import wire
+            from ..optimization.meta_selection.observer import market_signature
+            row["meta_observation"] = wire(self._meta_adapter.observe(result, expected_index=index,
+                economics_id=self._meta_economics_id, input_signature=market_signature(data, index)))
+        return row
+
+    def score_batch(self, tasks):
+        return [self(**task) for task in tasks]
+
+    def wfo_execution_reuse_contract(self):
+        return None
+
+    def prepared_cache_metadata(self):
+        return dict(self._stats)
+
+    def release_prepared_state(self):
+        self.market_data = None
+        self._stats["released_after_run"] = True

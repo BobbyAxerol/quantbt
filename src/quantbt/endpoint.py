@@ -352,6 +352,7 @@ class EndpointConfig:
     strategy_class: object = None
     walkforward_config: Optional[WalkForwardConfig] = None
     wfo_execution_config: Optional["EndpointConfig"] = None
+    wfo_financial_provider: object = None
     walkforward_target_mode: str = "signal_notional"
     metadata: Dict = field(default_factory=dict)
 
@@ -2034,6 +2035,7 @@ class QuantBTEndpoint:
         optuna_early_stopping: Optional[int] = None,
         random_seed: int = 42,
         execution_endpoint: Optional["QuantBTEndpoint"] = None,
+        financial_wfo_provider=None,
         **kwargs,
     ) -> "QuantBTEndpoint":
         """
@@ -2078,6 +2080,9 @@ class QuantBTEndpoint:
                 route_id="wfo-execution-window-v1", certified=True))
         elif execution_endpoint is not None:
             raise ValueError("execution_endpoint requires an explicit execution WFO target_mode")
+        if financial_wfo_provider is not None and (not execution_route or
+                execution_endpoint.config.metadata.get("financial_contract") != "native_currency_v1"):
+            raise ValueError("financial_wfo_provider requires an explicit native-currency execution endpoint")
         wf_config = kwargs.pop("walkforward_config", None)
         scoring_backend = str(
             optimization_config.get(
@@ -2320,7 +2325,8 @@ class QuantBTEndpoint:
         if execution_route:
             endpoint.config = replace(execution_endpoint.config, mode="walk_forward",
                 strategy_class=strategy_class, walkforward_config=wf_config,
-                walkforward_target_mode=target_mode, wfo_execution_config=execution_endpoint.config)
+                walkforward_target_mode=target_mode, wfo_execution_config=execution_endpoint.config,
+                wfo_financial_provider=financial_wfo_provider)
             from .wfo_execution import validate_execution_route
             validate_execution_route(endpoint.config, wf_config)
         if wf_config.meta_selection is not None:
@@ -2460,7 +2466,8 @@ class QuantBTEndpoint:
         """
         mode = self.config.mode.lower().strip()
         financial_backend = self.config.metadata.get("fill_replay_accounting_backend") == "native_currency_v1"
-        financial_orders = self.config.metadata.get("event_accounting_backend") == "native_currency_v1"
+        financial_orders = (mode != "walk_forward" and
+            self.config.metadata.get("event_accounting_backend") == "native_currency_v1")
         if financial_orders:
             if any(value is not None for value in (data, signal, signal_col, positions, orders, order_commands,
                     basket, closes, highs, lows, hedge_ratios, datetime_index, symbols, params, param_ranges, chain,
@@ -2669,6 +2676,8 @@ class QuantBTEndpoint:
             If no backtest has been run yet.
         """
         if self.config.metadata.get("financial_contract") == "native_currency_v1":
+            if self.config.mode == "walk_forward":
+                return self._require_result().full_report(trading_days=trading_days, scope=scope, reporting=reporting)
             if reporting is not None or scope != "auto":
                 raise ValueError("native-currency financial replay has no qualified performance-return panel")
             return self._require_result().summary()
@@ -4045,6 +4054,11 @@ class QuantBTEndpoint:
         from .wfo_execution import EXECUTION_ROUTES, execute_window
         if target_mode in EXECUTION_ROUTES:
             result = execute_window(self.config.wfo_execution_config, data, stitched, symbols=symbols)
+            if self.config.wfo_financial_provider is not None:
+                from .backends.financial_wfo_runtime import attach_financial_wfo_result
+                result = attach_financial_wfo_result(result, wf_result, scorer)
+                self.engine, self.result = engine, result
+                return result
         elif target_mode == "portfolio":
             if isinstance(stitched, pd.Series):
                 raise TypeError("portfolio walk_forward target_mode requires DataFrame or {symbol: Series} output")
@@ -4920,6 +4934,10 @@ def _make_walkforward_endpoint_scorer(
     market_datetime_index=None,
     meta_metric_support=False,
 ):
+    if config.wfo_financial_provider is not None:
+        from .backends.financial_wfo_scorer import FinancialWfoEndpointScorerV1
+        return FinancialWfoEndpointScorerV1(config=config, wf_config=wf_config,
+            symbols=symbols, meta_metric_support=meta_metric_support, market_data=market_data)
     return _WalkForwardEndpointScorer(
         config=config,
         target_mode=target_mode,

@@ -117,6 +117,9 @@ class FinancialWfoProviderV1:
             raise TypeError("financial WFO builder must return one typed execution, not account outputs")
         from .financial_transport import financial_component
         request = financial_component(output.request)
+        from .financial_wfo_economics import financial_wfo_economics_identity
+        if financial_wfo_economics_identity(request) != self.economics_id:
+            raise ValueError("financial WFO actual request economics/opening state differ from provider")
         plan = request.observation_plan
         if (request.as_of != value.period.closing_at_ns or request.retention != value.retention
                 or plan is None or plan.opening_at != value.period.opening_at_ns
@@ -126,7 +129,9 @@ class FinancialWfoProviderV1:
         if bundle is not None:
             closing = value.period.closing_at_ns
             boundaries = {policy.period.closing_at_ns for policy in value.policies}
-            if any(t >= closing or t in boundaries for t in bundle.decision_times):
+            if any(t >= closing or t in boundaries or not any(
+                    p.period.first_action_at_ns <= t < p.period.closing_at_ns
+                    for p in value.policies) for t in bundle.decision_times):
                 raise ValueError("closing valuation cannot schedule new order decisions")
             for item in bundle.scheduled_commands:
                 policy = next((p for p in value.policies if

@@ -1169,6 +1169,9 @@ class WalkForwardEngine:
                 if use_prepared_context
                 else None
             )
+        plan_validator = getattr(self.scorer, "validate_walkforward_plan", None)
+        if callable(plan_validator):
+            plan_validator(idx, folds)
         if profile_enabled:
             self._performance_profile["data_alignment_fold_prepare_seconds"] = time.perf_counter() - prepare_started
         self._prepared_context = prepared_context

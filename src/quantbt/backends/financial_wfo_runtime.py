@@ -1,0 +1,91 @@
+"""Financial WFO delegates one request to the existing native session owner."""
+from dataclasses import dataclass, replace
+from types import MappingProxyType
+
+from ..core.financial_transport import financial_component
+from ..metrics.financial_wfo import FinancialWfoScore, score_financial_wfo
+from .financial_replay_adapter import NativeFinancialReplayResult
+from .financial_wfo_adapter import execute_financial_wfo_account
+
+
+class _PermittedFinancialCallbacks:
+    def __init__(self, strategy, periods):
+        self.strategy, self.periods = strategy, periods
+        if not callable(getattr(strategy, "on_order_event", None)):
+            raise TypeError("financial WFO callback must implement on_order_event")
+
+    def on_order_event(self, context):
+        at = context.received_at
+        # Native economics/received facts still advance at closing boundaries.
+        # Only new user decisions are suppressed; no pending order is canceled.
+        if not any(p.first_action_at_ns <= at < p.closing_at_ns for p in self.periods):
+            return ()
+        return self.strategy.on_order_event(context)
+
+
+@dataclass(frozen=True, slots=True)
+class FinancialWfoResultV1(NativeFinancialReplayResult):
+    score: FinancialWfoScore | None = None
+
+    def full_report(self, trading_days=365, scope="auto", *, reporting=None):
+        if trading_days != 365 or scope not in {"auto", "full", "test", "oos"} or reporting is not None:
+            raise ValueError("financial WFO uses its explicit UTC daily 365/exact-flow measurement contract")
+        score = self.score
+        if score is None:
+            raise RuntimeError("financial WFO original score is missing")
+        score.validate_snapshot()
+        return {**super(FinancialWfoResultV1, self).summary(),
+            "performance_status": score.status.value, "performance_reason": score.reason,
+            "metric_contract": score.metric_identity, "metric_identity": score.identity,
+            "raw_sharpe": score.raw_sharpe, "total_return": score.total_return,
+            "max_drawdown": score.max_drawdown, "daily_mean_return": score.mean_return,
+            "daily_observations": score.sample_count,
+            "opening_nav": score.opening_nav, "opening_at_ns": score.opening_at_ns,
+            "original_fill_count": score.original_fill_count,
+            "activity_status": score.activity_status,
+            "terminal_policy": "MARK_AND_RETAIN_OBLIGATIONS_NO_IMPLICIT_FLATTEN"}
+
+    def summary(self):
+        return self.full_report()
+
+
+def execute_financial_window(config, window):
+    from ..endpoint import QuantBTEndpoint
+    from ..core.financial_wfo_economics import financial_wfo_economics_identity
+
+    execution = window.prepare(config.report_level)
+    request = financial_component(execution.request)
+    strategy = None if execution.strategy_factory is None else execution.strategy_factory()
+    if strategy is not None:
+        periods = tuple(child.period for child in window.parts) if window.parts else (window.period,)
+        strategy = _PermittedFinancialCallbacks(strategy, periods)
+    result = execute_financial_wfo_account(QuantBTEndpoint(config), execution.request, strategy=strategy)
+    plan = request.observation_plan
+    score = score_financial_wfo(result, request, plan.grid_times, plan.opening_at)
+    meta = {**result.metadata, "financial_wfo_economics_id": financial_wfo_economics_identity(request),
+        "financial_wfo_source_signature": window.source_signature,
+        "wfo_execution_window": dict(schema=window.schema, route=window.route,
+            diagnostic_account="DECLARED_INDEPENDENT_OPENING_STATE",
+            account_role="continuous_deployment" if window.parts else "independent_diagnostic",
+            final_stitch="ONE_NATIVE_ACCOUNT_FROM_SEALED_POLICIES",
+            opening_at_ns=plan.opening_at, closing_at_ns=request.as_of,
+            first_permitted_action_at_ns=(window.parts[0] if window.parts else window).period.first_action_at_ns,
+            closing_decision_policy="VALUATION_AND_PASSIVE_ECONOMICS_ONLY", financial_replays=0)}
+    return FinancialWfoResultV1(result.native, MappingProxyType(meta), result.observation_history, score)
+
+
+def attach_financial_wfo_result(result, wf_result, scorer):
+    audit = wf_result.metadata.get("research_audit")
+    if audit is not None:
+        audit.finalize_financial(result)
+        wf_result.metadata["research_audit_summary"] = audit.metadata()
+    metadata = dict(wf_result.metadata)
+    metadata.update(params=wf_result.params, fold_table=wf_result.fold_table,
+        trial_table=wf_result.trial_table, candidate_table=wf_result.candidate_table,
+        best_trial=wf_result.best_trial, report_scope="oos",
+        prepared_scoring_cache=scorer.prepared_cache_metadata())
+    result = replace(result, metadata=MappingProxyType({**result.metadata,
+        "walk_forward": MappingProxyType(metadata), "walk_forward_result": wf_result}))
+    wf_result.backtest_result = result
+    scorer.release_prepared_state()
+    return result

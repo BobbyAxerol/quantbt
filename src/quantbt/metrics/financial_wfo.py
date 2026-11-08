@@ -224,7 +224,7 @@ def _periods(evidence, selected, boundaries):
             if row in boundaries:
                 exact.extend(boundaries[row])
                 if any(item.pre_nav <= 0 or item.post_nav <= 0 for item in boundaries[row]):
-                    closing = boundaries[row].post_nav
+                    closing = boundaries[row][-1].post_nav
                     break
             elif b["nav"][row] <= 0 and b["kinds"][row] != 2:
                 value = float(b["nav"][row])
