@@ -37,7 +37,7 @@ def main():
     global LANE, NAMES
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--execute", action="store_true", required=True)
-    parser.add_argument("--phase", choices=("q121-16-1", "q121-16-2"), default="q121-16-1")
+    parser.add_argument("--phase", choices=("q121-16-1", "q121-16-2", "q121-16-3"), default="q121-16-1")
     parser.add_argument("--label", default="")
     args = parser.parse_args()
     if args.label and not re.fullmatch(r"[a-z0-9-]{1,40}", args.label):
@@ -45,6 +45,8 @@ def main():
     LANE = ROOT / ".maturin" / args.phase / "attempt-001"
     if args.phase == "q121-16-2":
         NAMES = ("cargo", "native-import", "native-import-v2", "native-import-v3", "native-import-v4", "pytest", "numba", "hypothesis", "matplotlib")
+    if args.phase == "q121-16-3":
+        NAMES = ("cargo", "native-import", "pytest", "numba", "hypothesis", "matplotlib", "download-staging")
     suffix = "-" + args.label if args.label else ""
     output = LANE / f"cleanup{suffix}.json"
     if output.exists():
