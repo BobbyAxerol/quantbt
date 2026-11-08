@@ -44,7 +44,7 @@ def main():
         raise ValueError("invalid cleanup receipt label")
     LANE = ROOT / ".maturin" / args.phase / "attempt-001"
     if args.phase == "q121-16-2":
-        NAMES = ("cargo", "native-import", "native-import-v2", "pytest", "numba", "hypothesis", "matplotlib")
+        NAMES = ("cargo", "native-import", "native-import-v2", "native-import-v3", "native-import-v4", "pytest", "numba", "hypothesis", "matplotlib")
     suffix = "-" + args.label if args.label else ""
     output = LANE / f"cleanup{suffix}.json"
     if output.exists():

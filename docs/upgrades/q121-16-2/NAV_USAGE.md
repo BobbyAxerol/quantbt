@@ -68,5 +68,6 @@ All returned NumPy buffers have immutable bytes backing, including after trusted
 copy/pickle reconstruction. Optional audit postings remain retention-dependent;
 explicitly requested NAV inputs do not disappear under score retention.
 
-Financial-request WFO, canonical envelope transport and new external-report
-activation are not inferred from these NAV buffers. Their separate gates remain.
+Financial-request WFO is not inferred from these NAV buffers. The separately
+approved [typed envelope and narrow recorded reports](TRANSPORT_USAGE.md) reuse
+the same owner; their qualification is separate from the historical NAV receipt.

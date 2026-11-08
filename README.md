@@ -79,6 +79,13 @@ Native-currency financial requests are not a supported WFO tuple: a preflight
 `WFO_NATIVE_CURRENCY_UNSUPPORTED` error prevents terminal NAV from being used
 as a nonexistent Sharpe path. Existing bars/commands/intent WFO contracts are
 qualified separately.
+The unreleased Q121-16.2 candidate additionally offers an opt-in
+[typed financial envelope, recorded-report ingress](docs/upgrades/q121-16-2/TRANSPORT_USAGE.md)
+and [explicit NAV observations](docs/upgrades/q121-16-2/NAV_USAGE.md).
+These reuse the existing native financial authority and reject unsupported
+schema/capability combinations. Recorded quantities never invent fills/fees;
+requested observations survive score retention. This does not activate
+financial-request WFO or claim venue authentication/calibration.
 Source qualification is Q121-15; installed-package/export qualification remains
 Q121-16. These options are not a claim about the currently published package.
 

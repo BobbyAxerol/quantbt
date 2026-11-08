@@ -1,7 +1,7 @@
 # Q121-16.2 Local Registration
 
 Entry commit: `751e3c2`, branch `feat/v1.2.1-economics-apf`.
-Status: **OWNER_APPROVED_LOCAL_CONTINUATION / CONTRACT_FROZEN**.
+Status: **LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY**.
 Only Q121-16.2 is authorized;16.3..16.8 remain unstarted and separately gated.
 The unrelated historical owner edit in `upgrade/implement.md` is preserved.
 
@@ -31,6 +31,12 @@ the pending semantic-freeze label above, not the immutable NAV receipts.
 No16.3, financial WFO, durable recovery, remote or publication is authorized.
 Admission for this continuation:14,866,464,768available bytes/6,217,506free inodes.
 The existing budget is unchanged; build/test commands remain serial and offline.
+
+Current [phase report](phase_report.md) and [local receipt](local_phase_receipt.json)
+close the approved A-Escope:3531final Python cases PASS, exact777-member source
+and native candidate, immutable historical receipts, measured cold-path overhead
+and host cleanup.133native witnesses are reused against236unchanged engine/
+dependency source members, not reexecuted or added to the3531count.
 
 ## Resource Admission
 

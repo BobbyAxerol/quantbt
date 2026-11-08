@@ -2,8 +2,8 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Latest authorized state - Q121-16.2:** **NAV_LOCAL_QUALIFIED /
-WHOLE_PHASE_IN_PROGRESS / TRANSPORT_REPORT_CONTRACT_APPROVED**.
+**Latest authorized state - Q121-16.2:** **LOCAL_SCOPE_COMPLETE /
+HOST_CLEANUP_PASS / OWNER_REVIEW_READY**.
 The owner approved native observations using existing clocks, explicit opening/
 event/grid boundaries, pre/post capital snapshots and invalid NAV reasons.
 See the [registration](../docs/upgrades/q121-16-2/registration.md),
@@ -12,9 +12,13 @@ See the [registration](../docs/upgrades/q121-16-2/registration.md),
 The [NAV report](../docs/upgrades/q121-16-2/nav_report.md) records291Python and
 133Rust cases PASS, exact source/native binding, legacy/retention parity,
 checkpoint/copy/pickle/future-mutation and committed-output failure witnesses.
-The owner has now approved the [transport/report contract](../docs/upgrades/q121-16-2/transport_contract.md)
-and remaining retention/ownership closure. This is not a whole-phase exit or
-financial-WFO promotion.16.3..16.8 and
+The owner-approved [transport/report contract](../docs/upgrades/q121-16-2/transport_contract.md)
+and retention/ownership closure are complete in the registered A-Escope.
+The [current phase report](../docs/upgrades/q121-16-2/phase_report.md) and
+[local receipt](../docs/upgrades/q121-16-2/local_phase_receipt.json) record3531final
+Python PASS, exact777-member source/native binding and host cleanup;133unchanged
+native witnesses are reused, not rerun or added to that count. This is not
+financial-WFO, final-package, remote or whole-guide promotion.16.3..16.8 and
 CI/push/merge/tag/publication remain unauthorized.
 
 **Historical authorized state - Q121-16.1:** **LOCAL_SCOPE_COMPLETE /
@@ -43063,7 +43067,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | Subphase | Existing owners | Specific debt / acceptance target | Status |
 |---|---|---|---|
 | [Q121-16.1](#q121-16-1) |01..16;16-W01/W04/W05 |153records reconciled to direct slices or specific downstream gates;47lock successors; optional fixtures; current projection |LOCAL_SCOPE_COMPLETE / OWNER_REVIEW_READY |
-| [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | NAV_LOCAL_QUALIFIED / TRANSPORT_REPORT_CONTRACT_APPROVED / REMAINDER_IN_PROGRESS |
+| [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | PROPOSED_NOT_STARTED |
 | [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | PROPOSED_NOT_STARTED |
 | [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | PROPOSED_NOT_STARTED |
@@ -43280,7 +43284,7 @@ WFO/platform gates stay in separately approved16.2..16.8; no new scope activated
 <a id="q121-16-2"></a>
 #### Phase Q121-16.2 - Financial Public Transport, Recorded Facts And Canonical NAV History
 
-**Status:** OWNER_APPROVED_LOCAL / NAV_LOCAL_QUALIFIED / TRANSPORT_REPORT_CONTRACT_APPROVED / REMAINDER_IN_PROGRESS.
+**Status:** LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY.
 **Current Registration:** [scope/resource/cleanup](../docs/upgrades/q121-16-2/registration.md)
 and [test plan](../docs/upgrades/q121-16-2/test_execution_plan.json).
 The owner approved this subphase, then explicitly approved opt-in NAV sampling
@@ -43337,7 +43341,7 @@ schema/source/native hashes, rows/bytes/FFI counts and failed/successor receipts
 **Commit Boundary / Rollback:** separate contract, native observation/reader,
 Python adapter and qualification commits; versioned opt-in, unchanged legacy defaults.
 
-**NAV Component Journal (owner-approved local continuation):**
+**Historical NAV Component Journal (before transport continuation):**
 Production `80530b8` adds typed opt-in snapshots to the same native replay/carry/
 order authority, with no per-prefix finance replay. Current final252public/
 contract/accounting Python cases plus39source/owner/APF cases PASS;97account
@@ -43363,6 +43367,33 @@ The [component receipt](../docs/upgrades/q121-16-2/nav_component_receipt.json) a
 verify zero protected mismatch and record763,994,112bytes first-round recovery
 plus5,914,624bytes after restoration. Retained7,573,504bytes is below64MiB.
 Whole16.2 remains open pending transport/report freeze; no new phase activated.
+
+**Current Approved Continuation Closeout (2026-11-08):**
+The pending labels in the historical NAV journal above are superseded only for
+the current scope; original receipts stay unchanged. Commits`dd5b980`,`0e65770`,
+`3658f38`,`952c0dd`,`0d8acdc` implement strict typed envelope/compiled negotiation,
+public recorded facts through existing authority and source-bound qualification.
+Actual reports preserve dedup/cumulative/correction clocks and TOTAL semantics;
+no synthetic fill, fee or hedge is fabricated. Score/compact/audit keep requested
+observations and identical financial state. All3531final cases PASS, with no
+fail/error/skip; earlier overlapping proofs are not added. Independent review
+also closes mutable mapping/result identity and recorded callback quote-demand
+preflight before reservation. See [full report](../docs/upgrades/q121-16-2/phase_report.md),
+[usage](../docs/upgrades/q121-16-2/TRANSPORT_USAGE.md) and
+[machine receipt](../docs/upgrades/q121-16-2/local_phase_receipt.json).
+Current source has777members on`952c0dd`; final CPython3.12native wheel SHA256
+`ff47e76cd9bf4987ee25133b29f87822df181eff4c7f0aae1631d3136684fe96`.
+The133prior native engine witnesses are reused only after236exact source/
+dependency members match; no extra test count or package certificate is inferred.
+Static execution remains one native call; the tiny matched control retains18NAV
+observations/5822numeric bytes under every retention. Strict envelope checks add
+about2.5--3.0ms p50in that control; no speedup or all-workload performance PASS.
+Host cleanup verifies4298protected files/159PIDs, recovers153452544bytes and
+leaves15.49MiBretained below64MiB. Exact artifacts/failures/private inputs stay.
+No known unresolved correctness defect remains in this bounded16.2scope.
+Financial WFO/scoring, durable recovery, broader recorded/observed contracts,
+remote/final package and publication remain separate unapproved gates;27older
+performance INCONCLUSIVE outcomes are not waived.16.3has not started.
 
 <a id="q121-16-3"></a>
 #### Phase Q121-16.3 - Financial WFO, Public Route Parity And Mature Meta Qualification
