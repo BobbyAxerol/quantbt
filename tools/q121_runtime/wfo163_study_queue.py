@@ -15,7 +15,8 @@ from tools.q121_runtime.wfo163_resources import STUDY_SECONDS, study_policy
 
 ROOT = Path(__file__).resolve().parents[2]
 LANE = ROOT/".maturin/q121-16-3/attempt-001"
-QUEUE = LANE/"public-study-queue-v1"
+ATTEMPT = 2
+QUEUE = LANE/f"public-study-queue-v{ATTEMPT}"
 PYTHON = "/root/bobby/pool_alpha/.venv/bin/python"
 ORDER = ("ta-mode4", "ta-mode5", "carry-mode4", "carry-mode5")
 
@@ -39,19 +40,19 @@ def run_studies(state, started, outcomes):
     try:
         for key in ORDER:
             study_policy(ROOT, "q121-16-3", key)
-            remaining = 64800-(monotonic()-started)
+            remaining = 64800-state.get("prior_elapsed_seconds", 0)-(monotonic()-started)
             if remaining < STUDY_SECONDS[key]:
                 state.update(status="STOPPED_QUEUE_BUDGET_RETAINED", current=key)
                 return
             recipe, mode = key.split("-")
-            label = "public-study-"+key+"-01"
+            label = f"public-study-{key}-{ATTEMPT:02d}"
             state["current"] = key
             status(state)
             command = [PYTHON, "tools/q121_runtime/qualify.py", "--phase", "q121-16-3",
                 "--name", label, "--candidate", "--candidate-revision", "5", "--study-class", key,
                 "--timeout", str(STUDY_SECONDS[key]), "--", PYTHON, "-m",
                 "tools.q121_runtime.wfo163_study", "--recipe", recipe, "--mode", mode,
-                "--output", str(LANE/("public-study-"+key+"-v1"))]
+                "--output", str(LANE/f"public-study-{key}-v{ATTEMPT}")]
             with (QUEUE/(key+"-supervisor.log")).open("x") as log:
                 active = subprocess.Popen(command, cwd=ROOT, stdin=subprocess.DEVNULL,
                     stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
@@ -93,6 +94,8 @@ def run():
         pid=os.getpid(), started_utc=datetime.now(timezone.utc).isoformat(),
         order=ORDER, completed=outcomes, current=None, phase="Q121-16.3",
         later_phase="NOT_STARTED", publication="NOT_AUTHORIZED")
+    state.update(prior_elapsed_seconds=previous_failure()["elapsed_seconds"],
+        recovery="FRESH_AFTER_LOGGING_FIX_NOT_CHECKPOINT_RESTORE")
     save(QUEUE/"run-owner.json", dict(pid=os.getpid(), started_utc=state["started_utc"]))
     status(state)
     run_studies(state, started, outcomes)
@@ -101,7 +104,7 @@ def run():
     # The supervisor does not import native/CMA-ES or hold scratch descriptors.
     # Child owners have exited; cleanup still independently checks host owners.
     cleanup = [PYTHON, "-m", "tools.q121_runtime.cleanup161", "--phase", "q121-16-3",
-        "--label", "public-studies-01", "--execute"]
+        "--label", f"public-studies-{ATTEMPT:02d}", "--execute"]
     with (QUEUE/"terminal-cleanup.log").open("x") as log:
         finished = subprocess.run(cleanup, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT)
     state["cleanup_exit_code"] = finished.returncode
@@ -112,6 +115,7 @@ def run():
 
 
 def launch():
+    previous_failure()
     for key in ORDER:
         study_policy(ROOT, "q121-16-3", key)
     QUEUE.mkdir(exist_ok=False)
@@ -125,6 +129,23 @@ def launch():
         command=command, scope="Q121-16.3_ONLY", queue=str(QUEUE.relative_to(ROOT)))
     save(QUEUE/"launch.json", value)
     print(json.dumps(value, sort_keys=True))
+
+
+def previous_failure():
+    """Only the retained first-attempt logger failure authorizes this successor."""
+    prior = LANE/"public-study-queue-v1/terminal-receipt.json"
+    value = json.loads(prior.read_text())
+    completed = value["completed"]
+    if (value["status"] != "STOPPED_FAILURE_RETAINED_NO_AUTOMATIC_RETRY"
+            or value["cleanup_exit_code"] != 0 or len(completed) != 1
+            or completed[0]["study"] != "ta-mode4" or completed[0]["status"] != "FAIL_RETAINED"
+            or not 0 <= value["elapsed_seconds"] < 30):
+        raise ValueError("queue successor requires the exact retained early logger failure")
+    failure = json.loads((LANE/"public-study-ta-mode4-v1/failure.json").read_text())
+    if (failure["error_type"] != "ValueError" or failure["message"] != "No trials are completed yet."
+            or failure["archive"]["row_count"] != 0):
+        raise ValueError("not the reviewed no-completed-trials failure")
+    return value
 
 
 if __name__ == "__main__":

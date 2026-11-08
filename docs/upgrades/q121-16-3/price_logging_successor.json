@@ -1,0 +1,14 @@
+{
+  "schema": "quantbt.q121163.mode5_price_policy_amendment.v1",
+  "status": "OWNER_APPROVED_NARROW_PREFLIGHT_EXTENSION",
+  "source": "src/quantbt/walkforward.py",
+  "before_sha256": "e729f52c10322bce40567e3330477063102608fd0aed0660bf957eabb916a2d2",
+  "after_sha256": "83c9dd78cb178556278cbdd5eb419001dc6c4de3ada0a5be02b4852e90c33b23",
+  "parent_amendment_sha256": "082842118b7d219c1d0400904a375a119f561894d45c5796f79d40b3daf4254f",
+  "scope": "Complete the approved opt-in typed-price policy by using the existing completion-safe logger for legacy search",
+  "retained_failure": ".maturin/q121-16-3/attempt-001/public-study-ta-mode4-01/receipt.json",
+  "first_queue_work": "One PRUNED attempt; zero completed candidates or folds; no complete attempt ledger implied",
+  "preserved": "No price repair, score zero, dropped attempts, accounting/RNG/objective/selector/recipe/default change",
+  "restart_contract": "Fresh version-2 queue only after new source qualification; no checkpoint restore or automatic retry",
+  "later_phase_ci_publication": "NOT_AUTHORIZED"
+}

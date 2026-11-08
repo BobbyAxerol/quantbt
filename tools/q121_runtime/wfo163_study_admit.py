@@ -34,7 +34,7 @@ def main():
         return json.loads(path.read_text())
 
     proofs = []
-    for name in ("study-qualification-final-02", "study-architecture-final-01"):
+    for name in ("study-qualification-final-03", "study-architecture-final-02"):
         path = LANE/name/"receipt.json"
         receipt = remember(path)
         if receipt["status"] != "PASS" or not receipt["source_unchanged"]:
@@ -70,8 +70,15 @@ def main():
     previous = remember(LANE/"risk-observations-public-regression-02/source-pins.json")
     production = {name:value for name,value in previous.items()
                   if name.startswith(("src/", "rust/", "examples/"))}
-    successor = remember(ROOT/"docs/upgrades/q121-16-3/mode5_price_policy_amendment.json")
+    successor = remember(ROOT/"docs/upgrades/q121-16-3/price_logging_successor.json")
+    parent = ROOT/"docs/upgrades/q121-16-3/mode5_price_policy_amendment.json"
+    remember(parent)
+    if sha(parent) != successor["parent_amendment_sha256"]:
+        raise ValueError("original owner-approved policy amendment differs")
     source_reuse = verify_control_sources(ROOT, production, successor)
+    for name in ("public-study-queue-v1/terminal-receipt.json",
+                 "public-study-ta-mode4-01/receipt.json", "public-study-ta-mode4-v1/failure.json"):
+        remember(LANE/name)
     for filename in ("public_study_protocol.md", "P_TA_RECIPE.md", "P_CARRY_RECIPE.md",
                      "test_execution_plan.json"):
         path = ROOT/"docs/upgrades/q121-16-3"/filename
@@ -81,7 +88,7 @@ def main():
         raise ValueError("study reserve/scratch admission failed")
     result = dict(schema="quantbt.q121163.final_study_admission.v1",
         status="ADMITTED_LOCAL_Q121163_ONLY", input_sha256=inputs,
-        source_pins=str((LANE/"study-qualification-final-02/source-pins.json").relative_to(ROOT)),
+        source_pins=str((LANE/"study-qualification-final-03/source-pins.json").relative_to(ROOT)),
         owner_amendment_sha256=sha(owner_path), native_wheel_sha256=native["wheel_sha256"],
         forecast_seconds=measured["runtime"]["serial_planning_seconds"],
         forecast_retained_bytes=output["planned_total_retained_bytes"],
@@ -89,7 +96,7 @@ def main():
         physical_work="28x128 attempts/recipe plus registered labels/replays and256 Mode5 attempts/recipe",
         exact_full_wfo_recovery="NOT_CERTIFIED", economics="NOT_EVALUATED_UNTIL_STUDIES_COMPLETE",
         later_phases_ci_publication="NOT_AUTHORIZED")
-    save(LANE/"final-study-admission-v1.json", result)
+    save(LANE/"final-study-admission-v2.json", result)
     print(json.dumps({k:v for k,v in result.items() if k != "input_sha256"}, sort_keys=True))
 
 

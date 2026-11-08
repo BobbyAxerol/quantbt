@@ -141,12 +141,27 @@ def test_causal_forward_price_failure_is_never_pruned(ordered_study):
 
 
 @pytest.mark.parametrize('mode',['mode_4_is_only_robust','mode_5_full_robust'])
-def test_valid_only_input_has_identical_draws_selection_account_and_rng(ordered_study,mode):
+def test_first_price_prune_without_sampler_bridge_keeps_full_attempt_budget(ordered_study,mode):
+    result=endpoint(Strategy(),POLICY,mode=mode).backtest(data=data(),param_ranges={'x':(0,2)})
+    wf=result.metadata['walk_forward_result']
+    assert 'sampler_studies' not in wf.metadata
+    attempted=wf.trial_table.iloc[:6]
+    assert attempted.trial_id.tolist()==list(range(6))
+    assert attempted.iloc[0].pruned
+    assert attempted.iloc[0].selection_metadata['reason']=='NON_POSITIVE_EXECUTION_PRICE'
+    assert any(not row.pruned for row in attempted.itertuples())
+    assert wf.params['x'] in (1,2)
+
+
+@pytest.mark.parametrize('mode',['mode_4_is_only_robust','mode_5_full_robust'])
+@pytest.mark.parametrize('legacy',[False,True])
+def test_valid_only_input_has_identical_draws_selection_account_and_rng(ordered_study,mode,legacy):
+    ranges={'x':(0,2)} if legacy else RANGES
     random.seed(71)
     np.random.seed(72)
-    baseline=endpoint(Strategy('valid'),mode=mode).backtest(data=data(),param_ranges=RANGES)
+    baseline=endpoint(Strategy('valid'),mode=mode).backtest(data=data(),param_ranges=ranges)
     state=random.getstate(),np.random.get_state()
-    alternate=endpoint(Strategy('valid'),POLICY,mode=mode).backtest(data=data(),param_ranges=RANGES)
+    alternate=endpoint(Strategy('valid'),POLICY,mode=mode).backtest(data=data(),param_ranges=ranges)
     assert random.getstate()==state[0]
     np.testing.assert_equal(np.random.get_state(),state[1])
     a,b=(r.metadata['walk_forward_result'] for r in (baseline,alternate))
@@ -155,7 +170,10 @@ def test_valid_only_input_has_identical_draws_selection_account_and_rng(ordered_
     assert a.metadata['config_hash']!=b.metadata['config_hash']
     np.testing.assert_array_equal(a.metadata['strategy_lifecycle_table']['seed'],
         b.metadata['strategy_lifecycle_table']['seed'])
-    assert a.metadata['sampler_studies'][0]['ask_tell_digest']==b.metadata['sampler_studies'][0]['ask_tell_digest']
+    if not legacy:
+        assert a.metadata['sampler_studies'][0]['ask_tell_digest']==b.metadata['sampler_studies'][0]['ask_tell_digest']
+    else:
+        assert 'sampler_studies' not in a.metadata and 'sampler_studies' not in b.metadata
     for key in ('equity','returns','positions','fees','funding','margin'):
         np.testing.assert_array_equal(getattr(baseline,key),getattr(alternate,key))
 

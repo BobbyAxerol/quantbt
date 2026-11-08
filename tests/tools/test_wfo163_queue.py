@@ -16,6 +16,7 @@ def test_serial_queue_keeps_four_budgets_and_stops_on_first_failure(tmp_path, mo
     monkeypatch.setattr(queue, "LANE", lane)
     monkeypatch.setattr(queue, "QUEUE", root)
     monkeypatch.setattr(queue, "study_policy", lambda *a: {})
+    monkeypatch.setattr(queue, "previous_failure", lambda: dict(elapsed_seconds=6.56))
 
     class Child:
         def __init__(self, command, **kwargs):
@@ -52,3 +53,26 @@ def test_serial_queue_keeps_four_budgets_and_stops_on_first_failure(tmp_path, mo
         else "STUDIES_COMPLETE_PENDING_PHASE_REVIEW")
     with pytest.raises(FileExistsError):
         queue.run()
+
+
+@pytest.mark.parametrize("mutation", [None, "cleanup", "message", "evidence", "duration"])
+def test_successor_requires_reviewed_early_failure_not_a_general_retry(tmp_path, monkeypatch, mutation):
+    monkeypatch.setattr(queue, "LANE", tmp_path)
+    previous = tmp_path/"public-study-queue-v1"
+    previous.mkdir()
+    state = dict(status="STOPPED_FAILURE_RETAINED_NO_AUTOMATIC_RETRY", cleanup_exit_code=0,
+        completed=[dict(study="ta-mode4", status="FAIL_RETAINED")], elapsed_seconds=6.56)
+    failure = dict(error_type="ValueError", message="No trials are completed yet.", archive=dict(row_count=0))
+    if mutation == "cleanup": state["cleanup_exit_code"] = 1
+    if mutation == "duration": state["elapsed_seconds"] = 3600
+    if mutation == "message": failure["message"] = "different financial failure"
+    if mutation == "evidence": failure["archive"]["row_count"] = 128
+    (previous/"terminal-receipt.json").write_text(json.dumps(state))
+    output = tmp_path/"public-study-ta-mode4-v1"
+    output.mkdir()
+    (output/"failure.json").write_text(json.dumps(failure))
+    if mutation is None:
+        assert queue.previous_failure() == state
+    else:
+        with pytest.raises(ValueError):
+            queue.previous_failure()

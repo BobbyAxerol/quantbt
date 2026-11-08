@@ -2,7 +2,7 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Latest authorized state - Q121-16.3:** **LOCAL_FINAL_QUALIFICATION_PASS / REAL_STUDY_ADMISSION_SEAL_PENDING**.
+**Latest authorized state - Q121-16.3:** **LOGGER_SUCCESSOR_1614_TESTS_PASS / ADMISSION_V2_PENDING**.
 The owner approved independent candidate/forward accounts, one continuous native
 deployment account retaining positions/orders/reservations/debt/claims, and
 terminal valuation without implicit flattening or debt removal. The separately
@@ -23,9 +23,11 @@ source/build/wheel-bound. Six real controls include full-development activity;
 independent actual-fill/funding/realized-close accounting matches all 730 daily
 NAVs within 1e-8 (maximum error about 1.09e-11, integer counts exact). Long work/
 output/command admission is superseded by the owner's conditional18h/128MiB
-study amendment; final local qualification passes1,605cases with matching
-architecture pins. The admission seal and registered long studies have not yet
-run at this checkpoint. See [current admission](../docs/upgrades/q121-16-3/FINAL_STUDY_ADMISSION_REPORT.md).
+study amendment. The historical1,605case qualification/admission preceded a
+first launch that stopped on the legacy tuple-space logger's first-PRUNED bug;
+no candidate or fold completed. Its narrow logging successor passes1,614final
+cases; fresh version-2 admission is pending. See
+[current admission](../docs/upgrades/q121-16-3/FINAL_STUDY_ADMISSION_REPORT.md).
 The earlier
 [admission report](../docs/upgrades/q121-16-3/QUEUE_OUTPUT_ADMISSION_REPORT.md)
 retains its original old-profile measurements/failures, not current economics.
@@ -43439,7 +43441,7 @@ performance INCONCLUSIVE outcomes are not waived.16.3has not started.
 <a id="q121-16-3"></a>
 #### Phase Q121-16.3 - Financial WFO, Public Route Parity And Mature Meta Qualification
 
-**Status:** LOCAL_FINAL_QUALIFICATION_PASS / REAL_STUDY_ADMISSION_SEAL_PENDING.
+**Status:** LOGGER_SUCCESSOR_1614_TESTS_PASS / ADMISSION_V2_PENDING.
 **Goal:** replace the current financial-request WFO blocker with an explicitly
 supported shared-runtime adapter and qualify realistic existing-route studies.
 **Entry / Dependencies:**16.1/16.2 pass; approved trial/deployment boundaries,
@@ -43706,6 +43708,27 @@ are not added. The first final-suite fixture failure remains FAIL_RETAINED;
 the archive manifest snapshot fix changes no finance/selection. Admission seal,
 real studies/economic support, terminal host cleanup and parent exit remain
 pending; no later-phase/remote/publication approval is inferred.
+
+**First Queue / Logger Successor:** admissionv1and host cleanup pass before
+queuev1launch. Its first correctly PRUNED P-TA attempt exposes the legacy
+tuple-space logger's no-COMPLETE-trial `best_value` error. The queue stops in
+6.56s, no completed candidate/fold or other study is claimed. Receipts, empty
+archive and host terminal cleanup remain intact (151PIDs/5,360protected files,
+zero mismatch,5,132,288bytes recovered). The
+[narrow logger successor](../docs/upgrades/q121-16-3/price_logging_successor.json)
+uses the existing safe logger for the approved opt-in; no account/RNG/selection/
+recipe/default/native change. Focused65case proof passes legacy and structured
+spaces; original failed metadata assertions are retained. New source admission
+must precede a fresh queuev2; old elapsed time is deducted and no checkpoint
+or automatic retry is inferred. Q121-16.3and all empirical exits remain open.
+
+**Corrected-Source Qualification:** `study-qualification-final-03` passes1,614
+cases/387.00s pytest, no failures/errors/skips;15Optuna experimental warnings
+remain. Peak RSS535,658,496bytes; exact native005and source-pin SHA
+`794d5766e34f6f0d4ccfe9d7af942f3ddb1cebb65d1fbc5df880f39ffbb85906`.
+This supersedes old source only for the declared local gate, not old receipts.
+No new finance/model/native semantics. Admissionv2, actual studies/support,
+terminal cleanup and whole-phase exit remain separate pending gates.
 
 <a id="q121-16-4"></a>
 #### Phase Q121-16.4 - Economic Family Campaigns And Public Alpha Real-Market Acceptance

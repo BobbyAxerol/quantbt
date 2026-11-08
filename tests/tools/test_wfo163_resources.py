@@ -33,7 +33,7 @@ def test_exact_admission_and_owner_budget_bind_each_study(tmp_path, name, maximu
         owner_amendment_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
         input_sha256={str(witness.relative_to(tmp_path)):hashlib.sha256(witness.read_bytes()).hexdigest()},
         source_pins="source-pins.json")
-    (lane/"final-study-admission-v1.json").write_text(json.dumps(admission))
+    (lane/"final-study-admission-v2.json").write_text(json.dumps(admission))
     assert study_policy(tmp_path, "q121-16-3", name)["maximum_seconds"] == maximum
     witness.write_text('{"changed":true}')
     with pytest.raises(ValueError, match="dependency changed"):

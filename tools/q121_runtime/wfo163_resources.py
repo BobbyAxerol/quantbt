@@ -29,7 +29,7 @@ def study_policy(root, phase, study_class):
             or policy["queue_wall_seconds"] != 64800 or policy["retained_bytes"] != 128*1024**2
             or policy["financial_workers"] != 1 or policy["numeric_threads"] != 1):
         raise ValueError("approved study budget changed")
-    path = lane/"final-study-admission-v1.json"
+    path = lane/"final-study-admission-v2.json"
     admission = json.loads(path.read_text())
     if (admission["status"] != "ADMITTED_LOCAL_Q121163_ONLY"
             or admission["owner_amendment_sha256"] != hashlib.sha256(amendment.read_bytes()).hexdigest()):

@@ -63,6 +63,25 @@ Historical controls are reused only after checking all unaffected production
 members and binding the exact approved guard predecessor/successor to final
 source qualification; no blanket unchanged-production claim is made.
 
+## Retained First Launch And Logger Completion
+
+Queuev1stopped after one correctly PRUNED price attempt, before any COMPLETE
+candidate or fold. The legacy tuple-range path used a logger that queried
+`study.best_value` without a completed trial. Earlier structured-space tests
+used the sampler bridge's safe logger and missed this path. Keep the original
+failure, empty evidence manifest and successful terminal host cleanup unchanged.
+The [logging successor](price_logging_successor.json) uses the existing
+completion-safe logger only when the approved price policy is enabled; default
+logging and all economics/selection/draws remain unchanged. New tests must
+exercise both tuple and structured ranges in Mode4and legacyMode5.
+
+Queuev2is a fresh manual successor after corrected-source admission, not WFO
+recovery or an automatic retry. Its startup must verify the exact reviewed early
+failure and completed cleanup; prior6.56s counts against the18hqueue wall budget.
+Every new study still has its full128x28or256attempt budget. The extra failed
+PRUNED attempt is reported separately and is never reused as sampler state.
+No original receipt, source freeze or admissionv1is overwritten.
+
 ## Cleanup Inventory And Exit
 
 Storage-only continuation: the first full-budget storage probe reached its

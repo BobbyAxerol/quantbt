@@ -1,6 +1,6 @@
 # Q121-16.3 Final Study Admission
 
-Current status: LOCAL_FINAL_QUALIFICATION_PASS / STUDY_ADMISSION_SEAL_PENDING.
+Current status: LOGGER_SUCCESSOR_1614_TESTS_PASS / ADMISSION_V2_PENDING.
 This is not a long-study result or whole-phase PASS. Q121-16.4 is not started.
 
 ## Corrected Runtime, Not Stale-Risk Timing
@@ -132,3 +132,42 @@ Still required after these passing local gates:
 
 No new mode/meta/default activation, later phase, CI/push or publication is
 authorized by these admission measurements.
+
+## First Launch Retained, Not Completed
+
+After admissionv1and host cleanup, queuev1launched at2026-11-08T21:34:00UTC.
+P-TA's first legacy-TPE attempt was correctly PRUNED for a typed nonpositive
+price. The legacy logger then queried `study.best_value` with no COMPLETE trial
+and raised `ValueError`. Stop elapsed6.56s; zero completed candidates/folds,
+empty retained financial archive, no complete attempt ledger implied. Neither
+Mode5nor carry study started. All receipts/failures remain unchanged.
+
+Terminal host cleanup PASS checks151PIDs/5,360protected files, no mismatches,
+recovers5,132,288bytes, and leaves14,514,638,848bytes available. No services or
+environments are removed. Earlier pre-launch cleanup separately checks160PIDs/
+5,340files and recovers66,621,440bytes. These are actual observed changes,
+not sums of directory apparent sizes or financial certificates.
+
+The [source successor](price_logging_successor.json) completes the approved
+price-policy implementation using the existing completion-safe logger. The
+old1,605case receipt/admission is historical for this changed source. New
+65case focused qualification (`study-price-logger-regression-02`,13.09s pytest)
+passes both legacy tuple and structured spaces, valid-input RNG/account parity,
+complete attempt budgets and strict successor/startup guards. The first expanded
+legacy assertions incorrectly expected an optional bridge-only metadata key;
+their failure stays retained. No core financial, scientific or native change.
+
+Fresh queuev2requires new final-source qualification/admission, preserves the
+old failure, and deducts6.56s from the18hwall budget. It is not checkpoint/RNG
+continuation. The extra failed PRUNED attempt is reported apart; each new study
+retains its complete registered budget. There is no automatic retry loop.
+
+Final corrected-source proof `study-qualification-final-03` passes1,614cases,
+zero failures/errors/skips,15Optuna experimental warnings,387.00s pytest/
+390.20s wrapper. Peak observed/high-water child RSS535,658,496bytes (~510.84MiB),
+same non-profiling native005, no native rebuild. Exact source pins are
+`794d5766e34f6f0d4ccfe9d7af942f3ddb1cebb65d1fbc5df880f39ffbb85906`.
+Counts include the previous witnesses; do not add1,605or65again.
+Corrected-source admissionv2, host cleanup and actual study outputs remain
+separate gates. The frozen18hqueue, attempts, economics and modeling limits
+are not changed by this source certificate.

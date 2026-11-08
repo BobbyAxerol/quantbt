@@ -1985,9 +1985,11 @@ class WalkForwardEngine:
         study = optuna.create_study(direction="maximize", sampler=sampler, pruner=pruner)
         if bridge:
             bridge.enqueue(study, self.config.sampler_warm_start)
-        if bridge or financial_undefined != "raise":
+        completion_safe_logging = (bridge is not None or financial_undefined != "raise"
+            or self.config.metadata.get("invalid_execution_intent_policy") == "prune_nonpositive_price_v1")
+        if completion_safe_logging:
             from .optimization.wfo_study import logging_completed
-        callbacks = [logging_completed if bridge or financial_undefined != "raise" else logging_callback]
+        callbacks = [logging_completed if completion_safe_logging else logging_callback]
         if self.config.optuna_early_stopping is not None:
             callbacks.append(EarlyStoppingCallback(self.config.optuna_early_stopping))
         study.optimize(

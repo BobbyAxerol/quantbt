@@ -11,7 +11,7 @@ from tools.q121_runtime.wfo163_pilot import LANE
 from tools.q121_runtime.wfo163_queue_probe import save
 
 
-def run():
+def run(*, restore=False):
     root = LANE.parents[2]
     source = root/".venv/lib/python3.12/site-packages"
     metadata = source/"cmaes-0.12.0.dist-info"
@@ -46,11 +46,16 @@ def run():
         source=str(metadata.relative_to(root)), source_record_sha256=hashlib.sha256((metadata/"RECORD").read_bytes()).hexdigest(),
         target=str(target.relative_to(root)), members=members,
         network=False, primary_environment_mutated=False)
-    save(LANE/"optional-deps-v1.json", result)
+    manifest = LANE/"optional-deps-v1.json"
+    if restore:
+        if manifest.is_symlink() or json.loads(manifest.read_text()) != result:
+            raise ValueError("restored optional dependency differs from sealed RECORD witness")
+    else:
+        save(manifest, result)
     print(json.dumps(result, sort_keys=True))
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.parse_args()
-    run()
+    parser.add_argument("--restore", action="store_true", help="Restore exact cleaned staging without rewriting historical evidence")
+    run(restore=parser.parse_args().restore)
