@@ -7,7 +7,9 @@ STUDY_SECONDS = {"carry-mode4": 43200, "carry-mode5": 14400,
                  "ta-mode4": 3600, "ta-mode5": 1800}
 
 
-def validate_study_command(command, study_class):
+def validate_study_command(command, study_class, *, admission_revision=2):
+    if type(admission_revision) is not int or admission_revision not in {2, 3}:
+        raise ValueError("unregistered study admission revision")
     if len(command) < 9 or command[1:3] != ["-m", "tools.q121_runtime.wfo163_study"]:
         raise ValueError("registered study entrypoint required")
     recipe, mode = study_class.split("-")
@@ -16,9 +18,12 @@ def validate_study_command(command, study_class):
             raise ValueError("unambiguous study recipe/mode required")
         if command[command.index(key)+1] != expected:
             raise ValueError("study command differs from its approved resource class")
+    flags = command.count("--preserve-undefined-oos")
+    if flags != int(admission_revision == 3 and study_class == "carry-mode4"):
+        raise ValueError("undefined OOS policy must match the exact approved successor")
 
 
-def study_policy(root, phase, study_class):
+def study_policy(root, phase, study_class, *, admission_revision=2):
     if phase != "q121-16-3" or study_class not in STUDY_SECONDS:
         raise ValueError("unregistered long-study class")
     lane = root/".maturin/q121-16-3/attempt-001"
@@ -29,7 +34,10 @@ def study_policy(root, phase, study_class):
             or policy["queue_wall_seconds"] != 64800 or policy["retained_bytes"] != 128*1024**2
             or policy["financial_workers"] != 1 or policy["numeric_threads"] != 1):
         raise ValueError("approved study budget changed")
-    path = lane/"final-study-admission-v2.json"
+    if (type(admission_revision) is not int or admission_revision not in {2, 3}
+            or admission_revision == 3 and study_class not in {"carry-mode4", "carry-mode5"}):
+        raise ValueError("unregistered study admission revision/class")
+    path = lane/f"final-study-admission-v{admission_revision}.json"
     admission = json.loads(path.read_text())
     if (admission["status"] != "ADMITTED_LOCAL_Q121163_ONLY"
             or admission["owner_amendment_sha256"] != hashlib.sha256(amendment.read_bytes()).hexdigest()):
@@ -40,7 +48,18 @@ def study_policy(root, phase, study_class):
             raise ValueError("unsafe admission dependency")
         if hashlib.sha256(source.read_bytes()).hexdigest() != expected:
             raise ValueError("study admission dependency changed")
-    return dict(maximum_seconds=STUDY_SECONDS[study_class],
+    maximum = STUDY_SECONDS[study_class]
+    if admission_revision == 3:
+        from .wfo163_oos_admit import prior_carry_run
+        prior = prior_carry_run(root)
+        if (admission.get("successor_policy") != "fresh_carry_undefined_oos_v1"
+                or admission.get("prior_elapsed_seconds") != prior["prior_elapsed_seconds"]
+                or admission.get("prior_study_wall_seconds") != prior["prior_study_wall_seconds"]):
+            raise ValueError("Carry successor prior-work accounting differs")
+        maximum = int(maximum-prior["prior_study_wall_seconds"].get(study_class, 0))
+        if maximum <= 0:
+            raise ValueError("Carry study-class budget exhausted")
+    return dict(maximum_seconds=maximum,
         amendment_sha256=admission["owner_amendment_sha256"],
         source_pins=admission["source_pins"],
         admission_sha256=hashlib.sha256(path.read_bytes()).hexdigest(), study_class=study_class)

@@ -52,3 +52,16 @@ the next admitted run must restore and reverify the same exact bytes.
 This cleanup is an operational PASS, not new Carry study/phase completion.
 Fresh Carry successor/admission,16.3synthesis and16.4..16.6remain pending.
 No CI, push, publication, environment replacement or service control occurs.
+
+## Carry Successor Tooling Round
+
+The subsequent181-case pure/fake supervisor guard suite and final source/
+architecture/privacy checks pass before launching any fresh optimizer.
+Receipt`cleanup-carry-successor-01.json`checks148host PIDs and5,677protected
+files with0mismatch/busy owner. The same exact inactive native-import-v5,
+pytest and Numbaroots are removed; available bytes increase from14,417,563,648
+to14,427,795,456: observed recovery10,231,808bytes. Free inodes6,214,535.
+No environment/service is removed. The same wheel is explicitly restored for
+the new source-bound admission; this does not rewrite the earlier cleanup or
+leave a claimed deleted installation usable. Original failed/TA evidence stays.
+Fresh Carry execution and whole16.3exit are still uncompleted by this receipt.

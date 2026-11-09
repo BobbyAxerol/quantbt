@@ -51,13 +51,17 @@ class ArchivedHistory(MetaHistory):
         return rid
 
 
-def make_endpoint(recipe, mode, facts):
+def make_endpoint(recipe, mode, facts, *, preserve_undefined_oos=False):
+    if type(preserve_undefined_oos) is not bool or preserve_undefined_oos and (recipe, mode) != ("carry", "mode4"):
+        raise ValueError("registered OOS successor applies only to Carry Mode4")
     active, trials = ("active", 128) if mode == "mode4" else ("off", 256)
     base = (ta.make_endpoint(active, trials=trials) if recipe == "ta" else
         carry.make_endpoint(carry.make_provider(facts), meta_mode=active, trials=trials))
     wf = base.config.walkforward_config
     metadata = {**wf.metadata, "research_retention": "full_trial_ledger",
         "financial_retention": "score"}
+    if preserve_undefined_oos:
+        metadata["financial_undefined_oos_policy"] = "preserve_undefined_v1"
     wf = replace(wf, metadata=metadata, optuna_trials=trials, random_seed=731,
         optuna_early_stopping=None, sampler_config=None, sampler_warm_start=(),
         optimization_mode="mode_4_is_only_robust" if mode == "mode4" else "mode_5_full_robust",
@@ -105,7 +109,7 @@ def replay(recipe, endpoint, frame, payload, label, archive, facts, output):
         account_policy="ONE_ORIGINAL_ENGINE_ACCOUNT_NOT_DIAGNOSTIC_NAV_CONCAT")
 
 
-def run(recipe, mode, output):
+def run(recipe, mode, output, *, preserve_undefined_oos=False):
     if recipe not in {"ta", "carry"} or mode not in {"mode4", "mode5"}:
         raise ValueError("registered recipe/mode required")
     output = output_path(output)
@@ -115,7 +119,7 @@ def run(recipe, mode, output):
     try:
         frame, facts, market = prepare(LANE/"market-pack", LANE/"market-facts-review-v3.json",
             LANE/"market-pack/boundary-20240501-host", start=1577836800000, stop=1714521600000)
-        endpoint = make_endpoint(recipe, mode, facts)
+        endpoint = make_endpoint(recipe, mode, facts, preserve_undefined_oos=preserve_undefined_oos)
         folds = original_calendar(frame.index)
         if (len(folds) != 28 or any(len(f.train_index) != 730*24 for f in folds)
                 or folds[0].test_index[0] != pd.Timestamp("2022-01-01T01:00Z")
@@ -127,6 +131,7 @@ def run(recipe, mode, output):
             trials=128 if mode == "mode4" else 256, folds=28, seed=731,
             sampler="legacyTPE", meta="active_ridge_origin_sum_v1" if mode == "mode4" else "off",
             clock="DEFAULT_ELAPSED_HISTORICAL_REPLAY", corpus="historical_counterfactual",
+            financial_undefined_oos_policy="preserve_undefined_v1" if preserve_undefined_oos else "raise",
             publication="NOT_AUTHORIZED", resource_admission="EXTERNAL_CONTROLLER_OWNED")
         save(output/"manifest.json", manifest)
         context = MetaHistoryContext(ArchivedHistory(archive, output),
@@ -199,8 +204,9 @@ def main():
     parser.add_argument("--recipe", choices=("ta", "carry"), required=True)
     parser.add_argument("--mode", choices=("mode4", "mode5"), required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--preserve-undefined-oos", action="store_true")
     args = parser.parse_args()
-    run(args.recipe, args.mode, args.output)
+    run(args.recipe, args.mode, args.output, preserve_undefined_oos=args.preserve_undefined_oos)
 
 
 if __name__ == "__main__":

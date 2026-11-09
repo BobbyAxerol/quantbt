@@ -148,6 +148,7 @@ def run(lock_fd):
     parser.add_argument("--tools-only", action="store_true", help="Pin only the serial-owner harness and its unit tests")
     parser.add_argument("--optional-deps", action="store_true", help="Use only the RECORD-verified local Q121-16.3 sampler dependency staging")
     parser.add_argument("--study-class", choices=("carry-mode4", "carry-mode5", "ta-mode4", "ta-mode5"))
+    parser.add_argument("--study-admission-revision", type=int, choices=(2, 3), default=2)
     parser.add_argument("command", nargs=argparse.REMAINDER)
     args = parser.parse_args()
     if args.rust_only and args.tools_only:
@@ -166,14 +167,18 @@ def run(lock_fd):
     global LANE
     LANE = ROOT / ".maturin" / args.phase / "attempt-001"
     study = None
+    if args.study_admission_revision != 2 and not args.study_class:
+        raise ValueError("successor admission requires an explicit long-study class")
     if args.study_class:
         if not args.candidate or args.candidate_revision != 5 or args.tools_only or args.rust_only:
             raise ValueError("long studies require full-source candidate005 qualification")
         try:
             from .wfo163_resources import study_policy
         except ImportError:
-            from wfo163_resources import study_policy
-        study = study_policy(ROOT, args.phase, args.study_class)
+            sys.path.insert(0, str(ROOT))
+            from tools.q121_runtime.wfo163_resources import study_policy
+        study = study_policy(ROOT, args.phase, args.study_class,
+            admission_revision=args.study_admission_revision)
     ceiling = 900 if study is None else study["maximum_seconds"]
     if not args.name.replace("-", "").isalnum() or not 0 < args.timeout <= ceiling:
         raise ValueError("bounded command name/time required")
@@ -184,8 +189,9 @@ def run(lock_fd):
         try:
             from .wfo163_resources import validate_study_command
         except ImportError:
-            from wfo163_resources import validate_study_command
-        validate_study_command(command, args.study_class)
+            from tools.q121_runtime.wfo163_resources import validate_study_command
+        validate_study_command(command, args.study_class,
+            admission_revision=args.study_admission_revision)
     LANE.mkdir(parents=True, exist_ok=True)
     free = os.statvfs(ROOT)
     if free.f_bavail * free.f_frsize < RESERVE + 4 * 1024**3 or free.f_favail < 10_000:
