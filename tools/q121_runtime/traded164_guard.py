@@ -25,23 +25,44 @@ def used_seconds():
         receipt = entry.parent / "receipt.json"
         if not receipt.is_file():
             raise ValueError("nonterminal prior owner; no automatic recovery")
-        total += json.loads(receipt.read_bytes())["wall_seconds"]
+        value = json.loads(receipt.read_bytes())
+        # Two earlier preparation-only commands timed the child, not the guard.
+        # Preserve those receipts and charge their full admitted 120s ceiling.
+        total += value["wall_seconds"] if value.get("timing_scope") == "GUARD_PREPARATION_THROUGH_TERMINAL_CHECK" else 120.
     return total
+
+
+def prior_financial_guards():
+    for entry in sorted((CONTROL / "commands").glob("*/entry.json")):
+        if json.loads(entry.read_bytes())["role"] != "finance":
+            continue
+        path = entry.parent / "receipt.json"
+        if not path.is_file():
+            raise ValueError("nonterminal financial guard; no continuation")
+        receipt = json.loads(path.read_bytes())
+        if receipt["status"] != "PASS" or not receipt["source_unchanged"]:
+            raise ValueError("failed financial parent guard; owner review required")
+
+
+def retained_headroom(grant, retained, *, forecast):
+    if retained + (grant["incremental_peak_forecast_bytes"] if forecast else 0) > grant["maximum_retained_bytes"]:
+        raise ValueError("retained output has no admitted forecast headroom")
 
 
 def resources(grant, *, forecast=False):
     fs = os.statvfs(ROOT)
     available = next(int(row.split()[1])*1024 for row in Path("/proc/meminfo").read_text().splitlines()
         if row.startswith("MemAvailable:"))
+    retained = q.retained_bytes(LANE)
+    retained_headroom(grant, retained, forecast=forecast)
     if (fs.f_bavail*fs.f_frsize < grant["minimum_disk_reserve_bytes"] +
             (grant["incremental_peak_forecast_bytes"] if forecast else 0)
             or fs.f_favail < grant["minimum_free_inodes"]
             or available < grant["minimum_available_ram_bytes"]
-            or q.retained_bytes(LANE) > grant["maximum_retained_bytes"]
             or q.scratch_bytes(SCRATCH) > grant["maximum_scratch_bytes"]):
         raise ValueError("traded-control resource admission failed")
     return dict(free_bytes=fs.f_bavail*fs.f_frsize, free_inodes=fs.f_favail,
-        available_ram_bytes=available, retained_bytes=q.retained_bytes(LANE))
+        available_ram_bytes=available, retained_bytes=retained)
 
 
 def candidate():
@@ -78,6 +99,7 @@ def command_for(role, case, facade, output):
 
 
 def main():
+    started = time.monotonic()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--name", required=True)
     parser.add_argument("--role", choices=("restore", "tests", "finance", "readback"), required=True)
@@ -91,6 +113,8 @@ def main():
         raise ValueError("owner control grant required")
     with runtime_owner(ROOT / ".maturin/q121-runtime-owner.lock", phase="q121-16-4-traded-controls",
                        command=sys.argv, inherit_to_child=True) as owner:
+        if args.role in ("finance", "readback"):
+            prior_financial_guards()
         admission = resources(grant, forecast=True)
         remaining = grant["maximum_queue_seconds"] - used_seconds()
         if remaining <= 0:
@@ -127,7 +151,7 @@ def main():
         q.save(output / "entry.json", dict(command=command, role=args.role, source_manifest=str(source.relative_to(ROOT)),
             source_manifest_sha256=q.digest(source), admission_sha256=q.digest(ADMISSION),
             remaining_seconds=remaining, **admission))
-        started, peak, scratch_peak, reason = time.monotonic(), 0, 0, None
+        peak, scratch_peak, reason = 0, 0, None
         with (output / "command.log").open("x") as log:
             process = subprocess.Popen(command, cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT,
                 start_new_session=True, pass_fds=(owner["lock_fd"],))
@@ -156,6 +180,7 @@ def main():
             terminal = {}; reason = reason or str(error)
         receipt = dict(status="PASS" if code == 0 and unchanged and reason is None else "FAIL_RETAINED",
             exit_code=code, stop_reason=reason, wall_seconds=time.monotonic()-started,
+            timing_scope="GUARD_PREPARATION_THROUGH_TERMINAL_CHECK",
             observed_tree_peak_rss_bytes=peak, observed_scratch_peak_bytes=scratch_peak,
             source_unchanged=unchanged, log_sha256=q.digest(output / "command.log"), terminal=terminal)
         q.save(output / "receipt.json", receipt)

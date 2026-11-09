@@ -17,6 +17,7 @@ from .pilot164_packet import read
 from .pilot164_readback import compare
 from .pilot164_request import family_spec
 from .traded164_control import make_control
+from .traded164_guard import prior_financial_guards
 
 ROOT = q.ROOT
 LANE = ROOT / ".maturin/q121-16-4/attempt-001"
@@ -47,6 +48,7 @@ def run(output):
     if output.exists():
         raise ValueError("fresh cold receipt required")
     started = time.monotonic()
+    prior_financial_guards()
     grant = json.loads((ROOT / "docs/upgrades/q121-16-4/traded_financing_admission.json").read_bytes())
     facts = prepare(ROOT)
     intents = [json.loads(p.read_bytes()) for p in sorted((CONTROL / "native-session-intents").glob("*.json"))]

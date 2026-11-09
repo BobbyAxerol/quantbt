@@ -77,8 +77,6 @@ def main():
         stages["public_simulate_seconds"] = time.monotonic()-simulate_start
         persist_start = time.monotonic()
         write(output, result)
-        save(output / "policy.json", dict(view=policy.view, decisions=policy.decisions,
-            commands=[(t, canonical_json(c)) for t, c in policy.commands]))
         stages["packet_persist_seconds"] = time.monotonic()-persist_start
         # Audit a fresh read of sealed, original buffers, not live mutable state.
         cold_start = time.monotonic()
@@ -107,6 +105,9 @@ def main():
                 save(partial_output / "persistence-error.json", dict(type=type(persistence_error).__name__,
                     message=str(persistence_error)))
         receipt = dict(status="FAIL_RETAINED", error=dict(type=type(error).__name__, message=str(error)))
+    # Keep the observed policy trace on success, native failure and audit failure.
+    save(output / "policy.json", dict(view=policy.view, decisions=policy.decisions,
+        commands=[(t, canonical_json(c)) for t, c in policy.commands]))
     receipt.update(stages=stages, seconds=time.monotonic()-started,
         peak_rss_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024, new_native_sessions=1,
         cumulative_control_sessions=ordinal, old_pilot_sessions_spent=0, network_requests=0,

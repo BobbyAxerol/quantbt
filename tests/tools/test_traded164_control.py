@@ -1,5 +1,4 @@
 """Pure intent/request and finite-grant guards; no financial native session."""
-from dataclasses import replace
 from types import SimpleNamespace as NS
 import json
 
@@ -142,4 +141,33 @@ def test_cumulative_work_requires_terminal_prior_receipts(tmp_path, monkeypatch)
     with pytest.raises(ValueError, match="nonterminal"):
         used_seconds()
     (folder / "receipt.json").write_text(json.dumps(dict(wall_seconds=12.5)))
+    assert used_seconds() == 120.
+    (folder / "receipt.json").write_text(json.dumps(dict(wall_seconds=12.5,
+        timing_scope="GUARD_PREPARATION_THROUGH_TERMINAL_CHECK")))
     assert used_seconds() == 12.5
+
+
+def test_retained_budget_reserves_output_before_a_native_slot_is_spent():
+    from tools.q121_runtime.traded164_guard import retained_headroom
+    grant = dict(maximum_retained_bytes=64, incremental_peak_forecast_bytes=32)
+    retained_headroom(grant, 32, forecast=True)
+    retained_headroom(grant, 64, forecast=False)
+    with pytest.raises(ValueError, match="headroom"):
+        retained_headroom(grant, 33, forecast=True)
+
+
+@pytest.mark.parametrize("state", ["missing", "failed", "changed", "pass"])
+def test_financial_parent_failure_blocks_continuation_and_readback(tmp_path, monkeypatch, state):
+    from tools.q121_runtime import traded164_guard as guard
+    monkeypatch.setattr(guard, "CONTROL", tmp_path)
+    folder = tmp_path / "commands/finance"
+    folder.mkdir(parents=True)
+    (folder / "entry.json").write_text(json.dumps(dict(role="finance")))
+    if state != "missing":
+        (folder / "receipt.json").write_text(json.dumps(dict(status="FAIL_RETAINED" if state == "failed" else "PASS",
+            source_unchanged=state != "changed")))
+    if state == "pass":
+        guard.prior_financial_guards()
+    else:
+        with pytest.raises(ValueError):
+            guard.prior_financial_guards()
