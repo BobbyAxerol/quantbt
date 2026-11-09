@@ -1,5 +1,6 @@
 """Pure/fake discovery guards: no network, account, optimizer or private data."""
 import copy
+import hashlib
 from io import BytesIO
 import json
 from pathlib import Path
@@ -7,6 +8,7 @@ from pathlib import Path
 import pytest
 
 from tools.q121_runtime.discover164 import DiscoveryProbe, validate
+from tools.q121_runtime import discover164
 
 
 @pytest.fixture
@@ -127,3 +129,42 @@ def test_foreign_object_and_exhausted_limits_reject_before_request(plan):
     with pytest.raises(ValueError):
         run.fetch(plan["planned_objects"][0])
     assert not calls
+
+
+@pytest.mark.parametrize("change_source", [False, True])
+def test_cli_exit_code_tracks_retained_source_disposition(plan, tmp_path, monkeypatch, change_source):
+    root = tmp_path
+    pred = root/plan["predecessor"]["receipt"]
+    pred.parent.mkdir(parents=True)
+    pred.write_text(json.dumps({"status": "LOCAL_SCOPE_COMPLETE"}))
+    plan["predecessor"]["sha256"] = hashlib.sha256(pred.read_bytes()).hexdigest()
+    plan["planned_objects"] = plan["planned_objects"][:1]
+    plan["limits"]["planned_initial_requests"] = 1
+    path = root/"docs/upgrades/q121-16-4/discovery_plan.json"
+    path.parent.mkdir(parents=True)
+    path.write_text(json.dumps(plan))
+    source = root/"tools/q121_runtime/discover164.py"
+    source.parent.mkdir(parents=True)
+    source.write_text("fixture-only-source")
+    calls = []
+
+    class FakeProbe(DiscoveryProbe):
+        def __init__(self, value):
+            super().__init__(value, connection=lambda *a, **k: Connection(Reply(), calls))
+
+        def fetch(self, row):
+            result = super().fetch(row)
+            if change_source:
+                source.write_text("changed-fixture-only-source")
+            return result
+
+    monkeypatch.setattr(discover164, "ROOT", root)
+    monkeypatch.setattr(discover164, "__file__", str(source))
+    monkeypatch.setattr(discover164, "DiscoveryProbe", FakeProbe)
+    monkeypatch.setattr("sys.argv", ["discover164", "--plan", str(path)])
+    code = discover164.main()
+    receipt = json.loads((root/plan["output"]/"receipt.json").read_text())
+    assert code == (1 if change_source else 0)
+    assert receipt["source_unchanged"] is not change_source
+    assert receipt["status"] == ("FAIL_RETAINED" if change_source else "DISCOVERY_COMPLETE_NOT_DATA_ADMITTED")
+    assert len(calls) == receipt["request_count"] == 1

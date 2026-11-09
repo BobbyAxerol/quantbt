@@ -178,15 +178,17 @@ def main():
             signal.signal(signal.SIGALRM, previous)
             unchanged = all(sha(ROOT/name) == value for name, value in pins.items())
             peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024
-            save(output/"receipt.json", dict(schema="quantbt.q121164.public_discovery.v1",
+            result = dict(schema="quantbt.q121164.public_discovery.v1",
                 status="DISCOVERY_COMPLETE_NOT_DATA_ADMITTED" if len(rows)==len(plan["planned_objects"]) and unchanged and peak<=plan["limits"]["owned_rss_bytes"] else "FAIL_RETAINED",
                 source_unchanged=unchanged, request_count=probe.requests,
                 response_body_bytes_read=probe.body_bytes, objects=rows, seconds=time.monotonic()-started,
                 peak_rss_bytes=peak,
                 dispositions=dict(Counter(r["status"] for r in rows)),
                 financial_executions=0, optimizer_attempts=0, automatic_retry="FORBIDDEN",
-                wider_collection="OWNER_ADMISSION_REQUIRED", publication="NOT_AUTHORIZED"))
+                wider_collection="OWNER_ADMISSION_REQUIRED", publication="NOT_AUTHORIZED")
+            save(output/"receipt.json", result)
+        return 0 if result["status"] == "DISCOVERY_COMPLETE_NOT_DATA_ADMITTED" else 1
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

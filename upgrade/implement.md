@@ -3,7 +3,7 @@
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
 **Latest authorized state - Q121-16.3/16.4:** **16.3_LOCAL_SCOPE_COMPLETE /
-16.4_APPROVED_BOUNDED_DISCOVERY_NEXT**.
+16.4_DISCOVERY_01_COMPLETE_CAMPAIGN_ADMISSION_OPEN**.
 The [phase report](../docs/upgrades/q121-16-3/phase_report.md) and
 [local disposition](../docs/upgrades/q121-16-3/local_phase_receipt.json) close
 16.3under the approved sequential local goal. Four public studies complete:
@@ -43143,7 +43143,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.1](#q121-16-1) |01..16;16-W01/W04/W05 |153records reconciled to direct slices or specific downstream gates;47lock successors; optional fixtures; current projection |LOCAL_SCOPE_COMPLETE / OWNER_REVIEW_READY |
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
-| [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | OWNER_APPROVED / PREDECESSOR_CLOSED / BOUNDED_DISCOVERY_NEXT |
+| [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | IN_PROGRESS_DISCOVERY / CAMPAIGN_ADMISSION_OPEN |
 | [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
@@ -43864,16 +43864,22 @@ prospective recipe/data admission;16.5/16.6still wait sequentially.
 <a id="q121-16-4"></a>
 #### Phase Q121-16.4 - Economic Family Campaigns And Public Alpha Real-Market Acceptance
 
-**Status:** OWNER_APPROVED / PREDECESSOR_CLOSED / BOUNDED_DISCOVERY_NEXT.
+**Status:** IN_PROGRESS_DISCOVERY / CAMPAIGN_ADMISSION_OPEN.
 **Current registration:** [scope/architecture/admission/cleanup](../docs/upgrades/q121-16-4/registration.md),
 [retained-data inventory](../docs/upgrades/q121-16-4/data_intake.json) and
 [74-card acceptance intake](../docs/upgrades/q121-16-4/acceptance_intake.json).
 **Current entry:**16.3is locally closed in`feb2a5d`. The
 [initial discovery plan](../docs/upgrades/q121-16-4/discovery_plan.json) freezes
 17public GET objects, no automatic redirects/retries/credentials, within the
-owner's32request/16MiBaggregate cap. Actual network/sample/schema/coverage
-qualification is not yet run. Financial recipes and wider collection still need
-prospective admission; no existing TA/Carry optimizer is repeated.
+owner's32request/16MiBaggregate cap. Client`cf08483`passes22pure/fake guards;
+actual discovery completes17requests/476,247body bytes with unchanged source,
+published-checksum/CSV checks for four samples and explicit metadata limits.
+Only one expired date is returned; current receipt stats lack issuer ratio/
+redemption history. The [discovery report](../docs/upgrades/q121-16-4/DISCOVERY_REPORT.md)
+retains these blockers and15remaining requests; no campaign/full-phase PASS.
+Financial recipes and wider collection still need prospective admission; no
+existing TA/Carry optimizer is repeated. Host cleanup checks150PIDs/1,719files,
+0mismatch/busy; no scratch root remains and required raw samples are retained.
 **Goal:** exercise required families as complete researcher-like campaigns,
 not only tiny goldens, with observed market inputs and disclosed model assumptions.
 **Entry / Dependencies:**16.1/16.2;16.3 when a pilot uses WFO; qualified data

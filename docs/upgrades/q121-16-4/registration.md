@@ -1,14 +1,16 @@
 # Q121-16.4 Economic Campaign Admission
 
-Status: OWNER_APPROVED / PREDECESSOR_CLOSED / DISCOVERY_ADMISSION.
+Status: OWNER_APPROVED / DISCOVERY_01_COMPLETE / CAMPAIGN_ADMISSION_OPEN.
 Financial execution: NOT_STARTED / WAIT_RECIPE_AND_DATA_ADMISSION.
 Entry reviewed at commit `23138a96cda40e2ebff8839c62feade0b753016d` on branch
 `feat/v1.2.1-economics-apf`; core 1.2.1 / native 0.4.4 unchanged.
 Current handoff:16.3closes local scope in`feb2a5d`, with
 [source/studies/accounting/support/cleanup disposition](../q121-16-3/phase_report.md).
 The [frozen initial probe plan](discovery_plan.json) registers17public GET
-objects under the approved32request/16MiBtotal ceiling. Network has not yet
-run. Older inventory/source counts below describe their original readback.
+objects under the approved32request/16MiBtotal ceiling. The
+[actual discovery report](DISCOVERY_REPORT.md) records17requests/476,247body
+bytes, verified samples and concrete remaining data fields; no campaign is yet
+admitted. Older inventory/source counts below describe their original readback.
 
 ## Authority And Dependencies
 
@@ -27,8 +29,8 @@ close. A later modeled sensitivity is not an observed issuer/venue certificate.
 The owner also approves bounded public-source discovery after Q121-16.3
 closeout: at most 32 requests / 16 MiB body bytes, no credentials or bulk
 backfill; present the resulting manifest/collection scope before wider work.
-This prospective approval has not been executed. No network call or new data
-collection has run here.
+Initial discovery now completes under that approval, with15requests remaining.
+No wider collection or financial campaign is admitted by an HTTP success.
 
 Authoritative guides, read before this registration:
 
@@ -160,14 +162,15 @@ At the original inventory, all1,648then-frozen16.3source members matched.
 The final16.3qualification uses1,656members and remains a distinct source-bound
 receipt, not a rewrite of that snapshot. New phase docs and the plan are outside
 those pins. No test, financial account, model fit, optimizer,
-network call or build ran for this registration. It is not whole-phase PASS,
+network call or build ran for the original registration. It is not whole-phase PASS,
 observed integration, calibration or a release certificate.
 
 The [readback summary](admission_readback.json) records these intake checks,
 zero new financial/test/network work, and the no-scratch/no-deletion disposition.
 The checks are metadata and document validation, not new financial test cases.
 
-Next: close Q121-16.3 without rerunning completed studies; execute the separately
-approved bounded discovery/handoff preflight; then seal actual per-family
-recipe/data/pilot admission. Q121-16.5 onward, CI/push/merge/tags and publication
+Next: continue only bounded feasibility under the remaining request/body budget,
+then present actual source/collection/recipe admission. Required missing product,
+expiry/fixing/receipt/clock fields stay blocked.16.5/16.6are approved sequentially
+but wait for predecessor/protocol gates;16.7/16.8and CI/push/merge/tags/publication
 remain unapproved.
