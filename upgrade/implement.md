@@ -43932,6 +43932,16 @@ support. Continuous Deribit funding/payment reconstruction and receipt issuer
 history remain named prerequisites. The[first pilot](../docs/upgrades/q121-16-4/PILOT_ADMISSION.md)
 is submitted for owner review; no native execution/optimizer/CI/release or16.5
 activation. Historical registration/receipts retain their original status.
+**Exact pilot input handoff:** the[registered source-only check](../docs/upgrades/q121-16-4/PILOT_INPUT_PREFLIGHT.md)
+and[actual readback](../docs/upgrades/q121-16-4/PILOT_INPUT_READBACK_REPORT.md)
+verify three Januaryarchives,240spot/240perp/30funding rows in1.924seconds,
+0HTTP/native financial/optimizer. Raw decimal entry/exit opens fit the proposed
+0.01grid without rounding. A funding record at00:00:00.010is excluded from the
+00:00+1nsdecision; custody and permitted-view digests remain separate. The fixed
+week's known basis is negative,so the registered basis/carry entries remain
+inactive; this cannot certify their borrow/hedge/activity branches. No week,
+recipe or financial gate changes; the owner pilot/disposition decisions remain
+pending. Original entry protocol bytes stay separate from the outcome report.
 **Goal:** exercise required families as complete researcher-like campaigns,
 not only tiny goldens, with observed market inputs and disclosed model assumptions.
 **Entry / Dependencies:**16.1/16.2;16.3 when a pilot uses WFO; qualified data

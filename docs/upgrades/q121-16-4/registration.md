@@ -22,6 +22,16 @@ post-Apriloption settlement,third pre-change option price support,continuous
 Deribit funding reconstruction and real receipt history remain named blockers.
 [Initial pilot admission](PILOT_ADMISSION.md) is proposed,not financial execution.
 The historical source/intake/allowance statements below remain historical.
+The[exact pilot-input readback](PILOT_INPUT_READBACK_REPORT.md) now verifies
+the registered Januaryweek's original decimals and permitted clocks,0finance.
+Midnight+10msfunding stays unavailable at midnight+1ns. Negative known basis
+implies the registered basis/carry entries are inactive in that fixed week;
+no outcome-driven week change or financial-coverage claim is introduced.
+Terminal cleanup`cleanup-pilot-input-01.json`checks146hostPIDs/2,458protected
+files,zero mismatch/busy. No scratch/environment/service is removed; available
+disk14,222,262,272bytes and observed delta-450,560bytes is not claimed as recovery.
+The readback receipt SHA256is`38e25593fa146a893a19c0eaff45e73f89c09226bef7912a32457318175f40ab`;
+this is source-input support only,not a native/accounting/activity certificate.
 
 ## Authority And Dependencies
 
