@@ -14,6 +14,7 @@ import time
 import xml.etree.ElementTree as ET
 
 from . import qualify as q
+from . import spot164_round as rounds
 from .owner import runtime_owner
 
 ROOT = q.ROOT
@@ -33,6 +34,19 @@ TIMING_SCOPE = "GUARD_PREPARATION_THROUGH_TERMINAL_CHECK"
 FINANCE_PASS = "PASS_BOUNDED_SPOT_PILOT"
 PREFLIGHT_PASS = "PASS_SEALED_INPUTS_PACKET_AND_LITERAL_ORACLE_GATE"
 READBACK_PASS = "PASS_EIGHT_SPOT_NATIVE_READBACK"
+ACTIVE_ROUND = "original"
+
+
+def configure_round(round_name="original"):
+    """Explicitly select the owner namespace; importing the guard never selects it."""
+    global ACTIVE_ROUND, PARENT, LANE, ADMISSION, SCRATCH, TARGET
+    config = rounds.round_config(round_name)
+    ACTIVE_ROUND = config["name"]
+    PARENT = ROOT / rounds.ATTEMPT
+    TARGET = PARENT / "scratch/observation-v2-import"
+    LANE, ADMISSION, SCRATCH = (ROOT / config[k].relative_to(rounds.ROOT)
+                                for k in ("lane", "admission", "scratch"))
+    return dict(name=ACTIVE_ROUND, lane=LANE, admission=ADMISSION, scratch=SCRATCH)
 
 
 class ResourceLimitError(ValueError):
@@ -85,7 +99,7 @@ def validate_grant(grant):
         value = grant.get(name)
         if not isinstance(value, str) or len(value) != 64 or any(c not in "0123456789abcdef" for c in value):
             raise ValueError("invalid artifact identity: " + name)
-    return grant
+    return rounds.validate_round_grant(grant) if ACTIVE_ROUND == "bands-v2" else grant
 
 
 def roster():
@@ -124,6 +138,9 @@ def financial_custody():
         if len(paths) != count or any(not safe_path(p).is_file() or p.suffix != ".json" for p in paths):
             raise ValueError("historical financial intent count changed: " + name)
         snapshot[name] = {p.name: q.digest(p) for p in paths}
+    if ACTIVE_ROUND == "bands-v2":
+        grant = rounds.validate_round_grant(read_json(ADMISSION))
+        snapshot["stage1-native"] = grant["protected_original_pins"]
     return snapshot
 
 
@@ -163,11 +180,31 @@ def history():
     records.sort(key=lambda item: item[1].get("ordinal", 0))
     if [e.get("ordinal") for _, e, _ in records] != list(range(1, len(records) + 1)):
         raise ValueError("prior command ordering unknown")
+    if ACTIVE_ROUND == "bands-v2":
+        inherited = rounds.inherited_seconds(read_json(ADMISSION))
+        costs, spent = [inherited], 0
+        for _, _, receipt in records:
+            costs.append(receipt["wall_seconds"])
+            total = receipt.get("aggregate_wall_seconds")
+            delta, cumulative = receipt.get("new_native_sessions"), receipt.get("cumulative_native_sessions")
+            native = receipt.get("native_intents")
+            if type(delta) is not int or delta not in (0, 1):
+                raise ValueError("unknown successor session debit")
+            spent += delta
+            if (type(total) not in (int, float) or not math.isfinite(total)
+                    or total < math.fsum(costs) - 1e-9
+                    or type(cumulative) is not int or not 2 + spent <= cumulative <= 10
+                    or not isinstance(native, dict) or len(native) != spent or spent > 8):
+                raise ValueError("successor cumulative cost/session budget reset")
     return records
 
 
 def used_seconds():
-    return sum(r["wall_seconds"] for _, _, r in history())
+    records = history()
+    if ACTIVE_ROUND == "bands-v2":
+        return math.fsum([rounds.inherited_seconds(read_json(ADMISSION)),
+                          *(r["wall_seconds"] for _, _, r in records)])
+    return sum(r["wall_seconds"] for _, _, r in records)
 
 
 def case_key(family, scenario, facade):
@@ -203,6 +240,10 @@ def admit_session(ledger, key, maximum=8):
         raise ValueError("unregistered native ledger/ceiling")
     allowed = {case_key(f, s, a) for f in FAMILIES for s in SCENARIOS for a in FACADES}
     previous = intents()
+    if ACTIVE_ROUND == "bands-v2":
+        grant = validate_grant(read_json(ADMISSION))
+        maximum = min(maximum, grant["maximum_native_sessions"],
+                      grant["maximum_total_tranche_sessions"] - grant["original_native_sessions"])
     if key not in allowed or len(previous) >= maximum or any(item["key"] == key for _, item in previous):
         raise ValueError("native case exhausted/duplicate; no retry")
     for _, item in previous:
@@ -241,6 +282,8 @@ def environment(role, out=None):
                                "VECLIB_MAXIMUM_THREADS", "RUST_TEST_THREADS", "RAYON_NUM_THREADS")})
     if role in ("finance", "readback"):
         env["PYTHONPATH"] = str(TARGET) + os.pathsep + env["PYTHONPATH"]
+    if ACTIVE_ROUND == "bands-v2":
+        env["Q121_SPOT_NATIVE_ROUND"] = "bands-v2"
     if out is not None:
         env.update(Q121_SPOT_NATIVE_PARENT_COMMAND=str(out), Q121_SPOT_NATIVE_ENTRY=str(out / "entry.json"))
     return env
@@ -349,13 +392,17 @@ def run(args, lock_fd, *, started=None):
     command = command_for(args.role, args.family, args.scenario, args.facade, LANE / "commands" / args.name)
     grant = validate_grant(read_json(ADMISSION))
     records = history()
-    prior = sum(r["wall_seconds"] for _, _, r in records)
+    inherited = rounds.inherited_seconds(grant) if ACTIVE_ROUND == "bands-v2" else 0
+    prior = (math.fsum([inherited, *(r["wall_seconds"] for _, _, r in records)])
+             if ACTIVE_ROUND == "bands-v2" else sum(r["wall_seconds"] for _, _, r in records))
     out = safe_path(LANE / "commands" / args.name)
     out.mkdir(parents=True, exist_ok=False)
     entry = dict(role=args.role, command=command, ordinal=len(records) + 1,
                  captured_utc=datetime.now(timezone.utc).isoformat(), admission_sha256=q.digest(ADMISSION),
                  prior_wall_seconds=prior, remaining_seconds=grant["maximum_total_seconds"] - prior,
                  configuration=vars(args), pure_boundary_required=args.role in ("tests", "preflight"))
+    if ACTIVE_ROUND == "bands-v2":
+        entry.update(round=ACTIVE_ROUND, inherited_wall_seconds=inherited, original_native_sessions=2)
     q.save(out / "entry.json", entry)
     pins, custody, old_intents, initial, terminal, outputs = None, None, None, {}, {}, {}
     native_custody, custody_sha256, current, new_count = None, None, None, None
@@ -434,6 +481,8 @@ def run(args, lock_fd, *, started=None):
                 if any(read_json(ROOT / i["output"] / "receipt.json").get("status") != FINANCE_PASS for _, i in previous):
                     raise ValueError("prior native ledger incomplete/failed; no retry")
             safe_path(SCRATCH).mkdir(parents=True, exist_ok=True)
+            if ACTIVE_ROUND == "bands-v2":
+                rounds.validate_round_grant(grant)
             sample()
             child = subprocess.Popen(command, cwd=ROOT, env=environment(args.role, out), stdout=log,
                                      stderr=subprocess.STDOUT, start_new_session=True, pass_fds=(lock_fd,))
@@ -449,6 +498,8 @@ def run(args, lock_fd, *, started=None):
         if child is not None:
             code = stop_child(child)
     try:
+        if ACTIVE_ROUND == "bands-v2":
+            rounds.validate_round_grant(grant)
         checks = dict(source_unchanged=pins is not None and source_pins() == pins,
                       financial_intents_unchanged=custody is not None and financial_custody() == custody,
                       roster_unchanged=tests is not None and roster() == tests)
@@ -509,6 +560,10 @@ def run(args, lock_fd, *, started=None):
                    native_artifacts=native_custody,
                    single_owner_lock=".maturin/q121-runtime-owner.lock",
                    publication="NOT_AUTHORIZED")
+    if ACTIVE_ROUND == "bands-v2":
+        receipt.update(round=ACTIVE_ROUND, inherited_wall_seconds=inherited,
+                       successor_native_sessions=len(current) if current is not None else None,
+                       cumulative_native_sessions=2 + len(current) if current is not None else None)
     q.save(out / "receipt.json", receipt)
     print(json.dumps(receipt, sort_keys=True))
     return 0 if receipt["status"] == "PASS" else 1
@@ -518,11 +573,13 @@ def main():
     started = time.monotonic()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--name", required=True)
+    parser.add_argument("--round", choices=("original", "bands-v2"), default="original")
     parser.add_argument("--role", choices=ROLES, required=True)
     parser.add_argument("--family", choices=FAMILIES)
     parser.add_argument("--scenario", choices=SCENARIOS)
     parser.add_argument("--facade", choices=FACADES)
     args = parser.parse_args()
+    configure_round(args.round)
 
     def interrupted(_number, _frame):
         raise InterruptedError("Stage1 native owner interrupted")

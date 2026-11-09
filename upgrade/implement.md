@@ -43868,7 +43868,7 @@ prospective recipe/data admission;16.5/16.6still wait sequentially.
 <a id="q121-16-4"></a>
 #### Phase Q121-16.4 - Economic Family Campaigns And Public Alpha Real-Market Acceptance
 
-**Status:** SOURCE_READBACK_PASS / NINE_LONG_ACCOUNTING_AND_PARITY_PASS / STAGE1_NATIVE_BEHAVIOR_BLOCKED / ACTIVITY_PARTIAL / OTHER_FAMILIES_OPEN.
+**Status:** SOURCE_READBACK_PASS / NINE_LONG_ACCOUNTING_AND_PARITY_PASS / STAGE1_BOUNDED_SPOT_PILOTS_PASS / ACTIVITY_PARTIAL / OTHER_FAMILIES_OPEN.
 **Current registration:** [scope/architecture/admission/cleanup](../docs/upgrades/q121-16-4/registration.md),
 [retained-data inventory](../docs/upgrades/q121-16-4/data_intake.json) and
 [74-card acceptance intake](../docs/upgrades/q121-16-4/acceptance_intake.json).
@@ -44232,6 +44232,43 @@ commands54.952052/1,200seconds,peakRSS239,280,128/scratch30,859,264bytes.
 7,046protectedfiles,0busy/mismatch;exact2rootsremoved,+44,064,768observedfreebytes,
 63,721,472retainedbytesbelow128MiB. Preserveoriginal16/4/9intentsandnew2,all
 artifacts/data/evidence/envs. Q121-16.4OPEN;16.5/CI/releaseremainunactivated.
+**Owner-approved bounded-band successor:** the owner approves the
+[125%-prefix amendment](../docs/upgrades/q121-16-4/STAGE1_BAND_SUCCESSOR_PROPOSAL.md).
+Freeze each binding at125%of its completed close available at Jan3 00:00+1ms,
+ceil to its declared tick. Only the pilot builder changes; core/Rust/wheel,
+fees/margin/other recipes and the old four sealed requests stay unchanged.
+Pure affordability/exact-lot/fee and source-within-band gates must pass before
+sealing four successor requests, packet/oracle/source/artifact qualification
+and at most8fresh successor accounts. New evidence lives in
+`stage1-native-bands-v2`; old2inactiveaccounts/evidence remain immutable,
+10total tranche sessions maximum. Original1,200seconds aggregate includes
+old9commands54.952052seconds and diagnostic/stop/cleanup/metadata costs; not a
+fresh budget. Keep120seconds/run,1worker/thread,RSS2GiB,scratch64MiB,
+wholephaseretained128MiB,disk5GiB+512MiB andavailableRAM512MiB. No widen/clip,
+newfailure stops, no build/HTTP/optimizer/CI/release/16.5. Before execution,
+record exact cleanup roots, retained/output forecast and protected old pins.
+**Bounded-band successor outcome:** [report](../docs/upgrades/q121-16-4/STAGE1_BAND_REPORT.md)
+records407purePASS, four complete successor request seals, unchanged exact
+wheel restoration and8/8nativepilotPASS. Basketbase/adverse have6/4fills per
+route;trianglebase/adverse21/14,withactualdust/adverseinventoryretained.
+All8598snapshots independently reconcile,maxNAVerror7.276e-12USDT and4exact
+family/generic numeric/policy/reason-text pairsPASS. No core/Rust/fee/margin
+change, no retune/retry. Original2inactiveaccounts and115oldfiles stayunchanged.
+Twelveguardedcommands cost72.517777seconds plus62.441186olddebit;134.958963
+throughreadback,withcleanup/metadatachargedseparatelyunder1200seconds.
+PeakRSS241057792/scratch17989632/retained69476352bytes,belowapprovedcaps.
+Thisclosesonlyshortbasket/triangleconformance,notlongactivity,economicedge,
+observedliquidityorotherfamilies;Q121-16.4OPEN,16.5/CI/releaseNOT_ACTIVATED.
+**Successor terminal cleanup/custody:** [receipt](../docs/maintenance/Q121_16_4_STAGE1_BAND_CLEANUP.md)
+checks168hostPIDs/7243protectedfiles,0busy/mismatch;only2registeredinactive
+scratchrootsremoved,+26038272observedfreebytes. MetadatarecheckPASS,
+115originalfiles/all8newintents/currentpins/coldoutput/artifacthashesunchanged.
+Finalretained70492160bytes,scratch0,disk13960454144bytes/6211180inodes;
+chargedold+new+cleanup+metadata140.641367seconds/1200. Noenvironment/service
+removed,noreset/newbuild/HTTP/optimizer/CI/release/16.5. Stage2pair/cross-venue
+andlaterfamiliesstillneedtheirregisteredcode/pure/pilotadmissions.
+Finalsix-filedoclink/anchorgatePASS,0findings,qualifiedcodepinsunchanged;
+includingits1.054965secondsbringschargedworkto141.696333/1200seconds.
 **Goal:** exercise required families as complete researcher-like campaigns,
 not only tiny goldens, with observed market inputs and disclosed model assumptions.
 **Entry / Dependencies:**16.1/16.2;16.3 when a pilot uses WFO; qualified data

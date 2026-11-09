@@ -7,7 +7,16 @@ failed runs. It is not a financial, empirical, remote or release certificate.
 The [unified plan](../upgrade/implement.md#mandatory-buildtest-cleanup-gate) and
 [workspace rules](../AGENTS.md#build-and-test-cleanup) govern this procedure.
 
-Latest Stage 1 native cleanup:
+Latest bounded-band successor cleanup:
+[Q121-16.4](maintenance/Q121_16_4_STAGE1_BAND_CLEANUP.md) checks 168 host PIDs and
+7,243 protected files, zero busy owners or hash mismatches. Only the two approved
+inactive test/import roots are removed; observed free-space delta is 26,038,272
+bytes. All old/new evidence and exact artifacts remain; terminal retained
+70,492,160 bytes is below 128 MiB. Eight short basket/triangle pilots and cold
+readback pass their bounded scope, not the whole phase or observed calibration.
+Native staging requires exact restoration. No environment/service/CI/release action.
+
+Earlier Stage 1 native cleanup:
 [Q121-16.4](maintenance/Q121_16_4_STAGE1_NATIVE_CLEANUP.md) checks167hostPIDs/
 7,046protectedfiles,0busy/mismatch;onlyinactiveregisteredpytest/exact-import
 rootsremoved,+44,064,768observedfreebytes,retained63,721,472bytesbelow128MiB.

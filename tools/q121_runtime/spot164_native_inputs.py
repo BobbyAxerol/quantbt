@@ -35,3 +35,13 @@ def sealed_pilot(market, family, scenario):
             or BlobStore(path.parent/"requests").get(row["request_ref"]) != encoded):
         raise ValueError("reconstructed full request differs from sealed original bytes")
     return pilot, encoded
+
+
+def active_pilot(market, family, scenario):
+    """Select only the explicit owner round; legacy byte reconstruction stays intact."""
+    from .spot164_round import round_config
+    selected = round_config()
+    if selected["name"] == "original":
+        return sealed_pilot(market, family, scenario)
+    from .spot164_band_inputs import sealed_banded_pilot
+    return sealed_banded_pilot(market, family, scenario, selected["lane"])

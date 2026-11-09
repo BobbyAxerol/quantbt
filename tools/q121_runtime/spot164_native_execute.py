@@ -10,12 +10,14 @@ import time
 from . import qualify as q
 from .campaign164_packet import write_packet, read_packet
 from .spot164_facts import load_market
-from .spot164_native_inputs import sealed_pilot, ADMISSION
+from .spot164_native_inputs import active_pilot
+from .spot164_round import round_config
 from .spot164_native_oracle import audit
 from .spot164_acceptance import require_behavior, report_text
 
 PARENT = q.ROOT/".maturin/q121-16-4/attempt-001"
-LANE = PARENT/"stage1-native"
+SELECTED = round_config()
+LANE, ADMISSION = SELECTED["lane"], SELECTED["admission"]
 
 
 def admit_session(ledger, key):
@@ -38,7 +40,7 @@ def run(family, scenario, facade):
     ledger.mkdir(exist_ok=True)
     ordinal = admit_session(ledger, key)
     market = load_market(q.ROOT)
-    pilot, encoded = sealed_pilot(market, family, scenario)
+    pilot, encoded = active_pilot(market, family, scenario)
     grant = json.loads(ADMISSION.read_bytes())
     candidate = json.loads((q.ROOT/grant["native_candidate"]).read_bytes())
     import _quantbt_native as native

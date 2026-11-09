@@ -9,10 +9,13 @@ from . import qualify as q
 from .campaign164_packet import read_packet, read_entry, read_policy
 from .pilot164_readback import compare
 from .spot164_facts import load_market
-from .spot164_native_inputs import sealed_pilot
+from .spot164_native_inputs import active_pilot
 from .spot164_native_oracle import audit
+from .spot164_acceptance import require_behavior
+from .spot164_round import round_config
 
-LANE = q.ROOT/".maturin/q121-16-4/attempt-001/stage1-native"
+SELECTED = round_config()
+LANE = SELECTED["lane"]
 
 
 def run(output):
@@ -27,7 +30,8 @@ def run(output):
         raise ValueError("readback expects exactly the registered spent session set")
     for family, scenario in groups:
             results, policies = [], []
-            pilot, encoded = sealed_pilot(market, family, scenario)
+            pilot, encoded = active_pilot(market, family, scenario)
+            texts = []
             for facade in ("family", "generic"):
                 key = family+"-"+scenario+"-"+facade
                 folder = LANE/key
@@ -41,6 +45,9 @@ def run(output):
                 oracle = audit(result, pilot.request, family)
                 if oracle != json.loads((folder/"oracle.json").read_bytes()):
                     raise ValueError("fresh original-buffer oracle differs")
+                if SELECTED["name"] == "bands-v2":
+                    require_behavior(oracle, family, scenario)
+                    texts.append(json.loads((folder/"report-text.json").read_bytes()))
                 rows.append(dict(key=key, reconciliation=oracle, stages=receipt["stages"]))
                 results.append(result)
                 policies.append(policy)
@@ -50,6 +57,8 @@ def run(output):
             compare(*results, full=True)
             if policies[0] != policies[1]:
                 raise ValueError("family/generic sealed policy differs")
+            if texts and texts[0] != texts[1]:
+                raise ValueError("family/generic report reason text differs")
             comparisons.append(dict(family=family, scenario=scenario, result="EXACT_FULL_NUMERIC_AND_POLICY_PARITY"))
     for path in (LANE/"blobs").iterdir():
         pins[str(path.relative_to(q.ROOT))] = q.digest(path)

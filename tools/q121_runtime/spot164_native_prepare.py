@@ -16,10 +16,16 @@ def preflight(output):
     from .spot164_facts import load_market
     from .spot164_native_inputs import sealed_pilot
     from .spot164_packet_gate import qualify_packets
+    from .spot164_round import round_config
     started = time.monotonic()
     market = load_market(q.ROOT)
-    rows = [inspect(sealed_pilot(market, family, case)[0])
-        for family in ("index_basket", "triangular") for case in ("base", "adverse")]
+    selected = round_config()
+    if selected["name"] == "bands-v2":
+        from .spot164_band_inputs import seal_banded_requests
+        rows = seal_banded_requests(market, output)
+    else:
+        rows = [inspect(sealed_pilot(market, family, case)[0])
+            for family in ("index_basket", "triangular") for case in ("base", "adverse")]
     packet = qualify_packets(output.parent/"literal-packets")
     # This numeric upper bound includes every history column. Orders/package
     # outputs are separate, preserved by the bounded packet writer, never dropped.
@@ -29,7 +35,8 @@ def preflight(output):
     q.save(output, dict(status="PASS_SEALED_INPUTS_PACKET_AND_LITERAL_ORACLE_GATE", requests=rows,
         packet=packet, all_eight_numeric_history_bound_bytes=history,
         retained_forecast_bytes=64*1024**2, other_outputs="FULL_LOSSLESS_GUARDED_NOT_A_COMPRESSION_GUARANTEE",
-        market_identity=market.identity, new_native_sessions=0, native_imports=0, seconds=time.monotonic()-started))
+        round=selected["name"], market_identity=market.identity,
+        new_native_sessions=0, native_imports=0, seconds=time.monotonic()-started))
 
 
 def main():

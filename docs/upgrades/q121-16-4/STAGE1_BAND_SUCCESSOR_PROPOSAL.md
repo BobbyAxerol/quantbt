@@ -1,6 +1,6 @@
 # Stage 1 Bounded-Band Successor Proposal
 
-Status: **NOT_APPROVED / NO_NEW_FINANCE**. The
+Status: **OWNER_APPROVED / QUALIFICATION_REQUIRED_BEFORE_FINANCE**. The
 [stopped two-case result](STAGE1_NATIVE_REPORT.md) is preserved, not overwritten.
 
 Recommended amendment, before any replacement request is used:
@@ -34,5 +34,7 @@ Recommended amendment, before any replacement request is used:
 Expected evidence: actual traded/residual branches, all-snapshot integer/NAV
 reconciliation, original rejection text, full family/generic parity and measured
 cost. No profitable-arbitrage, observed calibration, long-campaign activity or
-whole16.4claim is implied. This amendment has not been implemented in the four
-sealed requests and has not been financially tested. No16.5/CI/release activation.
+whole16.4claim is implied. The owner approved this exact amendment on9November2026.
+Successor evidence uses `stage1-native-bands-v2`; the old four requests and stopped
+lane remain immutable. Implementation and qualification precede any successor
+financial execution. No16.5/CI/release activation.
