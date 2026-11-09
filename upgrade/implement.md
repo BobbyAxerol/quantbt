@@ -44147,6 +44147,34 @@ removed,6,926,336bytesrecovered,57,298,944retainedbytesbelow96/128MiB.
 Exactartifacts/raw/oldpilot/fourcontrols/allevidence/envsstay;no build/HTTP/
 optimizer/ML/CI/push/release. Tranchecomplete,notwhole16.4:otherfamilycampaigns,
 supportdispositionandowner-reviewedBLOCKEDtargetsstillgovern16.5entry.
+**Owner activity disposition / next preparation:** the owner accepts basis/carry
+8/20closedepisodesasINSUFFICIENTwithoutretuningoradditionalcampaignsto force
+support;thisdoesnotwaivethegateintoaPASS. The owner approves source/units/
+contractandpilot-admissionpreparationforpair,basket,triangle,cross-venue,
+calendarandshared-accountfamiliesfromretaineddataonly. Furthernativepilots
+needseparaterecipe/budgetapproval;nonewHTTP/build/finance/CI/releaseor16.5.
+The completednine-rungrantandallhistoricalreceiptsremainunchanged.
+**Remaining-family preparation complete, no financial grant:**
+[pilot proposal](../docs/upgrades/q121-16-4/REMAINING_FAMILY_PILOT_PROPOSAL.md),
+[machine proposal](../docs/upgrades/q121-16-4/remaining_family_proposal.json),
+[retained spot witnesses](../docs/upgrades/q121-16-4/REMAINING_SPOT_SOURCE_REVIEW.md),
+[native contracts](../docs/upgrades/q121-16-4/REMAINING_NATIVE_CONTRACT_REVIEW.md)
+and[calendar lifecycle review](../docs/upgrades/q121-16-4/REMAINING_CALENDAR_SOURCE_REVIEW.md)
+mapall6families,actualunits/resources/clocksandindependentoracleprerequisites.
+Spotpairborrowingisnotcertifiedbytheoldderivativefixture;resource-funded
+trianglebuyswithquotefeesneedfee-inclusivesizing. Cross-venueOKXdailycannot
+supplyobserved01:00quotes;daily-next-day-openclockandcommonFXprefunding
+clarificationareproposedforownerreview. Calendarhasoneactualquarterlynear/
+farcellandmonthlyalternatives,not3quarterlycycles;through-expirypublication/
+paymentclockremainsunadmitted. Allrequests/pilotsNOT_ADMITTED;proposalpermits
+0newnative/HTTP/buildnow. Proposedstagesbasket/triangle,pair/venue,shared/
+conditionalcalendarneedseparateapproval,puregoldens,boundsandfreshartifact
+restore. No newsourcepack/normalization/runtime/default/accountingchanges.
+Preparationcoldreceipt`remaining-admission/preparation-01/receipt.json`PASS:
+1,493priorhashes/0mismatch,28Markdownlink/anchorchecks,1.127197seconds/
+49,491,968bytesRSS.0newtests/nativeimports/finance/build/HTTP/optimizer;
+57,331,712retainedbytes,new scratch0,registeredoldrootsabsent,nothingdeleted.
+Thisiscustody/planconsistencyonly,norequest/accounting/admissionorwholephasePASS.
 **Goal:** exercise required families as complete researcher-like campaigns,
 not only tiny goldens, with observed market inputs and disclosed model assumptions.
 **Entry / Dependencies:**16.1/16.2;16.3 when a pilot uses WFO; qualified data

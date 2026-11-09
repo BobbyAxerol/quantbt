@@ -192,3 +192,9 @@ owner-reviewed unsupported options lifecycle/third source cycle and real receipt
 history stay BLOCKED. This tranche does not activate16.5/16.6, replace observed
 qualification or authorize CI/publication. Basis/carry activity shortfall needs
 explicit disposition, not an unannounced additional search/campaign.
+
+**Owner disposition, 9November2026:** approved retaining the basis/carry
+activity shortfall as INSUFFICIENT, without retuning or additional campaigns to
+force support. This does not convert the unmet20episodegate into PASS. The owner
+also approves preparing source/unit/contracts/admission for the remaining
+families, **not** further native finance, network,16.5or CI/release.

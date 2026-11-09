@@ -4,8 +4,16 @@ Status: OWNER_APPROVED / SOURCE_READBACK_PASS / NINE_LONG_ACCOUNTING_RUNS_PASS /
 Current [long-campaign report](LONG_CAMPAIGN_REPORT.md) separates accounting/parity
 from basis/carry activity shortfalls and outstanding family admission. This is
 not whole16.4or observed/calibrated-profile certification.
-Financial execution:original16finite sessions plus4separately approved traded
-controls complete; long campaigns NOT_ADMITTED.
+Financial execution:original16finite sessions,4separately approved traded
+controls and9longfunding/basis/carrysessions are complete. Other family pilots
+remain NOT_ADMITTED. The owner accepts basis/carry activity INSUFFICIENT without
+retuning and approves only the [remaining-family preparation](REMAINING_FAMILY_PILOT_PROPOSAL.md),
+not its financial launch, further collection or16.5.
+
+## Historical Admission Checkpoints
+
+The following checkpoints retain their original scope/status; "current" or
+"pending" inside them refers to that checkpoint, not today's execution totals.
 Current narrow successor:[observation budget V2](OBSERVATION_BUDGET_V2_REPORT.md)
 implements the separately approved input extension and local native qualification;
 functional/regression/static/readback and terminal cleanup PASS. V1/defaults/identities stay unchanged,

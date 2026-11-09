@@ -1,0 +1,37 @@
+{
+  "schema": "quantbt.q121164.remaining_family_proposal.v1",
+  "status": "PREPARATION_APPROVED_FINANCIAL_PROPOSAL_NOT_APPROVED",
+  "owner_scope": "READ_RETAINED_SOURCE_UNITS_AND_PREPARE_ADMISSION_ONLY",
+  "approved_new_native_sessions": 0,
+  "approved_new_network_requests": 0,
+  "approved_native_builds": 0,
+  "prior_long_grant_changed": false,
+  "basis_carry_activity_disposition": "OWNER_ACCEPTED_INSUFFICIENT_NO_RETUNE_NO_EXTRA_CAMPAIGNS_TO_FORCE_SUPPORT",
+  "families": [
+    {"id": "stat_arb_pair", "stage": 2, "financial_status": "NOT_ADMITTED", "blockers": ["BASE_CURRENCY_LOAN_ORACLE", "EXACT_UNITS_FEES_AND_RISK", "CLOCK_AND_FEASIBILITY_ADMISSION"]},
+    {"id": "index_basket", "stage": 1, "financial_status": "NOT_ADMITTED", "blockers": ["SHARED_BUDGET_AND_FEE_RESERVES", "EXACT_UNITS_AND_SOURCE_ACCESS", "MISSING_LEG_AND_PARTIAL_ORACLE"]},
+    {"id": "triangular", "stage": 1, "financial_status": "NOT_ADMITTED", "blockers": ["GENUINE_THREE_EDGE_UNIT_BINDINGS", "NET_OUTPUT_AND_FEE_INCLUSIVE_RESOURCES", "DUST_AND_DELAY_ORACLE"]},
+    {"id": "cross_exchange", "stage": 2, "financial_status": "NOT_ADMITTED", "blockers": ["OWNER_DAILY_NEXT_DAY_OPEN_CLOCK", "OWNER_COMMON_FX_PREFUNDING_CLARIFICATION", "TWO_ACCOUNT_ORACLE"]},
+    {"id": "calendar_spread", "stage": 3, "financial_status": "THROUGH_EXPIRY_CLOCK_BLOCKED", "blockers": ["FIXING_PUBLICATION_AND_PAYMENT_CLOCK_DECISION", "USDC_LOT_MULTIPLIER_ORACLE", "ACTUAL_QUARTERLY_CYCLE_SUPPORT"]},
+    {"id": "portfolio", "stage": 3, "financial_status": "NOT_ADMITTED", "blockers": ["COMPONENT_POLICY_AND_OWNERSHIP", "SHARED_RESOURCE_HEDGE_PRIORITY", "NONFLAT_DEBT_RESERVATION_ORACLE"]}
+  ],
+  "proposed_pilot_budget_not_authorized": {
+    "runs_per_admitted_family": 4,
+    "maximum_native_sessions_if_all_six_admitted": 24,
+    "maximum_workers": 1,
+    "numeric_threads": 1,
+    "maximum_run_seconds": 120,
+    "maximum_total_seconds": 3600,
+    "maximum_rss_bytes": 2147483648,
+    "maximum_scratch_bytes": 67108864,
+    "maximum_entire_phase_retained_bytes": 134217728,
+    "target_retained_bytes": 100663296,
+    "incremental_retained_forecast_bytes": 33554432,
+    "minimum_disk_reserve_bytes": 5368709120,
+    "incremental_peak_forecast_bytes": 536870912,
+    "minimum_available_ram_bytes": 536870912
+  },
+  "required_before_pilot": ["OWNER_RECIPE_AND_BUDGET_APPROVAL", "PER_FAMILY_DATA_UNIT_CLOCK_SOURCE_SEAL", "PURE_LITERAL_ORACLE_AND_PREFIX_TESTS", "LOSSLESS_OUTPUT_AND_EVENT_BOUND", "EXACT_NATIVE_ARTIFACT_RESTORATION", "NO_UNRESOLVED_IN_SCOPE_ACCOUNTING_ERROR"],
+  "native_wheel_sha256_to_reverify": "0554d6dedfcd4238155fb5ffe5103e792b3b9c816947b08561bf95ed4bbc244c",
+  "forbidden_now": ["financial_execution", "native_import_restore", "network", "native_build", "optimizer", "retune_activity", "automatic_retry", "q121_16_5", "ci", "push", "release"]
+}
