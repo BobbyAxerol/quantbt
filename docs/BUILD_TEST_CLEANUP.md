@@ -7,7 +7,18 @@ failed runs. It is not a financial, empirical, remote or release certificate.
 The [unified plan](../upgrade/implement.md#mandatory-buildtest-cleanup-gate) and
 [workspace rules](../AGENTS.md#build-and-test-cleanup) govern this procedure.
 
-Latest combined-oracle/capture source round:
+Latest observation-budget native qualification:
+[Q121-16.4 cleanup](maintenance/Q121_16_4_OBSERVATION_V2_CLEANUP.md) checks
+160host PIDs/6,584protected files,0mismatch/busy;removes only three registered
+inactive observation-V2 roots and observes187,781,120bytes recovery. Retained
+25,190,400bytes is below64MiB. New/old exact artifacts,data,all earlier evidence
+and environments remain;staging needs verified restoration before reuse.
+The narrow V2 local gate passes,not long campaigns or whole16.4/CI/release.
+Restorationfollowup alsoPASS:157hostPIDs/6,608files,0mismatch/busy,6,152,192
+additionalbytesrecovered;all registeredrootsabsent,27,553,792bytesfinalretained.
+Exact`--restore`preserves sealedcandidate;no rebuild or financialexecution.
+
+Earlier combined-oracle/capture source round:
 [Q121-16.4](maintenance/Q121_16_4_COMBINED_SOURCE_CLEANUP.md) checks161host PIDs
 and6,516protected files,0mismatch/busy;registered pytest scratch is absent,so
 no deletion and0bytes recovery are claimed. Retained19.043MiB is below64MiB.

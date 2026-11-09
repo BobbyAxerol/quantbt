@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import argparse
 from pathlib import Path
 import zipfile
 
@@ -12,7 +13,16 @@ LANE = ROOT / ".maturin/q121-16-4/attempt-001"
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--restore", action="store_true", help="Restore exact cleaned staging; never rewrite the sealed receipt")
+    args = parser.parse_args()
     q.LANE = LANE
+    receipt_path = LANE / "native-candidate-observation-v2.json"
+    if receipt_path.is_symlink():
+        raise ValueError("candidate receipt must not be a symlink")
+    if receipt_path.exists() and not args.restore:
+        raise ValueError("candidate receipt exists; explicit --restore required")
+    previous = json.loads(receipt_path.read_text()) if args.restore else None
     build_path = LANE / "observation-v2-native-build-01/receipt.json"
     build = json.loads(build_path.read_text())
     source_path = build_path.parent / "source-pins.json"
@@ -28,6 +38,10 @@ def main():
     wheels = list(wheel_dir.glob("*.whl"))
     if len(wheels) != 1 or wheels[0].is_symlink():
         raise ValueError("one exact local wheel required")
+    if previous is not None and (previous["wheel"] != str(wheels[0].relative_to(ROOT))
+            or previous["wheel_sha256"] != q.digest(wheels[0])
+            or previous["build_receipt"] != str(build_path.relative_to(ROOT))):
+        raise ValueError("restoration artifact/source differs from sealed candidate")
     target = LANE / "scratch/observation-v2-import"
     target.mkdir(exist_ok=False)
     files = {}
@@ -51,7 +65,11 @@ def main():
         build_receipt=str(build_path.relative_to(ROOT)), files=files,
         build_role="NON_PROFILING_LOCAL_CANDIDATE", site_packages_modified=False,
         scope="LOCAL_OBSERVATION_BUDGET_V2_NOT_RELEASE_CERTIFICATION")
-    q.save(LANE / "native-candidate-observation-v2.json", receipt)
+    if previous is not None:
+        if receipt != previous:
+            raise ValueError("restored members differ from sealed candidate")
+    else:
+        q.save(receipt_path, receipt)
     print(json.dumps(receipt, sort_keys=True))
 
 

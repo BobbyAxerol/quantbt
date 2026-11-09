@@ -13,7 +13,8 @@ import numpy as np
 import pytest
 
 from quantbt.core.financial_observations import FinancialObservationPlan, FinancialObservationPlanV2
-from quantbt.core.financial_replay import run_financial_replay
+from quantbt.core.financial_replay import FinancialCurrency, FinancialOperation, run_financial_replay
+from quantbt.core.carry import CarryBundle, CarryEvent
 from quantbt.core.financial_transport import FinancialExecutionRequestV1
 from test_public_observation_history import request, endpoint
 
@@ -122,3 +123,30 @@ def test_future_mutation_v2_keeps_prior_observations_and_is_not_v1_fallback():
     prefix = a.buffers["clocks"][:, 0] < 20
     np.testing.assert_array_equal(a.buffers["nav"][prefix], b.buffers["nav"][prefix])
     assert a.buffers["nav"][-1] != b.buffers["nav"][-1]
+
+
+@pytest.mark.parametrize("level", ["score", "compact", "audit"])
+def test_v2_funding_fees_fill_and_opening_debt_have_literal_v1_accounting(level):
+    # Supplied facts, not a dynamic credit/campaign-policy qualification.
+    # NAV = 1100 cash - 100 principal + .3 funding - .001 fee - .01 interest.
+    events = (
+        CarryEvent(1000, "funding_entitlement", (0, 0, -10), 10, 10, 7, 1, reference="100"),
+        CarryEvent(1001, "funding_payment", (1000,), 20, 20, 7, 2, rate="0.001"),
+    )
+    fill = FinancialOperation(1, 1, "position_fill", (0, 0, 2), 12, 12,
+                              price="100", fees=((0, 1000, 1000),))
+    interest = FinancialOperation(2, 2, "accrue_interest", (0, 0, 10000), 25, 25)
+    value = replace(request(level), currencies=(FinancialCurrency("0.000001", principal_limit=1_000_000_000),),
+        opening_balances=((0, 0, (1_100_000_000, 0, 0, 100_000_000, 0, 0, 0)),),
+        opening_positions=((0, 0, -3, 100., 0),), operations=(fill, interest),
+        carry_bundle=CarryBundle(events), observation_plan=FinancialObservationPlan(
+            opening_at=0, grid_times=(0, 10, 12, 20, 25, 30)))
+    baseline = endpoint(level).simulate(financial_request=value)
+    result = endpoint(level).simulate(financial_request=upgraded(value))
+    assert result.nav == baseline.nav == pytest.approx(1000.289, abs=1e-10)
+    np.testing.assert_array_equal(result.native.balance_counts,
+        [1_100_299_000, 0, 0, 100_000_000, 10000, 0, 0])
+    np.testing.assert_array_equal(result.native.position_lots, [-1])
+    for name in ("balance_counts", "position_lots", "position_basis", "carry_trace", "posting_metadata", "posting_counts"):
+        np.testing.assert_array_equal(getattr(result.native, name), getattr(baseline.native, name))
+    same_history(result.observation_history, baseline.observation_history)

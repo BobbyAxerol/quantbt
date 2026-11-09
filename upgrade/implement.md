@@ -44016,7 +44016,31 @@ boundary,ownership,rollback andV1/V2parity precede a separate local native build
 One thread,RSS2GiB,scratch4GiB,total16.4retained64MiB,diskreserve5GiB+1GiBforecast,
 900seconds/command and1,800seconds aggregate correctness/build,no automatic
 retry/network/CI/release. This is not a reset of the18sessionpilot grant and
-does not admit the still-pending long campaign. Implementation is pending.
+does not admit the still-pending long campaign. Implementation`c8ed92c`now has
+[functional/affected regression proof](../docs/upgrades/q121-16-4/OBSERVATION_BUDGET_V2_REPORT.md):
+503Rust cases,2,874Python/native regression cases plus separately registered
+capacity/composed controls. RealV5acceptsV1and rejectsV2before execution;
+newlocalnative captures200,000snapshots/2,000,000cells. JUnitunionhas2,890distinct
+Pythoncases;503Rustcases(noignored). Architecture/docs/source readback PASS;
+6,057productionhashchecks/2,633priorretainedfiles and16oldpilotintents reconcile.
+Correctness/buildcommands throughreadbacktotal1,077.631seconds,below1,800;
+observedpeakRSS1,181,745,152bytes/scratch201,199,616bytes,withinbudget.
+Terminal[cleanup](../docs/maintenance/Q121_16_4_OBSERVATION_V2_CLEANUP.md)checks
+160hostPIDs/6,584protectedfiles,0mismatch/busy;187,781,120bytesrecovered,
+25,190,400bytesretainedbelow64MiB. Exactnew/oldwheels/data/evidence preserved;
+newnative staging needs verifiedrestoration. Narrowextensionlocalgate closes;
+longcampaign/outputadmission and modeledtradedloanpolicyremainseparate.
+No longcampaign/CI/release or16.5activation.
+FinalmetadatahandoffPASS:12commands/1,078.642seconds,maxcommand747.028seconds,
+0failure/guard;secondhostcleanup163PIDs/6,591files,0mismatch/busy,4,096bytes
+recovery. Allregisteredrootsabsent;finalretained26,243,072bytesbelow64MiB.
+`observation-v2-final.json`bindsexactartifact/readback/cleanupreceipts.
+Restorationlifecyclefollowupcloseshelpergap:explicit`--restore`preserves sealed
+receipt;5newfakewheelcasesandrealexactwheelrestorationPASS,no rebuild/finance.
+Finalsuccessor`observation-v2-final-v2.json`records15PASScommands/1,081.048seconds,
+2,895distinctPythoncases/503Rustcases;157hostPIDs/6,608protectedfiles,0mismatch/
+busy,6,152,192additionalbytesrecovered;allregisteredrootsabsent,27,553,792bytes
+finalretainedbelow64MiB. Existingpilot16/18andpendinglonggrantremainunchanged.
 **Goal:** exercise required families as complete researcher-like campaigns,
 not only tiny goldens, with observed market inputs and disclosed model assumptions.
 **Entry / Dependencies:**16.1/16.2;16.3 when a pilot uses WFO; qualified data

@@ -24,8 +24,9 @@ def source_pins(*, rust_only=False, python_only=False):
     if python_only:
         pins = {k: v for k, v in pins.items() if not k.startswith("rust/")}
     if not rust_only:
-        path = "tests/tools/test_observation164_qualification.py"
-        pins[path] = q.digest(ROOT / path)
+        for path in ("tests/tools/test_observation164_qualification.py",
+                     "tests/tools/test_observation164_candidate.py"):
+            pins[path] = q.digest(ROOT / path)
     return pins
 
 

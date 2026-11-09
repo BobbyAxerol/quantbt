@@ -2,6 +2,11 @@
 
 Status: OWNER_APPROVED / SOURCE_READBACK_PASS / BOUNDED_PILOT_ACCOUNTING_PASS.
 Financial execution:16finite native sessions complete; long campaigns NOT_ADMITTED.
+Current narrow successor:[observation budget V2](OBSERVATION_BUDGET_V2_REPORT.md)
+implements the separately approved input extension and local native qualification;
+functional/regression/static/readback and terminal cleanup PASS. V1/defaults/identities stay unchanged,
+output schema remains1. This does not reset the18sessionpilot or admit long
+campaigns; older statements below record their original source/pilot stage.
 Current[report](PILOT_REPORT.md) records independent accounting, parity, actual
 inactivity, bounded mutation and retained failures. The[long-campaign proposal](LONG_CAMPAIGN_PROPOSAL.md)
 requires a separate prospective admission; current phase remains open.
