@@ -50,7 +50,15 @@ def audit(result, request, *, rejected=False):
     if not history.complete or not bool(np.all(history.buffers["valid"])):
         raise AssertionError("complete valid loan observation history required")
     states,intervals,interest=expected(request,rejected=rejected)
-    buffers=history.buffers;cursor=0;peak_principal=0;max_error=0.
+    buffers=history.buffers;cursor=0;peak_principal=0;max_error=0.;seen=set()
+    times = [int(row[0]) for row in buffers["clocks"]]
+    kinds = list(map(int, buffers["kinds"]))
+    if (not times or times != sorted(times)
+            or [(t,k) for t,k in zip(times,kinds) if k in (0,5)]
+            != [(request.observation_plan.opening_at,0),(request.as_of,5)]
+            or [t for t,k in zip(times,kinds) if k==4]
+            != list(request.observation_plan.grid_times)):
+        raise AssertionError("requested opening/grid/closing coverage differs")
     for i,clock in enumerate(buffers["clocks"]):
         at=int(clock[0]);lo,hi=map(int,buffers["wallet_offsets"][i:i+2])
         wallets={tuple(map(int,k)):tuple(map(int,v)) for k,v in zip(buffers["wallet_keys"][lo:hi],buffers["wallet_counts"][lo:hi],strict=True)}
@@ -62,7 +70,7 @@ def audit(result, request, *, rejected=False):
         possible=[j for j,(t,value) in enumerate(states) if j>=cursor and t<=at and value==wallet]
         if len(possible)!=1:
             raise AssertionError("loan wallet differs from literal principal/accrual/repayment path")
-        cursor=possible[0]
+        cursor=possible[0];seen.add(cursor)
         if buffers["kinds"][i] in (4,5) and cursor!=max(j for j,(t,_v) in enumerate(states) if t<=at):
             raise AssertionError("grid/closing loan observation omits due financial events")
         peak_principal=max(peak_principal,wallet[3])
@@ -75,6 +83,8 @@ def audit(result, request, *, rejected=False):
             raise AssertionError("loan account NAV identity or validity differs")
         if abs(float(buffers["account_nav"][low])-float(expected_nav))>1e-8:
             raise AssertionError("loan account NAV differs")
+    if seen != set(range(len(states))):
+        raise AssertionError("loan history omits intermediate financial states")
     traces={int(r[0]):r for r in native.carry_trace.reshape(-1,9)}
     for identifier,delta in intervals:
         row=traces[identifier]
