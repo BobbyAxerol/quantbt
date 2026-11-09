@@ -4,6 +4,8 @@ Status: CARRY_SUCCESSOR_RUNNING / PHASE_EXIT_OPEN.
 
 The [exit gate readback](EXIT_GATE_MAP.md) distinguishes current bounded
 software witnesses, retained TA studies and the outstanding Carry/phase gates.
+The [Carry results](CARRY_STUDY_RESULTS.md) now record completed Mode4,
+including unavailable folds and final account/replay; Mode5and parent exit wait.
 
 The [owner amendment](undefined_oos_amendment.md) permits one fresh Carry-only
 successor after the [qualified policy fix](UNDEFINED_OOS_REPORT.md), commit
