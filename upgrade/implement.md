@@ -17,8 +17,9 @@ effects disclosed, no universal economic claim. Native staging is cleaned,
 not still installed.16.4bounded discovery uses32/32requests and558,326body bytes;
 no request quota remains. Actual metadata/charts/fixing limitations are retained
 in the[discovery report](../docs/upgrades/q121-16-4/DISCOVERY_REPORT.md).
-The next step is owner admission of[finite collection](../docs/upgrades/q121-16-4/COLLECTION_PROPOSAL.md)
-and a complete public recipe/pilot;16.5/16.6remain sequential, with no
+The owner now resumes the approved[finite collection](../docs/upgrades/q121-16-4/COLLECTION_PROPOSAL.md)
+under its separate192GET/32MiBbudget. Complete source/recipe/pilot admission
+still precedes finance;16.5/16.6remain sequential, with no
 16.7/16.8, CI/push/merge/tag/release/publication activation.
 
 **Historical16.3implementation/admission context (superseded only for current status):**
@@ -43906,6 +43907,14 @@ have inspected facts,only103scheduled exits are strictly within the horizon;
 fills/closedcampaigns remainnull. This is input support,not financial admission
 or a campaign/activity certificate. Existing native borrow/risk actor is mapped
 without injecting an observed borrow fact as permission to draw modeled credit.
+**Owner resume / collection admission (9November2026):** the owner resumes work
+after the explicit192GET/32MiBpending request. The additional finite collection
+is approved in[machine admission](../docs/upgrades/q121-16-4/collection_admission.json),
+without resetting32earlier requests or admitting finance. First144GETs retrieve
+only72monthly spot ZIP/checksum pairs for2022..23; raw decimals/clock gaps remain.
+One collector/one thread,RSS2GiB,retained64MiB,scratch4GiB,5GiBdiskreserve beyond
+64MiBincremental forecast; whole first-job guard1,800seconds,no retry/redirect.
+Later tranches must verify prior body/hash/cost before spending the balance.
 **Goal:** exercise required families as complete researcher-like campaigns,
 not only tiny goldens, with observed market inputs and disclosed model assumptions.
 **Entry / Dependencies:**16.1/16.2;16.3 when a pilot uses WFO; qualified data

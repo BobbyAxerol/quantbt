@@ -36,6 +36,37 @@ requests. [Finite collection](COLLECTION_PROPOSAL.md) and the
 [public campaign draft](CAMPAIGN_PROTOCOL.md) are proposals,not executed/admitted
 work. The historical intake and discovery plans retain their original labels.
 
+### Owner Resume And Collection Execution Admission
+
+The owner's9November2026resume explicitly follows the pending192GET/32MiB
+collection request. Record approval of that recommended finite collection in
+[machine admission](collection_admission.json); do not reset the original32
+discovery requests. Financial recipe/pilot admission remains distinct.
+
+First freeze144archive/checksum GETs for BTCUSDT/ETHBTC/SOLUSDT,24months2022..23.
+Each ZIPis capped128KiB/checksum512bytes,combined prospective caps9,474,048bytes;
+use the existing bounded4MiBsingle-member checksum/ZIPverifier. Preserve raw
+decimals,malformed-close/gap metadata and original bodies. No broad backfill,
+credentials,retry,redirect or financial execution. Stop the whole collector
+after1,800seconds; a job deadline must not be swallowed as a retriable network
+timeout. Any later tranche verifies every prior request/body/hash before using
+only the remaining admitted192/32MiBallowance.
+
+One collector/one numeric thread,RSS<=2GiB,retained<=64MiB,scratch<=4GiB,at least
+512MiBRAMavailable and5GiBfree disk beyond64MiBincremental forecast. No consumer
+installation/native build; archive bodies are stored once,no decompressed CSV
+duplicates. Disposable test scratch is only the exact ignored pytestroot after
+terminal host checks. Source/data/receipts/artifacts are protected across cleanup.
+
+Prelaunch guards now pass81pure/fake cases with0failure/error/skip,unchanged
+source/plan pins and0network/finance/optimizer. They cover caps/credentials/
+readonlyroutes,failed/partial/short bodies,prior cost,no retry,ZIPchecksums/member
+bounds,exact decimals/clock fields and preservation of earlier catalog rows.
+Host cleanup checks148PIDs/1,816protected files,0mismatch/busy,removes only the
+inactive pytestroot and observes233,472bytesnet recovery. No environment,
+service,source,artifact or raw data is removed. The live collection remains
+separate evidence; passing these guards does not claim downloads have completed.
+
 ### Offline Existing-Pack Preflight
 
 While collection approval is pending,read only the already checksummed ETHpack

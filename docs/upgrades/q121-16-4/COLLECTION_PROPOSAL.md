@@ -1,6 +1,9 @@
 # Q121-16.4 Finite Collection Proposal
 
-Status: PROPOSED_OWNER_ADMISSION_REQUIRED / NOT_EXECUTED.
+Status: OWNER_APPROVED_COLLECTION / FINANCIAL_ADMISSION_STILL_REQUIRED.
+On9November2026the owner says to continue after the explicit pending192GET/
+32MiBproposal; this is recorded as authority to execute that recommended finite
+collection. The original discovery and every historical receipt remain unchanged.
 The original discovery allowance is exhausted:32requests/558,326body bytes.
 Nothing here silently extends that allowance. This proposal follows
 [actual discovery](DISCOVERY_REPORT.md) and the
@@ -8,7 +11,7 @@ Nothing here silently extends that allowance. This proposal follows
 
 ## Proposed Incremental Ceiling
 
-Request a separate maximum192public GETs /32MiBresponse-body bytes, including
+A separate maximum192public GETs /32MiBresponse-body bytes is now approved, including
 failed requests and redirects. The resulting total ceilings would be224requests
 and48MiBacross discovery plus collection; actual usage remains reported, not
 the sum of ceilings. No credentials, automatic retry, followed redirect, bulk
@@ -26,7 +29,7 @@ outcome-selected products, ranges, strikes or parameters.
 |Perpetual hedge|Threehourlypricewindows and threefunding-historyqueries covering the registeredMarch/June/Septemberexpiryweeks.|6|Dailystitched marks do not supply hourly hedge prices or actual funding. Rates/clocks/coverage must be read, not assumed. |
 |Product/source conventions|At most8official read-only documentation/source objects, frozen before each fetch, for productunits,premium/European/cashsettlement,chart fill-forward policy,fixing methodology and availability.|8|Resolve observed product economics and distinguish modeled publication/execution from actual venue rules. No unrestricted search crawl. |
 |Unspent contingency|Not automatically fetchable.|19|Only for the same prerequisites after an explicit updated object registry, never a failed-request retry or a new source family. |
-|Total ceiling|173identified/planned slots plus19unassigned.|192|All new work needs owner approval; no current collection has run. |
+|Total ceiling|173identified/planned slots plus19unassigned.|192|Owner-approved collection; freeze each object before fetching. This table does not certify execution or finance. |
 
 Public archives retain original decimals/units, checksums, retrieval clocks and
 provenance. Use bounded streaming reads; verify member/path/size limits before
