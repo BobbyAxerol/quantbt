@@ -6,6 +6,12 @@ The later[source/capacity preflight](CAMPAIGN_SOURCE_READINESS.md) fixes the
 opening funding reference using existing2021preload,but complete-event capture
 still needs an exact bound/review against the public100,000snapshot ceiling.
 Approval of budget alone cannot waive that gate or authorize a cap change.
+The[new combined/capture review](COMBINED_ORACLE_AND_CAPTURE_REVIEW.md) gives a
+source-cited conditional lower bound100,913,not just a linear warning. A narrow
+versioned observation-budget extension is proposed for separate approval;do
+not launch or silently change the existing collector contract. Combined oracle
+unit goldens pass,but native traded-loan acceptance still needs a new admitted
+control before long finance.
 
 ## Recommended Next Tranche
 

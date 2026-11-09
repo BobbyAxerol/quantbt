@@ -1,7 +1,11 @@
 # Q121-16.4 Campaign Source And Capacity Readiness
 
 Status: SOURCE_CLOCKS_PASS / COMPLETE_CAPTURE_NOT_ADMITTED /
-COMBINED_TRADED_DEBT_ORACLE_PENDING. Long-campaign approval is still pending.
+COMBINED_ORACLE_UNIT_QUALIFIED_NATIVE_TRADED_PROOF_PENDING.
+Current successor:[combined/capture review](COMBINED_ORACLE_AND_CAPTURE_REVIEW.md)
+adds21unit goldens and a conditional source lower bound beyond the cap.
+The earlier pending statements below describe this report's source-only entry;
+long-campaign approval and actual native traded-loan proof remain pending.
 Date:9 November2026 (Asia/Saigon); data times UTC.
 This is the registered[source-only followup](SOURCE_ONLY_FOLLOWUP.md),not a
 new native run or a substitute for the[finite pilot](PILOT_REPORT.md).

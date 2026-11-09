@@ -7,6 +7,14 @@ failed runs. It is not a financial, empirical, remote or release certificate.
 The [unified plan](../upgrade/implement.md#mandatory-buildtest-cleanup-gate) and
 [workspace rules](../AGENTS.md#build-and-test-cleanup) govern this procedure.
 
+Latest combined-oracle/capture source round:
+[Q121-16.4](maintenance/Q121_16_4_COMBINED_SOURCE_CLEANUP.md) checks161host PIDs
+and6,516protected files,0mismatch/busy;registered pytest scratch is absent,so
+no deletion and0bytes recovery are claimed. Retained19.043MiB is below64MiB.
+45newpure cases pass,with0newnative/HTTP/build;combined native traded proof and
+versioned observation-capacity admission remain open. Artifacts/data/failures
+and environments stay unchanged;no native staging is restored.
+
 Latest source-only family followup:
 [Q121-16.4](maintenance/Q121_16_4_SOURCE_FOLLOWUP_CLEANUP.md) checks160host PIDs
 and6,483protected files,0mismatch/busy;removes only inactive pytest scratch and

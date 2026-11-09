@@ -10,6 +10,13 @@ Source-only continuation:[readiness](CAMPAIGN_SOURCE_READINESS.md) verifies
 slots,exact clocks/grids and15pure guards. Loan reference has28hand-value tests
 and a cold flat-pilot check;combined traded debt is not yet certified. Complete
 capture capacity remains unadmitted;no extra finance/HTTP/build has run.
+Current[combined/capture review](COMBINED_ORACLE_AND_CAPTURE_REVIEW.md) adds
+21combined financial unit cases and24source-count cases. Three stored loan
+packets reconcile3,102snapshots,but have0trades;native traded-loan proof remains
+NOT_RUN. The declared continuous client capture has conditional lower bound
+100,913vs current100,000cap,with source citations/assumptions,not an actual
+long run. Versioned capture-budget extension is proposed,not implemented or
+admitted. Neither the long budget nor a core rebuild has yet been approved.
 Entry reviewed at commit `23138a96cda40e2ebff8839c62feade0b753016d` on branch
 `feat/v1.2.1-economics-apf`; core 1.2.1 / native 0.4.4 unchanged.
 Current handoff:16.3closes local scope in`feb2a5d`, with

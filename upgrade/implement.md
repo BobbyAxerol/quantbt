@@ -43992,6 +43992,22 @@ checks160hostPIDs/6,483protected files,0mismatch/busy;only pytestscratch removed
 16,384bytes actualrecovery. Retained17.035MiB below64MiB,no native staging
 restoration/environment/service changes.43newpure cases do not replace the
 remaining combinedtraded/account/output admission gates.
+**Combined oracle/capture source gate:**[review](../docs/upgrades/q121-16-4/COMBINED_ORACLE_AND_CAPTURE_REVIEW.md)
+adds21hand financial cases and24capacity cases,0newfinance/HTTP/build. Combined
+oracle checks actualfills+funding+fees+principal+interest against original NAV/
+wallets,including budgetlimited residual debt;three stored0trade loan cases
+reconcile3,102snapshots. Native traded-loan acceptance remains NOT_RUN. Source
+clauses yield conditional complete-capture lower bound100,913(100,709with only
+two explicit riskupdates),already beyond100,000cap;not a measuredlongrun or
+an upperbound. Do not shrink/split account,truncate outputs or raise cap
+silently. A narrowly versioned opt-in observation-budget extension is proposed
+for ownerreview,newnative proof and resource admission;not implemented.
+Longrecipe/budget grant is also still pending;phase16.4OPEN,16.5/16.6wait.
+Combined-source[cleanup](../docs/maintenance/Q121_16_4_COMBINED_SOURCE_CLEANUP.md)
+checks161hostPIDs/6,516protected files,0mismatch/busy;pytestscratch absent,no
+deletion or recovery claimed. Retained19.043MiB below64MiB,all data/artifact/
+failed/passingevidence/envs unchanged;source sidecar closed. Native traded-loan
+proof and captureextension approval are not waived by these45purecases.
 **Goal:** exercise required families as complete researcher-like campaigns,
 not only tiny goldens, with observed market inputs and disclosed model assumptions.
 **Entry / Dependencies:**16.1/16.2;16.3 when a pilot uses WFO; qualified data
