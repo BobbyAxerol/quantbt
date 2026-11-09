@@ -7,7 +7,7 @@ import pytest
 
 from examples._q121_carry_inputs import CarryFacts
 from tools.q121_runtime.pilot164_policy import WeeklyPolicy, decision_view, START, DECISION, ENTRY, EXIT, HOUR
-from tools.q121_runtime.pilot164_request import make_request
+from tools.q121_runtime.pilot164_request import make_request, family_spec
 
 
 def facts():
@@ -73,6 +73,10 @@ def test_hedge_follows_actual_received_spot_and_exit_release_not_request():
 @pytest.mark.parametrize("recipe",["funding","basis","financed_carry"])
 def test_typed_request_keeps_units_risk_ownership_and_exact_source_clocks(recipe):
     r=make_request(facts(),recipe)
+    family={"funding":"funding","basis":"basis","financed_carry":"spot_perp_cash_carry"}[recipe]
+    from quantbt.backends.financial_family_adapter import validate_family_request
+    metadata=validate_family_request(family_spec(r,family),r,facade="arbitrage",arb_type=family,input_mode="strategy")
+    assert metadata["family_profile_scope"]=="generic_modeled"
     assert r.operations==() and r.admission=="model_proposal"
     assert r.instruments[0].quantity_quantum=="0.0001"
     assert r.order_bundle.initial_risk.profiles[0].margin.initial_rate==1.

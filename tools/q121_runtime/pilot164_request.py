@@ -10,10 +10,25 @@ from quantbt.core.order_risk_observations import OrderRiskObservationPlan
 from quantbt.core.package_events import PackageRiskUpdate
 from quantbt.core.package_execution import PackageExecutionBundle, PackageFinancial, PackagePlan
 from quantbt.core.risk import CollateralSchedule, CollateralTier, MarginParameters, RiskFrame, RiskProfile, RiskRequest
+from quantbt.contracts.identity import AssetIdentityV1, AccountIdentityV1, InstrumentIdentityV1
+from quantbt.core.financial_family import FamilyAssetBinding, FamilyAccountBinding, FamilyInstrumentBinding, FamilyExecutionSpec
 
 from .pilot164_policy import START, DECISION, ENTRY, EXIT, END, HOUR, DAY, LOT
 
 AGE, RULE_AGE = 2*HOUR, 3650*DAY
+
+
+def family_spec(request, family):
+    venue, entity = "binance-price-modeled-execution", "research-model"
+    return FamilyExecutionSpec(family=family,
+        assets=tuple(FamilyAssetBinding(currency=i,identity=AssetIdentityV1("tether" if i==0 else "ethereum","asset-identity",name))
+            for i,name in enumerate(("USDT","ETH"))),
+        accounts=(FamilyAccountBinding(account=0,identity=AccountIdentityV1(venue,entity,"pilot","shared")),),
+        instruments=tuple(FamilyInstrumentBinding(definition=d,accounts=(0,),alias=alias,
+            identity=InstrumentIdentityV1(venue,entity,alias)) for d,alias in zip(request.order_bundle.instruments,
+                ("ETHUSDT-spot","ETHUSDT-perpetual"),strict=True)),
+        domain_requirements=("orders","carry")+(("packages",) if request.order_bundle.package_bundle else ()),
+        profile_scope="generic_modeled")
 
 
 def price(text, at, *, age=AGE):
