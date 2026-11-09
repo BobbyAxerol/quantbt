@@ -1,7 +1,10 @@
 # Financial Undefined OOS Continuation
 
-Status: FINAL_SOURCE_REGRESSION_PASS / CARRY_SUCCESSOR_PENDING.
+Status: FINAL_SOURCE_REGRESSION_PASS / CARRY_SUCCESSOR_RUNNING.
 This is not the whole Q121-16.3 exit receipt.
+The [admission](CARRY_SUCCESSOR_ADMISSION.md) records the later operational
+qualification and actual launch; the [exit map](EXIT_GATE_MAP.md) keeps the
+remaining empirical and phase-level gates explicit.
 
 ## Failure And Diagnosis
 

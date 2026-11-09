@@ -2,6 +2,9 @@
 
 Status: CARRY_SUCCESSOR_RUNNING / PHASE_EXIT_OPEN.
 
+The [exit gate readback](EXIT_GATE_MAP.md) distinguishes current bounded
+software witnesses, retained TA studies and the outstanding Carry/phase gates.
+
 The [owner amendment](undefined_oos_amendment.md) permits one fresh Carry-only
 successor after the [qualified policy fix](UNDEFINED_OOS_REPORT.md), commit
 `f2784ad`. It is not exact WFO recovery or an automatic retry. TA Mode4/5are
