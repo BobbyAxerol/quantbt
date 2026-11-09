@@ -67,6 +67,21 @@ inactive pytestroot and observes233,472bytesnet recovery. No environment,
 service,source,artifact or raw data is removed. The live collection remains
 separate evidence; passing these guards does not claim downloads have completed.
 
+The first tranche now actually completes144GETs/2,675,955body bytes in40.239seconds,
+all72archives verified. There are52,557raw rows,3missing open-hours and3malformed
+close rows across the three assets; preserve all gaps. Prior discovery plus
+collection is176requests/3,234,281bytes. The remaining approved collection budget
+is48GETs/30,878,477bytes,not another192requests. Source and old receipts stay exact.
+
+The[followup registry](collection_followup_admission.json) prospectively uses
+at most31of those48requests for exactUSDCfixings,eligible far/hedge products,
+strictly backward OKXdaily pages and at most8official convention documents.
+Three of the original contingency slots register an actualNovember8near/December
+far overlap feasibility check because March/Junelisting cannot overlap. This
+is fixed before fetching their prices,not a new campaign/outcome-picked recipe;
+financial dates still need admission. Each dynamicpage/article URL/cap and its
+parent are saved before GET; all prior144body/record hashes are checked first.
+
 ### Offline Existing-Pack Preflight
 
 While collection approval is pending,read only the already checksummed ETHpack
