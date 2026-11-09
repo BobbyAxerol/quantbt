@@ -43147,7 +43147,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.1](#q121-16-1) |01..16;16-W01/W04/W05 |153records reconciled to direct slices or specific downstream gates;47lock successors; optional fixtures; current projection |LOCAL_SCOPE_COMPLETE / OWNER_REVIEW_READY |
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
-| [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | NINE_LONG_ACCOUNTING_AND_PARITY_PASS / ACTIVITY_PARTIAL / OTHER_FAMILIES_OPEN |
+| [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | NINE_LONG_ACCOUNTING_AND_PARITY_PASS / STAGE2_NATIVE_BOUNDED_PASS / STAGE3_NATIVE_STOP_COLD_MAPPING / ACTIVITY_PARTIAL / OTHER_FAMILIES_OPEN |
 | [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
@@ -43868,7 +43868,7 @@ prospective recipe/data admission;16.5/16.6still wait sequentially.
 <a id="q121-16-4"></a>
 #### Phase Q121-16.4 - Economic Family Campaigns And Public Alpha Real-Market Acceptance
 
-**Status:** SOURCE_READBACK_PASS / NINE_LONG_ACCOUNTING_AND_PARITY_PASS / STAGE1_BOUNDED_SPOT_PILOTS_PASS / STAGE2_PURE_PASS_FINANCE_NOT_RUN / ACTIVITY_PARTIAL / OTHER_FAMILIES_OPEN.
+**Status:** SOURCE_READBACK_PASS / NINE_LONG_ACCOUNTING_AND_PARITY_PASS / STAGE1_BOUNDED_SPOT_PILOTS_PASS / STAGE2_NATIVE_BOUNDED_PASS / STAGE3_NATIVE_STOP_COLD_MAPPING_ONE_OF_EIGHT / ACTIVITY_PARTIAL / OTHER_FAMILIES_OPEN.
 **Current registration:** [scope/architecture/admission/cleanup](../docs/upgrades/q121-16-4/registration.md),
 [retained-data inventory](../docs/upgrades/q121-16-4/data_intake.json) and
 [74-card acceptance intake](../docs/upgrades/q121-16-4/acceptance_intake.json).
@@ -44419,6 +44419,48 @@ readbackincludingfirstsourcepair;finalmetadataextracharged.Alloldfinancial
 ledgers,failures,data,source/artifactsstay.0nativeimports/sessions/restores/
 build/HTTP/optimizer/CI/push/release.Nextgateisseparateactual-outputconsumer/
 oracle/restoreandatmost8pilotapproval;16.4OPEN,16.5/16.6waiting.
+**Stage3 native owner grant (9 November 2026, Asia/Saigon):** the owner approves
+[preparation then at most8pilots](../docs/upgrades/q121-16-4/STAGE3_NATIVE_ADMISSION.md)
+and[machine authority](../docs/upgrades/q121-16-4/stage3_native_admission.json).
+Calendar/sharedportfolio xbase/adverse xfamily/generic use the four unchanged
+complete pure seals; financial native/output/accounting/policy gates remain
+distinct. Calendar stays pre-expiry; synthetic lifecycle witnesses do not
+certify absent historical publication/payment/three-quarterly-cycle data.
+Only after current-source puretests, actual-shaped independent oracle/writer/
+cold-consumer/full-output forecast/source/resource gates PASS may the exact
+qualified wheel be restored and financial pilots run. Onecreate-only debit
+before each account creation; any new failure retains evidence/stops queue,
+no retry/core/recipe/tolerance change.1worker/thread,RSS2GiB,scratch64MiB,
+whole16.4retained128MiB,incrementalforecast32MiB,disk5GiB+512MiB,RAM512MiB,
+120s/run and1200s aggregate including preparation/errors/readback/cleanup;
+5s conservative readonlydiagnosis charge. Oldledgers/costs are not reset.
+[Exact native cleanup inventory](../docs/upgrades/q121-16-4/STAGE3_NATIVE_INVENTORY.md)
+requires terminal host owners and protected source/data/artifact/log hashes.
+No build/HTTP/optimizer/CI/push/release/16.5;16.4 remains OPEN pending results.
+**Stage3 native checkpoint (9 November 2026 UTC):**
+[current report](../docs/upgrades/q121-16-4/STAGE3_NATIVE_REPORT.md) records482
+distinct current-source puretestsPASS,4unchangedcompletefinancialseals,
+32,781,632Boutputforecastbelow32MiB,andexactwheelrestorationwithoutbuild.
+Firstcalendar/base/familyaccountcompletedonceandwaspersisted;itscoldoracle
+thenfailed:`mappingproxy`hasnoattribute`clocks`.Thehistorycorrectlyreturns
+animmutableMapping;thecalendarrowhelperonlyrecognizesdict.Pureliteral
+fixturesdidnotcoverreconstructedimmutablehistorythroughthefulloracle.
+Parent/childFAIL_RETAINEDremain;7casesNOT_RUN,1/8sessionsspent,noretry.
+Readonlycoldreadbackreproducestheerrorwith0nativeimports/sessions;rawpacket
+contains4fills,58snapshots(57valid/1invalid),flatterminalpositionsandNAV
+19987.10416040USDC.Theseareunqualifiedrawvalues,notindependentaccountingPASS.
+Policy/actual-command/fullfacadeparityremainNOT_CERTIFIED.Nocore/Rust/recipe/
+sourceclock/fee/tolerance/artifactchangewasmade;noeconomicsclaimfromshortpilot.
+[Hostcleanup](../docs/maintenance/Q121_16_4_STAGE3_NATIVE_CLEANUP.md) checks169PIDs/
+7934protectedpins,0busy/mismatch;only2registeredinactiverootsremoved,
++27574272observedfreebytes,scratch0,retained93552640Bbelow128MiB.
+Charged61.002438/1200sthroughcleanup;finalmetadataadditive.Coldimportdiagnosis
+failureandinitialreadonly-testfixturefailurealsostayretained/charged.
+Nextapprovalneeded:narrowcoldMappingcontractfix+integratedimmutabletest,
+reconcileoriginalpacketwithoutaccountrerun,thenonly7unspentcasesafterall
+accounting/writer/policygatesPASS.Samemax8sessions/resources/newfailureSTOP;
+noauthoritytoapplythatfixorcontinueisinferred.16.4OPEN;16.5/16.6/CI/push/
+releasewaiting.NoHTTP/build/optimizer/environment/serviceaction.
 **Goal:** exercise required families as complete researcher-like campaigns,
 not only tiny goldens, with observed market inputs and disclosed model assumptions.
 **Entry / Dependencies:**16.1/16.2;16.3 when a pilot uses WFO; qualified data

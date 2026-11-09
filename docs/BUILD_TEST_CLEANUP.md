@@ -7,7 +7,16 @@ failed runs. It is not a financial, empirical, remote or release certificate.
 The [unified plan](../upgrade/implement.md#mandatory-buildtest-cleanup-gate) and
 [workspace rules](../AGENTS.md#build-and-test-cleanup) govern this procedure.
 
-Latest Stage 3 pure cleanup:
+Latest Stage 3 native cleanup:
+[Q121-16.4](maintenance/Q121_16_4_STAGE3_NATIVE_CLEANUP.md) records169hostPIDs/
+7,934protectedfiles,zero busy/mismatch;onlythetwo registeredinactive test/
+exact-import roots removed,+27,574,272observedfreebytes.Scratch0,retained
+93,552,640bytesbelow128MiB.482puretests/preflightPASS;onecalendaraccountwas
+savedbutcoldimmutable-mappingoraclefailed.SevenpilotcasesNOT_RUN,queueSTOP;
+nocertifiedaccounting/facadeparityfromthischeckpoint.Allfailures/data/artifacts/
+envsstay;noaccountretry/build/HTTP/service/CI/releaseor16.5activation.
+
+Earlier Stage 3 pure cleanup:
 [Q121-16.4](maintenance/Q121_16_4_STAGE3_PURE_CLEANUP.md) records174hostPIDs/
 4,357protectedfiles,zero busy/mismatch,onlyregistered inactive test scratch
 removed,+815,104observedfreebytes.185current-source puretests,fourfullintents

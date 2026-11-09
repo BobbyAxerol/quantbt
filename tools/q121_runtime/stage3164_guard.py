@@ -78,7 +78,9 @@ def source_pins():
     return pins
 
 
-def custody():
+def custody(*, require_absent_native_staging=True):
+    if type(require_absent_native_staging) is not bool:
+        raise ValueError("explicit boolean native staging custody policy required")
     result = predecessor.financial_custody()
     lane = PARENT / "stage2-native"
     paths = sorted((lane / "native-session-intents").glob("*.json"))
@@ -130,6 +132,9 @@ def custody():
     for path in (PARENT / "scratch/observation-v2-import",
                  PARENT / "scratch/stage2-native-pytest",
                  ROOT / ".maturin/q121-16-3/attempt-001/scratch/native-import-v5"):
+        if path == PARENT / "scratch/observation-v2-import" and not require_absent_native_staging:
+            shared.safe_path(path)
+            continue
         if path.exists() or path.is_symlink():
             raise ValueError("previous native staging must remain absent")
     return result
