@@ -43868,7 +43868,7 @@ prospective recipe/data admission;16.5/16.6still wait sequentially.
 <a id="q121-16-4"></a>
 #### Phase Q121-16.4 - Economic Family Campaigns And Public Alpha Real-Market Acceptance
 
-**Status:** BOUNDED_DISCOVERY_COMPLETE / CAMPAIGN_ADMISSION_OPEN.
+**Status:** SOURCE_COLLECTION_COMPLETE / SOURCE_READBACK_PASS / FINANCIAL_PILOT_ADMISSION_OPEN.
 **Current registration:** [scope/architecture/admission/cleanup](../docs/upgrades/q121-16-4/registration.md),
 [retained-data inventory](../docs/upgrades/q121-16-4/data_intake.json) and
 [74-card acceptance intake](../docs/upgrades/q121-16-4/acceptance_intake.json).
@@ -43915,6 +43915,23 @@ only72monthly spot ZIP/checksum pairs for2022..23; raw decimals/clock gaps remai
 One collector/one thread,RSS2GiB,retained64MiB,scratch4GiB,5GiBdiskreserve beyond
 64MiBincremental forecast; whole first-job guard1,800seconds,no retry/redirect.
 Later tranches must verify prior body/hash/cost before spending the balance.
+**Current collection outcome:** all192additional requests complete with4,381,444
+response-body bytes; earlier discovery plus collection totals224requests/
+4,939,770bytes. No request allowance remains. All five cumulative receipts and
+the[cold readback](../docs/upgrades/q121-16-4/COLLECTION_READBACK_REPORT.md) preserve
+source/body identities;475pins match,0newHTTP/financial execution in readback.
+Current distinct guard scopes total123cases,not a sum of repeat runs. The
+[spot audit](../docs/upgrades/q121-16-4/SPOT_SOURCE_READBACK.md) retains three
+malformed closes/three missing hours and730OKXtarget days. Real calendar pairs
+September/December,October/December,November/December have66/110/53common
+positive-volume hours before near expiry; these are not fills or quarterly
+robustness. Official rules reveal post-April2026linear-option physical-future
+then-cash settlement; direct-cash core is not relabeled equivalent. January
+call2500has no source prices; only two pre-change option cycles have price
+support. Continuous Deribit funding/payment reconstruction and receipt issuer
+history remain named prerequisites. The[first pilot](../docs/upgrades/q121-16-4/PILOT_ADMISSION.md)
+is submitted for owner review; no native execution/optimizer/CI/release or16.5
+activation. Historical registration/receipts retain their original status.
 **Goal:** exercise required families as complete researcher-like campaigns,
 not only tiny goldens, with observed market inputs and disclosed model assumptions.
 **Entry / Dependencies:**16.1/16.2;16.3 when a pilot uses WFO; qualified data

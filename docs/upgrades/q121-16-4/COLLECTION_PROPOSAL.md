@@ -1,6 +1,10 @@
 # Q121-16.4 Finite Collection Proposal
 
 Status: OWNER_APPROVED_COLLECTION / FINANCIAL_ADMISSION_STILL_REQUIRED.
+Execution now complete:[actual collection/readback](COLLECTION_READBACK_REPORT.md)
+records192additional GETs/4,381,444body bytes;224requests/4,939,770bytesincluding
+the original discovery. Request balance0. The prospective allocation below is
+retained as the original plan,not a new allowance or the actual category count.
 On9November2026the owner says to continue after the explicit pending192GET/
 32MiBproposal; this is recorded as authority to execute that recommended finite
 collection. The original discovery and every historical receipt remain unchanged.
@@ -73,7 +77,7 @@ download/decompression/test scratch after host PID/FD/maps and protected-hash
 checks; never delete the evidence needed to explain a missing field or failed
 request. Exact16.3artifacts/evidence and current environments remain protected.
 
-## What This Approval Would Not Mean
+## What This Approval Does Not Mean
 
 No financial study, optimizer, positive-economics claim, recipe/default change,
 new pricing/Greek estimator, venue calibration, CI, release or publication.

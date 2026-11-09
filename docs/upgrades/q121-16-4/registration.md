@@ -1,6 +1,6 @@
 # Q121-16.4 Economic Campaign Admission
 
-Status: OWNER_APPROVED / BOUNDED_DISCOVERY_COMPLETE / CAMPAIGN_ADMISSION_OPEN.
+Status: OWNER_APPROVED / SOURCE_COLLECTION_COMPLETE / FINANCIAL_PILOT_ADMISSION_OPEN.
 Financial execution: NOT_STARTED / WAIT_RECIPE_AND_DATA_ADMISSION.
 Entry reviewed at commit `23138a96cda40e2ebff8839c62feade0b753016d` on branch
 `feat/v1.2.1-economics-apf`; core 1.2.1 / native 0.4.4 unchanged.
@@ -11,6 +11,17 @@ objects under the approved32request/16MiBtotal ceiling. The
 [actual discovery report](DISCOVERY_REPORT.md) records17requests/476,247body
 bytes, verified samples and concrete remaining data fields; no campaign is yet
 admitted. Older inventory/source counts below describe their original readback.
+
+Current source gate:[completed collection/readback](COLLECTION_READBACK_REPORT.md)
+records all192approved additional GETs/4,381,444body bytes,224requests/4,939,770
+bytes including discovery,zero remaining request balance. Cold readback verifies
+475protected pins,0mismatch; current guard scopes total123distinct cases.
+[Spot coverage](SPOT_SOURCE_READBACK.md) and official product/rate limits are
+reported explicitly. Calendar source overlaps exist at three actual dates;
+post-Apriloption settlement,third pre-change option price support,continuous
+Deribit funding reconstruction and real receipt history remain named blockers.
+[Initial pilot admission](PILOT_ADMISSION.md) is proposed,not financial execution.
+The historical source/intake/allowance statements below remain historical.
 
 ## Authority And Dependencies
 
@@ -81,6 +92,14 @@ far overlap feasibility check because March/Junelisting cannot overlap. This
 is fixed before fetching their prices,not a new campaign/outcome-picked recipe;
 financial dates still need admission. Each dynamicpage/article URL/cap and its
 parent are saved before GET; all prior144body/record hashes are checked first.
+
+The followup actually uses30GETs,not its31-slot maximum. Three prospectively
+registered static tails then use4+11+3GETs,each cold-verifying the previous
+receipt chain and preserving cumulative counters. Final request balance is0;
+unused byte headroom is not permission for further requests. The final readback
+and[source report](COLLECTION_READBACK_REPORT.md) are current; older receipt
+statuses are unchanged. New source targets are frozen before prices and are
+source feasibility only,not outcome-picked campaigns or financial permission.
 
 ### Offline Existing-Pack Preflight
 

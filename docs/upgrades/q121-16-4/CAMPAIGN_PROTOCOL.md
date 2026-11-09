@@ -1,6 +1,13 @@
 # Q121-16.4 Public Campaign Protocol Draft
 
 Status: PROPOSED_NOT_FINANCIALLY_ADMITTED.
+Current source findings:[readback](COLLECTION_READBACK_REPORT.md) supersedes
+source-feasibility assumptions below,not approved recipe semantics. March/June
+calendar overlap is unavailable; September/October/November alternatives need
+explicit campaign admission. Post-Aprillinear-option lifecycle is not the
+core direct-cash profile,and Januarycall2500has no prices. The
+[initial three-recipe pilot](PILOT_ADMISSION.md) is submitted separately; no
+financial execution is authorized by a successful source collection alone.
 Read with[registration](registration.md),[collection proposal](COLLECTION_PROPOSAL.md)
 and[authoritative plan](../../../upgrade/implement.md#q121-16-4).
 No new financial execution or optimizer has run in16.4. These recipes are
