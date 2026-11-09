@@ -84,6 +84,14 @@ def test_missing_prior_funding_reference_is_not_next_close():
     assert result["missing_funding_reference_ns"]==[START+8*HOUR]
 
 
+def test_opening_plus_ms_funding_requires_prior_year_reference_even_when_initially_flat():
+    f=facts();f.funding=tuple(sorted(f.funding+((START+6_000_000,"0.0001"),)))
+    result=inspect(f,start=START,stop=START+21*DAY)
+    assert result["missing_funding_reference_ns"]==[START+6_000_000]
+    f.perpetual=((START-HOUR,"100.00","99.00"),)+f.perpetual
+    assert not inspect(f,start=START,stop=START+21*DAY)["missing_funding_reference_ns"]
+
+
 def test_age_limit_is_not_rounded_when_funding_is_one_ns_late():
     f=facts();f.spot=tuple(row for row in f.spot if row[0] not in (START+12*HOUR,START+13*HOUR))
     assert not inspect(f,start=START,stop=START+21*DAY)["conservative_price_age_breaches"]

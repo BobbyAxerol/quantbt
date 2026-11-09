@@ -100,8 +100,13 @@ def inspect(facts, *, start=START,stop=STOP):
 
 
 def main():
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output",default="campaign-source-preflight-01")
+    args=parser.parse_args()
     with runtime_owner(ROOT/".maturin/q121-runtime-owner.lock",phase="q121-16-4-full-source-only",command=[__file__]):
-        output=LANE/"campaign-source-preflight-01"
+        output=LANE/args.output
+        if output.resolve().parent!=LANE or output.is_symlink():raise ValueError("direct nonsymlink receipt path required")
         if output.exists():raise ValueError("fresh immutable receipt path required")
         fs=os.statvfs(ROOT)
         if fs.f_bavail*fs.f_frsize<5*1024**3+32*1024**2:raise ValueError("source preflight reserve")

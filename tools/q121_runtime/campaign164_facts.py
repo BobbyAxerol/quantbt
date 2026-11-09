@@ -18,7 +18,9 @@ def prepare(root):
     if hashlib.sha256(review.read_bytes()).hexdigest()!=REVIEW:
         raise ValueError("original retained source review differs")
     # Closing-source hour is custody/valuation only, never another trade.
-    start,stop=START//1_000_000,(STOP+HOUR)//1_000_000
+    # A funding calc shortly after opening needs the last already-closed 2021
+    # candle. Read that existing hour; it is not a pre-opening account event.
+    start,stop=(START-HOUR)//1_000_000,(STOP+HOUR)//1_000_000
     market=load_hybrid_market(pack,start_open_ms=start,end_open_exclusive_ms=stop,fact_review=review)
     selected={kind:{(int(i),int(j)):None for i,j in zip(frame.source_index,frame.source_row,strict=True)}
         for kind,frame in (("spot",market.spot),("perpetual",market.perpetual),("funding",market.funding))}
