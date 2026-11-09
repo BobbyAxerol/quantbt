@@ -57,6 +57,7 @@ class CapacityClocks:
     capitalizing: bool = False
     submit_latency_ns: int = 0
     feedback_latency_ns: int = 0
+    include_modeled_opportunities: bool = False
 
 
 @dataclass(frozen=True)
@@ -91,11 +92,13 @@ _ASSUMPTIONS = (
     "The package is not stopped from first entry through repayment; borrow succeeds and its feedback arrives.",
     "The two financial legs use zero submit/feedback latency; repay.not_before is repay_at_ns.",
     "Explicit daily accruals are noncapitalizing; no extra borrow or servicing leg is inferred.",
+    "When enabled, modeled opportunities have a distinct liquidity identity per symbol/side/action, as in the pilot.",
 )
 _LIMITS = (
     "Actual long snapshots/fills/closed campaigns are UNKNOWN; NEEDS_NATIVE_PILOT, not financial admission.",
     "A bound below the public cap does not prove capacity: no upper bound is supplied.",
-    "Order opportunities, decisions, commands, fills, account/financial feedback, retries and deadline wakes are omitted.",
+    "Decisions, commands, fills, account/financial feedback, retries and deadline wakes are omitted.",
+    "Modeled opportunities and their mandatory matches are counted only when explicitly enabled.",
     "Generated borrow/repay nodes and their valuation feedback are also omitted conservatively.",
     "Same-clock feedback can produce additional wakes after timer removal; only one wake per active clock is bounded.",
     "No native 1,000,000-cell, order/event/trace, byte/RSS, risk or combined debt/accounting oracle proof.",
@@ -176,6 +179,8 @@ def analyze_capacity(spot: tuple, perpetual: tuple, funding: tuple, *,
     if type(clocks) is not CapacityClocks:
         raise ValueError("CapacityClocks required")
     c = clocks
+    if type(c.include_modeled_opportunities) is not bool:
+        raise ValueError("include_modeled_opportunities must be boolean")
     for name in ("opening_at_ns", "horizon_ns", "configured_at_ns", "first_entry_ns",
                  "last_exit_ns", "repay_at_ns", "package_deadline_ns",
                  "submit_latency_ns", "feedback_latency_ns"):
@@ -248,6 +253,11 @@ def analyze_capacity(spot: tuple, perpetual: tuple, funding: tuple, *,
         CapacityComponent("package_configuration", int(inside(c.configured_at_ns)), (_TIMER, _OBS)),
         CapacityComponent("risk_updates", len(risk), (_PILOT, _OBS)),
     )
+    opportunity_count = (2 * sum(at in rows for rows in sources for at in actions)
+                         if c.include_modeled_opportunities else 0)
+    if c.include_modeled_opportunities:
+        typed += (CapacityComponent("unique_modeled_opportunities", opportunity_count,
+                  (_PILOT, _CARRY + "orders/matching.rs:9-83", _OBS)),)
     boundaries = tuple(CapacityComponent(name, count, (_OBS,)) for name, count in (
         ("opening_boundary", 1), ("declared_grid_boundaries", len(c.grid_times_ns)), ("closing_boundary", 1)))
     base = sum(item.count for item in typed + boundaries)
@@ -266,6 +276,9 @@ def analyze_capacity(spot: tuple, perpetual: tuple, funding: tuple, *,
         CapacityComponent("distinct_active_client_wakes_including_entry_repay", len(wakes),
                           (_WAKE, _TIMER, _OBS)),
     ) if not blockers else ()
+    if not blockers and c.include_modeled_opportunities:
+        conditional += (CapacityComponent("mandatory_opportunity_matches", opportunity_count,
+                        (_CARRY + "orders/matching.rs:17-75", _OBS)),)
     lower = base + sum(item.count for item in conditional) if not blockers else None
     expected_closes = range((c.opening_at_ns // HOUR_NS + 1) * HOUR_NS, c.horizon_ns + 1, HOUR_NS)
     gaps = tuple((symbol, at) for symbol, closes in (("spot", set(spot_closes)),

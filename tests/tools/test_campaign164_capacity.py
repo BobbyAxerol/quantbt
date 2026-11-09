@@ -202,3 +202,18 @@ def test_outputs_are_immutable_and_cap_is_not_a_parameter_or_an_admission():
         r.conditional_snapshot_lower_bound = 0
     with pytest.raises(FrozenInstanceError):
         r.typed_event_components[0].count = 0
+
+
+def test_distinct_modeled_opportunities_require_matches_even_without_orders():
+    base=estimate();enabled=estimate(clocks(include_modeled_opportunities=True))
+    # Two actions * two symbols * two sides: eight inputs, eight matching nodes.
+    assert components(enabled.typed_event_components)["unique_modeled_opportunities"]==8
+    assert components(enabled.conditional_components)["mandatory_opportunity_matches"]==8
+    assert enabled.typed_input_snapshot_lower_bound==base.typed_input_snapshot_lower_bound+8
+    assert enabled.conditional_snapshot_lower_bound==base.conditional_snapshot_lower_bound+16
+    assert enabled.mandatory_client_wake_times_ns==base.mandatory_client_wake_times_ns
+
+
+def test_modeled_opportunity_count_cannot_be_enabled_by_truthy_nonboolean():
+    with pytest.raises(ValueError,match="must be boolean"):
+        estimate(clocks(include_modeled_opportunities=1))
