@@ -36,6 +36,39 @@ requests. [Finite collection](COLLECTION_PROPOSAL.md) and the
 [public campaign draft](CAMPAIGN_PROTOCOL.md) are proposals,not executed/admitted
 work. The historical intake and discovery plans retain their original labels.
 
+### Offline Existing-Pack Preflight
+
+While collection approval is pending,read only the already checksummed ETHpack
+to verify the proposed2022-01-01..2024-01-01source/input support. This is not a
+financial campaign,pilot or activation of the draft policy. Reuse the existing
+bounded immutable loader and original source review; no new provider request,
+native execution,optimizer,build,installed consumer or private alpha.
+
+The readback loads one extra closing-source hour only to inventory an exact
+funding fact at the terminal boundary. Facts after closing cannot enter policy
+history or authorize another order. The proposed weekly schedule examines
+Monday00:00UTC+1nsusing the prior completed candle and at most3earlier funding
+records; first permitted action01:00. Do not round off-hour funding calc_time,
+fill a missing price by as-of lookup,or infer observations from the next candle.
+An exit exactly at the horizon is not an executable final order. These checks
+certify source-access construction,not actual fills,successful exits or economic
+performance. Publication/payment/capacity/credit and recipe admission remain open.
+
+Per command120seconds,one numeric thread,RSS<=2GiB,incremental disk forecast
+16MiB,scratch<=1MiB,retained lane<=64MiB,RAMavailable>=512MiB,diskreserve>=5GiB
+beyond forecast. Source/test pins,exact commands and failed/passing logs are
+retained. The only disposable path is the inactive ignored
+`.maturin/q121-16-4/attempt-001/scratch/pytest`after host PID/FD/maps and protected
+hash checks. Do not restore/rebuild native or remove any environment/raw source.
+
+Actual[existing-pack preflight](EXISTING_ETH_PREFLIGHT.md) now passes10pure
+clock/access tests and a2.738second source readback with unchanged pins.
+17,520perp/17,518spot rows,2,190funding records(1,142off nominal boundaries),
+one exact closing funding fact and104weekly input slots are recorded. Only103
+scheduled exits are strictly inside the horizon. Fills/closed campaigns remain
+null because no financial execution has occurred. This does not admit a recipe
+or remove the spot gaps/valuation/risk/credit requirements.
+
 ### Registered Followup, Not A Reset Of The Budget
 
 The [followup plan](discovery_followup_plan.json) spends only those15remaining

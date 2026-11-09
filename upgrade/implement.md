@@ -43898,6 +43898,14 @@ These are concrete source/campaign blockers,not a financial PASS. No request
 quota remains. [Collection](../docs/upgrades/q121-16-4/COLLECTION_PROPOSAL.md) and
 [public recipes](../docs/upgrades/q121-16-4/CAMPAIGN_PROTOCOL.md) are proposed for
 owner admission; no finance/optimizer/CI/release or16.5activation has run.
+**Offline existing-ETH input gate:** [readback/limits](../docs/upgrades/q121-16-4/EXISTING_ETH_PREFLIGHT.md)
+passes10pure source-clock/access tests and exact75archive reuse,0newHTTP/native
+execution/optimizer. Two-year scope has17,520perprows/17,518validspotrows and
+2,190funding records,1,142off nominal boundaries. All104weekly entry input slots
+have inspected facts,only103scheduled exits are strictly within the horizon;
+fills/closedcampaigns remainnull. This is input support,not financial admission
+or a campaign/activity certificate. Existing native borrow/risk actor is mapped
+without injecting an observed borrow fact as permission to draw modeled credit.
 **Goal:** exercise required families as complete researcher-like campaigns,
 not only tiny goldens, with observed market inputs and disclosed model assumptions.
 **Entry / Dependencies:**16.1/16.2;16.3 when a pilot uses WFO; qualified data
