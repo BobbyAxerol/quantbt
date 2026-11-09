@@ -43868,7 +43868,7 @@ prospective recipe/data admission;16.5/16.6still wait sequentially.
 <a id="q121-16-4"></a>
 #### Phase Q121-16.4 - Economic Family Campaigns And Public Alpha Real-Market Acceptance
 
-**Status:** SOURCE_READBACK_PASS / NINE_LONG_ACCOUNTING_AND_PARITY_PASS / ACTIVITY_PARTIAL / OTHER_FAMILIES_OPEN.
+**Status:** SOURCE_READBACK_PASS / NINE_LONG_ACCOUNTING_AND_PARITY_PASS / STAGE1_PURE_PASS_NATIVE_NOT_RUN / ACTIVITY_PARTIAL / OTHER_FAMILIES_OPEN.
 **Current registration:** [scope/architecture/admission/cleanup](../docs/upgrades/q121-16-4/registration.md),
 [retained-data inventory](../docs/upgrades/q121-16-4/data_intake.json) and
 [74-card acceptance intake](../docs/upgrades/q121-16-4/acceptance_intake.json).
@@ -44183,6 +44183,30 @@ gridissues.0.156264seconds/23,289,856bytesRSS,57,389,056retainedbytes;
 `remaining-admission/source-week-01/`. Thisisnotacompletemarktape/typedrequest,
 observedavailabilityorpilotgate. Stage1code/puregatesstillawaitownerapproval;
 no accounting/test/phase scopeisactivatedbythisread-onlysourceevidence.
+**Stage1 owner approval, code/pure only:** basket+triangle request/policy and
+independentoracles/source-unit-prefixpure gatesareapprovedin
+[machine admission](../docs/upgrades/q121-16-4/stage1_pure_admission.json).
+600secondsaggregateincludingfailedcommands,oneworker/thread,RSS2GiB,
+scratch64MiB/entirephaseretained128MiB(target96),diskreserve5GiB+512MiB,
+RAMavailable512MiB. Exactnewpytestscratchrootregisteredbeforeexecution;
+no nativeimport/restoration/finance/build/HTTP/optimizer/CI/releaseor16.5.
+Eightnativepilotrunscannotstartfromthisapproval;separatereviewafterpuregates.
+Implementationwillreusecurrenttypednativecomponentsandlosslesspackets;
+Pythonownsintentandcoldindependentoracles,notaliveaccount/matchingengine.
+**Stage1 pure result:** [basket/triangle report](../docs/upgrades/q121-16-4/STAGE1_PURE_REPORT.md)
+records134PASS/0skipandfourcoldstrictrequests,195originalrowsperpair,11source
+pins,earlier-view/commandprefixmutationandliteralresource/fee/NAVoracles.
+First11builderID-rangefailuresareFAIL_RETAINED,correctedsuccessorPASS;0native
+imports/restores/finance/HTTP/builds. Finaltestsandpreflightmatchsourcepins;
+guardwall9.698694/600secondsincludingfailure,peakRSS145,203,200bytes.
+ConditionalS<=10,010and90,090/70,070cellsfitV1;actualclock/accountingnotrun.
+[Cleanup](../docs/maintenance/Q121_16_4_STAGE1_PURE_CLEANUP.md)checks168hostPIDs/
+6,912protectedfiles,0busy/mismatch;onlyinactiveregisteredpytestscratchremoved,
+observed880,640freebytesincrease,59,314,176retainedbytesbelow128MiBcap.
+Old16/4/9financialintentsets/artifacts/data/failures/envsremainunchanged.
+The[eight-nativepilotproposal](../docs/upgrades/q121-16-4/STAGE1_NATIVE_PILOT_PROPOSAL.md)
+needsseparateownerapprovalandcoldactual-output/packet/oraclewiringbeforefinance.
+No fullfamily/nativeeconomicscertificateor16.5activationfrompureproof.
 **Goal:** exercise required families as complete researcher-like campaigns,
 not only tiny goldens, with observed market inputs and disclosed model assumptions.
 **Entry / Dependencies:**16.1/16.2;16.3 when a pilot uses WFO; qualified data

@@ -7,7 +7,14 @@ failed runs. It is not a financial, empirical, remote or release certificate.
 The [unified plan](../upgrade/implement.md#mandatory-buildtest-cleanup-gate) and
 [workspace rules](../AGENTS.md#build-and-test-cleanup) govern this procedure.
 
-Latest long-campaign cleanup:
+Latest Stage 1 pure cleanup:
+[Q121-16.4](maintenance/Q121_16_4_STAGE1_PURE_CLEANUP.md) checks168hostPIDs and
+6,912protectedfiles,0busy/mismatch;onlyregisteredinactivepytestscratchremoved.
+Observedfree-bytechange+880,640,retained59,314,176bytesbelow128MiB. No native
+import/restore/finance/HTTP/buildorservice/environmentaction.134purechecksand
+fourcoldrequestsPASS;nativepilot/accountingstillrequiresseparateapproval.
+
+Earlier long-campaign cleanup:
 [Q121-16.4 cleanup](maintenance/Q121_16_4_LONG_CAMPAIGN_CLEANUP.md) checks
 173hostPIDs/6,852protected files,0busy/mismatch;removes only the registered
 inactive V2import/long-pytest roots and observes6,926,336bytes recovery. Retained
