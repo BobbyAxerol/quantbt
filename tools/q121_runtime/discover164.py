@@ -16,6 +16,7 @@ import time
 from urllib.parse import urlsplit
 
 from .owner import runtime_owner
+from .discovery_prior import previous_usage
 
 ROOT = Path(__file__).resolve().parents[2]
 HOSTS = {"data.binance.vision", "www.deribit.com", "www.okx.com", "eth-api.lido.fi"}
@@ -57,7 +58,8 @@ def validate(plan):
             raise ValueError("invalid public discovery object")
         allowed_path = (url.path.startswith("/data/") if url.hostname == "data.binance.vision"
             else url.path in {"/api/v2/public/get_instruments", "/api/v2/public/get_delivery_prices",
-                "/api/v2/public/get_index_price_names"} if url.hostname == "www.deribit.com"
+                "/api/v2/public/get_index_price_names", "/api/v2/public/get_instrument",
+                "/api/v2/public/get_tradingview_chart_data"} if url.hostname == "www.deribit.com"
             else url.path in {"/api/v5/market/history-candles", "/api/v5/public/instruments"}
                 if url.hostname == "www.okx.com" else url.path == "/v1/protocol/steth/stats")
         if not allowed_path or any(word in url.query.lower() for word in ("token", "secret", "password", "api_key")):
@@ -69,10 +71,15 @@ def validate(plan):
 class DiscoveryProbe:
     """Run-local request/body accounting with no implicit HTTP continuation."""
 
-    def __init__(self, plan, *, connection=HTTPSConnection):
+    def __init__(self, plan, *, connection=HTTPSConnection, prior_requests=0, prior_body_bytes=0):
         validate(plan)
+        if (type(prior_requests) is not int or type(prior_body_bytes) is not int
+                or prior_requests < 0 or prior_body_bytes < 0
+                or prior_requests+len(plan["planned_objects"]) > plan["limits"]["maximum_http_requests_including_failed_and_redirects"]
+                or prior_body_bytes+sum(r["maximum_bytes"] for r in plan["planned_objects"]) > plan["limits"]["maximum_response_body_bytes_read"]):
+            raise ValueError("initial usage plus frozen objects exceeds owner budget")
         self.plan, self.connection = plan, connection
-        self.requests, self.body_bytes = 0, 0
+        self.requests, self.body_bytes = prior_requests, prior_body_bytes
 
     def fetch(self, row):
         limits = self.plan["limits"]
@@ -134,15 +141,20 @@ def main():
     parser.add_argument("--plan", type=Path, required=True)
     args = parser.parse_args()
     path = args.plan.resolve()
-    if path != ROOT/"docs/upgrades/q121-16-4/discovery_plan.json":
+    plans = {ROOT/"docs/upgrades/q121-16-4/discovery_plan.json": "discovery-01",
+        ROOT/"docs/upgrades/q121-16-4/discovery_followup_plan.json": "discovery-02"}
+    if path not in plans:
         raise ValueError("only the registered phase discovery plan is allowed")
     plan = json.loads(path.read_text())
     validate(plan)
+    if (plans[path] == "discovery-02") != ("previous_discovery" in plan):
+        raise ValueError("followup requires a previous receipt; initial discovery cannot reset it")
+    prior_requests, prior_bytes, prior_pins = previous_usage(plan, ROOT)
     pred = ROOT/plan["predecessor"]["receipt"]
     if sha(pred) != plan["predecessor"]["sha256"] or json.loads(pred.read_text())["status"] != "LOCAL_SCOPE_COMPLETE":
         raise ValueError("predecessor local disposition is not exact/complete")
     output = ROOT/plan["output"]
-    if (output != ROOT/".maturin/q121-16-4/attempt-001/discovery-01"
+    if (output != ROOT/".maturin/q121-16-4/attempt-001"/plans[path]
             or any(p.is_symlink() for p in (output, *output.parents)) or output.exists()):
         raise ValueError("canonical new discovery output required; no automatic retry")
     fs = os.statvfs(ROOT)
@@ -155,10 +167,14 @@ def main():
     (ROOT/".maturin").mkdir(exist_ok=True)
     with runtime_owner(ROOT/".maturin/q121-runtime-owner.lock", phase="q121-16-4-discovery", command=[str(path)]):
         output.mkdir(parents=True, exist_ok=False)
-        pins = {str(p.relative_to(ROOT)): sha(p) for p in (path, Path(__file__), pred)}
+        pins = {str(p.relative_to(ROOT)): sha(p) for p in (path, Path(__file__),
+            Path(__file__).with_name("discovery_prior.py"), pred)}
+        pins.update(prior_pins)
         save(output/"entry.json", dict(status="PROSPECTIVE_DISCOVERY_ONLY", source_pins=pins,
-            limits=plan["limits"], financial_executions=0, optimizer_attempts=0))
-        probe, rows, started = DiscoveryProbe(plan), [], time.monotonic()
+            limits=plan["limits"], previous_requests=prior_requests, previous_body_bytes=prior_bytes,
+            financial_executions=0, optimizer_attempts=0))
+        probe, rows, started = DiscoveryProbe(plan, prior_requests=prior_requests,
+            prior_body_bytes=prior_bytes), [], time.monotonic()
         def deadline(_number, _frame):
             raise DiscoveryDeadline("registered whole-job discovery deadline")
         previous = signal.signal(signal.SIGALRM, deadline)
@@ -182,6 +198,9 @@ def main():
                 status="DISCOVERY_COMPLETE_NOT_DATA_ADMITTED" if len(rows)==len(plan["planned_objects"]) and unchanged and peak<=plan["limits"]["owned_rss_bytes"] else "FAIL_RETAINED",
                 source_unchanged=unchanged, request_count=probe.requests,
                 response_body_bytes_read=probe.body_bytes, objects=rows, seconds=time.monotonic()-started,
+                round_request_count=probe.requests-prior_requests, previous_request_count=prior_requests,
+                round_response_body_bytes_read=probe.body_bytes-prior_bytes,
+                previous_response_body_bytes=prior_bytes,
                 peak_rss_bytes=peak,
                 dispositions=dict(Counter(r["status"] for r in rows)),
                 financial_executions=0, optimizer_attempts=0, automatic_retry="FORBIDDEN",

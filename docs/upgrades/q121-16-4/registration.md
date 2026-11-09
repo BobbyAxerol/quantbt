@@ -32,6 +32,30 @@ backfill; present the resulting manifest/collection scope before wider work.
 Initial discovery now completes under that approval, with15requests remaining.
 No wider collection or financial campaign is admitted by an HTTP success.
 
+### Registered Followup, Not A Reset Of The Budget
+
+The [followup plan](discovery_followup_plan.json) spends only those15remaining
+requests. It binds the exact initial receipt and verifies all17prior body/record
+hashes before any new HTTP. The combined counters start at17requests/476,247bytes,
+not zero; the15new body caps total2,621,440bytes. No retry, redirect, credential,
+automatic resumed reservation or new financial execution is allowed.
+
+Dates27March/26June/25September2026are registered source-feasibility targets.
+Six candidate dated-future/call definitions, six eight-day hourly charts, the
+correct`eth_usdc`delivery index, and perpetual metadata/daily history are queried.
+Fixed strike2,500is a source probe, not a trading recipe or an outcome-selected
+strike. Missing contracts/charts/official timing stay missing. ETH/USDdelivery
+prices cannot substitute for ETH/USDCfixing, and a metadata response alone does
+not certify European/premium/margin/payment conventions.
+
+Before launch,48pure/fake tests pass in`probe-guards-04`, including corrupted
+prior bodies/records, failed receipts, explicit null reset, combined caps and
+continuation of request ordinals through32. Architecture PASS;0HTTP/finance/
+optimizer work in those tests. Cleanup removes only the registered inactive
+pytest root after host-owner and protected-file checks. All original raw bodies,
+receipts, source and artifacts remain. After this round, no request allowance
+remains if all15objects are attempted; wider collection needs owner admission.
+
 Authoritative guides, read before this registration:
 
 - [Q121-04](../../../upgrade/QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-04): postings, reservations, valuation and independent fixed-fact reconciliation.

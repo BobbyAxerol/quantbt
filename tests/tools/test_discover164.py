@@ -146,11 +146,12 @@ def test_cli_exit_code_tracks_retained_source_disposition(plan, tmp_path, monkey
     source = root/"tools/q121_runtime/discover164.py"
     source.parent.mkdir(parents=True)
     source.write_text("fixture-only-source")
+    source.with_name("discovery_prior.py").write_text("fixture-only-prior-source")
     calls = []
 
     class FakeProbe(DiscoveryProbe):
-        def __init__(self, value):
-            super().__init__(value, connection=lambda *a, **k: Connection(Reply(), calls))
+        def __init__(self, value, **kwargs):
+            super().__init__(value, connection=lambda *a, **k: Connection(Reply(), calls), **kwargs)
 
         def fetch(self, row):
             result = super().fetch(row)

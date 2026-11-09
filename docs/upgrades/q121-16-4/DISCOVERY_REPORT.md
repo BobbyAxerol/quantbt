@@ -23,6 +23,19 @@ cases to PASS in`probe-guards-03`, with identical source/test/plan pins. Thus
 No live network request is repeated for this tool change; the original probe
 remains explicitly bound to its original source and client commit.
 
+Prospective followup: [registered objects/budget](discovery_followup_plan.json)
+consume only the remaining15requests, not a second32-request allowance.
+`probe-guards-04`passes48pure/fake tests on the cumulative-budget client;
+architecture PASS. Prior receipt/body/record mutations or incomplete custody
+reject before network; counters continue at18through32. This registration is
+not a completed followup or campaign admission. The initial receipts below are
+kept unchanged and bound to the source they actually executed.
+Host cleanup for that guard round checks149PIDs/1,737protected files with0
+mismatch/busy, removes only the inactive pytest root and observes626,688bytes
+net recovery. All prior raw/evidence/artifacts remain; no environment/service
+is removed. Independent bounded review finds no blocking budget/read-only issue
+in the registered invocation. No live followup has yet executed at this entry.
+
 The actual serial probe executes17GETs in5.946117seconds, reads476,247response
 body bytes and retains hashes/status/clocks for every object. All17return200
 with complete bodies. No retry/redirect/credential, financial account, optimizer

@@ -43880,6 +43880,13 @@ retains these blockers and15remaining requests; no campaign/full-phase PASS.
 Financial recipes and wider collection still need prospective admission; no
 existing TA/Carry optimizer is repeated. Host cleanup checks150PIDs/1,719files,
 0mismatch/busy; no scratch root remains and required raw samples are retained.
+**Prospective followup:** [15registered final requests](../docs/upgrades/q121-16-4/discovery_followup_plan.json)
+bind the initial receipt and all prior body/record hashes; aggregate counters
+remain32requests/16MiB, with only15requests/2,621,440additional capped body bytes.
+48pure/fake guards and architecture PASS; no extra HTTP/finance in that proof.
+Three fixed quarterly source targets check actual USDC definitions, charts and
+the correct fixing index; missing product/convention/clocks stay unadmitted.
+This is not completed followup, new campaign or automatic release admission.
 **Goal:** exercise required families as complete researcher-like campaigns,
 not only tiny goldens, with observed market inputs and disclosed model assumptions.
 **Entry / Dependencies:**16.1/16.2;16.3 when a pilot uses WFO; qualified data
