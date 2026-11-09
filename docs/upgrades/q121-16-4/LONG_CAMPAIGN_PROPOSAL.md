@@ -52,6 +52,10 @@ do not reset its18-session ceiling or retry a failed long run automatically.
 
 ## Required Admission Gates Before Any Long Session
 
+The [source/implementation contract](LONG_PREFLIGHT_IMPLEMENTATION_CONTRACT.md)
+lists concrete consumer, new-clock, order-capacity and writer tests. It is not
+an activated runtime or financial grant; existing short packets are reused.
+
 1. Source/access and event-capacity preflight over the full period, preserving
    spot gaps, exact funding milliseconds and boundary semantics. Fail invalid
    valuation explicitly, never extend price age or fill missing source prices.

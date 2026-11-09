@@ -44092,6 +44092,18 @@ Longreadiness still requires an explicitV2coldhistoryconsumer:shared`_history`
 currentlycaps100,000rows despite larger nativeV2capacity. Pureboundarytests and
 reused-packetparity must precede longlaunch;no accountingmath/tolerancechange,
 truncation, V1/fillrowguardrelaxation or freshshort-financererun is implied.
+**Source/cold-output continuation, no activation:**
+[implementation contract](../docs/upgrades/q121-16-4/LONG_PREFLIGHT_IMPLEMENTATION_CONTRACT.md)
+also maps historicalpreflight+1ns and pilot32orderlimits to the separately
+required new+1msprefix/profile path;old source/receipts are not repurposed as
+longPASS. Proposed512orders/32reports admits <=412policyorders/103slots while
+keeping100,000reportrowguard. Eight preflight checks are explicit. Coldbyte
+review on the four existingpackets proves12losslesscomponentroundtrips and
+eight full-bytepaircomparisons:fullcanonicalrequest128,794->10,072gzipbytes,
+header26,826->2,309. This is not writer/decoder qualification or a longsizebound.
+0newnative/tests/HTTP/build/optimizer,0.086634seconds,19,845,120bytesRSS;
+originalpacketsunchanged,registeredrootsabsent,30,044,160retainedbytesbelow64MiB.
+The pending owner question still governs implementation/longlaunch;16.4OPEN.
 **Goal:** exercise required families as complete researcher-like campaigns,
 not only tiny goldens, with observed market inputs and disclosed model assumptions.
 **Entry / Dependencies:**16.1/16.2;16.3 when a pilot uses WFO; qualified data
