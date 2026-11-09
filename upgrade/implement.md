@@ -43868,7 +43868,7 @@ prospective recipe/data admission;16.5/16.6still wait sequentially.
 <a id="q121-16-4"></a>
 #### Phase Q121-16.4 - Economic Family Campaigns And Public Alpha Real-Market Acceptance
 
-**Status:** SOURCE_READBACK_PASS / NINE_LONG_ACCOUNTING_AND_PARITY_PASS / STAGE1_BOUNDED_SPOT_PILOTS_PASS / ACTIVITY_PARTIAL / OTHER_FAMILIES_OPEN.
+**Status:** SOURCE_READBACK_PASS / NINE_LONG_ACCOUNTING_AND_PARITY_PASS / STAGE1_BOUNDED_SPOT_PILOTS_PASS / STAGE2_PURE_PASS_FINANCE_NOT_RUN / ACTIVITY_PARTIAL / OTHER_FAMILIES_OPEN.
 **Current registration:** [scope/architecture/admission/cleanup](../docs/upgrades/q121-16-4/registration.md),
 [retained-data inventory](../docs/upgrades/q121-16-4/data_intake.json) and
 [74-card acceptance intake](../docs/upgrades/q121-16-4/acceptance_intake.json).
@@ -44288,6 +44288,33 @@ currentcode/nativehashes/115oldfiles/10tranchesessionsunchanged.0.990362seconds,
 28790784bytesprocesspeakRSS,retained70500352bytes,scratch0;0tests/nativeimport/
 restore/finance/build/HTTP/deletion. Thisisnotconstructed-requestorfinancial
 qualification. Stage2contractandcode/purebudgetquestionsarependingownerreply.
+**Stage2 owner approval (9November2026,Asia/Saigon):** both proposed contracts
+andthe600secondcode/puregatescopeareapproved. Implementborrowedspotpairand
+prefundedcross-venuewithindependentbase-debt/two-accountoracles,fullrequest/
+source/unit/prefix/band/packetguards.1worker/thread,RSS2GiB,scratch64MiB,
+wholephaseretained128MiB,incrementalforecast16MiB,disk5GiB+512MiB,
+RAMavailable512MiB;allfailed/completequalificationcostscharged. Exact
+`scratch/stage2-pure-pytest`only,hostverifiedcleanupafterterminalowners.
+No nativecall/restoration/build/HTTP/optimizer/CI/release/16.5. Financialpilot
+requiresseparateapprovalafteractualrequest/oracle/writer/resourcequalification.
+**Stage2 code/pure outcome (9November2026,Asia/Saigon):**
+[report/journal](../docs/upgrades/q121-16-4/STAGE2_PURE_REPORT.md) records215distinct
+final-sourcepuretestsPASS,4fullpair/cross-venuerequests/specs/policyseals,
+independentbase-loan/two-walletgoldens,prefixmutations,and2losslesshandpackets.
+Original407Stage1casesarenotrerunoraddedtothiscount.Core/Rust781qualifiedfiles
+andexactwheelunchanged;5generatedegg-infometadatafilesarepinnedseparately,
+notruntimequalification.Twofailuresretainoriginalreceipts:negativecustody
+testrefusedearlierthantestexpected,andmetadata-scopefalsepositive;noaccounting/
+fee/tolerance/recipechange. Currenttest/preflight/coldreadbackPASS;36.393126/
+600secondschargedthroughreadbackincludingfailures. SampledpeakRSS154234880B,
+scratch6021120B.Hostcleanup169PIDs/3889pins,0busy/mismatch,+8925184freebytes;
+readback178PIDs/3891pins,retained73543680B,scratch0. Allold/newfinancialledgers,
+115originalfiles,8successorintents,87coldpins/data/artifactsretained.0native
+imports/restores/calls/HTTP/build/optimizer/CI/release.Tieabstainsbeforefinancial
+request;nonnativehandwitnessesarenotactual-outputaccountingcertificates.
+Nextgateisseparateactual-output/consumer/restorepreparationandatmost8native
+pilotsapproval;noneexecutedhere.Sharedcomposition/calendar/parent16.4OPEN,
+16.5/16.6sequentiallywaiting,nofull-guideorreal-marketedgeclaim.
 **Goal:** exercise required families as complete researcher-like campaigns,
 not only tiny goldens, with observed market inputs and disclosed model assumptions.
 **Entry / Dependencies:**16.1/16.2;16.3 when a pilot uses WFO; qualified data

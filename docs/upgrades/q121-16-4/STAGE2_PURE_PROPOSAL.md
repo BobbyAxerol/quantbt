@@ -1,7 +1,10 @@
 # Stage 2 Pair And Cross-Venue: Code/Pure Approval Proposal
 
-Status: **PROPOSED_NOT_APPROVED / NO_CODE_OR_TEST_EXECUTION**.
-This is preparation within Q121-16.4, not entry into Q121-16.5.
+Status: **OWNER_APPROVED_CONTRACT_AND_CODE_PURE_GATES / FINANCE_NOT_AUTHORIZED**.
+The owner approved both contracts and the 600-second code/pure budget on
+9 November 2026 (Asia/Saigon). This remains Q121-16.4, not entry into Q121-16.5.
+Execution results, when available, are recorded separately in the
+[Stage 2 pure report](STAGE2_PURE_REPORT.md); this proposal is not a PASS receipt.
 
 ## Current Authority And Historical Documents
 
@@ -122,7 +125,7 @@ Proposed code/pure execution cap: 600 seconds aggregate including failed command
 one worker and one numeric thread, RSS at most 2 GiB, scratch at most 64 MiB,
 whole Q121-16.4 retained at most 128 MiB, incremental retained forecast at most
 16 MiB, disk reserve 5 GiB plus 512 MiB, available RAM at least 512 MiB. These are
-proposals, not a grant. Stop on cap/failure, preserve evidence and reconcile;
+the owner-approved pure limits, not financial permission. Stop on cap/failure, preserve evidence and reconcile;
 never reduce assertions, horizons or accounting scope to make a test pass.
 
 Only proposed scratch root:

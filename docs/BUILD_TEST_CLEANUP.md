@@ -7,7 +7,15 @@ failed runs. It is not a financial, empirical, remote or release certificate.
 The [unified plan](../upgrade/implement.md#mandatory-buildtest-cleanup-gate) and
 [workspace rules](../AGENTS.md#build-and-test-cleanup) govern this procedure.
 
-Latest bounded-band successor cleanup:
+Latest Stage 2 pure cleanup:
+[Q121-16.4](maintenance/Q121_16_4_STAGE2_PURE_CLEANUP.md) checks169hostPIDs/
+3,889protectedfiles,zero busy/mismatch;onlyregistered inactivepytestscratch
+removed,+8,925,184observedfreebytes. Finalpuretests215PASS,fourfullrequests/
+twohandpacketsreconcile;0nativeimports/restores/finance/HTTP/build. Readback
+retained73,543,680bytes,scratch0;all data/artifacts/evidence/envs remain.
+Actual-nativepilot/accounting stillneedsseparateapproval,notwhole16.4PASS.
+
+Earlier bounded-band successor cleanup:
 [Q121-16.4](maintenance/Q121_16_4_STAGE1_BAND_CLEANUP.md) checks 168 host PIDs and
 7,243 protected files, zero busy owners or hash mismatches. Only the two approved
 inactive test/import roots are removed; observed free-space delta is 26,038,272
