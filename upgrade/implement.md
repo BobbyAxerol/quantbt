@@ -44269,6 +44269,25 @@ removed,noreset/newbuild/HTTP/optimizer/CI/release/16.5. Stage2pair/cross-venue
 andlaterfamiliesstillneedtheirregisteredcode/pure/pilotadmissions.
 Finalsix-filedoclink/anchorgatePASS,0findings,qualifiedcodepinsunchanged;
 includingits1.054965secondsbringschargedworkto141.696333/1200seconds.
+**Stage2 preparation, proposed only:** [code/pure contract and budget](../docs/upgrades/q121-16-4/STAGE2_PURE_PROPOSAL.md)
+separatesborrowedspotpairfromderivativeproxies,andprefundedcross-venuefrom
+sharedcash. The source-pinnedoldremaining-familydraftkeepsitshistoricalbytes;
+itsStage1NOT_ADMITTEDwordingdoesnotoverridethelater8-runsuccessorPASS.
+BeforeStage2code/tests,theownerneeds toapprove theexplicitbase-currency
+loan/interest/actualrepaymentrecipeanddailycross-venueclock/common-FXopening.
+Proposedcross-venuehasoneJan3+1msdecision,Jan4midnightentryandJan10midnight
+actual-fill-dependentexit;opening2ETHMTMisreportedseparatelyfromtradingPnL.
+Proposedcode/pureonlycap600seconds,1worker/thread,RSS2GiB,scratch64MiB,
+incrementalretainedforecast16MiB,entirephase128MiB,disk5GiB+512MiB,
+RAMavailable512MiB;0nativecalls/restores/build/HTTP/optimizer/CI/release/16.5.
+Noimplementation/test/financialgrantisinferredfromthispreparation. Future
+pilotcount/budgetadmissionisaseparateownergateafterrequest/oracle/packetPASS.
+Stage2readiness-onlyreceipt`remaining-admission/stage2-readiness-01/receipt.json`
+PASS:9confirmedOKXJan2..10rows/exactopen-closegrid,2completed24hpairprefixes,
+currentcode/nativehashes/115oldfiles/10tranchesessionsunchanged.0.990362seconds,
+28790784bytesprocesspeakRSS,retained70500352bytes,scratch0;0tests/nativeimport/
+restore/finance/build/HTTP/deletion. Thisisnotconstructed-requestorfinancial
+qualification. Stage2contractandcode/purebudgetquestionsarependingownerreply.
 **Goal:** exercise required families as complete researcher-like campaigns,
 not only tiny goldens, with observed market inputs and disclosed model assumptions.
 **Entry / Dependencies:**16.1/16.2;16.3 when a pilot uses WFO; qualified data
