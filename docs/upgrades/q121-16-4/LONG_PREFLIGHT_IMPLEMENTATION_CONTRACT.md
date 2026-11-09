@@ -1,9 +1,10 @@
 # Long-Campaign Preflight: Source Contract And Output Feasibility
 
-Status: **SOURCE_REVIEW / IMPLEMENTATION_AND_LONG_LAUNCH_NOT_ADMITTED**.
+Status: **SOURCE_OUTPUT_ACCOUNTING_PREFLIGHT_PASS / EXACT_RESTORE_AND_LONG_RUNS_PENDING**.
 This is an implementation checklist within Q121-16.4, not another phase, changed
 economic recipe, live runner, qualified writer or authorization for nine runs.
-The [owner question / long proposal](LONG_CAMPAIGN_PROPOSAL.md) remains pending.
+The owner approved the [conditional long proposal](LONG_CAMPAIGN_PROPOSAL.md);
+the [separate machine grant](long_campaign_admission.json) binds the budget.
 The [four short controls](TRADED_FINANCING_CONTROL_REPORT.md) stay complete in
 their registered scope. No completed account/optimizer needs to be rerun here.
 
@@ -66,7 +67,7 @@ Actual/365 with explicit daily accrual and one interest-first payment after the
 final registered exit. It is not103 independent weekly loans/accounts. Continuous
 account state and debt remain through the horizon; no reset, equity splice,
 forced terminal flatten or forgiveness. These longer clocks still require the
-pending owner recipe/resource grant before financial execution.
+registered source/output/accounting gates before financial execution.
 
 ## Lossless Output Design
 
@@ -130,3 +131,24 @@ event envelope, exact writer/reader, source/risk/valuation admission, and serial
 owner/resource/case ledger. Run no long session until those checks pass under
 an owner-approved recipe/budget. Current four-control evidence remains intact;
 16.5/16.6 still wait for their predecessor/protocol gates.
+
+## Qualified Implementation Successor
+
+The approved implementation now passes331pure cases in7.25seconds; its serial
+wrapper takes8.778seconds with253,456,384bytes peak owned RSS. The separate cold
+preflight takes27.436seconds with310,689,792bytes peak RSS and verifies all4,402
+original observations across the four saved controls. Complete request, buffers,
+headers, policy and independent oracle outputs match; no old native run repeats.
+
+The new calendar admits103weekly slots,78source archives and six distinct
+recipe/fee requests. All requests use explicit V2 retention,512orders/32reports,
+180,000event ceilings and the approved clocks. Whole-phase retained at this
+checkpoint is33,599,488bytes. The88MiBblob ceiling plus8MiBnonblob/log headroom
+fits the128MiBgrant at this checkpoint; this is not a compression guarantee.
+
+Immutable receipts: `long-campaign/commands/unit-01/` and `preflight-01/` under
+the retained attempt root. The source-bound `long-campaign/admission.json` seals
+these gates. Exact native restoration remains mandatory before new execution.
+No financial session, build, HTTP request or optimizer attempt has occurred in
+this successor yet. The earlier sections describe the original prospective
+review, not a replacement for these source-specific results.

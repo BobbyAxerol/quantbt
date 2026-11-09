@@ -331,7 +331,11 @@ class _WalletChain:
 
 
 def _history(history, request):
-    if history.header.get("schema_version") != 1 or history.header.get("complete") is not True:
+    from .campaign164_history import history_limits
+
+    maximum_snapshots, maximum_cells = history_limits(request.observation_plan, as_of=request.as_of)
+    schema = history.header.get("schema_version")
+    if type(schema) is not int or schema != 1 or history.header.get("complete") is not True:
         raise UnsupportedOraclePath("complete native observation schema v1 required")
     buffers = dict(history.buffers)
     widths = dict(clocks=4, identities=3, wallet_keys=2, wallet_counts=7,
@@ -347,20 +351,23 @@ def _history(history, request):
         buffers[name] = _array(buffers, name, widths.get(name, 1),
                                kind="f" if name in floats else "b" if name in bools else "iu")
     n = len(buffers["nav"])
-    _require(2 <= n <= min(_MAX_ROWS, request.observation_plan.maximum_snapshots),
-             "observation capacity differs")
+    _require(2 <= n <= maximum_snapshots, "observation capacity differs")
     for name in ("clocks", "identities", "kinds", "valid", "flow_counts"):
         _require(len(buffers[name]) == n, f"{name} snapshot length differs")
     groups = dict(account=("account_ids", "account_nav", "account_valid"),
                   wallet=("wallet_keys", "wallet_counts"),
                   position=("position_keys", "position_lots", "position_basis", "position_value", "position_valid"),
                   price=("price_keys", "price_clocks", "price_revisions", "price_values"))
+    # Native conceptual cells count group rows, not scalar elements or offsets.
+    cells = 0
     for group, names in groups.items():
         offsets = buffers[group + "_offsets"]
         size = len(buffers[names[0]])
         _require(len(offsets) == n + 1 and offsets[0] == 0 and offsets[-1] == size
                  and np.all(offsets[1:] >= offsets[:-1]) and all(len(buffers[k]) == size for k in names),
                  f"{group} offsets/lengths differ")
+        cells += size
+    _require(cells <= maximum_cells, "observation conceptual-cell capacity differs")
     kinds, clocks = buffers["kinds"], buffers["clocks"]
     _require(kinds[0] == 0 and kinds[-1] == 5 and np.count_nonzero(kinds == 0) == 1
              and np.count_nonzero(kinds == 5) == 1

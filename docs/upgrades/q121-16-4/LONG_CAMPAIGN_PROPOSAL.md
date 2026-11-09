@@ -1,6 +1,11 @@
 # Q121-16.4 Next Long-Campaign Admission Proposal
 
-Status: PROPOSED_NOT_ADMITTED. This is not a financial launch grant.
+Status: OWNER_APPROVED_CONDITIONAL_ON_PREFLIGHT (9 November 2026).
+The owner approves preparation and at most nine fresh sessions **only after**
+source/output/accounting gates pass. [Machine admission](long_campaign_admission.json)
+records the separate budget; this is not permission to bypass a gate or rerun
+the four completed controls. Earlier prospective wording below is historical;
+implementation, gate receipts and campaign results remain to be produced.
 Read [measured pilot](PILOT_REPORT.md) and [prospective recipes](CAMPAIGN_PROTOCOL.md).
 The later[source/capacity preflight](CAMPAIGN_SOURCE_READINESS.md) fixes the
 opening funding reference using existing2021preload. The separately approved
@@ -44,7 +49,8 @@ simple5%Actual/365 with explicit daily accrual, repaid after the last exit, not
 an unregistered overlapping weekly borrow. Idle-credit interest is reported
 separately from trading edge. Keep20,000net initial capital,2,000entry budget,
 gross IM100%/MM5%, fees0.0004 and disclosed modeled execution/rules/credit.
-This full-period loan extension must be approved before execution.
+This full-period loan extension is now owner-approved, conditional on the
+registered preflight; no financial execution has yet occurred under this grant.
 
 Nine newly budgeted sessions maximum: three family/generic pairs plus one
 fee0.0008 family control per recipe. Keep the16-session pilot ledger intact;
@@ -87,7 +93,8 @@ Scratch<=256MiB, newly proposed retained16.4<=128MiB (target<=96MiB through
 verified lossless sharing/compression), incremental peak forecast512MiB,
 available RAM>=512MiB and free disk>=5GiB **plus** the forecast. This supersedes
 the earlier unapproved96MiBproposal, not the current64MiBshort-control authority
-or any inherited16.3exception. Neither128MiBnor long finance is approved yet.
+or any inherited16.3exception. The owner now approves128MiBand the conditional
+long recipe; original64MiBshort-control and historical receipts stay unchanged.
 
 The old104weeklinear screen suggested roughly41MiB for nine compressed numeric
 packets before headers/requests. It is historical,not a current bound;retained

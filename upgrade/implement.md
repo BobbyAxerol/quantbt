@@ -44104,6 +44104,27 @@ header26,826->2,309. This is not writer/decoder qualification or a longsizebound
 0newnative/tests/HTTP/build/optimizer,0.086634seconds,19,845,120bytesRSS;
 originalpacketsunchanged,registeredrootsabsent,30,044,160retainedbytesbelow64MiB.
 The pending owner question still governs implementation/longlaunch;16.4OPEN.
+**Owner-approved conditional successor (9 November 2026):** the owner approves
+consumerV2/losslesswriter/serialrunner preparation and,only after the registered
+source/output/accounting gatesPASS,at most9fresh ETH2022..2023funding/basis/
+financed-carrysessions. [Machine grant](../docs/upgrades/q121-16-4/long_campaign_admission.json)
+keeps decision+1ms/action01:00,single1000loan/5000credit/simple5%Actual365,
+one worker/thread,RSS2GiB,600seconds/session/3600aggregate,scratch256MiB,
+entirephase retained128MiB(target96),diskreserve5GiB+512MiB/RAMavailable512MiB.
+No accounting/tolerancechange,truncation,retry/build/HTTP/optimizer/CI/release
+or16.5activation. Four old controls are reused cold,not rerun. New immutable
+receipts use`.maturin/q121-16-4/attempt-001/long-campaign/`;scratchinventory is
+exactnativeV2import plus`long-campaign-pytest`,with host cleanup at tranche exit.
+Implementation has started;no new campaign is claimed complete or admitted to
+launch until actual gatesPASS. Existing goal/scope remains unchanged.
+**Conditional successor preflight PASS:**331purecases pass in7.25seconds;
+guard8.778seconds/253,456,384bytespeakRSS. Coldpreflight27.436seconds/
+310,689,792bytes verifiesall4,402oldobservations,completebuffers/headers/
+request/policy/oracleequalitywithoutnativecontrolrerun. New103slot+1mscalendar,
+78archivesand6distinctrecipe/feerequestsaresealedinsource-boundlongadmission.
+Retained33,599,488bytes;88MiBblobceilingplus8MiBlogheadroomfits128MiBgrant,
+notaguaranteeofrealizedcompression. Exactwheelrestorationandninefinancial
+runsstillpending;no newnative/build/HTTP/optimizer,whole16.4OPEN.
 **Goal:** exercise required families as complete researcher-like campaigns,
 not only tiny goldens, with observed market inputs and disclosed model assumptions.
 **Entry / Dependencies:**16.1/16.2;16.3 when a pilot uses WFO; qualified data
