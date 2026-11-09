@@ -1,6 +1,8 @@
 # Q121-16.4 Next Long-Campaign Admission Proposal
 
 Status: OWNER_APPROVED_CONDITIONAL_ON_PREFLIGHT (9 November 2026).
+Current result: [9/9accounting and cold parity PASS](LONG_CAMPAIGN_REPORT.md),
+with basis/carry activity INSUFFICIENT. This tranche is complete;whole16.4OPEN.
 The owner approves preparation and at most nine fresh sessions **only after**
 source/output/accounting gates pass. [Machine admission](long_campaign_admission.json)
 records the separate budget; this is not permission to bypass a gate or rerun

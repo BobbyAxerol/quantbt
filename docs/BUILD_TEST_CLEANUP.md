@@ -7,7 +7,16 @@ failed runs. It is not a financial, empirical, remote or release certificate.
 The [unified plan](../upgrade/implement.md#mandatory-buildtest-cleanup-gate) and
 [workspace rules](../AGENTS.md#build-and-test-cleanup) govern this procedure.
 
-Latest traded-financing controls:
+Latest long-campaign cleanup:
+[Q121-16.4 cleanup](maintenance/Q121_16_4_LONG_CAMPAIGN_CLEANUP.md) checks
+173hostPIDs/6,852protected files,0busy/mismatch;removes only the registered
+inactive V2import/long-pytest roots and observes6,926,336bytes recovery. Retained
+57,298,944bytes is below96MiBtarget/128MiBceiling. All9longaccounts and cold
+readback PASS;basis/carry activity has only8closedepisodes,so no activity or
+whole-family promotion. Exactwheels/raw/pilot/controls/all evidence/envs stay.
+Native staging needs exact restoration;no service/CI/release action occurs.
+
+Earlier traded-financing controls:
 [Q121-16.4 cleanup](maintenance/Q121_16_4_TRADED_FINANCING_CLEANUP.md) verifies
 176hostPIDs/6,687protectedfiles,0busy/mismatch,removes only the two registered
 inactive import/test roots and observes6,090,752bytes recovery. Retained28.613MiB

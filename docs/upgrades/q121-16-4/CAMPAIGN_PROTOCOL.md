@@ -1,6 +1,9 @@
 # Q121-16.4 Public Campaign Protocol Draft
 
-Status: LONG_CAMPAIGNS_PROPOSED_NOT_ADMITTED / BOUNDED_PILOT_ACCOUNTING_PASS.
+Status: FUNDING_BASIS_FINANCED_LONG_TRANCHE_COMPLETE / OTHER_FAMILIES_ADMISSION_OPEN.
+Current [nine-run report](LONG_CAMPAIGN_REPORT.md) preserves partial activity
+support and remaining families;prospective wording below is historical,not a
+claim that the remaining financial recipes were executed or admitted.
 Current[finite pilot](PILOT_REPORT.md) completes16native sessions. All statements
 below about unexecuted finance describe the original prospective entry, not the
 current pilot status. The[next long tranche](LONG_CAMPAIGN_PROPOSAL.md) still

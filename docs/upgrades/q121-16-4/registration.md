@@ -1,6 +1,9 @@
 # Q121-16.4 Economic Campaign Admission
 
-Status: OWNER_APPROVED / SOURCE_READBACK_PASS / BOUNDED_PILOT_ACCOUNTING_PASS.
+Status: OWNER_APPROVED / SOURCE_READBACK_PASS / NINE_LONG_ACCOUNTING_RUNS_PASS / PHASE_OPEN.
+Current [long-campaign report](LONG_CAMPAIGN_REPORT.md) separates accounting/parity
+from basis/carry activity shortfalls and outstanding family admission. This is
+not whole16.4or observed/calibrated-profile certification.
 Financial execution:original16finite sessions plus4separately approved traded
 controls complete; long campaigns NOT_ADMITTED.
 Current narrow successor:[observation budget V2](OBSERVATION_BUDGET_V2_REPORT.md)

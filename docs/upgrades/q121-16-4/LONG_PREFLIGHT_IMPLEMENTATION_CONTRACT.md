@@ -1,6 +1,9 @@
 # Long-Campaign Preflight: Source Contract And Output Feasibility
 
-Status: **SOURCE_OUTPUT_ACCOUNTING_PREFLIGHT_PASS / EXACT_RESTORE_AND_LONG_RUNS_PENDING**.
+Status: **SOURCE_OUTPUT_ACCOUNTING_PREFLIGHT_PASS / NINE_LONG_RUNS_AND_COLD_READBACK_PASS**.
+Current [long result](LONG_CAMPAIGN_REPORT.md) retains the activity shortfall and
+whole16.4scope. Earlier prospective sections below remain historical contracts;
+they do not override the actual source-specific receipts.
 This is an implementation checklist within Q121-16.4, not another phase, changed
 economic recipe, live runner, qualified writer or authorization for nine runs.
 The owner approved the [conditional long proposal](LONG_CAMPAIGN_PROPOSAL.md);

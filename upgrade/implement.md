@@ -43147,7 +43147,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.1](#q121-16-1) |01..16;16-W01/W04/W05 |153records reconciled to direct slices or specific downstream gates;47lock successors; optional fixtures; current projection |LOCAL_SCOPE_COMPLETE / OWNER_REVIEW_READY |
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
-| [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | BOUNDED_DISCOVERY_COMPLETE / CAMPAIGN_ADMISSION_OPEN |
+| [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | NINE_LONG_ACCOUNTING_AND_PARITY_PASS / ACTIVITY_PARTIAL / OTHER_FAMILIES_OPEN |
 | [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
@@ -43868,7 +43868,7 @@ prospective recipe/data admission;16.5/16.6still wait sequentially.
 <a id="q121-16-4"></a>
 #### Phase Q121-16.4 - Economic Family Campaigns And Public Alpha Real-Market Acceptance
 
-**Status:** SOURCE_READBACK_PASS / BOUNDED_PILOT_ACCOUNTING_PASS / LONG_CAMPAIGNS_NOT_ADMITTED / PHASE_OPEN.
+**Status:** SOURCE_READBACK_PASS / NINE_LONG_ACCOUNTING_AND_PARITY_PASS / ACTIVITY_PARTIAL / OTHER_FAMILIES_OPEN.
 **Current registration:** [scope/architecture/admission/cleanup](../docs/upgrades/q121-16-4/registration.md),
 [retained-data inventory](../docs/upgrades/q121-16-4/data_intake.json) and
 [74-card acceptance intake](../docs/upgrades/q121-16-4/acceptance_intake.json).
@@ -44125,6 +44125,28 @@ request/policy/oracleequalitywithoutnativecontrolrerun. New103slot+1mscalendar,
 Retained33,599,488bytes;88MiBblobceilingplus8MiBlogheadroomfits128MiBgrant,
 notaguaranteeofrealizedcompression. Exactwheelrestorationandninefinancial
 runsstillpending;no newnative/build/HTTP/optimizer,whole16.4OPEN.
+**Nine-run successor outcome:**[complete report](../docs/upgrades/q121-16-4/LONG_CAMPAIGN_REPORT.md)
+records9/9freshcontinuousnativeaccounts,577,899originalobservations,
+maxNAVerror7.275957614183426e-12USDT(unchanged1e-8tolerance),exactinteger
+cash/fee/funding/debt/interestand3fullfamily/genericbuffer/policypairs.
+All3double-ratecontrolsretainidenticalfills;per-fillhalf-evenroundingand
+incrementalfee/cash/NAVidentitiesmatch,nottwicealready-roundedfeeamounts.
+FundingbaseNAV18,963.32031929/179fills/75closedepisodes/2,184exposedboundaries;
+residual-0.0280ETHremains. BasisNAV20,015.16376771/44fills/8closedepisodes/
+315boundaries. FinancedNAV19,916.39664541withidenticaltradingplus98.76712230
+interest;terminaldebt0. Basis/carry8<20closedepisodeskeepsactivityINSUFFICIENT,
+notaccountingFAILorforcedpositivegate. New103scheduledslotsarenot103trades.
+Financialwrapper175.145seconds/publicsimulatecalls23.814seconds,preparedsource
+once0.907seconds;finalcoldreadback146.019seconds/1,028pins. PeakownedRSS
+853,385,216bytes,scratch6,905,856bytes. Sevenregisteredcommands throughcleanup
+total364.866seconds,allPASS. Ninecompletepackets259,219,764rawcomponentbytes
+share16,457,961uniqueencodedbytes/28blobswithoutdroppingrequestedoutput.
+Terminal[cleanup](../docs/maintenance/Q121_16_4_LONG_CAMPAIGN_CLEANUP.md)checks
+173hostPIDs/6,852protectedfiles,0busy/mismatch;onlyregisteredV2import/testroots
+removed,6,926,336bytesrecovered,57,298,944retainedbytesbelow96/128MiB.
+Exactartifacts/raw/oldpilot/fourcontrols/allevidence/envsstay;no build/HTTP/
+optimizer/ML/CI/push/release. Tranchecomplete,notwhole16.4:otherfamilycampaigns,
+supportdispositionandowner-reviewedBLOCKEDtargetsstillgovern16.5entry.
 **Goal:** exercise required families as complete researcher-like campaigns,
 not only tiny goldens, with observed market inputs and disclosed model assumptions.
 **Entry / Dependencies:**16.1/16.2;16.3 when a pilot uses WFO; qualified data
