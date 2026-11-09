@@ -1,6 +1,10 @@
 # Q121-16.4 Initial Financial Pilot Admission
 
-Status: OWNER_APPROVED_NOT_YET_EXECUTED.
+Status: OWNER_APPROVED_FINITE_PILOT_EXECUTED_ACCOUNTING_PASS.
+
+Current outcome:[sixteen-session report](PILOT_REPORT.md). The original grant
+below and machine budget are unchanged. Full long campaigns remain separately
+unadmitted; this status is not whole16.4PASS.
 
 On 9 November 2026 the owner approves this finite pilot and its accounting gate,
 and separately accepts keeping unsupported option/receipt targets BLOCKED while

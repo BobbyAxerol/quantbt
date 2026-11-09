@@ -43868,7 +43868,7 @@ prospective recipe/data admission;16.5/16.6still wait sequentially.
 <a id="q121-16-4"></a>
 #### Phase Q121-16.4 - Economic Family Campaigns And Public Alpha Real-Market Acceptance
 
-**Status:** SOURCE_READBACK_PASS / OWNER_APPROVED_BOUNDED_PILOT / FINANCIAL_QUALIFICATION_IN_PROGRESS.
+**Status:** SOURCE_READBACK_PASS / BOUNDED_PILOT_ACCOUNTING_PASS / LONG_CAMPAIGNS_NOT_ADMITTED / PHASE_OPEN.
 **Current registration:** [scope/architecture/admission/cleanup](../docs/upgrades/q121-16-4/registration.md),
 [retained-data inventory](../docs/upgrades/q121-16-4/data_intake.json) and
 [74-card acceptance intake](../docs/upgrades/q121-16-4/acceptance_intake.json).
@@ -43952,6 +43952,29 @@ Unsupported option lifecycle/third pre-change cycle and real receipt-history
 targets are OWNER_REVIEWED_BLOCKED,not full-guide PASS;continue families with
 adequate source inputs without substituting semantics or implementing an engine
 extension.16.5/16.6remain sequentially waiting and CI/release remain unauthorized.
+**Finite pilot outcome (9November2026):**[report](../docs/upgrades/q121-16-4/PILOT_REPORT.md)
+records16/18fresh native sessions,0native failures/retries,newHTTP/optimizer/build.
+Fourteen audit packets independently reconcile9,203snapshots; two requested
+score/compact histories add942matched snapshots,not separate fill-oracle claims.
+Nine comparisons cover five family/generic pairs,retention,feeidentity and an
+effective exit-price suffix mutation with identical strict-prefix decisions/NAV.
+Funding base ends20,352.90740737USDT(351.799848PnL+2.56658923funding−1.45902986fees);
+basis is inactive;unused1,000loan costs0.95890410interest,not leverage benefit.
+No outcome-driven week/recipe change. Current74distinct pure cases PASS;
+earlier packet-constructor failures remain retained. Timed session/policy/
+persistence totals0.815029seconds,excluding import/source preparation,not an
+isolated native benchmark. Long traded financing needs a combined debt-aware
+oracle;one weeklyroundtripdoes not meet30fill/20campaignsupport. The
+[next proposal](../docs/upgrades/q121-16-4/LONG_CAMPAIGN_PROPOSAL.md) requests
+separate two-year/loan/output admission;unusedpilot slots are not a new budget.
+Actual option/receipt blockers retain the owner-reviewed disposition;16.5/16.6
+and CI/release still wait. Terminal cleanup follows the
+[exact inventory](../docs/upgrades/q121-16-4/PILOT_CLOSEOUT_INVENTORY.md).
+Terminal[cleanup](../docs/maintenance/Q121_16_4_FINITE_PILOT_CLEANUP.md) checks
+146hostPIDs/6,452protected files,0mismatch/busy;only inactive pytest/native
+staging removed,5,857,280bytes recovered. Retained16.039MiB remains below64MiB;
+exact wheel/raw/evidence/envs preserved. New native sessions require exact
+restoration. Operational PASS does not close long-campaign/family scope.
 **Goal:** exercise required families as complete researcher-like campaigns,
 not only tiny goldens, with observed market inputs and disclosed model assumptions.
 **Entry / Dependencies:**16.1/16.2;16.3 when a pilot uses WFO; qualified data

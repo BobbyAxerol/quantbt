@@ -7,6 +7,14 @@ failed runs. It is not a financial, empirical, remote or release certificate.
 The [unified plan](../upgrade/implement.md#mandatory-buildtest-cleanup-gate) and
 [workspace rules](../AGENTS.md#build-and-test-cleanup) govern this procedure.
 
+Latest finite family pilot cleanup:
+[Q121-16.4](maintenance/Q121_16_4_FINITE_PILOT_CLEANUP.md) checks146host PIDs
+and6,452protected files with0mismatch/busy,removes only exact inactive pytest
+fixtures/native staging,and observes5,857,280bytes recovery. Exact source/data/
+artifacts and failed/passing evidence remain;retained16.039MiB is below64MiB.
+The16-session accounting pilot passes its bounded scope,not long campaigns or
+whole16.4. Native staging needs exact restoration before reuse.
+
 Latest local financial-WFO final closeout:
 [Q121-16.3 terminal cleanup](maintenance/Q121_16_3_FINAL_CLEANUP.md) follows all
 four completed public studies and cold readback/static gates. Queue cleanup

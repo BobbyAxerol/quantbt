@@ -1,7 +1,10 @@
 # Q121-16.4 Economic Campaign Admission
 
-Status: OWNER_APPROVED / SOURCE_READBACK_PASS / BOUNDED_PILOT_ADMITTED.
-Financial execution: NOT_STARTED / IMPLEMENTATION_AND_PREFLIGHT.
+Status: OWNER_APPROVED / SOURCE_READBACK_PASS / BOUNDED_PILOT_ACCOUNTING_PASS.
+Financial execution:16finite native sessions complete; long campaigns NOT_ADMITTED.
+Current[report](PILOT_REPORT.md) records independent accounting, parity, actual
+inactivity, bounded mutation and retained failures. The[long-campaign proposal](LONG_CAMPAIGN_PROPOSAL.md)
+requires a separate prospective admission; current phase remains open.
 Entry reviewed at commit `23138a96cda40e2ebff8839c62feade0b753016d` on branch
 `feat/v1.2.1-economics-apf`; core 1.2.1 / native 0.4.4 unchanged.
 Current handoff:16.3closes local scope in`feb2a5d`, with

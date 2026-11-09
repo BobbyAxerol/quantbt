@@ -119,7 +119,7 @@ def run(output):
             reconciliation=audit_loan(result,request,rejected=config["variant"]=="capacity_reject")
         else:
             reconciliation=audit(result,request,fee_rate=config["fee"])
-        rows.append(dict(key=intent["key"],native_seconds=receipt["seconds"],peak_rss_bytes=receipt["peak_rss_bytes"],
+        rows.append(dict(key=intent["key"],session_and_persist_seconds=receipt["seconds"],peak_rss_bytes=receipt["peak_rss_bytes"],
             fills=result.native.order_execution.original_fill_count,nav=result.native.nav,
             observations=len(result.observation_history.buffers["nav"]),reconciliation=reconciliation))
     comparisons=[]
@@ -160,7 +160,8 @@ def run(output):
     if peak>2*1024**3:raise AssertionError("cold readback RSS cap")
     record=dict(status="PASS_BOUNDED_FINITE_PILOT_READBACK",cases=rows,comparisons=comparisons,
         native_sessions_reused=len(rows),new_native_sessions=0,new_network_requests=0,optimizer_attempts=0,
-        original_financial_seconds=sum(r["native_seconds"] for r in rows),cold_seconds=time.monotonic()-started,
+        original_financial_seconds=sum(r["session_and_persist_seconds"] for r in rows),cold_seconds=time.monotonic()-started,
+        timing_scope="simulate/policy/packet_persistence; excludes interpreter/import/source preparation; not isolated kernel timing",
         cold_peak_rss_bytes=peak,pins=pins,
         limitations=["Inactive basis and financed basis have no traded hedge coverage in this week.",
             "No long campaign, observed execution/calibration or whole-phase certificate.",

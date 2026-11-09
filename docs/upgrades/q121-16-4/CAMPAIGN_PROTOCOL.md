@@ -1,6 +1,10 @@
 # Q121-16.4 Public Campaign Protocol Draft
 
-Status: PROPOSED_NOT_FINANCIALLY_ADMITTED.
+Status: LONG_CAMPAIGNS_PROPOSED_NOT_ADMITTED / BOUNDED_PILOT_ACCOUNTING_PASS.
+Current[finite pilot](PILOT_REPORT.md) completes16native sessions. All statements
+below about unexecuted finance describe the original prospective entry, not the
+current pilot status. The[next long tranche](LONG_CAMPAIGN_PROPOSAL.md) still
+requires admission; no full-family certificate follows from the fixed week.
 Current source findings:[readback](COLLECTION_READBACK_REPORT.md) supersedes
 source-feasibility assumptions below,not approved recipe semantics. March/June
 calendar overlap is unavailable; September/October/November alternatives need
@@ -10,7 +14,7 @@ core direct-cash profile,and Januarycall2500has no prices. The
 financial execution is authorized by a successful source collection alone.
 Read with[registration](registration.md),[collection proposal](COLLECTION_PROPOSAL.md)
 and[authoritative plan](../../../upgrade/implement.md#q121-16-4).
-No new financial execution or optimizer has run in16.4. These recipes are
+At the original draft no new finance/optimizer had run in16.4. These recipes are
 prospective test strategies, not investment recommendations or private alphas.
 
 ## Shared Measurement And Execution Rules
