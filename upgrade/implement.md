@@ -43868,6 +43868,12 @@ prospective recipe/data admission;16.5/16.6still wait sequentially.
 **Current registration:** [scope/architecture/admission/cleanup](../docs/upgrades/q121-16-4/registration.md),
 [retained-data inventory](../docs/upgrades/q121-16-4/data_intake.json) and
 [74-card acceptance intake](../docs/upgrades/q121-16-4/acceptance_intake.json).
+**Current entry:**16.3is locally closed in`feb2a5d`. The
+[initial discovery plan](../docs/upgrades/q121-16-4/discovery_plan.json) freezes
+17public GET objects, no automatic redirects/retries/credentials, within the
+owner's32request/16MiBaggregate cap. Actual network/sample/schema/coverage
+qualification is not yet run. Financial recipes and wider collection still need
+prospective admission; no existing TA/Carry optimizer is repeated.
 **Goal:** exercise required families as complete researcher-like campaigns,
 not only tiny goldens, with observed market inputs and disclosed model assumptions.
 **Entry / Dependencies:**16.1/16.2;16.3 when a pilot uses WFO; qualified data

@@ -1,9 +1,14 @@
 # Q121-16.4 Economic Campaign Admission
 
-Status: OWNER_APPROVED / READ_ONLY_PREPARATION_IN_PROGRESS.
-Financial execution: NOT_STARTED / WAIT_Q121_16_3_CLOSEOUT_AND_RECIPE_ADMISSION.
+Status: OWNER_APPROVED / PREDECESSOR_CLOSED / DISCOVERY_ADMISSION.
+Financial execution: NOT_STARTED / WAIT_RECIPE_AND_DATA_ADMISSION.
 Entry reviewed at commit `23138a96cda40e2ebff8839c62feade0b753016d` on branch
 `feat/v1.2.1-economics-apf`; core 1.2.1 / native 0.4.4 unchanged.
+Current handoff:16.3closes local scope in`feb2a5d`, with
+[source/studies/accounting/support/cleanup disposition](../q121-16-3/phase_report.md).
+The [frozen initial probe plan](discovery_plan.json) registers17public GET
+objects under the approved32request/16MiBtotal ceiling. Network has not yet
+run. Older inventory/source counts below describe their original readback.
 
 ## Authority And Dependencies
 
@@ -151,8 +156,10 @@ Two retained legacy ETH/BTC price CSVs each have 37,968 hourly rows with no
 non-hourly transition or invalid OHLC row. This does not certify their absent
 historical instrument/rate/rule/profile fields for a new campaign.
 
-All 1,648 Q121-16.3 frozen source members still match. New phase docs and the
-plan are outside those pins. No test, financial account, model fit, optimizer,
+At the original inventory, all1,648then-frozen16.3source members matched.
+The final16.3qualification uses1,656members and remains a distinct source-bound
+receipt, not a rewrite of that snapshot. New phase docs and the plan are outside
+those pins. No test, financial account, model fit, optimizer,
 network call or build ran for this registration. It is not whole-phase PASS,
 observed integration, calibration or a release certificate.
 
