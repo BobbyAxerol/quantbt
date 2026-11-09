@@ -53,6 +53,14 @@ the account, applied params, clocks and full denominator remain visible.
 No undefined origin supplies a valid Ridge training label or valid R/Q pair.
 Default raise and invalid/accounting/bankruptcy failures are not waived.
 
+Legacy IS-search trial scalars are a separate compatibility surface:
+`mean_oos_sharpe=0` means OOS was not evaluated, as already documented in the
+[metric validity map](../../meta_selection/SOURCE_AND_SEAM_MAP.md#metric-validity-and-activity).
+It is not a realized zero. Read actual outer OOS/decay from the fold-selection
+table or selected-record `selection_metadata`; permitted undefined values are
+null there. The inspected reducer/visualization consumers preserve this stage
+distinction; this readback found no fabricated financial training label.
+
 The fixed real controls add six original account executions and zero optimizer
 attempts: origin0 has12 fills and maximum independent daily NAV error
 `3.637978807091713e-12`; origin8 has30 flat daily observations, no fills and
