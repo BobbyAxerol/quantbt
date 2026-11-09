@@ -7,6 +7,16 @@ implements the separately approved input extension and local native qualificatio
 functional/regression/static/readback and terminal cleanup PASS. V1/defaults/identities stay unchanged,
 output schema remains1. This does not reset the18sessionpilot or admit long
 campaigns; older statements below record their original source/pilot stage.
+Prospective[source envelope](CAPTURE_ENVELOPE_SOURCE_REVIEW.md) now separates
+clock-cap output bounds from completion/retention support. It proposes a
+180,732snapshot/1,265,124cell successful-run bound under M180,000/no Capital,
+not an actual event count or launch grant. A single raw numeric history can
+reach73.080MiB,so the old compression forecast is not a96MiBguarantee.
+The owner approved the[four traded-financing controls](TRADED_FINANCING_CONTROL_PROPOSAL.md):
+two conformance fixtures x twofacades,not a rerun/relabel of the inactive basis
+pilot; [machine grant](traded_financing_admission.json) records separate limits.
+The new long signal decision is approved at+1ms,still01:00action;old+1nsreceipts
+remain unchanged. This is not a grant for the nine long campaigns or16.5.
 Current[report](PILOT_REPORT.md) records independent accounting, parity, actual
 inactivity, bounded mutation and retained failures. The[long-campaign proposal](LONG_CAMPAIGN_PROPOSAL.md)
 requires a separate prospective admission; current phase remains open.

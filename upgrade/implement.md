@@ -44041,6 +44041,34 @@ Finalsuccessor`observation-v2-final-v2.json`records15PASScommands/1,081.048secon
 2,895distinctPythoncases/503Rustcases;157hostPIDs/6,608protectedfiles,0mismatch/
 busy,6,152,192additionalbytesrecovered;allregisteredrootsabsent,27,553,792bytes
 finalretainedbelow64MiB. Existingpilot16/18andpendinglonggrantremainunchanged.
+**Prospective post-V2source/admission review:**
+[capture envelope](../docs/upgrades/q121-16-4/CAPTURE_ENVELOPE_SOURCE_REVIEW.md)
+derivesS<=M+C+G+2from cumulative clock entries and observation callsites.
+ProposedM180,000/C0/G730gives180,732snapshots/1,265,124cells,conditional on
+successful complete clock dispatch;not proof of clock capacity or actualwork.
+Raw numeric historybound424*S+32is76,630,400bytes;extra order/package/header
+outputs and compression are separate. Current26.28MiBretained invalidates use
+of the old13MiBfootprint as a newforecast. No96MiBguarantee is claimed.
+The[next bounded control proposal](../docs/upgrades/q121-16-4/TRADED_FINANCING_CONTROL_PROPOSAL.md)
+requests4freshnativeconformance runs(two prescribed fixtures x family/generic),
+loan+spot/perp actualfeedback and adverse residual hedge/500repaymentbudget;
+forcedentry is explicitly not the inactive basis alpha or economic promotion.
+One worker/thread,RSS2GiB,120seconds/command,900seconds aggregate,scratch64MiB,
+entirephase retained64MiB,5GiBreserve+32MiBforecast,no HTTP/build/optimizer/
+autoretry/CI/release. The owner approves exactly these4controls in the separate
+[machine grant](../docs/upgrades/q121-16-4/traded_financing_admission.json),not unusedpilot authority.
+The owner also approves newlongsignaldecision+1mswith01:00action,without
+rewriting oldmachineinputs/receipts or admitting the nine longcampaigns.
+Originalgoal/fullfamilycoverage remains unchanged;
+16.5/16.6wait for predecessor/protocol gates.
+**Four-control admission implementation:** focused intent/request, serial guard,
+lossless packet/cold readback and exact-root cleanup tools are added without
+core/alpha/pilot modification. Pure targeted gate passes67cases in2.96seconds;
+guarded whole command4.481seconds/228,597,760bytesRSS. Exact V2staging restoration
+passes0.412seconds with unchanged source/artifact. No native control has run at
+this checkpoint; originalpilot16/18and all historical receipts remain intact.
+Immutable command receipts live under
+`.maturin/q121-16-4/attempt-001/traded-financing/commands/`.
 **Goal:** exercise required families as complete researcher-like campaigns,
 not only tiny goldens, with observed market inputs and disclosed model assumptions.
 **Entry / Dependencies:**16.1/16.2;16.3 when a pilot uses WFO; qualified data

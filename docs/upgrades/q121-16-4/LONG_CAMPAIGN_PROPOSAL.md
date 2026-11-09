@@ -3,15 +3,21 @@
 Status: PROPOSED_NOT_ADMITTED. This is not a financial launch grant.
 Read [measured pilot](PILOT_REPORT.md) and [prospective recipes](CAMPAIGN_PROTOCOL.md).
 The later[source/capacity preflight](CAMPAIGN_SOURCE_READINESS.md) fixes the
-opening funding reference using existing2021preload,but complete-event capture
-still needs an exact bound/review against the public100,000snapshot ceiling.
-Approval of budget alone cannot waive that gate or authorize a cap change.
+opening funding reference using existing2021preload. The separately approved
+[V2 local extension](OBSERVATION_BUDGET_V2_REPORT.md) is now qualified:200,000
+snapshots/2,000,000cells,withV1/default/identityunchanged. Its exact new artifact
+is retained and native staging has been cleaned. This does not grant finance,
+approve this long recipe/budget,or prove the proposed event path completes.
 The[new combined/capture review](COMBINED_ORACLE_AND_CAPTURE_REVIEW.md) gives a
-source-cited conditional lower bound100,913,not just a linear warning. A narrow
-versioned observation-budget extension is proposed for separate approval;do
-not launch or silently change the existing collector contract. Combined oracle
-unit goldens pass,but native traded-loan acceptance still needs a new admitted
-control before long finance.
+source-cited conditional lower bound100,913,not just a linear warning. That
+historical V1capacityfinding remains unchanged. The current
+[capture/source envelope](CAPTURE_ENVELOPE_SOURCE_REVIEW.md) proposes180,000
+cumulative events in both carry/order components,730grids and no Capital flows:
+successful dispatch then needs at most180,732snapshots/1,265,124cells. This is
+an output upper bound,not proof the clock will complete inside its own cap.
+Combined oracle unit goldens pass,but native traded-loan policy acceptance
+still needs the separately approved[four short controls](TRADED_FINANCING_CONTROL_PROPOSAL.md)
+before long finance. No completed pilot or optimizer is rerun for admission.
 
 ## Recommended Next Tranche
 
@@ -21,6 +27,10 @@ Use continuous native accounts over2022-01-01..2024-01-01, first decision
 3January2022, last new entry18December2023, last scheduled exit25December2023.
 Thus103 complete scheduled weekly slots are possible, not104 forced closed
 campaigns. Actual fills/activity/rejections/residuals determine measured support.
+The owner approved the new long decision at00:00+1ms,still executing01:00;
+eligible rates/closes follow that declared cutoff. This resolves the prospective
+wording conflict,not the separate long-run budget/recipe admission, and is not
+applied retrospectively to the old machinepilot's+1nsclock or its receipts.
 
 Funding exits previous exposure before any next entry at a shared action time.
 Basis sells actual spot before reducing its actual hedge; a residual prevents
@@ -54,7 +64,7 @@ do not reset its18-session ceiling or retry a failed long run automatically.
    compressed canonical requests, deduplicate byte-identical inputs across
    facades. Keep request/source hashes and independent cold reconstruction;
    compression is not permission to drop requested accounting observations.
-5. Terminal pilot cleanup and exact native-wheel restoration before new import.
+5. Terminal pilot cleanup and exact qualified V2-wheel restoration before import.
    One worker/thread, no new environment or unchanged-Rust rebuild.
 
 ## Proposed Resource Ceiling, Not An ETA
@@ -65,12 +75,15 @@ Scratch<=256MiB, retained16.4<=96MiB, incremental peak forecast512MiB,
 available RAM>=512MiB and free disk>=5GiB **plus** the forecast. The96MiB
 retention is a new requested ceiling, not an inherited16.3 exception.
 
-Pilot packets scaled to104weeks imply roughly41MiB for nine compressed numeric
-packets before headers/requests and existing13MiB. That estimate is not a bound:
+The old104weeklinear screen suggested roughly41MiB for nine compressed numeric
+packets before headers/requests. It is historical,not a current bound;current
+retained evidence is already about26.28MiB,not13MiB. Active finance is unmeasured:
 active basis/financing have more orders/events than the inactive pilot. Require
-a source-only exact event/output count and revise admission before launch if
+the source/output envelope and active packet measurement,and revise admission if
 the96MiB ceiling cannot safely hold the complete witnesses. Do not generate
 large repeated uncompressed per-bar JSON merely because disk is available.
+One worst-case raw history under the proposed event cap is73.080MiBbefore all
+other arrays/headers;compression and multi-run retention are not yet certified.
 
 The short pilot measures cost but does not establish two-year throughput. This
 one-hour queue is a conservative execution **cap**, not a completion promise.
