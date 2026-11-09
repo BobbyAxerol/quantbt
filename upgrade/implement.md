@@ -44382,6 +44382,43 @@ retained87224320Bbelow128MiB,disk13870841856Bfree.154.191790/1200sthrough
 cleanup03;finalmetadataextra.Noaccountretry/build/HTTP/optimizer/CI/push/release.
 BoundedStage2pilotclosed;calendar/sharedcompositionandotherparent16.4source/
 lifecycle/activitygatesremainOPEN,16.5/16.6sequentiallywaiting,separateapproval.
+**Stage3 owner approval (9 November 2026 UTC):** the owner approves
+[calendar/shared-account contract and pure admission](../docs/upgrades/q121-16-4/STAGE3_PURE_PROPOSAL.md)
+and [machine budget](../docs/upgrades/q121-16-4/stage3_pure_admission.json).
+Calendar uses actual September/December ETH-USDC dated identities, lot0.001ETH,
+multiplier1, pre-expiry only; separate synthetic lifecycle goldens cannot certify
+missing historical fixing/publication/payment clocks or three quarterly cycles.
+Use existing meaningful native primary package + explicit fresh risk updates;
+received actual primary fills govern hedge/unwind. Product-risk V1 guard stays.
+Shared composition is one newly run account with fixed ETH/BTC priority, net
+capital20000USDT including0.5ETH/500USDT principal, finite per-policy2000 budget,
+modeled interest, shared reservations and adverse cash/depth/cancel-pending.
+No summed standalone equity, new credit, hidden flatten or debt erasure.
+1worker/thread,600saggregate,RSS2GiB,scratch64MiB,whole16.4retained128MiB,
+incrementalforecast16MiB,disk5GiB+512MiB,RAM512MiB. Preserve all prior receipts;
+[exact cleanup inventory](../docs/upgrades/q121-16-4/STAGE3_PURE_INVENTORY.md)
+and host owner/hash readback are mandatory. Code/pure gates only: zero native
+imports/sessions/restores/build/HTTP/optimizer/CI/push/release/16.5. Actual
+financial pilots require separate approval after pure source/request/oracle/
+packet gates; no full16.4or guide PASS is inferred.
+**Stage3 code/pure current closeout (9 November 2026 UTC):**
+[report](../docs/upgrades/q121-16-4/STAGE3_PURE_REPORT.md) records185distinct
+current-source tests PASS without skips/errors;fourcomplete calendar/shared
+request/spec/policyseals,twohandpacketroundtripsandindependentexactarithmetic
+PASS.Prefixrow/hashmutations,actualreceivedhedge/unwind,sharednetcapital/debt/
+reservation/cancel-pending,freshownershipandfail-stickyzero-nativeboundary
+arechecked.Existingpackageprimarynowdeclaresnative locus explicitly;first
+draftclient-locusreceiptsretained,nofinanceexecuted.Core/Rust781files/exact
+wheelunchanged;generatedegg-infopinsseparate.Noactual-output/observed/edge
+claimfrompurefixtures.Calendarstillpre-expirywith66commoneligiblehours;
+missinghistoricalfixing/paymentclocks/threecyclesremainexplicit.
+[Cleanup/readback](../docs/maintenance/Q121_16_4_STAGE3_PURE_CLEANUP.md) checks
+174hostPIDs/4357pins,0busy/mismatch,+815104observedfreebytes;171PIDs/4359pins
+atcoldreadback,scratch0,retained90456064Bbelow128MiB.Cost24.944617s/600through
+readbackincludingfirstsourcepair;finalmetadataextracharged.Alloldfinancial
+ledgers,failures,data,source/artifactsstay.0nativeimports/sessions/restores/
+build/HTTP/optimizer/CI/push/release.Nextgateisseparateactual-outputconsumer/
+oracle/restoreandatmost8pilotapproval;16.4OPEN,16.5/16.6waiting.
 **Goal:** exercise required families as complete researcher-like campaigns,
 not only tiny goldens, with observed market inputs and disclosed model assumptions.
 **Entry / Dependencies:**16.1/16.2;16.3 when a pilot uses WFO; qualified data

@@ -22,6 +22,9 @@ ADMISSION=ROOT/"docs/upgrades/q121-16-4/stage2_pure_admission.json"
 PROPOSAL=ROOT/"docs/upgrades/q121-16-4/STAGE2_PURE_PROPOSAL.md"
 INVENTORY=ROOT/"docs/upgrades/q121-16-4/STAGE2_PURE_INVENTORY.md"
 ROLES=("tests","preflight")
+CHILD_MODULE="tools.q121_runtime.stage2164_pure"
+OWNER_ENV="Q121_STAGE2_PURE_OWNER"
+PREFLIGHT_PASS="PASS_STAGE2_PURE_REQUEST_SOURCE_ORACLE_PACKET"
 LIMITS=dict(maximum_total_seconds=600,maximum_workers=1,numeric_threads=1,
     maximum_rss_bytes=2*1024**3,maximum_scratch_bytes=64*1024**2,
     maximum_entire_phase_retained_bytes=128*1024**2,incremental_retained_forecast_bytes=16*1024**2)
@@ -131,11 +134,12 @@ def resources(grant,forecast=False):
 def environment():
     env={k:v for k,v in os.environ.items() if not k.startswith(("PYTHON","PYTEST_","Q121_","QUANTBT_"))}
     env.update(PYTHONPATH=str(ROOT/"src"),PYTHONDONTWRITEBYTECODE="1",PYTHONNOUSERSITE="1",
-        PYTEST_DISABLE_PLUGIN_AUTOLOAD="1",Q121_STAGE2_PURE_OWNER="APPROVED_SERIAL_GUARD",
+        PYTEST_DISABLE_PLUGIN_AUTOLOAD="1",
         TMPDIR=str(SCRATCH),TMP=str(SCRATCH),TEMP=str(SCRATCH),NUMBA_CACHE_DIR=str(SCRATCH/"numba"),
         MPLCONFIGDIR=str(SCRATCH/"matplotlib"),HYPOTHESIS_STORAGE_DIRECTORY=str(SCRATCH/"hypothesis"))
     env.update({k:"1" for k in ("OMP_NUM_THREADS","OMP_THREAD_LIMIT","OPENBLAS_NUM_THREADS","MKL_NUM_THREADS",
         "NUMBA_NUM_THREADS","NUMEXPR_NUM_THREADS","ARROW_NUM_THREADS","RAYON_NUM_THREADS","RUST_TEST_THREADS")})
+    env[OWNER_ENV]="APPROVED_SERIAL_GUARD"
     return env
 
 
@@ -148,7 +152,7 @@ def verify_output(role,out):
         suites=list(ET.parse(out/name).getroot().iter('testsuite'))
         if not suites or sum(int(s.get('tests','0')) for s in suites)==0 or any(int(s.get(k,'0')) for s in suites for k in ('failures','errors','skipped')):
             raise ValueError("all pure tests must actually pass without skips")
-    elif shared.read_json(out/name).get('status')!='PASS_STAGE2_PURE_REQUEST_SOURCE_ORACLE_PACKET':
+    elif shared.read_json(out/name).get('status')!=PREFLIGHT_PASS:
         raise ValueError("pure request gate did not pass")
     return {n:q.digest(shared.safe_path(out/n)) for n in ('boundary.json',name)}
 
@@ -166,7 +170,7 @@ def run(args,lock_fd):
         if r['status']!='PASS' or shared.read_json(p/'source-pins.json')!=pins or verify_output('tests',p)!=r.get('outputs'):
             raise ValueError("latest same-source tests required, not an older green run")
     out=LANE/'commands'/args.name;shared.safe_path(out).mkdir(parents=True,exist_ok=False)
-    command=[shared.PYTHON,'-B','-s','-m','tools.q121_runtime.stage2164_pure','--entry',str(out/'entry.json')]
+    command=[shared.PYTHON,'-B','-s','-m',CHILD_MODULE,'--entry',str(out/'entry.json')]
     entry=dict(role=args.role,command=command,test_roster=tests,prior_seconds=prior,admission_sha256=q.digest(ADMISSION),
         initial_resources=initial,financial_execution='NOT_AUTHORIZED')
     q.save(out/'entry.json',entry);q.save(out/'source-pins.json',pins);q.save(out/'custody.json',old)

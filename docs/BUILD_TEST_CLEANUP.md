@@ -7,7 +7,15 @@ failed runs. It is not a financial, empirical, remote or release certificate.
 The [unified plan](../upgrade/implement.md#mandatory-buildtest-cleanup-gate) and
 [workspace rules](../AGENTS.md#build-and-test-cleanup) govern this procedure.
 
-Latest Stage 2 native cleanup:
+Latest Stage 3 pure cleanup:
+[Q121-16.4](maintenance/Q121_16_4_STAGE3_PURE_CLEANUP.md) records174hostPIDs/
+4,357protectedfiles,zero busy/mismatch,onlyregistered inactive test scratch
+removed,+815,104observedfreebytes.185current-source puretests,fourfullintents
+andtwohandpacketspass;scratch0,retained90,456,064bytesbelow128MiB.No native
+import/restore/finance/HTTP/buildorservice/environmentaction.Pilotapproval
+remainsseparate;pre-expiry andsyntheticgoldensarenotrealsettlementacceptance.
+
+Earlier Stage 2 native cleanup:
 [Q121-16.4](maintenance/Q121_16_4_STAGE2_NATIVE_CLEANUP.md) records two host-checked
 removals followed by a third terminal cleanup of registered inactive test/import
 scratch; the final check covers 169 host PIDs and 7,737 protected files, zero busy

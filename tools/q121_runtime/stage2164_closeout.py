@@ -13,6 +13,8 @@ from . import qualify as q
 from .cleanup import host_owners
 from .owner import runtime_owner
 
+READBACK_PASS='PASS_STAGE2_PURE_LOCAL_NOT_FINANCIAL'
+
 
 def protected():
     pins=gate.source_pins()
@@ -98,7 +100,7 @@ def readback():
     out=next_output('readback');out.mkdir(exist_ok=False)
     pins=protected();q.save(out/'protected-pins.json',pins)
     resources=gate.resources(grant);seconds=time.monotonic()-started
-    result=dict(status='PASS_STAGE2_PURE_LOCAL_NOT_FINANCIAL' if prior+seconds<=grant['maximum_total_seconds'] else 'FAIL_RETAINED',
+    result=dict(status=READBACK_PASS if prior+seconds<=grant['maximum_total_seconds'] else 'FAIL_RETAINED',
         seconds=seconds,aggregate_seconds=prior+seconds,requests=len(evidence['requests']),
         protected_files=len(pins),host_pids_checked=checked,busy_pids=busy,resources=resources,
         source_pins_sha256=q.digest(preflight/'source-pins.json'),
