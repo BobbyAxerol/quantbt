@@ -3,7 +3,7 @@
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
 **Latest authorized state - Q121-16.3/16.4:** **16.3_LOCAL_SCOPE_COMPLETE /
-16.4_DISCOVERY_01_COMPLETE_CAMPAIGN_ADMISSION_OPEN**.
+16.4_BOUNDED_DISCOVERY_COMPLETE_CAMPAIGN_ADMISSION_OPEN**.
 The [phase report](../docs/upgrades/q121-16-3/phase_report.md) and
 [local disposition](../docs/upgrades/q121-16-3/local_phase_receipt.json) close
 16.3under the approved sequential local goal. Four public studies complete:
@@ -14,8 +14,11 @@ clock/support/accounting and exact source/artifact/data bindings. Production
 scopes; final static/privacy and host cleanup pass. TA/Carry have15/13actual
 learned paired active origins over425/397days, with negative and concentrated
 effects disclosed, no universal economic claim. Native staging is cleaned,
-not still installed. The next authorized work is16.4discovery capped at32requests/
-16MiBand prospective recipe/data admission;16.5/16.6remain sequential, with no
+not still installed.16.4bounded discovery uses32/32requests and558,326body bytes;
+no request quota remains. Actual metadata/charts/fixing limitations are retained
+in the[discovery report](../docs/upgrades/q121-16-4/DISCOVERY_REPORT.md).
+The next step is owner admission of[finite collection](../docs/upgrades/q121-16-4/COLLECTION_PROPOSAL.md)
+and a complete public recipe/pilot;16.5/16.6remain sequential, with no
 16.7/16.8, CI/push/merge/tag/release/publication activation.
 
 **Historical16.3implementation/admission context (superseded only for current status):**
@@ -43143,7 +43146,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.1](#q121-16-1) |01..16;16-W01/W04/W05 |153records reconciled to direct slices or specific downstream gates;47lock successors; optional fixtures; current projection |LOCAL_SCOPE_COMPLETE / OWNER_REVIEW_READY |
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
-| [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | IN_PROGRESS_DISCOVERY / CAMPAIGN_ADMISSION_OPEN |
+| [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | BOUNDED_DISCOVERY_COMPLETE / CAMPAIGN_ADMISSION_OPEN |
 | [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
@@ -43864,7 +43867,7 @@ prospective recipe/data admission;16.5/16.6still wait sequentially.
 <a id="q121-16-4"></a>
 #### Phase Q121-16.4 - Economic Family Campaigns And Public Alpha Real-Market Acceptance
 
-**Status:** IN_PROGRESS_DISCOVERY / CAMPAIGN_ADMISSION_OPEN.
+**Status:** BOUNDED_DISCOVERY_COMPLETE / CAMPAIGN_ADMISSION_OPEN.
 **Current registration:** [scope/architecture/admission/cleanup](../docs/upgrades/q121-16-4/registration.md),
 [retained-data inventory](../docs/upgrades/q121-16-4/data_intake.json) and
 [74-card acceptance intake](../docs/upgrades/q121-16-4/acceptance_intake.json).
@@ -43880,13 +43883,21 @@ retains these blockers and15remaining requests; no campaign/full-phase PASS.
 Financial recipes and wider collection still need prospective admission; no
 existing TA/Carry optimizer is repeated. Host cleanup checks150PIDs/1,719files,
 0mismatch/busy; no scratch root remains and required raw samples are retained.
-**Prospective followup:** [15registered final requests](../docs/upgrades/q121-16-4/discovery_followup_plan.json)
+**Registered followup, now complete:** [15registered final requests](../docs/upgrades/q121-16-4/discovery_followup_plan.json)
 bind the initial receipt and all prior body/record hashes; aggregate counters
 remain32requests/16MiB, with only15requests/2,621,440additional capped body bytes.
 48pure/fake guards and architecture PASS; no extra HTTP/finance in that proof.
 Three fixed quarterly source targets check actual USDC definitions, charts and
 the correct fixing index; missing product/convention/clocks stay unadmitted.
-This is not completed followup, new campaign or automatic release admission.
+Actual followup completes15GETs/82,079body bytes,aggregate32requests/558,326bytes,
+source unchanged. Cold readback verifies39pins and15body/records;12newpurechecks
+PASS. Calls have only12/1/9positive-volume preexpiryhours; allcharts include
+25at/postexpiryrows. CorrectUSDCfixing covers onlySeptemberamongthreecycles;
+June productcreation is afterMarchexpiry,so that far-legpair is ineligible.
+These are concrete source/campaign blockers,not a financial PASS. No request
+quota remains. [Collection](../docs/upgrades/q121-16-4/COLLECTION_PROPOSAL.md) and
+[public recipes](../docs/upgrades/q121-16-4/CAMPAIGN_PROTOCOL.md) are proposed for
+owner admission; no finance/optimizer/CI/release or16.5activation has run.
 **Goal:** exercise required families as complete researcher-like campaigns,
 not only tiny goldens, with observed market inputs and disclosed model assumptions.
 **Entry / Dependencies:**16.1/16.2;16.3 when a pilot uses WFO; qualified data
@@ -43945,7 +43956,8 @@ no runtime/test/tool/example edits, new account/optimizer/build or cleanup of
 active staging. The owner separately approves explicit hybrid fees/credit/
 rules with mandatory true-product/price/expiry/fixing/clock blockers intact,
 and public discovery after16.3closeout capped at32requests/16MiB, no credentials
-or bulk backfill. Discovery and new financial runs have not been executed.
+or bulk backfill. At that original intake,discovery and finance had not executed;
+the later bounded discovery readback above does not rewrite that historical check.
 Raw custody checks156retained archive/checksum pairs plus the closing funding
 archive with no missing/hash mismatch; two legacy ETH/BTC tapes each have37,968
 contiguous valid OHLC rows. These price/custody checks are not new campaign or

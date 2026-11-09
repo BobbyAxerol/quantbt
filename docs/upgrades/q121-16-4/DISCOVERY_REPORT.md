@@ -1,6 +1,6 @@
-# Q121-16.4 Initial Public Discovery
+# Q121-16.4 Bounded Public Discovery
 
-Status: DISCOVERY_01_COMPLETE / CAMPAIGN_DATA_AND_RECIPE_ADMISSION_OPEN.
+Status: DISCOVERY_01_AND_02_COMPLETE / CAMPAIGN_DATA_AND_RECIPE_ADMISSION_OPEN.
 This is source/interface/sample feasibility, not financial campaign admission,
 observed execution calibration or whole-phase PASS. The
 [registered plan](discovery_plan.json) follows completed
@@ -85,12 +85,13 @@ close clocks and boundary-only funding restrictions. Do not redownload those
 sources or rerun TA/Carry search merely to add a family label. Family/public
 facade and financed-account execution still need their own admitted policy.
 
-Continue only metadata/price-history feasibility within the remaining15requests
-and aggregate body ceiling, prospectively recording any new objects. Target
-older actual dated/option definitions, fixing and quote availability before
-presenting a finite collection/campaign protocol. Current receipt statistics
-cannot substitute for an issuer ratio/claim/debt pack. Required missing data
-stays BLOCKED, not a synthetic observed-profile certificate.
+The followup below exhausts the32-request allowance. No extra source query,
+redirect or retry is currently authorized. The separate
+[finite collection proposal](COLLECTION_PROPOSAL.md) and
+[public campaign draft](CAMPAIGN_PROTOCOL.md) require admission before execution.
+Current receipt statistics cannot substitute for an issuer ratio/claim/debt
+pack. Required missing data stays BLOCKED, not a synthetic observed-profile
+certificate. No completed16.3optimizer is rerun for a family label.
 
 Per-family collection scope, public generic policy, clocks/units/finite credit,
 support minima and independent checkpoint bridges must be sealed before finance.
@@ -121,3 +122,72 @@ busy, removes only the newly used pytest fixture root and observes-36,864net
 free bytes, not a positive recovery claim. All failed/passing receipts and raw
 samples stay; the whole lane is1,171,456allocated bytes, well below64MiB.
 No active native staging is falsely claimed after16.3cleanup.
+
+## Completed Followup
+
+Client`d433816`executes exactly15new GETs in5.559434seconds,82,079newbody bytes,
+with all15complete HTTP200responses. Aggregate usage32requests/558,326body bytes;
+no requests remain. Source pins stay unchanged; observed peak RSS474,042,368bytes.
+The report does not reinterpret that high-water mark as incremental allocation
+or network latency. Zero financial executions,optimizer attempts,retries or
+redirects. The raw bodies,request reservations,records and prior receipts remain.
+
+Cold readback verifies39entry pins,15body/response records with exact lengths/
+hashes and ordinals18..32. Twelvefocused pure tests pass for invalid columns,
+nonfinite/negative observations,duplicate clocks,zero option prices,gaps and
+the separation of pre-/at-/postexpiry rows. The readback makes0HTTPcalls.
+
+|Product sample|Expiry08:00UTC|Rows / strictly before expiry|Preexpiry positive-volume hours|
+|---|---|---:|---:|
+|ETH_USDC-27MAR26future|2026-03-27|193/168|153|
+|ETH_USDC-26JUN26future|2026-06-26|193/168|143|
+|ETH_USDC-25SEP26future|2026-09-25|193/168|101|
+|ETH_USDC-27MAR26-2500-C|2026-03-27|193/168|12|
+|ETH_USDC-26JUN26-2500-C|2026-06-26|193/168|1|
+|ETH_USDC-25SEP26-2500-C|2026-09-25|193/168|9|
+
+All sixcharts have oneat-expiry and24postexpiryrows, no nonhourly transition
+and coherent finite nonnegativeOHLC. Raw rows stay intact,but those25rows do
+not grant post-last-trade execution. Positive volume is not an executableBBO
+or fill/queue certificate; zero-volume bars cannot be treated as new liquidity.
+All source prices are preserved,not clipped or fabricated.
+
+Metadata binds quote/settlementUSDCand index`eth_usdc`. Datedfuture contract
+size0.001differs from option1.0; option min amount0.1and stepped ticks need an
+explicit quantity/rule binding. Do not interpret these values as a universal
+one-lot contract or historical leverage/margin certificate. `linear`does not
+alone establish premium-paid European/cashsettlement semantics.
+
+The correct indexquery asks for250records but actually returns100dates,
+2026-08-01through2026-11-08(outof1,700advertised). It includesSeptember25fixing
+2,671.41USDC/ETH; March27andJune26remain absent,notzero. No ETH/USDreplacement,
+last-closefixing or inferred historical publication/payment clock is allowed.
+SourceHTTPDate/serverusIn and caller retrieval clocks differ by roughly7hours;
+retain all clock roles,do not infer latency or historical availability from them.
+
+The perpetual response has211dailyobservations from2026-02-28throughSeptember26,
+including a bar before the requestedMarch1start. It cannot silently substitute
+for hourly prices/funding in an optionhedge. Three near-expiry charts also do
+not prove a tradable calendarpair: June futurecreation is2026-03-31 10:48:36UTC,
+after Marchexpiry. Under these metadata it is ineligible as Marchfar leg.
+SeptembercreationMay7can overlapJune,but a third actual calendarcycle remains
+unestablished. No global venue-history absence is inferred from this source set.
+
+|Followup evidence|SHA256|
+|---|---|
+|`probe-guards-04/receipt.json`|`f9636006d71c7ece286b86c18d0b8d0d16b6eeb54f001ea957d4128fd0d28aba`|
+|`discovery-02/receipt.json`|`535d0cbee66ecd6d3bfdd3e55ce8a1643868389e9738817587be3fe4bc851a9d`|
+|`discovery-02/sample-readback.json`|`34ef1696494195ef406b82da0c5b31b53f2d8b06ac0b652bf699ae5723187f2f`|
+|`readback-guards-01/receipt.json`|`b105610776059e881f1543c4e0bef06e374d98bd7a22b44a97a70230505f7d03`|
+|`cleanup-discovery-guards-04.json`|`9164eef1c03f8609aa7a1a0cee99adf9fbc31f0d23aefc2c806b4a1a8d34e10e`|
+
+All paths remain under the same16.4attempt lane. This is source feasibility,
+not familycampaign,observed execution calibration or full-guidePASS.
+
+Terminal followup/readback cleanup checks151host PIDs/1,793protected files,
+0mismatch/busy. No fixture scratch exists after these pure tests,so removed
+paths are empty; observed net available-byte change-217,088is not claimed as
+recovery. Available14,285,344,768bytes and6,214,051inodes remain at that check.
+No service/environment/artifact/raw body is removed. The earlierguard cleanup
+did remove its inactive fixture root and recover626,688bytes; the two events
+are not conflated. All bounded source evidence stays far below64MiB.

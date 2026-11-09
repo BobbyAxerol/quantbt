@@ -1,6 +1,6 @@
 # Q121-16.4 Economic Campaign Admission
 
-Status: OWNER_APPROVED / DISCOVERY_01_COMPLETE / CAMPAIGN_ADMISSION_OPEN.
+Status: OWNER_APPROVED / BOUNDED_DISCOVERY_COMPLETE / CAMPAIGN_ADMISSION_OPEN.
 Financial execution: NOT_STARTED / WAIT_RECIPE_AND_DATA_ADMISSION.
 Entry reviewed at commit `23138a96cda40e2ebff8839c62feade0b753016d` on branch
 `feat/v1.2.1-economics-apf`; core 1.2.1 / native 0.4.4 unchanged.
@@ -31,6 +31,10 @@ closeout: at most 32 requests / 16 MiB body bytes, no credentials or bulk
 backfill; present the resulting manifest/collection scope before wider work.
 Initial discovery now completes under that approval, with15requests remaining.
 No wider collection or financial campaign is admitted by an HTTP success.
+The followup below now completes: aggregate32requests/558,326body bytes,0remaining
+requests. [Finite collection](COLLECTION_PROPOSAL.md) and the
+[public campaign draft](CAMPAIGN_PROTOCOL.md) are proposals,not executed/admitted
+work. The historical intake and discovery plans retain their original labels.
 
 ### Registered Followup, Not A Reset Of The Budget
 
