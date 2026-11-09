@@ -7,7 +7,14 @@ failed runs. It is not a financial, empirical, remote or release certificate.
 The [unified plan](../upgrade/implement.md#mandatory-buildtest-cleanup-gate) and
 [workspace rules](../AGENTS.md#build-and-test-cleanup) govern this procedure.
 
-Latest Stage 1 pure cleanup:
+Latest Stage 1 native cleanup:
+[Q121-16.4](maintenance/Q121_16_4_STAGE1_NATIVE_CLEANUP.md) checks167hostPIDs/
+7,046protectedfiles,0busy/mismatch;onlyinactiveregisteredpytest/exact-import
+rootsremoved,+44,064,768observedfreebytes,retained63,721,472bytesbelow128MiB.
+Twoinactivebasketaccountsreconcilebutdonotexercisethetradedpilot;scopeSTOP,
+sixNOT_RUN,noretry. Alloutputs/artifacts/data/envsretained,noservice/CI/release.
+
+Earlier Stage 1 pure cleanup:
 [Q121-16.4](maintenance/Q121_16_4_STAGE1_PURE_CLEANUP.md) checks168hostPIDs and
 6,912protectedfiles,0busy/mismatch;onlyregisteredinactivepytestscratchremoved.
 Observedfree-bytechange+880,640,retained59,314,176bytesbelow128MiB. No native

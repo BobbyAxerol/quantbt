@@ -2,7 +2,8 @@
 
 Status: **PREPARATION_APPROVED / FINANCIAL_EXECUTION_NOT_AUTHORIZED**.
 Current continuation: [Stage 1 code/pure gates PASS](STAGE1_PURE_REPORT.md),
-with [eight native pilots still proposed](STAGE1_NATIVE_PILOT_PROPOSAL.md).
+then [two inactive native cases reconciled, six NOT_RUN and scope stopped](STAGE1_NATIVE_REPORT.md).
+The [price-band successor amendment](STAGE1_BAND_SUCCESSOR_PROPOSAL.md) is not approved.
 The original machine proposal/source-week pins retain their historical bytes.
 This is within Q121-16.4, not a new phase or release. The owner accepts the
 [completed tranche](LONG_CAMPAIGN_REPORT.md)'s basis/carry activity shortfall

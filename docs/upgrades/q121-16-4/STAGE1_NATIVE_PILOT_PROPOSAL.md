@@ -1,8 +1,14 @@
 # Stage 1 Native Pilots: Separate Approval Required
 
-Status: **PROPOSED_NOT_AUTHORIZED**. The owner approved pure gates only;
-[actual Stage 1 report](STAGE1_PURE_REPORT.md) is not a launch grant.
+Current status: **OWNER_APPROVED_THEN_STOPPED_NOT_ACCEPTED**.
+The original proposal below followed the [pure-only proof](STAGE1_PURE_REPORT.md).
 Remain in [Q121-16.4](../../../upgrade/implement.md#q121-16-4).
+
+The original proposal was subsequently approved in the separate
+[native grant](stage1_native_admission.json). Current result is
+[STOPPED_NOT_ACCEPTED after two inactive native cases](STAGE1_NATIVE_REPORT.md),
+not eight-run PASS. Six cases remain NOT_RUN; a changed request needs its own
+[prospective amendment](STAGE1_BAND_SUCCESSOR_PROPOSAL.md).
 
 ## Exact Scope
 

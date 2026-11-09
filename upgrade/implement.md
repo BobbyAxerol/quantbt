@@ -43868,7 +43868,7 @@ prospective recipe/data admission;16.5/16.6still wait sequentially.
 <a id="q121-16-4"></a>
 #### Phase Q121-16.4 - Economic Family Campaigns And Public Alpha Real-Market Acceptance
 
-**Status:** SOURCE_READBACK_PASS / NINE_LONG_ACCOUNTING_AND_PARITY_PASS / STAGE1_PURE_PASS_NATIVE_NOT_RUN / ACTIVITY_PARTIAL / OTHER_FAMILIES_OPEN.
+**Status:** SOURCE_READBACK_PASS / NINE_LONG_ACCOUNTING_AND_PARITY_PASS / STAGE1_NATIVE_BEHAVIOR_BLOCKED / ACTIVITY_PARTIAL / OTHER_FAMILIES_OPEN.
 **Current registration:** [scope/architecture/admission/cleanup](../docs/upgrades/q121-16-4/registration.md),
 [retained-data inventory](../docs/upgrades/q121-16-4/data_intake.json) and
 [74-card acceptance intake](../docs/upgrades/q121-16-4/acceptance_intake.json).
@@ -44207,6 +44207,31 @@ Old16/4/9financialintentsets/artifacts/data/failures/envsremainunchanged.
 The[eight-nativepilotproposal](../docs/upgrades/q121-16-4/STAGE1_NATIVE_PILOT_PROPOSAL.md)
 needsseparateownerapprovalandcoldactual-output/packet/oraclewiringbeforefinance.
 No fullfamily/nativeeconomicscertificateor16.5activationfrompureproof.
+**Owner-approved Stage1native continuation:** the owner approves
+[preparationthenatmosteightpilots](../docs/upgrades/q121-16-4/stage1_native_admission.json),
+onlyaftercoldactual-outputoracle/packet,same-sourcepuretests,exactfourrequest
+identity,writer/resourceandartifactrestorationgatesPASS. One worker/thread,
+120secondsperfinancialrun/1,200secondsaggregateincludingpreparation/failures,
+RSS2GiB,scratch64MiB,entirephaseretained128MiB,diskreserve5GiB+512MiB,
+availableRAM512MiB. Existing16/4/9sessionsarenotreset. Noauto-financialretry,
+build,HTTP,optimizer,CI,push/releaseor16.5;newfailurestopswithfactsretained.
+**Stage1 native outcome, stopped:** [report](../docs/upgrades/q121-16-4/STAGE1_NATIVE_REPORT.md)
+records349currentpurePASS,qualifiedexactwheelrestored,and2/8spentnativeaccounts:
+basketbasefamily/genericeach0fills/3rejectedentries/NAV20,000. Their2,446snapshots
+independentlyreconcilewith0errorandonefullnumeric/policyparitypair,butrequired
+tradedbranchesarenotexercised;remaining6NOT_RUN,noretry. Thebuilder's10^12tick
+marketupperbandmakes1minimumlotcost1,000,000/10,000/100,000USDTonETH/BTC/SOL,
+above800/600/600budgets. Source-reproducedQUANTITY_MINIMUMisnotclaimedcaptured
+runtime-text;oldnumericpacketsdidnotretainreportreasonstrings. Oldreceipts
+remainunchanged;explicitSTOPscopeandcurrentbehaviorgatepreventfalsepromotion,
+futureproducerpreservestext. No production/Rust/accountingchange. Fouroriginal
+requesthashesstayunchanged;the[bounded-prefixbandamendment](../docs/upgrades/q121-16-4/STAGE1_BAND_SUCCESSOR_PROPOSAL.md)
+requiresownerapprovalbeforeimplementation/replacementfinance. Nineguarded
+commands54.952052/1,200seconds,peakRSS239,280,128/scratch30,859,264bytes.
+[Cleanup](../docs/maintenance/Q121_16_4_STAGE1_NATIVE_CLEANUP.md)checks167hostPIDs/
+7,046protectedfiles,0busy/mismatch;exact2rootsremoved,+44,064,768observedfreebytes,
+63,721,472retainedbytesbelow128MiB. Preserveoriginal16/4/9intentsandnew2,all
+artifacts/data/evidence/envs. Q121-16.4OPEN;16.5/CI/releaseremainunactivated.
 **Goal:** exercise required families as complete researcher-like campaigns,
 not only tiny goldens, with observed market inputs and disclosed model assumptions.
 **Entry / Dependencies:**16.1/16.2;16.3 when a pilot uses WFO; qualified data
