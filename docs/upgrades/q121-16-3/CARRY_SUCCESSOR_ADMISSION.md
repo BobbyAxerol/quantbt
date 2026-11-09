@@ -148,3 +148,21 @@ Origin-receipt SHA256, in order0/1:
 This evidence does not replace final account/replay, full support masks,
 mature-model decisions or terminal source/data/cleanup qualification. No scratch,
 consumer, build, dependency installation or additional worker is created.
+
+### Past The Retained Failure Point
+
+At2026-11-09T01:59UTC, the host-verified successor has archived ten origins
+through October2022 and started the November study. Thus it has advanced past
+the original September applied-OOS failure, not merely repeated the observer
+write that preceded that old failure. This is an interim live milestone, not
+a terminal receipt or whole-study PASS.
+
+Readback of all nine common old/new observer revisions preserves all679ordered
+eligible candidates, objectives, financial observations, anchors and label-panel
+members under the same scoped comparison above. All144outcomes match exactly
+financially:86VALID/58NO_VARIANCE. The September native-anchor outcome remains
+null Sharpe/NO_VARIANCE,30daily observations and activity0; it is not replaced
+by zero Sharpe. Runtime clocks and compatibility identity differences remain
+explicit. This adds zero financial executions, fits or optimizer attempts.
+Final applied-fold fields, full attempt ledger, support/R/Q/accounting and
+terminal cleanup still wait for completion of the fresh study.
