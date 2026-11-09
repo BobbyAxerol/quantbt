@@ -119,3 +119,32 @@ and custody`82d170a38fb1669db733cf5aee96f7a70dbfe16ec9b838661e04f4177dee371f`.
 These match the registered earlier controls; the final result audit checks them
 again. Runtime/test/tool/example and admission-bound docs/data stay frozen while
 the worker is live. Only unpinned status documentation may be updated.
+
+## First Two Origin Readback
+
+Read-only comparison of retained v2/v3 origin0 and origin1 adds zero financial
+executions/optimizer attempts. Verified archive decompression/digests and typed
+chunk restoration preserve75/82ordered candidates, requested/effective params,
+trial/evaluation IDs, objectives, full financial observations, native anchors,
+label-panel members and16outcomes/origin. Outcome support is12VALID/4NO_VARIANCE
+then10VALID/6NO_VARIANCE. This is eligible-pool equality, not a complete attempted
+ledger certificate or a new long-study economic result.
+
+Only `anchor_policy_id` differs within compatibility families, as required by
+the new OOS opt-in; every native-anchor role binds its own family's policy ID.
+An initial blanket task comparison therefore fails on that expected identity,
+not on financial data. The scoped financial comparison passes without rewriting
+either identity. Candidate resolution, panel seal and outcome publication clocks
+also differ with actual measured runtime; task/revision IDs are not asserted
+equal or made interoperable. No old history is imported into the new family.
+
+Origin-receipt SHA256, in order0/1:
+
+| Study | Origin0 | Origin1 |
+|---|---|---|
+|v2historical|`924e12ca729530ae01daa03cafb363e325a491ce6562338ed100fd8e40f953c1`|`1ce974bd3c4d632c12da77d8b612b69ce775dfe29c2b061c1bc38a034be6bf45`|
+|v3fresh|`696a750f6a2f2c1b222b2cf518805bd9a2a197d22ed698cacca117d2b4393a7a`|`2c8fa0f1e13e5cec437eb2814a6c9bb823f25d3833e6c332a93dbdafeea08af0`|
+
+This evidence does not replace final account/replay, full support masks,
+mature-model decisions or terminal source/data/cleanup qualification. No scratch,
+consumer, build, dependency installation or additional worker is created.
