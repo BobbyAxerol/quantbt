@@ -44175,6 +44175,14 @@ Preparationcoldreceipt`remaining-admission/preparation-01/receipt.json`PASS:
 49,491,968bytesRSS.0newtests/nativeimports/finance/build/HTTP/optimizer;
 57,331,712retainedbytes,new scratch0,registeredoldrootsabsent,nothingdeleted.
 Thisiscustody/planconsistencyonly,norequest/accounting/admissionorwholephasePASS.
+**Selected-week source continuation, within preparation only:**4original
+Januaryarchives/checksums/CSVmembersmatch,445,938expandedbytesinRAM,11pins/
+72explicitrolerowsand32action-opengridchecks;0missing/irregularselectedrows/
+gridissues.0.156264seconds/23,289,856bytesRSS,57,389,056retainedbytes;
+0newtests/nativeimport/finance/HTTP/build/scratch/deletion. Receipt under
+`remaining-admission/source-week-01/`. Thisisnotacompletemarktape/typedrequest,
+observedavailabilityorpilotgate. Stage1code/puregatesstillawaitownerapproval;
+no accounting/test/phase scopeisactivatedbythisread-onlysourceevidence.
 **Goal:** exercise required families as complete researcher-like campaigns,
 not only tiny goldens, with observed market inputs and disclosed model assumptions.
 **Entry / Dependencies:**16.1/16.2;16.3 when a pilot uses WFO; qualified data

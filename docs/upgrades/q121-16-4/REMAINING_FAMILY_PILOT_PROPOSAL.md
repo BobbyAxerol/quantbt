@@ -231,3 +231,27 @@ The six recipe/budget rows remain **proposals**. This receipt verifies custody
 and preparation consistency, not constructed-request validity, financial
 accounting, executable pilot admission or whole16.4PASS. Historical claims and
 the completed9run receipts are unchanged.
+
+### Selected-Week Source And Tick Check
+
+Within the already approved source/units preparation, a separate standard-library
+cold inspection verifies the fixed3..10January2022pilot's original ETHUSDT,
+BTCUSDT, ETHBTCandSOLUSDTJanuary archives. The four archive/checksum/member
+identities match;445,938CSVbytes are decoded only in RAM. The selected hourly
+lookback/action/valuation window has no missing or irregular rows. All32action
+open prices (8per binding) represent exactly on their proposed tick grids;
+there is no rounded or substituted source price.
+
+Receipt:`remaining-admission/source-week-01/receipt.json`;11source/proposal
+files pinned,72role rows retained with original ordinal/row hash and explicit
+modeled information clocks,0.156264seconds/23,289,856bytes peakRSS. Full OHLCV
+remains custody-only where not permitted at action time. No source volume is
+used as hypothetical fill capacity. No PnL/return or favorable-week selection
+is computed; the week was frozen before this inspection.
+
+The small role manifest is **not** a complete native mark/valuation event tape,
+typed request, price-availability observation, full financial fixture or native
+pilot gate. Builders/oracles/pure tests remain unstarted pending Stage1approval.
+No software test/native import/finance/build/HTTP/scratch is performed; registered
+old scratch remains absent, no deletion. Retained at this check57,389,056bytes,
+still below96MiBtarget/128MiBcap. Every earlier receipt stays unchanged.
