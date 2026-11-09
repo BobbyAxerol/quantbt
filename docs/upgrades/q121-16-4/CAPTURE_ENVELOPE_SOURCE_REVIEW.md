@@ -76,7 +76,9 @@ clock identities, offsets, source prices, wallet/position values, order/package
 facts and independent oracle lineage. The V2 stress proof does not certify a
 compression ratio, the long campaign's total disk footprint, or venue realism.
 The old 41-MiB nine-packet projection must not be treated as a worst-case bound;
-the phase now already retains about 26.28 MiB, not the earlier 13 MiB.
+the post-V2 checkpoint already retained about 26.28 MiB, not the earlier 13 MiB;
+after short-control cleanup this is about 28.61 MiB, with final receipts checked
+separately.
 
 An independent read-only SoA inventory yields a numeric-history upper bound
 of **424*S + 32 bytes**, under the declared row cardinalities:
@@ -100,8 +102,9 @@ Neither number includes issue/header strings, JSON/ZIP metadata, native/order/
 package arrays, canonical requests, Python/Rust objects or allocation copies.
 It is not peak RSS and not a guaranteed compressed file size.
 
-Even the requested 96-MiB long cap has only about 69.72 MiB left after current
-evidence, less than one worst-case raw history. The queued nine-packet total
+Even the earlier requested 96-MiB long cap had only about 69.72 MiB left at the
+post-V2 checkpoint, less than one worst-case raw history; the later retained
+footprint leaves still less. The queued nine-packet total
 therefore cannot be certified by a raw upper bound under that cap. Measure
 compressed active controls, separate every buffer group, verify equality before
 deduplicating, and present the resulting forecast/guard explicitly; do not
@@ -130,14 +133,18 @@ clock clarification, not a long-campaign launch grant or completed policy implem
 The forced-entry conformance controls do not consume a basis/funding signal and
 cannot settle this signal-policy question by themselves.
 
-## Source-Only Verification Budget
+## Verification Disposition
 
-One standard-library metadata command, <=60 seconds and configured one numeric
-thread; no native/NumPy import, financial execution, tests, build, HTTP or model
-fit. Require current free disk >=5 GiB plus 1 MiB metadata forecast, >=10,000
-free inodes and entire-phase retained <=64 MiB. Scratch inventory is empty;
-the three cleaned V2 roots must stay absent. Retain only a small new immutable
-arithmetic/source/artifact/link receipt. Verify current reviewed Rust files
-against the qualified artifact's source manifest and preserve both wheels,
-original pilot intents and all old evidence. Cleanup disposition is no new
-scratch/no deletion, not an invented reclaimed-byte saving.
+The earlier proposed standalone standard-library metadata command was not
+launched as a separate lane. Arithmetic, source and artifact checks instead
+complete within the approved four-control grant's bounded cold metadata job,
+which also imports NumPy to inspect original stored packets; it performs no
+new native execution/build/HTTP/model fit. Its receipt records 0.932484 seconds,
+781 production/295 Rust hashes, both exact wheels, all 16 old pilot intents and
+the capture arithmetic above. This is not an extra financial grant.
+
+The [control report](TRADED_FINANCING_CONTROL_REPORT.md) separates active native
+measurements from this source envelope and records required cleanup. Restoring
+the exact V2 import for approved controls does not retrospectively alter the
+earlier cleanup receipt; terminal cleanup must again remove only its registered
+inactive roots after host PID/FD/maps/cwd and protected-hash checks.

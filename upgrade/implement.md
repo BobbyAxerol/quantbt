@@ -44069,6 +44069,29 @@ passes0.412seconds with unchanged source/artifact. No native control has run at
 this checkpoint; originalpilot16/18and all historical receipts remain intact.
 Immutable command receipts live under
 `.maturin/q121-16-4/attempt-001/traded-financing/commands/`.
+**Four-control result:** [full report](../docs/upgrades/q121-16-4/TRADED_FINANCING_CONTROL_REPORT.md)
+records4/4nativePASS with no retry/build/HTTP/optimizer,72currentdistinctpure
+cases and two exact family/generic buffer/policy pairs. Cold independent oracle
+checks4,402originalNAVobservations/14fills,maxfloaterror3.637978807091713e-12USDT;
+integeramountsreconcileexactly. Full ends19,998.52601857NAV,flat/debtfree. Adverse
+ends19,999.11293292NAV,retaining-0.2626ETHhedge and500.95890410principal after
+500interest-firstpayment. Both financialnodesAPPLIED;coordinatorreason remains
+PACKAGE_DEADLINE,not relabeled naturalpackagecompletion. Sourcecheck781production/
+295Rustmembers,bothwheels/16oldpilotintentsPASS;core/alpha/pilotunchanged.
+MeasuredNPZ60,262bytes/1,103observations yields84.75MiBnaivewarningprojectionfor
+nine maximum-captureNPZs alone;not a compressionguarantee. Newlongproposal128MiB
+retained(target<=96withverifiedlosslesssharing)needs separate owneradmission;
+currentgrant64MiBandoriginal16/18pilotremainunchanged. Whole16.4staysOPEN.
+Terminal[cleanup](../docs/maintenance/Q121_16_4_TRADED_FINANCING_CLEANUP.md)checks
+176hostPIDs/6,687protectedfiles,0mismatch/busy;only exactinactiveimport/testroots
+removed,6,090,752bytesrecovered,30,003,200bytesretainedatcheckbelow64MiB.
+One wrapper self-registrationrefusal occursbeforedeletion/nativework;itsFAIL
+receipt remains,and manualsuccessorPASS/120secondconservativecharge are separate.
+No financialretry/source/artifact/data/env/servicechangeorwholephasePASS.
+Longreadiness still requires an explicitV2coldhistoryconsumer:shared`_history`
+currentlycaps100,000rows despite larger nativeV2capacity. Pureboundarytests and
+reused-packetparity must precede longlaunch;no accountingmath/tolerancechange,
+truncation, V1/fillrowguardrelaxation or freshshort-financererun is implied.
 **Goal:** exercise required families as complete researcher-like campaigns,
 not only tiny goldens, with observed market inputs and disclosed model assumptions.
 **Entry / Dependencies:**16.1/16.2;16.3 when a pilot uses WFO; qualified data

@@ -7,6 +7,15 @@ failed runs. It is not a financial, empirical, remote or release certificate.
 The [unified plan](../upgrade/implement.md#mandatory-buildtest-cleanup-gate) and
 [workspace rules](../AGENTS.md#build-and-test-cleanup) govern this procedure.
 
+Latest traded-financing controls:
+[Q121-16.4 cleanup](maintenance/Q121_16_4_TRADED_FINANCING_CLEANUP.md) verifies
+176hostPIDs/6,687protectedfiles,0busy/mismatch,removes only the two registered
+inactive import/test roots and observes6,090,752bytes recovery. Retained28.613MiB
+at cleanup stays below64MiB;artifacts/raw/data/originalpilot/allfailures remain.
+One premutation wrapper-ordering refusal is retained as FAIL,with a separate
+passing manual successor and conservative120secondbudgetcharge. No financial
+retry/build/environment/service removal or long-campaign grant occurs.
+
 Latest observation-budget native qualification:
 [Q121-16.4 cleanup](maintenance/Q121_16_4_OBSERVATION_V2_CLEANUP.md) checks
 160host PIDs/6,584protected files,0mismatch/busy;removes only three registered

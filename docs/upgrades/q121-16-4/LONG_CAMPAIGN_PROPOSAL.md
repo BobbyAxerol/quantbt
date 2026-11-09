@@ -15,9 +15,10 @@ historical V1capacityfinding remains unchanged. The current
 cumulative events in both carry/order components,730grids and no Capital flows:
 successful dispatch then needs at most180,732snapshots/1,265,124cells. This is
 an output upper bound,not proof the clock will complete inside its own cap.
-Combined oracle unit goldens pass,but native traded-loan policy acceptance
-still needs the separately approved[four short controls](TRADED_FINANCING_CONTROL_PROPOSAL.md)
-before long finance. No completed pilot or optimizer is rerun for admission.
+The separately approved[four short controls](TRADED_FINANCING_CONTROL_REPORT.md)
+now pass native traded-loan/cold-accounting acceptance within their bounded
+profiles. They do not admit this long tranche. No completed pilot or optimizer
+is rerun for admission.
 
 ## Recommended Next Tranche
 
@@ -66,21 +67,35 @@ do not reset its18-session ceiling or retry a failed long run automatically.
    compression is not permission to drop requested accounting observations.
 5. Terminal pilot cleanup and exact qualified V2-wheel restoration before import.
    One worker/thread, no new environment or unchanged-Rust rebuild.
+6. Version the cold consumer's observation-row admission explicitly: the current
+   no-debt primitive still limits history to100,000rows in`family164_oracle._history`,
+   although V2native supports200,000. Keep the fill-row/defaultV1guards unchanged;
+   require pure V1/V2 boundary/oversize tests and exact reused-packet reconciliation
+   before any long launch. This is a remaining long-readiness gate, not a failure
+   of the four controls (their histories contain only1,103/1,098rows), or permission
+   to drop observations. No economic equation/tolerance is to be changed.
 
 ## Proposed Resource Ceiling, Not An ETA
 
 Propose one financial worker, one numeric thread, RSS<=2GiB,600seconds/session
 and3,600seconds aggregate; do not automatically retry after a failure/guard.
-Scratch<=256MiB, retained16.4<=96MiB, incremental peak forecast512MiB,
-available RAM>=512MiB and free disk>=5GiB **plus** the forecast. The96MiB
-retention is a new requested ceiling, not an inherited16.3 exception.
+Scratch<=256MiB, newly proposed retained16.4<=128MiB (target<=96MiB through
+verified lossless sharing/compression), incremental peak forecast512MiB,
+available RAM>=512MiB and free disk>=5GiB **plus** the forecast. This supersedes
+the earlier unapproved96MiBproposal, not the current64MiBshort-control authority
+or any inherited16.3exception. Neither128MiBnor long finance is approved yet.
 
 The old104weeklinear screen suggested roughly41MiB for nine compressed numeric
-packets before headers/requests. It is historical,not a current bound;current
-retained evidence is already about26.28MiB,not13MiB. Active finance is unmeasured:
-active basis/financing have more orders/events than the inactive pilot. Require
-the source/output envelope and active packet measurement,and revise admission if
-the96MiB ceiling cannot safely hold the complete witnesses. Do not generate
+packets before headers/requests. It is historical,not a current bound;retained
+evidence was26.28MiBat post-V2handoff and is about28.61MiBafter the short-control
+cleanup,not13MiB. Long active finance remains unmeasured:active basis/financing
+can have more orders/events than the inactive pilot. The
+new active full control retains60,262NPZbytes/1,103observations; scaling at the
+proposed maximum capture count gives84.75MiBfor nineNPZs alone, before existing
+evidence/requests/headers. This is not a compression guarantee or long measurement.
+Require the source/output envelope, exact-equality dedup and compressed canonical
+request/header writer before launch; stop if complete witnesses cannot fit.
+Do not generate
 large repeated uncompressed per-bar JSON merely because disk is available.
 One worst-case raw history under the proposed event cap is73.080MiBbefore all
 other arrays/headers;compression and multi-run retention are not yet certified.

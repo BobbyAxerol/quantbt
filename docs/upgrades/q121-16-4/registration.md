@@ -1,7 +1,8 @@
 # Q121-16.4 Economic Campaign Admission
 
 Status: OWNER_APPROVED / SOURCE_READBACK_PASS / BOUNDED_PILOT_ACCOUNTING_PASS.
-Financial execution:16finite native sessions complete; long campaigns NOT_ADMITTED.
+Financial execution:original16finite sessions plus4separately approved traded
+controls complete; long campaigns NOT_ADMITTED.
 Current narrow successor:[observation budget V2](OBSERVATION_BUDGET_V2_REPORT.md)
 implements the separately approved input extension and local native qualification;
 functional/regression/static/readback and terminal cleanup PASS. V1/defaults/identities stay unchanged,
@@ -17,6 +18,16 @@ two conformance fixtures x twofacades,not a rerun/relabel of the inactive basis
 pilot; [machine grant](traded_financing_admission.json) records separate limits.
 The new long signal decision is approved at+1ms,still01:00action;old+1nsreceipts
 remain unchanged. This is not a grant for the nine long campaigns or16.5.
+Current[traded-financing report](TRADED_FINANCING_CONTROL_REPORT.md) records
+4/4native controls,72purecases,4,402independently reconciled observations and
+two exact family/generic buffer/policy pairs. Adverse keeps0.2626ETHshort and
+500.95890410USDTprincipal;cash is not NAV. A source/byte envelope is not a
+long-run completion/retention guarantee. Historical statements below retain
+their original stage;the new long128MiBproposal still needs owner approval.
+Terminal[host cleanup](../../maintenance/Q121_16_4_TRADED_FINANCING_CLEANUP.md)
+checks176PIDs/6,687files,0busy/mismatch,recovers6,090,752bytesand leaves both
+registered roots absent. One premutation wrapper refusal staysFAIL;its manual
+successorPASSdoes not overwrite it or spend another financial session.
 Current[report](PILOT_REPORT.md) records independent accounting, parity, actual
 inactivity, bounded mutation and retained failures. The[long-campaign proposal](LONG_CAMPAIGN_PROPOSAL.md)
 requires a separate prospective admission; current phase remains open.
