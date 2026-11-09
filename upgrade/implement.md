@@ -2,7 +2,7 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Latest authorized state - Q121-16.3:** **OWNER_APPROVED_UNDEFINED_OOS_CONTINUATION / PHASE_EXIT_OPEN**.
+**Latest authorized state - Q121-16.3:** **CARRY_SUCCESSOR_RUNNING / PHASE_EXIT_OPEN**.
 The owner approved independent candidate/forward accounts, one continuous native
 deployment account retaining positions/orders/reservations/debt/claims, and
 terminal valuation without implicit flattening or debt removal. The separately
@@ -47,9 +47,11 @@ controls, not a full-WFO speedup claim. At that original source, three730Dcarry
 controls finish in22.43s total under the unchanged300s guard; two remain explicitly
 ZERO_VARIANCE. Earlier negative timings/timeouts remain retained. Synthetic
 mature off/shadow/active tests do not substitute for registered real-study
-support. Hybrid facts retain31missing and8excluded spot hours. Long-queue
-Carry successor admission/studies, remaining final-source qualification and
-whole-phase synthesis remain open. The owner approves a sequential local goal
+support. Hybrid facts retain31missing and8excluded spot hours. Fresh Carry-only
+queuev3is running on source`2830a6e`after1,786financial and181operational
+passing cases; completed TA is not rerun. See
+[source/resource admission](../docs/upgrades/q121-16-3/CARRY_SUCCESSOR_ADMISSION.md).
+Carry completion and whole-phase synthesis remain open. The owner approves a sequential local goal
 16.3closeout->16.4->16.5->16.6, with recipe/data/protocol admission before new
 campaigns.16.4..16.6financial execution remains unstarted.16.7/16.8and
 CI/push/merge/tag/publication remain unauthorized.
@@ -43092,7 +43094,7 @@ installed. No automatic push, main merge, tag, CI, release or production activat
 <a id="q121-followup-acceptance"></a>
 ### Q121 Follow-Up Acceptance - Current Debt, Public Alphas And Real Data
 
-**Status:** Q121-16.1_AND_16.2_LOCAL_SCOPE_COMPLETE / Q121-16.3_UNDEFINED_OOS_CONTINUATION / Q121-16.4_TO_16.6_APPROVED_SEQUENTIAL_GOAL / Q121-16.7_TO_16.8_PROPOSED.
+**Status:** Q121-16.1_AND_16.2_LOCAL_SCOPE_COMPLETE / Q121-16.3_CARRY_SUCCESSOR_RUNNING / Q121-16.4_TO_16.6_APPROVED_SEQUENTIAL_GOAL / Q121-16.7_TO_16.8_PROPOSED.
 **Authority:** the owner requests a detailed assessment of existing/missing
 tests and smaller phases to close acceptance, with public simulated strategies
 executed through QuantBT on real data. This is planning permission only.
@@ -43125,7 +43127,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 |---|---|---|---|
 | [Q121-16.1](#q121-16-1) |01..16;16-W01/W04/W05 |153records reconciled to direct slices or specific downstream gates;47lock successors; optional fixtures; current projection |LOCAL_SCOPE_COMPLETE / OWNER_REVIEW_READY |
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
-| [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | OWNER_APPROVED_UNDEFINED_OOS_CONTINUATION / PHASE_EXIT_OPEN |
+| [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | CARRY_SUCCESSOR_RUNNING / PHASE_EXIT_OPEN |
 | [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_16.3_AND_RECIPE_ADMISSION |
 | [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
@@ -43455,7 +43457,7 @@ performance INCONCLUSIVE outcomes are not waived.16.3has not started.
 <a id="q121-16-3"></a>
 #### Phase Q121-16.3 - Financial WFO, Public Route Parity And Mature Meta Qualification
 
-**Status:** OWNER_APPROVED_UNDEFINED_OOS_CONTINUATION / PHASE_EXIT_OPEN.
+**Status:** CARRY_SUCCESSOR_RUNNING / PHASE_EXIT_OPEN.
 **Goal:** replace the current financial-request WFO blocker with an explicitly
 supported shared-runtime adapter and qualify realistic existing-route studies.
 **Entry / Dependencies:**16.1/16.2 pass; approved trial/deployment boundaries,
@@ -43803,6 +43805,21 @@ September2022flat window with null Sharpe,30days/no fills and NAV20000.
 See the [bounded/current-source report](../docs/upgrades/q121-16-3/UNDEFINED_OOS_REPORT.md).
 Successor runner/admission, fresh Carry studies and parent closeout remain open;
 no later campaign starts before closeout. Earlier overlapping counts are not added.
+
+**Fresh Carry Launch (2026-11-09T00:51:59UTC):** fix`f2784ad`passes1,786final
+financial/source tests; tooling`2830a6e`passes181bounded supervisor tests plus
+architecture/docs/staged privacy. The new1,656-member source set SHA256
+`42e8cfc4cf2a839aed2a691331595a06f0aaffbc52a465a27feda5ab59e056e7`differs from
+the financial regression only on six exact operational files/tests; no further
+production/Rust/example change. Admissionv3hash-binds old completed/failed
+chunks and budgets. Queuev3PID3541512is host-verified live, order Carry Mode4
+then first Carry Mode5; TA studies are not rerun. The first trial completes with
+the prior recipe's unchanged objective. Actual completion/maturity/accounting/
+support/economics and terminal cleanup are not preemptively granted PASS.
+See [current Carry admission/status](../docs/upgrades/q121-16-3/CARRY_SUCCESSOR_ADMISSION.md).
+Registered market/custody identities match before launch, with0new financial
+executions in that preparation proof. All prior queue/class time is debited.
+No source/test/tool/example edits or other financial phase while this owner runs.
 
 <a id="q121-16-4"></a>
 #### Phase Q121-16.4 - Economic Family Campaigns And Public Alpha Real-Market Acceptance

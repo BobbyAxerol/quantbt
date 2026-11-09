@@ -1,6 +1,6 @@
 # Fresh Carry Successor Admission
 
-Status: ADMITTED_LOCAL_Q121163_ONLY / NOT_LAUNCHED.
+Status: CARRY_SUCCESSOR_RUNNING / PHASE_EXIT_OPEN.
 
 The [owner amendment](undefined_oos_amendment.md) permits one fresh Carry-only
 successor after the [qualified policy fix](UNDEFINED_OOS_REPORT.md), commit
@@ -98,3 +98,21 @@ or busy owner, removes the same three registered inactive roots and observes
 10,231,808bytes recovered. Native005is then restored from the same wheel, not
 rebuilt; current environment and all evidence remain. This is admission and
 operational closure, not completed Carry studies or whole-phase PASS.
+
+## Actual Launch
+
+Tooling commit`2830a6e`; start2026-11-09T00:51:59.042847UTC.
+Queue PID3541512is verified live via host process command, not inferred from
+its status file. The first original Carry trial completes. Queue status/logs:
+`.maturin/q121-16-3/attempt-001/public-study-queue-v3`;
+new Carry Mode4output`public-study-carry-mode4-v3`, wrapper`public-study-carry-mode4-03`.
+Carry Mode5is queued, not completed. No later financial phase has started.
+
+Before launch, `undefined-oos-successor-market-01`re-prepares the retained pack
+without account/model/search work:37,968hours, exact reviewSHA256
+`d3e23e4f0a7a8135fe1c4e3980ca92d6b664aa390191f0d2bced821b5bf9ad78`,
+market identity`c59c564f7583f42faf96b2211f85768883bebba843a8973b07eb42ca4c7dfbd7`
+and custody`82d170a38fb1669db733cf5aee96f7a70dbfe16ec9b838661e04f4177dee371f`.
+These match the registered earlier controls; the final result audit checks them
+again. Runtime/test/tool/example and admission-bound docs/data stay frozen while
+the worker is live. Only unpinned status documentation may be updated.

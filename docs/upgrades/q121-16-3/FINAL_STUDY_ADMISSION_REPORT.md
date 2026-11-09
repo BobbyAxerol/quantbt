@@ -1,12 +1,13 @@
 # Q121-16.3 Final Study Admission
 
-Current status: OWNER_APPROVED_UNDEFINED_OOS_CONTINUATION / PHASE_EXIT_OPEN.
+Current status: CARRY_SUCCESSOR_RUNNING / PHASE_EXIT_OPEN.
 Queuev2is terminal: TA Mode4/5PASS; Carry Mode4FAIL_RETAINED after9archived
 origin revisions at post-selection outer OOS ZERO_VARIANCE; Carry Mode5NOT_RUN.
 Terminal host cleanupPASS. The owner-approved
-[undefined OOS amendment](undefined_oos_amendment.md) needs implementation and
-new affected-source qualification before Carry continues. No completed optimizer
-is rerun or sampler/WFO checkpoint inferred from these archived revisions.
+[undefined OOS amendment](undefined_oos_amendment.md) is implemented and qualified;
+the [fresh Carry-only successor](CARRY_SUCCESSOR_ADMISSION.md) starts
+2026-11-09T00:51:59UTCafter explicit owner approval. TA is not rerun; Carry is a
+new study with prior work/time retained, not sampler/WFO checkpoint restoration.
 This is not whole-phase PASS; Q121-16.4campaign execution is not started.
 
 ## Corrected Runtime, Not Stale-Risk Timing
