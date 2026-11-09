@@ -2,7 +2,7 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Latest authorized state - Q121-16.3:** **ADMITTED_PUBLIC_STUDIES_RUNNING / PHASE_EXIT_OPEN**.
+**Latest authorized state - Q121-16.3:** **OWNER_APPROVED_UNDEFINED_OOS_CONTINUATION / PHASE_EXIT_OPEN**.
 The owner approved independent candidate/forward accounts, one continuous native
 deployment account retaining positions/orders/reservations/debt/claims, and
 terminal valuation without implicit flattening or debt removal. The separately
@@ -26,7 +26,14 @@ output/command admission is superseded by the owner's conditional18h/128MiB
 study amendment. The historical1,605case qualification/admission preceded a
 first launch that stopped on the legacy tuple-space logger's first-PRUNED bug;
 no candidate or fold completed. Its narrow logging successor passes1,614final
-cases; fresh version-2 admission/host cleanup pass and the queue is running. See
+cases; fresh version-2 admission passed, but that queue is now terminal. TA
+Mode4/5completed; Carry Mode4retains9observer revisions and stops during the
+ninth applied outer-OOS score with ZERO_VARIANCE; Carry Mode5NOT_RUN. Terminal
+host cleanupPASS. The owner approves the
+[undefined OOS opt-in](../docs/upgrades/q121-16-3/undefined_oos_amendment.md),
+new affected-source qualification and a fresh Carry-only successor with all
+prior work/time retained. Completed TA optimizers are not rerun; no seed-only
+full-WFO recovery is claimed. See
 [current admission](../docs/upgrades/q121-16-3/FINAL_STUDY_ADMISSION_REPORT.md).
 The earlier
 [admission report](../docs/upgrades/q121-16-3/QUEUE_OUTPUT_ADMISSION_REPORT.md)
@@ -41,9 +48,11 @@ controls finish in22.43s total under the unchanged300s guard; two remain explici
 ZERO_VARIANCE. Earlier negative timings/timeouts remain retained. Synthetic
 mature off/shadow/active tests do not substitute for registered real-study
 support. Hybrid facts retain31missing and8excluded spot hours. Long-queue
-forecast/admission, real studies, remaining matrix and final-source phase
-qualification remain open. No optimizer queue has started.
-Q121-16.4..16.8, CI/push/merge/tag/publication remain unauthorized.
+Carry successor admission/studies, remaining final-source qualification and
+whole-phase synthesis remain open. The owner approves a sequential local goal
+16.3closeout->16.4->16.5->16.6, with recipe/data/protocol admission before new
+campaigns.16.4..16.6financial execution remains unstarted.16.7/16.8and
+CI/push/merge/tag/publication remain unauthorized.
 
 **Historical authorized state - Q121-16.2:** **LOCAL_SCOPE_COMPLETE /
 HOST_CLEANUP_PASS / OWNER_REVIEW_READY**.
@@ -43083,7 +43092,7 @@ installed. No automatic push, main merge, tag, CI, release or production activat
 <a id="q121-followup-acceptance"></a>
 ### Q121 Follow-Up Acceptance - Current Debt, Public Alphas And Real Data
 
-**Status:** Q121-16.1_AND_16.2_LOCAL_SCOPE_COMPLETE / Q121-16.3_PUBLIC_STUDIES_RUNNING / Q121-16.4_APPROVED_PREPARATION_ONLY / LATER_SUBPHASES_PROPOSED.
+**Status:** Q121-16.1_AND_16.2_LOCAL_SCOPE_COMPLETE / Q121-16.3_UNDEFINED_OOS_CONTINUATION / Q121-16.4_TO_16.6_APPROVED_SEQUENTIAL_GOAL / Q121-16.7_TO_16.8_PROPOSED.
 **Authority:** the owner requests a detailed assessment of existing/missing
 tests and smaller phases to close acceptance, with public simulated strategies
 executed through QuantBT on real data. This is planning permission only.
@@ -43093,14 +43102,16 @@ The owner additionally requests [performance/resource work in every subphase](#q
 and [actual public strategy execution](#q121-followup-public-strategies), not
 only helper/oracle tests. The initial proposal is superseded by the approval below.
 **Current execution approval:** Q121-16.1/16.2are locally complete in their
-recorded scopes. Q121-16.3has admitted public studies running under its exact
-source/resource freeze; see its [current report](../docs/upgrades/q121-16-3/FINAL_STUDY_ADMISSION_REPORT.md).
-The owner now approves Q121-16.4with sequential financial handoff after16.3,
-explicit hybrid profile limits and bounded public discovery after16.3closeout.
-Its [registration](../docs/upgrades/q121-16-4/registration.md) permits only
-read-only inventory/docs preparation while that queue is active. Actual new
-recipe/data/pilot admission remains required;16.5..16.8and CI/push/publication
-are not activated. Historical journals/receipts below remain unchanged.
+recorded scopes. Q121-16.3queuev2is terminal after completed TA studies and
+Carry's ninth-origin undefined OOS; its
+[current report](../docs/upgrades/q121-16-3/FINAL_STUDY_ADMISSION_REPORT.md)
+separates approved policy/source qualification from pending Carry-only studies.
+The owner approves16.3closurethen16.4->16.5->16.6sequentially in a local goal;
+new recipe/data/pilot and scientific protocols still need prospective admission.
+The16.4[registration](../docs/upgrades/q121-16-4/registration.md) preserves
+explicit hybrid limits and bounded discovery only after16.3closeout.
+16.7/16.8and CI/push/publication remain unauthorized. Historical journals and
+receipts below remain unchanged; phase approval alone grants no missing PASS.
 
 These eight acceptance subphases attach to the existing Q121 owners and
 Q121-16-W01..W06. They do not renumber the guide's16phases, add to its96original
@@ -43114,10 +43125,10 @@ public report-ingestion behavior needs its own approved semantics before code.
 |---|---|---|---|
 | [Q121-16.1](#q121-16-1) |01..16;16-W01/W04/W05 |153records reconciled to direct slices or specific downstream gates;47lock successors; optional fixtures; current projection |LOCAL_SCOPE_COMPLETE / OWNER_REVIEW_READY |
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
-| [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | ADMITTED_PUBLIC_STUDIES_RUNNING / PHASE_EXIT_OPEN |
-| [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | OWNER_APPROVED_READ_ONLY_PREPARATION / FINANCIAL_ENTRY_PENDING_16.3 |
-| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | PROPOSED_NOT_STARTED |
-| [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | PROPOSED_NOT_STARTED |
+| [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | OWNER_APPROVED_UNDEFINED_OOS_CONTINUATION / PHASE_EXIT_OPEN |
+| [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_16.3_AND_RECIPE_ADMISSION |
+| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
+| [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
 | [Q121-16.8](#q121-16-8) |16-W01..W06 | Final-source artifacts, applicable coverage, separately authorized remote gate and handoff | PROPOSED_NOT_STARTED |
 
@@ -43444,7 +43455,7 @@ performance INCONCLUSIVE outcomes are not waived.16.3has not started.
 <a id="q121-16-3"></a>
 #### Phase Q121-16.3 - Financial WFO, Public Route Parity And Mature Meta Qualification
 
-**Status:** ADMITTED_PUBLIC_STUDIES_RUNNING / PHASE_EXIT_OPEN.
+**Status:** OWNER_APPROVED_UNDEFINED_OOS_CONTINUATION / PHASE_EXIT_OPEN.
 **Goal:** replace the current financial-request WFO blocker with an explicitly
 supported shared-runtime adapter and qualify realistic existing-route studies.
 **Entry / Dependencies:**16.1/16.2 pass; approved trial/deployment boundaries,
@@ -43768,10 +43779,35 @@ This adds0optimizer/accounts/fits/mutation runs, changes no frozen source or
 receipt and does not replace bounded future-mutation proof. Carry, combined
 phase synthesis and terminal host cleanup remain pending;16.4is not started.
 
+**Owner-Approved Goal / OOS Continuation (2026-11-09, UTC):** the owner approves
+finishing16.3then16.4->16.5->16.6sequentially in one local goal, with separate
+phase gates/commits/cleanup and no16.7/16.8/remote/release activation. Queuev2
+is terminal FAIL_RETAINED: TA Mode4/5completed; Carry Mode4retains9origin
+revisions before post-selection outer OOS ZERO_VARIANCE; Carry Mode5NOT_RUN.
+Terminal host cleanupPASS does not certify study completion. The owner then
+approves an explicit financial OOS opt-in: retain undefined valid-finance folds,
+NAV/params/reasons and null metrics, continue without fabricated0labels, and
+report full missing-support denominators. Defaults and invalid/bankrupt error
+behavior remain unchanged. See the
+[exact amendment and test/resource inventory](../docs/upgrades/q121-16-3/undefined_oos_amendment.md).
+The change requires new affected-source qualification; old source receipts and
+completed TA evidence remain historical and must not be relabeled or rerun.
+No exact full-WFO resume is inferred from archived origin revisions or seed.
+The owner separately approves a fresh Carry Mode4successor after qualification,
+retaining28x128attempts and all old cost/evidence; Carry Mode5is a first run.
+TA optimizers are not rerun. Final production regression has1,786PASS,
+0fail/error/skip and15Optuna experimental warnings; four actual-native tests
+retain an undefined fold across off/shadow/active and mature future mutation.
+Two fixed real Carry controls independently reconcile, including the original
+September2022flat window with null Sharpe,30days/no fills and NAV20000.
+See the [bounded/current-source report](../docs/upgrades/q121-16-3/UNDEFINED_OOS_REPORT.md).
+Successor runner/admission, fresh Carry studies and parent closeout remain open;
+no later campaign starts before closeout. Earlier overlapping counts are not added.
+
 <a id="q121-16-4"></a>
 #### Phase Q121-16.4 - Economic Family Campaigns And Public Alpha Real-Market Acceptance
 
-**Status:** OWNER_APPROVED_READ_ONLY_PREPARATION / WAIT_Q121_16_3_CLOSEOUT_AND_RECIPE_ADMISSION.
+**Status:** OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_Q121_16_3_CLOSEOUT_AND_RECIPE_ADMISSION.
 **Current registration:** [scope/architecture/admission/cleanup](../docs/upgrades/q121-16-4/registration.md),
 [retained-data inventory](../docs/upgrades/q121-16-4/data_intake.json) and
 [74-card acceptance intake](../docs/upgrades/q121-16-4/acceptance_intake.json).
@@ -43845,7 +43881,7 @@ admission precedes finance; no full-phase PASS or16.5/CI/publication activation.
 <a id="q121-16-5"></a>
 #### Phase Q121-16.5 - Observed Liquidity, Parent/Package Coverage And Calibratable Costs
 
-**Status:** PROPOSED_NOT_STARTED / OBSERVED_AND_CALIBRATION_PROTOCOL_APPROVAL_REQUIRED.
+**Status:** OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_Q121_16_4_AND_OBSERVED_PROTOCOL_ADMISSION.
 **Goal:** extend execution acceptance beyond one14-second taker slice, close
 unvisited parent/package combinations and calibrate only identifiable components.
 **Entry / Dependencies:**16.1/16.2; admitted observed packs and frozen model/
@@ -43899,7 +43935,7 @@ approved calibration/performance change; retain explicit model/profile versions.
 <a id="q121-16-6"></a>
 #### Phase Q121-16.6 - APF Real Archives, Marginal Economics And Researcher Output Acceptance
 
-**Status:** PROPOSED_NOT_STARTED / RESEARCH_PROTOCOL_APPROVAL_REQUIRED.
+**Status:** OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_Q121_16_5_AND_RESEARCH_PROTOCOL_ADMISSION.
 **Goal:** prove the full archive -> diagnostics/APF -> decision explanation ->
 explicit execution-replay workflow on actual generated strategy evidence.
 **Entry / Dependencies:**16.2 histories and16.3/16.4 public pilot outputs;

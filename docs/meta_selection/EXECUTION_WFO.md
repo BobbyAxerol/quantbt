@@ -215,6 +215,26 @@ not their indicator/decision code. Numeric meta backend is recorded separately.
 
 ## Inspect The Actual Meta Run
 
+Native-currency financial WFO has a separate daily NAV scorer. By default it
+raises on undefined OOS Sharpe. For causal per-fold Mode 1/4 only, callers may
+explicitly set this in the existing `optimization_config` metadata:
+
+```python
+optimization_config = {
+    "metadata": {"financial_undefined_oos_policy": "preserve_undefined_v1"},
+}
+```
+
+This preserves a financially valid zero-variance/insufficient-sample outer OOS
+fold and its applied params/account output, with null unavailable metrics and
+typed reasons in the fold/report evidence. It does not prune OOS, create a zero
+Sharpe/label, change inner-validation/search ranking, or reset deployment state.
+Undefined observations are excluded from valid Ridge labels and paired R/Q;
+the report retains their fold IDs, statuses and support denominators. Missing
+mark/FX, bankruptcy or accounting/provenance failures still raise. IS search
+pruning is a separate opt-in. See the
+[exact contract](../upgrades/q121-16-3/undefined_oos_amendment.md).
+
 The ordinary endpoint returns the complete WFO result and its existing financial
 reports. Access the opt-in sidecar without keeping the caller's history alive:
 

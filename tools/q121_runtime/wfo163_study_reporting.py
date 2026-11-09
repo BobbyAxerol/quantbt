@@ -131,17 +131,57 @@ def check_attempts(artifact, mode, folds):
 
 
 def support_counts(detail, records):
-    rows = detail["payload"]["rows"]
+    """Keep support masks and their full fold denominator, including missing data."""
+    payload = detail["payload"]
+    rows = payload["rows"]
+    total_ids = list(dict.fromkeys(str(r["fold_id"]) for population in (
+        payload.get("roster", ()), records, rows) for r in population))
     learned = [r for r in records if r["meta_proposal_uses_past_matured_forward"]]
     learned_ids = {str(r["fold_id"]) for r in learned}
     matured = [r["matured_origins"] for r in learned]
-    paired = [r for r in rows if r["status"] == "OBSERVED" and all(
-        r["policies"][p]["measurement_status"] == "VALID" for p in ("native", "applied"))]
-    active = [r for r in paired if all(
-        (r["policies"][p]["observations"]["selected_forward"].get("activity_count") or 0) > 0
+    paired = [r for r in rows if r.get("status") == "OBSERVED" and all(
+        ((r.get("policies") or {}).get(p) or {}).get("measurement_status") == "VALID"
         for p in ("native", "applied"))]
-    learned_paired = [r for r in paired if r["fold_id"] in learned_ids]
-    learned_active = [r for r in active if r["fold_id"] in learned_ids]
+    active = [r for r in paired if all(
+        (activity := ((r["policies"][p].get("observations") or {}).get(
+            "selected_forward") or {}).get("activity_count")) is not None and activity > 0
+        for p in ("native", "applied"))]
+    learned_paired = [r for r in paired if str(r["fold_id"]) in learned_ids]
+    learned_active = [r for r in active if str(r["fold_id"]) in learned_ids]
+    paired_ids = {str(r["fold_id"]) for r in paired}
+    missing_ids = [fold_id for fold_id in total_ids if fold_id not in paired_ids]
+    rows_by_id = {str(r["fold_id"]): r for r in rows}
+    missing = []
+    for fold_id in missing_ids:
+        row = rows_by_id.get(fold_id)
+        row_status = (row.get("status") or "NONE") if row is not None else "MISSING_FOLD_RECORD"
+        policies = {}
+        for policy in ("native", "applied"):
+            source = ((row.get("policies") or {}).get(policy) or {}) if row is not None else {}
+            observations = source.get("observations") or {}
+            missing_operands = dict(source.get("missing_operands") or {})
+            measurements = {}
+            for name in ("anchor_is", "selected_is", "anchor_forward", "selected_forward"):
+                observation = observations.get(name) or {}
+                status = observation.get("status") or missing_operands.get(name) or "NONE"
+                reason = observation.get("reason")
+                if status != "VALID" and reason is None:
+                    reason = (row_status if row_status != "OBSERVED" else
+                        "MISSING_POLICY" if not source else
+                        "MISSING_MEASUREMENT" if status == "NONE" else status)
+                if status != "VALID":
+                    missing_operands.setdefault(name, status)
+                measurements[name] = dict(identity=observation.get("identity"),
+                    output_ref=observation.get("output_ref"), status=status, reason=reason,
+                    raw_sharpe=observation.get("raw_sharpe"))
+            policies[policy] = dict(evaluation_id=source.get("evaluation_id"),
+                measurement_status=source.get("measurement_status") or "NONE",
+                reason=source.get("measurement_reason") or source.get("reason") or (
+                    row_status if row_status != "OBSERVED" else
+                    "MISSING_POLICY" if not source else None),
+                missing_operands=missing_operands, measurements=measurements)
+        missing.append(dict(fold_id=fold_id, row_status=row_status, policies=policies))
+
     def span(population):
         origins = [pd.Timestamp(r["origin"]) for r in population]
         return (max(origins)-min(origins)).total_seconds()/86400 if origins else 0.
@@ -154,6 +194,10 @@ def support_counts(detail, records):
         reasons.append("LEARNED_PAIRED_ACTIVE_SUPPORT_BELOW_12_OR_365_DAYS")
     return dict(status="INCONCLUSIVE" if reasons else "SUPPORTED_DESCRIPTIVE_ONLY",
         shortfalls=reasons, learned_origins=len(learned),
+        total_fold_ids=total_ids, total_folds=len(total_ids),
+        total_calendar_origins=len(payload.get("roster", rows)),
+        missing_paired_fold_ids=missing_ids, missing_paired_origins=len(missing_ids),
+        missing_paired_measurements=missing,
         minimum_actual_matured_before_fit=min(matured) if matured else None,
         paired_origins=len(paired), paired_origin_span_days=span(paired),
         paired_active_origins=len(active), paired_active_origin_span_days=span(active),

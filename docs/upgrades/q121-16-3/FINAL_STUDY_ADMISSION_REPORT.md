@@ -1,7 +1,13 @@
 # Q121-16.3 Final Study Admission
 
-Current status: ADMITTED_PUBLIC_STUDIES_RUNNING / PHASE_EXIT_OPEN.
-This is not a long-study result or whole-phase PASS. Q121-16.4 is not started.
+Current status: OWNER_APPROVED_UNDEFINED_OOS_CONTINUATION / PHASE_EXIT_OPEN.
+Queuev2is terminal: TA Mode4/5PASS; Carry Mode4FAIL_RETAINED after9archived
+origin revisions at post-selection outer OOS ZERO_VARIANCE; Carry Mode5NOT_RUN.
+Terminal host cleanupPASS. The owner-approved
+[undefined OOS amendment](undefined_oos_amendment.md) needs implementation and
+new affected-source qualification before Carry continues. No completed optimizer
+is rerun or sampler/WFO checkpoint inferred from these archived revisions.
+This is not whole-phase PASS; Q121-16.4campaign execution is not started.
 
 ## Corrected Runtime, Not Stale-Risk Timing
 

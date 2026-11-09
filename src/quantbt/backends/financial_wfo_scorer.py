@@ -8,6 +8,7 @@ from ..core.financial_wfo import FinancialWfoProviderV1
 from ..financial_wfo import FinancialWfoWindowV1
 from ..metrics.financial_wfo import FinancialWfoScore, FinancialWfoStatus
 from ..wfo_execution import execute_window
+from .financial_wfo_policy import OOS_POLICY_KEY, preserved_oos_evidence
 
 
 class FinancialWfoMeasurementError(ValueError):
@@ -116,16 +117,33 @@ class FinancialWfoEndpointScorerV1:
         self._stats["prepare_and_execute_seconds"] += perf_counter()-start
         self._stats["financial_delegate_calls"] += 1
         score = result.score
+        unavailable = preserved_oos_evidence(score,
+            policy=self.wf_config.metadata.get(OOS_POLICY_KEY, "raise"),
+            context=context, fold_id=fold.fold_id)
         if score.status is not FinancialWfoStatus.VALID:
-            # No fabricated zero label or silent legacy metric fallback.
-            raise FinancialWfoMeasurementError(score, context=context, fold_id=fold.fold_id)
+            if unavailable is None:
+                raise FinancialWfoMeasurementError(score, context=context, fold_id=fold.fold_id)
+            # Validate original account/window provenance even with meta disabled.
+            from ..optimization.meta_selection.common import MetaRecordError
+            from ..optimization.meta_selection.financial_metrics import FinancialMetricAdapterV1
+            from ..optimization.meta_selection.observer import market_signature
+            if result.metadata.get("financial_wfo_source_signature") != output.source_signature:
+                raise MetaRecordError("META_DOMAIN_RESULT_UNBOUND: financial window source differs")
+            FinancialMetricAdapterV1().observe(result, expected_index=index,
+                economics_id=self._meta_economics_id, input_signature=market_signature(data, index))
         if self.wf_config.min_trades_per_year is not None:
             raise NotImplementedError("financial WFO activity is native fills, not the legacy closed-trade penalty")
-        row = dict(sharpe=score.raw_sharpe, trade_count=float("nan"), turnover=float("nan"),
-            mean_return=score.mean_return, volatility=float(np.std(score.returns, ddof=1)),
-            max_drawdown_pct=100.*score.max_drawdown, profit_factor=float("nan"),
+        row = dict(sharpe=score.raw_sharpe if unavailable is None else float("nan"),
+            trade_count=float("nan"), turnover=float("nan"),
+            mean_return=score.mean_return,
+            volatility=float(np.std(score.returns, ddof=1)) if score.sample_count > 1 else float("nan"),
+            max_drawdown_pct=100.*score.max_drawdown if score.max_drawdown is not None else float("nan"),
+            profit_factor=float("nan"),
             financial_metric_status=score.status.value, financial_metric_identity=score.identity,
             original_fill_count=score.original_fill_count, activity_definition="native_original_fill_count_v1")
+        if self.wf_config.metadata.get(OOS_POLICY_KEY, "raise") != "raise":
+            row.update(financial_metric_reason=score.reason,
+                financial_undefined_oos_measurement=unavailable)
         if self.meta_metric_support:
             from ..optimization.meta_selection.common import wire
             from ..optimization.meta_selection.observer import market_signature

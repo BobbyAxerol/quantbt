@@ -639,6 +639,9 @@ class WalkForwardConfig:
                 or self.optuna_trials <= 0 or self.mode5_calibration is not None):
             raise NotImplementedError("financial undefined IS pruning requires an optimizing financial endpoint scorer")
 
+        from .backends.financial_wfo_policy import validate_oos_policy
+        validate_oos_policy(self)
+
         calendar_contract = str(self.calendar_contract).lower().strip()
         if calendar_contract not in {"exact_v2", "intersection_v2", "legacy_v1"}:
             raise ValueError("calendar_contract must be exact_v2, intersection_v2, or legacy_v1")
@@ -1059,10 +1062,11 @@ class WalkForwardEngine:
             is_pool_observer.validate(self.config, scorer)
         if self.config.scoring_backend == "endpoint" and self.scorer is None:
             raise ValueError("scoring_backend='endpoint' requires a scorer callback")
-        if self.config.metadata.get("financial_undefined_is_policy", "raise") != "raise":
+        if any(self.config.metadata.get(key, "raise") != "raise" for key in
+               ("financial_undefined_is_policy", "financial_undefined_oos_policy")):
             from .backends.financial_wfo_scorer import FinancialWfoEndpointScorerV1
             if type(self.scorer) is not FinancialWfoEndpointScorerV1:
-                raise NotImplementedError("financial undefined IS pruning requires FinancialWfoEndpointScorerV1")
+                raise NotImplementedError("financial undefined policy requires FinancialWfoEndpointScorerV1")
         if self.config.scoring_backend == "proxy" and self.config.proxy_validation_mode == "enforce" and self.native_scorer is None:
             raise ValueError(
                 "proxy_validation_mode='enforce' requires a native_scorer; "
@@ -1740,6 +1744,7 @@ class WalkForwardEngine:
             if self._meta_runtime is not None:
                 self._meta_runtime.observe(data, fold)
 
+            oos_disposition = {}
             if oos_used:
                 outer_is = float(selected.mean_is_sharpe)
                 outer_oos = float(selected.mean_oos_sharpe)
@@ -1759,13 +1764,18 @@ class WalkForwardEngine:
                 outer_is = float(selected.mean_is_sharpe)
                 outer_oos = float(oos_metrics["sharpe"] - penalty)
                 outer_decay = float(outer_is - outer_oos)
+                if self.config.metadata.get("financial_undefined_oos_policy", "raise") != "raise":
+                    from .backends.financial_wfo_policy import OOS_REPORT_FIELDS
+                    oos_disposition = {key: oos_metrics.get(key) for key in OOS_REPORT_FIELDS}
+                missing_oos = bool(oos_disposition.get("financial_undefined_oos_measurement"))
                 selected = _with_selection_metadata(
                     selected,
                     {
                         **selected.selection_metadata,
                         "outer_is_metric": outer_is,
-                        "outer_oos_metric": outer_oos,
-                        "outer_realized_decay": outer_decay,
+                        "outer_oos_metric": None if missing_oos else outer_oos,
+                        "outer_realized_decay": None if missing_oos else outer_decay,
+                        **oos_disposition,
                         "outer_oos_trade_count": float(oos_metrics["trade_count"]),
                         "outer_oos_trade_penalty": float(penalty),
                     },
@@ -1792,8 +1802,9 @@ class WalkForwardEngine:
                     "selected_params": dict(selected.params),
                     "selected_is_objective": float(selected.mean_is_sharpe),
                     "candidate_is_metric": outer_is,
-                    "candidate_oos_metric": outer_oos,
-                    "candidate_decay": outer_decay,
+                    "candidate_oos_metric": None if oos_disposition.get("financial_undefined_oos_measurement") else outer_oos,
+                    "candidate_decay": None if oos_disposition.get("financial_undefined_oos_measurement") else outer_decay,
+                    **oos_disposition,
                     "candidate_count": int(len(tagged_candidates)),
                     "study_trial_rows": int(optuna_rows),
                     "outer_oos_used_for_selection": bool(oos_used),
@@ -5832,6 +5843,9 @@ def _config_hash(config: WalkForwardConfig, *, strategy_rng: bool = False) -> st
     financial_undefined = config.metadata.get("financial_undefined_is_policy", "raise")
     if financial_undefined != "raise" and not strategy_rng:
         payload["financial_undefined_is_policy"] = financial_undefined
+    financial_oos = config.metadata.get("financial_undefined_oos_policy", "raise")
+    if financial_oos != "raise" and not strategy_rng:
+        payload["financial_undefined_oos_policy"] = financial_oos
     if config.sampler_config is not None or config.sampler_warm_start or config.parameter_constraints or config.result_constraints:
         payload["sampler_policy"] = {
             "config": None if config.sampler_config is None else config.sampler_config.metadata(),

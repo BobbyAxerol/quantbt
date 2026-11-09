@@ -133,6 +133,9 @@ class PublicMetaRuntime:
         financial_undefined = c.metadata.get("financial_undefined_is_policy", "raise")
         if financial_undefined != "raise":
             anchor_policy["financial_undefined_is_policy"] = financial_undefined
+        financial_oos = c.metadata.get("financial_undefined_oos_policy", "raise")
+        if financial_oos != "raise":
+            anchor_policy["financial_undefined_oos_policy"] = financial_oos
         from .nested import family_policy, is_nested
         if is_nested(c):
             anchor_policy.update(family_policy(c))

@@ -7,7 +7,15 @@ failed runs. It is not a financial, empirical, remote or release certificate.
 The [unified plan](../upgrade/implement.md#mandatory-buildtest-cleanup-gate) and
 [workspace rules](../AGENTS.md#build-and-test-cleanup) govern this procedure.
 
-Latest local financial-WFO study admission round:
+Latest local financial-WFO undefined-OOS corrective round:
+[cleanup](maintenance/Q121_16_3_UNDEFINED_OOS_CLEANUP.md) verifies150host PIDs
+and5,656protected files with0mismatch, removes only registered inactive
+native-import/pytest/Numba scratch, and observes13,762,560bytes recovery.
+The final affected-source regression has1,786PASS. Exact wheel, all data and
+passing/failed evidence remain; staging needs exact restoration before reuse.
+Carry-only successor/admission and whole16.3exit remain open.
+
+Historical local financial-WFO study admission round:
 [Q121-16.3 study admission/first-launch cleanup](maintenance/Q121_16_3_STUDY_ADMISSION_CLEANUP.md)
 records three host-verified exact scratch removals, zero protected mismatches
 and unchanged artifacts/data/failures. Corrected-source tests pass1,614cases;
