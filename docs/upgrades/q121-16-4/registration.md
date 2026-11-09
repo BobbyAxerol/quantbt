@@ -5,6 +5,11 @@ Financial execution:16finite native sessions complete; long campaigns NOT_ADMITT
 Current[report](PILOT_REPORT.md) records independent accounting, parity, actual
 inactivity, bounded mutation and retained failures. The[long-campaign proposal](LONG_CAMPAIGN_PROPOSAL.md)
 requires a separate prospective admission; current phase remains open.
+Source-only continuation:[readiness](CAMPAIGN_SOURCE_READINESS.md) verifies
+78retained archives including necessary prior-year preload,103closable weekly
+slots,exact clocks/grids and15pure guards. Loan reference has28hand-value tests
+and a cold flat-pilot check;combined traded debt is not yet certified. Complete
+capture capacity remains unadmitted;no extra finance/HTTP/build has run.
 Entry reviewed at commit `23138a96cda40e2ebff8839c62feade0b753016d` on branch
 `feat/v1.2.1-economics-apf`; core 1.2.1 / native 0.4.4 unchanged.
 Current handoff:16.3closes local scope in`feb2a5d`, with

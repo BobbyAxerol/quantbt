@@ -7,6 +7,13 @@ failed runs. It is not a financial, empirical, remote or release certificate.
 The [unified plan](../upgrade/implement.md#mandatory-buildtest-cleanup-gate) and
 [workspace rules](../AGENTS.md#build-and-test-cleanup) govern this procedure.
 
+Latest source-only family followup:
+[Q121-16.4](maintenance/Q121_16_4_SOURCE_FOLLOWUP_CLEANUP.md) checks160host PIDs
+and6,483protected files,0mismatch/busy;removes only inactive pytest scratch and
+observes16,384bytes recovery. Data/artifacts/all failed/passing evidence remain;
+retained17.035MiB is below64MiB. No new native session or staging restore occurs;
+source clocks pass,but full observation capacity and traded-debt oracle stay open.
+
 Latest finite family pilot cleanup:
 [Q121-16.4](maintenance/Q121_16_4_FINITE_PILOT_CLEANUP.md) checks146host PIDs
 and6,452protected files with0mismatch/busy,removes only exact inactive pytest

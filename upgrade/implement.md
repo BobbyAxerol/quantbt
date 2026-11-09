@@ -43975,6 +43975,23 @@ Terminal[cleanup](../docs/maintenance/Q121_16_4_FINITE_PILOT_CLEANUP.md) checks
 staging removed,5,857,280bytes recovered. Retained16.039MiB remains below64MiB;
 exact wheel/raw/evidence/envs preserved. New native sessions require exact
 restoration. Operational PASS does not close long-campaign/family scope.
+**Source-only continuation:**[full-source/capacity readiness](../docs/upgrades/q121-16-4/CAMPAIGN_SOURCE_READINESS.md)
+adds15clock/grid/prefix guards and28independent loan-math cases,0newnative/HTTP/
+optimizer/build. Initial source preflight correctly blocks the first funding
+reference;one already-retained2021preloadhour fixes it without changing account
+horizon or old identities.78archivepairs now support103closableweeklyslots,
+39,628basecarryevents,0missing/off-grid/reference/agebreach. Public fullcapture
+cap100,000still needs an exact admission bound;linear pilot carryscreen107,536
+is a warning,not an observedlongcount. No silentcapraise,truncation or split
+continuousaccount. The one-draw/one-repayment loan reference matches retained
+flatpilot but does not close combined tradeddebt oracle. Longbudget remains
+pending;16.5/16.6and CI/release still wait. Earlier blocked/import-failure
+receipts remain retained,not rewritten as PASS.
+Source-only[cleanup](../docs/maintenance/Q121_16_4_SOURCE_FOLLOWUP_CLEANUP.md)
+checks160hostPIDs/6,483protected files,0mismatch/busy;only pytestscratch removed,
+16,384bytes actualrecovery. Retained17.035MiB below64MiB,no native staging
+restoration/environment/service changes.43newpure cases do not replace the
+remaining combinedtraded/account/output admission gates.
 **Goal:** exercise required families as complete researcher-like campaigns,
 not only tiny goldens, with observed market inputs and disclosed model assumptions.
 **Entry / Dependencies:**16.1/16.2;16.3 when a pilot uses WFO; qualified data

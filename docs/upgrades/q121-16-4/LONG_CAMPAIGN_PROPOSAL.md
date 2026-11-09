@@ -2,6 +2,10 @@
 
 Status: PROPOSED_NOT_ADMITTED. This is not a financial launch grant.
 Read [measured pilot](PILOT_REPORT.md) and [prospective recipes](CAMPAIGN_PROTOCOL.md).
+The later[source/capacity preflight](CAMPAIGN_SOURCE_READINESS.md) fixes the
+opening funding reference using existing2021preload,but complete-event capture
+still needs an exact bound/review against the public100,000snapshot ceiling.
+Approval of budget alone cannot waive that gate or authorize a cap change.
 
 ## Recommended Next Tranche
 
