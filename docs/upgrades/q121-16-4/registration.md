@@ -1,7 +1,7 @@
 # Q121-16.4 Economic Campaign Admission
 
-Status: OWNER_APPROVED / SOURCE_COLLECTION_COMPLETE / FINANCIAL_PILOT_ADMISSION_OPEN.
-Financial execution: NOT_STARTED / WAIT_RECIPE_AND_DATA_ADMISSION.
+Status: OWNER_APPROVED / SOURCE_READBACK_PASS / BOUNDED_PILOT_ADMITTED.
+Financial execution: NOT_STARTED / IMPLEMENTATION_AND_PREFLIGHT.
 Entry reviewed at commit `23138a96cda40e2ebff8839c62feade0b753016d` on branch
 `feat/v1.2.1-economics-apf`; core 1.2.1 / native 0.4.4 unchanged.
 Current handoff:16.3closes local scope in`feb2a5d`, with
@@ -32,6 +32,13 @@ files,zero mismatch/busy. No scratch/environment/service is removed; available
 disk14,222,262,272bytes and observed delta-450,560bytes is not claimed as recovery.
 The readback receipt SHA256is`38e25593fa146a893a19c0eaff45e73f89c09226bef7912a32457318175f40ab`;
 this is source-input support only,not a native/accounting/activity certificate.
+
+On9November2026the owner approves the[initial pilot](PILOT_ADMISSION.md) and
+[exact budget](pilot_admission.json),then separately accepts option/receipt
+targets as OWNER_REVIEWED_BLOCKED while other families continue. This does not
+certify those products,waive remaining family/accounting/long-campaign gates,
+admit new data requests or activate16.5/CI/release. The earlier pending-review
+statements below remain their historical entry context,not current authority.
 
 ## Authority And Dependencies
 

@@ -43868,7 +43868,7 @@ prospective recipe/data admission;16.5/16.6still wait sequentially.
 <a id="q121-16-4"></a>
 #### Phase Q121-16.4 - Economic Family Campaigns And Public Alpha Real-Market Acceptance
 
-**Status:** SOURCE_COLLECTION_COMPLETE / SOURCE_READBACK_PASS / FINANCIAL_PILOT_ADMISSION_OPEN.
+**Status:** SOURCE_READBACK_PASS / OWNER_APPROVED_BOUNDED_PILOT / FINANCIAL_QUALIFICATION_IN_PROGRESS.
 **Current registration:** [scope/architecture/admission/cleanup](../docs/upgrades/q121-16-4/registration.md),
 [retained-data inventory](../docs/upgrades/q121-16-4/data_intake.json) and
 [74-card acceptance intake](../docs/upgrades/q121-16-4/acceptance_intake.json).
@@ -43942,6 +43942,16 @@ week's known basis is negative,so the registered basis/carry entries remain
 inactive; this cannot certify their borrow/hedge/activity branches. No week,
 recipe or financial gate changes; the owner pilot/disposition decisions remain
 pending. Original entry protocol bytes stay separate from the outcome report.
+**Owner pilot/disposition approval (9November2026):** the owner approves the
+[finite pilot](../docs/upgrades/q121-16-4/PILOT_ADMISSION.md) and its
+[machine budget](../docs/upgrades/q121-16-4/pilot_admission.json):three recipes,
+fixed3..10January2022week,at most18native sessions/900seconds,one worker/thread,
+RSS2GiB,retained64MiB,scratch4GiB,5GiBreserve beyond256MiBpeak forecast. Accounting
+gate must pass before a separate long-campaign admission;no optimizer rerun.
+Unsupported option lifecycle/third pre-change cycle and real receipt-history
+targets are OWNER_REVIEWED_BLOCKED,not full-guide PASS;continue families with
+adequate source inputs without substituting semantics or implementing an engine
+extension.16.5/16.6remain sequentially waiting and CI/release remain unauthorized.
 **Goal:** exercise required families as complete researcher-like campaigns,
 not only tiny goldens, with observed market inputs and disclosed model assumptions.
 **Entry / Dependencies:**16.1/16.2;16.3 when a pilot uses WFO; qualified data

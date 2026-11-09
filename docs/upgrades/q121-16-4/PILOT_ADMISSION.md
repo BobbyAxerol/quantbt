@@ -1,6 +1,12 @@
 # Q121-16.4 Initial Financial Pilot Admission
 
-Status: PROPOSED_OWNER_REVIEW_REQUIRED / NO_FINANCIAL_EXECUTION.
+Status: OWNER_APPROVED_NOT_YET_EXECUTED.
+
+On 9 November 2026 the owner approves this finite pilot and its accounting gate,
+and separately accepts keeping unsupported option/receipt targets BLOCKED while
+continuing the families with adequate sources. That disposition is not full
+guide PASS or authorization to implement physical option delivery. All budget,
+recipe, date, fee, risk and credit constraints below remain unchanged.
 
 Read [source readback](COLLECTION_READBACK_REPORT.md) and the
 [full prospective protocol](CAMPAIGN_PROTOCOL.md). This is the first finite
