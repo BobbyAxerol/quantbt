@@ -103,12 +103,14 @@ def history():
 
 def used_seconds():
     costs=[r["wall_seconds"] for p,e,r in history()]
-    for path in (LANE/"cleanup-01/receipt.json",LANE/"readback-01/receipt.json"):
-        if path.exists():
-            value=shared.read_json(path).get("seconds")
-            if type(value) not in (int,float) or not math.isfinite(value) or value<0:
-                raise ValueError("unknown terminal pure cost")
-            costs.append(value)
+    for prefix in ("cleanup-", "readback-", "docs-final-"):
+        for folder in sorted(LANE.glob(prefix+'*')):
+            receipt=shared.read_json(folder/'receipt.json')
+            for key in ('seconds','read_only_diagnostic_seconds'):
+                value=receipt.get(key,0) if key!='seconds' else receipt.get(key)
+                if type(value) not in (int,float) or not math.isfinite(value) or value<0:
+                    raise ValueError("unknown terminal pure cost")
+                costs.append(value)
     return math.fsum(costs)
 
 

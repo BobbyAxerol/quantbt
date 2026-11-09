@@ -44315,6 +44315,17 @@ request;nonnativehandwitnessesarenotactual-outputaccountingcertificates.
 Nextgateisseparateactual-output/consumer/restorepreparationandatmost8native
 pilotsapproval;noneexecutedhere.Sharedcomposition/calendar/parent16.4OPEN,
 16.5/16.6sequentiallywaiting,nofull-guideorreal-marketedgeclaim.
+**Stage2 pure provenance followup (9November2026):**
+[current-source receipt/report](../docs/upgrades/q121-16-4/STAGE2_PROVENANCE_FOLLOWUP.md)
+bindsboth24hpairendpoints/rowhashestothedecisionfingerprint;previouswhole-source
+custodywascompletebutdecision-viewidentitywasnarrowerthanitsconsumedinputs.
+Noalpha/accounting/economicschange.All4request/spec/policydigestsremainidentical
+totheoriginalseals.Current220distincttests/10filesPASS,4request/oracle/packet
+gatePASS;tests-04setupfailurekept,notrenamedPASS.Closeoutsuccessorspreserveold
+receipts;aggregatecostnowincludesallpriorcleanup/readback/docrounds.62.711658/
+600schargedthroughreadback-02,finalmetadatachargedseparately.Hostcleanup170PIDs/
+3940pins,0busy/mismatch,+6107136freebytes;retained75821056B,scratch0.Native
+calls/imports/restores/build/HTTP/optimizer/CI/release0;pilotgrantstillpending.
 **Goal:** exercise required families as complete researcher-like campaigns,
 not only tiny goldens, with observed market inputs and disclosed model assumptions.
 **Entry / Dependencies:**16.1/16.2;16.3 when a pilot uses WFO; qualified data

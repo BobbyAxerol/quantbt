@@ -1,7 +1,9 @@
 """Prefix-frozen spot-pair intents; existing native authority owns every amount."""
 from dataclasses import dataclass, replace
 from fractions import Fraction
+from hashlib import sha256
 
+from quantbt.contracts._shared import canonical_json
 from quantbt.contracts.identity import AccountIdentityV1, AssetIdentityV1, InstrumentIdentityV1
 from quantbt.core.carry import CarryBundle, CarryEvent
 from quantbt.core.financial_family import FamilyAccountBinding, FamilyAssetBinding, FamilyExecutionSpec, FamilyInstrumentBinding
@@ -118,9 +120,15 @@ def _risk(market, at, *, source_at=None, opening=False):
 def make_pair_pilot(market, scenario="base"):
     if scenario not in ("base", "adverse"):
         raise ValueError("only registered pair base/adverse scenarios")
-    view, fingerprint = market.view(START+MS, tuple(d.name for d in DEFINITIONS))
-    returns = tuple(Fraction(market.bar(d.name, START-HOUR).closing)/
-        Fraction(market.bar(d.name, START-DAY-HOUR).closing)-1 for d in DEFINITIONS)
+    names = tuple(d.name for d in DEFINITIONS)
+    finish, _ = market.view(START+MS, names)
+    begin, _ = market.view(START-DAY+MS, names)
+    # Both endpoints are consumed by the 24h predictor. Its identity must bind
+    # the complete permitted input, not just the terminal valuation prices.
+    view = replace(finish, prices=begin.prices+finish.prices)
+    fingerprint = sha256(canonical_json(view).encode()).hexdigest()
+    returns = tuple(Fraction(last[2])/Fraction(first[2])-1
+                    for first,last in zip(begin.prices,finish.prices,strict=True))
     tied = returns[0] == returns[1]
     short = None if tied else int(returns[1] > returns[0])
     if tied:

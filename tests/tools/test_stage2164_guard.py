@@ -47,3 +47,15 @@ def test_no_network_process_or_dynamic_native_symbol(event):
     boundary=PureBoundary()
     with pytest.raises(PureViolation):boundary.audit(event,('not_executed',))
     assert boundary.count==1
+
+
+def test_followup_cost_includes_all_prior_closeout_and_document_rounds(tmp_path,monkeypatch):
+    monkeypatch.setattr(guard,'LANE',tmp_path)
+    monkeypatch.setattr(guard,'history',lambda:[(None,None,{'wall_seconds':2.0})])
+    for name,value in (('cleanup-01',3.),('cleanup-02',4.),('readback-01',5.),('docs-final-01',6.)):
+        path=tmp_path/name;path.mkdir();(path/'receipt.json').write_text(json.dumps(dict(seconds=value)))
+    assert guard.used_seconds()==20.
+    (tmp_path/'docs-final-01/receipt.json').write_text(json.dumps(dict(seconds=6.,read_only_diagnostic_seconds=.5)))
+    assert guard.used_seconds()==20.5
+    (tmp_path/'docs-final-01/receipt.json').write_text(json.dumps(dict(seconds=-1)))
+    with pytest.raises(ValueError,match='cost'):guard.used_seconds()

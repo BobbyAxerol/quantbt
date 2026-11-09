@@ -21,6 +21,14 @@ def protected():
     return pins
 
 
+def next_output(prefix):
+    paths=sorted(gate.LANE.glob(prefix+'-*'))
+    for path in paths:
+        gate.shared.read_json(path/'receipt.json')
+    number=1 if not paths else max(int(path.name.rsplit('-',1)[1]) for path in paths)+1
+    return gate.LANE/f'{prefix}-{number:02}'
+
+
 def current():
     records=gate.history()
     for role in gate.ROLES:
@@ -39,7 +47,7 @@ def current():
 
 def cleanup():
     started=time.monotonic();current();grant=gate.validate_grant(gate.shared.read_json(gate.ADMISSION))
-    prior=gate.used_seconds();out=gate.LANE/'cleanup-01';out.mkdir(exist_ok=False)
+    prior=gate.used_seconds();out=next_output('cleanup');out.mkdir(exist_ok=False)
     pins=protected();q.save(out/'protected-pins.json',pins)
     target=gate.shared.safe_path(gate.SCRATCH)
     subprocess.run(['git','check-ignore','-q',str(target.relative_to(gate.ROOT))],cwd=gate.ROOT,check=True)
@@ -55,6 +63,7 @@ def cleanup():
         aggregate_seconds=prior+seconds,host_pids_checked=checked,busy_pids=busy,protected_files=len(pins),
         mismatches=mismatches,before=before,after=after,free_byte_delta=after['free_bytes']-before['free_bytes'],
         removed_root=str(target.relative_to(gate.ROOT)),native_restorations=0,new_native_sessions=0,
+        source_pins_sha256=q.digest(gate.LANE/'commands'/records_latest_preflight()/'source-pins.json'),
         scope='PURE_OPERATIONAL_ONLY_NOT_FINANCIAL')
     q.save(out/'receipt.json',result)
     return result
@@ -63,10 +72,13 @@ def cleanup():
 def readback():
     started=time.monotonic();records=current();prior=gate.used_seconds()
     grant=gate.validate_grant(gate.shared.read_json(gate.ADMISSION))
-    cleanup=gate.shared.read_json(gate.LANE/'cleanup-01/receipt.json')
+    cleanup_path=sorted(gate.LANE.glob('cleanup-*/receipt.json'))[-1]
+    cleanup=gate.shared.read_json(cleanup_path)
     if cleanup['status']!='PASS_EXACT_HOST_CLEANUP' or gate.SCRATCH.exists():raise ValueError('cleanup not complete')
     from .campaign164_store import BlobStore, read_bundle
     preflight=next(out for out,entry,receipt in reversed(records) if entry['role']=='preflight')
+    if cleanup.get('source_pins_sha256')!=q.digest(preflight/'source-pins.json'):
+        raise ValueError('cleanup must certify the current source, not an earlier round')
     evidence=gate.shared.read_json(preflight/'gate.json');store=BlobStore(preflight/'requests',max_store_bytes=2*1024**2)
     for row in evidence['requests']:
         raw=store.get(row['request_ref'])
@@ -83,7 +95,7 @@ def readback():
         if manifest['blobs']!=row['blobs']:raise ValueError('hand blob roster changed')
     checked,busy=host_owners((gate.SCRATCH,))
     if busy:raise ValueError('scratch still in use')
-    out=gate.LANE/'readback-01';out.mkdir(exist_ok=False)
+    out=next_output('readback');out.mkdir(exist_ok=False)
     pins=protected();q.save(out/'protected-pins.json',pins)
     resources=gate.resources(grant);seconds=time.monotonic()-started
     result=dict(status='PASS_STAGE2_PURE_LOCAL_NOT_FINANCIAL' if prior+seconds<=grant['maximum_total_seconds'] else 'FAIL_RETAINED',
@@ -95,6 +107,10 @@ def readback():
         next_gate='SEPARATE_NATIVE_PILOT_PREPARATION_AND_EXECUTION_APPROVAL')
     q.save(out/'receipt.json',result)
     return result
+
+
+def records_latest_preflight():
+    return next(out.name for out,entry,receipt in reversed(gate.history()) if entry['role']=='preflight')
 
 
 def main():

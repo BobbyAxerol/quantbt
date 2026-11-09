@@ -3,6 +3,11 @@
 Status: **PASS_STAGE2_PURE_LOCAL_NOT_FINANCIAL**.
 Date: 9 November 2026, Asia/Saigon. Q121-16.4 remains open.
 
+Current-source continuation: [decision-provenance followup](STAGE2_PROVENANCE_FOLLOWUP.md)
+adds the missing first-endpoint witness and closes with **220 tests**, four
+unchanged financial payloads and a fresh cleanup/readback. The 215-test tables
+and resource totals below describe the initial round, preserved as history.
+
 ## Scope And Authority
 
 This implements the owner's approved [Stage 2 contract](STAGE2_PURE_PROPOSAL.md)
@@ -13,7 +18,7 @@ endpoints, Python/Rust financial authority, accounting and the qualified native
 wheel are unchanged. This is not a native pilot, market-calibration receipt,
 long-horizon economics result, or completion of Q121-16.4.
 
-The affected roster is nine new Stage 2 modules, **215 tests**. The previously
+The initial affected roster is nine Stage 2 test modules, **215 tests**. The previously
 qualified 407 Stage 1 cases are not rerun or added to this count. Component
 custody checks all **781** qualified core/Rust source files against their build/
 regression receipts. Five existing generated `egg-info` files are separately

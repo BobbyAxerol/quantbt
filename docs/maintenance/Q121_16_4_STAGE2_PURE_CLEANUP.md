@@ -3,6 +3,12 @@
 Status: **PASS_EXACT_HOST_CLEANUP / NOT_FINANCIAL_ACCEPTANCE**.
 9 November 2026, Asia/Saigon.
 
+Current-source [provenance followup](../upgrades/q121-16-4/STAGE2_PROVENANCE_FOLLOWUP.md)
+adds `cleanup-02/readback-02`:170hostPIDs/3,940protectedfiles,zero busy/mismatch,
+exact same inactive root only,+6,107,136observedfreebytes. Readback retained
+75,821,056bytes,scratch0;all source/data/artifacts/evidence remain. The original
+cleanup-01/readback-01 details below are historical, not overwritten receipts.
+
 The [approved inventory](../upgrades/q121-16-4/STAGE2_PURE_INVENTORY.md) permits
 only `.maturin/q121-16-4/attempt-001/scratch/stage2-pure-pytest`.
 All delegates were terminal/closed before qualification; guarded children were

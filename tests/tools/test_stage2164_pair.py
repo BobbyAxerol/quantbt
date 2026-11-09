@@ -8,7 +8,7 @@ import pytest
 from quantbt.core.financial_transport import FinancialExecutionRequestV1
 from quantbt.backends.financial_family_adapter import validate_family_request
 from tools.q121_runtime.stage2164_pair import (make_pair_pilot, PairExitPolicy, PairExitSetup,
-    START, ENTRY, EXIT, MS, HOUR, END, Q)
+    START, ENTRY, EXIT, MS, HOUR, DAY, END, Q)
 from test_spot164_facts import market, changed
 
 
@@ -52,6 +52,32 @@ def test_future_prices_do_not_choose_pair_side_loan_or_bands(field):
     assert before.policy_setup == after.policy_setup
     assert before.principal_count == after.principal_count and before.capacity_count == after.capacity_count
     assert before.request.order_bundle.instruments == after.request.order_bundle.instruments
+
+
+def test_decision_identity_binds_both_consumed_24h_endpoints():
+    value=trending();before=make_pair_pilot(value)
+    after=make_pair_pilot(changed(value,at=START-DAY-HOUR,field="closing",value="3100"))
+    assert before.prefix_returns!=after.prefix_returns
+    assert before.decisions!=after.decisions
+    # This mutation leaves direction/economics unchanged: provenance must still
+    # distinguish the observed predictor inputs even when actions happen to tie.
+    assert before.request==after.request and before.policy_setup==after.policy_setup
+    view,fingerprint=before.decisions[0]
+    assert len(view.prices)==4
+    assert [row[1] for row in view.prices]==[START-DAY-HOUR]*2+[START-HOUR]*2
+    assert view.available_at==view.cutoff==START+MS
+
+
+def test_first_endpoint_row_witness_alone_invalidates_pair_decision_identity():
+    from dataclasses import replace
+    from tools.q121_runtime.spot164_facts import SpotMarket
+    original=trending()
+    mutant=SpotMarket((name,tuple(replace(row,row_hash="f"*64)
+        if name=="ETHUSDT" and row.opened_at==START-DAY-HOUR else row for row in rows.values()))
+        for name,rows in original.rows.items())
+    before,after=make_pair_pilot(original),make_pair_pilot(mutant)
+    assert before.request==after.request and before.prefix_returns==after.prefix_returns
+    assert before.decisions!=after.decisions
 
 
 def context(at, values):

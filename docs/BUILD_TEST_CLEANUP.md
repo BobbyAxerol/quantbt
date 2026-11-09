@@ -8,6 +8,13 @@ The [unified plan](../upgrade/implement.md#mandatory-buildtest-cleanup-gate) and
 [workspace rules](../AGENTS.md#build-and-test-cleanup) govern this procedure.
 
 Latest Stage 2 pure cleanup:
+[provenance followup](upgrades/q121-16-4/STAGE2_PROVENANCE_FOLLOWUP.md) checks
+170hostPIDs/3,940protectedfiles,zero busy/mismatch;onlythe same registered
+inactivepytestrootremoved,+6,107,136observedfreebytes.Current220puretests/four
+unchangedfinancialpayloadsPASS,retained75,821,056bytes,scratch0;0native/finance/
+restore/HTTP/build.Nopilotapprovalinferred;allhistory/artifacts/data/envsremain.
+
+Earlier Stage 2 pure cleanup:
 [Q121-16.4](maintenance/Q121_16_4_STAGE2_PURE_CLEANUP.md) checks169hostPIDs/
 3,889protectedfiles,zero busy/mismatch;onlyregistered inactivepytestscratch
 removed,+8,925,184observedfreebytes. Finalpuretests215PASS,fourfullrequests/
