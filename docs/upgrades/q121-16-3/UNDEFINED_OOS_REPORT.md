@@ -1,6 +1,6 @@
 # Financial Undefined OOS Continuation
 
-Status: FINAL_SOURCE_REGRESSION_PASS / CARRY_SUCCESSOR_RUNNING.
+Status: FINAL_SOURCE_REGRESSION_PASS / CARRY_SUCCESSOR_COMPLETED.
 This is not the whole Q121-16.3 exit receipt.
 The [admission](CARRY_SUCCESSOR_ADMISSION.md) records the later operational
 qualification and actual launch; the [exit map](EXIT_GATE_MAP.md) keeps the
@@ -72,8 +72,9 @@ artifacts, data, every passing/failed receipt and current environment remain.
 Native staging/CMAdependency staging need exact restoration before another run.
 See [cleanup](../../maintenance/Q121_16_3_UNDEFINED_OOS_CLEANUP.md).
 
-Complete source-bound successor
-admission, fresh Carry Mode4and first Carry Mode5, full account/readback and
-support/R/Q synthesis, host cleanup and local commits. New failures stop with
-their evidence; no automatic retries or full-WFO recovery are authorized.
-Q121-16.4financial execution waits for16.3closeout. No remote/publication runs.
+These admission-time pending tasks are now complete in their approved scope:
+source-bound successor admission, fresh Carry Mode4and first Carry Mode5,
+full account/readback/support/R/Q synthesis and host cleanup. See the
+[phase disposition](phase_report.md). Original failures remain retained; no
+automatic retries or full-WFO recovery are inferred.16.4may now proceed to its
+separately approved discovery/recipe admission. No remote/publication runs.

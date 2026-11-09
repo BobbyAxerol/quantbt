@@ -1,8 +1,9 @@
 # Q121-16.3 Exit Gate Readback
 
-Status: CURRENT_SOFTWARE_WITNESSES_RECONCILED / CARRY_STUDIES_PENDING.
+Status: CURRENT_LOCAL_PHASE_SCOPE_COMPLETE / LIMITS_RETAINED.
 This is a read-only reconciliation of retained receipts, JUnit and test source,
-not a new execution receipt or whole-phase PASS. The
+not itself a new execution receipt. The [phase disposition](phase_report.md)
+adds completed studies, final readback/static and host cleanup. The
 [entry inventory](qualification_map.md) remains historical. The
 [approved phase](../../../upgrade/implement.md#q121-16-3) still owns the scope.
 
@@ -35,10 +36,10 @@ Counts are JUnit cases within the full regression, not financial execution count
 
 | Work package | Current evidence | Boundary / remaining gate |
 |---|---|---|
-| A: account boundaries | `test_public_runtime.py` 8 cases, `test_continuous_boundary.py` 1, `test_terminal_obligations.py` 4: independent candidate accounts, one continuous deployment, pending cancellation/reservations and debt/claims retained. | Bounded native facts establish the contract. Actual final Carry deployment and independent replay still depend on completion of the fresh study. No equity concatenation or automatic terminal flattening. |
+| A: account boundaries | `test_public_runtime.py` 8 cases, `test_continuous_boundary.py` 1, `test_terminal_obligations.py` 4: independent candidate accounts, one continuous deployment, pending cancellation/reservations and debt/claims retained. | Actual final Carry deployment/replay and independent oracle now PASS. No equity concatenation or automatic terminal flattening. |
 | B: measurement | `test_metrics.py` 59, `test_native_metrics.py` 10, `test_meta_metrics.py` 27: opening NAV, daily grid, flat days, sample variance, exact flows/FX, fees, bankruptcy and native source identity. | Synthetic literal/native oracles are separate from tradable alpha evidence. Two fixed real Carry windows independently reconcile; they do not certify every forthcoming trial. |
 | C: modes/schedules | `test_qualification_matrix.py` 24 cases includes seven applicable Mode1/3/4/legacy5 schedule cells, original scores/params/account replay, sampler and negative controls. | Financial Mode2 rejects before search. Financial nested Mode1 meta and diagnostics-first financial Mode5 are not supported by this qualification. Mode5/global control is retrospective, not causal deployment. |
-| D: public studies | TA Mode4: 28 x 128 attempts; 15 actual learned origins with at least12 matured origins and 425-day paired valid/active support. TA Mode5: 256 attempts plus9 separate post-search rows. | TA evidence is retained, not reoptimized. Fresh Carry Mode4 and first Carry Mode5 are running/queued; actual valid/active/matured support must be measured, not inferred from28 calendar folds. |
+| D: public studies | TA Mode4: 28 x 128 attempts;15learned paired active origins/425days. Carry Mode4:28 x128attempts;14learned decisions,13paired active origins/397days. Each actual fit has at least12matured origins. Both Mode5controls have256attempts. | Four completed studies; TA is reused, not reoptimized. Two Carry missing pairs remain in the28fold denominator. Economic benefit is not presumed from support. |
 | E: route parity | Current regression reruns `tests/meta_selection/test_e06_intrabar_meta.py` 16, `test_e06_intrabar_fold_contract.py` 22, `test_e07_mature.py` 40, `test_e07_lifecycle.py` 15 and `test_e07_order_bounds.py` 8. | These are the declared intrabar, callback, command and W3 contracts, not a claim that all financial families have identical sizing/protection or continuity. W3 remains reset-flat; wider financial family campaigns belong to16.4. |
 | F: causality/reuse | `test_mature_isolation.py` 17 and `test_meta_public.py` 4: actual mature fit/full-pool rank, future labels/archive/model/market facts, correction during search, permitted changes and publication order. Four sampler-continuation cases use original native financial scores. | These are named bounded witnesses, not a claim that unseen strategies cannot leak. Financial sampler continuation is same-process; it does not establish fresh-process whole-WFO/account recovery. |
 
@@ -80,23 +81,21 @@ the new financial provider or carry a deployment account. Reuse must retain
 that distinction. Old Carry pools do not contain the complete sampler,
 attempted-trial or native account state; the approved successor is a fresh run.
 
-## Remaining Closure Sequence
+## Final Closure Evidence
 
-1. Finish fresh Carry Mode4 and first Carry Mode5, or retain a typed terminal
-   failure. Verify complete attempted ledgers and separately count old work.
-2. Verify actual market/custody identities again, original final account replay,
-   score/audit parity, terminal positions/debt/claims and native accounting.
-3. Read full pool/model/selection/measurement evidence. Report all28 calendar
-   origins, unavailable pairs and actual matured/valid/active support; do not
-   infer sufficient support or economic improvement from final equity.
-4. Reconcile the shared R/Q/IS decomposition, activity, distributions and costs.
-   No CI was registered for this study: descriptive statistics are not an
-   inferential superiority claim. Missing support remains explicit.
-5. Verify frozen-source reuse, final public docs/privacy, retained failures,
-   work/resource ledger and host-verified terminal cleanup; commit closeout.
+1. Four completed study receipts plus `phase-final-readback-02`verify7,680
+   successful-study attempts;1,153old failed attempts remain additional work.
+2. Final readback re-verifies source/data/admission and all199archive members;
+   actual original-account replays and independent Carry NAV oracles PASS.
+3. Both Mode4reports retain all28origins and actual maturity/support masks;
+   Carry's two undefined pairs are not zero labels or invented paired wins.
+4. Shared R/Q/IS, activity/distribution and original-account reports disclose
+   negative/concentrated effects. No unregistered CI/superiority claim.
+5. Final architecture/docs/privacy and post-readback host cleanup PASS; exact
+   receipts/resource/source bindings are in the phase disposition above.
 
-The successor controller does not grant phase PASS. Q121-16.4..16.6 wait for
-the actual16.3 disposition; their phase gates remain separate. No CI, push,
+The successor controller does not grant phase PASS. The reviewed16.3disposition
+now enables16.4entry;16.4..16.6phase/protocol gates remain separate. No CI, push,
 merge, tag, release or public publication is authorized by this readback.
 
 ## Resource Effect Of This Readback

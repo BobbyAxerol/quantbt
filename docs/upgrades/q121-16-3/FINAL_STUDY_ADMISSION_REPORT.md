@@ -1,14 +1,18 @@
 # Q121-16.3 Final Study Admission
 
-Current status: CARRY_SUCCESSOR_RUNNING / PHASE_EXIT_OPEN.
-Queuev2is terminal: TA Mode4/5PASS; Carry Mode4FAIL_RETAINED after9archived
-origin revisions at post-selection outer OOS ZERO_VARIANCE; Carry Mode5NOT_RUN.
-Terminal host cleanupPASS. The owner-approved
+Current status: FOUR_STUDIES_COMPLETED / LOCAL_PHASE_SCOPE_COMPLETE.
+The [phase report](phase_report.md) reconciles four completed studies, current
+source/regression/readback/static gates and terminal host cleanup. TA is reused,
+not reoptimized; Carry is fresh with all prior work counted. The older sections
+below are historical admission records, not present-tense launch/exit status.
+
+Historical queuev2is terminal: TA Mode4/5PASS; Carry Mode4FAIL_RETAINED after9
+archived origin revisions at post-selection outer OOS ZERO_VARIANCE;
+Carry Mode5was then NOT_RUN. The owner-approved
 [undefined OOS amendment](undefined_oos_amendment.md) is implemented and qualified;
-the [fresh Carry-only successor](CARRY_SUCCESSOR_ADMISSION.md) starts
-2026-11-09T00:51:59UTCafter explicit owner approval. TA is not rerun; Carry is a
-new study with prior work/time retained, not sampler/WFO checkpoint restoration.
-This is not whole-phase PASS; Q121-16.4campaign execution is not started.
+the [fresh Carry-only successor](CARRY_SUCCESSOR_ADMISSION.md) has now completed
+with prior work/time retained, not sampler/WFO checkpoint restoration.
+Q121-16.4campaign finance still requires its own data/recipe admission.
 
 ## Corrected Runtime, Not Stale-Risk Timing
 

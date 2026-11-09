@@ -1,6 +1,6 @@
 # Q121-16.3 Public Carry Study Readback
 
-Status: CARRY_MODE4_COMPLETED / MODE5_RUNNING / PHASE_EXIT_OPEN.
+Status: CARRY_STUDIES_COMPLETED / LOCAL_PHASE_SCOPE_COMPLETE.
 This reads retained original-account results; it adds no optimizer, account,
 model fit, bootstrap or financial replay. See the
 [protocol](public_study_protocol.md), [registered recipe](P_CARRY_RECIPE.md),
@@ -21,7 +21,7 @@ floor-0.10 remain unchanged. No early stopping or new recipe selection occurs.
 1,516PRUNED, with128unique attempted IDs in each study. Attempt count is not
 unique effective-parameter count. The old1,152logged attempts and3,873.132801
 seconds failed Carry work remain additional cost, not recovered checkpoints.
-Carry Mode5is a separate first256attempt study, currently running.
+Carry Mode5is a separate first256attempt study, now complete.
 
 Of28calendar origins,14have an actual learned decision, folds14--27. Every
 fit has at least12actual matured origins. Thirteen learned paired valid/active
@@ -145,11 +145,49 @@ All paths below are under `.maturin/q121-16-3/attempt-001/`:
 |`public-study-carry-mode4-v3/result.json`|`0ed812bb56def85fc65407d883fab93d8bf6782b3d5ac3f6a574cb345f61aac5`|
 |`public-study-carry-mode4-v3/archive.json`|`7082dabdad9731d1d5f7ef6ad59505a6e02abd027279d9e3b3fb4877b0fd86fc`|
 
+## Legacy Mode5 Control
+
+`public-study-carry-mode5-03`PASS in1,556.122422seconds wrapper time,
+1,552.059084seconds study body. Its256attempts are94COMPLETE/162PRUNED;
+11post-search analysis rows are retained separately, not additional attempts.
+Trial79, candidate
+`01304d073244f1c559de46a21561e9b43a80da96d5afe121030c73a0417b8721`,
+selects `funding_lookback=12, entry_bps=0.30000000000000004`. The registered
+legacy `full_robust` selector chooses a medoid in a DBSCAN cluster of10;
+the selected objective is6.742807794460598, not the highest raw study score.
+
+The single full-development account starts2020-01-01, has1,582daily observations,
+finalNAV24,782.32893725, total return23.91164469%, raw Sharpe6.74280779,
+MDD0.26096467%,110actual fills, fees98.69039501and funding4,862.11037226quote
+units. The terminal spot1.211and perpetual-1211lots remain owned. Independent
+actual-fill oracle maximum NAV error is7.275957614183426e-12; original/replay
+and score/audit parity PASS. This is not a gain attributed only to funding.
+
+The manifest's28fold count denotes the comparison calendar, not28causal Mode5
+optimizations: Mode5uses one full-sample global study. Its raw ledger ID is-1,
+normalized to group0only in the attempted-budget summary. It is retrospective,
+meta-off and not diagnostics-first financial calibration, independent OOS or
+evidence of superiority over Mode4with a different account start/calendar.
+
+All17final archive members pass compressed/raw canonical digest readback.
+Study-tree peak RSS2,031,525,888bytes and child high-water2,090,426,368bytes
+remain below2GiB, but close enough to retain as resource evidence, not a promise
+of uniformly small memory. Final receipt SHA256
+`b9672ad46e18f65a1a0d797c339c0855bc9c950520299101134c94e95153c005`,
+resultSHA256`5d66dbc1a9ae7928b4a5193ceeb71773a129a38234b8fa88789e51b950ed0c2b`
+and final archiveSHA256
+`f9fc5c57763f608d2b3dba73be39705c8b121eb6c2c260aa2582f82329a9d935`.
+
 ## Remaining Gate
 
-Finish first Carry Mode5and its accounting/readback, reconcile combined
-TA/Carry work and source/data support, then perform terminal host cleanup and
-the16.3phase disposition. Shared decision-report continuous-account section is
+All four TA/Carry studies are complete. Final cold readback verifies199archive
+members,7,680successful-study attempts and1,153additional old failed-run attempts;
+no optimizer/account is rerun. Terminal queue host cleanupPASS checks149PIDs and
+5,850protected files with0mismatch/busy owners and5,050,368bytes recovered.
+Final static/documentation and post-readback host cleanup PASS. The
+[phase disposition](phase_report.md) closes the bounded local scope, not every
+guide/profile or final-package claim.
+Shared decision-report continuous-account section is
 NOT_SUPPLIED; account figures above come explicitly from `result.json`, not
 from an invented populated report section. Future-mutation claims use the
 named bounded witnesses in the exit map, not this read-only result review.

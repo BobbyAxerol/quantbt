@@ -1,6 +1,6 @@
 # Q121-16.3 Completed Public TA Studies
 
-Status: COMPLETED_TA_SCOPE / CARRY_AND_PHASE_EXIT_OPEN.
+Status: COMPLETED_TA_SCOPE_REUSED / LOCAL_PHASE_SCOPE_COMPLETE.
 This report reads sealed study outputs; it does not run another optimizer,
 financial account, model fit or uncertainty estimator. The accompanying
 [readback summary](ta_study_readback.json) records the exact retained bindings.
@@ -133,19 +133,23 @@ selector, independent OOS or evidence that Mode 5 beats causal Mode 4.
   original canonical byte count/SHA-256 and exact member inventory. Final
   manifests, not pre-report embedded manifests, give 9,902 and 654 rows. These
   rows include evidence and analysis, not extra optimizer attempts.
-- All 1,648 current source-pin members still match final qualification. No
-  source, artifact, scientific contract or existing receipt was changed to
-  produce this report. Exact native candidate 005 remains bound to the study.
+- At the original TA readback, all 1,648 source-pin members matched that
+  qualification snapshot. The later approved undefined-OOS correction is
+  separately qualified in the [current phase report](phase_report.md); old TA
+  receipts are not reissued as new-source studies. This report changes no
+  original receipt or artifact. Exact native005 remains bound to the study.
 
 Study tree peak RSS is 1,551,716,352 bytes for Mode 4 and 490,143,744 for Mode 5;
 child high-water RSS is respectively 1,570,344,960 and 493,117,440. These are
 resource observations, not matched-backend speedups. Readback creates no
 financial account, staging environment or disposable build/cache tree.
 
-## Open Exit Work
+## Disposition And Limits
 
-Carry Mode 4 and Mode 5, their independent wallet/fill/funding/NAV audit,
-combined phase synthesis and terminal host cleanup remain pending. The
+Carry Mode4andMode5, their independent wallet/fill/funding/NAV audit, combined
+phase synthesis and terminal host cleanup now pass the declared local gates;
+see [Carry results](CARRY_STUDY_RESULTS.md) and [phase disposition](phase_report.md).
+This does not expand the original TA study or its historical source claim. The
 unregistered uncertainty estimator remains
 `NOT_ESTIMATED_NO_REGISTERED_CI_PROTOCOL`; no significance/superiority claim
 is made. The approved gate does not require positive economics. Later phases,

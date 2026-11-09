@@ -1,11 +1,13 @@
 # Fresh Carry Successor Admission
 
-Status: CARRY_SUCCESSOR_RUNNING / PHASE_EXIT_OPEN.
+Status: CARRY_SUCCESSOR_COMPLETE / HOST_CLEANUP_PASS / LOCAL_PHASE_SCOPE_COMPLETE.
 
 The [exit gate readback](EXIT_GATE_MAP.md) distinguishes current bounded
 software witnesses, retained TA studies and the outstanding Carry/phase gates.
-The [Carry results](CARRY_STUDY_RESULTS.md) now record completed Mode4,
-including unavailable folds and final account/replay; Mode5and parent exit wait.
+The [Carry results](CARRY_STUDY_RESULTS.md) record completed Mode4andMode5,
+including unavailable folds and final account/replay. The
+[phase disposition](phase_report.md) supersedes admission-time pending tasks
+below without rewriting any historical receipt or original authorization.
 
 The [owner amendment](undefined_oos_amendment.md) permits one fresh Carry-only
 successor after the [qualified policy fix](UNDEFINED_OOS_REPORT.md), commit
@@ -168,3 +170,12 @@ by zero Sharpe. Runtime clocks and compatibility identity differences remain
 explicit. This adds zero financial executions, fits or optimizer attempts.
 Final applied-fold fields, full attempt ledger, support/R/Q/accounting and
 terminal cleanup still wait for completion of the fresh study.
+
+## Terminal Disposition
+
+The successor completes both studies with wrapperPASS: Carry Mode4in
+10,887.957862seconds and Mode5in1,556.122422seconds. The queue terminal receipt
+remains STUDIES_COMPLETE_PENDING_PHASE_REVIEW by design; it does not grant
+phase closure. Later final readback/static gates and host cleanup close16.3
+in the phase report above. All prior failures/time/evidence remain; no TA search
+is repeated. No new financial work is authorized by changing a status document.

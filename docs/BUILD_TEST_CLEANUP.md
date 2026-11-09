@@ -7,7 +7,16 @@ failed runs. It is not a financial, empirical, remote or release certificate.
 The [unified plan](../upgrade/implement.md#mandatory-buildtest-cleanup-gate) and
 [workspace rules](../AGENTS.md#build-and-test-cleanup) govern this procedure.
 
-Latest local financial-WFO undefined-OOS corrective round:
+Latest local financial-WFO final closeout:
+[Q121-16.3 terminal cleanup](maintenance/Q121_16_3_FINAL_CLEANUP.md) follows all
+four completed public studies and cold readback/static gates. Queue cleanup
+checks149host PIDs/5,850protected files,0mismatch/busy, with5,050,368bytes net
+recovery. Post-readback cleanup checks148PIDs/5,867files,0mismatch/busy; its
+net free-byte delta is-770,048, not claimed as recovery. All exact artifacts,
+data, receipts/failures and environments remain. Native staging needs exact
+restoration before reuse. Retained113,242,112bytes is below128MiB.
+
+Earlier local financial-WFO undefined-OOS corrective round:
 [cleanup](maintenance/Q121_16_3_UNDEFINED_OOS_CLEANUP.md) verifies150host PIDs
 and5,656protected files with0mismatch, removes only registered inactive
 native-import/pytest/Numba scratch, and observes13,762,560bytes recovery.

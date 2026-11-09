@@ -2,7 +2,23 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Latest authorized state - Q121-16.3:** **CARRY_SUCCESSOR_RUNNING / PHASE_EXIT_OPEN**.
+**Latest authorized state - Q121-16.3/16.4:** **16.3_LOCAL_SCOPE_COMPLETE /
+16.4_APPROVED_BOUNDED_DISCOVERY_NEXT**.
+The [phase report](../docs/upgrades/q121-16-3/phase_report.md) and
+[local disposition](../docs/upgrades/q121-16-3/local_phase_receipt.json) close
+16.3under the approved sequential local goal. Four public studies complete:
+7,680attempts plus1,153additional old failed-run attempts retained; no TA search
+is repeated. Final cold readback verifies199archive chunks, actual trial/params/
+clock/support/accounting and exact source/artifact/data bindings. Production
+1,786case regression and181case operational delta pass in separate overlapping
+scopes; final static/privacy and host cleanup pass. TA/Carry have15/13actual
+learned paired active origins over425/397days, with negative and concentrated
+effects disclosed, no universal economic claim. Native staging is cleaned,
+not still installed. The next authorized work is16.4discovery capped at32requests/
+16MiBand prospective recipe/data admission;16.5/16.6remain sequential, with no
+16.7/16.8, CI/push/merge/tag/release/publication activation.
+
+**Historical16.3implementation/admission context (superseded only for current status):**
 The owner approved independent candidate/forward accounts, one continuous native
 deployment account retaining positions/orders/reservations/debt/claims, and
 terminal valuation without implicit flattening or debt removal. The separately
@@ -43094,7 +43110,7 @@ installed. No automatic push, main merge, tag, CI, release or production activat
 <a id="q121-followup-acceptance"></a>
 ### Q121 Follow-Up Acceptance - Current Debt, Public Alphas And Real Data
 
-**Status:** Q121-16.1_AND_16.2_LOCAL_SCOPE_COMPLETE / Q121-16.3_CARRY_SUCCESSOR_RUNNING / Q121-16.4_TO_16.6_APPROVED_SEQUENTIAL_GOAL / Q121-16.7_TO_16.8_PROPOSED.
+**Status:** Q121-16.1_TO_16.3_LOCAL_SCOPE_COMPLETE / Q121-16.4_TO_16.6_APPROVED_SEQUENTIAL_GOAL / Q121-16.7_TO_16.8_PROPOSED.
 **Authority:** the owner requests a detailed assessment of existing/missing
 tests and smaller phases to close acceptance, with public simulated strategies
 executed through QuantBT on real data. This is planning permission only.
@@ -43103,11 +43119,10 @@ The accepted Q121-16 local disposition and all old receipts remain unchanged.
 The owner additionally requests [performance/resource work in every subphase](#q121-followup-optimization-contract)
 and [actual public strategy execution](#q121-followup-public-strategies), not
 only helper/oracle tests. The initial proposal is superseded by the approval below.
-**Current execution approval:** Q121-16.1/16.2are locally complete in their
-recorded scopes. Q121-16.3queuev2is terminal after completed TA studies and
-Carry's ninth-origin undefined OOS; its
-[current report](../docs/upgrades/q121-16-3/FINAL_STUDY_ADMISSION_REPORT.md)
-separates approved policy/source qualification from pending Carry-only studies.
+**Current execution approval:** Q121-16.1/16.2/16.3are locally complete in their
+recorded scopes. The [16.3disposition](../docs/upgrades/q121-16-3/phase_report.md)
+closes four studies, measurement/accounting/support, source/readback and cleanup;
+the old undefined-OOS failure and every prior receipt remain retained.
 The owner approves16.3closurethen16.4->16.5->16.6sequentially in a local goal;
 new recipe/data/pilot and scientific protocols still need prospective admission.
 The16.4[registration](../docs/upgrades/q121-16-4/registration.md) preserves
@@ -43127,8 +43142,8 @@ public report-ingestion behavior needs its own approved semantics before code.
 |---|---|---|---|
 | [Q121-16.1](#q121-16-1) |01..16;16-W01/W04/W05 |153records reconciled to direct slices or specific downstream gates;47lock successors; optional fixtures; current projection |LOCAL_SCOPE_COMPLETE / OWNER_REVIEW_READY |
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
-| [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | CARRY_SUCCESSOR_RUNNING / PHASE_EXIT_OPEN |
-| [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_16.3_AND_RECIPE_ADMISSION |
+| [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
+| [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | OWNER_APPROVED / PREDECESSOR_CLOSED / BOUNDED_DISCOVERY_NEXT |
 | [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
@@ -43457,7 +43472,10 @@ performance INCONCLUSIVE outcomes are not waived.16.3has not started.
 <a id="q121-16-3"></a>
 #### Phase Q121-16.3 - Financial WFO, Public Route Parity And Mature Meta Qualification
 
-**Status:** CARRY_SUCCESSOR_RUNNING / PHASE_EXIT_OPEN.
+**Status:** LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED.
+**Current disposition:** [full report](../docs/upgrades/q121-16-3/phase_report.md),
+[machine receipt](../docs/upgrades/q121-16-3/local_phase_receipt.json) and
+[terminal cleanup](../docs/maintenance/Q121_16_3_FINAL_CLEANUP.md).
 **Goal:** replace the current financial-request WFO blocker with an explicitly
 supported shared-runtime adapter and qualify realistic existing-route studies.
 **Entry / Dependencies:**16.1/16.2 pass; approved trial/deployment boundaries,
@@ -43821,10 +43839,32 @@ Registered market/custody identities match before launch, with0new financial
 executions in that preparation proof. All prior queue/class time is debited.
 No source/test/tool/example edits or other financial phase while this owner runs.
 
+**Local Scope Closeout (2026-11-09, UTC):** both fresh Carry studies complete
+with exact1,656-member source/native/data identity unchanged. Carry Mode4has
+28x128attempts,2,068COMPLETE/1,516PRUNED;14actual learned decisions with13paired
+valid/active origins across397days and minimum12actual matured origins before
+fit. Two undefined pairs stay in the28fold denominator. Carry Mode5has256attempts,
+94COMPLETE/162PRUNED plus11separate analysis rows. Original/score/audit replay
+and independent actual-fill/funding NAV oracles PASS, max error<=7.28e-12;
+terminal inventory is retained. Native/active final Carry NAV20,472.36239806/
+20,484.98134579does not replace fold R/Q. Learned meanR0.597002splits into
+IS0.418121andQ0.178881; only one paired Q improvement, no broad benefit claim.
+TA's negative learned R/Q remains visible and its optimizer is not repeated.
+All four successful studies total7,680attempts;1,153old failed-run attempts
+remain extra. Final readback02verifies199chunks, actual ledgers/deployment/
+clocks/support and all input/artifact pins with0new accounts/optimizers/fits.
+Its first global-ID harness failure is retained, not relabeled. Final static
+gates PASS; terminal cleanup checks148PIDs/5,867protected files,0mismatch/busy.
+Last net free-byte delta-770,048is not called recovery; retained113,242,112bytes
+is under128MiB. The [reports and limits](../docs/upgrades/q121-16-3/phase_report.md)
+close this local scope under the owner goal, not whole-guide/package/remote
+qualification.16.4entry is now enabled only for approved bounded discovery and
+prospective recipe/data admission;16.5/16.6still wait sequentially.
+
 <a id="q121-16-4"></a>
 #### Phase Q121-16.4 - Economic Family Campaigns And Public Alpha Real-Market Acceptance
 
-**Status:** OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_Q121_16_3_CLOSEOUT_AND_RECIPE_ADMISSION.
+**Status:** OWNER_APPROVED / PREDECESSOR_CLOSED / BOUNDED_DISCOVERY_NEXT.
 **Current registration:** [scope/architecture/admission/cleanup](../docs/upgrades/q121-16-4/registration.md),
 [retained-data inventory](../docs/upgrades/q121-16-4/data_intake.json) and
 [74-card acceptance intake](../docs/upgrades/q121-16-4/acceptance_intake.json).
