@@ -18,6 +18,7 @@
     "credentials": "FORBIDDEN",
     "methods": ["GET"],
     "per_request_timeout_seconds": 20,
+    "maximum_job_seconds": 600,
     "numeric_threads": 1,
     "owned_rss_bytes": 2147483648,
     "retained_lane_bytes": 67108864,
