@@ -691,6 +691,14 @@ pub fn run_observed_financial_carry_v1(
     bundle: CarryBundleV1,
     observations: Option<FinancialObservationPlanV1>,
 ) -> Result<(FinancialReplayOutputV1, CarryReportV1, Vec<LiquidityPointV1>), CarryReplayFailureV1> {
+    run_budgeted_financial_carry_v1(request, bundle, observations.map(FinancialObservationPlan::V1))
+}
+
+pub fn run_budgeted_financial_carry_v1(
+    request: FinancialReplayRequestV1,
+    bundle: CarryBundleV1,
+    observations: Option<FinancialObservationPlan>,
+) -> Result<(FinancialReplayOutputV1, CarryReportV1, Vec<LiquidityPointV1>), CarryReplayFailureV1> {
     let cutoff = request.valuation.as_of;
     let early = |error| CarryReplayFailureV1 {
         financial: FinancialReplayFailureV1 {
@@ -705,7 +713,7 @@ pub fn run_observed_financial_carry_v1(
     };
     let mut session = CarrySessionV1::new(request, bundle).map_err(early)?;
     if let Some(plan) = observations {
-        if let Err(error) = session.enable_observations(plan) {return Err(session.failure(error));}
+        if let Err(error) = session.enable_budgeted_observations(plan) {return Err(session.failure(error));}
     }
     if let Err(error) = session.advance_through(cutoff) {
         return Err(session.failure(error));

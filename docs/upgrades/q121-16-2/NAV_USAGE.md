@@ -68,6 +68,42 @@ All returned NumPy buffers have immutable bytes backing, including after trusted
 copy/pickle reconstruction. Optional audit postings remain retention-dependent;
 explicitly requested NAV inputs do not disappear under score retention.
 
+## Explicit Larger Observation Budget
+
+`FinancialObservationPlan` remains input schema 1, with at most 100,000
+snapshots and a fixed 1,000,000 conceptual-cell ceiling. A separate local
+candidate option is available for larger, explicitly budgeted outputs:
+
+```python
+from dataclasses import replace
+from quantbt.core.financial_observations import FinancialObservationPlanV2
+
+request = replace(request, observation_plan=FinancialObservationPlanV2(
+    opening_at=0, grid_times=(0, 10, 20), capture_events=True,
+    maximum_snapshots=200_000, maximum_cells=2_000_000,
+))
+```
+
+This is an input resource extension, not a different account or valuation law.
+The wheel must advertise `FINANCIAL_OBSERVATION_BUDGET_SCHEMA_VERSION == 2`
+and output `FINANCIAL_OBSERVATION_SCHEMA_VERSION == 1`. Typed envelopes also
+require `financial_observation_budget_v2`; old wheels reject before mutation,
+never silently use V1. Existing V1 request fields, default caps and canonical
+identity are unchanged. Core/native package versions alone do not grant support.
+
+Per snapshot, cells count balance rows + position rows + account count + FX
+slots + instrument-mark slots, including absent price slots. Cells are not
+bytes or just `len(nav)`; the total cap and snapshot cap are both enforced.
+Opening, requested grids, event/feedback and pre/post-capital rows all count.
+Larger budgets do not reserve memory in advance or guarantee a particular
+campaign will fit. Keep a caller-side RSS/output budget as well.
+
+On exhaustion after a committed event, the request fails with partial committed
+facts and incomplete history; it does not truncate into a successful result or
+undo the fill. A failed session cannot be reused as a successful continuation.
+The [local admission](../q121-16-4/OBSERVATION_BUDGET_V2_ADMISSION.md) and subsequent
+source-bound qualification distinguish this option from any long-study grant.
+
 Financial-request WFO is not inferred from these NAV buffers. The separately
 approved [typed envelope and narrow recorded reports](TRANSPORT_USAGE.md) reuse
 the same owner; their qualification is separate from the historical NAV receipt.

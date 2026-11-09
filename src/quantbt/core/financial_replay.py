@@ -10,7 +10,7 @@ from dataclasses import dataclass, field
 from typing import Any, TYPE_CHECKING
 from .carry import CarryBundle
 from .product_lifecycle import ProductBundle
-from .financial_observations import FinancialObservationPlan
+from .financial_observations import FinancialObservationPlan, FinancialObservationPlanV2
 
 if TYPE_CHECKING:
     from .risk import RiskRequest
@@ -103,7 +103,7 @@ class FinancialReplayRequest:
     product_bundle: ProductBundle | None = None
     risk_request: RiskRequest | None = None
     order_bundle: OrderExecutionBundle | None = None
-    observation_plan: FinancialObservationPlan | None = None
+    observation_plan: FinancialObservationPlan | FinancialObservationPlanV2 | None = None
     schema_version: int = field(default=1, init=False)
 
 
@@ -119,10 +119,17 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
         require_native_boundary(envelope.handshake, native)
 
     if request.observation_plan is not None:
-        if not isinstance(request.observation_plan, FinancialObservationPlan):
-            raise TypeError("observation_plan must be FinancialObservationPlan")
+        if (type(request.observation_plan) is not FinancialObservationPlanV2
+                and not isinstance(request.observation_plan, FinancialObservationPlan)):
+            raise TypeError("observation_plan must be FinancialObservationPlan or FinancialObservationPlanV2")
         request.observation_plan.validate_horizon(request.as_of)
-        if getattr(native, "FINANCIAL_OBSERVATION_SCHEMA_VERSION", 0) != 1:
+        if type(request.observation_plan) is FinancialObservationPlanV2:
+            budget_version = getattr(native, "FINANCIAL_OBSERVATION_BUDGET_SCHEMA_VERSION", 0)
+            output_version = getattr(native, "FINANCIAL_OBSERVATION_SCHEMA_VERSION", 0)
+            if (type(budget_version) is not int or budget_version != 2
+                    or type(output_version) is not int or output_version != 1):
+                raise RuntimeError("native wheel lacks financial observation budget v2 with observations v1; no silent budget fallback")
+        elif getattr(native, "FINANCIAL_OBSERVATION_SCHEMA_VERSION", 0) != 1:
             raise RuntimeError("native wheel lacks financial observations v1; no terminal-NAV reconstruction")
 
     from .carry import requires_historical_funding

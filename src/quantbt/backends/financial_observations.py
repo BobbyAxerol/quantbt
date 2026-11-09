@@ -12,7 +12,7 @@ from typing import cast
 
 import numpy as np
 
-from ..core.financial_observations import FinancialObservationPlan
+from ..core.financial_observations import FinancialObservationPlan, FinancialObservationPlanV2
 
 __all__ = ["FinancialObservationHistory", "lower_financial_observation_plan"]
 
@@ -45,7 +45,7 @@ _NATIVE_DTYPES = {
 
 
 def lower_financial_observation_plan(
-    plan: FinancialObservationPlan | None, *, as_of: int,
+    plan: FinancialObservationPlan | FinancialObservationPlanV2 | None, *, as_of: int,
 ) -> Mapping[str, object] | None:
     """Validate an opted-in grid against its request, without native execution.
 
@@ -56,9 +56,18 @@ def lower_financial_observation_plan(
     """
     if plan is None:
         return None
-    if type(plan) is not FinancialObservationPlan:
-        raise TypeError("observation plan must be FinancialObservationPlan or None")
+    if type(plan) not in (FinancialObservationPlan, FinancialObservationPlanV2):
+        raise TypeError("observation plan must be FinancialObservationPlan, FinancialObservationPlanV2 or None")
     plan.validate_horizon(as_of)
+    if type(plan) is FinancialObservationPlanV2:
+        return MappingProxyType({
+            "schema_version": plan.schema_version,
+            "opening_at": plan.opening_at,
+            "grid_times": plan.grid_times,
+            "capture_events": plan.capture_events,
+            "maximum_snapshots": plan.maximum_snapshots,
+            "maximum_cells": plan.maximum_cells,
+        })
     return MappingProxyType({
         "schema_version": plan.schema_version,
         "opening_at": plan.opening_at,

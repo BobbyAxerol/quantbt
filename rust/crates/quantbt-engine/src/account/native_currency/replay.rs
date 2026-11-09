@@ -48,6 +48,13 @@ pub fn run_observed_financial_replay_v1(
     request: FinancialReplayRequestV1,
     plan: Option<FinancialObservationPlanV1>,
 ) -> Result<FinancialReplayOutputV1, FinancialReplayFailureV1> {
+    run_budgeted_financial_replay_v1(request, plan.map(FinancialObservationPlan::V1))
+}
+
+pub fn run_budgeted_financial_replay_v1(
+    request: FinancialReplayRequestV1,
+    plan: Option<FinancialObservationPlan>,
+) -> Result<FinancialReplayOutputV1, FinancialReplayFailureV1> {
     let early = |error| FinancialReplayFailureV1 {
         error,
         account: None,
@@ -61,7 +68,7 @@ pub fn run_observed_financial_replay_v1(
         )));
     }
     let mut history = plan
-        .map(|p| FinancialObservationHistoryV1::new(p, request.valuation.as_of))
+        .map(|p| FinancialObservationHistoryV1::new_budgeted(p, request.valuation.as_of))
         .transpose()
         .map_err(early)?;
     if let Some(history) = &history {

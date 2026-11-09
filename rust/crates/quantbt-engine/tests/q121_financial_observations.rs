@@ -125,6 +125,254 @@ fn bundle(value: f64) -> CarryBundleV1 {
     }
 }
 
+fn budgeted(plan: FinancialObservationPlanV1, maximum_cells: usize) -> FinancialObservationPlan {
+    FinancialObservationPlan::V2(FinancialObservationPlanV2 {
+        plan,
+        maximum_cells,
+    })
+}
+
+fn observation_operations() -> Vec<FinancialOperationV1> {
+    vec![
+        op(
+            1,
+            20,
+            FinancialOperationKindV1::Capital {
+                from: None,
+                to: Some(A),
+                amount: ResourceAmountV1 {
+                    currency: USD,
+                    count: 200,
+                },
+            },
+        ),
+        op(
+            2,
+            25,
+            FinancialOperationKindV1::AccrueInterest {
+                account: A,
+                amount: ResourceAmountV1 {
+                    currency: USD,
+                    count: 3,
+                },
+            },
+        ),
+        op(
+            3,
+            28,
+            FinancialOperationKindV1::AccrueReceivable {
+                account: A,
+                amount: ResourceAmountV1 {
+                    currency: USD,
+                    count: 5,
+                },
+            },
+        ),
+    ]
+}
+
+fn income_operations() -> Vec<FinancialOperationV1> {
+    [(1, 10, 5), (2, 20, 7)]
+        .into_iter()
+        .map(|(id, at, count)| {
+            op(
+                id,
+                at,
+                FinancialOperationKindV1::SettledCashflow {
+                    account: A,
+                    amount: ResourceAmountV1 {
+                        currency: USD,
+                        count,
+                    },
+                    channel: SettledCashflowChannelV1::Income,
+                },
+            )
+        })
+        .collect()
+}
+
+fn empty_bundle() -> CarryBundleV1 {
+    let mut b = bundle(90.);
+    b.events.clear();
+    b
+}
+
+fn clock_fields(c: FinancialObservationClockV1) -> (i64, i64, i64, i64, u64, u64, u64, u8) {
+    (
+        c.sampled_at,
+        c.economic_at,
+        c.available_at,
+        c.received_at,
+        c.event_id,
+        c.source_id,
+        c.source_sequence,
+        c.kind,
+    )
+}
+
+fn assert_same_history(a: &FinancialObservationHistoryV1, b: &FinancialObservationHistoryV1) {
+    assert_eq!(a.complete, b.complete);
+    assert_eq!(a.len, b.len);
+    assert_eq!(a.next_grid(), b.next_grid());
+    let a = a.rows();
+    let b = b.rows();
+    assert_eq!(a.len(), b.len());
+    for (a, b) in a.into_iter().zip(b) {
+        assert_eq!(clock_fields(a.clock), clock_fields(b.clock));
+        assert_eq!(a.valuation, b.valuation);
+        assert_eq!(a.balances, b.balances);
+        assert_eq!(a.positions, b.positions);
+        assert_eq!(a.flow_count, b.flow_count);
+        assert_eq!(a.prices, b.prices);
+    }
+}
+
+fn assert_same_output(a: &FinancialReplayOutputV1, b: &FinancialReplayOutputV1) {
+    assert_eq!(a.account.state(), b.account.state());
+    assert_eq!(a.account.posting_count(), b.account.posting_count());
+    assert_eq!(a.account.postings(), b.account.postings());
+    assert_eq!(a.account.position_postings(), b.account.position_postings());
+    assert_eq!(a.account.flows(), b.account.flows());
+    assert_eq!(a.account.discrepancies(), b.account.discrepancies());
+    assert_eq!(a.account.operation_count(), b.account.operation_count());
+    assert_eq!(
+        a.account.last_committed_operation(),
+        b.account.last_committed_operation()
+    );
+    assert_eq!(a.account.poisoned(), b.account.poisoned());
+    assert_eq!(a.valuation, b.valuation);
+    assert_eq!(a.accepted_operations, b.accepted_operations);
+    assert_eq!(a.duplicate_operations, b.duplicate_operations);
+    match (&a.observations, &b.observations) {
+        (Some(a), Some(b)) => assert_same_history(a, b),
+        (None, None) => {}
+        _ => panic!("observation presence differs"),
+    }
+}
+
+#[test]
+fn budget_v2_boundaries_preserve_v1_and_reject_before_account_creation() {
+    for (snapshots, cells) in [(2, 1), (100_001, 1_000_001), (200_000, 2_000_000)] {
+        let mut p = plan(false);
+        p.grid_times.clear();
+        p.maximum_snapshots = snapshots;
+        assert!(budgeted(p.clone(), cells).validate(30).is_ok());
+        assert_eq!(p.validate(30).is_ok(), snapshots <= 100_000);
+    }
+    for (snapshots, cells) in [(1, 1), (200_001, 1), (2, 0), (2, 2_000_001)] {
+        let mut p = plan(false);
+        p.grid_times.clear();
+        p.maximum_snapshots = snapshots;
+        let failure = run_budgeted_financial_replay_v1(
+            request(FinancialRetentionV1::Score, income_operations()), Some(budgeted(p, cells)),
+        ).unwrap_err();
+        assert!(matches!(failure.error, FinancialErrorV1::InvalidInput(_)));
+        assert!(failure.account.is_none() && failure.observations.is_none());
+    }
+}
+
+#[test]
+fn budget_v2_retention_clocks_facts_and_carry_match_v1() {
+    for retention in [FinancialRetentionV1::Score, FinancialRetentionV1::Compact, FinancialRetentionV1::Audit] {
+        let a = run_observed_financial_carry_v1(
+            request(retention, observation_operations()), bundle(90.), Some(plan(true)),
+        ).unwrap();
+        let b = run_budgeted_financial_carry_v1(
+            request(retention, observation_operations()), bundle(90.),
+            Some(budgeted(plan(true), 2_000_000)),
+        ).unwrap();
+        assert_same_output(&a.0, &b.0);
+        assert_eq!(a.0.valuation.nav, Some(1192.));
+        let direct_a = run_observed_financial_replay_v1(
+            request(retention, observation_operations()), Some(plan(true)),
+        ).unwrap();
+        let direct_b = run_budgeted_financial_replay_v1(
+            request(retention, observation_operations()), Some(budgeted(plan(true), 2_000_000)),
+        ).unwrap();
+        assert_same_output(&direct_a, &direct_b);
+    }
+}
+
+#[test]
+fn budget_v2_exact_snapshot_maximum_captures_and_drops_nonrecursively() {
+    let mut r = request(FinancialRetentionV1::Score, vec![]);
+    r.valuation.as_of = 200_000;
+    for price in r.valuation.fx_to_reporting.iter_mut().chain(r.valuation.instrument_marks.iter_mut()).flatten() {
+        price.maximum_age_ns = 200_000;
+    }
+    let p = FinancialObservationPlanV1 {
+        opening_at: 0, grid_times: (1..199_999).collect(),
+        capture_events: false, maximum_snapshots: 200_000,
+    };
+    assert!(p.validate(200_000).is_err());
+    let out = run_budgeted_financial_replay_v1(r, Some(budgeted(p, 2_000_000))).unwrap();
+    let h = out.observations.unwrap();
+    assert!(h.complete);
+    assert_eq!(h.len, 200_000);
+    assert!(h.rows().iter().all(|row| row.valuation.nav == Some(1000.)));
+    let fork = h.clone();
+    drop(h);
+    assert_eq!(fork.rows().last().unwrap().clock.sampled_at, 200_000);
+    drop(fork);
+}
+
+#[test]
+fn budget_v2_cell_boundary_rejection_is_atomic_for_history() {
+    let r = request(FinancialRetentionV1::Score, vec![]);
+    let frame = r.valuation.clone();
+    let account = FinancialAccountV1::new(r.plan, r.opening, r.retention).unwrap();
+    let mut p = plan(false);
+    p.grid_times.clear();
+    let mut h = FinancialObservationHistoryV1::new_budgeted(budgeted(p, 10), 30).unwrap();
+    h.capture(&account, &frame, FinancialObservationClockV1::boundary(0, 0)).unwrap();
+    let mut fork = h.clone();
+    for history in [&mut h, &mut fork] {
+        history.capture(&account, &frame, FinancialObservationClockV1::boundary(10, 4)).unwrap();
+        assert_eq!(history.capture(&account, &frame, FinancialObservationClockV1::boundary(20, 4)),
+            Err(FinancialErrorV1::Capacity));
+        assert_eq!(history.len, 2);
+        assert_eq!(history.rows().last().unwrap().clock.sampled_at, 10);
+    }
+    assert_same_history(&h, &fork);
+    assert_eq!(account.state().balances[&(A, USD)].available, 1000);
+}
+
+#[test]
+fn budget_v2_checkpoint_reset_and_postcommit_failure_are_isolated() {
+    let mut p = plan(true);
+    p.grid_times.clear();
+    let mut s = CarrySessionV1::new(request(FinancialRetentionV1::Score, income_operations()), empty_bundle()).unwrap();
+    s.enable_budgeted_observations(budgeted(p.clone(), 10)).unwrap();
+    s.advance_through(10).unwrap();
+    let mut fork = s.checkpoint().unwrap();
+    for session in [&mut s, &mut fork] {
+        assert_eq!(session.advance_through(30), Err(FinancialErrorV1::CommittedOutputIncomplete));
+        assert_eq!(session.account().state().balances[&(A, USD)].available, 1012);
+        assert_eq!(session.observation_history().unwrap().len, 2);
+        assert!(matches!(session.checkpoint(), Err(FinancialErrorV1::Poisoned)));
+    }
+    assert_same_history(s.observation_history().unwrap(), fork.observation_history().unwrap());
+    let fresh = run_budgeted_financial_carry_v1(
+        request(FinancialRetentionV1::Score, income_operations()), empty_bundle(), Some(budgeted(p, 100)),
+    ).unwrap().0;
+    assert!(fresh.observations.as_ref().unwrap().complete);
+    assert_eq!(fresh.account.state().balances[&(A, USD)].available, 1012);
+}
+
+#[test]
+fn budget_v2_exhausted_closing_snapshot_preserves_facts_and_poison() {
+    let mut p = plan(true);
+    p.grid_times = vec![30];
+    p.maximum_snapshots = 4;
+    let mut s = CarrySessionV1::new(request(FinancialRetentionV1::Score, income_operations()), empty_bundle()).unwrap();
+    s.enable_budgeted_observations(budgeted(p, 100)).unwrap();
+    s.advance_through(30).unwrap();
+    assert_eq!(s.finish_observations(30), Err(FinancialErrorV1::CommittedOutputIncomplete));
+    assert_eq!(s.account().state().balances[&(A, USD)].available, 1012);
+    assert!(matches!(s.checkpoint(), Err(FinancialErrorV1::Poisoned)));
+    assert!(!s.observation_history().unwrap().complete);
+}
+
 #[test]
 fn no_fill_mtm_flow_debt_claim_and_retention_use_one_account() {
     let mut reference = None;

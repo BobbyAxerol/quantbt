@@ -4,27 +4,31 @@ use crate::{account::native_currency::*, session::causal_clock::*};
 
 impl CarrySessionV1 {
     pub fn enable_observations(&mut self, plan: FinancialObservationPlanV1) -> FinancialResult<()> {
+        self.enable_budgeted_observations(FinancialObservationPlan::V1(plan))
+    }
+
+    pub fn enable_budgeted_observations(&mut self, plan: FinancialObservationPlan) -> FinancialResult<()> {
         if self.frontier.is_some() || self.observations.is_some() || self.poisoned {
             return Err(FinancialErrorV1::InvalidInput(
                 "observations before session advance only",
             ));
         }
         plan.validate(self.frame.as_of)?;
+        let opening = plan.clocks().opening_at;
         if self
             .financial
             .values()
-            .any(|op| op.available_at < plan.opening_at)
+            .any(|op| op.available_at < opening)
             || self
                 .economic
                 .values()
-                .any(|event| event.available_at < plan.opening_at)
+                .any(|event| event.available_at < opening)
         {
             return Err(FinancialErrorV1::InvalidInput(
                 "observation opening after input event",
             ));
         }
-        let opening = plan.opening_at;
-        self.observations = Some(FinancialObservationHistoryV1::new(plan, self.frame.as_of)?);
+        self.observations = Some(FinancialObservationHistoryV1::new_budgeted(plan, self.frame.as_of)?);
         self.capture_observation(FinancialObservationClockV1::boundary(opening, 0))
     }
 

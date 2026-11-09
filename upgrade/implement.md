@@ -44008,6 +44008,15 @@ checks161hostPIDs/6,516protected files,0mismatch/busy;pytestscratch absent,no
 deletion or recovery claimed. Retained19.043MiB below64MiB,all data/artifact/
 failed/passingevidence/envs unchanged;source sidecar closed. Native traded-loan
 proof and captureextension approval are not waived by these45purecases.
+**Owner-approved observation budget V2:** the owner now approves the narrow
+[local implementation/qualification admission](../docs/upgrades/q121-16-4/OBSERVATION_BUDGET_V2_ADMISSION.md):
+separate opt-in200,000snapshot/2,000,000cell input,unchangedV1/default/identity,
+outputschema1/accounting/clocks. Unsupported wheels reject before mutation;
+boundary,ownership,rollback andV1/V2parity precede a separate local native build.
+One thread,RSS2GiB,scratch4GiB,total16.4retained64MiB,diskreserve5GiB+1GiBforecast,
+900seconds/command and1,800seconds aggregate correctness/build,no automatic
+retry/network/CI/release. This is not a reset of the18sessionpilot grant and
+does not admit the still-pending long campaign. Implementation is pending.
 **Goal:** exercise required families as complete researcher-like campaigns,
 not only tiny goldens, with observed market inputs and disclosed model assumptions.
 **Entry / Dependencies:**16.1/16.2;16.3 when a pilot uses WFO; qualified data

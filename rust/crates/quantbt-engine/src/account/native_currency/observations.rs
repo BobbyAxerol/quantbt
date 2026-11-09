@@ -12,9 +12,13 @@ pub struct FinancialObservationPlanV1 {
 
 impl FinancialObservationPlanV1 {
     pub fn validate(&self, horizon: i64) -> FinancialResult<()> {
+        self.validate_limit(horizon, 100_000)
+    }
+
+    fn validate_limit(&self, horizon: i64, maximum: usize) -> FinancialResult<()> {
         if self.opening_at > horizon
             || self.maximum_snapshots < 2
-            || self.maximum_snapshots > 100_000
+            || self.maximum_snapshots > maximum
             || self.grid_times.len().saturating_add(2) > self.maximum_snapshots
             || self.grid_times.windows(2).any(|pair| pair[0] >= pair[1])
             || self
@@ -25,6 +29,42 @@ impl FinancialObservationPlanV1 {
             return Err(FinancialErrorV1::InvalidInput("financial observation plan"));
         }
         Ok(())
+    }
+}
+
+/// Explicit input-budget extension; clocks and output rows remain V1.
+#[derive(Clone, Debug)]
+pub struct FinancialObservationPlanV2 {
+    pub plan: FinancialObservationPlanV1,
+    pub maximum_cells: usize,
+}
+
+impl FinancialObservationPlanV2 {
+    pub fn validate(&self, horizon: i64) -> FinancialResult<()> {
+        self.plan.validate_limit(horizon, 200_000)?;
+        if !(1..=2_000_000).contains(&self.maximum_cells) {
+            return Err(FinancialErrorV1::InvalidInput("financial observation cell budget"));
+        }
+        Ok(())
+    }
+}
+
+#[derive(Clone, Debug)]
+pub enum FinancialObservationPlan {
+    V1(FinancialObservationPlanV1),
+    V2(FinancialObservationPlanV2),
+}
+
+impl FinancialObservationPlan {
+    pub fn validate(&self, horizon: i64) -> FinancialResult<()> {
+        match self {
+            Self::V1(plan) => plan.validate(horizon),
+            Self::V2(plan) => plan.validate(horizon),
+        }
+    }
+
+    pub fn clocks(&self) -> &FinancialObservationPlanV1 {
+        match self { Self::V1(plan) => plan, Self::V2(plan) => &plan.plan }
     }
 }
 
@@ -93,6 +133,7 @@ pub struct FinancialObservationHistoryV1 {
     pub(crate) grid_cursor: usize,
     tail: Option<Arc<HistoryNode>>,
     cells: usize,
+    maximum_cells: usize,
     cache: FinancialValuationCacheV1,
 }
 
@@ -107,7 +148,15 @@ impl std::fmt::Debug for FinancialObservationHistoryV1 {
 
 impl FinancialObservationHistoryV1 {
     pub fn new(plan: FinancialObservationPlanV1, horizon: i64) -> FinancialResult<Self> {
+        Self::new_budgeted(FinancialObservationPlan::V1(plan), horizon)
+    }
+
+    pub fn new_budgeted(plan: FinancialObservationPlan, horizon: i64) -> FinancialResult<Self> {
         plan.validate(horizon)?;
+        let (plan, maximum_cells) = match plan {
+            FinancialObservationPlan::V1(plan) => (plan, 1_000_000),
+            FinancialObservationPlan::V2(plan) => (plan.plan, plan.maximum_cells),
+        };
         Ok(Self {
             plan,
             complete: false,
@@ -115,6 +164,7 @@ impl FinancialObservationHistoryV1 {
             grid_cursor: 0,
             tail: None,
             cells: 0,
+            maximum_cells,
             cache: FinancialValuationCacheV1::default(),
         })
     }
@@ -154,7 +204,7 @@ impl FinancialObservationHistoryV1 {
             .saturating_add(account.plan.accounts.len())
             .saturating_add(frame.fx_to_reporting.len())
             .saturating_add(frame.instrument_marks.len());
-        if self.cells.saturating_add(cells) > 1_000_000 {
+        if self.cells.saturating_add(cells) > self.maximum_cells {
             return Err(FinancialErrorV1::Capacity);
         }
         let mut frame = frame.clone();

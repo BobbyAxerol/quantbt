@@ -9819,6 +9819,7 @@ fn _quantbt_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_class::<financial_output::FinancialReplayOutputCore>()?;
     module.add_class::<financial_observations::FinancialObservationOutputCore>()?;
     module.add("FINANCIAL_OBSERVATION_SCHEMA_VERSION", 1_u32)?;
+    module.add("FINANCIAL_OBSERVATION_BUDGET_SCHEMA_VERSION", 2_u32)?;
     module.add_function(wrap_pyfunction!(native_portfolio_target_preflight, module)?)?;
     module.add_function(wrap_pyfunction!(
         native_package_transaction_preflight,

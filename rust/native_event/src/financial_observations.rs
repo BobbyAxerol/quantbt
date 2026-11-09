@@ -6,7 +6,7 @@ use quantbt_engine::account::native_currency::*;
 pub(crate) fn lower(
     request: &Bound<'_, PyAny>,
     horizon: i64,
-) -> PyResult<Option<FinancialObservationPlanV1>> {
+) -> PyResult<Option<FinancialObservationPlan>> {
     if !request.hasattr("observation_plan")? {
         return Ok(None);
     }
@@ -15,7 +15,8 @@ pub(crate) fn lower(
         return Ok(None);
     }
     let integer = crate::financial_request::int_attr;
-    if integer(&value, "schema_version")? != 1 {
+    let version = integer(&value, "schema_version")?;
+    if ![1, 2].contains(&version) {
         return Err(PyValueError::new_err(
             "unsupported financial observation schema",
         ));
@@ -30,6 +31,15 @@ pub(crate) fn lower(
         capture_events: flag.extract()?,
         maximum_snapshots: usize::try_from(integer(&value, "maximum_snapshots")?)
             .map_err(|_| PyValueError::new_err("invalid observation capacity"))?,
+    };
+    let plan = if version == 1 {
+        FinancialObservationPlan::V1(plan)
+    } else {
+        FinancialObservationPlan::V2(FinancialObservationPlanV2 {
+            plan,
+            maximum_cells: usize::try_from(integer(&value, "maximum_cells")?)
+                .map_err(|_| PyValueError::new_err("invalid observation cell budget"))?,
+        })
     };
     plan.validate(horizon)
         .map_err(|e| PyValueError::new_err(e.to_string()))?;

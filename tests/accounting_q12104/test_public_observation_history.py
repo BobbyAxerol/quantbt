@@ -10,7 +10,7 @@ import pytest
 
 from quantbt import QuantBTEndpoint
 from quantbt.core.carry import CarryBundle, CarryEvent
-from quantbt.core.financial_observations import FinancialObservationPlan
+from quantbt.core.financial_observations import FinancialObservationPlan, FinancialObservationPlanV2
 from quantbt.core.financial_replay import (
     FinancialCurrency, FinancialInstrument, FinancialOperation, FinancialPrice,
     FinancialReplayRequest, native_financial_module, run_financial_replay,
@@ -142,7 +142,8 @@ def test_flow_with_fee_is_a_financial_boundary_not_an_automatic_twr_factor():
     assert result.summary()["financial_observations"]["flow_return_status"] == "FACTS_ONLY_REQUIRES_FLOW_AND_COST_RECONCILIATION"
 
 
-def test_same_clock_callback_grid_waits_for_committed_actions_without_leaking_audit():
+@pytest.mark.parametrize("plan_type", [FinancialObservationPlan, FinancialObservationPlanV2])
+def test_same_clock_callback_grid_waits_for_committed_actions_without_leaking_audit(plan_type):
     from quantbt.core.order_execution import (
         OrderExecutionBundle, OrderExecutionCommand, OrderExecutionInstrument,
         OrderExecutionOpportunity, OrderExecutionProfile, OrderExecutionScheduledCommand,
@@ -171,7 +172,7 @@ def test_same_clock_callback_grid_waits_for_committed_actions_without_leaking_au
             liquidity_id=1, symbol=0, side=1, price_ticks=100, lots=1, role="taker", maximum_age_ns=0),),
         decision_times=(0, 10, 11), maximum_events=256, initial_risk=initial)
     r = replace(request(), operations=(), carry_bundle=None, opening_positions=(),
-        order_bundle=bundle, observation_plan=FinancialObservationPlan(
+        order_bundle=bundle, observation_plan=plan_type(
             opening_at=0, grid_times=(0, 10, 11, 30), maximum_snapshots=100))
 
     class Strategy:

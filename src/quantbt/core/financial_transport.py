@@ -26,7 +26,7 @@ _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     "order_execution_v1", "order_recorded_reports_v1", "financial_observations_v1",
     "order_effective_rules_v1", "liquidity_execution_v1", "order_algorithms_v1",
     "package_execution_v1", "historical_funding_entitlement_v1",
-    "order_risk_observations_v1",
+    "order_risk_observations_v1", "financial_observation_budget_v2",
 ))
 _HANDSHAKE_DEFAULT = BoundaryHandshakeV1()
 _HANDSHAKE_FIELDS = frozenset(item.name for item in fields(BoundaryHandshakeV1))
@@ -52,8 +52,9 @@ def _state(value: object, names: frozenset[str], path: str) -> None:
 
 def _schema(value: object, path: str) -> None:
     version = getattr(value, "schema_version", None)
-    if type(version) is not int or version != 1:
-        raise ContractError("SCHEMA_VERSION_MISMATCH", path + ".schema_version", "expected version 1")
+    expected = 2 if type(value) is financial_observations.FinancialObservationPlanV2 else 1
+    if type(version) is not int or version != expected:
+        raise ContractError("SCHEMA_VERSION_MISMATCH", path + ".schema_version", f"expected version {expected}")
 
 
 def _root(value: object, record_type: type, path: str) -> None:
@@ -76,13 +77,22 @@ def _required_capabilities(financial: FinancialReplayRequest) -> tuple[str, ...]
         ("carry_bundle", carry.CarryBundle, "financial_carry_v1"),
         ("product_bundle", product_lifecycle.ProductBundle, "financial_products_v1"),
         ("risk_request", risk.RiskRequest, "financial_risk_v1"),
-        ("observation_plan", financial_observations.FinancialObservationPlan, "financial_observations_v1"),
         ("order_bundle", order_execution.OrderExecutionBundle, "order_execution_v1"),
     ):
         component = getattr(financial, name)
         if component is not None:
             _root(component, record_type, "financial." + name)
             required.add(capability)
+    observation = financial.observation_plan
+    if observation is not None:
+        if type(observation) is financial_observations.FinancialObservationPlanV2:
+            _root(observation, financial_observations.FinancialObservationPlanV2,
+                  "financial.observation_plan")
+            required.add("financial_observation_budget_v2")
+        else:
+            _root(observation, financial_observations.FinancialObservationPlan,
+                  "financial.observation_plan")
+        required.add("financial_observations_v1")
     if financial.carry_bundle is not None:
         # Entitlement history depends on these event clocks, not just bundle presence.
         for event in _tuple(financial.carry_bundle.events, "financial.carry_bundle.events"):

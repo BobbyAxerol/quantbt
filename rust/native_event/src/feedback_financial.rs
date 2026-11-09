@@ -36,7 +36,7 @@ impl FinancialFeedbackOwner {
         )
         .map_err(|error| PyValueError::new_err(error.to_string()))?;
         if let Some(plan) = observations {
-            session.enable_observations(plan).map_err(|e| PyValueError::new_err(e.to_string()))?;
+            session.enable_budgeted_observations(plan).map_err(|e| PyValueError::new_err(e.to_string()))?;
         }
         session
             .enable_order_callbacks()
