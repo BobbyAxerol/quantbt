@@ -100,3 +100,22 @@ def test_failed_document_search_is_retained_not_retried():
     result=collect_conventions(session)
     assert len(result)==len(session.specs)==2
     assert all(row["status"]=="HTTP_FAILURE" for row in result)
+
+
+def test_november_alternative_uses_listing_clocks_before_any_price_query():
+    def reply(row):
+        path=urlsplit(row["url"]).path;query=parse_qs(urlsplit(row["url"]).query)
+        if path.endswith("get_instrument"):
+            near=query["instrument_name"][0]=="ETH_USDC-8NOV26"
+            data=dict(instrument_name=query["instrument_name"][0],
+                creation_timestamp=ms("2026-11-07T08:00:30") if near else ms("2026-05-01"),
+                expiration_timestamp=ms("2026-11-08T08:00:00") if near else ms("2026-12-25T08:00:00"),price_index="eth_usdc")
+        elif path.endswith("get_delivery_prices"):
+            data=dict(data=[],records_total=0)
+        else:
+            data=[] if "funding" in path else dict(ticks=[],status="no_data")
+        return dict(status="COMPLETE"),json.dumps(dict(result=data)).encode()
+    session=Session(reply);collect_deribit(session)
+    selected=[r for r in session.specs if "nov-overlap-chart" in r["id"]]
+    assert len(selected)==2
+    assert all(int(parse_qs(urlsplit(r["url"]).query)["start_timestamp"][0])==ms("2026-11-07T09:00:00") for r in selected)

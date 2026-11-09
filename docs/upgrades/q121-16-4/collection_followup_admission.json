@@ -20,6 +20,7 @@
     "conventions": "maximum8official_support_GETs:two_topic_searches_plus_at_most3unique_numeric_article_IDs_each"
   },
   "source_registry": "tools.q121_runtime.collection164_followup",
+  "november_listing_boundary": "start_at_max_registered_start_and_first_full_hour_strictly_after_both_creation_timestamps;fetch_only_if_before_near_expiry;no_prices_used_to_pick_window",
   "dynamic_urls": "exact_URL_object_cap_and_parent_reference_saved_exclusively_before_each_GET",
   "no_retry_redirect_credentials": true,
   "financial_runs_optimizer_builds": 0,

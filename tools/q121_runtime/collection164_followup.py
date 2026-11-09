@@ -81,8 +81,11 @@ def collect_deribit(session):
             expiration_timestamp=near["expiration_timestamp"])
     result.append(row)
     start, stop = ms("2026-11-01T08:00:00"), ms("2026-11-08T20:00:00")
-    if (far is not None and near is not None and max(far["creation_timestamp"], near["creation_timestamp"]) <= start
-            and near["expiration_timestamp"] < far["expiration_timestamp"]):
+    if far is not None and near is not None:
+        listed = max(far["creation_timestamp"], near["creation_timestamp"])
+        start = max(start, (listed//3600000+1)*3600000)
+    if (far is not None and near is not None and start < near["expiration_timestamp"] < far["expiration_timestamp"]
+            and start < stop):
         for key, meta in (("near", near), ("far", far)):
             data, row = rpc(session, deribit(f"{key}-nov-overlap-chart", "get_tradingview_chart_data",
                 dict(instrument_name=meta["instrument_name"], start_timestamp=start,
