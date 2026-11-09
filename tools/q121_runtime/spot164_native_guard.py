@@ -383,6 +383,25 @@ def stop_child(child):
     return child.wait()
 
 
+def finance_case_accepted(folder):
+    return read_json(folder / "receipt.json").get("status") == FINANCE_PASS
+
+
+def finance_command_accepted(out, entry, receipt, pins):
+    return (receipt["status"] == "PASS" and receipt.get("source_unchanged") is True
+            and read_json(out / "source-pins.json") == pins)
+
+
+def readback_accepted(out):
+    status = read_json(out / "cold.json").get("status")
+    return status == READBACK_PASS or (status == "STOPPED_SCOPE_RECONCILED_NOT_ACCEPTED"
+                                      and (LANE / "scope-stop.json").is_file())
+
+
+def inherited_seconds(grant):
+    return rounds.inherited_seconds(grant) if ACTIVE_ROUND == "bands-v2" else 0
+
+
 def run(args, lock_fd, *, started=None):
     started = time.monotonic() if started is None else started
     if not args.name.isascii() or not args.name.replace("-", "").isalnum():
@@ -392,9 +411,8 @@ def run(args, lock_fd, *, started=None):
     command = command_for(args.role, args.family, args.scenario, args.facade, LANE / "commands" / args.name)
     grant = validate_grant(read_json(ADMISSION))
     records = history()
-    inherited = rounds.inherited_seconds(grant) if ACTIVE_ROUND == "bands-v2" else 0
-    prior = (math.fsum([inherited, *(r["wall_seconds"] for _, _, r in records)])
-             if ACTIVE_ROUND == "bands-v2" else sum(r["wall_seconds"] for _, _, r in records))
+    inherited = inherited_seconds(grant)
+    prior = math.fsum([inherited, *(r["wall_seconds"] for _, _, r in records)])
     out = safe_path(LANE / "commands" / args.name)
     out.mkdir(parents=True, exist_ok=False)
     entry = dict(role=args.role, command=command, ordinal=len(records) + 1,
@@ -465,9 +483,8 @@ def run(args, lock_fd, *, started=None):
                 if read_json(restored / "receipt.json").get("native_artifacts") != native_custody:
                     raise ValueError("exact restore receipt artifact custody changed")
                 for previous_out, previous, receipt in records:
-                    if previous["role"] == "finance" and (receipt["status"] != "PASS"
-                            or receipt.get("source_unchanged") is not True
-                            or read_json(previous_out / "source-pins.json") != pins):
+                    if previous["role"] == "finance" and not finance_command_accepted(
+                            previous_out, previous, receipt, pins):
                         raise ValueError("prior finance failed/source changed; no automatic financial retry")
                 # The parent performs the same ledger check without trusting an inherited token.
                 key = case_key(args.family, args.scenario, args.facade)
@@ -478,7 +495,7 @@ def run(args, lock_fd, *, started=None):
                     raise ValueError("native finance parent/intent completion differs")
                 if len(previous) >= grant["maximum_native_sessions"] or any(i["key"] == key for _, i in previous):
                     raise ValueError("native session exhausted/duplicate; no retry")
-                if any(read_json(ROOT / i["output"] / "receipt.json").get("status") != FINANCE_PASS for _, i in previous):
+                if any(not finance_case_accepted(ROOT / i["output"]) for _, i in previous):
                     raise ValueError("prior native ledger incomplete/failed; no retry")
             safe_path(SCRATCH).mkdir(parents=True, exist_ok=True)
             if ACTIVE_ROUND == "bands-v2":
@@ -528,9 +545,7 @@ def run(args, lock_fd, *, started=None):
             if read_json(ROOT / new[0]["output"] / "receipt.json").get("status") != FINANCE_PASS:
                 raise ValueError("finance child failed; no automatic financial retry")
         else:
-            status = read_json(out / "cold.json").get("status")
-            if status != READBACK_PASS and not (status == "STOPPED_SCOPE_RECONCILED_NOT_ACCEPTED"
-                                               and (LANE / "scope-stop.json").is_file()):
+            if not readback_accepted(out):
                 raise ValueError("cold readback failed")
             outputs = {"cold.json": q.digest(out / "cold.json")}
         terminal = sample()

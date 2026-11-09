@@ -7,7 +7,19 @@ failed runs. It is not a financial, empirical, remote or release certificate.
 The [unified plan](../upgrade/implement.md#mandatory-buildtest-cleanup-gate) and
 [workspace rules](../AGENTS.md#build-and-test-cleanup) govern this procedure.
 
-Latest Stage 2 pure cleanup:
+Latest Stage 2 native cleanup:
+[Q121-16.4](maintenance/Q121_16_4_STAGE2_NATIVE_CLEANUP.md) records two host-checked
+removals followed by a third terminal cleanup of registered inactive test/import
+scratch; the final check covers 169 host PIDs and 7,737 protected files, zero busy
+owners/hash mismatches, and +20,905,984 observed free bytes. Scratch is zero;
+whole-phase retained is 87,224,320 bytes below 128 MiB. Exact artifacts, data and
+all failures remain. 496 current-source tests, eight independently reconciled
+saved packets and four full facade comparisons pass. The original first
+account is not rerun; its failed receipt and failed readback remain alongside
+the separately approved passing cold successor. Short-pilot scope only, not
+whole-phase/venue qualification. No service/environment/CI/release action.
+
+Earlier Stage 2 pure cleanup:
 [provenance followup](upgrades/q121-16-4/STAGE2_PROVENANCE_FOLLOWUP.md) checks
 170hostPIDs/3,940protectedfiles,zero busy/mismatch;onlythe same registered
 inactivepytestrootremoved,+6,107,136observedfreebytes.Current220puretests/four

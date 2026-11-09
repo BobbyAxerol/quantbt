@@ -1,0 +1,35 @@
+{
+  "case": "stat_arb_pair-base-family",
+  "failed_command": "pair-base-family",
+  "maximum_cumulative_native_sessions": 8,
+  "maximum_total_seconds": 1200,
+  "no_financial_rerun": true,
+  "prior_authority_sha256": "5b2f800967ee24a78779f3a4c29f914771860fe4e51eda68d78db5c8b05026f6",
+  "protected_pins": {
+    ".maturin/q121-16-4/attempt-001/stage2-native/commands/pair-base-family/command.log": "1963e24b9fa3d316f224e626e843833aadd55a5033ba9e3f2741de97dd201a0f",
+    ".maturin/q121-16-4/attempt-001/stage2-native/commands/pair-base-family/entry.json": "178ff9cb5a3c90a578340dc6d66c65f65045690e928a3299611e905a4256b234",
+    ".maturin/q121-16-4/attempt-001/stage2-native/commands/pair-base-family/receipt.json": "5b827253f4baf695fe29a1e8b8972178ff7b38cb3e3c7b5cca0b05604097502b",
+    ".maturin/q121-16-4/attempt-001/stage2-native/commands/pair-base-family/source-pins.json": "fe8032b39376b4f40c23974f4043ce43a79015bf593fad20a215d0db9c47cc48",
+    ".maturin/q121-16-4/attempt-001/stage2-native/commands/pair-base-family/test-roster.json": "3cffe26be959f6568f592fbc18c68725b189b74a91bd71d9ea76fcec8488a229",
+    ".maturin/q121-16-4/attempt-001/stage2-native/native-session-intents/01.json": "77bf4b836d74bcab693164aabdc901bc63c05a43b0835539a35031cf642b550d",
+    ".maturin/q121-16-4/attempt-001/stage2-native/stat_arb_pair-base-family/callback-on-failure.json": "425a9c3584c28082dc580659d695c3d876a9da539272ffd8003001fca7068af0",
+    ".maturin/q121-16-4/attempt-001/stage2-native/stat_arb_pair-base-family/entry.json": "34defc114ae48701e7290cca72d4bfbf7e8b94f1822e1831f8ccc1d24770f540",
+    ".maturin/q121-16-4/attempt-001/stage2-native/stat_arb_pair-base-family/packet-intent.json": "af2a74cf8d758837f59a2a84a44a194e8af38fce8573b66e619a9819fecfa94a",
+    ".maturin/q121-16-4/attempt-001/stage2-native/stat_arb_pair-base-family/packet-manifest.json": "a8b3b095916b8cbd5b7bf87ad40723577a8b8248447e91e0c2a0afe75cd535ca",
+    ".maturin/q121-16-4/attempt-001/stage2-native/stat_arb_pair-base-family/policy-intent.json": "3813e20389377a7a674896bacf52f039351c604397047075880203573e11ce15",
+    ".maturin/q121-16-4/attempt-001/stage2-native/stat_arb_pair-base-family/public-metadata.json": "9e2c4b212d96ff255f9ac47db905872144922556549fd8bd1e5600b36c62676c",
+    ".maturin/q121-16-4/attempt-001/stage2-native/stat_arb_pair-base-family/receipt.json": "f034c548f0483dfaca24d080a9e72aa63985126ac9e65f8ce6b83f8a2257f805",
+    ".maturin/q121-16-4/attempt-001/stage2-native/stat_arb_pair-base-family/report-text.json": "8e9d76164aaef0f48b17fbcd9306c9ac831ee90d231c3967119130eac144ef59"
+  },
+  "protected_prior_reconciliation_pins": {
+    ".maturin/q121-16-4/attempt-001/stage2-native/commands/reconcile-first-01/command.log": "bfde931fc0ac4fb14b3a40012591b5d04812c03f41e01052154a09500c511ad8",
+    ".maturin/q121-16-4/attempt-001/stage2-native/commands/reconcile-first-01/entry.json": "7e0cf81ebc04e99210b45c57ac9a292a31184e7aa244705194e0b27a2b152c82",
+    ".maturin/q121-16-4/attempt-001/stage2-native/commands/reconcile-first-01/receipt.json": "2ebe7ac1cc86f3fd4a59e134b5c85cf70c965bcd3954e0888e7d40a76708a761",
+    ".maturin/q121-16-4/attempt-001/stage2-native/commands/reconcile-first-01/source-pins.json": "c1d499a374b40b4d3660c79c50e5911a33d3a0cb5994bc7b8a73db3ed660305c",
+    ".maturin/q121-16-4/attempt-001/stage2-native/commands/reconcile-first-01/test-roster.json": "c588a3f5a2230882bdb01bce3e75378a2f9f6fca177b82818265cbcdf4201e10"
+  },
+  "read_only_diagnosis_charge_seconds": 5,
+  "reconciliation_command": "reconcile-first-02",
+  "schema": "quantbt.q121164.stage2_native_recovery.v2",
+  "status": "OWNER_APPROVED_FULL_COLD_RECONCILIATION_THEN_SEVEN_IF_PASS"
+}

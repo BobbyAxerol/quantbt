@@ -44326,6 +44326,62 @@ receipts;aggregatecostnowincludesallpriorcleanup/readback/docrounds.62.711658/
 600schargedthroughreadback-02,finalmetadatachargedseparately.Hostcleanup170PIDs/
 3940pins,0busy/mismatch,+6107136freebytes;retained75821056B,scratch0.Native
 calls/imports/restores/build/HTTP/optimizer/CI/release0;pilotgrantstillpending.
+**Stage2 native grant (9November2026,Asia/Saigon):** the owner approves
+[preparation then at most8pilots](../docs/upgrades/q121-16-4/STAGE2_NATIVE_ADMISSION.md)
+and[machine limits](../docs/upgrades/q121-16-4/stage2_native_admission.json).
+Onlyafteractual-shapedoracle/writer/cold-consumer/source/resourcegatesPASSand
+exactwheelrestorationmaypair/cross-venuexbase/adversexfamily/genericrun.
+Keep4sealedrequests/core/recipesunchanged;1worker/thread,RSS2GiB,scratch64MiB,
+wholephaseretained128MiB,forecastincrement48MiB,disk5GiB+512MiB,RAM512MiB.
+120seconds/run,1200secondsaggregateincludingpreparation/failures/readback/
+cleanup;alloldcosts/ledgerspreservedseparately.Nofinancialretry/build/HTTP/
+optimizer/CI/push/release/16.5.Newfailurekeepsevidenceandstopsqueue.
+Exact[cleanupinventory](../docs/upgrades/q121-16-4/STAGE2_NATIVE_INVENTORY.md)
+limitsdeletiontoinactivepytest/verifiednative-stagingrootsafterhostchecks.
+**Stage2 native recovery amendment (9November2026):** firstpair/base/family
+completedandpersistedallfinance,butcoldmatchingwronglyrequiredclientquote
+receiptbeforeexchangefill;originalparent/childFAIL_RETAINEDstayunchanged.
+Ownerapproves[narrowcoldrecovery](../docs/upgrades/q121-16-4/stage2_native_recovery.json)
+andfreshsource/clocktests;onlyaftersavedpacketaccountingPASSmaythesevenunspent
+pilotscontinue.Noaccountreplay/first-casefinancialretry;max8sessionsand1200s
+remaincumulativeincludingfailure,successors,cleanupand5sdiagnosischarge.
+Nochangeoffourfullseals/core/Rust/wheel/recipe;newfailureSTOPstillapplies.
+**Stage2 native historical stopped checkpoint (9November2026):**
+[report](../docs/upgrades/q121-16-4/STAGE2_NATIVE_REPORT.md) records486current-source
+puretestsPASSincludingclock/recoveryandsharedguardregression,4unchangedseals,
+exactwheelrestore,and1spentnativeaccountwithfullpacketretained. Original
+parent/childFAIL_RETAINEDkept;clock-onlysavedreadbackalsoFAIL_RETAINEDatborrow
+postinglineage(carryIDdiffersfromfinancialoperation/sourceID).Noenginebugor
+fullaccountingPASSclaimed;7casesNOT_RUN,0financialretry/build/HTTP/optimizer.
+Broadercoldconsumerlineagecorrectionawaitsownerreview;nomorefinancebeforegate.
+[Cleanup](../docs/maintenance/Q121_16_4_STAGE2_NATIVE_CLEANUP.md) checks169hostPIDs/
+7558protectedfiles,0busy/mismatch,+24764416observedfreebytes;scratch0,retained
+81305600Bbelow128MiB.72.583660/1200schargedthroughcleanup02;finalmetadataextra.
+Alloldreceipts/source/data/artifacts/ledgersstay;16.4OPEN,16.5/16.6notstarted.
+**Stage2 cold-consumer V2 approval:** ownerapprovesactual-bufferlineage/schema
+correctionsandnegativecontrolswithallmoney/clock/tolerancechecksretained;
+[newauthority](../docs/upgrades/q121-16-4/stage2_native_recovery_v2.json) preserves
+theclock-onlyauthorityandfailedreconcile-first-01.Usecreate-onlycoldsuccessor,
+nofirstaccountretry;onlysevenunspentcasesafterfullaccountingPASS.Max8sessions/
+1200sincludingallold/newcommands/cleanupremainunchanged;newfinancefailureSTOP.
+**Stage2 native current closeout (9November2026):**
+[report/journal](../docs/upgrades/q121-16-4/STAGE2_NATIVE_REPORT.md) records496
+current-sourcepuretestsPASS,unchanged4fullseals/core/Rust/wheel,8sessionsspent
+once,and4fullnumeric/received-policy/reasonfamily-genericcomparisonsPASS.
+Actualcarryoperation-V1lineageandexchange-vs-clientclocksarecheckedwithout
+amount-basedidentitysearchortolerancerelaxation.Firstparent/childandcold01
+FAIL_RETAINEDstayimmutable;approvedcold02certifiesitsoriginalsavedpacketwith
+0nativeimports/sessions,thensevenunspentcasesPASS.Finalcoldreadbackchecks6104
+NAVobservations,maxabsdiff3.637978807091713e-12against1e-8unchanged,countsexact.
+PairbaseNAV20057.9861243406,adverse19971.5258726006with0.13155046ETHprincipal
+retained;venuebase18647.33376084,adverse18641.24258447,opening-holdingsMTM
+reference18647.40,separatetradingincrements-0.06623916/-6.15741553.Noedgeclaim.
+[Terminalcleanup](../docs/maintenance/Q121_16_4_STAGE2_NATIVE_CLEANUP.md) checks
+169hostPIDs/7737pins,0busy/mismatch,+20905984observedfreebytes;scratch0,
+retained87224320Bbelow128MiB,disk13870841856Bfree.154.191790/1200sthrough
+cleanup03;finalmetadataextra.Noaccountretry/build/HTTP/optimizer/CI/push/release.
+BoundedStage2pilotclosed;calendar/sharedcompositionandotherparent16.4source/
+lifecycle/activitygatesremainOPEN,16.5/16.6sequentiallywaiting,separateapproval.
 **Goal:** exercise required families as complete researcher-like campaigns,
 not only tiny goldens, with observed market inputs and disclosed model assumptions.
 **Entry / Dependencies:**16.1/16.2;16.3 when a pilot uses WFO; qualified data
