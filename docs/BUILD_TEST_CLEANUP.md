@@ -7,7 +7,17 @@ failed runs. It is not a financial, empirical, remote or release certificate.
 The [unified plan](../upgrade/implement.md#mandatory-buildtest-cleanup-gate) and
 [workspace rules](../AGENTS.md#build-and-test-cleanup) govern this procedure.
 
-Latest Stage 3 source-only round:
+Latest Stage 3 pending-dust native qualification cleanup:
+[Local report](upgrades/q121-16-4/STAGE3_DUST_NATIVE_REPORT.md#cleanup) records
+618Rust,2,586native/publicPython and15currentguard tests PASS,0failed/skipped;
+exactnewwheel/source/origin/RECORD and bounded synthetic accounting verified,
+notmarket/full-phase acceptance. Host cleanup checks164PIDs/8,205protectedfiles,
+0busy/mismatch,removesonlythree registeredpending-dust roots;observedfreebytes
++1,949,306,880,retained107,147,264below128MiB.Stagingisabsent;old/newartifacts,
+data,failures/logs/JUnit/envsremain.No marketpilot/CI/push/releaseor16.5.
+OriginalfivepilotintentsandsharedbehaviorFAILstay;freshfourneedadmission.
+
+Earlier Stage 3 source-only round:
 [Pending-dust repair](upgrades/q121-16-4/STAGE3_DUST_SOURCE_REPORT.md) implements
 the approved narrow Rust contract and writes33source tests, allNOT_RUN.
 No compiler/build/native restore/import/finance or test scratch is created.

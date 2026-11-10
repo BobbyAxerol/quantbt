@@ -43868,7 +43868,7 @@ prospective recipe/data admission;16.5/16.6still wait sequentially.
 <a id="q121-16-4"></a>
 #### Phase Q121-16.4 - Economic Family Campaigns And Public Alpha Real-Market Acceptance
 
-**Status:** SOURCE_READBACK_PASS / NINE_LONG_ACCOUNTING_AND_PARITY_PASS / STAGE1_BOUNDED_SPOT_PILOTS_PASS / STAGE2_NATIVE_BOUNDED_PASS / STAGE3_CALENDAR_PARITY_PASS_SHARED_BEHAVIOR_STOP_FIVE_OF_EIGHT / PENDING_DUST_SOURCE_IMPLEMENTED_NOT_COMPILED / ACTIVITY_PARTIAL / OTHER_FAMILIES_OPEN.
+**Status:** SOURCE_READBACK_PASS / NINE_LONG_ACCOUNTING_AND_PARITY_PASS / STAGE1_BOUNDED_SPOT_PILOTS_PASS / STAGE2_NATIVE_BOUNDED_PASS / STAGE3_CALENDAR_PARITY_PASS_SHARED_BEHAVIOR_STOP_FIVE_OF_EIGHT / PENDING_DUST_LOCAL_NATIVE_QUALIFIED_SHARED_SUCCESSOR_PENDING / ACTIVITY_PARTIAL / OTHER_FAMILIES_OPEN.
 **Current registration:** [scope/architecture/admission/cleanup](../docs/upgrades/q121-16-4/registration.md),
 [retained-data inventory](../docs/upgrades/q121-16-4/data_intake.json) and
 [74-card acceptance intake](../docs/upgrades/q121-16-4/acceptance_intake.json).
@@ -44547,6 +44547,38 @@ Four fresh shared accounts still need successor admission (oldfive+newfour=nine,
 notold8slotgrant). Original shared behavior FAIL and all five packets/intents
 remain;16.4notclosed,16.5notstarted. Cleanup/source-only receipt stay separate
 from historical native certificates; no obsolete wheel is promoted.
+**Stage3 pending-dust native qualification approval (10 November 2026):**
+Owner approves [prospective Rust/build/native admission](../docs/upgrades/q121-16-4/STAGE3_DUST_NATIVE_ADMISSION.md)
+on the new source: offline Rust regression, bounded synthetic matcher witnesses,
+new exact non-profiling wheel/source binding, clean staged-native consumer and
+host-verified cleanup. One worker/thread,RSS2GiB,scratch4GiB,retained128MiB,
+disk5GiB+4GiBforecast,900s/command and1800snew aggregate including failures;
+historical charges/intents are retained, no old pilot counter is replenished.
+No market pilot/optimizer/HTTP/CI/push/release or16.5. Original shared behavior
+and four-fresh-account successor admission remain separate from unit/native
+fixture qualification; no earlier source-only receipt is rewritten as PASS.
+**Stage3 pending-dust native qualification result (10 November 2026):**
+[Local native report](../docs/upgrades/q121-16-4/STAGE3_DUST_NATIVE_REPORT.md)
+records 618 Rust PASS (including all 33 new pending cases), 2,586 public/native
+Python PASS (21 new matcher + 2,565 affected regression), 15 current guard PASS;
+0 failed/ignored/skipped. Current 3,219 test IDs are not independent economics
+experiments; all 3,251 executions including preserved repeats remain accounted.
+One offline locked non-profiling CPython3.12 wheel is built/source-bound with
+RECORD, loaded origin/hash, native0.4.4/API0.4/ABI0.5 and schemas verified.
+Opportunity/depth fixtures check literal balances/fees, budget remainder,
+reservation ownership/release, real cancel/amend clocks, rule/fee-volume and
+rejected-fill/no-depth-consumption behavior. No new production Rust change.
+Review closes a feature-flag spelling omission in qualification guard only;
+exact two-file source delta is reconciled, no pointless Rust rebuild or full
+financial-regression repeat. Old receipts/artifacts remain historical/intact.
+Host cleanup checks 164 PIDs/8,205 files, 0 busy/mismatch, removes only three
+registered roots; observed free delta +1,949,306,880 bytes, retained107,147,264
+below128MiB. New measured command+cleanup392.033297s plus30s conservative
+external charge=422.033297/1800s; prior303.895158s is retained, not reset.
+No new market pilot intents: original five and shared behavior FAIL stay;
+four fresh shared accounts require a separate successor admission before any
+execution. This staged-native/source-core local proof is not installed-core/
+PyPI/remote/full-guide qualification.16.4 remains open;16.5/CI/release not started.
 **Goal:** exercise required families as complete researcher-like campaigns,
 not only tiny goldens, with observed market inputs and disclosed model assumptions.
 **Entry / Dependencies:**16.1/16.2;16.3 when a pilot uses WFO; qualified data
