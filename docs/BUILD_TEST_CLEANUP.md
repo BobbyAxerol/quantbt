@@ -7,6 +7,15 @@ failed runs. It is not a financial, empirical, remote or release certificate.
 The [unified plan](../upgrade/implement.md#mandatory-buildtest-cleanup-gate) and
 [workspace rules](../AGENTS.md#build-and-test-cleanup) govern this procedure.
 
+Latest Stage 3 source-only round:
+[Pending-dust repair](upgrades/q121-16-4/STAGE3_DUST_SOURCE_REPORT.md) implements
+the approved narrow Rust contract and writes33source tests, allNOT_RUN.
+No compiler/build/native restore/import/finance or test scratch is created.
+Read-only custody verifies4,024historical artifact/evidence files,0mismatch;
+the old wheel remains unchanged and does not qualify the changed Rust source.
+No deletion or reclaimed-space claim; build/functional/native/pilot admission
+remains separate. Five old financial intents and behavior FAIL remain, no16.5.
+
 Latest Stage 3 native cleanup:
 [Q121-16.4](maintenance/Q121_16_4_STAGE3_NATIVE_CLEANUP.md) cleanup03records161
 hostPIDs/8,111protectedfiles,zero busy/mismatch;onlyregisteredinactivepytest

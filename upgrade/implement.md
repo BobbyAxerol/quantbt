@@ -43868,7 +43868,7 @@ prospective recipe/data admission;16.5/16.6still wait sequentially.
 <a id="q121-16-4"></a>
 #### Phase Q121-16.4 - Economic Family Campaigns And Public Alpha Real-Market Acceptance
 
-**Status:** SOURCE_READBACK_PASS / NINE_LONG_ACCOUNTING_AND_PARITY_PASS / STAGE1_BOUNDED_SPOT_PILOTS_PASS / STAGE2_NATIVE_BOUNDED_PASS / STAGE3_CALENDAR_PARITY_PASS_SHARED_BEHAVIOR_STOP_FIVE_OF_EIGHT / ACTIVITY_PARTIAL / OTHER_FAMILIES_OPEN.
+**Status:** SOURCE_READBACK_PASS / NINE_LONG_ACCOUNTING_AND_PARITY_PASS / STAGE1_BOUNDED_SPOT_PILOTS_PASS / STAGE2_NATIVE_BOUNDED_PASS / STAGE3_CALENDAR_PARITY_PASS_SHARED_BEHAVIOR_STOP_FIVE_OF_EIGHT / PENDING_DUST_SOURCE_IMPLEMENTED_NOT_COMPILED / ACTIVITY_PARTIAL / OTHER_FAMILIES_OPEN.
 **Current registration:** [scope/architecture/admission/cleanup](../docs/upgrades/q121-16-4/registration.md),
 [retained-data inventory](../docs/upgrades/q121-16-4/data_intake.json) and
 [74-card acceptance intake](../docs/upgrades/q121-16-4/acceptance_intake.json).
@@ -44528,6 +44528,25 @@ separatesuccessoradmission/newartifactpinsrequired,nofakerecoveryofmissingfills.
 nativeextractionabsent,scratch0,retained100519936Bbelow128MiB.
 180.185728/1200schargedthroughcleanup,35.158171incrementalbelow300;metadata
 additive. SharedbehaviorstillBLOCKED;designawaitsownerreview,16.5notstarted.
+**Stage3 pending-dust source approval (10 November 2026):** owner approves the
+narrow contract and production Rust/source tests, following the historical
+design-only result above. [Prospective source admission](../docs/upgrades/q121-16-4/STAGE3_DUST_SOURCE_ADMISSION.md)
+restricts this round to implementation and static review; Rust test execution,
+build/native qualification and fresh pilots each remain separately admitted.
+No margin/recipe/public API change, no old receipt recertification, no16.5.
+**Stage3 pending-dust source result (10 November 2026):**
+[Source report](../docs/upgrades/q121-16-4/STAGE3_DUST_SOURCE_REPORT.md) records
+private typed classification and logical capacity independent of executable
+mask bits. Only first-valid-block quote-budget affordability zero is omitted;
+owner/token/fee/price/arithmetic errors remain closed, including base-count
+overflow caught in source review. Nonzero packet/transition source and nine
+financial/risk authority files are unchanged.33new Rust tests are written,
+**NOT_RUN**; parse/style/static checks are not functional/native qualification.
+No Rust compile/build/restore/import/newaccount/HTTP/optimizer/CI/push/release.
+Four fresh shared accounts still need successor admission (oldfive+newfour=nine,
+notold8slotgrant). Original shared behavior FAIL and all five packets/intents
+remain;16.4notclosed,16.5notstarted. Cleanup/source-only receipt stay separate
+from historical native certificates; no obsolete wheel is promoted.
 **Goal:** exercise required families as complete researcher-like campaigns,
 not only tiny goldens, with observed market inputs and disclosed model assumptions.
 **Entry / Dependencies:**16.1/16.2;16.3 when a pilot uses WFO; qualified data

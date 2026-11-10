@@ -138,6 +138,8 @@ impl CarrySessionV1 {
         }
         let mut next_id = orders.next_operation;
         let mut reductions = Vec::new();
+        // Logical no-ops still consume slots, although they have no mask bit.
+        let mut logical_commitments = 1_usize;
         for handle in orders.indexes.active_priority_iter() {
             let pending = orders
                 .orders
@@ -150,9 +152,10 @@ impl CarrySessionV1 {
                 continue;
             }
             // Reserve a commitment slot for the candidate as well.
-            if request.commitments.len() + 1 >= RISK_MAX_COMMITMENTS_V1 {
+            if logical_commitments >= RISK_MAX_COMMITMENTS_V1 {
                 return invalid("order risk completion envelope exceeds eight packets");
             }
+            logical_commitments += 1;
             let binding = self.effective_order_binding(pending)?;
             let role = if pending.place.post_only {
                 OrderLiquidityRoleV1::Maker
@@ -190,9 +193,10 @@ impl CarrySessionV1 {
             } else {
                 requested_lots
             };
-            if lots == 0 {
-                return invalid("pending order risk completion is untradable dust");
-            }
+            let lots = match self.pending_completion(pending, &binding, role, lots)? {
+                PendingCompletion::ExecutablePacket { lots } => lots,
+                PendingCompletion::NoOpAtReservePrice => continue,
+            };
             while used_ids.contains(&next_id)
                 || self.account.applied.contains_key(&next_id)
                 || self
@@ -280,10 +284,12 @@ fn invalid<T>(message: &'static str) -> FinancialResult<T> {
 
 mod completion;
 mod observations;
+mod pending;
 mod policy;
 mod request;
 
 use completion::{ReduceOnlyCompletion, check_reduce_only_completions, completion};
+use pending::PendingCompletion;
 use policy::{check_transition, strict_close};
 use request::{
     candidate_account, candidate_depth_account, candidate_operations, order_risk_request,
@@ -298,3 +304,9 @@ mod tests;
 
 #[cfg(test)]
 mod observation_tests;
+
+#[cfg(test)]
+mod pending_tests;
+
+#[cfg(test)]
+mod pending_classification_tests;
