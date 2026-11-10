@@ -10,7 +10,8 @@ import time
 from . import qualify as q,stage3164_native_guard as guard
 
 
-def run(family,scenario,facade):
+def run(family,scenario,facade,*,owner=guard):
+    guard=owner
     if os.environ.get('Q121_STAGE3_NATIVE_OWNER')!='APPROVED_SERIAL_GUARD':raise ValueError('Stage3 serial owner required')
     started=time.monotonic();key=guard.case_key(family,scenario,facade)
     from .stage3164_native_inputs import sources_and_pilot,RecordedPolicy,reconcile_policy
@@ -54,17 +55,24 @@ def run(family,scenario,facade):
         q.save(output/'report-text.json',report_text(result.native.order_execution))
         q.save(output/'public-metadata.json',dict(result.metadata))
         stages['persist_full_finance_seconds']=time.monotonic()-at
-        at=time.monotonic();cold=read_packet(output);oracle=audit(cold,pilot.request,family)
+        at=time.monotonic();cold=read_packet(output)
+        if hasattr(guard,'qualify_packet'):
+            q.save(output/'packet-check.json',guard.qualify_packet(result,cold,output))
+        oracle=audit(cold,pilot.request,family)
         q.save(output/'oracle.json',oracle)
         policy_check=reconcile_policy(pilot,policy['received_policy']);q.save(output/'policy-check.json',policy_check)
         q.save(output/'command-check.json',commands_audit(cold.native,pilot,policy['received_policy']))
-        require_behavior(oracle,pilot);stages['cold_audit_seconds']=time.monotonic()-at
+        require_behavior(oracle,pilot)
+        if hasattr(guard,'qualify_behavior'):
+            q.save(output/'behavior.json',guard.qualify_behavior(cold,pilot))
+        stages['cold_audit_seconds']=time.monotonic()-at
         receipt=dict(status=guard.FINANCE_PASS,error=None)
     except Exception as error:
         q.save(output/'callback-on-failure.json',recorded.snapshot())
         receipt=dict(status='FAIL_RETAINED',error=dict(type=type(error).__name__,message=str(error)))
     receipt.update(stages=stages,seconds=time.monotonic()-started,new_native_sessions=1,
-        cumulative_stage3_sessions=ordinal,physical_accounts=1,builds=0,network_requests=0,optimizer_attempts=0)
+        cumulative_stage3_sessions=getattr(guard,'ORIGINAL_SESSIONS',0)+ordinal,
+        physical_accounts=1,builds=0,network_requests=0,optimizer_attempts=0)
     q.save(output/'receipt.json',receipt)
     print(json.dumps(dict(key=key,**receipt),sort_keys=True),flush=True)
     return 0 if receipt['status']==guard.FINANCE_PASS else 1

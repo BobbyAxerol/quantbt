@@ -19,8 +19,10 @@ NAME='stage3-native-extra.json'
 
 
 def write_packet(output,result,*,store_dir,entry,policy,max_store_bytes=32*1024**2):
-    base.write_packet(output,result,store_dir=store_dir,entry=entry,policy=policy,max_store_bytes=max_store_bytes)
     native=result.native
+    if any(np.ma.isMaskedArray(getattr(native,n)) for n in ARRAYS):
+        raise ValueError('masked extra native buffers cannot be serialized losslessly')
+    base.write_packet(output,result,store_dir=store_dir,entry=entry,policy=policy,max_store_bytes=max_store_bytes)
     arrays={'native__'+n:np.asarray(getattr(native,n)) for n in ARRAYS}
     for array in arrays.values():
         base._spec(array.dtype.str,array.shape,bool(array.flags.f_contiguous and not array.flags.c_contiguous))

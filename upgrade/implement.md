@@ -43868,7 +43868,7 @@ prospective recipe/data admission;16.5/16.6still wait sequentially.
 <a id="q121-16-4"></a>
 #### Phase Q121-16.4 - Economic Family Campaigns And Public Alpha Real-Market Acceptance
 
-**Status:** SOURCE_READBACK_PASS / NINE_LONG_ACCOUNTING_AND_PARITY_PASS / STAGE1_BOUNDED_SPOT_PILOTS_PASS / STAGE2_NATIVE_BOUNDED_PASS / STAGE3_CALENDAR_PARITY_PASS_SHARED_BEHAVIOR_STOP_FIVE_OF_EIGHT / PENDING_DUST_LOCAL_NATIVE_QUALIFIED_SHARED_SUCCESSOR_PENDING / ACTIVITY_PARTIAL / OTHER_FAMILIES_OPEN.
+**Status:** SOURCE_READBACK_PASS / NINE_LONG_ACCOUNTING_AND_PARITY_PASS / STAGE1_BOUNDED_SPOT_PILOTS_PASS / STAGE2_NATIVE_BOUNDED_PASS / STAGE3_CALENDAR_PARITY_PASS_SHARED_BEHAVIOR_STOP_FIVE_OF_EIGHT / PENDING_DUST_LOCAL_NATIVE_QUALIFIED / SHARED_SUCCESSOR_BASE_PARITY_PASS_ADVERSE_SOURCE_CLOCK_BLOCKED_THREE_OF_FOUR_INTENTS / ACTIVITY_PARTIAL / OTHER_FAMILIES_OPEN.
 **Current registration:** [scope/architecture/admission/cleanup](../docs/upgrades/q121-16-4/registration.md),
 [retained-data inventory](../docs/upgrades/q121-16-4/data_intake.json) and
 [74-card acceptance intake](../docs/upgrades/q121-16-4/acceptance_intake.json).
@@ -44579,6 +44579,44 @@ No new market pilot intents: original five and shared behavior FAIL stay;
 four fresh shared accounts require a separate successor admission before any
 execution. This staged-native/source-core local proof is not installed-core/
 PyPI/remote/full-guide qualification.16.4 remains open;16.5/CI/release not started.
+**Stage3 shared successor approval (10 November 2026 UTC):** the owner approves
+[prospective admission](../docs/upgrades/q121-16-4/STAGE3_SHARED_SUCCESSOR_ADMISSION.md)
+and its [four-slot machine grant](../docs/upgrades/q121-16-4/stage3_shared_successor_admission.json).
+Only shared base/adverse x family/generic; preserve five old intents and failed
+behavior receipts, cumulative at most nine. Current source/request/writer/
+immutable-history/accounting and exact new-wheel gates precede finance. One
+worker/thread,RSS2GiB,scratch64MiB,retained128MiB,incremental16MiB,disk5GiB+512MiB,
+120s/run and1200s new aggregate including failures/cleanup/external charge.
+Original requests/recipe/fees/risk/clocks remain; no automatic finance retry,
+core/build/HTTP/optimizer/CI/push/release or16.5. Source/cold preparation remains
+separate from actual fresh-account acceptance; no old FAIL relabeled PASS.
+**Stage3 shared successor result (10 November 2026 UTC):**
+[Report](../docs/upgrades/q121-16-4/STAGE3_SHARED_SUCCESSOR_REPORT.md) records
+716current purePASS,0failed/skipped; first713PASS/1FAIL and later714PASS remain
+historical. The narrow cold lifecycle validator initially omitted input event
+classes; corrected before finance, without changing economics. Sidecar masked
+arrays now reject before writing. Exact new wheel/Rust/core/RECORD/origin gates
+PASS; no rebuild or production change. Base/family and generic each have4real
+ETH/BTCfills,413independently reconciled snapshots,NAV19069.62900561USDT,
+fees2.96611245,principal500+interest0.48230594,protected0.5ETH/noBTC/reserves.
+MaximumNAVerror3.637978807091713e-12<1e-8;fullcanonical/scalar/policy/reason
+facadeparityPASS. Adverse/familyfailsinitialnativecausaladmissionbeforefirst
+callback:source2sequence30001hasavailablecancel+3ms,but40001hascancel+0.5ms.
+Independent pure check exposes the original builder/admission source-order gap;
+no financial result is fabricated. Adverse/genericNOT_RUN;no retry. Five old
+plus three new intents=eight;onlytwo newcompletedaccounts,notfour-pilotPASS.
+Stoppedcoldreadbackcertifiesbaseandretainedfailureonly. Costs141.785909/1200s
+throughreadbackinclude30sexternalchargeandfailures;cleanupterminalreceipt
+additive. [Narrow clock successor](../docs/upgrades/q121-16-4/STAGE3_SHARED_CLOCK_PROPOSAL.md)
+isPROPOSED_NOT_APPROVED_NOT_RUN:approvedsequence-onlyrequestamendmentandtwofresh
+adversecallswouldneednewadmission/cumulativeten,notresetnine.16.4staysopen;
+activity/data/lifecyclelimitsand16.5/CI/releaseapprovalsremainseparate.
+**Shared successor terminal cleanup:** [receipt](../docs/maintenance/Q121_16_4_SHARED_SUCCESSOR_CLEANUP.md)
+checks157hostPIDs/8,321protectedfiles,0busy/mismatch;onlytwo registered inactive
+rootsremoved,observedfreebytes+68,739,072,scratch0,retained112,521,216Bbelow128MiB.
+Exactartifacts/source/data/allfailedandpassingreceipts/envsremain;newstaging
+isabsent. Cleanup8.930519sbringschargedaggregate150.716428/1200s;noautomatic
+retryornewfinance. Localcode/docscloseoutdoesnotcleartheadversesource-ordergap.
 **Goal:** exercise required families as complete researcher-like campaigns,
 not only tiny goldens, with observed market inputs and disclosed model assumptions.
 **Entry / Dependencies:**16.1/16.2;16.3 when a pilot uses WFO; qualified data

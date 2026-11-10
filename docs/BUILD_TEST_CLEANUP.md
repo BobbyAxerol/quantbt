@@ -7,7 +7,17 @@ failed runs. It is not a financial, empirical, remote or release certificate.
 The [unified plan](../upgrade/implement.md#mandatory-buildtest-cleanup-gate) and
 [workspace rules](../AGENTS.md#build-and-test-cleanup) govern this procedure.
 
-Latest Stage 3 pending-dust native qualification cleanup:
+Latest Stage 3 shared-successor cleanup:
+[Host receipt](maintenance/Q121_16_4_SHARED_SUCCESSOR_CLEANUP.md) checks157PIDs/
+8,321protectedfiles,0busy/mismatch;removesonlyregisteredpytest/importroots,
+observedfreebytes+68,739,072,scratch0,retained112,521,216Bbelow128MiB. Current
+716puretestsPASS;twofreshbaseaccountsreconcileandhavefullfacadeparity.Adverse
+failsinitialsource-clockadmissionbeforecallback;onecaseNOT_RUN,notfour-pilot
+PASS. Fiveoldplusthreenewintents=eight;allartifacts/data/failures/envspreserved.
+Charged150.716428/1200saftercleanup.Noautoretry/build/HTTP/service/CI/release
+or16.5.Newadverserequest/financialadmissionneedsseparateownerapproval.
+
+Earlier Stage 3 pending-dust native qualification cleanup:
 [Local report](upgrades/q121-16-4/STAGE3_DUST_NATIVE_REPORT.md#cleanup) records
 618Rust,2,586native/publicPython and15currentguard tests PASS,0failed/skipped;
 exactnewwheel/source/origin/RECORD and bounded synthetic accounting verified,

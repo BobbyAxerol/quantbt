@@ -402,7 +402,7 @@ def inherited_seconds(grant):
     return rounds.inherited_seconds(grant) if ACTIVE_ROUND == "bands-v2" else 0
 
 
-def run(args, lock_fd, *, started=None):
+def run(args, lock_fd, *, started=None, original_native_sessions=0):
     started = time.monotonic() if started is None else started
     if not args.name.isascii() or not args.name.replace("-", "").isalnum():
         raise ValueError("safe fresh native command name required")
@@ -579,6 +579,10 @@ def run(args, lock_fd, *, started=None):
         receipt.update(round=ACTIVE_ROUND, inherited_wall_seconds=inherited,
                        successor_native_sessions=len(current) if current is not None else None,
                        cumulative_native_sessions=2 + len(current) if current is not None else None)
+    if original_native_sessions:
+        receipt.update(original_native_sessions=original_native_sessions,
+                       successor_native_sessions=len(current) if current is not None else None,
+                       cumulative_native_sessions=original_native_sessions + len(current) if current is not None else None)
     q.save(out / "receipt.json", receipt)
     print(json.dumps(receipt, sort_keys=True))
     return 0 if receipt["status"] == "PASS" else 1
