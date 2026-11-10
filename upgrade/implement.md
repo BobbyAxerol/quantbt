@@ -43147,7 +43147,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.1](#q121-16-1) |01..16;16-W01/W04/W05 |153records reconciled to direct slices or specific downstream gates;47lock successors; optional fixtures; current projection |LOCAL_SCOPE_COMPLETE / OWNER_REVIEW_READY |
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
-| [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | NINE_LONG_ACCOUNTING_AND_PARITY_PASS / STAGE2_NATIVE_BOUNDED_PASS / STAGE3_CALENDAR_AND_SHARED_BOUNDED_PARITY_PASS_TEN_INTENTS / ACTIVITY_PARTIAL / OTHER_FAMILIES_OPEN |
+| [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | BOUNDED_FAMILY_TRANCHES_COMPLETE / DISPOSITION_READY_FOR_OWNER_REVIEW / ACTIVITY_DATA_LIFECYCLE_AND_CLAUSE_GAPS_RETAINED / PHASE_OPEN |
 | [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
@@ -43868,7 +43868,12 @@ prospective recipe/data admission;16.5/16.6still wait sequentially.
 <a id="q121-16-4"></a>
 #### Phase Q121-16.4 - Economic Family Campaigns And Public Alpha Real-Market Acceptance
 
-**Status:** SOURCE_READBACK_PASS / NINE_LONG_ACCOUNTING_AND_PARITY_PASS / STAGE1_BOUNDED_SPOT_PILOTS_PASS / STAGE2_NATIVE_BOUNDED_PASS / STAGE3_CALENDAR_AND_SHARED_BOUNDED_ACCOUNTING_PARITY_PASS_TEN_INTENTS / PENDING_DUST_LOCAL_NATIVE_QUALIFIED / SHARED_BASE_REUSED_ADVERSE_COLD_RECOVERED_GENERIC_PASS / ACTIVITY_PARTIAL / OTHER_FAMILIES_OPEN.
+**Status:** READY_FOR_OWNER_DISPOSITION_REVIEW / BOUNDED_FAMILY_TRANCHES_COMPLETE / ACTIVITY_DATA_LIFECYCLE_AND_CLAUSE_GAPS_RETAINED / PHASE_OPEN / NOT_FULL_GUIDE_PASS.
+**Current synthesis:** [whole-phase disposition](../docs/upgrades/q121-16-4/PHASE_DISPOSITION_REVIEW.md)
+and [machine inventory](../docs/upgrades/q121-16-4/phase_disposition_review.json)
+supersede stale overview labels, not historical receipts. Nine family targets
+have financial witnesses at different support levels; two remain owner-reviewed
+blocked. No new finance, waiver, phase closure or 16.5 is inferred from this review.
 **Current registration:** [scope/architecture/admission/cleanup](../docs/upgrades/q121-16-4/registration.md),
 [retained-data inventory](../docs/upgrades/q121-16-4/data_intake.json) and
 [74-card acceptance intake](../docs/upgrades/q121-16-4/acceptance_intake.json).
@@ -44687,6 +44692,43 @@ bytes;cleanup separately observes+28,401,664freebytes. Charged total including
 dedup is399.770056407/600s. Preserve all failures/raw/accounts/artifacts/logs/
 JUnit/envs;no Rust build/HTTP/CI/push/release or16.5. Final protected-summary
 reconciliation,source/static gates and coherent local commit close this round.
+**Whole-phase disposition review approval (10 November 2026 UTC):** owner
+approves [synthesis-only admission](../docs/upgrades/q121-16-4/DISPOSITION_REVIEW_ADMISSION.md):
+reconcile saved family/work-package/card evidence, support, product/source/
+lifecycle blockers, source/artifact scope and remaining acceptance decisions.
+No new finance/replay/optimizer/model fit/native import/build/restore/HTTP/test
+suite/CI/push/release or 16.5. One metadata worker, 120s/command, RSS 512 MiB,
+new review evidence 2 MiB, phase retained 128 MiB, disk 5 GiB+2 MiB, inodes 10,000;
+zero new scratch/deletions, preserve every historical receipt and owner hunk.
+Static JSON/hash/ledger/docs checks and a no-new-work cleanup receipt are
+required. Review completion is not authorization to waive or close missing
+gates; the owner must decide the proposed acceptance scope separately.
+**Disposition synthesis outcome (10 November 2026 UTC):**
+[Review](../docs/upgrades/q121-16-4/PHASE_DISPOSITION_REVIEW.md) reconciles 57
+registered economic intents across nine ledgers, not 57 PASS. Raw child statuses
+retain 36 PASS-prefixed, 16 financial-completed/audit-pending and 5 FAIL; separate cold
+successors remain explicit. Nine family targets have financial witnesses; only
+funding meets the registered two-year activity minima. Basis/carry 8/20 episodes
+retain the already approved INSUFFICIENT outcome. Six short targets do not
+gain long/through-expiry/broader-composition certification from facade copies.
+Calendar clocks/three quarterly cycles remain unqualified; option lifecycle/
+cycle and receipt-source blocks remain owner-reviewed. D01-D09 also keep actual
+financial causality, rename/unit, risk-stress, APF/output and source/artifact/
+external-reference/ownership evidence gaps visible. The 74 primary cards remain
+mapped once with original expected clauses; no new whole-record PASS issued.
+No source/runtime/finance/test suite/build/HTTP/CI/release or 16.5 execution.
+Metadata readback PASS: 57 intents, 180 encoded/raw blob references, 74 original
+cards, 2,260 current source pins and 2,791 historical phase files reconciled;
+no new clause PASS or numerical/account replay. Separate
+[cleanup receipt](../docs/maintenance/Q121_16_4_DISPOSITION_REVIEW_CLEANUP.md)
+retains zero new scratch/deletions and all failed receipts. Final static/document
+and preservation results are bound by `disposition-review-01/final-receipt.json`.
+**Remaining owner decisions, not new execution orders:**
+- [x] Complete approved bounded tranches and preserve their positive/negative results.
+- [x] Reconcile current disposition and separate historical/current artifact scope.
+- [ ] Decide D01/D02 remaining campaign/lifecycle coverage or explicitly limited acceptance target.
+- [ ] Approve exact-witness reconciliation for D05-D09 before any missing successor is admitted.
+- [ ] Resolve the whole-phase exit against retained mandatory gaps; do not call a narrowed result full-guide PASS.
 **Goal:** exercise required families as complete researcher-like campaigns,
 not only tiny goldens, with observed market inputs and disclosed model assumptions.
 **Entry / Dependencies:**16.1/16.2;16.3 when a pilot uses WFO; qualified data

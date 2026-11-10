@@ -1,14 +1,23 @@
 # Q121-16.4 Economic Campaign Admission
 
-Status: OWNER_APPROVED / SOURCE_READBACK_PASS / NINE_LONG_ACCOUNTING_RUNS_PASS / PHASE_OPEN.
-Current [long-campaign report](LONG_CAMPAIGN_REPORT.md) separates accounting/parity
-from basis/carry activity shortfalls and outstanding family admission. This is
-not whole16.4or observed/calibrated-profile certification.
-Financial execution:original16finite sessions,4separately approved traded
-controls and9longfunding/basis/carrysessions are complete. Other family pilots
-remain NOT_ADMITTED. The owner accepts basis/carry activity INSUFFICIENT without
-retuning and approves only the [remaining-family preparation](REMAINING_FAMILY_PILOT_PROPOSAL.md),
-not its financial launch, further collection or16.5.
+Status: READY_FOR_OWNER_DISPOSITION_REVIEW / PHASE_OPEN / NOT_FULL_GUIDE_PASS.
+The current [whole-phase review](PHASE_DISPOSITION_REVIEW.md) reconciles all
+57 registered economic intents, source/artifact scopes, completed bounded
+tranches and remaining activity/data/lifecycle/qualification gaps. The
+[machine summary](phase_disposition_review.json) is an inventory, not a new
+financial or clause-level certificate. Nine family targets have financial
+witnesses at differing support levels; options/receipt stay owner-reviewed
+blocked. No completion percentage is inferred from family or test counts.
+
+Funding has two-year accounting/parity and registered activity support; basis
+and financed carry retain the already accepted 8/20 closed-episode shortfall.
+Stage 1 basket/triangle and Stage 2 pair/cross-venue short pilots are complete.
+Calendar is pre-expiry only; shared portfolio now has current-wheel base/adverse
+accounting/parity, with original failed receipts and separate cold successors.
+These do not certify long campaigns for every family or through-expiry/issuer
+economics. Full-current-artifact, clause-level and cross-phase dependencies
+remain explicit. This review authorizes no further finance, collection,
+Q121-16.5, CI, push or release. Historical checkpoints below remain unchanged.
 
 ## Historical Admission Checkpoints
 
