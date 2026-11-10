@@ -44496,6 +44496,38 @@ retained98050048Bbelow128MiB,141.224017/1200schargedthroughcleanup.
 Finalmetadataadditive.ColdMappingdebtclosed;sharedpending-dustriskenvelope/
 two-policybehaviorneedsseparatecontract/reproducerapprovalbeforeanynative
 change/buildornewfinancialqualification.16.4OPEN;no16.5/CI/push/release.
+**Stage3 pending-dust investigation approval (10 November 2026, Asia/Saigon):**
+Owner approves [independent reproduction and narrow design only](../docs/upgrades/q121-16-4/STAGE3_DUST_DESIGN_ADMISSION.md).
+Use exact rational budget/fee/lot controls, original saved reports and the
+existing fixed-price subset contract. Distinguish reserve-price zero completion
+from permanently untradable demand; review actual reservation/candidate/fill
+preflight paths and preserve the margin predicate, fee/grid/capacity rules.
+Pure research tools/tests and design docs only: no production Rust/core/recipe
+patch, native restore/build/new account/pilot/HTTP/optimizer/CI/push/release/16.5.
+One worker/thread,RSS2GiB,incremental300swithinoriginal1200sallcosts,
+scratch32MiB/retained128MiB/increment4MiB/disk5GiB+512MiB;five-second
+admissionreviewcharge.Allfiveintents/failedpacketsstayunchanged.Cleanuponly
+the existing inactive test scratch with host owners and protected hashes;
+native extraction stays absent. Native fix/build/pilots need separate approval.
+**Stage3 pending-dust design result (10 November 2026, Asia/Saigon):**
+[Independent diagnosis/proposed contract](../docs/upgrades/q121-16-4/STAGE3_PENDING_DUST_DESIGN.md)
+is complete,notimplemented. Final649puretestsPASS,0warnings/errors/skips;
+earlier649PASSwithiteratorwarningretained,thenonlytestcontainermaterialized.
+ExactFraction/half-evenreferenceindependentlymatches199987108158consumed/
+12891842remainingcounts;oneETHlotatreservecosts47872541counts,so0lots.
+Hypothetical1000USDT/ETHenables1lotat10004000counts;notpermanentdustor
+anobservedtrade.Zero-effectsubsetprojectionpreservesstates/riskpredicates
+conditionally;keepalllogicalcapacityslots,ownership/fees/rules/first-block
+proof,andfreshfuturefillrisk.Noemptypublicpackets/autocancel/credit/gatechange.
+Read-onlyreviewclosed;noRust/core/recipe/wheelchangeornewnativeimport/session/
+restore/build/HTTP/optimizer/CI/push/release. Fiveintents/threeNOT_RUNstay.
+Futurefullsharedqualificationneeds4freshaccounts(5+4=9),notold8slotgrant;
+separatesuccessoradmission/newartifactpinsrequired,nofakerecoveryofmissingfills.
+[Cleanup03](../docs/maintenance/Q121_16_4_STAGE3_NATIVE_CLEANUP.md) checks161hostPIDs/
+8111pins,0busy/mismatch;onlytestrootremoved,+41283584observedfreebytes,
+nativeextractionabsent,scratch0,retained100519936Bbelow128MiB.
+180.185728/1200schargedthroughcleanup,35.158171incrementalbelow300;metadata
+additive. SharedbehaviorstillBLOCKED;designawaitsownerreview,16.5notstarted.
 **Goal:** exercise required families as complete researcher-like campaigns,
 not only tiny goldens, with observed market inputs and disclosed model assumptions.
 **Entry / Dependencies:**16.1/16.2;16.3 when a pilot uses WFO; qualified data

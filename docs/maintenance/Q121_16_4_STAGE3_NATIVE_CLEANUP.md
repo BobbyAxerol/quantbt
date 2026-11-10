@@ -4,7 +4,26 @@ Status: **PASS_EXACT_HOST_CLEANUP / SHARED_BEHAVIOR_CERTIFICATION_STOPPED**.
 Scope: [approved calendar/shared native preparation and pilots](../upgrades/q121-16-4/STAGE3_NATIVE_ADMISSION.md).
 Cleanup is not an accounting or whole-phase certificate.
 
-## Latest Cleanup 02, 10 November 2026
+## Latest Cleanup 03, Pure Dust Design
+
+The [design-only investigation](../upgrades/q121-16-4/STAGE3_PENDING_DUST_DESIGN.md)
+adds no native import, restoration, account, build or network. Final affected
+pure roster:649PASS without warnings/errors/skips. Five financial intents and
+the shared behavior failure remain unchanged.
+
+`stage3-native/cleanup-03/receipt.json` verifies161hostPIDs and8,111protectedfiles,
+zero busy/hash mismatches; manifest SHA-256
+`85db8009c303ee0fc3322868a0617ff465a53504c27e9b5d705aaea7616bde76`.
+Only registered inactive `scratch/stage3-native-pytest` removed; exact native
+extraction stayed absent. Scratch27,852,800bytes ->0. Observed free bytes
+13,528,793,088 ->13,570,076,672, **+41,283,584bytes**, with6,209,196freeinodes.
+Host filesystem changes are not attributed solely to directory sizes.
+Retained100,519,936bytes below128MiB; no source/data/artifact/evidence/environment
+loss or service action. Cleanup6.154950seconds; aggregate180.185728/1200through
+cleanup, incremental35.158171seconds below300; final docs/metadata additive.
+This operational PASS does not implement or qualify the proposed native repair.
+
+## Historical Cleanup 02, 10 November 2026
 
 After [approved cold recovery](../upgrades/q121-16-4/STAGE3_COLD_RECOVERY.md),
 591 current pure tests pass; the original calendar account is reconciled without

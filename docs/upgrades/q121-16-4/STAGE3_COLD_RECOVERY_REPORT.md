@@ -3,6 +3,10 @@
 Date: 10 November 2026, Asia/Saigon. Remains **Q121-16.4**.
 Disposition: **CALENDAR_COLD_ACCOUNTING_AND_PARITY_PASS / SHARED_BEHAVIOR_STOP**.
 
+Follow-up: [independent pending-dust diagnosis and proposed repair](STAGE3_PENDING_DUST_DESIGN.md)
+is complete in its design-only scope. No production fix/build or fresh pilot
+has been authorized by that investigation; the behavior blocker below remains.
+
 The approved Mapping defect is closed. The original calendar packet reconciles
 without rerunning its account, and the three unspent calendar cases pass.
 The first shared-account case reconciles financially but fails the registered

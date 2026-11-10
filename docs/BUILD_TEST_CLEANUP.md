@@ -8,14 +8,14 @@ The [unified plan](../upgrade/implement.md#mandatory-buildtest-cleanup-gate) and
 [workspace rules](../AGENTS.md#build-and-test-cleanup) govern this procedure.
 
 Latest Stage 3 native cleanup:
-[Q121-16.4](maintenance/Q121_16_4_STAGE3_NATIVE_CLEANUP.md) cleanup02records157
-hostPIDs/8,084protectedfiles,zero busy/mismatch;onlythetwo registeredinactive
-test/exact-import roots removed,+26,468,352observedfreebytes.Scratch0,retained
-98,050,048bytesbelow128MiB.591puretestsPASS;immutableMappingrecoveryandfour
-calendaraccounting/twofullfacadecomparisonspass.Shared/baseaccountingpasses
-butregisteredtwo-policybehaviorfails;5cumulativesessions,3casesNOT_RUN,STOP.
-Allfailures/data/artifacts/envsstay;noaccountretry/build/HTTP/service/CI/release
-or16.5activation.Historicalcleanup01anditsoriginalMappingfailureareretained.
+[Q121-16.4](maintenance/Q121_16_4_STAGE3_NATIVE_CLEANUP.md) cleanup03records161
+hostPIDs/8,111protectedfiles,zero busy/mismatch;onlyregisteredinactivepytest
+root removed,+41,283,584observedfreebytes.Nativeextractionstaysabsent.Scratch0,
+retained100,519,936bytesbelow128MiB.Final649puretestsPASS;independentdust
+reproduction/designcomplete,notaproductionfix.Nativeintentsremain5;shared
+behaviorstillblocked,3casesNOT_RUN.Noaccountretry/restore/build/HTTP/service/
+CI/releaseor16.5activation.Allhistory/data/artifacts/envsstay;earliernative
+andcold-recoverycleanupreceiptsremainhistorical,notrewrittenascurrentPASS.
 
 Earlier Stage 3 pure cleanup:
 [Q121-16.4](maintenance/Q121_16_4_STAGE3_PURE_CLEANUP.md) records174hostPIDs/
