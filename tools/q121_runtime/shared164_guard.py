@@ -164,28 +164,30 @@ def qualify_packet(live,cold,folder):
     return check(live,cold,folder)
 
 
-def configure():
+def configure(*,runtime=None):
     names=('ROOT','PARENT','LANE','ADMISSION','SCRATCH','TARGET','ROLES','FAMILIES','SCENARIOS','FACADES',
         'FINANCE_PASS','PREFLIGHT_PASS','READBACK_PASS','validate_grant','roster','source_pins',
         'financial_custody','case_key','intents','history','admit_session','inherited_seconds','candidate',
         'command_for','environment','finance_case_accepted')
-    for name in names:setattr(shared,name,globals()[name])
-    shared.ACTIVE_ROUND='shared-successor'
+    values=globals() if runtime is None else vars(runtime)
+    for name in names:setattr(shared,name,values[name])
+    shared.ACTIVE_ROUND='shared-successor' if runtime is None else runtime.ROUND_NAME
     return shared
 
 
-def main():
+def main(*,runtime=None):
+    owner=sys.modules[__name__] if runtime is None else runtime
     started=time.monotonic()
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--name',required=True);parser.add_argument('--role',choices=ROLES,required=True)
-    parser.add_argument('--family',choices=FAMILIES);parser.add_argument('--scenario',choices=SCENARIOS)
-    parser.add_argument('--facade',choices=FACADES);args=parser.parse_args();configure()
+    parser.add_argument('--name',required=True);parser.add_argument('--role',choices=owner.ROLES,required=True)
+    parser.add_argument('--family',choices=owner.FAMILIES);parser.add_argument('--scenario',choices=owner.SCENARIOS)
+    parser.add_argument('--facade',choices=owner.FACADES);args=parser.parse_args();owner.configure()
     def interrupted(_number,_frame):raise InterruptedError('shared successor owner interrupted')
     prior=signal.signal(signal.SIGTERM,interrupted)
     try:
-        with runtime_owner(ROOT/'.maturin/q121-runtime-owner.lock',phase='q121-16-4-shared-successor',
-            command=sys.argv,inherit_to_child=True) as owner:
-            return shared.run(args,owner['lock_fd'],started=started,original_native_sessions=ORIGINAL_SESSIONS)
+        with runtime_owner(owner.ROOT/'.maturin/q121-runtime-owner.lock',phase='q121-16-4-'+owner.LANE.name,
+            command=sys.argv,inherit_to_child=True) as lease:
+            return shared.run(args,lease['lock_fd'],started=started,original_native_sessions=owner.ORIGINAL_SESSIONS)
     finally:signal.signal(signal.SIGTERM,prior)
 
 

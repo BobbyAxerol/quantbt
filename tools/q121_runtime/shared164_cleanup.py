@@ -10,7 +10,8 @@ from .cleanup import host_owners
 from .owner import runtime_owner
 
 
-def main():
+def main(*,runtime=owner):
+    owner=runtime
     started=time.monotonic();owner.configure()
     grant=owner.validate_grant(owner.shared.read_json(owner.ADMISSION));roots=(owner.SCRATCH,owner.TARGET)
     with runtime_owner(owner.ROOT/'.maturin/q121-runtime-owner.lock',phase='q121-16-4-shared-successor-cleanup',command=[__file__]):
@@ -46,7 +47,8 @@ def main():
             roots_absent=all(not p.exists() for p in roots),before_available_bytes=before.f_bavail*before.f_frsize,
             after_available_bytes=after.f_bavail*after.f_frsize,
             observed_free_bytes_delta=(after.f_bavail-before.f_bavail)*after.f_frsize,
-            terminal_resources=resources,new_native_sessions=0,old_intents=5,successor_intents=len(owner.intents()),
+            terminal_resources=resources,new_native_sessions=0,old_intents=owner.ORIGINAL_SESSIONS,
+            successor_intents=len(owner.intents()),
             environments_removed=0,services_stopped=0,publication='NOT_AUTHORIZED')
         owner.q.save(output/'receipt.json',receipt);print(json.dumps(receipt,sort_keys=True))
         return 0 if passed else 1

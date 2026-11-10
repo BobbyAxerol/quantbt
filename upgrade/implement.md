@@ -43868,7 +43868,7 @@ prospective recipe/data admission;16.5/16.6still wait sequentially.
 <a id="q121-16-4"></a>
 #### Phase Q121-16.4 - Economic Family Campaigns And Public Alpha Real-Market Acceptance
 
-**Status:** SOURCE_READBACK_PASS / NINE_LONG_ACCOUNTING_AND_PARITY_PASS / STAGE1_BOUNDED_SPOT_PILOTS_PASS / STAGE2_NATIVE_BOUNDED_PASS / STAGE3_CALENDAR_PARITY_PASS_SHARED_BEHAVIOR_STOP_FIVE_OF_EIGHT / PENDING_DUST_LOCAL_NATIVE_QUALIFIED / SHARED_SUCCESSOR_BASE_PARITY_PASS_ADVERSE_SOURCE_CLOCK_BLOCKED_THREE_OF_FOUR_INTENTS / ACTIVITY_PARTIAL / OTHER_FAMILIES_OPEN.
+**Status:** SOURCE_READBACK_PASS / NINE_LONG_ACCOUNTING_AND_PARITY_PASS / STAGE1_BOUNDED_SPOT_PILOTS_PASS / STAGE2_NATIVE_BOUNDED_PASS / STAGE3_CALENDAR_PARITY_PASS_SHARED_BEHAVIOR_STOP_FIVE_OF_EIGHT / PENDING_DUST_LOCAL_NATIVE_QUALIFIED / SHARED_BASE_PARITY_PASS / ADVERSE_CLOCK_V2_INPUT_PASS_LATE_CANCEL_ORACLE_BLOCKED_ONE_OF_TWO_INTENTS / ACTIVITY_PARTIAL / OTHER_FAMILIES_OPEN.
 **Current registration:** [scope/architecture/admission/cleanup](../docs/upgrades/q121-16-4/registration.md),
 [retained-data inventory](../docs/upgrades/q121-16-4/data_intake.json) and
 [74-card acceptance intake](../docs/upgrades/q121-16-4/acceptance_intake.json).
@@ -44617,6 +44617,40 @@ rootsremoved,observedfreebytes+68,739,072,scratch0,retained112,521,216Bbelow128M
 Exactartifacts/source/data/allfailedandpassingreceipts/envsremain;newstaging
 isabsent. Cleanup8.930519sbringschargedaggregate150.716428/1200s;noautomatic
 retryornewfinance. Localcode/docscloseoutdoesnotcleartheadversesource-ordergap.
+**Adverse clock successor owner approval (10 November 2026 UTC):** owner approves
+[sequence-only admission](../docs/upgrades/q121-16-4/STAGE3_SHARED_CLOCK_ADMISSION.md)
+and [two-slot budget](../docs/upgrades/q121-16-4/stage3_shared_clock_admission.json):
+only opportunity40001source_sequence40001->30000; preserve all other fields,
+clocks/market/fees/risk/policy/native and old sealed inputs/receipts. New input
+version and complete diff/source-order/prefix guards precede finance. Reuse two
+base accounts, run at most two fresh adverse family/generic accounts; historical
+eight+newtwo=cumulativeten, separate create-only ledger and no automatic retry.
+One worker/thread,RSS2GiB,scratch64MiB,retained128MiB,newforecast8MiB,disk5GiB+
+512MiB,RAM512MiB,120s/run and600s aggregate including failures/cleanup/external
+charge. No core/Rust/build/HTTP/optimizer/CI/push/release or16.5. Host cleanup
+and protected custody required; other phase data/activity limits not waived.
+**Adverse clock checkpoint (10 November 2026 UTC):**
+[Report](../docs/upgrades/q121-16-4/STAGE3_SHARED_CLOCK_REPORT.md) certifies the
+one-field input amendment and source-order/prefix/base invariants; exact same
+wheel/Rust/core/RECORD/origin,0build/HTTP. Current738puretestsPASS;early boundary/
+negative-fixture failures remain historical. Two base accounts independently
+re-audited with0re-execution. New adverse/family completes native simulation,
+packet persistence and lossless transport,then cold oracle rejects late fill
+report4:originalorder51456/task201/revision1,command301duringpendingcancel.
+Rust publishes latestsubmittedcommand,whereastheoracleassumesplacecommandID;
+independentadverseaccountingNOT_CERTIFIED,rawfactsunchanged. Adverse/generic
+NOT_RUN;historicaleight+onenew=nineintentsspent,noautomaticretry.Current
+scope-stopreadbackisdiagnostic/baseproofonly,notadversePASS. Charged140.704800/
+600sthroughreadbackincludes30sexternalchargeandfailures;cleanupadditive.
+[Cold oracle recovery](../docs/upgrades/q121-16-4/STAGE3_SHARED_CLOCK_ORACLE_PROPOSAL.md)
+isproposedforseparateownerapproval;nosuchrecoveryornewfinanceassumed.16.4open;
+16.5/CI/release remain unauthorized,allotherdata/activitylimitationspreserved.
+**Adverse clock terminal cleanup:** [host receipt](../docs/maintenance/Q121_16_4_SHARED_CLOCK_CLEANUP.md)
+records159PIDs/8,411protectedfiles,0busy/mismatch,onlytwo registered inactive
+rootsremoved;observedfreebytes+68,689,920,scratch0,retained117,362,688Bbelow128MiB.
+All source/data/artifacts/financialpackets/failures/envsstay;stagingabsent.
+Cleanup8.959439895sbringschargedaggregate149.664239430/600s.Noaccountreplay,
+newgenericrunororaclerecoveryisassumed;thependingownerdecisionremainsseparate.
 **Goal:** exercise required families as complete researcher-like campaigns,
 not only tiny goldens, with observed market inputs and disclosed model assumptions.
 **Entry / Dependencies:**16.1/16.2;16.3 when a pilot uses WFO; qualified data

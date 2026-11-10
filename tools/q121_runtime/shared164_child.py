@@ -71,7 +71,8 @@ def preflight(output):
         new_native_sessions=0,native_imports=0,native_restorations=0,builds=0,network_requests=0))
 
 
-def pure_run(args):
+def pure_run(args,*,runtime=owner,preparation=preflight,readback_fn=None):
+    owner=runtime
     from . import spot164_pure as pure
     pure.COLD_BACKENDS={'quantbt.backends','quantbt.backends.financial_family_adapter','quantbt.backends.financial_observations'}
     boundary=pure.PureBoundary();code=1;error=None
@@ -81,10 +82,10 @@ def pure_run(args):
             import pytest
             code=int(pytest.main(['-q','--noconftest','-p','no:cacheprovider',
                 '--basetemp='+str(args.basetemp),'--junitxml='+str(args.junit),*owner.roster()]))
-        elif args.role=='preflight':preflight(args.output);code=0
+        elif args.role=='preflight':preparation(args.output);code=0
         else:
             from .shared164_readback import run
-            run(args.output);code=0
+            (run if readback_fn is None else readback_fn)(args.output);code=0
     except BaseException as exc:
         error=type(exc).__name__+':'+str(exc);traceback.print_exc()
     finally:
@@ -96,7 +97,8 @@ def pure_run(args):
     return 0 if report['status']=='PASS_PURE_BOUNDARY' else 1
 
 
-def main():
+def main(*,runtime=owner,preparation=preflight,readback_fn=None):
+    owner=runtime
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--role',choices=owner.ROLES,required=True);parser.add_argument('--output',type=Path)
     parser.add_argument('--basetemp',type=Path);parser.add_argument('--junit',type=Path)
@@ -105,14 +107,15 @@ def main():
     if (os.environ.get('Q121_SHARED_SUCCESSOR_OWNER')!='APPROVED_SERIAL_GUARD'
         or not sys.dont_write_bytecode or os.environ.get('PYTEST_DISABLE_PLUGIN_AUTOLOAD')!='1'):
         raise ValueError('fresh single-thread guarded successor child required')
-    if args.role in ('tests','preflight'):return pure_run(args)
+    if args.role in ('tests','preflight'):
+        return pure_run(args,runtime=owner,preparation=preparation,readback_fn=readback_fn)
     if args.role=='restore':
         from .shared164_candidate import restore
-        print(json.dumps(restore(),sort_keys=True));return 0
+        print(json.dumps(restore(runtime=owner),sort_keys=True));return 0
     if args.role=='finance':
         from .stage3164_native_execute import run
         return run('portfolio',args.scenario,args.facade,owner=owner)
-    return pure_run(args)
+    return pure_run(args,runtime=owner,preparation=preparation,readback_fn=readback_fn)
 
 
 if __name__=='__main__':raise SystemExit(main())

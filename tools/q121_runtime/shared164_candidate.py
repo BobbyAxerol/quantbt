@@ -42,7 +42,8 @@ def verified_members(wheel):
     return members
 
 
-def verify(grant,pins,*,staged):
+def verify(grant,pins,*,staged,runtime=owner):
+    owner=runtime
     q,root=owner.q,owner.ROOT
     candidate_path=root/grant['native_candidate'];spec=owner.shared.read_json(candidate_path)
     build_identity(root/spec['build_receipt'])
@@ -77,9 +78,10 @@ def verify(grant,pins,*,staged):
         qualification_sha256=q.digest(final_path))
 
 
-def restore():
+def restore(*,runtime=owner):
+    owner=runtime
     grant=owner.validate_grant(owner.shared.read_json(owner.ADMISSION))
-    before=verify(grant,owner.source_pins(),staged=False)
+    before=verify(grant,owner.source_pins(),staged=False,runtime=owner)
     spec=owner.shared.read_json(owner.ROOT/grant['native_candidate'])
     if owner.TARGET.exists() or owner.TARGET.is_symlink():raise ValueError('no overwrite/restoration retry')
     members=verified_members(owner.ROOT/spec['wheel'])
@@ -90,5 +92,5 @@ def restore():
     for name,raw in selected.items():
         path=owner.TARGET/name;path.parent.mkdir(parents=True,exist_ok=True)
         with path.open('xb') as stream:stream.write(raw)
-    if verify(grant,owner.source_pins(),staged=True)!=before:raise ValueError('restore identity changed')
+    if verify(grant,owner.source_pins(),staged=True,runtime=owner)!=before:raise ValueError('restore identity changed')
     return before

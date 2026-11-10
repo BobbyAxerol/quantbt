@@ -19,7 +19,8 @@ def run(family,scenario,facade,*,owner=guard):
     from .stage3164_native_oracle import audit,require_behavior
     from .stage3164_command_audit import audit as commands_audit
     from .spot164_acceptance import report_text
-    market,pilot,encoded=sources_and_pilot(family,scenario)
+    sources=getattr(guard,'sources_and_pilot',sources_and_pilot)
+    market,pilot,encoded=sources(family,scenario)
     grant=guard.validate_grant(guard.shared.read_json(guard.ADMISSION))
     candidate=guard.shared.read_json(q.ROOT/grant['native_candidate'])
     import _quantbt_native as native

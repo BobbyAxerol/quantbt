@@ -7,7 +7,17 @@ failed runs. It is not a financial, empirical, remote or release certificate.
 The [unified plan](../upgrade/implement.md#mandatory-buildtest-cleanup-gate) and
 [workspace rules](../AGENTS.md#build-and-test-cleanup) govern this procedure.
 
-Latest Stage 3 shared-successor cleanup:
+Latest Stage 3 shared-clock cleanup:
+[Host receipt](maintenance/Q121_16_4_SHARED_CLOCK_CLEANUP.md) checks159PIDs/
+8,411protectedfiles,0busy/mismatch;removesonlyregisteredclockpytest/importroots,
+observedfreebytes+68,689,920,scratch0,retained117,362,688Bbelow128MiB. Current
+738puretestsPASS;sourceclockcorrectionandbasecoldreusePASS.Newadversepacket
+saved,butcoldpending-cancelprovenanceoracleblocksaccountingcertification;
+genericNOT_RUN,noreplayorloosening.Failedreceiptsandallartifacts/data/envsstay.
+Charged149.664239430/600s;ninecumulativeStage3intents.Nobuild/HTTP/service/
+CI/releaseor16.5.Cold-oraclerecoveryrequiresseparateownerapproval.
+
+Earlier Stage 3 shared-successor cleanup:
 [Host receipt](maintenance/Q121_16_4_SHARED_SUCCESSOR_CLEANUP.md) checks157PIDs/
 8,321protectedfiles,0busy/mismatch;removesonlyregisteredpytest/importroots,
 observedfreebytes+68,739,072,scratch0,retained112,521,216Bbelow128MiB. Current
