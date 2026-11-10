@@ -1,0 +1,49 @@
+{
+  "schema": "quantbt.q121164.u04_u07_preparation_result.v1",
+  "status": "SEALED_PURE_PREPARATION_COMPLETE_NATIVE_NOT_RUN",
+  "whole_phase_status": "Q121_16_4_OPEN_NOT_FULL_GUIDE_PASS",
+  "evidence_root": ".maturin/q121-16-4/attempt-001/u04-u07-preparation-01",
+  "entry_sha256": "6b59fce6a880e4228306175a02bd40293a16fa1e42898bf48ccc59617663ce04",
+  "manifest": "commands/seal-01/case-manifest.json",
+  "manifest_sha256": "b5a7afc5acdb24d6726795cc2876542589b78cb97a0a4f49a55dd711ac8af6cd",
+  "case_counts": {"U04": 2, "U05": 7, "U06": 12, "U07": 13},
+  "cases_prepared": 34,
+  "planned_outcome_categories_not_observed": {"COMPLETE": 25, "RISK_UNAVAILABLE": 6, "NATIVE_ERROR": 3},
+  "request_blobs": 34,
+  "expected_blobs": 30,
+  "encoded_blob_bytes": 56818,
+  "source_pins": 42,
+  "native_financial_calls_executed": 0,
+  "native_financial_calls_planned_not_authorized": 34,
+  "native_binary_imports_restores_builds": 0,
+  "tests": {
+    "passed": 167, "failed": 0, "errors": 0, "skipped": 0,
+    "prepared_cases": 46, "u06": 30, "existing_oracles": 42,
+    "existing_blob_store": 26, "existing_packets_boundary": 23,
+    "receipt": "commands/tests-01/receipt.json",
+    "junit": "commands/tests-01/junit.xml",
+    "seal_receipt": "commands/seal-01/receipt.json"
+  },
+  "artifact": {
+    "status": "METADATA_HASH_AND_BUILD_SOURCE_RECONCILED_ONLY",
+    "wheel_version": "0.4.4",
+    "wheel_sha256": "7b0fc622079364bc9523fb3801eb3fa1d1352c1343afa817bc4c363ac7c1f19c",
+    "rust_source_pins": 298,
+    "runtime_handshake": "NOT_RUN_SEPARATE_APPROVAL_REQUIRED",
+    "installed_pair_qualified": false
+  },
+  "cleanup": {
+    "receipt": "cleanup-01.json", "host_pids_checked": 165,
+    "historical_files_preserved": 2881, "baseline_source_pins": 2260,
+    "new_evidence_files_preserved": 73, "scratch_remaining": false,
+    "old_financial_intents": 57, "new_financial_intents": 0
+  },
+  "next_proposal_not_authorized": {
+    "document": "docs/upgrades/q121-16-4/U04_U07_NATIVE_ADMISSION_PROPOSAL.md",
+    "first_tranche_case_numbers": [1, 2, 5, 10, 28],
+    "maximum_financial_calls": 5,
+    "remaining_require_separate_admission": 29,
+    "requires": ["owner approval", "exact artifact restore and handshake", "full writer/cold oracle qualification", "lossless output/resource admission"]
+  },
+  "not_claimed": ["native admission/accounting PASS", "causal native prefix proof", "new economic performance", "unsupported borrow tiers", "installed/public artifact qualification", "full guide or phase acceptance"]
+}

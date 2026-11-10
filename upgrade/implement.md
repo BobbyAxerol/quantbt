@@ -3,7 +3,8 @@
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
 **Latest authorized state - Q121-16.4 (10 November 2026 UTC):**
-**U08_COLD_CHECKPOINT_CANONICAL_CHAIN_QUALIFIED_LIMITS_RETAINED /
+**U04_U07_REQUEST_MANIFEST_SEALED_PURE_PREFLIGHT_PASS_NATIVE_NOT_RUN /
+U08_COLD_CHECKPOINT_CANONICAL_CHAIN_QUALIFIED_LIMITS_RETAINED /
 C1_COLD_AND_PURE_SCOPE_QUALIFIED_LIMITS_RETAINED / BOUNDED_FAMILY_TRANCHES_COMPLETE /
 REQUIRED_TUPLES_U01_U11_RETAINED / PHASE_OPEN / NOT_FULL_GUIDE_PASS**.
 The approved [C1 implementation](../docs/upgrades/q121-16-4/COLD_SUPPLEMENT_REPORT.md)
@@ -20,6 +21,14 @@ Each original archive maps to4checkpoints/3irregular intervals; calendar
 invalid event27stays visible. No account/native rerun or daily/all-event
 validity claim. Native runs, D01/D02,
 whole-phase acceptance and16.5remain separately gated.
+
+The approved [U04-U07 preparation](../docs/upgrades/q121-16-4/U04_U07_PREPARATION_REPORT.md)
+now seals34typed requests/expectations (2/7/12/13) with167pure tests PASS.
+All34native cases remain NOT_RUN. Hash/build-source custody of the exact
+0.4.4candidate matches; no restore/import/build/account execution occurs.
+The [next native proposal](../docs/upgrades/q121-16-4/U04_U07_NATIVE_ADMISSION_PROPOSAL.md)
+recommends only five initial cases after writer/handshake/output admission;
+29more require later approval. No whole-tuple/phase PASS or16.5activation.
 
 **Prior contract-lock and witness-join context (historical, not current execution):**
 The owner-approved [supplement contracts](../docs/upgrades/q121-16-4/SUPPLEMENT_CONTRACTS.md)
@@ -43196,7 +43205,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.1](#q121-16-1) |01..16;16-W01/W04/W05 |153records reconciled to direct slices or specific downstream gates;47lock successors; optional fixtures; current projection |LOCAL_SCOPE_COMPLETE / OWNER_REVIEW_READY |
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
-| [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | U08_COLD_CHECKPOINT_CHAIN_QUALIFIED / C1_COLD_PURE_QUALIFIED / BOUNDED_FAMILY_TRANCHES_COMPLETE / REQUIRED_TUPLES_RETAINED / PHASE_OPEN |
+| [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | U04_U07_REQUESTS_SEALED_PURE_PASS_NATIVE_NOT_RUN / U08_COLD_CHAIN_QUALIFIED / C1_COLD_PURE_QUALIFIED / REQUIRED_TUPLES_RETAINED / PHASE_OPEN |
 | [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
@@ -43917,7 +43926,14 @@ prospective recipe/data admission;16.5/16.6still wait sequentially.
 <a id="q121-16-4"></a>
 #### Phase Q121-16.4 - Economic Family Campaigns And Public Alpha Real-Market Acceptance
 
-**Status:** U08_COLD_CHECKPOINT_CHAIN_QUALIFIED / C1_COLD_AND_PURE_SCOPE_QUALIFIED_LIMITS_RETAINED / BOUNDED_FAMILY_TRANCHES_COMPLETE / REQUIRED_TUPLES_RETAINED / PHASE_OPEN / NOT_FULL_GUIDE_PASS.
+**Status:** U04_U07_REQUESTS_SEALED_PURE_PASS_NATIVE_NOT_RUN / U08_COLD_CHECKPOINT_CHAIN_QUALIFIED / C1_COLD_AND_PURE_SCOPE_QUALIFIED_LIMITS_RETAINED / REQUIRED_TUPLES_RETAINED / PHASE_OPEN / NOT_FULL_GUIDE_PASS.
+**Current U04-U07 preparation:** [report](../docs/upgrades/q121-16-4/U04_U07_PREPARATION_REPORT.md)
+and [machine summary](../docs/upgrades/q121-16-4/u04_u07_preparation_result.json)
+seal34real typed requests with independent expected traces and167pure tests.
+No native/account outcome is certified: actual binary restore/handshake,
+writer/cold-oracle and financial calls require separate admission. The
+[five-case initial proposal](../docs/upgrades/q121-16-4/U04_U07_NATIVE_ADMISSION_PROPOSAL.md)
+is not executed; all34remaining native obligations are visible.
 **Current U08 outcome:** [checkpoint/canonical report](../docs/upgrades/q121-16-4/U08_CHECKPOINT_REPORT.md)
 and [machine receipt](../docs/upgrades/q121-16-4/u08_checkpoint_result.json):
 221tests plus34subtests and two saved source-canonical chains PASS, with full
@@ -44933,6 +44949,42 @@ change, native/account execution, build/restore/HTTP/CI/push/release or16.5.
 **Recommended next approval, not executed:** prepare/seal U04-U07 immutable
 native request/case manifests and pure preflight before separately admitting
 native calls. U01-U07/U09/fullU10/D01/D02/U11remain open; no whole-phase PASS.
+**U04-U07 request preparation approval and outcome (10 November 2026 UTC):**
+owner approves immutable request manifests and pure preflight only; no native
+restore/import/build/account. The
+[admission](../docs/upgrades/q121-16-4/U04_U07_PREPARATION_ADMISSION.md) freezes
+one execution/numeric worker,512MiBRSS,120s/command,600s cumulative cold work,
+32MiBscratch,4MiBnew/128MiBphase retained,disk5GiB+32MiB,RAM512MiBavailable.
+One disjoint U06code delegate delivers fixtures/tests and closes; parent runs
+all qualification. [Report](../docs/upgrades/q121-16-4/U04_U07_PREPARATION_REPORT.md)
+and [machine result](../docs/upgrades/q121-16-4/u04_u07_preparation_result.json)
+seal34cases:U04two,U05seven,U06twelve,U07thirteen,each native_NOT_RUN. Requests
+are real source typed components/envelopes, not supplied fake fills; all34
+rebuilds match canonical bytes.34request/30expectation blobs use56,818bytes.
+Final167pure tests PASS/0failed/error/skipped:46case,30U06,42equation,26store,
+23packet/boundary. Source structural validation is not financial admission.
+Expected outcomes25COMPLETE/6RISK_UNAVAILABLE/3NATIVE_ERROR are prospective;
+no partial state/status is fabricated. U07Xis a real one-trade package while
+Wis ordinary, permitting real TOTALamends without forbidden namespace overlap.
+U05missing mark is explicitly risk-frame-only; stale physical mark keeps its
+source age. U06static quota differs from dynamic capacity deliberately.
+Exact existing0.4.4wheel hash/build and298Rustpins match by cold read; runtime
+handshake remains NOT_RUN. Two commands4.39001773s,maximumRSS128,808KiB;
+including C1/U08 recorded qualification16.65296896s,not a throughput benchmark.
+[Host cleanup](../docs/maintenance/Q121_16_4_U04_U07_PREPARATION_CLEANUP.md)
+checks165PIDs/2881oldphasefiles/2260baselinepins/42currentpins/57unchanged
+financial intents. Only registered inactive pytest scratch removed; original
+evidence/artifacts/data/private alphas/envs/services and owner plan edit stay.
+No src/Rust/API/default/account change, native/finance/build/restore/HTTP/CI/
+push/release/16.5or mandatory-card waiver. NativeU04-U07remain unqualified.
+**Next separate approval proposed, not executed:**
+[native admission](../docs/upgrades/q121-16-4/U04_U07_NATIVE_ADMISSION_PROPOSAL.md)
+for writer/cold-oracle plus exact artifact restore/handshake, then at most five
+financial calls1/2/5/10/28only after all gates PASS. Proposed1worker/thread,
+RSS2GiB,120s/case/1200stotal,scratch64MiB,newretained3MiB/phase128MiB,
+disk5GiB+64MiB,RAM512MiBavailable. Full lossless output forecast must fit before
+launch; stop on new failure/no automatic replay. Remaining29need separate
+admission, not silently removed. U01-U03/U09/fullU10/D01/D02/U11remain separate.
 **Goal:** exercise required families as complete researcher-like campaigns,
 not only tiny goldens, with observed market inputs and disclosed model assumptions.
 **Entry / Dependencies:**16.1/16.2;16.3 when a pilot uses WFO; qualified data

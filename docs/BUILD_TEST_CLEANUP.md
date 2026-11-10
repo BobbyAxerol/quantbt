@@ -7,7 +7,16 @@ failed runs. It is not a financial, empirical, remote or release certificate.
 The [unified plan](../upgrade/implement.md#mandatory-buildtest-cleanup-gate) and
 [workspace rules](../AGENTS.md#build-and-test-cleanup) govern this procedure.
 
-Latest Q121-16.4 approved U08 checkpoint/canonical cold proof:
+Latest Q121-16.4 U04-U07 request/pure preparation:
+[Host cleanup](maintenance/Q121_16_4_U04_U07_PREPARATION_CLEANUP.md) checks165
+hostPIDs/2881priorphasefiles/2260baselinepins/42currentpins/57unchangedintents.
+Only the registered inactive pytest root is removed, with reviewed internal
+symlinks not followed.167pure tests and34typed-request lossless seals PASS;
+all34native cases stay NOT_RUN. No restore/import/build/account, source/Rust
+patch, service/env/data/private-alpha cleanup or later-phase activation.
+Exact wheel/build/source custody is not installed/runtime capability proof.
+
+Earlier Q121-16.4 approved U08 checkpoint/canonical cold proof:
 [Host cleanup](maintenance/Q121_16_4_U08_CHECKPOINT_CLEANUP.md) checks165hostPIDs,
 zero busy scratch owners,2,847oldphasefiles/2,260baselinepins/67currentpins and
 57unchangedintents. Only the registered pytest root is removed, without
