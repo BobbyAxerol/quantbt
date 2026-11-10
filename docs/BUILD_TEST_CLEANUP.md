@@ -7,7 +7,17 @@ failed runs. It is not a financial, empirical, remote or release certificate.
 The [unified plan](../upgrade/implement.md#mandatory-buildtest-cleanup-gate) and
 [workspace rules](../AGENTS.md#build-and-test-cleanup) govern this procedure.
 
-Latest Q121-16.4 supplement contract preparation:
+Latest Q121-16.4 C1 cold consumer/pure-oracle implementation:
+[Host cleanup](maintenance/Q121_16_4_COLD_SUPPLEMENT_CLEANUP.md) checks161hostPIDs,
+zero busy owners,2,815prior phase files/2,260baseline source pins and16current
+cold pins. Only registered inactive pytest scratch is removed; logs/JUnit and
+the first harness FAIL stay. Final136tests plus34subtests PASS; no account/native
+run, positive APF chain or later-phase execution. U08 remains blocked pending
+checkpoint convention review; U10 only matches its declared limited projection.
+Sandbox PID visibility is not used as host cleanup proof.57financial intents
+remain unchanged; environments/services/private alphas/artifacts stay intact.
+
+Earlier Q121-16.4 supplement contract preparation:
 [Metadata-only custody](maintenance/Q121_16_4_SUPPLEMENT_CONTRACT_CLEANUP.md)
 protects 2,808 prior phase files, 2,260 source pins and all 57 existing intents.
 Fifty-seven independent arithmetic/metadata assertions validate proposed

@@ -3,8 +3,19 @@
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
 **Latest authorized state - Q121-16.4 (10 November 2026 UTC):**
-**U01_U10_CONTRACT_LOCK_PREPARED_NOT_RUNTIME_QUALIFIED / BOUNDED_FAMILY_TRANCHES_COMPLETE /
+**C1_COLD_AND_PURE_SCOPE_QUALIFIED_LIMITS_RETAINED / BOUNDED_FAMILY_TRANCHES_COMPLETE /
 REQUIRED_TUPLES_U01_U11_RETAINED / PHASE_OPEN / NOT_FULL_GUIDE_PASS**.
+The approved [C1 implementation](../docs/upgrades/q121-16-4/COLD_SUPPLEMENT_REPORT.md)
+passes136final-source cold/pure tests and reads the two saved archives without
+account reexecution. Complete masks/clocks/obligations survive; U08 returns null
+returns and a checkpoint-convention blocker. U10 matches only the declared
+independent clock/ID/lot projection, not full price/fee/account traces. The first
+scratch-parent harness FAIL is retained. A separate
+[checkpoint proposal](../docs/upgrades/q121-16-4/U08_CHECKPOINT_PROPOSAL.md)
+requires owner approval before positive-chain work. Native runs, D01/D02,
+whole-phase acceptance and16.5remain separately gated.
+
+**Prior contract-lock and witness-join context (historical, not current execution):**
 The owner-approved [supplement contracts](../docs/upgrades/q121-16-4/SUPPLEMENT_CONTRACTS.md)
 and [machine expectations/admission](../docs/upgrades/q121-16-4/supplement_contracts.json)
 freeze existing-law expectations, missing input gates and cold/native separation.
@@ -43179,7 +43190,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.1](#q121-16-1) |01..16;16-W01/W04/W05 |153records reconciled to direct slices or specific downstream gates;47lock successors; optional fixtures; current projection |LOCAL_SCOPE_COMPLETE / OWNER_REVIEW_READY |
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
-| [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | U01_U10_CONTRACT_LOCK_PREPARED_NOT_RUNTIME_QUALIFIED / BOUNDED_FAMILY_TRANCHES_COMPLETE / REQUIRED_TUPLES_U01_U11_RETAINED / PHASE_OPEN |
+| [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | C1_COLD_AND_PURE_SCOPE_QUALIFIED_LIMITS_RETAINED / BOUNDED_FAMILY_TRANCHES_COMPLETE / REQUIRED_TUPLES_U01_U11_RETAINED / PHASE_OPEN |
 | [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
@@ -43900,7 +43911,13 @@ prospective recipe/data admission;16.5/16.6still wait sequentially.
 <a id="q121-16-4"></a>
 #### Phase Q121-16.4 - Economic Family Campaigns And Public Alpha Real-Market Acceptance
 
-**Status:** U01_U10_CONTRACT_LOCK_PREPARED_NOT_RUNTIME_QUALIFIED / BOUNDED_FAMILY_TRANCHES_COMPLETE / REQUIRED_TUPLES_U01_U11_RETAINED / PHASE_OPEN / NOT_FULL_GUIDE_PASS.
+**Status:** C1_COLD_AND_PURE_SCOPE_QUALIFIED_LIMITS_RETAINED / BOUNDED_FAMILY_TRANCHES_COMPLETE / REQUIRED_TUPLES_U01_U11_RETAINED / PHASE_OPEN / NOT_FULL_GUIDE_PASS.
+**Current C1 outcome:** [cold consumer/oracle report](../docs/upgrades/q121-16-4/COLD_SUPPLEMENT_REPORT.md)
+and [machine receipt](../docs/upgrades/q121-16-4/cold_supplement_result.json).
+136tests plus34subtests PASS; saved archive mapping and independent limited
+trace comparison execute without native/account replay. U08 positive chain
+and full U10 remain blocked; [checkpoint convention](../docs/upgrades/q121-16-4/U08_CHECKPOINT_PROPOSAL.md)
+is proposed only. No original mandatory card or whole-phase PASS is issued.
 **Current supplement:** [contracts and independent expectations](../docs/upgrades/q121-16-4/SUPPLEMENT_CONTRACTS.md),
 [machine case gates](../docs/upgrades/q121-16-4/supplement_contracts.json) and
 [preparation admission](../docs/upgrades/q121-16-4/SUPPLEMENT_CONTRACT_LOCK_ADMISSION.md).
@@ -44835,6 +44852,41 @@ bind unchanged source/history and57intents; read-only reviewers closed.
 and pure fixture tables within the proposed600s/512MiB budget. U08 checkpoint
 sampling needs explicit review before positive returns; native numbered cases,
 D01/D02 and U11/final artifacts remain separate. Phase16.4does not close here.
+**C1 cold implementation approval and outcome (10 November 2026 UTC):** owner
+approves cold consumer/oracle implementation and pure gates, no new account;
+U08checkpoint convention is presented separately before positive-chain testing.
+[Admission](../docs/upgrades/q121-16-4/COLD_SUPPLEMENT_ADMISSION.md) freezes one
+execution worker/thread,512MiB RSS,120s/command/600squalification,32MiBscratch,
+4MiBincrementalretained/128MiBphase,disk5GiB+32MiB,RAM512MiBavailable.
+Two disjoint code workers prepare separate files without executing tests; one
+delivers trace/tests, another is closed without a patch and its work is finished
+locally. Both are closed. New code stays in research tools/tests, not core/API.
+The existing content-addressed store is reused; bounded immutable arrays and
+metadata preserve original values/masks. A fail-sticky cold import/audit guard
+denies QuantBT/native, network/process execution; final commands use the shared
+runtime owner lock and source/resource guards.
+Final suite136PASS/0failed/error/skipped, plus34passing subtests:26existingstore,
+23packet/boundary,26archive,42independent-equation and19trace cases. These are
+cold/pure controls, not actual short-option admission/partial liquidation/
+current-native financial proofs. U01-U07 and U09 native obligations stay open.
+Saved calendar55/11snapshot/distincttimes keeps invalid27 and actual lots
+[599,-199]; saved shared406/181keeps locked/principal/interest and explicit
+obligations. Source-bound no-external-flow attestation is checked against full
+request/report/flow buffers; UNKNOWN still blocks. No NAV/account recomputation,
+return generation or corrected-vintage/paired economic claim. Both U08inputs
+remain blocked for repeated times pending an approved checkpoint projection.
+Triangle independently matches the limited clock/ID/lot projection; corruption
+1980000->1980001 first diverges at time15/event1/`fill_delta_lots`, with earlier
+prefix intact. Missing price/masks/fee-currency/account trace stays NOT_QUALIFIED.
+First harness63PASS/26setupERROR is retained: scratch parent absent, fixed only
+in harness; successors are separately source-bound and not summed as unique
+tests. All failures/time/log/JUnit remain. [Cleanup](../docs/maintenance/Q121_16_4_COLD_SUPPLEMENT_CLEANUP.md)
+protects2815oldphasefiles/2260sourcepins/57existingintents; only inactive registered
+scratch is removed, no environment/service/evidence/private-alpha deletion.
+**Next separate approval proposed:** the bounded U08opening/requested-grid/
+closing convention with complete event/invalid sidecars. No silent nanosecond
+shift, valid-only filtering, changed estimator/default, native runs, D01/D02
+scope disposition,16.5/16.6phase activation, CI/push/release or full-guide PASS.
 **Goal:** exercise required families as complete researcher-like campaigns,
 not only tiny goldens, with observed market inputs and disclosed model assumptions.
 **Entry / Dependencies:**16.1/16.2;16.3 when a pilot uses WFO; qualified data
