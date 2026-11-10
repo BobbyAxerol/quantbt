@@ -7,7 +7,17 @@ failed runs. It is not a financial, empirical, remote or release certificate.
 The [unified plan](../upgrade/implement.md#mandatory-buildtest-cleanup-gate) and
 [workspace rules](../AGENTS.md#build-and-test-cleanup) govern this procedure.
 
-Latest Q121-16.4 U04-U07 request/pure preparation:
+Latest Q121-16.4 five-case native admission, stopped after first witness:
+[Host cleanup](maintenance/Q121_16_4_U04_U07_NATIVE_CLEANUP.md) checks156hostPIDs,
+2,959priorphasefiles/1,146currentpins/42currentevidencefiles, zero busy/mismatch.
+Only registered native/test scratch is removed; observed free delta9,052,160B.
+Final177puretestsPASS and saved12snapshot accounting reconcile, but SELL
+admission is Accepted@1/Canceled@2 instead of required Rejected@1. Original
+FAILs stay; one new intent, four held, other29unadmitted. Cold schema repair
+and price-design report do not fix/promote native. No Rust/core/build/HTTP/CI/
+release/16.5, service/env/private data deletion or financial retry.
+
+Earlier Q121-16.4 U04-U07 request/pure preparation:
 [Host cleanup](maintenance/Q121_16_4_U04_U07_PREPARATION_CLEANUP.md) checks165
 hostPIDs/2881priorphasefiles/2260baselinepins/42currentpins/57unchangedintents.
 Only the registered inactive pytest root is removed, with reviewed internal

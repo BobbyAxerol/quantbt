@@ -2,8 +2,8 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Latest authorized state - Q121-16.4 (10 November 2026 UTC):**
-**U04_U07_REQUEST_MANIFEST_SEALED_PURE_PREFLIGHT_PASS_NATIVE_NOT_RUN /
+**Latest authorized state - Q121-16.4 (11 November 2026, Asia/Saigon):**
+**U04_NATIVE_ADMISSION_DEFECT_DIAGNOSED_ACCOUNTING_RECONCILED_FOUR_PILOTS_HELD /
 U08_COLD_CHECKPOINT_CANONICAL_CHAIN_QUALIFIED_LIMITS_RETAINED /
 C1_COLD_AND_PURE_SCOPE_QUALIFIED_LIMITS_RETAINED / BOUNDED_FAMILY_TRANCHES_COMPLETE /
 REQUIRED_TUPLES_U01_U11_RETAINED / PHASE_OPEN / NOT_FULL_GUIDE_PASS**.
@@ -24,11 +24,14 @@ whole-phase acceptance and16.5remain separately gated.
 
 The approved [U04-U07 preparation](../docs/upgrades/q121-16-4/U04_U07_PREPARATION_REPORT.md)
 now seals34typed requests/expectations (2/7/12/13) with167pure tests PASS.
-All34native cases remain NOT_RUN. Hash/build-source custody of the exact
-0.4.4candidate matches; no restore/import/build/account execution occurs.
-The [next native proposal](../docs/upgrades/q121-16-4/U04_U07_NATIVE_ADMISSION_PROPOSAL.md)
-recommends only five initial cases after writer/handshake/output admission;
-29more require later approval. No whole-tuple/phase PASS or16.5activation.
+That preparation performed no native execution. The separately approved
+[native pilot](../docs/upgrades/q121-16-4/U04_U07_NATIVE_REPORT.md) now records
+177finalpurePASS/exact-wheel handshake and one financial call: cash19 has
+correct12snapshot accounting but Accepted@1/Canceled@2, not Rejected@1.
+[Price diagnosis/design](../docs/upgrades/q121-16-4/U04_RISK_PRICE_DIAGNOSIS_AND_DESIGN.md)
+is complete; no Rust fix is implemented. Four first-tranche calls are held,
+29others unadmitted, total33NOT_RUN. All original FAILs remain; native gate
+FAIL/phaseOPEN, no16.5. Cleanup completed without touching artifacts/data/envs.
 
 **Prior contract-lock and witness-join context (historical, not current execution):**
 The owner-approved [supplement contracts](../docs/upgrades/q121-16-4/SUPPLEMENT_CONTRACTS.md)
@@ -43205,7 +43208,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.1](#q121-16-1) |01..16;16-W01/W04/W05 |153records reconciled to direct slices or specific downstream gates;47lock successors; optional fixtures; current projection |LOCAL_SCOPE_COMPLETE / OWNER_REVIEW_READY |
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
-| [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | U04_U07_REQUESTS_SEALED_PURE_PASS_NATIVE_NOT_RUN / U08_COLD_CHAIN_QUALIFIED / C1_COLD_PURE_QUALIFIED / REQUIRED_TUPLES_RETAINED / PHASE_OPEN |
+| [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | U04_NATIVE_ADMISSION_DEFECT_DIAGNOSED_FOUR_PILOTS_HELD / U08_COLD_CHAIN_QUALIFIED / C1_COLD_PURE_QUALIFIED / REQUIRED_TUPLES_RETAINED / PHASE_OPEN |
 | [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
@@ -43926,14 +43929,22 @@ prospective recipe/data admission;16.5/16.6still wait sequentially.
 <a id="q121-16-4"></a>
 #### Phase Q121-16.4 - Economic Family Campaigns And Public Alpha Real-Market Acceptance
 
-**Status:** U04_U07_REQUESTS_SEALED_PURE_PASS_NATIVE_NOT_RUN / U08_COLD_CHECKPOINT_CHAIN_QUALIFIED / C1_COLD_AND_PURE_SCOPE_QUALIFIED_LIMITS_RETAINED / REQUIRED_TUPLES_RETAINED / PHASE_OPEN / NOT_FULL_GUIDE_PASS.
+**Status:** U04_NATIVE_ADMISSION_DEFECT_DIAGNOSED_ACCOUNTING_RECONCILED_FOUR_PILOTS_HELD / U08_COLD_CHECKPOINT_CHAIN_QUALIFIED / C1_COLD_AND_PURE_SCOPE_QUALIFIED_LIMITS_RETAINED / REQUIRED_TUPLES_RETAINED / PHASE_OPEN / NOT_FULL_GUIDE_PASS.
+**Latest native checkpoint:** [report](../docs/upgrades/q121-16-4/U04_U07_NATIVE_REPORT.md),
+[machine receipt](../docs/upgrades/q121-16-4/u04_u07_native_result.json) and
+[narrow price diagnosis/design](../docs/upgrades/q121-16-4/U04_RISK_PRICE_DIAGNOSIS_AND_DESIGN.md).
+One actual account/zero qualifying admission cases: Accepted@1/Canceled@2
+violates required Rejected@1 despite correct cash/NAV/no-fill.177finalpurePASS,
+12saved snapshots reconcile; original FAIL retained. Four held/29unadmitted,
+33totalNOT_RUN. No Rust fix/build/retry/16.5; contract/source approval is next.
 **Current U04-U07 preparation:** [report](../docs/upgrades/q121-16-4/U04_U07_PREPARATION_REPORT.md)
 and [machine summary](../docs/upgrades/q121-16-4/u04_u07_preparation_result.json)
 seal34real typed requests with independent expected traces and167pure tests.
-No native/account outcome is certified: actual binary restore/handshake,
-writer/cold-oracle and financial calls require separate admission. The
+At that preparation checkpoint native/account outcomes were not certified. The
 [five-case initial proposal](../docs/upgrades/q121-16-4/U04_U07_NATIVE_ADMISSION_PROPOSAL.md)
-is not executed; all34remaining native obligations are visible.
+has now received [separate owner approval](../docs/upgrades/q121-16-4/U04_U07_NATIVE_ADMISSION.md).
+Its later outcome is the stopped native checkpoint above; all34obligations
+remain visible, not silently converted into PASS by pure preparation.
 **Current U08 outcome:** [checkpoint/canonical report](../docs/upgrades/q121-16-4/U08_CHECKPOINT_REPORT.md)
 and [machine receipt](../docs/upgrades/q121-16-4/u08_checkpoint_result.json):
 221tests plus34subtests and two saved source-canonical chains PASS, with full
@@ -44985,6 +44996,45 @@ RSS2GiB,120s/case/1200stotal,scratch64MiB,newretained3MiB/phase128MiB,
 disk5GiB+64MiB,RAM512MiBavailable. Full lossless output forecast must fit before
 launch; stop on new failure/no automatic replay. Remaining29need separate
 admission, not silently removed. U01-U03/U09/fullU10/D01/D02/U11remain separate.
+**Five-case native owner approval (11 November 2026, Asia/Saigon):**
+Owner approves the [separate admission](../docs/upgrades/q121-16-4/U04_U07_NATIVE_ADMISSION.md)
+for manifest1/2/5/10/28only. Pure writer/oracle and full-output forecast precede
+exact retained wheel RECORD/source restoration and one loaded-origin/handshake
+probe; only then up to five ledgered public financial calls. Preserve57old
+intents; no automatic retry after new failure. One worker/thread,RSS2GiB,
+120s/case/1200saggregate,scratch64MiB,newretained3MiB/phase128MiB,
+disk5GiB+64MiB,RAM512MiB. Registered scratch is the new lane's sole scratch
+child; host PID/cwd/fd/maps plus source/evidence hashes precede cleanup.
+No source-core/Rust/request/clock/recipe/tolerance change, build/HTTP/optimizer,
+CI/push/release or16.5. The remaining29native cases and other tuples retain
+their separate gates; five tiny witnesses cannot certify full campaigns.
+**Five-case execution, cold diagnosis and design outcome (11 November 2026,
+Asia/Saigon):** [complete report](../docs/upgrades/q121-16-4/U04_U07_NATIVE_REPORT.md)
+and [machine result](../docs/upgrades/q121-16-4/u04_u07_native_result.json)
+record177current purePASS/0fail-error-skip. Preliminary scratch-parent,
+prospective-vs-actual oracle and installed-core probe failures stay retained.
+Owner approves one replacement probe; explicit source-core origin, exact0.4.4
+wheel RECORD/298Rustpins/extension/API/ABI/allfivehandshakes PASS. One account
+U04cash19 completes once; full packet saved before oracle failure: NAV19,
+cash1900counts, zero fills/positions/fees/reserves,12snapshots. Cold opening
+mark assumption is fixed only before product-definition commit, with negative
+tests. Saved accounting/risk reconcile, but reports Accepted@1/Canceled@2
+violate required Rejected@1. No behavior/tolerance/input relaxation or rerun.
+Source-directed [price design](../docs/upgrades/q121-16-4/U04_RISK_PRICE_DIAGNOSIS_AND_DESIGN.md)
+shows SELL reserve upper1000 reused in risk completion, making prospective
+premium optimistic versus feasible limit10. Independent Fraction controls give
+NAV1009vs19/IM20/deficit0vs1; these are not measured internal native previews.
+Owner approves diagnosis/design only and holds four unspent pilots;33/34cases
+remain NOT_RUN. U04-RISK-PRICE-01 is OPEN, no src/Rust fix/build/newnativecall.
+One native simulate0.016279076s, full case command2.057005082s, peakRSS212428KiB,
+full financial blobs10057B; tiny synthetic cost, not a speedup benchmark.
+[Host cleanup](../docs/maintenance/Q121_16_4_U04_U07_NATIVE_CLEANUP.md) checks156PIDs,
+2959oldphasefiles/1146currentpins/42evidencefiles,0busy/mismatch; onlyscratch
+removed, observedfree+9052160B.57old+1new=58intents; allFAILs/artifacts/private
+data/envs stay. Charged62.583460072/1200s throughcleanup, finaldocsadditive;
+scratch0/newretainedunder3MiB/phaseunder128MiB. Nextapproval is narrowprice
+contract plus Rust/source tests; execution/build/newpilots require subsequent
+admission. No16.5/CI/push/release or whole-phase acceptance.
 **Goal:** exercise required families as complete researcher-like campaigns,
 not only tiny goldens, with observed market inputs and disclosed model assumptions.
 **Entry / Dependencies:**16.1/16.2;16.3 when a pilot uses WFO; qualified data
