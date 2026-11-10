@@ -1,6 +1,11 @@
 # Q121-16.4 Economic Campaign Admission
 
-Status: READY_FOR_OWNER_DISPOSITION_REVIEW / PHASE_OPEN / NOT_FULL_GUIDE_PASS.
+Status: WITNESS_JOIN_READY_FOR_OWNER_SCOPE_DECISION / PHASE_OPEN / NOT_FULL_GUIDE_PASS.
+The additive [D05-D09 witness reconciliation](WITNESS_RECONCILIATION_REPORT.md)
+and [machine matrix](witness_reconciliation.json) now distinguish reusable
+executed contract slices from eleven genuinely missing tuples. No new test,
+finance, old-receipt rewrite or phase activation occurs. D01/D02 scope and
+any missing tuple execution remain pending owner decisions.
 The current [whole-phase review](PHASE_DISPOSITION_REVIEW.md) reconciles all
 57 registered economic intents, source/artifact scopes, completed bounded
 tranches and remaining activity/data/lifecycle/qualification gaps. The

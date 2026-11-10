@@ -7,7 +7,16 @@ failed runs. It is not a financial, empirical, remote or release certificate.
 The [unified plan](../upgrade/implement.md#mandatory-buildtest-cleanup-gate) and
 [workspace rules](../AGENTS.md#build-and-test-cleanup) govern this procedure.
 
-Latest Q121-16.4 disposition review:
+Latest Q121-16.4 witness reconciliation:
+[Metadata-only exit](maintenance/Q121_16_4_WITNESS_RECONCILIATION_CLEANUP.md)
+preserves 2,798 prior phase files and all 57 intent slots; zero new finance,
+test suites, imports, scratch, deletions or service/environment changes. Named
+executed witnesses are read from original receipts/JUnit/logs, not rerun.
+Current native production and selected APF component source hashes reconcile;
+historical failed parents and metadata wrapper failures remain. Both read-only
+reviewers are closed. This is not phase acceptance or a new 16.5 grant.
+
+Earlier Q121-16.4 disposition review:
 [Metadata-only cleanup](maintenance/Q121_16_4_DISPOSITION_REVIEW_CLEANUP.md)
 records zero new scratch, deletions, native/financial runs or tests. Readback
 checks 57 intent slots, 180 sealed blob references, 74 original intake cards,

@@ -3,8 +3,14 @@
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
 **Latest authorized state - Q121-16.4 (10 November 2026 UTC):**
-**READY_FOR_OWNER_DISPOSITION_REVIEW / BOUNDED_FAMILY_TRANCHES_COMPLETE /
-ACTIVITY_DATA_LIFECYCLE_AND_CLAUSE_GAPS_RETAINED / PHASE_OPEN / NOT_FULL_GUIDE_PASS**.
+**WITNESS_JOIN_READY_FOR_OWNER_SCOPE_DECISION / BOUNDED_FAMILY_TRANCHES_COMPLETE /
+REQUIRED_TUPLES_U01_U11_RETAINED / PHASE_OPEN / NOT_FULL_GUIDE_PASS**.
+The approved [D05-D09 witness join](../docs/upgrades/q121-16-4/WITNESS_RECONCILIATION_REPORT.md)
+and [machine matrix](../docs/upgrades/q121-16-4/witness_reconciliation.json)
+reuse named executed contract slices, with 784 current native source-tree members
+and 66 selected APF/reporting/support members unchanged. Eleven missing tuples
+remain explicit; no numerical test or finance is executed. D01/D02 scope,
+remaining tuple admission and whole-phase closure still need owner decisions.
 The [whole-phase disposition](../docs/upgrades/q121-16-4/PHASE_DISPOSITION_REVIEW.md)
 and [machine inventory](../docs/upgrades/q121-16-4/phase_disposition_review.json)
 reconcile 57 registered economic intents, not 57 PASS. Nine family targets have
@@ -43164,7 +43170,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.1](#q121-16-1) |01..16;16-W01/W04/W05 |153records reconciled to direct slices or specific downstream gates;47lock successors; optional fixtures; current projection |LOCAL_SCOPE_COMPLETE / OWNER_REVIEW_READY |
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
-| [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | BOUNDED_FAMILY_TRANCHES_COMPLETE / DISPOSITION_READY_FOR_OWNER_REVIEW / ACTIVITY_DATA_LIFECYCLE_AND_CLAUSE_GAPS_RETAINED / PHASE_OPEN |
+| [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | WITNESS_JOIN_READY_FOR_OWNER_SCOPE_DECISION / BOUNDED_FAMILY_TRANCHES_COMPLETE / REQUIRED_TUPLES_U01_U11_RETAINED / PHASE_OPEN |
 | [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
@@ -43885,7 +43891,11 @@ prospective recipe/data admission;16.5/16.6still wait sequentially.
 <a id="q121-16-4"></a>
 #### Phase Q121-16.4 - Economic Family Campaigns And Public Alpha Real-Market Acceptance
 
-**Status:** READY_FOR_OWNER_DISPOSITION_REVIEW / BOUNDED_FAMILY_TRANCHES_COMPLETE / ACTIVITY_DATA_LIFECYCLE_AND_CLAUSE_GAPS_RETAINED / PHASE_OPEN / NOT_FULL_GUIDE_PASS.
+**Status:** WITNESS_JOIN_READY_FOR_OWNER_SCOPE_DECISION / BOUNDED_FAMILY_TRANCHES_COMPLETE / REQUIRED_TUPLES_U01_U11_RETAINED / PHASE_OPEN / NOT_FULL_GUIDE_PASS.
+**Current witness reconciliation:** [D05-D09 scoped reuse and missing tuples](../docs/upgrades/q121-16-4/WITNESS_RECONCILIATION_REPORT.md),
+[machine matrix](../docs/upgrades/q121-16-4/witness_reconciliation.json).
+This additive join narrows the prior gap inventory; it does not promote whole
+cards, rewrite historical outcomes or activate any missing U01-U11 execution.
 **Current synthesis:** [whole-phase disposition](../docs/upgrades/q121-16-4/PHASE_DISPOSITION_REVIEW.md)
 and [machine inventory](../docs/upgrades/q121-16-4/phase_disposition_review.json)
 supersede stale overview labels, not historical receipts. Nine family targets
@@ -44744,8 +44754,36 @@ and preservation results are bound by `disposition-review-01/final-receipt.json`
 - [x] Complete approved bounded tranches and preserve their positive/negative results.
 - [x] Reconcile current disposition and separate historical/current artifact scope.
 - [ ] Decide D01/D02 remaining campaign/lifecycle coverage or explicitly limited acceptance target.
-- [ ] Approve exact-witness reconciliation for D05-D09 before any missing successor is admitted.
+- [x] Approve and complete exact-witness reconciliation for D05-D09, without finance.
+- [ ] Admit only selected genuinely missing U01-U11 tuples for the accepted profiles; no default execution grant.
 - [ ] Resolve the whole-phase exit against retained mandatory gaps; do not call a narrowed result full-guide PASS.
+**D05-D09 witness-join approval and outcome (10 November 2026 UTC):** owner
+approves the [read-only admission](../docs/upgrades/q121-16-4/WITNESS_RECONCILIATION_ADMISSION.md).
+One metadata worker plus two disjoint read-only reviewers; 120s/command,
+512 MiB/metadata process, incremental metadata 2 MiB, whole-phase allocated
+128 MiB, disk reserve 5 GiB+2 MiB and 10,000 inodes. No new scratch/deletion,
+finance/replay/test suite/native import/build/restore/HTTP/CI/release or 16.5.
+The [report](../docs/upgrades/q121-16-4/WITNESS_RECONCILIATION_REPORT.md) and
+[machine inventory](../docs/upgrades/q121-16-4/witness_reconciliation.json)
+bind 25 main Python function entries, 23 D08 entries and two named Rust log
+witnesses; 113 retained Python parameter-case identities after deduplication,
+not new runs or independent market samples. Current native domain receipt has
+2,565 individual PASS cases and 784 exact source-tree members (Python package
+plus Rust tree including tests/build metadata); 66 selected
+APF/reporting/support members match the retained 16.2 component proofs.
+Native-stable parent stays FAIL_RETAINED despite named ownership-node PASS;
+historical Python rename is only its exact function slice. Observation-V2 to
+pending-dust changes one risk file and adds three source/test files, not automatic
+equivalence of old market campaigns. Ordinary rate/recall/funding/collateral/
+hedge-close and APF component contracts need no blind rerun. U01-U11 isolate
+public mutation/metamorphisms, specific risk/admission laws, actual archive
+chain, current ownership/interrupt, first-divergence and final-package tuples.
+Two metadata index/scope wrapper failures remain alongside the passing join;
+no domain threshold/source exemption or financial retry occurs. Both agents
+are closed; [cleanup](../docs/maintenance/Q121_16_4_WITNESS_RECONCILIATION_CLEANUP.md)
+binds unchanged historical evidence and intent count 57 with zero new scratch.
+D01 short activity/composition and D02 through-expiry/three-cycle target remain
+pending owner scope decisions. No original mandatory card is reassigned/waived.
 **Goal:** exercise required families as complete researcher-like campaigns,
 not only tiny goldens, with observed market inputs and disclosed model assumptions.
 **Entry / Dependencies:**16.1/16.2;16.3 when a pilot uses WFO; qualified data
