@@ -9,6 +9,8 @@ def preflight(output):
 
 
 def run(output):
+    from .clock164_recovery import COMMAND,run as recover
+    if output.parent.name==COMMAND:return recover(output)
     from .clock164_readback import run as readback
     return readback(output)
 

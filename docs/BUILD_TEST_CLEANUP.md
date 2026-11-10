@@ -7,7 +7,19 @@ failed runs. It is not a financial, empirical, remote or release certificate.
 The [unified plan](../upgrade/implement.md#mandatory-buildtest-cleanup-gate) and
 [workspace rules](../AGENTS.md#build-and-test-cleanup) govern this procedure.
 
-Latest Stage 3 shared-clock cleanup:
+Latest Stage 3 shared-clock recovery cleanup:
+[Host receipt](maintenance/Q121_16_4_SHARED_CLOCK_RECOVERY_CLEANUP.md) verifies
+157 host PIDs / 8,557 protected files, zero busy owners/hash mismatches; only
+the two registered inactive roots are removed. Scratch is zero; retained
+122,232,832 bytes stays below 128 MiB. Lossless hardlink dedup keeps all source-pin
+paths/hashes and reclaims 3,932,160 allocated bytes; terminal cleanup separately
+observes +28,401,664 free bytes. All artifacts/data/failures/logs/JUnit/envs stay.
+819 current tests, saved-family cold accounting and one new generic/full parity
+PASS close only the shared gap. Ten cumulative intents; no base/family rerun,
+Rust build, HTTP, CI, push, release or16.5. Total charged399.770056407/600seconds
+includes dedup and all prior/new failures/cleanup; prior debit custody is sealed.
+
+Earlier Stage 3 shared-clock cleanup:
 [Host receipt](maintenance/Q121_16_4_SHARED_CLOCK_CLEANUP.md) checks159PIDs/
 8,411protectedfiles,0busy/mismatch;removesonlyregisteredclockpytest/importroots,
 observedfreebytes+68,689,920,scratch0,retained117,362,688Bbelow128MiB. Current

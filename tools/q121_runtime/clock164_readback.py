@@ -30,8 +30,10 @@ def audit_pair(lane,scenario):
         checks=dict(oracle=oracle,behavior=owner.qualify_behavior(result,pilot),
             **{'policy-check':reconcile_policy(pilot,policy['received_policy']),
                'command-check':commands_audit(result.native,pilot,policy['received_policy'])})
+        from .clock164_recovery import checks_path
+        certified=checks_path(folder)
         for name,value in checks.items():
-            if owner.shared.read_json(folder/(name+'.json'))!=value:raise ValueError('cold audit changed: '+name)
+            if owner.shared.read_json(certified/(name+'.json'))!=value:raise ValueError('cold audit changed: '+name)
         if owner.shared.read_json(folder/'packet-check.json')['status']!='PASS_LOSSLESS_LIVE_TO_COLD_FULL_PACKET':
             raise ValueError('original live-to-cold packet proof missing')
         if any(a.flags.writeable for a in result.observation_history.buffers.values()):

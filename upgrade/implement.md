@@ -43147,7 +43147,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.1](#q121-16-1) |01..16;16-W01/W04/W05 |153records reconciled to direct slices or specific downstream gates;47lock successors; optional fixtures; current projection |LOCAL_SCOPE_COMPLETE / OWNER_REVIEW_READY |
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
-| [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | NINE_LONG_ACCOUNTING_AND_PARITY_PASS / STAGE2_NATIVE_BOUNDED_PASS / STAGE3_CALENDAR_PARITY_PASS_SHARED_BEHAVIOR_STOP / ACTIVITY_PARTIAL / OTHER_FAMILIES_OPEN |
+| [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | NINE_LONG_ACCOUNTING_AND_PARITY_PASS / STAGE2_NATIVE_BOUNDED_PASS / STAGE3_CALENDAR_AND_SHARED_BOUNDED_PARITY_PASS_TEN_INTENTS / ACTIVITY_PARTIAL / OTHER_FAMILIES_OPEN |
 | [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
@@ -43868,7 +43868,7 @@ prospective recipe/data admission;16.5/16.6still wait sequentially.
 <a id="q121-16-4"></a>
 #### Phase Q121-16.4 - Economic Family Campaigns And Public Alpha Real-Market Acceptance
 
-**Status:** SOURCE_READBACK_PASS / NINE_LONG_ACCOUNTING_AND_PARITY_PASS / STAGE1_BOUNDED_SPOT_PILOTS_PASS / STAGE2_NATIVE_BOUNDED_PASS / STAGE3_CALENDAR_PARITY_PASS_SHARED_BEHAVIOR_STOP_FIVE_OF_EIGHT / PENDING_DUST_LOCAL_NATIVE_QUALIFIED / SHARED_BASE_PARITY_PASS / ADVERSE_CLOCK_V2_INPUT_PASS_LATE_CANCEL_ORACLE_BLOCKED_ONE_OF_TWO_INTENTS / ACTIVITY_PARTIAL / OTHER_FAMILIES_OPEN.
+**Status:** SOURCE_READBACK_PASS / NINE_LONG_ACCOUNTING_AND_PARITY_PASS / STAGE1_BOUNDED_SPOT_PILOTS_PASS / STAGE2_NATIVE_BOUNDED_PASS / STAGE3_CALENDAR_AND_SHARED_BOUNDED_ACCOUNTING_PARITY_PASS_TEN_INTENTS / PENDING_DUST_LOCAL_NATIVE_QUALIFIED / SHARED_BASE_REUSED_ADVERSE_COLD_RECOVERED_GENERIC_PASS / ACTIVITY_PARTIAL / OTHER_FAMILIES_OPEN.
 **Current registration:** [scope/architecture/admission/cleanup](../docs/upgrades/q121-16-4/registration.md),
 [retained-data inventory](../docs/upgrades/q121-16-4/data_intake.json) and
 [74-card acceptance intake](../docs/upgrades/q121-16-4/acceptance_intake.json).
@@ -44651,6 +44651,42 @@ rootsremoved;observedfreebytes+68,689,920,scratch0,retained117,362,688Bbelow128M
 All source/data/artifacts/financialpackets/failures/envsstay;stagingabsent.
 Cleanup8.959439895sbringschargedaggregate149.664239430/600s.Noaccountreplay,
 newgenericrunororaclerecoveryisassumed;thependingownerdecisionremainsseparate.
+**Pending-cancel recovery owner approval (10 November 2026 UTC):** the owner
+approves [cold recovery plus generic only after PASS](../docs/upgrades/q121-16-4/STAGE3_SHARED_CLOCK_RECOVERY_ADMISSION.md)
+and [24-file original custody authority](../docs/upgrades/q121-16-4/stage3_shared_clock_recovery.json).
+Repair only research provenance and cancel-response joins, with strict negative
+tests and unchanged monetary arithmetic/tolerance. Current-source pure/preflight
+and exact-wheel gates precede a separate cold successor for the saved family
+packet. Original FAIL and scope-stop stay immutable; base/family are not rerun.
+Only after full accounting/policy/lifecycle PASS may the one unspent generic
+execute, cumulative maximum ten. Continue the same 600-second grant with all
+149.664239430 previously charged seconds plus a new conservative 30-second
+external charge and new command/cleanup costs; no budget reset. Keep all existing
+resource/cleanup guards. No Rust/core/build/HTTP/optimizer/CI/release or16.5.
+**Pending-cancel recovery outcome (10 November 2026 UTC):**
+[Report](../docs/upgrades/q121-16-4/STAGE3_SHARED_CLOCK_RECOVERY_REPORT.md) records
+819 current-source pure tests PASS, exact same-wheel restore, saved family cold
+accounting/intent/lifecycle PASS, one fresh generic PASS and full base/adverse
+facade parity. Four saved accounts reconcile1,638snapshots; adverse has3fills,
+NAV19,565.40392921USDT,fees0.36493985,principal500,interest0.48230594 and
+maximumNAVerror3.637978807091713e-12USDT. Trading residual0does not erase the
+protected original0.5ETH/debt/lockedcash. Onlygenericisnew;historicaleight+
+previousfamily+generic=tenintents. Originalparent/childFAIL,oldscope-stop/raw
+andallpreparationfailuresstayunchanged,withseparatecurrentcoldsuccessor.
+Missing-command error and child binding regressions are fixed;v3also seals all
+threepriorcleanupdebitsbeforegeneric,notjustsurvivingreceipts. No financial
+retry/source-core/Rust/economics change or rebuild. Charged390.192784861/600s
+throughfinalreadbackincludesallold/newfailuresandintermediatecleanup;terminal
+cleanupisadditive. Thisclosesonlytheapprovedsharedgap;16.4remainsopenwith
+long/activity/dated/observedlimitations,separateownerdispositionbefore16.5.
+**Recovery terminal cleanup:** [host receipt](../docs/maintenance/Q121_16_4_SHARED_CLOCK_RECOVERY_CLEANUP.md)
+verifies157PIDs/8,557protectedfiles,0busy/mismatch;onlytwo registered roots
+removed,scratch0,stagingabsent,retained122,232,832bytesbelow128MiB. Lossless
+source-pin hardlink dedup keeps all paths/hashes and recovers3,932,160allocated
+bytes;cleanup separately observes+28,401,664freebytes. Charged total including
+dedup is399.770056407/600s. Preserve all failures/raw/accounts/artifacts/logs/
+JUnit/envs;no Rust build/HTTP/CI/push/release or16.5. Final protected-summary
+reconciliation,source/static gates and coherent local commit close this round.
 **Goal:** exercise required families as complete researcher-like campaigns,
 not only tiny goldens, with observed market inputs and disclosed model assumptions.
 **Entry / Dependencies:**16.1/16.2;16.3 when a pilot uses WFO; qualified data

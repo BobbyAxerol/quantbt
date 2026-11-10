@@ -27,13 +27,15 @@ def audit(result,pilot):
     request=pilot.request;order=result.native.order_execution;profile=request.order_bundle.profile
     ids=_array(order,'report_ids',6,kind='iu');masks=_array(order,'report_ids_valid',6,kind='b')
     codes=_array(order,'report_codes',2,kind='iu');times=_array(order,'report_times',3,kind='i')
+    code_masks=_array(order,'report_codes_valid',2,kind='b')
     cancel=[]
     for symbol in (0,1):
         command=301+symbol
-        rows=[i for i,row in enumerate(ids) if masks[i,3] and int(row[3])==command]
+        rows=[i for i,row in enumerate(ids) if masks[i,3] and int(row[3])==command
+            and int(codes[i,0]) in (2,7)]
         _require(len(rows)==1,'one effective response per explicit cancel required')
         i=rows[0];effective=pilot.policy_setup.cancel_at+profile.cancel_latency_ns
-        _require(masks[i,0] and masks[i,1] and int(ids[i,1])==(201+symbol)*256
+        _require(masks[i,0] and masks[i,1] and code_masks[i,0] and int(ids[i,1])==(201+symbol)*256
             and int(codes[i,0]) in (2,7),'cancel response parent/identity/kind differs')
         _require(tuple(map(int,times[i]))==(effective,effective,effective+profile.feedback_latency_ns),
             'cancel effective/feedback clock differs')

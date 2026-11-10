@@ -134,9 +134,14 @@ def reports(native, request):
         side, lots, tick = (int(columns[name][i]) for name in
                             ("report_sides", "report_fill_delta_lots", "report_fill_price_ticks"))
         _require(task in (201, 202, 401, 402) and symbol == task % 100 - 1 and account == 0
-                 and (order_id, command_id, revision) == (task * 256, task * 256, 1)
+                 and (order_id, revision) == (task * 256, 1)
                  and side == (1 if task < 400 else -1) and lots > 0,
                  "shared fill differs from bounded callback identity/side")
+        if command_id != task * 256:
+            from .shared164_provenance import pending_cancel
+            pending_cancel(order, request, task=task, order_id=order_id, command_id=command_id,
+                revision=revision, account=account, symbol=symbol, side=side,
+                economic=economic, available=available, received=received)
         b = bindings[symbol]
         _require(b.lower_price_ticks <= tick <= b.upper_price_ticks and lots <= b.maximum_lots,
                  "shared fill outside frozen symbol bounds")

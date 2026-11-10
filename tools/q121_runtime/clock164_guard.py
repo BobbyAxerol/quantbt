@@ -14,7 +14,6 @@ FAMILIES=('portfolio',);SCENARIOS=('adverse',);FACADES=base.FACADES;ROLES=base.R
 ORIGINAL_SESSIONS=8;ROUND_NAME='shared-clock-v2'
 FINANCE_PASS=base.FINANCE_PASS;PREFLIGHT_PASS='PASS_SHARED_CLOCK_V2_PREPARATION'
 READBACK_PASS='PASS_SHARED_BASE_REUSE_AND_ADVERSE_V2_ACCOUNTING_PARITY'
-finance_case_accepted=base.finance_case_accepted
 qualify_behavior=base.qualify_behavior;qualify_packet=base.qualify_packet
 
 
@@ -31,12 +30,16 @@ def validate_grant(grant):
     return grant
 
 
-def roster():return sorted(set(base.roster()+['tests/tools/test_clock164_successor.py']))
+def roster():return sorted(set(base.roster()+[
+    'tests/tools/test_clock164_successor.py','tests/tools/test_clock164_recovery.py']))
 
 
 def source_pins():
     pins={k:v for k,v in base._SOURCE().items() if k.startswith(('src/','rust/','tools/','tests/'))}
     pins.update({str(p.relative_to(ROOT)):q.digest(shared.safe_path(p)) for p in (ADMISSION,PROPOSAL)})
+    from .clock164_recovery import AUTHORITY,ORIGINAL_AUTHORITY,WIRING_AUTHORITY
+    for path in (ORIGINAL_AUTHORITY,WIRING_AUTHORITY,AUTHORITY):
+        if path.is_file():pins[str(path.relative_to(ROOT))]=q.digest(shared.safe_path(path))
     return pins
 
 
@@ -82,6 +85,8 @@ def admit_session(ledger,key,maximum=2):
 
 def inherited_seconds(grant):
     total=validate_grant(grant)['external_charge_seconds']
+    from .clock164_recovery import AUTHORITY,authority
+    if AUTHORITY.is_file():total+=authority()['read_only_diagnosis_charge_seconds']
     for path in LANE.glob('cleanup-*/receipt.json'):
         value=shared.read_json(path)['seconds']
         if type(value) not in (int,float) or not math.isfinite(value) or value<0:
@@ -123,7 +128,35 @@ def environment(role,out=None):
     return base.environment(role,out)|dict(Q121_SHARED_CLOCK_OWNER='APPROVED_SERIAL_GUARD')
 
 
-def configure():return base.configure(runtime=sys.modules[__name__])
+def finance_case_accepted(folder):
+    if base.finance_case_accepted(folder):return True
+    from .clock164_recovery import recovered
+    return recovered(folder)
+
+
+def finance_command_accepted(out,entry,receipt,pins):
+    if (receipt['status']=='PASS' and receipt.get('source_unchanged') is True
+        and shared.read_json(out/'source-pins.json')==pins):return True
+    from .clock164_recovery import CASE,recovered
+    return out==LANE/'commands'/CASE and recovered(LANE/CASE,pins)
+
+
+def scope_continuation_allowed(pins):
+    from .clock164_recovery import CASE,recovered
+    return recovered(LANE/CASE,pins)
+
+
+def readback_accepted(out):
+    from .clock164_recovery import COMMAND,validate_cold
+    if out==LANE/'commands'/COMMAND:return validate_cold(out)['status'].startswith('PASS_')
+    return shared.read_json(out/'cold.json').get('status')==READBACK_PASS
+
+
+def configure():
+    runtime=base.configure(runtime=sys.modules[__name__])
+    for name in ('finance_command_accepted','scope_continuation_allowed','readback_accepted'):
+        setattr(runtime,name,globals()[name])
+    return runtime
 
 
 if __name__=='__main__':raise SystemExit(base.main(runtime=sys.modules[__name__]))

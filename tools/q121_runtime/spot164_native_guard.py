@@ -402,6 +402,11 @@ def inherited_seconds(grant):
     return rounds.inherited_seconds(grant) if ACTIVE_ROUND == "bands-v2" else 0
 
 
+def scope_continuation_allowed(pins):
+    """Stopped finance stays denied unless an explicit owner binds a cold recovery."""
+    return False
+
+
 def run(args, lock_fd, *, started=None, original_native_sessions=0):
     started = time.monotonic() if started is None else started
     if not args.name.isascii() or not args.name.replace("-", "").isalnum():
@@ -477,7 +482,7 @@ def run(args, lock_fd, *, started=None, original_native_sessions=0):
             if args.role in ("finance", "readback"):
                 native_custody = candidate(grant, pins, staged=True)
             if args.role == "finance":
-                if (LANE / "scope-stop.json").exists():
+                if (LANE / "scope-stop.json").exists() and not scope_continuation_allowed(pins):
                     raise ValueError("pilot behavior gate stopped this scope; owner-approved successor required")
                 restored = latest_pass(records, "restore", pins)
                 if read_json(restored / "receipt.json").get("native_artifacts") != native_custody:
@@ -548,6 +553,8 @@ def run(args, lock_fd, *, started=None, original_native_sessions=0):
             if not readback_accepted(out):
                 raise ValueError("cold readback failed")
             outputs = {"cold.json": q.digest(out / "cold.json")}
+            if (out / "pure-boundary.json").is_file():
+                outputs["pure-boundary.json"] = q.digest(out / "pure-boundary.json")
         terminal = sample()
     except BaseException as error:
         reason = reason or type(error).__name__ + ":" + str(error)

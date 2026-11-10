@@ -124,5 +124,4 @@ def test_saved_adverse_fill_retains_latest_pending_cancel_command_not_place_id()
         and pilot.policy_setup.cancel_at<int(times[i,0])<pilot.policy_setup.cancel_at+1_000_000]
     assert len(late)==1 and int(ids[late[0],3])==301
     assert int(ids[late[0],1])==201*256 and int(ids[late[0],4])==1
-    with pytest.raises(AssertionError,match='bounded callback identity/side'):
-        audit(result,pilot.request)
+    assert audit(result,pilot.request)['status'].startswith('RECONCILED')

@@ -1,8 +1,10 @@
 # Adverse Source-Clock Successor Report
 
 Date: 10 November 2026 UTC. Phase: **Q121-16.4 OPEN**, not16.5.
-Current status: **INPUT_CLOCK_CORRECTION_PASS / FINANCIAL_PACKET_SAVED /
+Historical checkpoint status: **INPUT_CLOCK_CORRECTION_PASS / FINANCIAL_PACKET_SAVED /
 INDEPENDENT_ADVERSE_ACCOUNTING_BLOCKED_BY_ORACLE_PROVENANCE / GENERIC_NOT_RUN**.
+Current approved successor: [cold recovery and full generic parity PASS](STAGE3_SHARED_CLOCK_RECOVERY_REPORT.md).
+The checkpoint below and every failed receipt retain their historical meaning.
 This follows the [owner admission](STAGE3_SHARED_CLOCK_ADMISSION.md), not a new
 Rust build or completed two-pilot acceptance. Earlier receipts remain unchanged.
 
