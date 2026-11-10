@@ -7,7 +7,17 @@ failed runs. It is not a financial, empirical, remote or release certificate.
 The [unified plan](../upgrade/implement.md#mandatory-buildtest-cleanup-gate) and
 [workspace rules](../AGENTS.md#build-and-test-cleanup) govern this procedure.
 
-Latest Q121-16.4 C1 cold consumer/pure-oracle implementation:
+Latest Q121-16.4 approved U08 checkpoint/canonical cold proof:
+[Host cleanup](maintenance/Q121_16_4_U08_CHECKPOINT_CLEANUP.md) checks165hostPIDs,
+zero busy scratch owners,2,847oldphasefiles/2,260baselinepins/67currentpins and
+57unchangedintents. Only the registered pytest root is removed, without
+following reviewed internal fixture symlinks; the first cleanup stop stays.
+Final221tests plus34subtests and bounded source-canonical return readback PASS;
+original event/invalid/obligation sidecars stay intact. No account/native rerun,
+build/restore/network or later-phase activation. Artifacts/envs/data/services
+remain; sandbox PID visibility is not substituted for host checks.
+
+Earlier Q121-16.4 C1 cold consumer/pure-oracle implementation:
 [Host cleanup](maintenance/Q121_16_4_COLD_SUPPLEMENT_CLEANUP.md) checks161hostPIDs,
 zero busy owners,2,815prior phase files/2,260baseline source pins and16current
 cold pins. Only registered inactive pytest scratch is removed; logs/JUnit and

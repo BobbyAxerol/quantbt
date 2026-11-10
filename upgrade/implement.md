@@ -3,16 +3,22 @@
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
 **Latest authorized state - Q121-16.4 (10 November 2026 UTC):**
-**C1_COLD_AND_PURE_SCOPE_QUALIFIED_LIMITS_RETAINED / BOUNDED_FAMILY_TRANCHES_COMPLETE /
+**U08_COLD_CHECKPOINT_CANONICAL_CHAIN_QUALIFIED_LIMITS_RETAINED /
+C1_COLD_AND_PURE_SCOPE_QUALIFIED_LIMITS_RETAINED / BOUNDED_FAMILY_TRANCHES_COMPLETE /
 REQUIRED_TUPLES_U01_U11_RETAINED / PHASE_OPEN / NOT_FULL_GUIDE_PASS**.
 The approved [C1 implementation](../docs/upgrades/q121-16-4/COLD_SUPPLEMENT_REPORT.md)
 passes136final-source cold/pure tests and reads the two saved archives without
-account reexecution. Complete masks/clocks/obligations survive; U08 returns null
-returns and a checkpoint-convention blocker. U10 matches only the declared
+account reexecution. Complete masks/clocks/obligations survive; historical C1
+U08 returns null returns and a checkpoint-convention blocker. U10 matches only the declared
 independent clock/ID/lot projection, not full price/fee/account traces. The first
 scratch-parent harness FAIL is retained. A separate
-[checkpoint proposal](../docs/upgrades/q121-16-4/U08_CHECKPOINT_PROPOSAL.md)
-requires owner approval before positive-chain work. Native runs, D01/D02,
+[checkpoint convention](../docs/upgrades/q121-16-4/U08_CHECKPOINT_PROPOSAL.md)
+is now implemented under its
+[admission](../docs/upgrades/q121-16-4/U08_CHECKPOINT_ADMISSION.md):
+[221tests plus bounded two-packet canonical chain PASS](../docs/upgrades/q121-16-4/U08_CHECKPOINT_REPORT.md).
+Each original archive maps to4checkpoints/3irregular intervals; calendar
+invalid event27stays visible. No account/native rerun or daily/all-event
+validity claim. Native runs, D01/D02,
 whole-phase acceptance and16.5remain separately gated.
 
 **Prior contract-lock and witness-join context (historical, not current execution):**
@@ -43190,7 +43196,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.1](#q121-16-1) |01..16;16-W01/W04/W05 |153records reconciled to direct slices or specific downstream gates;47lock successors; optional fixtures; current projection |LOCAL_SCOPE_COMPLETE / OWNER_REVIEW_READY |
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
-| [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | C1_COLD_AND_PURE_SCOPE_QUALIFIED_LIMITS_RETAINED / BOUNDED_FAMILY_TRANCHES_COMPLETE / REQUIRED_TUPLES_U01_U11_RETAINED / PHASE_OPEN |
+| [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | U08_COLD_CHECKPOINT_CHAIN_QUALIFIED / C1_COLD_PURE_QUALIFIED / BOUNDED_FAMILY_TRANCHES_COMPLETE / REQUIRED_TUPLES_RETAINED / PHASE_OPEN |
 | [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
@@ -43911,18 +43917,24 @@ prospective recipe/data admission;16.5/16.6still wait sequentially.
 <a id="q121-16-4"></a>
 #### Phase Q121-16.4 - Economic Family Campaigns And Public Alpha Real-Market Acceptance
 
-**Status:** C1_COLD_AND_PURE_SCOPE_QUALIFIED_LIMITS_RETAINED / BOUNDED_FAMILY_TRANCHES_COMPLETE / REQUIRED_TUPLES_U01_U11_RETAINED / PHASE_OPEN / NOT_FULL_GUIDE_PASS.
-**Current C1 outcome:** [cold consumer/oracle report](../docs/upgrades/q121-16-4/COLD_SUPPLEMENT_REPORT.md)
+**Status:** U08_COLD_CHECKPOINT_CHAIN_QUALIFIED / C1_COLD_AND_PURE_SCOPE_QUALIFIED_LIMITS_RETAINED / BOUNDED_FAMILY_TRANCHES_COMPLETE / REQUIRED_TUPLES_RETAINED / PHASE_OPEN / NOT_FULL_GUIDE_PASS.
+**Current U08 outcome:** [checkpoint/canonical report](../docs/upgrades/q121-16-4/U08_CHECKPOINT_REPORT.md)
+and [machine receipt](../docs/upgrades/q121-16-4/u08_checkpoint_result.json):
+221tests plus34subtests and two saved source-canonical chains PASS, with full
+event/invalid sidecars. U01-U07/U09/fullU10/D01/D02/U11remain separate; no finance
+rerun, native import, installed proof or whole-phase acceptance follows.
+**Historical C1 outcome retained:** [cold consumer/oracle report](../docs/upgrades/q121-16-4/COLD_SUPPLEMENT_REPORT.md)
 and [machine receipt](../docs/upgrades/q121-16-4/cold_supplement_result.json).
 136tests plus34subtests PASS; saved archive mapping and independent limited
-trace comparison execute without native/account replay. U08 positive chain
-and full U10 remain blocked; [checkpoint convention](../docs/upgrades/q121-16-4/U08_CHECKPOINT_PROPOSAL.md)
-is proposed only. No original mandatory card or whole-phase PASS is issued.
-**Current supplement:** [contracts and independent expectations](../docs/upgrades/q121-16-4/SUPPLEMENT_CONTRACTS.md),
+trace comparison execute without native/account replay. At that historical
+checkpoint U08positive and fullU10were blocked; U08now has its separately
+approved successor above, fullU10does not. No whole-phase PASS is issued.
+**Supplement contract-lock record:** [contracts and independent expectations](../docs/upgrades/q121-16-4/SUPPLEMENT_CONTRACTS.md),
 [machine case gates](../docs/upgrades/q121-16-4/supplement_contracts.json) and
 [preparation admission](../docs/upgrades/q121-16-4/SUPPLEMENT_CONTRACT_LOCK_ADMISSION.md).
-Preparation only: no U tuple gains executed financial/runtime PASS. Cold consumer
-implementation, native runs and D01/D02 decisions remain separately gated.
+Original preparation alone gave no executed financial/runtime PASS. C1/U08cold
+implementation now has the receipts above; native runs and D01/D02 decisions
+remain separately gated.
 **Current witness reconciliation:** [D05-D09 scoped reuse and missing tuples](../docs/upgrades/q121-16-4/WITNESS_RECONCILIATION_REPORT.md),
 [machine matrix](../docs/upgrades/q121-16-4/witness_reconciliation.json).
 This additive join narrows the prior gap inventory; it does not promote whole
@@ -44887,6 +44899,40 @@ scratch is removed, no environment/service/evidence/private-alpha deletion.
 closing convention with complete event/invalid sidecars. No silent nanosecond
 shift, valid-only filtering, changed estimator/default, native runs, D01/D02
 scope disposition,16.5/16.6phase activation, CI/push/release or full-guide PASS.
+**U08 convention approval (10 November 2026 UTC):** owner approves the linked
+opening/requested-grid/closing convention and its bounded cold proof. Implement
+`requested_checkpoint_projection_v1` separately from historical C1; exact
+recorded-state equality is required to merge coincident requested boundaries.
+Keep full event/invalid sidecars and original packet/artifact identities. No
+new account/native run, estimator/default/tolerance, grid invention or daily
+sampling claim. Canonical normalization uses existing source APF/exact reducers,
+not a new return formula or installed-consumer claim. Source-pinned tests and
+the two saved packet readbacks must pass before any successor receipt claims
+positive support. Resource, custody and host cleanup follow the
+[admission](../docs/upgrades/q121-16-4/U08_CHECKPOINT_ADMISSION.md). U01-U07/U09,
+full U10, genuine revised-vintage pairs, D01/D02 and U11 remain separate.
+**U08 approved checkpoint outcome (10 November 2026 UTC):**
+[Report](../docs/upgrades/q121-16-4/U08_CHECKPOINT_REPORT.md) and
+[machine receipt](../docs/upgrades/q121-16-4/u08_checkpoint_result.json) qualify
+only the two retained no-external-flow archives. Original requested
+opening/grid/closing yields4checkpoints/3irregular intervals each; final
+grid/closing rows53+54and404+405merge only after full recorded-state byte
+equality. All55/406raw snapshots, invalid calendar27, all clocks, obligations
+and remaining holdings remain source-bound in the sidecar/original tapes.
+Actual source APF/exact reducers and independent supplied-NAV ratios match;
+canonical total returns+0.4836584055%USDC/-2.17298035395%USDT, not new economic
+adequacy/edge tests. No invented daily grid, Sharpe or all-event-validity claim.
+Final suite221PASS/0failed/error/skipped plus34subtests; first188PASS/5FAIL
+allowlist-dependency receipt stays. Two source-bound readbacks are identical.
+MaximumRSS55,396KiB; five new commands5.83494345s, prior C1included12.26295123s.
+[Host cleanup](../docs/maintenance/Q121_16_4_U08_CHECKPOINT_CLEANUP.md) checks165
+PIDs/2847oldphasefiles/2260baselinepins/67currentpins/57unchangedintents. Only
+registered scratch removed; initial symlink-fixture cleanup FAIL retained.
+One delegate closed without patch, completed locally. No core/Rust/API/default
+change, native/account execution, build/restore/HTTP/CI/push/release or16.5.
+**Recommended next approval, not executed:** prepare/seal U04-U07 immutable
+native request/case manifests and pure preflight before separately admitting
+native calls. U01-U07/U09/fullU10/D01/D02/U11remain open; no whole-phase PASS.
 **Goal:** exercise required families as complete researcher-like campaigns,
 not only tiny goldens, with observed market inputs and disclosed model assumptions.
 **Entry / Dependencies:**16.1/16.2;16.3 when a pilot uses WFO; qualified data

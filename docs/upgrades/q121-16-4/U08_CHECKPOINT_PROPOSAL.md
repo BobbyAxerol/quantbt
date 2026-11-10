@@ -1,8 +1,14 @@
 # U08 Checkpoint Convention - Proposal For Separate Approval
 
-Status: **PROPOSED_NOT_APPROVED_NOT_EXECUTED**. This document does not enable
-positive APF normalization. The C1 consumer always returns null canonical
-returns and an explicit convention blocker. No new account is required.
+Current status: **OWNER_APPROVED_BOUNDED_COLD_PROOF_COMPLETE**, 10 November 2026 UTC.
+The owner approved the convention below; execution is governed separately by
+[U08 checkpoint admission](U08_CHECKPOINT_ADMISSION.md). The
+[successor report](U08_CHECKPOINT_REPORT.md) records the actual passing bounded
+proof; approval alone is not a test receipt. Historical proposal/C1 state was
+**PROPOSED_NOT_APPROVED_NOT_EXECUTED**: the unchanged C1 consumer still returns
+null canonical returns and its original convention blocker. A versioned
+successor, not a rewrite of that receipt, supplies the newly approved proof.
+No new account is authorized or required.
 
 ## Why A Convention Is Necessary
 
