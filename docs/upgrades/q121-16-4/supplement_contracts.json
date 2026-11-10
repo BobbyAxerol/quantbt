@@ -1,0 +1,168 @@
+{
+  "schema": "quantbt.q121164.supplement_contract_lock.v1",
+  "status": "CONTRACT_LOCK_PREPARED_NOT_RUNTIME_QUALIFIED",
+  "phase": "Q121-16.4_OPEN_NOT_FULL_GUIDE_PASS",
+  "report": "docs/upgrades/q121-16-4/SUPPLEMENT_CONTRACTS.md",
+  "admission": "docs/upgrades/q121-16-4/SUPPLEMENT_CONTRACT_LOCK_ADMISSION.md",
+  "prior_inventory": "docs/upgrades/q121-16-4/witness_reconciliation.json",
+  "evidence_root": ".maturin/q121-16-4/attempt-001/supplement-contract-lock-01",
+  "authority": {
+    "approved": "CONTRACT_EXPECTATIONS_AND_ADMISSION_PREPARATION_ONLY",
+    "executed_checks": "STDLIB_METADATA_HASH_AND_INDEPENDENT_ARITHMETIC_ONLY",
+    "runtime_code_changes": 0,
+    "new_finance_native_replays_imports_tests_builds_http": 0,
+    "existing_intents": 57,
+    "new_intents": 0,
+    "new_whole_card_passes": 0,
+    "native_execution": "SEPARATE_OWNER_APPROVAL_REQUIRED",
+    "cold_consumer_implementation_execution": "PROPOSED_NEXT_NOT_EXECUTED",
+    "d01_d02": "PENDING_SEPARATE_OWNER_SCOPE_DECISION",
+    "u11": "DEPENDENCY_Q121_16_8_NOT_ACTIVATED",
+    "later_phase_ci_push_release": "NOT_AUTHORIZED"
+  },
+  "comparison_contract": {
+    "key": ["semantic_event_id", "revision", "source_sequence", "microstep"],
+    "clock_fields": ["economic_at", "available_at", "received_at", "sampled_at"],
+    "money_counts_lots": "EXACT",
+    "floating_fields": "EXISTING_DECLARED_PER_COMPONENT_TOLERANCE_NO_WIDENING",
+    "unknown_schema_or_tolerance": "BLOCK",
+    "expected_trace_origin": "LITERAL_OR_FRACTION_DECIMAL_FROM_SEALED_INPUTS_NOT_COPIED_ACTUAL",
+    "metamorphism": "SUPPLEMENT_NOT_REPLACEMENT_FOR_INDEPENDENT_ARITHMETIC"
+  },
+  "tuples": [
+    {
+      "id": "U01",
+      "gaps": ["D05"],
+      "state": "EXISTING_LAW_FIXTURE_PREPARED_NATIVE_GRANT_PENDING",
+      "sources": ["tests/families_q12112/receipt_options.py", "tests/families_q12112/test_receipt_options.py"],
+      "forms": ["distribution", "rebase", "share"],
+      "inputs": {"prefix_cutoff": 18, "growth_available": 20, "horizon": 21, "quote_cash": "899.9", "debt_base": "8", "hedge_base": "-2", "base_price": "50", "receipt_base_equivalent": "10", "fee": "0.001"},
+      "expected": {"prefix_nav": "999.9", "prefix_delta_base": "0", "growth_base_nav": "1049.9", "growth_mutation_nav": "1099.9", "growth_base_delta": "1", "growth_mutation_delta": "2", "delay_available": 25, "delay_nav_at_21": "999.9", "distribution_claim_counts": [100, 200], "rebase_receipt_counts": [1100, 1200], "share_ratios": ["1.1", "1.2"]},
+      "controls": ["ALL_THREE_FORMS_BASE_VALUE_AVAILABILITY_PREFIX_AND_LATER_EFFECT", "DISTRIBUTION_PAYMENT_24_TO_25_MOVES_40_COUNTS_ONCE", "LATE_YIELD_EXISTING_UNSUPPORTED_REJECTION"],
+      "required_before_native": ["SEAL_DEPENDENT_HEDGE_FACTOR_RISK_FACTS", "OWNED_ACTOR_PREFIX_AND_FINANCIAL_TRACE", "U07_RESERVATION_ORACLE", "NUMBERED_CASE_REQUEST_MANIFEST_AND_ARTIFACT"]
+    },
+    {
+      "id": "U02",
+      "gaps": ["D05"],
+      "state": "REAL_RECIPE_CONTRACT_PREPARED_FINANCIAL_GRANT_PENDING",
+      "sources": ["tools/q121_runtime/pilot164_request.py", "tools/q121_runtime/pilot164_policy.py"],
+      "boundary_rule": "FIRST_SOURCE_ORDER_FUNDING_BOUNDARY_STRICTLY_AFTER_ENTRY_NOT_OUTCOME_SELECTED",
+      "historical_clock": "2022_01_03_DECISION_PLUS_1NS_ENTRY_01H_NOT_NEW_PLUS_1MS_CAMPAIGN",
+      "expected_equation": "quantize(-eligible_physical_lots*prior_closed_reference*new_rate)-quantize(-eligible_physical_lots*prior_closed_reference*old_rate)",
+      "arithmetic_fixture_not_market_result": {"quantity": "-3", "reference": "100", "old_rate": "0.001", "new_rate": "0.002", "old_payment": "0.3", "new_payment": "0.6", "difference": "0.3"},
+      "controls": ["FUTURE_FINAL_RATE_PREFIX", "SEALED_ENTITLEMENT_NOT_REWRITTEN", "EXPLICIT_LATER_CORRECTION_NEW_ID_REVISION"],
+      "required_before_native": ["EXACT_RAW_EVENT_ID_CALC_TIME_AND_PRICE_SOURCE", "ACTUAL_ELIGIBLE_LOTS_AND_ROUNDING_LAW", "CORRECTION_CAUSE_AND_FRONTIER", "BASELINE_ARTIFACT_IDENTITY", "SEPARATE_SHORT_FINANCIAL_GRANT"]
+    },
+    {
+      "id": "U03",
+      "gaps": ["D06"],
+      "state": "TRANSFORM_CONTRACT_PREPARED_BUILDER_SEAL_AND_NATIVE_GRANT_PENDING",
+      "sources": ["src/quantbt/core/financial_replay.py", "tests/families_q12112/test_triangle_venues.py"],
+      "family_base_profiles": ["funding", "basis", "financed_carry", "basket", "triangle", "pair", "cross_venue", "pre_expiry_calendar", "shared_account"],
+      "arms": ["baseline", "bijective_entity_rename", "reporting_currency_denomination_x100"],
+      "denomination": {"reporting_scale": "100", "reporting_quantum_scale": "100", "reporting_counts_scale": "1", "other_currency_quantum_scale": "1", "other_fx_to_reporting_scale": "100", "reporting_fx": "1", "quote_base_price_and_quantum_scale": "s_quote/s_base", "base_quantity_quantum_scale": "s_base", "raw_price_ticks_scale": "1", "raw_lot_counts_scale": "1", "economic_physical_inventory_scale": "1", "dimensionless_rate_scale": "1", "derivative_marks_multipliers_risk_units": "EXPLICIT_DIMENSION_REGISTRY_REQUIRED"},
+      "expected": "INVERSE_NORMALIZED_COMPLETE_POSTINGS_COMMANDS_FEES_RISK_RESERVES_RESIDUALS_EQUAL_EVENTWISE_RETURNS_EQUAL",
+      "controls": ["UNKNOWN_FIELD_DIMENSION_BLOCKS_INPUT", "ID_CAUSE_OR_REFERENCE_NOT_REMAPPED_REJECTS", "UNIT_SCALE_NOT_CAPITAL_OR_TIME_SCALE"],
+      "required_before_native": ["ONE_EXACT_BASE_BUILDER_PER_FAMILY", "COMPLETE_FIELD_UNIT_REGISTRY", "FULL_RENAME_BIJECTION_PRESERVING_ORDER", "BASELINE_CURRENT_ARTIFACT_JOIN_OR_NEW_BASE_CASE", "NUMBERED_THREE_ARM_INDEX"]
+    },
+    {
+      "id": "U04",
+      "gaps": ["D07"],
+      "cards": ["T58"],
+      "state": "EXISTING_LAW_FIXTURE_PREPARED_NATIVE_GRANT_PENDING",
+      "sources": ["rust/crates/quantbt-engine/src/account/native_currency/operations.rs", "rust/crates/quantbt-engine/src/account/carry/orders/risk/policy.rs", "rust/crates/quantbt-engine/src/account/risk/tests.rs"],
+      "inputs": {"money_quantum": "0.01", "quantity_quantum_multiplier_fx": "1", "opening_position": 0, "sell_lots": 1, "order_at": 1, "fill_opportunity_at": 2, "option_mark": "10", "scenario_mark": "30", "scenario_im_scale": "1", "scenario_mm_scale": "0.5", "fee": "0", "profile": "EUROPEAN_DIRECT_CASH_PREMIUM_CALL_BEFORE_EXPIRY"},
+      "expected": {"im": "20", "mm": "10", "reject": {"opening_cash": "19", "incremental_im_deficit": "1", "cash_counts": 1900, "position": 0, "fills": 0, "reserve_counts": 0}, "admit": {"opening_cash": "20", "cash_counts_after_fill": 3000, "position": -1, "option_liability": "10", "nav": "20", "reserve_counts": 0}},
+      "required_before_native": ["POST_ORDER_SCENARIO_BINDING", "COMPLETE_ORDER_AND_RISK_REQUEST", "REJECTION_PREMUTATION_FINGERPRINT", "SEPARATE_NATIVE_GRANT"]
+    },
+    {
+      "id": "U05",
+      "gaps": ["D07"],
+      "cards": ["T64"],
+      "state": "MODELED_PARTIAL_RECOVERY_FIXTURE_PREPARED_NATIVE_GRANT_PENDING",
+      "sources": ["tests/packages_q12111/test_risk_recovery.py", "rust/crates/quantbt-engine/src/account/risk/assessment.rs", "rust/crates/quantbt-engine/src/account/carry/orders/fills.rs"],
+      "inputs": {"money_quantum": "0.01", "cash": "7", "principal": "2", "position": -2, "entry_mark": "10", "initial_im_mm_rates": ["0.1", "0.05"], "shock_im_mm_rates": ["0.5", "0.4"], "shock_available_received": [5, 8], "reduce_only_order_lots": 2, "actual_fill_lots": 1, "fill_at": 10, "per_lot_fee": "0.25", "later_mark": "15"},
+      "expected": {"opening_nav_im_mm": ["5", "2", "1"], "shock_im_mm_deficits": ["10", "8", "5", "3"], "accepted_available_reserved_counts": [650, 50], "partial": {"position": -1, "paid_fee": "0.25", "available_reserved_principal_counts": [650, 25, 200], "nav_im_mm": ["4.75", "5", "4"], "im_mm_deficits": ["0.25", "0"]}, "later": {"upl": "-5", "nav": "-0.25", "im_mm": ["7.5", "6"], "deficits": ["7.75", "6.25"], "status": "BankruptOrUnresolvedDeficit"}},
+      "controls": ["NO_CLIENT_ACTION_BEFORE_SHOCK_RECEIPT", "ACTUAL_PARTIAL_FILL_NOT_PLANNER_OR_FULL_CLOSE", "STALE_OR_MISSING_LATER_MARK_UNAVAILABLE"],
+      "required_before_native": ["DECLARED_POLICY_NOT_VENUE_LIQUIDATION_WATERFALL", "MARK_AND_RISK_UPDATE_CAUSAL_BINDING", "REMAINING_ORDER_RESERVE_AND_DEBT_TRACE", "SEPARATE_NATIVE_GRANT"]
+    },
+    {
+      "id": "U06",
+      "gaps": ["D07"],
+      "cards": ["E121-20"],
+      "state": "FLAT_QUOTA_ABSOLUTE_GRACE_PREPARED_NONLINEAR_TIERS_CAPABILITY_BLOCKED",
+      "sources": ["docs/upgrades/q121-05/carry_contracts.md", "src/quantbt/core/carry.py", "rust/crates/quantbt-engine/src/account/carry/math.rs"],
+      "inputs": {"money_quantum": "0.01", "principal_counts": 10000, "free_counts": 2000, "capacity_counts": 10000, "rate_per_day": "0.01", "grace_until_days": 2, "accrual_days": [1, 2, 3], "minimum_count": 1},
+      "expected": {"incremental_interest_counts": [0, 0, 80], "post_grace_principal_amounts": ["19", "20", "21"], "post_grace_interest_counts": [0, 0, 1], "zero_rate_interest_count": 0, "extra_borrow_count_one": "CAPACITY_REJECTED", "missing_terms": "REJECT", "stale_zero_terms": "REJECT"},
+      "typed_rate_omitted": "EXPLICIT_API_DEFAULT_ZERO_NOT_ABSENT_PROVIDER_EVIDENCE",
+      "provider_rate_absent": "SOURCE_ADMISSION_BLOCKED_WITHOUT_DECLARED_MODELED_ASSUMPTION",
+      "unsupported": ["NONLINEAR_BORROWING_RATE_TIERS", "ROLLING_FREE_QUOTA", "RELATIVE_PER_LOAN_GRACE"],
+      "required_before_native": ["TERMS_FRESHNESS_AND_EVENT_CLOCKS_SEALED", "MINIMUM_AND_CURRENCY_ROUNDING_SEALED", "SEPARATE_NATIVE_GRANT_NO_NEW_LAW"]
+    },
+    {
+      "id": "U07",
+      "gaps": ["D07"],
+      "state": "DYNAMIC_TABLE_PREPARED_REQUEST_SEAL_AND_NATIVE_GRANT_PENDING",
+      "sources": ["rust/crates/quantbt-engine/src/account/carry/orders/risk.rs", "rust/crates/quantbt-engine/src/account/carry/orders/resources.rs", "rust/crates/quantbt-engine/src/account/carry/orders/fills.rs", "rust/crates/quantbt-engine/src/account/carry/orders/packages/lifecycle.rs"],
+      "inputs": {"cash": "25", "mark_fill": "100", "im_mm_rates": ["0.1", "0.05"], "initial_per_lot_fee": "1", "next_per_lot_fee": "2", "next_im_rate": "0.12"},
+      "expected_steps": [
+        {"step": "PLACE_W_TWO", "completion_nav_im_mm": ["23", "20", "10"], "decision": "ADMIT", "position": 0, "available_reserved": ["23", "2"]},
+        {"step": "PLACE_X_ONE", "joint_completion_nav_im_mm": ["22", "30", "15"], "decision": "REJECT", "im_deficit": "8", "preserve_w": true},
+        {"step": "AMEND_W_TOTAL_THREE", "decision": "REJECT", "preserve_w": true},
+        {"step": "AMEND_TOTAL_ONE_FORK", "decision": "RESIZE", "available_reserved": ["24", "1"]},
+        {"step": "FILL_ONE_MAIN", "actual_nav_im_mm": ["24", "10", "5"], "position": 1, "available_reserved": ["23", "1"], "paid_fees": "1"},
+        {"step": "ACTIVATE_FEE_TWO_IM_012", "actual_nav_im_mm": ["24", "12", "5"], "posts_fee": false},
+        {"step": "REMAINING_FILL_ATTEMPT", "prospective_nav_im_mm": ["22", "24", "10"], "decision": "CANCEL_REMAINDER_BEFORE_FILL", "im_deficit": "2", "position": 1, "available_reserved": ["24", "0"], "paid_fees": "1"},
+        {"step": "FEE_ONLY_FORK", "prospective_nav_im_mm": ["22", "20", "10"], "decision": "FILL", "position": 2, "cash": "22", "paid_fees": "3"}
+      ],
+      "required_before_native": ["NONEMPTY_SINGLE_TRADE_PACKAGE_PLAN", "EXPLICIT_UPDATE_CLOCKS", "INDEPENDENT_COMPLETION_SUBSETS_AND_RESERVES", "NEGATIVE_FUTURE_STALE_MISSING_UNSUPPORTED_PROFILES", "SEPARATE_NATIVE_GRANT"]
+    },
+    {
+      "id": "U08",
+      "gaps": ["D08"],
+      "cards": ["CAU-12", "CAU-15", "ECO-09", "ECO-10"],
+      "state": "COLD_NEGATIVE_MAPPING_PREPARABLE_POSITIVE_CHAIN_PROJECTION_BLOCKED",
+      "sources": ["src/quantbt/diagnostics/apf/normalization_inputs.py", "tools/q121_runtime/stage3164_facts.py", "tools/q121_runtime/spot164_facts.py"],
+      "packets": [
+        {"manifest": ".maturin/q121-16-4/attempt-001/stage3-native/calendar_spread-adverse-family/packet-manifest.json", "sha256": "7cb26c6850d12c20ceb367c74910459c0c266d9bb140fea2aec1d8aceb839b83", "snapshots": 55, "distinct_sampled_times": 11, "historical_native_sha_prefix": "0554d6de", "saved_observations_not_independent_expected": {"invalid_snapshot_index": 27, "issue": "StaleMark(InstrumentId(1))", "final_nav": "20096.7316811", "surviving_lots": [599, -199]}},
+        {"manifest": ".maturin/q121-16-4/attempt-001/stage3-shared-clock/portfolio-adverse-generic/packet-manifest.json", "sha256": "98201c3c0c011410cd4396dc76eb382154b026dc3f5fb379f26e26d6e0b904e5", "snapshots": 406, "distinct_sampled_times": 181, "historical_native_sha_prefix": "7b0fc622", "saved_observations_not_independent_expected": {"final_nav": "19565.40392921", "principal_counts": 50000000000, "interest_counts": 48230594, "locked_quote_counts": 1500000000000}}
+      ],
+      "encoded_blob_bytes_including_extra": 57235,
+      "archive_roles": ["research", "retrospective"],
+      "raw_event_tape_to_apf": "BLOCK_DUPLICATE_MARK_TIMES_UNTIL_REVIEWED_CHECKPOINT_PROJECTION",
+      "external_flow_policy": "ATTESTED_NONE_ONLY_AFTER_REQUEST_REPORT_SOURCE_RECONCILIATION",
+      "negative_controls": ["UNKNOWN_FLOWS", "STALE_MISSING_FX", "REVISION_DEPENDENCY_MISMATCH", "INVALID_MASK_SUPPRESSION", "TERMINAL_ONLY_HISTORY", "INCOMPLETE_STATUS"],
+      "not_claimed": ["PAIRED_NONOVERLAPPING_ARCHIVE_CONTRIBUTION", "GENUINE_CORRECTED_VINTAGE_ECONOMIC_PROOF", "FULL_CAUSAL_RETURN_OR_VISUAL_ACCEPTANCE"],
+      "required_before_positive_consumer": ["OWNER_REVIEWED_CHECKPOINT_PROJECTION", "FULL_EVENT_MASK_TAPE_PRESERVED", "SOURCE_REVISIONS_ROLES_FLOW_FX_MAPPING", "16_6_CONSUMER_OWNERSHIP_RETAINED"]
+    },
+    {
+      "id": "U09",
+      "gaps": ["D09"],
+      "cards": ["R121-04", "R121-06"],
+      "state": "SPLIT_SURFACE_CONTRACT_PREPARED_RESTORE_RUNTIME_GRANT_PENDING",
+      "sources": ["tests/native_event/test_q12103_ffi.py", "tests/orders_q12108/test_public_recorded_reports.py", "rust/native_event/src/feedback_financial.rs"],
+      "cases": ["CURRENT_ARTIFACT_HELD_VIEW_RESET_DROP_WHERE_SUPPORTED", "FINANCIAL_CALLBACK_SNAPSHOT_LIFETIME_REENTRY_FAILURE", "LITERAL_SIGINT_OWNED_CHILD_COMMITTED_BOUNDARY"],
+      "expected": ["IMMUTABLE_OWNED_BUFFERS", "NO_REPLAY_COMMITTED_FINANCIAL_FACTS", "NO_UNSUPPORTED_FINANCIAL_LEGACY_RESET_CHECKPOINT", "PARTIAL_NOT_SUCCESS_AFTER_INTERRUPT", "ONLY_UNSUBMITTED_ROWS_DISCARDED", "ALL_OWNED_CHILDREN_REAPED"],
+      "child_limits_seconds": {"join": 10, "outer": 30},
+      "unsupported_diagnostic_surface": "BLOCK_CLAUSE_DO_NOT_INSTALL_HANDLER_OR_BORROW_OTHER_RUNNER_FIELDS",
+      "historical_aggregate_fail": "RETAINED_UNCHANGED",
+      "required_before_runtime": ["NUMBERED_CHILD_CASES_AND_EXACT_SUPPORTED_METHODS", "PID_TOKEN_READY_BARRIER", "NATIVE_ARTIFACT_HASH_AND_RESTORE_APPROVAL", "PER_SURFACE_PARTIAL_FIELD_CONTRACT"]
+    },
+    {
+      "id": "U10",
+      "gaps": ["D09"],
+      "cards": ["ECO-11"],
+      "state": "LIMITED_COLD_PROJECTION_PREPARED_FULL_TRACE_DEPENDENCY_BLOCKED",
+      "sources": ["tests/packages_q12111/test_public_packages.py", "tests/families_q12112/test_triangle_venues.py"],
+      "packet": ".maturin/q121-12/attempt-001/family-evidence-v3/triangle.json",
+      "packet_bytes": 12470,
+      "packet_sha256": "f842a09dd586dff25db9616f91fb6b268c868673c8e9a2fa0c0d118d5edb4b69",
+      "expected_projection_from_input_not_actual": {"fill_times": [5, 15, 25], "fill_delta_lots": [1000000, 1980000, 980100], "fixed_fee_rate": "0.01", "terminal_arithmetic": "97.0299"},
+      "corruption_control": {"second_fill_delta_lots": 1980001, "first_divergent_time": 15, "field": "fill_delta_lots", "expected": 1980000, "actual": 1980001, "earlier_prefix": "UNCHANGED"},
+      "missing_packet_columns": ["ACTUAL_FILL_PRICES", "MASKS_CODES", "FEE_REPORT_CURRENCY_JOIN"],
+      "required_before_full_claim": ["RETAINED_FULLER_SOURCE_BOUND_CAPTURE_OR_SEPARATE_TINY_NATIVE_GRANT", "INDEPENDENT_FULL_EVENT_LEDGER", "NO_TERMINAL_ONLY_OR_ACTUAL_CLONED_EXPECTATIONS"]
+    }
+  ],
+  "proposed_cold_admission_not_executed": {"worker_threads": 1, "command_seconds": 120, "total_seconds": 600, "rss_mib": 512, "scratch_mib": 32, "incremental_retained_mib": 4, "phase_retained_mib": 128, "disk_reserve_gib": 5, "disk_forecast_mib": 32, "available_ram_mib": 512, "native_finance_build_http": 0},
+  "proposed_native_ceiling_not_grant_or_forecast": {"worker_threads": 1, "per_case_seconds": 120, "batch_seconds": 1200, "rss_mib": 2048, "scratch_mib": 64, "phase_retained_mib": 128, "disk_reserve_gib": 5, "disk_forecast_mib": 64, "available_ram_mib": 512, "launch_requires": "NUMBERED_SEALED_CASES_INPUT_EXPECTATIONS_SUPPORTED_CAPABILITIES_CUSTODY_AND_SEPARATE_OWNER_APPROVAL"}
+}

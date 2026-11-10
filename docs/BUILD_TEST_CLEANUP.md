@@ -7,7 +7,16 @@ failed runs. It is not a financial, empirical, remote or release certificate.
 The [unified plan](../upgrade/implement.md#mandatory-buildtest-cleanup-gate) and
 [workspace rules](../AGENTS.md#build-and-test-cleanup) govern this procedure.
 
-Latest Q121-16.4 witness reconciliation:
+Latest Q121-16.4 supplement contract preparation:
+[Metadata-only custody](maintenance/Q121_16_4_SUPPLEMENT_CONTRACT_CLEANUP.md)
+protects 2,808 prior phase files, 2,260 source pins and all 57 existing intents.
+Fifty-seven independent arithmetic/metadata assertions validate proposed
+expectations, not new engine/domain tests. No finance, native import, numerical
+account analysis, scratch, deletion or restore/build; both read-only reviewers
+closed. U08 checkpoint and U10 full-trace limitations stay explicit. No phase
+closure, later-phase or publication authority follows from this preparation.
+
+Earlier Q121-16.4 witness reconciliation:
 [Metadata-only exit](maintenance/Q121_16_4_WITNESS_RECONCILIATION_CLEANUP.md)
 preserves 2,798 prior phase files and all 57 intent slots; zero new finance,
 test suites, imports, scratch, deletions or service/environment changes. Named

@@ -3,8 +3,17 @@
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
 **Latest authorized state - Q121-16.4 (10 November 2026 UTC):**
-**WITNESS_JOIN_READY_FOR_OWNER_SCOPE_DECISION / BOUNDED_FAMILY_TRANCHES_COMPLETE /
+**U01_U10_CONTRACT_LOCK_PREPARED_NOT_RUNTIME_QUALIFIED / BOUNDED_FAMILY_TRANCHES_COMPLETE /
 REQUIRED_TUPLES_U01_U11_RETAINED / PHASE_OPEN / NOT_FULL_GUIDE_PASS**.
+The owner-approved [supplement contracts](../docs/upgrades/q121-16-4/SUPPLEMENT_CONTRACTS.md)
+and [machine expectations/admission](../docs/upgrades/q121-16-4/supplement_contracts.json)
+freeze existing-law expectations, missing input gates and cold/native separation.
+Only stdlib metadata/hash/independent arithmetic checks execute: no new domain
+test, cold account analysis or finance. U08 positive normalization is blocked by
+duplicate event-sample times pending an explicit checkpoint projection; U10's
+saved packet supports only a limited order/time/lot projection. Borrow quota/
+absolute grace already exist; nonlinear tiers remain unsupported. Native runs,
+D01/D02 acceptance and later phases remain separate owner approvals.
 The approved [D05-D09 witness join](../docs/upgrades/q121-16-4/WITNESS_RECONCILIATION_REPORT.md)
 and [machine matrix](../docs/upgrades/q121-16-4/witness_reconciliation.json)
 reuse named executed contract slices, with 784 current native source-tree members
@@ -43170,7 +43179,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.1](#q121-16-1) |01..16;16-W01/W04/W05 |153records reconciled to direct slices or specific downstream gates;47lock successors; optional fixtures; current projection |LOCAL_SCOPE_COMPLETE / OWNER_REVIEW_READY |
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
-| [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | WITNESS_JOIN_READY_FOR_OWNER_SCOPE_DECISION / BOUNDED_FAMILY_TRANCHES_COMPLETE / REQUIRED_TUPLES_U01_U11_RETAINED / PHASE_OPEN |
+| [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | U01_U10_CONTRACT_LOCK_PREPARED_NOT_RUNTIME_QUALIFIED / BOUNDED_FAMILY_TRANCHES_COMPLETE / REQUIRED_TUPLES_U01_U11_RETAINED / PHASE_OPEN |
 | [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
@@ -43891,7 +43900,12 @@ prospective recipe/data admission;16.5/16.6still wait sequentially.
 <a id="q121-16-4"></a>
 #### Phase Q121-16.4 - Economic Family Campaigns And Public Alpha Real-Market Acceptance
 
-**Status:** WITNESS_JOIN_READY_FOR_OWNER_SCOPE_DECISION / BOUNDED_FAMILY_TRANCHES_COMPLETE / REQUIRED_TUPLES_U01_U11_RETAINED / PHASE_OPEN / NOT_FULL_GUIDE_PASS.
+**Status:** U01_U10_CONTRACT_LOCK_PREPARED_NOT_RUNTIME_QUALIFIED / BOUNDED_FAMILY_TRANCHES_COMPLETE / REQUIRED_TUPLES_U01_U11_RETAINED / PHASE_OPEN / NOT_FULL_GUIDE_PASS.
+**Current supplement:** [contracts and independent expectations](../docs/upgrades/q121-16-4/SUPPLEMENT_CONTRACTS.md),
+[machine case gates](../docs/upgrades/q121-16-4/supplement_contracts.json) and
+[preparation admission](../docs/upgrades/q121-16-4/SUPPLEMENT_CONTRACT_LOCK_ADMISSION.md).
+Preparation only: no U tuple gains executed financial/runtime PASS. Cold consumer
+implementation, native runs and D01/D02 decisions remain separately gated.
 **Current witness reconciliation:** [D05-D09 scoped reuse and missing tuples](../docs/upgrades/q121-16-4/WITNESS_RECONCILIATION_REPORT.md),
 [machine matrix](../docs/upgrades/q121-16-4/witness_reconciliation.json).
 This additive join narrows the prior gap inventory; it does not promote whole
@@ -44784,6 +44798,43 @@ are closed; [cleanup](../docs/maintenance/Q121_16_4_WITNESS_RECONCILIATION_CLEAN
 binds unchanged historical evidence and intent count 57 with zero new scratch.
 D01 short activity/composition and D02 through-expiry/three-cycle target remain
 pending owner scope decisions. No original mandatory card is reassigned/waived.
+**U01-U10 preparation approval and contract lock (10 November 2026 UTC):**
+owner approves existing-contract/expected-trace/admission preparation, prioritizing
+cold work; native sessions and D01/D02 require separate approval. The
+[supplement](../docs/upgrades/q121-16-4/SUPPLEMENT_CONTRACTS.md) keeps source
+contracts, independent expected amounts, clocks, positive/negative controls,
+blocking dependencies and future budgets explicit. No new law/default/tolerance,
+capability activation, runtime/test/tool/example code or original receipt change.
+
+| Tuple | Prepared contract and required next evidence | Disposition, not executed PASS |
+|---|---|---|
+| U01 | Three receipt forms; growth-value/availability and distribution-payout mutation; complete actor/account prefixes and later effect/rejection. | Existing-law fixture; native grant and full request sealing pending. |
+| U02 | Retained short ETH funding recipe; source-ordered later payment/correction; actual entitlement and quantized difference. | Financial admission separate; no long campaign/optimizer rerun. |
+| U03 | Nine bounded base family profiles; bijective rename and reporting-currency x100 denomination; inverse complete trace. | Field-unit registry/builders and native case manifest required. |
+| U04 | Actual short-option SELL: cash19 rejects; cash20 admits under declared IM20/MM10 scenario. | T58 order fixture, not opening-holdings snapshot; native pending. |
+| U05 | Actual one-of-two-lot recovery, fee0.25, principal2 and remaining deficit at mark15. | T64 modeled recovery, not venue liquidation waterfall; native pending. |
+| U06 | Existing free quota/absolute grace; zero/minimum/capacity/freshness controls. | Flat-law expectations prepared; nonlinear borrow tiers stay BLOCKED. |
+| U07 | Independent working/reserve/amend/partial-fill/profile-change table and pre-mutation rejection. | Request clocks/nonempty package binding and native pending. |
+| U08 | Two compact saved archives with exact revisions/roles/flows/FX/masks. | Negative cold checks preparable; positive APF chain BLOCKED until checkpoint convention reviewed. |
+| U09 | Current owned views, separate financial callback lifetime and literal owned-child SIGINT. | Per-surface methods/partial diagnostics and restore/runtime grant pending. |
+| U10 | Independent triangle order/time/lot projection and corruption first divergence. | Full price/fee/mask trace missing; limited cold comparison cannot close ECO-11. |
+
+The APF clock issue is concrete:55/406snapshots have only11/181distinct sampled
+times; no invented nanoseconds, silent valid-only filtering or estimator change.
+Existing `CarryEvent.rate="0"` default is explicit typed zero, not absent source
+evidence. Nonlinear borrowing tiers, genuine revised-vintage archive economics
+and complete first-divergence capture are not fabricated from nearby witnesses.
+One metadata worker/two read-only reviewers;120s/command,512MiB/process,new
+metadata1MiB,whole-phase128MiB,disk5GiB+1MiB,inodes10,000. Prior manifest is
+reused by hash plus delta pins, not copied. No scratch/deletion/native import/
+account recomputation/APF analysis/test suite/build/restore/HTTP/CI/release or16.5.
+Independent arithmetic/schema checks are preparation validation, not engine
+or new economic evidence. [Cleanup and custody](../docs/maintenance/Q121_16_4_SUPPLEMENT_CONTRACT_CLEANUP.md)
+bind unchanged source/history and57intents; read-only reviewers closed.
+**Next approval requested, not executed:** C1 cold consumer/oracle implementation
+and pure fixture tables within the proposed600s/512MiB budget. U08 checkpoint
+sampling needs explicit review before positive returns; native numbered cases,
+D01/D02 and U11/final artifacts remain separate. Phase16.4does not close here.
 **Goal:** exercise required families as complete researcher-like campaigns,
 not only tiny goldens, with observed market inputs and disclosed model assumptions.
 **Entry / Dependencies:**16.1/16.2;16.3 when a pilot uses WFO; qualified data
