@@ -1,0 +1,31 @@
+{
+  "schema": "q121164_source_only_v1",
+  "status": "SOURCE_IMPLEMENTED_EXECUTION_PENDING",
+  "base_commit": "4b4f4029de8fb11b9aa27fb190e9450a73107d79",
+  "phase_open": true,
+  "rust_test_functions_written": 19,
+  "rust_tests_executed": 0,
+  "rust_compilation": "NOT_RUN",
+  "native_qualification": "PENDING_SEPARATE_ADMISSION",
+  "new_financial_runs": 0,
+  "builds": 0,
+  "network_requests": 0,
+  "scratch_created_bytes": 0,
+  "deleted_paths": [],
+  "historical_files_verified": 2959,
+  "old_source_pins": 1146,
+  "sealed_financial_packet_files_verified": 8,
+  "source_sha256": {
+    "rust/crates/quantbt-engine/src/account/carry/orders/admission.rs": "848dd37e9dd508dbd47ec1e3a01ef26518d5097e6e89a853b1d448b4f3557bc2",
+    "rust/crates/quantbt-engine/src/account/carry/orders/risk.rs": "5ea4ac9fb2d6bc20041475c767e3d777e0c5b920ccfc75d6b35e11fbdcd1a703",
+    "rust/crates/quantbt-engine/src/account/carry/orders/risk/price.rs": "c73fc95c2d7101a396fbd00771a49c5d7f264bc26fcad77aa02da47e33b51e46",
+    "rust/crates/quantbt-engine/src/account/carry/orders/risk/price_tests.rs": "d6a24e1e69eb9da33ddc0d9bb8f30b9b015bdc5c0736d808c5ebf04770b2329b",
+    "rust/crates/quantbt-engine/src/account/carry/orders/risk/price_lifecycle_tests.rs": "fe0baa3075e8a726cfaddd5fb00a56a0058da5fdaaf9656a462aedddafd2a464"
+  },
+  "prior_wheel_is_current_source_qualification": false,
+  "original_native_case": "FAIL_RETAINED",
+  "unspent_initial_pilots_held": 4,
+  "other_native_cases_unadmitted": 29,
+  "later_phase_started": false,
+  "push_ci_release": false
+}

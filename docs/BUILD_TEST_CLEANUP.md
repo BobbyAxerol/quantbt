@@ -7,7 +7,15 @@ failed runs. It is not a financial, empirical, remote or release certificate.
 The [unified plan](../upgrade/implement.md#mandatory-buildtest-cleanup-gate) and
 [workspace rules](../AGENTS.md#build-and-test-cleanup) govern this procedure.
 
-Latest Q121-16.4 five-case native admission, stopped after first witness:
+Latest Q121-16.4 source-only risk-price successor:
+[Metadata-only receipt](maintenance/Q121_16_4_U04_RISK_PRICE_SOURCE_CLEANUP.md)
+preserves2,959historical files/eight sealed packet files, with only two approved
+existing Rust deltas among1,146oldsourcepins and three additive source modules.
+No scratch/deletions/native/finance/build/environment or network activity;
+19source tests written, NOT_RUN. Old wheel/FAIL stay historical and unchanged;
+new Rust execution/build/native qualification/pilots require separate admission.
+
+Earlier Q121-16.4 five-case native admission, stopped after first witness:
 [Host cleanup](maintenance/Q121_16_4_U04_U07_NATIVE_CLEANUP.md) checks156hostPIDs,
 2,959priorphasefiles/1,146currentpins/42currentevidencefiles, zero busy/mismatch.
 Only registered native/test scratch is removed; observed free delta9,052,160B.

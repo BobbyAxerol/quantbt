@@ -2,8 +2,8 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Latest authorized state - Q121-16.4 (11 November 2026, Asia/Saigon):**
-**U04_NATIVE_ADMISSION_DEFECT_DIAGNOSED_ACCOUNTING_RECONCILED_FOUR_PILOTS_HELD /
+**Latest authorized state - Q121-16.4 (source-only successor):**
+**U04_RISK_PRICE_SOURCE_IMPLEMENTED_RUST_EXECUTION_PENDING_FOUR_PILOTS_HELD /
 U08_COLD_CHECKPOINT_CANONICAL_CHAIN_QUALIFIED_LIMITS_RETAINED /
 C1_COLD_AND_PURE_SCOPE_QUALIFIED_LIMITS_RETAINED / BOUNDED_FAMILY_TRANCHES_COMPLETE /
 REQUIRED_TUPLES_U01_U11_RETAINED / PHASE_OPEN / NOT_FULL_GUIDE_PASS**.
@@ -29,7 +29,11 @@ That preparation performed no native execution. The separately approved
 177finalpurePASS/exact-wheel handshake and one financial call: cash19 has
 correct12snapshot accounting but Accepted@1/Canceled@2, not Rejected@1.
 [Price diagnosis/design](../docs/upgrades/q121-16-4/U04_RISK_PRICE_DIAGNOSIS_AND_DESIGN.md)
-is complete; no Rust fix is implemented. Four first-tranche calls are held,
+is complete; the separately approved [Rust source implementation](../docs/upgrades/q121-16-4/U04_RISK_PRICE_SOURCE_REPORT.md)
+is now written with19registered source tests, all NOT_RUN. Reservation/fills/
+margin predicate/recipes stay unchanged; unsupported repricing contracts fail
+explicitly. Old wheel qualification is historical, not current-source proof.
+Four first-tranche calls are held,
 29others unadmitted, total33NOT_RUN. All original FAILs remain; native gate
 FAIL/phaseOPEN, no16.5. Cleanup completed without touching artifacts/data/envs.
 
@@ -43208,7 +43212,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.1](#q121-16-1) |01..16;16-W01/W04/W05 |153records reconciled to direct slices or specific downstream gates;47lock successors; optional fixtures; current projection |LOCAL_SCOPE_COMPLETE / OWNER_REVIEW_READY |
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
-| [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | U04_NATIVE_ADMISSION_DEFECT_DIAGNOSED_FOUR_PILOTS_HELD / U08_COLD_CHAIN_QUALIFIED / C1_COLD_PURE_QUALIFIED / REQUIRED_TUPLES_RETAINED / PHASE_OPEN |
+| [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | U04_RISK_PRICE_SOURCE_IMPLEMENTED_RUST_EXECUTION_PENDING_FOUR_PILOTS_HELD / U08_COLD_CHAIN_QUALIFIED / C1_COLD_PURE_QUALIFIED / REQUIRED_TUPLES_RETAINED / PHASE_OPEN |
 | [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
@@ -43929,14 +43933,19 @@ prospective recipe/data admission;16.5/16.6still wait sequentially.
 <a id="q121-16-4"></a>
 #### Phase Q121-16.4 - Economic Family Campaigns And Public Alpha Real-Market Acceptance
 
-**Status:** U04_NATIVE_ADMISSION_DEFECT_DIAGNOSED_ACCOUNTING_RECONCILED_FOUR_PILOTS_HELD / U08_COLD_CHECKPOINT_CHAIN_QUALIFIED / C1_COLD_AND_PURE_SCOPE_QUALIFIED_LIMITS_RETAINED / REQUIRED_TUPLES_RETAINED / PHASE_OPEN / NOT_FULL_GUIDE_PASS.
+**Status:** U04_RISK_PRICE_SOURCE_IMPLEMENTED_RUST_EXECUTION_PENDING_FOUR_PILOTS_HELD / U08_COLD_CHECKPOINT_CHAIN_QUALIFIED / C1_COLD_AND_PURE_SCOPE_QUALIFIED_LIMITS_RETAINED / REQUIRED_TUPLES_RETAINED / PHASE_OPEN / NOT_FULL_GUIDE_PASS.
+**Latest source successor:** [implementation and limits](../docs/upgrades/q121-16-4/U04_RISK_PRICE_SOURCE_REPORT.md)
+under [owner approval](../docs/upgrades/q121-16-4/U04_RISK_PRICE_SOURCE_ADMISSION.md).
+19Rust source tests written/registered, NOT_RUN; parser/format checks are not
+runtime qualification. No source-price proof is borrowed from the old wheel.
 **Latest native checkpoint:** [report](../docs/upgrades/q121-16-4/U04_U07_NATIVE_REPORT.md),
 [machine receipt](../docs/upgrades/q121-16-4/u04_u07_native_result.json) and
 [narrow price diagnosis/design](../docs/upgrades/q121-16-4/U04_RISK_PRICE_DIAGNOSIS_AND_DESIGN.md).
 One actual account/zero qualifying admission cases: Accepted@1/Canceled@2
 violates required Rejected@1 despite correct cash/NAV/no-fill.177finalpurePASS,
 12saved snapshots reconcile; original FAIL retained. Four held/29unadmitted,
-33totalNOT_RUN. No Rust fix/build/retry/16.5; contract/source approval is next.
+33totalNOT_RUN. At that historical checkpoint no Rust fix/build/retry/16.5 was
+authorized; the separately approved source successor above does not rerun it.
 **Current U04-U07 preparation:** [report](../docs/upgrades/q121-16-4/U04_U07_PREPARATION_REPORT.md)
 and [machine summary](../docs/upgrades/q121-16-4/u04_u07_preparation_result.json)
 seal34real typed requests with independent expected traces and167pure tests.
@@ -45035,6 +45044,23 @@ data/envs stay. Charged62.583460072/1200s throughcleanup, finaldocsadditive;
 scratch0/newretainedunder3MiB/phaseunder128MiB. Nextapproval is narrowprice
 contract plus Rust/source tests; execution/build/newpilots require subsequent
 admission. No16.5/CI/push/release or whole-phase acceptance.
+**U04 risk-price source successor (owner-approved; 10 November 2026, UTC):**
+[Source admission](../docs/upgrades/q121-16-4/U04_RISK_PRICE_SOURCE_ADMISSION.md)
+implements the approved lower adverse SELL witness separately from reservation
+cost bounds for place/amend and pending completions. Actual fills, resources,
+margin predicate/tolerance, schemas, recipes and original FAIL receipts stay.
+Source guards reject unproved fee/quantity/scenario domains; pending repricing
+also requires deficit-free before-masks, not a relaxed transition predicate.
+Peer review's interior-lot and deficit-threshold counterexamples have source
+regressions.19registered Rust tests remain NOT_RUN; new-module rustfmt checks,
+syntax parsing and diff checks pass, not compilation/accounting/native proof.
+[Report](../docs/upgrades/q121-16-4/U04_RISK_PRICE_SOURCE_REPORT.md) and
+[metadata-only cleanup](../docs/maintenance/Q121_16_4_U04_RISK_PRICE_SOURCE_CLEANUP.md)
+preserve the old artifact/packet and mark its qualification historical after
+this approved Rust delta. No scratch/finance/import/build/network/CI/release.
+Rust execution plus native build/qualification require separate admission;
+fresh financial pilot slots require another grant. Four held/29unadmitted stay;
+U04-RISK-PRICE-01 is SOURCE_IMPLEMENTED_EXECUTION_PENDING, not closed/PASS.
 **Goal:** exercise required families as complete researcher-like campaigns,
 not only tiny goldens, with observed market inputs and disclosed model assumptions.
 **Entry / Dependencies:**16.1/16.2;16.3 when a pilot uses WFO; qualified data

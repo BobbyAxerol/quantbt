@@ -98,10 +98,14 @@ impl CarrySessionV1 {
             {
                 reason = self.validate_working_order(&mut next, event)?;
                 if reason.is_none() {
-                    let operations = self.order_completion_proposal(&next, event)?;
-                    if let Err(error) =
-                        self.check_order_risk(&next, &operations, event.available_at)
-                    {
+                    let risk = match self.order_completion_proposal(&next, event) {
+                        Ok(operations) => {
+                            self.check_order_risk(&next, &operations, event.available_at)
+                        }
+                        Err(error) if super::risk::risk_price_rejection(&error) => Err(error),
+                        Err(error) => return Err(error),
+                    };
+                    if let Err(error) = risk {
                         reason = match error {
                             FinancialErrorV1::InvalidInput(message) => Some(message),
                             error => match business_error(&error) {
@@ -351,7 +355,7 @@ impl CarrySessionV1 {
         Ok(None)
     }
 
-    fn order_completion_proposal(
+    pub(super) fn order_completion_proposal(
         &self,
         order: &NativeOrderV1,
         event: &CarryEventV1,
@@ -376,13 +380,15 @@ impl CarrySessionV1 {
             binding.maximum_lots
         };
         let lots = self.demand_lots(order, order.reserve_price_ticks, role, cap)?;
+        let risk_price = self.order_risk_completion_price(order, &binding, role, lots)?;
         let mut operation = crate::orders::execution_v1::financial::fill_operation(
             &binding,
             role,
             &self.account.plan,
             order.place.account,
-            lots * i64::from(order.place.side),
-            order.reserve_price_ticks,
+            lots.checked_mul(i64::from(order.place.side))
+                .ok_or(FinancialErrorV1::Overflow)?,
+            risk_price,
             self.order_execution
                 .as_ref()
                 .expect("order owner")

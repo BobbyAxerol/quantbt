@@ -1,0 +1,218 @@
+//! Completion-price witnesses are not reservation cost bounds.
+
+use super::*;
+use crate::orders::{budget_v1::OrderFeeBasisV1, execution_v1::financial::fill_math};
+use quantbt_domain::quantity_contract::RoundingMode;
+
+pub(in crate::account::carry::orders) fn risk_price_rejection(error: &FinancialErrorV1) -> bool {
+    matches!(
+        error,
+        FinancialErrorV1::InvalidInput(
+            "UNBOUNDED_SELL_RISK_PRICE"
+                | "empty order risk execution price domain"
+                | "SELL risk repricing requires fixed-lot demand"
+                | "SELL risk repricing with dynamic fee tiers unsupported"
+                | "SELL risk repricing requires a price-invariant lot lattice"
+                | "SELL risk completion quantity changes with price"
+                | "SELL risk repricing with price-dependent third-currency fees unsupported"
+                | "SELL risk repricing with price-dependent linear fees unsupported"
+                | "SELL risk repricing cannot prove net-proceeds monotonicity"
+                | "SELL risk repricing requires quote collateral policy"
+                | "SELL risk repricing with discontinuous collateral tiers unsupported"
+                | "SELL scenario risk repricing requires linear unit collateral"
+                | "SELL scenario risk repricing with cash FX/haircut shocks unsupported"
+        )
+    )
+}
+
+impl CarrySessionV1 {
+    pub(in crate::account::carry::orders) fn order_risk_completion_price(
+        &self,
+        order: &NativeOrderV1,
+        binding: &OrderInstrumentBindingV1,
+        role: OrderLiquidityRoleV1,
+        lots: i64,
+    ) -> FinancialResult<i64> {
+        // Preserve the existing BUY/frozen quote-budget completion contract,
+        // including pending dust. Actual fills still recheck their actual price.
+        if order.place.side == 1 {
+            return Ok(order.reserve_price_ticks);
+        }
+        let lower = match order.place.style {
+            OrderStyleV1::Limit { price_ticks } => binding
+                .lower_price_ticks
+                .map_or(price_ticks, |v| v.max(price_ticks)),
+            OrderStyleV1::Market => binding
+                .lower_price_ticks
+                .ok_or(FinancialErrorV1::InvalidInput("UNBOUNDED_SELL_RISK_PRICE"))?,
+        };
+        let state = self
+            .order_execution
+            .as_ref()
+            .ok_or(FinancialErrorV1::InvalidInput(
+                "order risk requires configured orders",
+            ))?;
+        let multiple = *state.price_tick_multiples.get(&binding.symbol).ok_or(
+            FinancialErrorV1::InvalidInput("missing order risk price grid"),
+        )?;
+        if lower <= 0 || multiple <= 0 {
+            return invalid("invalid order risk price grid");
+        }
+        let ticks = lower
+            .checked_add((multiple - lower % multiple) % multiple)
+            .ok_or(FinancialErrorV1::Overflow)?;
+        if ticks > order.reserve_price_ticks
+            || binding.upper_price_ticks.is_some_and(|upper| ticks > upper)
+        {
+            return invalid("empty order risk execution price domain");
+        }
+        if ticks == order.reserve_price_ticks {
+            return Ok(ticks);
+        }
+        if order.quote_budget.is_some() || !matches!(order.place.demand, OrderDemandV1::Lots(_)) {
+            return invalid("SELL risk repricing requires fixed-lot demand");
+        }
+        if state
+            .fee_rules
+            .contains_key(&(order.place.account, self.order_quote_currency(binding)?))
+        {
+            return invalid("SELL risk repricing with dynamic fee tiers unsupported");
+        }
+        let math = fill_math(binding, role, order.place.side, &self.account.plan)?;
+        let step_price = binding.price_quantum.amount(multiple)?;
+        if lots <= 0 || lots % math.exact_lot_multiple(step_price)? != 0 {
+            return invalid("SELL risk repricing requires a price-invariant lot lattice");
+        }
+        let cap = if order.place.reduce_only {
+            self.reducible_order_lots(order)?
+        } else {
+            binding.maximum_lots
+        };
+        let leaves = i64::try_from(order.lifecycle.quantities().leaves)
+            .map_err(|_| FinancialErrorV1::Overflow)?;
+        // Proving that the already rounded endpoint quantity is valid is not
+        // enough: an interior price may admit more of the unrounded leaves.
+        if leaves.min(cap).min(binding.maximum_lots) != lots
+            || self.demand_lots(order, ticks, role, cap)? != lots
+        {
+            return invalid("SELL risk completion quantity changes with price");
+        }
+        // Bound the largest increase of rounded fee counts per price tick.
+        // Same-currency proceeds must cover it; other-currency price-dependent
+        // fees cannot be ordered by this one-price dominance argument.
+        let principal_step = math.quote.quantum.product_ratio_count(
+            &[math.quantity_quantum.step(), math.multiplier, step_price],
+            lots,
+            1,
+            RoundingMode::Floor,
+        )?;
+        let mut fee_step = 0_i64;
+        for fee in &math.fees {
+            if fee.basis != OrderFeeBasisV1::QuoteNotional || fee.rate.coefficient() == 0 {
+                continue;
+            }
+            if fee.currency != math.quote_currency {
+                return invalid(
+                    "SELL risk repricing with price-dependent third-currency fees unsupported",
+                );
+            }
+            if fee.rate.coefficient() > 0 {
+                // A linear position does not receive its notional as cash.
+                // Higher execution prices can improve UPL while consuming
+                // more fee currency; neither endpoint dominates liquidity.
+                if math.quote_principal_sign == 0 {
+                    return invalid(
+                        "SELL risk repricing with price-dependent linear fees unsupported",
+                    );
+                }
+                let increment = math.quote.quantum.product_ratio_count(
+                    &[
+                        math.quantity_quantum.step(),
+                        math.multiplier,
+                        step_price,
+                        fee.rate,
+                    ],
+                    lots,
+                    1,
+                    RoundingMode::Ceiling,
+                )?;
+                fee_step = fee_step
+                    .checked_add(increment)
+                    .ok_or(FinancialErrorV1::Overflow)?;
+            }
+        }
+        if principal_step < fee_step {
+            return invalid("SELL risk repricing cannot prove net-proceeds monotonicity");
+        }
+        self.check_sell_risk_cash_dominance(order, binding)?;
+        Ok(ticks)
+    }
+
+    fn check_sell_risk_cash_dominance(
+        &self,
+        order: &NativeOrderV1,
+        binding: &OrderInstrumentBindingV1,
+    ) -> FinancialResult<()> {
+        let Some(risk) = self
+            .order_execution
+            .as_ref()
+            .and_then(|o| o.risk.as_deref())
+        else {
+            return Ok(());
+        };
+        let quote = self.order_quote_currency(binding)?;
+        for profile in risk
+            .profiles
+            .iter()
+            .filter(|p| p.account == order.place.account)
+        {
+            let schedule = profile
+                .collateral
+                .iter()
+                .find(|s| s.currency == quote)
+                .ok_or(FinancialErrorV1::InvalidInput(
+                    "SELL risk repricing requires quote collateral policy",
+                ))?;
+            if schedule.mode == RiskTierModeV1::WholeBalance && schedule.tiers.len() != 1 {
+                return invalid(
+                    "SELL risk repricing with discontinuous collateral tiers unsupported",
+                );
+            }
+            if profile.method != RiskMethodV1::Scenario {
+                continue;
+            }
+            // A change in execution proceeds must shift base and scenario NAV
+            // equally; otherwise the adverse price need not be the lower one.
+            if schedule.tiers.len() != 1
+                || schedule.tiers[0].upper_bound.is_some()
+                || schedule.tiers[0].factor != 1.0
+            {
+                return invalid("SELL scenario risk repricing requires linear unit collateral");
+            }
+            let index = quote.0 as usize;
+            let fx = risk
+                .frame
+                .fx_to_reporting
+                .get(index)
+                .and_then(|p| *p)
+                .map(|p| p.value);
+            if fx.is_none()
+                || risk.scenarios.iter().any(|scenario| {
+                    scenario
+                        .frame
+                        .fx_to_reporting
+                        .get(index)
+                        .and_then(|p| *p)
+                        .map(|p| p.value)
+                        != fx
+                        || scenario.collateral_factors.get(index) != Some(&1.0)
+                })
+            {
+                return invalid(
+                    "SELL scenario risk repricing with cash FX/haircut shocks unsupported",
+                );
+            }
+        }
+        Ok(())
+    }
+}

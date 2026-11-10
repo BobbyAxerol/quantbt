@@ -138,6 +138,7 @@ impl CarrySessionV1 {
         }
         let mut next_id = orders.next_operation;
         let mut reductions = Vec::new();
+        let mut repriced_pending = false;
         // Logical no-ops still consume slots, although they have no mask bit.
         let mut logical_commitments = 1_usize;
         for handle in orders.indexes.active_priority_iter() {
@@ -197,6 +198,8 @@ impl CarrySessionV1 {
                 PendingCompletion::ExecutablePacket { lots } => lots,
                 PendingCompletion::NoOpAtReservePrice => continue,
             };
+            let risk_price = self.order_risk_completion_price(pending, &binding, role, lots)?;
+            repriced_pending |= risk_price != pending.reserve_price_ticks;
             while used_ids.contains(&next_id)
                 || self.account.applied.contains_key(&next_id)
                 || self
@@ -218,7 +221,7 @@ impl CarrySessionV1 {
                 pending.place.account,
                 lots.checked_mul(i64::from(pending.place.side))
                     .ok_or(FinancialErrorV1::Overflow)?,
-                pending.reserve_price_ticks,
+                risk_price,
                 next_id,
                 at,
             )?;
@@ -272,6 +275,18 @@ impl CarrySessionV1 {
         for mask in 0..candidate_bit {
             let before = completion(&report, mask)?;
             let after = completion(&report, mask | candidate_bit)?;
+            if repriced_pending
+                && before.units.iter().any(|unit| {
+                    unit.initial_shortfall != Some(0.0)
+                        || unit.maintenance_shortfall != Some(0.0)
+                        || unit.liquidity.iter().any(|row| row.shortfall_count != 0)
+                })
+            {
+                // A better pending price can remove a pre-existing deficit,
+                // changing whether the unchanged transition predicate allows
+                // a candidate. Cash dominance alone cannot certify that case.
+                return invalid("pending SELL risk repricing requires deficit-free baselines");
+            }
             check_transition(before, after)?;
         }
         Ok(())
@@ -286,11 +301,13 @@ mod completion;
 mod observations;
 mod pending;
 mod policy;
+mod price;
 mod request;
 
 use completion::{ReduceOnlyCompletion, check_reduce_only_completions, completion};
 use pending::PendingCompletion;
 use policy::{check_transition, strict_close};
+pub(super) use price::risk_price_rejection;
 use request::{
     candidate_account, candidate_depth_account, candidate_operations, order_risk_request,
 };
@@ -310,3 +327,9 @@ mod pending_tests;
 
 #[cfg(test)]
 mod pending_classification_tests;
+
+#[cfg(test)]
+mod price_tests;
+
+#[cfg(test)]
+mod price_lifecycle_tests;
