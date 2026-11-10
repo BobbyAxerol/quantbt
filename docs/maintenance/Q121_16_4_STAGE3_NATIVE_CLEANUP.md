@@ -1,8 +1,34 @@
 # Q121-16.4 Stage 3 Native Cleanup
 
-Status: **PASS_EXACT_HOST_CLEANUP / FINANCIAL_CERTIFICATION_STOPPED**.
+Status: **PASS_EXACT_HOST_CLEANUP / SHARED_BEHAVIOR_CERTIFICATION_STOPPED**.
 Scope: [approved calendar/shared native preparation and pilots](../upgrades/q121-16-4/STAGE3_NATIVE_ADMISSION.md).
 Cleanup is not an accounting or whole-phase certificate.
+
+## Latest Cleanup 02, 10 November 2026
+
+After [approved cold recovery](../upgrades/q121-16-4/STAGE3_COLD_RECOVERY.md),
+591 current pure tests pass; the original calendar account is reconciled without
+a rerun and three additional calendar cases complete. Shared/base accounting
+passes but its registered two-policy behavior fails; three other cases do not
+run. Both original and new failure receipts remain unchanged.
+
+`stage3-native/cleanup-02/receipt.json` verifies 157 host PIDs, 8,084 protected
+files, zero busy owners and zero hash mismatches. Protected manifest SHA-256:
+`cef148abe8dadbff80134537491715893d1b7c512194e8ff038a0c5185c9796b`.
+Only the same two registered inactive roots below are removed; scratch entry
+19,730,432 bytes, terminal zero. Observed free bytes:
+13,554,905,088 -> 13,581,373,440, **+26,468,352 bytes**. Free inodes: 6,209,253.
+The host-filesystem delta is not attributed solely to directory sizes.
+Retained at cleanup is 98,050,048 bytes, below 128 MiB. All source/data/artifacts,
+failed/passing packets/receipts and environments remain; no service action.
+Exact native staging needs verified restoration before reuse.
+
+Cleanup costs 6.235477 seconds; aggregate through cleanup is 141.224017/1,200
+seconds including old costs. Final docs/metadata are additive. This operational
+PASS does not qualify the shared behavior failure or whole Q121-16.4. See the
+[current bounded report](../upgrades/q121-16-4/STAGE3_COLD_RECOVERY_REPORT.md).
+
+## Historical Cleanup 01
 
 Evidence: `.maturin/q121-16-4/attempt-001/stage3-native/cleanup-01/receipt.json`.
 The single financial worker was terminal. Host PID 1 was verified as `systemd`;

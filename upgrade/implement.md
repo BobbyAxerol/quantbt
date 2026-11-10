@@ -43147,7 +43147,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.1](#q121-16-1) |01..16;16-W01/W04/W05 |153records reconciled to direct slices or specific downstream gates;47lock successors; optional fixtures; current projection |LOCAL_SCOPE_COMPLETE / OWNER_REVIEW_READY |
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
-| [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | NINE_LONG_ACCOUNTING_AND_PARITY_PASS / STAGE2_NATIVE_BOUNDED_PASS / STAGE3_NATIVE_STOP_COLD_MAPPING / ACTIVITY_PARTIAL / OTHER_FAMILIES_OPEN |
+| [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | NINE_LONG_ACCOUNTING_AND_PARITY_PASS / STAGE2_NATIVE_BOUNDED_PASS / STAGE3_CALENDAR_PARITY_PASS_SHARED_BEHAVIOR_STOP / ACTIVITY_PARTIAL / OTHER_FAMILIES_OPEN |
 | [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
@@ -43868,7 +43868,7 @@ prospective recipe/data admission;16.5/16.6still wait sequentially.
 <a id="q121-16-4"></a>
 #### Phase Q121-16.4 - Economic Family Campaigns And Public Alpha Real-Market Acceptance
 
-**Status:** SOURCE_READBACK_PASS / NINE_LONG_ACCOUNTING_AND_PARITY_PASS / STAGE1_BOUNDED_SPOT_PILOTS_PASS / STAGE2_NATIVE_BOUNDED_PASS / STAGE3_NATIVE_STOP_COLD_MAPPING_ONE_OF_EIGHT / ACTIVITY_PARTIAL / OTHER_FAMILIES_OPEN.
+**Status:** SOURCE_READBACK_PASS / NINE_LONG_ACCOUNTING_AND_PARITY_PASS / STAGE1_BOUNDED_SPOT_PILOTS_PASS / STAGE2_NATIVE_BOUNDED_PASS / STAGE3_CALENDAR_PARITY_PASS_SHARED_BEHAVIOR_STOP_FIVE_OF_EIGHT / ACTIVITY_PARTIAL / OTHER_FAMILIES_OPEN.
 **Current registration:** [scope/architecture/admission/cleanup](../docs/upgrades/q121-16-4/registration.md),
 [retained-data inventory](../docs/upgrades/q121-16-4/data_intake.json) and
 [74-card acceptance intake](../docs/upgrades/q121-16-4/acceptance_intake.json).
@@ -44461,6 +44461,41 @@ reconcileoriginalpacketwithoutaccountrerun,thenonly7unspentcasesafterall
 accounting/writer/policygatesPASS.Samemax8sessions/resources/newfailureSTOP;
 noauthoritytoapplythatfixorcontinueisinferred.16.4OPEN;16.5/16.6/CI/push/
 releasewaiting.NoHTTP/build/optimizer/environment/serviceaction.
+**Stage3 narrow cold recovery approval (10 November 2026, Asia/Saigon):**
+Owner approves [Mapping fix and immutable-history regression](../docs/upgrades/q121-16-4/STAGE3_COLD_RECOVERY.md)
+and [exact failed-packet custody](../docs/upgrades/q121-16-4/stage3_native_recovery.json).
+Do not rerun the first account or relabel its FAIL receipts. Requalify current
+pure source/full original request seals, then audit its saved packet in a
+fail-sticky cold process. Only after all intermediate/terminal accounting,
+writer, received-policy and actual-command gates PASS may the seven unspent
+cases run once. Keep original 8-session/1200-second/resource ceilings and all
+old costs; add five conservative seconds for this read-only admission review.
+Same two registered cleanup roots/host checks apply. Core/Rust/recipe/fee/
+clock/tolerance/artifacts unchanged; any new financial failure STOP. No16.5,
+build/HTTP/optimizer/push/CI/release or broader lifecycle claim is authorized.
+**Stage3 cold recovery result (10 November 2026, Asia/Saigon):**
+[Successor report](../docs/upgrades/q121-16-4/STAGE3_COLD_RECOVERY_REPORT.md)
+records591currentpuretestsPASS,4originalfullseals/exactwheelunchanged.
+Mapping-onlycoldfixandimmutablelive/copy/pickle/actual-packet-to-full-oracle
+regressionPASS.Originalcalendar/base/familypacketreconcileswith0nativeimports/
+sessions;23originalpinsandFAILreceiptsstayunchanged.Threelatercalendaraccounts
+PASS;fouraccounts/226observationsandtwoexactfullnumeric/product/policy/reason
+facadecomparisonspass,maxNAVerror3.637978807091713e-12belowunchanged1e-8.
+BaseNAV19987.10416040USDC/4fills/flat;adverse20096.73168110USDC/3fills/
++0.599near,-0.199farETHresidual.Oneinvalidstale-markobservationperaccountstays.
+Shared/base/familyhas407observations/accounting/policy/commandPASSbutonly2ETH
+entry/exitfills,nofillforBTC.BTCcompletionrejectswithpending-orderuntradable
+dustafterETHleaves0.12891842USDTworkingbudget.Two-policybehaviorgateFAIL;
+parent/childFAIL_RETAINED,newqueueSTOP,5/8cumulativesessions,3NOT_RUN.
+Principal500USDT/interest0.48230594retained,finalNAV19300.36594121includes
+opening0.5ETHMTM;negativePNLisnotthestopreason.Nocorefix/tolerancerelaxation/
+recipechange/retryorfreshgrantisinferredfromthiscoldapproval.
+[Cleanup02](../docs/maintenance/Q121_16_4_STAGE3_NATIVE_CLEANUP.md) checks157hostPIDs/
+8084protectedfiles,0busy/mismatch,+26468352observedfreebytes;scratch0,
+retained98050048Bbelow128MiB,141.224017/1200schargedthroughcleanup.
+Finalmetadataadditive.ColdMappingdebtclosed;sharedpending-dustriskenvelope/
+two-policybehaviorneedsseparatecontract/reproducerapprovalbeforeanynative
+change/buildornewfinancialqualification.16.4OPEN;no16.5/CI/push/release.
 **Goal:** exercise required families as complete researcher-like campaigns,
 not only tiny goldens, with observed market inputs and disclosed model assumptions.
 **Entry / Dependencies:**16.1/16.2;16.3 when a pilot uses WFO; qualified data

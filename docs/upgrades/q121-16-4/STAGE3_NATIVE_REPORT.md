@@ -1,5 +1,9 @@
 # Stage 3 Native Pilot Checkpoint
 
+Historical checkpoint. For the 10 November approved Mapping recovery and new
+shared behavior stop, see [the successor report](STAGE3_COLD_RECOVERY_REPORT.md).
+The original failures described below remain immutable.
+
 Date: 9 November 2026, UTC. Phase: **Q121-16.4, still open**.
 Disposition: **STOP_COLD_CALENDAR_MAPPING_CONTRACT / ONE_SESSION_RETAINED**.
 

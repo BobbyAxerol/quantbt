@@ -1,7 +1,8 @@
 """Explicit Stage 3 bindings for the existing serial native owner.
 
 Importing this module never configures the owner or restores/imports native
-code. The eight new cases have no financial retry or recovery exception.
+code. Only a separately pinned cold reconciliation may admit the seven unspent
+cases; no financial account retry is allowed.
 """
 import argparse
 import math
@@ -38,7 +39,8 @@ FINANCE_PASS = "PASS_BOUNDED_STAGE3_PILOT"
 PREFLIGHT_PASS = "PASS_STAGE3_NATIVE_PREPARATION"
 READBACK_PASS = "PASS_EIGHT_STAGE3_NATIVE_READBACK"
 REQUIRED_TESTS = ("test_stage3164_native_oracle", "test_stage3164_calendar_actual",
-                  "test_stage3164_shared_actual")
+                  "test_stage3164_shared_actual", "test_stage3164_immutable_history",
+                  "test_stage3164_native_recovery")
 AFFECTED_TESTS = ("test_spot164_native_guard.py", "test_stage2164_guard.py")
 LIMITS = dict(maximum_native_sessions=8, maximum_run_seconds=120, maximum_total_seconds=1200,
     maximum_rss_bytes=2 * 1024**3, maximum_scratch_bytes=64 * 1024**2,
@@ -99,6 +101,10 @@ def source_pins():
     documents = (_OLD_ADMISSION, predecessor.ADMISSION, predecessor.PROPOSAL,
                  predecessor.INVENTORY, ADMISSION, PROPOSAL, INVENTORY)
     pins.update({str(path.relative_to(ROOT)): q.digest(shared.safe_path(path)) for path in documents})
+    for name in ("stage3_native_recovery.json", "STAGE3_COLD_RECOVERY.md"):
+        path = DOCS / name
+        if path.is_file():
+            pins[str(path.relative_to(ROOT))] = q.digest(shared.safe_path(path))
     return pins
 
 
@@ -165,7 +171,8 @@ def command_for(role, family, scenario, facade, out):
         return base + ["tools.q121_runtime.stage3164_native_execute", "--family", family,
                        "--scenario", scenario, "--facade", facade]
     if role == "readback":
-        return base + ["tools.q121_runtime.stage3164_native_readback", "--output", str(out / "cold.json")]
+        module = "stage3164_native_recovery" if out.name == "reconcile-first-01" else "stage3164_native_readback"
+        return base + ["tools.q121_runtime." + module, "--output", str(out / "cold.json")]
     raise ValueError("unregistered Stage3 native role")
 
 
@@ -176,20 +183,42 @@ def environment(role, out=None):
 
 
 def finance_case_accepted(folder):
-    return shared.read_json(folder / "receipt.json").get("status") == FINANCE_PASS
+    if shared.read_json(folder / "receipt.json").get("status") == FINANCE_PASS:
+        return True
+    from .stage3164_native_recovery import recovered
+    return recovered(folder)
 
 
 def finance_command_accepted(out, entry, receipt, pins):
-    return (_FINANCE_COMMAND(out, entry, receipt, pins)
+    if (_FINANCE_COMMAND(out, entry, receipt, pins)
         and receipt.get("financial_intents_unchanged") is True
         and receipt.get("roster_unchanged") is True
         and entry.get("role") == "finance"
         and entry.get("admission_sha256") == q.digest(ADMISSION)
-        and receipt.get("source_pins_sha256") == q.digest(out / "source-pins.json"))
+        and receipt.get("source_pins_sha256") == q.digest(out / "source-pins.json")):
+        return True
+    if out != LANE / "commands/calendar-base-family":
+        return False
+    from .stage3164_native_recovery import recovered
+    return recovered(LANE / "calendar_spread-base-family", pins)
 
 
 def readback_accepted(out):
-    return shared.read_json(out / "cold.json").get("status") == READBACK_PASS
+    cold = shared.read_json(out / "cold.json")
+    if cold.get("status") == READBACK_PASS:
+        return True
+    from .stage3164_native_recovery import authority, AUTHORITY, PASS, COMMAND
+    if out != LANE / "commands" / COMMAND:
+        return False
+    grant = authority()
+    return (cold.get("status") == PASS and cold.get("new_native_sessions") == 0
+        and cold.get("failed_receipts_preserved") is True
+        and cold.get("protected_pins") == grant["protected_pins"]
+        and cold.get("authority_sha256") == q.digest(AUTHORITY)
+        and cold.get("pure_boundary", {}).get("status") == "PASS_PURE_BOUNDARY"
+        and cold.get("pure_boundary", {}).get("violation_count") == 0
+        and all(cold.get(name + "_sha256") == q.digest(out / (name + ".json"))
+                for name in ("oracle", "policy-check", "command-check")))
 
 
 def admit_session(ledger, key, maximum=8):
@@ -221,8 +250,12 @@ def inherited_seconds(grant=None):
     if grant is None:
         grant = shared.read_json(ADMISSION)
     total = validate_grant(grant)["read_only_diagnosis_charge_seconds"]
-    # External cleanup/metadata is additive, including failed attempts. No
-    # predecessor recovery authority can waive a new Stage3 financial failure.
+    recovery = DOCS / "stage3_native_recovery.json"
+    if recovery.is_file():
+        from .stage3164_native_recovery import authority
+        total += authority()["read_only_diagnosis_charge_seconds"]
+    # External costs and every old failure remain additive; recovery does not
+    # reset either the cumulative session count or the time ceiling.
     for prefix in ("cleanup-", "metadata-", "docs-final-", "readback-"):
         for folder in sorted(LANE.glob(prefix + "*")):
             value = shared.read_json(folder / "receipt.json").get("seconds")

@@ -12,6 +12,7 @@ from .stage3164_native_inputs import sources_and_pilot,reconcile_policy
 from .stage3164_native_oracle import audit,require_behavior
 from .stage3164_command_audit import audit as commands_audit
 from .pilot164_readback import compare
+from .stage3164_native_recovery import checks_path
 
 
 def run(output):
@@ -25,7 +26,8 @@ def run(output):
             for facade in guard.FACADES:
                 key=guard.case_key(family,scenario,facade);folder=guard.LANE/key
                 receipt=guard.shared.read_json(folder/'receipt.json')
-                if receipt.get('status')!=guard.FINANCE_PASS:raise ValueError('all eight original accounts must pass; no retries')
+                if not guard.finance_case_accepted(folder):raise ValueError('all eight original accounts must reconcile; no retries')
+                checks=checks_path(folder)
                 entry,policy=read_entry(folder),read_policy(folder)
                 if (entry['request'].encode()!=encoded or entry['market_identity']!=market.identity
                     or entry['family_digest']!=pilot.spec.fingerprint):raise ValueError('original request/source/spec differs')
@@ -35,9 +37,9 @@ def run(output):
                 result=read_packet(folder);oracle=audit(result,pilot.request,family);require_behavior(oracle,pilot)
                 policy_check=reconcile_policy(pilot,policy['received_policy'])
                 command_check=commands_audit(result.native,pilot,policy['received_policy'])
-                if oracle!=guard.shared.read_json(folder/'oracle.json') or policy_check!=guard.shared.read_json(folder/'policy-check.json'):
+                if oracle!=guard.shared.read_json(checks/'oracle.json') or policy_check!=guard.shared.read_json(checks/'policy-check.json'):
                     raise ValueError('cold accounting/policy result changed')
-                if command_check!=guard.shared.read_json(folder/'command-check.json'):raise ValueError('cold command lineage changed')
+                if command_check!=guard.shared.read_json(checks/'command-check.json'):raise ValueError('cold command lineage changed')
                 rows.append(dict(key=key,reconciliation=oracle,policy=policy_check,commands=command_check,stages=receipt['stages']))
                 results.append(result);policies.append(policy);headers.append(read_extra(folder)[1])
                 texts.append(guard.shared.read_json(folder/'report-text.json'))

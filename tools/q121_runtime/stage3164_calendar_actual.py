@@ -7,6 +7,7 @@ quantities bound fills; only original Filled reports supply economic deltas.
 Posting continuity is structural and is never the source of expected PnL.
 """
 from collections import Counter, defaultdict
+from collections.abc import Mapping
 from dataclasses import dataclass
 from fractions import Fraction
 from math import isfinite
@@ -38,7 +39,7 @@ def _support(condition, message):
 
 
 def _rows(owner, name, width=1, kind="iu"):
-    value = owner[name] if isinstance(owner, dict) else getattr(owner, name)
+    value = owner[name] if isinstance(owner, Mapping) else getattr(owner, name)
     array = np.asarray(value)
     if (value is None or np.ma.isMaskedArray(value) or array.dtype.kind not in kind
             or array.size > 1_000_000 or array.ndim not in (1, 2)
