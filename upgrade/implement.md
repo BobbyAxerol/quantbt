@@ -2,7 +2,24 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Latest authorized state - Q121-16.3/16.4:** **16.3_LOCAL_SCOPE_COMPLETE /
+**Latest authorized state - Q121-16.4 (10 November 2026 UTC):**
+**READY_FOR_OWNER_DISPOSITION_REVIEW / BOUNDED_FAMILY_TRANCHES_COMPLETE /
+ACTIVITY_DATA_LIFECYCLE_AND_CLAUSE_GAPS_RETAINED / PHASE_OPEN / NOT_FULL_GUIDE_PASS**.
+The [whole-phase disposition](../docs/upgrades/q121-16-4/PHASE_DISPOSITION_REVIEW.md)
+and [machine inventory](../docs/upgrades/q121-16-4/phase_disposition_review.json)
+reconcile 57 registered economic intents, not 57 PASS. Nine family targets have
+financial witnesses at differing support levels; options/receipt retain existing
+owner-reviewed blocks. Funding meets its registered two-year activity minima;
+basis/carry retain the accepted 8/20 episode shortfall. Six short targets do not
+gain long-horizon, through-expiry or broader shared-composition certification.
+The synthesis performs no finance, replay, test suite, build, restore or HTTP;
+source/evidence and failed receipts remain intact. See the
+[cleanup and verification receipt](../docs/maintenance/Q121_16_4_DISPOSITION_REVIEW_CLEANUP.md).
+The [phase's remaining decisions](#q121-16-4) require owner disposition before
+closure or Q121-16.5. No new campaign, narrowed acceptance waiver, later-phase
+execution, CI/push/merge/tag/release or publication is activated by this review.
+
+**Historical 16.3 closeout / 16.4 discovery checkpoint:** **16.3_LOCAL_SCOPE_COMPLETE /
 16.4_BOUNDED_DISCOVERY_COMPLETE_CAMPAIGN_ADMISSION_OPEN**.
 The [phase report](../docs/upgrades/q121-16-3/phase_report.md) and
 [local disposition](../docs/upgrades/q121-16-3/local_phase_receipt.json) close

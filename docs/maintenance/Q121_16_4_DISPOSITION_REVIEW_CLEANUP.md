@@ -62,6 +62,8 @@ Historical phase manifest SHA-256:
 `4b4d169d5c081804de8145b21b6833fd042df2ceb7243f9e322c57e62893abaa`.
 `disposition-review-01/final-receipt.json` binds the final document checks,
 current summary hashes, preserved source/evidence and terminal resources.
+`overview-followup.json` separately binds the subsequent current-plan header
+correction; it preserves the earlier receipt and all historical checkpoints.
 The first metadata exit wrapper stopped on whitespace in an unrelated
 historical plan line. Its static checks already passed; the wrapper failure
 remains separately recorded. The successor checks changed lines with
