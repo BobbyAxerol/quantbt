@@ -1,6 +1,17 @@
 # Q121-16.5 Current Evidence
 
-**Current admission preparation:** [limited two-window proposal](LIMITED_PILOT_ADMISSION.md),
+**Current adapter/writer result:** [report](LIMITED_ADAPTER_REPORT.md),
+[machine facts](limited_adapter_result.json) and
+[cleanup](../../maintenance/Q121_16_5_LIMITED_ADAPTER_CLEANUP.md).
+91pure/coldcases+9subtestsPASS; original3fixtureFAILs retained. K01/K02typed
+requests sealed, not executed. Source preparation hit its300s guard; six
+source/model cases remain unsealed, not native-admitted. Full32MiB expansion
+allowance charged conservatively, not reported as measured read/CRC success.
+FX-invalidation/output-bound guards remain failclosed. Zero native import/
+account/staging/build/HTTP; no16.6. Next is an approved bounded preparation
+successor, not automatic finance. Current historical pointer bytes are retained.
+
+**Previous admission preparation:** [limited two-window proposal](LIMITED_PILOT_ADMISSION.md),
 [data/lineage](limited_pilot_data_manifest.json),
 [case/task register](limited_pilot_task_manifest.json),
 [source/artifact bindings](limited_pilot_source_bindings.json) and

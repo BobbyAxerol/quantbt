@@ -1,5 +1,13 @@
 # Build And Test Cleanup
 
+Latest Q121-16.5 limited-adapter cold stage:
+[host cleanup](maintenance/Q121_16_5_LIMITED_ADAPTER_CLEANUP.md) checks165hostPIDs
+and5021protectedfiles,0busy/mismatch; removes only two registered pure scratch
+roots, observedfree+3522560B.91cases+9subtestsPASS; original3fixtureFAILs and
+source-preparation timeout stay retained. Two control requests sealed, zero
+native/account/restore. Scratch0, phase nonraw14856192B at cleanup; no data,
+artifact, environment or service deletion. Source preparation stillHELD; no16.6.
+
 ## Scope
 
 Cleanup is a required operational exit gate for every build/test phase, including

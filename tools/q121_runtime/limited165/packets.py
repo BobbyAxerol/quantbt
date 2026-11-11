@@ -1,0 +1,249 @@
+"""Lossless limited-pilot custody and independent, cold spot accounting.
+
+No account or endpoint is imported here. Publication is separate from validation:
+call write_packet even on failure, retain its returned manifest hash, then call
+read_packet/validate_spot. The shared codec's 4 MiB/256-array limits apply; this
+module never trims a buffer to fit. Reserve that full allowance before a call.
+"""
+from __future__ import annotations
+
+from collections.abc import Mapping
+from dataclasses import dataclass
+import io
+import os
+from types import SimpleNamespace
+import traceback
+from uuid import uuid4
+
+import numpy as np
+
+from .. import campaign164_store as store
+from ..cold164.packets import decode_arrays
+from ..pilot164 import packet as codec
+
+SCHEMA = "quantbt.q121165.limited.full_output.v1"
+MANIFEST = "limited-output.json"
+INTENT = "limited-output-intent.json"
+FAILURE = "limited-output-failure.json"
+MAX_BYTES = codec.MAX_RAW
+MAX_HEADER = codec.MAX_HEADER
+MAX_ARRAYS = 256
+RESERVE_BYTES = 2 * MAX_BYTES + 3 * MAX_HEADER
+
+
+def _need(condition, message):
+    store.require(condition, "limited packet: " + message)
+
+
+def _exception(error):
+    if error is None:
+        return None
+    if isinstance(error, Mapping):
+        return dict(error)
+    _need(isinstance(error, BaseException), "exception or explicit exception metadata required")
+    return dict(module=type(error).__module__, type=type(error).__qualname__,
+                message=str(error), args=error.args, traceback="".join(traceback.format_exception(error)),
+                attributes=dict(vars(error)))
+
+
+def _capture(value, arrays, errors, path="result", depth=0):
+    _need(depth <= 24, "output nesting budget exceeded")
+    if isinstance(value, Mapping):
+        _need(all(type(k) is str and not k.startswith("$") for k in value), "plain string keys required")
+        return {k: _capture(v, arrays, errors, path + "." + k, depth + 1) for k, v in value.items()}
+    if type(value) in (list, tuple):
+        return [_capture(v, arrays, errors, path + "[]", depth + 1) for v in value]
+    if type(value) is SimpleNamespace or type(value).__module__.startswith("_quantbt_native"):
+        fields = {}
+        for name in sorted(n for n in dir(value) if not n.startswith("_")):
+            try:
+                member = getattr(value, name)
+                if callable(member):
+                    if name != "risk_summary":
+                        continue
+                    member = member()
+            except Exception as error:
+                index = len(errors)
+                errors.append(dict(path=path + "." + name, exception=_exception(error)))
+                fields[name] = {"$capture_error": index}
+                continue
+            fields[name] = _capture(member, arrays, errors, path + "." + name, depth + 1)
+        _need(fields, "empty output object")
+        return {"$object": fields}
+    return codec._capture(value, arrays, depth)
+
+
+def _publish(root, name, raw):
+    """Fsync bytes before create-only hard-link publication, then fsync the dir."""
+    pending = ".pending-" + uuid4().hex
+    store.write_file(root, pending, raw)
+    with store.directory(root, create=True) as parent:
+        try:
+            os.link(pending, name, src_dir_fd=parent, dst_dir_fd=parent, follow_symlinks=False)
+            os.fsync(parent)
+        finally:
+            os.unlink(pending, dir_fd=parent)
+            os.fsync(parent)
+
+
+def admit_output_bound(*, array_bytes=None, array_count=None, archive_bytes=None,
+                      expanded_archive_bytes=None, header_bytes=None, encoded_bytes=None,
+                      complete_schema=False, reserved_bytes=None):
+    """Pre-call gate over proven upper bounds, not a forecast from source rows.
+
+    Include every getter, nested liquidity/history array and full error/partial
+    output. Unknown/unbounded schemas remain HOLD_OUTPUT_BOUND. reserved_bytes
+    is the caller's inventoried disk allowance, not an allocation by this API.
+    """
+    values = (array_bytes, array_count, archive_bytes, expanded_archive_bytes, header_bytes, encoded_bytes, reserved_bytes)
+    known = complete_schema is True and all(type(v) is int and v >= 0 for v in values)
+    fits = known and (array_count <= MAX_ARRAYS and array_bytes <= MAX_BYTES
+                      and array_bytes <= expanded_archive_bytes <= MAX_BYTES and header_bytes <= MAX_HEADER
+                      and encoded_bytes <= MAX_BYTES
+                      and archive_bytes + header_bytes <= MAX_BYTES
+                      and reserved_bytes >= RESERVE_BYTES)
+    return dict(status="OUTPUT_BOUND_ADMITTED" if fits else "HOLD_OUTPUT_BOUND",
+                complete_output_bound=bool(fits), max_packet_bytes=MAX_BYTES,
+                max_header_bytes=MAX_HEADER, max_arrays=MAX_ARRAYS,
+                required_reserve_bytes=RESERVE_BYTES, native_execution="NOT_AUTHORIZED")
+
+
+def _encode(result, exception):
+    arrays, errors = {}, []
+    native = None if result is None else result.native
+    native_class = None if native is None else type(native).__module__ + "." + type(native).__qualname__
+    history = None if result is None else result.observation_history
+    root = dict(native=_capture(native, arrays, errors, "native"),
+                metadata=_capture(None if result is None else result.metadata, arrays, errors, "metadata"),
+                observation_history=None if history is None else {
+                    "$object": dict(buffers=_capture(history.buffers, arrays, errors, "history.buffers"),
+                                    header=_capture(history.header, arrays, errors, "history.header"))},
+                exception=_capture(_exception(exception), arrays, errors, "exception"),
+                capture_errors=_capture(list(errors), arrays, [], "capture_errors"))
+    header = store.json_bytes(root)
+    _need(len(header) <= MAX_HEADER, "complete output header exceeds budget")
+    specs = {name: dict(dtype=a.dtype.str, shape=list(a.shape),
+                       fortran_order=bool(a.flags.f_contiguous and not a.flags.c_contiguous))
+             for name, a in arrays.items()}
+    payloads = {"header": header}
+    if arrays:
+        with io.BytesIO() as stream:
+            np.savez_compressed(stream, **arrays)
+            payloads["arrays"] = stream.getvalue()
+        decode_arrays(payloads["arrays"], specs)
+    _need(sum(map(len, payloads.values())) <= MAX_BYTES, "full output exceeds budget; no truncation")
+    return payloads, specs, native_class, not errors and native is not None
+
+
+def write_packet(output, result, *, binding, provenance, exception=None):
+    """Seal the writer intent before encoding, then full output before assertions.
+
+    result is the public wrapper (native, metadata, observation_history), or None
+    when no result returned. provenance['kind'] is synthetic_test/actual_native.
+    Caller must separately persist its financial call intent BEFORE calling the
+    engine. This writer never executes it. Capture failure retains intent and a
+    small failure receipt, NOT a claim to complete output. Returns the manifest
+    plus manifest_sha256; pin that hash before cold readback.
+    """
+    output = store.absolute(output)
+    with store.directory(output.parent, create=True) as parent:
+        os.mkdir(output.name, dir_fd=parent)
+        os.fsync(parent)
+    intent_raw = store.json_bytes(dict(schema=SCHEMA + ".intent", status="CAPTURE_INTENT",
+                                      complete_output=False, reserve_bytes=RESERVE_BYTES))
+    _publish(output, INTENT, intent_raw)
+    try:
+        _need(isinstance(binding, Mapping) and isinstance(provenance, Mapping), "binding/provenance required")
+        _need(provenance.get("kind") in ("synthetic_test", "actual_native"), "explicit proof kind required")
+        payloads, specs, native_class, complete = _encode(result, exception)
+        if provenance["kind"] == "actual_native" and native_class is not None:
+            _need(native_class.startswith("_quantbt_native."), "actual proof requires actual native output")
+        refs = store.BlobStore(output / "blobs", max_store_bytes=MAX_BYTES).put_many({
+            role: (raw, "gzip+npz" if role == "arrays" else "gzip") for role, raw in payloads.items()})
+        manifest = dict(schema=SCHEMA, binding=dict(binding), provenance=dict(provenance),
+                        native_class=native_class, arrays=specs, payloads=refs,
+                        intent_sha256=store.digest(intent_raw), complete_output=complete)
+        manifest_raw = store.json_bytes(manifest)
+        _need(len(manifest_raw) <= MAX_HEADER, "complete manifest exceeds budget")
+        _publish(output, MANIFEST, manifest_raw)
+    except BaseException as error:
+        message = str(error).encode("utf-8")
+        failure = dict(schema=SCHEMA + ".failure", status="FAIL_WRITER_CAPTURE", complete_output=False,
+                       future_admission="HOLD_OUTPUT_BOUND", intent_sha256=store.digest(intent_raw),
+                       error_module=type(error).__module__, error_type=type(error).__qualname__,
+                       error_message_sha256=store.digest(message), error_message_bytes=len(message))
+        try:
+            _publish(output, FAILURE, store.json_bytes(failure))
+        except BaseException as receipt_error:
+            error.add_note("Writer failure receipt unavailable: " + type(receipt_error).__name__)
+        raise
+    return dict(manifest, manifest_sha256=store.digest(manifest_raw))
+
+
+@dataclass(frozen=True)
+class ColdPacket:
+    manifest_sha256: str
+    manifest: dict
+    result: SimpleNamespace
+
+
+def read_packet(output, *, manifest_sha256):
+    """Verify a caller-pinned manifest and every full payload before decoding."""
+    raw = store.read_file(output, MANIFEST, MAX_HEADER)
+    _need(store.digest(raw) == manifest_sha256, "manifest hash mismatch")
+    manifest = store.json_object(raw)
+    _need(set(manifest) == {"schema", "binding", "provenance", "native_class", "arrays", "payloads", "intent_sha256", "complete_output"}
+          and manifest["schema"] == SCHEMA and type(manifest["complete_output"]) is bool, "manifest schema mismatch")
+    intent_raw = store.read_file(output, INTENT, MAX_HEADER)
+    _need(store.digest(intent_raw) == manifest["intent_sha256"], "intent hash mismatch")
+    _need(type(manifest["binding"]) is dict and type(manifest["provenance"]) is dict
+          and manifest["provenance"].get("kind") in ("synthetic_test", "actual_native"), "invalid provenance")
+    specs, refs = manifest["arrays"], manifest["payloads"]
+    _need(type(specs) is dict and type(refs) is dict
+          and set(refs) == ({"header", "arrays"} if specs else {"header"}), "payload roster mismatch")
+    payloads, total = {}, 0
+    for role, ref in refs.items():
+        store.validate_ref(ref, role)
+        total += ref["raw_bytes"]
+        _need(total <= MAX_BYTES and ref["encoded_bytes"] <= MAX_BYTES
+              and (role != "header" or ref["raw_bytes"] <= MAX_HEADER), "payload budget exceeded")
+        payloads[role] = store.get_blob(store.absolute(output) / "blobs", ref, role)
+    arrays = decode_arrays(payloads["arrays"], specs) if specs else {}
+    root, seen = store.json_object(payloads["header"]), set()
+    _need(set(root) == {"native", "metadata", "observation_history", "exception", "capture_errors"}
+          and type(root["capture_errors"]) is list
+          and manifest["complete_output"] == (not root["capture_errors"] and root["native"] is not None),
+          "output schema mismatch")
+
+    def unpack(value, depth=0):
+        _need(depth <= 24, "output nesting budget exceeded")
+        if type(value) is dict:
+            if "$array" in value:
+                name = value["$array"]
+                _need(set(value) == {"$array"} and type(name) is str and name in arrays and name not in seen,
+                      "unknown/reused array reference")
+                seen.add(name)
+                return arrays[name]
+            if "$object" in value:
+                _need(set(value) == {"$object"} and type(value["$object"]) is dict, "invalid object tag")
+                return SimpleNamespace(**unpack(value["$object"], depth + 1))
+            if "$capture_error" in value:
+                index = value["$capture_error"]
+                _need(set(value) == {"$capture_error"} and type(index) is int
+                      and 0 <= index < len(root["capture_errors"]), "invalid capture error tag")
+                return value
+            _need(not any(k.startswith("$") for k in value), "unknown output tag")
+            return {k: unpack(v, depth + 1) for k, v in value.items()}
+        if type(value) is list:
+            return [unpack(v, depth + 1) for v in value]
+        return value
+
+    result = SimpleNamespace(**unpack(root))
+    _need(seen == set(arrays), "orphan output arrays")
+    return ColdPacket(manifest_sha256, manifest, result)
+
+
+def validate_spot(packet, *, units, expected_orders):
+    """Compatibility entry point; independent equations live in cold.py."""
+    from .cold import validate_spot as validate
+    return validate(packet, units=units, expected_orders=expected_orders)

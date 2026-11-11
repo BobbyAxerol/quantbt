@@ -2,7 +2,22 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Current result - Q121-16.5 limited two-window pilot admission PREPARED ONLY:**
+**Current result - Q121-16.5 adapter/writer PURE PASS, source preparation HELD:**
+[Report](../docs/upgrades/q121-16-5/LIMITED_ADAPTER_REPORT.md) and
+[machine receipt](../docs/upgrades/q121-16-5/limited_adapter_result.json):91cases
+and9subtests PASS on56namedtests; initial3fixture FAILs retained, corrected only
+the synthetic helper budget. Typed transport/lossless writer/independent cold
+spot equations, prefix/age/group/units/future-mutation guards implemented in
+focused research modules; no production/core/Rust/API/default change. K01/K02
+request seals exist, but source preparation hit300s guard (301.777780elapsed),
+six source cases remain unsealed. Charge423.929914commandseconds including all
+failures and32MiB conservative expansion upper debit, not a measured decodePASS.
+FX invalidation and unknown output bounds failclosed. Host cleanupPASS keeps
+all FAILs/data/artifacts; native import/account/staging/HTTP/build still0.
+Next approval: bounded preparation-performance/custody successor and any extra
+normalized read; no automatic retry, native pilot,16.6,CI/push/release.
+
+**Previous result - Q121-16.5 limited two-window pilot admission PREPARED ONLY:**
 [Frozen proposal](../docs/upgrades/q121-16-5/LIMITED_PILOT_ADMISSION.md),
 [data/lineage](../docs/upgrades/q121-16-5/limited_pilot_data_manifest.json),
 [case/task register](../docs/upgrades/q121-16-5/limited_pilot_task_manifest.json)
@@ -43514,7 +43529,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
 | [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | CLOSED_BOUNDED_CURRENT_CAPABILITY_WITH_OWNER_ACCEPTED_LIMITS / NOT_FULL_GUIDE_PASS / 16.6_AND_16.8_DEPENDENCIES_RETAINED |
-| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | LIMITED_PILOT_ADMISSION_PREPARED / ADAPTER_AND_WRITER_PROOFS_PENDING / NATIVE_REPLAY_NOT_RUN |
+| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | ADAPTER_WRITER_PURE_PASS / SOURCE_PREPARATION_TIMEOUT_HELD / NATIVE_REPLAY_NOT_RUN |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
 | [Q121-16.8](#q121-16-8) |16-W01..W06 | Final-source artifacts, applicable coverage, separately authorized remote gate and handoff | PROPOSED_NOT_STARTED |
@@ -45872,7 +45887,17 @@ admission precedes finance; no full-phase PASS or16.5/CI/publication activation.
 <a id="q121-16-5"></a>
 #### Phase Q121-16.5 - Observed Liquidity, Parent/Package Coverage And Calibratable Costs
 
-**Current admission prepared, not executable:** owner-approved metadata-only
+**Current approved implementation result:**
+[adapter/writer report](../docs/upgrades/q121-16-5/LIMITED_ADAPTER_REPORT.md)
+and [receipt](../docs/upgrades/q121-16-5/limited_adapter_result.json) distinguish
+91pure/coldPASS+9subtests from source-preparation timeout. K01/K02 inputs are
+sealed, not executed; six real-source cases are not sealed/certified. Positive
+FX transport cannot silently retain a deleted BBO: affected descriptors refuse
+typed lowering. Complete native output bounds and fresh execution admission
+stay held. Host cleanup preserves all original failures and artifacts. No core/
+Rust patch, native import/account, new download,16.6orrelease.
+
+**Previous admission prepared, not executable:** owner-approved metadata-only
 preparation of [limited pilot proposal](../docs/upgrades/q121-16-5/LIMITED_PILOT_ADMISSION.md).
 Two original180s cells; global/per-price age250ms and interval500ms,1ms modeled
 arrival/feedback, per-price reconfirmation for unknown initial ages and no
@@ -45901,7 +45926,7 @@ The failed decode and wrapper failures remain unchanged; exact-text recovery
 and raw-prefix byte comparison do not create replay admission. Charged
 decompression 1,765,380,253 bytes <2 GiB; original 224 MiB download, 512 MiB
 raw+scratch, 32 MiB evidence and clock/resource caps remain unchanged.
-**Status:** LIMITED_PILOT_ADMISSION_PREPARED / ADAPTER_AND_WRITER_PROOFS_PENDING / NATIVE_REPLAY_NOT_RUN.
+**Status:** ADAPTER_WRITER_PURE_PASS / SOURCE_PREPARATION_TIMEOUT_HELD / NATIVE_REPLAY_NOT_RUN.
 **Previous completed successor:** owner-approved
 [source/trace admission](../docs/upgrades/q121-16-5/SOURCE_TRACE_ADMISSION.md);
 bounded7GET/130,018bytes resolve official parameter/module schema and actual
@@ -45984,6 +46009,37 @@ firm RFQ/native-spread or venue PM needs its own evidence, not an alias of this 
 actual source windows, model parameters, uncertainty, source/native pins and cleanup.
 **Commit Boundary / Rollback:** separate policy correctness fixes from any
 approved calibration/performance change; retain explicit model/profile versions.
+
+**Adapter/Writer Cold Journal (approved successor, November2026):**
+- Implemented dedicated source/reference/eligibility lowering, existing typed
+  financial envelope construction, fixed probe descriptors, create-only request
+  custody and full-output writer with independent cold spot equations. Source
+  bootstrap ranking retains unknown ages; executable state starts empty. FX
+  causes bind group closure, band updates become effective only when available,
+  no row ordinal becomes a microstep or exchange sequence. No Python matcher.
+- Static review closed before execution; both original native overlay semantics
+  and native per-price/depth constraints remain. Cases whose immediate valuation
+  invalidation cannot be expressed are refused before runnable typed construction.
+  Unknown output size staysHOLD_OUTPUT_BOUND, not an execution-ready prediction.
+- First sealed91case command:88PASS/3FAIL plus9subtests; a synthetic1-USDT-price
+  control's50-USDTbudget exceeded its10-ETHlimit. Preserve original source and
+  failures; change only this helper budget to1USDT. Successor91PASS/9subtests,
+  56namedfunctions; no skips, native imports/account calls or old47test rerun.
+- Preparation persisted K01/K02exact typed request seals, then stopped at300s
+  guard (301.777780elapsed,252567552B sampledownedRSS). No six-source manifest;
+  source CRC/count/slot coverage NOT_CERTIFIED by this attempt. No automatic
+  retry or raised cap.423.929914chargedcommandseconds includes both test runs
+  and timeout. Missing durable expansion meter is charged full32MiB conservatively,
+  cumulative upperdebit1798934685B<2GiB, not a measured read count.
+- Host cleanup checks165PIDs/5021protectedfiles,0busy/mismatch; removes only
+  the two registered pure scratch roots. Observedfree+3522560B, scratch0;
+  artifacts/raw/normalized/source/failedlogs/JUnit/currentenvs stay. Two delegates
+  closed. Core/Rust/API/default unchanged; owner plan hunk excluded from commit.
+- [Report](../docs/upgrades/q121-16-5/LIMITED_ADAPTER_REPORT.md) and
+  [facts](../docs/upgrades/q121-16-5/limited_adapter_result.json) retain OPEN.
+  Next approval is a bounded preparation-performance/custody successor and any
+  extra normalized read; native staging/handshake/pilot still requires its own
+  gate and grant. No16.6/CI/push/release.
 
 **Preparation Journal (11November2026, Asia/Saigon):**
 - Read linked08/09/10/11A-I,37-43/data companion and shared architecture/cleanup
