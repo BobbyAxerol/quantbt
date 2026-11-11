@@ -2,6 +2,27 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
+**Current disposition review - post-U07 coverage reconciled:**
+[Approved metadata-only review](../docs/upgrades/q121-16-4/POST_U07_RECONCILIATION_ADMISSION.md)
+is complete: [report](../docs/upgrades/q121-16-4/POST_U07_COVERAGE_RECONCILIATION.md)
+and [case/tuple matrix](../docs/upgrades/q121-16-4/post_u07_coverage_reconciliation.json).
+U04boundedT58/current-artifact boundary witnesses and U08two-archive chain are
+reusable; U05-U07main branches PASS, distinct behavioral forks still unrun.
+U01/U02/U03/publicmutations/metamorphisms,U09financialcallback/SIGINT andfullU10
+remain missing; U11belongs16.8, broaderU08consumer16.6. Original34case registry
+has5attemptedkeys/29neverattempted; embedded prefixes are not29automatic new
+jobs or independent terminal-report PASS. All63intents stay unchanged.
+First whole-inventory metadataFAIL retained:6research helpers changed since
+qualification; successor binds1241unchanged inputs/21namedPythonfunctions/
+53parametercases/2Rustwitnesses with exact deltas, not current-helper proof.
+D01long-support/broadercomposition andD02through-expiry/3quarterly-cycle scope
+decisions still pending; priorbasis/carryinsufficiency andoption/receiptblocks
+already approved, not requestedagain. Reviewissues0newdomainPASS/finance/test/
+native/build/network anddoesnotwaivegates. Source1267/Rust303/history3355pinned;
+[metadata cleanup](../docs/maintenance/Q121_16_4_POST_U07_RECONCILIATION_CLEANUP.md)
+has0scratch/deletions, bothreviewersclosed. PhaseOPEN/NOT_FULL_GUIDE_PASS;
+no16.5/CI/push/release. TheU07witnessbelowremainsthelatestfinance.
+
 **Latest executed result - one U07 successor (11November2026UTC):**
 **U07_SUCCESSOR_NATIVE_AND_FOUR_PACKET_COLD_PASS / PHASE_OPEN /
 NOT_FULL_GUIDE_PASS**. [Report](../docs/upgrades/q121-16-4/U07_SUCCESSOR_EXECUTION_REPORT.md)
@@ -44084,6 +44105,12 @@ prospective recipe/data admission;16.5/16.6still wait sequentially.
 #### Phase Q121-16.4 - Economic Family Campaigns And Public Alpha Real-Market Acceptance
 
 **Status:** U07_SUCCESSOR_NATIVE_AND_FOUR_PACKET_COLD_PASS / U04_CARRY_PRICE_FEE_NATIVE_QUALIFIED_LOCAL / U08_COLD_CHECKPOINT_CHAIN_QUALIFIED / C1_COLD_AND_PURE_SCOPE_QUALIFIED_LIMITS_RETAINED / REQUIRED_TUPLES_RETAINED / PHASE_OPEN / NOT_FULL_GUIDE_PASS.
+**Current coverage/disposition:** [post-U07 review](../docs/upgrades/q121-16-4/POST_U07_COVERAGE_RECONCILIATION.md)
+complete, no newfinance/test/native/build. U04boundedT58/U08boundedchainreusable;
+U05-U07mainPASSdoesnotclosevariantmatrices. U01-U03/U09/fullU10stillrequire
+specificproof;U11final16.8/broaderAPF16.6dependenciesexplicit. D01/D02owner
+decisionsremainpending;63intents/3355historicalfiles/1267source/303Rustpinskept.
+No wholephasePASS, acceptancewaiveror16.5 followsfromreviewapproval.
 **Current execution result:** [one-case report](../docs/upgrades/q121-16-4/U07_SUCCESSOR_EXECUTION_REPORT.md)
 317purePASS/58new controls; fresh exact-wheel staging/zero-account handshake
 then1native successor/unchanged cold oracle PASS. ActualNAV24/long1/fee1unit,
@@ -45573,6 +45600,34 @@ andplannerNotRequested retained. Other12U07variantsnativeNOT_RUN,29original
 casesunadmitted;D01/D02/remainingU01-U11/phase dispositionneedseparatereview.
 Recommendexisting-witness reconciliationonly next;no newfinanceor16.5.
 NoRust/core/oracle/input/expected/tolerancechange,build/HTTP/CI/push/release.
+**Post-U07 existing-witness reconciliation (owner-approved;11November2026UTC):**
+[Admission](../docs/upgrades/q121-16-4/POST_U07_RECONCILIATION_ADMISSION.md),
+[report](../docs/upgrades/q121-16-4/POST_U07_COVERAGE_RECONCILIATION.md) and
+[machine case/tuple matrix](../docs/upgrades/q121-16-4/post_u07_coverage_reconciliation.json)
+enumerateU01-U11/D01-D02withoutnewfinance,numericaltests,imports,restore/build,
+HTTPorlaterphase. CurrentT58cash19/20boundarytestsbindactualPASSJUnit on
+wheelb9615a85...andunchangedassertions;originalcash19packetFAILremains,not
+rerun/promoted. U05partialrecovery/U06dailyquota/U07successormaincoldPASS and
+U08twoarchivecanonicalchainreused. DistinctU05late/future/invalid,U06capacity/
+quota/minimum/termerror,U07resize/fee-only/future/unavailableforksunrun.
+Original34keys/fiveattempted/29neverattemptedplusseparateU07successorremain
+explicit;sevenstructuralprefixcomparisonsdoNOTcertifyseparateterminalrisk.
+U01publicreceiptmutations/U02real-reciperatecorrection/U03fullpublicunits/
+rename,U09currentfinancialcallback/SIGINT/fullU10first-divergencestillmissing;
+fullU10captureinventoryfirst,nooptimizer/two-yearrerun. U11installedpair16.8,
+broaderAPFconsumer16.6remainowneddependencies,notwaivers. Firstmetadatajoin
+FAILretainedafterfulloldsourceinventorymismatch;sixnamedresearchhelpers
+changed,notproduction/tests. Successorjoins1241unchangedof1247pins andexact
+6before/afterdeltas,21functions/53distinctparametercases/2Rustlogwitnesses;
+retainedexecutions,notnewtests/current-harnessqualification. All1267current
+source/303Rust/3355history/63intentspreserved;0runtime/tool/testsourceedits.
+Bothreadonlyreviewersclosed. [Metadatacleanup](../docs/maintenance/Q121_16_4_POST_U07_RECONCILIATION_CLEANUP.md)
+createsnoscratch/environment,deletesnothing;1MiBnew/128MiBphasecapandreserve
+checked. D01shortactivity/broadercompositionandD02pre-expiry-versus-fullcycle
+needexplicitownerchoice;no-retunebasis/carryandoptions/receiptBLOCKEDalready
+approved. RecommendscopedD01/D02decisionthenonepreparedmissing-contractbundle
+withpuregates;nativecallcount/admissionseparate. PhaseOPEN/NOT_FULL_GUIDE_PASS,
+no16.5/CI/push/merge/release. No missingmandatoryclauseisrelabelledoptional.
 **Goal:** exercise required families as complete researcher-like campaigns,
 not only tiny goldens, with observed market inputs and disclosed model assumptions.
 **Entry / Dependencies:**16.1/16.2;16.3 when a pilot uses WFO; qualified data

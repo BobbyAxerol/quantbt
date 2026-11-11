@@ -7,7 +7,18 @@ failed runs. It is not a financial, empirical, remote or release certificate.
 The [unified plan](../upgrade/implement.md#mandatory-buildtest-cleanup-gate) and
 [workspace rules](../AGENTS.md#build-and-test-cleanup) govern this procedure.
 
-Latest Q121-16.4 one-case U07 successor execution:
+Latest Q121-16.4 post-U07 coverage/disposition reconciliation:
+[Metadata-only exit](maintenance/Q121_16_4_POST_U07_RECONCILIATION_CLEANUP.md)
+protects3355priorphasefiles/1267current source/303Rustpins and63unchangedintents.
+No scratch/staging/environment/finance/test/native/build/network/deletion or
+reclaimed-space claim. First historical full-manifest equalityFAIL retained;
+scoped successor binds1241unchanged pins and lists6research-helper deltas,
+never exempts changed runtime/tests.21namedfunctions/53parametercases and2Rust
+witnesses reused, not rerun;34original/13successor inputs checked as metadata.
+Both read-only reviewers closed. D01/D02/remainingtuples stay open, no16.5/CI/
+push/release. Metadata cap1MiB/wholephase128MiB; final receipt checks custody.
+
+Previous Q121-16.4 one-case U07 successor execution:
 [Host cleanup](maintenance/Q121_16_4_U07_SUCCESSOR_EXECUTION_CLEANUP.md)
 checks159hostPIDs/1267source/3312historical/39currentevidencefiles,0busy/mismatch;
 removes only registered scratch, observedfree+9506816B.317pure/58new controls,

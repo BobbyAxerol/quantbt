@@ -1,0 +1,153 @@
+{
+  "schema": "quantbt.q121164.post_u07_coverage_reconciliation.v1",
+  "date_utc": "2026-11-11",
+  "status": "EXISTING_WITNESS_RECONCILIATION_COMPLETE_OWNER_DECISIONS_PENDING",
+  "phase": "Q121-16.4_OPEN_NOT_FULL_GUIDE_PASS",
+  "admission": "docs/upgrades/q121-16-4/POST_U07_RECONCILIATION_ADMISSION.md",
+  "report": "docs/upgrades/q121-16-4/POST_U07_COVERAGE_RECONCILIATION.md",
+  "evidence_root": ".maturin/q121-16-4/attempt-001/post-u07-reconciliation-01",
+  "new_financial_accounts": 0,
+  "test_suites_executed": 0,
+  "new_model_fits_optimizer_attempts": 0,
+  "native_imports_restores_builds": 0,
+  "http_requests": 0,
+  "financial_intents_before_after": [63, 63],
+  "full_guide_pass": false,
+  "phase_acceptance_or_scope_waiver": "NOT_AUTHORIZED_BY_RECONCILIATION",
+  "later_phase_activated": false,
+  "ci_push_release": false,
+  "source_custody": {
+    "source_entry": ".maturin/q121-16-4/attempt-001/u07-fee-baseline-native-01/entry.json",
+    "source_entry_sha256": "a03f779fe926bbd23b2b50ce3ba28c7153e91d789c20058f8bd26908917ef492",
+    "source_pins": 1267,
+    "rust_pins": 303,
+    "historical_files_at_entry": 3355,
+    "historical_pins_sha256": "dd72f19f0938e2fc14ed30c9a235b6549499de731bf6aee82294bab1aff16b0b",
+    "current_native_wheel_sha256": "b9615a853a8345dc1ce0794e1a940658942fb6af46303a00e01782198b19ae0b",
+    "core_source_native_pair": "1.2.1/0.4.4",
+    "scope": "LOCAL_CPYTHON312_SOURCE_CORE_STAGED_NATIVE_NOT_INSTALLED_PAIR"
+  },
+  "witnesses": {
+    "current_price_risk": {
+      "report": "docs/upgrades/q121-16-4/U04_CARRY_PRICE_FEE_NATIVE_REPORT.md",
+      "receipt": ".maturin/q121-16-4/attempt-001/carry-price-fee-native/commands/native-risk-price-01/receipt.json",
+      "junit": ".maturin/q121-16-4/attempt-001/carry-price-fee-native/commands/native-risk-price-01/junit.xml",
+      "source": "tests/orders_q12108/test_public_risk_prices.py",
+      "nodes": ["test_premium_sell_limit10_band1_to1000_has_exact_admission_boundary[cash19-reject]", "test_premium_sell_limit10_band1_to1000_has_exact_admission_boundary[cash20-admit]"],
+      "source_join": "UNCHANGED_RUNTIME_TEST_AND_CONSUMER_SLICES_SIX_RESEARCH_HELPER_DELTAS_NOT_REQUALIFIED",
+      "role": "CURRENT_ARTIFACT_BOUNDED_T58_ADMISSION_NOT_ORIGINAL_CASH19_PACKET_RERUN"
+    },
+    "current_domain": {
+      "receipt": ".maturin/q121-16-4/attempt-001/carry-price-fee-native/commands/native-domain-regression-01/receipt.json",
+      "junit": ".maturin/q121-16-4/attempt-001/carry-price-fee-native/commands/native-domain-regression-01/junit.xml",
+      "source_join": "UNCHANGED_RUNTIME_TEST_AND_CONSUMER_SLICES_SIX_RESEARCH_HELPER_DELTAS_NOT_REQUALIFIED",
+      "role": "SOURCE_BOUND_FOUNDATIONS_NOT_WHOLE_PUBLIC_RECIPE_TUPLES"
+    },
+    "four_packet_cold": {
+      "report": "docs/upgrades/q121-16-4/U07_SUCCESSOR_EXECUTION_REPORT.md",
+      "receipt": ".maturin/q121-16-4/attempt-001/u07-fee-baseline-native-01/commands/cold-01/receipt.json",
+      "audits": ".maturin/q121-16-4/attempt-001/u07-fee-baseline-native-01/commands/cold-01/cold-audits.json",
+      "audits_sha256": "d010440a15b89eafd6771b2a4c712e13425718feaa1160605c0c05ebb391de8e"
+    },
+    "u07_successor": {
+      "packet": ".maturin/q121-16-4/attempt-001/u07-fee-baseline-native-01/commands/case-01/full-output.json",
+      "packet_sha256": "b08aaffccf2b129f534ec659db26de1eaf01a21fe9d7e530dcbf7f7fb55b9e05",
+      "oracle": ".maturin/q121-16-4/attempt-001/u07-fee-baseline-native-01/commands/case-01/oracle.json",
+      "request_sha256": "7bc2983007d200d7677c4b4904fc4ece830cff879fb9cbb3023aa68104158db3",
+      "role": "ONE_NEW_SUCCESSOR_NOT_ORIGINAL_FEE_GAP_REQUEST"
+    },
+    "u04_u05_u06": {
+      "report": "docs/upgrades/q121-16-4/U04_U07_COMMITTED_RECOVERY_REPORT.md",
+      "packets": [
+        ".maturin/q121-16-4/attempt-001/u04-u07-native-02/commands/case-01/full-output.json",
+        ".maturin/q121-16-4/attempt-001/u04-u07-native-03/commands/case-01/full-output.json",
+        ".maturin/q121-16-4/attempt-001/u04-u07-native-03/commands/case-02/full-output.json"
+      ]
+    },
+    "cold_c1": {"report": "docs/upgrades/q121-16-4/COLD_SUPPLEMENT_REPORT.md", "result": "docs/upgrades/q121-16-4/cold_supplement_result.json"},
+    "u08_chain": {"report": "docs/upgrades/q121-16-4/U08_CHECKPOINT_REPORT.md", "result": "docs/upgrades/q121-16-4/u08_checkpoint_result.json"},
+    "historical_join": {"report": "docs/upgrades/q121-16-4/WITNESS_RECONCILIATION_REPORT.md", "result": "docs/upgrades/q121-16-4/witness_reconciliation.json"},
+    "long_campaigns": {"report": "docs/upgrades/q121-16-4/LONG_CAMPAIGN_REPORT.md"},
+    "stage1": {"report": "docs/upgrades/q121-16-4/STAGE1_BAND_REPORT.md"},
+    "stage2": {"report": "docs/upgrades/q121-16-4/STAGE2_NATIVE_REPORT.md"},
+    "calendar": {"report": "docs/upgrades/q121-16-4/STAGE3_COLD_RECOVERY_REPORT.md", "source_review": "docs/upgrades/q121-16-4/REMAINING_CALENDAR_SOURCE_REVIEW.md"},
+    "shared": {"report": "docs/upgrades/q121-16-4/STAGE3_SHARED_CLOCK_RECOVERY_REPORT.md"}
+  },
+  "tuple_coverage": [
+    {"id": "U01", "status": "FOUNDATIONS_PASS_PUBLIC_MUTATIONS_NOT_RUN", "witnesses": ["current_domain", "cold_c1", "historical_join"], "missing": ["Distribution/rebase/share public actor reward/ratio/availability mutations", "Identical prior decisions/commands/account plus exercised later positive control", "Distribution payout movement without duplicate income"], "next_kind": "SEPARATELY_ADMITTED_TINY_NATIVE_COMPOSITION_SYNTHETIC_ONLY"},
+    {"id": "U02", "status": "FOUNDATIONS_PASS_REAL_RECIPE_RATE_MUTATION_NOT_RUN", "witnesses": ["current_domain", "historical_join"], "missing": ["Short actual-price final funding rate mutation and explicit later correction", "Exact eligible lots/rounding plus full prefix equality"], "next_kind": "SEPARATE_SHORT_RECIPE_ADMISSION_NO_TWO_YEAR_RERUN"},
+    {"id": "U03", "status": "FOUNDATIONS_PASS_FULL_PUBLIC_TRANSFORMS_NOT_RUN", "witnesses": ["current_domain", "cold_c1", "historical_join"], "missing": ["Accepted family/profile rename and denomination whole-trace pairs", "Dimension registry and all-reference mapping", "Adverse/remaining profiles not waived by proposed nine-base tranche"], "next_kind": "TRANSFORM_MANIFEST_AND_PURE_PREFLIGHT_BEFORE_NATIVE"},
+    {"id": "U04", "status": "BOUNDED_T58_ADMISSION_WITNESSES_PASS_ORIGINAL_CASH19_FAIL_RETAINED", "witnesses": ["current_price_risk", "four_packet_cold", "u04_u05_u06"], "missing": [], "limits": ["Exact old cash19 packet not rerun or promoted", "Modeled scenario before expiry, not venue risk/through-expiry lifecycle"], "next_kind": "REUSE_NO_REDUNDANT_FINANCE"},
+    {"id": "U05", "status": "MAIN_PARTIAL_RECOVERY_PASS_REVALUATION_AND_NEGATIVES_NOT_RUN", "witnesses": ["four_packet_cold", "u04_u05_u06", "cold_c1"], "missing": ["Later mark15 and bankrupt/unresolved deficit", "Future/unreceived shock prefix counterfactual", "Missing/stale risk mark branches"], "next_kind": "REUSE_PREFIX_TARGET_DISTINCT_BRANCHES_AFTER_ADMISSION", "limits": ["Declared recovery, not exchange liquidation planner"]},
+    {"id": "U06", "status": "MAIN_QUOTA_GRACE_PASS_COMPOSED_BOUNDARIES_NOT_RUN", "witnesses": ["four_packet_cold", "u04_u05_u06", "current_domain", "cold_c1"], "missing": ["Capacity-one-count, principal19/20/21", "Explicit-zero/minimum composed cases", "Stale/missing/future terms errors"], "unsupported": ["Nonlinear tiers", "Rolling quotas", "Relative per-loan grace"], "next_kind": "REUSE_EXISTING_LAW_TESTS_ADMIT_ONLY_MISSING_COMPOSITIONS"},
+    {"id": "U07", "status": "MAIN_DYNAMIC_SUCCESSOR_PASS_FORK_MATRIX_NOT_RUN", "witnesses": ["four_packet_cold", "u07_successor", "cold_c1"], "missing": ["TOTAL1 resize", "Fee-only second actual fill", "Future profile not active", "Stale/future/missing/venue-exact unavailable profiles"], "next_kind": "SEPARATE_SUCCESSOR_FORK_ADMISSION_NO_MAIN_RERUN", "limits": ["Prefix-terminal reports not executed independently", "Risk execution_integration_pending, planner NotRequested"]},
+    {"id": "U08", "status": "TWO_ARCHIVE_COLD_CANONICAL_CHAIN_PASS_BROADER_DEPENDENCIES_RETAINED", "witnesses": ["u08_chain", "cold_c1"], "missing": ["Genuine economic corrected-vintage chain", "Broader consumer report/export/decision acceptance", "Native external-flow projection not claimed"], "next_kind": "REUSE_SAVED_ACCOUNTS_CONSUMER_16_6_AND_ARTIFACT_16_8", "limits": ["Research retrospective rights, irregular checkpoints, not daily ML/OOS samples"]},
+    {"id": "U09", "status": "FOUNDATIONS_PASS_CURRENT_FINANCIAL_CALLBACK_SIGINT_TUPLES_NOT_RUN", "witnesses": ["current_domain", "historical_join"], "missing": ["Exact-artifact escaped financial callback snapshot ownership", "Supported reset/drop versus explicit unsupported lifecycle rejection", "Literal owned-child SIGINT, partial facts/status and resource release"], "next_kind": "SUPPORTED_API_CONTRACT_AND_CHILD_ADMISSION_SEPARATE_FROM_FINANCE"},
+    {"id": "U10", "status": "LIMITED_COLD_PROJECTION_PASS_FULL_TRACE_NOT_QUALIFIED", "witnesses": ["cold_c1", "historical_join"], "missing": ["Side/mask/price/fee-currency/account/risk first-divergence fields", "Independent full expectation and negative corruption control"], "next_kind": "RICHER_RETAINED_PACKET_INVENTORY_FIRST_TINY_CAPTURE_ONLY_IF_REQUIRED"},
+    {"id": "U11", "status": "PENDING_FINAL_ARTIFACT_Q121_16_8", "witnesses": ["current_domain", "historical_join"], "missing": ["Installed final source-core wheel/sdist-derived wheel/native pair", "Platform matrix and exact dependency-bound reuse"], "next_kind": "DEFER_NAMED_DEPENDENCY_NOT_PHASE16_4_REBUILD"}
+  ],
+  "prepared_case_registry": {
+    "original_manifest": ".maturin/q121-16-4/attempt-001/u04-u07-preparation-01/commands/seal-01/case-manifest.json",
+    "original_manifest_sha256": "b5a7afc5acdb24d6726795cc2876542589b78cb97a0a4f49a55dd711ac8af6cd",
+    "u07_successor_manifest": ".maturin/q121-16-4/attempt-001/u07-fee-baseline-successor-02/commands/seal/sealed/case-manifest.json",
+    "u07_successor_manifest_sha256": "bea380c999654c808638e668cd3da0f85a9f33029f4900858e92bbbcb3b3ec39",
+    "original_cases": 34,
+    "original_attempted_keys": 5,
+    "original_never_attempted_keys": 29,
+    "new_u07_successor_accounts": 1,
+    "native_calls_authorized_by_review": 0,
+    "cases": [
+      {"number": 1, "key": "U04-cash-19", "standalone": "OLD_PACKET_FAIL_RETAINED", "coverage": "CURRENT_PUBLIC_BOUNDARY_REGRESSION_PASS_DIFFERENT_REQUEST", "next": "REUSE_T58_NO_RERUN_REQUIRED_FOR_BOUNDED_CLAIM"},
+      {"number": 2, "key": "U04-cash-20", "standalone": "COMPLETE_SAVED_COLD_PASS", "coverage": "ADMISSION_FILL_AND_FULL_BOUNDED_HISTORY", "next": "REUSE"},
+      {"number": 3, "key": "U05-prefix-before-receipt", "standalone": "NOT_RUN", "coverage": "MAIN_HISTORY_PREFIX_ONLY_NOT_PREFIX_TERMINAL_REPORT", "next": "COLD_SCOPE_BINDING_BEFORE_ANY_NEW_RUN"},
+      {"number": 4, "key": "U05-accepted-before-fill", "standalone": "NOT_RUN", "coverage": "MAIN_HISTORY_PREFIX_ONLY_NOT_PREFIX_TERMINAL_REPORT", "next": "COLD_SCOPE_BINDING_BEFORE_ANY_NEW_RUN"},
+      {"number": 5, "key": "U05-partial-one-lot", "standalone": "COMPLETE_SAVED_COLD_PASS", "coverage": "ACTUAL_PARTIAL_FEE_DEBT_RESERVE_DEFICIT", "next": "REUSE"},
+      {"number": 6, "key": "U05-late-mark-deficit", "standalone": "NOT_RUN", "coverage": "PURE_ONLY", "next": "DISTINCT_NATIVE_BRANCH_ADMISSION"},
+      {"number": 7, "key": "U05-future-shock-prefix", "standalone": "NOT_RUN", "coverage": "PURE_ONLY", "next": "DISTINCT_MUTATION_ADMISSION"},
+      {"number": 8, "key": "U05-missing-risk-mark", "standalone": "NOT_RUN", "coverage": "PURE_ONLY", "next": "DISTINCT_UNAVAILABLE_ADMISSION"},
+      {"number": 9, "key": "U05-stale-risk-mark", "standalone": "NOT_RUN", "coverage": "PURE_ONLY", "next": "DISTINCT_UNAVAILABLE_ADMISSION"},
+      {"number": 10, "key": "U06-quota-grace-daily", "standalone": "COMPLETE_SAVED_COLD_PASS", "coverage": "DAILY_QUOTA_GRACE_0_0_80_COUNTS", "next": "REUSE"},
+      {"number": 11, "key": "U06-grace-prefix", "standalone": "NOT_RUN", "coverage": "MAIN_CARRY_TRACE_ZERO_ACCRUAL_PREFIX_NOT_SEPARATE_REQUEST", "next": "COLD_SCOPE_BINDING_BEFORE_ANY_NEW_RUN"},
+      {"number": 12, "key": "U06-capacity-one-count", "standalone": "NOT_RUN", "coverage": "PURE_ONLY", "next": "DISTINCT_CAPACITY_ADMISSION"},
+      {"number": 13, "key": "U06-principal-19", "standalone": "NOT_RUN", "coverage": "PURE_ONLY", "next": "QUOTA_BOUNDARY_ADMISSION"},
+      {"number": 14, "key": "U06-principal-20", "standalone": "NOT_RUN", "coverage": "PURE_ONLY", "next": "QUOTA_BOUNDARY_ADMISSION"},
+      {"number": 15, "key": "U06-principal-21", "standalone": "NOT_RUN", "coverage": "PURE_ONLY", "next": "QUOTA_BOUNDARY_ADMISSION"},
+      {"number": 16, "key": "U06-explicit-zero", "standalone": "NOT_RUN", "coverage": "CURRENT_ZERO_MINIMUM_LAW_FOUNDATION_NOT_EXACT_COMPOSITION", "next": "BIND_FOUNDATION_BEFORE_ANY_NEW_RUN"},
+      {"number": 17, "key": "U06-positive-minimum", "standalone": "NOT_RUN", "coverage": "CURRENT_ZERO_MINIMUM_LAW_FOUNDATION_NOT_EXACT_COMPOSITION", "next": "BIND_FOUNDATION_BEFORE_ANY_NEW_RUN"},
+      {"number": 18, "key": "U06-minimum-disabled", "standalone": "NOT_RUN", "coverage": "CURRENT_ZERO_MINIMUM_LAW_FOUNDATION_NOT_EXACT_COMPOSITION", "next": "BIND_FOUNDATION_BEFORE_ANY_NEW_RUN"},
+      {"number": 19, "key": "U06-stale-zero", "standalone": "NOT_RUN", "coverage": "PURE_ONLY", "next": "ERROR_AND_PARTIAL_CAPTURE_ADMISSION"},
+      {"number": 20, "key": "U06-missing-terms", "standalone": "NOT_RUN", "coverage": "PURE_ONLY", "next": "ERROR_AND_PARTIAL_CAPTURE_ADMISSION"},
+      {"number": 21, "key": "U06-future-terms", "standalone": "NOT_RUN", "coverage": "PURE_ONLY", "next": "ERROR_AND_PARTIAL_CAPTURE_ADMISSION"},
+      {"number": 22, "key": "U07-working-w", "standalone": "SUCCESSOR_NOT_RUN", "coverage": "SUCCESSOR_MAIN_TRANSITION_NOT_PREFIX_TERMINAL_RISK", "next": "REUSE_TRANSITION_ONLY"},
+      {"number": 23, "key": "U07-joint-x-rejected", "standalone": "SUCCESSOR_NOT_RUN", "coverage": "SUCCESSOR_MAIN_TRANSITION_NOT_PREFIX_TERMINAL_RISK", "next": "REUSE_TRANSITION_ONLY"},
+      {"number": 24, "key": "U07-amend-three-rejected", "standalone": "SUCCESSOR_NOT_RUN", "coverage": "SUCCESSOR_MAIN_TRANSITION_NOT_PREFIX_TERMINAL_RISK", "next": "REUSE_TRANSITION_ONLY"},
+      {"number": 25, "key": "U07-amend-one-resized", "standalone": "SUCCESSOR_NOT_RUN", "coverage": "PURE_ONLY", "next": "DISTINCT_RESIZE_SUCCESSOR_ADMISSION"},
+      {"number": 26, "key": "U07-one-fill", "standalone": "SUCCESSOR_NOT_RUN", "coverage": "SUCCESSOR_MAIN_TRANSITION_NOT_PREFIX_TERMINAL_RISK", "next": "REUSE_TRANSITION_ONLY"},
+      {"number": 27, "key": "U07-profile-no-fee-post", "standalone": "SUCCESSOR_NOT_RUN", "coverage": "SUCCESSOR_MAIN_TRANSITION_NOT_PREFIX_TERMINAL_RISK", "next": "REUSE_TRANSITION_ONLY"},
+      {"number": 28, "key": "U07-main-cancel-remainder", "standalone": "ORIGINAL_INCOMPLETE_NAV_NULL_SUCCESSOR_COMPLETE_COLD_PASS", "coverage": "DISTINCT_FEE_BASELINE_SUCCESSOR_MAIN_ONLY", "next": "REUSE_SUCCESSOR_PRESERVE_ORIGINAL_FAIL"},
+      {"number": 29, "key": "U07-fee-only-fill", "standalone": "SUCCESSOR_NOT_RUN", "coverage": "PURE_ONLY", "next": "DISTINCT_FEE_ONLY_SUCCESSOR_ADMISSION"},
+      {"number": 30, "key": "U07-future-update-not-active", "standalone": "SUCCESSOR_NOT_RUN", "coverage": "PURE_ONLY", "next": "DISTINCT_FUTURE_SUCCESSOR_ADMISSION"},
+      {"number": 31, "key": "U07-unavailable-stale", "standalone": "SUCCESSOR_NOT_RUN", "coverage": "PURE_ONLY", "next": "UNAVAILABLE_SUCCESSOR_ADMISSION"},
+      {"number": 32, "key": "U07-unavailable-future", "standalone": "SUCCESSOR_NOT_RUN", "coverage": "PURE_ONLY", "next": "UNAVAILABLE_SUCCESSOR_ADMISSION"},
+      {"number": 33, "key": "U07-unavailable-missing", "standalone": "SUCCESSOR_NOT_RUN", "coverage": "PURE_ONLY", "next": "UNAVAILABLE_SUCCESSOR_ADMISSION"},
+      {"number": 34, "key": "U07-unavailable-venue-exact", "standalone": "SUCCESSOR_NOT_RUN", "coverage": "PURE_ONLY", "next": "UNAVAILABLE_SUCCESSOR_ADMISSION"}
+    ]
+  },
+  "owner_decisions": [
+    {"id": "D01", "state": "PENDING_OWNER_SCOPE_DECISION", "scope": "Long pair/basket/triangle/cross-venue/shared support and broader carry-plus-pair/basket account composition", "recommended": "Accept existing bounded short/composition evidence with explicit unmet full target, or select named long campaigns", "new_finance_if_full_target": true, "not_a_six_generic_two_year_rerun_order": true},
+    {"id": "D02", "state": "PENDING_OWNER_SCOPE_DECISION", "scope": "Actual through-expiry/roll, historical fixing/publication/receipt/payment clocks and three genuine quarterly cycles", "recommended": "Accept pre-expiry-only certificate and separately approve OWNER_REVIEWED_BLOCKED for unmet target, or admit source/profile feasibility first", "data_and_new_finance_if_full_target": true, "calendar_block_already_accepted": false}
+  ],
+  "already_approved_limits_not_requested_again": [
+    "Basis and financed-carry accounting PASS, eight closed episodes INSUFFICIENT; no retune to force activity",
+    "Actual options/perp and receipt/debt/hedge OWNER_REVIEWED_BLOCKED",
+    "Preserve negative/inactive outcomes and all old FAILs"
+  ],
+  "metadata_join_failure_retained": {
+    "status": "FAIL_RETAINED_METADATA_SOURCE_SCOPE",
+    "reason": "Historical qualification source inventory includes six subsequently changed research helpers; no whole-inventory equality or current-helper qualification claim",
+    "changed_helpers": ["tools/q121_runtime/pilot164/artifact.py", "tools/q121_runtime/pilot164/cleanup.py", "tools/q121_runtime/pilot164/control.py", "tools/q121_runtime/pilot164/forecast.py", "tools/q121_runtime/pilot164/oracle.py", "tools/q121_runtime/pilot164/worker.py"],
+    "production_and_test_drift_allowed": false,
+    "new_finance": 0
+  },
+  "next_approval_recommendation": "Decide D01/D02 scope, then admit preparation/pure gates only for the missing bounded contract bundle; native execution and later phases remain separate"
+}
