@@ -1,0 +1,226 @@
+{
+  "schema": "quantbt.q121165.parent_package_expected_traces.v1",
+  "status": "PREPARED_NOT_EXECUTED_NOT_NATIVE_CONFORMANCE",
+  "source_head": "4ec40a4c5aed89590508d3535dd5c66e112469ea",
+  "scope": {"parent_cells": 12, "composition_cells": 6, "nested_algorithm_package_legs": false, "nonzero_base_fee_protection": "UNSUPPORTED_GUARD_RETAINED", "native_runs_authorized": 0},
+  "conventions": {
+    "clock": "signed integer nanoseconds from synthetic epoch 0; not venue timing measurements",
+    "money": "Decimal strings; Q is quote currency; A/B/C are distinct spot assets; H is a signed linear position in BASE equivalents, not spendable currency",
+    "quanta": {"Q": "1", "A": "1", "B": "1", "C": "1", "H": "0.5"},
+    "price": "Q per asset unit; H fills have zero principal cash exchange, constant mark equal to entry, zero UPL/fees/carry; no derivative margin certification",
+    "opening": "Each case starts with its literal balances, zero debt/interest/claims/payables, no orders, no unsettled cash, no hidden wallets. Ledger values include reservations, not plus reservations.",
+    "order_columns": ["id", "owner", "role", "asset", "side", "requested", "price", "reserve_asset", "reserve_per_unit", "submitted_at"],
+    "fill_columns": ["execution_id", "order_id", "economic_at", "available_at", "received_at", "quantity", "price", "quote_fee"],
+    "state_order_columns": ["id", "known_filled", "known_leaves", "physical_leaves", "cancel_pending", "terminal_unfilled"],
+    "ledger_columns": ["settled", "reference_reserved", "reference_available"],
+    "budget_columns": ["original_target", "known_entry_filled", "known_entry_commitment", "unissued", "terminal_remainder"],
+    "exit_columns": ["known_exit_filled", "known_exit_commitment", "open_inventory", "uncommitted_inventory", "pending_stop_protection"],
+    "risk_columns": ["physical_residual", "actor_known_residual", "projected_if_known_working_filled"],
+    "reserve_limit": "Reference encumbrance at supplied order price/quantity; NOT an assertion that native ledger reserved/available buckets equal these values. Exact native reserve/risk records must be compared separately in a prospective run.",
+    "events": "Orders, fills, rejection/expiry/cancel outcomes and checkpoint scheduling are literal modeled inputs. The validator checks their accounting implications; it does not match orders, schedule callbacks, choose policy actions or manufacture fills.",
+    "fees": "All 18 cells explicitly assume zero fees. This does not activate nonzero base fees or replace separate quote-fee witnesses.",
+    "liquidity": "Only declared accessible synthetic capacity; no replenishment unless stated, no hidden depth, queue, additional impact, stochastic fills or real RFQ access.",
+    "knowledge": "Physical ledger uses economic fill times; known order quantities use received_at. A cancellation releases physical leaves at effective_at, actor leaves only at receipt. Each checkpoint is after the explicitly listed events, not an inferred scheduler phase.",
+    "ids": "Names are fixture-local aliases. Composition command/order ranges are closed, algorithm 2000..2064, package node1 10000..10320, node2 20000..20320. They do not overlap; no external amendment or nested leg is implied."
+  },
+  "sources": {
+    "protection": {"path": "rust/crates/quantbt-engine/src/orders/algorithms_v1/protection.rs", "lines": [201, 381], "sha256": "8d3162ad9a9db4f8b269d2bf6dd44f6ac1befdf1357d0d40ba69d9e2126e2fd1"},
+    "reports": {"path": "rust/crates/quantbt-engine/src/orders/algorithms_v1/reports.rs", "lines": [158, 269], "sha256": "a45c980825b42ad46b3a1e3fb9b0adae72d27304e020190f214e7703b598b413"},
+    "projection": {"path": "rust/crates/quantbt-engine/src/orders/algorithms_v1/state.rs", "lines": [401, 500], "sha256": "04e77e3977ced485d2adf40404e81ce1fc9ce4f4f1bce5f4b3c5bbe8277a23a8"},
+    "execution": {"path": "rust/crates/quantbt-engine/src/orders/algorithms_v1/execution.rs", "lines": [10, 122], "sha256": "4c424dedd5581397251882fc174fde394bbf801b495c4d19b41cc9b7c9f028b2"},
+    "rust_parent": {"path": "rust/crates/quantbt-engine/src/orders/algorithms_v1/tests.rs", "lines": [523, 862], "sha256": "24a192970e432ebca3699fbb779c09dd16d9129d140e1dee515f5f65858af99c"},
+    "public_parent": {"path": "tests/algorithms_q12110/test_q12110_public.py", "lines": [284, 398], "sha256": "c01a6ecae3d9be4bf49800f945848fded533119326a56bd8c75fefc6df4eeeef"},
+    "boundary": {"path": "tests/algorithms_q12110/test_q12110_boundaries.py", "lines": [170, 252], "sha256": "e7cc4ca5f2fd9d35a5a300152af9bc4d034d8c8db29c9980d08afb1af3befd4f"},
+    "hedge": {"path": "rust/crates/quantbt-engine/src/account/carry/orders/packages/hedge.rs", "lines": [68, 179], "sha256": "2762474267a36f3854a728a4b5edd72d0d58fe5087bb9ecf265707602c3ac8f7"},
+    "cancel": {"path": "rust/crates/quantbt-engine/src/account/carry/orders/packages/lifecycle.rs", "lines": [5, 76], "sha256": "53df1d95fac98a691e2cac3ab2e8e774b04dcf96c04f9ee9eeadff9ade6c37f0"},
+    "atomic": {"path": "rust/crates/quantbt-engine/src/account/carry/orders/packages/atomic.rs", "lines": [1, 83], "sha256": "faa63de6c371e2bcabf247339b666a2f231f485cb6002dfdb760a5cd15ee4a87"},
+    "fault": {"path": "rust/crates/quantbt-engine/src/account/carry/orders/packages/atomic_tests.rs", "lines": [103, 274], "sha256": "0261ff790e1b75e8346ad9f0c2022623dadc21d0963dec4fbeb87550401db556"},
+    "namespace": {"path": "src/quantbt/core/_package_compatibility.py", "lines": [5, 37], "sha256": "697e6e8f08ee7220062376a464b4e41080b5cfb3d2d75464d4efe20a65b7ab89"},
+    "public_hedge": {"path": "tests/packages_q12111/test_public_hedge.py", "lines": [18, 75], "sha256": "c925ecc9b0094a96aac1de69c7c982d775a1abf2d082a6a56436e6124a3541a4"},
+    "public_atomic": {"path": "tests/packages_q12111/test_public_atomic.py", "lines": [106, 262], "sha256": "4f51b614c8a35b3ab2c37987699b3a46aaf6461cdac4201fbb9ec30d6c51c6a2"},
+    "sharing_revision": {"path": "tests/packages_q12111/test_public_prefix_and_sharing.py", "lines": [12, 71], "sha256": "fbc28ccea3cac097c2219f6ad7ca255aa4fe4fd6243fa17b5316f23c16b94589"},
+    "oco_contract": {"path": "docs/upgrades/q121-10/oco_bracket_profiles.md", "lines": [8, 33], "sha256": "9afe1625edaf3d8fe56a0714e46ee3c9785b6dcef3f53d67a9cb627977cafecd"},
+    "guide": {"path": "upgrade/QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md", "lines": [6778, 7140], "sha256": "436752f1b60877f24bfe8453b9e99f9abdf34bade345839b4cb7ab3f633955bc"}
+  },
+  "historical_receipts": {
+    "R10P": {"receipt": ".maturin/q121-10/attempt-001/final-public-regression-002/receipt.json", "sha256": "72309b3c05dcbe44e5ca852b43365f142187fec4a5270f4fdb622e72c5e0f747", "named_results": ".maturin/q121-10/attempt-001/final-public-regression-002/junit.xml", "results_sha256": "140bebf2f646206f1cbeded24596c8abea3a24ed117204cbfdb7247dbe6af25a"},
+    "R10R": {"receipt": ".maturin/q121-10/attempt-001/rust-oracles-007/receipt.json", "sha256": "35430bdb88f54306fb6ab4f8be061ceb01f74841263d6075c608f0ebcf392ad2", "named_results": ".maturin/q121-10/attempt-001/rust-oracles-007/command.log", "results_sha256": "cf12c5beb8b8085a9b250a3ceb2637141ae13cc8e92857ebb009b7f97792a7f0"},
+    "R11P": {"receipt": ".maturin/q121-11/attempt-001/public-certified/receipt.json", "sha256": "f38a19344f9914d2431cfa5b0cf0439bd88c4ffd1eebdbf65d521e6386313f25", "named_results": ".maturin/q121-11/attempt-001/public-certified/junit.xml", "results_sha256": "8d75d4916f3c71c2cea1bea7c306c4577a5a0f58c249d8de3961fcf245d78018"},
+    "R11R": {"receipt": ".maturin/q121-11/attempt-001/rust-domain-certified/receipt.json", "sha256": "12e7115e57f4e45f62c73da0e3f62f665a949814ee78f2ab9c102a6eecba105b", "named_results": ".maturin/q121-11/attempt-001/rust-domain-certified/command.log", "results_sha256": "222162f3622c6d370ae20bf3012c8fc86754a0bd00c2a7f5ef4a6807a89001d0"}
+  },
+  "witnesses": {
+    "W01": {"source": "rust_parent", "line": 721, "name": "fully_committed_tp_leaves_stop_waiting_not_fabricated_protection", "receipt": "R10R", "log_line": 149},
+    "W02": {"source": "rust_parent", "line": 674, "name": "fill_oco_partial_tp_then_stop_never_cancels_or_borrows_before_fill", "receipt": "R10R", "log_line": 148},
+    "W03": {"source": "rust_parent", "line": 749, "name": "trigger_oco_rearms_remaining_stop_after_partial_tp_actual_knowledge", "receipt": "R10R", "log_line": 159},
+    "W04": {"source": "public_parent", "line": 284, "name": "test_cancel_pending_old_child_late_fill_does_not_restore_its_target_twice", "receipt": "R10P"},
+    "W05": {"source": "boundary", "line": 216, "name": "test_fill_exactly_at_cancel_effective_boundary_is_not_a_pre_cancel_fill", "receipt": "R10P"},
+    "W06": {"source": "rust_parent", "line": 644, "name": "client_deadline_is_known_incomplete_until_late_terminal_feedback", "receipt": "R10R", "log_line": 142},
+    "W07": {"source": "public_parent", "line": 350, "name": "test_partial_entry_protects_only_three_actual_lots_not_ten_requested[last]", "receipt": "R10P"},
+    "W08": {"source": "public_parent", "line": 364, "name": "test_full_or_cancel_protection_waits_for_partial_parent_cancel_ack", "receipt": "R10P"},
+    "W09": {"source": "rust_parent", "line": 838, "name": "activation_variants_never_protect_unfilled_entry_quantity", "receipt": "R10R"},
+    "W10": {"source": "public_hedge", "line": 59, "name": "test_partial_fill_cancel_pending_and_replacement_never_overhedge", "receipt": "R11P"},
+    "W11": {"source": "public_atomic", "line": 106, "name": "test_matched_portion_keeps_two_three_ratios_and_parent_remainder[modeled_native_spread]", "receipt": "R11P"},
+    "W12": {"source": "public_atomic", "line": 250, "name": "test_sim_atomic_failure_does_not_undo_an_independently_committed_fill", "receipt": "R11P"},
+    "W13": {"source": "sharing_revision", "line": 12, "name": "test_independent_packages_share_one_cash_and_liquidity_authority", "receipt": "R11P"},
+    "W14": {"source": "sharing_revision", "line": 57, "name": "test_received_mandate_revision_keeps_actual_fills_and_original_primary_demand", "receipt": "R11P"},
+    "W15": {"source": "fault", "line": 103, "name": "every_precommit_fault_restores_the_full_fingerprint_except_typed_rejection", "receipt": "R11R", "log_line": 7},
+    "W16": {"source": "fault", "line": 250, "name": "stage_eight_keeps_committed_fills_and_consumption_and_poison_stops_resume", "receipt": "R11R"}
+  },
+  "cases": [
+    {
+      "id": "P01", "group": "parent", "title": "Fill OCO: all ten lots committed to working split TP", "oco": "fill", "locus": "native", "activation": "incremental", "deadline_at": 100,
+      "sources": ["protection", "projection", "oco_contract"], "reuse": ["W01"], "gap": null,
+      "assumptions": "Entry10 at100; LAST120 triggers TP4 at110 and TP6 at120 without executable bids. LAST90 at3 triggers stop95/limit94; no free exit inventory, no trigger-time sibling cancellation. Checkpoint ends before deadline.",
+      "opening": {"Q": "2000", "A": "0"},
+      "orders": [["e","algorithm","entry","A",1,"10","100","Q","100",0],["t1","algorithm","tp","A",-1,"4","110","A","1",2],["t2","algorithm","tp","A",-1,"6","120","A","1",2]],
+      "fills": [["f1","e",1,1,1,"10","100","0"]], "cancels": [],
+      "snapshots": [{"at":3,"orders":[["e","10","0","0",false,"0"],["t1","0","4","4",false,"0"],["t2","0","6","6",false,"0"]],"ledger":{"Q":["1000","0","1000"],"A":["10","10","0"]},"budget":["10","10","0","0","0"],"protection":[true,true],"exit":["0","10","10","0","10"],"state":"Running; stop waiting, not executed protection"}]
+    },
+    {
+      "id":"P02","group":"parent","title":"Fill OCO partial TP, stop fill, pending cancel late TP and replacement","oco":"fill","locus":"native","activation":"incremental","deadline_at":100,
+      "sources":["protection","reports","projection"],"reuse":["W02"],"gap":null,
+      "assumptions":"TP allocation4; fill2 before stop. Free6 become stop at94. Stop fill3 causes TP cancellation; extra TP1 executes at5 before effective6, received6. After cancellation only one released lot can supplement still-working stop3. These are fixture report clocks, not reconstructed historical report timestamps.",
+      "opening":{"Q":"2000","A":"0"},
+      "orders":[["e","algorithm","entry","A",1,"10","100","Q","100",0],["t","algorithm","tp","A",-1,"4","110","A","1",2],["s","algorithm","stop","A",-1,"6","94","A","1",4],["r","algorithm","stop","A",-1,"1","94","A","1",6]],
+      "fills":[["f1","e",1,1,1,"10","100","0"],["f2","t",3,3,3,"2","110","0"],["f3","s",5,5,5,"3","94","0"],["f4","t",5,5,6,"1","110","0"]],
+      "cancels":[{"order":"t","requested_at":5,"effective_at":6,"received_at":6,"outcome":"canceled"}],
+      "snapshots":[
+        {"at":5,"orders":[["e","10","0","0",false,"0"],["t","2","2","1",true,"0"],["s","3","3","3",false,"0"]],"ledger":{"Q":["1612","0","1612"],"A":["4","4","0"]},"budget":["10","10","0","0","0"],"protection":[true,true],"exit":["5","5","5","0","2"],"state":"Running; actor does not yet know final TP lot"},
+        {"at":6,"orders":[["e","10","0","0",false,"0"],["t","3","0","0",false,"1"],["s","3","3","3",false,"0"],["r","0","1","1",false,"0"]],"ledger":{"Q":["1612","0","1612"],"A":["4","4","0"]},"budget":["10","10","0","0","0"],"protection":[true,true],"exit":["6","4","4","0","0"],"state":"Running; four still open, none may be reused"}]
+    },
+    {
+      "id":"P03","group":"parent","title":"Trigger OCO rearmed after partial TP knowledge","oco":"trigger","locus":"native","activation":"incremental","deadline_at":100,
+      "sources":["protection","projection"],"reuse":["W03"],"gap":null,
+      "assumptions":"TP4 triggered at2 and filled2 at3; existing revision rearm permits stop trigger at4. Stop gets only free6, not TP's pending2. Trigger mode requests sibling cancel before any stop fill; cancel effective6.",
+      "opening":{"Q":"2000","A":"0"},
+      "orders":[["e","algorithm","entry","A",1,"10","100","Q","100",0],["t","algorithm","tp","A",-1,"4","110","A","1",2],["s","algorithm","stop","A",-1,"6","94","A","1",4]],
+      "fills":[["f1","e",1,1,1,"10","100","0"],["f2","t",3,3,3,"2","110","0"]],"cancels":[{"order":"t","requested_at":4,"effective_at":6,"received_at":6,"outcome":"canceled"}],
+      "snapshots":[{"at":4,"orders":[["e","10","0","0",false,"0"],["t","2","2","2",true,"0"],["s","0","6","6",false,"0"]],"ledger":{"Q":["1220","0","1220"],"A":["8","8","0"]},"budget":["10","10","0","0","0"],"protection":[true,true],"exit":["2","8","8","0","2"],"state":"Running; protection revision1, OcoTrigger pending"}]
+    },
+    {
+      "id":"P04","group":"parent","title":"Stop place rejected while TP remains working","oco":"fill","locus":"native","activation":"incremental","deadline_at":100,
+      "sources":["protection","reports","projection"],"reuse":["W01","W02"],"gap":"G01",
+      "assumptions":"Entry10, working TP4, free stop6 submitted at4 and business-rejected at5 with zero fill. Snapshot immediately after rejection BEFORE another decide; no assertion of permanent retry suppression or invented fallback.",
+      "opening":{"Q":"2000","A":"0"},"orders":[["e","algorithm","entry","A",1,"10","100","Q","100",0],["t","algorithm","tp","A",-1,"4","110","A","1",2],["s","algorithm","stop","A",-1,"6","94","A","1",4]],"fills":[["f1","e",1,1,1,"10","100","0"]],"cancels":[],
+      "snapshots":[{"at":5,"orders":[["e","10","0","0",false,"0"],["t","0","4","4",false,"0"],["s","0","0","0",false,"6"]],"ledger":{"Q":["1000","0","1000"],"A":["10","4","6"]},"budget":["10","10","0","0","0"],"protection":[true,true],"exit":["0","4","10","6","10"],"state":"Running at report boundary; stop rejected, all10 lack executable stop"}]
+    },
+    {
+      "id":"P05","group":"parent","title":"Stop expires unfilled while TP remains working","oco":"fill","locus":"native","activation":"incremental","deadline_at":100,
+      "sources":["protection","reports","projection"],"reuse":["W02"],"gap":"G02",
+      "assumptions":"Same10/4/6 allocation as P04, but stop was accepted then terminal Expired at5 with zero fill. Snapshot after expiry before next decision; later retry depends on existing action budget, not assumed absent.",
+      "opening":{"Q":"2000","A":"0"},"orders":[["e","algorithm","entry","A",1,"10","100","Q","100",0],["t","algorithm","tp","A",-1,"4","110","A","1",2],["s","algorithm","stop","A",-1,"6","94","A","1",4]],"fills":[["f1","e",1,1,1,"10","100","0"]],"cancels":[],
+      "snapshots":[{"at":5,"orders":[["e","10","0","0",false,"0"],["t","0","4","4",false,"0"],["s","0","0","0",false,"6"]],"ledger":{"Q":["1000","0","1000"],"A":["10","4","6"]},"budget":["10","10","0","0","0"],"protection":[true,true],"exit":["0","4","10","6","10"],"state":"Running at report boundary; expired is not stop-filled"}]
+    },
+    {
+      "id":"P06","group":"parent","title":"Failed sibling cancel preserves TP leaves and stops policy","oco":"fill","locus":"native","activation":"incremental","deadline_at":100,
+      "sources":["reports","protection","projection"],"reuse":["W02"],"gap":"G03",
+      "assumptions":"TP fills2, stop fills3; TP cancel requested5 rejected6, so TP2 still executable. KNOWN_CANCEL_REJECTED stops new discretionary exits; at checkpoint remaining stop3 has correction cancel requested6, effective8. No successful-cancel fiction.",
+      "opening":{"Q":"2000","A":"0"},"orders":[["e","algorithm","entry","A",1,"10","100","Q","100",0],["t","algorithm","tp","A",-1,"4","110","A","1",2],["s","algorithm","stop","A",-1,"6","94","A","1",4]],
+      "fills":[["f1","e",1,1,1,"10","100","0"],["f2","t",3,3,3,"2","110","0"],["f3","s",5,5,5,"3","94","0"]],"cancels":[{"order":"t","requested_at":5,"effective_at":null,"received_at":6,"outcome":"rejected"},{"order":"s","requested_at":6,"effective_at":8,"received_at":8,"outcome":"canceled"}],
+      "snapshots":[{"at":6,"orders":[["e","10","0","0",false,"0"],["t","2","2","2",false,"0"],["s","3","3","3",true,"0"]],"ledger":{"Q":["1502","0","1502"],"A":["5","5","0"]},"budget":["10","10","0","0","0"],"protection":[true,true],"exit":["5","5","5","0","2"],"state":"Incomplete; KNOWN_CANCEL_REJECTED, open obligations5"}]
+    },
+    {
+      "id":"P07","group":"parent","title":"Slice cancel-pending late fill counted once","oco":null,"locus":"client","activation":null,"deadline_at":100,
+      "sources":["public_parent","rust_parent","execution"],"reuse":["W04"],"gap":null,
+      "assumptions":"Five-lot target, child2. Cancel requested12/effective16/received18; late fill14 received16. Replacement2 at18 and final1 at48. Feedback2. Explicit request times are modeled, not an exact replay of old command buffers.",
+      "opening":{"Q":"20000","A":"0"},"orders":[["e1","algorithm","entry","A",1,"2","100","Q","100",1],["e2","algorithm","entry","A",1,"2","100","Q","100",18],["e3","algorithm","entry","A",1,"1","100","Q","100",48]],
+      "fills":[["f1","e1",3,3,5,"1","100","0"],["f2","e1",14,14,16,"1","100","0"],["f3","e2",29,29,31,"2","100","0"],["f4","e3",50,50,52,"1","100","0"]],"cancels":[{"order":"e1","requested_at":12,"effective_at":16,"received_at":18,"outcome":"canceled"}],
+      "snapshots":[
+        {"at":14,"orders":[["e1","1","1","0",true,"0"]],"ledger":{"Q":["19800","0","19800"],"A":["2","0","2"]},"budget":["5","1","1","3","0"],"state":"Running; no replacement while cancel pending"},
+        {"at":18,"orders":[["e1","2","0","0",false,"0"],["e2","0","2","2",false,"0"]],"ledger":{"Q":["19800","200","19600"],"A":["2","0","2"]},"budget":["5","2","2","1","0"],"state":"Running"},
+        {"at":52,"orders":[["e1","2","0","0",false,"0"],["e2","2","0","0",false,"0"],["e3","1","0","0",false,"0"]],"ledger":{"Q":["19500","0","19500"],"A":["5","0","5"]},"budget":["5","5","0","0","0"],"state":"Complete"}]
+    },
+    {
+      "id":"P08","group":"parent","title":"Liquidity at cancel-effective boundary is not a pre-cancel fill","oco":null,"locus":"client","activation":null,"deadline_at":100,
+      "sources":["boundary","execution"],"reuse":["W05"],"gap":null,
+      "assumptions":"Prefix like P07. Second child2 canceled26/effective30/received32. Opportunity30 cannot fill it; later child2 at42 gets1 at50. Remaining demand stays explicit; command schedule illustrative, not old command-buffer equality.",
+      "opening":{"Q":"20000","A":"0"},"orders":[["e1","algorithm","entry","A",1,"2","100","Q","100",1],["e2","algorithm","entry","A",1,"2","100","Q","100",18],["e3","algorithm","entry","A",1,"2","100","Q","100",42]],
+      "fills":[["f1","e1",3,3,5,"1","100","0"],["f2","e1",14,14,16,"1","100","0"],["f3","e3",50,50,52,"1","100","0"]],"cancels":[{"order":"e1","requested_at":12,"effective_at":16,"received_at":18,"outcome":"canceled"},{"order":"e2","requested_at":26,"effective_at":30,"received_at":32,"outcome":"canceled"}],
+      "snapshots":[{"at":32,"orders":[["e1","2","0","0",false,"0"],["e2","0","0","0",false,"2"]],"ledger":{"Q":["19800","0","19800"],"A":["2","0","2"]},"budget":["5","2","0","3","0"],"state":"Running; boundary opportunity produced no execution"},{"at":52,"orders":[["e1","2","0","0",false,"0"],["e2","0","0","0",false,"2"],["e3","1","1","1",false,"0"]],"ledger":{"Q":["19700","100","19600"],"A":["3","0","3"]},"budget":["5","3","1","1","0"],"state":"Running; original completion60%, not100%"}]
+    },
+    {
+      "id":"P09","group":"parent","title":"Client deadline retains commitment until terminal feedback","oco":null,"locus":"client","activation":null,"deadline_at":5,
+      "sources":["execution","projection","rust_parent"],"reuse":["W06"],"gap":null,
+      "assumptions":"Target10, fill2 known at1. Deadline5 sends cancel, effective7, receipt8. Fill1 at6 received8 is lawful before effectiveness; stopped policy does not escalate remainder to market.",
+      "opening":{"Q":"2000","A":"0"},"orders":[["e","algorithm","entry","A",1,"10","100","Q","100",0]],"fills":[["f1","e",1,1,1,"2","100","0"],["f2","e",6,6,8,"1","100","0"]],"cancels":[{"order":"e","requested_at":5,"effective_at":7,"received_at":8,"outcome":"canceled"}],
+      "snapshots":[{"at":6,"orders":[["e","2","8","7",true,"0"]],"ledger":{"Q":["1700","700","1000"],"A":["3","0","3"]},"budget":["10","2","8","0","0"],"state":"Incomplete; deadline, actor commitment8 remains"},{"at":8,"orders":[["e","3","0","0",false,"7"]],"ledger":{"Q":["1700","0","1700"],"A":["3","0","3"]},"budget":["10","3","0","0","7"],"state":"Incomplete; terminal original remainder7"}]
+    },
+    {
+      "id":"P10","group":"parent","title":"Incremental protection waits for received partial entry","oco":"fill","locus":"client","activation":"incremental","deadline_at":20,
+      "sources":["public_parent","projection","protection"],"reuse":["W07"],"gap":null,
+      "assumptions":"Target10, actual3 at3 received5. LAST90 known4 cannot protect unreceived entry; at5 cancel remaining entry7 effective immediately and submit stop3, fills6 received8 at90. Price is modeled market execution, not stop95 guarantee.",
+      "opening":{"Q":"2000","A":"0"},"orders":[["e","algorithm","entry","A",1,"10","100","Q","100",1],["s","algorithm","stop","A",-1,"3","90","A","1",5]],"fills":[["f1","e",3,3,5,"3","100","0"],["f2","s",6,6,8,"3","90","0"]],"cancels":[{"order":"e","requested_at":5,"effective_at":5,"received_at":5,"outcome":"canceled"}],
+      "snapshots":[{"at":4,"orders":[["e","0","10","7",false,"0"]],"ledger":{"Q":["1700","700","1000"],"A":["3","0","3"]},"budget":["10","0","10","0","0"],"protection":[false,false],"exit":["0","0","0","0","0"],"state":"Running; no actor-known eligible entry"},{"at":5,"orders":[["e","3","0","0",false,"7"],["s","0","3","3",false,"0"]],"ledger":{"Q":["1700","0","1700"],"A":["3","3","0"]},"budget":["10","3","0","7","0"],"protection":[true,true],"exit":["0","3","3","0","0"],"state":"Running"},{"at":8,"orders":[["e","3","0","0",false,"7"],["s","3","0","0",false,"0"]],"ledger":{"Q":["1970","0","1970"],"A":["0","0","0"]},"budget":["10","3","0","0","7"],"protection":[true,true],"exit":["3","0","0","0","0"],"state":"Incomplete; entry30%, protected filled portion closed"}]
+    },
+    {
+      "id":"P11","group":"parent","title":"Full-or-cancel activation waits for entry cancel receipt","oco":"fill","locus":"client","activation":"full_or_cancel","deadline_at":20,
+      "sources":["protection","public_parent","rust_parent"],"reuse":["W08","W09"],"gap":null,
+      "assumptions":"Entry3/10 at3 received5; known adverse price4. Cancel6/effective8/receipt10. Only then activate stop3; fill11 received12. Transport clocks intentionally explicit modeled variant, not old run trace equality.",
+      "opening":{"Q":"2000","A":"0"},"orders":[["e","algorithm","entry","A",1,"10","100","Q","100",1],["s","algorithm","stop","A",-1,"3","90","A","1",10]],"fills":[["f1","e",3,3,5,"3","100","0"],["f2","s",11,11,12,"3","90","0"]],"cancels":[{"order":"e","requested_at":6,"effective_at":8,"received_at":10,"outcome":"canceled"}],
+      "snapshots":[{"at":7,"orders":[["e","3","7","7",true,"0"]],"ledger":{"Q":["1700","700","1000"],"A":["3","0","3"]},"budget":["10","3","7","0","0"],"protection":[false,false],"exit":["0","0","3","3","0"],"state":"Running; activation waiting"},{"at":10,"orders":[["e","3","0","0",false,"7"],["s","0","3","3",false,"0"]],"ledger":{"Q":["1700","0","1700"],"A":["3","3","0"]},"budget":["10","3","0","7","0"],"protection":[true,true],"exit":["0","3","3","0","0"],"state":"Running; partial terminal entry activated"},{"at":12,"orders":[["e","3","0","0",false,"7"],["s","3","0","0",false,"0"]],"ledger":{"Q":["1970","0","1970"],"A":["0","0","0"]},"budget":["10","3","0","0","7"],"protection":[true,true],"exit":["3","0","0","0","0"],"state":"Incomplete; original entry remainder7"}]
+    },
+    {
+      "id":"P12","group":"parent","title":"Full-fill-only activation never protects terminal partial entry","oco":"fill","locus":"client","activation":"full_fill","deadline_at":20,
+      "sources":["protection","projection","rust_parent"],"reuse":["W09"],"gap":null,
+      "assumptions":"Same partial entry and cancel as P11; activation requires all original10, so no stop is submitted. At deadline20 explicitly report owned3 unprotected, not auto-liquidated.",
+      "opening":{"Q":"2000","A":"0"},"orders":[["e","algorithm","entry","A",1,"10","100","Q","100",1]],"fills":[["f1","e",3,3,5,"3","100","0"]],"cancels":[{"order":"e","requested_at":6,"effective_at":8,"received_at":10,"outcome":"canceled"}],
+      "snapshots":[{"at":20,"orders":[["e","3","0","0",false,"7"]],"ledger":{"Q":["1700","0","1700"],"A":["3","0","3"]},"budget":["10","3","0","0","7"],"protection":[false,false],"exit":["0","0","3","3","0"],"state":"Incomplete; DEADLINE_INCOMPLETE, owned3 without activated protection"}]
+    },
+    {
+      "id":"C01","group":"composition","title":"Disjoint algorithm/package share accessible depth","oco":null,"locus":"native","activation":null,"deadline_at":90,
+      "sources":["namespace","sharing_revision"],"reuse":["W13"],"gap":"G04",
+      "assumptions":"One account; synthetic persistent ask100 has3 lots at2, no refresh. Algorithm submits/fills2 at3 before package submit4/fill1 at5. Priority fixed by distinct times, not assumed same-frontier arbitration. Package target2 leaves1.",
+      "opening":{"Q":"1000","A":"0"},"orders":[["a","algorithm","entry","A",1,"2","100","Q","100",3],["p","package","entry","A",1,"2","100","Q","100",4]],"fills":[["f1","a",3,3,3,"2","100","0"],["f2","p",5,5,5,"1","100","0"]],"cancels":[],"liquidity":{"A":{"initial":"3","consumed":"3","remaining":"0"}},
+      "snapshots":[{"at":5,"orders":[["a","2","0","0",false,"0"],["p","1","1","1",false,"0"]],"ledger":{"Q":["700","100","600"],"A":["3","0","3"]},"budget":["2","2","0","0","0"],"state":"Algorithm quantity complete; package1/2 remains working, lifecycle not complete"}]
+    },
+    {
+      "id":"C02","group":"composition","title":"Disjoint package cannot spend algorithm's reference reserve","oco":null,"locus":"native","activation":null,"deadline_at":90,
+      "sources":["namespace","sharing_revision"],"reuse":["W13"],"gap":"G05",
+      "assumptions":"Q600; resting algorithm buy2 at100 encumbers200. Proposed independent package FOK5 at100 requires500 but reference available400; modeled business rejection at5. No native rejection code or exact native reserve-bucket claim; proposed FOK has zero executions.",
+      "opening":{"Q":"600","A":"0"},"orders":[["a","algorithm","entry","A",1,"2","100","Q","100",3],["p","package","entry","A",1,"5","100","Q","100",4]],"fills":[],"cancels":[],
+      "snapshots":[{"at":5,"orders":[["a","0","2","2",false,"0"],["p","0","0","0",false,"5"]],"ledger":{"Q":["600","200","400"],"A":["0","0","0"]},"budget":["2","0","2","0","0"],"state":"Algorithm working2; package rejected5; no ghost fill or free reserve release"}]
+    },
+    {
+      "id":"C03","group":"composition","title":"Failed simulated package transaction preserves prior algorithm fill","oco":null,"locus":"native","activation":null,"deadline_at":90,
+      "sources":["atomic","fault","public_atomic","namespace"],"reuse":["W12","W15","W16"],"gap":"G06",
+      "assumptions":"Algorithm buys1 A at10 at3. At10 proposed sim-account-atomic package +2A/-3B cannot source third B lot (accessible B depth2). No package legs commit, no fees/events/depletion survive. Independent A fill and consumed1 stay. Not venue atomicity or durable-writer proof.",
+      "opening":{"Q":"1000","A":"0","B":"100"},"orders":[["a","algorithm","entry","A",1,"1","10","Q","10",3]],"fills":[["f1","a",3,3,3,"1","10","0"]],"cancels":[],"liquidity":{"A":{"initial":"3","consumed":"1","remaining":"2"},"B":{"initial":"2","consumed":"0","remaining":"2"}},
+      "snapshots":[{"at":10,"orders":[["a","1","0","0",false,"0"]],"ledger":{"Q":["990","0","990"],"A":["1","0","1"],"B":["100","0","100"]},"budget":["1","1","0","0","0"],"state":"Algorithm fill committed; package matched0/1, rejected, no rollback of independent fill"}]
+    },
+    {
+      "id":"C04","group":"composition","title":"Disjoint algorithm and modeled matched-partial package retain parent remainder","oco":null,"locus":"native","activation":null,"deadline_at":90,
+      "sources":["atomic","public_atomic","namespace"],"reuse":["W11"],"gap":"G07",
+      "assumptions":"Algorithm buys1 A at10 at3. Separate firm MODELED quote available5, valid[5,80), account0/package1/revision1, ratios+2A/-3B, prices10/8, signed net -4 Q/unit, capacity2, target5, parent_fok=false. Match2 at10: +4A/-6B. No later quote capacity, no parent cancellation/replacement API invented.",
+      "opening":{"Q":"1000","A":"0","B":"100"},"orders":[["a","algorithm","entry","A",1,"1","10","Q","10",3],["p1","package","entry","A",1,"4","10","Q","10",10],["p2","package","entry","B",-1,"6","8","B","1",10]],"fills":[["f1","a",3,3,3,"1","10","0"],["f2","p1",10,10,10,"4","10","0"],["f3","p2",10,10,10,"6","8","0"]],"cancels":[],"matched":{"target":"5","actual":"2","remaining":"3","ratios":{"A":"2","B":"-3"},"completion":"0.4"},
+      "snapshots":[{"at":20,"orders":[["a","1","0","0",false,"0"],["p1","4","0","0",false,"0"],["p2","6","0","0",false,"0"]],"ledger":{"Q":["998","0","998"],"A":["5","0","5"],"B":["94","0","94"]},"budget":["1","1","0","0","0"],"state":"Algorithm complete; matched2/5, package lifecycle incomplete; ATM-10 replacement unproven"}]
+    },
+    {
+      "id":"C05","group":"composition","title":"Disjoint algorithm plus actual partial package hedge/cancel race","oco":null,"locus":"client","activation":null,"deadline_at":90,
+      "sources":["hedge","cancel","public_hedge","namespace"],"reuse":["W10"],"gap":"G08",
+      "assumptions":"Algorithm buys1 C at10 at3; C factor sensitivity0. Package primary target10 A, actual3 at10 received12. Hedge signed H target-3; sell3 submitted12, fills2 at16 received18, .5 at22 received24. Cancel20/effective24/receipt26; replacement sell.5 submitted26 fills28 received30. H exposure_per_unit1, tolerance0, constant factor valid throughout[0,30]. Gross margin/solvency must be separately validated; no futures premium cash. Historical test uses 0.0001 lots; this fixture uses explicit0.5 H lattice, not byte-identical request.",
+      "opening":{"Q":"1000","A":"0","C":"0","H":"0"},"orders":[["a","algorithm","entry","C",1,"1","10","Q","10",3],["p","package","entry","A",1,"10","10","Q","10",2],["h1","package","hedge","H",-1,"3","10",null,"0",12],["h2","package","hedge","H",-1,"0.5","10",null,"0",26]],
+      "fills":[["f1","a",3,3,3,"1","10","0"],["f2","p",10,10,12,"3","10","0"],["f3","h1",16,16,18,"2","10","0"],["f4","h1",22,22,24,"0.5","10","0"],["f5","h2",28,28,30,"0.5","10","0"]],"cancels":[{"order":"h1","requested_at":20,"effective_at":24,"received_at":26,"outcome":"canceled"}],"factor_assets":["A","H"],"risk_target":"0","residual_intervals":[[10,16,"3"],[16,22,"1"],[22,28,"0.5"]],"absolute_residual_seconds":"0.000000027",
+      "snapshots":[{"at":23,"orders":[["a","1","0","0",false,"0"],["p","3","7","7",false,"0"],["h1","2","1","0.5",true,"0"]],"ledger":{"Q":["960","70","890"],"A":["3","0","3"],"C":["1","0","1"],"H":["-2.5","0","-2.5"]},"budget":["1","1","0","0","0"],"risk":["0.5","1","0"],"state":"Package primary30%; actual residual.5 remains despite projected0"},{"at":30,"orders":[["a","1","0","0",false,"0"],["p","3","7","7",false,"0"],["h1","2.5","0","0",false,"0.5"],["h2","0.5","0","0",false,"0"]],"ledger":{"Q":["960","70","890"],"A":["3","0","3"],"C":["1","0","1"],"H":["-3","0","-3"]},"budget":["1","1","0","0","0"],"risk":["0","0","0"],"state":"Actual filled portion hedged; original primary still3/10 and working7, not package complete"}]
+    },
+    {
+      "id":"C06","group":"composition","title":"Mandate change cannot reuse opposite cancel-pending hedge","oco":null,"locus":"client","activation":null,"deadline_at":90,
+      "sources":["hedge","cancel","sharing_revision","namespace"],"reuse":["W10","W14"],"gap":"G09",
+      "assumptions":"Same independent C and partial A/H state as C05. Mandate revision2 target+2 BASE becomes available/received20; original primary demand remains10. Old sell commitment1 is excessive/opposite and canceled, late sell.5 at22 remains real. Only after receipt26 may buy1.5 restore actual exposure2. Literal obligation arithmetic, not proof of automatic reversal, old protection teardown, cost-basis reopen, or all LEG-11 workflows. No nested algorithm leg.",
+      "opening":{"Q":"1000","A":"0","C":"0","H":"0"},"orders":[["a","algorithm","entry","C",1,"1","10","Q","10",3],["p","package","entry","A",1,"10","10","Q","10",2],["h1","package","hedge","H",-1,"3","10",null,"0",12],["h2","package","hedge","H",1,"1.5","10",null,"0",26]],
+      "fills":[["f1","a",3,3,3,"1","10","0"],["f2","p",10,10,12,"3","10","0"],["f3","h1",16,16,18,"2","10","0"],["f4","h1",22,22,24,"0.5","10","0"],["f5","h2",28,28,30,"1.5","10","0"]],"cancels":[{"order":"h1","requested_at":20,"effective_at":24,"received_at":26,"outcome":"canceled"}],"factor_assets":["A","H"],"risk_target":"2",
+      "snapshots":[{"at":20,"orders":[["a","1","0","0",false,"0"],["p","3","7","7",false,"0"],["h1","2","1","1",true,"0"]],"ledger":{"Q":["960","70","890"],"A":["3","0","3"],"C":["1","0","1"],"H":["-2","0","-2"]},"budget":["1","1","0","0","0"],"risk":["-1","-1","-2"],"state":"Mandate2 known; cancel old sell before positive replacement"},{"at":26,"orders":[["a","1","0","0",false,"0"],["p","3","7","7",false,"0"],["h1","2.5","0","0",false,"0.5"],["h2","0","1.5","1.5",false,"0"]],"ledger":{"Q":["960","70","890"],"A":["3","0","3"],"C":["1","0","1"],"H":["-2.5","0","-2.5"]},"budget":["1","1","0","0","0"],"risk":["-1.5","-1.5","0"],"state":"Projected target is not actual fill; outstanding buy1.5"},{"at":30,"orders":[["a","1","0","0",false,"0"],["p","3","7","7",false,"0"],["h1","2.5","0","0",false,"0.5"],["h2","1.5","0","0",false,"0"]],"ledger":{"Q":["960","70","890"],"A":["3","0","3"],"C":["1","0","1"],"H":["-1","0","-1"]},"budget":["1","1","0","0","0"],"risk":["0","0","0"],"state":"Target+2 met for current actual holdings only; primary demand/lifecycle incomplete"}]
+    }
+  ],
+  "prospective_missing_witnesses": [
+    {"id":"G01","cells":["P04"],"missing":"Combined working-TP plus stop-place rejection, direct order/account/known traces","native_requests":null},
+    {"id":"G02","cells":["P05"],"missing":"Combined working-TP plus stop expiry and bounded next-decision behavior","native_requests":null},
+    {"id":"G03","cells":["P06"],"missing":"Rejected OCO sibling cancel preserving commitments and KNOWN_CANCEL_REJECTED","native_requests":null},
+    {"id":"G04","cells":["C01"],"missing":"Algorithm and package in ONE account/session sharing accessible depth","native_requests":null},
+    {"id":"G05","cells":["C02"],"missing":"Algorithm and package in ONE account/session sharing actual cash/reservations","native_requests":null},
+    {"id":"G06","cells":["C03"],"missing":"Algorithm-owned committed fill survives package precommit rejection; historical independent order is not algorithm ownership","native_requests":null},
+    {"id":"G07","cells":["C04"],"missing":"Algorithm coexistence with matched partial; direct parent cancel/replacement ATM-10 remains a separate contract/source feasibility obligation, not an invented trace","native_requests":null},
+    {"id":"G08","cells":["C05"],"missing":"Disjoint algorithm plus package partial/cancel/late-fill residual trace","native_requests":null},
+    {"id":"G09","cells":["C06"],"missing":"Disjoint algorithm plus mandate change while opposite hedge pending; full reversal/protection teardown LEG-11 not certified by this arithmetic","native_requests":null}
+  ],
+  "run_reconciliation": {"reused_parent_cells":["P01","P02","P03","P07","P08","P09","P10","P11","P12"],"missing_direct_cell_tuples":9,"new_native_proof":false,"automatic_eighteen_run_allowance":false,"approved_native_request_count":0,"smallest_new_native_request_count":null,"reason":"Nine missing direct tuples are proof obligations, not nine account grants. Shared request feasibility, matched-partial control ingress, exact current-source pins, lossless writer/risk/reserve oracles and admission decide request count. Existing Rust policy witnesses are not new financial proof; changed-clock/lattice fixtures are not historical request replay."}
+}

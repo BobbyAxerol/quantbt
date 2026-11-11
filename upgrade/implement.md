@@ -2,7 +2,26 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Current result - Q121-16.5 cold/preflight and catalog stage complete:**
+**Current result - Q121-16.5 source/expected-trace preparation complete:**
+[Admission](../docs/upgrades/q121-16-5/SOURCE_TRACE_ADMISSION.md) implements the
+approved source/trace proposal, not archive/native/pilot authority. Seven new
+metadataGETs/130,018bytes all complete; official SDK/schema and actual ETH-USDT
+book400/book5000/trades catalog access verified for the fixed dates. File sizes,
+bucket clocks and unresolved replay gates are explicit in the
+[source admission](../docs/upgrades/q121-16-5/L2_SOURCE_ADMISSION_REPORT.md).
+All six scoring cells remain CATALOG_PRESENT_REPLAY_NOT_ADMITTED; no archive
+was downloaded.18literal cases/30checkpoints and19independent arithmetic tests
+PASS; final15harness tests PASS,0skip/core/native import.16historical named
+witnesses/25source-and-receipt pins reconcile without account rerun.9missing
+direct tuples are not9automatic runs. Current
+[stage report](../docs/upgrades/q121-16-5/SOURCE_TRACE_REPORT.md) separates those
+claims. Hostcleanup161PIDs/4,837protected paths,0busy/hash mismatch, onlyregistered
+scratchremoved; observedfree+323,584bytes, retained2,670,592bytesatcleanup<8MiB.
+Guarded12.532seconds, peak62.03MiB. Nextapproval: boundedone-dayarchive/decode
+admission only, notnativepilots. Phase16.5remainsOPEN; no16.6, financial/default
+activation,CI,push orrelease.
+
+**Previous result - Q121-16.5 cold/preflight and catalog stage complete:**
 [Report](../docs/upgrades/q121-16-5/COLD_CATALOG_REPORT.md) and
 [machine result](../docs/upgrades/q121-16-5/cold_catalog_result.json):24cold
 cases and8separate harness tests PASS, exact three-phase execution/no skips;
@@ -43452,7 +43471,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
 | [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | CLOSED_BOUNDED_CURRENT_CAPABILITY_WITH_OWNER_ACCEPTED_LIMITS / NOT_FULL_GUIDE_PASS / 16.6_AND_16.8_DEPENDENCIES_RETAINED |
-| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | COLD_24_AND_HARNESS_8_PASS / CATALOG_PROBED_NOT_DATA_ADMITTED / PILOT_NOT_ADMITTED |
+| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | EXPECTED_TRACES_AND_34_PURE_TESTS_PASS / CATALOG_SCHEMA_ACCESS_VERIFIED / REPLAY_AND_PILOT_NOT_ADMITTED |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
 | [Q121-16.8](#q121-16-8) |16-W01..W06 | Final-source artifacts, applicable coverage, separately authorized remote gate and handoff | PROPOSED_NOT_STARTED |
@@ -45810,8 +45829,17 @@ admission precedes finance; no full-phase PASS or16.5/CI/publication activation.
 <a id="q121-16-5"></a>
 #### Phase Q121-16.5 - Observed Liquidity, Parent/Package Coverage And Calibratable Costs
 
-**Status:** COLD_24_AND_HARNESS_8_PASS / CATALOG_PROBED_NOT_DATA_ADMITTED / PILOT_NOT_ADMITTED.
-**Current executed result:** [report](../docs/upgrades/q121-16-5/COLD_CATALOG_REPORT.md)
+**Status:** EXPECTED_TRACES_AND_34_PURE_TESTS_PASS / CATALOG_SCHEMA_ACCESS_VERIFIED / REPLAY_AND_PILOT_NOT_ADMITTED.
+**Current completed successor:** owner-approved
+[source/trace admission](../docs/upgrades/q121-16-5/SOURCE_TRACE_ADMISSION.md);
+bounded7GET/130,018bytes resolve official parameter/module schema and actual
+ETH-USDTcatalog access, not replay completeness. All6fixed windows remain
+NOT_ADMITTED;18parent/package literals/30checkpoints,19arithmetic and15final
+harness testsPASS.16namedhistoricalwitnesses/25pinsreconcile;9directtuplesstill
+needexecution,notanaccountgrant. HostcleanupPASS; noarchive/native/financialrun.
+See [source report](../docs/upgrades/q121-16-5/L2_SOURCE_ADMISSION_REPORT.md)
+and [stage report](../docs/upgrades/q121-16-5/SOURCE_TRACE_REPORT.md).
+**Previous executed result:** [report](../docs/upgrades/q121-16-5/COLD_CATALOG_REPORT.md)
 and [machine successor](../docs/upgrades/q121-16-5/cold_catalog_result.json)
 bind24singleton cold PASS/8harness PASS, exact source/import/phase reports,
 12HTTP requests/872,021bytes,10complete and2capped documents. No new source
@@ -45943,6 +45971,45 @@ approved calibration/performance change; retain explicit model/profile versions.
   stays owner-pending. Prepare actualL2catalog/pack and literal parent/package
   traces before acquisition/staging/pilots; do not rerun the32passed cold cases
   without source invalidation or convert data/target gaps into runtimePASS.
+
+**Executed Source/Trace Journal (11November2026, UTC):**
+- [Owner-approved admission](../docs/upgrades/q121-16-5/SOURCE_TRACE_ADMISSION.md)
+  precedes metadata/native-free work; exact primary roster and conditional
+  derived-schema seal before7GETs. All7complete,130,018bytes,0retry/redirect/
+  archive/credentials; old12requests and capped docs remain historical.
+- Official SDK GET/parameter binding and official module enums establish
+  actualETH-USDT/SPOT400/5000book andtrade catalog access. Returnedcompressed
+  displaytotals532.16/180.40/13.09MB are notexactbytes/cadence/completeness.
+  TradebucketdateTs usesprevious16:00UTC;6fixed180swindows remainNOT_ADMITTED.
+  [Source requirements](../docs/upgrades/q121-16-5/L2_SOURCE_ADMISSION_REPORT.md)
+  and [machine inventory](../docs/upgrades/q121-16-5/source_l2_admission.json)
+  identify bootstrap/clock/sequence/depth/historicalrules gaps before acquisition.
+- [18literaltraces](../docs/upgrades/q121-16-5/parent_package_expected_traces.json)
+  and [witness disposition](../docs/upgrades/q121-16-5/PARENT_PACKAGE_EXPECTED_TRACES.md)
+  distinguish physical/known/projected state and reference encumbrance. Current
+  native buckets/risk/writer outputs are not certified by supplied arithmetic.
+  Fill/TriggerOCO,basefeeguard,nonnestednamespaces andexplicitremainder retained.
+  Nineparentobligationsreusecomponents;3parentfailure+6mixedcompositiontuples
+  needdirectproof. Matchedreplacement/fullreversal limitsstayexplicit.
+-19literal/15finalharness testsPASS,0failure/error/skip/core/nativeimport.
+  Prior8/13harness runsretained;55methodexecutionsare34currentuniquetests,
+  not55newnativecases. No24+8oldcolddomainrerun.16namedoldJUnit/Rustwitnesses
+  and25source/historypinsPASSwithoutnativeexecution. All7savedresponsesand
+  3querybindingscold-validatedunderfinalharnesswithoutHTTP.
+- Review-hardeningretainsoldsourcebytes andentry1/2/3: exactschemahashes,
+  GET/route/params,blank/duplicatequerydenial,failed-probestatus andmandatory
+  hash-pinnedwhole-new-fileinventory. No productioncore/Rust/API/defaultchanges.
+  Guardedcommand12.531594s plusconservative60spreparationoverhead<600s;
+  metadata5.668748s<300s,peak65,044,480bytes<512MiB. Notaspeedupbenchmark.
+- [Hostcleanup](../docs/maintenance/Q121_16_5_SOURCE_TRACE_CLEANUP.md):161PIDs,
+  4,837protectedpaths,0busy/mismatch; removesonlyregistered311,296Bscratch,
+  observedfree+323,584B,12,823,396,352Bfree;retained2,670,592Bbeforefinaldocs.
+  Allfailures/source/artifacts/publicdata/envskept;2delegatesclosed.
+- [Finalreport](../docs/upgrades/q121-16-5/SOURCE_TRACE_REPORT.md) and
+  [machinesuccessor](../docs/upgrades/q121-16-5/source_trace_result.json)
+  reconcile5manifestdispositionswithoutrewritinghistoricalreceipts. Nextapproval
+  isboundedone-dayacquisition/decode;0newnative/pilotallowance,phaseOPEN,
+  no16.6/CI/push/release. Unrelatedownerplanhunkstaysunstaged.
 
 <a id="q121-16-6"></a>
 #### Phase Q121-16.6 - APF Real Archives, Marginal Economics And Researcher Output Acceptance

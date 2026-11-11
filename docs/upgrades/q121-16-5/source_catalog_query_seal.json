@@ -1,0 +1,74 @@
+{
+  "function_lines": [
+    127,
+    139
+  ],
+  "intent": "read-only catalog access/schema/size probe, not decoded dataset admission",
+  "objects": [
+    {
+      "id": "catalog-book400",
+      "maximum_bytes": 262144,
+      "query": {
+        "begin": "1793750400000",
+        "dateAggrType": "daily",
+        "end": "1794009599999",
+        "instIdList": "ETH-USDT",
+        "instType": "SPOT",
+        "module": "4"
+      },
+      "url": "https://www.okx.com/api/v5/public/market-data-history?module=4&instType=SPOT&dateAggrType=daily&begin=1793750400000&end=1794009599999&instIdList=ETH-USDT"
+    },
+    {
+      "id": "catalog-book5000",
+      "maximum_bytes": 262144,
+      "query": {
+        "begin": "1793750400000",
+        "dateAggrType": "daily",
+        "end": "1794009599999",
+        "instIdList": "ETH-USDT",
+        "instType": "SPOT",
+        "module": "5"
+      },
+      "url": "https://www.okx.com/api/v5/public/market-data-history?module=5&instType=SPOT&dateAggrType=daily&begin=1793750400000&end=1794009599999&instIdList=ETH-USDT"
+    },
+    {
+      "id": "catalog-trades",
+      "maximum_bytes": 262144,
+      "query": {
+        "begin": "1793750400000",
+        "dateAggrType": "daily",
+        "end": "1794009599999",
+        "instIdList": "ETH-USDT",
+        "instType": "SPOT",
+        "module": "1"
+      },
+      "url": "https://www.okx.com/api/v5/public/market-data-history?module=1&instType=SPOT&dateAggrType=daily&begin=1793750400000&end=1794009599999&instIdList=ETH-USDT"
+    }
+  ],
+  "parameters": [
+    "module",
+    "instType",
+    "dateAggrType",
+    "begin",
+    "end",
+    "instIdList",
+    "instFamilyList"
+  ],
+  "schema": "quantbt.q121165.derived_catalog_seal.v1",
+  "schema_witness": {
+    "official-history-script.body": "a272be8edd5608e96bea0e794006bede272f4aef832feaf2b7d92e335d52bce1",
+    "sdk-project-metadata.body": "252a437d864296fb018ad60b17f1b994859b15d3d307506caa1bd619b82580c8",
+    "sdk-public-source.body": "4a48870370225e13c78d9e0e2bf93b632017e80e62de06c45990e4e6cc226c71",
+    "sdk-route-constants.body": "ebda06be09115217ff35f8c00275d969bcd927622e2ff9150d1e0c289d43e38d"
+  },
+  "sdk_code_executed": false,
+  "unknowns": [
+    "server validation of instIdList single-instrument serialization",
+    "response file timezone and exact clocks",
+    "file bytes and completeness"
+  ],
+  "utc_interval": [
+    "2026-11-04T00:00:00Z",
+    "2026-11-06T23:59:59.999Z"
+  ]
+}
