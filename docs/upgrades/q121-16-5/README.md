@@ -1,6 +1,19 @@
 # Q121-16.5 Current Evidence
 
-**Current contract qualification:** [row-order report](ROW_ORDER_REPORT.md),
+**Current admission preparation:** [limited two-window proposal](LIMITED_PILOT_ADMISSION.md),
+[data/lineage](limited_pilot_data_manifest.json),
+[case/task register](limited_pilot_task_manifest.json),
+[source/artifact bindings](limited_pilot_source_bindings.json) and
+[preparation receipt](limited_pilot_preparation_receipt.json).
+Freshness/rules/bootstrap/consumption and proposed budgets are fixed;2controls
+and6source/model runs are NOT_RUN, not an execution grant. Unknown noon level
+ages cannot be refreshed by injecting the derived state as a new snapshot.
+No tests/native/restore/account, new download/decode or16.6. Next is adapter/
+writer and independent pure/cold proof before separate execution admission.
+[Metadata-only cleanup](../../maintenance/Q121_16_5_LIMITED_PILOT_PREPARATION_CLEANUP.md)
+preserves all original raw/source/receipts and creates no scratch.
+
+**Previous contract qualification:** [row-order report](ROW_ORDER_REPORT.md),
 [frozen semantics](ROW_ORDER_CONTRACT.md), [machine result](row_order_result.json)
 and [terminal custody](row_order_terminal.json). 47 pure tests PASS;
 existing source metadata reconciled without archive decode or native execution.

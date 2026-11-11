@@ -1,0 +1,173 @@
+{
+  "archive_files": [
+    {
+      "bytes": 183548656,
+      "path": ".maturin/q121-16-5/attempt-001/one-day-source-01/archives/ETH-USDT-L2orderbook-400lv-2026-11-04.tar.gz.payload",
+      "sha256": "549636c9feff0344eb25107a7d034d97c3c17186ba052222cc7dfc6de8fa44be"
+    },
+    {
+      "bytes": 4302491,
+      "path": ".maturin/q121-16-5/attempt-001/one-day-source-01/archives/ETH-USDT-trades-2026-11-04.zip.payload",
+      "sha256": "419814de03e0d3766d08242ca7aca340ae095c32f6e12dd21c40a6aa8fffe27c"
+    },
+    {
+      "bytes": 4247565,
+      "path": ".maturin/q121-16-5/attempt-001/one-day-source-01/archives/ETH-USDT-trades-2026-11-05.zip.payload",
+      "sha256": "9acff397e7c13492837fdbf6c8fe26382267d190416ebbfc34cd88f4bdb99abd"
+    }
+  ],
+  "native_fidelity_enum_proposed": "synthetic",
+  "native_public_trade_events_allowed": false,
+  "no_new_http_or_raw_archive_decode": true,
+  "normalization_limits_proposed": {
+    "existing_decompression_cap_bytes": 2147483648,
+    "expanded_normalized_book_bytes": 33554432,
+    "prior_decompression_charged_bytes": 1765380253,
+    "retained_normalized_inputs_bytes": 16777216
+  },
+  "other_four_windows": "NOT_ACQUIRED",
+  "row_order_contract": {
+    "bytes": 8709,
+    "path": "docs/upgrades/q121-16-5/ROW_ORDER_CONTRACT.md",
+    "sha256": "b7b55b1c7f7277958c4db7015ae91143a8e0d27bf4925958410563aad9f2bb61"
+  },
+  "row_order_terminal": {
+    "bytes": 727577,
+    "path": "docs/upgrades/q121-16-5/row_order_terminal.json",
+    "sha256": "f41c19df962c0c1a50697e5e9cb65a5e0d97bc017ac5a4ac4b63d9fb357289d2"
+  },
+  "schema": "quantbt.q121165.limited_pilot_data_manifest.v1",
+  "source_facts": {
+    "bytes": 11894,
+    "path": "docs/upgrades/q121-16-5/one_day_source_result.json",
+    "sha256": "a08a88cd514c40d455968f87f2b82afe0b87ad5167b9d945286c30a72e7f191a"
+  },
+  "source_identity": {
+    "instrument": "ETH-USDT",
+    "price": "USDT_per_ETH",
+    "product": "SPOT",
+    "quantity": "ETH",
+    "venue": "OKX"
+  },
+  "source_origin": "REAL_PUBLIC_OKX_ARCHIVES_WITH_UNQUALIFIED_SEQUENCE_RECEIVE_RULES",
+  "status": "PREPARED_NOT_NATIVE_ADMITTED",
+  "strict_window_admissions": 0,
+  "strict_window_denominator": 6,
+  "windows": [
+    {
+      "book": {
+        "bytes": 410172,
+        "path": ".maturin/q121-16-5/attempt-001/one-day-source-01/normalized/book-0.jsonl.gz",
+        "sha256": "a939317961d42ab9a68faa25b80ee1b7fa41ae8cae1711d9cc4d8962154b9469"
+      },
+      "book_rows": 10629,
+      "bootstrap_state": {
+        "bytes": 218,
+        "path": ".maturin/q121-16-5/attempt-001/one-day-source-01/normalized/bootstrap-0.json",
+        "sha256": "5abe70b703f2ae56fc9631887f04643da4cbb81e26f1efb0ef23c2d872bbaa83"
+      },
+      "closing_witness_excluded": {
+        "member": "ETH-USDT-L2orderbook-400lv-2026-11-04.data",
+        "row": 10630,
+        "ts_ms": 1793750580093
+      },
+      "display_trade_rows": 1085,
+      "end_exclusive_ms": 1793750580000,
+      "first_in_window_source_row": 1,
+      "lineage_descriptor": {
+        "archive_sha256": "549636c9feff0344eb25107a7d034d97c3c17186ba052222cc7dfc6de8fa44be",
+        "cutoff_ms": 1793750400000,
+        "member": "ETH-USDT-L2orderbook-400lv-2026-11-04.data",
+        "prefix_rows": 0,
+        "saved_state_sha256": "5abe70b703f2ae56fc9631887f04643da4cbb81e26f1efb0ef23c2d872bbaa83",
+        "source_snapshot": null,
+        "tail_ms": null
+      },
+      "lineage_descriptor_sha256": "d649cc643b0ae7a63db9933cbe9f4e0be13cb5b5bb615eb62ed9f639dc35ca79",
+      "native_initialization_model": "EMPTY_SETUP_PLUS_IN_WINDOW_RECONFIRMATION_V1",
+      "opening_source_wait_ms": 3,
+      "public_trades_display_only": {
+        "bytes": 13468,
+        "path": ".maturin/q121-16-5/attempt-001/one-day-source-01/normalized-recovery/trades-0.jsonl.gz",
+        "sha256": "24733e3c4ac9eceb1afd109d13f9663e09276554ad9ec0ab773b9695f9396c17"
+      },
+      "raw_prefix_bytes_sha256": null,
+      "raw_prefix_hash_status": "NOT_COMPUTED_NOT_SUBSTITUTED",
+      "readiness": "HOLD_ADAPTER_GROUP_CLOCK_UNIT_AND_WRITER_PROOFS",
+      "source_snapshot_at_opening": null,
+      "start_ms": 1793750400000,
+      "strict_blockers_unchanged": [
+        "NO_SNAPSHOT_AT_OR_BEFORE_OPENING",
+        "SOURCE_SEQUENCE_NOT_PROVIDED",
+        "HISTORICAL_RULES_NOT_QUALIFIED",
+        "CROSS_STREAM_TIE_ORDER_UNRESOLVED",
+        "HISTORICAL_RECEIVE_CLOCK_NOT_PROVIDED",
+        "FRAMING_WITNESS_MISSING_IN_ORIGINAL_CAPTURE"
+      ],
+      "strict_source_status_unchanged": "PARSED_CONDITIONAL_NOT_REPLAY_ADMITTED",
+      "unknown_per_level_age_policy": "INELIGIBLE_UNTIL_IN_WINDOW_CONFIRMATION",
+      "window_id": "W0"
+    },
+    {
+      "book": {
+        "bytes": 447849,
+        "path": ".maturin/q121-16-5/attempt-001/one-day-source-01/normalized/book-1.jsonl.gz",
+        "sha256": "47ba43a3c55663499a05cade41728472dc693a311e4b0ac68a0aabbad6b2f231"
+      },
+      "book_rows": 11387,
+      "bootstrap_state": {
+        "bytes": 21603,
+        "path": ".maturin/q121-16-5/attempt-001/one-day-source-01/normalized/bootstrap-1.json",
+        "sha256": "5791efbe80fa95cb072dcac2e7fb1ef80edf0f3ea54c906faebdc6c4342fa15d"
+      },
+      "closing_witness_excluded": {
+        "member": "ETH-USDT-L2orderbook-400lv-2026-11-04.data",
+        "row": 2300418,
+        "ts_ms": 1793793780002
+      },
+      "display_trade_rows": 1526,
+      "end_exclusive_ms": 1793793780000,
+      "first_in_window_source_row": 2289031,
+      "lineage_descriptor": {
+        "archive_sha256": "549636c9feff0344eb25107a7d034d97c3c17186ba052222cc7dfc6de8fa44be",
+        "cutoff_ms": 1793793600000,
+        "member": "ETH-USDT-L2orderbook-400lv-2026-11-04.data",
+        "prefix_rows": 2289030,
+        "saved_state_sha256": "5791efbe80fa95cb072dcac2e7fb1ef80edf0f3ea54c906faebdc6c4342fa15d",
+        "source_snapshot": {
+          "member": "ETH-USDT-L2orderbook-400lv-2026-11-04.data",
+          "row": 2254268,
+          "ts_ms": 1793792700002
+        },
+        "tail_ms": 1793793599962
+      },
+      "lineage_descriptor_sha256": "3305c286d4803a51f41ca49e67f00b756d827af9bdfb227180adfc5039218e44",
+      "native_initialization_model": "EMPTY_SETUP_PLUS_IN_WINDOW_RECONFIRMATION_V1",
+      "opening_source_wait_ms": null,
+      "public_trades_display_only": {
+        "bytes": 18585,
+        "path": ".maturin/q121-16-5/attempt-001/one-day-source-01/normalized-recovery/trades-1.jsonl.gz",
+        "sha256": "032baad19d50174e2d3b865dbe11446efa6edd181a38faf2a24f4a21f312aa55"
+      },
+      "raw_prefix_bytes_sha256": null,
+      "raw_prefix_hash_status": "NOT_COMPUTED_NOT_SUBSTITUTED",
+      "readiness": "HOLD_ADAPTER_GROUP_CLOCK_UNIT_AND_WRITER_PROOFS",
+      "source_snapshot_at_opening": {
+        "member": "ETH-USDT-L2orderbook-400lv-2026-11-04.data",
+        "row": 2254268,
+        "ts_ms": 1793792700002
+      },
+      "start_ms": 1793793600000,
+      "strict_blockers_unchanged": [
+        "SOURCE_SEQUENCE_NOT_PROVIDED",
+        "HISTORICAL_RULES_NOT_QUALIFIED",
+        "CROSS_STREAM_TIE_ORDER_UNRESOLVED",
+        "HISTORICAL_RECEIVE_CLOCK_NOT_PROVIDED",
+        "FRAMING_WITNESS_MISSING_IN_ORIGINAL_CAPTURE"
+      ],
+      "strict_source_status_unchanged": "PARSED_CONDITIONAL_NOT_REPLAY_ADMITTED",
+      "unknown_per_level_age_policy": "INELIGIBLE_UNTIL_IN_WINDOW_CONFIRMATION",
+      "window_id": "W1"
+    }
+  ]
+}

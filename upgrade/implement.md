@@ -2,7 +2,21 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Current result - Q121-16.5 limited archive row-order contract/pure gates:**
+**Current result - Q121-16.5 limited two-window pilot admission PREPARED ONLY:**
+[Frozen proposal](../docs/upgrades/q121-16-5/LIMITED_PILOT_ADMISSION.md),
+[data/lineage](../docs/upgrades/q121-16-5/limited_pilot_data_manifest.json),
+[case/task register](../docs/upgrades/q121-16-5/limited_pilot_task_manifest.json)
+and [preparation receipt](../docs/upgrades/q121-16-5/limited_pilot_preparation_receipt.json).
+Lock global/per-price age250ms, interval500ms, modeled submit/feedback1ms,
+unknown-age bootstrap levels ineligible until in-window reconfirmation, and
+native clipped-consumption semantics. Proposed2synthetic controls+6source/model
+runs/24probe slots; all NOT_RUN. Exact existing0.4.4wheel/build pins and303Rust
+members reconcile without restore/import. No new native profile/default,
+download/decompression, tests/account/build, CI/push/release or16.6. Next is
+dedicated adapter/writer and independent pure/cold proof under separate approval;
+finance remains held. PhaseOPEN, no strict-source or all-algorithm certificate.
+
+**Previous result - Q121-16.5 limited archive row-order contract/pure gates:**
 [Frozen contract](../docs/upgrades/q121-16-5/ROW_ORDER_CONTRACT.md) and
 [report](../docs/upgrades/q121-16-5/ROW_ORDER_REPORT.md):47 unique pure tests
 PASS; existing metadata readback PASS, no archive reconstruction/decode.
@@ -43500,7 +43514,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
 | [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | CLOSED_BOUNDED_CURRENT_CAPABILITY_WITH_OWNER_ACCEPTED_LIMITS / NOT_FULL_GUIDE_PASS / 16.6_AND_16.8_DEPENDENCIES_RETAINED |
-| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | ROW_ORDER_CONTRACT_47_PURE_TESTS_PASS / SOURCE_METADATA_RECONCILED / NATIVE_REPLAY_NOT_RUN |
+| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | LIMITED_PILOT_ADMISSION_PREPARED / ADAPTER_AND_WRITER_PROOFS_PENDING / NATIVE_REPLAY_NOT_RUN |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
 | [Q121-16.8](#q121-16-8) |16-W01..W06 | Final-source artifacts, applicable coverage, separately authorized remote gate and handoff | PROPOSED_NOT_STARTED |
@@ -45858,7 +45872,17 @@ admission precedes finance; no full-phase PASS or16.5/CI/publication activation.
 <a id="q121-16-5"></a>
 #### Phase Q121-16.5 - Observed Liquidity, Parent/Package Coverage And Calibratable Costs
 
-**Current successor completed:** owner-approved limited
+**Current admission prepared, not executable:** owner-approved metadata-only
+preparation of [limited pilot proposal](../docs/upgrades/q121-16-5/LIMITED_PILOT_ADMISSION.md).
+Two original180s cells; global/per-price age250ms and interval500ms,1ms modeled
+arrival/feedback, per-price reconfirmation for unknown initial ages and no
+gap recovery/reset. Source bootstrap provenance stays separate from native
+eligible depth. Proposed2tiny controls+6source/model requests,24probe slots,
+no algorithm bundle or empirical-target claim. Adapter/group/clock/unit/writer
+proofs and fresh exact-wheel execution admission still required. No account,
+test suite, restore/build, new download/decode or16.6 in this preparation.
+
+**Previous successor completed:** owner-approved limited
 [row-order/bootstrap/clock contract](../docs/upgrades/q121-16-5/ROW_ORDER_CONTRACT.md)
 and47 pure gates PASS, plus existing-metadata reconciliation without replay.
 [Report](../docs/upgrades/q121-16-5/ROW_ORDER_REPORT.md) and
@@ -45877,7 +45901,7 @@ The failed decode and wrapper failures remain unchanged; exact-text recovery
 and raw-prefix byte comparison do not create replay admission. Charged
 decompression 1,765,380,253 bytes <2 GiB; original 224 MiB download, 512 MiB
 raw+scratch, 32 MiB evidence and clock/resource caps remain unchanged.
-**Status:** ROW_ORDER_CONTRACT_47_PURE_TESTS_PASS / SOURCE_METADATA_RECONCILED / NATIVE_REPLAY_NOT_RUN.
+**Status:** LIMITED_PILOT_ADMISSION_PREPARED / ADAPTER_AND_WRITER_PROOFS_PENDING / NATIVE_REPLAY_NOT_RUN.
 **Previous completed successor:** owner-approved
 [source/trace admission](../docs/upgrades/q121-16-5/SOURCE_TRACE_ADMISSION.md);
 bounded7GET/130,018bytes resolve official parameter/module schema and actual
@@ -46128,6 +46152,51 @@ approved calibration/performance change; retain explicit model/profile versions.
   Owner plan hunk stays unstaged. PhaseOPEN, no16.6/CI/push/release. Next is
   separate native-pilot admission with freshness/rules/consumption/task budget,
   not more downloads of the same unsequenced format or automatic execution.
+
+**Limited Pilot Admission Preparation Journal (11 November 2026, UTC):**
+- Owner approves admission preparation only after159bf25. Read linked guide
+  08/09/10/11,37.4/37.5/39 and companion6; reuse prior47pure/source receipts,
+  do not rerun tests or download the same unsequenced format. One read-only
+  native-consumption/transport reviewer closed, no source/runtime edits.
+- Freeze two original180s windows and source hashes. Native per-price age is
+  not the source gate's global age: noon bootstrap lacks individual touch
+  times, so proposal uses a modeled empty setup and actual in-window level
+  reconfirmation, never freshens all derived levels at12:00. Original
+  snapshot/prefix-tail/state provenance retained; absent raw-prefix SHA stays
+  null, lineage-descriptor hash explicitly distinguished. No native snapshot
+  injection or reconstruction happened during preparation.
+- Proposed clocks/rules: age250ms global AND per-price, interval500ms,1ms
+  modeled submit/feedback; original receive/venue sequence remain unknown.
+  Synthetic native fidelity enum with real-source provenance sidecar. Exact
+  tick0.01/lot0.000001, cash20,000USDT, quote fee0.0004, no borrowing/short/
+  derivative leverage, no extra slippage; currency counts and grids explicit.
+- Lock existing native overlay D'=q,C'=min(C,q); unchanged snapshot does not
+  refill, ordered zero/re-add is preserved, source snapshots are not reset.
+  Gap blocks remaining matching; no automatic recovery clears consumption.
+  Public trades remain display-only and unknown depth is not zero liquidity.
+- [Task manifest](../docs/upgrades/q121-16-5/limited_pilot_task_manifest.json)
+  proposes2new adapter goldens then6source/model runs (BASE/COMPETE/GAP per
+  window),24source probe slots+5synthetic slots. All NOT_RUN; no algorithm
+  bundle or100tasks/30fills claim. Baseline clocks/ranges are fixed; deficient
+  slots/branches are reported, not retuned or replaced.
+- [Source/artifact bindings](../docs/upgrades/q121-16-5/limited_pilot_source_bindings.json)
+  verify retained wheel b9615a85..., historical build/output seal and all303
+  current Rust members. No RECORD extraction, staging/import or zero-account
+  handshake is claimed now. Two metadata source spans were corrected before
+  final readback; original first boundary-check FAIL is retained, no account
+  or task regeneration/retry was used to recover it.
+- Future proposal only:1worker/thread,RSS2GiB,scratch256MiB,new retained64MiB,
+  nonraw phase96MiB,120s/account/2400s total; normalized expansion32MiB remains
+  charged against prior1,765,380,253B/2GiB. Current metadata-only cap2MiB,
+  scratch0 and no deletions. Measured nonraw phase11,509,760B plus proposed
+  64MiB and2MiB headroom forecasts80,715,776B<96MiB, not actual pilot output.
+- [Preparation receipt](../docs/upgrades/q121-16-5/limited_pilot_preparation_receipt.json)
+  and [metadata-only cleanup](../docs/maintenance/Q121_16_5_LIMITED_PILOT_PREPARATION_CLEANUP.md)
+  bind source/manifest/link/resource checks. Old current-README bytes kept;
+  unrelated owner plan hunk unstaged. No financial/native imports/accounts,
+  tests, decompression/HTTP/build/restore,CI/push/release or16.6. Request next
+  approval for adapter/request writer+independent pure/cold gates only; native
+  execution remains subject to later gate review and admission.
 
 <a id="q121-16-6"></a>
 #### Phase Q121-16.6 - APF Real Archives, Marginal Economics And Researcher Output Acceptance
