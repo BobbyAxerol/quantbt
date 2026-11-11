@@ -1,0 +1,3623 @@
+{
+  "cleanup": {
+    "after_free_bytes": 12525019136,
+    "before_free_bytes": 12513050624,
+    "busy_owners": [],
+    "host_pids_checked": 169,
+    "mismatches": [],
+    "native_calls": 0,
+    "observed_free_delta_bytes": 11968512,
+    "protected_files": 5081,
+    "real_normalized_decodes": 0,
+    "removed_paths": [
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-03",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-04",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-05"
+    ],
+    "resources": {
+      "combined_retained_bytes": 7204864,
+      "free_bytes": 12525019136,
+      "free_inodes": 6204410,
+      "phase_nonraw_bytes": 19464192,
+      "ram_available_bytes": 6956072960,
+      "raw_bytes": 192135168,
+      "scratch_bytes": 0
+    },
+    "reviewed_internal_symlinks": [
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-03/pytest/test_stage_encoding_failure_iscurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-03/pytest/test_monitor_denies_repeated_acurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-03/pytest/test_join_mask_fee_status_and_current",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-03/pytest/test_lossless_rows_keep_bigintcurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-03/pytest/test_two_window_exact_cumulaticurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-03/pytest/test_monitor_retains_all_legaccurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-03/pytest/test_money_grid_and_fee_inputscurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-03/pytest/test_exact_zero_fee_controls_pcurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-03/pytest/test_counters_are_preserved_becurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-03/pytest/test_actual_ledger_continuity_current",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-03/pytest/test_failed_or_interrupted_stacurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-03/pytest/test_failure_packet_survives_acurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-03/pytest/test_source_failure_holds_enticurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-03/pytest/test_no_absent_or_truncated_lecurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-03/pytest/test_lossless_bigint_null_arbicurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-03/pytest/test_crash_after_intent_cannotcurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-03/pytest/test_empty_status_preserves_hicurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-03/pytest/test_getter_failure_preserves_current",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-03/pytest/test_monitor_reinstall_does_nocurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-03/pytest/test_journal_event_count_is_ficurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-03/pytest/test_bad_parsed_rows_never_getcurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-03/pytest/test_publication_failure_does_current",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-03/pytest/test_no_fill_or_rejected_packecurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-03/pytest/test_source_intent_is_durable_current",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-03/pytest/test_stage_start_and_lossless_current",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-03/pytest/test_identity_changes_cannot_rcurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-03/pytest/test_fixed_caps_and_immutable_current",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-03/pytest/test_journal_corruption_fails_current",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-03/pytest/test_bounded_checkpoint_reloadcurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-03/pytest/test_capture_cap_failure_retaicurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-03/pytest/test_bad_checkpoint_is_not_a_rcurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-03/pytest/test_read_count_bounds_cannot_current",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-03/pytest/test_monitor_also_denies_alreacurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-03/pytest/test_exclusive_publication_nevcurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-03/pytest/test_content_hashes_reject_corcurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-03/pytest/test_independent_cold_cash_bascurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-03/pytest/test_crash_during_checkpoint_pcurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-03/pytest/test_validation_is_required_becurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-03/pytest/test_reader_never_requests_pascurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-03/pytest/test_pipeline_failure_retains_current",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-03/pytest/test_monitor_endpoint_construccurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-03/pytest/test_manifest_requires_externacurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-03/pytest/test_no_result_exception_packecurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-03/pytest/test_monitor_checks_runtime_securrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-03/pytest/test_schema_change_is_saved_becurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-03/pytest/test_reader_cross_checks_currecurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-03/pytest/test_pipeline_checkpoints_preccurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-03/pytest/test_synthetic_object_cannot_bcurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-03/pytest/test_monitor_safe_repeated_sitcurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-03/pytest/test_intent_publication_failurcurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-04/pytest/test_stage_encoding_failure_iscurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-04/pytest/test_monitor_denies_repeated_acurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-04/pytest/test_join_mask_fee_status_and_current",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-04/pytest/test_lossless_rows_keep_bigintcurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-04/pytest/test_two_window_exact_cumulaticurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-04/pytest/test_monitor_retains_all_legaccurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-04/pytest/test_money_grid_and_fee_inputscurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-04/pytest/test_exact_zero_fee_controls_pcurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-04/pytest/test_counters_are_preserved_becurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-04/pytest/test_actual_ledger_continuity_current",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-04/pytest/test_failed_or_interrupted_stacurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-04/pytest/test_failure_packet_survives_acurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-04/pytest/test_source_failure_holds_enticurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-04/pytest/test_no_absent_or_truncated_lecurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-04/pytest/test_lossless_bigint_null_arbicurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-04/pytest/test_crash_after_intent_cannotcurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-04/pytest/test_empty_status_preserves_hicurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-04/pytest/test_getter_failure_preserves_current",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-04/pytest/test_monitor_reinstall_does_nocurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-04/pytest/test_journal_event_count_is_ficurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-04/pytest/test_bad_parsed_rows_never_getcurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-04/pytest/test_publication_failure_does_current",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-04/pytest/test_no_fill_or_rejected_packecurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-04/pytest/test_source_intent_is_durable_current",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-04/pytest/test_stage_start_and_lossless_current",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-04/pytest/test_identity_changes_cannot_rcurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-04/pytest/test_fixed_caps_and_immutable_current",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-04/pytest/test_journal_corruption_fails_current",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-04/pytest/test_bounded_checkpoint_reloadcurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-04/pytest/test_capture_cap_failure_retaicurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-04/pytest/test_bad_checkpoint_is_not_a_rcurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-04/pytest/test_read_count_bounds_cannot_current",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-04/pytest/test_monitor_also_denies_alreacurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-04/pytest/test_exclusive_publication_nevcurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-04/pytest/test_content_hashes_reject_corcurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-04/pytest/test_independent_cold_cash_bascurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-04/pytest/test_crash_during_checkpoint_pcurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-04/pytest/test_validation_is_required_becurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-04/pytest/test_reader_never_requests_pascurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-04/pytest/test_pipeline_failure_retains_current",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-04/pytest/test_monitor_endpoint_construccurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-04/pytest/test_manifest_requires_externacurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-04/pytest/test_no_result_exception_packecurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-04/pytest/test_monitor_checks_runtime_securrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-04/pytest/test_schema_change_is_saved_becurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-04/pytest/test_reader_cross_checks_currecurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-04/pytest/test_pipeline_checkpoints_preccurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-04/pytest/test_synthetic_object_cannot_bcurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-04/pytest/test_monitor_safe_repeated_sitcurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-04/pytest/test_intent_publication_failurcurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-05/pytest/test_stage_encoding_failure_iscurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-05/pytest/test_monitor_denies_repeated_acurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-05/pytest/test_join_mask_fee_status_and_current",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-05/pytest/test_lossless_rows_keep_bigintcurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-05/pytest/test_two_window_exact_cumulaticurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-05/pytest/test_monitor_retains_all_legaccurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-05/pytest/test_money_grid_and_fee_inputscurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-05/pytest/test_exact_zero_fee_controls_pcurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-05/pytest/test_counters_are_preserved_becurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-05/pytest/test_actual_ledger_continuity_current",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-05/pytest/test_failed_or_interrupted_stacurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-05/pytest/test_failure_packet_survives_acurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-05/pytest/test_source_failure_holds_enticurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-05/pytest/test_no_absent_or_truncated_lecurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-05/pytest/test_lossless_bigint_null_arbicurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-05/pytest/test_crash_after_intent_cannotcurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-05/pytest/test_empty_status_preserves_hicurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-05/pytest/test_getter_failure_preserves_current",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-05/pytest/test_monitor_reinstall_does_nocurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-05/pytest/test_journal_event_count_is_ficurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-05/pytest/test_bad_parsed_rows_never_getcurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-05/pytest/test_publication_failure_does_current",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-05/pytest/test_no_fill_or_rejected_packecurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-05/pytest/test_source_intent_is_durable_current",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-05/pytest/test_stage_start_and_lossless_current",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-05/pytest/test_identity_changes_cannot_rcurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-05/pytest/test_fixed_caps_and_immutable_current",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-05/pytest/test_journal_corruption_fails_current",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-05/pytest/test_bounded_checkpoint_reloadcurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-05/pytest/test_capture_cap_failure_retaicurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-05/pytest/test_bad_checkpoint_is_not_a_rcurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-05/pytest/test_read_count_bounds_cannot_current",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-05/pytest/test_monitor_also_denies_alreacurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-05/pytest/test_exclusive_publication_nevcurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-05/pytest/test_content_hashes_reject_corcurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-05/pytest/test_independent_cold_cash_bascurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-05/pytest/test_crash_during_checkpoint_pcurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-05/pytest/test_validation_is_required_becurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-05/pytest/test_reader_never_requests_pascurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-05/pytest/test_pipeline_failure_retains_current",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-05/pytest/test_monitor_endpoint_construccurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-05/pytest/test_manifest_requires_externacurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-05/pytest/test_no_result_exception_packecurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-05/pytest/test_monitor_checks_runtime_securrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-05/pytest/test_schema_change_is_saved_becurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-05/pytest/test_reader_cross_checks_currecurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-05/pytest/test_pipeline_checkpoints_preccurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-05/pytest/test_synthetic_object_cannot_bcurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-05/pytest/test_monitor_safe_repeated_sitcurrent",
+      ".maturin/q121-16-5/attempt-001/scratch/preparation-successor-05/pytest/test_intent_publication_failurcurrent"
+    ],
+    "schema": "quantbt.q121165.preparation_cleanup.v1",
+    "status": "PASS"
+  },
+  "controller_payload_custody_sha_hashing": "PERFORMED_PRE_POST_SEPARATE_FROM_DECODING",
+  "cumulative_charged_command_seconds": 521.1029523009202,
+  "current_decompression_upper_debit": 1798934685,
+  "delegates_closed": [
+    "01a1cc28-77db-7012-ae8b-0505ff486cad",
+    "01a1cc2f-182c-7e52-ab9a-880595586f3c"
+  ],
+  "descriptive_synthetic_old_over_new_median": 4452.13539023527,
+  "entry_sha256": "9acaa2451bad842715d3db04230d06cb2bc8fa54afdb790944d27c7cfaf71147",
+  "financial_calls": 0,
+  "future_source_registration": {
+    "activation_file": ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalized-read-approval.json",
+    "builder_identity": {
+      "tools/q121_runtime/limited165/__init__.py": "50599d450b203904b0e1b752dc1d6dea1b78246ec5100b1ec78ff1f0021161bf",
+      "tools/q121_runtime/limited165/adapter.py": "ebbe0a3d859e413ef02d2c2773d3a5192f3f89cf944093fc69aba58d14e1919a",
+      "tools/q121_runtime/limited165/capacity.py": "428bd163840dcd05b859ff339e58dace92234877cc4669a7b1fe969cfba9f306",
+      "tools/q121_runtime/limited165/cold.py": "5ae2042b80cbaa934b66170234ac4f34fb87008dd62d08741d13d51ef1cda363",
+      "tools/q121_runtime/limited165/control.py": "3601daefb973cec494e67d162ecf884c984d77cef8276b1798f293d3e475200e",
+      "tools/q121_runtime/limited165/guard.py": "db2ff6bb6adb8babdfe49c45597c18a0c0d14e2ddcda77b8928e56b458b27637",
+      "tools/q121_runtime/limited165/packets.py": "69a1e26ab0abfeddf89ad34ec7cd97ffadf6400c707690ae987a1e3ba4df4421",
+      "tools/q121_runtime/limited165/prepare.py": "8e8fc6a233b7ac28a6736bb38ea31b109ddb52512b81a1121eec942cd68bd697",
+      "tools/q121_runtime/limited165/progress.py": "53d2bbef2c9f372ae5ccdc095b6ca7cb3232c883b50b8cc3f9c70abb8de69dc3",
+      "tools/q121_runtime/limited165/request.py": "1537061ff21afd5c959f8ebf6d8a38b0529afc0d9106521fb957273dfceb7d49",
+      "tools/q121_runtime/limited165/source.py": "57a1067838abbc1abf16e226f6459f81bfd5e7975a0f327f32f2f56432ab1c5a",
+      "tools/q121_runtime/limited165/synthetic.py": "b646906e36600cce9339879d141d349dd3d32c5a3945e03b387cd7ac8437e029",
+      "tools/q121_runtime/limited165/units.py": "62af7187217f4f7ed391ae285b76189ff219cedff16e51263a41645bd9ed18c0",
+      "tools/q121_runtime/limited165/view.py": "7e9de32b803d930d239ad795fcc40aadced464da572e807ea60319bf3fce0580",
+      "tools/q121_runtime/limited165/worker.py": "6554db030387417a3921850fb3beffe79b81e0472a102ef5f159d77f97459c94"
+    },
+    "charged_seconds_before_source": 521.1029523009202,
+    "checkpoint": ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress",
+    "combined_expansion_cap": 33554432,
+    "command": [
+      "/root/bobby/pool_alpha/.venv/bin/python",
+      "-B",
+      "-m",
+      "tools.q121_runtime.preparation165_control",
+      "normalize"
+    ],
+    "data_manifest_sha256": "fa32e47dd5aa7b768ef9b4c45c14998b9b054518d2db1a1699bff3a964ee8e8c",
+    "entry_sha256": "9acaa2451bad842715d3db04230d06cb2bc8fa54afdb790944d27c7cfaf71147",
+    "future_upper_debit_if_fully_reserved": 1832489117,
+    "launch_authorized": false,
+    "maximum_source_seconds": 78.89704769907985,
+    "native_execution_authorized": false,
+    "normalized_open_intents_created": 0,
+    "normalized_reads_executed": 0,
+    "output": ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize",
+    "prior_decompression_upper_debit": 1798934685,
+    "resources": {
+      "combined_retained_bytes": 6434816,
+      "free_bytes": 12514484224,
+      "free_inodes": 6201440,
+      "phase_nonraw_bytes": 18694144,
+      "ram_available_bytes": 6952439808,
+      "raw_bytes": 192135168,
+      "scratch_bytes": 7581696
+    },
+    "reuse_controls": ".maturin/q121-16-5/attempt-001/limited-adapter-02/prepare",
+    "schema": "quantbt.q121165.normalized_read_registration.v1",
+    "status": "REGISTERED_NOT_RUN",
+    "total_command_budget_seconds": 600,
+    "windows": [
+      {
+        "first_source_row": 1,
+        "maximum_expanded_bytes": 16777216,
+        "maximum_gzip_opens": 1,
+        "rows": 10629,
+        "source": {
+          "bytes": 410172,
+          "path": ".maturin/q121-16-5/attempt-001/one-day-source-01/normalized/book-0.jsonl.gz",
+          "sha256": "a939317961d42ab9a68faa25b80ee1b7fa41ae8cae1711d9cc4d8962154b9469"
+        },
+        "window_id": "W0"
+      },
+      {
+        "first_source_row": 2289031,
+        "maximum_expanded_bytes": 16777216,
+        "maximum_gzip_opens": 1,
+        "rows": 11387,
+        "source": {
+          "bytes": 447849,
+          "path": ".maturin/q121-16-5/attempt-001/one-day-source-01/normalized/book-1.jsonl.gz",
+          "sha256": "47ba43a3c55663499a05cade41728472dc693a311e4b0ac68a0aabbad6b2f231"
+        },
+        "window_id": "W1"
+      }
+    ]
+  },
+  "guard_monitoring_docs": "https://docs.python.org/3.12/library/sys.monitoring.html",
+  "historical_timeout": "FAIL_RETAINED_UNCHANGED",
+  "matched_full_real_source_speedup": "NOT_MEASURED_NOT_CLAIMED",
+  "native_speedup": "NOT_MEASURED_NOT_CLAIMED",
+  "phase_status": "OPEN_NOT_16_6",
+  "production_core_rust_api_changed": false,
+  "profile": {
+    "attribution": {
+      "historical": [
+        {
+          "calls": 1,
+          "cumulative_seconds": 0.13687833600000002,
+          "file": "/root/bobby/pool_alpha/quantbt/tools/q121_runtime/limited165/synthetic.py",
+          "function": "consume",
+          "line": 33,
+          "primitive_calls": 1,
+          "self_seconds": 0.001170782
+        },
+        {
+          "calls": 512,
+          "cumulative_seconds": 0.069276566,
+          "file": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-5/attempt-001/preparation-successor-03/historical/view.py",
+          "function": "quote",
+          "line": 49,
+          "primitive_calls": 512,
+          "self_seconds": 0.002568967
+        },
+        {
+          "calls": 512,
+          "cumulative_seconds": 0.066582131,
+          "file": "~",
+          "function": "<built-in method builtins.sorted>",
+          "line": 0,
+          "primitive_calls": 512,
+          "self_seconds": 0.029470793000000002
+        },
+        {
+          "calls": 128,
+          "cumulative_seconds": 0.06499690600000001,
+          "file": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-5/attempt-001/preparation-successor-03/historical/view.py",
+          "function": "apply",
+          "line": 15,
+          "primitive_calls": 128,
+          "self_seconds": 0.011501344
+        },
+        {
+          "calls": 128,
+          "cumulative_seconds": 0.051795994000000005,
+          "file": "~",
+          "function": "<built-in method builtins.any>",
+          "line": 0,
+          "primitive_calls": 128,
+          "self_seconds": 0.00016652
+        },
+        {
+          "calls": 256,
+          "cumulative_seconds": 0.051334379000000006,
+          "file": "~",
+          "function": "<built-in method builtins.sum>",
+          "line": 0,
+          "primitive_calls": 256,
+          "self_seconds": 0.025524071000000002
+        },
+        {
+          "calls": 205184,
+          "cumulative_seconds": 0.037111338,
+          "file": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-5/attempt-001/preparation-successor-03/historical/view.py",
+          "function": "<genexpr>",
+          "line": 54,
+          "primitive_calls": 205184,
+          "self_seconds": 0.037111338
+        },
+        {
+          "calls": 128,
+          "cumulative_seconds": 0.036089171,
+          "file": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-5/attempt-001/preparation-successor-03/historical/view.py",
+          "function": "mid",
+          "line": 63,
+          "primitive_calls": 128,
+          "self_seconds": 0.00077786
+        },
+        {
+          "calls": 204928,
+          "cumulative_seconds": 0.025810308,
+          "file": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-5/attempt-001/preparation-successor-03/historical/view.py",
+          "function": "<genexpr>",
+          "line": 40,
+          "primitive_calls": 204928,
+          "self_seconds": 0.025810308
+        },
+        {
+          "calls": 128,
+          "cumulative_seconds": 0.0008575550000000001,
+          "file": "~",
+          "function": "<built-in method builtins.max>",
+          "line": 0,
+          "primitive_calls": 128,
+          "self_seconds": 0.0008575550000000001
+        },
+        {
+          "calls": 256,
+          "cumulative_seconds": 0.000856725,
+          "file": "~",
+          "function": "<built-in method builtins.min>",
+          "line": 0,
+          "primitive_calls": 256,
+          "self_seconds": 0.000856725
+        },
+        {
+          "calls": 128,
+          "cumulative_seconds": 0.000521897,
+          "file": "/usr/lib/python3.12/fractions.py",
+          "function": "__new__",
+          "line": 186,
+          "primitive_calls": 128,
+          "self_seconds": 0.00041890000000000004
+        },
+        {
+          "calls": 514,
+          "cumulative_seconds": 0.000127081,
+          "file": "~",
+          "function": "<built-in method builtins.len>",
+          "line": 0,
+          "primitive_calls": 514,
+          "self_seconds": 0.000127081
+        },
+        {
+          "calls": 64,
+          "cumulative_seconds": 6.520500000000001e-05,
+          "file": "~",
+          "function": "<method 'pop' of 'dict' objects>",
+          "line": 0,
+          "primitive_calls": 64,
+          "self_seconds": 6.520500000000001e-05
+        },
+        {
+          "calls": 1,
+          "cumulative_seconds": 5.6049000000000005e-05,
+          "file": "~",
+          "function": "<method 'disable' of '_lsprof.Profiler' objects>",
+          "line": 0,
+          "primitive_calls": 1,
+          "self_seconds": 5.6049000000000005e-05
+        },
+        {
+          "calls": 128,
+          "cumulative_seconds": 5.5608e-05,
+          "file": "~",
+          "function": "<built-in method __new__ of type object at 0xa20b20>",
+          "line": 0,
+          "primitive_calls": 128,
+          "self_seconds": 5.5608e-05
+        },
+        {
+          "calls": 128,
+          "cumulative_seconds": 5.0692e-05,
+          "file": "~",
+          "function": "<method 'append' of 'list' objects>",
+          "line": 0,
+          "primitive_calls": 128,
+          "self_seconds": 5.0692e-05
+        },
+        {
+          "calls": 128,
+          "cumulative_seconds": 4.7389e-05,
+          "file": "~",
+          "function": "<built-in method math.gcd>",
+          "line": 0,
+          "primitive_calls": 128,
+          "self_seconds": 4.7389e-05
+        },
+        {
+          "calls": 1,
+          "cumulative_seconds": 1.116e-06,
+          "file": "~",
+          "function": "<method 'clear' of 'dict' objects>",
+          "line": 0,
+          "primitive_calls": 1,
+          "self_seconds": 1.116e-06
+        },
+        {
+          "calls": 1,
+          "cumulative_seconds": 9.87e-07,
+          "file": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-5/attempt-001/preparation-successor-03/historical/view.py",
+          "function": "__init__",
+          "line": 8,
+          "primitive_calls": 1,
+          "self_seconds": 9.87e-07
+        }
+      ],
+      "indexed": [
+        {
+          "calls": 1,
+          "cumulative_seconds": 0.0026951270000000003,
+          "file": "/root/bobby/pool_alpha/quantbt/tools/q121_runtime/limited165/synthetic.py",
+          "function": "consume",
+          "line": 33,
+          "primitive_calls": 1,
+          "self_seconds": 0.000252136
+        },
+        {
+          "calls": 128,
+          "cumulative_seconds": 0.001072148,
+          "file": "/root/bobby/pool_alpha/quantbt/tools/q121_runtime/limited165/view.py",
+          "function": "apply",
+          "line": 17,
+          "primitive_calls": 128,
+          "self_seconds": 0.000768186
+        },
+        {
+          "calls": 128,
+          "cumulative_seconds": 0.0008728760000000001,
+          "file": "/root/bobby/pool_alpha/quantbt/tools/q121_runtime/limited165/view.py",
+          "function": "mid",
+          "line": 68,
+          "primitive_calls": 128,
+          "self_seconds": 0.00020314
+        },
+        {
+          "calls": 512,
+          "cumulative_seconds": 0.0008612060000000001,
+          "file": "/root/bobby/pool_alpha/quantbt/tools/q121_runtime/limited165/view.py",
+          "function": "quote",
+          "line": 54,
+          "primitive_calls": 512,
+          "self_seconds": 0.000572552
+        },
+        {
+          "calls": 128,
+          "cumulative_seconds": 0.000232925,
+          "file": "/usr/lib/python3.12/fractions.py",
+          "function": "__new__",
+          "line": 186,
+          "primitive_calls": 128,
+          "self_seconds": 0.00017701200000000002
+        },
+        {
+          "calls": 863,
+          "cumulative_seconds": 0.00022061700000000002,
+          "file": "~",
+          "function": "<built-in method _bisect.insort_right>",
+          "line": 0,
+          "primitive_calls": 863,
+          "self_seconds": 0.00022061700000000002
+        },
+        {
+          "calls": 640,
+          "cumulative_seconds": 0.000159182,
+          "file": "~",
+          "function": "<built-in method builtins.min>",
+          "line": 0,
+          "primitive_calls": 640,
+          "self_seconds": 0.000159182
+        },
+        {
+          "calls": 770,
+          "cumulative_seconds": 0.000105271,
+          "file": "~",
+          "function": "<built-in method builtins.len>",
+          "line": 0,
+          "primitive_calls": 770,
+          "self_seconds": 0.000105271
+        },
+        {
+          "calls": 512,
+          "cumulative_seconds": 9.153e-05,
+          "file": "~",
+          "function": "<method 'get' of 'dict' objects>",
+          "line": 0,
+          "primitive_calls": 512,
+          "self_seconds": 9.153e-05
+        },
+        {
+          "calls": 1,
+          "cumulative_seconds": 4.1064000000000005e-05,
+          "file": "~",
+          "function": "<method 'disable' of '_lsprof.Profiler' objects>",
+          "line": 0,
+          "primitive_calls": 1,
+          "self_seconds": 4.1064000000000005e-05
+        },
+        {
+          "calls": 128,
+          "cumulative_seconds": 3.1516e-05,
+          "file": "~",
+          "function": "<method 'append' of 'list' objects>",
+          "line": 0,
+          "primitive_calls": 128,
+          "self_seconds": 3.1516e-05
+        },
+        {
+          "calls": 128,
+          "cumulative_seconds": 2.8255000000000003e-05,
+          "file": "~",
+          "function": "<built-in method __new__ of type object at 0xa20b20>",
+          "line": 0,
+          "primitive_calls": 128,
+          "self_seconds": 2.8255000000000003e-05
+        },
+        {
+          "calls": 128,
+          "cumulative_seconds": 2.7658000000000002e-05,
+          "file": "~",
+          "function": "<built-in method math.gcd>",
+          "line": 0,
+          "primitive_calls": 128,
+          "self_seconds": 2.7658000000000002e-05
+        },
+        {
+          "calls": 64,
+          "cumulative_seconds": 2.3913000000000003e-05,
+          "file": "~",
+          "function": "<built-in method _bisect.bisect_left>",
+          "line": 0,
+          "primitive_calls": 64,
+          "self_seconds": 2.3913000000000003e-05
+        },
+        {
+          "calls": 64,
+          "cumulative_seconds": 2.3259000000000002e-05,
+          "file": "~",
+          "function": "<method 'pop' of 'dict' objects>",
+          "line": 0,
+          "primitive_calls": 64,
+          "self_seconds": 2.3259000000000002e-05
+        },
+        {
+          "calls": 1,
+          "cumulative_seconds": 1.0293000000000001e-05,
+          "file": "/root/bobby/pool_alpha/quantbt/tools/q121_runtime/limited165/view.py",
+          "function": "__init__",
+          "line": 9,
+          "primitive_calls": 1,
+          "self_seconds": 5.2990000000000004e-06
+        },
+        {
+          "calls": 2,
+          "cumulative_seconds": 4.994e-06,
+          "file": "~",
+          "function": "<built-in method builtins.sorted>",
+          "line": 0,
+          "primitive_calls": 2,
+          "self_seconds": 4.497e-06
+        },
+        {
+          "calls": 1,
+          "cumulative_seconds": 6.070000000000001e-07,
+          "file": "~",
+          "function": "<method 'clear' of 'dict' objects>",
+          "line": 0,
+          "primitive_calls": 1,
+          "self_seconds": 6.070000000000001e-07
+        },
+        {
+          "calls": 2,
+          "cumulative_seconds": 4.970000000000001e-07,
+          "file": "/root/bobby/pool_alpha/quantbt/tools/q121_runtime/limited165/view.py",
+          "function": "<genexpr>",
+          "line": 11,
+          "primitive_calls": 2,
+          "self_seconds": 4.970000000000001e-07
+        }
+      ]
+    },
+    "cells": [
+      {
+        "guard": "historical_all_calls",
+        "median_seconds": 5.49607237894088,
+        "output_sha256": "65625895cb3785ef375d3fec851accd158745c404f1f16fa727c91b0db2860b0",
+        "repeats_seconds": [
+          5.368705980014056,
+          5.49607237894088,
+          5.571046649944037
+        ],
+        "view": "historical"
+      },
+      {
+        "guard": "monitoring",
+        "median_seconds": 0.04946679307613522,
+        "output_sha256": "65625895cb3785ef375d3fec851accd158745c404f1f16fa727c91b0db2860b0",
+        "repeats_seconds": [
+          0.047499851090833545,
+          0.04946679307613522,
+          0.05143642798066139
+        ],
+        "view": "historical"
+      },
+      {
+        "guard": "historical_all_calls",
+        "median_seconds": 0.012112725991755724,
+        "output_sha256": "65625895cb3785ef375d3fec851accd158745c404f1f16fa727c91b0db2860b0",
+        "repeats_seconds": [
+          0.011914317030459642,
+          0.012112725991755724,
+          0.015029143076390028
+        ],
+        "view": "indexed"
+      },
+      {
+        "guard": "monitoring",
+        "median_seconds": 0.001234480063430965,
+        "output_sha256": "65625895cb3785ef375d3fec851accd158745c404f1f16fa727c91b0db2860b0",
+        "repeats_seconds": [
+          0.001234480063430965,
+          0.0012216439936310053,
+          0.0013305200263857841
+        ],
+        "view": "indexed"
+      }
+    ],
+    "claim": "DESCRIPTIVE_MATCHED_SYNTHETIC_GUARD_AND_VIEW_COST_NOT_NATIVE_OR_FULL_SOURCE_SPEEDUP",
+    "cprofile_rows": 128,
+    "legacy_cell": "EXACT_OLD_PREDICATE_NO_COUNTER_NO_SIMULTANEOUS_MONITORING",
+    "native_or_financial_calls": 0,
+    "opening_levels_per_side": 400,
+    "real_source_reads": 0,
+    "repeats": 3,
+    "rows": 128,
+    "status": "PASS_SYNTHETIC_PREPARATION_ONLY",
+    "warmups_per_cell": 1
+  },
+  "real_normalized_decodes": 0,
+  "receipts": [
+    {
+      "elapsed_seconds": 15.142474593012594,
+      "failure": null,
+      "log_sha256": "024523d547118923dfdb7f501964d7e95a57fb65813e137f15d3a7c41275b26d",
+      "name": "tests",
+      "native_calls": 0,
+      "peak_sampled_owned_rss_bytes": 252461056,
+      "real_normalized_reads": 0,
+      "returncode": 0,
+      "status": "PASS"
+    },
+    {
+      "elapsed_seconds": 25.825999776949175,
+      "failure": null,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "profile",
+      "native_calls": 0,
+      "peak_sampled_owned_rss_bytes": 56807424,
+      "real_normalized_reads": 0,
+      "returncode": 0,
+      "status": "PASS"
+    }
+  ],
+  "resources": {
+    "combined_retained_bytes": 7225344,
+    "free_bytes": 12524818432,
+    "free_inodes": 6204385,
+    "phase_nonraw_bytes": 19484672,
+    "ram_available_bytes": 6947213312,
+    "raw_bytes": 192135168,
+    "scratch_bytes": 0
+  },
+  "schema": "quantbt.q121165.preparation_successor_result.v1",
+  "status": "SYNTHETIC_PARITY_PROFILE_PASS_NORMALIZED_READ_REGISTERED_NOT_RUN",
+  "tests": {
+    "bad_reports": [],
+    "core_origins": {
+      "quantbt": "src/quantbt/__init__.py",
+      "quantbt.adapters": "src/quantbt/adapters/__init__.py",
+      "quantbt.adapters.nautilus": "src/quantbt/adapters/nautilus/__init__.py",
+      "quantbt.adapters.nautilus._dependency": "src/quantbt/adapters/nautilus/_dependency.py",
+      "quantbt.adapters.nautilus.backend": "src/quantbt/adapters/nautilus/backend.py",
+      "quantbt.adapters.nautilus.instruments": "src/quantbt/adapters/nautilus/instruments.py",
+      "quantbt.adapters.nautilus.options": "src/quantbt/adapters/nautilus/options.py",
+      "quantbt.adapters.nautilus.reports": "src/quantbt/adapters/nautilus/reports.py",
+      "quantbt.api": "src/quantbt/api/__init__.py",
+      "quantbt.api.event_driven": "src/quantbt/api/event_driven.py",
+      "quantbt.backends": "src/quantbt/backends/__init__.py",
+      "quantbt.backends._native_event_rust": "src/quantbt/backends/_native_event_rust.py",
+      "quantbt.backends.native_audit_projection": "src/quantbt/backends/native_audit_projection.py",
+      "quantbt.backends.native_event": "src/quantbt/backends/native_event.py",
+      "quantbt.backends.native_intrabar_rust": "src/quantbt/backends/native_intrabar_rust.py",
+      "quantbt.backends.native_option": "src/quantbt/backends/native_option.py",
+      "quantbt.backends.native_package_arbitrage": "src/quantbt/backends/native_package_arbitrage.py",
+      "quantbt.backends.native_portfolio": "src/quantbt/backends/native_portfolio.py",
+      "quantbt.backends.native_portfolio_package": "src/quantbt/backends/native_portfolio_package.py",
+      "quantbt.backends.native_prepared_evaluation": "src/quantbt/backends/native_prepared_evaluation.py",
+      "quantbt.backends.native_step_access": "src/quantbt/backends/native_step_access.py",
+      "quantbt.backends.native_strategy_ir": "src/quantbt/backends/native_strategy_ir.py",
+      "quantbt.backends.native_vectorized": "src/quantbt/backends/native_vectorized.py",
+      "quantbt.backends.native_wfo": "src/quantbt/backends/native_wfo.py",
+      "quantbt.backends.native_wfo_support": "src/quantbt/backends/native_wfo_support.py",
+      "quantbt.backends.native_wfo_target": "src/quantbt/backends/native_wfo_target.py",
+      "quantbt.backends.option_validation": "src/quantbt/backends/option_validation.py",
+      "quantbt.backends.portfolio_reports": "src/quantbt/backends/portfolio_reports.py",
+      "quantbt.backends.reactive_wfo": "src/quantbt/backends/reactive_wfo.py",
+      "quantbt.backends.reactive_wfo_batch": "src/quantbt/backends/reactive_wfo_batch.py",
+      "quantbt.backends.reactive_wfo_batch_selection": "src/quantbt/backends/reactive_wfo_batch_selection.py",
+      "quantbt.backends.reactive_wfo_preparation": "src/quantbt/backends/reactive_wfo_preparation.py",
+      "quantbt.backends.reactive_wfo_support": "src/quantbt/backends/reactive_wfo_support.py",
+      "quantbt.backends.reactive_wfo_workers": "src/quantbt/backends/reactive_wfo_workers.py",
+      "quantbt.backtester": "src/quantbt/backtester.py",
+      "quantbt.contracts": "src/quantbt/contracts/__init__.py",
+      "quantbt.contracts._shared": "src/quantbt/contracts/_shared.py",
+      "quantbt.contracts.compatibility": "src/quantbt/contracts/compatibility.py",
+      "quantbt.contracts.numeric": "src/quantbt/contracts/numeric.py",
+      "quantbt.core": "src/quantbt/core/__init__.py",
+      "quantbt.core._trace_columns": "src/quantbt/core/_trace_columns.py",
+      "quantbt.core.account_metadata": "src/quantbt/core/account_metadata.py",
+      "quantbt.core.accounting_contracts": "src/quantbt/core/accounting_contracts.py",
+      "quantbt.core.arbitrage": "src/quantbt/core/arbitrage.py",
+      "quantbt.core.basket": "src/quantbt/core/basket.py",
+      "quantbt.core.carry": "src/quantbt/core/carry.py",
+      "quantbt.core.certification": "src/quantbt/core/certification.py",
+      "quantbt.core.constraints": "src/quantbt/core/constraints.py",
+      "quantbt.core.context_snapshot": "src/quantbt/core/context_snapshot.py",
+      "quantbt.core.engine": "src/quantbt/core/engine.py",
+      "quantbt.core.event": "src/quantbt/core/event.py",
+      "quantbt.core.event_contracts": "src/quantbt/core/event_contracts.py",
+      "quantbt.core.execution_contract": "src/quantbt/core/execution_contract.py",
+      "quantbt.core.execution_depth": "src/quantbt/core/execution_depth.py",
+      "quantbt.core.execution_trace": "src/quantbt/core/execution_trace.py",
+      "quantbt.core.fill_replay_v2": "src/quantbt/core/fill_replay_v2.py",
+      "quantbt.core.financial_observations": "src/quantbt/core/financial_observations.py",
+      "quantbt.core.financial_replay": "src/quantbt/core/financial_replay.py",
+      "quantbt.core.financial_transport": "src/quantbt/core/financial_transport.py",
+      "quantbt.core.funding_clock": "src/quantbt/core/funding_clock.py",
+      "quantbt.core.generated_native_event_contracts": "src/quantbt/core/generated_native_event_contracts.py",
+      "quantbt.core.generated_product_contracts": "src/quantbt/core/generated_product_contracts.py",
+      "quantbt.core.instrument_contracts": "src/quantbt/core/instrument_contracts.py",
+      "quantbt.core.instrument_registry_v2": "src/quantbt/core/instrument_registry_v2.py",
+      "quantbt.core.intrabar_kernel": "src/quantbt/core/intrabar_kernel.py",
+      "quantbt.core.intrabar_reference": "src/quantbt/core/intrabar_reference.py",
+      "quantbt.core.intrabar_session": "src/quantbt/core/intrabar_session.py",
+      "quantbt.core.liquidity_execution": "src/quantbt/core/liquidity_execution.py",
+      "quantbt.core.market_calendar_v2": "src/quantbt/core/market_calendar_v2.py",
+      "quantbt.core.market_tape": "src/quantbt/core/market_tape.py",
+      "quantbt.core.native_event_capabilities": "src/quantbt/core/native_event_capabilities.py",
+      "quantbt.core.native_event_parity": "src/quantbt/core/native_event_parity.py",
+      "quantbt.core.native_event_promotion": "src/quantbt/core/native_event_promotion.py",
+      "quantbt.core.native_result_v2": "src/quantbt/core/native_result_v2.py",
+      "quantbt.core.order_algorithms": "src/quantbt/core/order_algorithms.py",
+      "quantbt.core.order_compiler": "src/quantbt/core/order_compiler.py",
+      "quantbt.core.order_execution": "src/quantbt/core/order_execution.py",
+      "quantbt.core.order_execution_rules": "src/quantbt/core/order_execution_rules.py",
+      "quantbt.core.order_recorded": "src/quantbt/core/order_recorded.py",
+      "quantbt.core.order_risk_observations": "src/quantbt/core/order_risk_observations.py",
+      "quantbt.core.orders": "src/quantbt/core/orders.py",
+      "quantbt.core.package_events": "src/quantbt/core/package_events.py",
+      "quantbt.core.package_execution": "src/quantbt/core/package_execution.py",
+      "quantbt.core.package_execution_contracts": "src/quantbt/core/package_execution_contracts.py",
+      "quantbt.core.package_execution_v2": "src/quantbt/core/package_execution_v2.py",
+      "quantbt.core.performance_contracts": "src/quantbt/core/performance_contracts.py",
+      "quantbt.core.portfolio": "src/quantbt/core/portfolio.py",
+      "quantbt.core.portfolio_execution_contracts": "src/quantbt/core/portfolio_execution_contracts.py",
+      "quantbt.core.portfolio_validation": "src/quantbt/core/portfolio_validation.py",
+      "quantbt.core.prepared_execution_v2": "src/quantbt/core/prepared_execution_v2.py",
+      "quantbt.core.preprocessor": "src/quantbt/core/preprocessor.py",
+      "quantbt.core.product_contracts": "src/quantbt/core/product_contracts.py",
+      "quantbt.core.product_lifecycle": "src/quantbt/core/product_lifecycle.py",
+      "quantbt.core.reactive": "src/quantbt/core/reactive.py",
+      "quantbt.core.research_audit": "src/quantbt/core/research_audit.py",
+      "quantbt.core.research_audit_artifact": "src/quantbt/core/research_audit_artifact.py",
+      "quantbt.core.results": "src/quantbt/core/results.py",
+      "quantbt.core.risk": "src/quantbt/core/risk.py",
+      "quantbt.core.runtime_governance": "src/quantbt/core/runtime_governance.py",
+      "quantbt.core.schema": "src/quantbt/core/schema.py",
+      "quantbt.core.structured_orders": "src/quantbt/core/structured_orders.py",
+      "quantbt.core.target_intents": "src/quantbt/core/target_intents.py",
+      "quantbt.core.types": "src/quantbt/core/types.py",
+      "quantbt.core.vectorized": "src/quantbt/core/vectorized.py",
+      "quantbt.core.wfo_contracts": "src/quantbt/core/wfo_contracts.py",
+      "quantbt.core.wfo_evaluation": "src/quantbt/core/wfo_evaluation.py",
+      "quantbt.core.wfo_failures": "src/quantbt/core/wfo_failures.py",
+      "quantbt.core.wfo_preparation": "src/quantbt/core/wfo_preparation.py",
+      "quantbt.endpoint": "src/quantbt/endpoint.py",
+      "quantbt.engines": "src/quantbt/engines.py",
+      "quantbt.errors": "src/quantbt/errors.py",
+      "quantbt.metrics": "src/quantbt/metrics/__init__.py",
+      "quantbt.metrics.options_analytics": "src/quantbt/metrics/options_analytics.py",
+      "quantbt.metrics.performance": "src/quantbt/metrics/performance.py",
+      "quantbt.optimization": "src/quantbt/optimization/__init__.py",
+      "quantbt.optimization.callbacks": "src/quantbt/optimization/callbacks.py",
+      "quantbt.optimization.candidate_selection": "src/quantbt/optimization/candidate_selection.py",
+      "quantbt.optimization.config": "src/quantbt/optimization/config.py",
+      "quantbt.optimization.constraints": "src/quantbt/optimization/constraints.py",
+      "quantbt.optimization.evaluator": "src/quantbt/optimization/evaluator.py",
+      "quantbt.optimization.evaluators": "src/quantbt/optimization/evaluators/__init__.py",
+      "quantbt.optimization.evaluators.arbitrage": "src/quantbt/optimization/evaluators/arbitrage.py",
+      "quantbt.optimization.evaluators.generic": "src/quantbt/optimization/evaluators/generic.py",
+      "quantbt.optimization.evaluators.grid_dca": "src/quantbt/optimization/evaluators/grid_dca.py",
+      "quantbt.optimization.evaluators.intrabar": "src/quantbt/optimization/evaluators/intrabar.py",
+      "quantbt.optimization.evaluators.native_event": "src/quantbt/optimization/evaluators/native_event.py",
+      "quantbt.optimization.evaluators.options": "src/quantbt/optimization/evaluators/options.py",
+      "quantbt.optimization.evaluators.portfolio": "src/quantbt/optimization/evaluators/portfolio.py",
+      "quantbt.optimization.evaluators.signal": "src/quantbt/optimization/evaluators/signal.py",
+      "quantbt.optimization.exact_is_reuse": "src/quantbt/optimization/exact_is_reuse.py",
+      "quantbt.optimization.multiseed": "src/quantbt/optimization/multiseed.py",
+      "quantbt.optimization.objectives": "src/quantbt/optimization/objectives.py",
+      "quantbt.optimization.optimizer": "src/quantbt/optimization/optimizer.py",
+      "quantbt.optimization.parameter_space": "src/quantbt/optimization/parameter_space.py",
+      "quantbt.optimization.result": "src/quantbt/optimization/result.py",
+      "quantbt.optimization.sampler_space": "src/quantbt/optimization/sampler_space.py",
+      "quantbt.optimization.samplers": "src/quantbt/optimization/samplers.py",
+      "quantbt.optimization.space": "src/quantbt/optimization/space.py",
+      "quantbt.options": "src/quantbt/options/__init__.py",
+      "quantbt.options.authority": "src/quantbt/options/authority.py",
+      "quantbt.options.cache": "src/quantbt/options/cache.py",
+      "quantbt.options.capabilities": "src/quantbt/options/capabilities.py",
+      "quantbt.options.conventions": "src/quantbt/options/conventions.py",
+      "quantbt.options.data": "src/quantbt/options/data.py",
+      "quantbt.options.execution": "src/quantbt/options/execution.py",
+      "quantbt.options.fees": "src/quantbt/options/fees.py",
+      "quantbt.options.greeks": "src/quantbt/options/greeks.py",
+      "quantbt.options.hedging": "src/quantbt/options/hedging.py",
+      "quantbt.options.iv": "src/quantbt/options/iv.py",
+      "quantbt.options.ledger": "src/quantbt/options/ledger.py",
+      "quantbt.options.lifecycle": "src/quantbt/options/lifecycle.py",
+      "quantbt.options.margin": "src/quantbt/options/margin.py",
+      "quantbt.options.packages": "src/quantbt/options/packages.py",
+      "quantbt.options.pricing": "src/quantbt/options/pricing.py",
+      "quantbt.options.reporting": "src/quantbt/options/reporting.py",
+      "quantbt.options.schema": "src/quantbt/options/schema.py",
+      "quantbt.options.selectors": "src/quantbt/options/selectors.py",
+      "quantbt.options.strategy": "src/quantbt/options/strategy.py",
+      "quantbt.options.surface": "src/quantbt/options/surface.py",
+      "quantbt.options.tape": "src/quantbt/options/tape.py",
+      "quantbt.options.templates": "src/quantbt/options/templates/__init__.py",
+      "quantbt.options.templates.packages": "src/quantbt/options/templates/packages.py",
+      "quantbt.options.validation": "src/quantbt/options/validation.py",
+      "quantbt.planning": "src/quantbt/planning/__init__.py",
+      "quantbt.planning.capabilities": "src/quantbt/planning/capabilities.py",
+      "quantbt.planning.fingerprints": "src/quantbt/planning/fingerprints.py",
+      "quantbt.planning.models": "src/quantbt/planning/models.py",
+      "quantbt.planning.output": "src/quantbt/planning/output.py",
+      "quantbt.planning.resolve": "src/quantbt/planning/resolve.py",
+      "quantbt.portfolio": "src/quantbt/portfolio.py",
+      "quantbt.preparation": "src/quantbt/preparation/__init__.py",
+      "quantbt.preparation.cache": "src/quantbt/preparation/cache.py",
+      "quantbt.preparation.models": "src/quantbt/preparation/models.py",
+      "quantbt.preparation.native_event": "src/quantbt/preparation/native_event.py",
+      "quantbt.preparation.native_execution": "src/quantbt/preparation/native_execution.py",
+      "quantbt.preparation.native_intrabar_requests": "src/quantbt/preparation/native_intrabar_requests.py",
+      "quantbt.preparation.native_package_requests": "src/quantbt/preparation/native_package_requests.py",
+      "quantbt.preparation.native_target_requests": "src/quantbt/preparation/native_target_requests.py",
+      "quantbt.reporting": "src/quantbt/reporting/__init__.py",
+      "quantbt.reporting.arbitrage_audit": "src/quantbt/reporting/arbitrage_audit.py",
+      "quantbt.reporting.nautilus_bundle": "src/quantbt/reporting/nautilus_bundle.py",
+      "quantbt.reporting.nautilus_certification": "src/quantbt/reporting/nautilus_certification.py",
+      "quantbt.reporting.nautilus_diagnostics": "src/quantbt/reporting/nautilus_diagnostics.py",
+      "quantbt.reporting.parity": "src/quantbt/reporting/parity.py",
+      "quantbt.reporting.portfolio_audit": "src/quantbt/reporting/portfolio_audit.py",
+      "quantbt.reporting.portfolio_nautilus": "src/quantbt/reporting/portfolio_nautilus.py",
+      "quantbt.sizing": "src/quantbt/sizing/__init__.py",
+      "quantbt.sizing.fast": "src/quantbt/sizing/fast.py",
+      "quantbt.sizing.modes": "src/quantbt/sizing/modes.py",
+      "quantbt.strategies": "src/quantbt/strategies/__init__.py",
+      "quantbt.strategies.commands": "src/quantbt/strategies/commands.py",
+      "quantbt.strategies.context": "src/quantbt/strategies/context.py",
+      "quantbt.strategies.driver": "src/quantbt/strategies/driver.py",
+      "quantbt.strategies.native_ir": "src/quantbt/strategies/native_ir.py",
+      "quantbt.strategies.reactive_protocols": "src/quantbt/strategies/reactive_protocols.py",
+      "quantbt.strategies.reactive_wfo": "src/quantbt/strategies/reactive_wfo.py",
+      "quantbt.strategies.requirements": "src/quantbt/strategies/requirements.py",
+      "quantbt.strategies.wfo_prepared": "src/quantbt/strategies/wfo_prepared.py",
+      "quantbt.verification": "src/quantbt/verification/__init__.py",
+      "quantbt.verification.canonical_trace_v2": "src/quantbt/verification/canonical_trace_v2.py",
+      "quantbt.walkforward": "src/quantbt/walkforward.py"
+    },
+    "denied_payload_open_probes": [
+      "book-0.jsonl.gz"
+    ],
+    "financial_calls": 0,
+    "guard": {
+      "denied": [],
+      "inspected": 25638,
+      "mode": "CPYTHON_ENTRY_MONITOR_DISABLE_SAFE_SITES",
+      "native_calls": 0,
+      "safe_site_disables": 17502
+    },
+    "named_tests": 95,
+    "native_imports": 0,
+    "real_normalized_reads": 0,
+    "reports": [
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Units::test_counts_and_fee_match_independent_fraction",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Units::test_counts_and_fee_match_independent_fraction",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Units::test_counts_and_fee_match_independent_fraction",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Units::test_fee_inclusive_rounding_never_overspends",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Units::test_fee_inclusive_rounding_never_overspends",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Units::test_fee_inclusive_rounding_never_overspends",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Units::test_grid_no_float_repair",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Units::test_grid_no_float_repair",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Units::test_grid_no_float_repair",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Units::test_grid_no_float_repair",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Units::test_grid_no_float_repair",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Units::test_grid_no_float_repair",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Units::test_grid_no_float_repair",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Units::test_ns_and_money_overflow_rejected",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Units::test_ns_and_money_overflow_rejected",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Units::test_ns_and_money_overflow_rejected",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Units::test_ns_and_money_overflow_rejected",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Units::test_ns_and_money_overflow_rejected",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Units::test_ns_and_money_overflow_rejected",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Units::test_visible_three_quarters_floor",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Units::test_visible_three_quarters_floor",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Units::test_visible_three_quarters_floor",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Source::test_duplicate_json_keys_and_nonstring_opaque_rejected",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Source::test_duplicate_json_keys_and_nonstring_opaque_rejected",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Source::test_duplicate_json_keys_and_nonstring_opaque_rejected",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Source::test_exact_wrapper_source_units",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Source::test_exact_wrapper_source_units",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Source::test_exact_wrapper_source_units",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Source::test_opaque_field_not_exchange_sequence",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Source::test_opaque_field_not_exchange_sequence",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Source::test_opaque_field_not_exchange_sequence",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Reference::test_age_equality_and_future_query",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Reference::test_age_equality_and_future_query",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Reference::test_age_equality_and_future_query",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Reference::test_age_equality_and_future_query",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Reference::test_age_equality_and_future_query",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Reference::test_confirmed_only_no_injected_old_levels",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Reference::test_confirmed_only_no_injected_old_levels",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Reference::test_confirmed_only_no_injected_old_levels",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Reference::test_cursor_gap_poison",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Reference::test_cursor_gap_poison",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Reference::test_cursor_gap_poison",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Reference::test_depth_cap_does_not_replace_stale_top_with_deeper",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Reference::test_depth_cap_does_not_replace_stale_top_with_deeper",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Reference::test_depth_cap_does_not_replace_stale_top_with_deeper",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Reference::test_depth_tail_remains_after_top_delete",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Reference::test_depth_tail_remains_after_top_delete",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Reference::test_depth_tail_remains_after_top_delete",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Reference::test_empty_noon_bootstrap_never_fresh",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Reference::test_empty_noon_bootstrap_never_fresh",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Reference::test_empty_noon_bootstrap_never_fresh",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Reference::test_intermediate_crossing_not_repaired_by_later_group_row",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Reference::test_intermediate_crossing_not_repaired_by_later_group_row",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Reference::test_intermediate_crossing_not_repaired_by_later_group_row",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Reference::test_interval_equality_then_poison",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Reference::test_interval_equality_then_poison",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Reference::test_interval_equality_then_poison",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Reference::test_per_price_age_not_refreshed_by_other_update",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Reference::test_per_price_age_not_refreshed_by_other_update",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Reference::test_per_price_age_not_refreshed_by_other_update",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Reference::test_unknown_best_keeps_source_rank_instead_of_promoting_deeper",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Reference::test_unknown_best_keeps_source_rank_instead_of_promoting_deeper",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Reference::test_unknown_best_keeps_source_rank_instead_of_promoting_deeper",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Lowering::test_competing_pair_uses_same_reference_without_python_depletion",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Lowering::test_competing_pair_uses_same_reference_without_python_depletion",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Lowering::test_competing_pair_uses_same_reference_without_python_depletion",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Lowering::test_deleted_bbo_cannot_silently_reuse_previous_valuation",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Lowering::test_deleted_bbo_cannot_silently_reuse_previous_valuation",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Lowering::test_deleted_bbo_cannot_silently_reuse_previous_valuation",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Lowering::test_future_mutation_keeps_earlier_command_and_band",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Lowering::test_future_mutation_keeps_earlier_command_and_band",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Lowering::test_future_mutation_keeps_earlier_command_and_band",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Lowering::test_fx_causal_oldest_price_age_no_terminal_opening_fx",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Lowering::test_fx_causal_oldest_price_age_no_terminal_opening_fx",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Lowering::test_fx_causal_oldest_price_age_no_terminal_opening_fx",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Lowering::test_gap_invalidation_bound_to_gap_not_later_row",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Lowering::test_gap_invalidation_bound_to_gap_not_later_row",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Lowering::test_gap_invalidation_bound_to_gap_not_later_row",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Lowering::test_gap_quarantines_whole_remainder_no_reset",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Lowering::test_gap_quarantines_whole_remainder_no_reset",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Lowering::test_gap_quarantines_whole_remainder_no_reset",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Lowering::test_generated_event_upper_bound_accounts_for_book_feedback",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Lowering::test_generated_event_upper_bound_accounts_for_book_feedback",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Lowering::test_generated_event_upper_bound_accounts_for_book_feedback",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Lowering::test_missing_level_blocks_fixed_slot_without_retiming",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Lowering::test_missing_level_blocks_fixed_slot_without_retiming",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Lowering::test_missing_level_blocks_fixed_slot_without_retiming",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Lowering::test_whole_group_zero_readd_preserved_no_row_microstep",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Lowering::test_whole_group_zero_readd_preserved_no_row_microstep",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::Lowering::test_whole_group_zero_readd_preserved_no_row_microstep",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::IndependentOverlayEquations::test_delete_readd_changes_available_not_same_snapshot",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::IndependentOverlayEquations::test_delete_readd_changes_available_not_same_snapshot",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::IndependentOverlayEquations::test_delete_readd_changes_available_not_same_snapshot",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::IndependentOverlayEquations::test_k02_reconfirmation_and_no_double_consumption",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::IndependentOverlayEquations::test_k02_reconfirmation_and_no_double_consumption",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::IndependentOverlayEquations::test_k02_reconfirmation_and_no_double_consumption",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::IndependentOverlayEquations::test_snapshot_clips_consumed_not_refill",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::IndependentOverlayEquations::test_snapshot_clips_consumed_not_refill",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::IndependentOverlayEquations::test_snapshot_clips_consumed_not_refill",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::TypedCold::test_control_exact_shared_constructor_boundary",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::TypedCold::test_control_exact_shared_constructor_boundary",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::TypedCold::test_control_exact_shared_constructor_boundary",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::TypedCold::test_fx_hold_cannot_be_lowered_to_runnable_request",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::TypedCold::test_fx_hold_cannot_be_lowered_to_runnable_request",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::TypedCold::test_fx_hold_cannot_be_lowered_to_runnable_request",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::TypedCold::test_missing_band_is_held_not_fabricated",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::TypedCold::test_missing_band_is_held_not_fabricated",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::TypedCold::test_missing_band_is_held_not_fabricated",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::TypedCold::test_mutable_input_not_shared_with_typed_request",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::TypedCold::test_mutable_input_not_shared_with_typed_request",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::TypedCold::test_mutable_input_not_shared_with_typed_request",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::TypedCold::test_prefix_band_installed_only_when_reference_available",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::TypedCold::test_prefix_band_installed_only_when_reference_available",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::TypedCold::test_prefix_band_installed_only_when_reference_available",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::TypedCold::test_source_no_initial_base_fx_and_exact_count",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::TypedCold::test_source_no_initial_base_fx_and_exact_count",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_adapter.py::TypedCold::test_source_no_initial_base_fx_and_exact_count",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_lossless_bigint_null_arbitrary_arrays_and_schema",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_lossless_bigint_null_arbitrary_arrays_and_schema",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_lossless_bigint_null_arbitrary_arrays_and_schema",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_independent_cold_cash_base_fees_and_synthetic_label",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_independent_cold_cash_base_fees_and_synthetic_label",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_independent_cold_cash_base_fees_and_synthetic_label",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_exact_zero_fee_controls_preserve_empty_fee_rows_without_fabrication",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_exact_zero_fee_controls_preserve_empty_fee_rows_without_fabrication",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_exact_zero_fee_controls_preserve_empty_fee_rows_without_fabrication",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_no_fill_or_rejected_packet_has_explicit_empty_ledger_and_unchanged_cash[False]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_no_fill_or_rejected_packet_has_explicit_empty_ledger_and_unchanged_cash[False]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_no_fill_or_rejected_packet_has_explicit_empty_ledger_and_unchanged_cash[False]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_no_fill_or_rejected_packet_has_explicit_empty_ledger_and_unchanged_cash[True]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_no_fill_or_rejected_packet_has_explicit_empty_ledger_and_unchanged_cash[True]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_no_fill_or_rejected_packet_has_explicit_empty_ledger_and_unchanged_cash[True]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_counters_are_preserved_before_independent_rejection[report_count-3]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_counters_are_preserved_before_independent_rejection[report_count-3]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_counters_are_preserved_before_independent_rejection[report_count-3]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_counters_are_preserved_before_independent_rejection[order_count-2]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_counters_are_preserved_before_independent_rejection[order_count-2]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_counters_are_preserved_before_independent_rejection[order_count-2]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_counters_are_preserved_before_independent_rejection[command_count-0]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_counters_are_preserved_before_independent_rejection[command_count-0]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_counters_are_preserved_before_independent_rejection[command_count-0]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_counters_are_preserved_before_independent_rejection[original_fill_count-2]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_counters_are_preserved_before_independent_rejection[original_fill_count-2]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_counters_are_preserved_before_independent_rejection[original_fill_count-2]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_counters_are_preserved_before_independent_rejection[correction_count-1]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_counters_are_preserved_before_independent_rejection[correction_count-1]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_counters_are_preserved_before_independent_rejection[correction_count-1]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_counters_are_preserved_before_independent_rejection[rejected_count-1]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_counters_are_preserved_before_independent_rejection[rejected_count-1]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_counters_are_preserved_before_independent_rejection[rejected_count-1]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_counters_are_preserved_before_independent_rejection[delivered_account_report_count-0]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_counters_are_preserved_before_independent_rejection[delivered_account_report_count-0]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_counters_are_preserved_before_independent_rejection[delivered_account_report_count-0]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_join_mask_fee_status_and_quantity_mismatches_fail_cold[report_ids-13-999]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_join_mask_fee_status_and_quantity_mismatches_fail_cold[report_ids-13-999]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_join_mask_fee_status_and_quantity_mismatches_fail_cold[report_ids-13-999]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_join_mask_fee_status_and_quantity_mismatches_fail_cold[report_ids_valid-12-False]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_join_mask_fee_status_and_quantity_mismatches_fail_cold[report_ids_valid-12-False]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_join_mask_fee_status_and_quantity_mismatches_fail_cold[report_ids_valid-12-False]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_join_mask_fee_status_and_quantity_mismatches_fail_cold[report_fee_report_ids-0-999]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_join_mask_fee_status_and_quantity_mismatches_fail_cold[report_fee_report_ids-0-999]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_join_mask_fee_status_and_quantity_mismatches_fail_cold[report_fee_report_ids-0-999]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_join_mask_fee_status_and_quantity_mismatches_fail_cold[report_fee_currencies-0-1]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_join_mask_fee_status_and_quantity_mismatches_fail_cold[report_fee_currencies-0-1]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_join_mask_fee_status_and_quantity_mismatches_fail_cold[report_fee_currencies-0-1]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_join_mask_fee_status_and_quantity_mismatches_fail_cold[report_fee_counts-0-3]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_join_mask_fee_status_and_quantity_mismatches_fail_cold[report_fee_counts-0-3]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_join_mask_fee_status_and_quantity_mismatches_fail_cold[report_fee_counts-0-3]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_join_mask_fee_status_and_quantity_mismatches_fail_cold[report_sides-2--1]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_join_mask_fee_status_and_quantity_mismatches_fail_cold[report_sides-2--1]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_join_mask_fee_status_and_quantity_mismatches_fail_cold[report_sides-2--1]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_join_mask_fee_status_and_quantity_mismatches_fail_cold[report_fill_price_ticks-2-101]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_join_mask_fee_status_and_quantity_mismatches_fail_cold[report_fill_price_ticks-2-101]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_join_mask_fee_status_and_quantity_mismatches_fail_cold[report_fill_price_ticks-2-101]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_join_mask_fee_status_and_quantity_mismatches_fail_cold[report_fill_price_valid-2-False]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_join_mask_fee_status_and_quantity_mismatches_fail_cold[report_fill_price_valid-2-False]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_join_mask_fee_status_and_quantity_mismatches_fail_cold[report_fill_price_valid-2-False]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_join_mask_fee_status_and_quantity_mismatches_fail_cold[report_quantities-11-1]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_join_mask_fee_status_and_quantity_mismatches_fail_cold[report_quantities-11-1]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_join_mask_fee_status_and_quantity_mismatches_fail_cold[report_quantities-11-1]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_join_mask_fee_status_and_quantity_mismatches_fail_cold[order_quantities-3-0]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_join_mask_fee_status_and_quantity_mismatches_fail_cold[order_quantities-3-0]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_join_mask_fee_status_and_quantity_mismatches_fail_cold[order_quantities-3-0]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_join_mask_fee_status_and_quantity_mismatches_fail_cold[account_operation_ids-0-999]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_join_mask_fee_status_and_quantity_mismatches_fail_cold[account_operation_ids-0-999]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_join_mask_fee_status_and_quantity_mismatches_fail_cold[account_operation_ids-0-999]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_no_absent_or_truncated_ledger_is_silently_accepted[null-posting_metadata]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_no_absent_or_truncated_ledger_is_silently_accepted[null-posting_metadata]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_no_absent_or_truncated_ledger_is_silently_accepted[null-posting_metadata]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_no_absent_or_truncated_ledger_is_silently_accepted[null-posting_counts]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_no_absent_or_truncated_ledger_is_silently_accepted[null-posting_counts]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_no_absent_or_truncated_ledger_is_silently_accepted[null-posting_counts]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_no_absent_or_truncated_ledger_is_silently_accepted[null-balance_counts]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_no_absent_or_truncated_ledger_is_silently_accepted[null-balance_counts]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_no_absent_or_truncated_ledger_is_silently_accepted[null-balance_counts]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_no_absent_or_truncated_ledger_is_silently_accepted[absent-posting_metadata]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_no_absent_or_truncated_ledger_is_silently_accepted[absent-posting_metadata]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_no_absent_or_truncated_ledger_is_silently_accepted[absent-posting_metadata]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_no_absent_or_truncated_ledger_is_silently_accepted[absent-posting_counts]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_no_absent_or_truncated_ledger_is_silently_accepted[absent-posting_counts]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_no_absent_or_truncated_ledger_is_silently_accepted[absent-posting_counts]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_no_absent_or_truncated_ledger_is_silently_accepted[absent-balance_counts]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_no_absent_or_truncated_ledger_is_silently_accepted[absent-balance_counts]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_no_absent_or_truncated_ledger_is_silently_accepted[absent-balance_counts]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_no_absent_or_truncated_ledger_is_silently_accepted[truncated-posting_metadata]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_no_absent_or_truncated_ledger_is_silently_accepted[truncated-posting_metadata]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_no_absent_or_truncated_ledger_is_silently_accepted[truncated-posting_metadata]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_no_absent_or_truncated_ledger_is_silently_accepted[truncated-posting_counts]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_no_absent_or_truncated_ledger_is_silently_accepted[truncated-posting_counts]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_no_absent_or_truncated_ledger_is_silently_accepted[truncated-posting_counts]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_no_absent_or_truncated_ledger_is_silently_accepted[truncated-balance_counts]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_no_absent_or_truncated_ledger_is_silently_accepted[truncated-balance_counts]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_no_absent_or_truncated_ledger_is_silently_accepted[truncated-balance_counts]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_actual_ledger_continuity_and_terminal_conservation[posting_counts-0-999]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_actual_ledger_continuity_and_terminal_conservation[posting_counts-0-999]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_actual_ledger_continuity_and_terminal_conservation[posting_counts-0-999]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_actual_ledger_continuity_and_terminal_conservation[posting_counts-1-797]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_actual_ledger_continuity_and_terminal_conservation[posting_counts-1-797]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_actual_ledger_continuity_and_terminal_conservation[posting_counts-1-797]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_actual_ledger_continuity_and_terminal_conservation[posting_metadata-0--1]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_actual_ledger_continuity_and_terminal_conservation[posting_metadata-0--1]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_actual_ledger_continuity_and_terminal_conservation[posting_metadata-0--1]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_actual_ledger_continuity_and_terminal_conservation[posting_metadata-6-3]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_actual_ledger_continuity_and_terminal_conservation[posting_metadata-6-3]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_actual_ledger_continuity_and_terminal_conservation[posting_metadata-6-3]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_actual_ledger_continuity_and_terminal_conservation[balance_counts-0-799]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_actual_ledger_continuity_and_terminal_conservation[balance_counts-0-799]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_actual_ledger_continuity_and_terminal_conservation[balance_counts-0-799]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_schema_change_is_saved_before_accounting_rejects",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_schema_change_is_saved_before_accounting_rejects",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_schema_change_is_saved_before_accounting_rejects",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_content_hashes_reject_corruption_and_truncation[corrupt-header]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_content_hashes_reject_corruption_and_truncation[corrupt-header]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_content_hashes_reject_corruption_and_truncation[corrupt-header]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_content_hashes_reject_corruption_and_truncation[corrupt-arrays]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_content_hashes_reject_corruption_and_truncation[corrupt-arrays]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_content_hashes_reject_corruption_and_truncation[corrupt-arrays]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_content_hashes_reject_corruption_and_truncation[truncate-header]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_content_hashes_reject_corruption_and_truncation[truncate-header]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_content_hashes_reject_corruption_and_truncation[truncate-header]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_content_hashes_reject_corruption_and_truncation[truncate-arrays]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_content_hashes_reject_corruption_and_truncation[truncate-arrays]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_content_hashes_reject_corruption_and_truncation[truncate-arrays]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_manifest_requires_external_hash_pin",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_manifest_requires_external_hash_pin",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_manifest_requires_external_hash_pin",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_failure_packet_survives_audit_assertion_and_retains_exception_metadata",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_failure_packet_survives_audit_assertion_and_retains_exception_metadata",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_failure_packet_survives_audit_assertion_and_retains_exception_metadata",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_no_result_exception_packet_is_readable_but_not_accounting_proof",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_no_result_exception_packet_is_readable_but_not_accounting_proof",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_no_result_exception_packet_is_readable_but_not_accounting_proof",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_exclusive_publication_never_replaces_prior_failure_or_packet",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_exclusive_publication_never_replaces_prior_failure_or_packet",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_exclusive_publication_never_replaces_prior_failure_or_packet",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_publication_failure_does_not_publish_complete_manifest",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_publication_failure_does_not_publish_complete_manifest",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_publication_failure_does_not_publish_complete_manifest",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_synthetic_object_cannot_be_labeled_actual_native",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_synthetic_object_cannot_be_labeled_actual_native",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_synthetic_object_cannot_be_labeled_actual_native",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_money_grid_and_fee_inputs_cannot_be_rounded_to_pass",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_money_grid_and_fee_inputs_cannot_be_rounded_to_pass",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_money_grid_and_fee_inputs_cannot_be_rounded_to_pass",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_capture_cap_failure_retains_intent_and_small_failure_not_complete_output[array_bytes]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_capture_cap_failure_retains_intent_and_small_failure_not_complete_output[array_bytes]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_capture_cap_failure_retains_intent_and_small_failure_not_complete_output[array_bytes]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_capture_cap_failure_retains_intent_and_small_failure_not_complete_output[array_count]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_capture_cap_failure_retains_intent_and_small_failure_not_complete_output[array_count]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_capture_cap_failure_retains_intent_and_small_failure_not_complete_output[array_count]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_capture_cap_failure_retains_intent_and_small_failure_not_complete_output[header_bytes]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_capture_cap_failure_retains_intent_and_small_failure_not_complete_output[header_bytes]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_capture_cap_failure_retains_intent_and_small_failure_not_complete_output[header_bytes]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_capture_cap_failure_retains_intent_and_small_failure_not_complete_output[unsupported]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_capture_cap_failure_retains_intent_and_small_failure_not_complete_output[unsupported]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_capture_cap_failure_retains_intent_and_small_failure_not_complete_output[unsupported]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_pre_admission_unknown_or_excessive_output_stays_held",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_pre_admission_unknown_or_excessive_output_stays_held",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_pre_admission_unknown_or_excessive_output_stays_held",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_getter_failure_preserves_other_fields_and_is_not_complete_accounting",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_getter_failure_preserves_other_fields_and_is_not_complete_accounting",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_limited_packets.py::test_getter_failure_preserves_other_fields_and_is_not_complete_accounting",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_indexed_reference_matches_original_normal_tape",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_indexed_reference_matches_original_normal_tape",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_indexed_reference_matches_original_normal_tape",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_valid_midstream_snapshot_replacement_clears_removed_prices_and_ages",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_valid_midstream_snapshot_replacement_clears_removed_prices_and_ages",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_valid_midstream_snapshot_replacement_clears_removed_prices_and_ages",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_indexed_reference_matches_original_adverse_and_bootstrap[cross]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_indexed_reference_matches_original_adverse_and_bootstrap[cross]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_indexed_reference_matches_original_adverse_and_bootstrap[cross]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_indexed_reference_matches_original_adverse_and_bootstrap[cursor]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_indexed_reference_matches_original_adverse_and_bootstrap[cursor]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_indexed_reference_matches_original_adverse_and_bootstrap[cursor]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_indexed_reference_matches_original_adverse_and_bootstrap[time]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_indexed_reference_matches_original_adverse_and_bootstrap[time]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_indexed_reference_matches_original_adverse_and_bootstrap[time]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_indexed_reference_matches_original_adverse_and_bootstrap[interval]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_indexed_reference_matches_original_adverse_and_bootstrap[interval]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_indexed_reference_matches_original_adverse_and_bootstrap[interval]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_indexed_reference_matches_original_adverse_and_bootstrap[snapshot]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_indexed_reference_matches_original_adverse_and_bootstrap[snapshot]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_indexed_reference_matches_original_adverse_and_bootstrap[snapshot]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_indexed_reference_matches_original_adverse_and_bootstrap[unknown_age]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_indexed_reference_matches_original_adverse_and_bootstrap[unknown_age]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_indexed_reference_matches_original_adverse_and_bootstrap[unknown_age]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_indexed_reference_randomized_updates_and_tail_removal",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_indexed_reference_randomized_updates_and_tail_removal",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_indexed_reference_randomized_updates_and_tail_removal",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_indexed_reference_preserves_known_state_cap_and_independent_instances",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_indexed_reference_preserves_known_state_cap_and_independent_instances",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_indexed_reference_preserves_known_state_cap_and_independent_instances",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_full_lowering_preserves_descriptors_and_future_mutation",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_full_lowering_preserves_descriptors_and_future_mutation",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_full_lowering_preserves_descriptors_and_future_mutation",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_monitor_denies_repeated_alias_and_nested_calls_before_body",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_monitor_denies_repeated_alias_and_nested_calls_before_body",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_monitor_denies_repeated_alias_and_nested_calls_before_body",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_monitor_retains_all_legacy_forbidden_names[run_financial_replay]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_monitor_retains_all_legacy_forbidden_names[run_financial_replay]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_monitor_retains_all_legacy_forbidden_names[run_financial_replay]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_monitor_retains_all_legacy_forbidden_names[native_financial_module]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_monitor_retains_all_legacy_forbidden_names[native_financial_module]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_monitor_retains_all_legacy_forbidden_names[native_financial_module]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_monitor_retains_all_legacy_forbidden_names[execute]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_monitor_retains_all_legacy_forbidden_names[execute]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_monitor_retains_all_legacy_forbidden_names[execute]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_monitor_retains_all_legacy_forbidden_names[restore]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_monitor_retains_all_legacy_forbidden_names[restore]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_monitor_retains_all_legacy_forbidden_names[restore]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_monitor_retains_all_legacy_forbidden_names[_engine_test]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_monitor_retains_all_legacy_forbidden_names[_engine_test]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_monitor_retains_all_legacy_forbidden_names[_engine_test]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_monitor_endpoint_constructor_and_busy_slot_fail_closed",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_monitor_endpoint_constructor_and_busy_slot_fail_closed",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_monitor_endpoint_constructor_and_busy_slot_fail_closed",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_monitor_checks_runtime_self_even_after_shared_constructor_safe_warmup",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_monitor_checks_runtime_self_even_after_shared_constructor_safe_warmup",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_monitor_checks_runtime_self_even_after_shared_constructor_safe_warmup",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_monitor_reinstall_does_not_reuse_safe_site_decision_for_new_scope",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_monitor_reinstall_does_not_reuse_safe_site_decision_for_new_scope",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_monitor_reinstall_does_not_reuse_safe_site_decision_for_new_scope",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_monitor_also_denies_already_started_generator_resume[next]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_monitor_also_denies_already_started_generator_resume[next]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_monitor_also_denies_already_started_generator_resume[next]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_monitor_also_denies_already_started_generator_resume[throw]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_monitor_also_denies_already_started_generator_resume[throw]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_monitor_also_denies_already_started_generator_resume[throw]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_monitor_safe_repeated_sites_disable_without_disarming_denial",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_monitor_safe_repeated_sites_disable_without_disarming_denial",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_monitor_safe_repeated_sites_disable_without_disarming_denial",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_synthetic_worker_blocks_dirfd_relative_real_payload_open",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_synthetic_worker_blocks_dirfd_relative_real_payload_open",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_synthetic_worker_blocks_dirfd_relative_real_payload_open",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_registered_profile_tape_is_fresh_under_both_reference_views",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_registered_profile_tape_is_fresh_under_both_reference_views",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_performance.py::test_registered_profile_tape_is_fresh_under_both_reference_views",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_pipeline.py::test_pipeline_checkpoints_precede_lowering_and_reuse_exact_controls",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_pipeline.py::test_pipeline_checkpoints_precede_lowering_and_reuse_exact_controls",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_pipeline.py::test_pipeline_checkpoints_precede_lowering_and_reuse_exact_controls",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_pipeline.py::test_pipeline_failure_retains_validated_rows_without_free_read_retry",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_pipeline.py::test_pipeline_failure_retains_validated_rows_without_free_read_retry",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_pipeline.py::test_pipeline_failure_retains_validated_rows_without_free_read_retry",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_pipeline.py::test_reader_never_requests_past_remaining_expansion_budget",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_pipeline.py::test_reader_never_requests_past_remaining_expansion_budget",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_pipeline.py::test_reader_never_requests_past_remaining_expansion_budget",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_empty_status_preserves_historical_upper_debit",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_empty_status_preserves_historical_upper_debit",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_empty_status_preserves_historical_upper_debit",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_reader_cross_checks_current_window_against_cached_identity",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_reader_cross_checks_current_window_against_cached_identity",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_reader_cross_checks_current_window_against_cached_identity",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_source_intent_is_durable_before_open_and_cached_rows_never_reopen",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_source_intent_is_durable_before_open_and_cached_rows_never_reopen",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_source_intent_is_durable_before_open_and_cached_rows_never_reopen",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_source_failure_holds_entire_reservation_and_prevents_retry[crc]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_source_failure_holds_entire_reservation_and_prevents_retry[crc]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_source_failure_holds_entire_reservation_and_prevents_retry[crc]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_source_failure_holds_entire_reservation_and_prevents_retry[count]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_source_failure_holds_entire_reservation_and_prevents_retry[count]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_source_failure_holds_entire_reservation_and_prevents_retry[count]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_source_failure_holds_entire_reservation_and_prevents_retry[interrupt]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_source_failure_holds_entire_reservation_and_prevents_retry[interrupt]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_source_failure_holds_entire_reservation_and_prevents_retry[interrupt]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_crash_after_intent_cannot_be_completed_or_retried_by_new_owner",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_crash_after_intent_cannot_be_completed_or_retried_by_new_owner",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_crash_after_intent_cannot_be_completed_or_retried_by_new_owner",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_two_window_exact_cumulative_upper_debit_and_finite_intents",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_two_window_exact_cumulative_upper_debit_and_finite_intents",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_two_window_exact_cumulative_upper_debit_and_finite_intents",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_lossless_rows_keep_bigints_ties_zero_readd_order_and_lineage",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_lossless_rows_keep_bigints_ties_zero_readd_order_and_lineage",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_lossless_rows_keep_bigints_ties_zero_readd_order_and_lineage",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_identity_changes_cannot_reuse_or_replace_rows[source]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_identity_changes_cannot_reuse_or_replace_rows[source]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_identity_changes_cannot_reuse_or_replace_rows[source]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_identity_changes_cannot_reuse_or_replace_rows[builder]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_identity_changes_cannot_reuse_or_replace_rows[builder]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_identity_changes_cannot_reuse_or_replace_rows[builder]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_identity_changes_cannot_reuse_or_replace_rows[window]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_identity_changes_cannot_reuse_or_replace_rows[window]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_identity_changes_cannot_reuse_or_replace_rows[window]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_identity_changes_cannot_reuse_or_replace_rows[lineage]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_identity_changes_cannot_reuse_or_replace_rows[lineage]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_identity_changes_cannot_reuse_or_replace_rows[lineage]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_read_count_bounds_cannot_release_reservation[0]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_read_count_bounds_cannot_release_reservation[0]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_read_count_bounds_cannot_release_reservation[0]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_read_count_bounds_cannot_release_reservation[-1]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_read_count_bounds_cannot_release_reservation[-1]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_read_count_bounds_cannot_release_reservation[-1]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_read_count_bounds_cannot_release_reservation[True]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_read_count_bounds_cannot_release_reservation[True]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_read_count_bounds_cannot_release_reservation[True]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_read_count_bounds_cannot_release_reservation[16777217]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_read_count_bounds_cannot_release_reservation[16777217]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_read_count_bounds_cannot_release_reservation[16777217]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_validation_is_required_before_checkpoint_seal[crc_validated]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_validation_is_required_before_checkpoint_seal[crc_validated]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_validation_is_required_before_checkpoint_seal[crc_validated]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_validation_is_required_before_checkpoint_seal[count_validated]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_validation_is_required_before_checkpoint_seal[count_validated]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_validation_is_required_before_checkpoint_seal[count_validated]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_bad_parsed_rows_never_get_sealed[count]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_bad_parsed_rows_never_get_sealed[count]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_bad_parsed_rows_never_get_sealed[count]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_bad_parsed_rows_never_get_sealed[cursor]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_bad_parsed_rows_never_get_sealed[cursor]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_bad_parsed_rows_never_get_sealed[cursor]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_bad_parsed_rows_never_get_sealed[member]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_bad_parsed_rows_never_get_sealed[member]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_bad_parsed_rows_never_get_sealed[member]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_bad_parsed_rows_never_get_sealed[clock]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_bad_parsed_rows_never_get_sealed[clock]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_bad_parsed_rows_never_get_sealed[clock]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_bad_parsed_rows_never_get_sealed[kind]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_bad_parsed_rows_never_get_sealed[kind]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_bad_parsed_rows_never_get_sealed[kind]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_bad_parsed_rows_never_get_sealed[size]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_bad_parsed_rows_never_get_sealed[size]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_bad_parsed_rows_never_get_sealed[size]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_bad_parsed_rows_never_get_sealed[duplicate]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_bad_parsed_rows_never_get_sealed[duplicate]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_bad_parsed_rows_never_get_sealed[duplicate]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_journal_corruption_fails_closed[hash]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_journal_corruption_fails_closed[hash]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_journal_corruption_fails_closed[hash]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_journal_corruption_fails_closed[partial]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_journal_corruption_fails_closed[partial]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_journal_corruption_fails_closed[partial]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_journal_corruption_fails_closed[oversize]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_journal_corruption_fails_closed[oversize]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_journal_corruption_fails_closed[oversize]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_journal_corruption_fails_closed[gap]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_journal_corruption_fails_closed[gap]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_journal_corruption_fails_closed[gap]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_bad_checkpoint_is_not_a_reason_to_decode_again[missing]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_bad_checkpoint_is_not_a_reason_to_decode_again[missing]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_bad_checkpoint_is_not_a_reason_to_decode_again[missing]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_bad_checkpoint_is_not_a_reason_to_decode_again[partial]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_bad_checkpoint_is_not_a_reason_to_decode_again[partial]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_bad_checkpoint_is_not_a_reason_to_decode_again[partial]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_bad_checkpoint_is_not_a_reason_to_decode_again[hash]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_bad_checkpoint_is_not_a_reason_to_decode_again[hash]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_bad_checkpoint_is_not_a_reason_to_decode_again[hash]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_bad_checkpoint_is_not_a_reason_to_decode_again[schema]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_bad_checkpoint_is_not_a_reason_to_decode_again[schema]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_bad_checkpoint_is_not_a_reason_to_decode_again[schema]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_bad_checkpoint_is_not_a_reason_to_decode_again[pickle]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_bad_checkpoint_is_not_a_reason_to_decode_again[pickle]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_bad_checkpoint_is_not_a_reason_to_decode_again[pickle]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_intent_publication_failure_does_not_open_source",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_intent_publication_failure_does_not_open_source",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_intent_publication_failure_does_not_open_source",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_crash_during_checkpoint_publication_leaves_no_usable_unsealed_rows",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_crash_during_checkpoint_publication_leaves_no_usable_unsealed_rows",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_crash_during_checkpoint_publication_leaves_no_usable_unsealed_rows",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_stage_start_and_lossless_output_are_durable_with_timing",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_stage_start_and_lossless_output_are_durable_with_timing",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_stage_start_and_lossless_output_are_durable_with_timing",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_failed_or_interrupted_stage_does_not_invalidate_parsed_rows[error0]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_failed_or_interrupted_stage_does_not_invalidate_parsed_rows[error0]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_failed_or_interrupted_stage_does_not_invalidate_parsed_rows[error0]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_failed_or_interrupted_stage_does_not_invalidate_parsed_rows[error1]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_failed_or_interrupted_stage_does_not_invalidate_parsed_rows[error1]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_failed_or_interrupted_stage_does_not_invalidate_parsed_rows[error1]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_failed_or_interrupted_stage_does_not_invalidate_parsed_rows[error2]",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_failed_or_interrupted_stage_does_not_invalidate_parsed_rows[error2]",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_failed_or_interrupted_stage_does_not_invalidate_parsed_rows[error2]",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_stage_encoding_failure_is_retained_not_sealed",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_stage_encoding_failure_is_retained_not_sealed",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_stage_encoding_failure_is_retained_not_sealed",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_fixed_caps_and_immutable_existing_intent",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_fixed_caps_and_immutable_existing_intent",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_fixed_caps_and_immutable_existing_intent",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_bounded_checkpoint_reload_rejects_oversized_reference",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_bounded_checkpoint_reload_rejects_oversized_reference",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_bounded_checkpoint_reload_rejects_oversized_reference",
+        "outcome": "passed",
+        "when": "teardown"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_journal_event_count_is_finite",
+        "outcome": "passed",
+        "when": "setup"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_journal_event_count_is_finite",
+        "outcome": "passed",
+        "when": "call"
+      },
+      {
+        "nodeid": "tests/liquidity_q121165/test_preparation_progress.py::test_journal_event_count_is_finite",
+        "outcome": "passed",
+        "when": "teardown"
+      }
+    ],
+    "roster": [
+      "tests/liquidity_q121165/test_limited_adapter.py::Units::test_counts_and_fee_match_independent_fraction",
+      "tests/liquidity_q121165/test_limited_adapter.py::Units::test_fee_inclusive_rounding_never_overspends",
+      "tests/liquidity_q121165/test_limited_adapter.py::Units::test_grid_no_float_repair",
+      "tests/liquidity_q121165/test_limited_adapter.py::Units::test_ns_and_money_overflow_rejected",
+      "tests/liquidity_q121165/test_limited_adapter.py::Units::test_visible_three_quarters_floor",
+      "tests/liquidity_q121165/test_limited_adapter.py::Source::test_duplicate_json_keys_and_nonstring_opaque_rejected",
+      "tests/liquidity_q121165/test_limited_adapter.py::Source::test_exact_wrapper_source_units",
+      "tests/liquidity_q121165/test_limited_adapter.py::Source::test_opaque_field_not_exchange_sequence",
+      "tests/liquidity_q121165/test_limited_adapter.py::Reference::test_age_equality_and_future_query",
+      "tests/liquidity_q121165/test_limited_adapter.py::Reference::test_confirmed_only_no_injected_old_levels",
+      "tests/liquidity_q121165/test_limited_adapter.py::Reference::test_cursor_gap_poison",
+      "tests/liquidity_q121165/test_limited_adapter.py::Reference::test_depth_cap_does_not_replace_stale_top_with_deeper",
+      "tests/liquidity_q121165/test_limited_adapter.py::Reference::test_depth_tail_remains_after_top_delete",
+      "tests/liquidity_q121165/test_limited_adapter.py::Reference::test_empty_noon_bootstrap_never_fresh",
+      "tests/liquidity_q121165/test_limited_adapter.py::Reference::test_intermediate_crossing_not_repaired_by_later_group_row",
+      "tests/liquidity_q121165/test_limited_adapter.py::Reference::test_interval_equality_then_poison",
+      "tests/liquidity_q121165/test_limited_adapter.py::Reference::test_per_price_age_not_refreshed_by_other_update",
+      "tests/liquidity_q121165/test_limited_adapter.py::Reference::test_unknown_best_keeps_source_rank_instead_of_promoting_deeper",
+      "tests/liquidity_q121165/test_limited_adapter.py::Lowering::test_competing_pair_uses_same_reference_without_python_depletion",
+      "tests/liquidity_q121165/test_limited_adapter.py::Lowering::test_deleted_bbo_cannot_silently_reuse_previous_valuation",
+      "tests/liquidity_q121165/test_limited_adapter.py::Lowering::test_future_mutation_keeps_earlier_command_and_band",
+      "tests/liquidity_q121165/test_limited_adapter.py::Lowering::test_fx_causal_oldest_price_age_no_terminal_opening_fx",
+      "tests/liquidity_q121165/test_limited_adapter.py::Lowering::test_gap_invalidation_bound_to_gap_not_later_row",
+      "tests/liquidity_q121165/test_limited_adapter.py::Lowering::test_gap_quarantines_whole_remainder_no_reset",
+      "tests/liquidity_q121165/test_limited_adapter.py::Lowering::test_generated_event_upper_bound_accounts_for_book_feedback",
+      "tests/liquidity_q121165/test_limited_adapter.py::Lowering::test_missing_level_blocks_fixed_slot_without_retiming",
+      "tests/liquidity_q121165/test_limited_adapter.py::Lowering::test_whole_group_zero_readd_preserved_no_row_microstep",
+      "tests/liquidity_q121165/test_limited_adapter.py::IndependentOverlayEquations::test_delete_readd_changes_available_not_same_snapshot",
+      "tests/liquidity_q121165/test_limited_adapter.py::IndependentOverlayEquations::test_k02_reconfirmation_and_no_double_consumption",
+      "tests/liquidity_q121165/test_limited_adapter.py::IndependentOverlayEquations::test_snapshot_clips_consumed_not_refill",
+      "tests/liquidity_q121165/test_limited_adapter.py::TypedCold::test_control_exact_shared_constructor_boundary",
+      "tests/liquidity_q121165/test_limited_adapter.py::TypedCold::test_fx_hold_cannot_be_lowered_to_runnable_request",
+      "tests/liquidity_q121165/test_limited_adapter.py::TypedCold::test_missing_band_is_held_not_fabricated",
+      "tests/liquidity_q121165/test_limited_adapter.py::TypedCold::test_mutable_input_not_shared_with_typed_request",
+      "tests/liquidity_q121165/test_limited_adapter.py::TypedCold::test_prefix_band_installed_only_when_reference_available",
+      "tests/liquidity_q121165/test_limited_adapter.py::TypedCold::test_source_no_initial_base_fx_and_exact_count",
+      "tests/liquidity_q121165/test_limited_packets.py::test_lossless_bigint_null_arbitrary_arrays_and_schema",
+      "tests/liquidity_q121165/test_limited_packets.py::test_independent_cold_cash_base_fees_and_synthetic_label",
+      "tests/liquidity_q121165/test_limited_packets.py::test_exact_zero_fee_controls_preserve_empty_fee_rows_without_fabrication",
+      "tests/liquidity_q121165/test_limited_packets.py::test_no_fill_or_rejected_packet_has_explicit_empty_ledger_and_unchanged_cash[False]",
+      "tests/liquidity_q121165/test_limited_packets.py::test_no_fill_or_rejected_packet_has_explicit_empty_ledger_and_unchanged_cash[True]",
+      "tests/liquidity_q121165/test_limited_packets.py::test_counters_are_preserved_before_independent_rejection[report_count-3]",
+      "tests/liquidity_q121165/test_limited_packets.py::test_counters_are_preserved_before_independent_rejection[order_count-2]",
+      "tests/liquidity_q121165/test_limited_packets.py::test_counters_are_preserved_before_independent_rejection[command_count-0]",
+      "tests/liquidity_q121165/test_limited_packets.py::test_counters_are_preserved_before_independent_rejection[original_fill_count-2]",
+      "tests/liquidity_q121165/test_limited_packets.py::test_counters_are_preserved_before_independent_rejection[correction_count-1]",
+      "tests/liquidity_q121165/test_limited_packets.py::test_counters_are_preserved_before_independent_rejection[rejected_count-1]",
+      "tests/liquidity_q121165/test_limited_packets.py::test_counters_are_preserved_before_independent_rejection[delivered_account_report_count-0]",
+      "tests/liquidity_q121165/test_limited_packets.py::test_join_mask_fee_status_and_quantity_mismatches_fail_cold[report_ids-13-999]",
+      "tests/liquidity_q121165/test_limited_packets.py::test_join_mask_fee_status_and_quantity_mismatches_fail_cold[report_ids_valid-12-False]",
+      "tests/liquidity_q121165/test_limited_packets.py::test_join_mask_fee_status_and_quantity_mismatches_fail_cold[report_fee_report_ids-0-999]",
+      "tests/liquidity_q121165/test_limited_packets.py::test_join_mask_fee_status_and_quantity_mismatches_fail_cold[report_fee_currencies-0-1]",
+      "tests/liquidity_q121165/test_limited_packets.py::test_join_mask_fee_status_and_quantity_mismatches_fail_cold[report_fee_counts-0-3]",
+      "tests/liquidity_q121165/test_limited_packets.py::test_join_mask_fee_status_and_quantity_mismatches_fail_cold[report_sides-2--1]",
+      "tests/liquidity_q121165/test_limited_packets.py::test_join_mask_fee_status_and_quantity_mismatches_fail_cold[report_fill_price_ticks-2-101]",
+      "tests/liquidity_q121165/test_limited_packets.py::test_join_mask_fee_status_and_quantity_mismatches_fail_cold[report_fill_price_valid-2-False]",
+      "tests/liquidity_q121165/test_limited_packets.py::test_join_mask_fee_status_and_quantity_mismatches_fail_cold[report_quantities-11-1]",
+      "tests/liquidity_q121165/test_limited_packets.py::test_join_mask_fee_status_and_quantity_mismatches_fail_cold[order_quantities-3-0]",
+      "tests/liquidity_q121165/test_limited_packets.py::test_join_mask_fee_status_and_quantity_mismatches_fail_cold[account_operation_ids-0-999]",
+      "tests/liquidity_q121165/test_limited_packets.py::test_no_absent_or_truncated_ledger_is_silently_accepted[null-posting_metadata]",
+      "tests/liquidity_q121165/test_limited_packets.py::test_no_absent_or_truncated_ledger_is_silently_accepted[null-posting_counts]",
+      "tests/liquidity_q121165/test_limited_packets.py::test_no_absent_or_truncated_ledger_is_silently_accepted[null-balance_counts]",
+      "tests/liquidity_q121165/test_limited_packets.py::test_no_absent_or_truncated_ledger_is_silently_accepted[absent-posting_metadata]",
+      "tests/liquidity_q121165/test_limited_packets.py::test_no_absent_or_truncated_ledger_is_silently_accepted[absent-posting_counts]",
+      "tests/liquidity_q121165/test_limited_packets.py::test_no_absent_or_truncated_ledger_is_silently_accepted[absent-balance_counts]",
+      "tests/liquidity_q121165/test_limited_packets.py::test_no_absent_or_truncated_ledger_is_silently_accepted[truncated-posting_metadata]",
+      "tests/liquidity_q121165/test_limited_packets.py::test_no_absent_or_truncated_ledger_is_silently_accepted[truncated-posting_counts]",
+      "tests/liquidity_q121165/test_limited_packets.py::test_no_absent_or_truncated_ledger_is_silently_accepted[truncated-balance_counts]",
+      "tests/liquidity_q121165/test_limited_packets.py::test_actual_ledger_continuity_and_terminal_conservation[posting_counts-0-999]",
+      "tests/liquidity_q121165/test_limited_packets.py::test_actual_ledger_continuity_and_terminal_conservation[posting_counts-1-797]",
+      "tests/liquidity_q121165/test_limited_packets.py::test_actual_ledger_continuity_and_terminal_conservation[posting_metadata-0--1]",
+      "tests/liquidity_q121165/test_limited_packets.py::test_actual_ledger_continuity_and_terminal_conservation[posting_metadata-6-3]",
+      "tests/liquidity_q121165/test_limited_packets.py::test_actual_ledger_continuity_and_terminal_conservation[balance_counts-0-799]",
+      "tests/liquidity_q121165/test_limited_packets.py::test_schema_change_is_saved_before_accounting_rejects",
+      "tests/liquidity_q121165/test_limited_packets.py::test_content_hashes_reject_corruption_and_truncation[corrupt-header]",
+      "tests/liquidity_q121165/test_limited_packets.py::test_content_hashes_reject_corruption_and_truncation[corrupt-arrays]",
+      "tests/liquidity_q121165/test_limited_packets.py::test_content_hashes_reject_corruption_and_truncation[truncate-header]",
+      "tests/liquidity_q121165/test_limited_packets.py::test_content_hashes_reject_corruption_and_truncation[truncate-arrays]",
+      "tests/liquidity_q121165/test_limited_packets.py::test_manifest_requires_external_hash_pin",
+      "tests/liquidity_q121165/test_limited_packets.py::test_failure_packet_survives_audit_assertion_and_retains_exception_metadata",
+      "tests/liquidity_q121165/test_limited_packets.py::test_no_result_exception_packet_is_readable_but_not_accounting_proof",
+      "tests/liquidity_q121165/test_limited_packets.py::test_exclusive_publication_never_replaces_prior_failure_or_packet",
+      "tests/liquidity_q121165/test_limited_packets.py::test_publication_failure_does_not_publish_complete_manifest",
+      "tests/liquidity_q121165/test_limited_packets.py::test_synthetic_object_cannot_be_labeled_actual_native",
+      "tests/liquidity_q121165/test_limited_packets.py::test_money_grid_and_fee_inputs_cannot_be_rounded_to_pass",
+      "tests/liquidity_q121165/test_limited_packets.py::test_capture_cap_failure_retains_intent_and_small_failure_not_complete_output[array_bytes]",
+      "tests/liquidity_q121165/test_limited_packets.py::test_capture_cap_failure_retains_intent_and_small_failure_not_complete_output[array_count]",
+      "tests/liquidity_q121165/test_limited_packets.py::test_capture_cap_failure_retains_intent_and_small_failure_not_complete_output[header_bytes]",
+      "tests/liquidity_q121165/test_limited_packets.py::test_capture_cap_failure_retains_intent_and_small_failure_not_complete_output[unsupported]",
+      "tests/liquidity_q121165/test_limited_packets.py::test_pre_admission_unknown_or_excessive_output_stays_held",
+      "tests/liquidity_q121165/test_limited_packets.py::test_getter_failure_preserves_other_fields_and_is_not_complete_accounting",
+      "tests/liquidity_q121165/test_preparation_performance.py::test_indexed_reference_matches_original_normal_tape",
+      "tests/liquidity_q121165/test_preparation_performance.py::test_valid_midstream_snapshot_replacement_clears_removed_prices_and_ages",
+      "tests/liquidity_q121165/test_preparation_performance.py::test_indexed_reference_matches_original_adverse_and_bootstrap[cross]",
+      "tests/liquidity_q121165/test_preparation_performance.py::test_indexed_reference_matches_original_adverse_and_bootstrap[cursor]",
+      "tests/liquidity_q121165/test_preparation_performance.py::test_indexed_reference_matches_original_adverse_and_bootstrap[time]",
+      "tests/liquidity_q121165/test_preparation_performance.py::test_indexed_reference_matches_original_adverse_and_bootstrap[interval]",
+      "tests/liquidity_q121165/test_preparation_performance.py::test_indexed_reference_matches_original_adverse_and_bootstrap[snapshot]",
+      "tests/liquidity_q121165/test_preparation_performance.py::test_indexed_reference_matches_original_adverse_and_bootstrap[unknown_age]",
+      "tests/liquidity_q121165/test_preparation_performance.py::test_indexed_reference_randomized_updates_and_tail_removal",
+      "tests/liquidity_q121165/test_preparation_performance.py::test_indexed_reference_preserves_known_state_cap_and_independent_instances",
+      "tests/liquidity_q121165/test_preparation_performance.py::test_full_lowering_preserves_descriptors_and_future_mutation",
+      "tests/liquidity_q121165/test_preparation_performance.py::test_monitor_denies_repeated_alias_and_nested_calls_before_body",
+      "tests/liquidity_q121165/test_preparation_performance.py::test_monitor_retains_all_legacy_forbidden_names[run_financial_replay]",
+      "tests/liquidity_q121165/test_preparation_performance.py::test_monitor_retains_all_legacy_forbidden_names[native_financial_module]",
+      "tests/liquidity_q121165/test_preparation_performance.py::test_monitor_retains_all_legacy_forbidden_names[execute]",
+      "tests/liquidity_q121165/test_preparation_performance.py::test_monitor_retains_all_legacy_forbidden_names[restore]",
+      "tests/liquidity_q121165/test_preparation_performance.py::test_monitor_retains_all_legacy_forbidden_names[_engine_test]",
+      "tests/liquidity_q121165/test_preparation_performance.py::test_monitor_endpoint_constructor_and_busy_slot_fail_closed",
+      "tests/liquidity_q121165/test_preparation_performance.py::test_monitor_checks_runtime_self_even_after_shared_constructor_safe_warmup",
+      "tests/liquidity_q121165/test_preparation_performance.py::test_monitor_reinstall_does_not_reuse_safe_site_decision_for_new_scope",
+      "tests/liquidity_q121165/test_preparation_performance.py::test_monitor_also_denies_already_started_generator_resume[next]",
+      "tests/liquidity_q121165/test_preparation_performance.py::test_monitor_also_denies_already_started_generator_resume[throw]",
+      "tests/liquidity_q121165/test_preparation_performance.py::test_monitor_safe_repeated_sites_disable_without_disarming_denial",
+      "tests/liquidity_q121165/test_preparation_performance.py::test_synthetic_worker_blocks_dirfd_relative_real_payload_open",
+      "tests/liquidity_q121165/test_preparation_performance.py::test_registered_profile_tape_is_fresh_under_both_reference_views",
+      "tests/liquidity_q121165/test_preparation_pipeline.py::test_pipeline_checkpoints_precede_lowering_and_reuse_exact_controls",
+      "tests/liquidity_q121165/test_preparation_pipeline.py::test_pipeline_failure_retains_validated_rows_without_free_read_retry",
+      "tests/liquidity_q121165/test_preparation_pipeline.py::test_reader_never_requests_past_remaining_expansion_budget",
+      "tests/liquidity_q121165/test_preparation_progress.py::test_empty_status_preserves_historical_upper_debit",
+      "tests/liquidity_q121165/test_preparation_progress.py::test_reader_cross_checks_current_window_against_cached_identity",
+      "tests/liquidity_q121165/test_preparation_progress.py::test_source_intent_is_durable_before_open_and_cached_rows_never_reopen",
+      "tests/liquidity_q121165/test_preparation_progress.py::test_source_failure_holds_entire_reservation_and_prevents_retry[crc]",
+      "tests/liquidity_q121165/test_preparation_progress.py::test_source_failure_holds_entire_reservation_and_prevents_retry[count]",
+      "tests/liquidity_q121165/test_preparation_progress.py::test_source_failure_holds_entire_reservation_and_prevents_retry[interrupt]",
+      "tests/liquidity_q121165/test_preparation_progress.py::test_crash_after_intent_cannot_be_completed_or_retried_by_new_owner",
+      "tests/liquidity_q121165/test_preparation_progress.py::test_two_window_exact_cumulative_upper_debit_and_finite_intents",
+      "tests/liquidity_q121165/test_preparation_progress.py::test_lossless_rows_keep_bigints_ties_zero_readd_order_and_lineage",
+      "tests/liquidity_q121165/test_preparation_progress.py::test_identity_changes_cannot_reuse_or_replace_rows[source]",
+      "tests/liquidity_q121165/test_preparation_progress.py::test_identity_changes_cannot_reuse_or_replace_rows[builder]",
+      "tests/liquidity_q121165/test_preparation_progress.py::test_identity_changes_cannot_reuse_or_replace_rows[window]",
+      "tests/liquidity_q121165/test_preparation_progress.py::test_identity_changes_cannot_reuse_or_replace_rows[lineage]",
+      "tests/liquidity_q121165/test_preparation_progress.py::test_read_count_bounds_cannot_release_reservation[0]",
+      "tests/liquidity_q121165/test_preparation_progress.py::test_read_count_bounds_cannot_release_reservation[-1]",
+      "tests/liquidity_q121165/test_preparation_progress.py::test_read_count_bounds_cannot_release_reservation[True]",
+      "tests/liquidity_q121165/test_preparation_progress.py::test_read_count_bounds_cannot_release_reservation[16777217]",
+      "tests/liquidity_q121165/test_preparation_progress.py::test_validation_is_required_before_checkpoint_seal[crc_validated]",
+      "tests/liquidity_q121165/test_preparation_progress.py::test_validation_is_required_before_checkpoint_seal[count_validated]",
+      "tests/liquidity_q121165/test_preparation_progress.py::test_bad_parsed_rows_never_get_sealed[count]",
+      "tests/liquidity_q121165/test_preparation_progress.py::test_bad_parsed_rows_never_get_sealed[cursor]",
+      "tests/liquidity_q121165/test_preparation_progress.py::test_bad_parsed_rows_never_get_sealed[member]",
+      "tests/liquidity_q121165/test_preparation_progress.py::test_bad_parsed_rows_never_get_sealed[clock]",
+      "tests/liquidity_q121165/test_preparation_progress.py::test_bad_parsed_rows_never_get_sealed[kind]",
+      "tests/liquidity_q121165/test_preparation_progress.py::test_bad_parsed_rows_never_get_sealed[size]",
+      "tests/liquidity_q121165/test_preparation_progress.py::test_bad_parsed_rows_never_get_sealed[duplicate]",
+      "tests/liquidity_q121165/test_preparation_progress.py::test_journal_corruption_fails_closed[hash]",
+      "tests/liquidity_q121165/test_preparation_progress.py::test_journal_corruption_fails_closed[partial]",
+      "tests/liquidity_q121165/test_preparation_progress.py::test_journal_corruption_fails_closed[oversize]",
+      "tests/liquidity_q121165/test_preparation_progress.py::test_journal_corruption_fails_closed[gap]",
+      "tests/liquidity_q121165/test_preparation_progress.py::test_bad_checkpoint_is_not_a_reason_to_decode_again[missing]",
+      "tests/liquidity_q121165/test_preparation_progress.py::test_bad_checkpoint_is_not_a_reason_to_decode_again[partial]",
+      "tests/liquidity_q121165/test_preparation_progress.py::test_bad_checkpoint_is_not_a_reason_to_decode_again[hash]",
+      "tests/liquidity_q121165/test_preparation_progress.py::test_bad_checkpoint_is_not_a_reason_to_decode_again[schema]",
+      "tests/liquidity_q121165/test_preparation_progress.py::test_bad_checkpoint_is_not_a_reason_to_decode_again[pickle]",
+      "tests/liquidity_q121165/test_preparation_progress.py::test_intent_publication_failure_does_not_open_source",
+      "tests/liquidity_q121165/test_preparation_progress.py::test_crash_during_checkpoint_publication_leaves_no_usable_unsealed_rows",
+      "tests/liquidity_q121165/test_preparation_progress.py::test_stage_start_and_lossless_output_are_durable_with_timing",
+      "tests/liquidity_q121165/test_preparation_progress.py::test_failed_or_interrupted_stage_does_not_invalidate_parsed_rows[error0]",
+      "tests/liquidity_q121165/test_preparation_progress.py::test_failed_or_interrupted_stage_does_not_invalidate_parsed_rows[error1]",
+      "tests/liquidity_q121165/test_preparation_progress.py::test_failed_or_interrupted_stage_does_not_invalidate_parsed_rows[error2]",
+      "tests/liquidity_q121165/test_preparation_progress.py::test_stage_encoding_failure_is_retained_not_sealed",
+      "tests/liquidity_q121165/test_preparation_progress.py::test_fixed_caps_and_immutable_existing_intent",
+      "tests/liquidity_q121165/test_preparation_progress.py::test_bounded_checkpoint_reload_rejects_oversized_reference",
+      "tests/liquidity_q121165/test_preparation_progress.py::test_journal_event_count_is_finite"
+    ],
+    "status": "PASS",
+    "tests": 164
+  },
+  "worker_real_payload_opens": 0
+}

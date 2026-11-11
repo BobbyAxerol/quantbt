@@ -1,10 +1,10 @@
 """One-pass bounded normalized-source reader; retains original row lineage."""
-import gzip
 import hashlib
 import json
+import zlib
 from dataclasses import dataclass
 
-from ..campaign164_store import json_object
+from ..campaign164_store import json_bytes, json_object, read_file
 from .units import grid, ns
 
 
@@ -41,19 +41,55 @@ def parse(value):
                "snapshot" if raw["action"] == "snapshot" else "absolute", tuple(levels), value["member"])
 
 
-def read_window(root, window, meter):
+def normalized_lines(encoded, allowance, meter):
+    """Bound actual decoder output, including failure paths; no gzip read-ahead."""
+    decoder = zlib.decompressobj(16 + zlib.MAX_WBITS)
+    compressed, pending, expanded = encoded, b"", 0
+    while True:
+        remaining = min(64 * 1024, allowance - expanded, 32 * 1024**2 - meter["expanded_bytes"])
+        if remaining <= 0:
+            raise ValueError("NORMALIZED_EXPANSION_CAP_BEFORE_EOF")
+        try:
+            part = decoder.decompress(compressed, remaining)
+        except zlib.error as error:
+            raise ValueError("NORMALIZED_GZIP_CRC_OR_DEFLATE") from error
+        compressed = decoder.unconsumed_tail
+        expanded += len(part); meter["expanded_bytes"] += len(part)
+        pending += part
+        if decoder.eof and (decoder.unused_data or compressed):
+            raise ValueError("NORMALIZED_GZIP_TRAILING_MEMBER_OR_BYTES")
+        while b"\n" in pending:
+            line, pending = pending.split(b"\n", 1)
+            if len(line) + 1 > 1_048_576: raise ValueError("NORMALIZED_LINE_CAP")
+            yield line + b"\n"
+        if len(pending) > 1_048_576: raise ValueError("NORMALIZED_LINE_CAP")
+        if decoder.eof:
+            if pending: yield pending
+            return
+        if not part and not compressed:
+            raise ValueError("NORMALIZED_GZIP_TRUNCATED")
+
+
+def read_window(root, window, meter, *, progress=None, identity=None):
     ref = window["book"]
     path = root / ref["path"]
-    if path.is_symlink() or path.stat().st_size != ref["bytes"]:
-        raise ValueError("NORMALIZED_INPUT_IDENTITY")
-    if hashlib.sha256(path.read_bytes()).hexdigest() != ref["sha256"]:
-        raise ValueError("NORMALIZED_INPUT_HASH")
+    if progress is not None:
+        if (type(identity) is not dict or hashlib.sha256(json_bytes(window)).hexdigest()
+                != identity.get("window_sha256")):
+            raise ValueError("PREPARATION_WINDOW_IDENTITY_MISMATCH")
+        cached = progress.load_rows(window["window_id"], identity)
+        if cached is not None:
+            return cached
+        allowance = progress.reserve_read(window["window_id"], identity)
+    else:
+        allowance = 32 * 1024**2 - meter["expanded_bytes"]
     rows = []
-    with gzip.open(path, "rb") as stream:
-        while line := stream.readline(1_048_577):
-            meter["expanded_bytes"] += len(line)
-            if len(line) > 1_048_576 or meter["expanded_bytes"] > 32 * 1024**2:
-                raise ValueError("NORMALIZED_EXPANSION_CAP")
+    before_expanded = meter["expanded_bytes"]
+    try:
+        encoded = read_file(path.parent, path.name, ref["bytes"])
+        if len(encoded) != ref["bytes"] or hashlib.sha256(encoded).hexdigest() != ref["sha256"]:
+            raise ValueError("NORMALIZED_INPUT_IDENTITY_OR_HASH")
+        for line in normalized_lines(encoded, allowance, meter):
             value = json_object(line)
             if set(value) != {"member", "row", "raw"}:
                 raise ValueError("NORMALIZED_WRAPPER_SCHEMA")
@@ -65,9 +101,16 @@ def read_window(root, window, meter):
                     or (rows and row.at < rows[-1].at)):
                 raise ValueError("SOURCE_CURSOR_CLOCK_OR_WINDOW")
             rows.append(row)
-    if len(rows) != window["book_rows"]:
-        raise ValueError("SOURCE_ROW_COUNT")
-    return tuple(rows)
+        if len(rows) != window["book_rows"]:
+            raise ValueError("SOURCE_ROW_COUNT")
+        result = tuple(rows)
+        if progress is not None:
+            progress.complete_read(window["window_id"], identity, result, meter["expanded_bytes"] - before_expanded)
+        return result
+    except BaseException as error:
+        if progress is not None:
+            progress.fail_read(window["window_id"], identity, error)
+        raise
 
 
 def bootstrap(root, window):

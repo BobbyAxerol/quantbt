@@ -1,5 +1,6 @@
 """Prefix-only price reference view. Never generates fills or balances."""
 from fractions import Fraction
+from bisect import bisect_left, insort
 
 from .units import MS
 
@@ -7,6 +8,7 @@ from .units import MS
 class ReferenceView:
     def __init__(self, *, age_ns=250 * MS, interval_ns=500 * MS, depth=400, bootstrap=()):
         self.levels = {(side, price): (lots, None) for side, price, lots in bootstrap if lots}
+        self._prices = {side: sorted(p for s, p in self.levels if s == side) for side in (1, -1)}
         self.age, self.interval, self.depth = age_ns, interval_ns, depth
         self.last = None
         self.cursor = None
@@ -29,21 +31,24 @@ class ReferenceView:
                 self.blocked = "DUPLICATE_SNAPSHOT_LEVEL"
                 return
             self.levels.clear()
+            self._prices = {1: [], -1: []}
         for side, price, lots in row.levels:
             if side not in {-1, 1} or price <= 0 or lots < 0:
                 self.blocked = "INVALID_LEVEL"
                 return
             if lots:
+                if (side, price) not in self.levels:
+                    insort(self._prices[side], price)
                 self.levels[side, price] = (lots, row.at)
             else:
-                self.levels.pop((side, price), None)
-        if any(sum(s == side for s, _ in self.levels) > 20_000 for side in (1, -1)):
+                if self.levels.pop((side, price), None) is not None:
+                    del self._prices[side][bisect_left(self._prices[side], price)]
+        if len(self._prices[1]) > 20_000 or len(self._prices[-1]) > 20_000:
             self.blocked = "KNOWN_SOURCE_STATE_CAP"
             return
-        bids = [p for s, p in self.levels if s == 1]
-        asks = [p for s, p in self.levels if s == -1]
+        bids, asks = self._prices[1], self._prices[-1]
         # Native rejects each event's crossed/locked state, not only final groups.
-        if bids and asks and max(bids) >= min(asks):
+        if bids and asks and bids[-1] >= asks[0]:
             self.blocked = "INTERMEDIATE_CROSSED_OR_LOCKED_BOOK"
 
     def quote(self, now, side, level=1):
@@ -51,10 +56,10 @@ class ReferenceView:
             raise ValueError(self.blocked)
         if self.last is None or not 0 <= now - self.last <= self.age:
             raise ValueError("GLOBAL_BOOK_STALE_OR_UNCONFIRMED")
-        prices = sorted((p for s, p in self.levels if s == side), reverse=side == 1)[:self.depth]
-        if not 1 <= level <= len(prices):
+        prices = self._prices.get(side, [])
+        if not 1 <= level <= min(len(prices), self.depth):
             raise ValueError("MISSING_REFERENCE_LEVEL")
-        price = prices[level - 1]
+        price = prices[-level] if side == 1 else prices[level - 1]
         lots, touched = self.levels[side, price]
         if touched is None or not 0 <= now - touched <= self.age:
             raise ValueError("PER_PRICE_STALE_OR_UNCONFIRMED")

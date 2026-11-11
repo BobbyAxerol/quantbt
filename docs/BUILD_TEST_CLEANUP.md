@@ -1,6 +1,15 @@
 # Build And Test Cleanup
 
-Latest Q121-16.5 limited-adapter cold stage:
+Latest Q121-16.5 preparation/guard successor:
+[Host cleanup](maintenance/Q121_16_5_PREPARATION_SUCCESSOR_CLEANUP.md) checks169
+PIDs/5081protectedfiles,0busy/mismatch; removes only three registered ignored
+synthetic scratch roots, observedfree+11968512B.164cases/9subtestsPASS and
+matched synthetic profilePASS; all historical/new failures remain. No actual
+source decode/native/account/build; bounded normalized read registered only.
+Scratch0, combinedretained7204864B/phase nonraw19464192B at capture; data,
+artifacts/envs/services preserved. No full-source speedup or phase/16.6 grant.
+
+Previous Q121-16.5 limited-adapter cold stage:
 [host cleanup](maintenance/Q121_16_5_LIMITED_ADAPTER_CLEANUP.md) checks165hostPIDs
 and5021protectedfiles,0busy/mismatch; removes only two registered pure scratch
 roots, observedfree+3522560B.91cases+9subtestsPASS; original3fixtureFAILs and

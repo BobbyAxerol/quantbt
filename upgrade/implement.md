@@ -2,7 +2,22 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Current result - Q121-16.5 adapter/writer PURE PASS, source preparation HELD:**
+**Current result - Q121-16.5 preparation/guard synthetic PASS, source read registered only:**
+[Report](../docs/upgrades/q121-16-5/PREPARATION_SUCCESSOR_REPORT.md),
+[facts](../docs/upgrades/q121-16-5/preparation_successor_result.json) and
+[cleanup](../docs/maintenance/Q121_16_5_PREPARATION_SUCCESSOR_CLEANUP.md):
+164cases+9subtestsPASS/95namedfunctions. Indexed reference state, entry/resume/
+throw guard and bounded durable read/stage checkpoint/debit implemented in
+research helpers only; no core/Rust/API/economics change. Four matched synthetic
+cells share exact output hash; no full-source/native speedup claim. Original
+timeout, guard-reinstall FAIL and stale profile-fixture FAIL retained and fully
+charged. Total521.102952/600commandseconds; next W0/W1read registered NOT_RUN,
+maximum78.897048s, one16MiBintent/window,32MiBcombined, historical upperdebit
+1798934685Bunchanged. Separate owner activation required; no source decode or
+native grant. Host cleanup169PIDs/5081pins/0busy/mismatch removes only three
+registered scratch roots, observedfree+11968512B. PhaseOPEN; no16.6/CI/release.
+
+**Previous result - Q121-16.5 adapter/writer PURE PASS, source preparation HELD:**
 [Report](../docs/upgrades/q121-16-5/LIMITED_ADAPTER_REPORT.md) and
 [machine receipt](../docs/upgrades/q121-16-5/limited_adapter_result.json):91cases
 and9subtests PASS on56namedtests; initial3fixture FAILs retained, corrected only
@@ -43529,7 +43544,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
 | [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | CLOSED_BOUNDED_CURRENT_CAPABILITY_WITH_OWNER_ACCEPTED_LIMITS / NOT_FULL_GUIDE_PASS / 16.6_AND_16.8_DEPENDENCIES_RETAINED |
-| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | ADAPTER_WRITER_PURE_PASS / SOURCE_PREPARATION_TIMEOUT_HELD / NATIVE_REPLAY_NOT_RUN |
+| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | PREPARATION_SYNTHETIC_PASS / NORMALIZED_READ_REGISTERED_NOT_RUN / NATIVE_REPLAY_NOT_RUN |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
 | [Q121-16.8](#q121-16-8) |16-W01..W06 | Final-source artifacts, applicable coverage, separately authorized remote gate and handoff | PROPOSED_NOT_STARTED |
@@ -45888,6 +45903,17 @@ admission precedes finance; no full-phase PASS or16.5/CI/publication activation.
 #### Phase Q121-16.5 - Observed Liquidity, Parent/Package Coverage And Calibratable Costs
 
 **Current approved implementation result:**
+[preparation/guard report](../docs/upgrades/q121-16-5/PREPARATION_SUCCESSOR_REPORT.md)
+and [machine result](../docs/upgrades/q121-16-5/preparation_successor_result.json):
+164cases/9subtestsPASS, bounded synthetic four-cell parity/profilePASS. Durable
+read intent/debit and validated-row checkpoint precede expensive lowering;
+K01/K02reuse checks exact bytes. Source and native speedups remain unmeasured.
+All old/new failed receipts kept; current W0/W1read registered only, not launched,
+with78.897048s remaining command budget and32MiBmax new expansion. Fresh
+owner activation precedes real normalized decode; native/output admission stays
+held. Host cleanupPASS, no core/Rust/API/account/HTTP/build/16.6 change.
+
+**Previous approved implementation result:**
 [adapter/writer report](../docs/upgrades/q121-16-5/LIMITED_ADAPTER_REPORT.md)
 and [receipt](../docs/upgrades/q121-16-5/limited_adapter_result.json) distinguish
 91pure/coldPASS+9subtests from source-preparation timeout. K01/K02 inputs are
@@ -45926,7 +45952,7 @@ The failed decode and wrapper failures remain unchanged; exact-text recovery
 and raw-prefix byte comparison do not create replay admission. Charged
 decompression 1,765,380,253 bytes <2 GiB; original 224 MiB download, 512 MiB
 raw+scratch, 32 MiB evidence and clock/resource caps remain unchanged.
-**Status:** ADAPTER_WRITER_PURE_PASS / SOURCE_PREPARATION_TIMEOUT_HELD / NATIVE_REPLAY_NOT_RUN.
+**Status:** PREPARATION_SYNTHETIC_PASS / NORMALIZED_READ_REGISTERED_NOT_RUN / NATIVE_REPLAY_NOT_RUN.
 **Previous completed successor:** owner-approved
 [source/trace admission](../docs/upgrades/q121-16-5/SOURCE_TRACE_ADMISSION.md);
 bounded7GET/130,018bytes resolve official parameter/module schema and actual
@@ -46009,6 +46035,44 @@ firm RFQ/native-spread or venue PM needs its own evidence, not an alias of this 
 actual source windows, model parameters, uncertainty, source/native pins and cleanup.
 **Commit Boundary / Rollback:** separate policy correctness fixes from any
 approved calibration/performance change; retain explicit model/profile versions.
+
+**Preparation Performance/Durable Custody Journal (approved successor, November2026):**
+- Re-read linked09A-I/data companion6/12 and architecture/cleanup boundaries.
+  Two delegates performed bounded source/progress work and independent static
+  review, closed before current source seal. No worker real payload decoding,
+  native import/account/staging/network/build; controller full SHA custody reads
+  compressed evidence separately, not claimed zeroI/O. Core/Rust/API unchanged.
+- Maintain ordered per-side price indexes and use CPython3.12monitoring instead
+  of all-call profiling. Forbidden sites remain armed, runtime-self/generator
+  checks retained. Initial03test run162PASS/1FAIL caught DISABLEcache across
+  tool-IDreuse;04rearms events and163PASS/9subtests.04profileFAIL at unchanged
+  250msfreshness on a256-row synthetic fixture;05uses valid128rows for timing
+  and attribution, adds freshness test,164PASS/9subtests/95namedfunctions.
+  No oldFAIL relabel, cap reset or relaxed freshness. Four preimage hashes
+  reconcile after a disclosed failed-copy/exact-patch custody recovery.
+- Four matched cells,128rows/400levels/side,3repeats/warmup: oldview+oldguard
+  median5496.072ms; oldview+monitor49.467ms; indexed+oldguard12.113ms;
+  indexed+monitor1.234ms. All output hashes equal; attribution separate.
+  This synthetic interaction is not full-source/native speedup or p95gate.
+- Create-only hashchain records stage start/failure/completion; reserve16MiB
+  before each read, max2/32MiB, interrupted intent remains charged. Bounded
+  decoder CRC/EOF/count/clock/member validation precedes immutable rowcheckpoint;
+  changed source/window/lineage/builder refuses reuse. Corruption/publication/
+  immutability/cache/no-reopen and complete synthetic pipeline testsPASS.
+  Not financial/account/RNG/full-WFO recovery. FX/output HELD unchanged.
+- Charge all attempts: historical423.929914s +03tests15.830592 +04tests15.638835
+  +04failedprofile24.735137 +05tests15.142475 +05profile25.826000
+  =521.102952/600s. Registered W0/W1source successor remains NOT_RUN,
+  max78.897048s, no activation file/readintent; old decompression upperdebit
+  1798934685Bunchanged, fullyreserved futureupper1832489117B<2GiB.
+- Host cleanup169PIDs/5081pins/0busy/mismatch removes only03/04/05scratch;
+  observedfree+11968512B, scratch0, combined7204864B<16MiB and phase nonraw
+  19464192B<96MiB at capture. Preserve all failures/source/data/artifacts/envs.
+  [Report](../docs/upgrades/q121-16-5/PREPARATION_SUCCESSOR_REPORT.md),
+  [facts](../docs/upgrades/q121-16-5/preparation_successor_result.json) and
+  [cleanup](../docs/maintenance/Q121_16_5_PREPARATION_SUCCESSOR_CLEANUP.md).
+  Next approval: one bounded real normalized preparation; separate native
+  admission afterward. No strict-source/whole-phasePASS,16.6,CI/push/release.
 
 **Adapter/Writer Cold Journal (approved successor, November2026):**
 - Implemented dedicated source/reference/eligibility lowering, existing typed

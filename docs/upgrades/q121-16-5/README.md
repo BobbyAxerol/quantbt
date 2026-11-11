@@ -1,6 +1,21 @@
 # Q121-16.5 Current Evidence
 
-**Current adapter/writer result:** [report](LIMITED_ADAPTER_REPORT.md),
+**Current preparation/guard result:**
+[report](PREPARATION_SUCCESSOR_REPORT.md),
+[machine facts](preparation_successor_result.json),
+[admission](PREPARATION_SUCCESSOR_ADMISSION.md) and
+[host cleanup](../../maintenance/Q121_16_5_PREPARATION_SUCCESSOR_CLEANUP.md).
+164cases+9subtestsPASS, four-cell matched synthetic parity/profilePASS; no
+full-source/native speedup claim. Indexed reference state and entry monitoring
+remove repeated preparation work; durable intent/debit and verified immutable
+row checkpoints retain interrupted cost without pretending account/WFO recovery.
+Original timeout and two new failures kept, not retroactivePASS. W0/W1read
+registered NOT_RUN, max78.897048s from remaining600sbudget,16MiB/window and
+32MiBcombined. No activation/decode/native call; source/output/finance admission
+still separate. Cleanup removed only registered03/04/05scratch, not evidence,
+data/artifacts/envs. Q121-16.5OPEN; no16.6/CI/push/release.
+
+**Previous adapter/writer result:** [report](LIMITED_ADAPTER_REPORT.md),
 [machine facts](limited_adapter_result.json) and
 [cleanup](../../maintenance/Q121_16_5_LIMITED_ADAPTER_CLEANUP.md).
 91pure/coldcases+9subtestsPASS; original3fixtureFAILs retained. K01/K02typed
