@@ -1,0 +1,52 @@
+{
+  "schema": "quantbt.q121165.certification_scope_matrix.v1",
+  "status": "NO_NEW_CAPABILITY_CERTIFIED",
+  "rows": [
+    {
+      "capability": "Existing generic six-policy contracts",
+      "CONTRACT_CONFORMANCE": "HISTORICAL_SCOPED_RECEIPTS_NO_RERUN",
+      "OBSERVED_DATA_INTEGRATION": "ONE_PRIOR_CELL_BBO_AND_SLICING_ONLY",
+      "EMPIRICAL_MODEL_CALIBRATION": "NOT_CERTIFIED"
+    },
+    {
+      "capability": "Six-window per-algorithm observed support",
+      "CONTRACT_CONFORMANCE": "NOT_RUN",
+      "OBSERVED_DATA_INTEGRATION": "BLOCKED_DATA_ADMISSION",
+      "EMPIRICAL_MODEL_CALIBRATION": "NOT_RUN"
+    },
+    {
+      "capability": "Working TP / stop failure / parent-package composition",
+      "CONTRACT_CONFORMANCE": "ADDITIONAL_COMBINED_BRANCHES_NOT_RUN",
+      "OBSERVED_DATA_INTEGRATION": "NOT_RUN",
+      "EMPIRICAL_MODEL_CALIBRATION": "NOT_APPLICABLE_TO_SYNTHETIC_STATE_ORACLE"
+    },
+    {
+      "capability": "Spot protection with base-denominated fees",
+      "CONTRACT_CONFORMANCE": "EXPLICIT_REJECTION_GUARD_ONLY",
+      "OBSERVED_DATA_INTEGRATION": "NOT_SUPPORTED",
+      "EMPIRICAL_MODEL_CALIBRATION": "NOT_SUPPORTED"
+    },
+    {
+      "capability": "Displayed spread/depth and supplied-fee arithmetic",
+      "CONTRACT_CONFORMANCE": "HISTORICAL_SCOPED_ARITHMETIC",
+      "OBSERVED_DATA_INTEGRATION": "ONE_HISTORICAL_TAKER_CELL",
+      "EMPIRICAL_MODEL_CALIBRATION": "ARITHMETIC_RECONCILIATION_NOT_A_FITTED_MODEL"
+    },
+    {
+      "capability": "Queue, additional impact, command/ack latency",
+      "CONTRACT_CONFORMANCE": "DECLARED_MODEL_ONLY_WHERE_EXISTING",
+      "OBSERVED_DATA_INTEGRATION": "MISSING_INDEPENDENT_TARGETS",
+      "EMPIRICAL_MODEL_CALIBRATION": "NOT_IDENTIFIABLE"
+    },
+    {
+      "capability": "Venue-native spread/RFQ",
+      "CONTRACT_CONFORMANCE": "MODELED_FIRM_QUOTE_ONLY_HISTORICAL",
+      "OBSERVED_DATA_INTEGRATION": "BLOCKED_VENUE_QUOTE_AND_ACCESS_EVIDENCE",
+      "EMPIRICAL_MODEL_CALIBRATION": "NOT_CERTIFIED"
+    }
+  ],
+  "phase_pass": false,
+  "full_guide_pass": false,
+  "release_ready": false,
+  "default_change": false
+}

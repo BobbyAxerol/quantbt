@@ -2,7 +2,19 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Current disposition - Q121-16.4 closed in the owner-approved bounded scope:**
+**Current work - Q121-16.5 contract/admission preparation:**
+The owner approves starting16.5 with contracts and admission before pilots.
+[Contract and staged admission](../docs/upgrades/q121-16-5/CONTRACT_AND_ADMISSION.md)
+and [current report](../docs/upgrades/q121-16-5/phase-report.md) distinguish
+preparation from domain execution. Five manifests inventory the one retained
+historical L2 cell and required multi-date/algorithm/package evidence. No new
+account/native import/restore/build, HTTP, calibration, optimizer or CI/release
+is admitted by this checkpoint. Preserve Fill/Trigger OCO distinctions; stop
+failure dispositions, guarded base-fee protection and parent/package composition
+need explicit contracts, not inferred support. Next approval is the consolidated
+cold/preflight stage and bounded catalog probe; no pilot or16.6activation.
+
+**Previous disposition - Q121-16.4 closed in the owner-approved bounded scope:**
 [Final report](../docs/upgrades/q121-16-4/FINAL_ACCEPTANCE_REPORT.md) and
 [machine result](../docs/upgrades/q121-16-4/final_acceptance_result.json):
 CLOSED_BOUNDED_CURRENT_CAPABILITY_WITH_OWNER_ACCEPTED_LIMITS, notFULL_GUIDE_PASS.
@@ -16,7 +28,7 @@ reuseU04/U08. D01shortsupport/sharedcompositionaccepted;D02fullcyclesBLOCKED.
 Currentlocalcore1.2.1/native0.4.4exactwheel,notfinalinstalledpair. Hostcleanup
 162PIDs/0busy/mismatch;oneworker/thread,peak437.80MiB,cumulative879.73s.
 Source-only default-discovery guards separatelychecked,noaccidentalCI finance.
-BroaderAPF16.6/finalartifact16.8dependenciesremain;16.5notactivated.
+BroaderAPF16.6/finalartifact16.8dependenciesremain;16.5wasnotactivatedby16.4closure.
 
 **Historical owner approval - final bounded Q121-16.4 acceptance:**
 The owner approves [one final package](../docs/upgrades/q121-16-4/FINAL_ACCEPTANCE_ADMISSION.md)
@@ -43412,7 +43424,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
 | [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | CLOSED_BOUNDED_CURRENT_CAPABILITY_WITH_OWNER_ACCEPTED_LIMITS / NOT_FULL_GUIDE_PASS / 16.6_AND_16.8_DEPENDENCIES_RETAINED |
-| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_OBSERVED_PROTOCOL_ADMISSION / NOT_ACTIVATED |
+| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | OWNER_APPROVED_PREPARATION / CONTRACT_REVIEW_REQUIRED / PILOT_NOT_ADMITTED |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
 | [Q121-16.8](#q121-16-8) |16-W01..W06 | Final-source artifacts, applicable coverage, separately authorized remote gate and handoff | PROPOSED_NOT_STARTED |
@@ -45770,7 +45782,16 @@ admission precedes finance; no full-phase PASS or16.5/CI/publication activation.
 <a id="q121-16-5"></a>
 #### Phase Q121-16.5 - Observed Liquidity, Parent/Package Coverage And Calibratable Costs
 
-**Status:** OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_OBSERVED_PROTOCOL_ADMISSION / NOT_ACTIVATED.
+**Status:** OWNER_APPROVED_PREPARATION / CONTRACT_REVIEW_REQUIRED / PILOT_NOT_ADMITTED.
+**Current admission:** owner approves contracts/admission first on baseline
+`9811096`; no financial/native execution or data acquisition yet. See
+[contract/proposal](../docs/upgrades/q121-16-5/CONTRACT_AND_ADMISSION.md),
+[data](../docs/upgrades/q121-16-5/acceptance_data_manifest.json),
+[coverage](../docs/upgrades/q121-16-5/acceptance_coverage_matrix.json),
+[pilot registry](../docs/upgrades/q121-16-5/real_strategy_pilot_registry.json),
+[execution plan](../docs/upgrades/q121-16-5/test_execution_plan.json) and
+[three evidence axes](../docs/upgrades/q121-16-5/certification_scope_matrix.json).
+Existing16.4closed limits and all failure receipts stay historical and unchanged.
 **Goal:** extend execution acceptance beyond one14-second taker slice, close
 unvisited parent/package combinations and calibrate only identifiable components.
 **Entry / Dependencies:**16.1/16.2; admitted observed packs and frozen model/
@@ -45820,6 +45841,32 @@ firm RFQ/native-spread or venue PM needs its own evidence, not an alias of this 
 actual source windows, model parameters, uncertainty, source/native pins and cleanup.
 **Commit Boundary / Rollback:** separate policy correctness fixes from any
 approved calibration/performance change; retain explicit model/profile versions.
+
+**Preparation Journal (11November2026, Asia/Saigon):**
+- Read linked08/09/10/11A-I,37-43/data companion and shared architecture/cleanup
+  contracts. Two read-only inventories inspect parent/package coverage and
+  actual retained data; no tests/accounts/downloads by delegates.
+- One historical14.109791103sBinanceETHUSDTcapture remains,131book facts and
+  tenlevels/side.209tradecountisreceipt-only; raw/tradepayloads/fullnormalization
+  were cleaned in09, so missing exchange-time/stream-order facts are not invented.
+  Two10policy scenarios reuse the same cell.16.3/16.4bars/ratesare notnewL2.
+- Sixnew180scalendar slots across3dates are proposed for source discovery,
+  notadmittedarchives.>=100admittedtasks/>=30actualnativefills per claimed
+  algorithm remain unchanged; proposed720taskslots are not a financial grant.
+  Queue/impact/actualexecutionlatency lack independenttargets in this inventory;
+  NOT_IDENTIFIABLE is separate from exact spread/depth/supplied-fee arithmetic.
+- FillandTriggerOCOalreadyexist. CombinedworkingTP/stopreject/cancelfailure,
+  base-feenetprotection and parent/package composition remain separate gaps.
+  Recommend existingsemantics+explicitremainder, guardedbasefeesduringcoldprep,
+  disjointcoexistencefirst; nestedleg/basefeeactivationneedfurthercontractapproval.
+- Nextproposal:24coldpreflightcases and optionalofficialcatalogprobe<=12requests/
+  4MiB/300s, noarchives/native/finance/build. Purestage<=600s,1worker/thread,
+  RSS512MiB,scratch32MiB,newretained8MiB,disk5GiB+64MiB. These budgets are
+  proposals, not executed grants; finalpilotcounts/outputforecastfollowgates.
+- [Preparation report](../docs/upgrades/q121-16-5/phase-report.md) and
+  [metadata-only cleanup](../docs/maintenance/Q121_16_5_PREPARATION_CLEANUP.md)
+  bind actual validation/custody. No phasePASS, empiricalpromotion,16.6,CI,push,
+  release or financial budget reset. Keep the unrelated owner plan edit.
 
 <a id="q121-16-6"></a>
 #### Phase Q121-16.6 - APF Real Archives, Marginal Economics And Researcher Output Acceptance

@@ -1,0 +1,115 @@
+{
+  "schema": "quantbt.phase_report.v1_3",
+  "phase_id": "Q121-16.5",
+  "status": "CONTRACT_AND_ADMISSION_PREPARATION_COMPLETE_AWAITING_OWNER_DECISIONS",
+  "source": {
+    "approved_base_sha": "9811096d63c3737c6d5b7b17ff241e4955edcca7",
+    "candidate_sha": null,
+    "dirty_tree_recorded": true,
+    "core_version": "1.2.1",
+    "native_version": "0.4.4",
+    "artifact_digests": [
+      {
+        "kind": "retained_not_imported_native_wheel",
+        "sha256": "b9615a853a8345dc1ce0794e1a940658942fb6af46303a00e01782198b19ae0b"
+      }
+    ]
+  },
+  "execution": {
+    "repository_modified": true,
+    "production_source_modified": false,
+    "market_backtest_run": false,
+    "private_api_called": false,
+    "live_actions_authorized": false,
+    "native_imports": 0,
+    "financial_attempts": 0,
+    "http_requests": 0,
+    "builds": 0
+  },
+  "work_packages": [
+    "A observed inventory/preparation; six-window admission open",
+    "B named parent witness/branch inventory; runtime not run",
+    "C package composition contracts open",
+    "D observable cost oracle specified, no new outputs",
+    "E missing independent targets recorded NOT_IDENTIFIABLE"
+  ],
+  "contracts_changed": [],
+  "issue_refs": [
+    68,
+    69,
+    70,
+    71,
+    72
+  ],
+  "tests": {
+    "planned": 24,
+    "run": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "not_run": 24,
+    "result_manifest": null,
+    "counts_scope": "Prospective cold test case IDs only; metadata checks are separate"
+  },
+  "validity": {
+    "financial": "NOT_NEWLY_EVALUATED",
+    "causality": "CONTRACT_PREPARATION_ONLY",
+    "numeric": "NO_NEW_FINANCIAL_NUMERICS",
+    "data_coverage": "ONE_HISTORICAL_CELL_NOT_SIX_WINDOW_ADMISSION",
+    "public_route": "SOURCE_MAPPING_NOT_RUNTIME_PROOF"
+  },
+  "performance": {
+    "comparison_scope": null,
+    "status": "NOT_MEASURED",
+    "baseline_contract_hash": null,
+    "candidate_contract_hash": null,
+    "artifacts": []
+  },
+  "claims": {
+    "allowed": [
+      "Metadata-only source/data/custody inventory",
+      "Contract/admission recommendations before pilot"
+    ],
+    "not_allowed": [
+      "Phase16.5 PASS",
+      "Six-window or full-algorithm observed support",
+      "Venue queue/impact/latency calibrated",
+      "Base-fee or nested package support activated",
+      "Installed/platform/CI/release certification"
+    ],
+    "evidence_class": "PREPARATION_ONLY"
+  },
+  "open_defects": [],
+  "declared_limitations": [
+    "New compound branches not run",
+    "Spot base-fee protection guarded; scope decision remains open",
+    "Nested algorithm/package legs not supported by existing ingress",
+    "One retained historical book cell; raw/trades no longer retained",
+    "Independent queue/impact/actual command latency targets absent in inventoried handoffs"
+  ],
+  "scope_changes": [],
+  "review": {
+    "reviewer": "Two disjoint read-only inventory reviewers plus independent preparation consistency review",
+    "reviewed_sha": "9811096d63c3737c6d5b7b17ff241e4955edcca7",
+    "receipt": "docs/upgrades/q121-16-5/preparation-verification.json",
+    "merge_state": "NOT_REQUESTED",
+    "release_state": "NOT_REQUESTED"
+  },
+  "artifacts": [
+    "docs/upgrades/q121-16-5/CONTRACT_AND_ADMISSION.md",
+    "docs/upgrades/q121-16-5/acceptance_data_manifest.json",
+    "docs/upgrades/q121-16-5/acceptance_coverage_matrix.json",
+    "docs/upgrades/q121-16-5/real_strategy_pilot_registry.json",
+    "docs/upgrades/q121-16-5/test_execution_plan.json",
+    "docs/upgrades/q121-16-5/certification_scope_matrix.json",
+    "docs/maintenance/Q121_16_5_PREPARATION_CLEANUP.md"
+  ],
+  "operational_failures": [
+    {
+      "kind": "METADATA_PATH_CHECK_FILE_NOT_FOUND",
+      "recovered_by": "Explicit absolute-path documentation moves then fresh verification",
+      "financial_attempts": 0,
+      "original_failure_retained": true
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "schema": "quantbt.q121165.preparation_verification.v1",
+  "status": "PASS_METADATA_ONLY_NOT_PHASE_OR_DOMAIN_PASS",
+  "recorded_date": "2026-11-11",
+  "display_timezone": "Asia/Saigon",
+  "baseline": "9811096d63c3737c6d5b7b17ff241e4955edcca7",
+  "authority": "Contract/admission preparation before pilots; prospective successor scopes not activated",
+  "metadata_checks": {
+    "strict_json_files": 7,
+    "coverage_rows": 13,
+    "named_source_test_references_exist": true,
+    "prospective_windows": 6,
+    "utc_dates": 3,
+    "newly_admitted_windows": 0,
+    "literal_cold_case_specs": 24,
+    "case_implementation_status": "NOT_IMPLEMENTED_NOT_RUN",
+    "manifest_consistency": "PASS",
+    "local_links_and_markdown_anchors": "PASS",
+    "git_diff_check": "PASS",
+    "unrelated_owner_hunk_present": true,
+    "quantbt_numpy_native_imports": 0,
+    "new_domain_tests": 0,
+    "new_financial_attempts": 0,
+    "builds": 0,
+    "http_requests": 0
+  },
+  "custody": {
+    "entry_path": ".maturin/q121-16-4/attempt-001/final-acceptance-01/entry-13.json",
+    "entry_sha256": "83703381b4e6984343815bfd973f9b8fba3636d4220fb1c480b0547dfe191920",
+    "historical_manifest_path": ".maturin/q121-16-4/attempt-001/final-acceptance-01/entry-13-history.json",
+    "historical_manifest_sha256": "221588335cf1b7a87e76b0129e09f33a139fb7154229dc7bab31c0c0b51d32fd",
+    "source_paths": 1307,
+    "rust_paths_within_source": 303,
+    "historical_paths": 3363,
+    "original_intent_paths": 63,
+    "unique_checked_paths": 4670,
+    "hash_mismatches": 0,
+    "current16_4_final_report_unchanged": true,
+    "current16_4_machine_result_unchanged": true,
+    "native_wheel_sha256": "b9615a853a8345dc1ce0794e1a940658942fb6af46303a00e01782198b19ae0b",
+    "wheel_staged_or_imported": false
+  },
+  "metadata_observations": {
+    "initial_custody_seconds": 0.8657102000433952,
+    "initial_peak_rss_kib": 26844,
+    "first_manifest_check_seconds": 1.0759501149877906,
+    "final_manifest_check_seconds": 1.002185488003306,
+    "final_manifest_check_peak_rss_kib": 29388,
+    "docs_link_command_wall_seconds": 0.537138431,
+    "measurement_scope": "Individual metadata commands, not financial benchmark or total human/agent time",
+    "new_metadata_allocated_bytes_before_final_receipt": 77824,
+    "new_metadata_files_before_final_receipt": 10,
+    "retained_limit_bytes": 2097152,
+    "disk_free_bytes": 12884525056,
+    "free_inodes": 6205385,
+    "ram_available_bytes": 6787108864
+  },
+  "cleanup": {
+    "scratch_created": false,
+    "native_staging_created": false,
+    "consumer_environment_created": false,
+    "runtime_deleted": false,
+    "evidence_deleted": false,
+    "misplaced_empty_document_directories_removed": true,
+    "misplaced_document_directories_still_exist": false,
+    "reclaimed_space_claim": false,
+    "host_runtime_cleanup_claim": false,
+    "all_three_reviewers_closed": true,
+    "unrelated_environment_service_changes": false
+  },
+  "review": {
+    "inventory_reviewers": [
+      "01a1cb24-f7cc-7722-9bda-00b71d26096f",
+      "01a1cb24-f85c-7f71-a431-75c5ed0a42d1"
+    ],
+    "independent_reviewer": "01a1cb2d-5786-7392-a7c5-4118ba9d7795",
+    "scope": "Six preparation contracts/manifests and narrow amendments; static consistency, no runtime or whole-release review",
+    "findings": [
+      {
+        "finding": "One parent arrival benchmark could mislabel waiting/passive movement as depth walk",
+        "resolution": "Instantaneous-taker scope plus child decision/arrival/prefill attribution and separate passive component"
+      },
+      {
+        "finding": "Unbound cold cases and existing base-fee witness executes native",
+        "resolution": "24 prospective selectors/inputs/expected assertions; implement/seal/import-deny before execution; no old public/native module selection"
+      }
+    ],
+    "final_review": "No further actionable findings at specification level; base-fee activation remains open; no new domain PASS"
+  },
+  "operational_failures": [
+    {
+      "kind": "METADATA_PATH_FILE_NOT_FOUND",
+      "original_message": "FileNotFoundError: docs/upgrades/q121-16-5",
+      "financial_attempts": 0,
+      "recovery": "Explicit absolute-path apply_patch moves then fresh checks; only created empty directories removed",
+      "original_is_pass": false
+    },
+    {
+      "kind": "RECEIPT_PATCH_REJECTED_BEFORE_MUTATION",
+      "original_message": "invalid patch: multiple operations target preparation-verification.json",
+      "recovery": "One update operation replaces pending metadata placeholder; no original evidence changed",
+      "financial_attempts": 0
+    }
+  ],
+  "artifacts": [
+    {
+      "bytes": 16032,
+      "path": "docs/upgrades/q121-16-5/CONTRACT_AND_ADMISSION.md",
+      "sha256": "0deb22fc583b3cdcfeb7c1eb52b5d6aa9e842123a1fb50de2c775ff0f5c4d7b6"
+    },
+    {
+      "bytes": 5376,
+      "path": "docs/upgrades/q121-16-5/acceptance_coverage_matrix.json",
+      "sha256": "47189afa5d9197cd34d3341ffb3819c473aaaa45cefe0421916b639a2a1b9bda"
+    },
+    {
+      "bytes": 4849,
+      "path": "docs/upgrades/q121-16-5/acceptance_data_manifest.json",
+      "sha256": "2d0043e4e501f067bdfa6efb1952b2e3ca6398556ccd31831f0cdcfb932c1b96"
+    },
+    {
+      "bytes": 2086,
+      "path": "docs/upgrades/q121-16-5/certification_scope_matrix.json",
+      "sha256": "c574c93709b6517ba9a7115891db5373b8a0438c700f93fc7110fe2a5b23173c"
+    },
+    {
+      "bytes": 3860,
+      "path": "docs/upgrades/q121-16-5/phase-report.json",
+      "sha256": "6d31f08df843001a7bd5d0388baa43d90f24165803b3693db39c1625d2ae1d52"
+    },
+    {
+      "bytes": 7182,
+      "path": "docs/upgrades/q121-16-5/phase-report.md",
+      "sha256": "387690b99008f45704fd0b4eb26fe173d533e40db292f52415522df1cd3fb90b"
+    },
+    {
+      "bytes": 1338,
+      "path": "docs/upgrades/q121-16-5/real_strategy_pilot_registry.json",
+      "sha256": "887d69168726d35f945091e4df3a005b727a3fe736ec2d9ae2c20536464f117c"
+    },
+    {
+      "bytes": 14289,
+      "path": "docs/upgrades/q121-16-5/test_execution_plan.json",
+      "sha256": "15ce3cd7835e27ed0afe1b3be73c146ebafd6442a8e00c69f8e09d6557485970"
+    },
+    {
+      "bytes": 2552,
+      "path": "docs/maintenance/Q121_16_5_PREPARATION_CLEANUP.md",
+      "sha256": "596dc5a506c26ad6f06d7bd0dd8ad367ba29cb04ac83f16a853d2317b48e011b"
+    },
+    {
+      "bytes": 2958132,
+      "path": "upgrade/implement.md",
+      "sha256": "8c67fe285db3f759b035b9d4815a86a361315b0e6f189fbdc71f56040facfa10"
+    }
+  ],
+  "artifact_hash_scope": "Current worktree bytes including unrelated plan hunk, not final build/source certification; receipt excludes itself",
+  "reproduction": {
+    "python": "/root/bobby/pool_alpha/.venv/bin/python -B",
+    "link_command": "tools/check_docs_links.py --check-anchors --file upgrade/implement.md --file docs/upgrades/q121-16-5/CONTRACT_AND_ADMISSION.md --file docs/upgrades/q121-16-5/phase-report.md --file docs/maintenance/Q121_16_5_PREPARATION_CLEANUP.md",
+    "custody_rule": "Strict JSON entry/history; SHA256 all unique source/history/intent paths; reconcile exact wheel and final16.4 docs; no runtime helper imports",
+    "schema_rule": "Reject duplicate/nonfinite JSON; six disjoint180s slots/3dates;24unique prospective selectors/inputs/expected assertions; AST/text source-symbol existence; execution grants false",
+    "privacy_rule": "No private alpha, credentials, provider orders or release changes"
+  },
+  "phase_pass": false,
+  "next_phase_authorized": false,
+  "ci_push_release": false
+}
