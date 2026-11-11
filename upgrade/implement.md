@@ -2,7 +2,35 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Current disposition review - post-U07 coverage reconciled:**
+**Current disposition - Q121-16.4 closed in the owner-approved bounded scope:**
+[Final report](../docs/upgrades/q121-16-4/FINAL_ACCEPTANCE_REPORT.md) and
+[machine result](../docs/upgrades/q121-16-4/final_acceptance_result.json):
+CLOSED_BOUNDED_CURRENT_CAPABILITY_WITH_OWNER_ACCEPTED_LIMITS, notFULL_GUIDE_PASS.
+Current roster185:181directPASS +4cold/composed recoveries, not185freshPASS;
+11failed command receipts retained. New122attempts/120full packets
+(110COMPLETE/10INCOMPLETE);019schema-rejected,038custody-gap/owner-approved
+replacement,neitherpromoted. Original63intents/history/artifactsunchanged.
+U03all25profiles/75attempts:23audit+2visible-output certificates,14nonzero-fill
+and11zero-fill profiles. U01/U02/risk-carry/ownership/fullboundedU10complete;
+reuseU04/U08. D01shortsupport/sharedcompositionaccepted;D02fullcyclesBLOCKED.
+Currentlocalcore1.2.1/native0.4.4exactwheel,notfinalinstalledpair. Hostcleanup
+162PIDs/0busy/mismatch;oneworker/thread,peak437.80MiB,cumulative879.73s.
+Source-only default-discovery guards separatelychecked,noaccidentalCI finance.
+BroaderAPF16.6/finalartifact16.8dependenciesremain;16.5notactivated.
+
+**Historical owner approval - final bounded Q121-16.4 acceptance:**
+The owner approves [one final package](../docs/upgrades/q121-16-4/FINAL_ACCEPTANCE_ADMISSION.md)
+to finish accepted-capability conformance and close16.4onlyaftergates. D01short
+support/two-policycompositionacceptedwithlimits;D02pre-expiryonly,unmet
+through-expiry/roll/threequarterlycyclesOWNER_REVIEWED_BLOCKED. Olderactual
+options/receiptblocksandbasis/carryinsufficiencykept. Completegenuinelymissing
+U01-U03/U05-U07/U09/fullboundedU10;reuseU04/U08;16.6consumer/16.8artifact
+dependenciesnamed. Noproduction/Rust/economic/tolerancechange,optimizer/long
+campaign/network/build/CI/push/release/16.5. Prepare/freeze/puregates/fresh
+exact-wheelhandshakebefore serialnative;fullpackets/counters/cleanuprequired.
+StatusFINAL_ACCEPTANCE_IMPLEMENTATION_IN_PROGRESS,notphasePASS.
+
+**Historical disposition review - post-U07 coverage reconciled:**
 [Approved metadata-only review](../docs/upgrades/q121-16-4/POST_U07_RECONCILIATION_ADMISSION.md)
 is complete: [report](../docs/upgrades/q121-16-4/POST_U07_COVERAGE_RECONCILIATION.md)
 and [case/tuple matrix](../docs/upgrades/q121-16-4/post_u07_coverage_reconciliation.json).
@@ -23,7 +51,7 @@ native/build/network anddoesnotwaivegates. Source1267/Rust303/history3355pinned;
 has0scratch/deletions, bothreviewersclosed. PhaseOPEN/NOT_FULL_GUIDE_PASS;
 no16.5/CI/push/release. TheU07witnessbelowremainsthelatestfinance.
 
-**Latest executed result - one U07 successor (11November2026UTC):**
+**Historical executed result - one U07 successor (11November2026UTC):**
 **U07_SUCCESSOR_NATIVE_AND_FOUR_PACKET_COLD_PASS / PHASE_OPEN /
 NOT_FULL_GUIDE_PASS**. [Report](../docs/upgrades/q121-16-4/U07_SUCCESSOR_EXECUTION_REPORT.md)
 and [machine result](../docs/upgrades/q121-16-4/u07_successor_execution_result.json):
@@ -43383,8 +43411,8 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.1](#q121-16-1) |01..16;16-W01/W04/W05 |153records reconciled to direct slices or specific downstream gates;47lock successors; optional fixtures; current projection |LOCAL_SCOPE_COMPLETE / OWNER_REVIEW_READY |
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
-| [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | U07_SUCCESSOR_NATIVE_AND_FOUR_PACKET_COLD_PASS / U04_CARRY_PRICE_FEE_NATIVE_QUALIFIED_LOCAL / U08_COLD_CHAIN_QUALIFIED / C1_COLD_PURE_QUALIFIED / REQUIRED_TUPLES_RETAINED / PHASE_OPEN_NOT_FULL_GUIDE_PASS |
-| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
+| [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | CLOSED_BOUNDED_CURRENT_CAPABILITY_WITH_OWNER_ACCEPTED_LIMITS / NOT_FULL_GUIDE_PASS / 16.6_AND_16.8_DEPENDENCIES_RETAINED |
+| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_OBSERVED_PROTOCOL_ADMISSION / NOT_ACTIVATED |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
 | [Q121-16.8](#q121-16-8) |16-W01..W06 | Final-source artifacts, applicable coverage, separately authorized remote gate and handoff | PROPOSED_NOT_STARTED |
@@ -44104,14 +44132,24 @@ prospective recipe/data admission;16.5/16.6still wait sequentially.
 <a id="q121-16-4"></a>
 #### Phase Q121-16.4 - Economic Family Campaigns And Public Alpha Real-Market Acceptance
 
-**Status:** U07_SUCCESSOR_NATIVE_AND_FOUR_PACKET_COLD_PASS / U04_CARRY_PRICE_FEE_NATIVE_QUALIFIED_LOCAL / U08_COLD_CHECKPOINT_CHAIN_QUALIFIED / C1_COLD_AND_PURE_SCOPE_QUALIFIED_LIMITS_RETAINED / REQUIRED_TUPLES_RETAINED / PHASE_OPEN / NOT_FULL_GUIDE_PASS.
-**Current coverage/disposition:** [post-U07 review](../docs/upgrades/q121-16-4/POST_U07_COVERAGE_RECONCILIATION.md)
+**Status:** CLOSED_BOUNDED_CURRENT_CAPABILITY_WITH_OWNER_ACCEPTED_LIMITS / NOT_FULL_GUIDE_PASS / NEXT_PHASE_NOT_ACTIVATED.
+**Current coverage/disposition:** [final acceptance](../docs/upgrades/q121-16-4/FINAL_ACCEPTANCE_REPORT.md)
+and [machine result](../docs/upgrades/q121-16-4/final_acceptance_result.json)
+close the approved U01-U10 accepted-capability bundle with explicit U04/U08
+reuse,16.6consumer/16.8artifact dependencies and D01/D02 owner dispositions.
+181current nodes have directPASS;4have cold/composed completion,notfreshPASS.
+25U03profiles/75attempts;122newfinancialattempts with120fullpackets. All prior
+FAILs and two unqualified missing packets retained; no optimizer/core/Rust/
+estimator/tolerance change or16.5/CI/release. Exact local wheel and source
+pins reconciled,host cleanupPASS. Read the report for activity/clock/profile
+limits,not a blanket full-guide or economic-superiority claim.
+**Historical coverage review:** [post-U07 review](../docs/upgrades/q121-16-4/POST_U07_COVERAGE_RECONCILIATION.md)
 complete, no newfinance/test/native/build. U04boundedT58/U08boundedchainreusable;
 U05-U07mainPASSdoesnotclosevariantmatrices. U01-U03/U09/fullU10stillrequire
 specificproof;U11final16.8/broaderAPF16.6dependenciesexplicit. D01/D02owner
 decisionsremainpending;63intents/3355historicalfiles/1267source/303Rustpinskept.
 No wholephasePASS, acceptancewaiveror16.5 followsfromreviewapproval.
-**Current execution result:** [one-case report](../docs/upgrades/q121-16-4/U07_SUCCESSOR_EXECUTION_REPORT.md)
+**Historical execution result:** [one-case report](../docs/upgrades/q121-16-4/U07_SUCCESSOR_EXECUTION_REPORT.md)
 317purePASS/58new controls; fresh exact-wheel staging/zero-account handshake
 then1native successor/unchanged cold oracle PASS. ActualNAV24/long1/fee1unit,
 IM12/MM5/shortfalls0;34snapshots/9posting rows. Four saved-packet cold audits
@@ -45679,6 +45717,39 @@ labels, positive/negative/inactive outcomes, financial first divergence and clea
 **Commit Boundary / Rollback:** public examples/tests and evidence separately;
 production fixes narrowly scoped with red/green independent accounting proof.
 
+**Final bounded acceptance journal (owner-approved;11November2026UTC):**
+[Admission](../docs/upgrades/q121-16-4/FINAL_ACCEPTANCE_ADMISSION.md),
+[protocol](../docs/upgrades/q121-16-4/FINAL_ACCEPTANCE_PROTOCOL.md),
+[report](../docs/upgrades/q121-16-4/FINAL_ACCEPTANCE_REPORT.md) and
+[machine result](../docs/upgrades/q121-16-4/final_acceptance_result.json).
+D01acceptsexistingshortsupport/two-policysharedcomposition;D02through-expiry/
+roll/threequarterlycyclesOWNER_REVIEWED_BLOCKED. Priorbasis/carryinsufficiency
+andactualoptions/receiptblocksretained,noretune. U01elevennewcausalcalls;
+U02threeoldzero-fillrequestsretainedandthreeowner-approvedfixed-lot/prefix-band
+successors;rate/correctioneffects/quantization/priorrightsverified,nofunding
+alphaedgeclaim. U03all25profiles/75calls,23audit+2visible-output certificates;
+numericABI/tieorderfixed,generic-scoretransientcontextsnotreplayed,14profiles
+nonzerofills/11zero,not25economicPASS. U05fourbranches/U06eleven/U07sevenforks
+qualified;missing/staleactive-recoverykeepsINCOMPLETEpartialinsteadfakeNAV.
+U09numeric8factories/18attempts/10entered/14lanesandfinancialownershipplus
+ownedSIGINTPASS;cancelstate16/reportclient18distinguished. U10independent
+fullboundedgraphand34snapshotoracle,55coldcasesPASS,nointernalcauseDAGclaim.
+185currentnodes=181directPASS+4cold/composed,not185freshgreen;11failedcommand
+receiptsandoriginal63intentskept. New122attempts=120fullpackets(110COMPLETE,
+10INCOMPLETE)+019schemaerror+038uncertifiedcustodygap;owner-approvedreplacement
+doesnoterasefailure. Prefixfixture/schema/provenance/posting/profileharness
+correctionssealed;committedaccountsreusedcold,notautomaticallyretried.
+Exactwheelb9615a85.../extension196a2ebe...,source1307/Rust303/history3363
+pinsreconcile;production/accountingAPIunchangedthisgrant. Source-onlyopt-in
+discoveryguardsqualifiedafterfinance;default13skipsarenotfinancialPASS.
+Retainedcap8->11MiBowner-approved;phase128MiBunchanged;identicalhistoryhardlinks
+preserveallpaths/bytes. [Host cleanup](../docs/maintenance/Q121_16_4_FINAL_ACCEPTANCE_CLEANUP.md)
+162PIDs/0busy/mismatch,onlyregistered5.56MiBscratchremoved,observedfree+5697536B.
+PeakRSS437.80MiB,oneworker/thread,newcharged589.18s/prior290.55/total879.73s;
+qualificationcost,notmatchedbenchmark. NoHTTP/build/optimizer/CI/push/merge/
+tag/publication. Closureisbounded,notFULL_GUIDE_PASS;16.5requiresnextadmission,
+16.6broaderconsumerand16.8finalinstalled/platformproofremainowneddependencies.
+
 **Owner-Approved Entry / Data Intake:** the owner approves16.4following the
 recommended sequential handoff after16.3. While its live source/financial
 owner is active, only read-only inventory and unpinned docs are prepared;
@@ -45699,7 +45770,7 @@ admission precedes finance; no full-phase PASS or16.5/CI/publication activation.
 <a id="q121-16-5"></a>
 #### Phase Q121-16.5 - Observed Liquidity, Parent/Package Coverage And Calibratable Costs
 
-**Status:** OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_Q121_16_4_AND_OBSERVED_PROTOCOL_ADMISSION.
+**Status:** OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_OBSERVED_PROTOCOL_ADMISSION / NOT_ACTIVATED.
 **Goal:** extend execution acceptance beyond one14-second taker slice, close
 unvisited parent/package combinations and calibrate only identifiable components.
 **Entry / Dependencies:**16.1/16.2; admitted observed packs and frozen model/
