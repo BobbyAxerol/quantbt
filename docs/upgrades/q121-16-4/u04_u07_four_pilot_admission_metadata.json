@@ -1,0 +1,393 @@
+{
+  "artifact": {
+    "build_receipt": ".maturin/q121-16-4/attempt-001/carry-price-fee-native/commands/native-build-01/receipt.json",
+    "build_receipt_sha256": "5fa16fe36071b49dcabd714aa3275ba361433d8dcfc93849421fb77239fa85b4",
+    "candidate": ".maturin/q121-16-4/attempt-001/native-candidate-carry-price-fee.json",
+    "candidate_sha256": "d900900bb7635bb5ae916e0ca5ee94206a098cc2e323131058f019c90cd005b1",
+    "output_seal_verified": true,
+    "qualification_report": "docs/upgrades/q121-16-4/U04_CARRY_PRICE_FEE_NATIVE_REPORT.md",
+    "qualification_result_sha256": "807b34a1699684e7db9a3a13f497a4a593c4902ec7033cd879ff95e353cb11f3",
+    "record_hashed_members_verified": 5,
+    "record_members_verified": 6,
+    "record_unhashed_self_entries": 1,
+    "runtime_handshake_this_turn": "NOT_RUN",
+    "rust_pins": {
+      "count": 303,
+      "mismatches": [],
+      "path": ".maturin/q121-16-4/attempt-001/carry-price-fee-native/commands/native-build-01/rust-pins.json",
+      "sha256": "0491f258e38afee2647ee4d7ddb20ba37547f9edc2e712fc4d6ec711847cfd9b"
+    },
+    "selected_member_sha256": {
+      "_quantbt_native/__init__.py": "0f126297d1089905c778923e8b3afa883aa815b2a5e5b7ef208185d66bf9a1f9",
+      "_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so": "196a2ebe2f9a4919bc8f2dbf5c6797c71435971c4142dca8efbc211e95d62626"
+    },
+    "wheel": ".maturin/q121-16-4/attempt-001/native-wheel-carry-price-fee/quantbt_native-0.4.4-cp312-cp312-manylinux_2_34_x86_64.whl",
+    "wheel_sha256": "b9615a853a8345dc1ce0794e1a940658942fb6af46303a00e01782198b19ae0b"
+  },
+  "builds": 0,
+  "cases": [
+    {
+      "as_of": 3,
+      "commands": 1,
+      "complete_packet_forecast_bytes": 262144,
+      "expected": {
+        "admission": "ADMIT",
+        "cash_counts": 3000,
+        "fees_counts": 0,
+        "fills": 1,
+        "im_deficit": "0",
+        "nav": "20",
+        "opening_position_lots": 0,
+        "opportunity_at": 2,
+        "option_liability": "10",
+        "order_at": 1,
+        "position_lots": -1,
+        "projected_im": "20",
+        "projected_mm": "10",
+        "projected_nav": "20",
+        "rejected_mutation": null,
+        "reserve_counts": 0
+      },
+      "expected_sha256": "b56504de06d1654fb172bd73a83f74c84a20698294a3ffd11fa9a892ced01d6f",
+      "future_events_retained": 0,
+      "input_events": 3,
+      "key": "U04-cash-20",
+      "native_execution": "NOT_RUN",
+      "number": 2,
+      "opportunities": 1,
+      "padded_snapshot_estimate": 60,
+      "request_sha256": "a2535d88b206c311d2c33f6cd0cf83d56244c1ed1657e09ecd8c4f33b26082bf",
+      "requested_history": true,
+      "required_capabilities": [
+        "financial_account_v1",
+        "financial_envelope_v1",
+        "financial_observations_v1",
+        "financial_products_v1",
+        "financial_risk_v1",
+        "order_execution_v1"
+      ],
+      "route": "event_driven_orders"
+    },
+    {
+      "as_of": 10,
+      "commands": 1,
+      "complete_packet_forecast_bytes": 262144,
+      "expected": {
+        "cash_counts": 650,
+        "fills": 1,
+        "im": "5",
+        "im_deficit": "0.25",
+        "maximum_actual_fill_lots": 1,
+        "mm": "4",
+        "mm_deficit": "0",
+        "nav": "4.75",
+        "no_forced_close_or_repayment": true,
+        "order_lots": 2,
+        "package_deadline": 90,
+        "paid_fee_counts": 25,
+        "position_lots": -1,
+        "principal_counts": 200,
+        "reserve_counts": 25
+      },
+      "expected_sha256": "9defd6858d5741d3abd2937e9a53edd36192dbf34797428d87d84b28a21d3318",
+      "future_events_retained": 2,
+      "input_events": 4,
+      "key": "U05-partial-one-lot",
+      "native_execution": "NOT_RUN",
+      "number": 5,
+      "opportunities": 1,
+      "padded_snapshot_estimate": 75,
+      "request_sha256": "d14bb906f244f45e294961443486684da43d4afc40064589252dc0dc4766dd91",
+      "requested_history": true,
+      "required_capabilities": [
+        "financial_account_v1",
+        "financial_carry_v1",
+        "financial_envelope_v1",
+        "financial_observations_v1",
+        "financial_risk_v1",
+        "order_execution_v1",
+        "package_execution_v1"
+      ],
+      "route": "event_driven_orders"
+    },
+    {
+      "as_of": 259200000000000,
+      "commands": 0,
+      "complete_packet_forecast_bytes": 262144,
+      "expected": {
+        "as_of": 259200000000000,
+        "balance_counts": [
+          15000,
+          0,
+          0,
+          10000,
+          80,
+          0,
+          0
+        ],
+        "blocked_capabilities": [
+          "nonlinear_rate_tiers",
+          "rolling_quotas",
+          "relative_per_loan_grace"
+        ],
+        "carry_liquidity": [
+          [
+            0,
+            0,
+            15000,
+            0,
+            0,
+            0,
+            10000,
+            80,
+            0,
+            0
+          ]
+        ],
+        "carry_observations": 1,
+        "carry_pending_events": 0,
+        "carry_rejected": 0,
+        "carry_shortfalls": 0,
+        "carry_trace": [
+          [
+            606000,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            606001,
+            86400000000000,
+            86400000000000,
+            0,
+            0,
+            10000,
+            0,
+            0,
+            0
+          ],
+          [
+            606002,
+            172800000000000,
+            172800000000000,
+            0,
+            0,
+            10000,
+            0,
+            0,
+            0
+          ],
+          [
+            606003,
+            259200000000000,
+            259200000000000,
+            0,
+            0,
+            10000,
+            80,
+            0,
+            0
+          ]
+        ],
+        "carry_trace_columns": [
+          "event_id",
+          "economic_at",
+          "available_at",
+          "account",
+          "currency",
+          "eligible_count",
+          "booked_count",
+          "requested_count",
+          "disposition"
+        ],
+        "carry_visited": 4,
+        "error": null,
+        "lifecycle_status": "OUTSTANDING_OR_CENSORED",
+        "native_execution": "NOT_RUN",
+        "schema": "quantbt.q121164.u06.expected.v1",
+        "scope": "MODELED_FLAT_QUOTA_ABSOLUTE_GRACE_ONLY",
+        "source_rate": "EXPLICIT_MODELED_DECIMAL_NOT_PROVIDER_DATA",
+        "status": "COMPLETE",
+        "units": {
+          "currency_quantum": "0.01",
+          "period_ns": 86400000000000,
+          "time": "ns"
+        }
+      },
+      "expected_sha256": "7348e4ab93a6f05591a1aadc814bb8123fbb8156c2b3e53d3a3f9927e20ec8af",
+      "future_events_retained": 0,
+      "input_events": 4,
+      "key": "U06-quota-grace-daily",
+      "native_execution": "NOT_RUN",
+      "number": 10,
+      "opportunities": 0,
+      "padded_snapshot_estimate": 0,
+      "request_sha256": "59e42de7d052fcdb6bc1a0dacbb2223e78af18d766e4d8ef038f1799d310009e",
+      "requested_history": false,
+      "required_capabilities": [
+        "financial_account_v1",
+        "financial_carry_v1",
+        "financial_envelope_v1"
+      ],
+      "route": "fill_replay"
+    },
+    {
+      "as_of": 8,
+      "commands": 3,
+      "complete_packet_forecast_bytes": 262144,
+      "expected": {
+        "available_counts": 2400,
+        "fills": 1,
+        "im": "12",
+        "im_deficit": "2",
+        "mm": "5",
+        "nav": "24",
+        "no_empty_package": true,
+        "package_x_is_real_attempt": true,
+        "paid_fees_counts": 100,
+        "position_lots": 1,
+        "prospective_im": "24",
+        "prospective_nav": "22",
+        "remainder": "CANCELED_BEFORE_FILL",
+        "reserve_counts": 0
+      },
+      "expected_sha256": "580bbe10d80cf3adf69ef8708b0e2b8bf17bae7275054d6cdbf6551106c38b9c",
+      "future_events_retained": 0,
+      "input_events": 5,
+      "key": "U07-main-cancel-remainder",
+      "native_execution": "NOT_RUN",
+      "number": 28,
+      "opportunities": 2,
+      "padded_snapshot_estimate": 137,
+      "request_sha256": "d97f80134439c4a456c67726a17ca532680fedcb0deac2be8371f87369540a9f",
+      "requested_history": true,
+      "required_capabilities": [
+        "financial_account_v1",
+        "financial_envelope_v1",
+        "financial_observations_v1",
+        "financial_risk_v1",
+        "order_effective_rules_v1",
+        "order_execution_v1",
+        "package_execution_v1"
+      ],
+      "route": "event_driven_orders"
+    }
+  ],
+  "checked_at_utc": "2026-11-11T08:04:38.633483+00:00",
+  "deleted_paths": [],
+  "document_checks": {
+    "status": "PASS_METADATA_AND_DOCUMENT_CHECKS_ONLY",
+    "new_document_links_checked": 12,
+    "git_diff_check": "PASS",
+    "test_suite_or_financial_execution": false
+  },
+  "execution_authorized": false,
+  "financial_calls": 0,
+  "forecast": {
+    "base_forecast_bytes": 1572864,
+    "case_packet_bytes": 1048576,
+    "classification": "BOUNDED_FIXED_GRAPH_ESTIMATE_NOT_OBSERVED_OUTPUT_OR_GENERAL_WORST_CASE",
+    "closing_metadata_bytes": 524288,
+    "incremental_cap_bytes": 3145728,
+    "remaining_headroom_for_harness_and_logs_bytes": 1572864
+  },
+  "historical_files": {
+    "count": 2959,
+    "mismatches": [],
+    "path": ".maturin/q121-16-4/attempt-001/u04-u07-native-01/historical-pins.json",
+    "sha256": "1e7ae85de016cd2690f333f631f1f0b6f24b0a318d9570719afb8862396ced62"
+  },
+  "historical_packet_pins_verified": 8,
+  "manifest": {
+    "cases": 34,
+    "expected_refs_verified": 34,
+    "path": ".maturin/q121-16-4/attempt-001/u04-u07-preparation-01/commands/seal-01/case-manifest.json",
+    "request_refs_verified": 34,
+    "sha256": "b5a7afc5acdb24d6726795cc2876542589b78cb97a0a4f49a55dd711ac8af6cd",
+    "source_pins_verified": 42,
+    "unique_encoded_blobs_verified": 64
+  },
+  "metadata_verifier_note": "Initial read-only check incorrectly required 6 hashed RECORD rows; actual wheel has 5 hashed payload members plus the standard unhashed RECORD self-entry. Corrected metadata verifier only; no artifact/source/request mutation or native execution.",
+  "native_imports": 0,
+  "native_restores": 0,
+  "next_phase_started": false,
+  "original_intent_count": 58,
+  "original_intent_paths_by_parent": {
+    ".maturin/q121-16-4/attempt-001/long-campaign/native-session-intents": 9,
+    ".maturin/q121-16-4/attempt-001/native-session-intents": 16,
+    ".maturin/q121-16-4/attempt-001/stage1-native-bands-v2/native-session-intents": 8,
+    ".maturin/q121-16-4/attempt-001/stage1-native/native-session-intents": 2,
+    ".maturin/q121-16-4/attempt-001/stage2-native/native-session-intents": 8,
+    ".maturin/q121-16-4/attempt-001/stage3-native/native-session-intents": 5,
+    ".maturin/q121-16-4/attempt-001/stage3-shared-clock/native-session-intents": 2,
+    ".maturin/q121-16-4/attempt-001/stage3-shared-successor/native-session-intents": 3,
+    ".maturin/q121-16-4/attempt-001/traded-financing/native-session-intents": 4,
+    ".maturin/q121-16-4/attempt-001/u04-u07-native-01/native-session-intents": 1
+  },
+  "phase": "Q121-16.4",
+  "phase_closed": false,
+  "proposed_lane": ".maturin/q121-16-4/attempt-001/u04-u07-native-02",
+  "resources": {
+    "free_disk_bytes": 13080047616,
+    "free_inodes": 6207336,
+    "phase_retained_cap_bytes": 134217728,
+    "phase_retained_unique_inode_allocated_bytes": 117166080,
+    "ram_available_bytes": 7888277504
+  },
+  "schema": "quantbt.q121164.four_pilot_admission_metadata.v1",
+  "scratch_created": [],
+  "source_scopes": {
+    "affected": {
+      "count": 1247,
+      "mismatches": [],
+      "path": ".maturin/q121-16-4/attempt-001/carry-price-fee-native/commands/native-domain-regression-01/source-pins.json",
+      "sha256": "32a143d0b6a5fef1890f2ece69b4710da6d6166ed8d41b2c43a0f194e4c50218"
+    },
+    "owner": {
+      "count": 288,
+      "mismatches": [],
+      "path": ".maturin/q121-16-4/attempt-001/carry-price-fee-native/commands/owner-contracts-01/source-pins.json",
+      "sha256": "b7cf94572c6944af9a3af33034bc707eab793c5380634aad94b38b9382428e02"
+    },
+    "rust": {
+      "count": 307,
+      "mismatches": [],
+      "path": ".maturin/q121-16-4/attempt-001/carry-price-fee-native/commands/rust-engine-01/source-pins.json",
+      "sha256": "a8714774219ac76da862de8c94774bd16e732c00e6989013b46f1466a394b97e"
+    }
+  },
+  "status": "PREPARED_METADATA_ONLY_EXECUTION_NOT_AUTHORIZED",
+  "successor_lane_absent": true,
+  "test_suites_executed": 0,
+  "proposal": "docs/upgrades/q121-16-4/U04_U07_FOUR_PILOT_SUCCESSOR_ADMISSION.md",
+  "preparation_authorized": true,
+  "proposed_scratch": ".maturin/q121-16-4/attempt-001/scratch/u04-u07-native-02",
+  "proposed_limits": {
+    "maximum_financial_calls": 4,
+    "maximum_zero_account_identity_probes": 1,
+    "maximum_workers": 1,
+    "numeric_threads": 1,
+    "maximum_owned_rss_bytes": 2147483648,
+    "minimum_ram_available_bytes": 536870912,
+    "maximum_native_case_seconds": 120,
+    "maximum_successor_command_seconds": 1200,
+    "maximum_scratch_bytes": 67108864,
+    "maximum_incremental_retained_bytes": 3145728,
+    "maximum_phase_retained_bytes": 134217728,
+    "minimum_disk_reserve_plus_forecast_bytes": 5435817984,
+    "minimum_free_inodes": 10000
+  },
+  "successor_harness_status": "NOT_IMPLEMENTED_OR_QUALIFIED_REQUIRES_SEPARATE_GATED_EXECUTION_APPROVAL",
+  "counters": {
+    "current_original_pilot_intents": 58,
+    "prior_case_1": "FAIL_RETAINED_SPENT_NOT_RERUN",
+    "maximum_after_four_successor_intents": 62,
+    "other_manifest_cases_unadmitted": 29,
+    "original_manifest_cases_currently_not_run": 33
+  }
+}

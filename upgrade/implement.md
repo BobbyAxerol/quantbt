@@ -2,8 +2,9 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Latest authorized state - Q121-16.4 (price/fee native qualification):**
-**U04_CARRY_PRICE_FEE_NATIVE_QUALIFIED_LOCAL_FOUR_PILOTS_HELD /
+**Latest authorized state - Q121-16.4 (four-pilot admission preparation):**
+**U04_U07_FOUR_PILOT_ADMISSION_PREPARED_EXECUTION_PENDING /
+U04_CARRY_PRICE_FEE_NATIVE_QUALIFIED_LOCAL_FOUR_PILOTS_HELD /
 U08_COLD_CHECKPOINT_CANONICAL_CHAIN_QUALIFIED_LIMITS_RETAINED /
 C1_COLD_AND_PURE_SCOPE_QUALIFIED_LIMITS_RETAINED / BOUNDED_FAMILY_TRANCHES_COMPLETE /
 REQUIRED_TUPLES_U01_U11_RETAINED / PHASE_OPEN / NOT_FULL_GUIDE_PASS**.
@@ -57,6 +58,21 @@ original pilot/market optimizer/HTTP/CI/push/release/16.5 is run or granted.
 Four first-tranche calls are held,
 29others unadmitted, total33NOT_RUN. All original FAILs remain; current local
 gatePASS/phaseOPEN, no16.5. Cleanup preserves artifacts/data/envs.
+
+The owner-approved [four-pilot successor admission preparation](../docs/upgrades/q121-16-4/U04_U07_FOUR_PILOT_SUCCESSOR_ADMISSION.md)
+now binds unchanged cases2/5/10/28 to that exact new wheel, not the historical
+manifest's old artifact. Read-only metadata checks reconcile34request and
+34expectation references/64unique blobs,42builder pins,303Rust inputs,
+1247affected/307Rust-scope/288owner pins and2959historical files/eight packet
+pins.58original pilot intents remain. Old five-case/wheel-bound harness is
+not successor-ready: explicit context, pure writer/oracle/source gates and
+fresh exact-wheel identity probe are required before any future financial call.
+Proposed next grant:4calls,1worker/thread,RSS2GiB,120seconds/case,1200seconds
+cumulative successor commands,scratch64MiB,incrementalretained3MiB/phase128MiB,
+disk5GiB+64MiB. Preparation is not execution approval; all four stayNOT_RUN,
+case1FAIL_RETAINED,other29unadmitted. [Metadata receipt](../docs/upgrades/q121-16-4/u04_u07_four_pilot_admission_metadata.json)
+and [empty disposable inventory](../docs/maintenance/Q121_16_4_U04_U07_FOUR_PILOT_ADMISSION_CLEANUP.md)
+record no restore/import/test suite/native call/build/deletion or16.5.
 
 **Prior contract-lock and witness-join context (historical, not current execution):**
 The owner-approved [supplement contracts](../docs/upgrades/q121-16-4/SUPPLEMENT_CONTRACTS.md)
@@ -43233,7 +43249,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.1](#q121-16-1) |01..16;16-W01/W04/W05 |153records reconciled to direct slices or specific downstream gates;47lock successors; optional fixtures; current projection |LOCAL_SCOPE_COMPLETE / OWNER_REVIEW_READY |
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
-| [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | U04_CARRY_PRICE_FEE_NATIVE_QUALIFIED_LOCAL_FOUR_PILOTS_HELD / U08_COLD_CHAIN_QUALIFIED / C1_COLD_PURE_QUALIFIED / REQUIRED_TUPLES_RETAINED / PHASE_OPEN |
+| [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | U04_U07_FOUR_PILOT_ADMISSION_PREPARED_EXECUTION_PENDING / U04_CARRY_PRICE_FEE_NATIVE_QUALIFIED_LOCAL / U08_COLD_CHAIN_QUALIFIED / C1_COLD_PURE_QUALIFIED / REQUIRED_TUPLES_RETAINED / PHASE_OPEN |
 | [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
@@ -43954,7 +43970,12 @@ prospective recipe/data admission;16.5/16.6still wait sequentially.
 <a id="q121-16-4"></a>
 #### Phase Q121-16.4 - Economic Family Campaigns And Public Alpha Real-Market Acceptance
 
-**Status:** U04_CARRY_PRICE_FEE_NATIVE_QUALIFIED_LOCAL_FOUR_PILOTS_HELD / U08_COLD_CHECKPOINT_CHAIN_QUALIFIED / C1_COLD_AND_PURE_SCOPE_QUALIFIED_LIMITS_RETAINED / REQUIRED_TUPLES_RETAINED / PHASE_OPEN / NOT_FULL_GUIDE_PASS.
+**Status:** U04_U07_FOUR_PILOT_ADMISSION_PREPARED_EXECUTION_PENDING / U04_CARRY_PRICE_FEE_NATIVE_QUALIFIED_LOCAL_FOUR_PILOTS_HELD / U08_COLD_CHECKPOINT_CHAIN_QUALIFIED / C1_COLD_AND_PURE_SCOPE_QUALIFIED_LIMITS_RETAINED / REQUIRED_TUPLES_RETAINED / PHASE_OPEN / NOT_FULL_GUIDE_PASS.
+**Current preparation-only checkpoint:** [four-case successor proposal](../docs/upgrades/q121-16-4/U04_U07_FOUR_PILOT_SUCCESSOR_ADMISSION.md)
+binds manifest2/5/10/28 unchanged to the newly qualified wheel. No pilot,
+restore/import or runtime probe authorized/executed. Historical harness still
+requires an explicit successor context/pure gates; budget/cleanup and current
+artifact/source/counter custody are recorded, not a READY_TO_RUN certificate.
 **Current local qualification:** [report](../docs/upgrades/q121-16-4/U04_CARRY_PRICE_FEE_NATIVE_REPORT.md)
 under [separate admission](../docs/upgrades/q121-16-4/U04_CARRY_PRICE_FEE_NATIVE_ADMISSION.md).
 564+82Rust/38pure/12public/2586broad PASS;42carry cases overlap broad coverage.
@@ -45177,6 +45198,31 @@ cleanup6.735287s+metadata30s=439.601410/1800s, not a speed benchmark or total
 conversation time. Future execution requires exact wheel reinstall/handshake;
 four held/29unadmitted original cases still need pilot admission. No16.5,
 HTTP/optimizer/newmarketpilot/CI/push/release or whole-phase acceptance.
+**U04-U07 four-pilot admission preparation (owner-approved;11November2026UTC):**
+[Successor proposal](../docs/upgrades/q121-16-4/U04_U07_FOUR_PILOT_SUCCESSOR_ADMISSION.md)
+fixes manifest cases2/5/10/28,unchanged request/expected hashes/clocks/tolerance,
+on wheel`b9615a853a8345dc1ce0794e1a940658942fb6af46303a00e01782198b19ae0b`.
+The old manifest/entry/case1FAIL remain immutable; other29cases stay unadmitted.
+Stdlib-only custody checks34request/34expectation refs,64unique encoded blobs,
+42builder pins,303Rust inputs,1247affected/307Rust-scope/288owner pins,
+2959historical files and8financial packet pins;58original intents unchanged.
+RECORD6members means5hashed payloads+1unhashed self-entry; an initial metadata
+verifier's incorrect6hashed assumption stopped and is retained in the new
+[metadata receipt](../docs/upgrades/q121-16-4/u04_u07_four_pilot_admission_metadata.json).
+No wheel/source repair or execution occurred. Frozen graph padded snapshots
+60/75/0/137; U06requests no observation plan, retaining full carry outputs.
+Base full-output forecast1.5MiB fits proposed3MiBincrement/128MiBwholephase;
+readback retained117166080B/free13080047616B. Proposed successor4calls,
+1identityprobe/zeroaccounts,1worker/thread,RSS2GiB,120s/case,1200scumulative,
+scratch64MiB,disk5GiB+64MiB; resources must be freshly checked before launch.
+The old five-case/wheel-bound owner/worker/forecast is not runnable as the
+successor. Separate approval must cover explicit context/pure writer/oracle/
+source gates, exact staging/handshake, then at most4pilots only after PASS.
+Prospective retained lane`u04-u07-native-02`and phase-root
+`scratch/u04-u07-native-02`remain absent. [Cleanup inventory](../docs/maintenance/Q121_16_4_U04_U07_FOUR_PILOT_ADMISSION_CLEANUP.md)
+is empty: no scratch/import/restore/test suite/finance/build/deletion,
+HTTP/CI/push/release or16.5. This closes preparation, not original-pilot,
+whole-phase or full-guide acceptance.
 **Goal:** exercise required families as complete researcher-like campaigns,
 not only tiny goldens, with observed market inputs and disclosed model assumptions.
 **Entry / Dependencies:**16.1/16.2;16.3 when a pilot uses WFO; qualified data
