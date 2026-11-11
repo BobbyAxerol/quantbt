@@ -1,0 +1,131 @@
+{
+  "schema": "quantbt.q121165.catalog_probe_plan.v1",
+  "status": "OWNER_APPROVED_METADATA_PROBE_ONLY",
+  "maximum_requests": 12,
+  "maximum_body_bytes": 4194304,
+  "maximum_per_body_bytes": 524288,
+  "total_seconds": 300,
+  "request_timeout_seconds": 20,
+  "worker_threads": 1,
+  "archive_downloads": 0,
+  "automatic_retries": 0,
+  "redirects_followed": 0,
+  "objects": [
+    {
+      "id": "binance-readme",
+      "url": "https://raw.githubusercontent.com/binance/binance-public-data/master/README.md",
+      "maximum_bytes": 131072,
+      "purpose": "Official dataset description and source links"
+    },
+    {
+      "id": "binance-index",
+      "url": "https://data.binance.vision/",
+      "maximum_bytes": 131072,
+      "purpose": "Official data catalog landing page; establish catalog-host provenance"
+    },
+    {
+      "id": "spot-root",
+      "url": "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision?list-type=2&delimiter=%2F&prefix=data%2Fspot%2F&max-keys=32",
+      "maximum_bytes": 65536,
+      "purpose": "Spot root categories",
+      "requires_body_reference": {
+        "object_id": "binance-index",
+        "literal": "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision"
+      }
+    },
+    {
+      "id": "spot-daily",
+      "url": "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision?list-type=2&delimiter=%2F&prefix=data%2Fspot%2Fdaily%2F&max-keys=32",
+      "maximum_bytes": 65536,
+      "purpose": "Spot daily categories",
+      "requires_body_reference": {
+        "object_id": "binance-index",
+        "literal": "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision"
+      }
+    },
+    {
+      "id": "spot-monthly",
+      "url": "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision?list-type=2&delimiter=%2F&prefix=data%2Fspot%2Fmonthly%2F&max-keys=32",
+      "maximum_bytes": 65536,
+      "purpose": "Spot monthly categories",
+      "requires_body_reference": {
+        "object_id": "binance-index",
+        "literal": "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision"
+      }
+    },
+    {
+      "id": "trades-20261104",
+      "url": "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision?list-type=2&delimiter=%2F&prefix=data%2Fspot%2Fdaily%2Ftrades%2FETHUSDT%2FETHUSDT-trades-2026-11-04&max-keys=4",
+      "maximum_bytes": 32768,
+      "purpose": "Date-level trade object metadata, not archive payload or intraday coverage",
+      "requires_body_reference": {
+        "object_id": "binance-index",
+        "literal": "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision"
+      }
+    },
+    {
+      "id": "trades-20261105",
+      "url": "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision?list-type=2&delimiter=%2F&prefix=data%2Fspot%2Fdaily%2Ftrades%2FETHUSDT%2FETHUSDT-trades-2026-11-05&max-keys=4",
+      "maximum_bytes": 32768,
+      "purpose": "Date-level trade object metadata, not archive payload or intraday coverage",
+      "requires_body_reference": {
+        "object_id": "binance-index",
+        "literal": "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision"
+      }
+    },
+    {
+      "id": "trades-20261106",
+      "url": "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision?list-type=2&delimiter=%2F&prefix=data%2Fspot%2Fdaily%2Ftrades%2FETHUSDT%2FETHUSDT-trades-2026-11-06&max-keys=4",
+      "maximum_bytes": 32768,
+      "purpose": "Date-level trade object metadata, not archive payload or intraday coverage",
+      "requires_body_reference": {
+        "object_id": "binance-index",
+        "literal": "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision"
+      }
+    },
+    {
+      "id": "okx-history",
+      "url": "https://www.okx.com/historical-data",
+      "maximum_bytes": 262144,
+      "purpose": "Official historical category availability; separate venue profile"
+    },
+    {
+      "id": "okx-catalog-doc",
+      "url": "https://www.okx.com/docs-v5/en/",
+      "maximum_bytes": 524288,
+      "purpose": "Official catalog API schema; full document is not narrowed by an anchor"
+    },
+    {
+      "id": "okx-changelog",
+      "url": "https://www.okx.com/docs-v5/log_en/",
+      "maximum_bytes": 262144,
+      "purpose": "Official sequence/checksum/range revisions"
+    },
+    {
+      "id": "okx-spot-identity",
+      "url": "https://www.okx.com/api/v5/public/instruments?instType=SPOT&instId=ETH-USDT",
+      "maximum_bytes": 32768,
+      "purpose": "Current spot instrument identity, not historical fee/rule evidence"
+    }
+  ],
+  "windows": {
+    "dates_utc": [
+      "2026-11-04",
+      "2026-11-05",
+      "2026-11-06"
+    ],
+    "starts_utc": [
+      "00:00:00",
+      "12:00:00"
+    ],
+    "duration_seconds": 180,
+    "status": "SOURCE_DISCOVERY_ONLY_NOT_DATA_ADMITTED"
+  },
+  "source_priority": "Retained handoff; official Binance spot; OKX separate fallback profile",
+  "claims_not_allowed": [
+    "Current metadata proves historical profile",
+    "Trade object listing proves intraday book completeness",
+    "Unavailable catalog means data absent everywhere",
+    "Public L2 provides own queue/impact/command latency targets"
+  ]
+}

@@ -1,0 +1,774 @@
+{
+  "artifacts": [
+    {
+      "bytes": 233,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/import-01/intent.json",
+      "sha256": "3b28b6daf478830dc1071ac310ed6ba16c3c042020159b4329544d5169e2ffaf"
+    },
+    {
+      "bytes": 295,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/import-01/receipt.json",
+      "sha256": "615d8848d6e8e50d61fb0b53659bdf63ddc9b3799a1ab1609367e1f67fdcc197"
+    },
+    {
+      "bytes": 14186,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/import-01/result.json",
+      "sha256": "92f7906bb76cfafa71fe25adaa22834f6b77f1ec7158ce7560581069794d09ae"
+    },
+    {
+      "bytes": 0,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/import-01/command.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 233,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/harness-01/intent.json",
+      "sha256": "963d9a81f40c7d528d36a18004e976bc23e134f6afee9d1996d69d267f61c47f"
+    },
+    {
+      "bytes": 309,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/harness-01/receipt.json",
+      "sha256": "47a7ea495aa5446294df99e4540418606ca490152dab92980a33ff135613caff"
+    },
+    {
+      "bytes": 4783,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/harness-01/result.json",
+      "sha256": "2ccdfa35bfb74f98378674194c69cbcc3ebb8531d8a4322b2458db2ef0c38c30"
+    },
+    {
+      "bytes": 98,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/harness-01/command.log",
+      "sha256": "82469cff4e1df5f2929bd2a6f5a9056a2e1a28f7c4cf9d7c208922ea0c54d799"
+    },
+    {
+      "bytes": 229,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/cold-01/intent.json",
+      "sha256": "8421901d499e6c98cd9bebd78f9970850ca96bebf06bcc1bbb9709d940e95a70"
+    },
+    {
+      "bytes": 309,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/cold-01/receipt.json",
+      "sha256": "0db25810fcf55c70f80258a4e8a5664adf126291afa6a8d020b94077e9005250"
+    },
+    {
+      "bytes": 28320,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/cold-01/result.json",
+      "sha256": "25ff75889c362210ad1abf36ae02b60a05069232cb7217c40ba91a87eb8576b1"
+    },
+    {
+      "bytes": 100,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/cold-01/command.log",
+      "sha256": "0aba9820b4fee3aeb1972eab0a552d32175bfcfc58419b5235a4845b2438b84d"
+    },
+    {
+      "bytes": 233,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/catalog-01/intent.json",
+      "sha256": "8a311228a34d85586278a67461cb8c45c2ef4bd78de230bb1ec89aed98c1e217"
+    },
+    {
+      "bytes": 310,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/catalog-01/receipt.json",
+      "sha256": "f14dc95ab1e19c3a6b95764f745fae2e5716438037c654deae59be20aeeeba93"
+    },
+    {
+      "bytes": 8041,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/catalog-01/result.json",
+      "sha256": "f8c0a05fb835b58e33c269a82a3c4c051b92f2ab6b7582b2016f2fecc8f2aeaa"
+    },
+    {
+      "bytes": 1016,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/catalog-01/command.log",
+      "sha256": "33487fa799e2f9393d87c0a2bbc095ba3b2946ba685b67d430dbe445ae4dbc38"
+    }
+  ],
+  "boundaries": {
+    "archive_downloads": 0,
+    "ci_push_release": false,
+    "endpoint_instances": 0,
+    "financial_requests": 0,
+    "imported_core_modules": 196,
+    "new_model_fits": 0,
+    "newly_admitted_windows": 0,
+    "ordinary_endpoint_class_definitions_imported": true,
+    "quantbt_native_imports": 0,
+    "test_io_network_attempts": 0
+  },
+  "catalog": {
+    "body_bytes": 872021,
+    "complete_responses": 10,
+    "conclusion": "No eligible L2 pack identified in inspected catalog scope; OKX advertises historical L2 but schema/per-window availability unresolved; not a global absence claim",
+    "incomplete_at_cap": [
+      "okx-catalog-doc",
+      "okx-changelog"
+    ],
+    "object_metadata": [
+      {
+        "body_bytes": 5282,
+        "body_sha256": "2e133d9945a9263a02781369078e72805eff074680f305cd5460016471c6caad",
+        "error": null,
+        "financial_admission": "NOT_GRANTED",
+        "headers": {
+          "Content-Encoding": null,
+          "Content-Length": "5282",
+          "Content-Type": "text/plain; charset=utf-8",
+          "Date": "Wed, 11 Nov 2026 08:53:55 GMT",
+          "ETag": "\"df58a8b6d8c2fe4bc24833b7ce5ec85f539845feb5bd1dfc0505ce6c2c6f3993\"",
+          "Last-Modified": null
+        },
+        "historical_available_at": null,
+        "http_status": 200,
+        "id": "binance-readme",
+        "ordinal": 1,
+        "retrieved_utc": "2026-11-11T15:53:00.188947+00:00",
+        "started_utc": "2026-11-11T15:52:59.727239+00:00",
+        "status": "COMPLETE",
+        "url": "https://raw.githubusercontent.com/binance/binance-public-data/master/README.md"
+      },
+      {
+        "body_bytes": 2712,
+        "body_sha256": "23f61ef363d5b3c13933dab23d776d5f176c873b0504440de5e424c23bcc6413",
+        "error": null,
+        "financial_admission": "NOT_GRANTED",
+        "headers": {
+          "Content-Encoding": null,
+          "Content-Length": "2712",
+          "Content-Type": "text/html",
+          "Date": "Wed, 11 Nov 2026 08:53:56 GMT",
+          "ETag": "\"e1a3141ce86a4762414c79bfea0ef901\"",
+          "Last-Modified": "Fri, 28 Aug 2026 10:22:16 GMT"
+        },
+        "historical_available_at": null,
+        "http_status": 200,
+        "id": "binance-index",
+        "ordinal": 2,
+        "retrieved_utc": "2026-11-11T15:53:00.616902+00:00",
+        "started_utc": "2026-11-11T15:53:00.192481+00:00",
+        "status": "COMPLETE",
+        "url": "https://data.binance.vision/"
+      },
+      {
+        "body_bytes": 416,
+        "body_sha256": "9137e0118e0f98ea96af08c0f7bda2389ed746e8eb1840599b344ad1a195aef1",
+        "error": null,
+        "financial_admission": "NOT_GRANTED",
+        "headers": {
+          "Content-Encoding": null,
+          "Content-Length": null,
+          "Content-Type": "application/xml",
+          "Date": "Wed, 11 Nov 2026 08:53:57 GMT",
+          "ETag": null,
+          "Last-Modified": null
+        },
+        "historical_available_at": null,
+        "http_status": 200,
+        "id": "spot-root",
+        "ordinal": 3,
+        "retrieved_utc": "2026-11-11T15:53:01.029441+00:00",
+        "started_utc": "2026-11-11T15:53:00.621582+00:00",
+        "status": "COMPLETE",
+        "url": "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision?list-type=2&delimiter=%2F&prefix=data%2Fspot%2F&max-keys=32"
+      },
+      {
+        "body_bytes": 577,
+        "body_sha256": "06b487e22b9a5b849e25818c25d0e4ef58a75706426d7429271c77f49a9da1f7",
+        "error": null,
+        "financial_admission": "NOT_GRANTED",
+        "headers": {
+          "Content-Encoding": null,
+          "Content-Length": null,
+          "Content-Type": "application/xml",
+          "Date": "Wed, 11 Nov 2026 08:53:57 GMT",
+          "ETag": null,
+          "Last-Modified": null
+        },
+        "historical_available_at": null,
+        "http_status": 200,
+        "id": "spot-daily",
+        "ordinal": 4,
+        "retrieved_utc": "2026-11-11T15:53:01.423728+00:00",
+        "started_utc": "2026-11-11T15:53:01.034268+00:00",
+        "status": "COMPLETE",
+        "url": "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision?list-type=2&delimiter=%2F&prefix=data%2Fspot%2Fdaily%2F&max-keys=32"
+      },
+      {
+        "body_bytes": 518,
+        "body_sha256": "d861c681222fb56598b37b48a4bb787ebb2c0a6b27d2803bf2978d5831f76448",
+        "error": null,
+        "financial_admission": "NOT_GRANTED",
+        "headers": {
+          "Content-Encoding": null,
+          "Content-Length": null,
+          "Content-Type": "application/xml",
+          "Date": "Wed, 11 Nov 2026 08:53:58 GMT",
+          "ETag": null,
+          "Last-Modified": null
+        },
+        "historical_available_at": null,
+        "http_status": 200,
+        "id": "spot-monthly",
+        "ordinal": 5,
+        "retrieved_utc": "2026-11-11T15:53:01.797248+00:00",
+        "started_utc": "2026-11-11T15:53:01.428316+00:00",
+        "status": "COMPLETE",
+        "url": "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision?list-type=2&delimiter=%2F&prefix=data%2Fspot%2Fmonthly%2F&max-keys=32"
+      },
+      {
+        "body_bytes": 1028,
+        "body_sha256": "b3d8938f0368fd872fe71c75ea4688aecd40665ef5adbf56e5c5e1c9216c2d94",
+        "error": null,
+        "financial_admission": "NOT_GRANTED",
+        "headers": {
+          "Content-Encoding": null,
+          "Content-Length": null,
+          "Content-Type": "application/xml",
+          "Date": "Wed, 11 Nov 2026 08:53:58 GMT",
+          "ETag": null,
+          "Last-Modified": null
+        },
+        "historical_available_at": null,
+        "http_status": 200,
+        "id": "trades-20261104",
+        "ordinal": 6,
+        "retrieved_utc": "2026-11-11T15:53:02.191520+00:00",
+        "started_utc": "2026-11-11T15:53:01.801965+00:00",
+        "status": "COMPLETE",
+        "url": "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision?list-type=2&delimiter=%2F&prefix=data%2Fspot%2Fdaily%2Ftrades%2FETHUSDT%2FETHUSDT-trades-2026-11-04&max-keys=4"
+      },
+      {
+        "body_bytes": 1028,
+        "body_sha256": "58868c99b572695f27c8d28025d202f221ee0dc3f546b9d41442482127d36ab2",
+        "error": null,
+        "financial_admission": "NOT_GRANTED",
+        "headers": {
+          "Content-Encoding": null,
+          "Content-Length": null,
+          "Content-Type": "application/xml",
+          "Date": "Wed, 11 Nov 2026 08:53:59 GMT",
+          "ETag": null,
+          "Last-Modified": null
+        },
+        "historical_available_at": null,
+        "http_status": 200,
+        "id": "trades-20261105",
+        "ordinal": 7,
+        "retrieved_utc": "2026-11-11T15:53:02.571484+00:00",
+        "started_utc": "2026-11-11T15:53:02.196438+00:00",
+        "status": "COMPLETE",
+        "url": "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision?list-type=2&delimiter=%2F&prefix=data%2Fspot%2Fdaily%2Ftrades%2FETHUSDT%2FETHUSDT-trades-2026-11-05&max-keys=4"
+      },
+      {
+        "body_bytes": 1028,
+        "body_sha256": "36e9126b26b3362c1ba1cd19203666faa3ddf175bb8509ec7dc3676c340e72fc",
+        "error": null,
+        "financial_admission": "NOT_GRANTED",
+        "headers": {
+          "Content-Encoding": null,
+          "Content-Length": null,
+          "Content-Type": "application/xml",
+          "Date": "Wed, 11 Nov 2026 08:53:59 GMT",
+          "ETag": null,
+          "Last-Modified": null
+        },
+        "historical_available_at": null,
+        "http_status": 200,
+        "id": "trades-20261106",
+        "ordinal": 8,
+        "retrieved_utc": "2026-11-11T15:53:02.990720+00:00",
+        "started_utc": "2026-11-11T15:53:02.575999+00:00",
+        "status": "COMPLETE",
+        "url": "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision?list-type=2&delimiter=%2F&prefix=data%2Fspot%2Fdaily%2Ftrades%2FETHUSDT%2FETHUSDT-trades-2026-11-06&max-keys=4"
+      },
+      {
+        "body_bytes": 71911,
+        "body_sha256": "f215ac13bad25f41f5fa4980d24a8d87a29cddb9ccaa848d56152757e0f79c98",
+        "error": null,
+        "financial_admission": "NOT_GRANTED",
+        "headers": {
+          "Content-Encoding": null,
+          "Content-Length": null,
+          "Content-Type": "text/html; charset=utf-8",
+          "Date": "Wed, 11 Nov 2026 08:53:58 GMT",
+          "ETag": "W/\"1195a-o52rNZfEHl7+CPevP0hR4yTK+5M\"",
+          "Last-Modified": null
+        },
+        "historical_available_at": null,
+        "http_status": 200,
+        "id": "okx-history",
+        "ordinal": 9,
+        "retrieved_utc": "2026-11-11T15:53:03.404193+00:00",
+        "started_utc": "2026-11-11T15:53:02.994419+00:00",
+        "status": "COMPLETE",
+        "url": "https://www.okx.com/historical-data"
+      },
+      {
+        "body_bytes": 524288,
+        "body_sha256": "fd9ac5808b704da39ee4fb7053041915daf151c36bdc3cfc3b8ec7e1ad1436d2",
+        "error": null,
+        "financial_admission": "NOT_GRANTED",
+        "headers": {
+          "Content-Encoding": null,
+          "Content-Length": null,
+          "Content-Type": "text/html; charset=UTF-8",
+          "Date": "Wed, 11 Nov 2026 08:53:59 GMT",
+          "ETag": "W/\"6af2fca4-5092c7\"",
+          "Last-Modified": "Tue, 10 Nov 2026 11:14:44 GMT"
+        },
+        "historical_available_at": null,
+        "http_status": 200,
+        "id": "okx-catalog-doc",
+        "ordinal": 10,
+        "retrieved_utc": "2026-11-11T15:53:03.825147+00:00",
+        "started_utc": "2026-11-11T15:53:03.408596+00:00",
+        "status": "BODY_INCOMPLETE_AT_CAP",
+        "url": "https://www.okx.com/docs-v5/en/"
+      },
+      {
+        "body_bytes": 262144,
+        "body_sha256": "bc66e58c09088a9075e3aabef8dd36ea0f168190eae4c9c2359098c0ff705037",
+        "error": null,
+        "financial_admission": "NOT_GRANTED",
+        "headers": {
+          "Content-Encoding": null,
+          "Content-Length": null,
+          "Content-Type": "text/html; charset=UTF-8",
+          "Date": "Wed, 11 Nov 2026 08:53:59 GMT",
+          "ETag": "W/\"6af2fced-12421a\"",
+          "Last-Modified": "Tue, 10 Nov 2026 11:15:57 GMT"
+        },
+        "historical_available_at": null,
+        "http_status": 200,
+        "id": "okx-changelog",
+        "ordinal": 11,
+        "retrieved_utc": "2026-11-11T15:53:04.293617+00:00",
+        "started_utc": "2026-11-11T15:53:03.831980+00:00",
+        "status": "BODY_INCOMPLETE_AT_CAP",
+        "url": "https://www.okx.com/docs-v5/log_en/"
+      },
+      {
+        "body_bytes": 1089,
+        "body_sha256": "4c37a95ecb778bfd3eafae68ce3929b1900f1d5ea6e5112ec790f52e6a734d33",
+        "error": null,
+        "financial_admission": "NOT_GRANTED",
+        "headers": {
+          "Content-Encoding": null,
+          "Content-Length": null,
+          "Content-Type": "application/json",
+          "Date": "Wed, 11 Nov 2026 08:54:00 GMT",
+          "ETag": null,
+          "Last-Modified": null
+        },
+        "historical_available_at": null,
+        "http_status": 200,
+        "id": "okx-spot-identity",
+        "ordinal": 12,
+        "retrieved_utc": "2026-11-11T15:53:04.648400+00:00",
+        "started_utc": "2026-11-11T15:53:04.298214+00:00",
+        "status": "COMPLETE",
+        "url": "https://www.okx.com/api/v5/public/instruments?instType=SPOT&instId=ETH-USDT"
+      }
+    ],
+    "redirects_followed": 0,
+    "requests": 12,
+    "retries": 0,
+    "xml_metadata": [
+      {
+        "id": "spot-root",
+        "is_truncated": false,
+        "objects": [],
+        "prefixes": [
+          "data/spot/daily/",
+          "data/spot/monthly/"
+        ]
+      },
+      {
+        "id": "spot-daily",
+        "is_truncated": false,
+        "objects": [],
+        "prefixes": [
+          "data/spot/daily//",
+          "data/spot/daily/aggTrades/",
+          "data/spot/daily/klines/",
+          "data/spot/daily/trades/"
+        ]
+      },
+      {
+        "id": "spot-monthly",
+        "is_truncated": false,
+        "objects": [],
+        "prefixes": [
+          "data/spot/monthly/aggTrades/",
+          "data/spot/monthly/klines/",
+          "data/spot/monthly/trades/"
+        ]
+      },
+      {
+        "id": "trades-20261104",
+        "is_truncated": false,
+        "objects": [
+          {
+            "key": "data/spot/daily/trades/ETHUSDT/ETHUSDT-trades-2026-11-04.zip",
+            "size_bytes": 21142350
+          },
+          {
+            "key": "data/spot/daily/trades/ETHUSDT/ETHUSDT-trades-2026-11-04.zip.CHECKSUM",
+            "size_bytes": 95
+          }
+        ],
+        "prefixes": []
+      },
+      {
+        "id": "trades-20261105",
+        "is_truncated": false,
+        "objects": [
+          {
+            "key": "data/spot/daily/trades/ETHUSDT/ETHUSDT-trades-2026-11-05.zip",
+            "size_bytes": 22900948
+          },
+          {
+            "key": "data/spot/daily/trades/ETHUSDT/ETHUSDT-trades-2026-11-05.zip.CHECKSUM",
+            "size_bytes": 95
+          }
+        ],
+        "prefixes": []
+      },
+      {
+        "id": "trades-20261106",
+        "is_truncated": false,
+        "objects": [
+          {
+            "key": "data/spot/daily/trades/ETHUSDT/ETHUSDT-trades-2026-11-06.zip",
+            "size_bytes": 16188813
+          },
+          {
+            "key": "data/spot/daily/trades/ETHUSDT/ETHUSDT-trades-2026-11-06.zip.CHECKSUM",
+            "size_bytes": 95
+          }
+        ],
+        "prefixes": []
+      }
+    ]
+  },
+  "cleanup": {
+    "busy_owners": [],
+    "evidence_or_services_removed": false,
+    "free_bytes_after": 12861153280,
+    "hash_mismatches": [],
+    "host_pid1": "systemd",
+    "host_pids_checked": 161,
+    "native_staging_removed": false,
+    "observed_free_delta_bytes": 40960,
+    "protected_paths": 4748,
+    "removed_paths": [
+      ".maturin/q121-16-5/attempt-001/scratch/cold-catalog-01"
+    ],
+    "retained_allocated_bytes": 1957888,
+    "reviewed_internal_symlinks": [
+      "harness/test_request_reservation_survicurrent"
+    ],
+    "schema": "quantbt.q121165.cold_cleanup.v1",
+    "scratch_allocated_bytes_before": 8192,
+    "status": "PASS"
+  },
+  "cold_cases": [
+    {
+      "expected": "ValueError: oco",
+      "id": "O01",
+      "phases": {
+        "call": "passed",
+        "setup": "passed",
+        "teardown": "passed"
+      },
+      "selector": "tests/liquidity_q121165/test_cold_preflight.py::test_oco_invalid",
+      "status": "PASS_COLD_ONLY"
+    },
+    {
+      "expected": "Accepted cold spec; retains fill exactly; no protective execution claim",
+      "id": "O02",
+      "phases": {
+        "call": "passed",
+        "setup": "passed",
+        "teardown": "passed"
+      },
+      "selector": "tests/liquidity_q121165/test_cold_preflight.py::test_oco_fill",
+      "status": "PASS_COLD_ONLY"
+    },
+    {
+      "expected": "Accepted cold spec; retains trigger exactly; no protective execution claim",
+      "id": "O03",
+      "phases": {
+        "call": "passed",
+        "setup": "passed",
+        "teardown": "passed"
+      },
+      "selector": "tests/liquidity_q121165/test_cold_preflight.py::test_oco_trigger",
+      "status": "PASS_COLD_ONLY"
+    },
+    {
+      "expected": "ValueError: source",
+      "id": "O04",
+      "phases": {
+        "call": "passed",
+        "setup": "passed",
+        "teardown": "passed"
+      },
+      "selector": "tests/liquidity_q121165/test_cold_preflight.py::test_source_invalid",
+      "status": "PASS_COLD_ONLY"
+    },
+    {
+      "expected": "ValueError: activation",
+      "id": "O05",
+      "phases": {
+        "call": "passed",
+        "setup": "passed",
+        "teardown": "passed"
+      },
+      "selector": "tests/liquidity_q121165/test_cold_preflight.py::test_activation_invalid",
+      "status": "PASS_COLD_ONLY"
+    },
+    {
+      "expected": "ValueError: task times",
+      "id": "O06",
+      "phases": {
+        "call": "passed",
+        "setup": "passed",
+        "teardown": "passed"
+      },
+      "selector": "tests/liquidity_q121165/test_cold_preflight.py::test_deadline_invalid",
+      "status": "PASS_COLD_ONLY"
+    },
+    {
+      "expected": "ValueError: maximum_actions",
+      "id": "O07",
+      "phases": {
+        "call": "passed",
+        "setup": "passed",
+        "teardown": "passed"
+      },
+      "selector": "tests/liquidity_q121165/test_cold_preflight.py::test_action_budget_invalid",
+      "status": "PASS_COLD_ONLY"
+    },
+    {
+      "expected": "ValueError: split protection exceeds command batch capacity",
+      "id": "O08",
+      "phases": {
+        "call": "passed",
+        "setup": "passed",
+        "teardown": "passed"
+      },
+      "selector": "tests/liquidity_q121165/test_cold_preflight.py::test_split_capacity",
+      "status": "PASS_COLD_ONLY"
+    },
+    {
+      "expected": "ValueError: base-denominated",
+      "id": "F01",
+      "phases": {
+        "call": "passed",
+        "setup": "passed",
+        "teardown": "passed"
+      },
+      "selector": "tests/liquidity_q121165/test_cold_preflight.py::test_maker_base_fee",
+      "status": "PASS_COLD_ONLY"
+    },
+    {
+      "expected": "ValueError: base-denominated",
+      "id": "F02",
+      "phases": {
+        "call": "passed",
+        "setup": "passed",
+        "teardown": "passed"
+      },
+      "selector": "tests/liquidity_q121165/test_cold_preflight.py::test_taker_base_fee",
+      "status": "PASS_COLD_ONLY"
+    },
+    {
+      "expected": "ValueError: base-denominated",
+      "id": "F03",
+      "phases": {
+        "call": "passed",
+        "setup": "passed",
+        "teardown": "passed"
+      },
+      "selector": "tests/liquidity_q121165/test_cold_preflight.py::test_minimum_base_fee",
+      "status": "PASS_COLD_ONLY"
+    },
+    {
+      "expected": "Cold construction accepted, no financial run",
+      "id": "F04",
+      "phases": {
+        "call": "passed",
+        "setup": "passed",
+        "teardown": "passed"
+      },
+      "selector": "tests/liquidity_q121165/test_cold_preflight.py::test_quote_fee_positive",
+      "status": "PASS_COLD_ONLY"
+    },
+    {
+      "expected": "ValueError: base-denominated; definition coverage is not dropped",
+      "id": "F05",
+      "phases": {
+        "call": "passed",
+        "setup": "passed",
+        "teardown": "passed"
+      },
+      "selector": "tests/liquidity_q121165/test_cold_preflight.py::test_definition_base_fee",
+      "status": "PASS_COLD_ONLY"
+    },
+    {
+      "expected": "ValueError: base-denominated",
+      "id": "F06",
+      "phases": {
+        "call": "passed",
+        "setup": "passed",
+        "teardown": "passed"
+      },
+      "selector": "tests/liquidity_q121165/test_cold_preflight.py::test_scheduled_base_fee",
+      "status": "PASS_COLD_ONLY"
+    },
+    {
+      "expected": "ValueError: base-denominated",
+      "id": "F07",
+      "phases": {
+        "call": "passed",
+        "setup": "passed",
+        "teardown": "passed"
+      },
+      "selector": "tests/liquidity_q121165/test_cold_preflight.py::test_scheduled_minimum_base_fee",
+      "status": "PASS_COLD_ONLY"
+    },
+    {
+      "expected": "Cold construction accepted; zero fee is not nonzero-base-fee capability",
+      "id": "F08",
+      "phases": {
+        "call": "passed",
+        "setup": "passed",
+        "teardown": "passed"
+      },
+      "selector": "tests/liquidity_q121165/test_cold_preflight.py::test_zero_base_fee",
+      "status": "PASS_COLD_ONLY"
+    },
+    {
+      "expected": "Cold bundle accepted; no shared-account execution claim",
+      "id": "P01",
+      "phases": {
+        "call": "passed",
+        "setup": "passed",
+        "teardown": "passed"
+      },
+      "selector": "tests/liquidity_q121165/test_cold_preflight.py::test_disjoint_namespaces",
+      "status": "PASS_COLD_ONLY"
+    },
+    {
+      "expected": "ValueError: package overlaps execution-algorithm namespace",
+      "id": "P02",
+      "phases": {
+        "call": "passed",
+        "setup": "passed",
+        "teardown": "passed"
+      },
+      "selector": "tests/liquidity_q121165/test_cold_preflight.py::test_command_namespace_overlap",
+      "status": "PASS_COLD_ONLY"
+    },
+    {
+      "expected": "ValueError: package overlaps execution-algorithm namespace",
+      "id": "P03",
+      "phases": {
+        "call": "passed",
+        "setup": "passed",
+        "teardown": "passed"
+      },
+      "selector": "tests/liquidity_q121165/test_cold_preflight.py::test_order_namespace_overlap",
+      "status": "PASS_COLD_ONLY"
+    },
+    {
+      "expected": "ValueError: package trade symbol must bind an order instrument",
+      "id": "P04",
+      "phases": {
+        "call": "passed",
+        "setup": "passed",
+        "teardown": "passed"
+      },
+      "selector": "tests/liquidity_q121165/test_cold_preflight.py::test_package_unbound_symbol",
+      "status": "PASS_COLD_ONLY"
+    },
+    {
+      "expected": "ValueError: package starts before order setup",
+      "id": "P05",
+      "phases": {
+        "call": "passed",
+        "setup": "passed",
+        "teardown": "passed"
+      },
+      "selector": "tests/liquidity_q121165/test_cold_preflight.py::test_package_start_before_setup",
+      "status": "PASS_COLD_ONLY"
+    },
+    {
+      "expected": "ValueError: package observation precedes order setup",
+      "id": "P06",
+      "phases": {
+        "call": "passed",
+        "setup": "passed",
+        "teardown": "passed"
+      },
+      "selector": "tests/liquidity_q121165/test_cold_preflight.py::test_quote_before_setup",
+      "status": "PASS_COLD_ONLY"
+    },
+    {
+      "expected": "ValueError: package observation precedes order setup",
+      "id": "P07",
+      "phases": {
+        "call": "passed",
+        "setup": "passed",
+        "teardown": "passed"
+      },
+      "selector": "tests/liquidity_q121165/test_cold_preflight.py::test_risk_before_setup",
+      "status": "PASS_COLD_ONLY"
+    },
+    {
+      "expected": "TypeError: command requires OrderExecutionCommand; no nested fallback",
+      "id": "P08",
+      "phases": {
+        "call": "passed",
+        "setup": "passed",
+        "teardown": "passed"
+      },
+      "selector": "tests/liquidity_q121165/test_cold_preflight.py::test_nested_algorithm_trade",
+      "status": "PASS_COLD_ONLY"
+    }
+  ],
+  "harness": {
+    "failed": 0,
+    "passed": 8,
+    "purpose": "Harness-only checks, not additional domain or HTTP/financial cases",
+    "skipped": 0
+  },
+  "manifest_successor": {
+    "acceptance_coverage": "O01-O08/F01-F08/P01-P08 cold validation PASS only; parent/package financial branches NOT_RUN",
+    "acceptance_data": "Historical one-cell retained; six new windows NOT_ADMITTED",
+    "certification_scope": "No new native lifecycle, observed-window or empirical calibration certification",
+    "pilot_registry": "No pilot or account admitted",
+    "test_execution": "Import,8harness,24cold and12catalog requests complete; original proposal retained unchanged"
+  },
+  "next_phase_authorized": false,
+  "phase_id": "Q121-16.5",
+  "phase_pass": false,
+  "resources": {
+    "catalog_budget_seconds": 300,
+    "catalog_command_seconds": 7.756743734935299,
+    "cold_budget_seconds": 600,
+    "cold_command_seconds": 61.853109461138956,
+    "max_sampled_owned_rss_bytes": 248717312,
+    "retained_limit_bytes": 8388608,
+    "rss_limit_bytes": 536870912
+  },
+  "schema": "quantbt.q121165.cold_catalog_result.v1",
+  "source": {
+    "base_sha": "696849613c97c486f01fae0f0d4c209484eeb1d7",
+    "core_native_pair": "1.2.1/0.4.4",
+    "entry": ".maturin/q121-16-5/attempt-001/cold-catalog-01/entry.json",
+    "entry_sha256": "9a0935f46ad15d201ffb017e92ad4e6d0651970462d440edcebe2ce1f8229ef6",
+    "native_wheel_rebuilt_or_loaded": false,
+    "pinned_paths": 4693,
+    "production_python_rust_changed": false
+  },
+  "status": "COLD_24_AND_HARNESS_8_PASS_CATALOG_PROBED_NOT_DATA_ADMITTED"
+}

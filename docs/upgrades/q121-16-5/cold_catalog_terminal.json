@@ -1,0 +1,402 @@
+{
+  "schema": "quantbt.q121165.cold_catalog_terminal.v1",
+  "status": "LOCAL_APPROVED_GRANT_COMPLETE_NOT_PHASE_PASS",
+  "recorded_date": "2026-11-11",
+  "display_timezone": "Asia/Saigon",
+  "base_sha": "6968496",
+  "entry_sha256": "9a0935f46ad15d201ffb017e92ad4e6d0651970462d440edcebe2ce1f8229ef6",
+  "tests": {
+    "cold_passed": 24,
+    "harness_passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "xfail": 0,
+    "three_phase_case_execution_verified": true,
+    "quantbt_native_imports": 0,
+    "financial_requests": 0,
+    "endpoint_instances": 0,
+    "transitive_python_endpoint_definitions_loaded": true,
+    "cold_command_seconds": 61.853109461138956,
+    "catalog_command_seconds": 7.756743734935299,
+    "max_sampled_owned_rss_bytes": 248717312
+  },
+  "catalog": {
+    "requests": 12,
+    "body_bytes": 872021,
+    "complete_bodies": 10,
+    "incomplete_at_cap": 2,
+    "retries": 0,
+    "redirects_followed": 0,
+    "archives": 0,
+    "newly_admitted_windows": 0,
+    "calibration_fit": 0
+  },
+  "validation": {
+    "entry_pin_paths_rechecked": 4693,
+    "hash_mismatches": 0,
+    "command_artifact_pins_match": true,
+    "cleanup_dict_matches_original": true,
+    "strict_json": "PASS",
+    "local_links_and_markdown_anchors": "PASS",
+    "git_diff_check": "PASS",
+    "production_python_rust_unchanged": true,
+    "old_prep_receipts_unchanged": true,
+    "owner_unrelated_plan_hunk_preserved": true,
+    "no_package_private_assets_added": true
+  },
+  "cleanup": {
+    "host_pids_checked": 161,
+    "protected_paths": 4748,
+    "busy_owners": 0,
+    "hash_mismatches": 0,
+    "scratch_absent": true,
+    "observed_free_delta_bytes": 40960,
+    "retained_allocated_bytes_before_terminal": 2015232,
+    "retained_limit_bytes": 8388608,
+    "no_native_staging_or_environment": true
+  },
+  "review": {
+    "code_or_inventory_delegates": [
+      "01a1cb38-d1aa-7d40-b024-a52381785905",
+      "01a1cb38-d204-7ad3-bc56-63bb9c35282d"
+    ],
+    "static_harness_reviewer": "01a1cb41-1d9c-7992-8deb-eab8ef1862c5",
+    "report_reviewer": "01a1cb5a-6178-7841-902f-f76c76ee4b62",
+    "all_closed": true,
+    "harness_findings_fixed_before_seal": true,
+    "final_report_findings": "No actionable errors against saved receipts; no runtime proof implied"
+  },
+  "artifacts": [
+    {
+      "bytes": 2712,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/catalog-01/binance-index.body",
+      "sha256": "23f61ef363d5b3c13933dab23d776d5f176c873b0504440de5e424c23bcc6413"
+    },
+    {
+      "bytes": 212,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/catalog-01/binance-index.intent.json",
+      "sha256": "936b6f7f51ed2381da97a162c85af785dc30aa7dd5f5cad146a2dc91d9ffc26c"
+    },
+    {
+      "bytes": 609,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/catalog-01/binance-index.json",
+      "sha256": "472b0ac32e99745853430054c91b3e27503c09c32555c618e9037dd9506b57d9"
+    },
+    {
+      "bytes": 5282,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/catalog-01/binance-readme.body",
+      "sha256": "2e133d9945a9263a02781369078e72805eff074680f305cd5460016471c6caad"
+    },
+    {
+      "bytes": 239,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/catalog-01/binance-readme.intent.json",
+      "sha256": "e8555767cffc8154db92a70d15b36c7f185a66cbcb44e314c8da74c3aaf81d12"
+    },
+    {
+      "bytes": 681,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/catalog-01/binance-readme.json",
+      "sha256": "31021397806c7380fc0090570db706a23073102994d4a30498031632d655bf78"
+    },
+    {
+      "bytes": 1016,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/catalog-01/command.log",
+      "sha256": "33487fa799e2f9393d87c0a2bbc095ba3b2946ba685b67d430dbe445ae4dbc38"
+    },
+    {
+      "bytes": 233,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/catalog-01/intent.json",
+      "sha256": "8a311228a34d85586278a67461cb8c45c2ef4bd78de230bb1ec89aed98c1e217"
+    },
+    {
+      "bytes": 524288,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/catalog-01/okx-catalog-doc.body",
+      "sha256": "fd9ac5808b704da39ee4fb7053041915daf151c36bdc3cfc3b8ec7e1ad1436d2"
+    },
+    {
+      "bytes": 220,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/catalog-01/okx-catalog-doc.intent.json",
+      "sha256": "4567c00334035dff4f18f5b930611c593b4cbbf3cfda8b4937014767d2d18c8b"
+    },
+    {
+      "bytes": 629,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/catalog-01/okx-catalog-doc.json",
+      "sha256": "a8fccb3af230c17c3af6bdb8abb0af7df12ce55bedfea2ebb22411cb7a763c8c"
+    },
+    {
+      "bytes": 262144,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/catalog-01/okx-changelog.body",
+      "sha256": "bc66e58c09088a9075e3aabef8dd36ea0f168190eae4c9c2359098c0ff705037"
+    },
+    {
+      "bytes": 193,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/catalog-01/okx-changelog.intent.json",
+      "sha256": "c707c668516ac0bef0c2fe2cc7ed4c6b64da199f0539f1a2d166f1c89f86278f"
+    },
+    {
+      "bytes": 631,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/catalog-01/okx-changelog.json",
+      "sha256": "e9b2c2a1358c26c4d9f7077a5d1e6c9c595b756f2c420c027c3709457fb9d60e"
+    },
+    {
+      "bytes": 71911,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/catalog-01/okx-history.body",
+      "sha256": "f215ac13bad25f41f5fa4980d24a8d87a29cddb9ccaa848d56152757e0f79c98"
+    },
+    {
+      "bytes": 213,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/catalog-01/okx-history.intent.json",
+      "sha256": "62cc9bda904c41651f4621636aadf4f4e0d72efa6529763ea710f9d0c98f0837"
+    },
+    {
+      "bytes": 604,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/catalog-01/okx-history.json",
+      "sha256": "c852dc8c480d42d3fc1d43493df723b095caf4d29dee2223729dde1a9f6a54be"
+    },
+    {
+      "bytes": 1089,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/catalog-01/okx-spot-identity.body",
+      "sha256": "4c37a95ecb778bfd3eafae68ce3929b1900f1d5ea6e5112ec790f52e6a734d33"
+    },
+    {
+      "bytes": 259,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/catalog-01/okx-spot-identity.intent.json",
+      "sha256": "82b8b629546d9b6d61b8a5ddaab0242f6415852455e921b7f7c90695e37af02a"
+    },
+    {
+      "bytes": 605,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/catalog-01/okx-spot-identity.json",
+      "sha256": "db8bf5c64e81f2dbcbcf38806feec8e91265d9187eccd79029597cce748a7592"
+    },
+    {
+      "bytes": 310,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/catalog-01/receipt.json",
+      "sha256": "f14dc95ab1e19c3a6b95764f745fae2e5716438037c654deae59be20aeeeba93"
+    },
+    {
+      "bytes": 8041,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/catalog-01/result.json",
+      "sha256": "f8c0a05fb835b58e33c269a82a3c4c051b92f2ab6b7582b2016f2fecc8f2aeaa"
+    },
+    {
+      "bytes": 577,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/catalog-01/spot-daily.body",
+      "sha256": "06b487e22b9a5b849e25818c25d0e4ef58a75706426d7429271c77f49a9da1f7"
+    },
+    {
+      "bytes": 386,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/catalog-01/spot-daily.intent.json",
+      "sha256": "ad55abc402591def0af80a15304a8a32b11200753cab711444eafb97ed3af1dc"
+    },
+    {
+      "bytes": 647,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/catalog-01/spot-daily.json",
+      "sha256": "6f1402dc15cdec0055958fbf22c1afd06c1e4491c081c443ce77fe342a247526"
+    },
+    {
+      "bytes": 518,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/catalog-01/spot-monthly.body",
+      "sha256": "d861c681222fb56598b37b48a4bb787ebb2c0a6b27d2803bf2978d5831f76448"
+    },
+    {
+      "bytes": 392,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/catalog-01/spot-monthly.intent.json",
+      "sha256": "09e2cf182e94806acc5be31b9326996ed4e8fd1bd1d66244d74d28c639b2feac"
+    },
+    {
+      "bytes": 651,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/catalog-01/spot-monthly.json",
+      "sha256": "1f4f0c03dfe9d72ce7c44fae6e6caab81b99339e56230ac1105baf00b435ecc1"
+    },
+    {
+      "bytes": 416,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/catalog-01/spot-root.body",
+      "sha256": "9137e0118e0f98ea96af08c0f7bda2389ed746e8eb1840599b344ad1a195aef1"
+    },
+    {
+      "bytes": 376,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/catalog-01/spot-root.intent.json",
+      "sha256": "360fd0d54c6f2ffe15c64b99ebb727cabcfa71ca84991230286567e181336065"
+    },
+    {
+      "bytes": 638,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/catalog-01/spot-root.json",
+      "sha256": "7424206b011ef5ca2b2f31fa6709ff5815b6630e6a5907e57b33f130e49e4987"
+    },
+    {
+      "bytes": 1028,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/catalog-01/trades-20261104.body",
+      "sha256": "b3d8938f0368fd872fe71c75ea4688aecd40665ef5adbf56e5c5e1c9216c2d94"
+    },
+    {
+      "bytes": 487,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/catalog-01/trades-20261104.intent.json",
+      "sha256": "a151fb156f41fb02724a47f91439fd952a2be57ca16fee1e1300d1d97e7d6daa"
+    },
+    {
+      "bytes": 696,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/catalog-01/trades-20261104.json",
+      "sha256": "cccda45c62a27baadd50958d2e0482f1a16af721c13509433142cee25f7859d7"
+    },
+    {
+      "bytes": 1028,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/catalog-01/trades-20261105.body",
+      "sha256": "58868c99b572695f27c8d28025d202f221ee0dc3f546b9d41442482127d36ab2"
+    },
+    {
+      "bytes": 487,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/catalog-01/trades-20261105.intent.json",
+      "sha256": "041244fc9b6b85e0c0aa2d8d26b9b33e170d3fb57bb41ef6b69bec6b7154a6dc"
+    },
+    {
+      "bytes": 696,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/catalog-01/trades-20261105.json",
+      "sha256": "551ef77c996f072ab4f5c79849f568523091603465528e3717fb010a288df7db"
+    },
+    {
+      "bytes": 1028,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/catalog-01/trades-20261106.body",
+      "sha256": "36e9126b26b3362c1ba1cd19203666faa3ddf175bb8509ec7dc3676c340e72fc"
+    },
+    {
+      "bytes": 487,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/catalog-01/trades-20261106.intent.json",
+      "sha256": "f08f516debe5cd4c3be4b9990dd548128959c8a16b4f5dca70882d0d968e03d4"
+    },
+    {
+      "bytes": 696,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/catalog-01/trades-20261106.json",
+      "sha256": "b0e11206115333df77ea045c740d2d28cab959bad0e6ed29b71ff7e966091c55"
+    },
+    {
+      "bytes": 528,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/cleanup.json",
+      "sha256": "dc0a577f30f38d6cf5f4359ff699c32aa35ed98deb27bd732d624bad71ba9669"
+    },
+    {
+      "bytes": 100,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/cold-01/command.log",
+      "sha256": "0aba9820b4fee3aeb1972eab0a552d32175bfcfc58419b5235a4845b2438b84d"
+    },
+    {
+      "bytes": 229,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/cold-01/intent.json",
+      "sha256": "8421901d499e6c98cd9bebd78f9970850ca96bebf06bcc1bbb9709d940e95a70"
+    },
+    {
+      "bytes": 2922,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/cold-01/junit.xml",
+      "sha256": "f961bf6fbfd607b33513bea3d07181cc74635555116450f503b5ca3aaf9f3486"
+    },
+    {
+      "bytes": 309,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/cold-01/receipt.json",
+      "sha256": "0db25810fcf55c70f80258a4e8a5664adf126291afa6a8d020b94077e9005250"
+    },
+    {
+      "bytes": 28320,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/cold-01/result.json",
+      "sha256": "25ff75889c362210ad1abf36ae02b60a05069232cb7217c40ba91a87eb8576b1"
+    },
+    {
+      "bytes": 742496,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/entry.json",
+      "sha256": "9a0935f46ad15d201ffb017e92ad4e6d0651970462d440edcebe2ce1f8229ef6"
+    },
+    {
+      "bytes": 98,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/harness-01/command.log",
+      "sha256": "82469cff4e1df5f2929bd2a6f5a9056a2e1a28f7c4cf9d7c208922ea0c54d799"
+    },
+    {
+      "bytes": 233,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/harness-01/intent.json",
+      "sha256": "963d9a81f40c7d528d36a18004e976bc23e134f6afee9d1996d69d267f61c47f"
+    },
+    {
+      "bytes": 1106,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/harness-01/junit.xml",
+      "sha256": "0212a7d98cf688d1417a0d8463dc2ea4a12a62e4998f495139fca57d496ec72c"
+    },
+    {
+      "bytes": 309,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/harness-01/receipt.json",
+      "sha256": "47a7ea495aa5446294df99e4540418606ca490152dab92980a33ff135613caff"
+    },
+    {
+      "bytes": 4783,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/harness-01/result.json",
+      "sha256": "2ccdfa35bfb74f98378674194c69cbcc3ebb8531d8a4322b2458db2ef0c38c30"
+    },
+    {
+      "bytes": 0,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/import-01/command.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 233,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/import-01/intent.json",
+      "sha256": "3b28b6daf478830dc1071ac310ed6ba16c3c042020159b4329544d5169e2ffaf"
+    },
+    {
+      "bytes": 295,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/import-01/receipt.json",
+      "sha256": "615d8848d6e8e50d61fb0b53659bdf63ddc9b3799a1ab1609367e1f67fdcc197"
+    },
+    {
+      "bytes": 14186,
+      "path": ".maturin/q121-16-5/attempt-001/cold-catalog-01/import-01/result.json",
+      "sha256": "92f7906bb76cfafa71fe25adaa22834f6b77f1ec7158ce7560581069794d09ae"
+    },
+    {
+      "bytes": 2300,
+      "path": "docs/maintenance/Q121_16_5_COLD_CATALOG_CLEANUP.md",
+      "sha256": "8fcce11be32677ea7a7faaf349b9acc4b812ef7f1bca5abf8372b16b68f4afc4"
+    },
+    {
+      "bytes": 8884,
+      "path": "docs/upgrades/q121-16-5/COLD_CATALOG_ADMISSION.md",
+      "sha256": "996445cf3db7faad6af6a58bf367f7679d8c6d34abbf0d5615cd3b07940083e6"
+    },
+    {
+      "bytes": 10816,
+      "path": "docs/upgrades/q121-16-5/COLD_CATALOG_REPORT.md",
+      "sha256": "0c51d4608cf2699d64e442f9f6aa2021ade2859e5a92cb8113a0b0a4bf02bf89"
+    },
+    {
+      "bytes": 2532,
+      "path": "docs/upgrades/q121-16-5/NEXT_SOURCE_AND_TRACE_PROPOSAL.md",
+      "sha256": "6362afc8a9cee33a7473481b13f7f625e140ebbacc56ecd4be74c9f66de54256"
+    },
+    {
+      "bytes": 1232,
+      "path": "docs/upgrades/q121-16-5/README.md",
+      "sha256": "5c986d562f8928e6be8c0b3136c65eb2bc4d54fda54db7cc6ab8ca29601ce72f"
+    },
+    {
+      "bytes": 5096,
+      "path": "docs/upgrades/q121-16-5/catalog_probe_plan.json",
+      "sha256": "d8d4b4cc39bc2a925a0b9bd4151af8ef62a7de17d5f43c1ae185e8c9dd8c9605"
+    },
+    {
+      "bytes": 26830,
+      "path": "docs/upgrades/q121-16-5/cold_catalog_result.json",
+      "sha256": "34b4c1e5b89cf447758fe9890591c9a1dd8d83d34fcb3ddc52c9ed6e9cfc826e"
+    },
+    {
+      "bytes": 2963771,
+      "path": "upgrade/implement.md",
+      "sha256": "cd22bf432619ec89524f967c30cc818b7f1a59e86a0afbe26823200f5354427c"
+    }
+  ],
+  "hash_scope": "Current worktree including owner hunk for plan. Old pins not rewritten. This terminal excludes itself and is not a final build/installed/platform certificate.",
+  "remaining": [
+    "Six-window observed L2 admission",
+    "Native parent/package lifecycle/ATM-10/LEG-11 evidence",
+    "Base-fee/nested-leg scope decisions",
+    "Independent queue/impact/ack targets"
+  ],
+  "next_proposal": "docs/upgrades/q121-16-5/NEXT_SOURCE_AND_TRACE_PROPOSAL.md",
+  "phase_pass": false,
+  "next_phase_authorized": false,
+  "ci_push_release": false
+}

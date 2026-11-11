@@ -2,8 +2,36 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Current work - Q121-16.5 contract/admission preparation:**
-The owner approves starting16.5 with contracts and admission before pilots.
+**Current result - Q121-16.5 cold/preflight and catalog stage complete:**
+[Report](../docs/upgrades/q121-16-5/COLD_CATALOG_REPORT.md) and
+[machine result](../docs/upgrades/q121-16-5/cold_catalog_result.json):24cold
+cases and8separate harness tests PASS, exact three-phase execution/no skips;
+ordinary import gate covers196source core modules with0QuantBT-native imports,
+financial requests or endpoint instances. Endpoint class definitions do load
+transitively and are recorded, not described as instantiated endpoints.
+Twelve public HTTP requests read872,021bytes:10complete/2incomplete at cap,
+no retries/redirects/archives. Binance trade objects exist for the3registered
+dates, but no eligibleL2pack was identified in the inspected catalogs; one
+double-slash prefix stays unexplored. OKX advertisesL2history, not six admitted
+windows; full catalog schema/rules remain unresolved.0newwindow/nativepilot.
+Cold61.853s/600s, catalog7.757s/300s, peak237.20MiB/512MiB.
+[Host cleanup](../docs/maintenance/Q121_16_5_COLD_CATALOG_CLEANUP.md) PASS:
+161PIDs/4,748protected paths/0busy or hash mismatches, only registered scratch
+removed, observed free+40,960bytes; bodies/JUnit/history/source/artifacts kept.
+Next [source/trace proposal](../docs/upgrades/q121-16-5/NEXT_SOURCE_AND_TRACE_PROPOSAL.md)
+requires approval. Phase16.5open; no financial/default/calibration promotion,
+16.6,CI,push or release.
+
+**Historical Q121-16.5 cold/preflight and catalog authorization:**
+The owner approves implementation/sealing of24cold cases, import checks before
+tests and a bounded public catalog probe. See
+[current admission](../docs/upgrades/q121-16-5/COLD_CATALOG_ADMISSION.md).
+Cold execution is limited to600s/oneworker/RSS512MiB; catalog<=12requests/4MiB/
+300s, with no archive downloads, native import/build or financial account.
+This is not pilot admission or phasePASS. Historical preparation follows.
+
+**Historical Q121-16.5 contract/admission preparation:**
+The owner approved starting16.5 with contracts and admission before pilots.
 [Contract and staged admission](../docs/upgrades/q121-16-5/CONTRACT_AND_ADMISSION.md)
 and [current report](../docs/upgrades/q121-16-5/phase-report.md) distinguish
 preparation from domain execution. Five manifests inventory the one retained
@@ -43424,7 +43452,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
 | [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | CLOSED_BOUNDED_CURRENT_CAPABILITY_WITH_OWNER_ACCEPTED_LIMITS / NOT_FULL_GUIDE_PASS / 16.6_AND_16.8_DEPENDENCIES_RETAINED |
-| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | OWNER_APPROVED_PREPARATION / CONTRACT_REVIEW_REQUIRED / PILOT_NOT_ADMITTED |
+| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | COLD_24_AND_HARNESS_8_PASS / CATALOG_PROBED_NOT_DATA_ADMITTED / PILOT_NOT_ADMITTED |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
 | [Q121-16.8](#q121-16-8) |16-W01..W06 | Final-source artifacts, applicable coverage, separately authorized remote gate and handoff | PROPOSED_NOT_STARTED |
@@ -45782,8 +45810,23 @@ admission precedes finance; no full-phase PASS or16.5/CI/publication activation.
 <a id="q121-16-5"></a>
 #### Phase Q121-16.5 - Observed Liquidity, Parent/Package Coverage And Calibratable Costs
 
-**Status:** OWNER_APPROVED_PREPARATION / CONTRACT_REVIEW_REQUIRED / PILOT_NOT_ADMITTED.
-**Current admission:** owner approves contracts/admission first on baseline
+**Status:** COLD_24_AND_HARNESS_8_PASS / CATALOG_PROBED_NOT_DATA_ADMITTED / PILOT_NOT_ADMITTED.
+**Current executed result:** [report](../docs/upgrades/q121-16-5/COLD_CATALOG_REPORT.md)
+and [machine successor](../docs/upgrades/q121-16-5/cold_catalog_result.json)
+bind24singleton cold PASS/8harness PASS, exact source/import/phase reports,
+12HTTP requests/872,021bytes,10complete and2capped documents. No new source
+window, financial/native run, observed/calibrated profile or phasePASS. Original
+five manifests remain historical; the machine result records their current
+data/coverage/pilot/execution/scope dispositions explicitly. Financial parent/
+package races, base-fee capability and realL2admission remain open separately.
+**Historical execution admission:** owner approves24cold/preflight cases and bounded catalog
+probe on`6968496`; [staged execution admission](../docs/upgrades/q121-16-5/COLD_CATALOG_ADMISSION.md)
+and [fixed catalog objects](../docs/upgrades/q121-16-5/catalog_probe_plan.json)
+govern this grant. Import guard before collection;600s cold/1worker/RSS512MiB,
+catalog12requests/4MiB/300s, no archives/native/finance. Eight separate harness
+checks share the cold budget and do not enlarge the24domain-case roster.
+Old manifests/receipts remain immutable; source/commands are sealed before use.
+**Historical preparation admission:** owner approves contracts/admission first on baseline
 `9811096`; no financial/native execution or data acquisition yet. See
 [contract/proposal](../docs/upgrades/q121-16-5/CONTRACT_AND_ADMISSION.md),
 [data](../docs/upgrades/q121-16-5/acceptance_data_manifest.json),
@@ -45867,6 +45910,39 @@ approved calibration/performance change; retain explicit model/profile versions.
   [metadata-only cleanup](../docs/maintenance/Q121_16_5_PREPARATION_CLEANUP.md)
   bind actual validation/custody. No phasePASS, empiricalpromotion,16.6,CI,push,
   release or financial budget reset. Keep the unrelated owner plan edit.
+
+**Executed Cold/Catalog Journal (11November2026, Asia/Saigon):**
+- Admission precedes source/test execution. Source entry binds4,693paths and
+  exact24selectors; dedicated typed fixtures use real cold constructors, not
+  old public/native test modules. Three reviewers/delegates closed. Static
+  harness findings were fixed before the one sealed run: true constructor
+  identity, collect-only injection, source/cache additions, final clock checks
+  and prerequisite enforcement. No production Python/Rust/API/nativewheelchange.
+- Ordinary imports PASS with196source core origins,0QuantBT-native imports,
+  financial calls or endpoint instances. Transitive endpoint definitions are
+  reported. Eight harness tests PASS in0.23spytest;24domain ingress cases PASS
+  in24.06spytest, each setup/call/teardown passed. No skips/xfails or suite FAIL.
+  Native negative execution, money/fills and100tasks/30fills support are not
+  proved by cold constructors. Base-fee rejection is not feature activation.
+- Twelve sealed GETs read872,021bytes,0retry/redirect/archive. Complete Binance
+  listings identify daily/monthly trade/candle categories and3date-level trade
+  ZIP/checksum pairs, notL2. Daily double-slash prefix is unexplored; no global
+  absence claim. OKX page advertisesL2since03/2023; currentETH-USDTtick0.01,
+  lot0.000001/min0.0001 are not historical or Binance rules. Full docs/changelog
+  cap at524,288/262,144bytes; schema remains incomplete, no guessed API calls.
+- Cold guarded command sum61.853109461s<=600, catalog7.756743735s<=300;
+  maximum sampled owned RSS248,717,312bytes<=512MiB. Not a matched speedup or
+  calibration benchmark. Source-only import overhead is not hidden as runtime
+  account cost. No optimizer, alpha, model fit, private data or newaccount.
+- Host cleanup checks161PIDs/4,748protected paths,0busy/mismatches. Removes only
+  registered scratch with one reviewed internal pytest link; observed free
+  delta40,960bytes, after12,861,153,280free. Retained1,957,888bytes at cleanup,
+  final report metadata checked under8MiB. All old failures/bodies/JUnit/source/
+  artifacts/envs kept; owner hunk unstaged. No16.6,CI,push/release.
+- [Next source/trace admission proposal](../docs/upgrades/q121-16-5/NEXT_SOURCE_AND_TRACE_PROPOSAL.md)
+  stays owner-pending. Prepare actualL2catalog/pack and literal parent/package
+  traces before acquisition/staging/pilots; do not rerun the32passed cold cases
+  without source invalidation or convert data/target gaps into runtimePASS.
 
 <a id="q121-16-6"></a>
 #### Phase Q121-16.6 - APF Real Archives, Marginal Economics And Researcher Output Acceptance
