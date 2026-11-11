@@ -1,6 +1,25 @@
 # Q121-16.5 Current Evidence
 
-**Current:** [source/trace report](SOURCE_TRACE_REPORT.md),
+**Current:** [one-day source report](ONE_DAY_SOURCE_REPORT.md),
+[machine facts](one_day_source_result.json),
+[terminal custody](one_day_source_terminal.json) and
+[host cleanup](../../maintenance/Q121_16_5_ONE_DAY_SOURCE_CLEANUP.md).
+Three official archives captured within 224 MiB; complete gzip/ZIP integrity
+checks PASS. Full source parsing covers 4,581,319 book rows and 984,164 trades;
+41 unique source/decode/recovery tests PASS. Two fixed 180-second cells parsed
+conditionally; no source sequence, historical receive/rules or cross-stream
+tie frontier is established. Midnight also lacks bootstrap for 3 ms. Original
+HTTP framing was not fully captured. All six windows remain NOT_ADMITTED.
+Failed decode and wrapper launches are retained; exact-text recovery did not
+repeat HTTP or book-state processing. Protected raw data remain; only the
+registered inactive scratch was removed. No native/account/pilot, 16.6, CI,
+push or release. Q121-16.5 remains OPEN.
+
+Next approval should resolve the source-profile limits, not bulk-download the
+same unsequenced format. Native parent/package synthetic conformance has its
+own admission, independent of observed-source calibration claims.
+
+**Previous:** [source/trace report](SOURCE_TRACE_REPORT.md),
 [machine result](source_trace_result.json),
 [literal traces and witness limits](PARENT_PACKAGE_EXPECTED_TRACES.md), and
 [L2 source admission](L2_SOURCE_ADMISSION_REPORT.md).
@@ -12,9 +31,9 @@ no archive or financial/native pilot was executed. Nine missing direct tuples
 are not nine automatic account grants. See
 [cleanup](../../maintenance/Q121_16_5_SOURCE_TRACE_CLEANUP.md).
 
-Next approval concerns bounded first-day acquisition/decode only, as proposed
-in the source report. No16.6, CI, push or release. The README/current plan are
-post-execution pointers; prior byte-pinned historical reports remain unchanged.
+Its proposed bounded first-day acquisition was approved and executed above.
+The README/current plan are post-execution pointers; prior byte-pinned
+historical reports remain unchanged.
 
 **Previous:** [cold/catalog report](COLD_CATALOG_REPORT.md) and
 [machine successor](cold_catalog_result.json).

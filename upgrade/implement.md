@@ -2,7 +2,22 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Current result - Q121-16.5 source/expected-trace preparation complete:**
+**Current result - Q121-16.5 bounded one-day source validation complete:**
+[Report](../docs/upgrades/q121-16-5/ONE_DAY_SOURCE_REPORT.md) and
+[machine facts](../docs/upgrades/q121-16-5/one_day_source_result.json) bind the
+approved three-object acquisition: 192,098,712 bytes, 527.374 seconds, full
+gzip/ZIP integrity, 4,581,319 book rows and 984,164 trades. Final 41 unique pure
+tests PASS; failed scientific-notation decode and wrapper failures remain
+retained. Recovery used exact Decimal text and source-byte comparison, not a
+book-state replay or HTTP retry. Charged decompression 1,765,380,253 bytes
+remains below 2 GiB. Both fixed cells parsed conditionally, but 0/6 registered
+windows have strict replay admission: sequence, historical receive/rules,
+cross-stream ties and original HTTP-framing witnesses are missing; midnight
+also lacks bootstrap for 3 ms. Raw sources remain protected; only registered
+inactive scratch is disposable. No native/account/pilot, 16.6, CI/push or
+release was activated. Q121-16.5 remains OPEN, not whole-phase PASS.
+
+**Previous result - Q121-16.5 source/expected-trace preparation complete:**
 [Admission](../docs/upgrades/q121-16-5/SOURCE_TRACE_ADMISSION.md) implements the
 approved source/trace proposal, not archive/native/pilot authority. Seven new
 metadataGETs/130,018bytes all complete; official SDK/schema and actual ETH-USDT
@@ -43471,7 +43486,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
 | [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | CLOSED_BOUNDED_CURRENT_CAPABILITY_WITH_OWNER_ACCEPTED_LIMITS / NOT_FULL_GUIDE_PASS / 16.6_AND_16.8_DEPENDENCIES_RETAINED |
-| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | EXPECTED_TRACES_AND_34_PURE_TESTS_PASS / CATALOG_SCHEMA_ACCESS_VERIFIED / REPLAY_AND_PILOT_NOT_ADMITTED |
+| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | ONE_DAY_SOURCE_VALIDATION_COMPLETE_WITH_BLOCKERS / 41_PURE_TESTS_PASS / REPLAY_AND_PILOT_NOT_ADMITTED |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
 | [Q121-16.8](#q121-16-8) |16-W01..W06 | Final-source artifacts, applicable coverage, separately authorized remote gate and handoff | PROPOSED_NOT_STARTED |
@@ -45829,8 +45844,18 @@ admission precedes finance; no full-phase PASS or16.5/CI/publication activation.
 <a id="q121-16-5"></a>
 #### Phase Q121-16.5 - Observed Liquidity, Parent/Package Coverage And Calibratable Costs
 
-**Status:** EXPECTED_TRACES_AND_34_PURE_TESTS_PASS / CATALOG_SCHEMA_ACCESS_VERIFIED / REPLAY_AND_PILOT_NOT_ADMITTED.
-**Current completed successor:** owner-approved
+**Completed one-day source validation:** owner-approved
+[scope/budgets](../docs/upgrades/q121-16-5/ONE_DAY_ACQUISITION_ADMISSION.md),
+[exact URLs](../docs/upgrades/q121-16-5/one_day_acquisition_plan.json) and
+[final report](../docs/upgrades/q121-16-5/ONE_DAY_SOURCE_REPORT.md).
+Three GETs captured 192,098,712 bytes; full gzip/ZIP integrity checks PASS.
+4,581,319 book rows and 984,164 trades parsed; 41 unique pure tests PASS.
+The failed decode and wrapper failures remain unchanged; exact-text recovery
+and raw-prefix byte comparison do not create replay admission. Charged
+decompression 1,765,380,253 bytes <2 GiB; original 224 MiB download, 512 MiB
+raw+scratch, 32 MiB evidence and clock/resource caps remain unchanged.
+**Status:** ONE_DAY_SOURCE_VALIDATION_COMPLETE_WITH_BLOCKERS / 41_PURE_TESTS_PASS / REPLAY_AND_PILOT_NOT_ADMITTED.
+**Previous completed successor:** owner-approved
 [source/trace admission](../docs/upgrades/q121-16-5/SOURCE_TRACE_ADMISSION.md);
 bounded7GET/130,018bytes resolve official parameter/module schema and actual
 ETH-USDTcatalog access, not replay completeness. All6fixed windows remain
@@ -46010,6 +46035,45 @@ approved calibration/performance change; retain explicit model/profile versions.
   reconcile5manifestdispositionswithoutrewritinghistoricalreceipts. Nextapproval
   isboundedone-dayacquisition/decode;0newnative/pilotallowance,phaseOPEN,
   no16.6/CI/push/release. Unrelatedownerplanhunkstaysunstaged.
+
+**Executed One-Day Source Journal (11 November 2026, UTC):**
+- [Admission](../docs/upgrades/q121-16-5/ONE_DAY_ACQUISITION_ADMISSION.md) and
+  exact three-object plan precede acquisition. Three GETs, 192,098,712 bytes,
+  527.374 seconds; no retry/redirect/additional request. Captured SHA256 and
+  gzip/two ZIP CRC checks PASS. Original reader omitted Transfer-Encoding:
+  FRAMING_WITNESS_MISSING remains; corrected-reader tests do not invent a
+  historical header or authenticate provider publication.
+- Full book scan: 96 snapshots, 4,581,223 updates, no timestamp regression;
+  every row lacks sequence/previous-sequence/checksum. Conditional absolute
+  updates retain 400 levels/side, not hidden-depth or queue truth. Native
+  timestamp intervals have p50 10 ms/p95 60 ms/p99 130 ms, not network latency.
+  The two trade members contain 984,164 rows; their filename buckets are UTC+8
+  while native epoch timestamps remain unchanged. Historical aggressor side,
+  receive clocks and instrument rules are not inferred.
+- Fixed midnight/noon 180-second cells contain 10,629/11,387 book rows and
+  1,085/1,526 trades. Midnight first snapshot is +3 ms; noon bootstrap is
+  derived from the actual 11:45:00.002 source snapshot and permitted prefix.
+  Closing witnesses stay outside half-open cells. Both cells are conditional,
+  not replay-admitted; all six registered windows remain NOT_ADMITTED.
+- Final 23 source/container +18 decode/recovery tests PASS, 41 unique tests;
+  84 method executions include overlapping historical revisions. Initial
+  decode FAIL at scientific size `1e-06` is retained. Exact Decimal recovery
+  reused the successful book scan, byte-compared 22,016 saved book rows against
+  the raw prefix, and validated complete trade CRC/lossless readbacks.
+  Two pre-worker wrapper failures and reconciled diagnosis receipt remain;
+  no original failure becomes PASS or free retry.
+- Recorded offline work 254.404 seconds plus conservative 60-second closeout
+  allowance <600 seconds; charged lifetime decompression 1,765,380,253 bytes
+  <2 GiB. Controlled peak sampled owned RSS 70,983,680 bytes <512 MiB; no
+  matched engine-speedup claim. Raw sources are protected, not scratch.
+- [Host cleanup](../docs/maintenance/Q121_16_5_ONE_DAY_SOURCE_CLEANUP.md) and
+  [terminal custody](../docs/upgrades/q121-16-5/one_day_source_terminal.json)
+  record registered scratch removal and unchanged historical pins. One
+  read-only reviewer closed; unrelated owner plan hunk remains unstaged.
+  No native import/account/pilot, optimizer, private alpha, build, 16.6,
+  CI/push or release. Review a scoped row-order profile versus independently
+  sequenced data before further acquisition/replay; parent/package synthetic
+  proofs retain separate admission and are not blocked by this source choice.
 
 <a id="q121-16-6"></a>
 #### Phase Q121-16.6 - APF Real Archives, Marginal Economics And Researcher Output Acceptance

@@ -1,0 +1,45 @@
+{
+  "base_commit": "460a42b",
+  "download_seconds": 600,
+  "maximum_body_bytes": 234881024,
+  "maximum_decompressed_bytes": 2147483648,
+  "maximum_evidence_bytes": 33554432,
+  "maximum_owned_rss_bytes": 536870912,
+  "maximum_per_body_bytes": 201326592,
+  "maximum_requests": 3,
+  "maximum_source_and_temporary_bytes": 536870912,
+  "native_calls": 0,
+  "objects": [
+    {
+      "catalog_body_sha256": "480b9fd69d922857c48b1e2197f2da822532abf8c0dc3d7f48f1a5a6c90a7924",
+      "filename": "ETH-USDT-L2orderbook-400lv-2026-11-04.tar.gz",
+      "id": "archive-01",
+      "kind": "book400",
+      "url": "https://static.okx.com/cdn/okx/match/orderbook/pro/L2/400lv/daily/20261104/ETH-USDT-L2orderbook-400lv-2026-11-04.tar.gz"
+    },
+    {
+      "catalog_body_sha256": "8b7022ba969c66a2f5eb0904947f1ae664a3c44e9eaa4ccf66f3e20fa8a674b6",
+      "filename": "ETH-USDT-trades-2026-11-04.zip",
+      "id": "archive-02",
+      "kind": "trades",
+      "url": "https://static.okx.com/cdn/okex/traderecords/trades/daily/20261104/ETH-USDT-trades-2026-11-04.zip?v=1001"
+    },
+    {
+      "catalog_body_sha256": "8b7022ba969c66a2f5eb0904947f1ae664a3c44e9eaa4ccf66f3e20fa8a674b6",
+      "filename": "ETH-USDT-trades-2026-11-05.zip",
+      "id": "archive-03",
+      "kind": "trades",
+      "url": "https://static.okx.com/cdn/okex/traderecords/trades/daily/20261105/ETH-USDT-trades-2026-11-05.zip?v=1001"
+    }
+  ],
+  "offline_seconds": 600,
+  "raw_disposal_allowed": false,
+  "schema": "quantbt.q121165.one_day_acquisition.v1",
+  "source_manifest": "docs/upgrades/q121-16-5/source_l2_admission.json",
+  "source_manifest_sha256": "925b14da1adf19dcfb41b2b7e7e7211ea9ee295322eb49d0de9765b2d7830dec",
+  "window_seconds": 180,
+  "window_start_ms": [
+    1793750400000,
+    1793793600000
+  ]
+}
