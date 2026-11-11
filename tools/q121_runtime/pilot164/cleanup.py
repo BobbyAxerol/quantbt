@@ -54,6 +54,8 @@ def main(*, owner=c):
         commands = (c.cleanup_command_seconds(entry_seconds) if hasattr(c, "cleanup_command_seconds") else
             sum(json.loads(p.read_text())["seconds"] for p in (c.LANE / "commands").glob("*/receipt.json")))
         total = commands + entry_seconds + elapsed + 30
+        if hasattr(c,"validate_cleanup"):
+            c.validate_cleanup(total)
         if total > 1200:
             raise ValueError("aggregate budget exceeded, preserve non-PASS disposition")
         receipt = dict(status="PASS_REGISTERED_INACTIVE_SCRATCH_CLEANUP", host_pid1="systemd",

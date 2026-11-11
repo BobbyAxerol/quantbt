@@ -210,7 +210,8 @@ def main(*, owner=c, tests=TESTS):
                 from .diagnosis import reconcile_saved
                 if getattr(c, "COLD_FULL_ORACLE", False):
                     from .oracle import audit as reconcile_saved
-                indexed = c.cases();reports = {}
+                indexed = c.cold_cases() if hasattr(c,"cold_cases") else c.cases()
+                reports = {}
                 packets = (c.saved_packets() if hasattr(c, "saved_packets") else
                     sorted((c.LANE / "commands").glob("case-*/full-output.json")))
                 for packet in packets:
@@ -218,7 +219,7 @@ def main(*, owner=c, tests=TESTS):
                     store=c.packet_store(packet) if hasattr(c,"packet_store") else c.LANE/"blobs"
                     reports[binding["key"]] = reconcile_saved(indexed[binding["key"]][0],
                         read_packet(packet.parent, store_root=store, binding=binding))
-                if getattr(c, "COLD_FULL_ORACLE", False) and tuple(reports) != c.SELECTED:
+                if getattr(c, "COLD_FULL_ORACLE", False) and tuple(reports) != getattr(c,"COLD_SELECTED",c.SELECTED):
                     raise ValueError("complete four-case cold oracle required")
                 c.save(output / "cold-audits.json", reports)
             c.load_entry()

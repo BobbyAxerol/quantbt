@@ -7,7 +7,18 @@ failed runs. It is not a financial, empirical, remote or release certificate.
 The [unified plan](../upgrade/implement.md#mandatory-buildtest-cleanup-gate) and
 [workspace rules](../AGENTS.md#build-and-test-cleanup) govern this procedure.
 
-Latest Q121-16.4 U07single-pilot admission preparation:
+Latest Q121-16.4 one-case U07 successor execution:
+[Host cleanup](maintenance/Q121_16_4_U07_SUCCESSOR_EXECUTION_CLEANUP.md)
+checks159hostPIDs/1267source/3312historical/39currentevidencefiles,0busy/mismatch;
+removes only registered scratch, observedfree+9506816B.317pure/58new controls,
+exact restore/zero-account handshake,1successor account and4saved-packet cold
+audits PASS; no U04-U06rerun.63total intents, oldFAILs retained. Charged
+290.550928/1200s includes prior219.417685s and cleanup/metadata allowance;
+additional71.133243/600s. Post-readbackretained405504B/phase121278464B, no
+artifact/data/env/service removal or staging reuse. Mapping-display error is
+retained separately; correction cold-only. PhaseOPEN, no16.5/CI/push/release.
+
+Previous Q121-16.4 U07single-pilot admission preparation:
 [Metadata-only inventory](maintenance/Q121_16_4_U07_PILOT_ADMISSION_CLEANUP.md)
 binds1262source/303Rustpins,3309current historical files,13successor inputs/
 expectations and62unchanged intents. Exact wheel/build/CRC/RECORD checks are

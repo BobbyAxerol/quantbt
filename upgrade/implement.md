@@ -2,7 +2,43 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Latest admission checkpoint - one U07 successor pilot (11November2026UTC):**
+**Latest executed result - one U07 successor (11November2026UTC):**
+**U07_SUCCESSOR_NATIVE_AND_FOUR_PACKET_COLD_PASS / PHASE_OPEN /
+NOT_FULL_GUIDE_PASS**. [Report](../docs/upgrades/q121-16-4/U07_SUCCESSOR_EXECUTION_REPORT.md)
+and [machine result](../docs/upgrades/q121-16-4/u07_successor_execution_result.json):
+317purePASS/58new controls, current-source exact-wheel fresh staging and one
+zero-account/seven-capability handshake PASS; only then one public successor
+account COMPLETE and unchanged oracle PASS. Actual long1/fee100counts/NAV24,
+IM12/MM5/shortfalls0;34snapshots/9posting rows. Rejected-completionNAV22/IM24/
+deficit2 is prospective, not actual terminal risk. Four saved-packet cold audits
+PASS with original bindings; U04-U06not rerun. Intent63=62old+1new, no retry.
+All1267source/3312historical/303Rust pins reconcile; no Rust/core/oracle/input/
+expected edit or build. Original FAILs and U07INCOMPLETE/NAVnull remain.
+[Host cleanup](../docs/maintenance/Q121_16_4_U07_SUCCESSOR_EXECUTION_CLEANUP.md)
+checks159PIDs/0busy/mismatch; removes only registered scratch, free+9506816B,
+post-readbackretained405504B/phase121278464B. Cumulative290.550928/1200s keeps
+prior219.417685s/cleanup/metadata, additional71.133243/600s. One read-only mapping
+display error is retained separately; corrected metadata audit has0native
+imports/accounts. Risk retains execution_integration_pending/plannerNotRequested;
+no exchange-calibrated/general-cause-DAG claim. Other29/D01-D02/phase disposition
+need review; no16.5/network/CI/push/release.
+
+**Historical execution authorization - one U07 successor (11November2026UTC):**
+**OWNER_APPROVED_GATED_PACKAGE / IMPLEMENTATION_IN_PROGRESS / Q121-16.4_OPEN**.
+The owner approves [one-case execution](../docs/upgrades/q121-16-4/U07_SUCCESSOR_EXECUTION_ADMISSION.md):
+explicit one-case context and current-source pure gates, then exact-wheel
+staging/one zero-account handshake, only after PASS one successor account,
+unchanged cold audit/saved U04-U06join and host cleanup. Keep source/input/
+wheel/expected identities; no Rust/core/financial oracle edits or U04-U06rerun.
+Before execution seal only three explicit shared harness deltas (worker cold
+index/roster, launcher owner/child/environment and terminal cleanup budget hooks), focused owner/guard/
+entry-point/tests and admission. All62old intents and failures stay immutable;
+cap1new/63total, no retry. Budgets120s/command,600additional/1200cumulative,
+carry219.417685known seconds,1worker/thread,RSS2GiB,scratch64MiB,newretained2MiB/
+phase128MiB,disk5GiB+64MiBreserve. Source freeze precedes commands. At this
+authorization gates/pilot NOT_RUN, no16.5/CI/push/release.
+
+**Previous admission checkpoint - one U07 successor pilot (11November2026UTC):**
 **U07_SUCCESSOR_PILOT_ADMISSION_PREPARED / EXECUTION_NOT_AUTHORIZED /
 PHASE_OPEN / NOT_FULL_GUIDE_PASS**.
 The owner approves [admission preparation only](../docs/upgrades/q121-16-4/U07_SUCCESSOR_PILOT_ADMISSION.md):
@@ -43326,7 +43362,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.1](#q121-16-1) |01..16;16-W01/W04/W05 |153records reconciled to direct slices or specific downstream gates;47lock successors; optional fixtures; current projection |LOCAL_SCOPE_COMPLETE / OWNER_REVIEW_READY |
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
-| [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | U07_SUCCESSOR_PILOT_ADMISSION_PREPARED_EXECUTION_PENDING / U07_FEE_BASELINE_PURE_SUCCESSOR_QUALIFIED_NATIVE_PENDING / U04_COLD_RECOVERY_U05_U06_PASS / U04_CARRY_PRICE_FEE_NATIVE_QUALIFIED_LOCAL / U08_COLD_CHAIN_QUALIFIED / C1_COLD_PURE_QUALIFIED / REQUIRED_TUPLES_RETAINED / PHASE_OPEN |
+| [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | U07_SUCCESSOR_NATIVE_AND_FOUR_PACKET_COLD_PASS / U04_CARRY_PRICE_FEE_NATIVE_QUALIFIED_LOCAL / U08_COLD_CHAIN_QUALIFIED / C1_COLD_PURE_QUALIFIED / REQUIRED_TUPLES_RETAINED / PHASE_OPEN_NOT_FULL_GUIDE_PASS |
 | [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
@@ -44047,14 +44083,25 @@ prospective recipe/data admission;16.5/16.6still wait sequentially.
 <a id="q121-16-4"></a>
 #### Phase Q121-16.4 - Economic Family Campaigns And Public Alpha Real-Market Acceptance
 
-**Status:** U07_SUCCESSOR_PILOT_ADMISSION_PREPARED_EXECUTION_PENDING / U07_FEE_BASELINE_PURE_SUCCESSOR_QUALIFIED_NATIVE_PENDING / U04_COLD_RECOVERY_U05_U06_PASS / U04_CARRY_PRICE_FEE_NATIVE_QUALIFIED_LOCAL / U08_COLD_CHECKPOINT_CHAIN_QUALIFIED / C1_COLD_AND_PURE_SCOPE_QUALIFIED_LIMITS_RETAINED / REQUIRED_TUPLES_RETAINED / PHASE_OPEN / NOT_FULL_GUIDE_PASS.
-**Current preparation-only checkpoint:** [one-case admission](../docs/upgrades/q121-16-4/U07_SUCCESSOR_PILOT_ADMISSION.md)
+**Status:** U07_SUCCESSOR_NATIVE_AND_FOUR_PACKET_COLD_PASS / U04_CARRY_PRICE_FEE_NATIVE_QUALIFIED_LOCAL / U08_COLD_CHECKPOINT_CHAIN_QUALIFIED / C1_COLD_AND_PURE_SCOPE_QUALIFIED_LIMITS_RETAINED / REQUIRED_TUPLES_RETAINED / PHASE_OPEN / NOT_FULL_GUIDE_PASS.
+**Current execution result:** [one-case report](../docs/upgrades/q121-16-4/U07_SUCCESSOR_EXECUTION_REPORT.md)
+317purePASS/58new controls; fresh exact-wheel staging/zero-account handshake
+then1native successor/unchanged cold oracle PASS. ActualNAV24/long1/fee1unit,
+IM12/MM5/shortfalls0;34snapshots/9posting rows. Four saved-packet cold audits
+PASS;0U04-U06reruns,63total intents; oldFAILs unchanged. HostcleanupPASS,
+source1267/history3312/Rust303pins reconcile. Other29/D01-D02/remaining coverage
+and phase disposition separate; risk plannerNotRequested, no full-guidePASS.
+**Historical execution authorization:** [one-case grant](../docs/upgrades/q121-16-4/U07_SUCCESSOR_EXECUTION_ADMISSION.md)
+is owner-approved gated implementation, IN_PROGRESS. Pure/staging/zero-account
+probe must PASS before at most one native U07successor. No Rust/core/oracle
+edits or U04-U06reruns; cleanup required on success or failure. No16.5.
+**Historical preparation-only checkpoint:** [one-case admission](../docs/upgrades/q121-16-4/U07_SUCCESSOR_PILOT_ADMISSION.md)
 under [metadata readback](../docs/upgrades/q121-16-4/u07_successor_pilot_admission_metadata.json)
 binds successor input/old expectations/exact wheel;1262source/303Rustpins,
 3309current historical files/62intents match. No successor execution harness
 implemented or qualified; no staging/import/probe/accounts or new tests. Fresh
 gated execution approval remains required; do not launch the spent old runner.
-**Current input/pure checkpoint:** [successor report](../docs/upgrades/q121-16-4/U07_FEE_BASELINE_SUCCESSOR_REPORT.md)
+**Historical input/pure checkpoint:** [successor report](../docs/upgrades/q121-16-4/U07_FEE_BASELINE_SUCCESSOR_REPORT.md)
 has306purePASS,13lossless seals and unchanged expected amounts; zero native
 imports/accounts/staging/builds. Separate versioned U07input adds only initial
 fee1at0,keepingfee2at6/futureavailability12. Old builder/34manifest/62intents
@@ -45470,6 +45517,62 @@ saved U04-U06join/host cleanup gates. [Cleanup inventory](../docs/maintenance/Q1
 registers only prospective `scratch/u07-fee-baseline-native-01`, currentlyabsent;
 no scratch/deletion/resource recovery claimed now. Other29/D01-D02/phaseclosure/
 16.5/CI/push/release stay separate.
+**One-case gated execution authorization (11November2026UTC):**
+The owner now approves [execution admission](../docs/upgrades/q121-16-4/U07_SUCCESSOR_EXECUTION_ADMISSION.md):
+one-case context/pure gates, exact existing wheel fresh staging/one zero-account
+handshake, only if PASS one U07successor account, unchanged cold audit and saved
+U04-U06join/cleanup. No Rust/core/input/expected/oracle change or old account
+rerun. Before source freeze the only three preexisting harness deltas are explicit
+owner/child/environment/preflight hooks in `pilot164/successor_run.py` and cold
+case/index hooks in `pilot164/worker.py`, and an owner-specific terminal budget
+hook in `pilot164/cleanup.py`; add focused context/guards/entrypoint/
+tests/admission with exact pins. Actual roster1, old compatibility imports are
+not authority; child requires own context flag and inherited owner FD/inode/
+PID/phase. Single entry rejects wrong source/manifest/request/expected/wheel,
+oldcases/second/uncertain intent, failed/stale parent-child gates and unexpected
+packet store/output. Current-source pure roster is259shared/input controls plus
+new one-case controls; the47old spent grant controls keep their old receipts,
+not represented as current new-identity qualification. Source freeze before
+commands; full financial success/partial packet precedes oracle/reduction.
+At this authorization all execution gates and pilot NOT_RUN. Budget one worker/
+thread,RSS2GiB,scratch64MiB,retained2MiB/phase128MiB,disk5GiB+64MiB,120s/command,
+600additional/1200cumulative; prior219.417685seconds kept. Financial intent
+cap1new/63total, no retry. Host cleanup required on all dispositions; emergency
+packet preservation first. No16.5/network/build/CI/push/release.
+**One-case gated execution result (11November2026UTC):**
+[Report](../docs/upgrades/q121-16-4/U07_SUCCESSOR_EXECUTION_REPORT.md) and
+[machine result](../docs/upgrades/q121-16-4/u07_successor_execution_result.json)
+close exactly the authorized singleton witness and four-packet cold scope.
+Entrya03f779f...pins1267source/3312historicalfiles;303Rustinputs/exact wheel
+b9615a85...remainunchanged. Three explicit shared harness deltas plus focused
+owner/guards/entrypoint/tests are sealed before commands. Review findings on
+packet-intent join and cleanup600secondcap fixed beforefreeze with regressions.
+317purePASS/0fail/error/skip includes58new one-case controls;259shared/input
+tests reuse unchanged oracles.47old spent four-call grant tests retain their
+historical receipts, not new-identity qualification. Five monitored commands
+each parent/childPASS: pure, exact restore,1zero-account7capabilityprobe,
+1publicnative account, four saved-packet cold join. NewaccountCOMPLETE then
+unchanged oraclePASS; original financecounter63=62+1, no retry/U04-U06rerun.
+Actual Waccepted1/rev1, competingXrejected2, TOTAL3amendrejected3 keepsrev1,
+one-lotpartialfill5/fee100counts, revision6no cash charge, remaindercanceled7.
+Closinglong1/basis100,available2400counts/NAV24/IM12/MM5/deficits0/SolventAndLiquid;
+34snapshots/9postingrows independently checked. Prospective rejected-completion
+NAV22/IM24/deficit2 is notactualterminal. Saved U04NAV20/12snapshots/1posting,
+U05NAV4.75/24snapshots/7postings/MarginBreach and U06NAV49.2/1posting/unrequested
+risk/history allPASS original bindings. OldU07partial/NAVnullandoldFAILs stay.
+[Hostcleanup](../docs/maintenance/Q121_16_4_U07_SUCCESSOR_EXECUTION_CLEANUP.md)
+checks159PIDs/39currentevidencefiles,0busy/mismatch; only registeredscratch
+removed,free+9506816B,after13002276864B. LargestmonitoredRSS220733440B;
+post-readbacklane405504B/phase121278464B. Charged290.550928/1200s includes
+prior219.417685/entry/guards/cleanup/30metadata;additional71.133243/600s.
+Nativecall0.020287s/fullcompressedblobs13149B is workmeasurement,notbenchmark.
+Postcleanupmapping-displayTypeErrorFAILretained;correctedreadbackcold-only,
+zeroimports/accounts, nofinancialretry/sourceedit. Allsuccess/failurepackets/
+artifacts/data/envsremain;stagingabsent. Rawriskexecution_integration_pending
+andplannerNotRequested retained. Other12U07variantsnativeNOT_RUN,29original
+casesunadmitted;D01/D02/remainingU01-U11/phase dispositionneedseparatereview.
+Recommendexisting-witness reconciliationonly next;no newfinanceor16.5.
+NoRust/core/oracle/input/expected/tolerancechange,build/HTTP/CI/push/release.
 **Goal:** exercise required families as complete researcher-like campaigns,
 not only tiny goldens, with observed market inputs and disclosed model assumptions.
 **Entry / Dependencies:**16.1/16.2;16.3 when a pilot uses WFO; qualified data

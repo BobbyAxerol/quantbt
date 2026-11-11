@@ -12,16 +12,20 @@ from .. import qualify as q
 from ..owner import runtime_owner
 
 
-def main():
+def main(*, owner=c, child_module=None):
+    c = owner
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("role", choices=("pure", "recover", "restore", "probe", "case", "cold"))
     parser.add_argument("--name", required=True)
     parser.add_argument("--case", choices=c.SELECTED)
     args = parser.parse_args()
     c.validate_command(args.role,args.name)
-    with runtime_owner(c.ROOT/".maturin/q121-runtime-owner.lock", phase="q121164-four-pilot",
+    with runtime_owner(c.ROOT/".maturin/q121-runtime-owner.lock", phase=getattr(c,"OWNER_PHASE","q121164-four-pilot"),
                        command=sys.argv, inherit_to_child=True) as owner:
-        c.load_entry(); before = c.resources(forecast=512*1024)
+        c.load_entry()
+        if hasattr(c,"before_command"):
+            c.before_command(args.role,args.name,args.case)
+        before = c.resources(forecast=512*1024)
         if any(json.loads(p.read_text())["status"] != "PASS"
                for p in (c.LANE/"guards").glob("*/receipt.json")):
             raise ValueError("prior failed command stops successor; no automatic retry")
@@ -45,10 +49,11 @@ def main():
             Q121_FOUR_PILOT_COMMAND=args.name,
             Q121_U04_U07_CONTEXT=c.CONTEXT_KEY,
             Q121_FOUR_PILOT_OWNER_FD=str(owner["lock_fd"]))
+        env.update(getattr(c,"CHILD_ENV",{}))
         c.SCRATCH.mkdir(parents=True, exist_ok=True)
         env.update(TMPDIR=str(c.SCRATCH), NUMBA_CACHE_DIR=str(c.SCRATCH/"numba"),
             MPLCONFIGDIR=str(c.SCRATCH/"matplotlib"))
-        command = [sys.executable, "-B", "-m", __package__+".successor_run", "--child", *sys.argv[1:]]
+        command = [sys.executable, "-B", "-m", child_module or __package__+".successor_run", "--child", *sys.argv[1:]]
         c.save(out/"entry.json", dict(command=command, entry_sha256=c.digest(c.ENTRY), resources=before))
         start = time.monotonic();peak=0;reason=None;code=None;process=None
         try:
