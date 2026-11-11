@@ -2,7 +2,24 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Latest state - U07 input successor (11November2026UTC):**
+**Latest admission checkpoint - one U07 successor pilot (11November2026UTC):**
+**U07_SUCCESSOR_PILOT_ADMISSION_PREPARED / EXECUTION_NOT_AUTHORIZED /
+PHASE_OPEN / NOT_FULL_GUIDE_PASS**.
+The owner approves [admission preparation only](../docs/upgrades/q121-16-4/U07_SUCCESSOR_PILOT_ADMISSION.md):
+bind one sealed `U07-main-cancel-remainder` successor to exact retained wheel
+b9615a85...,1262current source/303Rustpins,3309current historical files and
+62unchanged pilot intents. Read-only13request/expectation/hash/build/RECORD
+and prior306test-receipt checks, no rerun. Financial inputs/source unchanged; no wheel
+extraction/staging/probe/native account or new tests/build/HTTP/deletion.
+Prospective one-case context/pure gates are not implemented by this grant;
+historical spent runner must not be launched unchanged. Propose separately
+one gated harness/pure->fresh staging/zero-account handshake->one pilot only
+after PASS, with full packet/cold accounting/history/risk/saved synthesis and
+cleanup. Actual terminal NAV remains unobserved; expected24differs from rejected
+completion22/deficit2. Original U04-U06/old U07are not rerun; other29/D01-D02/
+phase disposition/16.5/CI/push/release remain separate.
+
+**Previous pure qualification state - U07 input successor (11November2026UTC):**
 **U07_FEE_BASELINE_PURE_SUCCESSOR_QUALIFIED_NATIVE_PENDING / PHASE_OPEN /
 NOT_FULL_GUIDE_PASS**. [Report](../docs/upgrades/q121-16-4/U07_FEE_BASELINE_SUCCESSOR_REPORT.md)
 under [owner-approved admission](../docs/upgrades/q121-16-4/U07_FEE_BASELINE_SUCCESSOR_ADMISSION.md):
@@ -43309,7 +43326,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.1](#q121-16-1) |01..16;16-W01/W04/W05 |153records reconciled to direct slices or specific downstream gates;47lock successors; optional fixtures; current projection |LOCAL_SCOPE_COMPLETE / OWNER_REVIEW_READY |
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
-| [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | U07_FEE_BASELINE_PURE_SUCCESSOR_QUALIFIED_NATIVE_PENDING / U04_COLD_RECOVERY_U05_U06_PASS / U04_CARRY_PRICE_FEE_NATIVE_QUALIFIED_LOCAL / U08_COLD_CHAIN_QUALIFIED / C1_COLD_PURE_QUALIFIED / REQUIRED_TUPLES_RETAINED / PHASE_OPEN |
+| [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | U07_SUCCESSOR_PILOT_ADMISSION_PREPARED_EXECUTION_PENDING / U07_FEE_BASELINE_PURE_SUCCESSOR_QUALIFIED_NATIVE_PENDING / U04_COLD_RECOVERY_U05_U06_PASS / U04_CARRY_PRICE_FEE_NATIVE_QUALIFIED_LOCAL / U08_COLD_CHAIN_QUALIFIED / C1_COLD_PURE_QUALIFIED / REQUIRED_TUPLES_RETAINED / PHASE_OPEN |
 | [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
@@ -44030,7 +44047,13 @@ prospective recipe/data admission;16.5/16.6still wait sequentially.
 <a id="q121-16-4"></a>
 #### Phase Q121-16.4 - Economic Family Campaigns And Public Alpha Real-Market Acceptance
 
-**Status:** U07_FEE_BASELINE_PURE_SUCCESSOR_QUALIFIED_NATIVE_PENDING / U04_COLD_RECOVERY_U05_U06_PASS / U04_CARRY_PRICE_FEE_NATIVE_QUALIFIED_LOCAL / U08_COLD_CHECKPOINT_CHAIN_QUALIFIED / C1_COLD_AND_PURE_SCOPE_QUALIFIED_LIMITS_RETAINED / REQUIRED_TUPLES_RETAINED / PHASE_OPEN / NOT_FULL_GUIDE_PASS.
+**Status:** U07_SUCCESSOR_PILOT_ADMISSION_PREPARED_EXECUTION_PENDING / U07_FEE_BASELINE_PURE_SUCCESSOR_QUALIFIED_NATIVE_PENDING / U04_COLD_RECOVERY_U05_U06_PASS / U04_CARRY_PRICE_FEE_NATIVE_QUALIFIED_LOCAL / U08_COLD_CHECKPOINT_CHAIN_QUALIFIED / C1_COLD_AND_PURE_SCOPE_QUALIFIED_LIMITS_RETAINED / REQUIRED_TUPLES_RETAINED / PHASE_OPEN / NOT_FULL_GUIDE_PASS.
+**Current preparation-only checkpoint:** [one-case admission](../docs/upgrades/q121-16-4/U07_SUCCESSOR_PILOT_ADMISSION.md)
+under [metadata readback](../docs/upgrades/q121-16-4/u07_successor_pilot_admission_metadata.json)
+binds successor input/old expectations/exact wheel;1262source/303Rustpins,
+3309current historical files/62intents match. No successor execution harness
+implemented or qualified; no staging/import/probe/accounts or new tests. Fresh
+gated execution approval remains required; do not launch the spent old runner.
 **Current input/pure checkpoint:** [successor report](../docs/upgrades/q121-16-4/U07_FEE_BASELINE_SUCCESSOR_REPORT.md)
 has306purePASS,13lossless seals and unchanged expected amounts; zero native
 imports/accounts/staging/builds. Separate versioned U07input adds only initial
@@ -45422,6 +45445,31 @@ casesNOT_RUN; priorU07remainsINCOMPLETE/NAVnull. ExpectedmainNAV24is not an
 actual observation. Request separate admission for one new U07successor pilot
 with fresh exact-wheel staging/handshake; remaining29/D01-D02/disposition/16.5
 remain separate. No CI/push/release or automatic retry authority.
+**One U07 successor pilot admission preparation (owner-approved;11November2026UTC):**
+[Proposal](../docs/upgrades/q121-16-4/U07_SUCCESSOR_PILOT_ADMISSION.md) and
+[metadata receipt](../docs/upgrades/q121-16-4/u07_successor_pilot_admission_metadata.json)
+prepare only one new `U07-main-cancel-remainder` account, not a retry of the
+spent original number28request. Successor manifestbea380c9.../request7bc29830...
+and unchanged expected580bbe10...bind to existing wheelb9615a85.../extension
+196a2ebe.../build output seal. Stdlib-only audit verifies all13request/expected
+refs,1262source/303Rustpins,3283prior/3309current historical files,62intent
+hashes,CRC/RECORD6members(5hashed+1self),candidate/build identity. Existing
+306PASS is read,not rerun/new tests. No native import/extraction/staging/probe/
+account/build/HTTP or harness/source change. Expected terminalNAV24/IM12/MM5/
+deficit0 stays distinct from prospective rejected completionNAV22/IM24/deficit2;
+no financial outcome newly observed. Preserve old U07INCOMPLETE/NAVnull and
+all U04-U06packets; no reruns/rebinding. Future cap proposed1account/1zero-account
+probe,1worker/thread,RSS2GiB,scratch64MiB,newretained2MiB/phase128MiB,
+disk5GiB+64MiBreserve,120s/command/600additional/1200cumulative,carry prior
+214.025973s plus admission costs. Proposed1.25MiB output/metadata is not an
+observed worst case; recompute new fixed-graph forecast before launch. Exact
+one-case context/pure gates still required; historical four-key/spent context
+cannot be launched unchanged. Current grant is metadata only; executionpackage
+needs separate owner approval with fail-stop/full packet/cold accounting/
+saved U04-U06join/host cleanup gates. [Cleanup inventory](../docs/maintenance/Q121_16_4_U07_PILOT_ADMISSION_CLEANUP.md)
+registers only prospective `scratch/u07-fee-baseline-native-01`, currentlyabsent;
+no scratch/deletion/resource recovery claimed now. Other29/D01-D02/phaseclosure/
+16.5/CI/push/release stay separate.
 **Goal:** exercise required families as complete researcher-like campaigns,
 not only tiny goldens, with observed market inputs and disclosed model assumptions.
 **Entry / Dependencies:**16.1/16.2;16.3 when a pilot uses WFO; qualified data

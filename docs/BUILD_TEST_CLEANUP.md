@@ -7,7 +7,15 @@ failed runs. It is not a financial, empirical, remote or release certificate.
 The [unified plan](../upgrade/implement.md#mandatory-buildtest-cleanup-gate) and
 [workspace rules](../AGENTS.md#build-and-test-cleanup) govern this procedure.
 
-Latest Q121-16.4 U07fee-baseline pure successor:
+Latest Q121-16.4 U07single-pilot admission preparation:
+[Metadata-only inventory](maintenance/Q121_16_4_U07_PILOT_ADMISSION_CLEANUP.md)
+binds1262source/303Rustpins,3309current historical files,13successor inputs/
+expectations and62unchanged intents. Exact wheel/build/CRC/RECORD checks are
+read-only: no extraction, staging/import, tests/account, build or deletion.
+Prospective one-case lane/scratch remain absent; execution needs separate
+approval and current-source pure/staging/handshake gates. No16.5/CI/release.
+
+Previous Q121-16.4 U07fee-baseline pure successor:
 [Host cleanup](maintenance/Q121_16_4_U07_FEE_BASELINE_SUCCESSOR_CLEANUP.md)
 checks151PIDs/1262source pins/3283historical files/23current evidence files,
 0busy/mismatch; removes only two registered pure scratch roots, observedfree
