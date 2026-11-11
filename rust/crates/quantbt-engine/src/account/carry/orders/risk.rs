@@ -198,8 +198,8 @@ impl CarrySessionV1 {
                 PendingCompletion::ExecutablePacket { lots } => lots,
                 PendingCompletion::NoOpAtReservePrice => continue,
             };
-            let risk_price = self.order_risk_completion_price(pending, &binding, role, lots)?;
-            repriced_pending |= risk_price != pending.reserve_price_ticks;
+            let witness = self.order_risk_completion_witness(pending, &binding, role, lots)?;
+            repriced_pending |= witness.price_ticks != pending.reserve_price_ticks;
             while used_ids.contains(&next_id)
                 || self.account.applied.contains_key(&next_id)
                 || self
@@ -214,14 +214,13 @@ impl CarrySessionV1 {
             if !((1_u64 << 61)..(1_u64 << 62)).contains(&next_id) {
                 return Err(FinancialErrorV1::Capacity);
             }
-            let mut operation = fill_operation(
+            let mut operation = witness.preview_operation(
                 &binding,
                 role,
                 &self.account.plan,
                 pending.place.account,
                 lots.checked_mul(i64::from(pending.place.side))
                     .ok_or(FinancialErrorV1::Overflow)?,
-                risk_price,
                 next_id,
                 at,
             )?;
@@ -303,11 +302,13 @@ mod pending;
 mod policy;
 mod price;
 mod request;
+mod witness;
 
 use completion::{ReduceOnlyCompletion, check_reduce_only_completions, completion};
 use pending::PendingCompletion;
 use policy::{check_transition, strict_close};
 pub(super) use price::risk_price_rejection;
+use witness::OrderRiskCompletionWitness;
 use request::{
     candidate_account, candidate_depth_account, candidate_operations, order_risk_request,
 };
@@ -333,3 +334,6 @@ mod price_tests;
 
 #[cfg(test)]
 mod price_lifecycle_tests;
+
+#[cfg(test)]
+mod fee_witness_tests;

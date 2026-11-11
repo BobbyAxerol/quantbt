@@ -7,7 +7,16 @@ failed runs. It is not a financial, empirical, remote or release certificate.
 The [unified plan](../upgrade/implement.md#mandatory-buildtest-cleanup-gate) and
 [workspace rules](../AGENTS.md#build-and-test-cleanup) govern this procedure.
 
-Latest Q121-16.4 risk-price Rust/native attempt:
+Latest Q121-16.4 carry price/fee source-only successor:
+[Metadata-only custody](maintenance/Q121_16_4_U04_CARRY_PRICE_FEE_SOURCE_CLEANUP.md)
+records no new scratch/environment/native/financial execution or deletions.
+New/changed domain tests remain NOT_RUN; static/design review is not runtime
+restoration. Previous wheel/candidate staysHELD, old failures and99200oracle
+stay unchanged. Rust execution/fresh sealed qualification/pilots need separate
+admission; still16.4, not16.5. Preserve all artifacts/data/receipts and caches
+needed offline; no broad cleanup is authorized by this source-only inventory.
+
+Previous Q121-16.4 risk-price Rust/native attempt:
 [Operational cleanup](maintenance/Q121_16_4_U04_RISK_PRICE_NATIVE_CLEANUP.md)
 PASS checks158hostPIDs/8958protectedfiles,0busy/mismatch; removes onlythree
 registered roots, observedfree+1949536256B,retained130506752under128MiB.

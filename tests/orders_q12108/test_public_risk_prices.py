@@ -288,7 +288,7 @@ def test_common_premium_quote_fee_uses_completion10_then_actual12_and_charges_on
 
 @pytest.mark.parametrize("case,reason", (
     ("third_currency_notional", "SELL risk repricing with price-dependent third-currency fees unsupported"),
-    ("linear_notional", "SELL risk repricing with price-dependent linear fees unsupported"),
+    ("linear_notional", "linear fee witness requires configured gross risk"),
     ("market_missing_lower", "UNBOUNDED_SELL_RISK_PRICE"),
     ("quote_sell", "SELL risk repricing requires fixed-lot demand"),
 ))
@@ -298,6 +298,8 @@ def test_unsupported_sell_repricing_rejects_explicitly_before_commitment(case, r
         fees = (OrderExecutionFee(currency=1 if case == "third_currency_notional" else 0,
             basis="quote_notional", rate="0.01", minimum_count=0),)
         if case == "linear_notional":
+            # This fixture deliberately uses Scenario, not the newly proved
+            # Gross/unit-collateral linear fee envelope. Keep it unsupported.
             product = "linear"
     elif case == "market_missing_lower":
         changes, lower, style = dict(style="market", price_ticks=None), None, 0
@@ -314,3 +316,45 @@ def test_unsupported_sell_repricing_rejects_explicitly_before_commitment(case, r
     _account(result, 10000, 100000, nav=1100)
     _no_posting(result)
     _no_reserve(result)
+
+
+def _linear_gross_fee_request(cash, *, opportunities=()):
+    fee = OrderExecutionFee(currency=0, basis="quote_notional", rate="0.01", minimum_count=0)
+    request = _request(cash, fees=(fee,), product="linear", opportunities=opportunities)
+    initial = request.order_bundle.initial_risk
+    gross = replace(initial, profiles=(replace(initial.profiles[0], method="gross"),),
+        scenarios=())
+    return replace(request, order_bundle=replace(request.order_bundle, initial_risk=gross),
+        risk_request=replace(gross, frame=replace(gross.frame, as_of=4)))
+
+
+def test_linear_gross_fee_projection_rejects_below_joint_price_fee_boundary():
+    # SELL1@10 has gross IM10; upper1000 bounds fee10, without notional cash.
+    # Cash19.99 - fee10 leaves9.99, so a lower-price fee0.10 is not sufficient.
+    result = _run(_linear_gross_fee_request(1999))
+    _reports(result, [(100, 100, 1, 2, (1, 1, 1), (0, 0, 0, 1, 0), IM_REJECTION)])
+    _order(result, 100, REJECTED, terminal=1)
+    _account(result, 1999, 0, nav=19.99)
+    _no_posting(result)
+    _no_reserve(result)
+
+
+def test_linear_gross_fee_projection_never_becomes_a_posted_or_reported_fee():
+    opportunity = OrderExecutionOpportunity(event_id=9001, source_id=9001,
+        source_sequence=0, economic_at=3, available_at=3, received_at=3,
+        liquidity_id=9001, symbol=0, side=-1, price_ticks=12, lots=1,
+        role="taker", maximum_age_ns=0)
+    result = _run(_linear_gross_fee_request(2000, opportunities=(opportunity,)))
+    _reports(result, [(100, 100, 1, 1, (1, 1, 1), (1, 0, 1, 0, 0), None),
+        (100, 100, 1, 3, (3, 3, 3), (1, 1, 0, 0, 1), None)])
+    _order(result, 100, (1, 1, 1, 0, 0, 0, 0, 1), terminal=0)
+    # Only actual12 posts fee0.12: cash19.88 + UPL(12-10)=21.88.
+    _account(result, 1988, 0, lots=(-1,), basis=(12.0,), nav=21.88)
+    _no_reserve(result)
+    output = result.native.order_execution
+    assert output.report_fill_price_ticks.tolist() == [0, 12]
+    assert output.report_fee_counts.tolist() == [12]
+    assert output.report_fee_currencies.tolist() == [0]
+    assert output.fee_volume_counts.size == 0
+    assert result.native.risk_unit_values.tolist() == pytest.approx(
+        [21.88, 21.88, 10, 10, 5, 0, 0, 0], rel=1e-12, abs=1e-8)

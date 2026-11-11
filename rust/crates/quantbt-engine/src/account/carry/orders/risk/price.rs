@@ -15,7 +15,8 @@ pub(in crate::account::carry::orders) fn risk_price_rejection(error: &FinancialE
                 | "SELL risk repricing requires a price-invariant lot lattice"
                 | "SELL risk completion quantity changes with price"
                 | "SELL risk repricing with price-dependent third-currency fees unsupported"
-                | "SELL risk repricing with price-dependent linear fees unsupported"
+                | "linear fee witness requires configured gross risk"
+                | "linear fee witness requires linear unit quote collateral"
                 | "SELL risk repricing cannot prove net-proceeds monotonicity"
                 | "SELL risk repricing requires quote collateral policy"
                 | "SELL risk repricing with discontinuous collateral tiers unsupported"
@@ -26,17 +27,17 @@ pub(in crate::account::carry::orders) fn risk_price_rejection(error: &FinancialE
 }
 
 impl CarrySessionV1 {
-    pub(in crate::account::carry::orders) fn order_risk_completion_price(
+    pub(in crate::account::carry::orders) fn order_risk_completion_witness(
         &self,
         order: &NativeOrderV1,
         binding: &OrderInstrumentBindingV1,
         role: OrderLiquidityRoleV1,
         lots: i64,
-    ) -> FinancialResult<i64> {
+    ) -> FinancialResult<OrderRiskCompletionWitness> {
         // Preserve the existing BUY/frozen quote-budget completion contract,
         // including pending dust. Actual fills still recheck their actual price.
         if order.place.side == 1 {
-            return Ok(order.reserve_price_ticks);
+            return Ok(OrderRiskCompletionWitness::exact(order.reserve_price_ticks));
         }
         let lower = match order.place.style {
             OrderStyleV1::Limit { price_ticks } => binding
@@ -67,7 +68,7 @@ impl CarrySessionV1 {
             return invalid("empty order risk execution price domain");
         }
         if ticks == order.reserve_price_ticks {
-            return Ok(ticks);
+            return Ok(OrderRiskCompletionWitness::exact(ticks));
         }
         if order.quote_budget.is_some() || !matches!(order.place.demand, OrderDemandV1::Lots(_)) {
             return invalid("SELL risk repricing requires fixed-lot demand");
@@ -98,6 +99,25 @@ impl CarrySessionV1 {
         {
             return invalid("SELL risk completion quantity changes with price");
         }
+        let mut linear_fee_bound = false;
+        for fee in &math.fees {
+            if fee.basis != OrderFeeBasisV1::QuoteNotional || fee.rate.coefficient() == 0 {
+                continue;
+            }
+            if fee.currency != math.quote_currency {
+                return invalid(
+                    "SELL risk repricing with price-dependent third-currency fees unsupported",
+                );
+            }
+            linear_fee_bound |= math.quote_principal_sign == 0 && fee.rate.coefficient() > 0;
+        }
+        if linear_fee_bound {
+            self.check_linear_fee_witness(order, binding)?;
+            return Ok(OrderRiskCompletionWitness::linear_fee_bound(
+                ticks,
+                order.reserve_price_ticks,
+            ));
+        }
         // Bound the largest increase of rounded fee counts per price tick.
         // Same-currency proceeds must cover it; other-currency price-dependent
         // fees cannot be ordered by this one-price dominance argument.
@@ -112,20 +132,7 @@ impl CarrySessionV1 {
             if fee.basis != OrderFeeBasisV1::QuoteNotional || fee.rate.coefficient() == 0 {
                 continue;
             }
-            if fee.currency != math.quote_currency {
-                return invalid(
-                    "SELL risk repricing with price-dependent third-currency fees unsupported",
-                );
-            }
             if fee.rate.coefficient() > 0 {
-                // A linear position does not receive its notional as cash.
-                // Higher execution prices can improve UPL while consuming
-                // more fee currency; neither endpoint dominates liquidity.
-                if math.quote_principal_sign == 0 {
-                    return invalid(
-                        "SELL risk repricing with price-dependent linear fees unsupported",
-                    );
-                }
                 let increment = math.quote.quantum.product_ratio_count(
                     &[
                         math.quantity_quantum.step(),
@@ -146,7 +153,7 @@ impl CarrySessionV1 {
             return invalid("SELL risk repricing cannot prove net-proceeds monotonicity");
         }
         self.check_sell_risk_cash_dominance(order, binding)?;
-        Ok(ticks)
+        Ok(OrderRiskCompletionWitness::exact(ticks))
     }
 
     fn check_sell_risk_cash_dominance(

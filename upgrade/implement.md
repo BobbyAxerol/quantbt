@@ -2,8 +2,8 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Latest authorized state - Q121-16.4 (local qualification outcome):**
-**U04_RUST_PASS_PUBLIC_BOUNDARY_PASS_FAMILY_REGRESSION_FAIL_CANDIDATE_HELD_FOUR_PILOTS_HELD /
+**Latest authorized state - Q121-16.4 (price/fee source successor):**
+**U04_CARRY_PRICE_FEE_SOURCE_IMPLEMENTED_EXECUTION_PENDING_PREVIOUS_CANDIDATE_HELD_FOUR_PILOTS_HELD /
 U08_COLD_CHECKPOINT_CANONICAL_CHAIN_QUALIFIED_LIMITS_RETAINED /
 C1_COLD_AND_PURE_SCOPE_QUALIFIED_LIMITS_RETAINED / BOUNDED_FAMILY_TRANCHES_COMPLETE /
 REQUIRED_TUPLES_U01_U11_RETAINED / PHASE_OPEN / NOT_FULL_GUIDE_PASS**.
@@ -36,6 +36,17 @@ stops at2352PASS/1FAIL: existing fee-bearing carry loses its hedge, cash100590
 instead of99200counts. CandidateHELD/native qualificationFAIL; build-output
 seal is separately NOT_CERTIFIED. No oracle/recipe/margin relaxation or pilot
 rerun. Operational cleanup has its own receipt; old failures stay historical.
+The owner now approves the narrow [price/fee witness source successor](../docs/upgrades/q121-16-4/U04_CARRY_PRICE_FEE_WITNESS_DESIGN.md):
+typed preview-only lower SELL price plus conservative canonical signed fee
+bounds for fixed-lot linear/static-quote-fee/Gross/unit-collateral requests.
+Place/amend and pending share one builder; actual fills, accounting, margin
+predicate, reservation authority and99200oracle stay unchanged. New source
+tests are NOT_RUN; static/design review is not restored runtime capability.
+Fresh Rust execution/sealed native qualification and pilots remain separately
+approved. Existing held wheel/failure receipts cannot certify this Rust delta.
+[Source report and limits](../docs/upgrades/q121-16-4/U04_CARRY_PRICE_FEE_SOURCE_REPORT.md)
+register9new Rust functions/2new public cases, all NOT_RUN; no domain suite was
+executed in this source-only grant.
 Four first-tranche calls are held,
 29others unadmitted, total33NOT_RUN. All original FAILs remain; native gate
 FAIL/phaseOPEN, no16.5. Cleanup completed without touching artifacts/data/envs.
@@ -43215,7 +43226,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.1](#q121-16-1) |01..16;16-W01/W04/W05 |153records reconciled to direct slices or specific downstream gates;47lock successors; optional fixtures; current projection |LOCAL_SCOPE_COMPLETE / OWNER_REVIEW_READY |
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
-| [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | U04_RUST_PASS_PUBLIC_BOUNDARY_PASS_FAMILY_REGRESSION_FAIL_CANDIDATE_HELD_FOUR_PILOTS_HELD / U08_COLD_CHAIN_QUALIFIED / C1_COLD_PURE_QUALIFIED / REQUIRED_TUPLES_RETAINED / PHASE_OPEN |
+| [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | U04_CARRY_PRICE_FEE_SOURCE_IMPLEMENTED_EXECUTION_PENDING_PREVIOUS_CANDIDATE_HELD_FOUR_PILOTS_HELD / U08_COLD_CHAIN_QUALIFIED / C1_COLD_PURE_QUALIFIED / REQUIRED_TUPLES_RETAINED / PHASE_OPEN |
 | [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
@@ -43936,13 +43947,22 @@ prospective recipe/data admission;16.5/16.6still wait sequentially.
 <a id="q121-16-4"></a>
 #### Phase Q121-16.4 - Economic Family Campaigns And Public Alpha Real-Market Acceptance
 
-**Status:** U04_RUST_PASS_PUBLIC_BOUNDARY_PASS_FAMILY_REGRESSION_FAIL_CANDIDATE_HELD_FOUR_PILOTS_HELD / U08_COLD_CHECKPOINT_CHAIN_QUALIFIED / C1_COLD_AND_PURE_SCOPE_QUALIFIED_LIMITS_RETAINED / REQUIRED_TUPLES_RETAINED / PHASE_OPEN / NOT_FULL_GUIDE_PASS.
-**Latest qualification:** [report](../docs/upgrades/q121-16-4/U04_RISK_PRICE_NATIVE_REPORT.md)
+**Status:** U04_CARRY_PRICE_FEE_SOURCE_IMPLEMENTED_EXECUTION_PENDING_PREVIOUS_CANDIDATE_HELD_FOUR_PILOTS_HELD / U08_COLD_CHECKPOINT_CHAIN_QUALIFIED / C1_COLD_AND_PURE_SCOPE_QUALIFIED_LIMITS_RETAINED / REQUIRED_TUPLES_RETAINED / PHASE_OPEN / NOT_FULL_GUIDE_PASS.
+**Current approved source successor:** [design/scope](../docs/upgrades/q121-16-4/U04_CARRY_PRICE_FEE_WITNESS_DESIGN.md).
+Price/fee completion projections address the existing linear-fee carry guard;
+new source tests remain NOT_RUN. No ledger/predicate/recipe/oracle change.
+Runtime restoration is NOT_CERTIFIED until fresh separately approved execution
+and sealed build/native qualification. Four original pilots stay held.
+[Source report](../docs/upgrades/q121-16-4/U04_CARRY_PRICE_FEE_SOURCE_REPORT.md)
+and [metadata-only cleanup](../docs/maintenance/Q121_16_4_U04_CARRY_PRICE_FEE_SOURCE_CLEANUP.md)
+separate source implementation/custody from runtime acceptance.
+**Previous qualification, retained failure:** [report](../docs/upgrades/q121-16-4/U04_RISK_PRICE_NATIVE_REPORT.md)
 under [separate approval](../docs/upgrades/q121-16-4/U04_RISK_PRICE_NATIVE_ADMISSION.md).
 555+82Rust/28current pure/10new publicPASS; broad2352PASS/1FAIL/stopped. Existing
 carry's positive linear fee is blocked by the new single-price guard: cash
 100590vs99200counts. No oracle rewrite or native promotion; wheel end-of-build
-seal is also unproven. Source extension needs review; no further finance/16.5.
+seal is also unproven. The newly approved source extension does not promote
+that wheel; no further finance/16.5.
 **Historical source checkpoint before execution:** [implementation and limits](../docs/upgrades/q121-16-4/U04_RISK_PRICE_SOURCE_REPORT.md)
 under [owner approval](../docs/upgrades/q121-16-4/U04_RISK_PRICE_SOURCE_ADMISSION.md).
 At that receipt19Rust source tests were written/registered, NOT_RUN; parser/format checks were not
@@ -45092,6 +45112,31 @@ failures/wheels/data/envs/services stay. Commands+cleanup543.328684s plus30s
 metadatacharge; no speed benchmark or nativePASS follows. [Machine disposition](../docs/upgrades/q121-16-4/u04_risk_price_native_result.json)
 is FAIL_RETAINED. Price/fee completion extension and fresh sealed qualification
 need approval before original pilots or later phases can resume.
+**U04 carry price/fee source successor (owner-approved;11November2026Asia/Saigon):**
+[Narrow design and source-only admission](../docs/upgrades/q121-16-4/U04_CARRY_PRICE_FEE_WITNESS_DESIGN.md)
+separate adverse SELL execution price from per-rule signed native fee bounds.
+The private typed projection uses canonical endpoint fill arithmetic only in
+disposable previews; actual fills/reserves/ledger/funding and the existing
+margin predicate remain unchanged. New support is fixed-lot linear/static
+same-quote variable fee with configured Gross/unit quote collateral. Dynamic
+overrides, third-currency variable fees, variable lots and unproved risk profiles
+stay explicitly unsupported. Shared place/amend/pending builder retains one
+logical bit per order, no-op dust/capacity and deficit-free before-mask guard.
+Independent source review retains fixed-sequence/full-packet limits: no claim
+to cover every partial-fill partition or execution permutation. Existing
+split-fee reserves and actual-fill rechecks are unchanged. Source tests add
+literal fee/price/cash boundaries and actual-fee separation; all new/changed
+domain tests NOT_RUN in this grant. Static checks/custody are not runtime PASS.
+No original packet/optimizer rerun, Rust execution/build/native import, HTTP,
+CI/push/release or16.5. Previous failed qualification and held wheel remain;
+fresh sealed qualification and pilot admission are separate next decisions.
+[Source report](../docs/upgrades/q121-16-4/U04_CARRY_PRICE_FEE_SOURCE_REPORT.md)
+registers9new Rust functions,1updated Rust function and2new public cases plus
+one updated unsupported-case reason. All are NOT_RUN; finite lattice505pairs
+is a registered test design, not505executed experiments. Static ownership,
+parser/format/diff checks PASS. [Metadata custody/cleanup](../docs/maintenance/Q121_16_4_U04_CARRY_PRICE_FEE_SOURCE_CLEANUP.md)
+retains8958protected paths with exact approved/historical deltas and2959old
+phase files unchanged; no scratch/deletion, service/env change or new finance.
 **Goal:** exercise required families as complete researcher-like campaigns,
 not only tiny goldens, with observed market inputs and disclosed model assumptions.
 **Entry / Dependencies:**16.1/16.2;16.3 when a pilot uses WFO; qualified data

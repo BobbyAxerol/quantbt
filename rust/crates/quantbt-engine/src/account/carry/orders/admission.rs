@@ -380,15 +380,14 @@ impl CarrySessionV1 {
             binding.maximum_lots
         };
         let lots = self.demand_lots(order, order.reserve_price_ticks, role, cap)?;
-        let risk_price = self.order_risk_completion_price(order, &binding, role, lots)?;
-        let mut operation = crate::orders::execution_v1::financial::fill_operation(
+        let witness = self.order_risk_completion_witness(order, &binding, role, lots)?;
+        let mut operation = witness.preview_operation(
             &binding,
             role,
             &self.account.plan,
             order.place.account,
             lots.checked_mul(i64::from(order.place.side))
                 .ok_or(FinancialErrorV1::Overflow)?,
-            risk_price,
             self.order_execution
                 .as_ref()
                 .expect("order owner")

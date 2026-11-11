@@ -50,7 +50,9 @@ fn price(session: &CarrySessionV1, order: &NativeOrderV1) -> FinancialResult<i64
         OrderLiquidityRoleV1::Taker,
         cap,
     )?;
-    session.order_risk_completion_price(order, &binding, OrderLiquidityRoleV1::Taker, lots)
+    session
+        .order_risk_completion_witness(order, &binding, OrderLiquidityRoleV1::Taker, lots)
+        .map(|witness| witness.price_ticks)
 }
 
 fn premium(cash: i64) -> (CarrySessionV1, NativeOrderV1) {
@@ -336,7 +338,7 @@ fn actual_fill_risk_still_uses_supplied_price_not_reservation_or_completion_boun
 }
 
 #[test]
-fn linear_notional_is_not_cash_available_for_price_dependent_fees() {
+fn linear_fee_bound_does_not_treat_notional_as_available_cash() {
     let (mut session, _) = fixture(100, 0);
     let mut order = working_order(100, -1, 1);
     order.place.style = OrderStyleV1::Limit { price_ticks: 10 };
@@ -353,10 +355,19 @@ fn linear_notional_is_not_cash_available_for_price_dependent_fees() {
         rate: "0.01".parse().unwrap(),
         minimum_count: 0,
     }];
-    assert_eq!(
-        price(&session, &order),
-        invalid("SELL risk repricing with price-dependent linear fees unsupported")
-    );
+    known_preview_cause(&mut session);
+    assert_eq!(price(&session, &order), Ok(10));
+    let operations = session.order_completion_proposal(&order, &event()).unwrap();
+    assert_eq!(operations[0].fees[0].count, 1); // Upper100, not lower10.
+    let mut preview = session.account.fork_checkpoint().unwrap();
+    preview
+        .apply(
+            &operations,
+            FinancialAdmissionV1::ModelProposal,
+            FinancialFaultV1::None,
+        )
+        .unwrap();
+    assert_eq!(preview.state().balances[&(A, USD)].available, 99);
     assert_eq!(session.account.operation_count(), 0);
 }
 
