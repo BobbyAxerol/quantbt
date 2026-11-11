@@ -1,0 +1,71 @@
+{
+  "schema": "quantbt.q121165.fx_output_design_cases.v1",
+  "status": "PLANNED_RUNTIME_CASES_NOT_EXECUTED",
+  "proposed_capability": "financial_fx_invalidation_v1",
+  "runtime_implementation_authorized": false,
+  "fx_cases": [
+    {"id": "F01", "case": "Explicit revoke inside age window", "expected": "Held nonzero base makes NAV null immediately at available frontier; no postings"},
+    {"id": "F02", "case": "Freshness equality", "expected": "Age exactly250ms stays valid absent explicit revoke"},
+    {"id": "F03", "case": "Beyond freshness", "expected": "Age251ms invalid, no fake refresh or zero NAV"},
+    {"id": "F04", "case": "Zero/delete/re-add inside tied group", "expected": "No action inside group; FX validity follows closed group and explicit causes"},
+    {"id": "F05", "case": "Late invalidation and future mutation", "expected": "Earlier snapshots/client views unchanged; no information before available/received"},
+    {"id": "F06", "case": "Identical invalidation retry", "expected": "Idempotent; no second money operation"},
+    {"id": "F07", "case": "Conflicting identity", "expected": "Reject/rollback current event, preserve earlier committed state"},
+    {"id": "F08", "case": "Old positive after tombstone", "expected": "Cannot restore from superseded source sequence or old witness; later publication alone insufficient"},
+    {"id": "F09", "case": "Fresh valid restoration", "expected": "Later permitted witness restores FX, with original economic age and new identity"},
+    {"id": "F10", "case": "Gap and apparent FX recovery", "expected": "GAP quarantine persists; FX alone cannot reset source/book"},
+    {"id": "F11", "case": "Cash-only zero base exposure", "expected": "Missing base FX does not force valid cash-only NAV to null"},
+    {"id": "F12", "case": "Derived shares and base debt", "expected": "Propagate missing required FX; retain raw share/debt facts, do not ignore liabilities"},
+    {"id": "F13", "case": "Atomic observation rollback", "expected": "Invalidation, tombstone, derived share state and trace commit/rollback together"},
+    {"id": "F14", "case": "Unknown asset/reason or numeraire revoke", "expected": "Reject before mutation; no quote numeraire or unused-field workaround"},
+    {"id": "F15", "case": "Legacy positive-only and old wheel", "expected": "Legacy request economics/parity unchanged; new capability rejected by old reader before account creation"},
+    {"id": "F16", "case": "Reset/checkpoint ownership", "expected": "Tombstone/source identity retained within owner; no cross-run mutable cache or snapshot rewrite"},
+    {"id": "F17", "case": "Valid-mask and risk boundaries", "expected": "False NAV mask means null, not0; no implicit liquidity/risk-observation V1 activation"}
+  ],
+  "output_cases": [
+    {"id": "O01", "case": "Retained keys versus accessible400", "expected": "Count tombstones/inaccessible keys and all66-byte rows; UNKNOWN cardinality holds"},
+    {"id": "O02", "case": "Full byte/array/header boundaries", "expected": "NPY/NPZ/JSON/encoded overhead and alias copies all included; no compression-gain assumption"},
+    {"id": "O03", "case": "61/62-fill sweep with release", "expected": "Detect62-operation staging limit; do not clip requested depth or assume whole-request rollback"},
+    {"id": "O04", "case": "Shifted feedback density", "expected": "Account for collisions with source/FX/invalidation/arrival times; totals alone insufficient"},
+    {"id": "O05", "case": "Error/getter/partial output", "expected": "Closed artifact-bound schema required; arbitrary exception is not a proven4MiB complete packet"},
+    {"id": "O06", "case": "Observation budget exhaustion", "expected": "Distinguish preflight from committed output incomplete; no retry to erase committed state"},
+    {"id": "O07", "case": "Retention and absent history", "expected": "Score/compact/audit accounting unchanged; None observation plan is no history, not a NAV path"},
+    {"id": "O08", "case": "Independent source join", "expected": "Actual fills reconcile permitted prefix/limits/age/shared depth; missing joins not guessed from money"}
+  ],
+  "ledger_cases": [
+    {"id": "L01", "case": "Principal and fee same bucket", "expected": "Accept legitimate ordered quote/base/quote postings with exact costs, not unique op/currency/bucket"},
+    {"id": "L02", "case": "Duplicate debit or fee", "expected": "Reject via before-after continuity and independent cost/multiplicity; do not silently deduplicate"},
+    {"id": "L03", "case": "Corrupt clock/identity/terminal counts", "expected": "Reject without weakening other cold accounting joins"}
+  ],
+  "arithmetic_oracles": {
+    "funded_inventory": {"cash": 500, "base": 5, "fx": 100, "valid_nav": 1000, "revoked_nav": null},
+    "cash_only": {"cash": 1000, "base": 0, "fx": null, "valid_nav": 1000},
+    "fee_postings": {
+      "opening_quote_count": 100000,
+      "quote_quantum": "0.01",
+      "base_lots": 1,
+      "price_quote": 100,
+      "fee_rate": "0.0004",
+      "principal_count": 10000,
+      "fee_count": 4,
+      "postings": [
+        {"operation": 123, "currency": 0, "bucket": 0, "before": 100000, "after": 90000},
+        {"operation": 123, "currency": 1, "bucket": 0, "before": 0, "after": 1},
+        {"operation": 123, "currency": 0, "bucket": 0, "before": 90000, "after": 89996}
+      ],
+      "final_quote_count": 89996,
+      "final_base_count": 1
+    },
+    "byte_limits": {
+      "max_packet_bytes": 4194304,
+      "max_header_bytes": 262144,
+      "max_arrays": 256,
+      "reserve_bytes": 9175040,
+      "retained_levels_generic_cap": 65536,
+      "bytes_per_depth_row": 66,
+      "generic_depth_bytes": 4325376,
+      "actual_case_output_bytes": null,
+      "full_bound_status": "HOLD_OUTPUT_BOUND"
+    }
+  }
+}

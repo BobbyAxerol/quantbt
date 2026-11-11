@@ -1,6 +1,15 @@
 # Build And Test Cleanup
 
-Latest Q121-16.5 single normalized-read successor:
+Latest Q121-16.5 FX/output cold-design exit:
+[Metadata-only exit](maintenance/Q121_16_5_FX_OUTPUT_DESIGN_CLEANUP.md) records
+no scratch, payload opens/decode, native/account/build/HTTP or deletion. One
+metadata worker exited, read-only reviewer closed.29source/metadata pins and
+design arithmeticPASS;28future native/ledger cases remainNOT_RUN. Newmetadata
+cap256KiB/phase nonraw96MiB, no oldcapraise. All oldpayloads/FAILs/source/
+artifacts/envs preserved; no fresh encoded-payload integrity certificate or
+reclaimedspaceclaim. Six descriptors and full-output guard remainHELD.
+
+Previous Q121-16.5 single normalized-read successor:
 [Host cleanup](maintenance/Q121_16_5_NORMALIZED_READ_CLEANUP.md) checks166PIDs/
 5168protectedfiles,0busy/mismatch. Only empty registered05scratch removed,
 observedfree+4096B; all parsed checkpoints/descriptors/oldFAILs/source/data/

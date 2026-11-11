@@ -2,7 +2,25 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Current result - Q121-16.5 one normalized read PASS, six source cases HELD:**
+**Current result - Q121-16.5 cold FX/output design complete, implementation NOT_RUN:**
+[Design](../docs/upgrades/q121-16-5/FX_INVALIDATION_AND_OUTPUT_DESIGN.md),
+[report](../docs/upgrades/q121-16-5/FX_OUTPUT_DESIGN_REPORT.md),
+[facts](../docs/upgrades/q121-16-5/fx_output_design_result.json) and
+[metadata exit](../docs/maintenance/Q121_16_5_FX_OUTPUT_DESIGN_CLEANUP.md).
+Explicit opt-inFXinvalidation through existing carry/envelope; tombstone/clock/
+cause/retry/rollback and missingFX/NAVmask rules specified, no0price or money/
+risk change. Full-output certificate must cover all getters/bytes/failures;
+400accessiblelevels does not cap retained audit rows. Generic65536*66Bdepth
+alone can exceed4MiB, not measuredW0/W1oversize. Current outputboundHOLD and
+six source descriptorsHELD unchanged. Cold oracle unique(op,currency,bucket)
+rule conflicts with legitimate separate principal/fee postings; design repair
+uses ordered continuity/independent costs.62operation depth staging and source/
+liquidity proof gaps recorded. Metadata/oraclearithmeticPASS0.034723s/19562496B,
+29pins;28futureFX/output/ledgercases PLANNED_NOT_RUN, not nativePASS. No payload
+open/decode, runtime/Rust/API change, native/account/build/HTTP or scratch.
+Next implementation requires approval; phaseOPEN, no16.6/CI/push/release.
+
+**Previous result - Q121-16.5 one normalized read PASS, six source cases HELD:**
 [Report](../docs/upgrades/q121-16-5/NORMALIZED_READ_EXECUTION_REPORT.md),
 [facts](../docs/upgrades/q121-16-5/normalized_read_execution_result.json) and
 [cleanup](../docs/maintenance/Q121_16_5_NORMALIZED_READ_CLEANUP.md): owner-approved
@@ -43560,7 +43578,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
 | [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | CLOSED_BOUNDED_CURRENT_CAPABILITY_WITH_OWNER_ACCEPTED_LIMITS / NOT_FULL_GUIDE_PASS / 16.6_AND_16.8_DEPENDENCIES_RETAINED |
-| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | NORMALIZED_READ_PASS / SIX_SOURCE_CASES_HELD / NATIVE_REPLAY_NOT_RUN |
+| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | FX_OUTPUT_DESIGN_COMPLETE / IMPLEMENTATION_NOT_RUN / SIX_SOURCE_CASES_HELD |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
 | [Q121-16.8](#q121-16-8) |16-W01..W06 | Final-source artifacts, applicable coverage, separately authorized remote gate and handoff | PROPOSED_NOT_STARTED |
@@ -45918,7 +45936,19 @@ admission precedes finance; no full-phase PASS or16.5/CI/publication activation.
 <a id="q121-16-5"></a>
 #### Phase Q121-16.5 - Observed Liquidity, Parent/Package Coverage And Calibratable Costs
 
-**Current approved implementation result:**
+**Current approved cold-design result:**
+[contract](../docs/upgrades/q121-16-5/FX_INVALIDATION_AND_OUTPUT_DESIGN.md),
+[closeout](../docs/upgrades/q121-16-5/FX_OUTPUT_DESIGN_REPORT.md) and
+[metadata facts](../docs/upgrades/q121-16-5/fx_output_design_result.json):
+versionedFXinvalidation/complete-output obligations and cold-oracle repairs
+specified only; no production/Rust/request/API changes.28futurecases registered,
+native/runtime testsNOT_RUN; metadata/arithmetic29pinsPASS. Actual outputsize
+unknown, not inferred from400levels or scheduler estimate. Six descriptorsHELD,
+no decode/payloadopen/native/account/build/HTTP; no scratch/deletion. Separate
+approval precedes source implementation, derived checkpoint read and then
+build/native qualification/pilot. Existing budget/debit and allFAILs unchanged.
+
+**Previous approved execution result:**
 [single-read report](../docs/upgrades/q121-16-5/NORMALIZED_READ_EXECUTION_REPORT.md)
 and [machine result](../docs/upgrades/q121-16-5/normalized_read_execution_result.json):
 one owner-approved normalized preparationPASS in35.887194s, W0/W1exactrows/
@@ -45979,7 +46009,7 @@ The failed decode and wrapper failures remain unchanged; exact-text recovery
 and raw-prefix byte comparison do not create replay admission. Charged
 decompression 1,765,380,253 bytes <2 GiB; original 224 MiB download, 512 MiB
 raw+scratch, 32 MiB evidence and clock/resource caps remain unchanged.
-**Status:** NORMALIZED_READ_PASS / SIX_SOURCE_CASES_HELD / NATIVE_REPLAY_NOT_RUN.
+**Status:** FX_OUTPUT_DESIGN_COMPLETE / IMPLEMENTATION_NOT_RUN / SIX_SOURCE_CASES_HELD.
 **Previous completed successor:** owner-approved
 [source/trace admission](../docs/upgrades/q121-16-5/SOURCE_TRACE_ADMISSION.md);
 bounded7GET/130,018bytes resolve official parameter/module schema and actual
@@ -46062,6 +46092,44 @@ firm RFQ/native-spread or venue PM needs its own evidence, not an alias of this 
 actual source windows, model parameters, uncertainty, source/native pins and cleanup.
 **Commit Boundary / Rollback:** separate policy correctness fixes from any
 approved calibration/performance change; retain explicit model/profile versions.
+
+**Cold FX/Output Design Journal (approved design only, November2026):**
+- Read phase/guide08..11/data6/12, execution/strategy/WFO ownership and cleanup
+  rules. One independent read-only output/emitter reviewer closed. Source/text
+  and existing plain JSON only; no payload/gzip/ZIP/blob/checkpoint opens,
+  QuantBT/native import, account, financial test, network/build or scratch.
+- Proposed feature financial_fx_invalidation_v1 via existingCarryEvent/envelope:
+  explicit missingFX/tombstone, source authority and closed-group/boundary
+  cause, available/received rights, identical-retry/conflict/rollback; oldquote
+  cannot resurrect. Keep raw money/risk/fees and valid masks; cash-only zero
+  buckets differ from offsetting debt. Legacy positive-only behavior unchanged.
+  Current compiled wheel/request is not activated by a design receipt.
+- Output certificate binds request/artifact/schema/roster/emitter and encoding/
+  header/error/alias multiplicity.400accessiblelevels != retainedrows;
+  65536*66=4325376Bpossiblegenericdepth alone>4MiB. ActualcasesizeUNKNOWN,
+  not an observed oversize. Existing heuristic eventbound and packet supplied
+  integers do not prove full pre-mutation output. Arbitrary exception/getter
+  completeness and post-commit observation overflow remain explicit limits.
+- Static review finds cold ledger uniqueness(op,currency,bucket) rejects valid
+  separate quote principal/fee within one op. Exact example quote100000counts,
+  principal10000/fee4 ->89996,base1; ordered continuity plus independent costs
+  must replace that rule, not loosen arithmetic. Current62operation depth
+  staging (release+<=61fills) and source/liquidity validation omission need
+  targeted preflight/acceptance, no truncation/capraise or newaccount now.
+- Single metadata verifierPASS0.034722738s, selfRSS19562496B,29source/metadata
+  pins.17FX+8output+3ledger=28futurecasesPLANNED_NOT_RUN, not28runtimePASS.
+  Prior556.990146/600s and1806944841Bdebit unchanged. Sourcepayload hashes
+  reused from existing receipt, not freshly read/certified; strictadmission0/6,
+  sixHELDand nativeNOT_RUN unchanged. Source/build/runtime tests need approval.
+- Compact design inventory<=256KiB/phase nonraw<=96MiB, scratchnone, no
+  removal/reclaimedspaceclaim. Metadata exit and current pointers retain old
+  read/synthetic/FAIL/registration receipts. Future two derivedcheckpoints total
+  12367908B can avoid source reread but decoding them is not granted here.
+  [Design](../docs/upgrades/q121-16-5/FX_INVALIDATION_AND_OUTPUT_DESIGN.md),
+  [report](../docs/upgrades/q121-16-5/FX_OUTPUT_DESIGN_REPORT.md),
+  [facts](../docs/upgrades/q121-16-5/fx_output_design_result.json) and
+  [exit](../docs/maintenance/Q121_16_5_FX_OUTPUT_DESIGN_CLEANUP.md).
+  Next source implementation/pure tests are separate; no16.6/CI/push/release.
 
 **Single Normalized-Read Journal (owner activation, November2026):**
 - Re-read phase/linked09A-I, data6/12, shared architecture and cleanup contracts.

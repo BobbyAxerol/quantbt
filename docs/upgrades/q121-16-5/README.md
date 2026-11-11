@@ -1,6 +1,20 @@
 # Q121-16.5 Current Evidence
 
-**Current single normalized-read result:**
+**Current cold-design result:**
+[contract](FX_INVALIDATION_AND_OUTPUT_DESIGN.md),
+[report](FX_OUTPUT_DESIGN_REPORT.md),
+[metadata facts](fx_output_design_result.json),
+[planned witnesses](fx_output_design_cases.json) and
+[metadata exit](../../maintenance/Q121_16_5_FX_OUTPUT_DESIGN_CLEANUP.md).
+FXinvalidation capability/tombstone/clocks and full-output certificate specified;
+no feature implementation/activation or runtime/Rust/API change. Cold ledger
+continuity repair, retained-depth/output and62operation stage limits recorded.
+Metadata/arithmeticPASS;28futurecases NOT_RUN, not a native qualification.
+Actual case outputbytes remainUNKNOWN; no capraise. Six source cases stillHELD.
+No payload opens/decodes/native/account/build/HTTP; scratchnone, evidence intact.
+Next source implementation/pure tests require approval; no16.6/CI/release.
+
+**Previous single normalized-read result:**
 [report](NORMALIZED_READ_EXECUTION_REPORT.md),
 [facts](normalized_read_execution_result.json),
 [admission](NORMALIZED_READ_EXECUTION_ADMISSION.md) and
