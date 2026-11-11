@@ -1,6 +1,15 @@
 # Q121-16.5 Current Evidence
 
-**Current:** [one-day source report](ONE_DAY_SOURCE_REPORT.md),
+**Current contract qualification:** [row-order report](ROW_ORDER_REPORT.md),
+[frozen semantics](ROW_ORDER_CONTRACT.md), [machine result](row_order_result.json)
+and [terminal custody](row_order_terminal.json). 47 pure tests PASS;
+existing source metadata reconciled without archive decode or native execution.
+Bootstrap wait, closed timestamp groups, explicit modeled availability,
+staleness/gap guards and depth limits are defined. This is not a native profile
+activation: strict replay admission remains0/6; Q121-16.5 remains OPEN.
+See [host cleanup](../../maintenance/Q121_16_5_ROW_ORDER_CLEANUP.md).
+
+**Previous source qualification:** [one-day source report](ONE_DAY_SOURCE_REPORT.md),
 [machine facts](one_day_source_result.json),
 [terminal custody](one_day_source_terminal.json) and
 [host cleanup](../../maintenance/Q121_16_5_ONE_DAY_SOURCE_CLEANUP.md).
@@ -15,9 +24,11 @@ repeat HTTP or book-state processing. Protected raw data remain; only the
 registered inactive scratch was removed. No native/account/pilot, 16.6, CI,
 push or release. Q121-16.5 remains OPEN.
 
-Next approval should resolve the source-profile limits, not bulk-download the
-same unsequenced format. Native parent/package synthetic conformance has its
-own admission, independent of observed-source calibration claims.
+The source-profile contract/pure-gate recommendation was approved and executed
+above; its remaining limits still apply. Next approval concerns bounded native
+pilot admission with explicit rules/freshness/consumption and task budgets,
+not bulk-downloads of the same unsequenced format. Synthetic parent/package
+conformance retains its own admission, independent of calibration claims.
 
 **Previous:** [source/trace report](SOURCE_TRACE_REPORT.md),
 [machine result](source_trace_result.json),

@@ -2,7 +2,21 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Current result - Q121-16.5 bounded one-day source validation complete:**
+**Current result - Q121-16.5 limited archive row-order contract/pure gates:**
+[Frozen contract](../docs/upgrades/q121-16-5/ROW_ORDER_CONTRACT.md) and
+[report](../docs/upgrades/q121-16-5/ROW_ORDER_REPORT.md):47 unique pure tests
+PASS; existing metadata readback PASS, no archive reconstruction/decode.
+Source ordinals remain distinct from exchange sequence; bootstrap waits
+without backdating, timestamp groups close atomically, modeled event-time
+availability keeps receive null, and stale/gap/depth gates are explicit.
+Six draft review findings were fixed before the sole sealed test run.
+Guarded commands6.257789s, peak sampled owned RSS60,116,992B. One worker,
+RSS512MiB/scratch32MiB/new evidence4MiB/combined32MiB and reserve5GiB+512MiB;
+cleanup is recorded separately. No new HTTP, native/account/pilot, build,
+optimizer, CI/push/release or16.6. Strict replay admission remains0/6; this
+is declared-model source qualification, not native execution or phasePASS.
+
+**Previous result - Q121-16.5 bounded one-day source validation complete:**
 [Report](../docs/upgrades/q121-16-5/ONE_DAY_SOURCE_REPORT.md) and
 [machine facts](../docs/upgrades/q121-16-5/one_day_source_result.json) bind the
 approved three-object acquisition: 192,098,712 bytes, 527.374 seconds, full
@@ -43486,7 +43500,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
 | [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | CLOSED_BOUNDED_CURRENT_CAPABILITY_WITH_OWNER_ACCEPTED_LIMITS / NOT_FULL_GUIDE_PASS / 16.6_AND_16.8_DEPENDENCIES_RETAINED |
-| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | ONE_DAY_SOURCE_VALIDATION_COMPLETE_WITH_BLOCKERS / 41_PURE_TESTS_PASS / REPLAY_AND_PILOT_NOT_ADMITTED |
+| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | ROW_ORDER_CONTRACT_47_PURE_TESTS_PASS / SOURCE_METADATA_RECONCILED / NATIVE_REPLAY_NOT_RUN |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
 | [Q121-16.8](#q121-16-8) |16-W01..W06 | Final-source artifacts, applicable coverage, separately authorized remote gate and handoff | PROPOSED_NOT_STARTED |
@@ -45844,6 +45858,15 @@ admission precedes finance; no full-phase PASS or16.5/CI/publication activation.
 <a id="q121-16-5"></a>
 #### Phase Q121-16.5 - Observed Liquidity, Parent/Package Coverage And Calibratable Costs
 
+**Current successor completed:** owner-approved limited
+[row-order/bootstrap/clock contract](../docs/upgrades/q121-16-5/ROW_ORDER_CONTRACT.md)
+and47 pure gates PASS, plus existing-metadata reconciliation without replay.
+[Report](../docs/upgrades/q121-16-5/ROW_ORDER_REPORT.md) and
+[machine facts](../docs/upgrades/q121-16-5/row_order_result.json) retain the
+distinction between a declared row-order model and unproved source continuity.
+Midnight3ms wait/noon derived-prefix lineage preserved. No native pilot, new
+download/decompression, account/build or16.6; strict source admission stays0/6.
+
 **Completed one-day source validation:** owner-approved
 [scope/budgets](../docs/upgrades/q121-16-5/ONE_DAY_ACQUISITION_ADMISSION.md),
 [exact URLs](../docs/upgrades/q121-16-5/one_day_acquisition_plan.json) and
@@ -45854,7 +45877,7 @@ The failed decode and wrapper failures remain unchanged; exact-text recovery
 and raw-prefix byte comparison do not create replay admission. Charged
 decompression 1,765,380,253 bytes <2 GiB; original 224 MiB download, 512 MiB
 raw+scratch, 32 MiB evidence and clock/resource caps remain unchanged.
-**Status:** ONE_DAY_SOURCE_VALIDATION_COMPLETE_WITH_BLOCKERS / 41_PURE_TESTS_PASS / REPLAY_AND_PILOT_NOT_ADMITTED.
+**Status:** ROW_ORDER_CONTRACT_47_PURE_TESTS_PASS / SOURCE_METADATA_RECONCILED / NATIVE_REPLAY_NOT_RUN.
 **Previous completed successor:** owner-approved
 [source/trace admission](../docs/upgrades/q121-16-5/SOURCE_TRACE_ADMISSION.md);
 bounded7GET/130,018bytes resolve official parameter/module schema and actual
@@ -46074,6 +46097,37 @@ approved calibration/performance change; retain explicit model/profile versions.
   CI/push or release. Review a scoped row-order profile versus independently
   sequenced data before further acquisition/replay; parent/package synthetic
   proofs retain separate admission and are not blocked by this source choice.
+
+**Executed Limited Row-Order Contract Journal (11 November 2026, UTC):**
+- Owner approves [contract/pure gates](../docs/upgrades/q121-16-5/ROW_ORDER_CONTRACT.md)
+  only, not a native execution profile. Read guide08/09/10/11,37.4/37.5 and
+  companion6/9; preserve independent parent/package admission and all old
+  source/financial/empirical limitations. Existing public endpoints unchanged.
+-47 unique methods PASS, no failure/error/skip/core/native import. Synthetic
+  goldens cover exact levels/quantities, snapshot replacement, midnight wait,
+  prefix/cutoff identity, group/chunk closure, cursor gaps, stale/reset bounds,
+  truncated depth, immutable copies and isolated scenario ownership. Native
+  fee/risk/matching/liquidity depletion and task/fill counts are NOT_RUN.
+- A read-only review catches six initial draft issues; before seal, add exact
+  executable inventory checks, poison overflow, widen audit denials, retain
+  exclusive watermarks, reject internal group gaps and stop trade selection at
+  the first future row. Negative assertions PASS; reviewer closed. No failing
+  historical receipt is changed and no source/test edit occurs during execution.
+- Source entry binds4,955paths and exact47-test roster. Guarded tests3.260310s,
+  readback2.997479s, peak sampled owned RSS60,116,992bytes; conservative60s
+  metadata/cleanup allowance keeps total<600s. One worker/thread; no matched
+  engine performance claim. Actual thresholds for observed pilot NOT_SELECTED.
+- Readback uses existing JSON metadata only: opening wait3ms; noon original
+  snapshot11:45:00.002, tail11:59:59.962,2,289,030prefixrows. Closing witnesses
+  excluded; no book-state replay/new prefix digest/decompression/HTTP. Both
+  cells remain conditional/not-admitted; all6strict admissions remain absent.
+- [Host cleanup](../docs/maintenance/Q121_16_5_ROW_ORDER_CLEANUP.md) and
+  [terminal custody](../docs/upgrades/q121-16-5/row_order_terminal.json) retain
+  raw/failures and remove registered inactive row-order scratch only. Old
+  README pointer bytes preserved separately; no runtime/source exemption.
+  Owner plan hunk stays unstaged. PhaseOPEN, no16.6/CI/push/release. Next is
+  separate native-pilot admission with freshness/rules/consumption/task budget,
+  not more downloads of the same unsequenced format or automatic execution.
 
 <a id="q121-16-6"></a>
 #### Phase Q121-16.6 - APF Real Archives, Marginal Economics And Researcher Output Acceptance
