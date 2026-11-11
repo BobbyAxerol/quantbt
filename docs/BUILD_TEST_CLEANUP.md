@@ -7,7 +7,17 @@ failed runs. It is not a financial, empirical, remote or release certificate.
 The [unified plan](../upgrade/implement.md#mandatory-buildtest-cleanup-gate) and
 [workspace rules](../AGENTS.md#build-and-test-cleanup) govern this procedure.
 
-Latest Q121-16.4 committed-dispatch recovery/three-pilot continuation:
+Latest Q121-16.4 U07fee-baseline pure successor:
+[Host cleanup](maintenance/Q121_16_4_U07_FEE_BASELINE_SUCCESSOR_CLEANUP.md)
+checks151PIDs/1262source pins/3283historical files/23current evidence files,
+0busy/mismatch; removes only two registered pure scratch roots, observedfree
++5279744B.306purePASS/13seals; initial305testPASS/wrapperFAIL retained with
+original additive source.62financial intents unchanged, zero native imports/
+accounts/staging/builds. Combinedretained1769472B/phase120311808B at capture,
+cumulative214.025973/1200s includes prior/failure/coldmetadata costs. Input
+qualification is not U07native acceptance; separate pilot admission/no16.5.
+
+Previous Q121-16.4 committed-dispatch recovery/three-pilot continuation:
 [Host cleanup](maintenance/Q121_16_4_U04_U07_COMMITTED_RECOVERY_CLEANUP.md)
 checks160PIDs/1258source pins/3206historical files/63current evidence files,
 0busy/mismatch; removes only native-03scratch,free+7675904B.240pure/U04cold/
