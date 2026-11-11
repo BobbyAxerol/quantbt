@@ -123,6 +123,14 @@ impl CarrySessionV1 {
         {
             return invalid("risk update requires current fixed-state contract");
         }
+        let mut qualified = (self.fx_invalidation_enabled && !self.fx_validity.is_empty())
+            .then(|| request.clone());
+        if let Some(request) = &mut qualified {
+            super::super::super::fx::apply_authoritative_fx(
+                &self.frame, &mut request.frame, event.available_at,
+            )?;
+        }
+        let request = qualified.as_ref().unwrap_or(request);
         assess_risk_v1(&self.account, request, &self.liquidity_ladder()?)?;
         let order = self
             .order_execution
@@ -261,6 +269,14 @@ impl CarrySessionV1 {
                             source.available_at,
                         )?;
                     }
+                    if self.fx_invalidation_enabled && !self.package_client_fx_versions.is_empty() {
+                        let display = order.package_client_display_frame.as_ref().ok_or(
+                            FinancialErrorV1::InvalidInput("missing received FX authority"),
+                        )?;
+                        super::super::super::fx::apply_authoritative_fx(
+                            display, &mut r.frame, _event.received_at,
+                        )?;
+                    }
                     order.package_client_frame = Some(r.frame.clone());
                     order.package_client_risk = Some(Box::new(r));
                     order.package_client_risk_revision = revision;
@@ -284,6 +300,14 @@ impl CarrySessionV1 {
             }
             _ => {
                 if let Some(delta) = order.package_frames.get(&source_id) {
+                    let mut delta = delta.clone();
+                    let mut versions = self.package_client_fx_versions.clone();
+                    if self.fx_invalidation_enabled {
+                        let version = *self.package_frame_versions.get(&source_id).ok_or(
+                            FinancialErrorV1::InvalidInput("missing FX feedback source vintage"),
+                        )?;
+                        super::super::super::fx::retain_received_fx(&mut delta.fx, &mut versions, version);
+                    }
                     let mut display = order.package_client_display_frame.clone().ok_or(
                         FinancialErrorV1::InvalidInput("missing received display frame"),
                     )?;
@@ -297,6 +321,7 @@ impl CarrySessionV1 {
                     if let Some(request) = &mut order.package_client_risk {
                         request.frame = risk;
                     }
+                    self.package_client_fx_versions = versions;
                 }
             }
         }
@@ -314,6 +339,7 @@ impl CarrySessionV1 {
         if order.packages.is_empty() {
             return Ok(());
         }
+        let version = self.package_frame_version.checked_add(1).ok_or(FinancialErrorV1::Overflow)?;
         let at = event.available_at;
         let mut frame = order
             .risk
@@ -366,6 +392,10 @@ impl CarrySessionV1 {
             .package_timers
             .extend(ids.into_iter().map(|id| (id, at)));
         self.observe_package_physical(at)?;
+        if self.fx_invalidation_enabled {
+            self.package_frame_version = version;
+            self.package_frame_versions.insert(event.event_id, version);
+        }
         Ok(())
     }
     pub(in crate::account::carry) fn package_frame_delta(

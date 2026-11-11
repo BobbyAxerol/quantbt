@@ -7,6 +7,7 @@ use std::collections::BTreeMap;
 
 pub const CARRY_SCHEMA_V1: u32 = 1;
 pub const FUNDING_ENTITLEMENT_HISTORY_SCHEMA_V1: u32 = 1;
+pub const FINANCIAL_FX_INVALIDATION_SCHEMA_V1: u32 = 1;
 pub const CARRY_OPERATION_BASE: u64 = 1 << 62;
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -147,11 +148,53 @@ pub enum CarryActionV1 {
         value: f64,
         maximum_age_ns: i64,
     },
+    FxInvalidation {
+        asset: CurrencyId,
+        reason: FxInvalidationReasonV1,
+    },
     MarkObservation {
         instrument: InstrumentId,
         value: f64,
         maximum_age_ns: i64,
     },
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum FxInvalidationReasonV1 {
+    Unavailable = 1,
+    Stale = 2,
+    SourceGap = 3,
+    Conflict = 4,
+    Revoked = 5,
+}
+
+impl TryFrom<i64> for FxInvalidationReasonV1 {
+    type Error = FinancialErrorV1;
+    fn try_from(value: i64) -> FinancialResult<Self> {
+        match value {
+            1 => Ok(Self::Unavailable),
+            2 => Ok(Self::Stale),
+            3 => Ok(Self::SourceGap),
+            4 => Ok(Self::Conflict),
+            5 => Ok(Self::Revoked),
+            _ => Err(FinancialErrorV1::InvalidInput("FX invalidation reason")),
+        }
+    }
+}
+
+/// Persistent source authority, including when the numeric FX is absent.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct FxValidityV1 {
+    pub asset: CurrencyId,
+    pub event_id: u64,
+    pub source_id: u64,
+    pub source_sequence: u64,
+    pub economic_at: i64,
+    pub available_at: i64,
+    pub received_at: i64,
+    pub revision: u32,
+    pub invalid_reason: Option<FxInvalidationReasonV1>,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -255,6 +298,7 @@ pub struct CarryTraceV1 {
 }
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct CarryReportV1 {
+    pub fx_validity: Vec<FxValidityV1>,
     pub order_execution: Option<crate::orders::execution_v1::OrderExecutionOutputV1>,
     pub product_trace: Vec<crate::account::products::ProductTraceV1>,
     pub product_state: crate::account::products::ProductStateV1,

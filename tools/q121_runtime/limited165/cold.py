@@ -70,6 +70,8 @@ def validate_spot(packet, *, units: SpotUnits, expected_orders):
     NAV valuation, source freshness or per-price depletion certification is
     implied. Report-to-ledger amounts are joined by economic/available clocks;
     native account-report operation IDs bind their subset of the full journal.
+    Within each clock, fill report order binds distinct posting operations and
+    their principal/base/fee posting ordinals, not just their net cash change.
     """
     _need(isinstance(packet, ColdPacket), "read and hash-check the packet first")
     result, u = packet.result, units
@@ -142,6 +144,7 @@ def validate_spot(packet, *, units: SpotUnits, expected_orders):
         fees[rid] = count
     filled = {oid: 0 for oid in wanted}
     by_clock, fill_ids, rejections, totals, last_quantities = {}, set(), 0, [0, 0, 0], {}
+    fill_postings = {}
     for i, row in enumerate(reports):
         rid, oid, task, cid, revision, _ = row
         _need(oid in wanted and cid in commands and all(a["report_ids_valid"][i][:5]), "masked/orphan report identity")
@@ -166,6 +169,10 @@ def validate_spot(packet, *, units: SpotUnits, expected_orders):
             fee = _exact_count(Fraction(principal) * rate, "fee")
             _need((rid in fees and fees[rid] == fee) or (fee == 0 and rid not in fees),
                   "missing/incorrect actual fee row")
+            postings = [(u.quote_currency, 0, -principal), (u.base_currency, 0, base)]
+            if fee:
+                postings.append((u.quote_currency, 0, -fee))
+            fill_postings.setdefault(clock[:2], []).append(postings)
             fill_ids.add(rid)
             filled[oid] += delta
             change = by_clock.setdefault(clock[:2], [0, 0])
@@ -200,7 +207,7 @@ def validate_spot(packet, *, units: SpotUnits, expected_orders):
               and leaves == accepted - actual and working == pending == 0
               and (code[5] != 0 or accepted == actual == original)
               and last_quantities[oid] == (accepted, actual, working, remainder, gross), "terminal order/report conservation mismatch")
-    _audit_ledger(n, o, a, u, by_clock, totals)
+    _audit_ledger(n, o, a, u, by_clock, totals, fill_postings)
     actual = packet.manifest["provenance"]["kind"] == "actual_native"
     _need(not actual or (type(packet.manifest["native_class"]) is str
                         and packet.manifest["native_class"].startswith("_quantbt_native.")), "missing native capture identity")
@@ -212,7 +219,7 @@ def validate_spot(packet, *, units: SpotUnits, expected_orders):
                 source_and_liquidity_validation="NOT_PERFORMED")
 
 
-def _audit_ledger(n, o, a, u, by_clock, totals):
+def _audit_ledger(n, o, a, u, by_clock, totals, fill_postings):
     keys, counts = _rows(n, "balance_keys", 2, "uint32"), _rows(n, "balance_counts", 7)
     _need(len(keys) == len(counts) == 2 and set(keys) == {(u.account_id, u.quote_currency), (u.account_id, u.base_currency)},
           "both explicit terminal currency balances required")
@@ -220,7 +227,8 @@ def _audit_ledger(n, o, a, u, by_clock, totals):
               u.base_currency: [u.opening_base_counts, 0, 0, 0, 0, 0, 0]}
     meta, values = _rows(n, "posting_metadata", 7), _rows(n, "posting_counts", 2)
     _need(len(meta) == len(values) == _get(n, "posting_count") == _get(n, "audit_posting_rows"), "ledger row/counter mismatch")
-    changes, operations, seen = {}, {}, set()
+    changes, operations, operation_postings = {}, {}, {}
+    previous_op = None
     for row, (before, after) in zip(meta, values, strict=True):
         op, source, economic, available, account, currency, bucket = row
         # Order metadata::order_operation and execution_v1::financial::fill_operation
@@ -228,15 +236,34 @@ def _audit_ledger(n, o, a, u, by_clock, totals):
         _need(op >= 0 and source == op and account == u.account_id and currency in wallet
               and 0 <= bucket < 7 and 0 <= economic <= available <= u.horizon_ns,
               "ledger identity/clock/bucket mismatch")
-        _need((op, currency, bucket) not in seen and wallet[currency][bucket] == before
-              and min(before, after) >= 0, "ledger duplicate/before-count continuity mismatch")
-        seen.add((op, currency, bucket))
+        _need(wallet[currency][bucket] == before and min(before, after) >= 0,
+              "ledger before-count continuity mismatch")
+        _need(op not in operations or op == previous_op, "noncontiguous ledger operation")
         _need(op not in operations or operations[op] == (economic, available), "operation clocks mismatch")
         operations[op] = (economic, available)
+        previous_op = op
+        operation_postings.setdefault(op, []).append((currency, bucket, after - before))
         wallet[currency][bucket] = after
         _need(bucket < 2 or before == after == 0, "unrequested debt/lock/claim mutation")
         change = changes.setdefault((economic, available), [0, 0])
         change[currency == u.base_currency] += after - before
+    matched = {}
+    for op, postings in operation_postings.items():
+        # Native buy-only reservations move quote between available/reserved;
+        # they cannot absorb a principal, base credit or fee posting.
+        if len(postings) == 2:
+            (currency, bucket, delta), (other_currency, other_bucket, other_delta) = postings
+            if (currency == other_currency == u.quote_currency and delta < 0
+                    and other_delta == -delta and (bucket, other_bucket) in ((0, 1), (1, 0))):
+                continue
+        clock = operations[op]
+        ordinal = matched.get(clock, 0)
+        expected = fill_postings.get(clock, [])
+        _need(ordinal < len(expected) and postings == expected[ordinal],
+              "ledger per-operation principal/base/fee amount/order/multiplicity mismatch")
+        matched[clock] = ordinal + 1
+    _need(all(matched.get(clock, 0) == len(expected) for clock, expected in fill_postings.items()),
+          "ledger fill operation multiplicity mismatch")
     changes = {k: v for k, v in changes.items() if any(v)}
     _need(changes == by_clock, "actual ledger and fill principal/base/fee conservation mismatch")
     terminal = {currency: tuple(wallet[currency]) for currency in wallet}

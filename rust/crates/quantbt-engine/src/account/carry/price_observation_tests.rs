@@ -1,5 +1,7 @@
 //! Differential oracle: force the original cloned lifecycle path, with no
 //! production switch and no second implementation of price economics.
+#[path = "fx_invalidation_tests.rs"]
+mod fx_invalidation_tests;
 use super::*;
 use crate::account::products::{ProductClaimV1, ProductKindV1, ProductProfileV1};
 use quantbt_domain::{

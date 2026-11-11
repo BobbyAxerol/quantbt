@@ -73,8 +73,9 @@ def output():
                 valuation_issues=["base FX unavailable"], order_execution=order,
                 balance_keys=np.array([0, 0, 0, 1], dtype="uint32"),
                 balance_counts=np.array([798, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0], dtype="int64"),
-                posting_metadata=np.array([61, 61, 2, 2, 0, 0, 0, 61, 61, 2, 2, 0, 1, 0], dtype="int64"),
-                posting_counts=np.array([1000, 798, 0, 2], dtype="int64"), posting_count=2, audit_posting_rows=2,
+                posting_metadata=np.array([61, 61, 2, 2, 0, 0, 0, 61, 61, 2, 2, 0, 1, 0,
+                                           61, 61, 2, 2, 0, 0, 0], dtype="int64"),
+                posting_counts=np.array([1000, 800, 0, 2, 800, 798], dtype="int64"), posting_count=3, audit_posting_rows=3,
                 position_keys=np.array([], dtype="uint32"), reservation_metadata_u64=np.array([], dtype="uint64"))
     for name in ("position_lots", "position_posting_keys", "capital_flows", "transfer_claims", "reservation_resources"):
         setattr(native, name, np.array([], dtype="int64"))
@@ -125,7 +126,9 @@ def test_exact_zero_fee_controls_preserve_empty_fee_rows_without_fabrication(tmp
     result = output()
     for name in ("report_fee_report_ids", "report_fee_currencies", "report_fee_counts"):
         setattr(result.native.order_execution, name, getattr(result.native.order_execution, name)[:0])
-    result.native.posting_counts[1] = 800
+    result.native.posting_metadata = result.native.posting_metadata[:14]
+    result.native.posting_counts = result.native.posting_counts[:4]
+    result.native.posting_count = result.native.audit_posting_rows = 2
     result.native.balance_counts[0] = 800
     _, _, packet = seal(tmp_path, result)
     receipt = packets.validate_spot(packet, units=replace(UNITS, taker_fee="0"), expected_orders=EXPECTED)
@@ -342,7 +345,9 @@ def test_pre_admission_unknown_or_excessive_output_stays_held():
     assert packets.admit_output_bound()["status"] == "HOLD_OUTPUT_BOUND"
     bounds = dict(array_bytes=1024, array_count=40, archive_bytes=4096, expanded_archive_bytes=8192, encoded_bytes=8192,
                   header_bytes=8192, complete_schema=True, reserved_bytes=packets.RESERVE_BYTES)
-    assert packets.admit_output_bound(**bounds)["status"] == "OUTPUT_BOUND_ADMITTED"
+    declared = packets.admit_output_bound(**bounds)
+    assert declared["status"] == "HOLD_OUTPUT_BOUND"
+    assert declared["declared_integer_limits_fit"] and not declared["complete_output_bound"]
     for change in ({"complete_schema": False}, {"array_bytes": None}, {"array_bytes": packets.MAX_BYTES + 1},
                    {"array_count": 257}, {"expanded_archive_bytes": packets.MAX_BYTES + 1},
                    {"encoded_bytes": packets.MAX_BYTES + 1},

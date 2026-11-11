@@ -2,7 +2,20 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Current result - Q121-16.5 cold FX/output design complete, implementation NOT_RUN:**
+**Current result - Q121-16.5 FX/output source implemented, native NOT_RUN:**
+[Source admission](../docs/upgrades/q121-16-5/FX_OUTPUT_SOURCE_ADMISSION.md) and
+[source report](../docs/upgrades/q121-16-5/FX_OUTPUT_SOURCE_REPORT.md): explicit
+financial_fx_invalidation_v1 through the existing carry/envelope, typed missing
+FX/source authority and checkpoint/rollback source; cold principal/base/fee
+continuity fixed without deduplication. Certificate structures retain unknown
+actual emitter/error/getter bounds as HOLD; caller totals alone cannot admit
+native output. Pure successor393cases+9subtestsPASS; original harness failure
+kept. Rust source witnesses remain NOT_RUN, no compiled-wheel qualification.
+Six source descriptorsHELD; no retained decode/account/native/build/network,
+CI/push/release or16.6. Current source qualification/cleanup receipt is linked
+from the report; historical budgets, payloads and evidence remain unchanged.
+
+**Previous result - Q121-16.5 cold FX/output design complete, implementation NOT_RUN:**
 [Design](../docs/upgrades/q121-16-5/FX_INVALIDATION_AND_OUTPUT_DESIGN.md),
 [report](../docs/upgrades/q121-16-5/FX_OUTPUT_DESIGN_REPORT.md),
 [facts](../docs/upgrades/q121-16-5/fx_output_design_result.json) and
@@ -43578,7 +43591,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
 | [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | CLOSED_BOUNDED_CURRENT_CAPABILITY_WITH_OWNER_ACCEPTED_LIMITS / NOT_FULL_GUIDE_PASS / 16.6_AND_16.8_DEPENDENCIES_RETAINED |
-| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | FX_OUTPUT_DESIGN_COMPLETE / IMPLEMENTATION_NOT_RUN / SIX_SOURCE_CASES_HELD |
+| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | FX_OUTPUT_SOURCE_IMPLEMENTED / PURE_PASS / NATIVE_NOT_RUN / SIX_SOURCE_CASES_HELD |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
 | [Q121-16.8](#q121-16-8) |16-W01..W06 | Final-source artifacts, applicable coverage, separately authorized remote gate and handoff | PROPOSED_NOT_STARTED |
@@ -45936,7 +45949,20 @@ admission precedes finance; no full-phase PASS or16.5/CI/publication activation.
 <a id="q121-16-5"></a>
 #### Phase Q121-16.5 - Observed Liquidity, Parent/Package Coverage And Calibratable Costs
 
-**Current approved cold-design result:**
+**Current approved source/pure result:**
+[Admission](../docs/upgrades/q121-16-5/FX_OUTPUT_SOURCE_ADMISSION.md) and
+[report](../docs/upgrades/q121-16-5/FX_OUTPUT_SOURCE_REPORT.md): FX invalidation
+capability/ingress and Rust observation/tombstone, no-resurrection, share/cache/
+checkpoint source guards; delayed package feedback retains missing-FX authority.
+Cold oracle independently reconciles ordered principal/base/fee postings.
+Typed full-output structures separate actual proof from declared arithmetic;
+current native emitter is unregistered, actual output bounds stay UNKNOWN/HOLD.
+Pure successor393cases/9subtestsPASS, original guard-traversalFAIL preserved.
+Rust tests/build/native runtime NOT_RUN; source approval does not certify old
+wheel. Six source descriptorsHELD, no real payload decode/account/network or
+later phase; see source report for final pins, receipts and cleanup.
+
+**Previous approved cold-design result:**
 [contract](../docs/upgrades/q121-16-5/FX_INVALIDATION_AND_OUTPUT_DESIGN.md),
 [closeout](../docs/upgrades/q121-16-5/FX_OUTPUT_DESIGN_REPORT.md) and
 [metadata facts](../docs/upgrades/q121-16-5/fx_output_design_result.json):
@@ -46009,7 +46035,7 @@ The failed decode and wrapper failures remain unchanged; exact-text recovery
 and raw-prefix byte comparison do not create replay admission. Charged
 decompression 1,765,380,253 bytes <2 GiB; original 224 MiB download, 512 MiB
 raw+scratch, 32 MiB evidence and clock/resource caps remain unchanged.
-**Status:** FX_OUTPUT_DESIGN_COMPLETE / IMPLEMENTATION_NOT_RUN / SIX_SOURCE_CASES_HELD.
+**Status:** FX_OUTPUT_SOURCE_IMPLEMENTED / PURE_PASS / NATIVE_NOT_RUN / SIX_SOURCE_CASES_HELD.
 **Previous completed successor:** owner-approved
 [source/trace admission](../docs/upgrades/q121-16-5/SOURCE_TRACE_ADMISSION.md);
 bounded7GET/130,018bytes resolve official parameter/module schema and actual
@@ -46092,6 +46118,45 @@ firm RFQ/native-spread or venue PM needs its own evidence, not an alias of this 
 actual source windows, model parameters, uncertainty, source/native pins and cleanup.
 **Commit Boundary / Rollback:** separate policy correctness fixes from any
 approved calibration/performance change; retain explicit model/profile versions.
+
+**FX/Output Source Journal (owner source/pure approval, November2026):**
+- Re-read linked phase/guide08..11/data6/12, ownership and cleanup contracts.
+  Preserve121predecessor source files againstf357512; old design/read/FAILs and
+  six descriptors are historical, not rewritten. Owner's unrelated plan edit
+  remains outside this task. Three disjoint implementation delegates and one
+  read-only source reviewer; no native/build/read/finance grant inferred.
+- Python derives content-based FX capability and rejects malformed payload/
+  numeraire/unused fields before native mutation. Old reader lacks feature;
+  default API0.4/ABI0.5, positive-only requests, monetary/risk predicates and
+  quantities remain. Rust source clears toNone and retains source/revision
+  tombstone, including checkpoint ownership and atomic observation/feedback.
+- Source review caught share refresh and delayed/full package feedback hazards;
+  explicit share tombstones, received emission vintages (includingNone/no-op)
+  and authoritative native/client risk cross-rates close those source paths.
+  Reuse existing cross-rate law, never derive a second valuation/account engine.
+  Source tests are NOT_RUN until separate Rust/native qualification.
+- Cold ledger accepts legitimate separate principal and fee on the same bucket,
+  but exact before/after, operation/order/clock, amounts and multiplicity remain.
+  Tiny quote100000-principal10000-fee4=89996/base1 and corruptions covered in
+  synthetic pure cases. Source/liquidity acceptance still NOT_PERFORMED.
+- Complete-output declaration binds identity/schema/retention/getters/aliases/
+  codec/error/byte terms. Only a closed synthetic codec has conditional algebra;
+  actual source proof alwaysHOLD. Legacy supplied totals now report arithmetic
+  fit separately, never full output admission. No capraise/truncation/history
+  activation. ActualK/causes/density require separately approved derived read.
+- Initial source test command288PASS/101FAIL/9subtests retained: harness denied
+  directory traversal to allowed synthetic scratch. Successor resolvesdir_fd,
+  permits scoped directory traversal and keeps old payload files denied;
+  393cases/9subtestsPASS. Final source/pure receipts, operational budget/cleanup
+  and current source identities are in the source report. Rust/native source
+  is not represented as a compiled/runtimePASS. No16.6/CI/push/release.
+- Final source successor03 repeats393PASS/9subtests after the static-review
+  fixes;16Rustfunctions remainNOT_RUN. Threecommands43.120205/600s, finalwall
+  14.457956s/sampledRSS240611328B. Hostcleanup171PIDs/1164source/142evidence
+  pinsPASS, scratch0; only synthetic scratch removed, old data/FAILs/envs intact.
+  [Machine facts](../docs/upgrades/q121-16-5/fx_output_source_result.json) and
+  [cleanup](../docs/maintenance/Q121_16_5_FX_OUTPUT_SOURCE_CLEANUP.md) bind the
+  current source. No current-source native artifact exists yet; no phase exit.
 
 **Cold FX/Output Design Journal (approved design only, November2026):**
 - Read phase/guide08..11/data6/12, execution/strategy/WFO ownership and cleanup

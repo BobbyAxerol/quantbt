@@ -70,6 +70,8 @@ pub struct FinancialReplayOutputCore {
     #[pyo3(get)]
     pub carry_outstanding: Vec<String>,
     carry_trace: Vec<i64>,
+    fx_validity_metadata: Vec<i64>,
+    fx_validity_ids: Vec<u64>,
     carry_liquidity: Vec<i64>,
     pub(crate) product_trace_meta: Vec<i64>,
     pub(crate) product_trace_basis: Vec<f64>,
@@ -145,6 +147,8 @@ impl FinancialReplayOutputCore {
             transfer_claims: Vec::new(),
             carry_visited:0,carry_observations:0,carry_shortfalls:0,carry_rejected:0,carry_pending_events:0,
             lifecycle_status:"NOT_REQUESTED",carry_outstanding:Vec::new(),carry_trace:Vec::new(),carry_liquidity:Vec::new(),
+            fx_validity_metadata:Vec::new(),
+            fx_validity_ids:Vec::new(),
             product_trace_meta:vec![],product_trace_basis:vec![],product_claims:vec![],product_basis_keys:vec![],product_trade_basis:vec![],
             product_risk_meta:vec![],product_risk_values:vec![],product_risk_valid:vec![],product_scenario_ids:vec![],product_scenario_values:vec![],product_scenario_valid:vec![],product_status:vec![],
             product_risk_as_of:None,product_risk_event_id:None,product_risk_base_nav:None,
@@ -249,6 +253,15 @@ impl FinancialReplayOutputCore {
     }
 
     pub(crate) fn attach_carry(&mut self, report:CarryReportV1, ladder:Vec<LiquidityPointV1>) {
+        for row in &report.fx_validity {
+            self.fx_validity_ids.extend([u64::from(row.asset.0), row.event_id,
+                row.source_id, row.source_sequence]);
+            self.fx_validity_metadata.extend([
+                row.economic_at, row.available_at,
+                row.received_at, i64::from(row.revision),
+                row.invalid_reason.map_or(0, |reason| reason as i64),
+            ]);
+        }
         self.order_execution = report.order_execution.clone();
         self.attach_product(&report.product_state,&report.product_trace);
         self.carry_visited=report.visited;
@@ -281,6 +294,17 @@ impl FinancialReplayOutputCore {
     }
     #[getter]
     fn carry_trace<'py>(&self,py:Python<'py>)->Bound<'py,PyArray1<i64>> {readonly(py,self.carry_trace.clone())}
+    #[getter]
+    fn fx_validity_metadata<'py>(&self,py:Python<'py>)->Bound<'py,PyArray1<i64>> {readonly(py,self.fx_validity_metadata.clone())}
+    #[getter]
+    fn fx_validity_ids<'py>(&self,py:Python<'py>)->Bound<'py,PyArray1<u64>> {readonly(py,self.fx_validity_ids.clone())}
+    #[getter]
+    fn fx_validity_schema(&self) -> Vec<(&'static str, &'static str, Vec<&'static str>)> {
+        vec![
+            ("fx_validity_ids", "uint64", vec!["asset", "event_id", "source_id", "source_sequence"]),
+            ("fx_validity_metadata", "int64", vec!["economic_at", "available_at", "received_at", "revision", "invalid_reason"]),
+        ]
+    }
     #[getter] fn product_trace_metadata<'py>(&self,py:Python<'py>)->Bound<'py,PyArray1<i64>> {readonly(py,self.product_trace_meta.clone())}
     #[getter] fn product_trace_basis<'py>(&self,py:Python<'py>)->Bound<'py,PyArray1<f64>> {readonly(py,self.product_trace_basis.clone())}
     #[getter] fn product_pending_claims<'py>(&self,py:Python<'py>)->Bound<'py,PyArray1<i64>> {readonly(py,self.product_claims.clone())}

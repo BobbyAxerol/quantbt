@@ -110,13 +110,19 @@ class FinancialReplayRequest:
 def native_financial_module(request: FinancialReplayRequest) -> Any:
     """Check one shared native boundary without executing a financial run."""
     from .financial_transport import FinancialExecutionRequestV1, financial_component
+    from .fx_invalidation import CAPABILITY, validate_fx_invalidation
     envelope = FinancialExecutionRequestV1.from_mapping(request) if type(request) is dict else request
     request = financial_component(envelope)
+    needs_fx_invalidation = (type(envelope) is not FinancialExecutionRequestV1
+                             and validate_fx_invalidation(request))
     import _quantbt_native as native
 
     if type(envelope) is FinancialExecutionRequestV1:
         from ..contracts.compatibility import require_native_boundary
         require_native_boundary(envelope.handshake, native)
+    elif needs_fx_invalidation:
+        from ..contracts.compatibility import BoundaryHandshakeV1, require_native_boundary
+        require_native_boundary(BoundaryHandshakeV1(required_capabilities=(CAPABILITY,)), native)
 
     if request.observation_plan is not None:
         if (type(request.observation_plan) is not FinancialObservationPlanV2

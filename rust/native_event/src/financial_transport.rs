@@ -10,7 +10,7 @@ const VERSIONS: [(&str, &str); 7] = [
     ("native_api", crate::API_VERSION),
     ("core_abi", crate::INTERNAL_ABI_VERSION),
 ];
-const CAPABILITIES: [&str; 15] = [
+const CAPABILITIES: [&str; 16] = [
     "financial_envelope_v1", "financial_account_v1", "financial_carry_v1",
     "financial_products_v1", "financial_risk_v1", "order_execution_v1",
     "order_recorded_reports_v1", "financial_observations_v1",
@@ -18,6 +18,7 @@ const CAPABILITIES: [&str; 15] = [
     "package_execution_v1", "historical_funding_entitlement_v1",
     "order_risk_observations_v1",
     "financial_observation_budget_v2",
+    "financial_fx_invalidation_v1",
 ];
 
 fn error(message: impl std::fmt::Display) -> PyErr {
@@ -45,6 +46,8 @@ pub(crate) fn component<'py>(request: &Bound<'py, PyAny>) -> PyResult<Bound<'py,
             return Err(error("expected exact FinancialExecutionRequestV1 or strict envelope mapping"));
         }
         // The explicit legacy component path retains its existing lowering.
+        request.py().import("quantbt.core.fx_invalidation")?
+            .getattr("validate_fx_invalidation")?.call1((request,))?;
         return Ok(request.clone());
     };
     let schema = envelope.getattr("schema_version")?;

@@ -1,8 +1,8 @@
 """Narrow typed financial envelope, not a generic JSON or financial decoder.
 
-Header validation is separate from the immutable component walk. The native
-cold reader calls validate_components once before lowering the existing request
-and independently checks its compiled boundary descriptor before execution.
+Header and content-specific capability checks precede the full immutable
+component walk. The native cold reader calls validate_components before lowering
+the request and independently checks its compiled boundary before execution.
 """
 from __future__ import annotations
 
@@ -17,6 +17,7 @@ from ..contracts.compatibility import BoundaryHandshakeV1
 from . import carry, financial_observations, liquidity_execution
 from . import order_algorithms, order_execution, order_risk_observations, package_execution, product_lifecycle, risk
 from .financial_replay import FinancialReplayRequest
+from .fx_invalidation import CAPABILITY as _FX_INVALIDATION_CAPABILITY, validate_fx_invalidation
 
 __all__ = ["FinancialExecutionRequestV1", "financial_component"]
 
@@ -27,6 +28,7 @@ _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     "order_effective_rules_v1", "liquidity_execution_v1", "order_algorithms_v1",
     "package_execution_v1", "historical_funding_entitlement_v1",
     "order_risk_observations_v1", "financial_observation_budget_v2",
+    _FX_INVALIDATION_CAPABILITY,
 ))
 _HANDSHAKE_DEFAULT = BoundaryHandshakeV1()
 _HANDSHAKE_FIELDS = frozenset(item.name for item in fields(BoundaryHandshakeV1))
@@ -73,6 +75,8 @@ def _tuple(value: object, path: str) -> tuple:
 def _required_capabilities(financial: FinancialReplayRequest) -> tuple[str, ...]:
     _root(financial, FinancialReplayRequest, "financial")
     required = set(_BASE_CAPABILITIES)
+    if validate_fx_invalidation(financial):
+        required.add(_FX_INVALIDATION_CAPABILITY)
     for name, record_type, capability in (
         ("carry_bundle", carry.CarryBundle, "financial_carry_v1"),
         ("product_bundle", product_lifecycle.ProductBundle, "financial_products_v1"),
@@ -232,9 +236,9 @@ def _validate_tree(value: object, expected: object, path: str,
 class FinancialExecutionRequestV1:
     """Opt-in envelope retaining the exact existing financial request object.
 
-    Construction and validate check headers and used-component roots only.
-    validate_components is the strict cold-ingress walk, not a per-bridge copy.
-    Native capability negotiation remains mandatory and is not inferred here.
+    Construction and validate check headers, component roots and cold feature
+    requirements. validate_components performs the full strict ingress walk,
+    not a per-bridge copy. Native capability negotiation remains mandatory.
     """
 
     financial: FinancialReplayRequest

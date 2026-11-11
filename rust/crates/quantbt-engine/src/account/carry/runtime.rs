@@ -23,6 +23,11 @@ pub struct CarrySessionV1 {
     pub(super) failed_event: Option<u64>,
     pub(super) uncertain_event: Option<u64>,
     pub(crate) observations: Option<FinancialObservationHistoryV1>,
+    pub(super) fx_invalidation_enabled: bool,
+    pub(super) fx_validity: BTreeMap<CurrencyId, FxValidityV1>,
+    pub(super) package_frame_version: u64,
+    pub(super) package_frame_versions: BTreeMap<u64, u64>,
+    pub(super) package_client_fx_versions: BTreeMap<usize, u64>,
 }
 
 impl CarrySessionV1 {
@@ -65,6 +70,8 @@ impl CarrySessionV1 {
         let mut product_managed = std::collections::BTreeSet::new();
         let mut liquidity_identities = BTreeMap::new();
         let mut liquidity_retries = std::collections::BTreeSet::new();
+        let fx_invalidation_enabled = bundle.events.iter().any(|event|
+            matches!(event.action, CarryActionV1::FxInvalidation { .. }));
         for (index, op) in request.operations.into_iter().enumerate() {
             if op.operation_id >= (CARRY_OPERATION_BASE / 16)
                 || op.source_event_id >= CARRY_OPERATION_BASE
@@ -100,6 +107,14 @@ impl CarrySessionV1 {
             });
         }
         for event in bundle.events {
+            if let CarryActionV1::FxInvalidation { asset, .. } = event.action {
+                if asset.0 as usize >= request.plan.currencies.len()
+                    || asset == request.valuation.reporting_currency
+                    || !event.fees.is_empty()
+                {
+                    return Err(FinancialErrorV1::InvalidInput("FX invalidation currency/fees"));
+                }
+            }
             if let CarryActionV1::Product(crate::account::products::ProductActionV1::Define(ref profile)) = event.action {
                 if profile.instrument.0 as usize >= request.plan.instruments.len() {return Err(FinancialErrorV1::UnknownInstrument);}
                 product_managed.insert(profile.instrument);
@@ -136,6 +151,7 @@ impl CarrySessionV1 {
                 CarryActionV1::FundingEntitlement { .. } => ClockPhaseV1::FundingBoundary,
                 CarryActionV1::FundingEstimate { .. }
                 | CarryActionV1::FxObservation { .. }
+                | CarryActionV1::FxInvalidation { .. }
                 | CarryActionV1::MarkObservation { .. }
                 | CarryActionV1::Product(crate::account::products::ProductActionV1::Define(_))
                 | CarryActionV1::Product(crate::account::products::ProductActionV1::Fixing { .. })
@@ -190,6 +206,11 @@ impl CarrySessionV1 {
             failed_event: None,
             uncertain_event: None,
             observations: None,
+            fx_invalidation_enabled,
+            fx_validity: BTreeMap::new(),
+            package_frame_version: 0,
+            package_frame_versions: BTreeMap::new(),
+            package_client_fx_versions: BTreeMap::new(),
         })
     }
 
@@ -296,6 +317,11 @@ impl CarrySessionV1 {
             failed_event: None,
             uncertain_event: None,
             observations: self.observations.clone(),
+            fx_invalidation_enabled: self.fx_invalidation_enabled,
+            fx_validity: self.fx_validity.clone(),
+            package_frame_version: self.package_frame_version,
+            package_frame_versions: self.package_frame_versions.clone(),
+            package_client_fx_versions: self.package_client_fx_versions.clone(),
         })
     }
 
@@ -344,6 +370,7 @@ impl CarrySessionV1 {
     }
     pub fn finish_report(&self) -> CarryReportV1 {
         let mut report = self.report.clone();
+        report.fx_validity = self.fx_validity.values().cloned().collect();
         if let Some(orders) = &self.order_execution {
             match orders.output(&self.account, self.retention, self.frame.as_of) {
                 Ok(mut output) => {
@@ -554,6 +581,11 @@ impl CarrySessionV1 {
         Ok(())
     }
     pub(in crate::account::carry) fn process(&mut self, event: &CarryEventV1) -> FinancialResult<()> {
+        if self.fx_invalidation_enabled && matches!(event.action,
+            CarryActionV1::FxObservation { .. } | CarryActionV1::FxInvalidation { .. })
+        {
+            return self.process_fx_observation(event);
+        }
         if let CarryActionV1::Order(action) = &event.action {
             return self.order_event(event, action);
         }

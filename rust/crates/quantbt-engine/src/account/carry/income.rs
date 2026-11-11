@@ -3,17 +3,22 @@ use crate::account::native_currency::*;
 
 impl CarrySessionV1 {
     pub(crate) fn refresh_share_values(&mut self) -> FinancialResult<()> {
-        Self::update_shares(&self.state, &mut self.frame)
+        Self::update_shares(&self.state, &mut self.frame, &self.fx_validity)
     }
-    fn update_shares(
+    pub(super) fn update_shares(
         state: &CarryStateV1,
         frame: &mut FinancialValuationFrameV1,
+        validity: &std::collections::BTreeMap<quantbt_domain::ids::CurrencyId, FxValidityV1>,
     ) -> FinancialResult<()> {
         for (&asset, &(underlying, ratio, available_at, revision)) in &state.share_ratios {
             if asset == underlying || state.share_ratios.contains_key(&underlying) {
                 return Err(FinancialErrorV1::InvalidInput(
                     "nested/cyclic share ratio unsupported",
                 ));
+            }
+            if validity.get(&asset).is_some_and(|row| row.invalid_reason.is_some()) {
+                frame.fx_to_reporting[asset.0 as usize] = None;
+                continue;
             }
             let ratio = decimal_float(ratio)?;
             frame.fx_to_reporting[asset.0 as usize] = frame
@@ -365,7 +370,7 @@ impl CarrySessionV1 {
                     *asset,
                     (*underlying, *ratio, event.available_at, event.revision),
                 );
-                Self::update_shares(state, frame)?;
+                Self::update_shares(state, frame, &self.fx_validity)?;
                 trace.currency = Some(*asset);
                 trace.disposition = CarryDispositionV1::Observation;
             }
@@ -380,6 +385,16 @@ impl CarrySessionV1 {
         state: &CarryStateV1,
         frame: &mut FinancialValuationFrameV1,
         trace: &mut CarryTraceV1,
+    ) -> FinancialResult<bool> {
+        self.price_observation_with_validity(event, state, frame, trace, &self.fx_validity)
+    }
+    pub(super) fn price_observation_with_validity(
+        &self,
+        event: &CarryEventV1,
+        state: &CarryStateV1,
+        frame: &mut FinancialValuationFrameV1,
+        trace: &mut CarryTraceV1,
+        validity: &std::collections::BTreeMap<quantbt_domain::ids::CurrencyId, FxValidityV1>,
     ) -> FinancialResult<bool> {
         match &event.action {
             CarryActionV1::FxObservation {
@@ -398,7 +413,7 @@ impl CarrySessionV1 {
                     revision: u64::from(event.revision),
                     maximum_age_ns: *maximum_age_ns,
                 });
-                Self::update_shares(state, frame)?;
+                Self::update_shares(state, frame, validity)?;
                 trace.currency = Some(*asset);
                 trace.disposition = CarryDispositionV1::Observation;
             }

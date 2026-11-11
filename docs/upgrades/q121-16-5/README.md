@@ -1,6 +1,15 @@
 # Q121-16.5 Current Evidence
 
-**Current cold-design result:**
+**Current source/pure result:** [admission](FX_OUTPUT_SOURCE_ADMISSION.md) and
+[report](FX_OUTPUT_SOURCE_REPORT.md). FX invalidation transport/capability and
+native source, cold principal/base/fee repair, typed certificate/output guards
+implemented. Pure successor393cases+9subtestsPASS; original harness failure
+retained. Rust tests/build/native qualification NOT_RUN. The actual reflective
+emitter/error/output bound is unregistered: six source descriptors remainHELD.
+No retained payload decode, account/native import/build/network or16.6.
+The new report binds current source separately from historical receipts below.
+
+**Previous cold-design result:**
 [contract](FX_INVALIDATION_AND_OUTPUT_DESIGN.md),
 [report](FX_OUTPUT_DESIGN_REPORT.md),
 [metadata facts](fx_output_design_result.json),

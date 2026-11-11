@@ -181,6 +181,20 @@ pub(crate) fn lower_event(row: &Bound<'_, PyAny>) -> PyResult<CarryEventV1> {
             value: reference.to_string().parse::<f64>().map_err(error)?,
             maximum_age_ns: *age,
         },
+        ("fx_invalidate", [c, reason]) => {
+            // Literal unused fields and exact integer payload are checked by
+            // the shared component validator before any account is created.
+            if row.getattr("rate")?.extract::<String>()? != "0"
+                || row.getattr("reference")?.extract::<String>()? != "0"
+                || row.getattr("fees")?.len()? != 0
+            {
+                return Err(error("FX invalidation unused fields"));
+            }
+            A::FxInvalidation {
+                asset: currency(*c)?,
+                reason: FxInvalidationReasonV1::try_from(*reason).map_err(error)?,
+            }
+        },
         ("mark", [i, age]) => A::MarkObservation {
             instrument: instrument(*i)?,
             value: reference.to_string().parse::<f64>().map_err(error)?,

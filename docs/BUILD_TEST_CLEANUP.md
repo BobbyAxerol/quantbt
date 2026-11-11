@@ -1,5 +1,14 @@
 # Build And Test Cleanup
 
+Latest Q121-16.5 FX/output source/pure successor:
+[Host cleanup](maintenance/Q121_16_5_FX_OUTPUT_SOURCE_CLEANUP.md) checks171PIDs,
+1164source pins/142evidence files, zero busy/mismatch. Removes only registered
+synthetic scratch,3989504logical bytes/observedfree+7315456B; all old payloads,
+FAILs/artifacts/envs preserved without decode. Final393pure/9subtestsPASS,
+16Rustsource testsNOT_RUN; threecommands43.120205/600s, oldreaddebit unchanged.
+Fourdelegatesclosed; lane4075520B/phase nonraw32862208B at capture, below8/96MiB.
+Six sourcecases/output proofHELD; source-only is not native/build/financePASS.
+
 Latest Q121-16.5 FX/output cold-design exit:
 [Metadata-only exit](maintenance/Q121_16_5_FX_OUTPUT_DESIGN_CLEANUP.md) records
 no scratch, payload opens/decode, native/account/build/HTTP or deletion. One

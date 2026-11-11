@@ -88,12 +88,12 @@ def _publish(root, name, raw):
 
 def admit_output_bound(*, array_bytes=None, array_count=None, archive_bytes=None,
                       expanded_archive_bytes=None, header_bytes=None, encoded_bytes=None,
-                      complete_schema=False, reserved_bytes=None):
-    """Pre-call gate over proven upper bounds, not a forecast from source rows.
+                      complete_schema=False, reserved_bytes=None, certificate=None):
+    """Actual-output admission requires verified emitter/codec/error evidence.
 
-    Include every getter, nested liquidity/history array and full error/partial
-    output. Unknown/unbounded schemas remain HOLD_OUTPUT_BOUND. reserved_bytes
-    is the caller's inventoried disk allowance, not an allocation by this API.
+    Legacy integer declarations are arithmetic only, never proof of a complete
+    schema. The current certificate registry has no actual native emitter, so
+    actual source requests remain held even when a synthetic schema fits.
     """
     values = (array_bytes, array_count, archive_bytes, expanded_archive_bytes, header_bytes, encoded_bytes, reserved_bytes)
     known = complete_schema is True and all(type(v) is int and v >= 0 for v in values)
@@ -102,8 +102,15 @@ def admit_output_bound(*, array_bytes=None, array_count=None, archive_bytes=None
                       and encoded_bytes <= MAX_BYTES
                       and archive_bytes + header_bytes <= MAX_BYTES
                       and reserved_bytes >= RESERVE_BYTES)
-    return dict(status="OUTPUT_BOUND_ADMITTED" if fits else "HOLD_OUTPUT_BOUND",
-                complete_output_bound=bool(fits), max_packet_bytes=MAX_BYTES,
+    evidence = None
+    if certificate is not None:
+        from .output_bound import guard_output_bound
+        evidence = guard_output_bound(certificate)
+    return dict(status="REJECT_OUTPUT_BOUND" if evidence is not None
+                    and evidence.status == "REJECT_OUTPUT_BOUND" else "HOLD_OUTPUT_BOUND",
+                complete_output_bound=False, declared_integer_limits_fit=bool(fits),
+                certificate_status=None if evidence is None else evidence.status,
+                actual_source_certified=False, max_packet_bytes=MAX_BYTES,
                 max_header_bytes=MAX_HEADER, max_arrays=MAX_ARRAYS,
                 required_reserve_bytes=RESERVE_BYTES, native_execution="NOT_AUTHORIZED")
 
