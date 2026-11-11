@@ -2,12 +2,30 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Latest authorized state - Q121-16.4 (four-pilot admission preparation):**
-**U04_U07_FOUR_PILOT_ADMISSION_PREPARED_EXECUTION_PENDING /
-U04_CARRY_PRICE_FEE_NATIVE_QUALIFIED_LOCAL_FOUR_PILOTS_HELD /
+**Latest authorized state - Q121-16.4 (successor stopped at history oracle):**
+**U04_U07_SUCCESSOR_HISTORY_ORACLE_FAIL_RETAINED_THREE_HELD /
+U04_CARRY_PRICE_FEE_NATIVE_QUALIFIED_LOCAL /
 U08_COLD_CHECKPOINT_CANONICAL_CHAIN_QUALIFIED_LIMITS_RETAINED /
 C1_COLD_AND_PURE_SCOPE_QUALIFIED_LIMITS_RETAINED / BOUNDED_FAMILY_TRANCHES_COMPLETE /
 REQUIRED_TUPLES_U01_U11_RETAINED / PHASE_OPEN / NOT_FULL_GUIDE_PASS**.
+The owner-approved [four-pilot successor](../docs/upgrades/q121-16-4/U04_U07_FOUR_PILOT_SUCCESSOR_REPORT.md)
+now has225purePASS/48new controls, exact-wheel restore and one zero-account
+handshakePASS. One actual cash20pilot completes and saves full output, but
+history oracleFAIL stops the remaining three; no retry. Cash3000counts,
+short1/NAV20/IM20/MM10/fee0match independent terminal/posting/risk/reserve
+checks, not full history/lifecycle acceptance. External opportunity402is
+observed flat; generated match later at the same timestamp2commits short1.
+Oracle wrongly expects the position change at opportunity observation. No
+oracle/core/request/tolerance edit or account rerun; cold readback retains
+the FAIL and original packet. Original intents59=58+1;32original cases NOT_RUN
+(three held+29unadmitted). New1254source/3172historical pins reconcile;
+only five explicit harness deltas from qualified source, all303Rust inputs
+unchanged. [Host cleanup](../docs/maintenance/Q121_16_4_U04_U07_FOUR_PILOT_SUCCESSOR_CLEANUP.md)
+checks147PIDs,0busy/mismatch, removes only registered scratch, free+7733248B;
+58.929099/1200charged seconds, retained118018048under128MiB. Narrow cold
+oracle/fixture recovery and then three unspent pilots require separate
+approval. No16.5/CI/push/release or full-guide PASS.
+
 The approved [C1 implementation](../docs/upgrades/q121-16-4/COLD_SUPPLEMENT_REPORT.md)
 passes136final-source cold/pure tests and reads the two saved archives without
 account reexecution. Complete masks/clocks/obligations survive; historical C1
@@ -55,17 +73,18 @@ Current host cleanup checks148PIDs/9044protected files,0busy/mismatch; removes
 only3registered scratch roots, observedfree+1950552064B. Pin dedup separately
 reclaims17997824allocated bytes with all117paths/hashes/modes retained. No
 original pilot/market optimizer/HTTP/CI/push/release/16.5 is run or granted.
-Four first-tranche calls are held,
-29others unadmitted, total33NOT_RUN. All original FAILs remain; current local
-gatePASS/phaseOPEN, no16.5. Cleanup preserves artifacts/data/envs.
+At that qualification-only checkpoint four first-tranche calls were held,
+29others unadmitted, total33NOT_RUN. The newer successor above now leaves
+three held/32NOT_RUN. All original FAILs remain; native qualificationPASS is
+not the newer pilot gate. PhaseOPEN/no16.5; cleanup preserves artifacts/data/envs.
 
-The owner-approved [four-pilot successor admission preparation](../docs/upgrades/q121-16-4/U04_U07_FOUR_PILOT_SUCCESSOR_ADMISSION.md)
-now binds unchanged cases2/5/10/28 to that exact new wheel, not the historical
+The historical preparation-only [four-pilot successor admission](../docs/upgrades/q121-16-4/U04_U07_FOUR_PILOT_SUCCESSOR_ADMISSION.md)
+binds unchanged cases2/5/10/28 to that exact new wheel, not the historical
 manifest's old artifact. Read-only metadata checks reconcile34request and
 34expectation references/64unique blobs,42builder pins,303Rust inputs,
 1247affected/307Rust-scope/288owner pins and2959historical files/eight packet
-pins.58original pilot intents remain. Old five-case/wheel-bound harness is
-not successor-ready: explicit context, pure writer/oracle/source gates and
+pins. At that preparation-only receipt58original pilot intents remained. The
+old five-case/wheel-bound harness was not successor-ready: explicit context, pure writer/oracle/source gates and
 fresh exact-wheel identity probe are required before any future financial call.
 Proposed next grant:4calls,1worker/thread,RSS2GiB,120seconds/case,1200seconds
 cumulative successor commands,scratch64MiB,incrementalretained3MiB/phase128MiB,
@@ -43249,7 +43268,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.1](#q121-16-1) |01..16;16-W01/W04/W05 |153records reconciled to direct slices or specific downstream gates;47lock successors; optional fixtures; current projection |LOCAL_SCOPE_COMPLETE / OWNER_REVIEW_READY |
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
-| [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | U04_U07_FOUR_PILOT_ADMISSION_PREPARED_EXECUTION_PENDING / U04_CARRY_PRICE_FEE_NATIVE_QUALIFIED_LOCAL / U08_COLD_CHAIN_QUALIFIED / C1_COLD_PURE_QUALIFIED / REQUIRED_TUPLES_RETAINED / PHASE_OPEN |
+| [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | U04_U07_SUCCESSOR_HISTORY_ORACLE_FAIL_RETAINED_THREE_HELD / U04_CARRY_PRICE_FEE_NATIVE_QUALIFIED_LOCAL / U08_COLD_CHAIN_QUALIFIED / C1_COLD_PURE_QUALIFIED / REQUIRED_TUPLES_RETAINED / PHASE_OPEN |
 | [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
@@ -43970,8 +43989,15 @@ prospective recipe/data admission;16.5/16.6still wait sequentially.
 <a id="q121-16-4"></a>
 #### Phase Q121-16.4 - Economic Family Campaigns And Public Alpha Real-Market Acceptance
 
-**Status:** U04_U07_FOUR_PILOT_ADMISSION_PREPARED_EXECUTION_PENDING / U04_CARRY_PRICE_FEE_NATIVE_QUALIFIED_LOCAL_FOUR_PILOTS_HELD / U08_COLD_CHECKPOINT_CHAIN_QUALIFIED / C1_COLD_AND_PURE_SCOPE_QUALIFIED_LIMITS_RETAINED / REQUIRED_TUPLES_RETAINED / PHASE_OPEN / NOT_FULL_GUIDE_PASS.
-**Current preparation-only checkpoint:** [four-case successor proposal](../docs/upgrades/q121-16-4/U04_U07_FOUR_PILOT_SUCCESSOR_ADMISSION.md)
+**Status:** U04_U07_SUCCESSOR_HISTORY_ORACLE_FAIL_RETAINED_THREE_HELD / U04_CARRY_PRICE_FEE_NATIVE_QUALIFIED_LOCAL / U08_COLD_CHECKPOINT_CHAIN_QUALIFIED / C1_COLD_AND_PURE_SCOPE_QUALIFIED_LIMITS_RETAINED / REQUIRED_TUPLES_RETAINED / PHASE_OPEN / NOT_FULL_GUIDE_PASS.
+**Current execution checkpoint:** [successor report](../docs/upgrades/q121-16-4/U04_U07_FOUR_PILOT_SUCCESSOR_REPORT.md)
+under [owner-approved admission](../docs/upgrades/q121-16-4/U04_U07_FOUR_PILOT_EXECUTION_ADMISSION.md).
+225purePASS,48new controls included; restore/probePASS,one cash20accountCOMPLETE/
+fullpacket saved, then history oracleFAIL. Terminal/journal/risk/reserves match;
+opportunity observation precedes committed match at the same timestamp2.
+Three held/29unadmitted;59intents; no account retry or oracle/core edits.
+Cold readback/host cleanup retained; next narrow cold correction needs approval.
+**Historical preparation-only checkpoint:** [four-case successor proposal](../docs/upgrades/q121-16-4/U04_U07_FOUR_PILOT_SUCCESSOR_ADMISSION.md)
 binds manifest2/5/10/28 unchanged to the newly qualified wheel. No pilot,
 restore/import or runtime probe authorized/executed. Historical harness still
 requires an explicit successor context/pure gates; budget/cleanup and current
@@ -43980,8 +44006,9 @@ artifact/source/counter custody are recorded, not a READY_TO_RUN certificate.
 under [separate admission](../docs/upgrades/q121-16-4/U04_CARRY_PRICE_FEE_NATIVE_ADMISSION.md).
 564+82Rust/38pure/12public/2586broad PASS;42carry cases overlap broad coverage.
 Unchanged99200oracle/fills/fees/funding match, fresh output seal/RECORD/origin
-and303Rustpins PASS. Cold and host cleanup PASS; still no original pilot grant,
-16.5 or full-guide PASS. Staging was removed; future use needs exact reinstall.
+and303Rustpins PASS. At that qualification receipt cold/host cleanup PASS,
+no original pilot grant or16.5/full-guide PASS. Subsequent authorized pilot
+execution is reported above. Staging was removed; future use needs exact reinstall.
 **Historical approved source checkpoint:** [design/scope](../docs/upgrades/q121-16-4/U04_CARRY_PRICE_FEE_WITNESS_DESIGN.md).
 Price/fee completion projections address the existing linear-fee carry guard;
 new source tests were NOT_RUN at that receipt. No ledger/predicate/recipe/oracle
@@ -45223,6 +45250,38 @@ Prospective retained lane`u04-u07-native-02`and phase-root
 is empty: no scratch/import/restore/test suite/finance/build/deletion,
 HTTP/CI/push/release or16.5. This closes preparation, not original-pilot,
 whole-phase or full-guide acceptance.
+**U04-U07 four-pilot successor execution (owner-approved;11November2026UTC):**
+[Admission](../docs/upgrades/q121-16-4/U04_U07_FOUR_PILOT_EXECUTION_ADMISSION.md)
+retains roster2/5/10/28, exact new wheel and all input/expected/clock/tolerance
+hashes. Explicit successor context/parent guards reuse public worker, packet
+writer and unchanged cold oracle. Five existing harness modules gain explicit
+owner/roster arguments with legacy defaults; native Rust/core unchanged.
+Read-only review's six harness findings fixed before sealing; reviewer closed.
+48new negative/budget/source/packet controls join177existing tests:225PASS,
+0fail/error/skip; contract-only boundary0violations. Restore/actual loaded
+source-core1.2.1/native0.4.4/API0.4/ABI0.5/all4handshakesPASS,zero probeaccounts.
+One actual public cash20accountCOMPLETE,0.016600693s,10406encoded bytes/full12
+snapshots saved before oracle. Scope/terminal counts/positions/NAV/posting
+continuity/fees/risk/reserves pass cold; cash3000counts,short1,basis10,fee0,
+NAV20,IM20/MM10,no deficit. Full history oracleFAIL: at external402/time2,
+actual state is stillflat; generated144115188075855874at2commits short1/cash3000.
+Existing native schedules Match separately; oracle assumes immediate fill at
+opportunity observation. No oracle modification, tolerance relaxation, core
+patch or account rerun. Parent/child FAIL retained; three casesNOT_RUN_HELD,
+other29unadmitted,original intents59. Full four-account cold gateNOT_RUN.
+[Report](../docs/upgrades/q121-16-4/U04_U07_FOUR_PILOT_SUCCESSOR_REPORT.md)
+and [machine result](../docs/upgrades/q121-16-4/u04_u07_four_pilot_successor_result.json)
+separate component correctness from unresolved history qualification.
+Entry1254current source/3172historical files/all303Rust inputs reconcile;
+qualified1247source set differs only in five approved harness modules.
+[Host cleanup](../docs/maintenance/Q121_16_4_U04_U07_FOUR_PILOT_SUCCESSOR_CLEANUP.md)
+checks147PIDs,33current evidencefiles,0busy/mismatch; removes only registered
+scratch with internal symlinks/FIFO reviewed. Free+7733248B,retained118018048B,
+23.562557guardcommands+1.575983entry+3.790559cleanup+30metadata=58.929099/1200s.
+No performance/economic/whole-phase acceptance claim. Request separate narrow
+cold oracle/fixture fix and saved-packet audit, then only three unspent pilots
+after PASS/fresh exact staging+handshake; no native rebuild currently indicated.
+No16.5/HTTP/build/optimizer/CI/push/release or automatic financial retry.
 **Goal:** exercise required families as complete researcher-like campaigns,
 not only tiny goldens, with observed market inputs and disclosed model assumptions.
 **Entry / Dependencies:**16.1/16.2;16.3 when a pilot uses WFO; qualified data

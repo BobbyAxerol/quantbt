@@ -7,6 +7,16 @@ failed runs. It is not a financial, empirical, remote or release certificate.
 The [unified plan](../upgrade/implement.md#mandatory-buildtest-cleanup-gate) and
 [workspace rules](../AGENTS.md#build-and-test-cleanup) govern this procedure.
 
+Latest Q121-16.4 four-pilot successor execution:
+[Host cleanup](maintenance/Q121_16_4_U04_U07_FOUR_PILOT_SUCCESSOR_CLEANUP.md)
+checks147PIDs/3172historical files/1254source pins/33current evidence files,
+0busy/mismatch; removes only registered scratch, observedfree+7733248B.
+225pure tests and exact restore/probePASS, but first cash20account's history
+oracleFAIL remains despite matching terminal/journal/risk components. Full
+packet/FAILs preserved; three pilots held, original intents59/no retry.
+58.929099/1200chargedseconds, retained118018048under128MiB. Staging absent;
+future cold correction/native use needs separate approval. No16.5/CI/release.
+
 Latest Q121-16.4 four-pilot successor admission preparation:
 [Metadata-only inventory](maintenance/Q121_16_4_U04_U07_FOUR_PILOT_ADMISSION_CLEANUP.md)
 records no scratch/restore/import/test suite/finance/build/deletion. Unchanged

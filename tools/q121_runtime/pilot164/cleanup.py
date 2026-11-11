@@ -11,7 +11,8 @@ from ..cleanup import host_owners
 from ..owner import runtime_owner
 
 
-def main():
+def main(*, owner=c):
+    c = owner
     started = time.monotonic()
     entry = c.load_entry()
     with runtime_owner(c.ROOT / ".maturin/q121-runtime-owner.lock", phase="q121164-five-pilot-cleanup", command=[__file__]):
@@ -46,9 +47,10 @@ def main():
         shutil.rmtree(c.SCRATCH)
         c.verify(historical);c.verify(current);c.load_entry()
         after = os.statvfs(c.PARENT)
-        commands = sum(json.loads(p.read_text())["seconds"] for p in (c.LANE / "commands").glob("*/receipt.json"))
         elapsed = time.monotonic() - started
         entry_seconds = json.loads((c.LANE / "entry-timing.json").read_text())["seconds"]
+        commands = (c.cleanup_command_seconds(entry_seconds) if hasattr(c, "cleanup_command_seconds") else
+            sum(json.loads(p.read_text())["seconds"] for p in (c.LANE / "commands").glob("*/receipt.json")))
         total = commands + entry_seconds + elapsed + 30
         if total > 1200:
             raise ValueError("aggregate budget exceeded, preserve non-PASS disposition")
@@ -62,7 +64,7 @@ def main():
             observed_free_bytes_delta=(after.f_bavail-before.f_bavail) * after.f_frsize,
             seconds=elapsed, command_seconds=commands, entry_seconds=entry_seconds,
             external_readonly_charge_seconds=30, aggregate_charged_seconds=total,
-            terminal_resources=c.resources(), prior_intents=57,
+            terminal_resources=c.resources(), prior_intents=getattr(c, "INTENT_COUNT_BEFORE", 57),
             new_intents=len(list((c.LANE / "native-session-intents").glob("*.json"))),
             native_builds=0, network_requests=0, services_stopped=0, environments_removed=0)
         c.save(c.LANE / "cleanup.json", receipt)

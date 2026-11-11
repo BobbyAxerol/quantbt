@@ -18,14 +18,18 @@ TESTS = ("tests/tools/test_u04_u07_native_packet.py", "tests/tools/test_u04_u07_
     "tests/tools/test_campaign164_store.py", "tests/tools/test_cold164_packets.py")
 
 
-def require_pass(role):
+def require_pass(role, *, owner=c):
+    c = owner
+    if hasattr(c, "require_gate"):
+        return c.require_gate(role)
     paths = list((c.LANE / "commands").glob(role + "*/receipt.json"))
     if not any(json.loads(p.read_text())["status"] == "PASS" and (role == "restore"
             or json.loads(p.read_text())["entry_sha256"] == c.digest(c.ENTRY)) for p in paths):
         raise ValueError("required preparation gate missing: " + role)
 
 
-def require_core_origin():
+def require_core_origin(*, owner=c):
+    c = owner
     spec = importlib.util.find_spec("quantbt")
     expected = c.ROOT / "src/quantbt/__init__.py"
     origin = getattr(spec, "origin", None)
@@ -34,8 +38,11 @@ def require_core_origin():
     return str(expected)
 
 
-def probe():
-    core_origin = require_core_origin()
+def probe(*, owner=c):
+    c = owner
+    core_origin = require_core_origin(owner=c)
+    if hasattr(c, "verify_staging"):
+        c.verify_staging()
     sys.path.insert(0, str(c.TARGET))
     import _quantbt_native as native
     from quantbt.contracts.compatibility import require_native_boundary
@@ -49,9 +56,14 @@ def probe():
         raise ValueError("exact wheel's extension module must be loaded")
     origin = Path(extension.__file__).resolve()
     if (not origin.is_relative_to(c.TARGET) or origin.suffix != ".so"
-            or c.digest(origin) != "356c1e39e8194ec49468c9a63ec49dc6a99038766f522b032593a6f3736defc2"
+            or c.digest(origin) != getattr(c, "EXTENSION_SHA", "356c1e39e8194ec49468c9a63ec49dc6a99038766f522b032593a6f3736defc2")
             or not package_origin.is_relative_to(c.TARGET)):
         raise ValueError("wrong native module origin")
+    if getattr(c, "REQUIRE_OUTPUT_SEAL", False):
+        import quantbt
+        if (quantbt.__version__ != "1.2.1" or native.__version__ != "0.4.4"
+                or native.api_version() != "0.4" or native.core_abi_version() != "0.5"):
+            raise ValueError("successor core/native pair or API/ABI differs")
     fingerprints = {key: require_native_boundary(env.handshake, native)
         for key, (_, env, _) in c.cases().items()}
     return dict(status="PASS_ACTUAL_LOADED_ORIGIN_AND_HANDSHAKES", origin=str(origin),
@@ -60,19 +72,24 @@ def probe():
         descriptor=native.q121_boundary_descriptor(), fingerprints=fingerprints, native_calls=0)
 
 
-def finance(key, output):
+def finance(key, output, *, owner=c):
+    c = owner
     for gate in ("pure", "restore", "probe"):
-        require_pass(gate)
+        require_pass(gate, owner=c)
+    if hasattr(c, "require_case"):
+        c.require_case(key)
     ledger = c.LANE / "native-session-intents"
     ledger.mkdir(exist_ok=True)
     prior = sorted(ledger.glob("*.json"))
-    if len(prior) >= 5 or key != c.SELECTED[len(prior)]:
+    if len(prior) >= len(c.SELECTED) or key != c.SELECTED[len(prior)]:
         raise ValueError("five-case fixed order, no retry")
     if any(json.loads(p.read_text())["status"] != "PASS"
             for p in (c.LANE / "commands").glob("case-*/receipt.json")):
         raise ValueError("prior case failure stops tranche")
     c.resources(forecast=512 * 1024)
-    require_core_origin()
+    require_core_origin(owner=c)
+    if hasattr(c, "verify_staging"):
+        c.verify_staging()
     sys.path.insert(0, str(c.TARGET))
     import _quantbt_native as native
     from quantbt import QuantBTEndpoint
@@ -126,7 +143,8 @@ def finance(key, output):
     return report
 
 
-def main():
+def main(*, owner=c, tests=TESTS):
+    c = owner
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("role", choices=("pure", "restore", "probe", "case", "cold"))
     parser.add_argument("--name", required=True)
@@ -149,7 +167,9 @@ def main():
     def timeout(signum, frame):
         raise TimeoutError("120-second command guard")
     signal.signal(signal.SIGALRM, timeout);signal.alarm(120)
-    with runtime_owner(c.ROOT / ".maturin/q121-runtime-owner.lock", phase="q121164-u04-u07-native", command=sys.argv):
+    context = (c.command_owner(sys.argv) if hasattr(c, "command_owner") else
+        runtime_owner(c.ROOT / ".maturin/q121-runtime-owner.lock", phase="q121164-u04-u07-native", command=sys.argv))
+    with context:
         try:
             if args.role in ("pure", "cold"):
                 from ..request164.boundary import RequestBoundary
@@ -159,31 +179,37 @@ def main():
                 c.SCRATCH.mkdir(exist_ok=True)
                 code = int(pytest.main(["-q", "--noconftest", "-p", "no:cacheprovider",
                     "--basetemp=" + str(c.SCRATCH / args.name),
-                    "--junitxml=" + str(output / "junit.xml"), *TESTS]))
+                    "--junitxml=" + str(output / "junit.xml"), *tests]))
                 from .forecast import forecast
-                c.save(output / "output-forecast.json", forecast(c.cases()))
+                c.save(output / "output-forecast.json", forecast(c.cases(), owner=c))
             elif args.role == "restore":
-                require_pass("pure")
-                c.resources(forecast=2 * 1024**2)
+                require_pass("pure", owner=c)
+                c.resources(forecast=getattr(c, "RESTORE_RETAINED_FORECAST", 2 * 1024**2))
                 from .artifact import restore
-                c.save(c.LANE / "restore.json", restore())
+                c.save(c.LANE / "restore.json", restore(owner=c))
             elif args.role == "probe":
-                require_pass("restore")
+                require_pass("restore", owner=c)
                 if (c.LANE / "identity.json").exists():
                     raise ValueError("one identity probe only")
                 if len(list((c.LANE / "commands").glob("probe-*/receipt.json"))) >= 2:
                     raise ValueError("one failed original plus one owner-approved replacement only")
-                c.save(c.LANE / "identity.json", probe())
+                c.save(c.LANE / "identity.json", probe(owner=c))
             elif args.role == "case":
-                finance(args.case, output)
+                finance(args.case, output, owner=c)
             else:
                 from .packet import read_packet
                 from .diagnosis import reconcile_saved
+                if getattr(c, "COLD_FULL_ORACLE", False):
+                    from .oracle import audit as reconcile_saved
                 indexed = c.cases();reports = {}
-                for packet in sorted((c.LANE / "commands").glob("case-*/full-output.json")):
+                packets = (c.saved_packets() if hasattr(c, "saved_packets") else
+                    sorted((c.LANE / "commands").glob("case-*/full-output.json")))
+                for packet in packets:
                     binding = json.loads((packet.parent / "binding.json").read_text())
                     reports[binding["key"]] = reconcile_saved(indexed[binding["key"]][0],
                         read_packet(packet.parent, store_root=c.LANE / "blobs", binding=binding))
+                if getattr(c, "COLD_FULL_ORACLE", False) and tuple(reports) != c.SELECTED:
+                    raise ValueError("complete four-case cold oracle required")
                 c.save(output / "cold-audits.json", reports)
             c.load_entry()
         except BaseException as exc:
@@ -202,7 +228,8 @@ def main():
             after = c.resources()
         except BaseException as exc:
             code = 1;after = dict(status="FAIL_RESOURCE_GUARD", error=str(exc))
-        label = "PASS_COLD_DIAGNOSIS_FINANCIAL_GATE_FAIL" if args.role == "cold" else "PASS"
+        label = ("PASS_COLD_DIAGNOSIS_FINANCIAL_GATE_FAIL"
+            if args.role == "cold" and not getattr(c, "COLD_FULL_ORACLE", False) else "PASS")
         receipt = dict(status=label if code == 0 else "FAIL_RETAINED", error=error, role=args.role,
             seconds=time.monotonic() - started, maximum_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
             resources_before=before, resources_after=after, boundary=boundary_report,

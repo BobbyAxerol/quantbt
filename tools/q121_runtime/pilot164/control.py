@@ -115,7 +115,7 @@ def revision(previous, expected_sha, reason, *, cold_only=False):
         financial_packet_pins=protected, previous_failures_retained=True))
 
 
-def cases():
+def cases(*, selected=SELECTED):
     from quantbt.contracts._shared import canonical_json
     from ..request164.preflight import all_cases, validate_case
     from ..campaign164_store import BlobStore
@@ -128,9 +128,9 @@ def cases():
         if (case.key != row["key"] or canonical_json(envelope).encode() != store.get(row["request_ref"])
                 or case.expected_json.encode() != store.get(row["expected_ref"])):
             raise ValueError("prepared input/expectation differs")
-        if case.key in SELECTED:
+        if case.key in selected:
             result[case.key] = (case, envelope, row)
-    if tuple(result) != SELECTED:
+    if tuple(result) != selected:
         raise ValueError("fixed first tranche roster differs")
     return result
 

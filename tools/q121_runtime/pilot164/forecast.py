@@ -2,7 +2,8 @@
 from . import control as c
 
 
-def forecast(index):
+def forecast(index, *, owner=c):
+    c = owner
     rows = []
     for key, (case, _envelope, _row) in index.items():
         r = case.request
