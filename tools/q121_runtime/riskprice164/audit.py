@@ -4,7 +4,7 @@ import json
 import re
 import xml.etree.ElementTree as ET
 
-from . import LANE, ROOT, q
+from . import CONTEXT, LANE, ROOT, q
 from .candidate import verify
 from ..pilot164 import control as historical
 
@@ -13,12 +13,21 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--failed-qualification", action="store_true")
     parser.add_argument("--name", default="cold-qualification-01")
+    parser.add_argument("--engine-name", choices=("rust-engine-01", "rust-engine-02"),
+        default="rust-engine-01")
     args = parser.parse_args()
     if args.name not in {"cold-qualification-01", "cold-qualification-02"}:
         raise ValueError("named immutable cold readback required")
     required = ("rust-engine-02", "rust-dependents-01", "owner-contracts-03",
         "native-build-01", "stage-candidate-01", "native-identity-01",
         "native-risk-price-01", "native-domain-regression-01", "architecture-01")
+    if CONTEXT.key == "carry-price-fee-v1":
+        if args.failed_qualification:
+            raise ValueError("successor acceptance cannot use historical failure exemption")
+        required = (args.engine_name, "rust-dependents-01", "owner-contracts-01", "storage-01",
+            "native-build-01", "stage-candidate-01", "native-identity-01",
+            "native-risk-price-01", "native-carry-regression-01",
+            "native-domain-regression-01", "architecture-01")
     rows = {}
     for folder in sorted((LANE/"commands").iterdir()):
         if folder.name == args.name:
@@ -36,7 +45,7 @@ def main():
         if expected_failure and (receipt["status"] != "FAIL_RETAINED" or not receipt["source_unchanged"]):
             raise ValueError("registered failed regression disposition differs")
         row = dict(status=receipt["status"], seconds=receipt["wall_seconds"], log_sha256=receipt["log_sha256"])
-        if folder.name in ("rust-engine-02", "rust-dependents-01", "native-build-01"):
+        if folder.name in (args.engine_name if CONTEXT.key == "carry-price-fee-v1" else "rust-engine-02", "rust-dependents-01", "native-build-01"):
             if json.loads((folder/"rust-pins.json").read_text()) != q.pins(rust_only=True):
                 raise ValueError("executed/built Rust source is stale")
         if receipt["command"][0] == "cargo":
@@ -57,6 +66,10 @@ def main():
     if not set(required) <= rows.keys():
         raise ValueError("required qualification commands missing")
     candidate = verify(require_output_seal=not args.failed_qualification)
+    if CONTEXT.key == "carry-price-fee-v1":
+        source = json.loads((ROOT/"docs/upgrades/q121-16-4/u04_carry_price_fee_source_result.json").read_text())
+        historical.verify(source["source_pins"])
+        historical.verify(source["unchanged_authority_pins"])
     build = json.loads((ROOT/candidate["build_receipt"]).read_text())
     historical.verify(json.loads((historical.LANE/"historical-pins.json").read_text()))
     prior = historical.read_entry(historical.LANE/"entry-revision-05.json")

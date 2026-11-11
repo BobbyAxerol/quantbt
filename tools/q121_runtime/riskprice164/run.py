@@ -9,6 +9,7 @@ import time
 
 from . import ADMISSION, LANE, PARENT, PYTHON, ROOT, ROOTS, TARGET, WHEELS, pins, q
 from ..owner import runtime_owner
+from .context import CONTEXT, child_context
 
 GIB = 1024**3
 
@@ -161,6 +162,7 @@ def main():
             NUMBA_NUM_THREADS="1", NUMEXPR_NUM_THREADS="1", TMPDIR=str(ROOTS[2]),
             NUMBA_CACHE_DIR=str(ROOTS[2]/"numba"), MPLCONFIGDIR=str(ROOTS[2]/"matplotlib"),
             HYPOTHESIS_STORAGE_DIRECTORY=str(ROOTS[2]/"hypothesis"))
+        env.update(child_context(CONTEXT))
         if args.candidate:
             env.update(PYTHONPATH=str(TARGET)+os.pathsep+env["PYTHONPATH"],
                 Q121_RISK_PRICE_NATIVE_ROOT=str(TARGET), Q121_DUST_NATIVE_ROOT=str(TARGET),

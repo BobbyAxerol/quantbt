@@ -7,7 +7,17 @@ failed runs. It is not a financial, empirical, remote or release certificate.
 The [unified plan](../upgrade/implement.md#mandatory-buildtest-cleanup-gate) and
 [workspace rules](../AGENTS.md#build-and-test-cleanup) govern this procedure.
 
-Latest Q121-16.4 carry price/fee source-only successor:
+Latest Q121-16.4 carry price/fee offline/native qualification:
+[Host cleanup](maintenance/Q121_16_4_U04_CARRY_PRICE_FEE_NATIVE_CLEANUP.md)
+PASS checks148PIDs/9044protected files,0busy/mismatch; removes onlythree
+registered scratch roots, observedfree+1950552064B,retained117161984under128MiB.
+Prior pin hardlinks preserve117paths/hashes/modes and separately reclaim17997824B.
+564+82Rust/38pure/12public/2586broad cases PASS;42focused carry cases overlap
+broad coverage.99200oracle restored, fresh build output seal/RECORD/source/
+loaded identity PASS. Old FAILs/wheels/data/envs remain. No original pilot,
+CI/release/16.5; future execution requires exact reinstall after cleanup.
+
+Earlier Q121-16.4 carry price/fee source-only successor:
 [Metadata-only custody](maintenance/Q121_16_4_U04_CARRY_PRICE_FEE_SOURCE_CLEANUP.md)
 records no new scratch/environment/native/financial execution or deletions.
 New/changed domain tests remain NOT_RUN; static/design review is not runtime
