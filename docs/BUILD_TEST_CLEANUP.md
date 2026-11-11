@@ -7,7 +7,16 @@ failed runs. It is not a financial, empirical, remote or release certificate.
 The [unified plan](../upgrade/implement.md#mandatory-buildtest-cleanup-gate) and
 [workspace rules](../AGENTS.md#build-and-test-cleanup) govern this procedure.
 
-Latest Q121-16.4 source-only risk-price successor:
+Latest Q121-16.4 risk-price Rust/native attempt:
+[Operational cleanup](maintenance/Q121_16_4_U04_RISK_PRICE_NATIVE_CLEANUP.md)
+PASS checks158hostPIDs/8958protectedfiles,0busy/mismatch; removes onlythree
+registered roots, observedfree+1949536256B,retained130506752under128MiB.
+555+82Rust/28current pure/10public cases PASS,
+but broad2352PASS/1FAIL stops qualification: existing carry hedge is blocked.
+CandidateHELD, end-of-build wheel seal unproven, no pilot/16.5/release. Cleanup
+must preserve all failures/wheels/data/envs; it cannot turn qualification green.
+
+Earlier Q121-16.4 source-only risk-price successor:
 [Metadata-only receipt](maintenance/Q121_16_4_U04_RISK_PRICE_SOURCE_CLEANUP.md)
 preserves2,959historical files/eight sealed packet files, with only two approved
 existing Rust deltas among1,146oldsourcepins and three additive source modules.

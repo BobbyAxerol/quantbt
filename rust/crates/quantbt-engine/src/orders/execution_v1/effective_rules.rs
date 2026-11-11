@@ -113,6 +113,12 @@ pub struct SelectedOrderFeesV1<'a> {
 }
 
 impl EffectiveFeeRulesV1 {
+    pub(crate) fn inherits_binding_only(&self) -> bool {
+        self.schedules.iter().flat_map(|schedule| &schedule.tiers).all(|tier| {
+            tier.maker_override.is_none() && tier.taker_override.is_none()
+        })
+    }
+
     pub(crate) fn references_currency(&self, currency: u32) -> bool {
         self.schedules.iter().flat_map(|schedule| &schedule.tiers).any(|tier| {
             [&tier.maker_override, &tier.taker_override].into_iter().flatten().any(|rules| {

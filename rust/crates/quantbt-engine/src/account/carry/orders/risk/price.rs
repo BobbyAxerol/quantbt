@@ -74,7 +74,8 @@ impl CarrySessionV1 {
         }
         if state
             .fee_rules
-            .contains_key(&(order.place.account, self.order_quote_currency(binding)?))
+            .get(&(order.place.account, self.order_quote_currency(binding)?))
+            .is_some_and(|(rules, _)| !rules.inherits_binding_only())
         {
             return invalid("SELL risk repricing with dynamic fee tiers unsupported");
         }

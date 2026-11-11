@@ -29,6 +29,14 @@ fn event() -> CarryEventV1 {
     }
 }
 
+fn known_preview_cause(session: &mut CarrySessionV1) {
+    // Direct-preview fixtures declare the already completed external decision;
+    // command-path tests separately exercise real scheduler dispatch.
+    let source = event();
+    session.account.complete_external_cause(source.event_id);
+    session.economic.insert(source.event_id, source);
+}
+
 fn price(session: &CarrySessionV1, order: &NativeOrderV1) -> FinancialResult<i64> {
     let binding = session.effective_order_binding(order)?;
     let cap = if order.place.reduce_only {
@@ -47,6 +55,7 @@ fn price(session: &CarrySessionV1, order: &NativeOrderV1) -> FinancialResult<i64
 
 fn premium(cash: i64) -> (CarrySessionV1, NativeOrderV1) {
     let (mut session, _) = fixture(cash, 0);
+    known_preview_cause(&mut session);
     Arc::make_mut(&mut session.account.plan).instruments[0].product = FinancialProductV1::Premium;
     let state = session.order_execution.as_mut().unwrap();
     state.bindings.get_mut(&0).unwrap().upper_price_ticks = Some(1000);
@@ -354,7 +363,8 @@ fn linear_notional_is_not_cash_available_for_price_dependent_fees() {
 #[test]
 fn long_reduction_and_short_cover_keep_real_inventory_and_reserve_unchanged() {
     for (inventory, side) in [(10, -1), (-10, 1)] {
-        let (session, _) = fixture(70, inventory);
+        let (mut session, _) = fixture(70, inventory);
+        known_preview_cause(&mut session);
         let mut order = working_order(100, side, 2);
         order.place.reduce_only = true;
         let original = session.account.state().clone();
@@ -487,6 +497,7 @@ fn rounded_endpoint_lots_do_not_hide_a_larger_interior_completion() {
 #[test]
 fn pending_price_with_existing_currency_deficit_is_explicitly_unsupported() {
     let (mut session, _) = fixture(5, 0);
+    known_preview_cause(&mut session);
     let plan = Arc::make_mut(&mut session.account.plan);
     // Existing base can be sold without inventing a credit line.
     assert_eq!(plan.currencies[1].principal_limit, 0);
