@@ -2,7 +2,23 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Current result - Q121-16.5 preparation/guard synthetic PASS, source read registered only:**
+**Current result - Q121-16.5 one normalized read PASS, six source cases HELD:**
+[Report](../docs/upgrades/q121-16-5/NORMALIZED_READ_EXECUTION_REPORT.md),
+[facts](../docs/upgrades/q121-16-5/normalized_read_execution_result.json) and
+[cleanup](../docs/maintenance/Q121_16_5_NORMALIZED_READ_CLEANUP.md): owner-approved
+exact W0/W1command completes35.887194s<78.897048s,22016rows/8010156Bsource
+expansion<32MiB. Two completed durable read intents/20sealedstages, no dangling
+debit; original controls reused exactly. Six source descriptors remainHELD:
+fourBASE/COMPETE cannot represent requiredFXinvalidation in typed transport,
+twoGAP correctly quarantine all slots. Not six executable native requests.
+Cumulative556.990146/600commandseconds and1806944841Bupperdebit<2GiB;
+remaining budget is not retry authority. Cold metadata/hash auditPASS without
+another source/checkpoint decode; hostcleanup166PIDs/5168pins/0busy/mismatch,
+only empty05scratch removed, observedfree+4096B. Production/Rust/API unchanged,
+native/account/HTTP/build0; oldFAILs and registration receipt preserved. Phase
+OPEN; next cold FX/output contract needs approval, not16.6/CI/push/release.
+
+**Previous result - Q121-16.5 preparation/guard synthetic PASS, source read registered only:**
 [Report](../docs/upgrades/q121-16-5/PREPARATION_SUCCESSOR_REPORT.md),
 [facts](../docs/upgrades/q121-16-5/preparation_successor_result.json) and
 [cleanup](../docs/maintenance/Q121_16_5_PREPARATION_SUCCESSOR_CLEANUP.md):
@@ -43544,7 +43560,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
 | [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | CLOSED_BOUNDED_CURRENT_CAPABILITY_WITH_OWNER_ACCEPTED_LIMITS / NOT_FULL_GUIDE_PASS / 16.6_AND_16.8_DEPENDENCIES_RETAINED |
-| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | PREPARATION_SYNTHETIC_PASS / NORMALIZED_READ_REGISTERED_NOT_RUN / NATIVE_REPLAY_NOT_RUN |
+| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | NORMALIZED_READ_PASS / SIX_SOURCE_CASES_HELD / NATIVE_REPLAY_NOT_RUN |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
 | [Q121-16.8](#q121-16-8) |16-W01..W06 | Final-source artifacts, applicable coverage, separately authorized remote gate and handoff | PROPOSED_NOT_STARTED |
@@ -45903,6 +45919,17 @@ admission precedes finance; no full-phase PASS or16.5/CI/publication activation.
 #### Phase Q121-16.5 - Observed Liquidity, Parent/Package Coverage And Calibratable Costs
 
 **Current approved implementation result:**
+[single-read report](../docs/upgrades/q121-16-5/NORMALIZED_READ_EXECUTION_REPORT.md)
+and [machine result](../docs/upgrades/q121-16-5/normalized_read_execution_result.json):
+one owner-approved normalized preparationPASS in35.887194s, W0/W1exactrows/
+hashes/CRC/count/clock/chainPASS,8010156Bnewexpansion<32MiB. Eight input
+dispositions retained; two exact reused controls, six source descriptorsHELD,
+no source request/native/account execution. FourpositiveBASE/COMPETE need
+FXinvalidation transport; twoGAP remain negative quarantine. No guard bypass,
+source decode retry, runtime/API/economics change or16.6activation. Current
+upperdebit1806944841B, charged556.990146/600s; host cleanup/cold metadataPASS.
+
+**Previous approved implementation result:**
 [preparation/guard report](../docs/upgrades/q121-16-5/PREPARATION_SUCCESSOR_REPORT.md)
 and [machine result](../docs/upgrades/q121-16-5/preparation_successor_result.json):
 164cases/9subtestsPASS, bounded synthetic four-cell parity/profilePASS. Durable
@@ -45952,7 +45979,7 @@ The failed decode and wrapper failures remain unchanged; exact-text recovery
 and raw-prefix byte comparison do not create replay admission. Charged
 decompression 1,765,380,253 bytes <2 GiB; original 224 MiB download, 512 MiB
 raw+scratch, 32 MiB evidence and clock/resource caps remain unchanged.
-**Status:** PREPARATION_SYNTHETIC_PASS / NORMALIZED_READ_REGISTERED_NOT_RUN / NATIVE_REPLAY_NOT_RUN.
+**Status:** NORMALIZED_READ_PASS / SIX_SOURCE_CASES_HELD / NATIVE_REPLAY_NOT_RUN.
 **Previous completed successor:** owner-approved
 [source/trace admission](../docs/upgrades/q121-16-5/SOURCE_TRACE_ADMISSION.md);
 bounded7GET/130,018bytes resolve official parameter/module schema and actual
@@ -46035,6 +46062,43 @@ firm RFQ/native-spread or venue PM needs its own evidence, not an alias of this 
 actual source windows, model parameters, uncertainty, source/native pins and cleanup.
 **Commit Boundary / Rollback:** separate policy correctness fixes from any
 approved calibration/performance change; retain explicit model/profile versions.
+
+**Single Normalized-Read Journal (owner activation, November2026):**
+- Re-read phase/linked09A-I, data6/12, shared architecture and cleanup contracts.
+  Source5066pins/executable inventory and exact registration8ed7e735...match;
+  owner activation append-only and bound to registration hash. One exact
+  command, no retry/rebuild/test rerun; old164tests/9subtests reused, not rerun.
+- NormalizePASS35.887194s<78.897048s, sampled ownedRSS362303488B<2GiB;
+  W0read10629rows/3812102B, W1read11387rows/4198054B, two CRC/count-complete
+  reads and20sealedstages/40chain events,0outstanding reservation. Source
+  read/parse/checkpoint stages2.903842/2.847958s; nested timings not additive.
+  Bootstrap/cursors/units/unknownage/clock/gap policy unchanged. No archive or
+  trade decode, HTTP or prefix reconstruction. Custody SHA compressed-byte I/O
+  stays separate from normalized expansion and is not claimed zeroI/O.
+- Exact original K01/K02canonical controls reused, not executed. All six source
+  descriptors retain HELD_FX_INVALIDATION_UNREPRESENTABLE; BASE/COMPETE source
+  valid only under modeled clocks, GAP quarantined. PositiveFXcannot silently
+  survive deleted/staleBBO.24source slots=11prepared/5stale/8gapblocks, not fills.
+  Four positive cases need transport capability; two negativeGAP cases must
+  remain failclosed. Complete native outputbounds still not certified.
+- Independent cold metadata verifies chain/encoded checkpoint and descriptor
+  hashes plus unchanged historical terminal/source/artifacts without another
+  source/checkpoint gzipdecode or new account. No full-native/accounting proof.
+  Historical timeout staysFAIL_RETAINED;35.887194scompletion is not an exact
+  matched speedup ratio against a partial failed baseline.
+- Oldupperdebit1798934685+8010156=1806944841B<2GiB; oldcharged521.102952+
+  35.887194=556.990146/600s.43.009854sheadroom is not authority for another read.
+  Original registration/synthetic terminal not overwritten; newactivation,
+  normalized-read audit/cleanup/terminal record actual outcome separately.
+- Host cleanup166PIDs/5168protectedfiles/0busy/mismatch; only empty registered
+  05scratch removed, observedfree+4096B. Combinedretained16498688B<16MiB,
+  phase nonraw28758016B<96MiB at cleanup; compact exit records reference old
+  pinmanifest instead of duplicating it. Preserve all data/blobs/FAILs/artifacts/
+  environments. [Report](../docs/upgrades/q121-16-5/NORMALIZED_READ_EXECUTION_REPORT.md),
+  [facts](../docs/upgrades/q121-16-5/normalized_read_execution_result.json) and
+  [cleanup](../docs/maintenance/Q121_16_5_NORMALIZED_READ_CLEANUP.md).
+  Recommend next approved cold-only FXinvalidation/output-bound contract/design
+  from retained descriptors; no decode retry/native/16.6/CI/push/release.
 
 **Preparation Performance/Durable Custody Journal (approved successor, November2026):**
 - Re-read linked09A-I/data companion6/12 and architecture/cleanup boundaries.

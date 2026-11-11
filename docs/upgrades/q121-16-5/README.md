@@ -1,6 +1,20 @@
 # Q121-16.5 Current Evidence
 
-**Current preparation/guard result:**
+**Current single normalized-read result:**
+[report](NORMALIZED_READ_EXECUTION_REPORT.md),
+[facts](normalized_read_execution_result.json),
+[admission](NORMALIZED_READ_EXECUTION_ADMISSION.md) and
+[host cleanup](../../maintenance/Q121_16_5_NORMALIZED_READ_CLEANUP.md).
+One registered W0/W1commandPASS35.887194s<78.897048s,22016rows/8010156B,
+two CRC/count-complete checkpoints/20sealedstages. No retry, native/account,
+HTTP/build or new financial claim. Six source descriptors remainHELD, not six
+executable requests: fourBASE/COMPETE cannot transport requiredFXinvalidation,
+twoGAP correctly quarantine all slots. K01/K02reuse exact original controls.
+Upperdebit1806944841B<2GiB, charged556.990146/600s; oldFAILs retained. Empty
+05scratch cleaned, data/artifacts/evidence/envs untouched. Next coldFX/output
+contract needs approval; Q121-16.5OPEN, no16.6/CI/push/release.
+
+**Previous preparation/guard result:**
 [report](PREPARATION_SUCCESSOR_REPORT.md),
 [machine facts](preparation_successor_result.json),
 [admission](PREPARATION_SUCCESSOR_ADMISSION.md) and

@@ -1,6 +1,15 @@
 # Build And Test Cleanup
 
-Latest Q121-16.5 preparation/guard successor:
+Latest Q121-16.5 single normalized-read successor:
+[Host cleanup](maintenance/Q121_16_5_NORMALIZED_READ_CLEANUP.md) checks166PIDs/
+5168protectedfiles,0busy/mismatch. Only empty registered05scratch removed,
+observedfree+4096B; all parsed checkpoints/descriptors/oldFAILs/source/data/
+artifacts/envs preserved. Combinedretained16498688B/phase nonraw28758016B at
+capture; compact terminal metadata added later. Source readPASS35.887194s,
+six descriptorsHELD, no financial/native/HTTP/build/16.6. Cold hash audit does
+not decode source/checkpoint gzip again or change failed receipts toPASS.
+
+Previous Q121-16.5 preparation/guard successor:
 [Host cleanup](maintenance/Q121_16_5_PREPARATION_SUCCESSOR_CLEANUP.md) checks169
 PIDs/5081protectedfiles,0busy/mismatch; removes only three registered ignored
 synthetic scratch roots, observedfree+11968512B.164cases/9subtestsPASS and
