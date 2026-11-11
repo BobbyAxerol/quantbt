@@ -74,15 +74,17 @@ def probe(*, owner=c):
 
 def finance(key, output, *, owner=c):
     c = owner
-    for gate in ("pure", "restore", "probe"):
+    for gate in (("pure", "recover", "restore", "probe") if getattr(c,"RECOVERY",False)
+                 else ("pure", "restore", "probe")):
         require_pass(gate, owner=c)
     if hasattr(c, "require_case"):
         c.require_case(key)
     ledger = c.LANE / "native-session-intents"
     ledger.mkdir(exist_ok=True)
     prior = sorted(ledger.glob("*.json"))
-    if len(prior) >= len(c.SELECTED) or key != c.SELECTED[len(prior)]:
-        raise ValueError("five-case fixed order, no retry")
+    selected=getattr(c,"FINANCIAL_SELECTED",c.SELECTED)
+    if len(prior) >= len(selected) or key != selected[len(prior)]:
+        raise ValueError("fixed financial roster/cap, no retry")
     if any(json.loads(p.read_text())["status"] != "PASS"
             for p in (c.LANE / "commands").glob("case-*/receipt.json")):
         raise ValueError("prior case failure stops tranche")
@@ -146,7 +148,7 @@ def finance(key, output, *, owner=c):
 def main(*, owner=c, tests=TESTS):
     c = owner
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("role", choices=("pure", "restore", "probe", "case", "cold"))
+    parser.add_argument("role", choices=("pure", "recover", "restore", "probe", "case", "cold"))
     parser.add_argument("--name", required=True)
     parser.add_argument("--case", choices=c.SELECTED)
     args = parser.parse_args()
@@ -171,7 +173,7 @@ def main(*, owner=c, tests=TESTS):
         runtime_owner(c.ROOT / ".maturin/q121-runtime-owner.lock", phase="q121164-u04-u07-native", command=sys.argv))
     with context:
         try:
-            if args.role in ("pure", "cold"):
+            if args.role in ("pure", "recover", "cold"):
                 from ..request164.boundary import RequestBoundary
                 boundary = RequestBoundary(c.ROOT);boundary.install()
             if args.role == "pure":
@@ -182,8 +184,15 @@ def main(*, owner=c, tests=TESTS):
                     "--junitxml=" + str(output / "junit.xml"), *tests]))
                 from .forecast import forecast
                 c.save(output / "output-forecast.json", forecast(c.cases(), owner=c))
+            elif args.role == "recover":
+                require_pass("pure",owner=c)
+                if not getattr(c,"RECOVERY",False):
+                    raise ValueError("explicit committed-dispatch recovery context required")
+                c.recover(output)
             elif args.role == "restore":
                 require_pass("pure", owner=c)
+                if getattr(c,"RECOVERY",False):
+                    require_pass("recover",owner=c)
                 c.resources(forecast=getattr(c, "RESTORE_RETAINED_FORECAST", 2 * 1024**2))
                 from .artifact import restore
                 c.save(c.LANE / "restore.json", restore(owner=c))
@@ -206,8 +215,9 @@ def main(*, owner=c, tests=TESTS):
                     sorted((c.LANE / "commands").glob("case-*/full-output.json")))
                 for packet in packets:
                     binding = json.loads((packet.parent / "binding.json").read_text())
+                    store=c.packet_store(packet) if hasattr(c,"packet_store") else c.LANE/"blobs"
                     reports[binding["key"]] = reconcile_saved(indexed[binding["key"]][0],
-                        read_packet(packet.parent, store_root=c.LANE / "blobs", binding=binding))
+                        read_packet(packet.parent, store_root=store, binding=binding))
                 if getattr(c, "COLD_FULL_ORACLE", False) and tuple(reports) != c.SELECTED:
                     raise ValueError("complete four-case cold oracle required")
                 c.save(output / "cold-audits.json", reports)

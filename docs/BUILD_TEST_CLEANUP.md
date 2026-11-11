@@ -7,6 +7,15 @@ failed runs. It is not a financial, empirical, remote or release certificate.
 The [unified plan](../upgrade/implement.md#mandatory-buildtest-cleanup-gate) and
 [workspace rules](../AGENTS.md#build-and-test-cleanup) govern this procedure.
 
+Latest Q121-16.4 committed-dispatch recovery/three-pilot continuation:
+[Host cleanup](maintenance/Q121_16_4_U04_U07_COMMITTED_RECOVERY_CLEANUP.md)
+checks160PIDs/1258source pins/3206historical files/63current evidence files,
+0busy/mismatch; removes only native-03scratch,free+7675904B.240pure/U04cold/
+staging/probe/U05/U06PASS; U07fails missing initial effective fee schedule,
+partial packet/NAVnull retained, no retry.62original intents,157.431993/1200s
+including prior charges; combinedretained1368064B/phase118534144B. Artifacts,
+packets/FAILs/JUnit/envs/data preserved; no staging reuse,16.5/CI/release.
+
 Latest Q121-16.4 four-pilot successor execution:
 [Host cleanup](maintenance/Q121_16_4_U04_U07_FOUR_PILOT_SUCCESSOR_CLEANUP.md)
 checks147PIDs/3172historical files/1254source pins/33current evidence files,

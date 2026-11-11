@@ -2,14 +2,36 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Latest authorized state - Q121-16.4 (successor stopped at history oracle):**
-**U04_U07_SUCCESSOR_HISTORY_ORACLE_FAIL_RETAINED_THREE_HELD /
+**Latest authorized state - Q121-16.4 (cold recovery and three pilots executed):**
+**U04_COLD_RECOVERY_U05_U06_PASS_U07_INPUT_GAP_FAIL_RETAINED /
 U04_CARRY_PRICE_FEE_NATIVE_QUALIFIED_LOCAL /
 U08_COLD_CHECKPOINT_CANONICAL_CHAIN_QUALIFIED_LIMITS_RETAINED /
 C1_COLD_AND_PURE_SCOPE_QUALIFIED_LIMITS_RETAINED / BOUNDED_FAMILY_TRANCHES_COMPLETE /
 REQUIRED_TUPLES_U01_U11_RETAINED / PHASE_OPEN / NOT_FULL_GUIDE_PASS**.
-The owner-approved [four-pilot successor](../docs/upgrades/q121-16-4/U04_U07_FOUR_PILOT_SUCCESSOR_REPORT.md)
-now has225purePASS/48new controls, exact-wheel restore and one zero-account
+The approved [committed-dispatch recovery](../docs/upgrades/q121-16-4/U04_U07_COMMITTED_RECOVERY_REPORT.md)
+has240purePASS,0failed/error/skipped; separate cold audit certifies all12U04
+snapshots without account rerun and retains its original FAIL. Same exact-wheel
+restore/zero-account handshakePASS; U05/U06new accountsPASS full cold oracle.
+U05actualpartial1/NAV4.75/debt200reserve25counts remain; U06accrual0/0/80counts,
+NAV49.2/debt outstanding. Third new accountU07fails before financial posting/
+fill because its dynamic fee profile has only effective/available6schedule,
+while initial W order is at1. No eligible baseline schedule; explicit profile
+cannot silently fall back to static bindingfee1. Partial captured/status
+INCOMPLETE/NAVnull; expected cancel-remainder positive path is not certified.
+All3authorized slots spent once, original intents62,29manifest cases unadmitted.
+No request/expected amount, fee/margin/core/Rust/tolerance edit or financial retry.
+Source1258/historical3206/all303Rust pins reconcile; exact old U04packet/FAIL
+remain immutable. [Host cleanup](../docs/maintenance/Q121_16_4_U04_U07_COMMITTED_RECOVERY_CLEANUP.md)
+checks160PIDs,0busy/mismatch; only native-03scratch removed, free+7675904B,
+combinedold/new1368064B/phase118534144Bretained. Cumulative157.431993/1200s
+includes prior58.929099s, no cost reset. Need separate U07input-successor
+approval for explicit baselinefee1at0, keepinglaterfee2at6/risk/expected money,
+then qualification and one new pilot; no rerunU04/U05/U06or native rebuild.
+Four-complete-account final gateNOT_RUN; phaseOPEN/no16.5/CI/push/release.
+
+**Historical native-02 checkpoint, failure retained:**
+The [four-pilot successor](../docs/upgrades/q121-16-4/U04_U07_FOUR_PILOT_SUCCESSOR_REPORT.md)
+had225purePASS/48new controls, exact-wheel restore and one zero-account
 handshakePASS. One actual cash20pilot completes and saves full output, but
 history oracleFAIL stops the remaining three; no retry. Cash3000counts,
 short1/NAV20/IM20/MM10/fee0match independent terminal/posting/risk/reserve
@@ -43268,7 +43290,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.1](#q121-16-1) |01..16;16-W01/W04/W05 |153records reconciled to direct slices or specific downstream gates;47lock successors; optional fixtures; current projection |LOCAL_SCOPE_COMPLETE / OWNER_REVIEW_READY |
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
-| [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | U04_U07_SUCCESSOR_HISTORY_ORACLE_FAIL_RETAINED_THREE_HELD / U04_CARRY_PRICE_FEE_NATIVE_QUALIFIED_LOCAL / U08_COLD_CHAIN_QUALIFIED / C1_COLD_PURE_QUALIFIED / REQUIRED_TUPLES_RETAINED / PHASE_OPEN |
+| [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | U04_COLD_RECOVERY_U05_U06_PASS_U07_INPUT_GAP_FAIL_RETAINED / U04_CARRY_PRICE_FEE_NATIVE_QUALIFIED_LOCAL / U08_COLD_CHAIN_QUALIFIED / C1_COLD_PURE_QUALIFIED / REQUIRED_TUPLES_RETAINED / PHASE_OPEN |
 | [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
@@ -43989,8 +44011,17 @@ prospective recipe/data admission;16.5/16.6still wait sequentially.
 <a id="q121-16-4"></a>
 #### Phase Q121-16.4 - Economic Family Campaigns And Public Alpha Real-Market Acceptance
 
-**Status:** U04_U07_SUCCESSOR_HISTORY_ORACLE_FAIL_RETAINED_THREE_HELD / U04_CARRY_PRICE_FEE_NATIVE_QUALIFIED_LOCAL / U08_COLD_CHECKPOINT_CHAIN_QUALIFIED / C1_COLD_AND_PURE_SCOPE_QUALIFIED_LIMITS_RETAINED / REQUIRED_TUPLES_RETAINED / PHASE_OPEN / NOT_FULL_GUIDE_PASS.
-**Current execution checkpoint:** [successor report](../docs/upgrades/q121-16-4/U04_U07_FOUR_PILOT_SUCCESSOR_REPORT.md)
+**Status:** U04_COLD_RECOVERY_U05_U06_PASS_U07_INPUT_GAP_FAIL_RETAINED / U04_CARRY_PRICE_FEE_NATIVE_QUALIFIED_LOCAL / U08_COLD_CHECKPOINT_CHAIN_QUALIFIED / C1_COLD_AND_PURE_SCOPE_QUALIFIED_LIMITS_RETAINED / REQUIRED_TUPLES_RETAINED / PHASE_OPEN / NOT_FULL_GUIDE_PASS.
+**Current execution checkpoint:** [recovery report](../docs/upgrades/q121-16-4/U04_U07_COMMITTED_RECOVERY_REPORT.md)
+under [admission](../docs/upgrades/q121-16-4/U04_U07_COMMITTED_RECOVERY_ADMISSION.md).
+240purePASS,U04cold12snapshotsPASS/no rerun,exact restore/handshakePASS,U05/U06
+newfinancePASS. U07partial nativefailure: dynamic schedule starts6but first
+order1, no currently eligible baseline. Cash2500counts/zero postings/fills,
+NAVnull/INCOMPLETE; full positive path and four-complete-account gate NOT_RUN.
+Three new slots spent/no retry, original intents62;29other cases unadmitted.
+No core/Rust/request/tolerance change. CleanupPASS is operational, not U07PASS.
+Separate explicit fee-baseline input successor approval needed; no16.5.
+**Historical native-02 execution checkpoint:** [successor report](../docs/upgrades/q121-16-4/U04_U07_FOUR_PILOT_SUCCESSOR_REPORT.md)
 under [owner-approved admission](../docs/upgrades/q121-16-4/U04_U07_FOUR_PILOT_EXECUTION_ADMISSION.md).
 225purePASS,48new controls included; restore/probePASS,one cash20accountCOMPLETE/
 fullpacket saved, then history oracleFAIL. Terminal/journal/risk/reserves match;
@@ -45282,6 +45313,47 @@ No performance/economic/whole-phase acceptance claim. Request separate narrow
 cold oracle/fixture fix and saved-packet audit, then only three unspent pilots
 after PASS/fresh exact staging+handshake; no native rebuild currently indicated.
 No16.5/HTTP/build/optimizer/CI/push/release or automatic financial retry.
+**Committed-dispatch cold recovery and three-pilot continuation (owner-approved;11November2026UTC):**
+[Admission](../docs/upgrades/q121-16-4/U04_U07_COMMITTED_RECOVERY_ADMISSION.md)
+fixes only cold oracle/test histories and continuation bindings, retaining
+all requests/expected amounts/fees/clocks/margin/core/Rust/tolerances. Source
+opportunity remains pre-fill; zero-latency generated match is the committed
+boundary, checked against independent journal and literal position/cash laws.
+No hardcoded outcome-generated IDs; relative matching edge is bounded to
+these fixed graphs, earlier future-deadline allocation holes allowed. Full
+unexposed cause DAG is not claimed. Reviewer init/secondary-roster findings
+fixed before source seal with regressions; reviewer closed.240purePASS,
+0fail/error/skip=177shared+47context+16dispatch/recovery; not additive to old225.
+Cold recover-01PASS on original U04packet12snapshots,0native imports/accounts;
+old FAIL remains. Fresh exact wheel b9615a85.../RECORD/303Rustpins/origin/API0.4/
+ABI0.5/all4handshakesPASS. U05publicaccountPASS:24snapshots,7posting rows,
+BUY1of2at10,fee25counts,short1,available650/reserved25/principal200counts,
+NAV4.75,IM5/MM4,initialshortfall0.25; residualorder/debt remain. U06public
+fill-replayPASS:4exactevents,0/0/80accrualcounts,1posting row,NAV49.2,
+available15000/principal10000/interest80counts; no risk/history requested.
+U07native callFAIL_RETAINED: no currently available effective fee schedule
+at first Worder1, only dynamic revision2effective/available6exists. Static
+bindingfee1does not supply a missing dynamic schedule. Fullpartial packet
+saved,statusINCOMPLETE,NAVnull,cash2500counts,0postings/fills. This is a
+positive-fixture temporal fee-coverage gap; not evidence of a wrong debit or
+permission to change core fallback. No input/oracle/core mutation afterfailure,
+no account retry; final four-complete packet gateNOT_RUN. Cold disposition
+reads all saved outputs without new finance and retains U07partialfailure.
+[Report](../docs/upgrades/q121-16-4/U04_U07_COMMITTED_RECOVERY_REPORT.md) and
+[machine result](../docs/upgrades/q121-16-4/u04_u07_committed_recovery_result.json)
+separate three full oraclePASS from the unqualified U07path. Original intents
+59+3=62; all3current slots spent;29original manifest cases unadmitted. Source
+1258/historical3206/303Rustpins match; seven explicit prior source deltas
+are research oracle/harness/tests only. [Host cleanup](../docs/maintenance/Q121_16_4_U04_U07_COMMITTED_RECOVERY_CLEANUP.md)
+checks160PIDs/63current evidencefiles,0busy/mismatch; removes only native-03
+scratch,free+7675904B,combinedretained1368064B/phase118534144B. Cumulative
+157.431993/1200s includes prior58.929099 plus current59.015448guardcommands,
+2.728458entry,6.758988cleanup,30coldmetadata, not a benchmark or cost reset.
+Request separate versioned U07input successor with explicit revision1fee1
+effective/available0and unchangedlaterfee2at6/risk/expected money; temporal
+preflight before qualification/one new pilot. Keep original34manifest and
+FAILs immutable; do not rerun U04/U05/U06or rebuildnative. Other29/D01-D02/
+whole-phase disposition/16.5separate; no HTTP/build/optimizer/CI/push/release.
 **Goal:** exercise required families as complete researcher-like campaigns,
 not only tiny goldens, with observed market inputs and disclosed model assumptions.
 **Entry / Dependencies:**16.1/16.2;16.3 when a pilot uses WFO; qualified data

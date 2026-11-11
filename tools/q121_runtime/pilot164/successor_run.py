@@ -14,7 +14,7 @@ from ..owner import runtime_owner
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("role", choices=("pure", "restore", "probe", "case", "cold"))
+    parser.add_argument("role", choices=("pure", "recover", "restore", "probe", "case", "cold"))
     parser.add_argument("--name", required=True)
     parser.add_argument("--case", choices=c.SELECTED)
     args = parser.parse_args()
@@ -26,13 +26,15 @@ def main():
                for p in (c.LANE/"guards").glob("*/receipt.json")):
             raise ValueError("prior failed command stops successor; no automatic retry")
         if args.role == "case":
-            for gate in ("pure", "restore", "probe"):
+            for gate in (("pure", "recover", "restore", "probe") if c.RECOVERY else ("pure", "restore", "probe")):
                 c.require_gate(gate)
             c.require_case(args.case,current=args.name)
+        elif c.RECOVERY and args.role == "restore":
+            c.require_gate("pure");c.require_gate("recover")
         elif args.role == "probe" and list((c.LANE/"guards").glob("probe-*")):
             raise ValueError("one zero-account probe only")
-        if args.role == "cold" and len(list((c.LANE/"native-session-intents").glob("*.json"))) != 4:
-            raise ValueError("four saved accounts required for final cold gate")
+        if args.role == "cold" and len(list((c.LANE/"native-session-intents").glob("*.json"))) != c.MAX_CALLS:
+            raise ValueError("all unspent accounts required for final cold gate")
         out = c.LANE/"guards"/args.name;out.mkdir(parents=True, exist_ok=False)
         env = {k:v for k,v in os.environ.items() if not k.startswith(("Q121_", "QUANTBT_"))
             and k not in ("PYTHONPATH", "PYTHONHOME", "PYTEST_ADDOPTS", "PYTEST_PLUGINS")}
@@ -41,6 +43,7 @@ def main():
             OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1", MKL_NUM_THREADS="1",
             NUMBA_NUM_THREADS="1", NUMEXPR_NUM_THREADS="1", RAYON_NUM_THREADS="1",
             Q121_FOUR_PILOT_COMMAND=args.name,
+            Q121_U04_U07_CONTEXT=c.CONTEXT_KEY,
             Q121_FOUR_PILOT_OWNER_FD=str(owner["lock_fd"]))
         c.SCRATCH.mkdir(parents=True, exist_ok=True)
         env.update(TMPDIR=str(c.SCRATCH), NUMBA_CACHE_DIR=str(c.SCRATCH/"numba"),
@@ -89,5 +92,6 @@ if __name__ == "__main__":
     if sys.argv[1:2] == ["--child"]:
         sys.argv.pop(1)
         from .worker import main as run_worker, TESTS
-        raise SystemExit(run_worker(owner=c,tests=(*TESTS,"tests/tools/test_u04_u07_successor.py")))
+        extra=("tests/tools/test_u04_u07_committed.py",) if c.RECOVERY else ()
+        raise SystemExit(run_worker(owner=c,tests=(*TESTS,"tests/tools/test_u04_u07_successor.py",*extra)))
     raise SystemExit(main())

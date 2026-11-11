@@ -24,7 +24,9 @@ def main(*, owner=c):
         checked, busy = host_owners((c.SCRATCH,))
         if busy:
             raise ValueError("pilot scratch still owned: " + str(busy))
-        historical = json.loads((c.LANE / "historical-pins.json").read_text());c.verify(historical)
+        historical = (c.protected_history() if hasattr(c,"protected_history") else
+            json.loads((c.LANE / "historical-pins.json").read_text()))
+        c.verify(historical)
         if c.digest(c.LANE / "historical-pins.json") != entry["historical_pins_sha256"]:
             raise ValueError("historical custody manifest changed")
         current = {str(p.relative_to(c.ROOT)): c.digest(p) for p in c.LANE.rglob("*")

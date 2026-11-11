@@ -148,24 +148,31 @@ def order_literal(case):
 def history_literal(case, state, mark):
     r=case.request
     from tools.q121_runtime.request164.preflight import input_events
-    timeline=[(0, 0, 0, 0, 0, (0, 0, 0))]
+    timeline=[(0, 0, 0, 0, 0, (0, 0, 0), 0)]
     for e in input_events(r):
         if e.available_at <= r.as_of:
             timeline.append((e.available_at, 1, e.economic_at, e.available_at, e.received_at,
-                (e.event_id, e.source_id, e.source_sequence)))
+                (e.event_id, e.source_id, e.source_sequence), e.available_at-1))
+            timeline.append((e.available_at, 1, e.available_at, e.available_at, e.available_at,
+                None, e.available_at))
     if case.tuple_id == "U05":
-        timeline.append((8, 1, 8, 8, 8, (900, (1<<63)|900, 0)))
+        timeline.append((8, 1, 8, 8, 8, None, 8))
     for t in r.observation_plan.grid_times:
-        timeline.append((t, 4, t, t, t, (0, 0, 0)))
-    timeline.append((r.as_of, 5, r.as_of, r.as_of, r.as_of, (0, 0, 0)))
+        timeline.append((t, 4, t, t, t, (0, 0, 0), t))
+    timeline.append((r.as_of, 5, r.as_of, r.as_of, r.as_of, (0, 0, 0), r.as_of))
     timeline.sort(key=lambda row: (row[0], row[1]))
     b={name: [] for name in ("clocks", "identities", "kinds", "nav", "valid", "flow_counts",
         "wallet_keys", "wallet_counts", "position_keys", "position_lots", "position_basis", "position_value", "position_valid",
         "account_ids", "account_nav", "account_valid", "price_keys", "price_clocks", "price_values", "price_revisions")}
     for name in ("wallet", "position", "account", "price"):
         b[name+"_offsets"]=[0]
-    for at, kind, econ, avail, recv, ident in timeline:
-        wallet, lots=state(at)
+    generated = 0
+    for at, kind, econ, avail, recv, ident, state_at in timeline:
+        if ident is None:
+            event_id = (2 << 56) | generated
+            ident = (event_id, (1 << 63) | event_id, 0)
+            generated += 1
+        wallet, lots=state(state_at)
         value=lots*mark if case.tuple_id == "U04" else 0.
         nav=(sum(wallet[:3])-wallet[3])/100+value
         b["clocks"].append((at, econ, avail, recv));b["identities"].append(ident);b["kinds"].append(kind)

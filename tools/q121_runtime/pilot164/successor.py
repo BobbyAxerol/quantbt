@@ -2,6 +2,7 @@
 import json
 import math
 import os
+import sys
 from pathlib import Path
 import time
 from contextlib import nullcontext
@@ -10,26 +11,39 @@ from . import control as legacy
 from .. import qualify as q
 
 ROOT, PARENT, PREP = legacy.ROOT, legacy.PARENT, legacy.PREP
-LANE = PARENT / "u04-u07-native-02"
-SCRATCH = PARENT / "scratch/u04-u07-native-02"
+CONTEXT_KEY = os.environ.get("Q121_U04_U07_CONTEXT", "four-pilot-v1")
+if CONTEXT_KEY not in ("four-pilot-v1", "committed-dispatch-v1"):
+    raise ValueError("known explicit pilot context required")
+RECOVERY = CONTEXT_KEY == "committed-dispatch-v1"
+LANE = PARENT / ("u04-u07-native-03" if RECOVERY else "u04-u07-native-02")
+SCRATCH = PARENT / "scratch" / LANE.name
 TARGET, ENTRY = SCRATCH / "native", LANE / "entry.json"
 MANIFEST, MANIFEST_SHA = legacy.MANIFEST, legacy.MANIFEST_SHA
 SELECTED = legacy.SELECTED[1:]
+FINANCIAL_SELECTED = SELECTED[1:] if RECOVERY else SELECTED
+MAX_CALLS = len(FINANCIAL_SELECTED)
+ENTRY_SCHEMA = "q121164.u04_u07.recovery_entry.v1" if RECOVERY else "q121164.u04_u07.four_pilot_entry.v1"
+PRIOR_CHARGE = 58.929098876193166 if RECOVERY else 0.0
 CANDIDATE = PARENT / "native-candidate-carry-price-fee.json"
 CANDIDATE_SHA = "d900900bb7635bb5ae916e0ca5ee94206a098cc2e323131058f019c90cd005b1"
 WHEEL_SHA = "b9615a853a8345dc1ce0794e1a940658942fb6af46303a00e01782198b19ae0b"
 EXTENSION_SHA = "196a2ebe2f9a4919bc8f2dbf5c6797c71435971c4142dca8efbc211e95d62626"
 BUILD_SHA = "5fa16fe36071b49dcabd714aa3275ba361433d8dcfc93849421fb77239fa85b4"
 RUST_PINS_SHA = "0491f258e38afee2647ee4d7ddb20ba37547f9edc2e712fc4d6ec711847cfd9b"
-RUST_PIN_COUNT, INTENT_COUNT_BEFORE = 303, 58
+RUST_PIN_COUNT, INTENT_COUNT_BEFORE = 303, 59 if RECOVERY else 58
 REQUIRE_OUTPUT_SEAL = COLD_FULL_ORACLE = True
 RESTORE_RETAINED_FORECAST = 64*1024
-ADMISSION = ROOT / "docs/upgrades/q121-16-4/U04_U07_FOUR_PILOT_EXECUTION_ADMISSION.md"
+ADMISSION = ROOT / "docs/upgrades/q121-16-4" / ("U04_U07_COMMITTED_RECOVERY_ADMISSION.md"
+    if RECOVERY else "U04_U07_FOUR_PILOT_EXECUTION_ADMISSION.md")
 QUALIFICATION = PARENT / "carry-price-fee-native"
 QUALIFIED_SOURCE_SHA = "32a143d0b6a5fef1890f2ece69b4710da6d6166ed8d41b2c43a0f194e4c50218"
 QUALIFIED_RECEIPT_SHA = "90ce3d7cfb3c7ac3a064961b19bef425f5e7d33f612f2b34ab5876a4c97cd3c3"
 HARNESS_DELTAS = frozenset("tools/q121_runtime/pilot164/" + n + ".py"
     for n in ("control", "worker", "artifact", "forecast", "cleanup"))
+if RECOVERY:
+    HARNESS_DELTAS = frozenset("tools/q121_runtime/pilot164/"+n+".py"
+        for n in ("oracle", "successor", "successor_run", "worker", "cleanup")) | frozenset({
+            "tests/tools/u04_u07_literal.py", "tests/tools/test_u04_u07_successor.py"})
 digest, save, verify = legacy.digest, legacy.save, legacy.verify
 allocated = q.scratch_bytes
 
@@ -59,19 +73,20 @@ def intent_paths():
 
 
 def validate_entry(entry):
-    if (entry.get("schema") != "q121164.u04_u07.four_pilot_entry.v1"
-            or entry.get("owner_approved") is not True or entry.get("maximum_calls") != 4
+    if (entry.get("schema") != ENTRY_SCHEMA
+            or entry.get("owner_approved") is not True or entry.get("maximum_calls") != MAX_CALLS
             or entry.get("selected") != list(SELECTED)
             or entry.get("manifest_sha256") != MANIFEST_SHA
             or entry.get("wheel_sha256") != WHEEL_SHA
             or entry.get("candidate_sha256") != CANDIDATE_SHA
             or entry.get("intent_count_before") != INTENT_COUNT_BEFORE
+            or RECOVERY and entry.get("financial_selected") != list(FINANCIAL_SELECTED)
             or entry.get("native_builds_authorized") != 0):
         raise ValueError("exact four-case successor grant required")
 
 
 def spent(*, current=None):
-    total = 0.0
+    total = PRIOR_CHARGE
     for path in (LANE / "guards").glob("*/entry.json"):
         receipt = path.with_name("receipt.json")
         if not receipt.exists():
@@ -100,6 +115,8 @@ def resources(*, forecast=0, current=None):
         if r.startswith("MemAvailable:"))
     scratch = allocated(SCRATCH) if SCRATCH.exists() else 0
     retained = allocated(LANE) if LANE.exists() else 0
+    if RECOVERY:
+        retained += allocated(PARENT/"u04-u07-native-02")
     phase, seconds = q.retained_bytes(PARENT), spent(current=current)
     if (fs.f_bavail*fs.f_frsize < 5*1024**3+64*1024**2 or fs.f_favail < 10000
             or ram < 512*1024**2 or scratch > 64*1024**2
@@ -134,8 +151,16 @@ def load_entry():
     history = LANE / "historical-pins.json"
     if digest(history) != entry["historical_pins_sha256"]:
         raise ValueError("historical pin manifest changed")
-    verify(json.loads(history.read_text()))
+    verify(protected_history())
     return entry
+
+
+def protected_history():
+    current = json.loads((LANE/"historical-pins.json").read_text())
+    if RECOVERY:
+        from .recovery import prior_history
+        return prior_history(sys.modules[__name__]) | current
+    return current
 
 
 def require_gate(role):
@@ -151,12 +176,12 @@ def require_gate(role):
 
 def require_case(key, *, current=None):
     prior = sorted((LANE / "native-session-intents").glob("*.json"))
-    if len(prior) >= 4 or key != SELECTED[len(prior)]:
+    if len(prior) >= MAX_CALLS or key != FINANCIAL_SELECTED[len(prior)]:
         raise ValueError("four-case order/cap/spent slot; no retry")
     outputs = set()
     for i, path in enumerate(prior):
         old = json.loads(path.read_text())
-        if old.get("binding", {}).get("key") != SELECTED[i]:
+        if old.get("binding", {}).get("key") != FINANCIAL_SELECTED[i]:
             raise ValueError("prior intent roster/binding differs")
         output = ROOT / old["output"]
         outputs.add(output.name)
@@ -170,11 +195,11 @@ def require_case(key, *, current=None):
 
 def saved_packets():
     paths=sorted((LANE/"native-session-intents").glob("*.json"))
-    if len(paths)!=4:
-        raise ValueError("exactly four saved intents required")
+    if len(paths)!=MAX_CALLS:
+        raise ValueError("exact saved intent roster required")
     packets=[]
     rows={r["key"]:r for r in json.loads(MANIFEST.read_text())["cases"]}
-    for key,path in zip(SELECTED,paths,strict=True):
+    for key,path in zip(FINANCIAL_SELECTED,paths,strict=True):
         intent=json.loads(path.read_text());binding=intent["binding"]
         output=ROOT/intent["output"]
         if (binding["key"]!=key or binding["entry_sha256"]!=digest(ENTRY)
@@ -192,21 +217,43 @@ def saved_packets():
         packets.append(output/"full-output.json")
     if set(packets)!=set((LANE/"commands").glob("case-*/full-output.json")):
         raise ValueError("unbound or duplicate cold packet")
+    if RECOVERY:
+        require_gate("recover")
+        from .recovery import prior_packet
+        return [prior_packet(sys.modules[__name__])] + packets
     return packets
+
+
+def packet_store(packet):
+    if RECOVERY and packet.parent == PARENT/"u04-u07-native-02/commands/case-01":
+        return PARENT/"u04-u07-native-02/blobs"
+    return LANE/"blobs"
+
+
+def recover(output):
+    from .recovery import audit_prior
+    return audit_prior(sys.modules[__name__], output)
 
 
 def qualified_source_lineage():
     folder=QUALIFICATION / "commands/native-domain-regression-01"
     if digest(folder/"source-pins.json")!=QUALIFIED_SOURCE_SHA or digest(folder/"receipt.json")!=QUALIFIED_RECEIPT_SHA:
         raise ValueError("qualified source manifest/receipt custody differs")
-    pins = json.loads((folder/"source-pins.json").read_text())
+    if RECOVERY:
+        from .recovery import prior_entry
+        pins = prior_entry(sys.modules[__name__])["source_pins"]
+    else:
+        pins = json.loads((folder/"source-pins.json").read_text())
     changed = {n: dict(before=h, after=digest(ROOT/n)) for n,h in pins.items() if digest(ROOT/n) != h}
     if set(changed) != HARNESS_DELTAS:
-        raise ValueError("only five explicit research-harness source deltas allowed")
+        raise ValueError("only explicit research-harness/oracle source deltas allowed")
     return pins, changed
 
 
 def init():
+    if RECOVERY:
+        from .recovery import init as initialize
+        return initialize(sys.modules[__name__])
     start = time.monotonic()
     if LANE.exists() or SCRATCH.exists():
         raise ValueError("fresh successor roots required")
@@ -216,7 +263,6 @@ def init():
         raise ValueError("original intent counter changed")
     old_pins, changed = qualified_source_lineage()
     from .artifact import verified_members
-    import sys
     verified_members(owner=sys.modules[__name__])
     history = {str(p.relative_to(ROOT)):digest(p) for p in PARENT.rglob("*")
         if p.is_file() and not p.is_relative_to(PARENT/"scratch")}

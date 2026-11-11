@@ -11,10 +11,10 @@ from tools.q121_runtime.pilot164.forecast import forecast
 
 
 def entry():
-    return dict(schema="q121164.u04_u07.four_pilot_entry.v1", owner_approved=True,
-        maximum_calls=4, selected=list(c.SELECTED), manifest_sha256=c.MANIFEST_SHA,
+    return dict(schema=c.ENTRY_SCHEMA, owner_approved=True,
+        maximum_calls=c.MAX_CALLS, selected=list(c.SELECTED), financial_selected=list(c.FINANCIAL_SELECTED), manifest_sha256=c.MANIFEST_SHA,
         wheel_sha256=c.WHEEL_SHA, candidate_sha256=c.CANDIDATE_SHA,
-        intent_count_before=58, native_builds_authorized=0)
+        intent_count_before=c.INTENT_COUNT_BEFORE, native_builds_authorized=0)
 
 
 def test_exact_grant_and_unchanged_request_roster():
@@ -81,22 +81,22 @@ def test_only_explicit_harness_deltas_not_financial_source(monkeypatch):
     name=next(n for n in pins if n.startswith("rust/"))
     original=c.digest
     monkeypatch.setattr(c,"digest",lambda p:"0"*64 if p==c.ROOT/name else original(p))
-    with pytest.raises(ValueError,match="five explicit"):
+    with pytest.raises(ValueError,match="explicit"):
         c.qualified_source_lineage()
 
 
-@pytest.mark.parametrize("count",range(5))
+@pytest.mark.parametrize("count",range(c.MAX_CALLS+1))
 def test_case_sequence_no_duplicate_or_fifth_call(count,tmp_path,monkeypatch):
     monkeypatch.setattr(c,"LANE",tmp_path)
     ledger=tmp_path/"native-session-intents";ledger.mkdir()
     for i in range(count):
         output=tmp_path/"commands"/f"case-{i+1:02}"
-        (ledger/f"{i+1:02}.json").write_text(json.dumps({"output":str(output),"binding":{"key":c.SELECTED[i]}}))
+        (ledger/f"{i+1:02}.json").write_text(json.dumps({"output":str(output),"binding":{"key":c.FINANCIAL_SELECTED[i]}}))
         guard=tmp_path/"guards"/output.name;guard.mkdir(parents=True)
         (guard/"receipt.json").write_text(json.dumps({"status":"PASS"}))
-    if count<4:
-        c.require_case(c.SELECTED[count])
-    for key in (*c.SELECTED[:count],c.legacy.SELECTED[0]):
+    if count<c.MAX_CALLS:
+        c.require_case(c.FINANCIAL_SELECTED[count])
+    for key in (*c.FINANCIAL_SELECTED[:count],c.legacy.SELECTED[0]):
         with pytest.raises(ValueError,match="order/cap/spent"):
             c.require_case(key)
 
@@ -105,16 +105,16 @@ def test_uncertain_prior_intent_blocks_next_account(tmp_path,monkeypatch):
     monkeypatch.setattr(c,"LANE",tmp_path)
     ledger=tmp_path/"native-session-intents";ledger.mkdir()
     (ledger/"01.json").write_text(json.dumps({"output":str(tmp_path/"commands/case-01"),
-        "binding":{"key":c.SELECTED[0]}}))
+        "binding":{"key":c.FINANCIAL_SELECTED[0]}}))
     with pytest.raises(ValueError,match="not fully qualified"):
-        c.require_case(c.SELECTED[1])
+        c.require_case(c.FINANCIAL_SELECTED[1])
 
 
 def test_missing_intent_cannot_make_completed_case_runnable_again(tmp_path,monkeypatch):
     monkeypatch.setattr(c,"LANE",tmp_path)
     (tmp_path/"guards/case-01").mkdir(parents=True)
     with pytest.raises(ValueError,match="missing intent"):
-        c.require_case(c.SELECTED[0],current="case-02")
+        c.require_case(c.FINANCIAL_SELECTED[0],current="case-02")
 
 
 @pytest.mark.parametrize("guard_status",[None,"FAIL_RETAINED","PASS"])
@@ -139,7 +139,7 @@ def test_incomplete_command_is_not_a_reset_budget(tmp_path,monkeypatch):
     (out/"entry.json").write_text("{}")
     with pytest.raises(ValueError,match="nonterminal"):
         c.spent()
-    assert c.spent(current="case-01")==0
+    assert c.spent(current="case-01")==c.PRIOR_CHARGE
 
 
 def test_hardlinked_pins_are_counted_once(tmp_path):
@@ -182,6 +182,8 @@ def test_corrupt_staging_is_denied_before_native_import(role,tmp_path,monkeypatc
 
 @pytest.mark.parametrize("mutation",[None,"missing","duplicate","changed-request"])
 def test_cold_gate_requires_exact_four_intent_bound_packets(mutation,tmp_path,monkeypatch):
+    monkeypatch.setattr(c,"RECOVERY",False);monkeypatch.setattr(c,"MAX_CALLS",4)
+    monkeypatch.setattr(c,"FINANCIAL_SELECTED",c.SELECTED)
     monkeypatch.setattr(c,"ROOT",tmp_path);monkeypatch.setattr(c,"LANE",tmp_path/"lane")
     monkeypatch.setattr(c,"ENTRY",c.LANE/"entry.json")
     c.LANE.mkdir();c.ENTRY.write_text("{}");sha=c.digest(c.ENTRY)
@@ -220,4 +222,4 @@ def test_cleanup_charges_guard_duration_not_shorter_child(tmp_path,monkeypatch):
     (out/"receipt.json").write_text('{"seconds":3}')
     child=tmp_path/"commands/pure-01";child.mkdir(parents=True)
     (child/"receipt.json").write_text('{"seconds":0.5}')
-    assert c.cleanup_command_seconds(1)==3
+    assert c.cleanup_command_seconds(1)==3+c.PRIOR_CHARGE

@@ -317,7 +317,9 @@ def _history(case, result, groups, states, opening, initial_lots, mark):
         offsets[label] = v
     _need(_values(b, "flow_counts", "uint64") == [0] * count, "unexpected history flow")
     external, seen, lineage, cursor = _events(case.request), set(), [], 0
-    filled = False
+    from .committed_dispatch import CommittedFillBoundary
+    boundary = CommittedFillBoundary(402 if case.tuple_id == "U04" else 503
+        if case.tuple_id == "U05" else 712, case.key != KEYS[0], _need)
     grids = []
     for i, ((sampled, economic, available, received), identity, kind) in enumerate(zip(clocks, identities, kinds, strict=True)):
         _need(0 <= economic <= available <= received and available <= sampled <= case.request.as_of
@@ -338,8 +340,7 @@ def _history(case, result, groups, states, opening, initial_lots, mark):
                       "source event clocks/identity differ")
             else:
                 _need(source == (1 << 63) | ident and sequence == 0, "generated event source identity differs")
-            if ident == (402 if case.tuple_id == "U04" else 503 if case.tuple_id == "U05" else 712):
-                filled = case.key != KEYS[0]
+        filled = boundary.observe(kind, ident, external, (sampled, economic, available, received))
         w0, w1 = offsets["wallet"][i:i + 2]
         p0, p1 = offsets["position"][i:i + 2]
         a0, a1 = offsets["account"][i:i + 2]
@@ -349,7 +350,7 @@ def _history(case, result, groups, states, opening, initial_lots, mark):
               and valid[i] and not header["issues"][i], "invalid/masked history state")
         actual_lots = lots[p0] if p1 > p0 else 0
         expected_lots = initial_lots + ((-1 if case.tuple_id == "U04" else 1) if filled else 0)
-        _need(actual_lots == expected_lots, "history position differs from supplied opportunity")
+        _need(actual_lots == expected_lots, "history position differs from committed dispatch")
         actual_wallet = wallet[w0]
         matches = [j for j in range(cursor, len(states)) if states[j] == (actual_wallet, actual_lots)
                    and all(g["available"] <= sampled for g in groups[cursor:j])]
@@ -392,6 +393,7 @@ def _history(case, result, groups, states, opening, initial_lots, mark):
             _near(prices[k], expected_price, "history price")
             _need(priceclocks[k] == (supplied.economic_at, supplied.available_at, supplied.maximum_age_ns)
                   and revisions[k] == supplied.revision, "history price vintage differs")
+    boundary.finish()
     _need(kinds[0] == 0 and clocks[0][0] == 0 and kinds[-1] == 5
           and clocks[-1][0] == case.request.as_of and grids == list(case.request.observation_plan.grid_times)
           and cursor == len(groups) and set(external) <= seen, "missing opening/grid/closing/source/commit witness")
