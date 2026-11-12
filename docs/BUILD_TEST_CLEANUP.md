@@ -1,6 +1,16 @@
 # Build And Test Cleanup
 
-Latest Q121-16.5 checkpoint admission preparation exit:
+Latest Q121-16.5 metadata-schema successor exit:
+[Host cleanup](maintenance/Q121_16_5_CHECKPOINT_METADATA_SCHEMA_SUCCESSOR_CLEANUP.md)
+checks159PIDs/1220source pins/99metadata hashes/15current files,0busy/mismatch;
+924oldstats and four payload stat identities reconcile without byte opens.
+Exact synthetic scratch removed, observedfree+6778880B; legacy logical-byte
+key is3817472allocated bytes, not a second saving. Seal/485primary/16subtests/
+architecturePASS,0skip/failure/violation. Upperdebit202.698709/600s carries
+150.206862s; allFAILs/evidence retained. Scratch0, phaseOPEN, six cases/output
+HELD. No actual decode/native/16.6/CI/release or current read reservation.
+
+Previous Q121-16.5 checkpoint admission preparation exit:
 [Metadata-only custody](maintenance/Q121_16_5_CHECKPOINT_INVENTORY_PREFLIGHT_CLEANUP.md)
 retains sealFAIL before entry/scratch creation: new adapter expects evidence_pins
 but historical metadata uses delta_pins. Collection/pure/architectureNOT_RUN;

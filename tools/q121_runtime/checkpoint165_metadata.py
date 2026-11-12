@@ -13,6 +13,18 @@ NORMALIZED = DOC + "normalized_read_execution_result.json"
 DATA_SHA = "fa32e47dd5aa7b768ef9b4c45c14998b9b054518d2db1a1699bff3a964ee8e8c"
 NORMALIZED_SHA = "8b26ad072ae77c37f8ab0d2df8ff1bf9b241ece9f9d6b776a4bbb581286e7f67"
 JOURNAL = ".maturin/q121-16-5/attempt-001/preparation-successor-05/normalize/progress/"
+NORMALIZED_SCHEMA = "quantbt.q121165.normalized_read_execution_result.v1"
+
+
+def normalized_pins(value):
+    require(type(value) is dict and value.get("schema") == NORMALIZED_SCHEMA,
+            "CHECKPOINT_NORMALIZED_SCHEMA")
+    pins = value.get("delta_pins")
+    require(type(pins) is dict and 0 < len(pins) <= 256
+            and JOURNAL + "progress.json" in pins
+            and all(type(n) is str and type(h) is str and re.fullmatch(r"[0-9a-f]{64}", h)
+                    for n, h in pins.items()), "CHECKPOINT_NORMALIZED_DELTA_PINS")
+    return dict(pins)
 
 
 def _read(root, name, sha, pins):
@@ -41,10 +53,10 @@ def prepare(root):
     pins = {}
     data = _read(root, DATA, DATA_SHA, pins)
     old = _read(root, NORMALIZED, NORMALIZED_SHA, pins)
+    expected = normalized_pins(old)
     require(old["status"] == "NORMALIZED_READ_PASS_SOURCE_REQUESTS_HELD"
             and old["progress"]["cumulative_decompression_upper_debit"] == 1_806_944_841,
             "CHECKPOINT_NORMALIZED_PREDECESSOR")
-    expected = old["evidence_pins"]
     header = _read(root, JOURNAL + "progress.json", expected[JOURNAL + "progress.json"], pins)
     head, completed = digest(header), {}
     names = sorted(n for n in expected if re.fullmatch(re.escape(JOURNAL) + r"event-[0-9]{4}\.json", n))

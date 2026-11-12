@@ -2,7 +2,20 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Current result - Q121-16.5 checkpoint admission seal FAIL_RETAINED:**
+**Current result - Q121-16.5 checkpoint metadata seal/pure/architecture PASS:**
+[Report](../docs/upgrades/q121-16-5/CHECKPOINT_METADATA_SCHEMA_SUCCESSOR_REPORT.md),
+[facts](../docs/upgrades/q121-16-5/checkpoint_metadata_schema_successor_result.json),
+[registration](../docs/upgrades/q121-16-5/CHECKPOINT_METADATA_SCHEMA_SUCCESSOR_REGISTRATION.md)
+and [host cleanup](../docs/maintenance/Q121_16_5_CHECKPOINT_METADATA_SCHEMA_SUCCESSOR_CLEANUP.md).
+Exact V1 delta_pins mapping, no fallback. Two-reference metadata admission
+sealed; decode/native/source-certified flags remainfalse. Fresh485primary/
+16subtestsPASS,0skip/failure; architecturePASS. Cleanup159PIDs/1220pinsPASS,
+scratch0; oldFAILs/source/evidence intact. Upperdebit202.698709/600s carries
+150.206862s. Approved narrow scope closes, not phase16.5. Six cases/output
+HELD; bounded reader/inventory and actual decode need separate approval,
+native later. No actual decode/native/16.6/CI/push/release performed.
+
+**Previous result - Q121-16.5 checkpoint admission seal FAIL_RETAINED:**
 [Report](../docs/upgrades/q121-16-5/CHECKPOINT_INVENTORY_PREFLIGHT_REPORT.md),
 [facts](../docs/upgrades/q121-16-5/checkpoint_inventory_preflight_result.json),
 [registration](../docs/upgrades/q121-16-5/CHECKPOINT_INVENTORY_PREFLIGHT_REGISTRATION.md)
@@ -43773,7 +43786,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
 | [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | CLOSED_BOUNDED_CURRENT_CAPABILITY_WITH_OWNER_ACCEPTED_LIMITS / NOT_FULL_GUIDE_PASS / 16.6_AND_16.8_DEPENDENCIES_RETAINED |
-| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | CHECKPOINT_ADMISSION_SEAL_FAIL_METADATA_MAPPING / PURE_NOT_RUN / SOURCE_OUTPUT_HELD / PHASE_OPEN |
+| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | CHECKPOINT_METADATA_SEAL_485_PURE_16_SUBTESTS_ARCHITECTURE_CLEANUP_PASS / DECODE_NOT_AUTHORIZED / SOURCE_OUTPUT_HELD / PHASE_OPEN |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
 | [Q121-16.8](#q121-16-8) |16-W01..W06 | Final-source artifacts, applicable coverage, separately authorized remote gate and handoff | PROPOSED_NOT_STARTED |
@@ -46131,7 +46144,23 @@ admission precedes finance; no full-phase PASS or16.5/CI/publication activation.
 <a id="q121-16-5"></a>
 #### Phase Q121-16.5 - Observed Liquidity, Parent/Package Coverage And Calibratable Costs
 
-**Current checkpoint admission preparation result (12 November2026):**
+**Current checkpoint metadata-schema successor result (12 November2026):**
+[Report](../docs/upgrades/q121-16-5/CHECKPOINT_METADATA_SCHEMA_SUCCESSOR_REPORT.md),
+[facts](../docs/upgrades/q121-16-5/checkpoint_metadata_schema_successor_result.json),
+[registration](../docs/upgrades/q121-16-5/CHECKPOINT_METADATA_SCHEMA_SUCCESSOR_REGISTRATION.md)
+and [cleanup](../docs/maintenance/Q121_16_5_CHECKPOINT_METADATA_SCHEMA_SUCCESSOR_CLEANUP.md).
+Exact normalized-read V1 delta_pins, reject fallback/schema/hash/chain errors;
+two-reference metadata admission sealPASS with actual decode/native flagsfalse.
+43plain metadata files authenticated; four payloads stat-only, no byte opens.
+Fresh485primary/16subtestsPASS across12files,0skip/failure; architecturePASS,
+0violations. Old375PASS not added to current count. Hostcleanup159PIDs/1220pins/
+99metadata hashes/924stats/15current filesPASS, scratch0; observedfree+6778880B.
+All oldFAILs/data/artifacts/envs preserved,202.698709/600s upperdebit carries
+150.206862s. Approved narrow scope closes, actual six cases/outputHELD and
+phaseOPEN. Next separate reader/inventory grant must qualify synthetic guards
+before2checkpoint reads; no actual decode/native/16.6/CI/push/release now.
+
+**Previous checkpoint admission preparation result (12 November2026):**
 [Report](../docs/upgrades/q121-16-5/CHECKPOINT_INVENTORY_PREFLIGHT_REPORT.md),
 [facts](../docs/upgrades/q121-16-5/checkpoint_inventory_preflight_result.json),
 [registration](../docs/upgrades/q121-16-5/CHECKPOINT_INVENTORY_PREFLIGHT_REGISTRATION.md)
@@ -46479,6 +46508,27 @@ firm RFQ/native-spread or venue PM needs its own evidence, not an alias of this 
 actual source windows, model parameters, uncertainty, source/native pins and cleanup.
 **Commit Boundary / Rollback:** separate policy correctness fixes from any
 approved calibration/performance change; retain explicit model/profile versions.
+
+**Checkpoint Metadata Schema Successor Journal (12 November2026, Asia/Saigon):**
+- Owner approves versioned delta_pins mapping, synthetic historical fixture,
+  new seal/pure/architecture/cleanup; no decode/native permission. Existing
+  admission, production/Rust/accounting/publisher/roster remain unchanged.
+- Static reviewer catches expected-message regex mismatch before seal; fix
+  assertions and strengthen fake-payload guards for builtins/io/os.open,
+  including descriptor-relative opens. Reviewer closed, no source retry.
+- Authenticate failed-source94ccdaf and all prior evidence/costs; seal1220pins,
+  43plain metadata files and four payload stat references. Admission hash
+  d1c47fadd5b856fc6c2413c0e73888e50ec9c9dd841818174528152ecebe5f8d;
+  decode/native/source-certified flagsfalse, UNKNOWN terms preserved.
+- Fresh485primary/16subtestsPASS,0skip/failure; architecturePASS/0violations.
+  Includes46admission,19metadata,45synthetic progress and375existing pure cases.
+  No actual source/native/calibration qualification follows from syntheticPASS.
+- Hostcleanup159PIDs/1220pins/99metadata hashes/924oldstats/15current filesPASS,
+  0busy/mismatch. Only synthetic scratch removed, observedfree+6778880B;
+  legacy removed_logical_bytes3817472 is allocated blocks, not logical length.
+  Upperdebit202.698709/600s carries150.206862s plus new work/30s allowance.
+  OldFAILs preserved, scratch0. Six cases/outputHELD; no actual decode/native/
+  16.6/CI/release. Next reader/inventory execution still needs owner approval.
 
 **Checkpoint Admission Preparation Journal (12 November2026, Asia/Saigon):**
 - Owner approves preparing/sealing W0/W1 inventory admission and pure preflight
