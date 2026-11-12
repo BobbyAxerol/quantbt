@@ -2,7 +2,27 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Current result - Q121-16.5 N13coldPASS, regression2709PASS/guardFAIL:**
+**Current result - Q121-16.5 scoped guard/regression/architecture PASS:**
+[Report](../docs/upgrades/q121-16-5/FX_REGRESSION_GUARD_REPORT.md),
+[facts](../docs/upgrades/q121-16-5/fx_regression_guard_result.json) and
+[cleanup](../docs/maintenance/Q121_16_5_FX_REGRESSION_GUARD_CLEANUP.md).
+80purePASS(includes28guard cases), fresh same-wheel identityPASS;107remaining
+regressionPASS. Reuse2709completePASS:2816unique witnesses,0overlap/missing/skip,
+not a fresh full-suite rerun. Architecture/hostcleanupPASS; all historicalFAILs
+preserved.42actualFXcontrols/N13coldPASS reused,45bounded attempts unchanged.
+Approved narrow task complete; six source cases/outputHELD, phaseOPEN.
+No Rust build, market pilot/decode,16.6,CI,push or release.
+
+**Previous approval - Q121-16.5 scoped read-guard successor:**
+[Registration](../docs/upgrades/q121-16-5/FX_REGRESSION_GUARD_REGISTRATION.md)
+freezes descriptor-relative/context-safe read guard and pure positive/negative
+controls; retain payload/network denial. Authenticate/reuse2709completePASS,
+42actualFXcontrols/N13coldPASS; run only107remaining regression nodes, then
+architecture/cleanup on the same freshly staged wheel. Carry573.534881s and
+45bounded attempts, no Rust build or financial-source change. New failure stops;
+six source cases/outputHELD, phaseOPEN, no pilot/decode/16.6/CI/push/release.
+
+**Previous result - Q121-16.5 N13coldPASS, regression2709PASS/guardFAIL:**
 [Report](../docs/upgrades/q121-16-5/FX_N13_SUCCESSOR_REPORT.md),
 [facts](../docs/upgrades/q121-16-5/fx_n13_successor_result.json) and
 [cleanup](../docs/maintenance/Q121_16_5_FX_N13_SUCCESSOR_CLEANUP.md).
@@ -43684,7 +43704,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
 | [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | CLOSED_BOUNDED_CURRENT_CAPABILITY_WITH_OWNER_ACCEPTED_LIMITS / NOT_FULL_GUIDE_PASS / 16.6_AND_16.8_DEPENDENCIES_RETAINED |
-| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | N13_COLD_PASS / REG2709PASS_GUARD_FAIL_RETAINED / HOST_CLEANUP_PASS / SIX_SOURCE_CASES_HELD |
+| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | NARROW_GUARD_PASS / REG2816_COMBINED_PASS / ARCH_HOST_CLEANUP_PASS / SIX_SOURCE_CASES_OUTPUT_HELD |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
 | [Q121-16.8](#q121-16-8) |16-W01..W06 | Final-source artifacts, applicable coverage, separately authorized remote gate and handoff | PROPOSED_NOT_STARTED |
@@ -46042,6 +46062,24 @@ admission precedes finance; no full-phase PASS or16.5/CI/publication activation.
 <a id="q121-16-5"></a>
 #### Phase Q121-16.5 - Observed Liquidity, Parent/Package Coverage And Calibratable Costs
 
+**Current regression guard successor result:**
+[Report](../docs/upgrades/q121-16-5/FX_REGRESSION_GUARD_REPORT.md) and
+[facts](../docs/upgrades/q121-16-5/fx_regression_guard_result.json):80purePASS,
+28guard cases included; same wheel fresh-stage/identityPASS. Only107remaining
+regression nodes executed/PASS;2709completePASS reused,2816unique witnesses,
+0overlap/missing/skip. Architecture/hostcleanupPASS, all oldFAILs retained.
+42actualFXcontrols/N13coldPASS and197N13pure cases reused, not rerun; bounded
+attempts45/64. Approved narrow task complete, not whole-phasePASS: six source
+cases and actual output boundsHELD, no pilot/decode/16.6/CI/push/release.
+
+**Previous approved regression guard successor:**
+[Registration](../docs/upgrades/q121-16-5/FX_REGRESSION_GUARD_REGISTRATION.md)
+authorizes only scoped dir_fd read-guard repair, pure safety controls and exact
+107unfinished regression nodes after fresh same-wheel stage/identity. Reuse
+2709completePASS plus42actualFXcontrols/N13coldPASS; no rerun of accounts or
+changed financial assertions/codecs. Carry573.534881s/45bounded attempts;
+new failure stops, all oldFAILs retained. No Rust build/pilot/decode or16.6.
+
 **Current N13 cold-oracle successor result:**
 [Report](../docs/upgrades/q121-16-5/FX_N13_SUCCESSOR_REPORT.md) and
 [facts](../docs/upgrades/q121-16-5/fx_n13_successor_result.json):248purePASS,
@@ -46291,6 +46329,27 @@ firm RFQ/native-spread or venue PM needs its own evidence, not an alias of this 
 actual source windows, model parameters, uncertainty, source/native pins and cleanup.
 **Commit Boundary / Rollback:** separate policy correctness fixes from any
 approved calibration/performance change; retain explicit model/profile versions.
+
+**Regression Guard Successor Journal (12 November2026, Asia/Saigon):**
+- Seal1383inputs/original1164pins and production/Rust inventory unchanged.
+  80purePASS includes28scoped guard tests/9fresh synthetic child controls;
+  descriptors, no-follow/symlinks, network, thread attribution/error reset pass.
+  Same exact wheel fresh-stage/loaded identityPASS without Rust build/retest.
+- Execute only107sealed remaining regression nodes: allPASS,0guard denial.
+  Reconcile disjoint107new+2709reused completePASS against original2816roster;
+  0missing/overlap/skip. ArchitecturePASS, thresholds unchanged. All oldFAILs
+  retained,42actualFXcontrols/N13coldPASS not rerun;45bounded attempts unchanged.
+- Hostcleanup145PIDs/1418pins/0busy/mismatchPASS; only guard import/pytest roots
+  removed, observedfree+11636736B. Operationalledger591.441535s includes prior
+  573.534881s; final cold/static costs in facts. Worker closed, narrow taskPASS,
+  source cases/full-outputHELD; no whole-phase/16.6/CI/push/release activation.
+- Owner approves only narrow read guard, reuse2709PASS and107remaining tests,
+  then architecture/cleanup. Parent owns guard/reconciliation/consumer selection;
+  one disjoint worker authors synthetic pure guard tests without execution.
+- Freeze freshfx-guard-v5lane/import/pytest roots, unchanged resource caps and
+  573.534881scarried into1800s. Descriptor-relative/context-safe attribution
+  preserves payload/network denial. No production/Rust/financial/codec change,
+  new bounded accounts or source decode; all failure history remains intact.
 
 **N13 Cold Oracle Successor Journal (12 November2026, Asia/Saigon):**
 - Seal1380inputs,1164originalpins/production+Rust inventories unchanged.

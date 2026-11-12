@@ -20,7 +20,8 @@ def command(name):
             "--basetemp", str(C.pytest_root / "pure"), "--junitxml", str(C.lane / "commands/pure/junit.xml"),
             "tests/tools/test_fxnative165_qualification.py", "tests/contracts/test_q121_runtime_owner.py",
             "tests/tools/test_dust164_qualification.py",
-            *(["tests/tools/test_fxnative165_n13_oracle.py"] if C.key == "fx-n13-v4" else [])],
+            *(["tests/tools/test_fxnative165_n13_oracle.py"] if C.key == "fx-n13-v4" else []),
+            *(["tests/tools/test_fxnative165_read_guard.py"] if C.key == "fx-guard-v5" else [])],
         "rust-engine": [*rust, "-p", "quantbt-engine", "--", "--test-threads=1"],
         "rust-dependents": [*rust, *[arg for p in ("domain", "execution", "strategy-ir", "batch", "portfolio", "package")
                                     for arg in ("-p", "quantbt-" + p)], "--", "--test-threads=1"],

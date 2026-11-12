@@ -1,6 +1,15 @@
 # Build And Test Cleanup
 
-Latest Q121-16.5 N13cold successor operational exit:
+Latest Q121-16.5 scoped regression guard operational exit:
+[Host cleanup](maintenance/Q121_16_5_FX_REGRESSION_GUARD_CLEANUP.md) checks145PIDs/
+1418protected files,0busy/mismatch; removes only two registered guard import/
+pytest roots, observedfree+11636736B. Scratch0; all source/wheel/evidence/data/
+envs preserved.80pure/107new regression/architecturePASS;2709oldPASS reused,
+not rerun, allFAILs retained.42actualFXcontrols/N13coldPASS reused;45bounded
+attempts unchanged. Operationalledger591.441535s carries573.534881s, final
+cold/static costs additional. Narrow taskPASS, source cases/outputHELD.
+
+Previous Q121-16.5 N13cold successor operational exit:
 [Host cleanup](maintenance/Q121_16_5_FX_N13_SUCCESSOR_CLEANUP.md) checks145PIDs/
 1416protected files,0busy/mismatch; removes only two registered N13import/
 pytest scratch roots, observedfree+9990144B. Scratch0; old/current evidence,

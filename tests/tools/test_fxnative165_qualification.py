@@ -239,3 +239,18 @@ def test_n13_context_is_cold_then_regression_without_new_control_or_build(monkey
     for name in ("fx", "collect", "native-build", "rust-engine", "rust-dependents"):
         with pytest.raises(ValueError, match="unregistered"):
             run.command(name)
+
+
+def test_guard_context_cannot_replay_full_fx_or_rust_or_n13(monkeypatch):
+    c = context.Context("fx-guard-v5")
+    monkeypatch.setattr(run, "C", c)
+    assert c.order == ("pure", "stage", "identity", "regression", "architecture")
+    assert c.previous_calls == 45
+    assert c.target != context.Context("fx-n13-v4").target
+    assert c.lane.name == "fx-regression-guard-successor-01"
+    pure = run.command("pure")
+    assert "tests/tools/test_fxnative165_read_guard.py" in pure
+    assert "tests/tools/test_fxnative165_n13_oracle.py" not in pure
+    for name in ("fx", "cold", "collect", "native-build", "rust-engine", "rust-dependents"):
+        with pytest.raises(ValueError, match="unregistered"):
+            run.command(name)

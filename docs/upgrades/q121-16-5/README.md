@@ -1,6 +1,16 @@
 # Q121-16.5 Current Evidence
 
-**Current successor: N13coldPASS, regression2709PASS/guardFAIL retained:**
+**Current successor: scoped guard/regression/architecture PASS:**
+[Report](FX_REGRESSION_GUARD_REPORT.md), [facts](fx_regression_guard_result.json)
+and [cleanup](../../maintenance/Q121_16_5_FX_REGRESSION_GUARD_CLEANUP.md).
+80purePASS(28guard cases), same-wheel fresh stage/identityPASS. Only107remaining
+regression cases run/PASS; reuse2709completePASS gives2816unique witnesses,
+0overlap/missing/skip. ArchitecturePASS; all oldFAILs remain unchanged.42actual
+FXcontrols/N13coldPASS reused, bounded ledger45/64. HostcleanupPASS. Narrow
+task complete, not whole-phasePASS: six source cases/full-outputHELD; no Rust
+build/pilot/decode/16.6/CI/push/release. Combined result is not a fresh full rerun.
+
+**Previous successor: N13coldPASS, regression2709PASS/guardFAIL retained:**
 [Report](FX_N13_SUCCESSOR_REPORT.md), [facts](fx_n13_successor_result.json)
 and [cleanup](../../maintenance/Q121_16_5_FX_N13_SUCCESSOR_CLEANUP.md).
 248purePASS(including197N13oracle cases), authenticated cold N13PASS and same

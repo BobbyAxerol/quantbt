@@ -50,6 +50,13 @@ def main():
             compilers[name] = dict(path=path, resolved=str(Path(path).resolve()), sha256=q.digest(Path(path)))
         predecessor_pins, approved_deltas, previous_charge = {}, {}, 0.0
         reuse = None
+        if C.key == "fx-guard-v5":
+            from .regression_reuse import reconcile
+            recovered = reconcile()
+            predecessor_pins = recovered["pins"]
+            approved_deltas = recovered["approved_deltas"]
+            previous_charge = recovered["previous_charge"]
+            reuse = recovered["reuse"]
         if C.key == "fx-n13-v4":
             from .n13_reuse import reconcile
             recovered = reconcile()
@@ -133,7 +140,7 @@ def main():
             predecessor_pins=predecessor_pins, predecessor_charge_seconds=previous_charge,
             approved_predecessor_deltas=approved_deltas,
             reused_public_evidence=reuse, inherited_synthetic_attempts=C.previous_calls,
-            new_control_accounts_authorized=0 if C.key == "fx-n13-v4" else None,
+            new_control_accounts_authorized=0 if C.key in {"fx-n13-v4", "fx-guard-v5"} else None,
             new_synthetic_call_cap=64, market_pilots_authorized=0, retained_decode_authorized=0,
             scratch_inventory=[str(p.relative_to(ROOT)) for p in C.roots], resources=before,
             preparation_charge_seconds=time.monotonic() - start)

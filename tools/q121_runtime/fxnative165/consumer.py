@@ -48,19 +48,14 @@ def identity():
 
 
 def install_read_guard():
-    allowed = (C.lane, C.target, C.pytest_root)
-    def guard(event, args):
-        if event.startswith(("socket.", "http.client.")):
-            raise RuntimeError("network is not admitted")
-        if event == "open" and isinstance(args[0], (str, bytes)):
-            path = Path(os.fsdecode(args[0])).resolve()
-            if path.is_relative_to(ROOT / ".maturin") and not any(path.is_relative_to(p) for p in allowed):
-                raise RuntimeError("retained source/checkpoint payload access is not admitted")
-    sys.addaudithook(guard)
+    from .read_guard import RetainedReadGuard
+    return RetainedReadGuard(ROOT / ".maturin", (C.lane, C.target, C.pytest_root)).install()
 
 
 def main():
     suite = sys.argv[1]
+    if suite not in C.order:
+        raise ValueError("unregistered consumer command")
     result = identity()
     save(C.lane / "commands" / suite / "identity.json", result)
     if suite == "identity":
@@ -68,7 +63,7 @@ def main():
         return 0
     if suite not in {"fx", "regression"}:
         raise ValueError("unregistered synthetic suite")
-    install_read_guard()
+    guard = install_read_guard()
     import pytest
     class Capture:
         def __init__(self):
@@ -76,6 +71,8 @@ def main():
         def pytest_collection_modifyitems(self, items):
             self.roster = [item.nodeid for item in items]
             save(C.lane / "commands" / suite / "collected.json", self.roster)
+            if C.key == "fx-guard-v5" and self.roster != targets:
+                raise pytest.UsageError("exact remaining-node roster required before execution")
         def pytest_runtest_logreport(self, report):
             self.reports.append(dict(nodeid=report.nodeid, when=report.when, outcome=report.outcome))
         def pytest_collectreport(self, report):
@@ -83,6 +80,9 @@ def main():
                 self.collection.append(dict(nodeid=report.nodeid, error=str(report.longrepr)))
     capture = Capture()
     targets = list(C.fx_targets) if suite == "fx" else list(REGRESSION)
+    if C.key == "fx-guard-v5":
+        seal = json.loads((C.lane / "seal.json").read_text())
+        targets = seal["reused_public_evidence"]["remaining_nodes"]
     code = int(pytest.main(["-q", "-o", "addopts=", "-p", "no:cacheprovider", "-x",
         "--basetemp", str(C.pytest_root / suite), "--junitxml", str(C.lane / "commands" / suite / "junit.xml"), *targets],
         plugins=[capture]))
@@ -91,8 +91,8 @@ def main():
         reports=capture.reports, nonpass=bad, collection_errors=capture.collection,
         legacy_account_call_count="NOT_INSTRUMENTED" if suite == "regression" else None,
         new_call_attempts=len(list((C.lane / "synthetic-calls").glob("call-*-intent.json"))),
-        inherited_call_attempts=C.previous_calls))
-    return code or int(bool(bad) or bool(capture.collection))
+        inherited_call_attempts=C.previous_calls, retained_guard_denials=guard.denied))
+    return code or int(bool(bad) or bool(capture.collection) or bool(guard.denied))
 
 
 if __name__ == "__main__":
