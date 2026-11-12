@@ -11,7 +11,7 @@ ROOT = combined_output.ROOT
 COMPONENT_PINS = {
     "tools/q121_runtime/limited165/combined_counts.py": "13169f0738903c554c41f88cf27a928a1d2fa294497409ec76442723e4c3357f",
     "tools/q121_runtime/limited165/combined_literals.py": "bd63f966e34a00816f79db2301eb4aefd92fcfef12e18f6c7afdfc0f4aba91c2",
-    "tools/q121_runtime/limited165/combined_invocation.py": "a05b9bafa080d918443fcee1f1c8951ad35b723ba2c03db75921ee330df7d789",
+    "tools/q121_runtime/limited165/combined_invocation.py": "94a1b842a6296dfbe6347efa9cf1bf3ae5e208b7a7eb00847746b241a9ca13ee",
     "src/quantbt/core/financial_replay.py": "2c2b04d96829eeffc91954839a448e6f63633dbbd0390caa8bb3bc1ae2872614"}
 
 

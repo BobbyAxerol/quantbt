@@ -1,6 +1,16 @@
 # Q121-16.5 Current Evidence
 
-Latest: [combined closure report](COMBINED_CLOSURE_REPORT.md),
+Latest: [qualified resolver report](COMBINED_INVOCATION_REPORT.md),
+[facts](combined_invocation_result.json) and
+[host cleanup](../../maintenance/Q121_16_5_COMBINED_INVOCATION_CLEANUP.md).
+Resolver12PASS; freshseal/collect67PASS, pure38PASS/oneD04wire-domainFAIL/
+28NOT_RUN.206unaffectedPASSreused,244distinctPASS total; architectureNOT_RUN.
+No newcertificate/positivecompletepacket/native admission. Original caps/audit/
+accounting unchanged, no retry. Scratch0, retained1970176B/2MiB, sourceupper
+708.761927/900s, oldFAILs/costs intact. [Source-bound breakdown proposal](COMBINED_BOUND_DIAGNOSIS_PROPOSAL.md)
+requires approval; no16.6/CI/release.
+
+Previous: [combined closure report](COMBINED_CLOSURE_REPORT.md),
 [facts](combined_closure_result.json) and
 [host cleanup](../../maintenance/Q121_16_5_COMBINED_CLOSURE_CLEANUP.md).
 Owner-approved four-pin roster recovery applied; fresh seal/collect PASS.

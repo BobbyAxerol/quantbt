@@ -1,6 +1,18 @@
 # Build And Test Cleanup
 
-Latest Q121-16.5 combined-closure fail-stop exit:
+Latest Q121-16.5 qualified-resolver fail-stop exit:
+[Report](upgrades/q121-16-5/COMBINED_INVOCATION_REPORT.md),
+[facts](upgrades/q121-16-5/combined_invocation_result.json) and
+[host cleanup](maintenance/Q121_16_5_COMBINED_INVOCATION_CLEANUP.md).
+Resolver12PASS; fresh38PASS/oneD04wire-domainFAIL/28NOT_RUN,206PASSreused;
+architectureNOT_RUN. No caps/audit/accounting change or post-failure retry.
+Host157PIDs/1267pins/1272oldstats/11files/0busy; exact scratch40960allocatedB
+removed (legacy logical-key label), observedfree+102400B, scratch0. Retained
+after receipt1970176B/2MiB, phase64376832B/96MiB. All evidence/data/artifacts
+kept; sourceupper708.761927/900s carries oldcosts/allowance, native unchanged.
+No native/account/decode/build/network/16.6/CI/release; whole phaseOPEN.
+
+Previous Q121-16.5 combined-closure fail-stop exit:
 [Report](upgrades/q121-16-5/COMBINED_CLOSURE_REPORT.md),
 [facts](upgrades/q121-16-5/combined_closure_result.json) and
 [host cleanup](maintenance/Q121_16_5_COMBINED_CLOSURE_CLEANUP.md).

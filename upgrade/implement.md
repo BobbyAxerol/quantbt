@@ -2,7 +2,23 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Current result - Q121-16.5 roster recovery/seal/collection PASS; pure FAIL_RETAINED:**
+**Current result - Q121-16.5 qualified resolver PASS; D04 declared-output gate FAIL_RETAINED:**
+[Report](../docs/upgrades/q121-16-5/COMBINED_INVOCATION_REPORT.md),
+[facts](../docs/upgrades/q121-16-5/combined_invocation_result.json) and
+[host cleanup](../docs/maintenance/Q121_16_5_COMBINED_INVOCATION_CLEANUP.md).
+Exact lexical owner/codequalifiedname/source location resolver12PASS. Seal1267/
+collect67PASS; fresh38PASS/oneFAIL/28NOT_RUN,206unaffectedPASSreused,244distinct
+PASS total. D04fullcapture rejects declaredwire domain before getters; no actual
+native overflow/accounting conclusion. ArchitectureNOT_RUN; positivecomplete
+packet/newcertificates remain held. No caps raised/audit dropped/engine/Rust/
+accounting changed; no post-failure repair/retry/native. Host157PIDs/1272oldstats/
+11files/0busy, scratch0, retained1970176B/2MiB/phase64376832B/96MiB. Cleanup40960
+allocatedB removed (legacy logical-key label), observedfree+102400B. Sourceupper
+708.761927/900s preserves all oldcosts, original180s allocation not reset; native
+577.677243s unchanged. [Source-bound breakdown successor](../docs/upgrades/q121-16-5/COMBINED_BOUND_DIAGNOSIS_PROPOSAL.md)
+needs approval; phaseOPEN/no16.6/CI/push/release.
+
+**Previous result - Q121-16.5 roster recovery/seal/collection PASS; pure FAIL_RETAINED:**
 [Report](../docs/upgrades/q121-16-5/COMBINED_CLOSURE_REPORT.md),
 [facts](../docs/upgrades/q121-16-5/combined_closure_result.json) and
 [host cleanup](../docs/maintenance/Q121_16_5_COMBINED_CLOSURE_CLEANUP.md).
@@ -43946,7 +43962,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
 | [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | CLOSED_BOUNDED_CURRENT_CAPABILITY_WITH_OWNER_ACCEPTED_LIMITS / NOT_FULL_GUIDE_PASS / 16.6_AND_16.8_DEPENDENCIES_RETAINED |
-| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | CLOSURE_ROSTER_RECOVERY_SEAL_COLLECT_PASS / PURE_225_PASS_1_FAIL_35_NOT_RUN / ARCHITECTURE_NOT_RUN / OUTPUT_HELD / PHASE_OPEN |
+| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | QUALIFIED_RESOLVER_12_PASS / FRESH_38_PASS_1_FAIL_28_NOT_RUN / REUSED_206_PASS / ARCHITECTURE_NOT_RUN / OUTPUT_HELD / PHASE_OPEN |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
 | [Q121-16.8](#q121-16-8) |16-W01..W06 | Final-source artifacts, applicable coverage, separately authorized remote gate and handoff | PROPOSED_NOT_STARTED |
@@ -46304,13 +46320,48 @@ admission precedes finance; no full-phase PASS or16.5/CI/publication activation.
 <a id="q121-16-5"></a>
 #### Phase Q121-16.5 - Observed Liquidity, Parent/Package Coverage And Calibratable Costs
 
-**Current Status:** CLOSURE_ROSTER_RECOVERY_SEAL_COLLECT_PASS /
-PURE_225_PASS_1_FAIL_35_NOT_RUN / ARCHITECTURE_NOT_RUN / CLEANUP_PASS /
+**Current Status:** QUALIFIED_RESOLVER_12_PASS / FRESH_38_PASS_1_FAIL_28_NOT_RUN /
+REUSED_206_PASS / ARCHITECTURE_NOT_RUN / CLEANUP_PASS /
 POSITIVE_COMPLETE_PACKET_CONFORMANCE_NOT_QUALIFIED / EXACT_FAILURE_TUPLES_HELD /
 COMBINED_OUTPUT_ADMISSION_HELD / NINE_DIRECT_COMBINED_GAPS_OPEN /
 BOUNDED_SOURCE_PILOTS_PASS / OBSERVED_CALIBRATION_UNPROMOTED / PHASE_OPEN.
 
-**Current closure/recovery journal (12 November 2026 UTC):**
+**Current qualified-resolver journal (12 November 2026, Asia/Saigon):**
+[Report](../docs/upgrades/q121-16-5/COMBINED_INVOCATION_REPORT.md),
+[facts](../docs/upgrades/q121-16-5/combined_invocation_result.json) and
+[cleanup](../docs/maintenance/Q121_16_5_COMBINED_INVOCATION_CLEANUP.md).
+Source/runtime AST resolver binds exact lexical owner/codequalifiedname/start
+line; all12newpositive/negativecasesPASS, fivecallsites/6592Berrorbound retained.
+One staticreviewer catches two existingnumeric-helper errorprefix expectations;
+alignbeforeseal without oracle/money/tolerance change, no native/import/tests
+byreviewer. Seal1267/collect67PASS; fresh38PASS/oneFAIL/28NOT_RUN,206unaffected
+PASSreused =244distinctPASS/273roster.19oldclosurePASS rerun, notdoublecounted.
+D04fullcapture rejected at unchanged declaredwire preflight before gettercapture;
+notactualoverflow/accounting evidence. Per-constraint numbers/newcertificates
+notpublished, positivewholepacket/architectureNOT_RUN. No post-sealrepair/retry;
+source-bound breakdown/export/refinement requires nextapproval. Host157PIDs/
+1267pins/1272oldstats/11files/0busy verify, scratch0;40960allocatedBremoved
+(legacylogicalkey), observedfree+102400B. Afterreceiptcombinedretained1970176B/
+2MiB/phase64376832B/96MiB, allsource/data/wheels/FAILs intact. Sourceupper
+708.761927/900s carries667.769101s, adds10.992826sgates+30sfinalallowance;
+original180sallocation accumulated122.067511s. Native577.677243sunchanged,
+0account/import/decode/build/network/CI/push/release; phaseOPEN/no16.6.
+
+**Historical approved qualified-resolver entry (12 November 2026, Asia/Saigon):**
+Owner approves [narrow successor](../docs/upgrades/q121-16-5/COMBINED_INVOCATION_SUCCESSOR_PROPOSAL.md)
+and [registration](../docs/upgrades/q121-16-5/COMBINED_INVOCATION_REGISTRATION.md)
+afterd077ab7. Exact lexical owner/qualified name and runtime source location;
+negative wrong-owner/duplicate/callsite/span/location tests. Preserve five
+frames, output caps/audit, accounting, money/tolerance and oldFAILs. Reuse206
+unaffectedPASS with sealed source/roster identity; rerun19closure cases and
+36oldfailed/unrun plus12new,67freshplanned. Carry667.769101/900s, <=98s remains
+in original180s allocation including30s final custody; RSS512MiB/scratch32MiB,
+allthreecombinedlanes<=2MiB/phase96MiB, disk5GiB+512MiB. Exact successor scratch
+only disposable after host checks. Seal/collect/pure/architecture/cleanup
+pending; first failed gate stops. No native/account/decode/build/network,
+CI/push/release or16.6; complete-packet/native/observed claims not presumed.
+
+**Previous closure/recovery journal (12 November 2026 UTC):**
 [Report](../docs/upgrades/q121-16-5/COMBINED_CLOSURE_REPORT.md),
 [facts](../docs/upgrades/q121-16-5/combined_closure_result.json) and
 [host cleanup](../docs/maintenance/Q121_16_5_COMBINED_CLOSURE_CLEANUP.md).

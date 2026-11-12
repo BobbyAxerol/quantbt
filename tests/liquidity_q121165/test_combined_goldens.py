@@ -243,5 +243,6 @@ def test_d04_later_corruption_requires_positive_whole_packet_control(tmp_path, m
     elif mutation == "risk":
         result.native.risk_summary = dict(status="SolventAndLiquid")
     verdict = audit_combined("D04", request, _seal(tmp_path / "corrupt", result, request))
-    assert verdict["status"] == "FAIL_CLOSED" and verdict["reason"] == "combined oracle: " + reason
+    prefix = "pilot oracle: " if mutation in {"nav", "history_nav"} else "combined oracle: "
+    assert verdict["status"] == "FAIL_CLOSED" and verdict["reason"] == prefix + reason
     assert verdict["native_execution_authorized"] is False
