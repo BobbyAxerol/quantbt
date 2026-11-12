@@ -1,5 +1,16 @@
 # Build And Test Cleanup
 
+Latest Q121-16.5 actual input recovery/native exit:
+[Report](upgrades/q121-16-5/ACTUAL_INPUT_RECOVERY_REPORT.md),
+[facts](upgrades/q121-16-5/actual_input_recovery_result.json).
+Host154PIDs/0busy,1246effective source pins/108currentfiles reconcile; removes
+only registered staging5844992allocatedB, observedfree+5857280B, scratch0.
+Seven old input pairs recovered and W1-GAP supplemented; exactwheel/K01/K02PASS,
+W0-BASE full packet/cold-statusFAIL retained, five casesNOT_RUN. Source6176768B/
+6MiB and phase61718528B/96MiB; source/execution upper453.951437/326.235312s.
+All old failures, raw data, complete packets, input blobs, wheel and envs kept.
+Fresh staging is required after any cold successor; no automatic account rerun.
+
 Latest Q121-16.5 actual derived-checkpoint inventory exit:
 [Host cleanup](maintenance/Q121_16_5_CHECKPOINT_INVENTORY_READ_CLEANUP.md)
 checks161PIDs/1231source pins/153old hashes/974stats/31current files,0busy/mismatch.

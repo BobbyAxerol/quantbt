@@ -1,5 +1,13 @@
 # Q121-16.5 Current Evidence
 
+Latest: [input recovery/native report](ACTUAL_INPUT_RECOVERY_REPORT.md) and
+[facts](actual_input_recovery_result.json). All8inputs sealed, exact-wheel and
+K01/K02 PASS. W0-BASE full packet is UNPRICEABLE from missing terminal ETH FX;
+the COMPLETE-only cold guard FAIL is retained, not a certified accounting result.
+Five later cases NOT_RUN,3/8new accounts; no rerun.
+[Narrow cold/NAV successor](EXPECTED_UNPRICEABLE_COLD_PROPOSAL.md) awaits approval.
+CleanupPASS/scratch0; phaseOPEN, no16.6/CI/push/release.
+
 **Current source/pure result: FAIL_RETAINED, no retry:**
 [Report](ACTUAL_OUTPUT_SOURCE_REPORT.md),
 [registration](ACTUAL_OUTPUT_SOURCE_REGISTRATION.md), [facts](actual_output_source_result.json)

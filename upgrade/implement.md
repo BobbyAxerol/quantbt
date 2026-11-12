@@ -2,7 +2,25 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Current result - Q121-16.5 actual checkpoint inventory PASS, native HELD:**
+**Current result - Q121-16.5 input recovery / exact wheel / two controls PASS; source cold status FAIL retained:**
+[Static proof](../docs/upgrades/q121-16-5/ACTUAL_CASE_STATIC_PROOF_REPORT.md),
+[preparation failure](../docs/upgrades/q121-16-5/ACTUAL_NATIVE_PREPARATION_REPORT.md),
+[recovery report](../docs/upgrades/q121-16-5/ACTUAL_INPUT_RECOVERY_REPORT.md)
+and [facts](../docs/upgrades/q121-16-5/actual_input_recovery_result.json).
+170source/codec tests,55new/9subtests and11recovery testsPASS in their separate
+registered scopes; architecturePASS. All8inputs sealed;7pairs recovered from
+14oldblobs, only W1-GAP reread (no W0/raw archives), failed read reservation
+retained. Source expanded upper1842582623B. Fresh exactwheel/identity and
+K01/K02 full output/accounting/source/depletion/NAV/goldensPASS. W0-BASE full
+packet returned UNPRICEABLE/MissingFx(ETH),3fills/21postings, no exception or
+capture error; cold oracle rejects its COMPLETE-only status guard before deep
+checks. FAIL retained, no account rerun;5source casesNOT_RUN, actualcalls3/8,
+old FX45/64 unchanged. Cold status/NAV successor requested, not yet activated.
+Cleanup154PIDs/1246pinsPASS, scratch0;6176768Bsourceproof/6MiB and61718528Bphase/
+96MiB. Source upper453.951437/600s, execution upper326.235312/2400s; all old
+costs/FAILs intact. PhaseOPEN/no16.6/CI/push/release.
+
+**Previous result - Q121-16.5 actual checkpoint inventory PASS, native HELD:**
 [Report](../docs/upgrades/q121-16-5/CHECKPOINT_INVENTORY_READ_REPORT.md),
 [facts](../docs/upgrades/q121-16-5/checkpoint_inventory_read_result.json),
 [registration](../docs/upgrades/q121-16-5/CHECKPOINT_INVENTORY_READ_REGISTRATION.md)
@@ -46181,7 +46199,37 @@ admission precedes finance; no full-phase PASS or16.5/CI/publication activation.
 <a id="q121-16-5"></a>
 #### Phase Q121-16.5 - Observed Liquidity, Parent/Package Coverage And Calibratable Costs
 
-**Current bounded real checkpoint read admission:**
+**Current source/native journal (12November2026):**
+[Static output proof](../docs/upgrades/q121-16-5/ACTUAL_CASE_STATIC_PROOF_REPORT.md),
+[retained preparation timeout](../docs/upgrades/q121-16-5/ACTUAL_NATIVE_PREPARATION_REPORT.md),
+[recovery/native report](../docs/upgrades/q121-16-5/ACTUAL_INPUT_RECOVERY_REPORT.md)
+and [machine facts](../docs/upgrades/q121-16-5/actual_input_recovery_result.json).
+Source finite scheduler/arrays/getters/codec domains computed, default HELD
+unchanged. Broad header REJECTs remain historical; fixed-request metadata128B
+domain yields6fitting declarations without raising caps or dropping audit.
+Fresh170primary,55primary/9subtests and11recovery testsPASS separately;0skip,
+architecturePASS. Original preparation TIMEOUT at120.604354s/RSS514465792B
+retained. Owner-approved successor recovers7pairs from14blobs, persists per-case
+manifests, only reads missing W1-GAP once; all8input identitiesPASS. Preparation
+76.300289s/peak468398080B, not a matched speedup. Source expanded upper keeps
+old failed16MiB and adds6492658B to1842582623B; derived-input custody expansion
+reported separately. File-entry retention telemetry corrected; true cap passes.
+Fresh e54cdfb1...wheel/RECORD/source/origin/FXhandshakePASS;K01/K02 accounting,
+source consumption, NAV and golden lots5/4PASS. W0-BASE native return fully
+captured, statusUNPRICEABLE/navnull/MissingFx(CurrencyId(1)),3fills/6reports/
+21postings/8035FXobservations,0pending/outstanding/exception/captureerrors.
+Cold oracle COMPLETE-only guardFAIL retained; deeper money/source checks not
+yet certified for this packet. Five unused casesNOT_RUN,3/8newaccounts, no retry;
+old45/64boundedFX untouched. Request narrow opt-in expected-unpriceable cold
+proof, then reuse saved W0packet and only unused slots afterPASS. No core/Rust/
+fee/risk/tolerance/recipe change or implicit permission waiver. Hostcleanup
+154PIDs/1246pins/108filesPASS,5.84Miallocated scratch removed, observedfree
++5857280B, scratch0; sourceproof6176768B/6MiB, both execution lanes9744384B/40MiB,
+phase61718528B/96MiB. Source upper453.951437/600s/execution326.235312/2400s,
+all old FAILs/receipts/data/wheel preserved. Phase16.5OPEN; not whole observed/
+calibration/three-date/taskPASS, no16.6/CI/push/release.
+
+**Previous bounded real checkpoint read admission:**
 [Report](../docs/upgrades/q121-16-5/CHECKPOINT_INVENTORY_READ_REPORT.md),
 [facts](../docs/upgrades/q121-16-5/checkpoint_inventory_read_result.json),
 [registration](../docs/upgrades/q121-16-5/CHECKPOINT_INVENTORY_READ_REGISTRATION.md)
