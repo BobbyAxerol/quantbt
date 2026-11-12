@@ -2,7 +2,30 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Current result - Q121-16.5 coverage reconciliation complete; nine direct combined gaps remain:**
+**Current result - Q121-16.5 G01-G09 request/ingress/oracle/output design reconciled; no execution admitted:**
+[Admission](../docs/upgrades/q121-16-5/G_REQUEST_ORACLE_ADMISSION.md),
+[register](../docs/upgrades/q121-16-5/g_request_designs.json),
+[report](../docs/upgrades/q121-16-5/G_REQUEST_DESIGN_REPORT.md),
+[facts](../docs/upgrades/q121-16-5/g_request_design_result.json) and
+[no-scratch exit](../docs/maintenance/Q121_16_5_G_REQUEST_DESIGN_CLEANUP.md).
+Six mixed public blueprints plus D01N natural PRICE_BAND variant specified;
+exact P04/P05/P06 held, not silently replaced by report injection. Recorded
+quantity reports cannot mix with algorithms/packages; protective expiry is
+parent-deadline GTD. Existing stop retry/cancel-rejection correction semantics
+retained. Shared depth/cash/atomicity/matched remainder/hedge/mandate oracles
+use real native units and distinct physical/received/projected frontiers.
+D08/D09 opening1010000 funds extra algorithm without spending primary reserve;
+as_of40 retains reserved700000/available0, not deadline100release. D09 intended
+replacement35000lots, target4 only after receipt23; no backdating19. All targets
+are pre-registered expectations, not native measurements. Combined full-output
+certificate remains HOLD; source-only IOC bounds cannot admit these requests.
+Reuse W01-W16/current source proofs, no reruns; two read-only reviewers closed.
+0new finance/domain suites/native imports/build/decode/network, no scratch or
+deletion, runtime/tests/tools unchanged. Next research builders/oracles/output
+proof/pure grant proposed with explicit cumulative source900s amendment; old
+600s cap unchanged here, native admission remains separate. No16.6/CI/release.
+
+**Previous result - Q121-16.5 coverage reconciliation complete; nine direct combined gaps remain:**
 [Admission](../docs/upgrades/q121-16-5/COVERAGE_RECONCILIATION_ADMISSION.md),
 [report](../docs/upgrades/q121-16-5/COVERAGE_RECONCILIATION_REPORT.md),
 [current matrix](../docs/upgrades/q121-16-5/coverage_reconciliation_matrix.json),
@@ -46244,10 +46267,39 @@ admission precedes finance; no full-phase PASS or16.5/CI/publication activation.
 <a id="q121-16-5"></a>
 #### Phase Q121-16.5 - Observed Liquidity, Parent/Package Coverage And Calibratable Costs
 
-**Current Status:** COVERAGE_RECONCILED / NINE_DIRECT_COMBINED_GAPS_OPEN /
+**Current Status:** G_REQUEST_DESIGNS_RECONCILED / EXACT_FAILURE_TUPLES_HELD /
+COMBINED_OUTPUT_ADMISSION_HELD / NINE_DIRECT_COMBINED_GAPS_OPEN /
 BOUNDED_SOURCE_PILOTS_PASS / OBSERVED_CALIBRATION_UNPROMOTED / PHASE_OPEN.
 
-**Current coverage/disposition journal (12November2026UTC):**
+**Current G request/admission journal (12November2026UTC):**
+[Approved design/admission](../docs/upgrades/q121-16-5/G_REQUEST_ORACLE_ADMISSION.md),
+[register](../docs/upgrades/q121-16-5/g_request_designs.json),
+[report](../docs/upgrades/q121-16-5/G_REQUEST_DESIGN_REPORT.md),
+[facts](../docs/upgrades/q121-16-5/g_request_design_result.json) and
+[no-scratch exit](../docs/maintenance/Q121_16_5_G_REQUEST_DESIGN_CLEANUP.md).
+Owner grants preparation, native separately. All9gaps dispositioned,6mixed public
+blueprints plus1natural price-band rejection variant. Exact P04/P05/P06 clocks/
+control tuples remain held; no false reject/expiry injection through recorded
+quantity reports or private policy hooks. Same-parent GTD and automatic same-clock
+retry/correction behavior remain unchanged. Source review catches insufficient
+cash in initial D08/D09 draft; opening1010000/as_of40 explicitly retains native
+reserve700000/available0. No account consumed, original literals unchanged.
+D04depth10000 shared; D05reserve12000 leaves8000; D06prior algorithm fill survives
+atomic failure; D07matched2/target5; D08residual27e-9; D09intended buy35000 and
+49e-9 after target receipt23, not availability19. These are oracle targets,
+NOT_RUN native outcomes. Native known/physical/projected and terminal/prefix
+proofs kept distinct; full ATM-10/LEG-11/base-fee/nesting not promoted. Six-class
+getter roster reused, combined fanout/strings/masks/risk/history/partial-error
+domain requires new proof; old buy-only IOC certificate cannot authorize it.
+Metadata/source hashes, register arithmetic and links checked;0domain/native/
+account/build/HTTP/decode. Two read-only reviewers closed, scratch0/deletion0,
+oldPASS/FAIL/wheel/data intact; owner unrelated plan hunk preserved. Proposed
+next builders/oracle/output-proof/pure package<=300s requires explicit cumulative
+source900s amendment, retained2MiB/phase96MiB; not activated here. Native grant
+follows exact executable input/output/count admission, not automatic9/18runs.
+Observed/calibration and16.4dispositions unchanged; phase16.5OPEN/no16.6/CI/release.
+
+**Previous coverage/disposition journal (12November2026UTC):**
 [Approved review](../docs/upgrades/q121-16-5/COVERAGE_RECONCILIATION_ADMISSION.md),
 [report](../docs/upgrades/q121-16-5/COVERAGE_RECONCILIATION_REPORT.md),
 [matrix](../docs/upgrades/q121-16-5/coverage_reconciliation_matrix.json),

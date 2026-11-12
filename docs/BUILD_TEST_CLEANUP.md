@@ -1,6 +1,19 @@
 # Build And Test Cleanup
 
-Latest Q121-16.5 coverage reconciliation metadata-only exit:
+Latest Q121-16.5 G request-design metadata-only exit:
+[Admission](upgrades/q121-16-5/G_REQUEST_ORACLE_ADMISSION.md),
+[report](upgrades/q121-16-5/G_REQUEST_DESIGN_REPORT.md),
+[facts](upgrades/q121-16-5/g_request_design_result.json) and
+[no-scratch receipt](maintenance/Q121_16_5_G_REQUEST_DESIGN_CLEANUP.md).
+No scratch/staging/cache/consumer/environment/job, no deletion or host-wide
+PID/reclaimed-space claim; two read-only reviewers closed. Source/metadata
+pins and pure register arithmetic checked without importing the engine or
+running domain suites. Six mixed blueprints/one natural failure variant are
+designs only; exact failures and full output domains held. Existing6/40/96MiB
+caps unchanged; native grant separate. Proposed next source900s/retained2MiB
+preparation budget is not activated by this receipt. No16.6/CI/release.
+
+Previous Q121-16.5 coverage reconciliation metadata-only exit:
 [Report](upgrades/q121-16-5/COVERAGE_RECONCILIATION_REPORT.md),
 [facts](upgrades/q121-16-5/coverage_reconciliation_result.json) and
 [no-scratch receipt](maintenance/Q121_16_5_COVERAGE_RECONCILIATION_CLEANUP.md).

@@ -1,0 +1,113 @@
+{
+  "admission": {
+    "combined_output": "HOLD_OUTPUT_BOUND",
+    "minimum_native_request_count": null,
+    "native": "NOT_APPROVED_NOT_RUN",
+    "new_core_activation": false,
+    "next_phase": false,
+    "pure_oracle_and_output_tests": "NOT_RUN",
+    "typed_requests": "NOT_CONSTRUCTED",
+    "whole_phase_pass": false
+  },
+  "baseline": "335dc69",
+  "budget": {
+    "closeout_allowance_seconds": 10,
+    "current_source_upper_seconds": 537.9801859859729,
+    "execution_bytes_unchanged": 10432512,
+    "execution_cap_seconds_unchanged": 2400,
+    "execution_upper_seconds_unchanged": 577.6772434144054,
+    "metadata_check_measured_seconds": 0.8111929969163612,
+    "metadata_checks_cap_seconds": 60,
+    "new_metadata_bytes_definition": "new tracked file bytes plus owned diff bytes of three modified documents; owner hunk excluded",
+    "new_metadata_cap_bytes": 262144,
+    "new_metadata_final_bytes": 77477,
+    "next_preparation_retained_2MiB": "PROPOSED_NOT_ACTIVATED",
+    "next_preparation_source_cap_900s": "PROPOSED_NOT_ACTIVATED",
+    "phase_nonraw_bytes_unchanged": 62406656,
+    "prior_execution_upper_seconds": 577.6772434144054,
+    "prior_source_upper_seconds": 527.1689929890565,
+    "source_cap_seconds_unchanged": 600,
+    "sourceproof_bytes_unchanged": 6262784
+  },
+  "cleanup": {
+    "available_ram_bytes": 6594174976,
+    "consumer_created": false,
+    "deleted_paths": [],
+    "free_bytes": 12088766464,
+    "free_inodes": 6202243,
+    "host_pid_cleanup_claim": false,
+    "reclaimed_bytes": 0,
+    "reviewers_closed": 2,
+    "scratch_created": false,
+    "status": "NO_SCRATCH_CREATED_NO_DELETION"
+  },
+  "date_utc": "2026-11-12",
+  "design": {
+    "path": "docs/upgrades/q121-16-5/g_request_designs.json",
+    "sha256": "9e113b6abb4040e7a734ee59463880087dc8d8ff324a40e763ee124e57a2bd10"
+  },
+  "phase": "Q121-16.5_OPEN",
+  "schema": "quantbt.q121165.g_request_design_result.v1",
+  "scope": {
+    "exact_failure_tuples_held": 3,
+    "gap_dispositions": 9,
+    "mixed_blueprints": 6,
+    "natural_failure_variants": 1,
+    "new_builds": 0,
+    "new_domain_test_executions": 0,
+    "new_financial_calls": 0,
+    "new_network_requests": 0,
+    "new_payload_decodes": 0,
+    "new_quantbt_numpy_native_imports": 0,
+    "reused_named_witnesses": 16
+  },
+  "status": "METADATA_VERIFIED_DESIGN_COMPLETE_NATIVE_NOT_ADMITTED",
+  "verification": {
+    "documentation_gate": {
+      "exit_code": 0,
+      "files": [
+        "upgrade/implement.md",
+        "docs/BUILD_TEST_CLEANUP.md",
+        "docs/upgrades/q121-16-5/README.md",
+        "docs/upgrades/q121-16-5/G_REQUEST_ORACLE_ADMISSION.md",
+        "docs/upgrades/q121-16-5/G_REQUEST_DESIGN_REPORT.md",
+        "docs/maintenance/Q121_16_5_G_REQUEST_DESIGN_CLEANUP.md"
+      ],
+      "seconds": 0.6544321819674224,
+      "status": "PASS",
+      "stderr": "",
+      "stdout": "documentation link gate: PASS\n"
+    },
+    "final_readback_rss_bytes": 19296256,
+    "final_readback_seconds": 0.10959465196356177,
+    "finite_grid_horizons": "PASS",
+    "independent_expected_amount_and_residual_arithmetic": "PASS",
+    "max_link_command_rss_bytes": 33050624,
+    "max_metadata_command_rss_bytes": 20402176,
+    "metadata_domain_suites_run": false,
+    "modified_index_patch_hashes": {
+      "docs/BUILD_TEST_CLEANUP.md": "51953f0afb27b713b168f8dfd7b16744fdca2a9921faa28c2e1f4cd2e1cc9555",
+      "docs/upgrades/q121-16-5/README.md": "b8de9a4d0e4ebc11fb57a99d3baa6ac3a9ed46e1358ec3d86bfe2929de9cac88"
+    },
+    "new_document_hashes": {
+      "docs/maintenance/Q121_16_5_G_REQUEST_DESIGN_CLEANUP.md": "ee32d11781666334b82c71724bfa5de95ca115e5744382e97d6aeded1501470b",
+      "docs/upgrades/q121-16-5/G_REQUEST_DESIGN_REPORT.md": "8d7afa92e76d18bfb0f02cbdb5aa1d8f8b216e453eae62dd1498cd8da9201059",
+      "docs/upgrades/q121-16-5/G_REQUEST_ORACLE_ADMISSION.md": "f8c69f65768c2427dfa8f94cd145d11cf8e11d096e2ccf15686c9ca4a68b6bbc",
+      "docs/upgrades/q121-16-5/g_request_designs.json": "9e113b6abb4040e7a734ee59463880087dc8d8ff324a40e763ee124e57a2bd10"
+    },
+    "old_source_drift": "RECONCILED_AS_PRIOR_NOT_REWRITTEN",
+    "owned_plan_patch_sha256": "700602ea0c054c3fdfd30e2e478382a81e862819fbc0ef3cae33591fb1738e36",
+    "predecessor_metadata_hashes_checked": 47,
+    "prior_full_source_pin_manifest": "AUTHENTICATED_PREDECESSOR_REFERENCE_NOT_FULL_TABLE_REHASH",
+    "roster_source_hashes_checked": 8,
+    "runtime_tests_tools_diff": "EMPTY",
+    "seconds": 0.047166162985377014,
+    "source_pins_checked": 48,
+    "static_ingress_and_output_domain_checks": "PASS",
+    "status": "METADATA_PASS_NOT_DOMAIN_CONFORMANCE",
+    "strict_json": "PASS",
+    "unique_identity_and_closed_range_arithmetic": "PASS",
+    "unrelated_owner_patch_excluded": true,
+    "witness_source_hashes_checked": 16
+  }
+}

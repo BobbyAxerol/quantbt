@@ -1,6 +1,19 @@
 # Q121-16.5 Current Evidence
 
-Latest: [parent/package and evidence-axis reconciliation](COVERAGE_RECONCILIATION_REPORT.md),
+Latest: [G01-G09 request/ingress/oracle/output admission](G_REQUEST_ORACLE_ADMISSION.md),
+[register](g_request_designs.json), [readback](G_REQUEST_DESIGN_REPORT.md),
+[facts](g_request_design_result.json) and
+[no-scratch exit](../../maintenance/Q121_16_5_G_REQUEST_DESIGN_CLEANUP.md).
+Six mixed public blueprints and one natural price-band rejection variant;
+exact P04/P05/P06 remain held. No invented status injection or undocumented
+expiry/parent-replacement control. D08/D09 affordability, reserve and received
+mandate clocks are explicit before running. Full combined output admission
+HOLD, not inherited from buy-only IOC source certificate.0new accounts/domain
+suites/native imports/decode/build/network;2reviewers closed, scratch0.
+Next builder/oracle/full-output pure package proposed, native separately;
+source900s amendment not activated. PhaseOPEN, no16.6/CI/release.
+
+Previous: [parent/package and evidence-axis reconciliation](COVERAGE_RECONCILIATION_REPORT.md),
 [current matrix](coverage_reconciliation_matrix.json),
 [facts](coverage_reconciliation_result.json) and
 [no-scratch exit](../../maintenance/Q121_16_5_COVERAGE_RECONCILIATION_CLEANUP.md).
