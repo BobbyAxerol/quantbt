@@ -47,7 +47,7 @@ class Layout:
     tagged: bool = False
 
     def __post_init__(self):
-        need(self.kind in {"unknown", "null", "bool", "int", "float", "str", "array", "list", "object"}, "layout kind")
+        need(self.kind in {"unknown", "null", "bool", "int", "float", "str", "array", "list", "tuple", "object"}, "layout kind")
         need(type(self.nullable) is bool and type(self.tagged) is bool
              and (self.maximum is None or natural(self.maximum)), "layout limit")
         need(self.class_name is None or type(self.class_name) is str and bool(self.class_name), "class name")
@@ -56,6 +56,9 @@ class Layout:
         need(type(self.fields) is tuple and all(type(p) is tuple and len(p) == 2 and type(p[0]) is str
              and p[0] and not p[0].startswith("$") and type(p[1]) is Layout for p in self.fields), "immutable fields")
         need(len({p[0] for p in self.fields}) == len(self.fields), "duplicate field")
+        if self.kind == "tuple":
+            need(tuple(name for name, _ in self.fields) == tuple(map(str, range(len(self.fields))))
+                 and self.item is None and self.class_name is None, "fixed tuple fields")
         if self.kind == "array":
             object.__setattr__(self, "dtype", canonical_dtype(self.dtype))
         if self.kind == "list":
@@ -167,6 +170,10 @@ def measure(layout, depth=0):
         return None
     keys = sum(len(json.dumps(name, ensure_ascii=True)) + 1 for name, _ in layout.fields)
     values = tuple(sum(row[i] for row in children) for i in range(5))
+    if kind == "tuple":
+        return (max(4 if layout.nullable else 0, 2 + values[0] + max(0, len(children) - 1)),
+                1 + values[1], values[2], values[3], values[4],
+                max((row[5] for row in children), default=depth))
     # Native objects are wrapped in {"$object":...}; ordinary mappings are not.
     wrap = 12 if layout.class_name is not None or layout.tagged else 0
     return (max(4 if layout.nullable else 0, 2 + keys + values[0] + max(0, len(children) - 1) + wrap),

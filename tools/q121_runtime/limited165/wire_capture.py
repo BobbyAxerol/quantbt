@@ -166,6 +166,10 @@ class ClosedCapture:
                     continue
                 output[name] = self.value(child, member, path + "." + name, depth + 1)
             return {"$object": output} if node.class_name is not None or node.tagged else output
+        if node.kind == "tuple":
+            need(type(value) in (list, tuple) and len(value) == len(node.fields), "fixed tuple arity: " + path)
+            return [self.value(child, v, path + f"[{i}]", depth + 1)
+                    for i, ((_, child), v) in enumerate(zip(node.fields, value, strict=True))]
         if node.kind == "list":
             need(type(value) in (list, tuple) and len(value) <= node.maximum, "sequence upper count: " + path)
             return [self.value(node.item, v, path + f"[{i}]", depth + 1) for i, v in enumerate(value)]
