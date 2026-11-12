@@ -2,7 +2,23 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Current result - Q121-16.5 combined source/pure/architecture/cleanup PASS; native output admission still HELD:**
+**Current result - Q121-16.5 roster recovery/seal/collection PASS; pure FAIL_RETAINED:**
+[Report](../docs/upgrades/q121-16-5/COMBINED_CLOSURE_REPORT.md),
+[facts](../docs/upgrades/q121-16-5/combined_closure_result.json) and
+[host cleanup](../docs/maintenance/Q121_16_5_COMBINED_CLOSURE_CLEANUP.md).
+Owner-approved recovery adds four unchanged predecessor metadata pins. Fresh
+seal1262pins/collect261PASS; pure225PASS/oneFAIL/35NOT_RUN, architectureNOT_RUN.
+AST invocation resolver matches both QuantBTEndpoint.backtest and the unrelated
+QuantBTPreparedContext.backtest by bare name. No post-seal repair/retry; source
+qualification, positive complete-packet proofs and new certificates remain held.
+Core/Rust/accounting/output caps/audit unchanged;0native/account/payload/decode/
+build/network. Host161PIDs/11files/0busy, scratch0; logical2273280B removed,
+observedfree+2891776B, combinedretained1482752B/2MiB, phase63889408B/96MiB.
+Sourceupper667.769101/900s includes priorFAILs and final custody allowance;
+native577.677243s unchanged. [Narrow resolver successor](../docs/upgrades/q121-16-5/COMBINED_INVOCATION_SUCCESSOR_PROPOSAL.md)
+needs approval. PhaseOPEN; no16.6/CI/push/release, no full-output PASS claim.
+
+**Previous result - Q121-16.5 combined source/pure/architecture/cleanup PASS; native output admission still HELD:**
 [Registration](../docs/upgrades/q121-16-5/COMBINED_SOURCE_REGISTRATION.md),
 [report](../docs/upgrades/q121-16-5/COMBINED_SOURCE_REPORT.md),
 [facts](../docs/upgrades/q121-16-5/combined_source_result.json) and
@@ -43930,7 +43946,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
 | [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | CLOSED_BOUNDED_CURRENT_CAPABILITY_WITH_OWNER_ACCEPTED_LIMITS / NOT_FULL_GUIDE_PASS / 16.6_AND_16.8_DEPENDENCIES_RETAINED |
-| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | COMBINED_SOURCE_195_PURE_ARCHITECTURE_CLEANUP_PASS / COMPLETE_PACKET_ORACLE_NOT_QUALIFIED / COMBINED_OUTPUT_HELD / PHASE_OPEN |
+| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | CLOSURE_ROSTER_RECOVERY_SEAL_COLLECT_PASS / PURE_225_PASS_1_FAIL_35_NOT_RUN / ARCHITECTURE_NOT_RUN / OUTPUT_HELD / PHASE_OPEN |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
 | [Q121-16.8](#q121-16-8) |16-W01..W06 | Final-source artifacts, applicable coverage, separately authorized remote gate and handoff | PROPOSED_NOT_STARTED |
@@ -46288,12 +46304,47 @@ admission precedes finance; no full-phase PASS or16.5/CI/publication activation.
 <a id="q121-16-5"></a>
 #### Phase Q121-16.5 - Observed Liquidity, Parent/Package Coverage And Calibratable Costs
 
-**Current Status:** COMBINED_TYPED_BUILDERS_SOURCE_195_PURE_ARCHITECTURE_CLEANUP_PASS /
+**Current Status:** CLOSURE_ROSTER_RECOVERY_SEAL_COLLECT_PASS /
+PURE_225_PASS_1_FAIL_35_NOT_RUN / ARCHITECTURE_NOT_RUN / CLEANUP_PASS /
 POSITIVE_COMPLETE_PACKET_CONFORMANCE_NOT_QUALIFIED / EXACT_FAILURE_TUPLES_HELD /
 COMBINED_OUTPUT_ADMISSION_HELD / NINE_DIRECT_COMBINED_GAPS_OPEN /
 BOUNDED_SOURCE_PILOTS_PASS / OBSERVED_CALIBRATION_UNPROMOTED / PHASE_OPEN.
 
-**Current combined-source journal (12 November 2026 UTC):**
+**Current closure/recovery journal (12 November 2026 UTC):**
+[Report](../docs/upgrades/q121-16-5/COMBINED_CLOSURE_REPORT.md),
+[facts](../docs/upgrades/q121-16-5/combined_closure_result.json) and
+[host cleanup](../docs/maintenance/Q121_16_5_COMBINED_CLOSURE_CLEANUP.md).
+FirstsealFAILbeforeentry retained; owner approves exactly four missing unchanged
+metadata pins. Freshseal1262pins/collect261PASS. Pure225PASS/oneFAIL/35NOT_RUN:
+invocation AST resolver uses barebacktest name across two classes; no financial
+execution/divergence.30newPASS+195oldPASS rerun; complete positive D04packet and
+later corruption cases NOT_RUN. No newclosure certificates issued; architecture
+NOT_RUN. No source repair/retry after fail, engine/Rust/fees/tolerances/caps/audit
+unchanged. Qualified-owner resolver/negative-fixture successor needs approval;
+native separately. Host161PIDs/1262pins/11files/0busy reconcile, exact scratch
+2273280logicalB removed/observedfree+2891776B; scratch0/combinedretained1482752B/
+2MiB/phase63889408B/96MiB. Sourceupper667.769101/900s carries617.075622s, adds
+20.693479s gates and30s final bounded custody/diagnostic/cleanup; original180s
+allocation not reset. Native577.677243s unchanged;0account/native/decode/build/
+network. Two authoring sidecars closed before seal, owner dirtyhunk preserved.
+PhaseOPEN, no16.6/CI/push/release; no full-output or complete-packet PASS claim.
+
+**Historical approved output/positive-packet successor entry (12 November 2026 UTC):**
+Owner approves [source closure registration](../docs/upgrades/q121-16-5/COMBINED_CLOSURE_REGISTRATION.md)
+aftere53f006. No output cap increase, dropped audit, native/account, source
+decode/build/network or16.6. Carry586.694416s within900s cumulative; successor
+<=180s including30s bounded custody/cleanup, <=120s/command. One worker/thread,
+RSS512MiB/scratch32MiB, old+new retained2MiB/phase96MiB, disk5GiB+512MiB reserve.
+Exact ignored scratchg-combined-closure-01 only disposable after host checks;
+oldpins/FAILs/costs retained. New source-literal/reachable count proof, checked
+ASCII JSON domain and unmocked positive D04 packet/corruption proofs. Correct
+oracle channel/history errors, not money/tolerance/engine. Fixed native-error
+catch boundary has mandatory future origin/frame/source-span/failure-custody
+preflight; arbitrary Python/OS errors not certified. Seal/collect/pure/
+architecture/custody/cleanup pending; first failed sealed gate stops, no retry.
+Native execution remains separately approved and admitted; phaseOPEN.
+
+**Previous combined-source journal (12 November 2026 UTC):**
 [Registration](../docs/upgrades/q121-16-5/COMBINED_SOURCE_REGISTRATION.md),
 [report](../docs/upgrades/q121-16-5/COMBINED_SOURCE_REPORT.md),
 [facts](../docs/upgrades/q121-16-5/combined_source_result.json),

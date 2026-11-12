@@ -1,0 +1,93 @@
+{
+  "schema": "quantbt.q121165.combined_closure_result.v1",
+  "date_utc": "2026-11-12",
+  "baseline": "e53f006",
+  "lane": ".maturin/q121-16-5/attempt-001/g-combined-closure-01",
+  "status": "FAIL_RETAINED",
+  "phase": "Q121-16.5",
+  "phase_status": "OPEN",
+  "recovery": {
+    "owner_approved": true,
+    "change": "Add exactly four unchanged predecessor metadata paths to REGISTRATIONS",
+    "pre_entry_failure_preserved": true,
+    "post_seal_source_repair_or_retry": false
+  },
+  "gates": {
+    "seal": "PASS",
+    "collect": "PASS",
+    "pure": "FAIL_RETAINED",
+    "architecture": "NOT_RUN",
+    "cleanup": "PASS"
+  },
+  "tests": {
+    "collected": 261,
+    "passed": 225,
+    "failed": 1,
+    "skipped": 0,
+    "not_run": 35,
+    "first_failure": "tests/liquidity_q121165/test_combined_closure.py::test_success_output_and_failure_callsite_are_separate_obligations[D01N]",
+    "reason": "actual wire: unique invocation function",
+    "cause": "Bare-name AST resolver sees both QuantBTEndpoint.backtest and QuantBTPreparedContext.backtest",
+    "positive_complete_packet_cases": "NOT_RUN",
+    "closure_certificates": "NOT_PUBLISHED"
+  },
+  "boundaries": {
+    "native_imports": 0,
+    "native_calls": 0,
+    "financial_calls": 0,
+    "retained_payload_opens": 0,
+    "builds": 0,
+    "network": 0,
+    "phase16_6_started": false,
+    "native_execution_authorized": false,
+    "output_caps_raised": false,
+    "audit_dropped": false,
+    "core_or_rust_changed": false,
+    "native_conformance": "NOT_EVALUATED",
+    "observed_calibration": "UNPROMOTED"
+  },
+  "budget": {
+    "source_cap_seconds": 900,
+    "carried_source_upper_seconds": 617.075622206938,
+    "preparation_seconds": 0.45013780193403363,
+    "collect_seconds": 5.3965441840700805,
+    "pure_seconds": 14.846797066973522,
+    "final_diagnostic_metadata_cleanup_allowance_seconds": 30,
+    "current_source_upper_seconds": 667.7691012599156,
+    "original_successor_allocation_seconds": 180,
+    "successor_cost_upper_seconds": 81.0746851999776,
+    "execution_upper_seconds_unchanged": 577.6772434144054,
+    "peak_owned_rss_bytes": 256745472,
+    "rss_cap_bytes": 536870912,
+    "scratch_after_cleanup_bytes": 0,
+    "combined_retained_bytes": 1482752,
+    "combined_retained_cap_bytes": 2097152,
+    "phase_nonraw_bytes": 63889408,
+    "phase_nonraw_cap_bytes": 100663296
+  },
+  "custody": {
+    "source_pins": 1262,
+    "host_pids_checked": 161,
+    "busy": [],
+    "protected_evidence_files": 11,
+    "removed_logical_bytes": 2273280,
+    "observed_free_delta_bytes": 2891776,
+    "historical_payload_integrity": "STAT_ONLY_NO_PAYLOAD_OPEN",
+    "free_bytes_after_cleanup": 12019310592,
+    "free_inodes_after_cleanup": 6201945
+  },
+  "evidence": {
+    "entry.json": "0a78c9547aeb56fd53493fcdaf4b394a6e2bc7221567be8c19019d3e8cf61bc5",
+    "collect/command.log": "71d51279c900756eec2abe345fbab80ee5a6c5ed5a28a1270774cb4d1eb0ce44",
+    "collect/intent.json": "5268236206db486e74a358dfe30257fa71c92233338cd494b392ff49f7eb5afc",
+    "collect/junit.xml": "707456f2311e8832796568b8ffcd2393e028b76d554b285385ba0e8488cd4b57",
+    "collect/receipt.json": "3ccc18641afc9e30fa5247f4d199f106b06fb221d27a3be4b145b4783919022f",
+    "collect/result.json": "8ade1ea273dffbcf35170423a9e9df8c762edaab01bb3e6c654c98b8ab74fdaa",
+    "tests/command.log": "af7a2ed5e546ed052e424fce2762c5de23ccadf8785a521c2ac19fb78a71e9f2",
+    "tests/intent.json": "fe805ca50f3a1c4a6ef4ed3aaee765fae14d8a80b06f38c7844021121db2a736",
+    "tests/junit.xml": "494ac9e67884d4d1aef9e513286f56c6a21b15112b7d5be9d59d1029a846d1b5",
+    "tests/receipt.json": "8f3fe9cb9d29aec636c891b00223a35ddc5b6538ee71260928f476259a5344e7",
+    "tests/result.json": "337e070de7ac813fc54916d2bd406659bf4cc59c2f5d7ff5a7ff2ccd95c77803",
+    "cleanup.json": "ae20842fe0ad5b596129dd1b1a9784d8778adb0f4d2c070cd4b6dc59c36f7ca5"
+  }
+}

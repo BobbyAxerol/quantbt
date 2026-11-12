@@ -532,7 +532,11 @@ def _account_reports(request, a, groups, fill_operations):
           and all(x <= y for x, y in zip(ptr, ptr[1:]))
           and len(set(ops)) == len(ops), "account report/operation pointer schema")
     by_op = {g["id"]: g for g in groups}
-    _need(set(ops) <= by_op.keys() and set(fill_operations.values()) <= set(ops), "fill/account operation custody")
+    _need(set(fill_operations.values()) <= by_op.keys(), "fill financial journal custody")
+    # Order commits carry their effects on order reports, not standalone
+    # AccountFeedback. These exact requests contain no separate finance event.
+    _need(not ids and not times and not delivered and not ops and ptr == [0],
+          "unexpected standalone account financial report")
     for i, clock in enumerate(times):
         _need(delivered[i] == (True,) and 0 <= clock[0] <= clock[1] <= clock[2] <= request.as_of
               and all(by_op[op]["clock"] == clock[:2] for op in ops[ptr[i]:ptr[i+1]]),
@@ -641,7 +645,7 @@ def _history(case_id, request, result, states, groups, reports, orders):
     for event in events:
         _need(event.event_id not in external, "duplicate source budget/event identity")
         external[event.event_id] = event
-    cursor, seen, grids, grid_wallets = 0, set(), [], {}
+    frontiers, seen, grids, grid_wallets = {0}, set(), [], {}
     for i, (clock, identity, (kind,)) in enumerate(zip(a["clocks"], a["identities"], a["kinds"], strict=True)):
         sampled, economic, available, received = clock
         _need(0 <= economic <= available <= received and available <= sampled <= request.as_of
@@ -669,19 +673,21 @@ def _history(case_id, request, result, states, groups, reports, orders):
         lo, hi = offsets["position"][i:i+2]
         _need(a["position_keys"][lo:hi] in ([], [(0, 0)]), "foreign history position")
         position = a["position_lots"][lo][0] if hi > lo else 0
-        matches = [j for j in range(cursor, len(states)) if states[j][1] == wallet and states[j][2] == position
+        matches = [j for j in range(min(frontiers), len(states)) if states[j][1] == wallet and states[j][2] == position
                    and states[j][0] <= sampled]
-        _need(matches, "history is not an actual contiguous journal prefix")
-        next_cursor = max(matches)
-        _need(all(g["clock"][1] >= sampled for g in groups[next_cursor:]), "overdue posting missing in history")
-        if kind in (4, 5):
-            _need(all(g["clock"][1] > sampled for g in groups[next_cursor:]), "boundary omits same-clock commit")
-        if next_cursor > cursor:
-            _need(kind == 1 and all(g["clock"] == (economic, available)
-                                    for g in groups[cursor:next_cursor]), "journal mutation lacks dispatch witness")
-        cursor = next_cursor
+        # Same-clock reserve/release may revisit an identical wallet. Preserve
+        # all monotone compatible prefixes; a greedy max can skip a real event.
+        candidates = {j for j in matches
+            if all(g["clock"][1] >= sampled for g in groups[j:])
+            and (kind not in (4, 5) or all(g["clock"][1] > sampled for g in groups[j:]))
+            and any(j == old or j > old and kind == 1
+                    and all(g["clock"] == (economic, available) for g in groups[old:j])
+                    for old in frontiers)}
+        _need(candidates, "history is not an actual contiguous journal prefix/dispatch frontier")
+        frontiers = candidates
         if hi > lo:
-            _near(a["position_basis"][lo][0], states[cursor][3], "history cost basis")
+            for j in frontiers:
+                _near(a["position_basis"][lo][0], states[j][3], "history cost basis")
             _need(a["position_valid"][lo] == (True,), "unavailable position value")
             _near(a["position_value"][lo][0], 0, "history linear unrealized PNL")
         nav = _nav(request, wallet, position, sampled)
@@ -705,7 +711,7 @@ def _history(case_id, request, result, states, groups, reports, orders):
             grids.append(sampled)
             grid_wallets[sampled] = wallet
     _need(a["kinds"][0] == (0,) and a["clocks"][0][0] == 0 and a["kinds"][-1] == (5,)
-          and a["clocks"][-1][0] == request.as_of and cursor == len(groups)
+          and a["clocks"][-1][0] == request.as_of and len(groups) in frontiers
           and grids == list(request.observation_plan.grid_times) and set(external) <= seen,
           "missing opening/grid/closing/source/commit history")
     if case_id == "D05":

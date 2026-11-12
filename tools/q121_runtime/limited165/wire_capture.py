@@ -184,6 +184,8 @@ class ClosedCapture:
                  "float": type(value) is float and math.isfinite(value),
                  "str": type(value) is str and len(value.encode("utf-8")) <= (node.maximum or 0)}
         need(valid.get(node.kind, False), "scalar domain: " + path)
+        if node.kind == "str" and node.text_domain == "printable_ascii":
+            need(all(32 <= ord(c) <= 126 for c in value), "printable ASCII domain: " + path)
         return value
 
     def capture(self, result, exception=None):

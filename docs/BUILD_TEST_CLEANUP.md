@@ -1,6 +1,18 @@
 # Build And Test Cleanup
 
-Latest Q121-16.5 combined-source pure exit:
+Latest Q121-16.5 combined-closure fail-stop exit:
+[Report](upgrades/q121-16-5/COMBINED_CLOSURE_REPORT.md),
+[facts](upgrades/q121-16-5/combined_closure_result.json) and
+[host cleanup](maintenance/Q121_16_5_COMBINED_CLOSURE_CLEANUP.md).
+Approved four-pin roster recovery/fresh seal/collectPASS; pure225PASS/oneFAIL/
+35NOT_RUN, architectureNOT_RUN. Bare-name invocation resolver sees two classes'
+backtest methods; no post-failure repair/retry. Host161PIDs/1262pins/11files,
+0busy; exact scratch2273280logicalB removed, observedfree+2891776B, scratch0.
+Combinedretained1482752B/2MiB, phase63889408B/96MiB; all data/artifacts/evidence
+kept. Sourceupper667.769101/900s carries failure costs/final allowance, native
+debit unchanged. No native/account/decode/build/network/16.6/CI/release.
+
+Previous Q121-16.5 combined-source pure exit:
 [Registration](upgrades/q121-16-5/COMBINED_SOURCE_REGISTRATION.md),
 [report](upgrades/q121-16-5/COMBINED_SOURCE_REPORT.md),
 [facts](upgrades/q121-16-5/combined_source_result.json) and

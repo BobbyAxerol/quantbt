@@ -18,7 +18,9 @@ CONTEXT = os.environ.get("Q121165_ACTUAL_CONTEXT", "original")
 if CONTEXT == "original":
     SUCCESSOR, LANE_NAME = None, "actual-output-source-01"
 else:
-    if CONTEXT == "g-combined-source-01":
+    if CONTEXT == "g-combined-closure-01":
+        from . import combined165_closure_context as SUCCESSOR
+    elif CONTEXT == "g-combined-source-01":
         from . import combined165_context as SUCCESSOR
     elif CONTEXT == "checkpoint-reader-assertion-successor-01":
         from . import checkpoint165_assertion_context as SUCCESSOR

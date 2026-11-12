@@ -1,6 +1,17 @@
 # Q121-16.5 Current Evidence
 
-Latest: [combined source registration](COMBINED_SOURCE_REGISTRATION.md),
+Latest: [combined closure report](COMBINED_CLOSURE_REPORT.md),
+[facts](combined_closure_result.json) and
+[host cleanup](../../maintenance/Q121_16_5_COMBINED_CLOSURE_CLEANUP.md).
+Owner-approved four-pin roster recovery applied; fresh seal/collect PASS.
+Pure stops at225PASS/oneFAIL/35NOT_RUN: bare-name AST resolver sees two different
+classes'backtest methods. ArchitectureNOT_RUN; positive complete-packet and
+fresh output certificates not qualified. No post-seal repair/retry/native.
+Scratch0, combinedretained1482752B/2MiB; sourceupper667.769101/900s, all old
+costs/FAILs intact. [Qualified resolver proposal](COMBINED_INVOCATION_SUCCESSOR_PROPOSAL.md)
+requires approval; output caps/audit unchanged, phaseOPEN/no16.6/CI/release.
+
+Previous: [combined source registration](COMBINED_SOURCE_REGISTRATION.md),
 [report](COMBINED_SOURCE_REPORT.md), [facts](combined_source_result.json) and
 [host cleanup](../../maintenance/Q121_16_5_COMBINED_SOURCE_CLEANUP.md).
 Seven typed input trees sealed;195purePASS/0fail/skip and architecturePASS.

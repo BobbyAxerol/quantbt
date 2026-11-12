@@ -45,11 +45,14 @@ class Layout:
     class_name: str | None = None
     nullable: bool = False
     tagged: bool = False
+    text_domain: str = "utf8"
 
     def __post_init__(self):
         need(self.kind in {"unknown", "null", "bool", "int", "float", "str", "array", "list", "tuple", "object"}, "layout kind")
         need(type(self.nullable) is bool and type(self.tagged) is bool
              and (self.maximum is None or natural(self.maximum)), "layout limit")
+        need(self.text_domain in {"utf8", "printable_ascii"}
+             and (self.kind == "str" or self.text_domain == "utf8"), "text domain")
         need(self.class_name is None or type(self.class_name) is str and bool(self.class_name), "class name")
         need(type(self.shape) is tuple and len(self.shape) <= 8
              and all(d is None or natural(d) for d in self.shape), "immutable shape")
@@ -121,7 +124,14 @@ def native_layout(class_name, fields):
 
 def fingerprint(layout):
     from dataclasses import asdict
-    return hashlib.sha256(json.dumps(asdict(layout), sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+    def defaults(value):
+        if isinstance(value, dict):
+            return {k: defaults(v) for k, v in value.items()
+                    if not (k == "text_domain" and v == "utf8")}
+        if isinstance(value, (tuple, list)):
+            return [defaults(v) for v in value]
+        return value
+    return hashlib.sha256(json.dumps(defaults(asdict(layout)), sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
 def npy_bytes(layout):
@@ -152,7 +162,7 @@ def measure(layout, depth=0):
         if kind == "int":
             size = len(str(2**layout.maximum - 1)) + 1
         if kind == "str":
-            size = 2 + 6 * layout.maximum
+            size = 2 + (2 if layout.text_domain == "printable_ascii" else 6) * layout.maximum
         return (max(size, 4) if layout.nullable else size, 1, 0, 0, 0, depth)
     if kind == "list" and layout.maximum is None:
         return None
