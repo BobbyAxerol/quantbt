@@ -66,9 +66,10 @@ def _read(root, parts):
                 stack.callback(os.close, fd)
             fd = os.open(parts[-1], os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK,
                          dir_fd=fd)
-            stream = stack.enter_context(os.fdopen(fd, "rb"))
-            if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):
+            stack.callback(os.close, fd)
+            if not stat.S_ISREG(os.fstat(fd).st_mode):
                 raise ValueError("MANIFEST_REFERENCE_REGULAR_FILE")
+            stream = stack.enter_context(os.fdopen(fd, "rb", closefd=False))
             return stream.read()
     except (OSError, TypeError) as exc:
         raise ValueError("MANIFEST_REFERENCE_UNREADABLE") from exc

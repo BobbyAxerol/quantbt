@@ -2,7 +2,24 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Current result - Q121-16.5 oracle repair verified; target310PASS/onecodecFAIL:**
+**Current result - Q121-16.5 regular-file successor PASS; pure target311PASS:**
+[Report](../docs/upgrades/q121-16-5/COMPACT_REGULAR_FILE_REPORT.md),
+[facts](../docs/upgrades/q121-16-5/compact_regular_file_result.json),
+[registration](../docs/upgrades/q121-16-5/COMPACT_REGULAR_FILE_REGISTRATION.md) and
+[host cleanup](../docs/maintenance/Q121_16_5_COMPACT_REGULAR_FILE_CLEANUP.md).
+Exactlyone freshcasePASS with unchanged REGULAR_FILE expectation;310reviewed
+PASS reused (299unchangeddependencies/11codecpathsemanticequivalence), not311
+fresh executions. ArchitecturePASS; seven declaredfit references reconciled,
+actual-source/complete-output/nativeflags remainfalse. Guard onlychecksfdtype
+before wrapping; ExitStack ownsrawfd/streamclosefdFalse. No core/Rust/account/
+economics changes. New lossless8memberhashchain2536logicalB/4096allocatedB,
+within2916Bforecast. Host170PIDs/1283pins/0busy, scratch0; alloldFAILs/costs kept.
+Sourceupper842.132880/900s/grant75.605507/90s, retained2359296B exactlyat2.25MiB
+cap/phase64757760B/96MiB. PhaseOPEN: transitive reason-source/output/native and
+observed obligations remain. Noaccount/native/decode/build/network/16.6/CI/
+push/release. Nextwork needs fresh admission with zero retainedheadroom.
+
+**Previous result - Q121-16.5 oracle repair verified; target310PASS/onecodecFAIL:**
 [Report](../docs/upgrades/q121-16-5/COMBINED_COLD_ORACLE_TYPE_REPORT.md),
 [facts](../docs/upgrades/q121-16-5/combined_cold_oracle_type_result.json) and
 [host cleanup](../docs/maintenance/Q121_16_5_COMBINED_COLD_ORACLE_TYPE_CLEANUP.md).
@@ -44030,7 +44047,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
 | [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | CLOSED_BOUNDED_CURRENT_CAPABILITY_WITH_OWNER_ACCEPTED_LIMITS / NOT_FULL_GUIDE_PASS / 16.6_AND_16.8_DEPENDENCIES_RETAINED |
-| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | ORACLE_TYPE_REPAIR_AND_D04_PACKET_PASS / FRESH_61_PASS_1_CODEC_FAIL_0_NOT_RUN / REUSED_249_PASS / ARCHITECTURE_NOT_RUN / NATIVE_OUTPUT_HELD / PHASE_OPEN |
+| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | REGULAR_FILE_SUCCESSOR_PASS / PURE_TARGET_311_PASS / FRESH_1_PASS_REUSED_310 / ARCHITECTURE_PASS / NATIVE_OUTPUT_HELD / PHASE_OPEN |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
 | [Q121-16.8](#q121-16-8) |16-W01..W06 | Final-source artifacts, applicable coverage, separately authorized remote gate and handoff | PROPOSED_NOT_STARTED |
@@ -46388,15 +46405,42 @@ admission precedes finance; no full-phase PASS or16.5/CI/publication activation.
 <a id="q121-16-5"></a>
 #### Phase Q121-16.5 - Observed Liquidity, Parent/Package Coverage And Calibratable Costs
 
-**Current Status:** COLD_ORACLE_TYPE_REPAIR_VERIFIED / SYNTHETIC_D04_WHOLE_PACKET_PASS /
+**Current Status:** REGULAR_FILE_SUCCESSOR_PASS / PURE_TARGET_311_PASS /
+FRESH_1_PASS_REVIEWED_REUSE_310 / ARCHITECTURE_PASS / CLEANUP_PASS /
+SYNTHETIC_D04_WHOLE_PACKET_PASS /
 SEVEN_DECLARED_BOUNDS_FIT / DURABLE_CUSTODY_PASS /
-FRESH_61_PASS_1_CODEC_FAIL_0_NOT_RUN / REUSED_249_PASS / ARCHITECTURE_NOT_RUN / CLEANUP_PASS /
 TRANSITIVE_REASON_SOURCE_CLOSURE_HELD /
 OTHER_COMPLETE_PACKET_CONFORMANCE_NOT_QUALIFIED / EXACT_FAILURE_TUPLES_HELD /
 COMBINED_OUTPUT_ADMISSION_HELD / NINE_DIRECT_COMBINED_GAPS_OPEN /
 BOUNDED_SOURCE_PILOTS_PASS / OBSERVED_CALIBRATION_UNPROMOTED / PHASE_OPEN.
 
-**Current oracle-type repair journal (12 November 2026, Asia/Saigon):**
+**Current regular-file successor journal (12 November 2026, Asia/Saigon):**
+Owner approves [proposal](../docs/upgrades/q121-16-5/COMPACT_REGULAR_FILE_SUCCESSOR_PROPOSAL.md)
+and [executable registration](../docs/upgrades/q121-16-5/COMPACT_REGULAR_FILE_REGISTRATION.md).
+[Report](../docs/upgrades/q121-16-5/COMPACT_REGULAR_FILE_REPORT.md),
+[facts](../docs/upgrades/q121-16-5/compact_regular_file_result.json) and
+[cleanup](../docs/maintenance/Q121_16_5_COMPACT_REGULAR_FILE_CLEANUP.md).
+Onlycodec_read changed: rawfdownedbyExitStack, fstatregularcheckbeforefdopen,
+streamclosefdFalse; unchangedpath/hash/schema/no-follow checks andexpectation.
+Exactone-filedelta authenticated, 1283sourcepins andoldreceipts verified.
+Onefailedcase nowPASS/setup-call-teardown;310reviewedreuse (299unchangeddeps/
+11codecpathsemanticequivalence), target311distinctPASS/zeroFAIL/zeroNOT_RUN.
+No claim311fresh executions orwhole-guidePASS. ArchitecturePASS/0violations;
+seven declaredfit references reconciled; actualsource/completeoutput/native
+authorization flagsstayfalse, transitive report/atomicreasonclosureHELD.
+Complete8memberlosslessgziphashchain (intent/collection/3reports/certificate/
+fullconsole-JUnit-result/cleanup)2536logical/4096allocatedB <=2916Bforecast;
+no truncation/overflow/auditdrop/oldreceipt mutation. Commandinclprep2.359164s,
+RSS36700160B; cleanup0.705827s+metadata2s=5.064991/19sforecast. Sourceupper
+842.132880/900s/currentgrant75.605507/90s, native577.677243s unchanged.
+Host170PIDs/1283pins/0busy; exactignoredscratch4096allocatedB removed,
+observedfree+45056B, scratch0. Finalretained2359296B/2.25MiBexactcap/phase
+64757760B/96MiB; allsource/data/privatealphas/wheels/envs/oldFAILs kept.
+No core/Rust/account/engine/native/decode/build/network/optimizer/16.6/CI/
+push/release. PhaseOPEN; nextwork needs freshadmission/evidencebudget, not
+automatic nativepermission frompurePASS orcleanup.
+
+**Historical oracle-type repair journal (12 November 2026, Asia/Saigon):**
 [Report](../docs/upgrades/q121-16-5/COMBINED_COLD_ORACLE_TYPE_REPORT.md),
 [facts](../docs/upgrades/q121-16-5/combined_cold_oracle_type_result.json) and
 [cleanup](../docs/maintenance/Q121_16_5_COMBINED_COLD_ORACLE_TYPE_CLEANUP.md).

@@ -1,6 +1,20 @@
 # Build And Test Cleanup
 
-Latest Q121-16.5 oracle-type qualification fail-stop exit:
+Latest Q121-16.5 regular-file successor exit:
+[Report](upgrades/q121-16-5/COMPACT_REGULAR_FILE_REPORT.md),
+[facts](upgrades/q121-16-5/compact_regular_file_result.json) and
+[host cleanup](maintenance/Q121_16_5_COMPACT_REGULAR_FILE_CLEANUP.md).
+OnefreshPASS/310reviewedreuse ->311puretargetPASS, architecturePASS;
+not wholephase/native/source-reason certification. Host170PIDs/1283pins/0busy,
+exactignoredsyntheticscratch4096allocatedB removed, observedfree+45056B,
+scratch0. Complete console/JUnit/hashchain kept in8 losslessgzipmembers,
+2536logical/4096allocatedB; nooverflow, alloldFAILs/evidence kept. Current
+retained2359296B exactlyat2.25MiBcap; phase64757760B/96MiB. Command2.359164s+
+cleanup0.705827s+metadata2s=5.064991s, sourceupper842.132880/900s andgrant
+75.605507/90s. Core/Rust/accounting/data/artifacts/envs unchanged. No native/
+decode/build/network/16.6/CI/release; newwork requires fresh admission.
+
+Previous Q121-16.5 oracle-type qualification fail-stop exit:
 [Report](upgrades/q121-16-5/COMBINED_COLD_ORACLE_TYPE_REPORT.md),
 [facts](upgrades/q121-16-5/combined_cold_oracle_type_result.json) and
 [host cleanup](maintenance/Q121_16_5_COMBINED_COLD_ORACLE_TYPE_CLEANUP.md).

@@ -1,6 +1,20 @@
 # Q121-16.5 Current Evidence
 
-Latest: [cold oracle repair report](COMBINED_COLD_ORACLE_TYPE_REPORT.md),
+Latest: [regular-file guard qualification](COMPACT_REGULAR_FILE_REPORT.md),
+[facts](compact_regular_file_result.json),
+[registration](COMPACT_REGULAR_FILE_REGISTRATION.md) and
+[host cleanup](../../maintenance/Q121_16_5_COMPACT_REGULAR_FILE_CLEANUP.md).
+One fresh casePASS with original expectation;310 reviewed PASS reused,
+current pure target311PASS/zeroFAIL/zeroNOT_RUN. ArchitecturePASS; seven
+declared-domain certificates reconciled without promoting actual-source,
+complete-output or native authorization. Core/Rust/accounting unchanged.
+Eight lossless hash-linked metadata records occupy4KiB (2536logicalB),
+within2916B forecast; retained2359296B exactly at2.25MiB cap. Sourceupper
+842.132880/900s/grant75.605507/90s, scratch0/hostcleanupPASS, oldFAILs kept.
+PhaseOPEN: transitive reason-source/native/observed obligations remain;
+next admission must account for zero retained headroom. No16.6/CI/release.
+
+Previous: [cold oracle repair report](COMBINED_COLD_ORACLE_TYPE_REPORT.md),
 [facts](combined_cold_oracle_type_result.json) and
 [host cleanup](../../maintenance/Q121_16_5_COMBINED_COLD_ORACLE_TYPE_CLEANUP.md).
 Sixreal-ledgerregressions/D04wholepacket/goldens/headercasesPASS. Fresh61PASS/
