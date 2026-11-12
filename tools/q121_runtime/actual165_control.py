@@ -18,7 +18,10 @@ CONTEXT = os.environ.get("Q121165_ACTUAL_CONTEXT", "original")
 if CONTEXT == "original":
     SUCCESSOR, LANE_NAME = None, "actual-output-source-01"
 else:
-    from . import actual165_dtype_context as SUCCESSOR
+    if CONTEXT == "commit-fixture-successor-01":
+        from . import actual165_commit_context as SUCCESSOR
+    else:
+        from . import actual165_dtype_context as SUCCESSOR
     if CONTEXT != SUCCESSOR.NAME: raise ValueError("UNREGISTERED_ACTUAL_CONTEXT")
     LANE_NAME = SUCCESSOR.LANE
 LANE = PHASE / LANE_NAME
@@ -49,7 +52,8 @@ def source_pins():
     names = subprocess.check_output(["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z", "--",
         "src/quantbt", "rust", "tools/q121_runtime", "tests/liquidity_q121165", "tools/check_module_architecture.py",
         "contracts/module_ownership.json", "docs/upgrades/q121-16-5/ACTUAL_OUTPUT_SOURCE_REGISTRATION.md"], cwd=ROOT).decode().split("\0")
-    if SUCCESSOR is not None: names.append(SUCCESSOR.REGISTRATION)
+    if SUCCESSOR is not None:
+        names.extend(getattr(SUCCESSOR, "REGISTRATIONS", (SUCCESSOR.REGISTRATION,)))
     return {n: digest(ROOT / n) for n in sorted(set(names)) if n and (ROOT / n).is_file()}
 
 
@@ -63,7 +67,9 @@ def resources(*, enforce=True):
     d = os.statvfs(ROOT)
     ram = next(int(r.split()[1]) * 1024 for r in Path("/proc/meminfo").read_text().splitlines() if r.startswith("MemAvailable:"))
     scratch, retained = scratch_bytes(SCRATCH), scratch_bytes(LANE)
-    if SUCCESSOR is not None: retained += scratch_bytes(PHASE / SUCCESSOR.PREDECESSOR)
+    if SUCCESSOR is not None:
+        retained += sum(scratch_bytes(PHASE / name) for name in
+                       getattr(SUCCESSOR, "PREDECESSORS", (SUCCESSOR.PREDECESSOR,)))
     nonraw = scratch_bytes(PHASE) - scratch_bytes(PHASE / "one-day-source-01/archives") - scratch
     valid = not (d.f_bavail * d.f_frsize < 5 * 1024**3 + 512 * 1024**2 or d.f_favail < 10_000
             or ram < 512 * 1024**2 or scratch > 64 * 1024**2 or retained > 4 * 1024**2 or nonraw > 96 * 1024**2)

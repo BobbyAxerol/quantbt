@@ -1,6 +1,16 @@
 # Build And Test Cleanup
 
-Latest Q121-16.5 dtype successor exit:
+Latest Q121-16.5 COMMIT fixture successor exit:
+[Host cleanup](maintenance/Q121_16_5_ACTUAL_COMMIT_FIXTURE_SUCCESSOR_CLEANUP.md)
+checks159PIDs/1,210source pins/30predecessor hashes/15current evidence files,
+0busy/mismatch;900historical stats reconcile. Removes only registered synthetic
+scratch; observedfree+4,497,408B, scratch0. Receipt's legacy logical-byte label
+is2,621,440allocated st_blocks bytes, not a second saving. Fresh375primary/
+16subtests and architecturePASS,0skip/violation; all priorFAILs/evidence intact.
+Upperdebit119.984221/600s carries70.608864s, no reset. Synthetic qualification
+only: six cases/outputHELD, phaseOPEN, no native/decode/16.6/CI/release.
+
+Previous Q121-16.5 dtype successor exit:
 [Host cleanup](maintenance/Q121_16_5_ACTUAL_OUTPUT_DTYPE_SUCCESSOR_CLEANUP.md)
 checks157PIDs/1,208source pins/11current evidence files,0busy/mismatch; old lane
 hashes and historical stats reconcile. Removes only registered synthetic

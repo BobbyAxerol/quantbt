@@ -2,7 +2,20 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Current result - Q121-16.5 dtypePASS / pure FAIL_RETAINED:**
+**Current result - Q121-16.5 COMMIT fixture / pure / architecture PASS:**
+[Report](../docs/upgrades/q121-16-5/ACTUAL_COMMIT_FIXTURE_SUCCESSOR_REPORT.md),
+[facts](../docs/upgrades/q121-16-5/actual_commit_fixture_successor_result.json),
+[registration](../docs/upgrades/q121-16-5/ACTUAL_COMMIT_FIXTURE_SUCCESSOR_REGISTRATION.md)
+and [host cleanup](../docs/maintenance/Q121_16_5_ACTUAL_COMMIT_FIXTURE_SUCCESSOR_CLEANUP.md).
+Test-owned scratch replacement only; publisher/accounting/Rust/roster unchanged.
+Fresh collect375PASS,375primary/16subtestsPASS,0skip/failure; architecturePASS.
+Hostcleanup159PIDs/1210source pins/30predecessor hashesPASS, scratch0, observed
+free+4497408B. Both oldFAILs/evidence/costs intact;119.984221/600s upperdebit
+carries70.608864s. Approved narrow scope complete, not whole-phasePASS. Six
+actual cases/outputHELD; separately admit saved-checkpoint inventory next,
+no checkpoint decode/native/account/build/HTTP/16.6/CI/push/release performed.
+
+**Previous result - Q121-16.5 dtypePASS / pure FAIL_RETAINED:**
 [Report](../docs/upgrades/q121-16-5/ACTUAL_OUTPUT_DTYPE_SUCCESSOR_REPORT.md),
 [facts](../docs/upgrades/q121-16-5/actual_output_dtype_successor_result.json) and
 [host cleanup](../docs/maintenance/Q121_16_5_ACTUAL_OUTPUT_DTYPE_SUCCESSOR_CLEANUP.md).
@@ -33,7 +46,7 @@ source oracle and partial/failure custody. One serial guarded pure worker,
 accounting/Rust/defaults unchanged. Checkpoint decode and native pilots remain
 separately approved; no source-case/whole-phase/16.6/CI/release promotion.
 
-**Current preparation - Q121-16.5 actual emitter and six-case admission:**
+**Historical preparation - Q121-16.5 actual emitter and six-case admission:**
 [Review/admission](../docs/upgrades/q121-16-5/ACTUAL_EMITTER_AND_CASE_ADMISSION.md),
 [scope](../docs/upgrades/q121-16-5/ACTUAL_OUTPUT_REVIEW_ADMISSION.md),
 [facts](../docs/upgrades/q121-16-5/actual_output_review_result.json) and
@@ -43747,7 +43760,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
 | [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | CLOSED_BOUNDED_CURRENT_CAPABILITY_WITH_OWNER_ACCEPTED_LIMITS / NOT_FULL_GUIDE_PASS / 16.6_AND_16.8_DEPENDENCIES_RETAINED |
-| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | DTYPE_35_AND_SIX_GETTER_CLASSES_PASS / PURE_167_PASS_COMMIT_FIXTURE_FAIL_RETAINED / 207_NOT_RUN / SOURCE_OUTPUT_HELD |
+| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | NARROW_COMMIT_FIXTURE_AND_375_PURE_16_SUBTESTS_ARCHITECTURE_CLEANUP_PASS / SOURCE_OUTPUT_HELD / PHASE_OPEN |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
 | [Q121-16.8](#q121-16-8) |16-W01..W06 | Final-source artifacts, applicable coverage, separately authorized remote gate and handoff | PROPOSED_NOT_STARTED |
@@ -46105,7 +46118,23 @@ admission precedes finance; no full-phase PASS or16.5/CI/publication activation.
 <a id="q121-16-5"></a>
 #### Phase Q121-16.5 - Observed Liquidity, Parent/Package Coverage And Calibratable Costs
 
-**Current dtype successor result (12 November2026):**
+**Current COMMIT fixture successor result (12 November2026):**
+[Report](../docs/upgrades/q121-16-5/ACTUAL_COMMIT_FIXTURE_SUCCESSOR_REPORT.md),
+[facts](../docs/upgrades/q121-16-5/actual_commit_fixture_successor_result.json),
+[registration](../docs/upgrades/q121-16-5/ACTUAL_COMMIT_FIXTURE_SUCCESSOR_REGISTRATION.md)
+and [cleanup](../docs/maintenance/Q121_16_5_ACTUAL_COMMIT_FIXTURE_SUCCESSOR_CLEANUP.md).
+Owner-approved scratch replacement; publisher/source economics/Rust/roster
+unchanged. Collect375PASS,375primary/16subtestsPASS,0skip/failure; architecture
+PASS,0violations. All nine registered files execute afresh, including eight
+previously unrun harness cases; old167PASS is not added to current totals.
+Hostcleanup159PIDs/1210pins/30predecessor hashes/15currentfilesPASS, scratch0;
+observedfree+4497408B. Both FAILs and oldbudget intact;119.984221/600s uppercost
+includes70.608864s prior upperdebit plus30s new cleanup/metadata allowance.
+Approved narrow task closes; actual six cases/output remainHELD, phaseOPEN.
+Next checkpoint inventory admission is separate, native pilot/staging later;
+no payload decode/native/account/build/HTTP/16.6/CI/push/release activated.
+
+**Previous dtype successor result (12 November2026):**
 [Report](../docs/upgrades/q121-16-5/ACTUAL_OUTPUT_DTYPE_SUCCESSOR_REPORT.md),
 [facts](../docs/upgrades/q121-16-5/actual_output_dtype_successor_result.json),
 [registration](../docs/upgrades/q121-16-5/ACTUAL_OUTPUT_DTYPE_SUCCESSOR_REGISTRATION.md)
@@ -46141,7 +46170,7 @@ separate checkpoint/native admission.600s/one worker/RSS2GiB, scratch64MiB,
 newretained4MiB/phase96MiB. No source payload read, native/account/build/HTTP,
 16.6/CI/push/release. Final source seal, tests and cleanup still required.
 
-**Current preparation (12 November2026):**
+**Historical emitter preparation (12 November2026):**
 [Actual-emitter review/admission](../docs/upgrades/q121-16-5/ACTUAL_EMITTER_AND_CASE_ADMISSION.md),
 [scope](../docs/upgrades/q121-16-5/ACTUAL_OUTPUT_REVIEW_ADMISSION.md),
 [metadata facts](../docs/upgrades/q121-16-5/actual_output_review_result.json) and
@@ -46421,6 +46450,25 @@ firm RFQ/native-spread or venue PM needs its own evidence, not an alias of this 
 actual source windows, model parameters, uncertainty, source/native pins and cleanup.
 **Commit Boundary / Rollback:** separate policy correctness fixes from any
 approved calibration/performance change; retain explicit model/profile versions.
+
+**COMMIT Fixture Successor Journal (12 November2026, Asia/Saigon):**
+- Owner approves narrow synthetic COMMIT replacement and pure/architecture/
+  cleanup only. Keep publisher read-only/create-only behavior, production/
+  Rust/roster/accounting/arrays/defaults unchanged. Static review refines the
+  missing-COMMIT assertion to the storage reader's existing ValueError before
+  sealing; reviewer closed, no privileged file-permission bypass.
+- Authenticate both predecessor lanes and committed facts with30hashes; source
+  deltas limited to fixture/harness plus new context/registration. Seal1210pins,
+  collect375PASS, fresh375primary/16subtestsPASS,0skip/failure; architecturePASS
+  with unchanged thresholds. No historicPASS inflated into fresh execution.
+- Hostcleanup159PIDs/1210pins/900oldstats/15currentfilesPASS,0busy/mismatch;
+  delete only registered synthetic scratch, observedfree+4497408B. Legacy
+  removed_logical_bytes key is allocated st_blocks2621440B, not logical length.
+  Preserve receipts, both priorFAILs, source/data/artifacts/envs/services.
+- Upperdebit119.984221/600s carries70.608864s and reserves30s cleanup/static/
+  metadata. No oldread/decompression/native-attempt ledger reset. Narrow scope
+  complete; six source cases/full-output boundsHELD, phaseOPEN. Next separately
+  approve saved-checkpoint inventory; no native/decode/16.6/CI/release.
 
 **Dtype Successor Journal (12 November2026, Asia/Saigon):**
 - Owner approves only dtype representation normalization and fresh pure/

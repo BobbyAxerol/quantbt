@@ -399,6 +399,9 @@ def test_closed_commit_seal_is_required_and_caller_pinned(tmp_path, mode):
     if mode == "missing": commit.unlink()
     else:
         data = store.json_object(commit.read_bytes()); data["manifest_sha256"] = "0" * 64
-        commit.write_bytes(store.json_bytes(data))
-    with pytest.raises((ValueError, FileNotFoundError)):
+        replacement = root / "test-owned-wrong-commit.json"
+        replacement.write_bytes(store.json_bytes(data))
+        replacement.replace(commit)
+    reason = "unsafe or missing payload" if mode == "missing" else "closed writer commit seal mismatch"
+    with pytest.raises(ValueError, match=reason):
         packets.read_packet(root, manifest_sha256=manifest["manifest_sha256"])
