@@ -1,6 +1,17 @@
 # Q121-16.5 Current Evidence
 
-**Current preparation: actual emitter reviewed; six-case admission HELD:**
+**Current source/pure result: FAIL_RETAINED, no retry:**
+[Report](ACTUAL_OUTPUT_SOURCE_REPORT.md),
+[registration](ACTUAL_OUTPUT_SOURCE_REGISTRATION.md), [facts](actual_output_source_result.json)
+and [host cleanup](../../maintenance/Q121_16_5_ACTUAL_OUTPUT_SOURCE_CLEANUP.md).
+I01/I03source and closed wire/custody implemented; collect332PASS. Tests stop
+at81primaryPASS/7subtestsPASS,1dtype-layoutFAIL,250NOT_RUN; architectureNOT_RUN.
+No native/account/payload read, no post-failure source change. Historical raw
+roster uses named NumPy dtypes, layout expects canonical dtype strings; narrow
+[successor proposal](ACTUAL_OUTPUT_DTYPE_SUCCESSOR_PROPOSAL.md) needs approval.
+CleanupPASS, scratch0; all oldFAILs retained. Six cases/outputHELD, phaseOPEN.
+
+**Previous preparation: actual emitter reviewed; six-case admission HELD:**
 [Review/admission](ACTUAL_EMITTER_AND_CASE_ADMISSION.md),
 [scope](ACTUAL_OUTPUT_REVIEW_ADMISSION.md), [facts](actual_output_review_result.json)
 and [metadata-only cleanup](../../maintenance/Q121_16_5_ACTUAL_OUTPUT_REVIEW_CLEANUP.md).

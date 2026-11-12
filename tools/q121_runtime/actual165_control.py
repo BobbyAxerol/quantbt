@@ -1,0 +1,218 @@
+"""Fail-stop source-only collection/tests with durable costs and exact cleanup."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import signal
+import subprocess
+import sys
+import time
+
+from .owner import runtime_owner
+from .qualify import owned_rss, scratch_bytes
+
+ROOT = Path(__file__).resolve().parents[2]
+PHASE = ROOT / ".maturin/q121-16-5/attempt-001"
+LANE = PHASE / "actual-output-source-01"
+SCRATCH = PHASE / "scratch/actual-output-source-01"
+TESTS = tuple("tests/liquidity_q121165/" + name for name in (
+    "test_actual_fx_lowering.py", "test_actual_source_audit.py", "test_actual_wire.py",
+    "test_actual_cash_only.py",
+    "test_limited_adapter.py", "test_limited_packets.py", "test_fxoutput_ledger.py", "test_fxoutput_bound.py"))
+
+
+def save(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("x") as stream:
+        json.dump(value, stream, indent=2, sort_keys=True, allow_nan=False)
+        stream.write("\n"); stream.flush(); os.fsync(stream.fileno())
+
+
+def load(path):
+    return json.loads(path.read_text())
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def source_pins():
+    names = subprocess.check_output(["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z", "--",
+        "src/quantbt", "rust", "tools/q121_runtime", "tests/liquidity_q121165", "tools/check_module_architecture.py",
+        "contracts/module_ownership.json", "docs/upgrades/q121-16-5/ACTUAL_OUTPUT_SOURCE_REGISTRATION.md"], cwd=ROOT).decode().split("\0")
+    return {n: digest(ROOT / n) for n in sorted(set(names)) if n and (ROOT / n).is_file()}
+
+
+def historical():
+    return {str(p.relative_to(ROOT)): [s.st_size, s.st_mtime_ns, s.st_ino, s.st_dev]
+            for p in PHASE.rglob("*") if p.is_file() and not p.is_relative_to(LANE)
+            and not p.is_relative_to(SCRATCH) for s in [p.stat()]}
+
+
+def resources():
+    d = os.statvfs(ROOT)
+    ram = next(int(r.split()[1]) * 1024 for r in Path("/proc/meminfo").read_text().splitlines() if r.startswith("MemAvailable:"))
+    scratch, retained = scratch_bytes(SCRATCH), scratch_bytes(LANE)
+    nonraw = scratch_bytes(PHASE) - scratch_bytes(PHASE / "one-day-source-01/archives") - scratch
+    if (d.f_bavail * d.f_frsize < 5 * 1024**3 + 512 * 1024**2 or d.f_favail < 10_000
+            or ram < 512 * 1024**2 or scratch > 64 * 1024**2 or retained > 4 * 1024**2 or nonraw > 96 * 1024**2):
+        raise RuntimeError("ACTUAL_SOURCE_RESOURCE_GUARD")
+    return dict(free_bytes=d.f_bavail * d.f_frsize, free_inodes=d.f_favail, available_ram_bytes=ram,
+                scratch_bytes=scratch, retained_bytes=retained, phase_nonraw_bytes=nonraw)
+
+
+def verify():
+    entry = load(LANE / "entry.json")
+    if source_pins() != entry["pins"] or historical() != entry["historical_stat_identities"]:
+        raise ValueError("SOURCE_OR_HISTORICAL_CUSTODY_CHANGED")
+    resources()
+    return entry
+
+
+def seal():
+    start = time.monotonic()
+    if LANE.exists() or SCRATCH.exists(): raise ValueError("EXCLUSIVE_NEW_LANE_REQUIRED")
+    before, pins = resources(), source_pins()
+    original = load(PHASE / "fx-regression-guard-successor-01/seal.json")["pins"]
+    protected = {n: h for n, h in original.items() if n.startswith(("src/", "rust/"))}
+    if any(pins.get(n) != h for n, h in protected.items()): raise ValueError("PRODUCTION_RUST_CHANGED")
+    if any(not (ROOT / name).is_file() for name in TESTS): raise ValueError("MISSING_REGISTERED_TEST")
+    subprocess.run(["git", "check-ignore", "-q", str(SCRATCH.relative_to(ROOT))], cwd=ROOT, check=True)
+    LANE.mkdir()
+    entry = dict(schema="quantbt.q121165.actual_source_pure.v1", baseline="60ad403", pins=pins,
+        production_pins=len(protected), historical_stat_identities=historical(), tests=TESTS,
+        source_payload_reads=0, native_calls_authorized=0, command_seconds=300, total_seconds=600,
+        scratch_inventory=[str(SCRATCH.relative_to(ROOT))], resources=before,
+        preparation_seconds=time.monotonic() - start)
+    save(LANE / "entry.json", entry)
+    return dict(status="SEALED_PURE_ONLY", source_pins=len(pins), tests=len(TESTS), resources=before)
+
+
+def worker(action):
+    from .cold165.guard import NativeDeny, audit, forbidden_module, STATE
+    from .fxnative165.read_guard import RetainedReadGuard
+    from .limited165.guard import ExecutionDeny
+    entry = load(LANE / "entry.json")
+    for n, h in entry["pins"].items():
+        if digest(ROOT / n) != h: raise ValueError("WORKER_SOURCE_CHANGED")
+    if any(forbidden_module(n) for n in sys.modules): raise ValueError("NATIVE_ALREADY_LOADED")
+    sys.meta_path.insert(0, NativeDeny(entry["pins"]))
+    sys.addaudithook(audit)
+    io_guard = RetainedReadGuard(ROOT / ".maturin", (LANE, SCRATCH)).install()
+    execution = ExecutionDeny(ROOT).install()
+    try:
+        if action == "architecture":
+            from tools.check_module_architecture import validate_architecture
+            violations = validate_architecture()
+            code = int(bool(violations))
+            result = dict(status="PASS" if not code else "FAIL_RETAINED", violations=violations)
+        else:
+            import pytest
+            reports, roster = [], []
+            class Capture:
+                def pytest_collection_modifyitems(self, session, config, items):
+                    roster.extend(i.nodeid for i in items)
+                    if action == "tests" and roster != load(LANE / "collect/result.json")["roster"]:
+                        raise RuntimeError("SEALED_COLLECTION_DRIFT")
+                def pytest_runtest_logreport(self, report):
+                    reports.append(dict(nodeid=report.nodeid, when=report.when, outcome=report.outcome))
+            argv = ["-q", "-x", "-o", "addopts=", "-p", "no:cacheprovider", "--basetemp", str(SCRATCH / action),
+                    "--junitxml", str(LANE / action / "junit.xml"), *entry["tests"]]
+            if action == "collect": argv.insert(0, "--collect-only")
+            code = int(pytest.main(argv, plugins=[Capture()]))
+            bad = [r for r in reports if r["outcome"] != "passed"]
+            code = code or int(bool(bad))
+            result = dict(status="PASS" if not code else "FAIL_RETAINED", cases=len(roster), roster=roster,
+                          reports=reports, bad_reports=bad, tests_executed=action == "tests")
+        state = execution.snapshot()
+        if any(forbidden_module(n) for n in sys.modules) or io_guard.denied or execution.denied or any(STATE.values()):
+            raise ValueError("PURE_BOUNDARY_VIOLATED")
+        result.update(native_imports=0, financial_calls=0, retained_payload_opens=0,
+                      boundary_state=STATE, execution_guard=state, denied_io=io_guard.denied)
+        save(LANE / action / "result.json", result)
+        return code
+    finally:
+        execution.close()
+
+
+def spent():
+    return load(LANE / "entry.json")["preparation_seconds"] + sum(load(p)["seconds"] for p in LANE.glob("*/receipt.json"))
+
+
+def run(action):
+    entry = verify()
+    previous = [load(p) for p in LANE.glob("*/receipt.json")]
+    if any(r["status"] != "PASS" for r in previous) or (LANE / action).exists(): raise ValueError("FAIL_STOP_NO_RETRY")
+    if action != "collect" and not (LANE / "collect/receipt.json").exists(): raise ValueError("COLLECT_FIRST")
+    if action == "architecture" and not (LANE / "tests/receipt.json").exists(): raise ValueError("TESTS_FIRST")
+    timeout = min(300, 600 - spent() - 30)
+    if timeout <= 0: raise ValueError("BUDGET_EXHAUSTED")
+    out = LANE / action; out.mkdir()
+    SCRATCH.mkdir(exist_ok=True)
+    cmd = [sys.executable, "-B", "-m", "tools.q121_runtime.actual165_control", "worker", "--action", action]
+    env = dict(os.environ, PYTHONPATH=str(ROOT / "src") + os.pathsep + str(ROOT), PYTHONDONTWRITEBYTECODE="1",
+        PYTHONNOUSERSITE="1", PYTEST_DISABLE_PLUGIN_AUTOLOAD="1", TMPDIR=str(SCRATCH),
+        OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1", NUMBA_NUM_THREADS="1")
+    save(out / "intent.json", dict(command=cmd, timeout_seconds=timeout, entry_sha256=digest(LANE / "entry.json")))
+    start, peak, error = time.monotonic(), 0, None
+    with runtime_owner(ROOT / ".maturin/q121-runtime-owner.lock", phase="q121165-actual-pure",
+                       command=cmd, inherit_to_child=True) as owner:
+        with (out / "command.log").open("x") as log:
+            child = subprocess.Popen(cmd, cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT,
+                                     start_new_session=True, pass_fds=(owner["lock_fd"],))
+            try:
+                while child.poll() is None:
+                    peak = max(peak, owned_rss(os.getpid())); resources()
+                    if peak > 2 * 1024**3 or time.monotonic() - start > timeout: raise RuntimeError("TIME_RSS_GUARD")
+                    time.sleep(.1)
+            except BaseException as failure:
+                error = repr(failure)
+            finally:
+                if child.poll() is None: os.killpg(child.pid, signal.SIGKILL)
+                code = child.wait()
+        try: verify()
+        except BaseException as failure: error = repr(failure)
+        result = dict(status="PASS" if not code and error is None else "FAIL_RETAINED", returncode=code,
+                      error=error, seconds=time.monotonic() - start, peak_owned_rss_bytes=peak,
+                      log_sha256=digest(out / "command.log"), resources=resources())
+        save(out / "receipt.json", result)
+    return result
+
+
+def cleanup():
+    import shutil
+    from .cleanup import host_owners
+    with runtime_owner(ROOT / ".maturin/q121-runtime-owner.lock", phase="q121165-actual-cleanup", command=[__file__]):
+        entry = verify(); before = resources()
+        if not any(LANE.glob("*/receipt.json")): raise ValueError("WORKER_TERMINAL_REQUIRED")
+        if SCRATCH.is_symlink() or SCRATCH.resolve() != SCRATCH: raise ValueError("SCRATCH_IDENTITY")
+        subprocess.run(["git", "check-ignore", "-q", str(SCRATCH.relative_to(ROOT))], cwd=ROOT, check=True)
+        pids, busy = host_owners([SCRATCH])
+        if busy: raise ValueError("HOST_SCRATCH_OWNERS")
+        protected = {str(p.relative_to(ROOT)): digest(p) for p in LANE.rglob("*") if p.is_file()}
+        logical = scratch_bytes(SCRATCH)
+        if SCRATCH.exists(): shutil.rmtree(SCRATCH)
+        verify()
+        if any(digest(ROOT / n) != h for n, h in protected.items()): raise ValueError("EVIDENCE_CHANGED")
+        after = resources()
+        result = dict(status="PASS", host_pids_checked=pids, busy=busy, source_pins=len(entry["pins"]),
+            protected_evidence_files=len(protected), removed_paths=[str(SCRATCH.relative_to(ROOT))],
+            removed_logical_bytes=logical, observed_free_delta_bytes=after["free_bytes"] - before["free_bytes"],
+            resources=after, historical_payload_integrity="STAT_ONLY_NO_PAYLOAD_OPEN", charged_seconds_before_cleanup=spent())
+        save(LANE / "cleanup.json", result)
+        return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("command", choices=("seal", "collect", "tests", "architecture", "worker", "cleanup"))
+    parser.add_argument("--action", choices=("collect", "tests", "architecture"))
+    args = parser.parse_args()
+    if args.command == "worker": return worker(args.action)
+    value = seal() if args.command == "seal" else cleanup() if args.command == "cleanup" else run(args.command)
+    print(json.dumps(value, sort_keys=True))
+    return int(value["status"] == "FAIL_RETAINED")
+
+
+if __name__ == "__main__": raise SystemExit(main())

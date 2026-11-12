@@ -25,6 +25,7 @@ SCHEMA = "quantbt.q121165.limited.full_output.v1"
 MANIFEST = "limited-output.json"
 INTENT = "limited-output-intent.json"
 FAILURE = "limited-output-failure.json"
+COMMIT = "limited-output-commit.json"
 MAX_BYTES = codec.MAX_RAW
 MAX_HEADER = codec.MAX_HEADER
 MAX_ARRAYS = 256
@@ -88,7 +89,7 @@ def _publish(root, name, raw):
 
 def admit_output_bound(*, array_bytes=None, array_count=None, archive_bytes=None,
                       expanded_archive_bytes=None, header_bytes=None, encoded_bytes=None,
-                      complete_schema=False, reserved_bytes=None, certificate=None):
+                      complete_schema=False, reserved_bytes=None, certificate=None, capture_plan=None):
     """Actual-output admission requires verified emitter/codec/error evidence.
 
     Legacy integer declarations are arithmetic only, never proof of a complete
@@ -106,27 +107,45 @@ def admit_output_bound(*, array_bytes=None, array_count=None, archive_bytes=None
     if certificate is not None:
         from .output_bound import guard_output_bound
         evidence = guard_output_bound(certificate)
+    wire = None
+    if capture_plan is not None:
+        from .wire_capture import CapturePlan
+        _need(type(capture_plan) is CapturePlan, "typed closed capture plan required")
+        wire = capture_plan.preflight()
     return dict(status="REJECT_OUTPUT_BOUND" if evidence is not None
-                    and evidence.status == "REJECT_OUTPUT_BOUND" else "HOLD_OUTPUT_BOUND",
+                    and evidence.status == "REJECT_OUTPUT_BOUND" or wire is not None
+                    and wire["status"] == "REJECT_OUTPUT_BOUND" else "HOLD_OUTPUT_BOUND",
                 complete_output_bound=False, declared_integer_limits_fit=bool(fits),
                 certificate_status=None if evidence is None else evidence.status,
+                declared_wire_domain=wire,
                 actual_source_certified=False, max_packet_bytes=MAX_BYTES,
                 max_header_bytes=MAX_HEADER, max_arrays=MAX_ARRAYS,
                 required_reserve_bytes=RESERVE_BYTES, native_execution="NOT_AUTHORIZED")
 
 
-def _encode(result, exception):
+def _encode(result, exception, capture_plan=None, *, proof_kind="synthetic_test"):
     arrays, errors = {}, []
     native = None if result is None else result.native
     native_class = None if native is None else type(native).__module__ + "." + type(native).__qualname__
     history = None if result is None else result.observation_history
-    root = dict(native=_capture(native, arrays, errors, "native"),
-                metadata=_capture(None if result is None else result.metadata, arrays, errors, "metadata"),
-                observation_history=None if history is None else {
-                    "$object": dict(buffers=_capture(history.buffers, arrays, errors, "history.buffers"),
-                                    header=_capture(history.header, arrays, errors, "history.header"))},
-                exception=_capture(_exception(exception), arrays, errors, "exception"),
-                capture_errors=_capture(list(errors), arrays, [], "capture_errors"))
+    if capture_plan is None:
+        root = dict(native=_capture(native, arrays, errors, "native"),
+                    metadata=_capture(None if result is None else result.metadata, arrays, errors, "metadata"),
+                    observation_history=None if history is None else {
+                        "$object": dict(buffers=_capture(history.buffers, arrays, errors, "history.buffers"),
+                                        header=_capture(history.header, arrays, errors, "history.header"))},
+                    exception=_capture(_exception(exception), arrays, errors, "exception"),
+                    capture_errors=_capture(list(errors), arrays, [], "capture_errors"))
+        complete = not errors and native is not None
+    else:
+        from .wire_capture import ClosedCapture
+        root, arrays, complete = ClosedCapture(capture_plan, proof_kind=proof_kind).capture(result, exception)
+        errors = root["capture_errors"]
+        if native is None and exception is not None:
+            native = getattr(exception, "quantbt_financial_partial", None)
+            native_class = None if native is None else type(native).__module__ + "." + type(native).__qualname__
+    from .output_tree import validate_depth
+    validate_depth(root)
     header = store.json_bytes(root)
     _need(len(header) <= MAX_HEADER, "complete output header exceeds budget")
     specs = {name: dict(dtype=a.dtype.str, shape=list(a.shape),
@@ -139,10 +158,15 @@ def _encode(result, exception):
             payloads["arrays"] = stream.getvalue()
         decode_arrays(payloads["arrays"], specs)
     _need(sum(map(len, payloads.values())) <= MAX_BYTES, "full output exceeds budget; no truncation")
-    return payloads, specs, native_class, not errors and native is not None
+    if capture_plan is not None:
+        limits = capture_plan.preflight()
+        _need(sum(a.nbytes for a in arrays.values()) <= limits["array_bytes"]
+              and len(arrays) <= limits["array_count"] and len(header) <= limits["header_bytes"]
+              and len(payloads.get("arrays", b"")) <= limits["archive_bytes"], "emission exceeds derived wire bound")
+    return payloads, specs, native_class, complete
 
 
-def write_packet(output, result, *, binding, provenance, exception=None):
+def write_packet(output, result, *, binding, provenance, exception=None, capture_plan=None):
     """Seal the writer intent before encoding, then full output before assertions.
 
     result is the public wrapper (native, metadata, observation_history), or None
@@ -162,7 +186,17 @@ def write_packet(output, result, *, binding, provenance, exception=None):
     try:
         _need(isinstance(binding, Mapping) and isinstance(provenance, Mapping), "binding/provenance required")
         _need(provenance.get("kind") in ("synthetic_test", "actual_native"), "explicit proof kind required")
-        payloads, specs, native_class, complete = _encode(result, exception)
+        binding = dict(binding)
+        if capture_plan is not None:
+            _need("closed_capture_schema" not in binding and "closed_capture_sha256" not in binding,
+                  "caller cannot substitute closed capture identity")
+            if provenance["kind"] == "actual_native":
+                _need(binding.get("artifact_sha256") == capture_plan.wheel_sha256
+                      and capture_plan.native.class_name == "FinancialReplayOutputCore", "actual artifact/root binding")
+            binding.update(closed_capture_schema="quantbt.q121165.closed_capture.v1",
+                           closed_capture_sha256=capture_plan.identity)
+        payloads, specs, native_class, complete = _encode(result, exception, capture_plan,
+                                                         proof_kind=provenance["kind"])
         if provenance["kind"] == "actual_native" and native_class is not None:
             _need(native_class.startswith("_quantbt_native."), "actual proof requires actual native output")
         refs = store.BlobStore(output / "blobs", max_store_bytes=MAX_BYTES).put_many({
@@ -173,6 +207,9 @@ def write_packet(output, result, *, binding, provenance, exception=None):
         manifest_raw = store.json_bytes(manifest)
         _need(len(manifest_raw) <= MAX_HEADER, "complete manifest exceeds budget")
         _publish(output, MANIFEST, manifest_raw)
+        if capture_plan is not None:
+            _publish(output, COMMIT, store.json_bytes(dict(schema=SCHEMA + ".commit",
+                manifest_sha256=store.digest(manifest_raw), intent_sha256=store.digest(intent_raw))))
     except BaseException as error:
         message = str(error).encode("utf-8")
         failure = dict(schema=SCHEMA + ".failure", status="FAIL_WRITER_CAPTURE", complete_output=False,
@@ -196,6 +233,9 @@ class ColdPacket:
 
 def read_packet(output, *, manifest_sha256):
     """Verify a caller-pinned manifest and every full payload before decoding."""
+    output = store.absolute(output)
+    _need(not (output / FAILURE).exists() and not (output / FAILURE).is_symlink(),
+          "writer failure receipt prevents successful cold qualification")
     raw = store.read_file(output, MANIFEST, MAX_HEADER)
     _need(store.digest(raw) == manifest_sha256, "manifest hash mismatch")
     manifest = store.json_object(raw)
@@ -205,6 +245,10 @@ def read_packet(output, *, manifest_sha256):
     _need(store.digest(intent_raw) == manifest["intent_sha256"], "intent hash mismatch")
     _need(type(manifest["binding"]) is dict and type(manifest["provenance"]) is dict
           and manifest["provenance"].get("kind") in ("synthetic_test", "actual_native"), "invalid provenance")
+    if "closed_capture_schema" in manifest["binding"]:
+        commit = store.json_object(store.read_file(output, COMMIT, MAX_HEADER))
+        _need(commit == dict(schema=SCHEMA + ".commit", manifest_sha256=manifest_sha256,
+                             intent_sha256=manifest["intent_sha256"]), "closed writer commit seal mismatch")
     specs, refs = manifest["arrays"], manifest["payloads"]
     _need(type(specs) is dict and type(refs) is dict
           and set(refs) == ({"header", "arrays"} if specs else {"header"}), "payload roster mismatch")
@@ -250,7 +294,7 @@ def read_packet(output, *, manifest_sha256):
     return ColdPacket(manifest_sha256, manifest, result)
 
 
-def validate_spot(packet, *, units, expected_orders):
+def validate_spot(packet, *, units, expected_orders, zero_base_policy="require_explicit"):
     """Compatibility entry point; independent equations live in cold.py."""
     from .cold import validate_spot as validate
-    return validate(packet, units=units, expected_orders=expected_orders)
+    return validate(packet, units=units, expected_orders=expected_orders, zero_base_policy=zero_base_policy)

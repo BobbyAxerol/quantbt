@@ -5,6 +5,7 @@ from decimal import Decimal
 from .units import MS, ns, sized
 from .view import ReferenceView
 from .capacity import bound
+from .fx_lowering import SCHEMA as FX_SCHEMA, SOURCE_INVALIDATION_V1, SourceFxLowering
 
 
 def event(index, at, kind, levels=()):
@@ -15,7 +16,10 @@ def event(index, at, kind, levels=()):
                 levels=levels, reset=False)
 
 
-def lower(window, rows, case, *, bootstrap=()):
+def lower(window, rows, case, *, bootstrap=(), fx_lowering=None):
+    """Keep v1 historical lowering unless source invalidation is explicitly selected."""
+    if fx_lowering is not None and fx_lowering != SOURCE_INVALIDATION_V1:
+        raise ValueError("UNSUPPORTED_FX_LOWERING_OPTION")
     start, end = ns(window["start_ms"]), ns(window["end_exclusive_ms"])
     view = ReferenceView(bootstrap=bootstrap)
     executable = ReferenceView()
@@ -25,6 +29,7 @@ def lower(window, rows, case, *, bootstrap=()):
     executable.last = start
     book = [event(0, start, "snapshot")]
     fx, slots, lineage = [], [], []
+    source_fx = SourceFxLowering(fx) if fx_lowering is not None else None
     band = None
     band_at = None
     valuation_holds = []
@@ -35,6 +40,10 @@ def lower(window, rows, case, *, bootstrap=()):
     quarantined = False
 
     def invalidate(at, reason):
+        if source_fx is not None:
+            if reason == "LABELED_GAP_QUARANTINE":
+                source_fx.gap(at, book[-1], reason)
+            return
         if fx and 0 <= at - fx[-1]["economic_at"] <= 250 * MS:
             valuation_holds.append(dict(at=at, reason=reason))
 
@@ -45,12 +54,20 @@ def lower(window, rows, case, *, bootstrap=()):
             batch = tuple(grouped)
             if len(batch) > 128:
                 raise ValueError("SOURCE_TIMESTAMP_DENSITY_CAP")
+            group_start = len(lineage)
+            if source_fx is not None and source_fx.group is not None and at <= source_fx.group["at"]:
+                raise ValueError("SOURCE_TIMESTAMP_ORDER")
             if gap is not None and at >= gap and not quarantined:
+                if source_fx is not None:
+                    source_fx.advance(gap - 1)
                 index += 1
                 book.append(event(index, gap, "gap"))
                 quarantined = True
                 view.blocked = "LABELED_GAP_QUARANTINE"
                 invalidate(gap, view.blocked)
+            if source_fx is not None:
+                # A tied group closes before deciding whether its old FX expired.
+                source_fx.advance(at - 1)
             for row in batch:
                 if not start <= row.at < end:
                     raise ValueError("SOURCE_OUTSIDE_HALF_OPEN_WINDOW")
@@ -76,23 +93,34 @@ def lower(window, rows, case, *, bootstrap=()):
                 mid, oldest = view.mid(at)
             except ValueError as error:
                 invalidate(at, str(error))
+                if source_fx is not None:
+                    source_fx.close_group(at, lineage[group_start:], book[-1], view,
+                                          reason=str(error))
             else:
                 if band is None:
                     ticks = mid * 100
                     band = (3 * ticks.numerator // (4 * ticks.denominator),
                             -(-5 * ticks.numerator // (4 * ticks.denominator)))
                     band_at = at
-                fx.append(dict(event_id=100_000 + len(fx), kind="fx", payload=(1, 250 * MS),
-                    economic_at=oldest, available_at=at, received_at=at, source_id=72,
-                    source_sequence=len(fx), reference=str(Decimal(mid.numerator) / Decimal(mid.denominator)),
-                    revision=len(fx), causes=(book[-1]["event_id"],)))
+                if source_fx is not None:
+                    source_fx.close_group(at, lineage[group_start:], book[-1], view,
+                                          mid=mid, oldest=oldest)
+                else:
+                    fx.append(dict(event_id=100_000 + len(fx), kind="fx", payload=(1, 250 * MS),
+                        economic_at=oldest, available_at=at, received_at=at, source_id=72,
+                        source_sequence=len(fx), reference=str(Decimal(mid.numerator) / Decimal(mid.denominator)),
+                        revision=len(fx), causes=(book[-1]["event_id"],)))
             pending = next(groups, None)
         if gap is not None and cutoff >= gap and not quarantined:
+            if source_fx is not None:
+                source_fx.advance(gap - 1)
             index += 1
             book.append(event(index, gap, "gap"))
             quarantined = True
             view.blocked = "LABELED_GAP_QUARANTINE"
             invalidate(gap, view.blocked)
+        if source_fx is not None:
+            source_fx.advance(cutoff)
 
     for offset, grouping in groupby(case["probe_slots"], key=lambda slot: slot["decision_offset_ms"]):
         at = start + offset * MS
@@ -116,6 +144,8 @@ def lower(window, rows, case, *, bootstrap=()):
                 record["reason"] = str(error)
             slots.append(record)
     advance(end - 1)
+    if source_fx is not None:
+        source_fx.advance(end)
     capacities = bound(rows, book, fx, slots)
     if len(book) > 12_000:
         raise ValueError("COMBINED_NATIVE_EVENT_CAP")
@@ -125,9 +155,9 @@ def lower(window, rows, case, *, bootstrap=()):
                         oldest_source_at=terminal_oldest)
     except ValueError as error:
         terminal = dict(valid=False, mid=None, reason=str(error))
-        if fx and end - fx[-1]["economic_at"] <= 250 * MS:
+        if source_fx is None and fx and end - fx[-1]["economic_at"] <= 250 * MS:
             valuation_holds.append(dict(at=end, reason=str(error)))
-    return dict(schema="quantbt.q121165.lowered_request.v1", case_id=case["case_id"],
+    descriptor = dict(schema="quantbt.q121165.lowered_request.v1", case_id=case["case_id"],
                 window_id=window["window_id"], start=start, end=end, band=band, band_available_at=band_at,
                 liquidity=book, fx=fx, slots=slots, lineage=lineage,
                 bootstrap=window["lineage_descriptor"], raw_prefix_bytes_sha256=None,
@@ -140,3 +170,15 @@ def lower(window, rows, case, *, bootstrap=()):
                         "HELD_EVENT_CAPACITY" if capacities["capacity_status"] != "PASS_INPUT_BOUND"
                         else "AWAITING_NATIVE_ADMISSION")),
                 native_execution="NOT_RUN", public_trades="DISPLAY_ONLY_NOT_LOWERED")
+    if source_fx is not None:
+        if source_fx.invalid is not None:
+            descriptor["terminal_valuation"] = dict(
+                valid=False, mid=None, reason="SOURCE_FX_INVALIDATED",
+                invalidation_event_id=fx[-1]["event_id"])
+        descriptor.update(
+            schema="quantbt.q121165.lowered_request.v2", fx_lowering_schema=FX_SCHEMA,
+            fx_lowering=SOURCE_INVALIDATION_V1, fx_invalidation_evidence=source_fx.evidence,
+            required_capabilities=("financial_fx_invalidation_v1",),
+            capacity_evidence="HISTORICAL_HEURISTIC_NOT_REQUALIFIED_FOR_SOURCE_FX_V1",
+            execution_readiness="HELD_MISSING_BAND" if band is None else "HELD_ACTUAL_FX_OUTPUT_BOUND")
+    return descriptor

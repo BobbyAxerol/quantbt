@@ -63,7 +63,7 @@ def _layout(order):
     return arrays
 
 
-def validate_spot(packet, *, units: SpotUnits, expected_orders):
+def validate_spot(packet, *, units: SpotUnits, expected_orders, zero_base_policy="require_explicit"):
     """Audit buy-only terminal IOC lots against actual report fees and ledger.
 
     Native v1 posting IDs are signed aliases, so negative IDs fail closed. No
@@ -74,6 +74,7 @@ def validate_spot(packet, *, units: SpotUnits, expected_orders):
     their principal/base/fee posting ordinals, not just their net cash change.
     """
     _need(isinstance(packet, ColdPacket), "read and hash-check the packet first")
+    _need(zero_base_policy in ("require_explicit", "native_absent_zero_v1"), "unknown zero-base policy")
     result, u = packet.result, units
     _need(result.exception is None and not result.capture_errors, "failed/incomplete capture cannot certify accounting")
     n = result.native
@@ -207,21 +208,28 @@ def validate_spot(packet, *, units: SpotUnits, expected_orders):
               and leaves == accepted - actual and working == pending == 0
               and (code[5] != 0 or accepted == actual == original)
               and last_quantities[oid] == (accepted, actual, working, remainder, gross), "terminal order/report conservation mismatch")
-    _audit_ledger(n, o, a, u, by_clock, totals, fill_postings)
+    _audit_ledger(n, o, a, u, by_clock, totals, fill_postings, zero_base_policy=zero_base_policy)
     actual = packet.manifest["provenance"]["kind"] == "actual_native"
     _need(not actual or (type(packet.manifest["native_class"]) is str
                         and packet.manifest["native_class"].startswith("_quantbt_native.")), "missing native capture identity")
-    return dict(status="PASS", proof="ACTUAL_NATIVE_OUTPUT_COLD_ACCOUNTING" if actual else "SYNTHETIC_TEST_ONLY",
+    report = dict(status="PASS", proof="ACTUAL_NATIVE_OUTPUT_COLD_ACCOUNTING" if actual else "SYNTHETIC_TEST_ONLY",
                 manifest_sha256=packet.manifest_sha256, principal_counts=totals[0], fee_counts=totals[1],
                 actual_fee_rows=len(fees), absent_zero_fee_reports=sorted(fill_ids - fees.keys()),
                 acquired_base_counts=totals[2], filled_lots=filled,
                 nav_status="UNAVAILABLE" if _get(n, "nav") is None else "NOT_VALIDATED",
                 source_and_liquidity_validation="NOT_PERFORMED")
+    if zero_base_policy != "require_explicit":
+        report["zero_base_policy"] = zero_base_policy
+    return report
 
 
-def _audit_ledger(n, o, a, u, by_clock, totals, fill_postings):
+def _audit_ledger(n, o, a, u, by_clock, totals, fill_postings, *, zero_base_policy):
     keys, counts = _rows(n, "balance_keys", 2, "uint32"), _rows(n, "balance_counts", 7)
-    _need(len(keys) == len(counts) == 2 and set(keys) == {(u.account_id, u.quote_currency), (u.account_id, u.base_currency)},
+    absent_zero = (zero_base_policy == "native_absent_zero_v1" and not any(totals)
+                   and u.opening_base_counts == 0 and not fill_postings
+                   and keys == [(u.account_id, u.quote_currency)] and len(counts) == 1)
+    _need(absent_zero or (len(keys) == len(counts) == 2
+          and set(keys) == {(u.account_id, u.quote_currency), (u.account_id, u.base_currency)}),
           "both explicit terminal currency balances required")
     wallet = {u.quote_currency: [u.opening_quote_counts, 0, 0, 0, 0, 0, 0],
               u.base_currency: [u.opening_base_counts, 0, 0, 0, 0, 0, 0]}

@@ -2,6 +2,25 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
+**Current result - Q121-16.5 I01-I04 source/pure FAIL_RETAINED:**
+[Report](../docs/upgrades/q121-16-5/ACTUAL_OUTPUT_SOURCE_REPORT.md),
+[facts](../docs/upgrades/q121-16-5/actual_output_source_result.json) and
+[host cleanup](../docs/maintenance/Q121_16_5_ACTUAL_OUTPUT_SOURCE_CLEANUP.md).
+Source implemented; collect332PASS.81primaryPASS/7subtestsPASS,1dtype-layout
+FAIL,250NOT_RUN; architectureNOT_RUN. I01=22/I03=58primaryPASS, synthetic only.
+Source roster uses named NumPy dtypes; layout expects canonical dtype strings.
+No source fix/retry after failure, no native/account/payload/decode/build/HTTP.
+CleanupPASS; six cases/outputHELD, phaseOPEN. [Narrow successor proposal](../docs/upgrades/q121-16-5/ACTUAL_OUTPUT_DTYPE_SUCCESSOR_PROPOSAL.md)
+requires approval; no16.6/CI/push/release. Prior FAILs and costs preserved.
+
+**Previous approval - Q121-16.5 I01-I04 source and pure gates:**
+[Registration](../docs/upgrades/q121-16-5/ACTUAL_OUTPUT_SOURCE_REGISTRATION.md)
+activates opt-in source invalidation, actual getter/schema/codec, committed-fill
+source oracle and partial/failure custody. One serial guarded pure worker,
+600s total/300s command/RSS2GiB/scratch64MiB/newretained4MiB/phase96MiB;
+accounting/Rust/defaults unchanged. Checkpoint decode and native pilots remain
+separately approved; no source-case/whole-phase/16.6/CI/release promotion.
+
 **Current preparation - Q121-16.5 actual emitter and six-case admission:**
 [Review/admission](../docs/upgrades/q121-16-5/ACTUAL_EMITTER_AND_CASE_ADMISSION.md),
 [scope](../docs/upgrades/q121-16-5/ACTUAL_OUTPUT_REVIEW_ADMISSION.md),
@@ -43716,7 +43735,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
 | [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | CLOSED_BOUNDED_CURRENT_CAPABILITY_WITH_OWNER_ACCEPTED_LIMITS / NOT_FULL_GUIDE_PASS / 16.6_AND_16.8_DEPENDENCIES_RETAINED |
-| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | ACTUAL_EMITTER_REVIEW_COMPLETE / SIX_CASE_ADMISSION_PREPARED_HELD / REG2816_COMBINED_PASS / OUTPUT_UNKNOWN_HOLD |
+| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | I01_22_I03_58_PURE_PASS / CLOSED_WIRE_DTYPE_FAIL_RETAINED / 250_NOT_RUN / SOURCE_OUTPUT_HELD |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
 | [Q121-16.8](#q121-16-8) |16-W01..W06 | Final-source artifacts, applicable coverage, separately authorized remote gate and handoff | PROPOSED_NOT_STARTED |
@@ -46074,6 +46093,26 @@ admission precedes finance; no full-phase PASS or16.5/CI/publication activation.
 <a id="q121-16-5"></a>
 #### Phase Q121-16.5 - Observed Liquidity, Parent/Package Coverage And Calibratable Costs
 
+**Current source/pure result (12 November2026):**
+[Report](../docs/upgrades/q121-16-5/ACTUAL_OUTPUT_SOURCE_REPORT.md),
+[facts](../docs/upgrades/q121-16-5/actual_output_source_result.json) and
+[cleanup](../docs/maintenance/Q121_16_5_ACTUAL_OUTPUT_SOURCE_CLEANUP.md).
+I01-I04source implemented, production/Rust unchanged; collect332PASS.81primary
+PASS/7subtestsPASS then1named/canonical dtype integrationFAIL;250NOT_RUN,
+architectureNOT_RUN. I01=22/I03=58primaryPASS, synthetic only. No post-failure
+source change/retry; hostcleanupPASS, scratch0. Six cases/outputHELD, no16.6.
+[Dtype successor](../docs/upgrades/q121-16-5/ACTUAL_OUTPUT_DTYPE_SUCCESSOR_PROPOSAL.md)
+needs separate approval; no payload decode/native/account/build/HTTP/CI/release.
+
+**Previous source-only approval (12 November2026):**
+[I01-I04 registration](../docs/upgrades/q121-16-5/ACTUAL_OUTPUT_SOURCE_REGISTRATION.md).
+Implement source FX invalidation, bounded actual getter/codec and committed
+partial custody plus source-fill oracle; guarded pure tests only. Preserve
+accounting/Rust and legacy defaults; six source cases remainHELD pending
+separate checkpoint/native admission.600s/one worker/RSS2GiB, scratch64MiB,
+newretained4MiB/phase96MiB. No source payload read, native/account/build/HTTP,
+16.6/CI/push/release. Final source seal, tests and cleanup still required.
+
 **Current preparation (12 November2026):**
 [Actual-emitter review/admission](../docs/upgrades/q121-16-5/ACTUAL_EMITTER_AND_CASE_ADMISSION.md),
 [scope](../docs/upgrades/q121-16-5/ACTUAL_OUTPUT_REVIEW_ADMISSION.md),
@@ -46354,6 +46393,23 @@ firm RFQ/native-spread or venue PM needs its own evidence, not an alias of this 
 actual source windows, model parameters, uncertainty, source/native pins and cleanup.
 **Commit Boundary / Rollback:** separate policy correctness fixes from any
 approved calibration/performance change; retain explicit model/profile versions.
+
+**I01-I04 Source/Pure Journal (12 November2026, Asia/Saigon):**
+- Owner approves source/pure work only. Three disjoint delegates complete FX
+  lowering, source audit and frozen roster; independent static review catches
+  serialized-depth, post-link failure and mask-preflight gaps before sealing.
+  Those fixes are written before execution; corresponding tests remainNOT_RUN.
+- Seal1,205files with unchanged production/Rust. Collect332PASS; tests stop
+  at81primaryPASS/7subtestsPASS and1dtype integrationFAIL,250NOT_RUN. No retry,
+  no after-failure source modification or architecture execution. Root cause:
+  named public NumPy dtype vs canonical wire-domain dtype, not accounting.
+- I01=22/I03=58primaryPASS on synthetic source/report fixtures. Closed getter/
+  packing/partial/zero-base and legacy pure regression gates remain unqualified.
+  Six actual cases/full-output remainHELD; no actual source/native proof claim.
+- Hostcleanup157PIDs/1,205source pins/11evidence files,0busy/mismatchPASS.
+  Only empty registered scratch removed,0logical/observedfree+4,096B. Retain
+  entry/log/JUnit/results and old evidence. Narrow dtype/harness successor
+  proposed, not authorized; no decode/native/account/build/HTTP/16.6/CI/release.
 
 **Actual Emitter / Admission Review Journal (12 November2026, Asia/Saigon):**
 - Owner approves static actual-emitter/full-output review and admission only;

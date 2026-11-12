@@ -1,5 +1,13 @@
 # Build And Test Cleanup
 
+Latest Q121-16.5 I01-I04 source/pure exit:
+[Host cleanup](maintenance/Q121_16_5_ACTUAL_OUTPUT_SOURCE_CLEANUP.md) checks157PIDs,
+1,205source pins and11current evidence files,0busy/mismatch. Only registered
+empty scratch removed,0logical bytes/observedfree+4,096B; scratch0. Collect332
+PASS;81primary/7subtestsPASS then dtype-layoutFAIL,250NOT_RUN. No retry or
+native/payload/account; operationalPASS is not pure/financialPASS. All FAILs,
+source/data/artifacts/envs preserved, phaseOPEN and six source casesHELD.
+
 Latest Q121-16.5 actual-emitter/admission review:
 [Metadata-only exit](maintenance/Q121_16_5_ACTUAL_OUTPUT_REVIEW_CLEANUP.md)
 records no scratch/consumer/build/test environment or deletion. Runtime source
