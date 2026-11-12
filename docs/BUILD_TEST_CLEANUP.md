@@ -1,5 +1,15 @@
 # Build And Test Cleanup
 
+Latest Q121-16.5 actual derived-checkpoint inventory exit:
+[Host cleanup](maintenance/Q121_16_5_CHECKPOINT_INVENTORY_READ_CLEANUP.md)
+checks161PIDs/1231source pins/153old hashes/974stats/31current files,0busy/mismatch.
+11protocol/architecture and two real checkpoint/two bootstrap reads/six scans/
+cold outputsPASS, no original payload reopen/raw archive reread. Native HELD,
+not a permission gap. Exact scratch removed139264allocatedB, observedfree+303104B;
+scratch0. Source upper343.553230/600s, separate read upper52.156673/120s,
+old costs kept; exact expanded charge12367908B/cumulative1819312749B.
+OldFAILs/data/artifacts/evidence intact; phaseOPEN, no native/16.6/CI/release.
+
 Latest Q121-16.5 checkpoint reader assertion successor exit:
 [Host cleanup](maintenance/Q121_16_5_CHECKPOINT_READER_ASSERTION_SUCCESSOR_CLEANUP.md)
 checks161PIDs/1228source pins/133old hashes/956stats/15current files,0busy/mismatch.

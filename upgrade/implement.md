@@ -2,7 +2,20 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Current result - Q121-16.5 reader assertion successor PASS:**
+**Current result - Q121-16.5 actual checkpoint inventory PASS, native HELD:**
+[Report](../docs/upgrades/q121-16-5/CHECKPOINT_INVENTORY_READ_REPORT.md),
+[facts](../docs/upgrades/q121-16-5/checkpoint_inventory_read_result.json),
+[registration](../docs/upgrades/q121-16-5/CHECKPOINT_INVENTORY_READ_REGISTRATION.md)
+and [cleanup](../docs/maintenance/Q121_16_5_CHECKPOINT_INVENTORY_READ_CLEANUP.md).
+11protocol/architecturePASS; exactly2checkpoint+2bootstrap opens/CRC/hash/
+EOF/identity/rows and6scans/cold inventoriesPASS. W0/W1:10629/11387rows,
+retainedBASE2048/2457keys;11prepared/13blockedslots, not fills.32.156673s,
+peakRSS258985984B; cleanup161PIDs/1231pinsPASS/scratch0. Expanded charge12367908B,
+cumulative1819312749B, all prior costs/FAILs retained. Native permission already
+conditional-approved; runtime HELD for finite internal fanout/trusted actual
+emitter/full-output certificate, not missing approval. PhaseOPEN/no16.6/CI/release.
+
+**Previous result - Q121-16.5 reader assertion successor PASS:**
 [Report](../docs/upgrades/q121-16-5/CHECKPOINT_READER_ASSERTION_SUCCESSOR_REPORT.md),
 [facts](../docs/upgrades/q121-16-5/checkpoint_reader_assertion_successor_result.json)
 and [cleanup](../docs/maintenance/Q121_16_5_CHECKPOINT_READER_ASSERTION_SUCCESSOR_CLEANUP.md).
@@ -43810,7 +43823,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
 | [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | CLOSED_BOUNDED_CURRENT_CAPABILITY_WITH_OWNER_ACCEPTED_LIMITS / NOT_FULL_GUIDE_PASS / 16.6_AND_16.8_DEPENDENCIES_RETAINED |
-| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | CHECKPOINT_READER_571_PURE_16_SUBTESTS_ARCHITECTURE_CLEANUP_PASS / DECODE_NATIVE_CONDITIONALLY_APPROVED_ADMISSION_PENDING / SOURCE_OUTPUT_HELD / PHASE_OPEN |
+| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | READER_571_PLUS_16_SUBTESTS_PROTOCOL_11_ARCHITECTURE_CLEANUP_PASS / REAL_CHECKPOINT_INVENTORY_PASS / NATIVE_APPROVED_BUT_FINITE_COMPLETE_OUTPUT_HELD / PHASE_OPEN |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
 | [Q121-16.8](#q121-16-8) |16-W01..W06 | Final-source artifacts, applicable coverage, separately authorized remote gate and handoff | PROPOSED_NOT_STARTED |
@@ -46168,6 +46181,24 @@ admission precedes finance; no full-phase PASS or16.5/CI/publication activation.
 <a id="q121-16-5"></a>
 #### Phase Q121-16.5 - Observed Liquidity, Parent/Package Coverage And Calibratable Costs
 
+**Current bounded real checkpoint read admission:**
+[Report](../docs/upgrades/q121-16-5/CHECKPOINT_INVENTORY_READ_REPORT.md),
+[facts](../docs/upgrades/q121-16-5/checkpoint_inventory_read_result.json),
+[registration](../docs/upgrades/q121-16-5/CHECKPOINT_INVENTORY_READ_REGISTRATION.md)
+and [cleanup](../docs/maintenance/Q121_16_5_CHECKPOINT_INVENTORY_READ_CLEANUP.md).
+Baseline1c47124; old source unchanged, only orchestration/protocol additions.
+Seal1231pins/153hashes/974stats and11protocol/architecturePASS. Real2checkpoint/
+2bootstrap opens once each; exact hashes/CRC/EOF/rows/lineage and6scans/cold
+inventoriesPASS. W0/W1 source groups10629/11387, maximum1row/group, BASE retained
+2048/2457keys with1248/1657terminalzero/tombstones.24slots:11prepared/13blocked,
+not orders/fills.32.156673s/read-scan, peakRSS258985984B; hostcleanup161PIDs/
+31filesPASS, scratch0. Source upper343.553230/600s and read52.156673/120s;
+exact expanded12367908B/cumulative1819312749B, native45/64 unchanged.
+Owner's native conditional grant remains; no execution/staging because internal
+fanout and artifact-bound actual-emitter/getter/error/codec complete finite
+certificate remain missing, not a permission issue. Do not bypass source HOLD.
+Phase16.5OPEN, broader multi-date/task/calibration limits retained; no16.6/CI/release.
+
 **Current assertion successor and conditional execution approval:**
 [Report](../docs/upgrades/q121-16-5/CHECKPOINT_READER_ASSERTION_SUCCESSOR_REPORT.md),
 [facts](../docs/upgrades/q121-16-5/checkpoint_reader_assertion_successor_result.json),
@@ -46566,6 +46597,21 @@ actual source windows, model parameters, uncertainty, source/native pins and cle
 approved calibration/performance change; retain explicit model/profile versions.
 
 **Checkpoint Reader/Scanner Source Journal (12 November2026, Asia/Saigon):**
+- After source successor commit1c47124/custodyPASS, register a separate bounded
+  real-read lane before payload access. Preserve old571/16subtestsPASS and all
+  FAILs; only add orchestration/protocol source. Actual read remains pending
+  new pure/architecture gates. Native output certificate remains an explicit
+  prerequisite despite owner's conditional execution approval.
+- Read admission then passes11protocol/architecture and exact2checkpoint/
+  2bootstrap opens, hashes/CRC/EOF/identity/rows/bootstrap,6source inventories
+  and cold output roundtrips. No source archive reread or original reopen.
+  W0/W1:10629/11387rows, BASE retained2048/2457;11prepared/13blockedslots.
+  Read/scan32.156673s, peakRSS258985984B. Native stillHELD for internalfanout/
+  actual-emitter/full-output certificate, not lack of owner permission.
+- Hostcleanup161PIDs/1231pins/31currentfilesPASS, scratch0/observedfree+303104B.
+  Source upper343.553230/600s/read52.156673/120s, actualexpanded12367908B gives
+  cumulative1819312749B; oldFAILs/costs/native45/64 preserved. PhaseOPEN,
+  no native/staging/build/HTTP/optimizer/16.6/CI/push/release.
 - Subsequent owner approval: correct exactly two expected error strings,
   retained cap6MiB, new sealed pure/architecture/cleanup. Actual decode/native
   also conditionally approved; separate admissions/finite bounds still required.
