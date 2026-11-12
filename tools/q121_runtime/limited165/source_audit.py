@@ -181,7 +181,7 @@ class _Prefix:
 
 
 def audit_source_fills(packet: ColdPacket, *, source: Iterable[SourceEvent], expected_orders: Iterable[ExpectedOrder],
-                       arrivals: Iterable[Arrival], policy: SourcePolicy) -> dict:
+                       arrivals: Iterable[Arrival], policy: SourcePolicy, valuation_context=None) -> dict:
     """Audit complete buy-limit IOC reports, never invent missing fills.
     Parent owns custody and the source/native bridge; supplies closed prefixes.
     One shared overlay per call; no state across calls. Closed same-clock source
@@ -196,8 +196,13 @@ def audit_source_fills(packet: ColdPacket, *, source: Iterable[SourceEvent], exp
     kind = packet.manifest["provenance"]["kind"]
     _need(kind in ("actual_native", "synthetic_test") and (kind != "actual_native" or
           str(packet.manifest.get("native_class", "")).startswith("_quantbt_native.")), "capture provenance")
-    _need(result.exception is None and not result.capture_errors and packet.manifest["complete_output"] is True
-          and _get(result.native, "status") == "COMPLETE", "failed/incomplete output")
+    _need(result.exception is None and not result.capture_errors and packet.manifest["complete_output"] is True,
+          "failed/incomplete output")
+    from .valuation import require_completion
+    _need(valuation_context is None or (valuation_context.units.account_id,
+          valuation_context.units.symbol_id, valuation_context.units.horizon_ns)
+          == (policy.account_id, policy.symbol_id, policy.as_of), "valuation: source context join")
+    require_completion(packet, valuation_context=valuation_context)
     o = _get(result.native, "order_execution")
     _need(_get(o, "schema_version") == 1 and _get(o, "reports_available") is True
           and _get(o, "callback_failed") is False and _get(o, "correction_count") == 0, "unsupported report state")
@@ -288,13 +293,17 @@ def audit_source_fills(packet: ColdPacket, *, source: Iterable[SourceEvent], exp
 
 def validate_spot_with_source(packet: ColdPacket, *, units: SpotUnits, expected_orders: Iterable[ExpectedOrder],
                               source: Iterable[SourceEvent], arrivals: Iterable[Arrival], policy: SourcePolicy,
-                              zero_base_policy: str = "require_explicit") -> dict:
+                              zero_base_policy: str = "require_explicit", valuation_context=None) -> dict:
     """Join receipts, forwarding opt-in zero-base policy; never default ledger."""
     from .cold import validate_spot
     expected_orders = tuple(expected_orders)
     _need((units.account_id, units.symbol_id, units.horizon_ns) == (policy.account_id, policy.symbol_id, policy.as_of), "money/source policy join")
     money_options = {} if zero_base_policy == "require_explicit" else {"zero_base_policy": zero_base_policy}
+    if valuation_context is not None:
+        money_options["valuation_context"] = valuation_context
     money = validate_spot(packet, units=units, expected_orders=expected_orders, **money_options)
-    source_result = audit_source_fills(packet, source=source, expected_orders=expected_orders, arrivals=arrivals, policy=policy)
+    source_options = {} if valuation_context is None else {"valuation_context": valuation_context}
+    source_result = audit_source_fills(packet, source=source, expected_orders=expected_orders,
+                                      arrivals=arrivals, policy=policy, **source_options)
     _need(money["filled_lots"] == source_result["filled_lots"], "money/source fill join")
     return dict(status="PASS", accounting=money, source=source_result)

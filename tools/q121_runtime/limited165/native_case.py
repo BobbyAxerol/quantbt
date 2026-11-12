@@ -77,7 +77,7 @@ def _audit_inputs(descriptor, envelope):
     return units, expected, source, arrivals, policy
 
 
-def run_case(descriptor, envelope, capture_plan, output, artifact_sha256):
+def run_case(descriptor, envelope, capture_plan, output, artifact_sha256, *, expected_unpriceable=False):
     """Persist intent, invoke exactly one simulate, capture before assertions.
 
     output is a fresh packet-directory path. Its create-only financial intent
@@ -132,10 +132,23 @@ def run_case(descriptor, envelope, capture_plan, output, artifact_sha256):
     manifest = packets.write_packet(output, result, binding=binding,
                                     provenance=provenance, capture_plan=capture_plan)
     cold = packets.read_packet(output, manifest_sha256=manifest["manifest_sha256"])
+    report = audit_saved_case(descriptor, envelope, cold, expected_unpriceable=expected_unpriceable)
+    return dict(report, zero_base_policy=ZERO_BASE_POLICY, binding=binding,
+                manifest_sha256=manifest["manifest_sha256"],
+                financial_call_intent=str(output.parent / intent_name),
+                financial_call_intent_sha256=store.digest(intent_raw))
+
+
+def audit_saved_case(descriptor, envelope, cold, *, expected_unpriceable=False):
+    """Identical cold checks for a saved packet and a newly captured account."""
+    from .valuation import context_from_request, terminal_witness
+    store.require(type(expected_unpriceable) is bool, "native case: explicit valuation opt-in")
     units, expected, source, arrivals, policy = _audit_inputs(descriptor, envelope)
+    context = context_from_request(envelope, units) if expected_unpriceable else None
+    options = {} if context is None else {"valuation_context": context}
     report = validate_spot_with_source(
         cold, units=units, expected_orders=expected, source=source,
-        arrivals=arrivals, policy=policy, zero_base_policy=ZERO_BASE_POLICY)
+        arrivals=arrivals, policy=policy, zero_base_policy=ZERO_BASE_POLICY, **options)
     money=report['accounting']
     if 'expected' in descriptor:
         expected=descriptor['expected']
@@ -143,11 +156,17 @@ def run_case(descriptor, envelope, capture_plan, output, artifact_sha256):
             and money['acquired_base_counts']*Fraction(units.base_quantum)==Fraction(expected['base'])
             and (units.opening_quote_counts-money['principal_counts']-money['fee_counts'])*Fraction(units.quote_quantum)
                 ==Fraction(expected['cash_quote']), 'native case: independent control golden')
-    report['valuation']=_valuation(cold.result.native,descriptor,envelope,money,units)
-    return dict(report, zero_base_policy=ZERO_BASE_POLICY, binding=binding,
-                manifest_sha256=manifest["manifest_sha256"],
-                financial_call_intent=str(output.parent / intent_name),
-                financial_call_intent_sha256=store.digest(intent_raw))
+    if context is None:
+        report['valuation'] = _valuation(cold.result.native, descriptor, envelope, money, units)
+    else:
+        valuation = terminal_witness(cold, context)
+        store.require(valuation['base_counts'] == money['acquired_base_counts']
+                      and valuation['quote_counts'] == units.opening_quote_counts
+                      - money['principal_counts'] - money['fee_counts'],
+                      'native case: valuation/accounting terminal join')
+        report['valuation'] = valuation
+        report['completion_policy'] = 'expected_unpriceable_spot_v1'
+    return report
 
 
 def _valuation(native, descriptor, envelope, money, units):

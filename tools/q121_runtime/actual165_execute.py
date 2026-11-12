@@ -17,16 +17,17 @@ from .qualify import owned_rss, scratch_bytes
 ROOT=Path(__file__).resolve().parents[2]
 PHASE=ROOT/'.maturin/q121-16-5/attempt-001'
 CONTEXT=os.environ.get('Q121_ACTUAL_CONTEXT','initial')
-require(CONTEXT in ('initial','recovery'),'REGISTERED_ACTUAL_NATIVE_CONTEXT')
+require(CONTEXT in ('initial','recovery','valuation'),'REGISTERED_ACTUAL_NATIVE_CONTEXT')
 INITIAL=PHASE/'actual-case-execution-01'
-NAME='actual-case-execution-01' if CONTEXT=='initial' else 'actual-case-recovery-01'
+RECOVERY=PHASE/'actual-case-recovery-01'
+NAME={'initial':INITIAL.name,'recovery':RECOVERY.name,'valuation':'actual-valuation-cold-01'}[CONTEXT]
 LANE=PHASE/NAME
 SCRATCH=PHASE/'scratch'/NAME
 TARGET=SCRATCH/'import'
 PRIOR=PHASE/'actual-case-certificate-01'
 READ=PHASE/'checkpoint-inventory-read-01'
-REG='docs/upgrades/q121-16-5/'+('ACTUAL_NATIVE_EXECUTION_REGISTRATION.md' if CONTEXT=='initial'
-                              else 'ACTUAL_INPUT_RECOVERY_REGISTRATION.md')
+REG='docs/upgrades/q121-16-5/'+dict(initial='ACTUAL_NATIVE_EXECUTION_REGISTRATION.md',
+    recovery='ACTUAL_INPUT_RECOVERY_REGISTRATION.md',valuation='EXPECTED_UNPRICEABLE_COLD_REGISTRATION.md')[CONTEXT]
 WHEELS=PHASE/'native-wheel-fx-v1'
 BUILD=PHASE/'fx-native-qualification-01/commands/native-build/receipt.json'
 CASES=('K01','K02','W0-BASE','W0-COMPETE','W0-GAP','W1-BASE','W1-COMPETE','W1-GAP')
@@ -34,6 +35,8 @@ ORDER=('pure','prepare','stage','identity',*CASES)
 TESTS=('tests/liquidity_q121165/test_actual_admission.py',
        'tests/liquidity_q121165/test_limited_adapter.py')
 if CONTEXT=='recovery': TESTS=('tests/liquidity_q121165/test_actual_recovery.py',)
+if CONTEXT=='valuation':
+    from .actual165_valuation import ORDER, TESTS
 
 
 def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -53,6 +56,10 @@ def resources(enforce=True):
     if CONTEXT=='recovery':
         source+=allocated(INITIAL/'entry.json')+scratch_bytes(INITIAL/'pure')
         retained+=scratch_bytes(INITIAL)
+    if CONTEXT=='valuation':
+        from .actual165_valuation import PRIOR_SOURCE_BYTES
+        source=PRIOR_SOURCE_BYTES+allocated(LANE/'entry.json')+scratch_bytes(LANE/'pure')
+        retained+=scratch_bytes(INITIAL)+scratch_bytes(RECOVERY)
     good=(fs.f_bavail*fs.f_frsize>=5*1024**3+512*1024**2 and fs.f_favail>=10000
           and ram>=512*1024**2 and scratch_bytes(SCRATCH)<=64*1024**2
           and retained<=40*1024**2 and phase<=96*1024**2 and source<=6*1024**2)
@@ -69,6 +76,9 @@ def historical():
 
 
 def verify():
+    if CONTEXT=='valuation':
+        from .actual165_valuation import verify_successor
+        return verify_successor(sys.modules[__name__])
     e=load(LANE/'entry.json')
     if 'base_entry' in e:
         require(sha(ROOT/e['base_entry'])==e['base_entry_sha256'],'ACTUAL_NATIVE_BASE_ENTRY_CHANGED')
@@ -83,6 +93,9 @@ def verify():
 
 def seal():
     require(not LANE.exists() and not SCRATCH.exists(),'ACTUAL_NATIVE_EXCLUSIVE_LANE')
+    if CONTEXT=='valuation':
+        from .actual165_valuation import seal_successor
+        return seal_successor(sys.modules[__name__])
     if CONTEXT=='recovery':
         from .actual165_recovery import seal_successor
         return seal_successor(sys.modules[__name__])
@@ -133,6 +146,7 @@ def _input_case(store, descriptor):
 
 
 def prepare():
+    require(CONTEXT!='valuation','VALUATION_NO_PREPARE_OR_DECODE')
     if CONTEXT=='recovery':
         from .actual165_recovery import prepare_recovery
         return prepare_recovery(sys.modules[__name__])
@@ -196,6 +210,9 @@ def identity():
 
 
 def financial(case_id):
+    if CONTEXT=='valuation':
+        from .actual165_valuation import financial
+        return financial(sys.modules[__name__],case_id)
     from quantbt.contracts._shared import canonical_json
     from .limited165.actual_admission import control_plan,source_admission,restore_descriptor
     from .limited165.request import typed
@@ -220,9 +237,13 @@ def financial(case_id):
 
 def worker(action):
     e=verify()
+    if CONTEXT=='valuation':
+        from .actual165_valuation import require_predecessors
+        require_predecessors(sys.modules[__name__],action)
     from .fxnative165.read_guard import RetainedReadGuard
     allowed=[LANE,SCRATCH,PRIOR,READ,ROOT/'.maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-004-result.json']
-    if CONTEXT=='recovery': allowed.append(INITIAL)
+    if CONTEXT in ('recovery','valuation'): allowed.append(INITIAL)
+    if CONTEXT=='valuation': allowed.append(RECOVERY)
     if action=='prepare':
         old=load(READ/'entry.json')
         if CONTEXT=='initial': allowed += [ROOT/n for n in old['inventory']['payload_stat_identities']]
@@ -231,7 +252,7 @@ def worker(action):
             w=next(w for w in old['inventory']['admission']['windows'] if w['identity']['window']['window_id']=='W1')
             record=CheckpointPlan(json_bytes(w['identity']).decode(),json_bytes(w['checkpoint_ref']).decode(),w['source_event_sha256']).record()
             allowed += [ROOT/record['checkpoint_path'],ROOT/record['bootstrap_ref']['path']]
-    cold=action in ('pure','prepare')
+    cold=action in ('pure','prepare','cold')
     if cold:
         from .cold165.guard import NativeDeny, STATE, audit, forbidden_module
         from .limited165.guard import ExecutionDeny
@@ -257,8 +278,17 @@ def worker(action):
                 from tools.check_module_architecture import validate_architecture
                 violations=validate_architecture(); code=int(bool(violations))
             value=dict(status='PASS' if code==0 else 'FAIL_RETAINED',reports=reports,architecture_violations=violations,native_calls=0)
+            if CONTEXT=='valuation':
+                from .actual165_valuation import compact_reports
+                value.update(compact_reports(reports))
         elif action=='prepare': value=prepare()
+        elif action=='cold':
+            from .actual165_valuation import cold_saved
+            value=cold_saved(sys.modules[__name__])
         elif action=='stage':
+            if CONTEXT=='valuation':
+                from .actual165_valuation import stage_guard
+                stage_guard(sys.modules[__name__])
             from .dust164_candidate import stage
             value=stage(BUILD,receipt_path=LANE/'candidate.json',target=TARGET,wheel_directory=WHEELS,
                         require_output_seal=True,scope='Q121165_LIMITED_SOURCE_NOT_OBSERVED_CALIBRATION_OR_RELEASE')
@@ -285,7 +315,8 @@ def run(action):
     previous=sum(load(p)['seconds'] for p in LANE.rglob('receipt.json'))
     carry=e.get('execution_carried_upper_seconds',0)
     timeout=min(360 if CONTEXT=='recovery' and action=='prepare' else 120,2400-carry-previous-30)
-    if action=='pure': timeout=min(timeout,600-e['source_carried_upper_seconds']-30)
+    if action in ('pure','cold'):
+        timeout=min(timeout,600-e['source_carried_upper_seconds']-(previous if CONTEXT=='valuation' else 0)-30)
     require(timeout>0,'ACTUAL_NATIVE_TIME_BUDGET')
     SCRATCH.mkdir(exist_ok=True); output.mkdir(parents=True)
     cmd=[sys.executable,'-B','-m','tools.q121_runtime.actual165_execute','worker','--action',action]
@@ -294,7 +325,7 @@ def run(action):
         PYTHONNOUSERSITE='1',PYTEST_DISABLE_PLUGIN_AUTOLOAD='1',TMPDIR=str(SCRATCH),OMP_NUM_THREADS='1',
         OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1',NUMBA_NUM_THREADS='1',Q121_ACTUAL_CONTEXT=CONTEXT)
     start,peak,error=time.monotonic(),0,None
-    cap=512*1024**2 if action in ('pure','prepare') else 2*1024**3
+    cap=512*1024**2 if action in ('pure','prepare','cold') else 2*1024**3
     with runtime_owner(ROOT/'.maturin/q121-runtime-owner.lock',phase='q121165-actual-native',command=cmd,inherit_to_child=True) as owner:
         with (output/'command.log').open('x') as log:
             child=subprocess.Popen(cmd,cwd=ROOT,env=env,stdout=log,stderr=subprocess.STDOUT,start_new_session=True,pass_fds=(owner['lock_fd'],))

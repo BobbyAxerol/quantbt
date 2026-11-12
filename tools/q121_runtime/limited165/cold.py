@@ -63,7 +63,8 @@ def _layout(order):
     return arrays
 
 
-def validate_spot(packet, *, units: SpotUnits, expected_orders, zero_base_policy="require_explicit"):
+def validate_spot(packet, *, units: SpotUnits, expected_orders, zero_base_policy="require_explicit",
+                  valuation_context=None):
     """Audit buy-only terminal IOC lots against actual report fees and ledger.
 
     Native v1 posting IDs are signed aliases, so negative IDs fail closed. No
@@ -78,8 +79,10 @@ def validate_spot(packet, *, units: SpotUnits, expected_orders, zero_base_policy
     result, u = packet.result, units
     _need(result.exception is None and not result.capture_errors, "failed/incomplete capture cannot certify accounting")
     n = result.native
-    _need(n is not None and _get(n, "schema_version") == 1 and _get(n, "status") == "COMPLETE",
-          "incomplete native status")
+    from .valuation import require_completion
+    _need(valuation_context is None or valuation_context.units == units, "valuation: monetary context join")
+    require_completion(packet, valuation_context=valuation_context)
+    _need(_get(n, "schema_version") == 1, "incomplete native schema")
     _need(not _get(n, "risk_discrepancies"), "native risk discrepancy")
     for name in ("posting_count", "audit_posting_rows"):
         _integer(_get(n, name), name)
