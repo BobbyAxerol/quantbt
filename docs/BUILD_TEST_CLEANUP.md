@@ -1,6 +1,14 @@
 # Build And Test Cleanup
 
-Latest Q121-16.5 FX/output source/pure successor:
+Latest Q121-16.5 native admission preparation:
+[Metadata-only exit](maintenance/Q121_16_5_FX_NATIVE_ADMISSION_CLEANUP.md)
+records no scratch/staging/env or deletion. Unchanged source/plain metadata
+and historical file identities only; no payload decode, Rust test/build,
+native import/account or reclaimed-space claim. Future explicit scratch and
+host cleanup are registered in the admission but not activated. Old artifacts,
+FAILs and data remain protected; six source cases/full-output boundsHELD.
+
+Previous Q121-16.5 FX/output source/pure successor:
 [Host cleanup](maintenance/Q121_16_5_FX_OUTPUT_SOURCE_CLEANUP.md) checks171PIDs,
 1164source pins/142evidence files, zero busy/mismatch. Removes only registered
 synthetic scratch,3989504logical bytes/observedfree+7315456B; all old payloads,

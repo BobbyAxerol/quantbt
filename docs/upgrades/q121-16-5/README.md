@@ -1,6 +1,16 @@
 # Q121-16.5 Current Evidence
 
-**Current source/pure result:** [admission](FX_OUTPUT_SOURCE_ADMISSION.md) and
+**Current admission, execution NOT_RUN:**
+[Native qualification proposal](FX_NATIVE_QUALIFICATION_ADMISSION.md),
+[planned public/Rust roster](FX_NATIVE_ACCEPTANCE_PLAN.md) and
+[metadata inventory](fx_native_admission_result.json). Source bde7438 is
+unchanged; no Rust test/build/staging/native import/account or retained decode.
+New qualification harness/public tests must be sealed before execution;
+compilation alone cannot close package/public/output coverage. Proposed serial
+budget awaits approval; pilot/checkpoint decode stay separate. Six source
+descriptors and actual output boundsHELD, no16.6/CI/push/release.
+
+**Previous source/pure result:** [admission](FX_OUTPUT_SOURCE_ADMISSION.md) and
 [report](FX_OUTPUT_SOURCE_REPORT.md). FX invalidation transport/capability and
 native source, cold principal/base/fee repair, typed certificate/output guards
 implemented. Pure successor393cases+9subtestsPASS; original harness failure

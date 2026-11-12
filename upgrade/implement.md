@@ -2,7 +2,20 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Current result - Q121-16.5 FX/output source implemented, native NOT_RUN:**
+**Current result - Q121-16.5 native admission prepared, execution NOT_RUN:**
+[Admission](../docs/upgrades/q121-16-5/FX_NATIVE_QUALIFICATION_ADMISSION.md),
+[planned acceptance](../docs/upgrades/q121-16-5/FX_NATIVE_ACCEPTANCE_PLAN.md) and
+[inventory](../docs/upgrades/q121-16-5/fx_native_admission_result.json) prepare
+offline Rust -> fresh sealed wheel -> exact loaded extension/public controls.
+New qualification context/tests must first be implemented and sealed; old16.4
+harness paths are not a valid successor. Source baseline bde7438 remains
+unchanged.16Rust witnesses and compiled/native qualification NOT_RUN. Public
+ingress, actual package feedback and cross-numeraire witnesses are explicit
+obligations, not inferred from helper tests. Separate execution approval
+required; six source descriptors/output boundHELD. Pilot/checkpoint decode,
+16.6/CI/push/release remain unapproved. Metadata-only cleanup, no scratch.
+
+**Previous result - Q121-16.5 FX/output source implemented, native NOT_RUN:**
 [Source admission](../docs/upgrades/q121-16-5/FX_OUTPUT_SOURCE_ADMISSION.md) and
 [source report](../docs/upgrades/q121-16-5/FX_OUTPUT_SOURCE_REPORT.md): explicit
 financial_fx_invalidation_v1 through the existing carry/envelope, typed missing
@@ -43591,7 +43604,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
 | [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | CLOSED_BOUNDED_CURRENT_CAPABILITY_WITH_OWNER_ACCEPTED_LIMITS / NOT_FULL_GUIDE_PASS / 16.6_AND_16.8_DEPENDENCIES_RETAINED |
-| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | FX_OUTPUT_SOURCE_IMPLEMENTED / PURE_PASS / NATIVE_NOT_RUN / SIX_SOURCE_CASES_HELD |
+| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | FX_NATIVE_ADMISSION_PREPARED / EXECUTION_NOT_RUN / SIX_SOURCE_CASES_HELD |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
 | [Q121-16.8](#q121-16-8) |16-W01..W06 | Final-source artifacts, applicable coverage, separately authorized remote gate and handoff | PROPOSED_NOT_STARTED |
@@ -45949,7 +45962,17 @@ admission precedes finance; no full-phase PASS or16.5/CI/publication activation.
 <a id="q121-16-5"></a>
 #### Phase Q121-16.5 - Observed Liquidity, Parent/Package Coverage And Calibratable Costs
 
-**Current approved source/pure result:**
+**Current approved admission preparation:**
+[Native admission](../docs/upgrades/q121-16-5/FX_NATIVE_QUALIFICATION_ADMISSION.md),
+[acceptance roster](../docs/upgrades/q121-16-5/FX_NATIVE_ACCEPTANCE_PLAN.md) and
+[inventory](../docs/upgrades/q121-16-5/fx_native_admission_result.json).
+Prepare only; no Rust test/build/staging/native import/account or decode.
+Next grant must implement/seal qualification context and actual synthetic
+public witnesses, then execute ordered gates within submitted resource caps.
+Old wheel is historical, not evidence for source bde7438. Six source cases
+and actual full-output bounds remainHELD; no16.6/CI/push/release.
+
+**Previous approved source/pure result:**
 [Admission](../docs/upgrades/q121-16-5/FX_OUTPUT_SOURCE_ADMISSION.md) and
 [report](../docs/upgrades/q121-16-5/FX_OUTPUT_SOURCE_REPORT.md): FX invalidation
 capability/ingress and Rust observation/tombstone, no-resurrection, share/cache/
@@ -46035,7 +46058,7 @@ The failed decode and wrapper failures remain unchanged; exact-text recovery
 and raw-prefix byte comparison do not create replay admission. Charged
 decompression 1,765,380,253 bytes <2 GiB; original 224 MiB download, 512 MiB
 raw+scratch, 32 MiB evidence and clock/resource caps remain unchanged.
-**Status:** FX_OUTPUT_SOURCE_IMPLEMENTED / PURE_PASS / NATIVE_NOT_RUN / SIX_SOURCE_CASES_HELD.
+**Status:** FX_NATIVE_ADMISSION_PREPARED / EXECUTION_NOT_RUN / SIX_SOURCE_CASES_HELD.
 **Previous completed successor:** owner-approved
 [source/trace admission](../docs/upgrades/q121-16-5/SOURCE_TRACE_ADMISSION.md);
 bounded7GET/130,018bytes resolve official parameter/module schema and actual
@@ -46118,6 +46141,26 @@ firm RFQ/native-spread or venue PM needs its own evidence, not an alias of this 
 actual source windows, model parameters, uncertainty, source/native pins and cleanup.
 **Commit Boundary / Rollback:** separate policy correctness fixes from any
 approved calibration/performance change; retain explicit model/profile versions.
+
+**Native Admission Preparation Journal (12 November2026, Asia/Saigon):**
+- Owner approves admission preparation only. Reconcile unchanged source pins
+  from bde7438, complete Rust/lock/build inputs, offline cache presence and
+  resource forecast; do not execute Cargo, native import, tests or accounts.
+- Independent read-only review separates16helper/internal Rust witnesses from
+  actual constructor/compiled ingress/scheduler/package/getter obligations.
+  Register those as new synthetic tests to implement/seal before execution;
+  old16.4context/path/source assertions cannot be reused unchanged.
+- Propose serial900s/command,1800s total, RSS2GiB/scratch4GiB, newretained16MiB,
+  phase nonraw96MiB, disk reserve5GiB. These are not activated by preparation.
+  Preserve old receipts/artifact and historical read/time/decompression ledgers.
+- No scratch or deletion; reviewer closed. Metadata-only
+  [exit](../docs/maintenance/Q121_16_5_FX_NATIVE_ADMISSION_CLEANUP.md).
+  Runtime/wheel qualification, pilot and derived-checkpoint decode remain
+  distinct approvals; no phase exit or observed/calibration PASS inferred.
+- Preparation source/metadata gatePASS:1164source pins unchanged,305build
+  inputs sealed,55locked packages present and540historical stat identities
+  matched;0.594321s/23752704BpeakRSS. Cache presence is not offline buildPASS.
+  Future execution/staging/scratch paths absent; no existing env/data removed.
 
 **FX/Output Source Journal (owner source/pure approval, November2026):**
 - Re-read linked phase/guide08..11/data6/12, ownership and cleanup contracts.
