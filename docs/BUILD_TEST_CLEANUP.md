@@ -1,6 +1,19 @@
 # Build And Test Cleanup
 
-Latest Q121-16.5 cold-verdict diagnostic exit:
+Latest Q121-16.5 oracle-type qualification fail-stop exit:
+[Report](upgrades/q121-16-5/COMBINED_COLD_ORACLE_TYPE_REPORT.md),
+[facts](upgrades/q121-16-5/combined_cold_oracle_type_result.json) and
+[host cleanup](maintenance/Q121_16_5_COMBINED_COLD_ORACLE_TYPE_CLEANUP.md).
+Fresh61PASS/onecodecFAIL/zeroNOT_RUN, D04/ledgerregressionsPASS. No repair/rerun
+afterfail; architectureNOT_RUN. Host167PIDs/1283pins/fourfiles/0busy; exact
+syntheticscratch1515520allocatedB removed, observedfree+2248704B, scratch0.
+Fullconsole/failure/JUnit losslessreceipt verified before rawscratchcleanup,
+186journalrecords reconcile, nooverflow. Afterreceiptretained2355200B/2.25MiB/
+phase64753664B/96MiB, new32KiB/forecast36KiB;4KiBheadroom. Sourceupper837.067889/
+900s/grant70.540516/90s retain alloldcosts/FAILs. Source/data/artifacts/envs kept;
+no core/Rust/account/engine/native/decode/build/network/16.6/CI/release.
+
+Previous Q121-16.5 cold-verdict diagnostic exit:
 [Report](upgrades/q121-16-5/COMBINED_COLD_VERDICT_REPORT.md),
 [facts](upgrades/q121-16-5/combined_cold_verdict_result.json) and
 [host cleanup](maintenance/Q121_16_5_COMBINED_COLD_VERDICT_CLEANUP.md).

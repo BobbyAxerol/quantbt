@@ -2,7 +2,23 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Current result - Q121-16.5 first cold-oracle divergence diagnosed; no repair:**
+**Current result - Q121-16.5 oracle repair verified; target310PASS/onecodecFAIL:**
+[Report](../docs/upgrades/q121-16-5/COMBINED_COLD_ORACLE_TYPE_REPORT.md),
+[facts](../docs/upgrades/q121-16-5/combined_cold_oracle_type_result.json) and
+[host cleanup](../docs/maintenance/Q121_16_5_COMBINED_COLD_ORACLE_TYPE_CLEANUP.md).
+Zero-tail comparison fixed without changing cash/obligation checks; sixactual
+ledgerregressions/D04positive/24freshgoldens/20headercases PASS. Fresh61PASS/
+onefinalcompact-manifestFAIL/zeroNOT_RUN;249oldPASS source/dependency matched,
+targetunion310PASS/oneFAIL. Directoryreference rejected withUNREADABLE instead
+ofexpectedREGULAR_FILE:fdopen precedes explicitregularfilecheck. No codec edit
+or rerun afterfail; architecture/finalcertsNOT_RUN, actualnative/source-reason
+closureHELD. Command14.087566s+cleanup1.021307s+metadata2=17.108873s;
+sourceupper837.067889/900s/currentgrant70.540516/90s. Scratch0, retained2355200B/
+2.25MiB/phase64753664B/96MiB, alloldFAILs/costs kept. No core/Rust/account/
+engine/native/decode/build/network/16.6/CI/push/release. [Regular-file successor](../docs/upgrades/q121-16-5/COMPACT_REGULAR_FILE_SUCCESSOR_PROPOSAL.md)
+needs separateapproval and4KiB/remainingtime admission; phaseOPEN.
+
+**Previous result - Q121-16.5 first cold-oracle divergence diagnosed; no repair:**
 [Report](../docs/upgrades/q121-16-5/COMBINED_COLD_VERDICT_REPORT.md),
 [facts](../docs/upgrades/q121-16-5/combined_cold_verdict_result.json) and
 [host cleanup](../docs/maintenance/Q121_16_5_COMBINED_COLD_VERDICT_CLEANUP.md).
@@ -44014,7 +44030,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
 | [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | CLOSED_BOUNDED_CURRENT_CAPABILITY_WITH_OWNER_ACCEPTED_LIMITS / NOT_FULL_GUIDE_PASS / 16.6_AND_16.8_DEPENDENCIES_RETAINED |
-| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | COLD_ORACLE_TYPE_BUG_DIAGNOSED_NOT_FIXED / SEVEN_DECLARED_BOUNDS_FIT / DURABLE_CUSTODY_PASS / FRESH_111_PASS_1_FAIL_55_NOT_RUN / REUSED_138_PASS / ARCHITECTURE_NOT_RUN / NATIVE_OUTPUT_HELD / PHASE_OPEN |
+| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | ORACLE_TYPE_REPAIR_AND_D04_PACKET_PASS / FRESH_61_PASS_1_CODEC_FAIL_0_NOT_RUN / REUSED_249_PASS / ARCHITECTURE_NOT_RUN / NATIVE_OUTPUT_HELD / PHASE_OPEN |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
 | [Q121-16.8](#q121-16-8) |16-W01..W06 | Final-source artifacts, applicable coverage, separately authorized remote gate and handoff | PROPOSED_NOT_STARTED |
@@ -46372,15 +46388,62 @@ admission precedes finance; no full-phase PASS or16.5/CI/publication activation.
 <a id="q121-16-5"></a>
 #### Phase Q121-16.5 - Observed Liquidity, Parent/Package Coverage And Calibratable Costs
 
-**Current Status:** COLD_ORACLE_TYPE_BUG_DIAGNOSED_NOT_FIXED /
+**Current Status:** COLD_ORACLE_TYPE_REPAIR_VERIFIED / SYNTHETIC_D04_WHOLE_PACKET_PASS /
 SEVEN_DECLARED_BOUNDS_FIT / DURABLE_CUSTODY_PASS /
-FRESH_111_PASS_1_FAIL_55_NOT_RUN / REUSED_138_PASS / ARCHITECTURE_NOT_RUN / CLEANUP_PASS /
+FRESH_61_PASS_1_CODEC_FAIL_0_NOT_RUN / REUSED_249_PASS / ARCHITECTURE_NOT_RUN / CLEANUP_PASS /
 TRANSITIVE_REASON_SOURCE_CLOSURE_HELD /
-POSITIVE_COMPLETE_PACKET_CONFORMANCE_NOT_QUALIFIED / EXACT_FAILURE_TUPLES_HELD /
+OTHER_COMPLETE_PACKET_CONFORMANCE_NOT_QUALIFIED / EXACT_FAILURE_TUPLES_HELD /
 COMBINED_OUTPUT_ADMISSION_HELD / NINE_DIRECT_COMBINED_GAPS_OPEN /
 BOUNDED_SOURCE_PILOTS_PASS / OBSERVED_CALIBRATION_UNPROMOTED / PHASE_OPEN.
 
-**Current cold-verdict journal (12 November 2026, Asia/Saigon):**
+**Current oracle-type repair journal (12 November 2026, Asia/Saigon):**
+[Report](../docs/upgrades/q121-16-5/COMBINED_COLD_ORACLE_TYPE_REPORT.md),
+[facts](../docs/upgrades/q121-16-5/combined_cold_oracle_type_result.json) and
+[cleanup](../docs/maintenance/Q121_16_5_COMBINED_COLD_ORACLE_TYPE_CLEANUP.md).
+Onlytwo-file delta:tuple-normalize exactzero-tail comparator, positivehelper
+fullreason, six real-ledgerregressions. Production/Rust/goldenfacts/money/fee/
+risk/clocks/tolerance/dtypes/masks unchanged. StaticAST/dependency checks admit
+249oldPASS;62freshcollection sealed beforefixtures. Fresh61PASS/oneFAIL/
+zeroNOT_RUN =6ledgerregressions+24failed/unrunD04goldens+20header+11codecPASS.
+D04unmockedwholepacket nowPASS (2fills/6000algolots/10000liquiditylots/NAV100/
+19observations), allregisteredcorruptionpositive-prerequisites/exactreasonsPASS;
+syntheticonly, notactualnative/venue proof. Targetunion310distinctPASS/oneFAIL/
+zeroNOT_RUN. Finalcodec directorycase getsUNREADABLE insteadREGULAR_FILE because
+fdopen precedes explicitfstatregular check; directorystillrejected. No post-fail
+codec/fixture edit/rerun. Architecture/finalcertificatepublicationNOT_RUN;
+source-reasonclosure/nativeadmissionHELD.186phase records match full reports;
+console/failure/JUnit kept losslessly insidegzipreceipt, nooverflow/auditdrop.
+Commandinclprep14.087566s/RSS227786752B,cleanup1.021307s+metadata2s=17.108873s/
+34sforecast; sourceupper837.067889/900s/grant70.540516/90s, oldFAILs/costs intact.
+Hostcleanup167PIDs/1283pins/fourfiles/0busy; only1515520allocatedBsynthetic
+scratch removed, observedfree+2248704B; scratch0. Afterreceipt2355200B/2.25MiB/
+phase64753664B/96MiB, new32KiB/36KiBforecast, retained4KiBheadroom. Allsource/
+data/privatealphas/wheels/envs/oldreceipts kept. [Regular-file proposal](../docs/upgrades/q121-16-5/COMPACT_REGULAR_FILE_SUCCESSOR_PROPOSAL.md)
+needs separateapproval/admission: exactguardorder/descriptorownership, reuse310
+PASS, onefailedcase thenarchitecture/declaredcert/cleanup; proposedlossless4KiB
+append-onlymetadata, no cap/time reset. No core/engine/account/native/decode/
+build/network/16.6/CI/push/release; phaseOPEN.
+
+**Historical approved cold-oracle type successor entry (12 November 2026, Asia/Saigon):**
+Owner approves [narrow repair](../docs/upgrades/q121-16-5/COMBINED_COLD_ORACLE_TYPE_SUCCESSOR_PROPOSAL.md)
+and [registration](../docs/upgrades/q121-16-5/COMBINED_COLD_ORACLE_TYPE_REGISTRATION.md)
+after986b127. Normalize onlytuple(values[2:]) equality; keep exactcash andzero
+obligation gates, improve testreason, add sixactual-ledgerregressions. Static
+admission authenticates two-file delta/unchangedpassedbodies/dependencies;
+no core/Rust/financialfacts change. Fresh62roster =6regressions+oldfailed+55unrun,
+249oldPASS separate. Collection sealed beforefirstfixture, durable per-phase
+journal, full lossless console/JUnit/receipt; no financialoutputcap changes.
+Carry819.959015/900ssource and53.431643/90sgrant, noreset/new30sallowance;
+forecast<=34sadditional(command28/cleanup4/metadata2), <=36KiBnewretained within
+existing2.25MiB/phase96MiB, RSS512MiB/scratch32MiB, disk5GiB+512MiB/RAM512MiB.
+Admission before launch; preserveoverflow untruncated if unexpectedly too large,
+do notdelete toforcePASS. PurePASS precedes architecture/declaredcertificate
+reconciliation; source-reason/native flags remainfalse. FirstnewFAIL stops,
+no autorepair/retry; hostcleanup exactignoredscratch only, alloldFAILs/data/
+source/wheels/envs kept. No engine/account/native/decode/build/network/16.6/
+CI/push/release. Qualification/architecture/cleanup pending atentry.
+
+**Previous cold-verdict journal (12 November 2026, Asia/Saigon):**
 [Report](../docs/upgrades/q121-16-5/COMBINED_COLD_VERDICT_REPORT.md),
 [facts](../docs/upgrades/q121-16-5/combined_cold_verdict_result.json) and
 [cleanup](../docs/maintenance/Q121_16_5_COMBINED_COLD_VERDICT_CLEANUP.md).

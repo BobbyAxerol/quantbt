@@ -475,7 +475,7 @@ def _ledger(request, n, a, orders, fills):
         cash, _ = _fill_economics(request, fill)
         for currency, delta in cash.items():
             expected_cash[currency] += delta
-    _need(all(sum(values[:3]) == expected_cash[c] and values[2:] == _ZERO[2:]
+    _need(all(sum(values[:3]) == expected_cash[c] and tuple(values[2:]) == _ZERO[2:]
               for c, values in wallet.items()), "terminal native cash/principal/fees equation")
     pkeys = _array(n, "position_keys", 2, "uint32")
     pl = _array(n, "position_lots")

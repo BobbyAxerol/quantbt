@@ -1,6 +1,17 @@
 # Q121-16.5 Current Evidence
 
-Latest: [complete cold verdict report](COMBINED_COLD_VERDICT_REPORT.md),
+Latest: [cold oracle repair report](COMBINED_COLD_ORACLE_TYPE_REPORT.md),
+[facts](combined_cold_oracle_type_result.json) and
+[host cleanup](../../maintenance/Q121_16_5_COMBINED_COLD_ORACLE_TYPE_CLEANUP.md).
+Sixreal-ledgerregressions/D04wholepacket/goldens/headercasesPASS. Fresh61PASS/
+onefinalcodecFAIL/zeroNOT_RUN plus249oldPASS =>310distinctPASS/oneFAIL. Directory
+reference rejected withUNREADABLE insteadREGULAR_FILE; no codec edit/rerun,
+architecture/finalcertsNOT_RUN. Sourceupper837.067889/900s/grant70.540516/90s,
+scratch0, retained2355200B/2.25MiB, alloldFAILs/costs kept. [Guard successor](COMPACT_REGULAR_FILE_SUCCESSOR_PROPOSAL.md)
+requires separateapproval/admission; no caps/core/Rust/account/native changed,
+no actual-native/source-reason/observed promotion, no16.6/CI/release.
+
+Previous: [complete cold verdict report](COMBINED_COLD_VERDICT_REPORT.md),
 [facts](combined_cold_verdict_result.json) and
 [host cleanup](../../maintenance/Q121_16_5_COMBINED_COLD_VERDICT_CLEANUP.md).
 Exact syntheticmanifest matches oldD04failure. Oracleline478 compares listtail

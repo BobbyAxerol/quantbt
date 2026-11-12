@@ -68,8 +68,32 @@ def _lossless(before, after):
 
 def _positive(request, packet):
     verdict = audit_combined("D04", request, packet)
-    assert verdict["status"] == "PASS", verdict
+    assert verdict["status"] == "PASS", verdict.get("reason", json.dumps(verdict, sort_keys=True))
     return verdict
+
+
+def test_d04_real_ledger_accepts_equal_zero_tail_representations():
+    from tools.q121_runtime.limited165.combined_oracle import _orders, _ledger
+    request, native = build("D04").financial, d04_result().native
+    _, arrays, _, orders, _, fills = _orders(request, native)
+    terminal, position, _, _ = _ledger(request, native, arrays, orders, fills)
+    assert terminal == {(0, 0): (980000, 0, 0, 0, 0, 0, 0),
+                        (0, 1): (10000, 0, 0, 0, 0, 0, 0)}
+    assert position == 0
+
+
+@pytest.mark.parametrize("bucket", [2, 3, 4, 5, 6])
+def test_d04_real_ledger_still_rejects_nonzero_tail(bucket):
+    from dataclasses import replace
+    from tools.q121_runtime.limited165.combined_oracle import _orders, _ledger
+    request, native = build("D04").financial, d04_result().native
+    opening = list(request.opening_balances[0][2])
+    opening[bucket] = 1
+    request = replace(request, opening_balances=((0, 0, tuple(opening)),))
+    _replace_cell(native, "balance_counts", bucket, 1)
+    _, arrays, _, orders, _, fills = _orders(request, native)
+    with pytest.raises(ValueError, match="^combined oracle: terminal native cash/principal/fees equation$"):
+        _ledger(request, native, arrays, orders, fills)
 
 
 def test_d04_full_getter_rosters_and_dtypes_are_source_shaped():
