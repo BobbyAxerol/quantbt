@@ -1,6 +1,17 @@
 # Q121-16.5 Current Evidence
 
-**Current successor: collect PASS, public23PASS then owner captureFAIL:**
+**Current successor: owner PASS, package18PASS/N13oracleFAIL retained:**
+[Report](FX_OWNER_SUCCESSOR_REPORT.md), [facts](fx_owner_successor_result.json)
+and [cleanup](../../maintenance/Q121_16_5_FX_OWNER_SUCCESSOR_CLEANUP.md).
+50pure/collect43/fresh same-wheel identityPASS;23previous cases reused, not
+rerun. New owner+18package casesPASS; N13expects deposit cash100700but frozen
+input is withdrawal700and actual cash99300. Saved prefix/partial accounting
+and FX trace match; no core defect shown, no expected-value repair or retry.
+42/43registered casesPASS across generations;45attempts consumed, regression/
+architectureNOT_RUN. HostcleanupPASS. [Cold oracle successor](FX_N13_COLD_ORACLE_SUCCESSOR_PROPOSAL.md)
+needs approval. Source cases/outputHELD, phaseOPEN; no16.6/CI/push/release.
+
+**Previous successor: collect PASS, public23PASS then owner captureFAIL:**
 [Report](FX_PUBLIC_SUCCESSOR_REPORT.md), [facts](fx_public_successor_result.json)
 and [cleanup](../../maintenance/Q121_16_5_FX_PUBLIC_SUCCESSOR_CLEANUP.md).
 Import repaired, native-denied collect43PASS, pure43PASS, fresh exact-wheel

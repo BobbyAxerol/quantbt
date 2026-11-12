@@ -145,3 +145,83 @@ def test_successor_context_cannot_launch_rust_or_build(monkeypatch):
     for name in ("native-build", "rust-engine", "rust-dependents"):
         with pytest.raises(ValueError, match="unregistered"):
             run.command(name)
+
+
+def test_owner_capture_never_enumerates_forbidden_legacy_getters(tmp_path, monkeypatch):
+    monkeypatch.setattr(capture, "CAPTURE_ROOT", tmp_path)
+    monkeypatch.setenv("Q121_FX_CAPTURE_ROOT", str(tmp_path))
+    class NativeFeedbackSessionCore:
+        @property
+        def legacy_equity(self):
+            raise AssertionError("legacy getter must not be touched")
+    owner = NativeFeedbackSessionCore()
+    assert capture.invoke_owner("opaque", lambda: owner) is owner
+    output = json.loads((tmp_path / "call-000-result.json").read_text())["output"]
+    assert output == dict(type="NativeFeedbackSessionCore", capture="OPAQUE_OWNER",
+                          constructor_returned=True, terminal_result="PENDING_EXPLICIT_FINANCIAL_RESULT")
+
+
+def test_financial_encoder_still_retains_arrays_and_maps():
+    import numpy as np
+    class Packet:
+        @property
+        def balances(self):
+            return MappingProxyType({"quote": np.array([89996], dtype=np.int64)})
+    assert capture.encode(Packet()) == dict(type="Packet", fields={"balances": {
+        "quote": dict(dtype="int64", shape=[1], values=[89996])}})
+
+
+def test_financial_encoder_does_not_suppress_getter_errors():
+    class BrokenPacket:
+        @property
+        def balances(self):
+            raise RuntimeError("financial data unavailable")
+    with pytest.raises(RuntimeError, match="financial data unavailable"):
+        capture.encode(BrokenPacket())
+    with pytest.raises(TypeError, match="unsupported financial capture"):
+        capture.encode(object())
+
+
+def test_owner_capture_rejects_wrong_return_type(tmp_path, monkeypatch):
+    monkeypatch.setattr(capture, "CAPTURE_ROOT", tmp_path)
+    monkeypatch.setenv("Q121_FX_CAPTURE_ROOT", str(tmp_path))
+    with pytest.raises(TypeError, match="expected explicit"):
+        capture.invoke_owner("not-an-owner", object)
+    assert (tmp_path / "call-000-intent.json").is_file()
+    assert not (tmp_path / "call-000-result.json").exists()
+
+
+def test_owner_successor_preserves_old_contexts_and_runs_only_unqualified_nodes(monkeypatch):
+    c = context.Context("fx-owner-v3")
+    monkeypatch.setattr(run, "C", c)
+    assert c.previous_calls == 24
+    assert c.target != context.Context("fx-public-v2").target
+    assert c.candidate.name == "native-candidate-fx-owner-v3.json"
+    assert c.lane.name == "fx-owner-successor-01"
+    assert c.fx_targets[0].endswith("::test_n07_n14_financial_owner_rejects_legacy_rewind_and_owns_output")
+    assert c.fx_targets[1].endswith("test_fxnative165_packages.py")
+    assert context.Context("fx-public-v2").candidate.name == "native-candidate-fx-public-v2.json"
+    for name in ("native-build", "rust-engine", "rust-dependents"):
+        with pytest.raises(ValueError, match="unregistered"):
+            run.command(name)
+
+
+def test_owner_successor_counts_previous_failed_attempts(tmp_path, monkeypatch):
+    monkeypatch.setattr(capture, "CAPTURE_ROOT", tmp_path)
+    monkeypatch.setattr(capture, "PREVIOUS_CALLS", 24)
+    monkeypatch.setenv("Q121_FX_CAPTURE_ROOT", str(tmp_path))
+    for index in range(40):
+        (tmp_path / f"call-{index:03d}-intent.json").write_text("{}")
+    with pytest.raises(ValueError, match="CAP_EXHAUSTED"):
+        capture.invoke("over-cumulative-cap", lambda: pytest.fail("must not run"))
+
+
+def test_approved_owner_repair_changes_only_two_explicit_lines():
+    from tools.q121_runtime.fxnative165.owner_reuse import approved_public_bytes
+    before = (b"from tools.q121_runtime.fxnative165.capture import invoke, snapshot\n"
+              b'    owner = invoke("N07-N14-financial-owner", constructor, frozen_input)\n'
+              b"    assert exact_money == 89996\n")
+    assert approved_public_bytes(before) == (
+        b"from tools.q121_runtime.fxnative165.capture import invoke, invoke_owner, snapshot\n"
+        b'    owner = invoke_owner("N07-N14-financial-owner", constructor, frozen_input)\n'
+        b"    assert exact_money == 89996\n")

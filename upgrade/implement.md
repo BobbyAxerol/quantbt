@@ -2,7 +2,27 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Current result - Q121-16.5 collect PASS, public23PASS/owner captureFAIL:**
+**Current result - Q121-16.5 ownerPASS, package18PASS/N13oracleFAIL retained:**
+[Report](../docs/upgrades/q121-16-5/FX_OWNER_SUCCESSOR_REPORT.md),
+[facts](../docs/upgrades/q121-16-5/fx_owner_successor_result.json) and
+[cleanup](../docs/maintenance/Q121_16_5_FX_OWNER_SUCCESSOR_CLEANUP.md).
+50pure/collect43/exact-wheelPASS;23previous cases reused, not rerun. OwnerPASS
+and18packagePASS; finalN13fails because frozen withdrawal700expects deposit:
+cash99300vs100700. Prefix/partial money/FX match cold; no core defect shown.
+42/43unique casesPASS,45attempts consumed; regression/architectureNOT_RUN.
+No retry/Rust rebuild. HostcleanupPASS; source cases/outputHELD, phaseOPEN.
+[Cold oracle successor](../docs/upgrades/q121-16-5/FX_N13_COLD_ORACLE_SUCCESSOR_PROPOSAL.md)
+requires separate approval; no pilot/decode/16.6/CI/push/release.
+
+**Previous approval - Q121-16.5 opaque-owner successor:**
+[Registration](../docs/upgrades/q121-16-5/FX_OWNER_SUCCESSOR_REGISTRATION.md)
+implements the approved narrow encoder repair; cold-authenticate/reuse23PASS,
+collect43 without native, fresh-stage the same wheel, then execute only1owner
+and19package cases before regression/cleanup. Carry438.255989s and24attempts;
+21new attempts planned, no Rust rebuild or financial/scientific change.
+New failure stops; pilot/decode/16.6/CI/push/release remain separate.
+
+**Previous result - Q121-16.5 collect PASS, public23PASS/owner captureFAIL:**
 [Report](../docs/upgrades/q121-16-5/FX_PUBLIC_SUCCESSOR_REPORT.md),
 [facts](../docs/upgrades/q121-16-5/fx_public_successor_result.json) and
 [cleanup](../docs/maintenance/Q121_16_5_FX_PUBLIC_SUCCESSOR_CLEANUP.md).
@@ -43645,7 +43665,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
 | [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | CLOSED_BOUNDED_CURRENT_CAPABILITY_WITH_OWNER_ACCEPTED_LIMITS / NOT_FULL_GUIDE_PASS / 16.6_AND_16.8_DEPENDENCIES_RETAINED |
-| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | COLLECT_PASS / PUBLIC23PASS_OWNER_CAPTURE_FAIL_RETAINED / HOST_CLEANUP_PASS / SIX_SOURCE_CASES_HELD |
+| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | OWNER_PASS_PACKAGE18PASS_N13_ORACLE_FAIL_RETAINED / HOST_CLEANUP_PASS / SIX_SOURCE_CASES_HELD |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
 | [Q121-16.8](#q121-16-8) |16-W01..W06 | Final-source artifacts, applicable coverage, separately authorized remote gate and handoff | PROPOSED_NOT_STARTED |
@@ -46003,6 +46023,25 @@ admission precedes finance; no full-phase PASS or16.5/CI/publication activation.
 <a id="q121-16-5"></a>
 #### Phase Q121-16.5 - Observed Liquidity, Parent/Package Coverage And Calibratable Costs
 
+**Current opaque-owner successor result:**
+[Report](../docs/upgrades/q121-16-5/FX_OWNER_SUCCESSOR_REPORT.md) and
+[facts](../docs/upgrades/q121-16-5/fx_owner_successor_result.json):50pure/
+collect43/exact-wheel identityPASS. Reuse23PASS; newowner+18packagePASS,
+N13oracleFAIL: input withdraws700, actual99300, expected100700. Saved prefix/
+partial accounting and FX trace match; no raw/expected/input change or retry.
+42/43casesPASS,45attempts consumed; regression/architectureNOT_RUN.
+Hostcleanup147PIDs/1460pinsPASS. Source cases/full-outputHELD, phaseOPEN;
+[cold successor proposal](../docs/upgrades/q121-16-5/FX_N13_COLD_ORACLE_SUCCESSOR_PROPOSAL.md)
+needs approval, no pilot/decode/16.6/CI/push/release.
+
+**Previous approved opaque-owner successor:**
+[Registration](../docs/upgrades/q121-16-5/FX_OWNER_SUCCESSOR_REGISTRATION.md)
+freezes explicit owner capture, strict financial encoding and cold reuse23PASS.
+Freshfx-owner-v3 paths only; native-denied collect43, exact retained wheel,
+1owner+19package cases (21calls), then regression/architecture/cold cleanup.
+Previous438.255989s/24attempts remain charged; neither FAIL is promoted.
+No Rust build/retest, changed economics, market pilot/decode or16.6 activation.
+
 **Current successor result:**
 [Report](../docs/upgrades/q121-16-5/FX_PUBLIC_SUCCESSOR_REPORT.md) and
 [facts](../docs/upgrades/q121-16-5/fx_public_successor_result.json):43pure/
@@ -46214,6 +46253,28 @@ firm RFQ/native-spread or venue PM needs its own evidence, not an alias of this 
 actual source windows, model parameters, uncertainty, source/native pins and cleanup.
 **Commit Boundary / Rollback:** separate policy correctness fixes from any
 approved calibration/performance change; retain explicit model/profile versions.
+
+**Opaque Owner Successor Journal (12 November2026, Asia/Saigon):**
+- Seal1376inputs/1164baselinepins unchanged; cold exact shared-capture diff
+  and23retained packet comparisonsPASS.50pure/native-deniedcollect43PASS;
+  same wheel fresh-stage/loaded identityPASS, no Rust build/retest.
+- Execute only1owner+19package cases: owner+18packagePASS, N13oracleFAIL.
+  Frozen `(0,-1,0,700)` withdraws700; prefix/partialcash99300vsoracle100700.
+  Cold postings/flows/FXtrace match, no accounting defect demonstrated. All21
+  outputs/partials stored;45total attempts,42unique casesPASS across generations.
+  No retry/expected-value repair; regression/architectureNOT_RUN. Separate
+  cold-oracle successor is proposed, not activated.
+- Hostcleanup147PIDs/1460protectedpins/0busy/mismatchPASS, only owner import/
+  pytest scratch removed, observedfree+6815744B. Operationalledger454.838547s
+  carries438.255989s; final cold/static/metadata costs in facts. Reviewer closed,
+  source cases/outputHELD; no pilot/decode/16.6/CI/push/release.
+- Owner approves narrow capture repair and reuse23PASS, not a native rebuild.
+  Explicit opaque handle records pending terminal obligation without getters;
+  preserve normal financial maps/arrays/errors and exact test inputs/assertions.
+- Register newlane/import/pytest roots and21planned attempts, additive to24old;
+  carry438.255989s in1800sledger, RSS2GiB/scratch512MiB/phase nonraw96MiB.
+  Source seal, committed predecessor facts and old missing output stay guarded.
+  Complete remaining cases/regression only after ordered gates; failures stop.
 
 **Public Collection Successor Journal (12 November2026, Asia/Saigon):**
 - Seal1375inputs, original1164pins/production+Rust file sets unchanged. Verify

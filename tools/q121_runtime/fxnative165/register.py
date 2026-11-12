@@ -19,7 +19,7 @@ def main():
     start = time.monotonic()
     with runtime_owner(ROOT / ".maturin/q121-runtime-owner.lock", phase="q121165-fx-registration",
                        command=[__file__]):
-        successor = C.key == "fx-public-v2"
+        successor = C.key != "fx-v1"
         if C.lane.exists() or (C.wheels.exists() and not successor) or C.candidate.exists():
             raise ValueError("registration requires fresh retained outputs")
         for root in C.roots:
@@ -49,7 +49,15 @@ def main():
                 raise ValueError("offline toolchain unavailable")
             compilers[name] = dict(path=path, resolved=str(Path(path).resolve()), sha256=q.digest(Path(path)))
         predecessor_pins, approved_deltas, previous_charge = {}, {}, 0.0
-        if successor:
+        reuse = None
+        if C.key == "fx-owner-v3":
+            from .owner_reuse import reconcile
+            recovered = reconcile()
+            predecessor_pins = recovered["pins"]
+            approved_deltas = recovered["approved_deltas"]
+            previous_charge = recovered["previous_charge"]
+            reuse = recovered["reuse"]
+        if C.key == "fx-public-v2":
             prior = PHASE / "fx-native-qualification-01"
             old = json.loads((prior / "seal.json").read_text())["pins"]
             current = source_pins()
@@ -117,6 +125,7 @@ def main():
             historical_stat_identities=historical_stats(),
             predecessor_pins=predecessor_pins, predecessor_charge_seconds=previous_charge,
             approved_predecessor_deltas=approved_deltas,
+            reused_public_evidence=reuse, inherited_synthetic_attempts=C.previous_calls,
             new_synthetic_call_cap=64, market_pilots_authorized=0, retained_decode_authorized=0,
             scratch_inventory=[str(p.relative_to(ROOT)) for p in C.roots], resources=before,
             preparation_charge_seconds=time.monotonic() - start)

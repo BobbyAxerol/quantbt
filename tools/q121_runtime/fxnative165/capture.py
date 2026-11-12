@@ -10,6 +10,7 @@ from ..qualify import save
 from .context import CONTEXT
 
 CAPTURE_ROOT = CONTEXT.lane / "synthetic-calls"
+PREVIOUS_CALLS = CONTEXT.previous_calls
 
 
 def encode(value):
@@ -32,6 +33,8 @@ def encode(value):
             attrs[name] = encode(getattr(value, name))
         elif not name.startswith("_") and type(getattr(type(value), name)).__name__ == "getset_descriptor":
             attrs[name] = encode(getattr(value, name))
+    if not attrs:
+        raise TypeError("unsupported financial capture type: " + type(value).__name__)
     return dict(type=type(value).__name__, fields=attrs)
 
 
@@ -50,10 +53,25 @@ def snapshot(label, value):
 
 
 def invoke(label, function, *args, **kwargs):
+    return _invoke(label, function, args, kwargs, encode)
+
+
+def invoke_owner(label, function, *args, **kwargs):
+    return _invoke(label, function, args, kwargs, _opaque_owner)
+
+
+def _opaque_owner(value):
+    if type(value).__name__ != "NativeFeedbackSessionCore":
+        raise TypeError("expected explicit NativeFeedbackSessionCore owner")
+    return dict(type=type(value).__name__, capture="OPAQUE_OWNER", constructor_returned=True,
+                terminal_result="PENDING_EXPLICIT_FINANCIAL_RESULT")
+
+
+def _invoke(label, function, args, kwargs, output_encoder):
     path = directory()
     path.mkdir(parents=True, exist_ok=True)
     count = len(list(path.glob("call-*-intent.json")))
-    if count >= 64:
+    if PREVIOUS_CALLS + count >= 64:
         raise ValueError("NEW_SYNTHETIC_CALL_CAP_EXHAUSTED")
     prefix = f"call-{count:03d}"
     save(path / (prefix + "-intent.json"), dict(label=label, args=encode(args), kwargs=encode(kwargs)))
@@ -64,5 +82,5 @@ def invoke(label, function, *args, **kwargs):
         save(path / (prefix + "-result.json"), dict(status="RAISED", type=type(error).__name__,
              message=str(error), partial=encode(partial)))
         raise
-    save(path / (prefix + "-result.json"), dict(status="RETURNED", output=encode(output)))
+    save(path / (prefix + "-result.json"), dict(status="RETURNED", output=output_encoder(output)))
     return output

@@ -16,12 +16,14 @@ class Context:
     key: str = "fx-v1"
 
     def __post_init__(self):
-        if self.key not in {"fx-v1", "fx-public-v2"}:
+        if self.key not in {"fx-v1", "fx-public-v2", "fx-owner-v3"}:
             raise ValueError("unregistered FX qualification context")
 
     @property
     def lane(self):
-        return PHASE / ("fx-native-qualification-01" if self.key == "fx-v1" else "fx-public-successor-01")
+        return PHASE / {"fx-v1": "fx-native-qualification-01",
+                        "fx-public-v2": "fx-public-successor-01",
+                        "fx-owner-v3": "fx-owner-successor-01"}[self.key]
 
     @property
     def wheels(self):
@@ -29,12 +31,12 @@ class Context:
 
     @property
     def candidate(self):
-        return PHASE / ("native-candidate-fx-v1.json" if self.key == "fx-v1" else "native-candidate-fx-public-v2.json")
+        return PHASE / ("native-candidate-" + self.key + ".json")
 
     @property
     def roots(self):
         names = ("cargo", "import", "pytest") if self.key == "fx-v1" else ("import", "pytest")
-        prefix = "fx-native-" if self.key == "fx-v1" else "fx-public-"
+        prefix = {"fx-v1": "fx-native-", "fx-public-v2": "fx-public-", "fx-owner-v3": "fx-owner-"}[self.key]
         return tuple(PHASE / "scratch" / (prefix + n) for n in names)
 
     @property
@@ -58,10 +60,23 @@ class Context:
     def scratch_cap(self):
         return 4 * 1024**3 if self.key == "fx-v1" else 512 * 1024**2
 
+    @property
+    def previous_calls(self):
+        return 24 if self.key == "fx-owner-v3" else 0
+
+    @property
+    def fx_targets(self):
+        public = "tests/liquidity_q121165/test_fxnative165_public.py"
+        if self.key == "fx-owner-v3":
+            public += "::test_n07_n14_financial_owner_rejects_legacy_rewind_and_owns_output"
+        return (public, "tests/liquidity_q121165/test_fxnative165_packages.py")
+
 
 CONTEXT = Context(os.environ.get(ENV, "fx-v1"))
-REGISTRATION = ROOT / "docs/upgrades/q121-16-5" / ("FX_NATIVE_EXECUTION_REGISTRATION.md"
-    if CONTEXT.key == "fx-v1" else "FX_PUBLIC_SUCCESSOR_REGISTRATION.md")
+REGISTRATION = ROOT / "docs/upgrades/q121-16-5" / {
+    "fx-v1": "FX_NATIVE_EXECUTION_REGISTRATION.md",
+    "fx-public-v2": "FX_PUBLIC_SUCCESSOR_REGISTRATION.md",
+    "fx-owner-v3": "FX_OWNER_SUCCESSOR_REGISTRATION.md"}[CONTEXT.key]
 
 
 def source_pins():

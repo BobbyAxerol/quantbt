@@ -12,7 +12,7 @@ import pytest
 
 from quantbt import QuantBTEndpoint
 from quantbt.contracts._shared import ContractError
-from tools.q121_runtime.fxnative165.capture import invoke, snapshot
+from tools.q121_runtime.fxnative165.capture import invoke, invoke_owner, snapshot
 
 from fxnative165_public_fixtures import (
     COMPILED_OWNER_CASES, FX_SEQUENCE, FX_SOURCE, GOLDEN_BALANCES, GOLDEN_CASES, MALFORMED_CASES,
@@ -238,7 +238,7 @@ def test_n08_rejected_provenance_preserves_committed_prefix(case):
 def test_n07_n14_financial_owner_rejects_legacy_rewind_and_owns_output():
     import _quantbt_native as native
 
-    owner = invoke("N07-N14-financial-owner", native.NativeFeedbackSessionCore.from_financial_request,
+    owner = invoke_owner("N07-N14-financial-owner", native.NativeFeedbackSessionCore.from_financial_request,
                    transport(owner_request(), "envelope"))
     refusals = {}
     try:

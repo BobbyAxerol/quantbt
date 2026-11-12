@@ -82,8 +82,7 @@ def main():
             if report.failed:
                 self.collection.append(dict(nodeid=report.nodeid, error=str(report.longrepr)))
     capture = Capture()
-    targets = ["tests/liquidity_q121165/test_fxnative165_public.py",
-               "tests/liquidity_q121165/test_fxnative165_packages.py"] if suite == "fx" else list(REGRESSION)
+    targets = list(C.fx_targets) if suite == "fx" else list(REGRESSION)
     code = int(pytest.main(["-q", "-o", "addopts=", "-p", "no:cacheprovider", "-x",
         "--basetemp", str(C.pytest_root / suite), "--junitxml", str(C.lane / "commands" / suite / "junit.xml"), *targets],
         plugins=[capture]))
@@ -91,7 +90,8 @@ def main():
     save(C.lane / "commands" / suite / "test-results.json", dict(exit_code=code, roster=capture.roster,
         reports=capture.reports, nonpass=bad, collection_errors=capture.collection,
         legacy_account_call_count="NOT_INSTRUMENTED" if suite == "regression" else None,
-        new_call_attempts=len(list((C.lane / "synthetic-calls").glob("call-*-intent.json")))))
+        new_call_attempts=len(list((C.lane / "synthetic-calls").glob("call-*-intent.json"))),
+        inherited_call_attempts=C.previous_calls))
     return code or int(bool(bad) or bool(capture.collection))
 
 
