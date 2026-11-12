@@ -16,18 +16,24 @@ from .qualify import owned_rss, scratch_bytes
 
 ROOT=Path(__file__).resolve().parents[2]
 PHASE=ROOT/'.maturin/q121-16-5/attempt-001'
-LANE=PHASE/'actual-case-execution-01'
-SCRATCH=PHASE/'scratch/actual-case-execution-01'
+CONTEXT=os.environ.get('Q121_ACTUAL_CONTEXT','initial')
+require(CONTEXT in ('initial','recovery'),'REGISTERED_ACTUAL_NATIVE_CONTEXT')
+INITIAL=PHASE/'actual-case-execution-01'
+NAME='actual-case-execution-01' if CONTEXT=='initial' else 'actual-case-recovery-01'
+LANE=PHASE/NAME
+SCRATCH=PHASE/'scratch'/NAME
 TARGET=SCRATCH/'import'
 PRIOR=PHASE/'actual-case-certificate-01'
 READ=PHASE/'checkpoint-inventory-read-01'
-REG='docs/upgrades/q121-16-5/ACTUAL_NATIVE_EXECUTION_REGISTRATION.md'
+REG='docs/upgrades/q121-16-5/'+('ACTUAL_NATIVE_EXECUTION_REGISTRATION.md' if CONTEXT=='initial'
+                              else 'ACTUAL_INPUT_RECOVERY_REGISTRATION.md')
 WHEELS=PHASE/'native-wheel-fx-v1'
 BUILD=PHASE/'fx-native-qualification-01/commands/native-build/receipt.json'
 CASES=('K01','K02','W0-BASE','W0-COMPETE','W0-GAP','W1-BASE','W1-COMPETE','W1-GAP')
 ORDER=('pure','prepare','stage','identity',*CASES)
 TESTS=('tests/liquidity_q121165/test_actual_admission.py',
        'tests/liquidity_q121165/test_limited_adapter.py')
+if CONTEXT=='recovery': TESTS=('tests/liquidity_q121165/test_actual_recovery.py',)
 
 
 def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -41,13 +47,18 @@ def resources(enforce=True):
     phase=scratch_bytes(PHASE)-scratch_bytes(PHASE/'one-day-source-01/archives')-scratch_bytes(SCRATCH)
     # Existing seven-lane source total plus prior static proof, without packets.
     old=load(PRIOR/'cleanup.json')['resources']['combined_source_proof_bytes']
-    source=old+scratch_bytes(LANE/'entry.json')+scratch_bytes(LANE/'pure')
+    allocated=lambda p: p.stat().st_blocks*512 if p.is_file() else 0
+    source=old+allocated(LANE/'entry.json')+scratch_bytes(LANE/'pure')
+    retained=scratch_bytes(LANE)
+    if CONTEXT=='recovery':
+        source+=allocated(INITIAL/'entry.json')+scratch_bytes(INITIAL/'pure')
+        retained+=scratch_bytes(INITIAL)
     good=(fs.f_bavail*fs.f_frsize>=5*1024**3+512*1024**2 and fs.f_favail>=10000
           and ram>=512*1024**2 and scratch_bytes(SCRATCH)<=64*1024**2
-          and scratch_bytes(LANE)<=40*1024**2 and phase<=96*1024**2 and source<=6*1024**2)
+          and retained<=40*1024**2 and phase<=96*1024**2 and source<=6*1024**2)
     require(not enforce or good,'ACTUAL_NATIVE_RESOURCE_GUARD')
     return dict(free_bytes=fs.f_bavail*fs.f_frsize,free_inodes=fs.f_favail,available_ram_bytes=ram,
-                scratch_bytes=scratch_bytes(SCRATCH),retained_bytes=scratch_bytes(LANE),
+                scratch_bytes=scratch_bytes(SCRATCH),retained_bytes=retained,
                 phase_nonraw_bytes=phase,combined_source_proof_bytes=source,limits_passed=good)
 
 
@@ -59,6 +70,11 @@ def historical():
 
 def verify():
     e=load(LANE/'entry.json')
+    if 'base_entry' in e:
+        require(sha(ROOT/e['base_entry'])==e['base_entry_sha256'],'ACTUAL_NATIVE_BASE_ENTRY_CHANGED')
+        base=load(ROOT/e['base_entry'])
+        e['pins']={**base['pins'],**e['pins']}
+        e['evidence_pins']={**base['evidence_pins'],**e['evidence_pins']}
     require(all(sha(ROOT/n)==h for n,h in e['pins'].items()),'ACTUAL_NATIVE_SOURCE_CHANGED')
     require(all(sha(ROOT/n)==h for n,h in e['evidence_pins'].items()),'ACTUAL_NATIVE_EVIDENCE_CHANGED')
     require(historical()==e['historical_stats'],'ACTUAL_NATIVE_HISTORY_CHANGED')
@@ -67,6 +83,9 @@ def verify():
 
 def seal():
     require(not LANE.exists() and not SCRATCH.exists(),'ACTUAL_NATIVE_EXCLUSIVE_LANE')
+    if CONTEXT=='recovery':
+        from .actual165_recovery import seal_successor
+        return seal_successor(sys.modules[__name__])
     prior=load(PRIOR/'entry.json'); changed={'tools/q121_runtime/limited165/request.py'}
     for n,h in prior['pins'].items():
         raw=subprocess.check_output(['git','show','f3ad7a2:'+n],cwd=ROOT) if n in changed else (ROOT/n).read_bytes()
@@ -114,6 +133,9 @@ def _input_case(store, descriptor):
 
 
 def prepare():
+    if CONTEXT=='recovery':
+        from .actual165_recovery import prepare_recovery
+        return prepare_recovery(sys.modules[__name__])
     from .limited165.adapter import lower
     from .limited165.checkpoint_inventory import CheckpointPlan
     from .limited165.checkpoint_reader import decode_checkpoint,decode_bootstrap
@@ -182,7 +204,9 @@ def financial(case_id):
     from .limited165.packets import RESERVE_BYTES
     manifest=load(LANE/'inputs/manifest.json')
     row=next(r for r in manifest['cases'] if r['case_id']==case_id)
-    store=BlobStore(LANE/'inputs/blobs'); d=restore_descriptor(json_object(store.get(row['refs']['descriptor'])))
+    store_root=ROOT/row.get('blob_store',str((LANE/'inputs/blobs').relative_to(ROOT)))
+    require(store_root in {LANE/'inputs/blobs',INITIAL/'inputs/blobs'},'ACTUAL_NATIVE_INPUT_STORE_SCOPE')
+    store=BlobStore(store_root); d=restore_descriptor(json_object(store.get(row['refs']['descriptor'])))
     is_control=case_id.startswith('K'); auth=None if is_control else source_admission(case_id)
     plan=control_plan(d) if is_control else auth.verify_descriptor(d)
     request=typed(d,control=is_control,authorization=auth)
@@ -198,7 +222,15 @@ def worker(action):
     e=verify()
     from .fxnative165.read_guard import RetainedReadGuard
     allowed=[LANE,SCRATCH,PRIOR,READ,ROOT/'.maturin/q121-16-5/attempt-001/fx-owner-successor-01/synthetic-calls/call-004-result.json']
-    if action=='prepare': allowed += [ROOT/n for n in load(READ/'entry.json')['inventory']['payload_stat_identities']]
+    if CONTEXT=='recovery': allowed.append(INITIAL)
+    if action=='prepare':
+        old=load(READ/'entry.json')
+        if CONTEXT=='initial': allowed += [ROOT/n for n in old['inventory']['payload_stat_identities']]
+        else:
+            from .limited165.checkpoint_inventory import CheckpointPlan
+            w=next(w for w in old['inventory']['admission']['windows'] if w['identity']['window']['window_id']=='W1')
+            record=CheckpointPlan(json_bytes(w['identity']).decode(),json_bytes(w['checkpoint_ref']).decode(),w['source_event_sha256']).record()
+            allowed += [ROOT/record['checkpoint_path'],ROOT/record['bootstrap_ref']['path']]
     cold=action in ('pure','prepare')
     if cold:
         from .cold165.guard import NativeDeny, STATE, audit, forbidden_module
@@ -251,7 +283,8 @@ def run(action):
     output=LANE/('pure' if action=='pure' else 'commands/'+action)
     require(not output.exists(),'ACTUAL_NATIVE_NO_RETRY')
     previous=sum(load(p)['seconds'] for p in LANE.rglob('receipt.json'))
-    timeout=min(120,2400-previous-30)
+    carry=e.get('execution_carried_upper_seconds',0)
+    timeout=min(360 if CONTEXT=='recovery' and action=='prepare' else 120,2400-carry-previous-30)
     if action=='pure': timeout=min(timeout,600-e['source_carried_upper_seconds']-30)
     require(timeout>0,'ACTUAL_NATIVE_TIME_BUDGET')
     SCRATCH.mkdir(exist_ok=True); output.mkdir(parents=True)
@@ -259,7 +292,7 @@ def run(action):
     save(output/'intent.json',dict(command=cmd,timeout_seconds=timeout,entry_sha256=sha(LANE/'entry.json')))
     env=dict(os.environ,PYTHONPATH=os.pathsep.join(map(str,(TARGET,ROOT/'src',ROOT))),PYTHONDONTWRITEBYTECODE='1',
         PYTHONNOUSERSITE='1',PYTEST_DISABLE_PLUGIN_AUTOLOAD='1',TMPDIR=str(SCRATCH),OMP_NUM_THREADS='1',
-        OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1',NUMBA_NUM_THREADS='1')
+        OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1',NUMBA_NUM_THREADS='1',Q121_ACTUAL_CONTEXT=CONTEXT)
     start,peak,error=time.monotonic(),0,None
     cap=512*1024**2 if action in ('pure','prepare') else 2*1024**3
     with runtime_owner(ROOT/'.maturin/q121-runtime-owner.lock',phase='q121165-actual-native',command=cmd,inherit_to_child=True) as owner:
