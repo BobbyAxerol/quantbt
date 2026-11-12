@@ -2,7 +2,18 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Current result - Q121-16.5 bounded checkpoint reader synthetic FAIL_RETAINED:**
+**Current result - Q121-16.5 reader assertion successor PASS:**
+[Report](../docs/upgrades/q121-16-5/CHECKPOINT_READER_ASSERTION_SUCCESSOR_REPORT.md),
+[facts](../docs/upgrades/q121-16-5/checkpoint_reader_assertion_successor_result.json)
+and [cleanup](../docs/maintenance/Q121_16_5_CHECKPOINT_READER_ASSERTION_SUCCESSOR_CLEANUP.md).
+Exact two expected-string correction; fresh571primary/16subtests/architecture
+PASS,0fail/skip/NOT_RUN. Hostcleanup161PIDs/1228pinsPASS, scratch0, oldFAILs
+intact. Owner-approved6MiB combined retained/96MiB phase cap; upperdebit
+310.818596/600s carries255.479982s. Source/synthetic task closes, not16.5.
+Decode/native conditionally approved next but need distinct admission and finite
+gates; no UNKNOWN/output waiver. No real decode/native/16.6/CI/release here.
+
+**Previous result - Q121-16.5 bounded checkpoint reader synthetic FAIL_RETAINED:**
 [Report](../docs/upgrades/q121-16-5/CHECKPOINT_READER_SOURCE_REPORT.md),
 [facts](../docs/upgrades/q121-16-5/checkpoint_reader_source_result.json),
 [registration](../docs/upgrades/q121-16-5/CHECKPOINT_READER_SOURCE_REGISTRATION.md)
@@ -43799,7 +43810,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
 | [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | CLOSED_BOUNDED_CURRENT_CAPABILITY_WITH_OWNER_ACCEPTED_LIMITS / NOT_FULL_GUIDE_PASS / 16.6_AND_16.8_DEPENDENCIES_RETAINED |
-| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | CHECKPOINT_READER_493_PURE_16_SUBTESTS_PASS_1_ASSERTION_FAIL_77_NOT_RUN / ARCHITECTURE_NOT_RUN / CLEANUP_PASS / DECODE_NOT_AUTHORIZED / SOURCE_OUTPUT_HELD / PHASE_OPEN |
+| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | CHECKPOINT_READER_571_PURE_16_SUBTESTS_ARCHITECTURE_CLEANUP_PASS / DECODE_NATIVE_CONDITIONALLY_APPROVED_ADMISSION_PENDING / SOURCE_OUTPUT_HELD / PHASE_OPEN |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
 | [Q121-16.8](#q121-16-8) |16-W01..W06 | Final-source artifacts, applicable coverage, separately authorized remote gate and handoff | PROPOSED_NOT_STARTED |
@@ -46157,6 +46168,19 @@ admission precedes finance; no full-phase PASS or16.5/CI/publication activation.
 <a id="q121-16-5"></a>
 #### Phase Q121-16.5 - Observed Liquidity, Parent/Package Coverage And Calibratable Costs
 
+**Current assertion successor and conditional execution approval:**
+[Report](../docs/upgrades/q121-16-5/CHECKPOINT_READER_ASSERTION_SUCCESSOR_REPORT.md),
+[facts](../docs/upgrades/q121-16-5/checkpoint_reader_assertion_successor_result.json),
+[registration](../docs/upgrades/q121-16-5/CHECKPOINT_READER_ASSERTION_SUCCESSOR_REGISTRATION.md)
+and [cleanup](../docs/maintenance/Q121_16_5_CHECKPOINT_READER_ASSERTION_SUCCESSOR_CLEANUP.md).
+Exact two expected strings, no decoder/scanner/math/API change. Fresh571primary/
+16subtests/architecturePASS,0fail/skip/NOT_RUN. Hostcleanup161PIDs/1228pins/
+133hashes/956stats/15currentfilesPASS, scratch0.6MiB combined retained/96MiB
+phase, upperdebit310.818596/600s carries255.479982s, allFAILs retained.
+Source/synthetic task closes; bounded decode/native conditionally approved
+next only after distinct admissions/gates. No actual byte/native execution
+here, no UNKNOWN/output waiver, phase16.5OPEN/no16.6/CI/push/release.
+
 **Current reader/scanner source result (12 November2026):**
 [Report](../docs/upgrades/q121-16-5/CHECKPOINT_READER_SOURCE_REPORT.md),
 [facts](../docs/upgrades/q121-16-5/checkpoint_reader_source_result.json),
@@ -46542,6 +46566,14 @@ actual source windows, model parameters, uncertainty, source/native pins and cle
 approved calibration/performance change; retain explicit model/profile versions.
 
 **Checkpoint Reader/Scanner Source Journal (12 November2026, Asia/Saigon):**
+- Subsequent owner approval: correct exactly two expected error strings,
+  retained cap6MiB, new sealed pure/architecture/cleanup. Actual decode/native
+  also conditionally approved; separate admissions/finite bounds still required.
+  No actual read or native launch is implied by source/pure registration.
+- Successor completes:571primary/16subtests/architecturePASS,0fail/skip/NOT_RUN.
+  Hostcleanup161PIDs/1228pinsPASS, scratch0/observedfree+6774784B, allFAILs/costs
+  preserved. Upperdebit310.818596/600s carries255.479982s. Source/synthetic
+  task closes; real decode/native admission next, UNKNOWN cases stillHELD.
 - Owner approves bounded reader/scanner and synthetic gates only; no real
   payload decode/native. Reuse prior admission/evidence without changing it.
 - Implement focused in-memory decoder and scanner; no filesystem loader or

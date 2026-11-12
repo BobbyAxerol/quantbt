@@ -77,7 +77,7 @@ def test_exact_historical_shape_decodes_without_filesystem(monkeypatch):
     ("encoded-hash", "ENCODED_SIZE_OR_HASH"), ("encoded-size", "ENCODED_SIZE_OR_HASH"),
     ("raw-hash", "RAW_SIZE_OR_HASH"), ("raw-short", "EXPANSION_BOUND"), ("raw-long", "EXPANDED_SIZE"),
     ("crc", "GZIP_CRC_OR_DEFLATE"), ("truncated", "GZIP_TRUNCATED"),
-    ("trailing", "TRAILING_MEMBER_OR_BYTES"), ("members", "TRAILING_MEMBER_OR_BYTES"),
+    ("trailing", "GZIP_TRAILING_MEMBER_OR_BYTES"), ("members", "GZIP_TRAILING_MEMBER_OR_BYTES"),
 ])
 def test_gzip_identity_crc_eof_and_exact_lengths(damage, error):
     item = pack(); encoded, plan = item.encoded, item.plan

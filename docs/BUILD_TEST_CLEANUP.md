@@ -1,5 +1,14 @@
 # Build And Test Cleanup
 
+Latest Q121-16.5 checkpoint reader assertion successor exit:
+[Host cleanup](maintenance/Q121_16_5_CHECKPOINT_READER_ASSERTION_SUCCESSOR_CLEANUP.md)
+checks161PIDs/1228source pins/133old hashes/956stats/15current files,0busy/mismatch.
+Seal/571primary/16subtests/architecturePASS,0fail/skip/NOT_RUN. Exact scratch
+removed, observedfree+6774784B; legacy allocated-byte key3817472 not second saving.
+Upperdebit310.818596/600s carries255.479982s; owner-approved combined retained6MiB,
+phase96MiB unchanged. Scratch0, oldFAILs intact, phaseOPEN. No real decode/native
+in this lane; next conditional grant still requires distinct execution admission.
+
 Latest Q121-16.5 bounded checkpoint reader source exit:
 [Host cleanup](maintenance/Q121_16_5_CHECKPOINT_READER_SOURCE_CLEANUP.md)
 checks158PIDs/1226source pins/118metadata hashes/11current files,0busy/mismatch;

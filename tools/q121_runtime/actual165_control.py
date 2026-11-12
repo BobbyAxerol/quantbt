@@ -18,7 +18,9 @@ CONTEXT = os.environ.get("Q121165_ACTUAL_CONTEXT", "original")
 if CONTEXT == "original":
     SUCCESSOR, LANE_NAME = None, "actual-output-source-01"
 else:
-    if CONTEXT == "checkpoint-reader-source-01":
+    if CONTEXT == "checkpoint-reader-assertion-successor-01":
+        from . import checkpoint165_assertion_context as SUCCESSOR
+    elif CONTEXT == "checkpoint-reader-source-01":
         from . import checkpoint165_reader_context as SUCCESSOR
     elif CONTEXT == "checkpoint-schema-successor-01":
         from . import checkpoint165_schema_context as SUCCESSOR
@@ -79,7 +81,8 @@ def resources(*, enforce=True):
                        getattr(SUCCESSOR, "PREDECESSORS", (SUCCESSOR.PREDECESSOR,)))
     nonraw = scratch_bytes(PHASE) - scratch_bytes(PHASE / "one-day-source-01/archives") - scratch
     valid = not (d.f_bavail * d.f_frsize < 5 * 1024**3 + 512 * 1024**2 or d.f_favail < 10_000
-            or ram < 512 * 1024**2 or scratch > 64 * 1024**2 or retained > 4 * 1024**2 or nonraw > 96 * 1024**2)
+            or ram < 512 * 1024**2 or scratch > 64 * 1024**2
+            or retained > getattr(SUCCESSOR, "RETAINED_BYTES", 4 * 1024**2) or nonraw > 96 * 1024**2)
     if enforce and not valid:
         raise RuntimeError("ACTUAL_SOURCE_RESOURCE_GUARD")
     return dict(free_bytes=d.f_bavail * d.f_frsize, free_inodes=d.f_favail, available_ram_bytes=ram,
