@@ -1,6 +1,15 @@
 # Build And Test Cleanup
 
-Latest Q121-16.5 opaque-owner successor operational exit:
+Latest Q121-16.5 N13cold successor operational exit:
+[Host cleanup](maintenance/Q121_16_5_FX_N13_SUCCESSOR_CLEANUP.md) checks145PIDs/
+1416protected files,0busy/mismatch; removes only two registered N13import/
+pytest scratch roots, observedfree+9990144B. Scratch0; old/current evidence,
+wheel/source/envs/data preserved.248pure/N13coldPASS,2709regressionPASS then
+directory-read-guardFAIL;106unrun/architectureNOT_RUN.42actualFXcontrols reused,
+no N13account rerun/Rust build/retry. Operationalledger542.319002s carries
+485.817691s; final metadata/cold costs are additional. Source/outputHELD.
+
+Previous Q121-16.5 opaque-owner successor operational exit:
 [Host cleanup](maintenance/Q121_16_5_FX_OWNER_SUCCESSOR_CLEANUP.md) checks
 147PIDs/1460protected files,0busy/mismatch; removes only two registered owner
 import/pytest scratch roots, observedfree+6815744B. Scratch0; source/wheel and

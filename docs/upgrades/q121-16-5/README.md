@@ -1,6 +1,17 @@
 # Q121-16.5 Current Evidence
 
-**Current successor: owner PASS, package18PASS/N13oracleFAIL retained:**
+**Current successor: N13coldPASS, regression2709PASS/guardFAIL retained:**
+[Report](FX_N13_SUCCESSOR_REPORT.md), [facts](fx_n13_successor_result.json)
+and [cleanup](../../maintenance/Q121_16_5_FX_N13_SUCCESSOR_CLEANUP.md).
+248purePASS(including197N13oracle cases), authenticated cold N13PASS and same
+wheel staging/identityPASS.42actual FX controls reused, no account rerun;
+bounded ledger45/64. Broad regression2816collected:2709PASS,1scratch-directory
+read-guardFAIL,106NOT_RUN; architectureNOT_RUN. No financial mismatch shown,
+no retry or expected-value change after failure. HostcleanupPASS. [Guard
+successor](FX_REGRESSION_GUARD_SUCCESSOR_PROPOSAL.md) needs approval. PhaseOPEN,
+source cases/outputHELD; no Rust rebuild/pilot/decode/16.6/CI/push/release.
+
+**Previous successor: owner PASS, package18PASS/N13oracleFAIL retained:**
 [Report](FX_OWNER_SUCCESSOR_REPORT.md), [facts](fx_owner_successor_result.json)
 and [cleanup](../../maintenance/Q121_16_5_FX_OWNER_SUCCESSOR_CLEANUP.md).
 50pure/collect43/fresh same-wheel identityPASS;23previous cases reused, not

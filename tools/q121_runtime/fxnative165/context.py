@@ -16,14 +16,15 @@ class Context:
     key: str = "fx-v1"
 
     def __post_init__(self):
-        if self.key not in {"fx-v1", "fx-public-v2", "fx-owner-v3"}:
+        if self.key not in {"fx-v1", "fx-public-v2", "fx-owner-v3", "fx-n13-v4"}:
             raise ValueError("unregistered FX qualification context")
 
     @property
     def lane(self):
         return PHASE / {"fx-v1": "fx-native-qualification-01",
                         "fx-public-v2": "fx-public-successor-01",
-                        "fx-owner-v3": "fx-owner-successor-01"}[self.key]
+                        "fx-owner-v3": "fx-owner-successor-01",
+                        "fx-n13-v4": "fx-n13-cold-successor-01"}[self.key]
 
     @property
     def wheels(self):
@@ -36,7 +37,8 @@ class Context:
     @property
     def roots(self):
         names = ("cargo", "import", "pytest") if self.key == "fx-v1" else ("import", "pytest")
-        prefix = {"fx-v1": "fx-native-", "fx-public-v2": "fx-public-", "fx-owner-v3": "fx-owner-"}[self.key]
+        prefix = {"fx-v1": "fx-native-", "fx-public-v2": "fx-public-", "fx-owner-v3": "fx-owner-",
+                  "fx-n13-v4": "fx-n13-"}[self.key]
         return tuple(PHASE / "scratch" / (prefix + n) for n in names)
 
     @property
@@ -49,6 +51,8 @@ class Context:
 
     @property
     def order(self):
+        if self.key == "fx-n13-v4":
+            return ("pure", "cold", "stage", "identity", "regression", "architecture")
         return (("pure", "rust-engine", "rust-dependents", "native-build", "stage", "identity", "fx", "regression", "architecture")
                 if self.key == "fx-v1" else ("pure", "collect", "stage", "identity", "fx", "regression", "architecture"))
 
@@ -62,7 +66,7 @@ class Context:
 
     @property
     def previous_calls(self):
-        return 24 if self.key == "fx-owner-v3" else 0
+        return {"fx-owner-v3": 24, "fx-n13-v4": 45}.get(self.key, 0)
 
     @property
     def fx_targets(self):
@@ -76,11 +80,15 @@ CONTEXT = Context(os.environ.get(ENV, "fx-v1"))
 REGISTRATION = ROOT / "docs/upgrades/q121-16-5" / {
     "fx-v1": "FX_NATIVE_EXECUTION_REGISTRATION.md",
     "fx-public-v2": "FX_PUBLIC_SUCCESSOR_REGISTRATION.md",
-    "fx-owner-v3": "FX_OWNER_SUCCESSOR_REGISTRATION.md"}[CONTEXT.key]
+    "fx-owner-v3": "FX_OWNER_SUCCESSOR_REGISTRATION.md",
+    "fx-n13-v4": "FX_N13_SUCCESSOR_REGISTRATION.md"}[CONTEXT.key]
 
 
 def source_pins():
     values = q.pins()
+    if CONTEXT.key == "fx-n13-v4":
+        name = "tests/tools/test_fxnative165_n13_oracle.py"
+        values[name] = q.digest(ROOT / name)
     for folder in ("tools/q121_runtime/fxnative165", "tests/liquidity_q121165"):
         for path in (ROOT / folder).glob("*.py"):
             values[str(path.relative_to(ROOT))] = q.digest(path)

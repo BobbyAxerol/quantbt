@@ -13,7 +13,8 @@ import pytest
 
 from quantbt import QuantBTEndpoint
 from quantbt.core.financial_transport import FinancialExecutionRequestV1
-from tools.q121_runtime.fxnative165.capture import invoke, snapshot
+from tools.q121_runtime.fxnative165.capture import encode, invoke, snapshot
+from tools.q121_runtime.fxnative165.n13_oracle import assert_n13_rollback
 
 from fxnative165_package_fixtures import (
     cross_numeraire, direct_share_tombstone, positive_then_revoke,
@@ -226,21 +227,6 @@ def test_n13_actual_package_scheduling_failure_rolls_back_only_current_fx_event(
         prefix=before.native, partial=partial,
         failed_operation=raised.value.failed_operation,
     ))
-    assert raised.value.failed_operation == 10_020
-    assert partial.status == "INCOMPLETE"
-    assert partial.accepted_operations == before.native.accepted_operations == 1
-    assert partial.balance_counts.reshape(-1, 7).tolist() == [
-        [100_700, 0, 0, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0, 0]]
-    assert partial.balance_keys.tolist() == before.native.balance_keys.tolist()
-    assert partial.balance_counts.tolist() == before.native.balance_counts.tolist()
-    assert partial.posting_metadata.tolist() == before.native.posting_metadata.tolist()
-    assert partial.posting_counts.tolist() == before.native.posting_counts.tolist()
-    assert partial.posting_counts.reshape(-1, 2).tolist() == [[100_000, 100_700]]
-    assert partial.capital_flows.tolist() == before.native.capital_flows.tolist()
-    assert_validity(partial, [1, 10_010, 7_001, 1], [10, 10, 10, 0, 0])
-    assert partial.fx_validity_ids.tolist() == before.native.fx_validity_ids.tolist()
-    assert partial.fx_validity_metadata.tolist() == before.native.fx_validity_metadata.tolist()
-    assert partial.carry_trace.tolist() == before.native.carry_trace.tolist()
-    for identifier in (1, 2):
-        assert_factor(partial, identifier, physical=1.0, known=1.0)
-    assert partial.order_execution.command_count == partial.order_execution.original_fill_count == 0
+    assert_n13_rollback(encode(before.native), encode(partial),
+                        failed_operation=raised.value.failed_operation,
+                        capital_payload=(0, -1, 0, 700))

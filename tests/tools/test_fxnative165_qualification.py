@@ -225,3 +225,17 @@ def test_approved_owner_repair_changes_only_two_explicit_lines():
         b"from tools.q121_runtime.fxnative165.capture import invoke, invoke_owner, snapshot\n"
         b'    owner = invoke_owner("N07-N14-financial-owner", constructor, frozen_input)\n'
         b"    assert exact_money == 89996\n")
+
+
+def test_n13_context_is_cold_then_regression_without_new_control_or_build(monkeypatch):
+    c = context.Context("fx-n13-v4")
+    monkeypatch.setattr(run, "C", c)
+    assert c.order == ("pure", "cold", "stage", "identity", "regression", "architecture")
+    assert c.previous_calls == 45
+    assert c.lane.name == "fx-n13-cold-successor-01"
+    assert c.target != context.Context("fx-owner-v3").target
+    assert run.command("cold")[-1] == "tools.q121_runtime.fxnative165.n13_consumer"
+    assert "tests/tools/test_fxnative165_n13_oracle.py" in run.command("pure")
+    for name in ("fx", "collect", "native-build", "rust-engine", "rust-dependents"):
+        with pytest.raises(ValueError, match="unregistered"):
+            run.command(name)

@@ -19,7 +19,8 @@ def command(name):
         "pure": [PYTHON, "-B", "-m", "pytest", "-q", "-o", "addopts=", "-p", "no:cacheprovider",
             "--basetemp", str(C.pytest_root / "pure"), "--junitxml", str(C.lane / "commands/pure/junit.xml"),
             "tests/tools/test_fxnative165_qualification.py", "tests/contracts/test_q121_runtime_owner.py",
-            "tests/tools/test_dust164_qualification.py"],
+            "tests/tools/test_dust164_qualification.py",
+            *(["tests/tools/test_fxnative165_n13_oracle.py"] if C.key == "fx-n13-v4" else [])],
         "rust-engine": [*rust, "-p", "quantbt-engine", "--", "--test-threads=1"],
         "rust-dependents": [*rust, *[arg for p in ("domain", "execution", "strategy-ir", "batch", "portfolio", "package")
                                     for arg in ("-p", "quantbt-" + p)], "--", "--test-threads=1"],
@@ -28,6 +29,7 @@ def command(name):
             "--out", str(C.wheels.relative_to(ROOT))],
         "stage": [PYTHON, "-B", "-m", "tools.q121_runtime.fxnative165.candidate"],
         "collect": [PYTHON, "-B", "-m", "tools.q121_runtime.fxnative165.collect"],
+        "cold": [PYTHON, "-B", "-m", "tools.q121_runtime.fxnative165.n13_consumer"],
         **{name: [PYTHON, "-B", "-m", "tools.q121_runtime.fxnative165.consumer", name]
            for name in ("identity", "fx", "regression")},
         "architecture": [PYTHON, "-B", "tools/check_module_architecture.py"],

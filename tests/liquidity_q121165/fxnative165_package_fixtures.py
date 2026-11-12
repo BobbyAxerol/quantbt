@@ -233,8 +233,8 @@ def scheduling_rollback(as_of):
         fx_event(10_010, 1, 1, 10, 10),
         fx_event(10_020, 1, 2, 20, 30, reason=5, microstep=64),
     ), as_of=as_of)
-    deposit = FinancialOperation(
+    withdrawal = FinancialOperation(
         operation_id=500, source_event_id=500, kind="capital",
         payload=(0, -1, 0, 700), economic_at=5, available_at=5,
     )
-    return replace(request, operations=(deposit,))
+    return replace(request, operations=(withdrawal,))
