@@ -1,6 +1,19 @@
 # Build And Test Cleanup
 
-Latest Q121-16.5 regular-file successor exit:
+Latest Q121-16.5 transitive source/admission review exit:
+[Review](upgrades/q121-16-5/REASON_SOURCE_CLOSURE_REVIEW.md),
+[facts](upgrades/q121-16-5/reason_source_review.json) and
+[no-scratch closeout](maintenance/Q121_16_5_REASON_SOURCE_REVIEW_CLEANUP.md).
+No new test/native/account/staging/build/decode or `.maturin` write; no scratch,
+deletion, host PID scan or reclaimed-capacity claim. Two read-only reviewers
+closed.198 source identities/1921 string groups plus typed provenance support
+the128B reason premise; executable binding/native admission remain pending.
+11s conservative metadata upper gives source853.132880/900s and priorgrant
+86.605507/90s. Native577.677243s and retained2359296B/phase64757760B unchanged.
+All old artifacts/evidence/FAILs/source/data/envs preserved. Separate proposed
+A128KiB/B32MiB lanes are not activated, no16.6/CI/push/release.
+
+Previous Q121-16.5 regular-file successor exit:
 [Report](upgrades/q121-16-5/COMPACT_REGULAR_FILE_REPORT.md),
 [facts](upgrades/q121-16-5/compact_regular_file_result.json) and
 [host cleanup](maintenance/Q121_16_5_COMPACT_REGULAR_FILE_CLEANUP.md).

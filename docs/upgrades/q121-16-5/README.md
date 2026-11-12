@@ -1,6 +1,22 @@
 # Q121-16.5 Current Evidence
 
-Latest: [regular-file guard qualification](COMPACT_REGULAR_FILE_REPORT.md),
+Latest: [transitive reason source review](REASON_SOURCE_CLOSURE_REVIEW.md),
+[review facts](reason_source_review.json),
+[registration](REASON_SOURCE_REVIEW_REGISTRATION.md) and
+[separate native admission proposal](COMBINED_NATIVE_ADMISSION_PROPOSAL.md).
+The reviewed source premise supports128-byte report/atomic reasons for the
+seven fixed requests:198 source identities/1921 string groups, maximum source
+spelling109B plus typed forwarding review. This is not a new pytest/native
+certificate; executable proof binding and whole-packet prerequisites remain
+pending. Current311 purePASS and old certificates/FAILs remain unchanged.
+No account/native/staging/decode/build or retained write. Sourceupper853.132880/
+900s and priorgrant86.605507/90s conservatively charge11s; retained2.25MiB full.
+Recommended next approval: A40s source/cold binding with128KiB new evidence,
+then B up to7 terminal sessions/1050s/32MiB only after A passes. Forecast
+phase98443264B stays below96MiB; no cap change is activated. Exact G01-G03
+remain ingress-held; D01N is a distinct variant. No16.6/CI/push/release.
+
+Previous: [regular-file guard qualification](COMPACT_REGULAR_FILE_REPORT.md),
 [facts](compact_regular_file_result.json),
 [registration](COMPACT_REGULAR_FILE_REGISTRATION.md) and
 [host cleanup](../../maintenance/Q121_16_5_COMPACT_REGULAR_FILE_CLEANUP.md).

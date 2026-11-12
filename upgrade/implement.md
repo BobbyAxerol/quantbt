@@ -2,7 +2,27 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Current result - Q121-16.5 regular-file successor PASS; pure target311PASS:**
+**Current result - Q121-16.5 reason source review complete; native admission proposed:**
+[Source review](../docs/upgrades/q121-16-5/REASON_SOURCE_CLOSURE_REVIEW.md),
+[facts](../docs/upgrades/q121-16-5/reason_source_review.json),
+[registration](../docs/upgrades/q121-16-5/REASON_SOURCE_REVIEW_REGISTRATION.md),
+[no-scratch closeout](../docs/maintenance/Q121_16_5_REASON_SOURCE_REVIEW_CLEANUP.md)
+and [separate admission](../docs/upgrades/q121-16-5/COMBINED_NATIVE_ADMISSION_PROPOSAL.md).
+Manual typed provenance plus the wider198-file/1921-string inventory supports
+the unchanged128-byte report/atomic reason domain for seven exact requests;
+maximum source spelling109B. This is source review, not a new test/native
+certificate: executable binding/cold prerequisites remain pending; existing
+certificates and311 purePASS are unchanged. No core/Rust/request/account/
+native/staging/decode/build/network or retained write. Charge11s conservative
+review upper: source853.132880/900s, prior90s grant86.605507/90s; oldFAILs/costs
+intact. Scratch0/retained2359296B exactcap/phase64757760B unchanged.
+Recommended next approval: A40s source binding/pure gates/new128KiB evidence,
+then B<=7 terminal sessions/1050s/new32MiB retained only after A passes.
+Forecast98443264B fits unchanged96MiB phase cap; old2.25MiB lane untouched.
+Exact G01-G03 remain ingress-held; D01N is a separately labeled variant.
+PhaseOPEN, no automatic native permission or16.6/CI/push/release.
+
+**Previous result - Q121-16.5 regular-file successor PASS; pure target311PASS:**
 [Report](../docs/upgrades/q121-16-5/COMPACT_REGULAR_FILE_REPORT.md),
 [facts](../docs/upgrades/q121-16-5/compact_regular_file_result.json),
 [registration](../docs/upgrades/q121-16-5/COMPACT_REGULAR_FILE_REGISTRATION.md) and
@@ -44047,7 +44067,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
 | [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | CLOSED_BOUNDED_CURRENT_CAPABILITY_WITH_OWNER_ACCEPTED_LIMITS / NOT_FULL_GUIDE_PASS / 16.6_AND_16.8_DEPENDENCIES_RETAINED |
-| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | REGULAR_FILE_SUCCESSOR_PASS / PURE_TARGET_311_PASS / FRESH_1_PASS_REUSED_310 / ARCHITECTURE_PASS / NATIVE_OUTPUT_HELD / PHASE_OPEN |
+| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | REASON_SOURCE_REVIEW_COMPLETE / EXECUTABLE_BINDING_PENDING / PURE_TARGET_311_PASS_UNCHANGED / NATIVE_ADMISSION_PROPOSED / PHASE_OPEN |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
 | [Q121-16.8](#q121-16-8) |16-W01..W06 | Final-source artifacts, applicable coverage, separately authorized remote gate and handoff | PROPOSED_NOT_STARTED |
@@ -46405,16 +46425,51 @@ admission precedes finance; no full-phase PASS or16.5/CI/publication activation.
 <a id="q121-16-5"></a>
 #### Phase Q121-16.5 - Observed Liquidity, Parent/Package Coverage And Calibratable Costs
 
-**Current Status:** REGULAR_FILE_SUCCESSOR_PASS / PURE_TARGET_311_PASS /
+**Current Status:** REASON_SOURCE_REVIEW_COMPLETE / EXECUTABLE_PROOF_BINDING_PENDING /
+NATIVE_ADMISSION_PROPOSED_NOT_AUTHORIZED /
+REGULAR_FILE_SUCCESSOR_PASS / PURE_TARGET_311_PASS /
 FRESH_1_PASS_REVIEWED_REUSE_310 / ARCHITECTURE_PASS / CLEANUP_PASS /
 SYNTHETIC_D04_WHOLE_PACKET_PASS /
 SEVEN_DECLARED_BOUNDS_FIT / DURABLE_CUSTODY_PASS /
-TRANSITIVE_REASON_SOURCE_CLOSURE_HELD /
+TRANSITIVE_REASON_REVIEW_COMPLETE_CERTIFICATE_BINDING_HELD /
 OTHER_COMPLETE_PACKET_CONFORMANCE_NOT_QUALIFIED / EXACT_FAILURE_TUPLES_HELD /
 COMBINED_OUTPUT_ADMISSION_HELD / NINE_DIRECT_COMBINED_GAPS_OPEN /
 BOUNDED_SOURCE_PILOTS_PASS / OBSERVED_CALIBRATION_UNPROMOTED / PHASE_OPEN.
 
-**Current regular-file successor journal (12 November 2026, Asia/Saigon):**
+**Current source/admission review journal (12 November 2026, Asia/Saigon):**
+Owner approves source-proof completion and separate native-admission design,
+not execution. [Registration](../docs/upgrades/q121-16-5/REASON_SOURCE_REVIEW_REGISTRATION.md),
+[review](../docs/upgrades/q121-16-5/REASON_SOURCE_CLOSURE_REVIEW.md),
+[facts](../docs/upgrades/q121-16-5/reason_source_review.json),
+[cleanup](../docs/maintenance/Q121_16_5_REASON_SOURCE_REVIEW_CLEANUP.md) and
+[proposal](../docs/upgrades/q121-16-5/COMBINED_NATIVE_ADMISSION_PROPOSAL.md).
+One metadata inventory pins198 source files, scans178 conservatively selected
+files/1921 string groups, zero lexical errors; max109B full literal spelling.
+Twenty excluded test-module paths stay pinned; additional inline/test files
+remain scanned. Four escaped candidates reviewed: one cfg-test identity and
+three byte-string hash markers, not report reasons. Test-only include_str
+excluded from production reason flow. Manual main atomic/provenance review
+plus independent report/risk review supports the unchanged128B raw reason
+domain for D01N/D04/D05/D06/D07/D08/D09; not arbitrary future Rust/Python input.
+Formatted channels remain separate: conservative error Debug173B, outstanding
+error205B/balance221B within256B; known message301B within1024B. Original wire
+caps/layout/header bounds unchanged; no false native/venue claim. Existing
+closure code/certificates remain unchanged until opt-in binding/pure mutation
+gates;311 current purePASS stay reuse, zero new pytest/native/account runs.
+Inventory3.905577s/RSS22237184B; charge11s review/metadata upper including final
+checks: source853.132880/900s, priorgrant86.605507/90s, native577.677243s unchanged.
+No scratch/deletion/host-scan claim or `.maturin` write; retained2359296B/2.25MiB
+and phase64757760B/96MiB unchanged. Both read-only reviewers closed, all old
+FAILs/data/artifacts/source/envs preserved; owner plan hunk left unstaged.
+Proposed A40s/new128KiB source evidence then conditional B7 terminal sessions/
+1050s/new32MiB, no prefix/retry/optimizer/build/decode/network. Forecast phase
+98443264B leaves2220032B under unchanged96MiB. Pure tests stay in source ledger,
+runtime preparation/staging/calls/cold audits in native ledger. Every new case
+requires full source/identity/output/custody gates; not yet execution-ready.
+Exact G01-G03 remain held; D01N variant does not replace them. PhaseOPEN,
+no16.6/CI/push/release orautomatic allowance/cap reset.
+
+**Historical regular-file successor journal (12 November 2026, Asia/Saigon):**
 Owner approves [proposal](../docs/upgrades/q121-16-5/COMPACT_REGULAR_FILE_SUCCESSOR_PROPOSAL.md)
 and [executable registration](../docs/upgrades/q121-16-5/COMPACT_REGULAR_FILE_REGISTRATION.md).
 [Report](../docs/upgrades/q121-16-5/COMPACT_REGULAR_FILE_REPORT.md),
