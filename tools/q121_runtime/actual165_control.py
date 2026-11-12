@@ -1,5 +1,6 @@
 """Fail-stop source-only collection/tests with durable costs and exact cleanup."""
 import argparse
+import gzip
 import hashlib
 import json
 import os
@@ -18,7 +19,11 @@ CONTEXT = os.environ.get("Q121165_ACTUAL_CONTEXT", "original")
 if CONTEXT == "original":
     SUCCESSOR, LANE_NAME = None, "actual-output-source-01"
 else:
-    if CONTEXT == "g-invocation-successor-01":
+    if CONTEXT == "g-bounds-diagnostic-01":
+        from . import bound165_diagnostic_context as SUCCESSOR
+    elif CONTEXT == "g-bounds-source-01":
+        from . import bound165_source_context as SUCCESSOR
+    elif CONTEXT == "g-invocation-successor-01":
         from . import combined165_invocation_context as SUCCESSOR
     elif CONTEXT == "g-combined-closure-01":
         from . import combined165_closure_context as SUCCESSOR
@@ -51,13 +56,27 @@ if SUCCESSOR is not None: TESTS = getattr(SUCCESSOR, "TESTS", TESTS)
 
 def save(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
+    if (getattr(SUCCESSOR, "COMPRESSED_RESULTS", False)
+            and path.name in {"result.json", "closure_certificates.json"}):
+        raw = (json.dumps(value, indent=2, sort_keys=True, allow_nan=False)+"\n").encode()
+        with path.with_name(path.name+".gz").open("xb") as stream:
+            stream.write(gzip.compress(raw, mtime=0))
+            stream.flush(); os.fsync(stream.fileno())
+        return
     with path.open("x") as stream:
         json.dump(value, stream, indent=2, sort_keys=True, allow_nan=False)
         stream.write("\n"); stream.flush(); os.fsync(stream.fileno())
 
 
 def load(path):
-    return json.loads(path.read_text())
+    compressed = path.with_name(path.name+".gz")
+    if path.exists() and compressed.exists():
+        raise ValueError("AMBIGUOUS_METADATA_ENCODING")
+    value = json.loads(gzip.decompress(compressed.read_bytes())) if compressed.exists() else json.loads(path.read_text())
+    if "manifest_reference" in value:
+        from .compact165_manifest import expand
+        return expand(value, ROOT)
+    return value
 
 
 def digest(path):
@@ -113,7 +132,7 @@ def seal():
     original = load(PHASE / "fx-regression-guard-successor-01/seal.json")["pins"]
     protected = {n: h for n, h in original.items() if n.startswith(("src/", "rust/"))}
     if any(pins.get(n) != h for n, h in protected.items()): raise ValueError("PRODUCTION_RUST_CHANGED")
-    if any(not (ROOT / name).is_file() for name in TESTS): raise ValueError("MISSING_REGISTERED_TEST")
+    if any(not (ROOT / name.split("::", 1)[0]).is_file() for name in TESTS): raise ValueError("MISSING_REGISTERED_TEST")
     successor = {} if SUCCESSOR is None else SUCCESSOR.predecessor(ROOT, PHASE, pins, digest)
     subprocess.run(["git", "check-ignore", "-q", str(SCRATCH.relative_to(ROOT))], cwd=ROOT, check=True)
     LANE.mkdir()
@@ -126,6 +145,9 @@ def seal():
         scratch_inventory=[str(SCRATCH.relative_to(ROOT))], resources=before,
         preparation_seconds=time.monotonic() - start)
     entry.update(successor)
+    if SUCCESSOR is not None and hasattr(SUCCESSOR, "pack_entry"):
+        entry = SUCCESSOR.pack_entry(entry, ROOT)
+        entry["otherentryfields"]["preparation_seconds"] = time.monotonic() - start
     save(LANE / "entry.json", entry)
     return dict(status="SEALED_PURE_ONLY", source_pins=len(pins), tests=len(TESTS), resources=before)
 
@@ -143,7 +165,10 @@ def worker(action):
     io_guard = RetainedReadGuard(ROOT / ".maturin", (LANE, SCRATCH)).install()
     execution = ExecutionDeny(ROOT).install()
     try:
-        if action == "architecture":
+        if action == "diagnostic":
+            result = SUCCESSOR.diagnostic(LANE)
+            code = 0
+        elif action == "architecture":
             from tools.check_module_architecture import validate_architecture
             violations = validate_architecture()
             code = int(bool(violations))
@@ -187,9 +212,11 @@ def spent():
 
 def run(action):
     entry = verify()
+    if action in {"collect", "tests", "architecture"} and hasattr(SUCCESSOR, "gate_admission"):
+        SUCCESSOR.gate_admission(LANE)
     previous = [load(p) for p in LANE.glob("*/receipt.json")]
     if any(r["status"] != "PASS" for r in previous) or (LANE / action).exists(): raise ValueError("FAIL_STOP_NO_RETRY")
-    if action != "collect" and not (LANE / "collect/receipt.json").exists(): raise ValueError("COLLECT_FIRST")
+    if action not in {"collect", "diagnostic"} and not (LANE / "collect/receipt.json").exists(): raise ValueError("COLLECT_FIRST")
     if action == "architecture" and not (LANE / "tests/receipt.json").exists(): raise ValueError("TESTS_FIRST")
     charged = spent()
     new_charge = charged - entry.get("carried_upper_seconds", 0)
@@ -257,8 +284,8 @@ def cleanup():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("seal", "collect", "tests", "architecture", "worker", "cleanup"))
-    parser.add_argument("--action", choices=("collect", "tests", "architecture"))
+    parser.add_argument("command", choices=("seal", "collect", "tests", "architecture", "diagnostic", "worker", "cleanup"))
+    parser.add_argument("--action", choices=("collect", "tests", "architecture", "diagnostic"))
     args = parser.parse_args()
     if args.command == "worker": return worker(args.action)
     value = seal() if args.command == "seal" else cleanup() if args.command == "cleanup" else run(args.command)

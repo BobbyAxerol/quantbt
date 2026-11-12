@@ -40,11 +40,13 @@ class CapturePlan:
     history: Layout = Layout("null")
     masks: tuple[MaskLink, ...] = ()
     wheel_sha256: str = WHEEL_SHA256
+    header_mode: str = "legacy"
 
     def __post_init__(self):
         need(all(type(n) is Layout for n in (self.native, self.metadata, self.history)), "typed root layout")
         need(type(self.masks) is tuple and all(type(m) is MaskLink for m in self.masks), "immutable mask links")
         need(self.wheel_sha256 == WHEEL_SHA256, "artifact not registered")
+        need(self.header_mode in {"legacy", "indent2_v1"}, "header bound policy")
         validate_roster(self.native)
         validate_roster(self.history)
 
@@ -61,10 +63,12 @@ class CapturePlan:
         value = dict(schema="quantbt.q121165.closed_capture.v1", layout=fingerprint(self.root),
                      masks=[asdict(link) for link in self.masks], wheel=self.wheel_sha256,
                      numpy=np.__version__, python=list(sys.version_info[:3]))
+        if self.header_mode != "legacy":
+            value["header_mode"] = self.header_mode
         return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
     def preflight(self):
-        limits = wire_bounds(self.root)
+        limits = wire_bounds(self.root, header_mode=self.header_mode)
         nodes = {}
         def visit(node, path):
             nodes[path] = node
@@ -184,8 +188,10 @@ class ClosedCapture:
                  "float": type(value) is float and math.isfinite(value),
                  "str": type(value) is str and len(value.encode("utf-8")) <= (node.maximum or 0)}
         need(valid.get(node.kind, False), "scalar domain: " + path)
-        if node.kind == "str" and node.text_domain == "printable_ascii":
+        if node.kind == "str" and node.text_domain in {"printable_ascii", "printable_ascii_2escapes"}:
             need(all(32 <= ord(c) <= 126 for c in value), "printable ASCII domain: " + path)
+            if node.text_domain == "printable_ascii_2escapes":
+                need(sum(c in '\\"' for c in value) <= 2, "ASCII escaped character domain: " + path)
         return value
 
     def capture(self, result, exception=None):

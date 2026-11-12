@@ -23,8 +23,8 @@ _NATIVE = "rust/native_event/src/"
 _BACKEND = "src/quantbt/backends/"
 EXTRA_PINS = {
     "tools/q121_runtime/limited165/combined_requests.py": "07dc79d4e9fb711ff34f9240394b3dd7ee4fff369bd366a84db4192418e909cf",
-    "tools/q121_runtime/limited165/wire_capture.py": "e93517332816dec21ea8aebbb5a9e8f19e5673a4b04889b2d92329a3f7731908",
-    "tools/q121_runtime/limited165/wire_schema.py": "cd3eb24cf0a20a368c80738ce7f97c384800be19aecf91c44a8b4ffd287b058a",
+    "tools/q121_runtime/limited165/wire_capture.py": "9b2cb0582a97e5ba9b2aba0a9a4b09032fcd7c9363b682b3a17cc86d04a0d2f0",
+    "tools/q121_runtime/limited165/wire_schema.py": "8c78c790fd48757fb24940d43477ceeebc8aa3a3eb69bf71fc03f4d2d89da19c",
     "tools/q121_runtime/limited165/actual_layout.py": "f4453412c06bb1475dc717550e1e7cfbffe78c3864623519e8fa842bda9b7160",
     _NATIVE + "order_request/mod.rs": "1ac6d19fdfbf4b42a6d709008a7c46cfb0e3ac99e95adc8afb4e2a5cf634fa4c",
     _NATIVE + "order_request/packages.rs": "d5accac5281357f2ca66eab32f76e337c38bf85f9648d493f7564e1f29283fb3",

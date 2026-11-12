@@ -1,6 +1,20 @@
 # Build And Test Cleanup
 
-Latest Q121-16.5 qualified-resolver fail-stop exit:
+Latest Q121-16.5 bound-diagnostic/source fail-stop exit:
+[Report](upgrades/q121-16-5/COMBINED_BOUND_REPORT.md),
+[facts](upgrades/q121-16-5/combined_bound_result.json) and
+[host cleanup](maintenance/Q121_16_5_COMBINED_BOUND_CLEANUP.md).
+Seven declared wire domains fit unchanged caps; source reason closure/native
+conformance remain held. Pure time-guard FAIL retained, no terminal case/JUnit
+artifacts, no fresh certified PASS, architecture NOT_RUN, no retry. Diagnostic
+host158PIDs/1274pins/6files and source177PIDs/1278pins/14files,0busy. Source
+scratch937984allocatedB removed (legacy logical-key label), observedfree+1409024B;
+scratch0. After receipt retained2236416B/owner-approved2.25MiB, phase64643072B/
+96MiB. All data/artifacts/evidence retained; sourceupper766.527373/900s includes
+guard/shutdown overrun, native unchanged. No native/account/decode/build/network/
+16.6/CI/release. Further qualification requires a separately approved successor.
+
+Previous Q121-16.5 qualified-resolver fail-stop exit:
 [Report](upgrades/q121-16-5/COMBINED_INVOCATION_REPORT.md),
 [facts](upgrades/q121-16-5/combined_invocation_result.json) and
 [host cleanup](maintenance/Q121_16_5_COMBINED_INVOCATION_CLEANUP.md).

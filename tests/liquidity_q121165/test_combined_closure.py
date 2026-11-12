@@ -69,11 +69,13 @@ def test_success_output_and_failure_callsite_are_separate_obligations(case):
     certificate = proof.certificate()
     assert not certificate["source_failures"]
     assert certificate["wire"]["array_count"] == 200
-    assert certificate["status"] in {"HOLD_OUTPUT_ADMISSION", "SOURCE_DOMAIN_FITS_PRECALL_GATES_REQUIRED"}
+    assert certificate["status"] in {"HOLD_OUTPUT_ADMISSION", "DECLARED_DOMAIN_FITS_REASON_CLOSURE_REQUIRED"}
     assert certificate["failure_domain"]["fits"]
     assert len(certificate["invocation_source_sites"]) == 5
     assert not certificate["native_execution_authorized"]
-    assert certificate["complete_output_bound"] == certificate["successful_output_bound"]
+    assert certificate["declared_output_bound"] == certificate["successful_output_bound"]
+    assert not certificate["complete_output_bound"] and not certificate["actual_source_certified"]
+    assert "TRANSITIVE_REPORT_AND_ATOMIC_REASON_128_SOURCE_CLOSURE" in certificate["unresolved"]
     assert not certificate["truncation"] and not certificate["cap_increase"]
 
 

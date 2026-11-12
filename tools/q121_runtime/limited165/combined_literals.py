@@ -24,8 +24,8 @@ _WIRE = "tools/q121_runtime/limited165/"
 # A new catalog requires review, not a digest refresh or a live getter call.
 SOURCE_PINS = MappingProxyType({
     _WIRE + "actual_domains.py": "70d2fc2b8fc7932d075a2bb727da1a090c2e7ba5af7279eb3ab183f619f4f78a",
-    _WIRE + "wire_schema.py": "cd3eb24cf0a20a368c80738ce7f97c384800be19aecf91c44a8b4ffd287b058a",
-    _WIRE + "wire_capture.py": "e93517332816dec21ea8aebbb5a9e8f19e5673a4b04889b2d92329a3f7731908",
+    _WIRE + "wire_schema.py": "8c78c790fd48757fb24940d43477ceeebc8aa3a3eb69bf71fc03f4d2d89da19c",
+    _WIRE + "wire_capture.py": "9b2cb0582a97e5ba9b2aba0a9a4b09032fcd7c9363b682b3a17cc86d04a0d2f0",
     _WIRE + "actual_roster.json": "e233ceab6b24648d800fc13122366f0238dc4ed5f5be3baf56c380f825419faa",
     _NATIVE + "order_output.rs": "f04c4b990628a683fb97f87e7473bec776c2a9b7aaeee2fe70665740ed6f0888",
     _ORDER + "execution.rs": "9d07d283f4df64b15761ea853d50bdca0be27793427ecec35aa9a2492ad7096f",

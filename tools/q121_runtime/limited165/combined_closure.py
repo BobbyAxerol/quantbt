@@ -10,9 +10,13 @@ from .combined_invocation import failure_domain, source_preflight
 ROOT = combined_output.ROOT
 COMPONENT_PINS = {
     "tools/q121_runtime/limited165/combined_counts.py": "13169f0738903c554c41f88cf27a928a1d2fa294497409ec76442723e4c3357f",
-    "tools/q121_runtime/limited165/combined_literals.py": "bd63f966e34a00816f79db2301eb4aefd92fcfef12e18f6c7afdfc0f4aba91c2",
+    "tools/q121_runtime/limited165/combined_literals.py": "0456e37d1911311f400a3eca21c947ccbb084cb60602738abe7e753a61f5fb49",
     "tools/q121_runtime/limited165/combined_invocation.py": "94a1b842a6296dfbe6347efa9cf1bf3ae5e208b7a7eb00847746b241a9ca13ee",
-    "src/quantbt/core/financial_replay.py": "2c2b04d96829eeffc91954839a448e6f63633dbbd0390caa8bb3bc1ae2872614"}
+    "src/quantbt/core/financial_replay.py": "2c2b04d96829eeffc91954839a448e6f63633dbbd0390caa8bb3bc1ae2872614",
+    "tools/q121_runtime/limited165/wire_pretty.py": "29a5a15e0c4b25ebcb2808183dfc0658ed5b289646c737fee2a9ef4124a1f60b",
+    "tools/q121_runtime/campaign164_store.py": "9bfca2817a93f56a85198bbc7d64e926a9f3aefcc92a0baf9d2b6b3726de6536",
+    "rust/crates/quantbt-engine/src/orders/algorithms_v1/reports.rs": "a45c980825b42ad46b3a1e3fb9b0adae72d27304e020190f214e7703b598b413",
+    "rust/crates/quantbt-engine/src/orders/execution_v1/submission.rs": "078161c6fe44e541a5a6985db9ad20c9075885b15cdd0b66336237df637410c6"}
 
 
 def component_changes(root):
@@ -31,7 +35,9 @@ def _rewrite(node, path=()):
     if path == ("order_execution", "algorithms", "trace_descriptions", "[]"):
         # Fixed request: command/order IDs <=900000, no amendment/quote demand,
         # 11 OrderPlace fields, largest scalar 100000 plus static Debug labels.
-        node = replace(node, maximum=384)
+        # Debug variants contain only numeric/enumerated payloads; Stopped's
+        # pinned uppercase reason is the sole quoted string (two escapes).
+        node = replace(node, maximum=384, text_domain="printable_ascii_2escapes")
     if path in (("observation_history", "issues"), ("buffers", "issues")):
         return node
     return node
@@ -58,6 +64,22 @@ def plan_for(request, *, case_id, root=ROOT):
     # No debt/claim/product/user-label formatting is reachable in these trees.
     native = _field(native, "carry_outstanding", replace(outstanding,
         item=replace(outstanding.item, maximum=256)))
+    orders = dict(native.fields)["order_execution"]
+    early = dict(orders.fields)["command_early_rejections"]
+    orders = _field(orders, "command_early_rejections", replace(early, item=replace(early.item, maximum=36)))
+    if case_id in {"D04", "D05", "D08", "D09"}:
+        from quantbt.core.package_execution import PackageTrade
+        packages = request.financial.order_bundle.package_bundle.plans
+        need(all(p.policy in {"concurrent", "hedge_after_primary"} and not p.risk_recovery
+                 and all(type(n) is PackageTrade for n in p.nodes) for p in packages),
+             "trade-only null trace-reason proof")
+        package = dict(orders.fields)["packages"]
+        reasons = dict(package.fields)["trace_reasons"]
+        # These policies' trade/hedge/cancel trace callsites pass None. Atomic
+        # failure_reason forwards InvalidInput text and is deliberately untouched.
+        package = _field(package, "trace_reasons", replace(reasons, item=Layout("null")))
+        orders = _field(orders, "packages", package)
+    native = _field(native, "order_execution", orders)
     # All supplied prices remain present, finite and fresh through <=100ns;
     # sources/fills/quantums are numeric, so valid valuation has no issue text.
     history = dict(native.fields)["observation_history"]
@@ -69,7 +91,7 @@ def plan_for(request, *, case_id, root=ROOT):
     public_issues = dict(header.fields)["issues"]
     header = _field(header, "issues", replace(public_issues, item=replace(public_issues.item, maximum=0)))
     public = _field(public, "header", header)
-    plan = replace(plan, native=native, history=public, metadata=_rewrite(plan.metadata))
+    plan = replace(plan, native=native, history=public, metadata=_rewrite(plan.metadata), header_mode="indent2_v1")
     wire = plan.preflight()
     good_counts = all(algebra[k] for k in ("observations_complete_by_count", "order_capacity_proved",
         "per_order_report_capacity_proved", "total_report_capacity_proved"))
@@ -94,10 +116,10 @@ class ClosureProof:
         bounded = bool(self.successful_output_bound and not bad and errors["fits"])
         return dict(schema="quantbt.q121165.combined_closure.v1", case_id=self.case_id,
             request_sha256=self.request_sha256, source_failures=bad,
-            status="SOURCE_DOMAIN_FITS_PRECALL_GATES_REQUIRED" if bounded else "HOLD_OUTPUT_ADMISSION",
-            actual_source_certified=bounded,
+            status="DECLARED_DOMAIN_FITS_REASON_CLOSURE_REQUIRED" if bounded else "HOLD_OUTPUT_ADMISSION",
+            actual_source_certified=False,
             successful_output_bound=bool(self.successful_output_bound and not bad),
-            complete_output_bound=bounded, native_execution_authorized=False,
+            declared_output_bound=bounded, complete_output_bound=False, native_execution_authorized=False,
             layout_sha256=fingerprint(self.capture_plan.root) if not bad else None,
             count_algebra=self.algebra, wire=wire,
             exception_scope="KNOWN_NATIVE_VALUEERROR_PLUS_EXPOSED_PARTIAL_NOT_ARBITRARY_PYTHON_EXCEPTIONS",
@@ -105,6 +127,7 @@ class ClosureProof:
             native_conformance="NOT_EVALUATED",
             mandatory_precall=["FRESH_EXACT_WHEEL_ORIGIN", "SOURCE_PINS", "CONTROLLED_CATCH_BOUNDARY",
                 "FRAME_FILENAME_FUNCTION_SOURCE_SPAN", "DURABLE_INTENT_AND_FULL_FAILURE_CUSTODY"],
-            unresolved=[] if bounded else (["SOURCE_PINS"] if bad else [])
+            unresolved=["TRANSITIVE_REPORT_AND_ATOMIC_REASON_128_SOURCE_CLOSURE"]
+                + (["SOURCE_PINS"] if bad else [])
                 + ([] if self.successful_output_bound else ["SUCCESS_OUTPUT_BOUND"]),
             truncation=False, cap_increase=False, native_calls=0)

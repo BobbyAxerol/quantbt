@@ -51,7 +51,7 @@ class Layout:
         need(self.kind in {"unknown", "null", "bool", "int", "float", "str", "array", "list", "tuple", "object"}, "layout kind")
         need(type(self.nullable) is bool and type(self.tagged) is bool
              and (self.maximum is None or natural(self.maximum)), "layout limit")
-        need(self.text_domain in {"utf8", "printable_ascii"}
+        need(self.text_domain in {"utf8", "printable_ascii", "printable_ascii_2escapes"}
              and (self.kind == "str" or self.text_domain == "utf8"), "text domain")
         need(self.class_name is None or type(self.class_name) is str and bool(self.class_name), "class name")
         need(type(self.shape) is tuple and len(self.shape) <= 8
@@ -163,6 +163,8 @@ def measure(layout, depth=0):
             size = len(str(2**layout.maximum - 1)) + 1
         if kind == "str":
             size = 2 + (2 if layout.text_domain == "printable_ascii" else 6) * layout.maximum
+            if layout.text_domain == "printable_ascii_2escapes":
+                size = 2 + layout.maximum + min(2, layout.maximum)
         return (max(size, 4) if layout.nullable else size, 1, 0, 0, 0, depth)
     if kind == "list" and layout.maximum is None:
         return None
@@ -196,12 +198,16 @@ def deflate_upper(size):
     return size + (size >> 12) + (size >> 14) + (size >> 25) + 64
 
 
-def wire_bounds(layout):
+def wire_bounds(layout, *, header_mode="legacy"):
+    need(header_mode in {"legacy", "indent2_v1"}, "header bound policy")
     row = measure(layout)
     if row is None:
         return dict(status="HOLD_OUTPUT_BOUND", reason="UNKNOWN_FIELD_DOMAIN", actual_source_certified=False)
     compact, nodes, array_bytes, expanded, count, depth = row
     header = compact + nodes * (2 * depth + 8) + 2
+    if header_mode == "indent2_v1":
+        from .wire_pretty import pretty_upper
+        header = pretty_upper(layout) + 1  # Existing store.json_bytes newline.
     # Every NPZ member gets its own deflate framing/slack. Force-ZIP64 local
     # headers and a possible descriptor/central extra are budgeted, even if absent.
     per_member = 30 + 20 + 24 + 46 + 28 + 2 * len("native__a0255.npy")

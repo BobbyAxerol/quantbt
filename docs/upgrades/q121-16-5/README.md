@@ -1,6 +1,19 @@
 # Q121-16.5 Current Evidence
 
-Latest: [qualified resolver report](COMBINED_INVOCATION_REPORT.md),
+Latest: [bound breakdown report](COMBINED_BOUND_REPORT.md),
+[source/math proof](COMBINED_BOUND_SOURCE_PROOF.md),
+[facts](combined_bound_result.json) and
+[host cleanup](../../maintenance/Q121_16_5_COMBINED_BOUND_CLEANUP.md).
+Seven declared wire domains fit unchanged caps; this is not actual-source or
+native conformance. Report/atomic reason closure remains explicitly unproven.
+Fresh collection167 PASS; pure time-guard FAIL retained without final case/JUnit
+artifacts, zero fresh cases certified,138 old PASS reused, architecture NOT_RUN.
+Owner approves retained2.25MiB, not output cap changes. Scratch0; retained
+2236416B/2.25MiB, sourceupper766.527373/900s retains shutdown overrun/old costs.
+[Qualification successor](COMBINED_BOUND_QUALIFICATION_SUCCESSOR_PROPOSAL.md)
+requires separate approval; no retry/native/account/16.6/CI/release.
+
+Previous: [qualified resolver report](COMBINED_INVOCATION_REPORT.md),
 [facts](combined_invocation_result.json) and
 [host cleanup](../../maintenance/Q121_16_5_COMBINED_INVOCATION_CLEANUP.md).
 Resolver12PASS; freshseal/collect67PASS, pure38PASS/oneD04wire-domainFAIL/

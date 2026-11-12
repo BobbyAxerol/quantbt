@@ -2,7 +2,26 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Current result - Q121-16.5 qualified resolver PASS; D04 declared-output gate FAIL_RETAINED:**
+**Current result - Q121-16.5 declared bounds fit; pure time-guard FAIL_RETAINED:**
+[Report](../docs/upgrades/q121-16-5/COMBINED_BOUND_REPORT.md),
+[source/math proof](../docs/upgrades/q121-16-5/COMBINED_BOUND_SOURCE_PROOF.md),
+[facts](../docs/upgrades/q121-16-5/combined_bound_result.json) and
+[host cleanup](../docs/maintenance/Q121_16_5_COMBINED_BOUND_CLEANUP.md).
+All seven declared output domains fit unchanged caps; D09 header upper is
+258,736 / 262,144 bytes. This is not actual native output conformance: report/
+atomic reason source closure remains unproven and native is unauthorized.
+Seal/collection PASS, 167 cases collected and 138 old PASS explicitly reused.
+Pure hit its time guard without final case/JUnit artifacts: zero fresh cases
+certified, architecture NOT_RUN, all failures and costs retained. Owner approves
+retained 2.25 MiB only; output caps/audit/accounting remain unchanged.
+Source upper 766.527373 / 900 seconds includes the retained guard/shutdown
+overrun; original 180-second allocation is not reset. Scratch zero, combined
+retained 2,236,416 bytes and phase nonraw 64,643,072 bytes after cleanup receipt.
+[Qualification successor](../docs/upgrades/q121-16-5/COMBINED_BOUND_QUALIFICATION_SUCCESSOR_PROPOSAL.md)
+requires separate approval; no retry/native/account/decode/build/network/CI/
+push/release or phase16.6. Q121-16.5 remains OPEN.
+
+**Previous result - Q121-16.5 qualified resolver PASS; D04 declared-output gate FAIL_RETAINED:**
 [Report](../docs/upgrades/q121-16-5/COMBINED_INVOCATION_REPORT.md),
 [facts](../docs/upgrades/q121-16-5/combined_invocation_result.json) and
 [host cleanup](../docs/maintenance/Q121_16_5_COMBINED_INVOCATION_CLEANUP.md).
@@ -43962,7 +43981,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
 | [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | CLOSED_BOUNDED_CURRENT_CAPABILITY_WITH_OWNER_ACCEPTED_LIMITS / NOT_FULL_GUIDE_PASS / 16.6_AND_16.8_DEPENDENCIES_RETAINED |
-| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | QUALIFIED_RESOLVER_12_PASS / FRESH_38_PASS_1_FAIL_28_NOT_RUN / REUSED_206_PASS / ARCHITECTURE_NOT_RUN / OUTPUT_HELD / PHASE_OPEN |
+| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | SEVEN_DECLARED_BOUNDS_FIT / PURE_TIME_GUARD_FAIL_RETAINED / REUSED_138_PASS / ARCHITECTURE_NOT_RUN / REASON_SOURCE_CLOSURE_HELD / NATIVE_OUTPUT_HELD / PHASE_OPEN |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
 | [Q121-16.8](#q121-16-8) |16-W01..W06 | Final-source artifacts, applicable coverage, separately authorized remote gate and handoff | PROPOSED_NOT_STARTED |
@@ -46320,13 +46339,57 @@ admission precedes finance; no full-phase PASS or16.5/CI/publication activation.
 <a id="q121-16-5"></a>
 #### Phase Q121-16.5 - Observed Liquidity, Parent/Package Coverage And Calibratable Costs
 
-**Current Status:** QUALIFIED_RESOLVER_12_PASS / FRESH_38_PASS_1_FAIL_28_NOT_RUN /
-REUSED_206_PASS / ARCHITECTURE_NOT_RUN / CLEANUP_PASS /
+**Current Status:** SEVEN_DECLARED_BOUNDS_FIT / PURE_TIME_GUARD_FAIL_RETAINED /
+FRESH_167_UNQUALIFIED / REUSED_138_PASS / ARCHITECTURE_NOT_RUN / CLEANUP_PASS /
+TRANSITIVE_REASON_SOURCE_CLOSURE_HELD /
 POSITIVE_COMPLETE_PACKET_CONFORMANCE_NOT_QUALIFIED / EXACT_FAILURE_TUPLES_HELD /
 COMBINED_OUTPUT_ADMISSION_HELD / NINE_DIRECT_COMBINED_GAPS_OPEN /
 BOUNDED_SOURCE_PILOTS_PASS / OBSERVED_CALIBRATION_UNPROMOTED / PHASE_OPEN.
 
-**Current qualified-resolver journal (12 November 2026, Asia/Saigon):**
+**Current bound-breakdown journal (12 November 2026, Asia/Saigon):**
+[Report](../docs/upgrades/q121-16-5/COMBINED_BOUND_REPORT.md),
+[source/math proof](../docs/upgrades/q121-16-5/COMBINED_BOUND_SOURCE_PROOF.md),
+[facts](../docs/upgrades/q121-16-5/combined_bound_result.json) and
+[cleanup](../docs/maintenance/Q121_16_5_COMBINED_BOUND_CLEANUP.md).
+Baseline and refined per-field/per-constraint tables retained losslessly.
+All seven declared domains fit 256 arrays / 256 KiB header / 4 MiB limits;
+no trace/getter/mask/history dropped. Exact existing indent=2 overhead and
+source-restricted text/null branches replace conservative allowances. A real
+65-byte report reason disproves blanket 64; report/atomic 128-byte domains
+remain declared, not exhaustively source-certified. Provisional certificates
+explicitly block actual-source/native claims. Owner separately approves
+retained 2.25 MiB, keeping output caps and all old evidence unchanged.
+Diagnostic seals/commands and fresh collection PASS; 167 collected, 138 old
+PASS reused by explicit dependencies/roster. Pure reaches remaining 10.586602s
+guard (receipt 11.381889s including shutdown), RSS 247,996,416 bytes; no terminal
+case/JUnit artifacts, zero fresh cases certified. No reported assertion failure
+is not a correctness PASS. Architecture/final certificate publication NOT_RUN;
+no repair/retry after fail. Original allocation upper 179.832957 / 180s and
+source-stage 51.795287s / planned51s retain guard/shutdown overrun, total source
+upper 766.527373 / 900s; native debit unchanged 577.677243s. Two host cleanups
+PASS; exact ignored scratch removed, no busy owner, source/data/artifacts/
+FAILs preserved. Combined retained 2,236,416 bytes / 2.25 MiB, phase nonraw
+64,643,072 bytes / 96 MiB after receipt; scratch zero.
+[Bounded qualification successor](../docs/upgrades/q121-16-5/COMBINED_BOUND_QUALIFICATION_SUCCESSOR_PROPOSAL.md)
+is proposed, not activated: durable per-node custody and at most90 new seconds
+within source900s, with source-matched reuse and unchanged output limits.
+No native/account/payload/decode/build/network/16.6/CI/push/release.
+
+**Approved bound-breakdown entry (12 November 2026, Asia/Saigon):**
+Owner approves [proposal](../docs/upgrades/q121-16-5/COMBINED_BOUND_DIAGNOSIS_PROPOSAL.md)
+and [registration](../docs/upgrades/q121-16-5/COMBINED_BOUND_REGISTRATION.md)
+afterb726fec. Export allseven preflight/per-field/per-constraint bounds before
+capture; REJECT/HOLD diagnostic is not qualificationPASS. Refine only with
+source/math proof; keep256arrays/256KiBheader/4MiBlimits, fullaudit/history/
+aliases/masks/errors and alloldFAILs/costs. Complete manifest references+reviewed
+hashdeltas replace duplicate tables losslessly; old tables remain. Carry708.761927/
+900s, originalallocation<=57sremaining including30sfinalcustody/cleanup;1worker/
+thread,RSS512MiB,scratch32MiB,allcombinedretained2MiB/phase96MiB,disk5GiB+512MiB.
+Diagnostic seal/guard first, separate refined-source seal/tests only if admitted;
+firstfailedcommand stops. Exactignoredscratch only disposable after host checks.
+No native/account/payload/decode/build/network/CI/release/16.6; phaseOPEN.
+
+**Previous qualified-resolver journal (12 November 2026, Asia/Saigon):**
 [Report](../docs/upgrades/q121-16-5/COMBINED_INVOCATION_REPORT.md),
 [facts](../docs/upgrades/q121-16-5/combined_invocation_result.json) and
 [cleanup](../docs/maintenance/Q121_16_5_COMBINED_INVOCATION_CLEANUP.md).
