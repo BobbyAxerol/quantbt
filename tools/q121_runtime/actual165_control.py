@@ -14,12 +14,20 @@ from .qualify import owned_rss, scratch_bytes
 
 ROOT = Path(__file__).resolve().parents[2]
 PHASE = ROOT / ".maturin/q121-16-5/attempt-001"
-LANE = PHASE / "actual-output-source-01"
-SCRATCH = PHASE / "scratch/actual-output-source-01"
+CONTEXT = os.environ.get("Q121165_ACTUAL_CONTEXT", "original")
+if CONTEXT == "original":
+    SUCCESSOR, LANE_NAME = None, "actual-output-source-01"
+else:
+    from . import actual165_dtype_context as SUCCESSOR
+    if CONTEXT != SUCCESSOR.NAME: raise ValueError("UNREGISTERED_ACTUAL_CONTEXT")
+    LANE_NAME = SUCCESSOR.LANE
+LANE = PHASE / LANE_NAME
+SCRATCH = PHASE / "scratch" / LANE_NAME
 TESTS = tuple("tests/liquidity_q121165/" + name for name in (
     "test_actual_fx_lowering.py", "test_actual_source_audit.py", "test_actual_wire.py",
     "test_actual_cash_only.py",
     "test_limited_adapter.py", "test_limited_packets.py", "test_fxoutput_ledger.py", "test_fxoutput_bound.py"))
+if SUCCESSOR is not None: TESTS += ("tests/liquidity_q121165/test_actual_dtype_context.py",)
 
 
 def save(path, value):
@@ -41,6 +49,7 @@ def source_pins():
     names = subprocess.check_output(["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z", "--",
         "src/quantbt", "rust", "tools/q121_runtime", "tests/liquidity_q121165", "tools/check_module_architecture.py",
         "contracts/module_ownership.json", "docs/upgrades/q121-16-5/ACTUAL_OUTPUT_SOURCE_REGISTRATION.md"], cwd=ROOT).decode().split("\0")
+    if SUCCESSOR is not None: names.append(SUCCESSOR.REGISTRATION)
     return {n: digest(ROOT / n) for n in sorted(set(names)) if n and (ROOT / n).is_file()}
 
 
@@ -50,23 +59,27 @@ def historical():
             and not p.is_relative_to(SCRATCH) for s in [p.stat()]}
 
 
-def resources():
+def resources(*, enforce=True):
     d = os.statvfs(ROOT)
     ram = next(int(r.split()[1]) * 1024 for r in Path("/proc/meminfo").read_text().splitlines() if r.startswith("MemAvailable:"))
     scratch, retained = scratch_bytes(SCRATCH), scratch_bytes(LANE)
+    if SUCCESSOR is not None: retained += scratch_bytes(PHASE / SUCCESSOR.PREDECESSOR)
     nonraw = scratch_bytes(PHASE) - scratch_bytes(PHASE / "one-day-source-01/archives") - scratch
-    if (d.f_bavail * d.f_frsize < 5 * 1024**3 + 512 * 1024**2 or d.f_favail < 10_000
-            or ram < 512 * 1024**2 or scratch > 64 * 1024**2 or retained > 4 * 1024**2 or nonraw > 96 * 1024**2):
+    valid = not (d.f_bavail * d.f_frsize < 5 * 1024**3 + 512 * 1024**2 or d.f_favail < 10_000
+            or ram < 512 * 1024**2 or scratch > 64 * 1024**2 or retained > 4 * 1024**2 or nonraw > 96 * 1024**2)
+    if enforce and not valid:
         raise RuntimeError("ACTUAL_SOURCE_RESOURCE_GUARD")
     return dict(free_bytes=d.f_bavail * d.f_frsize, free_inodes=d.f_favail, available_ram_bytes=ram,
-                scratch_bytes=scratch, retained_bytes=retained, phase_nonraw_bytes=nonraw)
+                scratch_bytes=scratch, retained_bytes=retained, phase_nonraw_bytes=nonraw, limits_passed=valid)
 
 
-def verify():
+def verify(*, enforce_resources=True):
     entry = load(LANE / "entry.json")
     if source_pins() != entry["pins"] or historical() != entry["historical_stat_identities"]:
         raise ValueError("SOURCE_OR_HISTORICAL_CUSTODY_CHANGED")
-    resources()
+    if any(digest(ROOT / n) != h for n, h in entry.get("predecessor_evidence_pins", {}).items()):
+        raise ValueError("PREDECESSOR_EVIDENCE_CHANGED")
+    resources(enforce=enforce_resources)
     return entry
 
 
@@ -78,6 +91,7 @@ def seal():
     protected = {n: h for n, h in original.items() if n.startswith(("src/", "rust/"))}
     if any(pins.get(n) != h for n, h in protected.items()): raise ValueError("PRODUCTION_RUST_CHANGED")
     if any(not (ROOT / name).is_file() for name in TESTS): raise ValueError("MISSING_REGISTERED_TEST")
+    successor = {} if SUCCESSOR is None else SUCCESSOR.predecessor(ROOT, PHASE, pins, digest)
     subprocess.run(["git", "check-ignore", "-q", str(SCRATCH.relative_to(ROOT))], cwd=ROOT, check=True)
     LANE.mkdir()
     entry = dict(schema="quantbt.q121165.actual_source_pure.v1", baseline="60ad403", pins=pins,
@@ -85,6 +99,7 @@ def seal():
         source_payload_reads=0, native_calls_authorized=0, command_seconds=300, total_seconds=600,
         scratch_inventory=[str(SCRATCH.relative_to(ROOT))], resources=before,
         preparation_seconds=time.monotonic() - start)
+    entry.update(successor)
     save(LANE / "entry.json", entry)
     return dict(status="SEALED_PURE_ONLY", source_pins=len(pins), tests=len(TESTS), resources=before)
 
@@ -137,7 +152,9 @@ def worker(action):
 
 
 def spent():
-    return load(LANE / "entry.json")["preparation_seconds"] + sum(load(p)["seconds"] for p in LANE.glob("*/receipt.json"))
+    entry = load(LANE / "entry.json")
+    return (entry["preparation_seconds"] + entry.get("carried_upper_seconds", 0)
+            + sum(load(p)["seconds"] for p in LANE.glob("*/receipt.json")))
 
 
 def run(action):
@@ -171,11 +188,13 @@ def run(action):
             finally:
                 if child.poll() is None: os.killpg(child.pid, signal.SIGKILL)
                 code = child.wait()
-        try: verify()
+        try: verify(enforce_resources=False)
         except BaseException as failure: error = repr(failure)
+        final_resources = resources(enforce=False)
+        if not final_resources["limits_passed"]: error = error or "ACTUAL_SOURCE_RESOURCE_GUARD"
         result = dict(status="PASS" if not code and error is None else "FAIL_RETAINED", returncode=code,
                       error=error, seconds=time.monotonic() - start, peak_owned_rss_bytes=peak,
-                      log_sha256=digest(out / "command.log"), resources=resources())
+                      log_sha256=digest(out / "command.log"), resources=final_resources)
         save(out / "receipt.json", result)
     return result
 
@@ -184,7 +203,7 @@ def cleanup():
     import shutil
     from .cleanup import host_owners
     with runtime_owner(ROOT / ".maturin/q121-runtime-owner.lock", phase="q121165-actual-cleanup", command=[__file__]):
-        entry = verify(); before = resources()
+        entry = verify(enforce_resources=False); before = resources(enforce=False)
         if not any(LANE.glob("*/receipt.json")): raise ValueError("WORKER_TERMINAL_REQUIRED")
         if SCRATCH.is_symlink() or SCRATCH.resolve() != SCRATCH: raise ValueError("SCRATCH_IDENTITY")
         subprocess.run(["git", "check-ignore", "-q", str(SCRATCH.relative_to(ROOT))], cwd=ROOT, check=True)
@@ -193,9 +212,9 @@ def cleanup():
         protected = {str(p.relative_to(ROOT)): digest(p) for p in LANE.rglob("*") if p.is_file()}
         logical = scratch_bytes(SCRATCH)
         if SCRATCH.exists(): shutil.rmtree(SCRATCH)
-        verify()
+        verify(enforce_resources=False)
         if any(digest(ROOT / n) != h for n, h in protected.items()): raise ValueError("EVIDENCE_CHANGED")
-        after = resources()
+        after = resources(enforce=False)
         result = dict(status="PASS", host_pids_checked=pids, busy=busy, source_pins=len(entry["pins"]),
             protected_evidence_files=len(protected), removed_paths=[str(SCRATCH.relative_to(ROOT))],
             removed_logical_bytes=logical, observed_free_delta_bytes=after["free_bytes"] - before["free_bytes"],

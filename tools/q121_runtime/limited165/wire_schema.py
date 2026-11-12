@@ -13,6 +13,8 @@ WHEEL_SHA256 = "e54cdfb1a48be6706f91890d3afc1c1eea70111a2a15faeacbe3ac596a0c16fa
 SCHEMA = "quantbt.q121165.actual_wire.v1"
 ROSTER_SHA256 = "e233ceab6b24648d800fc13122366f0238dc4ed5f5be3baf56c380f825419faa"
 DTYPES = MappingProxyType({"|b1": 1, "|i1": 1, "|u1": 1, "<u4": 4, "<u8": 8, "<i8": 8, "<f8": 8})
+DTYPE_NAMES = MappingProxyType({"bool": "|b1", "int8": "|i1", "uint8": "|u1", "uint32": "<u4",
+                               "uint64": "<u8", "int64": "<i8", "float64": "<f8"})
 
 
 def need(condition, message):
@@ -22,6 +24,14 @@ def need(condition, message):
 
 def natural(value):
     return type(value) is int and 0 <= value <= 2**63 - 1
+
+
+def canonical_dtype(value):
+    """Normalize declarations only; runtime arrays still require exact dtype."""
+    need(type(value) is str, "primitive dtype")
+    result = DTYPE_NAMES.get(value, value)
+    need(result in DTYPES, "primitive dtype")
+    return result
 
 
 @dataclass(frozen=True, slots=True)
@@ -47,7 +57,7 @@ class Layout:
              and p[0] and not p[0].startswith("$") and type(p[1]) is Layout for p in self.fields), "immutable fields")
         need(len({p[0] for p in self.fields}) == len(self.fields), "duplicate field")
         if self.kind == "array":
-            need(self.dtype in DTYPES, "primitive dtype")
+            object.__setattr__(self, "dtype", canonical_dtype(self.dtype))
         if self.kind == "list":
             need(type(self.item) is Layout, "list item layout")
         if self.kind == "int":
@@ -88,7 +98,7 @@ def validate_roster(layout, declared=None):
             if info["dtype"] is not None:
                 need((child.kind == "null" and info["optional"]) or
                      child.kind in {"array", "unknown"} and (child.kind == "unknown"
-                     or child.dtype == info["dtype"]), "getter dtype: " + name)
+                     or child.dtype == canonical_dtype(info["dtype"])), "getter dtype: " + name)
     for _, child in layout.fields:
         validate_roster(child, declared)
     if layout.item is not None:

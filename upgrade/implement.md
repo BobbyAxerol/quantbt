@@ -2,7 +2,19 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Current result - Q121-16.5 I01-I04 source/pure FAIL_RETAINED:**
+**Current result - Q121-16.5 dtypePASS / pure FAIL_RETAINED:**
+[Report](../docs/upgrades/q121-16-5/ACTUAL_OUTPUT_DTYPE_SUCCESSOR_REPORT.md),
+[facts](../docs/upgrades/q121-16-5/actual_output_dtype_successor_result.json) and
+[host cleanup](../docs/maintenance/Q121_16_5_ACTUAL_OUTPUT_DTYPE_SUCCESSOR_CLEANUP.md).
+Seven-name normalization only, no cast; frozen roster/production/Rust unchanged.
+Collect375PASS;167primary/7subtestsPASS,1read-only COMMIT fixtureFAIL,207NOT_RUN;
+architectureNOT_RUN. All35dtype cases and six synthetic getter classesPASS.
+Fail-stop retained; cleanup157PIDs/1208pinsPASS, scratch0. Upperdebit70.608864/
+600s carries34.467906s; oldFAILs/evidence/costs intact. Six cases/outputHELD,
+phaseOPEN. [Test-only successor](../docs/upgrades/q121-16-5/ACTUAL_COMMIT_FIXTURE_SUCCESSOR_PROPOSAL.md)
+requires approval; no decode/native/account/build/HTTP/16.6/CI/push/release.
+
+**Previous result - Q121-16.5 I01-I04 source/pure FAIL_RETAINED:**
 [Report](../docs/upgrades/q121-16-5/ACTUAL_OUTPUT_SOURCE_REPORT.md),
 [facts](../docs/upgrades/q121-16-5/actual_output_source_result.json) and
 [host cleanup](../docs/maintenance/Q121_16_5_ACTUAL_OUTPUT_SOURCE_CLEANUP.md).
@@ -43735,7 +43747,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
 | [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | CLOSED_BOUNDED_CURRENT_CAPABILITY_WITH_OWNER_ACCEPTED_LIMITS / NOT_FULL_GUIDE_PASS / 16.6_AND_16.8_DEPENDENCIES_RETAINED |
-| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | I01_22_I03_58_PURE_PASS / CLOSED_WIRE_DTYPE_FAIL_RETAINED / 250_NOT_RUN / SOURCE_OUTPUT_HELD |
+| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | DTYPE_35_AND_SIX_GETTER_CLASSES_PASS / PURE_167_PASS_COMMIT_FIXTURE_FAIL_RETAINED / 207_NOT_RUN / SOURCE_OUTPUT_HELD |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
 | [Q121-16.8](#q121-16-8) |16-W01..W06 | Final-source artifacts, applicable coverage, separately authorized remote gate and handoff | PROPOSED_NOT_STARTED |
@@ -46093,7 +46105,23 @@ admission precedes finance; no full-phase PASS or16.5/CI/publication activation.
 <a id="q121-16-5"></a>
 #### Phase Q121-16.5 - Observed Liquidity, Parent/Package Coverage And Calibratable Costs
 
-**Current source/pure result (12 November2026):**
+**Current dtype successor result (12 November2026):**
+[Report](../docs/upgrades/q121-16-5/ACTUAL_OUTPUT_DTYPE_SUCCESSOR_REPORT.md),
+[facts](../docs/upgrades/q121-16-5/actual_output_dtype_successor_result.json),
+[registration](../docs/upgrades/q121-16-5/ACTUAL_OUTPUT_DTYPE_SUCCESSOR_REGISTRATION.md)
+and [cleanup](../docs/maintenance/Q121_16_5_ACTUAL_OUTPUT_DTYPE_SUCCESSOR_CLEANUP.md).
+One closed dtype boundary, seven names/canonical spellings; no cast/roster/
+production/Rust/accounting change. Collect375PASS;167primary/7subtestsPASS,
+1read-only COMMIT fixtureFAIL,207NOT_RUN; architectureNOT_RUN.35dtype and six
+synthetic getter-class witnessesPASS. Eight new harness casesNOT_RUN, not
+covered by static review alone. First failure stops, no source/test retry.
+Hostcleanup157PIDs/1208source pins/0busyPASS;450560logical bytes removed,
+observedfree+819200B. Old evidence authenticates, costs carried70.608864/600s
+upperdebit. Six actual cases/outputHELD; phaseOPEN, no native/decode/16.6.
+[Narrow fixture successor](../docs/upgrades/q121-16-5/ACTUAL_COMMIT_FIXTURE_SUCCESSOR_PROPOSAL.md)
+needs approval; no publication or later phase activation.
+
+**Previous source/pure result (12 November2026):**
 [Report](../docs/upgrades/q121-16-5/ACTUAL_OUTPUT_SOURCE_REPORT.md),
 [facts](../docs/upgrades/q121-16-5/actual_output_source_result.json) and
 [cleanup](../docs/maintenance/Q121_16_5_ACTUAL_OUTPUT_SOURCE_CLEANUP.md).
@@ -46393,6 +46421,24 @@ firm RFQ/native-spread or venue PM needs its own evidence, not an alias of this 
 actual source windows, model parameters, uncertainty, source/native pins and cleanup.
 **Commit Boundary / Rollback:** separate policy correctness fixes from any
 approved calibration/performance change; retain explicit model/profile versions.
+
+**Dtype Successor Journal (12 November2026, Asia/Saigon):**
+- Owner approves only dtype representation normalization and fresh pure/
+  architecture/cleanup successor; oldFAILs and costs retained. Explicit seven-
+  name mapping changes declarations, not array bytes/dtype or accounting.
+- Static reviewer catches predecessor authentication and terminal resource-
+  receipt gaps before sealing; both receive narrow harness fixes. Reviewer
+  closes; eight pure tests registered, NOT_RUN at the later fail-stop.
+- Authenticate old evidence against committed facts/exit hashes; seal1208pins
+  with unchanged roster/production/Rust. Collect375PASS; full test attempt
+  stops at167primary/7subtestsPASS,1read-only COMMIT fixtureFAIL,207NOT_RUN.
+  All35dtype cases and six synthetic getter classesPASS; no native proof claim.
+- No source/test edits or retry after failure, architectureNOT_RUN. Host
+  cleanup157PIDs/1208pins/11currentfilesPASS, old evidence/stat custody intact;
+  remove only synthetic scratch450560B, observedfree+819200B, scratch0.
+  Upperdebit70.608864/600s includes34.467906s prior uppercost and30s new
+  cleanup/metadata allowance. Proposal is test-only fixture replacement, not
+  writer weakening; all six actual cases/output remainHELD, no16.6/CI/release.
 
 **I01-I04 Source/Pure Journal (12 November2026, Asia/Saigon):**
 - Owner approves source/pure work only. Three disjoint delegates complete FX

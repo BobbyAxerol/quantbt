@@ -1,6 +1,16 @@
 # Build And Test Cleanup
 
-Latest Q121-16.5 I01-I04 source/pure exit:
+Latest Q121-16.5 dtype successor exit:
+[Host cleanup](maintenance/Q121_16_5_ACTUAL_OUTPUT_DTYPE_SUCCESSOR_CLEANUP.md)
+checks157PIDs/1,208source pins/11current evidence files,0busy/mismatch; old lane
+hashes and historical stats reconcile. Removes only registered synthetic
+scratch450,560logical bytes/observedfree+819,200B; scratch0. Collect375PASS;
+167primary/7subtestsPASS,1read-only COMMIT fixtureFAIL,207NOT_RUN. Dtype cases
+and six synthetic getter classesPASS; architectureNOT_RUN, no retry. AllFAILs/
+source/artifacts/data/envs preserved;70.608864/600s conservative upper debit
+carries34.467906s, no reset. Six cases/outputHELD; phaseOPEN, no16.6/native/decode.
+
+Previous Q121-16.5 I01-I04 source/pure exit:
 [Host cleanup](maintenance/Q121_16_5_ACTUAL_OUTPUT_SOURCE_CLEANUP.md) checks157PIDs,
 1,205source pins and11current evidence files,0busy/mismatch. Only registered
 empty scratch removed,0logical bytes/observedfree+4,096B; scratch0. Collect332

@@ -54,6 +54,57 @@ def test_closed_actual_source_roster_is_complete_and_source_bound():
     assert wire_bounds(incomplete)["status"] == "HOLD_OUTPUT_BOUND"
 
 
+@pytest.mark.parametrize("named,canonical", [
+    ("bool", "|b1"), ("int8", "|i1"), ("uint8", "|u1"), ("uint32", "<u4"),
+    ("uint64", "<u8"), ("int64", "<i8"), ("float64", "<f8"),
+])
+def test_named_dtype_normalizes_layout_identity_without_casting(named, canonical):
+    from tools.q121_runtime.limited165.wire_schema import fingerprint
+    node = Layout("array", dtype=named, shape=(2,))
+    exact = Layout("array", dtype=canonical, shape=(2,))
+    assert node == exact and node.dtype == canonical and fingerprint(node) == fingerprint(exact)
+    contract, canonical_contract = plan(dtype=named), plan(dtype=canonical)
+    assert contract.identity == canonical_contract.identity
+    assert contract.preflight() == canonical_contract.preflight()
+    raw = bytes([255] * (2 * np.dtype(canonical).itemsize))
+    data = np.frombuffer(raw, dtype=canonical)
+    before = (data.dtype, data.shape, data.strides, data.flags.writeable, data.tobytes())
+    value = NS(native=NS(counts=data, status="COMPLETE"), metadata={"label": "same"}, observation_history=None)
+    capture = ClosedCapture(contract, proof_kind="synthetic_test")
+    _, arrays, complete = capture.capture(value)
+    actual = next(iter(arrays.values()))
+    assert complete and actual.dtype.str == canonical and actual.tobytes() == raw
+    assert (data.dtype, data.shape, data.strides, data.flags.writeable, data.tobytes()) == before
+    assert not actual.flags.writeable and not np.shares_memory(data, actual)
+
+
+@pytest.mark.parametrize("dtype", [
+    ">u4", ">u8", ">i8", ">f8", "=i8", "i8", "int32", "float32", "object", "O", "S8", "U8",
+    "datetime64[ns]", "complex128", "bool_", "<i1", None, 8, [], {"names": ["x"], "formats": ["i8"]},
+    np.dtype("int64"), np.dtype([("x", "int64")]),
+])
+def test_dtype_boundary_rejects_unregistered_declarations(dtype):
+    with pytest.raises(ValueError, match="primitive dtype"):
+        Layout("array", dtype=dtype, shape=(2,))
+
+
+@pytest.mark.parametrize("dtype", [">i8", "uint64", "float64", "object", [("x", "int64")]])
+def test_named_layout_rejects_runtime_dtype_instead_of_casting(dtype):
+    data = np.zeros(2, dtype=dtype)
+    before = (data.dtype, data.shape, data.strides, data.flags.writeable, data.tobytes())
+    value = NS(native=NS(counts=data, status="COMPLETE"), metadata={"label": "same"}, observation_history=None)
+    with pytest.raises(ValueError, match="array dtype/upper shape"):
+        ClosedCapture(plan(dtype="int64"), proof_kind="synthetic_test").capture(value)
+    assert (data.dtype, data.shape, data.strides, data.flags.writeable, data.tobytes()) == before
+
+
+def test_roster_still_rejects_wrong_primitive_even_when_named_dtype_is_valid():
+    spec = roster()["classes"]["AlgorithmExecutionCore"]
+    name = next(n for n, info in spec["getters"].items() if info["dtype"] == "uint64")
+    with pytest.raises(ValueError, match="getter dtype"):
+        native_layout("AlgorithmExecutionCore", {name: Layout("array", dtype="int64", shape=(0,))})
+
+
 def full_fixture(class_name):
     spec = roster()["classes"][class_name]
     fields, values, calls = {}, {}, []
