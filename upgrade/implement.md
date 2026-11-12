@@ -2,7 +2,27 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Current result - Q121-16.5 Rust/build PASS, public collection FAIL retained:**
+**Current result - Q121-16.5 collect PASS, public23PASS/owner captureFAIL:**
+[Report](../docs/upgrades/q121-16-5/FX_PUBLIC_SUCCESSOR_REPORT.md),
+[facts](../docs/upgrades/q121-16-5/fx_public_successor_result.json) and
+[cleanup](../docs/maintenance/Q121_16_5_FX_PUBLIC_SUCCESSOR_CLEANUP.md).
+43pure/native-denied collect43/fresh exact-wheel identityPASS; no Rust rebuild.
+23public casesPASS;24thattempt creates a financial owner handle but generic
+encoder touches a forbidden legacy getter and fails before owner assertions.
+19package cases/regressionNOT_RUN.24attemptsconsumed, no retry or production
+fix;145hostPIDs/1485pinscleanupPASS. Preserve23passed packets and bothFAILs;
+opaque-owner capture successor proposed separately. Six source cases/output
+boundsHELD, phaseOPEN; no pilot/decode/16.6/CI/push/release.
+
+**Previous approval - Q121-16.5 narrow public collection successor:**
+[Registration](../docs/upgrades/q121-16-5/FX_PUBLIC_SUCCESSOR_REGISTRATION.md)
+implements owner-approved import repair -> native-denied collect43 -> fresh
+exact-wheel staging -> public/regression -> cleanup. Keep old FAIL and carry
+392.721217s in the same1800sledger, one worker/RSS2GiB/scratch512MiB/diskreserve
+5GiB. No Rust rebuild/retest or changed financial input/expected amount. New
+failure stops; pilot/decode/16.6/CI/push/release remain outside scope.
+
+**Previous result - Q121-16.5 Rust/build PASS, public collection FAIL retained:**
 [Report](../docs/upgrades/q121-16-5/FX_NATIVE_QUALIFICATION_REPORT.md),
 [facts](../docs/upgrades/q121-16-5/fx_native_qualification_result.json) and
 [cleanup](../docs/maintenance/Q121_16_5_FX_NATIVE_QUALIFICATION_CLEANUP.md).
@@ -43625,7 +43645,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
 | [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | CLOSED_BOUNDED_CURRENT_CAPABILITY_WITH_OWNER_ACCEPTED_LIMITS / NOT_FULL_GUIDE_PASS / 16.6_AND_16.8_DEPENDENCIES_RETAINED |
-| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | RUST_BUILD_IDENTITY_PASS / PUBLIC_COLLECTION_FAIL_RETAINED / HOST_CLEANUP_PASS / SIX_SOURCE_CASES_HELD |
+| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | COLLECT_PASS / PUBLIC23PASS_OWNER_CAPTURE_FAIL_RETAINED / HOST_CLEANUP_PASS / SIX_SOURCE_CASES_HELD |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
 | [Q121-16.8](#q121-16-8) |16-W01..W06 | Final-source artifacts, applicable coverage, separately authorized remote gate and handoff | PROPOSED_NOT_STARTED |
@@ -45983,7 +46003,22 @@ admission precedes finance; no full-phase PASS or16.5/CI/publication activation.
 <a id="q121-16-5"></a>
 #### Phase Q121-16.5 - Observed Liquidity, Parent/Package Coverage And Calibratable Costs
 
-**Current execution result:**
+**Current successor result:**
+[Report](../docs/upgrades/q121-16-5/FX_PUBLIC_SUCCESSOR_REPORT.md) and
+[facts](../docs/upgrades/q121-16-5/fx_public_successor_result.json):43pure/
+collect43/loaded exact-wheelPASS,23publicPASS then owner captureFAIL.24calls
+attempted including expected rejects; owner terminal output missing,19package
+cases/broad regression not run. No retry/production fix. HostcleanupPASS;
+23certified packets preserved, six source cases/outputHELD, phaseOPEN.
+
+**Previous approved narrow successor:**
+[Registration](../docs/upgrades/q121-16-5/FX_PUBLIC_SUCCESSOR_REGISTRATION.md):
+fix test import, add native-denied43-case collection before fresh exact-wheel
+public/regression. Old collectionFAIL and its costs remain; new source/argv/
+paths sealed, no Rust build/retest or financial/scientific change. Six source
+cases/output boundsHELD; phaseOPEN, no pilot/decode or16.6/CI/push/release.
+
+**Previous execution result:**
 [Report](../docs/upgrades/q121-16-5/FX_NATIVE_QUALIFICATION_REPORT.md) and
 [facts](../docs/upgrades/q121-16-5/fx_native_qualification_result.json):
 42pure/580engine/82dependent PASS; all16FXfunctions included once. Fresh build
@@ -46096,7 +46131,7 @@ The failed decode and wrapper failures remain unchanged; exact-text recovery
 and raw-prefix byte comparison do not create replay admission. Charged
 decompression 1,765,380,253 bytes <2 GiB; original 224 MiB download, 512 MiB
 raw+scratch, 32 MiB evidence and clock/resource caps remain unchanged.
-**Status:** RUST_BUILD_IDENTITY_PASS / PUBLIC_COLLECTION_FAIL_RETAINED / HOST_CLEANUP_PASS / SIX_SOURCE_CASES_HELD.
+**Status:** COLLECT_PASS / PUBLIC23PASS_OWNER_CAPTURE_FAIL_RETAINED / HOST_CLEANUP_PASS / SIX_SOURCE_CASES_HELD.
 **Previous completed successor:** owner-approved
 [source/trace admission](../docs/upgrades/q121-16-5/SOURCE_TRACE_ADMISSION.md);
 bounded7GET/130,018bytes resolve official parameter/module schema and actual
@@ -46179,6 +46214,30 @@ firm RFQ/native-spread or venue PM needs its own evidence, not an alias of this 
 actual source windows, model parameters, uncertainty, source/native pins and cleanup.
 **Commit Boundary / Rollback:** separate policy correctness fixes from any
 approved calibration/performance change; retain explicit model/profile versions.
+
+**Public Collection Successor Journal (12 November2026, Asia/Saigon):**
+- Seal1375inputs, original1164pins/production+Rust file sets unchanged. Verify
+  published old evidence and costs, not arbitrary current-byte rebaselining.
+  Test import is the only financial-test byte change.43pure/collect43PASS,
+  0native import/account duringcollection; exact retained wheel re-staged and
+  loaded identityPASS. No Cargo/Rust test/build or financial/scientific change.
+- Public23casesPASS:6returned financial results,17expected raised/partial
+  controls.24thattempt returns financial owner handle, then generic encoder
+  reads forbidden legacy getter and fails; no terminal output/owner assertions.
+  19package cases/regressionNOT_RUN; no retry or automatic repair. All packets,
+  partials/intent/log/JUnit and source identities retained, not promotedPASS.
+- Hostcleanup145PIDs/1485protected files/0busy/mismatchPASS, onlytwo scratch
+  roots removed, observedfree+6610944B. Operationalledger406.766287s carries
+  previous392.721217s; metadata/finalstatic charged in facts, no reset. No
+  pilot/decode/16.6. [Opaque capture proposal](../docs/upgrades/q121-16-5/FX_OWNER_CAPTURE_SUCCESSOR_PROPOSAL.md)
+  needs approval; aim to reuse23PASS and execute only1owner+19package cases.
+- Owner approves the narrow successor. Fix only package fixture import; no
+  expected amount, input, timing, risk, fee, production or Rust code change.
+  Add explicitfx-public-v2 context and native-denied collect-only gate; retain
+  old context/FAIL/receipt and recorded source versions underd6ef516.
+- New import/pytest roots only,512MiBaggregate; same1800sbudget carries prior
+  392.721217s. Reuse exact successful wheel/source pins, fresh staging required.
+  No build, Cargo, market pilot, retained decode or subsequent-phase grant.
 
 **Native Execution Journal (12 November2026, Asia/Saigon):**
 - Sealed1374inputs/all1164preceding sources unchanged.42pure/580engine/82crate

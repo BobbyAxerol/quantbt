@@ -1,6 +1,15 @@
 # Build And Test Cleanup
 
-Latest Q121-16.5 native qualification operational exit:
+Latest Q121-16.5 public successor operational exit:
+[Host cleanup](maintenance/Q121_16_5_FX_PUBLIC_SUCCESSOR_CLEANUP.md) checks
+145PIDs/1485protected files,0busy/mismatch; removes only two registered import/
+pytest scratch roots, observedfree+6610944B. Retains23publicPASS packets and
+owner captureFAIL/incomplete intent, oldFAILs, exact wheel and all data/envs.
+Collect43and fresh identityPASS; package/regression unqualified, no retry or
+Rust rebuild. Scratch0; budget carries previous392.721217s, no reset. Cleanup
+does not promote missing public claims or source cases/full-output bounds.
+
+Previous Q121-16.5 native qualification operational exit:
 [Host cleanup](maintenance/Q121_16_5_FX_NATIVE_QUALIFICATION_CLEANUP.md) checks
 147PIDs/1418protected files,0busy/mismatch; removes only the three registered
 scratch roots, observedfree+1974108160B. Fresh wheel/build/loaded identity and

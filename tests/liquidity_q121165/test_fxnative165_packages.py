@@ -15,7 +15,7 @@ from quantbt import QuantBTEndpoint
 from quantbt.core.financial_transport import FinancialExecutionRequestV1
 from tools.q121_runtime.fxnative165.capture import invoke, snapshot
 
-from .fxnative165_package_fixtures import (
+from fxnative165_package_fixtures import (
     cross_numeraire, direct_share_tombstone, positive_then_revoke,
     restore_before_old_missing, scheduling_rollback, unchanged_restore,
 )

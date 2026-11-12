@@ -32,10 +32,10 @@ def identity():
     loaded = [Path(m.__file__).resolve() for n, m in sys.modules.items()
               if n.startswith("_quantbt_native") and getattr(m, "__file__", None)
               and any(m.__file__.endswith(s) for s in importlib.machinery.EXTENSION_SUFFIXES)]
-    if len(loaded) != 1 or not loaded[0].is_relative_to(C.roots[1]):
+    if len(loaded) != 1 or not loaded[0].is_relative_to(C.target):
         raise ValueError("one exact staged extension required")
     extension = loaded[0]
-    if digest(extension) != candidate["files"].get(str(extension.relative_to(C.roots[1]))):
+    if digest(extension) != candidate["files"].get(str(extension.relative_to(C.target))):
         raise ValueError("loaded extension hash mismatch")
     descriptor = native.q121_boundary_descriptor()
     if (quantbt.__version__ != "1.2.1" or native.__version__ != "0.4.4"
@@ -48,7 +48,7 @@ def identity():
 
 
 def install_read_guard():
-    allowed = (C.lane, C.roots[1], C.roots[2])
+    allowed = (C.lane, C.target, C.pytest_root)
     def guard(event, args):
         if event.startswith(("socket.", "http.client.")):
             raise RuntimeError("network is not admitted")
@@ -72,23 +72,27 @@ def main():
     import pytest
     class Capture:
         def __init__(self):
-            self.roster, self.reports = [], []
+            self.roster, self.reports, self.collection = [], [], []
         def pytest_collection_modifyitems(self, items):
             self.roster = [item.nodeid for item in items]
             save(C.lane / "commands" / suite / "collected.json", self.roster)
         def pytest_runtest_logreport(self, report):
             self.reports.append(dict(nodeid=report.nodeid, when=report.when, outcome=report.outcome))
+        def pytest_collectreport(self, report):
+            if report.failed:
+                self.collection.append(dict(nodeid=report.nodeid, error=str(report.longrepr)))
     capture = Capture()
     targets = ["tests/liquidity_q121165/test_fxnative165_public.py",
                "tests/liquidity_q121165/test_fxnative165_packages.py"] if suite == "fx" else list(REGRESSION)
     code = int(pytest.main(["-q", "-o", "addopts=", "-p", "no:cacheprovider", "-x",
-        "--basetemp", str(C.roots[2] / suite), "--junitxml", str(C.lane / "commands" / suite / "junit.xml"), *targets],
+        "--basetemp", str(C.pytest_root / suite), "--junitxml", str(C.lane / "commands" / suite / "junit.xml"), *targets],
         plugins=[capture]))
     bad = [r for r in capture.reports if r["outcome"] != "passed"]
     save(C.lane / "commands" / suite / "test-results.json", dict(exit_code=code, roster=capture.roster,
-        reports=capture.reports, nonpass=bad, legacy_account_call_count="NOT_INSTRUMENTED" if suite == "regression" else None,
+        reports=capture.reports, nonpass=bad, collection_errors=capture.collection,
+        legacy_account_call_count="NOT_INSTRUMENTED" if suite == "regression" else None,
         new_call_attempts=len(list((C.lane / "synthetic-calls").glob("call-*-intent.json")))))
-    return code or int(bool(bad))
+    return code or int(bool(bad) or bool(capture.collection))
 
 
 if __name__ == "__main__":

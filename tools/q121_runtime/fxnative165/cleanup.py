@@ -58,7 +58,8 @@ def main():
         charged = spent(permit_failure=True)
         preparation = json.loads((C.lane / "seal.json").read_text())["preparation_charge_seconds"]
         seconds = time.monotonic() - start
-        total = charged + preparation + seconds
+        prior = json.loads((C.lane / "seal.json").read_text()).get("predecessor_charge_seconds", 0)
+        total = prior + charged + preparation + seconds
         row = dict(status="PASS" if error is None and total <= 1800 else "FAIL_RETAINED",
             scope="OPERATIONAL_ONLY_NOT_NATIVE_OR_MARKET_PASS", error=error,
             host_pids_checked=pids, busy_owners=busy, protected_files=len(protected), protected_mismatches=mismatch,

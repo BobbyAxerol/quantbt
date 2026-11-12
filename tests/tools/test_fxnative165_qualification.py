@@ -25,7 +25,8 @@ def test_context_has_only_owner_approved_paths_and_is_immutable():
         context.Context("carry-price-fee-v1")
 
 
-def test_roster_has_no_arbitrary_shell_or_retry():
+def test_roster_has_no_arbitrary_shell_or_retry(monkeypatch):
+    monkeypatch.setattr(run, "C", context.Context("fx-v1"))
     with pytest.raises(ValueError, match="unregistered"):
         run.command("cargo test online")
     for name in ("rust-engine", "rust-dependents"):
@@ -42,7 +43,7 @@ def test_child_environment_scrubs_conflicting_context_and_keeps_one_thread(monke
         monkeypatch.setenv(key, "untrusted")
     monkeypatch.setenv("RUSTFLAGS", "--cfg profiling")
     env = run.environment("pure")
-    assert env[context.ENV] == "fx-v1"
+    assert env[context.ENV] == context.CONTEXT.key
     for key in ("CARGO_BUILD_JOBS", "RUST_TEST_THREADS", "OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMBA_NUM_THREADS"):
         assert env[key] == "1"
     assert env["RUSTFLAGS"] == env["CARGO_ENCODED_RUSTFLAGS"] == env["RUSTDOCFLAGS"] == ""
@@ -70,6 +71,7 @@ def test_nonterminal_intent_is_not_a_fresh_budget(tmp_path):
 def test_bad_source_seal_prevents_launch(tmp_path, monkeypatch):
     class Context:
         lane = tmp_path
+        order = context.Context("fx-v1").order
     monkeypatch.setattr(run, "C", Context())
     put(tmp_path / "seal.json", {"pins": {"original": "sha"}})
     monkeypatch.setattr(run, "source_pins", lambda: {"changed": "sha"})
@@ -80,6 +82,7 @@ def test_bad_source_seal_prevents_launch(tmp_path, monkeypatch):
 def test_predecessor_must_pass(tmp_path, monkeypatch):
     class Context:
         lane = tmp_path
+        order = context.Context("fx-v1").order
     monkeypatch.setattr(run, "C", Context())
     with pytest.raises(ValueError, match="predecessor"):
         run.predecessors("rust-engine")
@@ -129,3 +132,16 @@ def test_capture_cannot_redirect_counter_to_a_new_absolute_path(tmp_path, monkey
     monkeypatch.setenv("Q121_FX_CAPTURE_ROOT", str(tmp_path))
     with pytest.raises(ValueError, match="explicit immutable"):
         capture.directory()
+
+
+def test_successor_context_cannot_launch_rust_or_build(monkeypatch):
+    c = context.Context("fx-public-v2")
+    monkeypatch.setattr(run, "C", c)
+    assert c.target != context.Context("fx-v1").target
+    assert c.wheels == context.Context("fx-v1").wheels
+    assert c.scratch_cap == 512 * 1024**2 and len(c.roots) == 2
+    assert c.order == ("pure", "collect", "stage", "identity", "fx", "regression", "architecture")
+    assert run.command("collect")[-1] == "tools.q121_runtime.fxnative165.collect"
+    for name in ("native-build", "rust-engine", "rust-dependents"):
+        with pytest.raises(ValueError, match="unregistered"):
+            run.command(name)

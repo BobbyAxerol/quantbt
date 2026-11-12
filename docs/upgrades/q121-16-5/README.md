@@ -1,6 +1,17 @@
 # Q121-16.5 Current Evidence
 
-**Current execution, public qualification FAIL retained:**
+**Current successor: collect PASS, public23PASS then owner captureFAIL:**
+[Report](FX_PUBLIC_SUCCESSOR_REPORT.md), [facts](fx_public_successor_result.json)
+and [cleanup](../../maintenance/Q121_16_5_FX_PUBLIC_SUCCESSOR_CLEANUP.md).
+Import repaired, native-denied collect43PASS, pure43PASS, fresh exact-wheel
+staging/identityPASS without Rust rebuild.23public casesPASS; owner constructor
+returns a handle but generic capture touches a forbidden legacy getter. Its
+assertions/terminal output and19package cases remain unqualified;24attempts,
+no retry/regression. Hostcleanup145PIDs/1485pinsPASS. OldFAILs and23passed
+packets retained. Narrow opaque capture successor requires approval; source
+cases/output boundsHELD, phaseOPEN, no16.6/CI/push/release.
+
+**Previous execution, public qualification FAIL retained:**
 [Native report](FX_NATIVE_QUALIFICATION_REPORT.md),
 [facts](fx_native_qualification_result.json) and
 [host cleanup](../../maintenance/Q121_16_5_FX_NATIVE_QUALIFICATION_CLEANUP.md).

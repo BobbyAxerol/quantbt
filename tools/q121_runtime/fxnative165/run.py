@@ -17,7 +17,7 @@ def command(name):
     rust = ["cargo", "test", "--offline", "--locked", "--manifest-path", "rust/Cargo.toml"]
     table = {
         "pure": [PYTHON, "-B", "-m", "pytest", "-q", "-o", "addopts=", "-p", "no:cacheprovider",
-            "--basetemp", str(C.roots[2] / "pure"), "--junitxml", str(C.lane / "commands/pure/junit.xml"),
+            "--basetemp", str(C.pytest_root / "pure"), "--junitxml", str(C.lane / "commands/pure/junit.xml"),
             "tests/tools/test_fxnative165_qualification.py", "tests/contracts/test_q121_runtime_owner.py",
             "tests/tools/test_dust164_qualification.py"],
         "rust-engine": [*rust, "-p", "quantbt-engine", "--", "--test-threads=1"],
@@ -27,11 +27,12 @@ def command(name):
             "--manifest-path", "rust/native_event/Cargo.toml", "--interpreter", PYTHON,
             "--out", str(C.wheels.relative_to(ROOT))],
         "stage": [PYTHON, "-B", "-m", "tools.q121_runtime.fxnative165.candidate"],
+        "collect": [PYTHON, "-B", "-m", "tools.q121_runtime.fxnative165.collect"],
         **{name: [PYTHON, "-B", "-m", "tools.q121_runtime.fxnative165.consumer", name]
            for name in ("identity", "fx", "regression")},
         "architecture": [PYTHON, "-B", "tools/check_module_architecture.py"],
     }
-    if name not in table:
+    if name not in table or name not in C.order:
         raise ValueError("unregistered qualification command")
     return table[name]
 
@@ -55,18 +56,21 @@ def environment(name):
            and k not in {"PYTHONPATH", "PYTHONHOME"}}
     env.update(PYTHONPATH=str(ROOT / "src") + os.pathsep + str(ROOT), PYTHONNOUSERSITE="1",
         PYTHONDONTWRITEBYTECODE="1", PYTEST_DISABLE_PLUGIN_AUTOLOAD="1", CARGO_BUILD_JOBS="1",
-        CARGO_TARGET_DIR=str(C.roots[0]), CARGO_INCREMENTAL="0", CARGO_NET_OFFLINE="true",
+        CARGO_INCREMENTAL="0", CARGO_NET_OFFLINE="true",
         PYO3_PYTHON=PYTHON, RUST_TEST_THREADS="1", RUSTFLAGS="", CARGO_ENCODED_RUSTFLAGS="",
         RUSTDOCFLAGS="", OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1",
-        NUMBA_NUM_THREADS="1", NUMEXPR_NUM_THREADS="1", TMPDIR=str(C.roots[2]),
-        NUMBA_CACHE_DIR=str(C.roots[2] / "numba"), MPLCONFIGDIR=str(C.roots[2] / "matplotlib"),
-        HYPOTHESIS_STORAGE_DIRECTORY=str(C.roots[2] / "hypothesis"))
+        NUMBA_NUM_THREADS="1", NUMEXPR_NUM_THREADS="1", TMPDIR=str(C.pytest_root),
+        NUMBA_CACHE_DIR=str(C.pytest_root / "numba"), MPLCONFIGDIR=str(C.pytest_root / "matplotlib"),
+        HYPOTHESIS_STORAGE_DIRECTORY=str(C.pytest_root / "hypothesis"))
+    if C.key == "fx-v1":
+        env["CARGO_TARGET_DIR"] = str(C.roots[0])
     env[ENV] = C.key
     if name in {"identity", "fx", "regression"}:
         from .candidate import verify
         candidate = verify()
-        env.update(PYTHONPATH=str(C.roots[1]) + os.pathsep + env["PYTHONPATH"],
+        env.update(PYTHONPATH=str(C.target) + os.pathsep + env["PYTHONPATH"],
             Q121_FX_CAPTURE_ROOT=str(C.lane / "synthetic-calls"),
+            Q121_OBSERVATION_V2_NATIVE_ROOT=str(C.target),
             QUANTBT_REPAIR_NATIVE_SHA256=next(v for k, v in candidate["files"].items() if k.endswith(".so")))
     return env
 
@@ -75,11 +79,14 @@ def verify_seal():
     seal = json.loads((C.lane / "seal.json").read_text())
     if seal["pins"] != source_pins():
         raise ValueError("qualification source/roster changed after seal")
+    for name, expected in seal.get("predecessor_pins", {}).items():
+        if q.digest(ROOT / name) != expected:
+            raise ValueError("predecessor evidence/artifact changed: " + name)
     return seal
 
 
 def predecessors(name):
-    order = ("pure", "rust-engine", "rust-dependents", "native-build", "stage", "identity", "fx", "regression", "architecture")
+    order = C.order
     if name not in order:
         raise ValueError("unregistered command")
     for prior in order[:order.index(name)]:
@@ -95,7 +102,7 @@ def run(name):
                        command=argv, inherit_to_child=True) as owner:
         seal = verify_seal()
         predecessors(name)
-        remaining = 1800 - seal["preparation_charge_seconds"] - spent()
+        remaining = 1800 - seal.get("predecessor_charge_seconds", 0) - seal["preparation_charge_seconds"] - spent()
         if remaining <= 30:
             raise ValueError("no execution budget after cleanup reserve")
         before = resources(entry=True)
@@ -103,7 +110,7 @@ def run(name):
             raise ValueError("build output must be fresh")
         out = C.lane / "commands" / name
         out.mkdir(parents=True, exist_ok=False)
-        C.roots[2].mkdir(parents=True, exist_ok=True)
+        C.pytest_root.mkdir(parents=True, exist_ok=True)
         q.save(out / "rust-pins.json", q.pins(rust_only=True))
         q.save(out / "entry.json", dict(command=argv, seal_sha256=q.digest(C.lane / "seal.json"),
             remaining_seconds=remaining, resources=before))
@@ -146,6 +153,7 @@ def run(name):
                     raise ValueError("new wheel output missing or oversized")
                 outputs = {str(wheels[0].relative_to(ROOT)): q.digest(wheels[0])}
             final = resources()
+            scratch_peak = max(scratch_peak, final["scratch_bytes"])
         except BaseException as error:
             failure = repr(error)
             if child is not None and child.poll() is None:
