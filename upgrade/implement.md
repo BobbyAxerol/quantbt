@@ -2,7 +2,28 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Current result - Q121-16.5 input recovery / exact wheel / two controls PASS; source cold status FAIL retained:**
+**Current result - Q121-16.5 expected-unpriceable cold and all six bounded source scenarios PASS:**
+[Registration](../docs/upgrades/q121-16-5/EXPECTED_UNPRICEABLE_COLD_REGISTRATION.md),
+[report](../docs/upgrades/q121-16-5/EXPECTED_UNPRICEABLE_COLD_REPORT.md),
+[facts](../docs/upgrades/q121-16-5/expected_unpriceable_cold_result.json) and
+[host cleanup](../docs/maintenance/Q121_16_5_EXPECTED_UNPRICEABLE_COLD_CLEANUP.md).
+Owner-approved narrow opt-in keeps COMPLETE-only default and raw status/NAV;
+FX facts join committed trace, actual balances and independent money/source
+checks. 39oracle+27harness=66PASS,0fail/skip; architecturePASS. Saved W0-BASE
+cold accounting/source/depletion/NAV-statusPASS without account replay; original
+FAIL retained. Fresh unchanged exact wheel/identity then5unused pilotsPASS.
+Total8accounts=3prior+5new,6source scenarios/11source fills; oldFX45/64unchanged.
+W0held-base/missingFX has NAVnull; W1validFX and GAPzero-base have valid NAV.
+No fee/risk/tolerance/accounting/core/Rust/endpoint change. Source upper
+515.100676/600s, execution577.677243/2400s; old costs and30s final-custody
+allowance included. Host160PIDs/1251pins/79filesPASS, scratch0;5931008allocatedB
+removed, observedfree+6189056B. Sourceproof6262784B/6MiB, final execution10432512B/
+40MiB, phase62406656B/96MiB (cleanup receipt included). Two windows/one date
+and modeled row-order do not
+clear observed/three-date/algorithm/parent-package/calibration gates. PhaseOPEN;
+no checkpoint decode/network/build/optimizer/16.6/CI/push/release.
+
+**Previous result - Q121-16.5 input recovery / exact wheel / two controls PASS; source cold status FAIL retained:**
 [Static proof](../docs/upgrades/q121-16-5/ACTUAL_CASE_STATIC_PROOF_REPORT.md),
 [preparation failure](../docs/upgrades/q121-16-5/ACTUAL_NATIVE_PREPARATION_REPORT.md),
 [recovery report](../docs/upgrades/q121-16-5/ACTUAL_INPUT_RECOVERY_REPORT.md)
@@ -46199,7 +46220,34 @@ admission precedes finance; no full-phase PASS or16.5/CI/publication activation.
 <a id="q121-16-5"></a>
 #### Phase Q121-16.5 - Observed Liquidity, Parent/Package Coverage And Calibratable Costs
 
-**Current source/native journal (12November2026):**
+**Current Status:** BOUNDED_SOURCE_PILOTS_PASS / HISTORICAL_FAILURES_RETAINED /
+HOST_CLEANUP_PASS / BROADER_PHASE_ACCEPTANCE_OPEN.
+
+**Current expected-unpriceable/source pilot journal (12November2026UTC):**
+[Registration](../docs/upgrades/q121-16-5/EXPECTED_UNPRICEABLE_COLD_REGISTRATION.md),
+[report](../docs/upgrades/q121-16-5/EXPECTED_UNPRICEABLE_COLD_REPORT.md),
+[facts](../docs/upgrades/q121-16-5/expected_unpriceable_cold_result.json) and
+[cleanup](../docs/maintenance/Q121_16_5_EXPECTED_UNPRICEABLE_COLD_CLEANUP.md).
+Narrow research opt-in independently joins all declared FX to committed traces,
+checks actual balances/NAV/masks and retains every money/fee/source/depletion
+assertion; old default COMPLETE-only. 66primary/198report events/architecture
+PASS,0fail/skip. W0-BASE saved packet coldPASS, no rerun or oldFAIL rewrite.
+Fresh same-wheel staging/origin/handshakePASS followed by5unused native pilots
+PASS. Six source cases total11fills; GAPzero-order/zero-fill/valid cash NAV,
+W0heldFXmissing NAVnull, W1validFX NAVverified. K01/K02 priorPASS reused;
+8cumulative accounts, oldFX45/64unchanged. Core/Rust/accounting/fee/risk/tolerance/
+endpoint unchanged. New measured commands219.719427s, peakRSS475303936B,
+no matched speedup claim. Source upper515.100676/600s, execution577.677243/2400s
+retain old costs/seal/cleanup/30s custody allowance; no cap reset. Host160PIDs/
+1251source pins/79filesPASS; removed5931008allocatedB, observedfree+6189056B,
+scratch0. Source6262784/6291456B, final execution10432512/41943040B, phase62406656/
+100663296B (cleanup receipt included). All historical FAILs/packets/source/data/
+wheel/envs intact. Approved
+source-pilot slice complete; three-date/algorithm/parent-package/calibration
+acceptance remains separate and phaseOPEN. No decode/HTTP/build/optimizer/
+16.6/CI/push/release; next step is coverage/disposition review before new grants.
+
+**Previous source/native journal (12November2026):**
 [Static output proof](../docs/upgrades/q121-16-5/ACTUAL_CASE_STATIC_PROOF_REPORT.md),
 [retained preparation timeout](../docs/upgrades/q121-16-5/ACTUAL_NATIVE_PREPARATION_REPORT.md),
 [recovery/native report](../docs/upgrades/q121-16-5/ACTUAL_INPUT_RECOVERY_REPORT.md)
@@ -46560,7 +46608,7 @@ The failed decode and wrapper failures remain unchanged; exact-text recovery
 and raw-prefix byte comparison do not create replay admission. Charged
 decompression 1,765,380,253 bytes <2 GiB; original 224 MiB download, 512 MiB
 raw+scratch, 32 MiB evidence and clock/resource caps remain unchanged.
-**Status:** COLLECT_PASS / PUBLIC23PASS_OWNER_CAPTURE_FAIL_RETAINED / HOST_CLEANUP_PASS / SIX_SOURCE_CASES_HELD.
+**Historical handoff status:** COLLECT_PASS / PUBLIC23PASS_OWNER_CAPTURE_FAIL_RETAINED / HOST_CLEANUP_PASS / SIX_SOURCE_CASES_HELD.
 **Previous completed successor:** owner-approved
 [source/trace admission](../docs/upgrades/q121-16-5/SOURCE_TRACE_ADMISSION.md);
 bounded7GET/130,018bytes resolve official parameter/module schema and actual

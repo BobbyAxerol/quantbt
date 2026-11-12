@@ -1,11 +1,23 @@
 # Q121-16.5 Current Evidence
 
-Latest: [input recovery/native report](ACTUAL_INPUT_RECOVERY_REPORT.md) and
+Latest: [expected-unpriceable/source pilot report](EXPECTED_UNPRICEABLE_COLD_REPORT.md),
+[facts](expected_unpriceable_cold_result.json) and
+[cleanup](../../maintenance/Q121_16_5_EXPECTED_UNPRICEABLE_COLD_CLEANUP.md).
+66new pure tests/architecture, saved W0-BASE cold audit, fresh exact-wheel
+identity and5unused source pilots PASS. Reuse3prior accounts;8cumulative,
+6source cases/11actual source fills. Missing ETH FX keeps W0NAVnull; W1valid
+FX and zero-inventory GAP cases retain valid NAV. OldFAILs remain immutable.
+Scratch0; no source decode/build/HTTP/CI/push/release or16.6. Approved narrow
+scope complete, phaseOPEN: three-date/algorithm/parent-package/calibration
+acceptance is not implied. Source515.100676/600s, execution577.677243/2400s.
+
+Previous: [input recovery/native report](ACTUAL_INPUT_RECOVERY_REPORT.md) and
 [facts](actual_input_recovery_result.json). All8inputs sealed, exact-wheel and
 K01/K02 PASS. W0-BASE full packet is UNPRICEABLE from missing terminal ETH FX;
 the COMPLETE-only cold guard FAIL is retained, not a certified accounting result.
 Five later cases NOT_RUN,3/8new accounts; no rerun.
-[Narrow cold/NAV successor](EXPECTED_UNPRICEABLE_COLD_PROPOSAL.md) awaits approval.
+[Narrow cold/NAV successor](EXPECTED_UNPRICEABLE_COLD_PROPOSAL.md) was approved
+and executed in the latest report; this original FAIL receipt is unchanged.
 CleanupPASS/scratch0; phaseOPEN, no16.6/CI/push/release.
 
 **Current source/pure result: FAIL_RETAINED, no retry:**

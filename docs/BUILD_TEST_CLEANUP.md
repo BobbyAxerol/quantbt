@@ -1,6 +1,19 @@
 # Build And Test Cleanup
 
-Latest Q121-16.5 actual input recovery/native exit:
+Latest Q121-16.5 expected-unpriceable cold/source-pilot exit:
+[Report](upgrades/q121-16-5/EXPECTED_UNPRICEABLE_COLD_REPORT.md),
+[facts](upgrades/q121-16-5/expected_unpriceable_cold_result.json) and
+[host cleanup](maintenance/Q121_16_5_EXPECTED_UNPRICEABLE_COLD_CLEANUP.md).
+66pure/architecture, saved W0cold, freshwheel/identity and5unused pilotsPASS;
+8cumulative accounts,6source scenarios/11source fills. OldFAILs intact, no rerun.
+Host160PIDs/0busy,1251source pins/79current files reconcile. Only registered
+scratch5931008allocatedB removed, observedfree+6189056B, scratch0. Sourceproof
+6262784B/6MiB, final execution10432512B/40MiB, phase62406656B/96MiB (cleanup
+receipt included). Source/execution
+upper515.100676/577.677243s carry old costs; data/packets/wheel/envs preserved.
+PhaseOPEN; no decode/build/HTTP/16.6/CI/push/release. Future native needs fresh stage.
+
+Previous Q121-16.5 actual input recovery/native exit:
 [Report](upgrades/q121-16-5/ACTUAL_INPUT_RECOVERY_REPORT.md),
 [facts](upgrades/q121-16-5/actual_input_recovery_result.json).
 Host154PIDs/0busy,1246effective source pins/108currentfiles reconcile; removes
