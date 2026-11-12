@@ -2,7 +2,28 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Current result - Q121-16.5 G01-G09 request/ingress/oracle/output design reconciled; no execution admitted:**
+**Current result - Q121-16.5 combined source/pure/architecture/cleanup PASS; native output admission still HELD:**
+[Registration](../docs/upgrades/q121-16-5/COMBINED_SOURCE_REGISTRATION.md),
+[report](../docs/upgrades/q121-16-5/COMBINED_SOURCE_REPORT.md),
+[facts](../docs/upgrades/q121-16-5/combined_source_result.json) and
+[host cleanup](../docs/maintenance/Q121_16_5_COMBINED_SOURCE_CLEANUP.md).
+Seven fresh typed input trees D01N/D04-D09 sealed.195purePASS (42builder,
+38oracle component/golden/negative,27combined output,88wire regression),
+0fail/skip; architecturePASS. Complete six-class getter/risk/history/mask/alias/
+partial layouts retained. Research capture fixes public history and absent-object
+masks; initial-risk preflight is not fabricated as a final native risk report.
+No positive complete-account packet conformance claimed; all7certificates HOLD
+on six emitter/scheduler/completion/string/error/writer obligations. Conservative
+wire-domain REJECT is not observed overflow; no caps raised or audit dropped.
+Core/Rust/public endpoints unchanged;0native/account/payload/decode/build/network.
+Host160PIDs/1249pins/1242oldstats/17currentfiles reconcile, scratch0; logical
+1785856B removed, observedfree+2301952B, retained806912B/2MiB. Source upper
+586.694416/900s carries old537.980186s and30s final custody/cleanup allowance;
+this grant48.714230/300s, execution577.677243s unchanged. OldFAILs/receipts intact.
+Next source-bound output closure and positive packet oracle proofs need approval;
+native still separately admitted, phaseOPEN/no16.6/CI/push/release.
+
+**Previous result - Q121-16.5 G01-G09 request/ingress/oracle/output design reconciled; no execution admitted:**
 [Admission](../docs/upgrades/q121-16-5/G_REQUEST_ORACLE_ADMISSION.md),
 [register](../docs/upgrades/q121-16-5/g_request_designs.json),
 [report](../docs/upgrades/q121-16-5/G_REQUEST_DESIGN_REPORT.md),
@@ -43909,7 +43930,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
 | [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | CLOSED_BOUNDED_CURRENT_CAPABILITY_WITH_OWNER_ACCEPTED_LIMITS / NOT_FULL_GUIDE_PASS / 16.6_AND_16.8_DEPENDENCIES_RETAINED |
-| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | READER_571_PLUS_16_SUBTESTS_PROTOCOL_11_ARCHITECTURE_CLEANUP_PASS / REAL_CHECKPOINT_INVENTORY_PASS / NATIVE_APPROVED_BUT_FINITE_COMPLETE_OUTPUT_HELD / PHASE_OPEN |
+| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | COMBINED_SOURCE_195_PURE_ARCHITECTURE_CLEANUP_PASS / COMPLETE_PACKET_ORACLE_NOT_QUALIFIED / COMBINED_OUTPUT_HELD / PHASE_OPEN |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
 | [Q121-16.8](#q121-16-8) |16-W01..W06 | Final-source artifacts, applicable coverage, separately authorized remote gate and handoff | PROPOSED_NOT_STARTED |
@@ -46267,11 +46288,53 @@ admission precedes finance; no full-phase PASS or16.5/CI/publication activation.
 <a id="q121-16-5"></a>
 #### Phase Q121-16.5 - Observed Liquidity, Parent/Package Coverage And Calibratable Costs
 
-**Current Status:** G_REQUEST_DESIGNS_RECONCILED / EXACT_FAILURE_TUPLES_HELD /
+**Current Status:** COMBINED_TYPED_BUILDERS_SOURCE_195_PURE_ARCHITECTURE_CLEANUP_PASS /
+POSITIVE_COMPLETE_PACKET_CONFORMANCE_NOT_QUALIFIED / EXACT_FAILURE_TUPLES_HELD /
 COMBINED_OUTPUT_ADMISSION_HELD / NINE_DIRECT_COMBINED_GAPS_OPEN /
 BOUNDED_SOURCE_PILOTS_PASS / OBSERVED_CALIBRATION_UNPROMOTED / PHASE_OPEN.
 
-**Current G request/admission journal (12November2026UTC):**
+**Current combined-source journal (12 November 2026 UTC):**
+[Registration](../docs/upgrades/q121-16-5/COMBINED_SOURCE_REGISTRATION.md),
+[report](../docs/upgrades/q121-16-5/COMBINED_SOURCE_REPORT.md),
+[facts](../docs/upgrades/q121-16-5/combined_source_result.json),
+[cleanup](../docs/maintenance/Q121_16_5_COMBINED_SOURCE_CLEANUP.md).
+Main integrates two authoring sidecars, closes both before seal and completes
+oracle tests/source review.7canonical typed trees sealed; full identity rejects
+clock/economics/units changes.195PASS/0fail/skip =42builders+38oracle components/
+goldens/negative packet gates+27output+88wire regression. ArchitecturePASS.
+Do not confuse component PASS with positive complete-account packet conformance;
+the latter remains unqualified. Research capture fixes exact public history
+and absent-object mask branches without tolerating missing masks in present
+objects. Oracle preserves absence of final risk report when only initial order
+risk is requested; diagnostics are labeled derived, not native risk output.
+All7request/source-bound output certificates HOLD: fill/report/operation count,
+scheduler fanout, successful observation completion, strings, exception and
+writer budget. Conservative wire-domain REJECTs are not actual overflows or
+authority to trim outputs/raise caps. Exact G01-G03 remain held; D01N variant
+does not replace their literals.0newnative/account/payload/decode/build/network;
+core/Rust/accounting/fee/risk/public endpoints unchanged. Source upper586.694416/
+900s carries537.980186s, adds18.714230s measured gates/seal and30s bounded final
+metadata/custody/cleanup allowance; grant48.714230/300s. Execution577.677243s
+unchanged. Host160PIDs/1249sourcepins/1242oldstats/17currentfiles verify;
+logical1785856B removed, observedfree+2301952B, scratch0/newretained806912B<2MiB,
+phase63213568B<96MiB. OldFAILs, data, wheel and owner dirty plan hunk preserved.
+Next recommendation is source-bound output closure and positive packet oracle
+proof, not native launch; native execution separately approved/admitted.
+Observed/calibration/16.4dispositions unchanged; no16.6/CI/push/release.
+
+**Historical approved combined-source entry (12 November 2026 UTC; gates pending at entry):**
+Owner approves [builders/cold-oracle/full-output source registration](../docs/upgrades/q121-16-5/COMBINED_SOURCE_REGISTRATION.md)
+after55c1fe8. Source cumulative cap600->900s, carry537.9801859859729s unchanged;
+this grant<=300s including custody/cleanup, <=120s/command, one worker/thread,
+RSS512MiB/scratch32MiB/retained2MiB/phase96MiB. Implement research-only typed
+D04-D09/D01N builders, independent cold reconciliation and complete output
+declarations through shared codec. Exact P04-P06 remain held; no false status
+injection, new core capability, native import/account/build/decode/network.
+Reuse old witnesses, not accounts. Seal/collect/pure/architecture/cleanup must
+finish before source completion; first failed gate stops without automatic
+retry. Native execution needs a later exact admission/grant; no16.6/CI/release.
+
+**Previous G request/admission journal (12November2026UTC):**
 [Approved design/admission](../docs/upgrades/q121-16-5/G_REQUEST_ORACLE_ADMISSION.md),
 [register](../docs/upgrades/q121-16-5/g_request_designs.json),
 [report](../docs/upgrades/q121-16-5/G_REQUEST_DESIGN_REPORT.md),

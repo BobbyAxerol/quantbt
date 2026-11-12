@@ -18,7 +18,9 @@ CONTEXT = os.environ.get("Q121165_ACTUAL_CONTEXT", "original")
 if CONTEXT == "original":
     SUCCESSOR, LANE_NAME = None, "actual-output-source-01"
 else:
-    if CONTEXT == "checkpoint-reader-assertion-successor-01":
+    if CONTEXT == "g-combined-source-01":
+        from . import combined165_context as SUCCESSOR
+    elif CONTEXT == "checkpoint-reader-assertion-successor-01":
         from . import checkpoint165_assertion_context as SUCCESSOR
     elif CONTEXT == "checkpoint-reader-source-01":
         from . import checkpoint165_reader_context as SUCCESSOR
@@ -40,6 +42,7 @@ TESTS = tuple("tests/liquidity_q121165/" + name for name in (
     "test_limited_adapter.py", "test_limited_packets.py", "test_fxoutput_ledger.py", "test_fxoutput_bound.py"))
 if SUCCESSOR is not None: TESTS += ("tests/liquidity_q121165/test_actual_dtype_context.py",)
 if SUCCESSOR is not None: TESTS += getattr(SUCCESSOR, "EXTRA_TESTS", ())
+if SUCCESSOR is not None: TESTS = getattr(SUCCESSOR, "TESTS", TESTS)
 
 
 def save(path, value):
@@ -81,7 +84,7 @@ def resources(*, enforce=True):
                        getattr(SUCCESSOR, "PREDECESSORS", (SUCCESSOR.PREDECESSOR,)))
     nonraw = scratch_bytes(PHASE) - scratch_bytes(PHASE / "one-day-source-01/archives") - scratch
     valid = not (d.f_bavail * d.f_frsize < 5 * 1024**3 + 512 * 1024**2 or d.f_favail < 10_000
-            or ram < 512 * 1024**2 or scratch > 64 * 1024**2
+            or ram < 512 * 1024**2 or scratch > getattr(SUCCESSOR, "SCRATCH_BYTES", 64 * 1024**2)
             or retained > getattr(SUCCESSOR, "RETAINED_BYTES", 4 * 1024**2) or nonraw > 96 * 1024**2)
     if enforce and not valid:
         raise RuntimeError("ACTUAL_SOURCE_RESOURCE_GUARD")
@@ -112,7 +115,10 @@ def seal():
     LANE.mkdir()
     entry = dict(schema="quantbt.q121165.actual_source_pure.v1", baseline="60ad403", pins=pins,
         production_pins=len(protected), historical_stat_identities=historical(), tests=TESTS,
-        source_payload_reads=0, native_calls_authorized=0, command_seconds=300, total_seconds=600,
+        source_payload_reads=0, native_calls_authorized=0,
+        command_seconds=getattr(SUCCESSOR, "COMMAND_SECONDS", 300),
+        total_seconds=getattr(SUCCESSOR, "TOTAL_SECONDS", 600),
+        grant_seconds=getattr(SUCCESSOR, "GRANT_SECONDS", 600),
         scratch_inventory=[str(SCRATCH.relative_to(ROOT))], resources=before,
         preparation_seconds=time.monotonic() - start)
     entry.update(successor)
@@ -156,6 +162,8 @@ def worker(action):
             code = code or int(bool(bad))
             result = dict(status="PASS" if not code else "FAIL_RETAINED", cases=len(roster), roster=roster,
                           reports=reports, bad_reports=bad, tests_executed=action == "tests")
+            if action == "tests" and not code and hasattr(SUCCESSOR, "after_tests"):
+                result["preparation"] = SUCCESSOR.after_tests(LANE)
         state = execution.snapshot()
         if any(forbidden_module(n) for n in sys.modules) or io_guard.denied or execution.denied or any(STATE.values()):
             raise ValueError("PURE_BOUNDARY_VIOLATED")
@@ -179,7 +187,10 @@ def run(action):
     if any(r["status"] != "PASS" for r in previous) or (LANE / action).exists(): raise ValueError("FAIL_STOP_NO_RETRY")
     if action != "collect" and not (LANE / "collect/receipt.json").exists(): raise ValueError("COLLECT_FIRST")
     if action == "architecture" and not (LANE / "tests/receipt.json").exists(): raise ValueError("TESTS_FIRST")
-    timeout = min(300, 600 - spent() - 30)
+    charged = spent()
+    new_charge = charged - entry.get("carried_upper_seconds", 0)
+    timeout = min(entry["command_seconds"], entry["total_seconds"] - charged - 30,
+                  entry.get("grant_seconds", entry["total_seconds"]) - new_charge - 30)
     if timeout <= 0: raise ValueError("BUDGET_EXHAUSTED")
     out = LANE / action; out.mkdir()
     SCRATCH.mkdir(exist_ok=True)

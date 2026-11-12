@@ -1,6 +1,20 @@
 # Build And Test Cleanup
 
-Latest Q121-16.5 G request-design metadata-only exit:
+Latest Q121-16.5 combined-source pure exit:
+[Registration](upgrades/q121-16-5/COMBINED_SOURCE_REGISTRATION.md),
+[report](upgrades/q121-16-5/COMBINED_SOURCE_REPORT.md),
+[facts](upgrades/q121-16-5/combined_source_result.json) and
+[host cleanup](maintenance/Q121_16_5_COMBINED_SOURCE_CLEANUP.md).
+195pure/architecturePASS, no account/native/payload/decode/build/network.
+Host160PIDs/1249pins/1242historical stats/17currentfiles reconcile,0busy;
+two authoring sidecars closed. Exact ignored inactive scratch logical1785856B
+removed, observedfree+2301952B; scratch0, newretained806912B/2MiB,
+phase63213568B/96MiB. Data, oldPASS/FAIL, artifacts and environments preserved.
+Source upper586.694416/900s carries all old costs; native debit unchanged.
+Full-output and positive complete-account packet qualification remain held;
+cleanup does not authorize finance/16.6/CI/release.
+
+Previous Q121-16.5 G request-design metadata-only exit:
 [Admission](upgrades/q121-16-5/G_REQUEST_ORACLE_ADMISSION.md),
 [report](upgrades/q121-16-5/G_REQUEST_DESIGN_REPORT.md),
 [facts](upgrades/q121-16-5/g_request_design_result.json) and

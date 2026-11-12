@@ -120,11 +120,14 @@ class ClosedCapture:
         need(plan.preflight()["status"] == "DECLARED_WIRE_DOMAIN_FITS", "unknown/oversized wire domain")
         self.plan, self.proof_kind = plan, proof_kind
         self.arrays, self.paths, self.errors = {}, {}, []
+        self.absent_objects = set()
 
     def value(self, node, value, path="root", depth=0):
         need(depth <= 24 and node.kind != "unknown", "unknown/deep capture field: " + path)
         if value is None:
             need(node.nullable or node.kind == "null", "unexpected null: " + path)
+            if node.kind == "object" and node.nullable:
+                self.absent_objects.add(path)
             return None
         if node.kind == "array":
             need(type(value) is np.ndarray and not np.ma.isMaskedArray(value) and value.dtype.str == node.dtype
@@ -147,6 +150,10 @@ class ClosedCapture:
                 need(names == set(fields), "runtime getter roster changed: " + path)
                 methods = set(roster()["classes"][node.class_name]["methods"])
             else:
+                if path == "history" and type(value).__name__ == "FinancialObservationHistory":
+                    from quantbt.backends.financial_observations import FinancialObservationHistory
+                    need(type(value) is FinancialObservationHistory, "public history class identity")
+                    value = dict(buffers=value.buffers, header=value.header)
                 need(isinstance(value, Mapping) or type(value) is SimpleNamespace, "closed mapping/object")
                 names = set(value) if isinstance(value, Mapping) else set(vars(value))
                 need(names == set(fields), "mapping fields changed: " + path)
@@ -191,6 +198,10 @@ class ClosedCapture:
         root["capture_errors"] = self.value(dict(self.plan.root.fields)["capture_errors"], self.errors, "capture_errors")
         for link in self.plan.masks:
             values, mask = self.paths.get(link.value), self.paths.get(link.mask)
+            if values is None and mask is None and any(
+                    link.value.startswith(parent + ".") and link.mask.startswith(parent + ".")
+                    for parent in self.absent_objects):
+                continue
             need(values is not None and mask is not None and mask.dtype.kind == "b"
                  and values.size == mask.size * link.width, "row mask alignment")
         return root, self.arrays, not self.errors and native is not None

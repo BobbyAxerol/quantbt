@@ -1,6 +1,20 @@
 # Q121-16.5 Current Evidence
 
-Latest: [G01-G09 request/ingress/oracle/output admission](G_REQUEST_ORACLE_ADMISSION.md),
+Latest: [combined source registration](COMBINED_SOURCE_REGISTRATION.md),
+[report](COMBINED_SOURCE_REPORT.md), [facts](combined_source_result.json) and
+[host cleanup](../../maintenance/Q121_16_5_COMBINED_SOURCE_CLEANUP.md).
+Seven typed input trees sealed;195purePASS/0fail/skip and architecturePASS.
+42builder/38oracle component-golden-negative/27output/88wire regression;
+positive complete-account packet conformance is not claimed. Research capture
+history/mask successor and initial-versus-final risk contract reconcile without
+core/Rust/accounting changes. All7full-output certificates remain HOLD on six
+explicit source/writer obligations, not cleared by caller caps or a synthetic
+layout.0native/account/payload/decode/build/network. HostcleanupPASS/scratch0,
+retained806912B<2MiB, sourceupper586.694416/900s, oldcosts/FAILs intact.
+Next source closure/positive packet proofs need approval; native still separate.
+PhaseOPEN, no16.6/CI/push/release.
+
+Previous: [G01-G09 request/ingress/oracle/output admission](G_REQUEST_ORACLE_ADMISSION.md),
 [register](g_request_designs.json), [readback](G_REQUEST_DESIGN_REPORT.md),
 [facts](g_request_design_result.json) and
 [no-scratch exit](../../maintenance/Q121_16_5_G_REQUEST_DESIGN_CLEANUP.md).
