@@ -2,7 +2,31 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Current result - Q121-16.5 expected-unpriceable cold and all six bounded source scenarios PASS:**
+**Current result - Q121-16.5 coverage reconciliation complete; nine direct combined gaps remain:**
+[Admission](../docs/upgrades/q121-16-5/COVERAGE_RECONCILIATION_ADMISSION.md),
+[report](../docs/upgrades/q121-16-5/COVERAGE_RECONCILIATION_REPORT.md),
+[current matrix](../docs/upgrades/q121-16-5/coverage_reconciliation_matrix.json),
+[facts](../docs/upgrades/q121-16-5/coverage_reconciliation_result.json) and
+[no-scratch exit](../docs/maintenance/Q121_16_5_COVERAGE_RECONCILIATION_CLEANUP.md).
+All13original coverage rows/18literal cells/6algorithm families reviewed.
+All16W witnesses have named current qualification matches:7Rust-source and
+9exact-wheel public tests. Reuse9parent obligations; P04-P06/C01-C06 still
+need9direct combined witnesses, not9automatic runs. Existing24cold cases do
+not certify these financial tuples. Historical lifecycle source pin differs
+after approved FX change; matches current build/source evidence, old pin and
+first metadata FAIL retained.1251current source pins/1162historical stats and
+four historical receipt/result pairs reconcile. Source profile remains6scenarios/
+2windows/1date/11generic fills, not per-algorithm100tasks/30fills or strict6window
+ADP-L2. Costs/fees conformance is not empirical queue/impact/latency calibration;
+missing targets stay BLOCKED/unpromoted. Base-fee protection/nested legs remain
+guarded unsupported.0new finance/domain tests/native imports/payload decodes/
+network/build; no scratch/deletion, reviewer closed, runtime/tests unchanged.
+Next G01-G09 request-design/admission and profile scope require approval;
+phaseOPEN, no16.6/CI/push/release. Historical matrices/receipts unchanged.
+Final source upper527.168993/600s includes retained first-check failure and
+metadata/readback charge; execution577.677243/2400s unchanged, no budget reset.
+
+**Previous result - Q121-16.5 expected-unpriceable cold and all six bounded source scenarios PASS:**
 [Registration](../docs/upgrades/q121-16-5/EXPECTED_UNPRICEABLE_COLD_REGISTRATION.md),
 [report](../docs/upgrades/q121-16-5/EXPECTED_UNPRICEABLE_COLD_REPORT.md),
 [facts](../docs/upgrades/q121-16-5/expected_unpriceable_cold_result.json) and
@@ -46220,10 +46244,44 @@ admission precedes finance; no full-phase PASS or16.5/CI/publication activation.
 <a id="q121-16-5"></a>
 #### Phase Q121-16.5 - Observed Liquidity, Parent/Package Coverage And Calibratable Costs
 
-**Current Status:** BOUNDED_SOURCE_PILOTS_PASS / HISTORICAL_FAILURES_RETAINED /
-HOST_CLEANUP_PASS / BROADER_PHASE_ACCEPTANCE_OPEN.
+**Current Status:** COVERAGE_RECONCILED / NINE_DIRECT_COMBINED_GAPS_OPEN /
+BOUNDED_SOURCE_PILOTS_PASS / OBSERVED_CALIBRATION_UNPROMOTED / PHASE_OPEN.
 
-**Current expected-unpriceable/source pilot journal (12November2026UTC):**
+**Current coverage/disposition journal (12November2026UTC):**
+[Approved review](../docs/upgrades/q121-16-5/COVERAGE_RECONCILIATION_ADMISSION.md),
+[report](../docs/upgrades/q121-16-5/COVERAGE_RECONCILIATION_REPORT.md),
+[matrix](../docs/upgrades/q121-16-5/coverage_reconciliation_matrix.json),
+[facts](../docs/upgrades/q121-16-5/coverage_reconciliation_result.json) and
+[no-scratch exit](../docs/maintenance/Q121_16_5_COVERAGE_RECONCILIATION_CLEANUP.md).
+Review completes13original rows,12parent/6composition cells,6algorithm families,
+6registered source windows and7cost/calibration dispositions. Current named
+7Rust-source/9public-wheel witnesses confirm W01-W16 reuse without new tests;
+9parent obligations supported, P04-P06/C01-C06 combined tuples remain NOT_RUN.
+Nine gaps are not9new financial-run grants. Literal and cold PIDs are separate
+registries. Source lifecycle pin drift(old53df.../current2dd853...) frombde7438
+is explicitly reconciled to current build; initial metadata assertion FAIL is
+retained, not converted to PASS. All1251current source pins, current Rust build
+inputs,1162historical stat identities and four old receipt/result pairs verify.
+Latest6source scenarios/11fills on2windows/1date are reused as declared-model
+integration;0new source-panel algorithm tasks, strict ADP-L2 remains0/6,4other
+registered cells not acquired. No inference from generic fills to100/30per-family
+support; no public-trade/suite-loop inflation. Deterministic spread/depth/fee
+arithmetic is not empirical calibration. Queue/impact/actual latency targets and
+venue RFQ/access remain unavailable; current explicit modeled profile retained.
+Base-fee protection and nested algo/package legs remain guarded unsupported;
+full ATM-10/LEG-11 and new combined output bounds still need design/qualification.
+No new finance/domain suites/native imports/restore/decode/network/build/source
+implementation; runtime/tests, old matrices and PASS/FAIL receipts unchanged.
+No scratch/deletion/reclaimed-byte claim, reviewer closed; no16.6/CI/release.
+Source upper527.168993/600s preserves515.100676s prior, failed metadata check
+and final readback allowance; execution577.677243/2400s unchanged. Successor
+metadata below256KiB; no sourceproof/phase cap raise or evidence relocation.
+Next recommendation: seal feasible G01-G09 public request/ingress/oracle/output
+admission, reuse standalone proofs, then seek native grant for only the actual
+missing cases. Base-fee/nesting activation and reduced observed/release scope
+are separate owner decisions; this review does not waive existing guide gates.
+
+**Previous expected-unpriceable/source pilot journal (12November2026UTC):**
 [Registration](../docs/upgrades/q121-16-5/EXPECTED_UNPRICEABLE_COLD_REGISTRATION.md),
 [report](../docs/upgrades/q121-16-5/EXPECTED_UNPRICEABLE_COLD_REPORT.md),
 [facts](../docs/upgrades/q121-16-5/expected_unpriceable_cold_result.json) and

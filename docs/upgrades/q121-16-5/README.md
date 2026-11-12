@@ -1,6 +1,21 @@
 # Q121-16.5 Current Evidence
 
-Latest: [expected-unpriceable/source pilot report](EXPECTED_UNPRICEABLE_COLD_REPORT.md),
+Latest: [parent/package and evidence-axis reconciliation](COVERAGE_RECONCILIATION_REPORT.md),
+[current matrix](coverage_reconciliation_matrix.json),
+[facts](coverage_reconciliation_result.json) and
+[no-scratch exit](../../maintenance/Q121_16_5_COVERAGE_RECONCILIATION_CLEANUP.md).
+All13coverage rows/18literal cells reviewed. All16named witnesses bind current
+qualification:7Rust-source +9public-wheel, reused not rerun. Nine direct combined
+gaps remain(P04-P06/C01-C06);24cold-ingress cases are a different namespace.
+Current six source scenarios/2windows/1date/11generic fills remain bounded PASS,
+not six windows or algorithm-task support. Strict observed/calibration targets
+stay BLOCKED/unpromoted. Base-fee protection/nested legs remain guarded unsupported.
+Historical lifecycle pin drift is reconciled through later FX qualification;
+first metadata assertion FAIL retained, no old pin rewrite.0new accounts/tests/
+native imports/decode/network/build, no scratch/deletion or16.6/CI/release.
+Next request-design/admission work still needs approval; phaseOPEN.
+
+Previous: [expected-unpriceable/source pilot report](EXPECTED_UNPRICEABLE_COLD_REPORT.md),
 [facts](expected_unpriceable_cold_result.json) and
 [cleanup](../../maintenance/Q121_16_5_EXPECTED_UNPRICEABLE_COLD_CLEANUP.md).
 66new pure tests/architecture, saved W0-BASE cold audit, fresh exact-wheel

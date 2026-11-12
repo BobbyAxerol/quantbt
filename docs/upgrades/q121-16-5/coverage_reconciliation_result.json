@@ -1,0 +1,671 @@
+{
+  "algorithm_family_named_matches": 6,
+  "baseline": "43deecc",
+  "budget": {
+    "current_execution_upper_seconds": 577.6772434144054,
+    "current_source_upper_seconds": 527.1689929890565,
+    "execution_bytes_unchanged": 10432512,
+    "final_metadata_and_readback_allowance_seconds": 10,
+    "first_failed_metadata_check_charged_upper_seconds": 1,
+    "new_measured_metadata_seconds": 1.0683169449912384,
+    "new_metadata_checks_seconds": 0.38824121200013906,
+    "new_metadata_final_bytes": 80195,
+    "new_tracked_metadata_bytes_before_final_fact_fields": 77783,
+    "new_tracked_metadata_cap_bytes": 262144,
+    "phase_nonraw_bytes_unchanged": 62406656,
+    "prior_execution_upper_seconds": 577.6772434144054,
+    "prior_source_upper_seconds": 515.1006760440653,
+    "source_proof_bytes_unchanged": 6262784
+  },
+  "calibration_dispositions": 7,
+  "cells": [
+    {
+      "gap": null,
+      "id": "P01",
+      "literal_native_request_replayed": false,
+      "reused_witnesses": [
+        "W01"
+      ],
+      "status": "OBLIGATION_REUSE_CONFIRMED_NOT_LITERAL_REQUEST_REPLAY",
+      "title": "Fill OCO: all ten lots committed to working split TP"
+    },
+    {
+      "gap": null,
+      "id": "P02",
+      "literal_native_request_replayed": false,
+      "reused_witnesses": [
+        "W02"
+      ],
+      "status": "OBLIGATION_REUSE_CONFIRMED_NOT_LITERAL_REQUEST_REPLAY",
+      "title": "Fill OCO partial TP, stop fill, pending cancel late TP and replacement"
+    },
+    {
+      "gap": null,
+      "id": "P03",
+      "literal_native_request_replayed": false,
+      "reused_witnesses": [
+        "W03"
+      ],
+      "status": "OBLIGATION_REUSE_CONFIRMED_NOT_LITERAL_REQUEST_REPLAY",
+      "title": "Trigger OCO rearmed after partial TP knowledge"
+    },
+    {
+      "gap": "G01",
+      "id": "P04",
+      "literal_native_request_replayed": false,
+      "reused_witnesses": [
+        "W01",
+        "W02"
+      ],
+      "status": "NOT_RUN_DIRECT_COMBINED_TUPLE",
+      "title": "Stop place rejected while TP remains working"
+    },
+    {
+      "gap": "G02",
+      "id": "P05",
+      "literal_native_request_replayed": false,
+      "reused_witnesses": [
+        "W02"
+      ],
+      "status": "NOT_RUN_DIRECT_COMBINED_TUPLE",
+      "title": "Stop expires unfilled while TP remains working"
+    },
+    {
+      "gap": "G03",
+      "id": "P06",
+      "literal_native_request_replayed": false,
+      "reused_witnesses": [
+        "W02"
+      ],
+      "status": "NOT_RUN_DIRECT_COMBINED_TUPLE",
+      "title": "Failed sibling cancel preserves TP leaves and stops policy"
+    },
+    {
+      "gap": null,
+      "id": "P07",
+      "literal_native_request_replayed": false,
+      "reused_witnesses": [
+        "W04"
+      ],
+      "status": "OBLIGATION_REUSE_CONFIRMED_NOT_LITERAL_REQUEST_REPLAY",
+      "title": "Slice cancel-pending late fill counted once"
+    },
+    {
+      "gap": null,
+      "id": "P08",
+      "literal_native_request_replayed": false,
+      "reused_witnesses": [
+        "W05"
+      ],
+      "status": "OBLIGATION_REUSE_CONFIRMED_NOT_LITERAL_REQUEST_REPLAY",
+      "title": "Liquidity at cancel-effective boundary is not a pre-cancel fill"
+    },
+    {
+      "gap": null,
+      "id": "P09",
+      "literal_native_request_replayed": false,
+      "reused_witnesses": [
+        "W06"
+      ],
+      "status": "OBLIGATION_REUSE_CONFIRMED_NOT_LITERAL_REQUEST_REPLAY",
+      "title": "Client deadline retains commitment until terminal feedback"
+    },
+    {
+      "gap": null,
+      "id": "P10",
+      "literal_native_request_replayed": false,
+      "reused_witnesses": [
+        "W07"
+      ],
+      "status": "OBLIGATION_REUSE_CONFIRMED_NOT_LITERAL_REQUEST_REPLAY",
+      "title": "Incremental protection waits for received partial entry"
+    },
+    {
+      "gap": null,
+      "id": "P11",
+      "literal_native_request_replayed": false,
+      "reused_witnesses": [
+        "W08",
+        "W09"
+      ],
+      "status": "OBLIGATION_REUSE_CONFIRMED_NOT_LITERAL_REQUEST_REPLAY",
+      "title": "Full-or-cancel activation waits for entry cancel receipt"
+    },
+    {
+      "gap": null,
+      "id": "P12",
+      "literal_native_request_replayed": false,
+      "reused_witnesses": [
+        "W09"
+      ],
+      "status": "OBLIGATION_REUSE_CONFIRMED_NOT_LITERAL_REQUEST_REPLAY",
+      "title": "Full-fill-only activation never protects terminal partial entry"
+    },
+    {
+      "gap": "G04",
+      "id": "C01",
+      "literal_native_request_replayed": false,
+      "reused_witnesses": [
+        "W13"
+      ],
+      "status": "NOT_RUN_DIRECT_COMBINED_TUPLE",
+      "title": "Disjoint algorithm/package share accessible depth"
+    },
+    {
+      "gap": "G05",
+      "id": "C02",
+      "literal_native_request_replayed": false,
+      "reused_witnesses": [
+        "W13"
+      ],
+      "status": "NOT_RUN_DIRECT_COMBINED_TUPLE",
+      "title": "Disjoint package cannot spend algorithm's reference reserve"
+    },
+    {
+      "gap": "G06",
+      "id": "C03",
+      "literal_native_request_replayed": false,
+      "reused_witnesses": [
+        "W12",
+        "W15",
+        "W16"
+      ],
+      "status": "NOT_RUN_DIRECT_COMBINED_TUPLE",
+      "title": "Failed simulated package transaction preserves prior algorithm fill"
+    },
+    {
+      "gap": "G07",
+      "id": "C04",
+      "literal_native_request_replayed": false,
+      "reused_witnesses": [
+        "W11"
+      ],
+      "status": "NOT_RUN_DIRECT_COMBINED_TUPLE",
+      "title": "Disjoint algorithm and modeled matched-partial package retain parent remainder"
+    },
+    {
+      "gap": "G08",
+      "id": "C05",
+      "literal_native_request_replayed": false,
+      "reused_witnesses": [
+        "W10"
+      ],
+      "status": "NOT_RUN_DIRECT_COMBINED_TUPLE",
+      "title": "Disjoint algorithm plus actual partial package hedge/cancel race"
+    },
+    {
+      "gap": "G09",
+      "id": "C06",
+      "literal_native_request_replayed": false,
+      "reused_witnesses": [
+        "W10",
+        "W14"
+      ],
+      "status": "NOT_RUN_DIRECT_COMBINED_TUPLE",
+      "title": "Mandate change cannot reuse opposite cancel-pending hedge"
+    }
+  ],
+  "cleanup": {
+    "available_ram_bytes": 6653984768,
+    "consumer_created": false,
+    "deleted_paths": [],
+    "free_bytes": 12104716288,
+    "free_inodes": 6202327,
+    "host_pid_cleanup_claim": false,
+    "prior_native_scratch_absent": true,
+    "reclaimed_bytes": 0,
+    "reviewer_closed": true,
+    "scratch_created": false,
+    "status": "PASS_METADATA_ONLY_NO_SCRATCH_OR_DELETION"
+  },
+  "counts": {
+    "current_public_matches": 9,
+    "current_rust_matches": 7,
+    "current_source_algorithm_tasks": 0,
+    "current_source_dates": 1,
+    "current_source_fills": 11,
+    "current_source_scenarios": 6,
+    "current_source_windows": 2,
+    "fx_bounded_attempts_unchanged": 45,
+    "historical_source_files_changed_later_qualified": 1,
+    "historical_source_files_identical": 16,
+    "literal_composition_cells": 6,
+    "literal_parent_cells": 12,
+    "missing_combined_tuples": 9,
+    "new_request_count": null,
+    "original_rows": 13,
+    "other_registered_windows_not_acquired": 4,
+    "registered_source_windows": 6,
+    "reusable_parent_obligations": 9,
+    "source_attempts_unchanged": 8,
+    "strict_current_six_window_admissions": 0,
+    "verified_named_reuse": 16
+  },
+  "date_utc": "2026-11-12",
+  "first_metadata_failure": "docs/upgrades/q121-16-5/coverage_reconciliation_first_check_failure.json",
+  "gaps": [
+    {
+      "cells": [
+        "P04"
+      ],
+      "id": "G01",
+      "missing": "Combined working-TP plus stop-place rejection, direct order/account/known traces",
+      "native_requests": null
+    },
+    {
+      "cells": [
+        "P05"
+      ],
+      "id": "G02",
+      "missing": "Combined working-TP plus stop expiry and bounded next-decision behavior",
+      "native_requests": null
+    },
+    {
+      "cells": [
+        "P06"
+      ],
+      "id": "G03",
+      "missing": "Rejected OCO sibling cancel preserving commitments and KNOWN_CANCEL_REJECTED",
+      "native_requests": null
+    },
+    {
+      "cells": [
+        "C01"
+      ],
+      "id": "G04",
+      "missing": "Algorithm and package in ONE account/session sharing accessible depth",
+      "native_requests": null
+    },
+    {
+      "cells": [
+        "C02"
+      ],
+      "id": "G05",
+      "missing": "Algorithm and package in ONE account/session sharing actual cash/reservations",
+      "native_requests": null
+    },
+    {
+      "cells": [
+        "C03"
+      ],
+      "id": "G06",
+      "missing": "Algorithm-owned committed fill survives package precommit rejection; historical independent order is not algorithm ownership",
+      "native_requests": null
+    },
+    {
+      "cells": [
+        "C04"
+      ],
+      "id": "G07",
+      "missing": "Algorithm coexistence with matched partial; direct parent cancel/replacement ATM-10 remains a separate contract/source feasibility obligation, not an invented trace",
+      "native_requests": null
+    },
+    {
+      "cells": [
+        "C05"
+      ],
+      "id": "G08",
+      "missing": "Disjoint algorithm plus package partial/cancel/late-fill residual trace",
+      "native_requests": null
+    },
+    {
+      "cells": [
+        "C06"
+      ],
+      "id": "G09",
+      "missing": "Disjoint algorithm plus mandate change while opposite hedge pending; full reversal/protection teardown LEG-11 not certified by this arithmetic",
+      "native_requests": null
+    }
+  ],
+  "historical_source_drift": [
+    {
+      "change_commit": "bde7438",
+      "current_rust_build_match": true,
+      "current_sha256": "2dd853564e8e47e130bf89c778acce423e8250cd87d4dc3e5892204435808548",
+      "disposition": "OLD_PIN_RETAINED_CURRENT_FX_QUALIFICATION_REUSED",
+      "historical_sha256": "53df1d95fac98a691e2cac3ab2e8e774b04dcf96c04f9ee9eeadff9ade6c37f0",
+      "id": "cancel",
+      "path": "rust/crates/quantbt-engine/src/account/carry/orders/packages/lifecycle.rs",
+      "reason": "FX authority and received-vintage enforcement; no source change in this review"
+    }
+  ],
+  "matrix": {
+    "algorithm_families": 6,
+    "coverage_rows": 13,
+    "parent_cells": 18,
+    "path": "docs/upgrades/q121-16-5/coverage_reconciliation_matrix.json",
+    "registered_windows": 6,
+    "sha256": "94d6038c966ce94da014d93851a72dcfb463f7ac28cd7de8b5e4afbd438e580e"
+  },
+  "new_domain_test_executions": 0,
+  "new_financial_calls": 0,
+  "new_http_requests": 0,
+  "new_native_imports": 0,
+  "new_payload_decodes": 0,
+  "next_phase_authorized": false,
+  "old_receipts_rewritten": false,
+  "original_coverage_ids": [
+    "LQ01",
+    "LQ02",
+    "PA01",
+    "PA02",
+    "PA03",
+    "PA04",
+    "PA05",
+    "PK01",
+    "PK02",
+    "PK03",
+    "PK04",
+    "CC01",
+    "CC02"
+  ],
+  "original_scope_axes_preserved": "NO_NEW_CAPABILITY_CERTIFIED",
+  "phase_pass": false,
+  "runtime_source_changed": false,
+  "schema": "quantbt.q121165.coverage_reconciliation_result.v1",
+  "status": "REVIEW_COMPLETE_PHASE_OPEN",
+  "verification": {
+    "additional_metadata_seconds": 0.03274679102469236,
+    "available_ram_bytes": 6806065152,
+    "binary_artifacts": "PRIOR_QUALIFICATION_REUSED_NO_BINARY_REHASH_OR_LOAD",
+    "documentation_gate": {
+      "check_anchors": true,
+      "command": [
+        "/root/bobby/pool_alpha/.venv/bin/python",
+        "-B",
+        "tools/check_docs_links.py",
+        "--check-anchors",
+        "--file",
+        "docs/upgrades/q121-16-5/COVERAGE_RECONCILIATION_ADMISSION.md",
+        "--file",
+        "docs/upgrades/q121-16-5/COVERAGE_RECONCILIATION_REPORT.md",
+        "--file",
+        "docs/maintenance/Q121_16_5_COVERAGE_RECONCILIATION_CLEANUP.md",
+        "--file",
+        "docs/upgrades/q121-16-5/README.md",
+        "--file",
+        "docs/BUILD_TEST_CLEANUP.md",
+        "--file",
+        "upgrade/implement.md"
+      ],
+      "files": 6,
+      "seconds": 0.6473417870001867,
+      "status": "PASS"
+    },
+    "earlier_metadata_command_rss": "NOT_INSTRUMENTED_NO_PHASE_WIDE_PEAK_CLAIM",
+    "final_metadata_gate_max_rss_bytes": 33083392,
+    "free_bytes": 12107870208,
+    "free_inodes": 6202415,
+    "historical_stat_identities_checked": 1162,
+    "matrix_structure": "PASS_13_ROWS_18_CELLS_9_GAPS_6_FAMILIES_6_WINDOWS",
+    "metadata_hashes": {
+      ".maturin/q121-10/attempt-001/final-public-regression-002/junit.xml": "140bebf2f646206f1cbeded24596c8abea3a24ed117204cbfdb7247dbe6af25a",
+      ".maturin/q121-10/attempt-001/final-public-regression-002/receipt.json": "72309b3c05dcbe44e5ca852b43365f142187fec4a5270f4fdb622e72c5e0f747",
+      ".maturin/q121-10/attempt-001/rust-oracles-007/command.log": "cf12c5beb8b8085a9b250a3ceb2637141ae13cc8e92857ebb009b7f97792a7f0",
+      ".maturin/q121-10/attempt-001/rust-oracles-007/receipt.json": "35430bdb88f54306fb6ab4f8be061ceb01f74841263d6075c608f0ebcf392ad2",
+      ".maturin/q121-11/attempt-001/public-certified/junit.xml": "8d75d4916f3c71c2cea1bea7c306c4577a5a0f58c249d8de3961fcf245d78018",
+      ".maturin/q121-11/attempt-001/public-certified/receipt.json": "f38a19344f9914d2431cfa5b0cf0439bd88c4ffd1eebdbf65d521e6386313f25",
+      ".maturin/q121-11/attempt-001/rust-domain-certified/command.log": "222162f3622c6d370ae20bf3012c8fc86754a0bd00c2a7f5ef4a6807a89001d0",
+      ".maturin/q121-11/attempt-001/rust-domain-certified/receipt.json": "12e7115e57f4e45f62c73da0e3f62f665a949814ee78f2ab9c102a6eecba105b",
+      ".maturin/q121-16-5/attempt-001/actual-case-execution-01/commands/prepare/receipt.json": "6e8cb978c7f0528b0fc0a2c5d02858e25b0025919712b737bb94f67fb9da28e4",
+      ".maturin/q121-16-5/attempt-001/actual-case-execution-01/entry.json": "90c31295c7d33f2469aa82f9d3ff9597b19e61ccc63250ac84574c55373c2118",
+      ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/commands/K01/result.json": "1a3473d38c0c51ab6c539853e139e88723a86880d082f09af145a68efa6617e0",
+      ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/commands/K02/result.json": "98b4e573140d4e101257a7e3d282069d179529eef70ba03eec43c717839bb97f",
+      ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/commands/W0-BASE/receipt.json": "bc0bf9eabc33c949ba40bcd67d53cb56f2e31351956d6a21c7cbf1c735b4be0a",
+      ".maturin/q121-16-5/attempt-001/actual-case-recovery-01/entry.json": "fac109e091cee5e5cf20ba18dfb499e6bd06f07c0d8056fb2beaf0261d946642",
+      ".maturin/q121-16-5/attempt-001/actual-valuation-cold-01/commands/W0-COMPETE/result.json": "7d6fd2cd1bcc487206dd11206a28bc5bcc0fbffe96456f2578bff14eee869d6c",
+      ".maturin/q121-16-5/attempt-001/actual-valuation-cold-01/commands/W0-GAP/result.json": "579dbf5adc88cdfbc1bf6a17b8ee8bcfd27469d561e78e061dae3eeab4c78806",
+      ".maturin/q121-16-5/attempt-001/actual-valuation-cold-01/commands/W1-BASE/result.json": "ba91bb3ab8a4befd6ad7a30cc50a5da1153b011ff2af4d6d32a45a8349116bc1",
+      ".maturin/q121-16-5/attempt-001/actual-valuation-cold-01/commands/W1-COMPETE/result.json": "eb11a2bdc187c92e59d0bff6e7ade68020d8e89e03a814b050e1377179a96a18",
+      ".maturin/q121-16-5/attempt-001/actual-valuation-cold-01/commands/W1-GAP/result.json": "ababd56ebef19095af8883171f2f2673d648edf2b7dfbd11cbf0fec99d9b7598",
+      ".maturin/q121-16-5/attempt-001/actual-valuation-cold-01/commands/cold/result.json": "b6d14d89ad19f215abf8f31d708464ed911e29481049b7728d0314c46a47ba0f",
+      ".maturin/q121-16-5/attempt-001/actual-valuation-cold-01/entry.json": "325dd9e2fb0dacb1795c69f36de5e0d99a44e6ed9571ee7f3f872c734b9a54c8",
+      ".maturin/q121-16-5/attempt-001/fx-n13-cold-successor-01/commands/regression/test-results.json": "4ea9478a3a61d375887f61badb079860fce1d4a9d8dde07999fa26940ca19a0a",
+      ".maturin/q121-16-5/attempt-001/fx-native-qualification-01/commands/rust-engine/command.log": "abdba20da14a2c80262bcdf533184fe48905a8e4d6d11d231d1edc476cda1012",
+      ".maturin/q121-16-5/attempt-001/fx-native-qualification-01/commands/rust-engine/receipt.json": "ca7e2863ca59b2a7ee01a3e756c46a03bfa7636ca3b4bac772c9f4e3dd0ea87f",
+      ".maturin/q121-16-5/attempt-001/fx-native-qualification-01/commands/rust-engine/rust-pins.json": "3da77a6b84b1fad7f7b607096357858b8500089449ce26fcf474401f614ee8bc",
+      ".maturin/q121-16-5/attempt-001/fx-regression-guard-successor-01/commands/regression/test-results.json": "d973c8b5a9a75f21f752efec1e6408d48189fa9123cae07d5e3c1ee9641a6f2a",
+      "docs/upgrades/q121-09/observed-cost-components.json": "e55a57c6e9be57604ed82744b91446bf2a608f43cffe4e0682d5e127306c1ef2",
+      "docs/upgrades/q121-10/oco_bracket_profiles.md": "9afe1625edaf3d8fe56a0714e46ee3c9785b6dcef3f53d67a9cb627977cafecd",
+      "docs/upgrades/q121-16-5/acceptance_coverage_matrix.json": "47189afa5d9197cd34d3341ffb3819c473aaaa45cefe0421916b639a2a1b9bda",
+      "docs/upgrades/q121-16-5/certification_scope_matrix.json": "c574c93709b6517ba9a7115891db5373b8a0438c700f93fc7110fe2a5b23173c",
+      "docs/upgrades/q121-16-5/cold_catalog_result.json": "34b4c1e5b89cf447758fe9890591c9a1dd8d83d34fcb3ddc52c9ed6e9cfc826e",
+      "docs/upgrades/q121-16-5/coverage_reconciliation_first_check_failure.json": "601fb6fa1a26450e021fc2a5b1a1dfef40c6a7678ab0ef846ce6bbabb6f268e5",
+      "docs/upgrades/q121-16-5/expected_unpriceable_cold_result.json": "e08c3119433788d26f9cce18b2faffae55f4bf965c2454e604ae2cb85889a3be",
+      "docs/upgrades/q121-16-5/fx_native_qualification_result.json": "add4af8e12b64d14eacd7498fe94352501907ed060b88c18dabd04e89a1c5715",
+      "docs/upgrades/q121-16-5/fx_regression_guard_result.json": "2352ef14ef5e73c1f87c05865b001cd383a12be482bb77b7ddfc917cf1b86aa8",
+      "docs/upgrades/q121-16-5/limited_pilot_task_manifest.json": "79f39eb40ae7859c1e5c3d9c3cd7053710cac186aa90a6b49a986b7e802b26fb",
+      "docs/upgrades/q121-16-5/one_day_source_result.json": "a08a88cd514c40d455968f87f2b82afe0b87ad5167b9d945286c30a72e7f191a",
+      "docs/upgrades/q121-16-5/parent_package_expected_traces.json": "869f6bf57742f9aba4e12f1796a0aec708e458b0990672d408683dd51375e6e9",
+      "docs/upgrades/q121-16-5/source_trace_result.json": "0adaf30e65bab584e71b1e58b2c7cd0d31796afe7629fbeb0ad43f87bea1c910",
+      "tests/algorithms_q12110/test_q12110_boundaries.py": "e7cc4ca5f2fd9d35a5a300152af9bc4d034d8c8db29c9980d08afb1af3befd4f",
+      "tests/algorithms_q12110/test_q12110_public.py": "c01a6ecae3d9be4bf49800f945848fded533119326a56bd8c75fefc6df4eeeef",
+      "tests/packages_q12111/test_public_atomic.py": "4f51b614c8a35b3ab2c37987699b3a46aaf6461cdac4201fbb9ec30d6c51c6a2",
+      "tests/packages_q12111/test_public_hedge.py": "c925ecc9b0094a96aac1de69c7c982d775a1abf2d082a6a56436e6124a3541a4",
+      "tests/packages_q12111/test_public_prefix_and_sharing.py": "fbc28ccea3cac097c2219f6ad7ca255aa4fe4fd6243fa17b5316f23c16b94589",
+      "upgrade/QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md": "436752f1b60877f24bfe8453b9e99f9abdf34bade345839b4cb7ab3f633955bc"
+    },
+    "public_regression_union": 2816,
+    "rust_build_pins_checked": 305,
+    "seconds": 0.3882283669663593,
+    "source_payloads": "STAT_ONLY_NO_DECODE_OR_BYTE_OPEN",
+    "source_pin_manifest": {
+      "checked_source_pins": 1251,
+      "path": ".maturin/q121-16-5/attempt-001/actual-valuation-cold-01/entry.json",
+      "recursive_base_entries": true,
+      "sha256": "325dd9e2fb0dacb1795c69f36de5e0d99a44e6ed9571ee7f3f872c734b9a54c8",
+      "table": "AUTHENTICATED_REFERENCE_NOT_DUPLICATED"
+    },
+    "source_pins_checked": 1251,
+    "status": "PASS_WITH_HISTORICAL_DRIFT_EXPLICIT"
+  },
+  "wheel_sha256": "e54cdfb1a48be6706f91890d3afc1c1eea70111a2a15faeacbe3ac596a0c16fa",
+  "whole_guide_pass": false,
+  "witnesses": {
+    "W01": {
+      "current_kind": "RUST_SOURCE_TEST_NOT_WHEEL_EXECUTION",
+      "current_ref": ".maturin/q121-16-5/attempt-001/fx-native-qualification-01/commands/rust-engine/command.log",
+      "line": 250,
+      "original_receipt": "R10R",
+      "selector": "orders::algorithms_v1::tests::fully_committed_tp_leaves_stop_waiting_not_fabricated_protection",
+      "source": "rust/crates/quantbt-engine/src/orders/algorithms_v1/tests.rs",
+      "source_sha256": "24a192970e432ebca3699fbb779c09dd16d9129d140e1dee515f5f65858af99c",
+      "status": "PASS_WITHIN_ORIGINAL_OBLIGATION"
+    },
+    "W02": {
+      "current_kind": "RUST_SOURCE_TEST_NOT_WHEEL_EXECUTION",
+      "current_ref": ".maturin/q121-16-5/attempt-001/fx-native-qualification-01/commands/rust-engine/command.log",
+      "line": 249,
+      "original_receipt": "R10R",
+      "selector": "orders::algorithms_v1::tests::fill_oco_partial_tp_then_stop_never_cancels_or_borrows_before_fill",
+      "source": "rust/crates/quantbt-engine/src/orders/algorithms_v1/tests.rs",
+      "source_sha256": "24a192970e432ebca3699fbb779c09dd16d9129d140e1dee515f5f65858af99c",
+      "status": "PASS_WITHIN_ORIGINAL_OBLIGATION"
+    },
+    "W03": {
+      "current_kind": "RUST_SOURCE_TEST_NOT_WHEEL_EXECUTION",
+      "current_ref": ".maturin/q121-16-5/attempt-001/fx-native-qualification-01/commands/rust-engine/command.log",
+      "line": 260,
+      "original_receipt": "R10R",
+      "selector": "orders::algorithms_v1::tests::trigger_oco_rearms_remaining_stop_after_partial_tp_actual_knowledge",
+      "source": "rust/crates/quantbt-engine/src/orders/algorithms_v1/tests.rs",
+      "source_sha256": "24a192970e432ebca3699fbb779c09dd16d9129d140e1dee515f5f65858af99c",
+      "status": "PASS_WITHIN_ORIGINAL_OBLIGATION"
+    },
+    "W04": {
+      "current_kind": "EXACT_WHEEL_PUBLIC_TEST_REUSED",
+      "current_ref": ".maturin/q121-16-5/attempt-001/fx-n13-cold-successor-01/commands/regression/test-results.json",
+      "original_receipt": "R10P",
+      "phases": {
+        "call": "passed",
+        "setup": "passed",
+        "teardown": "passed"
+      },
+      "selector": "tests/algorithms_q12110/test_q12110_public.py::test_cancel_pending_old_child_late_fill_does_not_restore_its_target_twice",
+      "source": "tests/algorithms_q12110/test_q12110_public.py",
+      "source_sha256": "c01a6ecae3d9be4bf49800f945848fded533119326a56bd8c75fefc6df4eeeef",
+      "status": "PASS_WITHIN_ORIGINAL_OBLIGATION",
+      "wheel_sha256": "e54cdfb1a48be6706f91890d3afc1c1eea70111a2a15faeacbe3ac596a0c16fa"
+    },
+    "W05": {
+      "current_kind": "EXACT_WHEEL_PUBLIC_TEST_REUSED",
+      "current_ref": ".maturin/q121-16-5/attempt-001/fx-n13-cold-successor-01/commands/regression/test-results.json",
+      "original_receipt": "R10P",
+      "phases": {
+        "call": "passed",
+        "setup": "passed",
+        "teardown": "passed"
+      },
+      "selector": "tests/algorithms_q12110/test_q12110_boundaries.py::test_fill_exactly_at_cancel_effective_boundary_is_not_a_pre_cancel_fill",
+      "source": "tests/algorithms_q12110/test_q12110_boundaries.py",
+      "source_sha256": "e7cc4ca5f2fd9d35a5a300152af9bc4d034d8c8db29c9980d08afb1af3befd4f",
+      "status": "PASS_WITHIN_ORIGINAL_OBLIGATION",
+      "wheel_sha256": "e54cdfb1a48be6706f91890d3afc1c1eea70111a2a15faeacbe3ac596a0c16fa"
+    },
+    "W06": {
+      "current_kind": "RUST_SOURCE_TEST_NOT_WHEEL_EXECUTION",
+      "current_ref": ".maturin/q121-16-5/attempt-001/fx-native-qualification-01/commands/rust-engine/command.log",
+      "line": 243,
+      "original_receipt": "R10R",
+      "selector": "orders::algorithms_v1::tests::client_deadline_is_known_incomplete_until_late_terminal_feedback",
+      "source": "rust/crates/quantbt-engine/src/orders/algorithms_v1/tests.rs",
+      "source_sha256": "24a192970e432ebca3699fbb779c09dd16d9129d140e1dee515f5f65858af99c",
+      "status": "PASS_WITHIN_ORIGINAL_OBLIGATION"
+    },
+    "W07": {
+      "current_kind": "EXACT_WHEEL_PUBLIC_TEST_REUSED",
+      "current_ref": ".maturin/q121-16-5/attempt-001/fx-n13-cold-successor-01/commands/regression/test-results.json",
+      "original_receipt": "R10P",
+      "phases": {
+        "call": "passed",
+        "setup": "passed",
+        "teardown": "passed"
+      },
+      "selector": "tests/algorithms_q12110/test_q12110_public.py::test_partial_entry_protects_only_three_actual_lots_not_ten_requested[last]",
+      "source": "tests/algorithms_q12110/test_q12110_public.py",
+      "source_sha256": "c01a6ecae3d9be4bf49800f945848fded533119326a56bd8c75fefc6df4eeeef",
+      "status": "PASS_WITHIN_ORIGINAL_OBLIGATION",
+      "wheel_sha256": "e54cdfb1a48be6706f91890d3afc1c1eea70111a2a15faeacbe3ac596a0c16fa"
+    },
+    "W08": {
+      "current_kind": "EXACT_WHEEL_PUBLIC_TEST_REUSED",
+      "current_ref": ".maturin/q121-16-5/attempt-001/fx-n13-cold-successor-01/commands/regression/test-results.json",
+      "original_receipt": "R10P",
+      "phases": {
+        "call": "passed",
+        "setup": "passed",
+        "teardown": "passed"
+      },
+      "selector": "tests/algorithms_q12110/test_q12110_public.py::test_full_or_cancel_protection_waits_for_partial_parent_cancel_ack",
+      "source": "tests/algorithms_q12110/test_q12110_public.py",
+      "source_sha256": "c01a6ecae3d9be4bf49800f945848fded533119326a56bd8c75fefc6df4eeeef",
+      "status": "PASS_WITHIN_ORIGINAL_OBLIGATION",
+      "wheel_sha256": "e54cdfb1a48be6706f91890d3afc1c1eea70111a2a15faeacbe3ac596a0c16fa"
+    },
+    "W09": {
+      "current_kind": "RUST_SOURCE_TEST_NOT_WHEEL_EXECUTION",
+      "current_ref": ".maturin/q121-16-5/attempt-001/fx-native-qualification-01/commands/rust-engine/command.log",
+      "line": 236,
+      "original_receipt": "R10R",
+      "selector": "orders::algorithms_v1::tests::activation_variants_never_protect_unfilled_entry_quantity",
+      "source": "rust/crates/quantbt-engine/src/orders/algorithms_v1/tests.rs",
+      "source_sha256": "24a192970e432ebca3699fbb779c09dd16d9129d140e1dee515f5f65858af99c",
+      "status": "PASS_WITHIN_ORIGINAL_OBLIGATION"
+    },
+    "W10": {
+      "current_kind": "EXACT_WHEEL_PUBLIC_TEST_REUSED",
+      "current_ref": ".maturin/q121-16-5/attempt-001/fx-n13-cold-successor-01/commands/regression/test-results.json",
+      "original_receipt": "R11P",
+      "phases": {
+        "call": "passed",
+        "setup": "passed",
+        "teardown": "passed"
+      },
+      "selector": "tests/packages_q12111/test_public_hedge.py::test_partial_fill_cancel_pending_and_replacement_never_overhedge",
+      "source": "tests/packages_q12111/test_public_hedge.py",
+      "source_sha256": "c925ecc9b0094a96aac1de69c7c982d775a1abf2d082a6a56436e6124a3541a4",
+      "status": "PASS_WITHIN_ORIGINAL_OBLIGATION",
+      "wheel_sha256": "e54cdfb1a48be6706f91890d3afc1c1eea70111a2a15faeacbe3ac596a0c16fa"
+    },
+    "W11": {
+      "current_kind": "EXACT_WHEEL_PUBLIC_TEST_REUSED",
+      "current_ref": ".maturin/q121-16-5/attempt-001/fx-n13-cold-successor-01/commands/regression/test-results.json",
+      "original_receipt": "R11P",
+      "phases": {
+        "call": "passed",
+        "setup": "passed",
+        "teardown": "passed"
+      },
+      "selector": "tests/packages_q12111/test_public_atomic.py::test_matched_portion_keeps_two_three_ratios_and_parent_remainder[modeled_native_spread]",
+      "source": "tests/packages_q12111/test_public_atomic.py",
+      "source_sha256": "4f51b614c8a35b3ab2c37987699b3a46aaf6461cdac4201fbb9ec30d6c51c6a2",
+      "status": "PASS_WITHIN_ORIGINAL_OBLIGATION",
+      "wheel_sha256": "e54cdfb1a48be6706f91890d3afc1c1eea70111a2a15faeacbe3ac596a0c16fa"
+    },
+    "W12": {
+      "current_kind": "EXACT_WHEEL_PUBLIC_TEST_REUSED",
+      "current_ref": ".maturin/q121-16-5/attempt-001/fx-n13-cold-successor-01/commands/regression/test-results.json",
+      "original_receipt": "R11P",
+      "phases": {
+        "call": "passed",
+        "setup": "passed",
+        "teardown": "passed"
+      },
+      "selector": "tests/packages_q12111/test_public_atomic.py::test_sim_atomic_failure_does_not_undo_an_independently_committed_fill",
+      "source": "tests/packages_q12111/test_public_atomic.py",
+      "source_sha256": "4f51b614c8a35b3ab2c37987699b3a46aaf6461cdac4201fbb9ec30d6c51c6a2",
+      "status": "PASS_WITHIN_ORIGINAL_OBLIGATION",
+      "wheel_sha256": "e54cdfb1a48be6706f91890d3afc1c1eea70111a2a15faeacbe3ac596a0c16fa"
+    },
+    "W13": {
+      "current_kind": "EXACT_WHEEL_PUBLIC_TEST_REUSED",
+      "current_ref": ".maturin/q121-16-5/attempt-001/fx-n13-cold-successor-01/commands/regression/test-results.json",
+      "original_receipt": "R11P",
+      "phases": {
+        "call": "passed",
+        "setup": "passed",
+        "teardown": "passed"
+      },
+      "selector": "tests/packages_q12111/test_public_prefix_and_sharing.py::test_independent_packages_share_one_cash_and_liquidity_authority",
+      "source": "tests/packages_q12111/test_public_prefix_and_sharing.py",
+      "source_sha256": "fbc28ccea3cac097c2219f6ad7ca255aa4fe4fd6243fa17b5316f23c16b94589",
+      "status": "PASS_WITHIN_ORIGINAL_OBLIGATION",
+      "wheel_sha256": "e54cdfb1a48be6706f91890d3afc1c1eea70111a2a15faeacbe3ac596a0c16fa"
+    },
+    "W14": {
+      "current_kind": "EXACT_WHEEL_PUBLIC_TEST_REUSED",
+      "current_ref": ".maturin/q121-16-5/attempt-001/fx-n13-cold-successor-01/commands/regression/test-results.json",
+      "original_receipt": "R11P",
+      "phases": {
+        "call": "passed",
+        "setup": "passed",
+        "teardown": "passed"
+      },
+      "selector": "tests/packages_q12111/test_public_prefix_and_sharing.py::test_received_mandate_revision_keeps_actual_fills_and_original_primary_demand",
+      "source": "tests/packages_q12111/test_public_prefix_and_sharing.py",
+      "source_sha256": "fbc28ccea3cac097c2219f6ad7ca255aa4fe4fd6243fa17b5316f23c16b94589",
+      "status": "PASS_WITHIN_ORIGINAL_OBLIGATION",
+      "wheel_sha256": "e54cdfb1a48be6706f91890d3afc1c1eea70111a2a15faeacbe3ac596a0c16fa"
+    },
+    "W15": {
+      "current_kind": "RUST_SOURCE_TEST_NOT_WHEEL_EXECUTION",
+      "current_ref": ".maturin/q121-16-5/attempt-001/fx-native-qualification-01/commands/rust-engine/command.log",
+      "line": 38,
+      "original_receipt": "R11R",
+      "selector": "account::carry::orders::packages::atomic_tests::every_precommit_fault_restores_the_full_fingerprint_except_typed_rejection",
+      "source": "rust/crates/quantbt-engine/src/account/carry/orders/packages/atomic_tests.rs",
+      "source_sha256": "0261ff790e1b75e8346ad9f0c2022623dadc21d0963dec4fbeb87550401db556",
+      "status": "PASS_WITHIN_ORIGINAL_OBLIGATION"
+    },
+    "W16": {
+      "current_kind": "RUST_SOURCE_TEST_NOT_WHEEL_EXECUTION",
+      "current_ref": ".maturin/q121-16-5/attempt-001/fx-native-qualification-01/commands/rust-engine/command.log",
+      "line": 40,
+      "original_receipt": "R11R",
+      "selector": "account::carry::orders::packages::atomic_tests::stage_eight_keeps_committed_fills_and_consumption_and_poison_stops_resume",
+      "source": "rust/crates/quantbt-engine/src/account/carry/orders/packages/atomic_tests.rs",
+      "source_sha256": "0261ff790e1b75e8346ad9f0c2022623dadc21d0963dec4fbeb87550401db556",
+      "status": "PASS_WITHIN_ORIGINAL_OBLIGATION"
+    }
+  }
+}

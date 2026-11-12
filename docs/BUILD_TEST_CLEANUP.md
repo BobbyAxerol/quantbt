@@ -1,6 +1,19 @@
 # Build And Test Cleanup
 
-Latest Q121-16.5 expected-unpriceable cold/source-pilot exit:
+Latest Q121-16.5 coverage reconciliation metadata-only exit:
+[Report](upgrades/q121-16-5/COVERAGE_RECONCILIATION_REPORT.md),
+[facts](upgrades/q121-16-5/coverage_reconciliation_result.json) and
+[no-scratch receipt](maintenance/Q121_16_5_COVERAGE_RECONCILIATION_CLEANUP.md).
+No scratch/consumer/cache/job created, no deletion/reclaimed-space or new
+host-wide PID inactivity claim.1251current source pins/1162historical stats,
+four old receipt/result pairs and16current named witnesses reconcile. One
+historical lifecycle pin drift uses later build/source evidence; first metadata
+assertion FAIL remains unchanged.0new finance/domain tests/imports/payload
+decodes/network/build; reviewer closed. Existing6/40/96MiB caps and old costs
+preserved; source tables reused by hash/reference. Nine combined gaps and
+observed/calibration dispositions remain open; no16.6/CI/push/release.
+
+Previous Q121-16.5 expected-unpriceable cold/source-pilot exit:
 [Report](upgrades/q121-16-5/EXPECTED_UNPRICEABLE_COLD_REPORT.md),
 [facts](upgrades/q121-16-5/expected_unpriceable_cold_result.json) and
 [host cleanup](maintenance/Q121_16_5_EXPECTED_UNPRICEABLE_COLD_CLEANUP.md).
