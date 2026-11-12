@@ -1,6 +1,18 @@
 # Build And Test Cleanup
 
-Latest Q121-16.5 durable-pure fail-stop exit:
+Latest Q121-16.5 cold-verdict diagnostic exit:
+[Report](upgrades/q121-16-5/COMBINED_COLD_VERDICT_REPORT.md),
+[facts](upgrades/q121-16-5/combined_cold_verdict_result.json) and
+[host cleanup](maintenance/Q121_16_5_COMBINED_COLD_VERDICT_CLEANUP.md).
+Diagnosis complete, cold-oracle list/tuplebug identified; no fix/suite/account/
+engine/native run. Qualification111PASS/oneFAIL/55NOT_RUN unchanged. Host166PIDs/
+1283pins/11oldhashes/twofiles/0busy. Exactsyntheticscratch45056allocatedB removed,
+observedfree+57344B, scratch0. Three full diagnosticfiles occupy16KiB/forecast,
+afterreceiptretained2322432B/2.25MiB/phase64720896B/96MiB. Sourceupper819.959015/
+900s/currentgrant53.431643/90s retainoldcosts; allsource/data/artifacts/envs and
+FAILs kept, no code/oracle/fixture change. No16.6/CI/push/release; phaseOPEN.
+
+Previous Q121-16.5 durable-pure fail-stop exit:
 [Report](upgrades/q121-16-5/COMBINED_BOUND_QUALIFICATION_REPORT.md),
 [facts](upgrades/q121-16-5/combined_bound_qualification_result.json) and
 [host cleanup](maintenance/Q121_16_5_COMBINED_BOUND_QUALIFICATION_CLEANUP.md).

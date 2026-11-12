@@ -2,7 +2,23 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Current result - Q121-16.5 durable custody PASS; pure111PASS/oneFAIL/55NOT_RUN:**
+**Current result - Q121-16.5 first cold-oracle divergence diagnosed; no repair:**
+[Report](../docs/upgrades/q121-16-5/COMBINED_COLD_VERDICT_REPORT.md),
+[facts](../docs/upgrades/q121-16-5/combined_cold_verdict_result.json) and
+[host cleanup](../docs/maintenance/Q121_16_5_COMBINED_COLD_VERDICT_CLEANUP.md).
+Exact syntheticmanifest matches failedD04. Fullreason is terminal native cash/
+principal/fees equation: oracleline478 compares listwalletslice with tupleZERO,
+rejecting equalzero contents. Independent counts reconcile980000quote/10000base;
+this is a cold-oracle typebug, not a demonstrated financial-engine defect.
+No source/oracle/fixture edits, suite/account/engine/native run ornewPASS claim.
+Qualification stays111PASS/oneFAIL/55NOT_RUN, architectureNOT_RUN, phaseOPEN.
+Diagnosis5.003573s+cleanup0.978904s+metadata2s=7.982476/15s; sourceupper819.959015/
+900s/currentgrant53.431643/90s, alloldFAILs/costs retained. HostcleanupPASS,
+scratch0, increment16KiBexact, retained2322432B/2.25MiB/phase64720896B/96MiB.
+[Narrow oracle repair proposal](../docs/upgrades/q121-16-5/COMBINED_COLD_ORACLE_TYPE_SUCCESSOR_PROPOSAL.md)
+requires separateapproval/admission; no16.6/CI/push/release orcap increase.
+
+**Previous result - Q121-16.5 durable custody PASS; pure111PASS/oneFAIL/55NOT_RUN:**
 [Report](../docs/upgrades/q121-16-5/COMBINED_BOUND_QUALIFICATION_REPORT.md),
 [facts](../docs/upgrades/q121-16-5/combined_bound_qualification_result.json) and
 [host cleanup](../docs/maintenance/Q121_16_5_COMBINED_BOUND_QUALIFICATION_CLEANUP.md).
@@ -43998,7 +44014,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
 | [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | CLOSED_BOUNDED_CURRENT_CAPABILITY_WITH_OWNER_ACCEPTED_LIMITS / NOT_FULL_GUIDE_PASS / 16.6_AND_16.8_DEPENDENCIES_RETAINED |
-| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | SEVEN_DECLARED_BOUNDS_FIT / DURABLE_CUSTODY_PASS / FRESH_111_PASS_1_FAIL_55_NOT_RUN / REUSED_138_PASS / ARCHITECTURE_NOT_RUN / REASON_SOURCE_CLOSURE_HELD / NATIVE_OUTPUT_HELD / PHASE_OPEN |
+| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | COLD_ORACLE_TYPE_BUG_DIAGNOSED_NOT_FIXED / SEVEN_DECLARED_BOUNDS_FIT / DURABLE_CUSTODY_PASS / FRESH_111_PASS_1_FAIL_55_NOT_RUN / REUSED_138_PASS / ARCHITECTURE_NOT_RUN / NATIVE_OUTPUT_HELD / PHASE_OPEN |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
 | [Q121-16.8](#q121-16-8) |16-W01..W06 | Final-source artifacts, applicable coverage, separately authorized remote gate and handoff | PROPOSED_NOT_STARTED |
@@ -46356,14 +46372,54 @@ admission precedes finance; no full-phase PASS or16.5/CI/publication activation.
 <a id="q121-16-5"></a>
 #### Phase Q121-16.5 - Observed Liquidity, Parent/Package Coverage And Calibratable Costs
 
-**Current Status:** SEVEN_DECLARED_BOUNDS_FIT / DURABLE_CUSTODY_PASS /
+**Current Status:** COLD_ORACLE_TYPE_BUG_DIAGNOSED_NOT_FIXED /
+SEVEN_DECLARED_BOUNDS_FIT / DURABLE_CUSTODY_PASS /
 FRESH_111_PASS_1_FAIL_55_NOT_RUN / REUSED_138_PASS / ARCHITECTURE_NOT_RUN / CLEANUP_PASS /
 TRANSITIVE_REASON_SOURCE_CLOSURE_HELD /
 POSITIVE_COMPLETE_PACKET_CONFORMANCE_NOT_QUALIFIED / EXACT_FAILURE_TUPLES_HELD /
 COMBINED_OUTPUT_ADMISSION_HELD / NINE_DIRECT_COMBINED_GAPS_OPEN /
 BOUNDED_SOURCE_PILOTS_PASS / OBSERVED_CALIBRATION_UNPROMOTED / PHASE_OPEN.
 
-**Current durable-qualification journal (12 November 2026, Asia/Saigon):**
+**Current cold-verdict journal (12 November 2026, Asia/Saigon):**
+[Report](../docs/upgrades/q121-16-5/COMBINED_COLD_VERDICT_REPORT.md),
+[facts](../docs/upgrades/q121-16-5/combined_cold_verdict_result.json) and
+[cleanup](../docs/maintenance/Q121_16_5_COMBINED_COLD_VERDICT_CLEANUP.md).
+Readonly exactgolden reconstruction emits fullFAIL_CLOSED verdict before status
+assertions. Manifest3e99b2d4... matches oldfailedpacket; fullreason terminal
+native cash/principal/fees equation. Staticfirstdivergence:walletvalues created
+aslists, line478 compares values[2:] with tuple_ZERO[2:], false even allzeros.
+Independent counts quote1000000-12000-8000=980000/base6000+4000=10000 reconcile;
+content-normalization arithmetic is not a patched-oracle run. Cold-oracle
+typebug diagnosed, notfinancialengine defect and notwholepacket correctnessPASS.
+Native/execution/retainedread guardszero,1283sourcepins/11priorhashes/history
+reconcile. No Python/Rust/oracle/fixture change, suite rerun ornewPASS;
+111PASS/oneFAIL/55NOT_RUN/architectureNOT_RUN unchanged. Exactinlinecommand and
+fullverdict retained losslessly; no duplicatefullpin tables. Diagnosis5.003573s/
+RSS208777216B, cleanup0.978904s+metadata2s =7.982476/15s, sourceupper819.959015/
+900s/currentgrant53.431643/90s; alloldcosts/FAILs kept. Hostcleanup166PIDs/1283pins/
+11oldhashes/twofiles/0busy, only45056allocatedB syntheticscratch removed,
+observedfree+57344B. Scratch0; threecurrentfiles16KiBexact/forecast16KiB,
+retained2322432B/2.25MiB/phase64720896B/96MiB afterreceipt; allsource/data/
+privatealphas/wheels/envs kept. [Narrow repair proposal](../docs/upgrades/q121-16-5/COMBINED_COLD_ORACLE_TYPE_SUCCESSOR_PROPOSAL.md)
+needs separateapproval/admission; no automaticfix/retry, native/engine/account/
+decode/build/network/16.6/CI/push/release. Reason-sourceclosure stillHELD.
+
+**Historical approved cold-verdict diagnosis entry (12 November 2026, Asia/Saigon):**
+Owner approves [cold diagnosis](../docs/upgrades/q121-16-5/COMBINED_COLD_VERDICT_DIAGNOSIS_PROPOSAL.md)
+and [registration](../docs/upgrades/q121-16-5/COMBINED_COLD_VERDICT_REGISTRATION.md)
+after82b41d1. Reconstruct only identical pinnedD04syntheticgolden, emit complete
+verdict beforestatusassertions; no code/oracle/fixture edits orsuite/native/
+account/engine rerun. Carry811.976539/900ssource and45.449166/90sgrant, <=15s
+fromremaininggrant includingcleanup/finalmetadata, <=8sdiagnosticcommand,
+no new30sallowance. One worker/thread,RSS512MiB/scratch32MiB, incremental
+evidenceforecast16KiB withinretained2.25MiB/phase96MiB, disk5GiB+512MiB/
+RAM512MiB/inodes10000reserve. Verify1283pins/old11hashes/history, create-only
+diagnosticlane, guarded exactgolden coldcheck, fullverdict/exceptioncustody;
+hostcleanup onlyexactignoredsyntheticscratch. Preserve everyFAIL/cost/source/
+data/wheel. No marketpayload/decode/build/network/optimizer/CI/push/release/
+16.6; anyfix or renewedqualification separate. Diagnosispending atentry.
+
+**Previous durable-qualification journal (12 November 2026, Asia/Saigon):**
 [Report](../docs/upgrades/q121-16-5/COMBINED_BOUND_QUALIFICATION_REPORT.md),
 [facts](../docs/upgrades/q121-16-5/combined_bound_qualification_result.json) and
 [cleanup](../docs/maintenance/Q121_16_5_COMBINED_BOUND_QUALIFICATION_CLEANUP.md).

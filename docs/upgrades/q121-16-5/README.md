@@ -1,6 +1,18 @@
 # Q121-16.5 Current Evidence
 
-Latest: [durable pure qualification report](COMBINED_BOUND_QUALIFICATION_REPORT.md),
+Latest: [complete cold verdict report](COMBINED_COLD_VERDICT_REPORT.md),
+[facts](combined_cold_verdict_result.json) and
+[host cleanup](../../maintenance/Q121_16_5_COMBINED_COLD_VERDICT_CLEANUP.md).
+Exact syntheticmanifest matches oldD04failure. Oracleline478 compares listtail
+with tupleZERO, rejecting equalzeros; independent cashcounts reconcile. This
+diagnoses a cold-oracle bug, not an engine defect orwholepacket PASS. No source/
+fixture/oracle edit, pytest/engine/account/native execution;111PASS/oneFAIL/
+55NOT_RUN/architectureNOT_RUN unchanged. Sourceupper819.959015/900s,
+currentgrant53.431643/90s, increment16KiBexact, scratch0/retained2322432B/2.25MiB.
+[Repair proposal](COMBINED_COLD_ORACLE_TYPE_SUCCESSOR_PROPOSAL.md) requires separate
+approval/admission; no caps raised/oldFAILs changed/16.6/CI/release.
+
+Previous: [durable pure qualification report](COMBINED_BOUND_QUALIFICATION_REPORT.md),
 [facts](combined_bound_qualification_result.json) and
 [host cleanup](../../maintenance/Q121_16_5_COMBINED_BOUND_QUALIFICATION_CLEANUP.md).
 Fresh111PASS/oneD04whole-packetFAIL/55NOT_RUN,138oldPASS separate. Six journal
