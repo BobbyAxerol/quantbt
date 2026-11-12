@@ -2,9 +2,16 @@
 from .units import MS
 
 
-def typed(descriptor, *, control=False):
+def typed(descriptor, *, control=False, authorization=None):
     if descriptor.get("execution_readiness", "").startswith("HELD_"):
-        raise ValueError(descriptor["execution_readiness"])
+        if authorization is None:
+            raise ValueError(descriptor["execution_readiness"])
+        from .actual_admission import ActualAdmission
+        if type(authorization) is not ActualAdmission or control:
+            raise ValueError("ACTUAL_ADMISSION_TYPE_OR_DOMAIN")
+        authorization.verify_descriptor(descriptor)
+    elif authorization is not None:
+        raise ValueError("ACTUAL_ADMISSION_REQUIRES_ORIGINAL_HELD_DESCRIPTOR")
     from dataclasses import replace
     from quantbt.core.carry import CarryBundle, CarryEvent
     from quantbt.core.financial_replay import FinancialCurrency, FinancialPrice, FinancialReplayRequest
