@@ -18,7 +18,9 @@ CONTEXT = os.environ.get("Q121165_ACTUAL_CONTEXT", "original")
 if CONTEXT == "original":
     SUCCESSOR, LANE_NAME = None, "actual-output-source-01"
 else:
-    if CONTEXT == "commit-fixture-successor-01":
+    if CONTEXT == "checkpoint-inventory-preflight-01":
+        from . import checkpoint165_context as SUCCESSOR
+    elif CONTEXT == "commit-fixture-successor-01":
         from . import actual165_commit_context as SUCCESSOR
     else:
         from . import actual165_dtype_context as SUCCESSOR
@@ -31,6 +33,7 @@ TESTS = tuple("tests/liquidity_q121165/" + name for name in (
     "test_actual_cash_only.py",
     "test_limited_adapter.py", "test_limited_packets.py", "test_fxoutput_ledger.py", "test_fxoutput_bound.py"))
 if SUCCESSOR is not None: TESTS += ("tests/liquidity_q121165/test_actual_dtype_context.py",)
+if SUCCESSOR is not None: TESTS += getattr(SUCCESSOR, "EXTRA_TESTS", ())
 
 
 def save(path, value):
@@ -187,7 +190,8 @@ def run(action):
             try:
                 while child.poll() is None:
                     peak = max(peak, owned_rss(os.getpid())); resources()
-                    if peak > 2 * 1024**3 or time.monotonic() - start > timeout: raise RuntimeError("TIME_RSS_GUARD")
+                    if peak > getattr(SUCCESSOR, "RSS_BYTES", 2 * 1024**3) or time.monotonic() - start > timeout:
+                        raise RuntimeError("TIME_RSS_GUARD")
                     time.sleep(.1)
             except BaseException as failure:
                 error = repr(failure)

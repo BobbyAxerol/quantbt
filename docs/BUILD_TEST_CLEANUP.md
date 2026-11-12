@@ -1,6 +1,16 @@
 # Build And Test Cleanup
 
-Latest Q121-16.5 COMMIT fixture successor exit:
+Latest Q121-16.5 checkpoint admission preparation exit:
+[Metadata-only custody](maintenance/Q121_16_5_CHECKPOINT_INVENTORY_PREFLIGHT_CLEANUP.md)
+retains sealFAIL before entry/scratch creation: new adapter expects evidence_pins
+but historical metadata uses delta_pins. Collection/pure/architectureNOT_RUN;
+no repair/retry, payload open/decode/native. Scratch absent, no deletion or
+host-wide/reclaimed-space claim; source/old evidence and stat-only payload
+custody protected. Upperdebit150.206862/600s carries119.984221s, no reset.
+Both olderFAILs/currentFAIL and prior375/16subtestsPASS remain historical.
+PhaseOPEN, six cases/outputHELD; no16.6/CI/release.
+
+Previous Q121-16.5 COMMIT fixture successor exit:
 [Host cleanup](maintenance/Q121_16_5_ACTUAL_COMMIT_FIXTURE_SUCCESSOR_CLEANUP.md)
 checks159PIDs/1,210source pins/30predecessor hashes/15current evidence files,
 0busy/mismatch;900historical stats reconcile. Removes only registered synthetic

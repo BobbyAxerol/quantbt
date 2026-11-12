@@ -2,7 +2,20 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Current result - Q121-16.5 COMMIT fixture / pure / architecture PASS:**
+**Current result - Q121-16.5 checkpoint admission seal FAIL_RETAINED:**
+[Report](../docs/upgrades/q121-16-5/CHECKPOINT_INVENTORY_PREFLIGHT_REPORT.md),
+[facts](../docs/upgrades/q121-16-5/checkpoint_inventory_preflight_result.json),
+[registration](../docs/upgrades/q121-16-5/CHECKPOINT_INVENTORY_PREFLIGHT_REGISTRATION.md)
+and [metadata cleanup](../docs/maintenance/Q121_16_5_CHECKPOINT_INVENTORY_PREFLIGHT_CLEANUP.md).
+Prepared source/tests; seal stops before entry/scratch on new metadata adapter
+field evidence_pins versus historical delta_pins. No source/test repair/retry;
+collection/pure/architectureNOT_RUN. Prior375/16subtestsPASS is historical,
+not current execution. No payload open/decode/native; scratch absent, no delete.
+Upperdebit150.206862/600s carries119.984221s; oldFAILs/evidence intact. Six cases/
+outputHELD, phaseOPEN. [Narrow mapping successor](../docs/upgrades/q121-16-5/CHECKPOINT_METADATA_SCHEMA_SUCCESSOR_PROPOSAL.md)
+needs approval; no16.6/CI/push/release.
+
+**Previous result - Q121-16.5 COMMIT fixture / pure / architecture PASS:**
 [Report](../docs/upgrades/q121-16-5/ACTUAL_COMMIT_FIXTURE_SUCCESSOR_REPORT.md),
 [facts](../docs/upgrades/q121-16-5/actual_commit_fixture_successor_result.json),
 [registration](../docs/upgrades/q121-16-5/ACTUAL_COMMIT_FIXTURE_SUCCESSOR_REGISTRATION.md)
@@ -43760,7 +43773,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
 | [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | CLOSED_BOUNDED_CURRENT_CAPABILITY_WITH_OWNER_ACCEPTED_LIMITS / NOT_FULL_GUIDE_PASS / 16.6_AND_16.8_DEPENDENCIES_RETAINED |
-| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | NARROW_COMMIT_FIXTURE_AND_375_PURE_16_SUBTESTS_ARCHITECTURE_CLEANUP_PASS / SOURCE_OUTPUT_HELD / PHASE_OPEN |
+| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | CHECKPOINT_ADMISSION_SEAL_FAIL_METADATA_MAPPING / PURE_NOT_RUN / SOURCE_OUTPUT_HELD / PHASE_OPEN |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
 | [Q121-16.8](#q121-16-8) |16-W01..W06 | Final-source artifacts, applicable coverage, separately authorized remote gate and handoff | PROPOSED_NOT_STARTED |
@@ -46118,7 +46131,23 @@ admission precedes finance; no full-phase PASS or16.5/CI/publication activation.
 <a id="q121-16-5"></a>
 #### Phase Q121-16.5 - Observed Liquidity, Parent/Package Coverage And Calibratable Costs
 
-**Current COMMIT fixture successor result (12 November2026):**
+**Current checkpoint admission preparation result (12 November2026):**
+[Report](../docs/upgrades/q121-16-5/CHECKPOINT_INVENTORY_PREFLIGHT_REPORT.md),
+[facts](../docs/upgrades/q121-16-5/checkpoint_inventory_preflight_result.json),
+[registration](../docs/upgrades/q121-16-5/CHECKPOINT_INVENTORY_PREFLIGHT_REGISTRATION.md)
+and [cleanup](../docs/maintenance/Q121_16_5_CHECKPOINT_INVENTORY_PREFLIGHT_CLEANUP.md).
+Owner approves preparation/seal/pure only, not actual decode/native. New source
+and tests written but sealFAIL: normalized receipt has delta_pins, new adapter
+asks evidence_pins. Stops before entry/scratch; collect/pure/architectureNOT_RUN.
+No source/test edits or retries after failure. Capture failed-source pins and
+tool-output transcript separately, not a retrospective entryPASS. Metadata/
+no-scratch cleanupPASS only; no deletion/reclaimed-space/host inactivity claim.
+Carry119.984221s plus failedcommand0.222641s and30s allowance:150.206862/600s
+upperdebit. Old375/16subtestsPASS and allFAILs retained; six cases/outputHELD.
+[Mapping successor](../docs/upgrades/q121-16-5/CHECKPOINT_METADATA_SCHEMA_SUCCESSOR_PROPOSAL.md)
+needs approval, phaseOPEN; no actual decode/native/16.6/CI/push/release.
+
+**Previous COMMIT fixture successor result (12 November2026):**
 [Report](../docs/upgrades/q121-16-5/ACTUAL_COMMIT_FIXTURE_SUCCESSOR_REPORT.md),
 [facts](../docs/upgrades/q121-16-5/actual_commit_fixture_successor_result.json),
 [registration](../docs/upgrades/q121-16-5/ACTUAL_COMMIT_FIXTURE_SUCCESSOR_REGISTRATION.md)
@@ -46450,6 +46479,24 @@ firm RFQ/native-spread or venue PM needs its own evidence, not an alias of this 
 actual source windows, model parameters, uncertainty, source/native pins and cleanup.
 **Commit Boundary / Rollback:** separate policy correctness fixes from any
 approved calibration/performance change; retain explicit model/profile versions.
+
+**Checkpoint Admission Preparation Journal (12 November2026, Asia/Saigon):**
+- Owner approves preparing/sealing W0/W1 inventory admission and pure preflight
+  only. Parent writes strict immutable plans, plain-metadata/stat adapter and
+  closed context; disjoint delegate authors synthetic tests without execution,
+  then closes. No production/Rust/economics/roster/publisher/endpoint change.
+- Register exact lane/scratch and unchanged caps with stricter512MiB RSS;
+  carry119.984221s into600s. No actual payload read, source scan or native grant.
+- First seal fails before entry/scratch at metadata adapter KeyError:
+  evidence_pins is wrong for historical normalized result's delta_pins. This
+  is our mapping error, not corrupt source or financial engine. Stop; no source/
+  test changes/retry, collect/pure/architectureNOT_RUN. Historical375PASS is
+  not substituted for current tests. Keep transcript and failed-source pins.
+- Metadata-only cleanup records absent scratch/0deletion, protects source,
+  old evidence and stat-only payload custody; no host-wide activity claim.
+  Upperdebit150.206862/600s includes failure/oldcost/30s allowance. Propose
+  versioned mapping plus synthetic fixture, not a permissive fallback. Phase
+  staysOPEN; six cases/outputHELD, no decode/native/16.6/CI/release.
 
 **COMMIT Fixture Successor Journal (12 November2026, Asia/Saigon):**
 - Owner approves narrow synthetic COMMIT replacement and pure/architecture/
