@@ -19,7 +19,9 @@ CONTEXT = os.environ.get("Q121165_ACTUAL_CONTEXT", "original")
 if CONTEXT == "original":
     SUCCESSOR, LANE_NAME = None, "actual-output-source-01"
 else:
-    if CONTEXT == "g-bounds-diagnostic-01":
+    if CONTEXT == "g-bounds-qualification-01":
+        from . import bound165_qualification_context as SUCCESSOR
+    elif CONTEXT == "g-bounds-diagnostic-01":
         from . import bound165_diagnostic_context as SUCCESSOR
     elif CONTEXT == "g-bounds-source-01":
         from . import bound165_source_context as SUCCESSOR
@@ -129,6 +131,8 @@ def seal():
     start = time.monotonic()
     if LANE.exists() or SCRATCH.exists(): raise ValueError("EXCLUSIVE_NEW_LANE_REQUIRED")
     before, pins = resources(), source_pins()
+    if hasattr(SUCCESSOR, "admit_resources"):
+        SUCCESSOR.admit_resources(before)
     original = load(PHASE / "fx-regression-guard-successor-01/seal.json")["pins"]
     protected = {n: h for n, h in original.items() if n.startswith(("src/", "rust/"))}
     if any(pins.get(n) != h for n, h in protected.items()): raise ValueError("PRODUCTION_RUST_CHANGED")
@@ -145,6 +149,8 @@ def seal():
         scratch_inventory=[str(SCRATCH.relative_to(ROOT))], resources=before,
         preparation_seconds=time.monotonic() - start)
     entry.update(successor)
+    if hasattr(SUCCESSOR, "prepare_sealed"):
+        entry["input_reuse"] = SUCCESSOR.prepare_sealed(LANE, entry)
     if SUCCESSOR is not None and hasattr(SUCCESSOR, "pack_entry"):
         entry = SUCCESSOR.pack_entry(entry, ROOT)
         entry["otherentryfields"]["preparation_seconds"] = time.monotonic() - start
@@ -175,22 +181,43 @@ def worker(action):
             result = dict(status="PASS" if not code else "FAIL_RETAINED", violations=violations)
         else:
             import pytest
-            reports, roster = [], []
+            reports, roster, journals = [], [], []
+            journal_controls = None
+            if action == "tests" and getattr(SUCCESSOR, "DURABLE_NODE_RESULTS", False):
+                from .node165_journal import self_check
+                journal_controls = self_check(SCRATCH / "journal-controls")
             class Capture:
                 def pytest_collection_modifyitems(self, session, config, items):
                     roster.extend(i.nodeid for i in items)
                     if action == "tests" and roster != load(LANE / "collect/result.json")["roster"]:
                         raise RuntimeError("SEALED_COLLECTION_DRIFT")
+                    if action == "tests" and getattr(SUCCESSOR, "DURABLE_NODE_RESULTS", False):
+                        from .node165_journal import NodeJournal
+                        journals.append(NodeJournal(LANE / action / "nodes.jsonl", roster,
+                            entry_sha256=digest(LANE / "entry.json"),
+                            collection_sha256=digest(LANE / "collect/result.json.gz")))
                 def pytest_runtest_logreport(self, report):
                     reports.append(dict(nodeid=report.nodeid, when=report.when, outcome=report.outcome))
+                    if journals:
+                        journals[0].append(report.nodeid, report.when, report.outcome)
             argv = ["-q", "-x", "-o", "addopts=", "-p", "no:cacheprovider", "--basetemp", str(SCRATCH / action),
                     "--junitxml", str(LANE / action / "junit.xml"), *entry["tests"]]
             if action == "collect": argv.insert(0, "--collect-only")
-            code = int(pytest.main(argv, plugins=[Capture()]))
+            try:
+                code = int(pytest.main(argv, plugins=[Capture()]))
+            finally:
+                for journal in journals:
+                    journal.close()
             bad = [r for r in reports if r["outcome"] != "passed"]
             code = code or int(bool(bad))
             result = dict(status="PASS" if not code else "FAIL_RETAINED", cases=len(roster), roster=roster,
                           reports=reports, bad_reports=bad, tests_executed=action == "tests")
+            if journals:
+                result["durable_progress"] = journals[0].reconcile(reports, require_complete=not code)
+                result["journal_controls"] = journal_controls
+            if getattr(SUCCESSOR, "COMPRESS_JUNIT", False):
+                from .node165_journal import compress_junit
+                result["junit"] = compress_junit(LANE / action / "junit.xml")
             if action == "tests" and not code and hasattr(SUCCESSOR, "after_tests"):
                 result["preparation"] = SUCCESSOR.after_tests(LANE)
         state = execution.snapshot()

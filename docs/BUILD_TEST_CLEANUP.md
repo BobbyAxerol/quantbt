@@ -1,6 +1,20 @@
 # Build And Test Cleanup
 
-Latest Q121-16.5 bound-diagnostic/source fail-stop exit:
+Latest Q121-16.5 durable-pure fail-stop exit:
+[Report](upgrades/q121-16-5/COMBINED_BOUND_QUALIFICATION_REPORT.md),
+[facts](upgrades/q121-16-5/combined_bound_qualification_result.json) and
+[host cleanup](maintenance/Q121_16_5_COMBINED_BOUND_QUALIFICATION_CLEANUP.md).
+Fresh111PASS/oneFAIL/55NOT_RUN, durable336reports/JUnit reconcile, no time/RSS
+stop. D04 whole-packet reason abbreviated/unknown; no repair/retry, architecture
+NOT_RUN. Host158PIDs/1283pins/10files/0busy; exact synthetic scratch1036288
+allocatedB removed (legacy logical-key label), observedfree+1712128B, scratch0.
+After receipt retained2306048B/2.25MiB, phase64704512B/96MiB. Input reuse uses
+authenticated hardlinks; old bytes/mtime, allFAILs/source/data/artifacts kept.
+New JUnit losslessly compressed/readback before only new raw encoding removed.
+Sourceupper811.976539/900s carries oldcosts/allowance, native unchanged. No
+native/account/decode/build/network/16.6/CI/release; whole phaseOPEN.
+
+Previous Q121-16.5 bound-diagnostic/source fail-stop exit:
 [Report](upgrades/q121-16-5/COMBINED_BOUND_REPORT.md),
 [facts](upgrades/q121-16-5/combined_bound_result.json) and
 [host cleanup](maintenance/Q121_16_5_COMBINED_BOUND_CLEANUP.md).

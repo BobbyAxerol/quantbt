@@ -2,7 +2,24 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Current result - Q121-16.5 declared bounds fit; pure time-guard FAIL_RETAINED:**
+**Current result - Q121-16.5 durable custody PASS; pure111PASS/oneFAIL/55NOT_RUN:**
+[Report](../docs/upgrades/q121-16-5/COMBINED_BOUND_QUALIFICATION_REPORT.md),
+[facts](../docs/upgrades/q121-16-5/combined_bound_qualification_result.json) and
+[host cleanup](../docs/maintenance/Q121_16_5_COMBINED_BOUND_QUALIFICATION_CLEANUP.md).
+Source seal1283pins; reused167collection/sevendiagnosticdomains,138oldPASS kept
+separate. Sixjournal controlsPASS;336phase records exactly match terminal case
+results, JUnit kept losslessly. Fresh111PASS/oneD04whole-packetFAIL/55NOT_RUN,
+249distinctPASS in305targetunion. No time/RSS stop; architecture/finalcerts
+NOT_RUN. Root verdict.reason abbreviated in pytest text; staticoutputHOLD label
+is not proven cause. No financial/accounting correctness conclusion from this
+failure. Source/math reason closure also staysHELD, no native authority.
+Sourceupper811.976539/900s includes alloldcosts, successor45.449166/90s. Cleanup
+PASS/scratch0, retained2306048B/2.25MiB, phase64704512B/96MiB; caps/audit/core/
+Rust/accounting unchanged. No repair/retry/native/account/decode/build/network/
+16.6/CI/push/release. [Cold verdict diagnosis](../docs/upgrades/q121-16-5/COMBINED_COLD_VERDICT_DIAGNOSIS_PROPOSAL.md)
+requires separate approval; phaseOPEN.
+
+**Previous result - Q121-16.5 declared bounds fit; pure time-guard FAIL_RETAINED:**
 [Report](../docs/upgrades/q121-16-5/COMBINED_BOUND_REPORT.md),
 [source/math proof](../docs/upgrades/q121-16-5/COMBINED_BOUND_SOURCE_PROOF.md),
 [facts](../docs/upgrades/q121-16-5/combined_bound_result.json) and
@@ -43981,7 +43998,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
 | [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | CLOSED_BOUNDED_CURRENT_CAPABILITY_WITH_OWNER_ACCEPTED_LIMITS / NOT_FULL_GUIDE_PASS / 16.6_AND_16.8_DEPENDENCIES_RETAINED |
-| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | SEVEN_DECLARED_BOUNDS_FIT / PURE_TIME_GUARD_FAIL_RETAINED / REUSED_138_PASS / ARCHITECTURE_NOT_RUN / REASON_SOURCE_CLOSURE_HELD / NATIVE_OUTPUT_HELD / PHASE_OPEN |
+| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | SEVEN_DECLARED_BOUNDS_FIT / DURABLE_CUSTODY_PASS / FRESH_111_PASS_1_FAIL_55_NOT_RUN / REUSED_138_PASS / ARCHITECTURE_NOT_RUN / REASON_SOURCE_CLOSURE_HELD / NATIVE_OUTPUT_HELD / PHASE_OPEN |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
 | [Q121-16.8](#q121-16-8) |16-W01..W06 | Final-source artifacts, applicable coverage, separately authorized remote gate and handoff | PROPOSED_NOT_STARTED |
@@ -46339,14 +46356,55 @@ admission precedes finance; no full-phase PASS or16.5/CI/publication activation.
 <a id="q121-16-5"></a>
 #### Phase Q121-16.5 - Observed Liquidity, Parent/Package Coverage And Calibratable Costs
 
-**Current Status:** SEVEN_DECLARED_BOUNDS_FIT / PURE_TIME_GUARD_FAIL_RETAINED /
-FRESH_167_UNQUALIFIED / REUSED_138_PASS / ARCHITECTURE_NOT_RUN / CLEANUP_PASS /
+**Current Status:** SEVEN_DECLARED_BOUNDS_FIT / DURABLE_CUSTODY_PASS /
+FRESH_111_PASS_1_FAIL_55_NOT_RUN / REUSED_138_PASS / ARCHITECTURE_NOT_RUN / CLEANUP_PASS /
 TRANSITIVE_REASON_SOURCE_CLOSURE_HELD /
 POSITIVE_COMPLETE_PACKET_CONFORMANCE_NOT_QUALIFIED / EXACT_FAILURE_TUPLES_HELD /
 COMBINED_OUTPUT_ADMISSION_HELD / NINE_DIRECT_COMBINED_GAPS_OPEN /
 BOUNDED_SOURCE_PILOTS_PASS / OBSERVED_CALIBRATION_UNPROMOTED / PHASE_OPEN.
 
-**Current bound-breakdown journal (12 November 2026, Asia/Saigon):**
+**Current durable-qualification journal (12 November 2026, Asia/Saigon):**
+[Report](../docs/upgrades/q121-16-5/COMBINED_BOUND_QUALIFICATION_REPORT.md),
+[facts](../docs/upgrades/q121-16-5/combined_bound_qualification_result.json) and
+[cleanup](../docs/maintenance/Q121_16_5_COMBINED_BOUND_QUALIFICATION_CLEANUP.md).
+Beforeseal, readonlyreview catches file-onlyfsync durability; helper also syncs
+parentdirectories and JUnitencoding transition. Reviewerclosed beforeseal.
+Seal1283pins; reused167collection/sevendiagnosticdomains authenticated, six
+journal-onlycontrolsPASS. Pure14.946696s/RSS256233472B:111PASS/oneFAIL/55NOT_RUN,
+no resourceguardstop.336setup/call/teardownrecords match terminalreports;
+JUnit112cases/onefailure/zeroerrors/skips retained19203Braw->2947Bgzip with
+bothhashes.138oldPASS separate =249distinctPASS/305targetunion. D04positive
+whole-packet returnsFAIL_CLOSED; precedingroster/losslessroundtrip/literalreserve
+and separatefullcapture PASS, notwholeaccounting proof. Pytest abbreviates the
+reason; rootcauseUNKNOWN. Correctinitialchat attribution:outputHOLD is static
+base label, notprovenfailurecause. No post-failrepair/rerun; architecture and
+finalcertificatepublisherNOT_RUN. Transitivereport/atomicreasonclosureHELD.
+Preparation0.502471s+pure14.946696s+30sfinalcustody/diagnosis/cleanupallowance
+=45.449166/90snew; sourceupper811.976539/900s, oldtimeguard/costs/native577.677243s
+unchanged. Hostcleanup158PIDs/1283pins/10files/0busy, exactscratch1036288allocatedB
+removed (legacylogicalkey), observedfree+1712128B. Afterreceiptretained2306048B/
+2.25MiB/phase64704512B/96MiB, scratch0; alloldsource/data/wheels/FAILs kept.
+[Cold verdict diagnosis](../docs/upgrades/q121-16-5/COMBINED_COLD_VERDICT_DIAGNOSIS_PROPOSAL.md)
+proposed, notactivated: <=15sfromcurrentgrantremaining, exactsyntheticgolden only,
+fullverdictbeforeassertions, noengine/account/native orcode/fixture/oracle edits.
+No payload/decode/build/network/16.6/CI/push/release; phaseOPEN.
+
+**Historical approved durable-qualification successor entry (12 November 2026, Asia/Saigon):**
+Owner approves [successor](../docs/upgrades/q121-16-5/COMBINED_BOUND_QUALIFICATION_SUCCESSOR_PROPOSAL.md)
+and [registration](../docs/upgrades/q121-16-5/COMBINED_BOUND_QUALIFICATION_REGISTRATION.md)
+after5ae5fdb. Carry766.527373/900ssource, <=90snew including30sfinalcustody/
+cleanup, <=55s/command; old interruptedgate/cost retained. One worker/thread,
+RSS512MiB/scratch32MiB, retained2.25MiB/phase96MiB, incrementalforecast112KiB,
+disk5GiB+512MiB/RAM512MiB reserve. Seal reviewed controller/helper delta, reuse
+unchanged167collection/sevendomains by authenticatedhardlinks; sixjournal-only
+controls counted separately, persist/fsync allnode phases and reconcile final
+reports. Freshpure precedes architecture/certificates/cleanup; firstfailure
+stops, no automaticretry. Only exact registered ignoredscratch disposable after
+hostchecks. Outputcaps/audit/accounting unchanged; transitive report/atomic
+sourceclosure stillHELD, no native/account/payload/decode/build/network/16.6/
+CI/push/release. Qualification/architecture/cleanup pending at entry.
+
+**Previous bound-breakdown journal (12 November 2026, Asia/Saigon):**
 [Report](../docs/upgrades/q121-16-5/COMBINED_BOUND_REPORT.md),
 [source/math proof](../docs/upgrades/q121-16-5/COMBINED_BOUND_SOURCE_PROOF.md),
 [facts](../docs/upgrades/q121-16-5/combined_bound_result.json) and

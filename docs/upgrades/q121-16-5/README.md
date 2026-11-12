@@ -1,6 +1,18 @@
 # Q121-16.5 Current Evidence
 
-Latest: [bound breakdown report](COMBINED_BOUND_REPORT.md),
+Latest: [durable pure qualification report](COMBINED_BOUND_QUALIFICATION_REPORT.md),
+[facts](combined_bound_qualification_result.json) and
+[host cleanup](../../maintenance/Q121_16_5_COMBINED_BOUND_QUALIFICATION_CLEANUP.md).
+Fresh111PASS/oneD04whole-packetFAIL/55NOT_RUN,138oldPASS separate. Six journal
+controlsPASS;336phase records reconcile exactly to terminal results and lossless
+JUnit. No time/RSS stop. Root reason abbreviated; staticoutputHOLD label is not
+proven cause. Architecture/finalcertsNOT_RUN, no repair/retry/native. Source
+upper811.976539/900s, successor45.449166/90s, oldFAILs/costs kept. Scratch0,
+retained2306048B/2.25MiB, source reason closure/native conformance stillHELD.
+[Cold diagnosis proposal](COMBINED_COLD_VERDICT_DIAGNOSIS_PROPOSAL.md) needs separate
+approval; noaccount/decode/build/network/16.6/CI/release.
+
+Previous: [bound breakdown report](COMBINED_BOUND_REPORT.md),
 [source/math proof](COMBINED_BOUND_SOURCE_PROOF.md),
 [facts](combined_bound_result.json) and
 [host cleanup](../../maintenance/Q121_16_5_COMBINED_BOUND_CLEANUP.md).
