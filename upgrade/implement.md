@@ -2,7 +2,19 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Current result - Q121-16.5 scoped guard/regression/architecture PASS:**
+**Current preparation - Q121-16.5 actual emitter and six-case admission:**
+[Review/admission](../docs/upgrades/q121-16-5/ACTUAL_EMITTER_AND_CASE_ADMISSION.md),
+[scope](../docs/upgrades/q121-16-5/ACTUAL_OUTPUT_REVIEW_ADMISSION.md),
+[facts](../docs/upgrades/q121-16-5/actual_output_review_result.json) and
+[metadata-only cleanup](../docs/maintenance/Q121_16_5_ACTUAL_OUTPUT_REVIEW_CLEANUP.md).
+Source invalidation lowering, actual getter/codec/error certificate and source
+fill joins remain due; aliases, row masks, history duplication and committed
+partial/error custody explicitly mapped. Historical11prepared/13blocked slots
+of24are not fills. Six cases NOT_RUN/outputUNKNOWN_HOLD, phaseOPEN. Proposed
+source/pure, checkpoint and native gates are separate approvals. No production
+change, decode, native/account/tests/build/HTTP or16.6/CI/push/release.
+
+**Previous result - Q121-16.5 scoped guard/regression/architecture PASS:**
 [Report](../docs/upgrades/q121-16-5/FX_REGRESSION_GUARD_REPORT.md),
 [facts](../docs/upgrades/q121-16-5/fx_regression_guard_result.json) and
 [cleanup](../docs/maintenance/Q121_16_5_FX_REGRESSION_GUARD_CLEANUP.md).
@@ -43704,7 +43716,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
 | [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | CLOSED_BOUNDED_CURRENT_CAPABILITY_WITH_OWNER_ACCEPTED_LIMITS / NOT_FULL_GUIDE_PASS / 16.6_AND_16.8_DEPENDENCIES_RETAINED |
-| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | NARROW_GUARD_PASS / REG2816_COMBINED_PASS / ARCH_HOST_CLEANUP_PASS / SIX_SOURCE_CASES_OUTPUT_HELD |
+| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | ACTUAL_EMITTER_REVIEW_COMPLETE / SIX_CASE_ADMISSION_PREPARED_HELD / REG2816_COMBINED_PASS / OUTPUT_UNKNOWN_HOLD |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
 | [Q121-16.8](#q121-16-8) |16-W01..W06 | Final-source artifacts, applicable coverage, separately authorized remote gate and handoff | PROPOSED_NOT_STARTED |
@@ -46062,6 +46074,19 @@ admission precedes finance; no full-phase PASS or16.5/CI/publication activation.
 <a id="q121-16-5"></a>
 #### Phase Q121-16.5 - Observed Liquidity, Parent/Package Coverage And Calibratable Costs
 
+**Current preparation (12 November2026):**
+[Actual-emitter review/admission](../docs/upgrades/q121-16-5/ACTUAL_EMITTER_AND_CASE_ADMISSION.md),
+[scope](../docs/upgrades/q121-16-5/ACTUAL_OUTPUT_REVIEW_ADMISSION.md),
+[metadata facts](../docs/upgrades/q121-16-5/actual_output_review_result.json) and
+[cleanup](../docs/maintenance/Q121_16_5_ACTUAL_OUTPUT_REVIEW_CLEANUP.md).
+Six NOT_RUN cases reconcile to11prepared/13blocked of24slots, not fills.
+Native FX capability is qualified, source bridge still emits holds not explicit
+invalidations. Actual getter/alias/mask/error/codec and source-fill proof remain
+due; complete outputUNKNOWN_HOLD. Register I01-I04 source/pure work first,
+checkpoint cause/key/density read and native pilots separately. Preparation
+does not authorize those gates; no production change/decode/native/test/build/
+HTTP/16.6/CI/push/release. Earlier narrow regression/architecturePASS retained.
+
 **Current regression guard successor result:**
 [Report](../docs/upgrades/q121-16-5/FX_REGRESSION_GUARD_REPORT.md) and
 [facts](../docs/upgrades/q121-16-5/fx_regression_guard_result.json):80purePASS,
@@ -46329,6 +46354,21 @@ firm RFQ/native-spread or venue PM needs its own evidence, not an alias of this 
 actual source windows, model parameters, uncertainty, source/native pins and cleanup.
 **Commit Boundary / Rollback:** separate policy correctness fixes from any
 approved calibration/performance change; retain explicit model/profile versions.
+
+**Actual Emitter / Admission Review Journal (12 November2026, Asia/Saigon):**
+- Owner approves static actual-emitter/full-output review and admission only;
+  one disjoint read-only reviewer checks getter/error paths and is closed.
+  No production edits, source/checkpoint decode, native/account or runtime tests.
+- Reconcile six sealed descriptors and24slots:11prepared,13blocked; GAP cases
+  retain no-command quarantine, not fabricated fill support. Source lowering
+  and actual trusted emitter/codec/error bounds remain real open obligations.
+- Record signed/unsigned reservation alias, row-validity masks, callable risk,
+  duplicate history, null/empty detail and committed partial/error custody.
+  Preserve4MiB/256array/256KiBheader limits; actual output staysUNKNOWN_HOLD.
+- Propose coherent I01-I04 source/pure package, separate two-checkpoint read
+  and subsequent exact-wheel/pilot gates. No old budget reset or cap increase,
+  no automatic launch, phase16.6/CI/push/release. Metadata/custody/resources
+  and no-scratch cleanup are recorded in the linked facts, not runtimePASS.
 
 **Regression Guard Successor Journal (12 November2026, Asia/Saigon):**
 - Seal1383inputs/original1164pins and production/Rust inventory unchanged.

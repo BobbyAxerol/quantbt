@@ -1,5 +1,12 @@
 # Build And Test Cleanup
 
+Latest Q121-16.5 actual-emitter/admission review:
+[Metadata-only exit](maintenance/Q121_16_5_ACTUAL_OUTPUT_REVIEW_CLEANUP.md)
+records no scratch/consumer/build/test environment or deletion. Runtime source
+hashes and historical stat identities reconcile without payload opens/decode;
+read-only reviewer closed. No reclaimed-space/host-wide inactivity claim. Six
+cases/full-outputHELD; future tests/decode/native pilot need separate admission.
+
 Latest Q121-16.5 scoped regression guard operational exit:
 [Host cleanup](maintenance/Q121_16_5_FX_REGRESSION_GUARD_CLEANUP.md) checks145PIDs/
 1418protected files,0busy/mismatch; removes only two registered guard import/

@@ -1,6 +1,17 @@
 # Q121-16.5 Current Evidence
 
-**Current successor: scoped guard/regression/architecture PASS:**
+**Current preparation: actual emitter reviewed; six-case admission HELD:**
+[Review/admission](ACTUAL_EMITTER_AND_CASE_ADMISSION.md),
+[scope](ACTUAL_OUTPUT_REVIEW_ADMISSION.md), [facts](actual_output_review_result.json)
+and [metadata-only cleanup](../../maintenance/Q121_16_5_ACTUAL_OUTPUT_REVIEW_CLEANUP.md).
+Source lowering still records invalidation holds rather than events; actual
+emitter/codec/error is not registered. Alias/mask/history/partial-error custody
+obligations are explicit. Historical11prepared/13blocked slots out of24are not
+fills. Six source cases NOT_RUN, outputUNKNOWN_HOLD. Proposed source/pure,
+derived-checkpoint and native gates require approval, not launch authority.
+No production change, decode, runtime tests/native/account/build/HTTP or16.6.
+
+**Previous successor: scoped guard/regression/architecture PASS:**
 [Report](FX_REGRESSION_GUARD_REPORT.md), [facts](fx_regression_guard_result.json)
 and [cleanup](../../maintenance/Q121_16_5_FX_REGRESSION_GUARD_CLEANUP.md).
 80purePASS(28guard cases), same-wheel fresh stage/identityPASS. Only107remaining
