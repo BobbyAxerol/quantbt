@@ -1,6 +1,17 @@
 # Q121-16.5 Current Evidence
 
-**Current admission, execution NOT_RUN:**
+**Current execution, public qualification FAIL retained:**
+[Native report](FX_NATIVE_QUALIFICATION_REPORT.md),
+[facts](fx_native_qualification_result.json) and
+[host cleanup](../../maintenance/Q121_16_5_FX_NATIVE_QUALIFICATION_CLEANUP.md).
+42pure/580engine(including16newFX)/82dependent testsPASS; fresh wheel build,
+RECORD and actual loaded FX handshakePASS. New package test module fails
+collection on a relative fixture import;0public cases executed/0accountcalls,
+regressionNOT_RUN. No retry or production change. Scratch cleaned, exact wheel
+and all FAIL/log/JUnit preserved. Narrow successor proposed separately;
+six source cases/output boundsHELD, phaseOPEN, no16.6/CI/push/release.
+
+**Previous admission, execution NOT_RUN:**
 [Native qualification proposal](FX_NATIVE_QUALIFICATION_ADMISSION.md),
 [planned public/Rust roster](FX_NATIVE_ACCEPTANCE_PLAN.md) and
 [metadata inventory](fx_native_admission_result.json). Source bde7438 is

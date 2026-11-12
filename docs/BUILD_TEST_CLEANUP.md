@@ -1,6 +1,15 @@
 # Build And Test Cleanup
 
-Latest Q121-16.5 native admission preparation:
+Latest Q121-16.5 native qualification operational exit:
+[Host cleanup](maintenance/Q121_16_5_FX_NATIVE_QUALIFICATION_CLEANUP.md) checks
+147PIDs/1418protected files,0busy/mismatch; removes only the three registered
+scratch roots, observedfree+1974108160B. Fresh wheel/build/loaded identity and
+42pure/580engine/82dependent results retained. Public collectionFAIL kept,
+0accountcalls/regressionNOT_RUN; cleanupPASS is not public qualificationPASS.
+All delegates closed; no data/artifact/env/service removed. New staging needs
+fresh exact-wheel installation; source cases/output boundsHELD, phaseOPEN.
+
+Previous Q121-16.5 native admission preparation:
 [Metadata-only exit](maintenance/Q121_16_5_FX_NATIVE_ADMISSION_CLEANUP.md)
 records no scratch/staging/env or deletion. Unchanged source/plain metadata
 and historical file identities only; no payload decode, Rust test/build,

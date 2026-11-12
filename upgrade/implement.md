@@ -2,7 +2,28 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Current result - Q121-16.5 native admission prepared, execution NOT_RUN:**
+**Current result - Q121-16.5 Rust/build PASS, public collection FAIL retained:**
+[Report](../docs/upgrades/q121-16-5/FX_NATIVE_QUALIFICATION_REPORT.md),
+[facts](../docs/upgrades/q121-16-5/fx_native_qualification_result.json) and
+[cleanup](../docs/maintenance/Q121_16_5_FX_NATIVE_QUALIFICATION_CLEANUP.md).
+42pure/580engine(including16FX)/82dependent testsPASS, exact offline wheel
+build/RECORD/loaded FX capabilityPASS. New package test has an invalid relative
+fixture import: collectionexit2,24publiccases collected but0cases executed and
+0accountcalls. Broad regression/architecture executionNOT_RUN, no retry or
+production fix. Hostcleanup147PIDs/1418pinsPASS, observedfree+1974108160B.
+Six source cases/output boundsHELD, phaseOPEN; narrow test-import successor
+proposed, not activated. No pilot/decode/16.6/CI/push/release.
+
+**Previous approval - Q121-16.5 bounded native qualification execution:**
+[Execution registration](../docs/upgrades/q121-16-5/FX_NATIVE_EXECUTION_REGISTRATION.md)
+records owner approval to seal harness/public controls, run offline Rust,
+build a fresh exact wheel, qualify loaded identity/public regressions and clean
+only the three registered scratch roots. Serial900s/command,1800s aggregate,
+RSS2GiB/scratch4GiB/diskreserve5GiB. No automatic retry or production fix after
+a new failure. Pilot and retained/checkpoint decode remain separate grants;
+six source cases/output boundsHELD, phaseOPEN, no16.6/CI/push/release.
+
+**Previous result - Q121-16.5 native admission prepared, execution NOT_RUN:**
 [Admission](../docs/upgrades/q121-16-5/FX_NATIVE_QUALIFICATION_ADMISSION.md),
 [planned acceptance](../docs/upgrades/q121-16-5/FX_NATIVE_ACCEPTANCE_PLAN.md) and
 [inventory](../docs/upgrades/q121-16-5/fx_native_admission_result.json) prepare
@@ -43604,7 +43625,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
 | [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | CLOSED_BOUNDED_CURRENT_CAPABILITY_WITH_OWNER_ACCEPTED_LIMITS / NOT_FULL_GUIDE_PASS / 16.6_AND_16.8_DEPENDENCIES_RETAINED |
-| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | FX_NATIVE_ADMISSION_PREPARED / EXECUTION_NOT_RUN / SIX_SOURCE_CASES_HELD |
+| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | RUST_BUILD_IDENTITY_PASS / PUBLIC_COLLECTION_FAIL_RETAINED / HOST_CLEANUP_PASS / SIX_SOURCE_CASES_HELD |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
 | [Q121-16.8](#q121-16-8) |16-W01..W06 | Final-source artifacts, applicable coverage, separately authorized remote gate and handoff | PROPOSED_NOT_STARTED |
@@ -45962,7 +45983,24 @@ admission precedes finance; no full-phase PASS or16.5/CI/publication activation.
 <a id="q121-16-5"></a>
 #### Phase Q121-16.5 - Observed Liquidity, Parent/Package Coverage And Calibratable Costs
 
-**Current approved admission preparation:**
+**Current execution result:**
+[Report](../docs/upgrades/q121-16-5/FX_NATIVE_QUALIFICATION_REPORT.md) and
+[facts](../docs/upgrades/q121-16-5/fx_native_qualification_result.json):
+42pure/580engine/82dependent PASS; all16FXfunctions included once. Fresh build
+and actual loaded wheel/FX handshake PASS. Public package test collectionFAIL
+on relative fixture import;0accountcalls, regression/architectureNOT_RUN. No
+retry, production fix or next-phase activation. Hostcleanup PASS, wheel and
+all failure/log/JUnit/source identities retained. Separate narrow successor
+proposal does not authorize executing it; six source descriptors/outputHELD.
+
+**Previous approved bounded execution:**
+[Registration](../docs/upgrades/q121-16-5/FX_NATIVE_EXECUTION_REGISTRATION.md)
+authorizes G0..G6 sequentially, only after their preparation gates. Qualification
+source/tests and exact argv must be sealed before launch; no pilot/decode or
+production correction is implied. Every failed/partial command is retained and
+blocks subsequent execution, except required custody/cleanup. Phase remainsOPEN.
+
+**Previous approved admission preparation:**
 [Native admission](../docs/upgrades/q121-16-5/FX_NATIVE_QUALIFICATION_ADMISSION.md),
 [acceptance roster](../docs/upgrades/q121-16-5/FX_NATIVE_ACCEPTANCE_PLAN.md) and
 [inventory](../docs/upgrades/q121-16-5/fx_native_admission_result.json).
@@ -46058,7 +46096,7 @@ The failed decode and wrapper failures remain unchanged; exact-text recovery
 and raw-prefix byte comparison do not create replay admission. Charged
 decompression 1,765,380,253 bytes <2 GiB; original 224 MiB download, 512 MiB
 raw+scratch, 32 MiB evidence and clock/resource caps remain unchanged.
-**Status:** FX_NATIVE_ADMISSION_PREPARED / EXECUTION_NOT_RUN / SIX_SOURCE_CASES_HELD.
+**Status:** RUST_BUILD_IDENTITY_PASS / PUBLIC_COLLECTION_FAIL_RETAINED / HOST_CLEANUP_PASS / SIX_SOURCE_CASES_HELD.
 **Previous completed successor:** owner-approved
 [source/trace admission](../docs/upgrades/q121-16-5/SOURCE_TRACE_ADMISSION.md);
 bounded7GET/130,018bytes resolve official parameter/module schema and actual
@@ -46141,6 +46179,32 @@ firm RFQ/native-spread or venue PM needs its own evidence, not an alias of this 
 actual source windows, model parameters, uncertainty, source/native pins and cleanup.
 **Commit Boundary / Rollback:** separate policy correctness fixes from any
 approved calibration/performance change; retain explicit model/profile versions.
+
+**Native Execution Journal (12 November2026, Asia/Saigon):**
+- Sealed1374inputs/all1164preceding sources unchanged.42pure/580engine/82crate
+  testsPASS;16newFXfunctions are included in580, not counted again. Release
+  build230.448329s/outputSHAe54cdfb1...PASS; RECORD/actual extension origin,
+  API0.4/ABI0.5/FXschema1/capabilityPASS. No production runtime change.
+- Publiccollectionexit2: package test's relative fixture import is invalid in
+  this non-package test directory.24publiccases collected,0executed/0calls;
+  no broad regression or architecture execution afterwards. FAIL/entry/JUnit/
+  logs/case roster preserved. Parent test-integration error, not an engine or
+  accounting failure; no automatic source repair/retry.
+- Hostcleanup147PIDs/1418protected files/0busy/mismatchPASS; onlythree scratch
+  roots removed, observedfree+1974108160B. Operationalledger361.332622s,
+  metadata/30sinspection charge recorded separately, all within1800s.
+  [Narrow successor](../docs/upgrades/q121-16-5/FX_NATIVE_COLLECTION_SUCCESSOR_PROPOSAL.md)
+  needs approval: fix test import/collect-only gate, fresh-stage exact wheel,
+  public/regression/cleanup, without rebuilding unchanged Rust. Six casesHELD.
+- Owner approves the bounded sequence in the execution registration. Parent
+  implements explicit context/owner/source/command/capture gates; two disjoint
+  delegates write public and package synthetic controls without execution.
+  A third reviewer checks harness source before launch. All runtime/build/test
+  commands remain serial and charge one shared1800sledger; failures stop work.
+- No production/accounting/scientific change, old receipt edit, market pilot,
+  retained source/checkpoint decode, network, optimizer or16.6/CI/release grant.
+  Exact source/wheel/loaded identity and source-vs-public coverage are reported
+  independently; unavailable interfaces cannot silently become certified.
 
 **Native Admission Preparation Journal (12 November2026, Asia/Saigon):**
 - Owner approves admission preparation only. Reconcile unchanged source pins
