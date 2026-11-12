@@ -1,5 +1,15 @@
 # Build And Test Cleanup
 
+Latest Q121-16.5 bounded checkpoint reader source exit:
+[Host cleanup](maintenance/Q121_16_5_CHECKPOINT_READER_SOURCE_CLEANUP.md)
+checks158PIDs/1226source pins/118metadata hashes/11current files,0busy/mismatch;
+942historical stats and four actual payload stat references reconcile without
+payload byte opens. Exact synthetic scratch removed; observedfree+6778880B,
+legacy byte key3817472allocated blocks. Seal/collectionPASS;493primary/
+16subtestsPASS,1expected-error-spellingFAIL,77NOT_RUN, architectureNOT_RUN.
+No repair/retry; upperdebit255.479982/600s carries202.698709s, allFAILs retained.
+Scratch0; six actual cases/outputHELD, phaseOPEN; no actual decode/native/16.6.
+
 Latest Q121-16.5 metadata-schema successor exit:
 [Host cleanup](maintenance/Q121_16_5_CHECKPOINT_METADATA_SCHEMA_SUCCESSOR_CLEANUP.md)
 checks159PIDs/1220source pins/99metadata hashes/15current files,0busy/mismatch;

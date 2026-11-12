@@ -18,7 +18,9 @@ CONTEXT = os.environ.get("Q121165_ACTUAL_CONTEXT", "original")
 if CONTEXT == "original":
     SUCCESSOR, LANE_NAME = None, "actual-output-source-01"
 else:
-    if CONTEXT == "checkpoint-schema-successor-01":
+    if CONTEXT == "checkpoint-reader-source-01":
+        from . import checkpoint165_reader_context as SUCCESSOR
+    elif CONTEXT == "checkpoint-schema-successor-01":
         from . import checkpoint165_schema_context as SUCCESSOR
     elif CONTEXT == "checkpoint-inventory-preflight-01":
         from . import checkpoint165_context as SUCCESSOR

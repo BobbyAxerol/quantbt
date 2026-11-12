@@ -2,7 +2,20 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Current result - Q121-16.5 checkpoint metadata seal/pure/architecture PASS:**
+**Current result - Q121-16.5 bounded checkpoint reader synthetic FAIL_RETAINED:**
+[Report](../docs/upgrades/q121-16-5/CHECKPOINT_READER_SOURCE_REPORT.md),
+[facts](../docs/upgrades/q121-16-5/checkpoint_reader_source_result.json),
+[registration](../docs/upgrades/q121-16-5/CHECKPOINT_READER_SOURCE_REGISTRATION.md)
+and [cleanup](../docs/maintenance/Q121_16_5_CHECKPOINT_READER_SOURCE_CLEANUP.md).
+Seal/collect571PASS;493primary/16subtestsPASS,1error-spelling assertionFAIL,
+77NOT_RUN, architectureNOT_RUN. Decoder rejects trailing bytes with GZIP_ in
+the name; test expected name omits it. No post-failure source repair/retry.
+HostcleanupPASS, scratch0, evidence retained;255.479982/600s upperdebit carries
+202.698709s. [Narrow successor](../docs/upgrades/q121-16-5/CHECKPOINT_READER_ASSERTION_SUCCESSOR_PROPOSAL.md)
+needs approval. Actual W0/W1 decode/native still separate; six cases/output
+HELD/UNKNOWN, phase16.5 OPEN; no16.6/CI/push/release.
+
+**Previous result - Q121-16.5 checkpoint metadata seal/pure/architecture PASS:**
 [Report](../docs/upgrades/q121-16-5/CHECKPOINT_METADATA_SCHEMA_SUCCESSOR_REPORT.md),
 [facts](../docs/upgrades/q121-16-5/checkpoint_metadata_schema_successor_result.json),
 [registration](../docs/upgrades/q121-16-5/CHECKPOINT_METADATA_SCHEMA_SUCCESSOR_REGISTRATION.md)
@@ -43786,7 +43799,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
 | [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | CLOSED_BOUNDED_CURRENT_CAPABILITY_WITH_OWNER_ACCEPTED_LIMITS / NOT_FULL_GUIDE_PASS / 16.6_AND_16.8_DEPENDENCIES_RETAINED |
-| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | CHECKPOINT_METADATA_SEAL_485_PURE_16_SUBTESTS_ARCHITECTURE_CLEANUP_PASS / DECODE_NOT_AUTHORIZED / SOURCE_OUTPUT_HELD / PHASE_OPEN |
+| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | CHECKPOINT_READER_493_PURE_16_SUBTESTS_PASS_1_ASSERTION_FAIL_77_NOT_RUN / ARCHITECTURE_NOT_RUN / CLEANUP_PASS / DECODE_NOT_AUTHORIZED / SOURCE_OUTPUT_HELD / PHASE_OPEN |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
 | [Q121-16.8](#q121-16-8) |16-W01..W06 | Final-source artifacts, applicable coverage, separately authorized remote gate and handoff | PROPOSED_NOT_STARTED |
@@ -46144,6 +46157,25 @@ admission precedes finance; no full-phase PASS or16.5/CI/publication activation.
 <a id="q121-16-5"></a>
 #### Phase Q121-16.5 - Observed Liquidity, Parent/Package Coverage And Calibratable Costs
 
+**Current reader/scanner source result (12 November2026):**
+[Report](../docs/upgrades/q121-16-5/CHECKPOINT_READER_SOURCE_REPORT.md),
+[facts](../docs/upgrades/q121-16-5/checkpoint_reader_source_result.json),
+[registration](../docs/upgrades/q121-16-5/CHECKPOINT_READER_SOURCE_REGISTRATION.md)
+and [cleanup](../docs/maintenance/Q121_16_5_CHECKPOINT_READER_SOURCE_CLEANUP.md).
+Implement bytes-only bounded reader/bootstrap and inventory via existing source
+lowering/cold prefix; no matcher/account engine. Static review fixes numeric
+exponent and missing-snapshot handling before seal, but corresponding new tests
+are not reached. Seal1226pins/collect571PASS;493primary/16subtestsPASS,
+1expected-error-spelling assertionFAIL,77NOT_RUN, architectureNOT_RUN.
+Actual decoder rejects trailing bytes with CHECKPOINT_GZIP_TRAILING_MEMBER_OR_BYTES;
+test expected CHECKPOINT_TRAILING_MEMBER_OR_BYTES. Preserve FAIL, no retry.
+Hostcleanup158PIDs/118metadata hashes/942stats/11currentfilesPASS, scratch0;
+observedfree+6778880B. Upperdebit255.479982/600s carries202.698709s; no cap raise.
+[Assertion successor proposal](../docs/upgrades/q121-16-5/CHECKPOINT_READER_ASSERTION_SUCCESSOR_PROPOSAL.md)
+needs approval, including retained6MiB proposal to preserve all evidence.
+Actual W0/W1 decode/native separate; six cases/output HELD/UNKNOWN, phaseOPEN.
+No16.6/CI/push/release; old qualified metadata proof remains historical.
+
 **Current checkpoint metadata-schema successor result (12 November2026):**
 [Report](../docs/upgrades/q121-16-5/CHECKPOINT_METADATA_SCHEMA_SUCCESSOR_REPORT.md),
 [facts](../docs/upgrades/q121-16-5/checkpoint_metadata_schema_successor_result.json),
@@ -46508,6 +46540,25 @@ firm RFQ/native-spread or venue PM needs its own evidence, not an alias of this 
 actual source windows, model parameters, uncertainty, source/native pins and cleanup.
 **Commit Boundary / Rollback:** separate policy correctness fixes from any
 approved calibration/performance change; retain explicit model/profile versions.
+
+**Checkpoint Reader/Scanner Source Journal (12 November2026, Asia/Saigon):**
+- Owner approves bounded reader/scanner and synthetic gates only; no real
+  payload decode/native. Reuse prior admission/evidence without changing it.
+- Implement focused in-memory decoder and scanner; no filesystem loader or
+  durable read grant. Preserve bootstrap unknown ages and arrival group closure;
+  source input projections do not certify internal scheduler/full output.
+- Static reviewer finds huge-decimal allocation and missing-snapshot/empty-
+  history conflation; fix both and add tests before seal. Reviewer closes;
+  those new tests remain NOT_RUN after earlier assertion failure.
+- Seal1226pins/118predecessor hashes/942statsPASS; fresh571case collectionPASS.
+  Pure493primary/16subtestsPASS,1FAIL,77NOT_RUN: expected trailing-byte error
+  name omits GZIP_, decoder correctly rejects. No repair/retry after failure;
+  source/scanner completion and architecture not certified.
+- Hostcleanup158PIDs/1226pins/11currentfilesPASS, old source/evidence intact,
+  scratch0/observedfree+6778880B. Upperdebit255.479982/600s includes carry
+  202.698709s and30s allowance; same4MiB/96MiB caps. Propose exact two expected-
+  string corrections in separately approved successor with explicit6MiB retained
+  cap. Actual decode/native and16.6 remain unauthorized; phaseOPEN.
 
 **Checkpoint Metadata Schema Successor Journal (12 November2026, Asia/Saigon):**
 - Owner approves versioned delta_pins mapping, synthetic historical fixture,
