@@ -227,3 +227,18 @@ scratch0,16384allocatedB removed/20480B observed free delta. No cap change,
 retry or production patch. See [retained failure report](RUNTIME_SUCCESSOR_REPORT.md)
 and [structured result](RUNTIME_SUCCESSOR_RESULT.json). Further source recovery
 and runtime require a new explicit decision; all old FAILs/artifacts remain.
+
+## Approved Finite Source-Only Bound Recovery
+
+The owner approved20m/120s,16:29:37--16:49:37UTC, no old clock reset or runtime.
+[Registration](BOUND_RECOVERY_REGISTRATION.md) preserves failed source/test
+bytes before edits. Field breakdown retains299187B original upper bound;
+fixed-tape source feasibility/trace cardinality narrows only two text sequences
+203->27, giving216819B<262144B, unchanged arrays/masks/caps/economics.
+53new node executionsPASS plus17AST-bound reusedPASS/architecturePASS;911pins.
+Original failure stays historical. Installed full graph bound and snapshot-dtype
+capture remainHOLD/source-review gap, not an account bug or native proof.
+Host cleanup176PIDs/22protectedfiles/0busy,655360B reclaimed, scratch0.
+See [report](BOUND_RECOVERY_REPORT.md)/[JSON](BOUND_RECOVERY_RESULT.json).
+No staging/native/account/optimizer/build/network/CI/release; next decision is
+installed codec/domain source qualification, then separate runtime admission.

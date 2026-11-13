@@ -90,7 +90,7 @@ def test_sealed_source_and_full_bounds_are_finite_without_production():
     order = dict(native["order_execution"].fields)
     assert order["packages"].kind == "null"
     algorithm = dict(order["algorithms"].fields)
-    assert algorithm["trace_descriptions"].maximum == 203
+    assert algorithm["trace_descriptions"].maximum == 27
     assert algorithm["trace_descriptions"].item.maximum == 384
 
 

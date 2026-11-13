@@ -141,7 +141,7 @@ def _metadata(spec):
         package_risk_execution="NOT_CONFIGURED")
 
 
-def capture_plan(spec=None):
+def _capture_layout(spec=None):
     """Closed normal/exposed-partial output envelope, never a measured-size guess.
 
     The 32-action cap bounds commands. TWAP slots 2..87 bound places by 18;
@@ -201,6 +201,13 @@ def capture_plan(spec=None):
                   for a, b in (("task_times", "task_time_valid"), ("trace_ids", "trace_id_valid"),
                                ("trace_values", "trace_valid")))
     plan = replace(plan, masks=plan.masks + links)
+    return plan
+
+
+def capture_plan(spec=None):
+    spec = _sealed()[0] if spec is None else spec
+    plan = _capture_layout(spec)
+    plan, _ = _support("runtime_boundfix").tighten(plan, spec)
     bounds = plan.preflight()
     _need(bounds["status"] == "DECLARED_WIRE_DOMAIN_FITS", "complete output bound HOLD: " + str(bounds))
     return plan

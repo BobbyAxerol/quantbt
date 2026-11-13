@@ -48076,6 +48076,13 @@ Runtime successor disposition: [FAIL_RETAINED before finance](../docs/upgrades/q
 bound299187B exceeds262144B cap. Installed complete-graph bound remainsHOLD.
 Architecture/staging/identity/accounts/optimizers NOT_RUN; host cleanupPASS,
 scratch0. Keep every FAIL and cap; new source recovery requires approval.
+Subsequently approved source-only20m/120s successor:
+[bound recovery](../docs/upgrades/q121-16/BOUND_RECOVERY_REPORT.md),
+53newPASS+17reusedPASS/architecturePASS,911sourcepins. Fixed-tape source guards
+reduce only two trace text-sequence counts203->27; header bound216819B fits
+unchanged262144B cap. Original299187B failure/source/test retained. Installed
+complete-graph bound and snapshot-dtype codec remainHOLD; no financial runtime.
+Host cleanupPASS/scratch0. Further installed proof/runtime admission is separate.
 **Prepared:**13 November2026, Asia/Saigon, from5516400; preserve the unrelated
 owner plan hunk and every existing phase/report/failed receipt.
 **Purpose:** one explicit approval grants all enumerated in-scope operations,
