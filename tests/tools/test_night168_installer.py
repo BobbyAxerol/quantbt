@@ -4,7 +4,7 @@ import hashlib
 
 import pytest
 
-from tools.q121_runtime.night168_installer import PREFIXES,verify_members
+from tools.q121_runtime.night168_installer import PREFIXES,verify_members,verify_artifact_custody
 
 
 def fixture_members():
@@ -38,3 +38,21 @@ def test_installer_state_never_weakens_record_or_member_guards(mutation):
         fingerprint=base64.urlsafe_b64encode(hashlib.sha256(b'').digest()).decode().rstrip('=')
         members[PREFIXES[0]+'RECORD']+=f'.lock,sha256={fingerprint},0\n'.encode()
     with pytest.raises(ValueError): verify_members(members,combined)
+
+
+def test_record_union_cannot_transfer_a_member_between_distributions():
+    members,combined=fixture_members()
+    foreign,self_row=members[PREFIXES[1]+'RECORD'].splitlines(keepends=True)
+    members[PREFIXES[0]+'RECORD']+=foreign
+    members[PREFIXES[1]+'RECORD']=self_row
+    with pytest.raises(ValueError,match='distribution ownership'): verify_members(members,combined)
+
+
+def test_artifact_custody_rechecks_bytes_after_initial_read(tmp_path,monkeypatch):
+    from tools.q121_runtime import night168_installer as helper
+    monkeypatch.setattr(helper,'SOURCE',tmp_path)
+    artifact=tmp_path/'core.whl'; artifact.write_bytes(b'sealed')
+    seal={'artifacts':{'wheel':{'path':str(artifact),'sha256':hashlib.sha256(b'sealed').hexdigest()}}}
+    verify_artifact_custody(seal)
+    artifact.write_bytes(b'changed')
+    with pytest.raises(ValueError,match='artifact seal changed'): verify_artifact_custody(seal)

@@ -27,11 +27,22 @@ def verify_members(installed,combined):
     recorded=set()
     for prefix in PREFIXES:
         entries=p.verify_record(installed,prefix+'RECORD',exact=False)
+        original=p.verify_record(combined,prefix+'RECORD',exact=False)
+        owned_metadata={name for name in allowed if name.startswith(prefix)}
+        p.require(original<=entries<=original|owned_metadata,
+            'installed RECORD changed distribution ownership')
         p.require(not entries&recorded,'installed distribution RECORD overlap')
         recorded.update(entries)
     p.require(recorded==set(installed)-{'.lock'},'unrecorded installed distribution file')
     return dict(installer_state={'.lock':dict(bytes=0,sha256=hashlib.sha256(b'').hexdigest(),
         kind='REGULAR_UV_TARGET_LOCK_NOT_DISTRIBUTION_MEMBER')},records_verified=True)
+
+
+def verify_artifact_custody(seal):
+    for entry in seal['artifacts'].values():
+        path=p.canonical(entry['path'],exists=True)
+        p.require(path.is_relative_to(SOURCE) and p.digest(path)==entry['sha256'],
+            'artifact seal changed')
 
 
 def inputs(kind):
@@ -43,9 +54,7 @@ def inputs(kind):
         'producer command qualification required')
     apf,_,package=p.require_source_pins(seal['source_pins'])
     p.require(package==seal['package_sources'],'producer public source roster differs')
-    for entry in seal['artifacts'].values():
-        path=p.canonical(entry['path'],exists=True)
-        p.require(path.is_relative_to(SOURCE) and p.digest(path)==entry['sha256'],'artifact seal changed')
+    verify_artifact_custody(seal)
     core=Path(seal['artifacts']['wheel' if kind=='wheel' else 'sdist-wheel']['path'])
     p.require(apf.verify_artifacts(core,Path(seal['artifacts']['sdist']['path']))==package,
         'artifact source parity failed')
@@ -97,6 +106,7 @@ def qualify(lane,scratch,kind):
         'UV lock must be regular, single-link and empty')
     installed={n:path.read_bytes() for n,path in p.tree_files(target).items()}
     proof=verify_members(installed,combined)
+    verify_artifact_custody(seal)
     p.require(p.digest(seal_path)==SEAL_SHA and p.native_provenance()==native and p.digest(uv)==uv_sha,
         'producer/native custody changed')
     p.require_source_pins(seal['source_pins'])
@@ -120,4 +130,26 @@ def qualify(lane,scratch,kind):
         original_install_reused=kind=='wheel',**proof)
     p.verify_installed(result)
     p.save(lane/('installed-'+kind+'.json'),result)
+    return result
+
+
+def audit(lane,kind):
+    """Reconcile an existing receipt without claiming its consumer or reinstalling."""
+    seal_path,seal,_,native,combined,_=inputs(kind)
+    receipt_path=lane/('installed-'+kind+'.json')
+    receipt_sha=p.digest(receipt_path)
+    receipt=json.loads(receipt_path.read_bytes())
+    target=p.verify_installed(receipt)
+    p.require(not (target.parent/'consumer-intent.json').exists(),'consumer already claimed')
+    lock=p.canonical(target/'.lock',exists=True).stat()
+    p.require(stat.S_ISREG(lock.st_mode) and lock.st_nlink==1 and lock.st_size==0,
+        'UV lock must be regular, single-link and empty')
+    proof=verify_members({n:path.read_bytes() for n,path in p.tree_files(target).items()},combined)
+    verify_artifact_custody(seal)
+    p.require(p.digest(seal_path)==SEAL_SHA and p.digest(receipt_path)==receipt_sha
+        and p.native_provenance()==native,'cold custody changed')
+    result=dict(status='PASS_COLD_DISTRIBUTION_AND_ARTIFACT_CUSTODY',kind=kind,
+        receipt=str(receipt_path),receipt_sha256=receipt_sha,financial_calls=0,
+        installer_calls=0,producer_hooks=0,artifacts=seal['artifacts'],**proof)
+    p.save(lane/('ownership-'+kind+'.json'),result)
     return result

@@ -17,6 +17,7 @@ class ArtifactStage(NightStage):
                ROOT/'docs/upgrades/q121-16/N05_OFFLINE_ORIGIN_SUCCESSOR_01.md',
                ROOT/'docs/upgrades/q121-16/N05_METADATA_RECORD_SUCCESSOR_02.md',
                ROOT/'docs/upgrades/q121-16/HARNESS_RECOVERY_PACKAGE_2026_11_13.md',
+               ROOT/'docs/upgrades/q121-16/N05_CUSTODY_SOURCE_RECOVERY_01.md',
                ROOT/'tests/tools/test_night168_installer.py',
                ROOT/'tests/tools/test_night168_package.py']
         pins.update({str(p.relative_to(ROOT)):digest(p) for p in paths})
@@ -42,8 +43,11 @@ def dependencies(action):
             raise ValueError('N05_FINAL_SOURCE_GATE_'+name)
     if json.loads((N04/'controls/carry-is-0-opt1/parity.json').read_bytes())['status']!='PASS_BIT_EXACT':
         raise ValueError('N05_FINANCIAL_ABLATION_PARITY_REQUIRED')
-    required={'install-wheel':('pure','architecture','preflight'),'consumer-wheel':('install-wheel',),
-        'install-sdist':('consumer-wheel',),'consumer-sdist':('install-sdist',),
+    required={'install-wheel':('pure','architecture','preflight'),
+        'ownership-wheel':('install-wheel','ownership-pure'),
+        'ownership-sdist':('install-sdist','ownership-pure'),
+        'consumer-wheel':('ownership-wheel',),
+        'install-sdist':('consumer-wheel',),'consumer-sdist':('ownership-sdist',),
         'regression':('consumer-sdist',)}
     for name in required.get(action,()):
         if json.loads((LANE/'commands'/name/'receipt.json').read_bytes())['status']!='PASS':
@@ -65,20 +69,24 @@ def worker(action):
         from .night168_installer import qualify
         result=qualify(LANE,SCRATCH,action.removeprefix('install-'))
         return dict(status=result['status'],target=result['target'])
+    if action in ('ownership-wheel','ownership-sdist'):
+        from .night168_installer import audit
+        return audit(LANE,action.removeprefix('ownership-'))
     raise ValueError('N05_EXPLICIT_WORKER_ACTION')
 
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('action',choices=('collect','pure','architecture','preflight','build',
-        'install-wheel','consumer-wheel','install-sdist','consumer-sdist','regression','worker'))
+        'install-wheel','consumer-wheel','install-sdist','consumer-sdist','regression','worker',
+        'ownership-pure','ownership-wheel','ownership-sdist'))
     p.add_argument('--worker-action'); p.add_argument('--timeout',type=int,default=300)
     a=p.parse_args()
     if a.action=='build' or (a.action=='worker' and a.worker_action=='build'):
         raise ValueError('N05_PRODUCER_ALREADY_QUALIFIED_NO_REBUILD')
     if a.action=='worker': print(json.dumps(worker(a.worker_action),sort_keys=True)); return 0
     dependencies(a.action)
-    if a.action in ('collect','pure','regression'):
+    if a.action in ('collect','pure','regression','ownership-pure'):
         cmd=[sys.executable,'-B','-m','pytest','-q','-x','-p','no:cacheprovider',*TESTS]
         if a.action=='collect': cmd.append('--collect-only')
         else: cmd+=['--basetemp',str(SCRATCH/a.action),'--junitxml',str(LANE/(a.action+'-junit.xml'))]
