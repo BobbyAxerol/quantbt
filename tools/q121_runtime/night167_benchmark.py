@@ -1,5 +1,6 @@
 """Serial alternating public workload measurements on sealed N04 arms."""
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -10,10 +11,17 @@ import time
 
 from .night167 import LANE,ROOT,STAGE
 from .night167_statistics import matched_summary
-from .night167_worker import WORKLOADS,MAX_FRAME_BYTES
+from .night167_worker import WORKLOADS,MAX_FRAME_BYTES,SCHEMA,identity_hash,parse_json,pin_map,sha256
 from .night_stage import save
 
 ARMS=('B0','B1','B2')
+STARTUP_REUSE_LANE=STAGE.phase/'night-n04-06'
+RECOVERY_CHANGED_PINS=(
+    'tools/q121_runtime/night_stage.py','tools/q121_runtime/night167.py',
+    'tools/q121_runtime/night167_benchmark.py','tests/tools/test_night167_benchmark.py')
+RECOVERY_ADDED_PINS=(
+    'tests/tools/test_night_stage_inventory.py',
+    'docs/upgrades/q121-16/SCRATCH_INVENTORY_RECOVERY_2026_11_13.md')
 
 
 def lock_fd():
@@ -138,14 +146,103 @@ def run(workload,entry):
         for session in sessions.values(): session.close(graceful=False)
 
 
+def startup_reuse(entry):
+    """Re-audit the exact lane06 witnesses without importing either arm."""
+    source=STARTUP_REUSE_LANE
+    old_path=source/'arms-final.json'
+    def read(path):
+        if path.is_symlink() or not path.is_file() or path.resolve()!=path:
+            raise ValueError('N04_STARTUP_REUSE_REGULAR_CANONICAL_FILE')
+        return path.read_bytes()
+    old_raw=read(old_path); new_raw=read(entry)
+    old=parse_json(old_raw); new=parse_json(new_raw)
+    if (not isinstance(old,dict) or not isinstance(new,dict)
+            or not {'arms','pins'}<=old.keys() or not {'arms','pins'}<=new.keys()
+            or {k:v for k,v in old.items() if k!='pins'}!={k:v for k,v in new.items() if k!='pins'}
+            or not isinstance(old['arms'],dict) or set(old['arms'])!=set(ARMS)):
+        raise ValueError('N04_STARTUP_REUSE_ARM_IDENTITY_CHANGED')
+    old_pins=pin_map(old['pins']); new_pins=pin_map(new['pins'])
+    changed={str(ROOT/name) for name in RECOVERY_CHANGED_PINS}
+    added={str(ROOT/name) for name in RECOVERY_ADDED_PINS}
+    delta={name for name in old_pins.keys()|new_pins.keys() if old_pins.get(name)!=new_pins.get(name)}
+    if (old_pins.keys()-new_pins.keys() or new_pins.keys()-old_pins.keys()-added
+            or delta-changed-added or (delta & added & old_pins.keys())):
+        raise ValueError('N04_STARTUP_REUSE_UNAPPROVED_PIN_DELTA')
+    current=dict(new_pins)
+    for selected in new['arms'].values():
+        if not isinstance(selected,dict) or not {'core_root','native_root','core_version','native_version','files'}<=selected.keys():
+            raise ValueError('N04_STARTUP_REUSE_ARM_IDENTITY_REQUIRED')
+        for name,expected in pin_map(selected['files']).items():
+            if name in current and current[name]!=expected:
+                raise ValueError('N04_STARTUP_REUSE_CONFLICTING_PIN')
+            current[name]=expected
+    if any(sha256(name)!=expected for name,expected in current.items()):
+        raise ValueError('N04_STARTUP_REUSE_CURRENT_SOURCE_CHANGED')
+    old_sha=hashlib.sha256(old_raw).hexdigest()
+    old_verified_pins=dict(old_pins)
+    for selected in old['arms'].values(): old_verified_pins.update(selected['files'])
+    reused={}
+    for workload in WORKLOADS:
+        for arm in ARMS:
+            cell=source/'startup-preflight'/workload
+            result_path=cell/(arm+'-result.json'); protocol_path=cell/(arm+'-startup.jsonl')
+            if workload=='plot_report':
+                if result_path.exists() or result_path.is_symlink() or protocol_path.is_symlink() or (protocol_path.exists() and read(protocol_path)):
+                    raise ValueError('N04_STARTUP_REUSE_UNEXPECTED_PLOT_EVIDENCE')
+                continue
+            result_raw=read(result_path); row=parse_json(result_raw)
+            expected=dict(workload=workload,arm=arm,status='PASS_ZERO_ACCOUNT_STARTUP',financial_calls=0)
+            if row!=expected or type(row.get('financial_calls')) is not int:
+                raise ValueError('N04_STARTUP_REUSE_EXACT_ZERO_ACCOUNT_RESULT')
+            protocol=read(protocol_path); lines=protocol.splitlines(keepends=True)
+            if len(lines)!=2 or any(len(line)>MAX_FRAME_BYTES for line in lines):
+                raise ValueError('N04_STARTUP_REUSE_READY_CLOSED_ONLY')
+            ready,closed=(parse_json(line) for line in lines)
+            base=dict(schema=SCHEMA,arm=arm,workload=workload)
+            if (not isinstance(ready,dict) or not isinstance(closed,dict)
+                    or any(ready.get(k)!=v or closed.get(k)!=v for k,v in base.items())
+                    or ready.get('type')!='ready' or ready.get('status')!='READY'
+                    or closed!={**base,'type':'closed','status':'CLOSED','source_unchanged':True,
+                                'entry_sha256':old_sha,'samples':0}
+                    or closed.get('source_unchanged') is not True
+                    or type(closed.get('samples')) is not int):
+                raise ValueError('N04_STARTUP_REUSE_INVALID_ZERO_SAMPLE_PROTOCOL')
+            identity=ready.get('identity'); selected=old['arms'][arm]
+            required=dict(arm=arm,entry_path=str(old_path),entry_sha256=old_sha,
+                artifact_sha256=identity_hash(selected),pins_sha256=identity_hash(old_verified_pins),
+                core_root=str(Path(selected['core_root'])/'quantbt'),
+                native_root=str(Path(selected['native_root'])/'_quantbt_native'),
+                core_version=selected['core_version'],native_version=selected['native_version'])
+            if not isinstance(identity,dict) or any(identity.get(k)!=v for k,v in required.items()):
+                raise ValueError('N04_STARTUP_REUSE_READY_PROVENANCE_MISMATCH')
+            for field,root in (('core_import','core_root'),('native_import','native_root')):
+                name=identity.get(field)
+                if not isinstance(name,str) or name not in selected['files'] or not Path(name).is_relative_to(required[root]):
+                    raise ValueError('N04_STARTUP_REUSE_IMPORT_PROVENANCE_MISMATCH')
+            provenance=dict(source_lane=str(source),entry_path=str(old_path),entry_sha256=old_sha,
+                result_path=str(result_path),result_sha256=hashlib.sha256(result_raw).hexdigest(),
+                protocol_path=str(protocol_path),protocol_sha256=hashlib.sha256(protocol).hexdigest(),
+                ready=dict(path=str(protocol_path),line=1,sha256=hashlib.sha256(lines[0]).hexdigest()),
+                closed=dict(path=str(protocol_path),line=2,sha256=hashlib.sha256(lines[1]).hexdigest()),
+                allowed_pin_delta=sorted(delta))
+            reused[workload,arm]=dict(row,startup_reuse=provenance)
+    return reused
+
+
 def startup_preflight(entry):
+    reused=startup_reuse(entry)
     out=LANE/'startup-preflight'; out.mkdir(parents=True)
     save(out/'intent.json',dict(workloads=WORKLOADS,arms=ARMS,financial_calls=0,
+        reused_startups=len(reused),new_startups=len(WORKLOADS)*len(ARMS)-len(reused),
         protocol='READY_THEN_CLOSE_NEVER_SAMPLE',purpose='QUALIFY_ALL_FIXTURES_BEFORE_MEASUREMENT'))
     completed=[]
     for workload in WORKLOADS:
         cell=out/workload; cell.mkdir()
         for arm in ARMS:
+            if (workload,arm) in reused:
+                row=reused[workload,arm]
+                save(cell/(arm+'-result.json'),row); completed.append(row)
+                continue
             session=Session(arm,workload,cell,entry,'startup')
             try:
                 session.close()
@@ -153,6 +250,7 @@ def startup_preflight(entry):
                 save(cell/(arm+'-result.json'),row); completed.append(row)
             finally: session.close(graceful=False)
     save(out/'result.json',dict(status='PASS_ZERO_ACCOUNT_STARTUP_ALL_51',rows=completed,
+        reused_startups=len(reused),new_startups=len(completed)-len(reused),
         financial_calls=0,optimizer_proposals=0))
 
 

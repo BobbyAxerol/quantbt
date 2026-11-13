@@ -16,6 +16,18 @@ ROOT=Path(__file__).resolve().parents[2]
 OVERALL_DEADLINE=1794601368
 
 
+def scratch_allocated(path):
+    """Count owned scratch; ephemeral entries may disappear during the scan."""
+    seen,total=set(),0
+    for item in (path,*path.rglob('*')):
+        try: info=item.stat(follow_symlinks=False)
+        except FileNotFoundError: continue
+        key=(info.st_dev,info.st_ino)
+        if key not in seen:
+            seen.add(key); total+=info.st_blocks*512
+    return total
+
+
 def save(path,value):
     write_file(path.parent,path.name,json_bytes(value))
 
@@ -30,7 +42,9 @@ class NightStage:
             (4,4,'N04_RECEIPT_KEY_RECOVERY_20261113'),
             (4,5,'N04_NUMBA_INVENTORY_RECOVERY_20261113'),
             (4,6,'N04_DEPENDENCY_ORIGIN_RECOVERY_20261113'),
-            (5,4,'N05_INSTALLER_STATE_RECOVERY_20261113')}
+            (5,4,'N05_INSTALLER_STATE_RECOVERY_20261113'),
+            (4,7,'N04_SCRATCH_INVENTORY_RACE_RECOVERY_20261113'),
+            (5,5,'N05_SDIST_INVENTORY_SUCCESSOR_20261113')}
         if revision not in (1,2,3) and not exception:
             raise ValueError('at most two registered technical successors without exact owner exception')
         self.lane=self.phase/f'night-n0{number}-0{revision}'
@@ -44,11 +58,11 @@ class NightStage:
         ram=next(int(r.split()[1])*1024 for r in Path('/proc/meminfo').read_text().splitlines() if r.startswith('MemAvailable:'))
         state=dict(free_bytes=fs.f_bavail*fs.f_frsize,inodes=fs.f_favail,ram_available=ram,
             retained_bytes=sum(allocated(p) for p in self.phase.glob('night-n0*-*')),
-            scratch_bytes=allocated(self.phase/'scratch'))
+            scratch_bytes=scratch_allocated(self.phase/'scratch'))
         phases=[ROOT/f'.maturin/q121-16-{n}/attempt-001' for n in (5,6,7,8)]
         state['global_new_retained_bytes']=sum(allocated(p) for phase in phases for p in phase.glob('night-n0*-*'))
-        state['global_scratch_bytes']=sum(allocated(p) for phase in phases for p in (phase/'scratch').glob('night-n0*-*'))
-        external=allocated(Path('/tmp/quantbt-q121-night-n05'))
+        state['global_scratch_bytes']=sum(scratch_allocated(p) for phase in phases for p in (phase/'scratch').glob('night-n0*-*'))
+        external=scratch_allocated(Path('/tmp/quantbt-q121-night-n05'))
         state['global_scratch_bytes']+=external
         if self.number==5: state['scratch_bytes']+=external
         if check and (state['free_bytes']<5*1024**3+forecast or state['inodes']<10000
@@ -72,6 +86,8 @@ class NightStage:
         tools += ['docs/upgrades/q121-16/N04_RECEIPT_KEY_SUCCESSOR_03.md']
         tools += ['docs/upgrades/q121-16/N04_CACHE_INVENTORY_SUCCESSOR_04.md']
         tools += ['docs/upgrades/q121-16/HARNESS_RECOVERY_PACKAGE_2026_11_13.md']
+        tools += ['docs/upgrades/q121-16/SCRATCH_INVENTORY_RECOVERY_2026_11_13.md',
+                  'tests/tools/test_night_stage_inventory.py']
         tools += ['docs/upgrades/q121-14/public_example.py']
         if self.number==5:
             tools += [str(p.relative_to(ROOT)) for p in (ROOT/'tools/q121_runtime').glob('night168*.py')]

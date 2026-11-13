@@ -153,3 +153,27 @@ def audit(lane,kind):
         installer_calls=0,producer_hooks=0,artifacts=seal['artifacts'],**proof)
     p.save(lane/('ownership-'+kind+'.json'),result)
     return result
+
+
+def preserve_interrupted_sdist(lane):
+    """Preserve incomplete installer bytes before the one approved fresh target."""
+    previous=p.PHASE/'night-n05-04'
+    receipt=previous/'commands/install-sdist/receipt.json'
+    intent=previous/'install-sdist-logs/uv-install-intent.json'
+    p.require(p.digest(receipt)=='9f56596e227e4e5953ef212a385cf65a773658d2a4571654fde334e3bdcc03d3'
+        and p.digest(intent)=='00c51f5a6c2bbe32d17c72ac54140fbc2cb5ee25513b5ad2c718d71d732b8829',
+        'exact interrupted installer lineage required')
+    old=p.canonical(p.EXTERNAL/'sdist',exists=True)
+    p.require(not (old/'consumer-intent.json').exists(),'interrupted target already claimed')
+    destination=lane/'interrupted-sdist-target'
+    p.require(not destination.exists() and old.stat().st_dev==lane.stat().st_dev,
+        'fresh same-filesystem custody destination required')
+    before={n:p.digest(path) for n,path in p.tree_files(old).items()}
+    p.save(lane/'interrupted-sdist-before-move.json',dict(source=str(old),destination=str(destination),
+        files=before,receipt=str(receipt),receipt_sha256=p.digest(receipt),
+        installer_intent=str(intent),installer_intent_sha256=p.digest(intent),financial_calls=0))
+    old.rename(destination)
+    p.require({n:p.digest(path) for n,path in p.tree_files(destination).items()}==before,
+        'interrupted target bytes changed during custody move')
+    p.save(lane/'interrupted-sdist-preserved.json',dict(status='PASS_MOVED_WITHOUT_BYTE_CHANGE',
+        files=before,path=str(destination),financial_calls=0,installer_calls=0))

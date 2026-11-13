@@ -18,17 +18,21 @@ class ArtifactStage(NightStage):
                ROOT/'docs/upgrades/q121-16/N05_METADATA_RECORD_SUCCESSOR_02.md',
                ROOT/'docs/upgrades/q121-16/HARNESS_RECOVERY_PACKAGE_2026_11_13.md',
                ROOT/'docs/upgrades/q121-16/N05_CUSTODY_SOURCE_RECOVERY_01.md',
+               ROOT/'docs/upgrades/q121-16/SCRATCH_INVENTORY_RECOVERY_2026_11_13.md',
+               ROOT/'tests/tools/test_night_stage_inventory.py',
                ROOT/'tests/tools/test_night168_installer.py',
                ROOT/'tests/tools/test_night168_package.py']
         pins.update({str(p.relative_to(ROOT)):digest(p) for p in paths})
         return pins
 
 
-STAGE=ArtifactStage(5,revision=4,started=1794565620,wall_seconds=10800,command_seconds=10800,
-    retained_mib=128,scratch_mib=4096,successor_grant='N05_INSTALLER_STATE_RECOVERY_20261113')
+STAGE=ArtifactStage(5,revision=5,started=1794565620,wall_seconds=10800,command_seconds=10800,
+    retained_mib=128,scratch_mib=4096,successor_grant='N05_SDIST_INVENTORY_SUCCESSOR_20261113')
 LANE,SCRATCH=STAGE.lane,STAGE.scratch
+PREVIOUS=STAGE.phase/'night-n05-04'
 N04=ROOT/'.maturin/q121-16-7/attempt-001/night-n04-03'
 TESTS=('tests/tools/test_night168_package.py',
+    'tests/tools/test_night_stage_inventory.py',
     'tests/tools/test_night168_installer.py',
     'tests/tools/test_night166_artists.py','tests/tools/test_night166_projection.py',
     'tests/tools/test_night167_statistics.py','tests/tools/test_night167_benchmark.py',
@@ -45,12 +49,14 @@ def dependencies(action):
         raise ValueError('N05_FINANCIAL_ABLATION_PARITY_REQUIRED')
     required={'install-wheel':('pure','architecture','preflight'),
         'ownership-wheel':('install-wheel','ownership-pure'),
-        'ownership-sdist':('install-sdist','ownership-pure'),
+        'ownership-sdist':('install-sdist','pure'),
         'consumer-wheel':('ownership-wheel',),
-        'install-sdist':('consumer-wheel',),'consumer-sdist':('ownership-sdist',),
+        'install-sdist':('pure','architecture','preflight','consumer-wheel'),
+        'consumer-sdist':('ownership-sdist',),
         'regression':('consumer-sdist',)}
     for name in required.get(action,()):
-        if json.loads((LANE/'commands'/name/'receipt.json').read_bytes())['status']!='PASS':
+        reference=PREVIOUS if name=='consumer-wheel' else LANE
+        if json.loads((reference/'commands'/name/'receipt.json').read_bytes())['status']!='PASS':
             raise ValueError('N05_LOCAL_DEPENDENCY_'+name)
 
 
@@ -66,7 +72,8 @@ def worker(action):
     if action=='build':
         result=build_core(LANE,SCRATCH); return dict(status=result['status'],artifacts=result['artifacts'])
     if action in ('install-wheel','install-sdist'):
-        from .night168_installer import qualify
+        from .night168_installer import qualify,preserve_interrupted_sdist
+        if action=='install-sdist': preserve_interrupted_sdist(LANE)
         result=qualify(LANE,SCRATCH,action.removeprefix('install-'))
         return dict(status=result['status'],target=result['target'])
     if action in ('ownership-wheel','ownership-sdist'):
@@ -84,6 +91,8 @@ def main():
     a=p.parse_args()
     if a.action=='build' or (a.action=='worker' and a.worker_action=='build'):
         raise ValueError('N05_PRODUCER_ALREADY_QUALIFIED_NO_REBUILD')
+    if a.action in ('install-wheel','consumer-wheel','ownership-wheel'):
+        raise ValueError('N05_WHEEL_ALREADY_QUALIFIED_NO_REINSTALL_OR_ACCOUNT_REPEAT')
     if a.action=='worker': print(json.dumps(worker(a.worker_action),sort_keys=True)); return 0
     dependencies(a.action)
     if a.action in ('collect','pure','regression','ownership-pure'):

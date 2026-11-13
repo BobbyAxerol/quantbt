@@ -56,3 +56,33 @@ def test_artifact_custody_rechecks_bytes_after_initial_read(tmp_path,monkeypatch
     verify_artifact_custody(seal)
     artifact.write_bytes(b'changed')
     with pytest.raises(ValueError,match='artifact seal changed'): verify_artifact_custody(seal)
+
+
+@pytest.mark.parametrize('claimed',(False,True))
+def test_interrupted_sdist_preserves_bytes_and_never_moves_claimed_target(tmp_path,monkeypatch,claimed):
+    from tools.q121_runtime import night168_installer as helper
+    phase=tmp_path/'phase'; previous=phase/'night-n05-04'
+    receipt=previous/'commands/install-sdist/receipt.json'; receipt.parent.mkdir(parents=True)
+    receipt.write_bytes(b'failed')
+    intent=previous/'install-sdist-logs/uv-install-intent.json'; intent.parent.mkdir()
+    intent.write_bytes(b'interrupted')
+    external=tmp_path/'external'; old=external/'sdist'; (old/'site').mkdir(parents=True)
+    (old/'site/partial.py').write_bytes(b'partial bytes')
+    if claimed: (old/'consumer-intent.json').write_bytes(b'claimed')
+    lane=phase/'night-n05-05'; lane.mkdir()
+    monkeypatch.setattr(helper.p,'PHASE',phase)
+    monkeypatch.setattr(helper.p,'EXTERNAL',external)
+    digest=helper.p.digest
+    def sealed(path):
+        if path==receipt: return '9f56596e227e4e5953ef212a385cf65a773658d2a4571654fde334e3bdcc03d3'
+        if path==intent: return '00c51f5a6c2bbe32d17c72ac54140fbc2cb5ee25513b5ad2c718d71d732b8829'
+        return digest(path)
+    monkeypatch.setattr(helper.p,'digest',sealed)
+    if claimed:
+        with pytest.raises(ValueError,match='already claimed'): helper.preserve_interrupted_sdist(lane)
+        assert (old/'site/partial.py').read_bytes()==b'partial bytes'
+    else:
+        helper.preserve_interrupted_sdist(lane)
+        assert not old.exists()
+        assert (lane/'interrupted-sdist-target/site/partial.py').read_bytes()==b'partial bytes'
+        assert (lane/'interrupted-sdist-preserved.json').exists()
