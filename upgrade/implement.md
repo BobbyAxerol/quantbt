@@ -48303,8 +48303,9 @@ lane before any sample. The separately approved
 reuses those48 and qualifies only the three missing plot startups before timing.
 All old FAILs/costs remain; no completed study/control is reopened.
 Beyond the two named N04/N05 successors, at most two cumulative source-only
-schema/origin recoveries may be sealed before finance (currently1/2 used by
-the N05 distribution/artifact custody preflight).
+schema/origin recoveries may be sealed before finance (now2/2 used by N05
+custody and exact-attempt origin). Race/installer/host exceptions were approved
+separately, without resetting clocks/caps or relabeling prior FAILs.
 See [progress](../docs/upgrades/q121-16/N04_PROGRESS_AND_HOLD.md) and
 [ablation](../docs/upgrades/q121-16/N04_ENCODER_ABLATION_REPORT.md).
 **Goal:** measure current end-to-end costs, address at most two proven hotspots
@@ -48363,7 +48364,7 @@ artifact selection, never revert unrelated work or alter old receipts.
 <a id="q121-night-n05"></a>
 #### Phase Q121-N05 - Final Local Artifacts, Installed Consumers And Handoff
 
-**Status:** EXACT_LOCAL_ARTIFACTS_AND_WHEEL_CONSUMER_PASS / SDIST_PENDING.
+**Status:** EXACT_LOCAL_ARTIFACTS_AND_BOUNDED_CONSUMERS_PASS_WITH_COVERAGE_HOLDS.
 The qualified producer emitted core wheel/sdist/wheel-from-sdist once; the two
 wheels are byte-identical. Native remains the exact previously qualified wheel.
 Old tooling/installer FAILs remain immutable. The owner-approved
@@ -48372,13 +48373,17 @@ has pure/architecture/preflight and cold installed-byte qualification PASS:
 only UV's empty regular root `.lock` is installer state; all distribution
 RECORD/member/hash/privacy checks remain strict. No rebuild/reinstall of the
 existing wheel target. The wheel consumer completed exactly three financial
-calls with full outputs and accounting assertions PASS; no optimizer. A first
-sdist target install was interrupted by the inventory race before any consumer.
-The separately approved scratch-inventory successor preserves its partial
-bytes and permits one fresh physical sdist target, with the same frozen
-artifacts/consumer. Sdist consumer and final cleanup remain pending, within
-13:27UTC/20:27Asia-Saigon and all caps. Strict ownership/artifact cold preflight
-is source-only recovery1/2; the guard/installer exceptions were approved apart.
+calls with full outputs and accounting assertions PASS; no optimizer. The
+approved successors preserved the interrupted sdist target, then installed a
+new physical target from the same frozen artifact. Both consumers completed
+six financial calls total, matching financial/APF hashes and independent
+accounting; final326-node regression/architecture and host cleanup PASS.
+Scratch0;201592832allocated bytes reclaimed, all artifacts/partial bytes/FAILs
+retained. Completed before13:27UTC/20:27Asia-Saigon, no clock/cap reset.
+[Current bounded report](../docs/upgrades/q121-16/N05_LOCAL_ARTIFACT_REPORT.md)
+states the untested installed CLI/plot/Mode5 and wider qualification claims;
+this is not whole-guide/release-ready certification. Source-only recovery2/2
+is exhausted; guard/installer/host exceptions were approved separately.
 Earlier [checkpoint](../docs/upgrades/q121-16/N05_OFFLINE_PREFLIGHT_CHECKPOINT.md)
 and [hold](../docs/upgrades/q121-16/N05_PREPARATION_HOLD.md) remain historical.
 The [26-obligation checkpoint](../docs/upgrades/q121-16/NIGHT_REQUIREMENTS_CHECKPOINT.md)

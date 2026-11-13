@@ -1,0 +1,61 @@
+{
+  "schema": "quantbt.night.n05.local_handoff.v1",
+  "status": "PASS_BOUNDED_LOCAL_SCOPE_WITH_COVERAGE_HOLDS",
+  "core_version": "1.2.1",
+  "native_version": "0.4.4",
+  "platform_scope": "LOCAL_CPYTHON_3_12_ONLY",
+  "production_source_changed_during_harness_recovery": false,
+  "native_builds": 0,
+  "successful_producer_sequences": 1,
+  "core_wheel_sha256": "f93303ac5fc08177402441befb36f31bf616ea9dc5bdf90668d90b4eda164d4e",
+  "sdist_built_wheel_sha256": "f93303ac5fc08177402441befb36f31bf616ea9dc5bdf90668d90b4eda164d4e",
+  "sdist_sha256": "02b7df7f7c8fe10120d29b660e8d91079bce5fd1c6ca57a18dd12d60655931fa",
+  "native_wheel_sha256": "e54cdfb1a48be6706f91890d3afc1c1eea70111a2a15faeacbe3ac596a0c16fa",
+  "public_package_source_members": 487,
+  "financial_attempts": 6,
+  "financial_pass": 6,
+  "optimizer_calls": 0,
+  "consumer_results": [
+    {
+      "kind": "wheel",
+      "path": ".maturin/q121-16-8/attempt-001/night-n05-04/consumer-wheel.json",
+      "sha256": "d9ca3a456119e0f00d9b866765be654f2e4f698ae0aa06e9d80627c9bc221b9c",
+      "financial_attempts": 3,
+      "status": "PASS_BOUNDED_SYNTHETIC_LOCAL_CONSUMER"
+    },
+    {
+      "kind": "sdist",
+      "path": ".maturin/q121-16-8/attempt-001/night-n05-07/consumer-sdist.json",
+      "sha256": "0fffce696bf19834ea628c80361151028c202579d7734690721161464a931fcf",
+      "financial_attempts": 3,
+      "status": "PASS_BOUNDED_SYNTHETIC_LOCAL_CONSUMER"
+    }
+  ],
+  "final_regression_nodes_pass": 326,
+  "architecture": "PASS",
+  "cleanup": {
+    "path": ".maturin/q121-16-8/attempt-001/night-n05-cleanup-final.json",
+    "sha256": "6f9765c64c817c3886213651238de17f63adef804ea03ca0cfca2179319c9c50",
+    "host_pids_checked": 174,
+    "protected_files": 5218,
+    "busy": [],
+    "scratch_remaining_bytes": 0,
+    "removed_allocated_bytes": 201592832,
+    "observed_free_delta_bytes": 201592832,
+    "consumers_currently_installed": false
+  },
+  "command_receipts": 41,
+  "failed_command_receipts_retained": 7,
+  "guarded_seconds_subtotal": 164.39325351151638,
+  "cleanup_seconds_subtotal": 27.147210466093384,
+  "conservative_metadata_seconds": 150,
+  "observed_rss_max_bytes": 274444288,
+  "rss_unmeasured_receipts": 1,
+  "schema_origin_recoveries_used": 2,
+  "schema_origin_recovery_cap": 2,
+  "separate_owner_operational_exceptions": ["SCRATCH_RACE", "SDIST_TARGET", "HOST_CUSTODY"],
+  "not_evaluated_here": ["INSTALLED_CLI_EXPORTS", "INSTALLED_MODE5_OPTIMIZER", "ALL_FAMILY_OBSERVED_PROFILES", "REMOTE_PORTABILITY", "PUBLIC_AVAILABILITY"],
+  "publication": "NOT_AUTHORIZED",
+  "whole_guide_pass": false,
+  "goal_complete": false
+}
