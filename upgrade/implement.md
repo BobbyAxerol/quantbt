@@ -48364,6 +48364,10 @@ installed financial calls. Host cleanup PASS; see
 [original hold](../docs/upgrades/q121-16/N05_PREPARATION_HOLD.md). Narrow
 offline-origin successor consumed the explicit approval; further exact-metadata
 recovery is requested, preserving13:27UTC and all caps. No implicit retry/CI.
+The [26-obligation checkpoint](../docs/upgrades/q121-16/NIGHT_REQUIREMENTS_CHECKPOINT.md)
+reconciles96WP/310IDs, nine historical manifest references, seven N02 packet
+chains,32visual exports and82compressed study chunks without new execution;
+this is custody/coverage evidence, not final artifact or goal completion.
 **Goal:** qualify the exact final accepted local source on wheel/sdist/native
 consumers, preserve limits/privacy and present an honest release-review handoff.
 **Entry / Dependencies:** relevant N01..N04 correctness/contract gates closed;
