@@ -14,8 +14,8 @@ import zipfile
 from .night_stage import NightStage,ROOT,save
 from .qualify import digest
 
-STAGE=NightStage(4,revision=8,started=1794562680,wall_seconds=21600,command_seconds=21600,
-    retained_mib=224,scratch_mib=4096,successor_grant='N04_READY_PIN_SCHEMA_SUCCESSOR_20261113')
+STAGE=NightStage(4,revision=10,started=1794562680,wall_seconds=21600,command_seconds=21600,
+    retained_mib=224,scratch_mib=4096,successor_grant='N04_CONTINUATION_LAUNCH_GUARD_SUCCESSOR_20261113')
 LANE,SCRATCH=STAGE.lane,STAGE.scratch
 QUALIFIED_LANE=STAGE.phase/'night-n04-03'
 BASE_LANE=STAGE.phase/'night-n04-02'
@@ -35,6 +35,7 @@ CELLS=tuple(f'{recipe}-{scope}-{origin}' for recipe in ('ta','carry')
 
 def receipt_key(action,cell=None):
     from .night167_worker import WORKLOADS
+    if action=='continue-generic' and cell is None: return 'continue-generic-callback'
     if action=='benchmark':
         if cell not in WORKLOADS: raise ValueError('N04_EXPLICIT_WORKLOAD_REQUIRED')
         return 'benchmark-'+cell.replace('_','-')
@@ -206,27 +207,31 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('action',choices=('stage','identity','control','study','worker','pure','collect','architecture',
         'perfcollect','perftests','perfarchitecture','hash-benchmark','refresh-arms','forecast','benchmark','apf-benchmark',
-        'measurement-preflight','measurement-architecture','startup-preflight'))
+        'measurement-preflight','measurement-architecture','startup-preflight','continue-generic'))
     p.add_argument('--cell'); p.add_argument('--worker-action',choices=('stage','identity','control','study','hash-benchmark','refresh-arms','forecast'))
     p.add_argument('--arm',choices=('B1','B2')); p.add_argument('--rows',type=int,choices=(384,2048))
     p.add_argument('--timeout',type=int,default=300)
     a=p.parse_args()
+    if a.action=='benchmark' and a.cell=='generic_callback':
+        raise ValueError('N04_GENERIC_COLD_CONTINUATION_ONLY_NO_WARM_RERUN')
     if a.action=='worker':
         if a.worker_action!='refresh-arms': raise ValueError('N04_SUCCESSOR_NO_NEW_STUDY_OR_CONTROL')
         print(json.dumps(worker(a.worker_action,a.cell),sort_keys=True,default=str)); return 0
-    if a.action not in ('measurement-preflight','measurement-architecture','refresh-arms','startup-preflight','benchmark','apf-benchmark'):
+    if a.action not in ('measurement-preflight','measurement-architecture','refresh-arms','continue-generic','benchmark','apf-benchmark'):
         raise ValueError('N04_SUCCESSOR_MEASUREMENT_ONLY')
     dependencies={'stage':('collect','pure','architecture'), 'identity':('perftests','perfarchitecture'),
                   'control':('identity',), 'study':('identity',),
                   'hash-benchmark':('perftests','perfarchitecture','identity'),
                   'refresh-arms':('control-carry-is-0-opt1','measurement-preflight','measurement-architecture'),
                   'forecast':('refresh-arms',),'startup-preflight':('refresh-arms','forecast'),
-                  'benchmark':('refresh-arms','forecast','startup-preflight'),
-                  'apf-benchmark':('refresh-arms','forecast','startup-preflight')}
+                  'continue-generic':('refresh-arms','forecast','startup-preflight'),
+                  'benchmark':('continue-generic-callback',),
+                  'apf-benchmark':('continue-generic-callback',)}
     if a.action=='control' and a.cell=='carry-is-0-opt1':
         dependencies['control']+=('hash-benchmark',)
     for required in dependencies.get(a.action,()):
         reference=QUALIFIED_LANE if required in ('control-carry-is-0-opt1','forecast') else LANE
+        if required=='startup-preflight': reference=STAGE.phase/'night-n04-08'
         path=reference/'commands'/required/'receipt.json'
         if not path.is_file() or json.loads(path.read_bytes())['status']!='PASS':
             raise ValueError('N04_DEPENDENCY_GATE_'+required)
@@ -249,8 +254,12 @@ def main():
             'tests/tools/test_night167_worker.py',
             'tests/tools/test_night167_benchmark.py',
             'tests/tools/test_night_stage_inventory.py',
+            'tests/tools/test_night167_continuation.py',
             '--basetemp',str(SCRATCH/'measurement'),
             '--junitxml',str(LANE/'measurement-junit.xml')]
+    elif a.action=='continue-generic':
+        cmd=[sys.executable,'-B','-m','tools.q121_runtime.night167_continuation',
+            '--entry',str(LANE/'arms-final.json')]
     elif a.action=='startup-preflight':
         cmd=[sys.executable,'-B','-m','tools.q121_runtime.night167_benchmark',
             '--workload','generic_callback','--startup-only','--entry',str(LANE/'arms-final.json')]

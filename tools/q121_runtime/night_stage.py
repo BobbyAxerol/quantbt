@@ -47,7 +47,9 @@ class NightStage:
             (5,5,'N05_SDIST_INVENTORY_SUCCESSOR_20261113'),
             (5,6,'N05_SDIST_ORIGIN_RECOVERY_20261113'),
             (5,7,'N05_HOST_CUSTODY_SUCCESSOR_20261113'),
-            (4,8,'N04_READY_PIN_SCHEMA_SUCCESSOR_20261113')}
+            (4,8,'N04_READY_PIN_SCHEMA_SUCCESSOR_20261113'),
+            (4,9,'N04_COLD_CONTINUATION_SUCCESSOR_20261113'),
+            (4,10,'N04_CONTINUATION_LAUNCH_GUARD_SUCCESSOR_20261113')}
         if revision not in (1,2,3) and not exception:
             raise ValueError('at most two registered technical successors without exact owner exception')
         self.lane=self.phase/f'night-n0{number}-0{revision}'
@@ -91,6 +93,8 @@ class NightStage:
         tools += ['docs/upgrades/q121-16/HARNESS_RECOVERY_PACKAGE_2026_11_13.md']
         tools += ['docs/upgrades/q121-16/SCRATCH_INVENTORY_RECOVERY_2026_11_13.md',
                   'docs/upgrades/q121-16/N04_READY_PIN_SCHEMA_SUCCESSOR.md',
+                  'docs/upgrades/q121-16/N04_COLD_CONTINUATION_ADMISSION.md',
+                  'docs/upgrades/q121-16/N04_CONTINUATION_LAUNCH_GUARD_SUCCESSOR.md',
                   'tests/tools/test_night_stage_inventory.py']
         tools += ['docs/upgrades/q121-14/public_example.py']
         if self.number==5:
