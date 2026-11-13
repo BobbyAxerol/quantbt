@@ -148,6 +148,64 @@ def test_checkout_scrub_removes_empty_checkout_and_symlink_aliases(tmp_path):
     assert paths[0] == ""
 
 
+def test_checkout_scrub_admits_only_requested_original_interpreter_site_roots(tmp_path):
+    checkout = tmp_path / "checkout"
+    purelib = checkout / ".venv/lib/python3/site-packages"
+    platlib = checkout / ".venv/lib64/python3/site-packages"
+    for root in (purelib, platlib):
+        root.mkdir(parents=True)
+    arbitrary = checkout / "arbitrary"
+    configured = {"purelib": str(purelib), "platlib": str(platlib), "scripts": str(arbitrary)}
+    funcs = pure("interpreter_dependency_roots", "clean_sys_path",
+                 sysconfig=SimpleNamespace(get_paths=lambda: configured))
+    removed = ["", str(checkout), str(checkout / "src"), str(checkout / "fixtures"),
+               str(arbitrary), str(purelib / "nested"), str(platlib / "nested")]
+    for path in removed[1:]:
+        Path(path).mkdir(exist_ok=True)
+    paths = [*removed, str(purelib), str(platlib), "/stdlib"]
+    requested = [*removed[1:], str(purelib), str(platlib)]
+    assert funcs.clean_sys_path(paths, checkout) == ["/stdlib"]
+    assert funcs.interpreter_dependency_roots(paths) == [str(purelib), str(platlib)]
+    assert funcs.clean_sys_path(paths, checkout, requested) == [str(purelib), str(platlib), "/stdlib"]
+    assert funcs.clean_sys_path(paths, checkout, [str(purelib)]) == [str(purelib), "/stdlib"]
+    original_without_platlib = [path for path in paths if path != str(platlib)]
+    assert funcs.clean_sys_path(original_without_platlib, checkout, requested) == [str(purelib), "/stdlib"]
+    assert paths == [*removed, str(purelib), str(platlib), "/stdlib"]
+
+
+@pytest.mark.parametrize("kind", ["alias", "ancestor_alias", "dot", "missing"])
+def test_dependency_roots_reject_noncanonical_and_missing_configured_roots(tmp_path, kind):
+    checkout = tmp_path / "checkout"
+    site = checkout / ".venv/lib/site-packages"
+    site.mkdir(parents=True)
+    alias = checkout / "alias"
+    alias.symlink_to(site if kind == "alias" else site.parent, target_is_directory=True)
+    configured_root = {
+        "alias": str(alias), "ancestor_alias": str(alias / "site-packages"),
+        "dot": str(site.parent) + "/./site-packages", "missing": str(site / "missing"),
+    }[kind]
+    funcs = pure("interpreter_dependency_roots", "clean_sys_path",
+                 sysconfig=SimpleNamespace(get_paths=lambda: {
+                     "purelib": configured_root, "platlib": configured_root}))
+    paths = [configured_root, "/stdlib"]
+    assert funcs.interpreter_dependency_roots(paths) == []
+    assert funcs.clean_sys_path(paths, checkout, [configured_root]) == ["/stdlib"]
+
+
+def test_dependency_root_requests_do_not_admit_symlink_aliases(tmp_path):
+    checkout = tmp_path / "checkout"
+    site = checkout / ".venv/lib/site-packages"
+    site.mkdir(parents=True)
+    alias = tmp_path / "site-alias"
+    alias.symlink_to(site, target_is_directory=True)
+    funcs = pure("interpreter_dependency_roots", "clean_sys_path",
+                 sysconfig=SimpleNamespace(get_paths=lambda: {
+                     "purelib": str(site), "platlib": str(site)}))
+    assert funcs.interpreter_dependency_roots([str(site), str(alias)]) == [str(site)]
+    assert funcs.clean_sys_path([str(alias)], checkout, [str(site)]) == []
+    assert funcs.clean_sys_path([str(site)], checkout, [str(alias)]) == []
+
+
 @pytest.mark.parametrize("isolated,modules", [(False, {}), (True, {"quantbt": object()}),
     (True, {"quantbt.core": object()}), (True, {"_quantbt_native.core": object()}),
     (True, {"public15_worker": object()}), (True, {"public15_cases": object()})])
@@ -458,7 +516,8 @@ def test_pinned_finder_rejects_native_extension_fallback(tmp_path, monkeypatch, 
         finder.find_spec("_quantbt_native.engine", [str(directory)])
 
 
-def test_isolate_keeps_existing_identity_and_persistent_finder(tmp_path, monkeypatch):
+@pytest.mark.parametrize("recover_dependencies", [False, True])
+def test_isolate_keeps_existing_identity_and_persistent_finder(tmp_path, monkeypatch, recover_dependencies):
     loaders, selected = pinned_fixture(tmp_path, monkeypatch)
     selected.update(core_version="core-exact", native_version="native-exact")
     binary = Path(selected["native_root"]) / "_quantbt_native" / (
@@ -472,7 +531,15 @@ def test_isolate_keeps_existing_identity_and_persistent_finder(tmp_path, monkeyp
                                         ("_quantbt_native", "native_root", "native_version"))
     }
     modules["_quantbt_native.engine"] = SimpleNamespace(__file__=str(binary))
-    fake_sys = SimpleNamespace(path=["", str(tmp_path / "checkout"), "/stdlib"],
+    checkout = tmp_path / "checkout"
+    site = checkout / ".venv/lib/python3/site-packages"
+    site.mkdir(parents=True)
+    dependency_source = site / "night167_dependency_probe.py"
+    dependency_source.write_bytes(b"raise AssertionError('discovery only; never executed')\n")
+    dependencies = [str(site)] if recover_dependencies else []
+    isolated_paths = [selected["native_root"], selected["core_root"], *dependencies, "/stdlib"]
+    fake_sys = SimpleNamespace(path=["", str(checkout), str(checkout / "src"),
+                                   str(checkout / "fixtures"), *dependencies, "/stdlib"],
                                meta_path=[], executable="/python-isolated",
                                flags=SimpleNamespace(isolated=True), modules=modules)
     checked, imports = [], []
@@ -482,15 +549,23 @@ def test_isolate_keeps_existing_identity_and_persistent_finder(tmp_path, monkeyp
     def import_synthetic(name):
         assert isinstance(fake_sys.meta_path[0], loaders.PinnedPackageFinder)
         assert fake_sys.dont_write_bytecode is True
+        assert fake_sys.path == isolated_paths
+        dependency_spec = importlib.machinery.PathFinder.find_spec(
+            "night167_dependency_probe", fake_sys.path)
+        assert (dependency_spec is not None) == recover_dependencies
+        if dependency_spec is not None:
+            assert dependency_spec.origin == str(dependency_source)
         imports.append(name)
         return modules[name]
 
     def require_synthetic(name, record, field):
         assert fake_sys.meta_path[0].files == record["files"]
 
-    funcs = pure("dumps", "sha256", "identity_hash", "canonical_path", "clean_sys_path",
+    funcs = pure("dumps", "sha256", "identity_hash", "canonical_path",
+                 "interpreter_dependency_roots", "clean_sys_path",
                  "assert_selected", "isolate", sys=fake_sys,
-                 ROOT=tmp_path / "checkout", WORKLOADS=constants()["WORKLOADS"],
+                 sysconfig=SimpleNamespace(get_paths=lambda: {"purelib": str(site), "platlib": str(site)}),
+                 ROOT=checkout, WORKLOADS=constants()["WORKLOADS"],
                  THREAD_ENV=("OMP_NUM_THREADS",), os=SimpleNamespace(environ={"OMP_NUM_THREADS": "1"}),
                  PinnedPackageFinder=loaders.PinnedPackageFinder,
                  isolation_guard=lambda: None, verify_entry=lambda session: None,
@@ -518,7 +593,8 @@ def test_isolate_keeps_existing_identity_and_persistent_finder(tmp_path, monkeyp
         "native_modules": {name: module.__file__ for name, module in modules.items()
                            if name.startswith("_quantbt_native")},
         "native_binary_sha256": {"_quantbt_native.engine": selected["files"][str(binary)]},
-        "isolated_sys_path": [selected["native_root"], selected["core_root"], "/stdlib"],
+        "isolated_sys_path": isolated_paths,
+        "dependency_roots": dependencies,
         "numeric_threads": {"OMP_NUM_THREADS": "1"},
     }
 

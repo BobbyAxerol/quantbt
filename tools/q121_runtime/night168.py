@@ -16,16 +16,19 @@ class ArtifactStage(NightStage):
         paths=[ROOT/'docs/upgrades/q121-16/N05_LOCAL_ARTIFACT_REGISTRATION.md',
                ROOT/'docs/upgrades/q121-16/N05_OFFLINE_ORIGIN_SUCCESSOR_01.md',
                ROOT/'docs/upgrades/q121-16/N05_METADATA_RECORD_SUCCESSOR_02.md',
+               ROOT/'docs/upgrades/q121-16/HARNESS_RECOVERY_PACKAGE_2026_11_13.md',
+               ROOT/'tests/tools/test_night168_installer.py',
                ROOT/'tests/tools/test_night168_package.py']
         pins.update({str(p.relative_to(ROOT)):digest(p) for p in paths})
         return pins
 
 
-STAGE=ArtifactStage(5,revision=3,started=1794565620,wall_seconds=10800,command_seconds=10800,
-    retained_mib=128,scratch_mib=4096)
+STAGE=ArtifactStage(5,revision=4,started=1794565620,wall_seconds=10800,command_seconds=10800,
+    retained_mib=128,scratch_mib=4096,successor_grant='N05_INSTALLER_STATE_RECOVERY_20261113')
 LANE,SCRATCH=STAGE.lane,STAGE.scratch
 N04=ROOT/'.maturin/q121-16-7/attempt-001/night-n04-03'
 TESTS=('tests/tools/test_night168_package.py',
+    'tests/tools/test_night168_installer.py',
     'tests/tools/test_night166_artists.py','tests/tools/test_night166_projection.py',
     'tests/tools/test_night167_statistics.py','tests/tools/test_night167_benchmark.py',
     'tests/financial_wfo_q121163/test_request_identity_performance_parity.py',
@@ -39,8 +42,7 @@ def dependencies(action):
             raise ValueError('N05_FINAL_SOURCE_GATE_'+name)
     if json.loads((N04/'controls/carry-is-0-opt1/parity.json').read_bytes())['status']!='PASS_BIT_EXACT':
         raise ValueError('N05_FINANCIAL_ABLATION_PARITY_REQUIRED')
-    required={'build':('pure','architecture','preflight'),
-        'install-wheel':('build',),'consumer-wheel':('install-wheel',),
+    required={'install-wheel':('pure','architecture','preflight'),'consumer-wheel':('install-wheel',),
         'install-sdist':('consumer-wheel',),'consumer-sdist':('install-sdist',),
         'regression':('consumer-sdist',)}
     for name in required.get(action,()):
@@ -60,7 +62,8 @@ def worker(action):
     if action=='build':
         result=build_core(LANE,SCRATCH); return dict(status=result['status'],artifacts=result['artifacts'])
     if action in ('install-wheel','install-sdist'):
-        result=install(LANE,SCRATCH,action.removeprefix('install-'))
+        from .night168_installer import qualify
+        result=qualify(LANE,SCRATCH,action.removeprefix('install-'))
         return dict(status=result['status'],target=result['target'])
     raise ValueError('N05_EXPLICIT_WORKER_ACTION')
 
@@ -71,6 +74,8 @@ def main():
         'install-wheel','consumer-wheel','install-sdist','consumer-sdist','regression','worker'))
     p.add_argument('--worker-action'); p.add_argument('--timeout',type=int,default=300)
     a=p.parse_args()
+    if a.action=='build' or (a.action=='worker' and a.worker_action=='build'):
+        raise ValueError('N05_PRODUCER_ALREADY_QUALIFIED_NO_REBUILD')
     if a.action=='worker': print(json.dumps(worker(a.worker_action),sort_keys=True)); return 0
     dependencies(a.action)
     if a.action in ('collect','pure','regression'):

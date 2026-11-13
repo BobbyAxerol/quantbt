@@ -138,6 +138,27 @@ def run(workload,entry):
         for session in sessions.values(): session.close(graceful=False)
 
 
+def startup_preflight(entry):
+    out=LANE/'startup-preflight'; out.mkdir(parents=True)
+    save(out/'intent.json',dict(workloads=WORKLOADS,arms=ARMS,financial_calls=0,
+        protocol='READY_THEN_CLOSE_NEVER_SAMPLE',purpose='QUALIFY_ALL_FIXTURES_BEFORE_MEASUREMENT'))
+    completed=[]
+    for workload in WORKLOADS:
+        cell=out/workload; cell.mkdir()
+        for arm in ARMS:
+            session=Session(arm,workload,cell,entry,'startup')
+            try:
+                session.close()
+                row=dict(workload=workload,arm=arm,status='PASS_ZERO_ACCOUNT_STARTUP',financial_calls=0)
+                save(cell/(arm+'-result.json'),row); completed.append(row)
+            finally: session.close(graceful=False)
+    save(out/'result.json',dict(status='PASS_ZERO_ACCOUNT_STARTUP_ALL_51',rows=completed,
+        financial_calls=0,optimizer_proposals=0))
+
+
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__); p.add_argument('--workload',choices=WORKLOADS,required=True)
-    p.add_argument('--entry',type=Path,required=True); a=p.parse_args(); run(a.workload,a.entry)
+    p.add_argument('--entry',type=Path,required=True)
+    p.add_argument('--startup-only',action='store_true'); a=p.parse_args()
+    if a.startup_only: startup_preflight(a.entry)
+    else: run(a.workload,a.entry)

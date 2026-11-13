@@ -19,6 +19,7 @@ from pathlib import Path
 import resource
 import stat
 import sys
+import sysconfig
 import time
 import traceback
 from types import ModuleType
@@ -186,8 +187,25 @@ def verify_entry(session):
                 raise ValueError(f"unlisted {arm} {package} member")
 
 
-def clean_sys_path(paths, checkout):
-    return [path for path in paths if path and not Path(path).resolve().is_relative_to(checkout)]
+def interpreter_dependency_roots(paths):
+    configured = sysconfig.get_paths()
+    roots = []
+    for key in ("purelib", "platlib"):
+        value = configured.get(key)
+        if not isinstance(value, str) or value not in paths or value in roots:
+            continue
+        path = Path(value)
+        if (path.is_absolute() and str(path) == value and
+                str(path.resolve()) == value and path.is_dir()):
+            roots.append(value)
+    return roots
+
+
+def clean_sys_path(paths, checkout, dependency_roots=()):
+    admitted = (set(dependency_roots) & set(interpreter_dependency_roots(paths))
+                if dependency_roots else set())
+    return [path for path in paths if path and (
+        not Path(path).resolve().is_relative_to(checkout) or path in admitted)]
 
 
 def isolation_guard():
@@ -319,7 +337,8 @@ def isolate(session):
     verify_entry(session)
     selected = session["entry"]["arms"][session["arm"]]
     sys.dont_write_bytecode = True
-    sys.path[:] = clean_sys_path(sys.path, ROOT)
+    dependency_roots = interpreter_dependency_roots(sys.path)
+    sys.path[:] = clean_sys_path(sys.path, ROOT, dependency_roots=dependency_roots)
     sys.path[:0] = list(dict.fromkeys((selected["native_root"], selected["core_root"])))
     sys.meta_path.insert(0, PinnedPackageFinder(selected))
     require_selected_spec("quantbt", selected, "core_root")
@@ -353,6 +372,7 @@ def isolate(session):
                 "native_modules": {key: value for key, value in modules.items()
                                    if key.startswith("_quantbt_native")},
                 "native_binary_sha256": binaries, "isolated_sys_path": list(sys.path),
+                "dependency_roots": dependency_roots,
                 "numeric_threads": {name: os.environ.get(name) for name in THREAD_ENV}}
     return evidence, cases, identity
 

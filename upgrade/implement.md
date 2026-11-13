@@ -48291,12 +48291,15 @@ layout/example commits, preserve science/contracts/raw engine results.
 #### Phase Q121-N04 - Matched Performance, Mature WFO And Resource Closure
 
 **Status:** IN_PROGRESS_SOURCE_AND_FIXED_ACCOUNT_PARITY_PASS; fresh P-TA
-study COMPLETED28x128, carry forecast HOLD. Receipt-key successor qualified;
-timing worker now held before account/sample on a Numba-cache inventory mismatch;
-405source nodes139reused+266fresh,
-three APF-source nodes/architecture PASS;11controls complete. Additional
-owner-approved key-mapping successor has17pure/architecture PASS; old FAILs and
-all costs remain. Further inventory recovery requires its own owner exception.
+study COMPLETED28x128, carry forecast HOLD.11controls remain complete.
+Receipt-key/cache-inventory successors qualified; a later isolation failure
+stopped before account/sample because the interpreter dependency root was
+scrubbed. The owner-approved
+[finite harness recovery](../docs/upgrades/q121-16/HARNESS_RECOVERY_PACKAGE_2026_11_13.md)
+now has source/architecture/entry PASS; zero-account startup checks precede
+timing. All old FAILs/costs remain; no completed study/control is reopened.
+Beyond the two named N04/N05 successors, at most two cumulative source-only
+schema/origin recoveries may be sealed before finance (currently0/2 used).
 See [progress](../docs/upgrades/q121-16/N04_PROGRESS_AND_HOLD.md) and
 [ablation](../docs/upgrades/q121-16/N04_ENCODER_ABLATION_REPORT.md).
 **Goal:** measure current end-to-end costs, address at most two proven hotspots
@@ -48355,15 +48358,18 @@ artifact selection, never revert unrelated work or alter old receipts.
 <a id="q121-night-n05"></a>
 #### Phase Q121-N05 - Final Local Artifacts, Installed Consumers And Handoff
 
-**Status:** SOURCE_GATES_PASS / ACTUAL_OFFLINE_PREFLIGHT_HOLD.Original261pure/
-architecture/native-source provenance PASS; approved successor271pure and
-architecture PASS, but actual tooling RECORD has vendored metadata and exposes
-a resolver-fixture gap. Both FAILs stop before any PEP517 hook;0new artifacts/
-installed financial calls. Host cleanup PASS; see
-[current checkpoint](../docs/upgrades/q121-16/N05_OFFLINE_PREFLIGHT_CHECKPOINT.md) and
-[original hold](../docs/upgrades/q121-16/N05_PREPARATION_HOLD.md). Narrow
-offline-origin successor consumed the explicit approval; further exact-metadata
-recovery is requested, preserving13:27UTC and all caps. No implicit retry/CI.
+**Status:** EXACT_LOCAL_ARTIFACTS_PASS / INSTALLED_CONSUMERS_PENDING.
+The qualified producer emitted core wheel/sdist/wheel-from-sdist once; the two
+wheels are byte-identical. Native remains the exact previously qualified wheel.
+Old tooling/installer FAILs remain immutable. The owner-approved
+[finite harness recovery](../docs/upgrades/q121-16/HARNESS_RECOVERY_PACKAGE_2026_11_13.md)
+has pure/architecture/preflight and cold installed-byte qualification PASS:
+only UV's empty regular root `.lock` is installer state; all distribution
+RECORD/member/hash/privacy checks remain strict. No rebuild/reinstall of the
+existing wheel target, and no installed financial calls yet. Consumer execution
+and final cleanup remain pending, within13:27UTC/20:27Asia-Saigon and all caps.
+Earlier [checkpoint](../docs/upgrades/q121-16/N05_OFFLINE_PREFLIGHT_CHECKPOINT.md)
+and [hold](../docs/upgrades/q121-16/N05_PREPARATION_HOLD.md) remain historical.
 The [26-obligation checkpoint](../docs/upgrades/q121-16/NIGHT_REQUIREMENTS_CHECKPOINT.md)
 reconciles96WP/310IDs, nine historical manifest references, seven N02 packet
 chains,32visual exports and82compressed study chunks without new execution;

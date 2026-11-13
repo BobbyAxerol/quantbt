@@ -28,7 +28,9 @@ class NightStage:
         self.phase=ROOT/f'.maturin/q121-16-{number+3}/attempt-001'
         exception=(number,revision,successor_grant) in {
             (4,4,'N04_RECEIPT_KEY_RECOVERY_20261113'),
-            (4,5,'N04_NUMBA_INVENTORY_RECOVERY_20261113')}
+            (4,5,'N04_NUMBA_INVENTORY_RECOVERY_20261113'),
+            (4,6,'N04_DEPENDENCY_ORIGIN_RECOVERY_20261113'),
+            (5,4,'N05_INSTALLER_STATE_RECOVERY_20261113')}
         if revision not in (1,2,3) and not exception:
             raise ValueError('at most two registered technical successors without exact owner exception')
         self.lane=self.phase/f'night-n0{number}-0{revision}'
@@ -69,6 +71,7 @@ class NightStage:
         tools += ['docs/upgrades/q121-16/N04_NAMESPACE_SUCCESSOR_02.md']
         tools += ['docs/upgrades/q121-16/N04_RECEIPT_KEY_SUCCESSOR_03.md']
         tools += ['docs/upgrades/q121-16/N04_CACHE_INVENTORY_SUCCESSOR_04.md']
+        tools += ['docs/upgrades/q121-16/HARNESS_RECOVERY_PACKAGE_2026_11_13.md']
         tools += ['docs/upgrades/q121-14/public_example.py']
         if self.number==5:
             tools += [str(p.relative_to(ROOT)) for p in (ROOT/'tools/q121_runtime').glob('night168*.py')]

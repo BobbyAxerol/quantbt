@@ -75,3 +75,18 @@ def test_forecast_keeps_slow_late_control_and_holds_unaffordable_study(tmp_path,
     assert result['allowed_recipes']==['ta']
     assert result['recipes']['carry']['maximum_measured_is_seconds']==6.01
     assert result['recipes']['carry']['disposition'].startswith('HOLD_')
+
+
+def test_startup_checks_all_arms_and_fixtures_without_samples(tmp_path,monkeypatch):
+    opened=[]
+    class StartupSession:
+        def __init__(self,arm,workload,*args): opened.append((arm,workload))
+        def sample(self): raise AssertionError('startup must not execute an account')
+        def close(self,graceful=True): pass
+    monkeypatch.setattr(bench,'LANE',tmp_path)
+    monkeypatch.setattr(bench,'Session',StartupSession)
+    bench.startup_preflight(tmp_path/'entry.json')
+    result=json.loads((tmp_path/'startup-preflight/result.json').read_bytes())
+    assert len(opened)==len(result['rows'])==51
+    assert set(opened)=={(arm,workload) for arm in bench.ARMS for workload in bench.WORKLOADS}
+    assert result['financial_calls']==result['optimizer_proposals']==0

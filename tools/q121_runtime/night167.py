@@ -14,8 +14,8 @@ import zipfile
 from .night_stage import NightStage,ROOT,save
 from .qualify import digest
 
-STAGE=NightStage(4,revision=5,started=1794562680,wall_seconds=21600,command_seconds=21600,
-    retained_mib=224,scratch_mib=4096,successor_grant='N04_NUMBA_INVENTORY_RECOVERY_20261113')
+STAGE=NightStage(4,revision=6,started=1794562680,wall_seconds=21600,command_seconds=21600,
+    retained_mib=224,scratch_mib=4096,successor_grant='N04_DEPENDENCY_ORIGIN_RECOVERY_20261113')
 LANE,SCRATCH=STAGE.lane,STAGE.scratch
 QUALIFIED_LANE=STAGE.phase/'night-n04-03'
 BASE_LANE=STAGE.phase/'night-n04-02'
@@ -42,7 +42,7 @@ def receipt_key(action,cell=None):
         if cell not in ('B1-384','B1-2048','B2-384','B2-2048'):
             raise ValueError('N04_EXPLICIT_APF_CELL')
         return action+'-'+cell
-    if action not in ('measurement-preflight','measurement-architecture','refresh-arms') or cell is not None:
+    if action not in ('measurement-preflight','measurement-architecture','refresh-arms','startup-preflight') or cell is not None:
         raise ValueError('N04_SUCCESSOR_MEASUREMENT_ONLY')
     return action
 
@@ -206,7 +206,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('action',choices=('stage','identity','control','study','worker','pure','collect','architecture',
         'perfcollect','perftests','perfarchitecture','hash-benchmark','refresh-arms','forecast','benchmark','apf-benchmark',
-        'measurement-preflight','measurement-architecture'))
+        'measurement-preflight','measurement-architecture','startup-preflight'))
     p.add_argument('--cell'); p.add_argument('--worker-action',choices=('stage','identity','control','study','hash-benchmark','refresh-arms','forecast'))
     p.add_argument('--arm',choices=('B1','B2')); p.add_argument('--rows',type=int,choices=(384,2048))
     p.add_argument('--timeout',type=int,default=300)
@@ -214,14 +214,15 @@ def main():
     if a.action=='worker':
         if a.worker_action!='refresh-arms': raise ValueError('N04_SUCCESSOR_NO_NEW_STUDY_OR_CONTROL')
         print(json.dumps(worker(a.worker_action,a.cell),sort_keys=True,default=str)); return 0
-    if a.action not in ('measurement-preflight','measurement-architecture','refresh-arms','benchmark','apf-benchmark'):
+    if a.action not in ('measurement-preflight','measurement-architecture','refresh-arms','startup-preflight','benchmark','apf-benchmark'):
         raise ValueError('N04_SUCCESSOR_MEASUREMENT_ONLY')
     dependencies={'stage':('collect','pure','architecture'), 'identity':('perftests','perfarchitecture'),
                   'control':('identity',), 'study':('identity',),
                   'hash-benchmark':('perftests','perfarchitecture','identity'),
                   'refresh-arms':('control-carry-is-0-opt1','measurement-preflight','measurement-architecture'),
-                  'forecast':('refresh-arms',),'benchmark':('refresh-arms','forecast'),
-                  'apf-benchmark':('refresh-arms','forecast')}
+                  'forecast':('refresh-arms',),'startup-preflight':('refresh-arms','forecast'),
+                  'benchmark':('refresh-arms','forecast','startup-preflight'),
+                  'apf-benchmark':('refresh-arms','forecast','startup-preflight')}
     if a.action=='control' and a.cell=='carry-is-0-opt1':
         dependencies['control']+=('hash-benchmark',)
     for required in dependencies.get(a.action,()):
@@ -246,8 +247,12 @@ def main():
         cmd=[sys.executable,'-B','-m','pytest','-q','-x','-p','no:cacheprovider',
             'tests/tools/test_night167_apf.py','tests/tools/test_night167_custody.py',
             'tests/tools/test_night167_worker.py',
+            'tests/tools/test_night167_benchmark.py',
             '--basetemp',str(SCRATCH/'measurement'),
             '--junitxml',str(LANE/'measurement-junit.xml')]
+    elif a.action=='startup-preflight':
+        cmd=[sys.executable,'-B','-m','tools.q121_runtime.night167_benchmark',
+            '--workload','generic_callback','--startup-only','--entry',str(LANE/'arms-final.json')]
     elif a.action=='benchmark':
         from .night167_worker import WORKLOADS
         if a.cell not in WORKLOADS: raise ValueError('N04_EXPLICIT_WORKLOAD_REQUIRED')
