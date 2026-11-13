@@ -2,6 +2,16 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
+**Pending owner decision - five-stage local overnight package (13 November 2026, Asia/Saigon):**
+[Full authority/protocol/budgets](../docs/upgrades/q121-16/NIGHT_EXECUTION_PACKAGE_2026_11_13.md)
+and [N01..N05 detailed stages](#q121-night-package) are proposed for one approval.
+After approval, named preparation/tests/native cases/APF/performance/local
+builds, bounded technical successors, local commits and cleanup need no repeated
+question within their frozen scope. Maximum12h,512MiB new retained,4GiB scratch;
+no CI/push/merge/tag/PyPI. Existing runtime statuses below are unchanged.
+No goal or execution starts from this planning edit; new semantics, core
+correctness changes, budget overruns and missing data still need a decision.
+
 **Current result - Q121-16.5 reason source review complete; native admission proposed:**
 [Source review](../docs/upgrades/q121-16-5/REASON_SOURCE_CLOSURE_REVIEW.md),
 [facts](../docs/upgrades/q121-16-5/reason_source_review.json),
@@ -41363,6 +41373,10 @@ same-symbol hedge-mode inventory or a venue's isolated-liquidation semantics.
    on a dev-derived branch. Preserve dirty source/plan edits; no reset/stash/
    force-push, auto-merge or write into site-packages. Read linked guide A-I,
    [workspace rules](../AGENTS.md) and [cleanup](../docs/BUILD_TEST_CLEANUP.md).
+   A subsequently approved [named overnight package](#q121-night-package) counts
+   as approval for each of its enumerated stages and bounded operations; it
+   does not authorize unnamed phases, contract changes or remote publication.
+   That package remains PROPOSED until the owner explicitly approves it.
 2. Q121-01 pins installed baseline B0, source baseline B1 and eventual candidate
    B2 independently: actual imports, core/native hashes, Python/Rust/PyO3,
    dependency locks and schema/ABI versions. A current checkout is not itself
@@ -47986,6 +48000,357 @@ approved calibration/performance change; retain explicit model/profile versions.
   tests, decompression/HTTP/build/restore,CI/push/release or16.6. Request next
   approval for adapter/request writer+independent pure/cold gates only; native
   execution remains subject to later gate review and admission.
+
+<a id="q121-night-package"></a>
+### Q121 Overnight Package - Five Local Execution Stages
+
+**Status:** PROPOSED_WAITING_OWNER_APPROVAL / NO_GOAL_STARTED / NO_RUNTIME_STARTED.
+**Prepared:**13 November2026, Asia/Saigon, from5516400; preserve the unrelated
+owner plan hunk and every existing phase/report/failed receipt.
+**Purpose:** one explicit approval grants all enumerated in-scope operations,
+bounded successors and dependency transitions; avoid asking again for ordinary
+preparation, source gates, admitted native work, cleanup or local commits.
+**Detailed Execution Guide And Approval Contract:**
+[night package](../docs/upgrades/q121-16/NIGHT_EXECUTION_PACKAGE_2026_11_13.md).
+Every stage below additionally links the authoritative V1.4 guide; the package
+freezes admissions, not a new scientific methodology or a seventeenth phase.
+
+| Stage | Existing Owner | Goal | Wall Cap | New Retained |
+|---|---|---|---:|---:|
+| [Q121-N01](#q121-night-n01) |16.5 source/cold | Bind source proof, missing positive packets and durable runner |20m |1MiB |
+| [Q121-N02](#q121-night-n02) |16.5 native/disposition | Exact-wheel7-case conformance and bounded acceptance |30m |32MiB |
+| [Q121-N03](#q121-night-n03) |16.6 | Actual APF archives, contribution/replay and researcher charts |90m |96MiB |
+| [Q121-N04](#q121-night-n04) |16.7 | Matched performance plus two meaningful mature WFO studies |6h |224MiB |
+| [Q121-N05](#q121-night-n05) |16.8 local | Exact final wheel/sdist consumers, privacy and handoff |3h |128MiB |
+
+**Prospective Authority:** only an approval naming this package activates it.
+Then register/seal/run each stage without another approval, provided entry,
+budget and correctness gates pass. Max12h from launch, including authoring,
+review, execution and cleanup; allocated stages sum11h20m with40m safe-stop/
+custody reserve, not extra research. New retained481MiB<=512MiB global; owned
+RSS2GiB (cold512MiB), one numeric/financial/build owner, scratch4GiB peak and
+disk>=remaining incremental forecast+5GiB. Initial max-envelope admission
+needs9.5GiB free; current planning observation11946364928B is not launch proof.
+
+**Preapproved Recovery After Package Approval:** two successor lanes/stage,
+six total, inside the same budgets. Stop the failing lane, preserve every
+FAIL/cost, prove unchanged money/clocks/tolerances, seal a fresh successor and
+rerun only affected/unrun pure cases. Allowed: harness/origin/schema/getter/
+codec/ownership/metadata/cleanup and cold-oracle representation/provenance
+errors against the unchanged independent contract. Re-audit saved packets;
+no successful-account/optimizer rerun, extra N02 account, guessed checkpoint,
+lost-output replacement or generic error acceptance. New financial/math/
+core-correctness behavior, unsupported ingress/data, exhausted bounds or a
+third successor are outside authority; hold affected dependent execution.
+
+**Accepted Continuation Limits If Package Is Approved:** exact G01-G03 remain
+HOLD_EXACT_TUPLE; D01N is accepted only as a separate modeled semantic variant.
+Strict observed sequence/queue/latency/calibration and16.4 data/activity limits
+remain explicit. Their presence permits independent downstream LOCAL work,
+not whole-guide PASS or waiver of a mandatory release claim. New unexplained
+accounting/leakage/output loss blocks dependent finance. Negative economics/
+insufficient support/noisy performance do not become positive gates. N05 may
+qualify unaffected local artifact behavior while final readiness stays held.
+
+**Explicit Exclusions:** no new acquisition/decode of unadmitted data, private
+alpha/study/notebook, dependency download, new engine/FFI/cache authority,
+Ridge/estimator/search/default/support activation, loosened output/tolerance,
+remote CI/push/PR/merge/tag/release/PyPI or live action. Performance-only
+Python/Rust optimization with exact parity is scoped in N04; a real core
+correctness repair still needs separate approval. No guide/WP/310-row inflation.
+
+**Journal/Goal:** this is documentation-only planning; current311 pure PASS,
+source853.132880/900s, old grant86.605507/90s and native577.677243s are unchanged.
+Use append-only stage receipts and the [shared journal](#q121-journal-contract).
+After explicit approval/start-goal request, use the goal text in the detailed
+guide; do not mark unfinished required work achieved merely because time ends.
+Every outcome needs fresh/reused identities, per-stage work/costs, limits,
+protected hashes, host cleanup and next decisions. No background worker survives
+safe stop; no automatic phase/release promotion from a report or cleanup PASS.
+
+**Planning Verification (13 November 2026):** scoped links/anchors PASS; exactly
+five ordered stages, each with15required fields/direct guide links; budget and
+CI-resolution arithmetic PASS. Read-only review reconciled actual-account
+composition/numeraire and screen-versus-replay inference hazards as entry gates.
+Protected guide/companion hashes and the entire historical plan body preserved;
+owner hunk remains unstaged. No runtime/native/build/decode/benchmark/goal or
+scratch creation/deletion; no reclaimed-space claim. This checks the proposal,
+not executable source/native conformance. See the linked planning closeout.
+
+<a id="q121-night-n01"></a>
+#### Phase Q121-N01 - Source Proof Binding, Cold Packets And Durable Admission
+
+**Status:** PROPOSED_NOT_STARTED / INCLUDED_IN_SINGLE_PACKAGE_APPROVAL_ONLY.
+**Goal:** make the reviewed128-byte reason/source premise executable for seven
+exact requests, complete missing packet prerequisites and seal a safe runner.
+**Entry / Dependencies:** approved package,5516400 or reconciled successor;
+current [reason review](../docs/upgrades/q121-16-5/REASON_SOURCE_CLOSURE_REVIEW.md),
+311 explicit reused PASS and preserved predecessor artifacts/source identities.
+**Detailed Guide:** [night authority/protocol](../docs/upgrades/q121-16/NIGHT_EXECUTION_PACKAGE_2026_11_13.md),
+[Q121-16 A-I](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-16),
+[Q121-03](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-03),
+[39 atomic/custody](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#v14-handoff)
+and [existing A/B contract](../docs/upgrades/q121-16-5/COMBINED_NATIVE_ADMISSION_PROPOSAL.md).
+**Scope / Non-Goals:** opt-in research proof/capture/oracle/harness, no account,
+native import/staging/build, new ingress or core/Rust/economic change. Preserve
+old certificate defaults/receipts; no global allowlist/guard bypass.
+**To-Do / Guide Work Packages:**
+| Task | Work | Acceptance Evidence |
+|---|---|---|
+| A | Bind198-file reviewed source-set/provenance, current manifest/deltas, wheel/plan/request and exact schema roster. | Changed/missing/source-symlink/input/capability identities fail before mutation; no arbitrary digest refresh. |
+| B | Qualify source opt-in and all seven complete normal/known-partial output bounds, preserving every getter/mask/alias/history. |128/256/1024text and256arrays/256KiBheader/4MiB/depth24 remain; no declared-only-as-native claim. |
+| C | Supply non-D04 whole-packet positive prerequisites and focused corruption controls; reuse only dependency-valid311 PASS and D04 packet. | Exact amounts, ID joins, clocks, ownership, residuals and failed invariants asserted, not count-only/generic rejection. |
+| D | Seal <=40 targeted nodes and lossless input/packet/publication/failure/attempt-ledger forecasts; prepare seven-case runner before any account. | Durable intent before mutation, packet before assertion, verified COMMIT/full logs/partials; first failure stops lane. |
+| E | Run pure/architecture/privacy/custody and registered scratch cleanup; publish new opt-in source certificate. | Complete source-bound PASS permits N02, not native conformance or retrospective receipt mutation. |
+**Domain Decisions / Owner Amendments:** keep reason domains and independent
+money/clocks/RNG/accounting unchanged; package approval prospectively replaces
+the old unapproved40s/128KiB suggestion with this stage's operational bounds.
+**Tests / Acceptance:** exact-source/input mutations, missing fields/masks,
+unknown reason/string source, source-wide length/provenance premise, full positive
+packets, corruption-prerequisite integrity, immutable/copy ownership, complete
+failure/overflow custody, attempt IDs, collection completeness and architecture.
+**Charts / Researcher Output:** no render/finance; source-to-field proof and
+per-case ready/held table with explicit native authorization still conditional.
+**Deliverables:** new source binding/certificate, focused tests, runner/input/
+output seals, full console/JUnit, work/dependency ledger and cleanup receipt.
+**Performance / Resources / Cleanup:** wall20m; guarded source300s all-in,
+one cold worker/thread/RSS512MiB, scratch32MiB/new retained1MiB. Preserve
+source853.132880s and old90s ledger; prospective source lifetime cap1200s gives
+upper1153.132880s. No reset/relabel; reserve cleanup/metadata before a command.
+Exact new ignored scratch only after host PID/hash/ownership checks; unexpected
+overflow retained intact. Reuse manifests instead of duplicate full pin tables.
+**Exit Gate:** all in-scope source/cold/writer/pure/architecture/custody gates
+PASS with no known unresolved defect; otherwise HOLD, no native staging/account.
+**Technical Debt / Limits:** does not implement exact G01-G03 ingress or venue
+calibration; lexical inventory plus reviewed typed provenance is request-bound.
+**Journal / Report / Review:** package/source/roster/delta hashes, fresh/reused
+nodes, failure/successor costs and explicit authorizations; independent review.
+**Commit Boundary / Rollback:** coherent helper/test/source-proof commit;
+preserve all original receipts and unrelated owner hunk, no push/remote action.
+
+<a id="q121-night-n02"></a>
+#### Phase Q121-N02 - Combined Native Conformance And Bounded 16.5 Disposition
+
+**Status:** PROPOSED_NOT_STARTED / WAIT_N01_PASS_AND_PACKAGE_APPROVAL.
+**Goal:** qualify actual public combined outputs/accounting on the exact wheel
+and reconcile16.5 coverage without pretending missing ingress is supported.
+**Entry / Dependencies:** N01 source/cold/writer PASS, seven sealed requests,
+current input/oracle/source/plan and fresh resource admission; no stale consumer.
+**Detailed Guide:** [night package](../docs/upgrades/q121-16/NIGHT_EXECUTION_PACKAGE_2026_11_13.md),
+[Q121-08](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-08),
+[Q121-10](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-10),
+[Q121-11](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-11),
+[Q121-16](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-16)
+and [seven-case expected traces](../docs/upgrades/q121-16-5/G_REQUEST_ORACLE_ADMISSION.md).
+**Scope / Non-Goals:** existing public orders/native financial endpoint,
+synthetic combined conformance, not a new matcher, exchange proof or fault API.
+**To-Do / Guide Work Packages:**
+| Task | Work | Acceptance Evidence |
+|---|---|---|
+| A | Fresh stage retained exact FX wheel; verify RECORD/extension/build/source/core origins and zero-account handshake. | Core1.2.1/native0.4.4/API0.4/ABI0.5 plus required capabilities; no main-env mutation, build or downgrade. |
+| B | Execute exactly D01N,D04,D05,D06,D07,D08,D09, at most7 financial attempts, one at a time. | Durable attempt/call intent, full terminal or known partial packet before assertions; no extra prefix/replacement/retry. |
+| C | Cold-audit every packet before proceeding, recovering schema/provenance errors only from saved packets when qualified. | Money/postings/reserves/debt/actual fills/source depletion/atomic rollback/known versus physical residual clocks match independent oracles. |
+| D | Reconcile G01-G09, parent/package and observed/calibration axes to actual assertions. | G01-G03 exact tuples remain held; D01N stays variant; no seven-cases-equals-nine-gaps claim. |
+| E | Publish bounded current-capability disposition, preserve all outputs, cleanup staging/scratch and hand off archives. | No unresolved in-scope correctness bug; independent local continuation explicitly scoped, no full-guide/venue/native fault promotion. |
+**Domain Decisions / Owner Amendments:** package approval accepts the stated
+held tuples/observed limits for downstream local continuation only; failures
+or new implementation/data gaps cannot be silently converted into limits.
+**Tests / Acceptance:** full seven-case trace/ledger/ownership, native/source
+origin mismatch, incomplete COMMIT, actual versus requested quantities, stale/
+future frontiers, failed atomic preservation and cold corruption witnesses.
+**Charts / Researcher Output:** readable case/economic/state/coverage table;
+financial PASS, actual native execution and observed/calibration remain separate.
+**Deliverables:** seven packet dispositions, current source/cold/native joins,
+attempt/work ledger,16.5 scoped report, preserved failures and host cleanup.
+**Performance / Resources / Cleanup:** wall30m;1050s cumulative runtime grant
+including staging/handshake/cold/errors/cleanup,120s/account, RSS2GiB/thread1,
+scratch128MiB within global4GiB, new retained32MiB. Carry native577.677243s ->
+upper1627.677243/2400s. Reserve9175040B per call and full output allocations;
+old2.25MiB unchanged,16.5 total forecast99360768B<96MiB. No arbitrary overflow
+guarantee; preserve complete unexpected overflow/HOLD, not cleanup-to-PASS.
+**Exit Gate:** seven complete qualified case dispositions and scoped coverage/
+cleanup, or a retained first failure/HOLD blocking dependent finance. No extra
+financial attempt under the technical-successor allowance.
+**Technical Debt / Limits:** exact protective-failure ingress, broader task/
+window and strict venue/calibration gaps remain named; mandatory release rows
+remain blockers, not waived by a bounded local disposition.
+**Journal / Report / Review:** exact wheel/request/source/layout/packet hashes,
+amounts/frontiers/residuals, attempted sessions versus cases and actual costs.
+**Commit Boundary / Rollback:** scoped consumer/oracle/docs closure commits;
+retain original wheel and all old/new packets; no push/build/release.
+
+<a id="q121-night-n03"></a>
+#### Phase Q121-N03 - Real APF Archives, Shared Replay And Researcher Reports
+
+**Status:** PROPOSED_NOT_STARTED / WAIT_RELEVANT_CORRECTNESS_AND_PACKAGE_APPROVAL.
+**Goal:** make16.6 an executable archive/frame/folder -> APF -> contribution/
+replay -> report/plot workflow with explicit information rights and support.
+**Entry / Dependencies:** N02 bounded disposition,16.3/16.4 admitted public
+archives and compatible existing policy/coordinator; exact ownership/flow/FX
+and the fixed night protocol sealed before new outcomes. No private alpha.
+**Detailed Guide:** [night APF mandate](../docs/upgrades/q121-16/NIGHT_EXECUTION_PACKAGE_2026_11_13.md#n03-fixed-apf-research-protocol),
+[Q121-13](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-13),
+[Q121-14](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-14),
+[Q121-15](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-15)
+and [existing16.6scope](#q121-16-6).
+**Scope / Non-Goals:** canonical APF/metric/report/cache/plot integration,
+bounded actual shared-account replay using existing engine; no allocator default,
+new engine, new financial Mode5 diagnostics route or optimizer/tuning tournament.
+**To-Do / Guide Work Packages:**
+| Task | Work | Acceptance Evidence |
+|---|---|---|
+| A | Reuse exact public TA/carry archive prefixes and source revisions through frames/folders/resolver/CLI. | Same immutable result identities; incomplete, future, symlink/traversal/revision/dependency inputs fail closed. |
+| B | Reconcile raw equity/unit NAV/TWR, daily returns, fees/funding/borrow/flows and metric units. | Independent matched-convention oracles, no fake ledgers/returns, fee double-charge, missing-day fill or deposit-as-alpha. |
+| C | Analyze frozen P0/Pcash/Pnew/replacement through an existing compatible shared-account coordinator, within6 replay attempts. | Sleeve ownership/brackets/actual hedge feedback and numeraire preserved; Preplace10 aliases Pnew10, so at most5 unique requests; missing coordinator/FX -> HOLD. |
+| D | Apply train-only dependencies/allocator statistics and three actual-replay contrasts/nine coordinates. |2022train/2023evaluation,16384nonwrapping paired8-day draws/seed731/family95%, common indices, support/NI/hurdle unchanged; separate independent-sleeve screen keeps its12-coordinate family and exploratory label. |
+| E | Export JSON/Markdown/tables and <=24 figure instances through shared public result/quick_plot paths. | Light/dark, long labels/units/gaps, PNG/SVG/PDF and numeric artists agree; plotting does not execute or fit anything. |
+**Domain Decisions / Owner Amendments:** primary mean net/day0.5bps, DD NI+2pp,
+ES NI+0.2pp, allocation0/5/10%, shrink-diagonal10%, worst10%ES/fractional ties;
+details/support/undefined policies are frozen in the linked protocol. Negative
+or insufficient evidence is valid output, not a trigger to retune or force edge.
+**Tests / Acceptance:** causal archive/cache/future mutation, immutable copy/
+pickle buffers, missing flow/FX/variance/action ledger, exact TWR/measurement,
+shared-replay accounting, alpha lineage/ID joins and actual visual/export checks.
+**Charts / Researcher Output:** units/flows/DD, carry/cost attribution, actual/
+projected exposures/completion, dependency/tail/contribution intervals and
+annual/regime/fold support where provided. Explain what was selected/compared,
+what changed versus cash/replacement and actionable missing evidence.
+**Deliverables:** current report/archive adapters, runnable public examples,
+canonical numeric and visual dossiers, six replay dispositions at most,
+source/rights/CI ledger and cleanup.
+**Performance / Resources / Cleanup:** wall/commands90m, <=6 financial replays
+at600s each, one worker/thread/RSS2GiB, scratch512MiB within global4GiB,
+new retained96MiB. No new optimizer. Share authorized immutable panels and cold
+result references; no repeated finance for plots or per-trial figures. Register
+requested daily observations/audit explicitly; retain full required facts and
+render/export overhead. Clean only ignored inactive scratch after host checks.
+**Exit Gate:** reproducible archive-to-report and authorized shared replay with
+correct money/rights/measurement/visuals; economics may be negative/inconclusive.
+Missing coordinator/data/flow support holds that claim, not a fabricated replay.
+**Technical Debt / Limits:** reviewed historic data is not independent OOS;
+conditional-on-fit CI is not refitted procedure uncertainty, and descriptive
+views cannot certify missing execution or unsupported account capabilities.
+**Journal / Report / Review:** exact archives, schedules, capital/weights,
+clocks, support/sample counts, primary/NI/family intervals, fresh/reused work,
+all adverse/null results and cleanup. No hidden best-run selection.
+**Commit Boundary / Rollback:** separate canonical/report/cache fixes from
+layout/example commits, preserve science/contracts/raw engine results.
+
+<a id="q121-night-n04"></a>
+#### Phase Q121-N04 - Matched Performance, Mature WFO And Resource Closure
+
+**Status:** PROPOSED_NOT_STARTED / WAIT_MATCHED_CONTRACTS_AND_PACKAGE_APPROVAL.
+**Goal:** measure current end-to-end costs, address at most two proven hotspots
+without changing economics and qualify the meaningful mature-WFO workload scope.
+**Entry / Dependencies:** relevant N01..N03 correctness; frozen entry/core/
+native/retention identities, current-source counters and fixed-candidate pilot
+forecast that fits the6h stage. Historical timings alone are not admission.
+**Detailed Guide:** [night measurement protocol](../docs/upgrades/q121-16/NIGHT_EXECUTION_PACKAGE_2026_11_13.md#n04-fixed-performance-protocol),
+[Q121-03](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-03),
+[Q121-09](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-09),
+[Q121-15](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-15),
+[existing16.7](#q121-16-7) and [historical costs](../docs/upgrades/q121-16-3/phase_report.md).
+**Scope / Non-Goals:** performance-only Python/Rust/packing/reporting changes
+with exact financial/RNG/ownership parity; no model/sampler/objective/range/clock/
+retention shortcut or bug-in-economics reclassified as optimization.
+**To-Do / Guide Work Packages:**
+| Task | Work | Acceptance Evidence |
+|---|---|---|
+| A | Freeze17 public workload contracts/counters,20warm pairs/3warmups/5cold per comparable arm and APF5descriptive repeats. | Old27INCONCLUSIVE preserved; B0missing capability/counters never means zero cost or PASS; no optional repeat extension. |
+| B | Profile <=12 fixed-candidate controls at early/mature/late windows; split preparation/FFI/native/reduction/materialization/rendering. | Actual calls/bytes/events/fills and prospective whole-study forecast; profiling samples excluded from latency. |
+| C | Implement at most2 evidenced hotspots through existing typed ownership/prepared/native APIs and matched ablations. | RNG/ask-tell/params/objectives/postings/costs/clocks/feedback/hash parity, reset/poison/cancel/lifetime tests before timing. |
+| D | Run at most1fresh P-TA and1fresh P-CARRY Mode4study,28monthlyfolds/730D/128attempts/seed731/RidgeV1, plus fixed full P-EXEC witness. |7168new proposal slots maximum, actual mature fit/rank and native/applied accounts; observer/label/replay work fully counted. |
+| E | Publish per-workload uncertainty, regression roots, fresh/prepared/report costs, memory/reset/soak and cleanup. | No single-study p95, no same-pool paired-economics-as-independent-off/on-latency, no cached-only headline or missing-work claim. |
+**Domain Decisions / Owner Amendments:** preserve p50<=1.05x/p95<=1.10x/
+RSS<=1.10x for comparable paths; paired bootstrap16384draws/seed731/95% per-cell
+intervals, not all-routes superiority. Missing/noisy results stay INCONCLUSIVE;
+new economics NOT_COMPARABLE. Unsupported57fold scope is not replaced by this
+explicit representative28fold study or claimed fully covered.
+**Tests / Acceptance:** matched execution/accounting/clock/selection parity,
+counter integrity, future mutation/ownership/reset/cancel, memory plateau,
+complete attempts and actual mature off/shadow/active checkpoint witnesses.
+**Charts / Researcher Output:** p50/p95/RSS/work/support/interval breakdown by
+route, callback/native/prep/report costs and all slower/noisy points; full-study
+elapsed cost separate from repeated-control inferential claims.
+**Deliverables:** raw timing/counter rows, work/ablation ledger, two complete
+study dispositions, cost/uncertainty report, bounded optimization commits and
+resource cleanup. Reuse completed evidence by identity, not version number.
+**Performance / Resources / Cleanup:** wall/commands6h, one numeric/financial
+owner/RSS2GiB, scratch1GiB or up to global4GiB for one serial native build,
+new retained224MiB. At most one native build here if Rust production changed;
+otherwise reuse. Historical TA494.47s/Carry10887.96s motivate, not guarantee,
+the forecast. Preserve128/28/730D on guard; do not launch an unadmitted study.
+Deduplicate only immutable outputs/pins with reconstructable references; keep
+each failed/nonmatching result and all actual trial/financial/audit evidence.
+**Exit Gate:** truthful supported per-workload verdict and no correctness
+regression; required unresolved speed/coverage gates remain open and prevent
+full-performance/release-ready claims, even if independent N05 tests may run.
+**Technical Debt / Limits:** two full-study observations do not prove p95 or
+universal meta benefit; historical source/economics differences must be shown.
+**Journal / Report / Review:** actual source/artifact/platform/threads/contracts,
+all repeats/warmups/intervals/work, reuse and costs, first divergence/guards.
+**Commit Boundary / Rollback:** one measured hotspot per coherent parity-tested
+commit; restore only this package's new optimization via owned flags/approved
+artifact selection, never revert unrelated work or alter old receipts.
+
+<a id="q121-night-n05"></a>
+#### Phase Q121-N05 - Final Local Artifacts, Installed Consumers And Handoff
+
+**Status:** PROPOSED_NOT_STARTED / FINAL_SOURCE_DEPENDENCIES_AND_PACKAGE_APPROVAL_REQUIRED.
+**Goal:** qualify the exact final accepted local source on wheel/sdist/native
+consumers, preserve limits/privacy and present an honest release-review handoff.
+**Entry / Dependencies:** relevant N01..N04 correctness/contract gates closed;
+documented held scientific/data/performance claims and final-source freeze.
+Unresolved correctness blocks certification; unaffected docs may still be prepared.
+**Detailed Guide:** [night authority/handoff](../docs/upgrades/q121-16/NIGHT_EXECUTION_PACKAGE_2026_11_13.md#dependencies-dispositions-and-end-state),
+[Q121-16](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-16),
+[governance](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#v13-governance),
+[43 binding](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#v14-phase-binding),
+[existing16.8](#q121-16-8) and [cleanup](../docs/BUILD_TEST_CLEANUP.md).
+**Scope / Non-Goals:** unpublished local1.2.1/0.4.4 artifacts and CPython3.12
+public consumers, final docs/capability matrix; no remote/manylinux producer
+matrix, upload, GitHub/issue action, publication/default or production activation.
+**To-Do / Guide Work Packages:**
+| Task | Work | Acceptance Evidence |
+|---|---|---|
+| A | Freeze source/toolchain/locks/contracts and identify all earlier invalidated dependencies. | Reuse by actual identity or reviewed semantic proof; no historical-hash refresh or stale certificate as current. |
+| B | Reuse/rebuild exact native and produce core wheel/sdist plus wheel-from-sdist once per relevant source freeze. | Offline, sequential, reproducible member/resource/ABI provenance; local version mismatch HOLD, old exact artifacts retained. |
+| C | Install wheel and sdist-built core outside checkout and run registered public financial/WFO/APF/report/plot/guard examples. | Actual module origins, source-invalidated obligations recertified; <=16newfinancialcontrol attempts, no optimizer/study replay without identity need. |
+| D | Run affected and final required regression/architecture/privacy/API/docs/mutation/visual gates on exact artifacts. | Private alphas/data/credentials/local research snapshots absent; unchanged endpoint/defaults or explicit additive versioned contracts only. |
+| E | Reconcile310originalrows/96WPs, five manifests, current claims/known limits and release/CI commands; publish local report/index. | Named evidence/source/artifact joins; NOT_RUN/SKIP/held/modeled not PASS, no full-guide/portability/release-ready overclaim. |
+| F | Cleanup ignored inactive producers/consumers/scratch after host and protected hash checks. | Full log/JUnit/artifacts/output custody; exact bytes freed, removed consumers not claimed still installed; no job survives stop. |
+**Domain Decisions / Owner Amendments:** keep current1.2.1/0.4.4 local pair;
+do not infer PyPI availability or CPython3.11/3.13/Ubuntu/manylinux2_17 support
+from the localcp312manylinux2_34wheel. All remote/publication stages remain
+explicit later approvals, even if every local consumer passes.
+**Tests / Acceptance:** wheel/sdist origins and resources, stale/unsupported
+capability rejection, source/ledger/account/WFO/APF/report parity, copies/
+serialization/security and actual export checks. Reconcile all applicable
+required regressions rather than a convenient successful subset.
+**Charts / Researcher Output:** final example figures/tables linked to their
+canonical facts, release capability/qualification axes and missing-input actions.
+**Deliverables:** exact local artifacts/build seals, installed consumers and
+test index, five manifests/current310-row join, release checklist and overnight
+Markdown/JSON dossier with every stage PASS/HOLD/INCONCLUSIVE/NOT_RUN.
+**Performance / Resources / Cleanup:** wall/commands3h, <=1800s per bounded
+build/regression shard, one heavy owner/RSS2GiB, scratch<=global4GiB,
+new retained128MiB. At most one final native build if Rust changed since the
+last qualified artifact; reuse otherwise. Stage consumers sequentially, no
+network dependency install or duplicate long archives per environment. Reserve
+cleanup time before work; keep exact artifacts/logs and all failures.
+**Exit Gate:** no unresolved in-scope correctness defect; accepted mandatory
+local targets have exact artifact/public/docs proof. Missing required data/
+performance/remote coverage remains blocked explicitly, not waived to finish
+the goal; this is local handoff, never a publish permission.
+**Technical Debt / Limits:** report remaining exact G01-G03/observed/calibration/
+platform and any unadmitted/unfinished mandatory studies by owner and impact.
+No universal speed/edge/exchange-realism claim or automatic release.
+**Journal / Report / Review:** final hashes/versions/source roles, fresh versus
+reused unique witnesses and all attempts/costs, privacy, protected hashes and
+host cleanup, local commits and next owner decisions.
+**Commit Boundary / Rollback:** coherent artifact/wiring/docs/handoff commits
+on the current approved dev-derived branch; no reset of dirty work, push,
+merge/tag/CI/release/PyPI. Keep versioned opt-ins and exact prior artifacts.
 
 <a id="q121-16-6"></a>
 #### Phase Q121-16.6 - APF Real Archives, Marginal Economics And Researcher Output Acceptance
