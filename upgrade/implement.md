@@ -48063,7 +48063,19 @@ new account/optimizer/build/install/CI. See
 [source report](../docs/upgrades/q121-16/SOURCE_PREPARATION_REPORT.md),
 [telemetry specification](../docs/upgrades/q121-16/ACTUAL_WORK_TELEMETRY_CONTRACT.md)
 and [gated runtime proposal](../docs/upgrades/q121-16/SOURCE_PREPARATION_RUNTIME_PROPOSAL.md),
-which remains PROPOSED_NOT_AUTHORIZED. Historical grants/FAILs remain unchanged.
+which was subsequently approved as a separate gated runtime successor. Historical
+grants/FAILs remain unchanged. The [runtime registration](../docs/upgrades/q121-16/RUNTIME_SUCCESSOR_REGISTRATION.md)
+starts23:01:40Asia/Saigon13November and ends00:01:40on14November,60m/900s;
+one P-EXEC and two exact installed Mode5/APF/CLI/plot controls are authorized
+only after preparation/source/output/identity gates. Maximum24proposal slots,
+47financial invocations, one worker/thread,64MiB new retained/512MiB scratch.
+First new error stops, no retry or implicit successor; telemetry and other
+mandatory holds are not closed by this approval. No build/network/CI/release.
+Runtime successor disposition: [FAIL_RETAINED before finance](../docs/upgrades/q121-16/RUNTIME_SUCCESSOR_REPORT.md),
+907pins/63collected,17purePASS/1FAIL/45not run; P-EXEC conservative header
+bound299187B exceeds262144B cap. Installed complete-graph bound remainsHOLD.
+Architecture/staging/identity/accounts/optimizers NOT_RUN; host cleanupPASS,
+scratch0. Keep every FAIL and cap; new source recovery requires approval.
 **Prepared:**13 November2026, Asia/Saigon, from5516400; preserve the unrelated
 owner plan hunk and every existing phase/report/failed receipt.
 **Purpose:** one explicit approval grants all enumerated in-scope operations,

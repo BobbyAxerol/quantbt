@@ -204,3 +204,26 @@ FAILs preserved. Source command/cleanup/metadata upper48.053325/300s.
 [New runtime admission](SOURCE_PREPARATION_RUNTIME_PROPOSAL.md) is proposed
 only; actual counters/old timings, G01-G03, joint APF, carry and wider claims
 remain unqualified. No goal-complete/release-ready claim.
+
+## Gated Runtime Successor Approved
+
+The owner approved [the proposed runtime](SOURCE_PREPARATION_RUNTIME_PROPOSAL.md)
+separately. [Registration](RUNTIME_SUCCESSOR_REGISTRATION.md) freezes start
+23:01:40Asia/Saigon13November2026/deadline00:01:40on14November,60m wall/900s
+commands,24proposals/47financial invocations maximum. Old grant clocks/FAILs
+remain unchanged. New harness/pure/output/source and exact artifact/bootstrap
+gates must pass before the single P-EXEC or either installed report consumer.
+No production repair/build/network/CI/release; first new failure is retained
+and stops, without implicit recovery or finance retry. Cleanup is registered
+before execution; broad telemetry/performance/domain holds remain open.
+
+The new907-pin seal collected63nodes; pure gate retained17PASS/1FAIL with45
+not run. P-EXEC source-derived JSON header upper299187B exceeds262144B cap;
+this is not measured packet overflow or financial failure. No architecture,
+staging/native import/account/optimizer/CLI/plot was launched afterward.
+Installed WFO metadata/continuous-graph full-output bounds independently remain
+HOLD, not promoted from reservations. Host cleanup174PIDs/8files/0busy,
+scratch0,16384allocatedB removed/20480B observed free delta. No cap change,
+retry or production patch. See [retained failure report](RUNTIME_SUCCESSOR_REPORT.md)
+and [structured result](RUNTIME_SUCCESSOR_RESULT.json). Further source recovery
+and runtime require a new explicit decision; all old FAILs/artifacts remain.
