@@ -1,7 +1,7 @@
 {
   "schema": "quantbt.phase_report.v1_3",
   "phase_id": "Q121-16",
-  "status": "PARTIAL_ACCEPTANCE_PACKET_A_COMPILED_BOUNDARY_PASS_PUBLIC_WITNESSES_HELD",
+  "status": "PARTIAL_ACCEPTANCE_PACKET_A_COMPILED_BOUNDARY_PASS_PUBLIC_COMPONENTS_PASS_OUTPUT_HELD",
   "reconciliation_kind": "APPROVED_PACKET_A_SOURCE_AND_COMPILED_BOUNDARY_OTHER_PACKETS_DESIGN_ONLY",
   "source": {
     "approved_base_sha": "8b077f9d16dc7c9e7dccc258b1f43342dfb8ac53",
@@ -391,5 +391,27 @@
     "docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md",
     "docs/upgrades/q121-16/REMAINING_ACCEPTANCE_COMPLETION_PACKAGE.md",
     "docs/maintenance/Q121_ACCEPTANCE_RECONCILIATION_CLEANUP.md"
-  ]
+  ],
+  "packet_a_public_preparation": {
+    "status": "PASS_SOURCE_COLD_COMPONENTS_OUTPUT_ADMISSION_HELD",
+    "report": "docs/upgrades/q121-16-5/PACKET_A_PUBLIC_PREPARATION_REPORT.md",
+    "facts": "docs/upgrades/q121-16-5/packet_a_public_preparation_result.json",
+    "current_pins": 2128,
+    "initial_pure_pass_historical": 98,
+    "current_collected": 144,
+    "current_passed": 144,
+    "current_fresh_passed": 110,
+    "current_reused_passed": 34,
+    "current_failed": 0,
+    "current_not_run": 0,
+    "historical_review_failure_retained": true,
+    "source_recovery_approved": true,
+    "architecture": "PASS",
+    "whole_matching_packet_positive": "HOLD_NOT_YET_QUALIFIED",
+    "native_accounts": 0,
+    "compiled_artifact_invalidated": false,
+    "output_admission": "HOLD",
+    "cleanup": "PASS_HOST_CLEANUP",
+    "scratch_remaining_bytes": 0
+  }
 }

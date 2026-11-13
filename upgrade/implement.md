@@ -31,6 +31,13 @@ Owner separately approved and executed [native qualification](../docs/upgrades/q
 G0--G7with a fixture-only successor:592engine/82dependent/11FFIPASS, originalFAIL
 retained,1684pins/exact new wheel/class-surface/architecture/host cleanupPASS.
 Zero Python financial calls; nonempty getter/public/account proofs remain held.
+The subsequent owner-approved [public preparation](../docs/upgrades/q121-16-5/PACKET_A_PUBLIC_PREPARATION_REPORT.md)
+is source-only: original98purePASS and reviewed34PASS/1FAIL/109NOT_RUN retained.
+The separately approved local-variable recovery seals2128pins and yields
+110freshPASS +34verified reusedPASS =144valid; metadata/architecture/host
+cleanupPASS, scratch0. No native/account call; compiled artifact unchanged.
+Full synthetic packets/FAIL/source bytes retained. Whole matching positive
+packet/output bound remainHOLD; no native/16.6/CI/release authority follows.
 **Owner decisions now recorded:** retain software targetsR01/R03/R07 and
 performance gatesR04/R05/R06; prepare contracts/traces/admission first. Strict
 sequence/queue/ack-latency/empirical-cost/venue-native claimsR02 stayBLOCKED in
@@ -46534,7 +46541,40 @@ See [N02](../docs/upgrades/q121-16/N02_NATIVE_REPORT.md) and the
 [current cross-stage disposition](../docs/upgrades/q121-16/NIGHT_LOCAL_CLOSEOUT.md).
 This does not turn missing ingress/queue/calibration coverage into PASS.
 
-**Packet A native qualification (current child work, not a new phase):**
+**Packet A qualification (current child work, not a new phase):**
+**Subsequent public-witness preparation (14November2026Asia/Saigon):**
+Owner-approved source-only [registration](../docs/upgrades/q121-16-5/PACKET_A_PUBLIC_PREPARATION_REGISTRATION.md),
+[review registration](../docs/upgrades/q121-16-5/PACKET_A_PUBLIC_SOURCE_REVIEW_REGISTRATION.md),
+[approved variable successor](../docs/upgrades/q121-16-5/PACKET_A_PUBLIC_VARIABLE_SUCCESSOR_REGISTRATION.md),
+[report](../docs/upgrades/q121-16-5/PACKET_A_PUBLIC_PREPARATION_REPORT.md),
+[facts](../docs/upgrades/q121-16-5/packet_a_public_preparation_result.json) and
+[cleanup](../docs/maintenance/Q121_PACKET_A_PUBLIC_PREPARATION_CLEANUP.md).
+Fifteen distinct prospective requests (3literals/3suffix/3defaults/6retention)
+are construction-only; new seven-class roster preserves old artifact roster,
+full publisher/decoder and signed128counts. Initial1698pin round98purePASS/
+architecturePASS retained as pre-review evidence. Review seals2012pins and
+corrects native-versus-received projection and nullable corrective reportID
+assumptions without touching engine/clocks/amounts. That review144collected:
+34PASS/1FAIL/109NOT_RUN, dependent gates stop. Child-loop `pending` shadows
+the checked stop-protection count: reportnull rather than10; this is research
+oracle output, not engine/accounting failure. Exact pre-edit bytes/FAIL/costs
+retained. Owner explicitly approves the exact child-loop rename to `child_pending`;
+fresh2128pin successor verifies that delta and34unchanged input-node dependencies.
+110freshPASS plus34verified reusedPASS give144valid current nodes, not242.
+Metadata generation and architecturePASS; the original FAIL stays retained.
+Complete conservative header envelopeG01=13189661B exceeds unchanged262144B;
+not measured overflow or permission to truncate/increase caps. Whole matching
+positive packet/source-bound completion and summary/failure custody remainHOLD.
+17.487774800s measured source commands+60smetadata allowance carry all old
+round costs; original wall22:45:13--23:45:13UTC/600snotreset. Final host176PIDs/
+2475protected files,115successor synthetic files losslessly archived before
+1036288allocatedB scratch removal; observedfree+1327104B/scratch0. Earlier
+50file custody/cleanup retained separately. Retained4706304B/8MiB,
+phase82444288B/96MiB at sampling. New [public pilot design](../docs/upgrades/q121-16-5/PACKET_A_PUBLIC_PILOT_ADMISSION.md)
+is NOT_READY/zero-account authority. No build/stage/native import/account/
+optimizer/network/16.6/CI/release; compiled qualification below stays scopedPASS.
+
+**Compiled qualification result retained:**
 Owner-approved G0--G7and narrow fixture recovery completed within the original
 21:09:30--21:54:30UTC/1800sgrant; see
 [report](../docs/upgrades/q121-16-5/PACKET_A_NATIVE_QUALIFICATION_REPORT.md),

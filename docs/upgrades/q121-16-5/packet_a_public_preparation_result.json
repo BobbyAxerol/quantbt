@@ -1,0 +1,432 @@
+{
+  "schema": "quantbt.phase_report.v1_3",
+  "phase_id": "Q121-16.5",
+  "child_work": "PACKET_A_PUBLIC_PREPARATION",
+  "status": "PASS_SOURCE_COLD_COMPONENTS_OUTPUT_ADMISSION_HELD",
+  "production_source_changed": false,
+  "native_compiled_qualification_invalidated": false,
+  "source": {
+    "base_commit": "ecf57d1",
+    "original_pins": 1698,
+    "review_pins": 2012,
+    "review_original_source_bytes_retained": true,
+    "owner_unrelated_hunk_preserved": true,
+    "current_pins": 2128,
+    "successor_round": "packet-a-public-preparation-03"
+  },
+  "artifact": {
+    "wheel_sha256": "d1ef6d3d5656f08d70b2e58174a97e973694793d516799c416cd8c4f496b2eb7",
+    "new_build": false,
+    "new_stage": false,
+    "new_native_import": false
+  },
+  "tests": {
+    "original_round": {
+      "passed": 98,
+      "failed": 0,
+      "architecture": "PASS",
+      "scope": "HISTORICAL_PRE_REVIEW_SOURCE_ONLY",
+      "warnings": 15
+    },
+    "current_round": {
+      "collected": 144,
+      "passed": 144,
+      "new_passed": 110,
+      "reused_passed": 34,
+      "failed": 0,
+      "not_run": 0,
+      "architecture": "PASS",
+      "filtered_reused": 34,
+      "original_failure_retained": true,
+      "scope": "SOURCE_CODEC_COMPONENT_AND_LITERAL_BOUNDARY_TESTS_NOT_NATIVE_CHAIN"
+    },
+    "counts_are_not_financial_invocations": true,
+    "historical_failed_review_round": {
+      "collected": 144,
+      "passed": 34,
+      "failed": 1,
+      "not_run": 109,
+      "architecture": "NOT_RUN_AFTER_FAIL_STOP",
+      "failed_node": "tests/tools/test_packet_public_frontiers.py::test_independent_authored_literal_boundaries[G01]",
+      "expected_pending_stop_lots": 10,
+      "reported_pending_stop_lots": null
+    }
+  },
+  "execution": {
+    "native_accounts": 0,
+    "native_imports": 0,
+    "optimizer_proposals": 0,
+    "builds": 0,
+    "network": 0,
+    "ci_release": false,
+    "next_phase_activated": false
+  },
+  "diagnosis": {
+    "kind": "RESEARCH_ORACLE_REPORTING_VARIABLE_SHADOWING",
+    "source": "tools/q121_runtime/packet_public/frontiers.py",
+    "lines": [
+      98,
+      99,
+      118
+    ],
+    "financial_equation_checks_before_return": "PASSED_IN_FAILING_NODE",
+    "requested_recovery": "rename child-loop pending to child_pending; preserve financial formulas and expected amounts",
+    "recovery_authorized": true,
+    "recovery_status": "PASS_NARROW_LOCAL_VARIABLE_RENAME"
+  },
+  "output_bound": {
+    "status": "HOLD_NO_NEW_NATIVE_ADMISSION",
+    "declarations": {
+      "G01": {
+        "actual_native_execution_authorized": false,
+        "actual_source_certified": false,
+        "complete_output_caps": {
+          "arrays": 256,
+          "financial_json": 262144,
+          "header": 262144,
+          "native_wire": 4194304,
+          "public_json": 2097152
+        },
+        "conservative_wire": {
+          "actual_source_certified": false,
+          "archive_bytes": 1235057,
+          "array_bytes": 1169894,
+          "array_count": 173,
+          "encoded_bytes": 14429247,
+          "expanded_npy_bytes": 1192038,
+          "header_bytes": 13189661,
+          "source_inventory": "SEPARATE_QUALIFICATION_REQUIRED",
+          "status": "REJECT_OUTPUT_BOUND"
+        },
+        "counts": {
+          "algorithm_traces": 160,
+          "algorithms": 1,
+          "commands": 16,
+          "currencies": 2,
+          "fills": 16,
+          "legs": 0,
+          "matches": 0,
+          "operations": 3072,
+          "orders": 16,
+          "package_traces": 0,
+          "packages": 0,
+          "positions": 0,
+          "postings": 6144,
+          "reports": 1024,
+          "snapshots": 512,
+          "symbols": 1
+        },
+        "schema": "quantbt.packet_a.output_declaration.v1",
+        "status": "HOLD_COMPLETION_AND_OUTPUT_BOUND",
+        "unresolved": [
+          "scheduler/financial-report/posting successful-completion upper",
+          "complete dynamic trace/error strings within unchanged header cap",
+          "full financial/public JSON explanation and exception custody bound"
+        ]
+      },
+      "G02": {
+        "actual_native_execution_authorized": false,
+        "actual_source_certified": false,
+        "complete_output_caps": {
+          "arrays": 256,
+          "financial_json": 262144,
+          "header": 262144,
+          "native_wire": 4194304,
+          "public_json": 2097152
+        },
+        "conservative_wire": {
+          "actual_source_certified": false,
+          "archive_bytes": 1235057,
+          "array_bytes": 1169894,
+          "array_count": 173,
+          "encoded_bytes": 14428684,
+          "expanded_npy_bytes": 1192038,
+          "header_bytes": 13189100,
+          "source_inventory": "SEPARATE_QUALIFICATION_REQUIRED",
+          "status": "REJECT_OUTPUT_BOUND"
+        },
+        "counts": {
+          "algorithm_traces": 160,
+          "algorithms": 1,
+          "commands": 16,
+          "currencies": 2,
+          "fills": 16,
+          "legs": 0,
+          "matches": 0,
+          "operations": 3072,
+          "orders": 16,
+          "package_traces": 0,
+          "packages": 0,
+          "positions": 0,
+          "postings": 6144,
+          "reports": 1024,
+          "snapshots": 512,
+          "symbols": 1
+        },
+        "schema": "quantbt.packet_a.output_declaration.v1",
+        "status": "HOLD_COMPLETION_AND_OUTPUT_BOUND",
+        "unresolved": [
+          "scheduler/financial-report/posting successful-completion upper",
+          "complete dynamic trace/error strings within unchanged header cap",
+          "full financial/public JSON explanation and exception custody bound"
+        ]
+      },
+      "G03": {
+        "actual_native_execution_authorized": false,
+        "actual_source_certified": false,
+        "complete_output_caps": {
+          "arrays": 256,
+          "financial_json": 262144,
+          "header": 262144,
+          "native_wire": 4194304,
+          "public_json": 2097152
+        },
+        "conservative_wire": {
+          "actual_source_certified": false,
+          "archive_bytes": 1237617,
+          "array_bytes": 1172454,
+          "array_count": 173,
+          "encoded_bytes": 14432525,
+          "expanded_npy_bytes": 1194598,
+          "header_bytes": 13190378,
+          "source_inventory": "SEPARATE_QUALIFICATION_REQUIRED",
+          "status": "REJECT_OUTPUT_BOUND"
+        },
+        "counts": {
+          "algorithm_traces": 160,
+          "algorithms": 1,
+          "commands": 16,
+          "currencies": 2,
+          "fills": 48,
+          "legs": 0,
+          "matches": 0,
+          "operations": 3072,
+          "orders": 16,
+          "package_traces": 0,
+          "packages": 0,
+          "positions": 0,
+          "postings": 6144,
+          "reports": 1024,
+          "snapshots": 512,
+          "symbols": 1
+        },
+        "schema": "quantbt.packet_a.output_declaration.v1",
+        "status": "HOLD_COMPLETION_AND_OUTPUT_BOUND",
+        "unresolved": [
+          "scheduler/financial-report/posting successful-completion upper",
+          "complete dynamic trace/error strings within unchanged header cap",
+          "full financial/public JSON explanation and exception custody bound"
+        ]
+      }
+    },
+    "conservative_envelope_is_not_measured_native_output": true,
+    "cap_increase_requested": false
+  },
+  "source_review": {
+    "native_vs_received_balance_clock": "DISTINCT_SAME_CLOCK_PROJECTIONS",
+    "corrective_frontier_report_id": "NULL_ALLOWED_SEPARATE_EVENT_JOIN",
+    "full_matching_account_positive_oracle": "NOT_YET_QUALIFIED",
+    "synthetic_codec_control": "NOT_A_MATCHED_PARENT_ACCOUNT"
+  },
+  "budget": {
+    "start_utc": "2026-11-13T22:45:13Z",
+    "hard_stop_utc": "2026-11-13T23:45:13Z",
+    "hard_stop_vietnam": "2026-11-14T06:45:13+07:00",
+    "command_cap_seconds": 600,
+    "measured_qualification_command_seconds": 17.487774799810722,
+    "metadata_allowance_seconds": 60,
+    "all_prior_costs_retained": true
+  },
+  "cleanup": {
+    "after": {
+      "free_bytes": 10722078720,
+      "free_inodes": 6191857,
+      "phase_nonraw_bytes": 82444288,
+      "ram_available_bytes": 6714339328,
+      "retained_bytes": 4706304,
+      "scratch_bytes": 0
+    },
+    "before": {
+      "free_bytes": 10720751616,
+      "free_inodes": 6191671,
+      "phase_nonraw_bytes": 83480576,
+      "ram_available_bytes": 6716518400,
+      "retained_bytes": 4706304,
+      "scratch_bytes": 1036288
+    },
+    "host_pids_checked": 176,
+    "observed_free_delta": 1327104,
+    "protected_files": 2475,
+    "removed_allocated_bytes": 1036288,
+    "scratch_remaining_bytes": 0,
+    "source_artifacts_evidence_preserved": true,
+    "status": "PASS_HOST_CLEANUP",
+    "synthetic_scratch_custody": {
+      ".maturin/q121-16-5/attempt-001/packet-a-public-preparation-01/synthetic-scratch-custody.tar.gz": {
+        "files": null,
+        "reused_already_cleaned": true,
+        "sha256": "2405503612ac67f00a8fd66690c407ab51fbccb94eeebec39d25a3d6608065c5"
+      },
+      ".maturin/q121-16-5/attempt-001/packet-a-public-preparation-02/synthetic-scratch-custody.tar.gz": {
+        "files": null,
+        "reused_already_cleaned": true,
+        "sha256": "c27f7f432ae12a994c53c79f8d9a353697e5f66501c2745537018fb809daa4b6"
+      },
+      ".maturin/q121-16-5/attempt-001/packet-a-public-preparation-03/synthetic-scratch-custody.tar.gz": {
+        "files": 115,
+        "sha256": "bcd5a5a3d6df34ed69a19ba32abfd7685e28344c02575c0cbd69a68e783106e6"
+      }
+    }
+  },
+  "evidence_pins": {
+    ".maturin/q121-16-5/attempt-001/packet-a-public-preparation-01/commands/admission/receipt.json": "bcaa0addcecbcab8d096f1a2bcecdbf025828d973eb68e85617f6fe77fbaf387",
+    ".maturin/q121-16-5/attempt-001/packet-a-public-preparation-01/commands/architecture/receipt.json": "b6d63a50e81d84fa66e184ffcf2e67d357472ee12f0d51af8de6d10b55410b36",
+    ".maturin/q121-16-5/attempt-001/packet-a-public-preparation-01/commands/pure/receipt.json": "a3a40dd7e785fdf7570780509d26378b2f8fd15b4cd24b466c941c6133db3c0e",
+    ".maturin/q121-16-5/attempt-001/packet-a-public-preparation-01/entry.json": "d7ca10f2500c8fa3cbcf484a00d68cafb3b55f275fbc09793cdd599cb5b744f6",
+    ".maturin/q121-16-5/attempt-001/packet-a-public-preparation-01/output-declarations.json": "d617f253733da41a223886692e3c2f9f60b06ecca82a41dbc6f881b342ecd158",
+    ".maturin/q121-16-5/attempt-001/packet-a-public-preparation-01/request-manifest.json": "e7dcdaae434d736552de5723a3f04cad1943532416a6cd1259b94a0a4a3019c8",
+    ".maturin/q121-16-5/attempt-001/packet-a-public-preparation-01/review-codec-before.json": "41865ca2282fdf97fbf2ac67b9ce786cfae9f75a0618a04837f9aa3fd9dc3173",
+    ".maturin/q121-16-5/attempt-001/packet-a-public-preparation-01/review-source-before.json": "5e7d16d9c3e46f17c8182fef75ddbd657c76ad39f0dbb670708042c01be174f1",
+    ".maturin/q121-16-5/attempt-001/packet-a-public-preparation-01/review-test-before.json": "d3e40482d4ac7876d6c426d8e38fe2511ba3a83a4b44f0a2582c381d3f07f8e8",
+    ".maturin/q121-16-5/attempt-001/packet-a-public-preparation-01/successor-roster.json": "9c6ca4799e8be158550ed6e5b3305e07998b7b7fb5e80d192f91840fbe3c441b",
+    ".maturin/q121-16-5/attempt-001/packet-a-public-preparation-01/synthetic-scratch-custody.tar.gz": "2405503612ac67f00a8fd66690c407ab51fbccb94eeebec39d25a3d6608065c5",
+    ".maturin/q121-16-5/attempt-001/packet-a-public-preparation-02/cleanup.json": "b020ae22002688764291ff2bff51ffa42b2d25ba2db8cdc7eed425cc18d5bcef",
+    ".maturin/q121-16-5/attempt-001/packet-a-public-preparation-02/commands/pure/receipt.json": "0e97ac34cbfc7a74422a28fe699d3fba9a60b26c6b63170449281243455919be",
+    ".maturin/q121-16-5/attempt-001/packet-a-public-preparation-02/entry.json": "965f1b5882e9cc4d9ebc20be5e0fe997d759c0551eb9ab7abd47eabd089f7572",
+    ".maturin/q121-16-5/attempt-001/packet-a-public-preparation-02/successor-source-before.json": "1806eb6b58238165e4cfc22bfea10c78bf0afc5504000c9bf17d1cf63a1e3c14",
+    ".maturin/q121-16-5/attempt-001/packet-a-public-preparation-02/synthetic-scratch-custody.tar.gz": "c27f7f432ae12a994c53c79f8d9a353697e5f66501c2745537018fb809daa4b6",
+    ".maturin/q121-16-5/attempt-001/packet-a-public-preparation-03/cleanup.json": "45bdc23b150ae69be46930d84780551419b580bef8c34d78a779c647140dcaff",
+    ".maturin/q121-16-5/attempt-001/packet-a-public-preparation-03/commands/admission/receipt.json": "877c7834a2ace9f89d2a2c9ce5e9aa7996eaea9c9da6f2e230ee6df605884e54",
+    ".maturin/q121-16-5/attempt-001/packet-a-public-preparation-03/commands/architecture/receipt.json": "2d60367eff139bd48c36dc8125de5afd0e778e33353bfd1b7550da429d57e076",
+    ".maturin/q121-16-5/attempt-001/packet-a-public-preparation-03/commands/pure/receipt.json": "db0ab9c75a424bf266e799cc1eb8bbb128708497e5909be3db225dcfecc403de",
+    ".maturin/q121-16-5/attempt-001/packet-a-public-preparation-03/entry.json": "b614e2620084d523a8e95c1f36f69f267ac38bda71249832d73c5517fe8fd768",
+    ".maturin/q121-16-5/attempt-001/packet-a-public-preparation-03/header-field-breakdown.json": "9112d67a191602cf43de1d0786eeefab4d30e7fd90534309513c4515c30d30cd",
+    ".maturin/q121-16-5/attempt-001/packet-a-public-preparation-03/output-declarations.json": "d617f253733da41a223886692e3c2f9f60b06ecca82a41dbc6f881b342ecd158",
+    ".maturin/q121-16-5/attempt-001/packet-a-public-preparation-03/request-manifest.json": "e7dcdaae434d736552de5723a3f04cad1943532416a6cd1259b94a0a4a3019c8",
+    ".maturin/q121-16-5/attempt-001/packet-a-public-preparation-03/successor-roster.json": "9c6ca4799e8be158550ed6e5b3305e07998b7b7fb5e80d192f91840fbe3c441b",
+    ".maturin/q121-16-5/attempt-001/packet-a-public-preparation-03/synthetic-scratch-custody.tar.gz": "bcd5a5a3d6df34ed69a19ba32abfd7685e28344c02575c0cbd69a68e783106e6"
+  },
+  "receipts": {
+    ".maturin/q121-16-5/attempt-001/packet-a-public-preparation-01/commands/admission/receipt.json": {
+      "financial_calls": 0,
+      "guard_failure": null,
+      "native_imports": 0,
+      "peak_owned_rss_bytes": 97538048,
+      "returncode": 0,
+      "seconds": 1.7932140600169078,
+      "status": "PASS"
+    },
+    ".maturin/q121-16-5/attempt-001/packet-a-public-preparation-01/commands/architecture/receipt.json": {
+      "financial_calls": 0,
+      "guard_failure": null,
+      "native_imports": 0,
+      "peak_owned_rss_bytes": 46170112,
+      "returncode": 0,
+      "seconds": 0.8477128419326618,
+      "status": "PASS"
+    },
+    ".maturin/q121-16-5/attempt-001/packet-a-public-preparation-01/commands/pure/receipt.json": {
+      "financial_calls": 0,
+      "guard_failure": null,
+      "native_imports": 0,
+      "peak_owned_rss_bytes": 110489600,
+      "returncode": 0,
+      "seconds": 4.0792231829836965,
+      "status": "PASS"
+    },
+    ".maturin/q121-16-5/attempt-001/packet-a-public-preparation-02/commands/pure/receipt.json": {
+      "financial_calls": 0,
+      "guard_failure": null,
+      "native_imports": 0,
+      "peak_owned_rss_bytes": 109318144,
+      "returncode": 1,
+      "seconds": 2.45520214503631,
+      "status": "FAIL_RETAINED"
+    },
+    ".maturin/q121-16-5/attempt-001/packet-a-public-preparation-03/commands/admission/receipt.json": {
+      "financial_calls": 0,
+      "guard_failure": null,
+      "native_imports": 0,
+      "peak_owned_rss_bytes": 97693696,
+      "returncode": 0,
+      "seconds": 1.9396289919968694,
+      "status": "PASS"
+    },
+    ".maturin/q121-16-5/attempt-001/packet-a-public-preparation-03/commands/architecture/receipt.json": {
+      "financial_calls": 0,
+      "guard_failure": null,
+      "native_imports": 0,
+      "peak_owned_rss_bytes": 45821952,
+      "returncode": 0,
+      "seconds": 1.152290234924294,
+      "status": "PASS"
+    },
+    ".maturin/q121-16-5/attempt-001/packet-a-public-preparation-03/commands/pure/receipt.json": {
+      "financial_calls": 0,
+      "guard_failure": null,
+      "native_imports": 0,
+      "peak_owned_rss_bytes": 111194112,
+      "returncode": 0,
+      "seconds": 5.220503342919983,
+      "status": "PASS"
+    }
+  },
+  "remaining": [
+    "complete matched whole-packet positive accounting/history oracle",
+    "source-supported completion/string/summary/failure bounds under unchanged caps, or a separately approved fixture-specific measured-output policy",
+    "separate native public pilot admission; no account grant from this source PASS"
+  ],
+  "final_verification": {
+    "status": "PASS_METADATA_READBACK",
+    "current_source_pins_verified": 2128,
+    "compiled_artifact_source_pins_verified": 1684,
+    "evidence_pins_verified": 26,
+    "reused_node_dependencies_verified": 34,
+    "scratch_roots_absent": 3,
+    "native_module_imported": false,
+    "production_rust_git_diff": "EMPTY",
+    "docs_links_anchors": "PASS",
+    "git_diff_check": "PASS",
+    "within_metadata_allowance_seconds": 60,
+    "readback_seconds": 0.8961806199513376,
+    "sampled_retained_bytes": 4710400,
+    "sampled_phase_nonraw_bytes": 82448384,
+    "sampled_free_disk_bytes": 10707582976,
+    "sampled_free_inodes": 6191829
+  },
+  "cleanup_historical": {
+    "after": {
+      "free_bytes": 10756706304,
+      "free_inodes": 6192244,
+      "phase_nonraw_bytes": 80252928,
+      "ram_available_bytes": 6801965056,
+      "retained_bytes": 2514944,
+      "scratch_bytes": 0
+    },
+    "before": {
+      "free_bytes": 10756120576,
+      "free_inodes": 6192161,
+      "phase_nonraw_bytes": 80703488,
+      "ram_available_bytes": 6802444288,
+      "retained_bytes": 2514944,
+      "scratch_bytes": 450560
+    },
+    "host_pids_checked": 175,
+    "observed_free_delta": 585728,
+    "protected_files": 2125,
+    "removed_allocated_bytes": 450560,
+    "scratch_remaining_bytes": 0,
+    "source_artifacts_evidence_preserved": true,
+    "status": "PASS_HOST_CLEANUP",
+    "synthetic_scratch_custody": {
+      ".maturin/q121-16-5/attempt-001/packet-a-public-preparation-01/synthetic-scratch-custody.tar.gz": {
+        "files": 50,
+        "sha256": "2405503612ac67f00a8fd66690c407ab51fbccb94eeebec39d25a3d6608065c5"
+      },
+      ".maturin/q121-16-5/attempt-001/packet-a-public-preparation-02/synthetic-scratch-custody.tar.gz": {
+        "files": 0,
+        "sha256": "c27f7f432ae12a994c53c79f8d9a353697e5f66501c2745537018fb809daa4b6"
+      }
+    }
+  }
+}

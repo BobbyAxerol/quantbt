@@ -1,5 +1,34 @@
 # Q121-16 Journal
 
+## Packet A Public Preparation - 14 November 2026, Asia/Saigon
+
+Owner approved writer/codec/cold-oracle/admission preparation, not native pilots.
+[Report](../q121-16-5/PACKET_A_PUBLIC_PREPARATION_REPORT.md),
+[facts](../q121-16-5/packet_a_public_preparation_result.json) and
+[host cleanup](../../maintenance/Q121_PACKET_A_PUBLIC_PREPARATION_CLEANUP.md).
+New source-only22:45:13--23:45:13UTC/600command-second grant, no renewal of
+expired source/native/night clocks. Production/accounting/Rust unchanged;
+compiled wheel/685valid Rust cases retained, zero new financial invocations.
+Fifteen prospective typed requests and seven-class successor getter schema;
+full shared custody, signed128codec controls, source-bound actor/report phases.
+Initial98purePASS/15warnings/architecturePASS retained. Review distinguishes
+received/native wallets and nullable corrective report IDs; preserves all old
+source bytes before a separate2012pin seal. That review stops at34PASS/1FAIL/
+109NOT_RUN: the child loop shadows `pending`, making research reportnull where
+the checked value10is correct. The owner then approves only the child-loop
+rename to `child_pending`. Fresh2128pin successor verifies that exact delta,
+reuses34unchanged input nodes and runs110remaining nodesPASS, giving144valid
+current nodes. Metadata/architecturePASS. No original FAIL relabeledPASS.
+Conservative full header13,189,661B exceeds unchanged256KiB; not an actual
+native output/overflow measurement. Output/completion/whole-packet positives
+remainHOLD, public admission designNOT_READY. Final host176PIDs/2475protected
+files;115successor synthetic files archived/read-back verified before1036288
+allocatedB scratch removal, observedfree+1327104B/scratch0. The earlier50file
+archive and original cleanup remain separately retained. Seven measured
+qualification commands17.487774800s plus60smetadata allowance, peak sampledRSS
+111194112B; retained4706304B/8MiB, phase82444288B/96MiB at cleanup sampling.
+All costs/receipts/current artifact retained. No16.6/CI/push/release.
+
 ## Approved Entry
 
 Owner approved Q121-15 scoped disposition and local Q121-16. Original27

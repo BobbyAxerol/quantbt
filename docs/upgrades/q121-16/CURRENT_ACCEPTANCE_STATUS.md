@@ -1,6 +1,6 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
-13 November 2026. **PARTIAL_ACCEPTANCE / PACKET_A_COMPILED_BOUNDARY_PASS_PUBLIC_WITNESSES_HELD**.
+14 November 2026, Asia/Saigon. **PARTIAL_ACCEPTANCE / PACKET_A_COMPILED_BOUNDARY_PASS_PUBLIC_COMPONENTS_PASS_OUTPUT_HELD**.
 This is the current-status reconciliation under existing Q121-16.5--16.8 and
 N01--N05, not a new phase, execution grant or replacement receipt. The unified
 [plan](../../../upgrade/implement.md#q121-night-package) remains authoritative.
@@ -29,6 +29,16 @@ has RECORD/loaded-origin/API/ABI/19capabilities/class-surface PASS.
 Architecture/host cleanupPASS,1684pins preserved, scratch0; zero Python
 financial calls. Nonempty native getter ownership and G01--G03 public/
 accounting/default/prefix proofs remain separately admitted, not PASS.
+
+Subsequent [public preparation](../q121-16-5/PACKET_A_PUBLIC_PREPARATION_REPORT.md)
+has no native/account execution. First source98pure/architecturePASS and the
+review's34PASS/1FAIL/109NOT_RUN remain historical. The owner-approved child-loop
+variable recovery now has2128pins,110freshPASS +34verified reusedPASS =144valid,
+metadata/architecture/host cleanupPASS, scratch0. Original failure/source bytes/
+costs remain. Complete output declaration and a matched whole-packet positive
+oracle are stillHOLD; the conservative bound is not a measured native overflow.
+This does not invalidate the unchanged compiled wheel or certify full public
+G01--G03/default/prefix/ownership witnesses. The admission design is NOT_READY.
 
 ## Previous Reconciliation Budget
 
