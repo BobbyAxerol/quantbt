@@ -45,7 +45,8 @@ class NightStage:
             (5,4,'N05_INSTALLER_STATE_RECOVERY_20261113'),
             (4,7,'N04_SCRATCH_INVENTORY_RACE_RECOVERY_20261113'),
             (5,5,'N05_SDIST_INVENTORY_SUCCESSOR_20261113'),
-            (5,6,'N05_SDIST_ORIGIN_RECOVERY_20261113')}
+            (5,6,'N05_SDIST_ORIGIN_RECOVERY_20261113'),
+            (5,7,'N05_HOST_CUSTODY_SUCCESSOR_20261113')}
         if revision not in (1,2,3) and not exception:
             raise ValueError('at most two registered technical successors without exact owner exception')
         self.lane=self.phase/f'night-n0{number}-0{revision}'

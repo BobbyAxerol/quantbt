@@ -19,6 +19,7 @@ class ArtifactStage(NightStage):
                ROOT/'docs/upgrades/q121-16/HARNESS_RECOVERY_PACKAGE_2026_11_13.md',
                ROOT/'docs/upgrades/q121-16/N05_CUSTODY_SOURCE_RECOVERY_01.md',
                ROOT/'docs/upgrades/q121-16/N05_SDIST_ORIGIN_RECOVERY_02.md',
+               ROOT/'docs/upgrades/q121-16/N05_HOST_CUSTODY_SUCCESSOR.md',
                ROOT/'docs/upgrades/q121-16/SCRATCH_INVENTORY_RECOVERY_2026_11_13.md',
                ROOT/'tests/tools/test_night_stage_inventory.py',
                ROOT/'tests/tools/test_night168_installer.py',
@@ -27,8 +28,8 @@ class ArtifactStage(NightStage):
         return pins
 
 
-STAGE=ArtifactStage(5,revision=6,started=1794565620,wall_seconds=10800,command_seconds=10800,
-    retained_mib=128,scratch_mib=4096,successor_grant='N05_SDIST_ORIGIN_RECOVERY_20261113')
+STAGE=ArtifactStage(5,revision=7,started=1794565620,wall_seconds=10800,command_seconds=10800,
+    retained_mib=128,scratch_mib=4096,successor_grant='N05_HOST_CUSTODY_SUCCESSOR_20261113')
 LANE,SCRATCH=STAGE.lane,STAGE.scratch
 PREVIOUS=STAGE.phase/'night-n05-04'
 N04=ROOT/'.maturin/q121-16-7/attempt-001/night-n04-03'
