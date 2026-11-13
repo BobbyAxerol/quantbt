@@ -42,8 +42,11 @@ The next approved [whole-packet continuation](../docs/upgrades/q121-16-5/PACKET_
 adds2481pins/5newpure/architecturePASS for a G03financial/frontier/history slice,
 not matched full task traces. G02source/serialization review identifies a
 300244Bminimal header subtree over unchanged262144Bcap; no native measurement.
-Cleanup fails before deletion on harness ModuleSpec-parent metadata; FAIL and
-scratch retained, recovery requested. [Native admission](../docs/upgrades/q121-16-5/PACKET_A_WHOLE_NATIVE_ADMISSION.md)
+Original cleanup fails before deletion on harness ModuleSpec-parent metadata;
+that FAIL stays retained. Approved [metadata recovery](../docs/maintenance/Q121_PACKET_A_WHOLE_CLEANUP_RECOVERY.md)
+now passes import/2509pin seal/host cleanup, preserves25synthetic files in a
+verified lossless archive and clears scratch, no test/account rerun.
+[Native admission](../docs/upgrades/q121-16-5/PACKET_A_WHOLE_NATIVE_ADMISSION.md)
 remains NOT_READY; no account or16.6activation.
 **Owner decisions now recorded:** retain software targetsR01/R03/R07 and
 performance gatesR04/R05/R06; prepare contracts/traces/admission first. Strict
@@ -46549,6 +46552,22 @@ See [N02](../docs/upgrades/q121-16/N02_NATIVE_REPORT.md) and the
 This does not turn missing ingress/queue/calibration coverage into PASS.
 
 **Packet A qualification (current child work, not a new phase):**
+**Approved metadata cleanup recovery (14November2026Asia/Saigon):**
+Owner-approved [recovery](../docs/upgrades/q121-16-5/PACKET_A_CLEANUP_METADATA_RECOVERY.md)
+and [host receipt](../docs/maintenance/Q121_PACKET_A_WHOLE_CLEANUP_RECOVERY.md).
+Only remove the synthetic-namespace import and assign the real existing
+ModuleSpec in whole_run; preserve exact original2481pin source before-image.
+Negative old-error/actual relative-import controlsPASS, successor2509pins;
+zero five-test/account reruns. Host180PIDs/2512protected files,25synthetic
+files archived/read-back verified;225280allocatedB removed, observedfree
++294912B/scratch0. Retained5664768B/8MiB, phase83402752B/96MiB at sampling.
+Original cleanupFAIL/oldcosts/logs/JUnit/source/wheel/data/env/cache preserved.
+Capture/import-seal/cleanup0.372935388/0.876558903/1.041875736s plus15smetadata
+allowance. Old23:45:13UTC source grant remains expired; later approved cleanup
+only uses self-imposed23:55:38UTC/60command-second guard, not new test authority.
+No production/Rust/native/account/build/network/optimizer/16.6/CI/release;
+whole-packet/output gates and native admission remainHELD/NOT_READY.
+
 **Whole-packet continuation (14November2026Asia/Saigon):**
 Owner-approved [registration](../docs/upgrades/q121-16-5/PACKET_A_WHOLE_COLD_REGISTRATION.md),
 [report](../docs/upgrades/q121-16-5/PACKET_A_WHOLE_COLD_REPORT.md),

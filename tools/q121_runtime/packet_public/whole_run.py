@@ -2,7 +2,6 @@
 import json
 import subprocess
 import sys
-from types import SimpleNamespace
 
 from . import preparation as p
 from .roster import verify_artifact_source
@@ -14,7 +13,7 @@ p.LANE, p.SCRATCH = LANE, LANE/"scratch"
 p.TESTS = ("tests/tools/test_packet_whole_cold.py",)
 p.GENERATION = "variable-successor"
 p.all_lanes = lambda: (*OLD, LANE)
-p.__spec__ = SimpleNamespace(name=__spec__.name)
+p.__spec__ = __spec__
 
 
 def seal():

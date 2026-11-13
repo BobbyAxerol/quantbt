@@ -16,8 +16,9 @@ mutation after a separate execution grant.
 
 ## Blocking Preparation Gates
 
-1. Resolve the retained cleanup-import failure under explicit approval, preserve
-   full source/logs/JUnit/synthetic packets before exact host cleanup.
+1. **DONE, cleanup scope only:** the approved real-ModuleSpec recovery passes
+   import controls/2509pin seal/host cleanup, preserving the original FAIL,
+   source/logs/JUnit and complete synthetic packets. No test/account rerun.
 2. Complete independently matched command/algorithm/report/frontier/history
    positives for all three requests, including G01/G02 later retries. Current
    G03 finance/history slice is not this whole-packet gate.

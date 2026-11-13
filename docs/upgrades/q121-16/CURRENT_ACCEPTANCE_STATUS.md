@@ -1,6 +1,6 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
-14 November 2026, Asia/Saigon. **PARTIAL_ACCEPTANCE / PACKET_A_PUBLIC_OUTPUT_BLOCKED_CLEANUP_RECOVERY_PENDING**.
+14 November 2026, Asia/Saigon. **PARTIAL_ACCEPTANCE / PACKET_A_PUBLIC_OUTPUT_BLOCKED_CLEANUP_PASS**.
 This is the current-status reconciliation under existing Q121-16.5--16.8 and
 N01--N05, not a new phase, execution grant or replacement receipt. The unified
 [plan](../../../upgrade/implement.md#q121-night-package) remains authoritative.
@@ -47,8 +47,11 @@ adds5purePASS/architecturePASS at2481pins, specifically a matched synthetic G03
 financial/frontier/history slice through100, not full algorithm-trace PASS.
 G02expiry retries duplicate complete frontier collections; minimal-subtree
 serialization review300244B exceeds unchanged262144Bheader cap. No measured
-native result or cap waiver. Cleanup stops before deletion on a harness
-ModuleSpec-parent error; scratch retained, narrow recovery requested. The
+native result or cap waiver. The original cleanup stops before deletion on a
+harness ModuleSpec-parent error; that FAIL remains. The owner-approved
+[recovery](../../maintenance/Q121_PACKET_A_WHOLE_CLEANUP_RECOVERY.md) now passes
+import controls/2509pin seal/host cleanup, retaining25synthetic files losslessly
+and clearing registered scratch. No test/account rerun. The
 [separate native admission](../q121-16-5/PACKET_A_WHOLE_NATIVE_ADMISSION.md) is
 NOT_READY/zero-account authority; earlier compiled/component PASS stays scoped.
 

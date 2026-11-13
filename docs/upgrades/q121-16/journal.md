@@ -1,5 +1,23 @@
 # Q121-16 Journal
 
+## Packet A Approved Cleanup Metadata Recovery - 14 November 2026, Asia/Saigon
+
+Owner approves real existing ModuleSpec replacement, import proof, successor
+seal and host cleanup only. [Registration](../q121-16-5/PACKET_A_CLEANUP_METADATA_RECOVERY.md),
+[receipt](../../maintenance/Q121_PACKET_A_WHOLE_CLEANUP_RECOVERY.md) and
+[facts](../q121-16-5/packet_a_whole_cold_result.json).
+Original2481pin source bytes authenticated before exactly two-line metadata
+delta; negative control reproduces old relative-import error, actual call-chain
+importPASS.2509pins sealed, no five-test/account rerun. Host180PIDs/2512protected
+filesPASS,25synthetic files archived/read-back verified,225280allocatedB scratch
+removed/observedfree+294912B/scratch0. Retained5664768B/8MiB, phase83402752B/
+96MiB sampled. Old FAIL/log/JUnit/wheel/source/data/env/cache/services retained.
+Capture/import-seal/cleanup0.372935388/0.876558903/1.041875736s plus15smetadata
+allowance; all prior costs carried. Expired23:45:13UTC source grant unchanged;
+distinct cleanup-only scope has self-imposed23:55:38UTC/60command-second guard.
+No production/Rust/native/account/build/network/optimizer/16.6/CI/release.
+Whole-packet/output gates and native admission remainHELD/NOT_READY.
+
 ## Packet A Whole-Packet Continuation - 14 November 2026, Asia/Saigon
 
 Owner approves two remaining source/cold obligations and separate native

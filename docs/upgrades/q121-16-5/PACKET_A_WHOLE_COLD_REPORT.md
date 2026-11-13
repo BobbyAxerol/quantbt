@@ -1,6 +1,6 @@
 # Packet A Whole-Packet Closure Review
 
-**PARTIAL_SOURCE_COLD / OUTPUT_ADMISSION_BLOCKED / CLEANUP_FAIL_RETAINED /
+**PARTIAL_SOURCE_COLD / OUTPUT_ADMISSION_BLOCKED / CLEANUP_RECOVERED /
 Q121-16.5_OPEN.** [Registration](PACKET_A_WHOLE_COLD_REGISTRATION.md).
 No account/native import/staging/build/optimizer/network/CI/release occurred.
 The original144valid component tests and all prior failures remain unchanged.
@@ -63,8 +63,25 @@ not account arithmetic. Full failure is retained at
 `.maturin/q121-16-5/attempt-001/packet-a-whole-cold-01/cleanup-failure.json`.
 Charge1sconservative failure debit in addition to all prior measured work and
 the original metadata allowance; no budget/deadline reset. Scratch is retained,
-not claimed cleaned. A narrow metadata-import recovery has been requested;
-no post-failure repair/retry has occurred.
+not claimed cleaned in that failed receipt. The owner subsequently approved the
+[metadata-only cleanup recovery](PACKET_A_CLEANUP_METADATA_RECOVERY.md).
+The original source grant remains expired, not reset. Only the synthetic
+ModuleSpec assignment/import changes; the exact original source bytes are
+authenticated against the old2481pin entry and retained before the edit.
+
+Negative import control reproduces the old error; the actual relative import
+then PASS with the existing real ModuleSpec. A cleanup-only successor seals
+2509pins. No five-test/account rerun or new financial certification. Host
+cleanup checks180PIDs/2512protected files, archives/read-back verifies all25
+synthetic scratch files, then removes225280allocatedB from the registered
+inactive scratch. Observed free-space change+294912B, scratch0. Retained5664768B/
+8MiB, phase nonraw83402752B/96MiB and free disk10631065600B at cleanup sampling.
+Original FAIL/logs/JUnit/source/wheel/data/env/cache/services remain unchanged.
+[Cleanup receipt](../../maintenance/Q121_PACKET_A_WHOLE_CLEANUP_RECOVERY.md)
+and current [machine facts](packet_a_whole_cold_result.json) carry every cost.
+Measured capture/import-seal/cleanup functions0.372935388/0.876558903/1.041875736s;
+15sconservative metadata allowance is separate, not a speedup benchmark.
+The operational failure is resolved; the whole-packet/output gates above are not.
 
 Recommended substantive next step is a separately registered lossless frontier
 codec: versioned columnar numeric/ragged buffers plus text dictionary, preserve
