@@ -264,3 +264,29 @@ scratch0; all five exact-artifact references rehashed unchanged. Two commands
 3.652009s plus cleanup0.201482s, peak owned RSS146026496B. Zero staging/native/
 account/optimizer/build/network/CI/release. A separate narrow AST-chain source
 successor is recommended, not activated; no new runtime authority is assumed.
+
+## Approved AST-Chain Successor Closed
+
+Owner approved15m/90s from17:03:41UTC,13November2026, deadline17:18:41UTC;
+global20:22:48UTC and all old grants/FAILs unchanged. See
+[registration](WFO_AST_SUCCESSOR_REGISTRATION.md),
+[report](WFO_AST_SUCCESSOR_REPORT.md) and
+[structured result](WFO_AST_SUCCESSOR_RESULT.json).
+
+Actual wrapper/delegate/dimensions/allocation/return chain now matched, with
+14fresh affected/new PASS and83dependency-verified reusedPASS, not rerun.
+Read-only review found no current pinned-chain mismatch and two controller
+enforcement gaps; both fixed before final qualification,11runner-controlPASS
+and final architecturePASS. Total25fresh+83reused=108current dispositions;
+the historical failed integration receipt is never relabeled.
+
+Field inventory published:230field rows/22source files,9numeric-buffer and
+4scalar-JSON bounds;217full-byte domains still UNKNOWN. These are fields,
+not guide acceptance cases or defects. Equity buffer upper6144B; whole graph/
+metadata/snapshot-owner/export/readback bounds remainHOLD, not admission.
+Final920pins unchanged, exact five artifact references rehashed unchanged.
+
+Six commands4.919166s, cleanup0.211111s, peakRSS94425088B. Host174PIDs/
+25protectedfiles/0busy,323584allocatedB reclaimed, scratch0. Reviewer closed.
+No staging/native/account/optimizer/build/network/CI/release or whole-phase
+promotion. This source successor is closed; further scope/admission is separate.

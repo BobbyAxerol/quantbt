@@ -95,3 +95,33 @@ def test_actual_source_ast_report_is_private_json_and_never_complete():
     assert retention["entries[].evaluation.annual_views"]["cardinality_upper"] == 2
     assert retention["*._snapshot_layout.array.owner"]["json_upper_bytes"] is None
     assert retention["*._snapshot_layout.array.dtype"]["status"] == "UNKNOWN"
+
+
+def market_source():
+    checkout = bounds.Path(__file__).resolve().parents[2]
+    return checkout / "src/quantbt/core/preprocessor.py"
+
+
+def test_market_array_chain_positive():
+    assert bounds.market_array_chain(bounds.Source(market_source()))
+
+
+@pytest.mark.parametrize("old,new", [
+    ("def build_market_arrays(", "def unrelated_allocator("),
+    ("market = build_market_arrays(", "market = different_allocator("),
+    ("        idx=idx,", "        idx=other_index,"),
+    ("return market.closes, market.highs", "return other.closes, market.highs"),
+    ("closes = np.zeros((n, s), dtype=np.float64)", "closes = np.zeros((n+1, s), dtype=np.float64)"),
+    ("closes = np.zeros((n, s), dtype=np.float64)", "closes = np.zeros((n, s), dtype=np.float32)"),
+    ("closes = np.ascontiguousarray(closes, dtype=np.float64)",
+     "closes = np.ascontiguousarray(closes, dtype=np.float32)"),
+    ("    n = len(idx)", "    n = len(idx)+1"),
+    ("    s = len(symbols)", "    s = len(symbols)+1"),
+    ("        closes=closes,", "        closes=highs,"),
+    ("    return PreparedMarketArrays(", "    closes = np.zeros((1000, 1))\n    return PreparedMarketArrays("),
+])
+def test_market_array_chain_rejects_disconnected_sources(tmp_path, old, new):
+    text = market_source().read_text()
+    assert old in text
+    changed = source(tmp_path, "mutated.py", text.replace(old, new))
+    assert not bounds.market_array_chain(changed)

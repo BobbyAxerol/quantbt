@@ -77,6 +77,44 @@ def _fixture(cross, handoff):
                 continuous_evaluations_per_arm_upper=5, proposals=12, financial_invocations_upper=23)
 
 
+def market_array_chain(source):
+    """Match the reviewed wrapper/delegate contract, not allocations elsewhere."""
+    functions = {n.name: n for n in source.tree.body if isinstance(n, ast.FunctionDef)}
+    if not {"build_arrays", "build_market_arrays"} <= functions.keys():
+        return False
+    wrapper, delegate = functions["build_arrays"], functions["build_market_arrays"]
+    body = [n for n in wrapper.body if not (isinstance(n, ast.Expr)
+            and isinstance(n.value, ast.Constant) and isinstance(n.value.value, str))]
+    expected = ast.parse("""market = build_market_arrays(symbols=symbols, idx=idx,
+closes_dict=closes_dict, highs_dict=highs_dict, lows_dict=lows_dict, funding_dict=funding_dict)
+signals = build_signal_matrix(symbols=symbols, idx=idx, signals_dict=signals_dict,
+preserve_nan=preserve_signal_nan)
+return market.closes, market.highs, market.lows, signals, market.funding, market.is_funding_bar
+""").body
+    if [ast.dump(n) for n in body] != [ast.dump(n) for n in expected]:
+        return False
+    # Rebinding dimensions/buffers or returning a decoy invalidates this proof.
+    for name, expressions in {
+        "n": ["len(idx)"], "s": ["len(symbols)"],
+        "closes": ["np.zeros((n, s), dtype=np.float64)",
+                   "np.ascontiguousarray(closes, dtype=np.float64)"],
+    }.items():
+        writes = [n for n in ast.walk(delegate) if isinstance(n, ast.Name)
+                  and isinstance(n.ctx, ast.Store) and n.id == name]
+        assignments = [n for n in delegate.body if isinstance(n, ast.Assign)
+                       and len(n.targets) == 1 and isinstance(n.targets[0], ast.Name)
+                       and n.targets[0].id == name]
+        if len(writes) != len(expressions) or [ast.dump(n.value) for n in assignments] != [
+                ast.dump(ast.parse(text, mode="eval").body) for text in expressions]:
+            return False
+    returns = [n for n in ast.walk(delegate) if isinstance(n, ast.Return)]
+    expected_return = ast.parse("PreparedMarketArrays(idx=idx, symbols=tuple(symbols), closes=closes, "
+        "highs=highs, lows=lows, funding=funding, is_funding_bar=is_funding_bar, "
+        "signature=market_data_signature(idx, symbols))", mode="eval").body
+    return (len(returns) == 1 and returns[0] is delegate.body[-1]
+            and ast.dump(returns[0].value) == ast.dump(expected_return))
+
+
 def analyze(checkout, production_root):
     """Return JSON-safe source-private accounting; never executes a fixture."""
     checkout, production_root = Path(checkout).resolve(), Path(production_root).resolve()
@@ -115,7 +153,7 @@ def analyze(checkout, production_root):
     # These are the legacy pct-equity writers selected by this fixed fixture.
     numeric_source = (sources["engine"].has("np.zeros(n_bars, dtype=np.float64)", "_engine_pct_equity")
                       and sources["backtest"].has("np.zeros((self.n_bars, self.n_syms), dtype=np.float64)", "run")
-                      and sources["arrays"].has("np.zeros((n, s), dtype=np.float64)", "build_arrays"))
+                      and market_array_chain(sources["arrays"]))
     for name, annotation in declared_fields(sources["types"].tree, "BacktestResult").items():
         shape = (768, 1) if name in {"positions", "closes"} else (768,)
         vector = name in {"equity", "returns", "positions", "closes"}
@@ -128,6 +166,9 @@ def analyze(checkout, production_root):
             value.update(status="SCALAR_JSON_BOUND_PROVEN", json_upper_bytes={
                 "initial_capital": 7, "leverage": 3, "liquidated": 5, "liquidation_bar": 3}[name],
                 reason="Fixed 20000.0/1.0, boolean, or integer in [-1, 767]; excludes field key/wrapper")
+        if vector and numeric_source:
+            value["writer_refs"].extend(sources["arrays"].ref(symbol)
+                for symbol in ("build_arrays", "build_market_arrays"))
     row("backtest_result", "numeric_fields.index.asi8", "int64 UTC ticks", "capture", "encode",
         cardinality=768, shape=(768,), reason="Per distinct DatetimeIndex, not once per referencing field")
     for key in sources["backtest"].metadata_keys("BacktestResult"):
