@@ -4,11 +4,15 @@
 
 **Owner approved - five-stage local overnight package (13 November 2026, Asia/Saigon):**
 [Execution registration](../docs/upgrades/q121-16/NIGHT_REGISTRATION_2026_11_13.md):
-goal launched 15:22:48 Asia/Saigon, ceiling 12h; N01 source/cold PASS, N02..N05 gated.
+goal launched 15:22:48 Asia/Saigon, ceiling 12h; N01 source/cold and N02 bounded
+native PASS; N03..N05 remain dependency-gated.
 [N01 report](../docs/upgrades/q121-16/N01_SOURCE_COLD_REPORT.md): 33 current nodes,
 architecture/host cleanup PASS; two technical successors and both FAILs retained.
 Owner approved N01 wall 20 ->60m, all other caps/global 12h unchanged. Zero
-native/account/build calls so far; next stage still requires fresh admission.
+native/account/build calls in N01. [N02 report](../docs/upgrades/q121-16/N02_NATIVE_REPORT.md):
+seven fresh terminal accounts/seven cold PASS/18 fills, no retry or build;
+host cleanup PASS, scratch zero. Exact G01-G03 and observed/calibration remain
+held. N03 requires independent coordinator/numeraire/archive admission.
 All enumerated bounded operations/transitions approved; no CI/release.
 The following proposal text records the original planning checkpoint, not a
 second pending approval or a runtime PASS:
@@ -48013,7 +48017,7 @@ approved calibration/performance change; retain explicit model/profile versions.
 <a id="q121-night-package"></a>
 ### Q121 Overnight Package - Five Local Execution Stages
 
-**Status:** OWNER_APPROVED / GOAL_ACTIVE / N01_SOURCE_COLD_PASS / N02_GATED; see
+**Status:** OWNER_APPROVED / GOAL_ACTIVE / N01_SOURCE_COLD_PASS / N02_BOUNDED_PASS; see
 [execution registration](../docs/upgrades/q121-16/NIGHT_REGISTRATION_2026_11_13.md).
 The original proposed authority/budgets below are now activated prospectively;
 historical verification/receipts remain unchanged.
@@ -48146,7 +48150,11 @@ preserve all original receipts and unrelated owner hunk, no push/remote action.
 <a id="q121-night-n02"></a>
 #### Phase Q121-N02 - Combined Native Conformance And Bounded 16.5 Disposition
 
-**Status:** OWNER_APPROVED_NOT_STARTED / N01_PASS / FRESH_NATIVE_ADMISSION_REQUIRED.
+**Status:** PASS_BOUNDED_CURRENT_CAPABILITY; see
+[N02 report](../docs/upgrades/q121-16/N02_NATIVE_REPORT.md). Seven actual terminal
+accounts/cold verdicts PASS, 18 fills; fresh exact-wheel origin/handshake and
+host cleanup PASS, scratch zero. No retry/successor, core/Rust/economic change
+or build. Exact G01-G03/observed/calibration remain held, not whole-guide PASS.
 **Goal:** qualify actual public combined outputs/accounting on the exact wheel
 and reconcile16.5 coverage without pretending missing ingress is supported.
 **Entry / Dependencies:** N01 source/cold/writer PASS, seven sealed requests,

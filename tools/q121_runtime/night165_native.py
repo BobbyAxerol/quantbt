@@ -33,12 +33,23 @@ def load(path):
     return json.loads(path.read_bytes())
 
 
+def allocated(path):
+    seen, total = set(), 0
+    if not path.exists(): return 0
+    for item in (path, *path.rglob('*')):
+        info=item.stat(follow_symlinks=False)
+        key=(info.st_dev,info.st_ino)
+        if key not in seen:
+            seen.add(key); total+=info.st_blocks*512
+    return total
+
+
 def resources():
     fs = os.statvfs(ROOT)
     ram = next(int(x.split()[1])*1024 for x in Path('/proc/meminfo').read_text().splitlines()
                if x.startswith('MemAvailable:'))
-    retained = scratch_bytes(LANE)
-    temporary = scratch_bytes(SCRATCH)
+    retained = allocated(LANE)
+    temporary = allocated(SCRATCH)
     phase = retained_bytes(PHASE)-scratch_bytes(PHASE/"one-day-source-01/archives")
     if (fs.f_bavail*fs.f_frsize < 5*1024**3+512*1024**2 or fs.f_favail < 10000
             or ram < 512*1024**2 or retained > 32*1024**2 or temporary > 128*1024**2
@@ -80,7 +91,11 @@ def seal():
     subprocess.run(["git", "check-ignore", "-q", str(SCRATCH.relative_to(ROOT))], cwd=ROOT, check=True)
     LANE.mkdir(); SCRATCH.mkdir()
     evidence = {str(p.relative_to(ROOT)): digest(p) for p in SOURCE_LANE.rglob('*') if p.is_file()}
-    save(LANE/"entry.json", dict(schema="quantbt.q121165.night_native.v1", pins=source_pins(),
+    pins=source_pins()
+    for name in ('docs/upgrades/q121-16/N02_NATIVE_REGISTRATION.md',
+                 'docs/upgrades/q121-16/N01_SOURCE_COLD_REPORT.md'):
+        pins[name]=digest(ROOT/name)
+    save(LANE/"entry.json", dict(schema="quantbt.q121165.night_native.v1", pins=pins,
         source_gate_pins=evidence, cases=specs, seconds_cap=1050, per_call_seconds=120,
         carried_native_seconds=577.6772434144054, resources=before,
         preparation_seconds=time.monotonic()-start, metadata_cleanup_reserve_seconds=30,
@@ -172,8 +187,11 @@ def run(action):
         previous = ("stage", "identity", *CASES[:CASES.index(action)])
         if any(not (LANE/name/"receipt.json").is_file() for name in previous):
             raise ValueError("NIGHT_NATIVE_ORDER")
+    if action == 'identity' and not (LANE/'stage/receipt.json').is_file():
+        raise ValueError('NIGHT_STAGE_FIRST')
     out = LANE/action; out.mkdir()
-    command = [sys.executable, '-B', '-m', 'tools.q121_runtime.night165_native', 'worker', '--action', action]
+    command = [sys.executable, '-B', '-m', 'tools.q121_runtime.night165_native',
+               *(['stage'] if action=='stage' else ['worker','--action',action])]
     env = dict(os.environ, PYTHONPATH=str(TARGET)+os.pathsep+str(ROOT/'src')+os.pathsep+str(ROOT),
         PYTHONDONTWRITEBYTECODE='1', PYTHONNOUSERSITE='1', OMP_NUM_THREADS='1', OPENBLAS_NUM_THREADS='1',
         MKL_NUM_THREADS='1', NUMBA_NUM_THREADS='1', TMPDIR=str(SCRATCH))
@@ -214,13 +232,43 @@ def run(action):
     return receipt
 
 
+def cleanup():
+    import shutil
+    from .cleanup import host_owners
+    start=time.monotonic()
+    verify()
+    if not list(LANE.glob('*/receipt.json')):
+        raise ValueError('NIGHT_TERMINAL_BEFORE_CLEANUP')
+    with runtime_owner(ROOT/'.maturin/q121-runtime-owner.lock',phase='night-n02-cleanup',command=[__file__,'cleanup']):
+        if SCRATCH.is_symlink() or SCRATCH.resolve()!=SCRATCH:
+            raise ValueError('NIGHT_CLEANUP_EXACT_PATH')
+        subprocess.run(['git','check-ignore','-q',str(SCRATCH.relative_to(ROOT))],cwd=ROOT,check=True)
+        pids,busy=host_owners([SCRATCH])
+        if busy: raise ValueError('NIGHT_NATIVE_HOST_OWNERS_BUSY')
+        protected={str(p.relative_to(ROOT)):digest(p) for p in LANE.rglob('*') if p.is_file()}
+        wheel=next(WHEELS.glob('*.whl')); wheel_before=digest(wheel)
+        before=resources(); removed=allocated(SCRATCH)
+        if SCRATCH.exists(): shutil.rmtree(SCRATCH)
+        verify()
+        if any(digest(ROOT/n)!=h for n,h in protected.items()) or digest(wheel)!=wheel_before:
+            raise ValueError('NIGHT_CLEANUP_CUSTODY')
+        after=resources()
+        result=dict(status='PASS',host_pids_checked=pids,busy=busy,removed_allocated_bytes=removed,
+            removed_paths=[str(SCRATCH.relative_to(ROOT))],protected_files=len(protected),
+            observed_free_delta_bytes=after['free_bytes']-before['free_bytes'],
+            seconds=time.monotonic()-start,resources=after)
+        save(LANE/'cleanup.json',result)
+        return result
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=('seal','stage','identity','case','worker'))
+    parser.add_argument('command', choices=('seal','stage','identity','case','worker','cleanup'))
     parser.add_argument('--action', choices=('identity',*CASES))
     args=parser.parse_args()
     if args.command == 'worker': return worker(args.action)
-    result=seal() if args.command == 'seal' else run(args.action if args.command == 'case' else args.command)
+    result=(seal() if args.command == 'seal' else cleanup() if args.command=='cleanup'
+            else run(args.action if args.command == 'case' else args.command))
     print(json.dumps(result,sort_keys=True))
     return int(result['status']=='FAIL_RETAINED')
 
