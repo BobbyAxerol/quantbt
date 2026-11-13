@@ -1,6 +1,6 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
-14 November 2026, Asia/Saigon. **PARTIAL_ACCEPTANCE / PACKET_A_COMPILED_BOUNDARY_PASS_PUBLIC_COMPONENTS_PASS_OUTPUT_HELD**.
+14 November 2026, Asia/Saigon. **PARTIAL_ACCEPTANCE / PACKET_A_PUBLIC_OUTPUT_BLOCKED_CLEANUP_RECOVERY_PENDING**.
 This is the current-status reconciliation under existing Q121-16.5--16.8 and
 N01--N05, not a new phase, execution grant or replacement receipt. The unified
 [plan](../../../upgrade/implement.md#q121-night-package) remains authoritative.
@@ -41,6 +41,16 @@ This does not invalidate the unchanged compiled wheel or certify full public
 G01--G03/default/prefix/ownership witnesses. The admission design is NOT_READY.
 
 ## Previous Reconciliation Budget
+
+The approved [whole-packet continuation](../q121-16-5/PACKET_A_WHOLE_COLD_REPORT.md)
+adds5purePASS/architecturePASS at2481pins, specifically a matched synthetic G03
+financial/frontier/history slice through100, not full algorithm-trace PASS.
+G02expiry retries duplicate complete frontier collections; minimal-subtree
+serialization review300244B exceeds unchanged262144Bheader cap. No measured
+native result or cap waiver. Cleanup stops before deletion on a harness
+ModuleSpec-parent error; scratch retained, narrow recovery requested. The
+[separate native admission](../q121-16-5/PACKET_A_WHOLE_NATIVE_ADMISSION.md) is
+NOT_READY/zero-account authority; earlier compiled/component PASS stays scoped.
 
 The owner authorized status synchronization and then explicitly chose to keep
 software targets, retain performance gates and limit unobserved fidelity claims.

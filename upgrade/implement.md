@@ -38,6 +38,13 @@ The separately approved local-variable recovery seals2128pins and yields
 cleanupPASS, scratch0. No native/account call; compiled artifact unchanged.
 Full synthetic packets/FAIL/source bytes retained. Whole matching positive
 packet/output bound remainHOLD; no native/16.6/CI/release authority follows.
+The next approved [whole-packet continuation](../docs/upgrades/q121-16-5/PACKET_A_WHOLE_COLD_REPORT.md)
+adds2481pins/5newpure/architecturePASS for a G03financial/frontier/history slice,
+not matched full task traces. G02source/serialization review identifies a
+300244Bminimal header subtree over unchanged262144Bcap; no native measurement.
+Cleanup fails before deletion on harness ModuleSpec-parent metadata; FAIL and
+scratch retained, recovery requested. [Native admission](../docs/upgrades/q121-16-5/PACKET_A_WHOLE_NATIVE_ADMISSION.md)
+remains NOT_READY; no account or16.6activation.
 **Owner decisions now recorded:** retain software targetsR01/R03/R07 and
 performance gatesR04/R05/R06; prepare contracts/traces/admission first. Strict
 sequence/queue/ack-latency/empirical-cost/venue-native claimsR02 stayBLOCKED in
@@ -46542,6 +46549,23 @@ See [N02](../docs/upgrades/q121-16/N02_NATIVE_REPORT.md) and the
 This does not turn missing ingress/queue/calibration coverage into PASS.
 
 **Packet A qualification (current child work, not a new phase):**
+**Whole-packet continuation (14November2026Asia/Saigon):**
+Owner-approved [registration](../docs/upgrades/q121-16-5/PACKET_A_WHOLE_COLD_REGISTRATION.md),
+[report](../docs/upgrades/q121-16-5/PACKET_A_WHOLE_COLD_REPORT.md),
+[facts](../docs/upgrades/q121-16-5/packet_a_whole_cold_result.json) and
+[native admission design](../docs/upgrades/q121-16-5/PACKET_A_WHOLE_NATIVE_ADMISSION.md).
+2481pins/5freshpurePASS/architecturePASS; synthetic G03financial/frontier/
+23snapshot history through100matches3fills/22postings/NAV2002. This is a slice,
+not full algorithm/command/event-lineage qualification. G01/G02retry chains
+remain needed. G02reviewed expired retries repeat full frontier collections;
+minimal JSON subtree300244B>262144Bcap, not measured native overflow. No cap
+raise, truncation or shortened horizon. Source commands3.094688954+1.136486395s,
+RSS124379136B; old17.487774800s/60smetadata allowance/600scap/hardstop23:45:13UTC
+unchanged. Cleanup FAIL before deletion/PID scan: synthetic ModuleSpec lacks
+parent for relative host-check import; charge1supper, keep scratch/evidence.
+Recovery requested, not performed. Native admission NOT_READY, no production/
+Rust/account/native/staging/build/optimizer/network/16.6/CI/release.
+
 **Subsequent public-witness preparation (14November2026Asia/Saigon):**
 Owner-approved source-only [registration](../docs/upgrades/q121-16-5/PACKET_A_PUBLIC_PREPARATION_REGISTRATION.md),
 [review registration](../docs/upgrades/q121-16-5/PACKET_A_PUBLIC_SOURCE_REVIEW_REGISTRATION.md),

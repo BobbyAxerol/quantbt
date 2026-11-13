@@ -1,5 +1,22 @@
 # Q121-16 Journal
 
+## Packet A Whole-Packet Continuation - 14 November 2026, Asia/Saigon
+
+Owner approves two remaining source/cold obligations and separate native
+admission, no16.6. [Registration](../q121-16-5/PACKET_A_WHOLE_COLD_REGISTRATION.md),
+[report](../q121-16-5/PACKET_A_WHOLE_COLD_REPORT.md),
+[facts](../q121-16-5/packet_a_whole_cold_result.json) and
+[native design](../q121-16-5/PACKET_A_WHOLE_NATIVE_ADMISSION.md).
+2481pins/5freshpure/architecturePASS; G03synthetic3fills/22postings/23history
+samples/end100/NAV2002matched, full algorithm/lineage not qualified. G02source
+review finds repeated whole frontiers across expired retries: shorter JSON
+subtree300244B>262144Bcap, not measured native output. No waiver/drop/early stop.
+One read-only reviewer closed. Cleanup fails before deletion/PID scan because
+harness synthetic ModuleSpec lacks parent; full FAIL/scratch kept, no automatic
+repair. Narrow import-metadata recovery requested. All old receipts/costs and
+23:45:13UTC/600sgrant unchanged. No production/Rust/native/account/build/network/
+optimizer/16.6/CI/release; native admission NOT_READY.
+
 ## Packet A Public Preparation - 14 November 2026, Asia/Saigon
 
 Owner approved writer/codec/cold-oracle/admission preparation, not native pilots.

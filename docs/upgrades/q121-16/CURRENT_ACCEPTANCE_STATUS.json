@@ -1,7 +1,7 @@
 {
   "schema": "quantbt.phase_report.v1_3",
   "phase_id": "Q121-16",
-  "status": "PARTIAL_ACCEPTANCE_PACKET_A_COMPILED_BOUNDARY_PASS_PUBLIC_COMPONENTS_PASS_OUTPUT_HELD",
+  "status": "PARTIAL_ACCEPTANCE_PACKET_A_PUBLIC_OUTPUT_BLOCKED_CLEANUP_RECOVERY_PENDING",
   "reconciliation_kind": "APPROVED_PACKET_A_SOURCE_AND_COMPILED_BOUNDARY_OTHER_PACKETS_DESIGN_ONLY",
   "source": {
     "approved_base_sha": "8b077f9d16dc7c9e7dccc258b1f43342dfb8ac53",
@@ -392,6 +392,19 @@
     "docs/upgrades/q121-16/REMAINING_ACCEPTANCE_COMPLETION_PACKAGE.md",
     "docs/maintenance/Q121_ACCEPTANCE_RECONCILIATION_CLEANUP.md"
   ],
+  "packet_a_whole_cold_continuation": {
+    "status": "PARTIAL_FINANCIAL_HISTORY_SLICE_PASS_OUTPUT_BLOCKED_CLEANUP_FAIL_RETAINED",
+    "report": "docs/upgrades/q121-16-5/PACKET_A_WHOLE_COLD_REPORT.md",
+    "facts": "docs/upgrades/q121-16-5/packet_a_whole_cold_result.json",
+    "source_pins": 2481,
+    "new_pure_pass": 5,
+    "architecture": "PASS",
+    "whole_packet_qualified": false,
+    "native_accounts": 0,
+    "output_admission": "BLOCKED_SOURCE_SERIALIZATION_REVIEW",
+    "cleanup": "FAIL_RETAINED_BEFORE_DELETION",
+    "scratch_preserved": true
+  },
   "packet_a_public_preparation": {
     "status": "PASS_SOURCE_COLD_COMPONENTS_OUTPUT_ADMISSION_HELD",
     "report": "docs/upgrades/q121-16-5/PACKET_A_PUBLIC_PREPARATION_REPORT.md",
