@@ -5,7 +5,8 @@
 **Owner approved - five-stage local overnight package (13 November 2026, Asia/Saigon):**
 [Execution registration](../docs/upgrades/q121-16/NIGHT_REGISTRATION_2026_11_13.md):
 goal launched 15:22:48 Asia/Saigon, ceiling 12h; N01 source/cold and N02 bounded
-native PASS; N03..N05 remain dependency-gated.
+native PASS; N03 scoped APF/visual qualified, N04 P-TA completed and N05
+preparation held as detailed below. This is not whole-guide/release PASS.
 [N01 report](../docs/upgrades/q121-16/N01_SOURCE_COLD_REPORT.md): 33 current nodes,
 architecture/host cleanup PASS; two technical successors and both FAILs retained.
 Owner approved N01 wall 20 ->60m, all other caps/global 12h unchanged. Zero
@@ -25,9 +26,15 @@ qualification continues; no CI/release.
 [encoder ablation](../docs/upgrades/q121-16/N04_ENCODER_ABLATION_REPORT.md):11
 controls retained;405nodes qualified139reused+266fresh,3APF-source tests and
 architecture PASS. Encoder byte stream/full native/measurement parity PASS;
-kernel1.47x descriptive, not whole-study speedup. Fresh P-TA28x128 running;
-fresh carry HOLD forecast>remaining stage. Public timing/APF/final artifacts
-remain pending. All prior FAILs/costs remain; no automatic successor.
+kernel1.47x descriptive, not whole-study speedup. Fresh P-TA28x128 COMPLETED,
+15mature fit/rank/425days; matched replay parity PASS. Fresh carry HOLD forecast.
+[Study/timing checkpoint](../docs/upgrades/q121-16/N04_STUDY_AND_TIMING_CHECKPOINT.md):
+timing wrapper stops before child/account on underscore command key; all cells
+NOT_RUN pending explicit recovery. [N05 preparation hold](../docs/upgrades/q121-16/N05_PREPARATION_HOLD.md):
+261pure/architecture/provenancePASS, build stops before first hook because
+setuptools metadata absent from current interpreter;0artifacts/installedcalls.
+Failed scratch cleaned with host checks. Both narrow recoveries await approval;
+all old FAILs/costs/caps remain, no automatic successor.
 All enumerated bounded operations/transitions approved; no CI/release.
 The following proposal text records the original planning checkpoint, not a
 second pending approval or a runtime PASS:
@@ -44109,10 +44116,10 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
 | [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | CLOSED_BOUNDED_CURRENT_CAPABILITY_WITH_OWNER_ACCEPTED_LIMITS / NOT_FULL_GUIDE_PASS / 16.6_AND_16.8_DEPENDENCIES_RETAINED |
-| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | REASON_SOURCE_REVIEW_COMPLETE / EXECUTABLE_BINDING_PENDING / PURE_TARGET_311_PASS_UNCHANGED / NATIVE_ADMISSION_PROPOSED / PHASE_OPEN |
-| [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_PREDECESSOR_AND_PROTOCOL |
-| [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | PROPOSED_NOT_STARTED |
-| [Q121-16.8](#q121-16-8) |16-W01..W06 | Final-source artifacts, applicable coverage, separately authorized remote gate and handoff | PROPOSED_NOT_STARTED |
+| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | N01_SOURCE_AND_N02_SEVEN_NATIVE_PASS / EXACT_G01_G03_AND_OBSERVED_LIMITS_HELD / PHASE_OPEN |
+| [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | N03_ACTUAL_RETURN_AND_SCOPED_VISUAL_PASS / JOINT_REPLAY_HOLD / PHASE_PARTIAL |
+| [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | N04_FIXED_PARITY_AND_TA_STUDY_PASS / CARRY_FORECAST_AND_TIMING_WRAPPER_HELD |
+| [Q121-16.8](#q121-16-8) |16-W01..W06 | Final-source artifacts, applicable coverage, separately authorized remote gate and handoff | N05_PURE_PROVENANCE_PASS / OFFLINE_BACKEND_PREPARATION_FAIL_RETAINED / NO_FINAL_ARTIFACT |
 
 **Common Admission And Scientific Contract:**
 - First resolve existing assertions, exact source/artifact/data/clock/retention
@@ -48284,7 +48291,8 @@ layout/example commits, preserve science/contracts/raw engine results.
 #### Phase Q121-N04 - Matched Performance, Mature WFO And Resource Closure
 
 **Status:** IN_PROGRESS_SOURCE_AND_FIXED_ACCOUNT_PARITY_PASS; fresh P-TA
-study admitted/running, carry forecast HOLD.405source nodes139reused+266fresh,
+study COMPLETED28x128, carry forecast HOLD. Timing pre-launch command-key hold;
+405source nodes139reused+266fresh,
 three APF-source nodes/architecture PASS;11controls complete. Explicit second
 N04 successor takes global use7/6 with owner exception; old FAILs/costs kept.
 See [progress](../docs/upgrades/q121-16/N04_PROGRESS_AND_HOLD.md) and
@@ -48345,7 +48353,11 @@ artifact selection, never revert unrelated work or alter old receipts.
 <a id="q121-night-n05"></a>
 #### Phase Q121-N05 - Final Local Artifacts, Installed Consumers And Handoff
 
-**Status:** PROPOSED_NOT_STARTED / FINAL_SOURCE_DEPENDENCIES_AND_PACKAGE_APPROVAL_REQUIRED.
+**Status:** PREPARATION_IN_PROGRESS_WITH_EXPLICIT_HOLD.261pure/architecture/
+native-source provenance PASS; first offline backend preparation FAIL before
+any PEP517 hook.0new artifacts/installed financial calls. Host cleanup PASS;
+see [current hold](../docs/upgrades/q121-16/N05_PREPARATION_HOLD.md). Narrow
+offline-origin successor requested; no automatic recovery/CI/publication.
 **Goal:** qualify the exact final accepted local source on wheel/sdist/native
 consumers, preserve limits/privacy and present an honest release-review handoff.
 **Entry / Dependencies:** relevant N01..N04 correctness/contract gates closed;
@@ -48404,7 +48416,10 @@ merge/tag/CI/release/PyPI. Keep versioned opt-ins and exact prior artifacts.
 <a id="q121-16-6"></a>
 #### Phase Q121-16.6 - APF Real Archives, Marginal Economics And Researcher Output Acceptance
 
-**Status:** OWNER_APPROVED_SEQUENTIAL_GOAL / WAIT_Q121_16_5_AND_RESEARCH_PROTOCOL_ADMISSION.
+**Status:** PARTIAL_N03_ACTUAL_RETURN_AND_SCOPED_VISUAL_PASS; four annual
+panels/8plot requests qualified without finance. Joint coordinator/numeraire
+replay and other domain presets remain HELD/NOT_EVALUATED, not wholephase PASS.
+See [N03 receipt summary](../docs/upgrades/q121-16/N03_ARCHIVE_REPORT.md).
 **Goal:** prove the full archive -> diagnostics/APF -> decision explanation ->
 explicit execution-replay workflow on actual generated strategy evidence.
 **Entry / Dependencies:**16.2 histories and16.3/16.4 public pilot outputs;
@@ -48456,7 +48471,9 @@ retain versioned metric contracts and original scientific receipts.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
-**Status:** PROPOSED_NOT_STARTED / BENCHMARK_PROTOCOL_APPROVAL_REQUIRED.
+**Status:** PARTIAL_N04_EXECUTION; exact encoder/fixed-account parity and
+fresh P-TA28x128 PASS. Carry forecast and pre-launch timing wrapper HELD;
+see [current checkpoint](../docs/upgrades/q121-16/N04_STUDY_AND_TIMING_CHECKPOINT.md).
 **Goal:** resolve current measurable performance risks with actual work,
 correctness-first optimization and sufficient full-study evidence.
 **Entry / Dependencies:**16.1..16.6 final relevant code/contracts qualified;
@@ -48508,7 +48525,9 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
-**Status:** PROPOSED_NOT_STARTED / REMOTE_AND_PUBLICATION_APPROVALS_SEPARATE.
+**Status:** LOCAL_N05_PREPARATION_PARTIAL;261pure/architecture/provenancePASS,
+offline backend preparation FAIL_RETAINED,0final artifacts/installedaccounts.
+Remote/publication remain separately unauthorized; no release-ready claim.
 **Goal:** certify the final accepted release scope on exact artifacts after
 follow-up changes, with no stale source certificate or platform overclaim.
 **Entry / Dependencies:**16.1..16.7 relevant gates closed or explicit scoped
