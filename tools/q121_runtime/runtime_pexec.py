@@ -421,16 +421,19 @@ def validate_packet(packet, spec=None):
               and list(_rows(a, "child_values")[i].values()) == [row["lots"]] * 3 + [0, 0], "child/parent join")
     book = o.liquidity
     last = spec["request"]["order_bundle"]["liquidity_bundle"]["events"][-1]
+    displayed = {(row["side"], row["price_ticks"]): row["lots"] for row in last["levels"]}
     actual_levels = []
     for key, side, value, valid in zip(_rows(book, "level_keys"), _rows(book, "level_sides"),
                                      _rows(book, "level_values"), _rows(book, "level_valid"), strict=True):
+        # This sealed snapshot has one fresh accessible level per side;
+        # replaced zeroed levels remain in audit but are not accessible.
+        accessible = (side["side"], value["price_ticks"]) in displayed
         _need(key == dict(symbol=0, epoch=last["epoch"], sequence=last["sequence"])
-              and valid == dict(valid=True), "final book identity/validity")
+              and valid == dict(valid=accessible), "final book identity/validity")
         actual_levels.append((side["side"], value["price_ticks"], value["displayed_lots"],
             value["consumed_lots"], value["available_lots"], value["known_at"]))
     snapshots = spec["request"]["order_bundle"]["liquidity_bundle"]["events"]
     retained = {(row["side"], row["price_ticks"]) for event in snapshots for row in event["levels"]}
-    displayed = {(row["side"], row["price_ticks"]): row["lots"] for row in last["levels"]}
     # Snapshot replacement zeros old levels rather than erasing their audit
     # tombstones; each final snapshot refreshes all retained level clocks.
     _need(sorted(actual_levels) == sorted((side, price, displayed.get((side, price), 0), 0,

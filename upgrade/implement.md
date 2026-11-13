@@ -48120,6 +48120,15 @@ four invalid zeroed audit tombstones and two valid current levels; no engine
 or accounting change/account retry. New cold recovery requested separately;
 both installed consumer rostersNOT_RUN. Targets/scratch held for that decision;
 final cleanup/whole-phase exit not claimed. EveryFAIL/artifact/debit preserved.
+Owner then approved saved-packet recovery:
+[cold report](../docs/upgrades/q121-16/RUNTIME_COLD_RECOVERY_REPORT.md).
+29freshsourcePASS/architecturePASS/fullsavedpacketCOLDPASS;0newaccounts/
+proposals, originalFAIL/debit preserved.931pins;7.026135786s new commands plus
+31.421745894s predecessor cost. Review before identity launch catches controller
+seal-status mismatch and omitted oldscratch in guard; actual53112832B scratch
+below512MiB, not enforcementPASS. Narrow controller successor requested;
+both installedrostersNOT_RUN, targetsheld/finalcleanupnotclaimed. No reset,
+production/Rust/accountingchange, build/network/CI/release orwholephasePASS.
 **Prepared:**13 November2026, Asia/Saigon, from5516400; preserve the unrelated
 owner plan hunk and every existing phase/report/failed receipt.
 **Purpose:** one explicit approval grants all enumerated in-scope operations,

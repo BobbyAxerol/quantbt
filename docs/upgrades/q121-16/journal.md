@@ -329,3 +329,18 @@ six valid. No engine/accounting change or account retry. A separate owner
 question requests cold-only mask correction/tests/saved-packet audit before
 the two unused consumers. Targets/scratch held pending this decision; cleanup
 and phase exit not claimed. OriginalFAILs and all exact artifacts remain.
+
+## Approved Saved-Packet Cold Qualification
+
+Owner approved exact mask correction, negative tests and saved-packet audit,
+then gated unused consumers under the unchanged18:19:09UTC/900s grant.
+[Report](RUNTIME_COLD_RECOVERY_REPORT.md):29freshPASS/architecturePASS and
+complete coldPASS on the original immutable packet; zero additional accounts
+or proposals. OriginalFAIL/debit retained.931pins; four commands7.026135786s,
+plus predecessor31.421745894s. No static-proof or whole-phase PASS claim.
+
+Read-only review caught controller seal-status mismatch and omitted old scratch
+before identity/consumer launch. Actual combined scratch53112832B is below
+512MiB, but enforcement must be fixed. Both installed rostersNOT_RUN; reviewer
+closed. A narrow controller successor was requested, not assumed. Registered
+targets/scratch remain held for that decision; final cleanup not yet claimed.
