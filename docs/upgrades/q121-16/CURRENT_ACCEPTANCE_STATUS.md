@@ -18,6 +18,15 @@ of these new capabilities. [Contract](../q121-16-5/PACKET_A_RESPONSE_CONTRACT.md
 and [60m/600s registration](../q121-16-5/PACKET_A_SOURCE_REGISTRATION.md) retain
 the19:54:01UTC deadline. No other packet, build, finance or CI/release activated.
 
+The owner subsequently approved preparation of
+[Packet A native admission](../q121-16-5/PACKET_A_NATIVE_QUALIFICATION_ADMISSION.md)
+only.1083prior pins/312Rust inputs and55offline cache entries were checked;
+17added source test functions were inventoried, not collected or executed.
+Proposed next G0--G7 is45m/1800command seconds, RSS2GiB/scratch4GiB/new
+retained16MiB, phase nonraw96MiB, reserve5GiB, **zero Python financial calls**.
+It needs separate execution approval. Nonempty native getter ownership and
+G01--G03 public/accounting/prefix proofs remain separately admitted work.
+
 ## Previous Reconciliation Budget
 
 The owner authorized status synchronization and then explicitly chose to keep

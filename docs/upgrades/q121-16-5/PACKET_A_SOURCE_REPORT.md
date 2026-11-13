@@ -117,8 +117,10 @@ not measured financial runtime. No forecast or speedup claim is made.
 ## Next Decision
 
 The fixture recovery and source/pure/architecture gates are complete. Next
-request admission for Rust offline tests/build/exact-wheel qualification;
-none is authorized or executed by this source-only receipt.
+request execution approval for the now-prepared
+[Rust/build/exact-wheel admission](PACKET_A_NATIVE_QUALIFICATION_ADMISSION.md).
+The owner approved its preparation only; no Rust/build/native operation is
+authorized or executed by this source-only receipt or that metadata inventory.
 Full artifact-bound capture roster and output admission must be requalified for
 the new getters. Exact G01/P04, G02/P05, G03/P06, native ownership/default parity
 and suffix mutation still need their separately admitted public witnesses.

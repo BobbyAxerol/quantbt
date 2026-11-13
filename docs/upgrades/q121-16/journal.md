@@ -397,6 +397,30 @@ Final bounded status/authority doc review finds no concrete issue; reviewer
 closed. New domain/suite/native/account/optimizer/build/network/CI calls0,
 new scratch/deletions0; no reclaimed-space claim. Owner hunk remains unstaged.
 
+## Packet A Native Admission Preparation
+
+Owner approved preparing admission, not executing Rust/build/staging/native.
+[Admission](../q121-16-5/PACKET_A_NATIVE_QUALIFICATION_ADMISSION.md),
+[facts](../q121-16-5/packet_a_native_admission.json) and
+[metadata cleanup](../../maintenance/Q121_PACKET_A_NATIVE_ADMISSION_CLEANUP.md).
+Source baseline8ccf2d5,1083prior pins verified,312Rust/build inputs and55locked
+registry packages inventoried. Independent read-only review lists17added source
+tests (12engine/5FFI), not17executions. Reviewer closed, no production change,
+compiler/maturin/native import, pytest suite, account, scratch or deletion.
+One metadata cache expression TypeError was corrected and retained as such,
+without touching inputs or financial evidence.
+
+Next proposed G0--G7: validated source-only context/negative tests, engine and
+six dependents once, native library tests with test-only exactlibpython linkage,
+one ordinary release wheel, exact origin/RECORD/descriptor/class-surface proof,
+architecture and host cleanup.45m/1800command seconds/900percommand, one worker,
+RSS2GiB, aggregate scratch4GiB/newretained16MiB/phase nonraw96MiB/reserve5GiB;
+zero Python financial execute/session calls. Not activated. Actual nonempty
+frontier values/ownership/full-output/accounting/default/prefix witnesses need
+separate account admission; no production test factory or fake Python object.
+Old source deadline/night budget remain expired;16.5 staysOPEN,16.6/CI/release
+not authorized. Preserve the owner's unrelated plan marker and old FAILs.
+
 ## Packet A Source Approval And Retained Pure Failure
 
 **Current successor update (13 November2026 UTC):** owner approved the exact

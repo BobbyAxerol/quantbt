@@ -43,6 +43,19 @@
     {"id": "Q121-16-W06", "work": "owner scope decisions and completion design", "status": "PACKET_A_SOURCE_APPROVED_OTHER_PACKETS_NOT_ACTIVATED"}
   ],
   "contracts_changed": ["order_business_responses_v1", "order_report_frontiers_v1", "order_protective_expiry_v1"],
+  "packet_a_next_admission": {
+    "status": "PREPARED_ONLY_EXECUTION_NOT_AUTHORIZED",
+    "document": "docs/upgrades/q121-16-5/PACKET_A_NATIVE_QUALIFICATION_ADMISSION.md",
+    "facts": "docs/upgrades/q121-16-5/packet_a_native_admission.json",
+    "owner_approved_preparation_only": true,
+    "added_named_rust_source_tests": 17,
+    "collected_or_executed_this_preparation": 0,
+    "proposed_wall_seconds": 2700,
+    "proposed_command_seconds": 1800,
+    "proposed_python_financial_calls": 0,
+    "rust_native_execution_approval_required": true,
+    "public_account_pilots_separate": true
+  },
   "issue_refs": [68, 69, 70, 71, 72],
   "tests": {"planned": 302, "run": 302, "passed": 302, "failed": 0, "skipped": 0, "not_run": 0, "new_passed": 220, "reused_passed": 82, "historical_failed_attempts_retained": 1, "total_call_attempts": 303, "result_manifest": ".maturin/q121-16-5/attempt-001/packet-a-source-02/pure-nodes.json", "reused_result_manifest": ".maturin/q121-16-5/attempt-001/packet-a-source-01/pure-nodes.json", "remaining_roster": "NONE", "architecture": "PASS", "rust": "NOT_RUN", "native": "NOT_RUN", "fixture_recovery_approval": "OWNER_APPROVED_EXECUTED"},
   "prior_metadata_checks": {

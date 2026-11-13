@@ -10,7 +10,7 @@ listed below. No whole-guide/goal/release-ready claim, CI/push or publication.
 
 | Owner | Current evidence | Still open |
 |---|---|---|
-|16.5 /N01--N02 |Historical source/cold and seven native cases PASS; Packet A302purePASS and architecturePASS, originalFAIL retained |Rust/build/exact-wheel and exactG01--G03 public witnesses; strict fidelity claims BLOCKED |
+|16.5 /N01--N02 |Historical source/cold and seven native cases PASS; Packet A302purePASS and architecturePASS; native admission prepared only |Separate execution approval for Rust/build/exact-wheel, then exactG01--G03 public witnesses; strict fidelity claims BLOCKED |
 |16.6 /N03 |Actual annual archive/APF and scoped visuals PASS |Joint shared-capital replay/numeraire; wider presets |
 |16.7 /N04 |17public/fourAPF timing cells; P-TA28x128; full P-EXEC saved-packet coldPASS |Producer telemetry; Mode1 latency regression; fresh carry and sustained resource coverage |
 |16.8 /N05+successors |Exact core/native artifacts; original six financial controls plus both installed Mode4/5/APF/CLI/plot rostersPASS |Final accepted-scope handoff, remote/platform/public proofs |
@@ -27,6 +27,9 @@ Pure302PASS (220new/82reused), architecturePASS after separately approved
 fixture successor; originalFAIL/source bytes retained. Rust/native NOT_RUN.
 Host cleanupPASS/scratch0 with1083pins unchanged. Expired execution grants and the
 original12h clock are not reset; no new phase or310/96count expansion.
+Owner-approved preparation of [native admission](../docs/upgrades/q121-16-5/PACKET_A_NATIVE_QUALIFICATION_ADMISSION.md)
+is complete; its45m/1800s G0--G7 proposal is not activated, with zero Python
+financial calls. Runtime/getter/account proofs remain separately admitted.
 **Owner decisions now recorded:** retain software targetsR01/R03/R07 and
 performance gatesR04/R05/R06; prepare contracts/traces/admission first. Strict
 sequence/queue/ack-latency/empirical-cost/venue-native claimsR02 stayBLOCKED in
@@ -46529,6 +46532,25 @@ terminal controls; D01N is a labeled variant, not the exact missing tuple.
 See [N02](../docs/upgrades/q121-16/N02_NATIVE_REPORT.md) and the
 [current cross-stage disposition](../docs/upgrades/q121-16/NIGHT_LOCAL_CLOSEOUT.md).
 This does not turn missing ingress/queue/calibration coverage into PASS.
+
+**Packet A native-admission preparation (current child work, not a new phase):**
+Owner approved preparation only after source302distinctPASS/architecturePASS.
+[Native admission](../docs/upgrades/q121-16-5/PACKET_A_NATIVE_QUALIFICATION_ADMISSION.md),
+[inventory](../docs/upgrades/q121-16-5/packet_a_native_admission.json) and
+[metadata cleanup](../docs/maintenance/Q121_PACKET_A_NATIVE_ADMISSION_CLEANUP.md)
+bind source8ccf2d5,1083prior pins/312Rust inputs,17added named source functions
+(12engine/5FFI),55available locked cache entries and the explicit next G0--G7.
+No compilation/build/native import/account or new source/contract is approved
+by this preparation. Proposed execution: source-only validated harness first,
+engine/dependent/native library tests once, default release artifact, exact
+RECORD/origin/descriptor/class-surface proof and host cleanup. Native test-binary
+libpython flags/target are separate from the ordinary release build.45m wall/
+1800command seconds/900percommand,1worker/thread,RSS2GiB,aggregate scratch4GiB,
+new retained16MiB/phase nonraw96MiB/reserve5GiB; **zero Python financial calls**.
+Actual nonempty getter/ownership/full-output/default/accounting/suffix and exact
+G01--G03 accounts require subsequent admission. No old artifact/version-only
+reuse, automatic retry, production repair, environment replacement, decode,
+finance/optimizer/benchmark/16.6/CI/release; original grants are not reset.
 
 **Historical source/admission review journal (12 November 2026, Asia/Saigon):**
 Owner approves source-proof completion and separate native-admission design,

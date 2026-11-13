@@ -6,8 +6,10 @@ Current Packet A source-only exit:
 Pure302PASS (220new/82reused), architecturePASS; old1FAIL retained,
 Rust/native NOT_RUN. Successor host181PIDs/0busy,
 1083pins unchanged, registered scratch removed/scratch0; no environment,
-cache, source, data or evidence deletion. Fixture successor requires approval;
-no build/native/CI/release grant.
+cache, source, data or evidence deletion. Fixture recovery is complete.
+[Native admission](upgrades/q121-16-5/PACKET_A_NATIVE_QUALIFICATION_ADMISSION.md)
+is prepared only, with [metadata cleanup](maintenance/Q121_PACKET_A_NATIVE_ADMISSION_CLEANUP.md):
+no new scratch/environment/deletion or build/native/CI/release grant.
 
 Current Q121 acceptance reconciliation:
 [status](upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md),
