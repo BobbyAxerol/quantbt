@@ -14,8 +14,8 @@ import zipfile
 from .night_stage import NightStage,ROOT,save
 from .qualify import digest
 
-STAGE=NightStage(4,revision=7,started=1794562680,wall_seconds=21600,command_seconds=21600,
-    retained_mib=224,scratch_mib=4096,successor_grant='N04_SCRATCH_INVENTORY_RACE_RECOVERY_20261113')
+STAGE=NightStage(4,revision=8,started=1794562680,wall_seconds=21600,command_seconds=21600,
+    retained_mib=224,scratch_mib=4096,successor_grant='N04_READY_PIN_SCHEMA_SUCCESSOR_20261113')
 LANE,SCRATCH=STAGE.lane,STAGE.scratch
 QUALIFIED_LANE=STAGE.phase/'night-n04-03'
 BASE_LANE=STAGE.phase/'night-n04-02'

@@ -116,7 +116,6 @@ def startup_witnesses(tmp_path,monkeypatch):
     old={'arms':arms,'pins':old_pins}; current={'arms':arms,'pins':new_pins}
     old_path=source/'arms-final.json'; old_path.write_text(json.dumps(old))
     old_sha=bench.sha256(old_path); pins=dict(old_pins)
-    for selected in arms.values(): pins.update(selected['files'])
     for arm,selected in arms.items():
         cell=source/'startup-preflight/generic_callback'; cell.mkdir(parents=True,exist_ok=True)
         row=dict(workload='generic_callback',arm=arm,status='PASS_ZERO_ACCOUNT_STARTUP',financial_calls=0)
@@ -201,7 +200,6 @@ def startup_source(tmp_path,monkeypatch):
             files[str(path)]=bench.sha256(path)
         arms[arm]=dict(core_root=str(core),native_root=str(native),
             core_version='1.2.1',native_version='0.4.4',files=files)
-        pins.update(files)
     old_pins={name:('0'*64 if name in {str(root/n) for n in bench.RECOVERY_CHANGED_PINS} else value)
               for name,value in pins.items() if name not in {str(root/n) for n in bench.RECOVERY_ADDED_PINS}}
     old=dict(arms=arms,pins=old_pins)
@@ -261,7 +259,7 @@ def test_startup_reuses_48_witnesses_and_opens_only_missing_plot_arms(startup_so
 @pytest.mark.parametrize('corruption',[
     'missing_result','malformed_result','duplicate_result_key','wrong_status','wrong_workload',
     'wrong_arm','nonzero_calls','boolean_calls','malformed_protocol','sample_row','nonzero_samples',
-    'boolean_samples','changed_source','ready_entry','closed_entry','artifact','pins','origin',
+    'boolean_samples','changed_source','ready_entry','closed_entry','artifact','pins','origin','merged_pins',
     'core_version','native_version','core_root','native_root','core_file','native_file',
     'unapproved_harness_pin','removed_pin','unapproved_added_pin','changed_current_file',
     'nonempty_plot','plot_result'])
@@ -283,12 +281,16 @@ def test_startup_reuse_rejects_invalid_evidence_before_any_session(startup_sourc
         result[field]=value; write_json(result_path,result)
     elif corruption=='malformed_protocol': protocol_path.write_text('{\n}\n')
     elif corruption in ('sample_row','nonzero_samples','boolean_samples','changed_source',
-                         'ready_entry','closed_entry','artifact','pins','origin'):
+                         'ready_entry','closed_entry','artifact','pins','origin','merged_pins'):
         if corruption=='sample_row': protocol.insert(1,dict(type='sample',status='MEASURED'))
         elif corruption=='nonzero_samples': protocol[1]['samples']=1
         elif corruption=='boolean_samples': protocol[1]['samples']=False
         elif corruption=='changed_source': protocol[1]['source_unchanged']=False
         elif corruption=='closed_entry': protocol[1]['entry_sha256']='f'*64
+        elif corruption=='merged_pins':
+            old=json.loads((source/'arms-final.json').read_bytes()); merged=dict(old['pins'])
+            for selected in old['arms'].values(): merged.update(selected['files'])
+            protocol[0]['identity']['pins_sha256']=bench.identity_hash(merged)
         else:
             field={'ready_entry':'entry_sha256','artifact':'artifact_sha256',
                    'pins':'pins_sha256','origin':'core_import'}[corruption]

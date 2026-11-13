@@ -21,7 +21,8 @@ RECOVERY_CHANGED_PINS=(
     'tools/q121_runtime/night167_benchmark.py','tests/tools/test_night167_benchmark.py')
 RECOVERY_ADDED_PINS=(
     'tests/tools/test_night_stage_inventory.py',
-    'docs/upgrades/q121-16/SCRATCH_INVENTORY_RECOVERY_2026_11_13.md')
+    'docs/upgrades/q121-16/SCRATCH_INVENTORY_RECOVERY_2026_11_13.md',
+    'docs/upgrades/q121-16/N04_READY_PIN_SCHEMA_SUCCESSOR.md')
 
 
 def lock_fd():
@@ -179,8 +180,6 @@ def startup_reuse(entry):
     if any(sha256(name)!=expected for name,expected in current.items()):
         raise ValueError('N04_STARTUP_REUSE_CURRENT_SOURCE_CHANGED')
     old_sha=hashlib.sha256(old_raw).hexdigest()
-    old_verified_pins=dict(old_pins)
-    for selected in old['arms'].values(): old_verified_pins.update(selected['files'])
     reused={}
     for workload in WORKLOADS:
         for arm in ARMS:
@@ -209,7 +208,7 @@ def startup_reuse(entry):
                 raise ValueError('N04_STARTUP_REUSE_INVALID_ZERO_SAMPLE_PROTOCOL')
             identity=ready.get('identity'); selected=old['arms'][arm]
             required=dict(arm=arm,entry_path=str(old_path),entry_sha256=old_sha,
-                artifact_sha256=identity_hash(selected),pins_sha256=identity_hash(old_verified_pins),
+                artifact_sha256=identity_hash(selected),pins_sha256=identity_hash(old_pins),
                 core_root=str(Path(selected['core_root'])/'quantbt'),
                 native_root=str(Path(selected['native_root'])/'_quantbt_native'),
                 core_version=selected['core_version'],native_version=selected['native_version'])
