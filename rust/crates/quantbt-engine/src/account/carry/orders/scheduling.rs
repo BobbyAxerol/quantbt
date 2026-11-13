@@ -150,7 +150,11 @@ impl CarrySessionV1 {
         let prepared = order.prepare_submissions(commands, at)?;
         let mut actions = Vec::with_capacity(prepared.commands().len());
         for row in prepared.commands() {
-            let latency = if local {
+            // Declared responses own the venue answer clock for named commands.
+            // Local validation happens now; acceptance is still deferred.
+            let declared = order.business_plan.as_ref().is_some_and(|plan|
+                plan.responses.iter().any(|response| response.command_id == row.command.command_id));
+            let latency = if local || declared {
                 0
             } else {
                 match row.command.kind {

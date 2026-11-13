@@ -71,6 +71,10 @@ fn policy(row: &Bound<'_, PyAny>) -> PyResult<AlgorithmPolicyV1> {
             source: source(row, "source")?,
             stop_ticks: count(row, "stop_ticks", 1)?,
             stop_limit_ticks: optional_count(row, "stop_limit_ticks", 1)?,
+            stop_expires_at: optional_attr(row, "stop_expires_at")?
+                .filter(|value| !value.is_none())
+                .map(|value| integer(&value, "stop_expires_at"))
+                .transpose()?,
             take_profits: rows(row, "take_profits", 64)?
                 .iter()
                 .map(|target| {
@@ -273,4 +277,81 @@ pub(super) fn financial_combinations(
         }
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod protective_expiry_tests {
+    use super::*;
+    use pyo3::types::PyTuple;
+
+    fn bracket_row<'py>(py: Python<'py>) -> Bound<'py, PyAny> {
+        let row = py
+            .import("types")
+            .unwrap()
+            .getattr("SimpleNamespace")
+            .unwrap()
+            .call0()
+            .unwrap();
+        row.setattr("kind", "bracket").unwrap();
+        row.setattr("activation", "incremental").unwrap();
+        row.setattr("oco", "fill").unwrap();
+        row.setattr("source", "last").unwrap();
+        row.setattr("stop_ticks", 95).unwrap();
+        row.setattr("stop_limit_ticks", 94).unwrap();
+        row.setattr("take_profits", PyTuple::empty(py)).unwrap();
+        row
+    }
+
+    fn expiry(row: &Bound<'_, PyAny>) -> PyResult<Option<i64>> {
+        match policy(row)? {
+            AlgorithmPolicyV1::Bracket {
+                stop_expires_at, ..
+            } => Ok(stop_expires_at),
+            _ => panic!("expected bracket"),
+        }
+    }
+
+    #[test]
+    fn missing_and_none_expiry_keep_legacy_parent_gtd() {
+        Python::initialize();
+        Python::attach(|py| {
+            let row = bracket_row(py);
+            assert_eq!(expiry(&row).unwrap(), None);
+            row.setattr("stop_expires_at", py.None()).unwrap();
+            assert_eq!(expiry(&row).unwrap(), None);
+        });
+    }
+
+    #[test]
+    fn expiry_parser_preserves_exact_signed_i64_without_clock_conversion() {
+        Python::initialize();
+        Python::attach(|py| {
+            let row = bracket_row(py);
+            for value in [i64::MIN, -10, 0, 5, i64::MAX] {
+                row.setattr("stop_expires_at", value).unwrap();
+                assert_eq!(expiry(&row).unwrap(), Some(value));
+            }
+        });
+    }
+
+    #[test]
+    fn expiry_parser_rejects_bool_float_string_coercion_and_overflow() {
+        Python::initialize();
+        Python::attach(|py| {
+            let row = bracket_row(py);
+            for expression in [
+                c"True",
+                c"5.0",
+                c"'5'",
+                c"type('ExpiryInt', (int,), {})(5)",
+                c"type('ExpiryIndex', (), {'__index__': lambda self: 5})()",
+                c"2**63",
+                c"-2**63-1",
+            ] {
+                row.setattr("stop_expires_at", py.eval(expression, None, None).unwrap())
+                    .unwrap();
+                assert!(expiry(&row).is_err(), "accepted {expression:?}");
+            }
+        });
+    }
 }

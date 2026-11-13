@@ -22,6 +22,8 @@ pub struct OrderFinalObservationV1 {
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct OrderExecutionOutputV1 {
+    pub business_responses: Option<Vec<(OrderBusinessResponseV1, bool, bool)>>,
+    pub report_frontiers: Option<Vec<OrderReportFrontierV1>>,
     pub schema_version: u32,
     pub profile: OrderExecutionProfileV1,
     pub instruments: Vec<OrderInstrumentBindingV1>,
@@ -91,6 +93,11 @@ impl OrderExecutionStateV1 {
                 .count()
         };
         Ok(OrderExecutionOutputV1 {
+            business_responses: self.business_plan.as_ref().map(|plan| plan.responses.iter()
+                .map(|row| (row.clone(), self.business_pending.contains(&row.command_id),
+                    self.business_resolved.contains(&row.command_id))).collect()),
+            report_frontiers: self.business_plan.as_ref().filter(|plan| plan.capture_frontiers)
+                .map(|_| self.frontiers.clone()),
             schema_version: ORDER_EXECUTION_SCHEMA_V1,
             profile: self.profile.clone(),
             instruments: self.bindings.values().cloned().collect(),

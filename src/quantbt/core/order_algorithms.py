@@ -129,12 +129,19 @@ class AlgorithmSlicing:
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class AlgorithmBracket:
+    """Protective stops may opt into an absolute GTD within the parent deadline.
+
+    None retains parent GTD for every protective child. An explicit expiry is
+    immutable across bounded stop retries; it never changes take-profit GTD.
+    """
+
     activation: Literal["incremental", "full_or_cancel"]
     oco: Literal["fill", "trigger"]
     source: Literal["last", "mark", "index"]
     stop_ticks: int
     take_profits: tuple[ProfitTarget, ...]
     stop_limit_ticks: int | None = None
+    stop_expires_at: int | None = None
     kind: Literal["bracket"] = field(default="bracket", init=False)
 
     def __post_init__(self) -> None:
@@ -144,6 +151,8 @@ class AlgorithmBracket:
         _integer(self.stop_ticks, "stop_ticks", 1, _I64_MAX)
         if self.stop_limit_ticks is not None:
             _integer(self.stop_limit_ticks, "stop_limit_ticks", 1, _I64_MAX)
+        if self.stop_expires_at is not None:
+            _integer(self.stop_expires_at, "stop_expires_at", _I64_MIN, _I64_MAX)
         _records(self.take_profits, "take_profits", ProfitTarget, 64)
 
 
@@ -234,6 +243,12 @@ class ExecutionAlgorithmTask:
             if self.template.reduce_only:
                 raise ValueError("protective policy requires an entry template, not reduce_only")
         if type(self.policy) is AlgorithmBracket:
+            expiry = self.policy.stop_expires_at
+            if expiry is not None:
+                if not self.submit_at < expiry <= self.deadline_at:
+                    raise ValueError("stop_expires_at must satisfy submit_at < expiry <= deadline_at")
+                if self.template.tif == "gtd" and expiry > self.template.expires_at:
+                    raise ValueError("stop_expires_at must not exceed template.expires_at")
             if sum(target.lots for target in self.policy.take_profits) > self.template.demand_count:
                 raise ValueError("sum of take_profits lots must not exceed template.demand_count")
             previous = self.policy.stop_ticks

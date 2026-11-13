@@ -9849,6 +9849,7 @@ fn _quantbt_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_class::<feedback_session::NativeSessionCheckpointCore>()?;
     module.add_class::<feedback_session::FeedbackStepCore>()?;
     module.add_class::<order_output::OrderExecutionOutputCore>()?;
+    module.add_class::<order_output::OrderReportFrontierCore>()?;
     module.add_class::<order_output::AlgorithmExecutionCore>()?;
     module.add_class::<order_output::PackageExecutionCore>()?;
     module.add_class::<order_output::OrderDecisionCore>()?;

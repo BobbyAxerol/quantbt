@@ -29,6 +29,7 @@ mod commands;
 mod decision;
 mod execution;
 mod execution_api;
+mod frontiers;
 mod instruments;
 mod known_liquidity;
 mod liquidity;
@@ -40,6 +41,7 @@ pub use algorithms::AlgorithmExecutionCore;
 pub use packages::PackageExecutionCore;
 pub use decision::OrderDecisionCore;
 pub use execution::OrderExecutionOutputCore;
+pub use frontiers::OrderReportFrontierCore;
 
 type ArraySchema = (String, &'static str, usize, Vec<&'static str>);
 type EnumSchema = (&'static str, Vec<(u8, &'static str)>);

@@ -157,6 +157,7 @@ fn bracket(oco: OcoCancelV1, activation: ProtectionActivationV1) -> AlgorithmSpe
         source: TriggerSourceV1::Last,
         stop_ticks: 95,
         stop_limit_ticks: Some(94),
+        stop_expires_at: None,
         take_profits: vec![
             ProfitTargetV1 {
                 trigger_ticks: 110,
@@ -170,6 +171,198 @@ fn bracket(oco: OcoCancelV1, activation: ProtectionActivationV1) -> AlgorithmSpe
             },
         ],
     })
+}
+
+fn bracket_expiring_at(expiry: Option<i64>) -> AlgorithmSpecV1 {
+    let mut value = bracket(OcoCancelV1::Fill, ProtectionActivationV1::PartialFill);
+    if let AlgorithmPolicyV1::Bracket {
+        stop_expires_at, ..
+    } = &mut value.policy
+    {
+        *stop_expires_at = expiry;
+    }
+    value
+}
+
+#[test]
+fn stop_expiry_requires_strict_submit_and_inclusive_parent_deadline() {
+    for expiry in [i64::MIN, -1, 0, 101, i64::MAX] {
+        assert_eq!(
+            AlgorithmStateV1::new(bracket_expiring_at(Some(expiry))).unwrap_err(),
+            FinancialErrorV1::InvalidInput("algorithm stop expiry outside submit/deadline")
+        );
+    }
+    for expiry in [1, 5, 100] {
+        assert!(AlgorithmStateV1::new(bracket_expiring_at(Some(expiry))).is_ok());
+    }
+    let mut negative = bracket_expiring_at(Some(-10));
+    negative.starts_at = -20;
+    negative.submit_at = -19;
+    negative.deadline_at = -1;
+    assert!(AlgorithmStateV1::new(negative).is_ok());
+}
+
+#[test]
+fn explicit_stop_expiry_is_bounded_by_entry_gtd_without_changing_defaults() {
+    let mut value = bracket_expiring_at(Some(6));
+    value.template.tif = OrderTimeInForceV1::Gtd { expires_at: 5 };
+    assert_eq!(
+        AlgorithmStateV1::new(value.clone()).unwrap_err(),
+        FinancialErrorV1::InvalidInput("algorithm stop expiry exceeds template GTD")
+    );
+    value.template.tif = OrderTimeInForceV1::Gtd { expires_at: 6 };
+    assert!(AlgorithmStateV1::new(value).is_ok());
+    let mut default = bracket_expiring_at(None);
+    default.template.tif = OrderTimeInForceV1::Gtd { expires_at: 3 };
+    assert!(AlgorithmStateV1::new(default).is_ok());
+}
+
+#[test]
+fn default_protection_gtd_is_parent_deadline_for_every_entry_tif() {
+    for tif in [
+        OrderTimeInForceV1::Gtc,
+        OrderTimeInForceV1::Ioc,
+        OrderTimeInForceV1::Fok,
+        OrderTimeInForceV1::Gtd { expires_at: 3 },
+    ] {
+        let mut value = bracket_expiring_at(None);
+        value.template.tif = tif;
+        let mut state = state(value);
+        assert_eq!(placed(&decide(&mut state, 0, 100), 0).tif, tif);
+        report(&mut state, 0, 1, OrderReportKindV1::Filled, 10, 10, 0, 0, 1);
+        state.on_observation(TriggerSourceV1::Last, 110, 2).unwrap();
+        let tp = decide(&mut state, 2, 100);
+        assert_eq!(
+            placed(&tp, 0).tif,
+            OrderTimeInForceV1::Gtd { expires_at: 100 }
+        );
+        state.on_observation(TriggerSourceV1::Last, 90, 4).unwrap();
+        let stop = decide(&mut state, 4, 100);
+        assert_eq!(
+            placed(&stop, 0).tif,
+            OrderTimeInForceV1::Gtd { expires_at: 100 }
+        );
+    }
+}
+
+fn accepted_then_expired_stop(locus: AlgorithmLocusV1, maximum_actions: usize) -> AlgorithmStateV1 {
+    let mut value = bracket_expiring_at(Some(5));
+    value.locus = locus;
+    value.maximum_actions = maximum_actions;
+    let mut state = state(value);
+    decide(&mut state, 0, 100);
+    report(&mut state, 0, 1, OrderReportKindV1::Filled, 10, 10, 0, 0, 1);
+    state.on_observation(TriggerSourceV1::Last, 110, 2).unwrap();
+    let tp = decide(&mut state, 2, 100);
+    assert_eq!(placed(&tp, 0).tif, OrderTimeInForceV1::Gtd { expires_at: 100 });
+    report(&mut state, 1, 2, OrderReportKindV1::Accepted, 0, 0, 4, 0, 2);
+    state.on_observation(TriggerSourceV1::Last, 90, 4).unwrap();
+    let stop = decide(&mut state, 4, 100);
+    assert_eq!(placed(&stop, 0).demand, OrderDemandV1::Lots(6));
+    assert_eq!(placed(&stop, 0).tif, OrderTimeInForceV1::Gtd { expires_at: 5 });
+    report(&mut state, 2, 3, OrderReportKindV1::Accepted, 0, 0, 6, 0, 4);
+    report(&mut state, 2, 4, OrderReportKindV1::Expired, 0, 0, 0, 6, 5);
+    state
+}
+
+#[test]
+fn expired_stop_report_preserves_working_tp_and_unfilled_protection_obligation() {
+    let state = accepted_then_expired_stop(AlgorithmLocusV1::Native, 32);
+    let out = state.output();
+    assert_eq!(out.spec.deadline_at, 100);
+    assert_eq!(out.status, AlgorithmStatusV1::Running);
+    assert_eq!(out.reason, None);
+    assert_eq!((out.actual_fill_lots, out.exit_fill_lots), (10, 0));
+    assert_eq!((out.open_protection_lots, out.exit_committed_lots), (10, 4));
+    assert_eq!(out.pending_protection_lots, 6);
+    assert_eq!(
+        (out.children[1].working_count, out.children[1].committed_count),
+        (4, 4)
+    );
+    assert!(!out.children[1].terminal);
+    assert!(out.children[2].terminal);
+    assert_eq!(out.children[2].filled_count, 0);
+    assert!(out.children.iter().all(|child| child.cancel_cause.is_none()));
+}
+
+#[test]
+fn expired_stop_retries_keep_absolute_gtd_and_same_clock_cycle_is_action_bounded() {
+    for locus in [AlgorithmLocusV1::Native, AlgorithmLocusV1::Client] {
+        let mut state = accepted_then_expired_stop(locus, 8);
+        let mut retries = 0;
+        let mut cancel_requested = false;
+        // Canonical arrival rejection is supplied as a report, not inferred by
+        // this policy-only test. Every attempt still consumes the old budget.
+        for id in 5..=12 {
+            let before = state.output().actions;
+            let decision = decide(&mut state, 5, 100);
+            assert_eq!(decision.commands.len(), 1);
+            assert_eq!(state.output().actions, before + 1);
+            assert_eq!(
+                decision.next_wake_at,
+                if state.stopped.is_some() { None } else { Some(100) }
+            );
+            match &decision.commands[0].kind {
+                OrderCommandKindV1::Place(place) => {
+                    retries += 1;
+                    assert_eq!(place.tif, OrderTimeInForceV1::Gtd { expires_at: 5 });
+                    assert_eq!(place.demand, OrderDemandV1::Lots(6));
+                    assert_eq!(place.style, OrderStyleV1::Limit { price_ticks: 94 });
+                    assert!(place.reduce_only);
+                    assert!(decide(&mut state, 5, 100).commands.is_empty());
+                    assert_eq!(state.output().actions, before + 1);
+                    let child = state.children.len() - 1;
+                    let mut rejected = notice(
+                        &state, child, id, OrderReportKindV1::Rejected, 0, 0, 0, 6, 5,
+                    );
+                    rejected.accepted_count = 0;
+                    rejected.reason = Some("EXPIRED_ON_ARRIVAL");
+                    state.on_report(&rejected).unwrap();
+                    let known = state.output();
+                    state.on_report(&rejected).unwrap();
+                    assert_eq!(state.output(), known);
+                }
+                OrderCommandKindV1::Cancel { order_id: 101 } => {
+                    cancel_requested = true;
+                    break;
+                }
+                other => panic!("unexpected expiry recovery command: {other:?}"),
+            }
+        }
+        assert!(cancel_requested);
+        assert_eq!(retries, 3);
+        let out = state.output();
+        assert_eq!(
+            (out.actions, out.status, out.reason),
+            (7, AlgorithmStatusV1::Incomplete, Some("MAXIMUM_ACTIONS"))
+        );
+        assert_eq!(
+            out.children[1].cancel_cause,
+            Some(AlgorithmCancelCauseV1::MaximumActions)
+        );
+        assert_eq!(out.children[1].committed_count, 4);
+        assert!(decide(&mut state, 5, 100).commands.is_empty());
+        assert!(state.output().actions <= state.spec.maximum_actions);
+        report(&mut state, 1, 20, OrderReportKindV1::Canceled, 0, 0, 0, 4, 6);
+        assert_eq!(state.output().exit_committed_lots, 0);
+        assert_eq!(state.output().open_protection_lots, 10);
+    }
+}
+
+#[test]
+fn pre_expiry_stop_rejection_still_retries_with_the_same_child_expiry() {
+    let mut state = state(bracket_expiring_at(Some(5)));
+    decide(&mut state, 0, 100);
+    report(&mut state, 0, 1, OrderReportKindV1::Filled, 10, 10, 0, 0, 1);
+    state.on_observation(TriggerSourceV1::Last, 90, 2).unwrap();
+    decide(&mut state, 2, 100);
+    let mut rejected = notice(&state, 1, 2, OrderReportKindV1::Rejected, 0, 0, 0, 10, 3);
+    rejected.accepted_count = 0;
+    state.on_report(&rejected).unwrap();
+    let retry = decide(&mut state, 3, 100);
+    assert_eq!(placed(&retry, 0).tif, OrderTimeInForceV1::Gtd { expires_at: 5 });
+    assert_eq!(placed(&retry, 0).demand, OrderDemandV1::Lots(10));
+    assert_eq!(state.output().reason, None);
 }
 
 #[test]

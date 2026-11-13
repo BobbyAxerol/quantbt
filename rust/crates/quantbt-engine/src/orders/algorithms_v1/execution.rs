@@ -393,10 +393,20 @@ impl AlgorithmStateV1 {
             place.side = -place.side;
             place.reduce_only = true;
             place.post_only = false;
-            // Protection has the parent horizon, never the entry IOC/FOK/GTD.
-            place.tif = OrderTimeInForceV1::Gtd {
-                expires_at: self.spec.deadline_at,
+            // Only an explicit bracket stop overrides the parent horizon.
+            // Keep absolute expiry on retries: native admission rejects an
+            // expired arrival, and the existing action budget bounds retries.
+            let expires_at = match (&self.spec.policy, role) {
+                (
+                    AlgorithmPolicyV1::Bracket {
+                        stop_expires_at: Some(expiry),
+                        ..
+                    },
+                    AlgorithmChildRoleV1::Stop,
+                ) => *expiry,
+                _ => self.spec.deadline_at,
             };
+            place.tif = OrderTimeInForceV1::Gtd { expires_at };
         }
         self.children.push(Child {
             accepted: 0,

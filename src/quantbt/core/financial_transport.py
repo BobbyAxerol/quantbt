@@ -15,7 +15,7 @@ from typing import Literal, Union, get_args, get_origin, get_type_hints
 from ..contracts._shared import ContractError
 from ..contracts.compatibility import BoundaryHandshakeV1
 from . import carry, financial_observations, liquidity_execution
-from . import order_algorithms, order_execution, order_risk_observations, package_execution, product_lifecycle, risk
+from . import order_algorithms, order_business, order_execution, order_risk_observations, package_execution, product_lifecycle, risk
 from .financial_replay import FinancialReplayRequest
 from .fx_invalidation import CAPABILITY as _FX_INVALIDATION_CAPABILITY, validate_fx_invalidation
 
@@ -28,6 +28,7 @@ _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     "order_effective_rules_v1", "liquidity_execution_v1", "order_algorithms_v1",
     "package_execution_v1", "historical_funding_entitlement_v1",
     "order_risk_observations_v1", "financial_observation_budget_v2",
+    "order_business_responses_v1", "order_report_frontiers_v1", "order_protective_expiry_v1",
     _FX_INVALIDATION_CAPABILITY,
 ))
 _HANDSHAKE_DEFAULT = BoundaryHandshakeV1()
@@ -38,7 +39,7 @@ _ENVELOPE_FIELDS = frozenset(("schema_version", "handshake", "financial"))
 _COMPONENT_MODULES = (
     "financial_replay", "financial_observations", "carry", "product_lifecycle", "risk",
     "order_execution", "order_execution_rules", "order_recorded", "order_algorithms", "liquidity_execution",
-    "package_execution", "package_events", "order_risk_observations",
+    "package_execution", "package_events", "order_risk_observations", "order_business",
 )
 
 
@@ -134,6 +135,10 @@ def _required_capabilities(financial: FinancialReplayRequest) -> tuple[str, ...]
         if orders.package_bundle is not None and _tuple(
                 orders.package_bundle.risk_updates, prefix + "package_bundle.risk_updates"):
             required.add("financial_risk_v1")
+        if orders.business_response_plan is not None:
+            _root(orders.business_response_plan, order_business.OrderBusinessResponsePlan,
+                  prefix + "business_response_plan")
+        required.update(order_business.required_order_capabilities(orders))
     return tuple(sorted(required))
 
 

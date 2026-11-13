@@ -13,6 +13,10 @@ use quantbt_engine::orders::execution_v1::OrderExecutionOutputV1;
 #[pyclass(frozen, module = "_quantbt_native")]
 pub struct OrderExecutionOutputCore {
     #[pyo3(get)]
+    pub business_responses: Option<Vec<super::frontiers::BusinessRow>>,
+    #[pyo3(get)]
+    pub report_frontiers: Option<Vec<super::frontiers::OrderReportFrontierCore>>,
+    #[pyo3(get)]
     pub packages: Option<super::packages::PackageExecutionCore>,
     #[pyo3(get)]
     pub algorithms: Option<super::algorithms::AlgorithmExecutionCore>,
@@ -75,6 +79,9 @@ impl OrderExecutionOutputCore {
         let profile = &output.profile;
         let (report_mode_code, report_mode) = codes::report_mode(profile.report_mode);
         Self {
+            business_responses: output.business_responses.as_deref().map(super::frontiers::business),
+            report_frontiers: output.report_frontiers.as_deref().map(|rows| rows.iter()
+                .map(super::frontiers::OrderReportFrontierCore::adapt).collect()),
             packages:(!output.packages.is_empty()).then(||super::packages::PackageExecutionCore::adapt(&output.packages)),
             algorithms: (!output.algorithms.is_empty())
                 .then(|| super::algorithms::AlgorithmExecutionCore::adapt(&output.algorithms)),

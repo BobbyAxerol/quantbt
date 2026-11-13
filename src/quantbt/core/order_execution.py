@@ -25,6 +25,7 @@ if TYPE_CHECKING:
     from .order_execution_rules import OrderExecutionFeeProfile, OrderExecutionDefinition
     from .order_recorded import OrderExecutionRecordedReport
     from .order_risk_observations import OrderRiskObservationPlan
+    from .order_business import OrderBusinessResponsePlan
 
 __all__ = [
     "OrderExecutionProfile", "OrderExecutionInstrument", "OrderExecutionFee",
@@ -333,6 +334,7 @@ class OrderExecutionBundle:
     Instruments contain 1..256 distinct symbols. Decision times are explicit
     client frontiers, not exchange-state getters. Input order is preserved;
     native clock ordering, event/retry identity and run capacities stay native.
+    business_response_plan=None preserves the default modeled response authority.
     """
 
     profile: OrderExecutionProfile
@@ -352,6 +354,7 @@ class OrderExecutionBundle:
     algorithm_bundle: ExecutionAlgorithmBundle | None = None
     package_bundle: PackageExecutionBundle | None = None
     recorded_reports: tuple[OrderExecutionRecordedReport, ...] = ()
+    business_response_plan: OrderBusinessResponsePlan | None = None
     schema_version: int = field(default=1, init=False)
 
     def __post_init__(self) -> None:
@@ -360,6 +363,9 @@ class OrderExecutionBundle:
         from .liquidity_execution import LiquidityExecutionBundle
         from .order_recorded import OrderExecutionRecordedReport
         from .order_risk_observations import OrderRiskObservationPlan
+        from .order_business import OrderBusinessResponsePlan
+        if self.business_response_plan is not None and type(self.business_response_plan) is not OrderBusinessResponsePlan:
+            raise TypeError("business_response_plan must be OrderBusinessResponsePlan")
         if self.risk_observation_plan is not None:
             if type(self.risk_observation_plan) is not OrderRiskObservationPlan:
                 raise TypeError("risk_observation_plan must be OrderRiskObservationPlan")
@@ -367,7 +373,8 @@ class OrderExecutionBundle:
         _tuple(self.recorded_reports, "recorded_reports", OrderExecutionRecordedReport)
         if self.recorded_reports:
             if (self.opportunities or self.liquidity_bundle is not None
-                    or self.algorithm_bundle is not None or self.package_bundle is not None):
+                    or self.algorithm_bundle is not None or self.package_bundle is not None
+                    or self.business_response_plan is not None):
                 raise ValueError("recorded_reports cannot mix with synthetic execution inputs")
             if self.fee_profiles or self.definition_events:
                 raise ValueError("recorded fee-volume/definition revisions are not supported")
@@ -423,7 +430,9 @@ class OrderExecutionBundle:
         _tuple(self.scheduled_commands, "scheduled_commands", OrderExecutionScheduledCommand)
         _tuple(self.opportunities, "opportunities", OrderExecutionOpportunity)
         _tuple(self.decision_times, "decision_times", int)
-        if 1 + (self.risk_observation_plan is not None) + len(self.recorded_reports) + (self.package_bundle is not None) + len(package_events) + (self.liquidity_bundle is not None) + (self.algorithm_bundle is not None) + len(algorithm_events) + len(liquidity_events) + len(self.fee_profiles) + len(self.definition_events) + len(self.scheduled_commands) + len(self.opportunities) + len(self.decision_times) > self.maximum_events:
+        business_events = (1 + len(self.business_response_plan.responses)
+                           if self.business_response_plan is not None else 0)
+        if 1 + business_events + (self.risk_observation_plan is not None) + len(self.recorded_reports) + (self.package_bundle is not None) + len(package_events) + (self.liquidity_bundle is not None) + (self.algorithm_bundle is not None) + len(algorithm_events) + len(liquidity_events) + len(self.fee_profiles) + len(self.definition_events) + len(self.scheduled_commands) + len(self.opportunities) + len(self.decision_times) > self.maximum_events:
             raise ValueError("order inputs exceed maximum_events before generated events")
         _integer(self.started_at, "started_at", _I64_MIN, _I64_MAX)
         for instant in self.decision_times:
@@ -438,3 +447,5 @@ class OrderExecutionBundle:
         if self.algorithm_bundle is not None:
             from ._order_algorithm_compatibility import validate_algorithm_combinations
             validate_algorithm_combinations(self)
+        if self.business_response_plan is not None:
+            self.business_response_plan.validate_bundle(self)

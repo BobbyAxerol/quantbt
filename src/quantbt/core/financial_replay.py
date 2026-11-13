@@ -111,18 +111,30 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
     """Check one shared native boundary without executing a financial run."""
     from .financial_transport import FinancialExecutionRequestV1, financial_component
     from .fx_invalidation import CAPABILITY, validate_fx_invalidation
+    from .order_business import OrderBusinessResponsePlan, required_order_capabilities
     envelope = FinancialExecutionRequestV1.from_mapping(request) if type(request) is dict else request
     request = financial_component(envelope)
     needs_fx_invalidation = (type(envelope) is not FinancialExecutionRequestV1
                              and validate_fx_invalidation(request))
+    order_capabilities = ()
+    if request.order_bundle is not None:
+        plan = request.order_bundle.business_response_plan
+        if plan is not None:
+            if type(plan) is not OrderBusinessResponsePlan:
+                raise TypeError("business_response_plan must be OrderBusinessResponsePlan")
+            plan.validate_bundle(request.order_bundle)
+        order_capabilities = required_order_capabilities(request.order_bundle)
     import _quantbt_native as native
 
     if type(envelope) is FinancialExecutionRequestV1:
         from ..contracts.compatibility import require_native_boundary
         require_native_boundary(envelope.handshake, native)
-    elif needs_fx_invalidation:
+    elif needs_fx_invalidation or order_capabilities:
         from ..contracts.compatibility import BoundaryHandshakeV1, require_native_boundary
-        require_native_boundary(BoundaryHandshakeV1(required_capabilities=(CAPABILITY,)), native)
+        required = set(order_capabilities)
+        if needs_fx_invalidation:
+            required.add(CAPABILITY)
+        require_native_boundary(BoundaryHandshakeV1(required_capabilities=tuple(sorted(required))), native)
 
     if request.observation_plan is not None:
         if (type(request.observation_plan) is not FinancialObservationPlanV2

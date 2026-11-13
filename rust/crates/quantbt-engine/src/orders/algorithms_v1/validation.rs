@@ -130,6 +130,7 @@ pub(super) fn validate(spec: &AlgorithmSpecV1) -> FinancialResult<()> {
         AlgorithmPolicyV1::Bracket {
             stop_ticks,
             stop_limit_ticks,
+            stop_expires_at,
             take_profits,
             ..
         } => {
@@ -138,6 +139,16 @@ pub(super) fn validate(spec: &AlgorithmSpecV1) -> FinancialResult<()> {
                 || take_profits.len() > MAXIMUM_PROFIT_TARGETS_V1
             {
                 return Err(bad("algorithm bracket prices/targets"));
+            }
+            if let Some(expiry) = stop_expires_at {
+                if *expiry <= spec.submit_at || *expiry > spec.deadline_at {
+                    return Err(bad("algorithm stop expiry outside submit/deadline"));
+                }
+                if matches!(spec.template.tif, OrderTimeInForceV1::Gtd { expires_at }
+                    if *expiry > expires_at)
+                {
+                    return Err(bad("algorithm stop expiry exceeds template GTD"));
+                }
             }
             let mut allocated = 0_i64;
             let mut previous = *stop_ticks;

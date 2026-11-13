@@ -1,6 +1,13 @@
 # Remaining Acceptance Completion Package
 
-**DESIGN_REVIEW_READY / IMPLEMENTATION_AND_RUNTIME_NOT_AUTHORIZED.**
+**PACKET_A_SOURCE_GATES_PASS / NATIVE_NOT_RUN / OTHER_PACKETS_DESIGN_ONLY.**
+The owner subsequently approved Packet A contract/source only. Its
+[source result](../q121-16-5/PACKET_A_SOURCE_REPORT.md) records302purePASS and
+architecturePASS after approved recovery; the original fixtureFAIL is retained,
+Rust/native NOT_RUN, with fixture recovery and scratch cleanup complete. The remaining
+design text below is the preserved proposal, not blanket implementation/runtime
+authority; [the frozen source contract](../q121-16-5/PACKET_A_RESPONSE_CONTRACT.md)
+records actual fields and clock limitations. Packet B--D remain unactivated.
 The owner kept the software targets and performance gates, approved preparing
 this package, and limited unobserved fidelity claims. This is an ordered child
 work plan under existing16.5--16.8, not four new phases, a renewed goal or a

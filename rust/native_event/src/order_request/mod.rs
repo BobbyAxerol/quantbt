@@ -11,6 +11,7 @@
 //! and decision ID 2^56+n. Each internal source is 2^63|event_id, sequence zero.
 //! External fields are preserved; setup is their sole added causal dependency.
 mod algorithms;
+mod business;
 mod commands;
 mod guards;
 mod limits;
@@ -138,6 +139,7 @@ pub(crate) fn merge(
         return Err(error("unsupported schema_version"));
     }
     let limits = Limits::read(&bundle, carry.as_ref())?;
+    let business_plan = business::plan(&bundle)?;
     let risk_observations = risk_observations::source(&bundle, risk, native)?;
     if risk_observations.is_some()
         && optional_attr(request, "product_bundle")?.is_some_and(|v| !v.is_none()) {
@@ -160,7 +162,7 @@ pub(crate) fn merge(
     let recorded = reports.as_ref().is_some_and(|rows| !rows.is_empty());
     if recorded && (!opportunities.is_empty() || liquidity_bundle.is_some()
         || algorithm_bundle.is_some() || package_bundle.is_some()
-        || !fee_profiles.is_empty() || !definitions.is_empty()) {
+        || !fee_profiles.is_empty() || !definitions.is_empty() || business_plan.is_some()) {
         return Err(error("recorded reports cannot mix synthetic execution or fee/definition revisions"));
     }
     let algorithm_rows = algorithm_bundle
@@ -182,6 +184,7 @@ pub(crate) fn merge(
         native.operations.len(),
         carry.as_ref().map_or(0, |bundle| bundle.events.len()),
         1,
+        business_plan.as_ref().map_or(0, |plan| 1 + plan.responses.len()),
         usize::from(risk_observations.is_some()),
         scheduled.len(),
         opportunities.len(),
@@ -343,6 +346,9 @@ pub(crate) fn merge(
         _ => None,
     }) {
         algorithms::financial_combinations(specs, &added)?;
+    }
+    if let Some(plan) = business_plan {
+        business::merge(&bundle, plan, started_at, native.valuation.as_of, limits, &mut added)?;
     }
     guards::combined(native, carry.as_ref(), &added, limits)?;
     let target = carry.get_or_insert_with(|| CarryBundleV1 {

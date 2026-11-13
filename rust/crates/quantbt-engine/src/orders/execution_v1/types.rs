@@ -128,6 +128,8 @@ pub struct OrderOpportunityV1 {
 /// is explicit at the owner, not inferred from callback order or host timing.
 #[derive(Clone, Debug, PartialEq)]
 pub enum OrderActionV1 {
+    ConfigureBusinessResponses(super::OrderBusinessResponsePlanV1),
+    BusinessResponse { response_event_id: u64 },
     ConfigurePackages(Vec<crate::orders::packages_v1::PackageSpecV1>),
     PackageWake {
         package_id: u64,
@@ -240,6 +242,7 @@ impl OrderActionV1 {
         use crate::session::causal_clock::{ActorV1 as Actor, ClockPhaseV1 as Phase};
         match self {
             Self::Configure { .. }
+            | Self::ConfigureBusinessResponses(_)
             | Self::ConfigureRiskObservations(_)
             | Self::ConfigureFees { .. }
             | Self::Definition { .. }
@@ -278,7 +281,8 @@ impl OrderActionV1 {
             Self::Match { .. }
             | Self::LiquidityMatch { .. }
             | Self::LiquidityPrint { .. }
-            | Self::ObservedReport { .. } => (Actor::Exchange, Phase::Execution),
+            | Self::ObservedReport { .. }
+            | Self::BusinessResponse { .. } => (Actor::Exchange, Phase::Execution),
             Self::Expire { .. } => (Actor::Exchange, Phase::ExpiryBoundary),
         }
     }

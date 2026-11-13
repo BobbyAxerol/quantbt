@@ -140,6 +140,9 @@ impl CarrySessionV1 {
             self.install_order(handle, next.clone())?;
             return self.emit_command_rejection(event, command, Some(&next), reason);
         }
+        if self.defer_business_response(event, command)? {
+            return Ok(());
+        }
         let (packet, count) = prepared.expect("preflighted order reservation");
         let new_priority = matches!(
             effect.priority,

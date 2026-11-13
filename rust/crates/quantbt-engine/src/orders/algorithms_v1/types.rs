@@ -102,6 +102,8 @@ pub enum AlgorithmPolicyV1 {
         stop_ticks: i64,
         /// Absolute limit price; None creates a market child only on trigger.
         stop_limit_ticks: Option<i64>,
+        /// Absolute UTC ns, unchanged across retries; None retains parent GTD.
+        stop_expires_at: Option<i64>,
         take_profits: Vec<ProfitTargetV1>,
     },
     Trailing {

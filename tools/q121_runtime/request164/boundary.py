@@ -8,6 +8,7 @@ from ..cold164.boundary import ColdBoundary, forbidden
 
 PACKAGES = frozenset({"quantbt", "quantbt.core", "quantbt.contracts"})
 MODULES = frozenset("quantbt.core." + n for n in (
+    "order_business",
     "carry", "financial_replay", "financial_observations", "financial_transport", "product_lifecycle",
     "risk", "order_execution", "order_execution_rules", "order_recorded", "order_algorithms",
     "liquidity_execution", "package_execution", "package_events", "order_risk_observations",

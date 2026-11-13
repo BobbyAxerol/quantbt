@@ -98,7 +98,12 @@ impl CarrySessionV1 {
         let (_, at) = order
             .last_decision
             .ok_or(FinancialErrorV1::InvalidInput("missing decision frontier"))?;
+        self.preflight_frontier_capacity()?;
         self.stage_order_commands(event, commands, at)?;
+        let cause = self.economic.get(&event).cloned()
+            .ok_or(FinancialErrorV1::InvalidInput("missing callback decision event"))?;
+        self.capture_order_frontier(&cause, OrderFrontierPhaseV1::CorrectiveDispatchCompleted,
+            crate::orders::algorithms_v1::AlgorithmLocusV1::Client)?;
         self.order_execution
             .as_mut()
             .expect("configured order owner")

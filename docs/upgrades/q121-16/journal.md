@@ -396,3 +396,43 @@ reconcile without execution, oldFAIL preserved and runtime scratch/targets absen
 Final bounded status/authority doc review finds no concrete issue; reviewer
 closed. New domain/suite/native/account/optimizer/build/network/CI calls0,
 new scratch/deletions0; no reclaimed-space claim. Owner hunk remains unstaged.
+
+## Packet A Source Approval And Retained Pure Failure
+
+**Current successor update (13 November2026 UTC):** owner approved the exact
+positive fixture clock recovery10/11/11/12, with original source copies and
+failure retained. Lane02 seals1083pins;220newPASS+82reusedPASS=302distinct
+purePASS, architecturePASS. Production/Rust pins unchanged by recovery;
+Rust/native/build/accounts remainNOT_RUN. Separate owner approval allowed
+only pytest's internal scratch symlink to be unlinked after host checks;
+normal cleanup thenPASS:181PIDs/0busy, scratch0,24,576allocated file bytes
+removed, all source/artifacts/evidence kept. Original deadline19:54:01UTC
+and600command seconds remain unchanged. Native qualification is next admission,
+not implied authorization;16.5 staysOPEN and Packet B--D remain design-only.
+
+### Original Attempt (Retained)
+
+Owner approved exact G01--G03 source contracts/implementation only,60m/600command
+seconds from18:54:01UTC through19:54:01UTC, RSS512MiB/newretained32MiB/
+scratch64MiB/reserve5GiB+forecast. No Rust compile/build/native/account/benchmark/
+network/CI/release. [Source registration](../q121-16-5/PACKET_A_SOURCE_REGISTRATION.md),
+[contract](../q121-16-5/PACKET_A_RESPONSE_CONTRACT.md) and
+[source report](../q121-16-5/PACKET_A_SOURCE_REPORT.md) preserve the exact boundary.
+
+Implemented named modeled business responses, native preflight/deferred canonical
+resolution, independent stop expiry, owned report/post-dispatch frontiers and
+complete public result explanation. Same-clock declared answers and delayed
+exchange effects fail explicitly; original literal clocks unchanged. P06 has
+separate selected TPcancel rejection6 / corrective-stop accepted cancel8; no
+default native-locus latency change. Recorded execution mixing guard retained.
+Read-only review findings corrected before seal; two sidecars closed.
+
+Entry825pins/29authorized historical source invalidations; artifacts/goldens/old
+entry unchanged. Pure82PASS/1FAIL: positive fixture still10->10 despite strict
+later-answer contract. All bytes/FAIL/cost retained; no automatic rerun or source
+edit after seal. Narrow fixture10->11 recovery requested, not assumed. Remaining
+pure nodes/architecture/Rust/native NOT_RUN; no exactG01--G03 or phase PASS.
+Host172PIDs/0busy/825pins unchanged; empty scratch removed, scratch0;
+retainedbeforecleanup1,232,896allocatedB. Pure3.093778812s/peak113,537,024B;
+30smetadataallowance+pure+cleanup0.286405883s=33.380184695supper/600. No old runtime
+deadline reset, finance/study rerun, source/accounting parity or release claim.

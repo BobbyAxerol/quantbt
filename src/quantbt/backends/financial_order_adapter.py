@@ -128,6 +128,11 @@ def run_native_financial_orders(request, *, strategy, input_mode, report_level, 
             "DECLARED_SYNTHETIC_OPPORTUNITIES_NOT_VENUE_CALIBRATION" if liquidity is None else liquidity.profile.fidelity,
         "recorded_report_schema": 1 if bundle.recorded_reports else None,
         "recorded_report_inputs": len(bundle.recorded_reports),
+        "business_response_schema": None if bundle.business_response_plan is None else 1,
+        "business_response_fidelity": None if bundle.business_response_plan is None else
+            bundle.business_response_plan.fidelity,
+        "report_frontier_schema": 1 if bundle.business_response_plan is not None and
+            bundle.business_response_plan.capture_frontiers else None,
         "liquidity_schema": None if liquidity is None else liquidity.schema_version,
         "liquidity_profile_revision": None if liquidity is None else liquidity.profile.revision,
         "liquidity_model_id": None if liquidity is None else liquidity.profile.model_id,

@@ -9,7 +9,14 @@ impl CarrySessionV1 {
         event: &CarryEventV1,
         action: &OrderActionV1,
     ) -> FinancialResult<()> {
+        self.preflight_order_frontier(action)?;
         match action {
+            OrderActionV1::ConfigureBusinessResponses(plan) => {
+                self.configure_business_responses(plan, event.available_at)?;
+            }
+            OrderActionV1::BusinessResponse { response_event_id } => {
+                self.order_business_response(event, *response_event_id)?;
+            }
             OrderActionV1::Configure {
                 profile,
                 instruments,
@@ -167,6 +174,7 @@ impl CarrySessionV1 {
         }
         self.refresh_algorithms(event, action)?;
         self.refresh_packages(event, action)?;
+        self.capture_report_frontier(event, action)?;
         self.report.visited += 1;
         self.report.last_event = Some(event.event_id);
         Ok(())

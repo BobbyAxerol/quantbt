@@ -1,5 +1,14 @@
 # Build And Test Cleanup
 
+Current Packet A source-only exit:
+[report](upgrades/q121-16-5/PACKET_A_SOURCE_REPORT.md) and
+[host cleanup](maintenance/Q121_PACKET_A_SOURCE_CLEANUP.md).
+Pure302PASS (220new/82reused), architecturePASS; old1FAIL retained,
+Rust/native NOT_RUN. Successor host181PIDs/0busy,
+1083pins unchanged, registered scratch removed/scratch0; no environment,
+cache, source, data or evidence deletion. Fixture successor requires approval;
+no build/native/CI/release grant.
+
 Current Q121 acceptance reconciliation:
 [status](upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md),
 [completion design](upgrades/q121-16/REMAINING_ACCEPTANCE_COMPLETION_PACKAGE.md)

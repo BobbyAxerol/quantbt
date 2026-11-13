@@ -101,6 +101,11 @@ class NativeFinancialReplayResult:
                 "report_detail_status": "AVAILABLE" if orders.reports_available else "OMITTED_BY_RETENTION",
                 "completion_unit_policy": "DECLARED_DEMAND_UNIT_NOT_SUM_OF_MIXED_LEGS",
             }
+            if self.metadata.get("business_response_schema") is not None:
+                from ._order_business_reporting import business_response_report
+                report["orders"]["business_responses"] = business_response_report(
+                    orders, fidelity=self.metadata["business_response_fidelity"],
+                    include_frontiers=self.metadata.get("report_frontier_schema") is not None)
             liquidity = getattr(orders, "liquidity", None)
             algorithms = getattr(orders, "algorithms", None)
             packages = getattr(orders, "packages", None)

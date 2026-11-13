@@ -2,7 +2,7 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Current acceptance (13 November2026; after a5fbde3):**
+**Current acceptance (13 November2026; Packet A source from8b077f9):**
 [Current status and eight decision rows](../docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md)
 supersede only the dashboard labels below, never original receipts. Q121-16.1--
 16.4 are closed in their accepted local scopes;16.5--16.8 remain partial as
@@ -10,7 +10,7 @@ listed below. No whole-guide/goal/release-ready claim, CI/push or publication.
 
 | Owner | Current evidence | Still open |
 |---|---|---|
-|16.5 /N01--N02 |Source/cold and seven native cases PASS |ExactG01--G03; strict observed/calibration claims |
+|16.5 /N01--N02 |Historical source/cold and seven native cases PASS; Packet A302purePASS and architecturePASS, originalFAIL retained |Rust/build/exact-wheel and exactG01--G03 public witnesses; strict fidelity claims BLOCKED |
 |16.6 /N03 |Actual annual archive/APF and scoped visuals PASS |Joint shared-capital replay/numeraire; wider presets |
 |16.7 /N04 |17public/fourAPF timing cells; P-TA28x128; full P-EXEC saved-packet coldPASS |Producer telemetry; Mode1 latency regression; fresh carry and sustained resource coverage |
 |16.8 /N05+successors |Exact core/native artifacts; original six financial controls plus both installed Mode4/5/APF/CLI/plot rostersPASS |Final accepted-scope handoff, remote/platform/public proofs |
@@ -20,14 +20,19 @@ listed below. No whole-guide/goal/release-ready claim, CI/push or publication.
 24proposals/44financial invocations plus earlierP-EXEC1=45/47; no completed
 account/study rerun. Host cleanupPASS/scratch0, artifacts and all oldFAILs kept.
 Performance remains6PASS/28INCONCLUSIVE, including Mode1 latency regression;
-neither missing counters nor missing data becomes zero/PASS. Current requests
-are metadata/docs and owner scope decisions only; expired execution grants
-and the original12h clock are not reset. No new phase or310/96count expansion.
+neither missing counters nor missing data becomes zero/PASS. The owner approved
+Packet A contract/source only: [result](../docs/upgrades/q121-16-5/PACKET_A_SOURCE_REPORT.md)
+and [frozen contract](../docs/upgrades/q121-16-5/PACKET_A_RESPONSE_CONTRACT.md).
+Pure302PASS (220new/82reused), architecturePASS after separately approved
+fixture successor; originalFAIL/source bytes retained. Rust/native NOT_RUN.
+Host cleanupPASS/scratch0 with1083pins unchanged. Expired execution grants and the
+original12h clock are not reset; no new phase or310/96count expansion.
 **Owner decisions now recorded:** retain software targetsR01/R03/R07 and
 performance gatesR04/R05/R06; prepare contracts/traces/admission first. Strict
 sequence/queue/ack-latency/empirical-cost/venue-native claimsR02 stayBLOCKED in
 this release scope, while qualified bounded/modeled profiles remain usable.
-No new data/calibration project, production patch, build or finance is granted.
+No new data/calibration project, build or finance is granted. Packet A is the
+separately approved source-only patch, not a grant for the other packets.
 [Ordered completion package](../docs/upgrades/q121-16/REMAINING_ACCEPTANCE_COMPLETION_PACKAGE.md)
 attaches to the existing16.5--16.8 owners; implementation/runtime approvals
 remain separate. Previously accepted16.4limits are not reopened.
@@ -48193,18 +48198,34 @@ full-guidePASS or310/96count change, no production/build/finance grant.
 
 | Ordered child work, not new phases | Existing owner | Prepared work / next approval |
 |---|---|---|
-|Packet A |16.5 /R01 |ExactG01--G03 business-response/frontier/child-expiry contracts, original goldens and compatibility/admission; new semantics need approval before source |
+|Packet A |16.5 /R01 |Contract/source approved; [source report](../docs/upgrades/q121-16-5/PACKET_A_SOURCE_REPORT.md) records302purePASS/architecturePASS after approved fixture recovery, originalFAIL retained; Rust/build/exact-wheel and exact public witnesses need admission |
 |Packet B |16.6 /R03/R07 |Existing-engine shared coordinator plus explicit numeraire; frozen five-unique-replay APF recipe, preset inventory; no curve proxy or assumed peg |
 |Packet C |16.7 /R04--R07 |Six authoritative counters, Mode1 cause/parity, carry identity/reuse audit and sustained-lifetime inventory; preserve gate/trials/horizon |
 |Packet D |16.8 /R08 |Final source/evidence/artifact invalidation, affected-only qualification, owner handoff, then separately approved remote/publication |
 
-Current round is metadata/design-only:30m/90command seconds from18:22:30UTC,
+Previous reconciliation round was metadata/design-only:30m/90command seconds from18:22:30UTC,
 tracked text<=256KiB/scratch0/no deletion. Verify existing receipts, links,
 935sourcepins/fiveartifacts and protected history; no domain test/native import/
 account/optimizer/consumer rerun/build/network/CI. Old runtime grants/deadlines
 are not reset; package implementation/runtime budgets are proposals only.
 No scope reduction for the retained software/performance targets is inferred
-from this approval. See the package's Packet A contract/next-approval section.
+from that approval. Subsequent owner Packet A source grant:60m/600command
+seconds from18:54:01UTC (hard stop19:54:01UTC), RSS512MiB, retained32MiB,
+scratch64MiB. [Registration](../docs/upgrades/q121-16-5/PACKET_A_SOURCE_REGISTRATION.md)
+and [report](../docs/upgrades/q121-16-5/PACKET_A_SOURCE_REPORT.md):825sealed pins/
+29authorized historical invalidations,82PASS/1same-clock-positive-fixtureFAIL,
+no source edit/rerun after seal. Remaining pure/architecture/Rust/native NOT_RUN;
+fixture successor requested. Source fields/defaults/clock limitations and native
+invalidation are explicit, not an artifact certificate. Host172PIDs/0busy,
+825pins unchanged/scratch0/oldFAILs and artifacts retained. No build/account/
+network/CI/release or activation of Packet B--D.
+**Approved successor outcome:** lane02 preserves the original failed receipt,
+source copies and82validPASS; corrected node plus unqualified remainder220PASS,
+total302distinctPASS/architecturePASS.1083pins seal old evidence and unchanged
+production/Rust recovery scope. Cleanup's pytest symlink rejection is retained;
+separate owner-approved exact unlink/host checks allowed normal cleanupPASS,
+181PIDs/0busy/scratch0. Native/Rust/default financial parity remainNOT_RUN;
+no build/account/pilot or new phase authorized. Original600s/deadline unchanged.
 **Prepared:**13 November2026, Asia/Saigon, from5516400; preserve the unrelated
 owner plan hunk and every existing phase/report/failed receipt.
 **Purpose:** one explicit approval grants all enumerated in-scope operations,

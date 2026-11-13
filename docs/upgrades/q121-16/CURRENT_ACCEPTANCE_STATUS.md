@@ -1,17 +1,29 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
-13 November 2026. **PARTIAL_ACCEPTANCE / OWNER_SCOPE_RECORDED / PREPARATION_ONLY**.
+13 November 2026. **PARTIAL_ACCEPTANCE / PACKET_A_SOURCE_GATES_PASS_NATIVE_NOT_RUN**.
 This is the current-status reconciliation under existing Q121-16.5--16.8 and
 N01--N05, not a new phase, execution grant or replacement receipt. The unified
 [plan](../../../upgrade/implement.md#q121-night-package) remains authoritative.
 Historical reports retain their original bytes and time-specific dispositions.
 
-## Authority And Review Budget
+## Current Source Authority
+
+Owner separately approved Packet A contract/source implementation only. Its
+[report](../q121-16-5/PACKET_A_SOURCE_REPORT.md) records302distinct pure PASS
+(220new/82reused), architecturePASS and Rust/native NOT_RUN. The separately
+approved fixture successor preserves the original1FAIL and pre-edit bytes;
+1083successor pins include prior evidence. Source825original pins/29historical
+invalidations are recorded; old artifacts remain historical, not certification
+of these new capabilities. [Contract](../q121-16-5/PACKET_A_RESPONSE_CONTRACT.md)
+and [60m/600s registration](../q121-16-5/PACKET_A_SOURCE_REGISTRATION.md) retain
+the19:54:01UTC deadline. No other packet, build, finance or CI/release activated.
+
+## Previous Reconciliation Budget
 
 The owner authorized status synchronization and then explicitly chose to keep
 software targets, retain performance gates and limit unobserved fidelity claims.
 The resulting [completion package](REMAINING_ACCEPTANCE_COMPLETION_PACKAGE.md)
-is design/admission preparation only. This follow-up is metadata/docs
+was design/admission preparation only. That reconciliation was metadata/docs
 only: no production change, suite, native/account/optimizer, archive decode,
 installation, build, network, CI, push or release. All expired runtime grants
 stay expired; the old night/global clock is not reset.
@@ -30,7 +42,7 @@ cache, worker or staging. See the final metadata-only
 |---|---|---|
 |16.1--16.3 |Registered local integration/transport/WFO scopes completed |Not every future profile or platform |
 |16.4 |Closed bounded current-capability scope with owner-accepted limits |Not full observed/product-lifecycle coverage |
-|16.5 /N01--N02 |Source/cold gates and seven native/cold cases PASS |ExactG01--G03 and strict observed/calibration claims |
+|16.5 /N01--N02 |Historical source/cold and seven native/cold cases PASS; Packet A302purePASS and architecturePASS, oldFAIL retained |Rust/build/exact-wheel qualification and exactG01--G03 public witnesses; strict fidelity BLOCKED |
 |16.6 /N03 |Four365-day real-account panels; frame/folder/resolver/CLI and scoped visuals PASS |Shared-account contribution replay, wider domain presets |
 |16.7 /N04 |All17timing/fourAPF cells measured; fresh P-TA28x128 and parity controls complete |Telemetry, Mode1 regression, fresh full carry and wider performance support |
 |16.8 /N05 plus successors |Exact local artifacts, six original financial controls and two installed Mode4/5/APF/CLI/plot rosters PASS |Final accepted-scope handoff and remote/publication qualification |
@@ -50,8 +62,10 @@ Both targets were cleaned after PASS; they are not currently installed.
 Current pair:core1.2.1/native0.4.4, localCPython3.12/API0.4/ABI0.5. Core wheel
 and sdist-built wheel SHA256`f93303ac5fc08177402441befb36f31bf616ea9dc5bdf90668d90b4eda164d4e`;
 native SHA256`e54cdfb1a48be6706f91890d3afc1c1eea70111a2a15faeacbe3ac596a0c16fa`.
-The latest935source pins and five artifact references have no drift at review
-entry. Documentation edits do not refresh a scientific/artifact certificate.
+The historical935source pins and five artifact references had no drift at the
+prior review entry. Packet A subsequently changes29of those source pins under
+explicit approval; a separate825pin source entry records this invalidation.
+The exact artifacts remain unchanged and are not current-source certification.
 
 ## Remaining Decision Register
 
