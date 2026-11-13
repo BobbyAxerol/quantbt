@@ -1,0 +1,129 @@
+{
+  "schema": "quantbt.acceptance.sourceprep.closeout.v1",
+  "status": "PASS_SOURCE_ONLY_PREPARATION_RUNTIME_NOT_RUN",
+  "entry": {
+    "path": ".maturin/q121-16-8/attempt-001/source-prep-01/entry.json",
+    "sha256": "12f8721417cce8fd01a7b170a46b40ccaeaa45954c8b7dfa6c30dc86fff34932"
+  },
+  "source_pins_checked": 899,
+  "pure_tests": 61,
+  "architecture": "PASS",
+  "inputs": [
+    {
+      "path": ".maturin/q121-16-8/attempt-001/source-prep-01/telemetry-contract.json",
+      "sha256": "1893556a761ea0bcc08c5f3a6ecd9e825fc201a3b2ffb077ec853eadbb23bc53"
+    },
+    {
+      "path": ".maturin/q121-16-8/attempt-001/source-prep-01/pexec-request.json",
+      "sha256": "4ee55292e659ff769f14996f4fcdb30366cb3dc30041547aff70b49041f342ff"
+    },
+    {
+      "path": ".maturin/q121-16-8/attempt-001/source-prep-01/pexec-expected.json",
+      "sha256": "6a5b1d51cce2ab6c8bab731dfc5a1317b1727b73c22cd5e5660ad187115cc133"
+    },
+    {
+      "path": ".maturin/q121-16-8/attempt-001/source-prep-01/installed-roster.json",
+      "sha256": "bd1d0c4eabda63085ee29a1460632a659f8e7d2badb51071ec29db821e8a4dec"
+    }
+  ],
+  "pexec_expected": {
+    "status": "EXPECTED_SOURCE_ONLY",
+    "command_count": 3,
+    "fill_count": 3,
+    "cash_count": 19489,
+    "base_count": 5,
+    "nav_count": 19989,
+    "parent_completion": {
+      "actual_fill_lots": 5,
+      "completed_at_ns": 12,
+      "filled_count": 5,
+      "knowledge": "ActorKnown, not a native financial certificate",
+      "pending_count": 0,
+      "policy_id": 1,
+      "reason": "KNOWN_TARGET_FILLED",
+      "status": "Complete",
+      "target_count": 5,
+      "task_id": 77,
+      "terminal_unfilled_count": 0,
+      "unreleased_count": 0,
+      "working_count": 0
+    }
+  },
+  "installed_roster": {
+    "status": "PREPARED_NOT_EXECUTED",
+    "proposals_total": 24,
+    "financial_invocations_upper": 46,
+    "runtime_authorized": false
+  },
+  "command_receipts": [
+    {
+      "path": ".maturin/q121-16-8/attempt-001/source-prep-01/commands/architecture/receipt.json",
+      "sha256": "c97b668916fd9dfb26351e27751b2f8b6e10931809123fde8d1d71dbd3987e08",
+      "error": null,
+      "exit_code": 0,
+      "new_financial_calls": 0,
+      "new_optimizer_proposals": 0,
+      "peak_owned_rss": 45162496,
+      "seconds": 0.585379456053488,
+      "status": "PASS"
+    },
+    {
+      "path": ".maturin/q121-16-8/attempt-001/source-prep-01/commands/collect/receipt.json",
+      "sha256": "e49287571d9f20f95a859750235cfb139eb1cbf7998d0b5d9ea9ac4d88e2217d",
+      "error": null,
+      "exit_code": 0,
+      "new_financial_calls": 0,
+      "new_optimizer_proposals": 0,
+      "peak_owned_rss": 57331712,
+      "seconds": 0.77554252196569,
+      "status": "PASS"
+    },
+    {
+      "path": ".maturin/q121-16-8/attempt-001/source-prep-01/commands/pure/receipt.json",
+      "sha256": "9e77ebe9416b15f8c259f129a92891c3dcb0c4f5d3c57646663749daaaf7c6db",
+      "error": null,
+      "exit_code": 0,
+      "new_financial_calls": 0,
+      "new_optimizer_proposals": 0,
+      "peak_owned_rss": 57847808,
+      "seconds": 0.9908539230236784,
+      "status": "PASS"
+    }
+  ],
+  "seal_receipt": {
+    "path": ".maturin/q121-16-8/attempt-001/source-prep-01/seal-receipt.json",
+    "sha256": "fe3f0cf89a98e2d4cd1c54c3b8f358756d304f6d5838e836fd9ffa33370b1a23",
+    "new_financial_calls": 0,
+    "seconds": 0.492248967057094,
+    "status": "PASS"
+  },
+  "cleanup": {
+    "path": ".maturin/q121-16-8/attempt-001/source-prep-01/cleanup.json",
+    "sha256": "aa7093d1469a1f5808878959942a2b9f900d5194536879be79b839c11c34b150",
+    "busy": [],
+    "host_pids_checked": 172,
+    "observed_free_delta_bytes": 45056,
+    "protected_files": 17,
+    "removed_allocated_bytes": 45056,
+    "scratch_remaining_bytes": 0,
+    "seconds": 0.2092999470187351,
+    "status": "PASS_CLEANUP_NOT_RUNTIME"
+  },
+  "guarded_command_seconds": 2.3517759010428563,
+  "conservative_metadata_seconds": 45,
+  "command_cleanup_metadata_upper_seconds": 48.053324815118685,
+  "max_measured_owned_rss_bytes": 57847808,
+  "new_financial_calls": 0,
+  "new_optimizer_proposals": 0,
+  "new_native_imports": 0,
+  "new_native_builds": 0,
+  "core_artifacts_current_and_unchanged": true,
+  "public_telemetry_activated": false,
+  "old_timing_gates_changed": false,
+  "original_deadlines_reset": false,
+  "started_utc": "2026-11-13T15:36:09Z",
+  "deadline_utc": "2026-11-13T16:06:09Z",
+  "runtime_grant": "NOT_AUTHORIZED",
+  "whole_guide_pass": false,
+  "goal_complete": false
+}

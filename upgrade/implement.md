@@ -48052,8 +48052,18 @@ independently confirms6,720recorded benchmark proposals and shows why missing
 work counters cannot be inferred from retained lengths. Historical installed
 pair differs by20added/11changed members and all four artifact identities;
 no direct current installed Mode5/CLI/plot certification follows. Original
-N04/N05runtime guards/deadlines remain; a30m/300s/zero-finance source-only
-acceptance-preparation successor is PROPOSED_NOT_AUTHORIZED, not activated.
+N04/N05runtime guards/deadlines remain. The originally proposed30m/300s/
+zero-finance source-only successor was subsequently approved separately;
+[source registration](../docs/upgrades/q121-16/SOURCE_PREPARATION_REGISTRATION.md)
+starts22:36:09Asia-Saigon and ends23:06:09,13November2026. Source contract,
+P-EXEC request/expected trace and exact installed roster preparation now have
+61pure/negative tests and architecturePASS,899source pins/fourinputs sealed;
+host cleanup172PIDs/17files/0busy, scratch0. No public telemetry activation or
+new account/optimizer/build/install/CI. See
+[source report](../docs/upgrades/q121-16/SOURCE_PREPARATION_REPORT.md),
+[telemetry specification](../docs/upgrades/q121-16/ACTUAL_WORK_TELEMETRY_CONTRACT.md)
+and [gated runtime proposal](../docs/upgrades/q121-16/SOURCE_PREPARATION_RUNTIME_PROPOSAL.md),
+which remains PROPOSED_NOT_AUTHORIZED. Historical grants/FAILs remain unchanged.
 **Prepared:**13 November2026, Asia/Saigon, from5516400; preserve the unrelated
 owner plan hunk and every existing phase/report/failed receipt.
 **Purpose:** one explicit approval grants all enumerated in-scope operations,

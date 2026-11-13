@@ -181,3 +181,26 @@ all artifacts, oldFAILs, partial installer bytes and study evidence preserved.
 Current873entry pins reconcile. ExactG01-G03, joint APF coordinator/numeraire,
 fresh carry/P-EXEC, performance support and broader installed/remote claims stay
 held. No CI/network/push/merge/tag/release/PyPI or implicit further successor.
+
+## Approved Source-Only Acceptance Preparation
+
+Owner approved a distinct30m/300s source-only grant from22:36:09Asia-Saigon,
+13November2026, without resetting old N04/N05/global clocks. Current
+[registration](SOURCE_PREPARATION_REGISTRATION.md),
+[source report](SOURCE_PREPARATION_REPORT.md) and
+[structured receipt](SOURCE_PREPARATION_RESULT.json) record61pure/negative
+tests/architecturePASS,899source pins and four sealed inputs.0native imports,
+accounts/optimizer/build/install/network; public telemetry is not activated.
+
+The one complete synthetic TWAP P-EXEC oracle expects3fills, spend511,
+cash19489/base5/NAV19989/complete parent from source facts; runtimeNOT_RUN.
+The exact installed roster proposes24slots and<=46financial invocations
+across two targets, not new economic research or current artifact execution.
+Old CLI bootstrap/dependency roots and save-first output need qualification
+in a new harness before any finance; frozen N05 tools/artifacts are unchanged.
+Host cleanup172PIDs/17retainedfiles/0busy removes45056allocatedB with same
+observed free delta, scratch0;899source/fourinput hashes rechecked, all old
+FAILs preserved. Source command/cleanup/metadata upper48.053325/300s.
+[New runtime admission](SOURCE_PREPARATION_RUNTIME_PROPOSAL.md) is proposed
+only; actual counters/old timings, G01-G03, joint APF, carry and wider claims
+remain unqualified. No goal-complete/release-ready claim.
