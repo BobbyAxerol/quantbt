@@ -2,7 +2,16 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Pending owner decision - five-stage local overnight package (13 November 2026, Asia/Saigon):**
+**Owner approved - five-stage local overnight package (13 November 2026, Asia/Saigon):**
+[Execution registration](../docs/upgrades/q121-16/NIGHT_REGISTRATION_2026_11_13.md):
+goal launched 15:22:48 Asia/Saigon, ceiling 12h; N01 source/cold PASS, N02..N05 gated.
+[N01 report](../docs/upgrades/q121-16/N01_SOURCE_COLD_REPORT.md): 33 current nodes,
+architecture/host cleanup PASS; two technical successors and both FAILs retained.
+Owner approved N01 wall 20 ->60m, all other caps/global 12h unchanged. Zero
+native/account/build calls so far; next stage still requires fresh admission.
+All enumerated bounded operations/transitions approved; no CI/release.
+The following proposal text records the original planning checkpoint, not a
+second pending approval or a runtime PASS:
 [Full authority/protocol/budgets](../docs/upgrades/q121-16/NIGHT_EXECUTION_PACKAGE_2026_11_13.md)
 and [N01..N05 detailed stages](#q121-night-package) are proposed for one approval.
 After approval, named preparation/tests/native cases/APF/performance/local
@@ -48004,7 +48013,10 @@ approved calibration/performance change; retain explicit model/profile versions.
 <a id="q121-night-package"></a>
 ### Q121 Overnight Package - Five Local Execution Stages
 
-**Status:** PROPOSED_WAITING_OWNER_APPROVAL / NO_GOAL_STARTED / NO_RUNTIME_STARTED.
+**Status:** OWNER_APPROVED / GOAL_ACTIVE / N01_SOURCE_COLD_PASS / N02_GATED; see
+[execution registration](../docs/upgrades/q121-16/NIGHT_REGISTRATION_2026_11_13.md).
+The original proposed authority/budgets below are now activated prospectively;
+historical verification/receipts remain unchanged.
 **Prepared:**13 November2026, Asia/Saigon, from5516400; preserve the unrelated
 owner plan hunk and every existing phase/report/failed receipt.
 **Purpose:** one explicit approval grants all enumerated in-scope operations,
@@ -48080,7 +48092,10 @@ not executable source/native conformance. See the linked planning closeout.
 <a id="q121-night-n01"></a>
 #### Phase Q121-N01 - Source Proof Binding, Cold Packets And Durable Admission
 
-**Status:** PROPOSED_NOT_STARTED / INCLUDED_IN_SINGLE_PACKAGE_APPROVAL_ONLY.
+**Status:** SOURCE_COLD_PASS / NO_NATIVE_CALLS; see
+[N01 source/cold report](../docs/upgrades/q121-16/N01_SOURCE_COLD_REPORT.md).
+The original20m wall was prospectively amended to60m; source/new retained/
+scientific/output caps and the global12h goal remain unchanged.
 **Goal:** make the reviewed128-byte reason/source premise executable for seven
 exact requests, complete missing packet prerequisites and seal a safe runner.
 **Entry / Dependencies:** approved package,5516400 or reconciled successor;
@@ -48131,7 +48146,7 @@ preserve all original receipts and unrelated owner hunk, no push/remote action.
 <a id="q121-night-n02"></a>
 #### Phase Q121-N02 - Combined Native Conformance And Bounded 16.5 Disposition
 
-**Status:** PROPOSED_NOT_STARTED / WAIT_N01_PASS_AND_PACKAGE_APPROVAL.
+**Status:** OWNER_APPROVED_NOT_STARTED / N01_PASS / FRESH_NATIVE_ADMISSION_REQUIRED.
 **Goal:** qualify actual public combined outputs/accounting on the exact wheel
 and reconcile16.5 coverage without pretending missing ingress is supported.
 **Entry / Dependencies:** N01 source/cold/writer PASS, seven sealed requests,

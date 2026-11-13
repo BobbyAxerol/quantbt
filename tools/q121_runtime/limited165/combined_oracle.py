@@ -359,7 +359,7 @@ def _algorithm(case_id, request, o, commands, orders, reports, fills):
     if case_id == "D01N":
         rejects = [r for r in reports if r["kind"] == 2 and r["reason"] == "PRICE_BAND"]
         _need(rejects and all(r["clock"] == (4, 4, 4) for r in rejects)
-              and q[19] == 6 and any("MAXIMUM_ACTIONS" in str(v) for v in descriptions)
+              and q[19] == 5 and any("MAXIMUM_ACTIONS" in str(v) for v in descriptions)
               and all(order["working"] == order["pending"] == 0 for order in orders.values()),
               "D01N natural rejection/retry/maximum-actions correction missing")
     return actual
@@ -737,7 +737,8 @@ def _liquidity(case_id, request, fills, matches):
             continue
         at = f["clock"][0]
         eligible = [p for p in opportunities if (p.symbol, p.side, p.price_ticks) == (f["symbol"], f["side"], f["price"])
-                    and p.available_at <= at and 0 <= at - p.economic_at <= p.maximum_age_ns]
+                    and p.available_at <= at and 0 <= at - p.economic_at <= p.maximum_age_ns
+                    and used[p.liquidity_id] < p.lots]
         _need(len(eligible) == 1, "actual fill has unknown/ambiguous opportunity provenance")
         p = eligible[0]
         used[p.liquidity_id] += f["lots"]

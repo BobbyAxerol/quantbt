@@ -19,7 +19,13 @@ CONTEXT = os.environ.get("Q121165_ACTUAL_CONTEXT", "original")
 if CONTEXT == "original":
     SUCCESSOR, LANE_NAME = None, "actual-output-source-01"
 else:
-    if CONTEXT == "g-bounds-qualification-01":
+    if CONTEXT == "night-n01-03":
+        from . import night165_final_context as SUCCESSOR
+    elif CONTEXT == "night-n01-02":
+        from . import night165_successor_context as SUCCESSOR
+    elif CONTEXT == "night-n01-01":
+        from . import night165_context as SUCCESSOR
+    elif CONTEXT == "g-bounds-qualification-01":
         from . import bound165_qualification_context as SUCCESSOR
     elif CONTEXT == "g-bounds-diagnostic-01":
         from . import bound165_diagnostic_context as SUCCESSOR
