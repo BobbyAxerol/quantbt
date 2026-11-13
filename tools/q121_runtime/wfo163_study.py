@@ -70,10 +70,13 @@ def make_endpoint(recipe, mode, facts, *, preserve_undefined_oos=False):
     return QuantBTEndpoint(replace(base.config, walkforward_config=wf))
 
 
-def output_path(output):
+def output_path(output, *, custody_root=None):
     output = Path(output)
+    parent = LANE if custody_root is None else Path(custody_root)
+    if not parent.is_absolute() or parent != parent.resolve() or parent.is_symlink():
+        raise ValueError("canonical explicit custody root required")
     if (not output.is_absolute() or output != output.resolve() or output.is_symlink()
-            or output.exists() or output.parent != LANE):
+            or output.exists() or output.parent != parent):
         raise ValueError("output must be a canonical new direct subdirectory under LANE")
     return output
 
@@ -109,10 +112,10 @@ def replay(recipe, endpoint, frame, payload, label, archive, facts, output):
         account_policy="ONE_ORIGINAL_ENGINE_ACCOUNT_NOT_DIAGNOSTIC_NAV_CONCAT")
 
 
-def run(recipe, mode, output, *, preserve_undefined_oos=False):
+def run(recipe, mode, output, *, preserve_undefined_oos=False, custody_root=None):
     if recipe not in {"ta", "carry"} or mode not in {"mode4", "mode5"}:
         raise ValueError("registered recipe/mode required")
-    output = output_path(output)
+    output = output_path(output, custody_root=custody_root)
     output.mkdir()
     archive = StudyEvidenceArchive(output/"evidence", maximum_bytes=128*1024**2, codec="xz")
     started = perf_counter()

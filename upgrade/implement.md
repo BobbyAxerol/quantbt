@@ -18,9 +18,16 @@ four real 365-day account panels pass frame/folder/resolver/CLI and independent
 returns; 164 cold/eight projection/eight artist tests PASS (prior work reused).
 Owner-approved third cold successor qualifies eight APF visual requests/12 new
 Figures/PNG/SVG/PDF; old FAILs kept. Joint replay HOLD for coordinator/FX;
-host cleanup PASS/scratch0, no new finance. Global technical successors6/6 used
-including N04 import recovery; no automatic successor remains. N04 performance
+host cleanup PASS/scratch0, no new finance. Global technical successors7/6 used
+with explicit owner N04 exception; no automatic successor remains. N04 performance
 qualification continues; no CI/release.
+**N04 current:** [controls/progress](../docs/upgrades/q121-16/N04_PROGRESS_AND_HOLD.md),
+[encoder ablation](../docs/upgrades/q121-16/N04_ENCODER_ABLATION_REPORT.md):11
+controls retained;405nodes qualified139reused+266fresh,3APF-source tests and
+architecture PASS. Encoder byte stream/full native/measurement parity PASS;
+kernel1.47x descriptive, not whole-study speedup. Fresh P-TA28x128 running;
+fresh carry HOLD forecast>remaining stage. Public timing/APF/final artifacts
+remain pending. All prior FAILs/costs remain; no automatic successor.
 All enumerated bounded operations/transitions approved; no CI/release.
 The following proposal text records the original planning checkpoint, not a
 second pending approval or a runtime PASS:
@@ -48276,7 +48283,12 @@ layout/example commits, preserve science/contracts/raw engine results.
 <a id="q121-night-n04"></a>
 #### Phase Q121-N04 - Matched Performance, Mature WFO And Resource Closure
 
-**Status:** PROPOSED_NOT_STARTED / WAIT_MATCHED_CONTRACTS_AND_PACKAGE_APPROVAL.
+**Status:** IN_PROGRESS_SOURCE_AND_FIXED_ACCOUNT_PARITY_PASS; fresh P-TA
+study admitted/running, carry forecast HOLD.405source nodes139reused+266fresh,
+three APF-source nodes/architecture PASS;11controls complete. Explicit second
+N04 successor takes global use7/6 with owner exception; old FAILs/costs kept.
+See [progress](../docs/upgrades/q121-16/N04_PROGRESS_AND_HOLD.md) and
+[ablation](../docs/upgrades/q121-16/N04_ENCODER_ABLATION_REPORT.md).
 **Goal:** measure current end-to-end costs, address at most two proven hotspots
 without changing economics and qualify the meaningful mature-WFO workload scope.
 **Entry / Dependencies:** relevant N01..N03 correctness; frozen entry/core/
