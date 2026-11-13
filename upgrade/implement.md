@@ -46474,18 +46474,16 @@ admission precedes finance; no full-phase PASS or16.5/CI/publication activation.
 <a id="q121-16-5"></a>
 #### Phase Q121-16.5 - Observed Liquidity, Parent/Package Coverage And Calibratable Costs
 
-**Current Status:** REASON_SOURCE_REVIEW_COMPLETE / EXECUTABLE_PROOF_BINDING_PENDING /
-NATIVE_ADMISSION_PROPOSED_NOT_AUTHORIZED /
-REGULAR_FILE_SUCCESSOR_PASS / PURE_TARGET_311_PASS /
-FRESH_1_PASS_REVIEWED_REUSE_310 / ARCHITECTURE_PASS / CLEANUP_PASS /
-SYNTHETIC_D04_WHOLE_PACKET_PASS /
-SEVEN_DECLARED_BOUNDS_FIT / DURABLE_CUSTODY_PASS /
-TRANSITIVE_REASON_REVIEW_COMPLETE_CERTIFICATE_BINDING_HELD /
-OTHER_COMPLETE_PACKET_CONFORMANCE_NOT_QUALIFIED / EXACT_FAILURE_TUPLES_HELD /
-COMBINED_OUTPUT_ADMISSION_HELD / NINE_DIRECT_COMBINED_GAPS_OPEN /
-BOUNDED_SOURCE_PILOTS_PASS / OBSERVED_CALIBRATION_UNPROMOTED / PHASE_OPEN.
+**Current Status:** PARTIAL_N01_SOURCE_BINDING_PASS / N02_BOUNDED_NATIVE_PASS /
+SEVEN_TERMINAL_PACKET_AND_COLD_CONTROLS_PASS / ARCHITECTURE_AND_CLEANUP_PASS /
+EXACT_G01_G03_TUPLES_HELD / OBSERVED_CALIBRATION_UNPROMOTED / PHASE_OPEN.
+The approved overnight package qualified source binding and seven current-wheel
+terminal controls; D01N is a labeled variant, not the exact missing tuple.
+See [N02](../docs/upgrades/q121-16/N02_NATIVE_REPORT.md) and the
+[current cross-stage disposition](../docs/upgrades/q121-16/NIGHT_LOCAL_CLOSEOUT.md).
+This does not turn missing ingress/queue/calibration coverage into PASS.
 
-**Current source/admission review journal (12 November 2026, Asia/Saigon):**
+**Historical source/admission review journal (12 November 2026, Asia/Saigon):**
 Owner approves source-proof completion and separate native-admission design,
 not execution. [Registration](../docs/upgrades/q121-16-5/REASON_SOURCE_REVIEW_REGISTRATION.md),
 [review](../docs/upgrades/q121-16-5/REASON_SOURCE_CLOSURE_REVIEW.md),
@@ -48039,8 +48037,13 @@ approved calibration/performance change; retain explicit model/profile versions.
 <a id="q121-night-package"></a>
 ### Q121 Overnight Package - Five Local Execution Stages
 
-**Status:** OWNER_APPROVED / GOAL_ACTIVE / N01_SOURCE_COLD_PASS / N02_BOUNDED_PASS; see
-[execution registration](../docs/upgrades/q121-16/NIGHT_REGISTRATION_2026_11_13.md).
+**Status:** LOCAL_EXECUTION_ROUND_RECONCILED_WITH_MANDATORY_HOLDS;
+N01/N02 scoped PASS, N03 partial joint replay, N04 measurements complete with
+mixed gates and unadmitted work, N05 bounded exact local artifacts PASS.
+No whole-guide/release-ready or goal-achieved claim. See
+[current Markdown handoff](../docs/upgrades/q121-16/NIGHT_LOCAL_CLOSEOUT.md),
+[26-obligation JSON](../docs/upgrades/q121-16/NIGHT_LOCAL_CLOSEOUT_RESULT.json)
+and [original registration](../docs/upgrades/q121-16/NIGHT_REGISTRATION_2026_11_13.md).
 The original proposed authority/budgets below are now activated prospectively;
 historical verification/receipts remain unchanged.
 **Prepared:**13 November2026, Asia/Saigon, from5516400; preserve the unrelated
@@ -48290,18 +48293,22 @@ layout/example commits, preserve science/contracts/raw engine results.
 <a id="q121-night-n04"></a>
 #### Phase Q121-N04 - Matched Performance, Mature WFO And Resource Closure
 
-**Status:** IN_PROGRESS_SOURCE_AND_FIXED_ACCOUNT_PARITY_PASS; fresh P-TA
-study COMPLETED28x128, carry forecast HOLD.11controls remain complete.
-Receipt-key/cache-inventory successors qualified; a later isolation failure
-stopped before account/sample because the interpreter dependency root was
-scrubbed. The owner-approved
-[finite harness recovery](../docs/upgrades/q121-16/HARNESS_RECOVERY_PACKAGE_2026_11_13.md)
-now has source/architecture/entry PASS;48/51 zero-account startup checks
-completed, then an inventory race on a transient Matplotlib lock stopped the
-lane before any sample. The separately approved
-[scratch-inventory recovery](../docs/upgrades/q121-16/SCRATCH_INVENTORY_RECOVERY_2026_11_13.md)
-reuses those48 and qualifies only the three missing plot startups before timing.
-All old FAILs/costs remain; no completed study/control is reopened.
+**Status:** ALL_17_TIMING_AND_FOUR_APF_CELLS_COMPLETE / PERFORMANCE_PARTIAL /
+HOST_CLEANUP_PASS. Fresh P-TA28x128 and11fixed controls complete; fresh carry
+forecast HOLD and full P-EXEC NOT_REGISTERED/NOT_RUN. Of34comparisons,6PASS and
+28INCONCLUSIVE; Mode1/B0 latency alone REGRESSION, not hidden by its overall
+counter-support INCONCLUSIVE. All51 startup witnesses qualified; lane010 has
+160source nodes/architecture PASS. The approved guard successor keeps receipt
+mapping intact and prevents generic warm rerun only at launch preflight.
+Generic continuation reused69warm/7cold and ran8missing cold with one explicitly
+approved unknown replacement; zero new warm calls.1,428successful public calls
+plus one retained interrupted attempt;6,720benchmark proposals separately from
+3,584P-TA study attempts.873current entry pins match. All9command FAILs/costs
+remain; no runtime worker or production economics changed during recovery.
+See [final performance report](../docs/upgrades/q121-16/N04_FINAL_PERFORMANCE_REPORT.md)
+and [guard approval](../docs/upgrades/q121-16/N04_CONTINUATION_LAUNCH_GUARD_SUCCESSOR.md).
+Host cleanup171PIDs/7,621protectedfiles/0busy, scratch0; actual free delta
+113,311,744B, evidence/artifacts preserved. No blanket performance PASS.
 Beyond the two named N04/N05 successors, at most two cumulative source-only
 schema/origin recoveries may be sealed before finance (now2/2 used by N05
 custody and exact-attempt origin). Race/installer/host exceptions were approved
@@ -48390,6 +48397,9 @@ The [26-obligation checkpoint](../docs/upgrades/q121-16/NIGHT_REQUIREMENTS_CHECK
 reconciles96WP/310IDs, nine historical manifest references, seven N02 packet
 chains,32visual exports and82compressed study chunks without new execution;
 this is custody/coverage evidence, not final artifact or goal completion.
+The [current cross-stage handoff](../docs/upgrades/q121-16/NIGHT_LOCAL_CLOSEOUT.md)
+and [updated obligation dispositions](../docs/upgrades/q121-16/NIGHT_LOCAL_CLOSEOUT_RESULT.json)
+supersede only current-status summaries, not those historical receipts.
 **Goal:** qualify the exact final accepted local source on wheel/sdist/native
 consumers, preserve limits/privacy and present an honest release-review handoff.
 **Entry / Dependencies:** relevant N01..N04 correctness/contract gates closed;
@@ -48503,9 +48513,11 @@ retain versioned metric contracts and original scientific receipts.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
-**Status:** PARTIAL_N04_EXECUTION; exact encoder/fixed-account parity and
-fresh P-TA28x128 PASS. Carry forecast and pre-launch timing wrapper HELD;
-see [current checkpoint](../docs/upgrades/q121-16/N04_STUDY_AND_TIMING_CHECKPOINT.md).
+**Status:** PARTIAL_N04_QUALIFICATION;17public cells/fourAPF cells measured,
+6/34comparisonPASS and28INCONCLUSIVE, with Mode1/B0 latency regression retained.
+Exact encoder/fixed-account parity and fresh P-TA28x128 complete; carry forecast,
+P-EXEC and broader performance claims remain held. Host cleanupPASS/scratch0.
+See [current report](../docs/upgrades/q121-16/N04_FINAL_PERFORMANCE_REPORT.md).
 **Goal:** resolve current measurable performance risks with actual work,
 correctness-first optimization and sufficient full-study evidence.
 **Entry / Dependencies:**16.1..16.6 final relevant code/contracts qualified;
@@ -48557,9 +48569,13 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
-**Status:** LOCAL_N05_PREPARATION_PARTIAL;261pure/architecture/provenancePASS,
-offline backend preparation FAIL_RETAINED,0final artifacts/installedaccounts.
-Remote/publication remain separately unauthorized; no release-ready claim.
+**Status:** N05_EXACT_LOCAL_ARTIFACTS_AND_SIX_CONSUMERS_PASS_WITH_COVERAGE_HOLDS;
+onecore producer, byte-identical wheel/sdist-built wheel, unchanged exact native,
+326final regression nodes/architecture and host cleanupPASS. All oldFAILs kept.
+Broader installed/mandatory domain/performance coverage and remote/publication
+remain unqualified/unauthorized; no wholephase/release-ready claim. See
+[artifact report](../docs/upgrades/q121-16/N05_LOCAL_ARTIFACT_REPORT.md) and
+[current handoff](../docs/upgrades/q121-16/NIGHT_LOCAL_CLOSEOUT.md).
 **Goal:** certify the final accepted release scope on exact artifacts after
 follow-up changes, with no stale source certificate or platform overclaim.
 **Entry / Dependencies:**16.1..16.7 relevant gates closed or explicit scoped

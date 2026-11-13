@@ -153,3 +153,31 @@ The310-record/five-manifest join has157directly named current-witness rows and
 153phase/suite-scoped rows. No blanket310PASS, venue calibration, private-alpha
 pilot or full native-currency WFO claim. Final scope acceptance, remote source-lock
 migration/six-cell qualification and publication remain separate owner decisions.
+
+## Overnight Follow-Up, 13 November 2026
+
+Current bounded execution and mandatory holds are reconciled in
+[the final local handoff](NIGHT_LOCAL_CLOSEOUT.md),
+[26-obligation/source/result ledger](NIGHT_LOCAL_CLOSEOUT_RESULT.json),
+[N04 performance report](N04_FINAL_PERFORMANCE_REPORT.md) and
+[N05 exact-artifact report](N05_LOCAL_ARTIFACT_REPORT.md).
+These new reports supersede only current-status summaries, not any preceding
+receipt or historical claim. No whole-guide/310-fresh-PASS/release-ready claim.
+
+The owner-approved launch-guard successor preserves all17receipt mappings,
+blocks generic warm rerun at launch only, and qualifies160source nodes plus
+architecture. All17timing/fourAPF cells now measured.34comparisons yield6PASS/
+28INCONCLUSIVE; Mode1/B0 latency-only REGRESSION remains visible. Generic cold
+recovery reuses69warm/7cold, runs8missing cold with one approved unknown
+replacement; every successful optimizer/account remains retained, not rerun.
+P-TA28x128complete,15actual mature fit/rank origins/425days; negative mean
+fold-Q is not replaced with the better continuous equity/DD outcome.
+
+N05 has one core producer, identical wheel/sdist-built wheel, six installed
+financial controls and326final regression nodes/architecture PASS. Original
+native unchanged; final targets removed after verification. Host cleanup N04
+171PIDs/7621pins and N05 174PIDs/5218pins shows0busy/hash mismatch, scratch0;
+all artifacts, oldFAILs, partial installer bytes and study evidence preserved.
+Current873entry pins reconcile. ExactG01-G03, joint APF coordinator/numeraire,
+fresh carry/P-EXEC, performance support and broader installed/remote claims stay
+held. No CI/network/push/merge/tag/release/PyPI or implicit further successor.
