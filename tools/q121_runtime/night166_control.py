@@ -16,8 +16,8 @@ from .qualify import digest, owned_rss
 
 ROOT = Path(__file__).resolve().parents[2]
 PHASE = ROOT / '.maturin/q121-16-6/attempt-001'
-LANE = PHASE / 'night-n03-03'
-SCRATCH = PHASE / 'scratch/night-n03-03'
+LANE = PHASE / 'night-n03-04'
+SCRATCH = PHASE / 'scratch/night-n03-04'
 DEADLINE = 1794601368  # Overall approved 20:22:48 UTC deadline.
 TESTS = ('tests/tools/test_wfo163_study_archive.py',
          'tests/apf_q12113/test_sources.py', 'tests/apf_q12113/test_content_and_cache.py',
@@ -49,7 +49,8 @@ def source_pins():
               'docs/upgrades/q121-16/N03_ARCHIVE_REGISTRATION.md',
               'docs/upgrades/q121-16/N03_ARCHIVE_SUCCESSOR_01.md',
               'docs/upgrades/q121-16/N03_ARCHIVE_SUCCESSOR_02.md',
-              'docs/upgrades/q121-16/N03_VISUAL_ADMISSION.md']
+              'docs/upgrades/q121-16/N03_VISUAL_ADMISSION.md',
+              'docs/upgrades/q121-16/N03_VISUAL_SUCCESSOR_03.md','tests/tools/test_night166_artists.py']
     names = subprocess.check_output(['git', 'ls-files', '--cached', '--others',
         '--exclude-standard', '-z', '--', *scopes], cwd=ROOT).decode().split('\0')
     return {n:digest(ROOT/n) for n in sorted(set(names)) if n and (ROOT/n).is_file()}
@@ -57,6 +58,10 @@ def source_pins():
 
 def command(action):
     python = [sys.executable, '-B']
+    if action in {'artist-collect','artists'}:
+        args=python+['-m','pytest','-q','-x','tests/tools/test_night166_artists.py','-p','no:cacheprovider']
+        return args+(['--collect-only'] if action=='artist-collect' else
+            ['--basetemp',str(SCRATCH/'artists'),'--junitxml',str(LANE/action/'junit.xml')])
     if action in {'collect','projection-collect'}:
         paths=TESTS if action=='collect' else TESTS[-1:]
         return python+['-m','pytest','--collect-only','-q',*paths]
@@ -123,7 +128,7 @@ def run(action, timeout):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('action',choices=('collect','pure','projection-collect','projection','inspect','apf','visual','architecture'))
+    p.add_argument('action',choices=('collect','pure','projection-collect','projection','artist-collect','artists','inspect','apf','visual','architecture'))
     p.add_argument('--timeout',type=int,default=300)
     a=p.parse_args(); result=run(a.action,a.timeout)
     print(json.dumps(result,sort_keys=True)); return int(result['status']!='PASS')

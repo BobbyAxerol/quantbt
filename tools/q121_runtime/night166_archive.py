@@ -212,9 +212,13 @@ def visual():
     from quantbt.viz.domain_renderer import export_pages
     from matplotlib import rc_context
     from matplotlib.image import imread
+    from .night166_artists import validate_numeric_artists
     jobs=[]
     for name in SOURCES:
-        path=LANE/'apf'/(name+'-evaluation')/'report/report.json'
+        path=LANE.parent/'night-n03-03/apf'/(name+'-evaluation')/'report/report.json'
+        marker=json.loads((path.parent/'COMMITTED').read_bytes())
+        if digest(path)!=marker['report.json']:
+            raise ValueError('N03_COMMITTED_APF_REPORT_HASH_DIFFERS')
         result=APFResult(Record(path.read_text()))
         view=build_domain_view(result,preset='apf')
         alias=build_domain_view(result,preset='account')
@@ -226,8 +230,9 @@ def visual():
                 jobs.append((name,result,view,theme,width,height,len(plan_pages(view,size))))
     forecast=sum(j[-1] for j in jobs)
     save(LANE/'visual/figure-admission.json',dict(logical_requests=8,figure_instances=forecast,
+        previous_uncertified_figures=1,cumulative_figures=forecast+1,
         maximum_figures=24,export_dpi=150,canvas_dpi=100,financial_calls=0))
-    if forecast>24:
+    if forecast+1>24:
         return dict(status='HOLD_FIGURE_BUDGET',forecast=forecast,rendered=0,financial_calls=0)
     rendered=[]
     for name,result,view,theme,width,height,pages in jobs:
@@ -247,8 +252,7 @@ def visual():
                 key=getattr(axis,'quantbt_source_key',None)
                 if axis.lines:
                     panel=next(p for p in view.panels if p.key==key)
-                    for line,source in zip(axis.lines,panel.series,strict=True):
-                        np.testing.assert_array_equal(line.get_ydata(),np.where(source.valid,source.y,np.nan))
+                    validate_numeric_artists(axis,panel)
                 for table in axis.tables:
                     for cell in table.get_celld().values():
                         text=cell.get_text().get_window_extent(renderer); bound=cell.get_window_extent(renderer)

@@ -14,8 +14,8 @@ from .qualify import digest
 
 def cleanup():
     started=time.monotonic()
-    targets=[PHASE/'scratch'/f'night-n03-0{n}' for n in (1,2,3)]
-    destination=PHASE/'night-n03-03/round-cleanup.json'
+    targets=[PHASE/'scratch'/f'night-n03-0{n}' for n in (1,2,3,4)]
+    destination=PHASE/'night-n03-04/round-cleanup.json'
     if destination.exists(): raise ValueError('N03_CLEANUP_NO_RETRY')
     with runtime_owner(ROOT/'.maturin/q121-runtime-owner.lock',phase='night-n03-cleanup',command=[__file__]):
         for path in targets:
@@ -44,7 +44,7 @@ def cleanup():
             removed_allocated_bytes=removed,observed_free_delta_bytes=after-before,
             retained_bytes=sum(allocated(p) for p in PHASE.glob('night-n03-*')),
             scratch_bytes=sum(allocated(p) for p in targets),seconds=time.monotonic()-started,
-            visual='FAIL_RETAINED_WAIT_OWNER_SUCCESSOR',joint_replay='HOLD_COORDINATOR_AND_NUMERAIRE')
+            visual='SEE_PRESERVED_NATIVE_AND_VISUAL_RECEIPTS',joint_replay='HOLD_COORDINATOR_AND_NUMERAIRE')
         save(destination,result)
     return result
 
