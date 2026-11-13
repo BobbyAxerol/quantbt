@@ -1,4 +1,21 @@
-# N04 - Completed P-TA Study And Pre-Launch Timing Hold
+# N04 - Completed P-TA Study And Timing Entry Holds
+
+## Current Entry Checkpoint
+
+Owner-approved receipt-key successor03 (`night-n04-04`) qualified17pure tests
+and architecture, then sealed a fresh arms entry with unchanged financial
+source/native. The first generic-callback benchmark stopped at B0 entry,
+before isolation/fixture/account/sample: `unlisted B2 quantbt member`.
+The full worker error and controller FAIL remain in lane04; guarded1.596789269s
+is charged, not latency evidence. No financial call or timing sample occurred.
+
+Read-only set difference identifies existing Numba `.nbc/.nbi` files inside
+`__pycache__`: arm inventory excludes the directory, whereas the worker's
+membership check excludes only `.pyc/.pyo`. This is a harness inventory mismatch,
+not a discovered accounting defect. A further narrowly scoped recovery was
+requested; it is not implicit in the prior key-mapping approval. All17timing
+and four APF measurement cells remain NOT_RUN. Preserve all old FAILs and27
+historical INCONCLUSIVE results; independent N05 artifact preparation continues.
 
 ## Actual Current Study
 
@@ -52,6 +69,7 @@ but NightStage command keys accept only alphanumeric/hyphen. The complete
 CLI error is `ValueError: NIGHT_REGISTERED_COMMAND_REQUIRED` at
 `night_stage.py:82`; no timing row was produced. Tool wall0.207230s, charge5s
 conservative metadata upper in final ledger. No rerun or source repair follows
-automatically. Exact mapping/key tests/fresh entry require owner exception.
+automatically. Exact mapping/key tests/fresh entry were subsequently approved;
+the separate inventory entry hold above is the current state.
 All17timing/APF cells remain NOT_RUN at this checkpoint, not PASS. The27old
 INCONCLUSIVE results and every historical slower point remain unchanged.

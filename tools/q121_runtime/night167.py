@@ -14,9 +14,10 @@ import zipfile
 from .night_stage import NightStage,ROOT,save
 from .qualify import digest
 
-STAGE=NightStage(4,revision=3,started=1794562680,wall_seconds=21600,command_seconds=21600,
-    retained_mib=224,scratch_mib=4096)
+STAGE=NightStage(4,revision=4,started=1794562680,wall_seconds=21600,command_seconds=21600,
+    retained_mib=224,scratch_mib=4096,successor_grant='N04_RECEIPT_KEY_RECOVERY_20261113')
 LANE,SCRATCH=STAGE.lane,STAGE.scratch
+QUALIFIED_LANE=STAGE.phase/'night-n04-03'
 BASE_LANE=STAGE.phase/'night-n04-02'
 BASE_SCRATCH=STAGE.phase/'scratch/night-n04-02'
 NATIVE=ROOT/'.maturin/q121-16-5/attempt-001'
@@ -30,6 +31,20 @@ B0=(
      '475a7679714f6dca84b1fdd58e2fe137e12c8b976ebf382c7ba5b098028e3bee'))
 CELLS=tuple(f'{recipe}-{scope}-{origin}' for recipe in ('ta','carry')
     for scope,origins in (('is',(0,13,27)),('forward',(0,27))) for origin in origins)
+
+
+def receipt_key(action,cell=None):
+    from .night167_worker import WORKLOADS
+    if action=='benchmark':
+        if cell not in WORKLOADS: raise ValueError('N04_EXPLICIT_WORKLOAD_REQUIRED')
+        return 'benchmark-'+cell.replace('_','-')
+    if action=='apf-benchmark':
+        if cell not in ('B1-384','B1-2048','B2-384','B2-2048'):
+            raise ValueError('N04_EXPLICIT_APF_CELL')
+        return action+'-'+cell
+    if action not in ('measurement-preflight','measurement-architecture','refresh-arms') or cell is not None:
+        raise ValueError('N04_SUCCESSOR_MEASUREMENT_ONLY')
+    return action
 
 
 def extract(path,expected,target):
@@ -197,7 +212,10 @@ def main():
     p.add_argument('--timeout',type=int,default=300)
     a=p.parse_args()
     if a.action=='worker':
+        if a.worker_action!='refresh-arms': raise ValueError('N04_SUCCESSOR_NO_NEW_STUDY_OR_CONTROL')
         print(json.dumps(worker(a.worker_action,a.cell),sort_keys=True,default=str)); return 0
+    if a.action not in ('measurement-preflight','measurement-architecture','refresh-arms','benchmark','apf-benchmark'):
+        raise ValueError('N04_SUCCESSOR_MEASUREMENT_ONLY')
     dependencies={'stage':('collect','pure','architecture'), 'identity':('perftests','perfarchitecture'),
                   'control':('identity',), 'study':('identity',),
                   'hash-benchmark':('perftests','perfarchitecture','identity'),
@@ -207,7 +225,8 @@ def main():
     if a.action=='control' and a.cell=='carry-is-0-opt1':
         dependencies['control']+=('hash-benchmark',)
     for required in dependencies.get(a.action,()):
-        path=LANE/'commands'/required/'receipt.json'
+        reference=QUALIFIED_LANE if required in ('control-carry-is-0-opt1','forecast') else LANE
+        path=reference/'commands'/required/'receipt.json'
         if not path.is_file() or json.loads(path.read_bytes())['status']!='PASS':
             raise ValueError('N04_DEPENDENCY_GATE_'+required)
     if a.action in ('pure','collect','perfcollect','perftests'):
@@ -225,7 +244,8 @@ def main():
     elif a.action in ('architecture','perfarchitecture','measurement-architecture'): cmd=[sys.executable,'-B','tools/check_module_architecture.py']
     elif a.action=='measurement-preflight':
         cmd=[sys.executable,'-B','-m','pytest','-q','-x','-p','no:cacheprovider',
-            'tests/tools/test_night167_apf.py','--basetemp',str(SCRATCH/'measurement'),
+            'tests/tools/test_night167_apf.py','tests/tools/test_night167_custody.py',
+            '--basetemp',str(SCRATCH/'measurement'),
             '--junitxml',str(LANE/'measurement-junit.xml')]
     elif a.action=='benchmark':
         from .night167_worker import WORKLOADS
@@ -242,7 +262,7 @@ def main():
         cmd=[sys.executable,'-B','-m','tools.q121_runtime.night167','worker','--worker-action',a.action]
         if a.cell: cmd+=['--cell',a.cell]
     env={'PYTHONPATH':str(TARGET)+':'+str(ROOT/'src')+':'+str(ROOT)} if a.action not in ('stage','collect','pure','architecture','perfcollect','perftests','perfarchitecture') else None
-    name=a.action+('-'+a.cell if a.cell else '')
+    name=receipt_key(a.action,a.cell)
     result=STAGE.run(name,cmd,timeout=a.timeout,extra_env=env)
     print(json.dumps(result,sort_keys=True)); return int(result['status']!='PASS')
 

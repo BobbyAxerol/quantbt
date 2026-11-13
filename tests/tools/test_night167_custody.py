@@ -25,3 +25,37 @@ def test_custody_refuses_symlink_or_cross_root(tmp_path):
         output_path(first/'new',custody_root=second)
     with pytest.raises(ValueError,match='custody root'):
         output_path(Path('relative')/'new',custody_root=Path('relative'))
+
+
+def test_benchmark_receipt_keys_are_safe_unique_and_keep_workload_identity():
+    from tools.q121_runtime.night167 import receipt_key
+    from tools.q121_runtime.night167_worker import WORKLOADS
+    names=[receipt_key('benchmark',cell) for cell in WORKLOADS]
+    assert len(names)==len(set(names))==17
+    assert all(name.replace('-','').isalnum() for name in names)
+    assert receipt_key('benchmark','generic_callback')=='benchmark-generic-callback'
+    assert 'generic_callback' in WORKLOADS
+
+
+@pytest.mark.parametrize('cell',['../generic_callback','generic-callback','generic_callback/','',None])
+def test_receipt_mapping_rejects_unregistered_workload(cell):
+    from tools.q121_runtime.night167 import receipt_key
+    with pytest.raises(ValueError,match='EXPLICIT_WORKLOAD'):
+        receipt_key('benchmark',cell)
+
+
+def test_revision_four_requires_exact_stage_and_owner_exception():
+    from tools.q121_runtime.night_stage import NightStage
+    common=dict(started=1794562680,wall_seconds=21600,command_seconds=21600,
+        retained_mib=224,scratch_mib=4096,revision=4)
+    with pytest.raises(ValueError,match='exact owner exception'): NightStage(4,**common)
+    with pytest.raises(ValueError,match='exact owner exception'):
+        NightStage(5,**common,successor_grant='N04_RECEIPT_KEY_RECOVERY_20261113')
+    stage=NightStage(4,**common,successor_grant='N04_RECEIPT_KEY_RECOVERY_20261113')
+    assert stage.deadline==1794584280
+
+
+@pytest.mark.parametrize('action',['study','control','stage','forecast','hash-benchmark'])
+def test_receipt_successor_cannot_repeat_completed_scientific_work(action):
+    from tools.q121_runtime.night167 import receipt_key
+    with pytest.raises(ValueError,match='MEASUREMENT_ONLY'): receipt_key(action)

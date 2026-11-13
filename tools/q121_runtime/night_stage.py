@@ -21,11 +21,15 @@ def save(path,value):
 
 
 class NightStage:
-    def __init__(self,number,*,started,wall_seconds,command_seconds,retained_mib,scratch_mib,revision=1):
+    def __init__(self,number,*,started,wall_seconds,command_seconds,retained_mib,scratch_mib,revision=1,
+                 successor_grant=None):
         if number not in (4,5): raise ValueError('registered N04/N05 only')
         self.number=number
         self.phase=ROOT/f'.maturin/q121-16-{number+3}/attempt-001'
-        if revision not in (1,2,3): raise ValueError('at most two registered technical successors')
+        exception=(number==4 and revision==4
+            and successor_grant=='N04_RECEIPT_KEY_RECOVERY_20261113')
+        if revision not in (1,2,3) and not exception:
+            raise ValueError('at most two registered technical successors without exact owner exception')
         self.lane=self.phase/f'night-n0{number}-0{revision}'
         self.scratch=self.phase/f'scratch/night-n0{number}-0{revision}'
         self.deadline=min(OVERALL_DEADLINE,started+wall_seconds)
@@ -62,6 +66,7 @@ class NightStage:
         tools += ['benchmarks/run_options_engine.py','docs/upgrades/q121-16/N04_IMPORT_SUCCESSOR_01.md',
                   'docs/upgrades/q121-16/N04_HASH_OPTIMIZATION_REGISTRATION.md']
         tools += ['docs/upgrades/q121-16/N04_NAMESPACE_SUCCESSOR_02.md']
+        tools += ['docs/upgrades/q121-16/N04_RECEIPT_KEY_SUCCESSOR_03.md']
         tools += ['docs/upgrades/q121-14/public_example.py']
         if self.number==5:
             tools += [str(p.relative_to(ROOT)) for p in (ROOT/'tools/q121_runtime').glob('night168*.py')]
