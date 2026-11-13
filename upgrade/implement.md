@@ -48129,6 +48129,16 @@ seal-status mismatch and omitted oldscratch in guard; actual53112832B scratch
 below512MiB, not enforcementPASS. Narrow controller successor requested;
 both installedrostersNOT_RUN, targetsheld/finalcleanupnotclaimed. No reset,
 production/Rust/accountingchange, build/network/CI/release orwholephasePASS.
+Owner approved the two exact controller fixes:
+[bounded installed closeout](../docs/upgrades/q121-16/RUNTIME_CONTROLLER_REPORT.md).
+935pins/4freshsourcePASS/architecturePASS; wheel/sdist identities and unused
+installed Mode4/5/winner/donor/report/APF/CLI/plot rostersPASS.24proposals/
+44financial invocations plus earlierP-EXEC1=45/47, no P-EXEC rerun. Both financial
+digests match, utilityerror0/APF<=1.12e-16; synthetic mechanics not new economics.
+Host cleanup176PIDs/433files/0busy,53620736allocatedB removed/observedfree
++53624832B/scratch0; all artifacts/outputs/oldFAILs retained. Scoped recovery
+closed before18:19:09UTC, not whole-guide/night/releasePASS. Static-prooffalse,
+broaderHOLDs unchanged; no production/Rust/accounting/defaultchange orCI/release.
 **Prepared:**13 November2026, Asia/Saigon, from5516400; preserve the unrelated
 owner plan hunk and every existing phase/report/failed receipt.
 **Purpose:** one explicit approval grants all enumerated in-scope operations,

@@ -35,6 +35,10 @@ def prior_cost():
 
 def resources(*, opening=False):
     result = original_resources(opening=opening)
+    previous = [a.PHASE / "scratch" / name for name in ("runtime-actual-03", "runtime-actual-04")]
+    result["predecessor_scratch_bytes"] = sum(d.scratch_allocated(p) for p in previous if p != d.SCRATCH)
+    result["scratch_bytes"] += result["predecessor_scratch_bytes"]
+    d.p.require(result["scratch_bytes"] <= 512 * 1024**2, "COLD_COMBINED_SCRATCH")
     extra = d.scratch_allocated(PREP)
     result["combined_successor_retained_bytes"] += extra
     d.p.require(result["combined_successor_retained_bytes"] <= 64 * 1024**2, "COLD_COMBINED_RETENTION")
@@ -68,11 +72,12 @@ def seal():
     old = json.loads((OLD / "entry.json").read_bytes())
     pins = dict(saved["prior_pins"])
     pins.update({n: d.p.digest(a.ROOT / n) for n in (CHANGED, *NEW)})
-    payload = dict(old, pins=pins, status="SEALED_COLD_RECOVERY_NOT_EXECUTED",
+    payload = dict(old, pins=pins, status="SEALED_NOT_EXECUTED", recovery="APPROVED_SAVED_PACKET_COLD",
         predecessor_files=saved["predecessor_files"], resources=resources(),
         reused_gates="24_SOURCE_PASS_PLUS_58_DEPENDENCY_VALID_PASS; NEW_COLD_TESTS_REQUIRED",
         used_financial_invocations=1, used_proposals=0,
         cleanup_inventory=[str(d.SCRATCH), str(OLD.parent / "scratch/runtime-actual-03"),
+                           str(OLD.parent / "scratch/runtime-actual-04"),
                            str(d.EXTERNAL / "wheel"), str(d.EXTERNAL / "sdist")])
     d.LANE.mkdir(); d.SCRATCH.mkdir()
     for name in ("home", "tmp", "cache"):

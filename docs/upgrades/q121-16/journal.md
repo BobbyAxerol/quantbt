@@ -344,3 +344,21 @@ before identity/consumer launch. Actual combined scratch53112832B is below
 512MiB, but enforcement must be fixed. Both installed rostersNOT_RUN; reviewer
 closed. A narrow controller successor was requested, not assumed. Registered
 targets/scratch remain held for that decision; final cleanup not yet claimed.
+
+## Approved Controller Successor And Installed Closeout
+
+Owner approved the two exact controller fixes and gated unused consumers;
+same18:19:09UTC/900s grant. [Report](RUNTIME_CONTROLLER_REPORT.md):935pins,
+4freshsourcePASS/architecturePASS, both identities and both installed rosters
+PASS. Original29PASS/coldPASS/FAIL/entry retained, no P-EXEC/account retry.
+Each target12proposals/22financial invocations/48figures/38exports; combined
+24proposals/44invocations plus earlierP-EXEC1=45/47. Whole financial digests
+match; utility error0/APF error<=1.12e-16. Not independent OOS/economic proof.
+
+Seven commands120.114547732s+prior38.447881680s+cleanup0.738004791s charged,
+metadata/wall separate. Host176PIDs/433currentfiles/0busy;53620736allocatedB
+removed, observedfree+53624832B, all registered scratch0. Exact artifacts,
+outputs and oldPASS/FAIL retained. Consumers require fresh installation after
+removal. This finite recovery is closed locally, not whole-guide/night/release
+acceptance; broaderHOLDs and static-proof=false remain. No production/Rust/
+accounting/recipe/default change or build/network/CI/push/release.
