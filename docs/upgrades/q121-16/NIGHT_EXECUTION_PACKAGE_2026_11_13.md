@@ -13,7 +13,11 @@ N03 cold successor; N04 namespace successor beyond the original global6; and
 the latest narrow N04 receipt-key/N05 offline-origin preparation successors.
 These are explicit exceptions, not a claim the original successor cap passed.
 N04 deadline15:38UTC, N05deadline13:27UTC and all other original caps remain.
-Further N04 cache-inventory recovery is still awaiting its own disposition.
+Owner subsequently approved the two requested recoveries: N04cache-inventory
+and N05own-metadata selection, each one fresh successor with the same caps.
+See [N04registration](N04_CACHE_INVENTORY_SUCCESSOR_04.md) and
+[N05registration](N05_METADATA_RECORD_SUCCESSOR_02.md). Total prospective
+successors11including explicit exceptions; no automatic further retry.
 The owner requested one approval covering the enumerated work rather than
 another approval for each in-scope preparation, test, cleanup or transition.
 

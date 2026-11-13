@@ -226,30 +226,39 @@ def test_unselected_arm_files_are_also_hashed(tmp_path):
         funcs.verify_entry(session)
 
 
-def test_entry_rejects_unlisted_members_before_any_import(tmp_path):
+@pytest.mark.parametrize("member", ["unlisted.py", "unlisted.nbc", "unlisted.nbi",
+                                    "__pycache__-other/unlisted.nbc",
+                                    "__pycache__-other/unlisted.nbi"])
+def test_entry_rejects_unlisted_members_before_any_import(tmp_path, member):
     funcs, path, entry, _ = entry_fixture(tmp_path)
-    extra = Path(entry["arms"]["B1"]["core_root"]) / "quantbt" / "unlisted.py"
+    extra = Path(entry["arms"]["B1"]["core_root"]) / "quantbt" / member
+    extra.parent.mkdir(exist_ok=True)
     extra.write_bytes(b"must not execute")
     with pytest.raises(ValueError, match="unlisted"):
         funcs.load_entry(str(path), "B1", "generic_callback")
 
 
-def test_entry_ignores_only_bytecode_and_still_rejects_unknown_sources(tmp_path):
+@pytest.mark.parametrize("unlisted", ["unlisted.py", "unlisted.so", "unlisted.unknown"])
+def test_entry_ignores_cache_artifacts_but_rejects_unknown_members(tmp_path, unlisted):
     funcs, path, entry, _ = entry_fixture(tmp_path)
     package = Path(entry["arms"]["B1"]["core_root"]) / "quantbt"
     cache = package / "__pycache__"
     cache.mkdir()
-    for member in (cache / "__init__.poison.pyc", cache / "old.pyo", package / "legacy.pyc"):
+    for member in (cache / "__init__.poison.pyc", cache / "old.pyo", package / "legacy.pyc",
+                   cache / "kernel.nbc", cache / "kernel.nbi"):
         member.write_bytes(b"untrusted cache")
     session = funcs.load_entry(str(path), "B1", "generic_callback")
     funcs.verify_entry(session)
-    (cache / "unlisted.py").write_bytes(b"must not execute")
+    (cache / unlisted).write_bytes(b"must not execute")
     with pytest.raises(ValueError, match="unlisted"):
         funcs.verify_entry(session)
+    with pytest.raises(ValueError, match="unlisted"):
+        funcs.load_entry(str(path), "B1", "generic_callback")
 
 
 @pytest.mark.parametrize("member", ["alias.pyc", "alias.pyo", "__pycache__",
-                                    "__pycache__/alias.pyc"])
+                                    "__pycache__/alias.pyc", "__pycache__/alias.nbc",
+                                    "__pycache__/alias.nbi"])
 def test_entry_rejects_symlinks_even_in_ignored_cache_paths(tmp_path, member):
     funcs, path, entry, harness = entry_fixture(tmp_path)
     alias = Path(entry["arms"]["B1"]["core_root"]) / "quantbt" / member

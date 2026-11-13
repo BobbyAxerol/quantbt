@@ -15,12 +15,13 @@ class ArtifactStage(NightStage):
         pins.update(source_inventory()[3])
         paths=[ROOT/'docs/upgrades/q121-16/N05_LOCAL_ARTIFACT_REGISTRATION.md',
                ROOT/'docs/upgrades/q121-16/N05_OFFLINE_ORIGIN_SUCCESSOR_01.md',
+               ROOT/'docs/upgrades/q121-16/N05_METADATA_RECORD_SUCCESSOR_02.md',
                ROOT/'tests/tools/test_night168_package.py']
         pins.update({str(p.relative_to(ROOT)):digest(p) for p in paths})
         return pins
 
 
-STAGE=ArtifactStage(5,revision=2,started=1794565620,wall_seconds=10800,command_seconds=10800,
+STAGE=ArtifactStage(5,revision=3,started=1794565620,wall_seconds=10800,command_seconds=10800,
     retained_mib=128,scratch_mib=4096)
 LANE,SCRATCH=STAGE.lane,STAGE.scratch
 N04=ROOT/'.maturin/q121-16-7/attempt-001/night-n04-03'

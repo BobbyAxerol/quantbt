@@ -14,8 +14,8 @@ import zipfile
 from .night_stage import NightStage,ROOT,save
 from .qualify import digest
 
-STAGE=NightStage(4,revision=4,started=1794562680,wall_seconds=21600,command_seconds=21600,
-    retained_mib=224,scratch_mib=4096,successor_grant='N04_RECEIPT_KEY_RECOVERY_20261113')
+STAGE=NightStage(4,revision=5,started=1794562680,wall_seconds=21600,command_seconds=21600,
+    retained_mib=224,scratch_mib=4096,successor_grant='N04_NUMBA_INVENTORY_RECOVERY_20261113')
 LANE,SCRATCH=STAGE.lane,STAGE.scratch
 QUALIFIED_LANE=STAGE.phase/'night-n04-03'
 BASE_LANE=STAGE.phase/'night-n04-02'
@@ -245,6 +245,7 @@ def main():
     elif a.action=='measurement-preflight':
         cmd=[sys.executable,'-B','-m','pytest','-q','-x','-p','no:cacheprovider',
             'tests/tools/test_night167_apf.py','tests/tools/test_night167_custody.py',
+            'tests/tools/test_night167_worker.py',
             '--basetemp',str(SCRATCH/'measurement'),
             '--junitxml',str(LANE/'measurement-junit.xml')]
     elif a.action=='benchmark':

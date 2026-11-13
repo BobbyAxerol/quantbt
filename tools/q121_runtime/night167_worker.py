@@ -104,8 +104,12 @@ def package_members(root):
             raise ValueError(f"symlink package member: {path}")
         if path.is_file():
             # Traverse cache directories too: symlinks and unknown sources still fail.
-            if path.suffix not in {".pyc", ".pyo"}:
-                members.add(str(canonical_path(str(path))))
+            if path.suffix in {".pyc", ".pyo"}:
+                continue
+            if (path.suffix in {".nbc", ".nbi"} and
+                    "__pycache__" in path.relative_to(root).parts[:-1]):
+                continue
+            members.add(str(canonical_path(str(path))))
         elif not path.is_dir():
             raise ValueError(f"nonregular package member: {path}")
     if not members:

@@ -97,6 +97,10 @@ def offline_tools(tmp_path, monkeypatch):
         path.write_text('raise AssertionError("tooling must not be imported")\n', encoding='utf-8')
     infos = {name: tooling_metadata(root, name, package.OFFLINE_TOOLING_VERSIONS[name])
              for name, root in (('setuptools', site), ('wheel', vendor))}
+    # The real setuptools RECORD also owns its nested vendored distributions.
+    own_record = infos['setuptools'] / 'RECORD'
+    own_record.write_text(own_record.read_text(encoding='utf-8')
+        + 'setuptools/_vendor/wheel-0.46.3.dist-info/METADATA,,\n', encoding='utf-8')
     cache = vendor / 'wheel/__pycache__/ignored.pyc'
     cache.parent.mkdir()
     cache.write_bytes(b'not an input')
@@ -203,3 +207,15 @@ def test_offline_tooling_rejects_ambiguous_distributions(offline_tools, name):
                      dirname=f'{name}-duplicate.dist-info')
     with pytest.raises(ValueError, match='missing or ambiguous offline distribution'):
         package.offline_tooling_identity(tools['stage'])
+
+
+@pytest.mark.parametrize('mutation', ('missing_own', 'duplicate_own'))
+def test_own_metadata_record_is_required_exactly_once_despite_vendored_metadata(offline_tools, mutation):
+    path = offline_tools['infos']['setuptools'] / 'RECORD'
+    lines = path.read_text(encoding='utf-8').splitlines(keepends=True)
+    own = 'setuptools-82.0.1.dist-info/METADATA,,\n'
+    assert own in lines and any('_vendor/' in row for row in lines)
+    lines = [row for row in lines if row != own] if mutation == 'missing_own' else [*lines, own]
+    path.write_text(''.join(lines), encoding='utf-8')
+    with pytest.raises(ValueError, match='metadata is missing, foreign or ambiguous'):
+        package.offline_tooling_identity(offline_tools['stage'])

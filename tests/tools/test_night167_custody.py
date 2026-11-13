@@ -55,6 +55,18 @@ def test_revision_four_requires_exact_stage_and_owner_exception():
     assert stage.deadline==1794584280
 
 
+def test_cache_successor_has_exact_owner_exception_and_unchanged_deadline():
+    from tools.q121_runtime.night_stage import NightStage
+    common=dict(started=1794562680,wall_seconds=21600,command_seconds=21600,
+        retained_mib=224,scratch_mib=4096,revision=5)
+    for number,grant in ((4,None),(4,'N04_RECEIPT_KEY_RECOVERY_20261113'),
+                         (5,'N04_NUMBA_INVENTORY_RECOVERY_20261113')):
+        with pytest.raises(ValueError,match='exact owner exception'):
+            NightStage(number,**common,successor_grant=grant)
+    stage=NightStage(4,**common,successor_grant='N04_NUMBA_INVENTORY_RECOVERY_20261113')
+    assert stage.deadline==1794584280 and stage.command_seconds==21600
+
+
 @pytest.mark.parametrize('action',['study','control','stage','forecast','hash-benchmark'])
 def test_receipt_successor_cannot_repeat_completed_scientific_work(action):
     from tools.q121_runtime.night167 import receipt_key

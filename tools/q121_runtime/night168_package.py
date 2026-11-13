@@ -237,9 +237,10 @@ def offline_tooling_identity(stage):
         require(version in parsed[name].specifier, "unsatisfied offline requirement: " + name)
         require(canonical(distribution.locate_file(""), exists=True) == root,
                 "foreign offline distribution origin: " + name)
-        candidates = [p for p in distribution.files or () if str(p).endswith(".dist-info/METADATA")]
         expected = root / (name + "-" + version + ".dist-info") / "METADATA"
-        require(len(candidates) == 1 and str(candidates[0]) == expected.relative_to(root).as_posix(),
+        candidates = [p for p in distribution.files or ()
+                      if str(p) == expected.relative_to(root).as_posix()]
+        require(len(candidates) == 1,
                 "build distribution metadata is missing, foreign or ambiguous: " + name)
         metadata_path = canonical(distribution.locate_file(candidates[0]), exists=True)
         require(metadata_path == expected, "foreign offline metadata origin: " + name)

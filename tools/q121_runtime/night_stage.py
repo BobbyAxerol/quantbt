@@ -26,8 +26,9 @@ class NightStage:
         if number not in (4,5): raise ValueError('registered N04/N05 only')
         self.number=number
         self.phase=ROOT/f'.maturin/q121-16-{number+3}/attempt-001'
-        exception=(number==4 and revision==4
-            and successor_grant=='N04_RECEIPT_KEY_RECOVERY_20261113')
+        exception=(number,revision,successor_grant) in {
+            (4,4,'N04_RECEIPT_KEY_RECOVERY_20261113'),
+            (4,5,'N04_NUMBA_INVENTORY_RECOVERY_20261113')}
         if revision not in (1,2,3) and not exception:
             raise ValueError('at most two registered technical successors without exact owner exception')
         self.lane=self.phase/f'night-n0{number}-0{revision}'
@@ -67,6 +68,7 @@ class NightStage:
                   'docs/upgrades/q121-16/N04_HASH_OPTIMIZATION_REGISTRATION.md']
         tools += ['docs/upgrades/q121-16/N04_NAMESPACE_SUCCESSOR_02.md']
         tools += ['docs/upgrades/q121-16/N04_RECEIPT_KEY_SUCCESSOR_03.md']
+        tools += ['docs/upgrades/q121-16/N04_CACHE_INVENTORY_SUCCESSOR_04.md']
         tools += ['docs/upgrades/q121-14/public_example.py']
         if self.number==5:
             tools += [str(p.relative_to(ROOT)) for p in (ROOT/'tools/q121_runtime').glob('night168*.py')]
