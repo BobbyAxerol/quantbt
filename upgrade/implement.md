@@ -48046,6 +48046,14 @@ No whole-guide/release-ready or goal-achieved claim. See
 and [original registration](../docs/upgrades/q121-16/NIGHT_REGISTRATION_2026_11_13.md).
 The original proposed authority/budgets below are now activated prospectively;
 historical verification/receipts remain unchanged.
+**Read-only continuation audit (13 November2026):**
+[420-row/artifact reuse audit](../docs/upgrades/q121-16/NIGHT_REMAINING_WORK_AUDIT.md)
+independently confirms6,720recorded benchmark proposals and shows why missing
+work counters cannot be inferred from retained lengths. Historical installed
+pair differs by20added/11changed members and all four artifact identities;
+no direct current installed Mode5/CLI/plot certification follows. Original
+N04/N05runtime guards/deadlines remain; a30m/300s/zero-finance source-only
+acceptance-preparation successor is PROPOSED_NOT_AUTHORIZED, not activated.
 **Prepared:**13 November2026, Asia/Saigon, from5516400; preserve the unrelated
 owner plan hunk and every existing phase/report/failed receipt.
 **Purpose:** one explicit approval grants all enumerated in-scope operations,
