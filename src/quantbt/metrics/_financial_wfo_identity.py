@@ -12,28 +12,46 @@ def request_identity(request):
     scorer cannot establish provenance by hashing a caller-supplied pair alone.
     """
     digest = hashlib.sha256(b"quantbt.financial_wfo.request.v1")
+    update = digest.update
     active = set()
+    layouts = {}
+    atoms = {}
+
+    def encode_part(tag, value):
+        data = value.encode("utf-8")
+        return tag + str(len(data)).encode("ascii") + b":" + data
 
     def part(tag, value):
-        data = value.encode("utf-8")
-        digest.update(tag + str(len(data)).encode("ascii") + b":" + data)
+        # Cache only bounded encoded atoms, never records or subtree identities.
+        if len(value) <= 256:
+            key = (tag, value)
+            data = atoms.get(key)
+            if data is None:
+                data = encode_part(tag, value)
+                if len(atoms) < 4096 and len(data) <= 256:
+                    atoms[key] = data
+        else:
+            data = encode_part(tag, value)
+        update(data)
 
     def walk(value):
         kind = type(value)
         if value is None:
-            part(b"n", "")
+            update(b"n0:")
         elif kind is bool:
-            part(b"b", "1" if value else "0")
+            update(b"b1:1" if value else b"b1:0")
         elif kind is int:
             part(b"i", str(value))
         elif kind is float:
+            # Text keys preserve float.hex(), including distinct signed zeros.
             part(b"f", value.hex())
         elif kind is str:
             part(b"s", value)
         elif kind is tuple or is_dataclass(value) and not isinstance(value, type):
-            if id(value) in active:
+            identity = id(value)
+            if identity in active:
                 fail("request_identity", "cyclic request evidence")
-            active.add(id(value))
+            active.add(identity)
             try:
                 if kind is tuple:
                     part(b"t", str(len(value)))
@@ -43,12 +61,20 @@ def request_identity(request):
                     if (not kind.__module__.startswith("quantbt.core.")
                             or not kind.__dataclass_params__.frozen):
                         fail("request_identity", "unsupported financial request record")
-                    part(b"d", kind.__module__ + "." + kind.__qualname__)
-                    for descriptor in fields(value):
-                        part(b"k", descriptor.name)
-                        walk(getattr(value, descriptor.name))
+                    layout = layouts.get(kind)
+                    if layout is None:
+                        layout = (
+                            encode_part(b"d", kind.__module__ + "." + kind.__qualname__),
+                            tuple((descriptor.name, encode_part(b"k", descriptor.name))
+                                  for descriptor in fields(value)),
+                        )
+                        layouts[kind] = layout
+                    update(layout[0])
+                    for name, prefix in layout[1]:
+                        update(prefix)
+                        walk(getattr(value, name))
             finally:
-                active.remove(id(value))
+                active.remove(identity)
         else:
             fail("request_identity", "only typed immutable financial fields can bind evidence")
 
