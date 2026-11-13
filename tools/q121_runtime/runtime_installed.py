@@ -283,6 +283,9 @@ class FullCodec:
         import numpy as np
         import pandas as pd
 
+        if isinstance(value, np.dtype):
+            dtype_codec = load_tool(ROOT, "runtime_dtype")
+            return {"numpy_dtype": dtype_codec.encode_dtype(value)}
         if isinstance(value, (pd.Index, pd.Series, pd.DataFrame, np.ndarray, Mapping, list, tuple)) or is_dataclass(value):
             identity = id(value)
             if identity in self.seen:

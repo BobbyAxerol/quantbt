@@ -48083,6 +48083,16 @@ reduce only two trace text-sequence counts203->27; header bound216819B fits
 unchanged262144B cap. Original299187B failure/source/test retained. Installed
 complete-graph bound and snapshot-dtype codec remainHOLD; no financial runtime.
 Host cleanupPASS/scratch0. Further installed proof/runtime admission is separate.
+Subsequently approved WFO source-only30m/180s window,16:46--17:16UTC:
+[current report](../docs/upgrades/q121-16/WFO_SOURCE_REPORT.md),85collected/
+84PASS/1FAIL,917pins. Dtype/snapshot41PASS and affected installed-codec33PASS;
+field helper10PASS/1FAIL because allocation is delegated from `build_arrays`
+to `build_market_arrays`, not direct as the new AST predicate assumed.
+First new failure stopped the lane; no retry or architecture/table publication.
+Complete WFO graph/export bounds remainHOLD. Host cleanup171PIDs/10files/0busy,
+scratch0; all five artifact references unchanged. No staging/native/account/
+optimizer/build/network/CI/release. Narrow source-only successor recommended,
+not granted; existing scientific/economic/output caps and deadlines unchanged.
 **Prepared:**13 November2026, Asia/Saigon, from5516400; preserve the unrelated
 owner plan hunk and every existing phase/report/failed receipt.
 **Purpose:** one explicit approval grants all enumerated in-scope operations,

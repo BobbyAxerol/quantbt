@@ -242,3 +242,25 @@ Host cleanup176PIDs/22protectedfiles/0busy,655360B reclaimed, scratch0.
 See [report](BOUND_RECOVERY_REPORT.md)/[JSON](BOUND_RECOVERY_RESULT.json).
 No staging/native/account/optimizer/build/network/CI/release; next decision is
 installed codec/domain source qualification, then separate runtime admission.
+
+## Approved WFO Source-Only Qualification
+
+Owner approved a new 30m/180s window, 16:46:00--17:16:00 UTC on
+13 November 2026; old N04/N05/runtime/global deadlines are not reset.
+[Registration](WFO_SOURCE_REGISTRATION.md), [report](WFO_SOURCE_REPORT.md) and
+[result](WFO_SOURCE_RESULT.json) retain 85 collected / 84 PASS / 1 FAIL and
+917 source pins. Dtype/snapshot controls:41 PASS; affected installed codec:33
+PASS; field helper:10 PASS/1 FAIL. Do not add overlapping historical PASS counts.
+
+The AST matcher incorrectly searches allocation directly in `build_arrays`,
+which delegates to `build_market_arrays`; its numeric-buffer field stays
+UNKNOWN. First new qualification failure stopped the lane. No code repair or
+retry, field-table publication or architecture afterward. This is a research
+source-proof issue, not a financial failure. Complete WFO graph/export bounds
+remain HOLD; dtype reconstruction is not complete live graph restoration.
+
+Host cleanup171 PIDs/10 protected files/0 busy, 655360 allocated bytes removed,
+scratch0; all five exact-artifact references rehashed unchanged. Two commands
+3.652009s plus cleanup0.201482s, peak owned RSS146026496B. Zero staging/native/
+account/optimizer/build/network/CI/release. A separate narrow AST-chain source
+successor is recommended, not activated; no new runtime authority is assumed.
