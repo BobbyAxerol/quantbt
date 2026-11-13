@@ -10,7 +10,7 @@ listed below. No whole-guide/goal/release-ready claim, CI/push or publication.
 
 | Owner | Current evidence | Still open |
 |---|---|---|
-|16.5 /N01--N02 |Historical source/cold and seven native cases PASS; Packet A302purePASS and architecturePASS; native admission prepared only |Separate execution approval for Rust/build/exact-wheel, then exactG01--G03 public witnesses; strict fidelity claims BLOCKED |
+|16.5 /N01--N02 |Historical scopes retained; Packet A302sourcePASS/685valid Rust cases/new exact native wheel+surface+cleanupPASS |Nonempty getter/full-output/public exactG01--G03/default/prefix witnesses; strict fidelity claims BLOCKED |
 |16.6 /N03 |Actual annual archive/APF and scoped visuals PASS |Joint shared-capital replay/numeraire; wider presets |
 |16.7 /N04 |17public/fourAPF timing cells; P-TA28x128; full P-EXEC saved-packet coldPASS |Producer telemetry; Mode1 latency regression; fresh carry and sustained resource coverage |
 |16.8 /N05+successors |Exact core/native artifacts; original six financial controls plus both installed Mode4/5/APF/CLI/plot rostersPASS |Final accepted-scope handoff, remote/platform/public proofs |
@@ -27,9 +27,10 @@ Pure302PASS (220new/82reused), architecturePASS after separately approved
 fixture successor; originalFAIL/source bytes retained. Rust/native NOT_RUN.
 Host cleanupPASS/scratch0 with1083pins unchanged. Expired execution grants and the
 original12h clock are not reset; no new phase or310/96count expansion.
-Owner-approved preparation of [native admission](../docs/upgrades/q121-16-5/PACKET_A_NATIVE_QUALIFICATION_ADMISSION.md)
-is complete; its45m/1800s G0--G7 proposal is not activated, with zero Python
-financial calls. Runtime/getter/account proofs remain separately admitted.
+Owner separately approved and executed [native qualification](../docs/upgrades/q121-16-5/PACKET_A_NATIVE_QUALIFICATION_REPORT.md)
+G0--G7with a fixture-only successor:592engine/82dependent/11FFIPASS, originalFAIL
+retained,1684pins/exact new wheel/class-surface/architecture/host cleanupPASS.
+Zero Python financial calls; nonempty getter/public/account proofs remain held.
 **Owner decisions now recorded:** retain software targetsR01/R03/R07 and
 performance gatesR04/R05/R06; prepare contracts/traces/admission first. Strict
 sequence/queue/ack-latency/empirical-cost/venue-native claimsR02 stayBLOCKED in
@@ -46533,7 +46534,27 @@ See [N02](../docs/upgrades/q121-16/N02_NATIVE_REPORT.md) and the
 [current cross-stage disposition](../docs/upgrades/q121-16/NIGHT_LOCAL_CLOSEOUT.md).
 This does not turn missing ingress/queue/calibration coverage into PASS.
 
-**Packet A native-admission preparation (current child work, not a new phase):**
+**Packet A native qualification (current child work, not a new phase):**
+Owner-approved G0--G7and narrow fixture recovery completed within the original
+21:09:30--21:54:30UTC/1800sgrant; see
+[report](../docs/upgrades/q121-16-5/PACKET_A_NATIVE_QUALIFICATION_REPORT.md),
+[facts](../docs/upgrades/q121-16-5/packet_a_native_qualification_result.json) and
+[host cleanup](../docs/maintenance/Q121_PACKET_A_NATIVE_QUALIFICATION_CLEANUP.md).
+592engine validPASS (476reused+1fixed+115fresh integrations),82dependent/11FFI,
+all17new named witnesses. Original184/affected-new27harnessPASS=189distinct
+nodes;22context reruns are not new distinct tests. Original engine fixtureFAIL
+and source copies retained; only pending10/free6assertions corrected, no runtime/
+accounting/metric change.1684pins and one new native wheel
+`d1ef6d3d5656f08d70b2e58174a97e973694793d516799c416cd8c4f496b2eb7`;
+RECORD/loaded origin/handshake19caps/class-surface/architecturePASS. Getter
+values/nonempty ownership/full-output/exactG01--G03/default/prefix public
+proofs remainHELD; zero Python financial calls/proposals/network/CI/release.
+Host180PIDs/1818protected files/scratch0, allocated2557935616B removed;
+combined qualification retained6766592B/16MiB, phase nonraw77733888B/96MiB,
+command/cleanup600.047518137/1800s before final metadata checks. No staging
+remains installed, no new phase activation or whole-guide/PyPI readiness claim.
+
+**Historical native-admission preparation (not execution authority):**
 Owner approved preparation only after source302distinctPASS/architecturePASS.
 [Native admission](../docs/upgrades/q121-16-5/PACKET_A_NATIVE_QUALIFICATION_ADMISSION.md),
 [inventory](../docs/upgrades/q121-16-5/packet_a_native_admission.json) and

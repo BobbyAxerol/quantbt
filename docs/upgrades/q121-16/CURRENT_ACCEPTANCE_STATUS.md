@@ -1,6 +1,6 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
-13 November 2026. **PARTIAL_ACCEPTANCE / PACKET_A_SOURCE_GATES_PASS_NATIVE_NOT_RUN**.
+13 November 2026. **PARTIAL_ACCEPTANCE / PACKET_A_COMPILED_BOUNDARY_PASS_PUBLIC_WITNESSES_HELD**.
 This is the current-status reconciliation under existing Q121-16.5--16.8 and
 N01--N05, not a new phase, execution grant or replacement receipt. The unified
 [plan](../../../upgrade/implement.md#q121-night-package) remains authoritative.
@@ -10,7 +10,7 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 Owner separately approved Packet A contract/source implementation only. Its
 [report](../q121-16-5/PACKET_A_SOURCE_REPORT.md) records302distinct pure PASS
-(220new/82reused), architecturePASS and Rust/native NOT_RUN. The separately
+(220new/82reused), architecturePASS; Rust/native were NOT_RUN in that source-only round. The separately
 approved fixture successor preserves the original1FAIL and pre-edit bytes;
 1083successor pins include prior evidence. Source825original pins/29historical
 invalidations are recorded; old artifacts remain historical, not certification
@@ -18,14 +18,17 @@ of these new capabilities. [Contract](../q121-16-5/PACKET_A_RESPONSE_CONTRACT.md
 and [60m/600s registration](../q121-16-5/PACKET_A_SOURCE_REGISTRATION.md) retain
 the19:54:01UTC deadline. No other packet, build, finance or CI/release activated.
 
-The owner subsequently approved preparation of
-[Packet A native admission](../q121-16-5/PACKET_A_NATIVE_QUALIFICATION_ADMISSION.md)
-only.1083prior pins/312Rust inputs and55offline cache entries were checked;
-17added source test functions were inventoried, not collected or executed.
-Proposed next G0--G7 is45m/1800command seconds, RSS2GiB/scratch4GiB/new
-retained16MiB, phase nonraw96MiB, reserve5GiB, **zero Python financial calls**.
-It needs separate execution approval. Nonempty native getter ownership and
-G01--G03 public/accounting/prefix proofs remain separately admitted work.
+The owner subsequently approved and executed
+[Packet A native qualification](../q121-16-5/PACKET_A_NATIVE_QUALIFICATION_REPORT.md)
+under the separate45m/1800sgrant and narrow fixture-successor approval.
+592engine PASS (476reused+116fresh),82dependent/11FFI PASS include all17added
+named witnesses; original1fixtureFAIL is retained.184original/27successor
+harness runs cover189distinct nodes. New native wheel
+`d1ef6d3d5656f08d70b2e58174a97e973694793d516799c416cd8c4f496b2eb7`
+has RECORD/loaded-origin/API/ABI/19capabilities/class-surface PASS.
+Architecture/host cleanupPASS,1684pins preserved, scratch0; zero Python
+financial calls. Nonempty native getter ownership and G01--G03 public/
+accounting/default/prefix proofs remain separately admitted, not PASS.
 
 ## Previous Reconciliation Budget
 
@@ -51,7 +54,7 @@ cache, worker or staging. See the final metadata-only
 |---|---|---|
 |16.1--16.3 |Registered local integration/transport/WFO scopes completed |Not every future profile or platform |
 |16.4 |Closed bounded current-capability scope with owner-accepted limits |Not full observed/product-lifecycle coverage |
-|16.5 /N01--N02 |Historical source/cold and seven native/cold cases PASS; Packet A302purePASS and architecturePASS, oldFAIL retained |Rust/build/exact-wheel qualification and exactG01--G03 public witnesses; strict fidelity BLOCKED |
+|16.5 /N01--N02 |Historical scopes retained; Packet A302sourcePASS,685valid Rust cases, exact new native wheel/surface/cleanupPASS |Nonempty getter/full-output/public exactG01--G03/default/prefix witnesses; strict fidelity BLOCKED |
 |16.6 /N03 |Four365-day real-account panels; frame/folder/resolver/CLI and scoped visuals PASS |Shared-account contribution replay, wider domain presets |
 |16.7 /N04 |All17timing/fourAPF cells measured; fresh P-TA28x128 and parity controls complete |Telemetry, Mode1 regression, fresh full carry and wider performance support |
 |16.8 /N05 plus successors |Exact local artifacts, six original financial controls and two installed Mode4/5/APF/CLI/plot rosters PASS |Final accepted-scope handoff and remote/publication qualification |
@@ -74,7 +77,9 @@ native SHA256`e54cdfb1a48be6706f91890d3afc1c1eea70111a2a15faeacbe3ac596a0c16fa`.
 The historical935source pins and five artifact references had no drift at the
 prior review entry. Packet A subsequently changes29of those source pins under
 explicit approval; a separate825pin source entry records this invalidation.
-The exact artifacts remain unchanged and are not current-source certification.
+Those historical artifacts remain unchanged and are not current-source
+certification. The distinct Packet A wheel above certifies only the compiled
+boundary against current core source; no current core wheel/sdist was built.
 
 ## Remaining Decision Register
 

@@ -397,6 +397,38 @@ Final bounded status/authority doc review finds no concrete issue; reviewer
 closed. New domain/suite/native/account/optimizer/build/network/CI calls0,
 new scratch/deletions0; no reclaimed-space claim. Owner hunk remains unstaged.
 
+## Packet A Native G0--G7 Scoped Closeout
+
+Owner approved45m/1800s G0--G7 and then the exact fixture successor. Original
+G0pure184PASS/toolchainPASS; G1compiled but476PASS/1new-fixtureFAIL. Established
+pending stop semantics include TP-held lots; owner approved only expected10
+plus allocatable10-4=6, not a runtime/metric change. Original FAIL/source copies
+and costs retained. Lane02seals1684pins; affected/new27harnessPASS. Combined
+harness189distinct nodes (184original,22affected reruns,5new). Engine final
+592validPASS=476reused+1fixed+115fresh integration cases over15targets;82dependent
+and11nativeFFI PASS include all12+5new witnesses. No skip on integration targets.
+
+One offline/default release wheelPASS, SHA256
+`d1ef6d3d5656f08d70b2e58174a97e973694793d516799c416cd8c4f496b2eb7`;
+loaded extension7123f2dc...,6RECORDmembers verified, source core1.2.1/native0.4.4/
+API0.4/ABI0.5 and exact7fields/19caps/19frontier+2parent descriptorsPASS.
+Getter values/nonempty ownership/public financial calls remainNOT_RUN/0.
+FFItest linkage stayed in its own target; release flags ordinary/empty.
+
+[Report](../q121-16-5/PACKET_A_NATIVE_QUALIFICATION_REPORT.md),
+[facts](../q121-16-5/packet_a_native_qualification_result.json),
+[host cleanup](../../maintenance/Q121_PACKET_A_NATIVE_QUALIFICATION_CLEANUP.md).
+ArchitecturePASS; host180PIDs/1818protectedfiles, four registered roots removed,
+2557935616allocated bytes/observedfree+2560561152B, scratch0. Combined retained
+6766592B/16MiB, phase nonraw77733888B/96MiB, ownedRSSpeak1355767808B/2GiB,
+scratchpeak2561921024B/4GiB. Command/cleanup debit600.047518137/1800sincludes
+failure and30smetadata allowance; original deadline21:54:30UTCnotreset.
+Source/Rust runtime/accounting/metrics unchanged by recovery; only the test
+fixture and qualification helpers changed. All artifacts/PASS/FAILs kept,
+no active worker/staging/environment replacement, account/optimizer/network/
+CI/release/16.6. Next admission: whole-output/cold-oracle and exact public
+G01--G03/ownership/default/prefix witnesses; phase16.5stillOPEN.
+
 ## Packet A Native Admission Preparation
 
 Owner approved preparing admission, not executing Rust/build/staging/native.

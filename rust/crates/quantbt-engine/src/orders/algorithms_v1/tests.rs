@@ -274,7 +274,8 @@ fn expired_stop_report_preserves_working_tp_and_unfilled_protection_obligation()
     assert_eq!(out.reason, None);
     assert_eq!((out.actual_fill_lots, out.exit_fill_lots), (10, 0));
     assert_eq!((out.open_protection_lots, out.exit_committed_lots), (10, 4));
-    assert_eq!(out.pending_protection_lots, 6);
+    assert_eq!(out.pending_protection_lots, 10);
+    assert_eq!(out.open_protection_lots - out.exit_committed_lots, 6);
     assert_eq!(
         (out.children[1].working_count, out.children[1].committed_count),
         (4, 4)

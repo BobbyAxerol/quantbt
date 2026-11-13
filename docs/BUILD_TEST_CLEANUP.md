@@ -1,6 +1,17 @@
 # Build And Test Cleanup
 
-Current Packet A source-only exit:
+Current Packet A native qualification exit:
+[report](upgrades/q121-16-5/PACKET_A_NATIVE_QUALIFICATION_REPORT.md),
+[facts](upgrades/q121-16-5/packet_a_native_qualification_result.json) and
+[host cleanup](maintenance/Q121_PACKET_A_NATIVE_QUALIFICATION_CLEANUP.md).
+592engine PASS (476reused/116fresh),82dependent/11FFI PASS;184original and27
+successor harness PASS with189distinct nodes. One original fixtureFAIL retained.
+Exact native wheel/RECORD/origin/descriptor/class-surface/architecturePASS,
+zero Python financial calls. Host180PIDs/1818protected files/scratch0;
+2557935616allocated scratch-file bytes removed, all artifacts/evidence kept.
+Nonempty getters/public G01--G03/prefix/accounting remain HELD, phase16.5OPEN.
+
+Historical Packet A source-only exit:
 [report](upgrades/q121-16-5/PACKET_A_SOURCE_REPORT.md) and
 [host cleanup](maintenance/Q121_PACKET_A_SOURCE_CLEANUP.md).
 Pure302PASS (220new/82reused), architecturePASS; old1FAIL retained,
@@ -8,8 +19,10 @@ Rust/native NOT_RUN. Successor host181PIDs/0busy,
 1083pins unchanged, registered scratch removed/scratch0; no environment,
 cache, source, data or evidence deletion. Fixture recovery is complete.
 [Native admission](upgrades/q121-16-5/PACKET_A_NATIVE_QUALIFICATION_ADMISSION.md)
-is prepared only, with [metadata cleanup](maintenance/Q121_PACKET_A_NATIVE_ADMISSION_CLEANUP.md):
-no new scratch/environment/deletion or build/native/CI/release grant.
+was prepared in a metadata-only round, with
+[metadata cleanup](maintenance/Q121_PACKET_A_NATIVE_ADMISSION_CLEANUP.md).
+Subsequent native execution has a distinct approved grant/report above; no
+CI/release grant or attribution of native results to source-only tests.
 
 Current Q121 acceptance reconciliation:
 [status](upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md),

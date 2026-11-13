@@ -18,7 +18,8 @@ RECEIPT = PARENT / "native-candidate-pending-dust.json"
 WHEELS = PARENT / "native-wheel-pending-dust"
 
 
-def build_identity(path, *, wheel_directory=None, require_output_seal=False):
+def build_identity(path, *, wheel_directory=None, require_output_seal=False, python=None):
+    python = PYTHON if python is None else python
     wheel_directory = WHEELS if wheel_directory is None else wheel_directory
     build = json.loads(path.read_text())
     command = build["command"]
@@ -26,12 +27,12 @@ def build_identity(path, *, wheel_directory=None, require_output_seal=False):
     if (build["status"] != "PASS" or not build["source_unchanged"]
             or q.digest(rust) != build["rust_pins_sha256"]
             or json.loads(rust.read_text()) != q.pins(rust_only=True)
-            or command[:4] != [PYTHON, "-m", "maturin", "build"]
+            or command[:4] != [python, "-m", "maturin", "build"]
             or not {"--offline", "--locked", "--release"} <= set(command)
             or any(arg in {"--features", "--all-features", "--no-default-features"}
                    or arg.startswith(("--features=", "-F")) for arg in command)
             or command[command.index("--manifest-path") + 1] != "rust/native_event/Cargo.toml"
-            or command[command.index("--interpreter") + 1] != PYTHON
+            or command[command.index("--interpreter") + 1] != python
             or ROOT / command[command.index("--out") + 1] != wheel_directory):
         raise ValueError("successful exact offline non-profiling build/source required")
     if require_output_seal:
@@ -43,12 +44,12 @@ def build_identity(path, *, wheel_directory=None, require_output_seal=False):
     return build
 
 
-def verify_candidate(*, receipt_path=None, target=None, wheel_directory=None, require_output_seal=False):
+def verify_candidate(*, receipt_path=None, target=None, wheel_directory=None, require_output_seal=False, python=None):
     receipt_path = RECEIPT if receipt_path is None else receipt_path
     target = TARGET if target is None else target
     candidate = json.loads(receipt_path.read_text())
     build_identity(ROOT / candidate["build_receipt"], wheel_directory=wheel_directory,
-                   require_output_seal=require_output_seal)
+                   require_output_seal=require_output_seal, python=python)
     wheel = ROOT / candidate["wheel"]
     if wheel.is_symlink() or q.digest(wheel) != candidate["wheel_sha256"]:
         raise ValueError("candidate wheel custody changed")
@@ -61,11 +62,11 @@ def verify_candidate(*, receipt_path=None, target=None, wheel_directory=None, re
 
 def stage(build_path, *, receipt_path=None, target=None, wheel_directory=None,
           scope="PENDING_DUST_LOCAL_NATIVE_NOT_MARKET_OR_RELEASE_QUALIFICATION",
-          require_output_seal=False):
+          require_output_seal=False, python=None):
     receipt_path = RECEIPT if receipt_path is None else receipt_path
     target = TARGET if target is None else target
     wheel_directory = WHEELS if wheel_directory is None else wheel_directory
-    build_identity(build_path, wheel_directory=wheel_directory, require_output_seal=require_output_seal)
+    build_identity(build_path, wheel_directory=wheel_directory, require_output_seal=require_output_seal, python=python)
     if receipt_path.exists() or target.exists():
         raise ValueError("candidate/staging already exists; no implicit restoration")
     wheels = list(wheel_directory.glob("*.whl"))
@@ -122,7 +123,7 @@ def stage(build_path, *, receipt_path=None, target=None, wheel_directory=None,
                      site_packages_modified=False)
     q.save(receipt_path, candidate)
     return verify_candidate(receipt_path=receipt_path, target=target, wheel_directory=wheel_directory,
-                            require_output_seal=require_output_seal)
+                            require_output_seal=require_output_seal, python=python)
 
 
 def main():
