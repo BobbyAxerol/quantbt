@@ -290,3 +290,24 @@ Six commands4.919166s, cleanup0.211111s, peakRSS94425088B. Host174PIDs/
 25protectedfiles/0busy,323584allocatedB reclaimed, scratch0. Reviewer closed.
 No staging/native/account/optimizer/build/network/CI/release or whole-phase
 promotion. This source successor is closed; further scope/admission is separate.
+
+## Measured-Output Amendment Approved; Preparation Stopped
+
+Owner explicitly approved forecast-plus-actual complete output admission for
+the pinned fixture, keeping the static-proof flag false and every cap intact.
+New60m/900s grant17:19:09--18:19:09UTC, global deadline unchanged. See
+[registration](RUNTIME_ACTUAL_REGISTRATION.md),
+[pre-qualification entry reconciliation](RUNTIME_ACTUAL_REVIEW_ERRATA.md),
+[stopped preparation](RUNTIME_ACTUAL_PREPARATION_REPORT.md) and
+[JSON](RUNTIME_ACTUAL_PREPARATION_RESULT.json).
+
+Original source preserved before edits.926pins,82collected;58PASS/1mock-loader
+FAIL/23NOT_RUN. Missing `runtime_custody.check_retention` on an old identity
+test double; analogous unrun P-EXEC fixture also needs exact mapping. First
+failure stopped; no fix/retry afterward. Recovery question sent, not assumed.
+No architecture/staging/identity/native/account/optimizer/build/network/CI.
+
+Host cleanup177PIDs/8protectedfiles/0busy;651264allocatedB removed, observed
+free+655360B, scratch0. No financial output/staged target existed; every FAIL/
+source/artifact/data/env preserved. Current58PASS is source-only, not installed
+or economic certification; broader holds and whole-phase status unchanged.

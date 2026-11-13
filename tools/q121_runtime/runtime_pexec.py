@@ -446,6 +446,21 @@ def validate_packet(packet, spec=None):
         manifest_sha256=packet.manifest_sha256, validation="INDEPENDENT_SOURCE_FACTS_AND_FULL_SAVED_PACKET")
 
 
+def _write_packet(packets, output, result, **kwargs):
+    try:
+        return packets.write_packet(output / "packet", result, **kwargs)
+    except BaseException as error:
+        # Preserve the original return separately; it cannot replace or certify
+        # a rejected native packet, and no account is retried here.
+        try:
+            runtime = _support("runtime_installed")
+            leaf = runtime.load_tool(ROOT, "night168_consumer").full_value
+            runtime.retain_full(output, "uncertified-native-capture", result, leaf, limit=MAX_PACKET)
+        except BaseException as custody_error:
+            error.add_note("Uncertified diagnostic custody: " + type(custody_error).__qualname__ + ": " + str(custody_error))
+        raise
+
+
 def run(output_dir, capture_callback=None):
     """One account only; an existing output directory is a consumed attempt."""
     output = Path(output_dir)
@@ -475,11 +490,11 @@ def run(output_dir, capture_callback=None):
             partial = getattr(error, "quantbt_financial_partial", None)
             # Capture the original exposed partial, once. Capture failure also
             # leaves the shared writer's create-only intent/failure receipts.
-            packets.write_packet(output / "packet", None if partial is None else SimpleNamespace(
+            _write_packet(packets, output, None if partial is None else SimpleNamespace(
                 native=partial, metadata=None, observation_history=None), binding=binding,
                 provenance=dict(kind="actual_native"), exception=error, capture_plan=plan)
             raise
-        manifest = packets.write_packet(output / "packet", result, binding=binding,
+        manifest = _write_packet(packets, output, result, binding=binding,
             provenance=dict(kind="actual_native"), capture_plan=plan)
         receipt = dict(status="FULL_PACKET_SAVED_BEFORE_ASSERTIONS", manifest_sha256=manifest["manifest_sha256"],
                        packet=str(output / "packet"), native_accounts=1)

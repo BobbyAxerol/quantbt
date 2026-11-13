@@ -15,6 +15,10 @@ from .night168_installer import inputs, verify_members
 from .night_stage import save
 
 
+def verify_installer(path, expected):
+    p.require(p.digest(path) == expected, "OFFLINE_INSTALLER_CUSTODY_CHANGED")
+
+
 def stage(kind):
     from .runtime_driver import LANE, SCRATCH, EXTERNAL
 
@@ -28,12 +32,13 @@ def stage(kind):
         p.require(found is not None, "OFFLINE_UV_REQUIRED")
         uv = Path(found).resolve(strict=True)
     uv = p.canonical(uv.resolve(strict=True), exists=True)
+    uv_sha = p.digest(uv)
     env = p.environment(SCRATCH / ("install-" + kind))
     command = [str(uv), "--no-config", "pip", "install", "--python", sys.executable,
         "--offline", "--no-deps", "--no-index", "--link-mode", "copy", "--target", str(target),
         str(core), str(p.NATIVE)]
     save(LANE / ("install-" + kind + "-intent.json"), dict(command=command,
-        uv_sha256=p.digest(uv), target=str(target), financial_calls=0, timeout=40))
+        uv_sha256=uv_sha, target=str(target), financial_calls=0, timeout=40))
     started = time.monotonic()
     with (LANE / ("install-" + kind + ".log")).open("xb") as stream:
         result = subprocess.run(command, cwd=work, env=env, stdout=stream,
@@ -46,6 +51,7 @@ def stage(kind):
     proof = verify_members(installed, combined)
     p.require_source_pins(seal["source_pins"])
     p.require(p.native_provenance() == native, "NATIVE_CUSTODY_CHANGED")
+    verify_installer(uv, uv_sha)
     save(LANE / ("installed-" + kind + ".json"), dict(status="PASS_INSTALLED_BYTES",
         schema="quantbt.runtime_successor.install.v1", kind=kind, target=str(target),
         source_seal=str(seal_path), source_seal_sha256=p.digest(seal_path),

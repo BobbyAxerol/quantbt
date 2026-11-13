@@ -377,9 +377,11 @@ def retain_full(output, label, value, leaf_codec, *, limit):
         stream.flush()
         os.fsync(stream.fileno())
     fsync_directory(path.parent)
+    roundtrip = gzip.decompress(path.read_bytes()) == raw
     record = dict(path=str(path), sha256=digest_file(path), raw_sha256=hashlib.sha256(raw).hexdigest(),
                   raw_bytes=len(raw), packed_bytes=path.stat().st_size,
-                  status="FAIL_RETAINED" if incomplete(encoded) or len(raw) > limit else "FULL_OUTPUT_RETAINED")
+                  readback_bytes_verified=roundtrip,
+                  status="FAIL_RETAINED" if not roundtrip or incomplete(encoded) or len(raw) > limit else "FULL_OUTPUT_RETAINED")
     save(Path(output) / (label + "-manifest.json"), record)
     require(record["status"] == "FULL_OUTPUT_RETAINED", "incomplete or out-of-bound full output; no retry")
     return record
@@ -539,12 +541,20 @@ class CaptureSession:
 class VisualBudget:
     def __init__(self):
         self.figures = self.files = 0
+        self.bytes = 0
 
     def debit(self, figures, files):
         require(self.figures + figures <= MAX_FIGURES and self.files + files <= MAX_EXPORTS,
                 "shared visual reservation exceeded; every page retained, no retry")
         self.figures += figures
         self.files += files
+
+    def measure(self, paths):
+        for path in paths:
+            path = Path(path)
+            require(path.is_file() and not path.is_symlink(), "regular retained export required")
+            self.bytes += path.stat().st_size
+        require(self.bytes <= 6 * 1024**2, "visual byte cap exceeded; complete files retained")
 
 
 def render_exports(probe, budget, session, name, plot, view, output):
@@ -565,6 +575,7 @@ def render_exports(probe, budget, session, name, plot, view, output):
             try:
                 first = plot(theme, Path(output) / (name + "-" + theme + "." + extension))
                 pages, paths = tuple(first.quantbt_pages), tuple(first.quantbt_export_paths)
+                budget.measure(paths)
                 require(len(pages) == page_count, "actual page count differs from finite plan")
                 # PDFs contain every page in one file; PNG/SVG have one file per page.
                 require(len(paths) == (1 if extension == "pdf" else len(pages)), "truncated export pages")
@@ -752,9 +763,13 @@ def worker(target, outputdir, *, checkout=ROOT, owner_fd=None):
     probe = load_tool(checkout, "installed16_probe")
     old_codec = load_tool(checkout, "night168_consumer")
     bounds = fixture_bounds(checkout, target)
+    sealed = verify_entry(canonical_path(os.environ["QUANTBT_RUNTIME_LANE"]), checkout)
+    if "output_admission" in sealed:
+        bounds = load_tool(checkout, "runtime_admission").admit(bounds, sealed["output_admission"])
     save(output / "output-bounds.json", bounds)
-    require(bounds["complete_output_upper_bound_proven"],
-            "HOLD: closed complete-output source bound required before installed finance; reservations are not proof")
+    require(bounds["complete_output_upper_bound_proven"] or
+            bounds["status"] == "ADMITTED_MEASURED_OUTPUT_CHECKS_NOT_STATIC_PROOF",
+            "HOLD: static proof or explicit sealed measured-output owner admission required")
     session, budget = CaptureSession(output, bounds, old_codec.full_value), VisualBudget()
     require(owner_fd is not None, "inherited owner FD required for installed child")
     import matplotlib
@@ -774,7 +789,12 @@ def worker(target, outputdir, *, checkout=ROOT, owner_fd=None):
             session.phase = "cold"
             with forbid_finance():
                 mode5 = mode5_reports(outcome, probe, session, budget, output)
-                apf = apf_reports(target, checkout, probe, session, budget, output, sources, owner_fd)
+                from quantbt import QuantBTDiagnostics
+                custody = load_tool(checkout, "runtime_custody")
+                with custody.capture_returns(QuantBTDiagnostics, lambda n, v:
+                        retain_full(output, f"apf-return-{n:02d}", v, old_codec.full_value,
+                                    limit=bounds["public_packet_raw_bytes"]), ceiling=4):
+                    apf = apf_reports(target, checkout, probe, session, budget, output, sources, owner_fd)
         except BaseException:
             session.poisoned = True
             session.event("WORKER_FAIL_RETAINED_NO_RETRY", traceback=traceback.format_exc())
@@ -787,7 +807,9 @@ def worker(target, outputdir, *, checkout=ROOT, owner_fd=None):
     return dict(schema="quantbt.runtime_successor.installed.v1", status="PASS_BOUNDED_SYNTHETIC_CONSUMER",
         proposals=session.proposals, financial_invocations=session.finance, public_returns=session.public_returns,
         mode5=mode5, apf=apf, sources=sources, figure_count=budget.figures, export_files=budget.files,
-        target_retained_bytes=retained, validation_scope="NO_ECONOMIC_OR_INDEPENDENT_OOS_QUALIFICATION")
+        export_bytes=budget.bytes, target_retained_before_result_bytes=retained,
+        output_admission_status=bounds["status"], complete_output_upper_bound_proven=False,
+        validation_scope="NO_ECONOMIC_OR_INDEPENDENT_OOS_QUALIFICATION")
 
 
 def main(argv=None):
@@ -830,7 +852,12 @@ def main(argv=None):
             require(args.cli_request is not None, "APF CLI request required")
             from quantbt.diagnostics.apf.__main__ import main as apf_main
             captured = io.StringIO()
-            with forbid_finance(), contextlib.redirect_stdout(captured):
+            from quantbt import QuantBTDiagnostics
+            old_codec = load_tool(checkout, "night168_consumer")
+            custody = load_tool(checkout, "runtime_custody")
+            with forbid_finance(), contextlib.redirect_stdout(captured), custody.capture_returns(
+                    QuantBTDiagnostics, lambda n, v: retain_full(output, "apf-cli-return", v,
+                        old_codec.full_value, limit=2 * 1024**2), ceiling=1):
                 require(apf_main(json.loads(args.cli_request)) == 0, "installed APF CLI failed")
             with (output / "apf-cli-complete-stdout.log").open("x") as stream:
                 stream.write(captured.getvalue())
@@ -844,6 +871,7 @@ def main(argv=None):
         verify_module_origins(target)
         result.update(action=args.action)
         save(output / ("apf-cli-proof.json" if args.action == "apf-cli" else "result.json"), result)
+        load_tool(checkout, "runtime_custody").check_retention(output, MAX_RETAINED)
     except BaseException:
         debit_path = output / "invocations.jsonl"
         debits = [json.loads(row) for row in debit_path.read_text().splitlines()] if debit_path.exists() else []

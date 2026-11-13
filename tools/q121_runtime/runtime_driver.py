@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
@@ -33,6 +34,8 @@ SOURCES = ("tools/q121_runtime/runtime_driver.py", "tools/q121_runtime/runtime_s
 ORDER = ("collect", "pure", "architecture", "stage-wheel", "stage-sdist",
          "identity-wheel", "identity-sdist", "pexec", "installed-wheel", "installed-sdist")
 TIMEOUT = dict(zip(ORDER, (30, 90, 30, 45, 45, 30, 30, 30, 180, 180)))
+WORKER_MODULE = "tools.q121_runtime.runtime_driver"
+OUTPUT_ADMISSION = None
 
 
 def resources(*, opening=False):
@@ -95,11 +98,14 @@ def seal():
     for name in ("home", "tmp", "cache"):
         (SCRATCH / name).mkdir()
     payload = dict(schema="quantbt.runtime_successor.v1", status="SEALED_NOT_EXECUTED",
-        start_utc="2026-11-13T16:01:40Z", deadline_utc="2026-11-13T17:01:40Z",
+        start_utc=datetime.fromtimestamp(START, timezone.utc).isoformat(),
+        deadline_utc=datetime.fromtimestamp(DEADLINE, timezone.utc).isoformat(),
         pins=pins, inputs=inputs, artifacts=artifacts, resources=resources(), metadata_seconds_allowance=45,
         prior_package_retained_bytes=prior_retained,
         max_proposals=24, max_financial_invocations=47,
         cleanup_inventory=[str(SCRATCH), str(EXTERNAL / "wheel"), str(EXTERNAL / "sdist")])
+    if OUTPUT_ADMISSION is not None:
+        payload["output_admission"] = OUTPUT_ADMISSION
     save(LANE / "entry.json", payload)
     return dict(status="SEALED", pins=len(pins), financial_calls=0)
 
@@ -177,7 +183,7 @@ def command(kind):
             "--action", action, "--target", str(EXTERNAL / target / "site"),
             "--output", str(resultdir), "--checkout", str(ROOT)]
     else:
-        cmd = [sys.executable, "-B", "-m", "tools.q121_runtime.runtime_driver", "worker", "--kind", kind]
+        cmd = [sys.executable, "-B", "-m", WORKER_MODULE, "worker", "--kind", kind]
     save(out / "intent.json", dict(command=cmd, timeout=TIMEOUT[kind], resources=resources(),
         wall_started=time.time(), no_retry=True))
     started, peak, error, code = time.monotonic(), 0, None, None

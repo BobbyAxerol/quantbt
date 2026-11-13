@@ -48103,6 +48103,14 @@ inventory remains PARTIAL_SOURCE_BOUNDS_NOT_ADMISSION:9numeric-buffer and
 Historical FAIL unchanged. Host cleanup174PIDs/25files/0busy, scratch0; all
 five artifact references unchanged. No staging/native/account/optimizer/
 build/network/CI/release or whole-phase PASS; further admission is separate.
+Owner then explicitly approved measured-output admission (forecasts remain
+not static proof), new60m/900s grant17:19:09--18:19:09UTC, all caps unchanged:
+[registration](../docs/upgrades/q121-16/RUNTIME_ACTUAL_REGISTRATION.md).
+[Preparation report](../docs/upgrades/q121-16/RUNTIME_ACTUAL_PREPARATION_REPORT.md):
+926pins/82collected,58PASS/1oldmock-loaderFAIL/23NOT_RUN. First failure stopped;
+no architecture/staging/identity/account/optimizer. Recovery for exact two
+fixture loaders requested, not assumed. Host cleanup177PIDs/8files/0busy,
+scratch0; oldFAILs and every artifact retained. No CI/release/whole-phasePASS.
 **Prepared:**13 November2026, Asia/Saigon, from5516400; preserve the unrelated
 owner plan hunk and every existing phase/report/failed receipt.
 **Purpose:** one explicit approval grants all enumerated in-scope operations,
