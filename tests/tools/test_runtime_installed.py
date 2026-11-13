@@ -471,8 +471,9 @@ def test_identity_writes_common_result_only_after_transport_and_final_checks(tmp
         sequence.append("zero-account-transport")
         return dict(status="TRANSPORT_VALIDATED_NO_ACCOUNT")
 
-    monkeypatch.setattr(runtime, "load_tool", lambda root, name: probe if name == "installed16_probe"
-                        else SimpleNamespace(preflight=preflight))
+    tools = dict(installed16_probe=probe, runtime_pexec=SimpleNamespace(preflight=preflight),
+                 runtime_custody=runtime.load_tool(runtime.ROOT, "runtime_custody"))
+    monkeypatch.setattr(runtime, "load_tool", lambda root, name: tools[name])
     assert runtime.main(["--action", "identity", "--target", str(tmp_path / "site"),
                          "--output", str(output)]) == 0
     result = json.loads((output / "result.json").read_bytes())
@@ -493,8 +494,9 @@ def test_pexec_uses_uncreated_nested_directory_and_outer_common_result(tmp_path,
         runtime.save(path / "result.json", dict(status="PASS", native_calls=1))
         return dict(status="PASS", native_calls=1)
 
-    monkeypatch.setattr(runtime, "load_tool", lambda root, name: probe if name == "installed16_probe"
-                        else SimpleNamespace(run=run))
+    tools = dict(installed16_probe=probe, runtime_pexec=SimpleNamespace(run=run),
+                 runtime_custody=runtime.load_tool(runtime.ROOT, "runtime_custody"))
+    monkeypatch.setattr(runtime, "load_tool", lambda root, name: tools[name])
     assert runtime.main(["--action", "pexec", "--target", str(tmp_path / "site"),
                          "--output", str(output)]) == 0
     result = json.loads((output / "result.json").read_bytes())

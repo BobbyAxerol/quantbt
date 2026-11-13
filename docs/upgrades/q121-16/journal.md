@@ -311,3 +311,21 @@ Host cleanup177PIDs/8protectedfiles/0busy;651264allocatedB removed, observed
 free+655360B, scratch0. No financial output/staged target existed; every FAIL/
 source/artifact/data/env preserved. Current58PASS is source-only, not installed
 or economic certification; broader holds and whole-phase status unchanged.
+
+## Approved Fixture Recovery; P-EXEC Cold Stop
+
+Owner approved the two exact loader fixes and gated continuation, with the
+same17:19:09--18:19:09UTC/900s grant. See
+[report](RUNTIME_FIXTURE_RECOVERY_REPORT.md). Fresh24PASS plus58source-valid
+reusedPASS, architecturePASS, both exact offline installations and zero-account
+identitiesPASS;928pins. One P-EXEC account saved full output before cold
+assertions, then stopped at the book validity expectation. No installed
+consumer roster or optimizer has run in this lane. Eight command receipts
+26.151662586s plus predecessor5.270083308s remain charged.
+
+Read-only source/packet diagnosis identifies four invalid zeroed audit
+tombstones and two valid current levels; the oracle incorrectly requires all
+six valid. No engine/accounting change or account retry. A separate owner
+question requests cold-only mask correction/tests/saved-packet audit before
+the two unused consumers. Targets/scratch held pending this decision; cleanup
+and phase exit not claimed. OriginalFAILs and all exact artifacts remain.

@@ -48111,6 +48111,15 @@ not static proof), new60m/900s grant17:19:09--18:19:09UTC, all caps unchanged:
 no architecture/staging/identity/account/optimizer. Recovery for exact two
 fixture loaders requested, not assumed. Host cleanup177PIDs/8files/0busy,
 scratch0; oldFAILs and every artifact retained. No CI/release/whole-phasePASS.
+Owner approved the exact two-loader recovery with unchanged runtime grant:
+[recovery report](../docs/upgrades/q121-16/RUNTIME_FIXTURE_RECOVERY_REPORT.md).
+Fresh24PASS+58source-validreusedPASS/architecturePASS,928pins; wheel/sdist
+staging and zero-account identitiesPASS. One P-EXEC account saved full packet,
+then cold oracleFAIL at final book validity. Source/packet diagnosis finds
+four invalid zeroed audit tombstones and two valid current levels; no engine
+or accounting change/account retry. New cold recovery requested separately;
+both installed consumer rostersNOT_RUN. Targets/scratch held for that decision;
+final cleanup/whole-phase exit not claimed. EveryFAIL/artifact/debit preserved.
 **Prepared:**13 November2026, Asia/Saigon, from5516400; preserve the unrelated
 owner plan hunk and every existing phase/report/failed receipt.
 **Purpose:** one explicit approval grants all enumerated in-scope operations,
