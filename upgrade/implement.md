@@ -13,6 +13,12 @@ native/account/build calls in N01. [N02 report](../docs/upgrades/q121-16/N02_NAT
 seven fresh terminal accounts/seven cold PASS/18 fills, no retry or build;
 host cleanup PASS, scratch zero. Exact G01-G03 and observed/calibration remain
 held. N03 requires independent coordinator/numeraire/archive admission.
+**N03 current:** [actual archive/APF report](../docs/upgrades/q121-16/N03_ARCHIVE_REPORT.md):
+four real 365-day account panels pass frame/folder/resolver/CLI and independent
+returns; 164 current cold plus eight projection tests PASS. Joint replay HOLD
+for coordinator/FX; visual oracle FAIL retained after a reference-line mismatch,
+additional cold successor requested, not assumed. Host cleanup PASS/scratch0;
+no new finance. N04 independent preparation started, no CI/release.
 All enumerated bounded operations/transitions approved; no CI/release.
 The following proposal text records the original planning checkpoint, not a
 second pending approval or a runtime PASS:
@@ -48205,7 +48211,11 @@ retain original wheel and all old/new packets; no push/build/release.
 <a id="q121-night-n03"></a>
 #### Phase Q121-N03 - Real APF Archives, Shared Replay And Researcher Reports
 
-**Status:** PROPOSED_NOT_STARTED / WAIT_RELEVANT_CORRECTNESS_AND_PACKAGE_APPROVAL.
+**Status:** PARTIAL_RETURN_TRANSPORT_PASS / JOINT_REPLAY_HOLD / VISUAL_FAIL_RETAINED;
+see [actual N03 report](../docs/upgrades/q121-16/N03_ARCHIVE_REPORT.md). Two actual
+native-anchor account archives/four annual panels qualified without finance;
+164 cold/eight projection tests PASS. No joint replay or complete render claim.
+Both preparation FAILs and visual FAIL kept; round host cleanup PASS/scratch0.
 **Goal:** make16.6 an executable archive/frame/folder -> APF -> contribution/
 replay -> report/plot workflow with explicit information rights and support.
 **Entry / Dependencies:** N02 bounded disposition,16.3/16.4 admitted public
