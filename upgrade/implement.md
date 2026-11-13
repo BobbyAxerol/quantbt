@@ -48291,10 +48291,12 @@ layout/example commits, preserve science/contracts/raw engine results.
 #### Phase Q121-N04 - Matched Performance, Mature WFO And Resource Closure
 
 **Status:** IN_PROGRESS_SOURCE_AND_FIXED_ACCOUNT_PARITY_PASS; fresh P-TA
-study COMPLETED28x128, carry forecast HOLD. Timing pre-launch command-key hold;
+study COMPLETED28x128, carry forecast HOLD. Receipt-key successor qualified;
+timing worker now held before account/sample on a Numba-cache inventory mismatch;
 405source nodes139reused+266fresh,
-three APF-source nodes/architecture PASS;11controls complete. Explicit second
-N04 successor takes global use7/6 with owner exception; old FAILs/costs kept.
+three APF-source nodes/architecture PASS;11controls complete. Additional
+owner-approved key-mapping successor has17pure/architecture PASS; old FAILs and
+all costs remain. Further inventory recovery requires its own owner exception.
 See [progress](../docs/upgrades/q121-16/N04_PROGRESS_AND_HOLD.md) and
 [ablation](../docs/upgrades/q121-16/N04_ENCODER_ABLATION_REPORT.md).
 **Goal:** measure current end-to-end costs, address at most two proven hotspots
@@ -48353,11 +48355,15 @@ artifact selection, never revert unrelated work or alter old receipts.
 <a id="q121-night-n05"></a>
 #### Phase Q121-N05 - Final Local Artifacts, Installed Consumers And Handoff
 
-**Status:** PREPARATION_IN_PROGRESS_WITH_EXPLICIT_HOLD.261pure/architecture/
-native-source provenance PASS; first offline backend preparation FAIL before
-any PEP517 hook.0new artifacts/installed financial calls. Host cleanup PASS;
-see [current hold](../docs/upgrades/q121-16/N05_PREPARATION_HOLD.md). Narrow
-offline-origin successor requested; no automatic recovery/CI/publication.
+**Status:** SOURCE_GATES_PASS / ACTUAL_OFFLINE_PREFLIGHT_HOLD.Original261pure/
+architecture/native-source provenance PASS; approved successor271pure and
+architecture PASS, but actual tooling RECORD has vendored metadata and exposes
+a resolver-fixture gap. Both FAILs stop before any PEP517 hook;0new artifacts/
+installed financial calls. Host cleanup PASS; see
+[current checkpoint](../docs/upgrades/q121-16/N05_OFFLINE_PREFLIGHT_CHECKPOINT.md) and
+[original hold](../docs/upgrades/q121-16/N05_PREPARATION_HOLD.md). Narrow
+offline-origin successor consumed the explicit approval; further exact-metadata
+recovery is requested, preserving13:27UTC and all caps. No implicit retry/CI.
 **Goal:** qualify the exact final accepted local source on wheel/sdist/native
 consumers, preserve limits/privacy and present an honest release-review handoff.
 **Entry / Dependencies:** relevant N01..N04 correctness/contract gates closed;

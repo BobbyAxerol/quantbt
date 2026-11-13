@@ -53,6 +53,11 @@ TOOLS = (
     "docs/upgrades/q121-16/NIGHT_EXECUTION_PACKAGE_2026_11_13.md",
 )
 ARCHIVE_LIMIT = 128 * 1024**2
+OFFLINE_TOOLING_ROOTS = {
+    "setuptools": Path("/root/bobby/pool_alpha/.venv/lib/python3.12/site-packages"),
+    "wheel": Path("/root/bobby/pool_alpha/.venv/lib/python3.12/site-packages/setuptools/_vendor"),
+}
+OFFLINE_TOOLING_VERSIONS = {"setuptools": "82.0.1", "wheel": "0.46.3"}
 
 
 def require(condition, message):
@@ -199,39 +204,106 @@ def logged(command, *, cwd, env, logs, name):
              seconds=time.monotonic() - started, status="PASS" if code == 0 and error is None else "FAIL_RETAINED"))
 
 
-def offline_backend(stage, destination):
-    """Expose only copied, installed build requirements to -I -S hook children."""
+def offline_tooling_identity(stage):
+    """Read-only preflight of exact admitted tooling; never import or run it."""
     from packaging.requirements import Requirement
 
-    requirements = tomllib.loads((stage / "pyproject.toml").read_text())["build-system"]["requires"]
+    stage = canonical(stage, exists=True)
+    project_path = canonical(stage / "pyproject.toml", exists=True)
+    project_bytes = project_path.read_bytes()
+    build = tomllib.loads(project_bytes.decode("utf-8"))["build-system"]
+    require(build.get("build-backend") == "setuptools.build_meta" and "backend-path" not in build,
+            "unregistered offline build backend")
+    requirements = build.get("requires")
+    require(isinstance(requirements, list) and len(requirements) == 2
+            and all(isinstance(r, str) for r in requirements),
+            "unregistered offline build requirement")
     parsed = {r.name.lower(): r for r in map(Requirement, requirements)}
-    require(len(requirements) == 2 and set(parsed) == {"setuptools", "wheel"},
+    require(set(parsed) == {"setuptools", "wheel"},
             "unregistered offline build requirement")
     require(all(not r.url and not r.extras and r.marker is None for r in parsed.values()),
             "nonlocal build requirement")
-    setuptools = metadata.distribution("setuptools")
-    site = Path(setuptools.locate_file("")).resolve(strict=True)
-    vendor = site / "setuptools/_vendor"
-    vendored = {d.metadata["Name"].lower(): d for d in metadata.distributions(path=[str(vendor)])}
-    wheel = vendored.get("wheel") or metadata.distribution("wheel")
-    selected = {"setuptools": setuptools, "wheel": wheel}
-    for name, distribution in selected.items():
-        require(distribution.version in parsed[name].specifier, "unsatisfied offline requirement: " + name)
-    destination.mkdir()
-    inputs = {}
-    paths = [site / "setuptools", site / "_distutils_hack", Path(wheel.locate_file("wheel")).resolve()]
-    for distribution in selected.values():
+    admitted = {n: canonical(p, exists=True) for n, p in OFFLINE_TOOLING_ROOTS.items()}
+    require(admitted["wheel"] == admitted["setuptools"] / "setuptools/_vendor",
+            "unregistered offline vendor root")
+    origins, metadata_hashes = {}, {}
+    for name, root in admitted.items():
+        matches = [d for d in metadata.distributions(path=[str(root)])
+                   if (d.metadata.get("Name") or "").lower() == name]
+        require(len(matches) == 1, "missing or ambiguous offline distribution: " + name)
+        distribution = matches[0]
+        version = OFFLINE_TOOLING_VERSIONS[name]
+        require(distribution.version == version, "unadmitted offline version: " + name)
+        require(version in parsed[name].specifier, "unsatisfied offline requirement: " + name)
+        require(canonical(distribution.locate_file(""), exists=True) == root,
+                "foreign offline distribution origin: " + name)
         candidates = [p for p in distribution.files or () if str(p).endswith(".dist-info/METADATA")]
-        require(len(candidates) == 1, "build distribution metadata is ambiguous")
-        paths.append(Path(distribution.locate_file(candidates[0])).resolve().parent)
+        expected = root / (name + "-" + version + ".dist-info") / "METADATA"
+        require(len(candidates) == 1 and str(candidates[0]) == expected.relative_to(root).as_posix(),
+                "build distribution metadata is missing, foreign or ambiguous: " + name)
+        metadata_path = canonical(distribution.locate_file(candidates[0]), exists=True)
+        require(metadata_path == expected, "foreign offline metadata origin: " + name)
+        payload = metadata_path.read_bytes()
+        headers = BytesParser(policy=default).parsebytes(payload)
+        require(headers.get_all("Name") == [name] and headers.get_all("Version") == [version],
+                "offline metadata identity mismatch: " + name)
+        package_path = canonical(distribution.locate_file(name), exists=True)
+        require(package_path == root / name and package_path.is_dir(),
+                "foreign offline package origin: " + name)
+        require((package_path / "__init__.py").is_file(), "missing offline package entry: " + name)
+        origins[name] = dict(root=str(root), package=str(package_path), metadata=str(metadata_path))
+        metadata_hashes[name] = hashlib.sha256(payload).hexdigest()
+    site = admitted["setuptools"]
+    require((site / "setuptools/build_meta.py").is_file()
+            and (site / "_distutils_hack/__init__.py").is_file(), "missing offline backend entry")
+    paths = [site / "setuptools", site / "_distutils_hack", admitted["wheel"] / "wheel",
+             *(Path(origin["metadata"]).parent for origin in origins.values())]
+    inputs, trees = {}, {}
     for source in paths:
+        hashes = {}
         for name, path in tree_files(source).items():
             if "__pycache__" in path.parts or path.suffix in {".pyc", ".pyo"}:
                 continue
-            inputs[str(path)] = digest(path)
-            copy_file(path, destination / source.name / name)
-    return dict(versions={n: d.version for n, d in selected.items()}, input_files=inputs,
-                staged_files={n: digest(p) for n, p in tree_files(destination).items()},
+            hashes[name] = inputs[str(path)] = digest(path)
+        require(bool(hashes), "empty offline input tree: " + str(source))
+        trees[str(source)] = dict(destination=source.name, sha256=hashlib.sha256(
+            json.dumps(hashes, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest())
+    require(all(inputs[origin["metadata"]] == metadata_hashes[name] for name, origin in origins.items()),
+            "offline metadata changed during preflight")
+    project_sha256 = hashlib.sha256(project_bytes).hexdigest()
+    require(digest(project_path) == project_sha256, "offline build requirements changed during preflight")
+    return dict(schema="quantbt.night.n05.offline_tooling.v1", build_backend=build["build-backend"],
+                requirements=requirements, pyproject=dict(path=str(project_path), sha256=project_sha256),
+                admitted_roots={n: str(p) for n, p in admitted.items()},
+                versions=dict(OFFLINE_TOOLING_VERSIONS), origins=origins, metadata_sha256=metadata_hashes,
+                input_trees=trees, input_files=inputs, input_sha256=hashlib.sha256(
+                    json.dumps(inputs, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest())
+
+
+def offline_backend(stage, destination):
+    """Copy preflighted tooling into owned scratch for -I -S hook children."""
+    stage, destination = canonical(stage, exists=True), canonical(destination)
+    require(destination.is_relative_to(PHASE) and destination.parent == stage.parent
+            and destination != stage, "offline backend destination must be an owned scratch sibling")
+    identity = offline_tooling_identity(stage)
+    require(all(not destination.is_relative_to(Path(root)) for root in identity["admitted_roots"].values()),
+            "offline backend destination overlaps an admitted environment")
+    destination.mkdir()
+    expected_staged = {}
+    # Keep setuptools' vendor tree intact and also expose the selected wheel at top level.
+    for source, tree in identity["input_trees"].items():
+        source = Path(source)
+        for filename, expected in identity["input_files"].items():
+            path = Path(filename)
+            if path.is_relative_to(source):
+                target = tree["destination"] + "/" + path.relative_to(source).as_posix()
+                require(target not in expected_staged, "ambiguous offline staging target")
+                copy_file(path, destination / target)
+                expected_staged[target] = expected
+    staged = {n: digest(p) for n, p in tree_files(destination).items()}
+    require(staged == expected_staged, "offline tooling changed while copying")
+    require(offline_tooling_identity(stage) == identity, "offline tooling changed during staging")
+    return dict(identity, staged_files=staged,
                 method="EXISTING_REQUIREMENTS_COPIED_TO_ISOLATED_MINUS_I_MINUS_S_NO_FETCH")
 
 

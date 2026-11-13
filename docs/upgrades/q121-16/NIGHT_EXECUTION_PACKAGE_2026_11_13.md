@@ -2,8 +2,18 @@
 
 ## Status And Purpose
 
-**PROPOSED_WAITING_OWNER_APPROVAL; no goal or runtime work starts from this
-planning edit.** Prepared 13 November 2026, Asia/Saigon, from `5516400`.
+**APPROVED_RUNNING_LOCAL_ONLY.** Original proposal prepared 13 November 2026,
+Asia/Saigon, from `5516400`; owner subsequently approved Q121-N01--N05 and the
+12-hour goal. Launch08:22:48UTC, hard stop20:22:48UTC on13November2026. Repeated
+approval does not restart that clock. Original prospective protocol below is
+preserved; current actual evidence is recorded in the linked stage reports.
+
+Owner amendments preserve all FAILs/costs: N01 wall20->60minutes; one third
+N03 cold successor; N04 namespace successor beyond the original global6; and
+the latest narrow N04 receipt-key/N05 offline-origin preparation successors.
+These are explicit exceptions, not a claim the original successor cap passed.
+N04 deadline15:38UTC, N05deadline13:27UTC and all other original caps remain.
+Further N04 cache-inventory recovery is still awaiting its own disposition.
 The owner requested one approval covering the enumerated work rather than
 another approval for each in-scope preparation, test, cleanup or transition.
 

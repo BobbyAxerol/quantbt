@@ -14,12 +14,13 @@ class ArtifactStage(NightStage):
         pins=super().pins()
         pins.update(source_inventory()[3])
         paths=[ROOT/'docs/upgrades/q121-16/N05_LOCAL_ARTIFACT_REGISTRATION.md',
+               ROOT/'docs/upgrades/q121-16/N05_OFFLINE_ORIGIN_SUCCESSOR_01.md',
                ROOT/'tests/tools/test_night168_package.py']
         pins.update({str(p.relative_to(ROOT)):digest(p) for p in paths})
         return pins
 
 
-STAGE=ArtifactStage(5,started=1794565620,wall_seconds=10800,command_seconds=10800,
+STAGE=ArtifactStage(5,revision=2,started=1794565620,wall_seconds=10800,command_seconds=10800,
     retained_mib=128,scratch_mib=4096)
 LANE,SCRATCH=STAGE.lane,STAGE.scratch
 N04=ROOT/'.maturin/q121-16-7/attempt-001/night-n04-03'
@@ -47,10 +48,11 @@ def dependencies(action):
 
 
 def worker(action):
-    from .night168_package import build_core,install,native_provenance,source_inventory
+    from .night168_package import build_core,install,native_provenance,source_inventory,offline_tooling_identity
     if action=='preflight':
         native=native_provenance(); _,_,package,pins=source_inventory()
         result=dict(status='PASS_NO_ACCOUNT_NO_BUILD',native=native,package_sources=package,
+            offline_build_tools=offline_tooling_identity(ROOT),
             source_pins=pins,source_gate='N04_EXACT_PARITY_PASS',
             performance='N04_NAMED_HOLDS_REMAIN_RELEASE_BLOCKING',publication='NOT_AUTHORIZED')
         save(LANE/'preflight.json',result); return dict(status=result['status'],files=len(package))

@@ -1,5 +1,10 @@
 # N05 - Offline Backend Preparation Hold
 
+Current successor checkpoint: [actual preflight report](N05_OFFLINE_PREFLIGHT_CHECKPOINT.md).
+The owner approved offline-origin recovery; its271pure/architecture PASS did
+not substitute for actual tooling admission, which exposed vendored metadata
+ambiguity before any hook. Original lane01 facts below remain historical.
+
 Current local status:261 pure tests/architecture/native-source preflight PASS;
 first build preparation FAIL_RETAINED. Zero PEP517 hooks ran, zero wheel/sdist
 produced, zero installed/financial/optimizer calls. This is not an artifact

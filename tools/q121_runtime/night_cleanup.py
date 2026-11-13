@@ -14,14 +14,15 @@ from .qualify import digest
 
 
 def cleanup(stage,round_name):
-    if stage not in (4,5) or round_name not in ('failed-01','final'):
+    if stage not in (4,5) or round_name not in ('failed-01','failed-02','final'):
         raise ValueError('REGISTERED_NIGHT_CLEANUP_ONLY')
-    if round_name=='failed-01' and stage!=5:
+    if round_name.startswith('failed-') and stage!=5:
         raise ValueError('ONLY_N05_FAILED_PREPARATION_REGISTERED')
     phase=ROOT/f'.maturin/q121-16-{stage+3}/attempt-001'
     destination=phase/f'night-n0{stage}-cleanup-{round_name}.json'
     if destination.exists(): raise ValueError('CLEANUP_RECEIPT_EXISTS_NO_RETRY')
-    if round_name=='failed-01': targets=[phase/'scratch/night-n05-01']
+    if round_name.startswith('failed-'):
+        targets=[phase/('scratch/night-n05-'+round_name.removeprefix('failed-'))]
     else:
         targets=list((phase/'scratch').glob(f'night-n0{stage}-*'))
         if stage==5:
@@ -61,5 +62,5 @@ def cleanup(stage,round_name):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__); p.add_argument('--stage',type=int,choices=(4,5),required=True)
-    p.add_argument('--round',choices=('failed-01','final'),required=True); a=p.parse_args()
+    p.add_argument('--round',choices=('failed-01','failed-02','final'),required=True); a=p.parse_args()
     print(json.dumps(cleanup(a.stage,a.round),sort_keys=True))
