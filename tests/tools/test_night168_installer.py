@@ -61,7 +61,7 @@ def test_artifact_custody_rechecks_bytes_after_initial_read(tmp_path,monkeypatch
 @pytest.mark.parametrize('claimed',(False,True))
 def test_interrupted_sdist_preserves_bytes_and_never_moves_claimed_target(tmp_path,monkeypatch,claimed):
     from tools.q121_runtime import night168_installer as helper
-    phase=tmp_path/'phase'; previous=phase/'night-n05-04'
+    phase=tmp_path/'phase'; previous=phase/'attempt-001/night-n05-04'
     receipt=previous/'commands/install-sdist/receipt.json'; receipt.parent.mkdir(parents=True)
     receipt.write_bytes(b'failed')
     intent=previous/'install-sdist-logs/uv-install-intent.json'; intent.parent.mkdir()
@@ -69,7 +69,7 @@ def test_interrupted_sdist_preserves_bytes_and_never_moves_claimed_target(tmp_pa
     external=tmp_path/'external'; old=external/'sdist'; (old/'site').mkdir(parents=True)
     (old/'site/partial.py').write_bytes(b'partial bytes')
     if claimed: (old/'consumer-intent.json').write_bytes(b'claimed')
-    lane=phase/'night-n05-05'; lane.mkdir()
+    lane=phase/'attempt-001/night-n05-06'; lane.mkdir()
     monkeypatch.setattr(helper.p,'PHASE',phase)
     monkeypatch.setattr(helper.p,'EXTERNAL',external)
     digest=helper.p.digest

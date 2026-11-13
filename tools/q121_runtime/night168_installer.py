@@ -155,14 +155,19 @@ def audit(lane,kind):
     return result
 
 
-def preserve_interrupted_sdist(lane):
-    """Preserve incomplete installer bytes before the one approved fresh target."""
-    previous=p.PHASE/'night-n05-04'
+def interrupted_lineage():
+    previous=p.PHASE/'attempt-001/night-n05-04'
     receipt=previous/'commands/install-sdist/receipt.json'
     intent=previous/'install-sdist-logs/uv-install-intent.json'
     p.require(p.digest(receipt)=='9f56596e227e4e5953ef212a385cf65a773658d2a4571654fde334e3bdcc03d3'
         and p.digest(intent)=='00c51f5a6c2bbe32d17c72ac54140fbc2cb5ee25513b5ad2c718d71d732b8829',
         'exact interrupted installer lineage required')
+    return receipt,intent
+
+
+def preserve_interrupted_sdist(lane):
+    """Preserve incomplete installer bytes before the one approved fresh target."""
+    receipt,intent=interrupted_lineage()
     old=p.canonical(p.EXTERNAL/'sdist',exists=True)
     p.require(not (old/'consumer-intent.json').exists(),'interrupted target already claimed')
     destination=lane/'interrupted-sdist-target'

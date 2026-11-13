@@ -18,6 +18,7 @@ class ArtifactStage(NightStage):
                ROOT/'docs/upgrades/q121-16/N05_METADATA_RECORD_SUCCESSOR_02.md',
                ROOT/'docs/upgrades/q121-16/HARNESS_RECOVERY_PACKAGE_2026_11_13.md',
                ROOT/'docs/upgrades/q121-16/N05_CUSTODY_SOURCE_RECOVERY_01.md',
+               ROOT/'docs/upgrades/q121-16/N05_SDIST_ORIGIN_RECOVERY_02.md',
                ROOT/'docs/upgrades/q121-16/SCRATCH_INVENTORY_RECOVERY_2026_11_13.md',
                ROOT/'tests/tools/test_night_stage_inventory.py',
                ROOT/'tests/tools/test_night168_installer.py',
@@ -26,8 +27,8 @@ class ArtifactStage(NightStage):
         return pins
 
 
-STAGE=ArtifactStage(5,revision=5,started=1794565620,wall_seconds=10800,command_seconds=10800,
-    retained_mib=128,scratch_mib=4096,successor_grant='N05_SDIST_INVENTORY_SUCCESSOR_20261113')
+STAGE=ArtifactStage(5,revision=6,started=1794565620,wall_seconds=10800,command_seconds=10800,
+    retained_mib=128,scratch_mib=4096,successor_grant='N05_SDIST_ORIGIN_RECOVERY_20261113')
 LANE,SCRATCH=STAGE.lane,STAGE.scratch
 PREVIOUS=STAGE.phase/'night-n05-04'
 N04=ROOT/'.maturin/q121-16-7/attempt-001/night-n04-03'
@@ -63,6 +64,8 @@ def dependencies(action):
 def worker(action):
     from .night168_package import build_core,install,native_provenance,source_inventory,offline_tooling_identity
     if action=='preflight':
+        from .night168_installer import interrupted_lineage
+        interrupted_lineage()
         native=native_provenance(); _,_,package,pins=source_inventory()
         result=dict(status='PASS_NO_ACCOUNT_NO_BUILD',native=native,package_sources=package,
             offline_build_tools=offline_tooling_identity(ROOT),
