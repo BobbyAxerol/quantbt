@@ -1,0 +1,140 @@
+{
+  "schema": "quantbt.phase_report.v1_3",
+  "phase_id": "Q121-16",
+  "status": "PARTIAL_ACCEPTANCE_OWNER_SCOPE_RECORDED_PREPARATION_ONLY",
+  "reconciliation_kind": "METADATA_AND_DOCUMENTATION_ONLY",
+  "source": {
+    "approved_base_sha": "a5fbde378635c170103becbd294e182f98ba065a",
+    "candidate_sha": "a5fbde378635c170103becbd294e182f98ba065a",
+    "dirty_tree_recorded": true,
+    "preserved_owner_change": "upgrade/implement.md unrelated Documentation link/anchor marker",
+    "core_version": "1.2.1",
+    "native_version": "0.4.4",
+    "latest_runtime_entry": ".maturin/q121-16-8/attempt-001/runtime-actual-05/entry.json",
+    "latest_runtime_entry_sha256": "e70d2badae65d9bd33c4d1c1e785ef625ebfa11c77fcc935b4c57779ea8d343e",
+    "latest_runtime_source_pins": 935,
+    "artifact_digests": [
+      {"role": "core_wheel_and_sdist_built_wheel", "sha256": "f93303ac5fc08177402441befb36f31bf616ea9dc5bdf90668d90b4eda164d4e"},
+      {"role": "core_sdist", "sha256": "02b7df7f7c8fe10120d29b660e8d91079bce5fd1c6ca57a18dd12d60655931fa"},
+      {"role": "native_wheel", "sha256": "e54cdfb1a48be6706f91890d3afc1c1eea70111a2a15faeacbe3ac596a0c16fa"}
+    ]
+  },
+  "execution": {
+    "repository_modified": true,
+    "production_source_modified": false,
+    "market_backtest_run": false,
+    "native_account_run": false,
+    "optimizer_run": false,
+    "archive_payload_decoded": false,
+    "build_or_install_run": false,
+    "private_api_called": false,
+    "network_called": false,
+    "live_actions_authorized": false,
+    "ci_push_release_authorized": false,
+    "runtime_grant_renewed": false
+  },
+  "work_packages": [
+    {"id": "Q121-16-W05", "work": "current acceptance and claim matrix", "status": "DOCUMENTATION_UPDATED_NOT_WHOLE_GUIDE_ACCEPTANCE"},
+    {"id": "Q121-16-W06", "work": "owner scope decisions and completion design", "status": "DESIGN_REVIEW_READY_NO_IMPLEMENTATION_GRANT"}
+  ],
+  "contracts_changed": [],
+  "issue_refs": [68, 69, 70, 71, 72],
+  "tests": {"planned": 0, "run": 0, "passed": 0, "failed": 0, "skipped": 0, "not_run": 0, "result_manifest": null},
+  "metadata_checks": {
+    "status": "PASS_METADATA_LINKS_AND_CUSTODY",
+    "new_domain_or_runtime_pass_claim": false,
+    "source_pins_checked": 935,
+    "artifact_references_checked": 5,
+    "historical_documents_checked": 13,
+    "source_or_artifact_drift": 0,
+    "original_failure_retained": true,
+    "owner_hunk_preserved": true,
+    "scratch_remaining_bytes": 0,
+    "link_anchor_files_checked": 6,
+    "protected_document_manifest_sha256": "f53e28528283cec87f054367163974d8cd5d027045675095a8e8488030a965cc",
+    "protected_document_manifest_encoding": "SHA256 of UTF-8 json.dumps(path-to-SHA256 map,sort_keys=True,separators=(',',':'))",
+    "protected_historical_documents": [
+      "docs/upgrades/q121-16/N01_SOURCE_COLD_REPORT.md",
+      "docs/upgrades/q121-16/N02_NATIVE_REPORT.md",
+      "docs/upgrades/q121-16/N03_ARCHIVE_REPORT.md",
+      "docs/upgrades/q121-16/N04_FINAL_PERFORMANCE_REPORT.md",
+      "docs/upgrades/q121-16/N05_LOCAL_ARTIFACT_REPORT.md",
+      "docs/upgrades/q121-16/NIGHT_LOCAL_CLOSEOUT.md",
+      "docs/upgrades/q121-16/NIGHT_LOCAL_CLOSEOUT_RESULT.json",
+      "docs/upgrades/q121-16/NIGHT_REMAINING_WORK_AUDIT.md",
+      "docs/upgrades/q121-16/NIGHT_REMAINING_WORK_AUDIT.json",
+      "docs/upgrades/q121-16/RUNTIME_CONTROLLER_REPORT.md",
+      "docs/upgrades/q121-16/RUNTIME_COLD_RECOVERY_REPORT.md",
+      "upgrade/QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md",
+      "upgrade/QUANTBT_HISTORICAL_DATA_REQUIREMENTS_ARB_EXECUTION_V1_VI.md"
+    ]
+  },
+  "validity": {
+    "financial": "REUSED_SCOPED_EVIDENCE_NO_NEW_PROOF",
+    "causality": "REUSED_RECORDED_SCOPE_NO_NEW_PROOF",
+    "numeric": "REUSED_SCOPED_EVIDENCE_NO_NEW_PROOF",
+    "data_coverage": "BOUNDED_MODELED_QUALIFIED_STRICT_FIDELITY_BLOCKED",
+    "public_route": "LOCAL_ENUMERATED_CONSUMERS_PASS_NOT_ALL_GUIDE_ROWS"
+  },
+  "completed_evidence": {
+    "pexec": {"status": "CLOSED_SCOPED_PASS", "native_accounts_executed": 1, "rerun_in_this_review": false, "cold_result": ".maturin/q121-16-8/attempt-001/runtime-actual-04/cold-result.json", "packet_manifest_sha256": "e72c4d67d5f927522b9a83e2102f952f25120d2911f284839eda3fee7c2df081"},
+    "installed_rosters": {"status": "CLOSED_SCOPED_PASS", "targets": ["wheel", "sdist"], "proposals": 24, "financial_invocations": 44, "figures": 96, "exports": 76, "financial_digest_equal": true, "result_pattern": ".maturin/q121-16-8/attempt-001/runtime-actual-05/output-installed-{target}/result.json", "currently_installed": false},
+    "latest_cleanup": {"receipt": ".maturin/q121-16-8/attempt-001/runtime-actual-05/cleanup.json", "status": "PASS_SCOPED_CLEANUP", "scratch_remaining_bytes": 0},
+    "review_new_financial_invocations": 0,
+    "review_new_proposals": 0
+  },
+  "performance": {
+    "comparison_scope": "historical N04 B2/B0 and B2/B1, unchanged",
+    "status": "PARTIAL_NO_EXCEPTION_APPROVED",
+    "passed_comparisons": 6,
+    "inconclusive_comparisons": 28,
+    "mode1_b2_b0_p50_ratio": 1.106559,
+    "mode1_b2_b0_p50_ci": [1.066604, 1.153291],
+    "margins": {"p50": 1.05, "p95": 1.10, "rss": 1.10},
+    "artifacts": ["docs/upgrades/q121-16/N04_FINAL_PERFORMANCE_REPORT.md"]
+  },
+  "open_defects": [],
+  "open_acceptance_findings": [
+    {"id": "R01", "owner": "Q121-16.5", "kind": "CAPABILITY_INGRESS_GAP", "status": "KEEP_TARGET_PREPARE_COMPLETION", "targets": ["G01/P04", "G02/P05", "G03/P06"]},
+    {"id": "R03", "owner": "Q121-16.6", "kind": "SHARED_REPLAY_COORDINATOR_AND_NUMERAIRE_GAP", "status": "KEEP_TARGET_PREPARE_COMPLETION"},
+    {"id": "R04", "owner": "Q121-16.7", "kind": "PRODUCER_TELEMETRY_GAP", "status": "KEEP_GATE_PREPARE_REMEDIATION"},
+    {"id": "R05", "owner": "Q121-16.7", "kind": "SUPPORTED_LATENCY_REGRESSION_FINDING", "status": "KEEP_GATE_PREPARE_REMEDIATION"},
+    {"id": "R06", "owner": "Q121-16.7", "kind": "FRESH_CARRY_STUDY_CLAIM_NOT_QUALIFIED", "status": "AUDIT_REUSE_BEFORE_NEW_ADMISSION"},
+    {"id": "R07", "owner": "Q121-16.6/Q121-16.7", "kind": "PRESET_AND_SOAK_COVERAGE_INVENTORY", "status": "KEEP_TARGET_PREPARE_COMPLETION"},
+    {"id": "R08", "owner": "Q121-16.8", "kind": "FINAL_SCOPE_HANDOFF_AND_SEPARATE_REMOTE_GATES", "status": "NOT_READY_FOR_TOTAL_ACCEPTANCE"}
+  ],
+  "declared_limitations": [
+    {"id": "R02", "status": "OWNER_ACCEPTED_CLAIM_LIMIT_DATA_BLOCKED", "claims_not_qualified": ["strict observed sequence", "true passive queue and command/ack latency", "empirical cost and impact calibration", "venue-native RFQ/spread execution"], "bounded_modeled_profiles_retained": true},
+    {"id": "INHERITED_16_4", "status": "PRESERVE_PREVIOUS_OWNER_DISPOSITIONS", "not_reopened": ["bounded/shared composition pilots", "pre-expiry versus through-expiry/three cycles", "option and receipt source/lifecycle blockers", "basis/financed-carry activity support8/20", "negative or inconclusive economics"]},
+    {"id": "OUTPUT_BOUNDS", "status": "MEASURED_OUTPUT_ADMISSION_NOT_STATIC_WHOLE_GRAPH_PROOF"},
+    {"id": "PLATFORM", "status": "LOCAL_CPYTHON312_ONLY_REMOTE_AND_PUBLIC_PROOF_NOT_RUN"}
+  ],
+  "scope_changes": [
+    {"decision": "KEEP_SOFTWARE_TARGETS_PREPARE_PACKAGE", "owner_approved": true, "production_or_finance_grant": false},
+    {"decision": "KEEP_PERFORMANCE_GATES_PREPARE_REMEDIATION", "owner_approved": true, "performance_exception": false},
+    {"decision": "LIMIT_UNOBSERVED_RELEASE_FIDELITY_CLAIMS_KEEP_BLOCKED", "owner_approved": true, "full_guide_pass": false, "data_project_activated": false}
+  ],
+  "claims": {
+    "allowed": ["current status reconciled to scoped evidence", "owner scope decisions recorded", "completion package prepared"],
+    "not_allowed": ["all310records pass", "whole guide complete", "performance gate fully closed", "venue-exact calibration", "release ready", "published"],
+    "evidence_class": "METADATA_RECONCILIATION_NOT_NEW_RUNTIME_EVIDENCE",
+    "requirements_registered": 310,
+    "original_work_packages": 96,
+    "requirements_newly_executed": 0
+  },
+  "review": {
+    "reviewer": "one bounded read-only sidecar; parent independently checked ingress and fidelity sources",
+    "reviewed_sha": "a5fbde378635c170103becbd294e182f98ba065a",
+    "scope": "exact G01-G03 versus N02 variants and observed/calibration evidence, not final artifact requalification",
+    "final_document_review": "NO_CONCRETE_FINDINGS_IN_REQUESTED_STATUS_AUTHORITY_SCOPE",
+    "proposed_api_contract_review": "OWNER_SEMANTICS_APPROVAL_PENDING_NOT_IMPLEMENTED",
+    "receipt": "docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md",
+    "merge_state": "NOT_REQUESTED",
+    "release_state": "NOT_AUTHORIZED"
+  },
+  "artifacts": [
+    "docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md",
+    "docs/upgrades/q121-16/REMAINING_ACCEPTANCE_COMPLETION_PACKAGE.md",
+    "docs/maintenance/Q121_ACCEPTANCE_RECONCILIATION_CLEANUP.md"
+  ]
+}

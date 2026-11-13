@@ -1,6 +1,16 @@
 # Build And Test Cleanup
 
-Latest Q121-16.5 transitive source/admission review exit:
+Current Q121 acceptance reconciliation:
+[status](upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md),
+[completion design](upgrades/q121-16/REMAINING_ACCEPTANCE_COMPLETION_PACKAGE.md)
+and [metadata-only custody](maintenance/Q121_ACCEPTANCE_RECONCILIATION_CLEANUP.md).
+No new scratch/env/cache/account/build or deletion; old runtime/cleanup receipts
+are unchanged. The most recent executed consumer cleanup remains
+[runtime controller closeout](maintenance/Q121_RUNTIME_CONTROLLER_CLEANUP.md),
+with both installed rostersPASS/scratch0. Older entries below are historical,
+not a current claim that those consumers or P-EXEC still wait for execution.
+
+Historical Q121-16.5 transitive source/admission review exit:
 [Review](upgrades/q121-16-5/REASON_SOURCE_CLOSURE_REVIEW.md),
 [facts](upgrades/q121-16-5/reason_source_review.json) and
 [no-scratch closeout](maintenance/Q121_16_5_REASON_SOURCE_REVIEW_CLEANUP.md).

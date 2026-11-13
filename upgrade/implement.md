@@ -2,6 +2,42 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
+**Current acceptance (13 November2026; after a5fbde3):**
+[Current status and eight decision rows](../docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md)
+supersede only the dashboard labels below, never original receipts. Q121-16.1--
+16.4 are closed in their accepted local scopes;16.5--16.8 remain partial as
+listed below. No whole-guide/goal/release-ready claim, CI/push or publication.
+
+| Owner | Current evidence | Still open |
+|---|---|---|
+|16.5 /N01--N02 |Source/cold and seven native cases PASS |ExactG01--G03; strict observed/calibration claims |
+|16.6 /N03 |Actual annual archive/APF and scoped visuals PASS |Joint shared-capital replay/numeraire; wider presets |
+|16.7 /N04 |17public/fourAPF timing cells; P-TA28x128; full P-EXEC saved-packet coldPASS |Producer telemetry; Mode1 latency regression; fresh carry and sustained resource coverage |
+|16.8 /N05+successors |Exact core/native artifacts; original six financial controls plus both installed Mode4/5/APF/CLI/plot rostersPASS |Final accepted-scope handoff, remote/platform/public proofs |
+
+[Latest scoped receipt](../docs/upgrades/q121-16/RUNTIME_CONTROLLER_REPORT.md):
+935pins;4newcontroller tests/architecture/identities/two installed rostersPASS.
+24proposals/44financial invocations plus earlierP-EXEC1=45/47; no completed
+account/study rerun. Host cleanupPASS/scratch0, artifacts and all oldFAILs kept.
+Performance remains6PASS/28INCONCLUSIVE, including Mode1 latency regression;
+neither missing counters nor missing data becomes zero/PASS. Current requests
+are metadata/docs and owner scope decisions only; expired execution grants
+and the original12h clock are not reset. No new phase or310/96count expansion.
+**Owner decisions now recorded:** retain software targetsR01/R03/R07 and
+performance gatesR04/R05/R06; prepare contracts/traces/admission first. Strict
+sequence/queue/ack-latency/empirical-cost/venue-native claimsR02 stayBLOCKED in
+this release scope, while qualified bounded/modeled profiles remain usable.
+No new data/calibration project, production patch, build or finance is granted.
+[Ordered completion package](../docs/upgrades/q121-16/REMAINING_ACCEPTANCE_COMPLETION_PACKAGE.md)
+attaches to the existing16.5--16.8 owners; implementation/runtime approvals
+remain separate. Previously accepted16.4limits are not reopened.
+
+### Historical Night Planning Checkpoint (Superseded)
+
+The following planning/progress text is retained as history. Its pending/run
+labels are not current authority; use the current table and linked decision
+register above. Every original artifact/receipt/report remains unchanged.
+
 **Owner approved - five-stage local overnight package (13 November 2026, Asia/Saigon):**
 [Execution registration](../docs/upgrades/q121-16/NIGHT_REGISTRATION_2026_11_13.md):
 goal launched 15:22:48 Asia/Saigon, ceiling 12h; N01 source/cold and N02 bounded
@@ -14,7 +50,7 @@ native/account/build calls in N01. [N02 report](../docs/upgrades/q121-16/N02_NAT
 seven fresh terminal accounts/seven cold PASS/18 fills, no retry or build;
 host cleanup PASS, scratch zero. Exact G01-G03 and observed/calibration remain
 held. N03 requires independent coordinator/numeraire/archive admission.
-**N03 current:** [actual archive/APF report](../docs/upgrades/q121-16/N03_ARCHIVE_REPORT.md):
+**N03 at historical checkpoint:** [actual archive/APF report](../docs/upgrades/q121-16/N03_ARCHIVE_REPORT.md):
 four real 365-day account panels pass frame/folder/resolver/CLI and independent
 returns; 164 cold/eight projection/eight artist tests PASS (prior work reused).
 Owner-approved third cold successor qualifies eight APF visual requests/12 new
@@ -22,7 +58,7 @@ Figures/PNG/SVG/PDF; old FAILs kept. Joint replay HOLD for coordinator/FX;
 host cleanup PASS/scratch0, no new finance. Global technical successors7/6 used
 with explicit owner N04 exception; no automatic successor remains. N04 performance
 qualification continues; no CI/release.
-**N04 current:** [controls/progress](../docs/upgrades/q121-16/N04_PROGRESS_AND_HOLD.md),
+**N04 at historical checkpoint:** [controls/progress](../docs/upgrades/q121-16/N04_PROGRESS_AND_HOLD.md),
 [encoder ablation](../docs/upgrades/q121-16/N04_ENCODER_ABLATION_REPORT.md):11
 controls retained;405nodes qualified139reused+266fresh,3APF-source tests and
 architecture PASS. Encoder byte stream/full native/measurement parity PASS;
@@ -47,7 +83,7 @@ no CI/push/merge/tag/PyPI. Existing runtime statuses below are unchanged.
 No goal or execution starts from this planning edit; new semantics, core
 correctness changes, budget overruns and missing data still need a decision.
 
-**Current result - Q121-16.5 reason source review complete; native admission proposed:**
+**Historical result - Q121-16.5 reason source review complete; native admission proposed:**
 [Source review](../docs/upgrades/q121-16-5/REASON_SOURCE_CLOSURE_REVIEW.md),
 [facts](../docs/upgrades/q121-16-5/reason_source_review.json),
 [registration](../docs/upgrades/q121-16-5/REASON_SOURCE_REVIEW_REGISTRATION.md),
@@ -44082,7 +44118,13 @@ installed. No automatic push, main merge, tag, CI, release or production activat
 <a id="q121-followup-acceptance"></a>
 ### Q121 Follow-Up Acceptance - Current Debt, Public Alphas And Real Data
 
-**Status:** Q121-16.1_TO_16.3_LOCAL_SCOPE_COMPLETE / Q121-16.4_TO_16.6_APPROVED_SEQUENTIAL_GOAL / Q121-16.7_TO_16.8_PROPOSED.
+**Status:** Q121-16.1_TO_16.4_ACCEPTED_LOCAL_SCOPES / Q121-16.5_TO_16.8_PARTIAL / OWNER_SCOPE_RECORDED_SOURCE_PREPARATION_ONLY.
+**Current authority:** [current status](../docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md)
+and [completion package](../docs/upgrades/q121-16/REMAINING_ACCEPTANCE_COMPLETION_PACKAGE.md).
+Software targets and performance gates are retained; unobserved fidelity claims
+are owner-limited/BLOCKED. No new production/build/finance/remote activation.
+The paragraphs below preserve the original planning/sequential approval history,
+not a current statement that completed N04/N05 work is still unauthorized/unrun.
 **Authority:** the owner requests a detailed assessment of existing/missing
 tests and smaller phases to close acceptance, with public simulated strategies
 executed through QuantBT on real data. This is planning permission only.
@@ -44091,7 +44133,7 @@ The accepted Q121-16 local disposition and all old receipts remain unchanged.
 The owner additionally requests [performance/resource work in every subphase](#q121-followup-optimization-contract)
 and [actual public strategy execution](#q121-followup-public-strategies), not
 only helper/oracle tests. The initial proposal is superseded by the approval below.
-**Current execution approval:** Q121-16.1/16.2/16.3are locally complete in their
+**Historical sequential execution approval:** Q121-16.1/16.2/16.3are locally complete in their
 recorded scopes. The [16.3disposition](../docs/upgrades/q121-16-3/phase_report.md)
 closes four studies, measurement/accounting/support, source/readback and cleanup;
 the old undefined-OOS failure and every prior receipt remain retained.
@@ -44118,8 +44160,8 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | CLOSED_BOUNDED_CURRENT_CAPABILITY_WITH_OWNER_ACCEPTED_LIMITS / NOT_FULL_GUIDE_PASS / 16.6_AND_16.8_DEPENDENCIES_RETAINED |
 | [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | N01_SOURCE_AND_N02_SEVEN_NATIVE_PASS / EXACT_G01_G03_AND_OBSERVED_LIMITS_HELD / PHASE_OPEN |
 | [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | N03_ACTUAL_RETURN_AND_SCOPED_VISUAL_PASS / JOINT_REPLAY_HOLD / PHASE_PARTIAL |
-| [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | N04_FIXED_PARITY_AND_TA_STUDY_PASS / CARRY_FORECAST_AND_TIMING_WRAPPER_HELD |
-| [Q121-16.8](#q121-16-8) |16-W01..W06 | Final-source artifacts, applicable coverage, separately authorized remote gate and handoff | N05_PURE_PROVENANCE_PASS / OFFLINE_BACKEND_PREPARATION_FAIL_RETAINED / NO_FINAL_ARTIFACT |
+| [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | TIMING_MEASUREMENTS_TA_AND_PEXEC_COMPLETE / TELEMETRY_CARRY_AND_PERFORMANCE_PARTIAL |
+| [Q121-16.8](#q121-16-8) |16-W01..W06 | Final-source artifacts, applicable coverage, separately authorized remote gate and handoff | EXACT_LOCAL_ARTIFACTS_AND_INSTALLED_MODE5_APF_CLI_PLOTS_PASS / FINAL_SCOPE_AND_REMOTE_HELD |
 
 **Common Admission And Scientific Contract:**
 - First resolve existing assertions, exact source/artifact/data/clock/retention
@@ -48041,7 +48083,8 @@ approved calibration/performance change; retain explicit model/profile versions.
 N01/N02 scoped PASS, N03 partial joint replay, N04 measurements complete with
 mixed gates and unadmitted work, N05 bounded exact local artifacts PASS.
 No whole-guide/release-ready or goal-achieved claim. See
-[current Markdown handoff](../docs/upgrades/q121-16/NIGHT_LOCAL_CLOSEOUT.md),
+[current acceptance and recorded decisions](../docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md),
+[historical Markdown handoff](../docs/upgrades/q121-16/NIGHT_LOCAL_CLOSEOUT.md),
 [26-obligation JSON](../docs/upgrades/q121-16/NIGHT_LOCAL_CLOSEOUT_RESULT.json)
 and [original registration](../docs/upgrades/q121-16/NIGHT_REGISTRATION_2026_11_13.md).
 The original proposed authority/budgets below are now activated prospectively;
@@ -48139,6 +48182,29 @@ Host cleanup176PIDs/433files/0busy,53620736allocatedB removed/observedfree
 +53624832B/scratch0; all artifacts/outputs/oldFAILs retained. Scoped recovery
 closed before18:19:09UTC, not whole-guide/night/releasePASS. Static-prooffalse,
 broaderHOLDs unchanged; no production/Rust/accounting/defaultchange orCI/release.
+**Subsequent status reconciliation and owner scope decision:**
+[current status/strict JSON](../docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md)
+and [completion package](../docs/upgrades/q121-16/REMAINING_ACCEPTANCE_COMPLETION_PACKAGE.md)
+now supersede current dashboard labels. The owner kept R01/R03/R07software
+targets and R04/R05/R06performance gates, while limiting R02unobserved fidelity
+claims toBLOCKED/unclaimed for this release scope. Existing bounded/modeled
+capabilities remain usable;16.4accepted limits are not reopened. No blanket
+full-guidePASS or310/96count change, no production/build/finance grant.
+
+| Ordered child work, not new phases | Existing owner | Prepared work / next approval |
+|---|---|---|
+|Packet A |16.5 /R01 |ExactG01--G03 business-response/frontier/child-expiry contracts, original goldens and compatibility/admission; new semantics need approval before source |
+|Packet B |16.6 /R03/R07 |Existing-engine shared coordinator plus explicit numeraire; frozen five-unique-replay APF recipe, preset inventory; no curve proxy or assumed peg |
+|Packet C |16.7 /R04--R07 |Six authoritative counters, Mode1 cause/parity, carry identity/reuse audit and sustained-lifetime inventory; preserve gate/trials/horizon |
+|Packet D |16.8 /R08 |Final source/evidence/artifact invalidation, affected-only qualification, owner handoff, then separately approved remote/publication |
+
+Current round is metadata/design-only:30m/90command seconds from18:22:30UTC,
+tracked text<=256KiB/scratch0/no deletion. Verify existing receipts, links,
+935sourcepins/fiveartifacts and protected history; no domain test/native import/
+account/optimizer/consumer rerun/build/network/CI. Old runtime grants/deadlines
+are not reset; package implementation/runtime budgets are proposals only.
+No scope reduction for the retained software/performance targets is inferred
+from this approval. See the package's Packet A contract/next-approval section.
 **Prepared:**13 November2026, Asia/Saigon, from5516400; preserve the unrelated
 owner plan hunk and every existing phase/report/failed receipt.
 **Purpose:** one explicit approval grants all enumerated in-scope operations,
@@ -48388,7 +48454,9 @@ layout/example commits, preserve science/contracts/raw engine results.
 
 **Status:** ALL_17_TIMING_AND_FOUR_APF_CELLS_COMPLETE / PERFORMANCE_PARTIAL /
 HOST_CLEANUP_PASS. Fresh P-TA28x128 and11fixed controls complete; fresh carry
-forecast HOLD and full P-EXEC NOT_REGISTERED/NOT_RUN. Of34comparisons,6PASS and
+forecast HOLD. Full P-EXEC was later executed once and completely cold-qualified
+under the separate [scoped successor](../docs/upgrades/q121-16/RUNTIME_CONTROLLER_REPORT.md),
+not rerun or added to the old timing samples. Of34comparisons,6PASS and
 28INCONCLUSIVE; Mode1/B0 latency alone REGRESSION, not hidden by its overall
 counter-support INCONCLUSIVE. All51 startup witnesses qualified; lane010 has
 160source nodes/architecture PASS. The approved guard successor keeps receipt
@@ -48480,9 +48548,12 @@ six financial calls total, matching financial/APF hashes and independent
 accounting; final326-node regression/architecture and host cleanup PASS.
 Scratch0;201592832allocated bytes reclaimed, all artifacts/partial bytes/FAILs
 retained. Completed before13:27UTC/20:27Asia-Saigon, no clock/cap reset.
-[Current bounded report](../docs/upgrades/q121-16/N05_LOCAL_ARTIFACT_REPORT.md)
-states the untested installed CLI/plot/Mode5 and wider qualification claims;
-this is not whole-guide/release-ready certification. Source-only recovery2/2
+[Original bounded report](../docs/upgrades/q121-16/N05_LOCAL_ARTIFACT_REPORT.md)
+records its then-untested installed CLI/plot/Mode5 scope. That specific gap is
+now closed by [two exact installed successor rosters](../docs/upgrades/q121-16/RUNTIME_CONTROLLER_REPORT.md)
+with24proposals/44financial invocations, plus one P-EXEC full saved-packet cold
+qualification. None of the original six controls was rerun. Wider qualification remains
+open; this is not whole-guide/release-ready certification. Source-only recovery2/2
 is exhausted; guard/installer/host exceptions were approved separately.
 Earlier [checkpoint](../docs/upgrades/q121-16/N05_OFFLINE_PREFLIGHT_CHECKPOINT.md)
 and [hold](../docs/upgrades/q121-16/N05_PREPARATION_HOLD.md) remain historical.
@@ -48490,9 +48561,10 @@ The [26-obligation checkpoint](../docs/upgrades/q121-16/NIGHT_REQUIREMENTS_CHECK
 reconciles96WP/310IDs, nine historical manifest references, seven N02 packet
 chains,32visual exports and82compressed study chunks without new execution;
 this is custody/coverage evidence, not final artifact or goal completion.
-The [current cross-stage handoff](../docs/upgrades/q121-16/NIGHT_LOCAL_CLOSEOUT.md)
-and [updated obligation dispositions](../docs/upgrades/q121-16/NIGHT_LOCAL_CLOSEOUT_RESULT.json)
-supersede only current-status summaries, not those historical receipts.
+The [current cross-stage status](../docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md)
+supersedes current labels in the [earlier handoff](../docs/upgrades/q121-16/NIGHT_LOCAL_CLOSEOUT.md)
+and [26-obligation snapshot](../docs/upgrades/q121-16/NIGHT_LOCAL_CLOSEOUT_RESULT.json),
+not those immutable historical receipts or their original scopes.
 **Goal:** qualify the exact final accepted local source on wheel/sdist/native
 consumers, preserve limits/privacy and present an honest release-review handoff.
 **Entry / Dependencies:** relevant N01..N04 correctness/contract gates closed;
@@ -48609,7 +48681,10 @@ retain versioned metric contracts and original scientific receipts.
 **Status:** PARTIAL_N04_QUALIFICATION;17public cells/fourAPF cells measured,
 6/34comparisonPASS and28INCONCLUSIVE, with Mode1/B0 latency regression retained.
 Exact encoder/fixed-account parity and fresh P-TA28x128 complete; carry forecast,
-P-EXEC and broader performance claims remain held. Host cleanupPASS/scratch0.
+producer telemetry and broader performance claims remain held. P-EXEC separately
+executed once/full-saved-packet coldPASS; see
+[current scope and recorded decisions](../docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md).
+Host cleanupPASS/scratch0.
 See [current report](../docs/upgrades/q121-16/N04_FINAL_PERFORMANCE_REPORT.md).
 **Goal:** resolve current measurable performance risks with actual work,
 correctness-first optimization and sufficient full-study evidence.
@@ -48662,13 +48737,16 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
-**Status:** N05_EXACT_LOCAL_ARTIFACTS_AND_SIX_CONSUMERS_PASS_WITH_COVERAGE_HOLDS;
+**Status:** EXACT_LOCAL_ARTIFACTS_SIX_FINANCIAL_CONTROLS_AND_TWO_INSTALLED_ROSTERS_PASS_WITH_COVERAGE_HOLDS;
 onecore producer, byte-identical wheel/sdist-built wheel, unchanged exact native,
 326final regression nodes/architecture and host cleanupPASS. All oldFAILs kept.
-Broader installed/mandatory domain/performance coverage and remote/publication
-remain unqualified/unauthorized; no wholephase/release-ready claim. See
+Installed Mode4/5/winner/donor/reporting/APF/CLI/light-darkPNG/SVG/PDF now PASS
+on both exact targets; full P-EXEC cold qualification and cleanup complete.
+Remaining mandatory domain/performance/final-scope and remote/publication
+coverage remain unqualified/unauthorized; no wholephase/release-ready claim. See
+[current reconciliation](../docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md),
 [artifact report](../docs/upgrades/q121-16/N05_LOCAL_ARTIFACT_REPORT.md) and
-[current handoff](../docs/upgrades/q121-16/NIGHT_LOCAL_CLOSEOUT.md).
+[historical handoff](../docs/upgrades/q121-16/NIGHT_LOCAL_CLOSEOUT.md).
 **Goal:** certify the final accepted release scope on exact artifacts after
 follow-up changes, with no stale source certificate or platform overclaim.
 **Entry / Dependencies:**16.1..16.7 relevant gates closed or explicit scoped

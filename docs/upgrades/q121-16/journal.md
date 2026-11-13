@@ -362,3 +362,37 @@ outputs and oldPASS/FAIL retained. Consumers require fresh installation after
 removal. This finite recovery is closed locally, not whole-guide/night/release
 acceptance; broaderHOLDs and static-proof=false remain. No production/Rust/
 accounting/recipe/default change or build/network/CI/push/release.
+
+## Current Acceptance Reconciliation And Owner Decisions
+
+Owner requested synchronized current status and explicit completion/scope
+decisions, without repeating completed P-TA/P-EXEC/installed consumers. This
+metadata/design-only round uses30m/90command seconds from18:22:30UTC,
+tracked text<=256KiB/scratch0/no deletion, not a renewed runtime/night grant.
+[Current matrix](CURRENT_ACCEPTANCE_STATUS.md),
+[strict JSON](CURRENT_ACCEPTANCE_STATUS.json) and
+[ordered completion design](REMAINING_ACCEPTANCE_COMPLETION_PACKAGE.md) supersede
+dashboard labels, never original receipts. Headers/follow-up table/N04/N05/
+16.7/16.8 now acknowledge P-EXEC coldPASS and both installed rostersPASS.
+
+The owner explicitly kept R01/R03/R07software targets, retained R04/R05/R06
+performance gates and approved preparing contracts/traces/admission. R02strict
+sequence/queue/ack-latency/calibration/venue-native claims remainBLOCKED and
+unclaimed for this release scope; qualified bounded/modeled profiles stay.
+No software-target exclusion, performance exception, new data project, API/
+production implementation, build/finance/CI/release was authorized.
+
+One read-only sidecar identified exact G01/P04frontier, G02/P05child-expiry and
+G03/P06cancel-reject gaps; parent checked original ingress/literals and observed
+support sources independently, reviewer closed. D01N only relates to G01;
+no substitute for G02/G03. Required next semantics are proposed for review,
+not fabricated current public fields. Carry reuse comes before any new study;
+five unique APF requests preserve the original replacement alias/inference.
+All935source pins/five artifacts and13historical report/guide files protected;
+metadata/link/custody results are separate from all financial/test PASS counts.
+Final metadata/link/anchor/diff checksPASS:935source pins/five artifacts and
+13historical documents unchanged, existing45financial invocations/24proposals
+reconcile without execution, oldFAIL preserved and runtime scratch/targets absent.
+Final bounded status/authority doc review finds no concrete issue; reviewer
+closed. New domain/suite/native/account/optimizer/build/network/CI calls0,
+new scratch/deletions0; no reclaimed-space claim. Owner hunk remains unstaged.
