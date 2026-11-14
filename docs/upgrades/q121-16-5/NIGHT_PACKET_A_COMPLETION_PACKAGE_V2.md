@@ -1,6 +1,17 @@
 # Packet A Overnight Completion Package V2
 
-**PROPOSED_PENDING_PACKAGE_APPROVAL / NO_EXECUTION_FROM_THIS_DOCUMENT.**
+**PARTIAL_WITH_NAMED_HOLDS / CONDITIONAL_NATIVE_NOT_LAUNCHED.**
+Owner approved N06--N09 and the named12hgoal. Launch14November2026
+00:14:00UTC; hard stop12:14:00UTC/safe stop11:44:00UTC.
+[Immutable launch registration](NIGHT_PACKET_A_V2_REGISTRATION.md) binds the
+approved planning commit`ddcfdfa`. The proposal wording below is historical;
+approval activates only its enumerated gates, not a waiver or scope expansion.
+[Execution report](NIGHT_PACKET_A_V2_REPORT.md): codec/scoped custody and
+complete authored synthetic treesPASS,238distinct testsPASS; host cleanupPASS/
+scratch0. Plain financial JSON for G02has a source-proved cap contradiction;
+full normal/error/public bounds and15native controls remainHELD. No cap change,
+phase closure or goal completion is implied. Proposal and launch clocks below
+remain historical, not reset or silently extended.
 Prepared from local commit `532483f`. The owner approved the codec/oracle
 source/cold direction and requested one overnight approval for about four
 stages with automatic in-scope recovery. This document proposes that complete

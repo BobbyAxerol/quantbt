@@ -574,3 +574,45 @@ Host172PIDs/0busy/825pins unchanged; empty scratch removed, scratch0;
 retainedbeforecleanup1,232,896allocatedB. Pure3.093778812s/peak113,537,024B;
 30smetadataallowance+pure+cleanup0.286405883s=33.380184695supper/600. No old runtime
 deadline reset, finance/study rerun, source/accounting parity or release claim.
+
+## 2026-11-14 - Packet A V2 Approved Launch
+
+Named N06--N09/12hgoal approved; one launch00:14:00UTC, hard stop12:14:00UTC,
+safe stop11:44:00UTC. Planning baseline`ddcfdfa`,2509source pins and exact
+native artifact retained. Nonraw phase cap256MiB/new retained144MiB authorized;
+all per-output caps/economics remain unchanged. Source workers deny native,
+optimizer and network. No financial invocation/staging/build or16.6.
+
+N06round01:46fresh lossless-column codec testsPASS, plus affected legacy/shared
+publisher/finance-history regressionPASS. This is transport/regression evidence,
+not complete output bounds or whole-packet/native qualification. Independent
+N07expected-table authoring and source-supported report/error bounds continue.
+Every command/node/collection has durable ignored receipts; original before-image
+of the shared research publisher retained before additive edits.
+
+## 2026-11-14 - Packet A V2 Source/Cold Disposition
+
+[Report](../q121-16-5/NIGHT_PACKET_A_V2_REPORT.md)/
+[facts](../q121-16-5/night_packet_a_v2_result.json):238distinct purePASS,
+161newly authored/77existing affected regressions;535call attempts include
+534PASS/one retained fixtureFAIL. Both source/cold reviewers closed. Source
+commits`b965d9f`/`f97b0ed`; current production/Rust/economics/defaults unchanged.
+V1byte/tree parity, opt-in lossless frontier columns, scoped native-partial
+custody and complete authored whole-horizon trees tested. Fifteen synthetic
+transport and renderer purposes preserve mandatory audit. No new native proof.
+
+G02expanded plain financial JSON is provably incompatible with262144Bcap:
+independent source lower bound279774B; current renderer on complete authored
+trees761647--787654B. V2wire fits independently; it cannot replace this gate.
+Complete normal/public/error/overflow source certificate remainsHELD. N08not
+launched:0native/account/staging/build/optimizer/network; phase16.5OPEN, goal
+not achieved, no16.6/CI/release or automatic cap amendment.
+
+Fixture expected-history, metadata test classification, negative symlink
+custody and post-report empty-scratch corrections retain old receipts/costs.
+Host cleanupPASS,175PIDs twice/2860pins/final scratch0. Full scratch archived
+and read-back before exact deletion; no source/data/artifact/environment/cache
+or unrelated service loss. See [custody](../../maintenance/Q121_PACKET_A_NIGHT_V2_CLEANUP.md).
+The registered package still has time/budget; its blocker is an unchanged
+report-contract contradiction, not resource exhaustion or permission to weaken
+accounting. Native may follow only after the genuine missing gates qualify.

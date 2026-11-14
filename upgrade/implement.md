@@ -48777,7 +48777,20 @@ merge/tag/CI/release/PyPI. Keep versioned opt-ins and exact prior artifacts.
 <a id="q121-packet-a-night-v2"></a>
 ### Q121 Packet A Overnight Completion V2 - Four Bounded Stages
 
-**Status:** PROPOSED_PENDING_PACKAGE_APPROVAL / NO_GOAL_OR_NATIVE_LAUNCH.
+**Status:** PARTIAL_WITH_NAMED_HOLDS / SOURCE_COLD_PASS / N08_NOT_LAUNCHED.
+Owner approved the named N06--N09 package, automatic in-scope recovery,
+retained amendment and12hgoal. One launch:14November2026 00:14:00UTC;
+hard stop12:14:00UTC, safe stop11:44:00UTC. No deadline resets.
+[Launch registration](../docs/upgrades/q121-16-5/NIGHT_PACKET_A_V2_REGISTRATION.md)
+binds source baseline`ddcfdfa` and preserves the proposal receipt below.
+Current [V2report](../docs/upgrades/q121-16-5/NIGHT_PACKET_A_V2_REPORT.md)
+and [facts](../docs/upgrades/q121-16-5/night_packet_a_v2_result.json):238distinct
+purePASS (161newly authored/77existing regression), original1fixtureFAIL kept,
+whole15synthetic transport/rendering purposes tested, architecture/host cleanup
+PASS/scratch0. No native/account/staging/build. G02plain financial JSON has a
+source lower bound279774B>262144B; complete normal/error bounds also remainHELD.
+The conditional native grant was not activated; phase16.5and goal remain open,
+not completed by this partial report. No automatic16.6or cap amendment.
 The owner approved the codec/oracle source direction, then requested a single
 overnight package with3--4stages and no repeated approval for in-scope recovery.
 The four stages below belong only to existingQ121-16.5/PacketA/R01, before16.6;
@@ -48850,7 +48863,12 @@ goal/network/scratch/deletion; runtime and amendments remain proposed. See
 <a id="q121-night-n06"></a>
 #### Phase Q121-N06 - Lossless Frontier Codec And Complete Output Bounds
 
-**Status:** SOURCE_DIRECTION_APPROVED / PACKAGE_BUDGET_PENDING / TESTS_NOT_RUN.
+**Status:** CODEC_AND_SCOPED_CUSTODY_PASS / COMPLETE_BOUNDS_HELD.
+Lossless V2columns, legacy parity, wide integers, request/source/COMMIT/ownership,
+native-partial marker and affected regressionsPASS. Complete expanded report
+has a proved G02cap contradiction; full normal/public/error/overflow certificate
+remainsHELD. See the V2report above. ComponentPASS does not close N06 or grant
+native authority.
 **Goal:** remove duplicate frontier JSON encoding without losing any canonical
 field and close the full fixed-request output/failure bounds before finance.
 **Entry / Dependencies:** explicit V2package approval, current532483fsource/
@@ -48901,7 +48919,11 @@ readers/defaults remain; preserve all original bytes and unrelated owner hunk.
 <a id="q121-night-n07"></a>
 #### Phase Q121-N07 - Whole-Packet Oracles, Retry Closure And Runtime Admission
 
-**Status:** SOURCE_DIRECTION_APPROVED / PACKAGE_BUDGET_PENDING / TESTS_NOT_RUN.
+**Status:** COMPLETE_AUTHORED_SYNTHETIC_TREE_PASS / NATIVE_ERROR_GATES_HELD.
+Complete finite G01--G03events/journals/frontiers/history and later suffixes,
+15codec roundtrips and15production-renderer synthetic-input controlsPASS.
+These are not native measured outcomes. Complete partial/error/public output
+admission and actual native agreement remainHELD; N07exit is not fullPASS.
 **Goal:** replace schema/slice-only evidence by independently matched complete
 G01/G02/G03command/account/actor/history fixtures through the original horizon.
 **Entry / Dependencies:** named V2approval; N06source/custody PASS for dependent
@@ -48952,7 +48974,7 @@ preserve failed before-images and original model/requests, no production change.
 <a id="q121-night-n08"></a>
 #### Phase Q121-N08 - Exact-Wheel Parent Frontiers And Public Native Controls
 
-**Status:** PROPOSED_CONDITIONAL_NATIVE_GRANT / NOT_READY / NOT_RUN.
+**Status:** APPROVED_CONDITIONAL / HELD_BY_REQUIRED_OUTPUT_GATE / 0_OF_15_RUN.
 **Goal:** qualify exact public G01/G02/G03and current-wheel prefix/default/
 retention/ownership controls without new engine behavior or redundant studies.
 **Entry / Dependencies:** explicit approval of V2including N08; N06/N07complete
@@ -49007,8 +49029,10 @@ prior wheel/packets and default API, cleanup consumers after proof, no push.
 <a id="q121-night-n09"></a>
 #### Phase Q121-N09 - Bounded 16.5 Disposition, Custody And Next-Phase Handoff
 
-**Status:** PROPOSED_AFTER_N06_N08 / NOT_RUN; independent status work may proceed
-on a held branch, never certify its unresolved dependent execution.
+**Status:** SCOPED_REPORT_AND_HOST_CUSTODY_PASS / PHASE_AND_GOAL_OPEN.
+All valid source/cold evidence, originalFAILs,238distinct nodes, metadata
+classification correction and cleanup successors reconciled. Host cleanup
+PASS/scratch0; native0. New missing bounds/coverage are not accepted exclusions.
 **Goal:** close16.5only on real completed scope and hand off an exact remaining
 decision register, with no orphan jobs, scratch or false full-guide claim.
 **Entry / Dependencies:** V2approval, all stage ledgers/current source/evidence,

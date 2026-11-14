@@ -1,10 +1,26 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
-14 November 2026, Asia/Saigon. **PARTIAL_ACCEPTANCE / PACKET_A_PUBLIC_OUTPUT_BLOCKED_CLEANUP_PASS**.
+14 November 2026, Asia/Saigon. **PARTIAL_ACCEPTANCE / PACKET_A_V2_COLD_PASS_PLAIN_REPORT_BLOCKED**.
 This is the current-status reconciliation under existing Q121-16.5--16.8 and
 N01--N05, not a new phase, execution grant or replacement receipt. The unified
 [plan](../../../upgrade/implement.md#q121-night-package) remains authoritative.
 Historical reports retain their original bytes and time-specific dispositions.
+
+## Latest Packet A V2
+
+Owner approved N06--N09/12hgoal with conditional native authority and unchanged
+per-output caps. [Report](../q121-16-5/NIGHT_PACKET_A_V2_REPORT.md) and
+[facts](../q121-16-5/night_packet_a_v2_result.json) record238distinct purePASS
+(161newly authored/77existing regressions), architecture/host cleanupPASS,
+scratch0; original fixture/cleanupFAILs and metadata corrections retained.
+Lossless V2transport plus independently authored full G01--G03trees and all15
+synthetic transport/rendering purposes are tested. Native ownership/account/
+prefix/default/retention agreement is stillNOT_RUN:0financial calls/imports/
+staging/build. The conditional grant was not activated because G02plain
+financial JSON has a source lower bound279774B>262144B. Actual production
+renderer on complete authored inputs yields761647--787654B, not native output.
+Complete normal/error/public-output source certification is also stillHELD.
+R01and16.5remainOPEN; no16.6/CI/release. Details below preserve older scopes.
 
 ## Current Source Authority
 
@@ -35,8 +51,10 @@ has no native/account execution. First source98pure/architecturePASS and the
 review's34PASS/1FAIL/109NOT_RUN remain historical. The owner-approved child-loop
 variable recovery now has2128pins,110freshPASS +34verified reusedPASS =144valid,
 metadata/architecture/host cleanupPASS, scratch0. Original failure/source bytes/
-costs remain. Complete output declaration and a matched whole-packet positive
-oracle are stillHOLD; the conservative bound is not a measured native overflow.
+costs remain. At that preparation receipt the complete output declaration and
+matched whole-packet positive oracle wereHOLD. V2above subsequently adds full
+authored synthetic trees; complete normal/error/native gates remainHELD. The
+older conservative bound is not a measured native overflow.
 This does not invalidate the unchanged compiled wheel or certify full public
 G01--G03/default/prefix/ownership witnesses. The admission design is NOT_READY.
 
@@ -114,7 +132,7 @@ No requirement is added to the guide's310records/96WPs.
 
 | ID /owner | Real gap and impact | Recommended next work / exit |
 |---|---|---|
-|R01 /16.5 |ExactG01--G03 ingress combinations remain held; seven bounded cases/variants are not equivalent |Map exact current public inputs and missing implementation to the original tuples; freeze expected traces and guard behavior before any source change/run. Close only with exact witnesses or an explicit owner exclusion of those claims. |
+|R01 /16.5 |Additive ingress and complete authored synthetic trees now exist; exact native/public/ownership witnesses still held. G02expanded financial JSON contradicts the cap. |Resolve the plain-report contract with explicit owner approval, finish source-closed normal/error/output bounds, then activate the already-defined native controls only after all admission gates PASS. No duplicate optimizer or successful-account rerun. |
 |R02 /16.5 |Archive row-order playback does not prove strict sequence, true venue queue/latency or calibrated cost fidelity |Owner accepted the release-claim limitation: keep these missing claims BLOCKED and bounded/modeled integration usable with its declared assumptions. No extra download or synthetic-as-observed relabeling; not full-guide PASS. |
 |R03 /16.6 |No shared P0/Pcash/Pnew/replacement replay; missing compatible ownership coordinator and explicit USD/USDT witness |Complete the existing-engine policy composition and numeraire contract. Register actual shared-capital requests, no sum of standalone curves, no assumed stablecoin peg; then exact accounting/prefix controls and separately admitted joint replay. |
 |R04 /16.7 |Six actual-work counter definitions exist, but WFO producer hooks are not fully implemented |Wire authoritative leaf IDs/roles and counters with zero/UNAVAILABLE/NOT_APPLICABLE distinction. Test totals, dedup, errors and unchanged accounting/RNG; no counts inferred from positions/empty outputs. |
@@ -140,11 +158,13 @@ and [ingress analysis](../q121-16-5/G_REQUEST_ORACLE_ADMISSION.md) remain unchan
 |G02/P05 |Accepted stop6 expires unfilled5 whileTP4 stays working and parent deadline100. Current children share parentGTD; cancel is not expiry, and later retry must not be silently suppressed. |
 |G03/P06 |TPfills2/4, stopfills3/6; TPcancel requested5/rejected received6 leavesTP2 executable; stop3 correction-cancel pending until8. Q1502/A5, allA5committed, Incomplete/KNOWN_CANCEL_REJECTED. A successful or already-terminal cancel is not this state. |
 
-Existing recorded reports express quantity/correction facts, not arbitrary
-reject/expiry/cancel-reject facts, and cannot mix with algorithm bundles.
-Meeting these targets may require an approved additive public contract; it is
-not permission to forge saved reports, use a private fault hook or weaken the
-present guard. They are capability/ingress gaps, not a reproduced money error.
+The original ingress analysis found that recorded reports express quantity /
+correction facts, not arbitrary reject/expiry/cancel-reject facts, and cannot
+mix with algorithm bundles. The separately approved Packet Acontract/source
+above now supplies named business-response ingress and protective expiry;
+complete native/public/ownership witnesses remain held. No permission to forge
+saved reports, use a private fault hook or weaken guards is inferred. The open
+acceptance problem is not a reproduced money error.
 
 Strict observed admission remains0/6. The bounded source evidence is two
 windows/one date, six scenarios,11genericIOC fills and zero algorithm bundles;

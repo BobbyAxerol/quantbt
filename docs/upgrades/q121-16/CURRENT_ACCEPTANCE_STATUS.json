@@ -1,7 +1,28 @@
 {
   "schema": "quantbt.phase_report.v1_3",
   "phase_id": "Q121-16",
-  "status": "PARTIAL_ACCEPTANCE_PACKET_A_PUBLIC_OUTPUT_BLOCKED_CLEANUP_PASS",
+  "status": "PARTIAL_ACCEPTANCE_PACKET_A_V2_COLD_PASS_PLAIN_REPORT_BLOCKED",
+  "packet_a_night_v2": {
+    "status": "PARTIAL_WITH_NAMED_HOLDS",
+    "report": "docs/upgrades/q121-16-5/NIGHT_PACKET_A_V2_REPORT.md",
+    "facts": "docs/upgrades/q121-16-5/night_packet_a_v2_result.json",
+    "valid_distinct_pure_pass": 238,
+    "newly_authored_nodes": 161,
+    "existing_regression_nodes": 77,
+    "whole_authored_tree_scope": "SYNTHETIC_NOT_NATIVE",
+    "synthetic_transport_purposes": 15,
+    "synthetic_renderer_purposes": 15,
+    "g02_plain_financial_json_lower_bound_bytes": 279774,
+    "unchanged_cap_bytes": 262144,
+    "complete_normal_error_public_output_bounds": "HELD",
+    "native_financial_calls": 0,
+    "native_imports": 0,
+    "host_cleanup": "PASS",
+    "scratch_remaining_bytes": 0,
+    "phase_closed": false,
+    "goal_complete": false,
+    "next_phase_activated": false
+  },
   "reconciliation_kind": "APPROVED_PACKET_A_SOURCE_AND_COMPILED_BOUNDARY_OTHER_PACKETS_DESIGN_ONLY",
   "source": {
     "approved_base_sha": "8b077f9d16dc7c9e7dccc258b1f43342dfb8ac53",
@@ -220,7 +241,7 @@
       "id": "R01",
       "owner": "Q121-16.5",
       "kind": "PUBLIC_OUTPUT_OWNERSHIP_QUALIFICATION_GAP",
-      "status": "COMPILED_BOUNDARY_PASS_PUBLIC_WITNESSES_HELD",
+      "status": "COMPILED_AND_FULL_AUTHORED_COLD_TREE_PASS_NATIVE_HELD_PLAIN_REPORT_CAP_CONTRADICTION",
       "targets": [
         "G01/P04",
         "G02/P05",
