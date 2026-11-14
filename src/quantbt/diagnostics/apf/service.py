@@ -107,6 +107,18 @@ class QuantBTDiagnostics:
     def qualify(self, *, runs, plan, **options):
         return self.prepare_returns(runs=runs, plan=plan, **options)
 
+    def compare_joint_replays(self, *, replays, replay_plan, plan, recipe, mandate):
+        """Analyze explicitly supplied account paths; never trigger execution."""
+        from .joint_replay import compare_joint_replays
+        from .replay_contracts import APFJointReplayCase
+        if type(replays) is not tuple or any(not isinstance(r, APFJointReplayCase) for r in replays):
+            raise TypeError("immutable typed replay cases required")
+        runs = tuple(r.run for r in replays)
+        bundles = self._validated_snapshot(runs, plan)
+        result = self._prepare_validated(bundles, runs=runs, plan=plan)
+        return compare_joint_replays(result, replay_plan=replay_plan, replays=replays,
+                                    recipe=recipe, mandate=mandate, source_bundles=bundles)
+
     def apf(self, *, runs, plan, **options):
         """APF alias into the same service, not a second numerical implementation."""
         recipe = options.pop("analysis_recipe",None)

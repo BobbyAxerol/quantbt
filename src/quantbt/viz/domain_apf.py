@@ -47,6 +47,16 @@ def apf_panels(data):
             series = _path(key + ":" + suffix, run, panel.get(source, ()), field, unit,
                            role=role, breaks=breaks, segment=source == "unit_path")
             panels.append(series_panel(key + ":" + suffix, run + " | " + title, unit, (series,), facts=facts))
+    joint = data.get("joint_replay")
+    if joint is not None:
+        panels.append(DomainPanel("joint:scope", "Joint replay comparison scope", "status",
+            facts=(("Status", joint["status"]), ("Evidence", joint["evidence_scope"]),
+                   ("Unique replays", str(joint["unique_replays"])),
+                   ("Execution independently verified", "False"))))
+        for key in ("mean_return", "max_drawdown", "loss_es"):
+            panels.append(category_panel("joint:" + key, "Joint paths | Delta " + key,
+                [r["name"] for r in joint["contrasts"]],
+                [r["deltas"][key] for r in joint["contrasts"]], "decimal return"))
     analysis = data.get("analysis")
     if analysis is None:
         panels.append(unavailable("research", "APF research", "No retained APF research recipe/result"))

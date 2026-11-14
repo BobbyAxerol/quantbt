@@ -48,6 +48,9 @@ class APFResult:
                     contribution=[dict(size=r["size"],status=r["status"],verdicts={k:v["verdict"] for k,v in r.get("contrasts",{}).items()})
                         for r in data["analysis"]["contribution"]["surface"]],
                     scope="RETURN_SCREEN_NOT_EXECUTION_OR_AUTOMATIC_APPROVAL")
+            if "joint_replay" in data:
+                from .replay_views import public_joint_replay
+                summary["joint_replay"] = public_joint_replay(data["joint_replay"])
             return summary
         return data
 
@@ -86,6 +89,9 @@ class APFResult:
         if "analysis" in data:
             from .research_views import markdown_analysis
             lines += ["",markdown_analysis(data["analysis"])]
+        if "joint_replay" in data:
+            from .replay_views import markdown_joint_replay
+            lines += ["", markdown_joint_replay(data["joint_replay"])]
         return "\n".join(lines) + "\n"
 
     def export(self, output_root, *, public=False, max_bytes=64*1024**2, include_tables=False):

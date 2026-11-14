@@ -56,6 +56,12 @@ never triggers execution. Shared rendering/performance has a scoped Q121-15
 disposition; installed release certification belongs to Q121-16. These additions do not
 claim that the currently published package already contains them.
 
+The candidate also offers an explicit [joint-account path comparison](docs/diagnostics/APF_JOINT_REPLAY.md)
+through `compare_joint_replays`: exact named account paths, common-capital and
+numeraire checks, paired uncertainty, JSON/Markdown and canonical view-data.
+Supplied provenance is not native execution certification; the analyzer never
+adds standalone curves or launches a financial replay.
+
 ### Canonical Domain Plots (Unreleased Q121 Candidate)
 
 Completed endpoints and results accept additive keyword-only `view`, `preset`
