@@ -69,10 +69,15 @@ def archive(root, files):
     return dict(path=str(target.relative_to(ROOT)), sha256=q.digest(target), files=len(files))
 
 
-def cleanup():
+def cleanup(*, receipt_name="cleanup-final.json"):
     # No archive/deletion before a genuine host process view has been established.
     if Path("/proc/1/comm").read_text().strip() != "systemd":
         raise ValueError("host-only cleanup required")
+    if (not receipt_name.endswith(".json") or "/" in receipt_name or ".." in receipt_name
+            or not receipt_name.startswith("cleanup-")):
+        raise ValueError("immutable cleanup receipt name")
+    if (HOME/"N09"/receipt_name).exists():
+        raise ValueError("cleanup receipt already retained; use a distinct successor")
     inventory = scratch_inventory()
     roots = [Path(name) for name in inventory]
     checked, busy = host_owners(roots)
@@ -108,5 +113,5 @@ def cleanup():
         observed_free_delta_bytes=after["free_bytes"]-before["free_bytes"],
         scratch_remaining_bytes=after["scratch_bytes"], financial_calls=0,
         source_artifacts_data_environments_evidence_preserved=True)
-    save(HOME/"N09/cleanup-final.json", result)
+    save(HOME/"N09"/receipt_name, result)
     return result

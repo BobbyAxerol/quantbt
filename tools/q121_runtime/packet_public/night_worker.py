@@ -41,7 +41,9 @@ def main():
         code = 0
     elif task == "cleanup":
         from .night_closeout import cleanup
-        save(out/"cleanup-result.json", cleanup())
+        if len(args) > 1:
+            raise ValueError("explicit cleanup successor identity")
+        save(out/"cleanup-result.json", cleanup(receipt_name=args[0] if args else "cleanup-final.json"))
         code = 0
     elif task == "package-report":
         from .night_report import report

@@ -36,6 +36,18 @@ def test_cleanup_requires_host_pid_view_before_custody_or_delete(monkeypatch):
         c.cleanup()
 
 
+def test_cleanup_cannot_replace_an_old_receipt_or_escape_home(tmp_path, monkeypatch):
+    monkeypatch.setattr(Path, "read_text", lambda path: "systemd\n")
+    monkeypatch.setattr(c, "HOME", tmp_path)
+    (tmp_path/"N09").mkdir()
+    (tmp_path/"N09/cleanup-original.json").write_bytes(b"retained")
+    with pytest.raises(ValueError, match="already retained"):
+        c.cleanup(receipt_name="cleanup-original.json")
+    with pytest.raises(ValueError, match="receipt name"):
+        c.cleanup(receipt_name="../other.json")
+    assert (tmp_path/"N09/cleanup-original.json").read_bytes() == b"retained"
+
+
 def test_empty_scratch_generation_does_not_overwrite_previous_custody(tmp_path):
     previous = tmp_path/"scratch-custody.tar.gz"
     previous.write_bytes(b"protected earlier archive")

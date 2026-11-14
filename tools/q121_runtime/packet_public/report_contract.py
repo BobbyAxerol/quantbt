@@ -40,15 +40,14 @@ def encode(report, *, request, schema):
 
 
 def full_public_report(result, *, request):
-    """The endpoint's complete readable explanation, not the native wire tree.
+    """Exact endpoint.full_report() projection on this static financial route.
 
     Native getters/arrays and both histories are separately retained losslessly
-    in the packet. This projection includes the full production summary and
-    every metadata field, including all requested business frontiers.
+    in the packet, including all metadata. The endpoint returns summary()
+    directly; do not substitute an invented or clipped public wrapper.
     """
-    row = registered(request)
-    return dict(schema="quantbt.packet_a.public_explanation.v1", request=row,
-        financial_report_contract=approval(), summary=result.summary(), metadata=dict(result.metadata))
+    registered(request)
+    return result.summary()
 
 
 def encode_public(report, *, request):

@@ -125,8 +125,11 @@ def admit_output_bound(*, array_bytes=None, array_count=None, archive_bytes=None
                 required_reserve_bytes=RESERVE_BYTES, native_execution="NOT_AUTHORIZED")
 
 
-def _encode(result, exception, capture_plan=None, *, proof_kind="synthetic_test", tree_codec=None):
+def _encode(result, exception, capture_plan=None, *, proof_kind="synthetic_test", tree_codec=None,
+            capture_state=None):
     arrays, errors = {}, []
+    if capture_state is not None:
+        capture_state.update(arrays=arrays, capture_errors=errors)
     native = None if result is None else result.native
     error = _exception(exception) if tree_codec is None and capture_plan is None else None
     if tree_codec is not None:
@@ -152,9 +155,14 @@ def _encode(result, exception, capture_plan=None, *, proof_kind="synthetic_test"
         if native is None and exception is not None:
             native = getattr(exception, "quantbt_financial_partial", None)
             native_class = None if native is None else type(native).__module__ + "." + type(native).__qualname__
+    if capture_state is not None:
+        capture_state["root"] = root
+        capture_state["arrays"] = arrays
     from .output_tree import validate_depth
     validate_depth(root)
     header = store.json_bytes(root)
+    if capture_state is not None:
+        capture_state["header"] = header
     _need(len(header) <= MAX_HEADER, "complete output header exceeds budget")
     specs = {name: dict(dtype=a.dtype.str, shape=list(a.shape),
                        fortran_order=bool(a.flags.f_contiguous and not a.flags.c_contiguous))
@@ -190,8 +198,9 @@ def write_packet(output, result, *, binding, provenance, exception=None, capture
         os.fsync(parent)
     intent_raw = store.json_bytes(dict(schema=SCHEMA + ".intent", status="CAPTURE_INTENT",
                                       complete_output=False, reserve_bytes=RESERVE_BYTES))
-    _publish(output, INTENT, intent_raw)
+    capture_state = {} if tree_codec is not None else None
     try:
+        _publish(output, INTENT, intent_raw)
         _need(isinstance(binding, Mapping) and isinstance(provenance, Mapping), "binding/provenance required")
         _need(provenance.get("kind") in ("synthetic_test", "actual_native"), "explicit proof kind required")
         binding = dict(binding)
@@ -211,7 +220,7 @@ def write_packet(output, result, *, binding, provenance, exception=None, capture
             binding.update(closed_capture_schema="quantbt.q121165.closed_capture.v1",
                            closed_capture_sha256=capture_plan.identity)
         payloads, specs, native_class, complete = _encode(result, exception, capture_plan,
-                                                         proof_kind=provenance["kind"], tree_codec=tree_codec)
+            proof_kind=provenance["kind"], tree_codec=tree_codec, capture_state=capture_state)
         if provenance["kind"] == "actual_native" and native_class is not None:
             _need(native_class.startswith("_quantbt_native."), "actual proof requires actual native output")
         refs = store.BlobStore(output / "blobs", max_store_bytes=MAX_BYTES).put_many({
@@ -231,6 +240,14 @@ def write_packet(output, result, *, binding, provenance, exception=None, capture
                        future_admission="HOLD_OUTPUT_BOUND", intent_sha256=store.digest(intent_raw),
                        error_module=type(error).__module__, error_type=type(error).__qualname__,
                        error_message_sha256=store.digest(message), error_message_bytes=len(message))
+        if capture_state is not None:
+            try:
+                from ..packet_public.failure_custody import retain
+                failure["failure_custody"] = retain(output, error, capture_state)
+            except BaseException as custody_error:
+                failure["failure_custody"] = dict(status="UNCERTIFIED_CUSTODY_UNAVAILABLE",
+                    error_module=type(custody_error).__module__, error_type=type(custody_error).__qualname__,
+                    message=str(custody_error))
         try:
             _publish(output, FAILURE, store.json_bytes(failure))
         except BaseException as receipt_error:
