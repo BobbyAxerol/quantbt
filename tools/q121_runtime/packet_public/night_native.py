@@ -19,6 +19,13 @@ def invoke(endpoint, request):
     return endpoint.simulate(financial_request=request)
 
 
+def _run(endpoint, request):
+    try:
+        return invoke(endpoint, request), None
+    except BaseException as error:
+        return None, error
+
+
 def selection():
     row = read(SELECTION)
     target = ROOT/row["target"]
@@ -73,6 +80,10 @@ def _imports(target, candidate):
             or q.digest(extension[0]) != EXTENSION_SHA256):
         raise ValueError("one exact staged native extension origin/hash")
     surface = check_surface(native, core, core_origin=ROOT/"src/quantbt/__init__.py")
+    from .known_errors import live_plan
+    plan = live_plan(native_admission()["source_pins"], worker_functions=(_run, invoke))
+    surface["live_error_binding"] = dict(plan.bound(168), binding="LIVE_EXACT_SOURCE",
+        source_pins=dict(plan.source_pins), formatter_sha256=plan.formatter_sha256)
     surface.update(extension=str(extension[0]), extension_sha256=EXTENSION_SHA256,
         staged_files=candidate["files"], wheel_sha256=WHEEL_SHA256)
     return surface
@@ -124,9 +135,7 @@ def run(out, key):
     sys.addaudithook(no_runtime_io)
     sys.setprofile(counter)
     try:
-        result = invoke(endpoint, request)
-    except BaseException as failure:
-        error = failure
+        result, error = _run(endpoint, request)
     finally:
         sys.setprofile(None)
     # Publication and the manifest receipt precede every financial assertion.
@@ -136,6 +145,11 @@ def run(out, key):
     packet = codec_v2.custody(out/"packet", manifest_sha256=packet_manifest["manifest_sha256"],
         case=row["case"], request=request)
     if error is not None:
+        from .known_errors import capture
+        record, _ = capture(error, pins=native_admission()["source_pins"], worker_functions=(_run, invoke))
+        save(out/"known-financial-error.json", dict(status="FINANCIAL_FAIL_FULL_CUSTODY", record=record))
+        if record != packet.result.exception:
+            raise ValueError("saved native exception differs from exact source-bound capture")
         raise RuntimeError("native financial error retained; no retry") from error
     if count != 1:
         raise ValueError("actual financial invocation count not established")
@@ -157,6 +171,7 @@ def run(out, key):
 
 
 def main():
+    sys.addaudithook(no_network)
     lane, out = Path(os.environ["Q121_NIGHT_LANE"]), Path(os.environ["Q121_NIGHT_COMMAND"])
     verify(lane)
     native_admission()
@@ -176,6 +191,11 @@ def main():
         save(out/"failure.json", dict(status="FAIL_RETAINED", type=type(error).__qualname__,
             message=str(error), traceback="".join(traceback.format_exception(error))))
         raise
+
+
+def no_network(event, args):
+    if event in {"socket.connect", "socket.getaddrinfo"}:
+        raise RuntimeError("Packet A native qualification is offline")
 
 
 if __name__ == "__main__":

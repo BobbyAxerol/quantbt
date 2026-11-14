@@ -18,7 +18,9 @@ from .requests import ROOT, WHEEL, WHEEL_SHA256
 HOME = ROOT/".maturin/q121-16-5/attempt-001/night-packet-a-v2"
 PHASE = HOME.parent
 START, DEADLINE = 1794615240, 1794658440
-ALLOCATIONS = {"N06": (1800, 12), "N07": (1800, 8), "N08": (3000, 120), "N09": (600, 4)}
+ALLOCATIONS = {"N06": (1800, 26), "N07": (1800, 6), "N08": (3000, 108), "N09": (600, 4)}
+ALLOCATION_SOURCE = "docs/upgrades/q121-16-5/NIGHT_PACKET_A_V2_ALLOCATION_04.md"
+ALLOCATION_SHA256 = "a9788c0365376b63c93e3e55c796fb4a8ee05df4c0b437f5519565323602dde4"
 REGISTRATION = "docs/upgrades/q121-16-5/NIGHT_PACKET_A_V2_REGISTRATION.md"
 
 
@@ -78,6 +80,33 @@ def resources(*, runtime=False):
                 free_bytes=free, free_inodes=fs.f_favail, ram_available_bytes=ram)
 
 
+def stage_retained(stage):
+    root, total, seen = HOME/stage, 0, set()
+    for directory, folders, files in os.walk(root, followlinks=False):
+        folders[:] = [name for name in folders if name != "scratch"]
+        for path in (Path(directory), *(Path(directory)/name for name in files)):
+            stat = path.stat(follow_symlinks=False)
+            key = stat.st_dev, stat.st_ino
+            if key not in seen:
+                seen.add(key)
+                total += stat.st_blocks*512
+    return total
+
+
+def register_allocation():
+    if q.digest(ROOT/ALLOCATION_SOURCE) != ALLOCATION_SHA256:
+        raise ValueError("prospective allocation source changed")
+    if sum(v[1] for v in ALLOCATIONS.values()) != 144:
+        raise ValueError("allocation exceeds approved total")
+    row = dict(status="APPROVED_WITHIN_GLOBALS_NOT_NATIVE_PASS", source=ALLOCATION_SOURCE,
+        source_sha256=ALLOCATION_SHA256, allocations=ALLOCATIONS, deadline=DEADLINE,
+        prior_amendment_sha256=q.digest(HOME/"financial-json-amendment.json"),
+        retained_by_stage={stage: stage_retained(stage) for stage in ALLOCATIONS}, resources=resources())
+    row["parent_allocation_sha256"] = q.digest(HOME/"allocation-03.json")
+    save(HOME/"allocation-04.json", row)
+    return row
+
+
 def register_report_amendment():
     from .report_contract import approval
     row = approval()
@@ -120,6 +149,11 @@ def round_path(stage, number):
     return HOME/stage/("round-"+number)
 
 
+def source_inventory():
+    return sorted(str(path.relative_to(ROOT)) for path in (ROOT/"tools/q121_runtime").rglob("*")
+                  if path.is_file() and path.suffix in {".py", ".json"})
+
+
 def seal(stage, number, paths):
     lane = round_path(stage, number)
     baseline = read(HOME/"baseline.json")
@@ -139,6 +173,11 @@ def seal(stage, number, paths):
                 or not name.startswith(("tools/", "tests/", "docs/"))):
             raise ValueError("source seal path")
         pins[name] = q.digest(ROOT/name)
+    tool_roster = source_inventory()
+    for name in tool_roster:
+        if (ROOT/name).is_symlink():
+            raise ValueError("source inventory symlink")
+        pins[name] = q.digest(ROOT/name)
     if lane.exists():
         raise ValueError("source successor is create-only")
     lane.mkdir(parents=True)
@@ -146,34 +185,56 @@ def seal(stage, number, paths):
         if name.startswith(("tools/", "tests/")):
             save(lane/"source"/(hashlib.sha256(name.encode()).hexdigest()+".json"),
                  dict(path=name, sha256=pins[name], utf8=(ROOT/name).read_text()))
-    save(lane/"seal.json", dict(pins=pins, baseline_sha256=q.digest(HOME/"baseline.json"),
+    save(lane/"seal.json", dict(pins=pins, tool_roster=tool_roster, baseline_sha256=q.digest(HOME/"baseline.json"),
         stage=stage, round=number, resources=resources(), tests_native_authorized=stage=="N08"))
     return dict(status="SEALED", pins=len(pins), stage=stage, round=number)
 
 
 def verify(lane):
     sealed = read(lane/"seal.json")
+    if "tool_roster" in sealed and sealed["tool_roster"] != source_inventory():
+        raise ValueError("sealed research tool roster changed")
     for name, digest in sealed["pins"].items():
-        if q.digest(ROOT/name) != digest:
+        if (ROOT/name).is_symlink() or q.digest(ROOT/name) != digest:
             raise ValueError("sealed source changed: "+name)
     return sealed
 
 
 def native_admission():
     """An existing receipt is not permission: every source/output gate must pass."""
-    from .requests import manifest
-    expected = list(manifest())
+    # Source qualification constructs this roster under the native-denied
+    # worker. Runtime preflight must not import a site-packages native fallback.
+    roster = HOME/"request-roster.json"
+    expected = read(roster)
+    if type(expected) is not list or len(expected) != 15 or len({row["request_sha256"] for row in expected}) != 15:
+        raise ValueError("complete source-constructed request roster required")
+    source_pins = {}
     for stage, status in (("N06", "PASS_COMPLETE_OUTPUT_BOUND"),
                           ("N07", "PASS_WHOLE_PACKET_SYNTHETIC")):
-        row = read(HOME/stage/"qualification.json")
+        selected = HOME/stage/"qualification-selection.json"
+        if selected.exists():
+            pointer = read(selected)
+            if (type(pointer.get("name")) is not str or "/" in pointer["name"] or ".." in pointer["name"]
+                    or not pointer["name"].endswith(".json")):
+                raise ValueError("qualified successor identity")
+            path = HOME/stage/pointer["name"]
+            if path.is_symlink() or q.digest(path) != pointer["sha256"]:
+                raise ValueError("qualified successor custody changed")
+        else:
+            path = HOME/stage/"qualification.json"
+        row = read(path)
         if (row.get("status") != status or row.get("requests") != expected
+                or row.get("request_roster_sha256") != q.digest(roster)
                 or row.get("all_required_gates_pass") is not True
                 or not row.get("source_pins")):
             raise ValueError("complete "+stage+" qualification required before native")
         for name, digest in row["source_pins"].items():
             if q.digest(ROOT/name) != digest:
                 raise ValueError("native qualification source invalidated: "+name)
-    return dict(status="PASS_NATIVE_PREPARATION_ONLY", financial_calls=0)
+            if name in source_pins and source_pins[name] != digest:
+                raise ValueError("qualification source authorities disagree")
+            source_pins[name] = digest
+    return dict(status="PASS_NATIVE_PREPARATION_ONLY", financial_calls=0, source_pins=source_pins)
 
 
 def needs_scratch(kind, argv):
@@ -182,7 +243,9 @@ def needs_scratch(kind, argv):
 
 def command(stage, number, name, kind, argv):
     lane = round_path(stage, number)
-    verify(lane)
+    sealed = verify(lane)
+    if stage_retained(stage) > ALLOCATIONS[stage][1]*1024**2:
+        raise ValueError("stage retained allocation exceeded")
     if not name or any(c not in "abcdefghijklmnopqrstuvwxyz0123456789-" for c in name):
         raise ValueError("command identity")
     if kind not in {"source", "native", "metadata"} or kind == "native" and stage != "N08":
@@ -198,6 +261,9 @@ def command(stage, number, name, kind, argv):
     expected_worker = "tools.q121_runtime.packet_public.night_"+("native" if kind=="native" else "worker")
     if argv[:4] != [sys.executable, "-B", "-m", expected_worker]:
         raise ValueError("only the registered bounded worker may execute")
+    if kind == "source" and argv[4:5] == ["pytest"] and any(
+            node.split("::")[0] not in sealed["pins"] for node in argv[5:]):
+        raise ValueError("test file is not part of the immutable source seal")
     if used+timeout+60 > 7200 or own+timeout+30 > ALLOCATIONS[stage][0]:
         raise ValueError("command and custody budget admission")
     if time.time()+timeout+1800 >= DEADLINE:
@@ -233,6 +299,8 @@ def command(stage, number, name, kind, argv):
                 code = child.wait()
             verify(lane)
             resources()
+            if stage_retained(stage) > ALLOCATIONS[stage][1]*1024**2:
+                raise ValueError("stage retained allocation exceeded after command")
     except BaseException as error:
         failure = f"{type(error).__name__}: {error}"
         if child is not None and child.poll() is None:

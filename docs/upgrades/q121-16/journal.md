@@ -625,3 +625,47 @@ remain. Transfer unused2MiBretained N07toN06before further launches (12/8/120/4)
 Old256KiBcounterexample/FAIL/partial receipts stay unchanged. Source upper/error/
 public proof and within-budget forecast remain required; no native launched by
 this approval, no default change, deadline reset or16.6/CI/release.
+
+## 2026-11-14 - Packet A V2 Gated Report And Custody Implementation
+
+Scoped report contract committed`8f1064b`: legacy256KiBdefault remains, exactly
+15requests may opt into1MiB;35puretests/architecturePASS. Full V2capture failure
+diagnostics/header/array custody and publish-before-financial-validation committed
+`8c6dc28`;94affected source/custody/regression nodesPASS. Cleanup successor
+cannot replace old receipts; host182/184PIDs,2917protected files checked,
+3366912allocated scratch bytes removed/read-back archives kept; scratch0,
+observed free+3014656B. Receipt`N09/cleanup-amendment-01.json` is immutable.
+
+Conditional static-control harness committed`34d614e` after source-only gates:
+one public invocation, exact15identities, no financial import before complete
+admission, zero-account metadata guard and no implicit account retry. No native
+import/staging/account has run. Public projection is exact
+`endpoint.full_report()`/`result.summary()`, not an invented wrapper.
+The complete source normal/report/error certificate still gates native.
+
+[Allocation02](../q121-16-5/NIGHT_PACKET_A_V2_ALLOCATION_02.md) prospectively
+transfers unused4MiBN08toN06 (16/8/116/4), within144MiBtotal. Full forecast still
+NOT_ADMITTED; no cap/economics/default/clock extension. In-scope work continues
+under the original12:14UTC hard stop; old FAILs/costs remain.
+
+## 2026-11-14 - V2 Finite Normal, Error And Custody Source Closure
+
+The approved1MiBscope now has a structured normal/public upper1006340B, not
+a measured fixture substituted for a bound. Independent cardinalities and a
+reviewed finite source induction cover all15requests. The pinned Rust error
+constructor census closes436literal constructors/277helpers/637strings and
+29numeric pairs; the six-frame CPython3.12source traceback has its own bound.
+Unknown/OOM/physical IO and missing partial evidence remainUNCERTIFIED, not
+financialPASS. Full writer/quarantine source composition keeps every wire cap.
+
+Read-only review caught the executing `-m` worker versus imported-module code
+identity issue and partial-collection/old-roster loopholes. Those are fixed with
+negative tests before staging. Parent/subtest logging is explicit; the first
+admission rejection and all earlier diagnostic/parser/fixtureFAILs remain.
+N06round39qualifies159parent tests plus45subtests; no native/account/build
+has run at this entry. Whole-packet source witnesses, architecture and a joined
+successor admission still precede fresh exact-wheel staging/live binding.
+
+Prospective allocation04is26/6/108/4MiB, still144MiBtotal. The candidate
+retained envelope103.5MiBis conditional on all gates, allocated-file overhead
+and resources. No source-production/Rust/default/economics or deadline change.

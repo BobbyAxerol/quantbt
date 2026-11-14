@@ -4,6 +4,8 @@
 **Current approved amendment:** [financial JSON1MiB for the15V2controls only](NIGHT_PACKET_A_V2_FINANCIAL_JSON_AMENDMENT.md),
 with source/error/public bounds and a new within-budget forecast still required.
 Legacy defaults, historical256KiBreceipts and the proposal below are unchanged.
+Current [within-total allocation04](NIGHT_PACKET_A_V2_ALLOCATION_04.md) is
+26/6/108/4MiB; native forecast remains conditional, not an admission PASS.
 Owner approved N06--N09 and the named12hgoal. Launch14November2026
 00:14:00UTC; hard stop12:14:00UTC/safe stop11:44:00UTC.
 [Immutable launch registration](NIGHT_PACKET_A_V2_REGISTRATION.md) binds the

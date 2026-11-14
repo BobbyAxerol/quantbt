@@ -1,0 +1,41 @@
+import pytest
+
+from tools.q121_runtime.packet_public import qualification_v2 as p
+
+
+def test_complete_source_domains_and_retained_forecast():
+    from tools.q121_runtime.packet_public import successor_bounds as b, custody_proof as c
+    from tools.q121_runtime.packet_public.source_traceback_plan import FUNCTIONS
+    names = set(b.SOURCE_FILES) | set(c.SOURCES) | {name for name, _ in FUNCTIONS}
+    pins = {name: p.q.digest(p.ROOT/name) for name in names}
+    row = p.compose(pins)
+    assert row["all_required_gates_pass"] and row["financial_calls"] == 0
+    assert len(row["requests"]) == len(row["rows"]) == 15
+    assert row["forecast"]["total_bytes"] == 103.5*1024**2
+    assert row["forecast"]["total_bytes"] < row["forecast"]["allocation_bytes"]
+
+
+def test_unqualified_source_cannot_produce_permission():
+    with pytest.raises((ValueError, KeyError)):
+        p.compose({})
+
+
+def test_failed_or_missing_witness_is_not_evidence(tmp_path, monkeypatch):
+    monkeypatch.setattr(p, "HOME", tmp_path)
+    target = tmp_path/"N06/round-01/commands/pure"
+    p.save(target/"receipt.json", dict(status="FAIL_RETAINED", kind="source"))
+    with pytest.raises(ValueError, match="executed source receipt"):
+        p.evidence("N06/round-01/commands/pure", pins={}, tests=p.N06_TESTS)
+
+
+def test_new_helpers_and_selected_node_invocations_cannot_authorize(tmp_path, monkeypatch):
+    monkeypatch.setattr(p, "HOME", tmp_path)
+    lane = tmp_path/"N06/round-01"
+    target = lane/"commands/pure"
+    p.save(target/"receipt.json", dict(status="PASS", kind="source"))
+    p.save(lane/"seal.json", dict(pins={}))
+    with pytest.raises(ValueError, match="complete tested helper"):
+        p.evidence("N06/round-01/commands/pure", pins={"tools/q121_runtime/new.py": "0"}, tests=p.N06_TESTS)
+    p.save(target/"intent.json", dict(argv=["python", "-B", "-m", "worker", "pytest", "tests/file.py::one"]))
+    with pytest.raises(ValueError, match="unfiltered whole-file"):
+        p.evidence("N06/round-01/commands/pure", pins={}, tests=frozenset({"tests/file.py"}))

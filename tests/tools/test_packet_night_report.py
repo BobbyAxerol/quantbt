@@ -33,9 +33,31 @@ def test_duplicate_invocation_node_identity_is_not_double_counted(tmp_path):
         r.test_ledger(tmp_path)
 
 
+def test_explicit_subtests_are_separate_from_unique_parent_calls(tmp_path):
+    fixture(tmp_path, "N06", "01", (("tests/file.py::one", "passed"),))
+    path = tmp_path/"N06/round-01/commands/pure/nodes.jsonl"
+    with path.open("a") as stream:
+        stream.write(json.dumps(dict(nodeid="tests/file.py::one", when="call", outcome="passed", subtest=True))+"\n")
+    row = r.test_ledger(tmp_path)
+    assert row["valid_distinct_pass"] == row["passed_call_attempts"] == row["subtest_call_records"] == 1
+
+
 def test_all_fifteen_cold_codec_and_renderer_custody_rows_exist():
     rows = r.collect_sizes()
     assert len(rows["renderer"]) == len(rows["transport"]) == 15
     assert all(not x["native_measured"] for group in rows.values() for x in group)
     assert all(x["header_bytes"] <= 256*1024 and x["arrays"] <= 256
                for x in rows["transport"])
+
+
+def test_cleaned_custody_archive_must_match_the_host_receipt(tmp_path, monkeypatch):
+    from tools.q121_runtime.packet_public import night_archive as a
+    monkeypatch.setattr(a, "ROOT", tmp_path)
+    path = tmp_path/"N07/round-02/scratch-custody.tar.gz"
+    path.parent.mkdir(parents=True)
+    path.write_bytes(b"corrupt archive")
+    (tmp_path/"N09").mkdir()
+    (tmp_path/"N09/cleanup.json").write_text(json.dumps(dict(custody=[dict(
+        path=str(path.relative_to(tmp_path)), sha256="0"*64)])))
+    with pytest.raises(ValueError, match="archive identity/hash"):
+        a.size_records(tmp_path)

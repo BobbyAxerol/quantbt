@@ -33,6 +33,19 @@ def test_invocation_is_only_a_thin_call_in_pure_test():
     assert n.invoke(Endpoint(), value) is value
 
 
+def test_error_catcher_retains_its_full_traceback_without_outer_control_frame():
+    class Endpoint:
+        def simulate(self, *, financial_request):
+            raise ValueError("fixture only")
+    result, error = n._run(Endpoint(), build("G01"))
+    assert result is None and type(error) is ValueError
+    names, cursor = [], error.__traceback__
+    while cursor is not None:
+        names.append(cursor.tb_frame.f_code.co_name)
+        cursor = cursor.tb_next
+    assert names == ["_run", "invoke", "simulate"]
+
+
 def test_attempt_limit_does_not_allow_an_extra_control(tmp_path, monkeypatch):
     monkeypatch.setattr(n, "HOME", tmp_path)
     for index in range(18):
@@ -59,3 +72,19 @@ def test_zero_account_handshake_denies_financial_calls(name):
     from types import SimpleNamespace
     with pytest.raises(RuntimeError, match="zero-account"):
         n.zero_finance(None, "c_call", SimpleNamespace(__name__=name))
+
+
+@pytest.mark.parametrize("event", ("socket.connect", "socket.getaddrinfo"))
+def test_offline_boundary_applies_before_core_imports(event):
+    with pytest.raises(RuntimeError, match="offline"):
+        n.no_network(event, ())
+    assert n.no_network("open", ()) is None
+
+
+def test_live_bindings_use_executing_m_worker_not_a_second_import():
+    tree = ast.parse((n.ROOT/"tools/q121_runtime/packet_public/night_native.py").read_text())
+    calls = [node for node in ast.walk(tree) if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name) and node.func.id in {"live_plan", "capture"}]
+    assert len(calls) == 2
+    assert all(any(item.arg == "worker_functions" and ast.unparse(item.value) == "(_run, invoke)"
+        for item in node.keywords) for node in calls)

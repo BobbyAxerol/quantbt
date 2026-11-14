@@ -1,5 +1,6 @@
 """Reconcile finite source receipts; a rejection never becomes phase PASS."""
 import json
+import ast
 import time
 
 from .night_control import HOME, ROOT, START, DEADLINE, q, read, resources, save
@@ -8,11 +9,29 @@ from .requests import WHEEL, WHEEL_SHA256, manifest
 AUTHORED_TESTS = frozenset("tests/tools/"+name+".py" for name in (
     "test_packet_frontier_columns", "test_packet_codec_custody_v2", "test_packet_n06_bounds",
     "test_packet_night_control", "test_packet_night_cleanup", "test_packet_n07_complete",
-    "test_packet_n07_codec", "test_packet_n07_render", "test_packet_night_report"))
+    "test_packet_n07_codec", "test_packet_n07_render", "test_packet_night_report",
+    "test_packet_report_contract", "test_packet_failure_custody_v2", "test_packet_night_native",
+    "test_packet_successor_bounds", "test_packet_error_catalog_v2", "test_packet_error_provenance_v2",
+    "test_packet_error_output_bounds", "test_packet_source_traceback_plan", "test_packet_known_errors",
+    "test_packet_custody_proof", "test_packet_qualification_v2", "test_packet_actual_v2"))
+
+
+def historical_subtests(node, *, root=ROOT, source=None):
+    """Old logs predate the marker; only an authenticated unittest body qualifies."""
+    parts = node.split("::")
+    if len(parts) != 3 or source is None and not (root/parts[0]).is_file():
+        return False
+    tree = ast.parse(source if source is not None else (root/parts[0]).read_bytes())
+    classes = [value for value in tree.body if isinstance(value, ast.ClassDef) and value.name == parts[1]
+        and any(ast.unparse(base) == "unittest.TestCase" for base in value.bases)]
+    return any(isinstance(value, ast.FunctionDef) and value.name == parts[2] and any(
+        isinstance(call, ast.Call) and isinstance(call.func, ast.Attribute) and
+        ast.unparse(call.func) == "self.subTest" for call in ast.walk(value))
+        for owner in classes for value in owner.body)
 
 
 def test_ledger(home=HOME, *, authored_tests=AUTHORED_TESTS):
-    passed, failed, latest, attempts = [], [], {}, 0
+    passed, failed, latest, attempts, subtests = [], [], {}, 0, 0
     commands = []
     for path in sorted(home.glob("N*/round-*/commands/*/receipt.json")):
         row = read(path)
@@ -25,8 +44,25 @@ def test_ledger(home=HOME, *, authored_tests=AUTHORED_TESTS):
             item = json.loads(line)
             if item["when"] != "call":
                 continue
+            if item.get("subtest") is True:
+                subtests += 1
+                if item["outcome"] != "passed":
+                    failed.append(item["nodeid"]+"::subtest")
+                continue
             if item["nodeid"] in seen:
-                raise ValueError("duplicate call identity in one invocation")
+                import hashlib
+                lane = path.parent.parent.parent
+                sealed = read(lane/"seal.json") if (lane/"seal.json").exists() else {}
+                file = item["nodeid"].split("::")[0]
+                copy = lane/"source"/(hashlib.sha256(file.encode()).hexdigest()+".json")
+                source = read(copy)["utf8"] if copy.is_file() else None
+                if ("subtest" in item or source is None or not historical_subtests(item["nodeid"], source=source)
+                        or sealed.get("pins", {}).get(file) != hashlib.sha256(source.encode()).hexdigest()):
+                    raise ValueError("duplicate call identity in one invocation")
+                subtests += 1
+                if item["outcome"] != "passed":
+                    failed.append(item["nodeid"]+"::historical_subtest_or_parent")
+                continue
             seen.add(item["nodeid"])
             attempts += 1
             latest[item["nodeid"]] = item["outcome"]
@@ -37,7 +73,7 @@ def test_ledger(home=HOME, *, authored_tests=AUTHORED_TESTS):
         failed_nodes_retained=failed, currently_failed=[k for k, v in latest.items() if v != "passed"],
         newly_authored_distinct_nodes=sum(x.split("::")[0] in authored_tests for x in valid),
         existing_regression_distinct_nodes=sum(x.split("::")[0] not in authored_tests for x in valid),
-        all_valid_distinct_executed_in_this_package=True,
+        all_valid_distinct_executed_in_this_package=True, subtest_call_records=subtests,
         commands=commands, measured_command_seconds=sum(x["seconds"] for x in commands),
         metadata_allowance_seconds=60, stage_measured_seconds={stage: sum(x["seconds"] for x in commands
             if x["stage"] == stage) for stage in ("N06", "N07", "N08", "N09")},
@@ -46,14 +82,18 @@ def test_ledger(home=HOME, *, authored_tests=AUTHORED_TESTS):
 
 def collect_sizes(home=HOME):
     lane = home/"N07/round-02/scratch/pytest"
-    facts = [read(x) for x in lane.glob("*/facts.json")]
+    if lane.exists():
+        facts = [read(x) for x in lane.glob("*/facts.json")]
+        packets = [read(x) for x in lane.glob("*/packet/limited-output.json")]
+    else:
+        from .night_archive import size_records
+        facts, packets = size_records(home)
     wanted = list(manifest())
     if len(facts) != 15 or len({(x["case"], x["variant"], x["retention"]) for x in facts}) != 15:
         raise ValueError("full fifteen renderer custody rows required")
     lookup = {x["request_sha256"]: x for x in wanted}
     transport = []
-    for path in lane.glob("*/packet/limited-output.json"):
-        row = read(path)
+    for row in packets:
         source = lookup[row["binding"]["request_sha256"]]
         transport.append(dict(case=source["case"], variant=source["variant"], retention=source["retention"],
             native_measured=False, arrays=len(row["arrays"]), header_bytes=row["payloads"]["header"]["raw_bytes"],
