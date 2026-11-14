@@ -47,13 +47,15 @@ def _exception(error):
                 attributes=dict(vars(error)))
 
 
-def _capture(value, arrays, errors, path="result", depth=0):
+def _capture(value, arrays, errors, path="result", depth=0, tree_codec=None):
     _need(depth <= 24, "output nesting budget exceeded")
+    if tree_codec is not None and tree_codec.handles(path):
+        return tree_codec.capture(value, lambda array: codec._capture(array, arrays, depth+1))
     if isinstance(value, Mapping):
         _need(all(type(k) is str and not k.startswith("$") for k in value), "plain string keys required")
-        return {k: _capture(v, arrays, errors, path + "." + k, depth + 1) for k, v in value.items()}
+        return {k: _capture(v, arrays, errors, path + "." + k, depth + 1, tree_codec) for k, v in value.items()}
     if type(value) in (list, tuple):
-        return [_capture(v, arrays, errors, path + "[]", depth + 1) for v in value]
+        return [_capture(v, arrays, errors, path + "[]", depth + 1, tree_codec) for v in value]
     if type(value) is SimpleNamespace or type(value).__module__.startswith("_quantbt_native"):
         fields = {}
         for name in sorted(n for n in dir(value) if not n.startswith("_")):
@@ -68,7 +70,7 @@ def _capture(value, arrays, errors, path="result", depth=0):
                 errors.append(dict(path=path + "." + name, exception=_exception(error)))
                 fields[name] = {"$capture_error": index}
                 continue
-            fields[name] = _capture(member, arrays, errors, path + "." + name, depth + 1)
+            fields[name] = _capture(member, arrays, errors, path + "." + name, depth + 1, tree_codec)
         _need(fields, "empty output object")
         return {"$object": fields}
     return codec._capture(value, arrays, depth)
@@ -123,18 +125,24 @@ def admit_output_bound(*, array_bytes=None, array_count=None, archive_bytes=None
                 required_reserve_bytes=RESERVE_BYTES, native_execution="NOT_AUTHORIZED")
 
 
-def _encode(result, exception, capture_plan=None, *, proof_kind="synthetic_test"):
+def _encode(result, exception, capture_plan=None, *, proof_kind="synthetic_test", tree_codec=None):
     arrays, errors = {}, []
     native = None if result is None else result.native
+    error = _exception(exception) if tree_codec is None and capture_plan is None else None
+    if tree_codec is not None:
+        from .wire_capture import closed_exception
+        error, partial = closed_exception(exception)
+        _need(result is None or partial is None or native is partial, "conflicting partial/native owners")
+        native = partial if result is None else native
     native_class = None if native is None else type(native).__module__ + "." + type(native).__qualname__
     history = None if result is None else result.observation_history
     if capture_plan is None:
-        root = dict(native=_capture(native, arrays, errors, "native"),
+        root = dict(native=_capture(native, arrays, errors, "native", tree_codec=tree_codec),
                     metadata=_capture(None if result is None else result.metadata, arrays, errors, "metadata"),
                     observation_history=None if history is None else {
                         "$object": dict(buffers=_capture(history.buffers, arrays, errors, "history.buffers"),
                                         header=_capture(history.header, arrays, errors, "history.header"))},
-                    exception=_capture(_exception(exception), arrays, errors, "exception"),
+                    exception=_capture(error, arrays, errors, "exception"),
                     capture_errors=_capture(list(errors), arrays, [], "capture_errors"))
         complete = not errors and native is not None
     else:
@@ -166,7 +174,7 @@ def _encode(result, exception, capture_plan=None, *, proof_kind="synthetic_test"
     return payloads, specs, native_class, complete
 
 
-def write_packet(output, result, *, binding, provenance, exception=None, capture_plan=None):
+def write_packet(output, result, *, binding, provenance, exception=None, capture_plan=None, tree_codec=None):
     """Seal the writer intent before encoding, then full output before assertions.
 
     result is the public wrapper (native, metadata, observation_history), or None
@@ -187,6 +195,13 @@ def write_packet(output, result, *, binding, provenance, exception=None, capture
         _need(isinstance(binding, Mapping) and isinstance(provenance, Mapping), "binding/provenance required")
         _need(provenance.get("kind") in ("synthetic_test", "actual_native"), "explicit proof kind required")
         binding = dict(binding)
+        if tree_codec is not None:
+            from ..packet_public.frontier_columns import FrontierColumnsV2
+            _need(type(tree_codec) is FrontierColumnsV2 and capture_plan is None,
+                  "registered opt-in tree codec without conflicting capture plan required")
+            _need("frontier_codec_schema" not in binding and "frontier_codec_fingerprint" not in binding,
+                  "caller cannot replace tree codec identity")
+            binding.update(frontier_codec_schema=tree_codec.schema, frontier_codec_fingerprint=tree_codec.fingerprint)
         if capture_plan is not None:
             _need("closed_capture_schema" not in binding and "closed_capture_sha256" not in binding,
                   "caller cannot substitute closed capture identity")
@@ -196,7 +211,7 @@ def write_packet(output, result, *, binding, provenance, exception=None, capture
             binding.update(closed_capture_schema="quantbt.q121165.closed_capture.v1",
                            closed_capture_sha256=capture_plan.identity)
         payloads, specs, native_class, complete = _encode(result, exception, capture_plan,
-                                                         proof_kind=provenance["kind"])
+                                                         proof_kind=provenance["kind"], tree_codec=tree_codec)
         if provenance["kind"] == "actual_native" and native_class is not None:
             _need(native_class.startswith("_quantbt_native."), "actual proof requires actual native output")
         refs = store.BlobStore(output / "blobs", max_store_bytes=MAX_BYTES).put_many({
@@ -207,7 +222,7 @@ def write_packet(output, result, *, binding, provenance, exception=None, capture
         manifest_raw = store.json_bytes(manifest)
         _need(len(manifest_raw) <= MAX_HEADER, "complete manifest exceeds budget")
         _publish(output, MANIFEST, manifest_raw)
-        if capture_plan is not None:
+        if capture_plan is not None or tree_codec is not None:
             _publish(output, COMMIT, store.json_bytes(dict(schema=SCHEMA + ".commit",
                 manifest_sha256=store.digest(manifest_raw), intent_sha256=store.digest(intent_raw))))
     except BaseException as error:
@@ -231,7 +246,7 @@ class ColdPacket:
     result: SimpleNamespace
 
 
-def read_packet(output, *, manifest_sha256):
+def read_packet(output, *, manifest_sha256, tree_codec=None):
     """Verify a caller-pinned manifest and every full payload before decoding."""
     output = store.absolute(output)
     _need(not (output / FAILURE).exists() and not (output / FAILURE).is_symlink(),
@@ -245,7 +260,14 @@ def read_packet(output, *, manifest_sha256):
     _need(store.digest(intent_raw) == manifest["intent_sha256"], "intent hash mismatch")
     _need(type(manifest["binding"]) is dict and type(manifest["provenance"]) is dict
           and manifest["provenance"].get("kind") in ("synthetic_test", "actual_native"), "invalid provenance")
-    if "closed_capture_schema" in manifest["binding"]:
+    uses_tree = "frontier_codec_schema" in manifest["binding"]
+    if uses_tree:
+        from ..packet_public.frontier_columns import FrontierColumnsV2
+        _need(type(tree_codec) is FrontierColumnsV2
+              and manifest["binding"]["frontier_codec_schema"] == tree_codec.schema
+              and manifest["binding"].get("frontier_codec_fingerprint") == tree_codec.fingerprint,
+              "registered tree codec/schema/fingerprint required")
+    if "closed_capture_schema" in manifest["binding"] or uses_tree:
         commit = store.json_object(store.read_file(output, COMMIT, MAX_HEADER))
         _need(commit == dict(schema=SCHEMA + ".commit", manifest_sha256=manifest_sha256,
                              intent_sha256=manifest["intent_sha256"]), "closed writer commit seal mismatch")
@@ -269,6 +291,9 @@ def read_packet(output, *, manifest_sha256):
     def unpack(value, depth=0):
         _need(depth <= 24, "output nesting budget exceeded")
         if type(value) is dict:
+            if "$frontier_columns_v2" in value:
+                _need(uses_tree, "unregistered tree codec tag")
+                return tree_codec.decode(value, lambda ref: unpack(ref, depth+1))
             if "$array" in value:
                 name = value["$array"]
                 _need(set(value) == {"$array"} and type(name) is str and name in arrays and name not in seen,

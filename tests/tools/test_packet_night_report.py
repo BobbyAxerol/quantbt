@@ -1,0 +1,41 @@
+import json
+
+import pytest
+
+from tools.q121_runtime.packet_public import night_report as r
+
+
+def fixture(home, stage, number, outcomes):
+    root = home/stage/("round-"+number)/"commands/pure"
+    root.mkdir(parents=True)
+    (root/"receipt.json").write_text(json.dumps(dict(stage=stage, status="PASS", kind="source",
+        seconds=1.25, peak_owned_rss_bytes=1024)))
+    rows = [dict(nodeid=node, when="call", outcome=outcome) for node, outcome in outcomes]
+    (root/"nodes.jsonl").write_text("".join(json.dumps(x)+"\n" for x in rows))
+
+
+def test_reconciliation_keeps_failure_and_corrected_distinct_pass_separate(tmp_path):
+    (tmp_path/"baseline.json").write_text(json.dumps(dict(pins={"tests/old.py": "pinned"})))
+    fixture(tmp_path, "N06", "01", (("tests/old.py::one", "passed"), ("tests/new.py::two", "failed")))
+    fixture(tmp_path, "N06", "02", (("tests/new.py::two", "passed"),))
+    row = r.test_ledger(tmp_path, authored_tests={"tests/new.py"})
+    assert row["valid_distinct_pass"] == 2
+    assert row["historical_failed_call_attempts"] == 1
+    assert row["total_call_attempts"] == 3 and not row["currently_failed"]
+    assert row["newly_authored_distinct_nodes"] == row["existing_regression_distinct_nodes"] == 1
+    assert row["measured_command_seconds"] == 2.5
+
+
+def test_duplicate_invocation_node_identity_is_not_double_counted(tmp_path):
+    (tmp_path/"baseline.json").write_text('{"pins":{}}')
+    fixture(tmp_path, "N07", "01", (("tests/new.py::one", "passed"), ("tests/new.py::one", "passed")))
+    with pytest.raises(ValueError, match="duplicate call identity"):
+        r.test_ledger(tmp_path)
+
+
+def test_all_fifteen_cold_codec_and_renderer_custody_rows_exist():
+    rows = r.collect_sizes()
+    assert len(rows["renderer"]) == len(rows["transport"]) == 15
+    assert all(not x["native_measured"] for group in rows.values() for x in group)
+    assert all(x["header_bytes"] <= 256*1024 and x["arrays"] <= 256
+               for x in rows["transport"])

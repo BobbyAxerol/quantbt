@@ -23,6 +23,11 @@ def read(output, *, manifest_sha256, case, request):
     packet = packets.read_packet(output, manifest_sha256=manifest_sha256)
     if packet.manifest["binding"] != binding(case, request):
         raise ValueError("Packet A request/artifact binding")
+    return validate_saved(packet, request)
+
+
+def validate_saved(packet, request):
+    """One post-custody completeness/response law for both transport versions."""
     if packet.result.exception is not None or packet.result.capture_errors or not packet.manifest["complete_output"]:
         raise ValueError("Packet A incomplete output remains retained")
     check_tree(packet.result)
