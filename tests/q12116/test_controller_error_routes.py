@@ -1,6 +1,7 @@
 """Nine cold/source nodes. Authored evidence is not a native execution witness."""
 from dataclasses import replace
 import hashlib
+import json
 
 import pytest
 
@@ -21,7 +22,9 @@ def helper_tokens(body):
 
 def test_current_seventeen_sites_close_fields_not_all_error_routes(domain):
     proof = routes.routes_certificate(domain)
-    assert proof["source_authenticated"] and proof["finite_field_arguments_closed"]
+    print("ROUTE_CERTIFICATE " + json.dumps(proof, sort_keys=True))
+    assert proof["source_authenticated"] and proof["finite_field_arguments_closed"], proof
+    assert proof["non_helper_bindings"][0]["role"] == "IMMUTABLE_LOCAL_BOOLEAN_NOT_ERROR_HELPER"
     assert proof["field_arguments_status"] == "CLOSED"
     assert proof["status"] == "HELD" and proof["site_count"] == 17
     assert tuple((row["path"], row["line"], row["symbol"]) for row in proof["sites"]) == routes.SAVED_SITES

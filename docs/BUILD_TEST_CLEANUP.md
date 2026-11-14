@@ -1,5 +1,14 @@
 # Build And Test Cleanup
 
+Latest Q121-16.6 [helper-scope qualification](upgrades/q121-16/PACKET_B_HELPER_SCOPE_REPORT.md):
+30freshPASS,772verified reusedPASS, supported export/architecturePASS.
+[Host cleanup](maintenance/Q121_16_6_HELPER_SCOPE_CLEANUP.md):169PIDs/0busy,
+220new-reference files plus full1524inherited pins unchanged; one synthetic file
+and one internal symlink removed without following.20480allocatedB removed,
+observedfree+16384B, scratch0. Post-receipt retained8011776B/8MiB, new835584B
+within1MiB forecast; all FAILs/artifacts/data/source/envs retained. Grant
+74.428038/180s, no native/account/build/16.7/CI/release. Full envelope stillHELD.
+
 Latest Q121-16.6 [helper-scope review](upgrades/q121-16/PACKET_B_HELPER_SCOPE_REVIEW.md)
 is static/source-reading and documentation only: no test, runtime lane, account,
 consumer, scratch or deletion. Selected source/evidence hashes unchanged;

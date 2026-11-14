@@ -245,16 +245,7 @@ def _audit_sources(sources):
     """Pure structural witness, also usable for authored source mutations."""
     token_map = {path: lex._tokens(raw.decode("utf-8-sig")) for path, raw in sources.items()}
     lex._generation_gate(token_map)
-    scopes = tuple(ENGINE + scope for values in HELPER_SCOPES.values() for scope in values)
-    for path, tokens in token_map.items():
-        intervals = lex._test_modules(tokens)
-        for index, token in enumerate(tokens):
-            if token.kind != "ident" or token.text not in ("invalid", "bad") or lex._in_test(index, intervals):
-                continue
-            covered = (path == ENGINE + "orders/algorithms_v1/validation.rs" if token.text == "bad"
-                       else any(path == scope or scope.endswith("/") and path.startswith(scope)
-                                for scope in scopes))
-            _need(covered, "HELPER_REFERENCE_OUTSIDE_AUDITED_PRIVACY_SCOPE")
+    non_helper = _helper_scope_audit(token_map)
     _, _, unproved = errors._literal_census(sources)
     _need(unproved == SAVED_SITES, "SEVENTEEN_SITE_ROSTER_CHANGED")
     rows = []
@@ -275,7 +266,7 @@ def _audit_sources(sources):
                 role = ("ENUM_DECLARATION" if path == errors.TYPES else
                         "MATCH_CONSUMER" if following == "=>" else "ARGUMENT_FREE_PRODUCER")
                 fault_sites.append(dict(path=path, line=token.line, role=role))
-    return rows, variants, fault_sites
+    return rows, variants, fault_sites, non_helper
 
 
 def _authenticate(domain):
@@ -326,7 +317,7 @@ def routes_certificate(domain):
         unknown_error_policy="UNCERTIFIED_RETAIN_NO_TRUNCATION_NO_RETRY_NO_PASS")
     try:
         sources, case = _authenticate(domain)
-        rows, variants, fault_sites = _audit_sources(sources)
+        rows, variants, fault_sites, non_helper = _audit_sources(sources)
         closed = all(row["status"] == "CLOSED" for row in rows)
         candidate_reasons = tuple(sorted((*domain.reasons, "InjectedPrecommit")))
         candidate_maximum = max(len(reason + errors.SUFFIX + "Some(" + str(errors.U64_MAX) + ")")
@@ -338,6 +329,7 @@ def routes_certificate(domain):
             request_sha256=domain.request_sha256, wheel_sha256=domain.wheel_sha256,
             source_pins_ref="ErrorDomain.source_pins", source_pins_sha256=reference,
             source_pin_count=len(domain.source_pins), sites=rows,
+            non_helper_bindings=[non_helper],
             site_count=len(rows), finite_field_arguments_closed=closed,
             message_domain_closed=closed,
             message_domain_scope="FINITE_BATCH_FINANCIAL_ERROR_ENUM_CANDIDATES_NOT_INGRESS_GETTERS",
@@ -384,3 +376,65 @@ def routes_certificate(domain):
             reason="HELD_SOURCE_AUTHENTICATION_OR_STRUCTURE", argument_domain=None)
             for path, line, symbol in SAVED_SITES]
     return certificate
+
+
+def _price_policy_boolean(token_map):
+    """Prove only the two local uses in the pinned numeric price validator."""
+    path = errors.QUANTITY
+    _need(path in token_map, "LOCAL_BOOLEAN_SOURCE_PATH")
+    tokens = token_map[path]
+    starts = [i for i in range(len(tokens) - 2)
+              if _texts(tokens[i:i + 3]) == ("impl", "PricePolicyV1", "{")]
+    _need(len(starts) == 1, "LOCAL_BOOLEAN_IMPL_IDENTITY")
+    opening = starts[0] + 2
+    _, closing = lex._arguments(tokens, opening)
+    functions = [row for row in _functions(tokens)
+                 if row[0] == "validate" and opening < row[1] < row[4] < closing]
+    _need(len(functions) == 1, "LOCAL_BOOLEAN_FUNCTION_IDENTITY")
+    _, start, _, body, end = functions[0]
+    expected_signature = lex._tokens(
+        "fn validate(self, value: ExactDecimalV1) -> NumericResult<ExactDecimalV1>")
+    _need(start > 0 and tokens[start - 1].text == "pub"
+          and _texts(tokens[start:body]) == _texts(expected_signature),
+          "LOCAL_BOOLEAN_SIGNATURE")
+    expected_body = lex._tokens('''
+        let invalid = match self.domain {
+            PriceDomain::Positive => value.coefficient <= 0,
+            PriceDomain::Nonnegative => value.coefficient < 0,
+            PriceDomain::Signed => false,
+            PriceDomain::Bounded => self.bounds.is_none_or(|(lower, upper)| {
+                value.compare(lower).is_lt() || value.compare(upper).is_gt()
+            }),
+        };
+        if invalid { return Err(error("PRICE_DOMAIN", "price")); }
+        Ok(value)
+    ''')
+    _need(_texts(tokens[body + 1:end]) == _texts(expected_body), "LOCAL_BOOLEAN_BODY")
+    uses = [i for i in range(body + 1, end)
+            if tokens[i].kind == "ident" and tokens[i].text == "invalid"]
+    _need(len(uses) == 2 and tokens[uses[0] - 1].text == "let"
+          and tokens[uses[1] - 1].text == "if", "LOCAL_BOOLEAN_EXACT_USES")
+    return {(path, i) for i in uses}, dict(path=path, symbol="invalid",
+        enclosing_function="PricePolicyV1::validate", declaration_line=tokens[uses[0]].line,
+        condition_use_line=tokens[uses[1]].line, role="IMMUTABLE_LOCAL_BOOLEAN_NOT_ERROR_HELPER",
+        source_pin_required=lex.QUANTITY_CONTRACT_SHA256,
+        scope_basis="EXACT_IMPL_SIGNATURE_BODY_AND_TWO_TOKEN_USES",
+        numeric_error_pair_preserved=["PRICE_DOMAIN", "price"])
+
+
+def _helper_scope_audit(token_map):
+    allowed, evidence = _price_policy_boolean(token_map)
+    scopes = tuple(ENGINE + scope for values in HELPER_SCOPES.values() for scope in values)
+    for path, tokens in token_map.items():
+        intervals = lex._test_modules(tokens)
+        for index, token in enumerate(tokens):
+            if (token.kind != "ident" or token.text not in ("invalid", "bad")
+                    or lex._in_test(index, intervals) or (path, index) in allowed):
+                continue
+            covered = (path == ENGINE + "orders/algorithms_v1/validation.rs" if token.text == "bad"
+                       else any(path == scope or scope.endswith("/") and path.startswith(scope)
+                                for scope in scopes))
+            context = lex._canon(tokens[max(0, index - 2):index + 3])
+            _need(covered, "HELPER_REFERENCE_OUTSIDE_AUDITED_PRIVACY_SCOPE: "
+                  f"path={path} line={token.line} symbol={token.text} context={context}")
+    return evidence

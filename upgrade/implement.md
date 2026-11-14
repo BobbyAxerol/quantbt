@@ -49147,15 +49147,22 @@ historical receipts and unrelated owner hunk; no merge, tag, release or publish.
 <a id="q121-16-6"></a>
 #### Phase Q121-16.6 - APF Real Archives, Marginal Economics And Researcher Output Acceptance
 
-**Status:** PARTIAL_PACKET_B_ERROR_COMPOSITION_29_PASS_1_AUDIT_FAIL.
-Latest[error/partial composition](../docs/upgrades/q121-16/PACKET_B_ERROR_COMPOSITION_REPORT.md)
+**Status:** PARTIAL_PACKET_B_HELPER_SCOPE_QUALIFIED_FULL_ENVELOPE_HELD.
+Latest[helper-scope successor](../docs/upgrades/q121-16/PACKET_B_HELPER_SCOPE_REPORT.md)
+has30freshPASS+772verified reused=802current distinct validPASS; narrow checker
+false positive closed.17/17payload-field sitesCLOSED, supported11request error
+domains fit; aggregate source certificates/architecture/host cleanupPASS.
+Full error envelope/native-readiness stillHELD, including47unproved ingress
+sites, not47new financial bugs. No native/account/build or16.7activation.
+Predecessor[error/partial composition](../docs/upgrades/q121-16/PACKET_B_ERROR_COMPOSITION_REPORT.md)
 has29freshPASS/1source-authentication auditFAIL,743unchangedPASS reused;
 reason subsequently retained by approved single cold diagnostic:
 HELD_HELPER_REFERENCE_OUTSIDE_AUDITED_PRIVACY_SCOPE. Approved static review now
 identifies a false positive on local boolean invalid in PricePolicyV1::validate
-(quantity_contract.rs649/657), not a forwarding helper. Narrow structural-witness
-repair proposed, not implemented; no test rerun. Remaining17nodes, aggregate
-export/architectureNOT_RUN. Host cleanupPASS/scratch0, no native/account/16.7.
+(quantity_contract.rs649/657), not a forwarding helper. At that historical
+boundary the repair was only proposed and17nodes/export/architectureNOT_RUN;
+the qualified successor above now covers those selected source obligations.
+OriginalFAIL and host cleanup receipt retained; no native/account/16.7.
 Latest[exact source/cold derivation](../docs/upgrades/q121-16/PACKET_B_EXACT_BOUND_REPORT.md)
 has180freshPASS+563verified reused=743current distinctPASS, architecture and
 host cleanupPASS. All11normal-source domains fit unchanged caps; full supported
@@ -49497,6 +49504,44 @@ diagnostic and host-cleanup receipt remain unchanged; nothing new to delete.
 Successor30m/180commands proposed separately with exact reuse/invalidation,
 same8MiB combined retained/caps and source-only gates; NOT_APPROVED/NOT_RUN.
 No16.7/CI/release or phaseclosure.
+
+**Journal / 2026-11-14 approved helper-scope repair admission:**
+Owner approved[successor](../docs/upgrades/q121-16/PACKET_B_HELPER_SCOPE_SUCCESSOR_PROPOSAL.md);
+[registration](../docs/upgrades/q121-16/PACKET_B_HELPER_SCOPE_REGISTRATION.md)
+starts16:25:57UTC, hard stop16:55:57UTC, fresh30m/180commands. Source-only
+structural witness and contextual diagnostics implemented; qualification
+IN_PROGRESS, not yet a successful gate. New sparse07seal references all1524
+inherited pins and full06evidence, records only the authorized two-file delta
+and preserves original bytes matched to predecessor Git hashes.772PASS reuse
+verified from node/log/stage identities, unchanged enum AST/positions/globals,
+Python and formatter; exact30fresh nodes await collection/pure. Full1MiB new
+forecast fits combined8MiB; one worker/thread,RSS512MiB,scratch64MiB, disk
+reserve5GiB+72MiB. Old FAIL/costs kept; first new failure stops. No native,
+account,build,optimizer,network,render,16.7/CI/release or phaseclosure.
+
+**Journal / 2026-11-14 helper-scope successor qualified:**
+[report](../docs/upgrades/q121-16/PACKET_B_HELPER_SCOPE_REPORT.md),
+[facts](../docs/upgrades/q121-16/packet_b_helper_scope_result.json),
+[cleanup](../docs/maintenance/Q121_16_6_HELPER_SCOPE_CLEANUP.md).
+All gatesS0--S5PASS in approved source-only scope. Structural witness proves
+only the exact PricePolicyV1::validate boolean declaration/use tokens; unknown
+helper calls/qualified references/aliases, changed impl/signature/body/shadowing
+and forged path remainHELD. Complete certificate emitted before route assertion.
+12new witness+nine route+nine ingress nodesPASS;90complete node-stage records,
+no fresh FAIL/skips/NOT_RUN.772oldPASS reused by source/node/log/dependency/
+runtime checks, not rerun;802distinct current validPASS. Source-authenticated
+17/17fieldsCLOSED;672literals/29numeric pairs and all economic contracts fixed.
+All11supported early/partial domains fit; full431520B source proof retained as
+30037Bgzip/readbackPASS. This is not an observed runtime packet/account result.
+ArchitecturePASS, grant74.428038/180s, peak ownedRSS159633408B. Host169PIDs/
+220new-reference protected files plus full1524inherited pins unchanged,0busy;
+one synthetic file/one internal symlink removed without following,20480allocatedB
+removed/observedfree+16384B,scratch0. Post-receipt new835584B/1MiB forecast,
+combined8011776B/8MiB,free10134962176B. OriginalFAIL/source/packets/artifacts/
+data/envs and owner hunk kept. Broader lowering/transport/getter/attachment
+holds and47unproved ingress sites remain explicit; no native readiness, new
+finance/build/16.7/CI/release or full16.6closure. Next admission must reconcile
+those existing holds against exact requests before separately approved native.
 
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure

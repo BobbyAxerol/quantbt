@@ -1,6 +1,6 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
-14 November 2026, UTC. **PARTIAL_ACCEPTANCE / 16.5_SCOPED_COMPLETE / 16.6_ERROR_COMPOSITION_29_PASS_1_AUDIT_FAIL**.
+14 November 2026, UTC. **PARTIAL_ACCEPTANCE / 16.5_SCOPED_COMPLETE / 16.6_HELPER_SCOPE_QUALIFIED_FULL_ENVELOPE_HELD**.
 This is the current-status reconciliation under existing Q121-16.5--16.8 and
 N01--N05, not a new phase, execution grant or replacement receipt. The unified
 [plan](../../../upgrade/implement.md#q121-night-package) remains authoritative.
@@ -8,7 +8,19 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Current Packet B Source
 
-Latest[error/partial composition](PACKET_B_ERROR_COMPOSITION_REPORT.md):29freshPASS,
+Latest[helper-scope repair](PACKET_B_HELPER_SCOPE_REPORT.md):30freshPASS,
+772verified reusedPASS=802current distinct validPASS. The exact local boolean
+witness closes the demonstrated false positive without a file/name-only waiver;
+17/17payload-field source sitesCLOSED,672literals/29numeric pairs unchanged.
+All11supported request error domains fit, complete source certificates and
+architecturePASS. Full error envelope/native readiness remainfalse. Ingress
+47unproved sites (33display forwarding,4producer arguments,10dynamic Python
+raises) remain named proof limits, not47financial bugs or47mandatory new runs.
+Grant74.428038/180s, caps unchanged; host169PIDs/220new-reference protected files
+plus inherited1524pinsPASS, scratch0; combined retained8011776B/8MiB after
+receipt. No native/account/build/optimizer/network/render/16.7/CI/release.
+
+Predecessor[error/partial composition](PACKET_B_ERROR_COMPOSITION_REPORT.md):29freshPASS,
 1source-authentication auditFAIL;743previous validPASS verified unchanged, not
 rerun (772distinct currentPASS). First failing route checker returned
 source_authenticated=False. Subsequent approved cold diagnostic retained
@@ -16,9 +28,11 @@ source_authenticated=False. Subsequent approved cold diagnostic retained
 reason were subsequently resolved by approved
 [static scope review](PACKET_B_HELPER_SCOPE_REVIEW.md): the reference is local
 boolean `invalid` in PricePolicyV1::validate, quantity_contract.rs649/657, not
-a forwarding helper. The name-only checker guard is a false positive; a narrow
-structural-witness repair is proposed, not implemented. No fix/rerun followed. Remaining
-17nodes, aggregate export and architectureNOT_RUN. Full error closure/native
+a forwarding helper. That report's repair proposal was subsequently approved
+and qualified in the latest successor above; its original failed receipt stays
+unchanged. At that predecessor boundary,17nodes, aggregate export and
+architecture were NOT_RUN; the source obligations are covered by the latest
+qualified successor above. Full error closure/native
 readiness remainfalse. Two authored full failure packets cold-readPASS and
 preserved losslessly; both complete_output=False, not native/account results.
 Host170PIDs/118new-or-referenced pins plus1524inherited pins unchanged; scratch0.
@@ -26,8 +40,8 @@ Fresh grant84.138189/180s including the6.938111s reason-only diagnostic,
 deadline23:16:53Vietnam not reset. Scratch remains0; original host cleanup
 receipt unchanged. That execution grant has expired; the approved static review
 does not renew it. [Repair/qualification successor](PACKET_B_HELPER_SCOPE_SUCCESSOR_PROPOSAL.md)
-requires separate approval;
-no finance/build/16.7/CI/release.
+was separately approved only for the completed successor above; no further
+execution is authorized by that historical proposal. No finance/build/16.7/CI/release.
 
 Latest[exact bound derivation](PACKET_B_EXACT_BOUND_REPORT.md):180freshPASS plus
 563verified reused=743distinct currentPASS, architecture/host cleanupPASS.
