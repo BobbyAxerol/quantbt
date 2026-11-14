@@ -208,7 +208,8 @@ def command(stage, number, name, kind, argv):
     if needs_scratch(kind, argv):
         scratch.mkdir(exist_ok=True)
     save(out/"intent.json", dict(stage=stage, kind=kind, argv=argv,
-        used_command_seconds=used, financial_calls_authorized=1 if kind=="native" else 0))
+        used_command_seconds=used,
+        financial_calls_authorized=int(kind=="native" and argv[4:5]==["run"])))
     env = dict(os.environ, PYTHONPATH=str(ROOT), PYTHONDONTWRITEBYTECODE="1", PYTHONNOUSERSITE="1",
         PYTEST_DISABLE_PLUGIN_AUTOLOAD="1", OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1",
         MKL_NUM_THREADS="1", NUMBA_NUM_THREADS="1", TMPDIR=str(scratch),
