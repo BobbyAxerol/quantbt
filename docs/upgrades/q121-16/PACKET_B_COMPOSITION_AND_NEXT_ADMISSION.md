@@ -8,6 +8,12 @@ does not yet exist.** This is a required implementation dependency, not an
 accounting failure in completed standalone runs and not removable by adding
 two equity curves. The current phase remains partial.
 
+Subsequent [F0/F1 and retained-input admission](PACKET_B_FX_AND_INPUT_REPORT.md)
+qualifies USD/USDT reference data with four hourly gaps and full daily FX
+boundaries;48native schedule projections are extracted. The owner approved
+[matched modeled USD reserves](PACKET_B_FUNDING_AND_TA_CONTRACT.md), whose
+source input builder is tested but not executed. These do not close G1--G7.
+
 Existing [SharedPolicy](../../../tools/q121_runtime/stage3164_policies.py)
 implements two fixed spot entries/cancels/exits. It is not TA protection or
 sleeve inventory ownership. Its
@@ -32,12 +38,14 @@ does not certify strategy-level hedge inventory or sleeve PnL attribution.
    not establish parity. A new adapter needs literal gap/same-bar/reversal/
    partial-fill/rounding traces against the original intrabar authority.
 5. Historical TA uses USD and carry USDT. Admit a source/revision/availability
-   qualified FX tape; there is none in the inspected retained manifests.
+   qualified FX tape; the newly admitted F1 tape now supplies reference data,
+   with explicit intraday gaps and modeled availability, not executable FX.
    Carry's USDT-to-itself FX=1 is not that tape. Declare how USD fees/losses
    are actually funded, finite conversion capacity, fees and availability.
    A currency/rule change needs explicit owner approval before outcomes.
-6. Extract exact sealed native parameter schedules from preserved study
-   evidence. N03 exposed their digests only; no fresh optimizer is needed.
+6. Exact native parameter projections have now been extracted from preserved
+   reports and linked to origin metadata, without a new optimizer. N03 exposed
+   whole-meta digests only, not those extracted parameter identities.
    The retained study source must prove each schedule's selection cutoff.
 7. Recompute each policy from received facts and its authorized prefix;
    deterministic priority and collision-free IDs must preserve ownership
@@ -69,10 +77,12 @@ contract, and requires its own admission; do not rebuild speculatively.
 
 ## Next Owner Decision
 
-Recommendation: keep original recipes, admit bounded acquisition of the missing
-FX witness (or accept a supplied pack), and approve the composition/TA-parity
-source package above. Obtain the exact data endpoint/clock/byte manifest before
-network; finish source/pure gates before proposing fixed native controls. The
+Current next gate: record the owner's TA grid/rounding choice and complete
+existing-owner composition/TA-parity source, actual native USD funding and
+reverse-risk FX integration. The original float intrabar profile is not
+silently equivalent to generic integer-price brackets. FX acquisition has
+already completed; do not download or rerun completed studies again. Finish
+source/pure gates before proposing fixed native controls. The
 [preset inventory](PACKET_B_PRESET_INVENTORY.md) can progress independently on
 cold retained outputs under its separately bounded render admission.
 

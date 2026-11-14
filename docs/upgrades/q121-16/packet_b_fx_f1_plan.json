@@ -1,0 +1,459 @@
+{
+  "schema": "quantbt.q121166.fx_f1_plan.v1",
+  "status": "APPROVED_REFERENCE_ACQUISITION_ONLY_NOT_FINANCE",
+  "source": "COINBASE_EXCHANGE_USDT_USD",
+  "quote_units": "USD/USDT",
+  "profile": "REAL_REFERENCE_PRICES_WITH_MODELED_AVAILABILITY",
+  "preserved_raw_units": "Unix seconds for bucket start; exact decimal OHLCV",
+  "from_inclusive": "2021-12-31T22:00:00Z",
+  "to_exclusive": "2024-01-01T00:00:00Z",
+  "expected_hour_buckets": 17522,
+  "chunk_hours": 288,
+  "planned_requests": 61,
+  "maximum_requests_including_failed": 61,
+  "automatic_retries": 0,
+  "automatic_redirects": 0,
+  "body_reservations_bytes": 7995392,
+  "retained_total_bytes": 16777216,
+  "scratch_bytes": 67108864,
+  "maximum_total_seconds": 900,
+  "maximum_per_request_seconds": 45,
+  "rss_bytes": 536870912,
+  "modeled_available_at": "bucket start + 3600 seconds + 1 millisecond",
+  "modeled_max_age_ns": 7200000000000,
+  "age_origin": "BUCKET_END_NOT_RETRIEVAL_OR_REFRESH",
+  "asof_rule": "existing qualified APF available/economic/revision guards; no future join",
+  "normalization": "retain all raw rows; emit only in-scope unique buckets; identical overlaps reconcile; conflict or malformed row blocks; no interpolation or invented ticks",
+  "coverage_claim": "F0 boundary samples only; full-period coverage NOT_TESTED",
+  "fx_is_executable_conversion": false,
+  "financial_accounts": 0,
+  "objects": [
+    {
+      "id": "fx-hourly-01",
+      "start_inclusive": "2021-12-31T22:00:00Z",
+      "end_boundary": "2022-01-12T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2021-12-31T22:00:00Z&end=2022-01-12T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-02",
+      "start_inclusive": "2022-01-12T22:00:00Z",
+      "end_boundary": "2022-01-24T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2022-01-12T22:00:00Z&end=2022-01-24T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-03",
+      "start_inclusive": "2022-01-24T22:00:00Z",
+      "end_boundary": "2022-02-05T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2022-01-24T22:00:00Z&end=2022-02-05T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-04",
+      "start_inclusive": "2022-02-05T22:00:00Z",
+      "end_boundary": "2022-02-17T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2022-02-05T22:00:00Z&end=2022-02-17T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-05",
+      "start_inclusive": "2022-02-17T22:00:00Z",
+      "end_boundary": "2022-03-01T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2022-02-17T22:00:00Z&end=2022-03-01T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-06",
+      "start_inclusive": "2022-03-01T22:00:00Z",
+      "end_boundary": "2022-03-13T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2022-03-01T22:00:00Z&end=2022-03-13T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-07",
+      "start_inclusive": "2022-03-13T22:00:00Z",
+      "end_boundary": "2022-03-25T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2022-03-13T22:00:00Z&end=2022-03-25T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-08",
+      "start_inclusive": "2022-03-25T22:00:00Z",
+      "end_boundary": "2022-04-06T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2022-03-25T22:00:00Z&end=2022-04-06T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-09",
+      "start_inclusive": "2022-04-06T22:00:00Z",
+      "end_boundary": "2022-04-18T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2022-04-06T22:00:00Z&end=2022-04-18T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-10",
+      "start_inclusive": "2022-04-18T22:00:00Z",
+      "end_boundary": "2022-04-30T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2022-04-18T22:00:00Z&end=2022-04-30T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-11",
+      "start_inclusive": "2022-04-30T22:00:00Z",
+      "end_boundary": "2022-05-12T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2022-04-30T22:00:00Z&end=2022-05-12T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-12",
+      "start_inclusive": "2022-05-12T22:00:00Z",
+      "end_boundary": "2022-05-24T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2022-05-12T22:00:00Z&end=2022-05-24T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-13",
+      "start_inclusive": "2022-05-24T22:00:00Z",
+      "end_boundary": "2022-06-05T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2022-05-24T22:00:00Z&end=2022-06-05T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-14",
+      "start_inclusive": "2022-06-05T22:00:00Z",
+      "end_boundary": "2022-06-17T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2022-06-05T22:00:00Z&end=2022-06-17T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-15",
+      "start_inclusive": "2022-06-17T22:00:00Z",
+      "end_boundary": "2022-06-29T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2022-06-17T22:00:00Z&end=2022-06-29T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-16",
+      "start_inclusive": "2022-06-29T22:00:00Z",
+      "end_boundary": "2022-07-11T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2022-06-29T22:00:00Z&end=2022-07-11T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-17",
+      "start_inclusive": "2022-07-11T22:00:00Z",
+      "end_boundary": "2022-07-23T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2022-07-11T22:00:00Z&end=2022-07-23T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-18",
+      "start_inclusive": "2022-07-23T22:00:00Z",
+      "end_boundary": "2022-08-04T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2022-07-23T22:00:00Z&end=2022-08-04T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-19",
+      "start_inclusive": "2022-08-04T22:00:00Z",
+      "end_boundary": "2022-08-16T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2022-08-04T22:00:00Z&end=2022-08-16T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-20",
+      "start_inclusive": "2022-08-16T22:00:00Z",
+      "end_boundary": "2022-08-28T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2022-08-16T22:00:00Z&end=2022-08-28T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-21",
+      "start_inclusive": "2022-08-28T22:00:00Z",
+      "end_boundary": "2022-09-09T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2022-08-28T22:00:00Z&end=2022-09-09T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-22",
+      "start_inclusive": "2022-09-09T22:00:00Z",
+      "end_boundary": "2022-09-21T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2022-09-09T22:00:00Z&end=2022-09-21T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-23",
+      "start_inclusive": "2022-09-21T22:00:00Z",
+      "end_boundary": "2022-10-03T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2022-09-21T22:00:00Z&end=2022-10-03T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-24",
+      "start_inclusive": "2022-10-03T22:00:00Z",
+      "end_boundary": "2022-10-15T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2022-10-03T22:00:00Z&end=2022-10-15T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-25",
+      "start_inclusive": "2022-10-15T22:00:00Z",
+      "end_boundary": "2022-10-27T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2022-10-15T22:00:00Z&end=2022-10-27T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-26",
+      "start_inclusive": "2022-10-27T22:00:00Z",
+      "end_boundary": "2022-11-08T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2022-10-27T22:00:00Z&end=2022-11-08T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-27",
+      "start_inclusive": "2022-11-08T22:00:00Z",
+      "end_boundary": "2022-11-20T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2022-11-08T22:00:00Z&end=2022-11-20T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-28",
+      "start_inclusive": "2022-11-20T22:00:00Z",
+      "end_boundary": "2022-12-02T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2022-11-20T22:00:00Z&end=2022-12-02T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-29",
+      "start_inclusive": "2022-12-02T22:00:00Z",
+      "end_boundary": "2022-12-14T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2022-12-02T22:00:00Z&end=2022-12-14T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-30",
+      "start_inclusive": "2022-12-14T22:00:00Z",
+      "end_boundary": "2022-12-26T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2022-12-14T22:00:00Z&end=2022-12-26T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-31",
+      "start_inclusive": "2022-12-26T22:00:00Z",
+      "end_boundary": "2023-01-07T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2022-12-26T22:00:00Z&end=2023-01-07T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-32",
+      "start_inclusive": "2023-01-07T22:00:00Z",
+      "end_boundary": "2023-01-19T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2023-01-07T22:00:00Z&end=2023-01-19T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-33",
+      "start_inclusive": "2023-01-19T22:00:00Z",
+      "end_boundary": "2023-01-31T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2023-01-19T22:00:00Z&end=2023-01-31T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-34",
+      "start_inclusive": "2023-01-31T22:00:00Z",
+      "end_boundary": "2023-02-12T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2023-01-31T22:00:00Z&end=2023-02-12T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-35",
+      "start_inclusive": "2023-02-12T22:00:00Z",
+      "end_boundary": "2023-02-24T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2023-02-12T22:00:00Z&end=2023-02-24T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-36",
+      "start_inclusive": "2023-02-24T22:00:00Z",
+      "end_boundary": "2023-03-08T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2023-02-24T22:00:00Z&end=2023-03-08T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-37",
+      "start_inclusive": "2023-03-08T22:00:00Z",
+      "end_boundary": "2023-03-20T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2023-03-08T22:00:00Z&end=2023-03-20T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-38",
+      "start_inclusive": "2023-03-20T22:00:00Z",
+      "end_boundary": "2023-04-01T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2023-03-20T22:00:00Z&end=2023-04-01T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-39",
+      "start_inclusive": "2023-04-01T22:00:00Z",
+      "end_boundary": "2023-04-13T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2023-04-01T22:00:00Z&end=2023-04-13T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-40",
+      "start_inclusive": "2023-04-13T22:00:00Z",
+      "end_boundary": "2023-04-25T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2023-04-13T22:00:00Z&end=2023-04-25T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-41",
+      "start_inclusive": "2023-04-25T22:00:00Z",
+      "end_boundary": "2023-05-07T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2023-04-25T22:00:00Z&end=2023-05-07T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-42",
+      "start_inclusive": "2023-05-07T22:00:00Z",
+      "end_boundary": "2023-05-19T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2023-05-07T22:00:00Z&end=2023-05-19T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-43",
+      "start_inclusive": "2023-05-19T22:00:00Z",
+      "end_boundary": "2023-05-31T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2023-05-19T22:00:00Z&end=2023-05-31T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-44",
+      "start_inclusive": "2023-05-31T22:00:00Z",
+      "end_boundary": "2023-06-12T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2023-05-31T22:00:00Z&end=2023-06-12T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-45",
+      "start_inclusive": "2023-06-12T22:00:00Z",
+      "end_boundary": "2023-06-24T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2023-06-12T22:00:00Z&end=2023-06-24T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-46",
+      "start_inclusive": "2023-06-24T22:00:00Z",
+      "end_boundary": "2023-07-06T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2023-06-24T22:00:00Z&end=2023-07-06T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-47",
+      "start_inclusive": "2023-07-06T22:00:00Z",
+      "end_boundary": "2023-07-18T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2023-07-06T22:00:00Z&end=2023-07-18T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-48",
+      "start_inclusive": "2023-07-18T22:00:00Z",
+      "end_boundary": "2023-07-30T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2023-07-18T22:00:00Z&end=2023-07-30T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-49",
+      "start_inclusive": "2023-07-30T22:00:00Z",
+      "end_boundary": "2023-08-11T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2023-07-30T22:00:00Z&end=2023-08-11T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-50",
+      "start_inclusive": "2023-08-11T22:00:00Z",
+      "end_boundary": "2023-08-23T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2023-08-11T22:00:00Z&end=2023-08-23T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-51",
+      "start_inclusive": "2023-08-23T22:00:00Z",
+      "end_boundary": "2023-09-04T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2023-08-23T22:00:00Z&end=2023-09-04T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-52",
+      "start_inclusive": "2023-09-04T22:00:00Z",
+      "end_boundary": "2023-09-16T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2023-09-04T22:00:00Z&end=2023-09-16T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-53",
+      "start_inclusive": "2023-09-16T22:00:00Z",
+      "end_boundary": "2023-09-28T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2023-09-16T22:00:00Z&end=2023-09-28T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-54",
+      "start_inclusive": "2023-09-28T22:00:00Z",
+      "end_boundary": "2023-10-10T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2023-09-28T22:00:00Z&end=2023-10-10T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-55",
+      "start_inclusive": "2023-10-10T22:00:00Z",
+      "end_boundary": "2023-10-22T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2023-10-10T22:00:00Z&end=2023-10-22T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-56",
+      "start_inclusive": "2023-10-22T22:00:00Z",
+      "end_boundary": "2023-11-03T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2023-10-22T22:00:00Z&end=2023-11-03T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-57",
+      "start_inclusive": "2023-11-03T22:00:00Z",
+      "end_boundary": "2023-11-15T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2023-11-03T22:00:00Z&end=2023-11-15T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-58",
+      "start_inclusive": "2023-11-15T22:00:00Z",
+      "end_boundary": "2023-11-27T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2023-11-15T22:00:00Z&end=2023-11-27T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-59",
+      "start_inclusive": "2023-11-27T22:00:00Z",
+      "end_boundary": "2023-12-09T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2023-11-27T22:00:00Z&end=2023-12-09T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-60",
+      "start_inclusive": "2023-12-09T22:00:00Z",
+      "end_boundary": "2023-12-21T22:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2023-12-09T22:00:00Z&end=2023-12-21T22:00:00Z",
+      "maximum_body_bytes": 131072
+    },
+    {
+      "id": "fx-hourly-61",
+      "start_inclusive": "2023-12-21T22:00:00Z",
+      "end_boundary": "2024-01-01T00:00:00Z",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2023-12-21T22:00:00Z&end=2024-01-01T00:00:00Z",
+      "maximum_body_bytes": 131072
+    }
+  ]
+}

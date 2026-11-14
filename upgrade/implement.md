@@ -11,7 +11,7 @@ listed below. No whole-guide/release-ready claim, CI/push or publication.
 | Owner | Current evidence | Still open |
 |---|---|---|
 |16.5 /N01--N09 |Bounded scope complete:15actual Packet Aaccounts, complete source/error bounds,343distinct source/regression IDs, prefix/retention/default/copy and final custodyPASS |Strict fidelity claims BLOCKED under accepted scope; not whole-guide or artifact releasePASS |
-|16.6 /N03+Packet B |Annual archive/scoped visuals; additive joint-path service,98cold parents/architecture PASS; preset inventory and FX admission prepared |Actual TA/carry coordinator, FX/native USD funding, five joint accounts and remaining renders |
+|16.6 /N03+Packet B |Joint-path service98cold parents; F0/F1FXreference and74input-source parentsPASS,48native schedule projections |FXintraday gaps, coordinator/TA bridge/native USD funding, five joint accounts and remaining renders |
 |16.7 /N04 |17public/fourAPF timing cells; P-TA28x128; full P-EXEC saved-packet coldPASS |Producer telemetry; Mode1 latency regression; fresh carry and sustained resource coverage |
 |16.8 /N05+successors |Earlier exact artifacts/six financial controls and installed rostersPASS; not new Packet B code |Final-source artifacts/installed proof, accepted-scope handoff and remote/public gates |
 
@@ -19,8 +19,13 @@ listed below. No whole-guide/release-ready claim, CI/push or publication.
 and [facts](../docs/upgrades/q121-16/packet_b_source_result.json): source-only
 comparison/report/numeraire guards98PASS, independent source review and host
 cleanupPASS/scratch0. No account/optimizer/render/build/network; actual shared
-execution remainsHELD. Owner approved preparing bounded FX acquisition
-admission, not its execution. No16.7/CI/release activation follows.
+execution remainsHELD. Subsequently owner-approved F0/F1 are complete:
+[FX/input report](../docs/upgrades/q121-16/PACKET_B_FX_AND_INPUT_REPORT.md),
+four missing hourly buckets retained,731/731daily FXboundaries,48native
+schedule projections and source-only matched USD funding inputs.74current
+input-source parents are separate from the earlier98comparison parents.
+Coordinator/TA bridge/native conversion and five joint accounts remainHELD;
+no16.7/CI/release activation follows.
 
 [Latest Packet A report](../docs/upgrades/q121-16-5/NIGHT_PACKET_A_V2_FINAL_REPORT.md)
 and [facts](../docs/upgrades/q121-16-5/night_packet_a_v2_final_result.json):
@@ -49147,7 +49152,9 @@ Historical N03fourannual panels/eightplot requests remain qualified. Owner
 approved the remaining shared-capital/APF, numeraire and presets; the additive
 read-only joint-account comparison/report source now has98current parentPASS,
 architecture/source review/host cleanupPASS. Coordinator/TA parity, actual
-USDfunding/FX, five joint accounts and remaining visual witnesses stayHELD.
+USDfunding, five joint accounts and remaining visual witnesses stayHELD.
+Subsequent F0/F1FXreference and74input-source parentsPASS with explicit gaps;
+48native schedule projections extracted, source-only funding inputs qualified.
 See [current Packet B report](../docs/upgrades/q121-16/PACKET_B_SOURCE_REPORT.md),
 [facts](../docs/upgrades/q121-16/packet_b_source_result.json) and unchanged
 [N03 receipt summary](../docs/upgrades/q121-16/N03_ARCHIVE_REPORT.md).
@@ -49217,10 +49224,19 @@ No financial/native/optimizer/build/installed/render/network work occurred.
 **Current remaining admission:**
 [composition/TA-parity gates](../docs/upgrades/q121-16/PACKET_B_COMPOSITION_AND_NEXT_ADMISSION.md)
 are actual required implementation work, not covered by the two-spot shared
-pilot. The owner chose bounded FX-acquisition admission preparation;
-[F0/F1 proposal](../docs/upgrades/q121-16/PACKET_B_FX_ACQUISITION_ADMISSION.md)
-is complete but HTTPisNOT_RUN. F0execution still needs approval; no peg or
-USD funding is assumed. [Preset inventory](../docs/upgrades/q121-16/PACKET_B_PRESET_INVENTORY.md)
+pilot. Owner separately approved and executed F0/F1 under
+[FX admission](../docs/upgrades/q121-16/PACKET_B_FX_ACQUISITION_ADMISSION.md):
+5and61requests, no retry,17,518/17,522hour buckets, four gaps kept;731/731daily
+FXpoints valid, hourly staleness explicit. This is modeled-availability
+reference data, not executable conversion or venue fidelity.48native schedule
+projections reuse original reports without optimizer/payload decode; first
+extractor clock mismatch is retained, corrected source preserves cutoff00:00
+versus action01:00. Owner approved
+[matched USD reserve source contract](../docs/upgrades/q121-16/PACKET_B_FUNDING_AND_TA_CONTRACT.md);
+15funding-input tests do not certify actual conversion. Final combined input
+suite74PASS and source/provenance/future guards are separate from98comparison
+parents. TA float/grid bridge choice and actual coordinator/native funding/
+five account replays remainHELD. [Preset inventory](../docs/upgrades/q121-16/PACKET_B_PRESET_INVENTORY.md)
 reuses108retained exports, distinguishes the unavailable WFO fallback from
 populated folds, and proposes bounded missing renders without repeating old
 accounts. Whole16.6/16.7/16.8 and release gates are not closed by this tranche.

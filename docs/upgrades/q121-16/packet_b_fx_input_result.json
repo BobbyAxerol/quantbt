@@ -1,0 +1,386 @@
+{
+  "canonical_fx_admission": {
+    "coverage": {
+      "3600s_available_offset_0ns": {
+        "requested_points": 17521,
+        "unavailable_points": [
+          "2023-03-04T21:00:00+00:00",
+          "2023-03-04T22:00:00+00:00",
+          "2023-03-04T23:00:00+00:00"
+        ],
+        "valid_points": 17518
+      },
+      "3600s_available_offset_1000000ns": {
+        "requested_points": 17521,
+        "unavailable_points": [
+          "2023-03-04T21:00:00+00:00",
+          "2023-03-04T22:00:00+00:00"
+        ],
+        "valid_points": 17519
+      },
+      "86400s_available_offset_0ns": {
+        "requested_points": 731,
+        "unavailable_points": [],
+        "valid_points": 731
+      },
+      "86400s_available_offset_1000000ns": {
+        "requested_points": 731,
+        "unavailable_points": [],
+        "valid_points": 731
+      }
+    },
+    "executable_conversion": false,
+    "fresh_network_requests": 0,
+    "future_mutation": "PASS",
+    "historical_publication": "UNAVAILABLE_MODELED_PLUS_1MS",
+    "installed_facade_qualification": false,
+    "native_accounts": 0,
+    "pack_sha256": "e329b3b1ad48879d4ce721db33578b9fac0ad8f8c0f6e116d8e1bbf4cdeaa3cc",
+    "quote_direction": "USD_PER_USDT",
+    "registration_request_response_provenance": "PASS",
+    "resources": {
+      "available_memory_bytes": 6371270656,
+      "free_bytes": 10814443520,
+      "peak_rss_bytes": 71323648,
+      "retained_allocated_bytes": 6832128
+    },
+    "source_pins": {
+      "src/quantbt/diagnostics/apf/contracts.py": "8b74eda654fc9ef4e19acece050a2d6f8aebb0995839775eea8d0571a536df62",
+      "src/quantbt/diagnostics/apf/errors.py": "4d6b01c05c29710ca39bfd75697b969adc01d3b4f7c15faa145623057b1d9706",
+      "src/quantbt/diagnostics/apf/normalization_inputs.py": "cba0af364b4cdba61308e4164565fd9da4276992be57729a7deed97eb263de28",
+      "src/quantbt/mode5/diagnostics/identity.py": "6b7aa568629606457c116c6280cd93c04c5ac8f787fc278bacad113826cc498e",
+      "src/quantbt/mode5/dossier/records.py": "3be80308755b9e653c9a565476d32d309af5da0e073c039162a501c1fed474cc"
+    },
+    "status": "COLD_APF_FX_AND_RAW_RECONCILIATION_PASS_WITH_EXPLICIT_GAPS"
+  },
+  "cleanup": {
+    "allocated_scratch_bytes_removed": 135168,
+    "busy_pids": [],
+    "elapsed_seconds": 0.4628088939934969,
+    "free_after_bytes": 10813497344,
+    "host_pids_checked": 166,
+    "new_accounts": 0,
+    "new_http": 0,
+    "observed_free_delta_bytes": 135168,
+    "peak_test_rss_bytes": 87965696,
+    "protected_pins_unchanged": 1156,
+    "retained_f1_bytes": 6836224,
+    "retained_final02_before_receipt": 323584,
+    "scratch_remaining_bytes": 0,
+    "status": "PASS"
+  },
+  "f0": {
+    "automatic_redirects": 0,
+    "bulk_downloads": 0,
+    "closed_at": "2026-11-14T11:22:39.982684+00:00",
+    "closing_sample": [
+      {
+        "close_usd_per_usdt": "0.99974",
+        "start_seconds": 1704060000
+      },
+      {
+        "close_usd_per_usdt": "0.99973",
+        "start_seconds": 1704063600
+      },
+      {
+        "close_usd_per_usdt": "0.99969",
+        "start_seconds": 1704067200
+      },
+      {
+        "close_usd_per_usdt": "0.99963",
+        "start_seconds": 1704070800
+      },
+      {
+        "close_usd_per_usdt": "0.99977",
+        "start_seconds": 1704074400
+      }
+    ],
+    "decoded_body_bytes": 448469,
+    "elapsed_wall_seconds_at_close": 89.92859697341919,
+    "encoding": "identity_only",
+    "full_interval_coverage": "NOT_TESTED",
+    "historical_publication_clocks": "UNAVAILABLE",
+    "http_date_not_used_as_publication": true,
+    "native_accounts": 0,
+    "opening_sample": [
+      {
+        "close_usd_per_usdt": "1.0002",
+        "start_seconds": 1640988000
+      },
+      {
+        "close_usd_per_usdt": "1.0001",
+        "start_seconds": 1640991600
+      },
+      {
+        "close_usd_per_usdt": "1",
+        "start_seconds": 1640995200
+      },
+      {
+        "close_usd_per_usdt": "0.9999",
+        "start_seconds": 1640998800
+      },
+      {
+        "close_usd_per_usdt": "1",
+        "start_seconds": 1641002400
+      }
+    ],
+    "product": {
+      "base_currency": "USDT",
+      "id": "USDT-USD",
+      "quote_currency": "USD",
+      "quote_increment": "0.00001",
+      "status": "online"
+    },
+    "raw_records": [
+      {
+        "automatic_redirects": 0,
+        "body_bytes": 430,
+        "body_sha256": "d9aec6e775857172e6ad3c8f3af390b95af78dd4cb4d27dcc548fe899e15ea42",
+        "elapsed_seconds": 0.1873481289949268,
+        "error": null,
+        "headers": {
+          "Content-Encoding": null,
+          "Content-Length": null,
+          "Content-Type": "application/json; charset=utf-8",
+          "Date": "Sat, 14 Nov 2026 04:22:29 GMT",
+          "ETag": "W/\"fa-GkbjA2HKDmQbcX5zmCzmtWyD+4s\"",
+          "Last-Modified": null,
+          "Location": null
+        },
+        "historical_available_at": null,
+        "http_status": 200,
+        "ordinal": 1,
+        "retries": 0,
+        "retrieved_at": "2026-11-14T11:21:16.738599+00:00",
+        "status": "COMPLETE",
+        "url": "https://api.exchange.coinbase.com/products/USDT-USD"
+      },
+      {
+        "automatic_redirects": 0,
+        "body_bytes": 0,
+        "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "elapsed_seconds": 0.6544955200515687,
+        "error": null,
+        "headers": {
+          "Content-Encoding": null,
+          "Content-Length": null,
+          "Content-Type": "text/plain; charset=UTF-8",
+          "Date": "Sat, 14 Nov 2026 04:22:41 GMT",
+          "ETag": null,
+          "Last-Modified": null,
+          "Location": "/api-reference/exchange-api/rest-api/products/get-product-candles"
+        },
+        "historical_available_at": null,
+        "http_status": 308,
+        "ordinal": 2,
+        "retries": 0,
+        "retrieved_at": "2026-11-14T11:21:29.474458+00:00",
+        "status": "REDIRECT_NOT_FOLLOWED",
+        "url": "https://docs.cdp.coinbase.com/exchange/reference/exchangerestapi_getproductcandles"
+      },
+      {
+        "automatic_redirects": 0,
+        "body_bytes": 447527,
+        "body_sha256": "e87b55ae7de55ce7b36a22a70c8f0083e39edd640190534b67e9a8402dc233e7",
+        "elapsed_seconds": 0.38672390300780535,
+        "error": null,
+        "headers": {
+          "Content-Encoding": null,
+          "Content-Length": null,
+          "Content-Type": "text/html; charset=utf-8",
+          "Date": "Sat, 14 Nov 2026 04:22:51 GMT",
+          "ETag": null,
+          "Last-Modified": "Sat, 14 Nov 2026 03:09:24 GMT",
+          "Location": null
+        },
+        "historical_available_at": null,
+        "http_status": 200,
+        "ordinal": 3,
+        "retries": 0,
+        "retrieved_at": "2026-11-14T11:21:39.419116+00:00",
+        "status": "COMPLETE",
+        "url": "https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-candles"
+      },
+      {
+        "automatic_redirects": 0,
+        "body_bytes": 233,
+        "body_sha256": "43e06e163ece68d11f7592b87861bff6afc636363e1c304a1651a7a44336aab6",
+        "elapsed_seconds": 0.5019811710808426,
+        "error": null,
+        "headers": {
+          "Content-Encoding": null,
+          "Content-Length": null,
+          "Content-Type": "application/json; charset=utf-8",
+          "Date": "Sat, 14 Nov 2026 04:23:13 GMT",
+          "ETag": "W/\"7b-5iS/EaH2zDqoDrGnjl4FLyeQaXY\"",
+          "Last-Modified": null,
+          "Location": null
+        },
+        "historical_available_at": null,
+        "http_status": 200,
+        "ordinal": 4,
+        "retries": 0,
+        "retrieved_at": "2026-11-14T11:22:00.496941+00:00",
+        "status": "COMPLETE",
+        "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2021-12-31T22:00:00Z&end=2022-01-01T02:00:00Z"
+      },
+      {
+        "automatic_redirects": 0,
+        "body_bytes": 279,
+        "body_sha256": "a167d9c911319f95a0f91392684ebd9ddf91d0356079acb2d2e01895833b10c7",
+        "elapsed_seconds": 1.1267072309274226,
+        "error": null,
+        "headers": {
+          "Content-Encoding": null,
+          "Content-Length": null,
+          "Content-Type": "application/json; charset=utf-8",
+          "Date": "Sat, 14 Nov 2026 04:23:23 GMT",
+          "ETag": "W/\"8b-yY8KIQtmknp4MbKdyRmpwzC676k\"",
+          "Last-Modified": null,
+          "Location": null
+        },
+        "historical_available_at": null,
+        "http_status": 200,
+        "ordinal": 5,
+        "retries": 0,
+        "retrieved_at": "2026-11-14T11:22:10.794568+00:00",
+        "status": "COMPLETE",
+        "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?granularity=3600&start=2023-12-31T22:00:00Z&end=2024-01-01T02:00:00Z"
+      }
+    ],
+    "request_seconds_sum": 2.857255954062566,
+    "requests": 5,
+    "resources": {
+      "available_memory_bytes": 7738871808,
+      "free_bytes": 10350465024,
+      "peak_rss_bytes": 24940544,
+      "retained_allocated_bytes": 512000
+    },
+    "response_body_bytes": 448469,
+    "retries": 0,
+    "schema": "quantbt.q121166.fx_f0_result.v1",
+    "status": "METADATA_AND_BOUNDARY_SAMPLES_PASS_FULL_COVERAGE_UNVERIFIED",
+    "unused_requests_expire": 3
+  },
+  "f1": {
+    "automatic_retries": 0,
+    "coverage": {
+      "identical_overlaps": 60,
+      "missing_bucket_start_seconds": [
+        1677952800,
+        1677956400,
+        1677960000,
+        1677963600
+      ],
+      "raw_outside_scope_rows": 1,
+      "valid_hour_buckets": 17518
+    },
+    "elapsed_seconds": 42.29529353301041,
+    "error": null,
+    "historical_publication_clocks": "UNAVAILABLE",
+    "native_accounts": 0,
+    "pack_sha256": "e329b3b1ad48879d4ce721db33578b9fac0ad8f8c0f6e116d8e1bbf4cdeaa3cc",
+    "reference_not_executable_conversion": true,
+    "requests_spent": 61,
+    "resources": {
+      "available_memory_bytes": 6845304832,
+      "free_bytes": 10862039040,
+      "peak_rss_bytes": 61857792,
+      "retained_allocated_bytes": 6803456
+    },
+    "response_body_bytes": 942123,
+    "schema": "quantbt.q121166.fx_f1_result.v1",
+    "status": "REFERENCE_CAPTURE_COMPLETE_WITH_GAPS"
+  },
+  "funding": {
+    "native_executed": false,
+    "owner_contract": "APPROVED_MATCHED_MODELED_USD_RESERVE",
+    "source_parent_tests": 15,
+    "ta_grid_contract": "PENDING_OWNER_DECISION"
+  },
+  "native_schedules": {
+    "archive_payloads_decoded": 0,
+    "first_extractor": "FAIL_RETAINED_CUTOFF_NOT_FORWARD_ACTION",
+    "full_archive_task_crosscheck": "NOT_PERFORMED",
+    "per_alpha": 24,
+    "rights": "EXPLORATORY_REVIEWED_RETROSPECTIVE_ONLY_NOT_BACKDATABLE",
+    "rows": 48,
+    "successor": "PASS_RETAINED_PROJECTION"
+  },
+  "new_builds": 0,
+  "new_financial_accounts": 0,
+  "new_optimizer_runs": 0,
+  "new_renders": 0,
+  "next_phase_activated": false,
+  "phase": "Q121-16.6",
+  "schema": "quantbt.q121166.fx_input_report.v1",
+  "source_tests": {
+    "comparison_source_historical_98": "UNCHANGED_SEPARATE_SCOPE_NOT_RERUN",
+    "current_final_parents": 74,
+    "earlier_iteration_parents_not_summed": [
+      20,
+      35,
+      8,
+      9,
+      11,
+      15,
+      70
+    ],
+    "historical_final70_receipt": {
+      "allocated_bytes_including_scratch": 307200,
+      "child_ru_maxrss_bytes": 87994368,
+      "elapsed_seconds": 1.4285357960034162,
+      "guard_failure": null,
+      "native_accounts": 0,
+      "network_requests": 0,
+      "peak_sampled_owned_rss_bytes": 87560192,
+      "returncode": 0,
+      "source_pins_unchanged": true
+    },
+    "final_junit": ".maturin/q121-16-6/attempt-001/packet-b-input-final-02/pure-junit.xml",
+    "peak_rss_bytes": 87965696
+  },
+  "status": "INPUT_SOURCE_PASS_WITH_EXPLICIT_GAPS_JOINT_EXECUTION_HELD",
+  "whole_phase_closed": false,
+  "witnesses": {
+    ".maturin/q121-16-6/attempt-001/packet-b-fx-f0-01/result.json": "ee1f5a23b5255146650085012a89d701af39e4608b45022046a0f96c5207e576",
+    ".maturin/q121-16-6/attempt-001/packet-b-fx-f1-01/cold-admission-v2.json": "09aa4312f01909117e721b4ec6d36f9d2f9258977d6756e6737f35d7bff6976c",
+    ".maturin/q121-16-6/attempt-001/packet-b-fx-f1-01/reference-pack.json": "e329b3b1ad48879d4ce721db33578b9fac0ad8f8c0f6e116d8e1bbf4cdeaa3cc",
+    ".maturin/q121-16-6/attempt-001/packet-b-fx-f1-01/registration.json": "0db6ebd77a9c2cceb9f8ce32772cafd59b7260c1f255629739ab88d8f48d6b85",
+    ".maturin/q121-16-6/attempt-001/packet-b-fx-f1-01/result.json": "8c17c3af291ee264aac72f1ef65471d9f5db3764520c0719baa9bdeb5fccb0cb",
+    ".maturin/q121-16-6/attempt-001/packet-b-input-final-01/entry.json": "f1010a02efed30c3a3313e0f5ad847ac83e30ddc83351201a2852eae6b3ec584",
+    ".maturin/q121-16-6/attempt-001/packet-b-input-final-01/pure-junit.xml": "823f8a7d74e00896a41ac7c9afa78005dbad5c1af5653fe41e687d0647575209",
+    ".maturin/q121-16-6/attempt-001/packet-b-input-final-01/pure-receipt.json": "67dfcc73f9c8c5e0ddb5851dd6890c92c2a3f17faef1477800e3a6d036d8721e",
+    ".maturin/q121-16-6/attempt-001/packet-b-native-schedules-01/failure.json": "177534bafad174d5975e4ecfa652aa5479234cd5954b9672c925735c5fda2511",
+    ".maturin/q121-16-6/attempt-001/packet-b-native-schedules-02/schedules.json": "bed8f41cead8755f912c14cf81a580603010a187175668bceb68a9b2d0b363d9"
+  },
+  "architecture": {
+    "elapsed_seconds": 0.3488453481113538,
+    "returncode": 0
+  },
+  "historical_cleanup": {
+    "allocated_scratch_bytes_removed": 360448,
+    "busy_pids": [],
+    "elapsed_seconds": 0.5424535389756784,
+    "free_after_bytes": 10815799296,
+    "free_before_bytes": 10815447040,
+    "host_pids_checked": 170,
+    "observed_free_delta_bytes": 352256,
+    "protected_pins_unchanged": 1152,
+    "retained_allocated_before_receipt": {
+      "packet-b-fx-f0-01": 532480,
+      "packet-b-fx-f0-preflight-01": 12288,
+      "packet-b-fx-f1-01": 6823936,
+      "packet-b-fx-f1-preflight-01": 16384,
+      "packet-b-input-admission-01": 24576,
+      "packet-b-input-final-01": 192512,
+      "packet-b-native-schedules-01": 16384,
+      "packet-b-native-schedules-02": 53248
+    },
+    "scratch_remaining_bytes": 0,
+    "scratch_roots_reviewed": 7,
+    "services_envs_caches_deleted": false,
+    "source_data_artifacts_failures_kept": true,
+    "status": "PASS"
+  }
+}

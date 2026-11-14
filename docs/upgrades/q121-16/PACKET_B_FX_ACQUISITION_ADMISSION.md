@@ -2,9 +2,14 @@
 
 ## State And Authority
 
-**PREPARED / NETWORK_NOT_STARTED / NOT_A_FINANCIAL_GRANT.** On 2026-11-14 the
-owner chose "Lập admission lấy FX hữu hạn". This authorizes this preparation,
-not HTTP, credentials, bulk download, a peg or a change to either strategy.
+**F0_APPROVED / NOT_A_FINANCIAL_GRANT.** On 2026-11-14 the
+owner first chose "Lập admission lấy FX hữu hạn", then explicitly approved
+F0 execution: eight requests / 2 MiB / 300 seconds. This does not authorize
+credentials, bulk download, a peg or a change to either strategy.
+F0 and the subsequently separately approved F1 are now complete in their
+bounded reference scopes: [current report](PACKET_B_FX_AND_INPUT_REPORT.md).
+F1 preserves four missing hours; daily FX support is731/731, not full intraday
+coverage. Neither grant authorized native financial execution.
 Existing source/Packet A grants are not reused or reset. Keep
 [the data companion](../../../upgrade/QUANTBT_HISTORICAL_DATA_REQUIREMENTS_ARB_EXECUTION_V1_VI.md),
 especially HDT-24 and the distinction between FX_REFERENCE and executable prices.
@@ -22,7 +27,7 @@ Do not choose a source/date/freshness rule according to improved contribution.
 Keep the study exploratory/reviewed. FX reference does not supply actual USD
 cash, bid/ask conversion, conversion capacity or USD borrowing.
 
-## Stage F0 - Metadata Probe Proposal
+## Stage F0 - Approved Metadata Probe
 
 Candidate source, **unverified until probed**: the official Coinbase Exchange
 public API, direct product `USDT-USD`, starting with
@@ -42,16 +47,32 @@ SHA-256 before parsing. New unknown source/units/format stops at retained FAIL.
 
 F0 may inspect bounded first/last historical sample responses; it must not
 pull the whole interval. No conversion or financial order is sent. This F0
-proposal still needs execution approval.
+execution was approved first. F1 remained conditional at that checkpoint and
+was subsequently approved separately as recorded below.
 
-## Stage F1 - Historical Reference Pack, Conditional Proposal
+Implementation uses `tools/q121_runtime/fx166_probe.py` with durable request
+intents, create-only response custody and no automatic redirects/retries.
+The registered two historical samples each span four hours, around the
+opening/closing boundaries, not the entire study. Their response may contain
+additional earlier buckets under the documented API convention; retain them
+without promoting them to full-period coverage. Pure tests use only synthetic
+bytes and do not spend an HTTP request. The new capture root is
+`.maturin/q121-16-6/attempt-001/packet-b-fx-f0-01`; its scratch inventory is empty.
 
-Only after F0 passes, prepare exact URLs/date chunks and a total request bound
+## Stage F1 - Historical Reference Pack, Subsequently Approved
+
+Original conditional proposal, retained for chronology: only after F0 passes,
+prepare exact URLs/date chunks and a total request bound
 from the verified per-response limit. Proposed ceiling: <=96 requests,
 <=16 MiB retained raw/normalized evidence, <=64 MiB scratch, <=900 s total,
 one worker/RSS <=512 MiB. This is a ceiling, not permission to split around
 source limits or to fetch an unregistered symbol. If verified limits cannot
 cover the interval inside it, present the exact shortfall; do not enlarge it.
+
+Actual subsequent owner grant is the tighter
+[61-request manifest](packet_b_fx_f1_plan.json),16MiB retained/64MiB scratch/
+900seconds/RSS512MiB, modeled close+1ms and max-age2hours, no retry/finance.
+It was executed once; the earlier96-request proposal was not spent or reset.
 
 Target one-hour reference observations, plus the separately required opening
 boundary. Preserve all gaps, corrections, duplicate/conflict records and raw

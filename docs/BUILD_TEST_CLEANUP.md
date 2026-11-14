@@ -1,5 +1,17 @@
 # Build And Test Cleanup
 
+Current Q121-16.6 FX/input continuation:
+[report](upgrades/q121-16/PACKET_B_FX_AND_INPUT_REPORT.md),
+[facts](upgrades/q121-16/packet_b_fx_input_result.json),
+[host cleanup](maintenance/Q121_16_6_FX_INPUT_CLEANUP.md).
+F0/F1spent5/61requests, raw/hash evidence kept, four hourly gaps,731/731daily
+FXboundaries;74current input-source parents/architecturePASS, zero new finance.
+Initial host170PIDs/1152pins closes seven roots; final source-hardening cleanup
+166PIDs/1156pins/0busy removes only its new135168B scratch, observedfree+135168B.
+Both receipts and all raw evidence remain, scratch0. Funding inputs are source-only;
+actual coordinator/TA bridge/native funding/five joint accounts/visuals remain
+held. No cache/env/service/evidence deletion or16.7/CI/release authority.
+
 Current Q121-16.6 Packet B source-only exit:
 [report](upgrades/q121-16/PACKET_B_SOURCE_REPORT.md),
 [facts](upgrades/q121-16/packet_b_source_result.json) and

@@ -1,7 +1,27 @@
 {
   "schema": "quantbt.phase_report.v1_3",
   "phase_id": "Q121-16",
-  "status": "PARTIAL_ACCEPTANCE_PACKET_B_SOURCE_PASS_JOINT_EXECUTION_HELD",
+  "status": "PARTIAL_ACCEPTANCE_PACKET_B_FX_INPUTS_PASS_WITH_GAPS_JOINT_EXECUTION_HELD",
+  "packet_b_fx_inputs": {
+    "report": "docs/upgrades/q121-16/PACKET_B_FX_AND_INPUT_REPORT.md",
+    "facts": "docs/upgrades/q121-16/packet_b_fx_input_result.json",
+    "f0_requests": 5,
+    "f1_requests": 61,
+    "f1_valid_hour_buckets": 17518,
+    "f1_expected_hour_buckets": 17522,
+    "f1_missing_hour_buckets": 4,
+    "daily_fx_boundaries_valid": 731,
+    "daily_fx_boundaries_requested": 731,
+    "historical_publication": "UNAVAILABLE_MODELED_CLOSE_PLUS_1MS",
+    "native_schedule_projection_rows": 48,
+    "current_source_parents_pass": 74,
+    "funding_contract": "OWNER_APPROVED_MATCHED_MODELED_USD_RESERVE",
+    "ta_grid_contract": "PENDING_OWNER_DECISION",
+    "actual_joint_accounts": 0,
+    "new_renders": 0,
+    "whole_phase_closed": false,
+    "next_phase_activated": false
+  },
   "packet_b_source": {
     "report": "docs/upgrades/q121-16/PACKET_B_SOURCE_REPORT.md",
     "facts": "docs/upgrades/q121-16/packet_b_source_result.json",
@@ -287,7 +307,7 @@
       "id": "R03",
       "owner": "Q121-16.6",
       "kind": "SHARED_REPLAY_COORDINATOR_AND_NUMERAIRE_GAP",
-      "status": "COLD_COMPARISON_PASS_COORDINATOR_FX_NATIVE_FUNDING_AND_EXECUTION_HELD"
+      "status": "FX_REFERENCE_INPUTS_WITH_GAPS_PASS_COORDINATOR_NATIVE_FUNDING_EXECUTION_HELD"
     },
     {
       "id": "R04",
