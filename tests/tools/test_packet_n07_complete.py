@@ -130,6 +130,16 @@ def test_release_debits_reserved_before_crediting_available_without_sorting():
                     assert rows[0][3]-rows[0][2] == -(rows[1][3]-rows[1][2])
 
 
+def test_buy_and_sell_spot_postings_both_debit_spent_currency_first():
+    for case in ("G01", "G02", "G03"):
+        for variant in ("literal", "future", "default"):
+            for event in facts(case, variant).events:
+                for label, rows in event.operations:
+                    if "trade" in label:
+                        assert rows[0][3] < rows[0][2]
+                        assert rows[1][3] > rows[1][2]
+
+
 def test_swapped_release_posting_rows_are_not_treated_as_equivalent():
     value = result("G01")
     for name, width in (("posting_metadata", 7), ("posting_counts", 2)):
@@ -139,6 +149,21 @@ def test_swapped_release_posting_rows_are_not_treated_as_equivalent():
         setattr(value.native, name, rows.reshape(-1))
     with pytest.raises(ValueError, match="native.posting_metadata values"):
         audit("G01", value)
+
+
+def test_one_match_dispatch_can_close_two_orders_with_one_terminal_ordinal():
+    value = result("G01", variant="future")
+    orders = value.native.order_execution.order_ids.reshape(-1, 6)
+    # TP and retry stop both close in match.future; their identity is distinct,
+    # while the dispatch ordinal is shared, not a per-order unique ID.
+    assert orders[1, 0] != orders[3, 0] and orders[1, 5] == orders[3, 5]
+    audit("G01", value, variant="future")
+    wrong = value.native.order_execution.order_ids.copy().reshape(-1, 6)
+    wrong[3, 5] += 1
+    wrong.flags.writeable = False
+    value.native.order_execution.order_ids = wrong.reshape(-1)
+    with pytest.raises(ValueError, match="ordinal consistent identity"):
+        audit("G01", value, variant="future")
 
 
 @pytest.mark.parametrize("retention", ("score", "compact"))

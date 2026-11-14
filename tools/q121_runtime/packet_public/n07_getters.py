@@ -182,7 +182,7 @@ def project(f, ids):
                 if report.kind in (7, 10) or (report.kind == 2 and report.accepted == 0) or (
                         report.accepted and report.filled == report.accepted):
                     r.terminal = KINDS[report.kind]
-                    r.closed_at, r.ordinal = event.at, ids("ordinal", report.label)
+                    r.closed_at, r.ordinal = event.at, ids("ordinal", event.label)
                 if report.kind != 2:
                     reserve_labels = [label for label, _ in event.operations if "reserve" in label]
                     r.reservation = ids("operation", reserve_labels[-1]) if r.working and reserve_labels else None

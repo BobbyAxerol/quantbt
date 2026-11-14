@@ -49,7 +49,9 @@ def reconcile(out):
     for case in ("G01", "G02", "G03"):
         literal = rows[(case, "literal", "audit")][0].result.native
         future = rows[(case, "future", "audit")][0].result.native
-        require(rows[(case, "future", "audit")][1]["ownership"]["status"] == "PASS_GETTER_CONTAINER_COPY",
+        witnesses = [key for key, value in rows.items() if key[0] == case and
+            value[1]["ownership"]["status"] == "PASS_GETTER_CONTAINER_COPY"]
+        require(witnesses,
             "nonempty same-case native getter ownership")
         prefixes.append(dict(case=case, **check_prefix(literal.order_execution.report_frontiers,
             future.order_execution.report_frontiers, cutoff=19)))

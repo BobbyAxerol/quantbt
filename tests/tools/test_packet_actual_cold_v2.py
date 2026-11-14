@@ -4,6 +4,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import numpy as np
+import pytest
 
 from tools.q121_runtime.packet_public import codec_v2
 from tools.q121_runtime.packet_public.night_control import HOME, read, save
@@ -13,13 +14,14 @@ from tools.q121_runtime.packet_public.n07_getters import result
 from tools.q121_runtime.packet_public.requests import build
 
 
-def test_diagnose_saved_g01_without_rerunning_account():
-    root = HOME/"N08/round-01/commands/g01-literal-audit"
+@pytest.mark.parametrize("variant,round", (("literal", "01"), ("future", "03")))
+def test_diagnose_saved_g01_without_rerunning_account(variant, round):
+    root = HOME/"N08"/("round-"+round)/"commands"/("g01-"+variant+"-audit")
     identity = read(root/"packet-manifest-receipt.json")["manifest_sha256"]
-    request = build("G01")
+    request = build("G01", variant=variant)
     packet = codec_v2.read(root/"packet", manifest_sha256=identity, case="G01", request=request)
     actual = packet.result
-    expected = result("G01", bindings=_bind_ids(actual, facts("G01"), "audit"))
+    expected = result("G01", variant=variant, bindings=_bind_ids(actual, facts("G01", variant), "audit"))
     differences = []
 
     def compare(a, e, path):
@@ -46,9 +48,10 @@ def test_diagnose_saved_g01_without_rerunning_account():
 
     compare(actual.native, expected.native, "native")
     compare(actual.observation_history, expected.observation_history, "history")
-    save(Path(os.environ["Q121_NIGHT_COMMAND"])/"cold-differences.json",
+    save(Path(os.environ["Q121_NIGHT_COMMAND"])/("cold-differences-"+variant+".json"),
         dict(status="DIAGNOSIS_ONLY_NOT_FINANCIAL_PASS", packet_manifest_sha256=identity,
             differences=differences, new_financial_invocations=0))
+    assert not differences
 
 
 def test_complete_saved_g01_cold_recovery_has_zero_new_account_calls(tmp_path, monkeypatch):

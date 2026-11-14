@@ -66,13 +66,13 @@ def _bind_ids(actual, f, retention):
     for row, (oid, order) in zip(order_ids, projection.orders.items(), strict=True):
         need(row[0] == oid, "order creation identity")
         bind("ordinal", order.ordinal, row[5])
-    # Source ordinals certify order within an economic timestamp, not an
-    # absolute dispatch ordinal. Final and frontier copies must agree exactly.
+    # One dispatch may fill several orders with the same ordinal. Distinct
+    # dispatches retain their strict order; final/frontier copies still agree.
     by_time = defaultdict(list)
     for row, order in zip(order_ids, projection.orders.values(), strict=True):
         by_time[order.closed_at].append((order.ordinal, row[5]))
     for values in by_time.values():
-        values.sort(key=lambda row: row[0])
+        values = sorted(set(values), key=lambda row: row[0])
         need(all(a[1] < b[1] for a, b in zip(values, values[1:])), "same-clock terminal ordinal order")
     wanted_frontiers = reference.native.order_execution.report_frontiers
     actual_frontiers = o.report_frontiers

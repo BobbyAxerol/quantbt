@@ -80,7 +80,8 @@ def _release(label, currency, free, reserved, amount):
 
 
 def _trade(label, q, base, side, lots, price):
-    return (label, ((0, 0, q, q-side*lots*price), (1, 0, base, base+side*lots)))
+    rows = ((0, 0, q, q-side*lots*price), (1, 0, base, base+side*lots))
+    return (label, rows if side > 0 else rows[::-1])
 
 
 def facts(case, variant="literal"):
