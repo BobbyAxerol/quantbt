@@ -11,14 +11,18 @@ Historical reports retain their original bytes and time-specific dispositions.
 Latest[error/partial composition](PACKET_B_ERROR_COMPOSITION_REPORT.md):29freshPASS,
 1source-authentication auditFAIL;743previous validPASS verified unchanged, not
 rerun (772distinct currentPASS). First failing route checker returned
-source_authenticated=False; assertion did not retain its detailed reason, so
-root cause is not established and no automatic fix/rerun followed. Remaining
+source_authenticated=False. Subsequent approved cold diagnostic retained
+`HELD_HELPER_REFERENCE_OUTSIDE_AUDITED_PRIVACY_SCOPE`; the specific helper and
+whether the checker needs correction are not yet established. No fix/rerun
+followed. Remaining
 17nodes, aggregate export and architectureNOT_RUN. Full error closure/native
 readiness remainfalse. Two authored full failure packets cold-readPASS and
 preserved losslessly; both complete_output=False, not native/account results.
 Host170PIDs/118new-or-referenced pins plus1524inherited pins unchanged; scratch0.
-Fresh grant77.200077/180s, deadline23:16:53Vietnam not reset. Cold reason-only
-diagnostic requested separately; no finance/build/16.7/CI/release.
+Fresh grant84.138189/180s including the6.938111s reason-only diagnostic,
+deadline23:16:53Vietnam not reset. Scratch remains0; original host cleanup
+receipt unchanged. Further analysis/repair/qualification requires approval;
+no finance/build/16.7/CI/release.
 
 Latest[exact bound derivation](PACKET_B_EXACT_BOUND_REPORT.md):180freshPASS plus
 563verified reused=743distinct currentPASS, architecture/host cleanupPASS.

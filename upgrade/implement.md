@@ -49150,7 +49150,9 @@ historical receipts and unrelated owner hunk; no merge, tag, release or publish.
 **Status:** PARTIAL_PACKET_B_ERROR_COMPOSITION_29_PASS_1_AUDIT_FAIL.
 Latest[error/partial composition](../docs/upgrades/q121-16/PACKET_B_ERROR_COMPOSITION_REPORT.md)
 has29freshPASS/1source-authentication auditFAIL,743unchangedPASS reused;
-full reason not captured, no automatic repair/rerun. Remaining17nodes, aggregate
+reason subsequently retained by approved single cold diagnostic:
+HELD_HELPER_REFERENCE_OUTSIDE_AUDITED_PRIVACY_SCOPE. No source repair or test
+rerun; specific reference/scope analysis remains open. Remaining17nodes, aggregate
 export/architectureNOT_RUN. Host cleanupPASS/scratch0, no native/account/16.7.
 Latest[exact source/cold derivation](../docs/upgrades/q121-16/PACKET_B_EXACT_BOUND_REPORT.md)
 has180freshPASS+563verified reused=743current distinctPASS, architecture and
@@ -49455,6 +49457,23 @@ combined02--06retained7147520B/8MiB. Original/newFAIL/logs/JUnit/artifacts/data/
 cache/envs and owner hunk kept. Exact reason-only<=15s cold diagnostic requested
 separately, not a repair/qualification/runtime grant. No finance/build/16.7/CI/
 release or phaseclosure.
+
+**Journal / 2026-11-14 approved one-shot cold reason diagnostic:**
+Exactly one guarded diagnostic,6.938111s/15s, saved full routes_certificate
+without changing source, rerunning tests or calling native/account/build.
+Reason:HELD_SOURCE_AUTHENTICATION_OR_STRUCTURE:
+HELD_HELPER_REFERENCE_OUTSIDE_AUDITED_PRIVACY_SCOPE. This identifies a checker
+obligation, not a proven financial defect or an established false positive;
+specific helper/reference analysis and any fix require further approval.
+Other lowering/transport,getter/adapter,attachment/I/O/OOM/panic holds retained.
+29PASS/1FAIL,743valid reused,17NOT_RUN, export/architectureNOT_RUN unchanged.
+Original grant84.138189/180s, hard deadline23:16:53Vietnam unchanged. Peak
+ownedRSS146403328B; combined retained7172096B/8MiB, scratch0, free10146414592B.
+All inherited/new pins reverified and old host cleanup receipt unchanged;
+no cleanup repeated or evidence removed. Diagnostic SHA256
+0ff69a9aa855c9d5027d316e88231732d676293d177a9fe42e5552e390ba0996.
+See[report](../docs/upgrades/q121-16/PACKET_B_ERROR_COMPOSITION_REPORT.md).
+No automatic repair/rerun, finance/build/16.7/CI/release or phaseclosure.
 
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure

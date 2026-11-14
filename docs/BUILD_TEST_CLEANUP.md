@@ -4,7 +4,10 @@ Latest Q121-16.6 error/partial composition:
 [report](upgrades/q121-16/PACKET_B_ERROR_COMPOSITION_REPORT.md),
 [cleanup](maintenance/Q121_16_6_ERROR_COMPOSITION_CLEANUP.md).
 29freshPASS/1source-authentication auditFAIL,743validPASS reused; no automatic
-retry/repair/account. Full reason not captured, diagnostic requires approval.
+retry/repair/account. Subsequent approved6.938111s cold diagnostic saved
+`HELD_HELPER_REFERENCE_OUTSIDE_AUDITED_PRIVACY_SCOPE`, without source repair,
+test rerun or new scratch. Original host cleanup receipt/hashes unchanged;
+later combined retained7172096B/8MiB, scratch0. Qualification remainsHELD.
 Two authored failure packets archived losslessly before cleanup,11948Btar.gz.
 Host170PIDs/118new-or-referenced pins and1524inherited pins unchanged; scratch0.
 90112allocatedB removed, observedfree delta-57344B (not a claimed increase),

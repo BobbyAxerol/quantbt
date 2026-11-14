@@ -66,6 +66,15 @@ field wasFalse. The classifier returns a namedHELD record internally, but this
 assertion did not print/save that record. Full cause is NOT established from the
 saved log; do not call it financial/Rust defect or weaken the source check.
 
+The separately approved single cold diagnostic subsequently saved the complete
+return without changing source or rerunning any test. Its specific reason is
+`HELD_SOURCE_AUTHENTICATION_OR_STRUCTURE: HELD_HELPER_REFERENCE_OUTSIDE_AUDITED_PRIVACY_SCOPE`.
+This identifies the checker obligation that stopped, not the particular helper
+or whether the scope check is correct; those require further approved analysis.
+The three other retained holds concern lowering/PyO3/transport, getter/adapter,
+and attachment/allocation/I/O/OOM/panic/unknown-exception routes. None has been
+waived or converted to PASS, and no financial defect has been established.
+
 743previous distinctPASS verified by unchanged inherited source, complete node
 stages and log hashes, not rerun. Total772current distinct validPASS. Historical
 780test calls comprise772currentPASS, three invalidated oldPASS and five retained
@@ -92,6 +101,12 @@ Prior217.582469s retained separately. Peak command-ownedRSS162447360B,
 one worker/thread; no speedup claim. Combined02--06retained7147520B/8388608B at
 cleanup receipt. All native/report/audit caps unchanged.
 
+Approved reason-only diagnostic:6.938111238s of its15s cap, returncode0,
+no guard failure, peak ownedRSS146403328B. Cumulative original grant charged
+84.138188736s/180s, deadline unchanged. After diagnostic, combined retained
+7172096B/8MiB, scratch0, disk free10146414592B. This is not a benchmark or a
+new successful qualification certificate.
+
 ## 9. Cleanup And Failure Custody
 Before removal, both authored packet directories archived losslessly in11948B
 `authored-failure-test-packets.tar.gz`, SHA256
@@ -107,20 +122,23 @@ from reviewed allocation removed. Free10150707200B remained above reserve.
 See[cleanup summary](../../maintenance/Q121_16_6_ERROR_COMPOSITION_CLEANUP.md).
 
 ## 10. Debt And Limits
-The source-authentication failure is an unresolved qualification finding. Full
-diagnostic reason, remaining caller/ingress tests, aggregate export and
-architecture remain open. No claim that all17sites, ingress/lowering/getters,
+The source-authentication failure is an unresolved qualification finding. The
+full reason is now retained, but its scope/reference analysis, remaining caller/
+ingress tests, aggregate export and architecture remain open. No claim that
+all17sites, ingress/lowering/getters,
 attachments or full error domain are certified. Existing normal-source proof
 remains valid in its original conditional scope; it is not invalidated merely
 by this new audit failing. All native-readiness/complete-output flags stayfalse.
 
 ## 11. Next Decision
-Parent requested exactly one cold diagnostic<=15command seconds under the
-remaining original180s/deadline, to export the classifier's fullHELD reason.
+Parent approved and completed exactly one cold diagnostic<=15command seconds
+under the remaining original180s/deadline, exporting the fullHELD reason.
 See[bounded diagnostic proposal](PACKET_B_ERROR_COLD_DIAGNOSIS_PROPOSAL.md).
-That is a new approval boundary, not automatic permission to repair or rerun.
-No finance/build/16.7. After diagnosis, propose only the demonstrated narrow
-change and reuse29PASS when their exact source is unchanged.
+That approval did not authorize repair, suite rerun or further diagnostic
+execution. Next: inspect the exact helper/reference privacy obligation and
+propose a justified narrow source-check correction only if demonstrated; do not
+remove the privacy check to make the gate pass. Fresh execution requires its
+own approval and an unexpired grant. No finance/build/16.7.
 
 ## 12. Review And Rollback
 Two disjoint source-only sidecars authored forwarding/ingress helpers and nine
@@ -134,4 +152,9 @@ behavior. No retroactivePASS or exception approved for this failing gate.
 Ignored`.maturin/q121-16-6/attempt-001/controller-error-composition-06`retains
 entry/inherited hash references, pure intent/log/receipt,JUnit/nodes, authored
 packet archive, cleanup-protected/scratch inventory and host-cleanup receipt.
+The subsequent `diagnostic.json` has SHA256
+`0ff69a9aa855c9d5027d316e88231732d676293d177a9fe42e5552e390ba0996`;
+`commands/cold-diagnostic/` retains its full worker intent, log and receipt.
+All inherited/new source pins were reverified before/after; the original host
+cleanup receipt is unchanged and no new scratch was created or removed.
 Machine facts:[packet_b_error_composition_result.json](packet_b_error_composition_result.json).
