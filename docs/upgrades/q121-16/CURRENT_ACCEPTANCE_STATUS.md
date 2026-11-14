@@ -1,12 +1,21 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
-14 November 2026, UTC. **PARTIAL_ACCEPTANCE / 16.5_SCOPED_COMPLETE / 16.6_OUTPUT_PROOF_PARTIAL_FIXTURE_FAIL**.
+14 November 2026, UTC. **PARTIAL_ACCEPTANCE / 16.5_SCOPED_COMPLETE / 16.6_OUTPUT_PROOF_BUNDLE_ASSERTION_HELD**.
 This is the current-status reconciliation under existing Q121-16.5--16.8 and
 N01--N05, not a new phase, execution grant or replacement receipt. The unified
 [plan](../../../upgrade/implement.md#q121-night-package) remains authoritative.
 Historical reports retain their original bytes and time-specific dispositions.
 
 ## Current Packet B Source
+
+Subsequent approved [metadata fixture successor](PACKET_B_OUTPUT_FIXTURE_SUCCESSOR_REPORT.md):
+6freshPASS/1bundle-assertion fixtureFAIL,288PASS explicitly reused plus231inherited
+PASS (525distinct valid nodes). The order-risk observation guard rejects the
+optional bundle at construction, before the fixture's expected-error context.
+No financial/source guard was changed; new failure stopped execution. Host
+166PIDs/2280pins/0busyPASS, scratch0; architecture/aggregate exportNOT_RUN.
+Narrow assertion placement recovery is separately requested within the same
+15:10:17UTC/120s grant, no reset. Output admission/native/five replays remainHELD.
 
 Latest approved [source/cold output proof](PACKET_B_OUTPUT_PROOF_REPORT.md):
 288freshPASS (18inventory/bound,268authored full-packet/negative,2metadata),
@@ -17,7 +26,7 @@ architecture and aggregate certificate exportNOT_RUN. Host166PIDs/2665pins/
 0busycleanupPASS, scratch0, source/wheel/evidence unchanged. Complete output/
 history/error/JSON bounds stayHELD;0native/account/build. A
 [fixture-only successor](PACKET_B_OUTPUT_PROOF_FIXTURE_SUCCESSOR_PROPOSAL.md)
-needs separate approval. No16.7/CI/release activation.
+was approved and attempted above; its historical failure is retained. No16.7/CI/release activation.
 
 Latest approved [fixture successor](PACKET_B_PUBLIC_CONTROLS_FIXTURE_SUCCESSOR_REPORT.md):
 134freshPASS +97exactly verified/reusedPASS =231distinct currentPASS; original

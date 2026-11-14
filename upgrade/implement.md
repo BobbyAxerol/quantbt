@@ -49147,7 +49147,7 @@ historical receipts and unrelated owner hunk; no merge, tag, release or publish.
 <a id="q121-16-6"></a>
 #### Phase Q121-16.6 - APF Real Archives, Marginal Economics And Researcher Output Acceptance
 
-**Status:** PARTIAL_PACKET_B_OUTPUT_PROOF_288_PASS_1_METADATA_FIXTURE_FAIL_HELD.
+**Status:** PARTIAL_PACKET_B_OUTPUT_PROOF_BUNDLE_ASSERTION_FIXTURE_HELD.
 Historical N03fourannual panels/eightplot requests remain qualified. Owner
 approved the remaining shared-capital/APF, numeraire and presets; the additive
 read-only joint-account comparison/report source now has98current parentPASS,

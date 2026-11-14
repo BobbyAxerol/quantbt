@@ -1,5 +1,14 @@
 # Build And Test Cleanup
 
+Latest Q121-16.6 metadata fixture successor:
+[report](upgrades/q121-16/PACKET_B_OUTPUT_FIXTURE_SUCCESSOR_REPORT.md),
+[facts](upgrades/q121-16/packet_b_output_fixture_successor_result.json).
+6freshPASS/1bundle-assertion fixtureFAIL,519earlier validPASS preserved; no
+native/account/build. Host166PIDs/2280pins/0busyPASS, scratch0, empty directory
+allocation4096B removed/observedfree delta0. No scratch files/symlinks deleted;
+retained790528B/8MiB, free10769612800B at receipt. Original/current evidence,
+source and artifacts unchanged. Assertion recovery requested, no automatic retry.
+
 Latest Q121-16.6 fixed-control output proof:
 [report](upgrades/q121-16/PACKET_B_OUTPUT_PROOF_REPORT.md),
 [facts](upgrades/q121-16/packet_b_output_proof_result.json).

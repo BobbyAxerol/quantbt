@@ -1,7 +1,25 @@
 {
   "schema": "quantbt.phase_report.v1_3",
   "phase_id": "Q121-16",
-  "status": "PARTIAL_ACCEPTANCE_PACKET_B_OUTPUT_PROOF_288_PASS_1_METADATA_FIXTURE_FAIL_HELD",
+  "status": "PARTIAL_ACCEPTANCE_PACKET_B_OUTPUT_PROOF_BUNDLE_ASSERTION_HELD",
+  "packet_b_output_fixture_successor": {
+    "report": "docs/upgrades/q121-16/PACKET_B_OUTPUT_FIXTURE_SUCCESSOR_REPORT.md",
+    "facts": "docs/upgrades/q121-16/packet_b_output_fixture_successor_result.json",
+    "status": "PARTIAL_6_PASS_1_BUNDLE_ASSERTION_FIXTURE_FAIL",
+    "fresh_passed_parents": 6,
+    "verified_reused_passed_parents": 288,
+    "inherited_passed_parents": 231,
+    "current_distinct_valid_passed_parents": 525,
+    "fresh_failed_parents": 1,
+    "architecture": "NOT_RUN_PURE_PREREQUISITE_FAILED",
+    "cleanup": "PASS_HOST_VERIFIED_CLEANUP",
+    "scratch_remaining_bytes": 0,
+    "native_imports": 0,
+    "financial_accounts": 0,
+    "complete_output_certificate": "HELD",
+    "native_pilot_ready": false,
+    "whole_phase_closed": false
+  },
   "packet_b_output_proof": {
     "report": "docs/upgrades/q121-16/PACKET_B_OUTPUT_PROOF_REPORT.md",
     "facts": "docs/upgrades/q121-16/packet_b_output_proof_result.json",
