@@ -23,6 +23,12 @@ def test_actual_pytest_subtest_report_type_is_marked_not_the_parent():
     assert not is_subtest_report(TestReport.__new__(TestReport))
 
 
+def test_cross_role_publisher_must_admit_destination_before_any_write(monkeypatch):
+    monkeypatch.setattr(p, "stage_retained", lambda stage: p.ALLOCATIONS[stage][1]*1024**2)
+    with pytest.raises(ValueError, match="destination role retained admission N07"):
+        p.admit_publication("N07", dict(data="complete"))
+
+
 def test_unqualified_source_cannot_produce_permission():
     with pytest.raises((ValueError, KeyError)):
         p.compose({})

@@ -1,5 +1,5 @@
 """Join proved finite domains and executed source witnesses, never point sizes."""
-from .night_control import HOME, ROOT, ALLOCATIONS, q, read, save, verify
+from .night_control import HOME, ROOT, ALLOCATIONS, q, read, save, verify, stage_retained
 
 N06_TESTS = frozenset("tests/tools/"+name+".py" for name in (
     "test_packet_custody_proof", "test_packet_known_errors", "test_packet_night_native",
@@ -14,6 +14,15 @@ N07_TESTS = frozenset("tests/tools/"+name+".py" for name in (
 def require(ok, reason):
     if not ok:
         raise ValueError("V2 qualification: "+reason)
+
+
+def admit_publication(stage, row):
+    from ..campaign164_store import json_bytes
+    # Complete data, pointer and bounded directory/filesystem overhead.
+    needed = ((len(json_bytes(row))+1+4095)//4096)*4096+3*4096
+    require(stage_retained(stage)+needed <= ALLOCATIONS[stage][1]*1024**2,
+        "destination role retained admission "+stage)
+    return needed
 
 
 def evidence(relative, *, pins, tests=None):
@@ -103,12 +112,16 @@ def publish(lane, out, n06_tests, n07_tests, architecture):
     else:
         save(roster, bound["requests"])
     digest = q.digest(roster)
+    planned = []
     for stage, status, contents in (("N06", "PASS_COMPLETE_OUTPUT_BOUND", bound),
             ("N07", "PASS_WHOLE_PACKET_SYNTHETIC", dict(requests=bound["requests"], source_pins=pins,
                 all_required_gates_pass=True, financial_calls=0))):
         name = "qualification-approved-1mib-"+lane.name+".json"
         row = dict(contents, status=status, request_roster_sha256=digest, executed_proofs=proofs,
             native_authority="CONDITIONAL_FRESH_STAGE_IDENTITY_LIVE_BINDING_REQUIRED")
+        admit_publication(stage, row)
+        planned.append((stage, name, row))
+    for stage, name, row in planned:
         save(HOME/stage/name, row)
         save(HOME/stage/("qualification-selection-successor-"+lane.name+".json"),
             dict(name=name, sha256=q.digest(HOME/stage/name)))

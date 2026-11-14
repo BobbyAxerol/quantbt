@@ -26,6 +26,13 @@ def _run(endpoint, request):
         return None, error
 
 
+def make_endpoint():
+    from quantbt import QuantBTEndpoint
+    # Financial retention belongs to the request, not NativeEventProfile.
+    return QuantBTEndpoint.event_driven(input_mode="orders", profile="audit",
+        backend="rust", accounting_backend="native_currency_v1")
+
+
 def selection_file():
     successors = sorted(SELECTION.parent.glob("staging-selection-round-*.json"))
     return successors[-1] if successors else SELECTION
@@ -86,6 +93,8 @@ def _imports(target, candidate):
             or q.digest(extension[0]) != EXTENSION_SHA256):
         raise ValueError("one exact staged native extension origin/hash")
     surface = check_surface(native, core, core_origin=ROOT/"src/quantbt/__init__.py")
+    make_endpoint()  # Constructor validation is also zero-account preflight.
+    surface["public_profile"] = "audit"
     from .known_errors import live_plan
     plan = live_plan(native_admission()["source_pins"], worker_functions=(_run, invoke))
     surface["live_error_binding"] = dict(plan.bound(168), binding="LIVE_EXACT_SOURCE",
@@ -112,7 +121,6 @@ def call_inventory():
 def run(out, key):
     native_admission()
     save(out/"surface.json", imports())
-    from quantbt import QuantBTEndpoint
     from .report_contract import SCHEMA, encode, encode_public
     from .n07_audit import audit
     from .ownership import check_parent_copies
@@ -121,8 +129,7 @@ def run(out, key):
     if any(old["request_sha256"] == row["request_sha256"] for old in call_inventory()):
         raise ValueError("existing financial attempt requires cold recovery; no implicit replacement")
     request = build(row["case"], variant=row["variant"], retention=row["retention"])
-    endpoint = QuantBTEndpoint.event_driven(input_mode="orders", profile=row["retention"],
-        backend="rust", accounting_backend="native_currency_v1")
+    endpoint = make_endpoint()
     resources(runtime=True)
     save(out/"financial-intent.json", dict(row, output=str((out/"packet").relative_to(ROOT)),
         artifact_sha256=WHEEL_SHA256, maximum_invocations=1))

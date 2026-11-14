@@ -98,3 +98,19 @@ def test_fresh_staging_uses_immutable_successor_without_overwriting_original(tmp
     successor = tmp_path/"staging-selection-round-03.json"
     successor.write_text("successor")
     assert n.selection_file() == successor and original.read_text() == "original"
+
+
+def test_endpoint_profile_is_not_financial_retention_and_constructs_without_account(monkeypatch):
+    import quantbt
+    captured = []
+    class Endpoint:
+        @staticmethod
+        def event_driven(**kwargs):
+            captured.append(kwargs)
+            return object()
+    monkeypatch.setattr(quantbt, "QuantBTEndpoint", Endpoint, raising=False)
+    n.make_endpoint()
+    assert captured == [dict(input_mode="orders", profile="audit", backend="rust",
+        accounting_backend="native_currency_v1")]
+    assert build("G01", retention="score").financial.retention == "score"
+    assert build("G01", retention="compact").financial.retention == "compact"

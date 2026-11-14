@@ -18,9 +18,9 @@ from .requests import ROOT, WHEEL, WHEEL_SHA256
 HOME = ROOT/".maturin/q121-16-5/attempt-001/night-packet-a-v2"
 PHASE = HOME.parent
 START, DEADLINE = 1794615240, 1794658440
-ALLOCATIONS = {"N06": (1800, 38), "N07": (1800, 8), "N08": (3000, 94), "N09": (600, 4)}
-ALLOCATION_SOURCE = "docs/upgrades/q121-16-5/NIGHT_PACKET_A_V2_ALLOCATION_06.md"
-ALLOCATION_SHA256 = "fcebb7d7ccd4e030f7d19a37de7ec639c71207bf8d5995f6adac1e84eb090dff"
+ALLOCATIONS = {"N06": (1800, 38), "N07": (1800, 12), "N08": (3000, 90), "N09": (600, 4)}
+ALLOCATION_SOURCE = "docs/upgrades/q121-16-5/NIGHT_PACKET_A_V2_ALLOCATION_07.md"
+ALLOCATION_SHA256 = "f2b52f2e1943a08a8720ffd618fa6587ea017cfa156f418b7ad9e8f3bbab64dd"
 REGISTRATION = "docs/upgrades/q121-16-5/NIGHT_PACKET_A_V2_REGISTRATION.md"
 
 
@@ -102,8 +102,8 @@ def register_allocation():
         source_sha256=ALLOCATION_SHA256, allocations=ALLOCATIONS, deadline=DEADLINE,
         prior_amendment_sha256=q.digest(HOME/"financial-json-amendment.json"),
         retained_by_stage={stage: stage_retained(stage) for stage in ALLOCATIONS}, resources=resources())
-    row["parent_allocation_sha256"] = q.digest(HOME/"allocation-05.json")
-    save(HOME/"allocation-06.json", row)
+    row["parent_allocation_sha256"] = q.digest(HOME/"allocation-06.json")
+    save(HOME/"allocation-07.json", row)
     return row
 
 
