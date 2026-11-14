@@ -1,7 +1,27 @@
 {
   "schema": "quantbt.phase_report.v1_3",
   "phase_id": "Q121-16",
-  "status": "PARTIAL_ACCEPTANCE_PACKET_A_V2_SCOPED_COMPLETE_OTHER_OWNERS_OPEN",
+  "status": "PARTIAL_ACCEPTANCE_PACKET_B_SOURCE_PASS_JOINT_EXECUTION_HELD",
+  "packet_b_source": {
+    "report": "docs/upgrades/q121-16/PACKET_B_SOURCE_REPORT.md",
+    "facts": "docs/upgrades/q121-16/packet_b_source_result.json",
+    "source_commit": "38607de",
+    "current_pure_parent_pass": 98,
+    "new_parents": 44,
+    "existing_regression_parents_rerun": 54,
+    "architecture": "PASS",
+    "independent_source_review": "CLOSED_NO_ACTIONABLE_FINDINGS_IN_SCOPE",
+    "source_scope": "COLD_JOINT_PATH_ANALYSIS_NOT_COORDINATOR_EXECUTION",
+    "actual_joint_accounts": 0,
+    "new_renders": 0,
+    "network_calls": 0,
+    "fx_admission": "OWNER_APPROVED_PREPARATION_COMPLETED_EXECUTION_PENDING",
+    "host_cleanup": "PASS",
+    "scratch_remaining_bytes": 0,
+    "whole_phase_closed": false,
+    "next_phase_activated": false,
+    "new_source_installed_qualification": false
+  },
   "packet_a_night_v2": {
     "status": "SCOPED_COMPLETE_WITH_RETAINED_OPERATIONAL_EXCEPTIONS",
     "report": "docs/upgrades/q121-16-5/NIGHT_PACKET_A_V2_FINAL_REPORT.md",
@@ -31,7 +51,7 @@
     "goal_objective_achieved": true,
     "next_phase_activated": false
   },
-  "reconciliation_kind": "APPROVED_PACKET_A_PUBLIC_FINANCIAL_SCOPED_ACCEPTANCE_OTHER_OWNERS_UNCHANGED",
+  "reconciliation_kind": "PACKET_A_SCOPED_COMPLETE_PACKET_B_SOURCE_APPROVED_ACTUAL_SHARED_EXECUTION_HELD",
   "source": {
     "approved_base_sha": "8b077f9d16dc7c9e7dccc258b1f43342dfb8ac53",
     "candidate_sha": null,
@@ -66,7 +86,7 @@
     ]
   },
   "execution": {
-    "scope": "LATEST_PACKET_A_V2_ONLY_PRIOR_SCOPES_RETAINED_IN_NAMED_REPORTS",
+    "scope": "HISTORICAL_PACKET_A_V2_ONLY_NEW_PACKET_B_EXECUTION_RECORDED_SEPARATELY_ABOVE",
     "repository_modified": true,
     "production_source_modified": false,
     "market_backtest_run": false,
@@ -92,7 +112,7 @@
     {
       "id": "Q121-16-W06",
       "work": "owner scope decisions and completion design",
-      "status": "PACKET_A_SOURCE_APPROVED_OTHER_PACKETS_NOT_ACTIVATED"
+      "status": "PACKET_A_HISTORY_RETAINED_PACKET_B_SOURCE_NOW_APPROVED_OTHERS_NOT_ACTIVATED"
     }
   ],
   "contracts_changed": [
@@ -267,7 +287,7 @@
       "id": "R03",
       "owner": "Q121-16.6",
       "kind": "SHARED_REPLAY_COORDINATOR_AND_NUMERAIRE_GAP",
-      "status": "KEEP_TARGET_PREPARE_COMPLETION"
+      "status": "COLD_COMPARISON_PASS_COORDINATOR_FX_NATIVE_FUNDING_AND_EXECUTION_HELD"
     },
     {
       "id": "R04",
@@ -291,7 +311,7 @@
       "id": "R07",
       "owner": "Q121-16.6/Q121-16.7",
       "kind": "PRESET_AND_SOAK_COVERAGE_INVENTORY",
-      "status": "KEEP_TARGET_PREPARE_COMPLETION"
+      "status": "PRESET_INVENTORY_AND_NEW_PROJECTION_PASS_RENDERS_AND_SOAK_HELD"
     },
     {
       "id": "R08",

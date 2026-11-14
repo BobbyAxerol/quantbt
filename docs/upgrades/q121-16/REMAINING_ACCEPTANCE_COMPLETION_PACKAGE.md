@@ -1,6 +1,14 @@
 # Remaining Acceptance Completion Package
 
-**PACKET_A_SOURCE_GATES_PASS / NATIVE_NOT_RUN / OTHER_PACKETS_DESIGN_ONLY.**
+**Current overlay (2026-11-14):** Packet A V2 closed in its approved bounded
+scope. Packet B source/contract work is now owner-approved and executed:
+[current report](PACKET_B_SOURCE_REPORT.md),98cold parentPASS; actual shared
+coordinator/FX/funding/replay remainHELD. FX admission preparation is approved
+and complete, HTTPnotstarted. Packets C/D remain separately owned; no automatic
+finance/build/network/CI/release grant is inferred. The proposal and older
+time-specific Packet A source note below are preserved as history.
+
+**Historical source checkpoint: PACKET_A_SOURCE_GATES_PASS / NATIVE_NOT_RUN / OTHER_PACKETS_DESIGN_ONLY.**
 The owner subsequently approved Packet A contract/source only. Its
 [source result](../q121-16-5/PACKET_A_SOURCE_REPORT.md) records302purePASS and
 architecturePASS after approved recovery; the original fixtureFAIL is retained,

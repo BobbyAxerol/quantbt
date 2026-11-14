@@ -1,5 +1,16 @@
 # Build And Test Cleanup
 
+Current Q121-16.6 Packet B source-only exit:
+[report](upgrades/q121-16/PACKET_B_SOURCE_REPORT.md),
+[facts](upgrades/q121-16/packet_b_source_result.json) and
+[host cleanup](maintenance/Q121_16_6_PACKET_B_SOURCE_CLEANUP.md).
+98cold parents/architecture/source reviewPASS, no account/optimizer/build/
+render/network. Seven registered scratch roots closed,148hostPIDs/2629pins,
+source/data/artifacts/evidence kept. Final directory-inclusive guardPASS,
+scratch0; sandbox failure and historical file-only telemetry retained. Actual
+shared coordinator/FX/funding/replay and remaining visuals stayHELD; preparing
+FX admission does not authorize HTTP or close16.6/CI/release.
+
 Current Packet A V2 scoped exit:
 [final report](upgrades/q121-16-5/NIGHT_PACKET_A_V2_FINAL_REPORT.md),
 [facts](upgrades/q121-16-5/night_packet_a_v2_final_result.json) and

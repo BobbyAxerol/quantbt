@@ -1,12 +1,30 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
-14 November 2026, UTC. **PARTIAL_ACCEPTANCE / Q121-16.5_SCOPED_COMPLETE / OTHER_OWNERS_OPEN**.
+14 November 2026, UTC. **PARTIAL_ACCEPTANCE / 16.5_SCOPED_COMPLETE / 16.6_SOURCE_PASS_JOINT_EXECUTION_HELD**.
 This is the current-status reconciliation under existing Q121-16.5--16.8 and
 N01--N05, not a new phase, execution grant or replacement receipt. The unified
 [plan](../../../upgrade/implement.md#q121-night-package) remains authoritative.
 Historical reports retain their original bytes and time-specific dispositions.
 
-## Latest Packet A V2
+## Current Packet B Source
+
+Owner approved the remaining16.6scope and preparing bounded FX acquisition
+admission. [Report](PACKET_B_SOURCE_REPORT.md) and
+[facts](packet_b_source_result.json): additive read-only joint-path comparison,
+source/alias/common-capital/numeraire/gross-flow guards, JSON/Markdown/canonical
+projection;98current parentPASS (44new/54existing regression), architecture and
+independent source reviewPASS. No financial/native/optimizer/build/install/
+render/network run. Host cleanup148PIDs/2629protected files/scratch0; old FAILs
+and the sandbox-visibility stop remain, not relabeled as PASS.
+
+Actual TA/carry coordinator, faithful TA intrabar adaptation, FX and native USD
+funding, five unique joint accounts and remaining artist/export coverage are
+still required, not completed by this source API. The new optional APF panels
+are not certified by earlier installed artifacts. Preparing the
+[FX admission](PACKET_B_FX_ACQUISITION_ADMISSION.md) is complete; F0execution
+remains pending. No16.7/16.8/CI/release activated.
+
+## Packet A V2 - Scoped Complete
 
 Owner approved N06--N09/12hgoal and the scoped1MiBfinancial-report amendment.
 [Final report](../q121-16-5/NIGHT_PACKET_A_V2_FINAL_REPORT.md) and
@@ -102,9 +120,9 @@ cache, worker or staging. See the final metadata-only
 |16.1--16.3 |Registered local integration/transport/WFO scopes completed |Not every future profile or platform |
 |16.4 |Closed bounded current-capability scope with owner-accepted limits |Not full observed/product-lifecycle coverage |
 |16.5 /N01--N09 |Bounded software scope complete:15actual Packet A accounts/full trees,3prefix/6retention/default/copy proofs; source/error bounds and cleanupPASS |Strict fidelity BLOCKED by accepted scope; not full-guide or release qualification |
-|16.6 /N03 |Four365-day real-account panels; frame/folder/resolver/CLI and scoped visuals PASS |Shared-account contribution replay, wider domain presets |
+|16.6 /N03+Packet B |Four365-day panels/scoped visuals; joint-path service98cold parentPASS, preset inventory and FX admission prepared |Actual coordinator/FX/USD funding/five joint accounts, remaining visual witnesses |
 |16.7 /N04 |All17timing/fourAPF cells measured; fresh P-TA28x128 and parity controls complete |Telemetry, Mode1 regression, fresh full carry and wider performance support |
-|16.8 /N05 plus successors |Exact local artifacts, six original financial controls and two installed Mode4/5/APF/CLI/plot rosters PASS |Final accepted-scope handoff and remote/publication qualification |
+|16.8 /N05 plus successors |Earlier exact artifacts/six controls and installed rostersPASS, not new Packet B source |Final-source installed/accepted-scope handoff and remote/publication qualification |
 
 The separate full P-EXEC request was executed once, saved before assertions,
 then completely cold-qualified from that same packet. It is **CLOSED_SCOPED_PASS**,
@@ -140,11 +158,11 @@ No requirement is added to the guide's310records/96WPs.
 |---|---|---|
 |R01 /16.5 |CLOSED_SCOPED: approved1MiBreport scope, complete source bounds and15actual whole-packet controls qualified; all old failures/operational exceptions retained. |Preserve the final V2evidence; no further Packet A account rerun. Final installed/portable artifact work remains R08. |
 |R02 /16.5 |Archive row-order playback does not prove strict sequence, true venue queue/latency or calibrated cost fidelity |Owner accepted the release-claim limitation: keep these missing claims BLOCKED and bounded/modeled integration usable with its declared assumptions. No extra download or synthetic-as-observed relabeling; not full-guide PASS. |
-|R03 /16.6 |No shared P0/Pcash/Pnew/replacement replay; missing compatible ownership coordinator and explicit USD/USDT witness |Complete the existing-engine policy composition and numeraire contract. Register actual shared-capital requests, no sum of standalone curves, no assumed stablecoin peg; then exact accounting/prefix controls and separately admitted joint replay. |
+|R03 /16.6 |Cold comparison/report and guards98PASS; actual shared replay still lacks compatible ownership coordinator, TA parity, USD/USDT witness and native USD funding |Complete the existing-owner composition gates; FX admission prepared, not executed. Register actual shared-capital requests with no curve addition or assumed peg; then exact accounting/prefix controls and separately admitted joint replay. |
 |R04 /16.7 |Six actual-work counter definitions exist, but WFO producer hooks are not fully implemented |Wire authoritative leaf IDs/roles and counters with zero/UNAVAILABLE/NOT_APPLICABLE distinction. Test totals, dedup, errors and unchanged accounting/RNG; no counts inferred from positions/empty outputs. |
 |R05 /16.7 |Mode1 B2/B0 p50 ratio1.106559, CI[1.066604,1.153291], fails latency margin; overall is INCONCLUSIVE for missing counters |Profile permitted fixed workload, qualify any narrow optimization, then prospectively register only affected matched measurements. Keep p50<=1.05/p95<=1.10/RSS<=1.10 unless owner explicitly approves a separate evidenced exception. |
 |R06 /16.7 |Fresh full carry WFO not run in N04; historical16.3 cannot automatically replace it |Audit existing study/source/contract identity first; reuse only if the required claim truly matches. Otherwise prepare measured forecast/admission for the registered28monthly/730D/128attempt scope. Old37313.792709s forecast is not a current ETA or launch authority. Do not rerun P-TA or shrink study. |
-|R07 /16.6--16.7 |Some advertised domain presets and sustained memory/reset/soak coverage remain unqualified |Inventory required presets/lifetime paths against named witnesses first. Reuse valid numeric/visual/lifetime controls; add only uncovered cold visuals or bounded repeated/reset/cancel paths. Peak RSS alone is not a soak certificate. Any exclusion needs a named claim and owner approval. |
+|R07 /16.6--16.7 |Preset inventory completed and five new projection parentsPASS; remaining artist/export tuples and sustained memory/reset/soak remain unqualified |Freeze the representative page/result roster from the inventory and admit only missing cold visuals; reuse exact covered witnesses. Soak remains16.7; peak RSS alone is not a soak certificate. Any exclusion needs a named claim and owner approval. |
 |R08 /16.8 |Final total disposition and release-scope matrix still depend on R01--R07; remote/public proofs absent |Join current evidence to mandatory rows, docs/errors/issues/rollback and artifact invalidation. Requalify only changed dependencies after future patches. Propose CI/portable builds/publication only after accepted local scope; no dispatch under this review. |
 
 Performance verdicts remain6PASS/28INCONCLUSIVE; the historical27Q121-15 rows

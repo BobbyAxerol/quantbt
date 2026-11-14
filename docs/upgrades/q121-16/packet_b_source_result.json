@@ -1,0 +1,102 @@
+{
+  "schema": "quantbt.phase_report.v1_3",
+  "phase_id": "Q121-16.6",
+  "status": "SOURCE_COLD_PASS_ACTUAL_JOINT_REPLAY_HELD_PHASE_PARTIAL",
+  "source": {
+    "approved_base_sha": "171f62cb95bd13e66d691163f70066448ea1ba09",
+    "admission_commit": "9b645edb408e6bc978e8d69f60467a42b5f3e0a4",
+    "candidate_sha": "38607deca872917b2677018b5114b2d0d3000424",
+    "core_version": "1.2.1",
+    "native_version": "0.4.4",
+    "dirty_tree_recorded": true,
+    "preserved_owner_change": "upgrade/implement.md unrelated Documentation link/anchor marker",
+    "pins": 835,
+    "native_artifacts_qualified_by_this_tranche": false,
+    "artifact_digests": []
+  },
+  "execution": {
+    "repository_modified": true,
+    "production_source_modified": true,
+    "accounting_or_rust_modified": false,
+    "market_backtest_run": false,
+    "financial_account_calls": 0,
+    "optimizer_calls": 0,
+    "native_imports": 0,
+    "build_or_install_run": false,
+    "new_figures_rendered": 0,
+    "network_called": false,
+    "private_api_called": false,
+    "live_actions_authorized": false,
+    "ci_release_authorized": false
+  },
+  "work_packages": [
+    {"id": "16.6-A", "status": "REUSED_N03_ARCHIVE_FACTS_NO_DECODE"},
+    {"id": "16.6-B", "status": "ADDITIVE_COLD_COMPARISON_AND_NUMERAIRE_GUARDS_TESTED"},
+    {"id": "16.6-C", "status": "COORDINATOR_FUNDING_AND_ACTUAL_FIVE_REPLAYS_HELD"},
+    {"id": "16.6-D", "status": "INFERENCE_SOURCE_TESTED_EMPIRICAL_RESULTS_NOT_RUN"},
+    {"id": "16.6-E", "status": "PRESET_INVENTORY_AND_PROJECTION_PASS_RENDERING_HELD"}
+  ],
+  "contracts_changed": ["quantbt.apf_joint_replay.v1", "explicit_period_endpoints_v1_drawdown_basis"],
+  "issue_refs": [72],
+  "tests": {
+    "planned": 98,
+    "run": 98,
+    "passed": 98,
+    "failed": 0,
+    "skipped": 0,
+    "not_run": 0,
+    "new_parents": 44,
+    "existing_regression_parents_rerun": 54,
+    "architecture": "PASS",
+    "historical_collection_errors_retained": 1,
+    "result_manifest": ".maturin/q121-16-6/attempt-001/packet-b-source-07/pure-nodes.json"
+  },
+  "validity": {
+    "financial": "ACTUAL_JOINT_EXECUTION_NOT_EVALUATED",
+    "causality": "COLD_RIGHTS_FUTURE_REVISION_AND_FX_GUARDS_PASS",
+    "numeric": "LITERAL_SYNTHETIC_ORACLES_PASS",
+    "data_coverage": "REAL_USD_USDT_FX_NOT_ACQUIRED",
+    "public_route": "COLD_SUBMODULE_SERVICE_ONLY_NOT_INSTALLED_FACADE",
+    "visual": "CANONICAL_PROJECTION_ONLY_NEW_ARTIST_EXPORTS_NOT_RUN"
+  },
+  "performance": {
+    "status": "NOT_BENCHMARKED",
+    "registered_commands": 12,
+    "registered_command_seconds": 55.74935047200415,
+    "host_cleanup_seconds": 1.1558860710356385,
+    "declared_metadata_allowance_seconds": 60,
+    "stopped_cleanup_allowance_seconds": 1,
+    "accounted_seconds_with_allowances": 117.9052365430398,
+    "metadata_delegate_cpu_individually_metered": false,
+    "command_cap_seconds": 600,
+    "peak_owned_rss_bytes": 135589888,
+    "retained_directory_inclusive_before_final_receipt_bytes": 9699328,
+    "retained_cap_bytes": 33554432,
+    "scratch_remaining_bytes": 0,
+    "free_disk_after_cleanup_bytes": 10370613248
+  },
+  "claims": {
+    "allowed": ["read-only supplied account-path comparison", "explicit common-capital and numeraire guards", "source-level report/projection parity"],
+    "not_allowed": ["native execution verified", "TA/carry joint coordinator complete", "contribution benefit", "whole Q121-16.6 PASS", "new installed or release qualification"],
+    "evidence_class": "COLD_SYNTHETIC_SOURCE_AND_READ_ONLY_EXISTING_WITNESS_INVENTORY"
+  },
+  "open_defects": [],
+  "mandatory_open_work": ["TA/carry ownership-safe composition and TA parity", "FX and actual native USD funding", "five unique actual replay accounts and empirical uncertainty", "remaining presets and installed witnesses"],
+  "declared_limitations": ["caller provenance is not execution certification", "daily endpoint DD differs from retained boundary DD", "old file-only resource telemetry is not rewritten", "existing source certificates/artifacts do not certify new code"],
+  "scope_changes": ["owner approved FX acquisition admission preparation only"],
+  "review": {
+    "reviewer": "01a1d98f-6529-7fc1-b42a-85a64a1a0d3f",
+    "status": "NO_REMAINING_ACTIONABLE_FINDINGS_IN_REVIEWED_SOURCE_SCOPE",
+    "independent_test_execution": false,
+    "merge_state": "NOT_REQUESTED",
+    "release_state": "NOT_REQUESTED"
+  },
+  "artifacts": [
+    {"path": ".maturin/q121-16-6/attempt-001/packet-b-source-07/entry.json", "sha256": "f723f59df3152a7da20d8c4655d795ea48c9d74807dbb317afd93ae20b11c2de"},
+    {"path": ".maturin/q121-16-6/attempt-001/packet-b-source-07/pure-junit.xml", "sha256": "fbcf8434a3b541fd6e41dfd8eddbe14a4a106f5383f3938804eeae2f09c5444f"},
+    {"path": ".maturin/q121-16-6/attempt-001/packet-b-source-07/pure-nodes.json", "sha256": "6bb00567396f69edd64264c214a5d9e085b4ec49c397e81c8574726ec1e6d928"},
+    {"path": ".maturin/q121-16-6/attempt-001/packet-b-source-07/commands/pure/receipt.json", "sha256": "5f90a58e7cef1503f3bed70f5845052b792c0f780a982b0ebda46c26fbf13473"},
+    {"path": ".maturin/q121-16-6/attempt-001/packet-b-source-07/commands/architecture/receipt.json", "sha256": "8d14d3acf1c30deee778a11ed35d10830ffbcd8397fed228b746241626bdd873"},
+    {"path": ".maturin/q121-16-6/attempt-001/packet-b-source-07/round-cleanup.json", "sha256": "053693d8d18740ab2f8bed283b7fca21030f1f4902203248641c2d528e14a4cf"}
+  ]
+}

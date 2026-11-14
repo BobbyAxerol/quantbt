@@ -2,7 +2,7 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Current acceptance (14 November2026; Packet A V2financial source6019ae6):**
+**Current acceptance (14 November2026; Packet B cold source38607de):**
 [Current status and eight decision rows](../docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md)
 supersede only the dashboard labels below, never original receipts. Q121-16.1--
 16.5 are closed in their accepted local scopes;16.6--16.8 remain partial as
@@ -11,9 +11,16 @@ listed below. No whole-guide/release-ready claim, CI/push or publication.
 | Owner | Current evidence | Still open |
 |---|---|---|
 |16.5 /N01--N09 |Bounded scope complete:15actual Packet Aaccounts, complete source/error bounds,343distinct source/regression IDs, prefix/retention/default/copy and final custodyPASS |Strict fidelity claims BLOCKED under accepted scope; not whole-guide or artifact releasePASS |
-|16.6 /N03 |Actual annual archive/APF and scoped visuals PASS |Joint shared-capital replay/numeraire; wider presets |
+|16.6 /N03+Packet B |Annual archive/scoped visuals; additive joint-path service,98cold parents/architecture PASS; preset inventory and FX admission prepared |Actual TA/carry coordinator, FX/native USD funding, five joint accounts and remaining renders |
 |16.7 /N04 |17public/fourAPF timing cells; P-TA28x128; full P-EXEC saved-packet coldPASS |Producer telemetry; Mode1 latency regression; fresh carry and sustained resource coverage |
-|16.8 /N05+successors |Exact core/native artifacts; original six financial controls plus both installed Mode4/5/APF/CLI/plot rostersPASS |Final accepted-scope handoff, remote/platform/public proofs |
+|16.8 /N05+successors |Earlier exact artifacts/six financial controls and installed rostersPASS; not new Packet B code |Final-source artifacts/installed proof, accepted-scope handoff and remote/public gates |
+
+[Packet B current report](../docs/upgrades/q121-16/PACKET_B_SOURCE_REPORT.md)
+and [facts](../docs/upgrades/q121-16/packet_b_source_result.json): source-only
+comparison/report/numeraire guards98PASS, independent source review and host
+cleanupPASS/scratch0. No account/optimizer/render/build/network; actual shared
+execution remainsHELD. Owner approved preparing bounded FX acquisition
+admission, not its execution. No16.7/CI/release activation follows.
 
 [Latest Packet A report](../docs/upgrades/q121-16-5/NIGHT_PACKET_A_V2_FINAL_REPORT.md)
 and [facts](../docs/upgrades/q121-16-5/night_packet_a_v2_final_result.json):
@@ -22,7 +29,7 @@ Source278plus compatibility111overlap46nodes;343distinct,45source subtests.
 Historical failures and role-overhead exceptions remain, not retroactivePASS.
 Host cleanup/all final role inventoriesPASS/scratch0. Approved financial1MiB
 scope covers exactly15requests; legacy defaults and all other caps unchanged.
-No16.6/CI/release activation or new strategy-economics claim.
+That Packet A receipt did not activate16.6/CI/release or a strategy-economics claim.
 
 **Historical receipt chronology; pending labels below are receipt-specific:**
 [Earlier scoped receipt](../docs/upgrades/q121-16/RUNTIME_CONTROLLER_REPORT.md):
@@ -44201,10 +44208,10 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.2](#q121-16-2) |02/03/04/08/13;16-W01/W02 | Actual versioned financial request/report transport and canonical NAV-history contract | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / OWNER_REVIEW_READY |
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
 | [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | CLOSED_BOUNDED_CURRENT_CAPABILITY_WITH_OWNER_ACCEPTED_LIMITS / NOT_FULL_GUIDE_PASS / 16.6_AND_16.8_DEPENDENCIES_RETAINED |
-| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | N01_SOURCE_AND_N02_SEVEN_NATIVE_PASS / EXACT_G01_G03_AND_OBSERVED_LIMITS_HELD / PHASE_OPEN |
-| [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | N03_ACTUAL_RETURN_AND_SCOPED_VISUAL_PASS / JOINT_REPLAY_HOLD / PHASE_PARTIAL |
+| [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | PACKET_A_V2_SCOPED_COMPLETE / FIDELITY_LIMITS_BLOCKED / NOT_FULL_GUIDE_PASS |
+| [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | PACKET_B_COLD_COMPARISON_98_PASS / ACTUAL_SHARED_REPLAY_HELD / PHASE_PARTIAL |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | TIMING_MEASUREMENTS_TA_AND_PEXEC_COMPLETE / TELEMETRY_CARRY_AND_PERFORMANCE_PARTIAL |
-| [Q121-16.8](#q121-16-8) |16-W01..W06 | Final-source artifacts, applicable coverage, separately authorized remote gate and handoff | EXACT_LOCAL_ARTIFACTS_AND_INSTALLED_MODE5_APF_CLI_PLOTS_PASS / FINAL_SCOPE_AND_REMOTE_HELD |
+| [Q121-16.8](#q121-16-8) |16-W01..W06 | Final-source artifacts, applicable coverage, separately authorized remote gate and handoff | EARLIER_EXACT_ARTIFACTS_AND_INSTALLED_ROSTERS_PASS / PACKET_B_FINAL_SOURCE_AND_REMOTE_HELD |
 
 **Common Admission And Scientific Contract:**
 - First resolve existing assertions, exact source/artifact/data/clock/retention
@@ -49135,10 +49142,15 @@ historical receipts and unrelated owner hunk; no merge, tag, release or publish.
 <a id="q121-16-6"></a>
 #### Phase Q121-16.6 - APF Real Archives, Marginal Economics And Researcher Output Acceptance
 
-**Status:** PARTIAL_N03_ACTUAL_RETURN_AND_SCOPED_VISUAL_PASS; four annual
-panels/8plot requests qualified without finance. Joint coordinator/numeraire
-replay and other domain presets remain HELD/NOT_EVALUATED, not wholephase PASS.
-See [N03 receipt summary](../docs/upgrades/q121-16/N03_ARCHIVE_REPORT.md).
+**Status:** PARTIAL_PACKET_B_COLD_COMPARISON_PASS_JOINT_EXECUTION_HELD.
+Historical N03fourannual panels/eightplot requests remain qualified. Owner
+approved the remaining shared-capital/APF, numeraire and presets; the additive
+read-only joint-account comparison/report source now has98current parentPASS,
+architecture/source review/host cleanupPASS. Coordinator/TA parity, actual
+USDfunding/FX, five joint accounts and remaining visual witnesses stayHELD.
+See [current Packet B report](../docs/upgrades/q121-16/PACKET_B_SOURCE_REPORT.md),
+[facts](../docs/upgrades/q121-16/packet_b_source_result.json) and unchanged
+[N03 receipt summary](../docs/upgrades/q121-16/N03_ARCHIVE_REPORT.md).
 **Goal:** prove the full archive -> diagnostics/APF -> decision explanation ->
 explicit execution-replay workflow on actual generated strategy evidence.
 **Entry / Dependencies:**16.2 histories and16.3/16.4 public pilot outputs;
@@ -49186,6 +49198,32 @@ claim and no generalization of a conditional research result to all alphas.
 separate screen/financial/execution/policy divergence, rendered evidence and cleanup.
 **Commit Boundary / Rollback:** separate reducers/cache fixes from pure layouts;
 retain versioned metric contracts and original scientific receipts.
+
+**Journal / 2026-11-14 Packet B source tranche:**
+[admission](../docs/upgrades/q121-16/PACKET_B_SOURCE_ADMISSION.md)60m/600commands,
+RSS512MiB/retained32MiB/scratch64MiB;835final pins. New source38607de keeps
+existing MET/FX/inference authorities and no automatic execution.44new plus54
+existing regression parents are rerun,98currentPASS; earlier overlapping
+iterations and one collectionFAIL remain historical. DDinference is explicitly
+period-endpoint based; retained boundary/full-history peaks and window-reset
+DD are distinct. Unit NAV is not monetary equity1; reducer failures block CI;
+gross external flows cannot hide behind a zero net flow. Source reviewer found
+no remaining actionable finding in that source scope, not native certification.
+[Cleanup](../docs/maintenance/Q121_16_6_PACKET_B_SOURCE_CLEANUP.md) closes all
+seven registered scratch roots,148hostPIDs/2629protected files/scratch0. The
+sandbox visibility failure/transcript and old file-only telemetry remain.
+No financial/native/optimizer/build/installed/render/network work occurred.
+
+**Current remaining admission:**
+[composition/TA-parity gates](../docs/upgrades/q121-16/PACKET_B_COMPOSITION_AND_NEXT_ADMISSION.md)
+are actual required implementation work, not covered by the two-spot shared
+pilot. The owner chose bounded FX-acquisition admission preparation;
+[F0/F1 proposal](../docs/upgrades/q121-16/PACKET_B_FX_ACQUISITION_ADMISSION.md)
+is complete but HTTPisNOT_RUN. F0execution still needs approval; no peg or
+USD funding is assumed. [Preset inventory](../docs/upgrades/q121-16/PACKET_B_PRESET_INVENTORY.md)
+reuses108retained exports, distinguishes the unavailable WFO fallback from
+populated folds, and proposes bounded missing renders without repeating old
+accounts. Whole16.6/16.7/16.8 and release gates are not closed by this tranche.
 
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
