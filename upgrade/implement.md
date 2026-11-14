@@ -48,6 +48,13 @@ now passes import/2509pin seal/host cleanup, preserves25synthetic files in a
 verified lossless archive and clears scratch, no test/account rerun.
 [Native admission](../docs/upgrades/q121-16-5/PACKET_A_WHOLE_NATIVE_ADMISSION.md)
 remains NOT_READY; no account or16.6activation.
+**Next proposed overnight approval:** [Packet A V2 / Q121-N06--N09](#q121-packet-a-night-v2)
+and [detailed execution guide](../docs/upgrades/q121-16-5/NIGHT_PACKET_A_COMPLETION_PACKAGE_V2.md).
+Four stages remain solely within16.5: codec/bounds, whole-packet oracles,
+conditional exact-wheel controls and disposition/cleanup. Source direction is
+approved; consolidated budgets/native execution/goal await one named package
+approval. Proposed12h/18maximum financial invocations, automatic in-scope
+source/cold recovery, retained amendment96->256MiB; no16.6/build/CI/release.
 **Owner decisions now recorded:** retain software targetsR01/R03/R07 and
 performance gatesR04/R05/R06; prepare contracts/traces/admission first. Strict
 sequence/queue/ack-latency/empirical-cost/venue-native claimsR02 stayBLOCKED in
@@ -48766,6 +48773,285 @@ host cleanup, local commits and next owner decisions.
 **Commit Boundary / Rollback:** coherent artifact/wiring/docs/handoff commits
 on the current approved dev-derived branch; no reset of dirty work, push,
 merge/tag/CI/release/PyPI. Keep versioned opt-ins and exact prior artifacts.
+
+<a id="q121-packet-a-night-v2"></a>
+### Q121 Packet A Overnight Completion V2 - Four Bounded Stages
+
+**Status:** PROPOSED_PENDING_PACKAGE_APPROVAL / NO_GOAL_OR_NATIVE_LAUNCH.
+The owner approved the codec/oracle source direction, then requested a single
+overnight package with3--4stages and no repeated approval for in-scope recovery.
+The four stages below belong only to existingQ121-16.5/PacketA/R01, before16.6;
+they do not extend the16original guide phases/96WPs/310records. The previous
+N01--N05receipts, expired grants and all accepted limitations remain unchanged.
+
+**Detailed Execution Guide / Approval Contract:**
+[Packet A V2](../docs/upgrades/q121-16-5/NIGHT_PACKET_A_COMPLETION_PACKAGE_V2.md).
+Read it alongside every phase's directly linked authoritative V1.4 sections.
+One approval naming N06--N09 activates the enumerated gates/transitions/recovery
+and conditional N08native allowance, not a waiver of any failed gate. Until
+then this is planning only: no goal, native import/account, build or deletion.
+
+| Stage | Existing Owner | Work | Wall Target | Command Allocation | New Retained |
+|---|---|---|---:|---:|---:|
+|[N06](#q121-night-n06) |16.5 source/cold |Lossless frontier transport and complete output/failure bounds |2h |1800s |10MiB |
+|[N07](#q121-night-n07) |16.5 source/cold |Whole-packet independent G01/G02/G03oracles, later retries and admission |3h |1800s |10MiB |
+|[N08](#q121-night-n08) |16.5 conditional native |15unique public controls; <=3instrumentation replacements within18attempts |2h |3000s |120MiB |
+|[N09](#q121-night-n09) |16.5 closeout |Coverage disposition, all-cost report, privacy and host cleanup |1h |600s |4MiB |
+
+**Prospective Finite Authority:** maximum12hfrom one recorded launch, including
+all authoring/review/failure/custody/cleanup;8hstage targets+4hrecovery reserve.
+Hard7200command seconds and144MiBnew retained across every successor. Targets
+may be transferred prospectively inside the same global ceilings, not reset.
+One financial/numeric owner/thread; sourceRSS512MiB/runtime whole-owned1GiB,
+scratch512MiB, freeRAMfloor512MiB and1.5GiBbefore runtime. Cleanup begins with
+>=30mremaining. Conditional N08launch only after complete N06/N07gates PASS.
+
+**Retained Amendment Requiring This Package Approval:** phase16.5nonraw cap
+96->256MiB; old receipts stay unchanged and no per-output cap increases. Sample
+83406848Bexisting+150994944Bnew=234401792B<268435456B. The new144MiBretains
+every FAIL/full packet/log/JUnit; no evidence deletion to fit. N08reserves
+18*(4MiBnative blobs+256KiBmanifest+256KiBfinancialJSON+2MiBpublicJSON)=117MiB
+plus3MiBmetadata/overhead. Initial disk envelope5GiB+656MiB=6056574976B,
+inodes>=10000; planning free10623848448B is not a launch certificate.
+
+**Automatic Recovery After Approval:** import/origin/schema/getter/codec/
+ownership/pin/writer/cleanup/guard-race and contract-proven cold-oracle fixture
+or representation repairs. No small successor-count quota; all must fit global
+budgets, preserve FAIL/costs/before-images and seal/qualify fresh affected work.
+Reuse unchanged PASS; recover existing packets instead of rerunning accounts.
+Three repeated same-root failures without new evidence stop that branch.
+N08instrumentation-only replacements are expressly limited to3total/one per
+affected request, only when full output is unrecoverable; successful accounts
+and engine/financial failures are never retried. No optimizer at all.
+
+**Non-Delegated Decisions:** no production/Rust/economics/default/cap/threshold
+change, missing core capability, new data, additional accounts, build,16.6,
+CI/push/release. Hold such a branch, preserve it, continue independent cold/
+status work and report one consolidated decision list; do not repeatedly ask
+for already-authorized technical recovery or silently approve outside scope.
+
+**Planning / Journal / Goal:** this round only writes the guide/phases and
+metadata verification. Scope/inventory/hash/links and budget checks are not
+runtime correctness. Use append-only stage manifests/receipts and the shared
+journal after approval. A goal starts only on explicit approval/start request;
+it is complete only when actual mandatory in-scope work and closeout are done,
+not when time expires or a PARTIAL report is written. No background owner may
+survive safe stop.16.6--16.8and CI/release remain separately approved later.
+
+**Planning Verification (metadata only):** four ordered stages/15required
+fields each, budget/18attempt arithmetic, unchanged historical plan body and
+unrelated owner hunk,2509current source pins/five protected hashes, links/
+anchors and diff hygienePASS. One read-only reviewer found no actionable
+findings and was closed. No code/domain test/native/account/staging/build/
+goal/network/scratch/deletion; runtime and amendments remain proposed. See
+[planning custody](../docs/maintenance/Q121_PACKET_A_NIGHT_V2_PLANNING.md) and
+[machine verification](../docs/upgrades/q121-16-5/night_packet_a_v2_planning.json).
+
+<a id="q121-night-n06"></a>
+#### Phase Q121-N06 - Lossless Frontier Codec And Complete Output Bounds
+
+**Status:** SOURCE_DIRECTION_APPROVED / PACKAGE_BUDGET_PENDING / TESTS_NOT_RUN.
+**Goal:** remove duplicate frontier JSON encoding without losing any canonical
+field and close the full fixed-request output/failure bounds before finance.
+**Entry / Dependencies:** explicit V2package approval, current532483fsource/
+2509pin custody and exact native artifact, preserved144component/5slice nodes,
+G02header obstruction and all original failures. Fresh resource/pin inventory.
+**Detailed Guide:** [V2N06contract](../docs/upgrades/q121-16-5/NIGHT_PACKET_A_COMPLETION_PACKAGE_V2.md#n06-lossless),
+[08.A-I](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-08),
+[10.A-I](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-10),
+[16.A-I](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-16)
+and [original response contract](../docs/upgrades/q121-16-5/PACKET_A_RESPONSE_CONTRACT.md).
+**Scope / Non-Goals:** focused research-codec/packet tests and source proofs;
+no public API/default, production/Rust/matching/accounting change, native import,
+account/build/optimizer/new data. Keep V1packets/readers/history byte-identical.
+**To-Do / Guide Work Packages:**
+| Task | Work | Acceptance Evidence |
+|---|---|---|
+| A |Freeze additive versioned canonical-to-columnar/ragged/text-dictionary representation and field map. |Every getter/class/actor/ID/clock/mask/null/empty/wide integer has reversible typed ownership; no second result authority. |
+| B |Integrate existing shared publisher/reader/manifest/blob/COMMIT and full failure/partial custody. |Output persists before assertion; source/artifact/schema/request binding and hash failures fail closed; no silent V1rewrite. |
+| C |Derive ALL15fixed-request header/array/expanded/archive/JSON/depth and closed error-path bounds from actual emitters. |256arrays/256KiBheader/4MiBwire/256KiBfinancialJSON/2MiBpublicJSON unchanged; original expanded-report requirements not replaced by a compact reference. |
+| D |Seal collection, run targeted positive/mutation/round-trip/architecture/regression/privacy gates and host cleanup. |Fresh/reused ledger and canonical V1/V2equivalence where V1fits; oversized G02retained as counterexample, not synthetic native proof. |
+**Domain Decisions / Owner Amendments:** only wire representation changes opt-in;
+no horizon/action/retry reduction. Unknown required error/report bounds remain
+HOLD; approval does not authorize measured-output substitution or a cap increase.
+**Tests / Acceptance:** exact i128/u64boundaries, dtype/endian/shape/mask and
+nested ownership; Unicode byte lengths; invalid ragged offsets/dictionary refs/
+array aliases; unknown/missing/duplicate/orphan fields; source/COMMIT corruption;
+raw-cap boundary, overflow and complete/partial/exception custody. Positive
+prerequisites precede each negative mutation. No generic error accepted as PASS.
+**Charts / Researcher Output:** per-case size/field/support table, raw versus
+expanded/encoded bytes and exact missing bounds; no chart, economics or speedup
+claim from codec tests. Report summaries remain backed by the same facts.
+**Deliverables:** codec/schema/versioned readers, executable output certificate,
+tests/full logs/JUnit/manifests, invalidation/reuse ledger and cleanup receipt.
+**Performance / Resources / Cleanup:** target2h/1800commands/10MiBretained within
+V2global12h/7200s/144MiB; sourceRSS512MiB, scratch<=512MiBshared. No tiny successor
+quota, but hard aggregate limits and full failure custody. Exact registered
+ignored scratch only after archived read-back/host/protected hash checks.
+**Exit Gate:** every required codec/canonical/report/error bound and targeted
+correctness/architecture/custody gate PASS, no unresolved in-scope defect. A
+fitting success packet alone is insufficient; else N07dependent work/N08HELD.
+**Technical Debt / Limits:** no native conformance, universal exception, venue
+calibration, package release or historical artifact recertification claim.
+**Journal / Report / Review:** planned/fresh/reused nodes, field/source/version
+hashes, old counterexample, first divergences, actual costs/resources and review.
+**Commit Boundary / Rollback:** coherent opt-in codec/test/proof commit; legacy
+readers/defaults remain; preserve all original bytes and unrelated owner hunk.
+
+<a id="q121-night-n07"></a>
+#### Phase Q121-N07 - Whole-Packet Oracles, Retry Closure And Runtime Admission
+
+**Status:** SOURCE_DIRECTION_APPROVED / PACKAGE_BUDGET_PENDING / TESTS_NOT_RUN.
+**Goal:** replace schema/slice-only evidence by independently matched complete
+G01/G02/G03command/account/actor/history fixtures through the original horizon.
+**Entry / Dependencies:** named V2approval; N06source/custody PASS for dependent
+codec use. Independent expected-table authoring may overlap, not native launch.
+Existing goldens/response math and G03slice remain immutable references.
+**Detailed Guide:** [V2N07contract](../docs/upgrades/q121-16-5/NIGHT_PACKET_A_COMPLETION_PACKAGE_V2.md#n07-oracle),
+[08.A-I](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-08),
+[10.A-I](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-10),
+[11.A-I](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-11),
+[16.A-I](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-16)
+and [original P04/P05/P06](../docs/upgrades/q121-16-5/parent_package_expected_traces.json).
+**Scope / Non-Goals:** tiny authored independent research facts/oracles/admission;
+no second matcher/financial engine, generated-as-expected native output, account
+run, production/Rust patch, optimizer, strategy economics or new capability.
+**To-Do / Guide Work Packages:**
+| Task | Work | Acceptance Evidence |
+|---|---|---|
+| A |Author full event/amount/status tables before outcomes, including G01retry, G02expired-arrival chains, G03cancel rejection and later releases through100. |No stop-at-frontier shortcut; original money/clock/action limits and residuals preserved. |
+| B |Replace all inherited mismatched command/algorithm/trace/history fields; join identities, report phases, journal and actor rights. |Complete canonical packet passes independent equations and lineage; symbolic generated IDs obey constraints, not guessed absolute ordinals. |
+| C |Register all15literal/suffix/default/retention purposes, allowed optional fields and complete negative prerequisites. |Native/received balances distinguished, corrective reportID may be null, pendingStop10/free6 retained; defaults not equated to opt-in outcomes. |
+| D |Qualify full normal/partial/error packets and affected regressions, seal runner/roster/source/output/resource/attempt manifests. |Whole-packet synthetic proof explicitly distinguished from native; N08ready only when all required gates/custody pass. |
+**Domain Decisions / Owner Amendments:** no oracle acceptance merely because
+runtime emitted a value. Source interpretation must preserve the approved
+math; an unresolved disagreement blocks finance, not an adjusted golden.
+**Tests / Acceptance:** each whole positive plus targeted one-field mutations
+for command/revision/order/report/child/task ownership, clocks, quantities,
+reservations, fill/posting continuity, operation order, history masks/NAV,
+terminal obligations, missing later retry and wrong lineage. Reuse144/5nodes
+only under actual unchanged dependency hashes, not by matching names/counts.
+**Charts / Researcher Output:** readable event/state/amount/support and first-
+divergence tables with exact allowed claims, no terminal-equity-only conclusion.
+**Deliverables:** three independent full goldens/oracles,15case manifest,
+source/cold/public-output certificate, runtime admission and durable runner.
+**Performance / Resources / Cleanup:** target3h/1800commands/10MiBretained;
+sourceRSS512MiB, one numeric owner, shared V2ceilings and reserve. Use parent
+hash+reviewed deltas instead of copying old ledgers; all failures still retained.
+Archive/read-back synthetic scratch before host cleanup; no env/cache deletion.
+**Exit Gate:** all three full-request normal/partial/report/lineage/writer gates
+PASS; no inherited unmatched suffix, unidentified error or output bound. Seal
+current N08identity/admission; if incomplete, N08does not launch.
+**Technical Debt / Limits:** synthetic oracle PASS is not actual public getter,
+native account, observed queue/latency/calibration or global default parity.
+**Journal / Report / Review:** input/oracle/source/expected-value derivation,
+collection and complete node outcomes, reused scope, all costs and custody.
+**Commit Boundary / Rollback:** focused oracle/fixture/admission commits;
+preserve failed before-images and original model/requests, no production change.
+
+<a id="q121-night-n08"></a>
+#### Phase Q121-N08 - Exact-Wheel Parent Frontiers And Public Native Controls
+
+**Status:** PROPOSED_CONDITIONAL_NATIVE_GRANT / NOT_READY / NOT_RUN.
+**Goal:** qualify exact public G01/G02/G03and current-wheel prefix/default/
+retention/ownership controls without new engine behavior or redundant studies.
+**Entry / Dependencies:** explicit approval of V2including N08; N06/N07complete
+PASS, final request/oracle/codec/roster/wheel/source and output/failure reserve
+sealed, fresh runtime/disk/RAM/owner admission. An old version string is not it.
+**Detailed Guide:** [V2N08case/attempt contract](../docs/upgrades/q121-16-5/NIGHT_PACKET_A_COMPLETION_PACKAGE_V2.md#n08-native),
+[08public feedback](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-08),
+[10parent lifecycle](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-10),
+[11ownership/commitments](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-11),
+[16public validation](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-16)
+and [prior admission](../docs/upgrades/q121-16-5/PACKET_A_WHOLE_NATIVE_ADMISSION.md).
+**Scope / Non-Goals:** existing public financial orders/native_event/rust/
+native_currency_v1, current source-first core/exact retained native wheel, not
+final installed-core qualification; no build, new dependency/account
+engine, private strategy, optimizer, old completed control or observed-data run.
+**To-Do / Guide Work Packages:**
+| Task | Work | Acceptance Evidence |
+|---|---|---|
+| A |Fresh-stage exact wheel outside primary environment; verify RECORD/extension/core origin/source/API0.4/ABI0.5/capabilities/seven-class roster before mutation. |No stale consumer or arbitrary same-version fallback; zero-account startup failures retain costs but spend no financial slot. |
+| B |Run3literal audit requests, then3future suffixes,3plan-disabled controls and6score/compact requests, one at a time with cold gate after each. |15sealed unique identities, full intent/output before assertions, exact boundary plus all later traces/accounting. |
+| C |Use the same saved run objects for nonempty repeated getter/nested mutation/lifetime ownership and public report work. |Copies cannot corrupt owner/other getter/run; no extra account or recomputation in renderer, exact wide integers/masks retained. |
+| D |Cold-recover representation/oracle faults under qualified successors; at most3instrumentation-only replacements when output truly unrecoverable. |Total financial invocations<=18, actual sessions separately counted; no successful-account or financial-error retry, old UNCERTIFIED calls remain charged. |
+**Domain Decisions / Owner Amendments:** approving V2prospectively grants only
+these conditional native calls. Retain maximum_actions16/horizon100/clocks and
+later retries. Defaults are separate branches, not equality to opt-in rejection;
+no old-wheel financial calls or cross-wheel equality claim are included.
+**Tests / Acceptance:** full actual command/fill/posting/reserve/task/history
+and canonical-public joins; source/schema/hash mismatches; actual phases and
+received rights; suffix invariance of every earlier permitted field; equal
+accounting across retention with explicitly allowed optional audit differences;
+nonempty ownership after custody. New financial uncertainty stops launch.
+**Charts / Researcher Output:** per-case native/source/cold/field/size/cost
+table, full failure/support and first divergence; no new economic edge or speed
+benchmark, no simulated-as-observed queue/calibration claim.
+**Deliverables:**15case dispositions or retained named missing/failed cases,
+<=18attempt ledger, full packets/public reports, origin/ownership and cleanup.
+**Performance / Resources / Cleanup:** target2h/3000commands/120MiBretained;
+<=120sfinancial call, <=180sother command, whole-ownedRSS1GiB/thread1. Reserve
+117MiBworst-case output+3MiBmetadata under shared144MiBnew/256MiBphase cap;
+scratch512MiB, runtimeRAMadmission1.5GiB/floor512MiB, diskremainingpeak+5GiB.
+Exact inactive staging/scratch only after full archives/host/hash checks.
+**Exit Gate:** every registered original target/control has full named native/
+account/source/cold proof or a genuine retained failure; stagePASS only if all
+mandatory cases qualify. No cap/field/clock waiver and no new release claim.
+**Technical Debt / Limits:** no automatic strict observed, venue-native RFQ,
+wide-valued financial account, portability/PyPI or full-guide certification.
+**Journal / Report / Review:** actual invocations/sessions, attempted versus
+qualified cases, caller/wheel/source hashes, exact values, all recoveries/costs.
+**Commit Boundary / Rollback:** coherent research proof/report commits; preserve
+prior wheel/packets and default API, cleanup consumers after proof, no push.
+
+<a id="q121-night-n09"></a>
+#### Phase Q121-N09 - Bounded 16.5 Disposition, Custody And Next-Phase Handoff
+
+**Status:** PROPOSED_AFTER_N06_N08 / NOT_RUN; independent status work may proceed
+on a held branch, never certify its unresolved dependent execution.
+**Goal:** close16.5only on real completed scope and hand off an exact remaining
+decision register, with no orphan jobs, scratch or false full-guide claim.
+**Entry / Dependencies:** V2approval, all stage ledgers/current source/evidence,
+original G01--G09and parent/package matrices plus accepted R02/16.4limits.
+**Detailed Guide:** [V2N09closeout](../docs/upgrades/q121-16-5/NIGHT_PACKET_A_COMPLETION_PACKAGE_V2.md#n09-closeout),
+[16.A-I](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-16),
+[V1.4binding](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#v14-phase-binding),
+[current decisions](../docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md)
+and [cleanup runbook](../docs/BUILD_TEST_CLEANUP.md).
+**Scope / Non-Goals:** reconcile existing16.5obligations and current evidence,
+docs/privacy/cleanup/local commits; no new requirement, scope exclusion,
+native/optimizer/build/CI/release or execution of16.6--16.8.
+**To-Do / Guide Work Packages:**
+| Task | Work | Acceptance Evidence |
+|---|---|---|
+| A |Join R01/G01--G09/parent-package rows to exact source/public/native/field witnesses and original accepted limitations. |D01Nstays a variant, old seven controls retain scope, strict observed0/6not upgraded by synthetic runs. |
+| B |Publish readable+JSON planned/actual/reused/failed/support/cost/source/artifact/claim registers; reconcile documentation anchors and privacy. |Whole-packet completeness and compatibility justified by values, not test totals or hashes alone; all first divergences and unfinished gates visible. |
+| C |Archive/read-back every full packet/log/JUnit/error/before-image; cleanup registered inactive scratch/staging after host PID/FD/maps/lock and protected hash checks. |No source/data/artifact/env/cache/service loss, no surviving worker, exact removed bytes versus observed free-space delta. |
+| D |Set scoped16.5PASS only if mandatory work truly qualifies; otherwise PARTIAL_WITH_NAMED_HOLDS. Prepare next16.6approval only. |No automatic exclusion, goal-achieved-on-timeout, whole-guide/installed-artifact/remote/publication claim. |
+**Domain Decisions / Owner Amendments:** accepted fidelity/16.4limits remain;
+new correctness/coverage gaps are not limitations without separate approval.
+Out-of-scope issues accumulate in one final decision list instead of repeated
+overnight questions or silent core changes.
+**Tests / Acceptance:** metadata arithmetic/ledger reconciliation, duplicate
+attempt/pass identities, source/artifact invalidations, doc links/privacy and
+post-cleanup hashes. No rerun of qualified native/study/consumer cases.
+**Charts / Researcher Output:** compact evidence/claim/support/next-owner table;
+synthetic amounts/lifecycle conclusions kept apart from economic strategy
+research, observed calibration and previously recorded performance results.
+**Deliverables:** V2Markdown/JSONcloseout, current acceptance/unified plan/
+journal, custody/privacy/cleanup receipts and precise next-phase proposal.
+**Performance / Resources / Cleanup:** target1h/600commands/4MiBretained within
+global12h/7200s/144MiB; reserve>=30mfor safe stop, sourceRSS512MiB, no heavy
+worker. No implicit cap growth; guard failures remain named operational facts.
+**Exit Gate:** all in-scope mandatory gates actually PASS and full custody/
+cleanup completed, else phase staysOPENwith exact work/decision gaps. No goal
+completion merely because a report is written or time runs out.
+**Technical Debt / Limits:**16.6joint APF/presets,16.7telemetry/Mode1/carry/soak,
+16.8final artifacts and remote/release work remain separately owned/unexecuted.
+**Journal / Report / Review:** consolidated actual costs/attempts/source roles,
+fresh/reused witness counts, every retained failure and independent review.
+**Commit Boundary / Rollback:** local evidence/status/docs commits preserving
+historical receipts and unrelated owner hunk; no merge, tag, release or publish.
 
 <a id="q121-16-6"></a>
 #### Phase Q121-16.6 - APF Real Archives, Marginal Economics And Researcher Output Acceptance

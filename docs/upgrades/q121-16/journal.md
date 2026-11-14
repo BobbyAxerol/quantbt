@@ -1,5 +1,23 @@
 # Q121-16 Journal
 
+## Proposed Packet A Overnight V2 - Planning Only
+
+Owner approves codec/oracle source direction, then requests3--4overnight
+stages and automatic in-scope recovery under one subsequent package approval.
+[Guide](../q121-16-5/NIGHT_PACKET_A_COMPLETION_PACKAGE_V2.md) and
+[unified N06--N09](../../../upgrade/implement.md#q121-packet-a-night-v2) propose
+codec/source bounds, whole-packet oracles, conditional15unique native controls
+plus<=3instrumentation-only replacements, and16.5disposition/cleanup. No16.6.
+Global12h/7200commandseconds/144MiBnewretained; explicit prospective phase
+nonraw amendment96->256MiB, output/economic caps unchanged. Package approval
+would remove tiny source-successor quotas, retain every FAIL/cost and permit
+only qualified affected/unrun source/cold recovery, never financial-error or
+successful-account retry. No build/data/optimizer/CI/push/release authority.
+Current144component/5slice/685Rust and cleanup receipts remain unchanged.
+This turn is docs/metadata planning only: no goal, domain suite/native import/
+account/stage/build/network or scratch/deletion. Pending package approval is
+not recorded as runtime PASS or permission inherited from expired grants.
+
 ## Packet A Approved Cleanup Metadata Recovery - 14 November 2026, Asia/Saigon
 
 Owner approves real existing ModuleSpec replacement, import proof, successor
