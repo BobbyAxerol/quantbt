@@ -1,12 +1,24 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
-14 November 2026, UTC. **PARTIAL_ACCEPTANCE / 16.5_SCOPED_COMPLETE / 16.6_ELEVEN_ACTUAL_CONTROLS_PASS_LONG_JOINT_REPLAY_PENDING**.
+14 November 2026, UTC. **PARTIAL_ACCEPTANCE / 16.5_SCOPED_COMPLETE / 16.6_ELEVEN_CONTROLS_AND_FOUR_JOINT_PILOTS_PASS_LONG_REPLAY_PENDING**.
 This is the current-status reconciliation under existing Q121-16.5--16.8 and
 N01--N05, not a new phase, execution grant or replacement receipt. The unified
 [plan](../../../upgrade/implement.md#q121-night-package) remains authoritative.
 Historical reports retain their original bytes and time-specific dispositions.
 
 ## Current Packet B Source
+
+Latest [joint pilots](JOINT_FOUR_PILOT_REPORT.md): four actual invocations,
+zero account reruns, full accounting/history/public-native parity and ownership
+PASS. Eleven prior controls remain qualified. The [five long input requests](
+JOINT_LONG_INPUT_CAPACITY_REPORT.md) now have frozen identities/censuses,
+27fresh source tests, architecture and host cleanupPASS, but zero long accounts.
+All five730-day replays, economics and remaining visuals are mandatory. Current
+storage has a source-proven root-header blocker; emitter/output/RSS admission
+must close first without dropping requested fields.16.7actual-work/performance/
+Carry and16.8final-source/artifact handoff remain open; no CI/release approval.
+The entries below retain their original scoped/time-specific evidence; they
+do not supersede this current summary or count as fresh qualification.
 
 Current[eleven actual controls](CONTROLLER_ACTUAL_CONTROLS_REPORT.md):217source/
 cold nodes, exact new-wheel origin/handshake and11native accountsPASS. Literal

@@ -49158,6 +49158,16 @@ CI/release/publication remain separate. Existing status below is the entry
 snapshot until new source/runtime/financial/visual evidence supersedes it.
 
 **Status:** PARTIAL_ELEVEN_CONTROLS_AND_FOUR_JOINT_PILOTS_PASS_LONG_REPLAY_PENDING.
+Latest[five frozen long inputs](../docs/upgrades/q121-16/JOINT_LONG_INPUT_CAPACITY_REPORT.md):
+all five unchanged730-day request identities/censuses PASS,27fresh source nodes,
+architecture and four host cleanupsPASS;0native/accounts/optimizer proposals.
+P0/Pcash5 authenticated from interrupted source progress, not reconstructed.
+All FAILs and440.601013015s guarded commands retained; final ownedRSS249384960B,
+retained3260416B/16MiB, empty scratch16384B. Source-proven root-header overflow
+blocks the present archive; native observation/whole-output/RSS bounds still
+need closure. All five long accounts remain NOT_RUN, not economicFAILs.
+Next lossless versioned storage/emitter admission; no audit dropping, account
+reset, shorter horizon, finance or16.7/releasePASS is inferred.
 Latest[four bounded pilots](../docs/upgrades/q121-16/JOINT_FOUR_PILOT_REPORT.md):
 4actual accounts/0reruns, full native/public output and V1/V2 parity PASS.
 P0/Pnew10 have544/2140valid snapshots,33/44postings and2/3fills; independent
