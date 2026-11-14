@@ -49147,7 +49147,7 @@ historical receipts and unrelated owner hunk; no merge, tag, release or publish.
 <a id="q121-16-6"></a>
 #### Phase Q121-16.6 - APF Real Archives, Marginal Economics And Researcher Output Acceptance
 
-**Status:** PARTIAL_PACKET_B_SOURCE_GATES_PASS_OUTPUT_ADMISSION_HELD.
+**Status:** PARTIAL_PACKET_B_OUTPUT_PROOF_288_PASS_1_METADATA_FIXTURE_FAIL_HELD.
 Historical N03fourannual panels/eightplot requests remain qualified. Owner
 approved the remaining shared-capital/APF, numeraire and presets; the additive
 read-only joint-account comparison/report source now has98current parentPASS,
@@ -49159,6 +49159,10 @@ Actual public USDfunding/getter controls, five accounts and visuals stayHELD.
 Original source/cold preparation97PASS/1tamper-fixtureFAIL is retained. Approved
 successor now has134fresh+97reused=231currentPASS, eleven-request manifest,
 architecture/host cleanupPASS. Full output bounds/native accounts stayHELD.
+Subsequent output-proof source lane has288newPASS/1metadata-fixtureFAIL;
+prior231PASS verified unchanged, no automatic repair. Architecture/aggregate
+exportNOT_RUN, host cleanupPASS/scratch0. See
+[current output-proof report](../docs/upgrades/q121-16/PACKET_B_OUTPUT_PROOF_REPORT.md).
 Subsequent F0/F1FXreference and74input-source parentsPASS with explicit gaps;
 48native schedule projections extracted, source-only funding inputs qualified.
 See [current Packet B report](../docs/upgrades/q121-16/PACKET_B_SOURCE_REPORT.md),
@@ -49333,6 +49337,26 @@ gates are closed, full output/error/JSON bounds and nativepilot readinessHELD.
 [Next exact output proof](../docs/upgrades/q121-16/PACKET_B_PUBLIC_CONTROLS_OUTPUT_PROOF_PROPOSAL.md)
 awaits source/cold approval; no native run, five-account or long-audit shortcut,
 and no16.7/CI/release transition.
+
+**Journal / 2026-11-14 approved fixed-control source/cold output proof:**
+[registration](../docs/upgrades/q121-16/PACKET_B_OUTPUT_PROOF_REGISTRATION.md),
+[report](../docs/upgrades/q121-16/PACKET_B_OUTPUT_PROOF_REPORT.md),
+[facts](../docs/upgrades/q121-16/packet_b_output_proof_result.json).
+Fresh30m/180s grant14:31:20--15:01:20UTC,1792pins. Current wheel/source/getter
+inventory and exact11requests authenticated;18inventory/boundPASS +268authored
+paid_open packet/negativePASS +2metadataPASS =288freshPASS,231priorPASS exactly
+verified/reused,519distinct valid nodes (not accounts). One newFAIL: metadata
+fixture removes mandatory initial risk; typed controller ingress correctly
+rejects it before helper execution. New failure stops; architecture/aggregate
+exportsNOT_RUN. Complete count/completion/history/error/report bounds remainHELD;
+authored checkpoint history iscomplete=False, not native chronological proof.
+Pure9.151305s+cleanup0.544101s+20s allowance=29.695405/180s, historical61.112439s
+retained/combined90.807845s. PeakRSS122986496B. Host166PIDs/2665pins/0busyPASS,
+all hashes unchanged; allocated69632B removed, observedfree+65536B, scratch0,
+retained4485120B/8MiB at cleanup.0native/import/restore/account/build/HTTP/render.
+Core/Rust/publisher/requests/economics unchanged; both failed calls retained.
+[Fixture-only successor](../docs/upgrades/q121-16/PACKET_B_OUTPUT_PROOF_FIXTURE_SUCCESSOR_PROPOSAL.md)
+needs separate approval, not automatic retry; no16.7/CI/release transition.
 
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
