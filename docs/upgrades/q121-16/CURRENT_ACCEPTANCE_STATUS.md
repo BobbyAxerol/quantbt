@@ -1,12 +1,38 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
-14 November 2026, UTC. **PARTIAL_ACCEPTANCE / 16.5_SCOPED_COMPLETE / 16.6_ELEVEN_CONTROLS_AND_FOUR_JOINT_PILOTS_PASS_LONG_REPLAY_PENDING**.
+14 November 2026, UTC. **PARTIAL_ACCEPTANCE / 16.5_SCOPED_COMPLETE / 16.6_FIVE_LONG_ACCOUNTS_AND_COLD_ECONOMICS_PASS_VISUALS_PENDING**.
 This is the current-status reconciliation under existing Q121-16.5--16.8 and
 N01--N05, not a new phase, execution grant or replacement receipt. The unified
 [plan](../../../upgrade/implement.md#q121-night-package) remains authoritative.
 Historical reports retain their original bytes and time-specific dispositions.
 
-## Current Packet B Source
+## Current Shared-Account Evidence
+
+[Five actual 730D accounts](JOINT_FIVE_LONG_ACCOUNT_REPORT.md) PASS complete
+capture, independent accounting/history and ownership. Two original accounts
+were reused; three missing/amended accounts completed. Five accepted accounts
+plus one retained failed TA prefix, not six successes. Every account has 730
+valid daily endpoints; invalid event valuations remain unavailable. Host cleanup
+preserves every original/failed packet and exact native artifact.
+
+[Canonical economics](JOINT_SHARED_ACCOUNT_ECONOMICS_REPORT.md) now PASS the
+frozen source/cold contract: three registered 2023 contrasts all return
+NO_MATERIAL_GAIN_WITHIN_SCOPE, not universal no-edge. Family nine/95%, 16,384
+paired draws/eight-day blocks, 365 intervals, no retuning. Annual/calendar,
+activity/exposure/fees/funding and corrected reference-first dependence are
+retained; 31 current source tests, architecture/host cleanup PASS. Public summary
+is 10,264 bytes; full private canonical data stay in explicit lossless chunks.
+Daily versus event-mark DD and unavailable event windows are reported separately.
+
+Still required in 16.6: current joint-APF/populated-WFO numeric artist/export
+proof and the remaining preset roster. Then 16.7 actual-work/performance/Carry
+and 16.8 final qualification. No phase-wide, CI or release PASS is implied.
+
+## Historical Packet B Source And Pilot Entries
+
+The entries below preserve their time-specific state and are superseded by
+the current shared-account evidence above, not a claim that five accounts or
+paired economics still await execution.
 
 Latest [archive V2 source qualification](JOINT_LONG_ARCHIVE_V2_SOURCE_REPORT.md):
 128 current nodes (14fresh/114verified reuse), architecture and host cleanupPASS;

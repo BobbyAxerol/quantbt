@@ -49157,7 +49157,21 @@ full scope, oldFAIL/INCONCLUSIVE/evidence and actual financial requirements;
 CI/release/publication remain separate. Existing status below is the entry
 snapshot until new source/runtime/financial/visual evidence supersedes it.
 
-**Status:** PARTIAL_ELEVEN_CONTROLS_FOUR_PILOTS_AND_FIVE_LONG_ACCOUNTS_PASS_ECONOMICS_VISUALS_PENDING.
+**Status:** PARTIAL_ELEVEN_CONTROLS_FOUR_PILOTS_FIVE_LONG_ACCOUNTS_AND_ECONOMICS_PASS_VISUALS_PENDING.
+Latest[actual shared-account economics](../docs/upgrades/q121-16/JOINT_SHARED_ACCOUNT_ECONOMICS_REPORT.md):
+all5captured accounts normalize through canonicalAPF; 365paired2023 intervals,
+16384draws/8dayblocks/seed731/family9/95%. Three registered contrasts return
+NO_MATERIAL_GAIN_WITHIN_SCOPE at small tested caps, not generalnoedge. Full
+annual/calendar/monthly, funding/fees, actualquantity exposure, DD/tail/support
+and corrected reference-first dependence retained; dailyDD and invalid eventDD
+are separate, no imputation/retune.26source nodes plus5orientation/activity
+nodesPASS, architecture/host cleanupPASS; auxiliary recovery reuses primaryCI,
+normalization and everyaccount. Publicsummary10264B; fullcanonical10.96MB uses
+existing lossless derived chunks. Originalorientation document/preimage/costs
+kept; currentworker non-dependence ASTmatches predecessor. Host162/147PIDs and
+4991/5042pins, combinedretained6156288B, empty scratch8192B; no financial/build/
+optimizer/CI/release. Still required: actualjoint/populatedWFO artist/export and
+remainingdomain presets;16.7telemetry/performance/Carry and16.8finalqualification.
 Latest[five actual730D accounts](../docs/upgrades/q121-16/JOINT_FIVE_LONG_ACCOUNT_REPORT.md):
 5accepted/6attempts including retained failedTA prefix; P0/Pcash5 reused, only
 three missing/amended accounts execute. All5PASS independent money/positions/

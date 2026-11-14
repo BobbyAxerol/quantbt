@@ -7,6 +7,15 @@ The owner authorizes complete16.6--16.8under the
 This report is current work in progress, not a phase-complete receipt.
 Remote CI/release/publication remain outside this authorization.
 
+Latest [actual shared-account economics](JOINT_SHARED_ACCOUNT_ECONOMICS_REPORT.md):
+five captured accounts feed the canonical APF service; 365 paired 2023 intervals,
+16,384 draws/eight-day blocks/family nine. Three registered contrasts are
+NO_MATERIAL_GAIN_WITHIN_SCOPE, not proof of no TA edge. Calendar/annual,
+activity/quantity-based exposure, native-currency fees, source funding and
+reference-first dependence are retained. 31 current source tests and both
+architecture/host cleanups PASS; no finance/bootstrap rerun for auxiliary repair.
+Numeric artists/exports and remaining presets still precede 16.6 closeout.
+
 Latest [five actual 730D accounts](JOINT_FIVE_LONG_ACCOUNT_REPORT.md): all five
 complete capture/accounting/history/ownership PASS, 730 valid daily endpoints
 each. P0/Pcash5 are reused without execution; three remaining requests now
