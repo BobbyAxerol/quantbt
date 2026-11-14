@@ -145,8 +145,10 @@ def test_metadata_rejects_optional_order_report_branches(branch):
 
     envelope = build_request("paid_open")
     r = envelope.financial
-    b = replace(r.order_bundle, **{branch: (object(),) if branch == "recorded_reports" else object()})
-    with pytest.raises(ValueError, match="controller cannot mix"):
+    message = "controller cannot mix" if branch == "business_response_plan" else (
+        "order-risk observations v1 require ordinary modeled orders")
+    with pytest.raises(ValueError, match=message):
+        b = replace(r.order_bundle, **{branch: (object(),) if branch == "recorded_reports" else object()})
         FinancialExecutionRequestV1(financial=replace(r, order_bundle=b))
 
 
@@ -244,16 +246,32 @@ def test_report_count_domains_fail_closed(counts):
 
 
 def test_same_summary_endpoint_projection_and_authored_full_packet_roundtrip(tmp_path, monkeypatch):
+    import ast
     from quantbt.backends.financial_replay_adapter import adapt_native_financial_result
-    from quantbt.endpoint import QuantBTEndpoint
 
     forbid_native_import(monkeypatch)
+    assert reports.report_source_predicate()["valid"]
+    path = ROOT / "src/quantbt/endpoint.py"
+    tree = ast.parse(path.read_bytes())
+    classes = [n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == "QuantBTEndpoint"]
+    assert len(classes) == 1
+    methods = [n for n in classes[0].body if isinstance(n, ast.FunctionDef) and n.name == "full_report"]
+    assert len(methods) == 1
+    # Execute the exact pinned method, not the eager facade or an installed endpoint.
+    isolated = ast.Module(body=[ast.ImportFrom(module="__future__",
+        names=[ast.alias(name="annotations")], level=0), methods[0]], type_ignores=[])
+    namespace = {"__name__": "quantbt.endpoint", "__package__": "quantbt"}
+    exec(compile(ast.fix_missing_locations(isolated), str(path), "exec"), namespace)
+    full_report = namespace["full_report"]
     value = golden.result("paid_open")
     envelope = build_request("paid_open")
     endpoint = NS(config=NS(metadata={"financial_contract": "native_currency_v1"}, mode="event_driven"),
                   _require_result=lambda: value)
     summary = value.summary()
-    assert QuantBTEndpoint.full_report(endpoint) == summary
+    assert full_report(endpoint) == summary
+    for kwargs in ({"scope": "full"}, {"reporting": {}}):
+        with pytest.raises(ValueError, match="no qualified performance-return panel"):
+            full_report(endpoint, **kwargs)
     manifest = output.write_packet(tmp_path / "packet", value,
         request_sha256=request_sha256(envelope), provenance=golden.PROVENANCE)
     cold = output.read_packet(tmp_path / "packet", manifest_sha256=manifest["manifest_sha256"],
