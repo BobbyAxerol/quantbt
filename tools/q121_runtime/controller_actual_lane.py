@@ -9,15 +9,17 @@ import time
 
 from . import qualify as q
 from .controller_controls_source import allocated
-from .controller_output_inventory import verify_build_sources, WHEEL, MANIFEST
+from .controller_output_inventory import MANIFEST, MANIFEST_SHA256
 from .owner import runtime_owner
 
 ROOT = Path(__file__).resolve().parents[2]
-PREVIOUS = tuple(ROOT / f".maturin/q121-16-6/attempt-001/completion-controls-{i:02d}" for i in (1, 2, 3))
-LANE = ROOT / ".maturin/q121-16-6/attempt-001/completion-controls-04"
+PREVIOUS = tuple(ROOT / f".maturin/q121-16-6/attempt-001/completion-controls-{i:02d}" for i in (1, 2, 3, 4))
+LANE = ROOT / ".maturin/q121-16-6/attempt-001/completion-controls-05"
 SCRATCH = LANE / "scratch"
 TARGET = SCRATCH / "native"
-OLD = ROOT / ".maturin/q121-16-6/attempt-001/controller-native-01"
+OLD = ROOT / ".maturin/q121-16-6/attempt-001/controller-ingress-native-01"
+WHEEL = str((OLD/"wheels/quantbt_native-0.4.4-cp312-cp312-manylinux_2_34_x86_64.whl").relative_to(ROOT))
+WHEEL_SHA = "c08dfe172fc6be3d0bebac4fa83b0cb3b4a4e32229f5fea236fe017afe0eea71"
 TESTS = tuple("tests/q12116/test_controller_actual_"+name+".py" for name in (
     "output", "money", "ownership", "history")) + (
     "tests/q12116/test_work_telemetry.py", "tests/liquidity_q121165/test_limited_packets.py")
@@ -58,13 +60,19 @@ def seal():
     if LANE.exists():
         raise ValueError("fresh immutable lane required")
     subprocess.run(["git", "check-ignore", "-q", str(LANE.relative_to(ROOT))], cwd=ROOT, check=True)
-    pins = verify_build_sources()
+    binary_source = json.loads((OLD/"seal.json").read_bytes())
+    pins = {n:h for n,h in binary_source["pins"].items() if n.startswith(("rust/", "src/"))}
+    if any(q.digest(ROOT/n) != h for n,h in pins.items()):
+        raise ValueError("native/core source drift after ingress qualification")
+    if q.digest(ROOT/WHEEL) != WHEEL_SHA or q.digest(ROOT/MANIFEST) != MANIFEST_SHA256:
+        raise ValueError("exact successor wheel/request manifest required")
     names = subprocess.check_output(["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z", "--",
         "tools/q121_runtime", *TESTS, "tools/check_module_architecture.py",
         "contracts/module_ownership.json", "docs/upgrades/q121-16/COMPLETION_CONTROLS_ADMISSION.md",
         "docs/upgrades/q121-16/COMPLETION_EXECUTION_CONTRACT.md",
         "docs/upgrades/q121-16/COMPLETION_CONTROLS_RECOVERY_01.md",
         "docs/upgrades/q121-16/COMPLETION_CONTROLS_REVIEW.md",
+        "docs/upgrades/q121-16/CONTROLLER_ACTUAL_SUCCESSOR_ADMISSION.md",
         "src/quantbt/optimization/work_telemetry.py"], cwd=ROOT).decode().split("\0")
     names += [WHEEL, MANIFEST, str((OLD / "commands/native-build/receipt.json").relative_to(ROOT)),
               str((OLD / "commands/native-build/rust-pins.json").relative_to(ROOT))]
@@ -79,7 +87,7 @@ def seal():
         deadline=start+3600, commands=list(ORDER), tests=TESTS, pins=pins, resources=before,
         bootstrap_library=dict(path=str(library), sha256=q.digest(library)),
         prior_command_seconds=prior_cost, predecessors=[str(p.relative_to(ROOT)) for p in PREVIOUS],
-        recovery="QUALIFY_REVIEWED_HISTORY_EXECUTION_OWNERSHIP_AND_FAILURE_CUSTODY_NO_ACCOUNT_RETRY",
+        recovery="EXACT_INGRESS_WHEEL_REPLACEMENT_B01_PLUS_TEN_UNUSED_CONTROLS",
         limits=dict(commands_seconds=1800, account_seconds=120, rss_bytes=2*1024**3,
                     scratch_bytes=128*1024**2, retained_bytes=32*1024**2),
         cleanup_inventory=[str((SCRATCH/n).relative_to(ROOT)) for n in ("native", "pytest")]))

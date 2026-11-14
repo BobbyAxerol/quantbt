@@ -20,8 +20,9 @@ def _codes(code):
             yield from _codes(child)
 
 
-def adapter_code(*, root=inventory.ROOT):
-    pins = inventory.verify_build_sources(root)
+def adapter_code(*, root=inventory.ROOT, source_pins=None):
+    pins = inventory.verify_build_sources(root) if source_pins is None else source_pins
+    profile._need(type(pins) is dict and ADAPTER in pins, "exact adapter source mapping required")
     raw = (root / ADAPTER).read_bytes()
     profile._need(inventory.digest(root / ADAPTER) == pins[ADAPTER], "adapter source drift")
     codes = {c.co_qualname:c for c in _codes(compile(raw, str(root / ADAPTER), "exec",
@@ -48,7 +49,7 @@ class FailureCustody:
     certified: bool = False
 
 
-def retain_failure(error, *, root=inventory.ROOT):
+def retain_failure(error, *, root=inventory.ROOT, source_pins=None):
     """Recover only at the exact post-success adaptation call site.
 
     Ownership is separate from exception qualification. Unknown attributes,
@@ -56,7 +57,7 @@ def retain_failure(error, *, root=inventory.ROOT):
     away to make the output pass. No exception attributes are mutated.
     """
     profile._need(isinstance(error, BaseException), "original exception required")
-    code, positions = adapter_code(root=root)
+    code, positions = adapter_code(root=root, source_pins=source_pins)
     owners, evidence = [], []
     cursor = error.__traceback__
     while cursor is not None:

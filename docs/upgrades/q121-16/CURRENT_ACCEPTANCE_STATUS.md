@@ -1,6 +1,6 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
-14 November 2026, UTC. **PARTIAL_ACCEPTANCE / 16.5_SCOPED_COMPLETE / 16.6_INGRESS_REPAIRED_NATIVE_QUALIFIED_ACTUAL_CONTROLS_PENDING**.
+14 November 2026, UTC. **PARTIAL_ACCEPTANCE / 16.5_SCOPED_COMPLETE / 16.6_ELEVEN_ACTUAL_CONTROLS_PASS_LONG_JOINT_REPLAY_PENDING**.
 This is the current-status reconciliation under existing Q121-16.5--16.8 and
 N01--N05, not a new phase, execution grant or replacement receipt. The unified
 [plan](../../../upgrade/implement.md#q121-night-package) remains authoritative.
@@ -8,7 +8,16 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Current Packet B Source
 
-Current[continuing execution](COMPLETION_PROGRESS.md):215source/cold nodes,
+Current[eleven actual controls](CONTROLLER_ACTUAL_CONTROLS_REPORT.md):217source/
+cold nodes, exact new-wheel origin/handshake and11native accountsPASS. Literal
+currency/posting/fee/position/basis, full histories, retention, nonempty getter/
+snapshot ownership and actual B05/B09suffix-mutation-prefix concordancePASS.
+No successful account rerun; old pre-account B01FAIL retained separately.
+Host177PIDs/2252pins cleanupPASS, actual free+9011200B, combined retained
+11100160B/32MiB. Long shared account/audit/five joint replays/visuals remain
+mandatory; no optimizer or whole16.6/16.7/16.8/CI/releasePASS.
+
+Predecessor[continuing execution](COMPLETION_PROGRESS.md):215source/cold nodes,
 architecture/fresh staging/zero-account handshakePASS. One B01public call failed
 at the pre-account FFI controller-action guard; complete error retained, no
 financial result qualified, ten other controls not launched. Narrow ingress
@@ -288,7 +297,7 @@ cache, worker or staging. See the final metadata-only
 |16.1--16.3 |Registered local integration/transport/WFO scopes completed |Not every future profile or platform |
 |16.4 |Closed bounded current-capability scope with owner-accepted limits |Not full observed/product-lifecycle coverage |
 |16.5 /N01--N09 |Bounded software scope complete:15actual Packet A accounts/full trees,3prefix/6retention/default/copy proofs; source/error bounds and cleanupPASS |Strict fidelity BLOCKED by accepted scope; not full-guide or release qualification |
-|16.6 /N03+Packet B |Prior panels/FX/48schedules/322source parents;694Rust tests, one wheel/RECORD and successor206Python/surface/architecturePASS |Public financial/getter controls, full-audit long-output bound, five joint accounts, actual visuals and FX gaps remain; original harnessFAIL retained |
+|16.6 /N03+Packet B |11actual fixed accounts/217source-cold nodes; money/history/retention/prefix/ownershipPASS; repaired exact native/14FFIplus683source-verified reused Rust tests |Full shared coordinator, lossless long audit, five joint accounts, actual visuals and FX gaps remain; original ingress/harnessFAIL retained |
 |16.7 /N04 |All17timing/fourAPF cells measured; fresh P-TA28x128 and parity controls complete |Telemetry, Mode1 regression, fresh full carry and wider performance support |
 |16.8 /N05 plus successors |Earlier exact artifacts/six controls and installed rostersPASS, not new Packet B source |Final-source installed/accepted-scope handoff and remote/publication qualification |
 
@@ -326,10 +335,10 @@ No requirement is added to the guide's310records/96WPs.
 |---|---|---|
 |R01 /16.5 |CLOSED_SCOPED: approved1MiBreport scope, complete source bounds and15actual whole-packet controls qualified; all old failures/operational exceptions retained. |Preserve the final V2evidence; no further Packet A account rerun. Final installed/portable artifact work remains R08. |
 |R02 /16.5 |Archive row-order playback does not prove strict sequence, true venue queue/latency or calibrated cost fidelity |Owner accepted the release-claim limitation: keep these missing claims BLOCKED and bounded/modeled integration usable with its declared assumptions. No extra download or synthetic-as-observed relabeling; not full-guide PASS. |
-|R03 /16.6 |Comparison/FX/schedules and controller source qualify;694Rust tests plus exact-wheel metadata/20caps/architecturePASS after approved bootstrap recovery; actual joint execution0 |Prepare/admit public controller/conversion/getter accounting/prefix controls, resolve full-audit long-output bound, then admit five joint accounts. No peg, curve addition or original intrabar parity assumption. |
-|R04 /16.7 |Six actual-work counter definitions exist, but WFO producer hooks are not fully implemented |Wire authoritative leaf IDs/roles and counters with zero/UNAVAILABLE/NOT_APPLICABLE distinction. Test totals, dedup, errors and unchanged accounting/RNG; no counts inferred from positions/empty outputs. |
+|R03 /16.6 |11actual fixed public accounts and217source-cold nodes qualified on ingress-corrected exact wheel; actual full joint execution0 |Complete shared coordinator and lossless long audit, then admit five joint accounts. Fixed conversion/getter/retention/prefix controls are done, not rerun. No peg, curve addition or original intrabar parity assumption. |
+|R04 /16.7 |Six-counter immutable opt-in evidence/lineage contract is unit-qualified; WFO producer hooks are not fully implemented |Wire authoritative leaf IDs/roles and counters with zero/UNAVAILABLE/NOT_APPLICABLE distinction. Test actual producer totals, errors and unchanged accounting/RNG; no counts inferred from positions/empty outputs. |
 |R05 /16.7 |Mode1 B2/B0 p50 ratio1.106559, CI[1.066604,1.153291], fails latency margin; overall is INCONCLUSIVE for missing counters |Profile permitted fixed workload, qualify any narrow optimization, then prospectively register only affected matched measurements. Keep p50<=1.05/p95<=1.10/RSS<=1.10 unless owner explicitly approves a separate evidenced exception. |
-|R06 /16.7 |Fresh full carry WFO not run in N04; historical16.3 cannot automatically replace it |Audit existing study/source/contract identity first; reuse only if the required claim truly matches. Otherwise prepare measured forecast/admission for the registered28monthly/730D/128attempt scope. Old37313.792709s forecast is not a current ETA or launch authority. Do not rerun P-TA or shrink study. |
+|R06 /16.7 |Reuse audit complete: preserve historical16.3, but native admission changes and missing actual-work lineage prevent current whole-study closure |After final relevant native and producer qualification, prepare measured admission for one fresh28monthly/730D/128attempt Carry study. Old37313.792709s forecast is not a current ETA. Do not rerun P-TA/P-EXEC or shrink the study. |
 |R07 /16.6--16.7 |Preset inventory completed and five new projection parentsPASS; remaining artist/export tuples and sustained memory/reset/soak remain unqualified |Freeze the representative page/result roster from the inventory and admit only missing cold visuals; reuse exact covered witnesses. Soak remains16.7; peak RSS alone is not a soak certificate. Any exclusion needs a named claim and owner approval. |
 |R08 /16.8 |Final total disposition and release-scope matrix still depend on R01--R07; remote/public proofs absent |Join current evidence to mandatory rows, docs/errors/issues/rollback and artifact invalidation. Requalify only changed dependencies after future patches. Propose CI/portable builds/publication only after accepted local scope; no dispatch under this review. |
 

@@ -45,3 +45,13 @@ claim of zero allocated directory bytes. Final observed free space at the last
 receipt was 10039201792 bytes. No cache, active environment, collector, notebook,
 service, raw data, source or Git object was deleted. Consumer environments
 removed here must be freshly staged before future execution.
+
+## Actual Successor05
+
+All eleven native controls and217source/cold nodesPASS. Preserve eleven account
+packets/ownership proofs/financial and public reports, all sixteen command
+receipts and the earlier ingressFAIL. Host177PIDs/2252protected files/zero busy
+owners;321synthetic fixture files archived and hash-read back. Only successor05
+staging and pytest removed. Actual observed free-space change+9011200B, final
+free10031210496B; combined01--05retained11100160B/32MiB and20480Bof empty scratch
+parent directories. Receipt is `completion-controls-05/cleanup/receipt.json`.

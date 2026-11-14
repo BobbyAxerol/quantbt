@@ -93,3 +93,26 @@ def test_exception_is_retained_before_financial_validation(tmp_path):
     assert packet.result.exception["message"] == str(error)
     with pytest.raises(ValueError, match="exception"):
         actual.validate(packet, request_sha256=SHA)
+
+
+def test_new_exact_artifact_binding_requires_explicit_same_hash(tmp_path):
+    packet = modeled_actual(authored_packet(tmp_path))
+    new_sha = "b" * 64
+    packet.manifest["binding"] = actual.binding(SHA, wheel_sha256=new_sha)
+    assert actual.validate(packet, request_sha256=SHA, wheel_sha256=new_sha) is packet
+    with pytest.raises(ValueError, match="binding mismatch"):
+        actual.validate(packet, request_sha256=SHA)
+    with pytest.raises(ValueError, match="SHA256"):
+        actual.binding(SHA, wheel_sha256="not-an-artifact")
+
+
+def test_custody_can_authenticate_exact_adapter_under_new_source_seal():
+    from tools.q121_runtime import controller_route_custody as custody
+    from tools.q121_runtime import controller_output_inventory as inventory
+    mapping = {custody.ADAPTER:inventory.digest(inventory.ROOT/custody.ADAPTER)}
+    code, positions = custody.adapter_code(source_pins=mapping)
+    assert code.co_name == custody.FUNCTION and len(positions) == 1
+    with pytest.raises(ValueError, match="source mapping"):
+        custody.adapter_code(source_pins={})
+    with pytest.raises(ValueError, match="source drift"):
+        custody.adapter_code(source_pins={custody.ADAPTER:"a"*64})

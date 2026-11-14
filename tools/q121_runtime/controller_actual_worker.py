@@ -98,24 +98,27 @@ def case(case_id):
     try:
         result = endpoint.simulate(financial_request=request)
     except BaseException as error:
-        custody = retain_failure(error)
+        custody = retain_failure(error, source_pins=lane.verify()["pins"])
         partial, original = packet_arguments(custody)
         manifest = output.capture(root/"packet", partial, request_sha256=sha,
-                                  retention=retention, exception=original)
+                                  retention=retention, exception=original, wheel_sha256=identity["wheel_sha256"])
         lane.save(root/"failed-account.json", dict(status="FAIL_RETAINED", route=custody.route,
                   manifest_sha256=manifest["manifest_sha256"]))
         raise
-    manifest = output.capture(root/"packet", result, request_sha256=sha, retention=retention)
+    manifest = output.capture(root/"packet", result, request_sha256=sha, retention=retention,
+                              wheel_sha256=identity["wheel_sha256"])
     lane.save(root/"capture.json", dict(manifest_sha256=manifest["manifest_sha256"], identity=identity))
     cold = output.read(root/"packet", manifest_sha256=manifest["manifest_sha256"],
-                       request_sha256=sha, retention=retention)
+                       request_sha256=sha, retention=retention, wheel_sha256=identity["wheel_sha256"])
+    proof = ownership(result)
+    lane.save(root/"ownership.json", proof)
     from .controller_actual_history import validate_history, compare_retention
-    validated_history = validate_history(cold.result, request)
     for label, value, public in (("financial-report", result.summary(), False),
                                  ("public-report", endpoint.full_report(), True)):
         raw = schema.json_report_bytes(value, public=public)
         from .limited165.packets import _publish
         _publish(root, label+".json", raw)
+    validated_history = validate_history(cold.result, request)
     names = {f"B{i:02d}":name for i,name in enumerate(NAMES, 1)}
     money = None
     if retention == "audit":
@@ -123,15 +126,14 @@ def case(case_id):
     else:
         original = json.loads((lane.LANE/"cases/B01/capture.json").read_bytes())
         baseline = output.read(lane.LANE/"cases/B01/packet", manifest_sha256=original["manifest_sha256"],
-                               request_sha256=pilot_sha("B01"))
+                               request_sha256=pilot_sha("B01"), wheel_sha256=identity["wheel_sha256"])
         money = compare_retention(baseline.result, cold.result, baseline_request=pilot_roster()["B01"],
                                   candidate_request=request)
-    proof = ownership(result)
     facts = dict(status="PASS_ACTUAL_ACCOUNT_AND_COLD_ORACLE", case_id=case_id,
         request_sha256=sha, retention=retention, money=money, ownership=proof,
         arrays=len(manifest["arrays"]), header_bytes=manifest["payloads"]["header"]["raw_bytes"],
         encoded_bytes=sum(r["encoded_bytes"] for r in manifest["payloads"].values()),
-        manifest_sha256=manifest["manifest_sha256"], financial_invocations=1)
+        manifest_sha256=manifest["manifest_sha256"], wheel_sha256=identity["wheel_sha256"], financial_invocations=1)
     facts["complete_history_snapshots"] = len(validated_history.buffers["nav"])
     lane.save(root/"result.json", facts)
     return facts
@@ -150,7 +152,8 @@ def reconcile():
     from .controller_controls import pilot_roster, mutation_pair
     from .controller_actual_history import compare_prefix
     packets = {name:output.read(lane.LANE/"cases"/name/"packet", manifest_sha256=r["manifest_sha256"],
-        request_sha256=r["request_sha256"]) for name,r in rows.items() if name in {"B05", "B09", "B10", "B11"}}
+        request_sha256=r["request_sha256"], wheel_sha256=r["wheel_sha256"])
+        for name,r in rows.items() if name in {"B05", "B09", "B10", "B11"}}
     prefix = compare_prefix({k:p.result for k,p in packets.items()}, pilot_roster(), cutoff=mutation_pair()[2])
     result = dict(status="PASS_ELEVEN_CONTROLS", financial_invocations=11, distinct_request_hashes=10,
         future_mutation_prefix_equal=True, prefix=prefix, cases=rows, long_account_qualification=False)

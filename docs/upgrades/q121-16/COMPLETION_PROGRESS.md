@@ -7,6 +7,12 @@ The owner authorizes complete16.6--16.8under the
 This report is current work in progress, not a phase-complete receipt.
 Remote CI/release/publication remain outside this authorization.
 
+Latest[actual-control report](CONTROLLER_ACTUAL_CONTROLS_REPORT.md): all eleven
+frozen accounts nowPASS on the ingress-corrected exact wheel, with217source/
+cold nodes and complete ownership/accounting/retention/prefix checks. No
+successful account rerun; the prior ingressFAIL and its cost remain separate.
+Long coordinator/audit/five-account economics and16.7--16.8still required.
+
 ## Concrete Progress
 
 - 215 current source/cold nodes PASS: measured-output capture, lossless captured
@@ -52,7 +58,7 @@ its unit tests do not prove actual-work measurement or close16.7.
 
 ## Still Required
 
-11successful actual controls with no blind financial retry; full TA/carry
+The eleven fixed controls are now complete. Still required: full TA/carry
 coordinator on one account; lossless long audit and five730-day joint replays;
 economics and remaining visual/preset outputs. Then actual telemetry producers,
 Mode1diagnosis/qualification, full current Carry study and sustained resource

@@ -2,7 +2,7 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Current acceptance (14 November2026; Packet B cold source38607de):**
+**Current acceptance (14 November2026; Packet B eleven actual controls qualified):**
 [Current status and eight decision rows](../docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md)
 supersede only the dashboard labels below, never original receipts. Q121-16.1--
 16.5 are closed in their accepted local scopes;16.6--16.8 remain partial as
@@ -11,11 +11,13 @@ listed below. No whole-guide/release-ready claim, CI/push or publication.
 | Owner | Current evidence | Still open |
 |---|---|---|
 |16.5 /N01--N09 |Bounded scope complete:15actual Packet Aaccounts, complete source/error bounds,343distinct source/regression IDs, prefix/retention/default/copy and final custodyPASS |Strict fidelity claims BLOCKED under accepted scope; not whole-guide or artifact releasePASS |
-|16.6 /N03+Packet B |Joint-path service98cold parents; F0/F1FXreference and74input-source parentsPASS,48native schedule projections |FXintraday gaps, coordinator/TA bridge/native USD funding, five joint accounts and remaining renders |
-|16.7 /N04 |17public/fourAPF timing cells; P-TA28x128; full P-EXEC saved-packet coldPASS |Producer telemetry; Mode1 latency regression; fresh carry and sustained resource coverage |
+|16.6 /N03+Packet B |11actual native controls;217cold/source nodes; accounting/history/retention/prefix/ownershipPASS; finite USD conversion controls; F0/F1and48schedule projections |Full TA/carry coordinator, long lossless audit, five joint accounts, FXintraday limits and remaining renders |
+|16.7 /N04 |17public/fourAPF timing cells; P-TA28x128; P-EXEC coldPASS; opt-in telemetry contract and source/reuse audits |Producer wiring/complete lineage; Mode1 latency regression; current Carry study and sustained resource coverage |
 |16.8 /N05+successors |Earlier exact artifacts/six financial controls and installed rostersPASS; not new Packet B code |Final-source artifacts/installed proof, accepted-scope handoff and remote/public gates |
 
-[Packet B current report](../docs/upgrades/q121-16/PACKET_B_SOURCE_REPORT.md)
+[Current Packet B actual controls](../docs/upgrades/q121-16/CONTROLLER_ACTUAL_CONTROLS_REPORT.md)
+qualify the fixed conversion/controller route, not the long shared replay.
+[Historical Packet B source report](../docs/upgrades/q121-16/PACKET_B_SOURCE_REPORT.md)
 and [facts](../docs/upgrades/q121-16/packet_b_source_result.json): source-only
 comparison/report/numeraire guards98PASS, independent source review and host
 cleanupPASS/scratch0. No account/optimizer/render/build/network; actual shared
@@ -49155,8 +49157,16 @@ full scope, oldFAIL/INCONCLUSIVE/evidence and actual financial requirements;
 CI/release/publication remain separate. Existing status below is the entry
 snapshot until new source/runtime/financial/visual evidence supersedes it.
 
-**Status:** PARTIAL_INGRESS_REPAIRED_NATIVE_QUALIFIED_ACTUAL_CONTROLS_PENDING.
-Current[continuing execution report](../docs/upgrades/q121-16/COMPLETION_PROGRESS.md):
+**Status:** PARTIAL_ELEVEN_ACTUAL_CONTROLS_PASS_LONG_JOINT_REPLAY_PENDING.
+Latest[actual-controller report](../docs/upgrades/q121-16/CONTROLLER_ACTUAL_CONTROLS_REPORT.md):
+217source/cold nodes, exact new-wheel origin/20capabilities,11actual accounts and
+literal money/fee/report/position/basis/history/retention/ownership/prefix gates
+PASS. Old pre-account ingressFAIL/cost retained; no successful account rerun.
+Host177PIDs/2252pins cleanupPASS, free+9011200B, combined retained11100160B/32MiB.
+Actual shared coordinator, long audit, five joint accounts, economics and visual
+gates remain required; no whole16.6/16.7/16.8/CI/releasePASS.
+Predecessor[continuing execution entry](../docs/upgrades/q121-16/COMPLETION_PROGRESS.md)
+before the actual successor:
 215source/cold/telemetry-contract nodesPASS, architecture/fresh stage/zero-account
 handshakePASS. One B01public call failed in order ingress before account creation;
 full error and intent retained,0successful financial controls, ten unlaunched.
