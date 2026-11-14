@@ -1,6 +1,6 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
-14 November 2026, UTC. **PARTIAL_ACCEPTANCE / 16.5_SCOPED_COMPLETE / 16.6_PUBLIC_PREPARATION_PARTIAL_97_PASS_1_FAIL**.
+14 November 2026, UTC. **PARTIAL_ACCEPTANCE / 16.5_SCOPED_COMPLETE / 16.6_SOURCE_GATES_PASS_OUTPUT_ADMISSION_HELD**.
 This is the current-status reconciliation under existing Q121-16.5--16.8 and
 N01--N05, not a new phase, execution grant or replacement receipt. The unified
 [plan](../../../upgrade/implement.md#q121-night-package) remains authoritative.
@@ -8,14 +8,24 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Current Packet B Source
 
-Latest owner-approved [public-controls preparation](PACKET_B_PUBLIC_CONTROLS_PREPARATION_REPORT.md):
+Latest approved [fixture successor](PACKET_B_PUBLIC_CONTROLS_FIXTURE_SUCCESSOR_REPORT.md):
+134freshPASS +97exactly verified/reusedPASS =231distinct currentPASS; original
+1FAIL retained. Only two lines in the test fixture changed, publisher/core/Rust/
+requests unchanged. Eleven-request manifest exported/hash-verified, architecture
+and host cleanupPASS; scratch0. No native import/account/build. Source fixture
+closure is complete; complete output/error/JSON certificates stayHELD, native
+pilot readinessfalse. [Next source/cold output proof](PACKET_B_PUBLIC_CONTROLS_OUTPUT_PROOF_PROPOSAL.md)
+awaits approval; no16.7/CI/release.
+
+The prior [public-controls preparation](PACKET_B_PUBLIC_CONTROLS_PREPARATION_REPORT.md)
+keeps its time-specific partial receipt:
 six typed economic controls/eleven proposed account identities;97current Python
 parentsPASS (37request/oracle,60output), one tamper-fixtureFAIL at immutable blob
 overwrite. Remaining pure nodes, final request manifest and architectureNOT_RUN;
 no native import/account/build. Whole-output/error/JSON certificates remainHELD,
 not an observed overflow. Host cleanup169PIDs/1669pins/scratch0PASS; original
-FAIL and sandbox PID-view stop retained. [Narrow fixture successor](PACKET_B_PUBLIC_CONTROLS_FIXTURE_SUCCESSOR_PROPOSAL.md)
-awaits approval. Exact native metadata qualification below remains valid in its
+FAIL and sandbox PID-view stop retained. Its [narrow fixture successor](PACKET_B_PUBLIC_CONTROLS_FIXTURE_SUCCESSOR_PROPOSAL.md)
+was separately approved/executed above. Exact native metadata qualification below remains valid in its
 scope; actual finance, five joint replays, long audit and visuals are not closed.
 
 Owner approved the remaining16.6scope and preparing bounded FX acquisition

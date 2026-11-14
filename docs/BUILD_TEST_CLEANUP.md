@@ -1,5 +1,16 @@
 # Build And Test Cleanup
 
+Latest Q121-16.6 public-controls fixture successor:
+[report](upgrades/q121-16/PACKET_B_PUBLIC_CONTROLS_FIXTURE_SUCCESSOR_REPORT.md),
+[facts](upgrades/q121-16/packet_b_public_controls_successor_result.json).
+134fresh/97verified reused=231distinctPASS, architecture/manifestPASS;
+originalFAIL retained, no native/account/build. Host170PIDs/2089protected files/
+0busyPASS;50synthetic scratch files/nine internal symlinks removed without
+following. Allocated512000B removed/observedfree+499712B, scratch0,
+free10795814912B at receipt. Combined retained4235264B/8MiB at cleanup;
+source/wheel/evidence/cache/envs/data kept. Full output admission/actual accounts/
+long replay/visuals remainHELD; no16.7/CI/release.
+
 Latest Q121-16.6 public controls preparation:
 [report](upgrades/q121-16/PACKET_B_PUBLIC_CONTROLS_PREPARATION_REPORT.md),
 [facts](upgrades/q121-16/packet_b_public_controls_preparation_result.json).

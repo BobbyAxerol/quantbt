@@ -208,6 +208,8 @@ def test_request_manifest_payload_and_old_wheel_tampering_reject(tmp_path):
         output.controller_binding(REQUEST_SHA256, wheel_sha256="0" * 64)
     blob = next((root / "blobs").glob("*.blob"))
     raw = blob.read_bytes()
+    assert not blob.stat().st_mode & 0o222
+    blob.unlink()  # Replace only this disposable fixture entry, not immutable content.
     blob.write_bytes(raw[:-1] + bytes([raw[-1] ^ 1]))
     with pytest.raises(ValueError):
         output.read_packet(root, manifest_sha256=manifest["manifest_sha256"], request_sha256=REQUEST_SHA256)
