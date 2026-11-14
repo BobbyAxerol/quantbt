@@ -76,6 +76,22 @@ def test_exact_packet_b_roster_preserves_packet_a_contracts():
     assert surface.CONTROLLER_GETTERS == ("bar_controller",)
 
 
+def test_versioned_audit_surface_requires_exact_new_capability(modules):
+    native, core, origin = modules
+    with pytest.raises(ValueError, match="exactly 21"):
+        surface.check_surface(native, core, core_origin=origin, audit_budget_v2=True)
+    native.q121_boundary_descriptor = lambda: {
+        **descriptor(), "required_capabilities": [*surface.CAPABILITIES, surface.AUDIT_CAPABILITY],
+    }
+    proof = surface.check_surface(native, core, core_origin=origin, audit_budget_v2=True)
+    assert proof["descriptor"]["required_capabilities"][-1] == surface.AUDIT_CAPABILITY
+    assert proof["financial_calls"] == 0
+    with pytest.raises(ValueError, match="exactly 20"):
+        check(modules)
+    with pytest.raises(TypeError, match="exact bool"):
+        surface.check_surface(native, core, core_origin=origin, audit_budget_v2=1)
+
+
 def test_complete_json_proof_without_construction_getters_or_finance(modules):
     native, _, origin = modules
     calls = []

@@ -15,10 +15,14 @@ from ..packet_native.surface import (
 
 
 CAPABILITIES = (*PACKET_A_CAPABILITIES, "financial_ohlc_controller_v1")
+AUDIT_CAPABILITY = "financial_ohlc_controller_audit_v2"
 CONTROLLER_GETTERS = ("bar_controller",)
 
 
-def _descriptor(value):
+def _descriptor(value, *, audit_budget_v2=False):
+    if type(audit_budget_v2) is not bool:
+        raise TypeError("audit budget capability choice must be an exact bool")
+    expected_capabilities = (*CAPABILITIES, AUDIT_CAPABILITY) if audit_budget_v2 else CAPABILITIES
     expected_keys = {*DESCRIPTOR_FIELDS, "required_capabilities"}
     if type(value) is not dict or len(value) != len(expected_keys):
         raise ValueError("descriptor field count/type mismatch")
@@ -27,18 +31,18 @@ def _descriptor(value):
     for field, expected in DESCRIPTOR_FIELDS.items():
         _version(value[field], expected, f"descriptor {field}")
     capabilities = value["required_capabilities"]
-    if type(capabilities) is not list or len(capabilities) != len(CAPABILITIES):
-        raise ValueError("capabilities must be a list of exactly 20 strings")
+    if type(capabilities) is not list or len(capabilities) != len(expected_capabilities):
+        raise ValueError(f"capabilities must be a list of exactly {len(expected_capabilities)} strings")
     if any(type(item) is not str for item in capabilities):
         raise ValueError("capabilities must contain only strings")
-    if len(set(capabilities)) != len(capabilities) or set(capabilities) != set(CAPABILITIES):
+    if len(set(capabilities)) != len(capabilities) or set(capabilities) != set(expected_capabilities):
         raise ValueError("capabilities roster mismatch or duplicate")
     return {**value, "required_capabilities": capabilities.copy()}
 
 
-def _descriptor_proof(native):
+def _descriptor_proof(native, *, audit_budget_v2=False):
     first = _metadata_call(native, "q121_boundary_descriptor")
-    original = _descriptor(first)
+    original = _descriptor(first, audit_budget_v2=audit_budget_v2)
     capabilities = first["required_capabilities"]
     first["request_schema"] = "packet_b_mutation_probe"
     first["packet_b_mutation_probe"] = True
@@ -48,12 +52,12 @@ def _descriptor_proof(native):
     if second is first or (type(second) is dict and
                           second.get("required_capabilities") is capabilities):
         raise ValueError("descriptor aliasing across calls")
-    if _descriptor(second) != original:
+    if _descriptor(second, audit_budget_v2=audit_budget_v2) != original:
         raise ValueError("descriptor changed after mutation")
     return original
 
 
-def check_surface(native, core, *, core_origin: Path) -> dict:
+def check_surface(native, core, *, core_origin: Path, audit_budget_v2=False) -> dict:
     """Return metadata/class evidence without constructing objects or reading getters.
 
     Only API/ABI metadata and the boundary descriptor are called. The caller
@@ -71,7 +75,7 @@ def check_surface(native, core, *, core_origin: Path) -> dict:
     resolved = Path(origin).resolve()
     if resolved != core_origin.resolve():
         raise ValueError("core origin mismatch")
-    descriptor = _descriptor_proof(native)
+    descriptor = _descriptor_proof(native, audit_budget_v2=audit_budget_v2)
     classes = {
         "OrderReportFrontierCore": _class_proof(native, "OrderReportFrontierCore", FRONTIER_GETTERS),
         "OrderExecutionOutputCore": _class_proof(native, "OrderExecutionOutputCore", PARENT_GETTERS),

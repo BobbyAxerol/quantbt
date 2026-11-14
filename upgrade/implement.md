@@ -49158,6 +49158,28 @@ CI/release/publication remain separate. Existing status below is the entry
 snapshot until new source/runtime/financial/visual evidence supersedes it.
 
 **Status:** PARTIAL_ELEVEN_ACTUAL_CONTROLS_PASS_LONG_JOINT_REPLAY_PENDING.
+Latest[V2native qualification](../docs/upgrades/q121-16/JOINT_AUDIT_NATIVE_REPORT.md):
+606engine/82dependent/16FFI freshPASS, one offline wheel03ea0ad1...935d3,
+RECORD/origin/21capability surface and architecturePASS;0Python accounts.
+Host171PIDs/2841pins cleanupPASS, scratch0/free+2570477568B, exact wheel retained.
+Next[short joint-pilot preparation](../docs/upgrades/q121-16/JOINT_REPLAY_PILOT_PREPARATION.md)
+must qualify source/clocks/cold oracle and freeze requests before finance;
+five730-day accounts and economics/visuals remain mandatory, not replaced.
+Latest[long-audit/builder source qualification](../docs/upgrades/q121-16/JOINT_AUDIT_SOURCE_REPORT.md):
+662distinct valid source/cold nodes,456fresh/206verified reuse, architecturePASS.
+Five fixture/assertionFAILs retained;0new native/account. Host six-lane cleanup
+PASS, actualfree+10305536B, retained15089664B; all original eleven controls and
+financial packets remain. That source-only receipt does not certify actual
+joint accounts; compiledV2qualification is recorded separately above.
+**Historical prospective entry / long audit and joint builder:** implement the
+[versioned bounded audit/archive contract](../docs/upgrades/q121-16/LONG_AUDIT_V2_AND_CHUNK_CONTRACT.md)
+and[separate source/native qualification](../docs/upgrades/q121-16/JOINT_AUDIT_QUALIFICATION_ADMISSION.md).
+V1identities/defaults remain; V2requires its own native capability. Complete
+audit persists in bounded lossless segments without account resets. The joint
+builder retains existing finite4096order/128report capacities for pilot, not
+an unverified65536order core extension; actual long-capacity/output admission
+must follow measured pilots and source counts. Source/tests authored at this
+entry, not executed or certified. No new financial account or whole-phasePASS.
 Latest[actual-controller report](../docs/upgrades/q121-16/CONTROLLER_ACTUAL_CONTROLS_REPORT.md):
 217source/cold nodes, exact new-wheel origin/20capabilities,11actual accounts and
 literal money/fee/report/position/basis/history/retention/ownership/prefix gates

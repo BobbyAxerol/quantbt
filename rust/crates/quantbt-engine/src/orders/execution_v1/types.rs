@@ -129,6 +129,10 @@ pub struct OrderOpportunityV1 {
 #[derive(Clone, Debug, PartialEq)]
 pub enum OrderActionV1 {
     ConfigureBarController(crate::orders::bar_controller_v1::BarControllerConfigV1),
+    ConfigureBarControllerV2 {
+        config: crate::orders::bar_controller_v1::BarControllerConfigV1,
+        audit_budget: crate::orders::bar_controller_v1::BarControllerAuditBudgetV2,
+    },
     BarControllerOpen(crate::orders::bar_controller_v1::BarOpenV1),
     BarControllerRange(crate::orders::bar_controller_v1::BarRangeV1),
     ConfigureBusinessResponses(super::OrderBusinessResponsePlanV1),
@@ -246,6 +250,7 @@ impl OrderActionV1 {
         match self {
             Self::Configure { .. }
             | Self::ConfigureBarController(_)
+            | Self::ConfigureBarControllerV2 { .. }
             | Self::BarControllerOpen(_)
             | Self::BarControllerRange(_)
             | Self::ConfigureBusinessResponses(_)

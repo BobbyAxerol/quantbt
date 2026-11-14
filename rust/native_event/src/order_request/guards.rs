@@ -12,6 +12,7 @@ const ORDER_OPERATION_BASE: u64 = 1 << 61;
 fn controller_source(action: &CarryActionV1) -> bool {
     matches!(action, CarryActionV1::Order(
         OrderActionV1::ConfigureBarController(_)
+        | OrderActionV1::ConfigureBarControllerV2 { .. }
         | OrderActionV1::BarControllerOpen(_)
         | OrderActionV1::BarControllerRange(_)))
 }

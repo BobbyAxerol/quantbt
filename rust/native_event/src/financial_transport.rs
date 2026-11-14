@@ -10,7 +10,7 @@ const VERSIONS: [(&str, &str); 7] = [
     ("native_api", crate::API_VERSION),
     ("core_abi", crate::INTERNAL_ABI_VERSION),
 ];
-const CAPABILITIES: [&str; 20] = [
+const CAPABILITIES: [&str; 21] = [
     "financial_envelope_v1", "financial_account_v1", "financial_carry_v1",
     "financial_products_v1", "financial_risk_v1", "order_execution_v1",
     "order_recorded_reports_v1", "financial_observations_v1",
@@ -21,6 +21,7 @@ const CAPABILITIES: [&str; 20] = [
     "financial_fx_invalidation_v1",
     "order_business_responses_v1", "order_report_frontiers_v1", "order_protective_expiry_v1",
     "financial_ohlc_controller_v1",
+    quantbt_engine::orders::bar_controller_v1::BAR_AUDIT_CAPABILITY_V2,
 ];
 
 fn error(message: impl std::fmt::Display) -> PyErr {

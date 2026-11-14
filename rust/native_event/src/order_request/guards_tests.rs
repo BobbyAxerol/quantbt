@@ -1,6 +1,7 @@
 use super::*;
 use quantbt_domain::ids::{AccountId, InstrumentId};
-use quantbt_engine::orders::bar_controller_v1::{BarControllerConfigV1, BarOpenV1, BarRangeV1};
+use quantbt_engine::orders::bar_controller_v1::{BarControllerConfigV1, BarControllerAuditBudgetV2,
+                                             BarOpenV1, BarRangeV1};
 
 fn sources() -> Vec<CarryActionV1> {
     vec![
@@ -8,6 +9,11 @@ fn sources() -> Vec<CarryActionV1> {
             policy_id: 1, account: AccountId(0), symbol: 2, instrument: InstrumentId(1),
             budget_count: 10_000_000_000, command_id_base: 2_000_000,
         })),
+        CarryActionV1::Order(OrderActionV1::ConfigureBarControllerV2 {
+            config: BarControllerConfigV1 { policy_id: 1, account: AccountId(0), symbol: 2,
+                instrument: InstrumentId(1), budget_count: 10_000_000_000, command_id_base: 2_000_000 },
+            audit_budget: BarControllerAuditBudgetV2 { maximum_rows: 131_072 },
+        }),
         CarryActionV1::Order(OrderActionV1::BarControllerOpen(BarOpenV1 {
             policy_id: 1, bar_id: 3_600_000_000_000, open_ticks: 10_000, side: 1,
             distance_numerator: 1, distance_denominator: 10, capacity_lots: 1000,
@@ -28,7 +34,7 @@ fn event(action: CarryActionV1, id: u64) -> CarryEventV1 {
 }
 
 #[test]
-fn only_the_three_typed_controller_sources_are_admitted_as_external_orders() {
+fn only_typed_controller_sources_are_admitted_as_external_orders() {
     for source in sources() {
         assert!(controller_source(&source));
         assert!(permitted_source_action(&source));

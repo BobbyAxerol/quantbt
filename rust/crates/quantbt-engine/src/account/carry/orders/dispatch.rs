@@ -13,6 +13,8 @@ impl CarrySessionV1 {
         self.guard_bar_controller_action(action)?;
         match action {
             OrderActionV1::ConfigureBarController(config) => self.configure_bar_controller(event, config)?,
+            OrderActionV1::ConfigureBarControllerV2 { config, audit_budget } =>
+                self.configure_bar_controller_v2(event, config, audit_budget)?,
             OrderActionV1::BarControllerOpen(open) => self.bar_controller_open(event, open)?,
             OrderActionV1::BarControllerRange(range) => self.bar_controller_range(event, range)?,
             OrderActionV1::ConfigureBusinessResponses(plan) => {

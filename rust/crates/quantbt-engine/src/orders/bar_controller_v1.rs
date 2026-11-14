@@ -10,6 +10,22 @@ pub const BAR_RANGE_DELAY_NS_V1: i64 = 1_000_000;
 pub const BAR_OPEN_DELAY_NS_V1: i64 = 2_000_000;
 pub const BAR_USD_V1: CurrencyId = CurrencyId(2);
 pub const BAR_AUDIT_LIMIT_V1: usize = 16_384;
+pub const BAR_AUDIT_MAXIMUM_V2: usize = 200_000;
+pub const BAR_AUDIT_CAPABILITY_V2: &str = "financial_ohlc_controller_audit_v2";
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct BarControllerAuditBudgetV2 {
+    pub maximum_rows: usize,
+}
+
+impl BarControllerAuditBudgetV2 {
+    pub fn validate(&self) -> FinancialResult<()> {
+        if self.maximum_rows == 0 || self.maximum_rows > BAR_AUDIT_MAXIMUM_V2 {
+            return Err(Error::InvalidInput("controller audit budget v2 requires 1..200000 rows"));
+        }
+        Ok(())
+    }
+}
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct BarControllerConfigV1 {
@@ -84,6 +100,7 @@ pub struct BarControllerSnapshotV1 {
     pub audit_available: bool,
     pub audit: Vec<BarControllerAuditV1>,
     pub audit_dropped: usize,
+    pub audit_budget: Option<BarControllerAuditBudgetV2>,
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]

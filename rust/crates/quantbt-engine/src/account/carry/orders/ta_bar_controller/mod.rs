@@ -40,6 +40,21 @@ impl CarrySessionV1 {
     pub(in crate::account::carry::orders) fn configure_bar_controller(
         &mut self, event: &CarryEventV1, config: &BarControllerConfigV1,
     ) -> FinancialResult<()> {
+        self.configure_bar_controller_with_budget(event, config, None)
+    }
+
+    pub(in crate::account::carry::orders) fn configure_bar_controller_v2(
+        &mut self, event: &CarryEventV1, config: &BarControllerConfigV1,
+        audit_budget: &BarControllerAuditBudgetV2,
+    ) -> FinancialResult<()> {
+        audit_budget.validate()?;
+        self.configure_bar_controller_with_budget(event, config, Some(audit_budget.clone()))
+    }
+
+    fn configure_bar_controller_with_budget(
+        &mut self, event: &CarryEventV1, config: &BarControllerConfigV1,
+        audit_budget: Option<BarControllerAuditBudgetV2>,
+    ) -> FinancialResult<()> {
         if self.bar_controller.is_some() || self.mode != FinancialAdmissionV1::ModelProposal
             || config.policy_id == 0 || config.command_id_base == 0 || config.budget_count <= 0
             || !event.fees.is_empty() || event.available_at != event.economic_at
@@ -83,11 +98,12 @@ impl CarrySessionV1 {
                 };
                 count.checked_add(rows).ok_or(FinancialErrorV1::Capacity)
             })?;
-            if required > BAR_AUDIT_LIMIT_V1 { return Err(FinancialErrorV1::Capacity); }
+            let limit = audit_budget.as_ref().map_or(BAR_AUDIT_LIMIT_V1, |budget| budget.maximum_rows);
+            if required > limit { return Err(FinancialErrorV1::Capacity); }
         }
         let state = BarControllerStateV1 { config: config.clone(), id_limit,
             next_id: config.command_id_base, bar: None, pending: None, levels: None,
-            exit_latched: false, audit: Vec::new(), audit_dropped: 0 };
+            exit_latched: false, audit: Vec::new(), audit_dropped: 0, audit_budget };
         for row in order.commands.values() {
             check_external(&state, &row.command)?;
         }
@@ -148,7 +164,8 @@ impl CarrySessionV1 {
             average_entry: position.average_entry, pending_order_id: state.pending.as_ref().map(|v| v.id),
             residual_exit_latched: state.exit_latched,
             audit_available: self.retention == FinancialRetentionV1::Audit,
-            audit: state.audit.clone(), audit_dropped: state.audit_dropped })
+            audit: state.audit.clone(), audit_dropped: state.audit_dropped,
+            audit_budget: state.audit_budget.clone() })
     }
 }
 

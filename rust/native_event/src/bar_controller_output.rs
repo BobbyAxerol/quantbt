@@ -4,7 +4,13 @@ use quantbt_engine::orders::bar_controller_v1::{BarControllerSnapshotV1, BarOrde
 
 pub(crate) fn report<'py>(py: Python<'py>, snapshot: &BarControllerSnapshotV1) -> PyResult<Bound<'py, PyDict>> {
     let out = PyDict::new(py);
-    out.set_item("schema_version", 1)?;
+    out.set_item("schema_version", if snapshot.audit_budget.is_some() { 2 } else { 1 })?;
+    if let Some(budget) = &snapshot.audit_budget {
+        let budget_record = PyDict::new(py);
+        budget_record.set_item("schema_version", 2)?;
+        budget_record.set_item("maximum_rows", budget.maximum_rows)?;
+        out.set_item("audit_budget", budget_record)?;
+    }
     out.set_item("product", snapshot.product)?;
     out.set_item("policy_id", snapshot.config.policy_id)?;
     out.set_item("account", snapshot.config.account.0)?;

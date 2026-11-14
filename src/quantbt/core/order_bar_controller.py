@@ -1,4 +1,4 @@
-"""Source-only Packet B modeled OHLC controller contract, not public support.
+"""Typed opt-in modeled OHLC controller contract; no default promotion.
 
 USD settlement of an ETHUSDT-reference index point is a research instrument,
 not an observed ETH/USD quote or a USD/USDT peg. This module creates immutable
@@ -8,6 +8,9 @@ generated identifiers, reservations and the one shared financial account.
 from __future__ import annotations
 
 from decimal import Decimal
+
+from .order_bar_audit import (BarControllerAuditBudgetV2, CAPABILITY as AUDIT_CAPABILITY,
+                             CONFIGURE as CONFIGURE_V2)
 
 from .carry import CarryBundle, CarryEvent
 from .order_execution import (
@@ -19,15 +22,17 @@ CAPABILITY = "financial_ohlc_controller_v1"
 CONFIGURE = "ta_bar_configure_v1"
 OPEN = "ta_bar_open_v1"
 RANGE = "ta_bar_range_v1"
-KINDS = frozenset((CONFIGURE, OPEN, RANGE))
+CONFIGURE_KINDS = frozenset((CONFIGURE, CONFIGURE_V2))
+KINDS = CONFIGURE_KINDS | frozenset((OPEN, RANGE))
 HOUR_NS = 3_600_000_000_000
 OPEN_DELAY_NS = 2_000_000
 RANGE_DELAY_NS = 1_000_000
 ACCOUNT, SYMBOL, INSTRUMENT, USD_CURRENCY = 0, 2, 1, 2
 PRICE_SEMANTICS = "MODELED_USD_SETTLED_ETHUSDT_REFERENCE_INDEX_POINT_NOT_OBSERVED_ETH_USD"
 
-__all__ = ["CAPABILITY", "CONFIGURE", "OPEN", "RANGE", "controller_event",
-           "configure_event", "open_event", "range_event", "validate_request"]
+__all__ = ["CAPABILITY", "AUDIT_CAPABILITY", "CONFIGURE", "CONFIGURE_V2", "CONFIGURE_KINDS",
+           "OPEN", "RANGE", "BarControllerAuditBudgetV2", "controller_event", "configure_event",
+           "open_event", "range_event", "validate_request", "required_capabilities"]
 
 
 def _count(value, name, minimum=0):
@@ -42,8 +47,10 @@ def _payload(kind, payload):
     for index, value in enumerate(payload):
         _integer(value, f"payload[{index}]", _I64_MIN, _I64_MAX)
     _count(payload[0], "controller_id", 1)
-    if kind == CONFIGURE:
-        _, account, symbol, instrument, budget, idbase = payload
+    if kind in CONFIGURE_KINDS:
+        _, account, symbol, instrument, budget, idbase = payload[:6]
+        if kind == CONFIGURE_V2:
+            BarControllerAuditBudgetV2(payload[6])
         if (account, symbol, instrument) != (ACCOUNT, SYMBOL, INSTRUMENT):
             raise ValueError("controller v1 fixes Packet B account=0, symbol=2, instrument=1")
         _count(budget, "budget_count", 1)
@@ -80,7 +87,7 @@ def _validate_event(event):
         _integer(getattr(event, name), name, _I64_MIN, _I64_MAX)
     if not event.economic_at <= event.available_at == event.received_at:
         raise ValueError("controller clocks require economic <= available == received")
-    if event.kind == CONFIGURE and event.economic_at != event.available_at:
+    if event.kind in CONFIGURE_KINDS and event.economic_at != event.available_at:
         raise ValueError("configure clocks require economic == available == received")
     for name in ("microstep", "revision"):
         _count(getattr(event, name), name)
@@ -91,7 +98,7 @@ def _validate_event(event):
     for name, literal in (("rate", "0"), ("reference", "0"), ("law", "per_period")):
         if type(getattr(event, name)) is not str or getattr(event, name) != literal:
             raise ValueError(f"unused controller {name} must be literal {literal!r}")
-    if event.kind != CONFIGURE:
+    if event.kind not in CONFIGURE_KINDS:
         delay = OPEN_DELAY_NS if event.kind == OPEN else RANGE_DELAY_NS
         if event.economic_at % HOUR_NS or event.available_at != event.economic_at + delay:
             raise ValueError("hourly UTC controller clocks require open +2ms / completed range +1ms")
@@ -119,8 +126,14 @@ def controller_event(kind, payload, *, event_id, source_id, source_sequence,
 
 
 def configure_event(*, controller_id, budget_count, idbase, account=ACCOUNT,
-                    symbol=SYMBOL, instrument=INSTRUMENT, **identity):
-    return controller_event(CONFIGURE, (controller_id, account, symbol, instrument, budget_count, idbase), **identity)
+                    symbol=SYMBOL, instrument=INSTRUMENT, audit_budget=None, **identity):
+    payload = (controller_id, account, symbol, instrument, budget_count, idbase)
+    if audit_budget is None:
+        return controller_event(CONFIGURE, payload, **identity)
+    if (type(audit_budget) is not BarControllerAuditBudgetV2
+            or type(audit_budget.schema_version) is not int or audit_budget.schema_version != 2):
+        raise TypeError("audit_budget must be exact BarControllerAuditBudgetV2 or None")
+    return controller_event(CONFIGURE_V2, payload + (audit_budget.maximum_rows,), **identity)
 
 
 def open_event(*, controller_id, bar_id, open_ticks, signal_side, dist_num, dist_den,
@@ -285,7 +298,7 @@ def validate_request(request) -> bool:
         raise ValueError("carry events exceed the declared bound")
     _integer(request.as_of, "as_of", _I64_MIN, _I64_MAX)
     orders = _binding(request)
-    if events[0].kind != CONFIGURE or sum(event.kind == CONFIGURE for event in events) != 1:
+    if events[0].kind not in CONFIGURE_KINDS or sum(event.kind in CONFIGURE_KINDS for event in events) != 1:
         raise ValueError("exactly one configure must precede all controller bars")
     config = events[0]
     if orders.started_at >= config.available_at:
@@ -330,3 +343,10 @@ def validate_request(request) -> bool:
                 raise ValueError("range must match its open identity, ticks and one-hour interval")
             pending = None
     return True
+
+
+def required_capabilities(request):
+    if not validate_request(request):
+        return ()
+    extended = any(event.kind == CONFIGURE_V2 for event in request.carry_bundle.events)
+    return (CAPABILITY, AUDIT_CAPABILITY) if extended else (CAPABILITY,)

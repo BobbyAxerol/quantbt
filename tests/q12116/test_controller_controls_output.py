@@ -90,7 +90,7 @@ def test_whole_public_result_roundtrip_keeps_every_field_buffer_and_history(tmp_
 
 def test_source_rosters_match_all_rust_dictionary_fields():
     source = (ROOT / "rust/native_event/src/bar_controller_output.rs").read_text()
-    assert set(re.findall(r'\bout\s*\.\s*set_item\s*\(\s*"([^"]+)"', source)) == set(output.CONTROLLER_FIELDS)
+    assert set(re.findall(r'\bout\s*\.\s*set_item\s*\(\s*"([^"]+)"', source)) == set(output.CONTROLLER_FIELDS) | {"audit_budget"}
     assert set(re.findall(r'\bvalue\s*\.\s*set_item\s*\(\s*"([^"]+)"', source)) == set(output.AUDIT_FIELDS)
     assert set(controller()) == set(output.CONTROLLER_FIELDS)
     assert set(controller()["audit"][0]) == set(output.AUDIT_FIELDS)

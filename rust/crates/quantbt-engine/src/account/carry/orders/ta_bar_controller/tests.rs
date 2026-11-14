@@ -5,6 +5,9 @@ use crate::orders::lifecycle_v1::ReportModeV1;
 use quantbt_domain::{ids::{AccountId, CurrencyId, InstrumentId}, quantity_contract::RoundingMode};
 use std::{collections::BTreeMap, sync::Arc};
 
+#[path = "budget_tests.rs"]
+mod budget_tests;
+
 const A: AccountId = AccountId(0);
 const I: InstrumentId = InstrumentId(0);
 const POLICY: u64 = 777;
@@ -33,7 +36,12 @@ fn session(events: Vec<CarryEventV1>, cash: i64, controller: bool) -> CarrySessi
     session_with_retention(events, cash, controller, FinancialRetentionV1::Audit)
 }
 
-fn session_with_retention(mut events: Vec<CarryEventV1>, cash: i64, controller: bool, retention: FinancialRetentionV1) -> CarrySessionV1 {
+fn session_with_retention(events: Vec<CarryEventV1>, cash: i64, controller: bool, retention: FinancialRetentionV1) -> CarrySessionV1 {
+    session_with_budget(events, cash, controller, retention, None)
+}
+
+fn session_with_budget(mut events: Vec<CarryEventV1>, cash: i64, controller: bool,
+    retention: FinancialRetentionV1, budget: Option<BarControllerAuditBudgetV2>) -> CarrySessionV1 {
     let price = |value| Some(FinancialPriceV1 { value, economic_at: 0, available_at: 0,
         revision: 1, maximum_age_ns: 10 * BAR_HOUR_NS_V1 });
     let frame = FinancialValuationFrameV1 { as_of: 0, reporting_currency: BAR_USD_V1,
@@ -57,8 +65,15 @@ fn session_with_retention(mut events: Vec<CarryEventV1>, cash: i64, controller: 
             minimum_quote_notional_count: 0, lower_price_ticks: Some(1), upper_price_ticks: None,
             maker_fees: vec![], taker_fees: vec![] }], risk: Some(Box::new(risk)) }));
     events.push(event(2, 0, 0, OrderActionV1::ConfigureRiskObservations(OrderRiskObservationSourceV1::CommittedCarryPricesV1)));
-    if controller { events.push(event(3, 1, 1, OrderActionV1::ConfigureBarController(BarControllerConfigV1 {
-        policy_id: POLICY, account: A, symbol: 2, instrument: I, budget_count: 10_000_000_000, command_id_base: 2_000_000 }))); }
+    if controller {
+        let config = BarControllerConfigV1 { policy_id: POLICY, account: A, symbol: 2, instrument: I,
+            budget_count: 10_000_000_000, command_id_base: 2_000_000 };
+        let action = match budget {
+            Some(audit_budget) => OrderActionV1::ConfigureBarControllerV2 { config, audit_budget },
+            None => OrderActionV1::ConfigureBarController(config),
+        };
+        events.push(event(3, 1, 1, action));
+    }
     let currency = NativeCurrencySpecV1 { quantum: quantum("0.00000001").unwrap(), rounding: RoundingMode::HalfEven, principal_limit: 0 };
     CarrySessionV1::new(FinancialReplayRequestV1 { version: 1,
         plan: Arc::new(FinancialPlanV1 { accounts: vec![A], currencies: vec![currency; 3],

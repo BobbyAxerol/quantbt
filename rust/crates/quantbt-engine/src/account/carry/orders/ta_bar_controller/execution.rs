@@ -244,7 +244,7 @@ impl CarrySessionV1 {
 
     fn preflight_bar_audit(&self, state: &BarControllerStateV1, rows: usize) -> FinancialResult<()> {
         if self.retention == FinancialRetentionV1::Audit
-            && state.audit.len().checked_add(rows).is_none_or(|n| n > BAR_AUDIT_LIMIT_V1) {
+            && state.audit.len().checked_add(rows).is_none_or(|n| n > state.audit_limit()) {
             return Err(FinancialErrorV1::Capacity);
         }
         Ok(())

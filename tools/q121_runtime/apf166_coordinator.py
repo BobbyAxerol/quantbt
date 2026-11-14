@@ -89,10 +89,10 @@ class JointCoordinator:
             raise ValueError("TA has one authority, never a Python policy plus native controller")
         native_ta = native_ta_request is not None
         if native_ta:
-            from quantbt.core.order_bar_controller import CONFIGURE, validate_request
+            from quantbt.core.order_bar_controller import CONFIGURE_KINDS, validate_request
             if not validate_request(native_ta_request):
                 raise ValueError("native TA request has no admitted controller")
-            config = next(e for e in native_ta_request.carry_bundle.events if e.kind == CONFIGURE)
+            config = next(e for e in native_ta_request.carry_bundle.events if e.kind in CONFIGURE_KINDS)
             if config.payload[4] != caps["ta_usd"] * 10**8:
                 raise ValueError("native controller and joint case TA cap differ")
             if config.payload[5] != 2 * STRIDE:

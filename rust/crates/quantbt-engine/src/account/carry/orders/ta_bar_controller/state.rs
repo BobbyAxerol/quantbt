@@ -37,4 +37,11 @@ pub(in crate::account::carry) struct BarControllerStateV1 {
     pub exit_latched: bool,
     pub audit: Vec<BarControllerAuditV1>,
     pub audit_dropped: usize,
+    pub audit_budget: Option<BarControllerAuditBudgetV2>,
+}
+
+impl BarControllerStateV1 {
+    pub fn audit_limit(&self) -> usize {
+        self.audit_budget.as_ref().map_or(BAR_AUDIT_LIMIT_V1, |budget| budget.maximum_rows)
+    }
 }

@@ -62,7 +62,8 @@ def run(name, context=None):
                         sample = resources(context)
                         scratch_peak = max(scratch_peak, sample["scratch_bytes"])
                         next_resource = now + 2
-                    if peak > 2 * 1024**3 or now - start >= timeout:
+                    rss_limit = getattr(context, "rss_limit", lambda _: 2 * 1024**3)(name)
+                    if peak > rss_limit or now - start >= timeout:
                         raise ValueError("CONTROLLER_NATIVE_TIME_OR_RSS_GUARD")
                     time.sleep(.15)
                 code = child.wait()

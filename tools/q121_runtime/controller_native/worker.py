@@ -43,7 +43,8 @@ def surface(context):
         extension = extensions[0]
         if q.digest(extension) != value["files"].get(str(extension.relative_to(context.roots[2]))):
             raise ValueError("loaded extension hash mismatch")
-        result = check_surface(native, core, core_origin=context.root / "src/quantbt/__init__.py")
+        result = check_surface(native, core, core_origin=context.root / "src/quantbt/__init__.py",
+                               audit_budget_v2=getattr(context, "audit_budget_v2", False))
     finally:
         sys.setprofile(None)
     if finance.denied or guard.denied or IO_DENIALS:
