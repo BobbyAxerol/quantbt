@@ -57,3 +57,11 @@ def test_inventory_includes_directory_overhead(tmp_path, monkeypatch):
     assert retained >= root.stat().st_blocks*512
     assert allocated == scratch.stat().st_blocks*512
     assert phase >= retained
+
+
+def test_final_metadata_cannot_recreate_scratch_after_cleanup():
+    prefix = ["python", "-B", "-m", "worker"]
+    assert not c.needs_scratch("source", prefix+["package-report", "final"])
+    assert not c.needs_scratch("metadata", prefix+["cleanup"])
+    assert c.needs_scratch("source", prefix+["pytest", "tests/fixture.py"])
+    assert c.needs_scratch("native", prefix+["run"])

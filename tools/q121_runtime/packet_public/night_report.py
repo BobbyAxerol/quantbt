@@ -72,7 +72,7 @@ def report(*, final=False):
     ledger = test_ledger()
     if ledger["currently_failed"] or q.digest(ROOT/WHEEL) != WHEEL_SHA256:
         raise ValueError("current tests/artifact reconciliation failed")
-    cleanup = read(HOME/"N09/cleanup.json") if final else dict(status="PENDING")
+    cleanup = read(HOME/"N09/cleanup-final.json") if final else dict(status="PENDING")
     if final and cleanup.get("status") != "PASS_HOST_CLEANUP":
         raise ValueError("final custody is not qualified")
     row = dict(schema="quantbt.packet_a.night_v2.closeout.v1", status="PARTIAL_WITH_NAMED_HOLDS",
@@ -109,7 +109,8 @@ def report(*, final=False):
             observed_strict_support="0/6_UNCHANGED", prior_seven_controls="RETAINED_ORIGINAL_SCOPE",
             G04_G09="UNCHANGED_NAMED_PRIOR_WITNESSES_NOT_RERUN",
             accepted_16_4_limits="UNCHANGED"))
-    save(HOME/"N09"/("closeout.json" if final else "before-cleanup-successor.json"), row)
+    name = "closeout-final.json" if final else "before-cleanup-successor.json"
+    save(HOME/"N09"/name, row)
     return row
 
 

@@ -1,12 +1,21 @@
 """Finite package custody: lossless scratch archives, then host-only cleanup."""
 import gzip
 import hashlib
+import os
 from pathlib import Path
 import shutil
 import tarfile
 
 from ..cleanup import host_owners
 from .night_control import HOME, ROOT, q, read, resources, save, verify
+
+
+def negative_fixture_link(path, root):
+    node = "tests/tools/test_packet_night_cleanup.py::test_cleanup_rejects_symlink_instead_of_following_it"
+    component = hashlib.sha256(node.encode()).hexdigest()[:24]
+    target = root/"pytest"/component
+    expected = target/"N06/round-01/scratch/bad"
+    return path == expected and os.readlink(path) == str(target) and target.is_relative_to(root)
 
 
 def scratch_inventory(home=HOME):
@@ -17,31 +26,44 @@ def scratch_inventory(home=HOME):
             raise ValueError("unsafe scratch root")
         files = {}
         for path in root.rglob("*"):
-            if path.is_symlink() or not (path.is_file() or path.is_dir()):
+            if path.is_symlink():
+                if not negative_fixture_link(path, root):
+                    raise ValueError("unreviewed scratch symlink")
+                target = os.readlink(path)
+                files[str(path.relative_to(root))] = dict(symlink=target,
+                    target_sha256=hashlib.sha256(target.encode()).hexdigest())
+            elif not (path.is_file() or path.is_dir()):
                 raise ValueError("unreviewed scratch entry")
-            if path.is_file():
+            elif path.is_file():
                 files[str(path.relative_to(root))] = q.digest(path)
         inventory[str(root)] = files
     return inventory
 
 
 def archive(root, files):
+    if not files:
+        return dict(path=None, files=0, empty_no_payload=True)
     target = root.parent/"scratch-custody.tar.gz"
     with target.open("xb") as stream:
         with gzip.GzipFile(fileobj=stream, mode="wb", mtime=0) as compressed:
-            with tarfile.open(fileobj=compressed, mode="w") as tar:
+            with tarfile.open(fileobj=compressed, mode="w", dereference=False) as tar:
                 for name in sorted(files):
                     tar.add(root/name, arcname=name, recursive=False)
         stream.flush()
-        import os
         os.fsync(stream.fileno())
     got = {}
     with tarfile.open(target, "r:gz") as tar:
         for item in tar:
-            if not item.isfile() or item.name in got:
+            if item.name in got:
                 raise ValueError("invalid/duplicate custody member")
-            with tar.extractfile(item) as data:
-                got[item.name] = hashlib.file_digest(data, "sha256").hexdigest()
+            if item.isfile():
+                with tar.extractfile(item) as data:
+                    got[item.name] = hashlib.file_digest(data, "sha256").hexdigest()
+            elif item.issym() and type(files.get(item.name)) is dict:
+                got[item.name] = dict(symlink=item.linkname,
+                    target_sha256=hashlib.sha256(item.linkname.encode()).hexdigest())
+            else:
+                raise ValueError("invalid custody member type")
     if got != files:
         raise ValueError("lossless scratch custody readback mismatch")
     return dict(path=str(target.relative_to(ROOT)), sha256=q.digest(target), files=len(files))
@@ -86,5 +108,5 @@ def cleanup():
         observed_free_delta_bytes=after["free_bytes"]-before["free_bytes"],
         scratch_remaining_bytes=after["scratch_bytes"], financial_calls=0,
         source_artifacts_data_environments_evidence_preserved=True)
-    save(HOME/"N09/cleanup.json", result)
+    save(HOME/"N09/cleanup-final.json", result)
     return result

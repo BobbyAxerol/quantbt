@@ -166,6 +166,10 @@ def native_admission():
     return dict(status="PASS_NATIVE_PREPARATION_ONLY", financial_calls=0)
 
 
+def needs_scratch(kind, argv):
+    return kind == "native" or argv[4:5] == ["pytest"]
+
+
 def command(stage, number, name, kind, argv):
     lane = round_path(stage, number)
     verify(lane)
@@ -191,7 +195,8 @@ def command(stage, number, name, kind, argv):
     out = lane/"commands"/name
     out.mkdir(parents=True, exist_ok=False)
     scratch = lane/"scratch"
-    scratch.mkdir(exist_ok=True)
+    if needs_scratch(kind, argv):
+        scratch.mkdir(exist_ok=True)
     save(out/"intent.json", dict(stage=stage, kind=kind, argv=argv,
         used_command_seconds=used, financial_calls_authorized=1 if kind=="native" else 0))
     env = dict(os.environ, PYTHONPATH=str(ROOT), PYTHONDONTWRITEBYTECODE="1", PYTHONNOUSERSITE="1",

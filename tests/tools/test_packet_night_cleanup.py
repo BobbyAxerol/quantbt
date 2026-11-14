@@ -1,4 +1,5 @@
 from pathlib import Path
+import hashlib
 import tarfile
 
 import pytest
@@ -33,3 +34,28 @@ def test_cleanup_requires_host_pid_view_before_custody_or_delete(monkeypatch):
     monkeypatch.setattr(Path, "read_text", lambda path: "sandbox\n")
     with pytest.raises(ValueError, match="host-only"):
         c.cleanup()
+
+
+def test_empty_scratch_generation_does_not_overwrite_previous_custody(tmp_path):
+    previous = tmp_path/"scratch-custody.tar.gz"
+    previous.write_bytes(b"protected earlier archive")
+    assert c.archive(tmp_path/"scratch", {}) == dict(path=None, files=0, empty_no_payload=True)
+    assert previous.read_bytes() == b"protected earlier archive"
+
+
+def test_registered_negative_symlink_is_archived_without_following_target(tmp_path, monkeypatch):
+    monkeypatch.setattr(c, "ROOT", tmp_path)
+    node = "tests/tools/test_packet_night_cleanup.py::test_cleanup_rejects_symlink_instead_of_following_it"
+    outer = tmp_path/"N06/round-06/scratch"
+    target = outer/"pytest"/hashlib.sha256(node.encode()).hexdigest()[:24]
+    link = target/"N06/round-01/scratch/bad"
+    link.parent.mkdir(parents=True)
+    link.symlink_to(target)
+    files = c.scratch_inventory(tmp_path)[str(outer)]
+    assert len(files) == 1 and files[str(link.relative_to(outer))]["symlink"] == str(target)
+    receipt = c.archive(outer, files)
+    with tarfile.open(tmp_path/receipt["path"], "r:gz") as tar:
+        item = tar.getmembers()[0]
+        assert item.issym() and item.linkname == str(target)
+    assert link.is_symlink() and target.is_dir()
+    link.unlink()
