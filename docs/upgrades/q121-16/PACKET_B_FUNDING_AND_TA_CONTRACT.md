@@ -38,7 +38,7 @@ Native carry/account code, not Python, owns all actual balances and postings.
 Input builders may supply declared amounts using the existing independent
 exact-quantum fixture equation; native execution must validate them separately.
 
-## Coordinator And TA Decisions Still Required
+## Coordinator And Approved TA Grid Variant
 
 Use distinct instrument/command/task IDs for TA and carry, deterministic
 priority, own actual-fill inventory and working/cancel-pending commitments.
@@ -52,10 +52,21 @@ terminal flatten. Its quantities/prices are not forced onto a grid, whereas
 the native financial owner uses integer lots/ticks. An existing absolute-price
 generic bracket therefore does not establish parity.
 
-**Pending owner choice:** opt-in research variant with explicit grid/rounding
-and measured quantization differences, or preserve lossless original-adapter
-requirement and hold execution until representability is proved. Do not choose
-a synthetic OHLC path, snap prices or convert currencies silently. There is
+**Owner choice approved (2026-11-14):** opt-in research grid variant, not exact
+same-economics or a default change. Profile `packet_b_ta_grid_v1` fixes .01 USD
+price ticks and .001 ETH lots. Entry lots floor the declared 100/200 USD
+notional cap (fees remain separate). Stop rounds toward actual entry; TP rounds
+away from entry. Long uses ceil for both levels, short floor for both. Errors
+are retained as exact rationals, less than one tick per level. Actual partial
+fill VWAP can remain rational; requested price/quantity is not a filled entry.
+Nonpositive, collapsed or unrepresentable levels reject; source OHLC off-grid
+reject rather than snap. No hidden source-price rounding or inferred peg.
+
+The completed-bar helper is an independent golden, not a callback that sees
+future high/low or supplies fill facts. Grid approval does not authorize a
+different synthetic OHLC path. The existing absolute-price bracket still does
+not implement actual-fill-relative native TA protection; source capability
+and shared-account timing must be resolved before native admission. There is
 no authority yet for a new native build or financial pilot in this continuation.
 
 Once that choice is recorded: finish source/expected traces for TA long/short,
