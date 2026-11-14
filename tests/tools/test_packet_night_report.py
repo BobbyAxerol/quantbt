@@ -42,6 +42,21 @@ def test_explicit_subtests_are_separate_from_unique_parent_calls(tmp_path):
     assert row["valid_distinct_pass"] == row["passed_call_attempts"] == row["subtest_call_records"] == 1
 
 
+def test_historical_subtest_marker_bug_stays_ambiguous_not_a_second_pass(tmp_path):
+    import hashlib
+    node = "tests/old.py::Cases::test_one"
+    fixture(tmp_path, "N06", "01", ((node, "passed"), (node, "passed")))
+    lane = tmp_path/"N06/round-01"
+    source = "class Cases(unittest.TestCase):\n def test_one(self):\n  with self.subTest(x=1): pass\n"
+    name = hashlib.sha256(b"tests/old.py").hexdigest()+".json"
+    (lane/"source").mkdir()
+    (lane/"source"/name).write_text(json.dumps(dict(utf8=source)))
+    (lane/"seal.json").write_text(json.dumps(dict(pins={"tests/old.py": hashlib.sha256(source.encode()).hexdigest()})))
+    row = r.test_ledger(tmp_path)
+    assert row["valid_distinct_pass"] == 1 and row["historical_ambiguous_unittest_records"] == 1
+    assert row["subtest_call_records"] == 0
+
+
 def test_all_fifteen_cold_codec_and_renderer_custody_rows_exist():
     rows = r.collect_sizes()
     assert len(rows["renderer"]) == len(rows["transport"]) == 15

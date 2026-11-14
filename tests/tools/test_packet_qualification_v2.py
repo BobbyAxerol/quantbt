@@ -15,6 +15,14 @@ def test_complete_source_domains_and_retained_forecast():
     assert row["forecast"]["total_bytes"] < row["forecast"]["allocation_bytes"]
 
 
+def test_actual_pytest_subtest_report_type_is_marked_not_the_parent():
+    from _pytest.subtests import SubtestReport
+    from _pytest.reports import TestReport
+    from tools.q121_runtime.packet_public.night_worker import is_subtest_report
+    assert is_subtest_report(SubtestReport.__new__(SubtestReport))
+    assert not is_subtest_report(TestReport.__new__(TestReport))
+
+
 def test_unqualified_source_cannot_produce_permission():
     with pytest.raises((ValueError, KeyError)):
         p.compose({})

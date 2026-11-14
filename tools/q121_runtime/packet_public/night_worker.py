@@ -10,6 +10,10 @@ from ..packet_a_source import NoNative, no_runtime_io, IO_DENIALS
 from .night_control import ROOT, save, verify
 
 
+def is_subtest_report(report):
+    return type(report).__name__ == "SubtestReport"
+
+
 def main():
     lane = Path(os.environ["Q121_NIGHT_LANE"])
     out = Path(os.environ["Q121_NIGHT_COMMAND"])
@@ -172,7 +176,7 @@ def main():
                 save(out/"collected.json", [item.nodeid for item in items])
             def pytest_runtest_logreport(self, report):
                 data = dict(nodeid=report.nodeid, when=report.when, outcome=report.outcome,
-                    seconds=report.duration, subtest=type(report).__name__ == "SubTestReport",
+                    seconds=report.duration, subtest=is_subtest_report(report),
                     longrepr=str(report.longrepr) if report.failed else None)
                 with (out/"nodes.jsonl").open("ab") as stream:
                     stream.write((json.dumps(data, sort_keys=True)+"\n").encode())
