@@ -7,6 +7,14 @@ The owner authorizes complete16.6--16.8under the
 This report is current work in progress, not a phase-complete receipt.
 Remote CI/release/publication remain outside this authorization.
 
+Latest [five actual 730D accounts](JOINT_FIVE_LONG_ACCOUNT_REPORT.md): all five
+complete capture/accounting/history/ownership PASS, 730 valid daily endpoints
+each. P0/Pcash5 are reused without execution; three remaining requests now
+complete. One original failed TA prefix and all costs remain separately. Host
+cleanup PASS preserves complete output and exact artifacts. Frozen paired
+economic inference and remaining visuals are next, not certified by finance.
+Read the newest linked receipts before the historical progress entries below.
+
 Latest[actual-control report](CONTROLLER_ACTUAL_CONTROLS_REPORT.md): all eleven
 frozen accounts nowPASS on the ingress-corrected exact wheel, with217source/
 cold nodes and complete ownership/accounting/retention/prefix checks. No

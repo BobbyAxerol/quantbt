@@ -49157,7 +49157,19 @@ full scope, oldFAIL/INCONCLUSIVE/evidence and actual financial requirements;
 CI/release/publication remain separate. Existing status below is the entry
 snapshot until new source/runtime/financial/visual evidence supersedes it.
 
-**Status:** PARTIAL_ELEVEN_CONTROLS_AND_FOUR_JOINT_PILOTS_PASS_LONG_REPLAY_PENDING.
+**Status:** PARTIAL_ELEVEN_CONTROLS_FOUR_PILOTS_AND_FIVE_LONG_ACCOUNTS_PASS_ECONOMICS_VISUALS_PENDING.
+Latest[five actual730D accounts](../docs/upgrades/q121-16/JOINT_FIVE_LONG_ACCOUNT_REPORT.md):
+5accepted/6attempts including retained failedTA prefix; P0/Pcash5 reused, only
+three missing/amended accounts execute. All5PASS independent money/positions/
+funding/fees/history/ownership,730validdaily endpoints each; invalid event NAVs
+stay unavailable and marked terminal inventory stays open. Source/native wheel
+unchanged during runtime, no optimizer/build/rerun. Full raw61--128MB/account
+losslessly encoded2.74--4.98MB; all histories/audit retained. Commands382.016177963s
+including failed/staging/cold costs, maximum ownedRSS1032024064B. Host151PIDs/
+4839pins cleanupPASS, combinedretained24993792B, observedfree+5980160B. New
+[cold economics admission](../docs/upgrades/q121-16/JOINT_ECONOMICS_COLD_ADMISSION.md)
+preserves frozen2023 paired inference; financePASS is not economic gain or full
+16.6closure. Reporting/visuals and16.7--16.8 remain required.
 Latest[actual long tranche and TA witness qualification](../docs/upgrades/q121-16/JOINT_LONG_TA_WITNESS_SOURCE_REPORT.md):
 P0/Pcash5 complete730D and accounting/history/ownershipPASS,730valid daily points
 each; do not rerun. Original Pnew5 FAIL_RETAINED at order4096 after4081
