@@ -1,0 +1,76 @@
+# Q121 Remaining Acceptance - Continuing Execution
+
+## Current Scope
+
+The owner authorizes complete16.6--16.8under the
+[continuing execution contract](COMPLETION_EXECUTION_CONTRACT.md).
+This report is current work in progress, not a phase-complete receipt.
+Remote CI/release/publication remain outside this authorization.
+
+## Concrete Progress
+
+- 215 current source/cold nodes PASS: measured-output capture, lossless captured
+ overflow custody, literal report/fee/position/posting joins, complete native/
+ public history, retention, actual-suffix prefix controls, getter alias negatives,
+ snapshot-copy immutability, default shared-codec regression and the six-counter
+ telemetry contract. This is not215native accounts or a whole-study certificate.
+- Architecture, fresh exact-wheel staging and zero-account handshake PASS for
+ the earlier qualified controller wheel. One B01public call then failed at FFI
+ ingress; complete error/intent retained. No account was constructed at that
+ boundary and no financial outcome is certified. Ten other controls not launched.
+- Independent review identified six missing oracle/custody checks before finance;
+ corrections and adversarial tests are included in the215-node qualification.
+- The narrow ingress correction admits only three typed controller source actions
+ and binds order/risk setup dependencies. Four admission/source harness tests and
+ fourteen Rust FFI tests PASS.683engine/dependent Rust tests are explicitly
+ reused, with source comparison proving no changes under `rust/crates/`.
+- A fresh offline default release wheel is now qualified by RECORD, origin,
+ twenty-capability surface and architecture. SHA256:
+ `c08dfe172fc6be3d0bebac4fa83b0cb3b4a4e32229f5fea236fe017afe0eea71`.
+ The failed B01 is not rerun under the old lane; an exact-artifact successor
+ admission must bind the new wheel and carry forward the failed attempt.
+
+The first two source failures are retained: missing pytest parent directory,
+then a test fixture mutating immutable metadata. The third source lane passes
+twelve small cold tests; the fourth supersedes it with the215-node scope above.
+Repeated nodes are regression calls, not additional distinct financial proofs.
+
+## Findings That Change Next Actions
+
+[Carry reuse audit](CARRY_REUSE_AUDIT.md): keep historical outcomes, but source/
+native changes and missing whole-study work lineage prevent current R06closure.
+One full Carry study is required only after final relevant native/telemetry
+qualification. Do not rerun unaffected P-TA/P-EXEC or manufacture old counters.
+
+[Mode1 source review](MODE1_SOURCE_REVIEW.md): the retained1.10656median ratio
+still exceeds the1.05gate. Funding preparation/calendar sealing are reachable
+hypotheses, not measured causes. The identity encoder is not on this path.
+
+The new telemetry module is an opt-in immutable evidence/lineage contract only.
+Authoritative producer wiring and complete physical-leaf coverage remain open;
+its unit tests do not prove actual-work measurement or close16.7.
+
+## Still Required
+
+11successful actual controls with no blind financial retry; full TA/carry
+coordinator on one account; lossless long audit and five730-day joint replays;
+economics and remaining visual/preset outputs. Then actual telemetry producers,
+Mode1diagnosis/qualification, full current Carry study and sustained resource
+tests; finally affected exact artifacts/installed consumers,310record/96WP
+coverage reconciliation, docs/privacy/cleanup/handoff. Full objective unchanged.
+
+## Evidence Roots
+
+-`.maturin/q121-16-6/attempt-001/completion-controls-01` through `-04`: source
+ tests, original FAILs, source copies, manifests, staging/surface and the B01error.
+-`.maturin/q121-16-6/attempt-001/controller-ingress-native-01`: new source seal,
+ four-node harness result, fourteen-node Rust result, explicit683-test source
+ reuse proof and fresh producer qualification.
+
+[Host cleanup](../../maintenance/Q121_COMPLETION_CONTROLS_AND_INGRESS_CLEANUP.md)
+has completed for the registered native producer and four source/control lanes.
+Exact wheels, errors, logs, JUnit, source snapshots and losslessly archived test
+packets remain. Current native qualification used 464.828883 command seconds;
+observed native scratch free-space recovery was 696397824 bytes. All five
+cleanup receipts PASS their declared custody scope. No financial/accounting
+failure is relabeled PASS because scratch was removed.

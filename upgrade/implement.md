@@ -49155,7 +49155,17 @@ full scope, oldFAIL/INCONCLUSIVE/evidence and actual financial requirements;
 CI/release/publication remain separate. Existing status below is the entry
 snapshot until new source/runtime/financial/visual evidence supersedes it.
 
-**Status:** PARTIAL_PACKET_B_FIXED_PROFILE_QUALIFIED_FULL_PROOF_HELD.
+**Status:** PARTIAL_INGRESS_REPAIRED_NATIVE_QUALIFIED_ACTUAL_CONTROLS_PENDING.
+Current[continuing execution report](../docs/upgrades/q121-16/COMPLETION_PROGRESS.md):
+215source/cold/telemetry-contract nodesPASS, architecture/fresh stage/zero-account
+handshakePASS. One B01public call failed in order ingress before account creation;
+full error and intent retained,0successful financial controls, ten unlaunched.
+The diagnosed narrow source-action/setup repair has4harness/14RustFFIPASS,
+683source-verified reused engine/dependent tests; fresh native wheel c08dfe17...
+eea71/RECORD/origin/20capability/architecture/host cleanupPASS. No account rerun.
+Actual controls/long audit/five joint replays and all
+remaining16.7--16.8requirements remain mandatory. Historical paragraphs below
+keep their then-current source-only dispositions, not new runtime authority.
 Latest[fixed-profile/custody qualification](../docs/upgrades/q121-16/PACKET_B_FIXED_PROFILE_REPORT.md)
 has53fixed-profilePASS, one retained synthetic-package ImportError and approved
 metadata recovery10PASS; prior802validPASS verified,865distinct currentPASS.

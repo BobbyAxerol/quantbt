@@ -182,7 +182,8 @@ def _encode(result, exception, capture_plan=None, *, proof_kind="synthetic_test"
     return payloads, specs, native_class, complete
 
 
-def write_packet(output, result, *, binding, provenance, exception=None, capture_plan=None, tree_codec=None):
+def write_packet(output, result, *, binding, provenance, exception=None, capture_plan=None, tree_codec=None,
+                 failure_custody=False):
     """Seal the writer intent before encoding, then full output before assertions.
 
     result is the public wrapper (native, metadata, observation_history), or None
@@ -198,7 +199,8 @@ def write_packet(output, result, *, binding, provenance, exception=None, capture
         os.fsync(parent)
     intent_raw = store.json_bytes(dict(schema=SCHEMA + ".intent", status="CAPTURE_INTENT",
                                       complete_output=False, reserve_bytes=RESERVE_BYTES))
-    capture_state = {} if tree_codec is not None else None
+    _need(type(failure_custody) is bool, "explicit failure custody boolean required")
+    capture_state = {} if tree_codec is not None or failure_custody else None
     try:
         _publish(output, INTENT, intent_raw)
         _need(isinstance(binding, Mapping) and isinstance(provenance, Mapping), "binding/provenance required")

@@ -1,12 +1,22 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
-14 November 2026, UTC. **PARTIAL_ACCEPTANCE / 16.5_SCOPED_COMPLETE / 16.6_FIXED_PROFILE_QUALIFIED_FULL_PROOF_HELD**.
+14 November 2026, UTC. **PARTIAL_ACCEPTANCE / 16.5_SCOPED_COMPLETE / 16.6_INGRESS_REPAIRED_NATIVE_QUALIFIED_ACTUAL_CONTROLS_PENDING**.
 This is the current-status reconciliation under existing Q121-16.5--16.8 and
 N01--N05, not a new phase, execution grant or replacement receipt. The unified
 [plan](../../../upgrade/implement.md#q121-night-package) remains authoritative.
 Historical reports retain their original bytes and time-specific dispositions.
 
 ## Current Packet B Source
+
+Current[continuing execution](COMPLETION_PROGRESS.md):215source/cold nodes,
+architecture/fresh staging/zero-account handshakePASS. One B01public call failed
+at the pre-account FFI controller-action guard; complete error retained, no
+financial result qualified, ten other controls not launched. Narrow ingress
+repair has4harness/14RustFFIPASS and683explicitly source-verified reused
+engine/dependent tests. New native wheel c08dfe17...eea71 now has offline build,
+RECORD/origin/20capability/architecture and host cleanupPASS; no account rerun.
+Historical static certificates below remain unchanged, not promoted by the
+prospective measured-output admission. Whole16.6--16.8stillopen; no CI/release.
 
 Latest[fixed-profile/custody qualification](PACKET_B_FIXED_PROFILE_REPORT.md):
 53fixed-profilePASS then one synthetic-package ImportError retained; approved

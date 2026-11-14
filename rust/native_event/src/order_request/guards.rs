@@ -2,11 +2,33 @@
 use super::{limits::Limits, parse::error};
 use pyo3::prelude::*;
 use quantbt_engine::account::{carry::*, native_currency::*, risk::RiskRequestV1};
+use quantbt_engine::orders::execution_v1::OrderActionV1;
 use std::collections::BTreeMap;
 
 pub(super) const SETUP_ID: u64 = 1 << 56;
 pub(super) const INTERNAL_SOURCE: u64 = 1 << 63;
 const ORDER_OPERATION_BASE: u64 = 1 << 61;
+
+fn controller_source(action: &CarryActionV1) -> bool {
+    matches!(action, CarryActionV1::Order(
+        OrderActionV1::ConfigureBarController(_)
+        | OrderActionV1::BarControllerOpen(_)
+        | OrderActionV1::BarControllerRange(_)))
+}
+
+fn permitted_source_action(action: &CarryActionV1) -> bool {
+    !matches!(action, CarryActionV1::Order(_)) || controller_source(action)
+}
+
+pub(super) fn bind_controller_setup(events: &mut [CarryEventV1], dependencies: &[u64]) {
+    for event in events.iter_mut().filter(|event| controller_source(&event.action)) {
+        for dependency in dependencies {
+            if !event.causes.contains(dependency) {
+                event.causes.push(*dependency);
+            }
+        }
+    }
+}
 
 fn external_event(value: u64) -> PyResult<()> {
     if value >= SETUP_ID {
@@ -104,7 +126,7 @@ pub(super) fn external_inputs(
         for event in &carry.events {
             external_event(event.event_id)?;
             external_source(event.source_id)?;
-            if event.source_id == 0 || matches!(&event.action, CarryActionV1::Order(_)) {
+            if event.source_id == 0 || !permitted_source_action(&event.action) {
                 return Err(error(
                     "existing carry must contain external carry/product actions only",
                 ));
@@ -127,6 +149,10 @@ pub(super) fn external_inputs(
     }
     Ok(())
 }
+
+#[cfg(test)]
+#[path = "guards_tests.rs"]
+mod tests;
 
 #[derive(PartialEq)]
 enum Input<'a> {

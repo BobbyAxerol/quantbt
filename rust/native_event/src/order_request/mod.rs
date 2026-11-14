@@ -361,6 +361,11 @@ pub(crate) fn merge(
     target.maximum_events = limits.maximum_events;
     target.max_events_per_timestamp = limits.max_events_per_timestamp;
     target.max_microstep = limits.max_microstep;
+    let mut controller_setup = vec![SETUP_ID];
+    if risk_observations.is_some() {
+        controller_setup.push(RISK_OBSERVATIONS_SETUP_ID);
+    }
+    guards::bind_controller_setup(&mut target.events, &controller_setup);
     target.events.extend(added);
     Ok(true)
 }
