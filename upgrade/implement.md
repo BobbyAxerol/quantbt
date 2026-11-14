@@ -49358,6 +49358,19 @@ Core/Rust/publisher/requests/economics unchanged; both failed calls retained.
 [Fixture-only successor](../docs/upgrades/q121-16/PACKET_B_OUTPUT_PROOF_FIXTURE_SUCCESSOR_PROPOSAL.md)
 needs separate approval, not automatic retry; no16.7/CI/release transition.
 
+**Journal / 2026-11-14 metadata fixture successor:**
+[registration](../docs/upgrades/q121-16/PACKET_B_OUTPUT_SUCCESSOR_REGISTRATION.md),
+[report](../docs/upgrades/q121-16/PACKET_B_OUTPUT_FIXTURE_SUCCESSOR_REPORT.md).
+2253pins;288PASS exactly reused through unchanged AST/helpers/source,231inherited,
+6freshPASS/1bundle-assertion fixtureFAIL (525distinct valid nodes, not accounts).
+Optional liquidity fails correctly in risk-observation bundle construction,
+which the test placed outside pytest.raises. No automatic retry; architecture/
+aggregate exportNOT_RUN, native/account/build0. Pure2.655665+cleanup0.464131+20s
+allowance=23.119796s; prior90.807845s retained/combined113.927641s. Deadline
+15:10:17UTC/120s not reset. Host166PIDs/2280pinsPASS, scratch0,4096allocatedB
+removed/observedfree delta0, retained790528B. Exact assertion recovery requested;
+complete count/history/error/report admission remainsHELD; no16.7 transition.
+
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 

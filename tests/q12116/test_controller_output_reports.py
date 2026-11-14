@@ -101,46 +101,53 @@ def test_metadata_matches_actual_static_order_adapter_on_authored_native(monkeyp
     assert actual.native.risk_summary is None
 
 
-def test_lowering_is_source_faithful_for_initial_risk_and_historical_funding():
+def test_lowering_retains_required_risk_and_fixed_funding_contract():
+    from quantbt.core.financial_transport import FinancialExecutionRequestV1
+
     envelope = build_request("paid_open")
     r = envelope.financial
-    no_initial = replace(envelope, financial=replace(r,
-        order_bundle=replace(r.order_bundle, initial_risk=None, risk_observation_plan=None)))
-    values = reports.metadata_values(no_initial)
+    with pytest.raises(TypeError, match="controller requires typed initial native gross risk"):
+        FinancialExecutionRequestV1(financial=replace(r,
+            order_bundle=replace(r.order_bundle, initial_risk=None, risk_observation_plan=None)))
+    values = reports.metadata_values(envelope)
     assert values["risk_schema"] is None
-    assert values["risk_execution_status"] == "NATIVE_FUNDS_ONLY_NO_MARGIN_PROXY"
-    row = replace(r.carry_bundle.events[0], kind="funding_entitlement", economic_at=0, available_at=1)
-    historical = deepcopy(envelope)
-    object.__setattr__(historical.financial, "carry_bundle", replace(r.carry_bundle,
-        events=(row,) + r.carry_bundle.events[1:]))
-    assert reports.metadata_values(historical)["funding_entitlement_policy"] == "historical_actual_lots_v1"
+    assert values["risk_execution_status"] == "COMMITTED_CARRY_PRICES_COMPLETION_ENVELOPE_V1"
+    assert values["funding_entitlement_policy"] == "declared_timely_snapshot_phase_v1"
 
 
 @pytest.mark.parametrize("branch", ("product", "risk", "orders", "carry", "observations"))
 def test_metadata_rejects_uncovered_request_branches(branch):
+    from quantbt.core.financial_transport import FinancialExecutionRequestV1
+
     envelope = build_request("paid_open")
     r = envelope.financial
     updates = {
-        "product": dict(product_bundle=object()), "risk": dict(risk_request=object()),
+        "product": dict(product_bundle=object()), "risk": dict(risk_request=r.order_bundle.initial_risk),
         "orders": dict(order_bundle=None), "carry": dict(carry_bundle=None),
         "observations": dict(observation_plan=None),
     }
-    changed = deepcopy(envelope)
-    for name, value in updates[branch].items():
-        object.__setattr__(changed.financial, name, value)
-    with pytest.raises(ValueError, match="metadata route"):
-        reports.metadata_values(changed)
+    if branch in {"product", "orders"}:
+        error, message = (ValueError, "does not support product-managed") if branch == "product" else (
+            TypeError, "requires the ordinary typed order bundle/profile")
+        with pytest.raises(error, match=message):
+            FinancialExecutionRequestV1(financial=replace(r, **updates[branch]))
+    else:
+        candidate = FinancialExecutionRequestV1(financial=replace(r, **updates[branch]))
+        candidate.validate_components()
+        with pytest.raises(ValueError, match="metadata route"):
+            reports.metadata_values(candidate)
 
 
 @pytest.mark.parametrize("branch", ("liquidity_bundle", "algorithm_bundle", "package_bundle",
                                     "business_response_plan", "recorded_reports"))
 def test_metadata_rejects_optional_order_report_branches(branch):
+    from quantbt.core.financial_transport import FinancialExecutionRequestV1
+
     envelope = build_request("paid_open")
-    changed = deepcopy(envelope)
-    object.__setattr__(changed.financial.order_bundle, branch,
-        (object(),) if branch == "recorded_reports" else object())
-    with pytest.raises(ValueError, match="optional order metadata"):
-        reports.metadata_values(changed)
+    r = envelope.financial
+    b = replace(r.order_bundle, **{branch: (object(),) if branch == "recorded_reports" else object()})
+    with pytest.raises(ValueError, match="controller cannot mix"):
+        FinancialExecutionRequestV1(financial=replace(r, order_bundle=b))
 
 
 def test_whole_financial_summary_keys_and_every_active_branch(monkeypatch):
@@ -302,5 +309,8 @@ def test_source_missing_or_symlink_invalidates(tmp_path):
     for relative in reports.SOURCE_PINS:
         destination = tmp_path / relative
         destination.parent.mkdir(parents=True, exist_ok=True)
-        destination.symlink_to(ROOT / relative)
+        target = tmp_path / "targets" / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes((ROOT / relative).read_bytes())
+        destination.symlink_to(target)
     assert set(reports.report_source_predicate(tmp_path)["changed"]) == set(reports.SOURCE_PINS)
