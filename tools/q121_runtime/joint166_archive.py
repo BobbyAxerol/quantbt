@@ -89,8 +89,8 @@ def _decode(raw, specs):
 
 
 class _Writer:
-    def __init__(self, root, limits):
-        self.root, self.limits, self.refs = root, limits, []
+    def __init__(self, root, limits, schema=SCHEMA):
+        self.root, self.limits, self.schema, self.refs = root, limits, schema, []
         self.raw_bytes, self.encoded_bytes = 0, 0
         self.active_array, self.array_count = None, 0
         self.store = store.BlobStore(root / "blobs", max_store_bytes=limits.max_encoded_bytes)
@@ -115,7 +115,7 @@ class _Writer:
         _need(encoded <= PACKET_CAP and self.encoded_bytes + encoded <= self.limits.max_encoded_bytes,
               "packet/aggregate encoded byte overflow")
         index = len(self.refs)
-        record = dict(schema=SCHEMA + ".segment", index=index, arrays=specs, payloads=refs,
+        record = dict(schema=self.schema + ".segment", index=index, arrays=specs, payloads=refs,
                       previous_sha256=None if index == 0 else self.refs[-1]["sha256"])
         raw = store.json_bytes(record)
         _need(len(raw) + len(header_raw) <= HEADER_CAP, "segment record/header overflow")
@@ -134,6 +134,7 @@ class _Writer:
         _need(type(value) is np.ndarray and not np.ma.isMaskedArray(value)
               and value.dtype.kind in "biuf" and not value.dtype.hasobject and value.ndim <= 8,
               "unmasked primitive array required")
+        _need(self.array_count < ARRAY_CAP*self.limits.max_segments, "array logical count budget")
         _need(value.nbytes <= self.limits.max_raw_bytes
               and all(d <= self.limits.max_raw_bytes for d in value.shape), "array shape/raw budget")
         _need(value.dtype.itemsize <= self.limits.chunk_bytes, "chunk smaller than scalar")
@@ -147,7 +148,7 @@ class _Writer:
             chunk = flat[start:start+step]
             raw = chunk.tobytes()
             digest.update(raw)
-            refs.append(self.segment(dict(schema=SCHEMA + ".array", offset=start, raw_sha256=store.digest(raw)), chunk))
+            refs.append(self.segment(dict(schema=self.schema + ".array", offset=start, raw_sha256=store.digest(raw)), chunk))
         result = {"$joint_array": dict(self.active_array, sha256=digest.hexdigest())}
         self.active_array = None
         return result
@@ -155,7 +156,8 @@ class _Writer:
 
 def _failure(root, writer, capture, error, exception):
     """Available segments stay durable even when a complete tree cannot fit."""
-    marker = dict(schema=SCHEMA + ".failure_intent", complete_output=False,
+    schema = writer.schema
+    marker = dict(schema=schema + ".failure_intent", complete_output=False,
         financial_qualification="UNCERTIFIED", custody_status="PARTIAL_CAPTURE_OWNER_REQUIRED",
         published_segment_count=len(writer.refs), error_type=type(error).__module__ + "." + type(error).__qualname__)
     _publish(root, FAILURE_INTENT, store.json_bytes(marker))
@@ -179,7 +181,7 @@ def _failure(root, writer, capture, error, exception):
         _need(len(raw) <= HEADER_CAP, "failure metadata overflow; original owner required")
         _publish(root, FAILURE, raw)
     except BaseException as custody_error:
-        minimal = dict(schema=SCHEMA + ".failure", complete_output=False,
+        minimal = dict(schema=schema + ".failure", complete_output=False,
             financial_qualification="UNCERTIFIED", custody_status="PARTIAL_CAPTURE_OWNER_REQUIRED",
             error_type=type(error).__module__ + "." + type(error).__qualname__,
             error_message_status="UNAVAILABLE_SERIALIZATION_ERROR_OWNER_REQUIRED",
@@ -188,6 +190,13 @@ def _failure(root, writer, capture, error, exception):
 
 
 def write_output(root, result, *, binding, provenance, exception=None, limits=Limits()):
+    """Persist the explicit legacy V1 archive; never auto-upgrade the schema."""
+    return _write_output(root, result, binding=binding, provenance=provenance,
+                         exception=exception, limits=limits, schema=SCHEMA, limits_type=Limits)
+
+
+def _write_output(root, result, *, binding, provenance, exception, limits, schema, limits_type,
+                  encode_tree=None):
     """Persist all outputs before caller assertions; no engine call or finance PASS.
 
     Caller separately seals the account intent before executing finance. A
@@ -195,18 +204,18 @@ def write_output(root, result, *, binding, provenance, exception=None, limits=Li
     Writer overflow raises after retaining its intent, published segments and
     failure receipt; the caller must keep the original owner until reconciliation.
     """
-    _need(type(limits) is Limits, "typed limits required")
+    _need(type(limits) is limits_type, "typed limits required")
     limits.validate()
     root = store.absolute(root)
     with store.directory(root.parent, create=True) as parent:
         os.mkdir(root.name, dir_fd=parent)
         os.fsync(parent)
-    writer, capture = _Writer(root, limits), None
+    writer, capture = _Writer(root, limits, schema), None
     try:
         _need(type(binding) is dict and type(provenance) is dict, "binding/provenance dictionaries required")
         _json_keys(binding)
         _json_keys(provenance)
-        intent = store.json_bytes(dict(schema=SCHEMA + ".intent", state="CAPTURE_INTENT",
+        intent = store.json_bytes(dict(schema=schema + ".intent", state="CAPTURE_INTENT",
             limits=asdict(limits), binding=binding, provenance=provenance, financial_qualification="NOT_PERFORMED"))
         _need(len(intent) <= HEADER_CAP, "bounded binding/intent required")
         sealed = store.json_object(intent)
@@ -220,8 +229,10 @@ def write_output(root, result, *, binding, provenance, exception=None, limits=Li
         validate_depth(tree)
         tree_raw = store.json_bytes(tree)
         complete = native is not None and not capture.errors
-        root_segment = writer.segment(tree)
-        manifest = dict(schema=SCHEMA, state="SEALED", binding=binding, provenance=provenance,
+        stored_tree = tree if encode_tree is None else encode_tree(writer, tree_raw)
+        root_raw = tree_raw if encode_tree is None else store.json_bytes(stored_tree)
+        root_segment = writer.segment(stored_tree)
+        manifest = dict(schema=schema, state="SEALED", binding=binding, provenance=provenance,
             native_class=native_class, limits=asdict(limits), segments=writer.refs, root_segment=root_segment,
             array_count=writer.array_count,
             raw_bytes=writer.raw_bytes, encoded_bytes=writer.encoded_bytes, capture_complete=complete,
@@ -229,9 +240,9 @@ def write_output(root, result, *, binding, provenance, exception=None, limits=Li
             intent_sha256=store.digest(intent))
         raw = store.json_bytes(manifest)
         sha = store.digest(raw)
-        commit = store.json_bytes(dict(schema=SCHEMA + ".commit", manifest_sha256=sha))
+        commit = store.json_bytes(dict(schema=schema + ".commit", manifest_sha256=sha))
         global_bytes = len(raw) + len(intent) + len(commit)
-        _need(global_bytes + len(tree_raw) + writer.refs[root_segment]["bytes"] <= HEADER_CAP,
+        _need(global_bytes + len(root_raw) + writer.refs[root_segment]["bytes"] <= HEADER_CAP,
               "global header/manifest/intent overflow")
         _need(writer.raw_bytes + global_bytes <= limits.max_raw_bytes
               and writer.encoded_bytes + global_bytes <= limits.max_encoded_bytes, "aggregate global byte overflow")
@@ -247,8 +258,9 @@ def write_output(root, result, *, binding, provenance, exception=None, limits=Li
 
 
 class _Reader:
-    def __init__(self, root, manifest, limits):
+    def __init__(self, root, manifest, limits, schema=SCHEMA):
         self.root, self.manifest, self.limits = root, manifest, limits
+        self.schema = schema
         self.raw_bytes, self.encoded_bytes, self.seen = 0, 0, set()
         self.blobs, self.array_ids = set(), set()
 
@@ -263,7 +275,7 @@ class _Reader:
         _need(len(raw) == ref["bytes"] and store.digest(raw) == ref["sha256"], "segment manifest hash/length")
         item = store.json_object(raw)
         _need(set(item) == {"schema", "index", "arrays", "payloads", "previous_sha256"}
-              and item["schema"] == SCHEMA + ".segment" and type(item["index"]) is int
+              and item["schema"] == self.schema + ".segment" and type(item["index"]) is int
               and item["index"] == index and item["previous_sha256"] ==
               (None if index == 0 else refs[index-1]["sha256"]), "segment chain/schema")
         specs, blobs = item["arrays"], item["payloads"]
@@ -315,7 +327,7 @@ class _Reader:
         for index in spec["segments"]:
             header, arrays, _ = self.segment(index)
             _need(set(header) == {"schema", "offset", "raw_sha256"}
-                  and header["schema"] == SCHEMA + ".array" and type(header["offset"]) is int
+                  and header["schema"] == self.schema + ".array" and type(header["offset"]) is int
                   and header["offset"] == offset and set(arrays) == {"native__chunk"}, "array segment continuity")
             chunk = arrays["native__chunk"]
             raw = chunk.tobytes()
@@ -330,6 +342,11 @@ class _Reader:
 
 
 def read_output(root, *, manifest_sha256):
+    """Read V1 only; opt-in storage dialects have their own explicit entry."""
+    return _read_output(root, manifest_sha256=manifest_sha256, schema=SCHEMA, limits_type=Limits)
+
+
+def _read_output(root, *, manifest_sha256, schema, limits_type, decode_tree=None):
     """Reconstruct all fields without native imports; no financial PASS implied."""
     root = store.absolute(root)
     _need(type(manifest_sha256) is str and re.fullmatch(r"[0-9a-f]{64}", manifest_sha256), "manifest pin required")
@@ -340,14 +357,14 @@ def read_output(root, *, manifest_sha256):
     manifest = store.json_object(raw)
     keys = {"schema", "state", "binding", "provenance", "native_class", "limits", "segments", "root_segment", "array_count",
             "raw_bytes", "encoded_bytes", "capture_complete", "complete_output", "financial_qualification", "intent_sha256"}
-    _need(set(manifest) == keys and manifest["schema"] == SCHEMA and manifest["state"] == "SEALED"
+    _need(set(manifest) == keys and manifest["schema"] == schema and manifest["state"] == "SEALED"
           and type(manifest["binding"]) is dict and manifest["financial_qualification"] == "NOT_PERFORMED",
           "manifest schema/state")
     _need((manifest["native_class"] is None or type(manifest["native_class"]) is str)
           and type(manifest["raw_bytes"]) is int and type(manifest["encoded_bytes"]) is int,
           "manifest native class/byte types")
-    _need(type(manifest["limits"]) is dict and set(manifest["limits"]) == set(asdict(Limits())), "limits schema")
-    limits = Limits(**manifest["limits"]).validate()
+    _need(type(manifest["limits"]) is dict and set(manifest["limits"]) == set(asdict(limits_type())), "limits schema")
+    limits = limits_type(**manifest["limits"]).validate()
     refs = manifest["segments"]
     _need(type(refs) is list and 0 < len(refs) <= limits.max_segments
           and type(manifest["root_segment"]) is int and manifest["root_segment"] == len(refs)-1
@@ -359,16 +376,18 @@ def read_output(root, *, manifest_sha256):
     intent_raw = store.read_file(root, INTENT, HEADER_CAP)
     _need(store.digest(intent_raw) == manifest["intent_sha256"], "intent hash mismatch")
     intent = store.json_object(intent_raw)
-    _need(intent_raw == store.json_bytes(dict(schema=SCHEMA + ".intent", state="CAPTURE_INTENT", limits=manifest["limits"],
+    _need(intent_raw == store.json_bytes(dict(schema=schema + ".intent", state="CAPTURE_INTENT", limits=manifest["limits"],
           binding=manifest["binding"], provenance=manifest["provenance"], financial_qualification="NOT_PERFORMED")), "intent binding")
     commit_raw = store.read_file(root, COMMIT, HEADER_CAP)
     _need(store.json_object(commit_raw) ==
-          dict(schema=SCHEMA + ".commit", manifest_sha256=manifest_sha256), "missing/mismatched COMMIT")
-    reader = _Reader(root, manifest, limits)
+          dict(schema=schema + ".commit", manifest_sha256=manifest_sha256), "missing/mismatched COMMIT")
+    reader = _Reader(root, manifest, limits, schema)
     tree, arrays, header_bytes = reader.segment(manifest["root_segment"])
     global_bytes = len(raw) + len(intent_raw) + len(commit_raw)
     _need(not arrays and global_bytes + header_bytes + refs[manifest["root_segment"]]["bytes"] <= HEADER_CAP,
           "global header/manifest/intent cap")
+    if decode_tree is not None:
+        tree = decode_tree(reader, tree)
     if manifest["provenance"]["kind"] == "actual_native":
         _need(type(tree.get("native")) is dict and set(tree["native"]) == {"$object"},
               "actual native object tree required")

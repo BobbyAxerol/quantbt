@@ -49158,6 +49158,25 @@ CI/release/publication remain separate. Existing status below is the entry
 snapshot until new source/runtime/financial/visual evidence supersedes it.
 
 **Status:** PARTIAL_ELEVEN_CONTROLS_AND_FOUR_JOINT_PILOTS_PASS_LONG_REPLAY_PENDING.
+Latest[long archiveV2 source qualification](../docs/upgrades/q121-16/JOINT_LONG_ARCHIVE_V2_SOURCE_REPORT.md):
+128distinct valid nodes (14fresh/114source-verified reuse), architecture and six
+host cleanupsPASS;0new native/account/optimizer/build. Lossless metadata chunks
+close the known root-header blocker; explicit decoded ceiling512MiB is NOT long
+output/RSS admission. Both histories/full audit stay, V1/defaults/packet caps stay.
+Logical-array writer admission now matches declared reader max_segments; the
+parent's over-strict source04guard was removed and recertified, not calledPASS
+compatibility. All FAILs/superseded cohorts retained. Tightened source uppers
+P0/Pcash/Pnew:72273/72282/122568snapshots and650457/722820/1348248cells fit existing
+observationV2, conditional on shared4096orders; no Rust budget/build change.
+Guarded commands100.641609844s/peak350773248B; lossless fixture custody18.500015399s.
+Final host150PIDs/3394pins, retained23592960B/24MiB, empty scratch24576B. Five long
+accounts remain NOT_RUN pending whole-queue/output/RSS/order completion admission.
+**Prospective continuation / 2026-11-14 21:41UTC:** implement/test the
+[opt-in archiveV2 source contract](../docs/upgrades/q121-16/JOINT_LONG_ARCHIVE_V2_SOURCE_CONTRACT.md)
+under full in-scope auto-approval. PreserveV1/defaults, every field and packet
+cap; lossless metadata chunks and separate finite decoded aggregate are not
+native observation/RSS/accounting or five-account finance admission. No native,
+account, optimizer, build, network, CI or release in this source/cold lane.
 Latest[five frozen long inputs](../docs/upgrades/q121-16/JOINT_LONG_INPUT_CAPACITY_REPORT.md):
 all five unchanged730-day request identities/censuses PASS,27fresh source nodes,
 architecture and four host cleanupsPASS;0native/accounts/optimizer proposals.

@@ -8,14 +8,23 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Current Packet B Source
 
+Latest [archive V2 source qualification](JOINT_LONG_ARCHIVE_V2_SOURCE_REPORT.md):
+128 current nodes (14fresh/114verified reuse), architecture and host cleanupPASS;
+known root-header blocker closed losslessly,0new finance/build. Tightened emitter
+uppers fit current native observationV2; no larger Rust budget is needed on that
+evidence. Whole-output/RSS/runtime and shared4096-order completion admission
+still precede the five730-day accounts. Storage ceilings are not financePASS;
+both histories/full audit and all original FAILs/results remain.
+
 Latest [joint pilots](JOINT_FOUR_PILOT_REPORT.md): four actual invocations,
 zero account reruns, full accounting/history/public-native parity and ownership
 PASS. Eleven prior controls remain qualified. The [five long input requests](
 JOINT_LONG_INPUT_CAPACITY_REPORT.md) now have frozen identities/censuses,
 27fresh source tests, architecture and host cleanupPASS, but zero long accounts.
 All five730-day replays, economics and remaining visuals are mandatory. Current
-storage has a source-proven root-header blocker; emitter/output/RSS admission
-must close first without dropping requested fields.16.7actual-work/performance/
+storage's source-proven root-header blocker is resolved by the successor above;
+whole-output/RSS/runtime admission must close without dropping requested fields.
+16.7actual-work/performance/
 Carry and16.8final-source/artifact handoff remain open; no CI/release approval.
 The entries below retain their original scoped/time-specific evidence; they
 do not supersede this current summary or count as fresh qualification.
