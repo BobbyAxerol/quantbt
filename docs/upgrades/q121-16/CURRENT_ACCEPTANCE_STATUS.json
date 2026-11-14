@@ -1,7 +1,27 @@
 {
   "schema": "quantbt.phase_report.v1_3",
   "phase_id": "Q121-16",
-  "status": "PARTIAL_ACCEPTANCE_PACKET_B_HELPER_SCOPE_QUALIFIED_FULL_ENVELOPE_HELD",
+  "status": "PARTIAL_ACCEPTANCE_PACKET_B_ERROR_ROUTES_MAPPED_FULL_PROOF_HELD",
+  "packet_b_error_route_review": {
+    "report": "docs/upgrades/q121-16/PACKET_B_ERROR_ROUTE_RECONCILIATION.md",
+    "facts": "docs/upgrades/q121-16/packet_b_error_route_reconciliation.json",
+    "next_proposal": "docs/upgrades/q121-16/PACKET_B_FIXED_PROFILE_OUTPUT_ADMISSION.md",
+    "status": "STATIC_MAPPING_COMPLETE_EXECUTABLE_PROOF_HELD",
+    "mapped_sites": 47,
+    "fixed_input_branch_exclusions": 15,
+    "active_rust_validation_sites": 22,
+    "post_success_python_observation_sites": 10,
+    "case_ids": 11,
+    "distinct_request_hashes": 10,
+    "new_runtime_test_nodes": 0,
+    "prior_current_valid_passed_nodes": 802,
+    "financial_accounts": 0,
+    "complete_output_bound": false,
+    "native_execution_authorized": false,
+    "implementation_proposal_approved": false,
+    "new_scratch_paths": [],
+    "whole_phase_closed": false
+  },
   "packet_b_helper_scope": {
     "report": "docs/upgrades/q121-16/PACKET_B_HELPER_SCOPE_REPORT.md",
     "facts": "docs/upgrades/q121-16/packet_b_helper_scope_result.json",

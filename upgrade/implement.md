@@ -49147,7 +49147,17 @@ historical receipts and unrelated owner hunk; no merge, tag, release or publish.
 <a id="q121-16-6"></a>
 #### Phase Q121-16.6 - APF Real Archives, Marginal Economics And Researcher Output Acceptance
 
-**Status:** PARTIAL_PACKET_B_HELPER_SCOPE_QUALIFIED_FULL_ENVELOPE_HELD.
+**Status:** PARTIAL_PACKET_B_ERROR_ROUTES_MAPPED_FULL_PROOF_HELD.
+Latest[fixed-request static review](../docs/upgrades/q121-16/PACKET_B_ERROR_ROUTE_RECONCILIATION.md)
+maps all47held sites once:15fixed-input branch exclusions,22active Rust
+validation sites,10post-success Python observation sites. These are review
+dispositions, not a new executable certificate or account result. All11have
+initial risk and requested observations, including score/compact. B10/B11share
+the intended prefix hash:11case IDs/10hashes, never account-call deduplication.
+Existing802validPASS unchanged,0new tests/accounts/builds/scratch. Remaining
+fixed-profile argument/adapter/whole-packet proof is scoped in the
+[new source-only proposal](../docs/upgrades/q121-16/PACKET_B_FIXED_PROFILE_OUTPUT_ADMISSION.md),
+not yet implementation-approved; no expired grant reset or native/16.7authority.
 Latest[helper-scope successor](../docs/upgrades/q121-16/PACKET_B_HELPER_SCOPE_REPORT.md)
 has30freshPASS+772verified reused=802current distinct validPASS; narrow checker
 false positive closed.17/17payload-field sitesCLOSED, supported11request error
@@ -49542,6 +49552,23 @@ data/envs and owner hunk kept. Broader lowering/transport/getter/attachment
 holds and47unproved ingress sites remain explicit; no native readiness, new
 finance/build/16.7/CI/release or full16.6closure. Next admission must reconcile
 those existing holds against exact requests before separately approved native.
+
+**Journal / 2026-11-14 Packet B fixed-request route reconciliation:**
+First read17:15:17UTC; baseline6ba85c6. Owner approved review of47held sites
+against11sealed requests and preparation of remaining proof/output admission,
+source/cold only. Exact saved manifest/certificate hashes and16reviewed source
+hashes are recorded in the linked47row machine matrix. All47mapped without
+dropping a site:15branch exclusions/22active Rust/10Python post-success. The
+review preserves initial-risk and requested-history requirements, binding fees
+versus empty versioned fee profiles, distinct account IDs with shared prefix
+hashes, and separate ingress/batch/post-adaptation error ownership. No checker,
+test, Rust/public source, wheel or request changed;0new runtime tests/accounts,
+no scratch/deletion. Existing802PASS/oldFAILs and owner hunk retained. Full
+output/native readiness and whole16.6remainHELD. Proposed S1--S5source/cold
+completion is one package, not five phases or47new accounts; new60m/600command
+seconds and retained forecast require approval. Actual native controls remain
+separate admission after every required source/output gatePASS. Long joint
+replays/audit capacity/visuals remain distinct; no16.7/CI/release activation.
 
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
