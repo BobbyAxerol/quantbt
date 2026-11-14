@@ -1,12 +1,26 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
-14 November 2026, UTC. **PARTIAL_ACCEPTANCE / 16.5_SCOPED_COMPLETE / 16.6_OUTPUT_PROOF_BUNDLE_ASSERTION_HELD**.
+14 November 2026, UTC. **PARTIAL_ACCEPTANCE / 16.5_SCOPED_COMPLETE / 16.6_COLD_QUALIFICATION_PASS_OUTPUT_BOUNDS_HELD**.
 This is the current-status reconciliation under existing Q121-16.5--16.8 and
 N01--N05, not a new phase, execution grant or replacement receipt. The unified
 [plan](../../../upgrade/implement.md#q121-night-package) remains authoritative.
 Historical reports retain their original bytes and time-specific dispositions.
 
 ## Current Packet B Source
+
+Current [two-fixture/typed recovery](PACKET_B_OUTPUT_RECOVERY_REPORT.md):
+38freshPASS/525verified reusedPASS=563distinct valid nodes, including332output
+proof nodes and231earlier controls. Three changed-function historicalPASS were
+explicitly invalidated/rerun, four historicalFAIL calls retained. Exact method
+AST proof is not an installed endpoint proof. Aggregate full-field11request
+declarations, authored financial packet/JSON, architecture and host cleanupPASS.
+All11capacity-only wire declarations REJECT_OUTPUT_BOUND; B01header6093331B
+exceeds262144B, mainly history/issues. This is not observed native overflow or
+a proved impossible control. Complete count/history/error/public-output bounds
+remainHELD; actual-native wrapper/pilot not ready. Authored financial3328B/public
+6834B and literal-money witnessPASS, checkpoint historycomplete=False. Host
+167PIDs/1532pins/0busy, scratch0, source/wheel/evidence unchanged.0native/account/
+build, no16.7/CI/release. Cumulative current grant32.817860/120s, no reset.
 
 Subsequent approved [metadata fixture successor](PACKET_B_OUTPUT_FIXTURE_SUCCESSOR_REPORT.md):
 6freshPASS/1bundle-assertion fixtureFAIL,288PASS explicitly reused plus231inherited

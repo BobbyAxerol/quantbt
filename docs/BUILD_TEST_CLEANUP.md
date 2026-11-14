@@ -1,5 +1,18 @@
 # Build And Test Cleanup
 
+Latest Q121-16.6 output-proof recovery:
+[report](upgrades/q121-16/PACKET_B_OUTPUT_RECOVERY_REPORT.md),
+[facts](upgrades/q121-16/packet_b_output_recovery_result.json).
+38fresh/525verified reused=563distinct validPASS;3invalidated historicalPASS
+explicitly rerun,4FAIL calls retained. Full declaration/authored packet export
+and architecturePASS; normal/error/history output admission remainsHELD.
+Final host167PIDs/1532pins/0busyPASS, scratch0;77synthetic files/12internal
+symlinks removed without following, allocated3727360B/observedfree+3710976B.
+Combined02--04retained2744320B/8MiB, free10763038720B at receipt. Earlier03
+cleanup175PIDs/1423pinsPASS, empty4096B directory removed/free delta0.
+Source/wheel/artifacts/old and new evidence/cache/envs/data preserved;
+0native/account/build and no16.7/CI/release. Grant32.817860/120s cumulative.
+
 Latest Q121-16.6 metadata fixture successor:
 [report](upgrades/q121-16/PACKET_B_OUTPUT_FIXTURE_SUCCESSOR_REPORT.md),
 [facts](upgrades/q121-16/packet_b_output_fixture_successor_result.json).

@@ -141,14 +141,17 @@ def test_metadata_rejects_uncovered_request_branches(branch):
 @pytest.mark.parametrize("branch", ("liquidity_bundle", "algorithm_bundle", "package_bundle",
                                     "business_response_plan", "recorded_reports"))
 def test_metadata_rejects_optional_order_report_branches(branch):
+    from quantbt.core.order_business import OrderBusinessResponsePlan
     from quantbt.core.financial_transport import FinancialExecutionRequestV1
 
     envelope = build_request("paid_open")
     r = envelope.financial
     message = "controller cannot mix" if branch == "business_response_plan" else (
         "order-risk observations v1 require ordinary modeled orders")
+    value = OrderBusinessResponsePlan(responses=()) if branch == "business_response_plan" else (
+        (object(),) if branch == "recorded_reports" else object())
     with pytest.raises(ValueError, match=message):
-        b = replace(r.order_bundle, **{branch: (object(),) if branch == "recorded_reports" else object()})
+        b = replace(r.order_bundle, **{branch: value})
         FinancialExecutionRequestV1(financial=replace(r, order_bundle=b))
 
 

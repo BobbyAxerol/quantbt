@@ -49147,7 +49147,7 @@ historical receipts and unrelated owner hunk; no merge, tag, release or publish.
 <a id="q121-16-6"></a>
 #### Phase Q121-16.6 - APF Real Archives, Marginal Economics And Researcher Output Acceptance
 
-**Status:** PARTIAL_PACKET_B_OUTPUT_PROOF_BUNDLE_ASSERTION_FIXTURE_HELD.
+**Status:** PARTIAL_PACKET_B_COLD_QUALIFICATION_PASS_SOURCE_OUTPUT_BOUNDS_HELD.
 Historical N03fourannual panels/eightplot requests remain qualified. Owner
 approved the remaining shared-capital/APF, numeraire and presets; the additive
 read-only joint-account comparison/report source now has98current parentPASS,
@@ -49163,6 +49163,11 @@ Subsequent output-proof source lane has288newPASS/1metadata-fixtureFAIL;
 prior231PASS verified unchanged, no automatic repair. Architecture/aggregate
 exportNOT_RUN, host cleanupPASS/scratch0. See
 [current output-proof report](../docs/upgrades/q121-16/PACKET_B_OUTPUT_PROOF_REPORT.md).
+Approved two-fixture/typed recovery now closes those fixtures:38fresh+525verified
+reused=563distinct validPASS, aggregate exports/architecture/host cleanupPASS.
+All11capacity-only wire declarations REJECT; source-completion/error bounds
+remainHELD, not observed native overflow. Actual accounts still not ready. See
+[current recovery report](../docs/upgrades/q121-16/PACKET_B_OUTPUT_RECOVERY_REPORT.md).
 Subsequent F0/F1FXreference and74input-source parentsPASS with explicit gaps;
 48native schedule projections extracted, source-only funding inputs qualified.
 See [current Packet B report](../docs/upgrades/q121-16/PACKET_B_SOURCE_REPORT.md),
@@ -49370,6 +49375,28 @@ allowance=23.119796s; prior90.807845s retained/combined113.927641s. Deadline
 15:10:17UTC/120s not reset. Host166PIDs/2280pinsPASS, scratch0,4096allocatedB
 removed/observedfree delta0, retained790528B. Exact assertion recovery requested;
 complete count/history/error/report admission remainsHELD; no16.7 transition.
+
+**Journal / 2026-11-14 approved two-fixture and typed recovery:**
+[registration](../docs/upgrades/q121-16/PACKET_B_OUTPUT_RECOVERY_REGISTRATION.md),
+[typed successor](../docs/upgrades/q121-16/PACKET_B_TYPED_FIXTURE_REGISTRATION.md),
+[report](../docs/upgrades/q121-16/PACKET_B_OUTPUT_RECOVERY_REPORT.md),
+[facts](../docs/upgrades/q121-16/packet_b_output_recovery_result.json).
+Intermediate03retains3PASS/1wrong-type business fixtureFAIL; owner approved a
+typed empty plan. Its3PASS invalidated/rerun explicitly. Final04seal1397pins,
+38freshPASS/8report nodes deselected plus525verified reused=563valid distinct,
+332output-proof+231earlier controls;570historical calls include3invalidatedPASS
+and4retainedFAIL. Exact pinned full_report AST checked, not installed endpoint.
+All11full-field declarations/authored packet exported; B01declared163arrays,
+1061479B array/6093331B header, all11REJECT_OUTPUT_BOUND. Capacity-only duplicated
+history/issues dominate; no actual-native overflow claimed. Authored financial
+3328B/public6834B/literalNAV20019.96PASS, historycomplete=False. Source-derived
+completion/count/error bounds remainHELD; native wrapper/pilot still not ready.
+ArchitecturePASS,0native/import/account/build/render/HTTP. Same grant closes
+22:10:17Vietnam,32.817860/120s cumulative (20s metadata once), prior90.807845s
+retained/all-round123.625704s; peakRSS128548864B.04host167PIDs/1532pinsPASS,
+scratch0,3727360allocatedB removed/observedfree+3710976B, combined02--04retained
+2744320B/8MiB; all hashes unchanged.03cleanup175PIDs/1423pinsPASS kept. No16.7/
+CI/release; next exact source-bound derivation needs separate approval.
 
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
