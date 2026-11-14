@@ -1,6 +1,6 @@
 # Packet B Controller Native Qualification Proposal
 
-**AWAITING_OWNER_APPROVAL.** Q121-16.6 only; not financial pilot authority.
+**OWNER_APPROVED_EXECUTION / 2026-11-14.** Q121-16.6 only; not financial pilot authority.
 Entry evidence: [source report](PACKET_B_CONTROLLER_SOURCE_REPORT.md), linked
 guide/contracts and final source pins. Old native wheel is historical only.
 
@@ -37,3 +37,15 @@ Exit requires actual Rust tests, exact artifact/handshake, default compatibility
 and cleanup PASS, with remaining uncertainty explicit. Controller full-audit
 long-horizon bounds remain HELD; this package neither raises their cap nor runs
 the five accounts. Tiny runtime controls and rendering are separately admitted.
+
+## Execution Registration
+
+First read 2026-11-14 13:08:19 UTC (20:08:19 Vietnam); hard stop 13:53:19 UTC
+(20:53:19 Vietnam), with 60 seconds reserved for safe exit. No reset on failure.
+One new lane `.maturin/q121-16-6/attempt-001/controller-native-01`; wheel output
+is its `wheels` child. Only its `scratch/{cargo,ffi-tests,import,pytest}` children
+are disposable. Preserve source, grant/seal, command logs/JUnit, errors, candidate
+wheel and all prior evidence. Host PID/FD/maps checks precede any deletion.
+Opening free bytes 10,751,717,376; free inodes 6,185,193. A 30-second metadata
+allowance is conservatively charged; monitored commands and cleanup add actual
+wall debit. Source sidecar writes only the surface verifier/tests, no execution.

@@ -49147,12 +49147,13 @@ historical receipts and unrelated owner hunk; no merge, tag, release or publish.
 <a id="q121-16-6"></a>
 #### Phase Q121-16.6 - APF Real Archives, Marginal Economics And Researcher Output Acceptance
 
-**Status:** PARTIAL_PACKET_B_CONTROLLER_SOURCE_COLD_PASS_NATIVE_HELD.
+**Status:** PARTIAL_PACKET_B_NATIVE_TESTS_BUILD_PASS_SURFACE_HELD.
 Historical N03fourannual panels/eightplot requests remain qualified. Owner
 approved the remaining shared-capital/APF, numeraire and presets; the additive
 read-only joint-account comparison/report source now has98current parentPASS,
 architecture/source review/host cleanupPASS. Controller/transport/coordinator
-source now has322cold Python parents/architecturePASS; native compile/TA parity,
+source has322cold Python parents/architecturePASS. Separate native execution
+now has694RustPASS and one wheel/RECORD/stagingPASS, but surface harnessFAIL;
 actual USDfunding, five joint accounts and remaining visuals stayHELD.
 Subsequent F0/F1FXreference and74input-source parentsPASS with explicit gaps;
 48native schedule projections extracted, source-only funding inputs qualified.
@@ -49257,6 +49258,21 @@ scratch0, retained7061504B. Retained views plan58figures/174exports, not rendere
 Full requested long audit exceeds16384forecast-row cap and remainsHELD; do not
 drop audit or raise limits implicitly. [Native qualification proposal](../docs/upgrades/q121-16/PACKET_B_CONTROLLER_NATIVE_ADMISSION.md)
 requires separate approval; no five accounts/16.7/CI/release authority.
+
+**Journal / 2026-11-14 approved native qualification:**
+[report](../docs/upgrades/q121-16/PACKET_B_CONTROLLER_NATIVE_REPORT.md) and
+[facts](../docs/upgrades/q121-16/packet_b_controller_native_result.json) record
+181harness parentsPASS;601engine/82dependents/11FFI freshPASS including all9new
+controller witnesses. One release-default wheel2470653B, SHA256
+6516330464a11e4921e35fd6136f9b6656b37dabcfd2a6404f70bf700d301cd0;
+RECORD/stagingPASS. Surface stops during core dependency bootstrap because my
+new harness installs its ctypes.dlopen ban too early; FAIL retained, no fix/
+retry, architectureNOT_RUN. Loaded origin/20capabilities/classes remainHELD.
+Two nonfatal controller visibility warnings remain explicit; no source change.
+Charged505.525212/1800s, maxRSS1313779712B/maxscratch2573615104B. Host cleanup
+164PIDs/1967pins/0busy, scratch0, observedfree+2570924032B; wheel/FAILs retained.
+[Narrow bootstrap successor](../docs/upgrades/q121-16/PACKET_B_CONTROLLER_BOOTSTRAP_SUCCESSOR_PROPOSAL.md)
+requires approval; reuse completed tests/build, no Python finance or16.7.
 
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure

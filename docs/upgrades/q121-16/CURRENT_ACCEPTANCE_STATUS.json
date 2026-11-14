@@ -1,8 +1,26 @@
 {
   "schema": "quantbt.phase_report.v1_3",
   "phase_id": "Q121-16",
-  "status": "PARTIAL_ACCEPTANCE_PACKET_B_CONTROLLER_SOURCE_COLD_PASS_NATIVE_HELD",
+  "status": "PARTIAL_ACCEPTANCE_PACKET_B_NATIVE_TESTS_BUILD_PASS_SURFACE_HELD",
+  "packet_b_controller_native": {
+    "report": "docs/upgrades/q121-16/PACKET_B_CONTROLLER_NATIVE_REPORT.md",
+    "facts": "docs/upgrades/q121-16/packet_b_controller_native_result.json",
+    "status": "BLOCKED_HARNESS_SURFACE_FAIL_RETAINED",
+    "rust_passed": 694,
+    "named_controller_witnesses_passed": 9,
+    "harness_python_parents_passed": 181,
+    "release_builds": 1,
+    "wheel_sha256": "6516330464a11e4921e35fd6136f9b6656b37dabcfd2a6404f70bf700d301cd0",
+    "record_staging": "PASS",
+    "surface": "FAIL_RETAINED_LLVMLITE_BOOTSTRAP_GUARD",
+    "architecture": "NOT_RUN_AFTER_FIRST_FAILURE",
+    "python_financial_calls": 0,
+    "cleanup": "PASS_HOST_VERIFIED_CLEANUP",
+    "scratch_remaining_bytes": 0,
+    "whole_phase_closed": false
+  },
   "packet_b_controller_source": {
+    "scope": "HISTORICAL_SOURCE_ONLY_RECEIPT_SEE_NATIVE_BLOCK",
     "report": "docs/upgrades/q121-16/PACKET_B_CONTROLLER_SOURCE_REPORT.md",
     "current_python_parents_pass": 322,
     "architecture": "PASS",

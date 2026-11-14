@@ -1,5 +1,16 @@
 # Build And Test Cleanup
 
+Latest Q121-16.6 controller native qualification:
+[report](upgrades/q121-16/PACKET_B_CONTROLLER_NATIVE_REPORT.md),
+[facts](upgrades/q121-16/packet_b_controller_native_result.json).
+694Rust/181harness parentsPASS; one wheel/RECORD/stagingPASS, surfaceFAIL on
+dependency bootstrap guard, architectureNOT_RUN. No retry or Python account.
+Host164PIDs/1967pinsPASS; four registered roots removed, scratch0. Allocated
+files2569826304B removed, observedfree+2570924032B; afterfree10768687104B,
+retained5951488B. Exact wheel/FAIL/logs/source/data/cache/envs preserved.
+Staging is no longer installed. Bootstrap successor requires separate approval;
+whole16.6/16.7/CI/release remain open. No financial source change this tranche.
+
 Current Q121-16.6 controller source/cold exit:
 [report](upgrades/q121-16/PACKET_B_CONTROLLER_SOURCE_REPORT.md).
 322Python parents/architecturePASS; Rust syntax only, compilation/testsNOT_RUN.
@@ -7,7 +18,8 @@ Final host cleanup171PIDs/2340unchanged pins/0busy; scratch0, allocated files
 removed3260416B, observedfree+3186688B; retained7061504B/free10755076096B.
 Both grid tranche receipts/source/data/artifacts kept, no native/account/build/
 network/render. Long full-audit bound, exact native qualification, five joint
-accounts and rendering remainHELD. Proposed native admission is not approved.
+accounts and rendering remainHELD. This historical source-only receipt predates
+the separately approved native execution/partial result above.
 
 Current Q121-16.6 FX/input continuation:
 [report](upgrades/q121-16/PACKET_B_FX_AND_INPUT_REPORT.md),

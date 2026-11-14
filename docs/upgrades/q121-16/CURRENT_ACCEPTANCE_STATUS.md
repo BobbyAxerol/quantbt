@@ -1,6 +1,6 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
-14 November 2026, UTC. **PARTIAL_ACCEPTANCE / 16.5_SCOPED_COMPLETE / 16.6_CONTROLLER_SOURCE_COLD_PASS_NATIVE_HELD**.
+14 November 2026, UTC. **PARTIAL_ACCEPTANCE / 16.5_SCOPED_COMPLETE / 16.6_NATIVE_TESTS_BUILD_PASS_SURFACE_HELD**.
 This is the current-status reconciliation under existing Q121-16.5--16.8 and
 N01--N05, not a new phase, execution grant or replacement receipt. The unified
 [plan](../../../upgrade/implement.md#q121-night-package) remains authoritative.
@@ -28,13 +28,22 @@ are separate from the98comparison-source parents, not additional experiments.
 
 The owner subsequently approved explicit TA grid, modeled range timing and
 USD/index-point units. [Controller source report](PACKET_B_CONTROLLER_SOURCE_REPORT.md):
-322 current Python parents/architecture PASS; seven new Rust modules parse,
-but compilation and nine authored Rust tests are NOT_RUN. Coordinator/input/
+322 current Python parents/architecture PASS; at that source-only receipt,
+Rust compilation and tests were NOT_RUN. Coordinator/input/
 transport/report source is implemented; actual native integration, five unique
 joint accounts and remaining artist/export coverage stay required. Retained
 view planning gives58figures/174exports, not render certification. Long requested
 full-audit forecast exceeds the16384-row controller cap and remainsHELD.
 Generic bracket parity is not assumed; old artifacts do not certify this source.
+The separately approved [native qualification](PACKET_B_CONTROLLER_NATIVE_REPORT.md)
+now has694fresh Rust PASS (601engine/82dependents/11FFI), including all9controller
+witnesses,181harness parentsPASS and one release wheel/RECORD/stagingPASS.
+Surface failed because the new harness blocked llvmlite library bootstrap;
+no production fix/retry followed and architecture wasNOT_RUN. Loaded origin/
+20-capability/class-surface are not certified. Host cleanup164PIDs/1967pins/
+scratch0 retains wheel and FAIL; actual free delta2570924032B. The
+[bootstrap successor](PACKET_B_CONTROLLER_BOOTSTRAP_SUCCESSOR_PROPOSAL.md) awaits
+approval; no Rust test/build repeat or Python account is proposed.
 No16.7/16.8/CI/release activated.
 
 ## Packet A V2 - Scoped Complete
@@ -133,7 +142,7 @@ cache, worker or staging. See the final metadata-only
 |16.1--16.3 |Registered local integration/transport/WFO scopes completed |Not every future profile or platform |
 |16.4 |Closed bounded current-capability scope with owner-accepted limits |Not full observed/product-lifecycle coverage |
 |16.5 /N01--N09 |Bounded software scope complete:15actual Packet A accounts/full trees,3prefix/6retention/default/copy proofs; source/error bounds and cleanupPASS |Strict fidelity BLOCKED by accepted scope; not full-guide or release qualification |
-|16.6 /N03+Packet B |Four365-day panels/scoped visuals; joint-path service98cold parentPASS; FX and48schedule projections; controller/transport/report322cold parents and architecturePASS |Rust compile/native qualification, full-audit long-output bound, five joint accounts and remaining actual visuals; FX gaps retained |
+|16.6 /N03+Packet B |Prior scoped panels/FX/48schedules/322source parents;694Rust tests and one exact-source wheel/RECORDPASS |Surface harness bootstrapFAIL, architecture not rerun; full-audit long-output bound, five joint accounts, actual visuals and FX gaps remain |
 |16.7 /N04 |All17timing/fourAPF cells measured; fresh P-TA28x128 and parity controls complete |Telemetry, Mode1 regression, fresh full carry and wider performance support |
 |16.8 /N05 plus successors |Earlier exact artifacts/six controls and installed rostersPASS, not new Packet B source |Final-source installed/accepted-scope handoff and remote/publication qualification |
 
