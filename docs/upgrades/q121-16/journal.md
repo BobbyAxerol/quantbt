@@ -616,3 +616,12 @@ or unrelated service loss. See [custody](../../maintenance/Q121_PACKET_A_NIGHT_V
 The registered package still has time/budget; its blocker is an unchanged
 report-contract contradiction, not resource exhaustion or permission to weaken
 accounting. Native may follow only after the genuine missing gates qualify.
+
+## 2026-11-14 - Packet A V2 Financial Report Amendment
+
+Owner approved [the prospective1MiB financial-JSON amendment](../q121-16-5/NIGHT_PACKET_A_V2_FINANCIAL_JSON_AMENDMENT.md)
+for exactly15registered V2controls; all other caps/economics and144MiBtotal
+remain. Transfer unused2MiBretained N07toN06before further launches (12/8/120/4).
+Old256KiBcounterexample/FAIL/partial receipts stay unchanged. Source upper/error/
+public proof and within-budget forecast remain required; no native launched by
+this approval, no default change, deadline reset or16.6/CI/release.

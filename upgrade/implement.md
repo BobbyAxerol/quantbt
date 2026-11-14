@@ -48777,6 +48777,12 @@ merge/tag/CI/release/PyPI. Keep versioned opt-ins and exact prior artifacts.
 <a id="q121-packet-a-night-v2"></a>
 ### Q121 Packet A Overnight Completion V2 - Four Bounded Stages
 
+**Approved prospective amendment (14November2026):**
+[financial JSON1MiB for exactly15V2controls](../docs/upgrades/q121-16-5/NIGHT_PACKET_A_V2_FINANCIAL_JSON_AMENDMENT.md).
+Total144MiB and all other caps/economics remain; N06/N07retained transfer12/8MiB.
+Native requires complete successor bounds/custody/oracle and revised admission;
+old256KiBcounterexample/FAILs stay unchanged. This is not native PASS or a clock reset.
+
 **Status:** PARTIAL_WITH_NAMED_HOLDS / SOURCE_COLD_PASS / N08_NOT_LAUNCHED.
 Owner approved the named N06--N09 package, automatic in-scope recovery,
 retained amendment and12hgoal. One launch:14November2026 00:14:00UTC;

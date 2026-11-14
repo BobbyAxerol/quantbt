@@ -18,7 +18,7 @@ from .requests import ROOT, WHEEL, WHEEL_SHA256
 HOME = ROOT/".maturin/q121-16-5/attempt-001/night-packet-a-v2"
 PHASE = HOME.parent
 START, DEADLINE = 1794615240, 1794658440
-ALLOCATIONS = {"N06": (1800, 10), "N07": (1800, 10), "N08": (3000, 120), "N09": (600, 4)}
+ALLOCATIONS = {"N06": (1800, 12), "N07": (1800, 8), "N08": (3000, 120), "N09": (600, 4)}
 REGISTRATION = "docs/upgrades/q121-16-5/NIGHT_PACKET_A_V2_REGISTRATION.md"
 
 
@@ -76,6 +76,16 @@ def resources(*, runtime=False):
         raise ValueError("Packet A V2 finite resource/clock gate")
     return dict(retained_bytes=retained, scratch_bytes=scratch, phase_nonraw_bytes=phase,
                 free_bytes=free, free_inodes=fs.f_favail, ram_available_bytes=ram)
+
+
+def register_report_amendment():
+    from .report_contract import approval
+    row = approval()
+    row.update(status="APPROVED_PROSPECTIVE_NOT_NATIVE_PASS", started_at=START,
+        deadline=DEADLINE, allocations=ALLOCATIONS, package_retained_cap_bytes=144*1024**2,
+        prior_qualification_sha256=q.digest(HOME/"N06/qualification.json"), resources=resources())
+    save(HOME/"financial-json-amendment.json", row)
+    return row
 
 
 def register():

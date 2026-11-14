@@ -35,6 +35,10 @@ def main():
         save(out/"bounds.json", row)
         save(HOME/"N06/qualification.json", row)
         code = 0  # Publishing a proved rejection is not a native admission PASS.
+    elif task == "report-amendment":
+        from .night_control import register_report_amendment
+        save(out/"amendment.json", register_report_amendment())
+        code = 0
     elif task == "cleanup":
         from .night_closeout import cleanup
         save(out/"cleanup-result.json", cleanup())
