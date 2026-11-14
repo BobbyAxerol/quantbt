@@ -49158,6 +49158,26 @@ CI/release/publication remain separate. Existing status below is the entry
 snapshot until new source/runtime/financial/visual evidence supersedes it.
 
 **Status:** PARTIAL_ELEVEN_CONTROLS_AND_FOUR_JOINT_PILOTS_PASS_LONG_REPLAY_PENDING.
+Latest[five-account runner source qualification](../docs/upgrades/q121-16/JOINT_LONG_RUNNER_SOURCE_REPORT.md):
+42fresh/architecture/host cleanupPASS,0new finance/native/build/optimizer.
+Exact request matching before unique intent, no rerun, full packet before cold
+assertions and lossless32MiB derived report chunks qualified in source scope.
+Bounded measured admission remains explicit. Numeric Pnew subtotal180862817B
+excludes named residuals; no encoded/RSS/final-horizonPASS follows from it.
+Source commands3.115415847s/peak95203328B; host150PIDs/1598pins, retained1105920B,
+empty scratch4096B. Next fresh exact-wheel staging/zero-account handshake then
+the five actual730-day cases, still NOT_RUN at this source-only boundary.
+**Prospective long runtime continuation / 2026-11-14 22:11UTC:** implement/seal
+[five-account runtime admission](../docs/upgrades/q121-16/JOINT_LONG_RUNTIME_ADMISSION.md)
+under continuing in-scope auto-approval: unchanged730D hashes/recipes, complete
+archiveV2 and derived cold-document custody; source gates then fresh exact-wheel
+handshake before any of the five unique finance calls. No new Rust budget/build,
+optimizer or scientific threshold. Bounded measured output is explicit, not a
+source-static/RSSPASS; preserve full data and stop on new errors, no rerun of
+completed finance. Runtime allowance1GiBretained/512MiBscratch/2GiBRSS is finite
+per the five full-packet/document ceilings and includes failure reserve; actual
+use must be reported, disk5GiB+1.5GiB needed. Source deadline23:01UTC/600commands;
+runtime2h/6600commands/max1200s per case. No CI/release or phase closure implied.
 Latest[long archiveV2 source qualification](../docs/upgrades/q121-16/JOINT_LONG_ARCHIVE_V2_SOURCE_REPORT.md):
 128distinct valid nodes (14fresh/114source-verified reuse), architecture and six
 host cleanupsPASS;0new native/account/optimizer/build. Lossless metadata chunks
