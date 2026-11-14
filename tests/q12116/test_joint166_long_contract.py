@@ -82,6 +82,6 @@ def test_context_rejects_unregistered_work_and_keeps_one_thread():
     context = lane.Context("runtime")
     with pytest.raises(ValueError, match="unregistered long queue command"):
         context.command("optimizer")
-    env = context.environment("P0", {})
+    env = context.environment("Pnew5", {})
     assert all(env[k] == "1" for k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMBA_NUM_THREADS"))
-    assert context.rss_limit("P0") == 2*1024**3
+    assert context.rss_limit("Pnew5") == 2*1024**3

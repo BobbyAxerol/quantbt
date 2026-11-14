@@ -17,10 +17,12 @@ BASE = ROOT/".maturin/q121-16-6/attempt-001"
 NATIVE = BASE/"joint-audit-native-06"
 WHEEL = NATIVE/"wheels/quantbt_native-0.4.4-cp312-cp312-manylinux_2_34_x86_64.whl"
 WHEEL_SHA = "03ea0ad1afd47c4306cf06b4bcec0d69afed259d02f75d833984c097e23935d3"
-SOURCE_DEADLINE = datetime(2026, 11, 14, 23, 1, tzinfo=timezone.utc).timestamp()
-SOURCE_ORDER, RUNTIME_ORDER = ("pure", "architecture"), ("stage", "surface", *CASES, "reconcile")
+PREVIOUS = BASE/"joint-long-runtime-01"
+SOURCE_DEADLINE = datetime(2026, 11, 14, 23, 9, tzinfo=timezone.utc).timestamp()
+SOURCE_ORDER = ("pure", "prepare", "architecture")
+RUNTIME_ORDER = ("stage", "surface", "recover", "Pnew5", "Pcash10", "Pnew10", "reconcile")
 TESTS = ("tests/q12116/test_joint166_documents.py", "tests/q12116/test_joint166_long_contract.py",
-         "tests/q12116/test_joint166_long_runtime.py")
+         "tests/q12116/test_joint166_long_runtime.py", "tests/q12116/test_joint166_ta_bound.py")
 
 
 class Context(Base):
@@ -32,7 +34,7 @@ class Context(Base):
 
     @property
     def lane(self):
-        return BASE/f"joint-long-{self.mode}-01"
+        return BASE/f"joint-long-{self.mode}-{'03' if self.mode == 'source' else '02'}"
 
     @property
     def order(self):
@@ -112,15 +114,21 @@ def seal(context):
     if q.digest(WHEEL) != WHEEL_SHA:
         raise ValueError("exact retained long native wheel required")
     before, start = resources(context, entry=True), time.time()
-    deadline = SOURCE_DEADLINE if context.mode == "source" else start+7200
+    old_runtime = json.loads((PREVIOUS/"seal.json").read_bytes())
+    deadline = SOURCE_DEADLINE if context.mode == "source" else old_runtime["deadline"]
     if start+60 >= deadline:
         raise ValueError("long source admission expired")
     names = subprocess.check_output(["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z", "--",
         "src", "rust", "tools/q121_runtime", *TESTS, "examples/_q121_carry_inputs.py",
         "examples/_q121_carry_policy.py", "examples/q121_public_ta.py", "tools/check_module_architecture.py",
-        "contracts/module_ownership.json", "docs/upgrades/q121-16/JOINT_LONG_RUNTIME_ADMISSION.md"],
+        "contracts/module_ownership.json", "docs/upgrades/q121-16/JOINT_LONG_RUNTIME_ADMISSION.md",
+        "docs/upgrades/q121-16/JOINT_LONG_TA_PRICE_WITNESS_SUCCESSOR.md",
+        "docs/upgrades/q121-16/JOINT_TA_WITNESS_EVENT_BINDING_CONTINUATION.md"],
         cwd=ROOT).decode().split("\0")
     pins = {n:q.digest(ROOT/n) for n in names if n and (ROOT/n).is_file()}
+    for path in PREVIOUS.rglob("*"):
+        if path.is_file() and not path.is_relative_to(PREVIOUS/"scratch"):
+            pins[str(path.relative_to(ROOT))] = q.digest(path)
     for folder in (BASE/"joint-pilot-runtime-01/inputs", BASE/"joint-pilot-runtime-01/commands/prepare",
                    BASE/"joint-long-inputs-04/inputs", Context("source").lane if context.mode == "runtime" else NATIVE/"commands/native-build"):
         for path in folder.rglob("*"):
@@ -135,11 +143,16 @@ def seal(context):
     context.lane.mkdir(parents=True)
     q.save(context.lane/"seal.json", dict(schema="quantbt.joint166.long_runtime_lane.v1", mode=context.mode,
         start=start, deadline=deadline, commands={n:context.command(n) for n in context.order},
-        pins=pins, resources=before, tests=list(TESTS), financial_invocations=5 if context.mode == "runtime" else 0,
+        pins=pins, resources=before, tests=list(TESTS), financial_invocations=3 if context.mode == "runtime" else 0,
         bootstrap_library=dict(path=str(library), sha256=q.digest(library)),
         cleanup_inventory=[str(p.relative_to(ROOT)) for p in context.roots],
-        limits=dict(command_seconds=600 if context.mode == "source" else 6600,
-                    account_seconds=1200, rss_bytes=context.rss_limit(None)), prior_command_seconds=0))
+        limits=dict(command_seconds=300 if context.mode == "source" else 6600,
+                    account_seconds=1200, rss_bytes=context.rss_limit(None)),
+        prior_command_seconds=sum(json.loads(p.read_bytes())["wall_seconds"]
+            for folder in BASE.glob("joint-long-source-*") if folder != context.lane
+            for p in (folder/"commands").glob("*/receipt.json")) if context.mode == "source" else
+            old_runtime["prior_command_seconds"]+sum(json.loads(p.read_bytes())["wall_seconds"]
+                for p in (PREVIOUS/"commands").glob("*/receipt.json"))))
     return dict(status="SEALED_GATED_LONG_QUEUE", mode=context.mode, pins=len(pins))
 
 
@@ -157,8 +170,9 @@ if __name__ == "__main__":
     elif context.mode == "source":
         from .controller_native import run
         from .controller_ingress_native import spent
-        run.ORDER, run.WITNESSES, run.verify, run.resources, run.spent = SOURCE_ORDER, (), verify, resources, spent
-        run.available_seconds = lambda ctx:min(180, 600-spent(ctx)-60, verify(ctx)["deadline"]-time.time()-60)
+        debit = lambda ctx:spent(ctx)+verify(ctx)["prior_command_seconds"]
+        run.ORDER, run.WITNESSES, run.verify, run.resources, run.spent = SOURCE_ORDER, (), verify, resources, debit
+        run.available_seconds = lambda ctx:min(180, 300-debit(ctx)-30, verify(ctx)["deadline"]-time.time()-30)
         value = run.run(sys.argv[2], context)
     else:
         from .joint166_long_run import run

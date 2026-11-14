@@ -49158,6 +49158,16 @@ CI/release/publication remain separate. Existing status below is the entry
 snapshot until new source/runtime/financial/visual evidence supersedes it.
 
 **Status:** PARTIAL_ELEVEN_CONTROLS_AND_FOUR_JOINT_PILOTS_PASS_LONG_REPLAY_PENDING.
+Latest[actual long tranche and TA witness qualification](../docs/upgrades/q121-16/JOINT_LONG_TA_WITNESS_SOURCE_REPORT.md):
+P0/Pcash5 complete730D and accounting/history/ownershipPASS,730valid daily points
+each; do not rerun. Original Pnew5 FAIL_RETAINED at order4096 after4081
+UNBOUNDED_ORDER_PRICE rejections, not an economic result. Opt-in research input
+amends only activeTA upper-price witness from pre-opening mark125%/ceil ticks;
+no core/Rust/risk/fee/cap change.52fresh tests, zero-account two-request freeze,
+architecture/host cleanupPASS; all oldFAILs/costs retained. Host150PIDs/3122pins,
+lossless96-member fixture archive13001B, observedfree+712704B. Three invocations
+remain under original runtime deadline/budget, after fresh exact-wheel handshake
+and cold recovery; full economics/visuals and16.7--16.8 still open.
 Latest[five-account runner source qualification](../docs/upgrades/q121-16/JOINT_LONG_RUNNER_SOURCE_REPORT.md):
 42fresh/architecture/host cleanupPASS,0new finance/native/build/optimizer.
 Exact request matching before unique intent, no rerun, full packet before cold

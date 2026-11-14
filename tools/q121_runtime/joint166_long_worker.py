@@ -37,7 +37,7 @@ def surface(context):
     return dict(status="PASS_EXACT_WHEEL_ZERO_ACCOUNT_SURFACE", financial_invocations=0)
 
 
-def inputs(context, name):
+def legacy_inputs(context, name):
     from examples.q121_public_ta import generate
     from .joint166_inputs import make_case
     from .joint166_pilot_prepare import restored
@@ -46,6 +46,75 @@ def inputs(context, name):
     joint = make_case(facts, name, opening_at_ns=OPENING, closing_at_ns=CLOSING, generate=generate)
     sha = match_request(joint.request, name, evidence(context.root))
     return joint, sha
+
+
+def inputs(context, name):
+    joint, legacy_sha = legacy_inputs(context, name)
+    if joint.tape is None:
+        return joint, legacy_sha
+    from .joint166_identity import canonical_identity
+    from .joint166_ta_bound import with_price_witness
+    amended, witness = with_price_witness(joint)
+    frozen = json.loads((lane.Context("source").lane/"successor-inputs.json").read_bytes())
+    row = frozen["cases"][name]
+    identity = canonical_identity(amended.request)
+    if (row["legacy_sha256"] != legacy_sha or row["request_identity"] != identity
+            or row["price_witness"] != witness or frozen["financial_invocations"] != 0):
+        raise ValueError("frozen amended TA input/price witness drift before account")
+    return amended, identity["sha256"]
+
+
+def prepare_successors(context):
+    from .joint166_full_inputs import isolated_packages, original_generator
+    isolated_packages(context.root)
+    from .packet_a_source import NoNative, no_runtime_io, IO_DENIALS
+    from .joint166_source_boundary import SourceExecutionBoundary
+    boundary, execution = NoNative(), SourceExecutionBoundary()
+    execution.verify_loaded()
+    sys.meta_path.insert(0, boundary)
+    sys.meta_path.insert(0, execution)
+    sys.addaudithook(no_runtime_io)
+    original_generator(context.root)
+    from .joint166_identity import canonical_identity
+    from .joint166_ta_bound import with_price_witness
+    rows = {}
+    for name in ("Pnew5", "Pnew10"):
+        joint, sha = legacy_inputs(context, name)
+        amended, witness = with_price_witness(joint)
+        rows[name] = dict(legacy_sha256=sha, request_identity=canonical_identity(amended.request),
+                          price_witness=witness)
+        save(context.lane/"inputs"/(name+".json"), rows[name])
+        print("FROZEN_AMENDED_TA "+name+" "+rows[name]["request_identity"]["sha256"], flush=True)
+    execution.verify_loaded()
+    if boundary.denied or execution.denied or IO_DENIALS:
+        raise ValueError("source-only amended input boundary denied")
+    value = dict(schema="quantbt.joint166.amended_ta_inputs.v1", cases=rows,
+                 financial_invocations=0, source_census_sha256=lane.q.digest(context.root/lane.CENSUS))
+    save(context.lane/"successor-inputs.json", value)
+    return value
+
+
+def origin(context, name):
+    return lane.PREVIOUS if name in {"P0", "Pcash5"} else context.lane
+
+
+def recover(context):
+    from .joint166_archive_v2 import read_output
+    recovered = {}
+    for name in ("P0", "Pcash5"):
+        root = origin(context, name)/"cases"/name
+        row = json.loads((root/"result.json").read_bytes())
+        capture = json.loads((root/"capture.json").read_bytes())
+        packet = read_output(root/"packet", manifest_sha256=capture["manifest_sha256"])
+        complete_capture(packet, capture["binding"])
+        if (row["status"] != "PASS_ACTUAL_LONG_ACCOUNT_AND_COLD_ACCOUNTING"
+                or row["binding"] != capture["binding"] or row["daily_valid_count"] != 730):
+            raise ValueError("original long account capture/result mismatch")
+        recovered[name] = dict(result_sha256=lane.q.digest(root/"result.json"),
+                               manifest_sha256=capture["manifest_sha256"], binding=capture["binding"])
+    value = dict(status="PASS_TWO_COMPLETED_LONG_ACCOUNTS_REUSED", cases=recovered, financial_invocations=0)
+    save(context.lane/"commands/recover/recovered.json", value)
+    return value
 
 
 def failed(context, root, error, binding):
@@ -164,12 +233,13 @@ def case(context, name):
 
 
 def reconcile(context):
-    rows = {name:json.loads((context.lane/"cases"/name/"result.json").read_bytes()) for name in CASES}
+    rows = {name:json.loads((origin(context, name)/"cases"/name/"result.json").read_bytes()) for name in CASES}
     if any(row["status"] != "PASS_ACTUAL_LONG_ACCOUNT_AND_COLD_ACCOUNTING"
            or row["financial_invocations"] != 1 for row in rows.values()):
         raise ValueError("all five unique captured long accounts and accounting required")
     value = dict(status="PASS_FIVE_LONG_ACCOUNTS_ECONOMICS_PENDING", cases=rows,
-                 financial_invocations=5, optimizer_proposals=0, automatic_retry=False)
+                 accepted_financial_invocations=5, attempted_financial_invocations=6,
+                 retained_failed_prefixes=1, optimizer_proposals=0, automatic_retry=False)
     save(context.lane/"result.json", value)
     return value
 
@@ -180,8 +250,13 @@ if __name__ == "__main__":
     name = sys.argv[1]
     if name == "pure" and context.mode == "source":
         raise SystemExit(pure(context))
+    if name == "prepare" and context.mode == "source":
+        value = prepare_successors(context)
+        print(json.dumps(value, sort_keys=True), flush=True)
+        raise SystemExit(0)
     if context.mode != "runtime" or name not in context.order:
         raise ValueError("registered source/actual long worker required")
     value = (stage(context) if name == "stage" else surface(context) if name == "surface"
+             else recover(context) if name == "recover"
              else reconcile(context) if name == "reconcile" else case(context, name))
     print(json.dumps(value, sort_keys=True), flush=True)
