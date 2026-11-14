@@ -5,7 +5,7 @@ N06_TESTS = frozenset("tests/tools/"+name+".py" for name in (
     "test_packet_custody_proof", "test_packet_known_errors", "test_packet_night_native",
     "test_packet_night_control", "test_packet_source_traceback_plan", "test_packet_successor_bounds",
     "test_packet_error_catalog_v2", "test_packet_error_output_bounds", "test_packet_error_provenance_v2",
-    "test_packet_qualification_v2", "test_packet_actual_v2", "test_packet_night_report"))
+    "test_packet_qualification_v2", "test_packet_actual_v2", "test_packet_night_report", "test_packet_preflight_v2"))
 N07_TESTS = frozenset("tests/tools/"+name+".py" for name in (
     "test_packet_n07_complete", "test_packet_n07_codec", "test_packet_n07_render",
     "test_packet_report_contract", "test_packet_failure_custody_v2"))

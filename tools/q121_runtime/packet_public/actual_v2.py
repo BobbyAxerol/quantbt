@@ -16,6 +16,11 @@ def collect():
     proofs = {}
     for path in sorted((HOME/"N08").glob("round-*/commands/*/financial-intent.json")):
         intent = read(path)
+        if not (path.parent/"financial-debit.json").exists():
+            from .preflight_v2 import verify_zero_account
+            verify_zero_account(intent)
+            continue
+        require(read(path.parent/"financial-debit.json") == dict(native_invocations=1), "one actual native debit")
         key = tuple(intent[name] for name in ("case", "variant", "retention"))
         require(key not in proofs, "no implicit repeated request")
         out = path.parent
@@ -71,6 +76,10 @@ def reconcile(out):
         controls=[row[2] for row in rows.values()], financial_invocations=15, new_financial_invocations=0,
         prefixes=prefixes, retention_parity=parity, defaults=defaults,
         qualification_scope="FIXED_MODELED_PACKET_A_NOT_OBSERVED_EXCHANGE_CALIBRATION")
+    from .preflight_v2 import CERTIFICATE
+    if (HOME/"N08"/CERTIFICATE).exists():
+        result["zero_account_preflight"] = dict(path=str((HOME/"N08"/CERTIFICATE).relative_to(ROOT)),
+            sha256=q.digest(HOME/"N08"/CERTIFICATE), financial_invocations=0)
     save(out/"actual-reconciliation.json", result)
     save(HOME/"N08/actual-reconciliation.json", result)
     return 0

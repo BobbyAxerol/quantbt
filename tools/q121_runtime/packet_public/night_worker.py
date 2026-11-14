@@ -160,6 +160,11 @@ def main():
         if len(args) != 1:
             raise ValueError("one explicit cold request")
         code = recover(out, args[0])
+    elif task == "preflight-recover-v2":
+        from .preflight_v2 import certify
+        if args:
+            raise ValueError("one exact registered unused preflight intent")
+        code = certify(out)
     elif task == "package-report":
         from .night_report import report
         if args not in (["before"], ["final"]):

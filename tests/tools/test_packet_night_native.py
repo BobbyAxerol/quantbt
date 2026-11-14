@@ -107,10 +107,20 @@ def test_endpoint_profile_is_not_financial_retention_and_constructs_without_acco
         @staticmethod
         def event_driven(**kwargs):
             captured.append(kwargs)
-            return object()
+            from types import SimpleNamespace
+            return SimpleNamespace(config=SimpleNamespace(report_level={"audit":"audit", "optimize":"score",
+                "research":"compact"}[kwargs["profile"]]))
     monkeypatch.setattr(quantbt, "QuantBTEndpoint", Endpoint, raising=False)
-    n.make_endpoint()
-    assert captured == [dict(input_mode="orders", profile="audit", backend="rust",
-        accounting_backend="native_currency_v1")]
+    for retention in ("audit", "score", "compact"):
+        n.make_endpoint(retention)
+    assert [row["profile"] for row in captured] == ["audit", "optimize", "research"]
     assert build("G01", retention="score").financial.retention == "score"
     assert build("G01", retention="compact").financial.retention == "compact"
+
+
+def test_profile_mismatch_is_rejected_before_the_financial_owner(monkeypatch):
+    from quantbt.backends import financial_order_adapter as adapter
+    monkeypatch.setattr(adapter, "run_financial_replay", lambda request: pytest.fail("financial owner was called"))
+    with pytest.raises(ValueError, match="retention must match endpoint profile"):
+        adapter.run_native_financial_orders(build("G01", retention="score"), strategy=None,
+            input_mode="orders", report_level="audit")

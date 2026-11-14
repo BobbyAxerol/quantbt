@@ -26,11 +26,15 @@ def _run(endpoint, request):
         return None, error
 
 
-def make_endpoint():
+def make_endpoint(retention="audit"):
     from quantbt import QuantBTEndpoint
-    # Financial retention belongs to the request, not NativeEventProfile.
-    return QuantBTEndpoint.event_driven(input_mode="orders", profile="audit",
+    # The facade's profile names differ from their financial report levels.
+    profile = {"score": "optimize", "compact": "research", "audit": "audit"}[retention]
+    endpoint = QuantBTEndpoint.event_driven(input_mode="orders", profile=profile,
         backend="rust", accounting_backend="native_currency_v1")
+    if endpoint.config.report_level != retention:
+        raise ValueError("public profile must resolve to the exact financial retention")
+    return endpoint
 
 
 def selection_file():
@@ -93,8 +97,9 @@ def _imports(target, candidate):
             or q.digest(extension[0]) != EXTENSION_SHA256):
         raise ValueError("one exact staged native extension origin/hash")
     surface = check_surface(native, core, core_origin=ROOT/"src/quantbt/__init__.py")
-    make_endpoint()  # Constructor validation is also zero-account preflight.
-    surface["public_profile"] = "audit"
+    for retention in ("score", "compact", "audit"):
+        make_endpoint(retention)  # All three constructors, still zero account.
+    surface["public_profiles"] = {"score": "optimize", "compact": "research", "audit": "audit"}
     from .known_errors import live_plan
     plan = live_plan(native_admission()["source_pins"], worker_functions=(_run, invoke))
     surface["live_error_binding"] = dict(plan.bound(168), binding="LIVE_EXACT_SOURCE",
@@ -126,10 +131,12 @@ def run(out, key):
     from .ownership import check_parent_copies
     from ..packet_a_source import no_runtime_io
     row = choose(key)
-    if any(old["request_sha256"] == row["request_sha256"] for old in call_inventory()):
-        raise ValueError("existing financial attempt requires cold recovery; no implicit replacement")
+    for old in call_inventory():
+        if old["request_sha256"] == row["request_sha256"]:
+            from .preflight_v2 import verify_zero_account
+            verify_zero_account(old)
     request = build(row["case"], variant=row["variant"], retention=row["retention"])
-    endpoint = make_endpoint()
+    endpoint = make_endpoint(row["retention"])
     resources(runtime=True)
     save(out/"financial-intent.json", dict(row, output=str((out/"packet").relative_to(ROOT)),
         artifact_sha256=WHEEL_SHA256, maximum_invocations=1))
@@ -151,6 +158,10 @@ def run(out, key):
         result, error = _run(endpoint, request)
     finally:
         sys.setprofile(None)
+    if error is not None:
+        save(out/"returned-error.json", dict(module=type(error).__module__, type=type(error).__qualname__,
+            message=str(error), args=list(error.args), traceback="".join(traceback.format_exception(error)),
+            native_invocations=count, status="ORIGINAL_ERROR_NOT_FINANCIAL_PASS"))
     # Publication and the manifest receipt precede every financial assertion.
     packet_manifest = codec_v2.publish(out/"packet", result, case=row["case"], request=request,
         proof_kind="actual_native", exception=error)
