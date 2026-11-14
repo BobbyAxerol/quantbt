@@ -104,10 +104,20 @@ def environment():
     return env
 
 
-def command(kind):
+def command(kind, *, worker_module="tools.q121_runtime.controller_actual_worker"):
+    if (type(worker_module) is not str or not worker_module.startswith("tools.q121_runtime.")
+            or any(not part.isidentifier() for part in worker_module.split("."))):
+        raise ValueError("registered runtime worker module required")
     entry = verify()
     if kind not in ORDER:
         raise ValueError("registered actual-control command required")
+    argv = [sys.executable, "-B", "-m", worker_module, kind]
+    commands = entry.get("commands")
+    if isinstance(commands, dict):
+        if commands.get(kind) != argv:
+            raise ValueError("runtime launch differs from sealed command")
+    elif worker_module != "tools.q121_runtime.controller_actual_worker":
+        raise ValueError("successor runtime requires an exact sealed command mapping")
     previous = []
     for name in ORDER[:ORDER.index(kind)]:
         receipt = json.loads((LANE / "commands" / name / "receipt.json").read_bytes())
@@ -121,7 +131,6 @@ def command(kind):
     out = LANE / "commands" / kind
     out.mkdir(parents=True, exist_ok=False)
     SCRATCH.mkdir(exist_ok=True)
-    argv = [sys.executable, "-B", "-m", "tools.q121_runtime.controller_actual_worker", kind]
     save(out / "intent.json", dict(command=argv, timeout_seconds=timeout,
          prior_seconds=debit, financial_case=kind if kind.startswith("B") else None))
     start, child, peak, failure, code = time.monotonic(), None, 0, None, -1

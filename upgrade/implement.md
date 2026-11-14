@@ -49158,6 +49158,23 @@ CI/release/publication remain separate. Existing status below is the entry
 snapshot until new source/runtime/financial/visual evidence supersedes it.
 
 **Status:** PARTIAL_ELEVEN_ACTUAL_CONTROLS_PASS_LONG_JOINT_REPLAY_PENDING.
+Latest[short-pilot source qualification](../docs/upgrades/q121-16/JOINT_PILOT_SOURCE_REPORT.md):
+371distinct current nodes,232fresh/139source-authenticated reuse, architecture
+PASS; two fixtureFAILs/costs retained. Four commands29.083120302s/peak163627008B;
+three host cleanups172PIDs/up to2709pins preserve source/evidence/artifacts,
+free+1310720B on the nonempty cleanup, combined retained10940416B/32MiB.
+Only12288B of empty scratch parent directories remain.0new native/accounts;
+four short pilots and five730-day joint replays remain NOT_RUN.
+**Historical prospective source entry / 2026-11-14 20:30UTC:** implement the
+[causal tape/distance contract](../docs/upgrades/q121-16/JOINT_TAPE_CLOCK_AND_DISTANCE_CONTRACT.md)
+and four-invocation pilot harness under the existing
+[pilot preparation admission](../docs/upgrades/q121-16/JOINT_REPLAY_PILOT_PREPARATION.md).
+Original decimal prices/FX/source clocks and native monthly anchors are bound
+before finance; source preparation and derived input custody do not create an
+account or a financial PASS. Separate independent terminal and snapshot NAV
+oracles are required. At that entry the new source was authored, not yet
+executed/sealed; the source qualification above now supersedes that status.
+The four new pilot accounts and five730-day joint replays remain NOT_RUN.
 Latest[V2native qualification](../docs/upgrades/q121-16/JOINT_AUDIT_NATIVE_REPORT.md):
 606engine/82dependent/16FFI freshPASS, one offline wheel03ea0ad1...935d3,
 RECORD/origin/21capability surface and architecturePASS;0Python accounts.

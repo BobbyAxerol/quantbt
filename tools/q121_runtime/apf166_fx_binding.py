@@ -91,6 +91,11 @@ class QualifiedReference:
             raise ValueError("missing/stale FX; do not peg, backfill or refresh clock")
         return self._points[i]
 
+    @property
+    def points(self):
+        """Immutable source observations, not a refreshed/executable FX tape."""
+        return self._points
+
     def funding_case(self, name, opening_at_ns):
         point = self.at(economic_at_ns=opening_at_ns, received_at_ns=opening_at_ns)
         return JointCase(name, opening_at_ns, FundingQuote(point.source_text, point.economic_at_ns,

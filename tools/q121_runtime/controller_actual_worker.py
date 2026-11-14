@@ -34,7 +34,7 @@ def stage():
         python=str(lane.ROOT/".venv/bin/python"), scope="ACTUAL_FIXED_ELEVEN_CONTROLS_V2")
 
 
-def load():
+def load(*, audit_budget_v2=False):
     from .dust164_candidate import verify_candidate
     from .controller_native.bootstrap import BootstrapGuard, FinanceGuard
     from .controller_native.surface import check_surface
@@ -59,7 +59,8 @@ def load():
         extension = extensions[0]
         if q.digest(extension) != expected[str(extension.relative_to(lane.TARGET))]:
             raise ValueError("loaded native extension hash mismatch")
-        proof = check_surface(native, core, core_origin=lane.ROOT/"src/quantbt/__init__.py")
+        proof = check_surface(native, core, core_origin=lane.ROOT/"src/quantbt/__init__.py",
+                              audit_budget_v2=audit_budget_v2)
     finally:
         sys.setprofile(None)
     if guard.denied or finance.denied:
