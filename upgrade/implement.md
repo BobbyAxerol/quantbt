@@ -2,20 +2,30 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Current acceptance (13 November2026; Packet A source from8b077f9):**
+**Current acceptance (14 November2026; Packet A V2financial source6019ae6):**
 [Current status and eight decision rows](../docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md)
 supersede only the dashboard labels below, never original receipts. Q121-16.1--
-16.4 are closed in their accepted local scopes;16.5--16.8 remain partial as
-listed below. No whole-guide/goal/release-ready claim, CI/push or publication.
+16.5 are closed in their accepted local scopes;16.6--16.8 remain partial as
+listed below. No whole-guide/release-ready claim, CI/push or publication.
 
 | Owner | Current evidence | Still open |
 |---|---|---|
-|16.5 /N01--N02 |Historical scopes retained; Packet A302sourcePASS/685valid Rust cases/new exact native wheel+surface+cleanupPASS |Nonempty getter/full-output/public exactG01--G03/default/prefix witnesses; strict fidelity claims BLOCKED |
+|16.5 /N01--N09 |Bounded scope complete:15actual Packet Aaccounts, complete source/error bounds,343distinct source/regression IDs, prefix/retention/default/copy and final custodyPASS |Strict fidelity claims BLOCKED under accepted scope; not whole-guide or artifact releasePASS |
 |16.6 /N03 |Actual annual archive/APF and scoped visuals PASS |Joint shared-capital replay/numeraire; wider presets |
 |16.7 /N04 |17public/fourAPF timing cells; P-TA28x128; full P-EXEC saved-packet coldPASS |Producer telemetry; Mode1 latency regression; fresh carry and sustained resource coverage |
 |16.8 /N05+successors |Exact core/native artifacts; original six financial controls plus both installed Mode4/5/APF/CLI/plot rostersPASS |Final accepted-scope handoff, remote/platform/public proofs |
 
-[Latest scoped receipt](../docs/upgrades/q121-16/RUNTIME_CONTROLLER_REPORT.md):
+[Latest Packet A report](../docs/upgrades/q121-16-5/NIGHT_PACKET_A_V2_FINAL_REPORT.md)
+and [facts](../docs/upgrades/q121-16-5/night_packet_a_v2_final_result.json):
+13direct/2cold controls,0account reruns,3prefix pairs/6retention pairsPASS.
+Source278plus compatibility111overlap46nodes;343distinct,45source subtests.
+Historical failures and role-overhead exceptions remain, not retroactivePASS.
+Host cleanup/all final role inventoriesPASS/scratch0. Approved financial1MiB
+scope covers exactly15requests; legacy defaults and all other caps unchanged.
+No16.6/CI/release activation or new strategy-economics claim.
+
+**Historical receipt chronology; pending labels below are receipt-specific:**
+[Earlier scoped receipt](../docs/upgrades/q121-16/RUNTIME_CONTROLLER_REPORT.md):
 935pins;4newcontroller tests/architecture/identities/two installed rostersPASS.
 24proposals/44financial invocations plus earlierP-EXEC1=45/47; no completed
 account/study rerun. Host cleanupPASS/scratch0, artifacts and all oldFAILs kept.
@@ -48,13 +58,13 @@ now passes import/2509pin seal/host cleanup, preserves25synthetic files in a
 verified lossless archive and clears scratch, no test/account rerun.
 [Native admission](../docs/upgrades/q121-16-5/PACKET_A_WHOLE_NATIVE_ADMISSION.md)
 remains NOT_READY; no account or16.6activation.
-**Next proposed overnight approval:** [Packet A V2 / Q121-N06--N09](#q121-packet-a-night-v2)
+**Subsequently approved and completed:** [Packet A V2 / Q121-N06--N09](#q121-packet-a-night-v2)
 and [detailed execution guide](../docs/upgrades/q121-16-5/NIGHT_PACKET_A_COMPLETION_PACKAGE_V2.md).
 Four stages remain solely within16.5: codec/bounds, whole-packet oracles,
 conditional exact-wheel controls and disposition/cleanup. Source direction is
-approved; consolidated budgets/native execution/goal await one named package
-approval. Proposed12h/18maximum financial invocations, automatic in-scope
-source/cold recovery, retained amendment96->256MiB; no16.6/build/CI/release.
+approved, followed by the named package and scoped financial-cap amendment.
+The12h/18maximum authority yielded15actual invocations with automatic in-scope
+source/cold recovery; phase nonraw amendment96->256MiB. No16.6/build/CI/release.
 **Owner decisions now recorded:** retain software targetsR01/R03/R07 and
 performance gatesR04/R05/R06; prepare contracts/traces/admission first. Strict
 sequence/queue/ack-latency/empirical-cost/venue-native claimsR02 stayBLOCKED in
@@ -46549,7 +46559,15 @@ admission precedes finance; no full-phase PASS or16.5/CI/publication activation.
 <a id="q121-16-5"></a>
 #### Phase Q121-16.5 - Observed Liquidity, Parent/Package Coverage And Calibratable Costs
 
-**Current Status:** PARTIAL_N01_SOURCE_BINDING_PASS / N02_BOUNDED_NATIVE_PASS /
+**Current Status:** SCOPED_COMPLETE_WITH_RETAINED_OPERATIONAL_EXCEPTIONS.
+[V2final report](../docs/upgrades/q121-16-5/NIGHT_PACKET_A_V2_FINAL_REPORT.md)
+and [facts](../docs/upgrades/q121-16-5/night_packet_a_v2_final_result.json)
+close exact G01--G03/public/default/prefix/retention/ownership and complete
+fixed-request output/error gates:15actual accounts,343distinct source/regression
+IDs, all final role inventories/host cleanupPASS, scratch0. R02strict-fidelity
+claims remainBLOCKED as already approved; no whole-guide or releasePASS.
+
+**Historical N01/N02 checkpoint:** PARTIAL_N01_SOURCE_BINDING_PASS / N02_BOUNDED_NATIVE_PASS /
 SEVEN_TERMINAL_PACKET_AND_COLD_CONTROLS_PASS / ARCHITECTURE_AND_CLEANUP_PASS /
 EXACT_G01_G03_TUPLES_HELD / OBSERVED_CALIBRATION_UNPROMOTED / PHASE_OPEN.
 The approved overnight package qualified source binding and seven current-wheel
@@ -48780,23 +48798,46 @@ merge/tag/CI/release/PyPI. Keep versioned opt-ins and exact prior artifacts.
 **Approved prospective amendment (14November2026):**
 [financial JSON1MiB for exactly15V2controls](../docs/upgrades/q121-16-5/NIGHT_PACKET_A_V2_FINANCIAL_JSON_AMENDMENT.md).
 Total144MiB and all other caps/economics remain; N06/N07retained transfer12/8MiB.
+Prospective [allocation02](../docs/upgrades/q121-16-5/NIGHT_PACKET_A_V2_ALLOCATION_02.md)
+then transfers unused4MiBN08toN06:16/8/116/4MiB, still144MiBtotal.
+Later [allocation03](../docs/upgrades/q121-16-5/NIGHT_PACKET_A_V2_ALLOCATION_03.md) and
+[allocation04](../docs/upgrades/q121-16-5/NIGHT_PACKET_A_V2_ALLOCATION_04.md)
+redistribute the same total to26/6/108/4MiB; no output, time or attempt cap increase.
+[Allocation05](../docs/upgrades/q121-16-5/NIGHT_PACKET_A_V2_ALLOCATION_05.md)
+then preserves prelaunch/source failure custody at29/6/105/4MiB; the103.5MiB
+native envelope remains within105MiB. No new total-budget grant or clock reset.
+[Allocations06](../docs/upgrades/q121-16-5/NIGHT_PACKET_A_V2_ALLOCATION_06.md),
+[07](../docs/upgrades/q121-16-5/NIGHT_PACKET_A_V2_ALLOCATION_07.md) and
+[final08](../docs/upgrades/q121-16-5/NIGHT_PACKET_A_V2_ALLOCATION_08.md)
+preserve all exceptions and end at40/16/82/6MiB, still144MiBtotal; current final
+inventoryPASS, historical role gates not relabeledPASS.
 Native requires complete successor bounds/custody/oracle and revised admission;
 old256KiBcounterexample/FAILs stay unchanged. This is not native PASS or a clock reset.
 
-**Status:** PARTIAL_WITH_NAMED_HOLDS / SOURCE_COLD_PASS / N08_NOT_LAUNCHED.
+**Status:** SCOPED_COMPLETE_WITH_RETAINED_OPERATIONAL_EXCEPTIONS.
 Owner approved the named N06--N09 package, automatic in-scope recovery,
 retained amendment and12hgoal. One launch:14November2026 00:14:00UTC;
 hard stop12:14:00UTC, safe stop11:44:00UTC. No deadline resets.
 [Launch registration](../docs/upgrades/q121-16-5/NIGHT_PACKET_A_V2_REGISTRATION.md)
 binds source baseline`ddcfdfa` and preserves the proposal receipt below.
-Current [V2report](../docs/upgrades/q121-16-5/NIGHT_PACKET_A_V2_REPORT.md)
+Current [final report](../docs/upgrades/q121-16-5/NIGHT_PACKET_A_V2_FINAL_REPORT.md)
+and [facts](../docs/upgrades/q121-16-5/night_packet_a_v2_final_result.json):
+15actual accounts (13direct/2cold),343distinct source/regression IDs,
+3future-prefix/6retention pairs/3defaults and complete native treesPASS.
+Exactly1unused score intent was source-proved0nativecalls; no account rerun or
+replacement. Exact wheel/current source origin, live binding, final architecture,
+host cleanup/all role inventoriesPASS; scratch0. R01/16.5close only in the
+already-approved bounded/modeled scope. No16.6/CI/release activation.
+
+Historical first [V2report](../docs/upgrades/q121-16-5/NIGHT_PACKET_A_V2_REPORT.md)
 and [facts](../docs/upgrades/q121-16-5/night_packet_a_v2_result.json):238distinct
 purePASS (161newly authored/77existing regression), original1fixtureFAIL kept,
 whole15synthetic transport/rendering purposes tested, architecture/host cleanup
 PASS/scratch0. No native/account/staging/build. G02plain financial JSON has a
 source lower bound279774B>262144B; complete normal/error bounds also remainHELD.
-The conditional native grant was not activated; phase16.5and goal remain open,
-not completed by this partial report. No automatic16.6or cap amendment.
+At that partial checkpoint the conditional native grant was not activated;
+phase/goal remained open. The later approved1MiBscope and final evidence above
+supersede those dashboard labels, never that receipt or its counterexample.
 The owner approved the codec/oracle source direction, then requested a single
 overnight package with3--4stages and no repeated approval for in-scope recovery.
 The four stages below belong only to existingQ121-16.5/PacketA/R01, before16.6;
@@ -48869,12 +48910,11 @@ goal/network/scratch/deletion; runtime and amendments remain proposed. See
 <a id="q121-night-n06"></a>
 #### Phase Q121-N06 - Lossless Frontier Codec And Complete Output Bounds
 
-**Status:** CODEC_AND_SCOPED_CUSTODY_PASS / COMPLETE_BOUNDS_HELD.
-Lossless V2columns, legacy parity, wide integers, request/source/COMMIT/ownership,
-native-partial marker and affected regressionsPASS. Complete expanded report
-has a proved G02cap contradiction; full normal/public/error/overflow certificate
-remainsHELD. See the V2report above. ComponentPASS does not close N06 or grant
-native authority.
+**Status:** PASS_COMPLETE_FIXED_REQUEST_OUTPUT_AND_NATIVE_ERROR_BOUNDS.
+Lossless V2columns, legacy parity, request/source/COMMIT/ownership and complete
+normal/partial/report/quarantine source boundsPASS under the approved1MiB
+financial scope. Unknown/OOM/physical IO remainsUNCERTIFIED, never generic
+financialPASS. The historical256KiBcounterexample is preserved.
 **Goal:** remove duplicate frontier JSON encoding without losing any canonical
 field and close the full fixed-request output/failure bounds before finance.
 **Entry / Dependencies:** explicit V2package approval, current532483fsource/
@@ -48893,11 +48933,12 @@ account/build/optimizer/new data. Keep V1packets/readers/history byte-identical.
 |---|---|---|
 | A |Freeze additive versioned canonical-to-columnar/ragged/text-dictionary representation and field map. |Every getter/class/actor/ID/clock/mask/null/empty/wide integer has reversible typed ownership; no second result authority. |
 | B |Integrate existing shared publisher/reader/manifest/blob/COMMIT and full failure/partial custody. |Output persists before assertion; source/artifact/schema/request binding and hash failures fail closed; no silent V1rewrite. |
-| C |Derive ALL15fixed-request header/array/expanded/archive/JSON/depth and closed error-path bounds from actual emitters. |256arrays/256KiBheader/4MiBwire/256KiBfinancialJSON/2MiBpublicJSON unchanged; original expanded-report requirements not replaced by a compact reference. |
+| C |Derive ALL15fixed-request header/array/expanded/archive/JSON/depth and closed error-path bounds from actual emitters. |256arrays/256KiBheader/4MiBwire/2MiBpublicJSON unchanged; financial256KiBlegacy default,1MiBonly for15approved identities; no expanded-report replacement by compact reference. |
 | D |Seal collection, run targeted positive/mutation/round-trip/architecture/regression/privacy gates and host cleanup. |Fresh/reused ledger and canonical V1/V2equivalence where V1fits; oversized G02retained as counterexample, not synthetic native proof. |
 **Domain Decisions / Owner Amendments:** only wire representation changes opt-in;
 no horizon/action/retry reduction. Unknown required error/report bounds remain
-HOLD; approval does not authorize measured-output substitution or a cap increase.
+HOLD; package approval alone does not authorize measured-output substitution
+or any cap increase beyond the separately approved15-request financial amendment.
 **Tests / Acceptance:** exact i128/u64boundaries, dtype/endian/shape/mask and
 nested ownership; Unicode byte lengths; invalid ragged offsets/dictionary refs/
 array aliases; unknown/missing/duplicate/orphan fields; source/COMMIT corruption;
@@ -48925,11 +48966,13 @@ readers/defaults remain; preserve all original bytes and unrelated owner hunk.
 <a id="q121-night-n07"></a>
 #### Phase Q121-N07 - Whole-Packet Oracles, Retry Closure And Runtime Admission
 
-**Status:** COMPLETE_AUTHORED_SYNTHETIC_TREE_PASS / NATIVE_ERROR_GATES_HELD.
+**Status:** PASS_COMPLETE_AUTHORED_ORACLES_AND_RUNTIME_ADMISSION.
 Complete finite G01--G03events/journals/frontiers/history and later suffixes,
 15codec roundtrips and15production-renderer synthetic-input controlsPASS.
-These are not native measured outcomes. Complete partial/error/public output
-admission and actual native agreement remainHELD; N07exit is not fullPASS.
+These authored-input controls are distinct from N08's15actual native outcomes.
+Cold corrections preserve canonical release/SELL posting order and shared
+dispatch ordinals, with independent source witnesses and negative tests.
+Complete partial/error/public admission nowPASS; no synthetic-as-native claim.
 **Goal:** replace schema/slice-only evidence by independently matched complete
 G01/G02/G03command/account/actor/history fixtures through the original horizon.
 **Entry / Dependencies:** named V2approval; N06source/custody PASS for dependent
@@ -48980,7 +49023,12 @@ preserve failed before-images and original model/requests, no production change.
 <a id="q121-night-n08"></a>
 #### Phase Q121-N08 - Exact-Wheel Parent Frontiers And Public Native Controls
 
-**Status:** APPROVED_CONDITIONAL / HELD_BY_REQUIRED_OUTPUT_GATE / 0_OF_15_RUN.
+**Status:** PASS_15_UNIQUE_ACTUAL_CONTROLS / 13_DIRECT_PLUS_2_COLD / ZERO_RERUNS.
+Three future-prefix pairs, six retention-account pairs and three separately
+authored defaultsPASS. Ten actual copy/mutation checks cover all case/classes;
+two cold processes did not reach ownership and use remaining same-class witnesses.
+One unused score intent had0nativecalls by source-proved preflight, not a retry
+of a financial account. Old FAILs/18attempt reserve and all raw packets remain.
 **Goal:** qualify exact public G01/G02/G03and current-wheel prefix/default/
 retention/ownership controls without new engine behavior or redundant studies.
 **Entry / Dependencies:** explicit approval of V2including N08; N06/N07complete
@@ -49035,10 +49083,11 @@ prior wheel/packets and default API, cleanup consumers after proof, no push.
 <a id="q121-night-n09"></a>
 #### Phase Q121-N09 - Bounded 16.5 Disposition, Custody And Next-Phase Handoff
 
-**Status:** SCOPED_REPORT_AND_HOST_CUSTODY_PASS / PHASE_AND_GOAL_OPEN.
-All valid source/cold evidence, originalFAILs,238distinct nodes, metadata
-classification correction and cleanup successors reconciled. Host cleanup
-PASS/scratch0; native0. New missing bounds/coverage are not accepted exclusions.
+**Status:** PASS_FINAL_CUSTODY_AND_SCOPED_16_5_CLOSURE_WITH_EXCEPTIONS_RETAINED.
+All final source/actual/cold witnesses and role/resource inventories reconcile;
+343distinct source/regression IDs, host cleanupPASS/scratch0. Historical role
+overheads and all FAILs remain; no retroactivePASS. Accepted R02/16.4limits
+remain, not new exclusions.16.6--16.8and CI/release are not activated.
 **Goal:** close16.5only on real completed scope and hand off an exact remaining
 decision register, with no orphan jobs, scratch or false full-guide claim.
 **Entry / Dependencies:** V2approval, all stage ledgers/current source/evidence,

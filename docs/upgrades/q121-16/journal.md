@@ -669,3 +669,40 @@ successor admission still precede fresh exact-wheel staging/live binding.
 Prospective allocation04is26/6/108/4MiB, still144MiBtotal. The candidate
 retained envelope103.5MiBis conditional on all gates, allocated-file overhead
 and resources. No source-production/Rust/default/economics or deadline change.
+
+## 2026-11-14 - Packet A V2 Public Financial And Scoped 16.5 Closure
+
+[Final report](../q121-16-5/NIGHT_PACKET_A_V2_FINAL_REPORT.md) and
+[facts](../q121-16-5/night_packet_a_v2_final_result.json) close N06--N09/R01and
+16.5only in the already-approved bounded/modeled scope. Source278plus legacy
+compatibility111overlap46nodes:343distinct IDs,45source subtests. Architecture,
+complete fixed normal/native-error wire/report proof and live source bindingPASS.
+15unique actual accounts qualify (13direct/2cold); no account rerun/replacement.
+Three future-prefix pairs/6retention pairs/3defaults and10nonempty copy/mutation
+checksPASS. Two G01processes did not reach ownership, explicitly covered by the
+remaining same-case/class controls, not invented recovered native getters.
+
+Source-supported cold corrections preserve canonical debit-before-credit
+release/SELL postings and shared dispatch ordinals; original packets/FAILs never
+change. The public profile mapping is audit/optimize/research for financial
+audit/score/compact. One old score intent is proved0nativecalls by authenticated
+source/guard/reproducer, not absence of a debit alone. Its masked original
+exception is unavailable, not reconstructed; new returned errors save first.
+There are16intents/15actual invocations,0feedback sessions/optimizer/build/data
+or CI/release. All normal outputs remain within their approved caps, financial
+max784732B; exact wheel/extension hashes unchanged.
+
+Role exceptions remain: certificate writes and later archives exceeded old
+N07splits without exceeding global144MiB/phase256MiB. Destination/all-role guards
+and prospective allocation08now reconcile40/16/82/6MiB. Final inventoryPASS:
+88985600Btotal,173879296Bphase, scratch0. Host cleanup closure01/02read-back
+every archive, protected4599/4653files and preserved source/data/artifacts/envs;
+removed108982272+7544832allocated B, observed free+92311552+7081984B. No blanket
+resource-first-pass claim;18failed command receipts/two prelaunch transcriptions
+and all older evidence stay. Current financial source6019ae6, resource-only
+closure9f7655f. No native rebuild or financial correction.
+
+Strict observed0/6and prior16.4limits stay unchanged. Parent16.6shared replay/
+numeraire/presets,16.7telemetry/performance/carry/soak and16.8artifact/handoff
+remain separate; no whole-guide, economic edge, portable/public consumer or
+release-ready claim. No next-phase execution was activated.

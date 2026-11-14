@@ -1,33 +1,44 @@
 {
   "schema": "quantbt.phase_report.v1_3",
   "phase_id": "Q121-16",
-  "status": "PARTIAL_ACCEPTANCE_PACKET_A_V2_COLD_PASS_PLAIN_REPORT_BLOCKED",
+  "status": "PARTIAL_ACCEPTANCE_PACKET_A_V2_SCOPED_COMPLETE_OTHER_OWNERS_OPEN",
   "packet_a_night_v2": {
-    "status": "PARTIAL_WITH_NAMED_HOLDS",
-    "report": "docs/upgrades/q121-16-5/NIGHT_PACKET_A_V2_REPORT.md",
-    "facts": "docs/upgrades/q121-16-5/night_packet_a_v2_result.json",
-    "valid_distinct_pure_pass": 238,
-    "newly_authored_nodes": 161,
-    "existing_regression_nodes": 77,
-    "whole_authored_tree_scope": "SYNTHETIC_NOT_NATIVE",
+    "status": "SCOPED_COMPLETE_WITH_RETAINED_OPERATIONAL_EXCEPTIONS",
+    "report": "docs/upgrades/q121-16-5/NIGHT_PACKET_A_V2_FINAL_REPORT.md",
+    "facts": "docs/upgrades/q121-16-5/night_packet_a_v2_final_result.json",
+    "valid_distinct_pure_pass": 343,
+    "current_source_parent_pass": 278,
+    "compatibility_parent_pass": 111,
+    "overlap_parent_nodes": 46,
+    "source_subtests_pass": 45,
+    "whole_authored_tree_scope": "FIFTEEN_ACTUAL_FINANCIAL_CONTROLS_MATCH_COMPLETE_ORACLES",
     "synthetic_transport_purposes": 15,
     "synthetic_renderer_purposes": 15,
     "g02_plain_financial_json_lower_bound_bytes": 279774,
-    "unchanged_cap_bytes": 262144,
-    "complete_normal_error_public_output_bounds": "HELD",
-    "native_financial_calls": 0,
-    "native_imports": 0,
+    "historical_cap_bytes": 262144,
+    "approved_financial_cap_scoped_15_bytes": 1048576,
+    "complete_normal_error_public_output_bounds": "PASS_FIXED_REQUEST_NATIVE_ERROR_DOMAIN",
+    "native_financial_calls": 15,
+    "native_imports": "EXACT_STAGING_AND_LIVE_BOUNDARY_VERIFIED",
+    "account_reruns": 0,
+    "direct_pass": 13,
+    "cold_qualified": 2,
     "host_cleanup": "PASS",
     "scratch_remaining_bytes": 0,
-    "phase_closed": false,
-    "goal_complete": false,
+    "phase_closed_in_approved_scope": true,
+    "phase_closed": true,
+    "goal_complete": true,
+    "goal_objective_achieved": true,
     "next_phase_activated": false
   },
-  "reconciliation_kind": "APPROVED_PACKET_A_SOURCE_AND_COMPILED_BOUNDARY_OTHER_PACKETS_DESIGN_ONLY",
+  "reconciliation_kind": "APPROVED_PACKET_A_PUBLIC_FINANCIAL_SCOPED_ACCEPTANCE_OTHER_OWNERS_UNCHANGED",
   "source": {
     "approved_base_sha": "8b077f9d16dc7c9e7dccc258b1f43342dfb8ac53",
     "candidate_sha": null,
     "candidate_identity": "HISTORICAL_SOURCE_ENTRY_PLUS_SEPARATE_PACKET_A_COMPILED_BOUNDARY",
+    "latest_financial_source_commit": "6019ae6",
+    "latest_resource_only_commit": "9f7655f",
+    "latest_fixed_scope_source_seal": ".maturin/q121-16-5/attempt-001/night-packet-a-v2/N06/round-50/seal.json",
     "source_entry": ".maturin/q121-16-5/attempt-001/packet-a-source-02/entry.json",
     "source_pins": 1083,
     "original_source_pins": 825,
@@ -55,16 +66,17 @@
     ]
   },
   "execution": {
+    "scope": "LATEST_PACKET_A_V2_ONLY_PRIOR_SCOPES_RETAINED_IN_NAMED_REPORTS",
     "repository_modified": true,
-    "production_source_modified": true,
+    "production_source_modified": false,
     "market_backtest_run": false,
-    "native_account_run": false,
+    "native_account_run": true,
     "optimizer_run": false,
     "archive_payload_decoded": false,
-    "build_or_install_run": true,
+    "build_or_install_run": false,
     "native_import_run": true,
-    "python_financial_execute_or_session_calls": 0,
-    "native_account_run_scope": "NO_PUBLIC_PYTHON_ACCOUNT_CALLS_RUST_INTERNAL_FIXTURES_REPORTED_SEPARATELY",
+    "python_financial_execute_or_session_calls": 15,
+    "native_account_run_scope": "FIXED_MODELED_PACKET_A_NOT_NEW_STRATEGY_ECONOMICS",
     "private_api_called": false,
     "network_called": false,
     "live_actions_authorized": false,
@@ -110,6 +122,7 @@
     72
   ],
   "tests": {
+    "historical_scope_only": true,
     "planned": 302,
     "run": 302,
     "passed": 302,
@@ -125,7 +138,7 @@
     "remaining_roster": "NONE",
     "architecture": "PASS",
     "rust": "SCOPED_685_VALID_CASES_INCLUDING_476_REUSED",
-    "native": "COMPILED_BOUNDARY_ONLY_PUBLIC_ACCOUNT_NOT_RUN",
+    "native": "HISTORICAL_COMPILED_SCOPE_SEE_PACKET_A_NIGHT_V2_FOR_PUBLIC_CONTROLS",
     "fixture_recovery_approval": "OWNER_APPROVED_EXECUTED",
     "scope": "ORIGINAL_PACKET_A_PYTHON_SOURCE_COLD_ROSTER"
   },
@@ -159,14 +172,14 @@
     ]
   },
   "validity": {
-    "financial": "HISTORICAL_SCOPE_NEW_SOURCE_PARITY_NOT_RUN",
-    "causality": "HISTORICAL_SCOPE_NEW_NATIVE_PREFIX_PROOF_NOT_RUN",
-    "numeric": "HISTORICAL_SCOPE_NEW_SOURCE_PARITY_NOT_RUN",
+    "financial": "PASS_FIXED_FIFTEEN_PUBLIC_CONTROLS_NOT_ALL_FUTURE_PROFILES",
+    "causality": "PASS_THREE_FIXED_NATIVE_FRONTIER_PREFIX_PAIRS",
+    "numeric": "EXACT_ACCOUNT_COUNTS_AND_DECLARED_GETTER_TREES_PASS",
     "data_coverage": "BOUNDED_MODELED_QUALIFIED_STRICT_FIDELITY_BLOCKED",
     "public_route": "LOCAL_ENUMERATED_CONSUMERS_PASS_NOT_ALL_GUIDE_ROWS"
   },
   "completed_evidence": {
-    "source_reuse": "PACKET_A_COLD_AND_COMPILED_BOUNDARY_PASS_PUBLIC_FINANCIAL_WITNESSES_NOT_RUN",
+    "source_reuse": "PACKET_A_PUBLIC_FINANCIAL_SCOPED_PASS_PRIOR_EVIDENCE_SCOPES_RETAINED",
     "packet_a_cleanup": {
       "status": "PASS_HOST_VERIFIED_CLEANUP",
       "receipt": ".maturin/q121-16-5/attempt-001/packet-a-source-02/cleanup.json",
@@ -196,7 +209,7 @@
       "currently_installed": false
     },
     "latest_cleanup": {
-      "receipt": ".maturin/q121-16-5/attempt-001/packet-a-native-qualification-02/cleanup/receipt.json",
+      "receipt": ".maturin/q121-16-5/attempt-001/night-packet-a-v2/N09/cleanup-closure-02.json",
       "status": "PASS_HOST_VERIFIED_CLEANUP",
       "scratch_remaining_bytes": 0
     },
@@ -236,18 +249,20 @@
       "node": "tests/test_order_business_contract.py::test_response_cannot_precede_setup_or_known_command_dispatch"
     }
   ],
-  "open_acceptance_findings": [
+  "closed_acceptance_findings": [
     {
       "id": "R01",
       "owner": "Q121-16.5",
       "kind": "PUBLIC_OUTPUT_OWNERSHIP_QUALIFICATION_GAP",
-      "status": "COMPILED_AND_FULL_AUTHORED_COLD_TREE_PASS_NATIVE_HELD_PLAIN_REPORT_CAP_CONTRADICTION",
+      "status": "CLOSED_FIXED_SCOPE_WITH_RETAINED_OPERATIONAL_EXCEPTIONS",
       "targets": [
         "G01/P04",
         "G02/P05",
         "G03/P06"
       ]
-    },
+    }
+  ],
+  "open_acceptance_findings": [
     {
       "id": "R03",
       "owner": "Q121-16.6",
@@ -310,7 +325,8 @@
     },
     {
       "id": "OUTPUT_BOUNDS",
-      "status": "MEASURED_OUTPUT_ADMISSION_NOT_STATIC_WHOLE_GRAPH_PROOF"
+      "status": "EARLIER_INSTALLED_WFO_GRAPH_MEASURED_ADMISSION_NOT_GENERAL_STATIC_PROOF",
+      "packet_a_v2_fixed_scope": "SOURCE_CLOSED_NORMAL_AND_NATIVE_ERROR_DOMAINS_UNKNOWN_IO_OOM_UNCERTIFIED"
     },
     {
       "id": "PLATFORM",
@@ -352,7 +368,8 @@
       "current status reconciled to scoped evidence",
       "owner scope decisions recorded",
       "completion package prepared",
-      "Packet A 302 distinct source cold tests PASS; separate native qualification has 685 valid Rust cases including 476 reused, RECORD and compiled class surface PASS; original failure retained"
+      "Packet A 302 distinct historical source cold tests PASS; separate native qualification has 685 valid Rust cases including 476 reused, RECORD and compiled class surface PASS; original failure retained",
+      "Packet A V2 343 distinct source/regression nodes, 15 actual public accounts, three prefix pairs and six retention pairs qualified; old failures and operational exceptions retained"
     ],
     "not_allowed": [
       "all310records pass",
@@ -362,13 +379,14 @@
       "release ready",
       "published"
     ],
-    "evidence_class": "SOURCE_COLD_AND_COMPILED_BOUNDARY_NOT_PUBLIC_FINANCIAL_ACCEPTANCE",
+    "evidence_class": "FIXED_PUBLIC_FINANCIAL_ACCEPTANCE_NOT_WHOLE_GUIDE_OR_RELEASE",
     "requirements_registered": 310,
     "original_work_packages": 96,
     "requirements_newly_executed": null,
     "requirements_count_note": "Rust test cases are not newly accepted guide records; record-level reconciliation remains separate"
   },
   "packet_a_native_qualification": {
+    "scope": "HISTORICAL_G0_G7_ONLY_SEE_LATEST_PACKET_A_V2_FOR_PUBLIC_PROOFS",
     "status": "PASS_COMPILED_NATIVE_BOUNDARY_SCOPED",
     "report": "docs/upgrades/q121-16-5/PACKET_A_NATIVE_QUALIFICATION_REPORT.md",
     "facts": "docs/upgrades/q121-16-5/packet_a_native_qualification_result.json",

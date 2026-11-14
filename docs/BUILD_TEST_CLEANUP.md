@@ -1,6 +1,16 @@
 # Build And Test Cleanup
 
-Current Packet A native qualification exit:
+Current Packet A V2 scoped exit:
+[final report](upgrades/q121-16-5/NIGHT_PACKET_A_V2_FINAL_REPORT.md),
+[facts](upgrades/q121-16-5/night_packet_a_v2_final_result.json) and
+[host/resource custody](maintenance/Q121_PACKET_A_NIGHT_V2_FINAL_CLEANUP.md).
+15actual accounts/0reruns/343distinct source-regression IDs; prefix/retention/
+default/copy proofs and all final role inventoriesPASS, scratch0. Historical
+role overhead exceptions/FAILs remain, not retroactivePASS. Exact native/source
+proof is local and bounded;16.6--16.8/CI/release remain separate. Source/data/
+artifacts/active envs kept; only reviewed inactive test/staging scratch removed.
+
+Historical Packet A compiled qualification exit:
 [report](upgrades/q121-16-5/PACKET_A_NATIVE_QUALIFICATION_REPORT.md),
 [facts](upgrades/q121-16-5/packet_a_native_qualification_result.json) and
 [host cleanup](maintenance/Q121_PACKET_A_NATIVE_QUALIFICATION_CLEANUP.md).

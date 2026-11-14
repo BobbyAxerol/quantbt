@@ -1,6 +1,6 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
-14 November 2026, Asia/Saigon. **PARTIAL_ACCEPTANCE / PACKET_A_V2_COLD_PASS_PLAIN_REPORT_BLOCKED**.
+14 November 2026, UTC. **PARTIAL_ACCEPTANCE / Q121-16.5_SCOPED_COMPLETE / OTHER_OWNERS_OPEN**.
 This is the current-status reconciliation under existing Q121-16.5--16.8 and
 N01--N05, not a new phase, execution grant or replacement receipt. The unified
 [plan](../../../upgrade/implement.md#q121-night-package) remains authoritative.
@@ -8,21 +8,26 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Packet A V2
 
-Owner approved N06--N09/12hgoal with conditional native authority and unchanged
-per-output caps. [Report](../q121-16-5/NIGHT_PACKET_A_V2_REPORT.md) and
-[facts](../q121-16-5/night_packet_a_v2_result.json) record238distinct purePASS
-(161newly authored/77existing regressions), architecture/host cleanupPASS,
-scratch0; original fixture/cleanupFAILs and metadata corrections retained.
-Lossless V2transport plus independently authored full G01--G03trees and all15
-synthetic transport/rendering purposes are tested. Native ownership/account/
-prefix/default/retention agreement is stillNOT_RUN:0financial calls/imports/
-staging/build. The conditional grant was not activated because G02plain
-financial JSON has a source lower bound279774B>262144B. Actual production
-renderer on complete authored inputs yields761647--787654B, not native output.
-Complete normal/error/public-output source certification is also stillHELD.
-R01and16.5remainOPEN; no16.6/CI/release. Details below preserve older scopes.
+Owner approved N06--N09/12hgoal and the scoped1MiBfinancial-report amendment.
+[Final report](../q121-16-5/NIGHT_PACKET_A_V2_FINAL_REPORT.md) and
+[facts](../q121-16-5/night_packet_a_v2_final_result.json) close R01/16.5in the
+already-approved bounded/modeled scope:343distinct source/regression IDs,
+45source subtests,15unique actual accounts (13direct/2cold),3future-prefix,
+6retention pairs and3default tracesPASS. Complete fixed normal/native-error
+wire/report boundsPASS; legacy defaults stay unchanged. Largest actual financial
+JSON784732B<1MiB. Original G01FAILs were cold-recovered, not rerun; one unused
+score intent is source-proved preflight/0nativecalls, not a financial retry.
+Ten nonempty native copy/mutation witnesses cover all three case/classes;
+two original processes did not reach ownership and are labeled explicitly.
+Host cleanup/all final role inventoriesPASS, scratch0. Historical role-overhead
+exceptions and all failures remain, not retroactive resourcePASS. No16.6/CI/
+release. The [old partial report](../q121-16-5/NIGHT_PACKET_A_V2_REPORT.md)
+retains the256KiBcounterexample and earlier238node snapshot unchanged.
 
-## Current Source Authority
+## Historical Source Authority
+
+The following receipt-specific snapshots keep their original scope/time.
+Their held/not-run statements do not override the current V2qualification above.
 
 Owner separately approved Packet A contract/source implementation only. Its
 [report](../q121-16-5/PACKET_A_SOURCE_REPORT.md) records302distinct pure PASS
@@ -52,11 +57,12 @@ review's34PASS/1FAIL/109NOT_RUN remain historical. The owner-approved child-loop
 variable recovery now has2128pins,110freshPASS +34verified reusedPASS =144valid,
 metadata/architecture/host cleanupPASS, scratch0. Original failure/source bytes/
 costs remain. At that preparation receipt the complete output declaration and
-matched whole-packet positive oracle wereHOLD. V2above subsequently adds full
-authored synthetic trees; complete normal/error/native gates remainHELD. The
-older conservative bound is not a measured native overflow.
-This does not invalidate the unchanged compiled wheel or certify full public
-G01--G03/default/prefix/ownership witnesses. The admission design is NOT_READY.
+matched whole-packet positive oracle wereHOLD. The first V2source-only snapshot
+subsequently added full authored trees while those gates were stillHELD. The
+final V2qualification above now closes the fixed normal/error/native gates.
+The older conservative bound is not a measured native overflow. That historical
+preparation did not certify public witnesses or invalidate the compiled wheel;
+its admission design remains an unchanged historical NOT_READYreceipt.
 
 ## Previous Reconciliation Budget
 
@@ -95,7 +101,7 @@ cache, worker or staging. See the final metadata-only
 |---|---|---|
 |16.1--16.3 |Registered local integration/transport/WFO scopes completed |Not every future profile or platform |
 |16.4 |Closed bounded current-capability scope with owner-accepted limits |Not full observed/product-lifecycle coverage |
-|16.5 /N01--N02 |Historical scopes retained; Packet A302sourcePASS,685valid Rust cases, exact new native wheel/surface/cleanupPASS |Nonempty getter/full-output/public exactG01--G03/default/prefix witnesses; strict fidelity BLOCKED |
+|16.5 /N01--N09 |Bounded software scope complete:15actual Packet A accounts/full trees,3prefix/6retention/default/copy proofs; source/error bounds and cleanupPASS |Strict fidelity BLOCKED by accepted scope; not full-guide or release qualification |
 |16.6 /N03 |Four365-day real-account panels; frame/folder/resolver/CLI and scoped visuals PASS |Shared-account contribution replay, wider domain presets |
 |16.7 /N04 |All17timing/fourAPF cells measured; fresh P-TA28x128 and parity controls complete |Telemetry, Mode1 regression, fresh full carry and wider performance support |
 |16.8 /N05 plus successors |Exact local artifacts, six original financial controls and two installed Mode4/5/APF/CLI/plot rosters PASS |Final accepted-scope handoff and remote/publication qualification |
@@ -122,7 +128,7 @@ Those historical artifacts remain unchanged and are not current-source
 certification. The distinct Packet A wheel above certifies only the compiled
 boundary against current core source; no current core wheel/sdist was built.
 
-## Remaining Decision Register
+## Decision Register
 
 The owner accepted only the R02 fidelity-claim limitation and kept the other
 software/performance targets. Recommended work below is **not an execution
@@ -132,7 +138,7 @@ No requirement is added to the guide's310records/96WPs.
 
 | ID /owner | Real gap and impact | Recommended next work / exit |
 |---|---|---|
-|R01 /16.5 |Additive ingress and complete authored synthetic trees now exist; exact native/public/ownership witnesses still held. G02expanded financial JSON contradicts the cap. |Resolve the plain-report contract with explicit owner approval, finish source-closed normal/error/output bounds, then activate the already-defined native controls only after all admission gates PASS. No duplicate optimizer or successful-account rerun. |
+|R01 /16.5 |CLOSED_SCOPED: approved1MiBreport scope, complete source bounds and15actual whole-packet controls qualified; all old failures/operational exceptions retained. |Preserve the final V2evidence; no further Packet A account rerun. Final installed/portable artifact work remains R08. |
 |R02 /16.5 |Archive row-order playback does not prove strict sequence, true venue queue/latency or calibrated cost fidelity |Owner accepted the release-claim limitation: keep these missing claims BLOCKED and bounded/modeled integration usable with its declared assumptions. No extra download or synthetic-as-observed relabeling; not full-guide PASS. |
 |R03 /16.6 |No shared P0/Pcash/Pnew/replacement replay; missing compatible ownership coordinator and explicit USD/USDT witness |Complete the existing-engine policy composition and numeraire contract. Register actual shared-capital requests, no sum of standalone curves, no assumed stablecoin peg; then exact accounting/prefix controls and separately admitted joint replay. |
 |R04 /16.7 |Six actual-work counter definitions exist, but WFO producer hooks are not fully implemented |Wire authoritative leaf IDs/roles and counters with zero/UNAVAILABLE/NOT_APPLICABLE distinction. Test totals, dedup, errors and unchanged accounting/RNG; no counts inferred from positions/empty outputs. |
@@ -146,25 +152,26 @@ are separate. Slower Mode2/Mode5/package/report points are not hidden, and no
 new suite/interval/economic result is produced here. P-TA negative/inconclusive
 economics is a valid recorded result, not a defect to retune away.
 
-## Exact Missing Tuples And Fidelity Support
+## Exact Tuples And Fidelity Support
 
 Only D01N is a G01-related variant; no N02 case substitutes for G02 or G03.
+The new V2literal/future controls, rather than those historical N02variants,
+now qualify these exact obligations and their complete later traces.
 The [original literal traces](../q121-16-5/parent_package_expected_traces.json)
 and [ingress analysis](../q121-16-5/G_REQUEST_ORACLE_ADMISSION.md) remain unchanged.
 
 | Target | Exact obligation; why another case is insufficient |
 |---|---|
 |G01/P04 |Entry10, workingTP4, stop6 submitted4/rejected unfilled5; capture after rejection and before another decision. Q1000/A10, encumbered4/free6. D01N rejects4, drains wakes/retries and cancelsTP; equal terminal cash is not this frontier. |
-|G02/P05 |Accepted stop6 expires unfilled5 whileTP4 stays working and parent deadline100. Current children share parentGTD; cancel is not expiry, and later retry must not be silently suppressed. |
+|G02/P05 |Accepted stop6 expires unfilled5 whileTP4 stays working and parent deadline100. The qualified child-specific expiry is not cancellation; later retries remain visible. |
 |G03/P06 |TPfills2/4, stopfills3/6; TPcancel requested5/rejected received6 leavesTP2 executable; stop3 correction-cancel pending until8. Q1502/A5, allA5committed, Incomplete/KNOWN_CANCEL_REJECTED. A successful or already-terminal cancel is not this state. |
 
 The original ingress analysis found that recorded reports express quantity /
 correction facts, not arbitrary reject/expiry/cancel-reject facts, and cannot
 mix with algorithm bundles. The separately approved Packet Acontract/source
-above now supplies named business-response ingress and protective expiry;
-complete native/public/ownership witnesses remain held. No permission to forge
-saved reports, use a private fault hook or weaken guards is inferred. The open
-acceptance problem is not a reproduced money error.
+above supplies named business-response ingress and protective expiry; V2now
+qualifies their complete native/public/ownership witnesses. No saved reports,
+private fault hook or weakened financial guard was used to manufacture them.
 
 Strict observed admission remains0/6. The bounded source evidence is two
 windows/one date, six scenarios,11genericIOC fills and zero algorithm bundles;
@@ -176,9 +183,10 @@ See [source/calibration scope](../q121-16-5/COVERAGE_RECONCILIATION_REPORT.md).
 
 ## Owner Decisions Recorded
 
-1. **Software coverage (R01/R03/R07): KEEP_TARGETS / PREPARE_COMPLETION.**
+1. **Software coverage (R03/R07): KEEP_TARGETS / PREPARE_COMPLETION.**
    Owner chose to complete the necessary targets; contracts, expected traces,
    feasibility and admission are prepared first. No exclusion was approved.
+   R01has since completed its approved fixed scope through V2, not by exclusion.
 2. **Performance/study coverage (R04/R05/R06): KEEP_GATES / PREPARE_REMEDIATION.**
    Owner chose telemetry/Mode1 work and carry-reuse audit before any new study.
    No margin relaxation or performance exception was approved. No repeated
@@ -208,6 +216,8 @@ Primary reports: [N02](N02_NATIVE_REPORT.md), [N03](N03_ARCHIVE_REPORT.md),
 [N04](N04_FINAL_PERFORMANCE_REPORT.md), [original N05](N05_LOCAL_ARTIFACT_REPORT.md),
 [installed successor](RUNTIME_CONTROLLER_REPORT.md),
 [telemetry contract](ACTUAL_WORK_TELEMETRY_CONTRACT.md).
+Latest Packet A public financial acceptance:
+[V2final report](../q121-16-5/NIGHT_PACKET_A_V2_FINAL_REPORT.md).
 The [old night closeout](NIGHT_LOCAL_CLOSEOUT.md) and
 [old remaining-work audit](NIGHT_REMAINING_WORK_AUDIT.md) are immutable historical
 snapshots, not current claims that P-EXEC/installed work is missing.
@@ -222,7 +232,7 @@ No public capability, economic/causal conclusion or original receipt is changed
 by this status report. Metadata verification and reviewer results are reported
 separately from all historical financial/native/test PASS counts.
 
-Final metadata checks PASS:935source pins/five artifact references and13protected
+Historical metadata checks PASS:935source pins/five artifact references and13protected
 historical documents unchanged; two installed summaries/cold result/oldFAIL/
 cleanup and aggregate counts reconcile. Scoped links/anchors on six Markdown
 files and diff hygiene PASS. No runtime/domain suite was executed. Final bounded

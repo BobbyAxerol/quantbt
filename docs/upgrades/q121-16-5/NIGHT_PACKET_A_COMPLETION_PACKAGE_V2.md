@@ -1,22 +1,21 @@
 # Packet A Overnight Completion Package V2
 
-**PARTIAL_WITH_NAMED_HOLDS / CONDITIONAL_NATIVE_NOT_LAUNCHED.**
+**SCOPED_COMPLETE_WITH_RETAINED_OPERATIONAL_EXCEPTIONS.**
 **Current approved amendment:** [financial JSON1MiB for the15V2controls only](NIGHT_PACKET_A_V2_FINANCIAL_JSON_AMENDMENT.md),
-with source/error/public bounds and a new within-budget forecast still required.
+The fixed source/error/public bounds and all15actual controls now qualify.
 Legacy defaults, historical256KiBreceipts and the proposal below are unchanged.
-Current [within-total allocation05](NIGHT_PACKET_A_V2_ALLOCATION_05.md) is
-29/6/105/4MiB; native forecast remains conditional, not an admission PASS.
+Final [within-total allocation08](NIGHT_PACKET_A_V2_ALLOCATION_08.md) is
+40/16/82/6MiB; final all-role inventoryPASS, historical role exceptions retained.
 Owner approved N06--N09 and the named12hgoal. Launch14November2026
 00:14:00UTC; hard stop12:14:00UTC/safe stop11:44:00UTC.
 [Immutable launch registration](NIGHT_PACKET_A_V2_REGISTRATION.md) binds the
 approved planning commit`ddcfdfa`. The proposal wording below is historical;
 approval activates only its enumerated gates, not a waiver or scope expansion.
-[Execution report](NIGHT_PACKET_A_V2_REPORT.md): codec/scoped custody and
-complete authored synthetic treesPASS,238distinct testsPASS; host cleanupPASS/
-scratch0. Plain financial JSON for G02has a source-proved cap contradiction;
-full normal/error/public bounds and15native controls remainHELD. No cap change,
-phase closure or goal completion is implied. Proposal and launch clocks below
-remain historical, not reset or silently extended.
+[Final report](NIGHT_PACKET_A_V2_FINAL_REPORT.md):343distinct source/regression
+IDs,15actual accounts, prefix/retention/default and host/resource custodyPASS.
+Scoped16.5closure is not whole-guide, observed-fidelity or releasePASS. The
+[earlier partial report](NIGHT_PACKET_A_V2_REPORT.md),256KiBcounterexample,
+FAILs and proposal/launch wording below remain historical and unchanged.
 Prepared from local commit `532483f`. The owner approved the codec/oracle
 source/cold direction and requested one overnight approval for about four
 stages with automatic in-scope recovery. This document proposes that complete
