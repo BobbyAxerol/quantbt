@@ -1,7 +1,27 @@
 {
   "schema": "quantbt.phase_report.v1_3",
   "phase_id": "Q121-16",
-  "status": "PARTIAL_ACCEPTANCE_PACKET_B_COLD_QUALIFICATION_PASS_OUTPUT_BOUNDS_HELD",
+  "status": "PARTIAL_ACCEPTANCE_PACKET_B_NORMAL_SOURCE_BOUNDS_FIT_ERROR_CLOSURE_HELD",
+  "packet_b_exact_bound": {
+    "report": "docs/upgrades/q121-16/PACKET_B_EXACT_BOUND_REPORT.md",
+    "facts": "docs/upgrades/q121-16/packet_b_exact_bound_result.json",
+    "status": "NORMAL_SOURCE_DOMAIN_FITS_COMPLETE_ERROR_ENVELOPE_HELD",
+    "fresh_passed_nodes": 180,
+    "verified_reused_passed_nodes": 563,
+    "current_distinct_valid_passed_nodes": 743,
+    "architecture": "PASS",
+    "normal_requests_fit": 11,
+    "header_upper_bytes": 125121,
+    "packet_upper_bytes": 257284,
+    "financial_public_summary_upper_bytes": 24856,
+    "complete_output_bound": false,
+    "native_execution_authorized": false,
+    "native_imports": 0,
+    "financial_accounts": 0,
+    "cleanup": "PASS_HOST_VERIFIED_CLEANUP",
+    "scratch_remaining_bytes": 0,
+    "whole_phase_closed": false
+  },
   "packet_b_output_recovery": {
     "report": "docs/upgrades/q121-16/PACKET_B_OUTPUT_RECOVERY_REPORT.md",
     "facts": "docs/upgrades/q121-16/packet_b_output_recovery_result.json",
@@ -447,7 +467,7 @@
       "id": "R03",
       "owner": "Q121-16.6",
       "kind": "SHARED_REPLAY_COORDINATOR_AND_NUMERAIRE_GAP",
-      "status": "CONTROLLER_NATIVE_METADATA_PASS_PUBLIC_ACCOUNT_CONTROLS_AND_LONG_OUTPUT_HELD"
+      "status": "NORMAL_SOURCE_BOUNDS_FIT_ERROR_CLOSURE_PUBLIC_ACCOUNT_CONTROLS_AND_LONG_OUTPUT_HELD"
     },
     {
       "id": "R04",

@@ -1,12 +1,27 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
-14 November 2026, UTC. **PARTIAL_ACCEPTANCE / 16.5_SCOPED_COMPLETE / 16.6_COLD_QUALIFICATION_PASS_OUTPUT_BOUNDS_HELD**.
+14 November 2026, UTC. **PARTIAL_ACCEPTANCE / 16.5_SCOPED_COMPLETE / 16.6_NORMAL_SOURCE_BOUNDS_FIT_ERROR_CLOSURE_HELD**.
 This is the current-status reconciliation under existing Q121-16.5--16.8 and
 N01--N05, not a new phase, execution grant or replacement receipt. The unified
 [plan](../../../upgrade/implement.md#q121-night-package) remains authoritative.
 Historical reports retain their original bytes and time-specific dispositions.
 
 ## Current Packet B Source
+
+Latest[exact bound derivation](PACKET_B_EXACT_BOUND_REPORT.md):180freshPASS plus
+563verified reused=743distinct currentPASS, architecture/host cleanupPASS.
+All11normal source domains fit unchanged caps:163arrays, maximum125121B header,
+257284B encoded packet,35130B fixed-profile manifest,24856B summary declaration.
+Source-derived24--47snapshots replace512capacity assumptions; both histories,
+all masks/audit/issue fields retained. These are conditional source uppers, not
+observed native sizes or completion/accounting certification. Supported error
+messages and planned exact-stack traceback have finite terms; full reachable
+parameterized/partial/error closure remainsHELD. All11complete certificates
+stayfalse; no nativepilot grant.0native/account/build/network/render. Fresh
+grant93.956764/180s; host171PIDs/2077pinsPASS, scratch0, protected hashes unchanged.
+Actual finance, coordinator/five joint accounts, long audit and visuals remain
+open; no16.7/CI/release. Prior capacity-onlyREJECTs below remain historical,
+not current normal-domain sizing and not evidence of actual native overflow.
 
 Current [two-fixture/typed recovery](PACKET_B_OUTPUT_RECOVERY_REPORT.md):
 38freshPASS/525verified reusedPASS=563distinct valid nodes, including332output

@@ -49147,7 +49147,11 @@ historical receipts and unrelated owner hunk; no merge, tag, release or publish.
 <a id="q121-16-6"></a>
 #### Phase Q121-16.6 - APF Real Archives, Marginal Economics And Researcher Output Acceptance
 
-**Status:** PARTIAL_PACKET_B_COLD_QUALIFICATION_PASS_SOURCE_OUTPUT_BOUNDS_HELD.
+**Status:** PARTIAL_PACKET_B_NORMAL_SOURCE_BOUNDS_FIT_ERROR_CLOSURE_HELD.
+Latest[exact source/cold derivation](../docs/upgrades/q121-16/PACKET_B_EXACT_BOUND_REPORT.md)
+has180freshPASS+563verified reused=743current distinctPASS, architecture and
+host cleanupPASS. All11normal-source domains fit unchanged caps; full supported
+error/partial envelope remainsHELD, no nativepilot/account or16.7activation.
 Historical N03fourannual panels/eightplot requests remain qualified. Owner
 approved the remaining shared-capital/APF, numeraire and presets; the additive
 read-only joint-account comparison/report source now has98current parentPASS,
@@ -49397,6 +49401,32 @@ retained/all-round123.625704s; peakRSS128548864B.04host167PIDs/1532pinsPASS,
 scratch0,3727360allocatedB removed/observedfree+3710976B, combined02--04retained
 2744320B/8MiB; all hashes unchanged.03cleanup175PIDs/1423pinsPASS kept. No16.7/
 CI/release; next exact source-bound derivation needs separate approval.
+
+**Journal / 2026-11-14 approved exact output-bound derivation:**
+[registration](../docs/upgrades/q121-16/PACKET_B_EXACT_BOUND_REGISTRATION.md),
+[report](../docs/upgrades/q121-16/PACKET_B_EXACT_BOUND_REPORT.md),
+[facts](../docs/upgrades/q121-16/packet_b_exact_bound_result.json).
+Fresh30m/180s grant22:09:43--22:39:43Vietnam;1524pins,180freshPASS/563verified
+reused=743distinct currentPASS. No testFAIL this round; four oldFAIL and three
+invalidated oldPASS retained. Source work induction and literal schema extraction
+bound children2--5,dispatches20--42,operations8--18 and postings32--76. History
+24--47snapshots/<=517cells replaces512capacity assumptions; both histories,
+all masks/issues/audit retained. All11normal source domains fit:163arrays,
+header<=125121B, encoded<=257284B, fixed manifest35130B, summary<=24856B;
+caps unchanged. These are upper declarations conditional on normal source
+domain, not observed native completion or economics. Error source catalogue
+672literals/29numeric pairs/17nonliteral sites, exact planned stack bound1227B;
+full reachable parameterized/partial/error closureHELD. Dormant catcher needs
+separate live/native admission. Allcomplete certificates false, no automatic
+pilot. ArchitecturePASS;0native/import/account/build/network/render. Metadata
+20s+pure/export72.650968+architecture0.745660+cleanup0.560137=93.956764charged;
+prior123.625704separate, combined217.582469s, peak measured commandRSS160718848B.
+One absent shell alias before interpreter recorded as metadata, not test retry.
+Host171PIDs/2077pins/0busyPASS, scratch0;20480allocatedB removed/observedfree
++16384B, combined02--05retained6672384B/8MiB at receipt. Every oldFAIL/evidence/
+artifact and owner hunk preserved. Normal-source proof work complete in scope;
+error closure/native/five accounts/long audit/visuals remain open. Next source
+error-composition continuation requires separate approval; no16.7/CI/release.
 
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
