@@ -13,16 +13,16 @@ from .context import Context, resources, spent
 from .register import verify
 
 
-def cleanup(context=None):
+def cleanup(context=None, *, verify_seal=verify, resource_state=resources, debit=spent):
     context = Context() if context is None else context
     start = time.monotonic()
     out = context.lane / "cleanup"
     out.mkdir(exist_ok=False)
-    q.save(out / "entry.json", dict(started_at=time.time(), prior_command_seconds=spent(context, permit_failure=True),
+    q.save(out / "entry.json", dict(started_at=time.time(), prior_command_seconds=debit(context, permit_failure=True),
         scratch_inventory=[str(p.relative_to(context.root)) for p in context.roots]))
     failure, checked, removed, before, after, protected = None, 0, [], None, None, {}
     try:
-        seal = verify(context)
+        seal = verify_seal(context)
         protected = dict(seal["pins"])
         for path in context.lane.rglob("*"):
             if path.is_file() and not path.is_relative_to(context.lane / "scratch"):
@@ -38,7 +38,7 @@ def cleanup(context=None):
             checked, busy = host_owners(context.roots)
             if busy:
                 raise ValueError("active scratch owners: " + repr(busy))
-            before = resources(context)
+            before = resource_state(context)
             inventory = {}
             for root in context.roots:
                 links, count = {}, 0
@@ -63,8 +63,8 @@ def cleanup(context=None):
             for name, expected in protected.items():
                 if q.digest(context.root / name) != expected:
                     raise ValueError("protected file changed: " + name)
-            verify(context)
-            after = resources(context)
+            verify_seal(context)
+            after = resource_state(context)
     except BaseException as error:
         failure = f"{type(error).__name__}: {error}"
     result = dict(status="PASS_HOST_VERIFIED_CLEANUP" if failure is None else "FAIL_RETAINED_CLEANUP",

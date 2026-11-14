@@ -1,6 +1,16 @@
 # Build And Test Cleanup
 
-Latest Q121-16.6 controller native qualification:
+Latest Q121-16.6 controller bootstrap successor:
+[report](upgrades/q121-16/PACKET_B_CONTROLLER_BOOTSTRAP_REPORT.md),
+[facts](upgrades/q121-16/packet_b_controller_bootstrap_result.json).
+206Python/source, fresh-stage same-wheel surface/20caps/architecturePASS;
+0Rust/build/account. OriginalFAIL unchanged. Host167PIDs/2613pins/0busy,
+allocated6098944B removed, observedfree+6373376B; scratch0/free10761949184B.
+Successor retained3448832B/8MiB; combined9404416B/32MiB. All source, original
+wheel/evidence/cache/envs kept; target cleaned. Public financial controls,
+long full-audit/output, five accounts/visuals remain open; no16.7/CI/release.
+
+Previous Q121-16.6 controller native qualification:
 [report](upgrades/q121-16/PACKET_B_CONTROLLER_NATIVE_REPORT.md),
 [facts](upgrades/q121-16/packet_b_controller_native_result.json).
 694Rust/181harness parentsPASS; one wheel/RECORD/stagingPASS, surfaceFAIL on

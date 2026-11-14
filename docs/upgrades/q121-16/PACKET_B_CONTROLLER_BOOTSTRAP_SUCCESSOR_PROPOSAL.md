@@ -1,6 +1,6 @@
 # Controller Surface Bootstrap Successor
 
-**AWAITING_OWNER_APPROVAL.** Q121-16.6 only. Original surface FAIL is retained.
+**OWNER_APPROVED_EXECUTION.** Q121-16.6 only. Original surface FAIL is retained.
 
 ## Diagnosis And Narrow Repair
 
@@ -41,3 +41,10 @@ FAILs; cleanup only registered inactive successor scratch after host/hash checks
 
 Success means surface/architecture/cleanup actually PASS, not relabeling the
 failed receipt. Financial pilots and long-output limits remain separately open.
+
+Registration: first read13:31:57UTC/20:31:57Vietnam; successor wall stop
+13:51:57UTC/20:51:57Vietnam, earlier than original13:53:19UTC. Charge10s metadata
+plus actual commands/cleanup within180s, preserving505.525212s prior debit.
+New lane `controller-native-02`; only its `scratch/{cargo,ffi-tests,import,pytest}`
+are disposable. `wheels` points read-only to the predecessor wheel directory;
+no build/output overwrite. Prior lane, FAIL/logs/artifact/source are protected.

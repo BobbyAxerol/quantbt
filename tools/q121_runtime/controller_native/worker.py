@@ -24,19 +24,16 @@ def candidate(context):
 
 def surface(context):
     value = candidate(context)
-    denied = []
-
-    def no_finance(frame, event, arg):
-        name = getattr(arg, "__name__", "") if event == "c_call" else frame.f_code.co_name if event == "call" else ""
-        if name in {"run_financial_account_v1", "from_financial_request", "run_financial_replay"}:
-            denied.append(name)
-            raise RuntimeError("CONTROLLER_FINANCIAL_CALL_NOT_AUTHORIZED")
-
-    sys.addaudithook(no_runtime_io)
-    sys.setprofile(no_finance)
+    from .bootstrap import BootstrapGuard, FinanceGuard
+    binding = json.loads((context.lane / "seal.json").read_bytes())["bootstrap_library"]
+    guard = BootstrapGuard(binding["path"], binding["sha256"])
+    finance = FinanceGuard()
+    sys.setprofile(finance.profile)
+    sys.addaudithook(guard.audit)
     try:
         import _quantbt_native as native
         import quantbt as core
+        guard.close()
         from .surface import check_surface
         extensions = [Path(m.__file__).resolve() for n, m in sys.modules.items()
             if n.startswith("_quantbt_native") and getattr(m, "__file__", None)
@@ -49,10 +46,11 @@ def surface(context):
         result = check_surface(native, core, core_origin=context.root / "src/quantbt/__init__.py")
     finally:
         sys.setprofile(None)
-    if denied or IO_DENIALS:
+    if finance.denied or guard.denied or IO_DENIALS:
         raise ValueError("zero-account boundary denied operation")
     result.update(extension=str(extension), extension_sha256=q.digest(extension),
-                  wheel_sha256=value["wheel_sha256"], financial_boundary_denials=denied)
+                  wheel_sha256=value["wheel_sha256"], financial_boundary_denials=finance.denied,
+                  bootstrap_library_loads=guard.loads, bootstrap_closed=not guard.bootstrap)
     q.save(context.lane / "commands/surface/surface.json", result)
     return 0
 

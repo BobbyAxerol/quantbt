@@ -1,6 +1,6 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
-14 November 2026, UTC. **PARTIAL_ACCEPTANCE / 16.5_SCOPED_COMPLETE / 16.6_NATIVE_TESTS_BUILD_PASS_SURFACE_HELD**.
+14 November 2026, UTC. **PARTIAL_ACCEPTANCE / 16.5_SCOPED_COMPLETE / 16.6_NATIVE_METADATA_PASS_PUBLIC_ACCOUNTS_HELD**.
 This is the current-status reconciliation under existing Q121-16.5--16.8 and
 N01--N05, not a new phase, execution grant or replacement receipt. The unified
 [plan](../../../upgrade/implement.md#q121-night-package) remains authoritative.
@@ -35,15 +35,20 @@ joint accounts and remaining artist/export coverage stay required. Retained
 view planning gives58figures/174exports, not render certification. Long requested
 full-audit forecast exceeds the16384-row controller cap and remainsHELD.
 Generic bracket parity is not assumed; old artifacts do not certify this source.
-The separately approved [native qualification](PACKET_B_CONTROLLER_NATIVE_REPORT.md)
+The separately approved [first native qualification](PACKET_B_CONTROLLER_NATIVE_REPORT.md)
 now has694fresh Rust PASS (601engine/82dependents/11FFI), including all9controller
 witnesses,181harness parentsPASS and one release wheel/RECORD/stagingPASS.
 Surface failed because the new harness blocked llvmlite library bootstrap;
 no production fix/retry followed and architecture wasNOT_RUN. Loaded origin/
 20-capability/class-surface are not certified. Host cleanup164PIDs/1967pins/
 scratch0 retains wheel and FAIL; actual free delta2570924032B. The
-[bootstrap successor](PACKET_B_CONTROLLER_BOOTSTRAP_SUCCESSOR_PROPOSAL.md) awaits
-approval; no Rust test/build repeat or Python account is proposed.
+[bootstrap successor](PACKET_B_CONTROLLER_BOOTSTRAP_REPORT.md) is now separately
+approved/executed:206current Python casesPASS, exact same-wheel surface/20caps/
+classes/descriptor isolation and architecturePASS. Hash-locked llvmlite loads
+once during bootstrap; financial/network/process guards remain, then allowance
+closes. No new Rust/build/account. Host167PIDs/2613pins/scratch0, originalFAIL
+retained; combined debit533.599709/1800s. Current native metadata qualification
+is scopedPASS, not public account/getter-content or whole16.6acceptance.
 No16.7/16.8/CI/release activated.
 
 ## Packet A V2 - Scoped Complete
@@ -142,7 +147,7 @@ cache, worker or staging. See the final metadata-only
 |16.1--16.3 |Registered local integration/transport/WFO scopes completed |Not every future profile or platform |
 |16.4 |Closed bounded current-capability scope with owner-accepted limits |Not full observed/product-lifecycle coverage |
 |16.5 /N01--N09 |Bounded software scope complete:15actual Packet A accounts/full trees,3prefix/6retention/default/copy proofs; source/error bounds and cleanupPASS |Strict fidelity BLOCKED by accepted scope; not full-guide or release qualification |
-|16.6 /N03+Packet B |Prior scoped panels/FX/48schedules/322source parents;694Rust tests and one exact-source wheel/RECORDPASS |Surface harness bootstrapFAIL, architecture not rerun; full-audit long-output bound, five joint accounts, actual visuals and FX gaps remain |
+|16.6 /N03+Packet B |Prior panels/FX/48schedules/322source parents;694Rust tests, one wheel/RECORD and successor206Python/surface/architecturePASS |Public financial/getter controls, full-audit long-output bound, five joint accounts, actual visuals and FX gaps remain; original harnessFAIL retained |
 |16.7 /N04 |All17timing/fourAPF cells measured; fresh P-TA28x128 and parity controls complete |Telemetry, Mode1 regression, fresh full carry and wider performance support |
 |16.8 /N05 plus successors |Earlier exact artifacts/six controls and installed rostersPASS, not new Packet B source |Final-source installed/accepted-scope handoff and remote/publication qualification |
 
@@ -180,7 +185,7 @@ No requirement is added to the guide's310records/96WPs.
 |---|---|---|
 |R01 /16.5 |CLOSED_SCOPED: approved1MiBreport scope, complete source bounds and15actual whole-packet controls qualified; all old failures/operational exceptions retained. |Preserve the final V2evidence; no further Packet A account rerun. Final installed/portable artifact work remains R08. |
 |R02 /16.5 |Archive row-order playback does not prove strict sequence, true venue queue/latency or calibrated cost fidelity |Owner accepted the release-claim limitation: keep these missing claims BLOCKED and bounded/modeled integration usable with its declared assumptions. No extra download or synthetic-as-observed relabeling; not full-guide PASS. |
-|R03 /16.6 |Comparison/report98PASS; FX F0/F1 admitted with four gaps and complete daily boundaries;48native projections and funding-input source qualify; actual joint execution0 |Complete coordinator/TA bridge choice, native USD conversion and reverse-risk FX integration, consumption-clock joins and exact accounting/prefix controls before separately admitted joint replay. No peg, curve addition or float/integer parity assumption. |
+|R03 /16.6 |Comparison/FX/schedules and controller source qualify;694Rust tests plus exact-wheel metadata/20caps/architecturePASS after approved bootstrap recovery; actual joint execution0 |Prepare/admit public controller/conversion/getter accounting/prefix controls, resolve full-audit long-output bound, then admit five joint accounts. No peg, curve addition or original intrabar parity assumption. |
 |R04 /16.7 |Six actual-work counter definitions exist, but WFO producer hooks are not fully implemented |Wire authoritative leaf IDs/roles and counters with zero/UNAVAILABLE/NOT_APPLICABLE distinction. Test totals, dedup, errors and unchanged accounting/RNG; no counts inferred from positions/empty outputs. |
 |R05 /16.7 |Mode1 B2/B0 p50 ratio1.106559, CI[1.066604,1.153291], fails latency margin; overall is INCONCLUSIVE for missing counters |Profile permitted fixed workload, qualify any narrow optimization, then prospectively register only affected matched measurements. Keep p50<=1.05/p95<=1.10/RSS<=1.10 unless owner explicitly approves a separate evidenced exception. |
 |R06 /16.7 |Fresh full carry WFO not run in N04; historical16.3 cannot automatically replace it |Audit existing study/source/contract identity first; reuse only if the required claim truly matches. Otherwise prepare measured forecast/admission for the registered28monthly/730D/128attempt scope. Old37313.792709s forecast is not a current ETA or launch authority. Do not rerun P-TA or shrink study. |

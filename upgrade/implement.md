@@ -49147,14 +49147,15 @@ historical receipts and unrelated owner hunk; no merge, tag, release or publish.
 <a id="q121-16-6"></a>
 #### Phase Q121-16.6 - APF Real Archives, Marginal Economics And Researcher Output Acceptance
 
-**Status:** PARTIAL_PACKET_B_NATIVE_TESTS_BUILD_PASS_SURFACE_HELD.
+**Status:** PARTIAL_PACKET_B_NATIVE_METADATA_PASS_PUBLIC_ACCOUNTS_HELD.
 Historical N03fourannual panels/eightplot requests remain qualified. Owner
 approved the remaining shared-capital/APF, numeraire and presets; the additive
 read-only joint-account comparison/report source now has98current parentPASS,
 architecture/source review/host cleanupPASS. Controller/transport/coordinator
 source has322cold Python parents/architecturePASS. Separate native execution
-now has694RustPASS and one wheel/RECORD/stagingPASS, but surface harnessFAIL;
-actual USDfunding, five joint accounts and remaining visuals stayHELD.
+has694RustPASS and one wheel/RECORDPASS; approved bootstrap successor now
+has206Python/surface/20caps/architecturePASS, keeping original harnessFAIL.
+Actual public USDfunding/getter controls, five accounts and visuals stayHELD.
 Subsequent F0/F1FXreference and74input-source parentsPASS with explicit gaps;
 48native schedule projections extracted, source-only funding inputs qualified.
 See [current Packet B report](../docs/upgrades/q121-16/PACKET_B_SOURCE_REPORT.md),
@@ -49273,6 +49274,21 @@ Charged505.525212/1800s, maxRSS1313779712B/maxscratch2573615104B. Host cleanup
 164PIDs/1967pins/0busy, scratch0, observedfree+2570924032B; wheel/FAILs retained.
 [Narrow bootstrap successor](../docs/upgrades/q121-16/PACKET_B_CONTROLLER_BOOTSTRAP_SUCCESSOR_PROPOSAL.md)
 requires approval; reuse completed tests/build, no Python finance or16.7.
+
+**Journal / 2026-11-14 approved bootstrap successor:**
+[report](../docs/upgrades/q121-16/PACKET_B_CONTROLLER_BOOTSTRAP_REPORT.md),
+[facts](../docs/upgrades/q121-16/packet_b_controller_bootstrap_result.json):
+1976successor pins/exactly2approved harness invalidations;206currentPythonPASS
+(181rerun+25new), same-wheel fresh-stage/loaded-origin/API0.4/ABI0.5/20caps,
+three class surfaces/descriptor isolation/architecturePASS. Only canonical
+llvmlite hash admitted during bootstrap; allowance closes before metadata and
+finance/network/process guards stay active. Reuse694Rust/onebuild, no rerun or
+Python account. OriginalFAIL/051b4c5source retained, not relabeled. Host167PIDs/
+2613pins/scratch0; successor28.074496/180s, combined533.599709/1800s; retained
+3448832B/8MiB, combined9404416B/32MiB. Scoped metadata gate is closed, not
+whole16.6. [Next public controls preparation](../docs/upgrades/q121-16/PACKET_B_PUBLIC_CONTROLS_PREPARATION_PROPOSAL.md)
+awaits approval: financial/getter controls, full-audit long-output, five joint
+accounts and actual visual roles remain, no16.7/CI/release authority.
 
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
