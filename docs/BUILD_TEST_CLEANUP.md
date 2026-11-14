@@ -1,5 +1,16 @@
 # Build And Test Cleanup
 
+Latest Q121-16.6 fixed-control output proof:
+[report](upgrades/q121-16/PACKET_B_OUTPUT_PROOF_REPORT.md),
+[facts](upgrades/q121-16/packet_b_output_proof_result.json).
+288freshPASS/1new metadata-fixtureFAIL; prior231PASS verified unchanged.
+Architecture/exportNOT_RUN, complete output boundsHELD,0native/account/build.
+Host166PIDs/2665protected files/0busyPASS; five synthetic scratch files and one
+internal pytest symlink removed without following, allocated69632B removed,
+observedfree+65536B, scratch0/free10773602304B at receipt. Retained4485120B/8MiB;
+source/wheel/logs/JUnit/FAILs/cache/envs/data preserved. No automatic repair,
+native execution,16.7/CI/release; fixture successor needs separate approval.
+
 Latest Q121-16.6 public-controls fixture successor:
 [report](upgrades/q121-16/PACKET_B_PUBLIC_CONTROLS_FIXTURE_SUCCESSOR_REPORT.md),
 [facts](upgrades/q121-16/packet_b_public_controls_successor_result.json).
