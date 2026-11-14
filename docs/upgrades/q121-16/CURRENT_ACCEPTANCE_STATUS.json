@@ -1,7 +1,26 @@
 {
   "schema": "quantbt.phase_report.v1_3",
   "phase_id": "Q121-16",
-  "status": "PARTIAL_ACCEPTANCE_PACKET_B_NORMAL_SOURCE_BOUNDS_FIT_ERROR_CLOSURE_HELD",
+  "status": "PARTIAL_ACCEPTANCE_PACKET_B_ERROR_COMPOSITION_29_PASS_1_AUDIT_FAIL",
+  "packet_b_error_composition": {
+    "report": "docs/upgrades/q121-16/PACKET_B_ERROR_COMPOSITION_REPORT.md",
+    "facts": "docs/upgrades/q121-16/packet_b_error_composition_result.json",
+    "status": "PARTIAL_29_PASS_1_SOURCE_AUTHENTICATION_HOLD",
+    "fresh_passed_nodes": 29,
+    "fresh_failed_nodes": 1,
+    "remaining_not_run_nodes": 17,
+    "verified_reused_passed_nodes": 743,
+    "current_distinct_valid_passed_nodes": 772,
+    "failure_reason": "NOT_CAPTURED_BY_ASSERTION_DIAGNOSIS_REQUIRES_APPROVAL",
+    "architecture": "NOT_RUN_PURE_PREREQUISITE_FAILED",
+    "aggregate_certificates": "NOT_RUN_PURE_PREREQUISITE_FAILED",
+    "cleanup": "PASS_HOST_VERIFIED_CLEANUP",
+    "scratch_remaining_bytes": 0,
+    "complete_output_bound": false,
+    "native_execution_authorized": false,
+    "financial_accounts": 0,
+    "whole_phase_closed": false
+  },
   "packet_b_exact_bound": {
     "report": "docs/upgrades/q121-16/PACKET_B_EXACT_BOUND_REPORT.md",
     "facts": "docs/upgrades/q121-16/packet_b_exact_bound_result.json",
@@ -463,6 +482,12 @@
     }
   ],
   "open_acceptance_findings": [
+    {
+      "id": "PACKET_B_ERROR_SOURCE_AUTHENTICATION",
+      "owner": "Q121-16.6",
+      "kind": "QUALIFICATION_AUDIT_HOLD_NOT_ESTABLISHED_FINANCIAL_DEFECT",
+      "status": "FULL_REASON_COLD_DIAGNOSTIC_REQUIRES_APPROVAL"
+    },
     {
       "id": "R03",
       "owner": "Q121-16.6",

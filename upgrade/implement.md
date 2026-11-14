@@ -49147,7 +49147,11 @@ historical receipts and unrelated owner hunk; no merge, tag, release or publish.
 <a id="q121-16-6"></a>
 #### Phase Q121-16.6 - APF Real Archives, Marginal Economics And Researcher Output Acceptance
 
-**Status:** PARTIAL_PACKET_B_NORMAL_SOURCE_BOUNDS_FIT_ERROR_CLOSURE_HELD.
+**Status:** PARTIAL_PACKET_B_ERROR_COMPOSITION_29_PASS_1_AUDIT_FAIL.
+Latest[error/partial composition](../docs/upgrades/q121-16/PACKET_B_ERROR_COMPOSITION_REPORT.md)
+has29freshPASS/1source-authentication auditFAIL,743unchangedPASS reused;
+full reason not captured, no automatic repair/rerun. Remaining17nodes, aggregate
+export/architectureNOT_RUN. Host cleanupPASS/scratch0, no native/account/16.7.
 Latest[exact source/cold derivation](../docs/upgrades/q121-16/PACKET_B_EXACT_BOUND_REPORT.md)
 has180freshPASS+563verified reused=743current distinctPASS, architecture and
 host cleanupPASS. All11normal-source domains fit unchanged caps; full supported
@@ -49427,6 +49431,30 @@ Host171PIDs/2077pins/0busyPASS, scratch0;20480allocatedB removed/observedfree
 artifact and owner hunk preserved. Normal-source proof work complete in scope;
 error closure/native/five accounts/long audit/visuals remain open. Next source
 error-composition continuation requires separate approval; no16.7/CI/release.
+
+**Journal / 2026-11-14 approved error/partial composition continuation:**
+[registration](../docs/upgrades/q121-16/PACKET_B_ERROR_COMPOSITION_REGISTRATION.md),
+[report](../docs/upgrades/q121-16/PACKET_B_ERROR_COMPOSITION_REPORT.md),
+[facts](../docs/upgrades/q121-16/packet_b_error_composition_result.json).
+Fresh30m/180s grant22:46:53--23:16:53Vietnam, sparse20newpins plus1524inherited
+pins fully verified by immutable entry reference, no evidence deletion.29fresh
+shape/negative/cold nodesPASS,1FAIL at17site audit: source_authenticated=False,
+full classifier reason not saved by assertion. No cause guessed or financial
+defect claimed; no automatic fix/rerun. Eight remaining route/nine ingress nodes,
+aggregate certificate export and architectureNOT_RUN.743oldPASS reused without
+rerun=772distinct current validPASS. Both complete authored error packets cold
+readPASS: early0arrays/368Bheader; partial139arrays/45154Bheader/28722Barchive.
+These remainfinancialFAIL/complete_output=False, not actual-native/accounting
+certification. Source includes conservative InjectedPrecommit enum and dormant
+exact catcher; full ingress/getter/error closureHELD. Pure56.883887+metadata20+
+cleanup0.316190=77.200077charged, prior217.582469separate, caps/deadline unchanged.
+Host170PIDs/118new-or-referenced pins plus1524inherited pins unchanged,0busy,
+scratch0;90112allocatedB removed, observedfree delta-57344B retained honestly.
+Both packet directories preserved as11948B lossless archive before cleanup;
+combined02--06retained7147520B/8MiB. Original/newFAIL/logs/JUnit/artifacts/data/
+cache/envs and owner hunk kept. Exact reason-only<=15s cold diagnostic requested
+separately, not a repair/qualification/runtime grant. No finance/build/16.7/CI/
+release or phaseclosure.
 
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
