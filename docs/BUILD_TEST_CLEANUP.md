@@ -1,5 +1,11 @@
 # Build And Test Cleanup
 
+Latest Q121-16.6 [helper-scope review](upgrades/q121-16/PACKET_B_HELPER_SCOPE_REVIEW.md)
+is static/source-reading and documentation only: no test, runtime lane, account,
+consumer, scratch or deletion. Selected source/evidence hashes unchanged;
+existing cleanup receipt and FAIL remain. The demonstrated checker false
+positive has a separately proposed repair, not a new successful qualification.
+
 Latest Q121-16.6 error/partial composition:
 [report](upgrades/q121-16/PACKET_B_ERROR_COMPOSITION_REPORT.md),
 [cleanup](maintenance/Q121_16_6_ERROR_COMPOSITION_CLEANUP.md).

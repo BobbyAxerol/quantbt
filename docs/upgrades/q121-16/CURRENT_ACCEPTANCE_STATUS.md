@@ -13,15 +13,20 @@ Latest[error/partial composition](PACKET_B_ERROR_COMPOSITION_REPORT.md):29freshP
 rerun (772distinct currentPASS). First failing route checker returned
 source_authenticated=False. Subsequent approved cold diagnostic retained
 `HELD_HELPER_REFERENCE_OUTSIDE_AUDITED_PRIVACY_SCOPE`; the specific helper and
-whether the checker needs correction are not yet established. No fix/rerun
-followed. Remaining
+reason were subsequently resolved by approved
+[static scope review](PACKET_B_HELPER_SCOPE_REVIEW.md): the reference is local
+boolean `invalid` in PricePolicyV1::validate, quantity_contract.rs649/657, not
+a forwarding helper. The name-only checker guard is a false positive; a narrow
+structural-witness repair is proposed, not implemented. No fix/rerun followed. Remaining
 17nodes, aggregate export and architectureNOT_RUN. Full error closure/native
 readiness remainfalse. Two authored full failure packets cold-readPASS and
 preserved losslessly; both complete_output=False, not native/account results.
 Host170PIDs/118new-or-referenced pins plus1524inherited pins unchanged; scratch0.
 Fresh grant84.138189/180s including the6.938111s reason-only diagnostic,
 deadline23:16:53Vietnam not reset. Scratch remains0; original host cleanup
-receipt unchanged. Further analysis/repair/qualification requires approval;
+receipt unchanged. That execution grant has expired; the approved static review
+does not renew it. [Repair/qualification successor](PACKET_B_HELPER_SCOPE_SUCCESSOR_PROPOSAL.md)
+requires separate approval;
 no finance/build/16.7/CI/release.
 
 Latest[exact bound derivation](PACKET_B_EXACT_BOUND_REPORT.md):180freshPASS plus

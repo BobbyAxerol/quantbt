@@ -69,8 +69,12 @@ saved log; do not call it financial/Rust defect or weaken the source check.
 The separately approved single cold diagnostic subsequently saved the complete
 return without changing source or rerunning any test. Its specific reason is
 `HELD_SOURCE_AUTHENTICATION_OR_STRUCTURE: HELD_HELPER_REFERENCE_OUTSIDE_AUDITED_PRIVACY_SCOPE`.
-This identifies the checker obligation that stopped, not the particular helper
-or whether the scope check is correct; those require further approved analysis.
+At the diagnostic boundary this identified only the stopped obligation. The
+subsequently approved [static review](PACKET_B_HELPER_SCOPE_REVIEW.md) identifies
+the exact reference: the local boolean `invalid` at quantity_contract.rs649/657
+in `PricePolicyV1::validate`. The global name-only scope guard misclassifies it
+as an error-helper reference. The justified checker repair is proposed, not
+implemented; no classifier/test/account was rerun to obtain this source trace.
 The three other retained holds concern lowering/PyO3/transport, getter/adapter,
 and attachment/allocation/I/O/OOM/panic/unknown-exception routes. None has been
 waived or converted to PASS, and no financial defect has been established.
@@ -123,8 +127,9 @@ See[cleanup summary](../../maintenance/Q121_16_6_ERROR_COMPOSITION_CLEANUP.md).
 
 ## 10. Debt And Limits
 The source-authentication failure is an unresolved qualification finding. The
-full reason is now retained, but its scope/reference analysis, remaining caller/
-ingress tests, aggregate export and architecture remain open. No claim that
+full reason and static scope/reference cause are now retained; the proposed
+checker repair, remaining caller/ingress tests, aggregate export and architecture
+remain open. No claim that
 all17sites, ingress/lowering/getters,
 attachments or full error domain are certified. Existing normal-source proof
 remains valid in its original conditional scope; it is not invalidated merely
@@ -135,10 +140,11 @@ Parent approved and completed exactly one cold diagnostic<=15command seconds
 under the remaining original180s/deadline, exporting the fullHELD reason.
 See[bounded diagnostic proposal](PACKET_B_ERROR_COLD_DIAGNOSIS_PROPOSAL.md).
 That approval did not authorize repair, suite rerun or further diagnostic
-execution. Next: inspect the exact helper/reference privacy obligation and
-propose a justified narrow source-check correction only if demonstrated; do not
-remove the privacy check to make the gate pass. Fresh execution requires its
-own approval and an unexpired grant. No finance/build/16.7.
+execution. The approved static review is complete; the
+[narrow structural-witness successor](PACKET_B_HELPER_SCOPE_SUCCESSOR_PROPOSAL.md)
+now needs separate approval. Do not remove the privacy check to make the gate
+pass. The original execution grant expired16:16:53UTC; no renewal is implied.
+No finance/build/16.7.
 
 ## 12. Review And Rollback
 Two disjoint source-only sidecars authored forwarding/ingress helpers and nine

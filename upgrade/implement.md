@@ -49151,8 +49151,10 @@ historical receipts and unrelated owner hunk; no merge, tag, release or publish.
 Latest[error/partial composition](../docs/upgrades/q121-16/PACKET_B_ERROR_COMPOSITION_REPORT.md)
 has29freshPASS/1source-authentication auditFAIL,743unchangedPASS reused;
 reason subsequently retained by approved single cold diagnostic:
-HELD_HELPER_REFERENCE_OUTSIDE_AUDITED_PRIVACY_SCOPE. No source repair or test
-rerun; specific reference/scope analysis remains open. Remaining17nodes, aggregate
+HELD_HELPER_REFERENCE_OUTSIDE_AUDITED_PRIVACY_SCOPE. Approved static review now
+identifies a false positive on local boolean invalid in PricePolicyV1::validate
+(quantity_contract.rs649/657), not a forwarding helper. Narrow structural-witness
+repair proposed, not implemented; no test rerun. Remaining17nodes, aggregate
 export/architectureNOT_RUN. Host cleanupPASS/scratch0, no native/account/16.7.
 Latest[exact source/cold derivation](../docs/upgrades/q121-16/PACKET_B_EXACT_BOUND_REPORT.md)
 has180freshPASS+563verified reused=743current distinctPASS, architecture and
@@ -49474,6 +49476,27 @@ no cleanup repeated or evidence removed. Diagnostic SHA256
 0ff69a9aa855c9d5027d316e88231732d676293d177a9fe42e5552e390ba0996.
 See[report](../docs/upgrades/q121-16/PACKET_B_ERROR_COMPOSITION_REPORT.md).
 No automatic repair/rerun, finance/build/16.7/CI/release or phaseclosure.
+
+**Journal / 2026-11-14 approved helper/reference cause review:**
+[report](../docs/upgrades/q121-16/PACKET_B_HELPER_SCOPE_REVIEW.md),
+[facts](../docs/upgrades/q121-16/packet_b_helper_scope_review.json),
+[proposed successor](../docs/upgrades/q121-16/PACKET_B_HELPER_SCOPE_SUCCESSOR_PROPOSAL.md).
+Static trace identifies quantity_contract.rs649 declaration/657 condition of
+the immutable local boolean invalid in PricePolicyV1::validate. The global
+guard at controller_error_routes.py252--257 treats every same-named identifier
+as an error-helper reference and rejects this domain-file binding. The saved
+hold is thus a source-check false positive, not a demonstrated account defect.
+Quantity source hash still matches the pinned numeric witness; preserve its
+PRICE_DOMAIN/price error and all generation/numeric guards. Proposed repair:
+structurally prove only those two non-helper tokens, record provenance, retain
+all unknown helper/alias/shadowing holds and add adversarial tests/full reasons.
+No code repair, checker rerun, test collection/suite, native/account/build or
+runtime lane/scratch created.29PASS/1FAIL/17NOT_RUN and772current validPASS
+unchanged; old84.138189/180s grant expired16:16:53UTC, not reset. Existing FAIL,
+diagnostic and host-cleanup receipt remain unchanged; nothing new to delete.
+Successor30m/180commands proposed separately with exact reuse/invalidation,
+same8MiB combined retained/caps and source-only gates; NOT_APPROVED/NOT_RUN.
+No16.7/CI/release or phaseclosure.
 
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure

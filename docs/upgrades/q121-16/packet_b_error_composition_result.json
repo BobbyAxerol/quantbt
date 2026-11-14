@@ -57,6 +57,16 @@
     "financial_defect_established": false,
     "repair_or_retry_authorized": false
   },
+  "subsequent_static_review": {
+    "report": "docs/upgrades/q121-16/PACKET_B_HELPER_SCOPE_REVIEW.md",
+    "facts": "docs/upgrades/q121-16/packet_b_helper_scope_review.json",
+    "cause": "LOCAL_BOOLEAN_INVALID_MISCLASSIFIED_AS_FORWARDING_HELPER_REFERENCE",
+    "reference": "quantity_contract.rs:649,657 PricePolicyV1::validate",
+    "checker_fix_implemented": false,
+    "tests_or_diagnostic_rerun": false,
+    "original_execution_grant_expired": true,
+    "successor_approved": false
+  },
   "budget": {
     "started_utc": "2026-11-14T15:46:53Z",
     "deadline_utc": "2026-11-14T16:16:53Z",
