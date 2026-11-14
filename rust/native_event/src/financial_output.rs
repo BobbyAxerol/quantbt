@@ -13,6 +13,7 @@ fn readonly<'py, T: Element>(py: Python<'py>, values: Vec<T>) -> Bound<'py, PyAr
 #[pyclass(frozen, module = "_quantbt_native")]
 pub struct FinancialReplayOutputCore {
     pub(crate) observations: Option<FinancialObservationHistoryV1>,
+    bar_controller_snapshot: Option<quantbt_engine::orders::bar_controller_v1::BarControllerSnapshotV1>,
     #[pyo3(get)]
     pub schema_version: u32,
     #[pyo3(get)]
@@ -108,6 +109,7 @@ impl FinancialReplayOutputCore {
     ) -> Self {
         let mut result = Self {
             observations: None,
+            bar_controller_snapshot: None,
             schema_version: 1,
             nav: valuation.and_then(|v| v.nav),
             collateral_adjusted_value: valuation.and_then(|v| v.collateral_adjusted_value),
@@ -253,6 +255,7 @@ impl FinancialReplayOutputCore {
     }
 
     pub(crate) fn attach_carry(&mut self, report:CarryReportV1, ladder:Vec<LiquidityPointV1>) {
+        self.bar_controller_snapshot = report.bar_controller.clone();
         for row in &report.fx_validity {
             self.fx_validity_ids.extend([u64::from(row.asset.0), row.event_id,
                 row.source_id, row.source_sequence]);
@@ -284,6 +287,10 @@ impl FinancialReplayOutputCore {
 
 #[pymethods]
 impl FinancialReplayOutputCore {
+    #[getter]
+    fn bar_controller<'py>(&self, py: Python<'py>) -> PyResult<Option<Bound<'py, pyo3::types::PyDict>>> {
+        self.bar_controller_snapshot.as_ref().map(|value| crate::bar_controller_output::report(py, value)).transpose()
+    }
     #[getter]
     fn observation_history(&self) -> Option<crate::financial_observations::FinancialObservationOutputCore> {
         self.observations.as_ref().map(crate::financial_observations::FinancialObservationOutputCore::adapt)

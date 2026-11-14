@@ -10,7 +10,7 @@ const VERSIONS: [(&str, &str); 7] = [
     ("native_api", crate::API_VERSION),
     ("core_abi", crate::INTERNAL_ABI_VERSION),
 ];
-const CAPABILITIES: [&str; 19] = [
+const CAPABILITIES: [&str; 20] = [
     "financial_envelope_v1", "financial_account_v1", "financial_carry_v1",
     "financial_products_v1", "financial_risk_v1", "order_execution_v1",
     "order_recorded_reports_v1", "financial_observations_v1",
@@ -20,6 +20,7 @@ const CAPABILITIES: [&str; 19] = [
     "financial_observation_budget_v2",
     "financial_fx_invalidation_v1",
     "order_business_responses_v1", "order_report_frontiers_v1", "order_protective_expiry_v1",
+    "financial_ohlc_controller_v1",
 ];
 
 fn error(message: impl std::fmt::Display) -> PyErr {
@@ -49,6 +50,8 @@ pub(crate) fn component<'py>(request: &Bound<'py, PyAny>) -> PyResult<Bound<'py,
         // The explicit legacy component path retains its existing lowering.
         request.py().import("quantbt.core.fx_invalidation")?
             .getattr("validate_fx_invalidation")?.call1((request,))?;
+        request.py().import("quantbt.core.order_bar_controller")?
+            .getattr("validate_request")?.call1((request,))?;
         return Ok(request.clone());
     };
     let schema = envelope.getattr("schema_version")?;

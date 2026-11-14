@@ -1,5 +1,14 @@
 # Build And Test Cleanup
 
+Current Q121-16.6 controller source/cold exit:
+[report](upgrades/q121-16/PACKET_B_CONTROLLER_SOURCE_REPORT.md).
+322Python parents/architecturePASS; Rust syntax only, compilation/testsNOT_RUN.
+Final host cleanup171PIDs/2340unchanged pins/0busy; scratch0, allocated files
+removed3260416B, observedfree+3186688B; retained7061504B/free10755076096B.
+Both grid tranche receipts/source/data/artifacts kept, no native/account/build/
+network/render. Long full-audit bound, exact native qualification, five joint
+accounts and rendering remainHELD. Proposed native admission is not approved.
+
 Current Q121-16.6 FX/input continuation:
 [report](upgrades/q121-16/PACKET_B_FX_AND_INPUT_REPORT.md),
 [facts](upgrades/q121-16/packet_b_fx_input_result.json),

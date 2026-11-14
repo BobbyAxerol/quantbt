@@ -18,6 +18,7 @@ from . import carry, financial_observations, liquidity_execution
 from . import order_algorithms, order_business, order_execution, order_risk_observations, package_execution, product_lifecycle, risk
 from .financial_replay import FinancialReplayRequest
 from .fx_invalidation import CAPABILITY as _FX_INVALIDATION_CAPABILITY, validate_fx_invalidation
+from .order_bar_controller import CAPABILITY as _BAR_CAPABILITY, validate_request as validate_bar_controller
 
 __all__ = ["FinancialExecutionRequestV1", "financial_component"]
 
@@ -30,6 +31,7 @@ _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     "order_risk_observations_v1", "financial_observation_budget_v2",
     "order_business_responses_v1", "order_report_frontiers_v1", "order_protective_expiry_v1",
     _FX_INVALIDATION_CAPABILITY,
+    _BAR_CAPABILITY,
 ))
 _HANDSHAKE_DEFAULT = BoundaryHandshakeV1()
 _HANDSHAKE_FIELDS = frozenset(item.name for item in fields(BoundaryHandshakeV1))
@@ -78,6 +80,8 @@ def _required_capabilities(financial: FinancialReplayRequest) -> tuple[str, ...]
     required = set(_BASE_CAPABILITIES)
     if validate_fx_invalidation(financial):
         required.add(_FX_INVALIDATION_CAPABILITY)
+    if validate_bar_controller(financial):
+        required.add(_BAR_CAPABILITY)
     for name, record_type, capability in (
         ("carry_bundle", carry.CarryBundle, "financial_carry_v1"),
         ("product_bundle", product_lifecycle.ProductBundle, "financial_products_v1"),

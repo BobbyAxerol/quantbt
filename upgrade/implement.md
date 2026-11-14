@@ -49147,12 +49147,13 @@ historical receipts and unrelated owner hunk; no merge, tag, release or publish.
 <a id="q121-16-6"></a>
 #### Phase Q121-16.6 - APF Real Archives, Marginal Economics And Researcher Output Acceptance
 
-**Status:** PARTIAL_PACKET_B_COLD_COMPARISON_PASS_JOINT_EXECUTION_HELD.
+**Status:** PARTIAL_PACKET_B_CONTROLLER_SOURCE_COLD_PASS_NATIVE_HELD.
 Historical N03fourannual panels/eightplot requests remain qualified. Owner
 approved the remaining shared-capital/APF, numeraire and presets; the additive
 read-only joint-account comparison/report source now has98current parentPASS,
-architecture/source review/host cleanupPASS. Coordinator/TA parity, actual
-USDfunding, five joint accounts and remaining visual witnesses stayHELD.
+architecture/source review/host cleanupPASS. Controller/transport/coordinator
+source now has322cold Python parents/architecturePASS; native compile/TA parity,
+actual USDfunding, five joint accounts and remaining visuals stayHELD.
 Subsequent F0/F1FXreference and74input-source parentsPASS with explicit gaps;
 48native schedule projections extracted, source-only funding inputs qualified.
 See [current Packet B report](../docs/upgrades/q121-16/PACKET_B_SOURCE_REPORT.md),
@@ -49235,11 +49236,27 @@ versus action01:00. Owner approved
 [matched USD reserve source contract](../docs/upgrades/q121-16/PACKET_B_FUNDING_AND_TA_CONTRACT.md);
 15funding-input tests do not certify actual conversion. Final combined input
 suite74PASS and source/provenance/future guards are separate from98comparison
-parents. TA float/grid bridge choice and actual coordinator/native funding/
-five account replays remainHELD. [Preset inventory](../docs/upgrades/q121-16/PACKET_B_PRESET_INVENTORY.md)
+parents. Owner subsequently approved the explicit opt-in research TA grid,
+not same-economics/default promotion; [source continuation](../docs/upgrades/q121-16/PACKET_B_GRID_SOURCE_ADMISSION.md)
+keeps actual-fill-relative protection and the original bar conventions.
+Native TA bridge, actual conversion/coordinator qualification and five account
+replays remainHELD. [Preset inventory](../docs/upgrades/q121-16/PACKET_B_PRESET_INVENTORY.md)
 reuses108retained exports, distinguishes the unavailable WFO fallback from
 populated folds, and proposes bounded missing renders without repeating old
 accounts. Whole16.6/16.7/16.8 and release gates are not closed by this tranche.
+
+**Journal / 2026-11-14 controller source continuation:** owner approved explicit
+grid, native modeled range-at-availability timing and USD/index-point instrument,
+not observed ETH/USD or a peg. [Source/cold report](../docs/upgrades/q121-16/PACKET_B_CONTROLLER_SOURCE_REPORT.md)
+records322current Python parents/architecturePASS; first128-parent tranche is
+historical/overlapping, not additive distinct evidence. Seven new Rust modules
+parse; nine authored Rust tests and compilation remainNOT_RUN. Typed capability,
+transport, native controller, ownership report and coordinator source are
+implemented; old wheel does not certify them. Host cleanup171PIDs/2340pins/0busy,
+scratch0, retained7061504B. Retained views plan58figures/174exports, not rendered.
+Full requested long audit exceeds16384forecast-row cap and remainsHELD; do not
+drop audit or raise limits implicitly. [Native qualification proposal](../docs/upgrades/q121-16/PACKET_B_CONTROLLER_NATIVE_ADMISSION.md)
+requires separate approval; no five accounts/16.7/CI/release authority.
 
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure

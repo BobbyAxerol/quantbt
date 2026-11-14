@@ -1,6 +1,6 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
-14 November 2026, UTC. **PARTIAL_ACCEPTANCE / 16.5_SCOPED_COMPLETE / 16.6_FX_INPUTS_PASS_WITH_GAPS_JOINT_EXECUTION_HELD**.
+14 November 2026, UTC. **PARTIAL_ACCEPTANCE / 16.5_SCOPED_COMPLETE / 16.6_CONTROLLER_SOURCE_COLD_PASS_NATIVE_HELD**.
 This is the current-status reconciliation under existing Q121-16.5--16.8 and
 N01--N05, not a new phase, execution grant or replacement receipt. The unified
 [plan](../../../upgrade/implement.md#q121-night-package) remains authoritative.
@@ -26,10 +26,15 @@ Matched modeled USD funding contract is owner-approved and its input builder
 is source-tested, not financially executed.74current input-source parentsPASS
 are separate from the98comparison-source parents, not additional experiments.
 
-Actual TA/carry coordinator/TA bridge, native conversion/risk integration,
-five unique joint accounts and remaining artist/export coverage are still
-required. TA grid/rounding choice remains pending; generic bracket parity is
-not assumed. Earlier installed artifacts do not certify these added sources.
+The owner subsequently approved explicit TA grid, modeled range timing and
+USD/index-point units. [Controller source report](PACKET_B_CONTROLLER_SOURCE_REPORT.md):
+322 current Python parents/architecture PASS; seven new Rust modules parse,
+but compilation and nine authored Rust tests are NOT_RUN. Coordinator/input/
+transport/report source is implemented; actual native integration, five unique
+joint accounts and remaining artist/export coverage stay required. Retained
+view planning gives58figures/174exports, not render certification. Long requested
+full-audit forecast exceeds the16384-row controller cap and remainsHELD.
+Generic bracket parity is not assumed; old artifacts do not certify this source.
 No16.7/16.8/CI/release activated.
 
 ## Packet A V2 - Scoped Complete
@@ -128,7 +133,7 @@ cache, worker or staging. See the final metadata-only
 |16.1--16.3 |Registered local integration/transport/WFO scopes completed |Not every future profile or platform |
 |16.4 |Closed bounded current-capability scope with owner-accepted limits |Not full observed/product-lifecycle coverage |
 |16.5 /N01--N09 |Bounded software scope complete:15actual Packet A accounts/full trees,3prefix/6retention/default/copy proofs; source/error bounds and cleanupPASS |Strict fidelity BLOCKED by accepted scope; not full-guide or release qualification |
-|16.6 /N03+Packet B |Four365-day panels/scoped visuals; joint-path service98cold parentPASS; FX F0/F1 and74input-source parentsPASS,48native schedule projections |FXintraday gaps, actual coordinator/TA bridge/native USD funding/five joint accounts, remaining visuals |
+|16.6 /N03+Packet B |Four365-day panels/scoped visuals; joint-path service98cold parentPASS; FX and48schedule projections; controller/transport/report322cold parents and architecturePASS |Rust compile/native qualification, full-audit long-output bound, five joint accounts and remaining actual visuals; FX gaps retained |
 |16.7 /N04 |All17timing/fourAPF cells measured; fresh P-TA28x128 and parity controls complete |Telemetry, Mode1 regression, fresh full carry and wider performance support |
 |16.8 /N05 plus successors |Earlier exact artifacts/six controls and installed rostersPASS, not new Packet B source |Final-source installed/accepted-scope handoff and remote/publication qualification |
 

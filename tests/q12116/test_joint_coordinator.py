@@ -3,7 +3,7 @@ from types import SimpleNamespace
 import pytest
 
 from tools.q121_runtime.apf166_coordinator import JointCoordinator, PolicyBinding, PolicyContext, STRIDE
-from tools.q121_runtime.apf166_funding import FundingQuote, JointCase
+from tools.q121_runtime.apf166_funding import FundingQuote, JointCase, funding_events
 from quantbt.core.order_execution import OrderExecutionCommand
 
 
@@ -142,3 +142,26 @@ def test_original_carry_policy_is_reused_without_changing_global_budget(name, ca
     assert native.commands[0].demand_count == cap * 10**8
     assert native.commands[0].command_id == STRIDE + 1
     assert ENTRY_BUDGET_COUNTS == 2000 * 10**8
+
+
+def test_native_controller_request_removes_python_ta_dispatch_and_matches_cap():
+    from dataclasses import replace
+    from tests.q12116.test_ta_controller_contract import request
+    from quantbt.core.carry import CarryBundle
+    native_request = replace(request(), reporting_currency=0,
+        opening_balances=((0, 0, (20_000 * 10**8, 0, 0, 0, 0, 0, 0)),),
+        carry_bundle=CarryBundle((*funding_events(case()), *request().carry_bundle.events)))
+    factory = lambda: SimpleNamespace(on_order_event=lambda context: None)
+    coordinator = JointCoordinator(case(), carry_factory=factory, native_ta_request=native_request)
+    assert len(coordinator.policies) == 1
+    assert coordinator.policies[0][0].name == "carry"
+    with pytest.raises(ValueError, match="cap differ"):
+        JointCoordinator(case("Pnew10"), carry_factory=factory, native_ta_request=native_request)
+    with pytest.raises(ValueError, match="one authority"):
+        JointCoordinator(case(), carry_factory=factory, ta_factory=factory, native_ta_request=native_request)
+    with pytest.raises(ValueError, match="opening account"):
+        JointCoordinator(case(), carry_factory=factory, native_ta_request=replace(native_request,
+            opening_balances=((0, 2, (20_000 * 10**8, 0, 0, 0, 0, 0, 0)),)))
+    with pytest.raises(ValueError, match="finite reserve"):
+        JointCoordinator(case(), carry_factory=factory, native_ta_request=replace(native_request,
+            carry_bundle=request().carry_bundle))

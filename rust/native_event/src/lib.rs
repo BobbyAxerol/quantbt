@@ -21,6 +21,8 @@ mod financial_replay;
 mod financial_observations;
 mod financial_transport;
 mod carry_request;
+mod bar_controller_request;
+mod bar_controller_output;
 mod product_request;
 mod product_output;
 mod risk_request;

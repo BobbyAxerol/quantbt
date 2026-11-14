@@ -16,6 +16,7 @@ pub struct CarrySessionV1 {
     pub report: CarryReportV1,
     pub(crate) frontier: Option<i64>,
     pub(super) order_execution: Option<crate::orders::execution_v1::OrderExecutionStateV1>,
+    pub(super) bar_controller: Option<super::orders::ta_bar_controller::BarControllerStateV1>,
     pub(super) order_callbacks: bool,
     pub(super) dispatch_times: Option<EventTimesV1>,
     pub(super) liquidity_retries: std::collections::BTreeSet<u64>,
@@ -199,6 +200,7 @@ impl CarrySessionV1 {
             },
             frontier: None,
             order_execution: None,
+            bar_controller: None,
             order_callbacks: false,
             dispatch_times: None,
             liquidity_retries,
@@ -310,6 +312,7 @@ impl CarrySessionV1 {
             report: self.report.clone(),
             frontier: self.frontier,
             order_execution,
+            bar_controller: self.bar_controller.clone(),
             order_callbacks: self.order_callbacks,
             dispatch_times: self.dispatch_times,
             liquidity_retries: self.liquidity_retries.clone(),
@@ -370,6 +373,7 @@ impl CarrySessionV1 {
     }
     pub fn finish_report(&self) -> CarryReportV1 {
         let mut report = self.report.clone();
+        report.bar_controller = self.bar_controller_snapshot();
         report.fx_validity = self.fx_validity.values().cloned().collect();
         if let Some(orders) = &self.order_execution {
             match orders.output(&self.account, self.retention, self.frame.as_of) {

@@ -2,11 +2,12 @@
 
 ## Current Finding
 
-The source tranche can qualify a read-only joint-account comparison API and
-its numeric/rights/numeraire guards. **The actual TA/carry shared coordinator
-does not yet exist.** This is a required implementation dependency, not an
-accounting failure in completed standalone runs and not removable by adding
-two equity curves. The current phase remains partial.
+The original source tranche qualified read-only comparison and numeric/rights/
+numeraire guards. The subsequent [controller source tranche](PACKET_B_CONTROLLER_SOURCE_REPORT.md)
+implements coordinator, native controller and typed transport/report source,
+with322cold Python parents and architecturePASS. Compiled native execution is
+still unqualified: no new joint account has run. This dependency is not an
+accounting failure in standalone evidence or removable by adding equity curves.
 
 Subsequent [F0/F1 and retained-input admission](PACKET_B_FX_AND_INPUT_REPORT.md)
 qualifies USD/USDT reference data with four hourly gaps and full daily FX
@@ -77,12 +78,12 @@ contract, and requires its own admission; do not rebuild speculatively.
 
 ## Next Owner Decision
 
-Current next gate: record the owner's TA grid/rounding choice and complete
-existing-owner composition/TA-parity source, actual native USD funding and
-reverse-risk FX integration. The original float intrabar profile is not
-silently equivalent to generic integer-price brackets. FX acquisition has
-already completed; do not download or rerun completed studies again. Finish
-source/pure gates before proposing fixed native controls. The
+Grid, modeled range timing and modeled USD/index-point units are now approved;
+the original float intrabar profile is not silently equivalent. Next is the
+[separate compile/exact-wheel admission](PACKET_B_CONTROLLER_NATIVE_ADMISSION.md),
+then bounded actual native funding/controller accounting controls. Long requested
+full-audit output currently exceeds the controller forecast cap and remainsHELD.
+FX acquisition is complete; do not download or rerun completed studies. The
 [preset inventory](PACKET_B_PRESET_INVENTORY.md) can progress independently on
 cold retained outputs under its separately bounded render admission.
 

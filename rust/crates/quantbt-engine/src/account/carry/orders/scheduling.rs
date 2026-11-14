@@ -89,6 +89,7 @@ impl CarrySessionV1 {
         commands: &[OrderCommandV1],
         at: i64,
     ) -> FinancialResult<()> {
+        self.guard_bar_controller_commands(commands)?;
         if let Some(order) = &self.order_execution {
             for command in commands {
                 for package in order.packages.values() {

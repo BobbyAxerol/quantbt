@@ -1,7 +1,7 @@
 """Per-run policy dispatch and command namespaces; the native owner keeps all money."""
 from dataclasses import dataclass, replace
 
-from .apf166_funding import JointCase
+from .apf166_funding import JointCase, funding_events
 
 STRIDE = 1_000_000
 
@@ -81,18 +81,39 @@ class JointCoordinator:
     primitive is not a native capability attestation. The eventual replay
     builder must qualify the fill-relative bridge before attaching a TA policy.
     """
-    def __init__(self, case, *, carry_factory, ta_factory=None):
+    def __init__(self, case, *, carry_factory, ta_factory=None, native_ta_request=None):
         if type(case) is not JointCase:
             raise TypeError("qualified case required")
         caps = case.entry_caps
-        if caps["ta_usd"] and ta_factory is None:
+        if ta_factory is not None and native_ta_request is not None:
+            raise ValueError("TA has one authority, never a Python policy plus native controller")
+        native_ta = native_ta_request is not None
+        if native_ta:
+            from quantbt.core.order_bar_controller import CONFIGURE, validate_request
+            if not validate_request(native_ta_request):
+                raise ValueError("native TA request has no admitted controller")
+            config = next(e for e in native_ta_request.carry_bundle.events if e.kind == CONFIGURE)
+            if config.payload[4] != caps["ta_usd"] * 10**8:
+                raise ValueError("native controller and joint case TA cap differ")
+            if config.payload[5] != 2 * STRIDE:
+                raise ValueError("native TA IDs must match the disjoint coordinator namespace")
+            if (native_ta_request.order_bundle.started_at != case.opening_at_ns
+                    or native_ta_request.accounts != (0,) or native_ta_request.reporting_currency != 0
+                    or native_ta_request.opening_positions or native_ta_request.opening_reservations
+                    or native_ta_request.opening_transfer_claims
+                    or native_ta_request.opening_balances != ((0, 0, (20_000 * 10**8, 0, 0, 0, 0, 0, 0)),)):
+                raise ValueError("joint request must preserve one 20000USDT/zeroUSD opening account")
+            events = {event.event_id: event for event in native_ta_request.carry_bundle.events}
+            if any(events.get(event.event_id) != event for event in funding_events(case)):
+                raise ValueError("joint native request lacks the matched finite reserve conversion")
+        if caps["ta_usd"] and ta_factory is None and not native_ta:
             raise ValueError("TA fill-relative/intrabar policy must be provided")
-        if not caps["ta_usd"] and ta_factory is not None:
+        if not caps["ta_usd"] and (ta_factory is not None or native_ta):
             raise ValueError("cash/control case must not stage a TA policy")
         self.case = case
         bindings = [PolicyBinding("carry", (0, 1), 1, 0, caps["carry_usdt"] * 10**8)]
         factories = [carry_factory]
-        if caps["ta_usd"]:
+        if caps["ta_usd"] and not native_ta:
             bindings.append(PolicyBinding("ta", (2,), 2, 2, caps["ta_usd"] * 10**8))
             factories.append(ta_factory)
         self.policies = tuple((b, f()) for b, f in zip(bindings, factories))

@@ -10,7 +10,11 @@ impl CarrySessionV1 {
         action: &OrderActionV1,
     ) -> FinancialResult<()> {
         self.preflight_order_frontier(action)?;
+        self.guard_bar_controller_action(action)?;
         match action {
+            OrderActionV1::ConfigureBarController(config) => self.configure_bar_controller(event, config)?,
+            OrderActionV1::BarControllerOpen(open) => self.bar_controller_open(event, open)?,
+            OrderActionV1::BarControllerRange(range) => self.bar_controller_range(event, range)?,
             OrderActionV1::ConfigureBusinessResponses(plan) => {
                 self.configure_business_responses(plan, event.available_at)?;
             }
@@ -174,6 +178,7 @@ impl CarrySessionV1 {
         }
         self.refresh_algorithms(event, action)?;
         self.refresh_packages(event, action)?;
+        self.refresh_bar_controller(event, action)?;
         self.capture_report_frontier(event, action)?;
         self.report.visited += 1;
         self.report.last_event = Some(event.event_id);

@@ -200,6 +200,12 @@ pub(crate) fn lower_event(row: &Bound<'_, PyAny>) -> PyResult<CarryEventV1> {
             value: reference.to_string().parse::<f64>().map_err(error)?,
             maximum_age_ns: *age,
         },
+        (kind, values) if kind.starts_with("ta_bar_") => {
+            if row.getattr("fees")?.len()? != 0 {
+                return Err(error("OHLC controller events cannot contain carry fees"));
+            }
+            A::Order(crate::bar_controller_request::lower(kind, values)?)
+        }
         _ => return Err(error("unsupported carry kind/payload shape")),
     };
     let mut fees = Vec::new();

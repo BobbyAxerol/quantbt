@@ -31,6 +31,8 @@ def financial_wfo_economics_identity(value):
     """
     request = financial_component(value)
     orders, carry = request.order_bundle, request.carry_bundle
+    if carry is not None and any(event.kind.startswith("ta_bar_") for event in carry.events):
+        raise NotImplementedError("FINANCIAL_WFO_PROFILE_UNSUPPORTED: OHLC controller is a separately admitted APF replay")
     if orders is not None and (orders.fee_profiles or orders.definition_events
             or orders.algorithm_bundle is not None or orders.package_bundle is not None
             or orders.liquidity_bundle is not None):

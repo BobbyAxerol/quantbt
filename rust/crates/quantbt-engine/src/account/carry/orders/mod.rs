@@ -26,3 +26,4 @@ mod reports;
 mod resources;
 mod risk;
 mod scheduling;
+pub(in crate::account::carry) mod ta_bar_controller;

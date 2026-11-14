@@ -55,6 +55,14 @@ class NativeFinancialReplayResult:
             }
         if "funding_entitlement_policy" in self.metadata:
             report["funding_entitlement_policy"] = self.metadata["funding_entitlement_policy"]
+        if self.metadata.get("bar_controller_schema") is not None:
+            from copy import deepcopy
+            snapshot = getattr(self.native, "bar_controller", None)
+            if snapshot is not None and (type(snapshot) is not dict
+                    or type(snapshot.get("schema_version")) is not int or snapshot["schema_version"] != 1):
+                raise RuntimeError("unsupported native OHLC controller report schema")
+            report["bar_controller"] = (deepcopy(snapshot) if snapshot is not None else {
+                "status": "UNAVAILABLE", "reason": "CONTROLLER_NOT_CONFIGURED_OR_EXECUTION_INCOMPLETE"})
         if self.metadata.get("family_schema") is not None:
             report["family"] = {key: self.metadata[key] for key in (
                 "family", "family_schema", "family_facade", "family_spec_digest",
@@ -183,6 +191,12 @@ def adapt_native_financial_result(request, native, *, extra_metadata=None):
             "financial_transport_capabilities": envelope.handshake.required_capabilities,
             "financial_transport_fingerprint": envelope.handshake.fingerprint,
         })
+    if request.carry_bundle is not None and any(row.kind == "ta_bar_configure_v1" for row in request.carry_bundle.events):
+        metadata.update(bar_controller_schema=1,
+            bar_controller_authority="NATIVE_CONTROLLER_EXISTING_FINANCIAL_OWNER",
+            bar_controller_product="MODELED_USD_PER_ETHUSDT_INDEX_POINT_NOT_OBSERVED_ETH_USD",
+            bar_controller_timing="MODELED_RANGE_END_PLUS_1MS_OPEN_PLUS_2MS_NO_BACKDATE",
+            bar_controller_default_promotion=False)
     metadata.update(extra_metadata or {})
     history = None
     if request.observation_plan is not None:
