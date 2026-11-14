@@ -14,14 +14,16 @@ from .controller_ingress_native import spent
 
 ROOT = Path(__file__).resolve().parents[2]
 FIRST_READ = datetime(2026, 11, 14, 19, 58, 13, tzinfo=timezone.utc).timestamp()
+SOURCE_DEADLINE = datetime(2026, 11, 14, 21, 14, 45, tzinfo=timezone.utc).timestamp()
 BASE = ROOT/".maturin/q121-16-6/attempt-001"
 NATIVE = BASE/"joint-audit-native-06"
+PREVIOUS_RUNTIME = BASE/"joint-pilot-runtime-01"
 WHEEL = NATIVE/"wheels/quantbt_native-0.4.4-cp312-cp312-manylinux_2_34_x86_64.whl"
 WHEEL_SHA = "03ea0ad1afd47c4306cf06b4bcec0d69afed259d02f75d833984c097e23935d3"
 SOURCE_ORDER = ("pure", "architecture")
-RUNTIME_ORDER = ("stage", "surface", "prepare", "BUDGET_V1", "BUDGET_V2", "BASE_WEEK", "BLEND_WEEK", "reconcile")
+RUNTIME_ORDER = ("stage", "surface", "recover", "BLEND_WEEK", "reconcile")
 TESTS = tuple("tests/q12116/test_joint166_"+name+".py" for name in (
-    "tape", "facts", "inputs", "schedule", "accounting", "history", "cache", "pilot")) + (
+    "tape", "facts", "inputs", "schedule", "accounting", "history", "cache", "pilot", "price_order")) + (
     "tests/q12116/test_joint_fx_binding.py", "tests/tools/test_controller_native_surface.py",
     "tests/q12116/test_controller_actual_ownership.py", "tests/q12116/test_joint166_pilot_custody.py")
 
@@ -35,7 +37,7 @@ class Context(Base):
 
     @property
     def lane(self):
-        return BASE/f"joint-pilot-{self.mode}-{'03' if self.mode == 'source' else '01'}"
+        return BASE/f"joint-pilot-{self.mode}-{'05' if self.mode == 'source' else '03'}"
 
     @property
     def tests(self):
@@ -80,7 +82,7 @@ def resources(context, *, entry=False):
     fs = os.statvfs(ROOT)
     ram = next(int(r.split()[1])*1024 for r in Path("/proc/meminfo").read_text().splitlines()
                if r.startswith("MemAvailable:"))
-    roots = tuple(BASE.glob("joint-pilot-source-*")) if context.mode == "source" else (context.lane,)
+    roots = tuple(BASE.glob("joint-pilot-"+context.mode+"-*"))
     scratch = sum(allocated(root/"scratch") for root in roots)
     retained = sum(q.retained_bytes(root) for root in roots)
     scratch_cap, retained_cap = ((64, 32) if context.mode == "source" else (512, 80))
@@ -119,7 +121,7 @@ def seal(context):
     if context.lane.exists():
         raise ValueError("fresh create-only pilot lane required")
     source = source_gate() if context.mode == "runtime" else None
-    if context.mode == "source" and time.time()+60 >= FIRST_READ+3600:
+    if context.mode == "source" and time.time()+60 >= SOURCE_DEADLINE:
         raise ValueError("source preparation deadline exhausted")
     native = json.loads((NATIVE/"seal.json").read_bytes())
     if any(q.digest(ROOT/name) != sha for name,sha in native["pins"].items()
@@ -131,12 +133,18 @@ def seal(context):
         "contracts/module_ownership.json", "docs/upgrades/q121-16/JOINT_REPLAY_PILOT_PREPARATION.md",
         "docs/upgrades/q121-16/JOINT_PILOT_SOURCE_SUCCESSOR_01.md",
         "docs/upgrades/q121-16/JOINT_PILOT_SOURCE_SUCCESSOR_02.md",
+        "docs/upgrades/q121-16/JOINT_PILOT_COLD_RECOVERY_ADMISSION.md",
+        "docs/upgrades/q121-16/JOINT_PILOT_EQUIVALENT_PREFIX_RECOVERY.md",
         "docs/upgrades/q121-16/JOINT_TAPE_CLOCK_AND_DISTANCE_CONTRACT.md"], cwd=ROOT).decode().split("\0")
     pins = {name:q.digest(ROOT/name) for name in names if name and (ROOT/name).is_file()}
     held = (BASE/"packet-b-fx-f1-01/reference-pack.json", BASE/"packet-b-native-schedules-02/schedules.json",
             ROOT/".maturin/q121-16-3/attempt-001/market-facts-review-v3.json", WHEEL,
             NATIVE/"commands/native-build/receipt.json", NATIVE/"commands/native-build/rust-pins.json")
     pins.update({str(path.relative_to(ROOT)):q.digest(path) for path in held})
+    for prior_runtime in BASE.glob("joint-pilot-runtime-*"):
+        for path in prior_runtime.rglob("*"):
+            if path.is_file() and not path.is_relative_to(prior_runtime/"scratch"):
+                pins[str(path.relative_to(ROOT))] = q.digest(path)
     if context.mode == "source":
         for previous in BASE.glob("joint-pilot-source-*"):
             for path in previous.rglob("*"):
@@ -153,13 +161,20 @@ def seal(context):
     previous = tuple(p for p in BASE.glob("joint-pilot-source-*/commands/*/receipt.json")
                      if not p.is_relative_to(context.lane)) if context.mode == "source" else ()
     prior = sum(json.loads(p.read_bytes())["wall_seconds"] for p in previous)
+    deadline = SOURCE_DEADLINE
+    if context.mode == "runtime":
+        original = json.loads((PREVIOUS_RUNTIME/"seal.json").read_bytes())
+        prior = original["prior_command_seconds"] + sum(json.loads(p.read_bytes())["wall_seconds"]
+            for root in BASE.glob("joint-pilot-runtime-*") if root != context.lane
+            for p in (root/"commands").glob("*/receipt.json"))
+        deadline = original["deadline"]
     q.save(context.lane/"seal.json", dict(schema="quantbt.joint166.four_pilot.v1", mode=context.mode,
-        start=start, deadline=FIRST_READ+3600 if context.mode == "source" else start+2700,
+        start=start, deadline=deadline,
         commands={n:context.command(n) for n in context.order}, tests=list(TESTS), pins=pins,
         bootstrap_library=dict(path=str(library), sha256=q.digest(library)), resources=before,
         prior_command_seconds=prior, limits=dict(command_seconds=600 if context.mode == "source" else 1800,
             account_seconds=120, rss_bytes=context.rss_limit(None)),
-        financial_invocations_authorized=0 if context.mode == "source" else 4,
+        financial_invocations_authorized=0 if context.mode == "source" else 1,
         cleanup_inventory=[str(p.relative_to(ROOT)) for p in
             (context.roots if context.mode == "source" else (context.target, context.lane/"scratch/pytest"))]))
     return dict(status="SEALED_NOT_EXECUTED", mode=context.mode, pins=len(pins))

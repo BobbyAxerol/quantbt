@@ -9,8 +9,9 @@ Seven-bucket journal continuity is separate from economic verification against
 original fills and source carry facts. Fees, conversions and funding use exact
 rational half-even arithmetic. Realized PnL uses the declared binary-pricing
 boundary, independently calculated from actual fills, not native PnL getters.
-``audit_history`` additionally certifies requested observations against unique
-committed journal prefixes and source price vintages. Execution fidelity, policy,
+``audit_history`` additionally certifies requested observations against committed
+journal prefixes and source price vintages. Equivalent economic states do not
+imply an identifiable exact commit ordinal. Execution fidelity, policy,
 margin admission and campaign acceptance remain outside scope. Unsupported paths
 cannot yield ``financial_pass=True``. A mismatch raises AccountingMismatch.
 """
@@ -282,17 +283,9 @@ def _spot(fills, operations, used):
         _claim(operations, used, matches.pop(), expected, fill["economic"], fill["available"])
 
 
-def _source_prices(r):
-    events = () if r.carry_bundle is None else r.carry_bundle.events
-    selected = sorted((e for e in events if e.available_at <= r.as_of and e.kind in
-        ("fx", "mark", "ta_bar_open_v1", "ta_bar_range_v1")), key=lambda e: e.available_at)
-    seen = set()
-    for e in selected:
-        key = (0 if e.kind == "fx" else 1, e.payload[0] if e.kind in ("fx", "mark") else 1)
-        if (e.available_at, key) in seen:
-            raise UnsupportedAccounting("same-clock competing source price revisions need dispatch-order evidence")
-        seen.add((e.available_at, key))
-    return selected
+def _source_prices(r, n=None):
+    from .joint166_price_order import source_prices
+    return source_prices(r, n, read_array=_a)
 
 
 def _update_source_price(prices, e):
@@ -416,7 +409,7 @@ def _carry(r, n, fills, operations, used):
     outstanding.extend("conversion:" + str(key) for key, value in conversions.items() if value[0] or value[1])
     prices = {(kind, i): _price(p) for kind, values in ((0, r.fx), (1, r.marks))
               for i, p in enumerate(values) if p is not None}
-    for e in _source_prices(r):
+    for e in _source_prices(r, n):
         _update_source_price(prices, e)
     return prices, outstanding
 
@@ -550,6 +543,32 @@ def _valuation(r, n, wallet, positions, prices, *, index=-1, buffers=None):
     return dict(status="PASS", nav=float(nav))
 
 
+def _lifecycle(r, n, wallet, positions, outstanding):
+    """Terminal MTM may retain inventory; it must not hide debt or claims."""
+    expected = [f"account0/instrument{i}: open lots={state[0]}"
+                for i, state in positions.items() if state[0]]
+    actual = n.carry_outstanding
+    _need(isinstance(actual, (list, tuple)) and all(type(s) is str for s in actual),
+          "native outstanding disclosure type")
+    position_rows = [s for s in actual if s.startswith("account") and "/instrument" in s]
+    _need(Counter(position_rows) == Counter(expected), "open-position outstanding disclosure mismatch")
+    expected_status = "OUTSTANDING_OR_CENSORED" if actual or n.carry_pending_events else "NO_OUTSTANDING_OBLIGATIONS"
+    _need(n.lifecycle_status == expected_status, "native lifecycle disposition mismatch")
+    unmatched = list((Counter(actual) - Counter(expected)).elements())
+    pending = bool(outstanding or n.carry_pending_events or unmatched
+        or _a(n, "transfer_claims", 5).size or _a(n, "reservation_metadata_u64", 4, "<u8").size
+        or any(any(b[2:]) for b in wallet.values())
+        or r.opening_transfer_claims or r.opening_reservations)
+    if outstanding or any(any(b[2:]) for b in wallet.values()):
+        _need(bool(unmatched) and n.lifecycle_status == "OUTSTANDING_OR_CENSORED",
+              "missing outstanding lifecycle disclosure")
+    return dict(status="UNSUPPORTED" if pending else "PASS", lifecycle_complete=not pending and not expected,
+                terminal_policy="MARK_TO_MARKET_NO_FORCED_FLATTEN", expected_open_positions=expected,
+                native_outstanding=list(actual), unmatched_outstanding=unmatched,
+                source_outstanding=list(outstanding), pending_events=int(n.carry_pending_events),
+                reason="debt/claim/reservation/pending completion not certified" if pending else None)
+
+
 def audit(request, result):
     """Reconcile normalized cold output; missing capability is never a full PASS.
 
@@ -607,19 +626,9 @@ def audit(request, result):
                                       for currency in range(3)), "unexplained economic/debt posting")
                 checks["unexplained_postings"] = dict(status="PASS")
                 run("terminal_nav", lambda: _valuation(r, n, wallet, positions, prices))
-                has_obligations = bool(outstanding or n.carry_outstanding or n.carry_pending_events
-                    or _a(n, "transfer_claims", 5).size
-                    or _a(n, "reservation_metadata_u64", 4, "<u8").size
-                    or any(any(b[2:]) for b in wallet.values()))
-                if outstanding or any(any(b[2:]) for b in wallet.values()):
-                    _need(bool(n.carry_outstanding) and n.lifecycle_status == "OUTSTANDING_OR_CENSORED",
-                          "missing outstanding lifecycle disclosure")
-                if has_obligations or r.opening_transfer_claims or r.opening_reservations:
+                checks["lifecycle"] = _lifecycle(r, n, wallet, positions, outstanding)
+                if checks["lifecycle"]["status"] != "PASS":
                     missing.append("outstanding/opening debt, claims, locks or pending lifecycle: independent completion not certified")
-                    checks["lifecycle"] = dict(status="UNSUPPORTED", expected_outstanding=outstanding)
-                else:
-                    _need(n.lifecycle_status == "NO_OUTSTANDING_OBLIGATIONS", "lifecycle status contradicts cleared obligations")
-                    checks["lifecycle"] = dict(status="PASS")
         run("controller_report_join", lambda: _controller(n, fills, joins))
     if getattr(n, "carry_rejected", 0) or getattr(n, "carry_shortfalls", 0):
         missing.append("rejected/shortfall carry requires separate rejection oracle")
@@ -628,6 +637,7 @@ def audit(request, result):
     passed = not missing and all(c.get("status") in ("PASS", "RECONCILED_UNAVAILABLE") for c in checks.values())
     return dict(schema_version=1, status="RECONCILED_SUPPORTED_SCOPE" if passed else "PARTIAL_UNSUPPORTED",
                 financial_pass=passed, checks=checks, missing=missing,
+                lifecycle_complete=checks.get("lifecycle", {}).get("lifecycle_complete", False),
                 limits=["Terminal accounting only; no interim NAV/path or execution/admission certification.",
                         "Reservation sizing, policy equivalence, activity and economic benefit are not certified."])
 
@@ -671,6 +681,20 @@ def _history_layout(r, h):
     return b
 
 
+def _equivalent_prefix(candidates):
+    """Earliest feasible frontier preserves existence of a monotone prefix path."""
+    _need(bool(candidates), "event snapshot has no committed money/position prefix")
+    first = candidates[0]
+    def signature(candidate):
+        _, wallet, positions = candidate
+        return (tuple((c, tuple(v)) for c, v in sorted(wallet.items())),
+                tuple((p, v[0], float(v[1]).hex(), v[2]) for p, v in sorted(positions.items())))
+    if any(signature(c) != signature(first) for c in candidates[1:]):
+        raise UnsupportedAccounting("multiple compatible prefixes have different economic states")
+    return first, dict(candidate_count=len(candidates), earliest_cursor=first[0],
+        latest_cursor=candidates[-1][0], exact_commit_ordinal_known=len(candidates) == 1)
+
+
 def _history_audit(r, n, b):
     _, operations = _ledger(r, n)
     # Money effects and position rows were independently checked by audit().
@@ -693,8 +717,9 @@ def _history_audit(r, n, b):
     prices = {(kind, i): _price(p) for kind, values in ((0, r.fx), (1, r.marks))
               for i, p in enumerate(values) if p is not None}
     sources = {} if r.carry_bundle is None else {e.event_id: e for e in r.carry_bundle.events}
-    price_events = _source_prices(r)
+    price_events = _source_prices(r, n)
     price_cursor, cursor, scans, seen, unavailable = 0, 0, 0, set(), []
+    equivalent = []
     def rows(group, name, i):
         lo, hi = map(int, b[group + "_offsets"][i:i + 2])
         return b[name][lo:hi]
@@ -763,14 +788,14 @@ def _history_audit(r, n, b):
                     if matches():
                         matches_at.append((cursor, {c: v.copy() for c, v in wallet.items()},
                                            {p: v.copy() for p, v in positions.items()}))
-                        if len(matches_at) > 1:
-                            raise UnsupportedAccounting(f"ambiguous event prefix at snapshot {i}")
                     if cursor == len(timeline) or timeline[cursor][1]["available"] > sampled:
                         break
                     advance(*timeline[cursor])
                     cursor += 1
-                _need(len(matches_at) == 1, "event snapshot has no committed money/position prefix")
-                cursor, wallet, positions = matches_at[0]
+                selected, frontier = _equivalent_prefix(matches_at)
+                cursor, wallet, positions = selected
+                if not frontier["exact_commit_ordinal_known"]:
+                    equivalent.append(dict(index=i, **frontier))
         verdict = _valuation(r, n, wallet, positions, prices, index=i, buffers=b)
         if verdict["status"] != "PASS":
             unavailable.append(dict(index=i, sampled_at=sampled, **verdict))
@@ -782,14 +807,16 @@ def _history_audit(r, n, b):
                 history_pass=True, valuation_complete=not unavailable, snapshots_checked=len(b["kinds"]),
                 grids_checked=len(r.observation_plan.grid_times), unavailable=unavailable,
                 valid_grids=len(r.observation_plan.grid_times) - sum(int(b["kinds"][v["index"]] == 4) for v in unavailable),
-                scope="opening/event/grid/closing NAV; unique committed money/position prefixes; source price vintages")
+                economically_equivalent_frontiers=equivalent,
+                exact_event_commit_ordinals_known=not equivalent,
+                scope="opening/event/grid/closing NAV; monotone committed prefixes with identical economic states; source price vintages")
 
 
 def audit_history(request, result):
     """Independent NAV at all requested rows, gated by the terminal money audit.
 
     No account invocation or matching is performed. Missing/stale prices stay
-    unavailable; ambiguous event frontiers and unsupported profiles are explicit.
+    unavailable; equivalent-state frontiers and unsupported profiles are explicit.
     financial_pass/history_pass certify reconciliation, not valuation coverage:
     RECONCILED_UNAVAILABLE can pass both, while valuation_complete is false and
     unavailable/valid_grids retain the exact support for subsequent measurement.
@@ -806,6 +833,7 @@ def audit_history(request, result):
             raise UnsupportedAccounting("history debt/opening reservation/claim scope")
         verdict = _history_audit(r, n, _history_layout(r, n.observation_history))
         verdict["financial_pass"] = verdict["history_pass"]
+        verdict["lifecycle_complete"] = base["lifecycle_complete"]
         return verdict
     except UnsupportedAccounting as exc:
         return dict(status="UNSUPPORTED", history_pass=False, financial_pass=False, reason=str(exc))

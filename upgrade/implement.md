@@ -49157,7 +49157,18 @@ full scope, oldFAIL/INCONCLUSIVE/evidence and actual financial requirements;
 CI/release/publication remain separate. Existing status below is the entry
 snapshot until new source/runtime/financial/visual evidence supersedes it.
 
-**Status:** PARTIAL_ELEVEN_ACTUAL_CONTROLS_PASS_LONG_JOINT_REPLAY_PENDING.
+**Status:** PARTIAL_ELEVEN_CONTROLS_AND_FOUR_JOINT_PILOTS_PASS_LONG_REPLAY_PENDING.
+Latest[four bounded pilots](../docs/upgrades/q121-16/JOINT_FOUR_PILOT_REPORT.md):
+4actual accounts/0reruns, full native/public output and V1/V2 parity PASS.
+P0/Pnew10 have544/2140valid snapshots,33/44postings and2/3fills; independent
+terminal/history NAV, funding/fees/positions and ownership PASS. P0 was cold
+recovered from its original packet; both coldFAILs/costs remain. Open positions
+are marked/disclosed, lifecycle_complete=false, not forced flat. Source05 has
+104fresh/287verified reuse=391distinct currentPASS and architecturePASS.
+Runtime111.442325540s/source41.107195255s; final host cleanup175PIDs/3388pins,
+free+5971968B, staged consumer removed. Next full-input/emitter capacity and
+output admission precede all five unchanged730-day accounts, still NOT_RUN.
+No short-week contribution/speedup, wholephase or release claim is made.
 Latest[short-pilot source qualification](../docs/upgrades/q121-16/JOINT_PILOT_SOURCE_REPORT.md):
 371distinct current nodes,232fresh/139source-authenticated reuse, architecture
 PASS; two fixtureFAILs/costs retained. Four commands29.083120302s/peak163627008B;

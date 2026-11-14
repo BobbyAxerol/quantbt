@@ -58,13 +58,22 @@ def _binding(context, name, sha):
                 source_seal_sha256=lane.q.digest(context.lane/"seal.json"))
 
 
+def original_context(context):
+    return SimpleNamespace(root=context.root, lane=lane.PREVIOUS_RUNTIME)
+
+
+def case_context(context, name):
+    return original_context(context) if name in {"BUDGET_V1", "BUDGET_V2", "BASE_WEEK"} else context
+
+
 def _read_case(context, name):
     from . import joint166_pilot_prepare as inputs
-    row = json.loads((context.lane/"cases"/name/"capture.json").read_bytes())
-    packet = read_output(context.lane/"cases"/name/"packet",
+    origin = case_context(context, name)
+    row = json.loads((origin.lane/"cases"/name/"capture.json").read_bytes())
+    packet = read_output(origin.lane/"cases"/name/"packet",
                          manifest_sha256=row["manifest_sha256"])
     if (not packet.manifest["complete_output"] or packet.manifest["binding"] != row["binding"]
-            or row["binding"] != _binding(context, name, inputs.prepared(context)["cases"][name]["request_sha256"])):
+            or row["binding"] != _binding(origin, name, inputs.prepared(original_context(context))["cases"][name]["request_sha256"])):
         raise ValueError("complete original case/source/request binding required")
     return packet
 
@@ -102,11 +111,16 @@ def _failed(context, root, error, binding):
 
 
 def case(context, name):
+    if name != "BLEND_WEEK":
+        raise ValueError("only the single unused pilot may execute in this successor")
+    previous = {p.parent.name for p in (lane.PREVIOUS_RUNTIME/"cases").glob("*/account-intent.json")}
+    if previous != {"BUDGET_V1", "BUDGET_V2", "BASE_WEEK"}:
+        raise ValueError("exactly three original invocations and one unused pilot required")
     core, identity = load()
     from . import joint166_pilot_prepare as inputs
     from examples.q121_public_ta import generate
     from .controller_controls import request_sha256
-    facts, prepared = inputs.restored(context)
+    facts, prepared = inputs.restored(original_context(context))
     request, joint = inputs.request_for(name, facts, generate)
     sha = request_sha256(request)
     if sha != prepared["cases"][name]["request_sha256"]:
@@ -169,15 +183,70 @@ def case(context, name):
     return value
 
 
+def recover(context):
+    """Reconcile the already captured P0 owner without a public simulate call."""
+    from .controller_native.bootstrap import FinanceGuard
+    _, identity = load()
+    guard = FinanceGuard()
+    sys.setprofile(guard.profile)
+    try:
+        value = _recover_output(context, identity)
+    finally:
+        sys.setprofile(None)
+    if guard.denied:
+        raise ValueError("cold recovery attempted financial execution")
+    return value
+
+
+def _recover_output(context, identity):
+    from . import joint166_pilot_prepare as inputs
+    from .controller_controls import request_sha256
+    from .joint166_accounting import audit, audit_history
+    from .joint166_history import validate_history
+    facts, prepared = inputs.restored(original_context(context))
+    request, joint = inputs.request_for("BASE_WEEK", facts, None)
+    if request_sha256(request) != prepared["cases"]["BASE_WEEK"]["request_sha256"]:
+        raise ValueError("cold account request drift")
+    packet = _read_case(context, "BASE_WEEK")
+    _, history = validate_history(packet.result, request)
+    money, path = audit(request, packet.result), audit_history(request, packet.result)
+    root = context.lane/"cases/BASE_WEEK"
+    save(root/"accounting.json", dict(terminal=money, history=path))
+    if not money["financial_pass"] or not path["financial_pass"]:
+        raise ValueError("cold accounting/history still incomplete; no account retry")
+    origin = original_context(context).lane/"cases/BASE_WEEK"
+    capture = json.loads((origin/"capture.json").read_bytes())
+    proof = json.loads((origin/"ownership.json").read_bytes())
+    value = dict(status="PASS_COLD_RECOVERY_NO_ACCOUNT_RERUN", case_id="BASE_WEEK",
+        request_sha256=request_sha256(request), manifest_sha256=capture["manifest_sha256"],
+        financial_invocations=1, newly_executed_financial_invocations=0,
+        account_seconds=capture["account_seconds"], history=history, ownership=proof,
+        money=dict(terminal=money, history=path), array_count=packet.manifest["array_count"],
+        raw_bytes=packet.manifest["raw_bytes"], encoded_bytes=packet.manifest["encoded_bytes"],
+        wheel_sha256=identity["wheel_sha256"], native_nav=packet.result.native.nav,
+        native_status=packet.result.native.status,
+        original_fills=packet.result.native.order_execution.original_fill_count,
+        source_counts=prepared["cases"]["BASE_WEEK"]["input_witness"]["source_counts"],
+        long_account_qualification=False, economics_superiority_claim=False,
+        original_capture=str((origin/"capture.json").relative_to(context.root)))
+    save(root/"result.json", value)
+    return dict(status="PASS_COLD_RECOVERY_REUSE_TWO_CONTROLS", financial_invocations=0,
+        original_accounts_retained=3, recovered_account=value,
+        budget_parity=budget_parity(_read_case(context, "BUDGET_V1").result,
+                                    _read_case(context, "BUDGET_V2").result))
+
+
 def reconcile(context):
     from . import joint166_pilot_prepare as inputs
-    rows = {name:json.loads((context.lane/"cases"/name/"result.json").read_bytes()) for name in inputs.CASES}
+    rows = {name:json.loads(((original_context(context).lane if name in {"BUDGET_V1", "BUDGET_V2"}
+        else context.lane)/"cases"/name/"result.json").read_bytes()) for name in inputs.CASES}
     if sum(row["financial_invocations"] for row in rows.values()) != 4:
         raise ValueError("exactly four actual invocations required")
     parity = budget_parity(_read_case(context, "BUDGET_V1").result,
                           _read_case(context, "BUDGET_V2").result)
     result = dict(status="PASS_FOUR_BOUNDED_PILOTS_NOT_LONG_ACCEPTANCE", cases=rows,
-                  financial_invocations=4, budget_parity=parity, long_replays_remaining=5)
+                  financial_invocations=4, newly_executed_financial_invocations=1,
+                  budget_parity=parity, long_replays_remaining=5)
     save(context.lane/"result.json", result)
     return result
 
@@ -192,7 +261,7 @@ def main():
         return pure(context)
     lane.configure_runtime()
     value = (stage(context) if action == "stage" else load()[1] if action == "surface" else
-             preparation(context) if action == "prepare" else reconcile(context) if action == "reconcile"
+             recover(context) if action == "recover" else reconcile(context) if action == "reconcile"
              else case(context, action))
     save(context.lane/"commands"/action/"result.json", value)
     print(json.dumps(value, sort_keys=True, allow_nan=False), flush=True)

@@ -132,8 +132,10 @@ def golden():
                         (103, 3, 3, 0, 2, 0, 100_100_000_000, 0, 0),
                         (104, 13, 13, 0, 0, -100, 0, -100, 0),
                         (105, 14, 14, 0, 0, -100, 1_000_000, -100, 0)]),
-        carry_pending_events=0, carry_rejected=0, carry_shortfalls=0, carry_outstanding=[],
-        lifecycle_status="NO_OUTSTANDING_OBLIGATIONS", transfer_claims=ro(),
+        # MTM convention: the short perp remains open, without debt or forced flatten.
+        carry_pending_events=0, carry_rejected=0, carry_shortfalls=0,
+        carry_outstanding=["account0/instrument0: open lots=-100"],
+        lifecycle_status="OUTSTANDING_OR_CENSORED", transfer_claims=ro(),
         reservation_metadata_u64=ro(dtype="<u8"), capital_flows=ro(), product_pending_claims=ro(),
         account_ids=ro([0], "<u4"), account_nav=ro([20_012.013516], "<f8"),
         account_nav_valid=ro([True], "?"),
@@ -159,6 +161,8 @@ def test_literal_complete_joint_account_reconciles_without_mutation():
     original = out.native.posting_counts.tobytes()
     result = audit(r, out)
     assert result["financial_pass"] and result["status"] == "RECONCILED_SUPPORTED_SCOPE"
+    assert not result["lifecycle_complete"]
+    assert result["checks"]["lifecycle"]["expected_open_positions"] == ["account0/instrument0: open lots=-100"]
     assert result["checks"]["terminal_nav"]["nav"] == pytest.approx(20_012.013516)
     assert out.native.posting_counts.tobytes() == original
     assert out.native.bar_controller["audit"][0]["raw_stop_numerator"] == 1 << 95
@@ -209,7 +213,7 @@ def test_partial_or_capture_error_cannot_be_financial_pass(field):
 
 def test_outstanding_obligations_are_not_completion_pass():
     r, out = golden()
-    out.native.carry_outstanding = ["unqualified debt claim"]
+    out.native.carry_outstanding.append("unqualified debt claim")
     out.native.lifecycle_status = "OUTSTANDING_OR_CENSORED"
     result = audit(r, out)
     assert not result["financial_pass"]
@@ -424,3 +428,62 @@ def test_controller_close_published_after_horizon_is_not_a_price_vintage():
                         3_600_000_000_000, 3_600_001_000_000, 19, 1, received_at=3_600_001_000_000)
     r = replace(r, carry_bundle=replace(r.carry_bundle, events=(*r.carry_bundle.events, future)))
     assert future not in _source_prices(r)
+
+
+def test_equivalent_ledger_prefixes_certify_state_but_not_exact_commit_ordinal():
+    from tools.q121_runtime.joint166_accounting import _equivalent_prefix
+    first = (2, {0:[100, 0, 0, 0, 0, 0, 0]}, {0:[-1, 100., 0]})
+    second = (4, {0:[100, 0, 0, 0, 0, 0, 0]}, {0:[-1, 100., 0]})
+    selected, proof = _equivalent_prefix([first, second])
+    assert selected is first and proof == dict(candidate_count=2, earliest_cursor=2,
+        latest_cursor=4, exact_commit_ordinal_known=False)
+
+
+@pytest.mark.parametrize("part", ("cash", "basis", "lots"))
+def test_distinct_economic_states_cannot_hide_behind_prefix_ambiguity(part):
+    from copy import deepcopy
+    from tools.q121_runtime.joint166_accounting import _equivalent_prefix, UnsupportedAccounting
+    first = (2, {0:[100, 0, 0, 0, 0, 0, 0]}, {0:[-1, 100., 0]})
+    second = deepcopy((4, first[1], first[2]))
+    if part == "cash": second[1][0][0] += 1
+    if part == "basis": second[2][0][1] += 1e-10
+    if part == "lots": second[2][0][0] -= 1
+    with pytest.raises(UnsupportedAccounting, match="different economic states"):
+        _equivalent_prefix([first, second])
+
+
+@pytest.mark.parametrize("rows", ([], ["account0/instrument0: open lots=-101"],
+                                 ["account0/instrument0: open lots=0"]))
+def test_open_inventory_disclosure_must_match_independent_lots(rows):
+    r, out = golden()
+    out.native.carry_outstanding = rows
+    with pytest.raises(AccountingMismatch, match="open-position outstanding disclosure"):
+        audit(r, out)
+
+
+def test_native_cannot_mark_open_inventory_as_flat_lifecycle():
+    r, out = golden()
+    out.native.lifecycle_status = "NO_OUTSTANDING_OBLIGATIONS"
+    with pytest.raises(AccountingMismatch, match="native lifecycle disposition"):
+        audit(r, out)
+
+
+def test_pending_events_remain_unsupported_despite_valid_open_mtm_disclosure():
+    r, out = golden()
+    out.native.carry_pending_events = 1
+    result = audit(r, out)
+    assert not result["financial_pass"] and not result["lifecycle_complete"]
+    assert result["checks"]["lifecycle"]["pending_events"] == 1
+    assert result["checks"]["lifecycle"]["native_outstanding"] == out.native.carry_outstanding
+
+
+def test_source_order_wrapper_passes_native_and_strict_reader(monkeypatch):
+    import sys
+    from tools.q121_runtime import joint166_accounting as subject
+    seen, owner, r = {}, object(), request()
+    def source_prices(request, native, *, read_array):
+        seen.update(request=request, native=native, reader=read_array)
+        return []
+    monkeypatch.setitem(sys.modules, "tools.q121_runtime.joint166_price_order", NS(source_prices=source_prices))
+    assert subject._source_prices(r, owner) == []
+    assert seen == dict(request=r, native=owner, reader=subject._a)

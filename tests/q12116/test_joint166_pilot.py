@@ -71,7 +71,7 @@ def lane_fixture(tmp_path):
     root = tmp_path / ".maturin/q121-16-6/attempt-001"
     native = root / "joint-audit-native-06"
     lane = definitions("tools/q121_runtime/joint166_pilot_lane.py",
-        ("FIRST_READ", "WHEEL_SHA", "SOURCE_ORDER", "RUNTIME_ORDER", "TESTS", "Context",
+        ("FIRST_READ", "SOURCE_DEADLINE", "PREVIOUS_RUNTIME", "WHEEL_SHA", "SOURCE_ORDER", "RUNTIME_ORDER", "TESTS", "Context",
          "resources", "verify", "source_gate", "seal", "run_source", "configure_runtime"),
         Base=base.Context, ROOT=tmp_path, BASE=root, NATIVE=native,
         WHEEL=native / "wheels/quantbt_native-0.4.4.whl", Path=Path, datetime=datetime,
@@ -129,7 +129,7 @@ def test_context_commands_environment_and_resources_are_mode_specific(tmp_path, 
 
 def test_four_case_roster_has_no_optimizer_or_long_launch(tmp_path):
     lane = lane_fixture(tmp_path)
-    assert lane.RUNTIME_ORDER == ("stage", "surface", "prepare", *CASES, "reconcile")
+    assert lane.RUNTIME_ORDER == ("stage", "surface", "recover", "BLEND_WEEK", "reconcile")
     assert lane.SOURCE_ORDER == ("pure", "architecture")
     assert len(set(lane.RUNTIME_ORDER)) == len(lane.RUNTIME_ORDER)
     assert "tests/q12116/test_joint166_pilot.py" in lane.TESTS
@@ -197,7 +197,7 @@ def test_sealed_identity_rejects_drift(tmp_path, mutation):
         lane.verify(context)
 
 
-@pytest.mark.parametrize("mode,seconds,rss,invocations", (("source", 600, 512, 0), ("runtime", 1800, 2048, 4)))
+@pytest.mark.parametrize("mode,seconds,rss,invocations", (("source", 600, 512, 0), ("runtime", 1800, 2048, 1)))
 def test_seal_preserves_fixed_clocks_budgets_and_source_receipts(tmp_path, mode, seconds, rss, invocations):
     lane = lane_fixture(tmp_path)
     now = lane.FIRST_READ + 120
@@ -218,11 +218,12 @@ def test_seal_preserves_fixed_clocks_budgets_and_source_receipts(tmp_path, mode,
     calls = []
     lane.subprocess = SimpleNamespace(check_output=lambda *a, **k: b"", run=lambda *a, **k: calls.append((a, k)))
     lane.resources = lambda context, *, entry=False: dict(entry=entry)
+    write_json(lane.PREVIOUS_RUNTIME/"seal.json", dict(prior_command_seconds=0., deadline=now+1234))
     context = lane.Context(mode)
     assert lane.seal(context)["status"] == "SEALED_NOT_EXECUTED"
     entry = json.loads((context.lane / "seal.json").read_bytes())
     assert entry["start"] == now
-    assert entry["deadline"] == (lane.FIRST_READ + 3600 if mode == "source" else now + 2700)
+    assert entry["deadline"] == (lane.SOURCE_DEADLINE if mode == "source" else now + 1234)
     assert entry["limits"] == dict(command_seconds=seconds, account_seconds=120, rss_bytes=rss * MIB)
     assert entry["prior_command_seconds"] == 0.0
     assert entry["financial_invocations_authorized"] == invocations
@@ -238,7 +239,7 @@ def test_seal_preserves_fixed_clocks_budgets_and_source_receipts(tmp_path, mode,
 
 def test_source_deadline_is_not_rebased_by_late_seal(tmp_path):
     lane = lane_fixture(tmp_path)
-    lane.time = SimpleNamespace(time=lambda: lane.FIRST_READ + 3540)
+    lane.time = SimpleNamespace(time=lambda: lane.SOURCE_DEADLINE - 60)
     with pytest.raises(ValueError, match="deadline exhausted"):
         lane.seal(lane.Context("source"))
     assert not lane.Context("source").lane.exists()

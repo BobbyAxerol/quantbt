@@ -9,6 +9,7 @@ import pytest
 from tools.q121_runtime import qualify as q
 from tools.q121_runtime import joint166_pilot_prepare as prep
 from tools.q121_runtime.joint166_pilot_worker import budget_parity
+from tools.q121_runtime.joint166_pilot_worker import original_context, case_context
 
 
 def test_storage_version_is_the_only_change_in_fixed_requests():
@@ -70,6 +71,17 @@ def authenticated_preparation(tmp_path):
 def test_preparation_manifest_is_bound_to_completed_command_log(tmp_path):
     context, value = authenticated_preparation(tmp_path)
     assert prep.prepared(context) == value
+
+
+def test_three_retained_cases_keep_their_original_packet_roots(tmp_path, monkeypatch):
+    from tools.q121_runtime import joint166_pilot_lane as lane
+    original = tmp_path/"old"
+    monkeypatch.setattr(lane, "PREVIOUS_RUNTIME", original)
+    context = NS(root=tmp_path, lane=tmp_path/"new")
+    assert original_context(context).lane == original
+    for name in ("BUDGET_V1", "BUDGET_V2", "BASE_WEEK"):
+        assert case_context(context, name).lane == original
+    assert case_context(context, "BLEND_WEEK") is context
 
 
 @pytest.mark.parametrize("part", ("manifest", "log", "receipt", "duplicate"))
