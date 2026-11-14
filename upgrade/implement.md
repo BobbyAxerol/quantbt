@@ -49147,7 +49147,7 @@ historical receipts and unrelated owner hunk; no merge, tag, release or publish.
 <a id="q121-16-6"></a>
 #### Phase Q121-16.6 - APF Real Archives, Marginal Economics And Researcher Output Acceptance
 
-**Status:** PARTIAL_PACKET_B_NATIVE_METADATA_PASS_PUBLIC_ACCOUNTS_HELD.
+**Status:** PARTIAL_PACKET_B_PUBLIC_PREPARATION_97_PASS_1_FIXTURE_FAIL.
 Historical N03fourannual panels/eightplot requests remain qualified. Owner
 approved the remaining shared-capital/APF, numeraire and presets; the additive
 read-only joint-account comparison/report source now has98current parentPASS,
@@ -49156,6 +49156,8 @@ source has322cold Python parents/architecturePASS. Separate native execution
 has694RustPASS and one wheel/RECORDPASS; approved bootstrap successor now
 has206Python/surface/20caps/architecturePASS, keeping original harnessFAIL.
 Actual public USDfunding/getter controls, five accounts and visuals stayHELD.
+Latest source/cold preparation has97PASS/1tamper-fixtureFAIL; remaining pure,
+request-manifest export and architectureNOT_RUN. Full output bounds stayHELD.
 Subsequent F0/F1FXreference and74input-source parentsPASS with explicit gaps;
 48native schedule projections extracted, source-only funding inputs qualified.
 See [current Packet B report](../docs/upgrades/q121-16/PACKET_B_SOURCE_REPORT.md),
@@ -49289,6 +49291,27 @@ Python account. OriginalFAIL/051b4c5source retained, not relabeled. Host167PIDs/
 whole16.6. [Next public controls preparation](../docs/upgrades/q121-16/PACKET_B_PUBLIC_CONTROLS_PREPARATION_PROPOSAL.md)
 awaits approval: financial/getter controls, full-audit long-output, five joint
 accounts and actual visual roles remain, no16.7/CI/release authority.
+
+**Journal / 2026-11-14 approved public-controls preparation:**
+[registration](../docs/upgrades/q121-16/PACKET_B_PUBLIC_CONTROLS_SOURCE_REGISTRATION.md),
+[report](../docs/upgrades/q121-16/PACKET_B_PUBLIC_CONTROLS_PREPARATION_REPORT.md),
+[facts](../docs/upgrades/q121-16/packet_b_public_controls_preparation_result.json).
+Fresh30m/300s grant13:54:56--14:24:56UTC;1369source/guide/artifact pins.
+Six fixed controls and eleven proposed accounts use existing typed transport,
+one native account, modeled USD/index-point and explicit payment.97current
+parentsPASS (37requests/oracle,60output),1negative-fixtureFAIL before corrupt
+hash assertion: publisher blob is correctly read-only. No source/test retry;
+remaining pure, final runtime manifest and architectureNOT_RUN. Native metadata
+proof remains scoped current;0native import/restore/account/build/network/render.
+Native/fullJSON/output-error/long audit certificates remainHELD; no Packet A cap
+waiver, trimming or implicit carry-coordination proof. Pure4.437050s/maxRSS
+116887552B; charged35.969337/300s including metadata/cleanup allowances.
+Sandbox cleanup stop retained, host continuation169PIDs/1669pins/0busyPASS;
+scratch0, allocated262144B removed/observedfree+249856B, retained1720320B/8MiB.
+[One fixture successor](../docs/upgrades/q121-16/PACKET_B_PUBLIC_CONTROLS_FIXTURE_SUCCESSOR_PROPOSAL.md)
+awaits approval; [eleven-account future roster](../docs/upgrades/q121-16/PACKET_B_PUBLIC_CONTROLS_NATIVE_PROPOSAL.md)
+isNOT_READY pending full output proof, not authority to run. Five long joint
+accounts, active carry coordinator and visuals remain; no16.7/CI/release.
 
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure

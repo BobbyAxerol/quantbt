@@ -1,5 +1,17 @@
 # Build And Test Cleanup
 
+Latest Q121-16.6 public controls preparation:
+[report](upgrades/q121-16/PACKET_B_PUBLIC_CONTROLS_PREPARATION_REPORT.md),
+[facts](upgrades/q121-16/packet_b_public_controls_preparation_result.json).
+97PythonPASS/1negative-fixtureFAIL, remaining pure/architectureNOT_RUN; no
+native import/account/build. Initial sandbox cleanup stopped before deletion;
+host continuation169PIDs/1669protected files/0busyPASS, all hashes unchanged.
+Registered ignored synthetic pytest scratch only:21files/four internal symlinks,
+allocated262144B removed, observedfree+249856B, scratch0/free10704482304B.
+Retained1720320B/8MiB at cleanup; source/wheel/logs/JUnit/nodes/prior evidence,
+cache/envs/data kept. Source successor requires approval; output certificates,
+public financial controls/long replay/visuals stayHELD, no16.7/CI/release.
+
 Latest Q121-16.6 controller bootstrap successor:
 [report](upgrades/q121-16/PACKET_B_CONTROLLER_BOOTSTRAP_REPORT.md),
 [facts](upgrades/q121-16/packet_b_controller_bootstrap_result.json).

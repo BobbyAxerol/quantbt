@@ -1,7 +1,25 @@
 {
   "schema": "quantbt.phase_report.v1_3",
   "phase_id": "Q121-16",
-  "status": "PARTIAL_ACCEPTANCE_PACKET_B_NATIVE_METADATA_PASS_PUBLIC_ACCOUNTS_HELD",
+  "status": "PARTIAL_ACCEPTANCE_PACKET_B_PUBLIC_PREPARATION_97_PASS_1_FIXTURE_FAIL",
+  "packet_b_public_controls_preparation": {
+    "report": "docs/upgrades/q121-16/PACKET_B_PUBLIC_CONTROLS_PREPARATION_REPORT.md",
+    "facts": "docs/upgrades/q121-16/packet_b_public_controls_preparation_result.json",
+    "status": "PARTIAL_SOURCE_97_PASS_1_FIXTURE_FAIL_NATIVE_NOT_READY",
+    "current_source_parents_passed": 97,
+    "current_source_parents_failed": 1,
+    "typed_economic_controls": 6,
+    "proposed_accounts_not_executed": 11,
+    "financial_accounts": 0,
+    "native_imports": 0,
+    "architecture": "NOT_RUN_PURE_PREREQUISITE_FAILED",
+    "complete_output_certificate": "HELD",
+    "native_pilot_ready": false,
+    "cleanup": "PASS_HOST_VERIFIED_CLEANUP",
+    "scratch_remaining_bytes": 0,
+    "original_failures_retained": true,
+    "whole_phase_closed": false
+  },
   "packet_b_controller_native": {
     "report": "docs/upgrades/q121-16/PACKET_B_CONTROLLER_BOOTSTRAP_REPORT.md",
     "facts": "docs/upgrades/q121-16/packet_b_controller_bootstrap_result.json",
