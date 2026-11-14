@@ -155,6 +155,11 @@ def main():
         if args:
             raise ValueError("fixed cold actual reconciliation")
         code = reconcile(out)
+    elif task == "cold-recover-v2":
+        from .cold_recovery_v2 import recover
+        if len(args) != 1:
+            raise ValueError("one explicit cold request")
+        code = recover(out, args[0])
     elif task == "package-report":
         from .night_report import report
         if args not in (["before"], ["final"]):

@@ -11,7 +11,7 @@ def test_complete_source_domains_and_retained_forecast():
     row = p.compose(pins)
     assert row["all_required_gates_pass"] and row["financial_calls"] == 0
     assert len(row["requests"]) == len(row["rows"]) == 15
-    assert row["forecast"]["total_bytes"] == 103.5*1024**2
+    assert row["forecast"]["total_bytes"] == 88.5*1024**2
     assert row["forecast"]["total_bytes"] < row["forecast"]["allocation_bytes"]
 
 

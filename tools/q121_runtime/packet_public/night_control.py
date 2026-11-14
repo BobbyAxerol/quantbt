@@ -18,9 +18,9 @@ from .requests import ROOT, WHEEL, WHEEL_SHA256
 HOME = ROOT/".maturin/q121-16-5/attempt-001/night-packet-a-v2"
 PHASE = HOME.parent
 START, DEADLINE = 1794615240, 1794658440
-ALLOCATIONS = {"N06": (1800, 29), "N07": (1800, 6), "N08": (3000, 105), "N09": (600, 4)}
-ALLOCATION_SOURCE = "docs/upgrades/q121-16-5/NIGHT_PACKET_A_V2_ALLOCATION_05.md"
-ALLOCATION_SHA256 = "91b2845054a790e76d5f10fd5a22458c3c9d9ec0c8a58bfa8d3d3d4e6fc7be53"
+ALLOCATIONS = {"N06": (1800, 38), "N07": (1800, 8), "N08": (3000, 94), "N09": (600, 4)}
+ALLOCATION_SOURCE = "docs/upgrades/q121-16-5/NIGHT_PACKET_A_V2_ALLOCATION_06.md"
+ALLOCATION_SHA256 = "fcebb7d7ccd4e030f7d19a37de7ec639c71207bf8d5995f6adac1e84eb090dff"
 REGISTRATION = "docs/upgrades/q121-16-5/NIGHT_PACKET_A_V2_REGISTRATION.md"
 
 
@@ -102,8 +102,8 @@ def register_allocation():
         source_sha256=ALLOCATION_SHA256, allocations=ALLOCATIONS, deadline=DEADLINE,
         prior_amendment_sha256=q.digest(HOME/"financial-json-amendment.json"),
         retained_by_stage={stage: stage_retained(stage) for stage in ALLOCATIONS}, resources=resources())
-    row["parent_allocation_sha256"] = q.digest(HOME/"allocation-04.json")
-    save(HOME/"allocation-05.json", row)
+    row["parent_allocation_sha256"] = q.digest(HOME/"allocation-05.json")
+    save(HOME/"allocation-06.json", row)
     return row
 
 
@@ -212,6 +212,9 @@ def native_admission():
     for stage, status in (("N06", "PASS_COMPLETE_OUTPUT_BOUND"),
                           ("N07", "PASS_WHOLE_PACKET_SYNTHETIC")):
         selected = HOME/stage/"qualification-selection.json"
+        successors = sorted((HOME/stage).glob("qualification-selection-successor-round-*.json"))
+        if successors:
+            selected = successors[-1]
         if selected.exists():
             pointer = read(selected)
             if (type(pointer.get("name")) is not str or "/" in pointer["name"] or ".." in pointer["name"]

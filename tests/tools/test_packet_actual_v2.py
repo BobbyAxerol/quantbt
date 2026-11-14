@@ -9,7 +9,8 @@ def test_synthetic_cross_checks_do_not_call_any_account(tmp_path, monkeypatch):
     from tools.q121_runtime.packet_public.requests import manifest
     rows = {tuple(row[k] for k in ("case", "variant", "retention")):
         (SimpleNamespace(result=result(row["case"], variant=row["variant"], retention=row["retention"])),
-         {}, dict(evidence="SYNTHETIC_TEST_ONLY")) for row in manifest()}
+         dict(ownership=dict(status="PASS_GETTER_CONTAINER_COPY")),
+         dict(evidence="SYNTHETIC_TEST_ONLY")) for row in manifest()}
     monkeypatch.setattr(a, "collect", lambda: rows)
     monkeypatch.setattr(a, "native_admission", lambda: None)
     monkeypatch.setattr(a, "HOME", tmp_path)

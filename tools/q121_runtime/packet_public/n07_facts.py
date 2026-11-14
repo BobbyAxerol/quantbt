@@ -75,7 +75,8 @@ def _reserve(label, currency, free, reserved, amount):
 
 
 def _release(label, currency, free, reserved, amount):
-    return _reserve(label, currency, free, reserved, -amount)
+    return (label, ((currency, 1, reserved, reserved-amount),
+                    (currency, 0, free, free+amount)))
 
 
 def _trade(label, q, base, side, lots, price):

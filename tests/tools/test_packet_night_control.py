@@ -47,6 +47,18 @@ def test_successor_selection_preserves_old_hold_and_rejects_tampering(tmp_path, 
         c.native_admission()
 
 
+def test_immutable_later_selection_does_not_rewrite_the_previous_receipt(tmp_path, monkeypatch):
+    receipts(tmp_path, monkeypatch)
+    path = tmp_path/"N06/qualification.json"
+    successor = path.with_name("qualification-new.json")
+    successor.write_bytes(path.read_bytes())
+    path.write_text('{"status":"OLD_HOLD_RETAINED"}')
+    pointer = path.with_name("qualification-selection-successor-round-44.json")
+    pointer.write_text(json.dumps(dict(name=successor.name, sha256=c.q.digest(successor))))
+    assert c.native_admission()["financial_calls"] == 0
+    assert json.loads(path.read_bytes())["status"] == "OLD_HOLD_RETAINED"
+
+
 @pytest.mark.parametrize("stage", ("N06", "N07"))
 @pytest.mark.parametrize("fault", ("partial", "flag", "roster", "pins", "changed", "missing"))
 def test_native_cannot_start_from_partial_stale_or_missing_proof(tmp_path, monkeypatch, stage, fault):

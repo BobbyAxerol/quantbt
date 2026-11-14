@@ -70,15 +70,17 @@ def compose(pins):
         require(partial["status"] == "DECLARED_PARTIAL_ERROR_DOMAIN_FITS", "partial/error bound")
         rows.append(dict(request=row, normal=normal, partial=partial))
     custody = certificate(rows, pins=pins)
-    # Normal packet envelope 2 MiB plus two full reports (1+2 MiB) and
+    # Normal packet envelope 2 MiB plus two full source-bounded reports (1+1 MiB) and
     # 256 KiB per-case filesystem/manifest/oracle allowance. Instrumentation
     # failures reserve an additional full 4 MiB quarantine and 3.25 MiB.
-    normal_envelope = 15*(5*1024**2+256*1024)
+    require(all(row["normal"]["financial"]["public_bytes"] <= 1024**2 for row in rows),
+        "source-proved full public report fits one MiB without changing its two-MiB cap")
+    normal_envelope = 15*(4*1024**2+256*1024)
     replacement_envelope = 3*(7*1024**2+256*1024)
     overhead = 3*1024**2
     forecast = normal_envelope+replacement_envelope+overhead
     require(forecast <= ALLOCATIONS["N08"][1]*1024**2, "N08 retained forecast")
-    require(custody["quarantine_upper_bytes"]+1024**2 < 5.25*1024**2,
+    require(custody["quarantine_upper_bytes"]+1024**2 < 4.25*1024**2,
         "known financial failure fits replaced normal reservation")
     return dict(requests=roster, source_pins=pins, report_approval=approval(), provenance=provenance,
         traceback=trace, rows=rows, custody=custody,
@@ -104,11 +106,12 @@ def publish(lane, out, n06_tests, n07_tests, architecture):
     for stage, status, contents in (("N06", "PASS_COMPLETE_OUTPUT_BOUND", bound),
             ("N07", "PASS_WHOLE_PACKET_SYNTHETIC", dict(requests=bound["requests"], source_pins=pins,
                 all_required_gates_pass=True, financial_calls=0))):
-        name = "qualification-approved-1mib.json"
+        name = "qualification-approved-1mib-"+lane.name+".json"
         row = dict(contents, status=status, request_roster_sha256=digest, executed_proofs=proofs,
             native_authority="CONDITIONAL_FRESH_STAGE_IDENTITY_LIVE_BINDING_REQUIRED")
         save(HOME/stage/name, row)
-        save(HOME/stage/"qualification-selection.json", dict(name=name, sha256=q.digest(HOME/stage/name)))
+        save(HOME/stage/("qualification-selection-successor-"+lane.name+".json"),
+            dict(name=name, sha256=q.digest(HOME/stage/name)))
     save(out/"qualification.json", dict(status="PASS_SOURCE_ADMISSION", proofs=proofs,
         forecast=bound["forecast"], request_roster_sha256=digest, financial_calls=0))
     return 0

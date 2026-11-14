@@ -121,6 +121,26 @@ def test_future_terminal_money_and_all_earlier_observations(case, expected):
     assert [vars(r) for r in left] == [vars(r) for r in right]
 
 
+def test_release_debits_reserved_before_crediting_available_without_sorting():
+    for case in ("G01", "G02", "G03"):
+        for event in facts(case).events:
+            for label, rows in event.operations:
+                if "release" in label:
+                    assert tuple(row[1] for row in rows) == (1, 0)
+                    assert rows[0][3]-rows[0][2] == -(rows[1][3]-rows[1][2])
+
+
+def test_swapped_release_posting_rows_are_not_treated_as_equivalent():
+    value = result("G01")
+    for name, width in (("posting_metadata", 7), ("posting_counts", 2)):
+        rows = getattr(value.native, name).copy().reshape(-1, width)
+        rows[[2, 3]] = rows[[3, 2]]
+        rows.flags.writeable = False
+        setattr(value.native, name, rows.reshape(-1))
+    with pytest.raises(ValueError, match="native.posting_metadata values"):
+        audit("G01", value)
+
+
 @pytest.mark.parametrize("retention", ("score", "compact"))
 @pytest.mark.parametrize("case", ("G01", "G02", "G03"))
 def test_only_registered_optional_detail_is_omitted(case, retention):
