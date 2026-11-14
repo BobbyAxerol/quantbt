@@ -49147,6 +49147,14 @@ historical receipts and unrelated owner hunk; no merge, tag, release or publish.
 <a id="q121-16-6"></a>
 #### Phase Q121-16.6 - APF Real Archives, Marginal Economics And Researcher Output Acceptance
 
+**Owner continuation / 2026-11-14 18:13UTC:** full16.6--16.8completion is
+authorized with prospective in-scope recommendations/recoveries auto-approved.
+Follow the[new execution contract](../docs/upgrades/q121-16/COMPLETION_EXECUTION_CONTRACT.md).
+This does not close any existing gate or renew an old budget. Preserve the
+full scope, oldFAIL/INCONCLUSIVE/evidence and actual financial requirements;
+CI/release/publication remain separate. Existing status below is the entry
+snapshot until new source/runtime/financial/visual evidence supersedes it.
+
 **Status:** PARTIAL_PACKET_B_FIXED_PROFILE_QUALIFIED_FULL_PROOF_HELD.
 Latest[fixed-profile/custody qualification](../docs/upgrades/q121-16/PACKET_B_FIXED_PROFILE_REPORT.md)
 has53fixed-profilePASS, one retained synthetic-package ImportError and approved
