@@ -138,3 +138,12 @@ def test_final_metadata_cannot_recreate_scratch_after_cleanup():
     assert not c.needs_scratch("metadata", prefix+["cleanup"])
     assert c.needs_scratch("source", prefix+["pytest", "tests/fixture.py"])
     assert c.needs_scratch("native", prefix+["run"])
+
+
+def test_final_inventory_checks_every_role_not_only_calling_role(monkeypatch):
+    monkeypatch.setattr(c, "resources", lambda: dict(scratch_bytes=0))
+    monkeypatch.setattr(c, "stage_retained", lambda stage: 0)
+    assert c.final_resources()["status"] == "PASS_FINAL_RESOURCE_INVENTORY"
+    monkeypatch.setattr(c, "stage_retained", lambda stage: c.ALLOCATIONS[stage][1]*1024**2+4096)
+    with pytest.raises(ValueError, match="final role"):
+        c.final_resources()

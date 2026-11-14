@@ -79,17 +79,20 @@ def compose(pins):
         require(partial["status"] == "DECLARED_PARTIAL_ERROR_DOMAIN_FITS", "partial/error bound")
         rows.append(dict(request=row, normal=normal, partial=partial))
     custody = certificate(rows, pins=pins)
-    # Normal packet envelope 2 MiB plus two full source-bounded reports (1+1 MiB) and
+    # Normal wire forecast 1.5 MiB plus two full source-bounded reports (1+1 MiB) and
     # 256 KiB per-case filesystem/manifest/oracle allowance. Instrumentation
     # failures reserve an additional full 4 MiB quarantine and 3.25 MiB.
     require(all(row["normal"]["financial"]["public_bytes"] <= 1024**2 for row in rows),
         "source-proved full public report fits one MiB without changing its two-MiB cap")
-    normal_envelope = 15*(4*1024**2+256*1024)
+    require(all(max(row["normal"]["wire"]["bounds"]["encoded_bytes"],
+        row["normal"]["wire"]["bounds"]["header_bytes"]+row["normal"]["wire"]["bounds"]["archive_bytes"])
+        <= 1.5*1024**2 for row in rows), "source-supported normal wire forecast")
+    normal_envelope = 15*(3.5*1024**2+256*1024)
     replacement_envelope = 3*(7*1024**2+256*1024)
     overhead = 3*1024**2
     forecast = normal_envelope+replacement_envelope+overhead
     require(forecast <= ALLOCATIONS["N08"][1]*1024**2, "N08 retained forecast")
-    require(custody["quarantine_upper_bytes"]+1024**2 < 4.25*1024**2,
+    require(custody["quarantine_upper_bytes"]+1024**2 < 3.75*1024**2,
         "known financial failure fits replaced normal reservation")
     return dict(requests=roster, source_pins=pins, report_approval=approval(), provenance=provenance,
         traceback=trace, rows=rows, custody=custody,

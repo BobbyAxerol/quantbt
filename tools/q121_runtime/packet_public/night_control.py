@@ -18,9 +18,9 @@ from .requests import ROOT, WHEEL, WHEEL_SHA256
 HOME = ROOT/".maturin/q121-16-5/attempt-001/night-packet-a-v2"
 PHASE = HOME.parent
 START, DEADLINE = 1794615240, 1794658440
-ALLOCATIONS = {"N06": (1800, 38), "N07": (1800, 12), "N08": (3000, 90), "N09": (600, 4)}
-ALLOCATION_SOURCE = "docs/upgrades/q121-16-5/NIGHT_PACKET_A_V2_ALLOCATION_07.md"
-ALLOCATION_SHA256 = "f2b52f2e1943a08a8720ffd618fa6587ea017cfa156f418b7ad9e8f3bbab64dd"
+ALLOCATIONS = {"N06": (1800, 40), "N07": (1800, 16), "N08": (3000, 82), "N09": (600, 6)}
+ALLOCATION_SOURCE = "docs/upgrades/q121-16-5/NIGHT_PACKET_A_V2_ALLOCATION_08.md"
+ALLOCATION_SHA256 = "6df50da73db724cba60359cd2192a833238a145cd2c01b2492b387a7816498e4"
 REGISTRATION = "docs/upgrades/q121-16-5/NIGHT_PACKET_A_V2_REGISTRATION.md"
 
 
@@ -93,6 +93,16 @@ def stage_retained(stage):
     return total
 
 
+def final_resources():
+    result = resources()
+    roles = {stage: dict(bytes=stage_retained(stage), cap_bytes=cap[1]*1024**2)
+        for stage, cap in ALLOCATIONS.items()}
+    if result["scratch_bytes"] != 0 or any(row["bytes"] > row["cap_bytes"] for row in roles.values()):
+        raise ValueError("final role/scratch resource inventory")
+    return dict(status="PASS_FINAL_RESOURCE_INVENTORY", roles=roles, resources=result,
+        historical_role_exceptions="RETAINED_NOT_RETROACTIVE_PASS", financial_calls=0)
+
+
 def register_allocation():
     if q.digest(ROOT/ALLOCATION_SOURCE) != ALLOCATION_SHA256:
         raise ValueError("prospective allocation source changed")
@@ -102,8 +112,8 @@ def register_allocation():
         source_sha256=ALLOCATION_SHA256, allocations=ALLOCATIONS, deadline=DEADLINE,
         prior_amendment_sha256=q.digest(HOME/"financial-json-amendment.json"),
         retained_by_stage={stage: stage_retained(stage) for stage in ALLOCATIONS}, resources=resources())
-    row["parent_allocation_sha256"] = q.digest(HOME/"allocation-06.json")
-    save(HOME/"allocation-07.json", row)
+    row["parent_allocation_sha256"] = q.digest(HOME/"allocation-07.json")
+    save(HOME/"allocation-08.json", row)
     return row
 
 

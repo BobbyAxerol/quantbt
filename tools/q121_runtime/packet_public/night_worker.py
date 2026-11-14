@@ -165,6 +165,14 @@ def main():
         if args:
             raise ValueError("one exact registered unused preflight intent")
         code = certify(out)
+    elif task == "resource-closeout":
+        from .night_control import HOME, final_resources
+        if args:
+            raise ValueError("fixed final inventory")
+        row = final_resources()
+        save(out/"resource-closeout.json", row)
+        save(HOME/"N09/resource-closeout.json", row)
+        code = 0
     elif task == "package-report":
         from .night_report import report
         if args not in (["before"], ["final"]):
