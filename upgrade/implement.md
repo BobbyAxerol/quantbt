@@ -49147,7 +49147,15 @@ historical receipts and unrelated owner hunk; no merge, tag, release or publish.
 <a id="q121-16-6"></a>
 #### Phase Q121-16.6 - APF Real Archives, Marginal Economics And Researcher Output Acceptance
 
-**Status:** PARTIAL_PACKET_B_ERROR_ROUTES_MAPPED_FULL_PROOF_HELD.
+**Status:** PARTIAL_PACKET_B_FIXED_PROFILE_QUALIFIED_FULL_PROOF_HELD.
+Latest[fixed-profile/custody qualification](../docs/upgrades/q121-16/PACKET_B_FIXED_PROFILE_REPORT.md)
+has53fixed-profilePASS, one retained synthetic-package ImportError and approved
+metadata recovery10PASS; prior802validPASS verified,865distinct currentPASS.
+Fifteen exclusion predicates,22argument witnesses/234converter references and
+24typed getters qualified in scope. Exact adapter owner recovery/full authored
+packet readback/eleven conditional certificates/architecture/host cleanupPASS.
+Full shared-caller flow, new route stacks/capture fields and complete output
+admission remainHELD. No actual native/account/build or16.7authority.
 Latest[fixed-request static review](../docs/upgrades/q121-16/PACKET_B_ERROR_ROUTE_RECONCILIATION.md)
 maps all47held sites once:15fixed-input branch exclusions,22active Rust
 validation sites,10post-success Python observation sites. These are review
@@ -49157,7 +49165,8 @@ the intended prefix hash:11case IDs/10hashes, never account-call deduplication.
 Existing802validPASS unchanged,0new tests/accounts/builds/scratch. Remaining
 fixed-profile argument/adapter/whole-packet proof is scoped in the
 [new source-only proposal](../docs/upgrades/q121-16/PACKET_B_FIXED_PROFILE_OUTPUT_ADMISSION.md),
-not yet implementation-approved; no expired grant reset or native/16.7authority.
+was subsequently approved/executed above; its original proposed status remains
+historical. No expired grant reset or native/16.7authority.
 Latest[helper-scope successor](../docs/upgrades/q121-16/PACKET_B_HELPER_SCOPE_REPORT.md)
 has30freshPASS+772verified reused=802current distinct validPASS; narrow checker
 false positive closed.17/17payload-field sitesCLOSED, supported11request error
@@ -49569,6 +49578,30 @@ completion is one package, not five phases or47new accounts; new60m/600command
 seconds and retained forecast require approval. Actual native controls remain
 separate admission after every required source/output gatePASS. Long joint
 replays/audit capacity/visuals remain distinct; no16.7/CI/release activation.
+
+**Journal / 2026-11-14 Packet B approved fixed-profile source/cold package:**
+Baseline7021a23; start17:29:20UTC/deadline18:29:20UTC,60m/600commandseconds,
+RSS512MiB/new08+09retained8MiB/combined02--09retained16MiB. Original08sealed
+120pins/62nodes;53PASS then first custody nodeFAIL because synthetic exact-body
+namespace omitted__package__, before native/account execution. Owner approved
+only parent-package metadata plus one test; original source/test copies match
+their sealed hashes.09successor preserves53PASS and802earlier validPASS,
+runs10missing/corrected custody nodesPASS, exports11source certificates and
+architecturePASS. Current865distinct validPASS; originalFAIL and all costs kept.
+S1exclusions and S2/S3fixed-input/getter witnesses verified;234converter census
+is not full caller-flow closure. S4exact code/origin/call-cursor recovery keeps
+late committed owner/error once, authored whole packet/readbackPASS. S5complete
+error/output admission remainsHELD, not waived.309020Bsource certificates
+retained as10826Bgzip;18authored packet files preserved/readback in23327Btar.gz.
+Host173PIDs/0busy/229new-reference files plus inherited verifiersPASS;18synthetic
+files/two internal symlinks removed without following,176128allocatedB removed,
+observedfree+167936B,scratch0. Post-receipt new1155072B/8MiB,combined9166848B/
+16MiB; charged137.409700/600s,peakRSS125247488B. No production/Rust/request/
+wheel/accounting/default change; owner hunk/source/evidence/data/envs retained.
+Remaining: exact active shared/PyO3 argument flows, complete new-route stacks/
+chains/attrs, capture-error ownership and composed fixed-profile admission.
+No native/account/build/16.7/CI/release; whole16.6stillopen. Any gate-scope
+change must be prospective and owner-approved, never a readiness-flag rewrite.
 
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure

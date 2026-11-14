@@ -1,12 +1,25 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
-14 November 2026, UTC. **PARTIAL_ACCEPTANCE / 16.5_SCOPED_COMPLETE / 16.6_ERROR_ROUTES_MAPPED_FULL_PROOF_HELD**.
+14 November 2026, UTC. **PARTIAL_ACCEPTANCE / 16.5_SCOPED_COMPLETE / 16.6_FIXED_PROFILE_QUALIFIED_FULL_PROOF_HELD**.
 This is the current-status reconciliation under existing Q121-16.5--16.8 and
 N01--N05, not a new phase, execution grant or replacement receipt. The unified
 [plan](../../../upgrade/implement.md#q121-night-package) remains authoritative.
 Historical reports retain their original bytes and time-specific dispositions.
 
 ## Current Packet B Source
+
+Latest[fixed-profile/custody qualification](PACKET_B_FIXED_PROFILE_REPORT.md):
+53fixed-profilePASS then one synthetic-package ImportError retained; approved
+metadata recovery has10custodyPASS. Prior802validPASS verified, not rerun;
+865current distinct validPASS. Fifteen exclusion predicates,22fixed argument
+witnesses/234converter references and24typed getter witnesses are qualified
+within their scope. Exact adapter code/cursor owner recovery and full authored
+packet roundtripPASS, not actual native ownership/account proof. Full active
+caller flow, new route stacks/capture errors and composed output admission
+remainHELD; no native readiness. Eleven conditional certificates exported,
+architecture/host cleanupPASS, scratch0;137.409700/600s, peakRSS125247488B,
+new retained1155072B/8MiB,combined9166848B/16MiB. OriginalFAIL/source copies kept.
+No native/account/build/optimizer/network/render/16.7/CI/release.
 
 Latest[fixed-request route review](PACKET_B_ERROR_ROUTE_RECONCILIATION.md)
 maps all47saved sites:15fixed-input branch exclusions,22active Rust validation
@@ -18,7 +31,8 @@ is present in score/compact too. B10/B11same prefix hash is intentional:
 11case/account IDs,10distinct hashes, no account-call deduplication.
 Existing802validPASS unchanged,0new tests/accounts/builds, no new scratch or
 deletion. The[source-only completion proposal](PACKET_B_FIXED_PROFILE_OUTPUT_ADMISSION.md)
-needs a new grant; expired grants are not reset. Native execution/five joint
+was subsequently approved/executed in the scoped qualification above, not
+silently activated by that historical review. Native execution/five joint
 accounts/long audit/visuals remain HELD; no16.7/CI/release.
 
 Latest[helper-scope repair](PACKET_B_HELPER_SCOPE_REPORT.md):30freshPASS,

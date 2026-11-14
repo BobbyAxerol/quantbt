@@ -1,7 +1,27 @@
 {
   "schema": "quantbt.phase_report.v1_3",
   "phase_id": "Q121-16",
-  "status": "PARTIAL_ACCEPTANCE_PACKET_B_ERROR_ROUTES_MAPPED_FULL_PROOF_HELD",
+  "status": "PARTIAL_ACCEPTANCE_PACKET_B_FIXED_PROFILE_QUALIFIED_FULL_PROOF_HELD",
+  "packet_b_fixed_profile": {
+    "report": "docs/upgrades/q121-16/PACKET_B_FIXED_PROFILE_REPORT.md",
+    "facts": "docs/upgrades/q121-16/packet_b_fixed_profile_result.json",
+    "status": "PARTIAL_FIXED_PROFILE_AND_CUSTODY_QUALIFIED_FULL_PROOF_HELD",
+    "source_proposal_approved": true,
+    "fixed_profile_passed_nodes": 53,
+    "custody_successor_passed_nodes": 10,
+    "current_new_distinct_passed_nodes": 63,
+    "previous_valid_passed_nodes_reused": 802,
+    "current_distinct_valid_passed_nodes": 865,
+    "original_metadata_failure_retained": true,
+    "architecture": "PASS",
+    "cleanup": "PASS_HOST_VERIFIED_CLEANUP",
+    "scratch_remaining_bytes": 0,
+    "charged_command_seconds": 137.40969989588484,
+    "complete_output_bound": false,
+    "native_execution_authorized": false,
+    "financial_accounts": 0,
+    "whole_phase_closed": false
+  },
   "packet_b_error_route_review": {
     "report": "docs/upgrades/q121-16/PACKET_B_ERROR_ROUTE_RECONCILIATION.md",
     "facts": "docs/upgrades/q121-16/packet_b_error_route_reconciliation.json",
