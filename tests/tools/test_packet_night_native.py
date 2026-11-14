@@ -88,3 +88,13 @@ def test_live_bindings_use_executing_m_worker_not_a_second_import():
     assert len(calls) == 2
     assert all(any(item.arg == "worker_functions" and ast.unparse(item.value) == "(_run, invoke)"
         for item in node.keywords) for node in calls)
+
+
+def test_fresh_staging_uses_immutable_successor_without_overwriting_original(tmp_path, monkeypatch):
+    original = tmp_path/"staging-selection.json"
+    original.write_text("original")
+    monkeypatch.setattr(n, "SELECTION", original)
+    assert n.selection_file() == original
+    successor = tmp_path/"staging-selection-round-03.json"
+    successor.write_text("successor")
+    assert n.selection_file() == successor and original.read_text() == "original"

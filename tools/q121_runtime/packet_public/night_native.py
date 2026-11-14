@@ -26,8 +26,13 @@ def _run(endpoint, request):
         return None, error
 
 
+def selection_file():
+    successors = sorted(SELECTION.parent.glob("staging-selection-round-*.json"))
+    return successors[-1] if successors else SELECTION
+
+
 def selection():
-    row = read(SELECTION)
+    row = read(selection_file())
     target = ROOT/row["target"]
     if (not target.is_relative_to(HOME) or "scratch" not in target.parts or target.is_symlink()
             or target.resolve() != target):
@@ -48,7 +53,8 @@ def stage(out, lane):
     value = stage_candidate(BUILD, receipt_path=receipt, target=target,
         wheel_directory=(ROOT/WHEEL).parent, require_output_seal=True, python=sys.executable,
         scope="PACKET_A_V2_APPROVED_GATED_LOCAL_CONTROLS")
-    save(SELECTION, dict(target=str(target.relative_to(ROOT)), candidate=str(receipt.relative_to(ROOT)),
+    save(SELECTION.with_name("staging-selection-"+lane.name+".json"),
+        dict(target=str(target.relative_to(ROOT)), candidate=str(receipt.relative_to(ROOT)),
         wheel_sha256=value["wheel_sha256"], build_receipt_sha256=q.digest(BUILD)))
     return dict(status="PASS_FRESH_EXACT_STAGE", financial_calls=0, files=len(value["files"]))
 
