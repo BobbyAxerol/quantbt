@@ -23,6 +23,9 @@ negative/bool/huge staleness, invalid-input behavior, masked/strided/Fortran/
 read-only market inputs and raw-input ownership. Before sealing, independent
 review caught and fixed the interpreter absolute-pin bug and missing invalid
 valuation witness. No source/test/runtime failure occurred in this lane.
+An additional[cold floating-policy review](TRADABILITY_NUMERIC_REVIEW.md)
+retains four signaling-NaN/strict-invalid observations with equal masks and
+no exception/source change; these are not added to the132suite-node count.
 
 The exact prepatch function from6cb7767 has the same AST as the published B0
 wheel function. All six retained diagnostic masks match it exactly. Full

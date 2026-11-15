@@ -1,0 +1,50 @@
+{
+  "evidence": {
+    ".maturin/q121-16-7/attempt-001/tradability-numeric-review-01/cleanup.json": "c5c2ce7ac128ed5a2fa7a03ccb4467858af6be881ec1d817675680a524cb5508",
+    ".maturin/q121-16-7/attempt-001/tradability-numeric-review-01/entry.json": "51762bf1eb575341fecff67fa448fd42e3b5d5471ae00e639279a5867e9b83f7",
+    ".maturin/q121-16-7/attempt-001/tradability-numeric-review-01/result.json": "c3cdf13ee1993e3e648b4c752936ec2e798fe8d6208bec3bce9a7ab92eab740f"
+  },
+  "financial_invocations": 0,
+  "host_cleanup": "PASS_NO_SCRATCH_NO_DELETION",
+  "report": "docs/upgrades/q121-16/TRADABILITY_NUMERIC_REVIEW.md",
+  "rows": [
+    {
+      "arm": "previous",
+      "invalid_policy": "ignore",
+      "mask": [
+        [
+          false
+        ]
+      ]
+    },
+    {
+      "arm": "current",
+      "invalid_policy": "ignore",
+      "mask": [
+        [
+          false
+        ]
+      ]
+    },
+    {
+      "arm": "previous",
+      "invalid_policy": "raise",
+      "mask": [
+        [
+          false
+        ]
+      ]
+    },
+    {
+      "arm": "current",
+      "invalid_policy": "raise",
+      "mask": [
+        [
+          false
+        ]
+      ]
+    }
+  ],
+  "source_sha256": "1ebd308e842c899fe0455c6bdb4d4fa232151fc8b93c6c529e23a6e450ab6934",
+  "status": "PASS_FOUR_COLD_FLOATING_POLICY_CONTROLS"
+}
