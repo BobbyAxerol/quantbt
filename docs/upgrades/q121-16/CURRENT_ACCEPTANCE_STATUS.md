@@ -28,6 +28,13 @@ Still required in 16.6: current joint-APF/populated-WFO numeric artist/export
 proof and the remaining preset roster. Then 16.7 actual-work/performance/Carry
 and 16.8 final qualification. No phase-wide, CI or release PASS is implied.
 
+Latest [visual source qualification](VISUAL_SOURCE_QUALIFICATION_REPORT.md):
+82 current source tests, exact 16-request/92-Figure/200-file page plan,
+architecture and host cleanup PASS. Original category-oracle and debit-directory
+FAILs retained; 22 synthetic Figures cumulatively, zero actual-data renders or
+finance in this tranche. Runtime and actual-leg/intrabar/options roles remain
+open. Renderer/accounting/engine source is unchanged by these harness repairs.
+
 ## Historical Packet B Source And Pilot Entries
 
 The entries below preserve their time-specific state and are superseded by

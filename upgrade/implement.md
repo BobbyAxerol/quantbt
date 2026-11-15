@@ -49158,6 +49158,12 @@ CI/release/publication remain separate. Existing status below is the entry
 snapshot until new source/runtime/financial/visual evidence supersedes it.
 
 **Status:** PARTIAL_ELEVEN_CONTROLS_FOUR_PILOTS_FIVE_LONG_ACCOUNTS_AND_ECONOMICS_PASS_VISUALS_PENDING.
+Latest[visual source qualification](../docs/upgrades/q121-16/VISUAL_SOURCE_QUALIFICATION_REPORT.md):
+82current synthetic/custody/negative nodesPASS, exact16request/92Figure/200file
+planPASS, architecture/host cleanupPASS. Two old oracle/debit FAILs and all22
+cumulative source Figures retained;0actual-data renders/native/accounts/builds.
+Frozen runtime batches and actualleg/intrabar/options remain required. No
+renderer/accounting change or whole16.6/16.7/16.8/CI/releasePASS.
 Latest[actual shared-account economics](../docs/upgrades/q121-16/JOINT_SHARED_ACCOUNT_ECONOMICS_REPORT.md):
 all5captured accounts normalize through canonicalAPF; 365paired2023 intervals,
 16384draws/8dayblocks/seed731/family9/95%. Three registered contrasts return

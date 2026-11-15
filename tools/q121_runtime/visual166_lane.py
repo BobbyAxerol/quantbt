@@ -1,0 +1,193 @@
+"""Serial source/plan and prospective cold-render batches with durable custody."""
+from datetime import datetime, timezone
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import time
+
+from . import qualify as q
+from .controller_controls_source import allocated
+from .controller_native.context import Context as Base
+from .controller_ingress_native import spent
+from .visual166_runtime import inventory
+
+ROOT = Path(__file__).resolve().parents[2]
+BASE = ROOT/".maturin/q121-16-6/attempt-001"
+SOURCE_ORDER = ("pure", "plan", "architecture")
+SOURCE_DEADLINE = datetime(2026, 11, 15, 0, 30, tzinfo=timezone.utc).timestamp()
+FONT = Path("/root/.cache/matplotlib/fontlist-v390.json")
+TESTS = ("tests/q12116/test_visual166_oracle.py", "tests/q12116/test_visual166_runtime.py")
+PREVIOUS = tuple(BASE/f"visual-completion-source-{i:02}" for i in (1, 2))
+
+
+class Context(Base):
+    def __init__(self, mode):
+        super().__init__()
+        if mode not in {"source", "runtime"}:
+            raise ValueError("registered visual lane mode required")
+        object.__setattr__(self, "mode", mode)
+
+    @property
+    def lane(self):
+        return BASE/f"visual-completion-{self.mode}-{'03' if self.mode == 'source' else '01'}"
+
+    @property
+    def roots(self):
+        return tuple(self.lane/"scratch"/n for n in ("cargo", "ffi-tests", "native", "pytest"))
+
+    @property
+    def tests(self):
+        return TESTS
+
+    @property
+    def order(self):
+        if self.mode == "source":
+            return SOURCE_ORDER
+        plan = json.loads((Context("source").lane/"plan.json").read_bytes())
+        return tuple(f"batch-{i+1:02d}" for i in range(len(plan["batches"])))+("reconcile",)
+
+    def command(self, name):
+        if name not in self.order:
+            raise ValueError("registered visual command required")
+        prefix = [self.python, "-B", "-X", "pycache_prefix="+str(self.roots[3]/"bytecode")]
+        return prefix+["tools/check_module_architecture.py"] if name == "architecture" else prefix+[
+            "-m", "tools.q121_runtime.visual166_worker", name]
+
+    def rss_limit(self, _):
+        return 512*1024**2
+
+    def environment(self, name, inherited=None):
+        env = super().environment(name, inherited)
+        env.update(Q121_VISUAL_MODE=self.mode, MPLBACKEND="Agg")
+        return env
+
+
+def resources(context, *, entry=False):
+    fs = os.statvfs(ROOT)
+    ram = next(int(r.split()[1])*1024 for r in Path("/proc/meminfo").read_text().splitlines()
+               if r.startswith("MemAvailable:"))
+    folders = tuple(BASE.glob("visual-completion-*-*"))
+    scratch, retained = sum(allocated(p/"scratch") for p in folders), sum(q.retained_bytes(p) for p in folders)
+    if (fs.f_bavail*fs.f_frsize < 5*1024**3+(192*1024**2 if entry else 0)
+            or fs.f_favail < 10000 or ram < 512*1024**2 or scratch > 64*1024**2 or retained > 128*1024**2):
+        raise ValueError("VISUAL_COMPLETION_RESOURCE_GUARD")
+    return dict(free_bytes=fs.f_bavail*fs.f_frsize, free_inodes=fs.f_favail,
+                ram_available_bytes=ram, retained_bytes=retained, scratch_bytes=scratch)
+
+
+def verify(context):
+    value = json.loads((context.lane/"seal.json").read_bytes())
+    if value["commands"] != {n:context.command(n) for n in context.order}:
+        raise ValueError("visual command roster drift")
+    for name, sha in value["pins"].items():
+        p = ROOT/name
+        if p.is_symlink() or not p.is_file() or q.digest(p) != sha:
+            raise ValueError("visual source/input/runtime drift: "+name)
+    runtime = value["runtime"]
+    if str(Path(context.python).resolve()) != runtime["interpreter"] or sys.version != runtime["python_version"]:
+        raise ValueError("visual interpreter identity drift")
+    return value
+
+
+def prior_source():
+    preimages = {"tools/q121_runtime/visual166_oracle.py":"oracle-before.py",
+        "tools/q121_runtime/visual166_lane.py":"lane-before.py",
+        "tools/q121_runtime/visual166_worker.py":"worker-before.py",
+        "tests/q12116/test_visual166_oracle.py":"tests-before.py",
+        "tests/q12116/test_visual166_runtime.py":"runtime-tests-before.py"}
+    seconds, count = 0., 0
+    for folder in PREVIOUS:
+        old = json.loads((folder/"seal.json").read_bytes())
+        for name, sha in old["pins"].items():
+            copy = folder/preimages[name] if name in preimages else None
+            path = copy if copy is not None and copy.is_file() else ROOT/name
+            if q.digest(path) != sha:
+                raise ValueError("original visual source custody drift: "+name)
+        receipt = json.loads((folder/"commands/pure/receipt.json").read_bytes())
+        figures = json.loads((folder/"pure-figures.json").read_bytes())
+        if receipt["status"] != "FAIL_RETAINED":
+            raise ValueError("exact failed predecessor required")
+        count += figures["synthetic_figures"]
+        for row in figures["exports"]:
+            if q.digest(ROOT/row["path"]) != row["sha256"]:
+                raise ValueError("original visual figure custody drift")
+        cleanup = json.loads((folder/"cleanup/receipt.json").read_bytes())
+        if cleanup["status"] != "PASS_HOST_VERIFIED_CLEANUP":
+            raise ValueError("predecessor host cleanup required")
+        seconds += spent(type("Prior", (), {"lane":folder})(), permit_failure=True)+cleanup["wall_seconds"]
+    return seconds, count
+
+
+def seal(context):
+    if context.lane.exists():
+        raise ValueError("fresh immutable visual lane required")
+    if context.mode == "runtime":
+        source = Context("source"); verify(source)
+        for name in SOURCE_ORDER:
+            row = json.loads((source.lane/"commands"/name/"receipt.json").read_bytes())
+            if row["status"] != "PASS" or not row["source_unchanged"]:
+                raise ValueError("full visual source/plan/architecture gate required")
+    start = time.time()
+    deadline = SOURCE_DEADLINE if context.mode == "source" else start+3600
+    if start+60 >= deadline:
+        raise ValueError("visual admission expired")
+    names = subprocess.check_output(["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z", "--",
+        "src", "rust", "tools/q121_runtime", *TESTS, "tools/check_module_architecture.py",
+        "contracts/module_ownership.json", "pyproject.toml", "uv.lock",
+        "docs/upgrades/q121-16/VISUAL_BATCH_COMPLETION_ADMISSION.md",
+        "docs/upgrades/q121-16/VISUAL_SOURCE_SUCCESSOR_PROPOSAL.md",
+        "docs/upgrades/q121-16/VISUAL_DEBIT_DIRECTORY_SUCCESSOR.md"], cwd=ROOT).decode().split("\0")
+    pins = {n:q.digest(ROOT/n) for n in names if n and (ROOT/n).is_file()}
+    for folder in (BASE/"joint-economics-01/analysis/canonical", BASE/"joint-economics-02",
+                   Context("source").lane if context.mode == "runtime" else BASE/"joint-economics-01/commands"):
+        for p in folder.rglob("*"):
+            if p.is_file() and not p.is_relative_to(folder/"scratch"):
+                pins[str(p.relative_to(ROOT))] = q.digest(p)
+    metadata = BASE/"packet-b-grid-source-02/retained-visual-plan.json"
+    old = json.loads(metadata.read_bytes())
+    for entry in old["inputs"]:
+        for pin in entry["pins"]:
+            path = Path(pin["path"])
+            if not path.is_relative_to(ROOT) or q.digest(path) != pin["sha256"]:
+                raise ValueError("actual retained visual input pin changed")
+            pins[str(path.relative_to(ROOT))] = pin["sha256"]
+    pins[str(metadata.relative_to(ROOT))] = q.digest(metadata)
+    for p in (BASE/"joint-economics-01/analysis/documents.json", FONT):
+        pins[str(p.relative_to(ROOT)) if p.is_relative_to(ROOT) else str(p)] = q.digest(p)
+    if json.loads(FONT.read_bytes())["_version"] != 390:
+        raise ValueError("exact compatible local font cache required")
+    runtime = inventory(context.python, FONT)
+    pins.update(runtime["pins"])
+    prior_seconds, prior_figures = prior_source()
+    for folder in PREVIOUS:
+        for path in folder.rglob("*"):
+            if path.is_file() and not path.is_relative_to(folder/"scratch"):
+                pins[str(path.relative_to(ROOT))] = q.digest(path)
+    subprocess.run(["git", "check-ignore", "-q", str(context.lane.relative_to(ROOT))], cwd=ROOT, check=True)
+    context.lane.mkdir()
+    q.save(context.lane/"seal.json", dict(schema="quantbt.q121166.visual_lane.v1", mode=context.mode,
+        start=start, deadline=deadline, pins=pins, commands={n:context.command(n) for n in context.order},
+        runtime=runtime, prior_source_seconds=prior_seconds, prior_synthetic_figures=prior_figures,
+        limits=dict(command_seconds=600 if context.mode == "source" else 1800,
+                    per_command=180 if context.mode == "source" else 300,
+                    rss_bytes=context.rss_limit(None), figures_per_batch=24, runtime_figures=128),
+        resources=resources(context, entry=True), tests=TESTS, financial_invocations=0))
+    return dict(status="SEALED_COLD_VISUAL_"+context.mode.upper(), pins=len(pins))
+
+
+if __name__ == "__main__":
+    context = Context(sys.argv[1])
+    if sys.argv[2] == "seal":
+        value = seal(context)
+    else:
+        from .controller_native import run
+        run.ORDER, run.WITNESSES, run.verify, run.resources, run.spent = context.order, (), verify, resources, spent
+        limit = 600 if context.mode == "source" else 1800
+        run.available_seconds = lambda c:min(180 if c.mode == "source" else 300,
+            limit-spent(c)-(verify(c)["prior_source_seconds"] if c.mode == "source" else 0)-30,
+            verify(c)["deadline"]-time.time()-30)
+        value = run.run(sys.argv[2], context)
+    print(json.dumps(value, sort_keys=True), flush=True)
+    raise SystemExit(value["status"].startswith("FAIL"))
