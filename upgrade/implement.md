@@ -49965,6 +49965,25 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Owner-approved exact evidence dedup /2026-11-15UTC:**
+[current report](../docs/upgrades/q121-16/CARRY_APPROVED_DEDUP_REPORT.md):
+429groups/2611pathsPASS,2182duplicate paths replaced,3024433152Blast-link
+allocation released versus3021918208Bobservedfree increase; exact bytes/paths/
+SHA retained, readonly/shared inode metadata explicitly owner-approved.167host
+PIDs/7059protected pins,48.411s/94.12MBpeak,0content mutation/finance. Earlier
+denial/setup/resource failures remain historical, not rewritten. Four host
+scratch cleanupsPASS; cold dispatch regression fixed/tested without decode.
+Full28x128Carry/metadata/admission, otherowners/Mode1/soak/16.8remain open;
+conditional disk scenario is not a runtime grant or whole-phase PASS.
+
+**Cold metadata feasibility /2026-11-15UTC:**
+[admission](../docs/upgrades/q121-16/CARRY_METADATA_COLD_ADMISSION.md) keeps old
+debits/deadline/caps. Source/pure/architecture precede selective28revision cold
+decode and current per-object/calendar roundtrips; no96.2MBaggregate decode,
+trusted-history promotion, fit or finance.128candidate storage stress must stay
+distinct from historical smaller cohorts. NumBaroute sidecar is contract-only;
+fullCarry/remainingowners/Mode1matched/soak/16.8stay open.
+
 **Capacity plan/cache recovery /2026-11-15UTC:**
 [report](../docs/upgrades/q121-16/CARRY_CAPACITY_RECOVERY_REPORT.md):40fresh
 source/cold nodes/architecture/429group read-only planPASS. Exact historical
