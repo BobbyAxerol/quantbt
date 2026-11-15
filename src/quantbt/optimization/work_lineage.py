@@ -329,7 +329,7 @@ class WorkLineageCollector:
             else:
                 if source.request_contract != task.request_contract:
                     reasons.add(f"request_mismatch:{task.id}")
-                before_account = (source.phase == "prepare" and source.request_contract is None
+                before_account = (source.phase == "prepare"
                                   and source.outcome in ("FAILED", "CANCELLED"))
                 if not rows and not before_account:
                     reasons.add(f"bridge_missing:{task.id}")

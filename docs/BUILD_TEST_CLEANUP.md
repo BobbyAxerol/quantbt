@@ -1,5 +1,15 @@
 # Build And Test Cleanup
 
+Latest Q121-16.7[financial work ledger](upgrades/q121-16/FINANCIAL_WORK_LEDGER_SOURCE_REPORT.md):
+925current coldPASS/architecture/retained reduction/hostcleanupPASS,0finance/
+optimizer/native/build.158hostPIDs/5614protected files;35registered inactive
+pytest files removed, observedfree+290816B, finalfree9570156544B. Retained
+13856768B/16MiB at receipt, empty scratchparent4096B; commands16.597911073s
+plus cleanup1.712125515s, peakRSS226406400B/scratch299008B. All source/data/
+artifacts/oldFAILs/packets/logs/JUnit/env/offlinecache preserved. Nine old accounts
+reduced without rerun; original parent clock/public-returnFAIL remain unqualified.
+Legacy/full current Carry/Mode1/soak and16.8stillopen.
+
 Latest Q121-16.7[remaining four lineage invocations](upgrades/q121-16/WFO_LINEAGE_COMPLETION_REPORT.md):
 143current coldPASS/allnewruntime gates/hostcleanupPASS.161PIDs/5269protected
 files, only2import+13pytest files removed; observedfree+6172672B, finalfree

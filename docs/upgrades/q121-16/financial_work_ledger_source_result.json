@@ -1,0 +1,82 @@
+{
+  "schema": "quantbt.q121167.financial_work_ledger_source.v1",
+  "status": "PASS_SOURCE_AND_RETAINED_FINANCIAL_COUNTER_POPULATION",
+  "current_distinct_tests": 925,
+  "all_tests_ran_in_current_lane": true,
+  "test_groups": {
+    "work_lineage": 36,
+    "wfo_lineage_wiring": 7,
+    "work_capture": 74,
+    "work_capture_wiring": 32,
+    "financial_work_capture": 35,
+    "native_work_snapshot": 509,
+    "work_telemetry": 67,
+    "exact_is_shard_reuse": 35,
+    "work_counter_reducer": 57,
+    "financial_work_ledger": 73
+  },
+  "architecture": "PASS",
+  "host_cleanup": "PASS",
+  "new_financial_invocations": 0,
+  "new_optimizer_proposals": 0,
+  "new_native_builds": 0,
+  "completed_account_reruns": 0,
+  "retained_population": {
+    "logical_tasks": 11,
+    "strategy_dispatches": 8,
+    "native_accounts": 9,
+    "disjoint_work_units": 17,
+    "callbacks": 0,
+    "commands": 0,
+    "fills": 0,
+    "native_boundary_calls": 9,
+    "scored_bars": null,
+    "scored_bars_status": "NOT_APPLICABLE",
+    "case_ledger_json_bytes": [55249, 16057, 25550],
+    "original_parent_source_clock_qualified": false,
+    "full_study_qualified": false,
+    "producer_attestation": "SEPARATE_SOURCE_AND_EXACT_ARTIFACT_PROOF_REQUIRED"
+  },
+  "command_seconds": 16.59791107289493,
+  "cleanup_seconds": 1.7121255150996149,
+  "peak_rss_bytes": 226406400,
+  "peak_scratch_bytes": 299008,
+  "cleanup": {
+    "host_pids_checked": 158,
+    "protected_files": 5614,
+    "removed_pytest_files": 35,
+    "observed_free_delta_bytes": 290816,
+    "final_free_bytes": 9570156544,
+    "retained_bytes_at_receipt": 13856768,
+    "retained_limit_bytes": 16777216,
+    "empty_scratch_parent_bytes": 4096,
+    "source_artifact_evidence_preserved": true
+  },
+  "source_sha256": {
+    "src/quantbt/optimization/financial_work_ledger.py": "e68bbd3f0d6d51fb033205a32bb23a1e004c453f163bc677613a0a66a39723d5",
+    "src/quantbt/optimization/work_capture.py": "54c06a2180f3e7b640d15283e0349d02094a22f2da4c1c955141db0faf21f087",
+    "src/quantbt/optimization/work_lineage.py": "1989a906caacc0e8ed2a48ca09c8a1168802e4e34cacfd9774e80c5cb7fa2a99",
+    "src/quantbt/optimization/work_telemetry.py": "72a89e9691c13cec0ae844b3710672b1e2c928599faa8715697500bc31c5aff8",
+    "tests/q12116/test_financial_work_ledger.py": "b0cbea71a45825d8c9f67cf9c2784ff301be5ae98e0f7a792deb55056a2f501e",
+    "tests/q12116/test_work_counter_reducer.py": "c845d140ace0cd965272a57d58e94b11cc8d61cbe14e28cf9185029bc44c98f6",
+    "tools/q121_runtime/financial_ledger167_source.py": "529e72f987e901098947ca72186848f120181807f6b40105bf77bd5b353284d2",
+    "tools/q121_runtime/financial_ledger167_cold.py": "72cbe9b811ddf7ee3c4c8b904f0a113d7edc600d794269bcb355bac56191bbaa"
+  },
+  "evidence_sha256": {
+    ".maturin/q121-16-7/attempt-001/financial-ledger-source-01/seal.json": "3a6dca37fbef4f162569c580495c475ce31fbbc6ba42f0cde85621db47e5ed84",
+    ".maturin/q121-16-7/attempt-001/financial-ledger-source-01/cold-reduction.json": "df36a782a86e71a29ee3bb7fe5928713d44cf6ade4ac93cd46aafef3d0a63b99",
+    ".maturin/q121-16-7/attempt-001/financial-ledger-source-01/commands/pure/receipt.json": "73e1ec88238de001bedd3976382d639be61c5ca80f9a9b857a2619e9426fed6d",
+    ".maturin/q121-16-7/attempt-001/financial-ledger-source-01/commands/architecture/receipt.json": "960f3a231a2c73b5ec87bdff7c7d56232d88052f5776a0b7baf8331034caffb0",
+    ".maturin/q121-16-7/attempt-001/financial-ledger-source-01/commands/cold-reduce/receipt.json": "4b945d98fd8858d99077ed41abad29d42a755acd25df465c29d22158696025f3",
+    ".maturin/q121-16-7/attempt-001/financial-ledger-source-01/cleanup/receipt.json": "3b953732273d3276f6a505c03cc5643b42586107769eb4c1d67cdb5d9c25e81f"
+  },
+  "required_remaining": [
+    "legacy_authoritative_work_producers_and_complete_public_study_lineage",
+    "current_Carry_pilot_and_full_28x128_mature_meta_study",
+    "Mode1_full_path_regression_and_affected_matched_measurements",
+    "reset_cancel_soak_and_resource_closure",
+    "16_8_final_source_artifacts_installed_coverage_docs_privacy_handoff"
+  ],
+  "whole_phase_qualified": false,
+  "release_qualified": false
+}

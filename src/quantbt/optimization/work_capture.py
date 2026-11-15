@@ -240,6 +240,14 @@ class _Capture:
         return None if self._lineage is None else self._lineage.snapshot(
             self.snapshot(), self.financial_snapshot())
 
+    def financial_work_ledger_snapshot(self):
+        """Cold disjoint work-unit reduction; never executes or reads a native owner."""
+        self._check()
+        if self._lineage is None:
+            return None
+        from .financial_work_ledger import build_financial_work_ledger
+        return build_financial_work_ledger(self.lineage_snapshot(),self.financial_snapshot())
+
 
 class _Span:
     def __init__(self, capture: _Capture, index: int):

@@ -4,6 +4,22 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "phase_16_7_financial_ledger_source": {
+      "report": "docs/upgrades/q121-16/FINANCIAL_WORK_LEDGER_SOURCE_REPORT.md",
+      "evidence_index": "docs/upgrades/q121-16/financial_work_ledger_source_result.json",
+      "status": "PASS_SOURCE_AND_RETAINED_FINANCIAL_COUNTER_POPULATION",
+      "current_distinct_cold_nodes": 925,
+      "retained_disjoint_work_units": 17,
+      "retained_native_accounts": 9,
+      "retained_strategy_dispatches": 8,
+      "retained_logical_tasks": 11,
+      "new_financial_invocations": 0,
+      "new_optimizer_proposals": 0,
+      "original_parent_source_clock_qualified": false,
+      "architecture": "PASS",
+      "host_cleanup": "PASS",
+      "whole_study_or_phase_qualified": false
+    },
     "phase_16_7_public_lineage_completion": {
       "report": "docs/upgrades/q121-16/WFO_LINEAGE_COMPLETION_REPORT.md",
       "evidence_index": "docs/upgrades/q121-16/wfo_public_lineage_completion_result.json",

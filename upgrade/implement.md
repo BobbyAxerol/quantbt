@@ -49963,6 +49963,25 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Financial ledger source/cold result / 2026-11-15UTC:**
+[925distinct current nodes](../docs/upgrades/q121-16/FINANCIAL_WORK_LEDGER_SOURCE_REPORT.md)
+and[index](../docs/upgrades/q121-16/financial_work_ledger_source_result.json)
+PASS pure/architecture/retained reduction/hostcleanup. Shared legacy reduction
+preserves schemas/defaults; versioned financial units derive17disjoint units
+from8actual generations/9saved accounts/11logical tasks,0finance/optimizer/
+build/reruns. Both pre-seal reviews' five gaps repaired and tested; old parent
+clock/public-returnFAIL preserved, not certified by counter reconciliation.
+Legacy/whole current Carry/public-return/Mode1matched/soak and16.8remain.
+
+**Financial six-counter ledger source admission / 2026-11-15UTC:**
+[disjoint-unit contract](../docs/upgrades/q121-16/FINANCIAL_WORK_LEDGER_SOURCE_ADMISSION.md)
+keeps old WorkLedger/schema/authorities/defaults unchanged and reuses its pure
+counter reduction. A versioned financial ledger separates one source dispatch
+from each native account, preserves pre-account failures with nullable actual
+request identity, logical aliases/cache/unstarted/orphan dispositions and typed
+provenance. Pure/negative/architecture then cold retained-data mapping only;
+0newaccount/optimizer/build. Actual current Carry/legacy/Mode1/soak/16.8remain.
+
 **Remaining-four result / 2026-11-15UTC:**
 [completion report](../docs/upgrades/q121-16/WFO_LINEAGE_COMPLETION_REPORT.md)
 and[index](../docs/upgrades/q121-16/wfo_public_lineage_completion_result.json)

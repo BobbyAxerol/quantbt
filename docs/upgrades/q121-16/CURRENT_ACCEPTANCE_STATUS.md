@@ -20,6 +20,14 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+[Financial six-counter ledger](FINANCIAL_WORK_LEDGER_SOURCE_REPORT.md) now
+PASS925distinct current cold nodes/architecture/retained-data reduction/host
+cleanup. The shared legacy reducer keeps its schema/defaults; the new opt-in
+ledger derives17disjoint units from8strategy dispatches/9native accounts and
+retains11logical tasks. All nine old accounts reused without finance; old
+parent clock/public-returnFAIL stay unqualified. Legacy producers/full current
+Carry/public-return, Mode1matched performance/soak and16.8remain mandatory.
+
 [Four remaining public lineage controls](WFO_LINEAGE_COMPLETION_REPORT.md):
 143current cold nodes/architecture/cold-parent/exact-wheel staging/surface and
 all4previously unrun native invocationsPASS, hostcleanupPASS. Combined9actual/

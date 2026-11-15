@@ -216,6 +216,55 @@ class WorkLedger:
                            for r in self.leaves]}
 
 
+def _reduce_counter_evidence(
+    *, enabled: bool, expected_ids: tuple[str, ...],
+    records: dict[str, tuple[CounterEvidence, ...]], incomplete_ids: frozenset[str],
+) -> dict[str, dict]:
+    """Reduce explicit disjoint evidence without producing or mutating observations."""
+
+    if type(enabled) is not bool:
+        raise ValueError("enabled must be an explicit boolean")
+    if type(expected_ids) is not tuple:
+        raise ValueError("immutable expected ID tuple required")
+    for invocation_id in expected_ids:
+        _text(invocation_id, "expected ID")
+    expected = frozenset(expected_ids)
+    if len(expected) != len(expected_ids):
+        raise ValueError("duplicate expected ID")
+    if type(records) is not dict:
+        raise ValueError("explicit counter evidence dictionary required")
+    for invocation_id, counters in records.items():
+        _text(invocation_id, "record ID")
+        if invocation_id not in expected:
+            raise ValueError(f"unexpected counter evidence ID: {invocation_id}")
+        if (type(counters) is not tuple
+                or any(type(c) is not CounterEvidence for c in counters)
+                or len(counters) != len(DEFINITIONS)
+                or {c.name for c in counters} != DEFINITIONS.keys()):
+            raise ValueError("one immutable evidence record per required counter")
+    if type(incomplete_ids) is not frozenset:
+        raise ValueError("immutable incomplete ID frozenset required")
+    for invocation_id in incomplete_ids:
+        _text(invocation_id, "incomplete ID")
+    if not incomplete_ids.issubset(records):
+        raise ValueError("incomplete IDs must have counter evidence records")
+
+    counters = {}
+    for name, definition in DEFINITIONS.items():
+        evidence = {invocation_id: next(c for c in values if c.name == name)
+                    for invocation_id, values in records.items()}
+        unavailable = [invocation_id for invocation_id in expected_ids
+                       if (invocation_id not in records or invocation_id in incomplete_ids
+                           or evidence[invocation_id].status == "UNAVAILABLE")]
+        measured = [c.value for c in evidence.values() if c.status == "MEASURED"]
+        status = ("UNAVAILABLE" if not enabled or unavailable
+                  else "MEASURED" if measured else "NOT_APPLICABLE")
+        counters[name] = dict(definition=definition, status=status,
+                              value=sum(measured) if status == "MEASURED" else None,
+                              missing_invocations=unavailable)
+    return counters
+
+
 def aggregate_work(ledger: WorkLedger) -> dict[str, object]:
     """Sum unique, completely captured terminal leaves, never parent totals.
 
@@ -231,19 +280,11 @@ def aggregate_work(ledger: WorkLedger) -> dict[str, object]:
     incomplete = [r.invocation_id for r in ledger.leaves
                   if not r.terminal or not r.capture_complete]
     incomplete_ids = frozenset(incomplete)
-    counters = {}
-    for name, definition in DEFINITIONS.items():
-        evidence = {r.invocation_id: next(c for c in r.counters if c.name == name)
-                    for r in ledger.leaves}
-        unavailable = [r.invocation_id for r in ledger.expected
-                       if (r.invocation_id not in leaves or r.invocation_id in incomplete_ids
-                           or evidence[r.invocation_id].status == "UNAVAILABLE")]
-        measured = [c.value for c in evidence.values() if c.status == "MEASURED"]
-        status = ("UNAVAILABLE" if not ledger.enabled or unavailable
-                  else "MEASURED" if measured else "NOT_APPLICABLE")
-        counters[name] = dict(definition=definition, status=status,
-                              value=sum(measured) if status == "MEASURED" else None,
-                              missing_invocations=unavailable)
+    counters = _reduce_counter_evidence(
+        enabled=ledger.enabled, expected_ids=tuple(r.invocation_id for r in ledger.expected),
+        records={r.invocation_id: r.counters for r in ledger.leaves},
+        incomplete_ids=incomplete_ids,
+    )
     return dict(schema=SCHEMA, enabled=ledger.enabled, scope="DISJOINT_LEAVES_ONLY",
                 coverage_complete=ledger.enabled and not missing and not incomplete,
                 counters_available=ledger.enabled and all(
