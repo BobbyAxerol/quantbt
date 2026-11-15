@@ -20,6 +20,13 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+[Mode1 helper diagnosis](MODE1_HELPER_DIAGNOSTIC_REPORT.md): eight authenticated
+numeric-parity controls/9cold nodes/architecture/host cleanupPASS; one full cell
+reused, seven new, initial writerFAIL and uncertified mask attempt retained.
+Source-weighted helper delta-0.352573ms does not explain historical+80.024641ms;
+not a whole-call decomposition or closed regression gate. No production patch,
+account/optimizer/native/build. Continue full-path cause/work/Carry/resource proof.
+
 [Financial bridge source](FINANCIAL_WORK_BRIDGE_SOURCE_REPORT.md) now has717distinct
 current coldPASS(141fresh/576verified reuse), architecture/host cleanupPASS.
 Compact per-invocation callback/FFI aggregates and detached native work capture
@@ -514,9 +521,12 @@ are scoped synthetic mechanics, not new long economics or independent OOS.
 Both targets were cleaned after PASS; they are not currently installed.
 
 Current unpublished pair:core1.2.1/native0.4.4, localCPython3.12/API0.4/ABI0.5.
-Latest exact native wheel is `03ea0ad1afd47c4306cf06b4bcec0d69afed259d02f75d833984c097e23935d3`,
-from joint-audit-native-06;321Rustsource pins remain unchanged through the
-plotting-only work. Final current core wheel/sdist/installed proof is still16.8.
+Most recent retained exact native wheel is `03ea0ad1afd47c4306cf06b4bcec0d69afed259d02f75d833984c097e23935d3`,
+from joint-audit-native-06. Its321Rustsource pins remained unchanged through the
+plotting-only work, but16.7subsequently changed the financial work owners. That
+wheel does not contain `financial_actual_work_v1` and is not current-source
+qualification. Exact native rebuild/public proof and final current core
+wheel/sdist/installed proof remain16.7--16.8.
 
 Historical N05 core wheel
 and sdist-built wheel SHA256`f93303ac5fc08177402441befb36f31bf616ea9dc5bdf90668d90b4eda164d4e`;

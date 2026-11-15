@@ -49963,6 +49963,22 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Mode1 helper diagnostic result / 2026-11-15UTC:**
+[eight numeric-parity controls](../docs/upgrades/q121-16/MODE1_HELPER_DIAGNOSTIC_REPORT.md),
+9cold nodes/architecture/host cleanupPASS. One completed funding cell reused,
+seven new/replacement controls; writerFAIL/uncertified mask attempt preserved.
+Source-weighted helper delta-0.352573ms does not support attributing historical
++80.024641ms to these functions; not whole-call timing or actual-work proof.
+No production patch/account/native/optimizer/build. Mode1regression and full
+16.7/16.8gates remain open; proceed to exact full-path diagnostic, not unsafe
+calendar rollback or repeated completed optimizer studies.
+
+**Mode1 helper diagnostic admission / 2026-11-15UTC:** register the
+[zero-account comparison](../docs/upgrades/q121-16/MODE1_HELPER_DIAGNOSTIC_ADMISSION.md)
+on source-authenticated old/current funding/calendar helpers and fixed synthetic
+fixture inputs. No full benchmark/account/optimizer rerun, production patch or
+regression-PASS inference; helper costs and actual study multiplicities stay distinct.
+
 **Financial bridge source result / 2026-11-15UTC:**
 [717distinct coldPASS](../docs/upgrades/q121-16/FINANCIAL_WORK_BRIDGE_SOURCE_REPORT.md)
 (141fresh/576exactreuse), architecture/host cleanupPASS. Compact callback/FFI

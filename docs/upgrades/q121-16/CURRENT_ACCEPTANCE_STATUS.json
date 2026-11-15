@@ -4,6 +4,19 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "phase_16_7_mode1_helper_diagnostic": {
+      "report": "docs/upgrades/q121-16/MODE1_HELPER_DIAGNOSTIC_REPORT.md",
+      "evidence_index": "docs/upgrades/q121-16/mode1_helper_diagnostic_result.json",
+      "numeric_parity_cells": 8,
+      "reused_cells": 1,
+      "new_cells": 7,
+      "cold_nodes": 9,
+      "source_weighted_helper_delta_ns": -352573.0,
+      "weights_are_actual_runtime_counters": false,
+      "regression_gate_closed": false,
+      "production_patch": false,
+      "new_financial_invocations": 0
+    },
     "phase_16_7_financial_work_source": {
       "status": "SOURCE_COLD_PASS_NOT_EXACT_WHEEL_OR_FULL_LINEAGE",
       "report": "docs/upgrades/q121-16/FINANCIAL_WORK_BRIDGE_SOURCE_REPORT.md",

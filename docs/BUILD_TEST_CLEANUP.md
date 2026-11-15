@@ -1,5 +1,13 @@
 # Build And Test Cleanup
 
+Latest Q121-16.7[Mode1 helper diagnostic](upgrades/q121-16/MODE1_HELPER_DIAGNOSTIC_REPORT.md):
+eight numeric-parity cells/9cold nodes/architecture/host cleanupPASS, no regression
+closure or account/native/optimizer/build. Initial writerFAIL/uncertified mask
+attempt and all raw samples retained; one completed cell reused, seven new.
+157hostPIDs/1625protected files; only two empty pytest roots removed,0files/links.
+Observedfree+4096B/free9731792896B, retained2486272B, empty scratchparents8192B at
+receipt. Combined9.040042s/300s; existing performance gates/16.7--16.8stay open.
+
 Latest Q121-16.7[financial bridge source](upgrades/q121-16/FINANCIAL_WORK_BRIDGE_SOURCE_REPORT.md):
 717distinct current coldPASS(141fresh/576reuse), architecture/host cleanupPASS.
 161hostPIDs/4091protected files;65registered synthetic pytest files removed,
