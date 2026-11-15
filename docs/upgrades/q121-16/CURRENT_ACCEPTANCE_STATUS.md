@@ -20,6 +20,16 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+[Capacity recovery](CARRY_CAPACITY_RECOVERY_REPORT.md):40fresh source/cold nodes/
+architecture/exact429group planPASS; historical mutation HELD by tool policy,
+0historical bytes changed/reclaimed. Separate eight-root Rust cache retirement
+PASS:454,930,432last-link file bytes released, observedfree+455,114,752B,
+273distributions/7,324protected files verified. Finalfree9,490,120,704B;
+fullCarry remains NOT_ADMITTED. [Queue census](CARRY_QUEUE_FORECAST_RECONCILIATION.md)
+identifies52,805loose journal records and recommends65,536, not old32,768;
+6GiBstorage scenario is conditional, large-object/time/RSS and real capacity
+still gate launch. Remaining owners/Mode1matched/soak/16.8stay mandatory.
+
 [Complete Carry request preparation](CARRY_PREPARATION_COMPLETION_REPORT.md):
 191current source/cold nodes/architecture/exact native stage/surface/all114
 request and full-body/case readbacksPASS.28ISpairs,56forward/2continuous;

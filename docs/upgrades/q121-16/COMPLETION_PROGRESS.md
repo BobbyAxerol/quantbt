@@ -92,12 +92,15 @@ its unit tests do not prove actual-work measurement or close16.7.
 
 ## Still Required
 
-The eleven fixed controls are now complete. Still required: full TA/carry
-coordinator on one account; lossless long audit and five730-day joint replays;
-economics and remaining visual/preset outputs. Then actual telemetry producers,
-Mode1diagnosis/qualification, full current Carry study and sustained resource
-tests; finally affected exact artifacts/installed consumers,310record/96WP
-coverage reconciliation, docs/privacy/cleanup/handoff. Full objective unchanged.
+16.6is scoped complete; its coordinator, five730-day accounts, economics and
+all12presets are not pending reruns.16.7still requires complete physical-work
+owners/joins, full current28x128Carry, Mode1matched regression/performance and
+reset/cancel/soak/resources.114Carry preparations are complete; the
+[latest capacity work](CARRY_CAPACITY_RECOVERY_REPORT.md) reclaimed only reviewed
+Rust intermediates, not historical evidence, and does not yet admit the study.
+Then16.8must qualify affected final-source artifacts/installed consumers,
+310records/96WPs, docs/privacy/migration/cleanup/handoff. Objective unchanged;
+remote CI/release/publication remain unauthorized.
 
 ## Evidence Roots
 

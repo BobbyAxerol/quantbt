@@ -49965,6 +49965,26 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Capacity plan/cache recovery /2026-11-15UTC:**
+[report](../docs/upgrades/q121-16/CARRY_CAPACITY_RECOVERY_REPORT.md):40fresh
+source/cold nodes/architecture/429group read-only planPASS. Exact historical
+mutation rejected before process launch; direct owner approval pending, no
+bypass/metadata/content changes or historical reclaim. Independent eight-root
+Rust intermediate cleanupPASS,454,930,432last-link file bytes released versus
+455,114,752Bobserved free delta;273distributions/7,324protected files preserved,
+finalfree9,490,120,704B. [Census/scenarios](../docs/upgrades/q121-16/CARRY_QUEUE_FORECAST_RECONCILIATION.md)
+identify52,805loose journal records/recommend65,536; conditional6GiBscenario is
+not a bound or runtime grant. Full28x128Carry/remainingowners/Mode1matched/soak/
+16.8stay mandatory;0finance/optimizer/fit/build/network/benchmark/CI/release.
+
+**Capacity recovery/whole-queue forecast /2026-11-15UTC:**
+[fresh prospective package](../docs/upgrades/q121-16/CARRY_CAPACITY_RECOVERY_ADMISSION.md)
+uses completed114request sharing and original role/source evidence, keeps full
+28x128/4,121-window scope. Source/cold and read-only exact-group/dependency
+review first; immutable-evidence mutation needs a documented exact operation
+supplement and qualified host/byte/metadata/failure gates before execution.
+No finance grant or expired preparation-clock renewal; other16.7/16.8stay open.
+
 **Complete114request preparations /2026-11-15UTC:**
 [report](../docs/upgrades/q121-16/CARRY_PREPARATION_COMPLETION_REPORT.md)/
 [index](../docs/upgrades/q121-16/carry_preparation_completion_result.json):191
