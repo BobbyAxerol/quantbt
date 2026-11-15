@@ -20,6 +20,14 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+[Python native-work consumption](LEGACY_NATIVE_BRIDGE_REPORT.md):1,414fresh
+source/cold nodes(339new/1,075affected regression)/architecture/hostcleanupPASS.
+Separate Python/native identity, exact received-prefix parsing, output mapping,
+old-wheel unavailable/default laziness and original-error/opaque-owner custody
+are connected to direct/prepared consumers.7,024pins verified aftercleanup;
+0actualnative/account/optimizer/build/benchmark. Exact current native wheel and
+public consumption, otherowners/fullCarry/Mode1matched/soak/16.8remain open.
+
 [Direct/prepared target transport](LEGACY_TARGET_TRANSPORT_REPORT.md):46pure+
 74offline FFI unit tests(53named new witnesses included)/architecture/hostcleanup
 PASS. Fresh bounded capture, stable input/output mapping, received-prefix masks,

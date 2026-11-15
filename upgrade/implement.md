@@ -49965,6 +49965,26 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Legacy native bridge source/cold result /2026-11-15UTC:**
+[report](../docs/upgrades/q121-16/LEGACY_NATIVE_BRIDGE_REPORT.md)/
+[index](../docs/upgrades/q121-16/legacy_native_bridge_result.json):1,414fresh
+nodes(339new/1,075affected regression)/architecture/hostcleanupPASS. Direct/
+prepared same-pass native-consumption contracts, separate fingerprints, frozen
+received prefixes/output mapping and original-error/available-owner custody
+qualified on cold literal owners.7,024pins verified;0actualnative/account/
+optimizer/build/benchmark. Four independent pre-seal findings fixed, no new
+runtimeFAIL. Exact-wheel/public consumption/otherowners/fullCarry/Mode1matched/
+soak/16.8remain mandatory; no wholephase/release promotion.
+
+**Legacy native bridge source/cold admission /2026-11-15UTC:**
+[contract](../docs/upgrades/q121-16/LEGACY_NATIVE_BRIDGE_ADMISSION.md) registers
+same-pass direct/prepared consumption of qualified native capture, separate
+Python/native identities, immutable received-prefix snapshots and original
+error/output-owner custody. Older wheels report unavailable; disabled/default
+execution stays unchanged. Source/cold/architecture/hostcleanup precede any
+exact-wheel/public proof.0native/account/optimizer/build/benchmark/network;
+remaining owners/fullCarry/Mode1matched/soak/16.8remain mandatory.
+
 **Target transport source/offline-FFI result /2026-11-15UTC:**
 [report](../docs/upgrades/q121-16/LEGACY_TARGET_TRANSPORT_REPORT.md)/
 [index](../docs/upgrades/q121-16/legacy_target_transport_result.json):46pure+

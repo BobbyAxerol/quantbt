@@ -239,7 +239,7 @@ class NativeVectorizedBackend:
         )
         from ..optimization.legacy_work_capture import direct_identity, legacy_invocation
         with legacy_invocation(lambda: direct_identity(request)) as work:
-            typed_output = request.core.execute_typed() if work is None else work.call(request.core.execute_typed)
+            typed_output = request.core.execute_typed() if work is None else work.call_native(request.core)
             if work is not None:
                 work.owner_counts(typed_output.fill_count, typed_output.command_count)
             execution_metadata = self._rust_target_execution_metadata(
@@ -248,7 +248,8 @@ class NativeVectorizedBackend:
                 request_bytes=int(request.request_bytes),
                 constraints=constraints,
             )
-        return typed_output, execution_metadata, dict(cache.diagnostics)
+            cache_metadata = dict(cache.diagnostics)
+        return typed_output, execution_metadata, cache_metadata
 
     @staticmethod
     def _rust_target_execution_metadata(

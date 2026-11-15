@@ -10,6 +10,7 @@ from numbers import Integral
 import weakref
 
 from .work_capture import CaptureCapacityError, _exception_type, _finalize, _limit, _sha, _text, current_capture
+from .legacy_native_work import NativeWorkBatch
 
 SCHEMA = "quantbt.actual_work.legacy_bridge.v1"
 ROUTES = frozenset({"rust_direct_target", "rust_prepared_batch"})
@@ -71,6 +72,10 @@ class LegacyBridgeRecord:
     raw_rows: tuple[tuple[int, int, int, int, int], ...] | None = None
     rows_complete: bool = False
     closed: bool = False
+    native_work: NativeWorkBatch | None = None
+    native_work_status: str = "NOT_REQUESTED"
+    native_work_unavailable_reason: str | None = None
+    native_work_error_type: str | None = None
 
     def __post_init__(self):
         if type(self.invocation) is not int or self.invocation < 1: raise ValueError("positive invocation ID required")
@@ -111,6 +116,33 @@ class LegacyBridgeRecord:
             raise ValueError("complete returned rows must cover every prepared binding")
         if any(v is not None for v in (self.raw_owner_fills, self.raw_owner_commands, self.raw_rows)) and self.execution_outcome != "COMPLETE":
             raise ValueError("owner observations require returned execution")
+        if type(self.native_work_status) is not str or self.native_work_status not in {
+                "NOT_REQUESTED", "UNAVAILABLE", "COMPLETE", "INCOMPLETE", "INVALID", "ERROR"}:
+            raise ValueError("explicit native work capture status required")
+        for name in ("native_work_unavailable_reason", "native_work_error_type"):
+            if getattr(self, name) is not None: _text(getattr(self, name), name)
+        if self.native_work is not None:
+            if type(self.native_work) is not NativeWorkBatch or self.native_work_status != self.native_work.capture_status:
+                raise ValueError("typed native work/status mismatch")
+            if self.execution_crossings != 1 or self.execution_outcome == "PARTIAL":
+                raise ValueError("native work requires a terminated execution crossing")
+            if self.native_work_unavailable_reason is not None or self.native_work_error_type is not None:
+                raise ValueError("parsed native work cannot have a bridge read error")
+            if self.native_work.expected_rows != len(self.request.request_signatures):
+                raise ValueError("native work roster must cover the Python request roster")
+            if self.request.binding_rows:
+                if any((native.candidate_id, native.fold_id, native.scenario_id) != binding[1:]
+                       for native, binding in zip(self.native_work.rows, self.request.binding_rows, strict=True)):
+                    raise ValueError("native work logical IDs disagree with prepared Python bindings")
+            elif any(value is not None for native in self.native_work.rows for value in (
+                    native.runtime_id, native.runtime_generation, native.candidate_id, native.fold_id, native.scenario_id)):
+                raise ValueError("direct native work cannot contain prepared runtime/binding IDs")
+        elif self.native_work_status in {"COMPLETE", "INCOMPLETE", "INVALID"}:
+            raise ValueError("native capture status requires its typed snapshot")
+        if (self.native_work_status == "UNAVAILABLE") != (self.native_work_unavailable_reason is not None):
+            raise ValueError("unavailable native work requires its reason")
+        if (self.native_work_status == "ERROR") != (self.native_work_error_type is not None):
+            raise ValueError("native work bridge error requires its type")
 
 
 @dataclass(frozen=True, slots=True)
@@ -134,6 +166,9 @@ class LegacyCaptureSnapshot:
             raise ValueError("immutable contiguous legacy records required")
         if sum(max(1, len(r.request.binding_rows), len(r.task_ids)) for r in self.records) > self.maximum_records:
             raise ValueError("legacy binding row capacity exceeded")
+        native_ids = [r.native_work.call_id for r in self.records if r.native_work is not None]
+        if len(native_ids) != len(set(native_ids)):
+            raise ValueError("native work call IDs must identify unique physical invocations")
 
     def metadata(self):
         value = json.loads(json.dumps(asdict(self)))
@@ -143,6 +178,9 @@ class LegacyCaptureSnapshot:
                                  "numba_event_intrabar_package_owners"],
             unbound_bridge_ids=[r.invocation for r in self.records if not r.task_ids],
             unclosed_bridge_ids=[r.invocation for r in self.records if not r.closed],
+            native_owner_complete_bridge_ids=[r.invocation for r in self.records
+                if r.native_work is not None and r.native_work.capture_complete],
+            native_owner_unavailable_bridge_ids=[r.invocation for r in self.records if r.native_work is None],
             scope="LEGACY_EXECUTION_BRIDGE_ATTEMPTS_NOT_SIX_COUNTER_COMPLETION")
         for record, row in zip(self.records, value["records"], strict=True):
             row["request_fingerprint"] = record.request.fingerprint
@@ -150,6 +188,12 @@ class LegacyCaptureSnapshot:
             row["scored_bars_status"] = "UNAVAILABLE"
             row["native_account_starts"] = None
             row["native_account_starts_status"] = "UNAVAILABLE"
+            if record.native_work is not None and record.native_work.capture_complete:
+                for field, source in (("scored_bars", "scored_bars"), ("native_account_starts", "account_starts")):
+                    counts = [getattr(native, source) for native in record.native_work.rows]
+                    total = sum(counts) if all(count is not None for count in counts) else None
+                    if total is not None and total <= (1 << 64) - 1:
+                        row[field], row[field + "_status"] = total, "OBSERVED_NATIVE_OWNER"
             row["task_row_alignment"] = ("UNBOUND" if not record.task_ids else
                 "MATCHED" if len(record.task_ids) == max(1, len(record.request.binding_rows)) else "MISMATCH")
         return value
@@ -160,6 +204,7 @@ class LegacyWorkCollector:
         self._capture = weakref.ref(capture)
         self._run, self._revision, self._maximum = capture._run_id, capture._revision, capture._maximum_records
         self.records, self.closed, self._reserved_rows = [], False, 0
+        self._native_call_ids = set()
 
     def check(self, *, live=True):
         capture = self._capture()
@@ -192,7 +237,9 @@ class LegacyWorkCollector:
 
 
 class _Invocation:
-    def __init__(self, owner, index): self.owner, self.index = owner, index
+    def __init__(self, owner, index):
+        self.owner, self.index = owner, index
+        self._output_owner = self._native_capsule = None
 
     def row(self):
         self.owner.check()
@@ -205,17 +252,56 @@ class _Invocation:
     def put(self, **changes):
         self.owner.records[self.index] = replace(self.row(), **changes)
 
-    def call(self, delegate, *args):
+    def call(self, delegate, *args, **kwargs):
         if self.row().execution_crossings: raise RuntimeError("legacy invocation cannot retry execution")
         if not callable(delegate): raise TypeError("callable execution delegate required before crossing")
         self.put(execution_crossings=1, execution_outcome="PARTIAL")
-        try: result = delegate(*args)
+        try: result = delegate(*args, **kwargs)
         except BaseException as error:
             self.put(execution_outcome="FAILED" if isinstance(error, Exception) else "CANCELLED",
                      execution_exception_type=_exception_type(error))
             raise
+        self._output_owner = result
         self.put(execution_outcome="COMPLETE")
         return result
+
+    def call_native(self, receiver, *, entries=None):
+        from .legacy_native_bridge import prepare_native_work
+        row = self.row()
+        if row.execution_crossings or row.native_work_status != "NOT_REQUESTED":
+            raise RuntimeError("legacy invocation cannot retry execution or native capture setup")
+        try:
+            plan = prepare_native_work(receiver, entries=entries)
+            delegate = receiver.execute_typed if entries is None else receiver.execute_score
+            args = () if entries is None else ([entry.native_binding for entry in entries],)
+        except BaseException as error:
+            self.put(native_work_status="ERROR", native_work_error_type=_exception_type(error))
+            raise
+        if plan is None:
+            self.put(native_work_status="UNAVAILABLE", native_work_unavailable_reason="NATIVE_CAPABILITY_UNAVAILABLE")
+            return self.call(delegate, *args)
+        self._native_capsule = plan.capsule
+        original = None
+        try:
+            return self.call(delegate, *args, work_capture=plan.capsule)
+        except BaseException as error:
+            original = error
+            raise
+        finally:
+            _finalize(lambda: self._native_observation(plan), original)
+
+    def _native_observation(self, plan):
+        try:
+            batch = plan.read()
+            if self.row().execution_outcome == "COMPLETE" and batch.call_status != "COMPLETE":
+                raise ValueError("returned native execution has non-complete call capture")
+            if batch.call_id in self.owner._native_call_ids:
+                raise ValueError("native work call ID reused by a different physical invocation")
+            self.put(native_work=batch, native_work_status=batch.capture_status)
+            self.owner._native_call_ids.add(batch.call_id)
+        except BaseException as error:
+            self.put(native_work_status="ERROR", native_work_error_type=_exception_type(error))
+            raise
 
     def owner_counts(self, fills, commands):
         try:
@@ -245,6 +331,9 @@ class _Invocation:
                 seen.add(values[:3])
                 parsed.append(values)
             self.put(raw_rows=tuple(parsed), rows_complete=len(parsed) == len(expected))
+            if self.row().native_work is not None:
+                from .legacy_native_bridge import check_output_rows
+                check_output_rows(self.row().native_work, tuple(parsed))
         except BaseException as error:
             # A later bad row/getter must not erase a valid returned prefix.
             changes = dict(capture_error_type=_exception_type(error))
@@ -254,10 +343,18 @@ class _Invocation:
             raise
 
     def finish(self, error):
-        row = self.row()
-        self.put(closed=True, pre_execution_exception_type=(
-            _exception_type(error) if error is not None and row.execution_outcome == "NOT_DISPATCHED" else None), post_execution_exception_type=(
-            _exception_type(error) if error is not None and row.execution_outcome == "COMPLETE" else None))
+        try:
+            row = self.row()
+            if error is not None:
+                for name, value in (("quantbt_native_output_owner", self._output_owner),
+                                    ("quantbt_native_work_capture", self._native_capsule)):
+                    if value is not None:
+                        _finalize(lambda n=name, v=value: setattr(error, n, v), error)
+            self.put(closed=True, pre_execution_exception_type=(
+                _exception_type(error) if error is not None and row.execution_outcome == "NOT_DISPATCHED" else None), post_execution_exception_type=(
+                _exception_type(error) if error is not None and row.execution_outcome == "COMPLETE" else None))
+        finally:
+            self._output_owner = self._native_capsule = None
 
 
 def direct_identity(request):
@@ -274,8 +371,8 @@ def batch_identity(entries):
 def prepared_score_invocation(runtime, entries, *, columns=False):
     """Observe the shared execution and getters; keep adaptation in the scope."""
     with legacy_invocation(lambda: batch_identity(entries)) as work:
-        bindings = [entry.native_binding for entry in entries]
-        matrix = runtime.execute_score(bindings) if work is None else work.call(runtime.execute_score, bindings)
+        matrix = (runtime.execute_score([entry.native_binding for entry in entries]) if work is None
+                  else work.call_native(runtime, entries=entries))
         if columns:
             getter = getattr(matrix, "score_columns", None)
             if getter is None:

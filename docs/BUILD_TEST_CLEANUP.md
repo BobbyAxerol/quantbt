@@ -1,5 +1,14 @@
 # Build And Test Cleanup
 
+Latest Q121-16.7[Python native-work bridge](upgrades/q121-16/LEGACY_NATIVE_BRIDGE_REPORT.md):
+1,414fresh source/cold nodes/architecture/hostcleanupPASS,0actualnative/account/
+optimizer/build/benchmark. Host163PIDs/11,282protected files,40synthetic files
+removed without links; observedfree-212,992B/final9,290,342,400B/6,120,419inodes.
+Retainedincludingpreimages21,975,040B/32MiB andemptyparent4,096B atreceipt.
+Commands32.981980942s/cleanup5.361543744s, peakRSS258,621,440B/scratch344,064B.
+All7,024pins/indexed receipts rechecked. Source/data/artifacts/evidence/env/cache
+kept; exactwheel/public/completelegacy/currentCarry/Mode1/soak/16.8remain open.
+
 Latest Q121-16.7[target transport](upgrades/q121-16/LEGACY_TARGET_TRANSPORT_REPORT.md):
 46pure+74offline FFI units/architecture/two hostcleanupsPASS; compile-success/
 parserFAIL retained, same authenticated binary executes once. Host163/173PIDs,
