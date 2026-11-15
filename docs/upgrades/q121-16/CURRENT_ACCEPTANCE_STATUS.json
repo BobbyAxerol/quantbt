@@ -4,6 +4,26 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "phase_16_7_native_reference": {
+      "report": "docs/upgrades/q121-16/CARRY_NATIVE_REFERENCE_REPORT.md",
+      "evidence_index": "docs/upgrades/q121-16/carry_native_reference_result.json",
+      "status": "PASS_OPT_IN_SOURCE_AND_ONE_RETAINED_ARCHIVE",
+      "current_executed_pure_nodes": 369,
+      "reference_nodes": 130,
+      "requalified_existing_nodes": 239,
+      "pre_seal_review_findings_addressed": 2,
+      "architecture": "PASS",
+      "host_cleanup": "PASS",
+      "complete_journal_records_equal": 11,
+      "original_supplement_compressed_debit_bytes": 2099694,
+      "reference_supplement_compressed_debit_bytes": 197579,
+      "original_complete_representation_allocated_bytes": 4190208,
+      "reference_complete_representation_allocated_bytes": 2154496,
+      "conversion_reclaimed_bytes": 0,
+      "new_native_accounts": 0,
+      "full_study_admitted": false,
+      "whole_phase_qualified": false
+    },
     "phase_16_7_retained_overlap": {
       "report": "docs/upgrades/q121-16/CARRY_OVERLAP_COLD_REPORT.md",
       "evidence_index": "docs/upgrades/q121-16/carry_overlap_cold_result.json",

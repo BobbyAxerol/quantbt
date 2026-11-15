@@ -12,10 +12,12 @@ import stat
 from . import campaign164_store as store
 from . import carry167_packed_archive as packed
 from . import carry167_score_supplement as codec
+from . import carry167_native_reference as references
 from .wfo163_study_archive import chunk_payload, restore_chunk
 from .carry167_transcode import footprint
 
 SCHEMA = "quantbt.q121167.complete_study_archive.v1"
+REFERENCE_SCHEMA = "quantbt.q121167.complete_study_archive.native_refs.v1"
 HEADER = 256 * 1024
 PART = 1024**2
 BASE_FIELDS = {"native"}
@@ -148,7 +150,10 @@ class Objects:
 
 
 class StudyArchive:
-    def __init__(self, root, *, binding, limits=Limits()):
+    def __init__(self, root, *, binding, limits=Limits(), supplement_encoding="inline_v1"):
+        _need(type(supplement_encoding) is str and supplement_encoding in ("inline_v1", "native_refs_v1"),
+            "explicit supported supplement encoding required")
+        self.schema = REFERENCE_SCHEMA if supplement_encoding == "native_refs_v1" else SCHEMA
         self.root, self.limits = store.absolute(root), limits.validate()
         raw = codec.encode(binding)
         _need(len(raw) <= HEADER, "study binding budget")
@@ -160,7 +165,7 @@ class StudyArchive:
         self.head, self.count, self.closed, self.poisoned = None, 0, False, False
         self.accounts, self.requests, self.chunks, self.native_paths = {}, {}, set(), set()
         self.native_bytes = 0
-        self.intent = _json(self.root, "intent.json", dict(schema=SCHEMA + ".intent", limits=asdict(limits),
+        self.intent = _json(self.root, "intent.json", dict(schema=self.schema + ".intent", limits=asdict(limits),
             binding=store.digest(raw), checkpoint_recovery="NOT_PROVIDED", financial_execution="NONE"))
         self.metadata_bytes = self.intent["bytes"]
         self._append("binding", dict(object=self.objects.put(raw)))
@@ -181,7 +186,7 @@ class StudyArchive:
     def _append(self, kind, payload):
         self._ready()
         _need(self.count < self.limits.max_records, "record count budget")
-        row = dict(schema=SCHEMA + ".record", ordinal=self.count, previous_sha256=self.head, kind=kind, payload=payload)
+        row = dict(schema=self.schema + ".record", ordinal=self.count, previous_sha256=self.head, kind=kind, payload=payload)
         try:
             _need(self.metadata_bytes + self.objects.used + self.native_bytes + len(store.json_bytes(row)) <= self.limits.max_bytes,
                 "study metadata/object byte budget")
@@ -237,6 +242,7 @@ class StudyArchive:
         self._append("native_packet", dict(account=number, path=str(path), manifest_sha256=manifest_sha256,
             schema=packet.manifest["schema"], financial_qualification="NOT_PROVIDED_BY_ARCHIVE"))
         self.accounts[number]["state"] = "NATIVE_RETAINED"
+        self.accounts[number]["native_packet"] = dict(path=str(path), manifest_sha256=manifest_sha256)
         self.native_paths.add(str(path))
 
     @_write
@@ -258,7 +264,18 @@ class StudyArchive:
         self._ready()
         _need(type(number) is int and number in self.accounts and self.accounts[number]["state"] == "NATIVE_RETAINED", "native must be durable before supplement")
         try:
-            ref = self.objects.put(codec.encode(value))
+            if self.schema == REFERENCE_SCHEMA:
+                owner = self.accounts[number]
+                packet = packed.read_output(owner["native_packet"]["path"],
+                    manifest_sha256=owner["native_packet"]["manifest_sha256"])
+                _need(_binding(packet.manifest["binding"]) == owner["native_binding_sha256"],
+                    "reference native binding differs")
+                raw = references.encode(value, native=packet.result.native, binding=dict(account=number,
+                    native_manifest_sha256=owner["native_packet"]["manifest_sha256"],
+                    native_binding_sha256=owner["native_binding_sha256"]))
+            else:
+                raw = codec.encode(value)
+            ref = self.objects.put(raw)
             self._append("supplement", dict(account=number, object=ref))
         except BaseException as error:
             # Original native remains referenced even if scoring/serialization fails.
@@ -307,13 +324,13 @@ class StudyArchive:
         roster_ref = self.objects.put(codec.encode(expected_chunks))
         self._append("source_chunk_roster", dict(object=roster_ref))
         _need(all(row["state"] == "SUPPLEMENT_RETAINED" for row in self.accounts.values()), "incomplete account remains; no success seal")
-        result = dict(schema=SCHEMA, status="COMPLETE_EVIDENCE_NOT_WFO_CHECKPOINT", record_count=self.count,
+        result = dict(schema=self.schema, status="COMPLETE_EVIDENCE_NOT_WFO_CHECKPOINT", record_count=self.count,
             head_sha256=self.head, intent_sha256=self.intent["sha256"], account_intents=len(self.accounts),
             table_chunks=len(self.chunks), checkpoint_recovery="NOT_PROVIDED", financial_execution="NONE")
         _need(self.metadata_bytes + self.objects.used + self.native_bytes + len(store.json_bytes(result)) + 256 <= self.limits.max_bytes,
             "final metadata/object byte budget")
         ref = _json(self.root, "manifest.json", result)
-        _json(self.root, "COMMIT", dict(schema=SCHEMA + ".commit", manifest_sha256=ref["sha256"]))
+        _json(self.root, "COMMIT", dict(schema=self.schema + ".commit", manifest_sha256=ref["sha256"]))
         self.closed = True
         return dict(result, manifest_sha256=ref["sha256"])
 
@@ -325,22 +342,23 @@ def iter_records(root, *, manifest_sha256, limits=Limits()):
     raw = store.read_file(root, "manifest.json", HEADER)
     _need(store.digest(raw) == manifest_sha256, "manifest hash")
     manifest = store.json_object(raw)
+    schema = manifest.get("schema")
     _need(set(manifest) == {"schema", "status", "record_count", "head_sha256", "intent_sha256",
         "account_intents", "table_chunks", "checkpoint_recovery", "financial_execution"}
-        and manifest["schema"] == SCHEMA and manifest["status"] == "COMPLETE_EVIDENCE_NOT_WFO_CHECKPOINT"
+        and schema in (SCHEMA, REFERENCE_SCHEMA) and manifest["status"] == "COMPLETE_EVIDENCE_NOT_WFO_CHECKPOINT"
         and manifest["checkpoint_recovery"] == "NOT_PROVIDED" and manifest["financial_execution"] == "NONE"
         and type(manifest["record_count"]) is int and 0 < manifest["record_count"] <= limits.max_records
         and type(manifest["account_intents"]) is int and 0 <= manifest["account_intents"] <= limits.max_accounts
         and type(manifest["table_chunks"]) is int and 0 <= manifest["table_chunks"] <= limits.max_records,
         "manifest schema/state/budget")
     commit = store.read_file(root, "COMMIT", HEADER)
-    _need(store.json_object(commit) == dict(schema=SCHEMA + ".commit",
+    _need(store.json_object(commit) == dict(schema=schema + ".commit",
         manifest_sha256=manifest_sha256), "COMMIT differs")
     intent = store.read_file(root, "intent.json", HEADER)
     _need(store.digest(intent) == manifest["intent_sha256"], "intent hash")
     source = store.json_object(intent)
     _need(set(source) == {"schema", "limits", "binding", "checkpoint_recovery", "financial_execution"}
-        and source["schema"] == SCHEMA + ".intent" and source["limits"] == asdict(limits)
+        and source["schema"] == schema + ".intent" and source["limits"] == asdict(limits)
         and _sha(source["binding"]) and source["checkpoint_recovery"] == "NOT_PROVIDED"
         and source["financial_execution"] == "NONE", "declared limits differ")
     objects, head = Objects(root / "objects", limits), None
@@ -352,7 +370,7 @@ def iter_records(root, *, manifest_sha256, limits=Limits()):
         encoded += len(raw)
         row = store.json_object(raw)
         _need(set(row) == {"schema", "ordinal", "previous_sha256", "kind", "payload"}
-            and row["schema"] == SCHEMA + ".record" and type(row["ordinal"]) is int and row["ordinal"] == index
+            and row["schema"] == schema + ".record" and type(row["ordinal"]) is int and row["ordinal"] == index
             and row["previous_sha256"] == head and type(row["payload"]) is dict, "record chain/schema")
         head, data, kind = store.digest(raw), row["payload"], row["kind"]
         schemas = {"binding": {"object"}, "request": {"request_identity", "object"},
@@ -374,7 +392,7 @@ def iter_records(root, *, manifest_sha256, limits=Limits()):
                         encoded += part["encoded_bytes"]
                         blobs.add(blob)
                 _need(encoded <= limits.max_bytes, "full journal byte budget")
-                value = body if kind == "request" else codec.decode(body)
+                value = body if kind == "request" or (kind == "supplement" and schema == REFERENCE_SCHEMA) else codec.decode(body)
         if kind == "binding":
             _need(index == 0 and store.digest(body) == source["binding"], "opening binding differs")
         elif kind == "request":
@@ -405,9 +423,20 @@ def iter_records(root, *, manifest_sha256, limits=Limits()):
             native_paths.add(data["path"])
             encoded += footprint(data["path"])["logical_bytes"]
             accounts[number]["state"] = "NATIVE_RETAINED"
+            accounts[number]["native_packet"] = dict(path=data["path"], manifest_sha256=data["manifest_sha256"])
         elif kind == "supplement":
             number = data["account"]
             _need(type(number) is int and number in accounts and accounts[number]["state"] == "NATIVE_RETAINED", "supplement before native")
+            if schema == REFERENCE_SCHEMA:
+                owner = accounts[number]
+                native = packed.read_output(owner["native_packet"]["path"],
+                    manifest_sha256=owner["native_packet"]["manifest_sha256"])
+                _need(_binding(native.manifest["binding"]) == owner["native_binding_sha256"],
+                    "reference native binding differs")
+                value = references.decode(body, native=native.result.native, binding=dict(account=number,
+                    native_manifest_sha256=owner["native_packet"]["manifest_sha256"],
+                    native_binding_sha256=owner["native_binding_sha256"]))
+                del native
             accounts[number]["state"] = "SUPPLEMENT_RETAINED"
         elif kind == "table_chunk":
             chunk = restore_chunk(value)

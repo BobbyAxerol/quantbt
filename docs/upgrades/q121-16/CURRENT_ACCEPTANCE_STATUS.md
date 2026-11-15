@@ -20,6 +20,15 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+[Original-native references](CARRY_NATIVE_REFERENCE_REPORT.md):369fresh nodes
+(130new/239requalified), architecture/one retained archive roundtrip/hostcleanup
+PASS,0newfinance. All11journal records/declared bytes preserved. Supplement
+compressed debit2,099,694->197,579B; full allocated representation including
+native dependency4,190,208->2,154,496B(-48.5826%) on this control,0conversion
+reclaimed bytes. Explicit new dialect; default inline remains unchanged. Full
+runtime binding/role-specific cost/storage/clock admission/current Carry and
+legacy/Mode1matched/soak/16.8remain mandatory; no queue ETA or universal saving.
+
 [Retained native/wrapper overlap](CARRY_OVERLAP_COLD_REPORT.md):9pure nodes,
 architecture/one actual retained-packet decode/hostcleanup PASS,0newfinance.
 27/33wrapper array fields (98.03547321%logical bytes) match original native,
@@ -713,7 +722,7 @@ No requirement is added to the guide's310records/96WPs.
 |R03 /16.6 |CLOSED_SCOPED:11controls/fourpilots/five730Daccounts, economics and all52registered visual requests/12preset identities qualified; registered economics reports no material gain within scope |Preserve accounts/visuals without rerun. Final installed-source qualification remains R08. FX invalidity and modeled TA timing/USD index-point instrument stay explicit; no peg or standalone-equity addition. |
 |R04 /16.7 |Financial six-counter source/retained population and eight current Carry fixed controls qualified; complete legacy owners and whole-public-study work remain open |Complete route-authoritative legacy producers and the full study census. Preserve zero/UNAVAILABLE/NOT_APPLICABLE distinctions; never infer fills from positions or empty outputs. |
 |R05 /16.7 |Mode1 B2/B0 p50 ratio1.106559, CI[1.066604,1.153291], fails latency margin; overall is INCONCLUSIVE for missing counters |Profile permitted fixed workload, qualify any narrow optimization, then prospectively register only affected matched measurements. Keep p50<=1.05/p95<=1.10/RSS<=1.10 unless owner explicitly approves a separate evidenced exception. |
-|R06 /16.7 |Eight old fixed controls/joins and one new actual writer control qualified; coordinator239fresh sourcePASS, actual full current28x128study not admitted |Prove retained native/wrapper overlap and any lossless storage change, then whole-queue cost/storage/one-hour-clock admission and actual study. Cold scenarios/single pilot/old37313.792709s are not ETA or output bounds. No P-TA/P-EXEC/completed-control rerun. |
+|R06 /16.7 |Eight old controls/one new live control, coordinator/source and opt-in lossless references qualified;369fresh nodes/one complete retained archive roundtrip, full current28x128study not admitted |Qualify explicit runtime binding/role-specific sizes/costs, then whole-queue storage/RSS/readback/one-hour-clock admission and actual study. One-control savings/cold scenarios/old37313.792709s are not ETA or output bounds. No P-TA/P-EXEC/completed-control rerun. |
 |R07 /16.7 |Registered visual/preset artist/export scope closed in16.6; sustained memory/reset/cancel/soak remain unqualified |Preserve52requests/446pages/944exports without rerender. Qualify sustained reuse/failure/resource behavior; peak RSS alone is not a soak certificate. Any scope exclusion needs a named claim and owner approval. |
 |R08 /16.8 |Final total disposition and release-scope matrix still depend on R01--R07; remote/public proofs absent |Join current evidence to mandatory rows, docs/errors/issues/rollback and artifact invalidation. Requalify only changed dependencies after future patches. Propose CI/portable builds/publication only after accepted local scope; no dispatch under this review. |
 

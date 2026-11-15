@@ -1,5 +1,15 @@
 # Build And Test Cleanup
 
+Latest Q121-16.7[original-native references](upgrades/q121-16/CARRY_NATIVE_REFERENCE_REPORT.md):
+369fresh nodes/architecture/one retained full archive roundtrip/hostcleanupPASS,
+0newfinance. Host164PIDs/3346protected files;1260inactive synthetic files/one
+internal test link removed without following. Observedfree+7581696B/finalfree
+9443315712B/6128113inodes, retained6709248B/64MiB/scratchparent4096B at receipt.
+Commands20.841398047s/cleanup1.357882883s, peakRSS310947840B/scratch7602176B.
+2163pins/refs verified; all original and derived evidence/source/artifacts/data/
+env/offline cache preserved. Smaller representation is not reclaimed original
+evidence or full-study fit; full Carry/16.7/16.8remain open.
+
 Latest Q121-16.7[retained overlap cold](upgrades/q121-16/CARRY_OVERLAP_COLD_REPORT.md):
 9pure/architecture/one retained-packet decode/hostcleanupPASS,0newfinance.
 Host181PIDs/2159protected files checked; only an empty pytest root removed,

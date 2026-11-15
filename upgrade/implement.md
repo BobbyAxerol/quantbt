@@ -49965,6 +49965,26 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Original-native reference source/cold result /2026-11-15UTC:**
+[report](../docs/upgrades/q121-16/CARRY_NATIVE_REFERENCE_REPORT.md)/
+[index](../docs/upgrades/q121-16/carry_native_reference_result.json):369fresh
+nodes(130new/239requalified)/architecture/one retained full archive roundtrip/
+hostcleanupPASS,0newfinance. Explicit dialect preserves all11journal records/
+declared bytes; default inline unchanged. Supplement compressed debit2099694->
+197579B; complete allocated representation4190208->2154496B including native
+dependency(-48.5826%) on this control,0conversion reclaimed bytes. Two pre-seal
+review findings fixed. Runtime option/role costs/full output/RSS/readback/clock
+admission and actual Carry remain required, alongside legacy/Mode1matched/soak/
+16.8; no one-control storage forecast, speedup or wholephase PASS.
+
+**Original-native reference source/cold admission /2026-11-15UTC:**
+[contract](../docs/upgrades/q121-16/CARRY_NATIVE_REFERENCE_ADMISSION.md) registers
+an explicit original-account/native-bound supplement dialect, keeping old
+inlineV1/defaults unchanged. Complete adversarial source/architecture gates
+precede one retained real-packet lossless roundtrip/actual size and host cleanup;
+0new finance/optimizer/build. Whole storage/cost/clock admission and current
+Carry, legacy/Mode1matched/soak/16.8 remain mandatory; raw overlap is not savings.
+
 **Retained native/wrapper overlap result /2026-11-15UTC:**
 [report](../docs/upgrades/q121-16/CARRY_OVERLAP_COLD_REPORT.md)/
 [index](../docs/upgrades/q121-16/carry_overlap_cold_result.json):9pure nodes/

@@ -1,5 +1,25 @@
 # Q121-16 Journal
 
+## 2026-11-15 - Original-Native Reference Representation
+
+[Report](CARRY_NATIVE_REFERENCE_REPORT.md)/[index](carry_native_reference_result.json):
+369fresh pure nodes(130new/239requalified)/architecture/one retained full archive
+roundtrip/hostcleanupPASS,0newnative/account/optimizer/fit/build/network. Explicit
+new research archive dialect binds references to original account/manifest and
+native bytes; old inline/default unchanged. All11journal records/five source
+chunks/declared canonical bytes match. Two pre-seal review findings repaired:
+logical-depth tax and encode/decode wire-expansion consistency, with regressions.
+
+Actual supplement compressed debit2099694->197579B; complete allocated
+representation including original native dependency4190208->2154496B(-48.5826%).
+All original/derived evidence kept,0bytes reclaimed by conversion; not speedup,
+whole-study ETA/fit or a new economic observation. Three commands20.841398s/
+cleanup1.357883s, peakRSS310947840B. Host164PIDs/3346pins;1260synthetic files/
+one internal link removed, observedfree+7581696B, finalfree9443315712B/retained
+6709248B at receipt.2163source pins/11refs verified. Current runtime option/
+role-specific cost/output and full storage/clock admission precede actual Carry;
+legacy/Mode1matched/soak and16.8remain mandatory. No source-only wholephase PASS.
+
 ## 2026-11-15 - Original Native / Wrapper Overlap
 
 [Report](CARRY_OVERLAP_COLD_REPORT.md)/[index](carry_overlap_cold_result.json):

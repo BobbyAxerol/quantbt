@@ -220,18 +220,19 @@ def _base64(value):
     return raw
 
 
-def _wire(value, max_bytes, depth=0, count=None):
+def _wire(value, max_bytes, depth=0, count=None, *, max_nodes=4 * MAX_NODES,
+          max_depth=3 * MAX_DEPTH + 8):
     """Validate the codec's safe subset before its permissive restore runs."""
     if count is None:
         count = [0]
     count[0] += 1
-    _need(depth <= 3 * MAX_DEPTH + 8 and count[0] <= 4 * MAX_NODES,
+    _need(depth <= max_depth and count[0] <= max_nodes,
           "wire nesting/node budget exceeded")
     if value is None or type(value) in (str, bool):
         return
     if type(value) is list:
         for item in value:
-            _wire(item, max_bytes, depth + 1, count)
+            _wire(item, max_bytes, depth + 1, count, max_nodes=max_nodes, max_depth=max_depth)
         return
     _need(type(value) is dict and type(value.get("@quantbt")) is str,
           "invalid research codec value")
@@ -275,7 +276,7 @@ def _wire(value, max_bytes, depth=0, count=None):
             key, item = item
             _need(key not in seen, "mapping key collision")
             seen.add(key)
-        _wire(item, max_bytes, depth + 1, count)
+        _wire(item, max_bytes, depth + 1, count, max_nodes=max_nodes, max_depth=max_depth)
 
 
 def decode(raw: bytes, *, max_bytes: int | None = None) -> Any:
