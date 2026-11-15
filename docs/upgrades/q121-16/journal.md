@@ -1,5 +1,30 @@
 # Q121-16 Journal
 
+## 2026-11-15 - Four Reference-Writer Role Controls
+
+[Report](CARRY_ROLE_REPORT.md)/[index](carry_role_result.json):727fresh source
+nodes(350role/377existing)/architecture/exact wheel/input gates/four actual
+accounts/full readbacks/reconciliation/hostcleanupPASS. Frozen33/1.2early/late
+730DISscore,30Dforward and same late audit;4/4attempts,0optimizer/fit/build/
+network or old-control rerun. Full measurement-status/clock/metric and native
+economic parity matches; late fill oracle730grids/six fills maxNAVerror
+3.637978807091713e-12USDT. Open0.952ETH/-952perp lots retained, not forced flat.
+
+Pre-seal review corrected actual-request-before-dispatch authentication,
+invalid/bankrupt measurement acceptance and incomplete parity; self-review
+corrected fourth-entry double debit. Expected canonical SHA is optionalNone in
+the shared recorder; default inline and original WFO/Ridge/sampler/clock remain.
+IS execution+capture9.24--9.50s/forward0.789s are instrumented role costs, not
+speedup/queue ETA or independent edge. Full coordinator has not run.
+
+Ten commands122.846512s/cleanup1.970372s, peakRSS411324416B/scratch15384576B.
+Host168PIDs/4621pins;2staged+1322synthetic files/one internal link removed,
+observedfree+15364096B/final9403334656B/retained17281024B at receipt.2046pins/
+21refs verified. Read-only legacy implementation map remains a proposal with
+bar-zero units unfrozen. Old QMS disk inventory did not delete environments or
+offline dependencies. Whole-queue storage/cost/RSS/clock admission/current Carry,
+legacy owners/Mode1matched/soak and16.8remain mandatory; no wholephase PASS.
+
 ## 2026-11-15 - Original-Native Reference Representation
 
 [Report](CARRY_NATIVE_REFERENCE_REPORT.md)/[index](carry_native_reference_result.json):

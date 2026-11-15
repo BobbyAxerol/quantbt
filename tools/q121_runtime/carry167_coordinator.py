@@ -191,7 +191,8 @@ def run(context):
     sealed = require_runtime(context)
     from .carry167_coordinator_bindings import actual_inputs, actual_ops
     from .carry167_study_archive import Limits
+    ops = actual_ops(supplement_encoding=sealed.get("study_supplement_encoding", "inline_v1"))
     inputs = actual_inputs()
-    return coordinate(inputs, context.lane / "study", ops=actual_ops(),
+    return coordinate(inputs, context.lane / "study", ops=ops,
         run_binding=sealed["run_binding"], native_binding=context.native_binding(),
         limits=Limits(**sealed["study_archive_limits"]), _runtime_token=_RUNTIME_TOKEN)

@@ -49965,6 +49965,27 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Current Carry reference role result /2026-11-15UTC:**
+[report](../docs/upgrades/q121-16/CARRY_ROLE_REPORT.md)/
+[index](../docs/upgrades/q121-16/carry_role_result.json):727fresh nodes/architecture/
+exact-wheel/preparation/four actual accounts/full readbacks/late score-audit
+parity/730-day fill oracle/hostcleanupPASS.4/4attempts,0optimizer/fit/build/network
+or old-control rerun. Actual request SHA guard precedes native dispatch; invalid/
+bankrupt measurement cannot PASS; full status/reason/clocks/reduced-metric parity
+included. IS9.24--9.50s/forward0.789s are diagnostic execution+capture costs, not
+speedup or full-study ETA/fit. Legacy owner map is proposed/read-only; old QMS
+inventory deleted nothing. Full output/time/RSS/readback/one-hour admission and
+actual28x128Carry remain, plus legacy/Mode1matched/soak/16.8; no wholephase PASS.
+
+**Current Carry role/runtime admission /2026-11-15UTC:**
+[contract](../docs/upgrades/q121-16/CARRY_ROLE_ADMISSION.md) registers four fixed
+33/1.2controls:early/late730DISscore, late monthly forward score and matching
+late audit. Explicit reference-writer/runtime option, source/architecture/exact
+wheel/input gates precede finance; preserve full output/work before late parity/
+money oracle.0optimizer/fit/build/network or old-control rerun. Resource/role
+evidence precedes full queue storage/cost/clock admission; legacy implementation
+map is read-only, not native-owner qualification. Other16.7/16.8targets remain.
+
 **Original-native reference source/cold result /2026-11-15UTC:**
 [report](../docs/upgrades/q121-16/CARRY_NATIVE_REFERENCE_REPORT.md)/
 [index](../docs/upgrades/q121-16/carry_native_reference_result.json):369fresh

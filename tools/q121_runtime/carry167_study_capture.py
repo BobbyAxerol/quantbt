@@ -41,7 +41,8 @@ def _request_bytes(request):
 
 class StudyRecorder:
     def __init__(self, writer, *, run_binding, maximum_windows, maximum_proposals,
-                 request_encoder, distribution_encoder, clock, synthetic, result_reserve_bytes):
+                 request_encoder, distribution_encoder, clock, synthetic, result_reserve_bytes,
+                 expected_request_sha256=None):
         for value in (maximum_windows, maximum_proposals):
             _need(type(value) is int and 0 < value <= 100000, "finite work capacity required")
         _need(type(run_binding) is dict, "explicit run binding required")
@@ -56,6 +57,10 @@ class StudyRecorder:
         _need(type(result_reserve_bytes) is int and 4 * 1024**2 + 5 * packed.base.HEADER_CAP <= result_reserve_bytes <= 192 * 1024**2,
             "explicit finite result reservation required")
         self.result_reserve_bytes = result_reserve_bytes
+        _need(expected_request_sha256 is None or (type(expected_request_sha256) is str
+            and len(expected_request_sha256) == 64 and all(c in "0123456789abcdef" for c in expected_request_sha256)),
+            "expected original request must be a canonical SHA256")
+        self.expected_request_sha256 = expected_request_sha256
         self.provenance = dict(kind="synthetic_test", fidelity="AUTHORED_INJECTED_NOT_NATIVE") if synthetic else dict(
             kind="actual_native", fidelity="REAL_PRICES_AND_RATES_MODELED_EXECUTION")
 
@@ -145,6 +150,8 @@ class StudyRecorder:
             self.writer.admit_capacity(self.result_reserve_bytes, records=12)
             started = self.clock()
             raw = self.request_encoder(args[0])
+            _need(self.expected_request_sha256 is None or store.digest(raw) == self.expected_request_sha256,
+                "actual request differs from prepared identity before native dispatch")
             ref = self.writer.register_request(raw, request_identity=invocation.request)
             binding = dict(run=self.binding, window=frame.number, invocation=invocation.invocation,
                 source_span_id=invocation.parent, route=invocation.route, request_contract=invocation.request,
@@ -305,7 +312,7 @@ class StudyRecorder:
 def record_study(writer, *, run_binding, runtime=None, invocation_type=None,
                  study_type=None, engine_type=None, request_encoder=None,
                  distribution_encoder=None, maximum_windows=5000, maximum_proposals=4096,
-                 clock=perf_counter, result_reserve_bytes=16 * 1024**2):
+                 clock=perf_counter, result_reserve_bytes=16 * 1024**2, expected_request_sha256=None):
     injected = any(value is not None for value in (runtime, invocation_type, study_type, engine_type))
     if injected:
         _need(all(value is not None for value in (runtime, invocation_type, study_type, engine_type)),
@@ -327,7 +334,7 @@ def record_study(writer, *, run_binding, runtime=None, invocation_type=None,
         recorder = StudyRecorder(writer, run_binding=run_binding, maximum_windows=maximum_windows,
             maximum_proposals=maximum_proposals, request_encoder=request_encoder or _request_bytes,
             distribution_encoder=distribution_encoder, clock=clock, synthetic=injected,
-            result_reserve_bytes=result_reserve_bytes)
+            result_reserve_bytes=result_reserve_bytes, expected_request_sha256=expected_request_sha256)
         hooks = ((runtime, "execute_financial_window", recorder.window_call),
             (invocation_type, "call", recorder.invocation_call),
             (invocation_type, "result", recorder.invocation_result),

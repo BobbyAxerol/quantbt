@@ -1,5 +1,16 @@
 # Build And Test Cleanup
 
+Latest Q121-16.7[four reference role controls](upgrades/q121-16/CARRY_ROLE_REPORT.md):
+727fresh source nodes/architecture/exact-wheel/preparation/four new accounts/
+readback/parity/oracle/reconciliation/hostcleanupPASS,0optimizer/fit/build/network.
+Host168PIDs/4621protected files; only2staged+1322synthetic files/one internal link
+removed without following. Observedfree+15364096B/finalfree9403334656B/6125347
+inodes, retained17281024B/128MiB/scratchparent4096B at receipt. Commands
+122.846511668s/cleanup1.970371898s, peakRSS411324416B/scratch15384576B.
+2046pins/reported refs verified; all original/new financial evidence/source/
+artifacts/data/env/offline cache kept. Old QMS inventory is not cleanup. Full
+Carry admission/execution and16.7/16.8remain open.
+
 Latest Q121-16.7[original-native references](upgrades/q121-16/CARRY_NATIVE_REFERENCE_REPORT.md):
 369fresh nodes/architecture/one retained full archive roundtrip/hostcleanupPASS,
 0newfinance. Host164PIDs/3346protected files;1260inactive synthetic files/one

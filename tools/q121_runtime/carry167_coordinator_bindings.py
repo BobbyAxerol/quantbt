@@ -1,5 +1,6 @@
 """Original owner bindings; imported only after separate runtime admission."""
 from dataclasses import replace
+from functools import partial
 from types import SimpleNamespace
 
 from . import qualify as q
@@ -54,11 +55,19 @@ def _summary(result):
         bankruptcy_at_ns=score.bankruptcy_at_ns)
 
 
-def actual_ops():
+def writer_factory(supplement_encoding="inline_v1"):
+    if type(supplement_encoding) is not str or supplement_encoding not in ("inline_v1", "native_refs_v1"):
+        raise ValueError("explicit supported study supplement encoding required")
+    from .carry167_study_archive import StudyArchive
+    return StudyArchive if supplement_encoding == "inline_v1" else partial(
+        StudyArchive, supplement_encoding=supplement_encoding)
+
+
+def actual_ops(*, supplement_encoding="inline_v1"):
+    writer = writer_factory(supplement_encoding)
     from examples.q121_public_carry import PARAM_RANGES
     from quantbt.optimization.work_capture import capture_actual_work
     from quantbt.optimization.meta_selection.config import MetaHistoryContext
-    from .carry167_study_archive import StudyArchive
     from .carry167_study_capture import record_study
     from .carry167_study_provenance import StudySink, capture_meta
     from .wfo163_study import ArchivedHistory, deployment
@@ -73,7 +82,7 @@ def actual_ops():
         return MetaHistoryContext(ArchivedHistory(sink, output), "q121163-public-carry-" + inputs.market_identity,
             "ETHUSDT", "1h", output.name)
 
-    result = SimpleNamespace(scope="ORIGINAL_PUBLIC_CARRY_BACKTEST", writer=StudyArchive, sink=StudySink,
+    result = SimpleNamespace(scope="ORIGINAL_PUBLIC_CARRY_BACKTEST", writer=writer, sink=StudySink,
         capture=capture, record=lambda sink, binding: record_study(sink, run_binding=binding,
             maximum_windows=CONTRACT["maximum_windows"], maximum_proposals=CONTRACT["proposals"]),
         meta=lambda sink, folds: capture_meta(sink, expected_fold_ids=folds), history=history,

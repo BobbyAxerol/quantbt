@@ -4,6 +4,27 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "phase_16_7_reference_roles": {
+      "report": "docs/upgrades/q121-16/CARRY_ROLE_REPORT.md",
+      "evidence_index": "docs/upgrades/q121-16/carry_role_result.json",
+      "legacy_owner_implementation_proposal": "docs/upgrades/q121-16/LEGACY_NATIVE_OWNER_IMPLEMENTATION_MAP.md",
+      "status": "PASS_FOUR_REFERENCE_ROLE_CONTROLS_NOT_FULL_STUDY",
+      "current_executed_pure_nodes": 727,
+      "role_nodes": 350,
+      "architecture": "PASS",
+      "exact_wheel_surface": "PASS",
+      "new_native_account_attempts": 4,
+      "observed_native_invocations": 4,
+      "same_window_score_audit_pairs": 1,
+      "independent_oracle_daily_grids": 730,
+      "maximum_daily_nav_absolute_error_usdt": 3.637978807091713e-12,
+      "host_cleanup": "PASS",
+      "new_optimizer_proposals": 0,
+      "new_builds": 0,
+      "full_study_admitted": false,
+      "legacy_owner_implemented": false,
+      "whole_phase_qualified": false
+    },
     "phase_16_7_native_reference": {
       "report": "docs/upgrades/q121-16/CARRY_NATIVE_REFERENCE_REPORT.md",
       "evidence_index": "docs/upgrades/q121-16/carry_native_reference_result.json",
