@@ -1,5 +1,20 @@
 # Q121-16 Journal
 
+## 2026-11-15 - Carry Writer Prepare-Once Source Qualification
+
+[Source report](CARRY_WRITER_PREPARE_ONCE_REPORT.md) and
+[result](carry_writer_prepare_once_result.json):200actual coldPASS, architecture/
+hostcleanupPASS,0native/account/optimizer/build. Store-owned admission removes
+one redundant compression per segment payload, retaining exact V1/V2 format,
+caps, locking/collision/create-only publication and error custody. No current
+study ETA or whole-WFO speedup is inferred; full writer and study remain open.
+
+Commands40.997165238s/cleanup1.796768422s;163hostPIDs/2565protected files checked.
+Only8431synthetic files/seven internal links removed without following;
+observedfree+37834752B, retained3346432B/16MiB at receipt. All eight controls and
+old finance/evidence remain intact. Full writer/phase-cost/clock feasibility,
+legacy owner counters, matched Mode1/soak and16.8remain required.
+
 ## 2026-11-15 - Legacy Bridge Source And Architecture Qualification
 
 Explicit legacy opt-in observes direct/prepared execution once, same-pass raw

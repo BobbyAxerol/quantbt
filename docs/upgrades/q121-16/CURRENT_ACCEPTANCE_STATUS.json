@@ -4,6 +4,23 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "phase_16_7_carry_writer_prepare_once": {
+      "report": "docs/upgrades/q121-16/CARRY_WRITER_PREPARE_ONCE_REPORT.md",
+      "evidence_index": "docs/upgrades/q121-16/carry_writer_prepare_once_result.json",
+      "status": "PASS_LOSSLESS_WRITER_SOURCE_NOT_FULL_STUDY",
+      "current_executed_cold_nodes": 200,
+      "new_prepare_once_nodes": 14,
+      "exact_prior_wire_segment_fixtures": 2,
+      "architecture": "PASS",
+      "host_cleanup": "PASS",
+      "new_native_accounts": 0,
+      "new_optimizer_proposals": 0,
+      "core_or_native_source_changed": false,
+      "speedup_benchmark_qualified": false,
+      "full_lossless_study_writer_qualified": false,
+      "full_current_carry_study_qualified": false,
+      "whole_phase_qualified": false
+    },
     "phase_16_7_legacy_bridge_source": {
       "report": "docs/upgrades/q121-16/LEGACY_BRIDGE_SOURCE_REPORT.md",
       "evidence_index": "docs/upgrades/q121-16/legacy_bridge_source_result.json",

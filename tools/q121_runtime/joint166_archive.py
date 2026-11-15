@@ -110,20 +110,24 @@ class _Writer:
         raw_bytes = len(header_raw) + expanded
         _need(raw_bytes <= PACKET_CAP and self.raw_bytes + raw_bytes <= self.limits.max_raw_bytes,
               "packet/aggregate raw byte overflow")
-        refs = {role: store._prepare(raw, encoding)[0] for role, (raw, encoding) in payloads.items()}
-        encoded = sum(ref["encoded_bytes"] for ref in refs.values())
-        _need(encoded <= PACKET_CAP and self.encoded_bytes + encoded <= self.limits.max_encoded_bytes,
-              "packet/aggregate encoded byte overflow")
         index = len(self.refs)
-        record = dict(schema=self.schema + ".segment", index=index, arrays=specs, payloads=refs,
-                      previous_sha256=None if index == 0 else self.refs[-1]["sha256"])
-        raw = store.json_bytes(record)
-        _need(len(raw) + len(header_raw) <= HEADER_CAP, "segment record/header overflow")
-        _need(raw_bytes + len(raw) <= PACKET_CAP and encoded + len(raw) <= PACKET_CAP
-              and self.raw_bytes + raw_bytes + len(raw) <= self.limits.max_raw_bytes
-              and self.encoded_bytes + encoded + len(raw) <= self.limits.max_encoded_bytes,
-              "packet/aggregate record byte overflow")
-        _need(self.store.put_many(payloads) == refs, "blob publication differs from admitted encoding")
+        publication = {}
+        def admit(refs):
+            encoded = sum(ref["encoded_bytes"] for ref in refs.values())
+            _need(encoded <= PACKET_CAP and self.encoded_bytes + encoded <= self.limits.max_encoded_bytes,
+                  "packet/aggregate encoded byte overflow")
+            record = dict(schema=self.schema + ".segment", index=index, arrays=specs, payloads=refs,
+                          previous_sha256=None if index == 0 else self.refs[-1]["sha256"])
+            raw = store.json_bytes(record)
+            _need(len(raw) + len(header_raw) <= HEADER_CAP, "segment record/header overflow")
+            _need(raw_bytes + len(raw) <= PACKET_CAP and encoded + len(raw) <= PACKET_CAP
+                  and self.raw_bytes + raw_bytes + len(raw) <= self.limits.max_raw_bytes
+                  and self.encoded_bytes + encoded + len(raw) <= self.limits.max_encoded_bytes,
+                  "packet/aggregate record byte overflow")
+            publication.update(refs=refs, raw=raw, encoded=encoded)
+        actual = self.store.put_many(payloads, admit=admit)
+        _need(actual == publication["refs"], "blob publication differs from admitted encoding")
+        raw, encoded = publication["raw"], publication["encoded"]
         _publish(self.root, _name(index), raw)
         self.refs.append(dict(sha256=store.digest(raw), bytes=len(raw)))
         self.raw_bytes += raw_bytes + len(raw)

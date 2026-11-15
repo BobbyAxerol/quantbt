@@ -164,11 +164,15 @@ class BlobStore:
         require(type(ref) is dict, "invalid blob reference schema")
         return get_blob(self.root, ref, "arrays" if ref.get("encoding") == "gzip+npz" else "request")
 
-    def put_many(self, payloads):
+    def put_many(self, payloads, *, admit=None):
+        require(admit is None or callable(admit), "callable blob admission required")
         require(sum(len(raw) for raw, _ in payloads.values()) <= MAX_DECODED, "packet decoded budget exceeded")
         prepared = {key: _prepare(*value) for key, value in payloads.items()}
         require(sum(ref["encoded_bytes"] for ref, _ in prepared.values()) <= MAX_ENCODED,
                 "packet encoded budget exceeded")
+        if admit is not None:
+            # Admission sees detached metadata, never the publication references.
+            admit({key: dict(ref) for key, (ref, _) in prepared.items()})
         planned = {}
         for ref, encoded in prepared.values():
             name = ref["encoded_sha256"] + ".blob"

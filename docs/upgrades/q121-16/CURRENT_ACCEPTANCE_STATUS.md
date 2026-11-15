@@ -20,6 +20,13 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+[Carry writer prepare-once](CARRY_WRITER_PREPARE_ONCE_REPORT.md):200actual
+cold nodes/architecture/hostcleanupPASS,0native/account/optimizer/build.
+Store-owned admission removes duplicate segment compression while preserving
+exact V1/V2 format, caps and failure custody. Not a timing benchmark, removal of
+all duplicate archives or full-study writer. Current28x128Carry/phase-cost/clock
+feasibility, legacy owners/Mode1matched/soak and16.8remain mandatory.
+
 [Legacy bridge source](LEGACY_BRIDGE_SOURCE_REPORT.md):1075distinct current
 cold nodes(925verified reuse/150successor)/architecture/two hostcleanupsPASS.
 Direct/prepared actual crossings, raw rows and existing task/generation IDs

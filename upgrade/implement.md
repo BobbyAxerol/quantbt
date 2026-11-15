@@ -49965,6 +49965,24 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Carry writer prepare-once source result /2026-11-15UTC:**
+[report](../docs/upgrades/q121-16/CARRY_WRITER_PREPARE_ONCE_REPORT.md) and
+[index](../docs/upgrades/q121-16/carry_writer_prepare_once_result.json):200actual
+cold nodes/architecture/hostcleanupPASS. Store-owned admission compresses each
+segment payload once, preserving exact prior format, all caps/publication and
+failure custody.0native/account/optimizer/build; not a speedup or full-study
+writer claim. Request registry/supplemental score-wrapper/full ledgers and
+phase-cost/clock feasibility precede current28x128Carry. Legacy owners/Mode1/
+soak/16.8remain mandatory; no completed control or optimizer was rerun.
+
+**Carry writer prepare-once prospective source work /2026-11-15UTC:**
+[admission](../docs/upgrades/q121-16/CARRY_WRITER_PREPARE_ONCE_ADMISSION.md)
+removes duplicate compression through store-owned admission, retaining format,
+all caps/collision/locking/create-only checks and full output. Cold source tests
+precede architecture/hostcleanup;0native/account/optimizer/build. Full lossless
+study writer/phase-cost feasibility/current28x128mature-meta remain mandatory;
+pilot capture timing is not native-only latency or a valid whole-study ETA.
+
 **Legacy bridge source result /2026-11-15UTC:**
 [report](../docs/upgrades/q121-16/LEGACY_BRIDGE_SOURCE_REPORT.md) and
 [index](../docs/upgrades/q121-16/legacy_bridge_source_result.json):1075distinct

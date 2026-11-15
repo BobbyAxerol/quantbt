@@ -1,5 +1,13 @@
 # Build And Test Cleanup
 
+Latest Q121-16.7[Carry writer source](upgrades/q121-16/CARRY_WRITER_PREPARE_ONCE_REPORT.md):
+200actual cold nodes/architecture/hostcleanupPASS,0native/account/optimizer/build.
+163hostPIDs/2565protected files;8431synthetic files/seven internal links removed
+without following. Observedfree+37834752B/finalfree9365618688B; retained3346432B/
+16MiB, empty scratchparent4096B. PeakRSS359575552B/scratch37851136B; commands
+40.997165s plus1.796768scleanup. Source/artifacts/data/FAILs/logs/env/cache kept.
+V1/V2 formats/caps retained; complete writer/current Carry/16.7/16.8stillopen.
+
 Latest Q121-16.7[legacy bridge](upgrades/q121-16/LEGACY_BRIDGE_SOURCE_REPORT.md):
 1075distinct current source nodes/architecture/two hostcleanupsPASS; original
 architectureFAIL kept, no threshold exception.169then165hostPIDs/5184then2423
