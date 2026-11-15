@@ -4,6 +4,24 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "phase_16_7_retained_overlap": {
+      "report": "docs/upgrades/q121-16/CARRY_OVERLAP_COLD_REPORT.md",
+      "evidence_index": "docs/upgrades/q121-16/carry_overlap_cold_result.json",
+      "status": "PASS_RETAINED_ARRAY_OVERLAP_NOT_STORAGE_SAVINGS",
+      "fresh_pure_nodes": 9,
+      "retained_packet_decodes": 1,
+      "matched_wrapper_arrays": 27,
+      "wrapper_arrays": 33,
+      "matched_logical_array_percent": 98.03547321004326,
+      "retained_prelaunch_failures": 1,
+      "architecture": "PASS",
+      "host_cleanup": "PASS",
+      "new_native_accounts": 0,
+      "compressed_savings": "NOT_MEASURED",
+      "reference_codec_qualified": false,
+      "full_study_admitted": false,
+      "whole_phase_qualified": false
+    },
     "phase_16_7_coordinator_source": {
       "report": "docs/upgrades/q121-16/CARRY_COORDINATOR_SOURCE_REPORT.md",
       "evidence_index": "docs/upgrades/q121-16/carry_coordinator_source_result.json",

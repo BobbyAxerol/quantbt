@@ -1,5 +1,15 @@
 # Build And Test Cleanup
 
+Latest Q121-16.7[retained overlap cold](upgrades/q121-16/CARRY_OVERLAP_COLD_REPORT.md):
+9pure/architecture/one retained-packet decode/hostcleanupPASS,0newfinance.
+Host181PIDs/2159protected files checked; only an empty pytest root removed,
+0files/links/observed free delta. Finalfree9467420672B/6129362inodes, combined
+retained1200128B/16MiB/scratchparent4096B at receipt. Commands6.233634993s plus
+1sprelaunch conservative debit/cleanup0.941961751s, peakRSS285495296B.2109pins/
+reported refs verified; prelaunchFAIL/source preimage/tooltrace and all original
+financial evidence/source/artifacts/data/env/cache kept. Logical overlap is not
+compressed saving; full Carry/16.7/16.8remain open.
+
 Latest Q121-16.7[current Carry coordinator source](upgrades/q121-16/CARRY_COORDINATOR_SOURCE_REPORT.md):
 239fresh nodes/architecture/hostcleanupPASS,0account/optimizer/fit/build/network.
 Host165PIDs/2752protected files checked; only743synthetic pytest files/one

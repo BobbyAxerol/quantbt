@@ -1,5 +1,23 @@
 # Q121-16 Journal
 
+## 2026-11-15 - Original Native / Wrapper Overlap
+
+[Report](CARRY_OVERLAP_COLD_REPORT.md)/[index](carry_overlap_cold_result.json):
+9fresh pure nodes/architecture/one retained actual packet/hostcleanup PASS.
+20exact-shape arrays/5294407logical bytes plus7reshape-only/10429480bytes,
+27of33wrapper fields/98.03547321%logical array bytes match original native.
+Six unique score arrays/315090Bremain original; no compressed/disk savings,
+reference codec or whole-study admission claim.0newaccount/optimizer/fit/build.
+
+First launch failed before entry/worker on missing runtime manifest metadata;
+exact source preimage/oldseal/failure/tool trace retained,0tests/decodes. Narrow
+successor carries1sconservative prelaunch debit and original caps/deadline.
+Three commands6.233634993s/cleanup0.941961751s, peakRSS285495296B. Host181PIDs/
+2159pins, only an empty test root removed, observedfree0B; combinedretained
+1200128B/16MiB at receipt.2109source/input pins/12refs verified. Qualify lossless
+account-bound references/whole readback/actual sizes next, without finance;
+full current Carry/legacy/Mode1matched/soak/16.8remain mandatory.
+
 ## 2026-11-15 - Current Carry Coordinator Source
 
 [Report](CARRY_COORDINATOR_SOURCE_REPORT.md)/[index](carry_coordinator_source_result.json):

@@ -20,6 +20,14 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+[Retained native/wrapper overlap](CARRY_OVERLAP_COLD_REPORT.md):9pure nodes,
+architecture/one actual retained-packet decode/hostcleanup PASS,0newfinance.
+27/33wrapper array fields (98.03547321%logical bytes) match original native,
+7require reshape; six unique score fields stay. This is not encoded/disk savings
+or full-study admission. First prelaunch manifestFAIL/source preimage retained.
+Next qualify an opt-in original-account-bound reference representation and full
+roundtrip/actual size before the whole queue; no optimizer/account rerun.
+
 [Current coordinator source](CARRY_COORDINATOR_SOURCE_REPORT.md):239fresh
 nodes/architecture/hostcleanup PASS,0account/optimizer/fit/build/network. One
 original public backtest/four selected replay flow, complete failure/public/work/

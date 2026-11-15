@@ -49965,6 +49965,23 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Retained native/wrapper overlap result /2026-11-15UTC:**
+[report](../docs/upgrades/q121-16/CARRY_OVERLAP_COLD_REPORT.md)/
+[index](../docs/upgrades/q121-16/carry_overlap_cold_result.json):9pure nodes/
+architecture/one retained actual packet/hostcleanup PASS.27of33wrapper arrays/
+98.03547321%logical bytes match original native,7reshape-only; six unique score
+arrays retained.0newfinance/compressed saving/reference-codec/full-study claim.
+Prelaunch manifestFAIL/source preimage/trace/cost remain; successor retains caps.
+Next qualify opt-in original-account/native-bound references, complete roundtrip/
+actual sizes before whole-queue admission; other16.7/16.8work stays mandatory.
+
+**Retained native/wrapper overlap cold admission /2026-11-15UTC:**
+[contract](../docs/upgrades/q121-16/CARRY_OVERLAP_COLD_ADMISSION.md) admits pure
+array/tree gates then one read-only decode of the completed live pilot. Exact
+dtype/shape/bit and reshape-only matches are inventoried with immutable ownership;
+logical overlap is not compressed/disk savings.0native/account/optimizer/fit/
+build/network or evidence deletion; no reference codec/full-study admission yet.
+
 **Current Carry coordinator source result /2026-11-15UTC:**
 [report](../docs/upgrades/q121-16/CARRY_COORDINATOR_SOURCE_REPORT.md)/
 [index](../docs/upgrades/q121-16/carry_coordinator_source_result.json):239fresh
