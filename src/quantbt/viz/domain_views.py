@@ -13,7 +13,8 @@ def build_domain_view(result, *, preset="account", scope="auto"):
     """Project retained canonical data only; never run engines or full_report.
 
     Account drawdown uses initial capital, not the first retained mark. Native
-    financial output remains a terminal snapshot without a canonical NAV path.
+    financial defaults remain terminal snapshots; explicit research presets can
+    expose retained native NAV/inventory, never inferred investment returns.
     Explicit WFO OOS/scoped views require a separate canonical scope handoff.
     """
     if result is None:
@@ -39,6 +40,11 @@ def build_domain_view(result, *, preset="account", scope="auto"):
             raise TypeError("terminal financial snapshot cannot supply an APF or WFO analysis")
         if scope not in {"auto", "full"}:
             raise ValueError("native financial snapshot has no test/OOS return scope")
+        if preset in {"arbitrage", "portfolio", "replay"}:
+            from .domain_financial_research import financial_research_panels
+
+            return DomainView("financial",preset,scope,financial_research_panels(result),identity_metadata(result),
+                ("Retained native account facts; no new TWR/DD or per-leg PnL; missing observations are not zero",))
         from .domain_financial import financial_panels
 
         return DomainView("financial", preset, scope, tuple(financial_panels(result)), identity_metadata(result),

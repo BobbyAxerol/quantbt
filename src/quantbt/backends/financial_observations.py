@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from dataclasses import dataclass, field
-from types import MappingProxyType
+from types import MappingProxyType, SimpleNamespace
 from typing import cast
 
 import numpy as np
@@ -288,6 +288,26 @@ class FinancialObservationHistory:
     @property
     def issues(self) -> tuple[tuple[str, ...], ...]:
         return cast(tuple[tuple[str, ...], ...], self.header["issues"])
+
+    def validate_native_schema(self) -> int:
+        """Validate a native V1 snapshot in place, without replay or array copies."""
+        if (self.header.get("schema_version") != 1 or type(self.header.get("schema_version")) is not int
+                or type(self.header.get("complete")) is not bool or "issues" not in self.header
+                or set(self.buffers) != set(_NATIVE_DTYPES)):
+            raise ValueError("complete native observation V1 schema required")
+        flat = _native_buffers(SimpleNamespace(**{name:array.reshape(-1) for name,array in self.buffers.items()}))
+        count = _reshape_history(flat)
+        if any(self.buffers[name].shape != value.shape for name,value in flat.items()):
+            raise ValueError("native observation buffer shapes differ from declared schema")
+        _native_issues(self.header["issues"], count)
+        for group, key in (("account", "account_ids"), ("wallet", "wallet_keys"),
+                           ("position", "position_keys"), ("price", "price_keys")):
+            offsets, values = flat[group+"_offsets"], flat[key]
+            for low,high in zip(offsets[:-1], offsets[1:], strict=True):
+                rows = values[int(low):int(high)]
+                if len(np.unique(rows, axis=0)) != len(rows):
+                    raise ValueError("duplicate native observation keys within a snapshot")
+        return count
 
     def __reduce__(self):
         return (_restore_history, (dict(self.buffers), _pickle_header(self.header)))

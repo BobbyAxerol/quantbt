@@ -81,6 +81,11 @@ and availability. Missing audit detail is not zero activity. A native-currency
 financial snapshot does not imply a historical NAV/Sharpe path; APF unit NAV and
 physical funds remain separate. WFO scope/selection views require their retained
 canonical evidence rather than stitching independent fold-account equity.
+When native observation history was explicitly retained, native-financial
+`arbitrage`, `portfolio` and `replay` presets expose its original NAV/masks,
+wallet buckets, native lots, reported fees and package/leg progress. They do
+not infer TWR, leg PnL or missing observations; default financial plots remain
+terminal snapshots. See the [projection contract](docs/upgrades/q121-15/public_plot_contract.md).
 Native-currency financial requests are not a supported WFO tuple: a preflight
 `WFO_NATIVE_CURRENCY_UNSUPPORTED` error prevents terminal NAV from being used
 as a nonexistent Sharpe path. Existing bars/commands/intent WFO contracts are

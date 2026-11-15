@@ -23,7 +23,7 @@ class NativeFinancialReplayResult:
 
     def quick_plot(self, theme="dark", figsize=(14,9), scope="auto", *,
                    view="canonical", preset=None, export=None):
-        """Explicit native financial tables; terminal NAV is not a TWR path."""
+        """Plot retained native facts; explicit research presets include history, never inferred TWR."""
         from ..viz.domain_api import plot_domain_result
         return plot_domain_result(self,view=view,preset=preset,export=export,
             theme=theme,figsize=figsize,scope=scope)

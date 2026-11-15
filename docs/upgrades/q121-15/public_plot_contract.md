@@ -44,6 +44,19 @@ shows terminal financial facts and raw integer native balances/lots. Counts
 are not converted using a possibly stale instrument/currency definition.
 Explicit effective-as-of unit qualification is required for conversion.
 
+Q121-16.6 adds explicit native-financial `arbitrage`, `portfolio` and `replay`
+research views when canonical observation history was retained. They preserve
+the original NAV validity masks/commit clocks, all seven wallet buckets per
+account/currency and raw native lots. Sparse keys are not filled with zero;
+counts outside exact float display range use integer tables. Original fee
+records stay separate by currency and are not deducted a second time. Package
+views validate the fixed V1 schema before reporting; sweep value and specified
+mask are both retained, and per-leg demand counts, filled lots and resources
+remain distinct units. No spread/leg PnL or investment return is inferred from
+these fields. Default financial/account projection remains a terminal snapshot.
+Cold saved-data public wrappers are not restored live native owners or installed
+artifact proof. Current source scope: [qualification](../q121-16/DOMAIN_VISUAL_SOURCE_REPORT.md).
+
 APF projects the existing canonical unit NAV, investment drawdown and separate
 physical-funds panel; terminal snapshots cannot acquire TWR from plotting.
 WFO projects original selected candidate/params and producer IS/forward/decay
