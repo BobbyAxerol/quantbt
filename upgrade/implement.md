@@ -49158,6 +49158,16 @@ CI/release/publication remain separate. Existing status below is the entry
 snapshot until new source/runtime/financial/visual evidence supersedes it.
 
 **Status:** PARTIAL_ELEVEN_CONTROLS_FOUR_PILOTS_FIVE_LONG_ACCOUNTS_AND_ECONOMICS_PASS_VISUALS_PENDING.
+Latest[final public visual progress](../docs/upgrades/q121-16/FINAL_PUBLIC_VISUAL_PROGRESS_REPORT.md):
+intrabar4requests/16pages/36exportsPASS; acceptedtotal32requests/298pages/628exports
+across8roles, notall12names. Optionslightdesktop12pages/25exports saved then
+geometryFAIL; diagnostic12Figures findsfourrightylabel overlaps8.402777778px
+onpages5/6/7. Accounting/fullpublicresultsunchanged;0financialreruns. Current
+40Figuredebits=16PASS+12failed+12diagnostic, bothpreFigureFAILs0, allevidencekept.
+Exactneighborlabel[fixdesign](../docs/upgrades/q121-16/OPTIONS_GEOMETRY_DIAGNOSIS_AND_FIX_DESIGN.md)
+precedes source/runtime successor; no tolerancechange/drop. Host162PIDs cleanup
+andprotectedhashesPASS, noliveruntime. Follow[remainingpresetadmission](../docs/upgrades/q121-16/FINAL_PRESET_COMPLETION_ADMISSION.md)
+for target/event/reactive/replay distinction; noall12/16.6/16.7/16.8PASS.
 Latest[public projection guard successor](../docs/upgrades/q121-16/FINAL_PUBLIC_PROJECTION_GUARD_REPORT.md):
 6freshguard/6exactinputreuse=12distinctcurrentnodes, byte-identical8request/
 88pageplan, architecture/hostcleanupPASS. Old genericguard blocked canonical

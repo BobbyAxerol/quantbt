@@ -1,6 +1,6 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
-15 November 2026, UTC. **PARTIAL_ACCEPTANCE / 16.5_SCOPED_COMPLETE / 16.6_FIVE_LONG_ACCOUNTS_ECONOMICS_SEVEN_VISUAL_ROLES_AND_TWO_PUBLIC_PRODUCERS_PASS_FINAL_VISUALS_PRESETS_OPEN**.
+15 November 2026, UTC. **PARTIAL_ACCEPTANCE / 16.5_SCOPED_COMPLETE / 16.6_FIVE_LONG_ACCOUNTS_ECONOMICS_EIGHT_VISUAL_ROLES_AND_TWO_PUBLIC_PRODUCERS_PASS_OPTIONS_GEOMETRY_AND_PRESETS_OPEN**.
 This is the current-status reconciliation under existing Q121-16.5--16.8 and
 N01--N05, not a new phase, execution grant or replacement receipt. The unified
 [plan](../../../upgrade/implement.md#q121-night-package) remains authoritative.
@@ -51,7 +51,16 @@ accountingPASS, exact-wheel staging/origin/handshake and hostcleanupPASS;
 precisely2public calls/0reruns/0Figures/build. Original config/terminal inventory
 kept; not economic or venue evidence, no installed core claim.
 
-Still required in16.6: intrabar/options visual acceptance and remaining preset mapping. Then
+Latest[actual final-public visual progress](FINAL_PUBLIC_VISUAL_PROGRESS_REPORT.md):
+intrabar4requests/16pages/36exportsPASS, so accepted totals32requests/298pages/
+628exports across8roles, notall12preset names. Options12desktop-light pages
+fully saved then geometryFAIL: four longunit-label overlaps on pages5/6/7,
+not financial/accounting failure. Cold diagnosis identifies8.402777778px actual
+neighbor intersections; allFAILs/writers/costs retained,0account reruns. Current
+40Figuredebits include12failed+12diagnostic, not40PASS. Source/render fix design
+is explicit, not yet implemented; hostcleanupPASS and no live runtime remains.
+
+Still required in16.6: options geometry repair/visual acceptance, remaining preset mapping/render and synthesis. Then
 16.7actual-work/performance/Carry and16.8final qualification.
 No phase-wide, installed-result-instance, CI or release PASS is implied.
 
