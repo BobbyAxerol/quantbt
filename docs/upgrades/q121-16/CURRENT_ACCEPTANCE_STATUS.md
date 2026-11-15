@@ -20,6 +20,15 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+[Current Carry capacity inventory](CARRY_CAPACITY_REPORT.md):161current nodes
+(159exact verified reuse/2fresh), architecture/one real read-only census/four
+hostcleanupsPASS.194,125entries/5,067inodes,10.507GBactual reads including content
+verification,2.979603GiBpotential saving;0historical mutation/reclaimedbytes or
+finance. Three source/fixtureFAILs retained; timestamp-coarseness bug repaired
+without weakening tests. Even full potential leaves about1.97GiBshort of the
+provisional full-queue envelope. Full28x128Carry stays NOT_ADMITTED; do not reduce
+method/output or call potential saving disk reclaimed. Other16.7/16.8remain open.
+
 [Exact native target/public consumption](LEGACY_TARGET_PUBLIC_REPORT.md):502fresh
 source/cold nodes/architecture/one offline native producer/eight actual controls/
 full output and independent accounting/hostcleanupPASS.12attemptslots,9known

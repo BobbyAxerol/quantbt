@@ -49965,6 +49965,28 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Whole Carry capacity result /2026-11-15UTC:**
+[report](../docs/upgrades/q121-16/CARRY_CAPACITY_REPORT.md)/
+[index](../docs/upgrades/q121-16/carry_capacity_result.json):161current nodes
+(159verified unchanged reuse/2fresh), architecture/one real read-only inventory/
+four hostcleanupsPASS.194,125entries/5,067inodes,10,507,439,498readbytes including
+second content verification.3,199,324,160Bpotential allocated saving,0original
+file mutation/reclaimedbytes. Three source/fixtureFAILs and oldcosts preserved;
+122oldpasses invalidated by actual content-check fix, not count inflation.
+Current8GiBplanning envelope still about1.97GiBshort even after potential saving.
+Exact dedup/consumer retirement or stronger sharing/growth forecast precedes
+fullCarry launch; no trials/horizon/clock/output reduction.16.7/16.8stay open.
+
+**Whole Carry capacity preparation /2026-11-15UTC:**
+[prospective package](../docs/upgrades/q121-16/CARRY_FULL_QUEUE_PREPARATION_ADMISSION.md)
+retains full28x128/4,121-window scope. Role-shaped storage/time is a scenario,
+not queue admission; current disk cannot support provisional8GiBretained plus
+512MiBscratch and5GiBreserve. Qualify bounded read-only duplicate inventory on
+two exact historical evidence roots; preserve every original, no newfinance/
+build or evidence mutation. Native refs do not imply cross-account savings.
+Actual whole-study controller/record limits/clock/artifact/resource gates remain
+mandatory, alongside remainingowners/Mode1matched/soak/16.8.
+
 **Legacy target exact-native/public result /2026-11-15UTC:**
 [report](../docs/upgrades/q121-16/LEGACY_TARGET_PUBLIC_REPORT.md)/
 [index](../docs/upgrades/q121-16/legacy_target_public_result.json):502fresh
