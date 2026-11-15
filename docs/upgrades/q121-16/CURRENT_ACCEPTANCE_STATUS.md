@@ -1,6 +1,6 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
-14 November 2026, UTC. **PARTIAL_ACCEPTANCE / 16.5_SCOPED_COMPLETE / 16.6_FIVE_LONG_ACCOUNTS_AND_COLD_ECONOMICS_PASS_VISUALS_PENDING**.
+15 November 2026, UTC. **PARTIAL_ACCEPTANCE / 16.5_SCOPED_COMPLETE / 16.6_FIVE_LONG_ACCOUNTS_ECONOMICS_AND_FOUR_VISUAL_ROLES_PASS_REMAINING_PRESETS_OPEN**.
 This is the current-status reconciliation under existing Q121-16.5--16.8 and
 N01--N05, not a new phase, execution grant or replacement receipt. The unified
 [plan](../../../upgrade/implement.md#q121-night-package) remains authoritative.
@@ -24,11 +24,20 @@ retained; 31 current source tests, architecture/host cleanup PASS. Public summar
 is 10,264 bytes; full private canonical data stay in explicit lossless chunks.
 Daily versus event-mark DD and unavailable event windows are reported separately.
 
-Still required in 16.6: current joint-APF/populated-WFO numeric artist/export
-proof and the remaining preset roster. Then 16.7 actual-work/performance/Carry
-and 16.8 final qualification. No phase-wide, CI or release PASS is implied.
+Current [four-role actual visual qualification](VISUAL_FOUR_ROLE_REPORT.md):
+16requests/92pages/200PNG-SVG-PDFfiles PASS across both sizes/themes;93distinct
+source nodes, architecture/reconciliation/host cleanupPASS.14successful requests
+reused, only two missing financial/mobile requests render in the final lane.
+Oracle off-view-tick false positive and real unit-label clipping are separately
+diagnosed/fixed; all FAILs remain.114runtime/40source Figure debits include the
+failed pages; zero new finance/optimizer/native/build. Core installed-plot proof
+needs final-source requalification after the plotting-only fix.
 
-Latest [visual source qualification](VISUAL_SOURCE_QUALIFICATION_REPORT.md):
+Still required in16.6: actual-leg/shared-portfolio, intrabar/options and remaining
+preset tuples. Then16.7actual-work/performance/Carry and16.8final qualification.
+No phase-wide, installed-result-instance, CI or release PASS is implied.
+
+Historical [initial visual source qualification](VISUAL_SOURCE_QUALIFICATION_REPORT.md):
 82 current source tests, exact 16-request/92-Figure/200-file page plan,
 architecture and host cleanup PASS. Original category-oracle and debit-directory
 FAILs retained; 22 synthetic Figures cumulatively, zero actual-data renders or

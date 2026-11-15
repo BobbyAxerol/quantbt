@@ -49158,7 +49158,16 @@ CI/release/publication remain separate. Existing status below is the entry
 snapshot until new source/runtime/financial/visual evidence supersedes it.
 
 **Status:** PARTIAL_ELEVEN_CONTROLS_FOUR_PILOTS_FIVE_LONG_ACCOUNTS_AND_ECONOMICS_PASS_VISUALS_PENDING.
-Latest[visual source qualification](../docs/upgrades/q121-16/VISUAL_SOURCE_QUALIFICATION_REPORT.md):
+Latest[four actual visual roles](../docs/upgrades/q121-16/VISUAL_FOUR_ROLE_REPORT.md):
+16requests/92Figurepages/200exportsPASS at both canvases/themes;93distinct current
+source nodes, architecture/reconciliation/host cleanupPASS.14requests reused;
+only missing financial/mobile2render in final lane. Off-view-tick oracle defect
+and real raw-unit clipping fixed separately, all oldFAILs/costs retained.
+114runtime/40source Figure debits include failed pages;0finance/native/optimizer/
+build. Final core/installed-plot qualification affected by plotting-only source
+fix remains16.8; native/accounting unchanged. Actualleg/sharedportfolio,
+intrabar/options and remainingpresets remain16.6;16.7--16.8stillrequired.
+Historical[initial visual source qualification](../docs/upgrades/q121-16/VISUAL_SOURCE_QUALIFICATION_REPORT.md):
 82current synthetic/custody/negative nodesPASS, exact16request/92Figure/200file
 planPASS, architecture/host cleanupPASS. Two old oracle/debit FAILs and all22
 cumulative source Figures retained;0actual-data renders/native/accounts/builds.
