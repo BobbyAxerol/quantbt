@@ -22,14 +22,17 @@ PRODUCER = BASE / "legacy-target-public-01"
 INPUTS = BASE / "carry-current-fixed-01"
 ADMISSION = "docs/upgrades/q121-16/CARRY_FULL_RUNTIME_PREPARATION_ADMISSION.md"
 SUCCESSOR = "docs/upgrades/q121-16/CARRY_FULL_BOOTSTRAP_SUCCESSOR.md"
+RECOVERY = "docs/upgrades/q121-16/CARRY_PREPARATION_RECOVERY_ADMISSION.md"
+COMPLETION = "docs/upgrades/q121-16/CARRY_PREPARATION_FOUR_CASE_COMPLETION_ADMISSION.md"
 RUNTIME_ADMISSION = "docs/upgrades/q121-16/CARRY_FULL_RUNTIME_ADMISSION.md"
 WHEEL_SHA256 = "1913a40caa649dfc866c134e4dad055bf95e3d5007ddc9c2f676d3e3fb43f4f0"
 DEADLINE = datetime(2026, 11, 15, 21, 50, 31, tzinfo=timezone.utc).timestamp()
 PREPARE_ORDER = ("pure", "architecture", "stage", "surface", "prepare")
 RUNTIME_ORDER = ("stage", "surface", "study-carry-mode4", "reconcile")
 TESTS = ("tests/q12116/test_carry167_full_lane.py", "tests/q12116/test_carry167_full_preparation.py",
+         "tests/q12116/test_carry167_preparation_history.py", "tests/q12116/test_carry167_preparation_recovery.py",
          "tests/q12116/test_carry167_coordinator.py")
-LIMITS = dict(command_seconds=600, scratch_bytes=512 * 1024**2, retained_bytes=64 * 1024**2,
+LIMITS = dict(command_seconds=3000, scratch_bytes=512 * 1024**2, retained_bytes=96 * 1024**2,
               global_retained_bytes=5 * 1024**3 // 4)
 
 
@@ -67,9 +70,9 @@ class Context(Base):
         object.__setattr__(self, "mode", mode)
 
     @property
-    def lane(self): return self.root / BASE / ("carry-full-preparation-02" if self.mode == "prepare" else "carry-full-runtime-01")
+    def lane(self): return self.root / BASE / ("carry-full-preparation-04" if self.mode == "prepare" else "carry-full-runtime-01")
     @property
-    def preparation_lane(self): return self.root / BASE / "carry-full-preparation-02"
+    def preparation_lane(self): return self.root / BASE / "carry-full-preparation-04"
     @property
     def native_receipt(self): return self.root / PRODUCER / "commands/native-build/receipt.json"
     @property
@@ -196,7 +199,8 @@ def runtime_grant(context, *, now=None):
             raise ValueError("all source/preparation gates required before full study")
     result = read(prepare.lane / "preparation/result.json")
     expected_result = dict(status="PASS_CURRENT_CARRY_REQUEST_SHARING_ZERO_ACCOUNTS", financial_invocations=0,
-        optimizer_proposals=0, IS_preparations=56, forward_preparations=56, continuous_preparations=2)
+        optimizer_proposals=0, IS_preparations=56, forward_preparations=56, continuous_preparations=2,
+        reused_preparations=110, fresh_preparations=4)
     if (read(prepare.lane / "cleanup/receipt.json")["status"] != "PASS_HOST_VERIFIED_CLEANUP"
             or any(result.get(k) != v or type(result.get(k)) is not type(v) for k, v in expected_result.items())):
         raise ValueError("qualified zero-account preparation and host cleanup required")
@@ -209,7 +213,8 @@ def resources(context, *, entry=False):
         if (context.lane / "seal.json").exists() else runtime_grant(context)["limits"])
     fs = os.statvfs(context.root)
     ram = next(int(r.split()[1]) * 1024 for r in Path("/proc/meminfo").read_text().splitlines() if r.startswith("MemAvailable:"))
-    folders = (context.lane, context.root / BASE / "carry-full-preparation-01") if context.mode == "prepare" else (context.lane,)
+    folders = tuple(context.root / BASE / ("carry-full-preparation-0" + n) for n in ("1", "2", "3", "4")) \
+        if context.mode == "prepare" else (context.lane,)
     scratch, retained = sum(allocated(p / "scratch") for p in folders), retained_allocation(folders)
     roots = tuple(context.root / ".maturin" / n for n in ("q121-16-6", "q121-16-7", "q121-16-8"))
     global_bytes = retained_allocation(roots) if entry or not (context.lane / "seal.json").exists() else (
@@ -225,26 +230,15 @@ def resources(context, *, entry=False):
 
 def source_inventory(context):
     names = subprocess.check_output(["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z", "--",
-        "src", "rust", "tools", "examples", *TESTS, ADMISSION, SUCCESSOR, "contracts/module_ownership.json",
+        "src", "rust", "tools", "examples", *TESTS, ADMISSION, SUCCESSOR, RECOVERY, COMPLETION, "contracts/module_ownership.json",
         "pyproject.toml", "uv.lock"], cwd=context.root).decode().split("\0")
     return {n: q.digest(context.root / n) for n in sorted(set(names)) if n and (context.root / n).is_file()}
 
 
 def previous_cost(context):
     if context.mode != "prepare": return 0.
-    previous = context.root / BASE / "carry-full-preparation-01"
-    failure, cleanup = read(previous / "prelaunch-failure.json"), read(previous / "cleanup/receipt.json")
-    if (failure["status"] != "FAIL_RETAINED_PRELAUNCH_MODULE_IDENTITY" or failure["financial_invocations"] != 0
-            or cleanup["status"] != "PASS_HOST_VERIFIED_CLEANUP"):
-        raise ValueError("original bootstrap failure/cleanup custody required")
-    old = read(previous / "seal.json")
-    changes = {"tools/q121_runtime/carry167_full_lane.py": previous / "full-lane-before.py",
-               "tests/q12116/test_carry167_full_lane.py": previous / "full-tests-before.py",
-               "tools/q121_runtime/carry167_full_run.py": previous / "full-run-before.py"}
-    for name, sha in old["pins"].items():
-        path = changes.get(name, context.root / name)
-        if q.digest(path) != sha: raise ValueError("original bootstrap source/dependency custody drift")
-    return failure["registration_and_prelaunch_conservative_debit_seconds"] + cleanup["wall_seconds"]
+    from .carry167_preparation_history import validate
+    return validate(context, read=read)["prior_command_seconds"]
 
 
 def verify(context):
@@ -260,8 +254,12 @@ def verify(context):
         if path.is_symlink() or not path.is_file() or q.digest(path) != sha:
             raise ValueError("full Carry sealed dependency drift: " + name)
     if context.mode == "prepare":
+        from .carry167_preparation_history import expected_debit
         if value["deadline"] != DEADLINE or value["limits"] != LIMITS or value["runtime_admission"] != "PREPARATION_ONLY_NO_FINANCE":
             raise ValueError("preparation-only registration drift")
+        if (type(value.get("prior_command_seconds")) not in (int, float)
+                or value["prior_command_seconds"] != expected_debit(context, read=read)):
+            raise ValueError("historical preparation debit cannot be reset")
     else:
         grant = runtime_grant(context)
         if any(value[k] != grant[k] for k in ("deadline", "limits", "study_archive_limits", "run_binding")):
@@ -277,7 +275,7 @@ def seal(context, *, writers_done=False):
     if time.time() + 60 >= deadline: raise ValueError("full Carry admission expired")
     if Path(sys.prefix) != context.root / ".venv": raise ValueError("current offline interpreter required")
     source = source_inventory(context)
-    if not all(n in source for n in (*TESTS, ADMISSION, SUCCESSOR)): raise ValueError("complete full Carry source/test roster required")
+    if not all(n in source for n in (*TESTS, ADMISSION, SUCCESSOR, RECOVERY, COMPLETION)): raise ValueError("complete full Carry source/test roster required")
     dependencies = python_dependencies()
     pins = {**source, **dependencies["pins"]}
     for folder in (context.root / INPUTS / "inputs", context.root / INPUTS / "commands/prepare",
@@ -291,12 +289,12 @@ def seal(context, *, writers_done=False):
     if grant is not None:
         for path in (context.preparation_lane / "runtime-admission.json", context.root / RUNTIME_ADMISSION):
             pins[str(path.relative_to(context.root))] = q.digest(path)
-    prior_cost = previous_cost(context)
+    history = None
     if context.mode == "prepare":
-        previous = context.root / BASE / "carry-full-preparation-01"
-        for path in previous.rglob("*"):
-            if path.is_file() and not path.is_relative_to(previous / "scratch"):
-                pins[str(path.relative_to(context.root))] = q.digest(path)
+        from .carry167_preparation_history import validate
+        history = validate(context, read=read)
+        pins.update(history["pins"])
+    prior_cost = 0. if history is None else history["prior_command_seconds"]
     native_identity(context)
     before = resources(context, entry=True)
     subprocess.run(["git", "check-ignore", "-q", str(context.lane.relative_to(context.root))], cwd=context.root, check=True)
@@ -316,6 +314,7 @@ def seal(context, *, writers_done=False):
         financial_attempt_slots=0 if grant is None else 4121,
         study_supplement_encoding="native_refs_v1", cleanup_inventory=[str(p.relative_to(context.root)) for p in context.roots])
     if grant is not None: value.update({k: grant[k] for k in ("study_archive_limits", "run_binding")})
+    if history is not None: value["prefix_recovery"] = {k: v for k, v in history.items() if k != "pins"}
     q.save(context.lane / "seal.json", value)
     return dict(status="SEALED_FULL_CARRY_" + context.mode.upper(), pins=len(pins), resources=before)
 

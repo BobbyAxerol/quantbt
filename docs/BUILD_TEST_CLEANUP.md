@@ -1,5 +1,13 @@
 # Build And Test Cleanup
 
+Latest Q121-16.7[complete114request preparations](maintenance/Q121_16_7_CARRY_PREPARATION_COMPLETION_CLEANUP.md):
+191source tests/architecture/exact stage/surface/whole body+case readbacksPASS,
+0finance/optimizer/build. Final168hostPIDs/17,022pins;11,337inactive files/no
+links removed, observedfree+71,442,432B/final9,074,102,272B/6,113,415inodes.
+Combinedretained78,864,384B/96MiB, scratch12,288Bemptyparents. All17/110timeFAILs,
+source/data/receipts/artifacts/env/cache preserved; no source/financial replay or
+old-evidence deletion. FullCarry/remaining16.7/16.8stay mandatory.
+
 Latest Q121-16.7[full Carry preparation](maintenance/Q121_16_7_FULL_CARRY_PREPARATION_CLEANUP.md):
 121fresh source tests/architecture/exact stage/surfacePASS;17of114requests
 retained before time guard, not full preparation. Host successor177PIDs/

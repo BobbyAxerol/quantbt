@@ -16,10 +16,13 @@ def allowance(context, name, sealed, debit, *, now=None):
     now = time.time() if now is None else now
     if type(debit) not in (int, float) or not math.isfinite(debit) or debit < 0:
         raise ValueError("finite actual command debit required")
+    prior = sealed["prior_command_seconds"] if context.mode == "prepare" else sealed.get("prior_command_seconds", 0.)
+    if type(prior) not in (int, float) or not math.isfinite(prior) or prior < 0:
+        raise ValueError("finite explicit prior command debit required")
     limits = sealed["limits"]
-    remaining = min(limits["command_seconds"] - debit - sealed.get("prior_command_seconds", 0.) - 30,
+    remaining = min(limits["command_seconds"] - debit - prior - 30,
                     sealed["deadline"] - now - 30)
-    maximum = (dict(pure=180, architecture=120, stage=120, surface=120, prepare=480).get(name)
+    maximum = (dict(pure=480, architecture=120, stage=120, surface=120, prepare=600).get(name)
         if context.mode == "prepare" else limits["study_seconds"] if name == "study-carry-mode4" else 180)
     if name not in context.order or maximum is None or remaining < 5:
         raise ValueError("full Carry command/exit allowance exhausted")
@@ -62,7 +65,10 @@ def worker_admission(context, name, sealed):
             raise ValueError("current worker predecessor unqualified")
     if debit != entry["prior_command_seconds"]:
         raise ValueError("durable worker command debit drift")
-    allowance(context, name, sealed, debit)
+    authorized = allowance(context, name, sealed, debit, now=entry["started_at"])
+    if (type(entry["timeout"]) not in (int, float) or not math.isfinite(entry["timeout"])
+            or not 0 < entry["timeout"] <= authorized):
+        raise ValueError("worker timeout exceeds its sealed admission")
     lane.resources(context, entry=True)
     return entry
 
@@ -91,10 +97,12 @@ def run(context, name):
         raise ValueError("preparation cannot authorize full Carry finance")
     timeout = allowance(context, name, sealed, debit)
     before = lane.resources(context, entry=True)
+    entry_started = time.time()
+    timeout = allowance(context, name, sealed, debit, now=entry_started)
     out = context.lane / "commands" / name
     out.mkdir(parents=True, exist_ok=False)
     q.save(out / "entry.json", dict(command=argv, timeout=timeout, prior_command_seconds=debit,
-        started_at=time.time(), financial_attempt_slots_debited=maximum, python_financial_calls_authorized=maximum,
+        started_at=entry_started, financial_attempt_slots_debited=maximum, python_financial_calls_authorized=maximum,
         automatic_retry=False, resources=before))
     # Admission slots are not observed account starts; only the saved study ledger can supply those.
     child, failure, code, peak, scratch_peak = None, None, None, 0, 0

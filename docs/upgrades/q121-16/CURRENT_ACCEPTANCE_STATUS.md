@@ -20,6 +20,16 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+[Complete Carry request preparation](CARRY_PREPARATION_COMPLETION_REPORT.md):
+191current source/cold nodes/architecture/exact native stage/surface/all114
+request and full-body/case readbacksPASS.28ISpairs,56forward/2continuous;
+110verified reuse/4fresh now, original17+93+4lineage.86unique request bodies,
+146objects/23,678,976Ballocated custody before result JSON.0accounts/proposals/
+fits/builds. Original17/110timeFAILs remain. Hostcleanup17,022pins/11,337files,
+observedfree+71,442,432B; combinedretained78,864,384B/96MiB. Full study still
+NOT_ADMITTED: next freeze whole-queue cost/capacity, then full28x128Carry;
+remaining owners/Mode1matched/soak/16.8stay mandatory.
+
 [Full Carry controller/preparation](CARRY_FULL_PREPARATION_REPORT.md):121fresh
 source/cold tests/architecture/exact current native stage/surfacePASS. Guarded
 actual preparation retained17of114IS/forward/continuous cases before time guard;

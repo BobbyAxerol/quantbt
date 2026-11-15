@@ -126,6 +126,7 @@ def test_complete_exact_114_original_source_chain_and_controller_summary(h):
     assert len(h.constructed) == 168
     assert all(row["route"] == "event_driven" and row["provider"] is h.provider for row in h.constructed)
     assert result["full_study_admitted"] is result["whole_study_bound"] is False
+    assert result["original_lineage"] == dict(preparation_02=0, preparation_03=0, current=114)
     assert all(len(row["binding"]["policies"]) == 28 for row in rows(h)[-2:])
     assert rows(h)[-1]["binding"]["period"]["opening_at_ns"] == int(h.inputs.folds[0].test_index[0].value) - HOUR
     assert not (h.output / "failure.json").exists()
@@ -268,7 +269,7 @@ def test_finite_limits_keep_available_prefix_without_truncation(h, budget):
     else:
         original = h.entry
         def entry(inputs, spec):
-            h.now = 481
+            h.now = 901
             return original(inputs, spec)
         options["preparation_entry"] = entry
     with pytest.raises(ValueError): h.run(**options)
@@ -328,9 +329,14 @@ def test_public_run_binds_actual_loader_original_entry_validate_and_returns_zero
         monkeypatch.setitem(sys.modules, module.__name__, module)
     def prepare(loader, output, **kwargs):
         calls.append((loader, output, kwargs))
+    from tools.q121_runtime.carry167_preparation_recovery import COMPLETION_PROOF_SHA256
+    store.write_file(h.output.parent / "commands/prepare", "entry.json", store.json_bytes(dict(timeout=600.)))
     monkeypatch.setattr(prep, "prepare", prepare)
     assert prep.run(NS(lane=h.output.parent)) == 0
-    assert calls == [(h.load, h.output, dict(preparation_entry=prep._original_entry, validate_inputs=h.validate))]
+    assert calls == [(h.load, h.output, dict(preparation_entry=prep._original_entry,
+        validate_inputs=h.validate, max_seconds=600., previous_root=h.output.parent.parent /
+            "carry-full-preparation-03/preparation", previous_proof_sha256=COMPLETION_PROOF_SHA256,
+        previous_prefix="completion110"))]
     assert h.loaded == 0
 
 
@@ -340,4 +346,21 @@ def test_preparation_source_has_no_execution_factory_or_optimizer_call():
         for node in ast.walk(tree) if isinstance(node, ast.Call) and isinstance(node.func, (ast.Name, ast.Attribute))}
     assert not names & {"backtest", "execute_window", "strategy_factory", "strategy_class", "CarryPolicy",
         "run_financial_account_v1", "optimize", "optimize_params", "create_study", "fit", "build_signal"}
-    assert {"_zero_account", "canonical_json", "canonical_identity", "request_projection", "deployment", "window"} <= names
+    assert "canonical_identity" not in names
+    assert {"_zero_account", "canonical_json", "request_projection", "deployment", "window"} <= names
+
+
+def test_raw_byte_canonical_identity_matches_previous_encoder_without_second_render(h):
+    from tools.q121_runtime.joint166_identity import canonical_identity
+    custody = prep._Custody(h.output, LIMITS)
+    for retention in ("score", "audit"):
+        window = h.entry(h.inputs, next(prep.cases(h.inputs.folds)))
+        request = window.prepare(retention).request
+        calls = []
+        def encode(value):
+            calls.append(value)
+            return canonical_json(value).encode()
+        raw, row = prep._request(request, custody, encode)
+        assert calls == [request]
+        assert row["canonical_identity"] == canonical_identity(request)
+        assert row["canonical_identity"] == dict(sha256=store.digest(raw), canonical_bytes=len(raw))

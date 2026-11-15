@@ -21,7 +21,8 @@ def grant_tree(tmp_path, monkeypatch):
     prepare = context.preparation_lane
     save(prepare / "seal.json", {})
     save(prepare / "preparation/result.json", dict(status="PASS_CURRENT_CARRY_REQUEST_SHARING_ZERO_ACCOUNTS",
-        financial_invocations=0, optimizer_proposals=0, IS_preparations=56, forward_preparations=56, continuous_preparations=2))
+        financial_invocations=0, optimizer_proposals=0, IS_preparations=56, forward_preparations=56, continuous_preparations=2,
+        reused_preparations=110, fresh_preparations=4))
     save(prepare / "cleanup/receipt.json", dict(status="PASS_HOST_VERIFIED_CLEANUP"))
     for name in lane.PREPARE_ORDER:
         save(prepare / "commands" / name / "receipt.json", dict(status="PASS", source_unchanged=True))
@@ -195,7 +196,7 @@ def test_worker_delegates_only_existing_coordinator_and_prepare_has_no_factory_c
 
 def test_resource_failure_happens_before_command_entry(tmp_path, monkeypatch):
     context = lane.Context(root=tmp_path)
-    monkeypatch.setattr(lane, "verify", lambda c: dict(limits=lane.LIMITS, deadline=lane.DEADLINE))
+    monkeypatch.setattr(lane, "verify", lambda c: dict(limits=lane.LIMITS, deadline=lane.DEADLINE, prior_command_seconds=0.))
     monkeypatch.setattr(lane, "spent", lambda c: 0)
     def fail(*args, **kwargs): raise ValueError("insufficient capacity")
     monkeypatch.setattr(lane, "resources", fail)
@@ -221,8 +222,8 @@ def test_prepare_resource_inventory_reports_real_units(tmp_path, monkeypatch):
     monkeypatch.setattr(lane, "allocated", lambda path: 4096)
     monkeypatch.setattr(lane, "retained_allocation", lambda roots: len(roots) * 8192)
     state = lane.resources(context, entry=True)
-    assert state["scratch_bytes"] == 8192
-    assert state["retained_bytes"] == 16384
+    assert state["scratch_bytes"] == 16384
+    assert state["retained_bytes"] == 32768
     assert state["global_retained_bytes"] == 24576
     assert state["free_bytes"] == 10 * 1024**3
 
@@ -273,7 +274,7 @@ def test_global_retained_ceiling_reserves_remaining_study_output(tmp_path, monke
     monkeypatch.setattr(lane.os, "statvfs", lambda path: NS(f_bavail=10 * 1024**3, f_frsize=1, f_favail=20000))
     monkeypatch.setattr(lane, "allocated", lambda path: 0)
     monkeypatch.setattr(lane, "retained_allocation", lambda roots:
-        lane.LIMITS["global_retained_bytes"] - 1 if len(roots) == 3 else 0)
+        lane.LIMITS["global_retained_bytes"] - 1 if roots[0].name == "q121-16-6" else 0)
     with pytest.raises(ValueError, match="CAPACITY_OR_RESOURCE"): lane.resources(context, entry=True)
 
 
@@ -304,7 +305,7 @@ def test_direct_worker_cannot_skip_predecessors_or_capacity(tmp_path, monkeypatc
     save(entry, row)
     monkeypatch.setattr(runner.os, "getppid", lambda: 123)
     monkeypatch.setattr(runner.time, "time", lambda: 11)
-    sealed["limits"] = lane.LIMITS
+    sealed["limits"], sealed["prior_command_seconds"] = lane.LIMITS, 0.
     with pytest.raises(ValueError): runner.worker_admission(context, "prepare", sealed)
     for name in lane.PREPARE_ORDER[:-1]:
         save(context.lane / "commands" / name / "entry.json", dict(command=context.command(name)))
@@ -322,3 +323,28 @@ def test_cli_constructs_canonical_context_before_strict_identity_checks():
     constructors = [n for n in ast.walk(main) if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute)
         and n.func.attr == "Context"]
     assert len(constructors) == 1 and ast.unparse(constructors[0].func) == "canonical.Context"
+
+
+@pytest.mark.parametrize("value", [0, -1, True, float("inf")])
+def test_preparation_allowance_requires_explicit_valid_prior_cost(tmp_path, value):
+    context = lane.Context(root=tmp_path)
+    seal = dict(limits=lane.LIMITS, deadline=1000, prior_command_seconds=value)
+    if type(value) is int and value == 0:
+        assert runner.allowance(context, "pure", seal, 0., now=1) == 480
+    else:
+        with pytest.raises(ValueError): runner.allowance(context, "pure", seal, 0., now=1)
+    del seal["prior_command_seconds"]
+    with pytest.raises(KeyError): runner.allowance(context, "pure", seal, 0., now=1)
+
+
+def test_live_worker_rejects_timeout_larger_than_registered_allowance(tmp_path, monkeypatch):
+    context, sealed = live_entry(tmp_path, name="pure")
+    path = context.lane / "commands/pure/entry.json"
+    row = lane.read(path)
+    path.unlink()
+    row.update(timeout=999, prior_command_seconds=0.)
+    save(path, row)
+    sealed.update(limits=lane.LIMITS, prior_command_seconds=0.)
+    monkeypatch.setattr(runner.os, "getppid", lambda: 123)
+    monkeypatch.setattr(runner.time, "time", lambda: 11)
+    with pytest.raises(ValueError, match="timeout exceeds"): runner.worker_admission(context, "pure", sealed)
