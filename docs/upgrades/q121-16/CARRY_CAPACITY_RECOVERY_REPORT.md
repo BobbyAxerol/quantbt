@@ -27,7 +27,10 @@ private path/stat/hash roster is retained, not exported to the package.
 before process launch because direct owner approval of this exact metadata/
 inode-aliasing change is required. The denial, plan and source proofs remain;
 the explicit question is pending. No indirect retry or bypass was attempted.
-Original source/scientific evidence remains byte/metadata unchanged by this lane.
+Original source/scientific bytes and captured identity metadata remain unchanged.
+Metadata here means the inventory's declared stat fields (including mode,
+inode, size, mtime and ctime), not access time; ordinary verification reads may
+advance atime. No historical permission/link/content mutation was executed.
 
 ## Separate Reproducible Cache Recovery
 
