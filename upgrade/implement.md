@@ -49965,6 +49965,26 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Legacy target exact-native/public result /2026-11-15UTC:**
+[report](../docs/upgrades/q121-16/LEGACY_TARGET_PUBLIC_REPORT.md)/
+[index](../docs/upgrades/q121-16/legacy_target_public_result.json):502fresh
+source/cold nodes/architecture/one default offline native producer/eight actual
+controls/full output/accounting/hostcleanupPASS.694Rust units historical reuse,
+not fresh;12attemptslots/9knownstarts, two static rows and capture-disabled
+default remain unavailable. Full native/default/prepared money parity and original
+adapter-error custody qualified;8,409pins verified,0optimizer/fit/benchmark.
+Current-source core, not installed corewheel; otherowners/wholejoins/fullCarry/
+Mode1matched/soak/16.8remain mandatory. Keep aggregate retained guard exception,
+not retrospective256MiBPASS. Exact wheel retained, staging removed.
+
+**Legacy target exact-native/public admission /2026-11-15UTC:**
+[contract](../docs/upgrades/q121-16/LEGACY_TARGET_PUBLIC_ADMISSION.md) registers
+one default native0.4.4release producer and eight tiny controls/<=12account
+slots, including prepared mixed-owner/null evidence and actual public unit/
+post-native adapter-error custody. Source/oracle/output/architecture and exact
+origin gates precede finance; keep current Rust proofs by exact identity, no
+optimizer/oldaccount rerun. Otherowners/fullCarry/Mode1matched/soak/16.8remain.
+
 **Legacy native bridge source/cold result /2026-11-15UTC:**
 [report](../docs/upgrades/q121-16/LEGACY_NATIVE_BRIDGE_REPORT.md)/
 [index](../docs/upgrades/q121-16/legacy_native_bridge_result.json):1,414fresh

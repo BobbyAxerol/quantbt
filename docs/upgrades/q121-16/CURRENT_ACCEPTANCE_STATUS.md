@@ -20,6 +20,17 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+[Exact native target/public consumption](LEGACY_TARGET_PUBLIC_REPORT.md):502fresh
+source/cold nodes/architecture/one offline native producer/eight actual controls/
+full output and independent accounting/hostcleanupPASS.12attemptslots,9known
+native starts; disabled/default and two static-owner rows remain unavailable,
+not zero. Direct defaults and prepared full-money/output mapping agree; original
+adapter error/output retained without replay.8,409pins verified,0optimizer/fit/
+benchmark/network; current-source core, not installed corewheel. The aggregate
+retained256MiB guard gap remains an operational exception; prospective whole-
+three-phase1.25GiB guard applies. Otherowners/wholejoins/fullCarry/Mode1matched/
+soak/16.8remain open. Staging removed; exact wheel and all evidence retained.
+
 [Python native-work consumption](LEGACY_NATIVE_BRIDGE_REPORT.md):1,414fresh
 source/cold nodes(339new/1,075affected regression)/architecture/hostcleanupPASS.
 Separate Python/native identity, exact received-prefix parsing, output mapping,
