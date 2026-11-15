@@ -15,9 +15,11 @@ from .controller_ingress_native import spent
 ROOT = Path(__file__).resolve().parents[2]
 BASE = ROOT/".maturin/q121-16-6/attempt-001"
 FONT = Path("/root/.cache/matplotlib/fontlist-v390.json")
-TESTS = ("tests/q12116/test_final166_visual_inputs.py",)
+TESTS = ("tests/q12116/test_final166_projection_guard.py",)
 SOURCE_ORDER = ("pure","plan","architecture")
 DEADLINE = datetime(2026,11,15,3,4,59,tzinfo=timezone.utc).timestamp()
+PREVIOUS_SOURCE = BASE/"final166-visual-source-01"
+PREVIOUS_RUNTIME = BASE/"final166-visual-runtime-01"
 
 
 class Context(Base):
@@ -27,7 +29,7 @@ class Context(Base):
         object.__setattr__(self,"mode",mode)
 
     @property
-    def lane(self): return BASE/f"final166-visual-{self.mode}-01"
+    def lane(self): return BASE/f"final166-visual-{self.mode}-02"
 
     @property
     def tests(self): return TESTS
@@ -81,7 +83,8 @@ def verify(context):
 
 def seal(context):
     if context.lane.exists(): raise ValueError("fresh final public visual lane required")
-    deadline = DEADLINE if context.mode == "source" else time.time()+2700
+    old_runtime = json.loads((PREVIOUS_RUNTIME/"seal.json").read_bytes())
+    deadline = DEADLINE if context.mode == "source" else old_runtime["deadline"]
     if time.time()+60 >= deadline: raise ValueError("final visual admission expired")
     producer = BASE/"domain166-producer-runtime-01"
     done = json.loads((producer/"result.json").read_bytes())
@@ -97,9 +100,28 @@ def seal(context):
         if json.loads((source.lane/"cleanup/receipt.json").read_bytes())["status"] != "PASS_HOST_VERIFIED_CLEANUP":
             raise ValueError("final visual source host cleanup required")
     names = subprocess.check_output(["git","ls-files","--cached","--others","--exclude-standard","-z","--",
-        "src","rust","tools/q121_runtime",*TESTS,"contracts/module_ownership.json","tools/check_module_architecture.py",
-        "pyproject.toml","uv.lock","docs/upgrades/q121-16/FINAL_PUBLIC_VISUAL_ADMISSION.md"],cwd=ROOT).decode().split("\0")
+        "src","rust","tools/q121_runtime",*TESTS,"tests/q12116/test_final166_visual_inputs.py",
+        "contracts/module_ownership.json","tools/check_module_architecture.py",
+        "pyproject.toml","uv.lock","docs/upgrades/q121-16/FINAL_PUBLIC_VISUAL_ADMISSION.md",
+        "docs/upgrades/q121-16/FINAL_PUBLIC_PROJECTION_GUARD_RECOVERY.md"],cwd=ROOT).decode().split("\0")
     pins = {n:q.digest(ROOT/n) for n in names if n and (ROOT/n).is_file()}
+    changes = {"tools/q121_runtime/final166_visual_lane.py":"lane-before.py",
+               "tools/q121_runtime/final166_visual_render.py":"render-before.py"}
+    old = json.loads((PREVIOUS_SOURCE/"seal.json").read_bytes())
+    for name,sha in old["pins"].items():
+        path = PREVIOUS_SOURCE/changes[name] if name in changes else ROOT/name
+        if q.digest(path) != sha: raise ValueError("original visual source custody drift: "+name)
+    prior = sum(json.loads(p.read_bytes())["wall_seconds"] for folder in (PREVIOUS_SOURCE,PREVIOUS_RUNTIME)
+                for p in (folder/"commands").glob("*/receipt.json"))
+    reused = json.loads((PREVIOUS_SOURCE/"commands/pure/test-results.json").read_bytes())
+    if reused["exit_code"] or reused["nonpass"] or len(reused["collected"]) != 6:
+        raise ValueError("six exact unchanged input/census nodes required")
+    if list(PREVIOUS_RUNTIME.glob("commands/*/allocations/*.json")) or list((PREVIOUS_RUNTIME/"requests").glob("*/result.json")):
+        raise ValueError("original render failure must have zero Figures/qualified requests")
+    for folder in (PREVIOUS_SOURCE,PREVIOUS_RUNTIME):
+        for path in folder.rglob("*"):
+            if path.is_file() and not path.is_relative_to(folder/"scratch"):
+                pins[str(path.relative_to(ROOT))] = q.digest(path)
     for folder in ((producer,Context("source").lane) if context.mode == "runtime" else (producer,)):
         for path in folder.rglob("*"):
             if path.is_file() and not path.is_relative_to(folder/"scratch"):
@@ -113,6 +135,7 @@ def seal(context):
         first_main_read="2026-11-15T02:34:59Z",start=time.time(),deadline=deadline,pins=pins,runtime=runtime,
         resources=before,commands={n:context.command(n) for n in context.order},tests=TESTS,financial_invocations=0,
         preparation_reserve_seconds=60.,preparation_reserve_is_not_measured_cost=True,
+        prior_command_seconds=prior,reused_input_nodes=6,
         figure_limit=0 if context.mode == "source" else 128,
         limits=dict(command_seconds=600 if context.mode == "source" else 1800,rss_bytes=context.rss_limit(None),
             scratch_bytes=64*1024**2,retained_bytes=(8 if context.mode == "source" else 64)*1024**2),
@@ -128,7 +151,8 @@ if __name__ == "__main__":
         from .domains166_signal import run_guarded
         run.ORDER,run.WITNESSES,run.verify,run.resources,run.spent = context.order,(),verify,resources,spent
         run.available_seconds = lambda c:min(180 if c.mode == "source" else 300,
-            verify(c)["limits"]["command_seconds"]-spent(c)-60-30,verify(c)["deadline"]-time.time()-30)
+            verify(c)["limits"]["command_seconds"]-spent(c)-60-30-verify(c)["prior_command_seconds"],
+            verify(c)["deadline"]-time.time()-30)
         value = run_guarded(lambda:run.run(sys.argv[2],context))
     print(json.dumps(value,sort_keys=True),flush=True)
     raise SystemExit(value["status"].startswith("FAIL"))

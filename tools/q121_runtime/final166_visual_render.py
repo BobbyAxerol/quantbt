@@ -14,7 +14,7 @@ def render_job(context,job,source):
     from .visual166_worker import file_facts
     from .visual166_custody import export_custody
     from .visual166_oracle import validate_page,validate_coverage
-    from .visual166_runtime import no_render_calls
+    from .final166_projection_guard import projection_guard
     from pathlib import Path
     public = source["result"]
     view = build_domain_view(public,preset=job["preset"]); before = view_digest(view)
@@ -24,7 +24,8 @@ def render_job(context,job,source):
     q.save(out/"intent.json",dict(job=job,started_at=time.time(),financial_invocations=0,automatic_retry=False))
     first,denied = None,[]
     try:
-        sys.setprofile(no_render_calls(denied))
+        guard,permitted = projection_guard(public,denied)
+        sys.setprofile(guard)
         with export_custody(out) as stages,rc_context({"figure.dpi":100}):
             first = public.quick_plot(view="canonical",preset=job["preset"],theme=job["theme"],
                 figsize=(job["width"]/100,job["height"]/100),export=out/"plot.png")
@@ -44,10 +45,12 @@ def render_job(context,job,source):
             if len(stages) != sum(len(p) for p in paths.values()) or any(r["status"] != "COMPLETE_WRITER_STAGE"
                     or q.digest(Path(r["path"])) != r["sha256"] or q.digest(Path(r["destination"])) != r["sha256"] for r in stages):
                 raise ValueError("complete public writer custody mismatch")
-        if denied or view_digest(view) != before: raise ValueError("cold public plot changed inputs or executed finance")
+        if denied or len(permitted) != 1 or view_digest(view) != before:
+            raise ValueError("cold public plot changed inputs or crossed exact projection/finance guard")
         value = dict(status="PASS_ACTUAL_PUBLIC_RESULT_COLD_PLOT_AND_EXPORTS",job=job,pages=facts,outputs=outputs,
             entrypoint=type(public).__module__+"."+type(public).__qualname__+".quick_plot",
             financial_invocations=0,evidence_scope=source["scope"],live_native_owner_restored=False,installed_proof=False,
+            allowed_canonical_projection_calls=permitted,
             pdf_scope="PINNED_PDFINFO_ALL_PAGE_COUNTS_AND_DIMENSIONS_NOT_RASTER_COMPARISON")
         q.save(out/"result.json",value); return value
     finally:

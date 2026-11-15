@@ -49158,6 +49158,15 @@ CI/release/publication remain separate. Existing status below is the entry
 snapshot until new source/runtime/financial/visual evidence supersedes it.
 
 **Status:** PARTIAL_ELEVEN_CONTROLS_FOUR_PILOTS_FIVE_LONG_ACCOUNTS_AND_ECONOMICS_PASS_VISUALS_PENDING.
+Latest[public projection guard successor](../docs/upgrades/q121-16/FINAL_PUBLIC_PROJECTION_GUARD_REPORT.md):
+6freshguard/6exactinputreuse=12distinctcurrentnodes, byte-identical8request/
+88pageplan, architecture/hostcleanupPASS. Old genericguard blocked canonical
+retained-mark projection beforeFigure; FAIL/0Figuredebits kept. Prospective
+exacthelper+caller+inputwitness allows only existing accountplot projection,
+nototherreducers/engine/finance. Actualrenders remainrequired. Read-only
+[12preset audit](../docs/upgrades/q121-16/TWELVE_PRESET_EVIDENCE_AUDIT.md) distinguishes
+six directlyrendered names fromsevenroles; replayalias/sourceproof andmissing
+target/event/reactivecoldtuples areexplicit, notall12renderPASS.16.7--16.8open.
 Latest[final public visual source](../docs/upgrades/q121-16/FINAL_PUBLIC_VISUAL_SOURCE_REPORT.md):
 6focusedpure/actualcoldaccounting-pagecensus/architecture/hostcleanupPASS;
 0Figures/accounts/native/build. Exact8requests/88Figurepages/184exports frozen,
