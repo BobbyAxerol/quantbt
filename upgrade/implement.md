@@ -49158,6 +49158,15 @@ CI/release/publication remain separate. Existing status below is the entry
 snapshot until new source/runtime/financial/visual evidence supersedes it.
 
 **Status:** PARTIAL_ELEVEN_CONTROLS_FOUR_PILOTS_FIVE_LONG_ACCOUNTS_AND_ECONOMICS_PASS_VISUALS_PENDING.
+Latest[two public visual final](../docs/upgrades/q121-16/TWO_PUBLIC_VISUAL_FINAL_REPORT.md):
+8requests/88pages/184exportsPASS;4intrabar reused,4missingoptions/72pagesfresh.
+Geometryfix56tests/currentartist/mask/facts/units/PNG-SVG-PDF/hostcleanupPASS.
+OldFAIL/12failedpages/12diagnostic/3synthetic retained;115actualFiguredebits,
+not115PASS. Currentacceptedtotal36requests/370pages/776exports/nineroles,
+eightdistinctpresetnames.0finance/native/build/optimizer reruns. Coreinstalled
+plotproof remains16.8. Target/event/reactive/replay and16.6synthesis stillopen;
+[preset source registration](../docs/upgrades/q121-16/PRESET_SOURCE_REGISTRATION.md)
+requires completedoptioncleanup before sealing.16.7--16.8remainmandatory.
 Latest[optionsneighborlabelsource](../docs/upgrades/q121-16/OPTIONS_LABEL_SOURCE_REPORT.md):
 56freshnodes/3syntheticFigures/actualsame8request88pageplan/architecture/
 independentreview/hostcleanupPASS. Fixonlygeometry, noaccount/native/build.
