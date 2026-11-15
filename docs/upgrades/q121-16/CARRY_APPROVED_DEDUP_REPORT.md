@@ -49,6 +49,12 @@ observed free deltas were-28672/+937984/+851968/+970752B; do not call every
 cleanup a positive recovery. Original failures/logs/preimages/artifacts/envs
 and the read-only memory diagnostic are retained.
 
+Recorded custody plus inherited booking totals654.551677477seconds. An additional
+300second conservative booking for source gates/seals, prelaunch failures,
+read-only diagnostics and control/report reads gives954.551677477/1200seconds;
+this is accounting allowance, not a measured benchmark. Original23:23:28UTC
+hard stop is not reset; the retained-cap exception below is not waived.
+
 ## Remaining Gates
 
 Cold storage suites279PASS/architecture did not complete the real revision
