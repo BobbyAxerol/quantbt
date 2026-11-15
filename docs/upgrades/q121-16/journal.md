@@ -1,5 +1,24 @@
 # Q121-16 Journal
 
+## 2026-11-15 - Current Carry Coordinator Source
+
+[Report](CARRY_COORDINATOR_SOURCE_REPORT.md)/[index](carry_coordinator_source_result.json):
+239fresh source nodes(27new/212requalified)/architecture/hostcleanup PASS.
+Existing original endpoint/history/window/trial/meta/work owners form one full
+backtest/four-replay orchestration. Frozen method and actual-entry guard precede
+finance; original public evidence before assertions, cold failure custody and
+size-qualified final summary publication are covered. All27coordinator witnesses
+use authored bindings/static source bodies, not actual default runtime or fits.
+0native/account/optimizer/fit/build/network; three pre-seal review gaps fixed.
+
+Large final snapshots publish one complete row/chunk; no field/cap change.
+Commands9.091772931s/cleanup1.095782302s, peakRSS219312128B. Host165PIDs/2752pins;
+743inactive synthetic files/one internal link removed, observedfree+4538368B.
+2019source pins/50examples verified; finalfree9480585216B/retained3911680B at
+receipt. [Read-only inventory](CARRY_FULL_STUDY_RESOURCE_INVENTORY.md) establishes
+neither full-output fit nor ETA. Investigate exact retained overlap before any
+lossless storage/admission; full Carry/legacy/Mode1matched/soak/16.8staymandatory.
+
 ## 2026-11-15 - Complete Study Provenance Source
 
 [Report](CARRY_STUDY_PROVENANCE_REPORT.md)/[index](carry_study_provenance_result.json):

@@ -1,5 +1,14 @@
 # Build And Test Cleanup
 
+Latest Q121-16.7[current Carry coordinator source](upgrades/q121-16/CARRY_COORDINATOR_SOURCE_REPORT.md):
+239fresh nodes/architecture/hostcleanupPASS,0account/optimizer/fit/build/network.
+Host165PIDs/2752protected files checked; only743synthetic pytest files/one
+internal link removed without following. Observedfree+4538368B/finalfree
+9480585216B/6129496inodes, retained3911680B/32MiB/scratchparent4096B at receipt.
+Two commands9.091772931s/cleanup1.095782302s, peakRSS219312128B/scratch4554752B.
+2019pins/50examples verified afterward; source/real evidence/artifacts/data/env/
+cache kept. Full current Carry admission/execution and16.7/16.8remain open.
+
 Latest Q121-16.7[complete provenance source](upgrades/q121-16/CARRY_STUDY_PROVENANCE_REPORT.md):
 212actual pure/architecture/hostcleanupPASS,0account/optimizer/fit/build/network.
 Host170PIDs/2617protected files checked; only696synthetic pytest files/one

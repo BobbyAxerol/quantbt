@@ -4,6 +4,25 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "phase_16_7_coordinator_source": {
+      "report": "docs/upgrades/q121-16/CARRY_COORDINATOR_SOURCE_REPORT.md",
+      "evidence_index": "docs/upgrades/q121-16/carry_coordinator_source_result.json",
+      "resource_inventory": "docs/upgrades/q121-16/CARRY_FULL_STUDY_RESOURCE_INVENTORY.md",
+      "status": "PASS_SOURCE_COORDINATOR_NOT_ACTUAL_STUDY",
+      "current_executed_nodes": 239,
+      "coordinator_nodes": 27,
+      "pre_seal_review_findings_addressed": 3,
+      "architecture": "PASS",
+      "host_cleanup": "PASS",
+      "new_native_accounts": 0,
+      "new_optimizer_proposals": 0,
+      "new_model_fits": 0,
+      "new_builds": 0,
+      "actual_default_coordinator_qualified": false,
+      "full_current_carry_runtime_admitted": false,
+      "full_current_carry_qualified": false,
+      "whole_phase_qualified": false
+    },
     "phase_16_7_complete_study_provenance_source": {
       "report": "docs/upgrades/q121-16/CARRY_STUDY_PROVENANCE_REPORT.md",
       "evidence_index": "docs/upgrades/q121-16/carry_study_provenance_result.json",

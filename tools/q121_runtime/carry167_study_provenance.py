@@ -124,6 +124,7 @@ class StudySink:
     @_write
     def rows(self, table, records):
         self.check()
+        page_rows = 1 if table == "public_meta_snapshots" else self.page_rows
         page, ordinal = [], 0
         def emit():
             identity = f"provenance:{table}:{len(self.chunks):06d}:{ordinal:06d}"
@@ -131,7 +132,7 @@ class StudySink:
                 chunk_id=identity, records=page))
         for row in records:
             page.append(self.project(row))
-            if len(page) == self.page_rows:
+            if len(page) == page_rows:
                 emit()
                 ordinal += 1
                 page = []
