@@ -1,6 +1,6 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
-15 November 2026, UTC. **PARTIAL_ACCEPTANCE / 16.5_SCOPED_COMPLETE / 16.6_FIVE_LONG_ACCOUNTS_ECONOMICS_AND_SEVEN_VISUAL_ROLES_PASS_INTRABAR_OPTIONS_PRESETS_OPEN**.
+15 November 2026, UTC. **PARTIAL_ACCEPTANCE / 16.5_SCOPED_COMPLETE / 16.6_FIVE_LONG_ACCOUNTS_ECONOMICS_SEVEN_VISUAL_ROLES_AND_TWO_PUBLIC_PRODUCERS_PASS_FINAL_VISUALS_PRESETS_OPEN**.
 This is the current-status reconciliation under existing Q121-16.5--16.8 and
 N01--N05, not a new phase, execution grant or replacement receipt. The unified
 [plan](../../../upgrade/implement.md#q121-night-package) remains authoritative.
@@ -43,7 +43,15 @@ native/optimizer/build. Seven current visual roles together have28qualified
 requests/282pages/592exports; they are scoped cold-data/public-wrapper evidence,
 not every preset identity, live-owner restoration or installed certification.
 
-Still required in16.6: intrabar/options and remaining preset mapping. Then
+Latest[two actual public producers](DOMAIN_TWO_PUBLIC_PRODUCER_REPORT.md):
+intrabar2fills/fees0.078/equity9994.922;options4fills/12rejected packages,
+cash61786.85803446489USD+marked inventory37996.33634626355USD=
+equity99783.19438072844USD. Full saved-result/cold ownership and independent
+accountingPASS, exact-wheel staging/origin/handshake and hostcleanupPASS;
+precisely2public calls/0reruns/0Figures/build. Original config/terminal inventory
+kept; not economic or venue evidence, no installed core claim.
+
+Still required in16.6: intrabar/options visual acceptance and remaining preset mapping. Then
 16.7actual-work/performance/Carry and16.8final qualification.
 No phase-wide, installed-result-instance, CI or release PASS is implied.
 

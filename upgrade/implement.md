@@ -49158,6 +49158,14 @@ CI/release/publication remain separate. Existing status below is the entry
 snapshot until new source/runtime/financial/visual evidence supersedes it.
 
 **Status:** PARTIAL_ELEVEN_CONTROLS_FOUR_PILOTS_FIVE_LONG_ACCOUNTS_AND_ECONOMICS_PASS_VISUALS_PENDING.
+Latest[two actual public producers](../docs/upgrades/q121-16/DOMAIN_TWO_PUBLIC_PRODUCER_REPORT.md):
+precisely2publiccalls/0reruns, exact-wheel stage/surface/accounting/fullsaved
+result/readback/ownership/reconciliation and hostcleanupPASS. Intrabar2fills,
+fees0.078/equity9994.922;options4fills/12rejected packages, cash61786.85803446489
+plusmarked inventory37996.33634626355=equity99783.19438072844USD. Original
+recipe/config/terminal inventory kept, noforcedfills/expiry/FX.0Figures/build/
+optimizer/network; intrabar/options visual/presetmapping still required.
+Both actualresults retained; no account rerun to render.16.7--16.8remainopen.
 Latest[two public producer source](../docs/upgrades/q121-16/DOMAIN_TWO_PRODUCER_SOURCE_REPORT.md):
 103distinctcurrentpure(9input/5capture/86oracle/3runtime), architecture,
 independentread-onlyreview and hostcleanupPASS;0actualpublicproducer/native/
