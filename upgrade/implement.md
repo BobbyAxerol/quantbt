@@ -49158,6 +49158,21 @@ CI/release/publication remain separate. Existing status below is the entry
 snapshot until new source/runtime/financial/visual evidence supersedes it.
 
 **Status:** PARTIAL_ELEVEN_CONTROLS_FOUR_PILOTS_FIVE_LONG_ACCOUNTS_AND_ECONOMICS_PASS_VISUALS_PENDING.
+Latest[closed result codec source](../docs/upgrades/q121-16/DOMAIN_RESULT_CODEC_SOURCE_REPORT.md):
+80purecodec nodes/architecture/hostcleanupPASS, independentread-onlyreview no
+scopeddefect. Fourtrustedrecords/threeenums,17/30fields, exactbytes/clocks/aliases,
+freshdecodeownership and versioned range/frequency custody qualified. Noactual
+packet/account/native/Figure/optimizer/build/network. Writer/readerqualification,
+two missingproducer calls and their visual/preset proof remain required; not
+wholephasePASS. Codec80nodes are distinct from render-harness80nodes above.
+**Two missing public result inputs / source continuation:** follow the
+[closed codec admission](../docs/upgrades/q121-16/DOMAIN_RESULT_CODEC_SOURCE_ADMISSION.md)
+and[versioned index-custody contract](../docs/upgrades/q121-16/DOMAIN_RESULT_CODEC_CAPTURE_CONTRACT.md).
+Qualify complete public result fields/aliases/clocks and actual temporal-column/
+empty-index forms with pure goldens before two minimal intrabar/options producers.
+No inferred metadata, reduced reports, native call or Figure in this source lane;
+the actual writer/producer/runtime admission remains required. Preserve every
+completed account/plot/FAIL; no finance rerun to repair serialization.
 Latest[native public visual tranche](../docs/upgrades/q121-16/DOMAIN_NATIVE_VISUAL_REPORT.md):
 triangle/basket/shared12requests/190pages/392exportsPASS; one original complete
 request reused,11missing finish.208actualFigure debits include18interrupted/

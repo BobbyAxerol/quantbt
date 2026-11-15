@@ -47,6 +47,13 @@ Still required in16.6: intrabar/options and remaining preset mapping. Then
 16.7actual-work/performance/Carry and16.8final qualification.
 No phase-wide, installed-result-instance, CI or release PASS is implied.
 
+The [closed public result codec](DOMAIN_RESULT_CODEC_SOURCE_REPORT.md) now has
+80pure nodes/architecture/host cleanupPASS, independently reviewed, with0account/
+native/Figure/realpacket operations. Its versioned index custody preserves empty
+RangeIndex/frequency and actual timezone-column forms without guessed defaults.
+These80codec nodes are separate from80render-harness nodes above. Save-first
+writer/reader qualification and both missing public producers remain pending.
+
 The next two entries preserve the earlier source-only boundary; actual render
 completion above supersedes their then-pending render state.
 

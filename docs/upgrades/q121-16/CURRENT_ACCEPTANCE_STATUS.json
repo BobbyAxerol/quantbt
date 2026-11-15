@@ -70,6 +70,17 @@
     "visual_total_distinct_requests": 28,
     "visual_total_qualified_pages": 282,
     "visual_total_qualified_exports": 592,
+    "public_result_codec_source": {
+      "status": "80_PURE_NODES_ARCHITECTURE_AND_HOST_CLEANUP_PASS",
+      "report": "docs/upgrades/q121-16/DOMAIN_RESULT_CODEC_SOURCE_REPORT.md",
+      "passed_nodes": 80,
+      "financial_invocations": 0,
+      "native_imports": 0,
+      "figure_allocations": 0,
+      "actual_account_packet_decodes": 0,
+      "save_first_writer": "PENDING_QUALIFICATION",
+      "two_missing_public_producers": "NOT_LAUNCHED"
+    },
     "phase_16_7": "PARTIAL_TELEMETRY_PERFORMANCE_CARRY_PENDING",
     "phase_16_8": "FINAL_SOURCE_AND_AFFECTED_INSTALLED_QUALIFICATION_PENDING",
     "following_fields_are_historical_scoped_entries": true,
