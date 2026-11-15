@@ -1,5 +1,22 @@
 # Q121-16 Journal
 
+## 2026-11-15 - Complete Study Writer Source And Eight Original Joins
+
+[Report](CARRY_STUDY_WRITER_REPORT.md)/[index](carry_study_writer_result.json):
+376 distinct current PASS (334 exact reuse/42 final fresh), architecture/eight
+original request-score-native joins/three host cleanups PASS. Eight distinct
+account intents use four immutable full request bodies; strict native binding,
+native-first supplements, all final wrapper fields and source chunk census are
+qualified. The one8-row custody chunk is not a full trial/label/work study.
+
+Scalar production FAIL, its20invalidated codec PASS and39later-invalidated writer
+PASS remain; two prelaunch harness failures explicitly lack raw logs/full wall
+and use10s conservative debit. No account/optimizer/build/network or financial
+retry. Runtime commands103.959633s plus conservative10s; cleanup9.889701s.
+Only synthetic pytest scratch removed; all old/new actual evidence stays.
+Live producer wiring/phase-cost/clock/output admission and full28x128Carry,
+legacy native owners/Mode1matched/soak/16.8 remain mandatory.
+
 ## 2026-11-15 - Eight Actual Retained Packet Transcodes
 
 [Report](CARRY_RETAINED_TRANSCODE_REPORT.md) and

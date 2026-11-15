@@ -4,6 +4,25 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "phase_16_7_complete_study_writer_source": {
+      "report": "docs/upgrades/q121-16/CARRY_STUDY_WRITER_REPORT.md",
+      "evidence_index": "docs/upgrades/q121-16/carry_study_writer_result.json",
+      "status": "PASS_SOURCE_AND_EIGHT_RETAINED_ACCOUNT_JOINS",
+      "current_distinct_cold_nodes": 376,
+      "verified_reused_nodes": 334,
+      "final_fresh_nodes": 42,
+      "retained_original_score_request_native_joins": 8,
+      "unique_immutable_request_bodies": 4,
+      "journal_records": 31,
+      "architecture": "PASS",
+      "host_cleanup_receipts_pass": 3,
+      "new_native_accounts": 0,
+      "new_optimizer_proposals": 0,
+      "live_study_writer_integration_qualified": false,
+      "full_current_carry_qualified": false,
+      "public_speedup_qualified": false,
+      "whole_phase_qualified": false
+    },
     "phase_16_7_retained_transcodes": {
       "report": "docs/upgrades/q121-16/CARRY_RETAINED_TRANSCODE_REPORT.md",
       "evidence_index": "docs/upgrades/q121-16/carry_retained_transcode_result.json",

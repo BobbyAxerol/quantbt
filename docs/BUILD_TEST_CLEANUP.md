@@ -1,5 +1,15 @@
 # Build And Test Cleanup
 
+Latest Q121-16.7 [study writer source/cold joins](upgrades/q121-16/CARRY_STUDY_WRITER_REPORT.md):
+376 distinct current nodes/architecture/eight original score-request-native joins
+and three host cleanups PASS; scalar FAIL and two prelaunch failures retained.
+Host160/158/163PIDs,5463/5346/4817protected files;10130synthetic files/nine
+internal links removed without following. Final free9567367168B, combined
+retained18223104B/32MiB, empty scratch parents12288B. PeakRSS546918400B is the
+admitted1GiB cold consumer; source398479360B/scratch39825408B. Commands103.959633s
+plus10s conservative prelaunch debit/cleanup9.889701s. All real data/evidence/
+source/artifacts/env/cache kept. Live writer/WFO/16.7/16.8 remain open.
+
 Latest Q121-16.7[retained real-packet transcodes](upgrades/q121-16/CARRY_RETAINED_TRANSCODE_REPORT.md):
 265actual cold nodes/architecture/eight full-tree comparisons/reconciliation/
 hostcleanupPASS,0native/account/optimizer/build.159hostPIDs/5525protected files;

@@ -20,6 +20,15 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+[Study writer and original-data joins](CARRY_STUDY_WRITER_REPORT.md):376 distinct
+current nodes (334 verified reuse/42 final fresh), architecture/eight original
+score-request-native joins/three host cleanups PASS. Eight independent account
+bindings use four exact immutable request bodies; native output precedes complete
+wrapper/score supplements. Explicit chunk roster/census guards completion; no
+WFO checkpoint. Scalar FAIL/two prelaunch failures retained,0account/optimizer/
+build. Live study producer wiring, phase-cost/clock/output admission, full current
+Carry/legacy owners/Mode1matched/soak and16.8 remain mandatory.
+
 [Eight retained real-packet transcodes](CARRY_RETAINED_TRANSCODE_REPORT.md):
 265actual cold nodes/architecture/eight whole-tree comparisons/reconciliation/
 hostcleanupPASS,0native/account/optimizer/build.1043logical data arrays preserve
@@ -660,7 +669,7 @@ No requirement is added to the guide's310records/96WPs.
 |R03 /16.6 |CLOSED_SCOPED:11controls/fourpilots/five730Daccounts, economics and all52registered visual requests/12preset identities qualified; registered economics reports no material gain within scope |Preserve accounts/visuals without rerun. Final installed-source qualification remains R08. FX invalidity and modeled TA timing/USD index-point instrument stay explicit; no peg or standalone-equity addition. |
 |R04 /16.7 |Financial six-counter source/retained population and eight current Carry fixed controls qualified; complete legacy owners and whole-public-study work remain open |Complete route-authoritative legacy producers and the full study census. Preserve zero/UNAVAILABLE/NOT_APPLICABLE distinctions; never infer fills from positions or empty outputs. |
 |R05 /16.7 |Mode1 B2/B0 p50 ratio1.106559, CI[1.066604,1.153291], fails latency margin; overall is INCONCLUSIVE for missing counters |Profile permitted fixed workload, qualify any narrow optimization, then prospectively register only affected matched measurements. Keep p50<=1.05/p95<=1.10/RSS<=1.10 unless owner explicitly approves a separate evidenced exception. |
-|R06 /16.7 |Reuse audit/eight fixed current Carry controls complete; full current28x128study still missing |Use current money/work proof, then qualify lossless study writing and separate phase costs before whole-queue admission. Pilot full-capture latency and old37313.792709s are not the study ETA. Do not rerun P-TA/P-EXEC or completed controls. |
+|R06 /16.7 |Reuse audit/eight fixed Carry controls and source/cold study writer joins complete; live producer wiring/full current28x128study still missing |Connect complete request/score/chunk/work custody; separate actual phase costs and clock/storage feasibility before whole-queue admission. Cold writer costs, pilot full-capture latency and old37313.792709s are not study ETA. Do not rerun P-TA/P-EXEC or completed controls. |
 |R07 /16.7 |Registered visual/preset artist/export scope closed in16.6; sustained memory/reset/cancel/soak remain unqualified |Preserve52requests/446pages/944exports without rerender. Qualify sustained reuse/failure/resource behavior; peak RSS alone is not a soak certificate. Any scope exclusion needs a named claim and owner approval. |
 |R08 /16.8 |Final total disposition and release-scope matrix still depend on R01--R07; remote/public proofs absent |Join current evidence to mandatory rows, docs/errors/issues/rollback and artifact invalidation. Requalify only changed dependencies after future patches. Propose CI/portable builds/publication only after accepted local scope; no dispatch under this review. |
 

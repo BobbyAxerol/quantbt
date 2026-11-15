@@ -49965,6 +49965,25 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Complete study writer source/retained proof /2026-11-15UTC:**
+[report](../docs/upgrades/q121-16/CARRY_STUDY_WRITER_REPORT.md)/
+[index](../docs/upgrades/q121-16/carry_study_writer_result.json):376 distinct
+current nodes (334 verified reuse/42 final fresh), architecture/eight original
+score-request-native joins/three host cleanups PASS. Eight account bindings use
+four immutable request bodies; complete wrapper/score supplements follow native
+custody, strict source chunk roster/census guards seal.0account/optimizer/build;
+scalar FAIL/two prelaunch harness failures and all costs retained. No WFO
+checkpoint or timing claim. Live producer wiring, phase-cost/clock/output
+admission/full28x128Carry, legacy native owners/Mode1matched/soak/16.8stayopen.
+
+**Complete Carry study writer prospective source/cold admission /2026-11-15UTC:**
+[contract](../docs/upgrades/q121-16/CARRY_STUDY_WRITER_ADMISSION.md) registers
+immutable request-byte dedup with separate policy/account identity, durable
+pre-dispatch intents, native-first complete score supplements and chunked full
+research/work ledgers. Pure/architecture and retained-evidence joins precede
+any study/runtime admission;0account/optimizer/build/network. Not WFO recovery,
+whole-study timing or full16.7PASS. Current Carry/legacy/Mode1/soak/16.8stayopen.
+
 **Retained real-packet transcode result /2026-11-15UTC:**
 [report](../docs/upgrades/q121-16/CARRY_RETAINED_TRANSCODE_REPORT.md) and
 [index](../docs/upgrades/q121-16/carry_retained_transcode_result.json):265current
