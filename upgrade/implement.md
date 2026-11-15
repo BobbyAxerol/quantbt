@@ -49965,6 +49965,28 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Full Carry controller/partial request evidence /2026-11-15UTC:**
+[report](../docs/upgrades/q121-16/CARRY_FULL_PREPARATION_REPORT.md)/
+[index](../docs/upgrades/q121-16/carry_full_preparation_result.json):121fresh
+nodes/architecture/exact stage/surfacePASS. Actual preparation17/114before time
+guard; cold readback20objects/87,459,146decodedB confirms8byte-and-typed equal
+ISpairs plus fold8singleton. Full source/facts/prefix/params bindings retained;
+0accounts/proposals/fits/builds. CLI/time/watcher/import FAILs/costs kept; host
+cleanup8,558pins/3,975files/31,215,616Bobserved free recovery. Full114/result/
+study NOT_COMPLETE/NOT_ADMITTED; reuse17verified records, finish97missing cases
+with prospective recovery/cost/source gates. All other16.7/16.8targets remain.
+
+**Full Carry controller/request-sharing preparation /2026-11-15UTC:**
+[admission](../docs/upgrades/q121-16/CARRY_FULL_RUNTIME_PREPARATION_ADMISSION.md)
+implements the actual queue controller over existing coordinator/owners, with
+strict missing-admission/capacity/owner/clock guards; no new WFO/account engine.
+Pure/architecture/exact current wheel precede56ISextreme request preparations
+and separateforward/continuous score-audit request census,0accounts/optimizer.
+Pin full facts/prefix separately; equal request bytes do not imply equal
+strategy inputs/outcomes. Source/time/allocated-store evidence must precede any
+full-study launch or revised output envelope. Keep all28x128/4,121-window scope;
+no new finance, evidence mutation, benchmark/CI/release or phase promotion.
+
 **Whole Carry capacity result /2026-11-15UTC:**
 [report](../docs/upgrades/q121-16/CARRY_CAPACITY_REPORT.md)/
 [index](../docs/upgrades/q121-16/carry_capacity_result.json):161current nodes

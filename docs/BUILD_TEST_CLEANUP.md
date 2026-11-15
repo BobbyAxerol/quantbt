@@ -1,5 +1,14 @@
 # Build And Test Cleanup
 
+Latest Q121-16.7[full Carry preparation](maintenance/Q121_16_7_FULL_CARRY_PREPARATION_CLEANUP.md):
+121fresh source tests/architecture/exact stage/surfacePASS;17of114requests
+retained before time guard, not full preparation. Host successor177PIDs/
+8,558pins preserved,3,975inactive files/no links removed; observedfree+31,215,616B,
+final9,156,444,160B/6,116,736inodes. Retained16,523,264B/64MiB, emptyparent4,096B;
+20objects/87,459,146decodedB cold readbackPASS for8pairs/singleton. All CLI/time/
+watcher/import FAILs/evidence/source/artifacts/env/cache kept;0finance/optimizer/
+build. FullCarry/remaining16.7/16.8mandatory; staging no longer installed.
+
 Latest Q121-16.7[Python native-work bridge](upgrades/q121-16/LEGACY_NATIVE_BRIDGE_REPORT.md):
 1,414fresh source/cold nodes/architecture/hostcleanupPASS,0actualnative/account/
 optimizer/build/benchmark. Host163PIDs/11,282protected files,40synthetic files

@@ -20,6 +20,16 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+[Full Carry controller/preparation](CARRY_FULL_PREPARATION_REPORT.md):121fresh
+source/cold tests/architecture/exact current native stage/surfacePASS. Guarded
+actual preparation retained17of114IS/forward/continuous cases before time guard;
+cold full-body readback confirms8equal low/high pairs plus one singleton,
+20unique objects/87,459,146decoded bytes,0accounts/proposals/fits/builds. No full
+preparation/study PASS. Original CLI/time/watcher/import FAILs and all costs
+retained; exact-root host cleanup preserved8,558pins, reclaimed31,215,616B.
+Next reuse the17verified records and finish97missing cases under a new bounded
+forecast; fullCarry/remainingowners/Mode1matched/soak/16.8stay mandatory.
+
 [Current Carry capacity inventory](CARRY_CAPACITY_REPORT.md):161current nodes
 (159exact verified reuse/2fresh), architecture/one real read-only census/four
 hostcleanupsPASS.194,125entries/5,067inodes,10.507GBactual reads including content
