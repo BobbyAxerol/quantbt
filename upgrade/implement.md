@@ -49158,6 +49158,23 @@ CI/release/publication remain separate. Existing status below is the entry
 snapshot until new source/runtime/financial/visual evidence supersedes it.
 
 **Status:** PARTIAL_ELEVEN_CONTROLS_FOUR_PILOTS_FIVE_LONG_ACCOUNTS_AND_ECONOMICS_PASS_VISUALS_PENDING.
+Latest[two public producer source](../docs/upgrades/q121-16/DOMAIN_TWO_PRODUCER_SOURCE_REPORT.md):
+103distinctcurrentpure(9input/5capture/86oracle/3runtime), architecture,
+independentread-onlyreview and hostcleanupPASS;0actualpublicproducer/native/
+account/Figure. Separate103codec/writer proof is not counted again. Typed
+fixture and cleanupPathFAILs retained/recovered without engine/codec changes.
+Original defaults and16option dispositions preserved; no forcedfills/flatten.
+Fresh exact-wheel staging/surface and precisely two public calls remain gated;
+no actualproducer,visual or wholephasePASS implied.16.7--16.8remainrequired.
+**Two public producer preparation / 2026-11-15:** source-only clock02:17:58--
+02:47:58UTC,600commandseconds/512MiB RSS/64MiB scratch/8MiB retained; exact
+inactive pytest inventory and host cleanup required. Follow the existing
+[two-producer admission](../docs/upgrades/q121-16/DOMAIN_TWO_PUBLIC_PRODUCER_ADMISSION.md).
+Freeze original intrabar defaults (percent_distance/conservative, ambiguous
+stop-first outcome), option32x4quotes/16requested packages and source identities;
+independent signed-premium/fee/mark oracle, save-first dispatch/negative gates
+precede exact-wheel staging and precisely two public calls. No account/native/
+Figure is authorized by the source grant; no producer/wholephasePASS yet.
 Latest[save-first result writer/reader](../docs/upgrades/q121-16/DOMAIN_RESULT_WRITER_SOURCE_REPORT.md):
 23fresh/80exactcodec reuse=103distinctsourcePASS, architecture/hostcleanupPASS,
 independentread-onlyreview no scopedissue. Fullfail/overflowbytes, create-only

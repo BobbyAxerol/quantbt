@@ -62,6 +62,13 @@ gzip/hash/schema/custody guards qualified on hand-built fixtures only.0actual
 packet/native/account/Figure. [Two public producer admission](DOMAIN_TWO_PUBLIC_PRODUCER_ADMISSION.md)
 requires its input/oracle/staging/handshake gates before either account call.
 
+Latest[two-producer source](DOMAIN_TWO_PRODUCER_SOURCE_REPORT.md):103distinct
+pure nodes(9input/5capture/86oracle/3runtime), architecture, independent read-only
+review and host cleanupPASS. This is separate from103codec/writer nodes above.
+One fixtureFAIL and one cleanup metadataFAIL remain; both narrowly recovered,
+zero actual public producers/native/accounts/Figures. Fresh exact-wheel staging
+and precisely two public calls still precede actual intrabar/options visuals.
+
 The next two entries preserve the earlier source-only boundary; actual render
 completion above supersedes their then-pending render state.
 
