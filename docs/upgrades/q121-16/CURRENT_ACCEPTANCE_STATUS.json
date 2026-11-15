@@ -78,7 +78,10 @@
       "native_imports": 0,
       "figure_allocations": 0,
       "actual_account_packet_decodes": 0,
-      "save_first_writer": "PENDING_QUALIFICATION",
+      "save_first_writer": "23_FRESH_PLUS_80_VERIFIED_REUSED_NODES_PASS",
+      "writer_report": "docs/upgrades/q121-16/DOMAIN_RESULT_WRITER_SOURCE_REPORT.md",
+      "combined_codec_writer_nodes": 103,
+      "two_producer_admission": "docs/upgrades/q121-16/DOMAIN_TWO_PUBLIC_PRODUCER_ADMISSION.md",
       "two_missing_public_producers": "NOT_LAUNCHED"
     },
     "phase_16_7": "PARTIAL_TELEMETRY_PERFORMANCE_CARRY_PENDING",

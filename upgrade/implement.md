@@ -49158,6 +49158,13 @@ CI/release/publication remain separate. Existing status below is the entry
 snapshot until new source/runtime/financial/visual evidence supersedes it.
 
 **Status:** PARTIAL_ELEVEN_CONTROLS_FOUR_PILOTS_FIVE_LONG_ACCOUNTS_AND_ECONOMICS_PASS_VISUALS_PENDING.
+Latest[save-first result writer/reader](../docs/upgrades/q121-16/DOMAIN_RESULT_WRITER_SOURCE_REPORT.md):
+23fresh/80exactcodec reuse=103distinctsourcePASS, architecture/hostcleanupPASS,
+independentread-onlyreview no scopedissue. Fullfail/overflowbytes, create-only
+labels and manifest/gzip/hash/schema/custody guards tested with handrecords;
+0actualpacket/native/account/Figure. Follow[two-producer admission](../docs/upgrades/q121-16/DOMAIN_TWO_PUBLIC_PRODUCER_ADMISSION.md)
+for preparation/oracles/fresh exact-wheel/zero-account gates before precisely
+two intrabar/options calls. No producer/financial/visualPASS yet; no phaseclose.
 Latest[closed result codec source](../docs/upgrades/q121-16/DOMAIN_RESULT_CODEC_SOURCE_REPORT.md):
 80purecodec nodes/architecture/hostcleanupPASS, independentread-onlyreview no
 scopeddefect. Fourtrustedrecords/threeenums,17/30fields, exactbytes/clocks/aliases,

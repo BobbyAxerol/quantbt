@@ -52,7 +52,15 @@ The [closed public result codec](DOMAIN_RESULT_CODEC_SOURCE_REPORT.md) now has
 native/Figure/realpacket operations. Its versioned index custody preserves empty
 RangeIndex/frequency and actual timezone-column forms without guessed defaults.
 These80codec nodes are separate from80render-harness nodes above. Save-first
-writer/reader qualification and both missing public producers remain pending.
+writer/reader qualification was subsequently completed below; both missing
+public producers remain pending.
+
+Latest [save-first writer/reader source](DOMAIN_RESULT_WRITER_SOURCE_REPORT.md):
+23freshPASS/80verifiedunchangedcodecPASS=103distinct source nodes, architecture
+and hostcleanupPASS. Complete fail/overflow bytes, create-only labels, manifest/
+gzip/hash/schema/custody guards qualified on hand-built fixtures only.0actual
+packet/native/account/Figure. [Two public producer admission](DOMAIN_TWO_PUBLIC_PRODUCER_ADMISSION.md)
+requires its input/oracle/staging/handshake gates before either account call.
 
 The next two entries preserve the earlier source-only boundary; actual render
 completion above supersedes their then-pending render state.
