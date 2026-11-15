@@ -1,6 +1,6 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
-15 November 2026, UTC. **PARTIAL_ACCEPTANCE / 16.5_SCOPED_COMPLETE / 16.6_FIVE_LONG_ACCOUNTS_ECONOMICS_AND_FOUR_VISUAL_ROLES_PASS_REMAINING_PRESETS_OPEN**.
+15 November 2026, UTC. **PARTIAL_ACCEPTANCE / 16.5_SCOPED_COMPLETE / 16.6_FIVE_LONG_ACCOUNTS_ECONOMICS_AND_SEVEN_VISUAL_ROLES_PASS_INTRABAR_OPTIONS_PRESETS_OPEN**.
 This is the current-status reconciliation under existing Q121-16.5--16.8 and
 N01--N05, not a new phase, execution grant or replacement receipt. The unified
 [plan](../../../upgrade/implement.md#q121-night-package) remains authoritative.
@@ -33,11 +33,24 @@ diagnosed/fixed; all FAILs remain.114runtime/40source Figure debits include the
 failed pages; zero new finance/optimizer/native/build. Core installed-plot proof
 needs final-source requalification after the plotting-only fix.
 
-Still required in16.6: actual-leg/shared-portfolio, intrabar/options and remaining
-preset tuples. Then16.7actual-work/performance/Carry and16.8final qualification.
+Latest [native public visual qualification](DOMAIN_NATIVE_VISUAL_REPORT.md):
+triangle/basket/shared account12requests/190pages/392exportsPASS. One complete
+request reused;11missing requests finish in successor.208actualFigure debits
+include18interrupted/uncertified pages, not208PASS. OriginalSIGTERM cause/wall/
+RSSunknown; failure files and conservative300s debit retained.80distinct
+render-harness nodes, architecture/reconciliation/host cleanupPASS.0newfinance/
+native/optimizer/build. Seven current visual roles together have28qualified
+requests/282pages/592exports; they are scoped cold-data/public-wrapper evidence,
+not every preset identity, live-owner restoration or installed certification.
+
+Still required in16.6: intrabar/options and remaining preset mapping. Then
+16.7actual-work/performance/Carry and16.8final qualification.
 No phase-wide, installed-result-instance, CI or release PASS is implied.
 
-Latest [native research projection qualification](DOMAIN_VISUAL_SOURCE_REPORT.md):
+The next two entries preserve the earlier source-only boundary; actual render
+completion above supersedes their then-pending render state.
+
+Historical [native research projection qualification](DOMAIN_VISUAL_SOURCE_REPORT.md):
 225distinct current source nodes (192verified history/dispatch reuse+33fresh
 package/fee), three actual cold packet views/architecture/host cleanupPASS.
 Review's missing sweep mask and caller-redeclared schema gaps are fixed before
@@ -377,7 +390,7 @@ cache, worker or staging. See the final metadata-only
 |16.1--16.3 |Registered local integration/transport/WFO scopes completed |Not every future profile or platform |
 |16.4 |Closed bounded current-capability scope with owner-accepted limits |Not full observed/product-lifecycle coverage |
 |16.5 /N01--N09 |Bounded software scope complete:15actual Packet A accounts/full trees,3prefix/6retention/default/copy proofs; source/error bounds and cleanupPASS |Strict fidelity BLOCKED by accepted scope; not full-guide or release qualification |
-|16.6 /N03+Packet B |11actual fixed accounts/217source-cold nodes; money/history/retention/prefix/ownershipPASS; repaired exact native/14FFIplus683source-verified reused Rust tests |Full shared coordinator, lossless long audit, five joint accounts, actual visuals and FX gaps remain; original ingress/harnessFAIL retained |
+|16.6 /N03+Packet B |11fixedcontrols/fourpilots/fiveactual730Djointaccounts; full-audit/accounting/ownership and canonical economicsPASS; seven visual roles28requests/282pages/592exportsPASS |Intrabar/options visual/preset mapping and final synthesis; invalid FX event windows remain explicit, not an unexecuted coordinator/five-account blocker. Original failures remain. |
 |16.7 /N04 |All17timing/fourAPF cells measured; fresh P-TA28x128 and parity controls complete |Telemetry, Mode1 regression, fresh full carry and wider performance support |
 |16.8 /N05 plus successors |Earlier exact artifacts/six controls and installed rostersPASS, not new Packet B source |Final-source installed/accepted-scope handoff and remote/publication qualification |
 
@@ -393,7 +406,12 @@ digests match, utility error0/APF error<=1.12e-16. Their96figures/76exports
 are scoped synthetic mechanics, not new long economics or independent OOS.
 Both targets were cleaned after PASS; they are not currently installed.
 
-Current pair:core1.2.1/native0.4.4, localCPython3.12/API0.4/ABI0.5. Core wheel
+Current unpublished pair:core1.2.1/native0.4.4, localCPython3.12/API0.4/ABI0.5.
+Latest exact native wheel is `03ea0ad1afd47c4306cf06b4bcec0d69afed259d02f75d833984c097e23935d3`,
+from joint-audit-native-06;321Rustsource pins remain unchanged through the
+plotting-only work. Final current core wheel/sdist/installed proof is still16.8.
+
+Historical N05 core wheel
 and sdist-built wheel SHA256`f93303ac5fc08177402441befb36f31bf616ea9dc5bdf90668d90b4eda164d4e`;
 native SHA256`e54cdfb1a48be6706f91890d3afc1c1eea70111a2a15faeacbe3ac596a0c16fa`.
 The historical935source pins and five artifact references had no drift at the
@@ -415,7 +433,7 @@ No requirement is added to the guide's310records/96WPs.
 |---|---|---|
 |R01 /16.5 |CLOSED_SCOPED: approved1MiBreport scope, complete source bounds and15actual whole-packet controls qualified; all old failures/operational exceptions retained. |Preserve the final V2evidence; no further Packet A account rerun. Final installed/portable artifact work remains R08. |
 |R02 /16.5 |Archive row-order playback does not prove strict sequence, true venue queue/latency or calibrated cost fidelity |Owner accepted the release-claim limitation: keep these missing claims BLOCKED and bounded/modeled integration usable with its declared assumptions. No extra download or synthetic-as-observed relabeling; not full-guide PASS. |
-|R03 /16.6 |11actual fixed public accounts and217source-cold nodes qualified on ingress-corrected exact wheel; actual full joint execution0 |Complete shared coordinator and lossless long audit, then admit five joint accounts. Fixed conversion/getter/retention/prefix controls are done, not rerun. No peg, curve addition or original intrabar parity assumption. |
+|R03 /16.6 |CLOSED_ACCOUNT_AND_ECONOMICS:11controls/fourpilots/five730Daccounts with complete audit/history, independent money and ownershipPASS; registered economics reports no material gain within scope |Do not rerun these accounts. Continue only missing visual/preset/output qualification. FX invalidity and modeled TA timing/USD index-point instrument remain explicit; no peg or standalone-equity addition. |
 |R04 /16.7 |Six-counter immutable opt-in evidence/lineage contract is unit-qualified; WFO producer hooks are not fully implemented |Wire authoritative leaf IDs/roles and counters with zero/UNAVAILABLE/NOT_APPLICABLE distinction. Test actual producer totals, errors and unchanged accounting/RNG; no counts inferred from positions/empty outputs. |
 |R05 /16.7 |Mode1 B2/B0 p50 ratio1.106559, CI[1.066604,1.153291], fails latency margin; overall is INCONCLUSIVE for missing counters |Profile permitted fixed workload, qualify any narrow optimization, then prospectively register only affected matched measurements. Keep p50<=1.05/p95<=1.10/RSS<=1.10 unless owner explicitly approves a separate evidenced exception. |
 |R06 /16.7 |Reuse audit complete: preserve historical16.3, but native admission changes and missing actual-work lineage prevent current whole-study closure |After final relevant native and producer qualification, prepare measured admission for one fresh28monthly/730D/128attempt Carry study. Old37313.792709s forecast is not a current ETA. Do not rerun P-TA/P-EXEC or shrink the study. |

@@ -49158,6 +49158,15 @@ CI/release/publication remain separate. Existing status below is the entry
 snapshot until new source/runtime/financial/visual evidence supersedes it.
 
 **Status:** PARTIAL_ELEVEN_CONTROLS_FOUR_PILOTS_FIVE_LONG_ACCOUNTS_AND_ECONOMICS_PASS_VISUALS_PENDING.
+Latest[native public visual tranche](../docs/upgrades/q121-16/DOMAIN_NATIVE_VISUAL_REPORT.md):
+triangle/basket/shared12requests/190pages/392exportsPASS; one original complete
+request reused,11missing finish.208actualFigure debits include18interrupted/
+uncertified, not208PASS.80distinctharnesssource nodes, architecture/reconciliation/
+hostcleanupPASS;0newfinance/native/optimizer/build. OriginalSIGTERM cause/wall/
+RSSunknown, partialPNGs/conservative300s debit retained separately. Sevenvisual
+roles now28requests/282pages/592exports; not installed/liveowner/fullpreset proof.
+Intrabar/options/twelve-presetmapping and16.7--16.8remainrequired. Closed-codec
+source preparation is prospective only; no extra financial producer launched.
 Latest[native cold public render source](../docs/upgrades/q121-16/DOMAIN_RENDER_SOURCE_REPORT.md):
 74distinct currentnodes (58exact plan/argvreuse+16fresh axis/AST), actualpageplan,
 architecture/hostcleanupPASS;0Figures/accounts. Only newnativeNAV key joins the

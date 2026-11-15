@@ -53,6 +53,22 @@ def plan(context):
             raise ValueError("current cold view/page plan differs from input-source qualification")
     if (value["logical_requests"],value["figure_instances"],value["expected_export_files"]) != (12,190,392):
         raise ValueError("actual roster exceeds frozen12/190/392 admission")
+    reused = {}
+    for path in (lane.PREVIOUS_RUNTIME/"requests").glob("*/result.json"):
+        row = json.loads(path.read_bytes())
+        job = next(j for j in value["jobs"] if j["id"] == path.parent.name)
+        if row["status"] != "PASS_ACTUAL_NATIVE_COLD_PUBLIC_PLOT_AND_EXPORTS" or row["job"] != job:
+            raise ValueError("original public plot success identity changed")
+        for output in row["outputs"]:
+            if q.digest(context.root/output["path"]) != output["sha256"]:
+                raise ValueError("original complete public plot export drift")
+        reused[job["id"]] = dict(path=str(path.relative_to(context.root)),sha256=q.digest(path))
+    if set(reused) != {"triangle-light-1440x1000"}:
+        raise ValueError("exact one original completed request required; no implicit rerun")
+    value["batches"] = [remaining for batch in value["batches"] if (remaining := [n for n in batch if n not in reused])]
+    value["reused_results"] = reused
+    value["fresh_figure_instances"] = sum(j["pages"] for j in value["jobs"] if j["id"] not in reused)
+    if value["fresh_figure_instances"] != 172: raise ValueError("exact172missing Figure pages required")
     q.save(context.lane/"plan.json",value)
     return dict(status="PASS_FROZEN_ACTUAL_PUBLIC_PLOT_PLAN_NOT_RENDERED",**{k:v for k,v in value.items() if k not in {"jobs","batches"}})
 
@@ -66,8 +82,9 @@ def batch(context,name):
     names = plan["batches"][int(name.split("-")[1])-1]
     jobs = [next(j for j in plan["jobs"] if j["id"] == n) for n in names]
     required = sum(j["pages"] for j in jobs)
-    used = sum(int(json.loads(p.read_bytes())["allowed"]) for p in context.lane.glob("commands/*/allocations/*.json"))
-    limit = lane.verify(context)["figure_limit"]
+    seal = lane.verify(context)
+    used = seal["prior_runtime"]["figure_debits"]+sum(int(json.loads(p.read_bytes())["allowed"]) for p in context.lane.glob("commands/*/allocations/*.json"))
+    limit = seal["figure_limit"]
     if not 0 < required <= 32 or required+used > limit or len(jobs) > 4:
         raise ValueError("remaining registered whole-request Figure allowance insufficient")
     sources,_pins = load(context.root)
@@ -89,7 +106,10 @@ def reconcile(context):
     plan = json.loads((lane.Context("source").lane/"plan.json").read_bytes())
     rows = []
     for job in plan["jobs"]:
-        value = json.loads((context.lane/"requests"/job["id"]/"result.json").read_bytes())
+        reused = plan["reused_results"].get(job["id"])
+        path = context.root/reused["path"] if reused else context.lane/"requests"/job["id"]/"result.json"
+        if reused and q.digest(path) != reused["sha256"]: raise ValueError("original successful receipt changed")
+        value = json.loads(path.read_bytes())
         if value["status"] != "PASS_ACTUAL_NATIVE_COLD_PUBLIC_PLOT_AND_EXPORTS" or value["job"] != job:
             raise ValueError("every complete public plot request required")
         for output in value["outputs"]:
