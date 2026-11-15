@@ -1,0 +1,309 @@
+"""Opt-in legacy bridge observations, not certified account work totals."""
+from __future__ import annotations
+
+from contextlib import contextmanager
+from dataclasses import asdict, dataclass, replace
+import hashlib
+from itertools import islice
+import json
+from numbers import Integral
+import weakref
+
+from .work_capture import CaptureCapacityError, _exception_type, _finalize, _limit, _sha, _text, current_capture
+
+SCHEMA = "quantbt.actual_work.legacy_bridge.v1"
+ROUTES = frozenset({"rust_direct_target", "rust_prepared_batch"})
+
+
+def integer(value, name, *, minimum=0):
+    if isinstance(value, bool) or not isinstance(value, Integral) or not minimum <= value <= (1 << 64) - 1:
+        raise ValueError(f"{name}: bounded exact integer required")
+    return int(value)
+
+
+@dataclass(frozen=True, slots=True)
+class LegacyRequestIdentity:
+    route: str
+    request_signatures: tuple[str, ...]
+    # A batch row binds request, native binding, candidate/fold/scenario IDs.
+    binding_rows: tuple[tuple[str, int, int, int], ...] = ()
+
+    def __post_init__(self):
+        if type(self.route) is not str or self.route not in ROUTES:
+            raise ValueError("explicit legacy bridge route required")
+        if type(self.request_signatures) is not tuple or not self.request_signatures:
+            raise ValueError("nonempty immutable exact request signatures required")
+        for value in self.request_signatures: _sha(value, "request signature")
+        if type(self.binding_rows) is not tuple:
+            raise ValueError("immutable native binding rows required")
+        if self.route == "rust_direct_target":
+            if len(self.request_signatures) != 1 or self.binding_rows:
+                raise ValueError("direct target requires one request and no batch rows")
+        elif len(self.binding_rows) != len(self.request_signatures):
+            raise ValueError("one exact binding row per prepared request required")
+        for row in self.binding_rows:
+            if type(row) is not tuple or len(row) != 4: raise ValueError("exact binding tuple required")
+            _sha(row[0], "binding fingerprint")
+            for value in row[1:]:
+                if type(value) is not int: raise ValueError("canonical exact binding integer required")
+                integer(value, "binding ID")
+        keys = [row[1:] for row in self.binding_rows]
+        if len(set(keys)) != len(keys): raise ValueError("unique prepared row identities required")
+
+    @property
+    def fingerprint(self):
+        return hashlib.sha256(json.dumps(asdict(self), sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+
+@dataclass(frozen=True, slots=True)
+class LegacyBridgeRecord:
+    invocation: int
+    task_ids: tuple[int, ...]
+    request: LegacyRequestIdentity
+    execution_crossings: int = 0
+    execution_outcome: str = "NOT_DISPATCHED"
+    execution_exception_type: str | None = None
+    pre_execution_exception_type: str | None = None
+    post_execution_exception_type: str | None = None
+    capture_error_type: str | None = None
+    raw_owner_fills: int | None = None
+    raw_owner_commands: int | None = None
+    raw_rows: tuple[tuple[int, int, int, int, int], ...] | None = None
+    rows_complete: bool = False
+    closed: bool = False
+
+    def __post_init__(self):
+        if type(self.invocation) is not int or self.invocation < 1: raise ValueError("positive invocation ID required")
+        if (type(self.task_ids) is not tuple or any(type(i) is not int or i < 1 for i in self.task_ids)
+                or len(set(self.task_ids)) != len(self.task_ids)):
+            raise ValueError("immutable unique positive task IDs required")
+        if type(self.request) is not LegacyRequestIdentity: raise TypeError("typed legacy request required")
+        if type(self.execution_crossings) is not int or self.execution_crossings not in (0, 1):
+            raise ValueError("exact once-only execution crossing required")
+        if type(self.execution_outcome) is not str or self.execution_outcome not in {"NOT_DISPATCHED", "PARTIAL", "COMPLETE", "FAILED", "CANCELLED"}:
+            raise ValueError("explicit execution outcome required")
+        if (self.execution_crossings == 0) != (self.execution_outcome == "NOT_DISPATCHED"):
+            raise ValueError("execution outcome/crossing mismatch")
+        if (self.execution_exception_type is not None) != (self.execution_outcome in {"FAILED", "CANCELLED"}):
+            raise ValueError("failed execution requires original exception type")
+        if type(self.closed) is not bool or type(self.rows_complete) is not bool: raise TypeError("explicit closed/rows-complete booleans required")
+        for name in ("execution_exception_type", "pre_execution_exception_type", "post_execution_exception_type", "capture_error_type"):
+            value = getattr(self, name)
+            if value is not None: _text(value, name)
+        if self.pre_execution_exception_type is not None and self.execution_outcome != "NOT_DISPATCHED":
+            raise ValueError("pre-execution error cannot follow a crossing")
+        if self.post_execution_exception_type is not None and self.execution_outcome != "COMPLETE":
+            raise ValueError("post-execution error requires returned execution")
+        for value in (self.raw_owner_fills, self.raw_owner_commands):
+            if value is not None and (type(value) is not int or integer(value, "owner count") != value):
+                raise ValueError("canonical optional owner count required")
+        if self.raw_rows is not None:
+            if type(self.raw_rows) is not tuple: raise TypeError("immutable observed rows required")
+            keys = {r[1:] for r in self.request.binding_rows}
+            for row in self.raw_rows:
+                if type(row) is not tuple or len(row) != 5 or row[:3] not in keys:
+                    raise ValueError("exact matching native row required")
+                for j, value in enumerate(row):
+                    if type(value) is not int: raise ValueError("canonical exact observed integer required")
+                    integer(value, "observed row", minimum=-1 if j == 4 else 0)
+            if len({r[:3] for r in self.raw_rows}) != len(self.raw_rows): raise ValueError("duplicate native row")
+        if self.rows_complete and (self.raw_rows is None or len(self.raw_rows) != len(self.request.binding_rows)):
+            raise ValueError("complete returned rows must cover every prepared binding")
+        if any(v is not None for v in (self.raw_owner_fills, self.raw_owner_commands, self.raw_rows)) and self.execution_outcome != "COMPLETE":
+            raise ValueError("owner observations require returned execution")
+
+
+@dataclass(frozen=True, slots=True)
+class LegacyCaptureSnapshot:
+    run_id: str
+    producer_revision: str
+    records: tuple[LegacyBridgeRecord, ...]
+    capture_closed: bool
+    maximum_records: int = 100_000
+    schema: str = SCHEMA
+
+    def __post_init__(self):
+        _text(self.run_id, "run_id")
+        _sha(self.producer_revision, "producer_revision")
+        _limit(self.maximum_records)
+        if type(self.capture_closed) is not bool or type(self.schema) is not str or self.schema != SCHEMA:
+            raise ValueError("exact capture schema/closed flag required")
+        if (type(self.records) is not tuple or len(self.records) > self.maximum_records
+                or any(type(r) is not LegacyBridgeRecord or r.invocation != i
+                for i, r in enumerate(self.records, 1))):
+            raise ValueError("immutable contiguous legacy records required")
+        if sum(max(1, len(r.request.binding_rows), len(r.task_ids)) for r in self.records) > self.maximum_records:
+            raise ValueError("legacy binding row capacity exceeded")
+
+    def metadata(self):
+        value = json.loads(json.dumps(asdict(self)))
+        value.update(execution_crossings=sum(r.execution_crossings for r in self.records),
+            raw_owner_observations_qualified=False, full_study_qualified=False,
+            missing_authorities=["legacy_physical_account_start_progress", "route_qualified_owner_counters",
+                                 "numba_event_intrabar_package_owners"],
+            unbound_bridge_ids=[r.invocation for r in self.records if not r.task_ids],
+            unclosed_bridge_ids=[r.invocation for r in self.records if not r.closed],
+            scope="LEGACY_EXECUTION_BRIDGE_ATTEMPTS_NOT_SIX_COUNTER_COMPLETION")
+        for record, row in zip(self.records, value["records"], strict=True):
+            row["request_fingerprint"] = record.request.fingerprint
+            row["scored_bars"] = None
+            row["scored_bars_status"] = "UNAVAILABLE"
+            row["native_account_starts"] = None
+            row["native_account_starts_status"] = "UNAVAILABLE"
+            row["task_row_alignment"] = ("UNBOUND" if not record.task_ids else
+                "MATCHED" if len(record.task_ids) == max(1, len(record.request.binding_rows)) else "MISMATCH")
+        return value
+
+
+class LegacyWorkCollector:
+    def __init__(self, capture):
+        self._capture = weakref.ref(capture)
+        self._run, self._revision, self._maximum = capture._run_id, capture._revision, capture._maximum_records
+        self.records, self.closed, self._reserved_rows = [], False, 0
+
+    def check(self, *, live=True):
+        capture = self._capture()
+        if capture is None: raise RuntimeError("legacy capture owner was released")
+        capture._check()
+        if live and (self.closed or not capture._open): raise RuntimeError("legacy capture is closed")
+        if live and current_capture() is not capture: raise RuntimeError("legacy capture is not active in this context")
+        return capture
+
+    def begin(self, identity):
+        from .work_lineage import active_task_ids
+        self.check()
+        if type(identity) is not LegacyRequestIdentity: raise TypeError("typed legacy request identity required")
+        task_ids = active_task_ids()
+        rows = max(1, len(identity.binding_rows), len(task_ids))
+        if len(self.records) >= self._maximum or self._reserved_rows + rows > self._maximum:
+            raise CaptureCapacityError("legacy bridge capacity exceeded before dispatch")
+        row = LegacyBridgeRecord(len(self.records) + 1, task_ids, identity)
+        self.records.append(row)
+        self._reserved_rows += rows
+        return _Invocation(self, row.invocation - 1)
+
+    def snapshot(self):
+        self.check(live=False)
+        return LegacyCaptureSnapshot(self._run, self._revision, tuple(self.records), self.closed, self._maximum)
+
+    def close(self):
+        self.check(live=False)
+        self.closed = True
+
+
+class _Invocation:
+    def __init__(self, owner, index): self.owner, self.index = owner, index
+
+    def row(self):
+        self.owner.check()
+        row = self.owner.records[self.index]
+        if row.closed: raise RuntimeError("legacy invocation is closed")
+        from .work_lineage import active_task_ids
+        if active_task_ids() != row.task_ids: raise RuntimeError("legacy logical task context changed")
+        return row
+
+    def put(self, **changes):
+        self.owner.records[self.index] = replace(self.row(), **changes)
+
+    def call(self, delegate, *args):
+        if self.row().execution_crossings: raise RuntimeError("legacy invocation cannot retry execution")
+        if not callable(delegate): raise TypeError("callable execution delegate required before crossing")
+        self.put(execution_crossings=1, execution_outcome="PARTIAL")
+        try: result = delegate(*args)
+        except BaseException as error:
+            self.put(execution_outcome="FAILED" if isinstance(error, Exception) else "CANCELLED",
+                     execution_exception_type=_exception_type(error))
+            raise
+        self.put(execution_outcome="COMPLETE")
+        return result
+
+    def owner_counts(self, fills, commands):
+        try:
+            row = self.row()
+            if row.execution_outcome != "COMPLETE" or row.raw_owner_fills is not None or row.raw_owner_commands is not None:
+                raise RuntimeError("one same-pass owner observation after execution required")
+            self.put(raw_owner_fills=integer(fills, "owner fills"), raw_owner_commands=integer(commands, "owner commands"))
+        except BaseException as error:
+            self.put(capture_error_type=_exception_type(error))
+            raise
+
+    def rows(self, rows):
+        parsed = []
+        try:
+            row = self.row()
+            if row.execution_outcome != "COMPLETE" or row.raw_rows is not None:
+                raise RuntimeError("one returned batch observation after execution required")
+            expected = {r[1:] for r in row.request.binding_rows}
+            seen = set()
+            for values in rows:
+                if len(parsed) >= len(expected): raise ValueError("too many returned native rows")
+                values = tuple(islice(values, 6))
+                if len(values) != 5: raise ValueError("exact returned native row width required")
+                values = tuple(integer(v, "row integer", minimum=-1 if j == 4 else 0) for j, v in enumerate(values))
+                if values[:3] not in expected or values[:3] in seen:
+                    raise ValueError("returned rows must uniquely match exact prepared bindings")
+                seen.add(values[:3])
+                parsed.append(values)
+            self.put(raw_rows=tuple(parsed), rows_complete=len(parsed) == len(expected))
+        except BaseException as error:
+            # A later bad row/getter must not erase a valid returned prefix.
+            changes = dict(capture_error_type=_exception_type(error))
+            if self.row().execution_outcome == "COMPLETE" and self.row().raw_rows is None:
+                changes.update(raw_rows=tuple(parsed), rows_complete=False)
+            self.put(**changes)
+            raise
+
+    def finish(self, error):
+        row = self.row()
+        self.put(closed=True, pre_execution_exception_type=(
+            _exception_type(error) if error is not None and row.execution_outcome == "NOT_DISPATCHED" else None), post_execution_exception_type=(
+            _exception_type(error) if error is not None and row.execution_outcome == "COMPLETE" else None))
+
+
+def direct_identity(request):
+    return LegacyRequestIdentity("rust_direct_target", (request.signature,))
+
+
+def batch_identity(entries):
+    return LegacyRequestIdentity("rust_prepared_batch", tuple(e.request.signature for e in entries),
+        tuple((e.binding_fingerprint, integer(e.candidate_id, "candidate"), integer(e.fold_id, "fold"),
+               integer(e.scenario_id, "scenario")) for e in entries))
+
+
+@contextmanager
+def prepared_score_invocation(runtime, entries, *, columns=False):
+    """Observe the shared execution and getters; keep adaptation in the scope."""
+    with legacy_invocation(lambda: batch_identity(entries)) as work:
+        bindings = [entry.native_binding for entry in entries]
+        matrix = runtime.execute_score(bindings) if work is None else work.call(runtime.execute_score, bindings)
+        if columns:
+            getter = getattr(matrix, "score_columns", None)
+            if getter is None:
+                raise RuntimeError(
+                    "installed quantbt-native extension lacks the scalar-columns prepared-score API; "
+                    "install a matching native wheel or use the explicit compatibility scorer"
+                )
+            payload = getter()
+            if work is not None:
+                work.rows(zip(*(payload[i] for i in (0, 1, 2, 3, 9)), strict=True))
+        else:
+            payload = dict(matrix.as_dict())
+            if work is not None:
+                work.rows(zip(*(payload[name] for name in ("candidate_id", "fold_id", "scenario_id", "status", "error_slot")), strict=True))
+        yield matrix, payload
+
+
+@contextmanager
+def legacy_invocation(identity_factory):
+    capture = current_capture()
+    collector = None if capture is None else capture._legacy_work
+    if collector is None:
+        yield None
+        return
+    handle = collector.begin(identity_factory())
+    original = None
+    try: yield handle
+    except BaseException as error:
+        original = error
+        raise
+    finally: _finalize(lambda: handle.finish(original), original)

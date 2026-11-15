@@ -1,5 +1,14 @@
 # Build And Test Cleanup
 
+Latest Q121-16.7[legacy bridge](upgrades/q121-16/LEGACY_BRIDGE_SOURCE_REPORT.md):
+1075distinct current source nodes/architecture/two hostcleanupsPASS; original
+architectureFAIL kept, no threshold exception.169then165hostPIDs/5184then2423
+protected files;35pytest files then an empty root removed, no links. Observed
+free+548864B/-4096B, finalfree9382445056B, combinedretained18780160B/32MiB,
+empty scratchparents8192B. PeakRSS232722432B/scratch299008B;23.926910scommands
+plus2.813907scleanup. All source/artifacts/data/FAILs/logs/env/cache preserved,
+0native/account/optimizer/build. Native owners/full16.7/16.8remain open.
+
 Latest Q121-16.7[zero-stale mask](upgrades/q121-16/TRADABILITY_FAST_PATH_REPORT.md):
 132pure/six exact helper comparisons/architecture/hostcleanupPASS,0finance/
 optimizer/native/build.164hostPIDs/2441protected files; only an empty pytest

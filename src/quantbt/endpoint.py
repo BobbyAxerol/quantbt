@@ -5347,19 +5347,21 @@ class _WalkForwardEndpointScorer:
             metrics = self._native_prepared_wfo.score_batch(entries)
             if metrics is not None:
                 return metrics
-        return [
-            self(
-                data=task["data"],
-                output=task["output"],
-                index=task["index"],
-                fold=task["fold"],
-                params=task["params"],
-                context=str(task["context"]),
-                trading_days=int(task["trading_days"]),
-                _quantbt_prepared_window=task.get("_quantbt_prepared_window"),
-            )
-            for task in entries
-        ]
+        from .optimization.work_lineage import physical_task
+        metrics = []
+        for ordinal, task in enumerate(entries):
+            with physical_task(ordinal, allow_unplanned=True):
+                metrics.append(self(
+                    data=task["data"],
+                    output=task["output"],
+                    index=task["index"],
+                    fold=task["fold"],
+                    params=task["params"],
+                    context=str(task["context"]),
+                    trading_days=int(task["trading_days"]),
+                    _quantbt_prepared_window=task.get("_quantbt_prepared_window"),
+                ))
+        return metrics
 
     def __call__(
         self,

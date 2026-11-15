@@ -173,7 +173,7 @@ class CaptureSnapshot:
 
 class _Capture:
     def __init__(self, run_id: str, producer_revision: str, maximum_records: int, native_work_binding=None,
-                 lineage=False):
+                 lineage=False, legacy=False):
         self._run_id, self._revision = run_id, producer_revision
         self._maximum_records = maximum_records
         self._pid, self._thread = os.getpid(), threading.current_thread()
@@ -183,12 +183,16 @@ class _Capture:
         self._open = True
         self._financial_work = None
         self._lineage = None
+        self._legacy_work = None
         if lineage:
             from .work_lineage import WorkLineageCollector
             self._lineage = WorkLineageCollector(self)
         if native_work_binding is not None:
             from .financial_work_capture import FinancialWorkCollector
             self._financial_work = FinancialWorkCollector(self, native_work_binding)
+        if legacy:
+            from .legacy_work_capture import LegacyWorkCollector
+            self._legacy_work = LegacyWorkCollector(self)
 
     def _check(self) -> None:
         if os.getpid() != self._pid or threading.current_thread() is not self._thread:
@@ -218,8 +222,12 @@ class _Capture:
             if self._financial_work is not None:
                 self._financial_work.close()
         finally:
-            if self._lineage is not None:
-                self._lineage.close()
+            try:
+                if self._legacy_work is not None:
+                    self._legacy_work.close()
+            finally:
+                if self._lineage is not None:
+                    self._lineage.close()
 
     def snapshot(self) -> CaptureSnapshot:
         self._check()
@@ -239,6 +247,11 @@ class _Capture:
         self._check()
         return None if self._lineage is None else self._lineage.snapshot(
             self.snapshot(), self.financial_snapshot())
+
+    def legacy_snapshot(self):
+        """Detached bridge attempts; missing physical-owner fields remain explicit."""
+        self._check()
+        return None if self._legacy_work is None else self._legacy_work.snapshot()
 
     def financial_work_ledger_snapshot(self):
         """Cold disjoint work-unit reduction; never executes or reads a native owner."""
@@ -311,7 +324,7 @@ def current_capture() -> _Capture | None:
 
 @contextmanager
 def capture_actual_work(*, run_id: str, producer_revision: str,
-                        maximum_records: int = 100_000, native_work_binding=None, lineage=False):
+                        maximum_records: int = 100_000, native_work_binding=None, lineage=False, legacy=False):
     """Owner-local source scope; overflow raises before delegation, never truncates."""
     if current_capture() is not None:
         raise RuntimeError("nested actual-work captures are forbidden")
@@ -320,7 +333,9 @@ def capture_actual_work(*, run_id: str, producer_revision: str,
     _limit(maximum_records)
     if type(lineage) is not bool:
         raise TypeError("lineage requires an explicit boolean")
-    capture = _Capture(run_id, producer_revision, maximum_records, native_work_binding, lineage)
+    if type(legacy) is not bool or legacy and not lineage:
+        raise TypeError("legacy requires an explicit boolean and enabled lineage")
+    capture = _Capture(run_id, producer_revision, maximum_records, native_work_binding, lineage, legacy)
     token = _ACTIVE.set(capture)
     parent_token = _PARENT.set(None)
     original = None

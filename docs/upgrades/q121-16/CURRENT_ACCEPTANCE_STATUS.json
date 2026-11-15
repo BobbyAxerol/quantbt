@@ -4,6 +4,23 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "phase_16_7_legacy_bridge_source": {
+      "report": "docs/upgrades/q121-16/LEGACY_BRIDGE_SOURCE_REPORT.md",
+      "evidence_index": "docs/upgrades/q121-16/legacy_bridge_source_result.json",
+      "status": "PASS_SOURCE_BRIDGE_OBSERVATIONS_NOT_NATIVE_OWNER_OR_WHOLE_STUDY",
+      "current_distinct_cold_nodes": 1075,
+      "verified_reused_nodes": 925,
+      "successor_executed_nodes": 150,
+      "original_architecture_failure": "FAIL_RETAINED_MODULE1009_LINES",
+      "architecture": "PASS",
+      "host_cleanup_receipts_pass": 2,
+      "new_native_accounts": 0,
+      "new_optimizer_proposals": 0,
+      "native_owner_qualified": false,
+      "complete_legacy_counters_qualified": false,
+      "whole_study_or_phase_qualified": false,
+      "affected_final_core_artifact_proof": "REQUIRES_16_8"
+    },
     "phase_16_7_zero_stale_tradability": {
       "report": "docs/upgrades/q121-16/TRADABILITY_FAST_PATH_REPORT.md",
       "evidence_index": "docs/upgrades/q121-16/tradability_fast_path_result.json",

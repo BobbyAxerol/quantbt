@@ -1,0 +1,231 @@
+{
+  "architecture_final": "PASS",
+  "architecture_threshold_unchanged": true,
+  "cleanup": [
+    {
+      "after": {
+        "free_bytes": 9386782720,
+        "free_inodes": 6137466,
+        "ram_available_bytes": 7654105088,
+        "retained_bytes": 15384576,
+        "scratch_bytes": 4096
+      },
+      "before": {
+        "free_bytes": 9386233856,
+        "free_inodes": 6137393,
+        "ram_available_bytes": 7656910848,
+        "retained_bytes": 15380480,
+        "scratch_bytes": 299008
+      },
+      "host_pids_checked": 169,
+      "observed_free_delta_bytes": 548864,
+      "protected_files": 5184,
+      "python_financial_calls": 0,
+      "removed": [
+        {
+          "allocated_file_bytes": 143360,
+          "files": 35,
+          "path": ".maturin/q121-16-7/attempt-001/legacy-bridge-source-01/scratch/pytest",
+          "symlinks": {}
+        }
+      ],
+      "source_artifact_evidence_preserved": true,
+      "status": "PASS_HOST_VERIFIED_CLEANUP",
+      "stop_reason": null,
+      "wall_seconds": 1.3464600250590593
+    },
+    {
+      "after": {
+        "free_bytes": 9382445056,
+        "free_inodes": 6136983,
+        "ram_available_bytes": 7639830528,
+        "retained_bytes": 18780160,
+        "scratch_bytes": 8192
+      },
+      "before": {
+        "free_bytes": 9382449152,
+        "free_inodes": 6136983,
+        "ram_available_bytes": 7639957504,
+        "retained_bytes": 18776064,
+        "scratch_bytes": 12288
+      },
+      "host_pids_checked": 165,
+      "observed_free_delta_bytes": -4096,
+      "protected_files": 2423,
+      "python_financial_calls": 0,
+      "removed": [
+        {
+          "allocated_file_bytes": 0,
+          "files": 0,
+          "path": ".maturin/q121-16-7/attempt-001/legacy-bridge-source-02/scratch/pytest",
+          "symlinks": {}
+        }
+      ],
+      "source_artifact_evidence_preserved": true,
+      "status": "PASS_HOST_VERIFIED_CLEANUP",
+      "stop_reason": null,
+      "wall_seconds": 1.4674474471248686
+    }
+  ],
+  "cleanup_seconds": 2.813907472183928,
+  "command_seconds": 23.926909926813096,
+  "commands": {
+    ".maturin/q121-16-7/attempt-001/legacy-bridge-source-01/commands/architecture/receipt.json": {
+      "command": [
+        "/root/bobby/pool_alpha/quantbt/.venv/bin/python",
+        "-B",
+        "tools/check_module_architecture.py"
+      ],
+      "exit_code": 1,
+      "log_sha256": "b58d35a247507c7dac1ff39a9238a52f8039ce8b779d4893371afa07593965cb",
+      "observed_scratch_peak_bytes": 299008,
+      "observed_tree_peak_rss_bytes": 46706688,
+      "output_wheels": {},
+      "python_financial_calls": 0,
+      "result": null,
+      "rust_pins_sha256": "533db96e72011b0b94f60cda8f23410b2c057bda033f1cd8dd9b5d1293273d9f",
+      "source_unchanged": true,
+      "status": "FAIL_RETAINED",
+      "stop_reason": "ValueError: COMMAND_NONZERO",
+      "wall_seconds": 0.8236157069914043
+    },
+    ".maturin/q121-16-7/attempt-001/legacy-bridge-source-01/commands/pure/receipt.json": {
+      "command": [
+        "/root/bobby/pool_alpha/quantbt/.venv/bin/python",
+        "-B",
+        "-m",
+        "tools.q121_runtime.legacy_bridge167_source",
+        "worker",
+        "pure"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e90940b1a19fd853e02af23c0006fa4ac0cb97bf1a3f064ba5ca789167045d85",
+      "observed_scratch_peak_bytes": 299008,
+      "observed_tree_peak_rss_bytes": 232722432,
+      "output_wheels": {},
+      "python_financial_calls": 0,
+      "result": {
+        "financial_calls": 0,
+        "passed": 1071
+      },
+      "rust_pins_sha256": "533db96e72011b0b94f60cda8f23410b2c057bda033f1cd8dd9b5d1293273d9f",
+      "source_unchanged": true,
+      "status": "PASS",
+      "stop_reason": null,
+      "wall_seconds": 14.492601373931393
+    },
+    ".maturin/q121-16-7/attempt-001/legacy-bridge-source-02/commands/architecture/receipt.json": {
+      "command": [
+        "/root/bobby/pool_alpha/quantbt/.venv/bin/python",
+        "-B",
+        "tools/check_module_architecture.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "4ad282d45a23c171cf9ae7baebfaa86e70ab5ba4896a484643f27a6edb92c344",
+      "observed_scratch_peak_bytes": 12288,
+      "observed_tree_peak_rss_bytes": 53301248,
+      "output_wheels": {},
+      "python_financial_calls": 0,
+      "result": null,
+      "rust_pins_sha256": "533db96e72011b0b94f60cda8f23410b2c057bda033f1cd8dd9b5d1293273d9f",
+      "source_unchanged": true,
+      "status": "PASS",
+      "stop_reason": null,
+      "wall_seconds": 2.205329563934356
+    },
+    ".maturin/q121-16-7/attempt-001/legacy-bridge-source-02/commands/pure/receipt.json": {
+      "command": [
+        "/root/bobby/pool_alpha/quantbt/.venv/bin/python",
+        "-B",
+        "-m",
+        "tools.q121_runtime.legacy_bridge167_successor",
+        "worker",
+        "pure"
+      ],
+      "exit_code": 0,
+      "log_sha256": "c43b437661bdc08bc5b268bcb8e3ea30cdd242319e7f5cdbec0c80eb931147c9",
+      "observed_scratch_peak_bytes": 12288,
+      "observed_tree_peak_rss_bytes": 219529216,
+      "output_wheels": {},
+      "python_financial_calls": 0,
+      "result": {
+        "financial_calls": 0,
+        "passed": 150
+      },
+      "rust_pins_sha256": "533db96e72011b0b94f60cda8f23410b2c057bda033f1cd8dd9b5d1293273d9f",
+      "source_unchanged": true,
+      "status": "PASS",
+      "stop_reason": null,
+      "wall_seconds": 6.4053632819559425
+    }
+  },
+  "complete_legacy_counters_qualified": false,
+  "current_distinct_cold_nodes": 1075,
+  "current_nodes_by_file": {
+    "tests/q12116/test_financial_work_capture.py": 35,
+    "tests/q12116/test_financial_work_ledger.py": 73,
+    "tests/q12116/test_legacy_bridge_wiring.py": 26,
+    "tests/q12116/test_legacy_work_capture.py": 124,
+    "tests/q12116/test_native_work_snapshot.py": 509,
+    "tests/q12116/test_wfo_lineage_wiring.py": 7,
+    "tests/q12116/test_work_capture.py": 74,
+    "tests/q12116/test_work_capture_wiring.py": 32,
+    "tests/q12116/test_work_counter_reducer.py": 57,
+    "tests/q12116/test_work_lineage.py": 36,
+    "tests/q12116/test_work_telemetry.py": 67,
+    "tests/walkforward/test_exact_is_shard_reuse.py": 35
+  },
+  "evidence": {
+    ".maturin/q121-16-7/attempt-001/legacy-bridge-source-01/architecture-recovery-preimages.json": "3c99b318c38f889af9cc9871f06b22554c0e27c1f0985df7b1850fb5333f4d63",
+    ".maturin/q121-16-7/attempt-001/legacy-bridge-source-01/cleanup/protected.json": "34f13041b7e4b99dbee4c2685144bda35d19718079915fc28cfb7a7fb7793fe1",
+    ".maturin/q121-16-7/attempt-001/legacy-bridge-source-01/cleanup/receipt.json": "d3260a1acbe517c75c711aa51d3555b28942d9b0120fa42c4977b445e19b61fe",
+    ".maturin/q121-16-7/attempt-001/legacy-bridge-source-01/cleanup/scratch-inventory.json": "c12d44b8f0526478b99afb9e92225e85d812fe4730d3972ea4e39bcc7b9669c4",
+    ".maturin/q121-16-7/attempt-001/legacy-bridge-source-01/commands/architecture/command.log": "b58d35a247507c7dac1ff39a9238a52f8039ce8b779d4893371afa07593965cb",
+    ".maturin/q121-16-7/attempt-001/legacy-bridge-source-01/commands/architecture/receipt.json": "69ac4fc85270d8881006fac384b9da3154d909a7e839a8561fc822db3462616c",
+    ".maturin/q121-16-7/attempt-001/legacy-bridge-source-01/commands/pure/boundary.json": "7f758e186e7bc2210cdcb4abca7c2ce04e3edbfac66765aa33c2d4beddd7f9d7",
+    ".maturin/q121-16-7/attempt-001/legacy-bridge-source-01/commands/pure/receipt.json": "71a3ae86a10ce9adcc784a896df504d5900ee548f5b1d03b13b36d9f66d42367",
+    ".maturin/q121-16-7/attempt-001/legacy-bridge-source-01/commands/pure/test-results.json": "8df4c1defe9c63e33f4661a357f0e76710accedf7941a15f694c5e7bc0100c54",
+    ".maturin/q121-16-7/attempt-001/legacy-bridge-source-01/seal.json": "9031207b193224afe381dfc0da9c92417053452ecf0a9e079382325cf7efd5f8",
+    ".maturin/q121-16-7/attempt-001/legacy-bridge-source-02/cleanup/protected.json": "d1ff9d53a2683f52ac0f4f668168cc41f8bdaeace98f6d588e15761993ee236a",
+    ".maturin/q121-16-7/attempt-001/legacy-bridge-source-02/cleanup/receipt.json": "d5d1f98707379fcd19962902c646499e50317a325110a3a8404d3d988d6154d7",
+    ".maturin/q121-16-7/attempt-001/legacy-bridge-source-02/cleanup/scratch-inventory.json": "c9b1d5ff3e502d77e941f1a09838f207dab4f95ee1b292044d9da28f3b9d890e",
+    ".maturin/q121-16-7/attempt-001/legacy-bridge-source-02/commands/architecture/command.log": "4ad282d45a23c171cf9ae7baebfaa86e70ab5ba4896a484643f27a6edb92c344",
+    ".maturin/q121-16-7/attempt-001/legacy-bridge-source-02/commands/architecture/receipt.json": "2c7e18f3e7007a9fa621231c0715da9e69618d8912503b2d5736aa81723a1dcf",
+    ".maturin/q121-16-7/attempt-001/legacy-bridge-source-02/commands/pure/boundary.json": "7f758e186e7bc2210cdcb4abca7c2ce04e3edbfac66765aa33c2d4beddd7f9d7",
+    ".maturin/q121-16-7/attempt-001/legacy-bridge-source-02/commands/pure/receipt.json": "e0aadd3e1831e3f11f458eb59efa017b2ff4e4bfe0fd9af568a3989bc77014b0",
+    ".maturin/q121-16-7/attempt-001/legacy-bridge-source-02/commands/pure/test-results.json": "c81fdc9dc81e7a279b05ef144d1c5605c5b795ecdc8a3672b8309f2250ffb69e",
+    ".maturin/q121-16-7/attempt-001/legacy-bridge-source-02/reuse.json": "dc8ee381e6ce2a1bebc9011f1a483cad2247a5318c2a10cbb550273b00d7cbb6",
+    ".maturin/q121-16-7/attempt-001/legacy-bridge-source-02/seal.json": "c7a8560bed2558b714f4fd9edbd3942f4031b19215e3657fe9a7bc8a4dde432a"
+  },
+  "full_study_qualified": false,
+  "installed_final_core_qualified": false,
+  "mandatory_remaining": [
+    "legacy_native_owners_and_other_routes",
+    "complete_legacy_reduction_and_public_lineage",
+    "mode1_matched_measurements",
+    "current_carry_lossless_writer_phase_cost_admission_full28x128_mature_meta",
+    "reset_cancel_soak_resources",
+    "phase16_8_final_artifacts_installed_coverage_docs_handoff"
+  ],
+  "native_owner_qualified": false,
+  "native_source_changed": false,
+  "new_builds": 0,
+  "new_native_accounts": 0,
+  "new_negative_nodes": 4,
+  "new_optimizer_proposals": 0,
+  "original_architecture_failure": "FAIL_RETAINED_MODULE1009_LINES",
+  "original_executed_nodes": 1071,
+  "original_legacy_nodes_requalified": 146,
+  "peak_rss_bytes": 232722432,
+  "peak_scratch_bytes": 299008,
+  "prepared_module_final_lines": 993,
+  "schema": "quantbt.q121167.legacy_bridge_source_result.v1",
+  "source_pins_manifest": {
+    "path": ".maturin/q121-16-7/attempt-001/legacy-bridge-source-02/seal.json",
+    "pins": 1956,
+    "sha256": "c7a8560bed2558b714f4fd9edbd3942f4031b19215e3657fe9a7bc8a4dde432a"
+  },
+  "status": "PASS_SOURCE_BRIDGE_OBSERVATIONS_NOT_NATIVE_OWNER_OR_WHOLE_STUDY",
+  "successor_executed_nodes": 150,
+  "verified_reused_nodes": 925
+}

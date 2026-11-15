@@ -151,6 +151,8 @@ class _TaskHandle:
 class _Batch:
     def __init__(self, collector, ids, positions):
         self.collector, self.ids, self.positions = collector, ids, positions
+        parent = _TASK.get()
+        self.parent_task_id = parent.id if parent is not None and parent._owner is collector else None
         self.open = True
 
 
@@ -356,6 +358,20 @@ def owner():
     return None if capture is None else capture._lineage
 
 
+def active_task_ids():
+    """Read existing planner IDs without starting accounts or mutating tasks."""
+    collector = owner()
+    if collector is None: return ()
+    collector._check()
+    current, batch = _TASK.get(), _BATCH.get()
+    if batch is not None and batch.collector is collector and batch.open:
+        if current is None or current._owner is collector and current.id == batch.parent_task_id:
+            return tuple(batch.ids[p] for p in batch.positions)
+    if current is not None and current._owner is collector:
+        return (collector._current(current.id).id,)
+    return ()
+
+
 @contextmanager
 def _finishing(finish, reset=lambda: None):
     original = None
@@ -421,12 +437,15 @@ def batch_scope(specs, physical_positions, aliases, lookup=None):
 
 
 @contextmanager
-def physical_task(ordinal):
+def physical_task(ordinal, *, allow_unplanned=False):
     collector = owner()
     if collector is None:
         yield None
         return
     batch = _BATCH.get()
+    if batch is None and allow_unplanned is True:
+        yield None
+        return
     if batch is None or batch.collector is not collector or not batch.open:
         raise RuntimeError("physical task requires an active batch")
     if type(ordinal) is not int or not 0 <= ordinal < len(batch.positions):

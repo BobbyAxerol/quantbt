@@ -49965,6 +49965,25 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Legacy bridge source result /2026-11-15UTC:**
+[report](../docs/upgrades/q121-16/LEGACY_BRIDGE_SOURCE_REPORT.md) and
+[index](../docs/upgrades/q121-16/legacy_bridge_source_result.json):1075distinct
+current nodes(925exact-source reused/150successor)/architecture/twohostcleanups
+PASS,0native/account/optimizer/build. Initial1009-line architectureFAIL retained;
+focused helper extraction leaves993lines with unchanged threshold. Raw direct/
+prepared crossings and row/task/generation bindings are not native owner or
+six-counter certification. Completelegacy/currentCarry/Mode1matched/soak/16.8
+remain required; affected final-source installed proof still needs16.8.
+
+**Legacy bridge prospective source qualification /2026-11-15UTC:**
+[explicit source contract](../docs/upgrades/q121-16/LEGACY_BRIDGE_SOURCE_ADMISSION.md)
+adds opt-in detached legacy attempts alongside unchanged financial capture.
+Existing source generations/task IDs join actual direct/prepared crossings;
+shared batch FFI is counted once, unbound/failed/unknown owner work remains
+visible. No fake financial windows, inferred fills/progress or six-counter
+completion from source-only tests.0native/account/optimizer/build; native
+owner exports/completelegacy/currentCarry/Mode1matched/soak/16.8remain required.
+
 **Zero-stale tradability result /2026-11-15UTC:**
 [report](../docs/upgrades/q121-16/TRADABILITY_FAST_PATH_REPORT.md) and
 [index](../docs/upgrades/q121-16/tradability_fast_path_result.json):132current

@@ -20,6 +20,15 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+[Legacy bridge source](LEGACY_BRIDGE_SOURCE_REPORT.md):1075distinct current
+cold nodes(925verified reuse/150successor)/architecture/two hostcleanupsPASS.
+Direct/prepared actual crossings, raw rows and existing task/generation IDs
+are observed without inferring native account starts or scored bars. Initial
+1009-line architectureFAIL remains; focused helper extraction leaves993lines
+without a threshold exception.0native/account/optimizer/build. Physical native
+owners/remaining legacy routes/whole counters, Mode1matched/current Carry/soak
+and16.8remain mandatory; source qualification is not whole-study acceptance.
+
 [Zero-stale tradability optimization](TRADABILITY_FAST_PATH_REPORT.md):132current
 pure nodes/six exact prepatch helper pairs/architecture/hostcleanupPASS,0account/
 optimizer/build. Only the ordinary zero-stale mask is vectorized; valuation,

@@ -1,5 +1,22 @@
 # Q121-16 Journal
 
+## 2026-11-15 - Legacy Bridge Source And Architecture Qualification
+
+Explicit legacy opt-in observes direct/prepared execution once, same-pass raw
+owner/row evidence and existing planner IDs without inventing financial windows,
+native starts or scored bars. Original1071purePASS/architectureFAIL retained;
+focused extraction reduces prepared runtime1009to993lines without a new size
+exception. Successor150freshPASS plus925verified unchanged nodes give1075current
+distinct witnesses; architecture/two hostcleanupsPASS,0native/account/optimizer/
+build/network. Source-only exact-method doubles do not certify native ownership.
+
+[Report](LEGACY_BRIDGE_SOURCE_REPORT.md) and[index](legacy_bridge_source_result.json)
+retain both source states, FAIL, costs and cleanup. Commands23.926909927s plus
+cleanup2.813907472s; combinedretained18780160B/32MiB at receipt, disk9382445056B.
+Only35synthetic pytest files/one empty root removed; all protected inputs stay.
+Native/other-route owners, completelegacy/currentCarry/Mode1matched/soak and16.8
+remain mandatory. No completed account or optimizer was rerun.
+
 ## Proposed Packet A Overnight V2 - Planning Only
 
 Owner approves codec/oracle source direction, then requests3--4overnight
