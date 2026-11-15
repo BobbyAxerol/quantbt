@@ -1,5 +1,14 @@
 # Build And Test Cleanup
 
+Latest Q121-16.6[scoped acceptance](upgrades/q121-16/PHASE_16_6_ACCEPTANCE_REPORT.md)
+closes remaining preset/source-binding/U08consumer work. U08host165PIDs/
+1775protected files PASS;23synthetic files/one internal link removed without
+following,observedfree+159744B,scratchparent4096B,retained2154496B/32MiB.
+Phase431398912B/512MiB/free9833607168B at receipt. Earlier preset/binding
+cleanup receipts and allFAILs/artifacts/data/source/envs retained. Onlydocs/index
+metadata written after cleanup; no new scratch/deletion or finance.16.7/16.8
+and final artifact/remote/publication qualifications remain separate.
+
 Latest Q121-16.6 [helper-scope qualification](upgrades/q121-16/PACKET_B_HELPER_SCOPE_REPORT.md):
 30freshPASS,772verified reusedPASS, supported export/architecturePASS.
 [Host cleanup](maintenance/Q121_16_6_HELPER_SCOPE_CLEANUP.md):169PIDs/0busy,

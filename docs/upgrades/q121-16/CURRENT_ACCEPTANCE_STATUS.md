@@ -1,10 +1,22 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
-15 November 2026, UTC. **PARTIAL_ACCEPTANCE / 16.5_SCOPED_COMPLETE / 16.6_FIVE_LONG_ACCOUNTS_ECONOMICS_TWELVE_PRESET_RENDERS_AND_SCOPED_ROUTE_BINDING_PASS_U08_AND_SYNTHESIS_OPEN**.
+15 November 2026, UTC. **PARTIAL_ACCEPTANCE / 16.5_SCOPED_COMPLETE / 16.6_SCOPED_COMPLETE / 16.7_AND_16.8_OPEN**.
 This is the current-status reconciliation under existing Q121-16.5--16.8 and
 N01--N05, not a new phase, execution grant or replacement receipt. The unified
 [plan](../../../upgrade/implement.md#q121-night-package) remains authoritative.
 Historical reports retain their original bytes and time-specific dispositions.
+
+## Latest Phase Disposition
+
+[Q121-16.6scoped acceptance](PHASE_16_6_ACCEPTANCE_REPORT.md) now joins all five
+plan requirement rows to actual evidence. Eleven controls, coordinator/four
+pilots/five730Daccounts, economics, all12preset render identities, original-route
+source binding and carried U08consumer chain are complete in their stated scopes.
+The[index](phase_16_6_acceptance.json) preserves every failure, negative economics,
+unavailable field and approved fidelity limit; not a full-guide/releasePASS.
+Remaining mandatory work is16.7actual-work/Mode1performance/fullcurrentCarry/
+soak/resources, then16.8final-source/artifact/installed/coverage/docs/handoff.
+No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Current Shared-Account Evidence
 
@@ -82,11 +94,13 @@ Missed test-runner phase16extension causedone retainedbindingFAIL, now exactly
 qualified without source waiver orfinance. Currentgenuine-event rerender and
 installedproof are not inferred from coldprojections.
 
-Still required in16.6: the carried U08 broader actual-archive APF
-consumer/revision/decision chain and final
-synthesis. These are not missing long accounts or a reason to rerun them. Then
-16.7actual-work/performance/Carry and16.8final qualification.
-No phase-wide, installed-result-instance, CI or release PASS is implied.
+Latest[actual U08consumer completion](U08_CONSUMER_COMPLETION_REPORT.md):52fresh
+source nodes/five saved sources/three canonical requests/frame-folder-resolver-
+CLI-table parity/rights/revision guards/architecture/hostcleanupPASS. The modeled
+correction is0.20009434USDT with46equalpre-correction snapshots; not an observed
+provider revision. Notebook historical receipt/helper custody is bound without
+rerunning its producer or claiming installed1.2.1proof. Final16.6synthesis above
+closes its scoped requirements;16.7/16.8/whole-guide/CI/release remain separate.
 
 The [closed public result codec](DOMAIN_RESULT_CODEC_SOURCE_REPORT.md) now has
 80pure nodes/architecture/host cleanupPASS, independently reviewed, with0account/

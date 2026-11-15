@@ -1,0 +1,53 @@
+{
+  "schema": "quantbt.q121166.u08_consumer_completion.v1",
+  "status": "PASS_BOUNDED_ACTUAL_ARCHIVE_CONSUMER_CHAIN",
+  "report": "docs/upgrades/q121-16/U08_CONSUMER_COMPLETION_REPORT.md",
+  "result": {
+    "path": ".maturin/q121-16-6/attempt-001/u08-consumer166-source-01/result.json",
+    "sha256": "99c96774231dea13ab0fa08548d131f17ff9496202aa198d8fdb5f70f95897d0"
+  },
+  "inputs": {
+    "path": ".maturin/q121-16-6/attempt-001/u08-consumer166-source-01/inputs.json",
+    "sha256": "98f4f0a854671d307cbae589967c88050988ffb081e6b6c0f2a3c0679c8c4f68"
+  },
+  "source_nodes_passed": 52,
+  "actual_saved_sources": 5,
+  "canonical_request_groups": 3,
+  "actual_source_redecodes_for_consumers": 0,
+  "financial_invocations": 0,
+  "native_imports": 0,
+  "figures": 0,
+  "archive_currencies": ["USDC", "USDT"],
+  "currency_peg_assumed": false,
+  "correction_delta_counts": 20009434,
+  "correction_quantum": "0.00000001",
+  "correction_currency": "USDT",
+  "equal_precorrection_snapshots": 46,
+  "genuine_provider_restatement": false,
+  "current_same_service_cli_table_pattern": "PASS",
+  "historical_notebook_binding": {
+    "receipt": ".maturin/q121-13/attempt-001/installed-core-v3/receipt.json",
+    "receipt_sha256": "5c8d2c141cd0108b007532373f84a1ef33f89971e50cb0bacbe7950ceb002db5",
+    "producer_manifest": ".maturin/q121-13/attempt-001/core-package-v3.json",
+    "producer_manifest_sha256": "1c534a8c44f48a9a664cdaa17364b723668fe27e1344da8d18823c8c089e0580",
+    "source_pins_sha256": "0370fa882d6f885f90f2f6f660a67d76c12c8235acc69f433b388927b21124b6",
+    "command_log_sha256": "1c7714dc04ce9063ed823bc4dffd34a1f2dc80dac19e63025178ec67587075cf",
+    "unchanged_helper_hashes": {
+      "docs/upgrades/q121-13/folder_and_frames_examples.py": "6e96e9e845b4f084e0b3f211806d03f282216ec06e997d988c9611cfd263218e",
+      "tools/q121_runtime/apf_package.py": "a9a092286ef86aa2a1f9f65df43b0a44ab909e8346ff372e01be6e7ef02975a7"
+    },
+    "current_installed_proof": false,
+    "historical_core": "1.2.0_SCOPED_CANDIDATE_NOT_CURRENT_FINAL_PAIR"
+  },
+  "independent_review": "NO_IN_SCOPE_CORRECTNESS_MUST_FIX_NOTEBOOK_CUSTODY_REFERENCE_BOUND_IN_SYNTHESIS",
+  "commands_seconds": 15.108294103294611,
+  "cleanup_seconds": 1.6736358739435673,
+  "peak_rss_bytes": 74305536,
+  "retained_bytes_at_cleanup": 2154496,
+  "phase_retained_bytes_at_cleanup": 431398912,
+  "host_cleanup": "PASS_HOST_VERIFIED_CLEANUP",
+  "phase_closed_by_this_summary": false,
+  "installed_proof": false,
+  "allocation_action": "NONE",
+  "ci_release_authorized": false
+}

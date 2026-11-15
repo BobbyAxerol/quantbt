@@ -1,9 +1,14 @@
 {
   "schema": "quantbt.phase_report.v1_3",
   "phase_id": "Q121-16",
-  "status": "PARTIAL_ACCEPTANCE_FIVE_ACCOUNTS_ECONOMICS_TWELVE_PRESET_RENDERS_SCOPED_ROUTE_BINDING_PASS_U08_SYNTHESIS_OPEN",
+  "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
-    "phase": "Q121-16.6",
+    "phase": "Q121-16.7",
+    "last_closed_phase": "Q121-16.6",
+    "phase_16_6_closed": true,
+    "phase_16_6_disposition": "SCOPED_COMPLETE_CURRENT_CAPABILITY_WITH_RETAINED_PROFILE_LIMITS",
+    "phase_16_6_report": "docs/upgrades/q121-16/PHASE_16_6_ACCEPTANCE_REPORT.md",
+    "phase_16_6_evidence_index": "docs/upgrades/q121-16/phase_16_6_acceptance.json",
     "financial_report": "docs/upgrades/q121-16/JOINT_FIVE_LONG_ACCOUNT_REPORT.md",
     "economic_report": "docs/upgrades/q121-16/JOINT_SHARED_ACCOUNT_ECONOMICS_REPORT.md",
     "accepted_long_accounts": 5,
@@ -94,10 +99,20 @@
       "event_reactive_data_origin": "TARGET_ACCOUNT_COLD_PROJECTION_NOT_EVENT_EXECUTION",
       "installed_proof": false
     },
-    "remaining_16_6": [
-      "U08_BROADER_ACTUAL_ARCHIVE_CONSUMER_REVISION_DECISION_CHAIN",
-      "FINAL_SYNTHESIS_AND_EXIT_AUDIT"
-    ],
+    "remaining_16_6": [],
+    "u08_consumer_completion": {
+      "status": "PASS_BOUNDED_ACTUAL_ARCHIVE_CONSUMER_CHAIN",
+      "report": "docs/upgrades/q121-16/U08_CONSUMER_COMPLETION_REPORT.md",
+      "facts": "docs/upgrades/q121-16/u08_consumer_completion_result.json",
+      "source_passed_nodes": 52,
+      "actual_sources": 5,
+      "canonical_request_groups": 3,
+      "modeled_correction_delta_usdt": "0.20009434",
+      "observed_provider_restatement": false,
+      "financial_invocations": 0,
+      "current_installed_proof": false,
+      "host_cleanup": "PASS_HOST_VERIFIED_CLEANUP"
+    },
     "preset_route_binding": {
       "status": "PASS_SCOPED_SOURCE_BINDING",
       "report": "docs/upgrades/q121-16/PRESET_ROUTE_BINDING_REPORT.md",

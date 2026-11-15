@@ -1,0 +1,43 @@
+{
+  "schema": "quantbt.q121166.scoped_acceptance.v1",
+  "phase": "Q121-16.6",
+  "status": "SCOPED_COMPLETE_CURRENT_CAPABILITY_WITH_RETAINED_PROFILE_LIMITS",
+  "report": "docs/upgrades/q121-16/PHASE_16_6_ACCEPTANCE_REPORT.md",
+  "whole_guide_pass": false,
+  "known_unresolved_in_scope_correctness": [],
+  "requirements": {
+    "A": {"status": "PASS_SCOPED", "evidence": ["docs/upgrades/q121-16/N03_ARCHIVE_REPORT.md", "docs/upgrades/q121-16/U08_CONSUMER_COMPLETION_REPORT.md"]},
+    "B": {"status": "PASS_SCOPED", "evidence": ["docs/upgrades/q121-16/CONTROLLER_ACTUAL_CONTROLS_REPORT.md", "docs/upgrades/q121-16/JOINT_FIVE_LONG_ACCOUNT_REPORT.md", "docs/upgrades/q121-16/U08_CONSUMER_COMPLETION_REPORT.md"]},
+    "C": {"status": "PASS_SCOPED", "evidence": ["docs/upgrades/q121-16/JOINT_FOUR_PILOT_REPORT.md", "docs/upgrades/q121-16/JOINT_FIVE_LONG_ACCOUNT_REPORT.md"]},
+    "D": {"status": "PASS_SCOPED_NEGATIVE_ECONOMICS_RETAINED", "evidence": ["docs/upgrades/q121-16/JOINT_SHARED_ACCOUNT_ECONOMICS_REPORT.md"]},
+    "E": {"status": "PASS_SCOPED_NOT_INSTALLED", "evidence": ["docs/upgrades/q121-16/TWELVE_PRESET_ACCEPTANCE_MATRIX.md", "docs/upgrades/q121-16/PRESET_ROUTE_BINDING_REPORT.md", "docs/upgrades/q121-16/u08_consumer_completion_result.json"]}
+  },
+  "authoritative_results": [
+    {"path": ".maturin/q121-16-6/attempt-001/completion-controls-05/result.json", "sha256": "f32fb24b05134439a013879073b76abcd7c90fbac9a1b99797511bf6ccc3934c", "scope": "ELEVEN_ACTUAL_CONTROLS"},
+    {"path": ".maturin/q121-16-6/attempt-001/joint-pilot-runtime-03/result.json", "sha256": "72518e406c80e67119af30097d23874e6de6a498ba37912f9cf9ae1990e2146e", "scope": "FOUR_BOUNDED_PILOTS"},
+    {"path": ".maturin/q121-16-6/attempt-001/joint-long-runtime-02/result.json", "sha256": "3f9296024376a9aed4b39b2fec56ef0d8ad713a88f1a29b52bf683eb8a8f7d25", "scope": "FIVE_LONG_ACCOUNTS_NOT_ECONOMICS_BY_ITSELF"},
+    {"path": ".maturin/q121-16-6/attempt-001/joint-economics-02/result.json", "sha256": "4a32bc3c54810912d1857976e2dc8cded6cd738e0f90942865c52a504960a415", "scope": "CORRECTED_AUXILIARY_AND_REUSED_FROZEN_PRIMARY"},
+    {"path": ".maturin/q121-16-6/attempt-001/preset166-binding-source-02/result.json", "sha256": "333c52c17a4cb8f67b211ab1080ca34c139ca6d60c386a9ff55773fb92ea9944", "scope": "HISTORICAL_GENUINE_ROUTE_AND_SCOPED_CURRENT_SOURCE"},
+    {"path": ".maturin/q121-16-6/attempt-001/u08-consumer166-source-01/result.json", "sha256": "99c96774231dea13ab0fa08548d131f17ff9496202aa198d8fdb5f70f95897d0", "scope": "ACTUAL_ARCHIVE_SOFTWARE_CONSUMERS_NOT_OBSERVED_RESTATEMENT"}
+  ],
+  "visuals": {
+    "qualified_requests": 52,
+    "qualified_pages": 446,
+    "qualified_exports": 944,
+    "distinct_presets": 12,
+    "all_export_hashes_rechecked": true,
+    "original_failure_and_figure_debits_retained": true,
+    "every_endpoint_instance_qualified": false,
+    "installed_proof": false
+  },
+  "scientific_disposition": "KEEP_BASELINE_NO_MATERIAL_GAIN_WITHIN_TESTED_SCOPE",
+  "negative_economics_is_not_software_failure": true,
+  "actual_correction_is_modeled_not_observed_provider_restatement": true,
+  "strict_observed_fidelity_and_venue_calibration": "EXISTING_ACCEPTED_BLOCKED_LIMITS_RETAINED",
+  "latest_host_cleanup": "PASS_HOST_VERIFIED_CLEANUP",
+  "phase_retained_bytes_at_last_cleanup": 431398912,
+  "prospective_consolidated_phase_cap_bytes": 536870912,
+  "remaining_phases": ["Q121-16.7", "Q121-16.8"],
+  "goal_complete": false,
+  "ci_release_publication_authorized": false
+}

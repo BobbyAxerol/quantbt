@@ -44216,7 +44216,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
 | [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | CLOSED_BOUNDED_CURRENT_CAPABILITY_WITH_OWNER_ACCEPTED_LIMITS / NOT_FULL_GUIDE_PASS / 16.6_AND_16.8_DEPENDENCIES_RETAINED |
 | [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | PACKET_A_V2_SCOPED_COMPLETE / FIDELITY_LIMITS_BLOCKED / NOT_FULL_GUIDE_PASS |
-| [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | FIVE_LONG_ACCOUNTS_ECONOMICS_12_PRESET_RENDERS_SCOPED_ROUTE_BINDING_PASS / U08_SYNTHESIS_OPEN |
+| [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | SCOPED_COMPLETE_CURRENT_CAPABILITY_WITH_RETAINED_PROFILE_LIMITS / FINAL_ARTIFACTS_AND_PERFORMANCE_DOWNSTREAM |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | TIMING_MEASUREMENTS_TA_AND_PEXEC_COMPLETE / TELEMETRY_CARRY_AND_PERFORMANCE_PARTIAL |
 | [Q121-16.8](#q121-16-8) |16-W01..W06 | Final-source artifacts, applicable coverage, separately authorized remote gate and handoff | EARLIER_EXACT_ARTIFACTS_AND_INSTALLED_ROSTERS_PASS / PACKET_B_FINAL_SOURCE_AND_REMOTE_HELD |
 
@@ -49157,7 +49157,23 @@ full scope, oldFAIL/INCONCLUSIVE/evidence and actual financial requirements;
 CI/release/publication remain separate. Existing status below is the entry
 snapshot until new source/runtime/financial/visual evidence supersedes it.
 
-**Status:** PARTIAL_ELEVEN_CONTROLS_FOUR_PILOTS_FIVE_LONG_ACCOUNTS_ECONOMICS_TWELVE_PRESET_RENDERS_AND_SCOPED_ROUTE_BINDING_PASS_U08_SYNTHESIS_OPEN.
+**Status:** SCOPED_COMPLETE_CURRENT_CAPABILITY_WITH_RETAINED_PROFILE_LIMITS.
+**Final acceptance / 2026-11-15UTC:**
+[five-row requirement synthesis](../docs/upgrades/q121-16/PHASE_16_6_ACCEPTANCE_REPORT.md)
+and[evidence index](../docs/upgrades/q121-16/phase_16_6_acceptance.json) closeA--E:
+11actualcontrols,coordinator/4pilots/5unique730Daccounts,registerednegative
+economics,52requests/446pages/944exports across12presets,scopedgenuine-route
+binding andU08actualarchiveconsumer chain.52freshU08source nodes/fivesources/
+threecanonicalrequests/rights-revision-cache/parity/architecture/hostcleanupPASS;
+modeledcorrection0.20009434USDT,prefix46snapshots equal,oldnotebookreceipt/helper
+hashes bound.0newfinance/native/optimizer/Figures/build forU08. Latestphase
+retained431398912B/512MiB;free9833607168B,allFAIL/evidence/data/source/artifacts
+preserved. Existingobserved-fidelity/attribution/invalid-event/retrospective
+limits remain,notfull-guide/installed/currentgenuine-event-rerenderPASS.
+Allsixindexedresult hashes and944export hashes rechecked.16.7actualwork/
+performance/currentCarry/soak then16.8final-source/artifacts/installed/coverage
+remainmandatory underexistingownercontinuation;noCI/release/publication.
+Historicaljournalsbelow retain their then-currentpending status,notnewdebt.
 Latest[scoped genuine-route/currentsource binding](../docs/upgrades/q121-16/PRESET_ROUTE_BINDING_REPORT.md):
 48distinctcurrentpurePASS(35verifiedreuse+13successor,6requalified),actualV5
 fourroute/hash/AST/dependency proof,architecture/hostcleanupPASS. Original
@@ -49946,6 +49962,15 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
+
+**Owner continuation / 2026-11-15UTC:**16.6scoped acceptance is complete.
+Proceed under the[existing full completion contract](../docs/upgrades/q121-16/COMPLETION_EXECUTION_CONTRACT.md),
+without newremote authority. Read-only[actual-work producer inventory](../docs/upgrades/q121-16/PERFORMANCE_ACTUAL_WORK_WIRING_INVENTORY.md)
+maps the missing physical owners,observer/deployment bypasses and counter units;
+it is not production instrumentation or a new measured speedup. Source-only
+implementation and helper-diagnostic admissions must be registered before work;
+current fixed pilots precede any new fullCarry runtime forecast. Do not rerun
+P-TA/P-EXEC,alter128attempts/28origins/RidgeV1,or rewrite oldINCONCLUSIVE.
 
 **Status:** PARTIAL_N04_QUALIFICATION;17public cells/fourAPF cells measured,
 6/34comparisonPASS and28INCONCLUSIVE, with Mode1/B0 latency regression retained.
