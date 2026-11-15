@@ -1,7 +1,7 @@
 {
   "schema": "quantbt.phase_report.v1_3",
   "phase_id": "Q121-16",
-  "status": "PARTIAL_ACCEPTANCE_FIVE_ACCOUNTS_ECONOMICS_TWELVE_PRESET_RENDERS_PASS_BINDING_U08_SYNTHESIS_OPEN",
+  "status": "PARTIAL_ACCEPTANCE_FIVE_ACCOUNTS_ECONOMICS_TWELVE_PRESET_RENDERS_SCOPED_ROUTE_BINDING_PASS_U08_SYNTHESIS_OPEN",
   "completion_current": {
     "phase": "Q121-16.6",
     "financial_report": "docs/upgrades/q121-16/JOINT_FIVE_LONG_ACCOUNT_REPORT.md",
@@ -95,10 +95,22 @@
       "installed_proof": false
     },
     "remaining_16_6": [
-      "GENUINE_HISTORICAL_ROUTE_CURRENT_DISPATCH_DEPENDENCY_BINDING",
       "U08_BROADER_ACTUAL_ARCHIVE_CONSUMER_REVISION_DECISION_CHAIN",
       "FINAL_SYNTHESIS_AND_EXIT_AUDIT"
     ],
+    "preset_route_binding": {
+      "status": "PASS_SCOPED_SOURCE_BINDING",
+      "report": "docs/upgrades/q121-16/PRESET_ROUTE_BINDING_REPORT.md",
+      "distinct_valid_nodes": 48,
+      "verified_reused_nodes": 35,
+      "successor_passed_nodes": 13,
+      "requalified_impacted_nodes": 6,
+      "genuine_historical_routes": 4,
+      "original_binding_failure_retained": true,
+      "current_genuine_event_rerender": false,
+      "installed_proof": false,
+      "financial_invocations": 0
+    },
     "public_result_codec_source": {
       "status": "80_PURE_NODES_ARCHITECTURE_AND_HOST_CLEANUP_PASS",
       "report": "docs/upgrades/q121-16/DOMAIN_RESULT_CODEC_SOURCE_REPORT.md",

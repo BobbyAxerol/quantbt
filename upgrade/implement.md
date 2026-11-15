@@ -44216,7 +44216,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
 | [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | CLOSED_BOUNDED_CURRENT_CAPABILITY_WITH_OWNER_ACCEPTED_LIMITS / NOT_FULL_GUIDE_PASS / 16.6_AND_16.8_DEPENDENCIES_RETAINED |
 | [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | PACKET_A_V2_SCOPED_COMPLETE / FIDELITY_LIMITS_BLOCKED / NOT_FULL_GUIDE_PASS |
-| [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | FIVE_LONG_ACCOUNTS_ECONOMICS_AND_12_PRESET_RENDERS_PASS / ROUTE_BINDING_U08_SYNTHESIS_OPEN |
+| [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | FIVE_LONG_ACCOUNTS_ECONOMICS_12_PRESET_RENDERS_SCOPED_ROUTE_BINDING_PASS / U08_SYNTHESIS_OPEN |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | TIMING_MEASUREMENTS_TA_AND_PEXEC_COMPLETE / TELEMETRY_CARRY_AND_PERFORMANCE_PARTIAL |
 | [Q121-16.8](#q121-16-8) |16-W01..W06 | Final-source artifacts, applicable coverage, separately authorized remote gate and handoff | EARLIER_EXACT_ARTIFACTS_AND_INSTALLED_ROSTERS_PASS / PACKET_B_FINAL_SOURCE_AND_REMOTE_HELD |
 
@@ -49157,7 +49157,16 @@ full scope, oldFAIL/INCONCLUSIVE/evidence and actual financial requirements;
 CI/release/publication remain separate. Existing status below is the entry
 snapshot until new source/runtime/financial/visual evidence supersedes it.
 
-**Status:** PARTIAL_ELEVEN_CONTROLS_FOUR_PILOTS_FIVE_LONG_ACCOUNTS_ECONOMICS_AND_TWELVE_PRESET_RENDERS_PASS_BINDING_U08_SYNTHESIS_OPEN.
+**Status:** PARTIAL_ELEVEN_CONTROLS_FOUR_PILOTS_FIVE_LONG_ACCOUNTS_ECONOMICS_TWELVE_PRESET_RENDERS_AND_SCOPED_ROUTE_BINDING_PASS_U08_SYNTHESIS_OPEN.
+Latest[scoped genuine-route/currentsource binding](../docs/upgrades/q121-16/PRESET_ROUTE_BINDING_REPORT.md):
+48distinctcurrentpurePASS(35verifiedreuse+13successor,6requalified),actualV5
+fourroute/hash/AST/dependency proof,architecture/hostcleanupPASS. Original
+test-runner phaseextension bindingFAIL kept; exact3changeASTsuccessor,nowaiver.
+22.900407912command/cleanupseconds,phase429240320B/512MiB. Noaccount/native/
+Figures/build/optimizer. Doesnotclaimcurrentgenuine-event rerender orinstalled
+qualification. RemainingU08broader actualarchiveconsumer/revision/decisionchain
+is registered in[its cold completion admission](../docs/upgrades/q121-16/U08_CONSUMER_COMPLETION_ADMISSION.md),
+then16.6synthesis;16.7/16.8stillmandatory. No phase/releasePASS inferred.
 Latest[four remaining actual preset renders](../docs/upgrades/q121-16/PRESET_RENDER_COMPLETION_REPORT.md):
 16requests/76pages/168exportsPASS,allFigurescomplete/43source nodes/architecture/
 hostcleanupPASS. Acceptedtotal52requests/446pages/944exports nowcovers12names,

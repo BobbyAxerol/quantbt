@@ -25,7 +25,7 @@ receipts, not planned pages or all historical Figure attempts.
 Historical V5 includes genuine pct-equity, generic callback, command-tape and
 numeric-reactive public route artists. Current event/reactive projection is
 not their financial execution proof. The
-[scoped source binding](PRESET_ROUTE_BINDING_REGISTRATION.md) must authenticate
+[scoped source binding](PRESET_ROUTE_BINDING_REPORT.md) authenticates
 their exact original receipts and current dispatch/dependency deltas; it does
 not claim those original figures were rerendered or geometry-checked now.
 
@@ -43,6 +43,6 @@ fields stay explicitly unavailable; no ledger is invented to populate a tile.
 - [Target/event/reactive/replay](PRESET_RENDER_COMPLETION_REPORT.md): 16 / 76 / 168.
 
 Earlier FAIL/interruption/diagnostic/synthetic Figure counts are retained in
-those reports, not added to qualified pages. Source binding, U08 broader APF
+those reports, not added to qualified pages. U08 broader APF
 consumer/revision chain and final 16.6 synthesis remain open.16.7 performance/
 Carry/resource and16.8 artifacts/handoff still follow; no CI/release approval.

@@ -1,6 +1,6 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
-15 November 2026, UTC. **PARTIAL_ACCEPTANCE / 16.5_SCOPED_COMPLETE / 16.6_FIVE_LONG_ACCOUNTS_ECONOMICS_AND_TWELVE_PRESET_RENDERS_PASS_BINDING_U08_AND_SYNTHESIS_OPEN**.
+15 November 2026, UTC. **PARTIAL_ACCEPTANCE / 16.5_SCOPED_COMPLETE / 16.6_FIVE_LONG_ACCOUNTS_ECONOMICS_TWELVE_PRESET_RENDERS_AND_SCOPED_ROUTE_BINDING_PASS_U08_AND_SYNTHESIS_OPEN**.
 This is the current-status reconciliation under existing Q121-16.5--16.8 and
 N01--N05, not a new phase, execution grant or replacement receipt. The unified
 [plan](../../../upgrade/implement.md#q121-night-package) remains authoritative.
@@ -75,8 +75,15 @@ not every endpoint/result instance. Target/event/reactive remain target-account
 coldprojections, replay an actual shared-native coldwrapper.0finance/native/
 optimizer/build. See the[12-row evidence matrix](TWELVE_PRESET_ACCEPTANCE_MATRIX.md).
 
-Still required in16.6: genuine historical route/current dispatch binding, the
-carried U08 broader actual-archive APF consumer/revision/decision chain and final
+Latest[scoped original-route/currentsource binding](PRESET_ROUTE_BINDING_REPORT.md):
+48distinct current purePASS(35verifiedreuse/13successor,including6requalified),
+actual V5four-route authentication/preciseASTdeltas/architecture/hostcleanupPASS.
+Missed test-runner phase16extension causedone retainedbindingFAIL, now exactly
+qualified without source waiver orfinance. Currentgenuine-event rerender and
+installedproof are not inferred from coldprojections.
+
+Still required in16.6: the carried U08 broader actual-archive APF
+consumer/revision/decision chain and final
 synthesis. These are not missing long accounts or a reason to rerun them. Then
 16.7actual-work/performance/Carry and16.8final qualification.
 No phase-wide, installed-result-instance, CI or release PASS is implied.
