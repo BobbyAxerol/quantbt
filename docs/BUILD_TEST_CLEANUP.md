@@ -1,5 +1,16 @@
 # Build And Test Cleanup
 
+Latest Q121-16.7[target transport](upgrades/q121-16/LEGACY_TARGET_TRANSPORT_REPORT.md):
+46pure+74offline FFI units/architecture/two hostcleanupsPASS; compile-success/
+parserFAIL retained, same authenticated binary executes once. Host163/173PIDs,
+3485/3561protected files. Original551Cargo+34synthetic files/two internal links
+then one successor synthetic file removed without following. Observedfree
++243834880B/+20480B; finalfree9317253120B/6124831inodes, combinedretained
+13205504B/32MiB, emptyparents8192B at receipt. Commands114.559987753s including
+87.257742109s FAIL; cleanup2.471322346s/2.184411787s; peakRSS816402432B/scratch
+264069120B.3366original/3491successor pins verified. All binary/source/evidence/
+data/env/offline cache kept;0wheel/Pythonfinance/optimizer/benchmark/CI/release.
+
 Latest Q121-16.7[direct/shared target native owners](upgrades/q121-16/LEGACY_TARGET_OWNER_REPORT.md):
 13pure+620offline Rust unit tests/architecture/named-log verification/hostcleanup
 PASS,0Python finance/optimizer/wheel/benchmark. Host164PIDs/2054protected files;

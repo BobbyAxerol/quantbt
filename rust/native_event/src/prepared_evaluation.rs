@@ -16,9 +16,14 @@ use numpy::PyArray1;
 use pyo3::prelude::*;
 use pyo3::types::{PyAny, PyDict, PyTuple};
 
+use quantbt_domain::execution_work::{ExecutionWorkProbeV1, ExecutionWorkRouteV1};
 use quantbt_engine::NativeScoreOutputV1;
 use quantbt_execution as execution;
 
+use super::execution_work_capture::{
+    CaptureCall, NativeActualWorkBatchCore, NativeActualWorkCaptureCore, WorkCaptureTicket,
+    WorkIdentity,
+};
 use super::{
     NativeExecutionRequestCore, NativeIntrabarRequestCore, NativeSharedPortfolioTargetRequestCore,
     NativeTargetExecutionRequestCore, intrabar_hex,
@@ -102,6 +107,29 @@ struct PreparedBinding {
 }
 
 impl PreparedBinding {
+    fn work_route(&self) -> Option<ExecutionWorkRouteV1> {
+        match &self.request {
+            PreparedRequestCore::DirectTarget(_) => Some(ExecutionWorkRouteV1::DirectTarget),
+            PreparedRequestCore::SharedPortfolio(_) => {
+                Some(ExecutionWorkRouteV1::SharedPortfolioTarget)
+            }
+            PreparedRequestCore::Execution(_) | PreparedRequestCore::Intrabar(_) => None,
+        }
+    }
+
+    fn work_identity(&self, input_ordinal: usize) -> WorkIdentity {
+        WorkIdentity {
+            input_ordinal,
+            request_fingerprint: self.request_fingerprint.clone(),
+            route: self.work_route(),
+            runtime_id: Some(self.runtime_id),
+            runtime_generation: Some(self.runtime_generation),
+            candidate_id: Some(self.candidate_id),
+            fold_id: Some(self.fold_id),
+            scenario_id: Some(self.scenario_id),
+        }
+    }
+
     fn request_reference_count(&self) -> usize {
         match &self.request {
             PreparedRequestCore::Execution(request) => Arc::strong_count(request),
@@ -155,6 +183,33 @@ impl PreparedBinding {
                     intrabar_hex(result.terminal_fingerprint),
                 )
             }
+        }
+    }
+
+    fn execute_observed(&self, probe: &mut ExecutionWorkProbeV1) -> Result<PreparedRow, String> {
+        match &self.request {
+            PreparedRequestCore::DirectTarget(request) => {
+                let result = request.execute_observed(probe)?;
+                row_from_score(
+                    self,
+                    result.output.score(),
+                    result.report_trade_count,
+                    result.request_fingerprint_hex(),
+                    result.terminal_fingerprint_hex(),
+                )
+            }
+            PreparedRequestCore::SharedPortfolio(request) => {
+                let result = request.execute_observed(probe)?;
+                let score = result.output.score();
+                row_from_score(
+                    self,
+                    score,
+                    score.event_count.max(0) as u64,
+                    result.request_fingerprint_hex(),
+                    result.terminal_fingerprint_hex(),
+                )
+            }
+            PreparedRequestCore::Execution(_) | PreparedRequestCore::Intrabar(_) => self.execute(),
         }
     }
 }
@@ -369,8 +424,10 @@ fn row_from_intrabar(
 }
 
 struct WorkerTask {
+    input_ordinal: usize,
     binding: PreparedBinding,
     response: Sender<WorkerOutcome>,
+    work_capture: Option<WorkCaptureTicket>,
 }
 
 enum WorkerMessage {
@@ -379,8 +436,17 @@ enum WorkerMessage {
 }
 
 struct WorkerOutcome {
+    input_ordinal: usize,
     row: PreparedRow,
     error: Option<String>,
+}
+
+struct ActiveBatchGuard<'a>(&'a AtomicBool);
+
+impl Drop for ActiveBatchGuard<'_> {
+    fn drop(&mut self) {
+        self.0.store(false, Ordering::Release);
+    }
 }
 
 struct PreparedRuntimeState {
@@ -523,40 +589,67 @@ fn worker_loop(receiver: Arc<Mutex<Receiver<WorkerMessage>>>, state: Arc<Prepare
         match message {
             WorkerMessage::Shutdown => return,
             WorkerMessage::Execute(task) => {
-                let WorkerTask { binding, response } = task;
-                let outcome = if state.canceled.load(Ordering::Acquire) {
-                    WorkerOutcome {
-                        row: PreparedRow::canceled(&binding),
-                        error: None,
-                    }
-                } else {
-                    state.native_entry_calls.fetch_add(1, Ordering::Relaxed);
-                    match panic::catch_unwind(AssertUnwindSafe(|| binding.execute())) {
-                        Ok(Ok(row)) => WorkerOutcome { row, error: None },
-                        Ok(Err(error)) => WorkerOutcome {
-                            row: PreparedRow::failed(&binding),
-                            error: Some(error),
-                        },
-                        Err(_) => {
-                            state.poisoned.store(true, Ordering::Release);
-                            WorkerOutcome {
-                                row: PreparedRow::failed(&binding),
-                                error: Some(
-                                    "InternalInvariantFailure: native prepared worker panicked"
-                                        .to_owned(),
-                                ),
-                            }
-                        }
-                    }
-                };
-                // The result owns no request state. Drop the worker's temporary
-                // Arc before waking the receiver so ownership diagnostics have
-                // a deterministic post-batch value.
-                drop(binding);
-                let _ = response.send(outcome);
+                run_worker_task(task, &state, |binding, probe| match probe {
+                    Some(probe) => binding.execute_observed(probe),
+                    None => binding.execute(),
+                });
             }
         }
     }
+}
+
+fn run_worker_task(
+    task: WorkerTask,
+    state: &PreparedRuntimeState,
+    execute: impl FnOnce(
+        &PreparedBinding,
+        Option<&mut ExecutionWorkProbeV1>,
+    ) -> Result<PreparedRow, String>,
+) {
+    let WorkerTask {
+        input_ordinal,
+        binding,
+        response,
+        work_capture,
+    } = task;
+    // Keep the original probe outside the panic boundary and row adapter.
+    let mut probe = work_capture
+        .as_ref()
+        .and_then(|_| binding.work_route().map(|_| ExecutionWorkProbeV1::new()));
+    let (row, error, capture_outcome) = if state.canceled.load(Ordering::Acquire) {
+        (PreparedRow::canceled(&binding), None, "QUEUED_CANCELED")
+    } else {
+        state.native_entry_calls.fetch_add(1, Ordering::Relaxed);
+        match panic::catch_unwind(AssertUnwindSafe(|| execute(&binding, probe.as_mut()))) {
+            Ok(Ok(row)) => (row, None, "ROW_COMPLETE"),
+            Ok(Err(error)) => (PreparedRow::failed(&binding), Some(error), "ROW_FAILED"),
+            Err(_) => {
+                state.poisoned.store(true, Ordering::Release);
+                (
+                    PreparedRow::failed(&binding),
+                    Some("InternalInvariantFailure: native prepared worker panicked".to_owned()),
+                    "ROW_PANICKED",
+                )
+            }
+        }
+    };
+    if let Some(ticket) = work_capture {
+        let (snapshot, capture_outcome) = if capture_outcome == "QUEUED_CANCELED" {
+            (None, capture_outcome)
+        } else if let Some(probe) = &probe {
+            (Some(probe.snapshot()), capture_outcome)
+        } else {
+            (None, "UNAVAILABLE_OWNER")
+        };
+        ticket.record(input_ordinal, snapshot, capture_outcome);
+    }
+    // Release request ownership before waking the parent.
+    drop(binding);
+    let _ = response.send(WorkerOutcome {
+        input_ordinal,
+        row,
+        error,
+    });
 }
 
 /// Native immutable binding for one candidate/fold/scenario request.
@@ -688,11 +781,13 @@ impl NativePreparedEvaluationRuntimeCore {
         })
     }
 
+    #[pyo3(signature = (bindings, *, work_capture=None))]
     fn execute_score(
         &self,
         py: Python<'_>,
         bindings: Vec<PyRef<'_, NativePreparedEvaluationBindingCore>>,
-    ) -> PyResult<NativePreparedEvaluationMatrixCore> {
+        work_capture: Option<PyRef<'_, NativeActualWorkCaptureCore>>,
+    ) -> PyResult<Py<NativePreparedEvaluationMatrixCore>> {
         self.inner
             .ensure_open()
             .map_err(pyo3::exceptions::PyRuntimeError::new_err)?;
@@ -708,26 +803,50 @@ impl NativePreparedEvaluationRuntimeCore {
                 self.inner.max_metric_rows
             )));
         }
+        let capture_call: Option<CaptureCall> = work_capture
+            .as_ref()
+            .map(|capture| {
+                capture.begin(
+                    bindings
+                        .iter()
+                        .enumerate()
+                        .map(|(ordinal, binding)| binding.inner.work_identity(ordinal))
+                        .collect(),
+                )
+            })
+            .transpose()
+            .map_err(pyo3::exceptions::PyValueError::new_err)?;
         if self
             .inner
             .active
             .compare_exchange(false, true, Ordering::AcqRel, Ordering::Acquire)
             .is_err()
         {
+            if let Some(call) = capture_call {
+                let _ = call.finish(false);
+            }
             return Err(pyo3::exceptions::PyRuntimeError::new_err(
                 "prepared evaluation runtime already has an active batch",
             ));
         }
+        let _active = ActiveBatchGuard(&self.inner.active);
         let prepared = bindings
             .iter()
             .map(|binding| binding.inner.clone())
             .collect::<Vec<_>>();
         let runtime = self.inner.clone();
-        let matrix = py.detach(move || execute_batch(runtime, prepared));
-        self.inner.active.store(false, Ordering::Release);
-        matrix
-            .map(|inner| NativePreparedEvaluationMatrixCore { inner })
-            .map_err(pyo3::exceptions::PyRuntimeError::new_err)
+        let ticket = capture_call.as_ref().map(CaptureCall::ticket);
+        match py.detach(move || execute_batch(runtime, prepared, ticket)) {
+            Ok(inner) => {
+                allocate_prepared_matrix(py, inner, capture_call, |py, value| Py::new(py, value))
+            }
+            Err(error) => {
+                if let Some(call) = capture_call {
+                    let _ = call.finish(false);
+                }
+                Err(pyo3::exceptions::PyRuntimeError::new_err(error))
+            }
+        }
     }
 
     fn cancel(&self) {
@@ -880,7 +999,8 @@ fn request_from_python(
 
 fn execute_batch(
     runtime: Arc<PreparedRuntimeState>,
-    mut bindings: Vec<PreparedBinding>,
+    bindings: Vec<PreparedBinding>,
+    work_capture: Option<WorkCaptureTicket>,
 ) -> Result<PreparedEvaluationMatrix, String> {
     let generation = runtime.generation.load(Ordering::Acquire);
     for binding in &bindings {
@@ -893,7 +1013,8 @@ fn execute_batch(
             );
         }
     }
-    bindings.sort_by_key(|binding| {
+    let mut bindings = bindings.into_iter().enumerate().collect::<Vec<_>>();
+    bindings.sort_by_key(|(_, binding)| {
         (
             Reverse(binding.estimated_cost),
             binding.candidate_id,
@@ -909,24 +1030,19 @@ fn execute_batch(
         .ok_or_else(|| "prepared evaluation runtime is closed".to_owned())?;
     let row_count = bindings.len();
     let (response_sender, response_receiver) = mpsc::channel::<WorkerOutcome>();
-    for binding in bindings {
+    for (input_ordinal, binding) in bindings {
         sender
             .send(WorkerMessage::Execute(WorkerTask {
+                input_ordinal,
                 binding,
                 response: response_sender.clone(),
+                work_capture: work_capture.clone(),
             }))
             .map_err(|_| "prepared evaluation worker pool is unavailable".to_owned())?;
     }
     drop(response_sender);
     runtime.score_batches.fetch_add(1, Ordering::Relaxed);
-    let mut outcomes = Vec::with_capacity(row_count);
-    for _ in 0..row_count {
-        outcomes.push(
-            response_receiver.recv().map_err(|_| {
-                "prepared evaluation worker exited before returning a row".to_owned()
-            })?,
-        );
-    }
+    let mut outcomes = receive_outcomes(&response_receiver, row_count, work_capture.as_ref())?;
     if runtime.poisoned.swap(false, Ordering::AcqRel)
         && let Err(error) = runtime.recover_workers()
     {
@@ -944,7 +1060,7 @@ fn execute_batch(
     });
     let mut errors = Vec::new();
     let mut rows = Vec::with_capacity(outcomes.len());
-    for mut outcome in outcomes {
+    for (output_ordinal, mut outcome) in outcomes.into_iter().enumerate() {
         if outcome.row.status == STATUS_FAILED {
             runtime.failed_rows.fetch_add(1, Ordering::Relaxed);
             if errors.len() < runtime.max_error_rows {
@@ -955,14 +1071,65 @@ fn execute_batch(
                 }));
             }
         }
+        if let Some(ticket) = &work_capture {
+            ticket.map_output(outcome.input_ordinal, output_ordinal);
+        }
         rows.push(outcome.row);
     }
-    Ok(PreparedEvaluationMatrix { rows, errors })
+    Ok(PreparedEvaluationMatrix {
+        rows,
+        errors,
+        actual_work: None,
+    })
+}
+
+fn receive_outcomes(
+    receiver: &Receiver<WorkerOutcome>,
+    row_count: usize,
+    work_capture: Option<&WorkCaptureTicket>,
+) -> Result<Vec<WorkerOutcome>, String> {
+    let mut outcomes = Vec::with_capacity(row_count);
+    for _ in 0..row_count {
+        let outcome = receiver
+            .recv()
+            .map_err(|_| "prepared evaluation worker exited before returning a row".to_owned())?;
+        if let Some(ticket) = work_capture {
+            ticket.received(outcome.input_ordinal);
+        }
+        outcomes.push(outcome);
+    }
+    Ok(outcomes)
 }
 
 struct PreparedEvaluationMatrix {
     rows: Vec<PreparedRow>,
     errors: Vec<String>,
+    actual_work: Option<NativeActualWorkBatchCore>,
+}
+
+fn allocate_prepared_matrix<'py>(
+    py: Python<'py>,
+    inner: PreparedEvaluationMatrix,
+    capture: Option<CaptureCall>,
+    allocate: impl FnOnce(
+        Python<'py>,
+        NativePreparedEvaluationMatrixCore,
+    ) -> PyResult<Py<NativePreparedEvaluationMatrixCore>>,
+) -> PyResult<Py<NativePreparedEvaluationMatrixCore>> {
+    match allocate(py, NativePreparedEvaluationMatrixCore { inner }) {
+        Ok(matrix) => {
+            if let Some(call) = capture {
+                matrix.borrow_mut(py).inner.actual_work = Some(call.finish(true));
+            }
+            Ok(matrix)
+        }
+        Err(error) => {
+            if let Some(call) = capture {
+                let _ = call.finish(false);
+            }
+            Err(error)
+        }
+    }
 }
 
 /// Typed scalar SoA output from a complete prepared evaluation batch.
@@ -973,6 +1140,10 @@ pub(crate) struct NativePreparedEvaluationMatrixCore {
 
 #[pymethods]
 impl NativePreparedEvaluationMatrixCore {
+    fn actual_work_v1(&self) -> Option<NativeActualWorkBatchCore> {
+        self.inner.actual_work.clone()
+    }
+
     #[getter]
     fn rows(&self) -> usize {
         self.inner.rows.len()
@@ -1264,6 +1435,10 @@ impl NativePreparedEvaluationMatrixCore {
         self.inner.errors.clone()
     }
 }
+
+#[cfg(test)]
+#[path = "prepared_work_tests.rs"]
+mod work_tests;
 
 #[cfg(test)]
 mod tests {

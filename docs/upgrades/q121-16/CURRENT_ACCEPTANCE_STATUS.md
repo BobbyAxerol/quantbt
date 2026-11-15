@@ -20,6 +20,15 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+[Direct/prepared target transport](LEGACY_TARGET_TRANSPORT_REPORT.md):46pure+
+74offline FFI unit tests(53named new witnesses included)/architecture/hostcleanup
+PASS. Fresh bounded capture, stable input/output mapping, received-prefix masks,
+native/adapter error custody and allocation-safe freeze are implemented. Exact
+ten-column score/metric bodies unchanged. Initial compile-success/parserFAIL
+retained; strict locked-package recovery uses the same binary once,0rebuilds.
+No exact wheel/Python bridge consumption/public-route/remaining-owner qualification
+from these Rust/source witnesses. Full Carry/Mode1matched/soak/16.8remain open.
+
 [Direct/shared target native owners](LEGACY_TARGET_OWNER_REPORT.md):13pure+
 620offline Rust unit tests(38new named witnesses included)/architecture/log
 authentication/hostcleanupPASS. Fresh invocation-owned start/bar/command/live

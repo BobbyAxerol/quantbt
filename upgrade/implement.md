@@ -49965,6 +49965,33 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Target transport source/offline-FFI result /2026-11-15UTC:**
+[report](../docs/upgrades/q121-16/LEGACY_TARGET_TRANSPORT_REPORT.md)/
+[index](../docs/upgrades/q121-16/legacy_target_transport_result.json):46pure+
+74Rust FFI unitPASS(53new named witnesses included)/architecture/two hostcleanups.
+Fresh bounded capture/input-output mapping/received-prefix privacy/error and
+allocation-safe freeze qualified, ten-column metric bodies unchanged. Original
+compile-success/parserFAIL retained; same binary runs once after strict recovery,
+0rebuilds/wheel/Pythonfinance/optimizer/benchmark. Native/public bridge consumption,
+other owners/fullCarry/Mode1matched/soak/16.8remain, not wholephase promotion.
+
+**Target transport Cargo-verbose successor /2026-11-15UTC:**
+[bounded recovery](../docs/upgrades/q121-16/LEGACY_TARGET_TRANSPORT_SUCCESSOR.md)
+retains32pure/architecturePASS and compile-success/parserFAIL before any Rust
+unit. Preserve exact test binary, clean original inactive scratch, then qualify
+strict locked-package verbose parsing/custody before executing the retained
+binary once;0rebuilds or old-unit reruns. Keep original costs/caps/deadline and
+all FAILs. No wheel/Python finance/optimizer/benchmark/CI/release orphasePASS.
+
+**Legacy target transport source/offline-FFI admission /2026-11-15UTC:**
+[contract](../docs/upgrades/q121-16/LEGACY_TARGET_TRANSPORT_ADMISSION.md) freezes
+fresh bounded capture, direct/prepared received-prefix ownership and frozen
+error/terminal snapshots; identical/sorted bindings keep physical ordinals.
+Default score columns/accounting unchanged, unsupported owners unavailable.
+Source/negative/offline-FFI gates and hostcleanup precede any wheel/public proof;
+0Python finance/optimizer/build/benchmark/network/CI/release. Other16.7/16.8
+requirements remain mandatory; no stale binary or all-route telemetry claim.
+
 **Legacy target native-owner source/Rust result /2026-11-15UTC:**
 [report](../docs/upgrades/q121-16/LEGACY_TARGET_OWNER_REPORT.md)/
 [index](../docs/upgrades/q121-16/legacy_target_owner_result.json):13pure+

@@ -9,6 +9,7 @@ use std::sync::Arc;
 mod feedback_session;
 mod feedback_financial;
 mod prepared_evaluation;
+mod execution_work_capture;
 #[cfg(feature = "qms-numeric-candidate")]
 mod qms_numeric;
 mod reactive_hot_loop;
@@ -5796,22 +5797,50 @@ impl NativeTargetExecutionRequestCore {
 
     /// One detached Rust pass with no generic command tape, per-bar Python
     /// callback, or Python-side accounting replay.
-    fn execute_typed(&self, py: Python<'_>) -> PyResult<Py<PyAny>> {
+    #[pyo3(signature = (*, work_capture=None))]
+    fn execute_typed(
+        &self,
+        py: Python<'_>,
+        work_capture: Option<PyRef<'_, execution_work_capture::NativeActualWorkCaptureCore>>,
+    ) -> PyResult<Py<PyAny>> {
         let request = self.inner.clone();
-        let result = py
-            .detach(move || request.execute())
-            .map_err(pyo3::exceptions::PyValueError::new_err)?;
-        direct_target_typed_output(py, result)
+        execution_work_capture::run_direct(
+            py,
+            work_capture.as_deref(),
+            || execution_work_capture::WorkIdentity::direct(
+                self.inner.fingerprint_hex(),
+                quantbt_domain::execution_work::ExecutionWorkRouteV1::DirectTarget,
+            ),
+            move |probe| match probe {
+                Some(probe) => request.execute_observed(probe),
+                None => request.execute(),
+            },
+            |result| direct_target_typed_output(py, result),
+        )
     }
 
     /// Explicit cold-path dictionary adaptation after the authoritative direct
     /// target pass. The adapter never reconstructs fills or reruns execution.
-    fn execute(&self, py: Python<'_>) -> PyResult<Py<PyDict>> {
+    #[pyo3(signature = (*, work_capture=None))]
+    fn execute(
+        &self,
+        py: Python<'_>,
+        work_capture: Option<PyRef<'_, execution_work_capture::NativeActualWorkCaptureCore>>,
+    ) -> PyResult<Py<PyDict>> {
         let request = self.inner.clone();
-        let result = py
-            .detach(move || request.execute())
-            .map_err(pyo3::exceptions::PyValueError::new_err)?;
-        direct_target_output_payload(py, result)
+        execution_work_capture::run_direct(
+            py,
+            work_capture.as_deref(),
+            || execution_work_capture::WorkIdentity::direct(
+                self.inner.fingerprint_hex(),
+                quantbt_domain::execution_work::ExecutionWorkRouteV1::DirectTarget,
+            ),
+            move |probe| match probe {
+                Some(probe) => request.execute_observed(probe),
+                None => request.execute(),
+            },
+            |result| direct_target_output_payload(py, result),
+        )
     }
 }
 
@@ -5998,12 +6027,26 @@ impl NativeSharedPortfolioTargetRequestCore {
 
     /// One detached Rust pass over a shared account.  The dictionary is a
     /// cold-path SoA adapter; it never replays target execution in Python.
-    fn execute(&self, py: Python<'_>) -> PyResult<Py<PyDict>> {
+    #[pyo3(signature = (*, work_capture=None))]
+    fn execute(
+        &self,
+        py: Python<'_>,
+        work_capture: Option<PyRef<'_, execution_work_capture::NativeActualWorkCaptureCore>>,
+    ) -> PyResult<Py<PyDict>> {
         let request = self.inner.clone();
-        let result = py
-            .detach(move || request.execute())
-            .map_err(pyo3::exceptions::PyValueError::new_err)?;
-        shared_portfolio_target_output_payload(py, result)
+        execution_work_capture::run_direct(
+            py,
+            work_capture.as_deref(),
+            || execution_work_capture::WorkIdentity::direct(
+                self.inner.fingerprint_hex(),
+                quantbt_domain::execution_work::ExecutionWorkRouteV1::SharedPortfolioTarget,
+            ),
+            move |probe| match probe {
+                Some(probe) => request.execute_observed(probe),
+                None => request.execute(),
+            },
+            |result| shared_portfolio_target_output_payload(py, result),
+        )
     }
 }
 
@@ -9822,6 +9865,7 @@ fn _quantbt_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(financial_transport::q121_boundary_descriptor, module)?)?;
     module.add_class::<financial_output::FinancialReplayOutputCore>()?;
     module.add_class::<financial_work::FinancialActualWorkCore>()?;
+    execution_work_capture::register(module)?;
     module.add("FINANCIAL_ACTUAL_WORK_SCHEMA_VERSION", 1_u32)?;
     module.add_class::<financial_observations::FinancialObservationOutputCore>()?;
     module.add("FINANCIAL_OBSERVATION_SCHEMA_VERSION", 1_u32)?;
