@@ -231,6 +231,11 @@ def build_tradable_matrix(closes, idx, symbols, market_closes, *, max_stale_bars
         raw.index = pd.DatetimeIndex(raw.index)
         raw.index = raw.index.tz_localize("UTC") if raw.index.tz is None else raw.index.tz_convert("UTC")
         observed = raw[~raw.index.duplicated(keep="first")].reindex(idx).to_numpy(dtype=float)
+        # Array subclasses and irregular shapes retain the scalar behavior.
+        if (max_stale == 0 and type(out) is np.ndarray and out.ndim == 2
+                and out.shape[0] == len(idx) and j < out.shape[1]):
+            out[:, j] &= np.isfinite(observed) & (observed > 0.0)
+            continue
         stale = max_stale + 1
         for i in range(len(idx)):
             stale = 0 if np.isfinite(observed[i]) and observed[i] > 0.0 else stale + 1

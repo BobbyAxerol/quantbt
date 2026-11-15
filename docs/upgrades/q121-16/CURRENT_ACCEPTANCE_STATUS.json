@@ -4,6 +4,33 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "phase_16_7_zero_stale_tradability": {
+      "report": "docs/upgrades/q121-16/TRADABILITY_FAST_PATH_REPORT.md",
+      "evidence_index": "docs/upgrades/q121-16/tradability_fast_path_result.json",
+      "status": "PASS_SOURCE_ORACLE_AND_HELPER_PARITY_NOT_WHOLE_WFO_GATE",
+      "current_cold_tests": 132,
+      "helper_cells": 6,
+      "new_accounts": 0,
+      "optimizer_proposals": 0,
+      "native_source_changed": false,
+      "architecture": "PASS",
+      "host_cleanup": "PASS",
+      "mode1_matched_regression_closed": false,
+      "affected_final_core_artifact_proof": "REQUIRES_16_8"
+    },
+    "phase_16_7_mode1_fixed_profiles": {
+      "report": "docs/upgrades/q121-16/MODE1_SCORER_PROFILE_REPORT.md",
+      "evidence_index": "docs/upgrades/q121-16/mode1_scorer_profile_result.json",
+      "status": "PASS_FIXED_REQUEST_PROFILES_NOT_FULL_WFO_REPLAY",
+      "current_cold_tests": 27,
+      "new_accounts": 6,
+      "exact_economic_pairs": 3,
+      "optimizer_proposals": 0,
+      "architecture": "PASS",
+      "host_cleanup": "PASS",
+      "matched_latency_gate_closed": false,
+      "historical_B2_source_identity": false
+    },
     "phase_16_7_current_carry_fixed_pilot": {
       "report": "docs/upgrades/q121-16/CARRY_CURRENT_PILOT_REPORT.md",
       "evidence_index": "docs/upgrades/q121-16/carry_current_pilot_result.json",

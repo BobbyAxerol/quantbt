@@ -49965,6 +49965,24 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Zero-stale tradability result /2026-11-15UTC:**
+[report](../docs/upgrades/q121-16/TRADABILITY_FAST_PATH_REPORT.md) and
+[index](../docs/upgrades/q121-16/tradability_fast_path_result.json):132current
+pure nodes/six exact authenticated-prepatch helper comparisons/architecture/
+hostcleanupPASS,0account/optimizer/native/build. Default aligned zero-stale
+mask is vectorized with unchanged raw/valuation/stale/ownership semantics.
+Observed helper median gains2.86--12.97x are not whole-WFO speedup or the cause
+of old Mode1regression. Final affected core consumers/performance need their
+own proofs; Mode1matched/legacy/current Carry/soak/16.8remain mandatory.
+
+**Zero-stale tradability prospective optimization /2026-11-15UTC:**
+[source/helper admission](../docs/upgrades/q121-16/TRADABILITY_FAST_PATH_ADMISSION.md)
+vectorizes only the ordinary aligned zero-stale mask, preserving valuation and
+all normalization/missing/ownership semantics; nonzero/irregular shape logic is
+unchanged. Independent pure and authenticated B0/prepatch helper parity precede
+helper measurements/architecture/host cleanup.0account/optimizer/build; no
+historical regression cause, matched speedup or final-source installed claim.
+
 **Mode1 six fixed-profile result /2026-11-15UTC:**
 [report](../docs/upgrades/q121-16/MODE1_SCORER_PROFILE_REPORT.md) and
 [index](../docs/upgrades/q121-16/mode1_scorer_profile_result.json):27current cold

@@ -20,6 +20,14 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+[Zero-stale tradability optimization](TRADABILITY_FAST_PATH_REPORT.md):132current
+pure nodes/six exact prepatch helper pairs/architecture/hostcleanupPASS,0account/
+optimizer/build. Only the ordinary zero-stale mask is vectorized; valuation,
+normalization/nonzero-stale/shape/subclass semantics stay. Observed helper
+medians improve2.86--3.32x at365rows and9.89--12.97x at4096rows; not whole-WFO
+speedup, old regression cause or final installed certificate. Affected core
+source/performance consumers require later qualification.16.7/16.8remainopen.
+
 [Mode1 fixed scorer/final profiles](MODE1_SCORER_PROFILE_REPORT.md):27current
 cold nodes/architecture/exact B0-CURRENT staging/zero-account surfaces/six
 original accounts/three exact economic pairs/two host cleanupsPASS.0optimizer/

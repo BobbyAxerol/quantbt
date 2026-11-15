@@ -1,5 +1,13 @@
 # Build And Test Cleanup
 
+Latest Q121-16.7[zero-stale mask](upgrades/q121-16/TRADABILITY_FAST_PATH_REPORT.md):
+132pure/six exact helper comparisons/architecture/hostcleanupPASS,0finance/
+optimizer/native/build.164hostPIDs/2441protected files; only an empty pytest
+root removed, observedfree0B, finalfree9427828736B, retained3284992B/16MiB,
+scratchparent4096B. PeakRSS168292352B/scratch8192B;8.328310scommands plus
+0.721911scleanup. All source/artifacts/oldaccounts/inputs/masks/samples/FAILs/
+logs/env/cache kept. Helper gain is not matched whole-WFO/16.7/16.8PASS.
+
 Latest Q121-16.7[Mode1 fixed profiles](upgrades/q121-16/MODE1_SCORER_PROFILE_REPORT.md):
 27current coldPASS/architecture/six accounts/three exact pairs/two hostcleanups
 PASS; first stagingFAIL and24oldPASS retained,0optimizer/account retries/build.
