@@ -13,6 +13,9 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from quantbt.optimization.wfo_work_lineage import generation_cursor, finish_generation
+from quantbt.optimization.work_lineage import account_scope
+
 ROOT = Path(__file__).resolve().parents[2]
 REVISION = "a" * 64
 SPEC = importlib.util.spec_from_file_location("_q12116_work_capture_wiring_cold",
@@ -68,6 +71,7 @@ def generation(strategy, *, prepared=False, validation_error=False, warmup=False
             raise ValueError("literal validation failure")
         return output
     namespace = dict(__name__="_q121_actual_work_exact_method_witness", time=time, pd=pd, hashlib=hashlib,
+        generation_cursor=generation_cursor, finish_generation=finish_generation,
         current_capture=current_capture, work_span=work_span, isolated_strategy_instance=isolated,
         _strategy_candidate_id=lambda params: "b" * 64, _config_hash=lambda *a, **k: "c" * 64,
         strategy_fingerprint=lambda value: "d" * 64, _complete_data_hash=lambda value: "e" * 64,
@@ -233,7 +237,8 @@ def financial_method(monkeypatch, *, fails=None, callback=False):
         return "literal score"
     namespace = definitions("src/quantbt/backends/financial_wfo_runtime.py",
         {"_PermittedFinancialCallbacks", "execute_financial_window"},
-        dict(__package__="quantbt.backends", current_capture=current_capture, work_span=work_span, financial_component=lambda request: request,
+        dict(__package__="quantbt.backends", current_capture=current_capture, work_span=work_span,
+             account_scope=account_scope, financial_component=lambda request: request,
              FinancialCallbackPolicy=definitions("src/quantbt/backends/_financial_callback.py", {"FinancialCallbackPolicy"}, {})["FinancialCallbackPolicy"],
              execute_financial_wfo_account=execute, score_financial_wfo=score,
              FinancialWfoResultV1=lambda *args: args, MappingProxyType=__import__("types").MappingProxyType))

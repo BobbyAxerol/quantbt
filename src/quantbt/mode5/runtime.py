@@ -74,8 +74,10 @@ class PublicMode5Runtime:
 
     def _observe_point(self, params, folds, trial_id, *, stage):
         from ..walkforward import _slice_output_to_test
+        from ..optimization.wfo_work_lineage import generation_ids
         started = perf_counter()
         tasks = []
+        work_generations = []
         for w in self.calibration.windows:
             idx = self.index[(self.index.asi8 >= w.start_ns) & (self.index.asi8 <= w.end_ns)]
             fold = replace(folds[0], train_index=idx, test_index=idx,
@@ -84,8 +86,10 @@ class PublicMode5Runtime:
             prefix = self.engine._prepared_data_through(self.data, idx[-1], strategy_copy=False)
             output = self.engine._call_strategy(prefix, params, fold)
             tasks.append((_slice_output_to_test(output, idx), idx, fold, params, stage))
+            work_generations.append(generation_ids(self.engine))
         raw = self.engine._score_strategy_outputs_with_scope(self.data, tasks, trial_id=trial_id,
-            params=params, stage=stage, adaptive_optimizer=True, study_id=0)
+            params=params, stage=stage, adaptive_optimizer=True, study_id=0,
+            work_roles=("candidate_is",) * len(tasks), work_generations=tuple(work_generations))
         observations = tuple(r["mode5_observation"] for r in raw)
         self.evaluation_seconds += perf_counter()-started
         return observations

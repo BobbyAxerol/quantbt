@@ -152,7 +152,12 @@ class FinancialWfoEndpointScorerV1:
         return row
 
     def score_batch(self, tasks):
-        return [self(**task) for task in tasks]
+        from ..optimization.work_lineage import physical_task
+        rows = []
+        for ordinal, task in enumerate(tasks):
+            with physical_task(ordinal):
+                rows.append(self(**task))
+        return rows
 
     def wfo_execution_reuse_contract(self):
         return None

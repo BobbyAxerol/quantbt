@@ -46,6 +46,7 @@ class NestedISPoolCapture(ISPoolCapture):
                 study_id, seed, candidate_records):
         from .runtime import isolated_observer_rng
         from ...walkforward import trade_frequency_penalty
+        from ..wfo_work_lineage import generation_ids
 
         outer = self.outer_fold
         if (outer.fold_id != study_id or len(folds) < engine.config.inner_min_folds
@@ -69,7 +70,8 @@ class NestedISPoolCapture(ISPoolCapture):
                 metric = engine._score_strategy_outputs_with_scope(data,
                     [(output, outer.train_index, outer, record.params, "meta full outer-IS witness")],
                     trial_id=record.trial_id, params=record.params, stage="meta_outer_is_witness",
-                    adaptive_optimizer=False, execution_seed=seed, study_id=study_id)[0]
+                    adaptive_optimizer=False, execution_seed=seed, study_id=study_id,
+                    work_roles=("candidate_is",), work_generations=(generation_ids(engine),))[0]
                 if "meta_observation" not in metric:
                     raise MetaRecordError("META_METRIC_SUPPORT_MISSING: original full outer-IS observation")
                 penalty = trade_frequency_penalty(metric["trade_count"],

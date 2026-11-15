@@ -95,12 +95,18 @@ def deployment(recipe, endpoint, frame, folds, params):
 
 
 def replay(recipe, endpoint, frame, payload, label, archive, facts, output):
+    from quantbt.optimization.work_lineage import task_scope
     config = endpoint.config.wfo_execution_config
-    score = execute_window(replace(config, report_level="score" if recipe == "carry" else "minimal"),
-        frame, payload, symbols=["ETHUSDT"])
+    retention = "score" if recipe == "carry" else "minimal"
+    with task_scope("selected_replay", labels=(("generation_contract",
+            "prebuilt_financial_window_no_strategy_dispatch_v1"), ("policy", label), ("retention", retention))):
+        score = execute_window(replace(config, report_level=retention),
+            frame, payload, symbols=["ETHUSDT"])
     retain_account(archive, label+":score", score)
-    audit = execute_window(replace(config, report_level="audit"),
-        frame, payload, symbols=["ETHUSDT"])
+    with task_scope("selected_replay", labels=(("generation_contract",
+            "prebuilt_financial_window_no_strategy_dispatch_v1"), ("policy", label), ("retention", "audit"))):
+        audit = execute_window(replace(config, report_level="audit"),
+            frame, payload, symbols=["ETHUSDT"])
     retain_account(archive, label+":audit", audit)
     save(output/(label+"-archive.json"), archive.manifest())
     parity = account_parity(score, audit)

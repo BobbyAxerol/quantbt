@@ -169,6 +169,7 @@ class PublicContinuousMode5Runtime(PublicMode5Runtime):
     def _observe_point(self, params, folds, trial_id, *, stage):
         from time import perf_counter
         from ..walkforward import _slice_output_to_test
+        from ..optimization.wfo_work_lineage import generation_ids
         started = perf_counter()
         self.scope.require_full_index(self.index)
         idx = self.scope.scored_index
@@ -180,7 +181,8 @@ class PublicContinuousMode5Runtime(PublicMode5Runtime):
         task = (_slice_output_to_test(output, idx), idx, fold, params, stage)
         with self.policy.evaluation(prefix, params, stage=stage):
             scored = self.engine._score_strategy_outputs_with_scope(self.data, [task], trial_id=trial_id,
-                params=params, stage=stage, adaptive_optimizer=True, study_id=0)
+                params=params, stage=stage, adaptive_optimizer=True, study_id=0,
+                work_roles=("candidate_is",), work_generations=(generation_ids(self.engine),))
         if len(scored) != 1:
             raise ValueError("one original scorer account required")
         row = scored[0]["mode5_continuous_observation"]
@@ -274,4 +276,3 @@ class PublicContinuousMode5Runtime(PublicMode5Runtime):
         if self.policy is not None:
             self.policy.request = self.policy._producer = self.policy._producer_execution = None
             self.policy = None
-

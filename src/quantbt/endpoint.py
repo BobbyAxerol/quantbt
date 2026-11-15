@@ -4053,7 +4053,15 @@ class QuantBTEndpoint:
 
         from .wfo_execution import EXECUTION_ROUTES, execute_window
         if target_mode in EXECUTION_ROUTES:
-            result = execute_window(self.config.wfo_execution_config, data, stitched, symbols=symbols)
+            from .optimization.work_lineage import owner, task_scope
+            labels = ()
+            if owner() is not None:
+                labels = tuple(sorted(dict(schedule=wf_config.optimization_schedule,
+                    retention=self.config.wfo_execution_config.report_level,
+                    fold_account_policy=account_policy, target_mode=target_mode).items()))
+            with task_scope("deployment", labels=labels,
+                    generation_ids=getattr(engine, "_work_deployment_generation_ids", ())):
+                result = execute_window(self.config.wfo_execution_config, data, stitched, symbols=symbols)
             if self.config.wfo_financial_provider is not None:
                 from .backends.financial_wfo_runtime import attach_financial_wfo_result
                 result = attach_financial_wfo_result(result, wf_result, scorer)

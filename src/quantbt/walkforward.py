@@ -62,6 +62,10 @@ from .optimization.config import SamplerConfig
 from .optimization.exact_is_reuse import qualifies_exact_is_shard_reuse
 from .optimization.samplers import build_sampler
 from .optimization.work_capture import current_capture, work_span
+from .optimization.wfo_work_lineage import (
+    deployment_generation, finish_generation, generation_cursor, generation_ids,
+    logical_batch, reset_deployment,
+)
 
 try:  # optional acceleration; Python/NumPy baseline remains available
     from numba import njit
@@ -1087,6 +1091,7 @@ class WalkForwardEngine:
         meta_history=None,
     ) -> WalkForwardResult:
         """Build folds, call the strategy per fold, and stitch OOS output."""
+        reset_deployment(self)
         self._meta_runtime = None
         if self.config.meta_selection is not None:
             from .optimization.meta_selection.runtime import PublicMetaRuntime
@@ -1347,6 +1352,7 @@ class WalkForwardEngine:
             for fold in folds:
                 out = self._call_strategy(data=data_for_strategy, params=chosen_params, fold=fold)
                 outputs.append(_slice_output_to_test(out, fold.test_index))
+                deployment_generation(self)
         else:
             if params is not None:
                 raise ValueError(
@@ -1742,6 +1748,7 @@ class WalkForwardEngine:
             out = self._call_strategy(data=data, params=dict(selected.params), fold=fold)
             out = _slice_output_to_test(out, fold.test_index)
             outputs.append(out)
+            deployment_generation(self)
             if self._meta_runtime is not None:
                 self._meta_runtime.observe(data, fold)
 
@@ -1758,6 +1765,7 @@ class WalkForwardEngine:
                     fold=fold,
                     params=dict(selected.params),
                     context="post-selection outer OOS realization",
+                    trial_id=int(selected.trial_id),
                 )
                 required = self._required_trades(fold.test_index)
                 factor = 1.0 if self.config.trade_penalty_factor is None else float(self.config.trade_penalty_factor)
@@ -2141,6 +2149,7 @@ class WalkForwardEngine:
         score_tasks = []
         fold_work = []
         exact_is_shard_aliases = {}
+        work_generations = []
         reuse_full_is_shard = (
             self.config.scoring_backend == "endpoint"
             and self.config.optimization_mode in {"mode_4_is_only_robust", "mode_5_full_robust"}
@@ -2160,6 +2169,8 @@ class WalkForwardEngine:
             score_tasks.append(
                 (is_output, fold.train_index, fold, params, "anti-leakage in-sample search")
             )
+            generated = generation_ids(self)
+            work_generations.append(generated)
             shard_tasks = []
             if self.config.optimization_mode in {"mode_4_is_only_robust", "mode_5_full_robust"}:
                 for shard_id, shard_index in enumerate(
@@ -2179,6 +2190,7 @@ class WalkForwardEngine:
                             f"is-only robustness subperiod {shard_id}",
                         )
                     )
+                    work_generations.append(generated)
             fold_work.append((fold, is_task, shard_tasks))
 
         scored = self._score_strategy_outputs_with_scope(
@@ -2191,6 +2203,8 @@ class WalkForwardEngine:
             execution_seed=execution_seed,
             study_id=study_id,
             exact_is_shard_aliases=exact_is_shard_aliases,
+            work_roles=("candidate_is",) * len(score_tasks),
+            work_generations=tuple(work_generations),
         )
         for fold, is_task, shard_tasks in fold_work:
             is_metrics = scored[is_task]
@@ -2342,6 +2356,7 @@ class WalkForwardEngine:
         oos_scores = []
         decay = []
         score_tasks = []
+        work_generations = []
         fold_work = []
         for fold in folds:
             is_output = self._call_strategy_for_indices(
@@ -2352,6 +2367,7 @@ class WalkForwardEngine:
                 fold=fold,
                 context="in-sample scoring",
             )
+            is_generation = generation_ids(self)
             oos_output = self._call_strategy_for_indices(
                 data=data,
                 params=params,
@@ -2360,6 +2376,7 @@ class WalkForwardEngine:
                 fold=fold,
                 context="out-of-sample scoring",
             )
+            work_generations.extend((is_generation, generation_ids(self)))
             is_task = len(score_tasks)
             score_tasks.append(
                 (is_output, fold.train_index, fold, params, "in-sample scoring")
@@ -2379,6 +2396,8 @@ class WalkForwardEngine:
             adaptive_optimizer=adaptive_optimizer,
             execution_seed=execution_seed,
             study_id=study_id,
+            work_roles=("candidate_is", "counterfactual_forward") * len(folds),
+            work_generations=tuple(work_generations),
         )
         for fold, is_task, oos_task in fold_work:
             is_metrics = scored[is_task]
@@ -2464,6 +2483,7 @@ class WalkForwardEngine:
         synthetic_stds = []
         decay = []
         score_tasks = []
+        work_generations = []
         fold_work = []
         for fold in folds:
             is_output = self._call_strategy_for_indices(
@@ -2478,6 +2498,7 @@ class WalkForwardEngine:
             score_tasks.append(
                 (is_output, fold.train_index, fold, params, "sbb train scoring")
             )
+            work_generations.append(generation_ids(self))
             fold_work.append((fold, is_output, is_task))
 
         scored = self._score_strategy_outputs_with_scope(
@@ -2489,6 +2510,8 @@ class WalkForwardEngine:
             adaptive_optimizer=True,
             execution_seed=execution_seed,
             study_id=study_id,
+            work_roles=("candidate_is",) * len(score_tasks),
+            work_generations=tuple(work_generations),
         )
         for fold, is_output, is_task in fold_work:
             is_metrics = scored[is_task]
@@ -2709,6 +2732,7 @@ class WalkForwardEngine:
         fold: WalkForwardFold,
         params: Dict[str, Any],
         context: str,
+        trial_id: int = -1,
     ) -> Dict[str, float]:
         return self._score_strategy_outputs_with_scope(
             data,
@@ -2719,6 +2743,9 @@ class WalkForwardEngine:
             adaptive_optimizer=False,
             execution_seed=int(self.config.random_seed),
             study_id=int(fold.fold_id),
+            work_roles=("selected_replay",),
+            work_generations=(generation_ids(self),),
+            work_trial_id=trial_id,
         )[0]
 
     def _score_strategy_outputs_with_scope(
@@ -2733,6 +2760,9 @@ class WalkForwardEngine:
         execution_seed: Optional[int] = None,
         study_id: int = 0,
         exact_is_shard_aliases: Optional[Mapping[int, int]] = None,
+        work_roles=None,
+        work_generations=None,
+        work_trial_id=None,
     ) -> list[Dict[str, float]]:
         """Score a batch while attaching an explicit optimizer interaction scope.
 
@@ -2749,6 +2779,9 @@ class WalkForwardEngine:
             "adaptive_optimizer": bool(adaptive_optimizer),
             "rng_seed": int(self.config.random_seed if execution_seed is None else execution_seed),
             "study_id": int(study_id),
+            "_work_roles": tuple(work_roles) if work_roles is not None else (None,) * len(tasks),
+            "_work_generations": tuple(work_generations) if work_generations is not None else ((),) * len(tasks),
+            "_work_trial_id": work_trial_id,
         }
         try:
             if exact_is_shard_aliases:
@@ -2799,54 +2832,14 @@ class WalkForwardEngine:
             else None
         )
         accepts_prepared_window = callable(endpoint_batch)
-        payloads = []
-        for position in physical_positions:
-            output, index, fold, params, context = entries[position]
-            scoring_data = (
-                data
-                if self.config.optimization_schedule == "global"
-                else self._prepared_data_through(data, index[-1], strategy_copy=False)
-            )
-            payload = {
-                "data": scoring_data,
-                "output": output,
-                "index": index,
-                "fold": fold,
-                "params": params,
-                "context": context,
-                "trading_days": int(self.config.scoring_trading_days),
-            }
-            # This private value is a run-local positional certificate, not a
-            # cache key or user-facing scorer API. A legacy endpoint scorer
-            # without score_batch() must receive the historic kwargs exactly.
-            prepared_window = self._prepared_window_for(index)
-            if accepts_prepared_window and prepared_window is not None:
-                payload["_quantbt_prepared_window"] = prepared_window
-            payloads.append(payload)
-        try:
-            if not payloads:
-                scored_misses = []
-            elif self.config.scoring_backend == "endpoint":
-                assert self.scorer is not None
-                if accepts_prepared_window:
-                    scored_misses = list(endpoint_batch(payloads))
-                else:
-                    scored_misses = [self.scorer(**payload) for payload in payloads]
-            else:
-                scored_misses = [
-                    score_strategy_output(
-                        payload["data"],
-                        payload["output"],
-                        payload["index"],
-                        trading_days=int(self.config.scoring_trading_days),
-                        use_numba=bool(self.config.use_numba),
-                    )
-                    for payload in payloads
-                ]
-        except Exception:
-            if reuse_runtime is not None and reuse_lookup is not None:
-                reuse_runtime.mark_batch_failure(reuse_lookup)
-            raise
+        with logical_batch(self, entries, physical_positions, aliases, reuse_lookup):
+            payloads = self._prepare_score_payloads(data, entries, physical_positions, accepts_prepared_window)
+            try:
+                scored_misses = self._dispatch_score_payloads(payloads, endpoint_batch, accepts_prepared_window)
+            except Exception:
+                if reuse_runtime is not None and reuse_lookup is not None:
+                    reuse_runtime.mark_batch_failure(reuse_lookup)
+                raise
         if len(scored_misses) != len(physical_positions):
             raise RuntimeError("walk-forward scorer returned a metric row count different from its task batch")
         if aliases:
@@ -2885,6 +2878,39 @@ class WalkForwardEngine:
                 activity={"metric_observation_passes": len(entries)},
             )
         return [dict(metric) for metric in metrics if metric is not None]
+
+    def _prepare_score_payloads(self, data, entries, physical_positions, accepts_prepared_window):
+        payloads = []
+        for position in physical_positions:
+            output, index, fold, params, context = entries[position]
+            scoring_data = (data if self.config.optimization_schedule == "global"
+                else self._prepared_data_through(data, index[-1], strategy_copy=False))
+            payload = dict(data=scoring_data, output=output, index=index, fold=fold,
+                params=params, context=context, trading_days=int(self.config.scoring_trading_days))
+            prepared_window = self._prepared_window_for(index)
+            if accepts_prepared_window and prepared_window is not None:
+                payload["_quantbt_prepared_window"] = prepared_window
+            payloads.append(payload)
+        return payloads
+
+    def _dispatch_score_payloads(self, payloads, endpoint_batch, accepts_prepared_window):
+        from .optimization.work_lineage import physical_task
+        if not payloads:
+            return []
+        if self.config.scoring_backend == "endpoint" and accepts_prepared_window:
+            return list(endpoint_batch(payloads))
+        if self.config.scoring_backend == "endpoint":
+            assert self.scorer is not None
+        scored = []
+        for ordinal, payload in enumerate(payloads):
+            with physical_task(ordinal):
+                if self.config.scoring_backend == "endpoint":
+                    scored.append(self.scorer(**payload))
+                else:
+                    scored.append(score_strategy_output(payload["data"], payload["output"],
+                        payload["index"], trading_days=int(self.config.scoring_trading_days),
+                        use_numba=bool(self.config.use_numba)))
+        return scored
 
     def _validate_proxy_screening(
         self,
@@ -3048,6 +3074,7 @@ class WalkForwardEngine:
         context: str = "out-of-sample generation",
     ) -> StrategyOutput:
         strategy_started = time.perf_counter()
+        work_cursor = generation_cursor(self)
         work_labels = ()
         if current_capture() is not None:
             work_labels = (("candidate_id", _strategy_candidate_id(params)),
@@ -3086,6 +3113,7 @@ class WalkForwardEngine:
                     elapsed_ns=int(strategy_elapsed * 1_000_000_000.0),
                     activity={"python_strategy_entries": 1},
                 )
+            finish_generation(self, work_cursor)
             return validated
         strategy_data = (
             data
@@ -3207,6 +3235,7 @@ class WalkForwardEngine:
                 elapsed_ns=int(strategy_elapsed * 1_000_000_000.0),
                 activity={"python_strategy_entries": 1},
             )
+        finish_generation(self, work_cursor)
         return validated
 
     def _prepared_data_through(self, data, end: pd.Timestamp, *, strategy_copy: bool):

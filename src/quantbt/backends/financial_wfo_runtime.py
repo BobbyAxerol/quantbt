@@ -5,6 +5,7 @@ from types import MappingProxyType
 from ..core.financial_transport import financial_component
 from ..metrics.financial_wfo import FinancialWfoScore, score_financial_wfo
 from ..optimization.work_capture import current_capture, work_span
+from ..optimization.work_lineage import account_scope
 from .financial_replay_adapter import NativeFinancialReplayResult
 from .financial_wfo_adapter import execute_financial_wfo_account
 from ._financial_callback import FinancialCallbackPolicy
@@ -72,12 +73,16 @@ def execute_financial_window(config, window):
                   ("first_action_at_ns", period.first_action_at_ns),
                   ("opening_at_ns", period.opening_at_ns), ("retention", config.report_level),
                   ("route", window.route), ("source_signature", window.source_signature))
-    with work_span("financial_window", "execute_financial_window", labels=labels) as work:
+    with work_span("financial_window", "execute_financial_window", labels=labels) as work, \
+            account_scope(None if work is None else work.id) as invocation:
         execution = window.prepare(config.report_level)
         request = financial_component(execution.request)
         if work is not None:
             from ..metrics.financial_wfo import financial_wfo_request_identity
-            work.bind_request(financial_wfo_request_identity(request))
+            identity = financial_wfo_request_identity(request)
+            work.bind_request(identity)
+            if invocation is not None:
+                invocation.bind_request(identity)
         strategy = None if execution.strategy_factory is None else execution.strategy_factory()
         if strategy is not None:
             periods = tuple(child.period for child in window.parts) if window.parts else (window.period,)
@@ -107,6 +112,12 @@ def attach_financial_wfo_result(result, wf_result, scorer):
         audit.finalize_financial(result)
         wf_result.metadata["research_audit_summary"] = audit.metadata()
     metadata = dict(wf_result.metadata)
+    capture = current_capture()
+    if capture is not None:
+        lineage = capture.lineage_snapshot()
+        if lineage is not None:
+            metadata["actual_work_lineage"] = dict(
+                scope="THROUGH_PUBLIC_DEPLOYMENT_NOT_EXTERNAL_REPLAYS", **lineage.metadata())
     metadata.update(params=wf_result.params, fold_table=wf_result.fold_table,
         trial_table=wf_result.trial_table, candidate_table=wf_result.candidate_table,
         best_trial=wf_result.best_trial, report_scope="oos",

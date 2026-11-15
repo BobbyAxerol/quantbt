@@ -1,5 +1,13 @@
 # Build And Test Cleanup
 
+Latest Q121-16.7[financial lineage source](upgrades/q121-16/WFO_PHYSICAL_LINEAGE_SOURCE_REPORT.md):
+795distinct current coldPASS(760reuse/35fresh), architecture and three host
+cleanupsPASS.160PIDs each/3831then3831then3951protected files;35synthetic files
+and registered empty pytest roots only. Observedfree-4096B/+290816B/0B, final
+free9670254592B, retained13971456B before final index, empty scratchparents12288B.
+Source/data/wheels/allFAILs/JUnit/pins/logs/env/cache kept.0native/account/optimizer/
+build; public WFO/legacy/whole counters/Mode1/Carry/soak and16.8remain open.
+
 Latest Q121-16.7[exact native/public work](upgrades/q121-16/NATIVE_WORK_PUBLIC_QUALIFICATION_REPORT.md):
 eight qualified cases/nine attempted accounts,25current cold nodes/architecture
 and two host-cleanup receiptsPASS.160PIDs each/1743then1853protected files;

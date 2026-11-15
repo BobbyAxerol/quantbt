@@ -4,6 +4,20 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "phase_16_7_financial_lineage_source": {
+      "report": "docs/upgrades/q121-16/WFO_PHYSICAL_LINEAGE_SOURCE_REPORT.md",
+      "evidence_index": "docs/upgrades/q121-16/wfo_physical_lineage_source_result.json",
+      "current_distinct_nodes": 795,
+      "verified_reused_nodes": 760,
+      "fresh_nodes": 35,
+      "native_accounts": 0,
+      "optimizer_proposals": 0,
+      "architecture": "PASS",
+      "host_cleanup": "PASS",
+      "current_public_wfo_lineage_qualified": false,
+      "legacy_producers_qualified": false,
+      "whole_six_counter_reconciliation_qualified": false
+    },
     "phase_16_7_native_work_public": {
       "report": "docs/upgrades/q121-16/NATIVE_WORK_PUBLIC_QUALIFICATION_REPORT.md",
       "evidence_index": "docs/upgrades/q121-16/native_work_public_result.json",

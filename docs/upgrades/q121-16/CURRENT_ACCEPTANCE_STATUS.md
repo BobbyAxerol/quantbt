@@ -20,6 +20,14 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+[Financial WFO physical lineage source](WFO_PHYSICAL_LINEAGE_SOURCE_REPORT.md)
+now has795distinct current coldPASS(760exact reuse/35fresh), architecture and
+three host-cleanup receiptsPASS. Explicit logical/physical/cache/alias/source/
+generation joins, observer/deployment/replay roles and failure prefixes are
+implemented. Two guard recoveries/fixtureFAIL retained,0native/account/optimizer/
+build. Current public WFO/legacy/whole-counter proof, Mode1/current Carry/soak
+and16.8remain open; no source/fake-to-full-study qualification inference.
+
 [Exact native work/public qualification](NATIVE_WORK_PUBLIC_QUALIFICATION_REPORT.md)
 now PASS eight fixed cases:6complete accounts/2qualified expected-error controls,
 9attempts including one retained uncertified raw failure. One offline default

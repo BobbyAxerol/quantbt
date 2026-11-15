@@ -49963,6 +49963,23 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Physical lineage financial source result / 2026-11-15UTC:**
+[795distinct current coldPASS](../docs/upgrades/q121-16/WFO_PHYSICAL_LINEAGE_SOURCE_REPORT.md)
+(760exact reuse/35fresh), architecture/three hostcleanupPASS. Logical task/source
+span/bridge, cache/alias, shared generation and explicit bypass roles are wired;
+failed/account-complete-metric-error/not-started prefixes retained. Reviewer
+role/retention/nested gaps fixed before seal; fixture/guardFAILs kept. No actual
+native/account/optimizer/build. Current public WFO/legacy/whole-counter,
+Mode1/current Carry/soak and16.8qualification remain mandatory, not sourcePASS.
+
+**Physical lineage source admission / 2026-11-15UTC:** complete financial WFO
+planner/task/cache/alias/generation and actual bridge joins under the
+[source-only contract](../docs/upgrades/q121-16/WFO_PHYSICAL_LINEAGE_SOURCE_ADMISSION.md).
+Explicit observer/deployment/replay roles and failed prefixes are mandatory;
+no fabricated prepared hash, account per alias or shared-generation double count.
+Source/fake gates precede actual public/study proof; legacy/Mode1/Carry/soak and
+16.8remain mandatory. No account/optimizer/native/build/timing/CI/release here.
+
 **Native work exact-wheel/public result / 2026-11-15UTC:**
 [eight qualified cases](../docs/upgrades/q121-16/NATIVE_WORK_PUBLIC_QUALIFICATION_REPORT.md),
 9attempts including one retained uncertified RAW_REJECT;6complete/2qualified

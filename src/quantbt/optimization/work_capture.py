@@ -172,7 +172,8 @@ class CaptureSnapshot:
 
 
 class _Capture:
-    def __init__(self, run_id: str, producer_revision: str, maximum_records: int, native_work_binding=None):
+    def __init__(self, run_id: str, producer_revision: str, maximum_records: int, native_work_binding=None,
+                 lineage=False):
         self._run_id, self._revision = run_id, producer_revision
         self._maximum_records = maximum_records
         self._pid, self._thread = os.getpid(), threading.current_thread()
@@ -181,6 +182,10 @@ class _Capture:
         self._records: list[CapturedSpan] = []
         self._open = True
         self._financial_work = None
+        self._lineage = None
+        if lineage:
+            from .work_lineage import WorkLineageCollector
+            self._lineage = WorkLineageCollector(self)
         if native_work_binding is not None:
             from .financial_work_capture import FinancialWorkCollector
             self._financial_work = FinancialWorkCollector(self, native_work_binding)
@@ -209,8 +214,12 @@ class _Capture:
     def _close(self) -> None:
         self._check()
         self._open = False
-        if self._financial_work is not None:
-            self._financial_work.close()
+        try:
+            if self._financial_work is not None:
+                self._financial_work.close()
+        finally:
+            if self._lineage is not None:
+                self._lineage.close()
 
     def snapshot(self) -> CaptureSnapshot:
         self._check()
@@ -225,11 +234,21 @@ class _Capture:
         self._check()
         return None if self._financial_work is None else self._financial_work.snapshot()
 
+    def lineage_snapshot(self):
+        """Detached planner/dispatch joins; unresolved relations stay explicit."""
+        self._check()
+        return None if self._lineage is None else self._lineage.snapshot(
+            self.snapshot(), self.financial_snapshot())
+
 
 class _Span:
     def __init__(self, capture: _Capture, index: int):
         self._capture, self._index = capture, index
         self._open = True
+
+    @property
+    def id(self) -> int:
+        return self._record().id
 
     def _record(self) -> CapturedSpan:
         self._capture._check()
@@ -284,14 +303,16 @@ def current_capture() -> _Capture | None:
 
 @contextmanager
 def capture_actual_work(*, run_id: str, producer_revision: str,
-                        maximum_records: int = 100_000, native_work_binding=None):
+                        maximum_records: int = 100_000, native_work_binding=None, lineage=False):
     """Owner-local source scope; overflow raises before delegation, never truncates."""
     if current_capture() is not None:
         raise RuntimeError("nested actual-work captures are forbidden")
     _text(run_id, "run_id")
     _sha(producer_revision, "producer_revision")
     _limit(maximum_records)
-    capture = _Capture(run_id, producer_revision, maximum_records, native_work_binding)
+    if type(lineage) is not bool:
+        raise TypeError("lineage requires an explicit boolean")
+    capture = _Capture(run_id, producer_revision, maximum_records, native_work_binding, lineage)
     token = _ACTIVE.set(capture)
     parent_token = _PARENT.set(None)
     original = None
