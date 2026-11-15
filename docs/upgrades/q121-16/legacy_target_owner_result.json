@@ -1,0 +1,58 @@
+{
+  "schema": "quantbt.q121167.legacy_target_owner_result.v1",
+  "status": "PASS_SCOPED_SOURCE_AND_OFFLINE_RUST",
+  "date_utc": "2026-11-15",
+  "lane": ".maturin/q121-16-7/attempt-001/legacy-target-owner-01",
+  "preimages": ".maturin/q121-16-7/attempt-001/legacy-target-owner-preimages-01",
+  "seal_sha256": "b90044e6753c02ec98d2faff5c385cab69df55bf92fac125659f7bb61d1e7a48",
+  "sealed_pins": 1983,
+  "receipt_sha256": {
+    "commands/pure/receipt.json": "17fc3f5595ea68e75998a7b397671c8faadf3fb60af7009b31a059af9477f6b1",
+    "commands/architecture/receipt.json": "d40d4346dbaeb40c68b572bbc83d2fd81ab9a0b3d2a2eac78c333645dd07e2bf",
+    "commands/rust-owners/receipt.json": "d8f5d3366bb79d7b377f65758348d52a1959a16984ef9fa3d1c4826e56c2b6ae",
+    "commands/rust-regression/receipt.json": "2d3b4babda2c0bc342301c7568b2efe373bf7b9a72440889ac668b9440f3854e",
+    "commands/verify-rust/receipt.json": "1c0bbf74bbf03d3d854c551d3630831e3f57397ff97de5942b281a61d14b160b",
+    "rust-verification.json": "047622a76387f4c9b54af50a6023b176f2b64a938731e987345143aaf8441d10",
+    "cleanup/receipt.json": "ccc2e3b0db36a29715bc5e1012ffd7eccbd235606dc93777564ccf4e399060c3"
+  },
+  "source_sha256": {
+    "rust/crates/quantbt-domain/src/lib.rs": "ad043edc551e8a1c1f1447cd5e599b14c707ef613ae58440fcfd00545b892797",
+    "rust/crates/quantbt-domain/src/execution_work.rs": "38f1aae8634829f50d04e8da2c101fa13140fb8b9d9eb2f4dd9d48b28d269969",
+    "rust/crates/quantbt-domain/src/execution_work_tests.rs": "2f734283d1b85ce20219ac70f65c0ff3eddfd478afeb9691918c4b59e8bf484c",
+    "rust/crates/quantbt-execution/src/target.rs": "2805f79274393b944b80c416bbae5190d5e68e6bf78b961d494c0f49fc868d3e",
+    "rust/crates/quantbt-execution/src/target_work_tests.rs": "b2b753648de41d65e73143b30f980d42b4f0964c55d7f72d6840313de8159881",
+    "tools/q121_runtime/legacy167_target_lane.py": "019488c1405a2fc87ce0a7706828d63ec5c842c84b4accfbd10838a71e45e2ee",
+    "tests/q12116/test_legacy167_target_lane.py": "8e743f44ffb5ce9a514cf0103cb83c44a5f09ab8f65d7319fe083672b0c30f4f"
+  },
+  "tests": {
+    "python_pure_passed": 13,
+    "rust_owner_passed": 82,
+    "new_named_domain_witnesses_in_owner_total": 16,
+    "new_named_target_witnesses_in_owner_total": 22,
+    "rust_dependent_unit_passed": 538,
+    "fresh_total": 633,
+    "failed": 0,
+    "ignored": 0,
+    "architecture": "PASS"
+  },
+  "resources": {
+    "command_seconds": 56.107716666767374,
+    "cleanup_seconds": 1.2359089159872383,
+    "observed_peak_owned_rss_bytes": 821329920,
+    "observed_peak_scratch_bytes": 96821248,
+    "host_pids_checked": 164,
+    "protected_files": 2054,
+    "cleanup_observed_free_delta_bytes": 86093824,
+    "cleanup_final_free_bytes": 9370890240,
+    "cleanup_final_free_inodes": 6125126,
+    "cleanup_retained_including_preimages_bytes": 1183744,
+    "cleanup_empty_scratch_parent_bytes": 4096
+  },
+  "python_financial_accounts": 0,
+  "optimizer_proposals": 0,
+  "wheel_builds": 0,
+  "native_python_transport_qualified": false,
+  "remaining_legacy_routes_qualified": false,
+  "whole_phase_qualified": false,
+  "release_ready": false
+}

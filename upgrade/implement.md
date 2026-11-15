@@ -49965,6 +49965,26 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Legacy target native-owner source/Rust result /2026-11-15UTC:**
+[report](../docs/upgrades/q121-16/LEGACY_TARGET_OWNER_REPORT.md)/
+[index](../docs/upgrades/q121-16/legacy_target_owner_result.json):13pure+
+620offline Rust unit tests(38new named witnesses included)/architecture/
+authenticated logs/hostcleanupPASS. Default-vs-observed financial/metric/
+fingerprint parity, rejected submissions, live/preview split and failed/unwound
+progress qualified.0Python financial/optimizer/wheel/benchmark. Three harness
+review gaps fixed before seal. PyO3/prepared/remaining owners/full Carry/
+Mode1matched/soak/16.8remain; no native-export/fulllegacy/wholephase promotion.
+
+**Legacy target native-owner source/Rust admission /2026-11-15UTC:**
+[contract](../docs/upgrades/q121-16/LEGACY_TARGET_OWNER_ADMISSION.md) freezes fresh
+invocation-owned start/progress/command/commit counters for direct/shared targets.
+Observed openingbar0counts real metric work with separate baseline metadata;
+rejected previews/liquidation clearing are not fills. Default economics/results/
+tuple/fingerprints unchanged. Exact preimages, source/negative and offline Rust
+unit gates precede host cleanup;0Python financial/optimizer/wheel/CI/release.
+PyO3/prepared and other route owners, full Carry/performance/soak/16.8remain open;
+no native capability or whole-phase promotion from Rust-only proof.
+
 **Current Carry reference role result /2026-11-15UTC:**
 [report](../docs/upgrades/q121-16/CARRY_ROLE_REPORT.md)/
 [index](../docs/upgrades/q121-16/carry_role_result.json):727fresh nodes/architecture/

@@ -1,5 +1,15 @@
 # Build And Test Cleanup
 
+Latest Q121-16.7[direct/shared target native owners](upgrades/q121-16/LEGACY_TARGET_OWNER_REPORT.md):
+13pure+620offline Rust unit tests/architecture/named-log verification/hostcleanup
+PASS,0Python finance/optimizer/wheel/benchmark. Host164PIDs/2054protected files;
+only91Cargo+29synthetic pytest files/one internal link removed without following.
+Observedfree+86093824B/finalfree9370890240B/6125126inodes, retained1183744B/
+32MiB including old preimages, empty scratchparent4096B at receipt. Commands
+56.107716667s/cleanup1.235908916s, peakRSS821329920B/scratch96821248B.1983pins/
+receipt hashes verified; all source/data/artifacts/real evidence/env/offline cache
+kept. No current Python transport/fulllegacy/16.7/16.8qualification claim.
+
 Latest Q121-16.7[four reference role controls](upgrades/q121-16/CARRY_ROLE_REPORT.md):
 727fresh source nodes/architecture/exact-wheel/preparation/four new accounts/
 readback/parity/oracle/reconciliation/hostcleanupPASS,0optimizer/fit/build/network.

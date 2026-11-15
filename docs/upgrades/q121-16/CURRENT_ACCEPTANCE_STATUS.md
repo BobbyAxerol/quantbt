@@ -20,6 +20,14 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+[Direct/shared target native owners](LEGACY_TARGET_OWNER_REPORT.md):13pure+
+620offline Rust unit tests(38new named witnesses included)/architecture/log
+authentication/hostcleanupPASS. Fresh invocation-owned start/bar/command/live
+commit counters preserve exact default-vs-observed output/metric/fingerprint
+parity and failed/unwound prefixes.0Python finance/optimizer/wheel/benchmark;
+PyO3/prepared/remaining route owners and exact native artifact are not qualified
+by Rust-only proof. Full Carry/Mode1matched/affected benchmarks/soak/16.8remain.
+
 [Four current reference role controls](CARRY_ROLE_REPORT.md):727fresh pure nodes,
 architecture/exact-wheel/preparation/four actual accounts/full readback/late
 score-audit parity/730-day money oracle/hostcleanup PASS. IS execution-plus-
