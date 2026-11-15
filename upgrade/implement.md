@@ -49965,6 +49965,25 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Mode1 six fixed-profile result /2026-11-15UTC:**
+[report](../docs/upgrades/q121-16/MODE1_SCORER_PROFILE_REPORT.md) and
+[index](../docs/upgrades/q121-16/mode1_scorer_profile_result.json):27current cold
+nodes/architecture/exact B0-CURRENT surfaces/six original accounts/three exact
+economic pairs/two host cleanupsPASS,0optimizer/account retries/build. Old
+inventoryFAIL/24PASS/full profiles retained. First-ISNumba compilation and tiny
+scalar report are not a matched speedup/regression verdict; source-identical
+per-row tradability checks remain a measured inherited hotspot. Mode1matched
+gate/legacy/current Carry/soak/16.8remain open, no CI/release authority.
+
+**Mode1 fixed-scorer prospective diagnosis /2026-11-15UTC:**
+[six fixed-request profiles](../docs/upgrades/q121-16/MODE1_SCORER_PROFILE_ADMISSION.md)
+compare published B0 with CURRENT, not historical B2. Original4096daily factory,
+fixed0.4/20params, first actual IS/forward and independent full-calendar account;
+no optimizer or historical-study rerun. Exact-source/RECORD/origin/cold gates
+precede accounts; full scalar/account outputs and profiler evidence are retained.
+Diagnostic timings cannot close the matched latency gate; full legacy/carry/
+soak/16.8requirements remain. No production patch/build/network/CI/release.
+
 **Current Carry eight-control result / 2026-11-15UTC:**
 [pilot report](../docs/upgrades/q121-16/CARRY_CURRENT_PILOT_REPORT.md)
 and[index](../docs/upgrades/q121-16/carry_current_pilot_result.json):173current

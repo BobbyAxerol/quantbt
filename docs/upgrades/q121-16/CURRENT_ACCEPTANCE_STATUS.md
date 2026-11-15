@@ -20,6 +20,15 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+[Mode1 fixed scorer/final profiles](MODE1_SCORER_PROFILE_REPORT.md):27current
+cold nodes/architecture/exact B0-CURRENT staging/zero-account surfaces/six
+original accounts/three exact economic pairs/two host cleanupsPASS.0optimizer/
+account retries/build. First-ISNumba compilation is separate from steady state;
+scalar reporting is small, native passes do not establish a slowdown, and an
+inherited per-row tradability loop is a supported next optimization target.
+Both inventoryFAIL/24oldPASS and all profiles remain. Not historical60-row
+replay or matched regression closure; legacy/current Carry/soak/16.8stillopen.
+
 [Current Carry fixed pilot](CARRY_CURRENT_PILOT_REPORT.md):173cold nodes,
 architecture/exact existing wheel/input roundtrip/eight original controls/three
 score-audit pairs/five independent accounting oracles/hostcleanupPASS. Seven

@@ -1,5 +1,14 @@
 # Build And Test Cleanup
 
+Latest Q121-16.7[Mode1 fixed profiles](upgrades/q121-16/MODE1_SCORER_PROFILE_REPORT.md):
+27current coldPASS/architecture/six accounts/three exact pairs/two hostcleanups
+PASS; first stagingFAIL and24oldPASS retained,0optimizer/account retries/build.
+167then168hostPIDs/2034then2270pins; registered inactive import/pytest only,
+observedfree+15994880B/+16072704B, finalfree9436975104B, combinedretained6025216B/
+32MiB at cleanup, emptyparents8192B. PeakRSS339226624B/scratch16084992B;
+commands31.650427s+cleanup1.581252s. Source/artifacts/fullpackets/profiles/FAILs/
+logs/env/cache kept; staging removed. Matched regression/16.7/16.8stillopen.
+
 Latest Q121-16.7[current Carry fixed pilot](upgrades/q121-16/CARRY_CURRENT_PILOT_REPORT.md):
 173coldPASS/architecture/exact-wheel/source-input/8controls/3pairs/5moneyoracles/
 hostcleanupPASS.165hostPIDs/5600protected files;2staged files plus8159pytest files
