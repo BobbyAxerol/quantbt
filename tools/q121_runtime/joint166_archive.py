@@ -97,16 +97,24 @@ class _Writer:
 
     def segment(self, header, arrays=None):
         _need(len(self.refs) < self.limits.max_segments, "segment count overflow")
-        header_raw, payloads = store.json_bytes(header), {}
+        header_raw = store.json_bytes(header)
         _need(len(header_raw) <= HEADER_CAP, "segment header overflow")
-        payloads["header"] = (header_raw, "gzip")
-        specs, expanded = {}, 0
+        specs, array_payload = {}, None
         if arrays is not None:
             specs = {"native__chunk": dict(dtype=arrays.dtype.str, shape=list(arrays.shape), fortran_order=False)}
             with io.BytesIO() as stream:
                 np.savez_compressed(stream, native__chunk=arrays)
-                payloads["arrays"] = (stream.getvalue(), "gzip+npz")
-            _, expanded = _decode(payloads["arrays"][0], specs)
+                array_payload = stream.getvalue()
+        return self._segment_payload(header, specs, array_payload, header_raw=header_raw)
+
+    def _segment_payload(self, header, specs, array_payload, *, header_raw=None):
+        _need(len(self.refs) < self.limits.max_segments, "segment count overflow")
+        header_raw = store.json_bytes(header) if header_raw is None else header_raw
+        _need(len(header_raw) <= HEADER_CAP, "segment header overflow")
+        payloads, expanded = {"header": (header_raw, "gzip")}, 0
+        if array_payload is not None:
+            payloads["arrays"] = (array_payload, "gzip+npz")
+            _, expanded = _decode(array_payload, specs)
         raw_bytes = len(header_raw) + expanded
         _need(raw_bytes <= PACKET_CAP and self.raw_bytes + raw_bytes <= self.limits.max_raw_bytes,
               "packet/aggregate raw byte overflow")
@@ -164,6 +172,9 @@ def _failure(root, writer, capture, error, exception):
     marker = dict(schema=schema + ".failure_intent", complete_output=False,
         financial_qualification="UNCERTIFIED", custody_status="PARTIAL_CAPTURE_OWNER_REQUIRED",
         published_segment_count=len(writer.refs), error_type=type(error).__module__ + "." + type(error).__qualname__)
+    pending = getattr(writer, "pending_custody", None)
+    if pending is not None:
+        marker["pending_custody"] = pending()
     _publish(root, FAILURE_INTENT, store.json_bytes(marker))
     try:
         failure = dict(marker, published_segments=writer.refs, active_array=writer.active_array,
@@ -200,7 +211,7 @@ def write_output(root, result, *, binding, provenance, exception=None, limits=Li
 
 
 def _write_output(root, result, *, binding, provenance, exception, limits, schema, limits_type,
-                  encode_tree=None):
+                  encode_tree=None, writer_type=_Writer):
     """Persist all outputs before caller assertions; no engine call or finance PASS.
 
     Caller separately seals the account intent before executing finance. A
@@ -214,7 +225,7 @@ def _write_output(root, result, *, binding, provenance, exception, limits, schem
     with store.directory(root.parent, create=True) as parent:
         os.mkdir(root.name, dir_fd=parent)
         os.fsync(parent)
-    writer, capture = _Writer(root, limits, schema), None
+    writer, capture = writer_type(root, limits, schema), None
     try:
         _need(type(binding) is dict and type(provenance) is dict, "binding/provenance dictionaries required")
         _json_keys(binding)
@@ -344,13 +355,16 @@ class _Reader:
         _need(offset == size and store.digest(raw) == spec["sha256"], "array bytes/shape/hash mismatch")
         return np.frombuffer(raw, dtype=dtype).reshape(shape, order="F" if spec["fortran_order"] else "C")
 
+    def finish(self):
+        """Specialized layouts may require a finer physical-field census."""
+
 
 def read_output(root, *, manifest_sha256):
     """Read V1 only; opt-in storage dialects have their own explicit entry."""
     return _read_output(root, manifest_sha256=manifest_sha256, schema=SCHEMA, limits_type=Limits)
 
 
-def _read_output(root, *, manifest_sha256, schema, limits_type, decode_tree=None):
+def _read_output(root, *, manifest_sha256, schema, limits_type, decode_tree=None, reader_type=_Reader):
     """Reconstruct all fields without native imports; no financial PASS implied."""
     root = store.absolute(root)
     _need(type(manifest_sha256) is str and re.fullmatch(r"[0-9a-f]{64}", manifest_sha256), "manifest pin required")
@@ -385,7 +399,7 @@ def _read_output(root, *, manifest_sha256, schema, limits_type, decode_tree=None
     commit_raw = store.read_file(root, COMMIT, HEADER_CAP)
     _need(store.json_object(commit_raw) ==
           dict(schema=schema + ".commit", manifest_sha256=manifest_sha256), "missing/mismatched COMMIT")
-    reader = _Reader(root, manifest, limits, schema)
+    reader = reader_type(root, manifest, limits, schema)
     tree, arrays, header_bytes = reader.segment(manifest["root_segment"])
     global_bytes = len(raw) + len(intent_raw) + len(commit_raw)
     _need(not arrays and global_bytes + header_bytes + refs[manifest["root_segment"]]["bytes"] <= HEADER_CAP,
@@ -397,6 +411,7 @@ def _read_output(root, *, manifest_sha256, schema, limits_type, decode_tree=None
               "actual native object tree required")
     validate_depth(tree)
     result = unpack_root(tree, reader.array)
+    reader.finish()
     _need((result.native is None) == (manifest["native_class"] is None), "native class presence mismatch")
     complete = result.native is not None and not result.capture_errors
     _need(type(manifest["capture_complete"]) is bool and manifest["capture_complete"] == complete

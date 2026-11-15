@@ -4,6 +4,25 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "phase_16_7_packed_capture_source": {
+      "report": "docs/upgrades/q121-16/CARRY_PACKED_ARCHIVE_SOURCE_REPORT.md",
+      "evidence_index": "docs/upgrades/q121-16/carry_packed_archive_source_result.json",
+      "status": "PASS_PACKED_NATIVE_CAPTURE_SOURCE_NOT_FULL_STUDY",
+      "current_distinct_cold_nodes": 236,
+      "current_packed_nodes": 36,
+      "verified_reused_nodes": 220,
+      "final_executed_nodes": 16,
+      "invalidated_fixture_passes": 3,
+      "retained_failures": 2,
+      "architecture": "PASS",
+      "host_cleanup_receipts_pass": 3,
+      "new_native_accounts": 0,
+      "new_optimizer_proposals": 0,
+      "core_native_or_economics_changed": false,
+      "retained_actual_packet_transcode_qualified": false,
+      "score_supplement_or_full_study_writer_qualified": false,
+      "whole_phase_qualified": false
+    },
     "phase_16_7_carry_writer_prepare_once": {
       "report": "docs/upgrades/q121-16/CARRY_WRITER_PREPARE_ONCE_REPORT.md",
       "evidence_index": "docs/upgrades/q121-16/carry_writer_prepare_once_result.json",

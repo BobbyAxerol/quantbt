@@ -20,6 +20,14 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+[Packed native capture](CARRY_PACKED_ARCHIVE_SOURCE_REPORT.md):236distinct
+current cold nodes/architecture/three hostcleanupsPASS,0native/account/optimizer/
+build. Two immutable-mapping production/fixtureFAILs retained. New explicit
+dialect packs257independent logical arrays into two bounded fixture packets;
+V1/V2defaults/caps stay. Actual retained-packet transcode/cost, score supplement,
+request/full-ledger writer and full28x128Carry are not yet qualified. No timing
+gain, wholephase or release claim; legacy owners/Mode1matched/soak/16.8stillopen.
+
 [Carry writer prepare-once](CARRY_WRITER_PREPARE_ONCE_REPORT.md):200actual
 cold nodes/architecture/hostcleanupPASS,0native/account/optimizer/build.
 Store-owned admission removes duplicate segment compression while preserving

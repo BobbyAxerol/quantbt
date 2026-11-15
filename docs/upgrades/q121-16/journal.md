@@ -1,5 +1,22 @@
 # Q121-16 Journal
 
+## 2026-11-15 - Packed Native Capture Source Qualification
+
+[Report](CARRY_PACKED_ARCHIVE_SOURCE_REPORT.md) and
+[result](carry_packed_archive_source_result.json):236current distinct nodes,
+architecture/three hostcleanupsPASS,0native/account/optimizer/build. Explicit
+packed dialect preserves the shared native/history/metadata/error tree, exact
+logical array identities and packet caps.257independent fixture arrays occupy
+two actual array-data packets, not a whole-study speedup/real-data forecast.
+
+First mappingproxy deletion bug and second negative-fixture assignmentFAIL
+remain. Private registry copies preserve decoder immutability; three affected
+fixturePASS invalidated/requalified, not double-counted. Commands56.005061043s/
+cleanup4.640445170s. Combinedretained5349376B/16MiB, scratchparents12288B at
+receipt; only registered authored pytest files/links removed. Original actual
+accounts/data/source/artifacts/env/cache kept. Full score/request/study writer,
+retained transcode/cost, current Carry/legacy/Mode1/soak and16.8remain open.
+
 ## 2026-11-15 - Carry Writer Prepare-Once Source Qualification
 
 [Source report](CARRY_WRITER_PREPARE_ONCE_REPORT.md) and

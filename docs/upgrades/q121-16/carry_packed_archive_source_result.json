@@ -1,0 +1,287 @@
+{
+  "authored_packing_witness": {
+    "logical_arrays": 257,
+    "logical_ownership_independent": true,
+    "maximum_arrays_per_packet": 256,
+    "packet_header_cap_bytes": 262144,
+    "packet_raw_encoded_caps_bytes": 4194304,
+    "physical_array_packets": 2
+  },
+  "cleanup_seconds": 4.640445169992745,
+  "cleanups": [
+    {
+      "after": {
+        "free_bytes": 9358151680,
+        "free_inodes": 6135660,
+        "ram_available_bytes": 7628627968,
+        "retained_bytes": 3313664,
+        "scratch_bytes": 4096
+      },
+      "before": {
+        "free_bytes": 9320259584,
+        "free_inodes": 6126806,
+        "ram_available_bytes": 7635038208,
+        "retained_bytes": 3309568,
+        "scratch_bytes": 37908480
+      },
+      "host_pids_checked": 164,
+      "observed_free_delta_bytes": 37892096,
+      "protected_files": 2566,
+      "python_financial_calls": 0,
+      "removed": [
+        {
+          "allocated_file_bytes": 35602432,
+          "files": 8440,
+          "path": ".maturin/q121-16-7/attempt-001/carry-packed-source-01/scratch/pytest",
+          "symlinks": {
+            "pure-controller-v1/16b83f39eb99218397db612b/alias": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-packed-source-01/scratch/pytest/pure-controller-v1/16b83f39eb99218397db612b/real",
+            "pure-controller-v1/96cf78d0b432bea6bd1a60b7/parent": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-packed-source-01/scratch/pytest/pure-controller-v1/96cf78d0b432bea6bd1a60b7",
+            "pure-controller-v1/9be5a8dcdb44cb861fcebab2/alias": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-packed-source-01/scratch/pytest/pure-controller-v1/9be5a8dcdb44cb861fcebab2/actual",
+            "pure-controller-v1/b51eb449d2c6fe461c4b9ed7/symlink/segment-0000.json": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-packed-source-01/scratch/pytest/pure-controller-v1/b51eb449d2c6fe461c4b9ed7/external",
+            "pure-controller-v1/c02525ede94df468375628eb/symlink/intent.json": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-packed-source-01/scratch/pytest/pure-controller-v1/c02525ede94df468375628eb/external",
+            "pure-controller-v1/d387bb3d03f2fa8ecf6d3cca/symlink/blobs/.campaign164-store.lock": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-packed-source-01/scratch/pytest/pure-controller-v1/d387bb3d03f2fa8ecf6d3cca/external",
+            "pure-controller-v1/f39fcd4f11007e00466bfaa0/other/694735d2026dd25f1fcedb44649393c5ae6c3644b717e84d9cc9f44750c50e2a.blob": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-packed-source-01/scratch/pytest/pure-controller-v1/f39fcd4f11007e00466bfaa0/real/694735d2026dd25f1fcedb44649393c5ae6c3644b717e84d9cc9f44750c50e2a.blob"
+          }
+        }
+      ],
+      "source_artifact_evidence_preserved": true,
+      "status": "PASS_HOST_VERIFIED_CLEANUP",
+      "stop_reason": null,
+      "wall_seconds": 2.006445291917771
+    },
+    {
+      "after": {
+        "free_bytes": 9354067968,
+        "free_inodes": 6135540,
+        "ram_available_bytes": 7630741504,
+        "retained_bytes": 4354048,
+        "scratch_bytes": 8192
+      },
+      "before": {
+        "free_bytes": 9352515584,
+        "free_inodes": 6135167,
+        "ram_available_bytes": 7644934144,
+        "retained_bytes": 4349952,
+        "scratch_bytes": 1667072
+      },
+      "host_pids_checked": 162,
+      "observed_free_delta_bytes": 1552384,
+      "protected_files": 2037,
+      "python_financial_calls": 0,
+      "removed": [
+        {
+          "allocated_file_bytes": 1331200,
+          "files": 322,
+          "path": ".maturin/q121-16-7/attempt-001/carry-packed-source-02/scratch/pytest",
+          "symlinks": {}
+        }
+      ],
+      "source_artifact_evidence_preserved": true,
+      "status": "PASS_HOST_VERIFIED_CLEANUP",
+      "stop_reason": null,
+      "wall_seconds": 1.1555488139856607
+    },
+    {
+      "after": {
+        "free_bytes": 9352798208,
+        "free_inodes": 6135486,
+        "ram_available_bytes": 7633989632,
+        "retained_bytes": 5349376,
+        "scratch_bytes": 12288
+      },
+      "before": {
+        "free_bytes": 9352380416,
+        "free_inodes": 6135387,
+        "ram_available_bytes": 7634182144,
+        "retained_bytes": 5345280,
+        "scratch_bytes": 438272
+      },
+      "host_pids_checked": 162,
+      "observed_free_delta_bytes": 417792,
+      "protected_files": 2019,
+      "python_financial_calls": 0,
+      "removed": [
+        {
+          "allocated_file_bytes": 241664,
+          "files": 55,
+          "path": ".maturin/q121-16-7/attempt-001/carry-packed-source-03/scratch/pytest",
+          "symlinks": {}
+        }
+      ],
+      "source_artifact_evidence_preserved": true,
+      "status": "PASS_HOST_VERIFIED_CLEANUP",
+      "stop_reason": null,
+      "wall_seconds": 1.4784510640893131
+    }
+  ],
+  "command_seconds": 56.005061043193564,
+  "commands": {
+    ".maturin/q121-16-7/attempt-001/carry-packed-source-01/commands/pure/receipt.json": {
+      "command": [
+        "/root/bobby/pool_alpha/quantbt/.venv/bin/python",
+        "-B",
+        "-m",
+        "tools.q121_runtime.carry167_packed_source",
+        "worker",
+        "pure"
+      ],
+      "exit_code": 1,
+      "log_sha256": "f0ca5544b0f1a3378c1cfe9442982c51e2cf8fa37069af5cacb0b1be471f0a21",
+      "observed_scratch_peak_bytes": 37908480,
+      "observed_tree_peak_rss_bytes": 360562688,
+      "output_wheels": {},
+      "python_financial_calls": 0,
+      "result": null,
+      "rust_pins_sha256": "533db96e72011b0b94f60cda8f23410b2c057bda033f1cd8dd9b5d1293273d9f",
+      "source_unchanged": true,
+      "status": "FAIL_RETAINED",
+      "stop_reason": "ValueError: COMMAND_NONZERO",
+      "wall_seconds": 44.471880574012175
+    },
+    ".maturin/q121-16-7/attempt-001/carry-packed-source-02/commands/pure/receipt.json": {
+      "command": [
+        "/root/bobby/pool_alpha/quantbt/.venv/bin/python",
+        "-B",
+        "-m",
+        "tools.q121_runtime.carry167_packed_successor",
+        "worker",
+        "pure"
+      ],
+      "exit_code": 1,
+      "log_sha256": "7b031a90c5ea63fca4e6eb6609b0892f6cdba5152ee2a214371380d4f698a5f8",
+      "observed_scratch_peak_bytes": 139264,
+      "observed_tree_peak_rss_bytes": 96071680,
+      "output_wheels": {},
+      "python_financial_calls": 0,
+      "result": null,
+      "rust_pins_sha256": "533db96e72011b0b94f60cda8f23410b2c057bda033f1cd8dd9b5d1293273d9f",
+      "source_unchanged": true,
+      "status": "FAIL_RETAINED",
+      "stop_reason": "ValueError: COMMAND_NONZERO",
+      "wall_seconds": 4.723557934165001
+    },
+    ".maturin/q121-16-7/attempt-001/carry-packed-source-03/commands/architecture/receipt.json": {
+      "command": [
+        "/root/bobby/pool_alpha/quantbt/.venv/bin/python",
+        "-B",
+        "tools/check_module_architecture.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "4ad282d45a23c171cf9ae7baebfaa86e70ab5ba4896a484643f27a6edb92c344",
+      "observed_scratch_peak_bytes": 438272,
+      "observed_tree_peak_rss_bytes": 48496640,
+      "output_wheels": {},
+      "python_financial_calls": 0,
+      "result": null,
+      "rust_pins_sha256": "533db96e72011b0b94f60cda8f23410b2c057bda033f1cd8dd9b5d1293273d9f",
+      "source_unchanged": true,
+      "status": "PASS",
+      "stop_reason": null,
+      "wall_seconds": 1.9901505520101637
+    },
+    ".maturin/q121-16-7/attempt-001/carry-packed-source-03/commands/pure/receipt.json": {
+      "command": [
+        "/root/bobby/pool_alpha/quantbt/.venv/bin/python",
+        "-B",
+        "-m",
+        "tools.q121_runtime.carry167_packed_fixture",
+        "worker",
+        "pure"
+      ],
+      "exit_code": 0,
+      "log_sha256": "bed977af493238c93af025062bc9f822221e9b9a2e6b437668db045df18cb29c",
+      "observed_scratch_peak_bytes": 438272,
+      "observed_tree_peak_rss_bytes": 94261248,
+      "output_wheels": {},
+      "python_financial_calls": 0,
+      "result": {
+        "financial_calls": 0,
+        "passed": 16
+      },
+      "rust_pins_sha256": "533db96e72011b0b94f60cda8f23410b2c057bda033f1cd8dd9b5d1293273d9f",
+      "source_unchanged": true,
+      "status": "PASS",
+      "stop_reason": null,
+      "wall_seconds": 4.819471983006224
+    }
+  },
+  "core_native_or_economics_changed": false,
+  "current_distinct_cold_nodes": 236,
+  "current_nodes_by_file": {
+    "tests/q12116/test_archive167_prepare_once.py": 14,
+    "tests/q12116/test_carry167_packed_archive.py": 36,
+    "tests/q12116/test_joint166_archive.py": 72,
+    "tests/q12116/test_joint166_archive_v2.py": 42,
+    "tests/q12116/test_joint166_archive_v2_integrity.py": 14,
+    "tests/tools/test_campaign164_packet.py": 32,
+    "tests/tools/test_campaign164_store.py": 26
+  },
+  "current_packed_nodes": 36,
+  "evidence": {
+    ".maturin/q121-16-7/attempt-001/carry-packed-source-01/cleanup/protected.json": "a9e96e2946ca00c9c7fb222e549b136d905da8dfbca6a2cb6a4c1a7f9e172fdc",
+    ".maturin/q121-16-7/attempt-001/carry-packed-source-01/cleanup/receipt.json": "bd011a6432adb46131d950b60e6192bffac54afd24ccf9db77d59771add1425f",
+    ".maturin/q121-16-7/attempt-001/carry-packed-source-01/cleanup/scratch-inventory.json": "bfaffa47a5c82e4f128f5ebb71e77e011b85c1a529e52e37c7e8fbb0c526f34f",
+    ".maturin/q121-16-7/attempt-001/carry-packed-source-01/commands/pure/boundary.json": "7f758e186e7bc2210cdcb4abca7c2ce04e3edbfac66765aa33c2d4beddd7f9d7",
+    ".maturin/q121-16-7/attempt-001/carry-packed-source-01/commands/pure/command.log": "f0ca5544b0f1a3378c1cfe9442982c51e2cf8fa37069af5cacb0b1be471f0a21",
+    ".maturin/q121-16-7/attempt-001/carry-packed-source-01/commands/pure/receipt.json": "beefb4891ba3f789d4c9122f0dacd1246d7ffd51e8c0dfd1bce7b5b55ede4088",
+    ".maturin/q121-16-7/attempt-001/carry-packed-source-01/commands/pure/test-results.json": "8a172d0fcabfcd4119590bef5f29d7475585bfcf088250a6d83ef497778936cd",
+    ".maturin/q121-16-7/attempt-001/carry-packed-source-01/mapping-recovery-preimages.json": "f57b91b0a07abd69f28c393d7e9192d8ff19850ee9149736b64fb057f7a7f6d6",
+    ".maturin/q121-16-7/attempt-001/carry-packed-source-01/seal.json": "ae0a5811396fae269419c61a4219199e92ae3212da77ec44c3de46aa38fd1396",
+    ".maturin/q121-16-7/attempt-001/carry-packed-source-02/cleanup/protected.json": "45883afdab1c9ba41c2d026eb2d1fb75019aa82160778ee057ff922620dc5731",
+    ".maturin/q121-16-7/attempt-001/carry-packed-source-02/cleanup/receipt.json": "8bff80509b625453d3e3ebc034c8d5e4d4c8c9b59548285b5789cbb6f09db335",
+    ".maturin/q121-16-7/attempt-001/carry-packed-source-02/cleanup/scratch-inventory.json": "d5656a554912065e2a538e76ef3cc433972cbc98dca1a61ef6f3fd8d9f21035c",
+    ".maturin/q121-16-7/attempt-001/carry-packed-source-02/commands/pure/boundary.json": "7f758e186e7bc2210cdcb4abca7c2ce04e3edbfac66765aa33c2d4beddd7f9d7",
+    ".maturin/q121-16-7/attempt-001/carry-packed-source-02/commands/pure/command.log": "7b031a90c5ea63fca4e6eb6609b0892f6cdba5152ee2a214371380d4f698a5f8",
+    ".maturin/q121-16-7/attempt-001/carry-packed-source-02/commands/pure/receipt.json": "4c03f95be0be9fd45e6fcba25a7efa8f276d8d4a795771de2140a62ff9c22d02",
+    ".maturin/q121-16-7/attempt-001/carry-packed-source-02/commands/pure/test-results.json": "c00ecd710ffbbbe8caedb32f4fe1e9ee19ad801637a768aa35e5a2d52e9e98f4",
+    ".maturin/q121-16-7/attempt-001/carry-packed-source-02/fixture-recovery-preimage.json": "d549f689bde89ef3bb5eeadf77ea8a41393023e2ce852a121c634f1e36c2342d",
+    ".maturin/q121-16-7/attempt-001/carry-packed-source-02/reuse.json": "3da6376fd952a825cb7a51fc22d54a7f6b241b8dc5a82bcfcf7ef22ff05d2f4b",
+    ".maturin/q121-16-7/attempt-001/carry-packed-source-02/seal.json": "17bcfb772249fc39b5456656144e16073785e9d40cb23823dfc7781179ecd862",
+    ".maturin/q121-16-7/attempt-001/carry-packed-source-03/cleanup/protected.json": "5b221ff0365047628c7892d6e4aecab0b21fb5431b9f46f176a137f88e682ad0",
+    ".maturin/q121-16-7/attempt-001/carry-packed-source-03/cleanup/receipt.json": "37aa7123bb7d0289107b9cdf3ce5c56dd1491c0187e66526f348780a4d0b81d8",
+    ".maturin/q121-16-7/attempt-001/carry-packed-source-03/cleanup/scratch-inventory.json": "2c77250961039753da17a7207bdae99f2e6b213d99a3668613881f0219233753",
+    ".maturin/q121-16-7/attempt-001/carry-packed-source-03/commands/architecture/receipt.json": "6af3527054b452382d9a7a61afd9db88318f4fdcc931ce3a66953154561f2539",
+    ".maturin/q121-16-7/attempt-001/carry-packed-source-03/commands/pure/boundary.json": "7f758e186e7bc2210cdcb4abca7c2ce04e3edbfac66765aa33c2d4beddd7f9d7",
+    ".maturin/q121-16-7/attempt-001/carry-packed-source-03/commands/pure/command.log": "bed977af493238c93af025062bc9f822221e9b9a2e6b437668db045df18cb29c",
+    ".maturin/q121-16-7/attempt-001/carry-packed-source-03/commands/pure/receipt.json": "2f10cd8255ff3427ee5a0974415819c6237d7ac7a0a6c40eebf2a9ee072d5331",
+    ".maturin/q121-16-7/attempt-001/carry-packed-source-03/commands/pure/test-results.json": "1bf39663d75b736e4b64bdca11e619d8794e3b74ba299c6f3cc4311a854c64c7",
+    ".maturin/q121-16-7/attempt-001/carry-packed-source-03/reuse.json": "9e261f78acc5307618c2d8fe08eddbff554b55cade06bb418d9000e68ef6c11d",
+    ".maturin/q121-16-7/attempt-001/carry-packed-source-03/seal.json": "c84a15bd38e4b1776f90408ea97f561b3fcd91f1fd3cec31f2c601d73b78e8a0"
+  },
+  "existing_store_v1_v2_nodes": 200,
+  "final_executed_nodes": 16,
+  "final_verified_reused_nodes": 220,
+  "full_study_writer_qualified": false,
+  "invalidated_fixture_passes": 3,
+  "mandatory_remaining": [
+    "retained_packet_transcode_full_field_readback_phase_cost_and_storage",
+    "request_registry_score_wrapper_undefined_and_complete_study_ledgers",
+    "current_carry28x128_mature_meta_continuous_public_return",
+    "legacy_native_owners_mode1_matched_soak_resources",
+    "phase16_8_final_artifacts_installed_coverage_docs_handoff"
+  ],
+  "new_builds": 0,
+  "new_native_accounts": 0,
+  "new_optimizer_proposals": 0,
+  "new_schema": "quantbt.q121167.packed.full_output.v1",
+  "original_financial_score_supplement_implemented": false,
+  "original_native_accounts_rerun": 0,
+  "peak_observed_rss_bytes": 360562688,
+  "peak_observed_scratch_bytes": 37908480,
+  "public_speedup_qualified": false,
+  "retained_actual_packet_transcode_qualified": false,
+  "retained_failures": [
+    "reader_mappingproxy_deletion",
+    "budget_fixture_mappingproxy_assignment"
+  ],
+  "schema": "quantbt.q121167.packed_archive_source_result.v1",
+  "source_pins_manifest": {
+    "path": ".maturin/q121-16-7/attempt-001/carry-packed-source-03/seal.json",
+    "pins": 1954,
+    "sha256": "c84a15bd38e4b1776f90408ea97f561b3fcd91f1fd3cec31f2c601d73b78e8a0"
+  },
+  "status": "PASS_PACKED_NATIVE_CAPTURE_SOURCE_NOT_FULL_STUDY",
+  "synthetic_fixture_scratch_removed_as_registered": true,
+  "v1_v2_defaults_qualified": true,
+  "whole_phase_qualified": false
+}

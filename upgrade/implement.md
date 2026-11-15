@@ -49965,6 +49965,24 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Packed capture source result /2026-11-15UTC:**
+[report](../docs/upgrades/q121-16/CARRY_PACKED_ARCHIVE_SOURCE_REPORT.md) and
+[index](../docs/upgrades/q121-16/carry_packed_archive_source_result.json):236current
+distinct nodes(220verifiedreuse/16final)/architecture/three hostcleanupsPASS.
+Explicit storage dialect shares existing capture/store/decoder;257logical
+arrays use two bounded fixture packets with independent ownership. V1/V2/caps
+unchanged; twoFAILs/threeinvalidatedfixturePASS preserved.0native/account/
+optimizer/build. Retained-packet transcode/cost, score/request/full-ledger
+writer and full28x128Carry/legacy owners/Mode1/soak/16.8remain mandatory.
+
+**Carry packed archive prospective source work /2026-11-15UTC:**
+[explicit packed schema admission](../docs/upgrades/q121-16/CARRY_PACKED_ARCHIVE_SOURCE_ADMISSION.md)
+packs captured arrays under unchanged packet caps with independent logical
+ownership/byte/field census. Shared capture/publication/decoder defaults retain
+V1/V2 behavior. Source/pure/architecture/hostcleanup precede retained-packet
+transcode and study writer integration.0native/account/optimizer/build; full
+request/score/wrapper/ledger writer and current28x128Carry remain mandatory.
+
 **Carry writer prepare-once source result /2026-11-15UTC:**
 [report](../docs/upgrades/q121-16/CARRY_WRITER_PREPARE_ONCE_REPORT.md) and
 [index](../docs/upgrades/q121-16/carry_writer_prepare_once_result.json):200actual

@@ -1,5 +1,14 @@
 # Build And Test Cleanup
 
+Latest Q121-16.7[packed capture source](upgrades/q121-16/CARRY_PACKED_ARCHIVE_SOURCE_REPORT.md):
+236distinct current cold nodes/architecture/three hostcleanupsPASS, twoFAILs kept,
+0native/account/optimizer/build.164/162/162hostPIDs,2566/2037/2019protected files;
+8440/322/55registered synthetic files/seven internal links removed without
+following. Observedfree+37892096B/+1552384B/+417792B, finalfree9352798208B;
+combinedretained5349376B/16MiB, emptyparents12288B. PeakRSS360562688B/scratch
+37908480B; commands56.005061s plus4.640445scleanup. All source/artifacts/actual
+accounts/data/FAILs/logs/env/cache kept. Whole writer/current Carry/16.7/16.8open.
+
 Latest Q121-16.7[Carry writer source](upgrades/q121-16/CARRY_WRITER_PREPARE_ONCE_REPORT.md):
 200actual cold nodes/architecture/hostcleanupPASS,0native/account/optimizer/build.
 163hostPIDs/2565protected files;8431synthetic files/seven internal links removed
