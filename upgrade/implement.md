@@ -49158,6 +49158,23 @@ CI/release/publication remain separate. Existing status below is the entry
 snapshot until new source/runtime/financial/visual evidence supersedes it.
 
 **Status:** PARTIAL_ELEVEN_CONTROLS_FOUR_PILOTS_FIVE_LONG_ACCOUNTS_AND_ECONOMICS_PASS_VISUALS_PENDING.
+Latest[optionsneighborlabelsource](../docs/upgrades/q121-16/OPTIONS_LABEL_SOURCE_REPORT.md):
+56freshnodes/3syntheticFigures/actualsame8request88pageplan/architecture/
+independentreview/hostcleanupPASS. Fixonlygeometry, noaccount/native/build.
+Originalcanvaslaw and2pxtolerance preserved; actualneighborintersection gets
+boundedshift, combinedboundaryrefuses beforewidthdamage. Qualifiedoldgeometry
+PASS impliesnoextraneighborbranch;4intrabarreceipts/36exports hash-verified,
+notrerun. Current43Figuredebits includeallfail/diagnostics/source,72missing
+optionpages wouldyield115/128. Actualoptionrenderstillrequired;coreinstalled
+plotproofinvaliduntil16.8, Rust/financialproducerresultsunchanged.
+**Options measured-neighbor repair / 2026-11-15:** follow
+[freshsource/missing-onlyrenderadmission](../docs/upgrades/q121-16/OPTIONS_LABEL_SOURCE_AND_RENDER_ADMISSION.md),
+sourceclock02:54:45--03:24:45UTC/600s/512MiB, atmost8syntheticFigures,
+8MiBnewsource/72MiBcombinedvisualretained. Exactoldgeometrypreimage matches
+runtime02seal. Patchonlyactualylabel/left-neighborintersection, preserveunits/
+numbers/clocks/pagecount andoracle2pxtolerance; qualifiedoldchartsmustremain
+exactno-op before reuse. Source/tests/census/review/architecture/hostcleanup
+precede72missingoptionpages; nofinance/native/build orwholephasePASS implied.
 Latest[final public visual progress](../docs/upgrades/q121-16/FINAL_PUBLIC_VISUAL_PROGRESS_REPORT.md):
 intrabar4requests/16pages/36exportsPASS; acceptedtotal32requests/298pages/628exports
 across8roles, notall12names. Optionslightdesktop12pages/25exports saved then
