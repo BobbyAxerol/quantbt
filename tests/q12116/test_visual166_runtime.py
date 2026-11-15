@@ -20,6 +20,19 @@ PAGE_ONE = "Page 1 size: 576 x 432 pts\n"
 PAGE_TWO = "Page 2 size: 576 x 432 pts\n"
 
 
+def test_geometry_uses_exact_pinned_draw_list_not_all_locator_candidates():
+    from tools.q121_runtime.visual166_geometry import drawn_tick_labels
+    def label(name, visible=True):
+        return SimpleNamespace(name=name, get_visible=lambda:visible)
+    first, hidden, second = label("drawn"), label("hidden", False), label("second")
+    inactive = label("off-view candidate")
+    ticks = [SimpleNamespace(label1=first, label2=hidden, get_visible=lambda:True),
+             SimpleNamespace(label1=second, label2=hidden, get_visible=lambda:True),
+             SimpleNamespace(label1=inactive, label2=hidden, get_visible=lambda:False)]
+    axis = SimpleNamespace(_update_ticks=lambda:ticks)
+    assert drawn_tick_labels(axis) == [first, second]
+
+
 def test_constructor_intent_creates_parent_and_never_overwrites(tmp_path):
     from tools.q121_runtime.visual166_worker import record_allocation
     folder = tmp_path/"new"/"allocations"

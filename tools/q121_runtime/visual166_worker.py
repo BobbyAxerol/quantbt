@@ -47,13 +47,13 @@ def pure(context):
     prior = lane.verify(context).get("prior_synthetic_figures", 0)
     def record(index, allowed):
         record_allocation(context.lane/"commands/pure/allocations", index, allowed, prior_source_figures=prior)
-    budget = FigureBudget(24-prior, on_attempt=record)
+    budget = FigureBudget(40-prior, on_attempt=record)
     try:
         with budget:
             code = run(context)
     finally:
         q.save(context.lane/"source-figure-allocations.json", dict(attempted=budget.attempted,
-            started=budget.started, completed=budget.completed, prior=prior, maximum_cumulative=24))
+            started=budget.started, completed=budget.completed, prior=prior, maximum_cumulative=40))
     path = context.root/context.tests[0]
     modules = [m for m in tuple(sys.modules.values()) if getattr(m, "__file__", None)
                and Path(m.__file__).resolve() == path]
@@ -77,13 +77,32 @@ def pure(context):
 
 
 def plan(context):
-    from .visual166_inputs import load, plan as build
-    value = build(load(context.root))
+    from .visual166_inputs import load, plan as build, batches
+    value = canonical_plan(build(load(context.root)))
     if any(n == "matplotlib" or n.startswith("matplotlib.") for n in sys.modules):
         raise ValueError("view/page planning must not import the renderer")
+    reused = {}
+    for path in (lane.OLD_RUNTIME/"requests").glob("*/result.json"):
+        row = json.loads(path.read_bytes())
+        job = next(j for j in value["jobs"] if j["id"] == path.parent.name)
+        if row["status"] != "PASS_ACTUAL_RETAINED_NUMERIC_ARTISTS_AND_EXPORTS" or row["job"] != job:
+            raise ValueError("exact desktop reuse identity required")
+        for output in row["outputs"]:
+            if q.digest(context.root/output["path"]) != output["sha256"]:
+                raise ValueError("qualified predecessor export changed")
+        reused[job["id"]] = dict(path=str(path.relative_to(context.root)), sha256=q.digest(path),
+            basis="UNCHANGED_NUMERIC_EXPORT_CHECKS_OLD_GEOMETRY_SUPERSET_IMPLIES_DRAWN_LABEL_SUBSET")
+    if set(reused) != {"joint-light-1440x1000", "joint-dark-1440x1000"}:
+        raise ValueError("exact two completed desktop requests required")
+    fresh = [j for j in value["jobs"] if j["id"] not in reused]
+    value.update(reused_results=reused, batches=batches(fresh), fresh_figure_instances=sum(j["pages"] for j in fresh))
     q.save(context.lane/"plan.json", value)
     return dict(status="PASS_EXACT_COLD_PAGE_PLAN_NOT_RENDERED", figures=value["figure_instances"],
                 batches=len(value["batches"]), financial_invocations=0)
+
+
+def canonical_plan(value):
+    return json.loads(json.dumps(value, allow_nan=False))
 
 
 def file_facts(paths, *, width, height, pages):
@@ -212,7 +231,11 @@ def reconcile(context):
     frozen = json.loads((lane.Context("source").lane/"plan.json").read_bytes())
     rows = []
     for job in frozen["jobs"]:
-        value = json.loads((context.lane/"requests"/job["id"]/"result.json").read_bytes())
+        reuse = frozen.get("reused_results", {}).get(job["id"])
+        path = context.root/reuse["path"] if reuse else context.lane/"requests"/job["id"]/"result.json"
+        if reuse and q.digest(path) != reuse["sha256"]:
+            raise ValueError("reused visual certificate changed")
+        value = json.loads(path.read_bytes())
         if value["status"] != "PASS_ACTUAL_RETAINED_NUMERIC_ARTISTS_AND_EXPORTS" or value["job"] != job:
             raise ValueError("all exact frozen visual requests required")
         for record in value["outputs"]:

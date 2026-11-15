@@ -166,9 +166,9 @@ def validate_page(figure, *, source_view=None):
     pixels = np.asarray(figure.canvas.buffer_rgba())
     if pixels[:, :, :3].std() < 5:
         raise ValueError("blank rendered canvas")
-    validate_geometry(figure)
+    geometry = validate_geometry(figure)
     return dict(numeric_values=values, fact_fragments=facts, unavailable_tiles=unavailable,
-                width=int(pixels.shape[1]), height=int(pixels.shape[0]))
+                width=int(pixels.shape[1]), height=int(pixels.shape[0]), geometry=geometry)
 
 
 def _category_facts(panel):
