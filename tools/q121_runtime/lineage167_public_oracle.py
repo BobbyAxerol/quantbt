@@ -6,7 +6,7 @@ import math
 import numpy as np
 
 from .lineage167_public_inputs import (expected_counts,admitted_request,admitted_tasks,
-    admitted_windows,DAY,HOUR,FEB,MAR,APR)
+    admitted_windows,DAY,HOUR,JAN,FEB,MAR,APR)
 
 
 def require(value,reason):
@@ -59,12 +59,15 @@ def score(value,request):
     return dict(status="PASS_INDEPENDENT_DAILY_PATH",sample_count=len(nav),raw_sharpe=value.raw_sharpe)
 
 
-def lineage(snapshot,financial,*,kind,packets=None,requests=None,prefix=False):
+def lineage(snapshot,financial,*,kind,packets=None,requests=None,prefix=False,retained_presentation_clock=False):
     data=snapshot.metadata()
     roster=admitted_tasks(kind)
     physical,logical,generations=(7,7,6) if kind=="public-fixed" else (2,4,2)
     roles={"candidate_is":2,"counterfactual_forward":2,"deployment":1,"selected_replay":2} if kind=="public-fixed" else {"candidate_is":4}
     require(type(prefix) is bool and (not prefix or kind=="public-fixed"),"registered public prefix only")
+    require(type(retained_presentation_clock) is bool and (not retained_presentation_clock or prefix),
+        "known presentation-clock assessment only on the retained prefix")
+    clock_issues=[]
     if prefix:
         roster=roster[:5];physical=logical=5
         roles={"candidate_is":2,"counterfactual_forward":2,"deployment":1}
@@ -156,9 +159,17 @@ def lineage(snapshot,financial,*,kind,packets=None,requests=None,prefix=False):
         require(request_identity(request)==contract,"original request fingerprint")
         source=sources[span];labels=dict(source["labels"])
         opening,closing,retention=window
+        source_opening=opening
+        if retained_presentation_clock and ordinal==5:
+            require(task["role"]=="deployment" and opening==FEB and closing==APR,
+                "only the registered saved deployment has a clock exception")
+            source_opening=JAN
+            clock_issues.append(dict(financial_span_id=span,status="UNQUALIFIED_RETAINED_PRODUCER_CLOCK",
+                source_opening_at_ns=JAN,actual_request_opening_at_ns=FEB,
+                source_first_action_at_ns=JAN+HOUR,actual_request_first_action_at_ns=FEB+HOUR))
         require(source["kind"]=="financial_window" and source["outcome"]=="COMPLETE"
             and source["request_contract"]==contract and all(labels.get(k)==v for k,v in
-                dict(opening_at_ns=opening,closing_at_ns=closing,first_action_at_ns=opening+HOUR,
+                dict(opening_at_ns=source_opening,closing_at_ns=closing,first_action_at_ns=source_opening+HOUR,
                     retention=retention,route="event_driven",continuous_deployment=ordinal>=5).items()),
             "exact source financial window/retention")
         require(source["source"]=="execute_financial_window",
@@ -194,13 +205,17 @@ def lineage(snapshot,financial,*,kind,packets=None,requests=None,prefix=False):
         aliases=[t for t in data["logical_tasks"] if t["disposition"]=="ALIAS"]
         require(len(aliases)==2 and all(t["financial_span_id"] is None for t in aliases),
             "exact full-IS/shard aliases never open another account")
-    return dict(status="PASS_EXACT_FIXED_LINEAGE_ROSTER",physical_accounts=physical,
-        logical_tasks=logical,strategy_evaluations=generations,roles=roles)
+    require(not retained_presentation_clock or len(clock_issues)==1,"exactly one retained bad source clock")
+    return dict(status="FINANCIAL_AND_OTHER_JOINS_QUALIFIED_SOURCE_CLOCK_UNQUALIFIED" if clock_issues
+        else "PASS_EXACT_FIXED_LINEAGE_ROSTER",physical_accounts=physical,
+        logical_tasks=logical,strategy_evaluations=generations,roles=roles,
+        source_clock_qualified=not clock_issues,clock_issues=clock_issues)
 
 
 def selected_replays(snapshot,financial,packets,requests,parent):
     data=snapshot.metadata()
-    require(parent["status"]=="PASS_RETAINED_FIVE_ACCOUNT_PREFIX","qualified saved deployment parent")
+    require(parent["status"] in {"PASS_RETAINED_FIVE_ACCOUNT_PREFIX",
+        "FINANCIAL_PARENT_QUALIFIED_SOURCE_CLOCK_UNQUALIFIED"},"qualified saved financial deployment parent")
     require(data["coverage_complete"] and data["capture_closed"] and not data["reasons"]
         and data["logical_task_count"]==data["physical_account_count"]==2
         and data["strategy_evaluations"]==0 and not data["full_study_qualified"],
@@ -227,9 +242,14 @@ def selected_replays(snapshot,financial,packets,requests,parent):
             and not task["generation_ids"] and task["source_task_id"] is None
             and task["request_contract"]==contract and tuple(task["bridge_invocations"])==(ordinal,),
             "exact prebuilt replay task/source")
-        require(labels==dict(generation_contract="prebuilt_financial_window_no_strategy_dispatch_v1",
+        expected_labels=dict(generation_contract="prebuilt_financial_window_no_strategy_dispatch_v1",
             policy="same_sealed_deployment",retention=retention,parent_run_id=parent["run_id"],
-            parent_financial_span=parent["deployment_span"],parent_request=parent["deployment_request"]),
+            parent_financial_span=parent["deployment_span"],parent_request=parent["deployment_request"])
+        if "source_clock_qualified" in parent:
+            require(parent["source_clock_qualified"] is False and parent["original_source_bytes_rewritten"] is False,
+                "old source clock remains unqualified and unmodified")
+            expected_labels["parent_source_clock_qualified"]=False
+        require(labels==expected_labels,
             "explicit cross-run saved deployment provenance")
         source=sources[span]
         require(source["kind"]=="financial_window" and source["request_contract"]==contract
@@ -250,4 +270,5 @@ def selected_replays(snapshot,financial,packets,requests,parent):
         account(packet["native"],request)
         if ordinal==1:require(contract==parent["deployment_request"],"score replay equals retained deployment request")
     return dict(status="PASS_TWO_CROSS_RUN_SELECTED_REPLAYS",physical_accounts=2,logical_tasks=2,
-        strategy_evaluations=0,parent_run_id=parent["run_id"])
+        strategy_evaluations=0,parent_run_id=parent["run_id"],source_clock_qualified=True,
+        parent_source_clock_qualified=parent.get("source_clock_qualified",True))

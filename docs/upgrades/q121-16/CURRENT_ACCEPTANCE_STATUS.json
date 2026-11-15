@@ -4,6 +4,25 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "phase_16_7_public_lineage_completion": {
+      "report": "docs/upgrades/q121-16/WFO_LINEAGE_COMPLETION_REPORT.md",
+      "evidence_index": "docs/upgrades/q121-16/wfo_public_lineage_completion_result.json",
+      "status": "FOUR_UNRUN_INVOCATIONS_QUALIFIED_RETAINED_PARENT_CLOCK_UNQUALIFIED",
+      "current_distinct_cold_nodes": 143,
+      "new_native_invocations": 4,
+      "combined_actual_native_invocations": 9,
+      "combined_logical_tasks": 11,
+      "combined_actual_generations": 8,
+      "remaining_unrun_fixed_invocations": 0,
+      "old_account_reruns": 0,
+      "new_optimizer_proposals": 0,
+      "new_control_source_clocks_qualified": true,
+      "old_parent_source_clock_qualified": false,
+      "fresh_full_public_backtest_return_qualified": false,
+      "architecture": "PASS",
+      "host_cleanup": "PASS",
+      "whole_phase_qualified": false
+    },
     "phase_16_7_public_lineage_prefix": {
       "report": "docs/upgrades/q121-16/WFO_PUBLIC_LINEAGE_PREFIX_REPORT.md",
       "evidence_index": "docs/upgrades/q121-16/wfo_public_lineage_prefix_result.json",
@@ -15,6 +34,7 @@
       "original_public_return": "FAIL_RETAINED_POST_FINANCE_ATTACHMENT",
       "original_deployment_span_clock_qualified": false,
       "remaining_unrun_invocations": 4,
+      "historical_then_unrun_count_superseded_by": "phase_16_7_public_lineage_completion",
       "source_fixes": ["duplicate_scope_attachment", "economic_policy_part_clock_labels"],
       "architecture": "PASS",
       "host_cleanup_receipts_pass": 8,

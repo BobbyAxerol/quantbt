@@ -183,12 +183,14 @@ def execute(context,kind):
                     parts.append(FinancialWfoWindowV1(route="event_driven",index=index,
                         provider=endpoint.config.wfo_financial_provider,params={"scale":1},interval_ns=HOUR,
                         source_signature=market_signature(frame,index)))
-                index=frame.index[(ticks>FEB)&(ticks<=APR)]
-                payload=stitch_financial_windows(parts,index)
+                # Keep the original padded presentation index; only policy parts
+                # authorize the economic window and actual request clocks.
+                payload=stitch_financial_windows(parts,frame.index)
                 for retention in ("score","audit"):
                     labels=tuple(sorted(dict(generation_contract="prebuilt_financial_window_no_strategy_dispatch_v1",
                         policy="same_sealed_deployment",retention=retention,parent_run_id=parent["run_id"],
-                        parent_financial_span=parent["deployment_span"],parent_request=parent["deployment_request"]).items()))
+                        parent_financial_span=parent["deployment_span"],parent_request=parent["deployment_request"],
+                        parent_source_clock_qualified=parent["source_clock_qualified"]).items()))
                     with task_scope("selected_replay",labels=labels):
                         replay=execute_window(replace(endpoint.config.wfo_execution_config,
                             report_level=retention),frame,payload)
@@ -279,12 +281,13 @@ def main(context,name):
         if any(row["status"]!="PASS_EXACT_PUBLIC_FINANCIAL_LINEAGE" for row in rows):
             raise ValueError("both exact public lineage controls required")
         parent=json.loads((context.lane/"prefix-recovery.json").read_bytes())
-        q.save(context.lane/"reconciliation.json",dict(status="PASS_NINE_NATIVE_INVOCATIONS_ELEVEN_LOGICAL_TASKS",
+        q.save(context.lane/"reconciliation.json",dict(status="NINE_NATIVE_INVOCATIONS_RECONCILED_RETAINED_PARENT_CLOCK_UNQUALIFIED",
             native_invocations=5+sum(row["native_invocations"] for row in rows),
             logical_tasks=5+sum(row["lineage"]["logical_tasks"] for row in rows),
             strategy_evaluations=6+sum(row["lineage"]["strategy_evaluations"] for row in rows),
             primary_public_result="ORIGINAL_ATTACHMENT_FAIL_RETAINED_METADATA_COLD_FIX_QUALIFIED",
             fresh_full_public_return="REQUIRES_CURRENT_CARRY_STUDY",parent_run_id=parent["run_id"],
+            retained_parent_source_clock_qualified=False,new_selected_replay_source_clock_qualified=True,
             optimizer_proposals=0))
         return 0
     raise ValueError("unregistered financial lineage public worker")

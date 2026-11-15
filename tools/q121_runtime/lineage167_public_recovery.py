@@ -9,6 +9,19 @@ from . import qualify as q
 PRIOR=".maturin/q121-16-7/attempt-001/financial-lineage-public-02"
 RUNTIME="src/quantbt/backends/financial_wfo_runtime.py"
 PUBLIC_SCOPE="THROUGH_PUBLIC_DEPLOYMENT_NOT_EXTERNAL_REPLAYS"
+CLOCK_BEFORE='''period = window.period
+labels = (("closing_at_ns", period.closing_at_ns), ("continuous_deployment", bool(window.parts)),
+          ("first_action_at_ns", period.first_action_at_ns),
+          ("opening_at_ns", period.opening_at_ns), ("retention", config.report_level),
+          ("route", window.route), ("source_signature", window.source_signature))
+'''
+CLOCK_AFTER='''first = (window.parts[0] if window.parts else window).period
+last = (window.parts[-1] if window.parts else window).period
+labels = (("closing_at_ns", last.closing_at_ns), ("continuous_deployment", bool(window.parts)),
+          ("first_action_at_ns", first.first_action_at_ns),
+          ("opening_at_ns", first.opening_at_ns), ("retention", config.report_level),
+          ("route", window.route), ("source_signature", window.source_signature))
+'''
 
 
 def need(value,reason):
@@ -29,8 +42,8 @@ def values_method(root):
     return namespace["values"]
 
 
-def metadata_delta(before,after):
-    """Authenticate the one allowed mapping change across the complete module."""
+def metadata_delta(before,after,*,include_clock_fix=False):
+    """Authenticate registered metadata/label edits across the complete module."""
     old,new=ast.parse(before),ast.parse(after)
     functions=[n for n in old.body if isinstance(n,ast.FunctionDef) and n.name=="attach_financial_wfo_result"]
     need(len(functions)==1,"one attachment function")
@@ -42,8 +55,19 @@ def metadata_delta(before,after):
     expected=ast.parse('dict(scope="'+PUBLIC_SCOPE+'", **lineage.metadata())').body[0].value
     need(ast.dump(targets[0].value)==ast.dump(expected),"original exact duplicate-scope expression")
     targets[0].value=ast.parse('{**lineage.metadata(), "scope":"'+PUBLIC_SCOPE+'"}').body[0].value
+    need(type(include_clock_fix) is bool,"explicit clock delta contract")
+    if include_clock_fix:
+        execution=[n for n in old.body if isinstance(n,ast.FunctionDef) and n.name=="execute_financial_window"]
+        need(len(execution)==1,"one financial window owner")
+        condition=ast.dump(ast.parse("current_capture() is not None").body[0].value)
+        blocks=[n for n in execution[0].body if isinstance(n,ast.If) and ast.dump(n.test)==condition]
+        need(len(blocks)==1 and not blocks[0].orelse,"one original opt-in label block")
+        need([ast.dump(n) for n in blocks[0].body]==[ast.dump(n) for n in ast.parse(CLOCK_BEFORE).body],
+            "exact original presentation-index label block")
+        blocks[0].body=ast.parse(CLOCK_AFTER).body
     need(ast.dump(old)==ast.dump(new),"only metadata mapping may change; full module AST")
-    return dict(status="PASS_EXACT_METADATA_ONLY_AST_DELTA",financial_execution_changed=False)
+    return dict(status="PASS_EXACT_METADATA_AND_CLOCK_LABEL_AST_DELTA" if include_clock_fix
+        else "PASS_EXACT_METADATA_ONLY_AST_DELTA",financial_execution_changed=False)
 
 
 def typed_snapshots(lineage,financial):
@@ -99,7 +123,7 @@ def recover(context):
     preimage=json.loads((old/"pre-metadata-source.json").read_bytes())[RUNTIME]
     need(hashlib.sha256(preimage["source"].encode()).hexdigest()==preimage["sha256"]==seal["pins"][RUNTIME],
         "authenticated original failing source bytes")
-    delta=metadata_delta(preimage["source"],(context.root/RUNTIME).read_text())
+    delta=metadata_delta(preimage["source"],(context.root/RUNTIME).read_text(),include_clock_fix=True)
     for name,sha in json.loads(context.native_pins.read_bytes()).items():
         need(q.digest(context.root/name)==sha,"unchanged native source: "+name)
     data=json.loads((case/"lineage.json").read_bytes())
@@ -127,12 +151,14 @@ def recover(context):
         money.append(account(saved.result.native,request))
         need(json.loads(path.with_name(path.name+"-account-check.json").read_bytes())==money[-1],
             "original per-account gate matches cold remeasurement")
-    checked=qualify_lineage(source,bridge,kind="public-fixed",packets=packets,requests=requests,prefix=True)
+    checked=qualify_lineage(source,bridge,kind="public-fixed",packets=packets,requests=requests,prefix=True,
+        retained_presentation_clock=True)
     deployment=source.logical_tasks[-1]
-    result=dict(status="PASS_RETAINED_FIVE_ACCOUNT_PREFIX",run_id=source.run_id,
+    result=dict(status="FINANCIAL_PARENT_QUALIFIED_SOURCE_CLOCK_UNQUALIFIED",run_id=source.run_id,
         deployment_span=deployment.financial_span_id,deployment_request=deployment.request_contract,
         lineage=checked,accounts=money,source_delta=delta,source_revision=source.producer_revision,
         original_public_result="FAIL_RETAINED_POST_FINANCE_ATTACHMENT",financial_invocations_new=0,
+        source_clock_qualified=False,original_source_bytes_rewritten=False,
         old_seal_sha256=q.digest(old/"seal.json"),lineage_sha256=q.digest(case/"lineage.json"),
         work_sha256=q.digest(case/"work.json"),manifest_sha256=q.digest(case/"research-manifest.json"),
         maximum_native_packet_bytes=max(sum(p["manifest"]["payloads"][k]["raw_bytes"]

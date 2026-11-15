@@ -1,5 +1,13 @@
 # Build And Test Cleanup
 
+Latest Q121-16.7[remaining four lineage invocations](upgrades/q121-16/WFO_LINEAGE_COMPLETION_REPORT.md):
+143current coldPASS/allnewruntime gates/hostcleanupPASS.161PIDs/5269protected
+files, only2import+13pytest files removed; observedfree+6172672B, finalfree
+9605398528B, retained4349952B/32MiB plus14983168Bprotected oldevidence, empty
+scratchparent4096B. All packets/inputs/source/FAILs/wheel/data/env/cache kept;
+four new accounts, no oldaccount/optimizer rerun or build. Original bad clock
+and public-returnFAIL remain; no wholephase/installed/native-staging claim.
+
 Latest Q121-16.7[public lineage prefix](upgrades/q121-16/WFO_PUBLIC_LINEAGE_PREFIX_REPORT.md):
 108current coldPASS/architecture/eight host cleanupsPASS; five actual accounts
 and all six commandFAILs/full requests/packets/source preimages/wheel/data/envs

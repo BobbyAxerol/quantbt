@@ -20,13 +20,23 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+[Four remaining public lineage controls](WFO_LINEAGE_COMPLETION_REPORT.md):
+143current cold nodes/architecture/cold-parent/exact-wheel staging/surface and
+all4previously unrun native invocationsPASS, hostcleanupPASS. Combined9actual/
+11logical/8generation census reconciles without rerunning the old five. New
+score-audit and two IS/full-shard controls have correct current clocks; the
+original parent span11clock and public-returnFAIL remain unqualified/retained,
+not a wholephase or full-current-public-backtestPASS. Whole counters/legacy,
+Mode1/current Carry/mature meta/soak and16.8remain mandatory.
+
 [Public lineage five-account prefix](WFO_PUBLIC_LINEAGE_PREFIX_REPORT.md):
 five actual accounts/full requests/native outputs/independent money checks are
 retained,0optimizer/repeated accounts. A duplicate-scope public attachment bug
 and presentation-index-versus-economic-clock telemetry defect are now repaired
 with108current coldPASS/architecture/eight host cleanupsPASS. Original public
-returnFAIL and wrong deployment span11clock remain; strict prefix isHELD,
-four originally unrun invocations remainHELD. Fresh current full-public return
+returnFAIL and wrong deployment span11clock remain; strict prefix isHELD.
+Its then-unrun four invocations are now qualified by the completion above.
+Fresh current full-public return
 and correct clock lineage are still required, alongside legacy/whole counters,
 Mode1/current Carry/soak and16.8. Historical source counts below predate these
 two narrowly scoped repairs and are not a new final-source installed certificate.

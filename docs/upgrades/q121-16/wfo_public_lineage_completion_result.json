@@ -1,0 +1,289 @@
+{
+  "all_commands_pass": true,
+  "cases": {
+    "exact-alias": {
+      "accounts": [
+        {
+          "balances": {
+            "0:0": [
+              20000,
+              0,
+              0,
+              0,
+              18,
+              56,
+              0
+            ]
+          },
+          "daily_observations": 31,
+          "nav": 20038.0,
+          "status": "PASS_INDEPENDENT_NATIVE_AMOUNTS"
+        },
+        {
+          "balances": {
+            "0:0": [
+              20000,
+              0,
+              0,
+              0,
+              35,
+              108,
+              0
+            ]
+          },
+          "daily_observations": 59,
+          "nav": 20073.0,
+          "status": "PASS_INDEPENDENT_NATIVE_AMOUNTS"
+        }
+      ],
+      "daily": [],
+      "kind": "exact-alias",
+      "lineage": {
+        "clock_issues": [],
+        "logical_tasks": 4,
+        "physical_accounts": 2,
+        "roles": {
+          "candidate_is": 4
+        },
+        "source_clock_qualified": true,
+        "status": "PASS_EXACT_FIXED_LINEAGE_ROSTER",
+        "strategy_evaluations": 2
+      },
+      "lineage_sha256": "2c8d01e1f698f21d76eaf01f39abc3855ede593f0f980a9c1bce5df0381f5aa4",
+      "native_invocations": 2,
+      "optimizer_proposals": 0,
+      "original_requests": 2,
+      "research_manifest_sha256": "bf28730c4800e7204e170e5fb2efb1563d1c4b4661428405adff57228f7e7ee7",
+      "source_sha256": "de41c3c594188caa46428796517683f2951455758f22b64330fa06a2e21c8c09",
+      "status": "PASS_EXACT_PUBLIC_FINANCIAL_LINEAGE",
+      "work_sha256": "43ac568308f9c5e20ba430eb81433e9105e025e7c74655ab21af1cdf418a63a6"
+    },
+    "selected-only": {
+      "accounts": [
+        {
+          "balances": {
+            "0:0": [
+              20000,
+              0,
+              0,
+              0,
+              36,
+              106,
+              0
+            ]
+          },
+          "daily_observations": 59,
+          "nav": 20070.0,
+          "status": "PASS_INDEPENDENT_NATIVE_AMOUNTS"
+        },
+        {
+          "balances": {
+            "0:0": [
+              20000,
+              0,
+              0,
+              0,
+              36,
+              106,
+              0
+            ]
+          },
+          "daily_observations": 59,
+          "nav": 20070.0,
+          "status": "PASS_INDEPENDENT_NATIVE_AMOUNTS"
+        }
+      ],
+      "daily": [
+        {
+          "raw_sharpe": 9.637001216802272,
+          "sample_count": 59,
+          "status": "PASS_INDEPENDENT_DAILY_PATH"
+        },
+        {
+          "raw_sharpe": 9.637001216802272,
+          "sample_count": 59,
+          "status": "PASS_INDEPENDENT_DAILY_PATH"
+        }
+      ],
+      "kind": "selected-only",
+      "lineage": {
+        "logical_tasks": 2,
+        "parent_run_id": "public-lineage-public-fixed",
+        "parent_source_clock_qualified": false,
+        "physical_accounts": 2,
+        "source_clock_qualified": true,
+        "status": "PASS_TWO_CROSS_RUN_SELECTED_REPLAYS",
+        "strategy_evaluations": 0
+      },
+      "lineage_sha256": "aaaf1584f1b2a03322f97329fcd4ecb00101b03f799f22da09cef3cf710a9d00",
+      "native_invocations": 2,
+      "optimizer_proposals": 0,
+      "original_requests": 2,
+      "research_manifest_sha256": "3311f93004742e3044685a4bc92b6470c1f758c91013401b62370840f753bdb4",
+      "source_sha256": "3b6a0c06c65c8984e555db4bfe7f5bb151b50cd11c549e1998bce4f9cb010226",
+      "status": "PASS_EXACT_PUBLIC_FINANCIAL_LINEAGE",
+      "work_sha256": "f66a75f423b5b9b4f85cd16cb43b6745ee4ace29c333da20577f03e37458c3b5"
+    }
+  },
+  "cleanup": {
+    "after": {
+      "free_bytes": 9605398528,
+      "free_inodes": 6147821,
+      "new_forecast_bytes": 0,
+      "protected_previous_bytes": 14983168,
+      "ram_available_bytes": 7772024832,
+      "retained_bytes": 4349952,
+      "scratch_bytes": 4096
+    },
+    "before": {
+      "free_bytes": 9599225856,
+      "free_inodes": 6147772,
+      "new_forecast_bytes": 0,
+      "protected_previous_bytes": 14983168,
+      "ram_available_bytes": 7787880448,
+      "retained_bytes": 4345856,
+      "scratch_bytes": 6189056
+    },
+    "host_pids_checked": 161,
+    "observed_free_delta_bytes": 6172672,
+    "protected_files": 5269,
+    "python_financial_calls": 0,
+    "removed": [
+      {
+        "allocated_file_bytes": 5988352,
+        "files": 2,
+        "path": ".maturin/q121-16-7/attempt-001/financial-lineage-completion-01/scratch/import",
+        "symlinks": {}
+      },
+      {
+        "allocated_file_bytes": 53248,
+        "files": 13,
+        "path": ".maturin/q121-16-7/attempt-001/financial-lineage-completion-01/scratch/pytest",
+        "symlinks": {}
+      }
+    ],
+    "source_artifact_evidence_preserved": true,
+    "status": "PASS_HOST_VERIFIED_CLEANUP",
+    "stop_reason": null,
+    "wall_seconds": 1.7274948270060122
+  },
+  "completed_account_reruns": 0,
+  "current_distinct_tests": 143,
+  "evidence_sha256": {
+    ".maturin/q121-16-7/attempt-001/financial-lineage-completion-01/cases/exact-alias/result.json": "76da90ed8dfd0577edc2df23dfe6307316888d4fabbc4557bda35f0cc419c98f",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-completion-01/cases/selected-only/result.json": "e2cd71416581627a398628acc3e75118e369002c74c337efbb43c94e2dad2bc1",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-completion-01/cleanup/receipt.json": "bebabc84ed58b11701d4e007e5c32c5f4b6c8ccddb48f3d97405a203a6fdb1e4",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-completion-01/commands/architecture/receipt.json": "3734bf4c6ffcca00cc9c746a25db584543b43b9898a0e8f4fae33dbe73793aea",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-completion-01/commands/cold-prefix/receipt.json": "c2f821db11424f1494aaa4e7e7b0f4c9d838c350e24a144870ca89bbcfcb28a3",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-completion-01/commands/control-exact-alias/receipt.json": "4e5984beb4652d9ff8389b13bb046f88320c6421f61a862804c0b90893eda802",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-completion-01/commands/control-selected-only/receipt.json": "c643f34d8cc105b94418798e346384530b222381cec6550dd3e083af14b4ecef",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-completion-01/commands/pure/receipt.json": "64609eb7db04d9b8ddf1fe5cfb99c21a3d7f47128f95dd7baa4e59a9cb9d0c07",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-completion-01/commands/reconcile/receipt.json": "944c7b65e86d29347514161d81b34c4e84f724f50b5245fe48fe6aea0923c32c",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-completion-01/commands/stage/receipt.json": "844a922ad61964ed38eb436e506224017a478e6380605368e989609610e403c0",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-completion-01/commands/surface/receipt.json": "f9ca72e740f655f87eea5b8b29eed7f8e1e790ad38ebd3795c3ba98bbefc9a55",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-completion-01/prefix-recovery.json": "1a2dc23b64ba93e4badd2ff23de48e08bd843b53c8848c6ed0e3c0c84f4e212e",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-completion-01/reconciliation.json": "4970567ba9db4b7640aa1328c9ed3dca6d67982f6573976d3071a60a894445b1",
+    ".maturin/q121-16-7/attempt-001/financial-lineage-completion-01/seal.json": "8663adb2f9a6d22978ce002cb24634f6d33bf26383cc7b3f88d3f24bf4e4bc72"
+  },
+  "final_resource_state": {
+    "free_bytes": 9605181440,
+    "free_inodes": 6147793,
+    "new_forecast_bytes": 0,
+    "protected_previous_bytes": 14983168,
+    "ram_available_bytes": 7763607552,
+    "retained_bytes": 4354048,
+    "scratch_bytes": 4096
+  },
+  "fresh_current_full_public_return_qualified": false,
+  "new_cleanup_seconds": 1.7274948270060122,
+  "new_command_seconds": 42.1247283576522,
+  "new_native_invocations": 4,
+  "new_optimizer_proposals": 0,
+  "parent_disposition": {
+    "lineage": {
+      "clock_issues": [
+        {
+          "actual_request_first_action_at_ns": 1612141200000000000,
+          "actual_request_opening_at_ns": 1612137600000000000,
+          "financial_span_id": 11,
+          "source_first_action_at_ns": 1609462800000000000,
+          "source_opening_at_ns": 1609459200000000000,
+          "status": "UNQUALIFIED_RETAINED_PRODUCER_CLOCK"
+        }
+      ],
+      "logical_tasks": 5,
+      "physical_accounts": 5,
+      "roles": {
+        "candidate_is": 2,
+        "counterfactual_forward": 2,
+        "deployment": 1
+      },
+      "source_clock_qualified": false,
+      "status": "FINANCIAL_AND_OTHER_JOINS_QUALIFIED_SOURCE_CLOCK_UNQUALIFIED",
+      "strategy_evaluations": 6
+    },
+    "original_public_result": "FAIL_RETAINED_POST_FINANCE_ATTACHMENT",
+    "original_source_bytes_rewritten": false,
+    "source_clock_qualified": false,
+    "status": "FINANCIAL_PARENT_QUALIFIED_SOURCE_CLOCK_UNQUALIFIED"
+  },
+  "peak_rss_bytes": 328208384,
+  "peak_scratch_bytes": 6189056,
+  "prior_cost": {
+    "cleanup_seconds": 10.24530835612677,
+    "command_seconds": 59.457496497780085,
+    "index": "docs/upgrades/q121-16/wfo_public_lineage_prefix_result.json",
+    "index_sha256": "7f3bb8c953bf4385cea24956574cf68b9c33b437c1347891924bdffdda70a054",
+    "original_deployment_span_clock": "UNQUALIFIED_PRESENTATION_INDEX_JAN1_NOT_ACTUAL_FEB1",
+    "original_public_control": "FAIL_RETAINED_POST_FINANCE_ATTACHMENT",
+    "recharged": false
+  },
+  "reconciliation": {
+    "fresh_full_public_return": "REQUIRES_CURRENT_CARRY_STUDY",
+    "logical_tasks": 11,
+    "native_invocations": 9,
+    "new_selected_replay_source_clock_qualified": true,
+    "optimizer_proposals": 0,
+    "parent_run_id": "public-lineage-public-fixed",
+    "primary_public_result": "ORIGINAL_ATTACHMENT_FAIL_RETAINED_METADATA_COLD_FIX_QUALIFIED",
+    "retained_parent_source_clock_qualified": false,
+    "status": "NINE_NATIVE_INVOCATIONS_RECONCILED_RETAINED_PARENT_CLOCK_UNQUALIFIED",
+    "strategy_evaluations": 8
+  },
+  "required_remaining": [
+    "current_full_public_Carry_return_and_clock_lineage",
+    "whole_six_counter_and_legacy_producers",
+    "Mode1_full_path_regression_and_matched_measurements",
+    "full_current_Carry_mature_meta",
+    "reset_cancel_soak",
+    "16_8_final_artifacts_installed_coverage_handoff"
+  ],
+  "schema": "quantbt.q121167.remaining_public_lineage.v1",
+  "source_sha256": {
+    "tests/q12116/test_lineage_completion_context.py": "595580e08d6fb122b10931b2bcca815568c64c11722845a13a1b5b215c8cbc4c",
+    "tests/q12116/test_lineage_public_attachment.py": "3583009d878e9ef3a3d489ddbd990bab19710ee412818a03f74cc595479e27b3",
+    "tests/q12116/test_lineage_public_controls.py": "d3f063c2d7e21ec51d0fe6127aafd4f1b42e3f9a3cf635b51d9af0a3b8188296",
+    "tests/q12116/test_lineage_public_recovery.py": "5f35d03b4703d3694d4108747e9b243b365183db8ed07db5d83d51954db678a2",
+    "tests/q12116/test_lineage_public_replays.py": "4ea3882282ce0d88c3b4ab8e0e821ff287efe6d144259a185b0f15d37ba3dc6d",
+    "tests/q12116/test_lineage_retained_clock_assessment.py": "e359d32bc4c3d55aef204b4ec7e5a724af9d9b3e5024263f9a3a6c0c0ebf81a5",
+    "tools/q121_runtime/lineage167_completion_lane.py": "269bc4c6e2357381017acee38f519719cb5d4648f255a625f35f89d06cb35e8b",
+    "tools/q121_runtime/lineage167_public_capture.py": "4d68e0e12cfc0f0b4ef50d6c8cc1a58b0408d0580b2ff99b6bb377e2cfe8941e",
+    "tools/q121_runtime/lineage167_public_inputs.py": "cf868e0eb085b611fd455f692df06ab5714639fb7fbcee1a4ee1719554480179",
+    "tools/q121_runtime/lineage167_public_lane.py": "b6631d052103e0b65bf094d74bdd4d67558d8a793dc7cab01599d26111b082fa",
+    "tools/q121_runtime/lineage167_public_oracle.py": "15d9495dbf50149e7886d5948edab797116a57fd721dadf82c7ecddf16625319",
+    "tools/q121_runtime/lineage167_public_recovery.py": "eea83ab5da755b2e788d6f3d8abb52615e2c48309cf85e5acf661ced6071a7d9",
+    "tools/q121_runtime/lineage167_public_run.py": "cfd24b79714c2451f5b2e2e06f69502c818fb65940336bf66e6e202220b13182",
+    "tools/q121_runtime/lineage167_public_worker.py": "56b60c8686f71af68b912e970f8d2f2a1aa99bf56070520d7d71afc9860b2e5e",
+    "tools/q121_runtime/lineage167_source.py": "096d1f2069722502a6c66468df839e6944868570f7e328e66c4ad6efba7abd15"
+  },
+  "status": "FOUR_UNRUN_NATIVE_INVOCATIONS_QUALIFIED_RETAINED_PARENT_CLOCK_UNQUALIFIED",
+  "test_groups": {
+    "tests/q12116/test_lineage_completion_context.py": 25,
+    "tests/q12116/test_lineage_public_attachment.py": 8,
+    "tests/q12116/test_lineage_public_controls.py": 76,
+    "tests/q12116/test_lineage_public_recovery.py": 11,
+    "tests/q12116/test_lineage_public_replays.py": 13,
+    "tests/q12116/test_lineage_retained_clock_assessment.py": 10
+  },
+  "whole_phase_qualified": false
+}
