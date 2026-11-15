@@ -21,6 +21,7 @@ import numpy as np
 import pandas as pd
 
 from ..core.wfo_contracts import derive_strategy_seed, isolated_strategy_instance, strategy_fingerprint
+from ..optimization.work_capture import current_capture, work_span
 
 
 _POLICIES = frozenset({"off", "auto", "require"})
@@ -91,20 +92,26 @@ class PreparedWfoStrategyAdapterV1:
         fold_id: int,
         expected_index: pd.DatetimeIndex,
         context: str,
+        _work_labels: tuple = (),
     ) -> pd.Series:
         """Generate and project one full-tape signal without shifting it."""
 
         if self._closed:
             raise RuntimeError("prepared WFO strategy adapter is closed")
+        if current_capture() is not None and not _work_labels:
+            _work_labels = (("context", context), ("fold_id", int(fold_id)))
         if self.adapter == "w2":
-            generated = self.prepared.generate_batch(
-                params_matrix=(dict(params),),
-                fold_id=int(fold_id),
-            )
+            generate = self.prepared.generate_batch
+            params_matrix, resolved_fold = (dict(params),), int(fold_id)
+            with work_span("strategy_evaluation", "PreparedWfoStrategy.generate_batch", labels=_work_labels):
+                generated = generate(params_matrix=params_matrix, fold_id=resolved_fold)
             values = _coerce_w2_signal(generated, bars=len(self.full_index))
             self._stats["w2_generate_batch_calls"] = int(self._stats["w2_generate_batch_calls"]) + 1
         else:
-            generated = self.prepared.generate(params=dict(params), fold_id=int(fold_id))
+            generate = self.prepared.generate
+            prepared_params, resolved_fold = dict(params), int(fold_id)
+            with work_span("strategy_evaluation", "PreparedWfoStrategy.generate", labels=_work_labels):
+                generated = generate(params=prepared_params, fold_id=resolved_fold)
             values = _coerce_w1_signal(generated, bars=len(self.full_index))
             self._stats["w1_generate_calls"] = int(self._stats["w1_generate_calls"]) + 1
         self._stats["generate_calls"] = int(self._stats["generate_calls"]) + 1

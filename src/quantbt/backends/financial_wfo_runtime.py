@@ -4,6 +4,7 @@ from types import MappingProxyType
 
 from ..core.financial_transport import financial_component
 from ..metrics.financial_wfo import FinancialWfoScore, score_financial_wfo
+from ..optimization.work_capture import current_capture, work_span
 from .financial_replay_adapter import NativeFinancialReplayResult
 from .financial_wfo_adapter import execute_financial_wfo_account
 
@@ -20,7 +21,11 @@ class _PermittedFinancialCallbacks:
         # Only new user decisions are suppressed; no pending order is canceled.
         if not any(p.first_action_at_ns <= at < p.closing_at_ns for p in self.periods):
             return ()
-        return self.strategy.on_order_event(context)
+        if current_capture() is None:
+            return self.strategy.on_order_event(context)
+        with work_span("user_callback", "FinancialWfo.permitted_user_callback",
+                       labels=(("received_at_ns", int(at)),)):
+            return self.strategy.on_order_event(context)
 
 
 @dataclass(frozen=True, slots=True)
@@ -53,25 +58,40 @@ def execute_financial_window(config, window):
     from ..endpoint import QuantBTEndpoint
     from ..core.financial_wfo_economics import financial_wfo_economics_identity
 
-    execution = window.prepare(config.report_level)
-    request = financial_component(execution.request)
-    strategy = None if execution.strategy_factory is None else execution.strategy_factory()
-    if strategy is not None:
-        periods = tuple(child.period for child in window.parts) if window.parts else (window.period,)
-        strategy = _PermittedFinancialCallbacks(strategy, periods)
-    result = execute_financial_wfo_account(QuantBTEndpoint(config), execution.request, strategy=strategy)
-    plan = request.observation_plan
-    score = score_financial_wfo(result, request, plan.grid_times, plan.opening_at)
-    meta = {**result.metadata, "financial_wfo_economics_id": financial_wfo_economics_identity(request),
-        "financial_wfo_source_signature": window.source_signature,
-        "wfo_execution_window": dict(schema=window.schema, route=window.route,
-            diagnostic_account="DECLARED_INDEPENDENT_OPENING_STATE",
-            account_role="continuous_deployment" if window.parts else "independent_diagnostic",
-            final_stitch="ONE_NATIVE_ACCOUNT_FROM_SEALED_POLICIES",
-            opening_at_ns=plan.opening_at, closing_at_ns=request.as_of,
-            first_permitted_action_at_ns=(window.parts[0] if window.parts else window).period.first_action_at_ns,
-            closing_decision_policy="VALUATION_AND_PASSIVE_ECONOMICS_ONLY", financial_replays=0)}
-    return FinancialWfoResultV1(result.native, MappingProxyType(meta), result.observation_history, score)
+    labels = ()
+    if current_capture() is not None:
+        period = window.period
+        labels = (("closing_at_ns", period.closing_at_ns), ("continuous_deployment", bool(window.parts)),
+                  ("first_action_at_ns", period.first_action_at_ns),
+                  ("opening_at_ns", period.opening_at_ns), ("retention", config.report_level),
+                  ("route", window.route), ("source_signature", window.source_signature))
+    with work_span("financial_window", "execute_financial_window", labels=labels) as work:
+        execution = window.prepare(config.report_level)
+        request = financial_component(execution.request)
+        if work is not None:
+            from ..metrics.financial_wfo import financial_wfo_request_identity
+            work.bind_request(financial_wfo_request_identity(request))
+        strategy = None if execution.strategy_factory is None else execution.strategy_factory()
+        if strategy is not None:
+            periods = tuple(child.period for child in window.parts) if window.parts else (window.period,)
+            strategy = _PermittedFinancialCallbacks(strategy, periods)
+        if work is not None:
+            work.set_phase("execution")
+        result = execute_financial_wfo_account(QuantBTEndpoint(config), execution.request, strategy=strategy)
+        plan = request.observation_plan
+        if work is not None:
+            work.set_phase("measurement")
+        score = score_financial_wfo(result, request, plan.grid_times, plan.opening_at)
+        meta = {**result.metadata, "financial_wfo_economics_id": financial_wfo_economics_identity(request),
+            "financial_wfo_source_signature": window.source_signature,
+            "wfo_execution_window": dict(schema=window.schema, route=window.route,
+                diagnostic_account="DECLARED_INDEPENDENT_OPENING_STATE",
+                account_role="continuous_deployment" if window.parts else "independent_diagnostic",
+                final_stitch="ONE_NATIVE_ACCOUNT_FROM_SEALED_POLICIES",
+                opening_at_ns=plan.opening_at, closing_at_ns=request.as_of,
+                first_permitted_action_at_ns=(window.parts[0] if window.parts else window).period.first_action_at_ns,
+                closing_decision_policy="VALUATION_AND_PASSIVE_ECONOMICS_ONLY", financial_replays=0)}
+        return FinancialWfoResultV1(result.native, MappingProxyType(meta), result.observation_history, score)
 
 
 def attach_financial_wfo_result(result, wf_result, scorer):

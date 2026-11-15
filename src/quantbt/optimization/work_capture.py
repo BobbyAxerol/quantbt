@@ -1,0 +1,317 @@
+"""Opt-in source dispatch evidence, not a complete physical-work ledger.
+
+No financial objects, exception instances, or inferred counter totals are kept.
+Request identities come from the existing financial-request authority. A COMPLETE
+prepare-only span does not certify an account, coverage, or ledger completeness.
+"""
+
+from __future__ import annotations
+
+from contextlib import contextmanager
+from contextvars import ContextVar
+from dataclasses import asdict, dataclass, replace
+import os
+import threading
+import weakref
+
+SCHEMA = "quantbt.actual_work.source_capture.v1"
+KINDS = frozenset({"strategy_evaluation", "financial_window", "user_callback",
+                   "execution_crossing", "external_submission"})
+PHASES = ("prepare", "execution", "measurement")
+Label = tuple[str, str | int | bool | None]
+_ACTIVE: ContextVar[_Capture | None] = ContextVar("actual_work_capture", default=None)
+_PARENT: ContextVar[int | None] = ContextVar("actual_work_parent", default=None)
+
+
+class CaptureCapacityError(RuntimeError):
+    """The declared source-record capacity was exceeded; the prefix is retained."""
+
+
+def _limit(value: object) -> None:
+    if type(value) is not int or not 1 <= value <= 100_000:
+        raise ValueError("maximum_records: exact integer in 1..100000 required")
+
+
+def _text(value: object, name: str) -> None:
+    if (type(value) is not str or not value or value != value.strip()
+            or any(ord(c) < 32 or ord(c) == 127 for c in value)):
+        raise ValueError(f"{name}: canonical nonempty text required")
+
+
+def _sha(value: object, name: str) -> None:
+    if (type(value) is not str or len(value) != 64
+            or any(c not in "0123456789abcdef" for c in value)):
+        raise ValueError(f"{name}: exact lowercase SHA256 required")
+
+
+def _labels(labels: object) -> None:
+    if type(labels) is not tuple:
+        raise ValueError("labels: immutable canonical tuple required")
+    previous = None
+    for pair in labels:
+        if type(pair) is not tuple or len(pair) != 2:
+            raise ValueError("labels: immutable key/value pairs required")
+        key, value = pair
+        _text(key, "label key")
+        if previous is not None and key <= previous:
+            raise ValueError("labels: unique keys in sorted canonical order required")
+        if value is not None and type(value) not in (str, int, bool):
+            raise ValueError("labels: only immutable JSON scalar values allowed")
+        if type(value) is str:
+            _text(value, "label value")
+        previous = key
+
+
+def _task():
+    # Asyncio stays cold on import and on every disabled dispatch.
+    import asyncio
+
+    try:
+        return asyncio.current_task()
+    except RuntimeError:
+        return None
+
+
+def _exception_type(error: BaseException) -> str:
+    cls = type(error)
+    return f"{cls.__module__}.{cls.__qualname__}"
+
+
+def _finalize(action, original: BaseException | None) -> None:
+    try:
+        action()
+    except BaseException as failure:
+        if original is None:
+            raise
+        try:
+            BaseException.add_note(original,
+                f"actual-work telemetry finalize failed: {_exception_type(failure)}")
+        except BaseException:
+            pass
+
+
+@dataclass(frozen=True, slots=True)
+class CapturedSpan:
+    id: int
+    parent_id: int | None
+    kind: str
+    source: str
+    labels: tuple[Label, ...]
+    request_contract: str | None = None
+    phase: str | None = None
+    outcome: str = "PARTIAL"
+    exception_type: str | None = None
+
+    def __post_init__(self) -> None:
+        if (type(self.id) is not int or self.id < 1
+                or (self.parent_id is not None and (type(self.parent_id) is not int
+                    or not 1 <= self.parent_id < self.id))):
+            raise ValueError("span IDs must be positive and parent must precede child")
+        if type(self.kind) is not str or self.kind not in KINDS:
+            raise ValueError("unknown source capture kind")
+        _text(self.source, "source")
+        _labels(self.labels)
+        if self.request_contract is not None:
+            _sha(self.request_contract, "request_contract")
+        if self.kind == "financial_window":
+            if type(self.phase) is not str or self.phase not in PHASES:
+                raise ValueError("financial_window requires an explicit phase")
+            if self.phase != "prepare" and self.request_contract is None:
+                raise ValueError("execution/measurement require a bound request")
+        elif self.phase is not None or self.request_contract is not None:
+            raise ValueError("phase/request require financial_window")
+        if type(self.outcome) is not str or self.outcome not in (
+                "PARTIAL", "COMPLETE", "FAILED", "CANCELLED"):
+            raise ValueError("unknown span outcome")
+        if self.outcome in ("FAILED", "CANCELLED"):
+            _text(self.exception_type, "exception_type")
+            if "." not in self.exception_type or any(
+                    not (part.isidentifier() or part == "<locals>")
+                    for part in self.exception_type.split(".")):
+                raise ValueError("exception_type requires a qualified type name")
+        elif self.exception_type is not None:
+            raise ValueError("PARTIAL/COMPLETE cannot carry exception_type")
+
+
+@dataclass(frozen=True, slots=True)
+class CaptureSnapshot:
+    run_id: str
+    producer_revision: str
+    records: tuple[CapturedSpan, ...]
+    maximum_records: int = 100_000
+    schema: str = SCHEMA
+
+    def __post_init__(self) -> None:
+        _text(self.run_id, "run_id")
+        _sha(self.producer_revision, "producer_revision")
+        _limit(self.maximum_records)
+        if type(self.schema) is not str or self.schema != SCHEMA:
+            raise ValueError("unknown source capture schema")
+        if (type(self.records) is not tuple or len(self.records) > self.maximum_records
+                or any(type(record) is not CapturedSpan or record.id != index
+                       for index, record in enumerate(self.records, 1))):
+            raise ValueError("bounded exact span tuple in contiguous ID/parent order required")
+
+    def metadata(self) -> dict[str, object]:
+        """Detached JSON values; no completeness or counter qualification claim."""
+        records = []
+        for record in self.records:
+            item = asdict(record)
+            item["labels"] = [list(pair) for pair in record.labels]
+            records.append(item)
+        return dict(schema=self.schema, run_id=self.run_id,
+                    producer_revision=self.producer_revision,
+                    maximum_records=self.maximum_records, records=records)
+
+
+class _Capture:
+    def __init__(self, run_id: str, producer_revision: str, maximum_records: int):
+        self._run_id, self._revision = run_id, producer_revision
+        self._maximum_records = maximum_records
+        self._pid, self._thread = os.getpid(), threading.current_thread()
+        task = _task()
+        self._task_ref = None if task is None else weakref.ref(task)
+        self._records: list[CapturedSpan] = []
+        self._open = True
+
+    def _check(self) -> None:
+        if os.getpid() != self._pid or threading.current_thread() is not self._thread:
+            raise RuntimeError("capture owner PID/thread mismatch")
+        task = _task()
+        if ((self._task_ref is None and task is not None)
+                or (self._task_ref is not None
+                    and (task is None or task is not self._task_ref()))):
+            raise RuntimeError("capture owner asyncio task mismatch")
+
+    def _start(self, kind: str, source: str, labels: tuple[Label, ...]):
+        self._check()
+        if not self._open:
+            raise RuntimeError("capture is closed")
+        if len(self._records) >= self._maximum_records:
+            raise CaptureCapacityError("source capture maximum_records capacity exceeded")
+        record = CapturedSpan(len(self._records) + 1, _PARENT.get(), kind,
+                              source, labels,
+                              phase="prepare" if kind == "financial_window" else None)
+        self._records.append(record)
+        return _Span(self, record.id - 1)
+
+    def _close(self) -> None:
+        self._check()
+        self._open = False
+
+    def snapshot(self) -> CaptureSnapshot:
+        self._check()
+        return CaptureSnapshot(self._run_id, self._revision, tuple(self._records),
+                               self._maximum_records)
+
+    def metadata(self) -> dict[str, object]:
+        return self.snapshot().metadata()
+
+
+class _Span:
+    def __init__(self, capture: _Capture, index: int):
+        self._capture, self._index = capture, index
+        self._open = True
+
+    def _record(self) -> CapturedSpan:
+        self._capture._check()
+        record = self._capture._records[self._index]
+        if (_ACTIVE.get() is not self._capture or not self._open
+                or not self._capture._open or record.outcome != "PARTIAL"):
+            raise RuntimeError("span is closed or inactive")
+        return record
+
+    def bind_request(self, request_contract: str) -> None:
+        record = self._record()
+        if record.kind != "financial_window":
+            raise ValueError("request binding requires financial_window")
+        _sha(request_contract, "request_contract")
+        if record.request_contract is not None:
+            raise RuntimeError("request contract rebinding is forbidden")
+        if record.phase != "prepare":
+            raise RuntimeError("request binding is restricted to prepare")
+        self._capture._records[self._index] = replace(record, request_contract=request_contract)
+
+    def set_phase(self, phase: str) -> None:
+        record = self._record()
+        if record.kind != "financial_window":
+            raise ValueError("phase requires financial_window")
+        if type(phase) is not str or phase not in PHASES:
+            raise ValueError("unknown financial_window phase")
+        if PHASES.index(phase) < PHASES.index(record.phase):
+            raise ValueError("financial_window phase cannot move backwards")
+        self._capture._records[self._index] = replace(record, phase=phase)
+
+    def _seal(self) -> None:
+        self._capture._check()
+        self._open = False
+
+    def _finish(self, error: BaseException | None) -> None:
+        record = self._record()
+        outcome = ("COMPLETE" if error is None else
+                   "FAILED" if isinstance(error, Exception) else "CANCELLED")
+        self._capture._records[self._index] = replace(
+            record, outcome=outcome,
+            exception_type=None if error is None else _exception_type(error))
+
+
+def current_capture() -> _Capture | None:
+    """Return the active owner-checked capture, without work when disabled."""
+    capture = _ACTIVE.get()
+    if capture is None or not capture._open:
+        return None
+    capture._check()
+    return capture
+
+
+@contextmanager
+def capture_actual_work(*, run_id: str, producer_revision: str,
+                        maximum_records: int = 100_000):
+    """Owner-local source scope; overflow raises before delegation, never truncates."""
+    if current_capture() is not None:
+        raise RuntimeError("nested actual-work captures are forbidden")
+    _text(run_id, "run_id")
+    _sha(producer_revision, "producer_revision")
+    _limit(maximum_records)
+    capture = _Capture(run_id, producer_revision, maximum_records)
+    token = _ACTIVE.set(capture)
+    parent_token = _PARENT.set(None)
+    original = None
+    try:
+        yield capture
+    except BaseException as error:
+        original = error
+        raise
+    finally:
+        try:
+            _finalize(capture._close, original)
+        finally:
+            try:
+                _finalize(lambda: _PARENT.reset(parent_token), original)
+            finally:
+                _finalize(lambda: _ACTIVE.reset(token), original)
+
+
+@contextmanager
+def work_span(kind: str, source: str, *, labels: tuple[Label, ...] = ()):
+    """Record intent before delegation; disabled scopes simply yield None."""
+    capture = current_capture()
+    if capture is None:
+        yield None
+        return
+    span = capture._start(kind, source, labels)
+    token = _PARENT.set(span._index + 1)
+    original = None
+    try:
+        yield span
+    except BaseException as error:
+        original = error
+        raise
+    finally:
+        try:
+            _finalize(lambda: span._finish(original), original)
+        finally:
+            try:
+                _finalize(span._seal, original)
+            finally:
+                _finalize(lambda: _PARENT.reset(token), original)

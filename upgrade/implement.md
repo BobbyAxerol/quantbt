@@ -49963,6 +49963,23 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Capture source result / 2026-11-15UTC:**
+[173distinct current nodes](../docs/upgrades/q121-16/ACTUAL_WORK_CAPTURE_SOURCE_REPORT.md)
+(32fresh/141verified unchanged), architecture/host cleanupPASS; initial fixture
+FAIL and17invalidated wiringPASS retained. W0/W1/W2 user-dispatch boundaries,
+financial-window intent/phases and permitted callback capture are implemented.
+This bounded source capture is not full physical lineage/native counters;
+all owner/bridge/cache-role, current Carry/performance/soak requirements remain.
+No account/optimizer/build/benchmark or gate change. Final affected installed
+proof requires16.8; no16.7/whole-guide/releasePASS.
+
+**Capture source admission / 2026-11-15 04:24UTC:** implement opt-in run-local
+dispatch/window capture under the[bounded source admission](../docs/upgrades/q121-16/ACTUAL_WORK_CAPTURE_SOURCE_ADMISSION.md).
+No account/build/optimizer or timing samples; all native owners, complete leaf
+lineage, current Carry and resource gates remain mandatory. Separate generation
+records prevent full-IS/shard duplication; failed preparation never gets a fake
+request SHA. Historical reducers/receipts are unchanged.
+
 **Owner continuation / 2026-11-15UTC:**16.6scoped acceptance is complete.
 Proceed under the[existing full completion contract](../docs/upgrades/q121-16/COMPLETION_EXECUTION_CONTRACT.md),
 without newremote authority. Read-only[actual-work producer inventory](../docs/upgrades/q121-16/PERFORMANCE_ACTUAL_WORK_WIRING_INVENTORY.md)

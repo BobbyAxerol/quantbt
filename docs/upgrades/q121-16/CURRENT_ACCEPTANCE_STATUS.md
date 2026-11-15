@@ -18,6 +18,18 @@ Remaining mandatory work is16.7actual-work/Mode1performance/fullcurrentCarry/
 soak/resources, then16.8final-source/artifact/installed/coverage/docs/handoff.
 No account or optimizer rerun was used for the final preset/U08closeout.
 
+## Q121-16.7 Current Source Progress
+
+[Python actual-work capture](ACTUAL_WORK_CAPTURE_SOURCE_REPORT.md) now has
+32fresh/141exact-source reused=173distinct current source nodes, architecture
+and host cleanupPASS. Actual W0/W1/W2 user dispatches, financial-window phases
+and permitted user callbacks are wired; a bounded immutable run-local capture
+does not manufacture six-counter or whole-study completeness. Initial fixture
+FAIL and17invalidated old wiringPASS remain; zero native/account/optimizer/build.
+Remaining bridge/native producers, physical/cache/role lineage, current Carry,
+Mode1performance and sustained-resource proof remain mandatory16.7work.
+Final source changes invalidate affected installed proof until16.8.
+
 ## Current Shared-Account Evidence
 
 [Five actual 730D accounts](JOINT_FIVE_LONG_ACCOUNT_REPORT.md) PASS complete

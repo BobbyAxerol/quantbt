@@ -61,6 +61,7 @@ from .optimization.space import stable_params_key, suggest_params as _optimizati
 from .optimization.config import SamplerConfig
 from .optimization.exact_is_reuse import qualifies_exact_is_shard_reuse
 from .optimization.samplers import build_sampler
+from .optimization.work_capture import current_capture, work_span
 
 try:  # optional acceleration; Python/NumPy baseline remains available
     from numba import njit
@@ -3047,6 +3048,13 @@ class WalkForwardEngine:
         context: str = "out-of-sample generation",
     ) -> StrategyOutput:
         strategy_started = time.perf_counter()
+        work_labels = ()
+        if current_capture() is not None:
+            work_labels = (("candidate_id", _strategy_candidate_id(params)),
+                           ("context", context),
+                           ("cutoff_ns", int(pd.Timestamp(test_index[-1]).value)),
+                           ("fold_id", int(fold.fold_id)),
+                           ("schedule", self.config.optimization_schedule))
         prepared_adapter = getattr(self, "_prepared_wfo_strategy_adapter", None)
         if prepared_adapter is not None:
             try:
@@ -3055,6 +3063,7 @@ class WalkForwardEngine:
                     fold_id=int(fold.fold_id),
                     expected_index=test_index,
                     context=context,
+                    _work_labels=work_labels,
                 )
                 validated = validate_walkforward_strategy_output(
                     output,
@@ -3139,29 +3148,34 @@ class WalkForwardEngine:
                     record["warmup_called"] = False
                     record["warmup_bars"] = 0
                 if hasattr(strategy, "build_signal"):
-                    output = strategy.build_signal(
-                        data=strategy_data,
-                        params=params,
-                        train_index=train_index,
-                        test_index=test_index,
-                        fold=fold,
-                    )
+                    generate = strategy.build_signal
+                    with work_span("strategy_evaluation", "WalkForwardEngine.strategy.build_signal", labels=work_labels):
+                        output = generate(
+                            data=strategy_data,
+                            params=params,
+                            train_index=train_index,
+                            test_index=test_index,
+                            fold=fold,
+                        )
                 elif hasattr(strategy, "generate_signal"):
-                    output = strategy.generate_signal(
-                        data=strategy_data,
-                        params=params,
-                        train_index=train_index,
-                        test_index=test_index,
-                        fold=fold,
-                    )
+                    generate = strategy.generate_signal
+                    with work_span("strategy_evaluation", "WalkForwardEngine.strategy.generate_signal", labels=work_labels):
+                        output = generate(
+                            data=strategy_data,
+                            params=params,
+                            train_index=train_index,
+                            test_index=test_index,
+                            fold=fold,
+                        )
                 elif callable(strategy):
-                    output = strategy(
-                        data=strategy_data,
-                        params=params,
-                        train_index=train_index,
-                        test_index=test_index,
-                        fold=fold,
-                    )
+                    with work_span("strategy_evaluation", "WalkForwardEngine.strategy.__call__", labels=work_labels):
+                        output = strategy(
+                            data=strategy_data,
+                            params=params,
+                            train_index=train_index,
+                            test_index=test_index,
+                            fold=fold,
+                        )
                 else:
                     raise TypeError("strategy must be callable or expose build_signal/generate_signal")
         except Exception as exc:

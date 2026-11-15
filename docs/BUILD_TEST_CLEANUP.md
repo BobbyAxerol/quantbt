@@ -1,5 +1,13 @@
 # Build And Test Cleanup
 
+Latest Q121-16.7[Python capture source](upgrades/q121-16/ACTUAL_WORK_CAPTURE_SOURCE_REPORT.md):
+173distinct current nodes/architecture and host cleanupPASS. Both registered
+pytest roots removed after159hostPIDs/2088protected files, no files/symlinks
+deleted; empty scratch parents8192B retained. Observedfree+4096B,
+free9804648448B/retained3493888B at receipt; combined10.527420s including original
+fixtureFAIL. Source/artifacts/all evidence/envs/cache kept. No account, optimizer,
+native/build/benchmark/CI/release; full16.7/16.8 remain open.
+
 Latest Q121-16.6[scoped acceptance](upgrades/q121-16/PHASE_16_6_ACCEPTANCE_REPORT.md)
 closes remaining preset/source-binding/U08consumer work. U08host165PIDs/
 1775protected files PASS;23synthetic files/one internal link removed without
