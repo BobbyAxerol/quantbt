@@ -1,5 +1,15 @@
 # Build And Test Cleanup
 
+Latest Q121-16.7[live writer pilot](upgrades/q121-16/CARRY_LIVE_PILOT_REPORT.md):
+183actual pure tests/architecture/exact-wheel/preparation/one new730Daccount/
+full output readback/independent accounting/hostcleanupPASS. Host166PIDs and
+2751protected files checked; only698inactive import/pytest files/one internal
+link removed without following. Observedfree+9613312B/finalfree9527603200B,
+retained7622656B/128MiB, empty scratchparent4096B at receipt. Six commands
+49.077567188s/cleanup1.132383455s, peakRSS502345728B/scratch9740288B. All source/
+artifacts/inputs/real account evidence/FAILs/logs/JUnit/env/cache kept; no optimizer/
+build/network. Full Carry/legacy/Mode1/soak/16.8 remain open.
+
 Latest Q121-16.7 [live capture source](upgrades/q121-16/CARRY_LIVE_CAPTURE_REPORT.md):
 175actual pure nodes/architecture/two host cleanups PASS, original collection
 ERROR retained;0account/optimizer/build. Host157/163PIDs,1970/2502protected

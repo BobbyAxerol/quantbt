@@ -49965,6 +49965,26 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**One actual live writer control result /2026-11-15UTC:**
+[report](../docs/upgrades/q121-16/CARRY_LIVE_PILOT_REPORT.md)/
+[index](../docs/upgrades/q121-16/carry_live_pilot_result.json):183actual pure
+nodes/architecture/exact-wheel/input gates and one new730D/audit account PASS.
+Full request/native/score/work readback and independent money oracle PASS,
+18fills/730valid daily measurements, maxNAVerror7.28e-12USDT; hostcleanupPASS.
+Instrumented execution-plus-capture10.789170s is not native-only/matched gain/
+whole-study ETA.0optimizer/build/network or old-control rerun. Complete study
+origin/model/artifact/work runner, full current Carry admission/clock/storage,
+legacy/Mode1matched/soak/16.8 remain mandatory; no wholephase/release PASS.
+
+**One new live writer control admission /2026-11-15UTC:**
+[protocol](../docs/upgrades/q121-16/CARRY_LIVE_PILOT_ADMISSION.md) registers the
+previously unrun lookback33/entry1.1bps early730D account to qualify actual
+recorder/writer output/accounting/work and instrumented cost. Exact existing
+wheel/current source/input preparation and pure/zero-account gates precede at
+most one native account; no optimizer/build/network or old-control rerun.
+Actual outputs/overflow/failures stay; full study/clock/storage admission,
+legacy/Mode1/soak/16.8 remain separate and mandatory.
+
 **Live recorder source qualification /2026-11-15UTC:**
 [report](../docs/upgrades/q121-16/CARRY_LIVE_CAPTURE_REPORT.md)/
 [index](../docs/upgrades/q121-16/carry_live_capture_source_result.json):175actual

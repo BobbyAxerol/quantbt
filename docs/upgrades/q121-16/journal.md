@@ -1,5 +1,21 @@
 # Q121-16 Journal
 
+## 2026-11-15 - One New Actual Live Writer Control
+
+[Report](CARRY_LIVE_PILOT_REPORT.md)/[index](carry_live_pilot_result.json):
+183actual pure tests/architecture/exact-wheel/input gates PASS, then exactly one
+previously unrun lookback33/entry1.1bps730D audit account. One native invocation,
+18commands/18fills,730valid daily observations and independent money oracle PASS;
+maximum daily NAV error7.28e-12USDT. Full request/native/score/work and explicit
+five-chunk census read back; no optimizer/build/network/completed-control rerun.
+
+Instrumented execution-plus-capture10.789170279s, whole command20.056206599s;
+not native-only/matched speedup/full-study ETA. Six commands49.077567188s,
+cleanup1.132383455s, peakRSS502345728B. Host166PIDs/2751pins,698inactive files/
+one internal link removed without following; all real data/evidence/artifacts
+remain. Complete study runner/origin/model/artifact/work chunks and full Carry
+admission/execution, legacy/Mode1matched/soak/16.8 remain mandatory.
+
 ## 2026-11-15 - Live Capture Source Integration
 
 [Report](CARRY_LIVE_CAPTURE_REPORT.md)/[index](carry_live_capture_source_result.json):

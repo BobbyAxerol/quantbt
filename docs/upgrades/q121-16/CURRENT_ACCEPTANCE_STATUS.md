@@ -20,6 +20,15 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+[One actual live writer control](CARRY_LIVE_PILOT_REPORT.md):183actual pure
+nodes/architecture/exact-wheel/input gates and one new730D/audit account PASS.
+Full request/native/score/work readback and independent money oracle PASS,
+18fills/730valid daily points, maximum NAV error7.28e-12USDT. Instrumented
+execution-plus-capture10.789170s is not native-only/matched speedup/study ETA.
+HostcleanupPASS, no optimizer/build/network or old-control rerun. Complete
+study origin/model/artifact/work wiring, full current Carry/clock/storage
+admission, legacy/Mode1matched/soak/16.8 remain mandatory.
+
 [Live recorder source](CARRY_LIVE_CAPTURE_REPORT.md):175actual pure nodes,
 architecture/two host cleanups PASS; pre-dispatch request/capacity/native binding,
 native-before-score, partial/failure/callback custody and sequential trial taps

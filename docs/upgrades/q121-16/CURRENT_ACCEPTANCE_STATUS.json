@@ -4,6 +4,26 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "phase_16_7_live_writer_pilot": {
+      "report": "docs/upgrades/q121-16/CARRY_LIVE_PILOT_REPORT.md",
+      "evidence_index": "docs/upgrades/q121-16/carry_live_pilot_result.json",
+      "status": "PASS_ONE_NEW_LIVE_WRITER_CONTROL",
+      "current_executed_pure_nodes": 183,
+      "new_native_invocations": 1,
+      "new_optimizer_proposals": 0,
+      "new_builds": 0,
+      "valid_daily_measurements": 730,
+      "committed_fills": 18,
+      "maximum_daily_nav_absolute_error_usdt": 7.275957614183426e-12,
+      "request_native_score_work_readback": "PASS",
+      "independent_accounting": "PASS_BOUNDED_ACTUAL_FILL_ORACLE",
+      "architecture": "PASS",
+      "host_cleanup": "PASS",
+      "execution_plus_capture_seconds": 10.789170278934762,
+      "full_current_carry_qualified": false,
+      "public_speedup_qualified": false,
+      "whole_phase_qualified": false
+    },
     "phase_16_7_live_capture_source": {
       "report": "docs/upgrades/q121-16/CARRY_LIVE_CAPTURE_REPORT.md",
       "evidence_index": "docs/upgrades/q121-16/carry_live_capture_source_result.json",
