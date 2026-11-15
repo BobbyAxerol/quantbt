@@ -49158,6 +49158,13 @@ CI/release/publication remain separate. Existing status below is the entry
 snapshot until new source/runtime/financial/visual evidence supersedes it.
 
 **Status:** PARTIAL_ELEVEN_CONTROLS_FOUR_PILOTS_FIVE_LONG_ACCOUNTS_AND_ECONOMICS_PASS_VISUALS_PENDING.
+Latest[final public visual source](../docs/upgrades/q121-16/FINAL_PUBLIC_VISUAL_SOURCE_REPORT.md):
+6focusedpure/actualcoldaccounting-pagecensus/architecture/hostcleanupPASS;
+0Figures/accounts/native/build. Exact8requests/88Figurepages/184exports frozen,
+intrabar3desktop/5mobile andoptions12desktop/24mobile pages pertheme. Whole
+requests retained in16/24/24/24Figurebatches, no paneldrop. Runtime under
+[separatecoldrenderadmission](../docs/upgrades/q121-16/FINAL_PUBLIC_VISUAL_ADMISSION.md)
+remainsrequired; sevenearliervisualroles/accounting reused, notrerun.
 Latest[two actual public producers](../docs/upgrades/q121-16/DOMAIN_TWO_PUBLIC_PRODUCER_REPORT.md):
 precisely2publiccalls/0reruns, exact-wheel stage/surface/accounting/fullsaved
 result/readback/ownership/reconciliation and hostcleanupPASS. Intrabar2fills,
