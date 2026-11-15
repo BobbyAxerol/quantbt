@@ -1,5 +1,24 @@
 # Q121-16 Journal
 
+## 2026-11-15 - Complete Study Provenance Source
+
+[Report](CARRY_STUDY_PROVENANCE_REPORT.md)/[index](carry_study_provenance_result.json):
+212actual pure tests (37new/175existing)/architecture/hostcleanup PASS. Existing
+meta/source owners delegate once; full snapshots/decisions/models/revisions,
+final-close telemetry, typed pandas/mapping/public metadata, explicit native
+owner reference, actual-work/failure prefixes and full attempt/policy/account
+census are joined. Five independent pre-seal review gaps addressed before tests.
+Authored fixtures only,0native/account/optimizer/fit/build/network; no failures
+in this lane, all historical failures remain.
+
+Commands7.733082792s/cleanup0.941978175s, peakRSS195801088B. Host170PIDs/2617pins;
+696inactive synthetic files/one internal link removed, observedfree+3731456B.
+Final free9506025472B, retained3534848B/32MiB/scratchparent4096B at receipt.
+Complete coordinator/default runtime and whole-study cost/storage/clock admission
+still precede full current28x128Carry. Legacy/Mode1matched/soak/16.8staymandatory.
+Lower status rows also synchronized with already accepted16.6, not new visual
+or account execution. No source proof promoted to whole-study/release PASS.
+
 ## 2026-11-15 - One New Actual Live Writer Control
 
 [Report](CARRY_LIVE_PILOT_REPORT.md)/[index](carry_live_pilot_result.json):

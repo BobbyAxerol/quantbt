@@ -20,6 +20,15 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+[Complete study provenance source](CARRY_STUDY_PROVENANCE_REPORT.md):212actual
+pure nodes/architecture/hostcleanup PASS,0account/optimizer/fit/build/network.
+Original meta snapshots/decisions/models/revisions, final-close telemetry, full
+artifact/late typed public metadata and paginated actual-work/failure prefixes
+are joined through explicit policy/account/request/attempt census. Five pre-seal
+review gaps repaired; injected proof is not actual default runtime/full-study
+qualification. Complete coordinator, full Carry/cost/storage/clock admission,
+legacy owners/Mode1matched/soak and16.8 remain mandatory.
+
 [One actual live writer control](CARRY_LIVE_PILOT_REPORT.md):183actual pure
 nodes/architecture/exact-wheel/input gates and one new730D/audit account PASS.
 Full request/native/score/work readback and independent money oracle PASS,
@@ -636,7 +645,7 @@ cache, worker or staging. See the final metadata-only
 |16.1--16.3 |Registered local integration/transport/WFO scopes completed |Not every future profile or platform |
 |16.4 |Closed bounded current-capability scope with owner-accepted limits |Not full observed/product-lifecycle coverage |
 |16.5 /N01--N09 |Bounded software scope complete:15actual Packet A accounts/full trees,3prefix/6retention/default/copy proofs; source/error bounds and cleanupPASS |Strict fidelity BLOCKED by accepted scope; not full-guide or release qualification |
-|16.6 /N03+Packet B |11fixedcontrols/fourpilots/fiveactual730Djointaccounts; full-audit/accounting/ownership and canonical economicsPASS; seven visual roles28requests/282pages/592exportsPASS |Intrabar/options visual/preset mapping and final synthesis; invalid FX event windows remain explicit, not an unexecuted coordinator/five-account blocker. Original failures remain. |
+|16.6 /N03+Packet B |SCOPED_COMPLETE:11controls/fourpilots/five730Daccounts, canonical economics and all52registered visual requests/12preset identities qualified |Final-source installed/performance work is16.7/16.8; accepted invalid FX windows, modeled timing/instrument and original failures remain explicit. No unfinished visual/coordinator rerun. |
 |16.7 /N04 |All17timing/fourAPF cells measured; fresh P-TA28x128 and parity controls complete |Telemetry, Mode1 regression, fresh full carry and wider performance support |
 |16.8 /N05 plus successors |Earlier exact artifacts/six controls and installed rostersPASS, not new Packet B source |Final-source installed/accepted-scope handoff and remote/publication qualification |
 
@@ -687,7 +696,7 @@ No requirement is added to the guide's310records/96WPs.
 |R03 /16.6 |CLOSED_SCOPED:11controls/fourpilots/five730Daccounts, economics and all52registered visual requests/12preset identities qualified; registered economics reports no material gain within scope |Preserve accounts/visuals without rerun. Final installed-source qualification remains R08. FX invalidity and modeled TA timing/USD index-point instrument stay explicit; no peg or standalone-equity addition. |
 |R04 /16.7 |Financial six-counter source/retained population and eight current Carry fixed controls qualified; complete legacy owners and whole-public-study work remain open |Complete route-authoritative legacy producers and the full study census. Preserve zero/UNAVAILABLE/NOT_APPLICABLE distinctions; never infer fills from positions or empty outputs. |
 |R05 /16.7 |Mode1 B2/B0 p50 ratio1.106559, CI[1.066604,1.153291], fails latency margin; overall is INCONCLUSIVE for missing counters |Profile permitted fixed workload, qualify any narrow optimization, then prospectively register only affected matched measurements. Keep p50<=1.05/p95<=1.10/RSS<=1.10 unless owner explicitly approves a separate evidenced exception. |
-|R06 /16.7 |Reuse audit/eight fixed Carry controls and source/cold study writer joins complete; live producer wiring/full current28x128study still missing |Connect complete request/score/chunk/work custody; separate actual phase costs and clock/storage feasibility before whole-queue admission. Cold writer costs, pilot full-capture latency and old37313.792709s are not study ETA. Do not rerun P-TA/P-EXEC or completed controls. |
+|R06 /16.7 |Eight old fixed controls/joins and one new actual writer control qualified; complete provenance source212purePASS, actual coordinator/full current28x128study still missing |Integrate original producers/public return, then close whole-queue cost/storage/one-hour-clock admission before full Carry. Cold costs/single instrumented pilot/old37313.792709s are not study ETA. Do not rerun P-TA/P-EXEC or completed controls. |
 |R07 /16.7 |Registered visual/preset artist/export scope closed in16.6; sustained memory/reset/cancel/soak remain unqualified |Preserve52requests/446pages/944exports without rerender. Qualify sustained reuse/failure/resource behavior; peak RSS alone is not a soak certificate. Any scope exclusion needs a named claim and owner approval. |
 |R08 /16.8 |Final total disposition and release-scope matrix still depend on R01--R07; remote/public proofs absent |Join current evidence to mandatory rows, docs/errors/issues/rollback and artifact invalidation. Requalify only changed dependencies after future patches. Propose CI/portable builds/publication only after accepted local scope; no dispatch under this review. |
 
