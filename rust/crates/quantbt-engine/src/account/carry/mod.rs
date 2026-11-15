@@ -9,8 +9,10 @@ mod runtime;
 mod observations;
 mod transfers;
 mod types;
+mod work;
 #[cfg(test)]
 mod test_safety;
 
 pub use runtime::*;
 pub use types::*;
+pub use work::*;

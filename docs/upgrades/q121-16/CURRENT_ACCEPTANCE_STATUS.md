@@ -20,6 +20,15 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+[Native financial work owners](NATIVE_WORK_OWNER_REPORT.md) now have624engine/
+21FFI current RustPASS plus90cold PythonPASS, architecture/host cleanupPASS.
+Commit-only nonzero fills, disjoint submitted-command origins, raw callback
+replacement and terminal-only work reads are implemented; discarded workspace
+fills/corrections/retries are not new fills. New capability/schema is source/
+Rust-qualified, not yet an exact wheel or full public bridge/lineage certificate.
+Both commandFAILs/obsolete source states remain. Cleanup recovered1990037504B;
+full Carry/Mode1/legacy producer/soak and16.8requirements remain mandatory.
+
 [Python actual-work capture](ACTUAL_WORK_CAPTURE_SOURCE_REPORT.md) now has
 32fresh/141exact-source reused=173distinct current source nodes, architecture
 and host cleanupPASS. Actual W0/W1/W2 user dispatches, financial-window phases

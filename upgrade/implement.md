@@ -49963,6 +49963,21 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Native work owner result / 2026-11-15UTC:**
+[624engine/21FFI Rust +90cold Python](../docs/upgrades/q121-16/NATIVE_WORK_OWNER_REPORT.md)
+currentPASS, architecture/host cleanupPASS. Native commit-fill and disjoint
+command owners, versioned scalar snapshot and terminal-only information rights
+are implemented. Both failures/obsolete source states/costs retained; no wheel,
+Python financial API call, study, benchmark or default change. Exact wheel,
+public bridge/account and complete physical lineage remain unqualified; all
+Carry/Mode1/legacy-work/soak and16.8requirements stay mandatory.
+
+**Native work owner admission / 2026-11-15UTC:** implement compact native
+fill/submission owners and a non-advancing versioned snapshot under the
+[owner contract](../docs/upgrades/q121-16/NATIVE_WORK_OWNER_ADMISSION.md).
+Source/Rust gates precede any new binary/public account. No wheel/study/CI;
+full Python bridge/physical lineage and existing performance gates stay open.
+
 **Capture source result / 2026-11-15UTC:**
 [173distinct current nodes](../docs/upgrades/q121-16/ACTUAL_WORK_CAPTURE_SOURCE_REPORT.md)
 (32fresh/141verified unchanged), architecture/host cleanupPASS; initial fixture

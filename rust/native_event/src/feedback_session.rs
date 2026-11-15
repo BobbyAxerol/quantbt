@@ -230,6 +230,14 @@ impl NativeFeedbackSessionCore {
         self.financial_mut()?.result(py)
     }
 
+    fn financial_actual_work_snapshot(&self) -> PyResult<crate::financial_work::FinancialActualWorkCore> {
+        match self.session.as_ref() {
+            Some(FeedbackOwner::Financial(session)) => session.completed_actual_work_snapshot(),
+            Some(FeedbackOwner::Legacy(_)) => Err(PyRuntimeError::new_err("financial work requires financial_request")),
+            None => Err(PyRuntimeError::new_err("feedback session is closed")),
+        }
+    }
+
     #[classmethod]
     fn from_template(
         _cls: &Bound<'_, PyType>,

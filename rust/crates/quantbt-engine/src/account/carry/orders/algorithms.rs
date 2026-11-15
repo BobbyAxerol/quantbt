@@ -130,6 +130,7 @@ impl CarrySessionV1 {
             actor(locus),
             locus == AlgorithmLocusV1::Native,
             extra,
+            CommandWorkOriginV1::Algorithm,
         )?;
         let order = self.order_execution.as_mut().expect("orders");
         order.algorithms.insert(policy_id, next);

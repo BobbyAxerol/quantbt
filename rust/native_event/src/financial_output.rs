@@ -12,6 +12,7 @@ fn readonly<'py, T: Element>(py: Python<'py>, values: Vec<T>) -> Bound<'py, PyAr
 
 #[pyclass(frozen, module = "_quantbt_native")]
 pub struct FinancialReplayOutputCore {
+    pub(crate) actual_work: crate::financial_work::FinancialActualWorkCore,
     pub(crate) observations: Option<FinancialObservationHistoryV1>,
     bar_controller_snapshot: Option<quantbt_engine::orders::bar_controller_v1::BarControllerSnapshotV1>,
     #[pyo3(get)]
@@ -108,6 +109,8 @@ impl FinancialReplayOutputCore {
         status: &'static str,
     ) -> Self {
         let mut result = Self {
+            actual_work: crate::financial_work::FinancialActualWorkCore::new(
+                quantbt_engine::account::carry::FinancialWorkSnapshotV1::account_only(account)),
             observations: None,
             bar_controller_snapshot: None,
             schema_version: 1,
@@ -255,6 +258,10 @@ impl FinancialReplayOutputCore {
     }
 
     pub(crate) fn attach_carry(&mut self, report:CarryReportV1, ladder:Vec<LiquidityPointV1>) {
+        if let Some(value) = report.command_work {
+            self.actual_work = self.actual_work.clone().with_carry_commands(value,
+                report.work_order_contract, report.work_bar_controller_contract);
+        }
         self.bar_controller_snapshot = report.bar_controller.clone();
         for row in &report.fx_validity {
             self.fx_validity_ids.extend([u64::from(row.asset.0), row.event_id,
@@ -287,6 +294,8 @@ impl FinancialReplayOutputCore {
 
 #[pymethods]
 impl FinancialReplayOutputCore {
+    #[getter]
+    fn actual_work(&self) -> crate::financial_work::FinancialActualWorkCore { self.actual_work.clone() }
     #[getter]
     fn bar_controller<'py>(&self, py: Python<'py>) -> PyResult<Option<Bound<'py, pyo3::types::PyDict>>> {
         self.bar_controller_snapshot.as_ref().map(|value| crate::bar_controller_output::report(py, value)).transpose()

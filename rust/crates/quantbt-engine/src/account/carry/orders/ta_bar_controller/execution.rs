@@ -168,7 +168,7 @@ impl CarrySessionV1 {
         // Observation precedes command arrival at the next microstep. IOC sees
         // this finite phase-local opportunity; the normal matcher owns the fill.
         self.stage_actor_order_step(event.event_id, &[command], pending.at, ActorV1::Exchange, true,
-            vec![(OrderActionV1::Opportunity(opportunity), times)])?;
+            vec![(OrderActionV1::Opportunity(opportunity), times)], CommandWorkOriginV1::BarController)?;
         state.next_id += 1;
         state.pending = Some(pending.clone());
         self.bar_audit(state, event, Some(pending), "ORDER_STAGED")

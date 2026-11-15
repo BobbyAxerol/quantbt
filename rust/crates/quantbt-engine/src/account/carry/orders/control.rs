@@ -79,6 +79,7 @@ impl CarrySessionV1 {
     }
 
     pub fn submit_order_commands(&mut self, commands: &[OrderCommandV1]) -> FinancialResult<()> {
+        self.observe_submitted_commands(super::super::CommandWorkOriginV1::Callback, commands.len());
         let order = self
             .order_execution
             .as_ref()

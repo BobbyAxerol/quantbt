@@ -132,7 +132,8 @@ impl CarrySessionV1 {
         by: ActorV1,
         local: bool,
     ) -> FinancialResult<()> {
-        self.stage_actor_order_step(cause, commands, at, by, local, Vec::new())
+        self.stage_actor_order_step(cause, commands, at, by, local, Vec::new(),
+            CommandWorkOriginV1::AlreadyCountedClient)
     }
 
     pub(super) fn stage_actor_order_step(
@@ -143,7 +144,9 @@ impl CarrySessionV1 {
         by: ActorV1,
         local: bool,
         extra: Vec<(OrderActionV1, EventTimesV1)>,
+        work_origin: CommandWorkOriginV1,
     ) -> FinancialResult<()> {
+        self.observe_submitted_commands(work_origin, commands.len());
         let order = self
             .order_execution
             .as_ref()

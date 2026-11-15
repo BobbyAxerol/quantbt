@@ -35,6 +35,7 @@ pub struct FinancialAccountV1 {
     pub(crate) last_available_at: Option<i64>,
     pub(crate) poisoned: bool,
     pub(crate) posting_count: u64,
+    original_nonzero_fill_count: Option<u64>,
     pub(crate) owner: u64,
 }
 
@@ -116,6 +117,7 @@ impl FinancialAccountV1 {
             last_available_at: None,
             poisoned: false,
             posting_count: 0,
+            original_nonzero_fill_count: Some(0),
             owner,
         };
         for (&key, balance) in &account.state.balances {
@@ -299,6 +301,10 @@ impl FinancialAccountV1 {
             .generation
             .checked_add(u64::from(applied_operations > 0))
             .ok_or(FinancialErrorV1::Overflow)?;
+        let original_nonzero_fill_count = count_original_nonzero_fills(
+            self.original_nonzero_fill_count,
+            &journal.operations,
+        );
         for (key, value) in journal.balances {
             self.state.balances.insert(key, value);
         }
@@ -336,6 +342,7 @@ impl FinancialAccountV1 {
         self.discrepancies.extend(journal.discrepancies);
         self.posting_count = new_count;
         self.generation = new_generation;
+        self.original_nonzero_fill_count = original_nonzero_fill_count;
         if matches!(
             fault,
             FinancialFaultV1::AfterCommit | FinancialFaultV1::RequiredOutput
@@ -385,6 +392,7 @@ impl FinancialAccountV1 {
         copy.last_committed = self.last_committed;
         copy.last_available_at = self.last_available_at;
         copy.posting_count = self.posting_count;
+        copy.original_nonzero_fill_count = self.original_nonzero_fill_count;
         Ok(copy)
     }
     pub fn postings(&self) -> &[NativePostingV1] {
@@ -401,6 +409,16 @@ impl FinancialAccountV1 {
     }
     pub const fn posting_count(&self) -> u64 {
         self.posting_count
+    }
+    /// Committed original nonzero fill rows, independent of audit retention.
+    /// Corrections and retries add no fills. Overflow yields `None` until reset
+    /// and never prevents financial mutation.
+    pub const fn original_nonzero_fill_count(&self) -> Option<u64> {
+        self.original_nonzero_fill_count
+    }
+    #[cfg(test)]
+    pub(super) fn set_original_nonzero_fill_count_for_test(&mut self, count: Option<u64>) {
+        self.original_nonzero_fill_count = count;
     }
     pub const fn poisoned(&self) -> bool {
         self.poisoned
@@ -513,6 +531,24 @@ impl FinancialAccountV1 {
         }
         Ok(())
     }
+}
+
+fn count_original_nonzero_fills(
+    count: Option<u64>,
+    operations: &[FinancialOperationV1],
+) -> Option<u64> {
+    // Only top-level committed facts count, never correction replacement trees.
+    operations.iter().try_fold(count?, |count, operation| {
+        match &operation.kind {
+            FinancialOperationKindV1::SpotFill { base_count, .. } if *base_count != 0 => {
+                count.checked_add(1)
+            }
+            FinancialOperationKindV1::PositionFill { lots, .. } if *lots != 0 => {
+                count.checked_add(1)
+            }
+            _ => Some(count),
+        }
+    })
 }
 
 impl FinancialJournalV1 {

@@ -105,12 +105,17 @@ fn every_precommit_fault_restores_the_full_fingerprint_except_typed_rejection() 
         for stage in 1..=7 {
             let (mut session, at) = boundary(lane, Some(stage));
             let before = fingerprint(&session);
+            let work_before = session.actual_work_snapshot();
             let before_clock = session.clock.clone();
             let mut expected_economic = session.economic.clone();
             let next_event = orders(&session).next_event;
             let mut package = orders(&session).packages[&PACKAGE].clone();
             assert_eq!(before.fee_volume, vec![(ACCOUNT, CASH, 7, 2)]);
             execute(&mut session, &at, lane).unwrap();
+            let work_after = session.actual_work_snapshot();
+            assert_eq!(work_after.original_nonzero_fills, work_before.original_nonzero_fills);
+            assert_eq!(work_after.commands.atomic_package,
+                work_before.commands.atomic_package.map(|n| n + if stage == 1 { 0 } else { 3 }));
             assert_eq!(
                 fingerprint(&session),
                 before,
@@ -266,6 +271,10 @@ fn stage_eight_keeps_committed_fills_and_consumption_and_poison_stops_resume() {
             Err(FinancialErrorV1::CommittedOutputIncomplete)
         );
         assert!(interrupted.poisoned);
+        assert_eq!(interrupted.actual_work_snapshot().original_nonzero_fills,
+            successful.actual_work_snapshot().original_nonzero_fills);
+        assert_eq!(interrupted.actual_work_snapshot().commands,
+            successful.actual_work_snapshot().commands);
         assert_eq!(interrupted.uncertain_event, Some(at.event_id));
         assert_eq!(interrupted.clock.dispatched_count(), dispatched);
         assert_golden(&interrupted, lane);

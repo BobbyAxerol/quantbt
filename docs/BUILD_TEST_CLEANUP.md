@@ -1,5 +1,14 @@
 # Build And Test Cleanup
 
+Latest Q121-16.7[native work owner](upgrades/q121-16/NATIVE_WORK_OWNER_REPORT.md):
+624engine/21FFI Rust +90cold Python currentPASS, architecture/host cleanupPASS.
+156hostPIDs/1852protected files,677reproducible Cargo files and registered empty
+pytest roots removed; source/artifacts/evidence/envs/offline dependencies kept.
+Observedfree+1990037504B/free9785663488B; retained3567616B/32MiB, empty scratch
+parents20480B. All failures/requalification costs retained:302.212474s combined,
+peakRSS1377087488B/scratch2156494848B. No wheel or Python account/study/CI/release;
+bridge/legacy/full-study/16.7--16.8qualification remains open.
+
 Latest Q121-16.7[Python capture source](upgrades/q121-16/ACTUAL_WORK_CAPTURE_SOURCE_REPORT.md):
 173distinct current nodes/architecture and host cleanupPASS. Both registered
 pytest roots removed after159hostPIDs/2088protected files, no files/symlinks

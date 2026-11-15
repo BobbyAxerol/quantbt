@@ -20,6 +20,7 @@ mod financial_output;
 mod financial_replay;
 mod financial_observations;
 mod financial_transport;
+mod financial_work;
 mod carry_request;
 mod bar_controller_request;
 mod bar_controller_output;
@@ -9820,6 +9821,8 @@ fn _quantbt_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(financial_replay::run_financial_account_v1, module)?)?;
     module.add_function(wrap_pyfunction!(financial_transport::q121_boundary_descriptor, module)?)?;
     module.add_class::<financial_output::FinancialReplayOutputCore>()?;
+    module.add_class::<financial_work::FinancialActualWorkCore>()?;
+    module.add("FINANCIAL_ACTUAL_WORK_SCHEMA_VERSION", 1_u32)?;
     module.add_class::<financial_observations::FinancialObservationOutputCore>()?;
     module.add("FINANCIAL_OBSERVATION_SCHEMA_VERSION", 1_u32)?;
     module.add("FINANCIAL_OBSERVATION_BUDGET_SCHEMA_VERSION", 2_u32)?;

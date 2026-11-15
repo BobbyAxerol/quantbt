@@ -106,6 +106,11 @@ fn entry_is_next_open_actual_basis_and_terminal_exposure_is_not_flattened() {
     assert_eq!(lots(&s), 0);
     s.advance_through(BAR_OPEN_DELAY_NS_V1).unwrap();
     assert_eq!(lots(&s), 909);
+    let work = s.actual_work_snapshot();
+    assert!(work.order_contract && work.bar_controller_contract);
+    assert_eq!(work.commands.bar_controller, Some(1));
+    assert_eq!(work.commands.total(), Some(1));
+    assert_eq!(work.original_nonzero_fills, Some(1));
     let report = s.finish_report_checked().unwrap();
     let snapshot = report.bar_controller.unwrap();
     let row = snapshot.audit.last().unwrap();

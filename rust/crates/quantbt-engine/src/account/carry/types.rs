@@ -298,6 +298,9 @@ pub struct CarryTraceV1 {
 }
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct CarryReportV1 {
+    pub command_work: Option<super::SubmittedCommandWorkV1>,
+    pub work_order_contract: bool,
+    pub work_bar_controller_contract: bool,
     pub bar_controller: Option<crate::orders::bar_controller_v1::BarControllerSnapshotV1>,
     pub fx_validity: Vec<FxValidityV1>,
     pub order_execution: Option<crate::orders::execution_v1::OrderExecutionOutputV1>,

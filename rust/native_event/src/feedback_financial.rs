@@ -9,6 +9,7 @@ use quantbt_engine::account::{carry::CarrySessionV1, native_currency::*, risk::*
 use quantbt_engine::{account::carry::CarryActionV1, orders::execution_v1::{OrderActionV1, OrderCommandKindV1, OrderDemandV1}};
 
 pub(super) struct FinancialFeedbackOwner {
+    callback_submissions: Option<u64>,
     session: CarrySessionV1,
     horizon: i64,
     final_risk: Option<RiskRequestV1>,
@@ -42,6 +43,7 @@ impl FinancialFeedbackOwner {
             .enable_order_callbacks()
             .map_err(|error| PyValueError::new_err(error.to_string()))?;
         Ok(Self {
+            callback_submissions: Some(0),
             session,
             horizon,
             final_risk,
@@ -71,6 +73,9 @@ impl FinancialFeedbackOwner {
     }
 
     pub fn submit(&mut self, py: Python<'_>, commands: &Bound<'_, PyAny>) -> PyResult<()> {
+        // Observe the submitted tuple before decoding or boundary rejection.
+        // A non-tuple has no certified element cardinality, never a guessed 0.
+        self.callback_submissions = crate::financial_work::observe_callback_tuple(self.callback_submissions, commands);
         if self.done || self.failed {
             return Err(PyRuntimeError::new_err(
                 "financial feedback is complete or failed",
@@ -177,6 +182,7 @@ impl FinancialFeedbackOwner {
         }
         #[cfg(feature = "runtime-profiling")]
         quantbt_engine::runtime_profile::dump();
+        output.actual_work = self.actual_work_snapshot();
         Ok(output)
     }
 
@@ -190,11 +196,13 @@ impl FinancialFeedbackOwner {
             "INCOMPLETE",
         );
         partial.observations = self.session.observation_history().cloned();
+        partial.actual_work = self.actual_work_snapshot();
         // Error artifacts keep actual committed financial facts. Reporting
         // failures do not authorize a second strategy or execution run.
         if let Ok(ladder) = self.session.liquidity_ladder() {
             partial.attach_carry(self.session.finish_report(), ladder);
         }
+        partial.actual_work = self.actual_work_snapshot();
         if let Ok(partial) = Py::new(py, partial) {
             let _ = error
                 .value(py)
@@ -206,5 +214,32 @@ impl FinancialFeedbackOwner {
     fn stop_failed_callback(&mut self) {
         let _ = self.session.fail_order_callback();
         self.failed = true;
+    }
+
+    pub fn actual_work_snapshot(&self) -> crate::financial_work::FinancialActualWorkCore {
+        crate::financial_work::FinancialActualWorkCore::new(self.session.actual_work_snapshot())
+            .replace_callback_ingress(self.callback_submissions)
+    }
+
+    pub fn completed_actual_work_snapshot(&self) -> PyResult<crate::financial_work::FinancialActualWorkCore> {
+        if !work_snapshot_readable(self.done, self.failed) {
+            return Err(PyRuntimeError::new_err("actual work is unavailable to an active financial client"));
+        }
+        Ok(self.actual_work_snapshot())
+    }
+}
+
+fn work_snapshot_readable(done: bool, failed: bool) -> bool { done || failed }
+
+#[cfg(test)]
+mod work_rights_tests {
+    use super::*;
+
+    #[test]
+    fn work_snapshot_never_reveals_active_unreceived_execution_facts() {
+        assert!(!work_snapshot_readable(false, false));
+        assert!(work_snapshot_readable(true, false));
+        assert!(work_snapshot_readable(false, true));
+        assert!(work_snapshot_readable(true, true));
     }
 }

@@ -167,6 +167,9 @@ impl CarrySessionV1 {
         }
         let mut workspace = self.checkpoint()?;
         let result = workspace.stage_package_atomic(event, &state, quote_id, units);
+        // Work really attempted in a discarded workspace is not a committed
+        // fill, but it is still submitted-command work. Never roll it back.
+        self.submitted_command_work = workspace.submitted_command_work;
         if let Err(error) = result {
             // Publish only the typed rejection/receipt. All workspace financial,
             // queue, source overlay, report, ID and clock changes are discarded.
@@ -247,6 +250,7 @@ impl CarrySessionV1 {
             _ => return invalid("ATOMIC_POLICY_QUOTE_MISMATCH"),
         };
         let commands = self.atomic_commands(state, units)?;
+        self.observe_submitted_commands(CommandWorkOriginV1::AtomicPackage, commands.len());
         let prepared = self
             .atomic_orders()?
             .prepare_submissions(&commands, event.available_at)?;

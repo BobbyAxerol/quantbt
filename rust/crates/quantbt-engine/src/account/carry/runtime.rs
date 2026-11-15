@@ -5,6 +5,9 @@ use std::collections::BTreeMap;
 
 /// Metadata and cursors wrap the existing financial mutation authority.
 pub struct CarrySessionV1 {
+    pub(super) submitted_command_work: super::SubmittedCommandWorkV1,
+    pub(super) work_order_contract: bool,
+    pub(super) work_bar_controller_contract: bool,
     pub(crate) account: FinancialAccountV1,
     pub(crate) state: CarryStateV1,
     pub(crate) frame: FinancialValuationFrameV1,
@@ -73,6 +76,10 @@ impl CarrySessionV1 {
         let mut liquidity_retries = std::collections::BTreeSet::new();
         let fx_invalidation_enabled = bundle.events.iter().any(|event|
             matches!(event.action, CarryActionV1::FxInvalidation { .. }));
+        let work_order_contract = bundle.events.iter().any(|event| matches!(&event.action, CarryActionV1::Order(_)));
+        let work_bar_controller_contract = bundle.events.iter().any(|event| matches!(&event.action,
+            CarryActionV1::Order(crate::orders::execution_v1::OrderActionV1::ConfigureBarController(_)
+                | crate::orders::execution_v1::OrderActionV1::ConfigureBarControllerV2 { .. })));
         for (index, op) in request.operations.into_iter().enumerate() {
             if op.operation_id >= (CARRY_OPERATION_BASE / 16)
                 || op.source_event_id >= CARRY_OPERATION_BASE
@@ -186,6 +193,9 @@ impl CarrySessionV1 {
         let mut state=CarryStateV1::default();
         state.products.managed=product_managed;
         Ok(Self {
+            submitted_command_work: super::SubmittedCommandWorkV1::default(),
+            work_order_contract,
+            work_bar_controller_contract,
             account,
             state,
             frame: request.valuation,
@@ -248,6 +258,10 @@ impl CarrySessionV1 {
     /// One existing economic dispatch boundary, shared by whole-run execution
     /// and actor-paused session adapters. Neither owner replays prior finance.
     pub(super) fn dispatch_node(&mut self, node: &ClockEventV1) -> FinancialResult<()> {
+        if self.economic.get(&node.id.0).is_some_and(|event| matches!(&event.action,
+            CarryActionV1::Order(crate::orders::execution_v1::OrderActionV1::Submit(_)))) {
+            self.observe_submitted_commands(super::CommandWorkOriginV1::StaticExternal, 1);
+        }
         let external_flow = self.observation_dispatch_start(node)?;
         self.dispatch_times = Some(node.times);
         // The clock has dispatched this real cause. A failed order handler
@@ -301,6 +315,9 @@ impl CarrySessionV1 {
             order.generation = order.generation.checked_add(1).ok_or(FinancialErrorV1::Overflow)?;
         }
         Ok(Self {
+            submitted_command_work: self.submitted_command_work,
+            work_order_contract: self.work_order_contract,
+            work_bar_controller_contract: self.work_bar_controller_contract,
             account,
             state: self.state.clone(),
             frame: self.frame.clone(),
@@ -373,6 +390,9 @@ impl CarrySessionV1 {
     }
     pub fn finish_report(&self) -> CarryReportV1 {
         let mut report = self.report.clone();
+        report.command_work = Some(self.submitted_command_work);
+        report.work_order_contract = self.work_order_contract;
+        report.work_bar_controller_contract = self.work_bar_controller_contract;
         report.bar_controller = self.bar_controller_snapshot();
         report.fx_validity = self.fx_validity.values().cloned().collect();
         if let Some(orders) = &self.order_execution {

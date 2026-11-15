@@ -68,6 +68,7 @@ fn policy_wake_and_report_capacity_is_preflighted_before_actual_fill_commit() {
     )
     .unwrap();
     session.advance_through(9).unwrap();
+    assert_eq!(session.actual_work_snapshot().commands.algorithm, Some(1));
     let before = session.account().state().clone();
     let operations = session.account().operation_count();
     assert!(session.advance_through(10).is_err());
@@ -77,6 +78,8 @@ fn policy_wake_and_report_capacity_is_preflighted_before_actual_fill_commit() {
         "no principal/fees/positions commit when the mandatory policy wake cannot be admitted"
     );
     assert_eq!(session.account().operation_count(), operations);
+    assert_eq!(session.actual_work_snapshot().commands.algorithm, Some(1));
+    assert_eq!(session.actual_work_snapshot().original_nonzero_fills, Some(0));
     assert_eq!(
         session
             .order_execution()
