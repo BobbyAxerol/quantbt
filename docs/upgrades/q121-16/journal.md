@@ -1,5 +1,21 @@
 # Q121-16 Journal
 
+## 2026-11-15 - Eight Actual Retained Packet Transcodes
+
+[Report](CARRY_RETAINED_TRANSCODE_REPORT.md) and
+[result](carry_retained_transcode_result.json):265actual current cold nodes,
+architecture/eight whole-tree consumers/reconciliation/hostcleanupPASS. Original
+and converted root fields/float bits/array layouts/immutable ownership match
+across1043logical data arrays; old sources unchanged. Explicit retained provenance
+never claims a fresh native owner.0native/account/optimizer/build; no recovery.
+
+Allocated-directory total16,269,312->8,474,624B(-47.91%), files2398->279; both
+representations retained. Cold source-read/write/read/compare costs are not
+native/public benchmarks or a new economics result.77.983322449scommands plus
+3.179326080scleanup;159hostPIDs/5525protected files; only registered synthetic
+pytest scratch removed. Full score/request/study-ledger writer, current Carry/
+legacy/Mode1matched/soak and16.8remain mandatory.
+
 ## 2026-11-15 - Packed Native Capture Source Qualification
 
 [Report](CARRY_PACKED_ARCHIVE_SOURCE_REPORT.md) and

@@ -1,5 +1,14 @@
 # Build And Test Cleanup
 
+Latest Q121-16.7[retained real-packet transcodes](upgrades/q121-16/CARRY_RETAINED_TRANSCODE_REPORT.md):
+265actual cold nodes/architecture/eight full-tree comparisons/reconciliation/
+hostcleanupPASS,0native/account/optimizer/build.159hostPIDs/5525protected files;
+11372synthetic files/seven internal links removed without following. Observed
+cleanupfree+50958336B/finalfree9602031616B; retained14430208B/64MiB, emptyparent
+4096B. PeakRSS360845312B/scratch50966528B; commands77.983322s+cleanup3.179326s.
+All old/new real packets/source/artifacts/FAILs/logs/env/cache kept.47.91% smaller
+derived representation is not reclaimed disk or full-study/performancePASS.
+
 Latest Q121-16.7[packed capture source](upgrades/q121-16/CARRY_PACKED_ARCHIVE_SOURCE_REPORT.md):
 236distinct current cold nodes/architecture/three hostcleanupsPASS, twoFAILs kept,
 0native/account/optimizer/build.164/162/162hostPIDs,2566/2037/2019protected files;

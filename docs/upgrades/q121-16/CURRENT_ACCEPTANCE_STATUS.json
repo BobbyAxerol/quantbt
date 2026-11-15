@@ -4,6 +4,26 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "phase_16_7_retained_transcodes": {
+      "report": "docs/upgrades/q121-16/CARRY_RETAINED_TRANSCODE_REPORT.md",
+      "evidence_index": "docs/upgrades/q121-16/carry_retained_transcode_result.json",
+      "status": "PASS_EIGHT_REAL_RETAINED_PACKETS_FULL_TREE_EQUAL",
+      "current_cold_tests": 265,
+      "retained_packets_compared": 8,
+      "source_data_arrays": 1043,
+      "source_files": 2398,
+      "packed_files": 279,
+      "directory_allocation_reduction_percent": 47.9103726082578,
+      "architecture": "PASS",
+      "host_cleanup": "PASS",
+      "new_native_accounts": 0,
+      "new_optimizer_proposals": 0,
+      "original_packets_unchanged": true,
+      "public_speedup_qualified": false,
+      "full_study_writer_qualified": false,
+      "full_current_carry_qualified": false,
+      "whole_phase_qualified": false
+    },
     "phase_16_7_packed_capture_source": {
       "report": "docs/upgrades/q121-16/CARRY_PACKED_ARCHIVE_SOURCE_REPORT.md",
       "evidence_index": "docs/upgrades/q121-16/carry_packed_archive_source_result.json",

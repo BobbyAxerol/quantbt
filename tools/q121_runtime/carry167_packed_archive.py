@@ -3,6 +3,7 @@ from dataclasses import dataclass
 import hashlib
 import io
 import math
+import re
 
 import numpy as np
 
@@ -171,12 +172,74 @@ def _decode_tree(reader, tree):
     return v2._decode_tree(reader, dict(tree, schema=v2.SCHEMA + ".metadata"))
 
 
+def _retained_members(root, source, pin):
+    """Authenticate encoded source custody without decoding its arrays again."""
+    limits = v2.Limits(**source["limits"]).validate()
+    refs, blobs, encoded_total = source["segments"], set(), 0
+    base._need(type(refs) is list and 0 < len(refs) <= limits.max_segments, "retained source segment roster")
+    for index, ref in enumerate(refs):
+        base._need(type(ref) is dict and set(ref) == {"bytes", "sha256"}
+            and type(ref["bytes"]) is int and 0 < ref["bytes"] <= base.HEADER_CAP,
+            "retained source segment reference")
+        raw = store.read_file(root, base._name(index), ref["bytes"])
+        base._need(len(raw) == ref["bytes"] and store.digest(raw) == ref["sha256"], "segment manifest hash/length")
+        row = store.json_object(raw)
+        base._need(row.get("schema") == v2.SCHEMA + ".segment" and type(row.get("index")) is int
+            and row["index"] == index and row.get("previous_sha256") == (None if index == 0 else refs[index-1]["sha256"]),
+            "retained source segment chain")
+        payloads = row.get("payloads")
+        base._need(type(payloads) is dict and set(payloads) in ({"header"}, {"header", "arrays"}),
+            "retained source payload roster")
+        for role, blob in payloads.items():
+            store.validate_ref(blob, role)
+            base._need(blob["encoded_bytes"] <= base.PACKET_CAP and blob["raw_bytes"] <= base.PACKET_CAP,
+                "retained source packet byte cap")
+            name = blob["encoded_sha256"] + ".blob"
+            raw = store.read_file(root / "blobs", name, blob["encoded_bytes"])
+            store.require(len(raw) == blob["encoded_bytes"] and store.digest(raw) == blob["encoded_sha256"],
+                "encoded payload hash/length mismatch")
+            blobs.add(name)
+            encoded_total += blob["encoded_bytes"]
+            base._need(encoded_total <= limits.max_encoded_bytes, "retained source aggregate encoded cap")
+    base._need(base._inventory(root) == {base.INTENT, base.MANIFEST, base.COMMIT, "blobs"}
+        | {base._name(i) for i in range(len(refs))}, "retained source orphan member")
+    base._need(base._inventory(root / "blobs", blobs=True) == blobs | {".campaign164-store.lock"},
+        "retained source orphan blob")
+    base._need(store.digest(store.read_file(root, base.INTENT, base.HEADER_CAP)) == source["intent_sha256"],
+        "retained source intent hash")
+    base._need(store.json_object(store.read_file(root, base.COMMIT, base.HEADER_CAP)) ==
+        dict(schema=v2.SCHEMA + ".commit", manifest_sha256=pin), "retained source COMMIT")
+
+
+def _provenance(native_class, provenance):
+    if type(provenance) is not dict or provenance.get("kind") != "retained_packet":
+        return base._actual(native_class, provenance)
+    base._need(set(provenance) == {"kind", "source_root", "source_schema", "source_manifest_sha256", "source_native_class"},
+        "retained provenance schema")
+    pin = provenance["source_manifest_sha256"]
+    base._need(type(pin) is str and re.fullmatch(r"[0-9a-f]{64}", pin), "retained source manifest pin")
+    root = store.absolute(provenance["source_root"])
+    base._need(str(root) == provenance["source_root"], "canonical retained source root required")
+    raw = store.read_file(root, base.MANIFEST, base.HEADER_CAP)
+    base._need(store.digest(raw) == pin, "retained source manifest hash")
+    source = store.json_object(raw)
+    base._need(source.get("schema") == provenance["source_schema"] == v2.SCHEMA
+        and source.get("native_class") == provenance["source_native_class"]
+        and source.get("capture_complete") is True and source.get("complete_output") is True,
+        "complete retained V2 source metadata required")
+    base._need(native_class == "types.SimpleNamespace", "retained owner must be a cold namespace, not a new native owner")
+    _retained_members(root, source, pin)
+
+
 def write_output(root, result, *, binding, provenance, exception=None, limits=Limits()):
+    if type(provenance) is dict and provenance.get("kind") == "retained_packet":
+        native = None if result is None else result.native
+        _provenance(None if native is None else type(native).__module__ + "." + type(native).__qualname__, provenance)
     return base._write_output(root, result, binding=binding, provenance=provenance,
         exception=exception, limits=limits, schema=SCHEMA, limits_type=Limits,
-        encode_tree=_encode_tree, writer_type=_Writer)
+        encode_tree=_encode_tree, writer_type=_Writer, provenance_validator=_provenance)
 
 
 def read_output(root, *, manifest_sha256):
     return base._read_output(root, manifest_sha256=manifest_sha256, schema=SCHEMA,
-        limits_type=Limits, decode_tree=_decode_tree, reader_type=_Reader)
+        limits_type=Limits, decode_tree=_decode_tree, reader_type=_Reader, provenance_validator=_provenance)

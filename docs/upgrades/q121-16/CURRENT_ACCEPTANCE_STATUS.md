@@ -20,6 +20,14 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+[Eight retained real-packet transcodes](CARRY_RETAINED_TRANSCODE_REPORT.md):
+265actual cold nodes/architecture/eight whole-tree comparisons/reconciliation/
+hostcleanupPASS,0native/account/optimizer/build.1043logical data arrays preserve
+all field/bit/layout/immutable ownership; source files unchanged. Allocated
+directory totals16,269,312->8,474,624B(-47.91%), files2398->279, both versions kept.
+Cold costs are not public/native latency or study ETA. Score/request/full-ledger
+writer, current Carry/legacy owners/Mode1matched/soak and16.8remain mandatory.
+
 [Packed native capture](CARRY_PACKED_ARCHIVE_SOURCE_REPORT.md):236distinct
 current cold nodes/architecture/three hostcleanupsPASS,0native/account/optimizer/
 build. Two immutable-mapping production/fixtureFAILs retained. New explicit

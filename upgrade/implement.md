@@ -49965,6 +49965,24 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Retained real-packet transcode result /2026-11-15UTC:**
+[report](../docs/upgrades/q121-16/CARRY_RETAINED_TRANSCODE_REPORT.md) and
+[index](../docs/upgrades/q121-16/carry_retained_transcode_result.json):265current
+actual cold nodes/architecture/eight whole-tree readbacks/reconciliation/
+hostcleanupPASS.1043logical data arrays preserve all fields/bits/layout/immutable
+ownership; source unchanged. Allocated directory bytes-47.91%, files2398->279;
+both versions kept,0native/account/optimizer/build. Cold phase costs are not
+native/public latency or whole-study ETA. Request/score/full-ledger writer,
+current Carry/legacy owners/Mode1matched/soak/16.8remain required.
+
+**Carry retained transcode prospective qualification /2026-11-15UTC:**
+[admission](../docs/upgrades/q121-16/CARRY_RETAINED_TRANSCODE_ADMISSION.md)
+seals all eight existing native packet inputs before cold decoding; explicit
+retained provenance, whole-field/bit/layout/ownership comparison and phase costs
+precede study-writer/storage admission. Source tests/architecture gate the cold
+consumers;0native/account/optimizer/build. Request/score/full-ledger writer,
+current28x128Carry and legacy/Mode1/soak/16.8remain mandatory; no new OOS or ETA.
+
 **Packed capture source result /2026-11-15UTC:**
 [report](../docs/upgrades/q121-16/CARRY_PACKED_ARCHIVE_SOURCE_REPORT.md) and
 [index](../docs/upgrades/q121-16/carry_packed_archive_source_result.json):236current

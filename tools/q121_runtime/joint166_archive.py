@@ -211,7 +211,7 @@ def write_output(root, result, *, binding, provenance, exception=None, limits=Li
 
 
 def _write_output(root, result, *, binding, provenance, exception, limits, schema, limits_type,
-                  encode_tree=None, writer_type=_Writer):
+                  encode_tree=None, writer_type=_Writer, provenance_validator=_actual):
     """Persist all outputs before caller assertions; no engine call or finance PASS.
 
     Caller separately seals the account intent before executing finance. A
@@ -238,7 +238,7 @@ def _write_output(root, result, *, binding, provenance, exception, limits, schem
         _publish(root, INTENT, intent)
         native = None if result is None else result.native
         native_class = None if native is None else type(native).__module__ + "." + type(native).__qualname__
-        _actual(native_class, provenance)
+        provenance_validator(native_class, provenance)
         capture = Capture(writer.array)
         tree = capture.root(result, exception)
         validate_depth(tree)
@@ -364,7 +364,8 @@ def read_output(root, *, manifest_sha256):
     return _read_output(root, manifest_sha256=manifest_sha256, schema=SCHEMA, limits_type=Limits)
 
 
-def _read_output(root, *, manifest_sha256, schema, limits_type, decode_tree=None, reader_type=_Reader):
+def _read_output(root, *, manifest_sha256, schema, limits_type, decode_tree=None, reader_type=_Reader,
+                 provenance_validator=_actual):
     """Reconstruct all fields without native imports; no financial PASS implied."""
     root = store.absolute(root)
     _need(type(manifest_sha256) is str and re.fullmatch(r"[0-9a-f]{64}", manifest_sha256), "manifest pin required")
@@ -388,7 +389,7 @@ def _read_output(root, *, manifest_sha256, schema, limits_type, decode_tree=None
           and type(manifest["root_segment"]) is int and manifest["root_segment"] == len(refs)-1
           and type(manifest["array_count"]) is int and 0 <= manifest["array_count"] <= ARRAY_CAP*limits.max_segments,
           "segment roster/root/array count")
-    _actual(manifest["native_class"], manifest["provenance"])
+    provenance_validator(manifest["native_class"], manifest["provenance"])
     _json_keys(manifest["binding"])
     _json_keys(manifest["provenance"])
     intent_raw = store.read_file(root, INTENT, HEADER_CAP)
