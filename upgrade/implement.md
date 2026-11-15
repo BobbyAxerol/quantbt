@@ -49158,6 +49158,11 @@ CI/release/publication remain separate. Existing status below is the entry
 snapshot until new source/runtime/financial/visual evidence supersedes it.
 
 **Status:** PARTIAL_ELEVEN_CONTROLS_FOUR_PILOTS_FIVE_LONG_ACCOUNTS_AND_ECONOMICS_PASS_VISUALS_PENDING.
+Latest[native cold public render source](../docs/upgrades/q121-16/DOMAIN_RENDER_SOURCE_REPORT.md):
+74distinct currentnodes (58exact plan/argvreuse+16fresh axis/AST), actualpageplan,
+architecture/hostcleanupPASS;0Figures/accounts. Only newnativeNAV key joins the
+existingabsoluteaxis rule, oldrole behavior and data unchanged. Frozen12requests/
+190pages/392exports still require runtime; no sourcePASS substitutes for it.
 Latest[native research view source qualification](../docs/upgrades/q121-16/DOMAIN_VISUAL_SOURCE_REPORT.md):
 225distinctcurrentPASS (192unchangedhistory/dispatch reuse+33freshpackage/fee),
 threeactualcoldnativeprojections/architecture/hostcleanupPASS. Explicit

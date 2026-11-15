@@ -112,7 +112,7 @@ def _panel(ax, tile, palette, theme, slot):
         caption += "; selected ticks, complete category key on continuation pages"
     caption = fill(caption, text_width(slot[2] - .8))
     ax.set_xlabel(caption + ("\n" + tile.caption if tile.caption else ""), fontsize=8)
-    absolute_nav = panel.key == "equity" or panel.key.endswith((":unit", ":physical"))
+    absolute_nav = panel.key in {"equity", "native_history:nav"} or panel.key.endswith((":unit", ":physical"))
     if absolute_nav:
         ax.ticklabel_format(axis="y", style="plain", useOffset=False)
     else:

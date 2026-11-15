@@ -37,6 +37,23 @@ Still required in16.6: actual-leg/shared-portfolio, intrabar/options and remaini
 preset tuples. Then16.7actual-work/performance/Carry and16.8final qualification.
 No phase-wide, installed-result-instance, CI or release PASS is implied.
 
+Latest [native research projection qualification](DOMAIN_VISUAL_SOURCE_REPORT.md):
+225distinct current source nodes (192verified history/dispatch reuse+33fresh
+package/fee), three actual cold packet views/architecture/host cleanupPASS.
+Review's missing sweep mask and caller-redeclared schema gaps are fixed before
+render; original FAILs and superseded package proofs remain. The new explicit
+arbitrage/portfolio/replay views retain native NAV, per-currency wallet buckets,
+native lots when present, fees and actual package/leg progress, without new
+accounting/TWR/DD/legPnL. Default snapshot unchanged. Triangle/basket/shared
+have926/1241/413snapshots;12requests/190pages/392exports planned, not rendered.
+Cold wrappers are not restored live native owners or installed artifact proof.
+The [render harness source qualification](DOMAIN_RENDER_SOURCE_REPORT.md) adds
+74distinct nodes (58verified reuse/16fresh), exact actual page plan and
+architecture/host cleanupPASS. New native NAV follows the existing absolute-axis
+rule; every other renderer statement and earlier role behavior is unchanged.
+Runtime/exports are not yet certified. Intrabar/options/preset mapping and
+16.7--16.8 remain open.
+
 Historical [initial visual source qualification](VISUAL_SOURCE_QUALIFICATION_REPORT.md):
 82 current source tests, exact 16-request/92-Figure/200-file page plan,
 architecture and host cleanup PASS. Original category-oracle and debit-directory

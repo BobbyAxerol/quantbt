@@ -28,7 +28,7 @@ def numeric_artists(axis, panel):
     relative = time and int(all_times[-1])-origin <= 2**53
     lines = [a for a in axis.lines if a.get_transform() is axis.transData]
     references = [a for a in axis.lines if a.get_transform() is not axis.transData]
-    absolute = panel.key == "equity" or panel.key.endswith((":unit", ":physical"))
+    absolute = panel.key in {"equity", "native_history:nav"} or panel.key.endswith((":unit", ":physical"))
     if len(references) != (0 if absolute else 1):
         raise ValueError("reference/data artist count mismatch")
     for line in references:
