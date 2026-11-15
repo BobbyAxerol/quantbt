@@ -168,6 +168,16 @@ class StudyArchive:
     def _ready(self):
         _need(not self.closed and not self.poisoned, "closed or failed writer cannot retry")
 
+    def admit_capacity(self, reserve_bytes, *, records=12):
+        """Pure pre-dispatch headroom check, not an output size certificate."""
+        self._ready()
+        _need(type(reserve_bytes) is int and reserve_bytes > 0 and type(records) is int and records > 0,
+            "exact positive capacity reservation required")
+        available = self.limits.max_bytes - self.metadata_bytes - self.objects.used - self.native_bytes
+        _need(available >= reserve_bytes and self.count + records <= self.limits.max_records,
+            "result capacity before native dispatch")
+        return dict(available_bytes=available, reserved_bytes=reserve_bytes, reserved_records=records)
+
     def _append(self, kind, payload):
         self._ready()
         _need(self.count < self.limits.max_records, "record count budget")

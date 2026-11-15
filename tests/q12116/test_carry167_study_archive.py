@@ -365,3 +365,14 @@ def test_boolean_census_cannot_impersonate_zero_count(tmp_path, field):
     replace_file(value.root / "COMMIT", store.json_bytes(dict(schema=archive.SCHEMA + ".commit", manifest_sha256=manifest["manifest_sha256"])))
     with pytest.raises(ValueError, match="manifest schema/state/budget"):
         read(value, manifest)
+
+
+def test_pure_capacity_reservation_precedes_native_and_writes_nothing(tmp_path):
+    value = writer(tmp_path)
+    before = {str(p): p.read_bytes() for p in value.root.rglob("*") if p.is_file()}
+    admitted = value.admit_capacity(16 * 1024**2, records=12)
+    assert admitted["available_bytes"] >= admitted["reserved_bytes"]
+    for amount, records in ((value.limits.max_bytes, 12), (1, value.limits.max_records), (True, 12), (1, False)):
+        with pytest.raises(ValueError): value.admit_capacity(amount, records=records)
+    assert before == {str(p): p.read_bytes() for p in value.root.rglob("*") if p.is_file()}
+    assert value.accounts == {} and not value.poisoned

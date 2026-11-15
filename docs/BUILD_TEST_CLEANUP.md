@@ -1,5 +1,14 @@
 # Build And Test Cleanup
 
+Latest Q121-16.7 [live capture source](upgrades/q121-16/CARRY_LIVE_CAPTURE_REPORT.md):
+175actual pure nodes/architecture/two host cleanups PASS, original collection
+ERROR retained;0account/optimizer/build. Host157/163PIDs,1970/2502protected
+files; an empty root then696synthetic files/one internal link removed without
+following. Observed free0/+3723264B, finalfree9545076736B, retained3608576B/
+32MiB, emptyparents8192B. PeakRSS200478720B/scratch3743744B; commands10.253041s/
+cleanup1.912319s. All source/real evidence/artifacts/data/env/cache preserved.
+Injected hook proof is not actual live/public/whole-study qualification.
+
 Latest Q121-16.7 [study writer source/cold joins](upgrades/q121-16/CARRY_STUDY_WRITER_REPORT.md):
 376 distinct current nodes/architecture/eight original score-request-native joins
 and three host cleanups PASS; scalar FAIL and two prelaunch failures retained.

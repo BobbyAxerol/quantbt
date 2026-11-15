@@ -20,6 +20,15 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+[Live recorder source](CARRY_LIVE_CAPTURE_REPORT.md):175actual pure nodes,
+architecture/two host cleanups PASS; pre-dispatch request/capacity/native binding,
+native-before-score, partial/failure/callback custody and sequential trial taps
+implemented. The first collection ERROR is retained; exact telemetry allowlist
+has four execution-import negatives. Authored injected bindings are not actual
+native/optimizer/public runtime.0account/optimizer/build. Actual live pilot,
+complete origin/model/artifact/work runner wiring, phase-cost/output/clock
+admission/full current Carry, legacy/Mode1matched/soak/16.8 remain required.
+
 [Study writer and original-data joins](CARRY_STUDY_WRITER_REPORT.md):376 distinct
 current nodes (334 verified reuse/42 final fresh), architecture/eight original
 score-request-native joins/three host cleanups PASS. Eight independent account

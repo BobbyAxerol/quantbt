@@ -49965,6 +49965,26 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Live recorder source qualification /2026-11-15UTC:**
+[report](../docs/upgrades/q121-16/CARRY_LIVE_CAPTURE_REPORT.md)/
+[index](../docs/upgrades/q121-16/carry_live_capture_source_result.json):175actual
+pure nodes/architecture/two host cleanups PASS; exact request/capacity/native
+binding, native-before-score, full wrapper/partial/failure and sequential trial
+custody implemented. Collection ERROR retained, narrow telemetry allowlist with
+four execution-import negatives.0native/account/optimizer/build. Injected source
+proof is not actual live/public runtime; live pilot, complete source-owned origin/
+model/artifact/work runner and phase-cost/output/clock admission remain before
+full current28x128Carry. Legacy native owners/Mode1matched/soak/16.8stayopen.
+
+**Live Carry capture source integration admission /2026-11-15UTC:**
+[contract](../docs/upgrades/q121-16/CARRY_LIVE_CAPTURE_ADMISSION.md) connects
+pre-dispatch immutable requests, original native-before-score custody and full
+post-score fields to existing financial owners; sequential proposal/terminal
+trial taps keep RNG/ask-tell/callback order. One synchronous owner, finite budgets,
+failure preservation and restoration precede pure/architecture proof.0native/
+account/optimizer/build; actual live pilot/phase-cost admission remains separate.
+No full28x128/mature-meta/public-return, legacy/Mode1/soak/16.8claim.
+
 **Complete study writer source/retained proof /2026-11-15UTC:**
 [report](../docs/upgrades/q121-16/CARRY_STUDY_WRITER_REPORT.md)/
 [index](../docs/upgrades/q121-16/carry_study_writer_result.json):376 distinct
