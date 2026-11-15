@@ -1,5 +1,14 @@
 # Build And Test Cleanup
 
+Latest Q121-16.7[public lineage prefix](upgrades/q121-16/WFO_PUBLIC_LINEAGE_PREFIX_REPORT.md):
+108current coldPASS/architecture/eight host cleanupsPASS; five actual accounts
+and all six commandFAILs/full requests/packets/source preimages/wheel/data/envs
+kept.164then161hostPIDs;3292pins in seven lanes/3631last. Registered inactive
+import/pytest only removed,32KiBempty parents remain. Final free9619181568B,
+combined retained14979072B/32MiB before index. Mixed observed free deltas are
+retained; no blanket net-reclamation or wholephase/clock-prefixPASS claim.
+Four financial invocations remainHELD; no optimizer/account rerun/native build.
+
 Latest Q121-16.7[financial lineage source](upgrades/q121-16/WFO_PHYSICAL_LINEAGE_SOURCE_REPORT.md):
 795distinct current coldPASS(760reuse/35fresh), architecture and three host
 cleanupsPASS.160PIDs each/3831then3831then3951protected files;35synthetic files

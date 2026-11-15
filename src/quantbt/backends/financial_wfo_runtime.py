@@ -68,10 +68,11 @@ def execute_financial_window(config, window):
 
     labels = ()
     if current_capture() is not None:
-        period = window.period
-        labels = (("closing_at_ns", period.closing_at_ns), ("continuous_deployment", bool(window.parts)),
-                  ("first_action_at_ns", period.first_action_at_ns),
-                  ("opening_at_ns", period.opening_at_ns), ("retention", config.report_level),
+        first = (window.parts[0] if window.parts else window).period
+        last = (window.parts[-1] if window.parts else window).period
+        labels = (("closing_at_ns", last.closing_at_ns), ("continuous_deployment", bool(window.parts)),
+                  ("first_action_at_ns", first.first_action_at_ns),
+                  ("opening_at_ns", first.opening_at_ns), ("retention", config.report_level),
                   ("route", window.route), ("source_signature", window.source_signature))
     with work_span("financial_window", "execute_financial_window", labels=labels) as work, \
             account_scope(None if work is None else work.id) as invocation:
@@ -116,8 +117,8 @@ def attach_financial_wfo_result(result, wf_result, scorer):
     if capture is not None:
         lineage = capture.lineage_snapshot()
         if lineage is not None:
-            metadata["actual_work_lineage"] = dict(
-                scope="THROUGH_PUBLIC_DEPLOYMENT_NOT_EXTERNAL_REPLAYS", **lineage.metadata())
+            metadata["actual_work_lineage"] = {**lineage.metadata(),
+                "scope": "THROUGH_PUBLIC_DEPLOYMENT_NOT_EXTERNAL_REPLAYS"}
     metadata.update(params=wf_result.params, fold_table=wf_result.fold_table,
         trial_table=wf_result.trial_table, candidate_table=wf_result.candidate_table,
         best_trial=wf_result.best_trial, report_scope="oos",

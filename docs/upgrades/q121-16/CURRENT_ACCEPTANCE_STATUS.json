@@ -4,6 +4,24 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "phase_16_7_public_lineage_prefix": {
+      "report": "docs/upgrades/q121-16/WFO_PUBLIC_LINEAGE_PREFIX_REPORT.md",
+      "evidence_index": "docs/upgrades/q121-16/wfo_public_lineage_prefix_result.json",
+      "status": "SOURCE_FIXES_QUALIFIED_STRICT_PUBLIC_CLOCK_PREFIX_HELD",
+      "current_cold_nodes": 108,
+      "actual_financial_invocations": 5,
+      "account_reruns": 0,
+      "optimizer_proposals": 0,
+      "original_public_return": "FAIL_RETAINED_POST_FINANCE_ATTACHMENT",
+      "original_deployment_span_clock_qualified": false,
+      "remaining_unrun_invocations": 4,
+      "source_fixes": ["duplicate_scope_attachment", "economic_policy_part_clock_labels"],
+      "architecture": "PASS",
+      "host_cleanup_receipts_pass": 8,
+      "fresh_current_full_public_return_qualified": false,
+      "full_WFO_legacy_whole_counter_performance_qualified": false,
+      "final_affected_core_artifact_proof": "REQUIRES_16_8"
+    },
     "phase_16_7_financial_lineage_source": {
       "report": "docs/upgrades/q121-16/WFO_PHYSICAL_LINEAGE_SOURCE_REPORT.md",
       "evidence_index": "docs/upgrades/q121-16/wfo_physical_lineage_source_result.json",

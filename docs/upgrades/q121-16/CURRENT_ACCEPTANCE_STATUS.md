@@ -20,6 +20,17 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+[Public lineage five-account prefix](WFO_PUBLIC_LINEAGE_PREFIX_REPORT.md):
+five actual accounts/full requests/native outputs/independent money checks are
+retained,0optimizer/repeated accounts. A duplicate-scope public attachment bug
+and presentation-index-versus-economic-clock telemetry defect are now repaired
+with108current coldPASS/architecture/eight host cleanupsPASS. Original public
+returnFAIL and wrong deployment span11clock remain; strict prefix isHELD,
+four originally unrun invocations remainHELD. Fresh current full-public return
+and correct clock lineage are still required, alongside legacy/whole counters,
+Mode1/current Carry/soak and16.8. Historical source counts below predate these
+two narrowly scoped repairs and are not a new final-source installed certificate.
+
 [Financial WFO physical lineage source](WFO_PHYSICAL_LINEAGE_SOURCE_REPORT.md)
 now has795distinct current coldPASS(760exact reuse/35fresh), architecture and
 three host-cleanup receiptsPASS. Explicit logical/physical/cache/alias/source/

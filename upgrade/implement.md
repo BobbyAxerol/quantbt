@@ -49963,6 +49963,43 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Public lineage/source repair result / 2026-11-15UTC:**
+[five-account report](../docs/upgrades/q121-16/WFO_PUBLIC_LINEAGE_PREFIX_REPORT.md)
+and[index](../docs/upgrades/q121-16/wfo_public_lineage_prefix_result.json)
+retain5actual financial accounts with full packets/requests and independent
+money checks. Duplicate-scope public attachment and wrong deployment source
+clock labels repaired;108current coldPASS/architecture/8hostcleanupsPASS.
+Original public-returnFAIL and Jan1label versus actualFeb1request remain;
+strict old prefix/four unrun invocations stayHELD, not nine-accountPASS.
+0optimizer/account rerun/build. Correct current public-return/clock proof,
+legacy/whole counters/Mode1/current Carry/soak and16.8remain mandatory.
+
+**Public metadata failure / non-repeating recovery / 2026-11-15UTC:**
+[registered continuation](../docs/upgrades/q121-16/WFO_LINEAGE_ATTACHMENT_RECOVERY.md)
+keeps76coldPASS and all five completed native accounts/requests/closed snapshots.
+Their public wrapper failed after finance because scope was passed twice.
+Only the metadata map merge changes; exact-method tests/AST source proof and
+five-account cold reconciliation precede the four originally unrun invocations.
+Nine actual accounts total, no five-account replay; original public-returnFAIL
+remains, with fresh full-public return still required in the current Carry study.
+
+**Public lineage pre-runtime successor / 2026-11-15UTC:**
+[public-02 correction](../docs/upgrades/q121-16/WFO_LINEAGE_PUBLIC_SUCCESSOR.md)
+preserves17initial coldPASS/preimages/3.420375s and zero financial accounts.
+Correct positive declared causal config budget (no optimizer), invocation-specific
+packet references, request-before-dispatch custody, per-account fail-stop and
+independent exact grid/fold/alias/bridge joins precede unchanged7+2native controls.
+Original deadline/cumulative resources/output caps remain; no finance retry,
+production/native change, study rerun or broad performance qualification.
+
+**Financial lineage public admission / 2026-11-15UTC:** under the
+[fixed nine-invocation admission](../docs/upgrades/q121-16/WFO_LINEAGE_PUBLIC_ADMISSION.md),
+qualify inputs/oracle/custody first, fresh-stage exact unchanged native wheel,
+then unoptimized public WFO plus fixed IS/shard witnesses and selected replays.
+Synthetic technical scope, no optimizer/new build or completed study rerun;
+current public joins are not inferred from795cold nodes. Legacy/whole counters,
+Mode1/current Carry/soak and16.8remain mandatory; no CI/release authority.
+
 **Physical lineage financial source result / 2026-11-15UTC:**
 [795distinct current coldPASS](../docs/upgrades/q121-16/WFO_PHYSICAL_LINEAGE_SOURCE_REPORT.md)
 (760exact reuse/35fresh), architecture/three hostcleanupPASS. Logical task/source
