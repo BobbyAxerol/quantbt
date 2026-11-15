@@ -49963,6 +49963,22 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Financial bridge source result / 2026-11-15UTC:**
+[717distinct coldPASS](../docs/upgrades/q121-16/FINANCIAL_WORK_BRIDGE_SOURCE_REPORT.md)
+(141fresh/576exactreuse), architecture/host cleanupPASS. Compact callback/FFI
+aggregates and native scalar capture are wired into static/feedback routes;
+source review's factory identity/note masking/cleanup-completeness gaps fixed.
+Initial712PASS/preimages retained; no account/native/build/study/benchmark.
+Full physical roles/cache/alias lineage, exact-wheel/public proof, legacy work,
+Mode1/current Carry/soak and16.8remain mandatory, not inferred from sourcePASS.
+
+**Financial bridge source admission / 2026-11-15UTC:** under the
+[bounded admission](../docs/upgrades/q121-16/FINANCIAL_WORK_BRIDGE_SOURCE_ADMISSION.md),
+connect detached native work snapshots to compact Python per-invocation
+aggregates and actual dispatch/failure custody. Source/cold only; no exact wheel,
+account/study/benchmark or whole-ledger completeness claim. Native-owner
+qualification remains scoped; final public/installed proof follows source freeze.
+
 **Native work owner result / 2026-11-15UTC:**
 [624engine/21FFI Rust +90cold Python](../docs/upgrades/q121-16/NATIVE_WORK_OWNER_REPORT.md)
 currentPASS, architecture/host cleanupPASS. Native commit-fill and disjoint

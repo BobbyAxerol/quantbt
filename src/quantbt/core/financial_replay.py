@@ -207,4 +207,15 @@ def run_financial_replay(request: FinancialReplayRequest) -> Any:
     Recorded facts preserve actual fills and discrepancies. Model proposals
     enforce declared native funds/risk, not an inferred venue margin model.
     """
-    return native_financial_module(request).run_financial_account_v1(request)
+    module = native_financial_module(request)
+    from ..optimization.financial_work_capture import financial_execution_work
+    with financial_execution_work(request, module, "static") as work:
+        if work is None:
+            return module.run_financial_account_v1(request)
+        try:
+            result = work.call("batch", module.run_financial_account_v1, request)
+        except BaseException as error:
+            work.partial(error)
+            raise
+        work.result(result)
+        return result

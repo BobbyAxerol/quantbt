@@ -7,20 +7,27 @@ from ..metrics.financial_wfo import FinancialWfoScore, score_financial_wfo
 from ..optimization.work_capture import current_capture, work_span
 from .financial_replay_adapter import NativeFinancialReplayResult
 from .financial_wfo_adapter import execute_financial_wfo_account
+from ._financial_callback import FinancialCallbackPolicy
 
 
-class _PermittedFinancialCallbacks:
+class _PermittedFinancialCallbacks(FinancialCallbackPolicy):
     def __init__(self, strategy, periods):
         self.strategy, self.periods = strategy, periods
         if not callable(getattr(strategy, "on_order_event", None)):
             raise TypeError("financial WFO callback must implement on_order_event")
 
     def on_order_event(self, context):
+        return self.dispatch_order_callback(context, None)
+
+    def dispatch_order_callback(self, context, work):
         at = context.received_at
         # Native economics/received facts still advance at closing boundaries.
         # Only new user decisions are suppressed; no pending order is canceled.
         if not any(p.first_action_at_ns <= at < p.closing_at_ns for p in self.periods):
             return ()
+        if work is not None:
+            work.callback()
+            return self.strategy.on_order_event(context)
         if current_capture() is None:
             return self.strategy.on_order_event(context)
         with work_span("user_callback", "FinancialWfo.permitted_user_callback",

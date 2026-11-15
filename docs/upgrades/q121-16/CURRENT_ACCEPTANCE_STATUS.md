@@ -20,6 +20,15 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+[Financial bridge source](FINANCIAL_WORK_BRIDGE_SOURCE_REPORT.md) now has717distinct
+current coldPASS(141fresh/576verified reuse), architecture/host cleanupPASS.
+Compact per-invocation callback/FFI aggregates and detached native work capture
+are connected to static/feedback routes, including original-error custody,
+boundary suppression and binary/capability identity. Three review gaps fixed;
+initial712PASS/preimages/costs retained, no account/native/build/study/timing run.
+Physical role/cache/alias/full expected lineage and exact-wheel/public account
+proof remain unqualified, alongside Mode1/current Carry/legacy/soak and16.8.
+
 [Native financial work owners](NATIVE_WORK_OWNER_REPORT.md) now have624engine/
 21FFI current RustPASS plus90cold PythonPASS, architecture/host cleanupPASS.
 Commit-only nonzero fills, disjoint submitted-command origins, raw callback

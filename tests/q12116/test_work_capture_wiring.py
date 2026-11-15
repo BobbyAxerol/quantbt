@@ -176,8 +176,10 @@ def test_disabled_generation_preserves_output_lifecycle_and_profile():
 
 
 def callback_class():
+    policy = definitions("src/quantbt/backends/_financial_callback.py", {"FinancialCallbackPolicy"}, {})
     return definitions("src/quantbt/backends/financial_wfo_runtime.py", {"_PermittedFinancialCallbacks"},
-        dict(work_span=work_span, current_capture=current_capture))["_PermittedFinancialCallbacks"]
+        dict(work_span=work_span, current_capture=current_capture,
+             FinancialCallbackPolicy=policy["FinancialCallbackPolicy"]))["_PermittedFinancialCallbacks"]
 
 
 @pytest.mark.parametrize("raises", [False, True])
@@ -232,6 +234,7 @@ def financial_method(monkeypatch, *, fails=None, callback=False):
     namespace = definitions("src/quantbt/backends/financial_wfo_runtime.py",
         {"_PermittedFinancialCallbacks", "execute_financial_window"},
         dict(__package__="quantbt.backends", current_capture=current_capture, work_span=work_span, financial_component=lambda request: request,
+             FinancialCallbackPolicy=definitions("src/quantbt/backends/_financial_callback.py", {"FinancialCallbackPolicy"}, {})["FinancialCallbackPolicy"],
              execute_financial_wfo_account=execute, score_financial_wfo=score,
              FinancialWfoResultV1=lambda *args: args, MappingProxyType=__import__("types").MappingProxyType))
     window = SimpleNamespace(prepare=prepare, parts=(), route="event_driven", source_signature="b" * 64,

@@ -77,6 +77,13 @@ def _exception_type(error: BaseException) -> str:
     return f"{cls.__module__}.{cls.__qualname__}"
 
 
+def _safe_note(original: BaseException, note: str) -> None:
+    try:
+        BaseException.add_note(original, note)
+    except BaseException:
+        pass
+
+
 def _finalize(action, original: BaseException | None) -> None:
     try:
         action()
@@ -165,7 +172,7 @@ class CaptureSnapshot:
 
 
 class _Capture:
-    def __init__(self, run_id: str, producer_revision: str, maximum_records: int):
+    def __init__(self, run_id: str, producer_revision: str, maximum_records: int, native_work_binding=None):
         self._run_id, self._revision = run_id, producer_revision
         self._maximum_records = maximum_records
         self._pid, self._thread = os.getpid(), threading.current_thread()
@@ -173,6 +180,10 @@ class _Capture:
         self._task_ref = None if task is None else weakref.ref(task)
         self._records: list[CapturedSpan] = []
         self._open = True
+        self._financial_work = None
+        if native_work_binding is not None:
+            from .financial_work_capture import FinancialWorkCollector
+            self._financial_work = FinancialWorkCollector(self, native_work_binding)
 
     def _check(self) -> None:
         if os.getpid() != self._pid or threading.current_thread() is not self._thread:
@@ -198,6 +209,8 @@ class _Capture:
     def _close(self) -> None:
         self._check()
         self._open = False
+        if self._financial_work is not None:
+            self._financial_work.close()
 
     def snapshot(self) -> CaptureSnapshot:
         self._check()
@@ -206,6 +219,11 @@ class _Capture:
 
     def metadata(self) -> dict[str, object]:
         return self.snapshot().metadata()
+
+    def financial_snapshot(self):
+        """Detached per-invocation aggregates; no independent leaf-roster claim."""
+        self._check()
+        return None if self._financial_work is None else self._financial_work.snapshot()
 
 
 class _Span:
@@ -266,14 +284,14 @@ def current_capture() -> _Capture | None:
 
 @contextmanager
 def capture_actual_work(*, run_id: str, producer_revision: str,
-                        maximum_records: int = 100_000):
+                        maximum_records: int = 100_000, native_work_binding=None):
     """Owner-local source scope; overflow raises before delegation, never truncates."""
     if current_capture() is not None:
         raise RuntimeError("nested actual-work captures are forbidden")
     _text(run_id, "run_id")
     _sha(producer_revision, "producer_revision")
     _limit(maximum_records)
-    capture = _Capture(run_id, producer_revision, maximum_records)
+    capture = _Capture(run_id, producer_revision, maximum_records, native_work_binding)
     token = _ACTIVE.set(capture)
     parent_token = _PARENT.set(None)
     original = None

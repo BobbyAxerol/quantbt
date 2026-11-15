@@ -7,6 +7,8 @@ from typing import Any
 from ..core.financial_replay import FinancialReplayRequest, native_financial_module, run_financial_replay
 from ..core.order_execution import OrderExecutionCommand
 from .financial_replay_adapter import adapt_native_financial_result
+from ._financial_callback import dispatch_callback
+from ..optimization.work_capture import _safe_note
 
 
 @dataclass(frozen=True, slots=True)
@@ -62,6 +64,52 @@ class FinancialOrderContext:
         return tuple(self._commands)
 
 
+def _feedback_execution(request, module, strategy, callback, component, command_validator, work):
+    factory = getattr(module, "NativeFeedbackSessionCore", None)
+    if factory is None or not hasattr(factory, "from_financial_request"):
+        raise RuntimeError("native wheel lacks financial feedback owner; no callback replay fallback")
+    def call(name, delegate, *args):
+        return delegate(*args) if work is None else work.call(name, delegate, *args)
+    owner = call("construct", factory.from_financial_request, request)
+    calls, original = 0, None
+    try:
+        while (observation := call("advance", owner.advance_orders)) is not None:
+            context = FinancialOrderContext(observation, component.order_bundle.profile.maximum_commands_per_callback)
+            try:
+                returned = dispatch_callback(strategy, callback, context, work)
+                commands = context._finished_commands(returned)
+                if command_validator is not None:
+                    command_validator(commands)
+            except BaseException as error:
+                try:
+                    call("fail_callback", owner.fail_order_callback)
+                    partial = call("result", owner.financial_result)
+                    setattr(error, "quantbt_financial_partial", partial)
+                except BaseException as reporting_error:
+                    _safe_note(error, f"financial callback stopped; partial adaptation failed: {type(reporting_error).__name__}")
+                raise
+            calls += 1
+            call("submit", owner.submit_orders, commands)
+        native = call("result", owner.financial_result)
+        if work is not None:
+            work.result(native)
+        return native, calls
+    except BaseException as error:
+        original = error
+        if work is not None:
+            work.recover(owner, error)
+        raise
+    finally:
+        try:
+            call("close", owner.close)
+        except BaseException as error:
+            if work is not None:
+                work.cleanup_failed(error)
+            if original is None:
+                raise
+            _safe_note(original, "financial owner cleanup failed: " + type(error).__name__)
+
+
 def run_native_financial_orders(request, *, strategy, input_mode, report_level, command_validator=None):
     from ..core.financial_transport import FinancialExecutionRequestV1, financial_component
     if type(request) is dict:
@@ -83,31 +131,10 @@ def run_native_financial_orders(request, *, strategy, input_mode, report_level, 
         native = run_financial_replay(request)
     else:
         module = native_financial_module(request)
-        factory = getattr(module, "NativeFeedbackSessionCore", None)
-        if factory is None or not hasattr(factory, "from_financial_request"):
-            raise RuntimeError("native wheel lacks financial feedback owner; no callback replay fallback")
-        owner = factory.from_financial_request(request)
-        try:
-            while (observation := owner.advance_orders()) is not None:
-                context = FinancialOrderContext(observation, component.order_bundle.profile.maximum_commands_per_callback)
-                try:
-                    returned = callback(context)
-                    commands = context._finished_commands(returned)
-                    if command_validator is not None:
-                        command_validator(commands)
-                except BaseException as error:
-                    try:
-                        owner.fail_order_callback()
-                        partial = owner.financial_result()
-                        setattr(error, "quantbt_financial_partial", partial)
-                    except Exception as reporting_error:
-                        error.add_note(f"financial callback stopped; partial adaptation failed: {type(reporting_error).__name__}")
-                    raise
-                calls += 1
-                owner.submit_orders(commands)
-            native = owner.financial_result()
-        finally:
-            owner.close()
+        from ..optimization.financial_work_capture import financial_execution_work
+        with financial_execution_work(request, module, "feedback") as work:
+            native, calls = _feedback_execution(request, module, strategy, callback,
+                component, command_validator, work)
     bundle = component.order_bundle
     liquidity = bundle.liquidity_bundle
     return adapt_native_financial_result(request, native, extra_metadata={
