@@ -1,5 +1,14 @@
 # Build And Test Cleanup
 
+Latest Q121-16.7[current Carry fixed pilot](upgrades/q121-16/CARRY_CURRENT_PILOT_REPORT.md):
+173coldPASS/architecture/exact-wheel/source-input/8controls/3pairs/5moneyoracles/
+hostcleanupPASS.165hostPIDs/5600protected files;2staged files plus8159pytest files
+and4internal test links removed without following. Observedfree+42283008B, final
+free9467092992B, retained82534400B/128MiB, empty scratchparent4096B. Commands
+688.871641s/cleanup3.059081s, peakRSS904413184B/scratch42291200B. All source/data/
+artifacts/packets/FAILs/logs/env/offlinecache kept; staging no longer installed.
+No optimizer/reruns/build/network; full current Carry/legacy/Mode1/soak/16.8open.
+
 Latest Q121-16.7[financial work ledger](upgrades/q121-16/FINANCIAL_WORK_LEDGER_SOURCE_REPORT.md):
 925current coldPASS/architecture/retained reduction/hostcleanupPASS,0finance/
 optimizer/native/build.158hostPIDs/5614protected files;35registered inactive

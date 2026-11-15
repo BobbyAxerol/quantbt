@@ -44175,11 +44175,13 @@ installed. No automatic push, main merge, tag, CI, release or production activat
 <a id="q121-followup-acceptance"></a>
 ### Q121 Follow-Up Acceptance - Current Debt, Public Alphas And Real Data
 
-**Status:** Q121-16.1_TO_16.4_ACCEPTED_LOCAL_SCOPES / Q121-16.5_TO_16.8_PARTIAL / OWNER_SCOPE_RECORDED_SOURCE_PREPARATION_ONLY.
+**Status:** Q121-16.1_TO_16.6_ACCEPTED_LOCAL_SCOPES / Q121-16.7_AND_16.8_OPEN / OWNER_LOCAL_COMPLETION_AUTHORIZED.
 **Current authority:** [current status](../docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md)
 and [completion package](../docs/upgrades/q121-16/REMAINING_ACCEPTANCE_COMPLETION_PACKAGE.md).
 Software targets and performance gates are retained; unobserved fidelity claims
-are owner-limited/BLOCKED. No new production/build/finance/remote activation.
+are owner-limited/BLOCKED. Current local continuation follows the
+[owner completion contract](../docs/upgrades/q121-16/COMPLETION_EXECUTION_CONTRACT.md)
+and prospective per-lane gates; no remote/CI/release activation.
 The paragraphs below preserve the original planning/sequential approval history,
 not a current statement that completed N04/N05 work is still unauthorized/unrun.
 **Authority:** the owner requests a detailed assessment of existing/missing
@@ -49962,6 +49964,26 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
+
+**Current Carry eight-control result / 2026-11-15UTC:**
+[pilot report](../docs/upgrades/q121-16/CARRY_CURRENT_PILOT_REPORT.md)
+and[index](../docs/upgrades/q121-16/carry_current_pilot_result.json):173current
+coldPASS/architecture/exact-wheel/input roundtrip/8original accounts/3score-audit
+pairs/5independent money oracles/hostcleanupPASS. Seven730Dplus one851Dcontinuous
+28policy account,0optimizer/account retries/build. Complete original outputs and
+same-pass actual counters retained; maxNAVerror1.0914e-11USDT. Full-capture times
+are not isolated native/study latency. Lossless study writer/phase-cost admission,
+fresh28x128Carry/current public-return, legacy/Mode1/soak and16.8remain mandatory.
+
+**Current Carry fixed-pilot prospective admission / 2026-11-15UTC:**
+[eight explicit score/audit/late/continuous controls](../docs/upgrades/q121-16/CARRY_CURRENT_PILOT_ADMISSION.md)
+keep the original public recipe/730D/monthly clocks and use the exact qualified
+native wheel after source/identity/input/output gates. Prepare source facts once;
+retain full requests, native packets, accounting and disjoint work before any
+assertion. No optimizer/account retry or historical-study replay; only qualified
+measured controls may support the next whole-study forecast. Legacy/Mode1/soak/
+16.8remain mandatory. [Legacy producer review](../docs/upgrades/q121-16/LEGACY_ACTUAL_WORK_NEXT_HOOK_REVIEW.md)
+identifies missing route-specific original authorities, not guessed counters.
 
 **Financial ledger source/cold result / 2026-11-15UTC:**
 [925distinct current nodes](../docs/upgrades/q121-16/FINANCIAL_WORK_LEDGER_SOURCE_REPORT.md)

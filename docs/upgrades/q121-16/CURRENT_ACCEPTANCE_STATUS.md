@@ -20,6 +20,16 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+[Current Carry fixed pilot](CARRY_CURRENT_PILOT_REPORT.md):173cold nodes,
+architecture/exact existing wheel/input roundtrip/eight original controls/three
+score-audit pairs/five independent accounting oracles/hostcleanupPASS. Seven
+730Daccounts and one851Dcontinuous28policy account retain full native outputs
+and actual counters;0optimizer/reruns/build/network. Original bad parent clock
+remains historical, while all new fixed-control policy clocks match. The measured
+50.73--52.86s IS execution-plus-full-capture is not native-only/study latency;
+full-study writer/phase-cost admission, fresh28x128Carry, legacy/Mode1/soak and
+16.8remain mandatory. No current whole-study/releasePASS.
+
 [Financial six-counter ledger](FINANCIAL_WORK_LEDGER_SOURCE_REPORT.md) now
 PASS925distinct current cold nodes/architecture/retained-data reduction/host
 cleanup. The shared legacy reducer keeps its schema/defaults; the new opt-in
@@ -598,11 +608,11 @@ No requirement is added to the guide's310records/96WPs.
 |---|---|---|
 |R01 /16.5 |CLOSED_SCOPED: approved1MiBreport scope, complete source bounds and15actual whole-packet controls qualified; all old failures/operational exceptions retained. |Preserve the final V2evidence; no further Packet A account rerun. Final installed/portable artifact work remains R08. |
 |R02 /16.5 |Archive row-order playback does not prove strict sequence, true venue queue/latency or calibrated cost fidelity |Owner accepted the release-claim limitation: keep these missing claims BLOCKED and bounded/modeled integration usable with its declared assumptions. No extra download or synthetic-as-observed relabeling; not full-guide PASS. |
-|R03 /16.6 |CLOSED_ACCOUNT_AND_ECONOMICS:11controls/fourpilots/five730Daccounts with complete audit/history, independent money and ownershipPASS; registered economics reports no material gain within scope |Do not rerun these accounts. Continue only missing visual/preset/output qualification. FX invalidity and modeled TA timing/USD index-point instrument remain explicit; no peg or standalone-equity addition. |
-|R04 /16.7 |Six-counter immutable opt-in evidence/lineage contract is unit-qualified; WFO producer hooks are not fully implemented |Wire authoritative leaf IDs/roles and counters with zero/UNAVAILABLE/NOT_APPLICABLE distinction. Test actual producer totals, errors and unchanged accounting/RNG; no counts inferred from positions/empty outputs. |
+|R03 /16.6 |CLOSED_SCOPED:11controls/fourpilots/five730Daccounts, economics and all52registered visual requests/12preset identities qualified; registered economics reports no material gain within scope |Preserve accounts/visuals without rerun. Final installed-source qualification remains R08. FX invalidity and modeled TA timing/USD index-point instrument stay explicit; no peg or standalone-equity addition. |
+|R04 /16.7 |Financial six-counter source/retained population and eight current Carry fixed controls qualified; complete legacy owners and whole-public-study work remain open |Complete route-authoritative legacy producers and the full study census. Preserve zero/UNAVAILABLE/NOT_APPLICABLE distinctions; never infer fills from positions or empty outputs. |
 |R05 /16.7 |Mode1 B2/B0 p50 ratio1.106559, CI[1.066604,1.153291], fails latency margin; overall is INCONCLUSIVE for missing counters |Profile permitted fixed workload, qualify any narrow optimization, then prospectively register only affected matched measurements. Keep p50<=1.05/p95<=1.10/RSS<=1.10 unless owner explicitly approves a separate evidenced exception. |
-|R06 /16.7 |Reuse audit complete: preserve historical16.3, but native admission changes and missing actual-work lineage prevent current whole-study closure |After final relevant native and producer qualification, prepare measured admission for one fresh28monthly/730D/128attempt Carry study. Old37313.792709s forecast is not a current ETA. Do not rerun P-TA/P-EXEC or shrink the study. |
-|R07 /16.6--16.7 |Preset inventory completed and five new projection parentsPASS; remaining artist/export tuples and sustained memory/reset/soak remain unqualified |Freeze the representative page/result roster from the inventory and admit only missing cold visuals; reuse exact covered witnesses. Soak remains16.7; peak RSS alone is not a soak certificate. Any exclusion needs a named claim and owner approval. |
+|R06 /16.7 |Reuse audit/eight fixed current Carry controls complete; full current28x128study still missing |Use current money/work proof, then qualify lossless study writing and separate phase costs before whole-queue admission. Pilot full-capture latency and old37313.792709s are not the study ETA. Do not rerun P-TA/P-EXEC or completed controls. |
+|R07 /16.7 |Registered visual/preset artist/export scope closed in16.6; sustained memory/reset/cancel/soak remain unqualified |Preserve52requests/446pages/944exports without rerender. Qualify sustained reuse/failure/resource behavior; peak RSS alone is not a soak certificate. Any scope exclusion needs a named claim and owner approval. |
 |R08 /16.8 |Final total disposition and release-scope matrix still depend on R01--R07; remote/public proofs absent |Join current evidence to mandatory rows, docs/errors/issues/rollback and artifact invalidation. Requalify only changed dependencies after future patches. Propose CI/portable builds/publication only after accepted local scope; no dispatch under this review. |
 
 Performance verdicts remain6PASS/28INCONCLUSIVE; the historical27Q121-15 rows

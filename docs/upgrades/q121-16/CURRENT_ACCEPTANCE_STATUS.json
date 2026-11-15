@@ -4,6 +4,23 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "phase_16_7_current_carry_fixed_pilot": {
+      "report": "docs/upgrades/q121-16/CARRY_CURRENT_PILOT_REPORT.md",
+      "evidence_index": "docs/upgrades/q121-16/carry_current_pilot_result.json",
+      "status": "PASS_EIGHT_FIXED_CURRENT_CARRY_CONTROLS_NOT_FULL_STUDY",
+      "current_cold_tests": 173,
+      "new_native_accounts": 8,
+      "optimizer_proposals": 0,
+      "completed_account_reruns": 0,
+      "score_audit_pairs": 3,
+      "independent_money_oracles": 5,
+      "daily_endpoints": [730, 730, 730, 730, 730, 730, 730, 851],
+      "source_clock_qualified": true,
+      "full_study_or_phase_qualified": false,
+      "actual_study_latency_qualified": false,
+      "architecture": "PASS",
+      "host_cleanup": "PASS"
+    },
     "phase_16_7_financial_ledger_source": {
       "report": "docs/upgrades/q121-16/FINANCIAL_WORK_LEDGER_SOURCE_REPORT.md",
       "evidence_index": "docs/upgrades/q121-16/financial_work_ledger_source_result.json",
@@ -804,26 +821,28 @@
         "G02/P05",
         "G03/P06"
       ]
-    }
-  ],
-  "open_acceptance_findings": [
+    },
     {
       "id": "PACKET_B_ERROR_SOURCE_AUTHENTICATION",
       "owner": "Q121-16.6",
       "kind": "QUALIFICATION_AUDIT_HOLD_NOT_ESTABLISHED_FINANCIAL_DEFECT",
-      "status": "FULL_REASON_COLD_DIAGNOSTIC_REQUIRES_APPROVAL"
+      "status": "CLOSED_SCOPED_CURRENT_SOURCE_AND_FULL_ACCOUNT_OUTPUT_PROOF",
+      "evidence": "docs/upgrades/q121-16/PHASE_16_6_ACCEPTANCE_REPORT.md"
     },
     {
       "id": "R03",
       "owner": "Q121-16.6",
-      "kind": "SHARED_REPLAY_COORDINATOR_AND_NUMERAIRE_GAP",
-      "status": "NORMAL_SOURCE_BOUNDS_FIT_ERROR_CLOSURE_PUBLIC_ACCOUNT_CONTROLS_AND_LONG_OUTPUT_HELD"
-    },
+      "kind": "SHARED_REPLAY_COORDINATOR_NUMERAIRE_AND_VISUALS",
+      "status": "CLOSED_SCOPED_CURRENT_CAPABILITY_WITH_RETAINED_PROFILE_LIMITS",
+      "evidence": "docs/upgrades/q121-16/PHASE_16_6_ACCEPTANCE_REPORT.md"
+    }
+  ],
+  "open_acceptance_findings": [
     {
       "id": "R04",
       "owner": "Q121-16.7",
       "kind": "PRODUCER_TELEMETRY_GAP",
-      "status": "KEEP_GATE_PREPARE_REMEDIATION"
+      "status": "FINANCIAL_FIXED_PROOF_PASS_LEGACY_AND_WHOLE_STUDY_OPEN"
     },
     {
       "id": "R05",
@@ -835,13 +854,13 @@
       "id": "R06",
       "owner": "Q121-16.7",
       "kind": "FRESH_CARRY_STUDY_CLAIM_NOT_QUALIFIED",
-      "status": "AUDIT_REUSE_BEFORE_NEW_ADMISSION"
+      "status": "CURRENT_FIXED_PILOT_PASS_STUDY_WRITER_PHASE_COST_AND_FULL_STUDY_OPEN"
     },
     {
       "id": "R07",
-      "owner": "Q121-16.6/Q121-16.7",
-      "kind": "PRESET_AND_SOAK_COVERAGE_INVENTORY",
-      "status": "PRESET_INVENTORY_AND_NEW_PROJECTION_PASS_RENDERS_AND_SOAK_HELD"
+      "owner": "Q121-16.7",
+      "kind": "SUSTAINED_RESET_CANCEL_SOAK_COVERAGE",
+      "status": "REGISTERED_VISUAL_SCOPE_COMPLETE_SUSTAINED_RESOURCE_PROOF_OPEN"
     },
     {
       "id": "R08",
