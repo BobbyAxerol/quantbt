@@ -1,5 +1,15 @@
 # Build And Test Cleanup
 
+Latest Q121-16.7[exact native/public work](upgrades/q121-16/NATIVE_WORK_PUBLIC_QUALIFICATION_REPORT.md):
+eight qualified cases/nine attempted accounts,25current cold nodes/architecture
+and two host-cleanup receiptsPASS.160PIDs each/1743then1853protected files;
+registered inactive cargo/import/pytest only, observedfree+138612736B/+131072B,
+finalfree9703424000B, empty scratchparents8192B, retained5672960B before final
+index. Exact wheel/source/preimages/FAILs/packets/logs/envs/cache/data preserved;
+one raw attempt remainsUNCERTIFIED, prelaunch metadataFAIL retained. Native
+staging removed; not currently installed. Full16.7lineage/Mode1/Carry/soak and
+16.8stillopen, no optimizer/network/CI/release.
+
 Latest Q121-16.7[Mode1 helper diagnostic](upgrades/q121-16/MODE1_HELPER_DIAGNOSTIC_REPORT.md):
 eight numeric-parity cells/9cold nodes/architecture/host cleanupPASS, no regression
 closure or account/native/optimizer/build. Initial writerFAIL/uncertified mask

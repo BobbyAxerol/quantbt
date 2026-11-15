@@ -20,6 +20,15 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+[Exact native work/public qualification](NATIVE_WORK_PUBLIC_QUALIFICATION_REPORT.md)
+now PASS eight fixed cases:6complete accounts/2qualified expected-error controls,
+9attempts including one retained uncertified raw failure. One offline default
+native0.4.4wheel/RECORD/origin/capability/frozen scalar proof,25current cold nodes,
+architecture and two host-cleanup receiptsPASS. Seven accounts reused after
+narrow harness recovery; no optimizer or completed research study rerun.
+This closes representative financial bridge/public proof, not complete physical
+WFO/legacy lineage or installed core. Mode1/current Carry/soak and16.8stay open.
+
 [Mode1 helper diagnosis](MODE1_HELPER_DIAGNOSTIC_REPORT.md): eight authenticated
 numeric-parity controls/9cold nodes/architecture/host cleanupPASS; one full cell
 reused, seven new, initial writerFAIL and uncertified mask attempt retained.
@@ -521,12 +530,14 @@ are scoped synthetic mechanics, not new long economics or independent OOS.
 Both targets were cleaned after PASS; they are not currently installed.
 
 Current unpublished pair:core1.2.1/native0.4.4, localCPython3.12/API0.4/ABI0.5.
-Most recent retained exact native wheel is `03ea0ad1afd47c4306cf06b4bcec0d69afed259d02f75d833984c097e23935d3`,
+Historical retained joint-audit native wheel is `03ea0ad1afd47c4306cf06b4bcec0d69afed259d02f75d833984c097e23935d3`,
 from joint-audit-native-06. Its321Rustsource pins remained unchanged through the
 plotting-only work, but16.7subsequently changed the financial work owners. That
 wheel does not contain `financial_actual_work_v1` and is not current-source
-qualification. Exact native rebuild/public proof and final current core
-wheel/sdist/installed proof remain16.7--16.8.
+qualification for financial work. The new exact native wheel above has SHA256
+`e18239bc0f8637ba60c0805f7254e8cc9b73f4c94570ca2149a44807e4145903`
+and qualifies its representative public controls against current core source.
+Full WFO lineage and final current core wheel/sdist/installed proof remain16.7--16.8.
 
 Historical N05 core wheel
 and sdist-built wheel SHA256`f93303ac5fc08177402441befb36f31bf616ea9dc5bdf90668d90b4eda164d4e`;

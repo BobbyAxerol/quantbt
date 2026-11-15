@@ -4,6 +4,22 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "phase_16_7_native_work_public": {
+      "report": "docs/upgrades/q121-16/NATIVE_WORK_PUBLIC_QUALIFICATION_REPORT.md",
+      "evidence_index": "docs/upgrades/q121-16/native_work_public_result.json",
+      "qualified_cases": 8,
+      "total_account_attempts": 9,
+      "complete_accounts": 6,
+      "qualified_expected_error_controls": 2,
+      "uncertified_original_raw_attempts": 1,
+      "current_cold_nodes": 25,
+      "native_wheel_sha256": "e18239bc0f8637ba60c0805f7254e8cc9b73f4c94570ca2149a44807e4145903",
+      "exact_native_and_representative_public_proof": true,
+      "installed_core_proof": false,
+      "full_physical_lineage_proof": false,
+      "architecture": "PASS",
+      "host_cleanup": "PASS"
+    },
     "phase_16_7_mode1_helper_diagnostic": {
       "report": "docs/upgrades/q121-16/MODE1_HELPER_DIAGNOSTIC_REPORT.md",
       "evidence_index": "docs/upgrades/q121-16/mode1_helper_diagnostic_result.json",

@@ -49963,6 +49963,23 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Native work exact-wheel/public result / 2026-11-15UTC:**
+[eight qualified cases](../docs/upgrades/q121-16/NATIVE_WORK_PUBLIC_QUALIFICATION_REPORT.md),
+9attempts including one retained uncertified RAW_REJECT;6complete/2qualified
+expected-error controls,25current cold nodes/architecture/two hostcleanupPASS.
+One default offline native wheel/RECORD/origin/schema/capability/frozen getter
+proof;7accounts reused after narrow harness custody successor. No Rust/core
+financial source change, optimizer/research-account rerun or installed-core claim.
+Complete physical WFO/legacy lineage, Mode1regression/current Carry/soak and
+final16.8qualification remain mandatory; no wholephase/releasePASS.
+
+**Native work exact-wheel/public admission / 2026-11-15UTC:** under the
+[bounded eight-control admission](../docs/upgrades/q121-16/NATIVE_WORK_PUBLIC_QUALIFICATION_ADMISSION.md),
+qualify fixtures/capture/oracle first, build one default native wheel from frozen
+Rust source, verify exact origins/capability, then actual static/feedback/package/
+failure work and monetary parity. No core build, optimizer/research-account
+rerun or release. Physical lineage/legacy/Mode1/Carry/soak/16.8remain mandatory.
+
 **Mode1 helper diagnostic result / 2026-11-15UTC:**
 [eight numeric-parity controls](../docs/upgrades/q121-16/MODE1_HELPER_DIAGNOSTIC_REPORT.md),
 9cold nodes/architecture/host cleanupPASS. One completed funding cell reused,
