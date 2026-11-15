@@ -82,7 +82,7 @@ def plan(context):
     if any(n == "matplotlib" or n.startswith("matplotlib.") for n in sys.modules):
         raise ValueError("view/page planning must not import the renderer")
     reused = {}
-    for path in (lane.OLD_RUNTIME/"requests").glob("*/result.json"):
+    for path in (p for folder in lane.PREVIOUS_RUNTIME for p in (folder/"requests").glob("*/result.json")):
         row = json.loads(path.read_bytes())
         job = next(j for j in value["jobs"] if j["id"] == path.parent.name)
         if row["status"] != "PASS_ACTUAL_RETAINED_NUMERIC_ARTISTS_AND_EXPORTS" or row["job"] != job:
@@ -92,8 +92,9 @@ def plan(context):
                 raise ValueError("qualified predecessor export changed")
         reused[job["id"]] = dict(path=str(path.relative_to(context.root)), sha256=q.digest(path),
             basis="UNCHANGED_NUMERIC_EXPORT_CHECKS_OLD_GEOMETRY_SUPERSET_IMPLIES_DRAWN_LABEL_SUBSET")
-    if set(reused) != {"joint-light-1440x1000", "joint-dark-1440x1000"}:
-        raise ValueError("exact two completed desktop requests required")
+    expected = {j["id"] for j in value["jobs"]}-{f"financial-{theme}-720x1100" for theme in ("light", "dark")}
+    if set(reused) != expected:
+        raise ValueError("exact fourteen qualified requests required")
     fresh = [j for j in value["jobs"] if j["id"] not in reused]
     value.update(reused_results=reused, batches=batches(fresh), fresh_figure_instances=sum(j["pages"] for j in fresh))
     q.save(context.lane/"plan.json", value)

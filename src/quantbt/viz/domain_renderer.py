@@ -256,6 +256,8 @@ def _render_page(page, view, palette, theme, figsize, heading, number, count):
     figure.quantbt_page_number = number
     figure.quantbt_page_count = count
     figure.canvas.draw()
+    from .domain_geometry import fit_ylabel_margins
+    fit_ylabel_margins(figure)
     return figure
 
 
