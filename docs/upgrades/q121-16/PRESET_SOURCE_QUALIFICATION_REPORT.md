@@ -33,7 +33,7 @@ source receipts/preimage and all work costs remain, not rewritten as broader
 resource certification.
 
 Source-01 commands/cleanup cost 22.783218058 seconds. Source-02 costs
-22.933077171 seconds including cleanup, for 45.716295229 seconds cumulatively.
+21.933077171 seconds including cleanup, for 44.716295229 seconds cumulatively.
 Source-02 peak observed RSS is 131,108,864 bytes. Host cleanup checked 163 PIDs
 and 5,920 protected files, removing only registered empty pytest scratch;
 observed free space increased 28,672 bytes. Residual scratch parents occupy

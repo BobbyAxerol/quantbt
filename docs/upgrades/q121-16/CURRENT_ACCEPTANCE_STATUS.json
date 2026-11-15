@@ -1,7 +1,7 @@
 {
   "schema": "quantbt.phase_report.v1_3",
   "phase_id": "Q121-16",
-  "status": "PARTIAL_ACCEPTANCE_FIVE_ACCOUNTS_ECONOMICS_SEVEN_VISUAL_ROLES_PASS_INTRABAR_OPTIONS_PRESETS_OPEN",
+  "status": "PARTIAL_ACCEPTANCE_FIVE_ACCOUNTS_ECONOMICS_TWELVE_PRESET_RENDERS_PASS_BINDING_U08_SYNTHESIS_OPEN",
   "completion_current": {
     "phase": "Q121-16.6",
     "financial_report": "docs/upgrades/q121-16/JOINT_FIVE_LONG_ACCOUNT_REPORT.md",
@@ -29,7 +29,7 @@
     "daily_and_event_drawdown_separate": true,
     "auxiliary_dependence_orientation_corrected": true,
     "primary_bootstrap_reruns": 0,
-    "visuals": "FOUR_ORIGINAL_AND_THREE_NATIVE_ROLES_PASS_INTRABAR_OPTIONS_PRESETS_OPEN",
+    "visuals": "TWELVE_PRESET_NAMES_DIRECT_RENDER_PASS_NOT_EVERY_ENDPOINT_OR_INSTALLED_INSTANCE",
     "visual_report": "docs/upgrades/q121-16/VISUAL_FOUR_ROLE_REPORT.md",
     "visual_facts": "docs/upgrades/q121-16/visual_four_role_result.json",
     "visual_logical_requests": 16,
@@ -67,9 +67,38 @@
       "render_harness_source_predecessor_report": "docs/upgrades/q121-16/DOMAIN_RENDER_SOURCE_REPORT.md",
       "render_harness_distinct_nodes": 80
     },
-    "visual_total_distinct_requests": 28,
-    "visual_total_qualified_pages": 282,
-    "visual_total_qualified_exports": 592,
+    "visual_total_distinct_requests": 52,
+    "visual_total_qualified_pages": 446,
+    "visual_total_qualified_exports": 944,
+    "visual_distinct_preset_names": 12,
+    "visual_source_preset_roles": 13,
+    "visual_matrix": "docs/upgrades/q121-16/TWELVE_PRESET_ACCEPTANCE_MATRIX.md",
+    "two_actual_public_result_visuals": {
+      "report": "docs/upgrades/q121-16/TWO_PUBLIC_VISUAL_FINAL_REPORT.md",
+      "qualified_requests": 8,
+      "qualified_pages": 88,
+      "qualified_exports": 184,
+      "finance_reruns": 0,
+      "installed_proof": false
+    },
+    "remaining_preset_render_completion": {
+      "report": "docs/upgrades/q121-16/PRESET_RENDER_COMPLETION_REPORT.md",
+      "qualified_requests": 16,
+      "qualified_pages": 76,
+      "qualified_exports": 168,
+      "source_distinct_nodes": 43,
+      "runtime_command_seconds": 202.6507253421005,
+      "runtime_cleanup_seconds": 4.4182520501781255,
+      "host_cleanup": "PASS_HOST_VERIFIED_CLEANUP",
+      "financial_invocations": 0,
+      "event_reactive_data_origin": "TARGET_ACCOUNT_COLD_PROJECTION_NOT_EVENT_EXECUTION",
+      "installed_proof": false
+    },
+    "remaining_16_6": [
+      "GENUINE_HISTORICAL_ROUTE_CURRENT_DISPATCH_DEPENDENCY_BINDING",
+      "U08_BROADER_ACTUAL_ARCHIVE_CONSUMER_REVISION_DECISION_CHAIN",
+      "FINAL_SYNTHESIS_AND_EXIT_AUDIT"
+    ],
     "public_result_codec_source": {
       "status": "80_PURE_NODES_ARCHITECTURE_AND_HOST_CLEANUP_PASS",
       "report": "docs/upgrades/q121-16/DOMAIN_RESULT_CODEC_SOURCE_REPORT.md",
@@ -82,7 +111,8 @@
       "writer_report": "docs/upgrades/q121-16/DOMAIN_RESULT_WRITER_SOURCE_REPORT.md",
       "combined_codec_writer_nodes": 103,
       "two_producer_admission": "docs/upgrades/q121-16/DOMAIN_TWO_PUBLIC_PRODUCER_ADMISSION.md",
-      "two_missing_public_producers": "NOT_LAUNCHED"
+      "two_missing_public_producers": "BOTH_PASS_FULL_RESULT_ACCOUNTING_AND_CURRENT_VISUALS",
+      "actual_producer_report": "docs/upgrades/q121-16/DOMAIN_TWO_PUBLIC_PRODUCER_REPORT.md"
     },
     "phase_16_7": "PARTIAL_TELEMETRY_PERFORMANCE_CARRY_PENDING",
     "phase_16_8": "FINAL_SOURCE_AND_AFFECTED_INSTALLED_QUALIFICATION_PENDING",

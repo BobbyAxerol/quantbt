@@ -7,6 +7,22 @@ The owner authorizes complete16.6--16.8under the
 This report is current work in progress, not a phase-complete receipt.
 Remote CI/release/publication remain outside this authorization.
 
+## Latest Accepted Work
+
+Five730D accounts, registered shared-account economics and all12preset render
+identities are complete within their named scopes. Actual qualified visuals:
+52requests/446pages/944exports, not all endpoint instances or installed proof.
+See[current status](CURRENT_ACCEPTANCE_STATUS.md) and the
+[12-row matrix](TWELVE_PRESET_ACCEPTANCE_MATRIX.md).
+The remaining16.6work is genuine historical route/currentsource binding, the
+carried U08broader actualarchive consumer/revision/decision chain, and synthesis.
+Do not rerun the completed five accounts, P-TA/P-EXEC or optimizers for these
+cold obligations. Then16.7telemetry/performance/Carry/soak and16.8final-source
+artifact/installed/handoff remain mandatory.
+
+The following progress entries are historical snapshots, not current claims
+that the coordinator, five accounts, economics or the12preset renders are missing.
+
 Latest [actual shared-account economics](JOINT_SHARED_ACCOUNT_ECONOMICS_REPORT.md):
 five captured accounts feed the canonical APF service; 365 paired 2023 intervals,
 16,384 draws/eight-day blocks/family nine. Three registered contrasts are

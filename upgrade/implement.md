@@ -44216,7 +44216,7 @@ public report-ingestion behavior needs its own approved semantics before code.
 | [Q121-16.3](#q121-16-3) |03/05/08/12/15;16-W01/W03 | Financial-request WFO adapter, existing route/mode qualification and actual mature meta | LOCAL_SCOPE_COMPLETE / HOST_CLEANUP_PASS / LIMITS_RETAINED |
 | [Q121-16.4](#q121-16-4) |04..08/10..12;16-W01/W03/W04 | Longer economic campaigns and public synthetic alpha pilots on observed market data | CLOSED_BOUNDED_CURRENT_CAPABILITY_WITH_OWNER_ACCEPTED_LIMITS / NOT_FULL_GUIDE_PASS / 16.6_AND_16.8_DEPENDENCIES_RETAINED |
 | [Q121-16.5](#q121-16-5) |07..12;16-W01/W04 | Multi-window observed execution, parent/package coverage and identifiable calibration | PACKET_A_V2_SCOPED_COMPLETE / FIDELITY_LIMITS_BLOCKED / NOT_FULL_GUIDE_PASS |
-| [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | PACKET_B_COLD_COMPARISON_98_PASS / ACTUAL_SHARED_REPLAY_HELD / PHASE_PARTIAL |
+| [Q121-16.6](#q121-16-6) |13/14/15;16-W01/W03 | Real generated APF archives, marginal economics/replay, reporting/plots and information rights | FIVE_LONG_ACCOUNTS_ECONOMICS_AND_12_PRESET_RENDERS_PASS / ROUTE_BINDING_U08_SYNTHESIS_OPEN |
 | [Q121-16.7](#q121-16-7) |03/09/15;16-W05 | Matched work counters, full public WFO/reactive performance and resource closure | TIMING_MEASUREMENTS_TA_AND_PEXEC_COMPLETE / TELEMETRY_CARRY_AND_PERFORMANCE_PARTIAL |
 | [Q121-16.8](#q121-16-8) |16-W01..W06 | Final-source artifacts, applicable coverage, separately authorized remote gate and handoff | EARLIER_EXACT_ARTIFACTS_AND_INSTALLED_ROSTERS_PASS / PACKET_B_FINAL_SOURCE_AND_REMOTE_HELD |
 
@@ -49157,14 +49157,24 @@ full scope, oldFAIL/INCONCLUSIVE/evidence and actual financial requirements;
 CI/release/publication remain separate. Existing status below is the entry
 snapshot until new source/runtime/financial/visual evidence supersedes it.
 
-**Status:** PARTIAL_ELEVEN_CONTROLS_FOUR_PILOTS_FIVE_LONG_ACCOUNTS_AND_ECONOMICS_PASS_VISUALS_PENDING.
+**Status:** PARTIAL_ELEVEN_CONTROLS_FOUR_PILOTS_FIVE_LONG_ACCOUNTS_ECONOMICS_AND_TWELVE_PRESET_RENDERS_PASS_BINDING_U08_SYNTHESIS_OPEN.
+Latest[four remaining actual preset renders](../docs/upgrades/q121-16/PRESET_RENDER_COMPLETION_REPORT.md):
+16requests/76pages/168exportsPASS,allFigurescomplete/43source nodes/architecture/
+hostcleanupPASS. Acceptedtotal52requests/446pages/944exports nowcovers12names,
+not allendpoint/resultinstances;[12-rowmatrix](../docs/upgrades/q121-16/TWELVE_PRESET_ACCEPTANCE_MATRIX.md)
+separates producer/projection/publicentry/artists/absence/installedscope.
+202.650725342runtimecommandseconds+4.418252050cleanup;peakRSS428568576B,
+phase425721856B/512MiB.0account/native/optimizer/build reruns. Source review
+identifies stillrequired genuine-route/currentdispatchbinding and carriedU08
+broader actualarchive consumer/revision/decision chain; complete those and
+synthesis before16.6exit.16.7--16.8remainmandatory,noCI/release.
 Latest[four-preset source qualification](../docs/upgrades/q121-16/PRESET_SOURCE_QUALIFICATION_REPORT.md):
 40verified input/dispatchPASS+3fresh resourcePASS=43distinct, byte-identical
 16request/76page/168export plan, architecture/hostcleanupPASS. Review's missing
 runtime64MiB guard fixed before anypresetFigure; sourcepreimage/oldreceipts kept.
 Target/event/reactive are explicit target-account cold projections, replay an
 actual shared-native coldwrapper; no newevent/reactiveexecution orinstalledPASS.
-45.716295229commandseconds includingbothcleanups; source6340608B/8MiB,
+44.716295229commandseconds includingbothcleanups; source6340608B/8MiB,
 phase400977920B/512MiB prospective consolidatedbudget. Actualrender and genuine
 route/currentplot binding stillrequired before16.6synthesis;16.7--16.8open.
 Latest[two public visual final](../docs/upgrades/q121-16/TWO_PUBLIC_VISUAL_FINAL_REPORT.md):
