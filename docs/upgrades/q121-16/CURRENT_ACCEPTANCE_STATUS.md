@@ -21,6 +21,17 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 ## Q121-16.7 Current Source Progress
 
 **Current snapshot, 16 November 2026:**
+[actual paged graph cold recovery](MODE1_ACTUAL_GRAPH_COLD_RECOVERY_REPORT.md)
+qualifies the full actual public graph,20original trial rows/four candidates and
+independent expected61source tasks:61matched/0missing/0unexpected. Actual61native
+packets/60scalar-terminal bit joins PASS. Original execution receipt staysFAIL
+after later input publication; before/after mutation and whole worker remain
+unqualified. WT3bec3bfinput correction has162current source nodes
+(147fresh/15dependency-verified reuse), architecture/actual-input cold readback/
+hostcleanupPASS. No finance rerun after failure. Matched Mode1, Carry27/28terminal
+FAIL, remaining owners/soak and16.8stay open; no canonical integration/CI/release.
+
+Previous independent-profile checkpoint:
 [complete profile/structural capture](MODE1_PROFILE_AND_STRUCTURAL_CAPTURE_REPORT.md)
 now retains the independent original5,362-function/30-phase profile, full input
 bytes and61native/60scalar cross-invocation bit-exact comparisons. One separately

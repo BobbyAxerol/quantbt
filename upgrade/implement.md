@@ -49965,6 +49965,35 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Actual paged graph/independent roster cold recovery / 2026-11-16 UTC:**
+[report](../docs/upgrades/q121-16/MODE1_ACTUAL_GRAPH_COLD_RECOVERY_REPORT.md),
+[index](../docs/upgrades/q121-16/mode1_actual_graph_cold_recovery_result.json),
+[source successor](../docs/upgrades/q121-16/MODE1_PAGED_INPUT_COLD_SUCCESSOR.md).
+The single registered c6a66bd call returned and stored its actual full graph:
+75,243physical rows/74pages/148blobs,20original trial rows/four candidates.
+Cold independent roster61expected=44candidateIS+16counterfactual+1deployment,
+61matched/0missing/0unexpected;61full native packets/60scalar-terminal bit joins
+PASS, no cold finance. Receipt remainsFAIL for later original-input projection.
+WT3bec3bf fixes only already-declared input semantic codec accounting;162current
+nodes=147fresh+15verified unchanged reuse, architecture/actual8,822,133Binput
+chunk readbackPASS. No cap/default/economics change, financial retry or build.
+Whole worker/archive and before/after mutation remain unqualified; this is not
+matched Mode1 regressionPASS. Hostcleanup174PIDs/17,823protected/all7,977Carry
+pins;1,025files/two links/364dirs removed, scratch0, observedfree+13,647,872B,
+final9,104,429,056B/5,936,772inodes; proof177,709,056B/WT252,198,912B.
+Charged237.468175/900s (source185.561589/300s) incl60s auxiliary, original20:20UTC
+stop and all old FAILs/costs kept. Carry27/28terminalFAIL/other-owner/soak/16.8
+remain mandatory; no canonical integration/CI/release or scope reduction.
+
+**Prospective actual paged qualification / 2026-11-16 UTC:**
+[admission](../docs/upgrades/q121-16/MODE1_PAGED_PUBLIC_QUALIFICATION_ADMISSION.md)
+registers exactly one c6a66bd original fixture call after current159-node source,
+dense graph/profile, fresh exact-wheel/origin and output/resource preflight.
+Explicit paged_v3/columnar_v1 only;16new proposals/129financial slots maximum,
+no economic/default/retention change. Separate20:20:00UTCstop/900commandseconds;
+all old FAILs/costs remain, no automatic financial retry. No launch implied by
+this plan entry; execution entry required. Matched/Carry/soak/16.8stay open.
+
 **Complete profile/structural capture progress / 2026-11-16 UTC:**
 [report](../docs/upgrades/q121-16/MODE1_PROFILE_AND_STRUCTURAL_CAPTURE_REPORT.md),
 [index](../docs/upgrades/q121-16/mode1_profile_structural_capture_result.json),
