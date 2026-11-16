@@ -21,6 +21,15 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 ## Q121-16.7 Current Source Progress
 
 **Current snapshot, 16 November 2026:**
+[exact native static surfaces](MODE1_BASELINE_NATIVE_SURFACE_REPORT.md) now
+confirm B0/ENTRY lack the registered work-capture class and their target
+execute_typed signatures are `($self)`. Two initial partial prefixes plus two
+complete method-surface imports are retained;0core/request/account/execution/
+optimizer/benchmark calls. Static surface is not counter semantics or a new
+core/native handshake. Full B0/ENTRY work parity stays unqualified. Hostcleanup
+PASS/scratch0; matched/Carry/other-owner/16.8requirements unchanged.
+
+Previous matched consumer/source checkpoint:
 [matched consumer/comparator preparation](MODE1_MATCHED_CONSUMER_AND_COMPARATOR_REPORT.md)
 qualifies WTbbe6e13opt-in six-counter/status-aware reduction with121fresh source
 nodes/architecture/hostcleanupPASS; historical reducer/default/statistics stay.

@@ -49965,6 +49965,32 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Loaded baseline native surface result /2026-11-16UTC:**
+[report](../docs/upgrades/q121-16/MODE1_BASELINE_NATIVE_SURFACE_REPORT.md),
+[index](../docs/upgrades/q121-16/mode1_baseline_native_surface_result.json),
+[successor](../docs/upgrades/q121-16/MODE1_BASELINE_CLASS_SURFACE_SUCCESSOR.md).
+ExactB0/ENTRY loaded origins/RECORD/static namespaces verified; four imports=
+two initial partial class-filter prefixes+two complete class/method surfaces.
+37/44exposed classes,44,006/55,968BJSON; both targetexecute_typed `($self)`, no
+registered work-capture export. PyO3builtins-owned classes retained in successor;
+metadata/getter source pitfalls corrected only in harness.0core/request/account/
+execution/optimizer/JIT/benchmark/build calls. Not financial semantics/handshake/
+full-work parity; old INCONCLUSIVE and all prefixes/costs stay. First sparseRSS
+not peak; successor metadata highwater29,437,952/39,198,720B, not whole-tree claim.
+Hostcleanup175PIDs/18,265protected/all7,977Carry pins; eight files/no links/ten
+dirs removed, scratch0, observedfree+18,063,360B/final9,074,503,680B/5,936,262inodes,
+proof183,091,200B/WT257,601,536B. Charged71.061013/300s incl60s auxiliary, same
+20:50UTCstop. Current1913proof not rerun; matched/worker/Carry/other-owner/soak/
+16.8remain mandatory, no scope reduction/canonical integration/CI/release.
+
+**Prospective baseline native surface /2026-11-16UTC:**
+[admission](../docs/upgrades/q121-16/MODE1_BASELINE_NATIVE_SURFACE_ADMISSION.md)
+registers exactly two fresh native imports B0/ENTRY after source/RECORD/origin
+gates, no current1913rerun. Static names/signatures only;0request/session/account
+construction/optimizer/JIT/benchmark/build/CI/release. Separate20:50UTCstop/
+300commandseconds/RSS512MiB/scratch64MiB/retained16MiB; host/protected cleanup
+required. API presence is not measured counter semantics or performancePASS.
+
 **Matched consumer/comparator source result / 2026-11-16 UTC:**
 [report](../docs/upgrades/q121-16/MODE1_MATCHED_CONSUMER_AND_COMPARATOR_REPORT.md),
 [index](../docs/upgrades/q121-16/mode1_matched_preparation_result.json).
