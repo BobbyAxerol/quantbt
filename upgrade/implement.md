@@ -49965,6 +49965,14 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Capacity follow-up, read-only /2026-11-16UTC:**
+[inventory](../docs/upgrades/q121-16/CARRY_CAPACITY_READ_ONLY_INVENTORY.md)
+records explicit build/fingerprint/pyc/pip candidate sizes, not proved reclaim.
+Local Docker aggregate reports4/4images and6/6containers active despite image
+reclaimable100%; buildcache0. No prune/deletion/service stop. Keep volumes,
+raw native libraries and required offline cache until exact reference/owner
+review. Current114receipt remains qualified; wholequeue still NOT_ADMITTED.
+
 **Current114 output-source receipt /2026-11-16UTC:**
 [report](../docs/upgrades/q121-16/CARRY_OUTPUT_PREPARATION_REQUALIFICATION_REPORT.md)/
 [index](../docs/upgrades/q121-16/carry_output_preparation_requalification_result.json):
