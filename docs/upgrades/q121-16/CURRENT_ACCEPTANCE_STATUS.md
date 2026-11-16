@@ -21,6 +21,16 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 ## Q121-16.7 Current Source Progress
 
 **Current snapshot, 16 November 2026:**
+[exact Carry remeasurement](CARRY_EXACT_MEASUREMENT_RECOVERY_REPORT.md) now
+restores the two real original request types/byte identities/economics and
+rebuilds full native history plus complete source/daily-return/report score.
+Both existing account0/75scores match bit-exactly;32current source nodes and
+architecturePASS.0account/native/optimizer/model execution. Host189PIDs/
+19,337protected/all7,977pinsPASS,scratch0,new1,167,360B/32MiBretained.
+Independent market/input signature and full output-ref/digest/import rights
+remainHELD; Carry27/28and other16.7/16.8requirements unchanged.
+
+Previous native/measurement-map checkpoint:
 [Carry native/measurement map](CARRY_NATIVE_WITNESS_MAPPING_REPORT.md) now
 joins all2,536intents/2,535complete declarations and independently reads back
 20map pages. Deterministic retained accounts0/75pass complete capture, score

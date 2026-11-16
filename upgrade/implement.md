@@ -49965,6 +49965,31 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Exact measurement recovery result /2026-11-16UTC:**
+[report](../docs/upgrades/q121-16/CARRY_EXACT_MEASUREMENT_RECOVERY_REPORT.md),
+[index](../docs/upgrades/q121-16/carry_exact_measurement_recovery_result.json).
+32current source nodes(17request/15measurement)/architecturePASS;26PASS/6FAIL
+keyword-only constructor attempt/preimages kept, narrow successor only.
+Two original requests restore canonical bytes/realtypes/request+economics IDs;
+567,773encodedB/9,046,989rawB,6.958714804s/170,389,504Bpeak. Two original native
+captures remeasured through existing score_financial_wfo: all history fields,
+source identity/daily NAV/returns/status/fills/full report bit-equal;2pure
+measurements/9.617497123s/278,384,640Bpeak,0account/native/search/model execution.
+Independent market/input/whole observation/ref/import rights stillHELD,0verified
+imports/new fit or pending112objective. Host189PIDs/19,337protected/7,977pins
+PASS,scratch0,newretained1,167,360B/32MiB,finalfree8,981,925,888B/inodes5,935,013;
+0deletions/free delta-4,096B. Carry27/28FAIL and other16.7/16.8remain unchanged.
+
+**Exact measurement recovery prospective /2026-11-16UTC:**
+[admission](../docs/upgrades/q121-16/CARRY_EXACT_MEASUREMENT_RECOVERY_ADMISSION.md)
+registers a strict finite request restore/source tests, same two original request
+bodies, then only after gates two retained-native cold remeasurements through
+existing score_financial_wfo. No account/optimizer rerun or live-result type-gate
+bypass; full native/source/returns/economics joins required. New<=90minwall,
+hardstop00:02UTC/600scommands/RSS512MiB/retained32MiB; prior lane closed/costs kept.
+Independent market signature/bulk2,125refs/history/model/fit/suffix/deployment
+still require subsequent measured admission. Other16.7/16.8scope unchanged.
+
 **Native/measurement mapping result /2026-11-16UTC:**
 [report](../docs/upgrades/q121-16/CARRY_NATIVE_WITNESS_MAPPING_REPORT.md),
 [index](../docs/upgrades/q121-16/carry_native_witness_mapping_result.json).
