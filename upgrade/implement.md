@@ -49965,6 +49965,21 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Isolated owner source result /2026-11-16 08:49UTC:**
+[report](../docs/upgrades/q121-16/ISOLATED_OWNER_SOURCE_REPORT.md)/
+[index](../docs/upgrades/q121-16/isolated_owner_source_result.json):128cold
+executions(72fixture-invalidated repeats+56newstable-IDcases),39exactunchanged
+Mode1reuse=167currentunique; architecture/hostauditPASS,0finance/native/build.
+Sparseworktreecommits303aced/e26eaa2/6924e07remain unmerged; Rustauthorednotcompiled,
+wholepublic/ledger/native/lifecycle qualification still open. Real uint64-ID
+loss viafloat64 independently reproduced and fixed only in that worktree.
+InitialcollectionFAIL/preimage/cost kept; ~149.810124/300scharged, peak82214912B,
+WT78815232B/proof5099520B. Host149PIDs/2947pins, no scratch/deletion; canonical
+2069source/exact1913/runtime seal unchanged. Directexcluded-other scan reconciles
+the disclosed12288Blate custody delta; asynchronous subtraction is not proof.
+Carry5/28origins retained with128attemptseach, sixthrunning; no study/phasePASS.
+Remainingowners/Mode1public+matched/resetcancelsoak/16.8still mandatory; noCI/release.
+
 **Full Carry launched /2026-11-16UTC:**
 [status](../docs/upgrades/q121-16/CARRY_FULL_RUNTIME_LAUNCH_STATUS.md) joins current
 114receipt/exact1913/seal7977pins/stage/surfacePASS; one detached guarded

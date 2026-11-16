@@ -1,0 +1,219 @@
+{
+  "actual_command_wall_seconds_total": 49.74559521093033,
+  "at_utc": "2026-11-16",
+  "canonical_source_modified": false,
+  "charge_before_index_seconds": 139.74559764796868,
+  "commits": [
+    "303aced",
+    "e26eaa2",
+    "6924e07"
+  ],
+  "conservative_preparation_delegate_metadata_booking_seconds": 90,
+  "current_executed_nodes": 128,
+  "current_new_numeric_nodes": 56,
+  "current_reused_mode1_nodes": 39,
+  "current_unique_nodes": 167,
+  "diagnosis": {
+    "path": "upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/candidate-id-diagnosis-01/result.json",
+    "sha256": "cfc9d0d8c6c3c96f7c2285b3551bc892b18d690544e633058ee17cbe4f96660e"
+  },
+  "financial_invocations": 0,
+  "index_other_scan_seconds": 10.064525922061875,
+  "invalidated_and_reexecuted_target_nodes": 72,
+  "limits": [
+    "NO_RUST_COMPILE_OR_NATIVE_QUALIFICATION",
+    "NO_ACTUAL_MODE1_PUBLIC_FACTORY_OR_COUNTER_CENSUS",
+    "NO_PERFORMANCE_PROMOTION",
+    "NO_CANONICAL_INTEGRATION_DURING_CARRY",
+    "REMAINING_ROUTE_OWNERS_AND_RESET_CANCEL_SOAK_OPEN",
+    "NO_CI_PUSH_RELEASE"
+  ],
+  "native_artifact_modified": false,
+  "native_builds": 0,
+  "old_target_nodes_not_added_twice": 72,
+  "optimizer_proposals": 0,
+  "original_failed_collection_preserved": true,
+  "other_allocation": {
+    "bytes": 1283629056,
+    "delta_bytes": 12288,
+    "measurement": "DIRECT_CURRENT_LANE_EXCLUDED_SCAN_NOT_DIFFERENCE_OF_ASYNC_SCANS",
+    "recorded_at": 1794818859.234826,
+    "seal_cached_bytes": 1283616768
+  },
+  "proof_allocated_bytes": 5099520,
+  "proof_limits": {
+    "retained_bytes": 16777216,
+    "scratch_bytes": 16777216,
+    "worktree_bytes": 134217728
+  },
+  "receipts": {
+    "architecture-01": {
+      "path": "upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/architecture-01/receipt.json",
+      "result": {
+        "automatic_retry": false,
+        "financial_invocations": 0,
+        "log_sha256": "4ad282d45a23c171cf9ae7baebfaa86e70ab5ba4896a484643f27a6edb92c344",
+        "peak_owned_rss_bytes": 25710592,
+        "prior_charged_seconds": 37.711927343858406,
+        "source_unchanged": true,
+        "status": "PASS_ARCHITECTURE_NO_THRESHOLD_CHANGE",
+        "wall_seconds": 2.162627393146977
+      },
+      "sha256": "fae34637fb19e35b074096941b4af4b2253e7112cde782b74d506bb1e6589c18"
+    },
+    "final-host-audit-01": {
+      "path": "upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/final-host-audit-01/receipt.json",
+      "result": {
+        "actual_resources": {
+          "free_bytes": 11805941760,
+          "free_inodes": 6080332,
+          "global_retained_bytes": 1635123200,
+          "ram_available_bytes": 7893729280,
+          "retained_bytes": 350228480,
+          "scratch_bytes": 6062080
+        },
+        "canonical_runtime_lock_untouched": true,
+        "canonical_seal_sha256": "698aa1e6cee9d92d93f18acb0230999563bba1f17a2f7402ebbf1c82411c58db",
+        "canonical_source_artifact_pins_unchanged": true,
+        "canonical_source_entries": 2069,
+        "financial_invocations": 0,
+        "free_bytes": 11804659712,
+        "free_delta_not_attributed_to_cleanup": true,
+        "free_inodes": 6080277,
+        "host_pids_checked": 151,
+        "observed_free_delta_bytes": -1306624,
+        "protected_files": 2551,
+        "removed_files": 0,
+        "removed_links": 0,
+        "status": "PASS_HOST_EMPTY_SCRATCH_AND_CANONICAL_CARRY_PIN_AUDIT",
+        "wall_seconds": 14.827922100899741,
+        "worktree_allocated_bytes": 76152832
+      },
+      "sha256": "91260833ccb64f05953bd262303966a7e01a785375342a99255c99b0d2dcaace"
+    },
+    "mode1-01": {
+      "path": "upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/mode1-01/receipt.json",
+      "result": {
+        "automatic_retry": false,
+        "financial_invocations": 0,
+        "log_sha256": "b823725257c959660212523b4a0e1d69d2bce824290dd8661d1042d9a50df42f",
+        "peak_owned_rss_bytes": 70627328,
+        "reason": "Traceback (most recent call last):\n  File \"<stdin>\", line 63, in <module>\nValueError: SOURCE_TEST_NONZERO\n",
+        "status": "FAIL_RETAINED_NO_RETRY",
+        "wall_seconds": 1.552930380916223
+      },
+      "sha256": "f572cb44b538a6ff4ec60d7ad4c1829473748eab0fd4666630ec0c061dd337f5"
+    },
+    "mode1-02": {
+      "path": "upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/mode1-02/receipt.json",
+      "result": {
+        "automatic_retry": false,
+        "financial_invocations": 0,
+        "log_sha256": "985925b48555c64112072f13a89a434df6d21fd075f9700e186f541ef0002cbe",
+        "nodes": 39,
+        "peak_owned_rss_bytes": 71258112,
+        "prior_charged_seconds": 31.552930380916223,
+        "source_subset_unchanged": true,
+        "status": "PASS_SCOPED_COLD_MEASUREMENT_NOT_PUBLIC_RUNTIME",
+        "wall_seconds": 1.9677518950775266
+      },
+      "sha256": "064018317f79c2700c3d06decb8681fe9bd8366f9cdc82ba9f0bd53b5c9c95c2"
+    },
+    "mode1-cleanup-01": {
+      "path": "upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/mode1-cleanup-01/receipt.json",
+      "result": {
+        "canonical_runtime_lock_untouched": true,
+        "financial_invocations": 0,
+        "free_bytes": 12037672960,
+        "free_delta_not_attributed_to_cleanup": true,
+        "free_inodes": 6091965,
+        "host_pids_checked": 152,
+        "observed_free_delta_bytes": 0,
+        "protected_files": 144,
+        "removed_files": 0,
+        "removed_links": 0,
+        "scratch_roots": [
+          "upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/mode1-01/scratch",
+          "upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/mode1-02/scratch"
+        ],
+        "status": "PASS_HOST_EMPTY_SOURCE_SCRATCH_AUDIT_NO_DELETION",
+        "wall_seconds": 0.11918587004765868
+      },
+      "sha256": "a9b02eb9bf2cfed4c05b9b4ddc9e463f115e3be8fcc06447370731b69cbf22a4"
+    },
+    "stable-closeout-01": {
+      "path": "upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/stable-closeout-01/receipt.json",
+      "result": {
+        "actual_resources": {
+          "free_bytes": 11669946368,
+          "free_inodes": 6073674,
+          "global_retained_bytes": 1759215616,
+          "ram_available_bytes": 7908442112,
+          "retained_bytes": 475025408,
+          "scratch_bytes": 6062080
+        },
+        "architecture_log_sha256": "4ad282d45a23c171cf9ae7baebfaa86e70ab5ba4896a484643f27a6edb92c344",
+        "automatic_retry": false,
+        "canonical_runtime_lock_untouched": true,
+        "canonical_seal_sha256": "698aa1e6cee9d92d93f18acb0230999563bba1f17a2f7402ebbf1c82411c58db",
+        "canonical_source_artifact_pins_unchanged": true,
+        "canonical_source_entries": 2069,
+        "charged_seconds": 139.74559764796868,
+        "financial_invocations": 0,
+        "free_bytes": 11668406272,
+        "free_delta_not_attributed_to_cleanup": true,
+        "free_inodes": 6073606,
+        "host_pids_checked": 149,
+        "observed_free_delta_bytes": -2248704,
+        "peak_owned_rss_bytes": 68800512,
+        "prior_charged_seconds": 120.64348094305024,
+        "protected_files": 2947,
+        "removed_files": 0,
+        "removed_links": 0,
+        "status": "PASS_STABLE_IDS_COLD_ARCHITECTURE_HOST_AUDIT_RUST_UNCOMPILED",
+        "wall_seconds": 19.102114267880097,
+        "worktree_allocated_bytes": 78811136
+      },
+      "sha256": "6cdf5737f71510dd9afa75f590c9caf4d2db585992dfb83f750927268e6090f7"
+    },
+    "stable-ids-01": {
+      "path": "upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/stable-ids-01/receipt.json",
+      "result": {
+        "automatic_retry": false,
+        "financial_invocations": 0,
+        "log_sha256": "36d11c7dd7dc055f9dc5ed2fcf0d3da948cb1f590aabd589ea997f702fab6ee5",
+        "nodes": 128,
+        "peak_owned_rss_bytes": 82214912,
+        "prior_charged_seconds": 114.8345104730688,
+        "reused_unaffected_mode1_nodes": 39,
+        "source_files": 2193,
+        "source_unchanged": true,
+        "status": "PASS_STABLE_IDS_AND_TARGET_COLD_RUST_UNCOMPILED",
+        "wall_seconds": 5.808970469981432
+      },
+      "sha256": "467a346df6a47b678196cb2d799cb043a586c781a733481d1fad5a9b3bd913d4"
+    },
+    "targetwfo-01": {
+      "path": "upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/targetwfo-01/receipt.json",
+      "result": {
+        "automatic_retry": false,
+        "financial_invocations": 0,
+        "log_sha256": "e3f18b6af896e4fbd8a129779838e8d1cf9c345ea07b0c40573581dd5abf0061",
+        "nodes": 72,
+        "peak_owned_rss_bytes": 79519744,
+        "prior_charged_seconds": 33.63986814604141,
+        "reused_unaffected_mode1_nodes": 39,
+        "source_files": 2191,
+        "source_unchanged": true,
+        "status": "PASS_TARGET_WFO_COLD_ONLY_RUST_UNCOMPILED",
+        "wall_seconds": 4.072059197816998
+      },
+      "sha256": "492ea2193bd3bb91d58019811186cc97485788bd71a7b302507c0653f41d41ea"
+    }
+  },
+  "remaining_command_limit_seconds": 300,
+  "schema": "quantbt.q121167.isolated_owner_source_result.v1",
+  "status": "SCOPED_COLD_AND_ARCHITECTURE_PASS_NATIVE_AND_PUBLIC_PENDING",
+  "worktree": "upgrade/local/q121-16-7-owner-followup",
+  "worktree_allocated_bytes": 78815232
+}

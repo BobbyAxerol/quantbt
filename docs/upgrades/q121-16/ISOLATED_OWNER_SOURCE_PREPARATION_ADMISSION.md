@@ -67,3 +67,23 @@ Do not weaken the shared production boundary, change source economics or
 rerun qualified finance. Worktree-only harness, unchanged 09:42 stop and all
 300 s cumulative/120 s per-command/resource caps; initial preparation is also
 conservatively booked at 30 s. No PASS reuse from the failed collection.
+
+## Target-Bypass Cold Roster
+
+The delegated author is closed before the next source gate. Pre-execution
+review fixes a relative test import, rejects bool/float identity coercion while
+accepting lossless `Integral` IDs, and makes snapshot metadata roundtrip the
+same versioned native wire schema rather than emitting a second normalized
+shape under the same schema ID. These are new unqualified-source review
+corrections, not changes to the active Carry tree or an old receipt.
+
+Within the unchanged source limits, run only
+`test_target_wfo_work.py` / `test_target_wfo_work_bridge.py` with original
+detached contract modules plus `optimization.target_wfo_work` permitted.
+The adapter body is evaluated in a synthetic namespace; real backend/engine/
+native/optimizer/account imports and execution remain forbidden. Fake capsules
+are authored doubles, not native witnesses. Retain every test node before
+assertions, validate exact source and the 39-node unaffected Mode1 proof,
+then run architecture and scoped host scratch audit. Rust tests are authored
+but **not compiled/executed**; native/accounting/lifecycle proofs and other
+owner families remain mandatory. No automatic checkout integration.
