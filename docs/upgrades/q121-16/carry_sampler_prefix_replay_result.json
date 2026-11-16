@@ -1,0 +1,215 @@
+{
+  "actual_runtime": {
+    "exit_code": 0,
+    "financial_executions": 0,
+    "guard_error": null,
+    "log_sha256": "d35eb4c12857f2276ada892abb0424871b4278c8e6fc5cb44097035d40c861ac",
+    "resources_after": {
+      "free_bytes": 9056292864,
+      "free_inodes": 5935449,
+      "ram_available_bytes": 6924378112,
+      "retained_bytes": 3481600,
+      "scratch_bytes": 0
+    },
+    "sampled_tree_peak_rss_bytes": 97525760,
+    "status": "PASS",
+    "wall_seconds": 3.2801575320772827
+  },
+  "ci_release": false,
+  "cleanup_poststate": {
+    "absent_reviewed_roots": [
+      "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-sampler-prefix-source-01/scratch",
+      "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-sampler-prefix-source-02/scratch",
+      "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-sampler-prefix-source-03/scratch",
+      "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-sampler-prefix-source-04/scratch",
+      "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-sampler-prefix-source-05/scratch",
+      "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-sampler-prefix-source-06/scratch"
+    ],
+    "busy": [],
+    "files_deleted_in_this_successor": 0,
+    "final_free_bytes": 9046011904,
+    "final_free_inodes": 5935458,
+    "financial_executions": 0,
+    "host_pids_checked": 175,
+    "new_native_imports": 0,
+    "original_carry_pins": 7977,
+    "original_source_or_evidence_deleted": false,
+    "prior_exact_peak_rss_bytes": null,
+    "prior_observed_free_delta_bytes": null,
+    "prior_peak_known_above_bytes": 536870912,
+    "protected_files": 18994,
+    "remaining_registered_scratch_bytes": 0,
+    "sampler_proposals": 0,
+    "self_peak_rss_bytes": 32366592,
+    "status": "PASS_READ_ONLY_POSTSTATE_PRIOR_RSS_FAIL_RETAINED",
+    "wall_seconds": 3.2441992240492254
+  },
+  "cold_readback": {
+    "durable_event_bit_joins": 224,
+    "exact_rng_roundtrips": 2,
+    "execution_denials": [],
+    "io_denials": [],
+    "native_denials": [],
+    "original_archive_reads": 0,
+    "original_state_certificate": false,
+    "proposal_bit_joins": 112,
+    "sampler_proposals": 0,
+    "self_peak_rss_bytes": 78700544,
+    "status": "PASS_FULL_OWN_OUTPUT_BIT_JOIN",
+    "terminal_bit_joins": 112,
+    "wall_seconds": 0.10142830200493336
+  },
+  "costs": {
+    "auxiliary_booking_not_measured_benchmark": true,
+    "charged_seconds": 313.938549884595,
+    "conservative_auxiliary_booking_seconds": 300,
+    "first_failed_cleanup_exact_wall_unknown": true,
+    "known_nonoverlapping_worker_architecture_poststate_seconds": 13.938549884594977,
+    "limit_seconds": 600
+  },
+  "custody": {
+    "latest_protected_delta": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-sampler-prefix-cleanup-poststate-01/protected-delta.json",
+    "scratch_bytes": 0,
+    "source_version_references_reconciled": 17,
+    "whole_grant_resource_pass": false
+  },
+  "failures": {
+    "cleanup_rss_failures": 1,
+    "runtime_pre_sampler_lanes": [
+      1,
+      2,
+      3
+    ],
+    "source_lanes": [
+      1,
+      2,
+      4,
+      5
+    ]
+  },
+  "fresh_source_tests": 31,
+  "full_phase_qualified": false,
+  "full_wfo_continuation_certified": false,
+  "metadata_proposal_calls": 125,
+  "native_imports": 0,
+  "new_financial_executions": 0,
+  "new_model_fits": 0,
+  "original_carry": {
+    "original_pins_verified": 7977,
+    "origins_complete": 27,
+    "origins_target": 28,
+    "seal_sha256": "698aa1e6cee9d92d93f18acb0230999563bba1f17a2f7402ebbf1c82411c58db",
+    "terminal_status": "FAIL_RETAINED"
+  },
+  "original_hidden_state_certified": false,
+  "original_pending_trial_sampled": false,
+  "refs": {
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-sampler-prefix-cleanup-poststate-01/entry.json": {
+      "bytes": 263,
+      "sha256": "39aa205713f683be332d3cf22c3cda599430f69fa965402aa523bf125705b379"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-sampler-prefix-cleanup-poststate-01/poststate.json": {
+      "bytes": 1573,
+      "sha256": "06966057f64a872e701e286175d796ff62956bfc8e51bbaeb16b8160b54fd669"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-sampler-prefix-cleanup-poststate-01/protected-delta.json": {
+      "bytes": 1895,
+      "sha256": "30c5af3af648050b1176f0f0b790ffb6d84fd411acedbefe20665f1d6e41b959"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-sampler-prefix-cleanup-poststate-01/receipt.json": {
+      "bytes": 229,
+      "sha256": "a4233fdea98eae6df0a7a3e2017810fd3f417ab4cb74b5e1a52947c8afc92e6b"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-sampler-prefix-closeout-01/cleanup-failure-reconciliation.json": {
+      "bytes": 425,
+      "sha256": "76c2d277fc9bbb37c6c8618f1a82a3532794df8f640038a14e2d7b73b195ecad"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-sampler-prefix-closeout-01/dedup-read-only-reference-check.json": {
+      "bytes": 701,
+      "sha256": "7f5b6475d990a386d1bac0d25003adb4892e21f675ca3db335f60c61bad4846f"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-sampler-prefix-closeout-01/source-version-reconciliation.json": {
+      "bytes": 10871,
+      "sha256": "84710f522d41459b16f58b5f572997798e308bcf2e6ce3af826169ad550691d6"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-sampler-prefix-runtime-04/architecture.json": {
+      "bytes": 144,
+      "sha256": "21805c6a7ccb9a1411e88ce5a88ba398e02ccde29958f6ea7006c6f5ec16bf89"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-sampler-prefix-runtime-04/entry.json": {
+      "bytes": 3010,
+      "sha256": "9ff239cea33ac211c1d83a5d81f0a357885a45eef1eef2a691862943f59d32f4"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-sampler-prefix-runtime-04/environment.json": {
+      "bytes": 2357,
+      "sha256": "042a8fc34a95d6b058ab45a50403ba340b2bc8a186eee5cccf2eaa2ea5ee539b"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-sampler-prefix-runtime-04/prefix.json": {
+      "bytes": 430,
+      "sha256": "07880190b9aae98e8b6fc1a4e9b5183e941e9ef00c05e406534c059256a2af03"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-sampler-prefix-runtime-04/readback.json": {
+      "bytes": 61674,
+      "sha256": "05481b77df8e5f7c3488c4531dd849bf487807767528e422ab402830ec70e5b9"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-sampler-prefix-runtime-04/receipt.json": {
+      "bytes": 437,
+      "sha256": "1df6962585db24fa01a460a6221858bdfb67e2d2a5f7927a5f4370c59759e147"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-sampler-prefix-runtime-04/replay.json": {
+      "bytes": 86807,
+      "sha256": "7826da0bd866dc72087a295accbb8b14a30aa4a63efc66472f036d5ce812a6e2"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-sampler-prefix-runtime-04/result.json": {
+      "bytes": 599,
+      "sha256": "1e46a23002f4157ca75976d43eee571c49551cc8cf272e5eb5cd926550df6d3d"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-sampler-prefix-runtime-04/selected-prefix.canonical.json": {
+      "bytes": 392214,
+      "sha256": "4f67dd3e578b5c8a4aac0658d193964c89f847f683b13fc99937c5d257f8a657"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-sampler-prefix-runtime-04/synthetic-match.json": {
+      "bytes": 13495,
+      "sha256": "6e811546f8dbb07cde689cde95e88cec39d3652fbf8b027bbf4438e64d432830"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-sampler-prefix-runtime-04/synthetic-negative.json": {
+      "bytes": 168,
+      "sha256": "b5678bd04a86c17e205d2611c14e3ba063ce919193c0e10042eaaacf59488fb3"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-sampler-prefix-source-06/commands/pure/test-results.json": {
+      "bytes": 26110,
+      "sha256": "8fab202972a4d8a26bca64ec3dfe01100239a20a46a45a3a91a6b26de5f2ef8c"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-sampler-prefix-source-06/entry.json": {
+      "bytes": 2365,
+      "sha256": "45b9b6a551b8df85234c47ddfb93c3b996ca7c17faa4eaedc22625a2749ae39f"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-sampler-prefix-source-06/receipt.json": {
+      "bytes": 228,
+      "sha256": "569be8a2bf7010203433182aeb5dabd78d2c17004c827d86f7087318ea1c3c24"
+    }
+  },
+  "replay": {
+    "distinct_parameter_keys": 80,
+    "execution_denials": [],
+    "financial_executions": 0,
+    "io_denials": [],
+    "native_denials": [],
+    "original_ambient_state": "NOT_ARCHIVED_FULLY",
+    "original_metadata_attempts": 112,
+    "original_state_certificate": false,
+    "pending_suggestion_replayed": false,
+    "rng_pair_sha256": "b345c13e41e5a751a3c6187b80e4b22705f260b1bdf734868550401308f53ddc",
+    "self_peak_rss_bytes": 108314624,
+    "status": "MATCHED_RECORDED_PREFIX_NOT_ORIGINAL_STATE_CERTIFICATE",
+    "synthetic_metadata_attempts": 13,
+    "terminal_replays": 112,
+    "wall_seconds": 2.9255627170205116
+  },
+  "report": "docs/upgrades/q121-16/CARRY_SAMPLER_PREFIX_REPLAY_REPORT.md",
+  "retained_bytes_at_index": 3919872,
+  "retained_limit_bytes": 16777216,
+  "schema": "quantbt.q121167.recorded_sampler_prefix.v1",
+  "source_worktree_commit": "c74ded9",
+  "status": "MATCHED_PREFIX_POSTSTATE_PASS_PRIOR_RESOURCE_FAIL_RETAINED"
+}

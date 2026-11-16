@@ -49965,6 +49965,26 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Carry recorded sampler prefix /2026-11-16UTC:**
+[admission](../docs/upgrades/q121-16/CARRY_SAMPLER_PREFIX_REPLAY_ADMISSION.md),
+[call binding](../docs/upgrades/q121-16/CARRY_SAMPLER_ORIGINAL_CALL_BINDING.md),
+[report](../docs/upgrades/q121-16/CARRY_SAMPLER_PREFIX_REPLAY_REPORT.md),
+[index](../docs/upgrades/q121-16/carry_sampler_prefix_replay_result.json).
+WTc74ded9/31fresh source nodes/architecture; actual recorded-observation replay
+matches study27trials0--111:80COMPLETE/32duplicatePRUNED,80distinct params,
+112proposal/terminal bit joins,224durable events and2RNGstate roundtrips.
+125metadata proposal calls=112original-prefix+13authored controls;0financial
+evaluation/native import/model fit/build. Pending112has before-sampling intent
+with paramsnull; not sampled. Matching proposals/replayed RNG digest do not
+certify original hidden state/live WFO hydration or unfinished-account outcome.
+All original7,977pins rechecked; Carry stays27/28terminalFAIL, no optimizer rerun.
+First cleanup removed27empty dirs then failed finalRSSassertion; peak/delta
+unknown, originalFAIL retained. Read-only poststate175PIDs/18,994protected files/
+7,977originalpinsPASS, scratch0/free9,046,011,904B; not whole-resourcePASS.
+All source/runtime fixture/origin/platform FAILs and17exact-hash preimages kept.
+Remaining pending/history/accounting/work/suffix admission, Mode1matched,
+otherowners/reset/cancel/soak and16.8unchanged; no CI/release/scope reduction.
+
 **Loaded baseline native surface result /2026-11-16UTC:**
 [report](../docs/upgrades/q121-16/MODE1_BASELINE_NATIVE_SURFACE_REPORT.md),
 [index](../docs/upgrades/q121-16/mode1_baseline_native_surface_result.json),

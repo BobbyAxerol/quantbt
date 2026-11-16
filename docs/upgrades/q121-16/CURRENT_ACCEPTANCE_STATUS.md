@@ -21,6 +21,16 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 ## Q121-16.7 Current Source Progress
 
 **Current snapshot, 16 November 2026:**
+[Carry recorded sampler replay](CARRY_SAMPLER_PREFIX_REPLAY_REPORT.md) now
+matches112terminal attempts of study27 (80COMPLETE/32PRUNED), all proposal/
+objective/distribution/state bits and224durable events. Two replayed RNG states
+round-trip, but are not original checkpoints; pending112was not sampled.
+31fresh source tests/architecture and read-only host poststate custodyPASS;
+first cleanup RSSFAIL retained, not a whole-resourcePASS.0financial evaluations,
+125metadata proposal calls including13authored controls. Carry remains27/28;
+live hydration/pending/accounting/work/exact continuation and all16.7/16.8remain.
+
+Previous baseline-capability checkpoint:
 [exact native static surfaces](MODE1_BASELINE_NATIVE_SURFACE_REPORT.md) now
 confirm B0/ENTRY lack the registered work-capture class and their target
 execute_typed signatures are `($self)`. Two initial partial prefixes plus two
