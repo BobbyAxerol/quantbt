@@ -49965,6 +49965,29 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Concrete public-type closure /2026-11-16UTC:**
+[report](../docs/upgrades/q121-16/CARRY_ACTUAL_PUBLIC_TYPES_REPORT.md)/
+[index](../docs/upgrades/q121-16/carry_actual_public_types_result.json):42fresh
+source nodes/architecture/current114receipt consumerPASS.16production dataclass
+types+enum, authored12origin model/history, exact PV/IT/defaultsink/tiny archive
+19records/17chunks/9tables, full60file/53123Bcopy kept.0fit/finance/native/build.
+Copy-exit/cleanup observation exception and failed join retained; fresh host audit
+148PIDs/7273pins reconciles allmembers/proof on empty scratch, no producer rerun.
+Finalretained5959680B/16MiB, charged267.447020/900s; no whole-overlap RSSPASS.
+Full115/49actual output/lifecycle/values and long economics remain unqualified.
+Scratch review proposes128MiBfrom fixed write inventory/peaks, not financial
+admission or6GiBretained shrink. Wholequeue/activity/time/failure admission,
+full28x128Carry/otherowners/Mode1matched/soak/16.8remain required; no CI/release.
+
+**Concrete type/scratch preparation /2026-11-16UTC:**
+[fresh admission](../docs/upgrades/q121-16/CARRY_ACTUAL_TYPE_AND_SCRATCH_ADMISSION.md)
+registers nonfitting production meta/input type projection and tiny archive
+readback plus exact fixed-route scratch write inventory. One disjoint source
+author, no provider/financial/runtime calls; small authored type witnesses do
+not certify all115/49actual fields or full-size output. Fresh05:59--07:09UTC,
+900commandseconds/RSS512MiB/retained16MiB/scratch64MiB, previous costs kept.
+No6GiBretained shrink, source/Rust/economics change, deletion or study grant.
+
 **Finite cache cleanup result /2026-11-16UTC:**
 [report](../docs/upgrades/q121-16/CARRY_QUEUE_CACHE_CLEANUP_REPORT.md)/
 [index](../docs/upgrades/q121-16/carry_queue_cache_cleanup_result.json):51exact

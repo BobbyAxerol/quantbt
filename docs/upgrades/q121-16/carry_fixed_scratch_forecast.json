@@ -1,0 +1,58 @@
+{
+  "admitted": false,
+  "current_retained_scenario_bytes": 6442450944,
+  "current_scratch_scenario_bytes": 536870912,
+  "disk_reserve_bytes": 5368709120,
+  "free_bytes": 12281159680,
+  "members": [
+    {
+      "bytes": 143,
+      "compressed_bytes": 91,
+      "name": "_quantbt_native/__init__.py"
+    },
+    {
+      "bytes": 6035440,
+      "compressed_bytes": 2494162,
+      "name": "_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so"
+    },
+    {
+      "bytes": 2679,
+      "compressed_bytes": 1227,
+      "name": "quantbt_native-0.4.4.dist-info/METADATA"
+    },
+    {
+      "bytes": 109,
+      "compressed_bytes": 113,
+      "name": "quantbt_native-0.4.4.dist-info/WHEEL"
+    },
+    {
+      "bytes": 36156,
+      "compressed_bytes": 4567,
+      "name": "quantbt_native-0.4.4.dist-info/sboms/quantbt-native.cyclonedx.json"
+    },
+    {
+      "bytes": 558,
+      "compressed_bytes": 346,
+      "name": "quantbt_native-0.4.4.dist-info/RECORD"
+    }
+  ],
+  "previous_stage_observed_scratch_peak_bytes": 71692288,
+  "proposed_scratch_cap_bytes": null,
+  "rounded_member_file_allocation_bytes": 6041600,
+  "schema": "quantbt.q121167.fixed_scratch_forecast.v1",
+  "scope": "READ_ONLY_WHEEL_MEMBER_AND_EXISTING_PEAK_NOT_RUNTIME",
+  "selected_native_members": [
+    {
+      "bytes": 143,
+      "compressed_bytes": 91,
+      "name": "_quantbt_native/__init__.py"
+    },
+    {
+      "bytes": 6035440,
+      "compressed_bytes": 2494162,
+      "name": "_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so"
+    }
+  ],
+  "selected_native_raw_bytes": 6035583,
+  "wheel_sha256": "1913a40caa649dfc866c134e4dad055bf95e3d5007ddc9c2f676d3e3fb43f4f0"
+}
