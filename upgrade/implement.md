@@ -49965,6 +49965,32 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Whole metadata measured result /2026-11-16UTC:**
+[report](../docs/upgrades/q121-16/CARRY_WHOLE_METADATA_REPORT.md)/
+[index](../docs/upgrades/q121-16/carry_whole_metadata_result.json):62distinct
+valid source nodes/architecture/four hostcleanupsPASS; closed authored maximum
+4116generations/7705tasks/8237spans/4121records exported/readback520journal
+records/518chunks/64846row occurrences,0finance/native/search/fit/build. Sparse
+oracle fixed without rerunning the closed writer. Public89/147record prefixes
+remainUNCERTIFIED:03timeguard,04RSS543100928B>536870912B; all failures kept.
+Byte-column path disproves the initial node-count-only concern, but grouped
+public metadata working-set gate is real. No pager/cap increase/production change;
+114preparation source declaration remains equal. Charged2220.709552/3600s,
+combinedretained33460224B/64MiB, original03:29:36UTC stop unchanged. Full public/
+unavailable storage and28x128Carry admission/execution remain open. Field-wise
+metadata/fixture lifetime and staged declaration/publication recommended next;
+[remaining routes](../docs/upgrades/q121-16/LEGACY_REMAINING_ROUTE_RECONCILIATION.md)
+remain required, not waived. No16.7/16.8/CI/release PASS.
+
+**Whole metadata source/cold package /2026-11-16UTC:**
+[prospective admission](../docs/upgrades/q121-16/CARRY_WHOLE_METADATA_ADMISSION.md)
+keeps whole closed/open work,28history/public shapes and exhaustive original
+archive readback mandatory. Diagnose existing whole-value limits, then opt-in
+lossless metadata paging if needed; no cap increase or field/audit omission.
+Current preparation receipt must be rebound after any exact output-source delta,
+not114requests rebuilt.0finance/search/fit/native/build/CI/release; full Carry,
+otherowners/Mode1matched/soak/16.8remain open.
+
 **Complete preparation current-reuse result /2026-11-16UTC:**
 [report](../docs/upgrades/q121-16/CARRY_COMPLETE_PREPARATION_REQUALIFICATION_REPORT.md)/
 [index](../docs/upgrades/q121-16/carry_complete_preparation_requalification_result.json):

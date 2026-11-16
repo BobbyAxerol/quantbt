@@ -1,0 +1,575 @@
+{
+  "administrative_observations": [
+    {
+      "files_written": 0,
+      "kind": "PRE_EXECUTION_PATCH_CONTEXT_MISMATCH"
+    },
+    {
+      "error": "FileNotFoundError",
+      "kind": "EARLY_CLEANUP_RECEIPT_READ",
+      "receipt_not_yet_complete": true
+    },
+    {
+      "corrected_by_exact_module_host_scan": true,
+      "initial_host_ps_namespace_pid_not_a_worker_measurement": true,
+      "kind": "PID_NAMESPACE_OBSERVATION"
+    }
+  ],
+  "charged_seconds": 2220.7095518000424,
+  "closed_work": {
+    "reference": {
+      "bytes": 1832,
+      "path": ".maturin/q121-16-7/attempt-001/carry-whole-metadata-03/inspection/closed-work-result.json",
+      "sha256": "9257723743166df0ce5420437f20fc454580ba8e59ddaebb488dc3f583fe54ed"
+    },
+    "result": {
+      "archive": {
+        "account_intents": 0,
+        "checkpoint_recovery": "NOT_PROVIDED",
+        "financial_execution": "NONE",
+        "head_sha256": "a015544dcf84e85a26fd37e7843e9c7d8fc620f56374d318b51cba46a6989aa7",
+        "intent_sha256": "83e8855c6f4e5e5c852e482088c4097eea0077c723eedccc92a96677ec026da5",
+        "manifest_sha256": "ea34a89fc8982e5c4959fa70d1fa6e712486a1b4c7ef2fb90616963e8863db31",
+        "record_count": 520,
+        "schema": "quantbt.q121167.complete_study_archive.v1",
+        "status": "COMPLETE_EVIDENCE_NOT_WFO_CHECKPOINT",
+        "table_chunks": 518
+      },
+      "case": "closed-work",
+      "financial_invocations": 0,
+      "footprint": {
+        "allocated_bytes": 6303744,
+        "directories": 222,
+        "files": 1267,
+        "logical_bytes": 2801798
+      },
+      "model_fits": 0,
+      "optimizer_proposals": 0,
+      "raw_request_decodes": 0,
+      "readback": {
+        "account_intents": 0,
+        "chunks": 518,
+        "exhausted": true,
+        "largest_object_raw_bytes": 4449853,
+        "native_accounts": 0,
+        "original_archive_census": true,
+        "records": 520,
+        "rows": 64846,
+        "table_rows": {
+          "actual_financial_records": 4121,
+          "actual_lineage_logical_tasks": 7705,
+          "actual_lineage_physical_accounts": 4121,
+          "actual_lineage_source_spans": 8237,
+          "actual_source_records": 8237,
+          "actual_work_financial_records": 4121,
+          "actual_work_logical_tasks": 7705,
+          "actual_work_physical_accounts": 4121,
+          "actual_work_source_spans": 8237,
+          "actual_work_summaries": 4,
+          "actual_work_work_units": 8237
+        },
+        "tables": 11
+      },
+      "scope": "AUTHORED_STORAGE_ONLY_NOT_WORK_OR_FINANCIAL_AUTHORITY",
+      "seconds": 210.65166868292727,
+      "source_archive": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-whole-metadata-02/inspection/closed-work",
+      "status": "PASS_WHOLE_AUTHORED_METADATA_STORAGE_ONLY"
+    }
+  },
+  "conservative_administrative_debit_seconds": 60,
+  "current_preparation_source_declaration_equal": true,
+  "lanes": {
+    "01": {
+      "cleanup": {
+        "reference": {
+          "bytes": 908,
+          "path": ".maturin/q121-16-7/attempt-001/carry-whole-metadata-01/cleanup/receipt.json",
+          "sha256": "b22f9fe949dbad9699ba272b747a86cda72464d4881c49a0838435456c76e43d"
+        },
+        "result": {
+          "after": {
+            "free_bytes": 12310355968,
+            "free_inodes": 6107271,
+            "global_retained_bytes": 1139875840,
+            "ram_available_bytes": 7104397312,
+            "retained_bytes": 2859008,
+            "scratch_bytes": 4096
+          },
+          "before": {
+            "free_bytes": 12308541440,
+            "free_inodes": 6106692,
+            "global_retained_bytes": 1139871744,
+            "ram_available_bytes": 7141634048,
+            "retained_bytes": 2854912,
+            "scratch_bytes": 1847296
+          },
+          "host_pids_checked": 171,
+          "observed_free_delta_bytes": 1814528,
+          "protected_files": 7149,
+          "python_financial_calls": 0,
+          "removed": [
+            {
+              "allocated_file_bytes": 1245184,
+              "files": 436,
+              "path": ".maturin/q121-16-7/attempt-001/carry-whole-metadata-01/scratch/pytest",
+              "symlinks": {}
+            }
+          ],
+          "source_artifact_evidence_preserved": true,
+          "status": "PASS_HOST_VERIFIED_CLEANUP",
+          "stop_reason": null,
+          "wall_seconds": 19.29928211821243
+        }
+      },
+      "commands": {
+        "pure": {
+          "custody": {
+            "bytes": 10426,
+            "path": ".maturin/q121-16-7/attempt-001/carry-whole-metadata-01/commands/pure/custody.json",
+            "sha256": "2edc1bb76281c73ee1f28f13a7f6cc6c63a2a30a8e961413743fc9176c468ee7"
+          },
+          "peak_rss_bytes": 316235776,
+          "reason": "ValueError: COMMAND_NONZERO",
+          "receipt": {
+            "bytes": 667,
+            "path": ".maturin/q121-16-7/attempt-001/carry-whole-metadata-01/commands/pure/receipt.json",
+            "sha256": "467bb7233ab12633f8a87e1c3ae03577fec0bb6549e489632c34cd82f4ce8a6c"
+          },
+          "status": "FAIL_RETAINED",
+          "wall_seconds": 74.48333062115125
+        }
+      },
+      "seal": {
+        "bytes": 1367411,
+        "path": ".maturin/q121-16-7/attempt-001/carry-whole-metadata-01/seal.json",
+        "sha256": "d23d7b968ee3683908e713c538889e0779ba8ef354db2bc4da6953cc2792479f"
+      }
+    },
+    "02": {
+      "cleanup": {
+        "reference": {
+          "bytes": 979,
+          "path": ".maturin/q121-16-7/attempt-001/carry-whole-metadata-02/cleanup/receipt.json",
+          "sha256": "742dcc3d889dbb28c7de4641d705f4e35c2035c363c5703de5c96932be189ddb"
+        },
+        "result": {
+          "after": {
+            "combined_retained_bytes": 12759040,
+            "free_bytes": 12295729152,
+            "free_inodes": 6105627,
+            "global_retained_bytes": 1149775872,
+            "ram_available_bytes": 7088599040,
+            "retained_bytes": 9879552,
+            "scratch_bytes": 4096
+          },
+          "before": {
+            "combined_retained_bytes": 12754944,
+            "free_bytes": 12295733248,
+            "free_inodes": 6105625,
+            "global_retained_bytes": 1149771776,
+            "ram_available_bytes": 7089541120,
+            "retained_bytes": 9875456,
+            "scratch_bytes": 16384
+          },
+          "host_pids_checked": 173,
+          "observed_free_delta_bytes": -4096,
+          "protected_files": 8563,
+          "python_financial_calls": 0,
+          "removed": [
+            {
+              "allocated_file_bytes": 0,
+              "files": 0,
+              "path": ".maturin/q121-16-7/attempt-001/carry-whole-metadata-02/scratch/pytest",
+              "symlinks": {}
+            }
+          ],
+          "source_artifact_evidence_preserved": true,
+          "status": "PASS_HOST_VERIFIED_CLEANUP",
+          "stop_reason": null,
+          "wall_seconds": 20.847218579845503
+        }
+      },
+      "commands": {
+        "architecture": {
+          "custody": {
+            "bytes": 1135,
+            "path": ".maturin/q121-16-7/attempt-001/carry-whole-metadata-02/commands/architecture/custody.json",
+            "sha256": "75d94b03728c5e24a77792b78d98ebdd621295c9cf0951e4233f2e42aa434497"
+          },
+          "peak_rss_bytes": 63229952,
+          "reason": null,
+          "receipt": {
+            "bytes": 586,
+            "path": ".maturin/q121-16-7/attempt-001/carry-whole-metadata-02/commands/architecture/receipt.json",
+            "sha256": "ab96d06fa9a1da57988017abf34205d7fe90ad213cd4bcf1ae51677e17a49574"
+          },
+          "status": "PASS",
+          "wall_seconds": 40.65586446900852
+        },
+        "inspect": {
+          "custody": {
+            "bytes": 1310,
+            "path": ".maturin/q121-16-7/attempt-001/carry-whole-metadata-02/commands/inspect/custody.json",
+            "sha256": "873cc54882db4cb9d8d7ca4496bfb51531cc29d76c7c861249c6faa52f35b884"
+          },
+          "peak_rss_bytes": 423940096,
+          "reason": "ValueError: COMMAND_NONZERO",
+          "receipt": {
+            "bytes": 669,
+            "path": ".maturin/q121-16-7/attempt-001/carry-whole-metadata-02/commands/inspect/receipt.json",
+            "sha256": "e192bf4ede0f5a4aa9ad471ef78b8ae53c12c4c0346f3c276168fc83055119e1"
+          },
+          "status": "FAIL_RETAINED",
+          "wall_seconds": 449.397438546177
+        },
+        "pure": {
+          "custody": {
+            "bytes": 20090,
+            "path": ".maturin/q121-16-7/attempt-001/carry-whole-metadata-02/commands/pure/custody.json",
+            "sha256": "2787078d352cbf77d10b18b1901d709c61856f0cd8257ec3a479141f8793021e"
+          },
+          "peak_rss_bytes": 328908800,
+          "reason": null,
+          "receipt": {
+            "bytes": 675,
+            "path": ".maturin/q121-16-7/attempt-001/carry-whole-metadata-02/commands/pure/receipt.json",
+            "sha256": "e39035410dc1e9851acd4b6bcd728588e6470bb420b25f924ff2a4d9e607f3b6"
+          },
+          "status": "PASS",
+          "wall_seconds": 65.71913643414155
+        }
+      },
+      "seal": {
+        "bytes": 1385674,
+        "path": ".maturin/q121-16-7/attempt-001/carry-whole-metadata-02/seal.json",
+        "sha256": "b2209a2f01d33091fcc6d9270762e48a9aee3088ce122817ec0d6b284e4b8586"
+      }
+    },
+    "03": {
+      "cleanup": {
+        "reference": {
+          "bytes": 979,
+          "path": ".maturin/q121-16-7/attempt-001/carry-whole-metadata-03/cleanup/receipt.json",
+          "sha256": "95c2fa329159089666255afeabc006c2afda2e86fb5bc1775a049769802fbd01"
+        },
+        "result": {
+          "after": {
+            "combined_retained_bytes": 22003712,
+            "free_bytes": 12276121600,
+            "free_inodes": 6105166,
+            "global_retained_bytes": 1159020544,
+            "ram_available_bytes": 7148597248,
+            "retained_bytes": 9191424,
+            "scratch_bytes": 4096
+          },
+          "before": {
+            "combined_retained_bytes": 21999616,
+            "free_bytes": 12276166656,
+            "free_inodes": 6105166,
+            "global_retained_bytes": 1159016448,
+            "ram_available_bytes": 7141056512,
+            "retained_bytes": 9187328,
+            "scratch_bytes": 8192
+          },
+          "host_pids_checked": 166,
+          "observed_free_delta_bytes": -45056,
+          "protected_files": 8918,
+          "python_financial_calls": 0,
+          "removed": [
+            {
+              "allocated_file_bytes": 0,
+              "files": 0,
+              "path": ".maturin/q121-16-7/attempt-001/carry-whole-metadata-03/scratch/pytest",
+              "symlinks": {}
+            }
+          ],
+          "source_artifact_evidence_preserved": true,
+          "status": "PASS_HOST_VERIFIED_CLEANUP",
+          "stop_reason": null,
+          "wall_seconds": 20.797502006869763
+        }
+      },
+      "commands": {
+        "architecture": {
+          "custody": {
+            "bytes": 1135,
+            "path": ".maturin/q121-16-7/attempt-001/carry-whole-metadata-03/commands/architecture/custody.json",
+            "sha256": "d641247540c68a30aba50aeb73906ecffdac51d45a9867656c4204e58295a44e"
+          },
+          "peak_rss_bytes": 62910464,
+          "reason": null,
+          "receipt": {
+            "bytes": 585,
+            "path": ".maturin/q121-16-7/attempt-001/carry-whole-metadata-03/commands/architecture/receipt.json",
+            "sha256": "5fc826d53dedfb0e1953064140013006516f6089ce9fb4e58cfbe73364f7d814"
+          },
+          "status": "PASS",
+          "wall_seconds": 41.84959275810979
+        },
+        "closed-readback": {
+          "custody": {
+            "bytes": 1316,
+            "path": ".maturin/q121-16-7/attempt-001/carry-whole-metadata-03/commands/closed-readback/custody.json",
+            "sha256": "95c413eb4da0ecda5a439d5d4a9c54013f7fc3617fa580d8dcb51de6c33b827f"
+          },
+          "peak_rss_bytes": 342499328,
+          "reason": null,
+          "receipt": {
+            "bytes": 640,
+            "path": ".maturin/q121-16-7/attempt-001/carry-whole-metadata-03/commands/closed-readback/receipt.json",
+            "sha256": "9b3755b02d7e66a008604899e8f66dd62dd23f19981688ad978e42c0b2eea1ae"
+          },
+          "status": "PASS",
+          "wall_seconds": 257.5615493902005
+        },
+        "public-export": {
+          "custody": {
+            "bytes": 1208,
+            "path": ".maturin/q121-16-7/attempt-001/carry-whole-metadata-03/commands/public-export/custody.json",
+            "sha256": "48bc2a8d9a6a9a416ddd18e44c4c17cf7e34fd4755bb0706e486683785c9f3a3"
+          },
+          "peak_rss_bytes": 398200832,
+          "reason": "builtins.ValueError: capacity complete-command/exit time guard",
+          "receipt": {
+            "bytes": 695,
+            "path": ".maturin/q121-16-7/attempt-001/carry-whole-metadata-03/commands/public-export/receipt.json",
+            "sha256": "caaa0e68e258c52ca613e53bc29b485fccc17afdf19e2a94350c192477722bd7"
+          },
+          "status": "FAIL_RETAINED",
+          "wall_seconds": 564.2249487191439
+        },
+        "pure": {
+          "custody": {
+            "bytes": 4152,
+            "path": ".maturin/q121-16-7/attempt-001/carry-whole-metadata-03/commands/pure/custody.json",
+            "sha256": "4c04cd45b578e1f28cd5c0aa7decccc2db9393113319f2c06837efe1f544d50b"
+          },
+          "peak_rss_bytes": 63406080,
+          "reason": null,
+          "receipt": {
+            "bytes": 673,
+            "path": ".maturin/q121-16-7/attempt-001/carry-whole-metadata-03/commands/pure/receipt.json",
+            "sha256": "346e5ac923adaa441a55b9ff3190c5b423c2d278ad37570d152be8d8f2a535b3"
+          },
+          "status": "PASS",
+          "wall_seconds": 41.365857555065304
+        }
+      },
+      "seal": {
+        "bytes": 1664676,
+        "path": ".maturin/q121-16-7/attempt-001/carry-whole-metadata-03/seal.json",
+        "sha256": "5cbe03184f51493a1be65fd95e6a6b3304e9b3354fa22025e05a6c714b65e067"
+      }
+    },
+    "04": {
+      "cleanup": {
+        "reference": {
+          "bytes": 980,
+          "path": ".maturin/q121-16-7/attempt-001/carry-whole-metadata-04/cleanup/receipt.json",
+          "sha256": "e2517da18a550b8fd3172bb81a259861ae2a23662e07990371a231aa503bd95c"
+        },
+        "result": {
+          "after": {
+            "combined_retained_bytes": 33460224,
+            "free_bytes": 12263407616,
+            "free_inodes": 6104517,
+            "global_retained_bytes": 1170477056,
+            "ram_available_bytes": 7125995520,
+            "retained_bytes": 11427840,
+            "scratch_bytes": 4096
+          },
+          "before": {
+            "combined_retained_bytes": 33456128,
+            "free_bytes": 12263411712,
+            "free_inodes": 6104517,
+            "global_retained_bytes": 1170472960,
+            "ram_available_bytes": 7136677888,
+            "retained_bytes": 11423744,
+            "scratch_bytes": 8192
+          },
+          "host_pids_checked": 171,
+          "observed_free_delta_bytes": -4096,
+          "protected_files": 9422,
+          "python_financial_calls": 0,
+          "removed": [
+            {
+              "allocated_file_bytes": 0,
+              "files": 0,
+              "path": ".maturin/q121-16-7/attempt-001/carry-whole-metadata-04/scratch/pytest",
+              "symlinks": {}
+            }
+          ],
+          "source_artifact_evidence_preserved": true,
+          "status": "PASS_HOST_VERIFIED_CLEANUP",
+          "stop_reason": null,
+          "wall_seconds": 20.703104567946866
+        }
+      },
+      "commands": {
+        "architecture": {
+          "custody": {
+            "bytes": 1136,
+            "path": ".maturin/q121-16-7/attempt-001/carry-whole-metadata-04/commands/architecture/custody.json",
+            "sha256": "eb27c9ca9511e07f472bc473b13915776f3a0a23f88161f20a386cb326e9d4e2"
+          },
+          "peak_rss_bytes": 63565824,
+          "reason": null,
+          "receipt": {
+            "bytes": 583,
+            "path": ".maturin/q121-16-7/attempt-001/carry-whole-metadata-04/commands/architecture/receipt.json",
+            "sha256": "64c31325fc69120ac19d10fcbcd178d3d119e11fba68f034e1100725f11e8876"
+          },
+          "status": "PASS",
+          "wall_seconds": 41.491183097008616
+        },
+        "public-export": {
+          "custody": {
+            "bytes": 1194,
+            "path": ".maturin/q121-16-7/attempt-001/carry-whole-metadata-04/commands/public-export/custody.json",
+            "sha256": "3cf51df25d251998e2dbbf42888bc31e1e244bfe1d709ac8bdee4da96cfba17a"
+          },
+          "peak_rss_bytes": 543100928,
+          "reason": "ValueError: CONTROLLER_NATIVE_TIME_OR_RSS_GUARD",
+          "receipt": {
+            "bytes": 695,
+            "path": ".maturin/q121-16-7/attempt-001/carry-whole-metadata-04/commands/public-export/receipt.json",
+            "sha256": "cbdd595c8649409e16f18a1325e51f7fc37f8b5b6427f13234c574c056990ce9"
+          },
+          "status": "FAIL_RETAINED",
+          "wall_seconds": 460.45531583204865
+        },
+        "pure": {
+          "custody": {
+            "bytes": 2703,
+            "path": ".maturin/q121-16-7/attempt-001/carry-whole-metadata-04/commands/pure/custody.json",
+            "sha256": "4dc59b19c322eb610d12f51d97303292e080614c94cb1c58f561c71f70738e61"
+          },
+          "peak_rss_bytes": 62996480,
+          "reason": null,
+          "receipt": {
+            "bytes": 671,
+            "path": ".maturin/q121-16-7/attempt-001/carry-whole-metadata-04/commands/pure/receipt.json",
+            "sha256": "83b0cf214e3299f980baf420b1f79410b2d245bb5c529750c1bbb82d71f410e7"
+          },
+          "status": "PASS",
+          "wall_seconds": 41.858227105112746
+        }
+      },
+      "seal": {
+        "bytes": 1736672,
+        "path": ".maturin/q121-16-7/attempt-001/carry-whole-metadata-04/seal.json",
+        "sha256": "04423ddf19c06841774228273bcb5b3d6992cb33e48ca56826a9fb3d3b07dd3a"
+      }
+    }
+  },
+  "peak_recorded_rss_bytes": 543100928,
+  "recorded_command_and_cleanup_seconds": 2160.7095518000424,
+  "schema": "quantbt.q121167.whole_metadata_result.v1",
+  "scope": {
+    "ci_or_release": false,
+    "financial_invocations": 0,
+    "model_fits": 0,
+    "native_built": false,
+    "optimizer_proposals": 0,
+    "pager_added": false,
+    "production_source_changed": false,
+    "public_whole_archive_qualified": false,
+    "unavailable_whole_archive_evaluated": false,
+    "whole_study_admitted": false
+  },
+  "source_completed_call_attempts": 63,
+  "source_distinct_valid_nodes": 62,
+  "source_node_provenance": {
+    "tests/q12116/test_carry167_study_provenance.py::test_actual_meta_entry_refuses_injected_serializer_without_import": "02",
+    "tests/q12116/test_carry167_study_provenance.py::test_default_projection_preserves_typed_mapping_keys_and_pandas_schema": "02",
+    "tests/q12116/test_carry167_study_provenance.py::test_delegate_failure_keeps_completed_prefix_error_identity_and_restores_hooks": "02",
+    "tests/q12116/test_carry167_study_provenance.py::test_failure_custody_error_cannot_replace_original_delegate_exception": "02",
+    "tests/q12116/test_carry167_study_provenance.py::test_final_census_reconciles_attempts_artifact_meta_work_and_one_deployment": "02",
+    "tests/q12116/test_carry167_study_provenance.py::test_final_census_refuses_incomplete_or_misbound_completion[artifact_attempt]": "02",
+    "tests/q12116/test_carry167_study_provenance.py::test_final_census_refuses_incomplete_or_misbound_completion[deployment_binding]": "02",
+    "tests/q12116/test_carry167_study_provenance.py::test_final_census_refuses_incomplete_or_misbound_completion[deployment_count]": "02",
+    "tests/q12116/test_carry167_study_provenance.py::test_final_census_refuses_incomplete_or_misbound_completion[origin]": "02",
+    "tests/q12116/test_carry167_study_provenance.py::test_final_census_refuses_incomplete_or_misbound_completion[physical_binding]": "02",
+    "tests/q12116/test_carry167_study_provenance.py::test_final_census_refuses_incomplete_or_misbound_completion[policy_params]": "02",
+    "tests/q12116/test_carry167_study_provenance.py::test_final_census_refuses_incomplete_or_misbound_completion[terminal_attempt]": "02",
+    "tests/q12116/test_carry167_study_provenance.py::test_final_meta_census_rejects_missing_or_changed_original_collections": "02",
+    "tests/q12116/test_carry167_study_provenance.py::test_foreign_thread_and_nested_capture_leave_owner_usable": "02",
+    "tests/q12116/test_carry167_study_provenance.py::test_injected_runtime_never_imports_real_runtime_or_serializers": "02",
+    "tests/q12116/test_carry167_study_provenance.py::test_meta_keyword_calls_delegate_once_then_publish_original_fields": "02",
+    "tests/q12116/test_carry167_study_provenance.py::test_missing_model_or_task_binding_rejects_but_empty_models_remain_explicit": "02",
+    "tests/q12116/test_carry167_study_provenance.py::test_partial_closed_work_is_retained_without_a_success_claim": "02",
+    "tests/q12116/test_carry167_study_provenance.py::test_public_and_physical_census_never_accepts_unmatched_identity[extra_account]": "02",
+    "tests/q12116/test_carry167_study_provenance.py::test_public_and_physical_census_never_accepts_unmatched_identity[native_identity]": "02",
+    "tests/q12116/test_carry167_study_provenance.py::test_public_and_physical_census_never_accepts_unmatched_identity[public_fold]": "02",
+    "tests/q12116/test_carry167_study_provenance.py::test_public_and_physical_census_never_accepts_unmatched_identity[request_contract]": "02",
+    "tests/q12116/test_carry167_study_provenance.py::test_public_cycle_references_preserve_every_wfo_field_and_fold_index": "02",
+    "tests/q12116/test_carry167_study_provenance.py::test_public_export_keeps_all_source_chunks_manifests_and_late_metadata": "02",
+    "tests/q12116/test_carry167_study_provenance.py::test_restore_only_owned_hooks_and_preserve_body_exception": "02",
+    "tests/q12116/test_carry167_study_provenance.py::test_sink_duplicate_chunk_id_rejected_before_writer": "02",
+    "tests/q12116/test_carry167_study_provenance.py::test_sink_failed_append_does_not_claim_unwritten_chunk": "02",
+    "tests/q12116/test_carry167_study_provenance.py::test_sink_forwards_exact_chunk_and_tracks_complete_manifest": "02",
+    "tests/q12116/test_carry167_study_provenance.py::test_sink_paginates_in_order_and_retains_an_empty_table": "02",
+    "tests/q12116/test_carry167_study_provenance.py::test_sink_value_retains_projected_payload_and_key": "02",
+    "tests/q12116/test_carry167_study_provenance.py::test_sink_writer_facade_preserves_delegate_arguments_and_return_identity": "02",
+    "tests/q12116/test_carry167_study_provenance.py::test_unknown_duplicate_missing_and_out_of_order_folds_never_delegate": "02",
+    "tests/q12116/test_carry167_study_provenance.py::test_work_export_paginates_disjoint_collections_and_separate_summaries": "02",
+    "tests/q12116/test_carry167_study_provenance.py::test_work_export_rejects_open_missing_incomplete_or_unavailable[incomplete]": "02",
+    "tests/q12116/test_carry167_study_provenance.py::test_work_export_rejects_open_missing_incomplete_or_unavailable[missing]": "02",
+    "tests/q12116/test_carry167_study_provenance.py::test_work_export_rejects_open_missing_incomplete_or_unavailable[open]": "02",
+    "tests/q12116/test_carry167_study_provenance.py::test_work_export_rejects_open_missing_incomplete_or_unavailable[unavailable]": "02",
+    "tests/q12116/test_carry167_whole_metadata.py::test_expected_sparse_rows_normalize_only_missing_cells_to_null": "03",
+    "tests/q12116/test_carry167_whole_metadata.py::test_fixture_rejects_foreign_or_unbounded_population[overrides0]": "01",
+    "tests/q12116/test_carry167_whole_metadata.py::test_fixture_rejects_foreign_or_unbounded_population[overrides1]": "01",
+    "tests/q12116/test_carry167_whole_metadata.py::test_fixture_rejects_foreign_or_unbounded_population[overrides2]": "01",
+    "tests/q12116/test_carry167_whole_metadata.py::test_fixture_rejects_foreign_or_unbounded_population[overrides3]": "01",
+    "tests/q12116/test_carry167_whole_metadata.py::test_fixture_rejects_foreign_or_unbounded_population[overrides4]": "01",
+    "tests/q12116/test_carry167_whole_metadata.py::test_fixture_rejects_foreign_or_unbounded_population[overrides5]": "01",
+    "tests/q12116/test_carry167_whole_metadata.py::test_fixture_rejects_foreign_or_unbounded_population[overrides6]": "01",
+    "tests/q12116/test_carry167_whole_metadata.py::test_fixture_rejects_foreign_or_unbounded_population[overrides7]": "01",
+    "tests/q12116/test_carry167_whole_metadata.py::test_live_authored_stages_publish_original_tap_tables_without_fit": "03",
+    "tests/q12116/test_carry167_whole_metadata.py::test_nested_metadata_column_not_raw_codec_node_count": "02",
+    "tests/q12116/test_carry167_whole_metadata.py::test_open_or_missing_evidence_remains_unavailable_not_zero[False-False]": "01",
+    "tests/q12116/test_carry167_whole_metadata.py::test_open_or_missing_evidence_remains_unavailable_not_zero[False-True]": "01",
+    "tests/q12116/test_carry167_whole_metadata.py::test_open_or_missing_evidence_remains_unavailable_not_zero[True-True]": "01",
+    "tests/q12116/test_carry167_whole_metadata.py::test_original_sink_archive_exhaustively_retains_small_whole_work[False]": "01",
+    "tests/q12116/test_carry167_whole_metadata.py::test_original_sink_archive_exhaustively_retains_small_whole_work[True]": "01",
+    "tests/q12116/test_carry167_whole_metadata.py::test_profile_denial_matches_registered_predicate": "04",
+    "tests/q12116/test_carry167_whole_metadata.py::test_profile_fast_path_skips_unrelated_frame_fields": "04",
+    "tests/q12116/test_carry167_whole_metadata.py::test_require_complete_does_not_turn_unavailable_prefix_into_success": "01",
+    "tests/q12116/test_carry167_whole_metadata.py::test_sparse_expected_digest_does_not_accept_lost_or_changed_data[field]": "03",
+    "tests/q12116/test_carry167_whole_metadata.py::test_sparse_expected_digest_does_not_accept_lost_or_changed_data[row]": "03",
+    "tests/q12116/test_carry167_whole_metadata.py::test_sparse_expected_digest_does_not_accept_lost_or_changed_data[value]": "03",
+    "tests/q12116/test_carry167_whole_metadata.py::test_typed_shape_keeps_aliases_disjoint_units_and_exact_census[0-0-1-0]": "01",
+    "tests/q12116/test_carry167_whole_metadata.py::test_typed_shape_keeps_aliases_disjoint_units_and_exact_census[2-1-1-4]": "01",
+    "tests/q12116/test_carry167_whole_metadata.py::test_typed_shape_keeps_aliases_disjoint_units_and_exact_census[4-2-3-2]": "01"
+  },
+  "status": "PARTIAL_CLOSED_WORK_PASS_PUBLIC_AND_UNAVAILABLE_HELD",
+  "uncertified_public_prefixes": {
+    "03": {
+      "commit_present": false,
+      "complete": false,
+      "expected": {
+        "bytes": 23875,
+        "path": ".maturin/q121-16-7/attempt-001/carry-whole-metadata-03/inspection/open-public-history-expected.json",
+        "sha256": "3d17158c3439b7eddc63cb582e590dc0eff2d2a66af915eaeaeb7d61c59877d6"
+      },
+      "last_kind": "table_chunk",
+      "last_ordinal": 88,
+      "last_table": "meta_origins",
+      "records": 89
+    },
+    "04": {
+      "commit_present": false,
+      "complete": false,
+      "expected": {
+        "bytes": 23875,
+        "path": ".maturin/q121-16-7/attempt-001/carry-whole-metadata-04/inspection/open-public-history-expected.json",
+        "sha256": "3d17158c3439b7eddc63cb582e590dc0eff2d2a66af915eaeaeb7d61c59877d6"
+      },
+      "last_kind": "table_chunk",
+      "last_ordinal": 146,
+      "last_table": "research_manifests",
+      "records": 147
+    }
+  }
+}
