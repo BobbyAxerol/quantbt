@@ -49965,6 +49965,30 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Finite cache cleanup result /2026-11-16UTC:**
+[report](../docs/upgrades/q121-16/CARRY_QUEUE_CACHE_CLEANUP_REPORT.md)/
+[index](../docs/upgrades/q121-16/carry_queue_cache_cleanup_result.json):51exact
+reproducible roots/3383paths/3308inodes removed,171659264Blast-link allocation;
+observedfree+175435776B.12unproved bytecode dirs/pip/Docker/artifacts/env/offline
+cache/source/data/evidence kept.32fresh helper nodes, exact reused architecture/
+inventory, host retirement/current114receipt consumer/three scratch cleanupsPASS.
+Protocol-name and nested nonterminal-debit FAILs/preimages/costs retained; no
+financial/core/Rust/accounting change. Charged860.109646466/900s, combinedretained
+28356608/32MiB; finalfree12287045632B/inodes6103643.6GiB+512MiB+5GiBscenario
+still60985344Bshort, not runtime admission. Sidecar maps115/49actual exported
+field producers/types, but full actual-type graph still unproved. FullCarry,
+otherowners/Mode1matched/soak/16.8remain required; no CI/release.
+
+**Finite cache capacity work /2026-11-16UTC:**
+[fresh admission](../docs/upgrades/q121-16/CARRY_QUEUE_CAPACITY_EXECUTION_ADMISSION.md)
+registers exact repo build/fingerprint/pytest/pyc inventory and optional protected/
+owner-qualified pip cache, not blanket cache or Docker cleanup. Source/pure/
+architecture/host inventory precede any deletion; reuse existing repo cleanup
+primitive and preserve current114source receipt. One read-only sidecar maps actual
+public metadata fields/types/coverage, no finance. Fresh05:00:13--06:30:13UTC,
+900commandseconds/RSS512MiB/retained32MiB/scratch64MiB, source code frozen outside
+new test-side helper. No study/native/build/CI/release grant; all parent scope stays.
+
 **Capacity follow-up, read-only /2026-11-16UTC:**
 [inventory](../docs/upgrades/q121-16/CARRY_CAPACITY_READ_ONLY_INVENTORY.md)
 records explicit build/fingerprint/pyc/pip candidate sizes, not proved reclaim.
