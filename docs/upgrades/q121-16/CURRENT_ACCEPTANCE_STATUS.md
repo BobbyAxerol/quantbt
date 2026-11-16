@@ -21,6 +21,16 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 ## Q121-16.7 Current Source Progress
 
 **Current snapshot, 16 November 2026:**
+[matched consumer/comparator preparation](MODE1_MATCHED_CONSUMER_AND_COMPARATOR_REPORT.md)
+qualifies WTbbe6e13opt-in six-counter/status-aware reduction with121fresh source
+nodes/architecture/hostcleanupPASS; historical reducer/default/statistics stay.
+ENTRY has492exact core-member sources plus correct e54native RECORD/producer
+binding, not a restored/installed runtime. B0 retains command/fill metadata but
+full starts/scoring authority is unqualified.0new timing/account/optimizer/native
+calls; actual comparator probes and matched admission still required. Sidecar
+export cap was not independently metered; no whole-resource certificate.
+
+Previous actual graph checkpoint:
 [actual paged graph cold recovery](MODE1_ACTUAL_GRAPH_COLD_RECOVERY_REPORT.md)
 qualifies the full actual public graph,20original trial rows/four candidates and
 independent expected61source tasks:61matched/0missing/0unexpected. Actual61native

@@ -38,6 +38,23 @@
       "mode1_regression_closed": false,
       "whole_phase_qualified": false,
       "older_entries_are_historical_scope_snapshots": true,
+      "mode1_matched_preparation": {
+        "report": "docs/upgrades/q121-16/MODE1_MATCHED_CONSUMER_AND_COMPARATOR_REPORT.md",
+        "index": "docs/upgrades/q121-16/mode1_matched_preparation_result.json",
+        "source_worktree_commit": "bbe6e13",
+        "fresh_source_nodes": 121,
+        "architecture_and_host_cleanup": "PASS",
+        "entry_core_content_recoverable_members": 492,
+        "entry_native_historical_binding": "PASS",
+        "entry_native_runtime_capability": "NOT_PROBED",
+        "b0_full_work_authority_qualified": false,
+        "new_financial_calls": 0,
+        "new_timing_samples": 0,
+        "new_matched_runtime_admitted": false,
+        "sidecar_export_cap_independently_metered": false,
+        "matched_performance_qualified": false,
+        "canonical_integration": false
+      },
       "mode1_actual_paged_graph_cold_recovery": {
         "report": "docs/upgrades/q121-16/MODE1_ACTUAL_GRAPH_COLD_RECOVERY_REPORT.md",
         "index": "docs/upgrades/q121-16/mode1_actual_graph_cold_recovery_result.json",

@@ -49965,6 +49965,35 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Matched consumer/comparator source result / 2026-11-16 UTC:**
+[report](../docs/upgrades/q121-16/MODE1_MATCHED_CONSUMER_AND_COMPARATOR_REPORT.md),
+[index](../docs/upgrades/q121-16/mode1_matched_preparation_result.json).
+WTbbe6e13adds explicit measurement-aware Mode1 reducer;121fresh source tests/
+architecturePASS. Original reducer/default/statistics unchanged; six counter
+status/coverage, independent evidence, sample/source/producer/fixture identity
+required; known differences HOLD even alongside missing data. N/A/null never0.
+ENTRY492core member contents exact (487Git7ce836b+five original metadata copies),
+correct e54native RECORD/build bindingPASS; no installed/capability inference.
+ExactB0metadata method2authored outputs+1error controlPASS; starts/scoring
+authority remains unqualified.0accounts/optimizer/JIT/native/stage/build/timing.
+Hostcleanup176PIDs/18,222protected/all7,977Carry pins;4,026files/no links/1,573dirs
+removed; scratch0, observedfree+23,277,568B/final9,078,648,832B/5,936,335inodes,
+proof182,747,136B/WT257,257,472B. Charged139.969816/600s incl120s conservative
+auxiliary/sidecar allowance, same21:10UTCstop. Sidecar export cap not separately
+metered, not whole-resourcePASS; lookupFAIL kept. Fresh exact comparator probes/
+new matched admission and all worker/Carry/other-owner/soak/16.8remain required.
+No canonical integration/CI/release, historical receipt rewrite or scope reduction.
+
+**Prospective matched preparation / 2026-11-16 UTC:**
+[source-only admission](../docs/upgrades/q121-16/MODE1_MATCHED_PREPARATION_ADMISSION.md)
+reconciles frozen B0/ENTRY/current identities and actual-work support, and
+prepares only necessary cold/capture helpers. Disjoint bounded agent audits
+B0/ENTRY native capability; no invented counters or source-weight substitution.
+Separate21:10UTCstop/600source seconds/RSS512MiB/32MiBretained+scratch.0accounts,
+optimizer/native/stage/build/JIT/benchmark/network/CI/release/Carry restart.
+Future runtime requires its own entry; original statistical gates and all
+remaining16.7/16.8obligations remain unchanged.
+
 **Actual paged graph/independent roster cold recovery / 2026-11-16 UTC:**
 [report](../docs/upgrades/q121-16/MODE1_ACTUAL_GRAPH_COLD_RECOVERY_REPORT.md),
 [index](../docs/upgrades/q121-16/mode1_actual_graph_cold_recovery_result.json),
