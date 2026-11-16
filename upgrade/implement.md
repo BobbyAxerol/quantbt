@@ -49965,6 +49965,23 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Numba capture/identity/ledger source /2026-11-16UTC:**
+[report](../docs/upgrades/q121-16/NUMBA_CAPTURE_LEDGER_SOURCE_REPORT.md)/
+[index](../docs/upgrades/q121-16/numba_capture_ledger_source_result.json),
+WTcommit7ee8cc5: opt-in collector,23-field streaming identity, once-only backend
+join and independent source ledger. Raw prefixes/original errors/returns retained;
+new ledger explicitly maps executable-only steps, excludes opening, no fake FFI
+or mixed-route equivalence.761PASS+595continuation+3integration=1359currentunique;
+old497rerun once for shared capture regression, not added twice. Collection/
+boundary/prelaunch/reporterFAILs and costs kept, architecture/hostcustodyPASS.
+220.333520s+10sfinalbooking/600s, original12:28stop; peakRSS124628992B. Prospective
+proof48MiB/sourcepeak192MiB, inclusiveWT128MiB/output/Carry caps unchanged.
+Host166PIDs/9185pins, no scratch/deletion; free10434166784B/inodes6004352,
+WT111542272B includes proof37453824B.7977Carry pins/seal/wheel unchanged;
+samePIDs live,17/28origins through2023May. Noaccount/native/JIT/build/CI/release.
+Source only: compiled parity/disabled cost, actual Mode1 census/profile,
+remaining owners/matched/reset/cancel/soak and16.8remain mandatory.
+
 **Mode1driver/Numba raw source /2026-11-16UTC:**
 [report](../docs/upgrades/q121-16/MODE1_DRIVER_NUMBA_SOURCE_REPORT.md)/
 [index](../docs/upgrades/q121-16/mode1_driver_numba_source_result.json):
