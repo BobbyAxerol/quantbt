@@ -49965,6 +49965,41 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Bulk-witness recovery prospective /2026-11-16UTC:**
+[admission](../docs/upgrades/q121-16/CARRY_BULK_WITNESS_ADMISSION.md)
+registers source/negative/architecture/IO/failure/ownership gates before the
+2,415remaining old packet measurements,54immutable request groups,12complete
+accounts reused. Same full fields/math/refs/digests,0newaccount/search/native
+execution or historyreview rights. Forecast2.1h with50%headroom, not ETA;
+new<=4hwall/hardstop04:10UTC/10,800scommands/600sworker/RSS512MiB,3GiBencoded/
+40GiBsequentialrawdebit,retained64MiB/scratch32MiB/disk5GiB+96MiB. Full queue
+not yet executed; pending/suffix/deployment and other16.7/16.8remain separate.
+
+**Complete-witness probe result /2026-11-16UTC:**
+[report](../docs/upgrades/q121-16/CARRY_WITNESS_PROBE_REPORT.md),
+[index](../docs/upgrades/q121-16/carry_witness_probe_result.json).
+WT603163c/37source nodes/four roster controls/architecturePASS; ten original
+packets1--8/76/81complete native-history/score/request/economics/input/ref/digest
+joinsPASS,0/75reused without payload reread. Runtime28.445451763s/RSS240,750,592B;
+272native files6,677,823B+10supplements1,601,058B,rawdebit145,941,835B;
+NO_VARIANCE keeps nullSharpe. Full compact readback joins12of2,125refs and
+12of2,427jobs;2,415jobs/2,113refs remain, no reviewrights/history/model import.
+Queueforecast2,656,592,162encoded/36,162,542,049sequentialrawB,2.1hours with50%
+headroom is not ETA/admission. Host182PIDs/19,741protected/all7,977pinsPASS,
+scratch0/deletions0/free delta0,new1,708,032B/32MiB,free8,943,136,768B/inodes
+5,934,542. No newfinancial/native/search/fit/build. OriginalCarry27/28FAIL,
+pending/suffix/deployment,Mode1/otherowners/soak/16.8and CI/release guard remain.
+
+**Complete-witness probe prospective /2026-11-16UTC:**
+[admission](../docs/upgrades/q121-16/CARRY_WITNESS_PROBE_ADMISSION.md)
+registers unchanged-math/full-field cold verifier, exact immutable request reuse,
+then at most10existing packets(earliest8unverifiedIS+forward+NO_VARIANCE) after
+source/negative/architecture/pin gates. Reuse0/75proofs; no account/search/native
+execution, rawSharpe0imputation or methodology change. First functional probe
+sets measured whole-queue forecast; bulk2427jobs/history/model/suffix remain
+separate. New<=90min/hardstop00:56UTC/600scommands/RSS512MiB/retained32MiB;
+32MiBoriginalencoded/256MiBrawdebit and original packet caps, all priorFAILs kept.
+
 **Independent input/ref result /2026-11-16UTC:**
 [report](../docs/upgrades/q121-16/CARRY_INPUT_REF_RECOVERY_REPORT.md),
 [index](../docs/upgrades/q121-16/carry_input_ref_recovery_result.json).

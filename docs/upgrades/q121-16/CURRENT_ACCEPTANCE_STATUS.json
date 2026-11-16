@@ -6,8 +6,10 @@
     "phase": "Q121-16.7",
     "authoritative_current_snapshot": {
       "as_of": "2026-11-16",
-      "report": "docs/upgrades/q121-16/CARRY_PENDING_RECOVERY_REPORT.md",
-      "index": "docs/upgrades/q121-16/carry_pending_recovery_result.json",
+      "report": "docs/upgrades/q121-16/CARRY_WITNESS_PROBE_REPORT.md",
+      "index": "docs/upgrades/q121-16/carry_witness_probe_result.json",
+      "prior_snapshot_report": "docs/upgrades/q121-16/CARRY_PENDING_RECOVERY_REPORT.md",
+      "prior_snapshot_index": "docs/upgrades/q121-16/carry_pending_recovery_result.json",
       "carry_pending_and_import_rights": {
         "source_worktree_commit": "3dda56a",
         "pending_trial": 112,
@@ -197,6 +199,29 @@
       }
     },
     "phase_16_7_latest_2026_11_16": {
+      "carry_complete_witness_probe": {
+        "report": "docs/upgrades/q121-16/CARRY_WITNESS_PROBE_REPORT.md",
+        "index": "docs/upgrades/q121-16/carry_witness_probe_result.json",
+        "source_worktree_commit": "603163c",
+        "new_complete_old_packet_witnesses": 10,
+        "previous_complete_accounts_reused": 2,
+        "complete_primary_jobs": 12,
+        "complete_distinct_output_refs": 12,
+        "remaining_primary_jobs": 2415,
+        "remaining_distinct_output_refs": 2113,
+        "fresh_source_nodes": 37,
+        "roster_controls": 4,
+        "architecture_readback_host_cleanup": "PASS",
+        "cold_runtime_seconds": 28.44545176299289,
+        "self_peak_rss_bytes": 240750592,
+        "undefined_sharpe_imputed": false,
+        "new_financial_executions": 0,
+        "new_optimizer_proposals": 0,
+        "history_imports": 0,
+        "reviewed_revision_ids": [],
+        "bulk_recovery_qualified": false,
+        "full_wfo_continuation_qualified": false
+      },
       "carry_entry_authority_report": "docs/upgrades/q121-16/CARRY_RUNTIME_AUTHORITY_SOURCE_REPORT.md",
       "carry_entry_authority_index": "docs/upgrades/q121-16/carry_runtime_authority_source_result.json",
       "carry_entry_distinct_nodes": 218,

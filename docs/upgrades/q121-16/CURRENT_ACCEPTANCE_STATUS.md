@@ -21,6 +21,17 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 ## Q121-16.7 Current Source Progress
 
 **Current snapshot, 16 November 2026:**
+[complete Carry witness probe](CARRY_WITNESS_PROBE_REPORT.md) independently
+remeasures ten old packets with exact native history/score/request/input/ref/
+digest joins; accounts0/75reused, no financial rerun.37source tests/four roster
+controls/architecture/full compact readback/hostcustodyPASS.12of2,125refs and
+12of2,427jobs now verified;2,415accounts/2,113refs remain. Runtime28.4455s,
+peak240,750,592B; NO_VARIANCE retains null Sharpe. Host182PIDs/19,741protected/
+7,977pins,scratch0,new1,708,032B/32MiBretained. Bulk queue has a measured2.1hour
+forecast with50%headroom, not an ETA/admission. History/review/model/suffix/
+deployment remainHELD; Carry27/28and other16.7/16.8requirements unchanged.
+
+Previous independent input/ref checkpoint:
 [independent Carry input/ref recovery](CARRY_INPUT_REF_RECOVERY_REPORT.md)
 verifies all2,536bindings/55periods/28prefixes from one original input blob.
 Two complete original MetricObservation/output-ref/digest/candidate witnesses
