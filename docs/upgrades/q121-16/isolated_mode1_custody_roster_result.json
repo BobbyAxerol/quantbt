@@ -1,0 +1,89 @@
+{
+  "canonical_source_integrated": false,
+  "closeout_receipt": {
+    "architecture_log_sha256": "4ad282d45a23c171cf9ae7baebfaa86e70ab5ba4896a484643f27a6edb92c344",
+    "automatic_retry": false,
+    "canonical_runtime_lock_untouched": true,
+    "canonical_seal_sha256": "698aa1e6cee9d92d93f18acb0230999563bba1f17a2f7402ebbf1c82411c58db",
+    "canonical_source_artifact_pins_unchanged": true,
+    "charged_seconds": 219.22215772227028,
+    "error": null,
+    "financial_invocations": 0,
+    "free_bytes": 11344220160,
+    "free_delta_not_attributed_to_cleanup": true,
+    "free_inodes": 6056963,
+    "host_pids_checked": 159,
+    "observed_free_delta_bytes": -1564672,
+    "peak_owned_rss_bytes": 33071104,
+    "prior_charged_seconds": 202.28054712915437,
+    "proof_allocated_bytes": 7053312,
+    "protected_files": 3326,
+    "removed_files": 0,
+    "removed_links": 0,
+    "status": "PASS_COLD_ARCHITECTURE_HOST_AUDIT",
+    "wall_seconds": 16.94161059311591,
+    "worktree_allocated_bytes": 80834560
+  },
+  "current_unique_nodes": 288,
+  "factory_source_hashes": {
+    "benchmarks/native_event/benchmark_phase77_1_public_matrix.py": {
+      "actual": "4a102216489695f8bc7a343737785a3f109cb3ec90b5e63206799143568fcb1e",
+      "expected": "4a102216489695f8bc7a343737785a3f109cb3ec90b5e63206799143568fcb1e"
+    },
+    "tools/q121_runtime/public15_cases.py": {
+      "actual": "212075a1eca08ad59da4c89c483b7d075238c8e9c97bcc57e414feee40c4b287",
+      "expected": "212075a1eca08ad59da4c89c483b7d075238c8e9c97bcc57e414feee40c4b287"
+    }
+  },
+  "financial_invocations": 0,
+  "fresh_nodes": 121,
+  "fresh_receipt": {
+    "cumulative_charged_seconds": 202.28054712915437,
+    "error": null,
+    "financial_invocations": 0,
+    "peak_owned_rss": 89247744,
+    "proof_allocated_bytes": 7036928,
+    "scratch_allocated_bytes": 0,
+    "seconds": 17.47042312915437,
+    "source_pins": 2196,
+    "status": "PASS_SOURCE_COLD_ONLY",
+    "tests_passed": 121,
+    "worktree_allocated_bytes": 80818176
+  },
+  "full_output_graph_qualified": false,
+  "missing": [
+    "reference-aware whole-public/research graph custody",
+    "original native/scalar full outputs and public actual census",
+    "remaining legacy owners",
+    "native parity/lifecycle/reset/cancel/soak",
+    "Mode1 matched regression measurement",
+    "final artifacts/installed consumers"
+  ],
+  "mode1_actual_public_qualified": false,
+  "native_invocations": 0,
+  "receipts": {
+    "mode1-02": {
+      "path": "upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/mode1-02/receipt.json",
+      "sha256": "064018317f79c2700c3d06decb8681fe9bd8366f9cdc82ba9f0bd53b5c9c95c2"
+    },
+    "mode1-custody-roster-01": {
+      "path": "upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/mode1-custody-roster-01/receipt.json",
+      "sha256": "c93ee78f9ee5f6b98bb4e3f7f20974d65a2e645ec5156dc51550a606ca7a3baa"
+    },
+    "mode1-custody-roster-closeout-01": {
+      "path": "upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/mode1-custody-roster-closeout-01/receipt.json",
+      "sha256": "ee9d7cc3713fc43adca561a0dce442e3bd0a919cab86cb0a786648addcfe5783"
+    },
+    "stable-ids-01": {
+      "path": "upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/stable-ids-01/receipt.json",
+      "sha256": "467a346df6a47b678196cb2d799cb043a586c781a733481d1fad5a9b3bd913d4"
+    }
+  },
+  "reuse_old_source_pins_verified": 2193,
+  "reused_nodes": 167,
+  "rust_compiled": false,
+  "schema": "quantbt.q121167.isolated_mode1_custody_roster_result.v1",
+  "status": "SCOPED_COLD_PASS_NATIVE_PUBLIC_PENDING",
+  "worktree": "upgrade/local/q121-16-7-owner-followup",
+  "worktree_commit": "7aef873"
+}

@@ -49965,6 +49965,19 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Isolated Mode1 custody/roster /2026-11-16UTC:**
+[report](../docs/upgrades/q121-16/ISOLATED_MODE1_CUSTODY_ROSTER_REPORT.md)/
+[index](../docs/upgrades/q121-16/isolated_mode1_custody_roster_result.json):
+121fresh cold nodes+167exact unchanged reuse=288currentunique; architecture/
+hostauditPASS,0finance/native/build. WTcommit7aef873 retains original delegates
+before adaptation and derives source-task expectations independently from full
+attempt/candidate tables; neither helper certifies native/public/economics.
+219.222158/300scharged within original09:42stop; peak89247744B. Host159PIDs/
+3326protectedfiles,0scratch/deletions, finalfree11344220160B/inodes6056963;
+WT80834560B includes proof7053312B. Canonical Carry pins/seal/wheel unchanged;
+no runtime-lock/source integration. Whole public graph/original account outputs,
+actual census/remainingowners/native/lifecycle/matched/16.8remain mandatory.
+
 **Isolated owner source result /2026-11-16 08:49UTC:**
 [report](../docs/upgrades/q121-16/ISOLATED_OWNER_SOURCE_REPORT.md)/
 [index](../docs/upgrades/q121-16/isolated_owner_source_result.json):128cold

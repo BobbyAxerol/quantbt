@@ -87,3 +87,31 @@ assertions, validate exact source and the 39-node unaffected Mode1 proof,
 then run architecture and scoped host scratch audit. Rust tests are authored
 but **not compiled/executed**; native/accounting/lifecycle proofs and other
 owner families remain mandatory. No automatic checkout integration.
+
+## Remaining Mode1 Custody And Independent Roster
+
+Continue task1 inside the same isolated worktree and unchanged 09:42 stop,
+300 s cumulative commands / 512 MiB source RSS / 160 MiB whole-peak envelope.
+At the preceding index about149.811 s was charged; book up to15 additional
+delegated read-command seconds before the next cold gate. No new finance,
+native/build/runtime allowance or active-source integration.
+
+Main writes a focused original-return observer for `_Invocation.call`: retain
+each original owner before adaptation, bind its original bridge/task/request,
+delegate exactly once, restore safely, preserve original exceptions, and reject
+foreign/nested ownership. It is not a serializer, account replay, native getter,
+whole-public-graph or economic certificate.
+
+One disjoint delegated author writes a fixed-Mode1 proposal-derived expected
+task roster from the original full trial/candidate tables and four-fold config.
+Distinguish the16attempts from appended post-selection rows and duplicates;
+derive IS/post-selection/forward/deployment expectations independently of native
+outputs. Check against original planner tasks without treating source tasks as
+account starts or requested bars as scored work. Preserve the frozen factory,
+maximum129task slots and explicit noncausal global Mode1 meaning.
+
+Only new source/cold helpers and synthetic tests; author writes at most two
+assigned files and runs no imports/tests/runtime itself. Main runs the new
+roster/ownership negatives after both authors finish, reuses exact unchanged
+prior proofs, then architecture/host audit. Complete public result graph/
+serialization, native actual census and timing are still required, not waived.
