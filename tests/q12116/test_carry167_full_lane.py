@@ -31,14 +31,19 @@ def grant_tree(tmp_path, monkeypatch):
     document.write_text("authored prospective full-queue admission, not permission to execute\n")
     forecast = prepare / "forecast.json"
     save(forecast, dict(scope="authored incomplete metadata fixture"))
-    grant = dict(schema="quantbt.q121167.full_runtime_admission.v1", status="ADMITTED_CURRENT_CARRY_AFTER_ALL_GATES",
+    from .test_carry167_requalification_receipt import receipt_tree
+    proof = receipt_tree(tmp_path, historical_seal_sha256=lane.q.digest(prepare / "seal.json"),
+        historical_result_sha256=lane.q.digest(prepare / "preparation/result.json"))
+    grant = dict(schema="quantbt.q121167.full_runtime_admission.v2", status="ADMITTED_CURRENT_CARRY_AFTER_ALL_GATES",
         deadline=10000, limits=dict(command_seconds=7200, study_seconds=6800, retained_bytes=6 * 1024**3,
             scratch_bytes=512 * 1024**2, global_retained_bytes=8 * 1024**3),
         study_archive_limits=dict(max_bytes=5 * 1024**3, max_object_bytes=192 * 1024**2, max_records=100000, max_accounts=4121),
         run_binding=dict(run_id="authored", python_producer_revision="a" * 64),
         preparation_seal_sha256=lane.q.digest(prepare / "seal.json"),
         preparation_result_sha256=lane.q.digest(prepare / "preparation/result.json"),
-        admission_sha256=lane.q.digest(document), evidence_pins={str(forecast.relative_to(tmp_path)): lane.q.digest(forecast)})
+        admission_sha256=lane.q.digest(document), evidence_pins={str(forecast.relative_to(tmp_path)): lane.q.digest(forecast)},
+        preparation_requalification=proof.reference)
+    monkeypatch.setattr(lane, "source_inventory", lambda _: dict(proof.source))
     monkeypatch.setattr(lane, "verify", lambda c: {})
     return context, grant
 

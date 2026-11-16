@@ -49965,6 +49965,30 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Complete preparation current-reuse result /2026-11-16UTC:**
+[report](../docs/upgrades/q121-16/CARRY_COMPLETE_PREPARATION_REQUALIFICATION_REPORT.md)/
+[index](../docs/upgrades/q121-16/carry_complete_preparation_requalification_result.json):
+251fresh source executions/architecture/actual cold/publisher/current-consumer/
+hostcleanupPASS.114ordered preparations/86request bodies/146objects/28ISpairs,
+original17+93+4lineage preserved;20,569,930unique encoded bytes verified,
+0raw-body redecodes/newpreparations/finance/proposals/native/build.15,721old
+pins/757,850,120Bstreamed with exact reviewed exceptions and function-body-only
+grant integration; unknown drift rejected. Runtime V2requires current receipt
+and publisher custody without weakening current source/owner/resource gates.
+332.487105s recorded commands+cleanup, peak235,483,136B;171hostPIDs/16,540pins,
+only1,768synthetic files/two internal links removed, observedfree+14,221,312B.
+Retained10,665,984B/32MiB, global1,137,012,736B/1.25GiB. HistoricalFAILs kept;
+wholework/public metadata stress and full28x128admission/execution remain open,
+alongside otherowners/Mode1matched/soak/16.8. No wholephase/CI/release PASS.
+
+**Executable complete-preparation reuse /2026-11-16UTC:**
+[prospective source/cold admission](../docs/upgrades/q121-16/CARRY_COMPLETE_PREPARATION_REQUALIFICATION_ADMISSION.md)
+implements114case/86object encoded-proof reuse with exact audited dependency
+exceptions and a separately published current receipt. Runtime V2must require
+that receipt; current source/owner/capacity checks stay strict. No raw-request
+redecode, provider/builder/account execution or full-study grant. Source gates
+precede cold proof; unknown drift stays unqualified, all prior evidence kept.
+
 **Complete preparation dependency audit /2026-11-16UTC:**
 [fresh read-only admission](../docs/upgrades/q121-16/CARRY_PREPARATION_DEPENDENCY_AUDIT_ADMISSION.md)
 authenticates historical114case anchors and exact current-source drift before

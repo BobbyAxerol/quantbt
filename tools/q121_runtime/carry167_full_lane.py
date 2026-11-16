@@ -156,9 +156,10 @@ def runtime_grant(context, *, now=None):
     registered(context)
     grant = read(context.preparation_lane / "runtime-admission.json")
     expected = {"schema", "status", "deadline", "limits", "study_archive_limits", "run_binding",
-                "preparation_seal_sha256", "preparation_result_sha256", "admission_sha256", "evidence_pins"}
+                "preparation_seal_sha256", "preparation_result_sha256", "admission_sha256", "evidence_pins",
+                "preparation_requalification"}
     now = time.time() if now is None else now
-    if (type(grant) is not dict or set(grant) != expected or grant["schema"] != "quantbt.q121167.full_runtime_admission.v1"
+    if (type(grant) is not dict or set(grant) != expected or grant["schema"] != "quantbt.q121167.full_runtime_admission.v2"
             or grant["status"] != "ADMITTED_CURRENT_CARRY_AFTER_ALL_GATES"
             or type(grant["deadline"]) not in (int, float) or not math.isfinite(grant["deadline"])
             or not now + 60 < grant["deadline"] <= now + 7 * 86400
@@ -192,7 +193,6 @@ def runtime_grant(context, *, now=None):
                 or not path.is_file() or q.digest(path) != sha):
             raise ValueError("whole-queue forecast evidence drift")
     prepare = Context("prepare", root=context.root)
-    verify(prepare)
     for name in prepare.order:
         row = read(prepare.lane / "commands" / name / "receipt.json")
         if row["status"] != "PASS" or row["source_unchanged"] is not True:
@@ -204,6 +204,10 @@ def runtime_grant(context, *, now=None):
     if (read(prepare.lane / "cleanup/receipt.json")["status"] != "PASS_HOST_VERIFIED_CLEANUP"
             or any(result.get(k) != v or type(result.get(k)) is not type(v) for k, v in expected_result.items())):
         raise ValueError("qualified zero-account preparation and host cleanup required")
+    from .carry167_requalification_receipt import validate_current_preparation
+    validate_current_preparation(context.root, grant["preparation_requalification"],
+        current_source_pins=source_inventory(context), historical_seal_sha256=grant["preparation_seal_sha256"],
+        historical_result_sha256=grant["preparation_result_sha256"])
     return grant
 
 
