@@ -1,5 +1,13 @@
 # Build And Test Cleanup
 
+Latest Q121-16.7[output preparation](upgrades/q121-16/CARRY_OUTPUT_PREPARATION_REQUALIFICATION_REPORT.md):
+143source nodes/architecture/actual114encoded-store+dependency proof/current
+receipt publisher+consumer/hostcleanupPASS,0newpreps/raw-request decodes/finance/
+native/build. Host146PIDs/16216pins,338synthetic files/one internal link removed,
+observedfree+3002368B/final12168966144B/inodes6099834, retained9211904B/32MiB.
+Original requests/evidence/FAILs/source/artifacts/env/cache kept. Receipt is
+current for its source, not fullCarry admission/16.7/16.8qualification.
+
 Latest Q121-16.7[field continuation](upgrades/q121-16/CARRY_FIELD_METADATA_CONTINUATION_REPORT.md):
 224current valid source nodes (200reuse/24fresh), architecture/public+unavailable
 whole archives/exhaustive readbacks/hostcleanupPASS;0finance/native/optimizer/

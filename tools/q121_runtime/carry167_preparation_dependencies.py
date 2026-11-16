@@ -9,12 +9,13 @@ from . import campaign164_store as store
 
 RUNTIME = "tools/q121_runtime/carry167_full_lane.py"
 GRANT_TEST = "tests/q12116/test_carry167_full_lane.py"
+OUTPUT_SOURCE = "tools/q121_runtime/carry167_study_provenance.py"
 REVIEWED = frozenset({
     "src/quantbt/endpoint.py", "src/quantbt/optimization/wfo_work_lineage.py",
     "src/quantbt/optimization/work_capture.py", "src/quantbt/optimization/work_lineage.py",
     "tests/q12116/test_carry167_coordinator.py", GRANT_TEST,
     "tools/q121_runtime/carry167_capacity_lane.py", "tools/q121_runtime/carry167_coordinator.py",
-    "tools/q121_runtime/controller_native/run.py",
+    "tools/q121_runtime/controller_native/run.py", OUTPUT_SOURCE,
 })
 NEW_TOOLS = frozenset("tools/q121_runtime/" + name + ".py" for name in (
     "carry167_complete_preparation", "carry167_preparation_dependencies",
@@ -51,6 +52,30 @@ def body_only_change(before, after, name):
         "integration changed more than the declared function body")
 
 
+def output_partition_only_change(before, after):
+    """Normalize only the reviewed assignment, never the surrounding method."""
+    _need(type(before) is bytes and type(after) is bytes, "exact output source preimage bytes required")
+    trees = [ast.parse(raw) for raw in (before, after)]
+    predicates = (
+        'page_rows = 1 if table == "public_meta_snapshots" else self.page_rows',
+        'page_rows = 1 if table in {"public_meta_snapshots", "public_wfo_metadata", "public_result_metadata"} else self.page_rows',
+    )
+    for tree, expected in zip(trees, predicates, strict=True):
+        classes = [n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == "StudySink"]
+        _need(len(classes) == 1, "one declared top-level StudySink class required")
+        methods = [n for n in classes[0].body if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and n.name == "rows"]
+        _need(len(methods) == 1 and isinstance(methods[0], ast.FunctionDef), "one declared rows method required")
+        assignments = [n for n in ast.walk(methods[0]) if isinstance(n, ast.Assign)
+            and any(isinstance(t, ast.Name) and t.id == "page_rows" for t in n.targets)]
+        _need(len(assignments) == 1, "one declared page_rows assignment required")
+        assignment = assignments[0]
+        _need(ast.dump(assignment, include_attributes=False) == ast.dump(ast.parse(expected).body[0], include_attributes=False),
+            "output partition predicate differs from the exact reviewed change")
+        assignment.value = ast.Constant(value=None)
+    _need(ast.dump(trees[0], include_attributes=False) == ast.dump(trees[1], include_attributes=False),
+        "output source changed beyond the exact partition assignment")
+
+
 class _Reader:
     def __init__(self, root, *, maximum_bytes, deadline):
         self.root, self.maximum_bytes, self.deadline = root, maximum_bytes, deadline
@@ -84,7 +109,7 @@ class _Reader:
 
 def verify_preparation_dependencies(repository, *, historical_seal, reviewed_source,
         current_source_pins, runtime_preimage, grant_test_preimage,
-        maximum_bytes=2 * 1024**3, maximum_seconds=120):
+        output_preimage=None, maximum_bytes=2 * 1024**3, maximum_seconds=120):
     """Caller seals the historical/audit authorities; no builder is imported."""
     root = store.absolute(repository)
     _need(root == root.resolve() and not root.is_symlink(), "canonical repository required")
@@ -114,11 +139,16 @@ def verify_preparation_dependencies(repository, *, historical_seal, reviewed_sou
     if GRANT_TEST in reviewed:
         _need(store.digest(grant_test_preimage) == reviewed[GRANT_TEST]["current_sha256"],
             "grant test preimage differs from the audited version")
+    if OUTPUT_SOURCE in reviewed:
+        _need(type(output_preimage) is bytes and store.digest(output_preimage) == old_source.get(OUTPUT_SOURCE),
+            "output integration preimage differs from the historical authority")
+    else:
+        _need(output_preimage is None, "output preimage requires its exact reviewed source pair")
     started = time.monotonic()
     reader = _Reader(root, maximum_bytes=maximum_bytes, deadline=started + maximum_seconds)
     exceptions = []
     for name, old_sha in old_pins.items():
-        source = name in (RUNTIME, GRANT_TEST)
+        source = name in (RUNTIME, GRANT_TEST, OUTPUT_SOURCE)
         actual, raw = reader.read(name, source=source)
         if name == RUNTIME:
             body_only_change(runtime_preimage, raw, "runtime_grant")
@@ -128,6 +158,10 @@ def verify_preparation_dependencies(repository, *, historical_seal, reviewed_sou
             body_only_change(grant_test_preimage, raw, "grant_tree")
             expected = current_source_pins[name]
             category = "AUTHORED_GRANT_FIXTURE_INTEGRATION_ONLY"
+        elif name == OUTPUT_SOURCE and name in reviewed:
+            output_partition_only_change(output_preimage, raw)
+            expected = reviewed[name]["current_sha256"]
+            category = "EXACT_OUTPUT_PARTITION_ONLY_PREPARATION_EXCEPTION"
         elif name in reviewed:
             expected = reviewed[name]["current_sha256"]
             category = "EXACT_AUDITED_PREPARATION_EXCEPTION"

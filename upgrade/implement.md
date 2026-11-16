@@ -49965,6 +49965,31 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Current114 output-source receipt /2026-11-16UTC:**
+[report](../docs/upgrades/q121-16/CARRY_OUTPUT_PREPARATION_REQUALIFICATION_REPORT.md)/
+[index](../docs/upgrades/q121-16/carry_output_preparation_requalification_result.json):
+143fresh source nodes/architecture/actual encoded-store+dependency proof/new
+publisher/current runtime-V2receipt consumer/hostcleanupPASS. Exact source-pair/
+single-assignment AST exception only; unknown drift rejected.114preparations/
+86request objects/146objects/28ISpairs/original17+93+4lineage preserved,
+20569930unique encodedB verified,15721pins/757854105Bstreamed/11exactexceptions.
+0newpreps/raw-request decodes/finance/proposals/native/build. Host146PIDs/
+16216pins,338synthetic files/one internal link removed, observedfree+3002368B;
+retained9211904B/32MiB, charged354.679739/1200s. Current four-key receipt is
+in index; earlier receipts unchanged. Full queue still NOT_ADMITTED:6GiBscenario
+short179064832B at cleanup, actual field/output/time/resource admission and
+28x128study still required. Otherowners/Mode1matched/soak/16.8remain mandatory.
+
+**Output-only preparation requalification /2026-11-16UTC:**
+[fresh admission](../docs/upgrades/q121-16/CARRY_OUTPUT_PREPARATION_REQUALIFICATION_ADMISSION.md)
+registers exact StudySink.rows hash-pair/predicate-only exception and a new
+current114request receipt, with strict unknown-drift rejection and0raw-request
+redecodes/newpreparations/finance/native/build. Focused affected/new tests and
+actual old encoded-store/current-consumer proof follow seal; unchanged earlier
+reader/runtime tests are not rerun for timestamps. Fresh04:35:37--06:05:37UTC,
+1200commandseconds/RSS512MiB/retained32MiB/scratch64MiB. No financial study grant
+or earlier deadline renewal; fullCarry/otherowners/Mode1/soak/16.8remain open.
+
 **Field metadata storage closure /2026-11-16UTC:**
 [report](../docs/upgrades/q121-16/CARRY_FIELD_METADATA_CONTINUATION_REPORT.md)/
 [index](../docs/upgrades/q121-16/carry_field_metadata_continuation_result.json):

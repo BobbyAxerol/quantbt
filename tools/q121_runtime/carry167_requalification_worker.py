@@ -25,11 +25,12 @@ def cold(context, sealed):
     custody = verify_complete_preparation(context.root, index_path=context.root / lane.INDEX,
         expected_index_sha256=lane.INDEX_SHA)
     original = _json(context.root / ".maturin/q121-16-7/attempt-001/carry-full-preparation-04/seal.json")
-    review, preimages = _json(context.root / lane.AUDIT), _json(context.lane / "preimages.json")
+    preimages = _json(context.lane / "preimages.json")
     dependencies = verify_preparation_dependencies(context.root, historical_seal=original,
-        reviewed_source=review["source_census"], current_source_pins=sealed["preparation_source_pins"],
+        reviewed_source=preimages["reviewed_source"], current_source_pins=sealed["preparation_source_pins"],
         runtime_preimage=preimages["runtime"].encode("utf-8"),
-        grant_test_preimage=preimages["grant_test"].encode("utf-8"))
+        grant_test_preimage=preimages["grant_test"].encode("utf-8"),
+        output_preimage=preimages["output"].encode("utf-8"))
     expected = dict(preparations=114, unique_request_objects=86, is_equal_pairs=28, raw_request_decodes=0)
     if (any(type(custody.get(k)) is not int or custody[k] != v for k, v in expected.items())
             or custody.get("original_lineage") != dict(preparation_02=17, preparation_03=93, current=4)):
