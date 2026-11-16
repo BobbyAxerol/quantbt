@@ -49965,6 +49965,30 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Complete profile/structural capture progress / 2026-11-16 UTC:**
+[report](../docs/upgrades/q121-16/MODE1_PROFILE_AND_STRUCTURAL_CAPTURE_REPORT.md),
+[index](../docs/upgrades/q121-16/mode1_profile_structural_capture_result.json),
+[admission](../docs/upgrades/q121-16/MODE1_COMPLETE_CAPTURE_QUALIFICATION_ADMISSION.md).
+WTc6a66bd qualifies lossless columnar profiles/structural graph pages with159
+current distinct source tests/architecture and full dense authored graph cold
+readback. One separately debited original16-attempt qualification returned but
+whole graph detachment hit131,072physical-node guard; receipt remainsFAIL.
+Independent original profile5,362functions/30phases/32parameter branch events,
+full8,822,133Binputs and61native/60scalar bit-exact comparisons retained.
+Scoped counters61starts/23,076steps/1,543fills/64dispatches; callbackN/A/null.
+No original public graph/independent roster, input mutation proof, actual paged
+run or matched regressionPASS. Two120s source timeFAILs/preimages/fixtures kept;
+current source correction changes storage only, default/accounting/RNG unchanged.
+Hostcleanup182PIDs/16,714protected files/all7,977Carry pins,2,877files/four links/
+725dirs removed after failed-fixture lossless readback. Observedfree+29,782,016B,
+final9,102,323,712B/5,938,056inodes; scratch0/proof152,178,688B/WT226,668,544B.
+Charged613.306509/1,200s incl70s conservative auxiliary; source572.162825/600s,
+same20:04:51UTCstop. [Disjoint owner audit](../docs/upgrades/q121-16/REMAINING_OWNER_SOAK_WITNESS_AUDIT.md)
+is inventory, not new execution authority. Carry27/28terminalFAIL unchanged;
+full public/matched/Carry/other-owner/reset/cancel/soak/16.8remain required.
+No canonical integration/build/CI/release, additional finance after captureFAIL,
+historical dedup repeat or goal-scope reduction.
+
 **Original Mode1 runtime/cold work / 2026-11-16 UTC:**
 [report](../docs/upgrades/q121-16/MODE1_ORIGINAL_RUNTIME_REPORT.md),
 [index](../docs/upgrades/q121-16/mode1_original_runtime_result.json),

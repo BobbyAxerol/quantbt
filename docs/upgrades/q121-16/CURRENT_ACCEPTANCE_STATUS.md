@@ -21,6 +21,20 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 ## Q121-16.7 Current Source Progress
 
 **Current snapshot, 16 November 2026:**
+[complete profile/structural capture](MODE1_PROFILE_AND_STRUCTURAL_CAPTURE_REPORT.md)
+now retains the independent original5,362-function/30-phase profile, full input
+bytes and61native/60scalar cross-invocation bit-exact comparisons. One separately
+registered16-attempt qualification returned but graph detachment exceeded the
+131,072physical-node codec guard; receipt stays FAIL_RETAINED, no original public
+graph/independent roster. WTc6a66bdadds explicit structural pagination and complete
+columnar profiles;159current source tests/architecture/authored dense-graph cold
+readback/hostcleanupPASS, not an actual paged-public or matched-latency PASS.
+Cleanup182PIDs/16,714protected files/all7,977Carry pins; scratch0, observedfree
++29,782,016B. No canonical financial integration or additional finance after that
+failure. Full public/matched/Carry/remaining-owner/16.8obligations remain open.
+The [owner/soak audit](REMAINING_OWNER_SOAK_WITNESS_AUDIT.md) is inventory only.
+
+Previous actual-call checkpoint, not the latest profile scope:
 [actual Mode1 diagnostic](MODE1_ORIGINAL_RUNTIME_REPORT.md) ran the original
 16-attempt/four-fold fixture once. Public execution returned; raw public graph
 then exceeded its 2 MiB monolithic value budget, so the whole receipt stays
