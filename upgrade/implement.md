@@ -49965,6 +49965,22 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Mode1driver/Numba raw source /2026-11-16UTC:**
+[report](../docs/upgrades/q121-16/MODE1_DRIVER_NUMBA_SOURCE_REPORT.md)/
+[index](../docs/upgrades/q121-16/mode1_driver_numba_source_result.json):
+WTcommit48f52e7 adds original-public/scalar custody and raw24uint64 units probes;
+actual source AST/eighteen hooksites/twelve originaleconomicreturns checked,
+not JIT/kernel/public qualification. Sharedmatrix492PASS/1testcheckerFAIL retained;
+test-only successor5PASS+492exactreuse=497currentunique. Noaccount/native/JIT/build;
+architecture/hostauditPASS. Collector/digest/backend/ledger and scored calendar
+ratification still missing; scored_bars null, not guessed from input length.
+160.031497/600s+1sindexbooking; original11:22stop, peak152719360B. Prospective
+proof24MiB/sourcepeak168MiB justified by494node forecast, no output/Carry capchange.
+Host158PIDs/5051pins, no scratch/deletion, WT89669632B includes proof15724544B;
+finalfree10881781760B/inodes6031370. Canonical Carry source/seal/wheel unchanged;
+samePIDs live at10:26UTC,13originreceipts through2023January, fourteenth running.
+Remainingactual/public/native/owner/matched/lifecycle/16.8gates still mandatory.
+
 **Mode1 graph source /2026-11-16UTC:**
 [report](../docs/upgrades/q121-16/MODE1_GRAPH_SOURCE_REPORT.md)/
 [index](../docs/upgrades/q121-16/mode1_graph_source_result.json):61fresh cold
