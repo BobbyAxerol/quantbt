@@ -49965,6 +49965,18 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Full Carry prospective runtime /2026-11-16UTC:**
+[admission](../docs/upgrades/q121-16/CARRY_FULL_RUNTIME_ADMISSION.md) freezes the
+unchanged28monthly/730D/128attempts=3584proposals/<=4121windows and current1913
+wheel after114preparation/dense254fill/metadata/type evidence. Explicit separate
+full-archive readback corrects preliminary~17h to18.908802hplanning incl30%headroom;
+not ETA/staticbound. Fresh07:31UTC--17November07:31UTC,20hstudy/22hcommands,
+6GiBphysicalretained/128MiBscratch/8GiBglobal/RSS2GiB/oneworker+numericthread,
+5GiBpluswholepeak reserve. Source/grant preflight<=300commandseconds before
+stage/surface and exactly one study; every gate before finance, no retry/build/
+network/accounting/method change. Adverse metadata scenario still can exceedcap;
+all overflow/failures kept. Otherowners/Mode1matched/soak/16.8stay mandatory.
+
 **Dense pair qualification /2026-11-16UTC:**
 [report](../docs/upgrades/q121-16/CARRY_DENSE_ROLE_REPORT.md)/
 [index](../docs/upgrades/q121-16/carry_dense_role_result.json):two new accounts,
