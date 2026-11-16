@@ -21,6 +21,17 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 ## Q121-16.7 Current Source Progress
 
 **Current snapshot, 16 November 2026:**
+[Carry native/measurement map](CARRY_NATIVE_WITNESS_MAPPING_REPORT.md) now
+joins all2,536intents/2,535complete declarations and independently reads back
+20map pages. Deterministic retained accounts0/75pass complete capture, score
+identity/fresh MET, physical/fill and window/request joins;135source nodes+
+sixinteger-grid controls/architecturePASS. No account/search rerun. Three
+harness FAILs retained; last recovery reuses saved sidecar. Native-to-daily/
+input/economics/whole-observation/import rights stillHELD, not2,125verified refs.
+Host176PIDs/19,278protected/all7,977pinsPASS; scratch0,11,067,392B/16MiBretained.
+Carry27/28and other16.7/16.8obligations remain open. No whole-studyPASS.
+
+Previous pending/import checkpoint:
 [pending Carry/import rights](CARRY_PENDING_RECOVERY_REPORT.md) now binds
 trial112/account2535/window2536 to captured51/0.0params and exact730Dclocks.
 All53small objects cold-reencode to original bytes. Restored112observations plus

@@ -49965,6 +49965,35 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Native/measurement mapping result /2026-11-16UTC:**
+[report](../docs/upgrades/q121-16/CARRY_NATIVE_WITNESS_MAPPING_REPORT.md),
+[index](../docs/upgrades/q121-16/carry_native_witness_mapping_result.json).
+All2,536account intents/55requests/2,535native+supplement declarations mapped;
+20full pages read back,2,065IS/471forward,pending2535completionUNKNOWN.
+WTb10f983/135final source nodes/6integer-grid controls/architecturePASS;
+original7,977pins unchanged. Deterministic existing accounts0and75complete
+capture/score identity/freshMET/physical/fill/window/request joinsPASS,0finance/
+optimizer/native/model execution. Three harnessFAILs kept; account0coldsidecar
+reuse avoids another original read after grid-check correction. No live-result
+type-gate bypass or serialized verification promotion. Verified import witnesses0;
+native-to-daily/input/economics/whole-observation/clock rights stillHELD.
+Host176PIDs/19,278protected/7,977originalpinsPASS,scratch0,retained11,067,392B/
+16MiB,finalfree8,992,890,880B/inodes5,935,101;0deletions/free delta-294,912B.
+FullCarry27/28FAIL remains; next full-witness admission must use actual request/
+manifest roster and compact receipts, not duplicate full sidecars per account.
+Other16.7/16.8requirements, all prior FAILs and benchmarks unchanged; no CI/release.
+
+**Native/measurement witness prospective mapping /2026-11-16UTC:**
+[admission](../docs/upgrades/q121-16/CARRY_NATIVE_WITNESS_MAPPING_ADMISSION.md)
+registers indexed account/request/native/supplement map for2,536intents, then
+at most TWO existing-packet cold pilots (earliestIS/forward, not return-chosen)
+after source/manifest/IO admission gates. Use existing score identity/MET math;
+copied labels/outputrefs/serialized verification do not grant import authority.
+New22:00:54--23:00:54UTC/600scommands/RSS512MiB/retained16MiB, host/streamed-pin
+cleanup; sourceagent disjoint/no data. Bulk2,125-ref native validation/history
+import/new fits/suffix/deployment still require measured next admission.
+No account/optimizer rerun, cap/default/estimator change, CI or release.
+
 **Pending/import-rights result /2026-11-16UTC:**
 [report](../docs/upgrades/q121-16/CARRY_PENDING_RECOVERY_REPORT.md),
 [index](../docs/upgrades/q121-16/carry_pending_recovery_result.json),
