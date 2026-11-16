@@ -49965,6 +49965,25 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Carry entry authority result /2026-11-16UTC:**
+[report](../docs/upgrades/q121-16/CARRY_RUNTIME_AUTHORITY_SOURCE_REPORT.md):
+218current distinct nodes(187fresh/31exact verified reuse), architecture/five
+hostcleanupsPASS. Correct Carry verifier/worker admission and opt-in source-only
+timeout preserve default180s and existing guards. Four fixture/clock/forecast/
+clamp FAILs/costs kept;0finance/optimizer/native/build. Static
+[work-shape review](../docs/upgrades/q121-16/CARRY_WORK_SHAPE_REVIEW.md) traces
+conditional4116generations/7705tasks/4121windows, not actual counts or capacity.
+Current114body custody/dependency proof and whole work/public metadata stress
+remain open before long runtime; otherowners/Mode1/soak/16.8stillrequired.
+
+**Carry entry authority source package /2026-11-16UTC:**
+[prospective admission](../docs/upgrades/q121-16/CARRY_RUNTIME_AUTHORITY_SOURCE_ADMISSION.md)
+corrects the coordinator's visual-verifier import and reuses existing Carry
+worker admission, before actual bindings. Source-only300command seconds/30min,
+no finance/build. Independent review also specifies a separate complete114body
+cold custody/current-dependency requalification, not blanket historical source
+waiver, copied objects or optimizer rerun. FullCarry still NOT_ADMITTED.
+
 **Legacy whole-work source result /2026-11-16UTC:**
 [report](../docs/upgrades/q121-16/LEGACY_WHOLE_WORK_JOIN_REPORT.md):552fresh
 source nodes(89new/463affected regression), architecture/two hostcleanupsPASS.

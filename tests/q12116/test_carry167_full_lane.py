@@ -196,7 +196,8 @@ def test_worker_delegates_only_existing_coordinator_and_prepare_has_no_factory_c
 
 def test_resource_failure_happens_before_command_entry(tmp_path, monkeypatch):
     context = lane.Context(root=tmp_path)
-    monkeypatch.setattr(lane, "verify", lambda c: dict(limits=lane.LIMITS, deadline=lane.DEADLINE, prior_command_seconds=0.))
+    monkeypatch.setattr(runner.time, "time", lambda: 1.)
+    monkeypatch.setattr(lane, "verify", lambda c: dict(limits=lane.LIMITS, deadline=1000., prior_command_seconds=0.))
     monkeypatch.setattr(lane, "spent", lambda c: 0)
     def fail(*args, **kwargs): raise ValueError("insufficient capacity")
     monkeypatch.setattr(lane, "resources", fail)

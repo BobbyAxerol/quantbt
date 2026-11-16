@@ -51,6 +51,7 @@ class SourceHarness:
         self.imports, self.loaded = [], []
         self.seal = None
         self.verified = []
+        self.admitted, self.admission_error = [], None
         self.work_capture = self.load("_carry167_authored_work_capture", WORK_CAPTURE)
         self.module = self.load("_carry167_authored_coordinator", SOURCE)
 
@@ -68,8 +69,10 @@ class SourceHarness:
         if level:
             if level == 1 and name == "carry167_study_archive" and tuple(fromlist) == ("Limits",):
                 return NS(Limits=AuthoredLimits)
-            if level == 1 and name == "final166_visual_lane" and tuple(fromlist) == ("verify",):
+            if level == 1 and name == "carry167_full_lane" and tuple(fromlist) == ("verify",):
                 return NS(verify=self.verify)
+            if level == 1 and name == "carry167_full_run" and tuple(fromlist) == ("worker_admission",):
+                return NS(worker_admission=self.admit)
             raise AssertionError("forbidden actual/default relative import: " + name)
         if name == "quantbt.optimization.work_capture":
             assert set(fromlist) <= {"_exception_type", "_safe_note"}
@@ -82,6 +85,12 @@ class SourceHarness:
         self.verified.append(context)
         assert self.seal is not None
         return self.seal
+
+    def admit(self, context, name, sealed):
+        assert name == "study-carry-mode4" and sealed is self.seal
+        self.admitted.append((context, name, sealed))
+        if self.admission_error is not None:
+            raise self.admission_error
 
 
 class AuthoredArtifact:
@@ -718,6 +727,45 @@ def test_default_run_rejects_unadmitted_entries_before_actual_binding_import(h, 
     assert not any(name == "carry167_coordinator_bindings" for name, _, _ in h.source_harness.imports)
     assert h.source_harness.loaded == [WORK_CAPTURE, SOURCE]
     assert not h.counts and not h.output.exists() and not (lane / "study").exists()
+
+
+def admitted_context(h):
+    lane, root = h.tmp_path / "runtime-lane", h.tmp_path / "runtime-root"
+    root.mkdir()
+    (root / ".maturin").mkdir()
+    (lane / "commands/study-carry-mode4").mkdir(parents=True)
+    context = NS(lane=lane, root=root, command=lambda name: ["authored-python", "-m", "source-lane", name])
+    command = context.command("study-carry-mode4")
+    h.write_json(lane / "commands/study-carry-mode4/entry.json",
+        dict(command=command, financial_attempt_slots_debited=4121))
+    h.write_json(root / ".maturin/q121-runtime-owner.lock",
+        dict(pid=h.subject.os.getppid(), phase="Q121-16.7-current-carry", command=command))
+    h.source_harness.seal = dict(current_carry_contract=dict(h.subject.CONTRACT),
+        runtime_admission="ADMITTED_CURRENT_CARRY_AFTER_ALL_GATES", deadline=time() + 3600)
+    return context
+
+
+def test_current_carry_verifier_and_worker_gate_precede_actual_bindings(h):
+    context = admitted_context(h)
+    assert h.subject.require_runtime(context) is h.source_harness.seal
+    assert h.source_harness.verified == [context]
+    assert h.source_harness.admitted == [(context, "study-carry-mode4", h.source_harness.seal)]
+    imports = [name for name, _, _ in h.source_harness.imports]
+    assert imports.index("carry167_full_lane") < imports.index("carry167_full_run")
+    assert "final166_visual_lane" not in imports and "carry167_coordinator_bindings" not in imports
+    assert not h.counts and not h.output.exists()
+
+
+@pytest.mark.parametrize("reason", ["missing predecessor", "capacity exhausted", "timeout exhausted"])
+def test_existing_worker_gate_rejection_stops_before_bindings(h, reason):
+    context = admitted_context(h)
+    error = ValueError(reason)
+    h.source_harness.admission_error = error
+    with pytest.raises(ValueError) as caught:
+        h.subject.run(context)
+    assert caught.value is error and len(h.source_harness.admitted) == 1
+    assert not any(name == "carry167_coordinator_bindings" for name, _, _ in h.source_harness.imports)
+    assert not h.counts and not h.output.exists() and not (context.lane / "study").exists()
 
 
 def test_public_meta_snapshots_have_one_complete_row_per_chunk_not_work_page_size():

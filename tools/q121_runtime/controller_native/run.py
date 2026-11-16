@@ -1,5 +1,6 @@
 """Serial gated commands, durable debit, full logs and first-failure stop."""
 import json
+import math
 import os
 import signal
 import subprocess
@@ -22,12 +23,26 @@ def prerequisites(context, name):
             raise ValueError("unqualified predecessor: " + prior)
 
 
+def command_timeout(context, name, available):
+    """Keep legacy caps; source lanes may explicitly register longer pure gates."""
+    if type(available) not in (int, float) or not math.isfinite(available):
+        raise ValueError("finite command allowance required")
+    if name not in {"pure", "toolchain", "stage", "surface", "architecture"}:
+        return available
+    maximum = 180
+    hook = getattr(context, "source_pure_timeout", None) if name == "pure" else None
+    if hook is not None:
+        if not callable(hook): raise ValueError("explicit source timeout resolver required")
+        maximum = hook()
+        if type(maximum) is not int or not 1 <= maximum <= 600:
+            raise ValueError("source pure timeout must be an exact integer in1..600")
+    return min(available, maximum)
+
+
 def run(name, context=None):
     context = Context() if context is None else context
     prerequisites(context, name)
-    timeout = available_seconds(context)
-    if name in {"pure", "toolchain", "stage", "surface", "architecture"}:
-        timeout = min(timeout, 180)
+    timeout = command_timeout(context, name, available_seconds(context))
     if timeout < 5:
         raise ValueError("insufficient command/exit budget")
     out = context.lane / "commands" / name

@@ -170,7 +170,7 @@ def coordinate(inputs, output, *, ops, run_binding, native_binding, limits, _run
 
 def require_runtime(context):
     """No finance from a source-only/expired/unsealed or already used entry."""
-    from .final166_visual_lane import verify
+    from .carry167_full_lane import verify
     sealed = verify(context)
     name = "study-carry-mode4"
     entry = context.lane / "commands" / name / "entry.json"
@@ -184,6 +184,8 @@ def require_runtime(context):
         and record["financial_attempt_slots_debited"] == 4121
         and owner == dict(pid=os.getppid(), phase="Q121-16.7-current-carry", command=context.command(name)),
         "durable whole-study debit and exact controlling owner required")
+    from .carry167_full_run import worker_admission
+    worker_admission(context, name, sealed)
     return sealed
 
 

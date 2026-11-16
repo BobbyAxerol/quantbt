@@ -20,6 +20,14 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+[Carry entry authority](CARRY_RUNTIME_AUTHORITY_SOURCE_REPORT.md):218current
+nodes(187fresh/31verified reuse), architecture/five hostcleanupsPASS. Correct
+Carry verifier/worker admission and explicit source pure timeout retain defaults
+and guards. Four failures kept,0finance/optimizer/native/build. Separate
+[source work-shape review](CARRY_WORK_SHAPE_REVIEW.md) is conditional, not actual
+capacity/work. Full current preparation closure, work/public metadata stress,
+unchanged Carry study and other16.7/16.8targets remain open.
+
 [Legacy whole-work source](LEGACY_WHOLE_WORK_JOIN_REPORT.md):552fresh source
 nodes(89new/463regression), architecture/two hostcleanupsPASS. Neutral planner
 view, scalar final deployment scope and separate legacy reducer are source

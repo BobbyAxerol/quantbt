@@ -5,6 +5,12 @@
   "completion_current": {
     "phase": "Q121-16.7",
     "phase_16_7_latest_2026_11_16": {
+      "carry_entry_authority_report": "docs/upgrades/q121-16/CARRY_RUNTIME_AUTHORITY_SOURCE_REPORT.md",
+      "carry_entry_authority_index": "docs/upgrades/q121-16/carry_runtime_authority_source_result.json",
+      "carry_entry_distinct_nodes": 218,
+      "carry_entry_fresh_nodes": 187,
+      "carry_entry_verified_reused_nodes": 31,
+      "carry_work_shape_review": "docs/upgrades/q121-16/CARRY_WORK_SHAPE_REVIEW.md",
       "legacy_whole_source_report": "docs/upgrades/q121-16/LEGACY_WHOLE_WORK_JOIN_REPORT.md",
       "legacy_whole_source_index": "docs/upgrades/q121-16/legacy_whole_work_join_result.json",
       "fresh_source_nodes": 552,
