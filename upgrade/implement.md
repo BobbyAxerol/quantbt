@@ -49965,6 +49965,28 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Retained activity census result /2026-11-16UTC:**
+[report](../docs/upgrades/q121-16/CARRY_ACTIVITY_REUSE_REPORT.md)/
+[index](../docs/upgrades/q121-16/carry_activity_reuse_result.json):9fresh nodes/
+architecture/complete28revision cold read/hostcleanupPASS,0finance/fit/native/
+optimizer/build. AllIS730D;2068candidate appearances,460forward-panel labels,
+335VALID/125NO_VARIANCE forwards. Pool58--89is not128attempts or a full ledger.
+MaxIS254fills at3/0.5(origin2023-05-01), forward26at3/0.4; exact units checked,
+all imported revisions remain UNVERIFIED/no fit rights. This exceeds the new
+writer's6--18fill controls and old54fill dual-writer pilot: next register one
+dense score/audit engineering pair, not another optimizer. No grant yet.
+Unused first seal/import-roster preimage/cost kept. Charged228.432241/900s,
+combined4263936B/16MiB, host148PIDs/7111pins, emptyroot/0free delta. Wholequeue/
+fullCarry/otherowners/Mode1matched/soak/16.8remain required; no CI/release.
+
+**Retained activity census admission /2026-11-16UTC:**
+[bounded cold query](../docs/upgrades/q121-16/CARRY_ACTIVITY_REUSE_ADMISSION.md)
+reuses the old28revision/3133548Breader for resource activity/horizon/support
+census only, preserving UNVERIFIED/no-fit rights. Test aggregation and exact
+metric units before one complete cold read; no optimizer/account/provider/
+price/request decode or old financial qualification promoted. Fresh06:25--07:10UTC,
+900commandseconds/RSS512MiB/retained16MiB/scratch64MiB, all parent scope remains.
+
 **Concrete public-type closure /2026-11-16UTC:**
 [report](../docs/upgrades/q121-16/CARRY_ACTUAL_PUBLIC_TYPES_REPORT.md)/
 [index](../docs/upgrades/q121-16/carry_actual_public_types_result.json):42fresh
