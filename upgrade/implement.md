@@ -49965,6 +49965,25 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Mode1 archive/census source /2026-11-16UTC:**
+[report](../docs/upgrades/q121-16/MODE1_ARCHIVE_CENSUS_SOURCE_REPORT.md)/
+[index](../docs/upgrades/q121-16/mode1_archive_census_source_result.json),
+WTcommitfd7580d retains original native/scalar/source/public/research outputs,
+supported original exception chains and independent native-start/progress census.
+ArchiveV2control-plane chunks preserve complete data under unchanged wire caps;
+61/129authored slots encode863324/1816144logicalB as1/2pieces,671/1052Bindexes.
+Monolithiccodec conservative-budgetFAIL retained; not an actual>2MiBwire claim.
+320V1nodes minus28invalidated +44V2=336current scoped;292exactreuse,
+1448current globalcoldnodes after overlaps, not actual financial/native proof.
+Architecture/hostcleanupPASS; setup/fixture/command/transport/cleanupFAILs kept.
+341.382081s+10sfinalbooking/600s, original12:52stop; peakRSS131850240B.
+Host176PIDs/10373pins/7977Carry pins unchanged;850syntheticfiles/2internal links
+removed, observedfree+3092480B/final9926840320B/inodes5977038, scratch0.
+WT123691008B includes proof49496064B, combinedproof56MiB/inclusiveWT128MiB.
+SameCarryPIDs live,22/28origins through2023October. Noaccount/native/JIT/build/
+CI/release or canonical source merge. Actual profile/factory/output proof,
+remaining owners/matched/reset/cancel/soak and16.8stay mandatory.
+
 **Numba capture/identity/ledger source /2026-11-16UTC:**
 [report](../docs/upgrades/q121-16/NUMBA_CAPTURE_LEDGER_SOURCE_REPORT.md)/
 [index](../docs/upgrades/q121-16/numba_capture_ledger_source_result.json),
