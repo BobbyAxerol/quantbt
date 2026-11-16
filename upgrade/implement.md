@@ -49965,6 +49965,20 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Full Carry launched /2026-11-16UTC:**
+[status](../docs/upgrades/q121-16/CARRY_FULL_RUNTIME_LAUNCH_STATUS.md) joins current
+114receipt/exact1913/seal7977pins/stage/surfacePASS; one detached guarded
+controller444917, no retry. First monthly origin has128attempts/75candidate
+records/16observeroutcomes; nextfold running, not fullstudy/accountcensusPASS.
+All originalsource/native pinned unchanged. Separate160MiBpeak sparse worktree
+holds Mode1consumer39coldPASS(commit303aced),0finance/native/optimizer/build;
+firstcollectionFAIL/preimage and hostempty-scratch152PIDs/144pins kept.
+No active checkout integration. A finite12KiBpost-seal admission-custody delta
+is disclosed for finalfresh global allocation reconciliation, not freezePASS.
+Remainingowners/Mode1public+matched/resetcancelsoak/16.8remain mandatory;
+[read-only soakmap](../docs/upgrades/q121-16/REMAINING_RESET_CANCEL_SOAK_MAP.md)
+is inventory, not new runtime proof. No CI/release or phase-close claim.
+
 **Full Carry prospective runtime /2026-11-16UTC:**
 [admission](../docs/upgrades/q121-16/CARRY_FULL_RUNTIME_ADMISSION.md) freezes the
 unchanged28monthly/730D/128attempts=3584proposals/<=4121windows and current1913
