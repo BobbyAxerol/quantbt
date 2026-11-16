@@ -21,6 +21,18 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 ## Q121-16.7 Current Source Progress
 
 **Current snapshot, 16 November 2026:**
+[payload recovery](CARRY_PREFIX_PAYLOAD_RECOVERY_REPORT.md) decoded all 14,551
+selected objects after a sealed forecast: 2,063 COMPLETE /1,505 PRUNED, exact
+objective checks, all 3,456 returned records joined across 27 complete folds.
+Study27/trial112 is the single intent without terminal outcome. Thirteen complete
+model bundles and27history revision checksums were verified, not just model IDs.
+120current cold nodes/architecture/hostcleanup PASS; no financial rerun, fit or
+optimizer. Native/work/accounting, live hydration, sampler-state reconstruction
+and full WFO continuation remain unqualified. Carry is still27/28, terminal FAIL.
+The [Mode1 wiring audit](MODE1_ACTUAL_DIAGNOSTIC_WIRING_AUDIT.md) is source-only;
+actual original-call profiling and other16.7/16.8requirements remain open.
+
+Previous successful header-only checkpoint:
 [header audit](CARRY_PREFIX_HEADER_AUDIT_REPORT.md) verified all 32,354 original
 record headers and their SHA chain with 29,178,516 B cumulative header input;
 89 current cold nodes, architecture, index readback and host cleanup PASS.

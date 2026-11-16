@@ -1,0 +1,895 @@
+{
+  "cleanup": {
+    "busy": [],
+    "directories_removed": 568,
+    "files_removed": 1277,
+    "free_bytes": 9208164352,
+    "free_inodes": 5942818,
+    "host_pids": 173,
+    "inclusive_worktree_bytes": 164372480,
+    "last_link_file_allocation_removed": 4493312,
+    "links_unlinked": 5,
+    "native_invocations": 0,
+    "observed_free_delta": 6832128,
+    "original_evidence_deleted": false,
+    "original_pins": 7977,
+    "proof_retained_bytes": 89964544,
+    "protected_files": 13617,
+    "source_scratch_bytes": 0,
+    "status": "PASS",
+    "wall_seconds": 5.672773966100067
+  },
+  "coverage": {
+    "nonrepeated_pruned": {
+      "recorded_reason": "ZERO_DAILY_RETURN_VARIANCE",
+      "study": 23,
+      "trial": 97
+    },
+    "per_study": {
+      "0": {
+        "COMPLETE": 75,
+        "PRUNED": 53,
+        "repeated_identical_params": 53,
+        "unique_canonical_terminal_params": 75
+      },
+      "1": {
+        "COMPLETE": 82,
+        "PRUNED": 46,
+        "repeated_identical_params": 46,
+        "unique_canonical_terminal_params": 82
+      },
+      "10": {
+        "COMPLETE": 66,
+        "PRUNED": 62,
+        "repeated_identical_params": 62,
+        "unique_canonical_terminal_params": 66
+      },
+      "11": {
+        "COMPLETE": 58,
+        "PRUNED": 70,
+        "repeated_identical_params": 70,
+        "unique_canonical_terminal_params": 58
+      },
+      "12": {
+        "COMPLETE": 61,
+        "PRUNED": 67,
+        "repeated_identical_params": 67,
+        "unique_canonical_terminal_params": 61
+      },
+      "13": {
+        "COMPLETE": 64,
+        "PRUNED": 64,
+        "repeated_identical_params": 64,
+        "unique_canonical_terminal_params": 64
+      },
+      "14": {
+        "COMPLETE": 71,
+        "PRUNED": 57,
+        "repeated_identical_params": 57,
+        "unique_canonical_terminal_params": 71
+      },
+      "15": {
+        "COMPLETE": 80,
+        "PRUNED": 48,
+        "repeated_identical_params": 48,
+        "unique_canonical_terminal_params": 80
+      },
+      "16": {
+        "COMPLETE": 76,
+        "PRUNED": 52,
+        "repeated_identical_params": 52,
+        "unique_canonical_terminal_params": 76
+      },
+      "17": {
+        "COMPLETE": 78,
+        "PRUNED": 50,
+        "repeated_identical_params": 50,
+        "unique_canonical_terminal_params": 78
+      },
+      "18": {
+        "COMPLETE": 76,
+        "PRUNED": 52,
+        "repeated_identical_params": 52,
+        "unique_canonical_terminal_params": 76
+      },
+      "19": {
+        "COMPLETE": 83,
+        "PRUNED": 45,
+        "repeated_identical_params": 45,
+        "unique_canonical_terminal_params": 83
+      },
+      "2": {
+        "COMPLETE": 76,
+        "PRUNED": 52,
+        "repeated_identical_params": 52,
+        "unique_canonical_terminal_params": 76
+      },
+      "20": {
+        "COMPLETE": 85,
+        "PRUNED": 43,
+        "repeated_identical_params": 43,
+        "unique_canonical_terminal_params": 85
+      },
+      "21": {
+        "COMPLETE": 76,
+        "PRUNED": 52,
+        "repeated_identical_params": 52,
+        "unique_canonical_terminal_params": 76
+      },
+      "22": {
+        "COMPLETE": 72,
+        "PRUNED": 56,
+        "repeated_identical_params": 56,
+        "unique_canonical_terminal_params": 72
+      },
+      "23": {
+        "COMPLETE": 82,
+        "PRUNED": 46,
+        "repeated_identical_params": 45,
+        "unique_canonical_terminal_params": 83
+      },
+      "24": {
+        "COMPLETE": 67,
+        "PRUNED": 61,
+        "repeated_identical_params": 61,
+        "unique_canonical_terminal_params": 67
+      },
+      "25": {
+        "COMPLETE": 74,
+        "PRUNED": 54,
+        "repeated_identical_params": 54,
+        "unique_canonical_terminal_params": 74
+      },
+      "26": {
+        "COMPLETE": 71,
+        "PRUNED": 57,
+        "repeated_identical_params": 57,
+        "unique_canonical_terminal_params": 71
+      },
+      "27": {
+        "COMPLETE": 80,
+        "PRUNED": 32,
+        "repeated_identical_params": 32,
+        "unique_canonical_terminal_params": 80
+      },
+      "3": {
+        "COMPLETE": 84,
+        "PRUNED": 44,
+        "repeated_identical_params": 44,
+        "unique_canonical_terminal_params": 84
+      },
+      "4": {
+        "COMPLETE": 82,
+        "PRUNED": 46,
+        "repeated_identical_params": 46,
+        "unique_canonical_terminal_params": 82
+      },
+      "5": {
+        "COMPLETE": 63,
+        "PRUNED": 65,
+        "repeated_identical_params": 65,
+        "unique_canonical_terminal_params": 63
+      },
+      "6": {
+        "COMPLETE": 89,
+        "PRUNED": 39,
+        "repeated_identical_params": 39,
+        "unique_canonical_terminal_params": 89
+      },
+      "7": {
+        "COMPLETE": 63,
+        "PRUNED": 65,
+        "repeated_identical_params": 65,
+        "unique_canonical_terminal_params": 63
+      },
+      "8": {
+        "COMPLETE": 65,
+        "PRUNED": 63,
+        "repeated_identical_params": 63,
+        "unique_canonical_terminal_params": 65
+      },
+      "9": {
+        "COMPLETE": 64,
+        "PRUNED": 64,
+        "repeated_identical_params": 64,
+        "unique_canonical_terminal_params": 64
+      }
+    },
+    "repeated_identical_terminal_params": {
+      "PRUNED": 1504
+    }
+  },
+  "evidence": {
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-payload-cleanup-01/delete-intent.json": {
+      "bytes": 252,
+      "sha256": "d05eb899096d2a34ddc3a48af0950e92deef37c7c35fedecb99f8d6dd6c932b8"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-payload-cleanup-01/failed-scratch-readback.json": {
+      "bytes": 141,
+      "sha256": "479df5bfd1e47f331b1c42c3c2477cd7cb3536db5af07db578861716fd9e0cd6"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-payload-cleanup-01/failed-source-scratch.tar.gz": {
+      "bytes": 301502,
+      "sha256": "db3fe4ac088bd0f50824e03599d13f40d77e07a06e146e67459c4834f6ca7196"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-payload-cleanup-01/inventory.json": {
+      "bytes": 829527,
+      "sha256": "5a552605fa68ff00493df74d9db7fe72d50b01d85e6c8d6975e40fc9f0a69be5"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-payload-cleanup-01/protected-delta.json": {
+      "bytes": 117000,
+      "sha256": "5f52970c790758390ff38957842c9c30c62939fcf9f17010af847d0e3b84a051"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-payload-cleanup-01/ready-to-delete.json": {
+      "bytes": 627,
+      "sha256": "700fb67da6bf1a4f66bb539f981fb373f110cfacf536b093235f13024ef4907c"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-payload-cleanup-01/receipt.json": {
+      "bytes": 532,
+      "sha256": "a8137eeff479c73ca15c8434b5c3ea1bc593418a84b51e6ed4837280e6a26981"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-payload-closeout-01/admission-preimages/177c7d78e8b2a5828fa75052c540c9c992cf103c93c2b1e49f7b3d59da57241b.md": {
+      "bytes": 7418,
+      "sha256": "177c7d78e8b2a5828fa75052c540c9c992cf103c93c2b1e49f7b3d59da57241b"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-payload-closeout-01/admission-preimages/4a261be309c4665b0343fd5ec22b8b83c628baa5ef87d00a1d13fff76c472cc5.md": {
+      "bytes": 6090,
+      "sha256": "4a261be309c4665b0343fd5ec22b8b83c628baa5ef87d00a1d13fff76c472cc5"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-payload-closeout-01/admission-preimages/9a52e8fd0e483dcc8990623671c7f3fa988fd2b65c185780507a6a6133ac0bb2.md": {
+      "bytes": 5223,
+      "sha256": "9a52e8fd0e483dcc8990623671c7f3fa988fd2b65c185780507a6a6133ac0bb2"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-payload-closeout-01/admission-preimages/a3434b2bd0f4fd708ac1e45ab21e395b24370323da3a22e349306aba0b788049.md": {
+      "bytes": 8637,
+      "sha256": "a3434b2bd0f4fd708ac1e45ab21e395b24370323da3a22e349306aba0b788049"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-payload-closeout-01/admission-preimages/afe94921c062acfe3f9e80a061dfbfc3ae3ce35f78d6192c23187164e7b90d22.md": {
+      "bytes": 7102,
+      "sha256": "afe94921c062acfe3f9e80a061dfbfc3ae3ce35f78d6192c23187164e7b90d22"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-payload-closeout-01/admission-preimages/e8d089327925c69d940f58517aece700a6960980f7472a48b89ce1d4701ef5ec.md": {
+      "bytes": 8149,
+      "sha256": "e8d089327925c69d940f58517aece700a6960980f7472a48b89ce1d4701ef5ec"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-payload-closeout-01/admission-version-reconciliation.json": {
+      "bytes": 1560,
+      "sha256": "46b83cdd44e2b790349d1981f62f39ed3d99dc19760ac9af0ccf85dd21e3d735"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-payload-closeout-01/source-preimage-failed.json": {
+      "bytes": 427,
+      "sha256": "a2257c057825f298962a7526b9db7647014fa9e2d3e3c4d6f24a7dcde403ce7d"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-payload-closeout-01/source-preimage-reconciliation.json": {
+      "bytes": 851,
+      "sha256": "344a2ba1f8e1607449242f86093333a2cabe770a7d9e6538d57ef2776e2742c0"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-payload-closeout-01/source-preimages/270f636bd36ea90bff565b996b7062469522870038ea74875f6bf4f489813ab6.py": {
+      "bytes": 9856,
+      "sha256": "270f636bd36ea90bff565b996b7062469522870038ea74875f6bf4f489813ab6"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-payload-closeout-01/source-preimages/4b15830e731f91f9a9c231b15281815720a541f82ee2e9fd323ba5c070852d1c.py": {
+      "bytes": 9601,
+      "sha256": "4b15830e731f91f9a9c231b15281815720a541f82ee2e9fd323ba5c070852d1c"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-payload-closeout-01/source-preimages/60f1f21b6560a2eca55b7d17a5ec7090b469696cede8b4315e43750d75498b19.py": {
+      "bytes": 9808,
+      "sha256": "60f1f21b6560a2eca55b7d17a5ec7090b469696cede8b4315e43750d75498b19"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-payload-closeout-01/source-preimages/7a8c62207db9714b90e68febe5206a2e32234e2bb0698a110a2666c33966a772.py": {
+      "bytes": 9340,
+      "sha256": "7a8c62207db9714b90e68febe5206a2e32234e2bb0698a110a2666c33966a772"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-payload-runtime-01/entry.json": {
+      "bytes": 1634,
+      "sha256": "fdffa2634e54c3d504d585bea38ecb6902ea2218dd8c8f0f0d4d1bcceb08dc43"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-payload-runtime-01/host-preflight.json": {
+      "bytes": 331,
+      "sha256": "f4012936f9cebf5e3b0e5d1b819e051486d981a1444cd949beaf5f1ede292b16"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-payload-runtime-01/plan-receipt.json": {
+      "bytes": 268,
+      "sha256": "bd7840c9d209fda02c12d704e391267560ca4a06af1119c91064b8ce05567ce8"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-payload-runtime-02/decode-receipt.json": {
+      "bytes": 259,
+      "sha256": "60efe1b03f760525bbfe1f02e30088fd53b38e7fa72b62212e362c72e3510d51"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-payload-runtime-02/decode-summary.json": {
+      "bytes": 6823,
+      "sha256": "bf56d644a10cc0176ff122c82afc9d6027f00eb19b08cd26ddc84b7bae49b9c2"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-payload-runtime-02/entry.json": {
+      "bytes": 1783,
+      "sha256": "9ff3fd5b0544d8e764234ffecb587b835474b80ea82b09e5671a4e7574496225"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-payload-runtime-02/field-inspection.json": {
+      "bytes": 499872,
+      "sha256": "801b3797d83c82914aa41823e6c0d4da93a989cff336e56bba39480168161319"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-payload-runtime-02/field-inventory.json": {
+      "bytes": 7060,
+      "sha256": "bbd48c4f662b13f55316e5473ac1132c4140ef702c736f91e1fcc8abc9a9e9dc"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-payload-runtime-02/inspect_fields.py": {
+      "bytes": 5359,
+      "sha256": "fc0694a21263e9da0baa433e887676b65eb1ed057ec0cc509d6362d2d6f429c2"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-payload-runtime-02/inspection-precompile-failure.json": {
+      "bytes": 211,
+      "sha256": "fda46dd0e05383afe80c5423b51e453518ffcdd94b25e04709dcbfbec9b4a5cd"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-payload-runtime-02/inspection-receipt.json": {
+      "bytes": 196,
+      "sha256": "137a2875b87cc006ad1bf150ade04fe0109ddb4564b1f7b456810479371c1596"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-payload-runtime-02/logical-census.ndjson.gz": {
+      "bytes": 2460386,
+      "sha256": "f4a9da21811e71382abe44f3bc3c69ed7cb372b857314a0f55fd77b3f244ac2a"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-payload-runtime-02/pair_returned.py": {
+      "bytes": 3721,
+      "sha256": "ef61fc222a2bdd0d3ed32118ebf1310e7da9d1e6477b1e9c401a6e70e5d512f2"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-payload-runtime-02/pairing-receipt.json": {
+      "bytes": 196,
+      "sha256": "5303c947557fa47303640e3efc4310a46c549e124f76f0e31844ebec31efc7a0"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-payload-runtime-02/plan-receipt.json": {
+      "bytes": 259,
+      "sha256": "c4ab70e61469de7c651fa03add51f77bc7a9832af33683738a1ef308b4cd98a5"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-payload-runtime-02/plan-summary.json": {
+      "bytes": 1538,
+      "sha256": "5bc06155d0310b75f964b7adadb213dc48b59944d44282f40a1f088a72199fdb"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-payload-runtime-02/readback-receipt.json": {
+      "bytes": 196,
+      "sha256": "1782b8b2dac6dd403f0ba88061bbeea10bbc75559a66ab72a854a47c321443a8"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-payload-runtime-02/readback-result.json": {
+      "bytes": 43218,
+      "sha256": "be76f0e8324d66f5764ad00a655e08f77d91dce1609db775f41cfa48128a130c"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-payload-runtime-02/readback.py": {
+      "bytes": 6724,
+      "sha256": "2fcf98bb5166fe40398bf18c8ddb670d47fb321251e903d0634a47e2f27f53dd"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-payload-runtime-02/recovery_worker.py": {
+      "bytes": 12587,
+      "sha256": "b43477a597a31035aefeb56238f1ebfadeb1fb83b109f47261a33c8d48fe5944"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-payload-runtime-02/returned-pairing.json": {
+      "bytes": 579,
+      "sha256": "5a93939360ddbddd1ea1ef8733cc1bfc3cecb8bb9c82cdbe9be78853c1bb01d3"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-payload-runtime-02/selected-manifest.json.gz": {
+      "bytes": 2668809,
+      "sha256": "02ebfcd7f37027167f41c0991296b078c459e6a025483670ee19f03804d3b429"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-payload-runtime-02/startup.json": {
+      "bytes": 433,
+      "sha256": "332058d3b552670d3528fe2983ee4456ebc1903768ef94ccd1283de9f389700f"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-payload-source-01/commands/pure/test-results.json": {
+      "bytes": 81597,
+      "sha256": "638dbd77d2e935f7594a97c6c5daee3e6f8700b9365c2e7ac7d8ff1ba4ed3352"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-payload-source-01/entry.json": {
+      "bytes": 270942,
+      "sha256": "baca94ecfddfd1295acc555bf9b4b237b1576dba0b6621acd65eda440a0385e6"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-payload-source-01/receipt.json": {
+      "bytes": 258,
+      "sha256": "bbd665537d510d9b8277ccffe15db0abcf62d54b0a03cc8d7efedbe19ecd27c4"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-payload-source-02/entry.json": {
+      "bytes": 292361,
+      "sha256": "2de3e8a15a3efce222734744ac69b3a2ca6b2a93726b8ae284cb72235a91cfb3"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-payload-source-02/receipt.json": {
+      "bytes": 269,
+      "sha256": "c4463761ecdb2a573da5b7bd50991cb7abd74d460af106ec1f18bd07898648cf"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-payload-source-03/architecture/receipt.json": {
+      "bytes": 108,
+      "sha256": "2be0e2411c000685a3698f06e2778b4afcdad3dad4ca433d9d4fa9a88d846341"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-payload-source-03/commands/pure/test-results.json": {
+      "bytes": 27770,
+      "sha256": "4a5cffbb76c40b71a47e4c1e90b6d9f2e6cd30efdca0244fcf2ea0109179a60b"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-payload-source-03/entry.json": {
+      "bytes": 284808,
+      "sha256": "e3e52d9a8680bca2f4fdadd65bd1012f2bb43c498b7fa653653807e7006cb357"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-payload-source-03/receipt.json": {
+      "bytes": 259,
+      "sha256": "284faa9666591e25b12b99caa26cd181550c3b6f66f8212a2caf011baf28904d"
+    }
+  },
+  "metadata_consistency": {
+    "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-payload-runtime-02/metadata-consistency.json",
+    "sha256": "07e68ac623bfc265dd1f73f9b9848ef6362ce4fe5b306ca3bbbe7e83777f9bd1",
+    "status": "PASS_DATA_ONLY"
+  },
+  "history_checkpoints": {
+    "all_content_digests_verified": true,
+    "count": 27,
+    "output_witnesses_independently_qualified": false
+  },
+  "node_roster": {
+    "fresh": [
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_payloads.py::test_selected_prefix_restores_original_chunk_identity_and_exact_immutable_bits",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_payloads.py::test_observed_index_or_original_header_identity_is_not_replaced[index_pin]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_payloads.py::test_observed_index_or_original_header_identity_is_not_replaced[head]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_payloads.py::test_observed_index_or_original_header_identity_is_not_replaced[header_bytes]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_payloads.py::test_observed_index_or_original_header_identity_is_not_replaced[header_symlink]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_payloads.py::test_observed_index_or_original_header_identity_is_not_replaced[parent_symlink]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_payloads.py::test_physical_reads_and_failed_hash_keep_debit_without_fake_completion",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_payloads.py::test_repeated_object_reads_are_not_hidden_by_a_dedup_counter",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_payloads.py::test_original_blob_encoding_or_identity_corruption_never_returns_partial_value[encoded_symlink]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_payloads.py::test_original_blob_encoding_or_identity_corruption_never_returns_partial_value[trailing_gzip]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_payloads.py::test_original_blob_encoding_or_identity_corruption_never_returns_partial_value[truncated_gzip]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_payloads.py::test_original_blob_encoding_or_identity_corruption_never_returns_partial_value[full_object_hash]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_payloads.py::test_original_blob_encoding_or_identity_corruption_never_returns_partial_value[raw_hash]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_payloads.py::test_cumulative_decoded_budget_rejects_before_blob_io",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_payloads.py::test_decoded_chunk_must_match_every_pinned_header_identity[table]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_payloads.py::test_decoded_chunk_must_match_every_pinned_header_identity[chunk_id]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_payloads.py::test_decoded_chunk_must_match_every_pinned_header_identity[rows]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_payloads.py::test_decoded_chunk_must_match_every_pinned_header_identity[logical_digest]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_payloads.py::test_limits_are_strict_integers_with_prospective_caps[input_bytes-True]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_payloads.py::test_limits_are_strict_integers_with_prospective_caps[decoded_bytes-0]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_payloads.py::test_limits_are_strict_integers_with_prospective_caps[object_bytes-17825792]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_payloads.py::test_limits_are_strict_integers_with_prospective_caps[selected-16385]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_payloads.py::test_complete_manifest_forecast_fails_without_any_blob_read",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_payloads.py::test_small_global_input_cap_still_debits_a_small_file_before_next_read",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_payloads.py::test_meter_never_uses_traversal_or_an_untyped_file_descriptor[../outside]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_payloads.py::test_meter_never_uses_traversal_or_an_untyped_file_descriptor[/outside]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_payloads.py::test_meter_never_uses_traversal_or_an_untyped_file_descriptor[.]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_payloads.py::test_meter_never_uses_traversal_or_an_untyped_file_descriptor[..]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_payloads.py::test_meter_never_uses_traversal_or_an_untyped_file_descriptor[1]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_payloads.py::test_failed_read_keeps_exact_already_delivered_bytes",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_payloads.py::test_raw_object_limit_does_not_replace_the_original_logical_codec_budget"
+    ],
+    "reused": [
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_complete_header_prefix_without_any_blob_or_native_path_is_not_checkpoint",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_unfinished_account_is_a_retained_intent_not_a_zero_or_a_native_start",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_changed_record_field_or_hash_chain_is_rejected[ordinal]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_changed_record_field_or_hash_chain_is_rejected[previous]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_changed_record_field_or_hash_chain_is_rejected[schema]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_changed_record_field_or_hash_chain_is_rejected[payload]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_changed_record_field_or_hash_chain_is_rejected[kind]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_changed_record_field_or_hash_chain_is_rejected[boolean_ordinal]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_changed_record_field_or_hash_chain_is_rejected[extra]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_roster_ownership_or_closed_archive_is_not_silently_accepted[missing]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_roster_ownership_or_closed_archive_is_not_silently_accepted[wrong_roster]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_roster_ownership_or_closed_archive_is_not_silently_accepted[symlink]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_roster_ownership_or_closed_archive_is_not_silently_accepted[commit]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_roster_ownership_or_closed_archive_is_not_silently_accepted[manifest]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_declaration_order_and_independent_identity_are_checked[native_before_intent]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_declaration_order_and_independent_identity_are_checked[supplement_before_native]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_declaration_order_and_independent_identity_are_checked[duplicate_binding]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_declaration_order_and_independent_identity_are_checked[duplicate_chunk]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_parse_failure_preserves_delivered_byte_debit_and_validated_prefix",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_byte_and_record_caps_reject_before_out_of_budget_reads",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_failure_sink_or_repeated_scan_cannot_replay_reads",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_shared_object_descriptor_guard_without_opening_payload[shard]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_shared_object_descriptor_guard_without_opening_payload[part_length]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_shared_object_descriptor_guard_without_opening_payload[sha]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_shared_object_descriptor_guard_without_opening_payload[encoding]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_nonfinite_or_nonobject_json_is_not_a_partial_success[{\"x\":NaN}]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_nonfinite_or_nonobject_json_is_not_a_partial_success[{\"x\":Infinity}]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_nonfinite_or_nonobject_json_is_not_a_partial_success[[]]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_nonfinite_or_nonobject_json_is_not_a_partial_success[{]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_header_read_limit_is_a_strict_bounded_integer[True]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_header_read_limit_is_a_strict_bounded_integer[0]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_header_read_limit_is_a_strict_bounded_integer[-1]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_header_read_limit_is_a_strict_bounded_integer[1.5]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_header_read_limit_is_a_strict_bounded_integer[67108865]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_pinned_but_invalid_intent_is_still_rejected[schema]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_pinned_but_invalid_intent_is_still_rejected[binding]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_pinned_but_invalid_intent_is_still_rejected[extra]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_pinned_but_invalid_intent_is_still_rejected[boolean_limit]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_pinned_but_invalid_intent_is_still_rejected[unbounded_limit]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_same_raw_object_cannot_declare_conflicting_encoded_identity",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_native_path_must_be_absolute_without_traversal_even_without_open[../native]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_native_path_must_be_absolute_without_traversal_even_without_open[/a/../native]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_native_path_must_be_absolute_without_traversal_even_without_open[relative/native]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_source_roster_marker_cannot_hide_a_later_record",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_header_mutation_during_read_retains_exact_delivered_debit",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_new_terminal_marker_during_scan_is_not_accepted",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_shared_request_bytes_never_share_accounts_or_policy_decisions",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_native_request_identity_is_not_the_full_byte_identity",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_chunked_bytes_exact_dedup_and_immutable_readback",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_full_chunk_rows_statuses_labels_and_metadata_survive",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_finish_account_retains_all_declared_extras_without_native_duplication",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_native_is_durable_before_supplement_failure_and_no_retry",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_cannot_publish_score_before_native_or_seal_incomplete_account",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_native_packet_cannot_be_substituted_for_second_account",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_finite_limits_fail_closed_and_retain_prefix[max_bytes-1]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_finite_limits_fail_closed_and_retain_prefix[max_object_bytes-1]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_finite_limits_fail_closed_and_retain_prefix[max_records-1]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_finite_limits_fail_closed_and_retain_prefix[max_accounts-1]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_limit_schema_is_strict[0]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_limit_schema_is_strict[-1]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_limit_schema_is_strict[True]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_limit_schema_is_strict[1.5]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_limit_schema_is_strict[1152921504606846976]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_root_is_create_only_and_parent_symlink_rejected",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_corruption_or_orphan_fails_complete_readback[record]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_corruption_or_orphan_fails_complete_readback[manifest]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_corruption_or_orphan_fails_complete_readback[commit]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_corruption_or_orphan_fails_complete_readback[intent]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_corruption_or_orphan_fails_complete_readback[blob]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_corruption_or_orphan_fails_complete_readback[orphan]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_corruption_or_orphan_fails_complete_readback[orphan-blob]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_corruption_or_orphan_fails_complete_readback[native]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_full_account_publisher_uses_one_packet_and_missing_root_is_not_recovery",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_stream_is_explicitly_a_single_record_iterator_not_a_full_result_cache",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_missing_source_ledger_chunks_or_rows_cannot_be_sealed[roster0]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_missing_source_ledger_chunks_or_rows_cannot_be_sealed[roster1]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_missing_source_ledger_chunks_or_rows_cannot_be_sealed[roster2]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_copied_native_packet_cannot_bind_to_different_policy",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_native_budget_checked_before_any_packet_publication",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_finish_account_does_not_touch_score_before_native",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_rehashed_record_cannot_omit_required_payload_fields[binding-object]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_rehashed_record_cannot_omit_required_payload_fields[account_intent-binding]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_rehashed_record_cannot_omit_required_payload_fields[supplement-object]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_rehashed_record_cannot_omit_required_payload_fields[account_intent-native_binding_sha256]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_object_shard_parent_entries_are_fsynced_before_record_publication",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_final_wrapper_metadata_history_and_actual_score_declared_fields",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_boolean_census_cannot_impersonate_zero_count[account_intents]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_boolean_census_cannot_impersonate_zero_count[table_chunks]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_pure_capacity_reservation_precedes_native_and_writes_nothing"
+    ]
+  },
+  "payload_census": {
+    "actual_work_qualified": false,
+    "census_encoded_bytes": 2460386,
+    "census_expanded_bytes": 31383390,
+    "census_expanded_sha256": "3280bb8569608593d40a7a2b552bf1cfa6070e9674cbfcc58a4fe5df940f7719",
+    "census_records": 14523,
+    "checkpoint_qualified": false,
+    "error": null,
+    "financial_qualified": false,
+    "intents_without_terminal": [
+      [
+        27,
+        112
+      ]
+    ],
+    "new_financial_invocations": 0,
+    "objectives_without_terminal": [],
+    "objects": {
+      "checkpoint_qualified": false,
+      "decoded_debit": 157021894,
+      "delivered_raw_bytes": 157007264,
+      "financial_execution": false,
+      "objects_completed": 14551,
+      "original_delivered_bytes": 24781340
+    },
+    "objects_completed": 14551,
+    "optimizer_proposals": 0,
+    "original_input_cumulative_bytes": 47032683,
+    "status": "PAYLOAD_CENSUS_PASS_NOT_CHECKPOINT",
+    "studies": {
+      "0": {
+        "objective_raised": 53,
+        "objective_returned": 75,
+        "proposal_intent": 128,
+        "proposal_terminal": 128,
+        "state:COMPLETE": 75,
+        "state:PRUNED": 53
+      },
+      "1": {
+        "objective_raised": 46,
+        "objective_returned": 82,
+        "proposal_intent": 128,
+        "proposal_terminal": 128,
+        "state:COMPLETE": 82,
+        "state:PRUNED": 46
+      },
+      "10": {
+        "objective_raised": 62,
+        "objective_returned": 66,
+        "proposal_intent": 128,
+        "proposal_terminal": 128,
+        "state:COMPLETE": 66,
+        "state:PRUNED": 62
+      },
+      "11": {
+        "objective_raised": 70,
+        "objective_returned": 58,
+        "proposal_intent": 128,
+        "proposal_terminal": 128,
+        "state:COMPLETE": 58,
+        "state:PRUNED": 70
+      },
+      "12": {
+        "objective_raised": 67,
+        "objective_returned": 61,
+        "proposal_intent": 128,
+        "proposal_terminal": 128,
+        "state:COMPLETE": 61,
+        "state:PRUNED": 67
+      },
+      "13": {
+        "objective_raised": 64,
+        "objective_returned": 64,
+        "proposal_intent": 128,
+        "proposal_terminal": 128,
+        "state:COMPLETE": 64,
+        "state:PRUNED": 64
+      },
+      "14": {
+        "objective_raised": 57,
+        "objective_returned": 71,
+        "proposal_intent": 128,
+        "proposal_terminal": 128,
+        "state:COMPLETE": 71,
+        "state:PRUNED": 57
+      },
+      "15": {
+        "objective_raised": 48,
+        "objective_returned": 80,
+        "proposal_intent": 128,
+        "proposal_terminal": 128,
+        "state:COMPLETE": 80,
+        "state:PRUNED": 48
+      },
+      "16": {
+        "objective_raised": 52,
+        "objective_returned": 76,
+        "proposal_intent": 128,
+        "proposal_terminal": 128,
+        "state:COMPLETE": 76,
+        "state:PRUNED": 52
+      },
+      "17": {
+        "objective_raised": 50,
+        "objective_returned": 78,
+        "proposal_intent": 128,
+        "proposal_terminal": 128,
+        "state:COMPLETE": 78,
+        "state:PRUNED": 50
+      },
+      "18": {
+        "objective_raised": 52,
+        "objective_returned": 76,
+        "proposal_intent": 128,
+        "proposal_terminal": 128,
+        "state:COMPLETE": 76,
+        "state:PRUNED": 52
+      },
+      "19": {
+        "objective_raised": 45,
+        "objective_returned": 83,
+        "proposal_intent": 128,
+        "proposal_terminal": 128,
+        "state:COMPLETE": 83,
+        "state:PRUNED": 45
+      },
+      "2": {
+        "objective_raised": 52,
+        "objective_returned": 76,
+        "proposal_intent": 128,
+        "proposal_terminal": 128,
+        "state:COMPLETE": 76,
+        "state:PRUNED": 52
+      },
+      "20": {
+        "objective_raised": 43,
+        "objective_returned": 85,
+        "proposal_intent": 128,
+        "proposal_terminal": 128,
+        "state:COMPLETE": 85,
+        "state:PRUNED": 43
+      },
+      "21": {
+        "objective_raised": 52,
+        "objective_returned": 76,
+        "proposal_intent": 128,
+        "proposal_terminal": 128,
+        "state:COMPLETE": 76,
+        "state:PRUNED": 52
+      },
+      "22": {
+        "objective_raised": 56,
+        "objective_returned": 72,
+        "proposal_intent": 128,
+        "proposal_terminal": 128,
+        "state:COMPLETE": 72,
+        "state:PRUNED": 56
+      },
+      "23": {
+        "objective_raised": 46,
+        "objective_returned": 82,
+        "proposal_intent": 128,
+        "proposal_terminal": 128,
+        "state:COMPLETE": 82,
+        "state:PRUNED": 46
+      },
+      "24": {
+        "objective_raised": 61,
+        "objective_returned": 67,
+        "proposal_intent": 128,
+        "proposal_terminal": 128,
+        "state:COMPLETE": 67,
+        "state:PRUNED": 61
+      },
+      "25": {
+        "objective_raised": 54,
+        "objective_returned": 74,
+        "proposal_intent": 128,
+        "proposal_terminal": 128,
+        "state:COMPLETE": 74,
+        "state:PRUNED": 54
+      },
+      "26": {
+        "objective_raised": 57,
+        "objective_returned": 71,
+        "proposal_intent": 128,
+        "proposal_terminal": 128,
+        "state:COMPLETE": 71,
+        "state:PRUNED": 57
+      },
+      "27": {
+        "objective_raised": 32,
+        "objective_returned": 80,
+        "proposal_intent": 113,
+        "proposal_terminal": 112,
+        "state:COMPLETE": 80,
+        "state:PRUNED": 32
+      },
+      "3": {
+        "objective_raised": 44,
+        "objective_returned": 84,
+        "proposal_intent": 128,
+        "proposal_terminal": 128,
+        "state:COMPLETE": 84,
+        "state:PRUNED": 44
+      },
+      "4": {
+        "objective_raised": 46,
+        "objective_returned": 82,
+        "proposal_intent": 128,
+        "proposal_terminal": 128,
+        "state:COMPLETE": 82,
+        "state:PRUNED": 46
+      },
+      "5": {
+        "objective_raised": 65,
+        "objective_returned": 63,
+        "proposal_intent": 128,
+        "proposal_terminal": 128,
+        "state:COMPLETE": 63,
+        "state:PRUNED": 65
+      },
+      "6": {
+        "objective_raised": 39,
+        "objective_returned": 89,
+        "proposal_intent": 128,
+        "proposal_terminal": 128,
+        "state:COMPLETE": 89,
+        "state:PRUNED": 39
+      },
+      "7": {
+        "objective_raised": 65,
+        "objective_returned": 63,
+        "proposal_intent": 128,
+        "proposal_terminal": 128,
+        "state:COMPLETE": 63,
+        "state:PRUNED": 65
+      },
+      "8": {
+        "objective_raised": 63,
+        "objective_returned": 65,
+        "proposal_intent": 128,
+        "proposal_terminal": 128,
+        "state:COMPLETE": 65,
+        "state:PRUNED": 63
+      },
+      "9": {
+        "objective_raised": 64,
+        "objective_returned": 64,
+        "proposal_intent": 128,
+        "proposal_terminal": 128,
+        "state:COMPLETE": 64,
+        "state:PRUNED": 64
+      }
+    },
+    "tables": {
+      "binding": 1,
+      "meta_decisions": 27,
+      "meta_models": 13,
+      "meta_origins": 27,
+      "meta_snapshots": 28,
+      "meta_task_revisions": 27,
+      "objective_raised": 1505,
+      "objective_returned": 2063,
+      "proposal_intent": 3569,
+      "proposal_terminal": 3568,
+      "returned_candidates": 240,
+      "returned_selection": 27,
+      "returned_trials": 3456
+    },
+    "terminal_states": {
+      "COMPLETE": 2063,
+      "PRUNED": 1505
+    },
+    "terminals_without_objective": []
+  },
+  "report": "docs/upgrades/q121-16/CARRY_PREFIX_PAYLOAD_RECOVERY_REPORT.md",
+  "resource_accounting": {
+    "all_dependency_io_metered": false,
+    "auxiliary_child_peak_rss": "HISTORICALLY_UNAVAILABLE_NOT_GLOBAL_RSS_CERTIFICATE",
+    "cap_seconds": 900,
+    "conservative_unmetered_source_seal_metadata_seconds": 120,
+    "hard_stop": "2026-11-16T17:30:53Z",
+    "initial_final_booking_seconds": 80,
+    "main_command_sampled_tree_rss_max": 268619776,
+    "recorded_command_seconds": 123.40127734979615,
+    "sidecar_read_seconds": 18,
+    "source_commands_cap_seconds": 600,
+    "syntax_and_preimage_failure_booked_seconds": 2,
+    "total_charged_seconds": 343.40127734979615
+  },
+  "returned_record_pairing": {
+    "checkpoint_qualified": false,
+    "complete_objective_and_params_bit_checks": 1983,
+    "cumulative_expanded_own_output_readback_bytes": 125533560,
+    "execution_denials": [],
+    "financial_qualified": false,
+    "io_denials": [],
+    "native_denials": [],
+    "new_financial_invocations": 0,
+    "original_archive_reads": 0,
+    "pruned_disposition_and_params_checks": 1473,
+    "returned_record_joins": 3456,
+    "source_sha256": "ef61fc222a2bdd0d3ed32118ebf1310e7da9d1e6477b1e9c401a6e70e5d512f2",
+    "status": "PASS_27_RETURNED_FOLDS_NOT_FINAL_ACCOUNT",
+    "wall_seconds": 1.518437028164044
+  },
+  "schema": "quantbt.q121167.prefix_payload_closeout.v1",
+  "scope": {
+    "actual_work_qualified": false,
+    "architecture": "PASS",
+    "current_distinct_cold_nodes": 120,
+    "current_fresh_nodes": 31,
+    "current_reused_nodes": 89,
+    "financial_qualified": false,
+    "full_wfo_resume_qualified": false,
+    "invalidated_prior_payload_passes": 3,
+    "new_builds": 0,
+    "new_financial_invocations": 0,
+    "new_model_fits": 0,
+    "new_optimizer_proposals": 0,
+    "whole_phase_qualified": false
+  },
+  "serialized_models": {
+    "all_content_and_named_model_ids_verified": true,
+    "coefficient_dimensions": [
+      4
+    ],
+    "count": 13,
+    "first_fit": "2023-03-01T00:12:14.603520745+00:00",
+    "last_fit": "2024-03-01T00:12:20.448078576+00:00",
+    "live_hydration_qualified": false,
+    "settings": {
+      "epsilon": 0.1,
+      "lambda_reg": 10.0,
+      "learner_id": "ridge_origin_sum_v1",
+      "min_matured_origins": 12,
+      "ood_policy": "whole_pool_native_fallback_v1",
+      "selection_policy": "signed_min_y_predicted_q_floor_v1",
+      "target_version": "same_origin_signed_relative_decay_v1",
+      "tie_tolerance": 1e-10,
+      "weight_version": "one_origin_sum_nonanchor_1_over_M_v1"
+    }
+  },
+  "source_commit": "03403b306f5ea170ba8a311f0fb34b05b77891a2",
+  "source_scope": "ISOLATED_WORKTREE_NO_CANONICAL_FINANCIAL_SOURCE_CHANGE",
+  "status": "PASS_COLD_DATA_NOT_CHECKPOINT_OR_ACCOUNTING"
+}

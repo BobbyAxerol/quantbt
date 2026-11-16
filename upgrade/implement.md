@@ -49965,6 +49965,40 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Carry proposal/model data recovery / 2026-11-16 UTC:**
+[report](../docs/upgrades/q121-16/CARRY_PREFIX_PAYLOAD_RECOVERY_REPORT.md),
+[index](../docs/upgrades/q121-16/carry_prefix_payload_recovery_result.json),
+[admission](../docs/upgrades/q121-16/CARRY_PREFIX_PAYLOAD_RECOVERY_ADMISSION.md).
+WT `03403b3` adds metered immutable cold recovery only; canonical financial
+source/native/account/method unchanged. 120 current cold nodes (89 unchanged
+dependency-checked +31 fresh), architecture and selected manifest/decode/
+independent readback PASS. 14,551 original objects verified; delivered input
+47,032,683 B, raw157,007,264 B, main decode70.540271s. Exact original states:
+2,063 COMPLETE /1,505 PRUNED, no recorded terminal FAIL. All3,456 returned rows
+from27complete folds join actual trial IDs/params/disposition;1,983 COMPLETE
+returned objectives match terminal values,2,063 original returned objective
+values match terminal bits. Study27 IDs0--111terminal;112intent-only,113--127
+not yet intended. No inference of16remaining financial accounts or actual
+starts from declared2535packets. 1,504 PRUNED repeat identical canonical params;
+one new-param prune has recorded ZERO_DAILY_RETURN_VARIANCE. Completed studies
+58--89canonical-unique params/128attempts, not economic-path uniqueness.
+13complete serialized model bundles plus27history checkpoint digests verified;
+original Ridge V1settings retained, no refit/hydration/Optuna replay. Source
+array mutability bug and read-only fixture failure kept/fixed;3prior PASS
+invalidated, not counted current. Interpreter-preparation/parser/preimage errors
+retained; exact old source/admission preimages match their sealed hashes.
+Host cleanup173PIDs/13,617protected files/all7,977original pins; only1,277
+synthetic files/five links/568dirs removed; failed fixtures losslessly kept.
+Scratch0; observedfree+6,832,128B/final9,208,164,352B; proof89,964,544B/144MiB,
+WT164,372,480B/224MiB before small index/preimages. Charged343.401277/900s;
+same17:30:53UTC stop. Main RSSsampled268,619,776B; auxiliary historical child
+RSSunavailable, not whole-resource PASS. No new finance/native/JIT/fit/build.
+Carry remains27/28/terminal FAIL_RETAINED; native/accounting/work, exact sampler
+state and live WFO hydration/continuation remain unqualified. Mode1original
+caller [wiring audit](../docs/upgrades/q121-16/MODE1_ACTUAL_DIAGNOSTIC_WIRING_AUDIT.md)
+is source-only. Actual Mode1/remaining owners/matched/reset/cancel/soak/16.8
+remain mandatory; no canonical integration/CI/release or scope reduction.
+
 **Carry header-only recovery census / 2026-11-16 UTC:**
 [report](../docs/upgrades/q121-16/CARRY_PREFIX_HEADER_AUDIT_REPORT.md),
 [index](../docs/upgrades/q121-16/carry_prefix_header_audit_result.json),
