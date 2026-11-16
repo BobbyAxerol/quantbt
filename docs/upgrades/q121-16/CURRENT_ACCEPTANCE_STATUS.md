@@ -1,6 +1,6 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
-15 November 2026, UTC. **PARTIAL_ACCEPTANCE / 16.5_SCOPED_COMPLETE / 16.6_SCOPED_COMPLETE / 16.7_AND_16.8_OPEN**.
+16 November 2026, UTC. **PARTIAL_ACCEPTANCE / 16.5_SCOPED_COMPLETE / 16.6_SCOPED_COMPLETE / 16.7_AND_16.8_OPEN**.
 This is the current-status reconciliation under existing Q121-16.5--16.8 and
 N01--N05, not a new phase, execution grant or replacement receipt. The unified
 [plan](../../../upgrade/implement.md#q121-night-package) remains authoritative.
@@ -20,7 +20,22 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
-[Capacity recovery](CARRY_CAPACITY_RECOVERY_REPORT.md):40fresh source/cold nodes/
+[Legacy whole-work source](LEGACY_WHOLE_WORK_JOIN_REPORT.md):552fresh source
+nodes(89new/463regression), architecture/two hostcleanupsPASS. Neutral planner
+view, scalar final deployment scope and separate legacy reducer are source
+qualified; actual public/artifact/whole-study timing remains unqualified.
+0finance/proposals/builds. B0/ENTRYmissing counters and Mode1regression remain.
+
+[Owner-approved exact dedup](CARRY_APPROVED_DEDUP_REPORT.md) is now complete:
+429groups/2611paths,3024433152Blast-link allocation released; bytes/path/SHA
+preserved, readonly/shared inodes explicitly approved. This supersedes the
+historical mutation-HELD checkpoint below, not its retained failure receipts.
+[Metadata completion](CARRY_METADATA_COMPLETION_REPORT.md) separately qualified
+141cold storage/calendar cases, not actual full-study meta fitting or runtime.
+FullCarry remains NOT_ADMITTED pending work/public metadata, preparation source
+custody and whole-queue admission; remaining owners/Mode1/soak/16.8stay required.
+
+Historical [capacity recovery](CARRY_CAPACITY_RECOVERY_REPORT.md):40fresh source/cold nodes/
 architecture/exact429group planPASS; historical mutation HELD by tool policy,
 0historical bytes changed/reclaimed. Separate eight-root Rust cache retirement
 PASS:454,930,432last-link file bytes released, observedfree+455,114,752B,

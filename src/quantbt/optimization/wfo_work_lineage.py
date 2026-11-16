@@ -3,7 +3,7 @@ from contextlib import contextmanager
 import weakref
 
 from .work_capture import current_capture
-from .work_lineage import TaskSpec, batch_scope, owner
+from .work_lineage import TaskSpec, batch_scope, owner, task_scope
 
 
 def generation_cursor(engine):
@@ -41,6 +41,19 @@ def deployment_generation(engine):
     if owner() is not None:
         engine._work_deployment_generation_ids = tuple(dict.fromkeys(
             (*getattr(engine, "_work_deployment_generation_ids", ()), *generation_ids(engine))))
+
+
+@contextmanager
+def scalar_deployment_scope(engine, *, schedule, target_mode, account_policy):
+    """Bind the existing scalar final account without changing its executor."""
+    if owner() is None:
+        yield None
+        return
+    labels = tuple(sorted(dict(schedule=schedule, target_mode=target_mode,
+        fold_account_policy=account_policy).items()))
+    with task_scope("deployment", labels=labels,
+            generation_ids=getattr(engine, "_work_deployment_generation_ids", ())) as task:
+        yield task
 
 
 @contextmanager

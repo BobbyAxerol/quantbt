@@ -253,6 +253,19 @@ class _Capture:
         self._check()
         return None if self._legacy_work is None else self._legacy_work.snapshot()
 
+    def source_plan_snapshot(self):
+        """Detached planner/source facts; no financial binding is synthesized."""
+        self._check()
+        return None if self._lineage is None else self._lineage.plan_snapshot(self.snapshot())
+
+    def legacy_work_ledger_snapshot(self):
+        """Opt-in cold legacy reconciliation, never another execution or getter."""
+        self._check()
+        if self._lineage is None or self._legacy_work is None:
+            return None
+        from .legacy_work_ledger import build_legacy_work_ledger
+        return build_legacy_work_ledger(self.source_plan_snapshot(), self.legacy_snapshot())
+
     def financial_work_ledger_snapshot(self):
         """Cold disjoint work-unit reduction; never executes or reads a native owner."""
         self._check()

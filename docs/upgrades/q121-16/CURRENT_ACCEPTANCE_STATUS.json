@@ -4,6 +4,22 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "phase_16_7_latest_2026_11_16": {
+      "legacy_whole_source_report": "docs/upgrades/q121-16/LEGACY_WHOLE_WORK_JOIN_REPORT.md",
+      "legacy_whole_source_index": "docs/upgrades/q121-16/legacy_whole_work_join_result.json",
+      "fresh_source_nodes": 552,
+      "architecture_and_host_cleanup": "PASS",
+      "public_native_factory_or_timing_qualified": false,
+      "dedup_report": "docs/upgrades/q121-16/CARRY_APPROVED_DEDUP_REPORT.md",
+      "exact_groups_completed": 429,
+      "exact_original_paths_preserved": 2611,
+      "dedup_last_link_allocation_released_bytes": 3024433152,
+      "metadata_report": "docs/upgrades/q121-16/CARRY_METADATA_COMPLETION_REPORT.md",
+      "scoped_cold_metadata_cases": 141,
+      "full_current_carry_runtime_admitted": false,
+      "mode1_regression_closed": false,
+      "whole_phase_qualified": false
+    },
     "phase_16_7_reference_roles": {
       "report": "docs/upgrades/q121-16/CARRY_ROLE_REPORT.md",
       "evidence_index": "docs/upgrades/q121-16/carry_role_result.json",

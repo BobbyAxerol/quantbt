@@ -895,6 +895,7 @@ Start with the [documentation map](docs/README.md).
 | Nautilus validation and bundles | [Nautilus backend](docs/nautilus_backend.md) |
 | Reproduce benchmark evidence | [Benchmarking governance](docs/performance/benchmarking.md) |
 | Inspect workload counters and evidence freshness | [Native Measurement Contract V1](docs/performance/measurement_contract_v1.md) |
+| Opt-in source/legacy work evidence and candidate qualification limits | [Actual Work Telemetry](docs/actual_work_telemetry.md) |
 | Runnable examples | [Examples](examples/README.md) |
 
 ## Development

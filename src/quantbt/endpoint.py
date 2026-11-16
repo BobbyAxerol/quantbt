@@ -4115,6 +4115,7 @@ class QuantBTEndpoint:
                 and str(self.config.target_runtime).lower().strip() == "rust"
                 and str(wf_config.metadata.get("native_prepared_wfo", "off")).lower().strip() == "require"
             )
+            from .optimization.wfo_work_lineage import scalar_deployment_scope
             if native_pct_equity_final:
                 frame, idx, normalized_signal = _normalize_single_data(
                     data=data,
@@ -4122,25 +4123,29 @@ class QuantBTEndpoint:
                     signal_col=None,
                     datetime_index=datetime_index,
                 )
-                result = self._run_pct_equity_transition_native(
-                    frame=frame,
-                    idx=idx,
-                    signal=normalized_signal,
-                    symbols=list(symbols or self.config.symbols or ["DEFAULT"]),
-                )
-                result.metadata["walk_forward_native_final_execution"] = {
-                    "requested": "rust_pct_equity_transition_v1",
-                    "resolved": "rust_pct_equity_transition_v1",
-                    "reason": "target_runtime='rust' and native_prepared_wfo='require'",
-                }
+                with scalar_deployment_scope(engine, schedule=wf_config.optimization_schedule,
+                        target_mode=target_mode, account_policy=account_policy):
+                    result = self._run_pct_equity_transition_native(
+                        frame=frame,
+                        idx=idx,
+                        signal=normalized_signal,
+                        symbols=list(symbols or self.config.symbols or ["DEFAULT"]),
+                    )
+                    result.metadata["walk_forward_native_final_execution"] = {
+                        "requested": "rust_pct_equity_transition_v1",
+                        "resolved": "rust_pct_equity_transition_v1",
+                        "reason": "target_runtime='rust' and native_prepared_wfo='require'",
+                    }
             else:
-                result = self._run_single(
-                    data=data,
-                    signal=stitched,
-                    signal_col=None,
-                    datetime_index=datetime_index,
-                    symbols=symbols,
-                )
+                with scalar_deployment_scope(engine, schedule=wf_config.optimization_schedule,
+                        target_mode=target_mode, account_policy=account_policy):
+                    result = self._run_single(
+                        data=data,
+                        signal=stitched,
+                        signal_col=None,
+                        datetime_index=datetime_index,
+                        symbols=symbols,
+                    )
 
         wf_result.backtest_result = result
         research_audit = wf_result.metadata.get("research_audit")

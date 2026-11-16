@@ -352,6 +352,25 @@ class WorkLineageCollector:
         return LineageSnapshot(self._run_id, self._revision, tuple(joined), spans,
             tuple(accounts), closed, tuple(sorted(reasons)))
 
+    def plan_snapshot(self, source_snapshot):
+        """Keep the independent planner roster without fabricating a financial join."""
+        from .source_work_plan import WorkPlanSnapshotV1
+        from .work_capture import CaptureSnapshot
+        capture = self._check(False)
+        if type(source_snapshot) is not CaptureSnapshot:
+            raise TypeError("typed source capture snapshot required")
+        tasks = self._sealed if self._closed else tuple(self._tasks)
+        reasons = set(self._issues)
+        closed = self._closed and not capture._open
+        if not closed: reasons.add("capture_open")
+        if (source_snapshot.run_id, source_snapshot.producer_revision) != (self._run_id, self._revision):
+            reasons.add("source_identity_mismatch")
+        if tasks and not source_snapshot.records: reasons.add("source_spans_missing")
+        for source in source_snapshot.records:
+            if source.outcome == "PARTIAL": reasons.add(f"source_partial:{source.id}")
+        return WorkPlanSnapshotV1(self._run_id, self._revision, tuple(tasks), source_snapshot.records,
+            closed, tuple(sorted(reasons)), self._maximum_records)
+
 
 def owner():
     capture = current_capture()

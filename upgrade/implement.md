@@ -49965,6 +49965,24 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Legacy whole-work source result /2026-11-16UTC:**
+[report](../docs/upgrades/q121-16/LEGACY_WHOLE_WORK_JOIN_REPORT.md):552fresh
+source nodes(89new/463affected regression), architecture/two hostcleanupsPASS.
+Neutral source-plan/legacy reducer and scalar final deployment binding preserve
+financial-only lineage and existing executor. Fixture-lifetimeFAIL retained;
+no runtime ownership waiver. Peak244768768B/combinedretained13352960B/32MiB,
+0finance/optimizer/native/build/benchmark. Actual public/current artifact joins,
+Mode1measurement, otherowners/fullCarry/soak/16.8stillrequired; old missing
+baseline capability and regression/INCONCLUSIVE unchanged.
+
+**Legacy whole-work source package /2026-11-16 00:03:36UTC:**
+[admission](../docs/upgrades/q121-16/LEGACY_WHOLE_WORK_JOIN_ADMISSION.md) registers
+neutral planner snapshot, scalar deployment binding and a separate legacy
+source/bridge/native reducer. No financial-lineage weakening or fill inference;
+source/negative/default regressions and architecture precede future public
+runtime. B0/ENTRYmissing native authority stays unavailable/INCONCLUSIVE. Same
+Mode1factory/TPE/Ridge/account/metric; no benchmark/finance/build/CI/release.
+
 **141case metadata/calendar scope closed /2026-11-15UTC:**
 [report](../docs/upgrades/q121-16/CARRY_METADATA_COMPLETION_REPORT.md): strict28
 unverified revisions,128x18authored storage shapes and actual28fold calendars;
