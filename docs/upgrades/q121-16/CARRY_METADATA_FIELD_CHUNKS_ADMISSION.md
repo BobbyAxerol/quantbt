@@ -71,3 +71,39 @@ tests/q12116/carry167_field_metadata_runner.py. Preparation exception helper/tes
 may change only after the exact source-pair/call-closure review is recorded. No
 core financial/Rust/strategy/model source change is authorized. Native256arrays/
 256KiBheader/4MiBpacket and public/financial JSON caps remain unchanged.
+
+Pre-edit custody root is
+`.maturin/q121-16-7/attempt-001/carry-field-metadata-inputs-01`: preserve exact
+source preimages and historical result references there; it is protected evidence,
+not disposable scratch. Include it in new incremental/combined retained checks.
+Sidecars are disjoint: one writes only the focused field-chunk test file with
+no execution, one performs read-only preparation closure/record-census review.
+Both close before seal. Main owns all source/controller/fixture integration.
+Main also owns focused
+`tests/q12116/test_carry167_field_metadata_declaration.py` for producer-custody,
+schema/population/row/digest/unknown-field negatives before any publication.
+The fixed20table/28origin declaration is a fixture contract, not a restriction
+on arbitrary public WFO artifacts. No test imports or execution precede seal.
+
+## Pre-Seal Source Review
+
+Both sidecars finished and closed before seal. The preparation call chain is
+actual_inputs/make_provider/make_request plus original_calendar/window.prepare
+or PrefixRecovery.reuse. It does not call actual_ops/coordinate/StudySink.rows.
+Endpoint construction does build its reference request; this is included in the
+review, not incorrectly treated as an inert factory. Full-study publication
+precedes selected replays, so no source-clock/runtime equivalence is inferred.
+The historical StudySink module SHA is
+`0a12ace44b3fc2b9aafef09518940034d986e580b528ffd223fd8f12cfd7f414`;
+its exact preimage is retained. Current preparation needs a separately authenticated
+before/after pair and method-body-only review; unknown changes remain rejected.
+
+For the frozen actual financial route, source key census gives at most115WFO
+and49result fields: at most162additional journal records versus the old two
+grouped chunks. This is a record-count increment, not a byte/RSS guarantee or
+the smaller authored fixture's field count. Fields are exported once, not28times.
+Expected remaining commands are pure<=300s, architecture<=120s, independent
+declaration<=540s, publication<=540s, readback<=540s, unavailable publication/
+readback<=540s each. Existing2220.709552s leaves3779.290448s in the6000s cap;
+reserve cleanup/admin within that balance. Each producer saves complete outputs
+before assertions; failures stop and preserve every available prefix.

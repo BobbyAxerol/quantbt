@@ -124,7 +124,8 @@ class StudySink:
     @_write
     def rows(self, table, records):
         self.check()
-        page_rows = 1 if table == "public_meta_snapshots" else self.page_rows
+        # Each public metadata field may already contain a full study view.
+        page_rows = 1 if table in {"public_meta_snapshots", "public_wfo_metadata", "public_result_metadata"} else self.page_rows
         page, ordinal = [], 0
         def emit():
             identity = f"provenance:{table}:{len(self.chunks):06d}:{ordinal:06d}"

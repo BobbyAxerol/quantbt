@@ -1,5 +1,13 @@
 # Build And Test Cleanup
 
+Latest Q121-16.7[field metadata](upgrades/q121-16/CARRY_METADATA_FIELD_CHUNKS_REPORT.md):
+200source nodes/architecture/independent declaration/hostcleanupPASS; public
+199record prefix/timeFAIL retained, noCOMMIT/full-public or unavailablePASS.
+Host169PIDs/8444pins;266synthetic files/no links removed, observedfree+2351104B,
+finalfree12219269120B/inodes6102923, combined57831424B/112MiB. Source/data/
+evidence/artifacts/env/cache kept;0finance/native/search/build. FullCarry and
+remaining16.7/16.8stay mandatory; failure is not made PASS by cleanup.
+
 Latest Q121-16.7[complete114request preparations](maintenance/Q121_16_7_CARRY_PREPARATION_COMPLETION_CLEANUP.md):
 191source tests/architecture/exact stage/surface/whole body+case readbacksPASS,
 0finance/optimizer/build. Final168hostPIDs/17,022pins;11,337inactive files/no

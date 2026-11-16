@@ -67,9 +67,9 @@ def expected_public(result, native_reference):
     for key in ("run_manifest", "search_space_manifest", "instrument_manifest"):
         expected.value("research_manifests", key, getattr(artifact, key))
     expected.rows("public_wfo_metadata", (dict(key=k, payload=v) for k,v in wf.items()
-        if k not in {"research_audit", "meta_selection"}))
+        if k not in {"research_audit", "meta_selection"}), size=1)
     expected.rows("public_result_metadata", (dict(key=k, payload=v) for k,v in result.metadata.items()
-        if k not in {"walk_forward", "walk_forward_result"}))
+        if k not in {"walk_forward", "walk_forward_result"}), size=1)
     names = []
     for field in fields(original):
         key, value = field.name, getattr(original, field.name)
@@ -192,17 +192,78 @@ def work_case(target, *, unavailable):
     return writer, expected, counts
 
 
-def public_case(target, root):
+def public_state(root):
     revisions = large_revisions(original_revisions(root))
     shape = work_shape(external=0, capture_closed=False)
     if shape.population != dict(generations=4116, tasks=7701, spans=8233, accounts=4117):
         raise ValueError("full open public work population differs")
+    population = dict(shape.population)
     result = public_shape(shape, revisions)
+    del shape
+    gc.collect()
     native_reference = dict(request=dict(scope=SCOPE, request_identity="b" * 64), native_binding_sha256="f" * 64)
+    return result, population, native_reference
+
+
+def public_declaration(root):
+    result, population, native_reference = public_state(root)
     expected = expected_public(result, native_reference)
     live_expected = expected_live(result)
     if set(expected.tables) & set(live_expected.tables): raise ValueError("live/public table identities overlap")
     expected.tables.update(live_expected.tables)
+    return dict(schema="quantbt.q121167.public_metadata_declaration.v1", scope=SCOPE,
+        tables=expected.tables, population=population, independent_of_writer=True,
+        financial_invocations=0, optimizer_proposals=0, model_fits=0)
+
+
+def validate_public_declaration(value):
+    keys = {"schema", "scope", "tables", "population", "independent_of_writer",
+        "financial_invocations", "optimizer_proposals", "model_fits"}
+    required = {"trials", "candidates", "folds", "research_table_roster", "research_manifests",
+        "public_wfo_metadata", "public_result_metadata", "public_wfo_fields", "public_result_references",
+        "public_meta_records", "public_meta_tasks", "public_meta_snapshots", "public_meta_models",
+        "public_meta_observed_revisions", "public_meta_metadata", "meta_snapshots", "meta_models",
+        "meta_decisions", "meta_origins", "meta_runtime_metadata"}
+    if (type(value) is not dict or set(value) != keys
+            or value["schema"] != "quantbt.q121167.public_metadata_declaration.v1" or value["scope"] != SCOPE
+            or type(value["population"]) is not dict
+            or value["population"] != dict(generations=4116, tasks=7701, spans=8233, accounts=4117)
+            or any(type(v) is not int for v in value["population"].values())
+            or value["independent_of_writer"] is not True
+            or any(type(value[k]) is not int or value[k] != 0 for k in
+                ("financial_invocations", "optimizer_proposals", "model_fits"))
+            or type(value["tables"]) is not dict or set(value["tables"]) != required):
+        raise ValueError("exact independent public metadata declaration required")
+    for name, rows in value["tables"].items():
+        if type(rows) is not list or not rows or len(rows) > 4096:
+            raise ValueError("finite declared metadata chunk roster required")
+        for row in rows:
+            if (type(row) is not dict or set(row) != {"rows", "logical_digest"}
+                    or type(row["rows"]) is not int or not 0 <= row["rows"] <= 1000000
+                    or type(row["logical_digest"]) is not str or len(row["logical_digest"]) != 64
+                    or any(c not in "0123456789abcdef" for c in row["logical_digest"])):
+                raise ValueError("exact declared metadata row/digest required")
+    for name in ("meta_snapshots", "public_meta_snapshots", "meta_models", "meta_decisions", "meta_origins"):
+        if len(value["tables"][name]) != 28 or any(r["rows"] != 1 for r in value["tables"][name]):
+            raise ValueError("full28origin metadata declarations required")
+    for name in ("public_wfo_metadata", "public_result_metadata"):
+        if len(value["tables"][name]) > 64 or any(r["rows"] != 1 for r in value["tables"][name]):
+            raise ValueError("one public metadata field per chunk required")
+    return value
+
+
+def public_case(target, root, *, declaration=None):
+    if declaration is None: declaration = public_declaration(root)
+    validate_public_declaration(declaration)
+    result, population, native_reference = public_state(root)
+    if (declaration.get("schema") != "quantbt.q121167.public_metadata_declaration.v1"
+            or declaration.get("scope") != SCOPE or declaration.get("population") != population
+            or declaration.get("independent_of_writer") is not True
+            or any(type(declaration.get(k)) is not int or declaration[k] != 0
+                for k in ("financial_invocations", "optimizer_proposals", "model_fits"))):
+        raise ValueError("exact independent zero-account public metadata declaration required")
+    expected = Expected()
+    expected.tables = declaration["tables"]
     q.save(target.parent / (target.name + "-expected.json"), expected.tables)
     writer = store(target)
     class MetadataOnlyOwner:
@@ -219,7 +280,7 @@ def public_case(target, root):
     sink.export_public(result)
     if not sink.public or not sink.public_meta or writer.accounts:
         raise ValueError("full public metadata not exported or account intent was fabricated")
-    counts = dict(**shape.population, history_snapshots=28, candidates_per_origin=128, panel_members=18,
+    counts = dict(**population, history_snapshots=28, candidates_per_origin=128, panel_members=18,
         training_timestamps=sum(len(f.train_index) for f in result.metadata["walk_forward_result"].folds),
         training_revision_occurrences=sum(range(28)), fit_authority=False)
     counts["snapshot_representations"] = 2
@@ -229,14 +290,14 @@ def public_case(target, root):
     return writer, expected, counts
 
 
-def publish_case(context, name):
+def publish_case(context, name, *, declaration=None):
     folder = context.lane / "inspection"
     folder.mkdir(exist_ok=True)
     q.save(folder / (name + "-intent.json"), dict(case=name, scope=SCOPE, account_calls_authorized=0,
         raw_request_decodes=0, status="PUBLICATION_NOT_READBACK"))
     started = time.monotonic()
     try:
-        writer, expected, counts = (public_case(folder / name, context.root) if name == "open-public-history"
+        writer, expected, counts = (public_case(folder / name, context.root, declaration=declaration) if name == "open-public-history"
             else work_case(folder / name, unavailable=True))
         manifest = writer.finalize(expected_chunks=dict(writer_sink_chunks(writer)))
         result = dict(status="COMPLETE_ARCHIVE_PENDING_INDEPENDENT_READBACK", case=name,

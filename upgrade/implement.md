@@ -49965,6 +49965,21 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Field partition measured result /2026-11-16UTC:**
+[report](../docs/upgrades/q121-16/CARRY_METADATA_FIELD_CHUNKS_REPORT.md)/
+[index](../docs/upgrades/q121-16/carry_field_metadata_result.json):200fresh
+source nodes/architecture/independent20table-200chunk declarationPASS. Production
+change is only StudySink.rows field partition for WFO/result metadata; ordinary
+pagination preserved. Public publication stopped at time guard564.483830s,
+peak493395968B<512MiB;199records/noCOMMIT remainUNCERTIFIED, not time/RSS/full
+storagePASS. Public readback/unavailable export+readback NOT_RUN. Historical
+89/147prefixes and allFAILs retained;0finance/native/search/fit/build. Hostcleanup
+169PIDs/8444protected files/266synthetic files/no linksPASS, observedfree+2351104B,
+combinedretained57831424B/112MiB. Charged3232.836017/6000s including inherited
+costs and120s conservative booking. Actual source census adds at most162records
+(115WFO/49result fields), not a byte/RSS bound. Preparation exception/current
+receipt, full Carry/remainingowners/Mode1matched/soak/16.8still required.
+
 **Fresh field-chunk continuation /2026-11-16 03:26:17UTC:**
 [prospective admission](../docs/upgrades/q121-16/CARRY_METADATA_FIELD_CHUNKS_ADMISSION.md)
 keeps512MiB/600sper-source-command and every output/accounting cap; field-wise
