@@ -49965,6 +49965,27 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Mode1 phase-profile source /2026-11-16UTC:**
+[report](../docs/upgrades/q121-16/MODE1_PHASE_PROFILE_SOURCE_REPORT.md)/
+[index](../docs/upgrades/q121-16/mode1_phase_profile_source_result.json),
+WTcommitcfe1d59 adds30source hook targets/four code-only anchors, exclusive/
+inclusive/residual clocks, actual sampler dispatch observation and original
+delegate/callgraph custody. Native boundary excludes capsule/getter adaptation;
+statistics reduction follows closed raw persistence, not public-call timing.
+One original callable only; no new factory/method/account route or RNG draws.
+438initialPASS,51first continuation,102final affected nodes;340exactunchanged
+reuse+102current=442unique,591executions not591current proofs. Fake profiler
+keeps cold finance denial active; actual cProfile/factory/native still NOT_RUN.
+Architecture/hostcleanupPASS;289.120395/600scharged incl80sread/finalbooking,
+original14:04:52UTC stop; peak sampled testRSS136093696B. Source proof64MiB/
+inclusiveWT144MiB after prospective forecast, no output-cap changes. Host
+183/188PIDs and11884/12200protectedfiles;7977Carry pins/seal unchanged.
+491syntheticfiles/oneinternallink removed; observedfree+3010560/-245760B,
+lastfree9606885376B/inodes5958743,scratch0. Initialscratchpeak not sampled.
+CarrysamePIDslive,25/28origins through2024January; not finalaccount/fitPASS.
+Actual diagnostic/output/accounting/producer authentication, remaining owners/
+matched/reset/cancel/soak and16.8still mandatory; no canonical merge/CI/release.
+
 **Mode1 archive/census source /2026-11-16UTC:**
 [report](../docs/upgrades/q121-16/MODE1_ARCHIVE_CENSUS_SOURCE_REPORT.md)/
 [index](../docs/upgrades/q121-16/mode1_archive_census_source_result.json),
