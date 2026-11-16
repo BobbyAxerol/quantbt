@@ -49965,6 +49965,38 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Pending/import-rights result /2026-11-16UTC:**
+[report](../docs/upgrades/q121-16/CARRY_PENDING_RECOVERY_REPORT.md),
+[index](../docs/upgrades/q121-16/carry_pending_recovery_result.json),
+[inventory](../docs/upgrades/q121-16/CARRY_IMPORT_RIGHTS_SUCCESSOR_REPORT.md).
+WT3dda56a/39helper tests/17inventory controls/architecture/readbackPASS.
+53small objects reencode bit-exact; pending112/account2535/window2536 binds
+funding_lookback51/entry_bps0.0and730D2022-04-02--2024-04-01clocks.
+112observations+BOTH replayRNGs restored; authored13+1next-proposal/RNGcontrol
+and ONE pending112suggestion match, no objective/tell/account/native execution.
+27revisions/13models,2,427observations/2,125distinctrefs/0conflicts; all2,381fit
+rows joined. Serialized verification not trusted: independent native/measurement
+witnesses/reviewrights0, importsHELD. MarchrevisionavailabilityApril1+11.583s
+must not be backdated. OriginalpendingcompletionUNKNOWN; Carry27/28FAILretained.
+Bootstrap/publication/pre-guardimport FAILs preserved. Custody own-log finalized
+hash reconciled to producerreceipt; cleanup then removed5empty dirs butRSS575M
+FAIL kept. Fresh readonlypoststate177PIDs/19,190protected/all7,977originalpins
+PASS/scratch0/free9,025,196,032B; no whole-grantresourcePASS or false zero
+pre-guard imports. Remaining native/measurement/accounting joins, causal history/
+model/readiness and suffix/deployment admission, Mode1/owners/soak/16.8unchanged.
+No optimizer rerun, alteredmethod/default, CI/release or scope reduction.
+
+**Pending/import-rights prospective continuation /2026-11-16UTC:**
+[bounded admission](../docs/upgrades/q121-16/CARRY_PENDING_AND_IMPORT_RIGHTS_ADMISSION.md)
+registers targeted last64headers/pending2535binding and window joins, strict
+model/history witness inventory, and only after unique params/source/pure gates
+one metadata-only pending112suggestion from recorded observations plus BOTH
+saved replay RNGs. No objective/tell, financial/native/model fit or113--127search.
+Authored12+1/restore-next control first; no seed-only resume or trust-checkbox
+bypass. New21:13:18--21:58:18UTC/600scommands/RSS512MiB/retained16MiB, exact
+host/streaming-pin cleanup. All full-study/accounting/history/work/other-owner/
+Mode1/16.8requirements and prior resourceFAILs remain unchanged.
+
 **Carry recorded sampler prefix /2026-11-16UTC:**
 [admission](../docs/upgrades/q121-16/CARRY_SAMPLER_PREFIX_REPLAY_ADMISSION.md),
 [call binding](../docs/upgrades/q121-16/CARRY_SAMPLER_ORIGINAL_CALL_BINDING.md),

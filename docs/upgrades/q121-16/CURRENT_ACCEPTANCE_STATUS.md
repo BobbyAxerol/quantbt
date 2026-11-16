@@ -21,6 +21,19 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 ## Q121-16.7 Current Source Progress
 
 **Current snapshot, 16 November 2026:**
+[pending Carry/import rights](CARRY_PENDING_RECOVERY_REPORT.md) now binds
+trial112/account2535/window2536 to captured51/0.0params and exact730Dclocks.
+All53small objects cold-reencode to original bytes. Restored112observations plus
+BOTH replay RNGs yield the same pending dict; one suggestion, no objective/tell/
+account.39helper tests/17inventory controls/architecture/readbacksPASS. Inventory
+has27revisions/13models/2,427observations/2,125required refs/0digestconflicts;
+all2,381fit rows joined. Native/measurement witnesses and verified import rights
+remain HELD. Host poststate custodyPASS, scratch0; preceding cleanup RSSFAIL
+and pre-guard import uncertainty retained, no whole-grantresourcePASS.
+Carry stays27/28; financial/model/history/readiness/fullcontinuation and other
+16.7/16.8requirements are not waived.
+
+Previous recorded-prefix checkpoint:
 [Carry recorded sampler replay](CARRY_SAMPLER_PREFIX_REPLAY_REPORT.md) now
 matches112terminal attempts of study27 (80COMPLETE/32PRUNED), all proposal/
 objective/distribution/state bits and224durable events. Two replayed RNG states

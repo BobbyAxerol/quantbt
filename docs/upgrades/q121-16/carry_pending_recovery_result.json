@@ -1,0 +1,343 @@
+{
+  "architecture": "PASS",
+  "census_expanded_bytes_including_failed_read": 62766780,
+  "ci_release": false,
+  "cleanup": {
+    "empty_directories_removed": 5,
+    "exact_producer_log_transition_reconciled": true,
+    "failed_preassert_poststate_not_whole_command_pass": true,
+    "files_or_links_removed": 0,
+    "first_pin_failure_retained": true,
+    "host_readonly_poststate_pass": true,
+    "latest_protected_delta": "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-pending-poststate-01/protected-delta.json",
+    "reported_highwater_failure_bytes": 575373312,
+    "scratch_bytes": 0
+  },
+  "cold_pending": {
+    "account": 2535,
+    "account_completion": "UNKNOWN",
+    "actual_native_start": null,
+    "dispatch_ordinal": 32353,
+    "execution_denials": [],
+    "failed_native_directory_present": false,
+    "financial_execution": false,
+    "io_denials": [],
+    "native_binding_sha256": "5d85ffed94f97b4822d2553df61e9887e2e794394b0e051a8fb63a15b3ff9068",
+    "native_denials": [],
+    "native_directory_present": false,
+    "original_input_reads": 0,
+    "original_object_byte_joins": 53,
+    "original_state_checkpoint": false,
+    "params": {
+      "entry_bps": 0.0,
+      "funding_lookback": 51
+    },
+    "policy": {
+      "closing_at_ns": 1711929600000000000,
+      "first_action_at_ns": 1648861200000000000,
+      "opening_at_ns": 1648857600000000000,
+      "params": {
+        "entry_bps": 0.0,
+        "funding_lookback": 51
+      }
+    },
+    "request": {
+      "raw_sha256": "cf563fc781f42df86c0147055822203a0194dbbc0bf2e77b53ff3366226d5544",
+      "request_identity": "45fd55913d5b821b85879cd4bb78e2bb22a3ed22e529f85102b47072d59a778c"
+    },
+    "self_peak_rss_bytes": 79515648,
+    "status": "PASS_COLD_ORIGINAL_BYTE_AND_PENDING_LINEAGE_JOIN",
+    "study": {
+      "evaluate_oos_candidates": false,
+      "random_seed": 27000812,
+      "study_id": 27
+    },
+    "trial": 112,
+    "wall_seconds": 0.5279836941044778,
+    "window": 2536,
+    "window_ordinal": 32351
+  },
+  "costs": {
+    "charged_seconds": 327.7031971802935,
+    "conservative_auxiliary_booking_seconds": 300,
+    "limit_seconds": 600,
+    "nonoverlapping_recorded_seconds": 27.7031971802935,
+    "whole_grant_resource_pass": false
+  },
+  "fresh_helper_tests": 39,
+  "full_phase_qualified": false,
+  "history_import": "HELD_INDEPENDENT_WITNESSES_AND_REVIEW_RIGHTS",
+  "history_inventory": {
+    "checksum_errors": [],
+    "conflicting_output_refs": 0,
+    "fit_row_count": 2381,
+    "fit_rows_all_four_unique": 2381,
+    "forward_observation_count": 444,
+    "independently_verified_output_witnesses": 0,
+    "is_observation_count": 1983,
+    "minimum_distinct_output_refs": 2125,
+    "model_count": 13,
+    "observation_count": 2427,
+    "reused_output_refs": 67,
+    "review_ids_required": [
+      "5138f47dc4a2aa1453e38cf48862aeed082fdb283303f47e739d13fec15ec664",
+      "353194f99922d99a8eb14fe924f79412072b836f0b94a019b5c2a5e498c20e96",
+      "3c46484d49dc7d7961fba060164300ef883a107b2605e5fecebc347efba79f86",
+      "3c3f655c20ea8810d874fa0b9bc5e243746afa8b3e94615b5e8a6c6711afba39",
+      "b7aa0ef2c8986c759cec46635fa96049985df1316de59f2d87f5a3478c9e5152",
+      "0757140393aacbb80a64b9276ecf9bf38636b3b43e36afb765d490e1afc5fb29",
+      "409f9abd5f8d18b15f4bb501fefc1f8d7263b672ba60cd7c6b6326a6a889ed9e",
+      "182fd09d6b41f2a7ad01870b4f903071fe12463c55d93af454e801ccd0ed29ab",
+      "b7ce5ff534444ff97e330ce699fd25b9566334a2e881860d89d8b4cc332aca55",
+      "0735ffbfe880195d14c68bc545d1ed1b2e83a496ccf5bc1e0bc01397cec2a014",
+      "e541d5ae022ec4317a5fbf01a1e0cc68ff27d2bef043a13ff8f505af063b7099",
+      "b6acc5810554a6803522f92809fb24d4dd26ef0aaaf4f5cacdf889f6b1898147",
+      "020161a01060bc15dc1e5ed3efb085f624122c5fbe175c9d23193fca64533a82",
+      "d80ee0bce38e9985077f761b5c03c624b5fccb85af9e984072130ef5a6e39346",
+      "e541daa175267ac24b2cb0807be6dde4cbc0739d6935fe3fdaeebe7440c8c4ba",
+      "fc5b36816b44487265f799f400bb6214e705c9d0baaf4bfb9cb61a8d100df4cf",
+      "b5cd92a8ad80fa3d21d294dfd2f2fd3daa9ad5cae11f66488f4e1942cd8c8d7b",
+      "71d5b379377dcc5a996f544650f6cf9a71220b62d1ee12c66f94fe661d4634bf",
+      "0c416d19f50e82324eca6576456b68d779a6fd5001b5460c62da2c2c0cba4d39",
+      "5d3e7055a6e39e6db0585bfa0758725d0e2fe876910d2b945ba5969684fee81a",
+      "022306b30061f9d14c42aaff43a56ff5c6e03bc24a083a89294283ee0c972f31",
+      "2ee6ec591c8ccfc57a792738ae81815212b37b2630c2685fe4840992bee5c8d7",
+      "dfe25e8d27189fe3ed128fdae9f88f1c740c1f743ac12c7a5ccbd0d963c45136",
+      "d54b9cb2def4e1f5e9eebe0cfd63df093c74db81bb18eee98fdda56ffa976412",
+      "f36ee477a7738cfe68fb9e0d758a8152ddcf157531ef8e9a31181bd1aab92329",
+      "40daab38a61066381e3d6e85ea0bb28dd025234ae50143a24d4232ad8b4a77b8",
+      "96ae6b00ff34a5be832a1513a12212776b8e52c949af55dc0fc79f4bf8eb9312"
+    ],
+    "reviewed_revision_ids_supplied": 0,
+    "revision_count": 27,
+    "revision_reference_count": 247,
+    "revision_reference_identity_matches": 247,
+    "sample_count_counts": {
+      "28": 32,
+      "29": 17,
+      "30": 132,
+      "31": 263,
+      "730": 1983
+    },
+    "status_counts": {
+      "NO_VARIANCE": 125,
+      "VALID": 2302
+    },
+    "verification_counts": {
+      "original_result": 2427
+    }
+  },
+  "host_poststate": {
+    "absent_reviewed_roots": [
+      "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-pending-source-01/scratch"
+    ],
+    "busy": [],
+    "files_deleted_in_this_successor": 0,
+    "final_free_bytes": 9025196032,
+    "final_free_inodes": 5935217,
+    "financial_executions": 0,
+    "host_pids_checked": 177,
+    "new_native_imports": 0,
+    "original_carry_pins": 7977,
+    "original_source_or_evidence_deleted": false,
+    "prior_exact_peak_rss_bytes": null,
+    "prior_observed_free_delta_bytes": null,
+    "prior_peak_known_above_bytes": 536870912,
+    "protected_files": 19190,
+    "remaining_registered_scratch_bytes": 0,
+    "sampler_proposals": 0,
+    "self_peak_rss_bytes": 32780288,
+    "status": "PASS_READ_ONLY_POSTSTATE_PRIOR_RSS_FAIL_RETAINED",
+    "wall_seconds": 3.0355489619541913
+  },
+  "inventory_preflight_checks": 17,
+  "metadata_proposal_calls": 15,
+  "new_financial_executions": 0,
+  "new_model_fits": 0,
+  "new_model_loads": 0,
+  "original_carry": {
+    "complete_origins": 27,
+    "full_continuation_qualified": false,
+    "pending_account_completion": "UNKNOWN",
+    "status": "TERMINAL_FAIL_RETAINED",
+    "target_origins": 28
+  },
+  "original_packet_reads": 0,
+  "pre_guard_import_attempt": {
+    "cold_output_recovery_independent_original_byte_joins": 53,
+    "jit_import_activity": "UNKNOWN_NOT_MEASURED",
+    "later_empty_denial_list_not_zero_certificate": true,
+    "native_imports": "UNKNOWN_NOT_MEASURED",
+    "status": "FAIL_RETAINED"
+  },
+  "refs": {
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-import-rights-01/execution-receipt.json": {
+      "bytes": 825,
+      "sha256": "2546aba1c88ddab47c4d9f3bc54e4d366c6cf32227a7fc376254cafb84ff8fb9"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-import-rights-01/inventory.json": {
+      "bytes": 6113,
+      "sha256": "aacb56c52b93c706dc49b9e84e26f08393cd877f7a0218bbe8324bf3a1864729"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-import-rights-02/clock-permission-roster.json": {
+      "bytes": 209088,
+      "sha256": "89ec528b9ac7b1f70f3fac3ba1bac29fc47df012fb4f7219b09bc352416b568a"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-import-rights-02/entry.json": {
+      "bytes": 5342,
+      "sha256": "b63638efc87266b660781c4e736548ac14d1efc5ab2714ed2deddc9b1e1c92f1"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-import-rights-02/execution-receipt.json": {
+      "bytes": 7197,
+      "sha256": "628bb7289c5f0720e3bbc9ddf8fed8f3076cee9ab752768a07e733ea8f1d70c6"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-import-rights-02/inventory-publication.json": {
+      "bytes": 382,
+      "sha256": "142f766c81e9df0472d40ab4b991efe0399f93aa36fea5a094e8900e2a1ffbf3"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-import-rights-02/inventory-summary.json": {
+      "bytes": 632255,
+      "sha256": "0b98262260be756d7aff78852f49e5a78ccede958d05a46356b67b99676f3e40"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-import-rights-02/inventory.json.gz": {
+      "bytes": 1689425,
+      "sha256": "107948b54466bdc67061c3144dc106cd32459697ed7f8388f807954c5bf04ac3"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-import-rights-02/preflight-receipt.json": {
+      "bytes": 6769,
+      "sha256": "a63b3cd0e5affdfe5f76f6c92a4ca07d1a0776b68582deaaff1a448222ce53c6"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-import-rights-02/readback-receipt.json": {
+      "bytes": 2463,
+      "sha256": "b77c32f20a12ef5156f677daecb69a03792df9be09ffb5590f366d36e49a8868"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-import-rights-02/selected-originals.json.gz": {
+      "bytes": 567566,
+      "sha256": "7720e16c73512697229ae8af738e9ad079ad0627b0b26159ddbfc44ecb49c082"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-pending-cleanup-02/failure.json": {
+      "bytes": 189,
+      "sha256": "46babf53c606c54cbcfbe18df590859f2cfbc1f0f1b44acbc6631c7bf43c16a2"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-pending-cleanup-02/poststate.json": {
+      "bytes": 647,
+      "sha256": "b2fd9cb28d819847be927ae4cb0464d1ceaffc03618050a29504a78be22240e7"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-pending-cleanup-02/protected-delta.json": {
+      "bytes": 43827,
+      "sha256": "d39726bbac27e8506ee703a1eeb8555d7ba1293bc8c752809d3bef1d6c3d78ed"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-pending-cold-01/entry.json": {
+      "bytes": 409,
+      "sha256": "654aceb6575dbc7673e4839fa8b7b4446b4d14b72456018dc22610e1d2537223"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-pending-cold-01/original-byte-reencoding.json": {
+      "bytes": 27361,
+      "sha256": "5ce4f59c2b5712c31734f0f43d634357e7effcce3944e842cea377ddd597a25d"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-pending-cold-01/result.json": {
+      "bytes": 1291,
+      "sha256": "2dbd33454690950a41af42a5aaebca86e8e849118af8843c294565e86b1e2588"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-pending-descriptors-02/entry.json": {
+      "bytes": 349,
+      "sha256": "aac8f34094149ab4dfaf0cd6278150fac313c66ba95f0e2618466d637f9b9016"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-pending-descriptors-02/result.json": {
+      "bytes": 434,
+      "sha256": "e1e332b6831a60064883e2d6f994b2480d782ebd552d64d6e0f0170db375c527"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-pending-descriptors-02/selected-plan.json": {
+      "bytes": 64244,
+      "sha256": "213bfff13f10354be43071c2e64a3ac07d2fdde332997aa2a7c7ab3930f3197a"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-pending-poststate-01/poststate.json": {
+      "bytes": 821,
+      "sha256": "4ca39f1169495846835cb11fd5facd4fdfcc8b42a6cee531308f37fe8f00d006"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-pending-poststate-01/protected-delta.json": {
+      "bytes": 1812,
+      "sha256": "b13faeddb0d8ee9989763c2b18c8bb93a9bd698360f64a5ff1fb4bc13fc6052c"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-pending-poststate-01/receipt.json": {
+      "bytes": 229,
+      "sha256": "f3c62cdc291ecbbafa9ee97e28ddeee4a4ef4012c38a4e438d2d73023a9cfddc"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-pending-runtime-01/decode-debit.json": {
+      "bytes": 243,
+      "sha256": "e3da658e5edaa19f9131290139ed7d5b298c591d50505769f2b56393256a0b30"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-pending-runtime-01/decoded.canonical.json": {
+      "bytes": 47710,
+      "sha256": "0c63379303c2b2f34866e6548ffea98635696db24248b73e3e864a129ec3c4b9"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-pending-runtime-01/entry.json": {
+      "bytes": 1533,
+      "sha256": "44f6553afbb382fc28ad7dda23033097af4355d76ae7512422b9ae9309cf7a66"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-pending-runtime-01/failure.json": {
+      "bytes": 390,
+      "sha256": "2f605581b25b79c3a8fcdc4fd0db82981e2efacbd5f3421416783b4a6bcda8ab"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-pending-sampler-01/entry.json": {
+      "bytes": 506,
+      "sha256": "3de718f3e9b596cbb0d4daf39832716849b1ba12d5f95005dc7071060192e453"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-pending-sampler-01/pending-proposal.json": {
+      "bytes": 11056,
+      "sha256": "49985d27977e28511ac8bb6234a93d941fedb6c1089b71144b6d1bedb3ef8ba0"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-pending-sampler-01/result.json": {
+      "bytes": 744,
+      "sha256": "9bbb6008aee11393b964d5249333218548de29912f9600582233ea7398cf5729"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-pending-sampler-01/synthetic.json": {
+      "bytes": 21636,
+      "sha256": "4efce92d19f88be21c7085305b1d4092fbba57d7e259261035d11b06c99a5444"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-pending-source-01/commands/pure/test-results.json": {
+      "bytes": 35102,
+      "sha256": "5b342e137568d43de9075ef8b5fcfd994b3b0b77f99d92c7fe41f3e697090a81"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-pending-source-01/entry.json": {
+      "bytes": 2735,
+      "sha256": "75e2dd82f89c7fc19bf74b7a25c632ddb2ce9ff3a1fc077bb8a292008f56a391"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-pending-source-01/receipt.json": {
+      "bytes": 229,
+      "sha256": "96f8007e71bd55980f2cd733c04783d0a240f01bc806f5b0a6abb75e5738678e"
+    }
+  },
+  "sampler": {
+    "execution_denials": [],
+    "independent_original_parameter_witness": true,
+    "io_denials": [],
+    "live_full_wfo_hydration_qualified": false,
+    "native_denials": [],
+    "objective_evaluated": false,
+    "original_account_completion": "UNKNOWN",
+    "original_hidden_state_certified": false,
+    "original_pending_proposals": 1,
+    "original_pins_verified": 7977,
+    "params": {
+      "entry_bps": 0.0,
+      "funding_lookback": 51
+    },
+    "restored_original_observations": 112,
+    "restored_states": {
+      "COMPLETE": 80,
+      "PRUNED": 32
+    },
+    "self_peak_rss_bytes": 109473792,
+    "status": "PASS_CONDITIONAL_REPLAY_STATE_AND_CAPTURED_PENDING_PROPOSAL",
+    "synthetic_proposals": 14,
+    "told": false,
+    "trial": 112,
+    "wall_seconds": 3.2436713438946754
+  },
+  "schema": "quantbt.q121167.pending_and_import_rights.v1",
+  "serialized_verification_promoted": false,
+  "small_original_objects_decoded": 53,
+  "source_worktree_commit": "3dda56a",
+  "status": "PENDING_LINEAGE_AND_CONDITIONAL_SAMPLER_HYDRATION_PASS_HISTORY_WITNESSES_HELD"
+}
