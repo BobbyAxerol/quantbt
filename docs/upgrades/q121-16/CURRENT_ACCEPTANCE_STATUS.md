@@ -21,6 +21,18 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 ## Q121-16.7 Current Source Progress
 
 **Current snapshot, 16 November 2026:**
+[independent Carry input/ref recovery](CARRY_INPUT_REF_RECOVERY_REPORT.md)
+verifies all2,536bindings/55periods/28prefixes from one original input blob.
+Two complete original MetricObservation/output-ref/digest/candidate witnesses
+are now verified, not all2,125. Full2,427-account/54-request roster joins all
+2,427observations/2,125refs with0gaps/conflicts;2,425newmanifest-only reads and
+full independent readbackPASS, no native bodies/accounts rerun.159source nodes,
+two-sidecar exact-comparator equivalence/architecture/hostcustodyPASS.176PIDs/
+19,398protected/all7,977pins,scratch0,new4,612,096B/32MiBretained.
+Bulk bodies,2,123remaining refs,revision review/import/model/readiness/suffix/
+deployment remainHELD. Carry27/28and other16.7/16.8requirements unchanged.
+
+Previous exact-measurement checkpoint:
 [exact Carry remeasurement](CARRY_EXACT_MEASUREMENT_RECOVERY_REPORT.md) now
 restores the two real original request types/byte identities/economics and
 rebuilds full native history plus complete source/daily-return/report score.

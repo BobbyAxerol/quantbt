@@ -49965,6 +49965,33 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Independent input/ref result /2026-11-16UTC:**
+[report](../docs/upgrades/q121-16/CARRY_INPUT_REF_RECOVERY_REPORT.md),
+[index](../docs/upgrades/q121-16/carry_input_ref_recovery_result.json).
+Oneoriginalinput1,614,046encodedB/10,516,348rawB/37,968rows;all2,536bindings,
+55periods/28prefixsignatures independentlymatch. Two original complete metric/
+output-ref/digest/candidate witnesses verified;2,123refs/revisionreview/import
+stillHELD. Full2,427observation/2,125ref/2,427account/54request roster has0gap/
+conflict;2,425newmanifests/6,627,135B,0nativebody/account replay, full18,011,418B
+roster readbackPASS. Queueforecast2,654,073,378encoded/36,091,854,814aggregate
+rawB is sequentialIO,not new retention/RAM. WT68b100b/159current source nodes,
+two saved sidecars8positive/4negative comparator equivalence/architecturePASS;
+oldcodec/measurement/publicfinancialsource unchanged. Agent sourceFAILs retained.
+Host176PIDs/19,398protected/7,977originalpinsPASS,scratch0,newretained4,612,096B/
+32MiB,free8,956,444,672B/inodes5,934,923;0deletions/free delta0. Bulkbody/request
+grouping/rights/import and fullCarrysuffix/deployment need next measured admission.
+OriginalCarry27/28FAIL,Mode1/owners/soak/16.8scope and CI/release prohibition stay.
+
+**Input/ref recovery prospective /2026-11-16UTC:**
+[admission](../docs/upgrades/q121-16/CARRY_INPUT_REF_RECOVERY_ADMISSION.md)
+registers original prepared market input once/prefix signatures, two saved-score
+complete MetricObservation/output-ref/digest joins, then exact2,427observation/
+2,125ref/account/params roster and at most2,535manifest-only forecasts. No bulk
+native payload/request/measurement, import/fit/account/search or phase promotion.
+Optional disjoint exact-comparator source cannot drop fields or change tolerance;
+old codec and saved two-pilot equivalence remain oracle. New<=90mwall/hardstop
+00:24UTC/600scommands/RSS512MiB/retained32MiB; all prior costs/FAILs preserved.
+
 **Exact measurement recovery result /2026-11-16UTC:**
 [report](../docs/upgrades/q121-16/CARRY_EXACT_MEASUREMENT_RECOVERY_REPORT.md),
 [index](../docs/upgrades/q121-16/carry_exact_measurement_recovery_result.json).
