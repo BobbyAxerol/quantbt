@@ -1,10 +1,12 @@
 """Cold existing-record/codec feasibility only; no finance, fit or native import."""
 from dataclasses import fields, replace
+from datetime import datetime, timezone
 import hashlib
 import json
 import os
 from pathlib import Path
 import resource
+import stat
 import sys
 import time
 
@@ -15,19 +17,20 @@ from . import qualify as q
 ROOT = base.ROOT
 OLD = ROOT / ".maturin/q121-16-3/attempt-001/public-study-carry-mode4-v3"
 PREP = ROOT / ".maturin/q121-16-7/attempt-001/carry-full-preparation-04/preparation"
-ADMISSION = "docs/upgrades/q121-16/CARRY_METADATA_COLD_ADMISSION.md"
+ADMISSION = "docs/upgrades/q121-16/CARRY_METADATA_PREFIX_COMPLETION.md"
 SIDECAR = "docs/upgrades/q121-16/NUMBA_UNIT_OWNER_SOURCE_PROPOSAL.md"
 MANIFEST_SHA = "7082dabdad9731d1d5f7ef6ad59505a6e02abd027279d9e3b3fb4877b0fd86fc"
 ORDER = ("pure", "architecture", "inspect")
-TESTS = tuple("tests/q12116/" + n + ".py" for n in (
-    "test_carry167_score_supplement", "test_carry167_study_archive", "test_carry167_study_provenance")) \
-    + ("tests/tools/test_wfo163_study_archive.py",)
-LIMITS = dict(base.LIMITS, command_seconds=600, pure_seconds=180, inspect_seconds=180)
+TESTS = ("tests/q12116/test_carry167_metadata_dispatch.py",)
+DEADLINE = datetime(2026, 11, 16, 0, 14, 8, tzinfo=timezone.utc).timestamp()
+LIMITS = dict(base.LIMITS, command_seconds=1200, pure_seconds=180, inspect_seconds=420,
+    retained_bytes=24 * 1024**2)
+PRIOR = ROOT / ".maturin/q121-16-7/attempt-001/carry-metadata-cold-03"
 
 
 class Context(base.Context):
     @property
-    def lane(self): return self.root / ".maturin/q121-16-7/attempt-001/carry-metadata-cold-02"
+    def lane(self): return self.root / ".maturin/q121-16-7/attempt-001/carry-metadata-cold-04"
     @property
     def tests(self): return TESTS
     @property
@@ -40,21 +43,50 @@ class Context(base.Context):
 
 def resources(context, *, entry=False):
     result = ORIGINAL_RESOURCES(context, entry=entry)
-    result["combined_retained_bytes"] = result["retained_bytes"] + base.retained_allocation((
-        ROOT / ".maturin/q121-16-7/attempt-001/carry-capacity-recovery-01",))
-    if result["combined_retained_bytes"] > 32 * 1024**2:
+    parent = ROOT / ".maturin/q121-16-7/attempt-001"
+    names = ("carry-capacity-recovery-01", "carry-metadata-cold-01", "carry-metadata-cold-02", "carry-metadata-cold-03",
+        *("carry-dedup-approved-" + n for n in ("01", "02", "03", "04")),
+        "carry-dedup-resource-diagnostic-01")
+    result["combined_retained_bytes"] = base.retained_allocation((context.lane,
+        *(parent / name for name in names)))
+    if result["combined_retained_bytes"] > 64 * 1024**2:
         raise ValueError("combined cold capacity retained guard")
     return result
 
 
 ORIGINAL_RESOURCES = base.resources
+ORIGINAL_SPENT = base.spent
+
+
+def prior_cost():
+    seconds, pins = 90.0, {}
+    for folder in (PRIOR, PRIOR.with_name("carry-metadata-cold-02")):
+        for path in sorted(folder.glob("commands/*/custody.json")):
+            value = json.loads(path.read_bytes())
+            receipt = path.with_name("receipt.json")
+            if value["controller_receipt_sha256"] != q.digest(receipt):
+                raise ValueError("prior cold command debit drift")
+            seconds += value["wall_seconds"]
+            for member in (path, receipt): pins[str(member.relative_to(ROOT))] = q.digest(member)
+        path = folder / "cleanup/receipt.json"
+        seconds += json.loads(path.read_bytes())["wall_seconds"]
+        pins[str(path.relative_to(ROOT))] = q.digest(path)
+    path = PRIOR.with_name("carry-metadata-cold-02") / "prior-empty-scratch-cleanup/cleanup/receipt.json"
+    seconds += json.loads(path.read_bytes())["wall_seconds"]
+    pins[str(path.relative_to(ROOT))] = q.digest(path)
+    return seconds, pins
+
+
+def spent(context, *, permit_failure=False):
+    return prior_cost()[0] + ORIGINAL_SPENT(context, permit_failure=permit_failure)
 
 
 def configure():
     controller.ORDER, controller.TESTS, controller.ADMISSION = ORDER, TESTS, ADMISSION
-    controller.LIMITS = LIMITS
+    controller.LIMITS, controller.DEADLINE = LIMITS, DEADLINE
     controller.configure()
     base.resources = resources
+    base.spent = spent
 
 
 def seal(context):
@@ -62,6 +94,22 @@ def seal(context):
         raise ValueError("fresh unexpired cold lane required")
     source, deps = base.source_inventory(context), base.python_dependencies()
     pins = {**source, **deps["pins"], SIDECAR: q.digest(ROOT / SIDECAR)}
+    prior_seconds, prior_pins = prior_cost()
+    pins.update(prior_pins)
+    previous = json.loads((PRIOR / "seal.json").read_bytes())
+    images = json.loads((PRIOR / "source-successor-preimages.json").read_bytes())
+    for name, sha in previous["source_pins"].items():
+        if name in images:
+            if images[name]["sha256"] != sha or hashlib.sha256(images[name]["utf8"].encode()).hexdigest() != sha:
+                raise ValueError("prior metadata source preimage drift")
+        elif q.digest(ROOT / name) != sha:
+            raise ValueError("unchanged storage source drift: " + name)
+    for path in (PRIOR / "seal.json", PRIOR / "source-successor-preimages.json"):
+        pins[str(path.relative_to(ROOT))] = q.digest(path)
+    reused = completed_prefix(PRIOR)
+    for number in reused:
+        path = PRIOR / "inspection" / f"case-{number:03d}.json"
+        pins[str(path.relative_to(ROOT))] = q.digest(path)
     for path in (OLD / "archive.json", PREP / "result.json", PREP / "manifest.json"):
         pins[str(path.relative_to(ROOT))] = q.digest(path)
     if q.digest(OLD / "archive.json") != MANIFEST_SHA: raise ValueError("original complete Carry manifest drift")
@@ -80,6 +128,7 @@ def seal(context):
     q.save(context.lane / "seal.json", dict(schema="quantbt.q121167.cold_metadata_lane.v1", pins=pins,
         source_pins=source, tests=TESTS, commands={n: context.command(n) for n in ORDER},
         deadline=controller.DEADLINE, limits=LIMITS, all_writers_done=True,
+        prior_command_seconds=prior_seconds, reused_case_prefix=len(reused),
         selected=selected, resources=before, financial_calls_authorized=0,
         classification="HISTORICAL_UNVERIFIED_AND_AUTHORED_STORAGE_SHAPES_NOT_STUDY"))
     return dict(status="SEALED_COLD_METADATA", pins=len(pins), resources=before)
@@ -113,11 +162,28 @@ def inspect(context, sealed):
     if len({r.task.origin for r in revisions}) != 28: raise ValueError("original origin census differs")
     output = context.lane / "inspection"
     output.mkdir()
+    q.save(output / "original-revisions.json", dict(status="RESTORED_UNVERIFIED_NOT_FIT_AUTHORITY",
+        original_revision_ids=original_ids, origins=[r.task.origin.isoformat() for r in revisions],
+        original_manifest_sha256=MANIFEST_SHA, count=len(revisions)))
     rows, maxima = [], {}
+    prior = completed_prefix(PRIOR)
+    prior_maxima = {}
+    for number, row in prior.items():
+        if row["role"] not in prior_maxima or row["raw_bytes"] > prior[prior_maxima[row["role"]]]["raw_bytes"]:
+            prior_maxima[row["role"]] = number
+    reconstruct = set(prior_maxima.values())
     started = time.monotonic()
 
     def case(role, ordinal, payload):
         number = len(rows) + 1
+        reused = prior.get(number)
+        if reused is not None:
+            if (role, ordinal) != (reused["role"], reused["ordinal"]):
+                raise ValueError("prior case role/ordinal mismatch")
+            if number not in reconstruct:
+                rows.append(reused)
+                q.save(output / f"case-{number:03d}.json", reused)
+                return
         q.save(output / f"intent-{number:03d}.json", dict(role=role, ordinal=ordinal,
             scope="REPRODUCIBLE_COLD_DERIVATIVE_NOT_FINANCIAL_OUTPUT", raw_body_available=False))
         chunk = ColumnarResearchTableV1.from_records(table_name=role, chunk_id=f"cold:{role}:{ordinal}",
@@ -128,6 +194,9 @@ def inspect(context, sealed):
             restored = restore_chunk(decode(raw))
             if restored.logical_digest != chunk.logical_digest or encode(decode(raw)) != raw:
                 raise ValueError("complete current codec/chunk roundtrip differs")
+            if reused is not None and (len(raw) != reused["raw_bytes"]
+                    or store.digest(raw) != reused["raw_sha256"] or chunk.logical_digest != reused["logical_digest"]):
+                raise ValueError("reconstructed prior largest case differs")
         except BaseException as error:
             if raw is not None:
                 store.write_file(output, f"failure-{number:03d}.json.gz", gzip.compress(raw, mtime=0))
@@ -172,9 +241,7 @@ def inspect(context, sealed):
         panel = FrozenLabelPanel(fake.task_id, base_ids, (base_ids[0], *extras), extras,
             fake.decision_sealed_at, tuple(("anchor" if i == 0 else "storage", key) for i, key in enumerate(base_ids)),
             policy_id="AUTHORED_STORAGE_ONLY_NOT_SELECTION")
-        outcomes = tuple(CandidateForwardRecord(fake.task_id, c.evaluation_id, replace(c.observation,
-            window_start=fake.forward_start, window_end=fake.forward_end, input_frontier=fake.forward_end,
-            input_signature="authored-storage-forward-" + str(fi)), revision.revision_available_at, 3600)
+        outcomes = tuple(storage_outcome(fake, c, revision.outcomes[0])
             for c in candidates if c.evaluation_id in panel.members)
         synthetic.append(SealedTaskRevision(fake, panel, outcomes, revision.revision_available_at,
             verification="unverified"))
@@ -218,8 +285,50 @@ def inspect(context, sealed):
         wall_seconds=time.monotonic() - started, process_peak_rss_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024,
         native_accounts=0, optimizer_proposals=0, model_fits=0, actual_work_public_metadata="NOT_YET_QUALIFIED",
         whole_study_admitted=False)
+    result.update(reused_completed_cases=len(prior), reconstructed_prior_bodies=len(reconstruct),
+        fresh_cases=len(rows) - len(prior), reuse_scope="WORKER_REPORTED_PREFIX_WITH_SOURCE_AND_FILE_CLOCK_CUSTODY")
     q.save(output / "result.json", result)
     return result
+
+
+def completed_prefix(folder):
+    out = folder / "commands/inspect"
+    receipt = json.loads((out / "receipt.json").read_bytes())
+    custody = json.loads((out / "custody.json").read_bytes())
+    if receipt["source_unchanged"] is not True or custody["controller_receipt_sha256"] != q.digest(out / "receipt.json"):
+        raise ValueError("prior interrupted source custody required")
+    entry = json.loads((out / "entry.json").read_bytes())
+    if receipt["command"] != entry["command"] or entry["python_financial_calls_authorized"] != 0:
+        raise ValueError("prior cold-only command binding required")
+    stop = (out / "custody.json").stat().st_mtime_ns
+    rows = {}
+    for path in sorted((folder / "inspection").glob("case-*.json")):
+        info = path.lstat()
+        if (not stat.S_ISREG(info.st_mode) or info.st_nlink != 1
+                or not int(entry["started_at"] * 10**9) <= info.st_ctime_ns <= stop):
+            raise ValueError("prior case file changed outside command clock")
+        number = int(path.stem.split("-")[1])
+        if number != len(rows) + 1: raise ValueError("prior case prefix has a hole")
+        value = json.loads(path.read_bytes())
+        if (set(value) != {"role", "ordinal", "raw_bytes", "gzip_bytes", "raw_sha256", "logical_digest"}
+                or type(value["role"]) is not str or type(value["ordinal"]) is not int
+                or any(type(value[k]) is not int for k in ("gzip_bytes", "raw_bytes"))
+                or not 0 <= value["ordinal"] < 28 or not 0 < value["gzip_bytes"] <= value["raw_bytes"] <= 64 * 1024**2
+                or any(type(value[k]) is not str or len(value[k]) != 64
+                    or any(c not in "0123456789abcdef" for c in value[k]) for k in ("raw_sha256", "logical_digest"))):
+            raise ValueError("prior case descriptor invalid")
+        rows[number] = value
+    if not 0 < len(rows) < 141: raise ValueError("incomplete bounded prefix required")
+    return rows
+
+
+def storage_outcome(task, candidate, template):
+    from quantbt.optimization.meta_selection.records import CandidateForwardRecord
+    observation = replace(candidate.observation, window_start=task.forward_start,
+        window_end=task.forward_end, input_frontier=task.forward_end,
+        input_signature="authored-storage-forward-" + task.task_id)
+    return CandidateForwardRecord(task.task_id, candidate.evaluation_id, observation,
+        template.label_available_at, template.reporting_lag_seconds, template.publication_order)
 
 
 def worker(context, name):

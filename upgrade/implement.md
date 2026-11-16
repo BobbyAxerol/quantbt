@@ -49965,6 +49965,27 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**141case metadata/calendar scope closed /2026-11-15UTC:**
+[report](../docs/upgrades/q121-16/CARRY_METADATA_COMPLETION_REPORT.md): strict28
+unverified revisions,128x18authored storage shapes and actual28fold calendars;
+113completed declarations reused/5largest bodies rebuilt/28fresh cases, all141
+scoped roundtripsPASS.285prior/12current overlapping source tests/architecture
+and hostcleanupPASS; largest11.60MB, peak295MB,0finance/search/fit/build. Prior
+clock/time/resource FAILs preserved, combined60.68MB/64MiB. Full actual-work/
+public metadata, runtime/preparation source custody and whole-queue admission
+remain open; unchanged28x128Carry not launched. Separate
+[Mode1review](../docs/upgrades/q121-16/MODE1_LEGACY_JOIN_REVIEW.md) identifies final
+deployment binding, neutral source/planner legacy join and measurement adapter
+as concrete next source work; baseline missing authority stays INCONCLUSIVE.
+
+**Fresh cold metadata completion /2026-11-15 23:24:08UTC:**
+[admission](../docs/upgrades/q121-16/CARRY_METADATA_COMPLETION_ADMISSION.md)
+registers cold02within the continuing owner scope: strict28unverified revisions,
+141storage/calendar cases, source/architecture before decode, no finance/fit.
+Combined64MiBprospective allowance preserves the old33.9MB/32MiBFAIL rather than
+relabeling it; old empty test scratch and new synthetic scratch get host cleanup.
+Otherowners, unchanged full28x128Carry, Mode1matched, soak and16.8stay required.
+
 **Owner-approved exact evidence dedup /2026-11-15UTC:**
 [current report](../docs/upgrades/q121-16/CARRY_APPROVED_DEDUP_REPORT.md):
 429groups/2611pathsPASS,2182duplicate paths replaced,3024433152Blast-link

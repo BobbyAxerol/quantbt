@@ -248,7 +248,7 @@ def run(context, name):
     from .domains166_signal import run_guarded
     start = time.monotonic()
     def allowance(c):
-        return min(LIMITS[name + "_seconds"], 600 - spent(c) - 30, DEADLINE - time.time() - 30)
+        return min(LIMITS[name + "_seconds"], LIMITS["command_seconds"] - spent(c) - 30, DEADLINE - time.time() - 30)
     controller.ORDER, controller.WITNESSES = ORDER, ()
     controller.verify, controller.resources, controller.spent = verify, resources, spent
     controller.available_seconds = allowance
