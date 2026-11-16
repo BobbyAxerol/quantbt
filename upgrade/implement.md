@@ -49965,6 +49965,31 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Dense pair qualification /2026-11-16UTC:**
+[report](../docs/upgrades/q121-16/CARRY_DENSE_ROLE_REPORT.md)/
+[index](../docs/upgrades/q121-16/carry_dense_role_result.json):two new accounts,
+254fills/730valid daily grids each, score/audit whole-account parity and exact
+independent money oraclePASS(error<=3.637978807091713e-12USDT),0optimizer/fit/
+build/download. Execution+capture10.994249/11.419569s, full archives1863680/
+2166784B; callerphysical16MiBgate separate from unchanged64MiBwriter transport.
+21current source nodes(11reuse/10fresh), architecture/stage/surface/zero-account
+prep/controls/reconcile/cold checks/hostcleanupPASS. Prior partial timer and
+node-IDseal failure kept; new complete custody/cache guard source-bound, no
+engine speedup claim. Charged428.927373/1800s; combined10895360B/48MiB, host147/
+8320pins, observedfree+6074368B. Fullqueue admission remains separate. Read-only
+[Mode1next diagnostic map](../docs/upgrades/q121-16/MODE1_NEXT_DIAGNOSTIC_ROUTE_MAP.md)
+is design-only, no replacement of actual census/regression/remainingowners/soak/
+16.8. No CI/release; frozen28x128Carry scope remains mandatory.
+
+**Dense role pair admission /2026-11-16UTC:**
+[two-account engineering gate](../docs/upgrades/q121-16/CARRY_DENSE_ROLE_ADMISSION.md)
+registers3/0.5/fold16/730Dscore-audit on current exact1913wheel/original writer,
+selected solely from retained254fill activity. Pure/architecture/fresh native
+identity/zero-account preparation precede finance; full capture/readback/oracle/
+parity mandatory, no optimizer/oldaccount rerun/core/Rust/tools change or build.
+Fresh06:43--08:13UTC/1800seconds/two slots/120sper account,48MiBretained/
+128MiBscratch/RSS512MiBsource2GiBfinance/5GiBreserve. Wholequeue still separate.
+
 **Retained activity census result /2026-11-16UTC:**
 [report](../docs/upgrades/q121-16/CARRY_ACTIVITY_REUSE_REPORT.md)/
 [index](../docs/upgrades/q121-16/carry_activity_reuse_result.json):9fresh nodes/
