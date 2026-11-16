@@ -21,6 +21,19 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 ## Q121-16.7 Current Source Progress
 
 **Current snapshot, 16 November 2026:**
+[actual Mode1 diagnostic](MODE1_ORIGINAL_RUNTIME_REPORT.md) ran the original
+16-attempt/four-fold fixture once. Public execution returned; raw public graph
+then exceeded its 2 MiB monolithic value budget, so the whole receipt stays
+FAIL_RETAINED. Cold audit verified61native packets/60bit-exact scalar-terminal
+joins and reduced original native/source work:61actual account starts,
+23,076scored steps/1,543fills/64strategy dispatches; callbacks NOT_APPLICABLE,
+not zero. Complete5,362-row cProfile retained, but the original public graph and
+phase-span snapshot are unavailable. No financial retry. WT0449f66adds an
+explicit chunked graph transport,125current affected source nodes/architecture
+and hostcleanupPASS; no actual complete chunked-run or matched-speed claim.
+Mode1regression, Carry continuation, remaining16.7/16.8requirements stay open.
+
+Latest Carry-only snapshot:
 [payload recovery](CARRY_PREFIX_PAYLOAD_RECOVERY_REPORT.md) decoded all 14,551
 selected objects after a sealed forecast: 2,063 COMPLETE /1,505 PRUNED, exact
 objective checks, all 3,456 returned records joined across 27 complete folds.

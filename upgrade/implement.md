@@ -49965,6 +49965,36 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Original Mode1 runtime/cold work / 2026-11-16 UTC:**
+[report](../docs/upgrades/q121-16/MODE1_ORIGINAL_RUNTIME_REPORT.md),
+[index](../docs/upgrades/q121-16/mode1_original_runtime_result.json),
+[admission](../docs/upgrades/q121-16/MODE1_ACTUAL_RUNTIME_ADMISSION.md).
+WT0449f66binds actual source/native owners and explicit chunked graph transport;
+canonical financial/Rust source unchanged. Original4096-row/four-fold/global
+Mode1fixture ran once:16attempts,7COMPLETE/9duplicatePRUNED. Original public call
+returned, then graph publication exceeded monolithic2MiB; receipt stays
+FAIL_RETAINED, missing public graph/phase-span snapshot not reconstructed.
+Cold readback61native packets/60scalar-terminal bit joins; allowlisted metadata
+roundtrips/existing ledger establish61actual native account starts,61FFIcalls,
+64strategy dispatches,23,076scored calendar steps and1,543fills/commands.
+Callbacks NOT_APPLICABLE/null; starts are explicit native fields, not return
+counts. Scoped counter coverage complete, independent public roster still
+missing. Full5362-row cProfile retained:10.436134sinstrumented call includes
+6.580610sinput custody plus original cold JIT; nested values not additive or
+matched/product latency. No claim of closing historical10.66%p50regression.
+Explicit chunked_v2uses existing64MiBlogical section/<=2MiBwire pieces, preserving
+default2MiB/native/financial/whole caps;125current affected source nodes
+(123verified unchanged reuse+two fresh), architecture/hostcleanupPASS, not an
+actual complete chunked financial run. All metadata/import/immutable-fixture/
+auxiliary failures and preimages kept, no financial retry. Cleanup175PIDs/
+14960protected files/all7977Carry pins;1482synthetic files/four internal links/
+611dirs removed after lossless failed-fixture custody. Observedfree+17616896B,
+final9144430592B/5940363inodes; scratch0, proof110886912B/896MiB and inclusive
+WT184418304B/1GiB. Charged359.916894/1200sincluding conservative booking; same
+18:57:11UTCstop. Carry remains27/28/terminalFAIL; full public/matched/Carry/
+remaining-owner/reset/cancel/soak/16.8requirements mandatory. No canonical
+integration/build/CI/release/default/method change or goal-scope reduction.
+
 **Carry proposal/model data recovery / 2026-11-16 UTC:**
 [report](../docs/upgrades/q121-16/CARRY_PREFIX_PAYLOAD_RECOVERY_REPORT.md),
 [index](../docs/upgrades/q121-16/carry_prefix_payload_recovery_result.json),
