@@ -1,0 +1,319 @@
+{
+  "audit": {
+    "audit": {
+      "account_state_declarations": {
+        "INTENT_ONLY": 1,
+        "SUPPLEMENT_DECLARED": 2535
+      },
+      "actual_account_starts": null,
+      "actual_native_invocations": null,
+      "actual_work_qualified": false,
+      "checkpoint_qualified": false,
+      "declared_object_encoded_bytes": 466172934,
+      "declared_object_raw_bytes": 4059845532,
+      "delivered_header_bytes": 29178148,
+      "disposition": "STRUCTURAL_PREFIX_ONLY_NOT_CHECKPOINT",
+      "financial_qualified": false,
+      "full_study_qualified": false,
+      "header_reads": 32355,
+      "kind_declarations": {
+        "account_intent": 2536,
+        "binding": 1,
+        "native_packet": 2535,
+        "request": 55,
+        "supplement": 2535,
+        "table_chunk": 24692
+      },
+      "observed_head_sha256": "42cb76ca893c6d69722f45999c8d99e2c0dc643427fda6cbd0258adf403bcee4",
+      "original_terminal_head_authenticated": false,
+      "payloads_read": false,
+      "pending_declared_accounts": [
+        2535
+      ],
+      "records_consumed": 32354,
+      "schema": "quantbt.q121167.prefix_header_audit.v1",
+      "table_chunk_declarations": {
+        "meta_decisions": 27,
+        "meta_models": 13,
+        "meta_origins": 27,
+        "meta_snapshots": 28,
+        "meta_task_revisions": 27,
+        "native_dispatch": 2536,
+        "native_retained": 2535,
+        "objective_raised": 1505,
+        "objective_returned": 2063,
+        "proposal_intent": 3569,
+        "proposal_terminal": 3568,
+        "returned_candidates": 240,
+        "returned_selection": 27,
+        "returned_trials": 3456,
+        "window_complete": 2535,
+        "window_intent": 2536
+      },
+      "table_row_declarations": {
+        "meta_decisions": 27,
+        "meta_models": 13,
+        "meta_origins": 27,
+        "meta_snapshots": 28,
+        "meta_task_revisions": 27,
+        "native_dispatch": 2536,
+        "native_retained": 2535,
+        "objective_raised": 1505,
+        "objective_returned": 2063,
+        "proposal_intent": 3569,
+        "proposal_terminal": 3568,
+        "returned_candidates": 240,
+        "returned_selection": 27,
+        "returned_trials": 3456,
+        "window_complete": 2535,
+        "window_intent": 2536
+      },
+      "unique_object_descriptors": 29819
+    },
+    "error": null,
+    "execution_boundary_denials": [],
+    "financial_invocations": 0,
+    "index_bytes": 4770608,
+    "index_records": 32354,
+    "index_sha256": "91cbaaa425d20224d5bd937b55b9c16b1bda0004474fa9de6c470c12be0dd439",
+    "input_header_bytes_cumulative": 29178516,
+    "io_boundary_denials": [],
+    "native_boundary_denials": [],
+    "optimizer_proposals": 0,
+    "original_terminal_authentication": false,
+    "status": "HEADER_PREFIX_PASS",
+    "wall_seconds": 11.822868603048846
+  },
+  "cleanup": {
+    "busy": [],
+    "directories_removed": 385,
+    "files_removed": 964,
+    "free_bytes": 9248526336,
+    "free_inodes": 5944451,
+    "host_pids": 174,
+    "inclusive_worktree_bytes": 154103808,
+    "last_link_file_allocation_removed": 3481600,
+    "links_unlinked": 2,
+    "native_invocations": 0,
+    "observed_free_delta": 4820992,
+    "original_evidence_deleted": false,
+    "original_pins": 7977,
+    "proof_retained_bytes": 79724544,
+    "protected_files": 13114,
+    "source_scratch_bytes": 0,
+    "status": "PASS",
+    "wall_seconds": 5.501463025109842
+  },
+  "command_accounting": {
+    "additional_conservative_unmetered_command_allowance": 120,
+    "all_dependency_io_metered": false,
+    "cap_seconds": 600,
+    "initial_and_final_booked_seconds": 80,
+    "not_a_benchmark": true,
+    "recorded_wall_seconds": 40.791673463070765,
+    "total_charged_seconds": 240.79167346307077
+  },
+  "evidence": {
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-prefix-cleanup-01/delete-intent.json": {
+      "bytes": 252,
+      "sha256": "5ce5e1e672fd7219c075a1dd7c1d339511fbbddc55a710bf5b0fa4df44f8cc58"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-prefix-cleanup-01/failed-scratch-readback.json": {
+      "bytes": 138,
+      "sha256": "ca0cb3166822d77a1fc66161f72d5e976cda3e8849bc824e74bd9dc41cd958a3"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-prefix-cleanup-01/failed-source-scratch.tar.gz": {
+      "bytes": 8028,
+      "sha256": "a2c291a5bc81c623dae99b07542288bb88ff704e83878970447a92e24ffbed81"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-prefix-cleanup-01/inventory.json": {
+      "bytes": 603120,
+      "sha256": "e6a4ccd53378a7fd218eb5dfb602fea9f817a56788affc7b8c8a4551388b552f"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-prefix-cleanup-01/protected-delta.json": {
+      "bytes": 78596,
+      "sha256": "779d419662ca6bd0df4086d9665e657aa69fc88905b4c9b807bad9f5fa5ca81d"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-prefix-cleanup-01/ready-to-delete.json": {
+      "bytes": 656,
+      "sha256": "93ad6ac8576306dd5a6971471c94e8253f8e25483760cf40dc09d5031aee2fe0"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-prefix-cleanup-01/receipt.json": {
+      "bytes": 531,
+      "sha256": "cee1ef552185f7f7c0bece831dad5b4fea81e01cd54fe633c24de1887aa4227c"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-prefix-runtime-01/audit_worker.py": {
+      "bytes": 4945,
+      "sha256": "e9760ace97f166d8c709ccf4948923d72f9770b2ef99005648838cbcdb97c184"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-prefix-runtime-01/entry.json": {
+      "bytes": 1433,
+      "sha256": "ce03c635991fa4a9315a07acb266ed41bfc788c76aea74c20a42bc526c8b116e"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-prefix-runtime-01/header-index.ndjson": {
+      "bytes": 4770608,
+      "sha256": "91cbaaa425d20224d5bd937b55b9c16b1bda0004474fa9de6c470c12be0dd439"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-prefix-runtime-01/host-preflight.json": {
+      "bytes": 476,
+      "sha256": "fd7598f0e16704d2313de8d8c93fc0dec5af9e2bf47d02d54dfd0e8de00840f3"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-prefix-runtime-01/observed-roster.json.gz": {
+      "bytes": 511602,
+      "sha256": "284b32be985cd5a5aa8ef6280be9b3e10ba692dd3f447d196047a9563cd0f097"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-prefix-runtime-01/readback.json": {
+      "bytes": 702,
+      "sha256": "bc8544732fadb48625a1c5497e59c5ca27a86cfda429d41f5cd14fad91caa1d6"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-prefix-runtime-01/receipt.json": {
+      "bytes": 259,
+      "sha256": "abf1fbf63199d35233e40746c0a9f211715b3da9ddc3f8e8a1b28c1727442948"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-prefix-runtime-01/summary.json": {
+      "bytes": 2626,
+      "sha256": "a5b6c48de1b57a8190245f2f1e70ff97ee6989690cce0785383dfc54c6016b3b"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-prefix-source-01/commands/pure/test-results.json": {
+      "bytes": 28503,
+      "sha256": "632dfcd219c0010638e549d69248ca51320d2567f7648f8b6f6bc0b214d0e1bb"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-prefix-source-01/entry.json": {
+      "bytes": 270685,
+      "sha256": "96470a087b0fab90ffcb98a77224275ccb2a84d695244a828494725e574d15b8"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-prefix-source-01/receipt.json": {
+      "bytes": 257,
+      "sha256": "1417f644e5130d667afcedc8a33f6b4ebabdf3fd31e7f09786081d8aca55fc42"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-prefix-source-02/architecture/receipt.json": {
+      "bytes": 107,
+      "sha256": "7b58ccd5be14ed01b7d6afa07cc36a83b7df5106e48969b9833c07b89b9c1694"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-prefix-source-02/commands/pure/test-results.json": {
+      "bytes": 58954,
+      "sha256": "9465af077ef44842791b745d96439cc453253b797a3f37ff2d70aeacea7b6926"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-prefix-source-02/entry.json": {
+      "bytes": 289305,
+      "sha256": "092858a2e2cb1ad83f542036e252f35b87730e30d100bac5ba812804875e34d3"
+    },
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-prefix-source-02/receipt.json": {
+      "bytes": 259,
+      "sha256": "84af3adfaee9b9bd903e6accd32b528d0fb5a33192b2138e4f4fc782d174301c"
+    }
+  },
+  "node_roster": {
+    "fresh": [
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_byte_and_record_caps_reject_before_out_of_budget_reads",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_failure_sink_or_repeated_scan_cannot_replay_reads",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_shared_object_descriptor_guard_without_opening_payload[shard]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_shared_object_descriptor_guard_without_opening_payload[part_length]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_shared_object_descriptor_guard_without_opening_payload[sha]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_shared_object_descriptor_guard_without_opening_payload[encoding]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_nonfinite_or_nonobject_json_is_not_a_partial_success[{\"x\":NaN}]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_nonfinite_or_nonobject_json_is_not_a_partial_success[{\"x\":Infinity}]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_nonfinite_or_nonobject_json_is_not_a_partial_success[[]]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_nonfinite_or_nonobject_json_is_not_a_partial_success[{]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_header_read_limit_is_a_strict_bounded_integer[True]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_header_read_limit_is_a_strict_bounded_integer[0]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_header_read_limit_is_a_strict_bounded_integer[-1]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_header_read_limit_is_a_strict_bounded_integer[1.5]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_header_read_limit_is_a_strict_bounded_integer[67108865]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_pinned_but_invalid_intent_is_still_rejected[schema]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_pinned_but_invalid_intent_is_still_rejected[binding]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_pinned_but_invalid_intent_is_still_rejected[extra]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_pinned_but_invalid_intent_is_still_rejected[boolean_limit]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_pinned_but_invalid_intent_is_still_rejected[unbounded_limit]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_same_raw_object_cannot_declare_conflicting_encoded_identity",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_native_path_must_be_absolute_without_traversal_even_without_open[../native]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_native_path_must_be_absolute_without_traversal_even_without_open[/a/../native]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_native_path_must_be_absolute_without_traversal_even_without_open[relative/native]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_source_roster_marker_cannot_hide_a_later_record",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_header_mutation_during_read_retains_exact_delivered_debit",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_new_terminal_marker_during_scan_is_not_accepted",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_shared_request_bytes_never_share_accounts_or_policy_decisions",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_native_request_identity_is_not_the_full_byte_identity",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_chunked_bytes_exact_dedup_and_immutable_readback",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_full_chunk_rows_statuses_labels_and_metadata_survive",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_finish_account_retains_all_declared_extras_without_native_duplication",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_native_is_durable_before_supplement_failure_and_no_retry",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_cannot_publish_score_before_native_or_seal_incomplete_account",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_native_packet_cannot_be_substituted_for_second_account",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_finite_limits_fail_closed_and_retain_prefix[max_bytes-1]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_finite_limits_fail_closed_and_retain_prefix[max_object_bytes-1]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_finite_limits_fail_closed_and_retain_prefix[max_records-1]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_finite_limits_fail_closed_and_retain_prefix[max_accounts-1]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_limit_schema_is_strict[0]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_limit_schema_is_strict[-1]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_limit_schema_is_strict[True]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_limit_schema_is_strict[1.5]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_limit_schema_is_strict[1152921504606846976]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_root_is_create_only_and_parent_symlink_rejected",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_corruption_or_orphan_fails_complete_readback[record]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_corruption_or_orphan_fails_complete_readback[manifest]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_corruption_or_orphan_fails_complete_readback[commit]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_corruption_or_orphan_fails_complete_readback[intent]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_corruption_or_orphan_fails_complete_readback[blob]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_corruption_or_orphan_fails_complete_readback[orphan]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_corruption_or_orphan_fails_complete_readback[orphan-blob]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_corruption_or_orphan_fails_complete_readback[native]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_full_account_publisher_uses_one_packet_and_missing_root_is_not_recovery",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_stream_is_explicitly_a_single_record_iterator_not_a_full_result_cache",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_missing_source_ledger_chunks_or_rows_cannot_be_sealed[roster0]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_missing_source_ledger_chunks_or_rows_cannot_be_sealed[roster1]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_missing_source_ledger_chunks_or_rows_cannot_be_sealed[roster2]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_copied_native_packet_cannot_bind_to_different_policy",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_native_budget_checked_before_any_packet_publication",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_finish_account_does_not_touch_score_before_native",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_rehashed_record_cannot_omit_required_payload_fields[binding-object]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_rehashed_record_cannot_omit_required_payload_fields[account_intent-binding]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_rehashed_record_cannot_omit_required_payload_fields[supplement-object]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_rehashed_record_cannot_omit_required_payload_fields[account_intent-native_binding_sha256]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_object_shard_parent_entries_are_fsynced_before_record_publication",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_final_wrapper_metadata_history_and_actual_score_declared_fields",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_boolean_census_cannot_impersonate_zero_count[account_intents]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_boolean_census_cannot_impersonate_zero_count[table_chunks]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_study_archive.py::test_pure_capacity_reservation_precedes_native_and_writes_nothing"
+    ],
+    "reused": [
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_complete_header_prefix_without_any_blob_or_native_path_is_not_checkpoint",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_unfinished_account_is_a_retained_intent_not_a_zero_or_a_native_start",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_changed_record_field_or_hash_chain_is_rejected[ordinal]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_changed_record_field_or_hash_chain_is_rejected[previous]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_changed_record_field_or_hash_chain_is_rejected[schema]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_changed_record_field_or_hash_chain_is_rejected[payload]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_changed_record_field_or_hash_chain_is_rejected[kind]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_changed_record_field_or_hash_chain_is_rejected[boolean_ordinal]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_changed_record_field_or_hash_chain_is_rejected[extra]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_roster_ownership_or_closed_archive_is_not_silently_accepted[missing]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_roster_ownership_or_closed_archive_is_not_silently_accepted[wrong_roster]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_roster_ownership_or_closed_archive_is_not_silently_accepted[symlink]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_roster_ownership_or_closed_archive_is_not_silently_accepted[commit]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_roster_ownership_or_closed_archive_is_not_silently_accepted[manifest]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_declaration_order_and_independent_identity_are_checked[native_before_intent]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_declaration_order_and_independent_identity_are_checked[supplement_before_native]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_declaration_order_and_independent_identity_are_checked[duplicate_binding]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_declaration_order_and_independent_identity_are_checked[duplicate_chunk]",
+      "upgrade/local/q121-16-7-owner-followup/tests/q12116/test_carry167_prefix_headers.py::test_parse_failure_preserves_delivered_byte_debit_and_validated_prefix"
+    ]
+  },
+  "report": "docs/upgrades/q121-16/CARRY_PREFIX_HEADER_AUDIT_REPORT.md",
+  "schema": "quantbt.q121167.prefix_header_closeout.v1",
+  "scope": {
+    "architecture": "PASS",
+    "checkpoint_recovery_qualified": false,
+    "cold_nodes_current": 89,
+    "failed_invocations_retained": 1,
+    "full_carry_qualified": false,
+    "new_native_invocations": 0,
+    "new_optimizer_proposals": 0,
+    "new_successful_nodes": 70,
+    "original_payloads_decoded": 0,
+    "reused_nodes": 19,
+    "whole_phase_qualified": false
+  },
+  "source_commit": "ff974721f8c54634c78ecccf34dde51b26646be5",
+  "source_scope": "ISOLATED_WORKTREE_ONLY_NOT_CANONICAL_INTEGRATION",
+  "status": "HEADER_PREFIX_PASS_NOT_COMPLETE_STUDY"
+}

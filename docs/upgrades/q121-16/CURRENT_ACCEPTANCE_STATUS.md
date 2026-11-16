@@ -20,6 +20,20 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Current snapshot, 16 November 2026:**
+[header audit](CARRY_PREFIX_HEADER_AUDIT_REPORT.md) verified all 32,354 original
+record headers and their SHA chain with 29,178,516 B cumulative header input;
+89 current cold nodes, architecture, index readback and host cleanup PASS.
+The original Carry run is **terminal FAIL_RETAINED, 27/28 origins**, not a live
+or completed study. Header declarations include 3,568 terminal proposal rows,
+3,569 proposal intents and one account intent without a packet/supplement;
+payload/status/accounting/work and exact continuation remain unqualified.
+The [TPE source audit](CARRY_TPE_STATE_TRANSITION_SOURCE_AUDIT.md) describes
+conditional reconstruction obligations, not recovered state. No finance was
+rerun. Exact 429-group dedup was already completed and was not repeated.
+Earlier checkpoints below preserve their historical scope; their old
+`NOT_ADMITTED`/live/preparation language is not today's runtime disposition.
+
 [Carry entry authority](CARRY_RUNTIME_AUTHORITY_SOURCE_REPORT.md):218current
 nodes(187fresh/31verified reuse), architecture/five hostcleanupsPASS. Correct
 Carry verifier/worker admission and explicit source pure timeout retain defaults

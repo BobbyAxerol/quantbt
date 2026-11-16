@@ -49965,6 +49965,31 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Carry header-only recovery census / 2026-11-16 UTC:**
+[report](../docs/upgrades/q121-16/CARRY_PREFIX_HEADER_AUDIT_REPORT.md),
+[index](../docs/upgrades/q121-16/carry_prefix_header_audit_result.json),
+[admission](../docs/upgrades/q121-16/CARRY_PREFIX_HEADER_AUDIT_ADMISSION.md).
+WT `ff97472` adds bounded header-only parsing and shared unchanged descriptor
+validation; canonical financial/runtime source is untouched. 89 current cold
+nodes (19 exact unchanged reuse + 70 fresh), architecture, all 32,354 real
+headers/hash chain and index readback PASS. Cumulative header input 29,178,516 B;
+index 4,770,608 B. Declared 3,568 terminal proposals / 3,569 intents; 2,535 packet
+and supplement declarations / 2,536 account intents, pending ID 2,535. Payloads
+unread: actual starts/states/financial/work/optimizer recovery remain unknown,
+not zero or PASS. Original run terminal FAIL_RETAINED/-15, 27/28 origins; no
+restart, seed-only recovery or finance. TPE source sidecar records conditional
+state-reconstruction obligations, not a recovery certificate. Initial assertion
+FAIL kept; source successor changes only its exact expected error. Charged
+240.791673/600 s incl 200 s conservative booking; same 16:16:51 UTC hard stop.
+Host cleanup: 174 PIDs / 13,114 protected files / all 7,977 original pins; only
+964 synthetic files / two links / 385 directories removed, failed fixtures
+losslessly retained/readback. Scratch zero; observed free +4,820,992 B, final
+9,248,526,336 B; proof 79,724,544 B / 100 MiB, inclusive WT 154,103,808 B / 180
+MiB before small index/docs. Exact 429-group dedup was already complete, not
+repeated on the repeated approval. Carry payload/accounting/recovery, actual
+Mode1/remaining owners/matched/reset/cancel/soak and 16.8 remain mandatory;
+no canonical integration/CI/release or scope reduction.
+
 **Mode1 original worker/input source and Carry terminal /2026-11-16UTC:**
 [source report](../docs/upgrades/q121-16/MODE1_ORIGINAL_WORKER_SOURCE_REPORT.md)/
 [index](../docs/upgrades/q121-16/mode1_original_worker_source_result.json),
