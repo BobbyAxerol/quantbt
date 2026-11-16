@@ -49965,6 +49965,33 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Mode1 original worker/input source and Carry terminal /2026-11-16UTC:**
+[source report](../docs/upgrades/q121-16/MODE1_ORIGINAL_WORKER_SOURCE_REPORT.md)/
+[index](../docs/upgrades/q121-16/mode1_original_worker_source_result.json),
+WTcommitc44af80 joins actual engine/scorer config/ranges/data custody, complete
+input snapshots, existing profile/original-output writer/census/readback. Unknown
+or changed inputs block; no frozen-default repair. Registered literal strategy
+function fields become source references without executing getters/functions;
+general codec guards unchanged.161initial nodes/105PASS/1FAIL;72continuation
+nodes/34complete before scratch guard;38remainingPASS=177currentunique. Source
+sequence positive uses authored/literal reconciliation; real incomplete-ledger
+negative stays blocked.0actualfactory/native/account/optimizer/JIT/cProfile/build;
+architecturePASS.389.114986/600scharged incl200sread/preflight/finalbooking,
+hard14:47:51UTC; sampledRSS135905280B. Source scratch4202496>4194304Boverrun
+kept EXCEPTION_RETAINED; no cap increase, lossless434026Btar/653files verified,
+then remaining-only qualification.818syntheticfiles/oneinternallink cleaned;
+7977Carry pins/source/artifact unchanged. Parent+delta protected manifests,
+proof71618560B insideWT145969152B before<=131072Bindex, scratch0/caps76/152MiB.
+CarryPIDs now absent:FAIL_RETAINED/-15/resource guard,27/28origins through2024March,
+not finalaccount/fitPASS; exact failed resource predicateUNKNOWN. No restart.
+[cold audit](../docs/upgrades/q121-16/CARRY_TERMINAL_RECOVERY_COLD_AUDIT.md) identifies
+missing/unverified sampler continuation, prefix-work and hydration authority;
+distinct-file reads bounded, cumulative repeated IO unmeasured/not certified.
+Unused terminal allocation released as forecast only, not evidence/disk; new
+finance requires full queue admission. Next cold prefix/census, not seed replay.
+ActualMode1/Carry/remaining owners/matched/reset/cancel/soak/16.8still mandatory;
+no canonical source merge/CI/release or scientific scope reduction.
+
 **Mode1 phase-profile source /2026-11-16UTC:**
 [report](../docs/upgrades/q121-16/MODE1_PHASE_PROFILE_SOURCE_REPORT.md)/
 [index](../docs/upgrades/q121-16/mode1_phase_profile_source_result.json),
