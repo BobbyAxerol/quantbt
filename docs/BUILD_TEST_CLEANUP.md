@@ -1,5 +1,13 @@
 # Build And Test Cleanup
 
+Latest Q121-16.7[field continuation](upgrades/q121-16/CARRY_FIELD_METADATA_CONTINUATION_REPORT.md):
+224current valid source nodes (200reuse/24fresh), architecture/public+unavailable
+whole archives/exhaustive readbacks/hostcleanupPASS;0finance/native/optimizer/
+build. Host151PIDs/10597pins; empty pytest root only,0files/links, observedfree
+-24576B/final12183298048B/inodes6100325, combined87871488B/112MiB. Every old
+FAIL/prefix/source/data/artifact/env/cache kept. Scope is storage only; current
+114receipt/fullCarry/remaining16.7/16.8remain open. Full-queue reserve not admitted.
+
 Latest Q121-16.7[field metadata](upgrades/q121-16/CARRY_METADATA_FIELD_CHUNKS_REPORT.md):
 200source nodes/architecture/independent declaration/hostcleanupPASS; public
 199record prefix/timeFAIL retained, noCOMMIT/full-public or unavailablePASS.

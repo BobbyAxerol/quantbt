@@ -49965,6 +49965,31 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Field metadata storage closure /2026-11-16UTC:**
+[report](../docs/upgrades/q121-16/CARRY_FIELD_METADATA_CONTINUATION_REPORT.md)/
+[index](../docs/upgrades/q121-16/carry_field_metadata_continuation_result.json):
+200exact source nodes/declaration reused,24fresh source nodes/architecture/
+public publication+exhaustive readback/unavailable publication+exhaustive
+readback/hostcleanupPASS. Public202records/200chunks/20tables/7477row
+occurrences; unavailable520/518/11/64846. Authored storage only,0actual
+finance/proposals/fit/native/build. Public579.075672s/RSS493953024B under
+prospective900s/512MiB, no matched speedup. All89/147/199prefix FAILs stay
+UNCERTIFIED. Host151PIDs/10597pins, empty pytest root only, observedfree-24576B;
+combinedretained87871488B/112MiB, charged4597.509426/6000s. Original04:56:17UTC
+stop not reset. Full queue scenario short164732928B at cleanup; current114
+preparation output-source exception/receipt, actual full-field/queue admission,
+full28x128Carry, otherowners/Mode1matched/soak/16.8remain required. Not phasePASS.
+
+**Measured long-cold continuation /2026-11-16UTC:**
+[prospective admission](../docs/upgrades/q121-16/CARRY_FIELD_METADATA_CONTINUATION_ADMISSION.md)
+under the continuing completion auto-approval registers one new metadata writer
+with900s complete-command ceiling, not a financial retry or retrospective PASS.
+All RSS/output/economic caps and04:56:17UTC stop remain;200valid source nodes and
+declaration require exact dependency/custody reuse. Prior199record writer stays
+untouched. Cumulative6000s includes3232.836017s and new60s booking. Full public/
+unavailable readbacks, preparation exception/current receipt and all remaining
+16.7/16.8requirements remain open;0native/finance/build/CI/release in this scope.
+
 **Field partition measured result /2026-11-16UTC:**
 [report](../docs/upgrades/q121-16/CARRY_METADATA_FIELD_CHUNKS_REPORT.md)/
 [index](../docs/upgrades/q121-16/carry_field_metadata_result.json):200fresh
