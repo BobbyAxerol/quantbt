@@ -49965,6 +49965,19 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Mode1 graph source /2026-11-16UTC:**
+[report](../docs/upgrades/q121-16/MODE1_GRAPH_SOURCE_REPORT.md)/
+[index](../docs/upgrades/q121-16/mode1_graph_source_result.json):61fresh cold
+nodes+288exactunchangedreuse=349currentunique, architecture/hostauditPASS.
+WTcommit4af0d8e retains two result roots/backrefs, effective original research
+chunks/emptytables/manifests/private payloads; columnar numeric pandas custody,
+4096bar cold shape fits unchanged2MiBpubliccap. Class-AST/cold artifact scope,
+not actual endpoint/native/account/output-bound qualification. Newsourcegrant
+81.312976s+1sindexbooking; preceding219.222158scharge retained separately.
+Host160PIDs/3523pins, no scratch/deletion; canonical Carry seal/source/wheel
+unchanged. Carry9originreceipts through2022September at09:45UTC, tenthrunning.
+Actual public/scalar/native/remainingowners/matched/lifecycle/16.8still open.
+
 **Isolated Mode1 custody/roster /2026-11-16UTC:**
 [report](../docs/upgrades/q121-16/ISOLATED_MODE1_CUSTODY_ROSTER_REPORT.md)/
 [index](../docs/upgrades/q121-16/isolated_mode1_custody_roster_result.json):
