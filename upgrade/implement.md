@@ -49965,6 +49965,31 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Final-origin selected-boundary recovery /2026-11-17UTC:**
+[report](../docs/upgrades/q121-16/CARRY_SELECTED_DECISION_RECOVERY_REPORT.md),
+[index](../docs/upgrades/q121-16/carry_selected_decision_recovery_result.json).
+Actual finalfold27search reached128/128terminal attempts:85COMPLETE/43duplicate
+PRUNED,85ISnative accounts,one observed Ridge fit/selection;27old optimizers not
+rerun. Native33/0.1 versus meta60/0.0; ready00:13:38.607771940before01:00April1.
+Original studyFAIL before observer due private root/auxiliary contract;839.154s/
+530,202,624BownedRSS.151reserved slots are NOT151actual accounts; full work graph
+and public WFO return remain unqualified, no fabricatedCOMMIT. Retain1,072,412B
+overflow summary/full failure-work archive. WT2a042ebfix+81f1ec9projection:
+37+11source tests/both architecturesPASS. Cold85complete native/history/score/
+work packetsPASS (allVALID/730daily samples);67reused after2MiBjournal stop,
+only18remaining measured;247.441scombined cold commands,0newfinance/search/fit.
+Existing DecisionHandoff round-trip and85certificate/journal/bundle independent
+readbackPASS;26snapshot revisions/24trainable origins, future revision excluded,
+before-ready rejected. Not exact WFO resume, live authority or forward economics.
+Host146PIDs/29,076protected/all7977pins;4authorized source changes reconciled;
+2inactive staging files/7dirs cleaned,free+6,070,272B,evidence6,942,720B/32MiB,
+scratch0. Next: sealed post-decision recovery via existing owners/handoff,
+16-member observer/new revision, remaining selected/full continuous accounts and
+typed28-fold report; no optimizer or fit repetition. Source/clock/output/no-fit/
+fresh-origin gates precede finance. Mode1/other owners/reset/cancel/soak/16.8and
+portability remain open. No default/core/Rust/method change,CI/release or scope
+reduction; all FAIL/debits/deadlines remain recorded.
+
 **Extra prefix witnesses and coordinator source /2026-11-17UTC:**
 [report](../docs/upgrades/q121-16/CARRY_EXTRA_PREFIX_AND_COORDINATOR_REPORT.md),
 [index](../docs/upgrades/q121-16/carry_extra_prefix_and_coordinator_result.json).

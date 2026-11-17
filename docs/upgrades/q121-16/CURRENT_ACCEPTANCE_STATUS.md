@@ -20,7 +20,25 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
-**Current snapshot, 17 November 2026:**
+**Current snapshot, 17 November 2026, selected-boundary recovery:**
+[final-origin search and decision recovery](CARRY_SELECTED_DECISION_RECOVERY_REPORT.md)
+now proves128/128terminal attempts (85COMPLETE/43duplicate PRUNED),85actual IS
+accounts and one observed fit/selection. Study stopped before observer because
+the private harness misclassified its auxiliary engine; originalFAIL/oversized
+error summary are retained, no public WFO return/COMMIT invented. WT2a042eb/
+81f1ec9:37observer/custody+11strict projection source tests,architecturePASS.
+All85native/history/score/work outputs cold-qualified (85VALID/730daily samples);
+67certificates reused after journal cap,18completed in successor,0financial rerun.
+Existing immutable DecisionHandoff round-trip/whole readbackPASS;26causal snapshot
+revisions/24trainable origins, last future revision excluded, before-ready read
+rejected. This is NOT exact WFO resume or economic/forward qualification.
+Observer16-member panel, remaining selected/deployment accounts and combined
+typed28-fold reporting remain mandatory; no optimizer/fit repeat. Host146PIDs/
+29,076protected/all7977pinsPASS;2staging files/7scratch dirs cleaned,free+6,070,272B,
+new evidence6,942,720B/32MiB,scratch0. Mode1/other owners/soak/16.8remain open.
+No CI/release. [Machine index](carry_selected_decision_recovery_result.json).
+
+Previous extra-prefix/source checkpoint, before the final-origin launch:
 [extra retained accounts and coordinator source](CARRY_EXTRA_PREFIX_AND_COORDINATOR_REPORT.md)
 now qualifies28/28additional old prefix packets:26VALID/2ZERO_VARIANCE(null),
 complete request/native/history/score/work joins; subset82fills/82commands,
