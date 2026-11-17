@@ -41,22 +41,23 @@ class ReactiveMetricBoundary:
         if self._executor is not None:
             self._executor.cancel_active()
 
-    def execute(self, marker, *, include_observation=True, observer_seed=None):
+    def execute(self, marker, *, include_observation=True, observer_seed=None, physical_work=None):
         owner, task = self.runtime, marker.task
         owner._check_canceled()
         executor = self.executor()
         binding = executor.binding(marker, observer_seed=observer_seed)
+        work_options = {} if physical_work is None else {"physical_work": physical_work}
         if owner.runtime_config.worker_mode == "process":
             from ...backends.reactive_wfo_workers import ReactiveWfoWorkerError
             from .common import MetaRecordError
 
             try:
                 packet = owner._ensure_process_worker().score(marker,
-                    canceled=lambda: owner._cancel.canceled, witness_binding=binding)
+                    canceled=lambda: owner._cancel.canceled, witness_binding=binding, **work_options)
             except ReactiveWfoWorkerError as exc:
                 raise MetaRecordError("REACTIVE_WITNESS_TRANSPORT_ABORTED: " + str(exc)) from exc
         else:
-            packet, _fingerprint = executor.execute(marker, observer_seed=observer_seed)
+            packet, _fingerprint = executor.execute(marker, observer_seed=observer_seed, **work_options)
         owner._check_canceled()
         index = owner._prepared_runner.idx[task.start_bar:task.end_bar]
         packet.validate(binding=binding, index=index, initial_capital=self.score_config.account.initial_capital)

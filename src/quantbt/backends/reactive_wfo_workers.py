@@ -278,12 +278,30 @@ class ReactiveScalarSessionPoolV1:
         }
 
 
-def _worker_work_sidecar(request, sessions, session_id, generation):
+def _worker_work_sidecar(request, sessions, session_id, generation, *, original=None):
     if "physical_work" not in request:
         return {}
+    capture, error_type = None, None
+    try:
+        capture = sessions.physical_work_snapshot()
+    except BaseException as error:
+        if original is None and not isinstance(error, Exception):
+            raise
+        error_type = type(error).__module__ + "." + type(error).__qualname__
     return {"physical_work": dict(schema="quantbt.reactive.process_work.v1", session_id=session_id,
         generation=generation, request_id=request["request_id"], worker_pid=os.getpid(),
-        binding=request["physical_work"], capture=sessions.physical_work_snapshot())}
+        binding=request["physical_work"], capture=capture),
+        **({} if error_type is None else {"physical_work_error_type": error_type})}
+
+
+def _worker_owner_diagnostics(owner, *, original=None):
+    try:
+        return owner.metadata()
+    except BaseException as error:
+        if original is None and not isinstance(error, Exception):
+            raise
+        return dict(schema="quantbt-reactive-worker-diagnostics-unavailable-v1",
+                    diagnostic_error_type=type(error).__module__ + "." + type(error).__qualname__)
 
 
 def _fork_score_worker_main(
@@ -317,22 +335,23 @@ def _fork_score_worker_main(
                 return
             request_id = int(request["request_id"])
             marker = request["marker"]
+            work_owner = sessions if metric_executor is None else metric_executor
             try:
-                if metric_executor is None:
-                    work_options = {}
-                    if "physical_work" in request:
-                        from ..optimization.reactive_native_work import ReactiveWorkBindingV1
+                work_options = {}
+                if "physical_work" in request:
+                    from ..optimization.reactive_native_work import ReactiveWorkBindingV1
 
-                        work_options["physical_work"] = ReactiveWorkBindingV1.from_payload(request["physical_work"])
+                    work_options["physical_work"] = ReactiveWorkBindingV1.from_payload(request["physical_work"])
+                if metric_executor is None:
                     row, fingerprint = sessions.score(marker, **work_options)
                     packet = None
-                    session_metadata = sessions.metadata()
+                    session_metadata = _worker_owner_diagnostics(sessions)
                 else:
                     packet, fingerprint = metric_executor.execute(marker,
-                        observer_seed=request["witness_binding"].observer_seed)
+                        observer_seed=request["witness_binding"].observer_seed, **work_options)
                     packet.validate(binding=request["witness_binding"])
                     row = None
-                    session_metadata = metric_executor.metadata()
+                    session_metadata = _worker_owner_diagnostics(metric_executor)
                 response_connection.send(
                     {
                         "kind": "score",
@@ -343,7 +362,7 @@ def _fork_score_worker_main(
                         "state_fingerprint": fingerprint,
                         "scalar_sessions": session_metadata,
                         "worker_memory": _memory_snapshot(os.getpid()),
-                        **_worker_work_sidecar(request, sessions, session_id, generation),
+                        **_worker_work_sidecar(request, work_owner, session_id, generation),
                     }
                 )
             except BaseException as exc:  # Process boundary must return one typed failure row.
@@ -356,9 +375,9 @@ def _fork_score_worker_main(
                         "error_code": getattr(exc, "code", None),
                         "message": str(exc),
                         "traceback": traceback.format_exc(limit=12)[-8_192:],
-                        "scalar_sessions": sessions.metadata(),
+                        "scalar_sessions": _worker_owner_diagnostics(work_owner, original=exc),
                         "worker_memory": _memory_snapshot(os.getpid()),
-                        **_worker_work_sidecar(request, sessions, session_id, generation),
+                        **_worker_work_sidecar(request, work_owner, session_id, generation, original=exc),
                     }
                 )
                 # A failed callback may have poisoned native or strategy scratch.
@@ -468,10 +487,12 @@ class ForkReactiveWfoWorkerV1:
         self._last_physical_work_owner = None
         if physical_work is not None:
             from .reactive_process_work import scalar_work_binding
+            from ..optimization.reactive_native_work import SCHEMA
 
             scalar_work_binding(physical_work)
-            if self._metric_executor is not None:
-                raise ReactiveWfoWorkerError("physical work is not yet supported by the metric-witness worker")
+            if (self._metric_executor is not None
+                    and getattr(self._metric_executor, "physical_work_schema", None) != SCHEMA):
+                raise ReactiveWfoWorkerError("physical work is not supported by this metric-witness worker")
         self._start()
         if canceled():
             self._cancel_and_discard()
@@ -512,11 +533,20 @@ class ForkReactiveWfoWorkerV1:
                     kind="error" if response.get("kind") == "error" else "score", physical_work=None),
                     validation_error_type=None)
                 try:
+                    producer_error = response.get("physical_work_error_type")
+                    if producer_error is not None:
+                        if type(producer_error) is not str or not 0 < len(producer_error) <= 1024:
+                            raise ValueError("bounded process work producer error type required")
+                        self._last_physical_work_transport["producer_capture_error_type"] = producer_error
                     sidecar = detach_process_work_candidate(self._last_physical_work_owner)
                     self._last_physical_work_transport["response"]["physical_work"] = sidecar
                     self._last_physical_work = validate_process_work(sidecar, physical_work,
                         session_id=self._identity.session_id, generation=self._identity.generation,
                         request_id=request_id, worker_pid=self._process.pid)
+                    if response.get("kind") == "score" and (producer_error is not None
+                            or self._last_physical_work["capture"] is None):
+                        self._last_physical_work = None
+                        raise ValueError("returned worker score lacks its requested physical-work capture")
                 except Exception as error:
                     self._last_physical_work_transport["validation_error_type"] = type(error).__qualname__
                     if response.get("kind") != "error":

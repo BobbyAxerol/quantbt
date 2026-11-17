@@ -89,7 +89,10 @@ The existing scalar worker accepts `physical_work=binding` and exposes detached
 `physical_work_snapshot()`/`physical_work_transport_snapshot()` views. It sends
 bindings, never a parent-owned live capture. Validate child session, generation,
 request and PID. Worker loss before a response means unavailable work, not zero.
-The metric-witness executor does not yet support this option and rejects it.
+The original-result metric-witness executor also accepts the option through its
+existing control hook; arbitrary metric executors without the explicit matching
+work schema reject it before worker creation. Work is retained before metric
+reduction; metric failure does not cause a completed account to run again.
 
 Batch bindings declare participant identities and a distinct shared callback
 identity. One batch Python call belongs to that shared owner; participant

@@ -20,6 +20,21 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Latest original-witness work integration, 17 November 2026 UTC:**
+[report](REACTIVE_WITNESS_WORK_SOURCE_REPORT.md),
+[index](reactive_witness_work_source_result.json). Metric executor/control hook/
+boundary/process now forward explicit work capture through the same financial
+pass. Actual executor supplies error/success work and diagnostics; missing
+requested work rejects a returned score without rerunning its account. Original
+errors/interrupts, default execution keywords and witness seals preserved.
+285 source/cold nodes/architecture PASS, independent review no findings;
+886 Rust nodes source-bound reuse/344 unchanged dependencies. No real native/
+fork/account/JIT/optimizer/build/benchmark, no failed command in this lane.
+Host 182 PIDs / 51,094 protected files; five preimage transitions, four synthetic
+files/no links removed, scratch zero, observed free +69,632 B, retained 4,182,016 B
+before publication. Current-native/public/process/whole-WFO joins, remaining
+owners/scoring/cancel/reset/soak/performance and16.8remain OPEN; no CI/release.
+
 **Latest Python/process source bridge, 17 November 2026 UTC:**
 [report](REACTIVE_WORK_BRIDGE_SOURCE_REPORT.md),
 [index](reactive_work_bridge_source_result.json). Explicit numeric/scalar/window/

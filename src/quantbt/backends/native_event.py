@@ -2291,8 +2291,11 @@ class NativeEventBackend:
         )
         result_adapt_started_ns = perf_counter_ns()
         try:
+            work_options = {}
             if metric_witness_control is not None:
-                metric_witness_control.attach(runner)
+                work_capture = metric_witness_control.attach(runner)
+                if work_capture is not None:
+                    work_options["work_capture"] = work_capture
             window_start = int(start_bar)
             window_end = len(idx) if end_bar is None else int(end_bar)
             if window_start == 0 and window_end == len(idx):
@@ -2301,6 +2304,7 @@ class NativeEventBackend:
                     gil_policy=gil_policy,
                     runtime=runtime,
                     include_detail_reports=bool(plan.materialize_python_objects),
+                    **work_options,
                 )
             else:
                 audit, payload = runner.run_window(
@@ -2310,6 +2314,7 @@ class NativeEventBackend:
                     gil_policy=gil_policy,
                     runtime=runtime,
                     include_detail_reports=bool(plan.materialize_python_objects),
+                    **work_options,
                 )
         except Exception as exc:
             callback = runner.last_callback_name or "reactive_numeric"

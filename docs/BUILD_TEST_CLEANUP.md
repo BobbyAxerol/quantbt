@@ -1,5 +1,14 @@
 # Build And Test Cleanup
 
+Latest Q121-16.7 [original-witness work source](upgrades/q121-16/REACTIVE_WITNESS_WORK_SOURCE_REPORT.md):
+285 current cold/source tests/architecture PASS, independent review/no findings;
+886 unchanged-source Rust witnesses reused. Zero real fork/native/account/build.
+Host 182 PIDs / 51,094 protected files, five exact source/plan preimage transitions;
+four inactive synthetic files/no links removed, scratch zero, observed free
++69,632 B. Free 5,818,351,616 B / 5,886,901 inodes; retained 4,182,016 B before
+publication / 32 MiB cap. All source/artifacts/evidence/FAILs/data/env/cache kept.
+Current native/public/process/WFO/soak/performance and16.8remain OPEN; no CI/release.
+
 Latest Q121-16.7 [Python/process source bridge](upgrades/q121-16/REACTIVE_WORK_BRIDGE_SOURCE_REPORT.md):
 262 current cold/source nodes/architecture PASS, 886 unchanged-source Rust
 witnesses reused; zero real fork/native/account/build. Two FAILs and the initial

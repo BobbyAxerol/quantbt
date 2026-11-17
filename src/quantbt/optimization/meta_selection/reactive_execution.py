@@ -3,6 +3,7 @@
 from contextlib import nullcontext
 
 from ...core.runtime_governance import RuntimeBudgetError, RuntimeCanceledError
+from ..reactive_native_work import SCHEMA
 from .observer import ResultMetricAdapter, canonical_metric_contract, economics_identity
 from .reactive_transport import DetachedReactiveWitnessV1, ReactiveWitnessBindingV1
 from .runtime import isolated_observer_rng
@@ -15,6 +16,8 @@ class OriginalReactiveWitnessExecutor:
     The process worker inherits this owner through fork/COW. Neither market nor
     strategy/model/history state is serialized in an individual request.
     """
+
+    physical_work_schema = SCHEMA
 
     def __init__(self, *, adapter, prepared_runner, data, trading_days, max_wall_time_ms=None,
                  witness=None):
@@ -30,6 +33,7 @@ class OriginalReactiveWitnessExecutor:
         self.active_runner = None
         self.runs = 0
         self.closed = False
+        self._physical_work_capture = None
 
     def binding(self, marker, *, observer_seed=None):
         index = self.prepared_runner.idx[marker.task.start_bar:marker.task.end_bar]
@@ -41,6 +45,7 @@ class OriginalReactiveWitnessExecutor:
         """Private native safe-point control, never a second accounting loop."""
         self.active_runner = runner
         runner.set_deadline_ms(self.max_wall_time_ms)
+        return self._physical_work_capture
 
     def detach(self):
         self.active_runner = None
@@ -49,12 +54,18 @@ class OriginalReactiveWitnessExecutor:
         if self.active_runner is not None:
             self.active_runner.request_cancel()
 
-    def execute(self, marker, *, observer_seed=None):
+    def execute(self, marker, *, observer_seed=None, physical_work=None):
         from ...endpoint import _attach_endpoint_run_config
         from ...backends.reactive_wfo_workers import _score_row_from_scalar_payload
 
         if self.closed:
             raise RuntimeError("original reactive witness executor is closed")
+        self._physical_work_capture = None
+        if physical_work is not None:
+            from ...backends.reactive_process_work import scalar_work_binding
+            from ...backends.reactive_work import ReactiveWorkCaptureV1
+
+            self._physical_work_capture = ReactiveWorkCaptureV1(scalar_work_binding(physical_work))
         task = marker.task
         binding = self.binding(marker, observer_seed=observer_seed)
         rng = isolated_observer_rng(observer_seed) if observer_seed is not None else nullcontext()
@@ -82,6 +93,10 @@ class OriginalReactiveWitnessExecutor:
         # Do not call a user fingerprint a second time or transport arbitrary
         # strategy-owned objects. The original result has already observed it.
         return packet, None
+
+    def physical_work_snapshot(self):
+        capture = self._physical_work_capture
+        return None if capture is None else capture.metadata()
 
     def close(self):
         if self.closed:

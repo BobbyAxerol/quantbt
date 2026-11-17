@@ -50160,6 +50160,32 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Original reactive witness work source result /2026-11-17UTC:**
+[report](../docs/upgrades/q121-16/REACTIVE_WITNESS_WORK_SOURCE_REPORT.md),
+[index](../docs/upgrades/q121-16/reactive_witness_work_source_result.json).
+Existing metric executor/control/boundary and scalar process route now forward
+explicit capture through one original financial pass. Work owner is the actual
+executor, not the unused scalar pool; errors/interrupts/default kwargs/witness
+seals preserved. Returned score missing requested work is rejected; completed
+accounts are not rerun for metric/capture failure.285current source/cold tests
+andarchitecturePASS, independent review/no findings;886Rust nodes source-bound
+reuse after344unchanged Rustfiles.0realnative/fork/account/JIT/optimizer/build/
+benchmark;nofailedcommand.21.142260396guardedseconds/9.937227772hostcleanup;
+182PIDs/51,094protectedfiles/fivepreimage transitions/fourfiles/nolinksremoved,
+scratch0/observedfree+69,632B/retained4,182,016B beforepublication. All old/new
+source/evidence/FAILs/artifacts/data/env/cache kept. Current native/public/process
+controls, fullWFOlineage/otherowners/scoring/activecancel/reset/soak/performance/
+16.8remain mandatory;16.7OPEN,no scope reduction or CI/release.
+
+**Original reactive witness work source admission /2026-11-17UTC:** under the
+[bounded follow-up](../docs/upgrades/q121-16/REACTIVE_WITNESS_WORK_SOURCE_ADMISSION.md),
+forward opt-in capture through the existing metric-witness control hook/boundary
+and scalar process transport. Actual executor, not an unused scalar pool, owns
+success/error work. Preserve account/metric/witness/default semantics and caller
+identity limits; no implicit rerun. Source/cold/architecture/host cleanup first;
+current native/actual process/public WFO source-role joins and other16.7/16.8
+requirements remain mandatory. No native/account/build/optimizer/CI/release here.
+
 **Reactive Python/process source result /2026-11-17UTC:**
 [report](../docs/upgrades/q121-16/REACTIVE_WORK_BRIDGE_SOURCE_REPORT.md),
 [index](../docs/upgrades/q121-16/reactive_work_bridge_source_result.json).
