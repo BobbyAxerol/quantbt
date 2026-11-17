@@ -49965,6 +49965,20 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Prospective four-account completion /2026-11-17UTC:**
+[admission](../docs/upgrades/q121-16/CARRY_FOUR_CONTINUOUS_ACCOUNT_ADMISSION.md).
+Under continuing full-goal authority, execute only four previously unstarted
+continuous28-policy score/audit accounts from original schedules/handoff.
+Reuse completed16observer+onefinal-origin accounts;0newsearch/fit/selection.
+WTdb9fe10 has51current source testsPASS; architecture/source/exactwheel/host/
+wholequeue/output gates precede finance. New45min/1800commandsec/900studysec,
+2GiBRSS/256MiBretained/512MiBscratch/32MiBexit and5GiB+remainingpeak are
+prospective, not renewal of old receipts/deadlines. Full lossless capture,
+complete four-account work graph, score/audit accounting and ordinary-fill
+oracle on audit remain required; missing score reports are UNAVAILABLE.
+Old17workgraph gap/FAILs and costs stay. Typed28fold reporting/revision rights,
+Mode1/owners/reset/cancel/soak/16.8 remain open; noCI/release/scope reduction.
+
 **Post-decision observer/account custody /2026-11-17UTC:**
 [report](../docs/upgrades/q121-16/CARRY_POSTDECISION_PROGRESS_REPORT.md),
 [index](../docs/upgrades/q121-16/carry_postdecision_progress_result.json).
