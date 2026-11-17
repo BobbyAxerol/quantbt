@@ -4,6 +4,19 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "reactive_actual_controls": {
+      "as_of": "2026-11-17",
+      "report": "docs/upgrades/q121-16/REACTIVE_ACTUAL_CONTROL_REPORT.md",
+      "index": "docs/upgrades/q121-16/reactive_actual_control_result.json",
+      "status": "PASS_ACTUAL_REACTIVE_TINY_CONTROLS_NOT_FULL_PHASE",
+      "valid_controls": 17,
+      "actual_dispatches_including_retained_failure": 18,
+      "actual_account_slots": 20,
+      "actual_native_and_process_work_qualified_for_fixed_fixture": true,
+      "full_wfo_lineage_soak_and_performance_qualified": false,
+      "whole_phase_qualified": false,
+      "ci_release": false
+    },
     "authoritative_current_snapshot": {
       "as_of": "2026-11-17",
       "report": "docs/upgrades/q121-16/CARRY_TYPED28_MET_COMPLETE_REPORT.md",

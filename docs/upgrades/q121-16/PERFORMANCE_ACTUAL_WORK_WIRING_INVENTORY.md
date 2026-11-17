@@ -1,5 +1,17 @@
 # Actual Work Producer Wiring Inventory
 
+## Current Reactive Follow-Up
+
+17November2026: [actual controls](REACTIVE_ACTUAL_CONTROL_REPORT.md) now prove
+R1audit/scalar,R2/R3/R3B, original-result witness and actual fork worker work
+capture on the fixed32barfixture, with full raw off/on/accounting and partial
+failure custody. Shared callbacks have one owner; off-work stays unavailable.
+Source/native/IPC plumbing is no longer source-only for these finite controls.
+This does not close automatic full-WFO source/generation/role lineage, other
+owners, scoring-calendar authority, cancellation/plateau soak or performance.
+The original15November inventory below remains a dated read-only baseline,
+not an assertion that later producer patches have not happened.
+
 ## Scope And Disposition
 
 Read-only source inventory for Q121-16.7, 2026-11-15. Only this document was

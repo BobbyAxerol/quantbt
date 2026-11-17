@@ -20,6 +20,19 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Latest actual reactive controls, 17November2026UTC:**
+[report](REACTIVE_ACTUAL_CONTROL_REPORT.md),
+[index](reactive_actual_control_result.json). R1audit/scalar,R2/R3/R3B and actual
+original-result/scalar fork workers now have raw/accounting/off-on/witness/
+ownership proofs on32synthetic bars.17valid controls;18dispatches/20account slots
+including one retained harness-output failure/replacement, no production/build/
+optimizer change.10capture-on starts/291steps/259reducer observations/197shared
+callbacks/11commands/fills;10capture-off slots remain unmeasured.66pure+4successor/
+architecture/origin/startupPASS. Host175PIDs/51,419protected files/sevenfiles/four
+internal links removed,scratch0,free+6,512,640B,retained6,782,976Bbeforepublication.
+FullWFOlineage/remainingowners/scoring/activecancel/soak/performance/16.8OPEN;
+this tiny correctness proof is neither a speedup nor economic qualification.
+
 **Latest current-native producer, 17 November 2026 UTC:**
 [report](REACTIVE_CURRENT_NATIVE_PRODUCER_REPORT.md),
 [index](reactive_current_native_producer_result.json). One default offline wheel

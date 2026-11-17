@@ -1,5 +1,15 @@
 # Build And Test Cleanup
 
+Latest Q121-16.7 [actual reactive controls](upgrades/q121-16/REACTIVE_ACTUAL_CONTROL_REPORT.md):
+17valid tinycontrols/18actualdispatches/20accountslots, fullraw off/on/Decimal/
+original-witness/processworkPASS;one harness-outputFAIL/replacement retained.
+66pure+4successor/architecture/originsPASS,no production/build/optimizer change.
+Host175PIDs/51,419protectedfiles/oneplanpreimage;sevenfiles/fourinternalpytest
+links removed withoutfollowing,scratch0,observedfree+6,512,640B. Finalfree
+5,774,921,728B/5,886,444inodes,retained6,782,976Bbeforepublication/64MiB.
+Exactartifacts/source/raw/FAILs/data/env/cachekept;freshstage required nextuse.
+FullWFOlineage/remainingowners/scoring/soak/performance/16.8remainOPEN.
+
 Latest Q121-16.7 [current reactive native producer](upgrades/q121-16/REACTIVE_CURRENT_NATIVE_PRODUCER_REPORT.md):
 one default offline wheel a678b03a/RECORD/origins/handshake/work surfacePASS,
 zero accounts/financial/real process. Actual surface found wrong Python export

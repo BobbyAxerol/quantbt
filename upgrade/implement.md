@@ -50160,6 +50160,34 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Actual reactive controls result /2026-11-17UTC:**
+[report](../docs/upgrades/q121-16/REACTIVE_ACTUAL_CONTROL_REPORT.md),
+[index](../docs/upgrades/q121-16/reactive_actual_control_result.json).
+17valid tinycontrols/R1audit+scalar/R2/R3/R3B/original-witness/actualfork transport,
+complete rawoff/on/Decimal/accounting/prefix/reset-output lifetimePASS.18actual
+dispatches/20accountslots include one harnessreturnFAIL and registeredreplacement;
+originalrawfinance coldPASS, losttypedpacketnotfabricated, FAILretained.10captured
+starts/291steps/259reducerobservations/197sharedcallbacks/11commands+fills;
+10offslotsworkunmeasured.66pure+4successor/architecture/origin/startupPASS;
+no production/Rust/build/optimizer change.66.636408078sguarded/10.869101606scleanup,
+sampledRSS301,674,496B/scratch6,443,008B. Host175PIDs/51,419protectedfiles/oneplan
+preimage;sevenfiles/fourinternallinksremoved,scratch0,free+6,512,640B,
+retained6,782,976Bbeforepublication/64MiB. Exactallartifacts/raw/FAILs/source/
+data/env/cachekept. FullWFOlineage/remainingowners/scoring/cancel/reset/plateau
+soak/performance/16.8mandatory;16.7OPEN,noedge/speedup/fullphase/CI/releaseclaim.
+
+**Actual reactive controls admission /2026-11-17UTC:** under the
+[new fixed admission](../docs/upgrades/q121-16/REACTIVE_ACTUAL_CONTROL_ADMISSION.md),
+17dispatches/19account slots on32synthetic hourly bars certify R1audit/scalar,
+R2/R3/R3B, original-result witness and actual process transport off/on plus
+one expected callback-failure prefix. Existing exacta678b03awheel is freshly
+staged, never rebuilt; full raw packets persist before assertions. Decimal
+finance oracle, strict shared-callback ownership, pure/negative/architecture/
+zero-account startup before finance; fresh20:00UTChardstop/onefinancialworker/
+numericthread,64MiBscratch+64MiBadditional retained/5GiBplusremainingforecast.
+Declared hashes are not fullWFOlineage. Tiny controls do not certify edge,
+longreset/cancel/soak/performance; remaining16.7/16.8stay mandatory. NoCI/release.
+
 **Current reactive native producer result /2026-11-17UTC:**
 [report](../docs/upgrades/q121-16/REACTIVE_CURRENT_NATIVE_PRODUCER_REPORT.md),
 [index](../docs/upgrades/q121-16/reactive_current_native_producer_result.json).
