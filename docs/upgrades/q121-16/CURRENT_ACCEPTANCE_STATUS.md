@@ -20,7 +20,23 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
-**Current snapshot, 17 November 2026, post-decision observer custody:**
+**Current snapshot, 17 November 2026, four continuous accounts:**
+[four-account report](CARRY_FOUR_CONTINUOUS_ACCOUNT_REPORT.md) and
+[index](carry_four_continuous_account_result.json): all four previously
+unstarted28-policy score/audit accounts PASS with851daily observations each,
+complete four-account source/native ledger, full50record readback, score/audit
+parity and independent actual-fill/funding oracle. No observer/final-origin/
+optimizer/fit repetition. Applied/native NAV20,484.98134579/20,472.36239806,
+Sharpe8.30167513/8.23228190, same dailyDD0.06123550%,42fills each. Descriptive
+gain12.61894773 is not a CI or general robust-edge proof; terminal inventory
+and hedge remain outstanding. Financial382.182s/617,746,432BownedRSS;73current
+source nodes/architecture scopedPASS, actual typed28report stillOPEN. Host148PIDs/
+30,206protected/all7977pins; two staging files/five dirs removed, free+6,062,080B,
+scratch0, retained9,383,936B. Exact observation witnesses/new revision review,
+typed28fold R/Q/consistency, uncertainty, old Pythonwork gap, Mode1/otherowners/
+soak and16.8remain. NoCI/release/scope reduction.
+
+Previous post-decision observer custody checkpoint:
 [observer/account progress](CARRY_POSTDECISION_PROGRESS_REPORT.md) now retains16
 original panel accounts plus one final-origin continuous account; independent
 cold17native/history/score/work readbackPASS (17VALID/30daily samples,17distinct

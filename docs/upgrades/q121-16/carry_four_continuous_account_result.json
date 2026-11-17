@@ -1,0 +1,257 @@
+{
+  "accounts": {
+    "applied": {
+      "metrics": {
+        "activity_status": "AVAILABLE",
+        "carry_events": 41863,
+        "carry_rejected": 0,
+        "carry_shortfalls": 0,
+        "collateral_adjusted_value": 20484.98134579,
+        "daily_mean_return": 2.8157283697199872e-05,
+        "daily_observations": 851,
+        "financial_contract": "native_currency_v1",
+        "financial_observations": {
+          "complete": true,
+          "flow_return_status": "FACTS_ONLY_REQUIRES_FLOW_AND_COST_RECONCILIATION",
+          "schema_version": 1,
+          "snapshot_count": 42716,
+          "valid_snapshot_count": 42716
+        },
+        "financial_status": "COMPLETE",
+        "funding_entitlement_policy": "declared_timely_snapshot_phase_v1",
+        "lifecycle_status": "OUTSTANDING_OR_CENSORED",
+        "max_drawdown": 0.0006123549716742227,
+        "metric_contract": "quantbt.financial_wfo.daily_nav.v1",
+        "metric_identity": "f4b8350d21dce602279c60d7a78f1530fbb4fdda5aa71e3e41a7e4475115b021",
+        "nav": 20484.98134579,
+        "opening_at_ns": 1640995200000000000,
+        "opening_nav": 20000.0,
+        "orders": {
+          "command_count": 42,
+          "completion_unit_policy": "DECLARED_DEMAND_UNIT_NOT_SUM_OF_MIXED_LEGS",
+          "correction_count": 0,
+          "order_count": 42,
+          "original_fill_count": 42,
+          "profile_revision": 121163,
+          "rejected_command_count": 0,
+          "report_count": 84,
+          "report_detail_status": "OMITTED_BY_RETENTION",
+          "schema_version": 1
+        },
+        "original_fill_count": 42,
+        "outstanding": [
+          "account0/instrument0: open lots=-1223"
+        ],
+        "performance_reason": null,
+        "performance_status": "VALID",
+        "raw_sharpe": 8.301675126825028,
+        "terminal_policy": "MARK_AND_RETAIN_OBLIGATIONS_NO_IMPLICIT_FLATTEN",
+        "total_return": 0.02424906728950016
+      },
+      "original_chunk_logical_digest": "c0406cbb3605730062a6dfe953b61faa4113a1a0369202d084acaa23354f9a08",
+      "source_ref": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-four-runtime-01/study/evidence#provenance:four_account_report:000009:000000"
+    },
+    "same-pool-native": {
+      "metrics": {
+        "activity_status": "AVAILABLE",
+        "carry_events": 41689,
+        "carry_rejected": 0,
+        "carry_shortfalls": 0,
+        "collateral_adjusted_value": 20472.36239806,
+        "daily_mean_return": 2.743310204936002e-05,
+        "daily_observations": 851,
+        "financial_contract": "native_currency_v1",
+        "financial_observations": {
+          "complete": true,
+          "flow_return_status": "FACTS_ONLY_REQUIRES_FLOW_AND_COST_RECONCILIATION",
+          "schema_version": 1,
+          "snapshot_count": 42542,
+          "valid_snapshot_count": 42542
+        },
+        "financial_status": "COMPLETE",
+        "funding_entitlement_policy": "declared_timely_snapshot_phase_v1",
+        "lifecycle_status": "OUTSTANDING_OR_CENSORED",
+        "max_drawdown": 0.0006123549716742227,
+        "metric_contract": "quantbt.financial_wfo.daily_nav.v1",
+        "metric_identity": "2fb5329fd8e8eddeb1075f9659f868d8f07557e6a21ddafd5e2f7489ecaa218d",
+        "nav": 20472.36239806,
+        "opening_at_ns": 1640995200000000000,
+        "opening_nav": 20000.0,
+        "orders": {
+          "command_count": 42,
+          "completion_unit_policy": "DECLARED_DEMAND_UNIT_NOT_SUM_OF_MIXED_LEGS",
+          "correction_count": 0,
+          "order_count": 42,
+          "original_fill_count": 42,
+          "profile_revision": 121163,
+          "rejected_command_count": 0,
+          "report_count": 84,
+          "report_detail_status": "OMITTED_BY_RETENTION",
+          "schema_version": 1
+        },
+        "original_fill_count": 42,
+        "outstanding": [
+          "account0/instrument0: open lots=-1194"
+        ],
+        "performance_reason": null,
+        "performance_status": "VALID",
+        "raw_sharpe": 8.232281897663997,
+        "terminal_policy": "MARK_AND_RETAIN_OBLIGATIONS_NO_IMPLICIT_FLATTEN",
+        "total_return": 0.02361811990299989
+      },
+      "original_chunk_logical_digest": "fabcff15dd804fed5e118abc315062fdfb900df417cee1c6b9e8170cc4abdcb3",
+      "source_ref": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-four-runtime-01/study/evidence#provenance:four_account_report:000018:000000"
+    }
+  },
+  "actual_counters": {
+    "callbacks": {
+      "definition": "user_event_callback_dispatches_v1",
+      "missing_invocations": [],
+      "status": "MEASURED",
+      "value": 11810
+    },
+    "commands": {
+      "definition": "submitted_execution_commands_including_rejected_v1",
+      "missing_invocations": [],
+      "status": "MEASURED",
+      "value": 168
+    },
+    "fills": {
+      "definition": "committed_nonzero_execution_fill_events_v1",
+      "missing_invocations": [],
+      "status": "MEASURED",
+      "value": 168
+    },
+    "native_boundary_calls": {
+      "definition": "execution_ffi_invocations_v1",
+      "missing_invocations": [],
+      "status": "MEASURED",
+      "value": 23800
+    },
+    "scored_bars": {
+      "definition": "actually_executed_scoring_bars_v1",
+      "missing_invocations": [],
+      "status": "NOT_APPLICABLE",
+      "value": null
+    },
+    "strategy_evaluations": {
+      "definition": "strategy_evaluation_dispatches_v1",
+      "missing_invocations": [],
+      "status": "NOT_APPLICABLE",
+      "value": null
+    }
+  },
+  "actual_new_financial_accounts": 4,
+  "ci_release": false,
+  "cleanup": {
+    "all_failures_evidence_artifacts_preserved": true,
+    "directories_deleted": 5,
+    "files_deleted": 2,
+    "final_free_bytes": 8607342592,
+    "final_free_inodes": 5922716,
+    "financial_executions": 0,
+    "host_pids_checked": 148,
+    "links_deleted": 0,
+    "native_executions": 0,
+    "observed_free_delta_bytes": 6062080,
+    "original_pins_verified": 7977,
+    "process_local_hwm_bytes": 36966400,
+    "protected_files": 30206,
+    "retained_bytes": 9383936,
+    "retained_limit_bytes": 301989888,
+    "scratch_remaining_bytes": 0,
+    "wall_seconds": 6.975607021013275
+  },
+  "command_wall_seconds": 438.8694102955051,
+  "completed17_accounts_repeated": 0,
+  "daily_samples_per_account": 851,
+  "descriptive_contrasts": {
+    "applied_minus_native_terminal_nav": "12.61894773",
+    "applied_minus_native_total_return_fraction": "0.0006309473865",
+    "equal_max_daily_drawdown": true,
+    "new_uncertainty_intervals": "NOT_ESTIMATED_IN_THIS_FINANCE_LANE",
+    "raw_sharpe_difference": 0.0693932291610313
+  },
+  "economics_or_robust_edge_qualified": false,
+  "exact_full_wfo_resume": false,
+  "final16_8": "OPEN",
+  "financial_worker_wall_seconds": 382.1815931259189,
+  "independent_audit_oracles": {
+    "applied": {
+      "daily_grids_checked": 851,
+      "fees_quote_count": 3228525445,
+      "funding_quote_count": 51342925024,
+      "maximum_daily_nav_abs_error": 3.637978807091713e-12,
+      "original_fills": 42,
+      "realized_perp_quote_count": 159306975000,
+      "scope": "PUBLIC_LINEAR_CARRY_NO_DEBT_TRANSFER_CORRECTION_OR_REQUESTED_FILL_SUBSTITUTION",
+      "status": "PASS_BOUNDED_ACTUAL_FILL_ORACLE",
+      "terminal_basis": "1632.96",
+      "terminal_nav": 20484.98134579,
+      "terminal_perp_lots": -1223,
+      "terminal_spot_count": 122300000
+    },
+    "same-pool-native": {
+      "daily_grids_checked": 851,
+      "fees_quote_count": 3231743682,
+      "funding_quote_count": 50107985488,
+      "maximum_daily_nav_abs_error": 3.637978807091713e-12,
+      "original_fills": 42,
+      "realized_perp_quote_count": 155348475000,
+      "scope": "PUBLIC_LINEAR_CARRY_NO_DEBT_TRANSFER_CORRECTION_OR_REQUESTED_FILL_SUBSTITUTION",
+      "status": "PASS_BOUNDED_ACTUAL_FILL_ORACLE",
+      "terminal_basis": "1673.23",
+      "terminal_nav": 20472.36239806,
+      "terminal_perp_lots": -1194,
+      "terminal_spot_count": 119400000
+    }
+  },
+  "maximum_owned_rss_bytes": 617746432,
+  "mode1_and_other_owners_soak": "OPEN",
+  "native_artifact_sha256": "1913a40caa649dfc866c134e4dad055bf95e3d5007ddc9c2f676d3e3fb43f4f0",
+  "new_learner_fits": 0,
+  "new_optimizer_proposals": 0,
+  "old_global_python_work_graph": "UNCERTIFIED_RETAINED_NOT_REWRITTEN",
+  "original_public_wfo_return": false,
+  "policies_per_account": 28,
+  "refs": {
+    "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-four-runtime-01/commands/prepare/receipt.json": "ce356b5d59cf43b794f1ccd850e78253269c86dcae7e6c2bf7dee806b723c401",
+    "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-four-runtime-01/commands/reconcile/receipt.json": "b2a4162d679f1cace637386be1240a62804c932f8de40c8c36efbfd04556270a",
+    "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-four-runtime-01/commands/stage/receipt.json": "04cb3a3040fac7d5494f5428e851b59d8a0c22b9ea908e0e68647d2979366e4c",
+    "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-four-runtime-01/commands/study/receipt.json": "4d28f8f9c139174c74d85a1035838f172e2e4655cdbedd0932f1ec4c26538d08",
+    "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-four-runtime-01/commands/surface/receipt.json": "71b242feb1c1815424b7c30c1b0aec375abbcb864e623a3296df0430e65b511c",
+    "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-four-runtime-01/host-admission.json": "5c256b16b30ee681574b1ef1209045be0e9e7b1486b05f84d8acf7ed7d94d6a9",
+    "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-four-runtime-01/reconciliation.json": "60f8c1c510cd451bbfe9f4d87f8f3707603be9c54809c9e79733663daf4bf350",
+    "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-four-runtime-01/seal.json": "b6d18b4c34dfb1c1fa6a4139244d6f736e61a12c134e9222d115fb2c5e0c82ae",
+    "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-four-runtime-01/study/evidence/COMMIT": "ad23f29e8e71ab726c2e74713bf5938f6c28fdea89c4b77f6743e20e92c2acb4",
+    "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-four-runtime-01/study/evidence/manifest.json": "cab328346a9ce16a44ded186e04243e45826cc328ec90077b94c4ef15c7bf718",
+    "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-four-runtime-01/study/result.json": "a4b41626f4ffd05a11e63351e71c921197ba6eaf2b9ca10d924f55b2d5f2ac0e",
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-certified-metric-source-01/receipt.json": "679b5a88c217f39fa3ee35bbcc9ab1e9647bb3fbf8b8bede8efc51a159265a1a",
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-four-cleanup-01/poststate.json": "ca8923a56b018139d6fcc2d79f3432ac33757a272a0ccbeed2106d892138a39d",
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-four-cleanup-01/protected-delta.json": "480a3f31a37c607f5e3baeea808219212a2e541da6c9cb5447e67ad52340e8a8",
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-four-cleanup-01/receipt.json": "46bfb72859aac98b22d8eac6fa70c6d17263641ee279e32603eced2a8cf45b83",
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-four-cold-01/result.json": "1c724dd832a14e8519fdb62c1df5e4eeb3b33c30c1440c2d69b7813c3217b7db",
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-four-replay-source-01/receipt.json": "c1593eb3903f75da897a0445c3ca98b37d87063836c0076cd6c717d5896eaa2f",
+    "/root/bobby/pool_alpha/quantbt/upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-typed-report-source-01/receipt.json": "b75c96a991e289c83db4fec1a66c935431605178e5660d9ca41ad82904433d5a"
+  },
+  "schema": "quantbt.carry167.four_account_qualification.v1",
+  "score_audit_parity": {
+    "applied": "PASS",
+    "same-pool-native": "PASS"
+  },
+  "source_census": {
+    "exact_full_wfo_resume": false,
+    "final_origin_accounts_repeated": 0,
+    "full_continuous_accounts": 4,
+    "native_invocations": 4,
+    "new_fits": 0,
+    "new_proposals": 0,
+    "observer_accounts_repeated": 0,
+    "original_public_wfo_return": false,
+    "status": "PASS_FOUR_CONTINUOUS_ACCOUNTS_NOT_ORIGINAL_WFO_RETURN"
+  },
+  "status": "PASS_FOUR_CONTINUOUS_ACCOUNTS_TYPED28_REPORT_STILL_OPEN",
+  "typed28_fold_report": "OPEN",
+  "uncertainty": "OPEN",
+  "whole_phase_qualified": false
+}

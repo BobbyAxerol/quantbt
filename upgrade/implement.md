@@ -49965,6 +49965,25 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Four continuous accounts qualified /2026-11-17UTC:**
+[report](../docs/upgrades/q121-16/CARRY_FOUR_CONTINUOUS_ACCOUNT_REPORT.md),
+[index](../docs/upgrades/q121-16/carry_four_continuous_account_result.json).
+All four unstarted applied/native score/audit accounts PASS;28frozen policies
+(27original+sealed replacement),851daily observations/account, full50record
+capture/readback, four unique native/request/source joins and complete new
+actual-work ledger. Score/audit financial parity and independent fill/funding
+oraclePASS; no observer/final-origin/optimizer/fit repetition. Applied/native
+NAV20,484.98134579/20,472.36239806, Sharpe8.30167513/8.23228190, same dailyDD
+0.06123550%,42fills each; open terminal hedge retained. Descriptivegain12.61894773
+is not economic superiority/CI/robust-edge proof. Worker382.182s/617,746,432B
+ownedRSS;73current source tests/architecture scopePASS (WTdb9fe10/b16a612/bd82838).
+Host148PIDs/30,206protected/all7977pins;two staged files/five dirs removed,
+observedfree+6,062,080B,retained9,383,936B,scratch0. Index namespace setupFAIL
+retained, recovered without finance. Complete new MetricObservation/revision
+rights and actual typed28fold report/uncertainty remainOPEN; old globalPythonwork
+gap/FAILs unchanged. Mode1/otherowners/reset/cancel/soak/16.8mandatory. NoCI/release,
+default/accounting change, scope reduction or originalpublicWFOreturn claim.
+
 **Prospective four-account completion /2026-11-17UTC:**
 [admission](../docs/upgrades/q121-16/CARRY_FOUR_CONTINUOUS_ACCOUNT_ADMISSION.md).
 Under continuing full-goal authority, execute only four previously unstarted
