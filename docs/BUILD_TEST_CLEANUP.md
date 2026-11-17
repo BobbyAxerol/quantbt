@@ -1,5 +1,15 @@
 # Build And Test Cleanup
 
+Latest Q121-16.7 [feedback/numeric source joins](upgrades/q121-16/REACTIVE_WORK_JOIN_SOURCE_REPORT.md):
+92 actual native units/architecture/cold PASS; 175 Python/794 workspace witnesses
+source-bound reuse, zero external financial runners or release builds. Host
+179 PIDs / 50,974 protected files and four exact preimage transitions; 547 inactive
+scratch files/no links removed, scratch zero, observed free +246,226,944 B.
+Final free 5,872,336,896 B / 5,887,143 inodes, retained 16,662,528 B before
+publication / 64 MiB ceiling. Exact binary/source/preimages/evidence/old failures/
+wheels/data/env/cache kept. Current-native/public/process/WFO/soak/performance
+and 16.8 still require qualification; no CI/release.
+
 Latest Q121-16.7 [interactive source/offline proof](upgrades/q121-16/INTERACTIVE_WORK_SOURCE_REPORT.md):
 175 Python / 870 Rust and architecture PASS; source-only, no release wheel or
 Python account. Two compile resource FAILs remain. Exact host-checked Cargo

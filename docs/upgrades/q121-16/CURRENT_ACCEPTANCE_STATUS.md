@@ -20,6 +20,23 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Latest feedback/numeric source joins, 17 November 2026 UTC:**
+[report](REACTIVE_WORK_JOIN_SOURCE_REPORT.md),
+[index](reactive_work_join_source_result.json). Existing physical owner now joins
+legacy feedback and numeric every-bar/sparse/block/batch. Actual callback and
+optional reducer observations have separate authorities; no path-padding or
+candidate-count inflation. Two-candidate witness: 6 shared Python dispatches
+versus 12 summed logical diagnostics; local failure retains 1 observation rather
+than 6. Raised callbacks keep original errors and actual committed prefixes.
+92 native tests PASS, including ten numeric/six feedback tests; 175 Python/794
+workspace witnesses reused after 978 unchanged dependencies, not rerun. Final
+architecture/cold/host cleanup PASS; no failed command, external financial runner
+or release wheel in this tranche. Host 179 PIDs / 50,974 protected files, four
+preimage transitions; 547 scratch files/no links removed, scratch zero, observed
+free +246,226,944 B, retained 16,662,528 B before publication. Current wheel/public
+Python/process/WFO joins, other owners/scoring, active cancel/reset/soak,
+performance and 16.8 remain OPEN; no whole-phase or CI/release claim.
+
 **Latest interactive source/offline proof, 17 November 2026 UTC:**
 [report](INTERACTIVE_WORK_SOURCE_REPORT.md),
 [index](interactive_work_source_result.json). Dispatch-only Python callback

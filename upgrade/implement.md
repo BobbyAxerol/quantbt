@@ -49963,6 +49963,40 @@ No native/account/build/16.7/CI/release; whole16.6stillopen. Any gate-scope
 change must be prospective and owner-approved, never a readiness-flag rewrite.
 
 <a id="q121-16-7"></a>
+**Reactive work join source result / 2026-11-17 UTC:**
+[report](../docs/upgrades/q121-16/REACTIVE_WORK_JOIN_SOURCE_REPORT.md),
+[index](../docs/upgrades/q121-16/reactive_work_join_source_result.json).
+Legacy feedback and numeric every-bar/sparse/block/batch now use distinct
+physical/callback/reducer authorities. One shared batch call is not multiplied
+by participants: actual witness 6 dispatches versus 12 logical diagnostics;
+failed candidate keeps 1 step/observation instead of padded 6. Error prefixes,
+scoring-off nulls, bitwise financial/metric parity and frozen work after output
+consumption/reset covered. 92 native units executed/PASS, including ten numeric
+and six feedback tests; 175 Python/794 workspace nodes reused after 978 exact
+dependency checks. Architecture/source/cold gates PASS, no failed command in
+this tranche. No external financial runner, optimizer/study replay, release
+wheel/network/CI/release. Host 179 PIDs / 50,974 protected files, four exact
+preimage-backed transitions; 547 scratch files/no links removed, scratch zero,
+observed free +246,226,944 B; retained 16,662,528 B/64 MiB before publication.
+Current native/public Python/process/full WFO joins, remaining owners/scorer
+authority, active cancel/reset/plateau soak, affected performance and 16.8 remain
+required; 16.7 OPEN. No stale-artifact promotion or scope reduction.
+
+**Reactive work join source admission / 2026-11-17 UTC:** under the
+[new prospective contract](../docs/upgrades/q121-16/REACTIVE_WORK_JOIN_SOURCE_ADMISSION.md),
+join the existing interactive physical observer to feedback and numeric reactive
+owners. Keep actual callback dispatch separate from logical candidate counts,
+count native reducer observations at `observe`, and retain per-run failure work
+independently of dropped output. Batch callbacks have one shared physical owner;
+no multiplication by participants. Capture off preserves existing output shape.
+Source/negative/architecture and affected offline native units precede any later
+current wheel/public qualification; no accounting/default/strategy/schedule change.
+Separate feedback agent and main numeric writer close before seals. Same existing
+16.7 scope, new 18:00 UTC stop / 1,800 command seconds / 384 MiB scratch / 64 MiB
+retained / 5 GiB reserve. No release build, optimizer, external financial runner,
+network or CI/release. Prior evidence stays; all other owners/soak/performance/
+16.8 obligations remain required, not replaced by this source tranche.
+
 **Interactive-work source result / 2026-11-17 UTC:**
 [report](../docs/upgrades/q121-16/INTERACTIVE_WORK_SOURCE_REPORT.md),
 [index](../docs/upgrades/q121-16/interactive_work_source_result.json).

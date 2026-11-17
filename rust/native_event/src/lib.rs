@@ -10021,6 +10021,10 @@ fn _quantbt_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_class::<financial_work::FinancialActualWorkCore>()?;
     execution_work_capture::register(module)?;
     session_physical_work::register(module)?;
+    module.add(
+        "REACTIVE_PHYSICAL_WORK_SCHEMA_V1",
+        reactive_numeric::REACTIVE_PHYSICAL_WORK_SCHEMA_V1,
+    )?;
     target_wfo_work::register(module)?;
     module.add("FINANCIAL_ACTUAL_WORK_SCHEMA_VERSION", 1_u32)?;
     module.add_class::<financial_observations::FinancialObservationOutputCore>()?;

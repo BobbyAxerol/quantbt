@@ -12,6 +12,9 @@ use quantbt_engine::{
 use crate::NativeExecutionTemplateCore;
 use crate::feedback_financial::FinancialFeedbackOwner;
 
+#[cfg(test)]
+mod work_tests;
+
 #[pyclass(frozen, skip_from_py_object)]
 pub(crate) struct NativeSessionCheckpointCore {
     inner: SessionCheckpointV1,
@@ -137,6 +140,16 @@ impl NativeFeedbackSessionCore {
         }
     }
 
+    fn physical_work_ref(&self) -> PyResult<&FullSession> {
+        match self.session.as_ref() {
+            Some(FeedbackOwner::Legacy(session)) => Ok(session),
+            Some(FeedbackOwner::Financial(_)) => Err(PyRuntimeError::new_err(
+                "legacy physical work is unavailable for financial callbacks; use financial_actual_work_snapshot",
+            )),
+            None => Err(PyRuntimeError::new_err("feedback session is closed")),
+        }
+    }
+
     fn execute_step(
         &mut self,
         codes: &[i64],
@@ -230,12 +243,44 @@ impl NativeFeedbackSessionCore {
         self.financial_mut()?.result(py)
     }
 
-    fn financial_actual_work_snapshot(&self) -> PyResult<crate::financial_work::FinancialActualWorkCore> {
+    fn financial_actual_work_snapshot(
+        &self,
+    ) -> PyResult<crate::financial_work::FinancialActualWorkCore> {
         match self.session.as_ref() {
             Some(FeedbackOwner::Financial(session)) => session.completed_actual_work_snapshot(),
-            Some(FeedbackOwner::Legacy(_)) => Err(PyRuntimeError::new_err("financial work requires financial_request")),
+            Some(FeedbackOwner::Legacy(_)) => Err(PyRuntimeError::new_err(
+                "financial work requires financial_request",
+            )),
             None => Err(PyRuntimeError::new_err("feedback session is closed")),
         }
+    }
+
+    fn begin_physical_work_capture(&mut self, request_fingerprint: &str) -> PyResult<()> {
+        self.physical_work_ref()?;
+        let fingerprint = crate::session_physical_work::fingerprint(request_fingerprint)?;
+        self.open_mut()?
+            .start_interactive_execution_work(fingerprint)
+            .map_err(PyValueError::new_err)
+    }
+
+    fn physical_work_snapshot<'py>(&self, py: Python<'py>) -> PyResult<Option<Bound<'py, PyDict>>> {
+        self.physical_work_ref()?
+            .interactive_execution_work_snapshot()
+            .map(|value| crate::session_physical_work::payload(py, &value))
+            .transpose()
+    }
+
+    fn finish_physical_work_capture<'py>(
+        &mut self,
+        py: Python<'py>,
+        succeeded: bool,
+    ) -> PyResult<Bound<'py, PyDict>> {
+        self.physical_work_ref()?;
+        let value = self
+            .open_mut()?
+            .finish_interactive_execution_work(succeeded)
+            .map_err(PyValueError::new_err)?;
+        crate::session_physical_work::payload(py, &value)
     }
 
     #[classmethod]
