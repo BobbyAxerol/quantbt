@@ -49965,6 +49965,24 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Bulk cold witness closure /2026-11-17UTC:**
+[report](../docs/upgrades/q121-16/CARRY_BULK_WITNESS_REPORT.md),
+[index](../docs/upgrades/q121-16/carry_bulk_witness_result.json).
+WT54dc213/fff4ab7;73source nodes/298subtests/architecturePASS. All54groups,
+2,415new old-packet measurements +12prior certificates; independent full
+certificate/journal/inventory readback proves2,427occurrences/2,125refs,
+0gaps/conflicts,2,302VALID/125NO_VARIANCE(nullSharpe). Nativefile reads66,129,
+objectreads4,649,encoded2,033,958,789B/rawdebit36,162,542,049B; no newaccount/
+native session/optimizer/fit or metric/method change. Queue4,974.209865493s,
+ownedRSS262,533,120B;readback8.400030373s/RSS127,074,304B. Host146PIDs,
+22,636protected/all7,977pinsPASS,scratch0/deletions0/free delta0,
+private43,528,192B/64MiB,free8,874,020,864B/inodes5,931,518. SequentialrawIO
+is not new disk. ReviewedrevisionIDs/historyimports0; separate27revision/13model
+admission now has complete output witnesses but still needs causal review.
+Carry27/28FAIL/pending readiness/observer/suffix/deployment andMode1/owners/
+soak/16.8stay open. Local ignored-driver test portability remains before CI
+integration; no completed optimizer rerun or release/CI/phase promotion.
+
 **Bulk cold queue running /2026-11-17UTC:**
 [start receipt](../docs/upgrades/q121-16/CARRY_BULK_WITNESS_START.md) records
 00:04:57UTC launch after53tests/136subtests/architecture/host184PIDs/all7,977

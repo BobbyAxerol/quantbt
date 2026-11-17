@@ -21,6 +21,18 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 ## Q121-16.7 Current Source Progress
 
 **Current snapshot, 17 November 2026:**
+[complete bulk Carry witnesses](CARRY_BULK_WITNESS_REPORT.md) qualify all
+2,427original occurrence/jobs and2,125refs:2,415new cold measurements plus12
+prior proofs reused,54groups,0gaps/conflicts. Preserve2,302VALID and125NO_VARIANCE/
+nullSharpe.73source tests/298subtests,architecture/full journal+certificate
+readback/hostcustodyPASS. Queue4,974.21s/ownedRSS262,533,120B;0newaccount/native/
+search/fit. Host146PIDs/22,636protected/7,977pins,scratch0,private43,528,192B/
+64MiBretained. All output witnesses are ready for the separate27revision/13model
+permission review,not yet imported. Carry27/28FAIL,pending/current-fold readiness,
+final deployment,Mode1/owners/soak and16.8remain. Driver-dependent test portability
+must be resolved or explicitly scoped before public CI integration.
+
+Historical start/checkpoint:
 [bulk Carry witness queue](CARRY_BULK_WITNESS_START.md) started00:04:57UTC after
 53source tests/136subtests/architecture/host preflight/all7,977pinsPASS.
 Checkpoint group11has546of2,415old packets,12of54groups;12prior certificates
