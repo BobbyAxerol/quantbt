@@ -50160,6 +50160,36 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Reactive Python/process source result /2026-11-17UTC:**
+[report](../docs/upgrades/q121-16/REACTIVE_WORK_BRIDGE_SOURCE_REPORT.md),
+[index](../docs/upgrades/q121-16/reactive_work_bridge_source_result.json).
+Explicit numeric/scalar/window/batch capture plus scalar-worker detached sidecar
+now preserve original owners before consume and retain original execution errors.
+Strict schema/session/generation/request/PID/roster checks; batch callbacks remain
+one shared owner, not per-candidate allocations. Caller hashes are declared, not
+automatically certified source lineage; six-counter completeness remains false.
+262current source/cold nodes/architecture PASS (255suite+7boundary nodes,705exact
+unchanged Python/test dependencies);886Rust nodes reused after344unchanged Rust
+files, not rerun. Fixture and create-only publisher FAILs retained; independent
+P2 full-response deepcopy defect fixed by bounded scalar-only work custody and
+hostile-object tests.0realfork/native/account/JIT/optimizer/build/benchmark.
+43.418389179guardedseconds/9.681544128hostcleanup;175PIDs/51,059protected files,
+three preimage transitions, five files/no links removed, scratch0, observedfree
++73,728B, retained5,402,624B/32MiB beforepublication. All evidence/artifacts/data/
+source/env/cache kept. Current wheel/actual public/process/full WFO/metric-witness
+integration/remaining owners/scoring/cancel/reset/soak/performance and16.8remain
+required;16.7OPEN. No scope reduction, accounting/default or CI/release change.
+
+**Reactive Python/process source admission /2026-11-17UTC:** under the
+[new bounded source contract](../docs/upgrades/q121-16/REACTIVE_WORK_BRIDGE_SOURCE_ADMISSION.md),
+connect opt-in detached work to existing numeric/scalar/window/batch and scalar
+process adapters. Strict schema/owner/roster/error custody precedes consume;
+default accounting/callbacks/schedule/retention remain unchanged. Caller-declared
+hashes are not automatically certified source lineage. Batch callbacks retain
+one shared owner; no fabricated per-candidate allocation. Source/cold only,
+zero native/account/build/optimizer/benchmark. Exact-native/public/process runs,
+full WFO joins, remaining owners/soak/performance/16.8remain required;16.7OPEN.
+
 **Actual target-WFO FFI /2026-11-17UTC:**
 [admission](../docs/upgrades/q121-16/TARGET_WFO_FFI_CONTROL_ADMISSION.md),
 [counter](../docs/upgrades/q121-16/TARGET_WFO_COUNTER_SUCCESSOR.md)/

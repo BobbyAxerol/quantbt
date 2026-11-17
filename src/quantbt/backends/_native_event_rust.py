@@ -3561,6 +3561,7 @@ class RustReactiveNumericCoRuntime:
         gil_policy: str = "held_for_session",
         runtime: str | None = None,
         include_detail_reports: bool = True,
+        work_capture=None,
     ) -> tuple[RustFullAuditResult, Mapping[str, object]]:
         """Run one prepared reactive tape.
 
@@ -3578,8 +3579,10 @@ class RustReactiveNumericCoRuntime:
             raise NativeEventRustBackendError(
                 f"installed _quantbt_native wheel lacks runner support for {selected_runtime!r}"
             )
-        output = getattr(self._core, runner_method)(strategy, gil_policy)
-        payload = self._pad_terminal_paths(dict(output.consume()))
+        from .reactive_work import consume_reactive_output
+
+        payload = self._pad_terminal_paths(consume_reactive_output(
+            self, runner_method, strategy, gil_policy, work_capture=work_capture))
         command_report = self._command_report(payload) if include_detail_reports else None
         audit = RustFullAuditResult.from_audit_payload(
             payload,
@@ -3679,6 +3682,8 @@ class RustReactiveNumericCoRuntime:
         }
         fingerprint = getattr(strategy, "quantbt_state_fingerprint", None)
         metadata["strategy_state_fingerprint"] = fingerprint() if callable(fingerprint) else None
+        if "physical_work" in payload:
+            metadata["physical_work"] = payload["physical_work"]
         return audit, {**payload, "metadata": metadata}
 
     def run_window(
@@ -3690,6 +3695,7 @@ class RustReactiveNumericCoRuntime:
         gil_policy: str = "held_for_session",
         runtime: str | None = None,
         include_detail_reports: bool = True,
+        work_capture=None,
     ) -> tuple[RustFullAuditResult, Mapping[str, object]]:
         """Run a fresh account over one absolute prepared-market bar window.
 
@@ -3714,8 +3720,10 @@ class RustReactiveNumericCoRuntime:
             raise NativeEventRustBackendError(
                 f"installed _quantbt_native wheel lacks window runner support for {selected_runtime!r}"
             )
-        output = getattr(self._core, runner_method)(strategy, start, end, gil_policy)
-        payload = self._pad_terminal_paths(dict(output.consume()), total_bars=end - start)
+        from .reactive_work import consume_reactive_output
+
+        payload = self._pad_terminal_paths(consume_reactive_output(
+            self, runner_method, strategy, start, end, gil_policy, work_capture=work_capture), total_bars=end - start)
         expected_bars = int(payload["bars_processed"])
         if not 0 < expected_bars <= end - start:
             raise NativeEventRustBackendError("reactive window result bars_processed is outside its requested range")
@@ -3826,6 +3834,8 @@ class RustReactiveNumericCoRuntime:
         payload["metadata"]["strategy_state_fingerprint"] = (
             fingerprint() if callable(fingerprint) else None
         )
+        if "physical_work" in payload:
+            payload["metadata"]["physical_work"] = payload["physical_work"]
         return audit, payload
 
     def run_scalar(
@@ -3834,6 +3844,7 @@ class RustReactiveNumericCoRuntime:
         *,
         gil_policy: str = "held_for_session",
         runtime: str | None = None,
+        work_capture=None,
     ) -> Mapping[str, object]:
         """Return one scalar-only reactive result without cold audit adaptation.
 
@@ -3856,8 +3867,9 @@ class RustReactiveNumericCoRuntime:
             raise NativeEventRustBackendError(
                 f"installed _quantbt_native wheel lacks runner support for {selected_runtime!r}"
             )
-        output = getattr(self._core, runner_method)(strategy, gil_policy)
-        payload = dict(output.consume())
+        from .reactive_work import consume_reactive_output
+
+        payload = consume_reactive_output(self, runner_method, strategy, gil_policy, work_capture=work_capture)
         if not bool(payload.get("score_metrics_present", False)):
             raise NativeEventRustBackendError(
                 "native reactive scalar run completed without a streaming metric snapshot"
@@ -3883,6 +3895,7 @@ class RustReactiveNumericCoRuntime:
         end_bar: int,
         gil_policy: str = "held_for_session",
         runtime: str | None = None,
+        work_capture=None,
     ) -> Mapping[str, object]:
         """Score a fresh absolute window without materializing public paths."""
 
@@ -3904,8 +3917,10 @@ class RustReactiveNumericCoRuntime:
             raise NativeEventRustBackendError(
                 f"installed _quantbt_native wheel lacks scalar window runner support for {selected_runtime!r}"
             )
-        output = getattr(self._core, runner_method)(strategy, start, end, gil_policy)
-        payload = dict(output.consume())
+        from .reactive_work import consume_reactive_output
+
+        payload = consume_reactive_output(self, runner_method, strategy, start, end, gil_policy,
+                                         work_capture=work_capture)
         if not bool(payload.get("score_metrics_present", False)):
             raise NativeEventRustBackendError(
                 "native reactive scalar window completed without a streaming metric snapshot"
@@ -4202,7 +4217,7 @@ class RustReactiveCandidateBatchCoRuntime:
             )
         self._core.set_deadline_ms(None if deadline_ms is None else int(deadline_ms))
 
-    def run(self, strategy, *, gil_policy: str = "held_for_session") -> Mapping[str, object]:
+    def run(self, strategy, *, gil_policy: str = "held_for_session", work_capture=None) -> Mapping[str, object]:
         """Run exactly one shared market tape and return flat candidate payloads.
 
         Each element of ``candidate_outputs`` is the same cold-path SoA result
@@ -4210,8 +4225,9 @@ class RustReactiveCandidateBatchCoRuntime:
         error codes are local: a failed candidate does not poison its peers.
         """
 
-        output = self._core.run(strategy, gil_policy)
-        payload = dict(output.consume())
+        from .reactive_work import consume_reactive_output
+
+        payload = consume_reactive_output(self, "run", strategy, gil_policy, work_capture=work_capture)
         if self.scalar_score:
             self._assert_scalar_payload(payload)
         return payload
@@ -4223,6 +4239,7 @@ class RustReactiveCandidateBatchCoRuntime:
         start_bar: int,
         end_bar: int,
         gil_policy: str = "held_for_session",
+        work_capture=None,
     ) -> Mapping[str, object]:
         """Run all candidate accounts over one shared absolute market window."""
 
@@ -4230,8 +4247,10 @@ class RustReactiveCandidateBatchCoRuntime:
         end = int(end_bar)
         if not 0 <= start < end <= len(self.idx):
             raise ValueError("reactive candidate window must satisfy 0 <= start_bar < end_bar <= market bars")
-        output = self._core.run_window(strategy, start, end, gil_policy)
-        payload = dict(output.consume())
+        from .reactive_work import consume_reactive_output
+
+        payload = consume_reactive_output(self, "run_window", strategy, start, end, gil_policy,
+                                         work_capture=work_capture)
         payload["window_start_bar"] = start
         payload["window_end_bar"] = end
         if self.scalar_score:

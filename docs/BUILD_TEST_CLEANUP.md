@@ -1,5 +1,15 @@
 # Build And Test Cleanup
 
+Latest Q121-16.7 [Python/process source bridge](upgrades/q121-16/REACTIVE_WORK_BRIDGE_SOURCE_REPORT.md):
+262 current cold/source nodes/architecture PASS, 886 unchanged-source Rust
+witnesses reused; zero real fork/native/account/build. Two FAILs and the initial
+pre-review qualification preserved. Host 175 PIDs / 51,059 protected files and
+three exact preimage transitions; five inactive pytest files/no links removed,
+scratch zero, observed free +73,728 B. Free 5,845,999,616 B / 5,886,980 inodes,
+retained 5,402,624 B before publication / 32 MiB cap. All source/artifacts/old
+and new evidence/failures/data/env/cache kept. Current runtime/full WFO/soak/
+performance and 16.8 remain open; no CI/release.
+
 Latest Q121-16.7 [feedback/numeric source joins](upgrades/q121-16/REACTIVE_WORK_JOIN_SOURCE_REPORT.md):
 92 actual native units/architecture/cold PASS; 175 Python/794 workspace witnesses
 source-bound reuse, zero external financial runners or release builds. Host

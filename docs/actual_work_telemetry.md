@@ -57,3 +57,43 @@ failure can have known work; a completed account followed by adaptation failure
 must not be replayed or lose its counters. Financial/clock/producer/full-study
 qualification remains separate. These are computation observations, not trade
 statistics, economic edge, leakage proofs or a speedup certificate.
+
+## Reactive Source Capture
+
+Experimental source-only numeric adapter integration is explicit, separate from
+the target ledger above. It requires the matching native
+`REACTIVE_PHYSICAL_WORK_SCHEMA_V1` marker/classes; an old wheel rejects an
+explicit capture before execution. Actual wheel/process/public-WFO qualification
+is still required; do not infer it from the cold tests.
+
+```python
+from quantbt.optimization.reactive_native_work import ReactiveWorkBindingV1
+from quantbt.backends.reactive_work import ReactiveWorkCaptureV1
+
+binding = ReactiveWorkBindingV1((exact_request_sha256,))
+work = ReactiveWorkCaptureV1(binding)
+payload = runner.run_scalar_window(
+    strategy, start_bar=start_bar, end_bar=end_bar, work_capture=work,
+)
+snapshot = work.snapshot()
+facts = None if snapshot is None else snapshot.as_dict()
+```
+
+Use a fresh capture per invocation. Binding hashes are caller-declared, not an
+automatic proof of source/market/window identity. Snapshot data are detached;
+capture lifecycle is bound to its creating process/thread. Failure retains the
+original exception and available work/output owner; do not replay an account
+because consume or report adaptation failed.
+
+The existing scalar worker accepts `physical_work=binding` and exposes detached
+`physical_work_snapshot()`/`physical_work_transport_snapshot()` views. It sends
+bindings, never a parent-owned live capture. Validate child session, generation,
+request and PID. Worker loss before a response means unavailable work, not zero.
+The metric-witness executor does not yet support this option and rejects it.
+
+Batch bindings declare participant identities and a distinct shared callback
+identity. One batch Python call belongs to that shared owner; participant
+callback counts remain null. Native reducer observations use
+`reactive_online_reducer_observations_v1`, not target/Numba metric-calendar bars.
+Scoring-off observations remain unavailable. `six_counter_complete` is false;
+none of these source views by itself qualifies a complete WFO ledger or speedup.

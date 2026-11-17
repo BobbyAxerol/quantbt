@@ -157,14 +157,21 @@ class ReactiveScalarSessionPoolV1:
         self._active_runner: object | None = None
         self._native_cancel_requests = 0
         self._closed = False
+        self._physical_work_capture = None
 
     @staticmethod
     def _requirements_key(requirements: object) -> str:
         return repr(requirements)
 
-    def score(self, marker) -> tuple[dict[str, float], object]:
+    def score(self, marker, *, physical_work=None) -> tuple[dict[str, float], object]:
         if self._closed:
             raise RuntimeError("reactive scalar session pool is closed")
+        self._physical_work_capture = None
+        if physical_work is not None:
+            from .reactive_process_work import scalar_work_binding
+            from .reactive_work import ReactiveWorkCaptureV1
+
+            self._physical_work_capture = ReactiveWorkCaptureV1(scalar_work_binding(physical_work))
         strategy = self._adapter.build_strategy(params=marker.params, task=marker.task)
         requirements = resolve_strategy_requirements(strategy)
         if requirements.context_mode != "numeric":
@@ -194,10 +201,13 @@ class ReactiveScalarSessionPoolV1:
                         "prepared reactive scalar runner cannot enforce runtime_budget.max_wall_time_ms"
                     )
                 set_deadline_ms(self._max_wall_time_ms)
+            work_options = ({} if self._physical_work_capture is None
+                            else {"work_capture": self._physical_work_capture})
             payload = runner.run_scalar_window(
                 strategy,
                 start_bar=int(marker.task.start_bar),
                 end_bar=int(marker.task.end_bar),
+                **work_options,
             )
             row = _score_row_from_scalar_payload(payload)
         except BaseException as exc:
@@ -220,6 +230,10 @@ class ReactiveScalarSessionPoolV1:
         self._gil_acquisitions += int(payload.get("gil_acquisitions", 0))
         fingerprint = getattr(strategy, "quantbt_state_fingerprint", None)
         return row, fingerprint() if callable(fingerprint) else None
+
+    def physical_work_snapshot(self):
+        capture = self._physical_work_capture
+        return None if capture is None else capture.metadata()
 
     def cancel_active(self) -> None:
         """Signal the currently running native score without touching its state.
@@ -264,6 +278,14 @@ class ReactiveScalarSessionPoolV1:
         }
 
 
+def _worker_work_sidecar(request, sessions, session_id, generation):
+    if "physical_work" not in request:
+        return {}
+    return {"physical_work": dict(schema="quantbt.reactive.process_work.v1", session_id=session_id,
+        generation=generation, request_id=request["request_id"], worker_pid=os.getpid(),
+        binding=request["physical_work"], capture=sessions.physical_work_snapshot())}
+
+
 def _fork_score_worker_main(
     adapter,
     prepared_runner,
@@ -275,6 +297,7 @@ def _fork_score_worker_main(
     environment: Mapping[str, str],
     metric_executor=None,
     generation: int = 0,
+    session_id: str | None = None,
 ) -> None:
     """Run in a forked child with inherited, immutable prepared tape state."""
 
@@ -296,7 +319,12 @@ def _fork_score_worker_main(
             marker = request["marker"]
             try:
                 if metric_executor is None:
-                    row, fingerprint = sessions.score(marker)
+                    work_options = {}
+                    if "physical_work" in request:
+                        from ..optimization.reactive_native_work import ReactiveWorkBindingV1
+
+                        work_options["physical_work"] = ReactiveWorkBindingV1.from_payload(request["physical_work"])
+                    row, fingerprint = sessions.score(marker, **work_options)
                     packet = None
                     session_metadata = sessions.metadata()
                 else:
@@ -315,6 +343,7 @@ def _fork_score_worker_main(
                         "state_fingerprint": fingerprint,
                         "scalar_sessions": session_metadata,
                         "worker_memory": _memory_snapshot(os.getpid()),
+                        **_worker_work_sidecar(request, sessions, session_id, generation),
                     }
                 )
             except BaseException as exc:  # Process boundary must return one typed failure row.
@@ -329,6 +358,7 @@ def _fork_score_worker_main(
                         "traceback": traceback.format_exc(limit=12)[-8_192:],
                         "scalar_sessions": sessions.metadata(),
                         "worker_memory": _memory_snapshot(os.getpid()),
+                        **_worker_work_sidecar(request, sessions, session_id, generation),
                     }
                 )
                 # A failed callback may have poisoned native or strategy scratch.
@@ -390,6 +420,9 @@ class ForkReactiveWfoWorkerV1:
         self._poison_recoveries = 0
         self._last_worker_memory = _memory_snapshot(None)
         self._last_scalar_sessions: dict[str, object] = {}
+        self._last_physical_work = None
+        self._last_physical_work_transport = None
+        self._last_physical_work_owner = None
         self._closed = False
 
     @property
@@ -420,6 +453,7 @@ class ForkReactiveWfoWorkerV1:
                 "environment": self._parallelism_plan.environment,
                 "metric_executor": self._metric_executor,
                 "generation": self._identity.generation + 1,
+                "session_id": self._identity.session_id,
             },
             daemon=True,
             name="quantbt-reactive-wfo-v1",
@@ -428,7 +462,16 @@ class ForkReactiveWfoWorkerV1:
         self._pool_creations += 1
         self._identity = self._identity.next_generation()
 
-    def score(self, marker, *, canceled: Callable[[], bool], witness_binding=None):
+    def score(self, marker, *, canceled: Callable[[], bool], witness_binding=None, physical_work=None):
+        self._last_physical_work = None
+        self._last_physical_work_transport = None
+        self._last_physical_work_owner = None
+        if physical_work is not None:
+            from .reactive_process_work import scalar_work_binding
+
+            scalar_work_binding(physical_work)
+            if self._metric_executor is not None:
+                raise ReactiveWfoWorkerError("physical work is not yet supported by the metric-witness worker")
         self._start()
         if canceled():
             self._cancel_and_discard()
@@ -440,7 +483,8 @@ class ForkReactiveWfoWorkerV1:
         if (self._metric_executor is not None) != (witness_binding is not None):
             raise ReactiveWfoWorkerError("reactive worker witness mode/binding mismatch")
         self._request_connection.send({"kind": "score", "request_id": request_id,
-                                      "marker": marker, "witness_binding": witness_binding})
+            "marker": marker, "witness_binding": witness_binding,
+            **({} if physical_work is None else {"physical_work": physical_work.to_payload()})})
         while True:
             if canceled():
                 self._cancel_and_discard()
@@ -459,6 +503,25 @@ class ForkReactiveWfoWorkerV1:
                     or response.get("generation") != self._identity.generation):
                 self._discard(join_timeout=0.0)
                 raise ReactiveWfoWorkerError("reactive WFO worker returned an out-of-order/stale response")
+            if physical_work is not None:
+                from .reactive_process_work import detach_process_work_candidate, validate_process_work
+
+                self._last_physical_work_owner = response.get("physical_work")
+                self._last_physical_work_transport = dict(response=dict(
+                    request_id=request_id, generation=self._identity.generation,
+                    kind="error" if response.get("kind") == "error" else "score", physical_work=None),
+                    validation_error_type=None)
+                try:
+                    sidecar = detach_process_work_candidate(self._last_physical_work_owner)
+                    self._last_physical_work_transport["response"]["physical_work"] = sidecar
+                    self._last_physical_work = validate_process_work(sidecar, physical_work,
+                        session_id=self._identity.session_id, generation=self._identity.generation,
+                        request_id=request_id, worker_pid=self._process.pid)
+                except Exception as error:
+                    self._last_physical_work_transport["validation_error_type"] = type(error).__qualname__
+                    if response.get("kind") != "error":
+                        self._discard(join_timeout=0.0, terminate=True)
+                        raise
             memory = response.get("worker_memory")
             if isinstance(memory, Mapping):
                 self._last_worker_memory = {key: int(value) for key, value in memory.items()}
@@ -502,6 +565,18 @@ class ForkReactiveWfoWorkerV1:
                 "reactive WFO worker candidate failed: "
                 f"{error_type or 'WorkerError'}: {message}"
             )
+
+    def physical_work_snapshot(self):
+        if self._last_physical_work is None:
+            return None
+        import copy
+
+        return copy.deepcopy(self._last_physical_work)
+
+    def physical_work_transport_snapshot(self):
+        import copy
+
+        return copy.deepcopy(self._last_physical_work_transport)
 
     def _cancel_and_discard(self) -> None:
         self._discard(join_timeout=0.1, terminate=True)

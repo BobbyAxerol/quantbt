@@ -20,6 +20,22 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Latest Python/process source bridge, 17 November 2026 UTC:**
+[report](REACTIVE_WORK_BRIDGE_SOURCE_REPORT.md),
+[index](reactive_work_bridge_source_result.json). Explicit numeric/scalar/window/
+batch capture and scalar-worker sidecar implemented with strict owner/roster,
+before-consume work custody and original-error preservation. Caller hashes remain
+declared, not complete lineage; shared batch callbacks are not duplicated.
+262 current cold/source nodes and architecture PASS; 886 Rust source witnesses
+reused after 344 unchanged dependencies, no new Rust execution. Initial fixture/
+publisher FAILs and pre-review qualification kept; independent P2 custody defect
+fixed with hostile-object negative tests. Zero real fork/native/account/optimizer/
+build/benchmark. Host 175 PIDs / 51,059 protected files, three source/preimage
+transitions; five files/no links removed, scratch zero, observed free +73,728 B,
+retained 5,402,624 B before publication. Current wheel/actual process/public WFO,
+metric-witness source integration, full lineage/other owners/soak/performance and
+16.8 remain OPEN. No whole-phase, speedup or CI/release claim.
+
 **Latest feedback/numeric source joins, 17 November 2026 UTC:**
 [report](REACTIVE_WORK_JOIN_SOURCE_REPORT.md),
 [index](reactive_work_join_source_result.json). Existing physical owner now joins
