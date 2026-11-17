@@ -1,5 +1,13 @@
 # Build And Test Cleanup
 
+Latest Q121-16.7 [routed owner](upgrades/q121-16/NUMBA_ROUTED_OWNER_REPORT.md):
+1,022 requests / 876 accounts / 146 profile rejects; 144-cycle persistent reuse,
+24 expected report faults, cold and 63 pure/architecture PASS. Host 163 PIDs /
+61,393 protected files; 17 files/eight internal links removed without following,
+scratch zero; observed free +1,286,144 B, final 5,895,077,888 B / 5,875,309 inodes,
+retained 49,324,032 B before publication / 96 MiB. Source/artifacts/all packets/
+forecast FAIL/data/alphas/env/cache kept. Other owners/WFO/performance/16.8 OPEN.
+
 Latest Q121-16.7 [portfolio runtime](upgrades/q121-16/NUMBA_PORTFOLIO_RUNTIME_REPORT.md):
 72compiledraw+20publicinvocations/101finalpure/architecture/coldPASS;twoFAILs
 retained,onecoldreconstructedreport,noaccountreplay. Host167PIDs/52,252protected/

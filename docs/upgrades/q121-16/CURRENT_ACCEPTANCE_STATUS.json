@@ -4,6 +4,23 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "numba_routed_owner": {
+      "as_of": "2026-11-17",
+      "report": "docs/upgrades/q121-16/NUMBA_ROUTED_OWNER_REPORT.md",
+      "index": "docs/upgrades/q121-16/numba_routed_owner_result.json",
+      "status": "PASS_ROUTED_FINANCE_AND_ONE_BACKEND_REUSE_NOT_FULL_PHASE",
+      "public_requests": 1022,
+      "financial_invocations": 876,
+      "preflight_rejections": 146,
+      "cycles": 144,
+      "expected_post_finance_report_faults": 24,
+      "pure_tests_pass": 63,
+      "cashcarry_legacy_financial_status": "BLOCKED_NATIVE_CURRENCY_REQUIRED",
+      "capability_matrix_followup_required": true,
+      "full_wfo_cancel_performance_qualified": false,
+      "whole_phase_qualified": false,
+      "ci_release": false
+    },
     "numba_portfolio_runtime": {
       "as_of": "2026-11-17",
       "report": "docs/upgrades/q121-16/NUMBA_PORTFOLIO_RUNTIME_REPORT.md",

@@ -50160,6 +50160,43 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Routed owner result / 2026-11-17 UTC:**
+[report](../docs/upgrades/q121-16/NUMBA_ROUTED_OWNER_REPORT.md),
+[index](../docs/upgrades/q121-16/numba_routed_owner_result.json),
+[forecast successor](../docs/upgrades/q121-16/NUMBA_ROUTED_FORECAST_SUCCESSOR.md).
+The full seven-method request roster is preserved: six linear financial routes
+and cash-carry's exact native-currency preflight rejection, not a substituted
+linear spot leg. 1,022 requests / 876 accounts / 146 rejects, 144 cycles on one
+persistent backend, 24 post-finance report faults, stable escaped results and
+fresh-success/release PASS. No financial retry/optimizer/production/native/build.
+Captured 870 starts/openings, 6,090 executable steps, 3,480 submissions/fills;
+six off accounts unmeasured. Full pilot raw/public parity, per-owner money/work,
+whole cold, 63 current pure tests/architecture PASS. Initial 62 PASS and forecast
+FAIL preserved; original 900s/1,800s caps/deadline retained, no accounting/output
+or matched-performance gate relaxation.
+Soak 310.474477136s; process-tree plateau range 3,219,456 B / slope 36,369 B/cycle
+within registered bounds, FDs 5/threads 1/children none before-after. GC explicit;
+JIT/allocator RSS growth disclosed. Host 163 PIDs/61,393 pins/one plan transition;
+17 files/eight internal links removed, scratch zero, free +1,286,144 B, retained
+49,324,032 B before publication / 96 MiB. Prefix financial_calls label is a
+historical request-count bug; cold reconciliation keeps originals and correct
+units. Cash-carry public support-matrix metadata must be reconciled before
+release. Full WFO/other lifetimes/cancel/strict matched performance/final core/
+16.8 remain mandatory; 16.7 OPEN, no CI/release or scope reduction.
+
+**Routed Numba owner admission /2026-11-17UTC:** under the
+[public-route/reuse protocol](../docs/upgrades/q121-16/NUMBA_ROUTED_OWNER_ADMISSION.md),
+source/pure/codec/delegation/architecture/startup precede14actual off/oncontrols
+for7existing vectorized/arb routes. Only after pilotPASS/measuredforecast admit
+one persistent backend144cycles x7routes (1,008calls), including28postexecution
+reportfaults/fresh-success/escaped-output and processRSS/FD/threadplateau.
+No alternateaccount/productionpatch/optimizer/native/build/oldstudyreplay.
+Max1,022financialcalls,1,800commandseconds/fresh22:30UTCstop,oneworker/thread,
+2GiBruntime/512MiBsourceRSS,96MiBretained+64MiBscratch,5GiBpluswholeforecast.
+Everyfullraw/public/errorpacket saved beforeassertions, perowner literalgoldens,
+no blindretry or inferred executionfromplanrows. FullWFO/otherowners/cancel/
+matchedperformance/16.8remainmandatory;16.7OPEN,noCI/release.
+
 **Compiled portfolio controls result /2026-11-17UTC:**
 [report](../docs/upgrades/q121-16/NUMBA_PORTFOLIO_RUNTIME_REPORT.md),
 [index](../docs/upgrades/q121-16/numba_portfolio_runtime_result.json),

@@ -20,6 +20,22 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Latest routed Numba reuse, 17 November 2026 UTC:**
+[report](NUMBA_ROUTED_OWNER_REPORT.md), [index](numba_routed_owner_result.json).
+Six executable linear routes plus exact cash-carry profile rejection: 1,022
+public requests, 876 actual accounts, 146 preflight rejects; no financial retry.
+One persistent backend completed 144 cycles, with 24 post-finance report faults
+and stable escaped snapshots/recovery. Captured 870 starts/openings, 6,090
+executable steps, 3,480 submissions/fills; six off owners unavailable. Full
+raw/public pilot parity, whole cold verification, 63 current pure tests and
+architecture PASS. Process-tree plateau range 3,219,456 B and slope 36,369 B/cycle
+pass the registered gates; initial/final FDs 5, threads 1, children none. JIT/
+allocator RSS growth is disclosed, not zero cost. Host 163 PIDs/61,393 pins;
+17 files/eight internal links removed, scratch zero. Original forecast FAIL
+kept; mislabeled prefix count reconciled cold, never used as account totals.
+Cash-carry support-matrix metadata needs correction before final release.
+Other owners/full WFO/cancel/strict matched performance/final core/16.8 OPEN.
+
 **Latest Numba portfolio compiled/public controls,17November2026UTC:**
 [report](NUMBA_PORTFOLIO_RUNTIME_REPORT.md),
 [index](numba_portfolio_runtime_result.json).72rawpreimage/off/on+20public
