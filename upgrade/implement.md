@@ -49965,6 +49965,29 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Original history/model restoration /2026-11-17UTC:**
+[report](../docs/upgrades/q121-16/CARRY_HISTORY_MODEL_RESTORATION_REPORT.md),
+[index](../docs/upgrades/q121-16/carry_history_model_restoration_result.json),
+[next source design](../docs/upgrades/q121-16/CARRY_FINAL_ORIGIN_REPLACEMENT_DESIGN.md).
+WT e20852c/80188fc;20current source tests/38subtests/architecture/independent
+original-census readback/hostcustodyPASS. Exact27original revisions/13fullmodels,
+247revision references/2,381fit-row joins;2,427observations/2,125refs remain
+2,302VALID/125NO_VARIANCE(null), no rewritten payload/clock/coefficients. Exact
+family/corpus/historical-counterfactual/research-only rights;27before/equal/after
+publication triples and13before-fit model negatives, full-vs-prefix snapshots
+PASS. Last revision2024-04-01T00:00:11.583358841Z stays excluded at midnight.
+Independent review tightened preloaded native denial/saved publication ordering;
+one wrong-source-root test fixture FAIL retained then corrected, no finance
+rerun. Latest cold8.354s/ownedRSS120,401,920B, cumulative expanded own metadata
+49,340,961B/64MiB. Host152PIDs/22,876protected/all7,977pinsPASS; scratch/deletion/
+observed free delta0;retained1,220,608B/16MiB, free8,857,841,664B/inodes5,931,244.
+No new fit/prediction/optimizer/native/account. Carry remains27/28/originalFAIL,
+pending112UNKNOWN, not full continuation or live authorization. Prepare a
+separate replacement of only incomplete fold27's128attempt study, retaining
+base731/derived27000812/family/calendar and all27completed optimizers; separate
+runtime admission/observer/continuous accounts/accounting/census still required.
+Mode1/owners/soak/16.8/test portability remain open; no CI/release/promotion.
+
 **Bulk cold witness closure /2026-11-17UTC:**
 [report](../docs/upgrades/q121-16/CARRY_BULK_WITNESS_REPORT.md),
 [index](../docs/upgrades/q121-16/carry_bulk_witness_result.json).

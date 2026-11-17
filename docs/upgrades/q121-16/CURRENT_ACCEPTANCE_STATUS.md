@@ -21,6 +21,20 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 ## Q121-16.7 Current Source Progress
 
 **Current snapshot, 17 November 2026:**
+[original history/model restoration](CARRY_HISTORY_MODEL_RESTORATION_REPORT.md)
+now restores all27original revisions and13full model bundles with exact IDs,
+247revision references/2,381fit-row joins and explicit historical/research-only
+rights. Current20tests/38subtests, architecture, independent readback and host
+custodyPASS. All27publication-clock triples and13model fit-ready negatives PASS;
+125NO_VARIANCE observations keep null Sharpe. One source fixture FAIL retained
+and corrected; original identities unchanged. No new fit/prediction/account/
+optimizer/native execution. Last revision remains unavailable at April1midnight.
+Host152PIDs/22,876protected/all7,977pins,scratch0; retained1,220,608B/16MiB.
+Carry still27/28/originalFAIL: [replacement design](CARRY_FINAL_ORIGIN_REPLACEMENT_DESIGN.md)
+preserves the27completed optimizers and separately prepares the final origin,
+not exact WFO continuation. Mode1/owners/soak/16.8and test-portability gates remain.
+
+Previous complete bulk checkpoint:
 [complete bulk Carry witnesses](CARRY_BULK_WITNESS_REPORT.md) qualify all
 2,427original occurrence/jobs and2,125refs:2,415new cold measurements plus12
 prior proofs reused,54groups,0gaps/conflicts. Preserve2,302VALID and125NO_VARIANCE/
