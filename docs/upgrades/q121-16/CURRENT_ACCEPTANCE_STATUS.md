@@ -20,6 +20,20 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Latest target-WFO lifetime, 17 November 2026 UTC:**
+[report](TARGET_WFO_OWNER_LIFETIME_REPORT.md),
+[index](target_wfo_owner_lifetime_result.json). One existing target-WFO owner
+completed144cycles/score+audit/reset, observed account-frontier cancel and eight
+post-finance adaptation faults; detached output/work survives close.299public
+batch calls/900slots,881measured starts,1,762commands/fills,57,737,216opening-
+inclusive metric steps.12capture-off slots remain unmeasured, seven queued rows
+attest nonexecution; no account retry/optimizer/production/native build.
+96valid pure nodes (62reuse/34current), architecture/exact startup/full cold and
+resource plateau PASS; FDs5/threads1/nochildren before/after. Host161PIDs/
+63,653pins; two inactive staged files removed, scratch0, free+6,017,024B.
+Only target RC04/one RC12 lifetime is qualified; signal WFO/other owners, full
+WFO/scoring/strict Mode1 and final16.8remain OPEN. Not an alpha-edge/speedup claim.
+
 **Latest capability/profile reconciliation, 17 November 2026 UTC:**
 [report](ARBITRAGE_CAPABILITY_RECONCILIATION_REPORT.md),
 [index](arbitrage_capability_reconciliation_result.json). Stale legacy spot-carry

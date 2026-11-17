@@ -50160,6 +50160,33 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Persistent target-WFO result / 2026-11-17 UTC:**
+[report](../docs/upgrades/q121-16/TARGET_WFO_OWNER_LIFETIME_REPORT.md),
+[index](../docs/upgrades/q121-16/target_wfo_owner_lifetime_result.json).
+RC04 target owner/one RC12 lifetime now qualified:144cycles/299public batchcalls/
+900slots,881measured native starts/openings,1,762commands/fills,57,737,216metric
+calendar steps;12offslots unavailable, sevenqueued nonexecution. All raw fields
+match reference except declared cumulative scheduler-row metadata. Account-
+frontier cancel/reset/recovery/eight post-finance reportfaults/escaped outputs/
+plateau and96validpure (62reuse/34current)/architecture/fullcoldPASS. No optimizer,
+production/native build orfinancialretry. Host161PIDs/63,653protected/oneplan
+transition; twoinactive stagedfiles removed,nolinks,scratch0,free+6,017,024B,
+retained16,015,360Bbeforepublication. Only target owner, not signal-WFO/other
+lifetimes/fullWFO/scoring/strictMode1/16.8closure; these remain mandatory.
+
+**Persistent target-WFO admission / 2026-11-17 UTC:** under the
+[RC04/RC12 protocol](../docs/upgrades/q121-16/TARGET_WFO_OWNER_LIFETIME_ADMISSION.md),
+qualify one existing target-WFO runtime with fixed two-candidate/two-fold
+score/audit, reset, queued/in-flight frontier, failed-adaptation custody and
+144-cycle reuse. Exact a678b03a artifact is freshly staged, not rebuilt; pure/
+source/origin gates precede eight pilot calls and measured whole-queue forecast.
+Maximum299 execution calls/900 input slots/896 account starts; audits and
+recovery are separately debited. All output/work/errors retained before asserts,
+no optimizer or repeated old financial study. Fresh00:00UTC18November stop,
+1,800 cumulative command seconds, source512MiB/runtime2GiB RSS,96MiB retained/
+128MiB scratch,5GiB plus forecast. Other RC04/RC12 owners/full-WFO/strict Mode1/
+16.8 remain mandatory; no CI/release or full-phase claim.
+
 **Capability/profile source result / 2026-11-17 UTC:**
 [report](../docs/upgrades/q121-16/ARBITRAGE_CAPABILITY_RECONCILIATION_REPORT.md),
 [index](../docs/upgrades/q121-16/arbitrage_capability_reconciliation_result.json).

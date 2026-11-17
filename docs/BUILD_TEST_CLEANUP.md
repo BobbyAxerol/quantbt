@@ -1,5 +1,13 @@
 # Build And Test Cleanup
 
+Latest Q121-16.7 [target WFO owner](upgrades/q121-16/TARGET_WFO_OWNER_LIFETIME_REPORT.md):
+299batchcalls/900slots/881measured starts,144cycles,96validpure/architecture/full
+cold/origins/plateau PASS; expected8post-finance faults kept,0financialretry/build.
+Host161PIDs/63,653protected/oneplantransition; twoinactive nativefiles removed,
+no links, scratch0, observedfree+6,017,024B/final5,825,085,440B/5,872,665inodes.
+Retained16,015,360Bbeforepublication/96MiB. All outputs/source/artifacts/data/
+alphas/env/cache kept. Only target RC04/scopedRC12; remaining16.7/16.8OPEN.
+
 Latest Q121-16.7 [capability metadata](upgrades/q121-16/ARBITRAGE_CAPABILITY_RECONCILIATION_REPORT.md):
 19 valid source nodes/architecture/qualification/host cleanup PASS, zero finance/
 native/JIT/build; intentional red/two helper FAILs/predeletion cleanup FAIL kept.
