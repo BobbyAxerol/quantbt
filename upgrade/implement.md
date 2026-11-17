@@ -49965,6 +49965,27 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Current-source native producer /2026-11-17UTC:**
+[admission](../docs/upgrades/q121-16/CANONICAL_NATIVE_PRODUCER_ADMISSION.md),
+[report](../docs/upgrades/q121-16/CANONICAL_NATIVE_PRODUCER_REPORT.md),
+[index](../docs/upgrades/q121-16/canonical_native_producer_result.json).
+Canonical9fe2ac0:19batch+74FFI Rust tests newlyPASS;611 historical named witnesses
+reused after exact crate/dependency source and receipt/log verification, not
+current release-binary proof.9producer+7current-checker pure testsPASS. Exactly
+one defaultoffline release wheel SHA796637c2..., extensionb2e51d79..., versions
+1.2.1/0.4.4/API0.4/coreABI0.5. RECORD/origin/current22caps/target-work classes and
+additive signaturesPASS. Old surfaceFAIL retained: historical checker expected
+19caps; current-authority metadata successor only, no rebuild/account retry.
+Zero Python finance/JIT/account/search/fit/network. Host149PIDs/32,782protected,
+7,969original pins live unchanged/8source pins resolve exact preimages.888inactive
+scratch files removed/no links; scratch0, observedfree+387,076,096B, retained
+12,873,728B/96MiB, free8,470,446,080B/5,919,819inodes. Wheel/testbinary/logs/FAILs
+retained; future runtime requires fresh staging. Commanddebit306.539581s before
+cleanup10.737437s; build210.120991s/1,085,706,240BpeakRSS is not matched timing.
+Actual FFI/Numba parity/ownership, fullcounterjoins, Mode1matched/otherowners/
+reset/cancel/soak and16.8remain mandatory;16.7OPEN,16.6CLOSED_SCOPED. No old
+study/account replay, CI/release, performance promotion or scope reduction.
+
 **Canonical source integration /2026-11-17UTC:**
 [report](../docs/upgrades/q121-16/CANONICAL_WORK_SOURCE_INTEGRATION_REPORT.md),
 [index](../docs/upgrades/q121-16/canonical_work_source_integration_result.json).

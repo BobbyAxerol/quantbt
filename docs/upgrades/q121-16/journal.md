@@ -1,5 +1,25 @@
 # Q121-16 Journal
 
+## 2026-11-17 - Current-Source Native Producer And Cleanup
+
+[Report](CANONICAL_NATIVE_PRODUCER_REPORT.md)/
+[index](canonical_native_producer_result.json):canonical9fe2ac0,19batch+74FFI
+new Rust testsPASS;611unchanged-source/dependency witnesses reused, not freshly
+executed/current release-binary proof. Exactly one offline/default release
+wheel796637c2..., extensionb2e51d79..., RECORD/origin/ABI/current22capabilities/
+target-work surfacePASS.9producer+7checker pure testsPASS. Original historical
+19-capability-checkerFAIL preserved; current metadata-only successor, no native
+rebuild/account retry.0Python finance/account/JIT/optimizer/fit/network.
+
+Host149PIDs/32,782protected files,7,969original live pins plus8exact archived
+source preimages.888inactive scratch files removed/no links; scratch0, observed
+free+387,076,096B, retained12,873,728B/96MiB, finalfree8,470,446,080B. All old
+FAILs/logs/artifacts/data/env/cache retained; exactwheel/testbinary retained,
+temporary stage removed.306.539581commandseconds beforecleanup10.737437s;
+release210.120991s/1,085,706,240BpeakRSS not matched performance. Actual FFI and
+Numba runtime/publicroute parity, fullcounterjoins, matchedMode1/otherowners/
+reset/cancel/soak and16.8remainOPEN;16.6scopedcomplete, noCI/release/scope change.
+
 ## 2026-11-17 - Canonical Work Producers Integrated, Runtime Pending
 
 [Report](CANONICAL_WORK_SOURCE_INTEGRATION_REPORT.md)/

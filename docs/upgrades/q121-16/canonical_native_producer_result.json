@@ -1,0 +1,157 @@
+{
+  "actual_ffi_financial_parity_qualified": false,
+  "canonical_source_commit": "9fe2ac0",
+  "cleanup": {
+    "files_deleted": 888,
+    "final_free_bytes": 8470446080,
+    "final_free_inodes": 5919819,
+    "host_pids_checked": 149,
+    "links_deleted": 0,
+    "new_financial_jit_or_build_calls": 0,
+    "observed_free_delta_bytes": 387076096,
+    "original_live_pins_unchanged": 7969,
+    "original_pins_total": 7977,
+    "original_source_pins_resolved_from_exact_preimages": 8,
+    "process_local_peak_rss_bytes": 39006208,
+    "protected_files": 32782,
+    "retained_bytes": 12873728,
+    "retained_limit_bytes": 100663296,
+    "scratch_remaining_bytes": 0,
+    "status": "PASS_CANONICAL_NATIVE_HOST_CUSTODY_AND_SCRATCH_CLEANUP",
+    "wall_seconds": 10.737436634022743
+  },
+  "command_seconds_before_cleanup": 306.5395814611111,
+  "core_abi": "0.5",
+  "core_version": "1.2.1",
+  "current_financial_capabilities": 22,
+  "fresh_pure_harness_tests": 16,
+  "fresh_rust_batch_tests": 19,
+  "fresh_rust_ffi_tests": 74,
+  "full_goal_complete": false,
+  "matched_performance_qualified": false,
+  "native_api": "0.4",
+  "native_version": "0.4.4",
+  "no_ci_push_release_publish": true,
+  "numba_jit_qualified": false,
+  "original_surface_failure": {
+    "changed_runtime_or_accounting": false,
+    "reason": "Historical checker required 19 capabilities; current source requires 22",
+    "rebuild_or_financial_retry": false,
+    "retained": true
+  },
+  "phase_16_6": "CLOSED_SCOPED",
+  "phase_16_7": "OPEN",
+  "phase_16_8": "OPEN",
+  "python_financial_account_or_jit_calls": 0,
+  "references": {
+    "candidate.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/canonical-native-producer-01/candidate.json",
+      "sha256": "f46f7416121e2945aca340c8fb71a801d2f692cee124991f291a0e8929302a2a"
+    },
+    "cleanup/entry.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/canonical-native-producer-01/cleanup/entry.json",
+      "sha256": "ed0d1a2e43feae5ca7f8f26cebd38e137ebbcde48cddeea642f2e5b3012d820c"
+    },
+    "cleanup/inventory.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/canonical-native-producer-01/cleanup/inventory.json",
+      "sha256": "004aea04f4b11c59ae8234a983a379a2fa4d374b02baa10c2553afcf4949626b"
+    },
+    "cleanup/predelete-operands.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/canonical-native-producer-01/cleanup/predelete-operands.json",
+      "sha256": "d7dde040b73d2ac07e29fb413c90c42d4cee5bc911aacd3909675e870c2c8295"
+    },
+    "cleanup/protected-delta.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/canonical-native-producer-01/cleanup/protected-delta.json",
+      "sha256": "9975cc0a742b76cb92cac0ddb08376211c79158efebbe9fa792b2d9b5f0688fe"
+    },
+    "cleanup/result.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/canonical-native-producer-01/cleanup/result.json",
+      "sha256": "e6c5a6829a0a33187aef57f30e7cff8f4421e56bb9dddc86ba45f366f649ba1a"
+    },
+    "commands/harness/receipt.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/canonical-native-producer-01/commands/harness/receipt.json",
+      "sha256": "0638e890a2751256b1e66400422bcab5fe24ee2cbed6c3ffc944492210f78015"
+    },
+    "commands/native-build/receipt.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/canonical-native-producer-01/commands/native-build/receipt.json",
+      "sha256": "dfc101b6baa33c419c47bd7aead5c934d6e8e817d6aa712959b26d4ba7a8976e"
+    },
+    "commands/rust-batch/receipt.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/canonical-native-producer-01/commands/rust-batch/receipt.json",
+      "sha256": "93af900ab978652572a39ea7541cd8980a064e0f106ad3cab068b1cd4d8f01eb"
+    },
+    "commands/rust-ffi-compile/receipt.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/canonical-native-producer-01/commands/rust-ffi-compile/receipt.json",
+      "sha256": "d0137e1ce56c0d1c6157df97c26ff95312bff2702e6bd38cffb27df36fa74284"
+    },
+    "commands/rust-ffi-tests/receipt.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/canonical-native-producer-01/commands/rust-ffi-tests/receipt.json",
+      "sha256": "9ceac672e2e2da0d0421e06961e7e7fc27895ff26054acebb79dd8f8b95691bd"
+    },
+    "commands/surface-02/receipt.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/canonical-native-producer-01/commands/surface-02/receipt.json",
+      "sha256": "61d9328c29275a4f453a80589a96ab8f0981631d940a7415d71b5b612bbce961"
+    },
+    "commands/surface-pure-02/receipt.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/canonical-native-producer-01/commands/surface-pure-02/receipt.json",
+      "sha256": "1d6c0a2bda19e70de6c80ebb5bf17525f5d09bd5080f8d91cd9cc347b07951a3"
+    },
+    "commands/surface/receipt.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/canonical-native-producer-01/commands/surface/receipt.json",
+      "sha256": "9a52602d17c3fb26e5a3405ce128f105f23e7df782b72758ae59410fb0de4033"
+    },
+    "failure.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/canonical-native-producer-01/failure.json",
+      "sha256": "070e6fd3540fd88e215891415869571cc10eccc9f3c67e8b0424a5512fa429cc"
+    },
+    "qualified-result.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/canonical-native-producer-01/qualified-result.json",
+      "sha256": "3d546d7f6c5866ceb53f0b7c971fdf30ba748af29f6ff149f7af70739dccfbb8"
+    },
+    "registration.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/canonical-native-producer-01/registration.json",
+      "sha256": "d6daf356f431896b27ea818892420b54c7afb320073a800f450b7179641390b0"
+    },
+    "reuse-rust-entry.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/canonical-native-producer-01/reuse-rust-entry.json",
+      "sha256": "7d92870b864596135c3834b607edc9b4e755f5f50c3fd00aa4247e3f6e25a244"
+    },
+    "reuse-rust-results.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/canonical-native-producer-01/reuse-rust-results.json",
+      "sha256": "9ba2a52dac569fa879b4b4ef17053db7bb76922e64c22f14372dc34a312a94ce"
+    },
+    "rust-batch-results.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/canonical-native-producer-01/rust-batch-results.json",
+      "sha256": "c697bbfee4aec64f0c902cfff04c84ac9b70908f6a9d6d278de6bc4f8c4269b1"
+    },
+    "rust-ffi-results.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/canonical-native-producer-01/rust-ffi-results.json",
+      "sha256": "0486a6b219580e4a60e964a575452e641108fb3730307c76abd514744117f9c0"
+    },
+    "surface-02-results.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/canonical-native-producer-01/surface-02-results.json",
+      "sha256": "aa3ac69933b785142b45d013bf1e6823a1c13f9cd0b43a14240567a197386d51"
+    },
+    "surface-successor-02.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/canonical-native-producer-01/surface-successor-02.json",
+      "sha256": "6e1db9d9cf550298c4f018007e85e11d97a8c7ca75ecaa44e359adca7ecb39df"
+    },
+    "test-binary.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/canonical-native-producer-01/test-binary.json",
+      "sha256": "30caf44256d8eeb56e9caf931250a7264615470e864c037f827d97dc98c69615"
+    }
+  },
+  "reused_unchanged_source_rust_witnesses": 611,
+  "reused_witnesses_are_current_release_binary_proof": false,
+  "rust_internal_account_starts": "NOT_INFERRED_FROM_TEST_COUNTS",
+  "status": "SCOPED_NATIVE_PRODUCER_AND_HOST_CLEANUP_PASS",
+  "wheel": {
+    "current_source": true,
+    "extension_sha256": "b2e51d79c7f8188837f15a6d07190a1e2b6dc40a92b770529faf9f8e765ae852",
+    "main_environment_installed": false,
+    "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/canonical-native-producer-01/wheels/quantbt_native-0.4.4-cp312-cp312-manylinux_2_34_x86_64.whl",
+    "release_builds": 1,
+    "sha256": "796637c2b25773981833f2a0fdb51d05e03e83397c5eea525b94dc0ab128c393",
+    "stage_removed": true
+  }
+}

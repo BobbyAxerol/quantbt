@@ -20,6 +20,21 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Latest current-source native producer, 17 November 2026 UTC:**
+[report](CANONICAL_NATIVE_PRODUCER_REPORT.md),
+[index](canonical_native_producer_result.json). On canonical9fe2ac0,19batch+
+74FFI Rust tests newly PASS;611 unchanged-source/dependency witnesses reused,
+not newly executed or current-release-binary proof. Exactly one default release
+wheel, SHA796637c2..., RECORD/origin/ABI/current22capabilities/target-work surface
+PASS;9producer+7checker pure testsPASS. Original surfaceFAIL from historical
+19-capability checker retained; narrow current-authority checker recovery only,
+no rebuild/account retry. Zero Python financial/JIT/account/optimizer calls.
+Host149PIDs/32,782protected;7,969original live pins plus8exact source preimages,
+888inactive scratch files removed/no links, scratch0, observedfree+387,076,096B.
+Retained12,873,728B/96MiB; wheel and test binary retained, stage removed. Actual
+FFI/Numba runtime parity, complete counter joins, Mode1matched, otherowners/
+reset/cancel/soak and16.8remainOPEN. No performance or release qualification.
+
 **Latest canonical source integration, 17 November 2026 UTC:**
 [report](CANONICAL_WORK_SOURCE_INTEGRATION_REPORT.md),
 [index](canonical_work_source_integration_result.json). The remaining12Python/
