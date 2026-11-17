@@ -145,7 +145,7 @@ def fixture(cold, *, batch=False, failure=None, consume_failure=False, getter_fa
 
     module = NS(REACTIVE_PHYSICAL_WORK_SCHEMA_V1=cold.codec.SCHEMA,
         ReactiveNumericRunnerCore=Core, ReactiveCandidateBatchRunnerCore=Core,
-        ReactiveNumericRunOutputCore=Output, ReactiveCandidateBatchRunOutputCore=Output)
+        ReactiveNumericRunOutputV1=Output, ReactiveCandidateBatchRunOutputV1=Output)
     if old:
         del module.REACTIVE_PHYSICAL_WORK_SCHEMA_V1
     owner = NS(_core=Core(), _module=module, candidate_count=2, idx=tuple(range(6)), scalar_score=scalar,
@@ -239,6 +239,18 @@ def test_old_wheel_rejects_before_execution(cold):
     with pytest.raises(ValueError, match="capability unavailable"):
         cold.bridge.consume_reactive_output(owner, "run", work_capture=capture)
     assert not events and capture.execution_crossings == 0
+
+
+@pytest.mark.parametrize("batch", [False, True])
+def test_rust_struct_name_is_not_an_export_alias(cold, batch):
+    owner, capture, events, _ = fixture(cold, batch=batch)
+    exported = "ReactiveCandidateBatchRunOutputV1" if batch else "ReactiveNumericRunOutputV1"
+    rust_name = exported.removesuffix("V1") + "Core"
+    setattr(owner._module, rust_name, getattr(owner._module, exported))
+    delattr(owner._module, exported)
+    with pytest.raises(TypeError, match="output work capability"):
+        cold.bridge.consume_reactive_output(owner, "run", work_capture=capture)
+    assert events == [] and capture.execution_crossings == 0
 
 
 @pytest.mark.parametrize("getter_failure", [False, True])

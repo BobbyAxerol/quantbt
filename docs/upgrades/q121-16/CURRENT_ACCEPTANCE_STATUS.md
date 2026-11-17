@@ -20,6 +20,20 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Latest current-native producer, 17 November 2026 UTC:**
+[report](REACTIVE_CURRENT_NATIVE_PRODUCER_REPORT.md),
+[index](reactive_current_native_producer_result.json). One default offline wheel
+a678b03a/ELF2b878690/RECORD/origins/versions22caps/two work schemas/six classes/
+18methodsPASS; zero account/class construction/financial/real-worker calls.
+Surface found a real preflight bug: Rust struct names instead of PyO3 V1 exports.
+Narrow Python/double fix/287current source+11producer tests/architecturePASS;
+Rust inputs/wheel unchanged, no rebuild. OriginalFAIL/prefixed qualifications
+historical. Host178PIDs/51,170protected files/three preimage transitions;
+341compiler-stage files/no links removed,scratch0,free+139,550,720B,retained
+7,757,824B beforepublication. Current artifact qualifies metadata surface only;
+actual public/process/financial controls, fullWFO lineage, otherowners/scoring/
+cancel/reset/soak/performance/16.8stillOPEN. No CI/release/scope reduction.
+
 **Latest original-witness work integration, 17 November 2026 UTC:**
 [report](REACTIVE_WITNESS_WORK_SOURCE_REPORT.md),
 [index](reactive_witness_work_source_result.json). Metric executor/control hook/

@@ -1,5 +1,14 @@
 # Build And Test Cleanup
 
+Latest Q121-16.7 [current reactive native producer](upgrades/q121-16/REACTIVE_CURRENT_NATIVE_PRODUCER_REPORT.md):
+one default offline wheel a678b03a/RECORD/origins/handshake/work surfacePASS,
+zero accounts/financial/real process. Actual surface found wrong Python export
+names; narrow fix/287source+11producer testsPASS,no Rust rebuild,originalFAILkept.
+Host178PIDs/51,170protected files/three preimage transitions;341compiler/staging
+files/no links removed,scratch0,observedfree+139,550,720B. Free5,801,672,704B/
+5,886,779inodes,retained7,757,824B beforepublication/64MiB. Exact artifacts/source/
+FAILs/data/env/cache kept. Actual public/process/WFO/soak/performance/16.8OPEN.
+
 Latest Q121-16.7 [original-witness work source](upgrades/q121-16/REACTIVE_WITNESS_WORK_SOURCE_REPORT.md):
 285 current cold/source tests/architecture PASS, independent review/no findings;
 886 unchanged-source Rust witnesses reused. Zero real fork/native/account/build.

@@ -66,6 +66,12 @@ the target ledger above. It requires the matching native
 explicit capture before execution. Actual wheel/process/public-WFO qualification
 is still required; do not infer it from the cold tests.
 
+The current candidate has exact native metadata/class-surface qualification,
+not financial/process/WFO execution qualification. Output checks use PyO3 exports
+`ReactiveNumericRunOutputV1` / `ReactiveCandidateBatchRunOutputV1`, never their
+Rust struct names. See the
+[producer limits](upgrades/q121-16/REACTIVE_CURRENT_NATIVE_PRODUCER_REPORT.md).
+
 ```python
 from quantbt.optimization.reactive_native_work import ReactiveWorkBindingV1
 from quantbt.backends.reactive_work import ReactiveWorkCaptureV1

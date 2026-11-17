@@ -50160,6 +50160,33 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Current reactive native producer result /2026-11-17UTC:**
+[report](../docs/upgrades/q121-16/REACTIVE_CURRENT_NATIVE_PRODUCER_REPORT.md),
+[index](../docs/upgrades/q121-16/reactive_current_native_producer_result.json).
+One defaultoffline wheel SHAa678b03a/ELF2b878690/versions1.2.1/0.4.4/API0.4/ABI0.5;
+RECORD/origins/current22caps/two workmarkers/sixclasses18methodsPASS,0class/
+account construction/financial/realworkercalls. SurfaceFAIL caught Python lookup
+using Rust...Core instead of PyO3...V1exports; narrow Python/doublefix/287current
+source+11producer tests/architecturePASS, no alias fallback/Rust rebuild. Earlier
+285source certificate historical for this binding; originalFAIL kept.886Rust
+source witnesses reused/notrerun.262.185774163sbuild/296.765660012sguardedtotal/
+19.688128681scleanup,peak sampledRSS1,062,211,584B/scratch142,958,592B,notbenchmark.
+Host178PIDs/51,170protectedfiles/threepreimage transitions;341files/nolinksremoved,
+scratch0,observedfree+139,550,720B,retained7,757,824Bbeforepublication. Exactall
+wheels/source/FAILs/data/env/cachekept;freshstage required. Actualfinancial/public/
+process/WFOlineage/otherowners/scoring/cancel/reset/soak/performance/16.8mandatory;
+16.7OPEN,noCI/release/scope reduction.
+
+**Current reactive native producer admission /2026-11-17UTC:** under the
+[new exact-artifact admission](../docs/upgrades/q121-16/REACTIVE_CURRENT_NATIVE_PRODUCER_ADMISSION.md),
+produce one defaultoffline release0.4.4wheel from current Rust after285source
+nodes/886source-bound Rust witnesses. Fresh RECORD/origin/handshake/work-schema/
+class-method qualification only, zero account/session construction or financial
+execute.256MiBscratch/64MiBadditional retained/5GiBplus whole forecast reserve,
+one Cargojob/numericthread/2GiBRSS, sourcepure gates beforebuild. Old7c97b682wheel
+stays historical. Actual public/process controls/fullWFO/otherowners/soak/
+performance/16.8 remain mandatory; no CI/release or scope reduction.
+
 **Original reactive witness work source result /2026-11-17UTC:**
 [report](../docs/upgrades/q121-16/REACTIVE_WITNESS_WORK_SOURCE_REPORT.md),
 [index](../docs/upgrades/q121-16/reactive_witness_work_source_result.json).

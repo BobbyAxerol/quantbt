@@ -62,7 +62,7 @@ class ReactiveWorkCaptureV1:
         expected = getattr(module, name, None)
         if not isinstance(expected, type) or type(owner._core) is not expected:
             raise TypeError("exact reactive native owner class required")
-        output_name = "ReactiveCandidateBatchRunOutputCore" if batch else "ReactiveNumericRunOutputCore"
+        output_name = "ReactiveCandidateBatchRunOutputV1" if batch else "ReactiveNumericRunOutputV1"
         self._output_type = getattr(module, output_name, None)
         if not isinstance(self._output_type, type) or not callable(getattr(self._output_type, "physical_work_snapshot", None)):
             raise TypeError("native reactive output work capability unavailable")
