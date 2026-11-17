@@ -9,6 +9,7 @@ from types import ModuleType, SimpleNamespace as NS
 import pytest
 
 from quantbt.optimization.legacy_native_bridge import prepare_native_work
+from quantbt.optimization.legacy_native_work import ROUTE_UNITS
 from quantbt.optimization.legacy_work_capture import (
     LegacyBridgeRecord, batch_identity, direct_identity, legacy_invocation, prepared_score_invocation,
 )
@@ -134,6 +135,27 @@ def direct_call(fake):
         result = work.call_native(fake.core)
         work.owner_counts(result.fill_count, result.command_count)
         return result
+
+
+@pytest.mark.parametrize("name,route", [
+    ("NativeExecutionRequestCore", "GENERIC_EXECUTION"),
+    ("NativeIntrabarRequestCore", "INTRABAR"),
+])
+def test_extended_direct_owner_requires_explicit_route_unit_handshake(monkeypatch, name, route):
+    fake = fake_native(monkeypatch)
+    core = getattr(fake.module, name)()
+    core.fingerprint = NATIVE_SHA
+    with pytest.raises(TypeError, match="extended route handshake"):
+        prepare_native_work(core)
+    fake.module.EXECUTION_ACTUAL_WORK_ROUTE_UNITS_V1 = tuple(ROUTE_UNITS.items())
+    plan = prepare_native_work(core)
+    assert plan.expected[0].route == route
+    fake.module.EXECUTION_ACTUAL_WORK_ROUTE_UNITS_V1 = ((route, UNIT),)
+    with pytest.raises(ValueError, match="route/unit handshake"):
+        prepare_native_work(core)
+    fake.module.EXECUTION_ACTUAL_WORK_ROUTE_UNITS_V1 = ((route, ROUTE_UNITS[route]),) * 2
+    with pytest.raises(ValueError, match="route/unit handshake"):
+        prepare_native_work(core)
 
 
 @pytest.mark.parametrize("copy_method", [lambda value: value, deepcopy, lambda value: pickle.loads(pickle.dumps(value))])

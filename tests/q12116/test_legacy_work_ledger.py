@@ -7,6 +7,7 @@ import pytest
 
 from quantbt.optimization.legacy_native_work import (
     NativeWorkBatch, NativeWorkRow, PROBE_SCHEMA, SCHEMA as NATIVE_SCHEMA, SCORING_UNIT,
+    ROUTE_UNITS,
 )
 from quantbt.optimization.legacy_work_capture import (
     LegacyBridgeRecord, LegacyCaptureSnapshot, LegacyRequestIdentity,
@@ -66,6 +67,42 @@ def snapshots(*, role="candidate_is"):
 
 def data(plan, legacy):
     return build_legacy_work_ledger(plan, legacy).metadata()
+
+
+@pytest.mark.parametrize("route", ["GENERIC_EXECUTION", "INTRABAR"])
+def test_extended_owner_keeps_its_observed_unit_without_target_conversion(route):
+    plan, legacy = snapshots()
+    row = native_row(route=route, scoring_unit=ROUTE_UNITS[route])
+    legacy = replace(legacy, records=(bridge(work=batch((row,))),))
+    result = data(plan, legacy)
+    assert result["coverage_complete"]
+    assert result["scoring_unit"] == ROUTE_UNITS[route]
+    assert result["counters"]["scored_bars"]["value"] == 2
+    assert units(result, "native_row")[0]["scoring_unit"] == ROUTE_UNITS[route]
+
+
+def test_mixed_owner_metric_steps_are_not_silently_added():
+    plan, _ = snapshots()
+    rows = (native_row(0, prepared=True), native_row(1, prepared=True,
+        route="INTRABAR", scoring_unit=ROUTE_UNITS["INTRABAR"]))
+    tasks = tuple(replace(plan.logical_tasks[0], id=i + 1,
+        labels=(("candidate_id", i + 11), ("fold_id", 2), ("scenario_id", 0))) for i in range(2))
+    plan = replace(plan, logical_tasks=tasks)
+    legacy = LegacyCaptureSnapshot("cold", REVISION,
+        (bridge(task_ids=(1, 2), work=batch(rows), prepared=True),), True)
+    result = data(plan, legacy)
+    assert result["scoring_unit"] is None
+    assert result["counters"]["scored_bars"]["status"] == "UNAVAILABLE"
+    assert result["counters"]["scored_bars"]["value"] is None
+    assert "incompatible_scoring_units" in result["reasons"]
+    assert [next(c["value"] for c in u["counters"] if c["name"] == "scored_bars")
+            for u in units(result, "native_row")] == [2, 2]
+    assert result["counters"]["commands"]["value"] == 10
+    assert result["counters"]["fills"]["value"] == 6
+    bridge_metadata = legacy.metadata()["records"][0]
+    assert bridge_metadata["scored_bars"] is None
+    assert bridge_metadata["scored_bars_status"] == "INCOMPATIBLE_NATIVE_SCORING_UNITS"
+    assert bridge_metadata["native_account_starts"] == 2
 
 
 def counter(result, name, status, value):

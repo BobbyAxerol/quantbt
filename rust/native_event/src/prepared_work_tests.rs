@@ -465,7 +465,7 @@ fn prepared_queued_cancellation_has_no_native_probe_or_account_start() {
 }
 
 #[test]
-fn prepared_mixed_unqualified_routes_remain_unavailable_not_measured_zero() {
+fn prepared_mixed_native_routes_keep_distinct_units_and_exact_work() {
     let runtime = PreparedRuntimeState::new(1, 8, 4).unwrap();
     let bindings = vec![
         binding(&runtime, target_request(false, &[0, 1, 2]), 1, 1),
@@ -473,14 +473,19 @@ fn prepared_mixed_unqualified_routes_remain_unavailable_not_measured_zero() {
         binding(&runtime, unowned_request(true), 3, 1),
         binding(&runtime, target_request(true, &[0, 1, 2]), 4, 1),
     ];
+    let expected: Vec<_> = bindings
+        .iter()
+        .map(|binding| binding.execute().unwrap())
+        .collect();
     let (capsule, call) = capture(&bindings);
     let matrix = execute_batch(runtime.clone(), bindings, Some(call.ticket())).unwrap();
     assert!(matrix.rows.iter().all(|row| row.status == STATUS_SUCCESS));
     assert!(matrix.errors.is_empty());
+    assert_eq!(format!("{:?}", matrix.rows), format!("{expected:?}"));
     let batch = call.finish(true);
     assert_frozen_equal(&batch, &capsule.snapshot().unwrap());
     inspect(&batch, |payload| {
-        assert!(!field!(payload, "capture_complete", bool));
+        assert!(field!(payload, "capture_complete", bool));
         let rows = work_rows(payload);
         for index in [0, 3] {
             assert_eq!(field!(rows[index], "native_status", String), "COMPLETE");
@@ -488,16 +493,21 @@ fn prepared_mixed_unqualified_routes_remain_unavailable_not_measured_zero() {
         }
         for index in [1, 2] {
             let row = &rows[index];
-            assert_eq!(field!(row, "outcome", String), "UNAVAILABLE_OWNER");
-            assert_eq!(field!(row, "capture_status", String), "UNAVAILABLE");
+            let route = if index == 1 {
+                ExecutionWorkRouteV1::GenericExecution
+            } else {
+                ExecutionWorkRouteV1::Intrabar
+            };
+            assert_eq!(field!(row, "capture_status", String), "COMPLETE");
+            assert_eq!(field!(row, "scoring_unit", String), route.scoring_unit());
             assert_eq!(
-                field!(row, "unavailable_reason", String),
-                "UNQUALIFIED_OWNER"
+                field!(row, "native_status", Option<String>),
+                Some("COMPLETE".to_owned())
             );
-            assert_eq!(field!(row, "native_status", Option<String>), None);
-            assert_eq!(field!(row, "account_starts", Option<u64>), None);
-            assert_eq!(field!(row, "scored_bars", Option<u64>), None);
-            assert_eq!(field!(row, "fills", Option<u64>), None);
+            assert_eq!(field!(row, "account_starts", Option<u64>), Some(1));
+            assert_eq!(field!(row, "scored_bars", Option<u64>), Some(3));
+            assert_eq!(field!(row, "commands", Option<u64>), Some(0));
+            assert_eq!(field!(row, "fills", Option<u64>), Some(0));
             assert_eq!(field!(row, "output_ordinal", Option<usize>), Some(index));
         }
     });

@@ -12,6 +12,9 @@ mod transaction;
 use transaction::BarTransaction;
 pub mod causal_clock;
 mod checkpoint;
+mod execution_work;
+#[cfg(test)]
+mod execution_work_tests;
 #[cfg(test)]
 mod q121_order_semantics_tests;
 pub mod runtime;
@@ -34,6 +37,7 @@ use crate::output::{
     NativeTerminalStateOutputV1, OutputRequirementsV1, StaticOutputProfile, StaticTapeOutput,
 };
 use quantbt_domain::commands::{CommandTapeV5, OrderCommandV5};
+use quantbt_domain::execution_work::ExecutionWorkProbeV1;
 use quantbt_domain::ids::{ExternalOrderId, OrderHandle, SymbolId};
 
 const STATUS_PENDING: i64 = 0;
@@ -1029,6 +1033,8 @@ pub struct FullSession {
     relationship_scan_count: u64,
     last_bar: Option<usize>,
     bar_transaction: Option<Box<BarTransaction>>,
+    execution_work: Option<ExecutionWorkProbeV1>,
+    execution_work_step_active: bool,
     runtime: runtime::SessionRuntimeV1,
     causal_clock: Option<causal_clock::CausalClock>,
     pub compaction_count: u64,
@@ -1139,6 +1145,8 @@ impl FullSession {
             relationship_scan_count: 0,
             last_bar: None,
             bar_transaction: None,
+            execution_work: None,
+            execution_work_step_active: false,
             runtime: runtime::SessionRuntimeV1::default(),
             causal_clock: None,
             compaction_count: 0,
@@ -1161,6 +1169,8 @@ impl FullSession {
     }
 
     pub fn reset(&mut self) {
+        self.execution_work = None;
+        self.execution_work_step_active = false;
         self.runtime.reset();
         if let Some(clock) = &mut self.causal_clock {
             clock.reset();
@@ -2440,6 +2450,7 @@ impl FullSession {
         materialize_rows: bool,
         buffers: &mut StepBuffers,
     ) -> Result<FullStepResult, String> {
+        self.ensure_execution_work_step_allowed()?;
         self.runtime
             .ensure_ready()
             .map_err(|error| error.to_string())?;
@@ -2668,6 +2679,7 @@ impl FullSession {
         }
 
         for command_index in 0..command_count {
+            self.record_execution_work_command();
             let code = &codes[command_index * CODE_WIDTH..(command_index + 1) * CODE_WIDTH];
             let value = &values[command_index * VALUE_WIDTH..(command_index + 1) * VALUE_WIDTH];
             let action = code[0];
@@ -3111,6 +3123,7 @@ impl FullSession {
             });
             self.execution_model
                 .commit_fill(fill, symbol, &mut self.liquidity_ledger)?;
+            self.record_execution_work_fills(1);
             fee_total += fee;
             turnover += notional;
             sink.fill(
@@ -3539,6 +3552,7 @@ impl FullSession {
         requirements: OutputRequirementsV1,
     ) -> Result<NativeExecutionOutputV1, String> {
         self.ensure_no_bar_transaction()?;
+        self.ensure_execution_work_run_ready()?;
         requirements.validate()?;
         if tape.bars() != self.n_bars() {
             return Err("typed command tape bars do not match prepared market".to_owned());
@@ -3566,6 +3580,7 @@ impl FullSession {
         let mut tape_offset = 0;
 
         for bar in 0..n_bars {
+            self.enter_execution_work_bar(bar);
             // Preserve the frozen P0 bar-zero behavior: it is an initial
             // snapshot, not an executable command phase.
             let commands = if bar > 0 { tape.commands_at(bar) } else { &[] };
@@ -3575,7 +3590,7 @@ impl FullSession {
                 capture.current_slot = None;
             }
             tape_offset += tape.commands_at(bar).len();
-            let step = self.step_typed_with_buffers(
+            let step = self.step_typed_output_with_work(
                 bar,
                 commands,
                 if requirements.retain_detail {
@@ -3583,7 +3598,6 @@ impl FullSession {
                 } else {
                     0
                 },
-                false,
                 &mut step_buffers,
                 &mut typed_scratch,
             );
@@ -3635,6 +3649,7 @@ impl FullSession {
                 self.mark_output_incomplete(error.clone());
                 return Err(error);
             }
+            self.complete_execution_work_bar(bar);
         }
         // Each surviving owner slot is copied once, after the final bar. Retired
         // slots were captured at removal, without retaining/replaying audit rows.
@@ -3725,6 +3740,7 @@ impl FullSession {
         F: FnMut(usize, &FullSession, &mut Vec<OrderCommandV5>) -> Result<(), String>,
     {
         self.ensure_no_bar_transaction()?;
+        self.ensure_execution_work_run_ready()?;
         requirements.validate()?;
         let n_bars = self.n_bars();
         let n_symbols = self.market.n_symbols;
@@ -3746,6 +3762,7 @@ impl FullSession {
         let mut command_count = 0_usize;
 
         for bar in 0..n_bars {
+            self.enter_execution_work_bar(bar);
             commands.clear();
             if bar > 0 {
                 let supplied = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
@@ -3769,7 +3786,7 @@ impl FullSession {
                     .checked_add(commands.len())
                     .ok_or_else(|| "dynamic native command count overflow".to_owned())?;
             }
-            let step = self.step_typed_with_buffers(
+            let step = self.step_typed_output_with_work(
                 bar,
                 &commands,
                 if requirements.retain_detail {
@@ -3777,7 +3794,6 @@ impl FullSession {
                 } else {
                     0
                 },
-                false,
                 &mut step_buffers,
                 &mut typed_scratch,
             )?;
@@ -3818,6 +3834,7 @@ impl FullSession {
                 self.mark_output_incomplete(error.clone());
                 return Err(error);
             }
+            self.complete_execution_work_bar(bar);
         }
         score.final_positions = self.positions.clone();
         score.metric_contract = self.metric_contract;

@@ -113,7 +113,8 @@ impl PreparedBinding {
             PreparedRequestCore::SharedPortfolio(_) => {
                 Some(ExecutionWorkRouteV1::SharedPortfolioTarget)
             }
-            PreparedRequestCore::Execution(_) | PreparedRequestCore::Intrabar(_) => None,
+            PreparedRequestCore::Execution(_) => Some(ExecutionWorkRouteV1::GenericExecution),
+            PreparedRequestCore::Intrabar(_) => Some(ExecutionWorkRouteV1::Intrabar),
         }
     }
 
@@ -209,7 +210,26 @@ impl PreparedBinding {
                     result.terminal_fingerprint_hex(),
                 )
             }
-            PreparedRequestCore::Execution(_) | PreparedRequestCore::Intrabar(_) => self.execute(),
+            PreparedRequestCore::Execution(request) => {
+                let result = request.execute_observed(probe)?;
+                let score = result.score();
+                row_from_score(
+                    self,
+                    score,
+                    score.event_count.max(0) as u64,
+                    result.fingerprint_hex(),
+                    result.header_v2.terminal_fingerprint_hex(),
+                )
+            }
+            PreparedRequestCore::Intrabar(request) => {
+                let result = request.execute_observed(probe)?;
+                row_from_intrabar(
+                    self,
+                    &result,
+                    intrabar_hex(result.request_fingerprint),
+                    intrabar_hex(result.terminal_fingerprint),
+                )
+            }
         }
     }
 }

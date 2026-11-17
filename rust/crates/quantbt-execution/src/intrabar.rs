@@ -7,6 +7,7 @@
 
 use std::sync::Arc;
 
+use quantbt_domain::execution_work::{ExecutionWorkProbeV1, ExecutionWorkRouteV1};
 use quantbt_engine::{
     ExecutionModelPlanV1, FullMarketData, MetricContractV2, MetricFinishInputV2,
     NativeMetricSnapshotV2, OnlineMetricReducerV2,
@@ -469,12 +470,40 @@ impl IntrabarRequestV1 {
     }
 
     pub fn execute(&self) -> IntrabarExecutionResultV1 {
+        self.execute_inner(None)
+            .expect("intrabar accounting must yield valid metric observations")
+    }
+
+    /// Execute with a fresh, caller-owned invocation-work probe.
+    pub fn execute_observed(
+        &self,
+        probe: &mut ExecutionWorkProbeV1,
+    ) -> Result<IntrabarExecutionResultV1, String> {
+        let mut run = probe
+            .begin(ExecutionWorkRouteV1::Intrabar, self.fingerprint)
+            .map_err(str::to_owned)?;
+        let result = self.execute_inner(Some(run.probe()));
+        run.finish(result.is_ok());
+        result
+    }
+
+    fn execute_inner(
+        &self,
+        mut work: Option<&mut ExecutionWorkProbeV1>,
+    ) -> Result<IntrabarExecutionResultV1, String> {
         let n = self.market.n_bars;
         let mut result = IntrabarExecutionResultV1::new(self.output, n, self.audit_detail_limit);
         let mut state = IntrabarStateV1::new(self.account.initial_capital);
-        let mut metric_reducer =
-            OnlineMetricReducerV2::new(result.metric_contract, self.account.initial_capital)
-                .expect("static intrabar metric contract and account are valid");
+        if let Some(probe) = work.as_deref_mut() {
+            probe.record_account_start();
+        }
+        let reducer =
+            OnlineMetricReducerV2::new(result.metric_contract, self.account.initial_capital);
+        let mut metric_reducer = if work.is_none() {
+            reducer.expect("static intrabar metric contract and account are valid")
+        } else {
+            reducer?
+        };
         let mut session_state = self.session.as_ref().map(|session| IntrabarSessionStateV1 {
             current_session_id: session.session_id[0],
             ..IntrabarSessionStateV1::default()
@@ -498,8 +527,13 @@ impl IntrabarRequestV1 {
             // The state entering bar `t` is the finalized close state of
             // bar `t - 1`. Delaying observation by one bar lets the final
             // close/flatten amend the last sample before it is observed.
-            self.observe_metric(&mut metric_reducer, t - 1, state.equity, state.position)
-                .expect("intrabar accounting must yield valid metric observations");
+            self.observe_metric(
+                &mut metric_reducer,
+                t - 1,
+                state.equity,
+                state.position,
+                &mut work,
+            )?;
             if state.liquidated {
                 result.snapshot(
                     self.output,
@@ -572,6 +606,9 @@ impl IntrabarRequestV1 {
                     self.account.contract_size,
                 );
                 result.fill_count += 1;
+                if let Some(probe) = work.as_deref_mut() {
+                    probe.record_fills(1);
+                }
                 flags |= INTRABAR_FLAG_EXIT_FILLED | INTRABAR_FLAG_LIQUIDATION;
                 state.liquidated = true;
                 state.liquidation_bar = t as i64;
@@ -616,6 +653,9 @@ impl IntrabarRequestV1 {
             {
                 force_flat_bar = session.force_flat_at_open[t];
                 if force_flat_bar && state.position != 0.0 {
+                    if let Some(probe) = work.as_deref_mut() {
+                        probe.record_commands(1);
+                    }
                     let side = exit_side(state.position);
                     let price = self.market_price(open_ref, side);
                     let qty = state.position.abs();
@@ -639,6 +679,9 @@ impl IntrabarRequestV1 {
                         self.account.contract_size,
                     );
                     result.fill_count += 1;
+                    if let Some(probe) = work.as_deref_mut() {
+                        probe.record_fills(1);
+                    }
                     sequence += 1;
                     flags |= INTRABAR_FLAG_EXIT_FILLED | INTRABAR_FLAG_SESSION_FORCED_EXIT;
                     session_state.session_forced_exit_count += 1;
@@ -678,6 +721,9 @@ impl IntrabarRequestV1 {
                         && pending_side != 0
                         && sign(state.position) != pending_side))
             {
+                if let Some(probe) = work.as_deref_mut() {
+                    probe.record_commands(1);
+                }
                 let reason = if pending_side != 0 && sign(state.position) != pending_side {
                     INTRABAR_FILL_REVERSAL_EXIT
                 } else {
@@ -706,6 +752,9 @@ impl IntrabarRequestV1 {
                     self.account.contract_size,
                 );
                 result.fill_count += 1;
+                if let Some(probe) = work.as_deref_mut() {
+                    probe.record_fills(1);
+                }
                 sequence += 1;
                 flags |= INTRABAR_FLAG_EXIT_FILLED;
                 flags |= if reason == INTRABAR_FILL_TECHNICAL_EXIT {
@@ -777,6 +826,9 @@ impl IntrabarRequestV1 {
                     );
                     continue;
                 }
+                if let Some(probe) = work.as_deref_mut() {
+                    probe.record_commands(1);
+                }
                 let mut qty = self.compile_entry_quantity(
                     pending_size,
                     price,
@@ -832,6 +884,9 @@ impl IntrabarRequestV1 {
                     self.account.contract_size,
                 );
                 result.fill_count += 1;
+                if let Some(probe) = work.as_deref_mut() {
+                    probe.record_fills(1);
+                }
                 sequence += 1;
                 flags |= INTRABAR_FLAG_ENTRY_FILLED;
                 if let Some(session_state) = session_state.as_mut() {
@@ -853,6 +908,9 @@ impl IntrabarRequestV1 {
                     state.active_take_profit,
                 )
             {
+                if let Some(probe) = work.as_deref_mut() {
+                    probe.record_commands(1);
+                }
                 if exit.ambiguous {
                     flags |= INTRABAR_FLAG_AMBIGUOUS;
                     result.ambiguity_count += 1;
@@ -879,6 +937,9 @@ impl IntrabarRequestV1 {
                     self.account.contract_size,
                 );
                 result.fill_count += 1;
+                if let Some(probe) = work.as_deref_mut() {
+                    probe.record_fills(1);
+                }
                 sequence += 1;
                 flags |= INTRABAR_FLAG_EXIT_FILLED;
                 if exit.reason == INTRABAR_FILL_STOP_LOSS {
@@ -928,6 +989,9 @@ impl IntrabarRequestV1 {
                         self.account.contract_size,
                     );
                     result.fill_count += 1;
+                    if let Some(probe) = work.as_deref_mut() {
+                        probe.record_fills(1);
+                    }
                     flags |= INTRABAR_FLAG_EXIT_FILLED | INTRABAR_FLAG_LIQUIDATION;
                     state.liquidated = true;
                     state.liquidation_bar = t as i64;
@@ -988,6 +1052,9 @@ impl IntrabarRequestV1 {
         }
 
         if self.contract.close_on_last_bar && state.position != 0.0 && !state.liquidated {
+            if let Some(probe) = work.as_deref_mut() {
+                probe.record_commands(1);
+            }
             let t = n - 1;
             let side = exit_side(state.position);
             let price = self.market_price(self.close(t), side);
@@ -1012,6 +1079,9 @@ impl IntrabarRequestV1 {
                 self.account.contract_size,
             );
             result.fill_count += 1;
+            if let Some(probe) = work.as_deref_mut() {
+                probe.record_fills(1);
+            }
             state.clear_position();
             result.overwrite_last(
                 self.output,
@@ -1029,8 +1099,13 @@ impl IntrabarRequestV1 {
         result.final_position = state.position;
         result.liquidated = state.liquidated;
         result.liquidation_bar = state.liquidation_bar;
-        self.observe_metric(&mut metric_reducer, n - 1, state.equity, state.position)
-            .expect("intrabar accounting must yield valid final metric observation");
+        self.observe_metric(
+            &mut metric_reducer,
+            n - 1,
+            state.equity,
+            state.position,
+            &mut work,
+        )?;
         let event_count = result.fill_count.saturating_add(result.rejected_count);
         result.metrics = metric_reducer.finish(MetricFinishInputV2 {
             final_equity: result.final_equity,
@@ -1049,7 +1124,7 @@ impl IntrabarRequestV1 {
             result.session = Some(session_state);
         }
         result.terminal_fingerprint = terminal_fingerprint(&result);
-        result
+        Ok(result)
     }
 
     fn observe_metric(
@@ -1058,13 +1133,30 @@ impl IntrabarRequestV1 {
         bar: usize,
         equity: f64,
         position: f64,
+        work: &mut Option<&mut ExecutionWorkProbeV1>,
     ) -> Result<(), String> {
+        if let Some(probe) = work.as_deref_mut() {
+            probe.enter_scoring_bar(bar);
+        }
         let gross_exposure = if equity > 0.0 {
             position.abs() * self.close(bar) * self.account.contract_size / equity
         } else {
             0.0
         };
-        reducer.observe(self.market.timestamps_ns[bar], equity, gross_exposure)
+        let observed = reducer.observe(self.market.timestamps_ns[bar], equity, gross_exposure);
+        if work.is_none() {
+            observed.expect(if bar == self.market.n_bars - 1 {
+                "intrabar accounting must yield valid final metric observation"
+            } else {
+                "intrabar accounting must yield valid metric observations"
+            });
+        } else {
+            observed?;
+        }
+        if let Some(probe) = work.as_deref_mut() {
+            probe.complete_scoring_bar(bar, bar == 0);
+        }
+        Ok(())
     }
 
     fn open(&self, bar: usize) -> f64 {
@@ -1853,3 +1945,7 @@ fn i8_bytes(values: &[i8]) -> Vec<u8> {
 fn bool_bytes(values: &[bool]) -> Vec<u8> {
     values.iter().map(|value| u8::from(*value)).collect()
 }
+
+#[cfg(test)]
+#[path = "intrabar_work_tests.rs"]
+mod work_tests;

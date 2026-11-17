@@ -11,6 +11,7 @@ use std::sync::Arc;
 use quantbt_domain::InstrumentRegistryV2;
 use quantbt_domain::commands::CommandTapeV5;
 use quantbt_domain::enums::{CommandAction, OrderType};
+use quantbt_domain::execution_work::ExecutionWorkProbeV1;
 use quantbt_domain::generated_contracts::{
     CONTRACT_EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE, CONTRACT_EVENT_LIFECYCLE_V3_NEXT_OPEN,
     CONTRACT_REGISTRY_FINGERPRINT,
@@ -1096,11 +1097,31 @@ impl NativeExecutionRunnerV1 {
         &mut self,
         request: &NativeExecutionRequestV1,
     ) -> Result<NativeExecutionResultV1, String> {
+        self.execute_request_inner(request, None)
+    }
+
+    pub fn execute_request_observed(
+        &mut self,
+        request: &NativeExecutionRequestV1,
+        probe: &mut ExecutionWorkProbeV1,
+    ) -> Result<NativeExecutionResultV1, String> {
+        self.execute_request_inner(request, Some(probe))
+    }
+
+    fn execute_request_inner(
+        &mut self,
+        request: &NativeExecutionRequestV1,
+        probe: Option<&mut ExecutionWorkProbeV1>,
+    ) -> Result<NativeExecutionResultV1, String> {
         if self.template.fingerprint != request.template.fingerprint {
             return Err("native execution runner/template mismatch".to_owned());
         }
-        let (output, command_count, workload_audit) =
-            self.execute_workload_detailed(request.output_requirements(), &request.workload)?;
+        let (output, command_count, workload_audit) = self.execute_workload_observed(
+            request.output_requirements(),
+            &request.workload,
+            probe,
+            request.fingerprint,
+        )?;
         let header_v2 = NativeResultHeaderV2::from_authoritative_run(
             self.generation,
             request,
@@ -1145,19 +1166,57 @@ impl NativeExecutionRunnerV1 {
         requirements: OutputRequirementsV1,
         workload: &WorkloadPayloadV1,
     ) -> Result<(NativeExecutionOutputV1, usize, NativeWorkloadAuditV1), String> {
+        self.execute_workload_observed(requirements, workload, None, [0; 32])
+    }
+
+    fn execute_workload_observed(
+        &mut self,
+        requirements: OutputRequirementsV1,
+        workload: &WorkloadPayloadV1,
+        mut probe: Option<&mut ExecutionWorkProbeV1>,
+        fingerprint: [u8; 32],
+    ) -> Result<(NativeExecutionOutputV1, usize, NativeWorkloadAuditV1), String> {
+        if probe.as_deref().is_some_and(|p| !p.is_fresh()) {
+            return Err("execution work requires a fresh invocation probe".to_owned());
+        }
         validate_workload(&self.template, workload)?;
         self.reset_for_execution()?;
-        let result = match workload {
+        if let Some(probe) = probe.as_deref_mut() {
+            self.session
+                .start_execution_work(std::mem::take(probe), fingerprint)?;
+        }
+        let execute = |runner: &mut Self| match workload {
             WorkloadPayloadV1::PortfolioTargetMarket(workload) => {
-                self.execute_portfolio_target_market(requirements, workload)
+                runner.execute_portfolio_target_market(requirements, workload)
             }
             WorkloadPayloadV1::PackageAtomicMarket(workload) => {
-                self.execute_package_atomic_market(requirements, workload)
+                runner.execute_package_atomic_market(requirements, workload)
             }
             WorkloadPayloadV1::PackageMarketV2(workload) => {
-                self.execute_package_market_v2(requirements, workload)
+                runner.execute_package_market_v2(requirements, workload)
             }
-            _ => self.execute_static_workload(requirements, workload),
+            _ => runner.execute_static_workload(requirements, workload),
+        };
+        let result = if let Some(probe) = probe {
+            // The session owns observations while executing; return the same owner
+            // before propagating errors or unwinding across the FFI boundary.
+            let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| execute(self)));
+            *probe = self
+                .session
+                .take_execution_work()
+                .expect("attached execution work owner");
+            match result {
+                Ok(result) => {
+                    probe.finish(result.is_ok());
+                    result
+                }
+                Err(payload) => {
+                    probe.abandon(true);
+                    std::panic::resume_unwind(payload)
+                }
+            }
+        } else {
+            execute(self)
         };
         if result.is_ok() {
             self.run_count = self
@@ -1719,6 +1778,17 @@ impl NativeExecutionRequestV1 {
     pub fn execute(&self) -> Result<NativeExecutionResultV1, String> {
         let mut runner = self.new_runner()?;
         runner.execute_request(self)
+    }
+
+    pub fn execute_observed(
+        &self,
+        probe: &mut ExecutionWorkProbeV1,
+    ) -> Result<NativeExecutionResultV1, String> {
+        if !probe.is_fresh() {
+            return Err("execution work requires a fresh invocation probe".to_owned());
+        }
+        let mut runner = self.new_runner()?;
+        runner.execute_request_observed(self, probe)
     }
 }
 
@@ -2487,6 +2557,7 @@ pub(crate) fn hex_fingerprint(fingerprint: [u8; 32]) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+    mod work_observation;
     use quantbt_domain::enums::{ActivationPolicy, CommandAction, OrderType, Side, TimeInForce};
     use quantbt_domain::ids::{CurrencyId, ExternalOrderId, VenueId};
     use quantbt_domain::{InstrumentRegistryV2, InstrumentSpecV2};

@@ -5,11 +5,28 @@
 
 pub const EXECUTION_WORK_SCHEMA_V1: &str = "quantbt.execution.actual_work.v1";
 pub const TARGET_SCORING_WORK_UNIT_V1: &str = "target_metric_calendar_steps_including_opening_v1";
+pub const FULL_SESSION_SCORING_WORK_UNIT_V1: &str =
+    "full_session_metric_calendar_steps_including_opening_v1";
+pub const INTRABAR_SCORING_WORK_UNIT_V1: &str =
+    "intrabar_delayed_metric_calendar_steps_including_opening_v1";
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum ExecutionWorkRouteV1 {
     DirectTarget,
     SharedPortfolioTarget,
+    GenericExecution,
+    Intrabar,
+}
+
+impl ExecutionWorkRouteV1 {
+    #[must_use]
+    pub const fn scoring_unit(self) -> &'static str {
+        match self {
+            Self::DirectTarget | Self::SharedPortfolioTarget => TARGET_SCORING_WORK_UNIT_V1,
+            Self::GenericExecution => FULL_SESSION_SCORING_WORK_UNIT_V1,
+            Self::Intrabar => INTRABAR_SCORING_WORK_UNIT_V1,
+        }
+    }
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -81,17 +98,32 @@ impl ExecutionWorkProbeV1 {
         route: ExecutionWorkRouteV1,
         request_fingerprint: [u8; 32],
     ) -> Result<ExecutionWorkRunV1<'_>, &'static str> {
-        if self.value.status != ExecutionWorkStatusV1::Ready || !self.value.progress_valid {
-            return Err("execution work requires a fresh invocation probe");
-        }
-        self.value.route = Some(route);
-        self.value.scoring_unit = Some(TARGET_SCORING_WORK_UNIT_V1);
-        self.value.request_fingerprint = request_fingerprint;
-        self.value.status = ExecutionWorkStatusV1::Active;
+        self.start(route, request_fingerprint)?;
         Ok(ExecutionWorkRunV1 {
             probe: self,
             finished: false,
         })
+    }
+
+    #[must_use]
+    pub fn is_fresh(&self) -> bool {
+        self.value.status == ExecutionWorkStatusV1::Ready && self.value.progress_valid
+    }
+
+    /// Owned session probes use explicit start/finish; borrowed callers use `begin`.
+    pub fn start(
+        &mut self,
+        route: ExecutionWorkRouteV1,
+        request_fingerprint: [u8; 32],
+    ) -> Result<(), &'static str> {
+        if !self.is_fresh() {
+            return Err("execution work requires a fresh invocation probe");
+        }
+        self.value.route = Some(route);
+        self.value.scoring_unit = Some(route.scoring_unit());
+        self.value.request_fingerprint = request_fingerprint;
+        self.value.status = ExecutionWorkStatusV1::Active;
+        Ok(())
     }
 
     #[must_use]
@@ -155,7 +187,7 @@ impl ExecutionWorkProbeV1 {
         Self::add(&mut self.value.fills, count, active);
     }
 
-    fn finish(&mut self, succeeded: bool) {
+    pub fn finish(&mut self, succeeded: bool) {
         let counts = [
             self.value.account_starts,
             self.value.entered_scoring_bars,
@@ -184,6 +216,15 @@ impl ExecutionWorkProbeV1 {
             ExecutionWorkStatusV1::Failed
         };
     }
+
+    pub fn abandon(&mut self, unwound: bool) {
+        self.value.status = if unwound {
+            ExecutionWorkStatusV1::Unwound
+        } else {
+            ExecutionWorkStatusV1::Abandoned
+        };
+        self.value.capture_complete = false;
+    }
 }
 
 pub struct ExecutionWorkRunV1<'a> {
@@ -205,12 +246,7 @@ impl ExecutionWorkRunV1<'_> {
 impl Drop for ExecutionWorkRunV1<'_> {
     fn drop(&mut self) {
         if !self.finished {
-            self.probe.value.status = if std::thread::panicking() {
-                ExecutionWorkStatusV1::Unwound
-            } else {
-                ExecutionWorkStatusV1::Abandoned
-            };
-            self.probe.value.capture_complete = false;
+            self.probe.abandon(std::thread::panicking());
         }
     }
 }

@@ -112,10 +112,12 @@ fn ready_and_active_getters_deny_even_after_native_receipt() {
 }
 
 #[test]
-fn direct_identity_and_native_binding_accept_both_qualified_routes_without_prepared_state() {
+fn direct_identity_and_native_binding_accept_each_qualified_route_without_prepared_state() {
     for route in [
         ExecutionWorkRouteV1::DirectTarget,
         ExecutionWorkRouteV1::SharedPortfolioTarget,
+        ExecutionWorkRouteV1::GenericExecution,
+        ExecutionWorkRouteV1::Intrabar,
     ] {
         let binding = WorkIdentity::direct("3f".repeat(32), route);
         assert_eq!(binding.input_ordinal, 0);

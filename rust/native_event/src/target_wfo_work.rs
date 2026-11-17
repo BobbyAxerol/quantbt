@@ -48,6 +48,8 @@ fn route_name(route: ExecutionWorkRouteV1) -> &'static str {
     match route {
         ExecutionWorkRouteV1::DirectTarget => "DIRECT_TARGET",
         ExecutionWorkRouteV1::SharedPortfolioTarget => "SHARED_PORTFOLIO_TARGET",
+        ExecutionWorkRouteV1::GenericExecution => "GENERIC_EXECUTION",
+        ExecutionWorkRouteV1::Intrabar => "INTRABAR",
     }
 }
 

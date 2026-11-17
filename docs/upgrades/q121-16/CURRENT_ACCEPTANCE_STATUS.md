@@ -20,6 +20,23 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Latest remaining native-owner source, 17 November2026UTC:**
+[report](REMAINING_NATIVE_OWNER_SOURCE_REPORT.md). FullSession typed static/
+dynamic and specialized intrabar observers, direct/prepared FFI and route/unit
+consumers implemented.521distinct valid Python/686Rust nodes and final
+architecturePASS; actual mixed-route Rust FFI and literal failure/reset/retention
+witnesses, no Python account/optimizer/study/wheel build. Generic liquidation
+events do not invent fills; intrabar explicit liquidation fills remain counted.
+Mixed metric-step units are retained row-local, not added into a false total.
+All FAILs/source preimages kept; original retained overrun reconciled via
+lossless storage, not retroactivePASS. Host156PIDs/49,731protected files,
+7,956live+21archived original pins;566scratchfiles removed/no links/scratch0,
+observedfree+269,434,880B/final8,049,782,784B, retained30,302,208B/64MiB.
+New wheel/public direct/prepared/work joins, standalone reactive/transactional
+observer, active-worker cancel/reset/plateausoak and16.8remain mandatory.
+Current796637c2wheel now remains historical for these affected source changes;
+no performance, wholephase, CI or releasePASS.
+
 **Latest current-native public-WFO work closure, 17 November 2026 UTC:**
 [report](CURRENT_PUBLIC_WFO_WORK_REPORT.md),
 [index](current_public_wfo_work_result.json). One unchanged globalMode1 control,

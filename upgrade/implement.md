@@ -49963,6 +49963,33 @@ No native/account/build/16.7/CI/release; whole16.6stillopen. Any gate-scope
 change must be prospective and owner-approved, never a readiness-flag rewrite.
 
 <a id="q121-16-7"></a>
+**Remaining native-owner source result / 2026-11-17UTC:**
+[report](../docs/upgrades/q121-16/REMAINING_NATIVE_OWNER_SOURCE_REPORT.md).
+FullSession typed static/dynamic and intrabar actual-work owners plus existing
+direct/prepared FFI and detached route/unit consumers implemented.521distinct
+current valid Python/686Rust nodes and architecturePASS; retained failures and
+source preimages, no Python finance/study/optimizer/wheel build. Opening/actual
+submissions/fill commits/failure prefixes/retention/reset/frozen snapshots and
+mixed units tested. Generic liquidation is an event, not invented position-count
+fills; intrabar keeps its explicit fill. Host156PIDs/49,731protected files,
+all7,977original pins resolved(7,956live/21archived);566scratchfiles/no links
+removed, scratch0, observedfree+269,434,880B/final8,049,782,784B, retained
+30,302,208B/64MiB. Original preimage-retained overrun remainsFAIL/reconciled,
+not retroactive resourcePASS. New current native/public controls, standalone
+reactive/transactional work, activecancel/reset/plateausoak and16.8remain.
+16.7OPEN; no speedup/wholephase/CI/releasePASS or scope reduction.
+
+**Remaining native-owner source admission / 2026-11-17UTC:**
+Implement FullSession typed static/dynamic and specialized intrabar work owners,
+then existing prepared/capture/parser integration under the
+[source/offline-unit contract](../docs/upgrades/q121-16/REMAINING_NATIVE_OWNER_SOURCE_ADMISSION.md).
+Independent route units and actual submission/fill/metric observations; no
+accounting/default/retention changes or tape-size inference. Preserve source
+preimages and all old receipts. Pure/offline Rust/architecture gates precede
+any future native build/public qualification. No Python native finance,
+optimizer/research replay, timing sample, network or CI/release. Midcancel,
+reset/plateausoak, remaining public joins and16.8stay mandatory;16.7OPEN.
+
 **Current public-WFO work result / 2026-11-17UTC:**
 [report](../docs/upgrades/q121-16/CURRENT_PUBLIC_WFO_WORK_REPORT.md),
 [index](../docs/upgrades/q121-16/current_public_wfo_work_result.json).

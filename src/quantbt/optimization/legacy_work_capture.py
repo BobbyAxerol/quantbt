@@ -188,8 +188,15 @@ class LegacyCaptureSnapshot:
             row["scored_bars_status"] = "UNAVAILABLE"
             row["native_account_starts"] = None
             row["native_account_starts_status"] = "UNAVAILABLE"
+            units = sorted({native.scoring_unit for native in record.native_work.rows
+                            if native.scoring_unit is not None}) if record.native_work is not None else []
+            row["scoring_units"] = units
+            row["scoring_unit"] = units[0] if len(units) == 1 else None
             if record.native_work is not None and record.native_work.capture_complete:
                 for field, source in (("scored_bars", "scored_bars"), ("native_account_starts", "account_starts")):
+                    if field == "scored_bars" and len(units) > 1:
+                        row["scored_bars_status"] = "INCOMPATIBLE_NATIVE_SCORING_UNITS"
+                        continue
                     counts = [getattr(native, source) for native in record.native_work.rows]
                     total = sum(counts) if all(count is not None for count in counts) else None
                     if total is not None and total <= (1 << 64) - 1:

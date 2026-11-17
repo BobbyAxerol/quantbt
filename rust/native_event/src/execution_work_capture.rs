@@ -9,7 +9,7 @@ use pyo3::prelude::*;
 use pyo3::types::{PyDict, PyList, PyModule};
 use quantbt_domain::execution_work::{
     EXECUTION_WORK_SCHEMA_V1, ExecutionWorkProbeV1, ExecutionWorkRouteV1, ExecutionWorkSnapshotV1,
-    ExecutionWorkStatusV1, TARGET_SCORING_WORK_UNIT_V1,
+    ExecutionWorkStatusV1,
 };
 
 const MAX_CAPTURE_ROWS: usize = 65_536;
@@ -242,7 +242,7 @@ fn valid_native(slot: &CaptureSlot, probe: &ExecutionWorkSnapshotV1) -> bool {
         && probe.route.is_some()
         && probe.route == slot.identity.route
         && probe.request_fingerprint == slot.expected_hash
-        && probe.scoring_unit == Some(TARGET_SCORING_WORK_UNIT_V1)
+        && probe.scoring_unit == probe.route.map(ExecutionWorkRouteV1::scoring_unit)
         && matches!(
             probe.status,
             ExecutionWorkStatusV1::Complete
@@ -557,6 +557,8 @@ fn route_name(route: ExecutionWorkRouteV1) -> &'static str {
     match route {
         ExecutionWorkRouteV1::DirectTarget => "DIRECT_TARGET",
         ExecutionWorkRouteV1::SharedPortfolioTarget => "SHARED_PORTFOLIO_TARGET",
+        ExecutionWorkRouteV1::GenericExecution => "GENERIC_EXECUTION",
+        ExecutionWorkRouteV1::Intrabar => "INTRABAR",
     }
 }
 
@@ -724,6 +726,24 @@ pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_class::<NativeActualWorkCaptureCore>()?;
     module.add_class::<NativeActualWorkBatchCore>()?;
     module.add("EXECUTION_ACTUAL_WORK_CAPTURE_SCHEMA_VERSION", 1_u32)?;
+    module.add(
+        "EXECUTION_ACTUAL_WORK_ROUTE_UNITS_V1",
+        (
+            (
+                "DIRECT_TARGET",
+                ExecutionWorkRouteV1::DirectTarget.scoring_unit(),
+            ),
+            (
+                "SHARED_PORTFOLIO_TARGET",
+                ExecutionWorkRouteV1::SharedPortfolioTarget.scoring_unit(),
+            ),
+            (
+                "GENERIC_EXECUTION",
+                ExecutionWorkRouteV1::GenericExecution.scoring_unit(),
+            ),
+            ("INTRABAR", ExecutionWorkRouteV1::Intrabar.scoring_unit()),
+        ),
+    )?;
     Ok(())
 }
 

@@ -6,7 +6,7 @@ disjoint populations. No account, metric, array or live native owner is read.
 from dataclasses import asdict, dataclass, field
 import json
 
-from .legacy_native_work import SCORING_UNIT
+from .legacy_native_work import ROUTE_UNITS, SCORING_UNIT
 from .legacy_work_capture import LegacyCaptureSnapshot
 from .source_work_plan import WorkPlanSnapshotV1
 from .work_capture import _text
@@ -57,6 +57,7 @@ class LegacyWorkUnitV1:
     outcome: str
     counters: tuple[CounterEvidence, ...]
     reasons: tuple[str, ...] = ()
+    scoring_unit: str | None = None
 
     def __post_init__(self):
         _text(self.unit_id, "unit_id")
@@ -81,6 +82,9 @@ class LegacyWorkUnitV1:
         _need(type(self.reasons) is tuple, "immutable unit reasons")
         for reason in self.reasons:
             _text(reason, "unit reason")
+        _need(self.scoring_unit is None or self.scoring_unit in ROUTE_UNITS.values(),
+              "known scoring unit")
+        _need(self.scoring_unit is None or self.kind == "native_row", "native unit authority")
         if self.kind == "strategy_dispatch":
             _need(self.source_span_id is not None and self.bridge_invocation is None
                   and self.native_call_id is None and self.input_ordinal is None,
@@ -123,6 +127,12 @@ class LegacyWorkLedgerV1:
                 for c in unit.counters)
         counters = _reduce_counter_evidence(enabled=True, expected_ids=tuple(records),
             records=records, incomplete_ids=frozenset())
+        scoring_units = sorted({u.scoring_unit for u in self.units if u.scoring_unit is not None})
+        unit_reasons = []
+        if len(scoring_units) > 1:
+            unit_reasons.append("incompatible_scoring_units")
+            counters["scored_bars"] = {**counters["scored_bars"], "status": "UNAVAILABLE",
+                "value": None, "qualification_reasons": unit_reasons}
         for name, value in counters.items():
             blocked = list(self.population_reasons)
             if value["value"] is not None and value["value"] > _U64_MAX:
@@ -132,7 +142,7 @@ class LegacyWorkLedgerV1:
                                   "qualification_reasons": blocked}
         overflow = tuple("counter_overflow:" + name for name, value in counters.items()
                          if "counter_overflow:" + name in value.get("qualification_reasons", ()))
-        reasons = sorted(set((*self.reasons, *overflow)))
+        reasons = sorted(set((*self.reasons, *overflow, *unit_reasons)))
         available = all(c["status"] != "UNAVAILABLE" for c in counters.values())
         legacy = self.legacy
         result = dict(schema=SCHEMA, enabled=True,
@@ -163,7 +173,8 @@ class LegacyWorkLedgerV1:
             native_input_rows=sum(u.kind == "native_row" and u.native_call_id is not None for u in self.units),
             native_input_rows_scope="DETACHED_NATIVE_INPUT_SLOTS_NOT_EXECUTED_ACCOUNT_COUNT",
             generation_ownership="ONE_SOURCE_DISPATCH_FIRST_CONSUMER_ROLE_ALL_CONSUMERS_RETAINED",
-            scoring_unit=SCORING_UNIT, historical_timing_gates_changed=False)
+            scoring_unit=scoring_units[0] if len(scoring_units) == 1 else None if scoring_units else SCORING_UNIT,
+            scoring_units=scoring_units, historical_timing_gates_changed=False)
         return json.loads(json.dumps(result, allow_nan=False))
 
 
@@ -172,16 +183,18 @@ def _role(tasks, ids):
 
 
 def _native_counters(row, revision):
-    qualified = (row is not None and row.received and row.route in _TARGETS
+    qualified = (row is not None and row.received and row.route in ROUTE_UNITS
         and row.capture_status != "INVALID" and (
-            row.progress_valid is True and row.scoring_unit == SCORING_UNIT
+            row.progress_valid is True and row.scoring_unit == ROUTE_UNITS[row.route]
             or row.outcome == "QUEUED_CANCELED" and row.capture_complete))
     result = []
     for name in DEFINITIONS:
         if name == "strategy_evaluations":
             counter = _na(name, revision, "OWNED_BY_DISJOINT_GENERATION_UNITS")
         elif name == "callbacks":
-            counter = _na(name, revision, "TARGET_ROUTES_HAVE_NO_USER_EVENT_CALLBACK_DISPATCH")
+            counter = _na(name, revision, "TARGET_ROUTES_HAVE_NO_USER_EVENT_CALLBACK_DISPATCH"
+                          if row is None or row.route in _TARGETS else
+                          "NATIVE_REQUEST_OWNER_HAS_NO_USER_EVENT_CALLBACK_DISPATCH")
         elif name == "native_boundary_calls":
             counter = _na(name, revision, "OWNED_BY_ONCE_ONLY_LEGACY_BRIDGE_UNIT")
         else:
@@ -303,7 +316,7 @@ def _reconcile(plan, legacy):
             row_notes = list(notes)
             if row is None:
                 row_notes.append(f"native_work_unavailable:{bridge.invocation}:{ordinal}")
-            elif row.route not in _TARGETS:
+            elif row.route not in ROUTE_UNITS:
                 row_notes.append(f"unsupported_native_owner_scope:{bridge.invocation}:{ordinal}")
                 reasons.add(f"unsupported_native_owner_scope:{bridge.invocation}:{ordinal}")
             if row is not None and row.unavailable_reason is not None:
@@ -331,7 +344,8 @@ def _reconcile(plan, legacy):
             units.append(LegacyWorkUnitV1(f"{plan.run_id}/bridge/{bridge.invocation}/input/{ordinal}",
                 "native_row", None, _role(tasks, row_ids), row_ids, bridge.invocation,
                 None if batch is None else batch.call_id, ordinal, row_terminal, complete,
-                row_outcome, evidence, tuple(row_notes)))
+                row_outcome, evidence, tuple(row_notes),
+                None if row is None else row.scoring_unit or ROUTE_UNITS.get(row.route)))
     for task in plan.logical_tasks:
         invocations = tuple(linked.get(task.id, ()))
         if task.disposition != "PHYSICAL":

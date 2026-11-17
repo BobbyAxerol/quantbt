@@ -6,32 +6,32 @@ use pyo3::prelude::*;
 use pyo3::types::{PyDict, PyType};
 use std::sync::Arc;
 
-mod feedback_session;
-mod feedback_financial;
-mod prepared_evaluation;
+mod bar_controller_output;
+mod bar_controller_request;
+mod carry_request;
 mod execution_work_capture;
-mod target_wfo_work;
+mod feedback_financial;
+mod feedback_session;
+mod financial_observations;
+mod financial_output;
+mod financial_replay;
+mod financial_request;
+mod financial_transport;
+mod financial_work;
+mod order_output;
+mod order_request;
+mod prepared_evaluation;
+mod product_output;
+mod product_request;
 #[cfg(feature = "qms-numeric-candidate")]
 mod qms_numeric;
 mod reactive_hot_loop;
 mod reactive_numeric;
 mod reactive_score;
-mod session_runtime;
-mod financial_request;
-mod financial_output;
-mod financial_replay;
-mod financial_observations;
-mod financial_transport;
-mod financial_work;
-mod carry_request;
-mod bar_controller_request;
-mod bar_controller_output;
-mod product_request;
-mod product_output;
-mod risk_request;
 mod risk_output;
-mod order_request;
-mod order_output;
+mod risk_request;
+mod session_runtime;
+mod target_wfo_work;
 use reactive_numeric::{
     ReactiveCancellationTokenCore, ReactiveCandidateBatchContextV1,
     ReactiveCandidateBatchRunOutputCore, ReactiveCandidateBatchRunnerCore,
@@ -2475,11 +2475,28 @@ impl NativeIntrabarRequestCore {
         self.inner.session_enabled()
     }
 
-    fn execute(&self, py: Python<'_>) -> PyResult<Py<PyDict>> {
+    #[pyo3(signature = (*, work_capture=None))]
+    fn execute(
+        &self,
+        py: Python<'_>,
+        work_capture: Option<PyRef<'_, execution_work_capture::NativeActualWorkCaptureCore>>,
+    ) -> PyResult<Py<PyDict>> {
         let request = self.inner.clone();
-        let bars = request.bar_count();
-        let result = py.detach(move || request.execute());
-        intrabar_result_payload(py, result, bars)
+        execution_work_capture::run_direct(
+            py,
+            work_capture.as_deref(),
+            || {
+                execution_work_capture::WorkIdentity::direct(
+                    request.fingerprint_hex(),
+                    quantbt_domain::execution_work::ExecutionWorkRouteV1::Intrabar,
+                )
+            },
+            |probe| match probe {
+                Some(probe) => request.execute_observed(probe),
+                None => Ok(request.execute()),
+            },
+            |result| intrabar_result_payload(py, result, request.bar_count()),
+        )
     }
 }
 
@@ -5244,23 +5261,55 @@ impl NativeExecutionRequestCore {
     /// Rust-only pass produces a score, compact, or audit object according to
     /// the request profile; no Python dictionary, DataFrame, or replay is
     /// required for the execution itself.
-    fn execute_typed(&self, py: Python<'_>) -> PyResult<Py<PyAny>> {
+    #[pyo3(signature = (*, work_capture=None))]
+    fn execute_typed(
+        &self,
+        py: Python<'_>,
+        work_capture: Option<PyRef<'_, execution_work_capture::NativeActualWorkCaptureCore>>,
+    ) -> PyResult<Py<PyAny>> {
         let request = self.inner.clone();
-        let result = py
-            .detach(move || request.execute())
-            .map_err(pyo3::exceptions::PyValueError::new_err)?;
-        native_request_typed_output(py, result)
+        execution_work_capture::run_direct(
+            py,
+            work_capture.as_deref(),
+            || {
+                execution_work_capture::WorkIdentity::direct(
+                    request.fingerprint_hex(),
+                    quantbt_domain::execution_work::ExecutionWorkRouteV1::GenericExecution,
+                )
+            },
+            |probe| match probe {
+                Some(probe) => request.execute_observed(probe),
+                None => request.execute(),
+            },
+            |result| native_request_typed_output(py, result),
+        )
     }
 
     /// API-0.5 compatibility adapter. The authoritative Rust result is first
     /// produced once, then moved into the historical dictionary shape for
     /// callers that have not migrated to `execute_typed()`.
-    fn execute(&self, py: Python<'_>) -> PyResult<Py<PyDict>> {
+    #[pyo3(signature = (*, work_capture=None))]
+    fn execute(
+        &self,
+        py: Python<'_>,
+        work_capture: Option<PyRef<'_, execution_work_capture::NativeActualWorkCaptureCore>>,
+    ) -> PyResult<Py<PyDict>> {
         let request = self.inner.clone();
-        let result = py
-            .detach(move || request.execute())
-            .map_err(pyo3::exceptions::PyValueError::new_err)?;
-        native_request_output_payload(py, result)
+        execution_work_capture::run_direct(
+            py,
+            work_capture.as_deref(),
+            || {
+                execution_work_capture::WorkIdentity::direct(
+                    request.fingerprint_hex(),
+                    quantbt_domain::execution_work::ExecutionWorkRouteV1::GenericExecution,
+                )
+            },
+            |probe| match probe {
+                Some(probe) => request.execute_observed(probe),
+                None => request.execute(),
+            },
+            |result| native_request_output_payload(py, result),
+        )
     }
 
     /// Open a reusable Rust-owned runner for repeated independent scenarios.
@@ -5808,10 +5857,12 @@ impl NativeTargetExecutionRequestCore {
         execution_work_capture::run_direct(
             py,
             work_capture.as_deref(),
-            || execution_work_capture::WorkIdentity::direct(
-                self.inner.fingerprint_hex(),
-                quantbt_domain::execution_work::ExecutionWorkRouteV1::DirectTarget,
-            ),
+            || {
+                execution_work_capture::WorkIdentity::direct(
+                    self.inner.fingerprint_hex(),
+                    quantbt_domain::execution_work::ExecutionWorkRouteV1::DirectTarget,
+                )
+            },
             move |probe| match probe {
                 Some(probe) => request.execute_observed(probe),
                 None => request.execute(),
@@ -5832,10 +5883,12 @@ impl NativeTargetExecutionRequestCore {
         execution_work_capture::run_direct(
             py,
             work_capture.as_deref(),
-            || execution_work_capture::WorkIdentity::direct(
-                self.inner.fingerprint_hex(),
-                quantbt_domain::execution_work::ExecutionWorkRouteV1::DirectTarget,
-            ),
+            || {
+                execution_work_capture::WorkIdentity::direct(
+                    self.inner.fingerprint_hex(),
+                    quantbt_domain::execution_work::ExecutionWorkRouteV1::DirectTarget,
+                )
+            },
             move |probe| match probe {
                 Some(probe) => request.execute_observed(probe),
                 None => request.execute(),
@@ -6038,10 +6091,12 @@ impl NativeSharedPortfolioTargetRequestCore {
         execution_work_capture::run_direct(
             py,
             work_capture.as_deref(),
-            || execution_work_capture::WorkIdentity::direct(
-                self.inner.fingerprint_hex(),
-                quantbt_domain::execution_work::ExecutionWorkRouteV1::SharedPortfolioTarget,
-            ),
+            || {
+                execution_work_capture::WorkIdentity::direct(
+                    self.inner.fingerprint_hex(),
+                    quantbt_domain::execution_work::ExecutionWorkRouteV1::SharedPortfolioTarget,
+                )
+            },
             move |probe| match probe {
                 Some(probe) => request.execute_observed(probe),
                 None => request.execute(),
@@ -6386,7 +6441,9 @@ impl NativeWfoMetricMatrixCore {
 impl NativeWfoMetricMatrixCore {
     fn actual_work_v1(&self) -> Option<target_wfo_work::NativeTargetWfoWorkSnapshotCore> {
         self.inner.target_actual_work.as_ref().map(|snapshot| {
-            target_wfo_work::NativeTargetWfoWorkSnapshotCore { inner: Arc::clone(snapshot) }
+            target_wfo_work::NativeTargetWfoWorkSnapshotCore {
+                inner: Arc::clone(snapshot),
+            }
         })
     }
 
@@ -7212,7 +7269,9 @@ impl NativeTargetWfoRuntimeCore {
         let inner = py
             .detach(move || {
                 runtime.audit_selected_observed(
-                    batch, &candidate_ids, expected_intent_fingerprint,
+                    batch,
+                    &candidate_ids,
+                    expected_intent_fingerprint,
                     work_capture.map(|capture| &capture.inner),
                 )
             })
@@ -7464,7 +7523,9 @@ impl NativeTargetWfoRuntimeCore {
 
     #[getter]
     fn work_runtime_id(&self) -> PyResult<u64> {
-        self.inner.work_runtime_id().map_err(pyo3::exceptions::PyValueError::new_err)
+        self.inner
+            .work_runtime_id()
+            .map_err(pyo3::exceptions::PyValueError::new_err)
     }
 
     #[getter]
@@ -9875,12 +9936,27 @@ fn run_full_tape_profile(
 
 #[pymodule]
 fn _quantbt_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
-    module.add("FINANCIAL_CARRY_SCHEMA_VERSION", quantbt_engine::account::carry::CARRY_SCHEMA_V1)?;
-    module.add("FINANCIAL_FX_INVALIDATION_SCHEMA_VERSION", quantbt_engine::account::carry::FINANCIAL_FX_INVALIDATION_SCHEMA_V1)?;
-    module.add("FUNDING_ENTITLEMENT_HISTORY_SCHEMA_VERSION", quantbt_engine::account::carry::FUNDING_ENTITLEMENT_HISTORY_SCHEMA_V1)?;
-    module.add("FINANCIAL_RISK_SCHEMA_VERSION", quantbt_engine::account::risk::RISK_SCHEMA_V1)?;
+    module.add(
+        "FINANCIAL_CARRY_SCHEMA_VERSION",
+        quantbt_engine::account::carry::CARRY_SCHEMA_V1,
+    )?;
+    module.add(
+        "FINANCIAL_FX_INVALIDATION_SCHEMA_VERSION",
+        quantbt_engine::account::carry::FINANCIAL_FX_INVALIDATION_SCHEMA_V1,
+    )?;
+    module.add(
+        "FUNDING_ENTITLEMENT_HISTORY_SCHEMA_VERSION",
+        quantbt_engine::account::carry::FUNDING_ENTITLEMENT_HISTORY_SCHEMA_V1,
+    )?;
+    module.add(
+        "FINANCIAL_RISK_SCHEMA_VERSION",
+        quantbt_engine::account::risk::RISK_SCHEMA_V1,
+    )?;
     module.add("FINANCIAL_PRODUCT_SCHEMA_VERSION", 1u32)?;
-    module.add("ORDER_EXECUTION_SCHEMA_VERSION", quantbt_engine::orders::execution_v1::ORDER_EXECUTION_SCHEMA_V1)?;
+    module.add(
+        "ORDER_EXECUTION_SCHEMA_VERSION",
+        quantbt_engine::orders::execution_v1::ORDER_EXECUTION_SCHEMA_V1,
+    )?;
     module.add("ORDER_RECORDED_REPORT_SCHEMA_VERSION", 1u32)?;
     module.add("ORDER_RISK_OBSERVATION_SCHEMA_VERSION", 1u32)?;
     module.add("LIQUIDITY_EXECUTION_SCHEMA_VERSION", 1u32)?;
@@ -9906,8 +9982,14 @@ fn _quantbt_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(semantic_descriptor, module)?)?;
     module.add_function(wrap_pyfunction!(product_descriptor, module)?)?;
     module.add_function(wrap_pyfunction!(run_fill_replay_v2_native, module)?)?;
-    module.add_function(wrap_pyfunction!(financial_replay::run_financial_account_v1, module)?)?;
-    module.add_function(wrap_pyfunction!(financial_transport::q121_boundary_descriptor, module)?)?;
+    module.add_function(wrap_pyfunction!(
+        financial_replay::run_financial_account_v1,
+        module
+    )?)?;
+    module.add_function(wrap_pyfunction!(
+        financial_transport::q121_boundary_descriptor,
+        module
+    )?)?;
     module.add_class::<financial_output::FinancialReplayOutputCore>()?;
     module.add_class::<financial_work::FinancialActualWorkCore>()?;
     execution_work_capture::register(module)?;

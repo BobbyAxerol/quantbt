@@ -1,6 +1,46 @@
 use super::*;
 use std::panic::{AssertUnwindSafe, catch_unwind};
 
+#[test]
+fn owned_routes_keep_distinct_units_and_one_invocation_lifetime() {
+    for (route, unit) in [
+        (
+            ExecutionWorkRouteV1::GenericExecution,
+            FULL_SESSION_SCORING_WORK_UNIT_V1,
+        ),
+        (
+            ExecutionWorkRouteV1::Intrabar,
+            INTRABAR_SCORING_WORK_UNIT_V1,
+        ),
+    ] {
+        let mut probe = ExecutionWorkProbeV1::new();
+        assert!(probe.is_fresh());
+        probe.start(route, [0x93; 32]).unwrap();
+        assert!(!probe.is_fresh());
+        assert!(probe.start(route, [0x94; 32]).is_err());
+        probe.record_account_start();
+        probe.enter_scoring_bar(0);
+        probe.complete_scoring_bar(0, true);
+        probe.finish(true);
+        let frozen = probe.snapshot();
+        assert_eq!(frozen.scoring_unit, Some(unit));
+        assert_eq!(frozen.route, Some(route));
+        assert_eq!(frozen.request_fingerprint, [0x93; 32]);
+        assert_eq!(frozen.status, ExecutionWorkStatusV1::Complete);
+        assert!(frozen.capture_complete);
+        assert!(probe.begin(route, [0; 32]).is_err());
+        assert_eq!(probe.snapshot(), frozen);
+    }
+    assert_ne!(
+        FULL_SESSION_SCORING_WORK_UNIT_V1,
+        TARGET_SCORING_WORK_UNIT_V1
+    );
+    assert_ne!(
+        INTRABAR_SCORING_WORK_UNIT_V1,
+        FULL_SESSION_SCORING_WORK_UNIT_V1
+    );
+}
+
 fn ready_snapshot() -> ExecutionWorkSnapshotV1 {
     ExecutionWorkSnapshotV1 {
         schema: "quantbt.execution.actual_work.v1",

@@ -5,15 +5,22 @@ facts. No missing observation is reconstructed from an account or score row.
 """
 
 from dataclasses import dataclass, fields
+from types import MappingProxyType
 
 
 SCHEMA = "quantbt.execution.actual_work_capture.v1"
 PROBE_SCHEMA = "quantbt.execution.actual_work.v1"
 SCORING_UNIT = "target_metric_calendar_steps_including_opening_v1"
+ROUTE_UNITS = MappingProxyType({
+    "DIRECT_TARGET": SCORING_UNIT,
+    "SHARED_PORTFOLIO_TARGET": SCORING_UNIT,
+    "GENERIC_EXECUTION": "full_session_metric_calendar_steps_including_opening_v1",
+    "INTRABAR": "intrabar_delayed_metric_calendar_steps_including_opening_v1",
+})
 MAX_ROWS = 65_536
 _U64_MAX = (1 << 64) - 1
 _U32_MAX = (1 << 32) - 1
-_ROUTES = frozenset({"DIRECT_TARGET", "SHARED_PORTFOLIO_TARGET"})
+_ROUTES = frozenset(ROUTE_UNITS)
 _TERMINAL = frozenset({"COMPLETE", "FAILED", "UNWOUND", "ABANDONED"})
 _SLOT_REASONS = frozenset({
     "DUPLICATE_PUBLICATION", "MALFORMED_PUBLICATION", "NATIVE_PROGRESS_INVALID",
@@ -136,7 +143,9 @@ class NativeWorkRow:
         _boolean(self.native_capture_complete, "native_capture_complete", optional=True)
         _boolean(self.progress_valid, "progress_valid", optional=True)
         _choice(self.native_status, "native_status", _TERMINAL, optional=True)
-        _choice(self.scoring_unit, "scoring_unit", {SCORING_UNIT}, optional=True)
+        _choice(self.scoring_unit, "scoring_unit", set(ROUTE_UNITS.values()), optional=True)
+        if self.scoring_unit is not None and self.scoring_unit != ROUTE_UNITS.get(self.route):
+            raise ValueError("native scoring unit disagrees with route authority")
         _choice(self.capture_status, "capture_status", {
             "UNRECEIVED", "UNAVAILABLE", "COMPLETE", "INCOMPLETE", "INVALID",
         })

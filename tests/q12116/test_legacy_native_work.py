@@ -12,7 +12,23 @@ from quantbt.optimization.legacy_native_work import (
     ExpectedWorkRow,
     NativeWorkBatch,
     NativeWorkRow,
+    ROUTE_UNITS,
 )
+
+
+@pytest.mark.parametrize("route", ["GENERIC_EXECUTION", "INTRABAR"])
+def test_extended_native_owner_uses_its_own_metric_unit(route):
+    payload, _ = native_work_fixture()
+    expected = (ExpectedWorkRow(0, "31" * 32, route, 17, 4, 9, 2, 3),)
+    payload["rows"][0].update(route=route, scoring_unit=ROUTE_UNITS[route])
+    batch = NativeWorkBatch.parse(payload, expected)
+    assert batch.rows[0].scoring_unit == ROUTE_UNITS[route]
+    assert batch.rows[0].scored_bars == 2
+    for wrong in set(ROUTE_UNITS.values()) - {ROUTE_UNITS[route]}:
+        mutated = deepcopy(payload)
+        mutated["rows"][0]["scoring_unit"] = wrong
+        with pytest.raises(ValueError, match="unit disagrees"):
+            NativeWorkBatch.parse(mutated, expected)
 
 
 U64_MAX = (1 << 64) - 1
