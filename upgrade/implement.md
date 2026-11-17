@@ -49965,6 +49965,31 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Actual target-WFO FFI /2026-11-17UTC:**
+[admission](../docs/upgrades/q121-16/TARGET_WFO_FFI_CONTROL_ADMISSION.md),
+[counter](../docs/upgrades/q121-16/TARGET_WFO_COUNTER_SUCCESSOR.md)/
+[retention recovery](../docs/upgrades/q121-16/TARGET_WFO_RETENTION_SUCCESSOR.md),
+[report](../docs/upgrades/q121-16/TARGET_WFO_FFI_CONTROL_REPORT.md),
+[index](../docs/upgrades/q121-16/target_wfo_ffi_control_result.json).
+18actual FFIattempts/15executing batches/two native preexecution rejects/one
+zero-account queuedcancel;82source-derived candidate-fold rows,50probe-measured
+starts/32uncaptured whose measured starts staynull.150entered/148completed
+opening-inclusive bars/50openings/141commands/fills. Direct/shared/perfold/
+prepared score/audit financial+terminal equality, exact uint64max/2**53+1 IDs,
+24nonexecuting canonical profile hashes,12Decimal financial rows(max1.819e-12),
+reset/cancel/clear, eight live snapshot lifetime witnesses/whole-output cold/
+architecturePASS. Two wrapperFAILs kept: lifetime worker_tasks is not per-call
+account work; output profile is part of request hash. Only unused attempts
+continued; originalfour outputs recovered cold, no native object resurrection.
+Publisher-only syntaxFAIL/preimage preserved.10.615478guardedcommandseconds plus
+cleanup7.055389s and180sconservative prepbooking=197.670867/900s, not benchmark.
+Host147PIDs/33,118protected,7,969live original pins/8exact archived source pins;
+six stagedfiles removed/no links, scratch0, observedfree+18,325,504B, retained
+3,731,456B/32MiB, finalfree8,449,880,064B. Exact796637c2wheel reused/kept; no
+production/Rust/accounting/default change, optimizer/fit/build/research replay.
+PublicWFO/mixed-route six-counter joins, Mode1matched/otherowners/mid-execution
+cancel/plateausoak and16.8remain mandatory;16.7OPEN, noCI/release/scope reduction.
+
 **Actual compiled Numba /2026-11-17UTC:**
 [admission](../docs/upgrades/q121-16/NUMBA_COMPILED_CONTROL_ADMISSION.md),
 [recovery](../docs/upgrades/q121-16/NUMBA_COMPILED_LEDGER_SUCCESSOR.md),

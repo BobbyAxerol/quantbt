@@ -1,5 +1,34 @@
 # Q121-16 Journal
 
+## 2026-11-17 - Actual Target-WFO FFI, Prefix And Lifetime
+
+[Report](TARGET_WFO_FFI_CONTROL_REPORT.md)/[index](target_wfo_ffi_control_result.json):
+18actual FFIattempts/15executing batches/two native early rejects/one queuedcancel
+with no accounts.82source-derived executing rows;50measured starts and32unobserved
+startsnull.150entered/148completed bars/50openings/141commands/fills. All financial/
+status/error/terminal columns preserved and parityPASS; request profiles verified
+against24nonexecuting canonical constructions.12independent Decimal money rows,
+maxerror1.819e-12; exact wide IDs/reset/cancel/clear/eight live snapshot lifetime/
+allpacket cold/architecturePASS. No production/default/accounting/source change.
+
+Original two wrapperFAILs retained: cumulative worker_tasks not per-call account
+starts, and score/audit hashes legitimately differ by output profile. Original
+four actual calls recovered cold; unused suffix only, no finance replay or
+fake session restoration. Publisher syntaxFAIL/preimage also kept, no finance.
+Command10.615478s/cleanup7.055389s plus180sconservative preparation, no speedupclaim.
+Host147PIDs/33,118protected,7,969original live pins plus8exact source preimages;
+six inactive stage files removed/no links, scratch0, observedfree+18,325,504B,
+retained3,731,456B/32MiB. Exact796637c2wheel reused/retained, no build/optimizer/
+fit/research rerun. PublicWFO/mixed-route joins, Mode1matched/otherowners/mid-run
+cancel/plateausoak and16.8stayOPEN; noCI/release/scope reduction.
+
+Separate read-only next-Mode1preparation is PARTIAL: delegated reader exceeded
+256KiBby opening a1,473,868Bruntime-config; exact total read unknown. Its report/
+read-capFAIL are retained privately, not resourcePASS or runtime readiness.
+No source/test/finance/build/network changes; no scratch deletion. Next review
+must stat first and read bounded named fields/segments. This does not weaken
+the completed target-FFI gates or authorize benchmark execution by itself.
+
 ## 2026-11-17 - Actual Compiled Numba And Public Backend
 
 [Report](NUMBA_COMPILED_CONTROL_REPORT.md)/[index](numba_compiled_control_result.json):

@@ -20,6 +20,23 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Latest actual target-WFO FFI, 17 November 2026 UTC:**
+[report](TARGET_WFO_FFI_CONTROL_REPORT.md),
+[index](target_wfo_ffi_control_result.json).18FFIattempts/15executing batches,
+two source-bound native preexecution rejects/one queued-cancelled zero-account
+batch; no financial replay/build.82source-derived executing rows:50probe-observed
+starts and32uncaptured rows whose measured starts staynull. Observed150entered/
+148completed opening-inclusive bars/50openings/141commands andfills. Direct/shared
+score-audit financial/terminal parity, exact wideIDs, canonical profile-specific
+request hashes,12independent money rows(maxerror1.819e-12), reset/cancel/clear,
+eight live frozen snapshot lifetime witnesses/whole saved-packet cold/architecture
+PASS. Two old checkerFAILs kept: cumulative worker_tasks and retention-specific
+request hashes; oldfour calls reused cold, not rerun or fake-session recovery.
+Publisher syntaxFAIL/preimage kept. Host147PIDs/33,118protected; six stagedfiles
+removed/no links, scratch0, observedfree+18,325,504B, retained3,731,456B/32MiB.
+Whole publicWFO/mixed-route six-counter joins, Mode1matched/remainingowners/
+mid-execution cancel/plateausoak and16.8remainOPEN; no timing/fullphase promotion.
+
 **Latest compiled Numba/public backend controls, 17 November 2026 UTC:**
 [report](NUMBA_COMPILED_CONTROL_REPORT.md),
 [index](numba_compiled_control_result.json).12tiny independent literal cases,
