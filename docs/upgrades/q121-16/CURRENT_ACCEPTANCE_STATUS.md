@@ -20,6 +20,22 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Latest compiled Numba/public backend controls, 17 November 2026 UTC:**
+[report](NUMBA_COMPILED_CONTROL_REPORT.md),
+[index](numba_compiled_control_result.json).12tiny independent literal cases,
+36actual compiled baseline/off/on invocations: all12economic fields bitwise
+equal.4additional real public-backend calls,40total/no financial retry; saved
+whole result/17fields/4attribution channels/copy isolation/architecturePASS.
+WrapperFAIL at38retained: precomputed-target source population legitimately
+missing, physical owner complete. Cold audit reused oldpair; only39/40ran with
+a real static-target factory span/task join. Its six-counter mapping qualifies
+this tiny scope; callbacks/RustFFI N/A, raw scored barsnull, old unbound aggregate
+unavailable.14pure/19cold checks/six negative aggregate mutationsPASS. Host144PIDs/
+32,968protected;24scratch files removed/no links, scratch0, observedfree+15,933,440B,
+retained1,523,712B/32MiB. No build/optimizer/fit/research replay or speedup claim.
+Actual targetFFI/publicWFO/mixed-route/Mode1matched/otherowners/reset/cancel/soak
+and16.8remainOPEN; noCI/release or fullNumba qualification.
+
 **Latest current-source native producer, 17 November 2026 UTC:**
 [report](CANONICAL_NATIVE_PRODUCER_REPORT.md),
 [index](canonical_native_producer_result.json). On canonical9fe2ac0,19batch+

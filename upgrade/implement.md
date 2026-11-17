@@ -49965,6 +49965,28 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Actual compiled Numba /2026-11-17UTC:**
+[admission](../docs/upgrades/q121-16/NUMBA_COMPILED_CONTROL_ADMISSION.md),
+[recovery](../docs/upgrades/q121-16/NUMBA_COMPILED_LEDGER_SUCCESSOR.md),
+[report](../docs/upgrades/q121-16/NUMBA_COMPILED_CONTROL_REPORT.md),
+[index](../docs/upgrades/q121-16/numba_compiled_control_result.json).
+12independent literal tiny cases/36actual JIT baseline-off-on calls, all12tuple
+fields bitwise equal.4real public-backend calls/40total/no financial retry;
+complete saved result/17public fields/4attribution channels/architecturePASS.
+Original wrapperFAIL at38kept: precomputed inputs lack source generation while
+physical owner is complete; cold old-pair audit, then only39/40with one actual
+static-target-factory span/task join. Linked ledger measures strategy1/commands2/
+fills2/executable steps2; callbacks/RustFFI N/A, raw scored barsnull and old
+unbound aggregate unavailable.14pure controls/19cold checks/six negative aggregate
+mutationsPASS, independent source review. No production/account/default change,
+optimizer/fit/Rustfinance/build or matched timing.57.343248commandseconds plus
+cleanup7.061379s; host144PIDs/32,968protected,7,969original live pins/8archived exact
+source pins.24inactive stage/JIT/baseline/temp files removed/no links, scratch0,
+observedfree+15,933,440B, retained1,523,712B/32MiB, finalfree8,449,634,304B. Exact
+wheel796637c2reused/kept; source-role failure and every original output retained.
+Actual targetFFI/publicWFO/mixed-route joins/Mode1matched/otherowners/reset/cancel/
+soak and16.8remain mandatory.16.7OPEN,16.6CLOSED_SCOPED; noCI/release/scope reduction.
+
 **Current-source native producer /2026-11-17UTC:**
 [admission](../docs/upgrades/q121-16/CANONICAL_NATIVE_PRODUCER_ADMISSION.md),
 [report](../docs/upgrades/q121-16/CANONICAL_NATIVE_PRODUCER_REPORT.md),

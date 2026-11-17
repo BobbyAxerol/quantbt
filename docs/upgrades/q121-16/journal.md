@@ -1,5 +1,25 @@
 # Q121-16 Journal
 
+## 2026-11-17 - Actual Compiled Numba And Public Backend
+
+[Report](NUMBA_COMPILED_CONTROL_REPORT.md)/[index](numba_compiled_control_result.json):
+12literal independent cases,36actual baseline/off/on compiled calls, all12tuple
+fields bitwise equal;4real public-backend calls,40total/no retry. Whole saved
+objects/17public fields/canonical4-channel attribution/architecturePASS. Original
+wrapperFAIL after38kept: complete physical owner but no source spans for fixed
+precomputed targets;19cold checks recover evidence without replay. Only39/40run
+afterward with real fixed-target-factory generation/task join. Its ledger has
+1strategy/2commands/2fills/2executable steps;callbacks/RustFFI N/A, rawscorednull,
+old aggregate source population unavailable.14pure/six aggregate negative tests
+and independent source review. No source/default/accounting/recipe change.
+
+57.343248commandseconds beforecleanup7.061379s, no performance inference. Host144PIDs/
+32,968protected,7,969original pins live plus8exact archived source preimages;
+24inactive scratch files removed/no links, observedfree+15,933,440B, scratch0,
+retained1,523,712B/32MiB. Exact796637c2wheel retained/reused, no newbuild/optimizer/
+fit/Rustfinance or completed-study replay. TargetFFI/publicWFO/mixed-route joins/
+matchedMode1/otherowners/reset/cancel/soak and16.8remainOPEN; noCI/release/scope change.
+
 ## 2026-11-17 - Current-Source Native Producer And Cleanup
 
 [Report](CANONICAL_NATIVE_PRODUCER_REPORT.md)/
