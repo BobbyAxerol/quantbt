@@ -1,0 +1,54 @@
+{
+  "schema": "quantbt.mode1167.unprofiled_preparation.v1",
+  "as_of": "2026-11-17",
+  "status": "SOURCE_ONLY_PASS_ACTUAL_WORKER_AND_MATCHED_RUNTIME_OPEN",
+  "research_commits": ["6eaa30a", "20ec383"],
+  "call_capsule_source_tests": 21,
+  "full_input_callback_source_tests": 8,
+  "original_factory_nested_call_line": 325,
+  "component_hashes_cover_complete_original_inputs": true,
+  "runtime_source_artifact_authentication_still_required": true,
+  "public_factory_calls": 0,
+  "public_delegate_calls": 0,
+  "financial_executions": 0,
+  "native_executions": 0,
+  "optimizer_proposals": 0,
+  "learner_fits": 0,
+  "builds": 0,
+  "benchmark_samples": 0,
+  "observed_process_threads_after_final_tests": 1,
+  "canonical_source_integration": false,
+  "whole_work_qualified": false,
+  "financial_qualified": false,
+  "performance_qualified": false,
+  "whole_phase_qualified": false,
+  "baseline_full_work": "UNAVAILABLE_NOT_ZERO",
+  "historical_performance_gates": "UNCHANGED",
+  "operational_limits_retained": [
+    "DELEGATED_8_MIB_SOURCE_READ_CAP_EXCEEDED_BEFORE_IMPLEMENTATION",
+    "EARLY_FUNCTIONAL_PASS_DID_NOT_ESTABLISH_NUMERIC_THREAD_LIMIT",
+    "LDCONFIG_POSTCHECK_DENIED_BEFORE_PROCESS_START"
+  ],
+  "evidence_root": "upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof",
+  "evidence": {
+    "mode1-unprofiled-inputs-main-03/result.json": "c019c09eb254d03b01630d992d09e08bd84ba3f4608e7c54b494bdf933479c79",
+    "mode1-unprofiled-inputs-main-03/numeric-threads.json": "d3561fc1122ebf8d7750f912765d93d6c4e5b18ee37924ef83ba2a83e387a0d3",
+    "mode1-unprofiled-inputs-custody-01/result.json": "7fa3f4041f87c85e7b9aa0e7f0171427814d4e4607f37960761b6d2e358a7c0c",
+    "mode1-unprofiled-inputs-custody-01/protected-delta.json": "e5c47393de77b52ca80cfa95c5d1ea1084ebedd5a2b429581292703e5ab62717"
+  },
+  "new_source": {
+    "tools/q121_runtime/mode1167_unprofiled_inputs.py": "c85a57edc111983ea9bcc09534be5ed0a68b09851dd8a390a388a6d59a8a619d",
+    "tests/q12116/test_mode1167_unprofiled_inputs.py": "84a6f766008b0cef6ccb86456acaec649bce94e51863d1d57ac4bce56a7ccdc9"
+  },
+  "cleanup": {
+    "host_pids_checked": 152,
+    "protected_files": 30545,
+    "original_pins_verified": 7977,
+    "files_links_directories_deleted": [0, 0, 0],
+    "scratch_remaining_bytes": 0,
+    "retained_bytes": 114688,
+    "retained_cap_bytes": 8388608,
+    "final_free_bytes": 8560451584
+  },
+  "ci_release": false
+}

@@ -49965,6 +49965,22 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Unprofiled Mode1input preparation /2026-11-17UTC:**
+[report](../docs/upgrades/q121-16/MODE1_UNPROFILED_PREPARATION_REPORT.md),
+[index](../docs/upgrades/q121-16/mode1_unprofiled_preparation_result.json).
+WT6eaa30a/20ec383 qualify21single-call custody+8full-input callback source tests;
+exact frozen factory/closure/source binding and complete lossless data/endpoint/
+WFO/sampler/range/strategy hashes stay outside timing. Scorer transformation
+uses original exact-field/reference contract, no defaults/opaque repr fallback.
+0actualpublic calls/native/account/search/fit/build/benchmark samples. Final
+tests one liveOSthread; early thread-unknown functional result, deniedldconfig
+postcheck and delegated8MiBreadcap failure retained, notresourcePASS. Host152PIDs/
+30,545protected/all7977pins,0deletions/scratch,newretained114,688B/8MiB.
+Actual wholeworker/immediate durable sink/full original archive, matched sample
+campaign and Csource integration remainOPEN. Old B0/ENTRYworkunknowns staynull,
+old1.106559p50finding notclosed bysource tests. Other16.7/16.8gates unchanged;
+noCI/release, newmethod/accounting/default orscope reduction.
+
 **Complete original fold MET /2026-11-17UTC:**
 [report](../docs/upgrades/q121-16/CARRY_TYPED28_MET_COMPLETE_REPORT.md),
 [index](../docs/upgrades/q121-16/carry_typed28_met_complete_result.json).

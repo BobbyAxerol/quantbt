@@ -9,6 +9,20 @@
       "report": "docs/upgrades/q121-16/CARRY_TYPED28_MET_COMPLETE_REPORT.md",
       "index": "docs/upgrades/q121-16/carry_typed28_met_complete_result.json",
       "index_sha256": "b3123b6a61b2feacc870ac450b67146f4fda8fba3f5205d258cbc282f1e4947c",
+      "mode1_unprofiled_preparation": {
+        "report": "docs/upgrades/q121-16/MODE1_UNPROFILED_PREPARATION_REPORT.md",
+        "index": "docs/upgrades/q121-16/mode1_unprofiled_preparation_result.json",
+        "index_sha256": "a7f92ee00894edb9933577ae707f8c6086d3e18f84e69a1c394e5f8d88773206",
+        "status": "SOURCE_ONLY_PASS_ACTUAL_WORKER_AND_MATCHED_RUNTIME_OPEN",
+        "call_custody_tests": 21,
+        "complete_input_callback_tests": 8,
+        "public_calls": 0,
+        "benchmark_samples": 0,
+        "canonical_integration": false,
+        "whole_work_or_performance_qualified": false,
+        "operational_failures_and_costs_retained": true,
+        "historical_performance_gates": "UNCHANGED"
+      },
       "typed28_MET_complete": {
         "status": "PASS_RETAINED_MET_REPORT_SCOPE_PHASE_OPEN",
         "native_and_applied_MET_folds": 28,

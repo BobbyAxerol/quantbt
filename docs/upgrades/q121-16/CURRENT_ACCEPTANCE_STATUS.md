@@ -39,6 +39,15 @@ FAILs retained, not resourcePASS. States/exposure/fee-funding/campaigns remain
 unavailable; Mode1/integration/owners/reset/cancel/soak/affected routes/16.8OPEN.
 NoCI/release/scope reduction/originalpublicWFOreturn claim.
 
+Additional Mode1source preparation: [unprofiled callbacks](MODE1_UNPROFILED_PREPARATION_REPORT.md)
+now bind the exact frozen closure and hash every stored data/config/sampler/
+range/strategy component outside timing;21call-custody+8callback source tests
+PASS,0actual public calls/samples. Source commits WT6eaa30a/20ec383. Final tests
+observe one OS thread; source-read overrun and denied optional thread postcheck
+remain failures, not resourcePASS. Host152PIDs/30,545protected/all7977pins,
+scratch0/newretained114,688B. Actual full worker/durable sink, matched runtime,
+baseline work gaps and canonical integration remainOPEN; no speedup claim.
+
 Previous typed28-fold checkpoint before first27MET supplementation:
 [typed report](CARRY_TYPED28_REPORT.md), [index](carry_typed28_report_result.json).
 All28actual revisions/decisions now reduce through canonical reporting;
