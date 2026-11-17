@@ -49963,6 +49963,48 @@ No native/account/build/16.7/CI/release; whole16.6stillopen. Any gate-scope
 change must be prospective and owner-approved, never a readiness-flag rewrite.
 
 <a id="q121-16-7"></a>
+**Interactive-work source result / 2026-11-17 UTC:**
+[report](../docs/upgrades/q121-16/INTERACTIVE_WORK_SOURCE_REPORT.md),
+[index](../docs/upgrades/q121-16/interactive_work_source_result.json).
+175 Python / 870 Rust source/offline nodes and final architecture PASS, including
+13 authored interactive owner / two FFI payload-identity units. Actual callback
+dispatch occurs after context/writer readiness; default capture-off uses direct
+calls. A separate FullSession physical owner observes attempts/commits/ingested
+commands/committed fills, preserving transaction retry/abort and detached values.
+Scored bars remain unavailable, not substituted with execution steps; no complete
+six-counter or public-native qualification. First compile disk-reserve FAIL and
+combined-stage scratch FAIL retained. Symbol-free test profiles / host-checked
+serial Cargo cleanup preserve all source/tests and executed engine/native unit
+binaries without rerunning completed Python/workspace nodes. Final host 175 PIDs /
+50,934 protected files and eight exact preimage-backed transitions; 553 inactive
+files/no links removed, scratch zero, observed free +243,363,840 B. Retained
+35,778,560 B/64 MiB before report publication; no release wheel/Python account/
+study/optimizer/network/CI/release. Exact current native/public controls,
+feedback/numeric/process/WFO joins, remaining owners/scorer authority, active
+cancel/reset/plateau soak, performance disposition and 16.8 remain required;
+16.7 OPEN. No scope reduction, stale-artifact promotion or speedup claim.
+
+**Interactive-work source admission/progress / 2026-11-17 UTC:** under the
+[source/offline contract](../docs/upgrades/q121-16/INTERACTIVE_WORK_SOURCE_ADMISSION.md),
+implement a distinct FullSession physical-attempt/commit observer plus dispatch-
+only Python callback spans; do not reinterpret execution steps as scored bars.
+Actual ingest survives transaction retry/abort; tentative fills become committed
+work only at transaction commit. Snapshot reads/reset must not mutate escaped
+values; old typed probes and new interactive owners cannot overlap. No accounting,
+sampler, objective, strategy schedule or default change. Two disjoint agents:
+Python callback implementation and bounded read-only numeric-owner map; both
+closed before source sealing. At this checkpoint 175 Python/cold nodes,
+architecture and full symbol-free Rust workspace PASS, including all 13 new
+interactive units. FFI compile/payload proof remains in progress, not PASS.
+Initial disk-reserve compile FAIL and combined-stage scratch FAIL retained;
+[debug-footprint](../docs/upgrades/q121-16/INTERACTIVE_WORK_STORAGE_SUCCESSOR.md)
+and [serial-stage](../docs/upgrades/q121-16/INTERACTIVE_WORK_SERIAL_STAGE_SUCCESSOR.md)
+successors retain executed binary/source/tests, remove only host-checked Cargo
+scratch and do not rerun workspace/Python tests. Same 17:11 UTC stop, 1,800 command
+seconds, 64 MiB retained and 5 GiB reserve; no Python financial accounts, release
+wheel, study replay, network or CI/release. Exact-native/runtime qualification,
+numeric/process/co-runtime joins and all other owner/soak/16.8 obligations remain.
+
 **Remaining native-owner runtime result / 2026-11-17 UTC:**
 [report](../docs/upgrades/q121-16/REMAINING_NATIVE_OWNER_RUNTIME_REPORT.md),
 [index](../docs/upgrades/q121-16/remaining_native_owner_runtime_result.json).

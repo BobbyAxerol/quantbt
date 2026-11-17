@@ -1,5 +1,16 @@
 # Build And Test Cleanup
 
+Latest Q121-16.7 [interactive source/offline proof](upgrades/q121-16/INTERACTIVE_WORK_SOURCE_REPORT.md):
+175 Python / 870 Rust and architecture PASS; source-only, no release wheel or
+Python account. Two compile resource FAILs remain. Exact host-checked Cargo
+recoveries removed 111/709 files, observed free +728,563,712/+475,410,432 B;
+executed engine binary retained before serial-stage deletion. Final host 175 PIDs /
+50,934 protected files and eight exact preimage transitions; 553 scratch files,
+no links removed, scratch zero, observed free +243,363,840 B. Final free
+5,902,000,128 B / 5,887,237 inodes; retained 35,778,560 B before publication,
+cap 64 MiB. All source/binaries/wheels/evidence/FAILs/data/env/cache kept.
+Current native/runtime qualification, other owners/soak/performance/16.8 OPEN.
+
 Latest Q121-16.7 [exact native/public controls](upgrades/q121-16/REMAINING_NATIVE_OWNER_RUNTIME_REPORT.md):
 one current native wheel, 56 input slots / 36 crossings, accounting/parity/cold/
 architecture PASS; zero financial retry. Host 185 PIDs / 50,860 protected files;

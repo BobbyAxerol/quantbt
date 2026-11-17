@@ -123,6 +123,7 @@ impl FullSession {
                 .is_none_or(|clock| clock.frontier().is_none() && clock.pending_len() == 0);
         if !compatible
             || !status.ready
+            || self.interactive_work.is_some()
             || self.last_bar.is_some()
             || self.bar_transaction.is_some()
             || self.terminal_capture.is_some()

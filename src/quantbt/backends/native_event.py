@@ -5996,8 +5996,15 @@ class NativeEventBackend:
         fn = getattr(strategy, callback, None)
         if fn is None:
             return ()
+        from ..optimization.work_capture import current_capture, work_span
+
         try:
-            commands = fn(context)
+            if current_capture() is None:
+                commands = fn(context)
+            else:
+                with work_span("user_callback", "NativeEventBackend._call_strategy_callback",
+                               labels=(("callback", callback),)):
+                    commands = fn(context)
         except Exception as exc:
             raise NativeEventStrategyError(callback, context.bar_index, context.timestamp, exc) from exc
         if commands is None:

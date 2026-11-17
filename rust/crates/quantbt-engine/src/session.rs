@@ -13,6 +13,8 @@ use transaction::BarTransaction;
 pub mod causal_clock;
 mod checkpoint;
 mod execution_work;
+mod interactive_work;
+pub use interactive_work::{INTERACTIVE_WORK_SCHEMA_V1, InteractiveWorkSnapshotV1};
 #[cfg(test)]
 mod execution_work_tests;
 #[cfg(test)]
@@ -1034,6 +1036,7 @@ pub struct FullSession {
     last_bar: Option<usize>,
     bar_transaction: Option<Box<BarTransaction>>,
     execution_work: Option<ExecutionWorkProbeV1>,
+    interactive_work: Option<interactive_work::InteractiveExecutionWorkV1>,
     execution_work_step_active: bool,
     runtime: runtime::SessionRuntimeV1,
     causal_clock: Option<causal_clock::CausalClock>,
@@ -1146,6 +1149,7 @@ impl FullSession {
             last_bar: None,
             bar_transaction: None,
             execution_work: None,
+            interactive_work: None,
             execution_work_step_active: false,
             runtime: runtime::SessionRuntimeV1::default(),
             causal_clock: None,
@@ -1170,6 +1174,7 @@ impl FullSession {
 
     pub fn reset(&mut self) {
         self.execution_work = None;
+        self.interactive_work = None;
         self.execution_work_step_active = false;
         self.runtime.reset();
         if let Some(clock) = &mut self.causal_clock {
@@ -2473,6 +2478,7 @@ impl FullSession {
                 "commit or abort the current bar transaction before another bar".to_owned(),
             );
         }
+        self.enter_interactive_work();
         let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             self.step_inner(
                 bar,
@@ -2490,18 +2496,21 @@ impl FullSession {
                 if self.bar_transaction.is_none() {
                     self.runtime.commit(bar);
                 }
+                self.complete_interactive_work(bar, true);
                 self.runtime
                     .ensure_ready()
                     .map_err(|error| error.to_string())?;
                 Ok(step)
             }
             Ok(Err(message)) => {
+                self.complete_interactive_work(bar, false);
                 self.runtime.uncertain(bar);
                 self.runtime
                     .fail(RuntimeErrorCodeV1::Invariant, message.clone());
                 Err(message)
             }
             Err(_) => {
+                self.complete_interactive_work(bar, false);
                 self.runtime.uncertain(bar);
                 let message = "native session panic contained; reset required".to_owned();
                 self.runtime

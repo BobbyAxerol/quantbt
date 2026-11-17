@@ -20,6 +20,24 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Latest interactive source/offline proof, 17 November 2026 UTC:**
+[report](INTERACTIVE_WORK_SOURCE_REPORT.md),
+[index](interactive_work_source_result.json). Dispatch-only Python callback
+spans/counts and separate FullSession physical-work owner implemented. Transaction
+retry/abort retains real ingested commands; only committed fills enter committed
+totals. Actual execution steps are not metric bars; scored bars remain null and
+six-counter completeness false. All 175 Python and 870 Rust tests PASS, including
+13 new interactive units / two FFI identity-payload units; final architecture
+PASS. No Python account, release wheel, optimizer or research replay. Two compile
+resource FAILs retained; symbol-free test profiles and serial Cargo lifetimes
+recover without reducing tests. Final host 175 PIDs / 50,934 protected files,
+eight preimage-backed source/plan transitions; 553 files/no links removed,
+scratch zero, observed free +243,363,840 B, retained 35,778,560 B before publication.
+Current source requires a new native artifact; `7c97b682...` is historical for
+these changes. Feedback/numeric/process/public WFO joins, remaining routed
+owners, scorer authority, cancel/reset/plateau soak, performance and 16.8 stay
+OPEN. No speedup, whole-phase or CI/release qualification.
+
 **Latest exact native/public controls, 17 November 2026 UTC:**
 [report](REMAINING_NATIVE_OWNER_RUNTIME_REPORT.md),
 [index](remaining_native_owner_runtime_result.json). One current default native

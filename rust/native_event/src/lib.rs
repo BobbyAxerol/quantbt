@@ -30,6 +30,7 @@ mod reactive_numeric;
 mod reactive_score;
 mod risk_output;
 mod risk_request;
+mod session_physical_work;
 mod session_runtime;
 mod target_wfo_work;
 use reactive_numeric::{
@@ -8036,6 +8037,32 @@ impl FullReactiveSessionCore {
         session_runtime::status_payload(py, &self.inner)
     }
 
+    fn begin_physical_work_capture(&mut self, request_fingerprint: &str) -> PyResult<()> {
+        let fingerprint = session_physical_work::fingerprint(request_fingerprint)?;
+        self.inner
+            .start_interactive_execution_work(fingerprint)
+            .map_err(pyo3::exceptions::PyValueError::new_err)
+    }
+
+    fn physical_work_snapshot<'py>(&self, py: Python<'py>) -> PyResult<Option<Bound<'py, PyDict>>> {
+        self.inner
+            .interactive_execution_work_snapshot()
+            .map(|value| session_physical_work::payload(py, &value))
+            .transpose()
+    }
+
+    fn finish_physical_work_capture<'py>(
+        &mut self,
+        py: Python<'py>,
+        succeeded: bool,
+    ) -> PyResult<Bound<'py, PyDict>> {
+        let value = self
+            .inner
+            .finish_interactive_execution_work(succeeded)
+            .map_err(pyo3::exceptions::PyValueError::new_err)?;
+        session_physical_work::payload(py, &value)
+    }
+
     /// Cold-path reset/derived-account observability for reusable reactive
     /// sessions. This does not materialize a result or execute accounting.
     fn session_diagnostics(&self, py: Python<'_>) -> PyResult<Py<PyDict>> {
@@ -9993,6 +10020,7 @@ fn _quantbt_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_class::<financial_output::FinancialReplayOutputCore>()?;
     module.add_class::<financial_work::FinancialActualWorkCore>()?;
     execution_work_capture::register(module)?;
+    session_physical_work::register(module)?;
     target_wfo_work::register(module)?;
     module.add("FINANCIAL_ACTUAL_WORK_SCHEMA_VERSION", 1_u32)?;
     module.add_class::<financial_observations::FinancialObservationOutputCore>()?;

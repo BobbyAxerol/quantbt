@@ -19,6 +19,7 @@ impl FullSession {
         }
         self.ensure_no_bar_transaction()?;
         if self.execution_work.is_some()
+            || self.interactive_work.is_some()
             || self.last_bar.is_some()
             || self.terminal_capture.is_some()
             || self.liquidated
@@ -66,6 +67,11 @@ impl FullSession {
     }
 
     pub(super) fn ensure_execution_work_run_ready(&self) -> Result<(), String> {
+        if self.interactive_work.is_some() {
+            return Err(
+                "interactive physical work cannot observe typed metric output loops".to_owned(),
+            );
+        }
         if self.execution_work.is_some()
             && (self.last_bar.is_some() || self.execution_work_step_active)
         {
@@ -88,6 +94,7 @@ impl FullSession {
     }
 
     pub(super) fn record_execution_work_command(&mut self) {
+        self.interactive_work_command();
         if self.execution_work_step_active {
             if let Some(probe) = self.execution_work.as_mut() {
                 probe.record_commands(1);
@@ -96,6 +103,7 @@ impl FullSession {
     }
 
     pub(super) fn record_execution_work_fills(&mut self, count: u64) {
+        self.interactive_work_fills(count);
         if self.execution_work_step_active {
             if let Some(probe) = self.execution_work.as_mut() {
                 probe.record_fills(count);

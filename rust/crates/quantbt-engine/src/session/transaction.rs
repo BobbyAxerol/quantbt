@@ -120,6 +120,7 @@ impl FullSession {
             bar,
             checkpoint: MutableBarCheckpoint::capture(self),
         }));
+        self.begin_interactive_work_transaction();
         Ok(())
     }
 
@@ -135,6 +136,7 @@ impl FullSession {
             .ok_or_else(|| "no active bar transaction to retry".to_owned())?;
         transaction.checkpoint.restore(self);
         self.bar_transaction = Some(transaction);
+        self.discard_interactive_work_transaction(true);
         Ok(())
     }
 
@@ -149,8 +151,10 @@ impl FullSession {
         if self.last_bar != Some(transaction.bar) {
             return Err("bar transaction must be stepped before commit".to_owned());
         }
-        self.runtime.commit(transaction.bar);
+        let bar = transaction.bar;
+        self.runtime.commit(bar);
         self.bar_transaction = None;
+        self.commit_interactive_work_transaction(bar);
         self.runtime
             .ensure_ready()
             .map_err(|error| error.to_string())?;
@@ -163,6 +167,7 @@ impl FullSession {
             .take()
             .ok_or_else(|| "no active bar transaction to abort".to_owned())?;
         transaction.checkpoint.restore(self);
+        self.discard_interactive_work_transaction(false);
         Ok(())
     }
 
