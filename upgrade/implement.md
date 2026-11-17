@@ -49965,6 +49965,35 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Post-decision observer/account custody /2026-11-17UTC:**
+[report](../docs/upgrades/q121-16/CARRY_POSTDECISION_PROGRESS_REPORT.md),
+[index](../docs/upgrades/q121-16/carry_postdecision_progress_result.json).
+Under existing immutable handoff/existing financial scorer/domain/evaluator/
+observer,16original panel reset accounts plus one selected final-origin
+continuous account actually completed;0newoptimizer/fit. Cold17complete native/
+history/score/MET/work certificates/readbackPASS:17VALID/30daily samples each,
+17distinct native owners,48fill events (not campaigns/independent samples).
+Saved new16-outcome revision strictdigest/primaryrole joinsPASS; available
+2024-05-01T00:00:54.229851694Z, not backdated. Complete new MetricObservation
+witness/import rights remainOPEN before typed28fold reporting. Four full28-policy
+score/audit accounts NOT_RUN. Financial receiptFAIL after17because ordinary-fill
+oracle expected reports absent in score retention; native accounts not flat.
+Independent ordinary-fill oracle remains required on full audit accounts.
+Failure-work sink keyword TypeErrorretained; old global Pythonwork graph not
+certified. WT d5524e7/f7be248/6e250d3 current38source tests/architecture scopePASS:
+explicit exact-profiler chaining retainszero-account+no-fit guards; unavailable
+score oracle is notPASS; bounded failure sink/guard custody fixed for future.
+Aprilnative33/0.1 vsmeta60/0.0 sameforwardscore21.236982319/NAV20,015.96871813;
+canonicalR+0.504578947,Q0,IScontribution+0.504578947. This single30day ratio/two
+fills is not robust-edge evidence; no newCI/retune/default/method change.
+Financial80.952s/356,691,968BownedRSS;cold3.895s/84,385,792BHWM,0newfinance.
+Host149PIDs/29,801protected/all7977pins;4staging files/11scratch dirs cleaned,
+free+12,132,352B,retained8,105,984B/32MiB,scratch0. Next separate4-window
+completion with source/output/fresh-stage gates, reuse17+revision; then complete
+metric rights/typed28fold report and preserve missingPythonwork disposition.
+Mode1/other owners/reset/cancel/soak/16.8remain mandatory; noCI/release or scope
+reduction, no successfulfinance/optimizer rerun, all FAILs/debits retained.
+
 **Final-origin selected-boundary recovery /2026-11-17UTC:**
 [report](../docs/upgrades/q121-16/CARRY_SELECTED_DECISION_RECOVERY_REPORT.md),
 [index](../docs/upgrades/q121-16/carry_selected_decision_recovery_result.json).

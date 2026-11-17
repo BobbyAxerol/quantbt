@@ -20,7 +20,22 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
-**Current snapshot, 17 November 2026, selected-boundary recovery:**
+**Current snapshot, 17 November 2026, post-decision observer custody:**
+[observer/account progress](CARRY_POSTDECISION_PROGRESS_REPORT.md) now retains16
+original panel accounts plus one final-origin continuous account; independent
+cold17native/history/score/work readbackPASS (17VALID/30daily samples,17distinct
+native owners,48executed fills). New revision/digest/primary role joinsPASS;
+complete observation witness/import rights stillOPEN. No newoptimizer/fit.
+Financial wrapper remainsFAIL: ordinary-fill oracle was wrongly applied to
+score-retention output; separate failure-work sink mismatch leaves Python
+work graph uncertified. Current38source tests fix these scopes/guard composition,
+not rewrite old failures. Four full28-policy score/audit accounts NOT_RUN.
+April native/meta forward scores equal: Q0,R+0.504578947entirelylowerIS, not a
+forward gain or robust-edge proof. Host149PIDs/29,801protected/all7977pins;
+4staging files/11dirs cleaned,free+12,132,352B,scratch0,retained8,105,984B/32MiB.
+Typed28fold report, Mode1/other owners/soak/16.8remain open. No CI/release.
+
+Previous selected-boundary recovery checkpoint:
 [final-origin search and decision recovery](CARRY_SELECTED_DECISION_RECOVERY_REPORT.md)
 now proves128/128terminal attempts (85COMPLETE/43duplicate PRUNED),85actual IS
 accounts and one observed fit/selection. Study stopped before observer because
