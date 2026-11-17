@@ -4,6 +4,21 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "numba_portfolio_runtime": {
+      "as_of": "2026-11-17",
+      "report": "docs/upgrades/q121-16/NUMBA_PORTFOLIO_RUNTIME_REPORT.md",
+      "index": "docs/upgrades/q121-16/numba_portfolio_runtime_result.json",
+      "status": "PASS_92_COMPILED_PUBLIC_PORTFOLIO_CONTROLS_NOT_FULL_PHASE",
+      "raw_compiled_invocations": 72,
+      "public_invocations": 20,
+      "pure_tests_final_pass": 101,
+      "original_failed_commands_preserved": 2,
+      "public_packets_cold_reconstructed": 1,
+      "financial_reruns": 0,
+      "full_wfo_soak_performance_qualified": false,
+      "whole_phase_qualified": false,
+      "ci_release": false
+    },
     "numba_portfolio_source": {
       "as_of": "2026-11-17",
       "report": "docs/upgrades/q121-16/NUMBA_PORTFOLIO_WORK_SOURCE_REPORT.md",

@@ -50160,6 +50160,36 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Compiled portfolio controls result /2026-11-17UTC:**
+[report](../docs/upgrades/q121-16/NUMBA_PORTFOLIO_RUNTIME_REPORT.md),
+[index](../docs/upgrades/q121-16/numba_portfolio_runtime_result.json),
+[legacyfixture/coldsuccessor](../docs/upgrades/q121-16/NUMBA_PORTFOLIO_LEGACY_FIXTURE_SUCCESSOR.md).
+72compiledrawpreimage/off/on+20publicinvocationsPASS:full8/9tuples/outputbuffers,
+literalfinance/work,perownerrows andfullpublicpackethash/parity.101finalpure/
+architecturePASS;945unchangedproduction-source testspriorauthority/notrerun.
+OriginalpublicencoderFAIL/coldreconstruction andlegacyfixtureFAIL/rejection
+retained;distinctexplicitalloc100activepairaddstwoinvocations,max92,zeroaccount
+rerun.34capture-onstarts/openings/114steps/104evaluations/56submittedlegchanges/
+43committedexecutions/6liquidations/6tails;58otherownersunmeasured,nofakezero.
+Independentreviewcounter/publicpacketgapsfixedwithnegativesbeforelast3accounts.
+161.386924868sguarded/12.892483131scleanup,peakRSS368,640,000B/scratch7,303,168B.
+Host167PIDs/52,252protected/oneplantransition;46files/fiveinternallinksremoved,
+scratch0,free+7,380,992B,retained14,336,000Bbeforepublication/64MiB. No production/
+native/build/optimizerchange;allFAILs/artifacts/source/data/env/cachekept. FullWFO/
+scoring/remainingowners/cancel/reset/plateausoak/matchedperformance/currentcore/
+16.8remainmandatory;16.7OPEN,noCI/release/scope reduction.
+
+**Compiled portfolio control admission /2026-11-17UTC:** under the
+[fixed runtime roster](../docs/upgrades/q121-16/NUMBA_PORTFOLIO_RUNTIME_ADMISSION.md),
+12literal fixtures peroriginalkernel xpreimage/off/on =72financial calls plus
+18native/legacy public retention controls; maximum90,no optimizer/native/build.
+Full8/9tuple+outputbuffer bit parity, Decimal/literalmoney+work oracles and
+complete publicoutput beforeassertions. Purecodec/source/architecture/startup
+beforefinance; onefinancialworker/numericthread/2GiBRSS/128MiBscratch+64MiBretained/
+5GiBplusforecast,1,800commandseconds/120scall/fresh22:00UTChardstop. Distinct
+fixed/equity untradable/sizing behavior retained, no impossible parity forced.
+AllFAILs/debits retained, no blindretry or oldstudyreplay. Full16.7/16.8remain.
+
 **Numba portfolio source result /2026-11-17UTC:**
 [report](../docs/upgrades/q121-16/NUMBA_PORTFOLIO_WORK_SOURCE_REPORT.md),
 [index](../docs/upgrades/q121-16/numba_portfolio_work_source_result.json).

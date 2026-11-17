@@ -20,6 +20,21 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Latest Numba portfolio compiled/public controls,17November2026UTC:**
+[report](NUMBA_PORTFOLIO_RUNTIME_REPORT.md),
+[index](numba_portfolio_runtime_result.json).72rawpreimage/off/on+20public
+invocations nowqualified: full8/9tuple/sideeffect bits, literalmoney/work and
+complete publicoff/on packetparity.101finalpure/architecturePASS;945unchanged
+production source nodes are priorauthority, not rerun.34capturedstarts/openings,
+114steps/104evaluations/56submittedlegchanges/43committedexecutions/6liquidations/
+6tailsteps;58off/preimageownersremainunmeasured. Two originalharnessFAILs kept:
+one publicreportcold-reconstructedfromsavedfinance, legacydefaultrejection
+coldqualifiedplusdistinctactivealloc100pair; nofinancialrerun. Host167PIDs/
+52,252protectedfiles/oneplantransition;46files/fiveinternallinksremoved,scratch0,
+free+7,380,992B,retained14,336,000Bbeforepublication. No production/native/build/
+optimizer change or speedupclaim. FullWFO/scoring/remainingowners/soak/performance/
+currentcoreartifact/16.8remainOPEN; noCI/release.
+
 **Latest Numba portfolio source,17November2026UTC:**
 [report](NUMBA_PORTFOLIO_WORK_SOURCE_REPORT.md),
 [index](numba_portfolio_work_source_result.json). Optional128-byte owner in both

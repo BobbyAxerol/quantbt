@@ -1,5 +1,13 @@
 # Build And Test Cleanup
 
+Latest Q121-16.7 [portfolio runtime](upgrades/q121-16/NUMBA_PORTFOLIO_RUNTIME_REPORT.md):
+72compiledraw+20publicinvocations/101finalpure/architecture/coldPASS;twoFAILs
+retained,onecoldreconstructedreport,noaccountreplay. Host167PIDs/52,252protected/
+oneplantransition;46inactivefiles/fiveinternallinksremovedwithoutfollowing,
+scratch0,free+7,380,992B/final5,739,634,688B/5,885,508inodes,retained14,336,000B
+beforepublication/64MiB. Exactsource/artifacts/fullpackets/FAILs/data/alphas/env/
+offlinecachekept;fullWFO/remainingowners/soak/performance/currentcore/16.8OPEN.
+
 Latest Q121-16.7 [Numba portfolio source](upgrades/q121-16/NUMBA_PORTFOLIO_WORK_SOURCE_REPORT.md):
 945current source/cold nodes/architecturePASS;initialmatcherFAIL/21historicalPASS
 retained,independentvalidatorfindingclosed.0finance/JIT/native/build. Host172PIDs/
