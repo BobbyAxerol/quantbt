@@ -49963,6 +49963,36 @@ No native/account/build/16.7/CI/release; whole16.6stillopen. Any gate-scope
 change must be prospective and owner-approved, never a readiness-flag rewrite.
 
 <a id="q121-16-7"></a>
+**Current public-WFO work result / 2026-11-17UTC:**
+[report](../docs/upgrades/q121-16/CURRENT_PUBLIC_WFO_WORK_REPORT.md),
+[index](../docs/upgrades/q121-16/current_public_wfo_work_result.json).
+One original globalMode1/16attempt current796637c2native control; complete
+independent source/typed native/census/input/public-prefix closurePASS.
+Measured61starts/61received inputs/61FFI,64strategy dispatches,23,076entered/
+completed opening-inclusive steps including61opening baselines,1,543commands/
+fills; callbacksNOT_APPLICABLE/null. Source roles44IS/16counterfactual/one
+deployment, not inferred from output counts. All61native/60scalar values
+bit-match retained originals;15public financial fields/14canonical lineage
+coordinates/full input hashes match current capture-off fixture. No old account
+replay or financial retry; source/Rust/build0.113synthetic source checks plus
+architecture/exact zero-account startupPASS; explicit root bindings preserve
+original classes/functions. Host155PIDs/48,784protected/all7,977original pins
+resolved;1,009inactive files/11internal links removed without following,
+scratch0, observedfree+15,384,576B/final8,111,079,424B, retained14,450,688B/
+96MiB. Charged311.517106s incl120splanning/60scloseout, within900s/same
+13:35:10UTCstop. Planning native000lookup FAIL retained; no real finance gate
+failed. Only this Mode1current work join is closed: other modes/financial
+providers/mixed routes, capture-off/legacy counters, latency disposition,
+otherowners/midcancel/reset/plateausoak and16.8remain. NoCI/release/phasePASS.
+
+**Current public-WFO work admission / 2026-11-17UTC:** under the
+[new bounded registration](../docs/upgrades/q121-16/CURRENT_PUBLIC_WFO_WORK_ADMISSION.md),
+qualify explicit core/helper/factory/native roots, then at most one unchanged
+Mode1public capture control with current796637c2native. Reuse existing custody/
+roster/census and prior financial outputs; no old account/study replay or new
+latency sample. Source/zero-account gates precede finance; all owners/other modes/
+mixed routes/reset/cancel/soak/16.8remain mandatory. No production/build/CI/release.
+
 **Current Mode1 matched result / 2026-11-17UTC:**
 [report](../docs/upgrades/q121-16/MODE1_CURRENT_MATCHED_REPORT.md),
 [index](../docs/upgrades/q121-16/mode1_current_matched_result.json).

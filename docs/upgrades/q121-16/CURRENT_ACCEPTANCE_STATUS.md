@@ -20,6 +20,29 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Latest current-native public-WFO work closure, 17 November 2026 UTC:**
+[report](CURRENT_PUBLIC_WFO_WORK_REPORT.md),
+[index](current_public_wfo_work_result.json). One unchanged globalMode1 control,
+16attempts/sevenCOMPLETE/nine duplicatePRUNED, current native796637c2...;
+independently matched source roster44IS/16counterfactual/one deployment.
+Actual61account starts/61received inputs/61executionFFI,64strategy dispatches,
+23,076entered/completed opening-inclusive steps/61opening observations,
+1,543submitted commands/committed fills; callbacksnull/NOT_APPLICABLE, not0.
+Complete current-ledger/census/owner/input/public-prefix cold closurePASS;
+all61native/60full scalar outputs bit-match retained qualified originals,
+15public financial fields/14canonical lineage coordinates/complete inputs
+match current capture-off evidence. No old account replay or financial retry.
+113synthetic source checks/architecture/zero-account startupPASS; explicit
+canonical-core/research-helper/original-factory/exact-native roots, no expired
+producer helper or import fallback. Host155PIDs/48,784protected/all7,977original
+pins resolved(7,969live/eight exact preimages);1,009inactive files/11internal
+synthetic links removed without following, scratch0. Observedfree+15,384,576B,
+final8,111,079,424B, retained14,450,688B/96MiB at receipt. Source/Rust/build0;
+one nonfinancial planning-path FAIL kept. This closes complete current-artifact
+work for this Mode1control, not all modes/financial-provider/mixed routes,
+capture-off/B0/ENTRY counters or latency gates. Otherowners/midcancel/reset/
+plateausoak and16.8remainOPEN; noCI/release or scope reduction.
+
 **Latest Mode1 matched output/timing, 17 November 2026 UTC:**
 [report](MODE1_CURRENT_MATCHED_REPORT.md),
 [index](mode1_current_matched_result.json). All84original calls complete,
