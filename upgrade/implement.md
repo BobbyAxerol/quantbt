@@ -49965,6 +49965,27 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Complete original fold MET /2026-11-17UTC:**
+[report](../docs/upgrades/q121-16/CARRY_TYPED28_MET_COMPLETE_REPORT.md),
+[index](../docs/upgrades/q121-16/carry_typed28_met_complete_result.json).
+All28independent native/applied forward folds now carry exact return/dailyDD/
+executed-fill supplements. First27:54occurrences from29whole-qualified original
+accounts;415,952encoded/3,504,811raw supplement bytes plus73,740certificate bytes,
+0native-body/account/optimizer/fit reruns. Existing typed reducer/report reader
+PASS, with all observations/decisions/RQ/accounts unchanged. Newreturn insight:
+improves1/worsens1/ties26; August+0.77768329bps versus September-0.75250935bps,
+mean paired gainonly0.00089907bps/fold. Positive/negative/flat native20/6/2 versus
+applied20/7/1; no broad noharm/forward superiority from decay reduction.
+Original Carry registered noCI; uncertainty NOT_SUPPLIED, not RSI protocol reuse.
+WT6eaa30a:8retainedMET+21unprofiled-call source tests/both architecturePASS;
+unprofiled helper is not runtime/work/performance qualification. Two fixture
+FAILs/custody importFAIL and delegated20MiBsource-read cap overrun retained,
+not converted to resourcePASS. Host146PIDs/30,520protected/all7977pins,0deletions/
+scratch,retained2,441,216B/32MiB/free8,568,209,408B. Accounting/Ridge/sampler/
+defaults unchanged. States/exposure/fee-funding/campaigns unavailable; Mode1/
+source integration/owners/reset/cancel/soak/affected routes/16.8remainOPEN.
+NoCI/release/scope reduction or fabricated originalpublicWFOreturn.
+
 **Actual typed28-fold report /2026-11-17UTC:**
 [report](../docs/upgrades/q121-16/CARRY_TYPED28_REPORT.md),
 [index](../docs/upgrades/q121-16/carry_typed28_report_result.json).

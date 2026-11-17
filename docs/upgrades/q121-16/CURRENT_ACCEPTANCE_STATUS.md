@@ -20,7 +20,26 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
-**Current snapshot, 17 November 2026, typed28-fold report:**
+**Current snapshot, 17 November 2026, complete retained fold MET:**
+[report](CARRY_TYPED28_MET_COMPLETE_REPORT.md),
+[index](carry_typed28_met_complete_result.json). All28native/applied independent
+forward folds now have exact net return/daily-grid DD/executed-fill supplements.
+First27:54occurrences/29previously whole-qualified accounts;415,952encoded/
+3,504,811raw supplement bytes,0native-body/account/search/fit reruns. Typed
+canonical report/round-tripPASS; all original choices/observations/RQ/accounts
+unchanged. Return improves1/worsens1/ties26: August gain0.77768329bps nearly
+offset by September loss0.75250935bps; mean paired gain0.00089907bps/fold.
+Positive/negative/flat returns native20/6/2 versus applied20/7/1. Sparse economic
+differences do not establish broad forward superiority despite decay gains.
+Original Carry had no registered CI: NOT_SUPPLIED, not a transferred RSI CI.
+29new source tests/both architecture gatesPASS; WT6eaa30a unprofiled-call helper
+is not an actual benchmark. Host146PIDs/30,520protected/all7977pins,0deletions/
+scratch,retained2,441,216B/32MiB. Source-audit read-cap overrun and fixture/import
+FAILs retained, not resourcePASS. States/exposure/fee-funding/campaigns remain
+unavailable; Mode1/integration/owners/reset/cancel/soak/affected routes/16.8OPEN.
+NoCI/release/scope reduction/originalpublicWFOreturn claim.
+
+Previous typed28-fold checkpoint before first27MET supplementation:
 [typed report](CARRY_TYPED28_REPORT.md), [index](carry_typed28_report_result.json).
 All28actual revisions/decisions now reduce through canonical reporting;
 2,528observation occurrences/2,216independent refs,2,403VALID/125NO_VARIANCE.
