@@ -20,6 +20,24 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Latest Mode1 original-owner worker qualification, 17 November 2026 UTC:**
+[report](MODE1_UNPROFILED_WORKER_QUALIFICATION_REPORT.md),
+[index](mode1_unprofiled_worker_qualification_result.json). WTf2636b3 qualifies
+43current call/input/prefix/worker nodes plus22controller/cold nodes; independent
+review/architecture/zero-account actual factory/full actual worker/coldPASS.
+Exactly one16-attempt control:7unique/9duplicatePRUNED,61actual account starts/
+61FFI/64strategy dispatches/23,076opening-inclusive target steps/1,543fills and
+commands; callbacksnull/N/A. All61native and60scalar outputs bit-match the
+prior retained control; all20trial/4candidate rows/15columns, entry config and
+8,822,133input bytes match, no columns excluded. Immediate/final public headers
+match; whole old/new graph hash equality and new independent financial oracle
+not claimed. No financial retry/method/default change. One-call audit interval
+is NOT matched latency: old1.106559p50finding remainsOPEN. Two cold reader/AS
+failures and first cleanup aggregate-resourceFAIL retained, not rewrittenPASS.
+Current host147PIDs/31,514protected/all7977pins, scratch0, four prior stage/cache
+files removed, no historical free-delta claim. Canonical integration, matched
+campaign, otherowners/reset/cancel/Numba/soak and16.8remainOPEN; noCI/release.
+
 **Current snapshot, 17 November 2026, complete retained fold MET:**
 [report](CARRY_TYPED28_MET_COMPLETE_REPORT.md),
 [index](carry_typed28_met_complete_result.json). All28native/applied independent

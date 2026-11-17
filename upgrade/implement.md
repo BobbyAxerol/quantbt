@@ -49965,6 +49965,25 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Original-owner full worker qualification /2026-11-17UTC:**
+[report](../docs/upgrades/q121-16/MODE1_UNPROFILED_WORKER_QUALIFICATION_REPORT.md),
+[index](../docs/upgrades/q121-16/mode1_unprofiled_worker_qualification_result.json).
+WTf2636b3:43current worker/helpers+22harness authored nodes, independentreview,
+botharchitecture/actualzero-account factory/fulloriginalworker/coldPASS. One
+frozen16-attempt globalMode1control only:7unique/9duplicatePRUNED;61actual starts/
+61FFI/64strategy dispatches/23,076opening-inclusive target steps/1,543fills and
+commands, callbacksnull/N/A. Immediate public prefix/final graph header equality
+and original input integrityPASS. All61native/60scalar financial values bit-match
+previous retained control;20trial/4candidate rows/all15columns and entryconfig/
+8,822,133input bytes match, no exclusions. No optimizer/account retry or new
+financial oracle. Audited1.979154554scall interval NOT a matched latency sample;
+old1.106559p50finding unchanged. Cold entry-codecFAIL, redundant JSON ASFAIL and
+first cleanup resourceFAIL retained; current cold custodyPASS does not rewrite
+historical resourcepeak/free delta. Host147PIDs/31,514protected/all7977pins,
+scratch0, four admitted stage/cache files previously removed,0newdeletions.
+Canonical source/artifact integration, matchedcampaign, otherowners/Numba/
+reset/cancel/soak and16.8remainOPEN. No method/default/CI/release/scope change.
+
 **Unprofiled Mode1input preparation /2026-11-17UTC:**
 [report](../docs/upgrades/q121-16/MODE1_UNPROFILED_PREPARATION_REPORT.md),
 [index](../docs/upgrades/q121-16/mode1_unprofiled_preparation_result.json).

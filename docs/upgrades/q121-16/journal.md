@@ -1,5 +1,26 @@
 # Q121-16 Journal
 
+## 2026-11-17 - Complete Original-Owner Unprofiled Mode1 Worker
+
+[Report](MODE1_UNPROFILED_WORKER_QUALIFICATION_REPORT.md)/
+[index](mode1_unprofiled_worker_qualification_result.json): WTf2636b3,
+43current worker/helper nodes plus22harness nodes; independent review and
+architecturePASS. Zero-account exact-wheel/factory preflight followed by one
+frozen16-attempt control, no financial retry:61actual starts/FFI,64strategy
+dispatches,23,076opening-inclusive steps,1,543commands/fills,callbacksnull/N/A.
+Complete immediate prefix/final graph/input/work archive and cold consumerPASS.
+All61native/60scalar values bit-match previous retained control;20trial rows/
+4candidate rows/all15columns, exact entry and8,822,133input bytes match.
+
+No matched samples or speedup claim from1.979154554s audited call interval.
+Old p50regression1.106559, baseline work gaps, canonical integration, other
+owners/Numba/reset/cancel/soak and16.8remainOPEN. Main commands103.391571s;
+all extra cold/recovery/cleanup costs retained. Entry-codec/AS coldFAILs and
+cleanup aggregate-resourceFAIL kept; current cold host147PIDs/31,514protected/
+all7977pinsPASS, scratch0/four prior stage-cache files removed,0newdeletions.
+Historical cleanup peak/free delta unavailable, not reconstructed. No finance
+replay in recovery, new method/default/accounting/CI/release or scope reduction.
+
 ## 2026-11-15 - Four Reference-Writer Role Controls
 
 [Report](CARRY_ROLE_REPORT.md)/[index](carry_role_result.json):727fresh source
