@@ -49965,6 +49965,34 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Final-origin source and original schedule /2026-11-17UTC:**
+[report](../docs/upgrades/q121-16/CARRY_FINAL_ORIGIN_SOURCE_REPORT.md),
+[index](../docs/upgrades/q121-16/carry_final_origin_source_result.json),
+[gated next execution](../docs/upgrades/q121-16/CARRY_FINAL_ORIGIN_EXECUTION_ADMISSION.md).
+WT82d1d21/5193a5e;50current source tests/336subtests/architecturePASS. Full28-fold
+calendar/method fingerprint restricts to actual originalfold27; base731 and
+derived27000812/128attempts/legacyTPE/medoid/RidgeV1 unchanged. Typed cross-artifact
+census separates3456inherited/128future/112abandoned/pending112UNKNOWN, not
+completed replacement. All27applied/native choices join complete original
+revision/task/panel/decision/candidate/returned-native/snapshot/clock data and13
+verified modelIDs. Lossless handoff2,061,821rawB/274,022gzipB/full readbackPASS.
+Metadata account-set audit finds28extra old prefix outputs (27monthly-forward/
+oneIS) beyond2427primary history-account witnesses; requires cold body/work
+readback, no newaccount. Fullprefix2455declared outputs;80abandoned complete
+declarations andpending2535UNKNOWN remain separate, no originalCOMMIT invented.
+Retained original ready median763.265s/p95883.984s/max916.482s, observermax11.826s;
+forecast inputs only, not a new benchmark/ETA. No originalpayload decode/newfit/
+search/native/account. Cumulative ownmetadata49,466,139B/48MiB. Host151PIDs/
+23,343protected/all7977pinsPASS; scratch/deletions/free delta0,retained2,473,984B/
+16MiB,free8,831,741,952B/inodes5,930,736. Source hardstop03:10:40UTC unchanged.
+Next gated bundle: cold28+actual coordinator/context/family/output qualification,
+fresh exact1913wheel zero-account proof, then only newfold27 and4full selected
+accounts; <=151newfinancial windows/128attempts/oneRidge fit, no old27optimizer
+rerun. Prospective90min/3600s runtime,1GiBretained/512MiBscratch+64MiBexit and
+5GiBreserve require fresh forecast/entry after source gates; NOT_LAUNCHED.
+Carry remains27/28/originalFAIL, exact continuation false. Mode1/owners/soak/
+16.8/portability and CI/release gates remain; no scope reduction/promotion.
+
 **Original history/model restoration /2026-11-17UTC:**
 [report](../docs/upgrades/q121-16/CARRY_HISTORY_MODEL_RESTORATION_REPORT.md),
 [index](../docs/upgrades/q121-16/carry_history_model_restoration_result.json),

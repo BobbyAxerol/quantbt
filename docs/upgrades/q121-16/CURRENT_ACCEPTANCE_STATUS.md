@@ -21,6 +21,21 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 ## Q121-16.7 Current Source Progress
 
 **Current snapshot, 17 November 2026:**
+[final-origin source/schedule qualification](CARRY_FINAL_ORIGIN_SOURCE_REPORT.md)
+now has50current tests/336subtests, unchanged architecture and complete lossless
+handoff/readback for all27old applied/native choices. Real decision bundles,
+candidate params, native selections, snapshots/clocks and all13model references
+join correctly. No fit/account/search/native execution. Exact account-set audit
+finds28additional old prefix outputs (27monthly-forward/oneIS) outside the2,427
+primary history-witness accounts; their cold body/work readback is still required.
+These are not28new runs. The80abandoned outputs/pending2535UNKNOWN stay separate.
+Host151PIDs/23,343protected/all7,977pins,scratch0;retained2,473,984B/16MiB.
+Carry still27/28/originalFAIL; [next admission](CARRY_FINAL_ORIGIN_EXECUTION_ADMISSION.md)
+requires cold28/coordinator/exact-wheel/output gates before128new attempts,
+<=151financial windows and four full continuous selected accounts. Not launched.
+Mode1/owners/soak/16.8/test portability remain open.
+
+Previous history-restoration checkpoint:
 [original history/model restoration](CARRY_HISTORY_MODEL_RESTORATION_REPORT.md)
 now restores all27original revisions and13full model bundles with exact IDs,
 247revision references/2,381fit-row joins and explicit historical/research-only
