@@ -49965,6 +49965,28 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Actual typed28-fold report /2026-11-17UTC:**
+[report](../docs/upgrades/q121-16/CARRY_TYPED28_REPORT.md),
+[index](../docs/upgrades/q121-16/carry_typed28_report_result.json).
+Canonical ResearchDecisionReport now reduces all28actual reviewed revisions/
+decisions;2,528observation occurrences/2,216refs,2,403VALID/125NO_VARIANCE.
+New101whole observations/91distinctrefs qualify from independent complete
+certificates/original supplements/signatures;0native-body/account/search/fit
+reruns. Strict new historical revision rights andApril1future exclusionPASS;
+not live authority or originalpublicWFOreturn. 79current source nodes plus
+actual typedreport/whole reader round-tripPASS.14model-ready/changed folds,
+13pairedR/Q: Rpositive12/negative1, Qpositive1/zero12; mostRislowerIS. August2023
+alone haspositiveQ; SeptembernativeNO_VARIANCE/activity0 versus appliedSharpe
+-1.74351605/activity6 is notnumericQ, so pairednoharm is notwholepolicynoharm.
+Fullcalendar appliedpositiveSharpe20/27 versusnative20/26, both20on sharedmask.
+Four continuous accounts remainseparate; report usesinclusiveclosingNAV+1ns
+only ashalf-open reportingcoordinate, nofinancialclock/horizon extension.
+All source/forecast/instrumentation/refcount/metadataFAILs retained/reconciled;
+rawoutputs/source accounting/defaults unchanged. Host146PIDs/30,430protected/
+all7977pins;0deletions/scratch, retained4,026,368B. Uncertainty/first27forward
+net-return supplements/states/oldPythonwork gap, Mode1/otherowners/reset/cancel/
+soak/affected-route audit and16.8remainOPEN. NoCI/release/scope reduction.
+
 **Four continuous accounts qualified /2026-11-17UTC:**
 [report](../docs/upgrades/q121-16/CARRY_FOUR_CONTINUOUS_ACCOUNT_REPORT.md),
 [index](../docs/upgrades/q121-16/carry_four_continuous_account_result.json).

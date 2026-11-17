@@ -20,7 +20,25 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
-**Current snapshot, 17 November 2026, four continuous accounts:**
+**Current snapshot, 17 November 2026, typed28-fold report:**
+[typed report](CARRY_TYPED28_REPORT.md), [index](carry_typed28_report_result.json).
+All28actual revisions/decisions now reduce through canonical reporting;
+2,528observation occurrences/2,216independent refs,2,403VALID/125NO_VARIANCE.
+The new101whole observations/91refs qualify without native-body/account/fit/
+search reruns. New revision reviewed only for historical research and excluded
+atApril1cutoff. Whole actual report/readback/79source nodesPASS. Of14model-ready
+changed folds,13have pairedR/Q: Rpositive12/negative1; Qpositive1/zero12.
+Most decay gain is lowerIS; August2023alone supplies positiveQ. September2023
+nativeNO_VARIANCE/activity0 versus appliedSharpe-1.74351605/activity6 remains
+outside pairedQ, so zero negative pairedQ does not establish noharm. Fullcalendar
+positiveSharpe applied20/27/native20/26, both20on sharedmask. Full continuous
+accounts remain separately qualified as below; no concatenated equity.
+Host146PIDs/30,430protected/all7977pins,0deletions/scratch,retained4,026,368B.
+Uncertainty/first27fold net-return supplements/state labels/old globalPythonwork,
+Mode1/otherowners/reset/cancel/soak/affected routes and16.8remainopen. NoCI/release,
+general economic superiority, scope reduction or originalpublicWFOreturn claim.
+
+Previous four-continuous-account checkpoint:
 [four-account report](CARRY_FOUR_CONTINUOUS_ACCOUNT_REPORT.md) and
 [index](carry_four_continuous_account_result.json): all four previously
 unstarted28-policy score/audit accounts PASS with851daily observations each,
