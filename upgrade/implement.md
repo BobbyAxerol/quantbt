@@ -49963,6 +49963,35 @@ No native/account/build/16.7/CI/release; whole16.6stillopen. Any gate-scope
 change must be prospective and owner-approved, never a readiness-flag rewrite.
 
 <a id="q121-16-7"></a>
+**Current Mode1 matched result / 2026-11-17UTC:**
+[report](../docs/upgrades/q121-16/MODE1_CURRENT_MATCHED_REPORT.md),
+[index](../docs/upgrades/q121-16/mode1_current_matched_result.json).
+All84original calls complete;31saved calls reused after a between-call time
+guard,53remaining plus9separate conditioning calls;94total intents including
+one retained failed-harness warmup/1,504proposal slots,93qualified calls.
+All complete inputs/prefixes read back;15public financial fields and14canonical
+lineage coordinates agree,45independent cold field checks/29authored source
+checks/architecturePASS. Four FAILs retained; no financial failure retry or
+production/default change. Warm CURRENT/B0 p50/p95ratios0.914136/0.734603,
+CURRENT/ENTRY0.872848/0.795447; latency subgatesPASS but overallINCONCLUSIVE.
+Warm is segmented, pair7CURRENT/B0crosses process epochs; whole-work counters
+remainunavailable and old1.106559finding is not closed. Cold CURRENT median
+1.461476s versusB01.306596s is about11.85%slower, not hidden by warm gains.
+Host157PIDs/47,893protected,7,969original live+8exact archived pins;904registered
+inactive files removed/no links/scratch0, observedfree+28,925,952B/final
+8,140,947,456B, retained275,632,128B/384MiB at cleanup. All sealed current source/
+artifact/staged-member pre/post identities verified. Charged2,353.851872s
+including120sfinal closeout allowance, below3,000s/same12:49:09UTCstop. No build,
+network, research-study rerun, CI/release or phase promotion. Otherowners/full
+publicWFO/mixed-route joins, midcancel/plateausoak/strict Mode1 and16.8remain.
+
+**Current Mode1 matched admission / 2026-11-17UTC:** under the
+[fresh registration](../docs/upgrades/q121-16/MODE1_CURRENT_MATCHED_ADMISSION.md),
+prepare exact B0/ENTRY/current arms, preserve the original84-call schedule,
+complete input/output custody and locked statistics. Capture-off timing keeps
+missing legacy whole-work counters unavailable; no retrospective all-work PASS.
+No completed research study is rerun, no new build or remote/release authority.
+
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
 **Actual target-WFO FFI /2026-11-17UTC:**

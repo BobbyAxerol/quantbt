@@ -20,6 +20,31 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Latest Mode1 matched output/timing, 17 November 2026 UTC:**
+[report](MODE1_CURRENT_MATCHED_REPORT.md),
+[index](mode1_current_matched_result.json). All84original calls complete,
+31saved calls reused after the600s between-call stop;53remaining calls and
+nine separate restart-conditioning calls executed. Including one retained
+failed-harness warmup:94public-call intents/1,504proposal slots,93qualified
+calls; native account starts remainunknown. Complete before/after input/prefix
+readback,15public financial field hashes/14canonical lineage coordinates agree
+across all93;45independent cold field checks/29authored source checks/final
+architecturePASS. Four harness/budget/cold/index FAILs remain, no finance retry.
+Warm CURRENT/B0 p50ratio0.914136(CI0.880064--0.949242), p95ratio0.734603;
+CURRENT/ENTRY p50ratio0.872848, p95ratio0.795447. Both reducer latency subgates
+PASS, overallINCONCLUSIVE: missing whole-work authority and segmented warm
+scope, including pair7crossing process epochs for CURRENT/B0. No old1.106559
+finding closure or uninterrupted campaign claim. Fresh-process delegate medians
+B01.306596s/ENTRY1.598083s/CURRENT1.461476s: cold CURRENT is about11.85%slower
+thanB0. RSSincludes evidence lifetime; no aggregate peak trace/full dependency
+byte certificate. Host157PIDs/47,893protected,7,969live+8archived original pins;
+904registered staged/cache files removed/no links, scratch0, observedfree
++28,925,952B/final8,140,947,456B, retained275,632,128B/384MiB at cleanup. Full
+current-source/artifact pre/post verificationPASS. No src/Rust patch/build,
+research-study replay, CI/release or scope reduction. PublicWFO/mixed-route
+six-counter joins, otherowners/mid-execution cancel/plateausoak, strict Mode1
+disposition and16.8remainOPEN.
+
 **Latest actual target-WFO FFI, 17 November 2026 UTC:**
 [report](TARGET_WFO_FFI_CONTROL_REPORT.md),
 [index](target_wfo_ffi_control_result.json).18FFIattempts/15executing batches,
