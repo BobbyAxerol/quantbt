@@ -20,6 +20,27 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Latest exact native/public controls, 17 November 2026 UTC:**
+[report](REMAINING_NATIVE_OWNER_RUNTIME_REPORT.md),
+[index](remaining_native_owner_runtime_result.json). One current default native
+wheel `7c97b682...` now qualifies source `dc06389` for the generic/intrabar
+direct and prepared controls: 56 input slots / 36 execution crossings, zero
+financial retry. Full accounting/original-output parity, literal oracles,
+reset/rebind/stale-binding/frozen-output lifetime and independent cold audits
+PASS. Capture-on observes 28 native starts / 18 calls / 70 commands / 72 fills;
+28 capture-off slots keep work unavailable. Generic 100 metric steps and intrabar
+40 delayed metric steps have different units and are not summed. Twenty-two
+new pure tests/architecture PASS; 521 Python and 686 Rust source witnesses reused
+after dependency checks. Original disk-admission and pre-import config FAILs
+stay. Auxiliary plan metadata 4 versus numeric environment 1 is disclosed:
+historical thread activity unknown, no strict one-thread performance claim;
+a separate explicit all-1 constructor proves only its new zero-account scope.
+Host 185 PIDs / 50,860 protected files; 337 inactive files/no links removed,
+scratch zero, observed free +139,304,960 bytes, retained 5,853,184 bytes before
+report publication. Standalone reactive/transactional, other routed owners,
+full WFO joins, financial bar-controller, active cancel/reset/plateau soak,
+affected performance and 16.8 remain OPEN. No study/optimizer/CI/release.
+
 **Latest remaining native-owner source, 17 November2026UTC:**
 [report](REMAINING_NATIVE_OWNER_SOURCE_REPORT.md). FullSession typed static/
 dynamic and specialized intrabar observers, direct/prepared FFI and route/unit

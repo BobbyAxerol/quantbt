@@ -49963,6 +49963,39 @@ No native/account/build/16.7/CI/release; whole16.6stillopen. Any gate-scope
 change must be prospective and owner-approved, never a readiness-flag rewrite.
 
 <a id="q121-16-7"></a>
+**Remaining native-owner runtime result / 2026-11-17 UTC:**
+[report](../docs/upgrades/q121-16/REMAINING_NATIVE_OWNER_RUNTIME_REPORT.md),
+[index](../docs/upgrades/q121-16/remaining_native_owner_runtime_result.json).
+One default offline native wheel `7c97b682...` now matches source `dc06389`.
+All 56 financial input slots / 36 crossings PASS on first execution; 22 pure
+tests, exact route/origin/RECORD, original full-output accounting/parity, literal
+money oracles, reset/rebind/stale-binding/frozen lifetime, cold audits and final
+architecture PASS. Reused 521 Python / 686 Rust source witnesses retain their
+source-bound scope. Capture-on has 28 observed starts / 18 calls / 70 commands /
+72 fills; capture-off work stays unavailable. Generic 100 and intrabar 40 metric
+steps have distinct units, no combined scored-bar total. Original auxiliary
+thread-plan metadata 4 versus environment 1 remains disclosed: no historical
+thread measurement or strict one-thread performance qualification. A separate
+explicit all-1 constructor/close proof adds zero accounts. Initial disk admission
+and pre-import config failures remain; no financial/build retry or study replay.
+Host 185 PIDs / 50,860 protected files; 337 inactive files/no links removed,
+scratch zero, observed free +139,304,960 bytes, retained 5,853,184 bytes before
+publication. New wheel/full packets/source/preimages/FAILs/data/env/cache kept.
+Standalone reactive/transactional and other routed owners, full public WFO joins,
+financial bar-controller, active cancel/reset/plateau soak, affected performance
+and 16.8 remain mandatory; 16.7 OPEN. No speedup/whole-phase/CI/release claim.
+
+**Remaining native-owner runtime admission /2026-11-17UTC:** under the
+[exact-wheel/public-control contract](../docs/upgrades/q121-16/REMAINING_NATIVE_OWNER_RUNTIME_ADMISSION.md),
+freeze synthetic fixtures/oracles/output custody, then one default offline
+native build and at most56direct/prepared generic/intrabar accounts. Reuse
+521Python/686Rust source witnesses only after exact dependency checks; do not
+rerun completed studies or treat counter-off work as measured. Both prepared
+projections/reset/stale-binding/frozen-output and actual route-unit handshake
+are required. All other native/non-Rust/reactive/financial bar-controller/
+midcancel/plateausoak/performance/16.8 obligations remain; no wholephase or
+remote/release authority.
+
 **Remaining native-owner source result / 2026-11-17UTC:**
 [report](../docs/upgrades/q121-16/REMAINING_NATIVE_OWNER_SOURCE_REPORT.md).
 FullSession typed static/dynamic and intrabar actual-work owners plus existing

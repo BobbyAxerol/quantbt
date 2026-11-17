@@ -1,5 +1,16 @@
 # Build And Test Cleanup
 
+Latest Q121-16.7 [exact native/public controls](upgrades/q121-16/REMAINING_NATIVE_OWNER_RUNTIME_REPORT.md):
+one current native wheel, 56 input slots / 36 crossings, accounting/parity/cold/
+architecture PASS; zero financial retry. Host 185 PIDs / 50,860 protected files;
+337 inactive Cargo/staging/cache files removed, no links, scratch zero. Observed
+free +139,304,960 bytes; final free 6,523,936,768 bytes / 5,887,397 inodes;
+retained 5,853,184 bytes before report/preimage publication, ceiling 96 MiB.
+All wheels/source/full outputs/FAILs/data/env/offline cache kept. Native staging
+removed; future use needs fresh exact staging. Original auxiliary thread-plan
+limits remain disclosed, not a strict one-thread performance certificate.
+Remaining owners/soak/performance and 16.8 stay OPEN; no CI/release.
+
 Latest Q121-16.7[output preparation](upgrades/q121-16/CARRY_OUTPUT_PREPARATION_REQUALIFICATION_REPORT.md):
 143source nodes/architecture/actual114encoded-store+dependency proof/current
 receipt publisher+consumer/hostcleanupPASS,0newpreps/raw-request decodes/finance/
