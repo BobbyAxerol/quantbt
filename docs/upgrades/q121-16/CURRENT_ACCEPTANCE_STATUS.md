@@ -20,6 +20,19 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Latest Numba portfolio source,17November2026UTC:**
+[report](NUMBA_PORTFOLIO_WORK_SOURCE_REPORT.md),
+[index](numba_portfolio_work_source_result.json). Optional128-byte owner in both
+original portfolio kernels, additive shared capture through three native/legacy
+dispatch sites;8/9return tuples/all original financial/public AST unchanged.
+945current source/cold nodes/architecturePASS,0JIT/finance/native/build. Initial
+matcherFAIL and21historicalPASS retained; independent validator finding fixed
+and all945current nodes run. Host172PIDs/51,474protected/fivepreimages;
+35files/16internal links removed,scratch0,free+360,448B,retained4,718,592B before
+publication. Actual compiled/public finance remainsNOT_EXECUTED, affected core
+artifact/current-source proofs invalidated; unchanged Rust not rebuilt. FullWFO/
+scoring/remainingowners/soak/performance/16.8OPEN; no wholephase/CI/releaseclaim.
+
 **Latest actual reactive controls, 17November2026UTC:**
 [report](REACTIVE_ACTUAL_CONTROL_REPORT.md),
 [index](reactive_actual_control_result.json). R1audit/scalar,R2/R3/R3B and actual

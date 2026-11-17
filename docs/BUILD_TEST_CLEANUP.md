@@ -1,5 +1,13 @@
 # Build And Test Cleanup
 
+Latest Q121-16.7 [Numba portfolio source](upgrades/q121-16/NUMBA_PORTFOLIO_WORK_SOURCE_REPORT.md):
+945current source/cold nodes/architecturePASS;initialmatcherFAIL/21historicalPASS
+retained,independentvalidatorfindingclosed.0finance/JIT/native/build. Host172PIDs/
+51,474protectedfiles/fivepreimagetransitions;35syntheticfiles/16internallinks
+removedwithoutfollowing,scratch0,observedfree+360,448B/final5,785,853,952B/
+5,886,443inodes,retained4,718,592Bbeforepublication/64MiB. All source/artifacts/
+FAILs/data/alphas/env/cachekept;compiled/public/soak/performance/16.8OPEN.
+
 Latest Q121-16.7 [actual reactive controls](upgrades/q121-16/REACTIVE_ACTUAL_CONTROL_REPORT.md):
 17valid tinycontrols/18actualdispatches/20accountslots, fullraw off/on/Decimal/
 original-witness/processworkPASS;one harness-outputFAIL/replacement retained.

@@ -67,3 +67,30 @@ records remain. This contract does not change economics, objective, RNG,
 measurement, account continuation, output retention or a public endpoint.
 Actual producer implementation, lifecycle/cancel/reset/failed-output tests and
 prospective same-work timing require a separate approved scope.
+
+## Original Numba Portfolio Owner V1
+
+The [source-qualified portfolio extension](NUMBA_PORTFOLIO_WORK_SOURCE_REPORT.md)
+uses the existing source scope, not an endpoint/account engine:
+
+```python
+with capture_actual_work(run_id=run_id, producer_revision=source_sha256,
+                         lineage=True, numba_portfolio=True) as capture:
+    result = original_portfolio_call()
+snapshot = capture.numba_portfolio_snapshot()
+```
+
+The flag is additive/default-off. Frozen records bind original normalized
+arguments, output profile, clock/symbols and task/span IDs. Raw owner V1is16uint64
+words/128bytes; exact8/9financial return tuples stay unchanged. Opening-exclusive
+portfolio loop steps, rebalance evaluations, submitted leg changes, committed
+leg executions and liquidation transitions/tails have separate names/units.
+Reversal is one signed-delta execution; liquidation zeroing is not a fill.
+Unknown nonfinite submission count and saturated counters retain raw prefixes
+plus explicit unavailable bits. Missing owners stay unknown, never zero.
+
+`scored_bars` remains unavailable without a qualified reducer mapping; Numba
+kernel calls are not Rust FFI. Constructor work outside legacy run, outer
+facade adaptation and direct raw benchmark calls are not silently covered by
+the backend lifetime. Caller-declared source revision is not producer attestation.
+Source tests are not compiled/runtime/performance or whole-WFO certification.

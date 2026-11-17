@@ -4,6 +4,17 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "numba_portfolio_source": {
+      "as_of": "2026-11-17",
+      "report": "docs/upgrades/q121-16/NUMBA_PORTFOLIO_WORK_SOURCE_REPORT.md",
+      "index": "docs/upgrades/q121-16/numba_portfolio_work_source_result.json",
+      "status": "SOURCE_PASS_COMPILED_RUNTIME_OPEN",
+      "current_source_tests_pass": 945,
+      "actual_financial_jit_native_calls": 0,
+      "affected_portfolio_artifact_requalification_required": true,
+      "whole_phase_qualified": false,
+      "ci_release": false
+    },
     "reactive_actual_controls": {
       "as_of": "2026-11-17",
       "report": "docs/upgrades/q121-16/REACTIVE_ACTUAL_CONTROL_REPORT.md",

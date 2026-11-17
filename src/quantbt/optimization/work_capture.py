@@ -173,7 +173,7 @@ class CaptureSnapshot:
 
 class _Capture:
     def __init__(self, run_id: str, producer_revision: str, maximum_records: int, native_work_binding=None,
-                 lineage=False, legacy=False, numba_units=False):
+                 lineage=False, legacy=False, numba_units=False, numba_portfolio=False):
         self._run_id, self._revision = run_id, producer_revision
         self._maximum_records = maximum_records
         self._pid, self._thread = os.getpid(), threading.current_thread()
@@ -185,6 +185,7 @@ class _Capture:
         self._lineage = None
         self._legacy_work = None
         self._numba_units = None
+        self._numba_portfolio = None
         if lineage:
             from .work_lineage import WorkLineageCollector
             self._lineage = WorkLineageCollector(self)
@@ -197,6 +198,9 @@ class _Capture:
         if numba_units:
             from .numba_unit_capture import NumbaUnitCollector
             self._numba_units = NumbaUnitCollector(self)
+        if numba_portfolio:
+            from .numba_portfolio_capture import NumbaPortfolioCollector
+            self._numba_portfolio = NumbaPortfolioCollector(self)
 
     def _check(self) -> None:
         if os.getpid() != self._pid or threading.current_thread() is not self._thread:
@@ -238,8 +242,16 @@ class _Capture:
             original = error
             raise
         finally:
-            if self._numba_units is not None:
-                _finalize(self._numba_units.close, original)
+            close_error = original
+            try:
+                if self._numba_units is not None:
+                    _finalize(self._numba_units.close, original)
+            except BaseException as error:
+                close_error = error
+                raise
+            finally:
+                if self._numba_portfolio is not None:
+                    _finalize(self._numba_portfolio.close, close_error)
 
     def snapshot(self) -> CaptureSnapshot:
         self._check()
@@ -282,6 +294,11 @@ class _Capture:
         """Detached original Numba units prefix; no native/account inference."""
         self._check()
         return None if self._numba_units is None else self._numba_units.snapshot()
+
+    def numba_portfolio_snapshot(self):
+        """Detached portfolio owner facts; not a scored-bar or full-study ledger."""
+        self._check()
+        return None if self._numba_portfolio is None else self._numba_portfolio.snapshot()
 
     def numba_unit_ledger_snapshot(self):
         """Cold source/Numba reconciliation, not mixed-route qualification."""
@@ -363,7 +380,7 @@ def current_capture() -> _Capture | None:
 @contextmanager
 def capture_actual_work(*, run_id: str, producer_revision: str,
                         maximum_records: int = 100_000, native_work_binding=None, lineage=False, legacy=False,
-                        numba_units=False):
+                        numba_units=False, numba_portfolio=False):
     """Owner-local source scope; overflow raises before delegation, never truncates."""
     if current_capture() is not None:
         raise RuntimeError("nested actual-work captures are forbidden")
@@ -376,7 +393,10 @@ def capture_actual_work(*, run_id: str, producer_revision: str,
         raise TypeError("legacy requires an explicit boolean and enabled lineage")
     if type(numba_units) is not bool or numba_units and not lineage:
         raise TypeError("numba_units requires an explicit boolean and enabled lineage")
-    capture = _Capture(run_id, producer_revision, maximum_records, native_work_binding, lineage, legacy, numba_units)
+    if type(numba_portfolio) is not bool or numba_portfolio and not lineage:
+        raise TypeError("numba_portfolio requires an explicit boolean and enabled lineage")
+    capture = _Capture(run_id, producer_revision, maximum_records, native_work_binding, lineage, legacy,
+                       numba_units, numba_portfolio)
     token = _ACTIVE.set(capture)
     parent_token = _PARENT.set(None)
     original = None

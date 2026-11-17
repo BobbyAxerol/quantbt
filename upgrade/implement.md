@@ -50160,6 +50160,35 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Numba portfolio source result /2026-11-17UTC:**
+[report](../docs/upgrades/q121-16/NUMBA_PORTFOLIO_WORK_SOURCE_REPORT.md),
+[index](../docs/upgrades/q121-16/numba_portfolio_work_source_result.json).
+Both originalkernels nowoptional128-byteworkowner;three native/legacydispatch
+sites sharecapture context,original8/9tuples/allfinancial+publicASTunchanged.
+945current source/cold nodes/architecturePASS,0JIT/finance/native/build/optimizer.
+Initial21PASS/matcherFAIL historical;independentreviewvalidatorgapfixedwithfive
+negatives,fullcurrent945executed. Originalerrors/tuplecustody/once-onlyowner/
+identity/overflow/unavailable/freshness/closepreserved;noclosedtrade/FFIinvention.
+22.909160263sguarded/11.373638588scleanup,peakRSS208,781,312B/scratch143,360B.
+Host172PIDs/51,474protectedfiles/fiveexactsource+plantransitions;35files/16internal
+linksremoved,scratch0,free+360,448B,retained4,718,592Bbeforepublication/64MiB.
+All source/preimages/FAILs/artifacts/data/alphas/env/cachekept. Actualcompiled/
+publicfinancialqualificationNOT_EXECUTED;affectedportfolio coreartifacts/source
+proofsinvalidated,unchangedRustnotrebuilt. FullWFO/scoring/remainingowners/
+cancel/reset/soak/performance/16.8mandatory,16.7OPEN,noCI/release/scope reduction.
+
+**Numba portfolio source admission /2026-11-17UTC:** under the
+[fixed owner/capture admission](../docs/upgrades/q121-16/NUMBA_PORTFOLIO_WORK_ADMISSION.md),
+add optional raw work to both original portfolio kernels and additive shared
+capture through native/legacy callers. Preserve8/9financial tuples/defaults;
+rebalance/leg-submission/committed-execution/liquidation units stay distinct,
+scoring unavailable until separately qualified. Pure/fake/ownership/source/
+architecture first,0JIT/finance/native/build; actual compiled/public controls
+need prospective roster after source gates. Fresh21:00UTChardstop/600source
+commandseconds/512MiBRSS/64MiBscratch+64MiBretained/5GiBplusforecast; hostcleanup
+andallpriorFAILs retained. Affected portfolio certificates invalidated explicitly,
+unchanged owners not rerun; full16.7/16.8scope remains, noCI/release.
+
 **Actual reactive controls result /2026-11-17UTC:**
 [report](../docs/upgrades/q121-16/REACTIVE_ACTUAL_CONTROL_REPORT.md),
 [index](../docs/upgrades/q121-16/reactive_actual_control_result.json).

@@ -43,6 +43,7 @@ from .metrics.performance import full_report
 from .core.types import BacktestResult
 from .core.engine import _engine_portfolio
 from .sizing.modes import compute_target_units
+from .backends.numba_portfolio_observation import observe_numba_portfolio_backend, activate_numba_portfolio
 
 
 class MultiSymbolPortfolio:
@@ -295,8 +296,10 @@ class MultiSymbolPortfolio:
         for s in self.symbols:
             self._scaled[s] = pos_df[s]
 
+    @observe_numba_portfolio_backend
     def run(self) -> BacktestResult:
         """Simulate and return BacktestResult."""
+        portfolio_work = activate_numba_portfolio()
         idx  = self._idx
         n    = len(idx)
         m    = len(self.symbols)
@@ -330,6 +333,13 @@ class MultiSymbolPortfolio:
         target_m = quantize_target_units_matrix(target_m, closes_m, cs_arr, qc, check_minima=False)
         attribution = np.zeros((n, m, 4), dtype=np.float64)
         funding_paid = np.zeros(n, dtype=np.float64)
+        if portfolio_work is not None:
+            portfolio_work.configure(timestamps_ns=idx.as_unit('ns').asi8, symbols=tuple(self.symbols),
+                output_kind='full_result', trading_days=None, base_currency=None,
+                report_level='legacy_full', asset_type=self.asset_type,
+                sizing_mode=self.hedge_type, portfolio_mode=self.mode, caller_contract='legacy_portfolio_v1')
+        kernel = (_engine_portfolio if portfolio_work is None else
+                  portfolio_work.kernel(_engine_portfolio, kind='fixed'))
 
         (
             eq_arr,
@@ -340,7 +350,7 @@ class MultiSymbolPortfolio:
             turn_arr,
             liq_flag,
             liq_idx,
-        ) = _engine_portfolio(
+        ) = kernel(
             n_bars         = n,
             n_syms         = m,
             highs          = highs_m,
