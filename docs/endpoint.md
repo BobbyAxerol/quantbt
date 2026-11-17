@@ -2360,7 +2360,11 @@ result.metadata["package_pnl_report"]
 result.metadata["beta_drift_report"]
 ```
 
-Supported executable specs:
+Legacy package support:
+
+All executable rows require `ContractType.LINEAR` legs and
+`carry_model.borrow_rate == 0`, `carry_model.cash_yield == 0`. Nautilus package
+validation is controlled backtest validation, not live venue execution.
 
 | Spec | Native event | Native vectorized | Nautilus | Notes |
 |---|---:|---:|---:|---|
@@ -2368,16 +2372,24 @@ Supported executable specs:
 | `StatArbPairSpec` | yes | yes | package validation | frozen or rebalance-threshold hedge-ratio pair; dynamic `hedge_ratios` supported |
 | `CalendarSpreadSpec` | yes | yes | no | package-style futures spread |
 | `FundingArbitrageSpec` | yes | yes | no | funding-enabled leg required |
-| `SpotPerpCashCarrySpec` | yes | yes | no | spot plus funding-enabled derivative |
+| `SpotPerpCashCarrySpec` | no | no | no | `schema_only`; real spot plus funding-enabled derivative; no generic legacy execution |
 | `IndexBasketArbSpec` | yes | yes | no | requires `target_gross_notional` sizing |
 
-Schema-only specs that must not be routed through generic package execution yet:
+Every valid `SpotPerpCashCarrySpec` requires a real spot leg, so legacy package
+validation rejects it with `ARBITRAGE_NATIVE_CURRENCY_REQUIRED`. Real spot
+execution requires a separate, explicit `FamilyExecutionSpec` with
+`accounting_backend="native_currency_v1"` and `backend="rust"` through the
+[existing native-currency family route](upgrades/q121-12/actual_route_examples/README.md#existing-facades-one-financial-owner)
+(local source candidate). There is no automatic legacy-spec translation;
+do not relabel spot as `ContractType.LINEAR` or use a linear PnL proxy.
 
-| Spec | Why it is not executable yet |
+Other specs excluded from generic legacy package execution:
+
+| Spec | Required execution scope |
 |---|---|
 | `CrossExchangeArbSpec` | needs venue/account split, transfer state, borrow constraints, and venue-specific margin |
 | `TriangularArbSpec` | needs sequenced path execution, latency, partial-fill propagation, and path PnL |
-| `OptionsVolArbSpec` | needs option instruments, Greeks, IV surface, expiry, assignment, and hedge behavior |
+| `OptionsVolArbSpec` | `specialized_route`: use the [Options Endpoint](#options-endpoint) with `OptionPackageIntent`, not generic package execution |
 
 You can inspect the live matrix from Python:
 
@@ -2419,9 +2431,11 @@ Stat-arb reporting:
 
 Current hard guards:
 
-- inverse and quanto contract sizing raises `NotImplementedError` until proper
-  contract-value formulas are implemented;
-- `BasisArbitrageSpec` remains linear-only;
+- legacy linear account validation rejects spot legs and nonzero
+  `carry_model.borrow_rate` or `carry_model.cash_yield` with `ContractError`
+  code `ARBITRAGE_NATIVE_CURRENCY_REQUIRED`;
+- schema or sizing validation can reject earlier: inverse/quanto contract
+  sizing remains unsupported and invalid model values are not accepted;
 - missing, NaN, infinite, or non-positive close data raises `ValueError`.
 
 Basis example:
@@ -4334,11 +4348,12 @@ adapter/engine fidelity item.
 - Build a spec such as `BasisArbitrageSpec` or `StatArbPairSpec`, then pass it
   to `QuantBTEndpoint.arbitrage(arb_type="...", spec=spec, ...)`.
 
-`inverse/quanto contract sizing is not implemented`
+`ARBITRAGE_NATIVE_CURRENCY_REQUIRED`
 
-- Generic arbitrage execution currently supports spot and linear contracts.
-  Inverse/quanto legs are guarded until exchange-specific sizing formulas are
-  implemented.
+- Generic legacy arbitrage execution requires linear legs and zero borrow/yield.
+  Use the explicit native-currency family request described under
+  [Arbitrage](#arbitrage) for real spot; legacy specs are not translated and
+  spot must not be marked as linear.
 
 `is schema-validated but requires a specialized arbitrage engine`
 

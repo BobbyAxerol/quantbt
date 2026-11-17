@@ -1,5 +1,14 @@
 # Build And Test Cleanup
 
+Latest Q121-16.7 [capability metadata](upgrades/q121-16/ARBITRAGE_CAPABILITY_RECONCILIATION_REPORT.md):
+19 valid source nodes/architecture/qualification/host cleanup PASS, zero finance/
+native/JIT/build; intentional red/two helper FAILs/predeletion cleanup FAIL kept.
+Host 163 PIDs/61,460 protected paths/two source-plan transitions; empty synthetic
+directories only, zero files/links, scratch zero. Observed free -172,032 B/final
+5,862,961,152 B/5,875,214 inodes; retained 6,279,168 B before publication/32 MiB.
+All source/artifacts/evidence/data/alphas/env/cache kept. This is not additional
+429-group dedup recovery; final core/other 16.7 and 16.8 gates remain open.
+
 Latest Q121-16.7 [routed owner](upgrades/q121-16/NUMBA_ROUTED_OWNER_REPORT.md):
 1,022 requests / 876 accounts / 146 profile rejects; 144-cycle persistent reuse,
 24 expected report faults, cold and 63 pure/architecture PASS. Host 163 PIDs /

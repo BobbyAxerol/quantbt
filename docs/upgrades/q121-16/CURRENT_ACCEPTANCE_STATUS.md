@@ -20,6 +20,19 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Latest capability/profile reconciliation, 17 November 2026 UTC:**
+[report](ARBITRAGE_CAPABILITY_RECONCILIATION_REPORT.md),
+[index](arbitrage_capability_reconciliation_result.json). Stale legacy spot-carry
+metadata is corrected to schema-only with an explicit native-currency family
+request, not automatic translation. Five executable legacy rows state linear/
+zero-borrow-yield limits. Only matrix/docstring package AST changed; financial
+guards/accounting/defaults and prior 876 routed accounts/146 rejects unchanged.
+19 valid source nodes (15 reused/four successor), architecture/qualification and
+host cleanup PASS; expected red/two helper FAILs/predeletion cleanup FAIL kept.
+Zero finance/JIT/native/build/optimizer. Host 163 PIDs/61,460 protected paths,
+scratch zero, no files/links deleted; observed free -172,032 B. Final installed
+core, remaining owner/full-WFO/cancel/soak/performance and 16.8 remain OPEN.
+
 **Latest routed Numba reuse, 17 November 2026 UTC:**
 [report](NUMBA_ROUTED_OWNER_REPORT.md), [index](numba_routed_owner_result.json).
 Six executable linear routes plus exact cash-carry profile rejection: 1,022
@@ -33,7 +46,7 @@ pass the registered gates; initial/final FDs 5, threads 1, children none. JIT/
 allocator RSS growth is disclosed, not zero cost. Host 163 PIDs/61,393 pins;
 17 files/eight internal links removed, scratch zero. Original forecast FAIL
 kept; mislabeled prefix count reconciled cold, never used as account totals.
-Cash-carry support-matrix metadata needs correction before final release.
+Cash-carry metadata is now source-corrected above; installed-core proof is pending.
 Other owners/full WFO/cancel/strict matched performance/final core/16.8 OPEN.
 
 **Latest Numba portfolio compiled/public controls,17November2026UTC:**

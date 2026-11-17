@@ -50160,6 +50160,32 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Capability/profile source result / 2026-11-17 UTC:**
+[report](../docs/upgrades/q121-16/ARBITRAGE_CAPABILITY_RECONCILIATION_REPORT.md),
+[index](../docs/upgrades/q121-16/arbitrage_capability_reconciliation_result.json).
+Legacy spot-carry row now schema-only; explicit native-currency family request,
+linear/zero-borrow-yield limits, no automatic proxy/translation. Only matrix and
+factory docstring package AST changed; guards/accounting/defaults unchanged.
+19 valid source nodes (15 reused/four fresh), architecture/scoped qualification/
+host cleanup PASS. Intentional red/two helper FAILs/predeletion cleanup FAIL kept;
+all seven original preimages bound, zero finance/JIT/native/build/optimizer.
+Host 163 PIDs/61,460 protected files/two transitions; empty scratch only, zero
+files/links, scratch0, observed free -172,032 B, retained6,279,168 B before report.
+Source-only correction invalidates current-core metadata certificate; final
+installed core/other owner lifetimes/full-WFO/cancel/soak/strict performance and
+16.8 remain mandatory. No phase completion, CI/release or scope reduction.
+
+**Capability/profile correction admission / 2026-11-17 UTC:** under the
+[bounded source/docs protocol](../docs/upgrades/q121-16/ARBITRAGE_CAPABILITY_RECONCILIATION_ADMISSION.md),
+correct stale cash-carry legacy support metadata/docstrings and adjacent docs;
+valid spot specs remain valid and the native-currency guard remains unchanged.
+Red-first actual public matrix/guard tests, whole endpoint AST exclusion proof,
+unchanged financial dependency reuse, architecture/links and host cleanup are
+required. Zero account/JIT/native/build/search/fit/network/CI/release. Fresh
+22:00 UTC hard stop, 600 source command seconds / 512 MiB RSS, 32 MiB retained
+and 16 MiB scratch, 5 GiB plus forecast. Keep red/FAILs and all historical proof;
+new installed-core qualification and remaining 16.7/16.8 scope stay open.
+
 **Routed owner result / 2026-11-17 UTC:**
 [report](../docs/upgrades/q121-16/NUMBA_ROUTED_OWNER_REPORT.md),
 [index](../docs/upgrades/q121-16/numba_routed_owner_result.json),

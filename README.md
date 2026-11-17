@@ -271,7 +271,7 @@ implementation language.
 | Structural DCA/grid levels | `dca_ladder(...)` | ladder signal + OHLC | compatibility engine |
 | Multi-symbol portfolio | `portfolio(...)` | target matrix | native portfolio / Numba |
 | Pair or basket package | `basket(...)` | `BasketSpec` | native event package |
-| Basis, stat-arb, carry, funding | `arbitrage(...)` | arbitrage spec | native event package |
+| Linear basis, stat-arb, funding | `arbitrage(...)` | arbitrage spec | native event package; zero borrow/yield |
 | Option strategy/package | `options(...)` | option spec + market data | native option engine |
 | Walk-forward optimization | `walk_forward(...)` | strategy + parameter space | WFO orchestration; opt-in prepared Rust scorer for certified scalar targets |
 | One train/test holdout | `train_test_split(...)` | strategy + parameter space | WFO scoring stack; inherits eligible prepared Rust scoring |
@@ -816,8 +816,14 @@ Evidence:
   minimum quantity, and minimum notional constraints.
 - Target weight, target notional, target units, risk parity, beta neutrality,
   gross/net exposure limits, and per-symbol attribution.
-- Basis, calendar spread, funding, stat-arb pair, spot-perp carry, and index
-  basket specifications.
+- Basis, calendar spread, funding, stat-arb pair, and index basket
+  specifications; legacy package execution is linear-only with zero
+  borrow/yield.
+- `SpotPerpCashCarrySpec` schema, `schema_only` for legacy packages. Real spot
+  execution requires the explicit `native_currency_v1` `FamilyExecutionSpec`
+  [family route](docs/upgrades/q121-12/actual_route_examples/README.md#existing-facades-one-financial-owner),
+  a local source candidate, with no automatic legacy-spec translation or
+  spot-as-linear proxy.
 - Linear and inverse option contracts, multi-leg spreads, covered calls,
   delta-hedged options, and gamma-scalping adapters.
 - Five WFO optimization modes, strict fold-local causal schedules, train/test

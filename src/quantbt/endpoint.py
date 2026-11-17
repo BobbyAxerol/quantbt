@@ -1749,9 +1749,16 @@ class QuantBTEndpoint:
           package-order validation.
         - `StatArbPairSpec`: native event, native vectorized, Nautilus
           package-order validation.
-        - `CalendarSpreadSpec`, `FundingArbitrageSpec`,
-          `SpotPerpCashCarrySpec`, and `IndexBasketArbSpec`: native event and
-          native vectorized package-style execution.
+        - `CalendarSpreadSpec`, `FundingArbitrageSpec`, and
+          `IndexBasketArbSpec`: native event and native vectorized linear
+          package-style execution, with zero borrow/yield.
+
+        Legacy package execution accepts linear legs only. A valid
+        `SpotPerpCashCarrySpec` requires spot and is schema-only on that path:
+        it raises `ARBITRAGE_NATIVE_CURRENCY_REQUIRED`. Native-currency spot
+        execution requires a separate explicit `FamilyExecutionSpec` and
+        `accounting_backend="native_currency_v1"`; legacy specs are not
+        translated and never fall back to a linear spot proxy.
 
         `CrossExchangeArbSpec`, `TriangularArbSpec`, and `OptionsVolArbSpec`
         are schema-validated but intentionally not executable through the
@@ -1783,8 +1790,11 @@ class QuantBTEndpoint:
 
         Services can call this helper to decide which spec/backend pair is safe
         before constructing a run. A status of `supported` means the endpoint
-        can execute the spec. A status of `schema_only` means the dataclass and
-        validation exist, but execution should wait for a specialized engine.
+        can execute the spec within its declared account profile and limits.
+        A status of `schema_only` means the legacy dataclass is not executable
+        through generic packages; `requires` may name a different explicit
+        contract. Specialized and opt-in source-candidate rows do not imply
+        generic execution, installed qualification or venue calibration.
         """
         return {
             "BasisArbitrageSpec": {
@@ -1792,6 +1802,8 @@ class QuantBTEndpoint:
                 "backends": "native_event,native_vectorized,nautilus",
                 "route": "run_basis_arbitrage",
                 "sizing": "target_notional_to_base_qty or target_base_qty; linear contracts only",
+                "account_profile": "legacy_linear_gross_cross",
+                "limits": "linear legs; zero borrow/yield; Nautilus package validation only",
             },
             "FamilyExecutionSpec": {
                 "status": "opt_in_local_source_candidate",
@@ -1805,30 +1817,40 @@ class QuantBTEndpoint:
                 "backends": "native_event,native_vectorized,nautilus",
                 "route": "run_stat_arb_pair_arbitrage",
                 "sizing": "target_gross_notional; optional dynamic hedge_ratios",
+                "account_profile": "legacy_linear_gross_cross",
+                "limits": "linear legs; zero borrow/yield; Nautilus package validation only",
             },
             "CalendarSpreadSpec": {
                 "status": "supported",
                 "backends": "native_event,native_vectorized",
                 "route": "run_package_arbitrage",
                 "sizing": "target_notional_to_base_qty or target_base_qty",
+                "account_profile": "legacy_linear_gross_cross",
+                "limits": "linear legs; zero borrow/yield; expiry metadata is not native settlement",
             },
             "FundingArbitrageSpec": {
                 "status": "supported",
                 "backends": "native_event,native_vectorized",
                 "route": "run_package_arbitrage",
                 "sizing": "target_notional_to_base_qty or target_base_qty",
+                "account_profile": "legacy_linear_gross_cross",
+                "limits": "linear legs; zero borrow/yield; explicit funding inputs required",
             },
             "SpotPerpCashCarrySpec": {
-                "status": "supported",
-                "backends": "native_event,native_vectorized",
-                "route": "run_package_arbitrage",
-                "sizing": "target_notional_to_base_qty or target_base_qty",
+                "status": "schema_only",
+                "backends": "none",
+                "route": "schema_only",
+                "sizing": "native lots/currency counts require a separate family request",
+                "requires": "FamilyExecutionSpec with accounting_backend='native_currency_v1'",
+                "limits": "ARBITRAGE_NATIVE_CURRENCY_REQUIRED for legacy spot/debt/yield; no implicit legacy-spec translation",
             },
             "IndexBasketArbSpec": {
                 "status": "supported",
                 "backends": "native_event,native_vectorized",
                 "route": "run_package_arbitrage",
                 "sizing": "target_gross_notional",
+                "account_profile": "legacy_linear_gross_cross",
+                "limits": "linear legs; zero borrow/yield; no spot inventory or receipt accounting",
             },
             "CrossExchangeArbSpec": {
                 "status": "schema_only",

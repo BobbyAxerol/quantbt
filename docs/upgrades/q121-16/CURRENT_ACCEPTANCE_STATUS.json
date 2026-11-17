@@ -4,6 +4,19 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "arbitrage_capability_reconciliation": {
+      "as_of": "2026-11-17",
+      "report": "docs/upgrades/q121-16/ARBITRAGE_CAPABILITY_RECONCILIATION_REPORT.md",
+      "index": "docs/upgrades/q121-16/arbitrage_capability_reconciliation_result.json",
+      "status": "PASS_SOURCE_METADATA_AND_EXISTING_ACCOUNT_GUARDS_NOT_FULL_PHASE",
+      "current_source_tests_pass": 19,
+      "current_source_tests_reused": 15,
+      "new_financial_native_jit_build_optimizer_calls": 0,
+      "legacy_spot_status": "schema_only",
+      "installed_core_qualification_required": true,
+      "whole_phase_qualified": false,
+      "ci_release": false
+    },
     "numba_routed_owner": {
       "as_of": "2026-11-17",
       "report": "docs/upgrades/q121-16/NUMBA_ROUTED_OWNER_REPORT.md",
@@ -16,7 +29,8 @@
       "expected_post_finance_report_faults": 24,
       "pure_tests_pass": 63,
       "cashcarry_legacy_financial_status": "BLOCKED_NATIVE_CURRENCY_REQUIRED",
-      "capability_matrix_followup_required": true,
+      "capability_matrix_followup_required": false,
+      "capability_matrix_installed_followup_required": true,
       "full_wfo_cancel_performance_qualified": false,
       "whole_phase_qualified": false,
       "ci_release": false
