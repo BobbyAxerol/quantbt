@@ -49965,6 +49965,19 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Bulk cold queue running /2026-11-17UTC:**
+[start receipt](../docs/upgrades/q121-16/CARRY_BULK_WITNESS_START.md) records
+00:04:57UTC launch after53tests/136subtests/architecture/host184PIDs/all7,977
+pinsPASS. WT54dc213planner;54groups/2,415remaining old packets,12prior proofs
+reused,largest89/group. Group11checkpoint546new/558total jobs,497,271,822encoded/
+8,459,393,463rawdebitB,ownedRSS261,341,184B. Queue RUNNING,not bulkPASS;
+registration23:53:13UTCNov16means03:53:13UTC deadline,not renewed04:10.
+Full compact/journal readback remains; then only the separately prospective
+[history/model admission](../docs/upgrades/q121-16/CARRY_HISTORY_MODEL_RESTORATION_ADMISSION.md)
+may restore27revisions/13models after permission/clock checks. No historyreview,
+newfit/pending/suffix/deployment/native/account/search execution yet. Original
+Carry27/28FAIL and other16.7/16.8requirements/CI/release guard unchanged.
+
 **Bulk-witness recovery prospective /2026-11-16UTC:**
 [admission](../docs/upgrades/q121-16/CARRY_BULK_WITNESS_ADMISSION.md)
 registers source/negative/architecture/IO/failure/ownership gates before the

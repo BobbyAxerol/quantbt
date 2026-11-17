@@ -1,6 +1,6 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
-16 November 2026, UTC. **PARTIAL_ACCEPTANCE / 16.5_SCOPED_COMPLETE / 16.6_SCOPED_COMPLETE / 16.7_AND_16.8_OPEN**.
+17 November 2026, UTC. **PARTIAL_ACCEPTANCE / 16.5_SCOPED_COMPLETE / 16.6_SCOPED_COMPLETE / 16.7_AND_16.8_OPEN**.
 This is the current-status reconciliation under existing Q121-16.5--16.8 and
 N01--N05, not a new phase, execution grant or replacement receipt. The unified
 [plan](../../../upgrade/implement.md#q121-night-package) remains authoritative.
@@ -20,7 +20,15 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
-**Current snapshot, 16 November 2026:**
+**Current snapshot, 17 November 2026:**
+[bulk Carry witness queue](CARRY_BULK_WITNESS_START.md) started00:04:57UTC after
+53source tests/136subtests/architecture/host preflight/all7,977pinsPASS.
+Checkpoint group11has546of2,415old packets,12of54groups;12prior certificates
+reused. Queue remainsRUNNING; full independent readback and history/model rights
+are not yet qualified. No account/native/search/fit execution. Registration
+deadline03:53:13UTC is not reset. Carry27/28and all other16.7/16.8gates remain.
+
+Previous complete-witness probe checkpoint, 16 November 2026:
 [complete Carry witness probe](CARRY_WITNESS_PROBE_REPORT.md) independently
 remeasures ten old packets with exact native history/score/request/input/ref/
 digest joins; accounts0/75reused, no financial rerun.37source tests/four roster

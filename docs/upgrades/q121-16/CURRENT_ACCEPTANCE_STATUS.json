@@ -5,9 +5,11 @@
   "completion_current": {
     "phase": "Q121-16.7",
     "authoritative_current_snapshot": {
-      "as_of": "2026-11-16",
-      "report": "docs/upgrades/q121-16/CARRY_WITNESS_PROBE_REPORT.md",
-      "index": "docs/upgrades/q121-16/carry_witness_probe_result.json",
+      "as_of": "2026-11-17",
+      "report": "docs/upgrades/q121-16/CARRY_BULK_WITNESS_START.md",
+      "index": "docs/upgrades/q121-16/carry_witness_bulk_running.json",
+      "prior_probe_report": "docs/upgrades/q121-16/CARRY_WITNESS_PROBE_REPORT.md",
+      "prior_probe_index": "docs/upgrades/q121-16/carry_witness_probe_result.json",
       "prior_snapshot_report": "docs/upgrades/q121-16/CARRY_PENDING_RECOVERY_REPORT.md",
       "prior_snapshot_index": "docs/upgrades/q121-16/carry_pending_recovery_result.json",
       "carry_pending_and_import_rights": {
@@ -197,6 +199,28 @@
         "host_cleanup": "PASS",
         "financial_retry": false
       }
+    },
+    "phase_16_7_latest_2026_11_17": {
+      "report": "docs/upgrades/q121-16/CARRY_BULK_WITNESS_START.md",
+      "index": "docs/upgrades/q121-16/carry_witness_bulk_running.json",
+      "state_at_recorded_checkpoint": "RUNNING_NOT_BULK_OR_WFO_PASS",
+      "source_planner_worktree_commit": "54dc213",
+      "source_tests": 53,
+      "source_subtests": 136,
+      "target_remaining_old_packets": 2415,
+      "previous_certificates_reused": 12,
+      "target_request_groups": 54,
+      "checkpoint_completed_groups": 12,
+      "checkpoint_complete_old_packets": 546,
+      "new_financial_executions": 0,
+      "new_native_executions": 0,
+      "new_optimizer_proposals": 0,
+      "new_model_fits": 0,
+      "history_imports": 0,
+      "reviewed_revision_ids": [],
+      "deadline_utc": "2026-11-17T03:53:13+00:00",
+      "bulk_readback_qualified": false,
+      "full_wfo_continuation_qualified": false
     },
     "phase_16_7_latest_2026_11_16": {
       "carry_complete_witness_probe": {
