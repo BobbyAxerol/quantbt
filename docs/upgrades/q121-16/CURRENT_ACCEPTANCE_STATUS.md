@@ -21,6 +21,22 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 ## Q121-16.7 Current Source Progress
 
 **Current snapshot, 17 November 2026:**
+[extra retained accounts and coordinator source](CARRY_EXTRA_PREFIX_AND_COORDINATOR_REPORT.md)
+now qualifies28/28additional old prefix packets:26VALID/2ZERO_VARIANCE(null),
+complete request/native/history/score/work joins; subset82fills/82commands,
+event-only scored bars null/NOT_APPLICABLE. Whole28certificate/669journal-record
+readbackPASS. These plus2,427primary witnesses cover2,455old prefix outputs,
+not2,455actual-work totals or a successful old full COMMIT. New16cold+15authored
+coordinator tests/architecturePASS; no newaccount/native/search/fit. Actual
+coordinator/controller/staging and final128-attempt origin/four full accounts
+remain NOT_LAUNCHED. Host150PIDs/23,489protected/all7,977pinsPASS; empty scratch
+root removed,0files/links deleted,free+4,096B,retained1,359,872B/16MiB. A failed
+lifetime-RSS custody gate and pre-entry harness error stay retained; the fresh
+same-cap measured-process custodyPASS does not rewrite them. Mode1/owners/soak/
+typed combined report/16.8/portability remain open. Approved429-group dedup
+already complete, not repeated. No CI/release.
+
+Previous final-origin source checkpoint:
 [final-origin source/schedule qualification](CARRY_FINAL_ORIGIN_SOURCE_REPORT.md)
 now has50current tests/336subtests, unchanged architecture and complete lossless
 handoff/readback for all27old applied/native choices. Real decision bundles,

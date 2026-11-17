@@ -49965,6 +49965,29 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Extra prefix witnesses and coordinator source /2026-11-17UTC:**
+[report](../docs/upgrades/q121-16/CARRY_EXTRA_PREFIX_AND_COORDINATOR_REPORT.md),
+[index](../docs/upgrades/q121-16/carry_extra_prefix_and_coordinator_result.json).
+WTff41b7c/8dc6e69;16cold score/work+15authored coordinator tests/architecturePASS.
+Exact28old prefix packets (27monthly/one730DIS) qualify full request/native/
+history/score/work joins:26VALID/2ZERO_VARIANCE(null),subset82fills/82commands,
+scored bars null/NOT_APPLICABLE. Independent28certificates/669journal rowsPASS.
+Combined2,427primary+28extra=2,455old prefix outputs, not full-prefix work totals
+or originalfullCOMMIT. No newaccount/native/search/fit. Source composition keeps
+actual recorder/class binding, normal history permissions, pre-search runtime
+snapshot gate, one-fit observation and four full28-policy replays;15authored
+tests are NOT runtime qualification. Actual fresh controller/staging,128attempt
+final origin/<=151windows and combined typed reporting stillNOT_LAUNCHED.
+Cold21.689s/ownedRSS174,641,152B;4,181,995encodedB including both forecasts,
+62,928,640rawdebitB(IO,notdisk). Header-forecast successor and failed lifetime-RSS
+custody/pre-entry error retained; fresh same512MiBcap custodyPASS. Host150PIDs/
+23,489protected/all7977pins;one empty synthetic root removed,0files/links,
+free+4,096B,retained1,359,872B/16MiB,scratch0,free8,816,140,288B/inodes5,930,543.
+Current source registration02:55:12.514445--03:55:12.514445UTC/600scommands,
+conservative240sbooking includes agent19.02s;no old deadline/cost reset. Original
+Carry27/28FAIL/pendingUNKNOWN stays. Mode1/owners/soak/16.8/portability remain;
+approved429-group dedup not repeated;no CI/release/phase promotion/scope reduction.
+
 **Final-origin source and original schedule /2026-11-17UTC:**
 [report](../docs/upgrades/q121-16/CARRY_FINAL_ORIGIN_SOURCE_REPORT.md),
 [index](../docs/upgrades/q121-16/carry_final_origin_source_result.json),
