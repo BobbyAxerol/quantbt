@@ -20,6 +20,26 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Latest signal-WFO source, 17 November 2026 UTC:**
+[report](SIGNAL_WFO_WORK_SOURCE_REPORT.md),
+[index](signal_wfo_work_source_result.json). Default-off six single-batch
+surfaces observe original fold runners with distinct signal schema/FullSession
+units. Shared capture storage and exclusive score/reset/close lifetime added;
+no alternate account/RNG/financial calculation.721current pure nodes/current
+architecture PASS at unchanged threshold; all299historical target wires read
+losslessly without account replay. Two FAILs/713historical PASS kept; three
+read-only reviews complete. Host157PIDs/63,718pins/11preimages, scratch0/no
+files deleted/free-45,056B. Zero new native/compile/build/optimizer. Rust/FFI
+tests authored but NOT_RUN, current native artifact and signal/target lifecycle
+requalification mandatory. The a678/target144-cycle proof below is historical
+for its artifact, not current-source qualification. Full WFO/remaining owners/
+strict performance/16.8 OPEN; no CI/release or speedup claim.
+Operational recovery adds17custody/RSS tests and a qualified publisher:
+current-image HWM74,936,320B/63,767pins/scratch0. Raw rusage575,373,312B is
+retained separately, not valid current-image RSS authority. Publication/setup/
+nested-owner/cleanup FAILs remain;257testfiles/five internal links removed in
+the final cleanup, no account replay or cap increase. See the report's ledger.
+
 **Latest target-WFO lifetime, 17 November 2026 UTC:**
 [report](TARGET_WFO_OWNER_LIFETIME_REPORT.md),
 [index](target_wfo_owner_lifetime_result.json). One existing target-WFO owner
@@ -31,8 +51,9 @@ attest nonexecution; no account retry/optimizer/production/native build.
 96valid pure nodes (62reuse/34current), architecture/exact startup/full cold and
 resource plateau PASS; FDs5/threads1/nochildren before/after. Host161PIDs/
 63,653pins; two inactive staged files removed, scratch0, free+6,017,024B.
-Only target RC04/one RC12 lifetime is qualified; signal WFO/other owners, full
-WFO/scoring/strict Mode1 and final16.8remain OPEN. Not an alpha-edge/speedup claim.
+Only target RC04/one RC12 lifetime is qualified for the original a678artifact;
+the newer shared source above requires affected requalification. Signal WFO/
+other owners/full WFO/scoring/strict Mode1/final16.8remain OPEN. No edge/speedup claim.
 
 **Latest capability/profile reconciliation, 17 November 2026 UTC:**
 [report](ARBITRAGE_CAPABILITY_RECONCILIATION_REPORT.md),

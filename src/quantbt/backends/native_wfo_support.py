@@ -76,6 +76,38 @@ def _candidate_ids(values, *, expected_size: int | None) -> np.ndarray:
     return identifiers
 
 
+def _signal_audit_preflight(owner, batch, selected_candidate_ids):
+    selected = _candidate_ids(selected_candidate_ids, expected_size=None)
+    owner.runtime_budget.require_preflight(
+        bars=len(owner.runner.full_runner.idx), workers=owner.workers,
+        native_memory_bytes=_estimated_runner_market_bytes(owner.runner) + batch.intent_ingest_bytes,
+        metric_rows=len(selected) * len(owner.folds), audit_rows=len(selected) * len(owner.folds),
+    )
+    return selected
+
+
+def _validate_signal_batch(owner, batch, batch_type):
+    if not isinstance(batch, batch_type):
+        raise TypeError("batch must be NativeWfoPreparedSignalBatchV2")
+    if owner.closed:
+        raise RuntimeError("native WFO runtime is closed")
+    batch._require_open()
+    if batch._plan_fingerprint != owner.plan_fingerprint:
+        raise ValueError("prepared native WFO batch belongs to a different immutable runtime plan")
+    if batch._runtime_id != owner._identity.session_id:
+        raise ValueError("prepared native WFO batch belongs to a different runtime session")
+
+
+def _signal_batch_budget(owner, values, *, audit):
+    candidates = int(values.shape[0] if values.ndim == 2 else values.shape[1])
+    rows = candidates * len(owner.folds)
+    owner.runtime_budget.require_preflight(
+        bars=len(owner.runner.full_runner.idx), workers=owner.workers,
+        native_memory_bytes=_estimated_runner_market_bytes(owner.runner) + int(values.nbytes),
+        metric_rows=rows, audit_rows=rows if audit else 0,
+    )
+
+
 def _native_parameter_matrix(values, candidates: int) -> np.ndarray | None:
     if values is None:
         return None

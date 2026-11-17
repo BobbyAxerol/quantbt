@@ -1,5 +1,19 @@
 # Build And Test Cleanup
 
+Latest Q121-16.7 [signal WFO source](upgrades/q121-16/SIGNAL_WFO_WORK_SOURCE_REPORT.md):
+721current pure/architecture/299historical target wire readbacks PASS; initial
+collection/architecture FAILs retained, zero native/account/compile/build. Host
+157PIDs/63,718protected/11preimages, empty scratch only/zero files or links,
+scratch0/free-45,056B/final5,777,907,712B/5,872,555inodes, retained6,037,504B
+before publication/48MiB. Three read-only reviews/source lifecycle gap addressed;
+all source/artifacts/data/alphas/evidence/env/cache kept. Rust/FFI NOT_RUN/current
+native and affected signal/target runtime qualification/remaining16.7/16.8OPEN.
+Final operational successors add17custody/RSS pure tests; publication/setup/
+nested-lock/cleanup FAILs retained. Raw rusage counter is not current-image
+HWM. Qualified publisher150PIDs/63,767pins/VmHWM74,936,320B and final synthetic
+cleanup257files/five internal links/free+1,122,304B/VmHWM21,725,184B, scratch0.
+No cap increase or repeated financial work; see linked report for full ledger.
+
 Latest Q121-16.7 [target WFO owner](upgrades/q121-16/TARGET_WFO_OWNER_LIFETIME_REPORT.md):
 299batchcalls/900slots/881measured starts,144cycles,96validpure/architecture/full
 cold/origins/plateau PASS; expected8post-finance faults kept,0financialretry/build.

@@ -29,7 +29,11 @@ from ..core.runtime_governance import (
 from ..preparation.native_execution import NativePreparedTemplate
 from ._native_event_rust import NativeEventRustBackendError, RustFullRunner, probe_native_event_rust_extension
 from .native_strategy_ir import NativeIRFold, RustNativeIRRunner
+from .target_wfo_work import SignalWfoWorkCapture, signal_wfo_work_result, signal_wfo_work_preflight
 from .native_wfo_support import (
+    _signal_audit_preflight,
+    _signal_batch_budget,
+    _validate_signal_batch,
     _assert_selected_score_replay,
     _candidate_ids,
     _coerce_batch_intent,
@@ -533,11 +537,15 @@ class NativeWfoRuntimeV2:
         *,
         candidate_ids: Sequence[int] | np.ndarray | None = None,
         parameter_matrix: np.ndarray | Sequence[Sequence[float]] | None = None,
+        work_capture: SignalWfoWorkCapture | None = None,
     ) -> NativeWfoMetricMatrixV2:
         """Score one full-tape signal matrix shared by every causal fold."""
 
+        if work_capture is not None:
+            signal_wfo_work_preflight(work_capture)
         return self.score_prepared_batch(
-            self.prepare_shared(signals, candidate_ids=candidate_ids, parameter_matrix=parameter_matrix)
+            self.prepare_shared(signals, candidate_ids=candidate_ids, parameter_matrix=parameter_matrix),
+            **({} if work_capture is None else {"work_capture": work_capture}),
         )
 
     def score_per_fold(
@@ -546,11 +554,15 @@ class NativeWfoRuntimeV2:
         *,
         candidate_ids: Sequence[int] | np.ndarray | None = None,
         parameter_matrix: np.ndarray | Sequence[Sequence[float]] | None = None,
+        work_capture: SignalWfoWorkCapture | None = None,
     ) -> NativeWfoMetricMatrixV2:
         """Score a fold-specific signal cube shaped ``(folds, candidates, bars)``."""
 
+        if work_capture is not None:
+            signal_wfo_work_preflight(work_capture)
         return self.score_prepared_batch(
-            self.prepare_per_fold(signals, candidate_ids=candidate_ids, parameter_matrix=parameter_matrix)
+            self.prepare_per_fold(signals, candidate_ids=candidate_ids, parameter_matrix=parameter_matrix),
+            **({} if work_capture is None else {"work_capture": work_capture}),
         )
 
     def prepare_shared(
@@ -588,14 +600,14 @@ class NativeWfoRuntimeV2:
         )
 
     def score_prepared_batch(
-        self, batch: NativeWfoPreparedSignalBatchV2
+        self, batch: NativeWfoPreparedSignalBatchV2, *, work_capture: SignalWfoWorkCapture | None = None,
     ) -> NativeWfoMetricMatrixV2:
         """Run a previously ingested signal batch without another input copy."""
 
         self._validate_prepared_batch(batch)
-        return NativeWfoMetricMatrixV2._from_core(
-            self._core.score_prepared(batch._require_open())
-        )
+        return signal_wfo_work_result(self, batch, retention="score", capture=work_capture,
+            delegate=self._core.score_prepared, arguments=(batch._require_open(),),
+            adapt=NativeWfoMetricMatrixV2._from_core)
 
     def audit_shared(
         self,
@@ -605,14 +617,18 @@ class NativeWfoRuntimeV2:
         selected_candidate_ids: Sequence[int] | np.ndarray,
         expected_intent_fingerprint: str,
         parameter_matrix: np.ndarray | Sequence[Sequence[float]] | None = None,
+        work_capture: SignalWfoWorkCapture | None = None,
     ) -> NativeWfoMetricMatrixV2:
         """Rerun selected shared-tape candidates with exact intent provenance."""
 
+        if work_capture is not None:
+            signal_wfo_work_preflight(work_capture)
         batch = self.prepare_shared(signals, candidate_ids=candidate_ids, parameter_matrix=parameter_matrix)
         return self.audit_prepared_batch(
             batch,
             selected_candidate_ids=selected_candidate_ids,
             expected_intent_fingerprint=expected_intent_fingerprint,
+            **({} if work_capture is None else {"work_capture": work_capture}),
         )
 
     def audit_per_fold(
@@ -623,14 +639,18 @@ class NativeWfoRuntimeV2:
         selected_candidate_ids: Sequence[int] | np.ndarray,
         expected_intent_fingerprint: str,
         parameter_matrix: np.ndarray | Sequence[Sequence[float]] | None = None,
+        work_capture: SignalWfoWorkCapture | None = None,
     ) -> NativeWfoMetricMatrixV2:
         """Rerun selected fold-specific candidates with exact intent provenance."""
 
+        if work_capture is not None:
+            signal_wfo_work_preflight(work_capture)
         batch = self.prepare_per_fold(signals, candidate_ids=candidate_ids, parameter_matrix=parameter_matrix)
         return self.audit_prepared_batch(
             batch,
             selected_candidate_ids=selected_candidate_ids,
             expected_intent_fingerprint=expected_intent_fingerprint,
+            **({} if work_capture is None else {"work_capture": work_capture}),
         )
 
     def audit_prepared_batch(
@@ -639,25 +659,16 @@ class NativeWfoRuntimeV2:
         *,
         selected_candidate_ids: Sequence[int] | np.ndarray,
         expected_intent_fingerprint: str,
+        work_capture: SignalWfoWorkCapture | None = None,
     ) -> NativeWfoMetricMatrixV2:
         """Audit selected candidates from the exact prepared score batch."""
 
         self._validate_prepared_batch(batch)
-        selected = _candidate_ids(selected_candidate_ids, expected_size=None)
-        self.runtime_budget.require_preflight(
-            bars=len(self.runner.full_runner.idx),
-            workers=self.workers,
-            native_memory_bytes=(
-                _estimated_runner_market_bytes(self.runner) + batch.intent_ingest_bytes
-            ),
-            metric_rows=len(selected) * len(self.folds),
-            audit_rows=len(selected) * len(self.folds),
-        )
-        return NativeWfoMetricMatrixV2._from_core(
-            self._core.audit_prepared(
-                batch._require_open(), selected, str(expected_intent_fingerprint)
-            )
-        )
+        selected = _signal_audit_preflight(self, batch, selected_candidate_ids)
+        return signal_wfo_work_result(self, batch, retention="audit", selected=selected_candidate_ids,
+            capture=work_capture, delegate=self._core.audit_prepared,
+            arguments=(batch._require_open(), selected, str(expected_intent_fingerprint)),
+            adapt=NativeWfoMetricMatrixV2._from_core)
 
     def score_prepared(
         self,
@@ -918,29 +929,10 @@ class NativeWfoRuntimeV2:
         return identifiers, cube, _native_parameter_matrix(parameter_matrix, cube.shape[1])
 
     def _validate_prepared_batch(self, batch: NativeWfoPreparedSignalBatchV2) -> None:
-        if not isinstance(batch, NativeWfoPreparedSignalBatchV2):
-            raise TypeError("batch must be NativeWfoPreparedSignalBatchV2")
-        if self.closed:
-            raise RuntimeError("native WFO runtime is closed")
-        batch._require_open()
-        if batch._plan_fingerprint != self.plan_fingerprint:
-            raise ValueError("prepared native WFO batch belongs to a different immutable runtime plan")
-        if batch._runtime_id != self._identity.session_id:
-            raise ValueError("prepared native WFO batch belongs to a different runtime session")
+        _validate_signal_batch(self, batch, NativeWfoPreparedSignalBatchV2)
 
     def _check_batch_budget(self, values: np.ndarray, *, audit: bool) -> None:
-        # Shared input is (candidates, bars); per-fold input is
-        # (folds, candidates, bars).  Budget rows always mean one scalar
-        # metric record per candidate/fold execution, never folds squared.
-        candidates = int(values.shape[0] if values.ndim == 2 else values.shape[1])
-        rows = candidates * len(self.folds)
-        self.runtime_budget.require_preflight(
-            bars=len(self.runner.full_runner.idx),
-            workers=self.workers,
-            native_memory_bytes=_estimated_runner_market_bytes(self.runner) + int(values.nbytes),
-            metric_rows=rows,
-            audit_rows=rows if audit else 0,
-        )
+        _signal_batch_budget(self, values, audit=audit)
 
 
 def _prepared_signal_cube(
@@ -994,6 +986,7 @@ __all__ = [
     "NativeWfoOptimizationResultV2",
     "NativeWfoPreparedSignalBatchV2",
     "NativeWfoRuntimeV2",
+    "SignalWfoWorkCapture",
     "NativeWfoPreparedTargetBatchV1",
     "NativeTargetWfoRuntimeV2",
     "PreparedWfoStrategyV1",

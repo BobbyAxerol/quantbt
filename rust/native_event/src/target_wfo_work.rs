@@ -57,6 +57,7 @@ fn outcome_name(outcome: TargetWfoWorkOutcomeV1) -> &'static str {
     match outcome {
         TargetWfoWorkOutcomeV1::QueuedCanceled => "QUEUED_CANCELED",
         TargetWfoWorkOutcomeV1::DeadlineExceeded => "DEADLINE_EXCEEDED",
+        TargetWfoWorkOutcomeV1::BudgetExceeded => "BUDGET_EXCEEDED",
         TargetWfoWorkOutcomeV1::ConstructionFailed => "CONSTRUCTION_FAILED",
         TargetWfoWorkOutcomeV1::NativeSuccess => "NATIVE_SUCCESS",
         TargetWfoWorkOutcomeV1::NativeFailed => "NATIVE_FAILED",
@@ -100,43 +101,50 @@ impl NativeTargetWfoWorkSnapshotCore {
     }
 
     fn as_dict<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
-        let snapshot = &self.inner;
-        let identity = &snapshot.identity;
-        let value = PyDict::new(py);
-        value.set_item("schema", TARGET_WFO_WORK_SCHEMA_V1)?;
-        value.set_item("probe_schema", EXECUTION_WORK_SCHEMA_V1)?;
-        value.set_item("call_id", snapshot.call_id)?;
-        value.set_item("call_status", snapshot.call_status)?;
-        value.set_item("runtime_id", identity.runtime_id)?;
-        value.set_item("runtime_generation", identity.runtime_generation)?;
-        value.set_item("plan_fingerprint", super::hex_fingerprint(&identity.plan_fingerprint))?;
-        value.set_item("intent_fingerprint", super::hex_fingerprint(&identity.intent_fingerprint))?;
-        value.set_item("retention", if identity.audit { "audit" } else { "score" })?;
-        value.set_item("route", route_name(identity.route))?;
-        value.set_item("capture_complete", snapshot.capture_complete)?;
-        value.set_item("capture_status", if snapshot.invalid_reason.is_some() {
-            "INVALID"
-        } else if snapshot.capture_complete { "COMPLETE" } else { "INCOMPLETE" })?;
-        value.set_item("invalid_reason", snapshot.invalid_reason)?;
-        value.set_item("expected_rows", snapshot.rows.len())?;
-        value.set_item("received_rows", snapshot.received_rows())?;
-        let rows = PyList::empty(py);
-        for row in &snapshot.rows {
-            let item = PyDict::new(py);
-            item.set_item("input_ordinal", row.input_ordinal)?;
-            item.set_item("output_ordinal", row.output_ordinal)?;
-            item.set_item("candidate_id", row.candidate_id)?;
-            item.set_item("fold_id", row.fold_id)?;
-            item.set_item("scenario_id", row.scenario_id)?;
-            item.set_item("request_fingerprint", row.request_fingerprint.map(|hash| super::hex_fingerprint(&hash)))?;
-            item.set_item("received", row.received)?;
-            item.set_item("outcome", row.outcome.map(outcome_name))?;
-            item.set_item("native_work", row.native_work.as_ref().map(|probe| probe_dict(py, probe)).transpose()?)?;
-            rows.append(item)?;
-        }
-        value.set_item("rows", rows)?;
-        Ok(value)
+        snapshot_dict(py, &self.inner, TARGET_WFO_WORK_SCHEMA_V1)
     }
+}
+
+pub(crate) fn snapshot_dict<'py>(
+    py: Python<'py>,
+    snapshot: &TargetWfoWorkSnapshotV1,
+    schema: &str,
+) -> PyResult<Bound<'py, PyDict>> {
+    let identity = &snapshot.identity;
+    let value = PyDict::new(py);
+    value.set_item("schema", schema)?;
+    value.set_item("probe_schema", EXECUTION_WORK_SCHEMA_V1)?;
+    value.set_item("call_id", snapshot.call_id)?;
+    value.set_item("call_status", snapshot.call_status)?;
+    value.set_item("runtime_id", identity.runtime_id)?;
+    value.set_item("runtime_generation", identity.runtime_generation)?;
+    value.set_item("plan_fingerprint", super::hex_fingerprint(&identity.plan_fingerprint))?;
+    value.set_item("intent_fingerprint", super::hex_fingerprint(&identity.intent_fingerprint))?;
+    value.set_item("retention", if identity.audit { "audit" } else { "score" })?;
+    value.set_item("route", route_name(identity.route))?;
+    value.set_item("capture_complete", snapshot.capture_complete)?;
+    value.set_item("capture_status", if snapshot.invalid_reason.is_some() {
+        "INVALID"
+    } else if snapshot.capture_complete { "COMPLETE" } else { "INCOMPLETE" })?;
+    value.set_item("invalid_reason", snapshot.invalid_reason)?;
+    value.set_item("expected_rows", snapshot.rows.len())?;
+    value.set_item("received_rows", snapshot.received_rows())?;
+    let rows = PyList::empty(py);
+    for row in &snapshot.rows {
+        let item = PyDict::new(py);
+        item.set_item("input_ordinal", row.input_ordinal)?;
+        item.set_item("output_ordinal", row.output_ordinal)?;
+        item.set_item("candidate_id", row.candidate_id)?;
+        item.set_item("fold_id", row.fold_id)?;
+        item.set_item("scenario_id", row.scenario_id)?;
+        item.set_item("request_fingerprint", row.request_fingerprint.map(|hash| super::hex_fingerprint(&hash)))?;
+        item.set_item("received", row.received)?;
+        item.set_item("outcome", row.outcome.map(outcome_name))?;
+        item.set_item("native_work", row.native_work.as_ref().map(|probe| probe_dict(py, probe)).transpose()?)?;
+        rows.append(item)?;
+    }
+    value.set_item("rows", rows)?;
+    Ok(value)
 }
 
 pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {

@@ -11,10 +11,14 @@ fn identity(audit: bool) -> TargetWfoWorkIdentityV1 {
     }
 }
 
-fn observed(row: &mut TargetWfoRowWorkV1<'_>, succeeded: bool) {
+fn observed(row: &mut TargetWfoRowWorkV1, succeeded: bool) {
+    observed_route(row, ExecutionWorkRouteV1::DirectTarget, succeeded);
+}
+
+fn observed_route(row: &mut TargetWfoRowWorkV1, route: ExecutionWorkRouteV1, succeeded: bool) {
     row.bind_request([3; 32]);
     {
-        let mut run = row.probe().begin(ExecutionWorkRouteV1::DirectTarget, [3; 32]).unwrap();
+        let mut run = row.probe().begin(route, [3; 32]).unwrap();
         let probe = run.probe();
         probe.record_account_start();
         probe.enter_scoring_bar(0);
@@ -143,6 +147,25 @@ fn unwind_retains_started_native_prefix_without_exposing_unstarted_rows() {
 }
 
 #[test]
+fn one_capture_allows_only_one_concurrent_invocation_owner() {
+    let capture = std::sync::Arc::new(TargetWfoWorkCaptureV1::new(1).unwrap());
+    let barrier = std::sync::Arc::new(std::sync::Barrier::new(2));
+    let threads = (0..2).map(|_| {
+        let capture = capture.clone();
+        let barrier = barrier.clone();
+        std::thread::spawn(move || {
+            let call = capture.begin(identity(false), vec![(11, 20)]);
+            let admitted = call.is_ok();
+            barrier.wait();
+            if let Ok(call) = call { call.finish(false); }
+            admitted
+        })
+    }).collect::<Vec<_>>();
+    assert_eq!(threads.into_iter().map(|thread| thread.join().unwrap()).filter(|admitted| *admitted).count(), 1);
+    assert_eq!(capture.snapshot().unwrap().rows.len(), 1);
+}
+
+#[test]
 fn checked_overflow_keeps_other_known_native_counts() {
     let capture = TargetWfoWorkCaptureV1::new(1).unwrap();
     let call = capture.begin(identity(false), vec![(11, 20)]).unwrap();
@@ -194,4 +217,38 @@ fn missing_output_mapping_cannot_certify_a_returned_batch() {
     let snapshot = call.finish(true);
     assert!(!snapshot.capture_complete);
     assert!(snapshot.rows[0].native_work.as_ref().unwrap().capture_complete);
+}
+
+#[test]
+fn detached_worker_sinks_preserve_generic_route_units_and_release_state() {
+    let capture = TargetWfoWorkCaptureV1::new(2).unwrap();
+    let mut request = identity(false);
+    request.route = ExecutionWorkRouteV1::GenericExecution;
+    let call = capture.begin(request, vec![(22, 20), (11, 20)]).unwrap();
+    let handles = (0..2).map(|ordinal| {
+        let sink = call.sink();
+        std::thread::spawn(move || observed_route(&mut sink.row(ordinal), ExecutionWorkRouteV1::GenericExecution, true))
+    }).collect::<Vec<_>>();
+    for handle in handles { handle.join().unwrap(); }
+    call.map_outputs([(11, 20), (22, 20)].into_iter());
+    let snapshot = call.finish(true);
+    assert!(snapshot.capture_complete);
+    assert_eq!(Arc::strong_count(&capture.state), 1);
+    for row in &snapshot.rows {
+        let probe = row.native_work.as_ref().unwrap();
+        assert_eq!(probe.scoring_unit, Some(ExecutionWorkRouteV1::GenericExecution.scoring_unit()));
+        assert_eq!((probe.commands, probe.fills), (Some(3), Some(2)));
+    }
+}
+
+#[test]
+fn late_worker_publication_cannot_reopen_a_frozen_unknown_tail() {
+    let capture = TargetWfoWorkCaptureV1::new(2).unwrap();
+    let call = capture.begin(identity(false), vec![(11, 20), (22, 20)]).unwrap();
+    let sink = call.sink();
+    observed(&mut call.row(0), true);
+    let snapshot = call.finish(false);
+    sink.row(1).nonexecution(TargetWfoWorkOutcomeV1::QueuedCanceled);
+    assert_eq!(capture.snapshot().unwrap(), snapshot);
+    assert!(!snapshot.rows[1].received && !snapshot.capture_complete);
 }

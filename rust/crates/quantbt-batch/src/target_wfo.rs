@@ -22,6 +22,7 @@ use super::{
     CandidateStatusCodeV2, FoldPlan, NativeWfoMetricMatrixV2, RuntimeBudgetV1, StableFingerprint,
     WfoCandidateMetricRowV2, WfoErrorTable, hex_bytes,
 };
+use super::wfo_activity::WfoActivityLease;
 use super::target_wfo_work::{
     TargetWfoRowWorkV1, TargetWfoWorkCallV1, TargetWfoWorkCaptureV1,
     TargetWfoWorkIdentityV1, TargetWfoWorkOutcomeV1, next_work_id,
@@ -573,11 +574,10 @@ impl NativeTargetWfoRuntimeV2 {
     }
 
     pub fn reset(&self) -> Result<(), String> {
+        let _activity = WfoActivityLease::acquire(&self.running,
+            "native target WFO runtime cannot reset during a score batch")?;
         if self.closed() {
             return Err("native target WFO runtime is closed".to_owned());
-        }
-        if self.running.load(Ordering::Acquire) {
-            return Err("native target WFO runtime cannot reset during a score batch".to_owned());
         }
         self.clear_cancellation();
         self.generation.fetch_add(1, Ordering::AcqRel);
@@ -585,9 +585,8 @@ impl NativeTargetWfoRuntimeV2 {
     }
 
     pub fn close(&self) -> Result<(), String> {
-        if self.running.load(Ordering::Acquire) {
-            return Err("native target WFO runtime cannot close during a score batch".to_owned());
-        }
+        let _activity = WfoActivityLease::acquire(&self.running,
+            "native target WFO runtime cannot close during a score batch")?;
         self.closed.store(true, Ordering::Release);
         Ok(())
     }
@@ -691,11 +690,9 @@ impl NativeTargetWfoRuntimeV2 {
                 .saturating_add(batch.ingest_bytes()),
             "native memory",
         )?;
-        self.running
-            .compare_exchange(false, true, Ordering::AcqRel, Ordering::Acquire)
-            .map_err(|_| {
-                "native target WFO runtime already has an active score batch".to_owned()
-            })?;
+        let _activity = WfoActivityLease::acquire(&self.running,
+            "native target WFO runtime already has an active score batch")?;
+        if self.closed() { return Err("native target WFO runtime is closed".to_owned()); }
         let work = match capture.map(|capture| {
             if expected_rows > capture.max_rows() {
                 return Err("target WFO work roster exceeds capture capacity before execution".to_owned());
@@ -721,13 +718,9 @@ impl NativeTargetWfoRuntimeV2 {
             }, roster)
         }).transpose() {
             Ok(work) => work,
-            Err(error) => {
-                self.running.store(false, Ordering::Release);
-                return Err(error);
-            }
+            Err(error) => return Err(error),
         };
         let mut result = self.run_active(batch, output, selected, work.as_ref());
-        self.running.store(false, Ordering::Release);
         if let Some(work) = work {
             let snapshot = work.finish(result.is_ok());
             if let Ok(matrix) = &mut result {
@@ -816,6 +809,7 @@ impl NativeTargetWfoRuntimeV2 {
         counters.completed_tasks = counters.completed_tasks.saturating_add(rows.len() as u64);
         Ok(NativeWfoMetricMatrixV2 {
             target_actual_work: None,
+            signal_actual_work: None,
             rows,
             errors: errors.values,
             errors_dropped: errors.dropped,
@@ -842,7 +836,7 @@ impl NativeTargetWfoRuntimeV2 {
         fold: FoldPlan,
         output: NativeOutputProfileV1,
         errors: &mut WfoErrorTable,
-        mut work: Option<&mut TargetWfoRowWorkV1<'_>>,
+        mut work: Option<&mut TargetWfoRowWorkV1>,
     ) -> (WfoCandidateMetricRowV2, usize) {
         let candidate_id = batch.candidate_id(candidate_index);
         let request = self.plan.request_for(
@@ -1126,6 +1120,23 @@ mod tests {
             )
             .unwrap(),
         )
+    }
+
+    #[test]
+    fn target_lifecycle_admission_keeps_generation_and_close_exclusive() {
+        let runtime = NativeTargetWfoRuntimeV2::new(plan()).unwrap();
+        let generation = runtime.generation();
+        {
+            let _activity = WfoActivityLease::acquire(&runtime.running, "busy").unwrap();
+            assert!(runtime.reset().is_err());
+            assert!(runtime.close().is_err());
+            assert_eq!(runtime.generation(), generation);
+            assert!(!runtime.closed());
+        }
+        runtime.reset().unwrap();
+        assert_eq!(runtime.generation(), generation + 1);
+        runtime.close().unwrap();
+        assert!(runtime.reset().is_err());
     }
 
     #[test]

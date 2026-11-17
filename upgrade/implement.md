@@ -50160,6 +50160,51 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Signal-WFO source result / 2026-11-17 UTC:**
+[report](../docs/upgrades/q121-16/SIGNAL_WFO_WORK_SOURCE_REPORT.md),
+[index](../docs/upgrades/q121-16/signal_wfo_work_source_result.json),
+[import recovery](../docs/upgrades/q121-16/SIGNAL_WFO_SOURCE_IMPORT_SUCCESSOR.md),
+[review successor](../docs/upgrades/q121-16/SIGNAL_WFO_REVIEW_SUCCESSOR.md).
+Original fold-runner/default-off observation now has a distinct typed schema/
+FullSession work unit and safe shared worker publication. Exclusive lifecycle
+admission spans score/reset/close/finalization; no new account or financial
+calculation.721current pure nodes/unchanged-threshold architecture/299historical
+target wire readbacks PASS, zero new native/account/compile/build/optimizer/fit.
+Initial collection and architecture FAILs/713historical PASS remain, not added
+to current count. Three read-only reviews; authored Rust/FFI tests NOT_RUN.
+Host157PIDs/63,718protected/11source transitions; no files/links deleted,
+scratch0/observedfree-45,056B/final5,777,907,712B, retained6,037,504B before
+publication. All source/preimages/artifacts/FAILs/data/alphas/env/cache kept.
+Current native producer/affected signal+target lifetime requalification need
+separate resource admission. Prior a678target144-cycle evidence is historical
+for its artifact, not promoted to new source; no completed optimizer rerun.
+Remaining RC owners/full-WFO/scoring/strict performance/16.8mandatory; no whole
+phase completion, CI/release or reduced scope.
+
+Source operational closeout adds17custody/RSS pure tests and final publication
+custody:150hostPIDs/63,767protected/1,838source pins, VmHWM74,936,320B, scratch0.
+The raw rusage575,373,312B launch counter is not current-image RSS authority;
+all resource/setup/nested-owner/cleanup FAILs stay unchanged. Corrected helper
+scratch cleanup257files/five internal links/free+1,122,304B/VmHWM21,725,184B.
+No cap increase, account replay or benchmark claim. The report's cumulative
+bookings include the unmeasured publication's conservative120seconds; source
+budget600seconds and02:00UTC18November stop remain. Rust/FFI/current artifacts
+and actual signal/affected-target lifetimes are still mandatory.
+
+**Signal-WFO original-owner source admission / 2026-11-17 UTC:** under the
+[source contract](../docs/upgrades/q121-16/SIGNAL_WFO_WORK_SOURCE_ADMISSION.md),
+add default-off single-batch observation through existing worker/fold runners,
+shared candidate/fold custody and distinct signal schema/FullSession work units.
+Keep account/RNG/ask-tell/default outputs and target wire contracts unchanged;
+missing native capability fails before dispatch. Pure/negative/retained-target
+readback/architecture gates first; Rust tests are authored but native execution/
+compile/build/actual lifecycle qualification need their own resource admission.
+Fresh02:00UTC18November source stop/600commandsseconds/RSS512MiB/retained48MiB/
+scratch32MiB/5GiB plus forecast; zero optimizer/native/build/CI/release here.
+Shared capture changes invalidate carrying a678/old target lifetime proof forward
+as new-source qualification; retain original results and requalify affected paths.
+All remaining16.7/16.8scope remains mandatory.
+
 **Persistent target-WFO result / 2026-11-17 UTC:**
 [report](../docs/upgrades/q121-16/TARGET_WFO_OWNER_LIFETIME_REPORT.md),
 [index](../docs/upgrades/q121-16/target_wfo_owner_lifetime_result.json).

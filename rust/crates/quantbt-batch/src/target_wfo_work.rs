@@ -1,15 +1,16 @@
-//! Optional, invocation-local custody for the target-WFO bypass owner.
+//! Invocation-local candidate/fold custody shared by the two WFO owners.
 
 use std::collections::BTreeMap;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard};
 
 use quantbt_domain::execution_work::{
-    EXECUTION_WORK_SCHEMA_V1, TARGET_SCORING_WORK_UNIT_V1, ExecutionWorkProbeV1,
+    EXECUTION_WORK_SCHEMA_V1, ExecutionWorkProbeV1,
     ExecutionWorkRouteV1, ExecutionWorkSnapshotV1, ExecutionWorkStatusV1,
 };
 
 pub const TARGET_WFO_WORK_SCHEMA_V1: &str = "quantbt.target_wfo.actual_work_capture.v1";
+pub const SIGNAL_WFO_WORK_SCHEMA_V1: &str = "quantbt.signal_wfo.actual_work_capture.v1";
 pub const MAX_TARGET_WFO_WORK_ROWS: usize = 65_536;
 static NEXT_WORK_ID: AtomicU64 = AtomicU64::new(1);
 
@@ -34,6 +35,7 @@ pub enum TargetWfoWorkOutcomeV1 {
     QueuedCanceled,
     DeadlineExceeded,
     ConstructionFailed,
+    BudgetExceeded,
     NativeSuccess,
     NativeFailed,
     NativeUnwound,
@@ -43,7 +45,7 @@ pub enum TargetWfoWorkOutcomeV1 {
 impl TargetWfoWorkOutcomeV1 {
     #[must_use]
     pub const fn nonexecution(self) -> bool {
-        matches!(self, Self::QueuedCanceled | Self::DeadlineExceeded | Self::ConstructionFailed)
+        matches!(self, Self::QueuedCanceled | Self::DeadlineExceeded | Self::ConstructionFailed | Self::BudgetExceeded)
     }
 }
 
@@ -71,7 +73,7 @@ impl TargetWfoWorkRowV1 {
         self.native_work.as_ref().is_some_and(|probe| {
             probe.capture_complete
                 && probe.schema == EXECUTION_WORK_SCHEMA_V1
-                && probe.scoring_unit == Some(TARGET_SCORING_WORK_UNIT_V1)
+                && probe.scoring_unit == Some(identity.route.scoring_unit())
                 && probe.progress_valid
                 && probe.route == Some(identity.route)
                 && Some(probe.request_fingerprint) == self.request_fingerprint
@@ -116,7 +118,20 @@ enum CaptureState {
 
 pub struct TargetWfoWorkCaptureV1 {
     max_rows: usize,
-    state: Mutex<CaptureState>,
+    state: Arc<Mutex<CaptureState>>,
+}
+
+fn lock_state(state: &Mutex<CaptureState>) -> MutexGuard<'_, CaptureState> {
+    match state.lock() {
+        Ok(state) => state,
+        Err(poisoned) => {
+            let mut state = poisoned.into_inner();
+            if let CaptureState::Active(active) = &mut *state {
+                active.invalid_reason.get_or_insert("LOCK_POISONED");
+            }
+            state
+        }
+    }
 }
 
 impl TargetWfoWorkCaptureV1 {
@@ -124,7 +139,7 @@ impl TargetWfoWorkCaptureV1 {
         if !(1..=MAX_TARGET_WFO_WORK_ROWS).contains(&max_rows) {
             return Err("target WFO work max_rows must be in 1..=65536".to_owned());
         }
-        Ok(Self { max_rows, state: Mutex::new(CaptureState::Ready) })
+        Ok(Self { max_rows, state: Arc::new(Mutex::new(CaptureState::Ready)) })
     }
 
     #[must_use]
@@ -133,16 +148,7 @@ impl TargetWfoWorkCaptureV1 {
     }
 
     fn lock(&self) -> MutexGuard<'_, CaptureState> {
-        match self.state.lock() {
-            Ok(state) => state,
-            Err(poisoned) => {
-                let mut state = poisoned.into_inner();
-                if let CaptureState::Active(active) = &mut *state {
-                    active.invalid_reason.get_or_insert("LOCK_POISONED");
-                }
-                state
-            }
-        }
+        lock_state(&self.state)
     }
 
     pub fn snapshot(&self) -> Result<Arc<TargetWfoWorkSnapshotV1>, String> {
@@ -216,34 +222,12 @@ pub(crate) struct TargetWfoWorkCallV1<'a> {
 }
 
 impl TargetWfoWorkCallV1<'_> {
-    pub(crate) fn row(&self, ordinal: usize) -> TargetWfoRowWorkV1<'_> {
-        TargetWfoRowWorkV1 {
-            call: self, ordinal, request_fingerprint: None,
-            probe: ExecutionWorkProbeV1::new(), published: false,
-        }
+    pub(crate) fn row(&self, ordinal: usize) -> TargetWfoRowWorkV1 {
+        TargetWfoRowWorkV1::new(self.sink(), ordinal)
     }
 
-    fn record(
-        &self,
-        ordinal: usize,
-        outcome: TargetWfoWorkOutcomeV1,
-        request_fingerprint: Option<[u8; 32]>,
-        native_work: Option<ExecutionWorkSnapshotV1>,
-    ) {
-        let mut state = self.capture.lock();
-        let CaptureState::Active(active) = &mut *state else { return; };
-        let Some(row) = active.rows.get_mut(ordinal) else {
-            active.invalid_reason.get_or_insert("ROW_ORDINAL_OUT_OF_RANGE");
-            return;
-        };
-        if row.received {
-            active.invalid_reason.get_or_insert("DUPLICATE_ROW_PUBLICATION");
-            return;
-        }
-        row.request_fingerprint = request_fingerprint;
-        row.native_work = native_work;
-        row.outcome = Some(outcome);
-        row.received = true;
+    pub(crate) fn sink(&self) -> WfoWorkPublicationSinkV1 {
+        WfoWorkPublicationSinkV1 { state: Arc::clone(&self.capture.state) }
     }
 
     pub(crate) fn map_outputs(&self, keys: impl Iterator<Item = (u64, u32)>) {
@@ -281,15 +265,49 @@ impl Drop for TargetWfoWorkCallV1<'_> {
     }
 }
 
-pub(crate) struct TargetWfoRowWorkV1<'a> {
-    call: &'a TargetWfoWorkCallV1<'a>,
+#[derive(Clone)]
+pub(crate) struct WfoWorkPublicationSinkV1 {
+    state: Arc<Mutex<CaptureState>>,
+}
+
+impl WfoWorkPublicationSinkV1 {
+    pub(crate) fn row(&self, ordinal: usize) -> TargetWfoRowWorkV1 {
+        TargetWfoRowWorkV1::new(self.clone(), ordinal)
+    }
+
+    fn record(&self, ordinal: usize, outcome: TargetWfoWorkOutcomeV1,
+              request_fingerprint: Option<[u8; 32]>, native_work: Option<ExecutionWorkSnapshotV1>) {
+        let mut state = lock_state(&self.state);
+        // Late workers cannot reopen a failed caller's frozen prefix.
+        let CaptureState::Active(active) = &mut *state else { return; };
+        let Some(row) = active.rows.get_mut(ordinal) else {
+            active.invalid_reason.get_or_insert("ROW_ORDINAL_OUT_OF_RANGE");
+            return;
+        };
+        if row.received {
+            active.invalid_reason.get_or_insert("DUPLICATE_ROW_PUBLICATION");
+            return;
+        }
+        row.request_fingerprint = request_fingerprint;
+        row.native_work = native_work;
+        row.outcome = Some(outcome);
+        row.received = true;
+    }
+}
+
+pub(crate) struct TargetWfoRowWorkV1 {
+    sink: WfoWorkPublicationSinkV1,
     ordinal: usize,
     request_fingerprint: Option<[u8; 32]>,
     probe: ExecutionWorkProbeV1,
     published: bool,
 }
 
-impl TargetWfoRowWorkV1<'_> {
+impl TargetWfoRowWorkV1 {
+    fn new(sink: WfoWorkPublicationSinkV1, ordinal: usize) -> Self {
+        Self { sink, ordinal, request_fingerprint: None,
+            probe: ExecutionWorkProbeV1::new(), published: false }
+    }
     pub(crate) fn bind_request(&mut self, fingerprint: [u8; 32]) {
         self.request_fingerprint = Some(fingerprint);
     }
@@ -303,7 +321,7 @@ impl TargetWfoRowWorkV1<'_> {
     }
 
     pub(crate) fn nonexecution(&mut self, outcome: TargetWfoWorkOutcomeV1) {
-        self.call.record(self.ordinal, outcome, None, None);
+        self.sink.record(self.ordinal, outcome, None, None);
         self.published = true;
     }
 
@@ -314,12 +332,12 @@ impl TargetWfoRowWorkV1<'_> {
             ExecutionWorkStatusV1::Unwound => TargetWfoWorkOutcomeV1::NativeUnwound,
             _ => TargetWfoWorkOutcomeV1::NativeAbandoned,
         };
-        self.call.record(self.ordinal, outcome, self.request_fingerprint, Some(snapshot));
+        self.sink.record(self.ordinal, outcome, self.request_fingerprint, Some(snapshot));
         self.published = true;
     }
 }
 
-impl Drop for TargetWfoRowWorkV1<'_> {
+impl Drop for TargetWfoRowWorkV1 {
     fn drop(&mut self) {
         if !self.published && self.request_fingerprint.is_some() {
             // Keep the probe outside account/request state, including unwind prefixes.
