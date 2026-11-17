@@ -1,0 +1,423 @@
+{
+  "all_18_production_files_exact_research_bytes": true,
+  "architecture": {
+    "native_financial_or_jit_calls": 0,
+    "status": "PASS_CANONICAL_ARCHITECTURE",
+    "violations": [],
+    "wall_seconds": 0.35627504787407815
+  },
+  "canonical_base": "e79c0c4",
+  "command_seconds_before_cleanup": 49.59200760535896,
+  "compatibility": {
+    "cross_route_scoring_calendar_equivalence": false,
+    "defaults_changed": false,
+    "internal_rust_struct_literal_migration_required": true,
+    "native_probe_completeness_not_successful_accounts": true,
+    "numba_steps_exclude_opening": true,
+    "old_wheel_missing_work_capability": "UNAVAILABLE_NOT_FABRICATED_COUNTERS",
+    "python_capture_keyword_only": true,
+    "target_steps_include_opening": true
+  },
+  "current_native_artifact_status": "OLD_1913_WHEEL_HISTORICAL_ONLY_NOT_CURRENT_RUST_SOURCE_AUTHORITY",
+  "current_passed_nodes": 1083,
+  "fixture_sha256": "ec38acd789bf8b8ead3f05868bf4892c826aaf5be392820aceb03e5f8af2c98f",
+  "full_goal_complete": false,
+  "historical_receipts_rewritten": false,
+  "independent_review": "NO_CONCRETE_MUST_FIX_RUST_DEFECT_STATIC_REVIEW_ONLY",
+  "new_test_dependency_fixes": 2,
+  "no_ci_push_release_publish": true,
+  "old_wheel_sha256": "1913a40caa649dfc866c134e4dad055bf95e3d5007ddc9c2f676d3e3fb43f4f0",
+  "original_pin_custody": {
+    "files_deleted": 0,
+    "final_free_bytes": 8495943680,
+    "final_free_inodes": 5919945,
+    "host_pids_checked": 157,
+    "links_deleted": 0,
+    "native_financial_or_jit_calls": 0,
+    "observed_free_delta_bytes": 12288,
+    "old_receipts_seals_and_artifacts_modified": false,
+    "original_live_pins_unchanged": 7969,
+    "original_pins_total": 7977,
+    "original_source_pins_resolved_from_exact_preimages": 8,
+    "process_local_peak_rss_bytes": 38555648,
+    "protected_files": 32714,
+    "retained_bytes": 6791168,
+    "retained_limit_bytes": 33554432,
+    "scratch_remaining_bytes": 0,
+    "status": "PASS_CANONICAL_SOURCE_HOST_CUSTODY_AND_EXACT_TEST_CLEANUP",
+    "wall_seconds": 6.984648247016594
+  },
+  "phase_16_6": "CLOSED_SCOPED",
+  "phase_16_7": "OPEN",
+  "phase_16_8": "OPEN",
+  "portable_sdk_fixture_files": 1,
+  "prior_source_failure": {
+    "failed": 1,
+    "passed": 47,
+    "previous_passes_requalified_due_module_dependency_change": true,
+    "reason": "Research-only fixture path absent in canonical repository; no account/JIT execution",
+    "retained": true
+  },
+  "production_python_files": 12,
+  "production_rust_files": 6,
+  "references": {
+    "RUST_REVIEW.md": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/canonical-work-integration-01/RUST_REVIEW.md",
+      "sha256": "dc954d2d190bbc17cdc5d80d8a34f8c343812c77012e2b0f1572076a0e804beb"
+    },
+    "architecture-02-receipt.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/canonical-work-integration-01/architecture-02-receipt.json",
+      "sha256": "966db6b26b4ef1e73aaf497cec11583d3221eb4d2f2bcbd039c7bd9d2e77d9f0"
+    },
+    "architecture-02/result.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/canonical-work-integration-01/architecture-02/result.json",
+      "sha256": "976a9b440731fde22383993ba55b840165980a66b314f4c28742a93d50b0e29f"
+    },
+    "cleanup/inventory.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/canonical-work-integration-01/cleanup/inventory.json",
+      "sha256": "b900bab4d0bd7151eb31965b63512a4118e94fcd2c504104bb6b8a8024f059c2"
+    },
+    "cleanup/protected-delta.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/canonical-work-integration-01/cleanup/protected-delta.json",
+      "sha256": "6131abd47dda292c776c63e295adfa62cdfb4b7269a865f61801e68dad5e5ab9"
+    },
+    "cleanup/result.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/canonical-work-integration-01/cleanup/result.json",
+      "sha256": "533747742f83435e1b2f473be4e9a733283ba842efc80238d910cddf7e66496b"
+    },
+    "entry.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/canonical-work-integration-01/entry.json",
+      "sha256": "9c29b102cf5f5b6a74630417df0b2274b1d92b13a133beb331212c9924d0bccd"
+    },
+    "preimages.tar": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/canonical-work-integration-01/preimages.tar",
+      "sha256": "690a2915269081321f5272cfbf8fe2da515a9c67c6141955c8af2423a35b54aa"
+    },
+    "prepare.py": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/canonical-work-integration-01/prepare.py",
+      "sha256": "8e2aedb3d1636ab556f80d06de8c5dc1d4a54293ba0c4cdb20d4e3eb50f71eda"
+    },
+    "pure-02-receipt.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/canonical-work-integration-01/pure-02-receipt.json",
+      "sha256": "80721f5c84b3c6ee7f175b213bbfd9a64eda6953e06ead1b988356a4911f7aa3"
+    },
+    "pure-02/collection.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/canonical-work-integration-01/pure-02/collection.json",
+      "sha256": "9da2b962e25e001766e9f97b4798ed3a57967100906c6be657bbc27669563082"
+    },
+    "pure-02/entry.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/canonical-work-integration-01/pure-02/entry.json",
+      "sha256": "707b9d0739ffa280270086f2eee1d8f30902493b4d12b4ba0164b7fd7a26750c"
+    },
+    "pure-02/junit.xml": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/canonical-work-integration-01/pure-02/junit.xml",
+      "sha256": "5dfd3d8f9996d042509f6c01c1fccc4ea0a1719d594bcd36c8478917f3be1701"
+    },
+    "pure-02/outcome.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/canonical-work-integration-01/pure-02/outcome.json",
+      "sha256": "465768ef600e59ca48064a6d3bfca06e61072b929817b3bb370000f5adbda455"
+    },
+    "pure-02/result.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/canonical-work-integration-01/pure-02/result.json",
+      "sha256": "72cb2bc99e2fe15ccfa16339438502bb5c88e4dcaa44414f0ad250776f8533e3"
+    },
+    "pure-receipt.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/canonical-work-integration-01/pure-receipt.json",
+      "sha256": "1875ac03dba26540ede2fb917285afd0f559322b9b891369db95f78dc1661a89"
+    },
+    "pure/entry.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/canonical-work-integration-01/pure/entry.json",
+      "sha256": "e45d5da08e9cdbf14fc05b6d97d3e3d4eb957b8d51310811971d8cdb78b12162"
+    },
+    "pure/failure.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/canonical-work-integration-01/pure/failure.json",
+      "sha256": "411aa37ed34ca7c9cd7e22d54c523802ad6378e9be5ea86e477ea012631d5d11"
+    },
+    "pure/outcome.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/canonical-work-integration-01/pure/outcome.json",
+      "sha256": "fffacae78d10270316b6208311b3b552fa0bd30f76c3cfd5152dbd1b5e981365"
+    },
+    "run-source-02.py": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/canonical-work-integration-01/run-source-02.py",
+      "sha256": "1f1518515a74e5b27fe7056a1b78ca8ee616125b128e1cb61c52056a967ce79e"
+    },
+    "run-source.py": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/canonical-work-integration-01/run-source.py",
+      "sha256": "a2257c5338de9e761e60c27111d192c411013bbde15337f4e74b9f3b8ce2e239"
+    },
+    "source-02-result.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/canonical-work-integration-01/source-02-result.json",
+      "sha256": "39de5c81ccced1b14daf93b5b239bea2f54cbec374532ddb42601a3bf52ad375"
+    },
+    "source-02.py": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/canonical-work-integration-01/source-02.py",
+      "sha256": "f4cb2886eaaee181d248a726e10726e1c72c88dbd573204aece1b52f5687e58c"
+    },
+    "source-controller-failure.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/canonical-work-integration-01/source-controller-failure.json",
+      "sha256": "6534eebdae1f30eb73c3aee1a0243d58831e16bba0f7b6e35ed722e4ffd860d9"
+    },
+    "source-successor-02.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/canonical-work-integration-01/source-successor-02.json",
+      "sha256": "8cc87b48283132af01e9b8947f526adc5a1734546603c0fdf902027b8f2648c7"
+    },
+    "source.py": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/canonical-work-integration-01/source.py",
+      "sha256": "0983563eb699bf2427298effa26cca886f91c1af01edfb3021b4e145363fe063"
+    },
+    "transition-02.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/canonical-work-integration-01/transition-02.json",
+      "sha256": "fddb3ff8385bd5c967ad00b6c469f2606b3e0a052d6dde8388f2d385ba790ee5"
+    },
+    "transition.json": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/canonical-work-integration-01/transition.json",
+      "sha256": "bed162a671cb831a063b0da9760d9b18d0ab5993244ea3b633d372a596f13b50"
+    }
+  },
+  "remaining_required": [
+    "Offline Rust tests and exact new native wheel/FFI qualification",
+    "Actual Numba JIT enabled/disabled/baseline financial parity and work ownership",
+    "Original matched Mode1 campaign; keep old regression and missing historical work authority visible",
+    "Other owners/reset/cancel/fault/soak and final Q121-16.8 qualification"
+  ],
+  "research_commit": "f2636b3",
+  "schema": "quantbt.q121167.canonical_work_source_integration.v1",
+  "scope_reduced": false,
+  "source_guard_outcome": {
+    "completed_nodes": 1083,
+    "denied": [],
+    "exit_code": 0,
+    "failed": 0,
+    "io_denials": [],
+    "native_import_denials": [],
+    "passed": 1083,
+    "skipped": 0
+  },
+  "source_only_scope": {
+    "actual_native_calls": 0,
+    "builds": 0,
+    "financial_invocations": 0,
+    "jit_compilations": 0,
+    "learner_fits": 0,
+    "network": 0,
+    "optimizer_proposals": 0,
+    "public_package_import_qualified": false
+  },
+  "source_suites": [
+    "tests/q12116/test_stable_candidate_ids.py",
+    "tests/q12116/test_target_wfo_work.py",
+    "tests/q12116/test_target_wfo_work_bridge.py",
+    "tests/q12116/test_numba_units_work_source.py",
+    "tests/q12116/test_numba_unit_identity.py",
+    "tests/q12116/test_numba_unit_capture.py",
+    "tests/q12116/test_numba_unit_wiring.py",
+    "tests/q12116/test_numba_unit_integration.py",
+    "tests/q12116/test_numba_unit_ledger.py",
+    "tests/q12116/test_work_capture.py",
+    "tests/q12116/test_work_lineage.py",
+    "tests/q12116/test_source_work_plan.py",
+    "tests/q12116/test_legacy_work_capture.py",
+    "tests/q12116/test_legacy_work_ledger.py",
+    "tests/q12116/test_work_counter_reducer.py"
+  ],
+  "status": "SOURCE_INTEGRATED_RUNTIME_QUALIFICATION_PENDING",
+  "test_files": 9,
+  "transition": [
+    {
+      "current_sha256": "2a5c454cc9dc6c8589cf7a1d093589af4918bb4fb997b3858705346d7c3cda94",
+      "old_git_revision": "e79c0c4",
+      "old_sha256": "b327a75a1d5ffe4246de6d6915d2b982f8c5110d021f11dfc17557eab4fcd7ad",
+      "path": "src/quantbt/backends/native_vectorized.py",
+      "source_git_revision": "f2636b3"
+    },
+    {
+      "current_sha256": "0c8782dd44a5d6e45703bef19319de948fbbf1f9af45488e0d42f2f732a33871",
+      "old_git_revision": "e79c0c4",
+      "old_sha256": "23d3841095bdc11fdab53cbae8b2309e1b2150905ed81e0ef82c9e61372830e8",
+      "path": "src/quantbt/backends/native_wfo_support.py",
+      "source_git_revision": "f2636b3"
+    },
+    {
+      "current_sha256": "7d25d4991d1fdbed96e136ac5daafd478a2b5de30ae309be03425cc7d0b2d8a0",
+      "old_git_revision": "e79c0c4",
+      "old_sha256": "43af9ed0668eee19ebd6d6a9377beed6246bda0d932514be8b48d369e12d6c8d",
+      "path": "src/quantbt/backends/native_wfo_target.py",
+      "source_git_revision": "f2636b3"
+    },
+    {
+      "current_sha256": "dc1cce571742637b029ab7fe556b4af0faf360dd7e0d177e593dc1760bddc0d7",
+      "old_git_revision": "e79c0c4",
+      "old_sha256": null,
+      "path": "src/quantbt/backends/numba_unit_observation.py",
+      "source_git_revision": "f2636b3"
+    },
+    {
+      "current_sha256": "ed66865ad647f1c7a4bdad909106c0247d7d0a51cc40763d27884fb2b34cbd4c",
+      "old_git_revision": "e79c0c4",
+      "old_sha256": null,
+      "path": "src/quantbt/backends/target_wfo_work.py",
+      "source_git_revision": "f2636b3"
+    },
+    {
+      "current_sha256": "0794a55e81d0a4ababa0874ef94a566e8a521def2e896bd7e922c758bc87f27e",
+      "old_git_revision": "e79c0c4",
+      "old_sha256": null,
+      "path": "src/quantbt/core/numba_units_work.py",
+      "source_git_revision": "f2636b3"
+    },
+    {
+      "current_sha256": "478246b2bfd8985e8eb62b847ec8096bdeb1cba2771e2795dd087f30aa0f77ca",
+      "old_git_revision": "e79c0c4",
+      "old_sha256": "739133d9d70360a6539d9c9dc184c0b570c3feed731f48dc9ffd136e5c6543da",
+      "path": "src/quantbt/core/vectorized.py",
+      "source_git_revision": "f2636b3"
+    },
+    {
+      "current_sha256": "ccc8cb0838dd4879c6214c8975a0b2aabbfb81f87979d5f47f6af28ab68a9cff",
+      "old_git_revision": "e79c0c4",
+      "old_sha256": null,
+      "path": "src/quantbt/optimization/numba_unit_capture.py",
+      "source_git_revision": "f2636b3"
+    },
+    {
+      "current_sha256": "fd83c43e4b0bc79b6bc88b7d37b8176c84b830d65f8a333bb913935f8e28bd6a",
+      "old_git_revision": "e79c0c4",
+      "old_sha256": null,
+      "path": "src/quantbt/optimization/numba_unit_identity.py",
+      "source_git_revision": "f2636b3"
+    },
+    {
+      "current_sha256": "ce66b31c623b5f684604960bdf3edaace22357a14a2f283f01ffd75fe34bd533",
+      "old_git_revision": "e79c0c4",
+      "old_sha256": null,
+      "path": "src/quantbt/optimization/numba_unit_ledger.py",
+      "source_git_revision": "f2636b3"
+    },
+    {
+      "current_sha256": "98799849acdf4511f999fbf017b604e4ae395081de2feb10be8787e1453fdb06",
+      "old_git_revision": "e79c0c4",
+      "old_sha256": null,
+      "path": "src/quantbt/optimization/target_wfo_work.py",
+      "source_git_revision": "f2636b3"
+    },
+    {
+      "current_sha256": "ee36e25bed520d17ccba16504bea45eef88149ddfa177785cbd15e85f065a5a5",
+      "old_git_revision": "e79c0c4",
+      "old_sha256": "8d918814ec6e257a8c08fe1bd04f2c9c881849bfef5457027bf6c6a9754745e7",
+      "path": "src/quantbt/optimization/work_capture.py",
+      "source_git_revision": "f2636b3"
+    },
+    {
+      "current_sha256": "b81e5a55a9ed72fc7b84a23503160bf4580e23a8b691f409c54b80f3d746dfaf",
+      "old_git_revision": "e79c0c4",
+      "old_sha256": "a46b994f1014bcf37146bd97e04728aa284b5ede0f1bb47712da2b6dc7250be1",
+      "path": "rust/crates/quantbt-batch/src/lib.rs",
+      "source_git_revision": "f2636b3"
+    },
+    {
+      "current_sha256": "c1fdf337a2150871b27dbb70720388d34159473ba6baba4d5731943b84e844ed",
+      "old_git_revision": "e79c0c4",
+      "old_sha256": "0c33c4785699f97447b08bd51ed17a25c86f35038ce08c9b563c2542fc254314",
+      "path": "rust/crates/quantbt-batch/src/target_wfo.rs",
+      "source_git_revision": "f2636b3"
+    },
+    {
+      "current_sha256": "c8f211a5d4fbbbd3803c167d959e2b6d141ad7220684ffc82060c872aeaf7093",
+      "old_git_revision": "e79c0c4",
+      "old_sha256": null,
+      "path": "rust/crates/quantbt-batch/src/target_wfo_work.rs",
+      "source_git_revision": "f2636b3"
+    },
+    {
+      "current_sha256": "f7423bf89ea8847f682185d20e36c9ef6cccdcc74158756588915e564b558fcc",
+      "old_git_revision": "e79c0c4",
+      "old_sha256": null,
+      "path": "rust/crates/quantbt-batch/src/target_wfo_work_tests.rs",
+      "source_git_revision": "f2636b3"
+    },
+    {
+      "current_sha256": "98264a1d06fc7506d49a9c64e65e3a8882049988cea7ec45734e03b409784396",
+      "old_git_revision": "e79c0c4",
+      "old_sha256": "b781b02c1b9682f7866f4ab912126d536f925f0dfdd04fb358f5e6e20bca8451",
+      "path": "rust/native_event/src/lib.rs",
+      "source_git_revision": "f2636b3"
+    },
+    {
+      "current_sha256": "96cefb0e80ee6851616d53bd9f6d9e27cccf9440c259c0f53bee8639de157cb7",
+      "old_git_revision": "e79c0c4",
+      "old_sha256": null,
+      "path": "rust/native_event/src/target_wfo_work.rs",
+      "source_git_revision": "f2636b3"
+    },
+    {
+      "current_sha256": "1f1b1b425304f61bd28d578045b0fd10c51b44e633e75406849cd37b12e4127c",
+      "old_git_revision": "e79c0c4",
+      "old_sha256": null,
+      "path": "tests/q12116/test_stable_candidate_ids.py",
+      "source_git_revision": "f2636b3"
+    },
+    {
+      "current_sha256": "1520899f0f087d6b0dd62446fbf24f197c03ad7b102d7ce5ce060baab210fd50",
+      "old_git_revision": "e79c0c4",
+      "old_sha256": null,
+      "path": "tests/q12116/test_target_wfo_work.py",
+      "source_git_revision": "f2636b3"
+    },
+    {
+      "current_sha256": "35233510a61d5e68fab6286841b64b237006da3ca6d6ae1b95adafdd781e1283",
+      "old_git_revision": "e79c0c4",
+      "old_sha256": null,
+      "path": "tests/q12116/test_target_wfo_work_bridge.py",
+      "source_git_revision": "f2636b3"
+    },
+    {
+      "current_sha256": "6df275379f5ebf8261741c7973df98e7f1d1c48718e3724362c9f159d1fd41cd",
+      "old_git_revision": "e79c0c4",
+      "old_sha256": null,
+      "path": "tests/q12116/test_numba_units_work_source.py",
+      "source_git_revision": "f2636b3"
+    },
+    {
+      "current_sha256": "70b58d3947094c7f444cde24e2f24473683121ce2d313d7f7919e9dc7d639340",
+      "old_git_revision": "e79c0c4",
+      "old_sha256": null,
+      "path": "tests/q12116/test_numba_unit_identity.py",
+      "source_git_revision": "f2636b3"
+    },
+    {
+      "current_sha256": "d75d43c81b2e63ef89e41b8fbe4dd7024a19090a05a5635a4c60eb03dede9c13",
+      "old_git_revision": "e79c0c4",
+      "old_sha256": null,
+      "path": "tests/q12116/test_numba_unit_capture.py",
+      "source_git_revision": "f2636b3"
+    },
+    {
+      "current_sha256": "c06bfd8d328cb8a0d3228a452fd42d9b59ef3c9c37f7019989031094671943ff",
+      "old_git_revision": "e79c0c4",
+      "old_sha256": null,
+      "path": "tests/q12116/test_numba_unit_wiring.py",
+      "source_git_revision": "f2636b3"
+    },
+    {
+      "current_sha256": "ad17d70419be1bc2672a545600e54a2485deb42a18682e7d533c4b5c6f6ff2cb",
+      "old_git_revision": "e79c0c4",
+      "old_sha256": null,
+      "path": "tests/q12116/test_numba_unit_integration.py",
+      "source_git_revision": "f2636b3"
+    },
+    {
+      "current_sha256": "4a2154cd1e87d3d32c1058fdf25a8a7dcfc954d479fd6b1a703149fe165e5d22",
+      "old_git_revision": "e79c0c4",
+      "old_sha256": null,
+      "path": "tests/q12116/test_numba_unit_ledger.py",
+      "source_git_revision": "f2636b3"
+    },
+    {
+      "current_sha256": "ec38acd789bf8b8ead3f05868bf4892c826aaf5be392820aceb03e5f8af2c98f",
+      "old_git_revision": "e79c0c4",
+      "old_sha256": null,
+      "path": "tests/q12116/fixtures/actual_work_source_baselines.json",
+      "source_git_revision": "PRESERVED_E79C0C4_SDK_METHOD_AST"
+    }
+  ]
+}

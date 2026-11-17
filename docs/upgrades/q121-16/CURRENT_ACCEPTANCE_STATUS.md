@@ -20,6 +20,22 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Latest canonical source integration, 17 November 2026 UTC:**
+[report](CANONICAL_WORK_SOURCE_INTEGRATION_REPORT.md),
+[index](canonical_work_source_integration_result.json). The remaining12Python/
+6Rust production delta fromWTf2636b3 is now in canonical source, exact bytes;
+9focused suites plus6existing source suites give1,083currentPASS/architecture/
+boundaryPASS. Zero actual native/JIT/account/optimizer/fit/build/network.
+Initial47PASS/1FAIL from private fixture dependency retained; two test-module
+dependencies now use a hash-pinned portable SDK fixture verified against old
+source ASTs. Host157PIDs/32,714protected:7,969original pins live unchanged,
+8source pins resolved to exact preimages, no historical receipt/seal rewrite.
+Scratch0;0files/links deleted, observedfree+12,288B; retained6,791,168B/32MiB.
+Old1913wheel is historical only, not current Rust authority. Offline native/
+FFI qualification, actual Numbaruns, matched Mode1, otherowners/reset/cancel/
+soak and16.8remainOPEN. Rust struct-literal migration and distinct target/
+Numba bar units are explicit; no runtime capability/performance promotion.
+
 **Latest Mode1 original-owner worker qualification, 17 November 2026 UTC:**
 [report](MODE1_UNPROFILED_WORKER_QUALIFICATION_REPORT.md),
 [index](mode1_unprofiled_worker_qualification_result.json). WTf2636b3 qualifies

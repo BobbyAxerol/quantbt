@@ -49965,6 +49965,24 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 <a id="q121-16-7"></a>
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Canonical source integration /2026-11-17UTC:**
+[report](../docs/upgrades/q121-16/CANONICAL_WORK_SOURCE_INTEGRATION_REPORT.md),
+[index](../docs/upgrades/q121-16/canonical_work_source_integration_result.json).
+12Python/6Rust production files now exactly match reviewedWTf2636b3 source;
+9focused tests plus6existing suites:1,083current sourcePASS, architecture and
+no-runtime boundaryPASS.0native/JIT/account/search/fit/build/network. Initial
+47PASS/1private-fixtureFAIL retained; two test dependency fixes use a portable
+SDK-source fixture with preimage AST/hash proof. Host157PIDs/32,714protected,
+7,969original live pins unchanged/8intentionally changed source pins resolved
+to exact preserved preimages. No oldseal/receipt/artifact rewrite. Scratch0,
+0files/links removed, observedfree+12,288B, retained6,791,168B/32MiB. Source
+debit49.592008s beforecleanup; successfulsuite28.320601s/109,973,504BownedRSS.
+Old1913nativewheel is historical authority only afterRustchange. OfflineRust/
+newexactwheel/FFI and actualNumbaJIT baseline/off/on remain required before
+runtime claims; matchedMode1/otherowners/reset/cancel/soak and16.8stillOPEN.
+Targetopening-inclusive/Numbaexecutable calendars differ; Ruststruct-literal
+migration explicit. No methods/defaults/CI/release/scope reduction.
+
 **Original-owner full worker qualification /2026-11-17UTC:**
 [report](../docs/upgrades/q121-16/MODE1_UNPROFILED_WORKER_QUALIFICATION_REPORT.md),
 [index](../docs/upgrades/q121-16/mode1_unprofiled_worker_qualification_result.json).

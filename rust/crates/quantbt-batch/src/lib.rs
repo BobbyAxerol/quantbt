@@ -22,6 +22,7 @@ use quantbt_execution::{
 use quantbt_strategy_ir::{PARAMETER_WIDTH, StrategyProgram};
 
 pub mod target_wfo;
+pub mod target_wfo_work;
 
 #[repr(transparent)]
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Hash, Ord, PartialOrd)]
@@ -1146,6 +1147,7 @@ impl PreparedWfoSignalBatchV2 {
 /// string per row.
 #[derive(Clone, Debug)]
 pub struct NativeWfoMetricMatrixV2 {
+    pub target_actual_work: Option<Arc<target_wfo_work::TargetWfoWorkSnapshotV1>>,
     pub rows: Vec<WfoCandidateMetricRowV2>,
     pub errors: Vec<String>,
     pub errors_dropped: usize,
@@ -1632,6 +1634,7 @@ impl NativeWfoRuntimeV2 {
             .lock()
             .expect("native WFO counter lock poisoned");
         Ok(NativeWfoMetricMatrixV2 {
+            target_actual_work: None,
             rows,
             errors,
             errors_dropped,

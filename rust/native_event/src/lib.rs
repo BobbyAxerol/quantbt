@@ -10,6 +10,7 @@ mod feedback_session;
 mod feedback_financial;
 mod prepared_evaluation;
 mod execution_work_capture;
+mod target_wfo_work;
 #[cfg(feature = "qms-numeric-candidate")]
 mod qms_numeric;
 mod reactive_hot_loop;
@@ -6383,6 +6384,12 @@ impl NativeWfoMetricMatrixCore {
 
 #[pymethods]
 impl NativeWfoMetricMatrixCore {
+    fn actual_work_v1(&self) -> Option<target_wfo_work::NativeTargetWfoWorkSnapshotCore> {
+        self.inner.target_actual_work.as_ref().map(|snapshot| {
+            target_wfo_work::NativeTargetWfoWorkSnapshotCore { inner: Arc::clone(snapshot) }
+        })
+    }
+
     #[getter]
     fn candidate_id(&self, py: Python<'_>) -> Py<PyArray1<u64>> {
         self.candidate_ids(py)
@@ -7033,6 +7040,11 @@ struct NativeWfoPreparedTargetBatchCore {
 #[pymethods]
 impl NativeWfoPreparedTargetBatchCore {
     #[getter]
+    fn work_candidate_ids(&self) -> Vec<u64> {
+        self.inner.candidate_ids().to_vec()
+    }
+
+    #[getter]
     fn rows(&self) -> usize {
         self.inner.rows()
     }
@@ -7176,10 +7188,14 @@ impl NativeTargetWfoRuntimeCore {
         &self,
         py: Python<'_>,
         batch: Arc<batch::target_wfo::PreparedWfoTargetBatchV1>,
+        work_capture: Option<&target_wfo_work::NativeTargetWfoWorkCaptureCore>,
     ) -> PyResult<NativeWfoMetricMatrixCore> {
         let runtime = self.inner.clone();
         let inner = py
-            .detach(move || runtime.score(batch))
+            .detach(move || match work_capture {
+                Some(capture) => runtime.score_observed(batch, &capture.inner),
+                None => runtime.score(batch),
+            })
             .map_err(pyo3::exceptions::PyValueError::new_err)?;
         Ok(NativeWfoMetricMatrixCore { inner })
     }
@@ -7190,11 +7206,15 @@ impl NativeTargetWfoRuntimeCore {
         batch: Arc<batch::target_wfo::PreparedWfoTargetBatchV1>,
         candidate_ids: Vec<u64>,
         expected_intent_fingerprint: [u8; 32],
+        work_capture: Option<&target_wfo_work::NativeTargetWfoWorkCaptureCore>,
     ) -> PyResult<NativeWfoMetricMatrixCore> {
         let runtime = self.inner.clone();
         let inner = py
             .detach(move || {
-                runtime.audit_selected(batch, &candidate_ids, expected_intent_fingerprint)
+                runtime.audit_selected_observed(
+                    batch, &candidate_ids, expected_intent_fingerprint,
+                    work_capture.map(|capture| &capture.inner),
+                )
             })
             .map_err(pyo3::exceptions::PyValueError::new_err)?;
         Ok(NativeWfoMetricMatrixCore { inner })
@@ -7330,14 +7350,16 @@ impl NativeTargetWfoRuntimeCore {
         })
     }
 
+    #[pyo3(signature = (candidate_ids, targets, *, work_capture=None))]
     fn score_shared(
         &self,
         py: Python<'_>,
         candidate_ids: PyReadonlyArray1<'_, u64>,
         targets: PyReadonlyArray3<'_, f64>,
+        work_capture: Option<PyRef<'_, target_wfo_work::NativeTargetWfoWorkCaptureCore>>,
     ) -> PyResult<NativeWfoMetricMatrixCore> {
         let batch = self.shared_batch(candidate_ids, targets)?;
-        self.execute_score(py, batch)
+        self.execute_score(py, batch, work_capture.as_deref())
     }
 
     fn prepare_shared(
@@ -7350,14 +7372,16 @@ impl NativeTargetWfoRuntimeCore {
         })
     }
 
+    #[pyo3(signature = (candidate_ids, targets, *, work_capture=None))]
     fn score_per_fold(
         &self,
         py: Python<'_>,
         candidate_ids: PyReadonlyArray1<'_, u64>,
         targets: PyReadonlyArray4<'_, f64>,
+        work_capture: Option<PyRef<'_, target_wfo_work::NativeTargetWfoWorkCaptureCore>>,
     ) -> PyResult<NativeWfoMetricMatrixCore> {
         let batch = self.per_fold_batch(candidate_ids, targets)?;
-        self.execute_score(py, batch)
+        self.execute_score(py, batch, work_capture.as_deref())
     }
 
     fn prepare_per_fold(
@@ -7370,14 +7394,17 @@ impl NativeTargetWfoRuntimeCore {
         })
     }
 
+    #[pyo3(signature = (batch, *, work_capture=None))]
     fn score_prepared(
         &self,
         py: Python<'_>,
         batch: PyRef<'_, NativeWfoPreparedTargetBatchCore>,
+        work_capture: Option<PyRef<'_, target_wfo_work::NativeTargetWfoWorkCaptureCore>>,
     ) -> PyResult<NativeWfoMetricMatrixCore> {
-        self.execute_score(py, batch.inner.clone())
+        self.execute_score(py, batch.inner.clone(), work_capture.as_deref())
     }
 
+    #[pyo3(signature = (candidate_ids, targets, selected_candidate_ids, expected_intent_fingerprint, *, work_capture=None))]
     fn audit_shared(
         &self,
         py: Python<'_>,
@@ -7385,6 +7412,7 @@ impl NativeTargetWfoRuntimeCore {
         targets: PyReadonlyArray3<'_, f64>,
         selected_candidate_ids: PyReadonlyArray1<'_, u64>,
         expected_intent_fingerprint: &str,
+        work_capture: Option<PyRef<'_, target_wfo_work::NativeTargetWfoWorkCaptureCore>>,
     ) -> PyResult<NativeWfoMetricMatrixCore> {
         let batch = self.shared_batch(candidate_ids, targets)?;
         self.execute_audit(
@@ -7392,9 +7420,11 @@ impl NativeTargetWfoRuntimeCore {
             batch,
             selected_candidate_ids.as_slice()?.to_vec(),
             parse_fingerprint(expected_intent_fingerprint)?,
+            work_capture.as_deref(),
         )
     }
 
+    #[pyo3(signature = (candidate_ids, targets, selected_candidate_ids, expected_intent_fingerprint, *, work_capture=None))]
     fn audit_per_fold(
         &self,
         py: Python<'_>,
@@ -7402,6 +7432,7 @@ impl NativeTargetWfoRuntimeCore {
         targets: PyReadonlyArray4<'_, f64>,
         selected_candidate_ids: PyReadonlyArray1<'_, u64>,
         expected_intent_fingerprint: &str,
+        work_capture: Option<PyRef<'_, target_wfo_work::NativeTargetWfoWorkCaptureCore>>,
     ) -> PyResult<NativeWfoMetricMatrixCore> {
         let batch = self.per_fold_batch(candidate_ids, targets)?;
         self.execute_audit(
@@ -7409,22 +7440,36 @@ impl NativeTargetWfoRuntimeCore {
             batch,
             selected_candidate_ids.as_slice()?.to_vec(),
             parse_fingerprint(expected_intent_fingerprint)?,
+            work_capture.as_deref(),
         )
     }
 
+    #[pyo3(signature = (batch, selected_candidate_ids, expected_intent_fingerprint, *, work_capture=None))]
     fn audit_prepared(
         &self,
         py: Python<'_>,
         batch: PyRef<'_, NativeWfoPreparedTargetBatchCore>,
         selected_candidate_ids: PyReadonlyArray1<'_, u64>,
         expected_intent_fingerprint: &str,
+        work_capture: Option<PyRef<'_, target_wfo_work::NativeTargetWfoWorkCaptureCore>>,
     ) -> PyResult<NativeWfoMetricMatrixCore> {
         self.execute_audit(
             py,
             batch.inner.clone(),
             selected_candidate_ids.as_slice()?.to_vec(),
             parse_fingerprint(expected_intent_fingerprint)?,
+            work_capture.as_deref(),
         )
+    }
+
+    #[getter]
+    fn work_runtime_id(&self) -> PyResult<u64> {
+        self.inner.work_runtime_id().map_err(pyo3::exceptions::PyValueError::new_err)
+    }
+
+    #[getter]
+    fn generation(&self) -> u64 {
+        self.inner.generation()
     }
 
     fn reset(&self) -> PyResult<()> {
@@ -9866,6 +9911,7 @@ fn _quantbt_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_class::<financial_output::FinancialReplayOutputCore>()?;
     module.add_class::<financial_work::FinancialActualWorkCore>()?;
     execution_work_capture::register(module)?;
+    target_wfo_work::register(module)?;
     module.add("FINANCIAL_ACTUAL_WORK_SCHEMA_VERSION", 1_u32)?;
     module.add_class::<financial_observations::FinancialObservationOutputCore>()?;
     module.add("FINANCIAL_OBSERVATION_SCHEMA_VERSION", 1_u32)?;

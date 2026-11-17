@@ -20,6 +20,7 @@ from ._native_event_rust import NativeEventRustBackendError, probe_native_event_
 from .native_strategy_ir import NativeIRFold
 from .native_wfo_support import _candidate_ids
 from .native_wfo import NativeWfoMetricMatrixV2
+from .target_wfo_work import TargetWfoWorkCapture, target_wfo_work_invocation
 
 
 _TARGET_KIND_CODES = {
@@ -311,20 +312,26 @@ class NativeTargetWfoRuntimeV2:
         targets: np.ndarray | Sequence[Sequence[Sequence[float]]],
         *,
         candidate_ids: Sequence[int] | np.ndarray | None = None,
+        work_capture: TargetWfoWorkCapture | None = None,
     ) -> NativeWfoMetricMatrixV2:
         """Score a shared ``(candidates, bars, symbols)`` target tape."""
 
-        return self.score_prepared_batch(self.prepare_shared(targets, candidate_ids=candidate_ids))
+        return self.score_prepared_batch(
+            self.prepare_shared(targets, candidate_ids=candidate_ids), work_capture=work_capture
+        )
 
     def score_per_fold(
         self,
         targets: np.ndarray | Sequence[Sequence[Sequence[Sequence[float]]]],
         *,
         candidate_ids: Sequence[int] | np.ndarray | None = None,
+        work_capture: TargetWfoWorkCapture | None = None,
     ) -> NativeWfoMetricMatrixV2:
         """Score a fold-specific ``(folds, candidates, bars, symbols)`` tape."""
 
-        return self.score_prepared_batch(self.prepare_per_fold(targets, candidate_ids=candidate_ids))
+        return self.score_prepared_batch(
+            self.prepare_per_fold(targets, candidate_ids=candidate_ids), work_capture=work_capture
+        )
 
     def prepare_shared(
         self,
@@ -359,9 +366,12 @@ class NativeTargetWfoRuntimeV2:
     def score_prepared_batch(
         self,
         batch: NativeWfoPreparedTargetBatchV1,
+        *,
+        work_capture: TargetWfoWorkCapture | None = None,
     ) -> NativeWfoMetricMatrixV2:
         self._validate_prepared_batch(batch)
-        return self._adapt_matrix(self._core.score_prepared(batch._require_open()))
+        with target_wfo_work_invocation(self, batch, retention="score", capture=work_capture) as invoke:
+            return self._adapt_matrix(invoke(self._core.score_prepared, batch._require_open()))
 
     def audit_shared(
         self,
@@ -370,12 +380,14 @@ class NativeTargetWfoRuntimeV2:
         candidate_ids: Sequence[int] | np.ndarray,
         selected_candidate_ids: Sequence[int] | np.ndarray,
         expected_intent_fingerprint: str,
+        work_capture: TargetWfoWorkCapture | None = None,
     ) -> NativeWfoMetricMatrixV2:
         batch = self.prepare_shared(targets, candidate_ids=candidate_ids)
         return self.audit_prepared_batch(
             batch,
             selected_candidate_ids=selected_candidate_ids,
             expected_intent_fingerprint=expected_intent_fingerprint,
+            work_capture=work_capture,
         )
 
     def audit_per_fold(
@@ -385,12 +397,14 @@ class NativeTargetWfoRuntimeV2:
         candidate_ids: Sequence[int] | np.ndarray,
         selected_candidate_ids: Sequence[int] | np.ndarray,
         expected_intent_fingerprint: str,
+        work_capture: TargetWfoWorkCapture | None = None,
     ) -> NativeWfoMetricMatrixV2:
         batch = self.prepare_per_fold(targets, candidate_ids=candidate_ids)
         return self.audit_prepared_batch(
             batch,
             selected_candidate_ids=selected_candidate_ids,
             expected_intent_fingerprint=expected_intent_fingerprint,
+            work_capture=work_capture,
         )
 
     def audit_prepared_batch(
@@ -399,6 +413,7 @@ class NativeTargetWfoRuntimeV2:
         *,
         selected_candidate_ids: Sequence[int] | np.ndarray,
         expected_intent_fingerprint: str,
+        work_capture: TargetWfoWorkCapture | None = None,
     ) -> NativeWfoMetricMatrixV2:
         self._validate_prepared_batch(batch)
         selected = _candidate_ids(selected_candidate_ids, expected_size=None)
@@ -409,11 +424,13 @@ class NativeTargetWfoRuntimeV2:
             metric_rows=len(selected) * len(self.folds),
             audit_rows=len(selected) * len(self.folds),
         )
-        return self._adapt_matrix(
-            self._core.audit_prepared(
-                batch._require_open(), selected, str(expected_intent_fingerprint)
-            )
-        )
+        with target_wfo_work_invocation(
+            self, batch, retention="audit", selected=selected, capture=work_capture
+        ) as invoke:
+            return self._adapt_matrix(invoke(
+                self._core.audit_prepared, batch._require_open(), selected,
+                str(expected_intent_fingerprint),
+            ))
 
     def _shared_targets(self, targets: object) -> np.ndarray:
         matrix = np.ascontiguousarray(np.asarray(targets, dtype=np.float64))
@@ -576,4 +593,4 @@ def _target_vector(value: object, *, symbols: int, default: float, name: str) ->
     return result
 
 
-__all__ = ["NativeTargetWfoRuntimeV2", "NativeWfoPreparedTargetBatchV1"]
+__all__ = ["NativeTargetWfoRuntimeV2", "NativeWfoPreparedTargetBatchV1", "TargetWfoWorkCapture"]

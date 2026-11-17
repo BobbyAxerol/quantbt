@@ -173,7 +173,7 @@ class CaptureSnapshot:
 
 class _Capture:
     def __init__(self, run_id: str, producer_revision: str, maximum_records: int, native_work_binding=None,
-                 lineage=False, legacy=False):
+                 lineage=False, legacy=False, numba_units=False):
         self._run_id, self._revision = run_id, producer_revision
         self._maximum_records = maximum_records
         self._pid, self._thread = os.getpid(), threading.current_thread()
@@ -184,6 +184,7 @@ class _Capture:
         self._financial_work = None
         self._lineage = None
         self._legacy_work = None
+        self._numba_units = None
         if lineage:
             from .work_lineage import WorkLineageCollector
             self._lineage = WorkLineageCollector(self)
@@ -193,6 +194,9 @@ class _Capture:
         if legacy:
             from .legacy_work_capture import LegacyWorkCollector
             self._legacy_work = LegacyWorkCollector(self)
+        if numba_units:
+            from .numba_unit_capture import NumbaUnitCollector
+            self._numba_units = NumbaUnitCollector(self)
 
     def _check(self) -> None:
         if os.getpid() != self._pid or threading.current_thread() is not self._thread:
@@ -218,16 +222,24 @@ class _Capture:
     def _close(self) -> None:
         self._check()
         self._open = False
+        original = None
         try:
-            if self._financial_work is not None:
-                self._financial_work.close()
-        finally:
             try:
-                if self._legacy_work is not None:
-                    self._legacy_work.close()
+                if self._financial_work is not None:
+                    self._financial_work.close()
             finally:
-                if self._lineage is not None:
-                    self._lineage.close()
+                try:
+                    if self._legacy_work is not None:
+                        self._legacy_work.close()
+                finally:
+                    if self._lineage is not None:
+                        self._lineage.close()
+        except BaseException as error:
+            original = error
+            raise
+        finally:
+            if self._numba_units is not None:
+                _finalize(self._numba_units.close, original)
 
     def snapshot(self) -> CaptureSnapshot:
         self._check()
@@ -265,6 +277,19 @@ class _Capture:
             return None
         from .legacy_work_ledger import build_legacy_work_ledger
         return build_legacy_work_ledger(self.source_plan_snapshot(), self.legacy_snapshot())
+
+    def numba_unit_snapshot(self):
+        """Detached original Numba units prefix; no native/account inference."""
+        self._check()
+        return None if self._numba_units is None else self._numba_units.snapshot()
+
+    def numba_unit_ledger_snapshot(self):
+        """Cold source/Numba reconciliation, not mixed-route qualification."""
+        self._check()
+        if self._lineage is None or self._numba_units is None:
+            return None
+        from .numba_unit_ledger import build_numba_unit_ledger
+        return build_numba_unit_ledger(self.source_plan_snapshot(), self.numba_unit_snapshot())
 
     def financial_work_ledger_snapshot(self):
         """Cold disjoint work-unit reduction; never executes or reads a native owner."""
@@ -337,7 +362,8 @@ def current_capture() -> _Capture | None:
 
 @contextmanager
 def capture_actual_work(*, run_id: str, producer_revision: str,
-                        maximum_records: int = 100_000, native_work_binding=None, lineage=False, legacy=False):
+                        maximum_records: int = 100_000, native_work_binding=None, lineage=False, legacy=False,
+                        numba_units=False):
     """Owner-local source scope; overflow raises before delegation, never truncates."""
     if current_capture() is not None:
         raise RuntimeError("nested actual-work captures are forbidden")
@@ -348,7 +374,9 @@ def capture_actual_work(*, run_id: str, producer_revision: str,
         raise TypeError("lineage requires an explicit boolean")
     if type(legacy) is not bool or legacy and not lineage:
         raise TypeError("legacy requires an explicit boolean and enabled lineage")
-    capture = _Capture(run_id, producer_revision, maximum_records, native_work_binding, lineage, legacy)
+    if type(numba_units) is not bool or numba_units and not lineage:
+        raise TypeError("numba_units requires an explicit boolean and enabled lineage")
+    capture = _Capture(run_id, producer_revision, maximum_records, native_work_binding, lineage, legacy, numba_units)
     token = _ACTIVE.set(capture)
     parent_token = _PARENT.set(None)
     original = None
