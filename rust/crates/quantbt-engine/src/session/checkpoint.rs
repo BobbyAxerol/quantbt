@@ -5,6 +5,7 @@
 
 use super::transaction::MutableBarCheckpoint;
 use super::{FullMarketData, FullSession, RuntimeErrorCodeV1, RuntimeFailureV1};
+use crate::orders::parent_outcomes::ParentOutcomeSnapshotV1;
 use crate::{ExecutionModelPlanV1, MetricContractV2};
 use std::sync::Arc;
 
@@ -53,6 +54,8 @@ pub struct SessionCheckpointV1 {
     output_mask: u8,
     clock_config: Option<super::causal_clock::ClockConfigV1>,
     state: MutableBarCheckpoint,
+    // A full history copy belongs only to this explicit committed checkpoint.
+    parent_outcomes: ParentOutcomeSnapshotV1,
     committed_bar: Option<usize>,
     caller: CallerStateV1,
 }
@@ -63,11 +66,23 @@ impl FullSession {
         caller: CallerStateV1,
     ) -> Result<SessionCheckpointV1, RuntimeFailureV1> {
         let status = self.runtime_status();
-        if !status.ready || status.tentative_bar.is_some() || self.terminal_capture.is_some() {
+        if !status.ready
+            || status.tentative_bar.is_some()
+            || self.bar_transaction.is_some()
+            || self.terminal_capture.is_some()
+        {
             return Err(RuntimeFailureV1 { code: RuntimeErrorCodeV1::UnsupportedCheckpoint,
                 message: "checkpoint requires a ready committed session without an active sink/transaction".to_owned(),
                 committed_bar: status.committed_bar });
         }
+        let parent_outcomes =
+            self.parent_outcomes
+                .snapshot()
+                .map_err(|message| RuntimeFailureV1 {
+                    code: RuntimeErrorCodeV1::UnsupportedCheckpoint,
+                    message,
+                    committed_bar: status.committed_bar,
+                })?;
         Ok(SessionCheckpointV1 {
             market: Arc::clone(&self.market),
             range: self.market_range(),
@@ -86,6 +101,7 @@ impl FullSession {
             output_mask: self.output_mask,
             clock_config: self.causal_clock.as_ref().map(|clock| clock.config()),
             state: MutableBarCheckpoint::capture(self),
+            parent_outcomes,
             committed_bar: status.committed_bar,
             caller,
         })
@@ -128,6 +144,8 @@ impl FullSession {
             || self.bar_transaction.is_some()
             || self.terminal_capture.is_some()
             || self.orders_len() != 0
+            || self.parent_outcome_record_count() != 0
+            || self.parent_outcome_alias_count() != 0
             || self.equity != self.initial_capital
             || self.positions.iter().any(|position| *position != 0.0)
         {
@@ -137,6 +155,13 @@ impl FullSession {
         }
         let target_reset_count = self.session_reset_count;
         let target_deadline = self.runtime.deadline();
+        self.parent_outcomes
+            .restore_snapshot(&checkpoint.parent_outcomes)
+            .map_err(|message| RuntimeFailureV1 {
+                code: RuntimeErrorCodeV1::CheckpointMismatch,
+                message,
+                committed_bar: status.committed_bar,
+            })?;
         checkpoint.state.restore(self);
         self.session_reset_count = target_reset_count;
         self.runtime.restore_watermark(checkpoint.committed_bar);

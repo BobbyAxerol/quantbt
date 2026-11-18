@@ -18,6 +18,8 @@ pub use interactive_work::{INTERACTIVE_WORK_SCHEMA_V1, InteractiveWorkSnapshotV1
 #[cfg(test)]
 mod execution_work_tests;
 #[cfg(test)]
+mod parent_outcome_tests;
+#[cfg(test)]
 mod q121_order_semantics_tests;
 pub mod runtime;
 mod scheduler;
@@ -32,6 +34,7 @@ use crate::generated_contracts::{
     CONTRACT_EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE, CONTRACT_EVENT_LIFECYCLE_V3_NEXT_OPEN,
 };
 use crate::metrics_v2::{MetricContractV2, MetricFinishInputV2, OnlineMetricReducerV2};
+use crate::orders::parent_outcomes::ParentOutcomeStoreV1;
 use crate::orders::{ExternalOrderAliases, IndexOrderState, LifecycleIndexes, OrderArena};
 use crate::output::{
     AuditRetentionV1, NativeAuditOutputV1, NativeCompactOutputV1, NativeEventOutputV1,
@@ -211,6 +214,7 @@ pub const REJECT_UNKNOWN_ORDER: i64 = 3;
 pub const REJECT_INVALID_AMEND: i64 = 4;
 pub const REJECT_REDUCE_ONLY_NO_POSITION: i64 = 5;
 pub const REJECT_UNSUPPORTED_ACTION: i64 = 6;
+pub const REJECT_PARENT_OUTCOME_NOT_ELIGIBLE: i64 = 7;
 
 pub const LIQ_NONE: i64 = 0;
 pub const LIQ_INTRABAR: i64 = 1;
@@ -717,6 +721,7 @@ struct OrderState {
     command_index: usize,
     /// Output-only static slot identity. It never participates in matching.
     terminal_slot: Option<usize>,
+    parent_outcome_index: Option<usize>,
     order_id: i64,
     symbol: u32,
     side: i8,
@@ -1007,6 +1012,9 @@ pub struct FullSession {
     // keeps that public behavior while terminal cleanup remains local to the
     // released order instead of scanning every live alias.
     order_aliases: ExternalOrderAliases,
+    // O(accepted revisions and distinct aliases), not active-order-only.
+    // Compact history survives terminal arena release and optional audit sinks.
+    parent_outcomes: ParentOutcomeStoreV1,
     lifecycle_indexes: LifecycleIndexes,
     next_order_sequence: u64,
     // Exact sequence priority remains the matching authority. This vector is
@@ -1129,6 +1137,7 @@ impl FullSession {
             orders: OrderArena::new(DEFAULT_MAX_LIVE_ORDERS, DEFAULT_MAX_TOTAL_ORDERS),
             terminal_capture: None,
             order_aliases: ExternalOrderAliases::default(),
+            parent_outcomes: ParentOutcomeStoreV1::new(DEFAULT_MAX_TOTAL_ORDERS as usize),
             lifecycle_indexes: LifecycleIndexes::with_symbols(n_symbols),
             next_order_sequence: 0,
             matching_candidates: Vec::new(),
@@ -1190,6 +1199,7 @@ impl FullSession {
         self.orders.clear();
         self.terminal_capture = None;
         self.order_aliases.clear();
+        self.parent_outcomes.clear();
         self.lifecycle_indexes.clear();
         self.next_order_sequence = 0;
         self.matching_candidates.clear();
@@ -1357,6 +1367,26 @@ impl FullSession {
         self.order_aliases.len()
     }
 
+    #[must_use]
+    pub fn parent_outcome_record_count(&self) -> usize {
+        self.parent_outcomes.record_count()
+    }
+
+    #[must_use]
+    pub fn parent_outcome_alias_count(&self) -> usize {
+        self.parent_outcomes.alias_count()
+    }
+
+    #[must_use]
+    pub fn parent_outcome_record_capacity(&self) -> usize {
+        self.parent_outcomes.record_capacity()
+    }
+
+    #[must_use]
+    pub fn parent_outcome_alias_capacity(&self) -> usize {
+        self.parent_outcomes.alias_capacity()
+    }
+
     pub fn release_step_buffer_capacity(&mut self, max_capacity: usize) {
         self.step_buffers.release_excess_capacity(max_capacity);
     }
@@ -1370,6 +1400,13 @@ impl FullSession {
     /// full-rebuild path because its handle generations are lifecycle state.
     pub fn release_resettable_scratch_capacity(&mut self, max_capacity: usize) {
         self.step_buffers.release_excess_capacity(max_capacity);
+        if self.last_bar.is_none()
+            && self.bar_transaction.is_none()
+            && self.orders_len() == 0
+            && self.parent_outcomes.record_count() == 0
+        {
+            self.parent_outcomes.release_excess_capacity(max_capacity);
+        }
         // These are only snapshots assembled around a completed phase. Clear
         // their logical length before shrinking; otherwise a just-completed
         // cancel-all/OCO pass can pin its full candidate capacity indefinitely.
@@ -1879,21 +1916,35 @@ impl FullSession {
         &mut self,
         mut order: OrderState,
         aliases: &[i64],
-    ) -> Result<OrderHandle, String> {
+    ) -> Result<Option<OrderHandle>, String> {
         order.terminal_slot = self
             .terminal_capture
             .as_ref()
             .and_then(|capture| capture.current_slot);
         let sequence = self.next_order_sequence;
-        self.next_order_sequence = self
+        let next_sequence = self
             .next_order_sequence
             .checked_add(1)
             .ok_or_else(|| "native order sequence exhausted; rebuild the session".to_owned())?;
         order.sequence = sequence;
-        let handle = self
-            .orders
-            .insert(order)
-            .map_err(|error| error.to_string())?;
+        let handle = match self.orders.insert(order) {
+            Ok(handle) => handle,
+            Err(_) => return Ok(None),
+        };
+        let fact_index = match self.parent_outcomes.register(order.order_id, aliases) {
+            Ok(index) => index,
+            Err(error) => {
+                self.orders
+                    .remove(handle)
+                    .map_err(|error| error.to_string())?;
+                return Err(error);
+            }
+        };
+        self.orders
+            .get_mut(handle)
+            .ok_or_else(|| "arena lost freshly inserted order".to_owned())?
+            .parent_outcome_index = fact_index;
+        self.next_order_sequence = next_sequence;
         let state = self
             .orders
             .get(handle)
@@ -1901,13 +1952,13 @@ impl FullSession {
             .ok_or_else(|| "arena lost freshly inserted order".to_owned())?;
         self.lifecycle_indexes.insert(handle, state);
         self.order_aliases.bind_all(handle, aliases);
-        Ok(handle)
+        Ok(Some(handle))
     }
 
-    /// Terminal records are emitted before this function. Releasing a slot is
-    /// O(1), updates every lifecycle index, and invalidates stale handles by
-    /// incrementing its generation. There is no hot compaction pass.
-    fn release_order(&mut self, handle: OrderHandle) -> Option<OrderState> {
+    /// Terminal records are emitted before this function. Release visits only
+    /// this order and its aliases, updates lifecycle indexes, and invalidates
+    /// stale handles. There is no hot historical compaction pass.
+    fn release_order(&mut self, handle: OrderHandle) -> Result<Option<OrderState>, String> {
         self.release_order_with_terminal(handle, STATUS_CANCELED, EVENT_CANCEL, 0.0, 0)
     }
 
@@ -1918,15 +1969,74 @@ impl FullSession {
         event_kind: i64,
         filled_qty: f64,
         reject_code: i64,
-    ) -> Option<OrderState> {
-        let order = self.orders.remove(handle).ok()?;
+    ) -> Result<Option<OrderState>, String> {
+        let Some(order) = self.orders.get(handle).copied() else {
+            return Ok(None);
+        };
+        self.parent_outcomes
+            .mark_terminal(order.parent_outcome_index)?;
+        self.orders
+            .remove(handle)
+            .map_err(|error| error.to_string())?;
         self.lifecycle_indexes.remove(handle);
         self.order_aliases.release(handle);
         self.terminal_orders_removed += 1;
         if let Some(capture) = self.terminal_capture.as_mut() {
             capture.snapshot_order(&order, status, event_kind, filled_qty, reject_code);
         }
-        Some(order)
+        Ok(Some(order))
+    }
+
+    fn admit_parent_attachment(
+        &self,
+        order: &mut OrderState,
+        aliases: &[i64],
+    ) -> Result<Option<i64>, i64> {
+        if !order.waiting_parent {
+            return Ok(None);
+        }
+        // Follow live dependencies only. Prospective aliases include every
+        // inherited replacement ID, even a parent ID not bound yet.
+        let mut parent_id = order.parent_id;
+        let mut chain_resolved = false;
+        for _ in 0..=self.orders_len() {
+            if parent_id >= 0 && aliases.contains(&parent_id) {
+                return Err(REJECT_PARENT_OUTCOME_NOT_ELIGIBLE);
+            }
+            let Some(parent) = self
+                .order_aliases
+                .resolve(parent_id)
+                .and_then(|handle| self.orders.get(handle))
+            else {
+                chain_resolved = true;
+                break;
+            };
+            if !parent.waiting_parent {
+                chain_resolved = true;
+                break;
+            }
+            parent_id = parent.parent_id;
+        }
+        if !chain_resolved {
+            return Err(REJECT_PARENT_OUTCOME_NOT_ELIGIBLE);
+        }
+        let Some(facts) = self.parent_outcomes.lookup(order.parent_id) else {
+            return Ok(None);
+        };
+        let eligible = match i64::from(order.activation) {
+            ACTIVATION_ON_PARENT_FIRST_FILL => facts.ever_filled,
+            ACTIVATION_ON_PARENT_FULL_FILL => facts.full_fill_reached,
+            _ => false,
+        };
+        if eligible {
+            order.active = true;
+            order.waiting_parent = false;
+            Ok(Some(facts.primary_id))
+        } else if facts.terminal {
+            Err(REJECT_PARENT_OUTCOME_NOT_ELIGIBLE)
+        } else {
+            Ok(None)
+        }
     }
 
     /// Test/debug-only invariant validator. It is intentionally absent from
@@ -1973,6 +2083,7 @@ impl FullSession {
         OrderState {
             command_index: code[12].max(0) as usize,
             terminal_slot: None,
+            parent_outcome_index: None,
             order_id: code[6],
             symbol: code[1] as u32,
             side: code[2] as i8,
@@ -2290,13 +2401,20 @@ impl FullSession {
 
     fn activate_children(
         &mut self,
+        parent_handle: OrderHandle,
         parent_id: i64,
         parent_fully_filled: bool,
         sink: &mut DetailSink<'_>,
     ) {
         self.lifecycle_candidates.clear();
-        self.lifecycle_indexes
-            .append_children_of(ExternalOrderId(parent_id), &mut self.lifecycle_candidates);
+        for alias in self.order_aliases.aliases_for(parent_handle) {
+            self.lifecycle_indexes
+                .append_children_of(ExternalOrderId(alias), &mut self.lifecycle_candidates);
+        }
+        let orders = &self.orders;
+        self.lifecycle_candidates.sort_unstable_by_key(|handle| {
+            orders.get(*handle).map_or(u64::MAX, |order| order.sequence)
+        });
         self.relationship_scan_count += self.lifecycle_candidates.len() as u64;
         let candidate_count = self.lifecycle_candidates.len();
         for candidate_index in 0..candidate_count {
@@ -2305,7 +2423,7 @@ impl FullSession {
                 continue;
             };
             if child.waiting_parent
-                && child.parent_id == parent_id
+                && self.order_aliases.resolve(child.parent_id) == Some(parent_handle)
                 && (child.activation as i64 == ACTIVATION_ON_PARENT_FIRST_FILL
                     || (child.activation as i64 == ACTIVATION_ON_PARENT_FULL_FILL
                         && parent_fully_filled))
@@ -2336,9 +2454,9 @@ impl FullSession {
         oco_id: i64,
         filled_order_id: i64,
         sink: &mut DetailSink<'_>,
-    ) -> i64 {
+    ) -> Result<i64, String> {
         if oco_id < 0 {
-            return 0;
+            return Ok(0);
         }
         self.lifecycle_candidates.clear();
         self.lifecycle_indexes
@@ -2356,7 +2474,7 @@ impl FullSession {
                 && sibling.status == STATUS_PENDING
                 && (sibling.active || sibling.waiting_parent)
             {
-                self.release_order(handle);
+                self.release_order(handle)?;
                 canceled += 1;
                 Self::add_event(
                     sink,
@@ -2368,7 +2486,7 @@ impl FullSession {
                 );
             }
         }
-        canceled
+        Ok(canceled)
     }
 
     #[allow(dead_code)]
@@ -2674,7 +2792,7 @@ impl FullSession {
                 && order.expires_bar >= 0
                 && bar as i64 >= order.expires_bar
             {
-                self.release_order_with_terminal(handle, STATUS_CANCELED, EVENT_EXPIRE, 0.0, 0);
+                self.release_order_with_terminal(handle, STATUS_CANCELED, EVENT_EXPIRE, 0.0, 0)?;
                 canceled += 1;
                 Self::add_event(
                     &mut sink,
@@ -2724,19 +2842,49 @@ impl FullSession {
                         }
                         continue;
                     }
-                    match self.insert_order(
-                        Self::build_order(code, value, expiry[command_index]),
-                        &[order_id],
-                    ) {
-                        Ok(_) => Self::add_event(
-                            &mut sink,
-                            EVENT_PLACE,
-                            STATUS_PENDING,
-                            order_id,
-                            -1,
-                            code[1],
-                        ),
-                        Err(_) => {
+                    let mut order = Self::build_order(code, value, expiry[command_index]);
+                    let activation_parent =
+                        match self.admit_parent_attachment(&mut order, &[order_id]) {
+                            Ok(parent) => parent,
+                            Err(reject_code) => {
+                                rejected += 1;
+                                Self::add_event_with_reject(
+                                    &mut sink,
+                                    EVENT_REJECT,
+                                    STATUS_REJECTED,
+                                    order_id,
+                                    -1,
+                                    code[1],
+                                    reject_code,
+                                );
+                                if let Some(capture) = self.terminal_capture.as_mut() {
+                                    capture.finish_command(action, true, reject_code, 0);
+                                }
+                                continue;
+                            }
+                        };
+                    match self.insert_order(order, &[order_id])? {
+                        Some(_) => {
+                            Self::add_event(
+                                &mut sink,
+                                EVENT_PLACE,
+                                STATUS_PENDING,
+                                order_id,
+                                -1,
+                                code[1],
+                            );
+                            if let Some(parent_id) = activation_parent {
+                                Self::add_event(
+                                    &mut sink,
+                                    EVENT_ACTIVATE,
+                                    STATUS_PENDING,
+                                    order_id,
+                                    parent_id,
+                                    code[1],
+                                );
+                            }
+                        }
+                        None => {
                             rejected += 1;
                             Self::add_event_with_reject(
                                 &mut sink,
@@ -2752,7 +2900,7 @@ impl FullSession {
                 }
                 ACTION_CANCEL => {
                     if let Some(handle) = self.find_pending(target_id) {
-                        let Some(order) = self.release_order(handle) else {
+                        let Some(order) = self.release_order(handle)? else {
                             continue;
                         };
                         canceled += 1;
@@ -2829,17 +2977,41 @@ impl FullSession {
                         if !aliases.contains(&order_id) {
                             aliases.push(order_id);
                         }
+                        let valid = Self::valid_order(code, value)
+                            && code[1] >= 0
+                            && code[1] < self.market.n_symbols as i64;
+                        let mut order = Self::build_order(code, value, expiry[command_index]);
+                        let activation_parent = if valid {
+                            match self.admit_parent_attachment(&mut order, &aliases) {
+                                Ok(parent) => parent,
+                                Err(reject_code) => {
+                                    rejected += 1;
+                                    Self::add_event_with_reject(
+                                        &mut sink,
+                                        EVENT_REJECT,
+                                        STATUS_REJECTED,
+                                        order_id,
+                                        target_id,
+                                        code[1],
+                                        reject_code,
+                                    );
+                                    if let Some(capture) = self.terminal_capture.as_mut() {
+                                        capture.finish_command(action, true, reject_code, 0);
+                                    }
+                                    continue;
+                                }
+                            }
+                        } else {
+                            None
+                        };
                         self.release_order_with_terminal(
                             handle,
                             STATUS_CANCELED,
                             EVENT_REPLACE,
                             0.0,
                             0,
-                        );
-                        if !Self::valid_order(code, value)
-                            || code[1] < 0
-                            || code[1] >= self.market.n_symbols as i64
-                        {
+                        )?;
+                        if !valid {
                             rejected += 1;
                             Self::add_event_with_reject(
                                 &mut sink,
@@ -2851,19 +3023,28 @@ impl FullSession {
                                 REJECT_UNSUPPORTED_ORDER_TYPE,
                             );
                         } else {
-                            match self.insert_order(
-                                Self::build_order(code, value, expiry[command_index]),
-                                &aliases,
-                            ) {
-                                Ok(_) => Self::add_event(
-                                    &mut sink,
-                                    EVENT_REPLACE,
-                                    STATUS_PENDING,
-                                    order_id,
-                                    target_id,
-                                    code[1],
-                                ),
-                                Err(_) => {
+                            match self.insert_order(order, &aliases)? {
+                                Some(_) => {
+                                    Self::add_event(
+                                        &mut sink,
+                                        EVENT_REPLACE,
+                                        STATUS_PENDING,
+                                        order_id,
+                                        target_id,
+                                        code[1],
+                                    );
+                                    if let Some(parent_id) = activation_parent {
+                                        Self::add_event(
+                                            &mut sink,
+                                            EVENT_ACTIVATE,
+                                            STATUS_PENDING,
+                                            order_id,
+                                            parent_id,
+                                            code[1],
+                                        );
+                                    }
+                                }
+                                None => {
                                     rejected += 1;
                                     Self::add_event_with_reject(
                                         &mut sink,
@@ -2918,7 +3099,7 @@ impl FullSession {
                     self.lifecycle_candidates.truncate(retained);
                     for candidate_index in 0..retained {
                         let handle = self.lifecycle_candidates[candidate_index];
-                        if self.release_order(handle).is_some() {
+                        if self.release_order(handle)?.is_some() {
                             canceled += 1;
                         }
                     }
@@ -2989,7 +3170,7 @@ impl FullSession {
             }
             let Some(raw_price) = decision.raw_price else {
                 if order.tif as i64 != TIF_GTC && order.tif as i64 != TIF_GTD {
-                    self.release_order(handle);
+                    self.release_order(handle)?;
                     canceled += 1;
                     Self::add_event(
                         &mut sink,
@@ -3016,7 +3197,7 @@ impl FullSession {
                         EVENT_CANCEL,
                         0.0,
                         REJECT_REDUCE_ONLY_NO_POSITION,
-                    );
+                    )?;
                     canceled += 1;
                     Self::add_event_with_reject(
                         &mut sink,
@@ -3050,7 +3231,7 @@ impl FullSession {
             )?
             else {
                 if order.tif as i64 != TIF_GTC && order.tif as i64 != TIF_GTD {
-                    self.release_order(handle);
+                    self.release_order(handle)?;
                     canceled += 1;
                     Self::add_event(
                         &mut sink,
@@ -3068,7 +3249,7 @@ impl FullSession {
             let partial = fill.quantity + 1e-12 < order.qty;
             // FOK must not reserve/consume partial synthetic liquidity.
             if order.tif as i64 == TIF_FOK && partial {
-                self.release_order(handle);
+                self.release_order(handle)?;
                 canceled += 1;
                 Self::add_event(
                     &mut sink,
@@ -3106,7 +3287,7 @@ impl FullSession {
                     EVENT_REJECT,
                     0.0,
                     REJECT_INSUFFICIENT_MARGIN,
-                );
+                )?;
                 rejected += 1;
                 Self::add_event_with_reject(
                     &mut sink,
@@ -3132,6 +3313,8 @@ impl FullSession {
             });
             self.execution_model
                 .commit_fill(fill, symbol, &mut self.liquidity_ledger)?;
+            self.parent_outcomes
+                .observe_fill(order.parent_outcome_index, !partial)?;
             self.record_execution_work_fills(1);
             fee_total += fee;
             turnover += notional;
@@ -3154,13 +3337,19 @@ impl FullSession {
                 -1,
                 order.symbol as i64,
             );
-            self.activate_children(order.order_id, !partial, &mut sink);
-            canceled += self.cancel_oco_siblings(order.oco_id, order.order_id, &mut sink);
+            self.activate_children(handle, order.order_id, !partial, &mut sink);
+            canceled += self.cancel_oco_siblings(order.oco_id, order.order_id, &mut sink)?;
             // Legacy BarTouch fills a reduce-only order once at its clipped
             // quantity. Explicit cost/participation models retain accepted leaves.
             if partial && !self.execution_model.is_legacy_equivalent() {
                 if order.tif as i64 == TIF_IOC {
-                    self.release_order_with_terminal(handle, STATUS_CANCELED, EVENT_CANCEL, qty, 0);
+                    self.release_order_with_terminal(
+                        handle,
+                        STATUS_CANCELED,
+                        EVENT_CANCEL,
+                        qty,
+                        0,
+                    )?;
                     canceled += 1;
                     Self::add_event(
                         &mut sink,
@@ -3175,7 +3364,7 @@ impl FullSession {
                     order_mut.trigger_armed = decision.triggered;
                 }
             } else {
-                self.release_order_with_terminal(handle, STATUS_FILLED, EVENT_FILL, qty, 0);
+                self.release_order_with_terminal(handle, STATUS_FILLED, EVENT_FILL, qty, 0)?;
             }
             cursor += 1;
         }
@@ -3990,6 +4179,7 @@ mod tests {
 
     fn order(order_type: i64, side: i64, price: f64, trigger: f64) -> OrderState {
         OrderState {
+            parent_outcome_index: None,
             command_index: 0,
             terminal_slot: None,
             order_id: 1,

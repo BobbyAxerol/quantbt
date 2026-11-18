@@ -6240,6 +6240,22 @@ impl NativeExecutionRunnerCore {
                 runner.active_external_alias_count(),
             )?;
             payload.set_item(
+                "parent_outcome_record_count",
+                runner.parent_outcome_record_count(),
+            )?;
+            payload.set_item(
+                "parent_outcome_alias_count",
+                runner.parent_outcome_alias_count(),
+            )?;
+            payload.set_item(
+                "parent_outcome_record_capacity",
+                runner.parent_outcome_record_capacity(),
+            )?;
+            payload.set_item(
+                "parent_outcome_alias_capacity",
+                runner.parent_outcome_alias_capacity(),
+            )?;
+            payload.set_item(
                 "order_arena_retired_slots",
                 runner.order_arena_retired_slots(),
             )?;
@@ -8080,6 +8096,22 @@ impl FullReactiveSessionCore {
         payload.set_item(
             "active_external_alias_count",
             self.inner.active_external_alias_count(),
+        )?;
+        payload.set_item(
+            "parent_outcome_record_count",
+            self.inner.parent_outcome_record_count(),
+        )?;
+        payload.set_item(
+            "parent_outcome_alias_count",
+            self.inner.parent_outcome_alias_count(),
+        )?;
+        payload.set_item(
+            "parent_outcome_record_capacity",
+            self.inner.parent_outcome_record_capacity(),
+        )?;
+        payload.set_item(
+            "parent_outcome_alias_capacity",
+            self.inner.parent_outcome_alias_capacity(),
         )?;
         payload.set_item(
             "order_arena_retired_slots",

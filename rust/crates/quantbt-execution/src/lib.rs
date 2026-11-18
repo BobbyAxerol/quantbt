@@ -1074,6 +1074,26 @@ impl NativeExecutionRunnerV1 {
     }
 
     #[must_use]
+    pub fn parent_outcome_record_count(&self) -> usize {
+        self.session.parent_outcome_record_count()
+    }
+
+    #[must_use]
+    pub fn parent_outcome_alias_count(&self) -> usize {
+        self.session.parent_outcome_alias_count()
+    }
+
+    #[must_use]
+    pub fn parent_outcome_record_capacity(&self) -> usize {
+        self.session.parent_outcome_record_capacity()
+    }
+
+    #[must_use]
+    pub fn parent_outcome_alias_capacity(&self) -> usize {
+        self.session.parent_outcome_alias_capacity()
+    }
+
+    #[must_use]
     pub fn order_arena_retired_slots(&self) -> usize {
         self.session.order_arena_retired_slots()
     }

@@ -21,6 +21,24 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Late-parent actual outcomes,18November2026UTC:**
+[report](EVENT_PARENT_OUTCOME_REPORT.md),
+[index](event_parent_outcome_source_result.json). Twenty-four original Python
+controls retain14financial counterexamples. Static/reactive source now supports
+eligible late attachment at its own bar,actual first/full distinction,latest
+replace aliases,waiting-GTD expiry and explicit terminal-ineligible/cycle reject7.
+Compact facts do not depend on audit retention;Rust journals bar changes and
+explicit committed checkpoints retain history. New raw capability gates old
+wheels;facts cost accepted-revision/ID history,not active-only memory.
+129new+101regressions PASS,then8fresh projection tests PASS after cold reuse
+finds two wrong replacement-activation targets.238scoped test cases (230reused
+after single event-only expression correction),235full public objects retained;
+old wrong-target packets remain historical,not current reports. Architecture/
+generatorPASS;27Rust tests authoredNOT_RUN. Collection/archive failures and
+unmeasured mechanical-preparation RSS kept;no financial retry/native/JIT/build/
+optimizer/CI/release. Compiled/native/installed,ambiguity/pre-entry extrema,
+official closed-trade reporting and all original16.7/16.8gates remain OPEN.
+
 **Generic matching frontier/OCO/fill-order correction,18November2026UTC:**
 [report](EVENT_MATCHING_FRONTIER_REPORT.md),
 [index](event_matching_frontier_result.json). Twelve original Python controls

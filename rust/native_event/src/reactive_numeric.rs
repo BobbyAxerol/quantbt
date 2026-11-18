@@ -4588,6 +4588,22 @@ impl ReactiveNumericRunnerCore {
             self.inner.active_external_alias_count(),
         )?;
         payload.set_item(
+            "parent_outcome_record_count",
+            self.inner.parent_outcome_record_count(),
+        )?;
+        payload.set_item(
+            "parent_outcome_alias_count",
+            self.inner.parent_outcome_alias_count(),
+        )?;
+        payload.set_item(
+            "parent_outcome_record_capacity",
+            self.inner.parent_outcome_record_capacity(),
+        )?;
+        payload.set_item(
+            "parent_outcome_alias_capacity",
+            self.inner.parent_outcome_alias_capacity(),
+        )?;
+        payload.set_item(
             "order_arena_retired_slots",
             self.inner.order_arena_retired_slots(),
         )?;

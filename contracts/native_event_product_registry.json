@@ -343,7 +343,7 @@
     }
   },
   "stable_capability_matrix": {
-    "version": "full-contract-v2-0.4",
+    "version": "full-contract-v3-parent-outcomes-0.4",
     "capabilities": {
       "single_symbol": true,
       "market": true,
@@ -361,6 +361,7 @@
       "ioc": true,
       "fok": true,
       "parent_child": true,
+      "late_parent_attachment": true,
       "oco": true,
       "funding": true,
       "liquidation": true,
@@ -433,6 +434,7 @@
     "ioc": ["native_event_v2_full_contract"],
     "fok": ["native_event_v2_full_contract"],
     "parent_child": ["native_event_v2_full_contract"],
+    "late_parent_attachment": ["native_event_parent_outcomes_v1"],
     "oco": ["native_event_v2_full_contract"],
     "funding": ["native_event_v2_full_contract"],
     "liquidation": ["native_event_v2_full_contract"],
@@ -542,6 +544,7 @@
     "native_event_v2_cancel_all_oco",
     "native_event_v2_tif_expiry",
     "native_event_v2_relationships",
+    "native_event_parent_outcomes_v1",
     "native_event_v2_quantity_preflight",
     "event_contract_registry_v1",
     "event_lifecycle_v2_next_bar_close",

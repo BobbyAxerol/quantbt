@@ -49963,6 +49963,43 @@ No native/account/build/16.7/CI/release; whole16.6stillopen. Any gate-scope
 change must be prospective and owner-approved, never a readiness-flag rewrite.
 
 <a id="q121-16-7"></a>
+**Late parent source result / 2026-11-18 UTC:**
+[report](../docs/upgrades/q121-16/EVENT_PARENT_OUTCOME_REPORT.md),
+[index](../docs/upgrades/q121-16/event_parent_outcome_source_result.json).
+24original controls retain14financial counterexamples;129new source tests and
+101regressions PASS. Independent cold review finds2replacement-activation
+target defects in4stored accounts;single event-only expression fixed and8new
+controls PASS,no old account replay.238scoped test cases:230semantically reused
+after that correction,8fresh;235full public returns retained,old wrong-target
+objects historical/not current report certificates. Parent facts independent
+of audit,actual first/full,latest aliases,late activation at own bar,reject7,
+waiting expiry,bar delta journals/checkpoint/reset and old-wheel capability
+guards implemented. History O(accepted revisions/IDs),not active-only memory.
+27Rust tests authoredNOT_RUN;architecture/generated registry PASS,0native/JIT/
+build/optimizer/CI/release. Collection FAIL/relative-pin archive failure retained;
+prior source/harness content reconstructed to exact hashes,not original stat;
+mechanical preparation RSS unmeasured. Host cleanup/full custody required before
+commit. Compiled/native/installed,ambiguity/intrabar-parent/TP-SL/OKX/net-trade
+report migration and all original16.7/16.8obligations remain OPEN.
+
+**Late parent outcome source admission / 2026-11-18 UTC:**
+[contract](../docs/upgrades/q121-16/EVENT_PARENT_OUTCOME_ADMISSION.md),baseline
+110a7fc. Retain original static/reactive controls before edits; independent
+compact facts resolve actual first/full fill and latest alias/revision, reject
+terminal ineligible attachment explicitly(code7), activate eligible late child
+only at its own effective bar. Clipped legacy FILLED is not full demand. Expire
+waiting GTD children; preserve existing pre-registered clipped-full waiting
+disposition. Rust journal must undo bar deltas without cloning all historical
+facts; committed checkpoints/reset/capacities required. Separate raw/versioned
+capability denies old-wheel parent-dependent requests before mutation. Source
+only:0native/JIT/build/optimizer/network/CI/release,<=512Python public calls,
+all three financial entry methods captured before assertions. Rust tests authored
+NOT_RUN;compiled/artifact/installed proof remains required. Fresh3h from17:23:18UTC,
+1200commandseconds,one testworker/thread/RSS512MiB,retained96MiB/scratch64MiB/
+publication8MiB,reserve5GiB+168MiBforecast,full preimages/custody/host cleanup.
+Historical ambiguity,intrabar-parent chronology,closed-trade reporting and all
+original16.7/16.8obligations remain OPEN;not a phase or releasePASS.
+
 **Matching frontier/OCO/output-order actual result / 2026-11-18 UTC:**
 [report](../docs/upgrades/q121-16/EVENT_MATCHING_FRONTIER_REPORT.md),
 [index](../docs/upgrades/q121-16/event_matching_frontier_result.json).

@@ -52,6 +52,7 @@ from ..core.event import (
     ORDER_TYPE_STOP_MARKET,
     REJECT_INSUFFICIENT_MARGIN,
     REJECT_NONE,
+    REJECT_PARENT_OUTCOME_NOT_ELIGIBLE,
     REJECT_REDUCE_ONLY_NO_POSITION,
     REJECT_UNKNOWN_ORDER,
     REJECT_UNSUPPORTED_ACTION,
@@ -77,6 +78,7 @@ from ..core.event_contracts import (
     decide_bar_fill,
 )
 from ..core.constraints import build_quantity_constraints, quantize_signed_quantity
+from .native_event_parent_outcomes import ParentOutcomeFacts, ParentOutcomeStore
 from ..core.native_event_promotion import NativeBackendPolicy
 from ..core.arbitrage import (
     ArbitrageSpec,
@@ -655,6 +657,8 @@ class _ReactiveOrderState:
     working_trigger: float = 0.0
     reject_code: int = 0
     trigger_armed: bool = False
+    aliases: tuple[str, ...] = ()
+    parent_facts: Optional[ParentOutcomeFacts] = None
 
 
 def _compact_score_command(command: OrderCommand) -> OrderCommand:
@@ -1038,6 +1042,7 @@ class _NativeEventReactiveSession:
         self.orders: List[_ReactiveOrderState] = []
         self.pending: List[_ReactiveOrderState] = []
         self.id_to_order: Dict[str, _ReactiveOrderState] = {}
+        self.parent_outcomes = ParentOutcomeStore()
         self.scheduled: Dict[int, List[OrderCommand]] = {}
         self.fills_by_bar: Dict[int, List[NativeFillEvent]] = {}
         self.events_by_bar: Dict[int, List[NativeOrderEvent]] = {}
@@ -1186,6 +1191,8 @@ class _NativeEventReactiveSession:
         """Freeze lazy Timestamp work performed during this engine run."""
 
         materialized = int(self._timestamp_materialization_counter[0])
+        self.execution_counters['parent_outcome_record_count'] = self.parent_outcomes.record_count
+        self.execution_counters['parent_outcome_alias_count'] = self.parent_outcomes.alias_count
         self.execution_counters["timestamp_objects_materialized"] = materialized
         self.execution_counters["timestamp_objects_materialized_during_run"] = materialized
         self.execution_counters["context_market_snapshot_copy_bytes"] = (
@@ -1279,10 +1286,13 @@ class _NativeEventReactiveSession:
                     reject_code=REJECT_UNKNOWN_ORDER,
                 )
             else:
+                aliases = tuple(alias for alias in dict.fromkeys((*target.aliases, command.order_id)) if alias)
+                if self._parent_attachment_rejected(command, aliases):
+                    self._event(bar, command, 'reject', ORDER_STATUS_REJECTED,
+                                reject_code=REJECT_PARENT_OUTCOME_NOT_ELIGIBLE)
+                    return
                 self._cancel_state(bar, target, "replace", ORDER_STATUS_CANCELED, command)
-                replacement = self._place_order(bar, command, "replace")
-                if command.target_order_id and replacement is not None:
-                    self.id_to_order[command.target_order_id] = replacement
+                self._place_order(bar, command, "replace", aliases=aliases)
         elif action is OrderAction.CANCEL:
             target = self._lookup_pending(command.target_order_id)
             if target is None:
@@ -1330,28 +1340,61 @@ class _NativeEventReactiveSession:
                 reject_code=REJECT_UNSUPPORTED_ACTION,
             )
 
-    def _place_order(self, bar: int, command: OrderCommand, event_name: str) -> Optional[_ReactiveOrderState]:
+    def _parent_attachment_rejected(self, command: OrderCommand, aliases: tuple[str, ...]) -> bool:
+        if command.activation_policy is OrderActivationPolicy.IMMEDIATE:
+            return False
+        parent_id = command.parent_order_id
+        visited = set()
+        while parent_id:
+            if parent_id in aliases or parent_id in visited:
+                return True
+            visited.add(parent_id)
+            state = self._lookup_pending(parent_id)
+            if state is None or not state.waiting_parent:
+                break
+            parent_id = state.command.parent_order_id
+        facts = self.parent_outcomes.lookup(command.parent_order_id)
+        return bool(facts is not None and facts.terminal and not self._parent_eligible(command, facts))
+
+    @staticmethod
+    def _parent_eligible(command: OrderCommand, facts: ParentOutcomeFacts) -> bool:
+        return (facts.ever_filled if command.activation_policy is OrderActivationPolicy.ON_PARENT_FIRST_FILL
+                else facts.full_fill_reached)
+
+    def _place_order(
+        self, bar: int, command: OrderCommand, event_name: str, *, aliases: tuple[str, ...] = (),
+    ) -> Optional[_ReactiveOrderState]:
         if command.symbol is None or command.symbol not in self.symbol_to_col:
             self._event(bar, command, "reject", ORDER_STATUS_REJECTED)
             return None
+        aliases = tuple(alias for alias in dict.fromkeys((*aliases, command.order_id)) if alias)
+        if self._parent_attachment_rejected(command, aliases):
+            self._event(bar, command, 'reject', ORDER_STATUS_REJECTED,
+                        reject_code=REJECT_PARENT_OUTCOME_NOT_ELIGIBLE)
+            return None
+        parent = self.parent_outcomes.lookup(command.parent_order_id)
+        late_activation = (command.activation_policy is not OrderActivationPolicy.IMMEDIATE
+                           and parent is not None and self._parent_eligible(command, parent))
         stored_command = _compact_score_command(command) if self.compact_score_state else command
         state = _ReactiveOrderState(
             command=stored_command,
             command_index=self.command_seq,
             symbol_col=self.symbol_to_col[command.symbol],
-            active=command.activation_policy is OrderActivationPolicy.IMMEDIATE,
-            waiting_parent=command.activation_policy is not OrderActivationPolicy.IMMEDIATE,
+            active=command.activation_policy is OrderActivationPolicy.IMMEDIATE or late_activation,
+            waiting_parent=command.activation_policy is not OrderActivationPolicy.IMMEDIATE and not late_activation,
             working_qty=0.0 if command.qty is None else float(command.qty),
             working_price=0.0 if command.price is None else float(command.price),
             working_trigger=0.0 if command.trigger_price is None else float(command.trigger_price),
+            aliases=aliases,
+            parent_facts=self.parent_outcomes.register(command.order_id, aliases),
         )
         self.command_seq += 1
         self.pending.append(state)
         if self.retain_terminal_orders:
             self.orders.append(state)
-        if command.order_id:
-            self.id_to_order[command.order_id] = state
-        if command.parent_order_id:
+        for alias in aliases:
+            self.id_to_order[alias] = state
+        if command.parent_order_id and state.waiting_parent:
             self.children_by_parent_id.setdefault(command.parent_order_id, []).append(state)
         if command.oco_group_id:
             self.members_by_oco_group.setdefault(command.oco_group_id, []).append(state)
@@ -1361,6 +1404,9 @@ class _NativeEventReactiveSession:
                 self.expiry_by_bar.setdefault(expiry_bar, []).append(state)
         self._active_snapshot_dirty = True
         self._event(bar, command, event_name, ORDER_STATUS_PENDING)
+        if late_activation:
+            self._event(bar, command, 'activate', ORDER_STATUS_PENDING,
+                        related_order_id=parent.primary_id)
         return state
 
     def _match_orders(self, bar: int) -> None:
@@ -1440,6 +1486,9 @@ class _NativeEventReactiveSession:
             self.total_fee += float(fee_cost)
             self.total_turnover += float(trade_notional)
             state.status = ORDER_STATUS_FILLED
+            if state.parent_facts is not None:
+                state.parent_facts.ever_filled = True
+                state.parent_facts.full_fill_reached = parent_fully_filled
             fill = None
             if self.emit_context_fills or self.retain_fill_ledger:
                 fill = NativeFillEvent(
@@ -1472,12 +1521,12 @@ class _NativeEventReactiveSession:
         self, bar: int, parent: _ReactiveOrderState, parent_fully_filled: bool,
         matching_queue: List[_ReactiveOrderState],
     ) -> None:
-        parent_id = parent.command.order_id
-        if not parent_id:
+        if not parent.aliases:
             return
-        children = self.children_by_parent_id.get(parent_id, ())
-        for child in tuple(children):
-            if child.waiting_parent and child.status == ORDER_STATUS_PENDING and child.command.parent_order_id == parent_id:
+        children = [child for alias in parent.aliases for child in self.children_by_parent_id.get(alias, ())]
+        children.sort(key=lambda child: child.command_index)
+        for child in children:
+            if child.waiting_parent and child.status == ORDER_STATUS_PENDING:
                 if (
                     child.command.activation_policy is OrderActivationPolicy.ON_PARENT_FIRST_FILL
                     or (
@@ -1489,10 +1538,14 @@ class _NativeEventReactiveSession:
                     child.active = True
                     matching_queue.append(child)
                     self._active_snapshot_dirty = True
-                    self._event(bar, child.command, "activate", ORDER_STATUS_PENDING, related_order_id=parent_id)
-        self.children_by_parent_id[parent_id] = [child for child in children if self._is_pending(child)]
-        if not self.children_by_parent_id[parent_id]:
-            self.children_by_parent_id.pop(parent_id, None)
+                    self._event(bar, child.command, "activate", ORDER_STATUS_PENDING,
+                                related_order_id=parent.command.order_id)
+        for alias in parent.aliases:
+            remaining = [child for child in self.children_by_parent_id.get(alias, ()) if self._is_pending(child)]
+            if remaining:
+                self.children_by_parent_id[alias] = remaining
+            else:
+                self.children_by_parent_id.pop(alias, None)
 
     def _cancel_oco_siblings(self, bar: int, filled: _ReactiveOrderState) -> None:
         group = filled.command.oco_group_id
@@ -1563,7 +1616,8 @@ class _NativeEventReactiveSession:
                 event_name=event_name,
                 status=int(status),
                 order_id=command.order_id,
-                target_order_id=target_order_id or command.target_order_id,
+                target_order_id=(related_order_id if event_name == 'activate'
+                                 else target_order_id or command.target_order_id or related_order_id),
                 parent_order_id=command.parent_order_id,
                 oco_group_id=command.oco_group_id,
                 tag=command.tag,
@@ -1595,9 +1649,11 @@ class _NativeEventReactiveSession:
     def _terminalize_state(self, state: _ReactiveOrderState) -> None:
         state.active = False
         state.waiting_parent = False
-        order_id = state.command.order_id
-        if order_id and self.id_to_order.get(order_id) is state:
-            self.id_to_order.pop(order_id, None)
+        if state.parent_facts is not None:
+            state.parent_facts.terminal = True
+        for alias in state.aliases:
+            if self.id_to_order.get(alias) is state:
+                self.id_to_order.pop(alias, None)
         parent_id = state.command.parent_order_id
         if parent_id and parent_id in self.children_by_parent_id:
             children = [child for child in self.children_by_parent_id[parent_id] if child is not state and self._is_pending(child)]
@@ -3194,6 +3250,8 @@ class NativeEventBackend:
             "native_event_v2_relationships",
             "native_event_v2_quantity_preflight",
         }
+        if any(command.activation_policy is not OrderActivationPolicy.IMMEDIATE for command in command_rows):
+            required.add('native_event_parent_outcomes_v1')
         if clock.contract_id == EVENT_LIFECYCLE_V3_NEXT_OPEN:
             required.update(
                 {
@@ -6814,7 +6872,11 @@ class NativeEventBackend:
                     "related_sorted_index": related_idx,
                     "related_original_index": related_original_idx,
                     "order_id": None if command is None else command.order_id,
-                    "target_order_id": None if command is None else command.target_order_id,
+                    "target_order_id": (
+                        compiled_commands.sorted_commands[related_idx][1].order_id
+                        if event_code == ORDER_EVENT_ACTIVATE and 0 <= related_idx < len(compiled_commands.sorted_commands)
+                        else None if command is None else command.target_order_id
+                    ),
                     "parent_order_id": None if command is None else command.parent_order_id,
                     "oco_group_id": None if command is None else command.oco_group_id,
                     "tag": None if command is None else command.tag,

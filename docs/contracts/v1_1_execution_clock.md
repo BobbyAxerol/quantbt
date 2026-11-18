@@ -45,6 +45,36 @@ fills at the worse open. If an unarmed stop-limit trigger and limit are both
 crossed inside one OHLC bar without a known path, the order is armed and no
 same-bar limit fill is claimed. The trace records the ambiguity.
 
+## Late Parent Attachments
+
+Parent outcome facts belong to the session, not the requested report level.
+At effective placement a child resolves the latest accepted parent revision,
+including inherited replace aliases. A positive actual fill authorizes
+`ON_PARENT_FIRST_FILL`; completed accepted demand/leaves authorizes
+`ON_PARENT_FULL_FILL`. A legacy reduce-only fill clipped from10to3 can be
+terminal `FILLED` without proving full demand. Accepted amendments govern
+subsequent demand; a replacement starts fresh facts.
+
+An eligible late child activates at its own effective bar, never at the earlier
+parent fill. Its activation event identifies the resolved physical parent;
+the command retains the submitted alias. A known terminal accepted parent
+without the required outcome rejects a new child with code7,
+`PARENT_OUTCOME_NOT_ELIGIBLE`. Unknown/future parents remain visibly waiting;
+self/circular attachment rejects. Already-waiting full-fill children after a
+clipped terminal parent retain the legacy waiting disposition, not fictional
+full protection. GTD expiry applies to both active and waiting pending orders.
+
+Compact facts retain O(accepted revisions/IDs), **not active-order-only memory**.
+Rust uses the existing total-order bound. Reset clears facts; cold diagnostics
+expose record/alias cardinalities and capacities, not a claim of exact total RSS.
+Bar retry/abort journals only current-bar changes; an explicit committed
+in-process checkpoint copies the compact history and restores its alias rights.
+The raw capability `native_event_parent_outcomes_v1` gates parent-dependent
+native requests; old wheels cannot silently advertise late attachment. Numeric
+reactive runtimes require it before arbitrary callbacks. API0.4/core ABI0.5
+remain unchanged. These are candidate source contracts until compiled/native
+and installed qualification, not certification of an older artifact.
+
 ## Hand Examples
 
 For a command observed at close of bar `t`:

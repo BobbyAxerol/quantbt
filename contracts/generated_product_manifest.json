@@ -1,13 +1,13 @@
 {
   "generated": {
-    "docs/contracts/generated_product_compatibility.md": "aef9315b063c3d2d42fe274eafa75969bdf378484f037333f4884153a7a0031a",
-    "rust/crates/quantbt-domain/src/generated_product_contracts.rs": "f624b0ad289a32a1f599ebc083f62ec72ef878747e8577766a0f5be5e65118fc",
-    "src/quantbt/core/generated_product_contracts.py": "0860c824a968774495c82d2e36e0a5e083fdf59354900034d47fcfed2489e777",
-    "tests/corpus/generated/product_contract_cases.json": "6d02c8a4455d60c22b64a07ab524b2fd256079872036d08816049ea1505ae929"
+    "docs/contracts/generated_product_compatibility.md": "19bf43f72c5186f94d9f0b04895c93cd6d2b01f5c19c1127e47bf97fa01b7cfc",
+    "rust/crates/quantbt-domain/src/generated_product_contracts.rs": "ed8b366f7bc1facd8f80a2bc5596603e63b057533ed51da34679328f731f3fd5",
+    "src/quantbt/core/generated_product_contracts.py": "cc7b0b6cfc1535f05b580d65d63c2e34d8da0e317e050215bd91bb01a1944890",
+    "tests/corpus/generated/product_contract_cases.json": "c7e1c8e95bb33e59506fe13d82b671a60b8595d03a1b96175af813735e034bef"
   },
   "lifecycle_registry": "contracts/native_event_contract_registry.json",
   "lifecycle_registry_fingerprint": "601d639f1c398ac81f3c8231c30d067372c80e71ae4e5f097182f00c5c91f05d",
   "product_registry": "contracts/native_event_product_registry.json",
-  "product_registry_fingerprint": "4e64b2f641b6c7e46cd5d20963506a7fc79097a10e78f0041a6ca319ff426cd9",
+  "product_registry_fingerprint": "e70e73d02d91c4715787012f3e620bef2ca8b06301e7fef0b0b9fc78d0156af1",
   "schema": "quantbt-generated-product-manifest-v1"
 }

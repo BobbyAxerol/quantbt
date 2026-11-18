@@ -1513,6 +1513,7 @@ class RustFullRunner:
             raise NativeEventRustBackendError("full Rust runner symbols do not match prepared market arrays")
         self._module = _require_r1_extension()
         status = probe_native_event_rust_extension(module=self._module)
+        self._parent_outcomes_capable = bool(status.capabilities.get('native_event_parent_outcomes_v1', False))
         required = {
             "native_event_v2_full_contract", "native_event_v2_multisymbol",
             "native_event_v2_funding", "native_event_v2_liquidation",
@@ -1594,6 +1595,8 @@ class RustFullRunner:
         return self._session
 
     def _tape_arrays(self, compiled_commands: CompiledOrderCommandArrays):
+        if np.any(compiled_commands.command_activation != 0) and not self._parent_outcomes_capable:
+            raise NativeEventRustBackendError('parent-dependent requests require native_event_parent_outcomes_v1')
         fingerprint = getattr(compiled_commands, "tape_fingerprint", "") or _command_tape_fingerprint(
             compiled_commands
         )
@@ -1708,6 +1711,10 @@ class RustFullRunner:
         if self.native_static_abi == "0.5":
             typed = self._last_typed_diagnostics
             for key in (
+                "parent_outcome_record_count",
+                "parent_outcome_alias_count",
+                "parent_outcome_record_capacity",
+                "parent_outcome_alias_capacity",
                 "order_arena_slots",
                 "order_arena_capacity",
                 "order_compactions",
@@ -1784,6 +1791,11 @@ class RustFullRunner:
                     "relationship_scan_count": int(relationship),
                 }
             )
+        if self._session is not None and self._parent_outcomes_capable:
+            diagnostics = self._session.session_diagnostics()
+            for key in ('parent_outcome_record_count', 'parent_outcome_alias_count',
+                        'parent_outcome_record_capacity', 'parent_outcome_alias_capacity'):
+                info[key] = int(diagnostics[key])
         return info
 
     def run_tape_score(self, compiled_commands: CompiledOrderCommandArrays) -> Mapping[str, object]:
@@ -2168,6 +2180,7 @@ class RustReactiveSessionAdapter:
         self._module = _require_r1_extension()
         extension_status = probe_native_event_rust_extension(module=self._module)
         self._full_contract = bool(extension_status.capabilities.get("native_event_v2_full_contract", False))
+        self._parent_outcomes_capable = bool(extension_status.capabilities.get('native_event_parent_outcomes_v1', False))
         if not self._full_contract:
             validate_rust_r1_support(
                 symbols=symbols,
@@ -2524,6 +2537,8 @@ class RustReactiveSessionAdapter:
             )
 
     def schedule(self, bar: int, commands: Sequence[OrderCommand]) -> None:
+        if any(command.activation_policy is not OrderActivationPolicy.IMMEDIATE for command in commands) and not self._parent_outcomes_capable:
+            raise NativeEventRustBackendError('parent-dependent requests require native_event_parent_outcomes_v1')
         if commands and int(bar) < len(self.idx):
             self.scheduled.setdefault(int(bar), []).extend(commands)
 
@@ -2549,6 +2564,8 @@ class RustReactiveSessionAdapter:
                 "dropped_rows": (),
             }
         writer = batch.writer
+        if np.any(writer.activation[:n_rows] != 0) and not self._parent_outcomes_capable:
+            raise NativeEventRustBackendError('parent-dependent requests require native_event_parent_outcomes_v1')
         actions = np.asarray(writer.action[:n_rows], dtype=np.int64)
         symbol_ids = np.asarray(writer.symbol_id[:n_rows], dtype=np.int64)
         sides = np.asarray(writer.side[:n_rows], dtype=np.int64)
@@ -3030,6 +3047,11 @@ class RustReactiveSessionAdapter:
         self.events_by_bar.clear()
 
     def finalize_context_observability(self) -> None:
+        if self._parent_outcomes_capable:
+            diagnostics = self._core.session_diagnostics()
+            for key in ('parent_outcome_record_count', 'parent_outcome_alias_count',
+                        'parent_outcome_record_capacity', 'parent_outcome_alias_capacity'):
+                self.execution_counters[key] = int(diagnostics[key])
         self.execution_counters["context_market_snapshot_copy_bytes"] = (
             int(self.execution_counters["contexts_materialized"]) * len(self.symbols) * 5 * 8
         )
@@ -3155,6 +3177,8 @@ class RustReactiveNumericCoRuntime:
             "numeric_sparse_wake_v1": "reactive_sparse_wake_r2",
             "numeric_block_intent_v1": "reactive_block_intent_r3",
         }.get(str(runtime))
+        if not bool(status.capabilities.get('native_event_parent_outcomes_v1', False)):
+            raise NativeEventRustBackendError('numeric reactive sessions require native_event_parent_outcomes_v1 before callbacks')
         if runtime_capability is None:
             raise NativeEventRustBackendError(f"unsupported reactive numeric runtime={runtime!r}")
         if not bool(status.capabilities.get(runtime_capability, False)):
@@ -4094,6 +4118,8 @@ class RustReactiveCandidateBatchCoRuntime:
                 "installed _quantbt_native wheel lacks reactive_candidate_batch_r3b; "
                 "rebuild/install the matching native wheel"
             )
+        if not bool(status.capabilities.get('native_event_parent_outcomes_v1', False)):
+            raise NativeEventRustBackendError('numeric candidate sessions require native_event_parent_outcomes_v1 before callbacks')
         if not hasattr(self._module, "ReactiveCandidateBatchRunnerCore"):
             raise NativeEventRustBackendError(
                 "installed _quantbt_native wheel lacks ReactiveCandidateBatchRunnerCore"

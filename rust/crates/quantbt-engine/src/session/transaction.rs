@@ -12,6 +12,7 @@ pub(super) struct BarTransaction {
 
 #[derive(Clone)]
 pub(super) struct MutableBarCheckpoint {
+    // Historical parent facts use their own per-bar undo journal, not this clone.
     causal_clock: Option<super::causal_clock::CausalClock>,
     positions: Vec<f64>,
     equity: f64,
@@ -116,10 +117,9 @@ impl FullSession {
         if bar >= self.n_bars() || bar != self.next_bar() {
             return Err("bar transaction must begin at the next canonical bar".to_owned());
         }
-        self.bar_transaction = Some(Box::new(BarTransaction {
-            bar,
-            checkpoint: MutableBarCheckpoint::capture(self),
-        }));
+        let checkpoint = MutableBarCheckpoint::capture(self);
+        self.parent_outcomes.begin()?;
+        self.bar_transaction = Some(Box::new(BarTransaction { bar, checkpoint }));
         self.begin_interactive_work_transaction();
         Ok(())
     }
@@ -130,6 +130,10 @@ impl FullSession {
         self.runtime
             .ensure_ready()
             .map_err(|error| error.to_string())?;
+        if self.bar_transaction.is_none() {
+            return Err("no active bar transaction to retry".to_owned());
+        }
+        self.parent_outcomes.retry()?;
         let transaction = self
             .bar_transaction
             .take()
@@ -152,6 +156,7 @@ impl FullSession {
             return Err("bar transaction must be stepped before commit".to_owned());
         }
         let bar = transaction.bar;
+        self.parent_outcomes.commit()?;
         self.runtime.commit(bar);
         self.bar_transaction = None;
         self.commit_interactive_work_transaction(bar);
@@ -162,6 +167,10 @@ impl FullSession {
     }
 
     pub fn abort_bar_transaction(&mut self) -> Result<(), String> {
+        if self.bar_transaction.is_none() {
+            return Err("no active bar transaction to abort".to_owned());
+        }
+        self.parent_outcomes.abort()?;
         let transaction = self
             .bar_transaction
             .take()
