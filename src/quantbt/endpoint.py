@@ -177,7 +177,11 @@ def _resolve_event_driven_kwargs(
         raise ValueError("backend must be one of: auto, python, rust")
 
     resolved = dict(kwargs)
-    profile_options = _NATIVE_EVENT_PROFILE_OPTIONS[profile_value]
+    profile_options = dict(_NATIVE_EVENT_PROFILE_OPTIONS[profile_value])
+    from .core.event_chronology_contract import ChronologicalOHLCV1
+    chronology = isinstance(resolved.get("execution_contract"), ChronologicalOHLCV1)
+    if chronology:
+        profile_options.update(reactive_kernel_mode="single_pass", audit_mode="native_trace")
     for key, value in profile_options.items():
         if key in resolved:
             raise ValueError(
@@ -202,6 +206,10 @@ def _resolve_event_driven_kwargs(
             "backend": public_backend,
         },
     )
+    if chronology:
+        metadata["event_driven_facade"] = dict(input_mode=mode, profile=profile_value.value,
+            backend=public_backend, verification="chronological_single_pass_independent_audit",
+            replay_certified=False)
     resolved["metadata"] = metadata
     return resolved
 
@@ -4625,6 +4633,9 @@ def _normalize_result_contract(result) -> None:
 
 def _attach_endpoint_run_config(result, config: EndpointConfig) -> None:
     metadata = result.metadata
+    if (metadata.get("execution_contract_id") == "event_lifecycle_v4_chronological"
+        and "event_driven_facade" in config.metadata):
+        metadata["event_driven_facade"] = dict(config.metadata["event_driven_facade"])
     payload = _endpoint_run_config_payload(config)
     _sync_applied_nautilus_config(payload, metadata)
     metadata["run_config"] = payload

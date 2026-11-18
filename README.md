@@ -393,6 +393,9 @@ registered alpha/window/objective/comparison scope.
 
 New order-sensitive integrations should use `event_driven(...)`. Its three
 profiles change result retention, not fill or accounting semantics.
+The V2/V3 contracts preserve legacy close-risk ordering; their historical
+registry labels do not certify chronological liquidation. The example below
+is a legacy reproduction, not the corrected V4 path.
 
 ```python
 bt = QuantBTEndpoint.event_driven(
@@ -412,6 +415,29 @@ result = bt.simulate(
     symbols=["BTCUSDT"],
 )
 ```
+
+For the source candidate's corrected Python chronology, provide verified UTC
+`opening_times` in the same order/length as the close-labelled `df.index`:
+
+```python
+from quantbt import ChronologicalOHLCV1
+
+clock = ChronologicalOHLCV1(
+    opening_ns=tuple(int(value) for value in opening_times.as_unit("ns").asi8),
+    path="OLHC",
+)
+bt = QuantBTEndpoint.event_driven(
+    input_mode="orders", profile="audit", backend="python",
+    execution_contract=clock,
+)
+result = bt.simulate(data=df, order_commands=commands, symbols=["BTCUSDT"])
+```
+
+Choose one joint OHLC/OLHC model before outcomes, not a favorable sequence per
+trade. This is modeled last-price/gross-cross execution, not observed intrabar
+ticks or exchange liquidation. V4 audit is single-pass plus independent
+accounting, not a hidden replay. Rust/NumBa/WFO/export/installed qualification
+is still pending; see the [scoped source report](docs/upgrades/q121-16/EVENT_CHRONOLOGY_PUBLIC_REPORT.md).
 
 | Profile | Intended use | Retained output |
 |---|---|---|

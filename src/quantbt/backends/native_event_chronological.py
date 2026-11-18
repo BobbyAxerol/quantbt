@@ -1,72 +1,16 @@
-"""Internal chronological OHLC walker using the existing reactive account owner.
+"""Modeled chronological OHLC walker using the existing reactive account owner.
 
-This modeled-path prototype is not a public/native execution capability. It
-owns no inventory, cash, fees, orders or independent accounting calculations.
+Routing and result contracts are separate. This walker owns no inventory,
+cash, fees, orders or independent accounting calculations.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
-from numbers import Integral
-
 import numpy as np
-import pandas as pd
 
 from ..core.event_chronology import first_passage_fraction, mark_boundary, risk_crossing_fraction
 from ..core.event import LIQ_INTRABAR, LIQ_AFTER_FUNDING, ORDER_STATUS_CANCELED
 from ..core.schema import OrderType
-
-
-@dataclass(frozen=True, slots=True)
-class ChronologicalOHLCV1:
-    opening_ns: tuple[int, ...]
-    path: str
-    risk_source: str = "last"
-    funding_settlement: str = "close"
-
-    def __post_init__(self):
-        if self.path not in {"OHLC", "OLHC"}:
-            raise ValueError("chronology requires an explicit joint OHLC or OLHC path")
-        if self.risk_source != "last" or self.funding_settlement != "close":
-            raise ValueError("chronology prototype supports last risk and close settlement only")
-        if not isinstance(self.opening_ns, tuple) or not self.opening_ns:
-            raise ValueError("opening_ns requires a nonempty immutable tuple")
-        if any(isinstance(value, bool) or not isinstance(value, Integral) for value in self.opening_ns):
-            raise TypeError("opening_ns requires integer UTC nanoseconds")
-
-    def validate_market(self, idx, market, opens):
-        closes = idx.as_unit("ns").asi8
-        if idx.tz is None or len(closes) != len(self.opening_ns):
-            raise ValueError("chronology requires aligned explicit UTC opening/closing clocks")
-        previous = None
-        for opening, closing in zip(self.opening_ns, closes):
-            if opening <= np.iinfo(np.int64).min or opening >= closing or (previous is not None and opening < previous):
-                raise ValueError("chronology opening/closing intervals overlap or are invalid")
-            previous = closing
-        arrays = [np.asarray(value) for value in (opens, market.highs, market.lows, market.closes)]
-        shape = (len(idx), len(market.symbols))
-        if any(value.shape != shape or not np.isfinite(value).all() or np.any(value <= 0) for value in arrays):
-            raise ValueError("chronology requires aligned finite positive OHLC arrays")
-        if (np.shape(market.funding) != shape or not np.isfinite(market.funding).all()
-            or np.shape(market.is_funding_bar) != (len(idx),)):
-            raise ValueError("chronology requires aligned finite close-settlement rates")
-        opening, high, low, close = arrays
-        if np.any(high < np.maximum(opening, close)) or np.any(low > np.minimum(opening, close)) or np.any(low > high):
-            raise ValueError("chronology requires a valid OHLC envelope")
-
-    def validate_expiry(self, idx, command):
-        if command.expires_at is None:
-            return
-        expiry = expiry_ns(command.expires_at)
-        boundaries = {*self.opening_ns, *idx.as_unit("ns").asi8}
-        if expiry not in boundaries:
-            raise ValueError("chronology expiry must name an explicit opening or closing boundary")
-
-
-def expiry_ns(value):
-    timestamp = pd.Timestamp(value)
-    if timestamp.tz is None:
-        raise ValueError("chronology expiry requires an explicit timezone")
-    return timestamp.as_unit("ns").value
+from ..core.event_chronology_contract import ChronologicalOHLCV1, expiry_ns
 
 
 def point_fill(order_type, side, price, trigger, armed, current, slippage):
@@ -200,7 +144,8 @@ def process_bar(owner, bar):
         owner._record_bar(bar)
         return
     profile = owner.chronology
-    owner._chronology_trace = dict(chronology_profile="internal_chronological_ohlc_v1",
+    owner._chronology_trace = dict(chronology_profile="chronological-ohlc-profile-v1",
+        execution_policy_fingerprint=owner._chronology_policy_fingerprint,
         timestamp_semantics="bar_close_label_with_modeled_phase", path=profile.path,
         phase="OPEN", segment=-1, segment_fraction=0.0,
         opening_timestamp_ns=int(profile.opening_ns[bar]),
@@ -209,7 +154,17 @@ def process_bar(owner, bar):
     _expire(owner, bar, profile.opening_ns[bar])
     if not check_risk(owner, bar, LIQ_INTRABAR):
         for command in owner.scheduled.pop(bar, ()):
-            owner._apply_command(bar, command)
+            owner._chronology_current_command = command
+            owner._chronology_current_outcome = None
+            try:
+                owner._apply_command(bar, command)
+                outcome = owner._chronology_current_outcome
+                if outcome is None:
+                    raise RuntimeError("chronological command has no explicit disposition")
+                if owner.retain_terminal_orders:
+                    owner._chronology_command_outcomes.append((command, bar, *outcome))
+            finally:
+                owner._chronology_current_command = None
         _expire(owner, bar, profile.opening_ns[bar])
         owner._match_orders(bar)
         points = (owner.market_arrays.highs, owner.market_arrays.lows)
@@ -229,6 +184,9 @@ def process_bar(owner, bar):
                 raise ValueError("chronological funding arithmetic overflow")
             owner.equity -= cost
             owner.total_funding += cost
+            owner._chronology_account_event(bar, "funding_settlement", dict(amount=cost,
+                entitlement_positions=tuple(map(float, owner.current_pos)),
+                valuation_prices=tuple(map(float, owner._chronology_prices))))
             if owner.funding_path is not None:
                 owner.funding_path[bar] += cost
         if not check_risk(owner, bar, LIQ_AFTER_FUNDING):

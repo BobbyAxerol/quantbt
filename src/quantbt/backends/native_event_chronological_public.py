@@ -1,0 +1,187 @@
+"""Public preparation/result glue around the one chronological account owner."""
+from __future__ import annotations
+
+from dataclasses import replace
+from collections import defaultdict, deque
+from pathlib import Path
+import importlib.util
+
+import numpy as np
+import pandas as pd
+from ..core.orders import OrderAction
+
+
+def validate_sink(level, sink, path):
+    if level != "audit" or sink in {"none", "memory"}:
+        return
+    if not path:
+        raise ValueError("chronological audit export requires audit_sink_path before execution")
+    if sink == "parquet" and not any(importlib.util.find_spec(name) for name in ("pyarrow", "fastparquet")):
+        raise ImportError("chronological parquet export requires a pandas parquet engine")
+    suffix = "jsonl" if sink == "jsonl" else "parquet"
+    if any((Path(path) / (name + "." + suffix)).exists() for name in ("command_report", "order_events", "fill_ledger")):
+        raise FileExistsError("chronological audit exports cannot overwrite existing evidence")
+
+
+
+def run_static(backend, *, chronology, compiled, commands, level, plan, selection,
+               quantity_preflight, audit_sink, audit_sink_path, idx, symbols,
+               market_arrays, opens_arr, constraints, contract_sizes, leverages, fee_rates):
+    from .native_event import _NativeEventReactiveSession, NativeEventScoreRequirements
+
+    if selection.resolved != "python":
+        raise NotImplementedError("chronological V4 requires the Python owner")
+    validate_sink(level, audit_sink, audit_sink_path)
+    if len(compiled.sorted_commands) != len(commands) or any(
+        commands[original] is not command for original, command in compiled.sorted_commands
+    ):
+        raise ValueError("chronological compiled preparation must own the exact command objects")
+    seen = set()
+    for row, (_, command) in enumerate(compiled.sorted_commands):
+        chronology.validate_expiry(idx, command)
+        if int(compiled.command_bar[row]) <= 0:
+            raise ValueError("chronological commands must follow the opening observation")
+        if command.action in {OrderAction.PLACE, OrderAction.REPLACE} and command.order_id:
+            if command.order_id in seen:
+                raise ValueError("chronological order IDs must be unique; use amend or replacement with a new ID")
+            seen.add(command.order_id)
+    requirements = replace(NativeEventScoreRequirements.public_reactive_contract(plan),
+        need_terminal_orders=plan.keep_command_terminal_state,
+        need_context_fills=False, need_context_events=False, need_context_active_orders=False,
+        need_context_positions=False, need_context_margin=False)
+    owner = _NativeEventReactiveSession(idx=idx, symbols=symbols, market_arrays=market_arrays,
+        opens_arr=opens_arr, volumes_arr=np.zeros_like(opens_arr), constraints=constraints,
+        contract_sizes=contract_sizes, leverages=leverages, fee_rates=fee_rates,
+        initial_capital=backend.config.account.initial_capital,
+        maintenance_ratio=backend.config.account.maintenance_ratio,
+        slippage=backend.config.execution.slippage_rate, use_funding=backend.config.use_funding,
+        event_contract=backend.config.execution_contract if backend.config.chronology is not None else 4,
+        chronology=chronology, retain_terminal_orders=plan.keep_command_terminal_state,
+        score_requirements=requirements)
+    ordered = tuple(command for _, command in compiled.sorted_commands)
+    try:
+        for row, command in enumerate(ordered):
+            bar = int(compiled.command_bar[row])
+            if bar < len(idx):
+                owner.schedule(bar, (command,))
+        for bar in range(len(idx)):
+            backend._runtime_safe_point()
+            owner.process_bar(bar)
+            owner.release_bar_payload(bar)
+        if plan.materialize_active_orders:
+            owner.materialize_terminal_active_orders()
+        owner.finalize_context_observability()
+        result = backend._reactive_session_result(session=owner, symbol_list=symbols,
+            market_arrays=market_arrays, leverages=leverages, report_level=level, plan=plan,
+            replay_result=None, primary_commands=ordered, quantity_preflight=quantity_preflight,
+            audit_sink=audit_sink, audit_sink_path=audit_sink_path)
+        result.metadata.update(backend._backend_selection_metadata(selection))
+        result.metadata.update(engine="event_v4_static_single_pass", state_owner="python",
+            authoritative_mutable_state_count=1, primary_engine_runs=1, oracle_engine_runs=0,
+            static_python_strategy_callbacks=0, compiled_preparation_reused=True)
+        if level == "audit" and audit_sink == "memory":
+            backend._attach_reactive_accounting_trace(result, contract_sizes=contract_sizes)
+        return result
+    except BaseException as error:
+        # Retain the actual stopped authority for a cold failure consumer; do
+        # not rerun the account merely because adaptation/export failed.
+        error.quantbt_partial_owner = owner
+        raise
+
+
+def project_result(result, *, session, commands, report_level):
+    metadata = result.metadata
+    profile = session.chronology
+    metadata["chronological_profile_v1"] = profile.to_metadata()
+    metadata["execution_policy_fingerprint"] = profile.fingerprint
+    metadata["chronology_journal_retained"] = bool(session.retain_event_ledger)
+    metadata["chronology_timestamp_semantics"] = "bar_close_label_with_modeled_phase_not_observed_ticks"
+    metadata["chronological_liquidation_v1"] = session._chronology_liquidation
+    metadata["lifecycle_counters"].update(fill_count=int(session.fill_count),
+        event_count=int(session.event_count), rejected_count=int(session.rejected_count),
+        canceled_count=int(session.canceled_count))
+    journal = []
+    for event in session.events:
+        detail = dict(event.metadata)
+        status = detail.pop("lifecycle_order_status", {0: "ACTIVE", 1: "FILLED", 2: "CANCELED", 3: "REJECTED"}[event.status])
+        if event.event_name == "expire":
+            status = "EXPIRED"
+        elif event.event_name == "liquidate":
+            status = "LIQUIDATED"
+        journal.append(dict(timestamp=event.timestamp, bar=event.bar, command_id=event.order_id,
+            event_name=event.event_name, order_id=detail.pop("subject_order_id", event.order_id), target_order_id=event.target_order_id,
+            parent_order_id=event.parent_order_id, oco_group_id=event.oco_group_id,
+            legacy_status_code=event.status, lifecycle_order_status=status, **detail))
+    columns = ["timestamp", "bar", "event_name", "order_id", "command_id", "target_order_id", "parent_order_id",
+        "oco_group_id", "legacy_status_code", "lifecycle_order_status", "reject_code", "phase",
+        "segment", "segment_fraction", "chronological_event_sequence"]
+    frame = pd.DataFrame(journal) if journal else pd.DataFrame(columns=columns)
+    metadata["chronology_lifecycle_v1"] = frame
+    metadata["lifecycle_event_report_v1"] = frame
+    metadata["order_events"] = frame
+    if session.retain_terminal_orders:
+        source_ids = {id(actual): id(original) for actual, original in session._chronology_source_commands}
+        dispositions, states = defaultdict(deque), defaultdict(deque)
+        for command, bar, accepted, reason in session._chronology_command_outcomes:
+            dispositions[source_ids.get(id(command), id(command))].append((bar, accepted, reason))
+        for state in session.orders:
+            states[source_ids.get(id(state.command), id(state.command))].append(state)
+        dropped_ids = {id(command) for command in session._chronology_dropped_commands}
+        rows = []
+        for original, command in enumerate(commands):
+            disposition = dispositions[id(command)].popleft() if dispositions[id(command)] else None
+            state = states[id(command)].popleft() if states[id(command)] else None
+            executed = disposition is not None
+            if state is not None:
+                status = {0: "WAITING_PARENT" if state.waiting_parent else "ACTIVE",
+                          1: "FILLED", 2: "CANCELED", 3: "REJECTED"}[state.status]
+                if state.terminal_event == "liquidate":
+                    status = "LIQUIDATED"
+                elif state.terminal_event == "expire":
+                    status = "EXPIRED"
+            elif executed:
+                status = "ACCEPTED" if disposition[1] else "REJECTED"
+            elif id(command) in dropped_ids:
+                status = "DROPPED_QUANTITY_PREFLIGHT"
+            elif session.liquidated and command.timestamp <= session.idx[-1]:
+                status = "NOT_PROCESSED_ACCOUNT_LIQUIDATED"
+            else:
+                status = "OUTSIDE_TAPE"
+            rows.append(dict(original_index=original, timestamp=command.timestamp,
+                action=command.action.value, symbol=command.symbol, order_id=command.order_id,
+                target_order_id=command.target_order_id, parent_order_id=command.parent_order_id,
+                side=None if command.side is None else command.side.value,
+                order_type=None if command.order_type is None else command.order_type.value,
+                requested_qty=command.qty, reduce_only=command.reduce_only,
+                working_qty=None if state is None else state.working_qty,
+                fill_qty=0.0 if state is None else state.executed_qty,
+                fill_price=0.0 if state is None else state.executed_price,
+                fill_fee=0.0 if state is None else state.executed_fee,
+                command_outcome=("ACCEPTED" if disposition[1] else "REJECTED") if executed else status,
+                lifecycle_order_status=status, status=state.status if state is not None else None,
+                reject_code=state.reject_code if state is not None else disposition[2] if executed else 0))
+            if rows[-1]["reject_code"] == 8:
+                rows[-1]["reject_reason"] = "MIN_NOTIONAL_AT_ELIGIBLE_FILL_PRICE"
+        metadata["chronological_command_outcomes_v1"] = pd.DataFrame(rows)
+        if report_level in {"standard", "audit"}:
+            metadata["command_report"] = pd.DataFrame(rows)
+            metadata["order_report"] = metadata["command_report"]
+    if report_level == "audit" and metadata["audit_sink"] not in {"none", "memory"}:
+        root = Path(metadata["audit_sink_path"])
+        root.mkdir(parents=True, exist_ok=True)
+        tables = dict(command_report=metadata["command_report"], order_events=frame,
+            fill_ledger=pd.DataFrame([dict(timestamp=fill.timestamp, symbol=fill.symbol,
+                side=fill.side.value, qty=fill.qty, price=fill.price, fee=fill.fee,
+                order_id=fill.order_id, metadata=dict(fill.metadata)) for fill in session.fills]))
+        artifacts = {}
+        for name, table in tables.items():
+            suffix = "jsonl" if metadata["audit_sink"] == "jsonl" else "parquet"
+            target = root / (name + "." + suffix)
+            if suffix == "jsonl":
+                with target.open("x") as stream:
+                    table.to_json(stream, orient="records", lines=True, date_format="iso")
+            else:
+                with target.open("xb") as stream:
+                    table.to_parquet(stream, index=False)
+            artifacts[name] = str(target)
+        metadata["audit_artifacts"] = dict(format=metadata["audit_sink"], **artifacts)

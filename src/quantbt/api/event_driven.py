@@ -3,10 +3,13 @@
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
+import os
 from typing import Sequence
 
 from ..backends.native_event import NativeEventBackend, NativeEventConfig
 from ..core.event_contracts import EVENT_LIFECYCLE_V3_NEXT_OPEN, get_event_clock_contract
+from ..core.event_chronology_contract import ChronologicalOHLCV1, EVENT_LIFECYCLE_V4_CHRONOLOGICAL
+from ..core.constraints import QuantityConstraints
 from ..core.instrument_registry_v2 import InstrumentRegistryV2
 from ..core.market_calendar_v2 import PreparedMarketHandleV2
 from ..core.orders import OrderCommand
@@ -94,6 +97,12 @@ def execute_native_event_lifecycle(
     resolved_calendar_contract = "exact_v2" if market_handle is not None else requested_calendar_contract
     symbol_values = tuple(symbols)
     clock = get_event_clock_contract(execution_contract or "event_lifecycle_v2_next_bar_close")
+    chronology = execution_contract if isinstance(execution_contract, ChronologicalOHLCV1) else None
+    if clock.contract_id == EVENT_LIFECYCLE_V4_CHRONOLOGICAL:
+        if chronology is None:
+            raise ValueError("V4 requires a ChronologicalOHLCV1 request")
+        if str(native_backend or os.environ.get("QUANTBT_NATIVE_BACKEND", "auto")).lower().strip() not in {"python", "auto"}:
+            raise NotImplementedError("chronological V4 Rust execution is not implemented")
     requested_backend = str(native_backend or "auto").lower().strip()
     # Declare the complete static-command capability shape for every backend
     # request.  Stage-B ``auto`` must validate the same V2/V3 contract as an
@@ -114,6 +123,8 @@ def execute_native_event_lifecycle(
             "event_lifecycle_v3_next_open",
             "bar_fill_reason_v1",
         )
+    if chronology is not None:
+        required += (EVENT_LIFECYCLE_V4_CHRONOLOGICAL,)
     profile = _profile(report_level)
     request = BacktestRequest(
         endpoint_mode="orders",
@@ -134,6 +145,7 @@ def execute_native_event_lifecycle(
         # sessions set this false and retain scalar counters only.
         public_result=True,
         required_capabilities=required,
+        metadata=() if chronology is None else (("chronology_profile_fingerprint", chronology.fingerprint),),
     )
     plan = resolve_execution_plan(request)
     preparation = prepare_native_event_lifecycle(
@@ -162,6 +174,7 @@ def execute_native_event_lifecycle(
         market_handle=market_handle,
         instrument_registry=instrument_registry,
         calendar_contract=resolved_calendar_contract,
+        chronology=chronology,
     )
     engine = NativeEventBackend(
         NativeEventConfig(
@@ -174,7 +187,7 @@ def execute_native_event_lifecycle(
             audit_sink_path=audit_sink_path,
             native_backend=plan.backend.value,
             backend_policy=plan.backend_policy,
-            execution_contract=clock,
+            execution_contract=chronology or clock,
             native_static_abi=native_static_abi,
             diagnostics=diagnostics,
             runtime_budget=runtime_budget or RuntimeBudgetV1(),
@@ -192,6 +205,10 @@ def execute_native_event_lifecycle(
         _prepared_contract_sizes=preparation.prepared.instruments.table.contract_size,
         _prepared_leverages=preparation.prepared.instruments.leverages,
         _prepared_fee_rates=preparation.prepared.instruments.fee_rates,
+        _prepared_quantity_constraints=(None if chronology is None else QuantityConstraints(
+            symbols=symbol_values, qty_step=preparation.prepared.instruments.table.qty_step,
+            min_qty=preparation.prepared.instruments.table.min_qty,
+            min_notional=preparation.prepared.instruments.table.min_notional)),
         funding_rate=funding_rate,
         contract_size=contract_size,
         leverage=leverage,
@@ -209,7 +226,7 @@ def execute_native_event_lifecycle(
         report_level=profile.value,
         audit_sink=audit_sink,
         audit_sink_path=audit_sink_path,
-        execution_contract=clock,
+        execution_contract=chronology or clock,
         diagnostics_enabled=diagnostics,
     )
     result.metadata.update(

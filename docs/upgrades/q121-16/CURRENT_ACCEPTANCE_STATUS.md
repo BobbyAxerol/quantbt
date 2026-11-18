@@ -33,10 +33,17 @@ math now has49Python and11standaloneRust units PASS,with architecturePASS:
 FFI,wheel or public-runtime certificate. The existing private Python owner now
 executes explicit chronological OHLC/OLHC controls:62named cases/61fully captured
 accounts,49arithmetic regressions and independent cold accounting PASS:
-[owner report](EVENT_CHRONOLOGY_OWNER_REPORT.md). Public V4/static/Numba/Rust/
-pre-command/WFO/artifact integration remains OPEN;the original eight public
-counterexamples are not declared fixed at those endpoints. V2/V3/defaults stay
-frozen and legacy result/score adapters reject the internal prototype. The
+[owner report](EVENT_CHRONOLOGY_OWNER_REPORT.md). Explicit V4 Python now reaches
+static/callback/EndpointConfig/preferred-factory routes:
+[public report](EVENT_CHRONOLOGY_PUBLIC_REPORT.md).109successful public returns/
+25prelaunch rejects are captured;94public nodes plus15terminal-accounting pure
+nodes qualified by scoped fresh/cold union,no financial retry. Two original bad
+audit certificates were retained and corrected through cold reporting only.
+Compiled NumBa/Rust/full multi-symbol/WFO/rollback/export/artifact qualification
+remains OPEN. The original eight counterexample shapes are corrected under V4
+Python,not by relabeling oldV3objects. V2/V3financial conventions/defaults stay
+frozen;shared terminal-audit projection is corrected and requires final artifact
+qualification. P0/P1--3and EXM04/05remain OPEN. The
 separate reducer-public lane is
 [checkpointed PARTIAL](REACTIVE_REDUCER_PUBLIC_CHECKPOINT.md),not a prerequisite
 to further P0work. No more telemetry controls,CI or release launched.
@@ -103,9 +110,11 @@ maintenance failures must still liquidate. Rust generic ordering is a source
 finding,not fresh runtime parity;specialized intrabar is a different contract.
 Existing financial multi-TP primitives must be reused;venue profiles and OHLC
 multi-TP integration are not claimed implemented. Funding must follow declared
-settlement clocks,not universally the last intrabar phase. P0--P3correction
-proposal awaits owner approval;no production/default/native/JIT/build/optimizer
-change. ArchitecturePASS does not fix financial counterexamples.16.7/16.8and
+settlement clocks,not universally the last intrabar phase. At that review's
+cutoff, the P0--P3 proposal awaited approval and there was no production/default/
+native/JIT/build/optimizer change. Later owner approval and implementation are
+recorded above; this historical review is not the current approval state.
+ArchitecturePASS does not fix financial counterexamples.16.7/16.8and
 official closed-trade outcome/reporting work remain OPEN,noCI/release.
 
 **Current Rust engine/execution units,18November2026UTC:**

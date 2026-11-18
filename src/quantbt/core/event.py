@@ -39,6 +39,7 @@ REJECT_INVALID_AMEND = 4
 REJECT_REDUCE_ONLY_NO_POSITION = 5
 REJECT_UNSUPPORTED_ACTION = 6
 REJECT_PARENT_OUTCOME_NOT_ELIGIBLE = 7
+REJECT_MIN_NOTIONAL_AT_FILL = 8
 
 LIQ_NONE = 0
 LIQ_INTRABAR = 1
@@ -684,6 +685,8 @@ def _engine_event_v2(
     use_funding:            bool,
     event_contract_code:    int,
 ):
+    if event_contract_code != EVENT_CONTRACT_V2_NEXT_BAR_CLOSE and event_contract_code != EVENT_CONTRACT_V3_NEXT_OPEN:
+        raise ValueError("compiled event kernel supports only legacy V2/V3, not chronological V4")
     equity_curve = np.zeros(n_bars, dtype=np.float64)
     pos_out      = np.zeros((n_bars, n_syms), dtype=np.float64)
     fee_arr      = np.zeros(n_bars, dtype=np.float64)

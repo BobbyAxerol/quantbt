@@ -50272,7 +50272,8 @@ virtual-stop limitation confirmed by source. Correction plan only;financial
 production/defaults unchanged. Full custody/cleanup indexed in linked receipt.
 
 **Read-Only Revalidation / 2026-11-18 UTC / Current HEAD `b5ab216`:**
-The owner's P0--P3 request remains a review/planning request. Rechecked all24
+At that revalidation's cutoff, the owner's P0--P3 request was a review/planning
+request. The subsequent approval below supersedes that approval state. Rechecked all24
 retained public archive SHA-256 values:24match,0mismatch,no account replay.
 ASTs of `_process_single_bar`,`_liquidated_intrabar`,`_margin_required` and
 `_engine_event_v2` match the original `8f2ea68` diagnostic baseline;the Rust
@@ -50368,6 +50369,39 @@ prototype is refused by legacy result/score adapters;no V4public capability or
 default promotion. Actual public/static/Numba/Rust/pre-command projection,
 canonical traces/retention/rollback,WFO and artifacts still required. P0/P1--3/
 original16.7/16.8remain OPEN;full host custody and scratch cleanup in index.
+
+**P0 Public Python Integration Start / 2026-11-18 UTC:**
+[admission](../docs/upgrades/q121-16/EVENT_CHRONOLOGY_PUBLIC_ADMISSION.md),
+baselineaf48aed. Extend the existing execution_contract request with immutable
+explicit ChronologicalOHLCV1 path/opening clocks and independent V4bundle;
+legacy registry/V2/V3/defaults unchanged. Static tape and callbacks share actual
+owner;no fake callback wrapper/new ledger. Defer V4minimum notional to actual
+fill price,not future close;preserve phase/trigger/order outcomes in full result
+and label canonical-v1as accounting projection. Unsupported compiled/Rust/routes
+reject before mutation until implemented. <=192tiny public calls,0native/JIT/
+build/optimizer;3h/1200guardedseconds,RSS512MiB,retained96MiB/scratch64MiB/
+publication8MiB,reserve5GiB+168MiB,host custody/cleanup before commit. Current
+private proof reused only within valid dependencies;P0/P3/WFO/artifact closure
+remain required,not narrowed to this source increment.
+
+**P0 Public Python Result / 2026-11-18 UTC:**
+[report](../docs/upgrades/q121-16/EVENT_CHRONOLOGY_PUBLIC_REPORT.md),
+[index](../docs/upgrades/q121-16/event_chronology_public_result.json).
+109successful public returns/25prelaunch rejects,134complete raw captures,no
+financial retry.94public contract/factory nodes qualified as9cold+78fresh+
+1factory mapping+1factory cold+5fresh;15additional pure terminal-ledger cases.
+Original two supervisorFAILs retained,not rewritten. V4explicitpath/clocks now
+wire static/callback/EndpointConfig/preferredfactory to onePython owner;
+minimum notional uses actualfillpoint,calendar/open source checks are exact,
+rounding lineage/trigger/command dispositions and account-liquidation journal
+are explicit. Shared audit lost95unrealized at zero projection in two stored
+outputs: corrected through non-trade terminal transfer/independent expected
+paths;100audit derivatives and one factory-metadata derivative keep raw objects
+and money exact. V2/V3financial conventions/defaults/legacy registry stay frozen;
+no global claim that reporting source is unchanged. Actual compiledNumBa/Rust,
+fullmulti-symbol/rollback/segmentation/export/WFO and finalartifact proof remain.
+P0/P1--3/EXM04--05/original16.7/16.8OPEN;noCI/release or speed claim. Fullwork,
+failure/custody/hostscratchcleanup in current index;no completed optimizer rerun.
 
 **Current Rust event unit result / 2026-11-18 UTC:**
 [report](../docs/upgrades/q121-16/EVENT_PARENT_RUST_UNIT_REPORT.md),

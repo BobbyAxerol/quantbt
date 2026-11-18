@@ -9,6 +9,7 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass, field, replace
 import hashlib
 import math
+import os
 from pathlib import Path
 from time import perf_counter_ns
 from typing import Any, Dict, List, Mapping, Optional, Sequence, Union
@@ -53,6 +54,7 @@ from ..core.event import (
     REJECT_INSUFFICIENT_MARGIN,
     REJECT_NONE,
     REJECT_PARENT_OUTCOME_NOT_ELIGIBLE,
+    REJECT_MIN_NOTIONAL_AT_FILL,
     REJECT_REDUCE_ONLY_NO_POSITION,
     REJECT_UNKNOWN_ORDER,
     REJECT_UNSUPPORTED_ACTION,
@@ -77,12 +79,13 @@ from ..core.event_contracts import (
     get_event_clock_contract,
     decide_bar_fill,
 )
-from ..core.constraints import build_quantity_constraints, quantize_signed_quantity
+from ..core.constraints import QuantityConstraints, build_quantity_constraints, quantize_signed_quantity
 from .native_event_parent_outcomes import ParentOutcomeFacts, ParentOutcomeStore
 from .native_event_chronological import (
     ChronologicalOHLCV1, check_risk, margin_allows_fill, point_fill,
     process_bar as process_chronological_bar,
 )
+from ..core.event_chronology_contract import EVENT_LIFECYCLE_V4_CHRONOLOGICAL
 from ..core.native_event_promotion import NativeBackendPolicy
 from ..core.arbitrage import (
     ArbitrageSpec,
@@ -199,7 +202,7 @@ _LEGACY_EVENT_TO_LIFECYCLE_KIND = {
 }
 
 def _event_engine_name(clock: EventClockContract, suffix: str) -> str:
-    version = "v3" if clock.contract_id == EVENT_LIFECYCLE_V3_NEXT_OPEN else "v2"
+    version = f"v{clock.contract_version}"
     return f"event_{version}_{suffix}"
 
 
@@ -220,7 +223,7 @@ class NativeEventConfig:
     audit_mode: Optional[str] = None
     oracle_sample_rate: float = 0.0
     oracle_sample_seed: int = 0
-    execution_contract: Union[str, EventClockContract] = EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE
+    execution_contract: Union[str, EventClockContract, ChronologicalOHLCV1] = EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE
     native_static_abi: str = "0.5"
     diagnostics: bool = False
     prepared_cache_max_bytes: int = 256 * 1024 * 1024
@@ -253,7 +256,15 @@ class NativeEventConfig:
             raise ValueError("oracle_sample_rate must be between 0 and 1")
         object.__setattr__(self, "oracle_sample_rate", float(self.oracle_sample_rate))
         object.__setattr__(self, "oracle_sample_seed", int(self.oracle_sample_seed))
-        object.__setattr__(self, "execution_contract", get_event_clock_contract(self.execution_contract))
+        clock = get_event_clock_contract(self.execution_contract)
+        if clock.contract_id == EVENT_LIFECYCLE_V4_CHRONOLOGICAL:
+            if not isinstance(self.execution_contract, ChronologicalOHLCV1):
+                raise ValueError("V4 requires a ChronologicalOHLCV1 request with explicit path and opening clocks")
+            requested = str(self.native_backend or os.environ.get("QUANTBT_NATIVE_BACKEND", "auto")).lower().strip()
+            if requested not in {"python", "auto"} or self.reactive_runtime != "legacy_python_loop":
+                raise NotImplementedError("chronological V4 currently requires the Python owner, not Rust/numeric execution")
+        else:
+            object.__setattr__(self, "execution_contract", clock)
         object.__setattr__(self, "native_static_abi", _normalize_native_static_abi(self.native_static_abi))
         if self.native_backend is not None:
             selected = str(self.native_backend).lower().strip()
@@ -271,6 +282,10 @@ class NativeEventConfig:
             object.__setattr__(self, "backend_policy", selected_policy)
         if self.prepared_cache_max_bytes < 0 or self.prepared_cache_max_entries < 0:
             raise ValueError("prepared cache budgets must be >= 0")
+
+    @property
+    def chronology(self) -> Optional[ChronologicalOHLCV1]:
+        return self.execution_contract if isinstance(self.execution_contract, ChronologicalOHLCV1) else None
 
 
 @dataclass(frozen=True, slots=True)
@@ -663,6 +678,10 @@ class _ReactiveOrderState:
     trigger_armed: bool = False
     aliases: tuple[str, ...] = ()
     parent_facts: Optional[ParentOutcomeFacts] = None
+    terminal_event: str = ""
+    executed_qty: float = 0.0
+    executed_price: float = 0.0
+    executed_fee: float = 0.0
 
 
 def _compact_score_command(command: OrderCommand) -> OrderCommand:
@@ -951,11 +970,10 @@ class _OnlineScoreState:
 
 class _NativeEventReactiveSession:
     """
-    Lightweight per-bar state used only to feed reactive strategy callbacks.
+    Per-bar Python account owner for callbacks and chronological command tapes.
 
-    Final accounting still replays the emitted command tape through the Numba
-    v2 kernel once. Keeping this session Python-level avoids repeated compile
-    and report construction while preserving a single final source of truth.
+    Single-pass results read this authority. An explicitly requested legacy
+    replay certification is a separate comparison, never implied by this class.
     """
 
     def __init__(
@@ -988,8 +1006,15 @@ class _NativeEventReactiveSession:
                 raise ValueError("chronology slippage must be finite and in [0, 1)")
             chronology.validate_market(idx, market_arrays, opens_arr)
         self.chronology = chronology
+        self._chronology_policy_fingerprint = None if chronology is None else chronology.fingerprint
         self._chronology_prices = None if chronology is None else market_arrays.closes[0].copy()
         self._chronology_trace = {}
+        self._chronology_current_command = None
+        self._chronology_current_outcome = None
+        self._chronology_command_outcomes = []
+        self._chronology_source_commands = []
+        self._chronology_dropped_commands = []
+        self._chronology_liquidation = None
         self.idx = idx
         # ``DatetimeIndex.asi8`` is immutable for this validated market clock.
         # Keep one direct view for hot contexts instead of resolving the Pandas
@@ -1490,6 +1515,13 @@ class _NativeEventReactiveSession:
             close = float(self.market_arrays.closes[bar, state.symbol_col] if self._chronology_prices is None
                           else self._chronology_prices[state.symbol_col])
             trade_notional = abs(delta) * float(exec_price) * cs
+            if (self.chronology is not None and not command.reduce_only
+                and trade_notional < self.constraints.min_notional[state.symbol_col]):
+                state.status = ORDER_STATUS_REJECTED
+                state.reject_code = REJECT_MIN_NOTIONAL_AT_FILL
+                self._event(bar, command, "reject", state.status, reject_code=state.reject_code)
+                self._terminalize_state(state)
+                continue
             fee_cost = trade_notional * float(self.fee_rates[state.symbol_col])
             if self.chronology is not None:
                 allows_fill = margin_allows_fill(self, bar, state.symbol_col, delta, float(exec_price),
@@ -1523,6 +1555,9 @@ class _NativeEventReactiveSession:
             self.total_fee += float(fee_cost)
             self.total_turnover += float(trade_notional)
             state.status = ORDER_STATUS_FILLED
+            state.executed_qty = float(qty)
+            state.executed_price = float(exec_price)
+            state.executed_fee = float(fee_cost)
             if state.parent_facts is not None:
                 state.parent_facts.ever_filled = True
                 state.parent_facts.full_fill_reached = parent_fully_filled
@@ -1542,7 +1577,8 @@ class _NativeEventReactiveSession:
                     level_id=command.metadata.get("level_id"),
                     parent_order_id=command.parent_order_id,
                     oco_group_id=command.oco_group_id,
-                    metadata={**command.metadata, **self._chronology_trace},
+                    metadata={**command.metadata, **self._chronology_trace,
+                              **({"chronological_event_sequence": self.event_count} if self.chronology is not None else {})},
                 )
             if self.emit_context_fills:
                 self.fills_by_bar.setdefault(bar, []).append(fill)
@@ -1617,6 +1653,7 @@ class _NativeEventReactiveSession:
         state.active = False
         state.waiting_parent = False
         state.status = ORDER_STATUS_CANCELED
+        state.terminal_event = event_name
         self.canceled_count += 1
         if self.canceled_bar is not None:
             self.canceled_bar[bar] += 1
@@ -1641,12 +1678,33 @@ class _NativeEventReactiveSession:
         related_order_id: Optional[str] = None,
         reject_code: int = REJECT_NONE,
     ) -> None:
+        if self.chronology is not None and self._chronology_current_command is command:
+            self._chronology_current_outcome = (event_name != "reject", int(reject_code))
         if event_name == "reject":
             self.rejected_count += 1
             if self.rejected_bar is not None:
                 self.rejected_bar[bar] += 1
         if event_name == "expire":
             self.expired_count += 1
+        chronology_detail = {}
+        if self.chronology is not None:
+            subject = command.order_id if event_name == "activate" else target_order_id or related_order_id or command.order_id
+            target = self.id_to_order.get(subject)
+            if event_name == "reject" and command.action not in {OrderAction.PLACE, OrderAction.REPLACE}:
+                subject, lifecycle_status = None, "COMMAND_REJECTED"
+            elif event_name in {"expire", "liquidate"}:
+                lifecycle_status = "EXPIRED" if event_name == "expire" else "LIQUIDATED"
+            elif target is not None:
+                lifecycle_status = {0: "WAITING_PARENT" if target.waiting_parent else "ACTIVE",
+                                    1: "FILLED", 2: "CANCELED", 3: "REJECTED"}[target.status]
+            else:
+                lifecycle_status = "REJECTED" if event_name == "reject" else "COMMAND_ACCEPTED"
+                if command.action is OrderAction.CANCEL_ALL:
+                    subject = None
+            chronology_detail = dict(subject_order_id=subject, lifecycle_order_status=lifecycle_status,
+                                     chronological_event_sequence=self.event_count)
+            if reject_code == REJECT_MIN_NOTIONAL_AT_FILL:
+                chronology_detail["reject_reason"] = "MIN_NOTIONAL_AT_ELIGIBLE_FILL_PRICE"
         event = None
         if self.emit_context_events or self.retain_event_ledger:
             event = NativeOrderEvent(
@@ -1665,7 +1723,7 @@ class _NativeEventReactiveSession:
                 level_id=command.metadata.get("level_id"),
                 original_index=-1,
                 related_original_index=-1,
-                metadata={"reject_code": int(reject_code), **self._chronology_trace},
+                metadata={"reject_code": int(reject_code), **self._chronology_trace, **chronology_detail},
             )
         if self.emit_context_events and event is not None:
             self.events_by_bar.setdefault(bar, []).append(event)
@@ -1805,6 +1863,12 @@ class _NativeEventReactiveSession:
         return worst_mm > 0.0 and worst_equity <= worst_mm
 
     def _liquidate(self, bar: int, reason: int) -> None:
+        if self.chronology is not None:
+            self._chronology_liquidation = dict(pre_liquidation_equity=float(self.equity),
+                maintenance_margin=float(self._refresh_close_margin(bar)[1]),
+                positions=tuple(map(float, self.current_pos)), prices=tuple(map(float, self._chronology_prices)),
+                reason=int(reason), **self._chronology_trace)
+            self._chronology_account_event(bar, "account_liquidate", self._chronology_liquidation)
         self.liquidated = True
         self.liquidation_bar = int(bar)
         self.liquidation_reason = int(reason)
@@ -1812,6 +1876,19 @@ class _NativeEventReactiveSession:
         self.current_pos[:] = 0.0
         self.margin_dirty = True
         self._active_snapshot_dirty = True
+
+    def _chronology_account_event(self, bar, name, details):
+        event = None
+        if self.emit_context_events or self.retain_event_ledger:
+            event = NativeOrderEvent(timestamp=self.idx[bar], bar=bar, event_name=name,
+                status=ORDER_STATUS_PENDING, metadata={**self._chronology_trace, **details,
+                    "lifecycle_order_status": "ACCOUNT_EVENT", "subject_order_id": None,
+                    "chronological_event_sequence": self.event_count})
+        self.event_count += 1
+        if self.emit_context_events and event is not None:
+            self.events_by_bar.setdefault(bar, []).append(event)
+        if self.retain_event_ledger and event is not None:
+            self.events.append(event)
 
     def _touched_price(
         self,
@@ -1949,6 +2026,7 @@ class NativeEventBackend:
         self._backend_selection = resolve_native_event_backend(
             requested=config.native_backend,
             backend_policy=config.backend_policy,
+            execution_contract_id=get_event_clock_contract(config.execution_contract).contract_id,
             defer_explicit_error=True,
         )
         # Keys use object identity in addition to the immutable market
@@ -2210,6 +2288,8 @@ class NativeEventBackend:
         accidentally repacks the market or evolves a different account setup.
         """
 
+        if clock.contract_id == EVENT_LIFECYCLE_V4_CHRONOLOGICAL:
+            raise NotImplementedError("numeric Rust co-runtime does not yet implement chronological V4")
         cache_kwargs = {
             "market_arrays": market_arrays,
             "opens_arr": opens_arr,
@@ -2827,6 +2907,8 @@ class NativeEventBackend:
                     size_bytes=self._reactive_market_bytes(kwargs),
                 )
             return session
+        if self.config.chronology is not None:
+            kwargs["chronology"] = self.config.chronology
         return _NativeEventReactiveSession(**kwargs)
 
     def _backend_selection_metadata(
@@ -2940,6 +3022,8 @@ class NativeEventBackend:
             raise NotImplementedError("prepared batched runner cannot enforce min_order_notional; use run_order_commands with constraints")
         idx = validate_datetime(datetime_index)
         clock = get_event_clock_contract(execution_contract or self.config.execution_contract)
+        if clock.contract_id == EVENT_LIFECYCLE_V4_CHRONOLOGICAL:
+            raise NotImplementedError("Rust batched execution does not yet implement chronological V4")
         symbol_list = list(symbols) if symbols is not None else list(closes.keys())
         market_arrays = self.prepare_market_arrays(
             datetime_index=idx,
@@ -3018,6 +3102,8 @@ class NativeEventBackend:
         and symbol layout and are never copied per scenario.
         """
 
+        if get_event_clock_contract(execution_contract or self.config.execution_contract).contract_id == EVENT_LIFECYCLE_V4_CHRONOLOGICAL:
+            raise NotImplementedError("Native-IR execution does not yet implement chronological V4")
         from .native_strategy_ir import NativeIRExecutionRunner
         from ..strategies.native_ir import NativeStrategyIR
 
@@ -3146,12 +3232,13 @@ class NativeEventBackend:
         _prepared_contract_sizes: Optional[np.ndarray] = None,
         _prepared_leverages: Optional[np.ndarray] = None,
         _prepared_fee_rates: Optional[np.ndarray] = None,
+        _prepared_quantity_constraints=None,
         execution_contract: Optional[Union[str, EventClockContract]] = None,
         diagnostics_enabled: Optional[bool] = None,
         _force_python_backend: bool = False,
     ) -> BacktestResultV2:
         """
-        Execute Phase 30B lifecycle `OrderCommand` tapes through event v2.
+        Execute `OrderCommand` tapes under their explicit lifecycle contract.
 
         This is intentionally opt-in. Existing `run_orders(OrderIntent...)`
         remains routed to event v1 until endpoint parity is promoted in a later
@@ -3198,6 +3285,18 @@ class NativeEventBackend:
             self._runtime_telemetry.increment("budget_rejections")
             raise
         clock = get_event_clock_contract(execution_contract or self.config.execution_contract)
+        chronology = execution_contract if isinstance(execution_contract, ChronologicalOHLCV1) else self.config.chronology
+        if clock.contract_id == EVENT_LIFECYCLE_V4_CHRONOLOGICAL:
+            if chronology is None:
+                raise ValueError("V4 requires a ChronologicalOHLCV1 request")
+            requested = str(self.config.native_backend or os.environ.get("QUANTBT_NATIVE_BACKEND", "auto")).lower().strip()
+            if requested not in {"python", "auto"}:
+                raise NotImplementedError("chronological V4 Rust execution is not implemented")
+        elif chronology is not None:
+            raise ValueError("chronological profile cannot execute with a legacy clock override")
+        if _prepared_quantity_constraints is not None:
+            if chronology is None or not isinstance(_prepared_quantity_constraints, QuantityConstraints):
+                raise ValueError("prepared chronology constraints require V4 and QuantityConstraints")
         requested_report_level = self.config.report_level if report_level is None else report_level
         level = _normalize_native_event_report_level(requested_report_level)
         plan = _native_event_artifact_plan(level)
@@ -3247,6 +3346,8 @@ class NativeEventBackend:
             fee_rates = self._per_symbol_array(configured_fee, symbol_list, default=0.0)
 
         if market_arrays is None:
+            if chronology is not None:
+                chronology.validate_source(idx, symbol_list, closes, highs, lows, opens)
             market_arrays = self.prepare_market_arrays(
                 datetime_index=idx,
                 closes=closes,
@@ -3257,12 +3358,14 @@ class NativeEventBackend:
             )
         elif market_arrays.signature != self._market_signature(idx, symbol_list):
             raise ValueError("prepared market arrays do not match datetime_index/symbols")
+        if chronology is not None and market_arrays is not None and _prepared_opens_arr is None:
+            chronology.validate_open_source(idx, symbol_list, opens)
         if _prepared_opens_arr is not None:
             opens_arr = np.asarray(_prepared_opens_arr, dtype=np.float64)
             if opens_arr.shape != market_arrays.closes.shape or not opens_arr.flags.c_contiguous:
                 raise ValueError("prepared open prices must be contiguous and match prepared market shape")
         elif opens is None:
-            if clock.contract_id == EVENT_LIFECYCLE_V3_NEXT_OPEN:
+            if clock.contract_id in {EVENT_LIFECYCLE_V3_NEXT_OPEN, EVENT_LIFECYCLE_V4_CHRONOLOGICAL}:
                 raise ValueError(
                     "event_lifecycle_v3_next_open requires explicit open prices; "
                     "pass opens={symbol: series} or use an endpoint DataFrame with an open column"
@@ -3275,7 +3378,7 @@ class NativeEventBackend:
             )
         prepare_finished_ns = perf_counter_ns() if diagnostics_requested else 0
 
-        constraints = self._quantity_constraints(
+        constraints = _prepared_quantity_constraints or self._quantity_constraints(
             symbol_list,
             instruments=instruments,
             qty_step=qty_step,
@@ -3284,6 +3387,16 @@ class NativeEventBackend:
             min_qty=min_qty,
             min_notional=min_notional,
         )
+        if _prepared_quantity_constraints is not None:
+            constraints = replace(constraints, min_notional=np.maximum(
+                constraints.min_notional, self.config.execution.min_order_notional))
+        if chronology is not None:
+            chronology.validate_market(idx, market_arrays, opens_arr)
+            if tuple(constraints.symbols) != tuple(symbol_list):
+                raise ValueError("prepared quantity constraints do not match chronological symbols")
+            for values in (constraints.qty_step, constraints.min_qty, constraints.min_notional):
+                if np.shape(values) != (len(symbol_list),) or not np.isfinite(values).all() or np.any(values < 0):
+                    raise ValueError("chronological quantity constraints require aligned finite nonnegative values")
         required = {
             "native_event_v2_full_contract",
             "native_event_v2_multisymbol",
@@ -3296,6 +3409,8 @@ class NativeEventBackend:
         }
         if any(command.activation_policy is not OrderActivationPolicy.IMMEDIATE for command in command_rows):
             required.add('native_event_parent_outcomes_v1')
+        if chronology is not None:
+            required.add(EVENT_LIFECYCLE_V4_CHRONOLOGICAL)
         if clock.contract_id == EVENT_LIFECYCLE_V3_NEXT_OPEN:
             required.update(
                 {
@@ -3334,6 +3449,7 @@ class NativeEventBackend:
             symbol_list=symbol_list,
             contract_sizes=contract_sizes,
             constraints=constraints,
+            defer_notional=chronology is not None,
         )
         if quantity_preflight["changed_count"] or quantity_preflight["dropped_count"]:
             compiled_commands = None
@@ -3352,6 +3468,14 @@ class NativeEventBackend:
             or compiled_commands.symbols != tuple(symbol_list)
         ):
             raise ValueError("compiled commands do not match prepared market arrays")
+
+        if chronology is not None:
+            from .native_event_chronological_public import run_static
+            return run_static(self, chronology=chronology, compiled=compiled_commands, commands=effective_commands,
+                level=level, plan=plan, selection=static_selection, quantity_preflight=quantity_preflight,
+                audit_sink=sink, audit_sink_path=sink_path, idx=idx, symbols=symbol_list,
+                market_arrays=market_arrays, opens_arr=opens_arr, constraints=constraints,
+                contract_sizes=contract_sizes, leverages=leverages, fee_rates=fee_rates)
 
         if static_selection.resolved == "rust" and not _force_python_backend:
             runner = RustFullRunner(
@@ -3860,7 +3984,7 @@ class NativeEventBackend:
         _metric_witness_control=None,
     ) -> Union[BacktestResultV2, NativeEventScoreResult]:
         """
-        Run a reactive strategy against native-event v2 lifecycle semantics.
+        Run a reactive strategy against its declared lifecycle semantics.
 
         Strategy callbacks observe post-bar engine state and may emit commands
         for the next bar. ``replay_certified`` remains the explicit oracle
@@ -3891,6 +4015,11 @@ class NativeEventBackend:
         gil_policy = _normalize_reactive_gil_policy(
             self.config.reactive_gil_policy if reactive_gil_policy is None else reactive_gil_policy
         )
+        if self.config.chronology is not None:
+            if kernel_mode != "single_pass" or runtime != "legacy_python_loop" or self.config.audit_mode not in {None, "native_trace"}:
+                raise NotImplementedError("chronological callbacks require single_pass Python and native_trace audit, without hidden replay")
+            if backend_selection.resolved != "python":
+                raise NotImplementedError("chronological V4 requires the Python owner")
         if backend_selection.resolved == "replay_certified":
             kernel_mode = "replay_certified"
         requested_report_level = self.config.report_level if report_level is None else report_level
@@ -3904,6 +4033,10 @@ class NativeEventBackend:
             score_requirements = _score_requirements or NativeEventScoreRequirements.public_score_contract()
         else:
             score_requirements = None
+        if self.config.chronology is not None:
+            from .native_event_chronological_public import validate_sink
+            validate_sink(level, self.config.audit_sink if audit_sink is None else _normalize_native_event_audit_sink(audit_sink),
+                self.config.audit_sink_path if audit_sink_path is None else audit_sink_path)
 
         strategy_prepare_started_ns = perf_counter_ns()
         strategy_adapter = PreparedStrategyAdapter.prepare(strategy)
@@ -3987,6 +4120,8 @@ class NativeEventBackend:
         clock = get_event_clock_contract(self.config.execution_contract)
         symbol_list = list(symbols) if symbols is not None else list(closes.keys())
         if market_arrays is None:
+            if self.config.chronology is not None:
+                self.config.chronology.validate_source(idx, symbol_list, closes, highs, lows, opens)
             market_arrays = self.prepare_market_arrays(
                 datetime_index=idx,
                 closes=closes,
@@ -3998,7 +4133,9 @@ class NativeEventBackend:
         elif market_arrays.signature != self._market_signature(idx, symbol_list):
             raise ValueError("prepared market arrays do not match datetime_index/symbols")
         if opens_arr is None:
-            if opens is None and clock.contract_id == EVENT_LIFECYCLE_V3_NEXT_OPEN:
+            if self.config.chronology is not None:
+                self.config.chronology.validate_open_source(idx, symbol_list, opens)
+            if opens is None and clock.contract_id in {EVENT_LIFECYCLE_V3_NEXT_OPEN, EVENT_LIFECYCLE_V4_CHRONOLOGICAL}:
                 raise ValueError(
                     "event_lifecycle_v3_next_open requires explicit open prices; "
                     "pass opens={symbol: series} or prepared opens_arr"
@@ -4014,6 +4151,8 @@ class NativeEventBackend:
             volumes_arr = np.ascontiguousarray(volumes_arr, dtype=np.float64)
         if opens_arr.shape != market_arrays.closes.shape or volumes_arr.shape != market_arrays.closes.shape:
             raise ValueError("prepared opens/volumes arrays must match market array shape")
+        if self.config.chronology is not None:
+            self.config.chronology.validate_market(idx, market_arrays, opens_arr)
         opens_arr.setflags(write=False)
         volumes_arr.setflags(write=False)
         prepared_market_cache_key = self._trusted_reactive_market_cache_key(
@@ -4293,12 +4432,18 @@ class NativeEventBackend:
                 symbol_list=symbol_list,
                 contract_sizes=contract_sizes,
                 constraints=constraints,
+                defer_notional=self.config.chronology is not None,
             )
             if execution_counters:
                 execution_counters["commands_quantized"] += len(commands)
             quantity_preflight_summary["changed_count"] += int(preflight["changed_count"])
             quantity_preflight_summary["dropped_count"] += int(preflight["dropped_count"])
             quantity_preflight_summary["dropped_orders"].extend(preflight["dropped_orders"])
+            if self.config.chronology is not None and session.retain_terminal_orders:
+                dropped = {row["original_index"] for row in preflight["dropped_orders"]}
+                accepted = [command for index, command in enumerate(commands) if index not in dropped]
+                session._chronology_source_commands.extend(zip(effective, accepted))
+                session._chronology_dropped_commands.extend(command for index, command in enumerate(commands) if index in dropped)
             return effective
 
         def schedule_reactive_batch(
@@ -4775,6 +4920,8 @@ class NativeEventBackend:
         not change the public endpoint default or the audit ``run_orders``
         contract.
         """
+        if self.config.chronology is not None:
+            raise NotImplementedError("compiled scalar kernels do not yet implement chronological V4")
         if market_arrays is None:
             raise ValueError("run_compiled_tape_score requires prepared market_arrays")
         idx = validate_datetime(datetime_index)
@@ -5264,6 +5411,7 @@ class NativeEventBackend:
         symbol_list: List[str],
         contract_sizes: np.ndarray,
         constraints,
+        defer_notional: bool = False,
     ) -> tuple[tuple[OrderCommand, ...], Dict]:
         if not constraints.enabled:
             return tuple(commands), {"changed_count": 0, "dropped_count": 0, "dropped_orders": []}
@@ -5279,15 +5427,18 @@ class NativeEventBackend:
             if command.symbol not in sym_to_col:
                 raise ValueError(f"command symbol {command.symbol!r} is not in symbols")
             col = sym_to_col[command.symbol]
-            ts = pd.Timestamp(command.timestamp)
-            if ts.tz is None:
-                ts = ts.tz_localize("UTC")
+            if defer_notional:
+                price = 1.0
             else:
-                ts = ts.tz_convert("UTC")
-            bar = int(np.searchsorted(idx_ns, ts.value, side="left"))
-            if bar >= len(idx):
-                bar = len(idx) - 1
-            price = float(command.price) if command.price is not None else float(closes[bar, col])
+                ts = pd.Timestamp(command.timestamp)
+                if ts.tz is None:
+                    ts = ts.tz_localize("UTC")
+                else:
+                    ts = ts.tz_convert("UTC")
+                bar = int(np.searchsorted(idx_ns, ts.value, side="left"))
+                if bar >= len(idx):
+                    bar = len(idx) - 1
+                price = float(command.price) if command.price is not None else float(closes[bar, col])
             signed = command.signed_qty
             q = abs(
                 quantize_signed_quantity(
@@ -5296,7 +5447,7 @@ class NativeEventBackend:
                     float(contract_sizes[col]),
                     float(constraints.qty_step[col]),
                     0.0 if command.reduce_only else float(constraints.min_qty[col]),
-                    0.0 if command.reduce_only else float(constraints.min_notional[col]),
+                    0.0 if command.reduce_only or defer_notional else float(constraints.min_notional[col]),
                 )
             )
             if q <= 0.0:
@@ -5353,7 +5504,8 @@ class NativeEventBackend:
         metadata: Dict[str, object],
     ) -> NativeEventScoreResult:
         """Build direct score arrays from session state without pandas objects."""
-        if getattr(session, "chronology", None) is not None:
+        if (getattr(session, "chronology", None) is not None
+            and get_event_clock_contract(session.event_contract).contract_id != EVENT_LIFECYCLE_V4_CHRONOLOGICAL):
             raise NotImplementedError("internal chronology is not a public V2/V3 score contract")
         required = {
             "equity_path": session.equity_path,
@@ -5383,6 +5535,10 @@ class NativeEventBackend:
             "score_primitive_order_state": bool(getattr(session, "compact_score_state", False)),
             "trading_days": int(trading_days),
         }
+        if getattr(session, "chronology", None) is not None:
+            score_metadata.update(chronological_profile_v1=session.chronology.to_metadata(),
+                execution_policy_fingerprint=session.chronology.fingerprint,
+                chronology_journal_retained=False)
         all_paths = all(value is not None for value in required.values())
         if all_paths:
             equity = required["equity_path"]
@@ -5474,7 +5630,8 @@ class NativeEventBackend:
         audit_sink: Optional[str],
         audit_sink_path: Optional[str],
     ) -> BacktestResultV2:
-        if getattr(session, "chronology", None) is not None:
+        if (getattr(session, "chronology", None) is not None
+            and get_event_clock_contract(session.event_contract).contract_id != EVENT_LIFECYCLE_V4_CHRONOLOGICAL):
             raise NotImplementedError("internal chronology is not a public V2/V3 result contract")
         idx = session.idx
         clock = get_event_clock_contract(session.event_contract)
@@ -5572,7 +5729,7 @@ class NativeEventBackend:
             "event_clock_contract": clock.to_metadata(),
             "execution_contract_id": clock.contract_id,
         }
-        return BacktestResultV2(
+        result = BacktestResultV2(
             equity=equity,
             returns=returns,
             positions=positions,
@@ -5590,6 +5747,14 @@ class NativeEventBackend:
             diagnostics=diagnostics,
             metadata=metadata,
         )
+        if getattr(session, "chronology", None) is not None:
+            from .native_event_chronological_public import project_result
+            try:
+                project_result(result, session=session, commands=primary_commands, report_level=report_level)
+            except BaseException as error:
+                error.quantbt_partial_owner = session
+                raise
+        return result
 
     @staticmethod
     def _attach_reactive_accounting_trace(
@@ -5608,8 +5773,16 @@ class NativeEventBackend:
         from ..core.accounting_contracts import attach_native_accounting_audit
         from ..core.execution_trace import attach_canonical_execution_trace
 
-        attach_native_accounting_audit(result, contract_sizes=contract_sizes)
+        if result.metadata.get("execution_contract_id") == EVENT_LIFECYCLE_V4_CHRONOLOGICAL:
+            from ..core.accounting_contracts import NativeAccountingPolicyV1
+            attach_native_accounting_audit(result, contract_sizes=contract_sizes, policy=NativeAccountingPolicyV1(
+                multisymbol_intrabar_policy="declared_joint_linear_ohlc_or_olhc",
+                funding_model="actual_position_before_close_fills_modeled_settlement"))
+        else:
+            attach_native_accounting_audit(result, contract_sizes=contract_sizes)
         attach_canonical_execution_trace(result)
+        if result.metadata.get("execution_contract_id") == EVENT_LIFECYCLE_V4_CHRONOLOGICAL:
+            result.metadata["canonical_trace_execution_order_authority"] = "chronology_lifecycle_v1_not_grouped_v1_projection"
         return result
 
     @staticmethod

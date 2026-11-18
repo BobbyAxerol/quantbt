@@ -11,6 +11,10 @@ from dataclasses import asdict, dataclass
 from enum import IntEnum
 import warnings
 from typing import Mapping, Optional
+from .event_chronology_contract import (
+    ChronologicalOHLCV1, EVENT_LIFECYCLE_V4_CHRONOLOGICAL,
+    CHRONOLOGY_BUNDLE_FINGERPRINT, chronology_clock_spec,
+)
 
 from .generated_native_event_contracts import (
     COMMAND_OUTCOME_CODES,
@@ -178,9 +182,39 @@ def _contracts_by_id() -> dict[str, EventClockContract]:
 EVENT_CLOCK_CONTRACTS = _contracts_by_id()
 
 
+@dataclass(frozen=True, slots=True)
+class _ImmutablePolicy(Mapping):
+    entries: tuple[tuple[str, str], ...]
+
+    def __getitem__(self, key):
+        for name, value in self.entries:
+            if name == key:
+                return value
+        raise KeyError(key)
+
+    def __iter__(self):
+        return (key for key, _ in self.entries)
+
+    def __len__(self):
+        return len(self.entries)
+
+
+_chronology_spec = chronology_clock_spec()
+_chronology_spec["fill_policy"] = _ImmutablePolicy(tuple(sorted(_chronology_spec["fill_policy"].items())))
+_CHRONOLOGICAL_CLOCK = EventClockContract(**_chronology_spec, registry_fingerprint=CHRONOLOGY_BUNDLE_FINGERPRINT)
+
+
 def get_event_clock_contract(contract: str | int | EventClockContract) -> EventClockContract:
+    if isinstance(contract, ChronologicalOHLCV1):
+        return _CHRONOLOGICAL_CLOCK
     if isinstance(contract, EventClockContract):
+        if contract.contract_id == EVENT_LIFECYCLE_V4_CHRONOLOGICAL:
+            if contract.to_metadata() != _CHRONOLOGICAL_CLOCK.to_metadata():
+                raise ValueError("chronological clock differs from its immutable versioned bundle")
+            return _CHRONOLOGICAL_CLOCK
         return contract
+    if contract == 4 or contract == EVENT_LIFECYCLE_V4_CHRONOLOGICAL:
+        return _CHRONOLOGICAL_CLOCK
     if isinstance(contract, int):
         try:
             contract = CONTRACT_IDS_BY_CODE[int(contract)]
@@ -270,6 +304,8 @@ def decide_bar_fill(
     if slippage < 0.0:
         raise ValueError("slippage must be >= 0")
     clock = get_event_clock_contract(contract)
+    if clock.contract_id == EVENT_LIFECYCLE_V4_CHRONOLOGICAL:
+        raise NotImplementedError("chronological V4 requires the ordered point/path owner, not a whole-bar fill decision")
     if clock.contract_id == EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE:
         return _decide_v2_legacy(order, bar, slippage)
     if clock.contract_id == EVENT_LIFECYCLE_V3_NEXT_OPEN:
