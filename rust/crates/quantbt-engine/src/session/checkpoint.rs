@@ -53,6 +53,7 @@ pub struct SessionCheckpointV1 {
     metric: MetricContractV2,
     output_mask: u8,
     clock_config: Option<super::causal_clock::ClockConfigV1>,
+    chronology_identity: Option<super::chronology::ChronologyIdentityV1>,
     state: MutableBarCheckpoint,
     // A full history copy belongs only to this explicit committed checkpoint.
     parent_outcomes: ParentOutcomeSnapshotV1,
@@ -100,6 +101,7 @@ impl FullSession {
             metric: self.metric_contract,
             output_mask: self.output_mask,
             clock_config: self.causal_clock.as_ref().map(|clock| clock.config()),
+            chronology_identity: self.chronology.as_ref().map(|state| state.identity()),
             state: MutableBarCheckpoint::capture(self),
             parent_outcomes,
             committed_bar: status.committed_bar,
@@ -132,6 +134,8 @@ impl FullSession {
             && self.output_mask == checkpoint.output_mask
             && caller_schema == checkpoint.caller.schema();
         let compatible = compatible
+            && self.chronology.as_ref().map(|state| state.identity())
+                == checkpoint.chronology_identity
             && self.causal_clock.as_ref().map(|clock| clock.config()) == checkpoint.clock_config
             && self
                 .causal_clock

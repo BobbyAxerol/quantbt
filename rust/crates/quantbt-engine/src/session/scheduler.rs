@@ -10,7 +10,10 @@ impl FullSession {
         self.runtime
             .ensure_ready()
             .map_err(|error| error.to_string())?;
-        if self.last_bar.is_some() || self.bar_transaction.is_some() || self.causal_clock.is_some()
+        if self.last_bar.is_some()
+            || self.bar_transaction.is_some()
+            || self.causal_clock.is_some()
+            || self.chronology.is_some()
         {
             return Err("causal clock must be configured once on a pristine session".to_owned());
         }

@@ -45,6 +45,31 @@ fills at the worse open. If an unarmed stop-limit trigger and limit are both
 crossed inside one OHLC bar without a known path, the order is armed and no
 same-bar limit fill is claimed. The trace records the ambiguity.
 
+## Explicit Chronological V4 Candidate
+
+`ChronologicalOHLCV1` is a separate opt-in request for
+`event_lifecycle_v4_chronological`. It requires verified UTC opening clocks and
+a joint modeled `OHLC` or `OLHC` path. The preceding common sequence describes
+legacy V2/V3 only; it is not chronological liquidation certification.
+
+V4 marks carried actual inventory at open, expires due orders and checks true
+maintenance before admitting opening commands. Negative free initial margin
+alone does not establish liquidation. It then walks the remaining path by
+first crossings, with maintenance first at ties; children use only the suffix
+after activation. At close, price-arrival maintenance precedes expiry, declared
+close funding, funding maintenance and final point fills. The close observation
+for the next strategy decision is published afterward. Fill-price minimum
+notional cannot read the future close.
+
+The current candidate supports modeled last-price risk, full eligible quantity,
+gross-cross/net inventory and zero-equity terminal allocation, not venue mark
+tiers, isolated/hedge inventory or observed intrabar ticks. Public Python
+static/callback/factory controls are qualified in their
+[scoped report](../upgrades/q121-16/EVENT_CHRONOLOGY_PUBLIC_REPORT.md). Native
+Rust owner integration is qualified separately before FFI/wheel publication;
+compiled Numba, public native, export sinks and WFO continuity must not inherit
+that claim. Legacy V2/V3 IDs, generated bundle and defaults are not redefined.
+
 ## Late Parent Attachments
 
 Parent outcome facts belong to the session, not the requested report level.

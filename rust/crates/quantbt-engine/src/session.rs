@@ -12,6 +12,9 @@ mod transaction;
 use transaction::BarTransaction;
 pub mod causal_clock;
 mod checkpoint;
+pub mod chronology;
+#[cfg(test)]
+mod chronology_tests;
 mod execution_work;
 mod interactive_work;
 pub use interactive_work::{INTERACTIVE_WORK_SCHEMA_V1, InteractiveWorkSnapshotV1};
@@ -736,6 +739,7 @@ struct OrderState {
     oco_id: i64,
     activation: u8,
     expires_bar: i64,
+    expires_at_ns: Option<i64>,
     active: bool,
     waiting_parent: bool,
     status: i64,
@@ -1048,6 +1052,7 @@ pub struct FullSession {
     execution_work_step_active: bool,
     runtime: runtime::SessionRuntimeV1,
     causal_clock: Option<causal_clock::CausalClock>,
+    chronology: Option<chronology::ChronologyStateV1>,
     pub compaction_count: u64,
     pub terminal_orders_removed: u64,
 }
@@ -1162,6 +1167,7 @@ impl FullSession {
             execution_work_step_active: false,
             runtime: runtime::SessionRuntimeV1::default(),
             causal_clock: None,
+            chronology: None,
             compaction_count: 0,
             terminal_orders_removed: 0,
         })
@@ -1188,6 +1194,9 @@ impl FullSession {
         self.runtime.reset();
         if let Some(clock) = &mut self.causal_clock {
             clock.reset();
+        }
+        if let Some(state) = &mut self.chronology {
+            state.reset();
         }
         self.bar_transaction = None;
         self.positions.resize(self.market.n_symbols, 0.0);
@@ -1283,6 +1292,9 @@ impl FullSession {
     }
 
     pub fn set_event_contract(&mut self, contract_code: i64) -> Result<(), String> {
+        if self.chronology.is_some() {
+            return Err("event contract cannot change while chronology is configured".to_owned());
+        }
         if contract_code != CONTRACT_EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE
             && contract_code != CONTRACT_EVENT_LIFECYCLE_V3_NEXT_OPEN
         {
@@ -1308,6 +1320,9 @@ impl FullSession {
     pub fn set_execution_model(&mut self, model: ExecutionModelPlanV1) -> Result<(), String> {
         if self.last_bar.is_some() || self.bar_transaction.is_some() {
             return Err("execution model cannot change after execution has started".to_owned());
+        }
+        if self.chronology.is_some() && model != ExecutionModelPlanV1::legacy(self.slippage)? {
+            return Err("chronology requires the default full-quantity execution model".to_owned());
         }
         self.execution_model = model;
         self.bump_derived_versions(DerivedAccountInvalidationV1 {
@@ -1593,6 +1608,7 @@ impl FullSession {
         &self,
         bar: usize,
     ) -> Result<PreCommandAccountProjectionV1, String> {
+        self.validate_chronological_contract()?;
         if bar >= self.n_bars() {
             return Err("bar_index is outside the full prepared market tape".to_owned());
         }
@@ -1616,6 +1632,9 @@ impl FullSession {
             });
         }
 
+        if self.chronology.is_some() {
+            return self.project_chronological_open(bar);
+        }
         let mut equity = self.equity;
         if bar > 0 {
             for symbol in 0..self.market.n_symbols {
@@ -1796,7 +1815,7 @@ impl FullSession {
         let mut maintenance = 0.0;
         for symbol in 0..self.market.n_symbols {
             let notional = self.positions[symbol].abs()
-                * self.close(bar, symbol)
+                * self.valuation_price(bar, symbol)
                 * self.contract_sizes[symbol];
             initial += notional / self.leverages[symbol];
             maintenance += notional * self.maintenance_ratio;
@@ -1843,7 +1862,7 @@ impl FullSession {
             self.margin_recompute_count += 1;
             return;
         }
-        let close = self.close(bar, symbol);
+        let close = self.valuation_price(bar, symbol);
         let contract_size = self.contract_sizes[symbol];
         let leverage = self.leverages[symbol];
         let old_notional = old_position.abs() * close * contract_size;
@@ -2098,6 +2117,7 @@ impl FullSession {
             oco_id: code[10],
             activation: code[11] as u8,
             expires_bar,
+            expires_at_ns: None,
             active,
             waiting_parent: !active,
             status: STATUS_PENDING,
@@ -2132,6 +2152,9 @@ impl FullSession {
     /// Production bar-touch dispatch. The common execution plan owns this
     /// decision; account/lifecycle code only consumes its typed outcome.
     fn fill_decision(&self, order: &OrderState, bar: usize) -> FillDecisionV1 {
+        if self.chronology.is_some() {
+            return self.chronological_fill_decision(order);
+        }
         let clock = ExecutionClockStateV1::new(self.event_contract_code)
             .expect("FullSession validates the event contract before execution");
         self.execution_model.evaluate_order(
@@ -2577,6 +2600,7 @@ impl FullSession {
         self.runtime
             .ensure_ready()
             .map_err(|error| error.to_string())?;
+        self.validate_chronological_contract()?;
         // Shape/clock errors are structural, before any account mutation. Use
         // checked arithmetic so malicious lengths never overflow at the FFI.
         if bar >= self.n_bars() || bar != self.next_bar() {
@@ -2656,6 +2680,18 @@ impl FullSession {
         {
             return Err(
                 "commit or abort the current bar transaction before another bar".to_owned(),
+            );
+        }
+        if self.chronology.is_some() {
+            return self.step_chronological(
+                bar,
+                codes,
+                values,
+                expiry,
+                command_count,
+                output_mask,
+                materialize_rows,
+                buffers,
             );
         }
         buffers.clear();
@@ -2805,6 +2841,95 @@ impl FullSession {
             }
         }
 
+        let (command_rejected, command_canceled) =
+            self.process_commands(bar, codes, values, expiry, command_count, &mut sink)?;
+        rejected += command_rejected;
+        canceled += command_canceled;
+
+        // The ledger is reset once for the whole canonical bar. All matching
+        // candidates, including siblings and package-emitted orders, consume
+        // the same declared synthetic liquidity budget.
+        for symbol in 0..self.market.n_symbols {
+            self.bar_volumes[symbol] = self.volume(bar, symbol);
+        }
+        self.execution_model
+            .begin_bar(&self.bar_volumes, &mut self.liquidity_ledger)?;
+        let (fee_total, turnover, match_rejected, match_canceled) =
+            self.match_pending_orders(bar, &mut sink)?;
+        rejected += match_rejected;
+        canceled += match_canceled;
+
+        let (_initial_margin, maintenance_margin) = self.close_margin(bar);
+        if maintenance_margin > 0.0 && self.equity <= maintenance_margin {
+            self.liquidate(bar, LIQ_AFTER_ORDER);
+        }
+        if output_mask & OUTPUT_ACTIVE_ORDERS != 0 {
+            for handle in self.lifecycle_indexes.live_priority_iter() {
+                if let Some(order) = self.orders.get(handle) {
+                    buffers.active_orders.push(order);
+                }
+            }
+        }
+        counters.rejected_count = rejected;
+        counters.canceled_count = canceled;
+        let fill_rows = if materialize_rows && output_mask & OUTPUT_FILLS != 0 {
+            buffers.fills.rows()
+        } else {
+            Vec::new()
+        };
+        let event_rows = if materialize_rows && output_mask & OUTPUT_EVENTS != 0 {
+            buffers.events.rows()
+        } else {
+            Vec::new()
+        };
+        let active_rows = if materialize_rows && output_mask & OUTPUT_ACTIVE_ORDERS != 0 {
+            buffers.active_orders.rows()
+        } else {
+            Vec::new()
+        };
+        let fill_count = counters.fill_count;
+        let event_count = counters.event_count;
+        self.last_bar = Some(bar);
+        let account_snapshot = self.post_execution_account_snapshot(bar)?;
+        Ok(FullStepResult {
+            equity: account_snapshot.equity,
+            positions: if output_mask & OUTPUT_POSITIONS != 0 {
+                self.positions.clone()
+            } else {
+                Vec::new()
+            },
+            fee: fee_total,
+            turnover,
+            funding: funding_total,
+            initial_margin: account_snapshot.initial_margin,
+            maintenance_margin: account_snapshot.maintenance_margin,
+            liquidated: self.liquidated,
+            liquidation_bar: self.liquidation_bar,
+            liquidation_reason: self.liquidation_reason,
+            fills: fill_rows,
+            events: event_rows,
+            active_orders: active_rows,
+            rejected_count: rejected,
+            canceled_count: canceled,
+            canceled_event_count: counters.canceled_event_count,
+            fill_count,
+            event_count,
+            replace_count: counters.replace_count,
+        })
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn process_commands(
+        &mut self,
+        bar: usize,
+        codes: &[i64],
+        values: &[f64],
+        expiry: &[i64],
+        command_count: usize,
+        mut sink: &mut DetailSink<'_>,
+    ) -> Result<(i64, i64), String> {
+        let mut rejected = 0_i64;
+        let mut canceled = 0_i64;
         for command_index in 0..command_count {
             self.record_execution_work_command();
             let code = &codes[command_index * CODE_WIDTH..(command_index + 1) * CODE_WIDTH];
@@ -2842,7 +2967,7 @@ impl FullSession {
                         }
                         continue;
                     }
-                    let mut order = Self::build_order(code, value, expiry[command_index]);
+                    let mut order = self.build_request_order(code, value, expiry[command_index])?;
                     let activation_parent =
                         match self.admit_parent_attachment(&mut order, &[order_id]) {
                             Ok(parent) => parent,
@@ -2980,7 +3105,8 @@ impl FullSession {
                         let valid = Self::valid_order(code, value)
                             && code[1] >= 0
                             && code[1] < self.market.n_symbols as i64;
-                        let mut order = Self::build_order(code, value, expiry[command_index]);
+                        let mut order =
+                            self.build_request_order(code, value, expiry[command_index])?;
                         let activation_parent = if valid {
                             match self.admit_parent_attachment(&mut order, &aliases) {
                                 Ok(parent) => parent,
@@ -3136,16 +3262,18 @@ impl FullSession {
             }
         }
 
+        Ok((rejected, canceled))
+    }
+
+    fn match_pending_orders(
+        &mut self,
+        bar: usize,
+        mut sink: &mut DetailSink<'_>,
+    ) -> Result<(f64, f64, i64, i64), String> {
         let mut fee_total = 0.0;
         let mut turnover = 0.0;
-        // The ledger is reset once for the whole canonical bar. All matching
-        // candidates, including siblings and package-emitted orders, consume
-        // the same declared synthetic liquidity budget.
-        for symbol in 0..self.market.n_symbols {
-            self.bar_volumes[symbol] = self.volume(bar, symbol);
-        }
-        self.execution_model
-            .begin_bar(&self.bar_volumes, &mut self.liquidity_ledger)?;
+        let mut rejected = 0_i64;
+        let mut canceled = 0_i64;
         // Stable monotonic sequence is priority. The index contains only
         // active orders; terminal history never participates in matching.
         // Reusing the session-owned buffer avoids an allocation per bar.
@@ -3165,10 +3293,23 @@ impl FullSession {
                 continue;
             }
             let decision = self.fill_decision(&order, bar);
+            if self.chronology.is_some() && decision.triggered && !order.trigger_armed {
+                self.record_chronological_trigger(order.order_id);
+            }
             if let Some(order_mut) = self.orders.get_mut(handle) {
                 order_mut.trigger_armed = decision.triggered;
             }
             let Some(raw_price) = decision.raw_price else {
+                if self.chronology.is_some()
+                    && !decision.triggered
+                    && matches!(
+                        order.order_type as i64,
+                        ORDER_STOP_MARKET | ORDER_STOP_LIMIT
+                    )
+                {
+                    cursor += 1;
+                    continue;
+                }
                 if order.tif as i64 != TIF_GTC && order.tif as i64 != TIF_GTD {
                     self.release_order(handle)?;
                     canceled += 1;
@@ -3215,7 +3356,7 @@ impl FullSession {
             }
             let symbol = order.symbol as usize;
             let cs = self.contract_sizes[symbol];
-            let close = self.close(bar, symbol);
+            let close = self.valuation_price(bar, symbol);
             let Some(fill) = self.execution_model.preview_fill(
                 FillCostInputV1 {
                     symbol,
@@ -3268,25 +3409,35 @@ impl FullSession {
             let notional = fill.turnover;
             let fee = fill.fee;
             let (cur_initial, _) = self.close_margin(bar);
-            let old_initial = current.abs() * close * cs / self.leverages[symbol];
-            let new_initial = (current + delta).abs() * exec_price * cs / self.leverages[symbol];
-            let required = fee + (new_initial - old_initial).max(0.0);
-            // A pure reduce-only fill releases collateral. Its fee must be
-            // affordable from fill-price equity, not pre-close free margin.
-            let pure_reduction =
-                order.reduce_only() && current * delta < 0.0 && delta.abs() <= current.abs();
-            let margin_allowed = if pure_reduction {
-                fee <= self.equity + delta * (close - exec_price) * cs
+            let reject_code = if self.chronology.is_some() {
+                self.chronological_fill_reject(&order, delta, exec_price, fee, cur_initial)?
             } else {
-                required <= self.equity - cur_initial
+                let old_initial = current.abs() * close * cs / self.leverages[symbol];
+                let new_initial =
+                    (current + delta).abs() * exec_price * cs / self.leverages[symbol];
+                let required = fee + (new_initial - old_initial).max(0.0);
+                // A pure reduce-only fill releases collateral. Its fee must be
+                // affordable from fill-price equity, not pre-close free margin.
+                let pure_reduction =
+                    order.reduce_only() && current * delta < 0.0 && delta.abs() <= current.abs();
+                let margin_allowed = if pure_reduction {
+                    fee <= self.equity + delta * (close - exec_price) * cs
+                } else {
+                    required <= self.equity - cur_initial
+                };
+                if margin_allowed {
+                    REJECT_NONE
+                } else {
+                    REJECT_INSUFFICIENT_MARGIN
+                }
             };
-            if !margin_allowed {
+            if reject_code != REJECT_NONE {
                 self.release_order_with_terminal(
                     handle,
                     STATUS_REJECTED,
                     EVENT_REJECT,
                     0.0,
-                    REJECT_INSUFFICIENT_MARGIN,
+                    reject_code,
                 )?;
                 rejected += 1;
                 Self::add_event_with_reject(
@@ -3296,7 +3447,7 @@ impl FullSession {
                     order.order_id,
                     -1,
                     order.symbol as i64,
-                    REJECT_INSUFFICIENT_MARGIN,
+                    reject_code,
                 );
                 cursor += 1;
                 continue;
@@ -3366,66 +3517,15 @@ impl FullSession {
             } else {
                 self.release_order_with_terminal(handle, STATUS_FILLED, EVENT_FILL, qty, 0)?;
             }
+            if self.chronology.is_some()
+                && self.chronological_risk(bar, LIQ_AFTER_ORDER, &mut sink, &mut canceled)?
+            {
+                break;
+            }
             cursor += 1;
         }
 
-        let (_initial_margin, maintenance_margin) = self.close_margin(bar);
-        if maintenance_margin > 0.0 && self.equity <= maintenance_margin {
-            self.liquidate(bar, LIQ_AFTER_ORDER);
-        }
-        if output_mask & OUTPUT_ACTIVE_ORDERS != 0 {
-            for handle in self.lifecycle_indexes.live_priority_iter() {
-                if let Some(order) = self.orders.get(handle) {
-                    buffers.active_orders.push(order);
-                }
-            }
-        }
-        counters.rejected_count = rejected;
-        counters.canceled_count = canceled;
-        let fill_rows = if materialize_rows && output_mask & OUTPUT_FILLS != 0 {
-            buffers.fills.rows()
-        } else {
-            Vec::new()
-        };
-        let event_rows = if materialize_rows && output_mask & OUTPUT_EVENTS != 0 {
-            buffers.events.rows()
-        } else {
-            Vec::new()
-        };
-        let active_rows = if materialize_rows && output_mask & OUTPUT_ACTIVE_ORDERS != 0 {
-            buffers.active_orders.rows()
-        } else {
-            Vec::new()
-        };
-        let fill_count = counters.fill_count;
-        let event_count = counters.event_count;
-        self.last_bar = Some(bar);
-        let account_snapshot = self.post_execution_account_snapshot(bar)?;
-        Ok(FullStepResult {
-            equity: account_snapshot.equity,
-            positions: if output_mask & OUTPUT_POSITIONS != 0 {
-                self.positions.clone()
-            } else {
-                Vec::new()
-            },
-            fee: fee_total,
-            turnover,
-            funding: funding_total,
-            initial_margin: account_snapshot.initial_margin,
-            maintenance_margin: account_snapshot.maintenance_margin,
-            liquidated: self.liquidated,
-            liquidation_bar: self.liquidation_bar,
-            liquidation_reason: self.liquidation_reason,
-            fills: fill_rows,
-            events: event_rows,
-            active_orders: active_rows,
-            rejected_count: rejected,
-            canceled_count: canceled,
-            canceled_event_count: counters.canceled_event_count,
-            fill_count,
-            event_count,
-            replace_count: counters.replace_count,
-        })
+        Ok((fee_total, turnover, rejected, canceled))
     }
 
     /// Submit a bounded ABI-0.5 command slice for one canonical bar.
@@ -4196,6 +4296,7 @@ mod tests {
             oco_id: -1,
             activation: ACTIVATION_IMMEDIATE as u8,
             expires_bar: -1,
+            expires_at_ns: None,
             active: true,
             waiting_parent: false,
             status: STATUS_PENDING,

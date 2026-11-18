@@ -39,7 +39,12 @@ static/callback/EndpointConfig/preferred-factory routes:
 25prelaunch rejects are captured;94public nodes plus15terminal-accounting pure
 nodes qualified by scoped fresh/cold union,no financial retry. Two original bad
 audit certificates were retained and corrected through cold reporting only.
-Compiled NumBa/Rust/full multi-symbol/WFO/rollback/export/artifact qualification
+The Rust library owner now has 584 engine +67 execution tests PASS, including
+18 new chronological-owner functions, with exact binaries retained:
+[Rust owner report](EVENT_CHRONOLOGY_RUST_OWNER_REPORT.md). Opening projection,
+first crossings, close funding/expiry, per-fill risk and checkpoint/reset share
+the existing account owner. This is not FFI, wheel or public native proof.
+Compiled NumBa/public Rust/full multi-symbol/WFO/export/artifact qualification
 remains OPEN. The original eight counterexample shapes are corrected under V4
 Python,not by relabeling oldV3objects. V2/V3financial conventions/defaults stay
 frozen;shared terminal-audit projection is corrected and requires final artifact

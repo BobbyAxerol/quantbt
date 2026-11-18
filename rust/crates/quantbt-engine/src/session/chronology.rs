@@ -1,0 +1,869 @@
+//! Explicit modeled OHLC phases on the existing account and lifecycle owner.
+
+use super::*;
+use crate::chronology::{first_passage_fraction, mark_boundary, risk_crossing_fraction};
+
+pub const CHRONOLOGICAL_CONTRACT_CODE_V1: i64 = 4;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ModeledPathV1 {
+    OHLC,
+    OLHC,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ChronologicalOHLCV1 {
+    opening_ns: Arc<[i64]>,
+    path: ModeledPathV1,
+}
+
+impl ChronologicalOHLCV1 {
+    #[must_use]
+    pub fn new(opening_ns: Vec<i64>, path: ModeledPathV1) -> Self {
+        Self {
+            opening_ns: opening_ns.into(),
+            path,
+        }
+    }
+
+    #[must_use]
+    pub fn opening_ns(&self) -> &[i64] {
+        &self.opening_ns
+    }
+
+    #[must_use]
+    pub const fn path(&self) -> ModeledPathV1 {
+        self.path
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ChronologyPhaseV1 {
+    Open,
+    Path,
+    Close,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct ChronologyPointV1 {
+    pub phase: ChronologyPhaseV1,
+    pub segment: i8,
+    pub fraction: f64,
+    pub opening_ns: i64,
+    pub closing_ns: i64,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct ChronologicalLiquidationV1 {
+    pub equity: f64,
+    pub maintenance_margin: f64,
+    pub positions: Vec<f64>,
+    pub prices: Vec<f64>,
+    pub point: ChronologyPointV1,
+    pub reason: i64,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum ChronologyRecordV1 {
+    PhaseSpan {
+        point: ChronologyPointV1,
+        event_start: i64,
+        event_end: i64,
+        fill_start: i64,
+        fill_end: i64,
+    },
+    Trigger {
+        point: ChronologyPointV1,
+        order_id: i64,
+    },
+    Funding {
+        point: ChronologyPointV1,
+        amount: f64,
+        positions: Vec<f64>,
+        prices: Vec<f64>,
+    },
+    Liquidation(ChronologicalLiquidationV1),
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub(super) struct ChronologyIdentityV1 {
+    profile: Arc<ChronologicalOHLCV1>,
+    minimum_notionals: Arc<[f64]>,
+}
+
+#[derive(Clone)]
+pub(super) struct ChronologyStateV1 {
+    identity: ChronologyIdentityV1,
+    initial_prices: Arc<[f64]>,
+    initial_point: ChronologyPointV1,
+    prices: Vec<f64>,
+    point: ChronologyPointV1,
+    records: Vec<ChronologyRecordV1>,
+    liquidation: Option<ChronologicalLiquidationV1>,
+}
+
+impl ChronologyStateV1 {
+    pub(super) fn reset(&mut self) {
+        self.prices.copy_from_slice(&self.initial_prices);
+        self.point = self.initial_point;
+        self.records.clear();
+        self.liquidation = None;
+    }
+
+    pub(super) fn identity(&self) -> ChronologyIdentityV1 {
+        self.identity.clone()
+    }
+}
+
+fn counts(sink: &DetailSink<'_>) -> (i64, i64) {
+    let counters = match sink {
+        DetailSink::CountOnly(counters) | DetailSink::Collect { counters, .. } => counters,
+    };
+    (counters.event_count, counters.fill_count)
+}
+
+impl FullSession {
+    pub(super) fn validate_chronological_contract(&self) -> Result<(), String> {
+        match (&self.chronology, self.event_contract_code) {
+            (None, CONTRACT_EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE | CONTRACT_EVENT_LIFECYCLE_V3_NEXT_OPEN) => Ok(()),
+            (Some(_), CHRONOLOGICAL_CONTRACT_CODE_V1)
+                if self.execution_model == ExecutionModelPlanV1::legacy(self.slippage)? => Ok(()),
+            _ => Err("event clock requires its matching immutable chronology/profile and execution model".to_owned()),
+        }
+    }
+
+    pub fn set_chronological_ohlc(
+        &mut self,
+        profile: ChronologicalOHLCV1,
+        minimum_notionals: Vec<f64>,
+    ) -> Result<(), String> {
+        self.runtime
+            .ensure_ready()
+            .map_err(|error| error.to_string())?;
+        if self.last_bar.is_some()
+            || self.bar_transaction.is_some()
+            || self.chronology.is_some()
+            || self.causal_clock.is_some()
+            || self.orders_len() != 0
+            || self.positions.iter().any(|value| *value != 0.0)
+            || self.equity != self.initial_capital
+            || self.execution_model != ExecutionModelPlanV1::legacy(self.slippage)?
+            || self.slippage >= 1.0
+        {
+            return Err(
+                "chronology requires a pristine session and the declared full-quantity cost model"
+                    .to_owned(),
+            );
+        }
+        if profile.opening_ns.len() != self.n_bars()
+            || minimum_notionals.len() != self.market.n_symbols
+            || minimum_notionals
+                .iter()
+                .any(|value| !value.is_finite() || *value < 0.0)
+        {
+            return Err(
+                "chronology requires aligned opening clocks and finite minimum notionals"
+                    .to_owned(),
+            );
+        }
+        for bar in 0..self.n_bars() {
+            let opening = profile.opening_ns[bar];
+            let closing = self.timestamp_ns(bar);
+            if opening == i64::MIN
+                || opening >= closing
+                || (bar > 0 && opening < self.timestamp_ns(bar - 1))
+            {
+                return Err(
+                    "chronology opening/closing intervals overlap or are invalid".to_owned(),
+                );
+            }
+            for symbol in 0..self.market.n_symbols {
+                let (open, high, low, close) = (
+                    self.open(bar, symbol),
+                    self.high(bar, symbol),
+                    self.low(bar, symbol),
+                    self.close(bar, symbol),
+                );
+                if [open, high, low, close]
+                    .iter()
+                    .any(|value| !value.is_finite() || *value <= 0.0)
+                    || high < open.max(close)
+                    || low > open.min(close)
+                    || low > high
+                    || !self.funding(bar, symbol).is_finite()
+                {
+                    return Err(
+                        "chronology requires finite positive OHLC envelopes and funding".to_owned(),
+                    );
+                }
+            }
+        }
+        let prices: Vec<_> = (0..self.market.n_symbols)
+            .map(|symbol| self.close(0, symbol))
+            .collect();
+        let point = ChronologyPointV1 {
+            phase: ChronologyPhaseV1::Open,
+            segment: -1,
+            fraction: 0.0,
+            opening_ns: profile.opening_ns[0],
+            closing_ns: self.timestamp_ns(0),
+        };
+        self.chronology = Some(ChronologyStateV1 {
+            identity: ChronologyIdentityV1 {
+                profile: Arc::new(profile),
+                minimum_notionals: minimum_notionals.into(),
+            },
+            initial_prices: prices.clone().into(),
+            initial_point: point,
+            prices,
+            point,
+            records: Vec::new(),
+            liquidation: None,
+        });
+        self.event_contract_code = CHRONOLOGICAL_CONTRACT_CODE_V1;
+        self.margin_cache.valid = false;
+        self.bump_derived_versions(DerivedAccountInvalidationV1 {
+            risk: true,
+            ..Default::default()
+        });
+        self.invalidate_derived_account_cache();
+        Ok(())
+    }
+
+    #[must_use]
+    pub fn chronological_records(&self) -> &[ChronologyRecordV1] {
+        self.chronology
+            .as_ref()
+            .map_or(&[], |state| state.records.as_slice())
+    }
+
+    #[must_use]
+    pub fn chronological_liquidation(&self) -> Option<&ChronologicalLiquidationV1> {
+        self.chronology
+            .as_ref()
+            .and_then(|state| state.liquidation.as_ref())
+    }
+
+    pub(super) fn valuation_price(&self, bar: usize, symbol: usize) -> f64 {
+        self.chronology
+            .as_ref()
+            .map_or_else(|| self.close(bar, symbol), |state| state.prices[symbol])
+    }
+
+    fn validate_chronological_expiry(&self, expiry: i64) -> Result<Option<usize>, String> {
+        if expiry == -1 {
+            return Ok(None);
+        }
+        let profile = &self
+            .chronology
+            .as_ref()
+            .expect("chronological owner")
+            .identity
+            .profile;
+        let closing = &self.market.timestamps_ns[self.market_start..self.market_end];
+        if profile.opening_ns.binary_search(&expiry).is_err()
+            && closing.binary_search(&expiry).is_err()
+        {
+            return Err(
+                "chronology expiry must name an explicit opening or closing boundary".to_owned(),
+            );
+        }
+        Ok(Some(closing.partition_point(|value| *value < expiry)))
+    }
+
+    pub(super) fn build_request_order(
+        &self,
+        code: &[i64],
+        value: &[f64],
+        expiry: i64,
+    ) -> Result<OrderState, String> {
+        if self.chronology.is_none() {
+            return Ok(Self::build_order(code, value, expiry));
+        }
+        let bar = self.validate_chronological_expiry(expiry)?;
+        let mut order = Self::build_order(code, value, bar.map_or(-1, |bar| bar as i64));
+        order.expires_at_ns = bar.map(|_| expiry);
+        Ok(order)
+    }
+
+    pub(super) fn chronological_fill_decision(&self, order: &OrderState) -> FillDecisionV1 {
+        let price = self
+            .chronology
+            .as_ref()
+            .expect("chronological owner")
+            .prices[order.symbol as usize];
+        let stop = matches!(
+            order.order_type as i64,
+            ORDER_STOP_MARKET | ORDER_STOP_LIMIT
+        );
+        let mut armed = order.trigger_armed;
+        if stop && !armed {
+            armed = if order.side > 0 {
+                price >= order.trigger
+            } else {
+                price <= order.trigger
+            };
+            if !armed {
+                return FillDecisionV1::no_fill(false, 0, 0);
+            }
+        }
+        if matches!(order.order_type as i64, ORDER_MARKET | ORDER_STOP_MARKET) {
+            return FillDecisionV1 {
+                raw_price: Some(price),
+                triggered: armed,
+                reason: 0,
+                ambiguity: 0,
+                apply_price_cost: true,
+            };
+        }
+        let touched = if order.side > 0 {
+            price <= order.price
+        } else {
+            price >= order.price
+        };
+        let slipped = price * (1.0 + f64::from(order.side) * self.slippage);
+        let execution = if order.side > 0 {
+            order.price.min(slipped)
+        } else {
+            order.price.max(slipped)
+        };
+        FillDecisionV1 {
+            raw_price: touched.then_some(execution),
+            triggered: armed,
+            reason: 0,
+            ambiguity: 0,
+            apply_price_cost: false,
+        }
+    }
+
+    pub(super) fn chronological_fill_reject(
+        &self,
+        order: &OrderState,
+        delta: f64,
+        execution: f64,
+        fee: f64,
+        initial: f64,
+    ) -> Result<i64, String> {
+        let state = self.chronology.as_ref().expect("chronological owner");
+        let symbol = order.symbol as usize;
+        let multiplier = self.contract_sizes[symbol];
+        if !order.reduce_only()
+            && delta.abs() * execution * multiplier < state.identity.minimum_notionals[symbol]
+        {
+            return Ok(8);
+        }
+        let current = self.positions[symbol];
+        let point = state.prices[symbol];
+        let equity = self.equity + delta * (point - execution) * multiplier - fee;
+        let projected_im = initial
+            + ((current + delta).abs() - current.abs()) * point * multiplier
+                / self.leverages[symbol];
+        if !equity.is_finite() || !projected_im.is_finite() {
+            return Err("chronological post-fill equity/margin arithmetic overflow".to_owned());
+        }
+        let pure_reduction =
+            order.reduce_only() && current * delta < 0.0 && delta.abs() <= current.abs();
+        Ok(
+            if equity >= if pure_reduction { 0.0 } else { projected_im } {
+                0
+            } else {
+                REJECT_INSUFFICIENT_MARGIN
+            },
+        )
+    }
+
+    pub(super) fn record_chronological_trigger(&mut self, order_id: i64) {
+        let state = self.chronology.as_mut().expect("chronological owner");
+        state.records.push(ChronologyRecordV1::Trigger {
+            point: state.point,
+            order_id,
+        });
+    }
+
+    fn chronological_span(&mut self, sink: &DetailSink<'_>, start: (i64, i64)) {
+        let end = counts(sink);
+        let state = self.chronology.as_mut().expect("chronological owner");
+        state.records.push(ChronologyRecordV1::PhaseSpan {
+            point: state.point,
+            event_start: start.0,
+            event_end: end.0,
+            fill_start: start.1,
+            fill_end: end.1,
+        });
+    }
+
+    fn chronological_mark(&mut self, prices: &[f64]) -> Result<(), String> {
+        let state = self.chronology.as_ref().expect("chronological owner");
+        let result = mark_boundary(
+            self.equity,
+            &self.positions,
+            &state.prices,
+            prices,
+            prices,
+            &self.contract_sizes,
+            &self.leverages,
+            &vec![self.maintenance_ratio; self.market.n_symbols],
+        )?;
+        self.equity = result.equity;
+        self.chronology
+            .as_mut()
+            .expect("chronological owner")
+            .prices
+            .copy_from_slice(prices);
+        self.margin_cache.valid = false;
+        self.bump_derived_versions(DerivedAccountInvalidationV1 {
+            mark: true,
+            wallet: true,
+            ..Default::default()
+        });
+        self.invalidate_derived_account_cache();
+        Ok(())
+    }
+
+    fn chronological_liquidate(
+        &mut self,
+        bar: usize,
+        reason: i64,
+        sink: &mut DetailSink<'_>,
+        canceled: &mut i64,
+    ) -> Result<(), String> {
+        let (_, maintenance_margin) = self.close_margin(bar);
+        let state = self.chronology.as_mut().expect("chronological owner");
+        let witness = ChronologicalLiquidationV1 {
+            equity: self.equity,
+            maintenance_margin,
+            positions: self.positions.clone(),
+            prices: state.prices.clone(),
+            point: state.point,
+            reason,
+        };
+        state
+            .records
+            .push(ChronologyRecordV1::Liquidation(witness.clone()));
+        state.liquidation = Some(witness);
+        self.liquidate(bar, reason);
+        self.lifecycle_candidates.clear();
+        self.lifecycle_indexes
+            .append_live_priority_handles(&mut self.lifecycle_candidates);
+        for index in 0..self.lifecycle_candidates.len() {
+            let handle = self.lifecycle_candidates[index];
+            if let Some(order) =
+                self.release_order_with_terminal(handle, STATUS_CANCELED, EVENT_CANCEL, 0.0, 0)?
+            {
+                *canceled += 1;
+                Self::add_event(
+                    sink,
+                    EVENT_CANCEL,
+                    STATUS_CANCELED,
+                    order.order_id,
+                    -1,
+                    order.symbol as i64,
+                );
+            }
+        }
+        Ok(())
+    }
+
+    pub(super) fn chronological_risk(
+        &mut self,
+        bar: usize,
+        reason: i64,
+        sink: &mut DetailSink<'_>,
+        canceled: &mut i64,
+    ) -> Result<bool, String> {
+        let (_, maintenance) = self.close_margin(bar);
+        if self.positions.iter().any(|quantity| *quantity != 0.0) && self.equity <= maintenance {
+            self.chronological_liquidate(bar, reason, sink, canceled)?;
+            return Ok(true);
+        }
+        Ok(false)
+    }
+
+    fn chronological_expire(
+        &mut self,
+        bar: usize,
+        clock: i64,
+        sink: &mut DetailSink<'_>,
+        canceled: &mut i64,
+    ) -> Result<(), String> {
+        self.lifecycle_candidates.clear();
+        self.lifecycle_indexes
+            .append_due_expiry_handles(bar as u32, &mut self.lifecycle_candidates);
+        self.expiry_scan_count += self.lifecycle_candidates.len() as u64;
+        for index in 0..self.lifecycle_candidates.len() {
+            let handle = self.lifecycle_candidates[index];
+            let Some(order) = self.orders.get(handle).copied() else {
+                continue;
+            };
+            if order.status == STATUS_PENDING
+                && order.expires_at_ns.is_some_and(|expiry| expiry <= clock)
+            {
+                self.release_order_with_terminal(handle, STATUS_CANCELED, EVENT_EXPIRE, 0.0, 0)?;
+                *canceled += 1;
+                Self::add_event(
+                    sink,
+                    EVENT_EXPIRE,
+                    STATUS_CANCELED,
+                    order.order_id,
+                    -1,
+                    order.symbol as i64,
+                );
+            }
+        }
+        Ok(())
+    }
+
+    pub(super) fn project_chronological_open(
+        &self,
+        bar: usize,
+    ) -> Result<PreCommandAccountProjectionV1, String> {
+        let state = self.chronology.as_ref().expect("chronological owner");
+        let prices: Vec<_> = (0..self.market.n_symbols)
+            .map(|symbol| self.open(bar, symbol))
+            .collect();
+        let row = mark_boundary(
+            self.equity,
+            &self.positions,
+            &state.prices,
+            &prices,
+            &prices,
+            &self.contract_sizes,
+            &self.leverages,
+            &vec![self.maintenance_ratio; self.market.n_symbols],
+        )?;
+        let liquidated = self.positions.iter().any(|quantity| *quantity != 0.0)
+            && row.equity <= row.maintenance_margin;
+        Ok(PreCommandAccountProjectionV1 {
+            equity: if liquidated { 0.0 } else { row.equity },
+            funding: 0.0,
+            initial_margin: if liquidated { 0.0 } else { row.initial_margin },
+            maintenance_margin: if liquidated {
+                0.0
+            } else {
+                row.maintenance_margin
+            },
+            liquidated,
+            liquidation_reason: if liquidated { LIQ_INTRABAR } else { LIQ_NONE },
+        })
+    }
+
+    fn chronological_crossing(
+        &self,
+        end: &[f64],
+    ) -> Result<(Option<f64>, Vec<(f64, usize, f64)>), String> {
+        let state = self.chronology.as_ref().expect("chronological owner");
+        let mut crossings = Vec::new();
+        for handle in self.lifecycle_indexes.live_priority_iter() {
+            let Some(order) = self.orders.get(handle) else {
+                continue;
+            };
+            if !order.active || order.status != STATUS_PENDING {
+                continue;
+            }
+            let symbol = order.symbol as usize;
+            let (threshold, above) = if matches!(
+                order.order_type as i64,
+                ORDER_STOP_MARKET | ORDER_STOP_LIMIT
+            ) && !order.trigger_armed
+            {
+                (order.trigger, order.side > 0)
+            } else if matches!(order.order_type as i64, ORDER_LIMIT | ORDER_STOP_LIMIT) {
+                (order.price, order.side < 0)
+            } else {
+                crossings.push((0.0, symbol, state.prices[symbol]));
+                continue;
+            };
+            if let Some(fraction) =
+                first_passage_fraction(state.prices[symbol], end[symbol], threshold, above)?
+            {
+                crossings.push((fraction, symbol, threshold));
+            }
+        }
+        let risk = if self.positions.iter().any(|quantity| *quantity != 0.0) {
+            risk_crossing_fraction(
+                self.equity,
+                &self.positions,
+                &state.prices,
+                end,
+                &state.prices,
+                end,
+                &self.contract_sizes,
+                &vec![self.maintenance_ratio; self.market.n_symbols],
+            )?
+        } else {
+            None
+        };
+        Ok((risk, crossings))
+    }
+
+    fn chronological_match(
+        &mut self,
+        bar: usize,
+        sink: &mut DetailSink<'_>,
+        totals: &mut (f64, f64, i64, i64),
+    ) -> Result<(), String> {
+        let start = counts(sink);
+        let (fee, turnover, rejected, canceled) = self.match_pending_orders(bar, sink)?;
+        totals.0 += fee;
+        totals.1 += turnover;
+        totals.2 += rejected;
+        totals.3 += canceled;
+        self.chronological_span(sink, start);
+        Ok(())
+    }
+
+    fn walk_chronological_segment(
+        &mut self,
+        bar: usize,
+        end: &[f64],
+        segment: i8,
+        sink: &mut DetailSink<'_>,
+        totals: &mut (f64, f64, i64, i64),
+    ) -> Result<(), String> {
+        let mut progress = 0.0;
+        while !self.liquidated {
+            self.runtime
+                .ensure_ready()
+                .map_err(|error| error.to_string())?;
+            let (risk, crossings) = self.chronological_crossing(end)?;
+            let order = crossings.iter().map(|row| row.0).reduce(f64::min);
+            let fraction = match (risk, order) {
+                (Some(a), Some(b)) => a.min(b),
+                (Some(a), None) | (None, Some(a)) => a,
+                (None, None) => 1.0,
+            };
+            let state = self.chronology.as_ref().expect("chronological owner");
+            let mut prices: Vec<_> = state
+                .prices
+                .iter()
+                .zip(end)
+                .map(|(start, end)| start + (end - start) * fraction)
+                .collect();
+            if fraction == 1.0 {
+                prices.copy_from_slice(end);
+            } else if fraction > 0.0 {
+                for &(crossing, symbol, threshold) in &crossings {
+                    if crossing == fraction {
+                        prices[symbol] = threshold;
+                    }
+                }
+            }
+            self.chronological_mark(&prices)?;
+            progress += (1.0 - progress) * fraction;
+            let state = self.chronology.as_mut().expect("chronological owner");
+            state.point.phase = ChronologyPhaseV1::Path;
+            state.point.segment = segment;
+            state.point.fraction = progress;
+            if risk == Some(fraction) {
+                let start = counts(sink);
+                self.chronological_liquidate(bar, LIQ_INTRABAR, sink, &mut totals.3)?;
+                self.chronological_span(sink, start);
+                return Ok(());
+            }
+            if fraction == 1.0 && segment == 2 {
+                return Ok(());
+            }
+            let before = (counts(sink), self.chronological_records().len());
+            if self.chronological_risk(bar, LIQ_INTRABAR, sink, &mut totals.3)? {
+                self.chronological_span(sink, before.0);
+                return Ok(());
+            }
+            self.chronological_match(bar, sink, totals)?;
+            if fraction == 1.0 || self.liquidated {
+                return Ok(());
+            }
+            // The span itself does not count as matching progress.
+            if fraction == 0.0 && before == (counts(sink), self.chronological_records().len() - 1) {
+                return Err("chronological matching made no progress at a due crossing".to_owned());
+            }
+        }
+        Ok(())
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    pub(super) fn step_chronological(
+        &mut self,
+        bar: usize,
+        codes: &[i64],
+        values: &[f64],
+        expiry: &[i64],
+        command_count: usize,
+        output_mask: u8,
+        materialize_rows: bool,
+        buffers: &mut StepBuffers,
+    ) -> Result<FullStepResult, String> {
+        if (bar == 0 && command_count != 0) || self.chronology.is_none() {
+            return Err("chronological commands must follow the opening observation".to_owned());
+        }
+        if self.event_contract_code != CHRONOLOGICAL_CONTRACT_CODE_V1
+            || self.execution_model != ExecutionModelPlanV1::legacy(self.slippage)?
+        {
+            return Err(
+                "chronology execution contract/model changed after configuration".to_owned(),
+            );
+        }
+        for &expiry in expiry {
+            self.validate_chronological_expiry(expiry)?;
+        }
+        buffers.clear();
+        let state = self.chronology.as_mut().expect("chronological owner");
+        state.records.clear();
+        state.point = ChronologyPointV1 {
+            phase: ChronologyPhaseV1::Open,
+            segment: -1,
+            fraction: 0.0,
+            opening_ns: state.identity.profile.opening_ns[bar],
+            closing_ns: self.market.timestamps_ns[self.market_start + bar],
+        };
+        let mut counters = StepCounters::default();
+        let mut sink = if output_mask & (OUTPUT_FILLS | OUTPUT_EVENTS) != 0 {
+            DetailSink::Collect {
+                counters: &mut counters,
+                buffers,
+            }
+        } else {
+            DetailSink::CountOnly(&mut counters)
+        };
+        let mut totals = (0.0, 0.0, 0, 0);
+        let mut funding = 0.0;
+        if bar > 0 && !self.liquidated {
+            let open: Vec<_> = (0..self.market.n_symbols)
+                .map(|symbol| self.open(bar, symbol))
+                .collect();
+            self.chronological_mark(&open)?;
+            let start = counts(&sink);
+            self.chronological_expire(
+                bar,
+                self.chronology.as_ref().unwrap().point.opening_ns,
+                &mut sink,
+                &mut totals.3,
+            )?;
+            let opening_liquidated =
+                self.chronological_risk(bar, LIQ_INTRABAR, &mut sink, &mut totals.3)?;
+            self.chronological_span(&sink, start);
+            if !opening_liquidated {
+                let start = counts(&sink);
+                let (rejected, canceled) =
+                    self.process_commands(bar, codes, values, expiry, command_count, &mut sink)?;
+                totals.2 += rejected;
+                totals.3 += canceled;
+                self.chronological_expire(
+                    bar,
+                    self.chronology.as_ref().unwrap().point.opening_ns,
+                    &mut sink,
+                    &mut totals.3,
+                )?;
+                self.chronological_span(&sink, start);
+                self.bar_volumes.fill(0.0);
+                self.execution_model
+                    .begin_bar(&self.bar_volumes, &mut self.liquidity_ledger)?;
+                self.chronological_match(bar, &mut sink, &mut totals)?;
+                let path = self.chronology.as_ref().unwrap().identity.profile.path;
+                for segment in 0..3 {
+                    if self.liquidated {
+                        break;
+                    }
+                    let end: Vec<_> = (0..self.market.n_symbols)
+                        .map(|symbol| match (path, segment) {
+                            (ModeledPathV1::OHLC, 0) | (ModeledPathV1::OLHC, 1) => {
+                                self.high(bar, symbol)
+                            }
+                            (ModeledPathV1::OHLC, 1) | (ModeledPathV1::OLHC, 0) => {
+                                self.low(bar, symbol)
+                            }
+                            _ => self.close(bar, symbol),
+                        })
+                        .collect();
+                    self.walk_chronological_segment(bar, &end, segment, &mut sink, &mut totals)?;
+                }
+            }
+            if !self.liquidated {
+                let state = self.chronology.as_mut().unwrap();
+                state.point.phase = ChronologyPhaseV1::Close;
+                state.point.segment = 2;
+                state.point.fraction = 1.0;
+                let start = counts(&sink);
+                self.chronological_expire(bar, self.timestamp_ns(bar), &mut sink, &mut totals.3)?;
+                if self.use_funding && self.has_funding_event(bar) {
+                    for symbol in 0..self.market.n_symbols {
+                        funding += self.positions[symbol]
+                            * self.valuation_price(bar, symbol)
+                            * self.contract_sizes[symbol]
+                            * self.funding(bar, symbol);
+                    }
+                    if !funding.is_finite() || !(self.equity - funding).is_finite() {
+                        return Err("chronological funding arithmetic overflow".to_owned());
+                    }
+                    self.equity -= funding;
+                    let state = self.chronology.as_mut().unwrap();
+                    state.records.push(ChronologyRecordV1::Funding {
+                        point: state.point,
+                        amount: funding,
+                        positions: self.positions.clone(),
+                        prices: state.prices.clone(),
+                    });
+                    self.bump_derived_versions(DerivedAccountInvalidationV1 {
+                        funding: true,
+                        wallet: true,
+                        ..Default::default()
+                    });
+                    self.invalidate_derived_account_cache();
+                }
+                let close_liquidated =
+                    self.chronological_risk(bar, LIQ_AFTER_FUNDING, &mut sink, &mut totals.3)?;
+                self.chronological_span(&sink, start);
+                if !close_liquidated {
+                    self.chronological_match(bar, &mut sink, &mut totals)?;
+                }
+            }
+        }
+        // Drop the sink before materializing its requested projection.
+        drop(sink);
+        if output_mask & OUTPUT_ACTIVE_ORDERS != 0 {
+            for handle in self.lifecycle_indexes.live_priority_iter() {
+                if let Some(order) = self.orders.get(handle) {
+                    buffers.active_orders.push(order);
+                }
+            }
+        }
+        self.last_bar = Some(bar);
+        let snapshot = self.post_execution_account_snapshot(bar)?;
+        Ok(FullStepResult {
+            equity: snapshot.equity,
+            positions: if output_mask & OUTPUT_POSITIONS != 0 {
+                self.positions.clone()
+            } else {
+                Vec::new()
+            },
+            fee: totals.0,
+            turnover: totals.1,
+            funding,
+            initial_margin: snapshot.initial_margin,
+            maintenance_margin: snapshot.maintenance_margin,
+            liquidated: self.liquidated,
+            liquidation_bar: self.liquidation_bar,
+            liquidation_reason: self.liquidation_reason,
+            fills: if materialize_rows && output_mask & OUTPUT_FILLS != 0 {
+                buffers.fills.rows()
+            } else {
+                Vec::new()
+            },
+            events: if materialize_rows && output_mask & OUTPUT_EVENTS != 0 {
+                buffers.events.rows()
+            } else {
+                Vec::new()
+            },
+            active_orders: if materialize_rows && output_mask & OUTPUT_ACTIVE_ORDERS != 0 {
+                buffers.active_orders.rows()
+            } else {
+                Vec::new()
+            },
+            rejected_count: totals.2,
+            canceled_count: totals.3,
+            canceled_event_count: counters.canceled_event_count,
+            fill_count: counters.fill_count,
+            event_count: counters.event_count,
+            replace_count: counters.replace_count,
+        })
+    }
+}

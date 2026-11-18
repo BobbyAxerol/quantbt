@@ -50403,6 +50403,40 @@ fullmulti-symbol/rollback/segmentation/export/WFO and finalartifact proof remain
 P0/P1--3/EXM04--05/original16.7/16.8OPEN;noCI/release or speed claim. Fullwork,
 failure/custody/hostscratchcleanup in current index;no completed optimizer rerun.
 
+**P0 Rust Account-Owner Chronology Start / 2026-11-18 UTC:**
+[admission](../docs/upgrades/q121-16/EVENT_CHRONOLOGY_RUST_OWNER_ADMISSION.md),
+baseline27be8aa. Extend existing FullSession using shared command/matching
+phases and explicit opening/path/close policy;no second account or silently
+changedV2/V3. Exact expiry clocks,fill-point minima,opening projection/cache,
+per-fill risk,phase witness and rollback/checkpoint/reset are required together.
+Disjoint source writers before seal,then offline named Rust units/regressions;
+retain all errors and source preimages. Fresh3h from23:15:38UTC,600source/1800native
+commandseconds,oneworker/thread,RSS512MiBsource/2GiBcompiler,retained96MiB+
+publication8MiB,scratch2GiB,reserve5GiB+2152MiBforecast. No wheel/Pythonfinancial/
+JIT/optimizer/network/CI/release. FFI,current native public,compiledNumba,WFO
+and fullP0/P1--3/16.7/16.8remain required after this library-owner increment.
+
+**P0 Rust Account-Owner Result / 2026-11-18 UTC:**
+[report](../docs/upgrades/q121-16/EVENT_CHRONOLOGY_RUST_OWNER_REPORT.md),
+[index](../docs/upgrades/q121-16/event_chronology_rust_owner_result.json).
+584engine+67execution=651named tests PASS,0failed/ignored/filtered,including
+18new chronology functions and11math units now in the full engine binary.
+ExistingFullSession command/arena/parent/matching/accounting authority reused;
+open projection/MM and eligible fills,first crossing joint OHLC/OLHC,close
+expiry/funding,actualfillminima,perfillrisk and typed phase/liquidation witnesses
+implemented. Reset/bar retry/abort/committedcheckpoint include policy identity
+and current phase state. Solvent examples998.48/618.632/618.328correct,genuine
+under-MM/insolvent opening still liquidates;legacyV3counterexample preserved.
+Independent source review caught untriggeredIOC/FOK and expiryspan gaps before
+runtime,now covered. OriginalworkspaceformatFAIL/prelaunchlockFAIL/fourfixture
+compileerrors retained;scopedformat and once-only finalbinary runs PASS.
+0Pythonpublic/FFI/optimizer/JIT/wheel producers;Rust units do execute synthetic
+accounts,not a zero-account claim. Both source agents closed,blocked test writer
+made no file;parent authored final18function roster. Exactcontentpreimages use
+Gitbaseline+preservedownerhunk,not originalstatmetadata. Host custody/cleanup
+and all costs indexed. Publicnative/FFI/whole-output/Numba/WFO and all remaining
+P0/P1--3/16.7/16.8remain OPEN,noCI/release or speedup claim.
+
 **Current Rust event unit result / 2026-11-18 UTC:**
 [report](../docs/upgrades/q121-16/EVENT_PARENT_RUST_UNIT_REPORT.md),
 [index](../docs/upgrades/q121-16/event_parent_rust_unit_result.json). Offline
