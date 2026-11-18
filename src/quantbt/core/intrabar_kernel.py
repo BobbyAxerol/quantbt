@@ -1593,6 +1593,8 @@ def _resolve_intrabar_exit_numba(side, open_price, high, low, stop_price, tp_pri
         or (side > 0 and same_bar_policy == SAME_BAR_OLHC_PATH)
         or (side < 0 and same_bar_policy == SAME_BAR_OHLC_PATH)
     )
+    if (same_bar_policy == SAME_BAR_OHLC_PATH or same_bar_policy == SAME_BAR_OLHC_PATH) and stop_gap != tp_gap:
+        stop_first = stop_gap
     if stop_hit and ((not tp_hit) or stop_first):
         price = open_price if stop_gap else stop_price
         return exit_side, _market_price_numba(price, exit_side, slippage_rate, tick_size), FILL_STOP_LOSS, ambiguous

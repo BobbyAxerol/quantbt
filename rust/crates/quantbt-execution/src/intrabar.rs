@@ -1384,10 +1384,17 @@ impl IntrabarRequestV1 {
             return None;
         }
         let ambiguous = stop_hit && tp_hit;
-        let stop_first = self.contract.same_bar_policy == INTRABAR_SAME_BAR_CONSERVATIVE
+        let mut stop_first = self.contract.same_bar_policy == INTRABAR_SAME_BAR_CONSERVATIVE
             || self.contract.same_bar_policy == INTRABAR_SAME_BAR_STOP_FIRST
             || (side > 0 && self.contract.same_bar_policy == INTRABAR_SAME_BAR_OLHC_PATH)
             || (side < 0 && self.contract.same_bar_policy == INTRABAR_SAME_BAR_OHLC_PATH);
+        if matches!(
+            self.contract.same_bar_policy,
+            INTRABAR_SAME_BAR_OHLC_PATH | INTRABAR_SAME_BAR_OLHC_PATH
+        ) && stop_gap != tp_gap
+        {
+            stop_first = stop_gap;
+        }
         if stop_hit && (!tp_hit || stop_first) {
             let raw = if stop_gap { open } else { stop };
             return Some(IntrabarExitV1 {

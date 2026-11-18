@@ -163,6 +163,19 @@ For a short, the same conservative loss-first rule applies.
 Gap stops fill at the open when the open is worse than the trigger. Take-profit
 uses limit-style behavior by default.
 
+Explicit `ohlc_path` and `olhc_path` start at the open. If exactly one carried
+protection is crossed there, including equality, it wins before later high/low
+touches. Stops still use worse-open pricing and declared slippage/tick rules;
+TP still uses the declared conservative limit or open-improvement gap policy.
+If neither or both protections cross at the open, the existing named H/L
+priority applies. Conservative/stop-first/TP-first defaults are unchanged.
+The ambiguity flag continues to record whole-bar dual touches, even when an
+explicit named path resolves their order. This is a modeled path, not observed
+tick chronology or an OKX venue guarantee. The candidate correction changes
+explicit named-path gap outcomes; affected native/compiled/installed paths
+require fresh qualification before release. See the
+[source admission](upgrades/q121-16/INTRABAR_NAMED_OPEN_SOURCE_ADMISSION.md).
+
 ## Report Levels
 
 | Level | Best use | Fill ledger |

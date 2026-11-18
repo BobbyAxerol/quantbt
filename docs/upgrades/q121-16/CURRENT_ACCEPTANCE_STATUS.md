@@ -21,6 +21,23 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Named intrabar opening precedence correction,18November2026UTC:**
+[report](INTRABAR_NAMED_OPEN_SOURCE_REPORT.md),
+[index](intrabar_named_open_source_result.json). Four actual original Python
+reference accounts reproduced the audited named-path gap errors;source now
+checks a unique SL/TP crossed at O before later H/L for explicit OHLC/OLHC.
+Eight post-patch reference accounts and88source tests PASS;architecture/Rust
+format2024 PASS. Python/Numba-source/Rust predicate updated,default conservative/
+stop-first/TP-first,prices/costs/ticks and whole-bar dual-touch flag unchanged.
+One Rust test/eight subcases authored NOT_RUN;compiledNumba,current native
+artifact and installed qualification PENDING.0native/JIT/build/optimizer or
+financial retry;12reference accounts total,full results retained. Initialization/
+formatter/resource-preflight failures and costs preserved;hostcleanup190PIDs/
+86,072pins/full1,055,773,883Breadback,scratch0. Earlier source/binary proofs keep
+their original scope,not a blanket current financial-source certificate.
+Generic event activation/OCO/late attachment/ambiguity and official realized-net
+closed-trade reporting remain OPEN,as do original16.7/16.8gates;noCI/release.
+
 **Original-metric/mature-meta public qualification,18November2026UTC:**
 [report](REACTIVE_MATURE_METRIC_PUBLIC_REPORT.md),
 [index](reactive_mature_metric_public_result.json). Seven unique technical
@@ -75,7 +92,9 @@ all routes/leaf/scored-bars,sixcounter,performance/otherowners/soak or16.8.
 uncovered original-metric branches and missing first shadow public/RNG ledger,
 Mode1strict work/cold-performance disposition,
 Carry current-source/public-return/report-support closure and distinct owner
-reset/cancel/soak/clone policy.16.8 owns final source/artifact/installed/310record/
+reset/cancel/soak/clone policy. Named-intrabar source correction still requires
+compiled/native proof;generic event and official closed-trade integration stay
+open.16.8 owns final source/artifact/installed/310record/
 96WP/docs/privacy/handoff qualification. Previously accepted fidelity/data
 limits are not silently reopened;neither phase is release-ready.
 

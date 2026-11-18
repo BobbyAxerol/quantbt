@@ -49963,6 +49963,38 @@ No native/account/build/16.7/CI/release; whole16.6stillopen. Any gate-scope
 change must be prospective and owner-approved, never a readiness-flag rewrite.
 
 <a id="q121-16-7"></a>
+**Named-path opening precedence source result / 2026-11-18 UTC:**
+[report](../docs/upgrades/q121-16/INTRABAR_NAMED_OPEN_SOURCE_REPORT.md),
+[index](../docs/upgrades/q121-16/intrabar_named_open_source_result.json).
+Four original reference accounts reproduce four prior gap-order errors;
+88source tests/eight post-patch reference accounts/architecture/Rustformat2024
+PASS. Python/Numba-source/Rust now honor a unique opening crossing for explicit
+OHLC/OLHC;defaults,price/tick/slippage/costs and dual-touch ambiguity meaning
+unchanged. Twelve reference accounts total/no financial retry;all full outputs
+retained. One Rust test/eight subcases authored NOT_RUN,compiledNumba/current
+native/installed qualification PENDING;no optimizer/native/JIT/build/CI/release.
+Initialization/formatter/resourceguard failures retained with11+120conservative
+seconds debit;no budget increase or false old-FAIL promotion. Host190PIDs/
+86,072pins/full1,055,773,883Breadback,empty scratch only/0files/links,scratch0,
+observedfree+8,192B. Final custody follows docs. Remaining generic event/OCO/
+activation/ambiguity,closed-net-trade report producer/default migration and all
+original16.7/16.8obligations remain OPEN;oldwheel does not certify new predicate.
+
+**Named-path opening precedence source correction / 2026-11-18 UTC:**
+[admission](../docs/upgrades/q121-16/INTRABAR_NAMED_OPEN_SOURCE_ADMISSION.md)
+registers four original reference-account gap reproducers before a narrow
+Python/Numba-source/Rust predicate correction. Explicit OHLC/OLHC checks a
+unique protection crossed at O before later H/L; exact touches included,
+existing prices/ticks/costs/dual-touch flag retained. Default conservative,
+stop-first,TP-first/reject policies unchanged;neither/both-at-open retain old
+fallback. Generic event/OCO/OKX and default realized-trade reporting stay OPEN.
+No old optimizer/account rerun;at most32new three-bar Python reference controls,
+no native/JIT/build/optimizer/network/CI/release. New source tests and authored
+Rust tests do not certify the old wheel or compiled/installed path;affected
+specialized-intrabar native proof becomes pending. Fresh60min/600commandseconds,
+one worker/thread/RSS512MiB,retained32MiB/scratch64MiB/publication8MiB,
+5GiBreserve plus104MiBforecast;preimages/FAILs/host cleanup/full custody required.
+
 **Original-metric/mature-meta actual result / 2026-11-18 UTC:**
 [report](../docs/upgrades/q121-16/REACTIVE_MATURE_METRIC_PUBLIC_REPORT.md),
 [index](../docs/upgrades/q121-16/reactive_mature_metric_public_result.json),

@@ -224,6 +224,102 @@ fn off_on(
 }
 
 #[test]
+fn named_paths_resolve_unique_open_crossing_before_later_extrema() {
+    let cases = [
+        (
+            1,
+            112.0,
+            113.0,
+            94.0,
+            95.0,
+            108.0,
+            INTRABAR_SAME_BAR_OLHC_PATH,
+            INTRABAR_FILL_TAKE_PROFIT,
+            108.0,
+        ),
+        (
+            -1,
+            88.0,
+            106.0,
+            87.0,
+            105.0,
+            92.0,
+            INTRABAR_SAME_BAR_OHLC_PATH,
+            INTRABAR_FILL_TAKE_PROFIT,
+            92.0,
+        ),
+        (
+            1,
+            90.0,
+            110.0,
+            89.0,
+            95.0,
+            108.0,
+            INTRABAR_SAME_BAR_OHLC_PATH,
+            INTRABAR_FILL_STOP_LOSS,
+            90.0,
+        ),
+        (
+            -1,
+            110.0,
+            111.0,
+            90.0,
+            105.0,
+            92.0,
+            INTRABAR_SAME_BAR_OLHC_PATH,
+            INTRABAR_FILL_STOP_LOSS,
+            110.0,
+        ),
+    ];
+    for (side, open, high, low, stop, tp, policy, reason, limit_price) in cases {
+        for gap_policy in [
+            INTRABAR_TP_LIMIT_CONSERVATIVE,
+            INTRABAR_TP_OPEN_PRICE_IMPROVEMENT,
+        ] {
+            let mut request = fixture(
+                &[FLAT, [100.0, 101.0, 99.0, 100.0], [open, high, low, 100.0]],
+                &[side, 0, 0],
+            );
+            request.account.initial_capital = 20_000.0;
+            request.account.leverage = 3.0;
+            request.account.fee_rate = 0.0004;
+            request.intent.stop_value[0] = stop;
+            request.intent.take_profit_value[0] = tp;
+            request.contract.same_bar_policy = policy;
+            request.contract.take_profit_gap_policy = gap_policy;
+            refresh(&mut request);
+            let result = request.execute();
+            let expected = if reason == INTRABAR_FILL_TAKE_PROFIT
+                && gap_policy == INTRABAR_TP_OPEN_PRICE_IMPROVEMENT
+            {
+                open
+            } else {
+                limit_price
+            };
+            assert_eq!(result.fill_count, 2);
+            let entry = &result.audit.fills[0];
+            let exit = &result.audit.fills[1];
+            assert_eq!((entry.bar, entry.price, entry.qty), (1, 100.0, 1.0));
+            assert_eq!(
+                (exit.bar, exit.side, exit.qty, exit.reason),
+                (2, -side, 1.0, reason)
+            );
+            assert_eq!(exit.price, expected);
+            assert!(exit.ambiguity);
+            assert_eq!(result.ambiguity_count, 1);
+            assert_eq!(result.final_position, 0.0);
+            let fees = (100.0 + expected) * 0.0004;
+            assert!((result.total_fee - fees).abs() <= 1e-12);
+            assert!(
+                (result.final_equity - (20_000.0 + f64::from(side) * (expected - 100.0) - fees))
+                    .abs()
+                    <= 1e-9
+            );
+        }
+    }
+}
+
+#[test]
 fn opening_only_and_flat_intraday_count_observations_not_return_samples_or_signals() {
     for (profile, limit) in RETENTIONS {
         let mut request = fixture(&[FLAT], &[1]);

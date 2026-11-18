@@ -800,6 +800,9 @@ def _resolve_intrabar_exit(
         IntrabarSameBarPolicy.STOP_FIRST,
         IntrabarSameBarPolicy.OLHC_PATH if side > 0 else IntrabarSameBarPolicy.OHLC_PATH,
     }
+    # Named paths visit O before H/L; keep explicit loss/TP-first policies intact.
+    if same_bar_policy in {IntrabarSameBarPolicy.OHLC_PATH, IntrabarSameBarPolicy.OLHC_PATH} and stop_gap != tp_gap:
+        stop_first = stop_gap
     if stop_hit and (not tp_hit or stop_first):
         price = open_price if stop_gap else stop_price
         price = _market_price(float(price), exit_side, slippage_rate, tick_size=tick_size)

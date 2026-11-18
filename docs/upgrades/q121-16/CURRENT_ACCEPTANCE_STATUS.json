@@ -4,7 +4,34 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
-    "current_source_native_status": "SCOPED_BATCH_REUSE_ORIGINAL_METRIC_ACTIVE_MATURE_PASS_FIRST_SHADOW_PUBLIC_AND_WHOLE_WORK_OPEN",
+    "current_source_native_status": "SCOPED_PUBLIC_PROOFS_RETAINED_NAMED_INTRABAR_SOURCE_PASS_COMPILED_NATIVE_PENDING",
+    "intrabar_named_open_correction": {
+      "as_of": "2026-11-18",
+      "report": "docs/upgrades/q121-16/INTRABAR_NAMED_OPEN_SOURCE_REPORT.md",
+      "index": "docs/upgrades/q121-16/intrabar_named_open_source_result.json",
+      "status": "SOURCE_REFERENCE_PASS_COMPILED_NATIVE_INSTALLED_PENDING",
+      "original_reference_accounts_with_counterexamples": 4,
+      "post_patch_reference_accounts": 8,
+      "current_source_tests_pass": 88,
+      "architecture": "PASS",
+      "rust_format_edition_2024": "PASS",
+      "authored_rust_tests_not_executed": 1,
+      "authored_rust_subcases_not_executed": 8,
+      "default_conservative_stop_first_tp_first_unchanged": true,
+      "whole_bar_ambiguity_definition_unchanged": true,
+      "financial_source_changed": true,
+      "native_artifact_requalification_required": true,
+      "compiled_numba_qualification_required": true,
+      "native_calls": 0,
+      "jit_compilation": false,
+      "optimizer_calls": 0,
+      "builds": 0,
+      "financial_retries": 0,
+      "generic_event_oco_qualified": false,
+      "default_closed_trade_metric_migration": false,
+      "venue_conformance": false,
+      "ci_release": false
+    },
     "reactive_mature_metric_public": {
       "as_of": "2026-11-18",
       "report": "docs/upgrades/q121-16/REACTIVE_MATURE_METRIC_PUBLIC_REPORT.md",
@@ -2193,6 +2220,15 @@
     }
   ],
   "open_acceptance_findings": [
+    {
+      "id": "EXM_EXECUTION_AND_CLOSED_TRADE_REPORT",
+      "owner": "Q121-16.7 / Q121-16.8",
+      "kind": "OWNER_REQUESTED_PRE_RELEASE_CORRECTNESS_AND_REPORT_MIGRATION",
+      "status": "NAMED_OPEN_SOURCE_FIXED_COMPILED_NATIVE_PENDING_GENERIC_AND_TRADE_REPORT_OPEN",
+      "audit": "docs/upgrades/q121-16/PRE_RELEASE_EXECUTION_METRICS_AUDIT_REPORT.md",
+      "current_named_path_source_evidence": "docs/upgrades/q121-16/intrabar_named_open_source_result.json",
+      "automatic_okx_conformance_claim": false
+    },
     {
       "id": "R04",
       "owner": "Q121-16.7",
