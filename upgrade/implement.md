@@ -49963,6 +49963,32 @@ No native/account/build/16.7/CI/release; whole16.6stillopen. Any gate-scope
 change must be prospective and owner-approved, never a readiness-flag rewrite.
 
 <a id="q121-16-7"></a>
+**Current public remaining-join qualification / 2026-11-18 UTC:**
+[admission](../docs/upgrades/q121-16/REACTIVE_REMAINING_JOIN_PUBLIC_ADMISSION.md),
+[report](../docs/upgrades/q121-16/REACTIVE_REMAINING_JOIN_PUBLIC_REPORT.md),
+[index](../docs/upgrades/q121-16/reactive_remaining_public_result.json).
+Six fixed Mode4 public calls/96native boundary intents/96complete returns,
+54pure nodes/98subtests/architecture/exact-wheel/startup/fullcold parity PASS;
+24cold audit accounts,maxequityerror3.637978807091713e-12(1e-9tolerance).
+Capture-on72measured starts(60COMPLETE/12local FAILED),48CACHE_HIT links,
+24shared callback owners/12cold-OOS records;no off-arm work inference.
+0optimizer/fit/build/financial retry. Two cold oracle FAILs and publication
+guard FAIL retained with explicit cold-only successors,not rewrittenPASS.
+Hostcleanup159PIDs/81,702protected/scratch0;old source664tests reusedunchanged.
+Only these actual paths now qualify;original-metric/mature-meta,completeleaf/
+scored-bars,matchedperformance/Carrydependency/otherowners/soak/clone and16.8
+remain mandatory. Final custody before local commit;noCI/push/release.
+
+**Capacity recovery and source closeout / 2026-11-18 UTC:**
+[editor](../docs/maintenance/EDITOR_CACHE_CLEANUP_2026-11-18.md) and
+[Poetry cleanup](../docs/maintenance/POETRY_CACHE_CLEANUP_2026-11-18.md) restore
+approximately15.54GiB free. Final remaining-source custody PASS:81,284protected
+paths/1,038,937,620B/163host PIDs/scratch0/27.920180s;local commit`a4692ee`.
+664source tests/architecture reused under unchanged seals,not rerun;historical
+resource failures retained. Next qualify actual native/public batch/reuse/
+cold-OOS under fresh bounded admission. Whole-WFO/scored-bars/mature-meta,
+matched performance/otherowners/soak and16.8remain mandatory;noCI/release.
+
 **Resource HOLD after source tests / 2026-11-18 UTC:**
 [disposition](../docs/upgrades/q121-16/REACTIVE_REMAINING_JOIN_RESOURCE_HOLD.md).
 664source tests/architecture PASS;final custody/commit and new native runtime

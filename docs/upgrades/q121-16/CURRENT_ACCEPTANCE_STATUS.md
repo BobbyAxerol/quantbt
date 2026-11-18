@@ -21,7 +21,37 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
-**Resource hold after source qualification,18November2026UTC:**
+**Current public batch/reuse/cold-OOS qualification,18November2026UTC:**
+[report](REACTIVE_REMAINING_JOIN_PUBLIC_REPORT.md),
+[index](reactive_remaining_public_result.json).Six fixed Mode4 public calls/
+96original native boundary intents and96complete returns;54pure nodes/98subtests,
+architecture/exact-wheel/startup/fullcold financial parity PASS.24cold audit
+accounts reconcile to max3.637978807091713e-12currency error. Capture-on witnesses
+72native account starts(60COMPLETE/12registered local FAILED),48CACHE_HIT source
+links,24shared batch callback owners and12selected cold-OOS records;off-arm
+unobserved work is not inferred.0optimizer/fit/build/financial retry. Two cold
+oracle FAILs and one publication-writer guard FAIL are retained/reconciled,
+not financial failures or rewritten receipts. Hostcleanup159PIDs/81,702protected,
+scratch0. This closes these exact new paths,not original-metric/mature-meta,
+all routes/leaf/scored-bars,sixcounter,performance/otherowners/soak or16.8.
+
+**Remaining delivery gates:**16.7 still owns complete physical/scoring authority,
+original-metric/mature-meta proof,Mode1strict work/cold-performance disposition,
+Carry current-source/public-return/report-support closure and distinct owner
+reset/cancel/soak/clone policy.16.8 owns final source/artifact/installed/310record/
+96WP/docs/privacy/handoff qualification. Previously accepted fidelity/data
+limits are not silently reopened;neither phase is release-ready.
+
+**Disk recovered and remaining source custody complete,18November2026UTC:**
+[editor cleanup](../../maintenance/EDITOR_CACHE_CLEANUP_2026-11-18.md) and
+[Poetry cleanup](../../maintenance/POETRY_CACHE_CLEANUP_2026-11-18.md) restore
+approximately15.54GiB available. Final source custody PASS:81,284protected paths,
+1,038,937,620B full readback,163host PIDs,scratch0,27.920180s;source commit
+`a4692ee`.664tests/architecture reused by unchanged seals,not rerun. Historical
+reserve/forecast failures remain retained. This closes the source-only lane,
+not native/public batch/reuse/cold-OOS,whole-WFO or performance qualification.
+
+**Historical resource hold after source qualification,18November2026UTC:**
 [disposition](REACTIVE_REMAINING_JOIN_RESOURCE_HOLD.md).664tests/architecture
 PASS remain valid,but staging exceeded publication forecast and filesystem
 availability fell below5GiBreserve. Final protected custody/commit and newnative

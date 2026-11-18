@@ -87,3 +87,15 @@ joins do not establish no-leakage, economic robustness, a full six-counter ledge
 or whole-WFO completeness. `scored_bars` remains null; Q121-16.7/16.8 OPEN.
 No CI, push, merge, release or publication. Final protected custody is required
 before committing this source result.
+
+## Source Closeout After Capacity Recovery
+
+Owner-authorized editor/Poetry cleanup restored disk headroom without deleting
+project evidence or offline artifacts. The registered final custody subsequently
+PASSed before its original hard stop: 81,284 protected paths, 1,038,937,620 bytes
+read back, 163 host PIDs, zero scratch and 27.920180 seconds. The source result
+was committed locally as `a4692ee`; all 664 source tests were reused by unchanged
+seals, not rerun. Receipt:
+`.maturin/q121-16-7/attempt-001/reactive-remaining-join-source-01/final-custody-result.json`.
+The historical reserve/forecast failure remains retained. This is source
+closeout only; every native/public and broader qualification gap above remains.
