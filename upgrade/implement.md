@@ -50160,6 +50160,31 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Current package-native tail result /2026-11-18UTC:**
+[report](../docs/upgrades/q121-16/PACKAGE_NATIVE_TAIL_REPORT.md),
+[index](../docs/upgrades/q121-16/package_native_tail_result.json).
+15currentpure/architecture/107FFI units/eightnewscenario witnesses PASS;66Rust
+execution/source702reused under exact dependencies. Default0.4.4wheel6af46c82/
+ELF97596a89 RECORD/origin/API0.4/ABI0.5/core1.2.1/22financialcaps/scenariomarker1
+qualified,0metadata account constructions/external study/optimizer runs. Two
+producer processes/onewheel,all timeout/pin/fixture/preflight FAILs/costs kept;
+829.482454464/900stail booked plus834.849499478sprior within1,800s/same05:00UTCstop.
+Remaining-stage stricter192MiB jointcap,no globalcache deletion/historicaldedup.
+Final149hostPIDs/72,197pins/scratch0. Old current-FFI/artifactHOLD superseded only
+for this scope;actual RC06/otherowners/fullWFO/scoring/performance/clonepolicy/
+16.8mandatory,no phasepromotion/CI/release or scientific rerun.
+
+**Package-native finite tail admission /2026-11-18UTC:**
+[compile-only/peak protocol](../docs/upgrades/q121-16/PACKAGE_NATIVE_TAIL_ADMISSION.md)
+reuses current66execution witnesses/source702without science replay;full FFI
+compile-only,exact binary unfiltered test then serial cleanup/default producer
+only after gatesPASS. New240MiBcombined allocation includes whole remaining
+forecast plus5GiBreserve;old evidence stays physically resident/immutable,old
+320MiB NOT_ADMITTED and all FAILs retained. New900commandseconds within remaining
+1800s booked envelope,same05:00UTCstop,one worker,source512MiB/native2GiB. Capture
+failure-time filesystem/tmp/open-deleted metadata,not guessed exact peak. No
+Pythonaccount/optimizer/network/CI/release;actual RC06/otherowners/16.8still open.
+
 **Package-native partial result /2026-11-18UTC:**
 [report](../docs/upgrades/q121-16/PACKAGE_NATIVE_QUALIFICATION_REPORT.md),
 [index](../docs/upgrades/q121-16/package_native_qualification_result.json).

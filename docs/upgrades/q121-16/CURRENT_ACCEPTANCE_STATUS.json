@@ -4,6 +4,27 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "current_native_qualification_ref": "package_native_tail_qualification",
+    "package_native_tail_qualification": {
+      "as_of": "2026-11-18",
+      "report": "docs/upgrades/q121-16/PACKAGE_NATIVE_TAIL_REPORT.md",
+      "index": "docs/upgrades/q121-16/package_native_tail_result.json",
+      "status": "PASS_CURRENT_FFI_AND_NATIVE_SURFACE_NOT_RC06",
+      "current_harness_pass": 15,
+      "rust_execution_pass_reused": 66,
+      "rust_ffi_pass_current": 107,
+      "new_ffi_witnesses_executed": 8,
+      "native_wheel_sha256": "6af46c824cfddaf1656db92e25f4d751d5188875e8d71ca329fea60f380054b6",
+      "native_elf_sha256": "97596a8902dfe67bd561be57f687d6e8bb18abef8bfe9c97e7a76ab0ec66e4ea",
+      "producer_processes": 2,
+      "emitted_wheels": 1,
+      "external_python_financial_calls": 0,
+      "rust_ffi_internal_account_count": "NOT_INFERRED_FROM_TEST_COUNT",
+      "native_metadata_surface_qualified": true,
+      "public_rc06_qualified": false,
+      "whole_phase_qualified": false,
+      "ci_release": false
+    },
     "package_native_partial_qualification": {
       "as_of": "2026-11-18",
       "report": "docs/upgrades/q121-16/PACKAGE_NATIVE_QUALIFICATION_REPORT.md",

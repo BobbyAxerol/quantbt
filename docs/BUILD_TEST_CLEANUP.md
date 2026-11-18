@@ -1,5 +1,15 @@
 # Build And Test Cleanup
 
+Latest Q121-16.7 [current package-native tail](upgrades/q121-16/PACKAGE_NATIVE_TAIL_REPORT.md):
+15pure/architecture/107FFI units/66execution source-reuse/exact6af46c82wheel
+metadata PASS;old timeout/pin/fixture/preflight FAILs kept,0external science/
+account runs. Two serial host cleanups546/342files,final13internal links removed
+without following;149hostPIDs/72,197pins/scratch0/free+139,878,400B/final
+5,591,883,776B/5,864,163inodes/HWM79,548,416B,retained22,171,648B beforepublication/
+32MiB. All source/exercised binaries/wheel/FAILs/data/alphas/env/offline caches
+kept;no global cache cleanup or repeated historicaldedup. Stagingremoved,
+actual RC06/remaining16.7/16.8OPEN,no CI/release.
+
 Latest Q121-16.7 [package-native partial](upgrades/q121-16/PACKAGE_NATIVE_QUALIFICATION_REPORT.md):
 33pure/architecture/format/66execution units PASS;two FFI resource FAILs before
 tests kept,eight authored FFI witnesses NOT_EXECUTED,no new wheel/account/study.

@@ -20,6 +20,19 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Latest current package-native qualification,18November2026UTC:**
+[report](PACKAGE_NATIVE_TAIL_REPORT.md),[index](package_native_tail_result.json).
+Current15pure/architecture/full107FFI units/eight new scenario witnesses PASS;
+66execution/source702reused under exact dependencies. One default0.4.4wheel
+6af46c82/ELF97596a89 RECORD/origin/core1.2.1/API0.4/ABI0.5/22financial caps/scenario
+marker1qualified,zero metadata-only account construction. Rust/FFI synthetic
+accounts are exercised,not counted from test totals;external financial/study
+runs0. Original timeout/pins/fixture/preflight FAILs/costs kept,two producer
+processes/one wheel. No global cache deletion or repeated429group dedup.
+Final149PIDs/72,197pins/scratch0. Current FFI/artifact HOLD below is superseded
+only in this unit/surface scope;actual RC06/fullWFO/other lifetimes/scoring/
+strict performance/clone policy/final16.8remain OPEN,no CI/release.
+
 **Latest package-native partial qualification,18November2026UTC:**
 [report](PACKAGE_NATIVE_QUALIFICATION_REPORT.md),
 [index](package_native_qualification_result.json).33current pure/current
