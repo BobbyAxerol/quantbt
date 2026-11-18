@@ -50342,6 +50342,33 @@ Actual static/reactive/Numba/Rust execution,projection/cache,child/funding/expir
 integration and original8counterexample correction still OPEN;no runtime/P0/
 whole-phase/installed/releasePASS from these units. Full proof/custody retained.
 
+**P0 Existing-Owner Integration Start / 2026-11-18 UTC:**
+[admission](../docs/upgrades/q121-16/EVENT_CHRONOLOGY_OWNER_ADMISSION.md),
+baseline444ec81. Integrate declared opening/path/close phases into the existing
+Python reactive account owner, retaining actual fills/fees/margin/parent facts;
+not another unconsumed math helper or a second account. Internal explicit
+OHLC/OLHC,opening clocks,last risk and close funding profile only;publicV2/V3/
+registry/defaults stay frozen until remaining consumers are ready. New bounded
+controls capture complete owner state before assertions,<=96tiny accounts,
+0native/JIT/build/optimizer. Fresh90min/600commands,RSS512MiB,retained64MiB/
+scratch64MiB,reserve5GiB+128MiB;host custody/cleanup before commit. Public/
+static/compiled/Rust parity remains required;internal PASS cannot close P0.
+
+**P0 Existing-Owner Integration Result / 2026-11-18 UTC:**
+[report](../docs/upgrades/q121-16/EVENT_CHRONOLOGY_OWNER_REPORT.md),
+[index](../docs/upgrades/q121-16/event_chronology_owner_result.json).
+62named tests/61unique interpreted owner accounts fully captured before money
+assertions,49arithmetic regressions/architecture/independent cold accountingPASS.
+Actual existing owner now executes explicit opening risk/commands/first-path
+crossings/child suffix/close funding+expiry;post-slippage IM and exact-close
+risk controls included. No account retry/native/JIT/build/optimizer. Two old
+legacy controls preserve whole-range convention;their cold diagnostic-close
+MTM label corrected only in current metadata,raw table retained. Internal
+prototype is refused by legacy result/score adapters;no V4public capability or
+default promotion. Actual public/static/Numba/Rust/pre-command projection,
+canonical traces/retention/rollback,WFO and artifacts still required. P0/P1--3/
+original16.7/16.8remain OPEN;full host custody and scratch cleanup in index.
+
 **Current Rust event unit result / 2026-11-18 UTC:**
 [report](../docs/upgrades/q121-16/EVENT_PARENT_RUST_UNIT_REPORT.md),
 [index](../docs/upgrades/q121-16/event_parent_rust_unit_result.json). Offline

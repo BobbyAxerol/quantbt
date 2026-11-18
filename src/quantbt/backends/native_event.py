@@ -79,6 +79,10 @@ from ..core.event_contracts import (
 )
 from ..core.constraints import build_quantity_constraints, quantize_signed_quantity
 from .native_event_parent_outcomes import ParentOutcomeFacts, ParentOutcomeStore
+from .native_event_chronological import (
+    ChronologicalOHLCV1, check_risk, margin_allows_fill, point_fill,
+    process_bar as process_chronological_bar,
+)
 from ..core.native_event_promotion import NativeBackendPolicy
 from ..core.arbitrage import (
     ArbitrageSpec,
@@ -973,7 +977,19 @@ class _NativeEventReactiveSession:
         event_contract: Union[str, EventClockContract] = EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE,
         retain_terminal_orders: bool = True,
         score_requirements: Optional[NativeEventScoreRequirements] = None,
+        chronology: Optional[ChronologicalOHLCV1] = None,
     ) -> None:
+        if chronology is not None:
+            if not isinstance(chronology, ChronologicalOHLCV1):
+                raise TypeError("chronology requires ChronologicalOHLCV1")
+            if tuple(symbols) != tuple(market_arrays.symbols):
+                raise ValueError("chronology symbols must match prepared market columns")
+            if not np.isfinite(slippage) or not 0.0 <= slippage < 1.0:
+                raise ValueError("chronology slippage must be finite and in [0, 1)")
+            chronology.validate_market(idx, market_arrays, opens_arr)
+        self.chronology = chronology
+        self._chronology_prices = None if chronology is None else market_arrays.closes[0].copy()
+        self._chronology_trace = {}
         self.idx = idx
         # ``DatetimeIndex.asi8`` is immutable for this validated market clock.
         # Keep one direct view for hot contexts instead of resolving the Pandas
@@ -1116,6 +1132,11 @@ class _NativeEventReactiveSession:
     def schedule(self, bar: int, commands: Sequence[OrderCommand]) -> None:
         if not commands or bar >= len(self.idx):
             return
+        if self.chronology is not None:
+            if bar <= 0 or bar <= self.processed_bar:
+                raise ValueError("chronology commands require an unprocessed bar after opening observation")
+            for command in commands:
+                self.chronology.validate_expiry(self.idx, command)
         self.scheduled.setdefault(int(bar), []).extend(commands)
 
     def release_bar_payload(self, bar: int) -> None:
@@ -1200,6 +1221,9 @@ class _NativeEventReactiveSession:
         )
 
     def _process_single_bar(self, bar: int) -> None:
+        if self.chronology is not None:
+            process_chronological_bar(self, bar)
+            return
         if self.liquidated:
             self._record_bar(bar)
             return
@@ -1398,7 +1422,7 @@ class _NativeEventReactiveSession:
             self.children_by_parent_id.setdefault(command.parent_order_id, []).append(state)
         if command.oco_group_id:
             self.members_by_oco_group.setdefault(command.oco_group_id, []).append(state)
-        if command.expires_at is not None:
+        if command.expires_at is not None and self.chronology is None:
             expiry_bar = max(self._expiry_bar(command.expires_at), int(bar) + 1)
             if 0 <= expiry_bar < len(self.idx):
                 self.expiry_by_bar.setdefault(expiry_bar, []).append(state)
@@ -1420,19 +1444,26 @@ class _NativeEventReactiveSession:
             command = state.command
             if command.side is None or command.order_type is None:
                 continue
+            point = None if self._chronology_prices is None else float(self._chronology_prices[state.symbol_col])
+            was_armed = state.trigger_armed
             touched, exec_price, trigger_armed, _, _ = self._touched_price(
                 command.order_type,
                 command.side,
                 state.working_price,
                 state.working_trigger,
                 state.trigger_armed,
-                self.opens_arr[bar, state.symbol_col],
-                self.market_arrays.highs[bar, state.symbol_col],
-                self.market_arrays.lows[bar, state.symbol_col],
-                self.market_arrays.closes[bar, state.symbol_col],
+                self.opens_arr[bar, state.symbol_col] if point is None else point,
+                self.market_arrays.highs[bar, state.symbol_col] if point is None else point,
+                self.market_arrays.lows[bar, state.symbol_col] if point is None else point,
+                self.market_arrays.closes[bar, state.symbol_col] if point is None else point,
             )
             state.trigger_armed = trigger_armed
+            if self.chronology is not None and trigger_armed and not was_armed:
+                self._event(bar, command, "trigger", ORDER_STATUS_PENDING)
             if not touched:
+                if (self.chronology is not None and not trigger_armed
+                    and command.order_type in (OrderType.STOP_MARKET, OrderType.STOP_LIMIT)):
+                    continue
                 if command.tif in (TimeInForce.GTC, TimeInForce.GTD):
                     continue
                 self._cancel_state(bar, state, "cancel", ORDER_STATUS_CANCELED, command)
@@ -1456,14 +1487,20 @@ class _NativeEventReactiveSession:
 
             delta = qty * side_sign
             cs = float(self.contract_sizes[state.symbol_col])
-            close = float(self.market_arrays.closes[bar, state.symbol_col])
+            close = float(self.market_arrays.closes[bar, state.symbol_col] if self._chronology_prices is None
+                          else self._chronology_prices[state.symbol_col])
             trade_notional = abs(delta) * float(exec_price) * cs
             fee_cost = trade_notional * float(self.fee_rates[state.symbol_col])
-            required, cur_im = self._margin_required(bar, state.symbol_col, delta, float(exec_price), fee_cost)
-            if not _event_margin_allows_fill(
-                command.reduce_only, self.current_pos[state.symbol_col], delta,
-                self.equity, cur_im, required, close, float(exec_price), cs, fee_cost,
-            ):
+            if self.chronology is not None:
+                allows_fill = margin_allows_fill(self, bar, state.symbol_col, delta, float(exec_price),
+                                                  fee_cost, command.reduce_only)
+            else:
+                required, cur_im = self._margin_required(bar, state.symbol_col, delta, float(exec_price), fee_cost)
+                allows_fill = _event_margin_allows_fill(
+                    command.reduce_only, self.current_pos[state.symbol_col], delta,
+                    self.equity, cur_im, required, close, float(exec_price), cs, fee_cost,
+                )
+            if not allows_fill:
                 state.status = ORDER_STATUS_REJECTED
                 state.reject_code = REJECT_INSUFFICIENT_MARGIN
                 self._event(
@@ -1505,7 +1542,7 @@ class _NativeEventReactiveSession:
                     level_id=command.metadata.get("level_id"),
                     parent_order_id=command.parent_order_id,
                     oco_group_id=command.oco_group_id,
-                    metadata=dict(command.metadata),
+                    metadata={**command.metadata, **self._chronology_trace},
                 )
             if self.emit_context_fills:
                 self.fills_by_bar.setdefault(bar, []).append(fill)
@@ -1516,6 +1553,8 @@ class _NativeEventReactiveSession:
             self._terminalize_state(state)
             self._activate_children(bar, state, parent_fully_filled, matching_queue)
             self._cancel_oco_siblings(bar, state)
+            if self.chronology is not None and check_risk(self, bar, LIQ_AFTER_ORDER):
+                break
 
     def _activate_children(
         self, bar: int, parent: _ReactiveOrderState, parent_fully_filled: bool,
@@ -1626,7 +1665,7 @@ class _NativeEventReactiveSession:
                 level_id=command.metadata.get("level_id"),
                 original_index=-1,
                 related_original_index=-1,
-                metadata={"reject_code": int(reject_code)},
+                metadata={"reject_code": int(reject_code), **self._chronology_trace},
             )
         if self.emit_context_events and event is not None:
             self.events_by_bar.setdefault(bar, []).append(event)
@@ -1729,7 +1768,8 @@ class _NativeEventReactiveSession:
         for s in range(len(self.symbols)):
             p = self.current_pos[s]
             if p != 0.0:
-                notional = abs(p) * self.market_arrays.closes[bar, s] * self.contract_sizes[s]
+                mark = self.market_arrays.closes[bar, s] if self._chronology_prices is None else self._chronology_prices[s]
+                notional = abs(p) * mark * self.contract_sizes[s]
                 init_margin += notional / self.leverages[s]
                 maint_margin += notional * self.maintenance_ratio
         self.last_initial_margin = float(init_margin)
@@ -1743,7 +1783,7 @@ class _NativeEventReactiveSession:
 
     def _margin_required(self, bar: int, sym: int, delta: float, exec_price: float, fee_cost: float) -> tuple[float, float]:
         cur_im, _ = self._refresh_close_margin(bar)
-        close = float(self.market_arrays.closes[bar, sym])
+        close = float(self.market_arrays.closes[bar, sym] if self._chronology_prices is None else self._chronology_prices[sym])
         old_im = abs(self.current_pos[sym]) * close * self.contract_sizes[sym] / self.leverages[sym]
         new_im = abs(self.current_pos[sym] + delta) * exec_price * self.contract_sizes[sym] / self.leverages[sym]
         required = float(fee_cost)
@@ -1785,6 +1825,10 @@ class _NativeEventReactiveSession:
         low: float,
         close: float,
     ) -> tuple[bool, float, bool, int, int]:
+        if self.chronology is not None:
+            # The walker passes the same point to all price roles. Never use
+            # high/low/close here: those may still be future path observations.
+            return point_fill(order_type, side.sign, price, trigger_price, trigger_armed, float(open_price), self.slippage)
         order_code = {
             OrderType.MARKET: ORDER_TYPE_MARKET,
             OrderType.LIMIT: ORDER_TYPE_LIMIT,
@@ -5309,6 +5353,8 @@ class NativeEventBackend:
         metadata: Dict[str, object],
     ) -> NativeEventScoreResult:
         """Build direct score arrays from session state without pandas objects."""
+        if getattr(session, "chronology", None) is not None:
+            raise NotImplementedError("internal chronology is not a public V2/V3 score contract")
         required = {
             "equity_path": session.equity_path,
             "pos_path": session.pos_path,
@@ -5428,6 +5474,8 @@ class NativeEventBackend:
         audit_sink: Optional[str],
         audit_sink_path: Optional[str],
     ) -> BacktestResultV2:
+        if getattr(session, "chronology", None) is not None:
+            raise NotImplementedError("internal chronology is not a public V2/V3 result contract")
         idx = session.idx
         clock = get_event_clock_contract(session.event_contract)
         equity = pd.Series(session.equity_path.copy(), index=idx, name="equity")

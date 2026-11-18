@@ -30,9 +30,14 @@ Execution and pre-command projection must share opening/path/settlement phases;
 legacyV2/V3/defaults are not silently redefined. Boundary/first-passage source
 math now has49Python and11standaloneRust units PASS,with architecturePASS:
 [report](EVENT_CHRONOLOGY_P0_ARITHMETIC_REPORT.md). This is not a whole-crate,
-FFI,wheel or public-runtime certificate. The eight original next-open
-counterexamples are NOT yet fixed by an
-integrated runtime. The separate reducer-public lane is
+FFI,wheel or public-runtime certificate. The existing private Python owner now
+executes explicit chronological OHLC/OLHC controls:62named cases/61fully captured
+accounts,49arithmetic regressions and independent cold accounting PASS:
+[owner report](EVENT_CHRONOLOGY_OWNER_REPORT.md). Public V4/static/Numba/Rust/
+pre-command/WFO/artifact integration remains OPEN;the original eight public
+counterexamples are not declared fixed at those endpoints. V2/V3/defaults stay
+frozen and legacy result/score adapters reject the internal prototype. The
+separate reducer-public lane is
 [checkpointed PARTIAL](REACTIVE_REDUCER_PUBLIC_CHECKPOINT.md),not a prerequisite
 to further P0work. No more telemetry controls,CI or release launched.
 
