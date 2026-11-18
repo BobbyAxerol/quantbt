@@ -63,8 +63,10 @@ statistics, economic edge, leakage proofs or a speedup certificate.
 The source contract adds keyword-only `work_capture=None` to the existing
 runner's `execute()` and `execute_typed()` methods. It reuses the FullSession
 producer, with `full_session_metric_calendar_steps_including_opening_v1`.
-Native build and actual runner qualification are pending for this addition;
-the previously qualified `6af46c82` wheel lacks its capability marker.
+The [native producer qualification](upgrades/q121-16/EXECUTION_RUNNER_NATIVE_QUALIFICATION_REPORT.md)
+now records the compatible `12f85765...` wheel. The older `6af46c82` wheel lacks
+this marker. Producer qualification does not automatically certify all public
+runner lifetimes or whole-WFO usage.
 
 The low-level explicit flow is:
 
@@ -96,8 +98,11 @@ the target ledger above. It requires the matching native
 explicit capture before execution. Actual wheel/process/public-WFO qualification
 is still required; do not infer it from the cold tests.
 
-The current candidate has exact native metadata/class-surface qualification,
-not financial/process/WFO execution qualification. Output checks use PyO3 exports
+Earlier metadata/class-surface qualification and later
+[actual controls](upgrades/q121-16/REACTIVE_ACTUAL_CONTROL_REPORT.md) /
+[process lifetime](upgrades/q121-16/PROCESS_PUBLIC_LIFETIME_REPORT.md) apply only
+to their pinned sources and bounded scopes, not automatic whole-WFO proof for
+later source changes. Output checks use PyO3 exports
 `ReactiveNumericRunOutputV1` / `ReactiveCandidateBatchRunOutputV1`, never their
 Rust struct names. See the
 [producer limits](upgrades/q121-16/REACTIVE_CURRENT_NATIVE_PRODUCER_REPORT.md).
@@ -136,3 +141,37 @@ callback counts remain null. Native reducer observations use
 `reactive_online_reducer_observations_v1`, not target/Numba metric-calendar bars.
 Scoring-off observations remain unavailable. `six_counter_complete` is false;
 none of these source views by itself qualifies a complete WFO ledger or speedup.
+
+### Shared WFO Capture
+
+The additive source option requires explicit lineage:
+
+```python
+with capture_actual_work(
+    run_id=research_run_id,
+    producer_revision=python_source_manifest_sha256,
+    lineage=True,
+    reactive=True,
+) as capture:
+    result = prepared_reactive_wfo.backtest(...)
+
+plan = capture.source_plan_snapshot()
+snapshot = capture.reactive_snapshot()
+evidence = None if snapshot is None else snapshot.metadata()
+```
+
+The collector reserves source invocation/task identities before the original
+scalar/process/metric dispatch and reads its work before reset/next dispatch.
+The marker-evaluation source span counts dispatcher attempts, not constructed
+strategy objects, successful accounts or native starts. Process work has a
+separate child session/generation/request/PID identity; parent and child are
+not two account runs. A fork child drops inherited QuantBT telemetry context,
+not user ContextVars, account/RNG state or parent records.
+
+Bindings are derived from the original prepared task/params, market identity,
+economics and measurement/retention/cutoff metadata. They are not features or
+a standalone no-leakage proof. Native observations remain in their existing
+unit; this option does not convert them into scored bars. Batch precomputed
+reuse and selected cold-OOS branches not yet joined are explicitly marked in
+source-plan reasons rather than omitted from a whole-study completeness claim.
+Source/cold tests do not replace installed/native public-WFO qualification.

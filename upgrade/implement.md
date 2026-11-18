@@ -50160,6 +50160,39 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Reactive whole-WFO source wiring result /2026-11-18UTC:**
+[report](../docs/upgrades/q121-16/REACTIVE_WFO_SOURCE_CAPTURE_REPORT.md),
+[index](../docs/upgrades/q121-16/reactive_wfo_source_capture_result.json),
+[cleanup](../docs/maintenance/Q121_16_7_REACTIVE_WFO_SOURCE_CLEANUP.md).
+636current pure/cold witnesses across15suites/architecturePASS:57collector,
+29wiring,550affected capture/lineage/legacy/financial/Numba/reactive regressions.
+Additive default-off reactive capture requireslineage;original scalar/process/
+metric marker dispatches join tasks/generation spans and harvestexistingowner
+before reset. Child entry clears onlyinherited telemetry ContextVars,notuser/
+account/model/RNG/parentstate. Request/task/producer identities,once-only
+delegate,errors/rawcustody/captureerrors/unknown work remain distinct.
+Old312PASS/1FAIL retained;finite invalidfloat custodyfixed,strictcountertypes
+unchanged.0native/account/optimizer/fit/build;unchangedRustproducer not anew
+Pythonroute/installedproof. Source namespaces/doubles only,notactualfork/account
+qualification. Explicitprecomputed/cold-OOS branchreasons andunknownscored_bars/
+sixcounter/wholeWFOstayrequired. Host153PIDs/80,714pins/eightpreimages/35files/
+16internallinks/scratch0,observedfree+364,544B;alloldFAIL/source/artifact/data/env
+kept. Booked262.169296s/600including180sfinalallowance;caps/13:00UTCstopunchanged.
+No repeated429dedup,noCI/release;remaining16.7/16.8objectiveunchanged.
+
+**Reactive whole-WFO source capture admission /2026-11-18UTC:**
+[source contract](../docs/upgrades/q121-16/REACTIVE_WFO_SOURCE_CAPTURE_ADMISSION.md)
+adds default-off reactive capture to existing planner/owner contracts, joins
+actual scalar/process/original-metric dispatches before reset and detaches only
+inherited telemetry contexts at fork. Preserve all defaults/accounting/callbacks/
+sampler/Ridge/RNG and existing error identity. Pure identity/lineage/ownership/
+overflow/error/default tests and architecture before any actual native controls;
+batch/precomputed/cold-OOS gaps explicit,not whole-WFO/sixcounter PASS. Two
+disjoint writers close before seal. Newsource600s+180booking,RSS512MiB,retained/
+scratch16MiBeach/combined24MiB,5GiBreserve+8MiBGitforecast,13:00UTCstop. Exact
+source/document preimages/hostcleanup/commit required;0native/account/optimizer/
+fit/build/network/CI/release. Full remaining16.7/16.8scope unchanged.
+
 **Carry current-closeout reconciliation result /2026-11-18UTC:**
 [report](../docs/upgrades/q121-16/CARRY_CURRENT_CLOSEOUT_RECONCILIATION_REPORT.md),
 [index](../docs/upgrades/q121-16/carry_current_closeout_reconciliation_result.json),

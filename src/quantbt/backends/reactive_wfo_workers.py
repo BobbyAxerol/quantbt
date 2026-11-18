@@ -319,6 +319,9 @@ def _fork_score_worker_main(
 ) -> None:
     """Run in a forked child with inherited, immutable prepared tape state."""
 
+    from ..optimization.work_capture import detach_inherited_capture_after_fork
+
+    detach_inherited_capture_after_fork()
     for key, value in environment.items():
         os.environ[str(key)] = str(value)
     sessions = ReactiveScalarSessionPoolV1(

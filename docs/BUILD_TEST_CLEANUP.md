@@ -1,5 +1,14 @@
 # Build And Test Cleanup
 
+Latest Q121-16.7 [reactive whole-WFO source wiring](upgrades/q121-16/REACTIVE_WFO_SOURCE_CAPTURE_REPORT.md):
+636current pure/cold tests/architecturePASS,0native/account/optimizer/fit/build.
+Original312PASS/1FAIL/preimages/cost kept. Host153PIDs/80,714protected/eight exact
+source-document transitions;35inactivefiles/16internal links unlinked without
+following,scratch0,observedfree+364,544B/final5,416,435,712B/5,859,276inodes,
+HWM82,968,576B/retained2,158,592Bbeforepublication. Exactsources/artifacts/all
+FAILs/data/alphas/env/offlinecache preserved;no repeated429dedup. This is source/
+namespace proof;nativepublic-WFO/batch/cold-OOS/scoring and16.7/16.8stillOPEN.
+
 Latest Q121-16.7 [Carry current closeout](upgrades/q121-16/CARRY_CURRENT_CLOSEOUT_RECONCILIATION_REPORT.md):
 41current source/53exact ledger tests reused/sevencleanup tests,architecture/
 fullcold PASS,0native/account/optimizer/build. Host153PIDs/80,656protected,

@@ -4,7 +4,33 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
-    "current_source_native_status": "PASS_PROCESS_SCALAR_POOL_LIFETIME_OTHER_OWNERS_OPEN",
+    "current_source_native_status": "PASS_REACTIVE_WFO_SOURCE_CURRENT_PUBLIC_ROUTE_QUALIFICATION_PENDING",
+    "reactive_wfo_source_capture": {
+      "as_of": "2026-11-18",
+      "report": "docs/upgrades/q121-16/REACTIVE_WFO_SOURCE_CAPTURE_REPORT.md",
+      "index": "docs/upgrades/q121-16/reactive_wfo_source_capture_result.json",
+      "status": "PASS_REACTIVE_WFO_SOURCE_NOT_NATIVE_OR_WHOLE_STUDY",
+      "current_source_tests_pass": 636,
+      "collector_witnesses": 57,
+      "wiring_witnesses": 29,
+      "affected_regression_witnesses": 550,
+      "architecture": "PASS",
+      "default_reactive_opt_in": false,
+      "requires_lineage": true,
+      "new_native_imports": 0,
+      "new_accounts": 0,
+      "new_optimizer_proposals": 0,
+      "new_learner_fits": 0,
+      "new_builds": 0,
+      "native_source_changed": false,
+      "current_native_route_qualified": false,
+      "installed_root_facade_qualified": false,
+      "explicit_unjoined_branches": ["precomputed_score_reuse", "selected_cold_oos"],
+      "scored_bars_qualified": false,
+      "whole_public_wfo_qualified": false,
+      "whole_phase_qualified": false,
+      "ci_release": false
+    },
     "carry_current_closeout_reconciliation": {
       "as_of": "2026-11-18",
       "report": "docs/upgrades/q121-16/CARRY_CURRENT_CLOSEOUT_RECONCILIATION_REPORT.md",
@@ -1993,7 +2019,8 @@
       "id": "R04",
       "owner": "Q121-16.7",
       "kind": "PRODUCER_TELEMETRY_GAP",
-      "status": "FINANCIAL_FIXED_PROOF_PASS_LEGACY_AND_WHOLE_STUDY_OPEN"
+      "status": "REACTIVE_SHARED_SOURCE_WIRING_PASS_NATIVE_PUBLIC_BATCH_AND_WHOLE_STUDY_OPEN",
+      "latest_source_evidence": "docs/upgrades/q121-16/reactive_wfo_source_capture_result.json"
     },
     {
       "id": "R05",

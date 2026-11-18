@@ -344,6 +344,12 @@ class _ReactiveSelectionEngine(WalkForwardEngine):
                 raise TypeError("reactive WFO selection received a non-reactive score marker")
             markers.append(output)
         if self._precomputed_score_rows is not None:
+            from ..optimization.work_capture import current_capture
+            capture = current_capture()
+            if capture is not None and capture._reactive_work is not None:
+                from .reactive_wfo_work import mark_unjoined_branch
+
+                mark_unjoined_branch("precomputed_score_reuse")
             rows: list[dict[str, float]] = []
             missing: list[tuple[str, int, str, int, int]] = []
             for marker in markers:
@@ -359,6 +365,14 @@ class _ReactiveSelectionEngine(WalkForwardEngine):
                     f"{missing[0]!r}"
                 )
             return rows
+        from ..optimization.work_capture import current_capture
+        capture = current_capture()
+        if capture is not None and capture._reactive_work is not None:
+            from ..optimization.wfo_work_lineage import logical_batch
+
+            entries = tuple(tasks)
+            with logical_batch(self, entries, tuple(range(len(entries))), {}, None):
+                return self._reactive_runtime.score_markers(markers)
         return self._reactive_runtime.score_markers(markers)
 
     def evaluate_params_is(
@@ -437,7 +451,17 @@ class _ReactiveSelectionEngine(WalkForwardEngine):
                     shard_tasks.append((shard_id, shard_index, shard_task))
             fold_work.append((fold, is_task, shard_tasks))
 
-        scored = self._score_strategy_outputs_batch(data, score_tasks)
+        from ..optimization.work_capture import current_capture
+        capture = current_capture()
+        if capture is not None and capture._reactive_work is not None:
+            scored = self._score_strategy_outputs_with_scope(data, score_tasks,
+                trial_id=trial_id, params=params, stage="is_search",
+                adaptive_optimizer=self._precomputed_score_rows is None,
+                execution_seed=execution_seed, study_id=study_id,
+                work_roles=("candidate_is",) * len(score_tasks),
+                work_generations=((),) * len(score_tasks))
+        else:
+            scored = self._score_strategy_outputs_batch(data, score_tasks)
         for fold, is_task, shard_tasks in fold_work:
             is_metrics = scored[is_task]
             prepared_required_trades = self._reactive_runtime.prepared_required_trades_for(
@@ -641,6 +665,12 @@ def run_cold_oos_segments(runtime: Any, *, folds, selected, params_by_fold):
     """Audit selected fold parameters on fresh absolute prepared windows."""
 
     results: list[ReactiveWfoFoldResultV1] = []
+    from ..optimization.work_capture import current_capture
+    capture = current_capture()
+    if capture is not None and capture._reactive_work is not None:
+        from .reactive_wfo_work import mark_unjoined_branch
+
+        mark_unjoined_branch("selected_cold_oos")
     for fold in folds:
         runtime._check_canceled()
         params = dict(params_by_fold.get(int(fold.fold_id), selected.params))

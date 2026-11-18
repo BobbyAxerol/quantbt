@@ -4,6 +4,7 @@ from .observer import canonical_metric_contract, economics_identity
 from .reactive_transport import ReactiveDetachedMetricAdapter
 from .runtime import PublicMetaRuntime
 from .witness import PreparedMetricWitness
+from ..work_capture import current_capture
 
 
 class ReactiveMetricBoundary:
@@ -42,6 +43,16 @@ class ReactiveMetricBoundary:
             self._executor.cancel_active()
 
     def execute(self, marker, *, include_observation=True, observer_seed=None, physical_work=None):
+        capture = current_capture()
+        if physical_work is None and capture is not None and capture._reactive_work is not None:
+            from ...backends.reactive_wfo_work import metric_call
+
+            return metric_call(self, marker, include_observation=include_observation,
+                observer_seed=observer_seed)
+        return self._execute(marker, include_observation=include_observation,
+            observer_seed=observer_seed, physical_work=physical_work)
+
+    def _execute(self, marker, *, include_observation=True, observer_seed=None, physical_work=None):
         owner, task = self.runtime, marker.task
         owner._check_canceled()
         executor = self.executor()

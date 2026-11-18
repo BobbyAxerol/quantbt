@@ -391,6 +391,16 @@ def active_task_ids():
     return ()
 
 
+def current_task_handle():
+    """Return only the current live handle owned by this source capture."""
+    collector = owner()
+    current = _TASK.get()
+    if collector is None or current is None or current._owner is not collector:
+        return None
+    collector._current(current.id)
+    return current
+
+
 @contextmanager
 def _finishing(finish, reset=lambda: None):
     original = None

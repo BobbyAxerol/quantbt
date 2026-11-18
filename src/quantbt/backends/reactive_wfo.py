@@ -265,10 +265,17 @@ class ReactivePreparedWfoRuntimeV1(ReactiveWfoBatchSelectionMixinV1):
         )
         started = perf_counter()
         rows: list[dict[str, float]] = []
-        for marker in markers:
+        from ..optimization.work_capture import current_capture
+        capture = current_capture()
+        collect_reactive = capture is not None and capture._reactive_work is not None
+        for ordinal, marker in enumerate(markers):
             self._check_canceled()
             try:
-                if self._meta_boundary is not None:
+                if collect_reactive:
+                    from .reactive_wfo_work import score_marker
+
+                    rows.append(score_marker(self, marker, ordinal))
+                elif self._meta_boundary is not None:
                     row, _result, _signature = self._meta_boundary.execute(marker)
                     rows.append(row)
                 elif self.runtime_config.worker_mode == "process":
