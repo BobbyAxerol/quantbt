@@ -1655,13 +1655,15 @@ class RustFullRunner:
             raise NativeEventRustBackendError(
                 "run_tape_typed requires native_static_abi='0.5'; ABI 0.4 is compatibility-only"
             )
+        from .native_static_work import static_runner_invocation
+
         request, runner = self._typed_request(compiled_commands, profile)
-        output = runner.execute_typed()
-        if hasattr(runner, "diagnostics"):
-            diagnostics = dict(runner.diagnostics())
-            self._last_typed_diagnostics = diagnostics
-            self._typed_diagnostics[(str(request.fingerprint), str(profile).lower().strip())] = diagnostics
-        return output
+        with static_runner_invocation(request, runner) as output:
+            if hasattr(runner, "diagnostics"):
+                diagnostics = dict(runner.diagnostics())
+                self._last_typed_diagnostics = diagnostics
+                self._typed_diagnostics[(str(request.fingerprint), str(profile).lower().strip())] = diagnostics
+            return output
 
     @property
     def tape_cache_bytes(self) -> int:

@@ -20,6 +20,21 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Latest static public-owner qualification,18November2026UTC:**
+[report](STATIC_PUBLIC_OWNER_REPORT.md),[index](static_public_owner_result.json).
+718current pure/architecture/exact12f85765staging/startup and147financial calls/
+full cold census PASS:143normal returns/four expected post-native diagnostic
+errors,2closed-Core preflights separate,0retry/build/optimizer. One actual cached
+Core144cycles/reset/recovery/escaped-output/close;146captured starts/14,162commands/
+146fills/18,688scored bars,1offaccount work unavailable. All finance/dtype/bit
+parity except two independently checked owner counters. RSS64--144range/slope0,
+FD5/thread1/children0/cache0after close. Request-refcount series NOT_CAPTURED,
+still required, not inferred from stable RSS. Host152PIDs/73,970pins/scratch0;
+all source/output/artifacts/FAILs/env/data retained;429dedup not repeated.
+Only bounded static capture/resource bands qualify. Otherreactive/process/
+financial/package/checkpoint/sink/fullWFO/scoring/strictperformance/clonepolicy/
+16.8remain OPEN;no scope reduction or CI/release.
+
 **Latest reusable-runner native qualification, 18 November 2026 UTC:**
 [report](EXECUTION_RUNNER_NATIVE_QUALIFICATION_REPORT.md),
 [index](execution_runner_native_qualification_result.json).876current pure/

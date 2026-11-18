@@ -1,5 +1,15 @@
 # Build And Test Cleanup
 
+Latest Q121-16.7 [static public owner](upgrades/q121-16/STATIC_PUBLIC_OWNER_REPORT.md):
+718pure/architecture/147financialcalls/144same-Corecycles/fullcold PASS in bounded
+scope;4expected consumer faults,2closed preflights,0retry/build/optimizer.
+Host152PIDs/73,970pins/twoexact source-plan transitions;4inactivefiles/1internal
+symlink removed without following,scratch0/free+5,656,576B/final5,561,393,152B/
+5,866,853inodes,HWM77,619,200B/retained11,767,808Bbeforepublication/96MiB.
+All source/rawoutput/work/errors/artifacts/FAILs/data/alphas/env/offlinecache
+kept;no repeated429groupdedup. Fresh native staging required next use.
+Request-refcounts NOT_CAPTURED;otherowners/fullWFO/performance/16.8OPEN,noCI/release.
+
 Latest Q121-16.7 [reusable-runner native qualification](upgrades/q121-16/EXECUTION_RUNNER_NATIVE_QUALIFICATION_REPORT.md):
 876current pure/format/architecture,118FFI units/11runner tests/exact12f85765wheel
 metadata PASS;66execution tests dependency-reuse only,0externalfinance/optimizer.

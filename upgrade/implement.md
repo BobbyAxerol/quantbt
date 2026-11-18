@@ -50160,6 +50160,35 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Static public-owner result /2026-11-18UTC:**
+[report](../docs/upgrades/q121-16/STATIC_PUBLIC_OWNER_REPORT.md),
+[index](../docs/upgrades/q121-16/static_public_owner_result.json).
+718current pure/architecture/exact12f85765wheel staging/startup/147financial
+calls/fullcold PASS;143normal results/four expected post-native diagnostic
+errors,2closed-Core preflights separate,0financialretry/build/optimizer. Same
+cachedCore144cycles,real reset scopes,escaped output/close/fresh recovery;
+146actual captured starts/14,162commands/146fills/18,688scored bars,one offaccount
+unmeasured. Full money/dtype/bit equality except two checked owner counters;
+RSS64--144range/slope0,FD5/thread1/children0/cache0afterclose. Request-refcount
+series NOT_CAPTURED,required observation remainsOPEN,no fake zero/no-leak claim.
+Host152PIDs/73,970pins/scratch0,all source/output/errors/artifacts/FAILs/env/data
+kept;historical429dedup not repeated. OtherPython/numeric/process/financial/
+package/checkpoint/sink/fullWFO/scoring/strictperformance/clonepolicy/16.8 remain
+mandatory. No complete RC05/RC12/phasePASS,scope reduction,CI or release.
+
+**Static public-owner capture/lifetime admission /2026-11-18UTC:**
+[registered tranche](../docs/upgrades/q121-16/STATIC_PUBLIC_OWNER_ADMISSION.md)
+connects existing RustFullRunner to common opt-in capture, preserving default
+delegate/diagnostics and exact current12f85765native wheel. Pure/default/negative/
+architecture/source/RECORD gates before2fresh pilots, then measured admission for
+144persistent-wrapper/Core calls,4post-native diagnostic faults,realreset scopes,
+escapedoutput/close and1independent post-release account;147financial calls max,
+2closed preflights separate. Tiny128bar/97command/1fill residual-position fixture,
+not economics study; no Rustbuild/optimizer rerun. Source600s/runtime2GiB,
+retained96MiB/scratch64MiB/5GiB+160MiBforecast,09:15UTCstop. OtherPython/numeric/
+process/financial/checkpoint/sink/fullWFO/measurement/16.8owners remain mandatory;
+neither this admission nor Core-only units substitutes for their lifetime proofs.
+
 **Reusable runner native result / 2026-11-18 UTC:**
 [report](../docs/upgrades/q121-16/EXECUTION_RUNNER_NATIVE_QUALIFICATION_REPORT.md),
 [index](../docs/upgrades/q121-16/execution_runner_native_qualification_result.json).
