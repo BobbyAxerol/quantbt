@@ -173,7 +173,8 @@ class CaptureSnapshot:
 
 class _Capture:
     def __init__(self, run_id: str, producer_revision: str, maximum_records: int, native_work_binding=None,
-                 lineage=False, legacy=False, numba_units=False, numba_portfolio=False, reactive=False):
+                 lineage=False, legacy=False, numba_units=False, numba_portfolio=False, reactive=False,
+                 reactive_scoring=False):
         self._run_id, self._revision = run_id, producer_revision
         self._maximum_records = maximum_records
         self._pid, self._thread = os.getpid(), threading.current_thread()
@@ -187,6 +188,7 @@ class _Capture:
         self._numba_units = None
         self._numba_portfolio = None
         self._reactive_work = None
+        self._reactive_scoring = reactive_scoring
         if lineage:
             from .work_lineage import WorkLineageCollector
             self._lineage = WorkLineageCollector(self)
@@ -333,6 +335,11 @@ class _Capture:
         self._check()
         return None if self._reactive_work is None else self._reactive_work.snapshot()
 
+    def reactive_scoring_snapshot(self):
+        """Detached native reducer custody; not the Python metrics or six-counter ledger."""
+        self._check()
+        return None if self._reactive_work is None else self._reactive_work.scoring_snapshot()
+
 
 class _Span:
     def __init__(self, capture: _Capture, index: int):
@@ -411,7 +418,7 @@ def detach_inherited_capture_after_fork() -> bool:
 @contextmanager
 def capture_actual_work(*, run_id: str, producer_revision: str,
                         maximum_records: int = 100_000, native_work_binding=None, lineage=False, legacy=False,
-                        numba_units=False, numba_portfolio=False, reactive=False):
+                        numba_units=False, numba_portfolio=False, reactive=False, reactive_scoring=False):
     """Owner-local source scope; overflow raises before delegation, never truncates."""
     if current_capture() is not None:
         raise RuntimeError("nested actual-work captures are forbidden")
@@ -428,8 +435,10 @@ def capture_actual_work(*, run_id: str, producer_revision: str,
         raise TypeError("numba_portfolio requires an explicit boolean and enabled lineage")
     if type(reactive) is not bool or reactive and not lineage:
         raise TypeError("reactive requires an explicit boolean and enabled lineage")
+    if type(reactive_scoring) is not bool or reactive_scoring and not reactive:
+        raise TypeError("reactive_scoring requires an explicit boolean and enabled reactive capture")
     capture = _Capture(run_id, producer_revision, maximum_records, native_work_binding, lineage, legacy,
-                       numba_units, numba_portfolio, reactive)
+                       numba_units, numba_portfolio, reactive, reactive_scoring)
     token = _ACTIVE.set(capture)
     parent_token = _PARENT.set(None)
     original = None

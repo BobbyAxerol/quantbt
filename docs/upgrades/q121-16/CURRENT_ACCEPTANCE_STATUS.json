@@ -5,6 +5,26 @@
   "completion_current": {
     "phase": "Q121-16.7",
     "current_source_native_status": "SCOPED_EVENT_AND_NAMED_INTRABAR_SOURCE_PASS_COMPILED_NATIVE_AND_OTHER_GATES_OPEN",
+    "reactive_reducer_transport_source": {
+      "as_of": "2026-11-18",
+      "report": "docs/upgrades/q121-16/REACTIVE_REDUCER_TRANSPORT_SOURCE_REPORT.md",
+      "index": "docs/upgrades/q121-16/reactive_reducer_transport_source_result.json",
+      "status": "SOURCE_CUSTODY_PASS_NATIVE_AND_PUBLIC_RUNTIME_NOT_RUN",
+      "source_baseline": "5b57cc0",
+      "new_source_cases_pass": 303,
+      "focused_regressions_pass": 226,
+      "architecture": "PASS",
+      "native_getter_witnesses_authored_not_run": 19,
+      "avoidable_duplicate_source_executions_retained": 275,
+      "default_physical_v1_preserved": true,
+      "new_native_wheel_qualified": false,
+      "real_process_or_account_executions": 0,
+      "optimizer_calls": 0,
+      "builds": 0,
+      "six_counter_complete": false,
+      "whole_phase_qualified": false,
+      "ci_release": false
+    },
     "reactive_reducer_receipt_source": {
       "as_of": "2026-11-18",
       "report": "docs/upgrades/q121-16/REACTIVE_REDUCER_RECEIPT_SOURCE_REPORT.md",

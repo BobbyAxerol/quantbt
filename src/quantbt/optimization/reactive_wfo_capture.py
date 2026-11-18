@@ -194,6 +194,7 @@ class ReactiveCollector:
             raise TypeError("reactive source capture requires enabled lineage")
         self._capture = weakref.ref(capture)
         self.records, self._handles, self._open = [], {}, True
+        self.scoring_records = [] if getattr(capture, "_reactive_scoring", False) else None
         self._epochs = {}
 
     def check(self, *, live=True):
@@ -226,6 +227,10 @@ class ReactiveCollector:
         row = ReactiveRecord(len(self.records) + 1, active_task_ids(), parent,
                              binding, route, labels, capture._pid)
         self.records.append(row)
+        if self.scoring_records is not None:
+            from .reactive_scoring_capture import new_record
+
+            self.scoring_records.append(new_record(row))
         handle = ReactiveHandle(self, row.invocation - 1)
         self._handles[row.invocation] = handle
         return handle
@@ -242,9 +247,22 @@ class ReactiveCollector:
         if any(handle._running for handle in self._handles.values()):
             raise RuntimeError("cannot close a live reactive delegate")
         self.records[:] = [replace(row, closed=True) for row in self.records]
+        if self.scoring_records is not None:
+            self.scoring_records[:] = [replace(row, closed=True) for row in self.scoring_records]
         self._open = False
         self._handles.clear()
         self._epochs.clear()
+
+    def scoring_snapshot(self):
+        capture = self.check(live=False)
+        if self.scoring_records is None:
+            return None
+        if any(handle._running for handle in self._handles.values()):
+            raise RuntimeError("live reducer source observations are not exposed")
+        from .reactive_scoring_capture import ReducerSourceSnapshot
+
+        return ReducerSourceSnapshot(capture._run_id, capture._revision,
+                                     tuple(self.scoring_records), not self._open)
 
     def _claim_process(self, value):
         session, generation = value["session_id"], value["generation"]
@@ -276,10 +294,14 @@ class ReactiveHandle:
             raise RuntimeError("another reactive delegate/harvest is live")
         return row
 
-    def run(self, delegate_zero_arg, *, snapshot, transport=None):
+    def run(self, delegate_zero_arg, *, snapshot, transport=None,
+            scoring_snapshot=None, scoring_transport=None):
         row = self._row()
         if not callable(delegate_zero_arg) or not callable(snapshot) or transport is not None and not callable(transport):
             raise TypeError("original zero-argument delegate and snapshot/transport callables required")
+        if self.collector.scoring_records is not None and (not callable(scoring_snapshot)
+                or scoring_transport is not None and not callable(scoring_transport)):
+            raise TypeError("requested reducer source requires its getter before delegation")
         self._used, self._running = True, True
         self.collector.records[self.index] = replace(row, dispatches=1, outcome="PARTIAL")
         original = None
@@ -290,12 +312,27 @@ class ReactiveHandle:
             raise
         finally:
             try:
-                _finalize(lambda: self._harvest(snapshot, transport, original), original)
+                _finalize(lambda: self._harvest(snapshot, transport, original,
+                    scoring_snapshot, scoring_transport), original)
             finally:
                 self._running = False
                 self.collector._handles.pop(row.invocation, None)
 
-    def _harvest(self, snapshot, transport, original):
+    def _harvest(self, snapshot, transport, original, scoring_snapshot, scoring_transport):
+        failure = None
+        try:
+            self._harvest_physical(snapshot, transport, original)
+        except BaseException as error:
+            failure = error
+            raise
+        finally:
+            if self.collector.scoring_records is not None:
+                from .reactive_scoring_capture import harvest
+
+                prior = original if original is not None else failure
+                _finalize(lambda: harvest(self, scoring_snapshot, scoring_transport, original), prior)
+
+    def _harvest_physical(self, snapshot, transport, original):
         row = self.collector.records[self.index]
         changes = dict(outcome="COMPLETE" if original is None else
                        "FAILED" if isinstance(original, Exception) else "CANCELLED",
@@ -389,19 +426,19 @@ class ReactiveHandle:
         changes["capture_status"] = "CAPTURED"
 
     @staticmethod
-    def _transport(custody, value):
+    def _transport(custody, value, *, key="physical_work"):
         _need(type(custody) is dict and {"response", "validation_error_type"} <= set(custody)
               <= {"response", "validation_error_type", "producer_capture_error_type"}, "exact transport custody required")
         _error_name(custody["validation_error_type"])
         _error_name(custody.get("producer_capture_error_type"))
         response = custody["response"]
-        _need(type(response) is dict and set(response) == {"request_id", "generation", "kind", "physical_work"},
+        _need(type(response) is dict and set(response) == {"request_id", "generation", "kind", key},
               "exact detached transport response required")
         _need(type(response["kind"]) is str and response["kind"] in {"score", "error"}, "transport response kind")
         for name in ("request_id", "generation"):
             _need(type(response[name]) is int and response[name] > 0, "positive transport identity required")
         if value is not None:
-            _need(response["physical_work"] == value, "snapshot/raw transport disagreement")
+            _need(response[key] == value, "snapshot/raw transport disagreement")
             _need(type(value) is dict and all(response[name] == value.get(name)
                   for name in ("request_id", "generation")), "snapshot/transport epoch disagreement")
         _need(custody["validation_error_type"] is None and custody.get("producer_capture_error_type") is None,

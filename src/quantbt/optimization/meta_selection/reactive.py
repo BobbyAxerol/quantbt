@@ -42,7 +42,14 @@ class ReactiveMetricBoundary:
         if self._executor is not None:
             self._executor.cancel_active()
 
-    def execute(self, marker, *, include_observation=True, observer_seed=None, physical_work=None):
+    def execute(self, marker, *, include_observation=True, observer_seed=None, physical_work=None,
+                scoring_work=False):
+        if type(scoring_work) is not bool:
+            raise TypeError("scoring_work requires an exact boolean")
+        if scoring_work:
+            from ...backends.reactive_process_scoring import check_scoring_request
+
+            check_scoring_request(scoring_work, physical_work)
         capture = current_capture()
         if physical_work is None and capture is not None and capture._reactive_work is not None:
             from ...backends.reactive_wfo_work import metric_call
@@ -50,14 +57,21 @@ class ReactiveMetricBoundary:
             return metric_call(self, marker, include_observation=include_observation,
                 observer_seed=observer_seed)
         return self._execute(marker, include_observation=include_observation,
-            observer_seed=observer_seed, physical_work=physical_work)
+            observer_seed=observer_seed, physical_work=physical_work,
+            **({"scoring_work": True} if scoring_work else {}))
 
-    def _execute(self, marker, *, include_observation=True, observer_seed=None, physical_work=None):
+    def _execute(self, marker, *, include_observation=True, observer_seed=None, physical_work=None,
+                 scoring_work=False):
         owner, task = self.runtime, marker.task
         owner._check_canceled()
         executor = self.executor()
         binding = executor.binding(marker, observer_seed=observer_seed)
         work_options = {} if physical_work is None else {"physical_work": physical_work}
+        if scoring_work:
+            from ...backends.reactive_process_scoring import check_scoring_request
+
+            check_scoring_request(scoring_work, physical_work)
+            work_options["scoring_work"] = True
         if owner.runtime_config.worker_mode == "process":
             from ...backends.reactive_wfo_workers import ReactiveWfoWorkerError
             from .common import MetaRecordError

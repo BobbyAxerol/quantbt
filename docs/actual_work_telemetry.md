@@ -92,11 +92,24 @@ capture, a new cancellation API or permission to reset carried accounts.
 
 ## Reactive Source Capture
 
+The [reducer transport source qualification](upgrades/q121-16/REACTIVE_REDUCER_TRANSPORT_SOURCE_REPORT.md)
+adds separate opt-in `ReactiveWorkCaptureV1(binding, scoring=True)` and
+`capture_actual_work(..., lineage=True, reactive=True, reactive_scoring=True)`.
+Read `capture.reactive_scoring_snapshot()` separately from the unchanged
+physical V1 view. The required native marker is
+`REACTIVE_REDUCER_WORK_SCHEMA_V1 == "quantbt.reactive.reducer_work.v1"`.
+Missing capability rejects before capture mutation. Source/cold tests pass;
+new native getter compilation/execution, exact-wheel/process/public-WFO and
+installed qualification remain required before treating this as certified
+end-to-end telemetry. Invalid prefixes and disabled cold metrics stay explicit;
+`scored_bars` remains null and `six_counter_complete` remains false.
+
 The [internal reducer receipt increment](upgrades/q121-16/REACTIVE_REDUCER_RECEIPT_SOURCE_REPORT.md)
 now counts actual mark reductions and accepted bar/daily samples at the native
 scorer. Twelve standalone compiled units and native test type-check qualify
 that source increment, not an installed consumer. Versioned external getter/
-schema/process transport and scoring-calendar mapping are still required;
+schema/process transport now have source implementation above; their native/
+public qualification and scoring-calendar mapping are still required;
 V1 payloads and `scored_bars=None` remain unchanged. In particular, native
 objective reduction does not measure subsequent Python original-result metrics.
 

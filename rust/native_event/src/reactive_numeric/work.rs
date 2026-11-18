@@ -7,6 +7,8 @@ use quantbt_engine::session::InteractiveWorkSnapshotV1;
 use std::sync::{Arc, Mutex, MutexGuard};
 
 pub(super) const SCHEMA: &str = "quantbt.reactive.physical_work.v1";
+pub(super) const REDUCER_SCHEMA: &str = "quantbt.reactive.reducer_work.v1";
+const MAX_SCORING_PARTICIPANTS: usize = 64;
 
 #[derive(Clone)]
 pub(super) struct ReactiveWorkV1(Arc<Mutex<WorkState>>);
@@ -36,6 +38,135 @@ fn add(value: &mut Option<u64>) {
 
 fn hex(value: &[u8; 32]) -> String {
     value.iter().map(|item| format!("{item:02x}")).collect()
+}
+
+fn validate_reason(reason: Option<&str>) -> PyResult<()> {
+    if reason.is_some_and(|value| {
+        value.is_empty()
+            || value.len() > 128
+            || !value.bytes().all(|byte| {
+                byte.is_ascii_uppercase() || byte.is_ascii_digit() || byte == b'_'
+            })
+    }) {
+        return Err(pyo3::exceptions::PyValueError::new_err(
+            "reactive reducer work requires bounded canonical ASCII reasons",
+        ));
+    }
+    Ok(())
+}
+
+impl WorkState {
+    fn scoring_status(&self) -> &'static str {
+        if self.invalid_reason.is_some()
+            || self.score_receipt.is_some_and(|value| value.invalid_reason.is_some())
+        {
+            return "INVALID";
+        }
+        if self.role == "SHARED_BATCH_CALLBACK_OWNER" {
+            return "NOT_APPLICABLE_CALLBACK_ONLY_OWNER";
+        }
+        if !self.scalar_metrics {
+            return "NOT_APPLICABLE_SCALAR_METRICS_DISABLED";
+        }
+        let Some(receipt) = self.score_receipt else {
+            return if self.observations_entered.is_none_or(|value| value != 0) {
+                "INVALID"
+            } else {
+                "NOT_OBSERVED"
+            };
+        };
+        if receipt.completed_marks > receipt.entered_marks {
+            return "INVALID";
+        }
+        if receipt.finalized {
+            let selected = match receipt.selected_population {
+                Some("bar_returns") => Some(receipt.bar_samples),
+                Some("daily_returns") => Some(receipt.daily_samples),
+                _ => None,
+            };
+            if receipt.finalization_attempts != 1
+                || receipt.entered_marks != receipt.completed_marks
+                || selected.is_none()
+                || receipt.selected_samples != selected
+            {
+                "INVALID"
+            } else {
+                "FINALIZED"
+            }
+        } else if receipt.finalization_attempts != 0
+            || receipt.selected_population.is_some()
+            || receipt.selected_samples.is_some()
+        {
+            "INVALID"
+        } else if receipt.entered_marks == 0 {
+            if receipt.bar_samples != 0 || receipt.daily_samples != 0 {
+                "INVALID"
+            } else {
+                "NOT_OBSERVED"
+            }
+        } else {
+            "PREFIX"
+        }
+    }
+
+    fn scoring_payload<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+        let valid_owner = match self.role {
+            "SINGLE_RUN" => self.candidate_index.is_none() && self.shared_callback_owner.is_none(),
+            "SHARED_BATCH_CALLBACK_OWNER" => {
+                self.candidate_index.is_none()
+                    && self.shared_callback_owner.is_none()
+                    && !self.scalar_metrics
+            }
+            "BATCH_PARTICIPANT" => {
+                self.candidate_index.is_some() && self.shared_callback_owner.is_some()
+            }
+            _ => false,
+        };
+        if !valid_owner || !matches!(self.status, "ACTIVE" | "COMPLETE" | "FAILED") {
+            return Err(pyo3::exceptions::PyValueError::new_err(
+                "reactive reducer work has an invalid owner role or status",
+            ));
+        }
+        validate_reason(self.invalid_reason)?;
+        if let Some(receipt) = self.score_receipt {
+            validate_reason(receipt.invalid_reason)?;
+            if !self.scalar_metrics
+                || !matches!(receipt.selected_population, None | Some("bar_returns" | "daily_returns"))
+            {
+                return Err(pyo3::exceptions::PyValueError::new_err(
+                    "reactive reducer work has an invalid scorer or population",
+                ));
+            }
+        }
+        let scoring_status = self.scoring_status();
+        let result = PyDict::new(py);
+        result.set_item("schema", REDUCER_SCHEMA)?;
+        result.set_item("request_fingerprint", hex(&self.fingerprint))?;
+        result.set_item("role", self.role)?;
+        result.set_item("status", self.status)?;
+        result.set_item("candidate_index", self.candidate_index)?;
+        result.set_item("shared_callback_owner", self.shared_callback_owner.as_ref().map(hex))?;
+        result.set_item("scoring_status", scoring_status)?;
+        result.set_item("owner_invalid_reason", self.invalid_reason)?;
+        if let Some(receipt) = self.score_receipt.filter(|_| scoring_status != "NOT_OBSERVED") {
+            let value = PyDict::new(py);
+            value.set_item("entered_marks", receipt.entered_marks)?;
+            value.set_item("completed_marks", receipt.completed_marks)?;
+            value.set_item("bar_samples", receipt.bar_samples)?;
+            value.set_item("daily_samples", receipt.daily_samples)?;
+            value.set_item("finalization_attempts", receipt.finalization_attempts)?;
+            value.set_item("finalized", receipt.finalized)?;
+            value.set_item("selected_population", receipt.selected_population)?;
+            value.set_item("selected_samples", receipt.selected_samples)?;
+            value.set_item("invalid_reason", receipt.invalid_reason)?;
+            result.set_item("receipt", value)?;
+        } else {
+            result.set_item("receipt", py.None())?;
+        }
+        result.set_item("scored_bars", py.None())?;
+        result.set_item("six_counter_complete", false)?;
+        Ok(result)
+    }
 }
 
 impl ReactiveWorkV1 {
@@ -183,6 +314,49 @@ impl ReactiveWorkV1 {
         self.lock().score_receipt
     }
 
+    pub(super) fn scoring_payload<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+        let state = self.lock().clone();
+        state.scoring_payload(py)
+    }
+
+    fn batch_scoring_payload<'a, 'py>(
+        &self,
+        py: Python<'py>,
+        participants: impl ExactSizeIterator<Item = Option<&'a Self>>,
+    ) -> PyResult<Bound<'py, PyDict>> {
+        let state = self.lock().clone();
+        if state.role != "SHARED_BATCH_CALLBACK_OWNER"
+            || participants.len() > MAX_SCORING_PARTICIPANTS
+        {
+            return Err(pyo3::exceptions::PyValueError::new_err(
+                "reactive reducer work requires a callback owner and at most 64 participants",
+            ));
+        }
+        // Fixed keys, uint64 counts and bounded unescaped reasons keep this
+        // new sidecar below 128 KiB; physical/financial packet limits are unchanged.
+        let result = state.scoring_payload(py)?;
+        let candidates = pyo3::types::PyList::empty(py);
+        for (index, participant) in participants.enumerate() {
+            let participant = participant.ok_or_else(|| {
+                pyo3::exceptions::PyValueError::new_err(
+                    "reactive reducer work is missing a declared participant owner",
+                )
+            })?;
+            let participant = participant.lock().clone();
+            if participant.role != "BATCH_PARTICIPANT"
+                || participant.candidate_index != Some(index)
+                || participant.shared_callback_owner != Some(state.fingerprint)
+            {
+                return Err(pyo3::exceptions::PyValueError::new_err(
+                    "reactive reducer work participant custody or order mismatch",
+                ));
+            }
+            candidates.append(participant.scoring_payload(py)?)?;
+        }
+        result.set_item("candidate_work", candidates)?;
+        Ok(result)
+    }
+
     pub(super) fn payload<'py>(
         &self,
         py: Python<'py>,
@@ -251,6 +425,13 @@ impl ReactiveWorkV1 {
 }
 
 impl super::ReactiveNumericRunnerCore {
+    pub(super) fn scoring_work_payload<'py>(
+        &self,
+        py: Python<'py>,
+    ) -> PyResult<Option<Bound<'py, PyDict>>> {
+        self.physical_work.as_ref().map(|work| work.scoring_payload(py)).transpose()
+    }
+
     pub(super) fn start_physical_work(&mut self, fingerprint: &str) -> PyResult<()> {
         let fingerprint = crate::session_physical_work::fingerprint(fingerprint)?;
         if self.started || self.poisoned || self.physical_work.is_some() {
@@ -296,6 +477,18 @@ impl super::ReactiveNumericRunnerCore {
 }
 
 impl super::ReactiveCandidateBatchRunnerCore {
+    pub(super) fn scoring_work_payload<'py>(
+        &self,
+        py: Python<'py>,
+    ) -> PyResult<Option<Bound<'py, PyDict>>> {
+        self.physical_work.as_ref().map(|work| {
+            work.batch_scoring_payload(
+                py,
+                self.candidates.iter().map(|candidate| candidate.core.physical_work.as_ref()),
+            )
+        }).transpose()
+    }
+
     pub(super) fn start_physical_work(
         &mut self,
         batch_fingerprint: &str,
@@ -381,6 +574,26 @@ impl super::ReactiveCandidateBatchRunnerCore {
 }
 
 impl super::ReactiveCandidateBatchRunOutputCore {
+    pub(super) fn scoring_work_payload<'py>(
+        &self,
+        py: Python<'py>,
+    ) -> PyResult<Option<Bound<'py, PyDict>>> {
+        let Some(work) = &self.physical_work else {
+            return Ok(None);
+        };
+        let participants = self.participant_work.as_ref().ok_or_else(|| {
+            pyo3::exceptions::PyValueError::new_err(
+                "reactive reducer work output is missing its participant roster",
+            )
+        })?;
+        if participants.len() != self.candidate_ids.len() {
+            return Err(pyo3::exceptions::PyValueError::new_err(
+                "reactive reducer work output participant roster length mismatch",
+            ));
+        }
+        work.batch_scoring_payload(py, participants.iter().map(Option::as_ref)).map(Some)
+    }
+
     pub(super) fn physical_work_payload<'py>(
         &self,
         py: Python<'py>,

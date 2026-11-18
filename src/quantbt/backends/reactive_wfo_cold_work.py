@@ -25,13 +25,13 @@ def run_cold_audit(runtime, task, params):
 
     capture = None
 
-    def delegate(binding):
+    def delegate(binding, *, scoring_work=False):
         nonlocal capture
         options = {}
         if binding is not None:
             from .reactive_work import ReactiveWorkCaptureV1
 
-            capture = ReactiveWorkCaptureV1(binding)
+            capture = ReactiveWorkCaptureV1(binding, **({"scoring": True} if scoring_work else {}))
             options["_metric_witness_control"] = _ColdWorkControl(capture)
         strategy = runtime._adapter.build_strategy(params=params, task=task)
         result = runtime._prepared_runner.run_window(
@@ -44,6 +44,9 @@ def run_cold_audit(runtime, task, params):
     def snapshot():
         return None if capture is None else capture.metadata()
 
+    def scoring_snapshot():
+        return None if capture is None else capture.scoring_metadata()
+
     return collect_dispatch(runtime, SimpleNamespace(task=task, params=params), 0,
         route="cold_oos", retention=runtime.endpoint.config.report_level,
-        role="selected_replay", delegate=delegate, snapshot=snapshot)
+        role="selected_replay", delegate=delegate, snapshot=snapshot, scoring_snapshot=scoring_snapshot)

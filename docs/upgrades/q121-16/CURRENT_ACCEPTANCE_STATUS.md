@@ -21,6 +21,18 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Reducer getter/capture/process source,18November2026UTC:**
+[report](REACTIVE_REDUCER_TRANSPORT_SOURCE_REPORT.md),
+[index](reactive_reducer_transport_source_result.json).303new unique source
+cases+226focused regressions/architecturePASS. Four native getters/marker
+authored,strict immutable codec/capture,process custody and separate WFO source
+opt-in implemented. Defaults/physicalV1preserved;default helper import regression
+fixed. AllFAILs/avoidable275duplicate source executions retained,not extra cases.
+No native/account/fork/optimizer/build/fit/network.19native integration/getter
+witnesses authoredNOT_RUN;exact wheel/public/process/installed,Python original
+metric owner,scored-bar mapping and whole ledger remain OPEN. No P0--P3clock
+implementation,phase completion,performance or release claim.
+
 **Internal reducer receipt,18November2026UTC:**
 [report](REACTIVE_REDUCER_RECEIPT_SOURCE_REPORT.md),
 [index](reactive_reducer_receipt_source_result.json).12compiled standalone units/

@@ -19,6 +19,12 @@ class OriginalReactiveWitnessExecutor:
 
     physical_work_schema = SCHEMA
 
+    @property
+    def scoring_work_schema(self):
+        from ..reactive_reducer_work import SCHEMA as scoring_schema
+
+        return scoring_schema
+
     def __init__(self, *, adapter, prepared_runner, data, trading_days, max_wall_time_ms=None,
                  witness=None):
         self.adapter = adapter
@@ -54,18 +60,25 @@ class OriginalReactiveWitnessExecutor:
         if self.active_runner is not None:
             self.active_runner.request_cancel()
 
-    def execute(self, marker, *, observer_seed=None, physical_work=None):
+    def execute(self, marker, *, observer_seed=None, physical_work=None, scoring_work=False):
         from ...endpoint import _attach_endpoint_run_config
         from ...backends.reactive_wfo_workers import _score_row_from_scalar_payload
 
         if self.closed:
             raise RuntimeError("original reactive witness executor is closed")
+        if type(scoring_work) is not bool:
+            raise TypeError("scoring_work requires an exact boolean")
+        if scoring_work:
+            from ...backends.reactive_process_scoring import check_scoring_request
+
+            check_scoring_request(scoring_work, physical_work)
         self._physical_work_capture = None
         if physical_work is not None:
             from ...backends.reactive_process_work import scalar_work_binding
             from ...backends.reactive_work import ReactiveWorkCaptureV1
 
-            self._physical_work_capture = ReactiveWorkCaptureV1(scalar_work_binding(physical_work))
+            self._physical_work_capture = ReactiveWorkCaptureV1(scalar_work_binding(physical_work),
+                **({"scoring": True} if scoring_work else {}))
         task = marker.task
         binding = self.binding(marker, observer_seed=observer_seed)
         rng = isolated_observer_rng(observer_seed) if observer_seed is not None else nullcontext()
@@ -97,6 +110,10 @@ class OriginalReactiveWitnessExecutor:
     def physical_work_snapshot(self):
         capture = self._physical_work_capture
         return None if capture is None else capture.metadata()
+
+    def scoring_work_snapshot(self):
+        capture = self._physical_work_capture
+        return None if capture is None else capture.scoring_metadata()
 
     def close(self):
         if self.closed:

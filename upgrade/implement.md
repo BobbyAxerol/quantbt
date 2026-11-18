@@ -49963,6 +49963,41 @@ No native/account/build/16.7/CI/release; whole16.6stillopen. Any gate-scope
 change must be prospective and owner-approved, never a readiness-flag rewrite.
 
 <a id="q121-16-7"></a>
+**Reducer getter/capture/process source admission / 2026-11-18 UTC:**
+Current source result:[report](../docs/upgrades/q121-16/REACTIVE_REDUCER_TRANSPORT_SOURCE_REPORT.md),
+[index](../docs/upgrades/q121-16/reactive_reducer_transport_source_result.json).
+303new unique source cases+226focused regressions/architecturePASS;four native
+getters/string marker authored,strict immutable codec/capture,versioned process
+sidecar and separate whole-WFO source opt-in. Existing physicalV1/default
+payloads/probes/identities preserved;explicit new identityV2only when requested.
+Cross-check native/physical status,scorer availability and valid observation
+counts;retain both sidecars and original errors,no replay or invented totals.
+AllFAILs/preimages/costs retained,including275avoidable duplicate source PASS
+executions from wrong deselection IDs,not275new cases. Default helper import
+regression fixed;affected source nodes requalified.19native getter/integration
+witnesses authoredNOT_RUN,no native/fork/account/optimizer/fit/build/network.
+Exact native/runtime/process/WFO/installed and complete scoring/whole-ledger
+proof remain OPEN;P0--P3financial/default implementation still awaits approval.
+Host cleanup/custody and full source ledger indexed in report;no phase/releasePASS.
+
+[Frozen protocol](../docs/upgrades/q121-16/REACTIVE_REDUCER_TRANSPORT_CONTRACT.md),
+[admission](../docs/upgrades/q121-16/REACTIVE_REDUCER_TRANSPORT_ADMISSION.md),
+baseline5b57cc0. Extend existing owner/output getters and explicit scoring capture,
+strict detached codec and separately versioned scalar process sidecar;V1/default
+payloads unchanged. Require new marker/class/getter before mutation;no finish
+during harvest,no account replay and no marks-to-scored-bars conversion. Parent
+owns process/WFO integration;two disjoint source workers own Rust and codec/
+capture. No tests/build/native/finance while writers are active;seal before
+sequential pure/negative/architecture. Three prior integration witnesses and
+newgetter/custody/native wheel proofs require source-bound native admission
+after gates,not automatic launch. Fresh3h/1200source commandseconds,one test
+worker/thread/RSS512MiB,retained64MiB/scratch64MiB/publication8MiB,reserve5GiB
+plus136MiBforecast,RAM>=512MiB;all preimages/FAILs and host custody/cleanup.
+Newsidecar cap128KiB,max64participants;scalarprocess64KiB and financial/public/
+native caps unchanged. No optimizer/privatealpha/network/CI/release. WholeWFO
+opt-in is not advertised before all routes qualify;fullsixcounter/16.7/16.8,
+Python original-result scoring authority and P0--P3remain OPEN.
+
 **Reducer-owned scoring receipt source admission / 2026-11-18 UTC:**
 [Contract](../docs/upgrades/q121-16/REACTIVE_REDUCER_RECEIPT_SOURCE_ADMISSION.md),
 [current report](../docs/upgrades/q121-16/REACTIVE_REDUCER_RECEIPT_SOURCE_REPORT.md),

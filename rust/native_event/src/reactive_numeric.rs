@@ -9,6 +9,7 @@
 mod work;
 use work::ReactiveWorkV1;
 pub(crate) const REACTIVE_PHYSICAL_WORK_SCHEMA_V1: &str = work::SCHEMA;
+pub(crate) const REACTIVE_REDUCER_WORK_SCHEMA_V1: &str = work::REDUCER_SCHEMA;
 
 use std::collections::{BTreeMap, HashSet};
 use std::sync::Arc;
@@ -1816,6 +1817,11 @@ impl ReactiveNumericRunOutputCore {
             .map(|work| work.payload(py, None))
             .transpose()
     }
+
+    fn scoring_work_snapshot<'py>(&self, py: Python<'py>) -> PyResult<Option<Bound<'py, PyDict>>> {
+        self.physical_work.as_ref().map(|work| work.scoring_payload(py)).transpose()
+    }
+
     #[getter]
     fn consumed(&self) -> bool {
         self.data.is_none()
@@ -4264,6 +4270,11 @@ impl ReactiveNumericRunnerCore {
     fn physical_work_snapshot<'py>(&self, py: Python<'py>) -> PyResult<Option<Bound<'py, PyDict>>> {
         self.physical_work_payload(py)
     }
+
+    fn scoring_work_snapshot<'py>(&self, py: Python<'py>) -> PyResult<Option<Bound<'py, PyDict>>> {
+        self.scoring_work_payload(py)
+    }
+
     #[classmethod]
     #[allow(clippy::too_many_arguments)]
     #[pyo3(signature = (
@@ -4692,6 +4703,11 @@ impl ReactiveCandidateBatchRunOutputCore {
     fn physical_work_snapshot<'py>(&self, py: Python<'py>) -> PyResult<Option<Bound<'py, PyDict>>> {
         self.physical_work_payload(py)
     }
+
+    fn scoring_work_snapshot<'py>(&self, py: Python<'py>) -> PyResult<Option<Bound<'py, PyDict>>> {
+        self.scoring_work_payload(py)
+    }
+
     #[getter]
     fn consumed(&self) -> bool {
         self.data.is_none()
@@ -5197,6 +5213,11 @@ impl ReactiveCandidateBatchRunnerCore {
     fn physical_work_snapshot<'py>(&self, py: Python<'py>) -> PyResult<Option<Bound<'py, PyDict>>> {
         self.physical_work_payload(py)
     }
+
+    fn scoring_work_snapshot<'py>(&self, py: Python<'py>) -> PyResult<Option<Bound<'py, PyDict>>> {
+        self.scoring_work_payload(py)
+    }
+
     #[classmethod]
     #[allow(clippy::too_many_arguments)]
     #[pyo3(signature = (

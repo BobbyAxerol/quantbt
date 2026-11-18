@@ -17,13 +17,18 @@ class ReactiveWorkCaptureV1:
     derivation of the caller's request hash or a whole-study lineage collector.
     """
 
-    def __init__(self, binding: ReactiveWorkBindingV1):
+    def __init__(self, binding: ReactiveWorkBindingV1, *, scoring=False):
         if type(binding) is not ReactiveWorkBindingV1:
             raise TypeError("typed reactive work binding required")
+        if type(scoring) is not bool:
+            raise TypeError("scoring must be an exact bool")
         self.binding = binding
+        self._scoring = scoring
         self._owner = (os.getpid(), threading.get_ident())
         self._used = False
         self._snapshot = None
+        self._scoring_snapshot = None
+        self._scoring_capture_error_type = None
         self.output_owner = None
         self.execution_crossings = 0
         self.execution_outcome = "NOT_DISPATCHED"
@@ -39,6 +44,21 @@ class ReactiveWorkCaptureV1:
     def snapshot(self):
         self._check()
         return self._snapshot
+
+    def scoring_snapshot(self):
+        self._check()
+        return self._scoring_snapshot
+
+    def scoring_metadata(self):
+        self._check()
+        if not self._scoring:
+            return None
+        from ..optimization.reactive_reducer_work import PYTHON_CAPTURE_SCHEMA, validate_scoring_capture
+
+        return validate_scoring_capture(dict(schema=PYTHON_CAPTURE_SCHEMA, binding=self.binding.to_payload(),
+            producer_pid=self._owner[0], required=True, capture_error_type=self._scoring_capture_error_type,
+            native_work=None if self._scoring_snapshot is None else self._scoring_snapshot.as_dict(),
+            caller_lineage_qualified=False, six_counter_complete=False), self.binding, producer_pid=self._owner[0])
 
     def metadata(self):
         self._check()
@@ -75,6 +95,21 @@ class ReactiveWorkCaptureV1:
         for name in (method, "begin_physical_work_capture", "physical_work_snapshot"):
             if not callable(getattr(core, name, None)):
                 raise TypeError("native reactive work method unavailable: " + name)
+        if self._scoring:
+            try:
+                from ..optimization.reactive_reducer_work import SCHEMA as REDUCER_SCHEMA
+
+                marker = getattr(module, "REACTIVE_REDUCER_WORK_SCHEMA_V1", None)
+                if type(marker) is not str or marker != REDUCER_SCHEMA:
+                    raise ValueError("native reactive reducer-work capability unavailable or unsupported")
+                for cls in (expected, self._output_type):
+                    if not callable(getattr(cls, "scoring_work_snapshot", None)):
+                        raise TypeError("exact native reactive scoring_work_snapshot getter required")
+                if not callable(getattr(core, "scoring_work_snapshot", None)):
+                    raise TypeError("native reactive owner scoring_work_snapshot getter required")
+            except BaseException as error:
+                self._scoring_capture_error_type = _exception_type(error)
+                raise
         if batch:
             core.begin_physical_work_capture(self.binding.batch_fingerprint, list(self.binding.request_fingerprints))
         else:
@@ -95,6 +130,46 @@ class ReactiveWorkCaptureV1:
             if output != snapshot:
                 raise ValueError("reactive output and original work owner disagree")
 
+    def _read_scoring(self, owner):
+        from ..optimization.reactive_reducer_work import ReactiveReducerWorkSnapshotV1, validate_reducer_physical_join
+
+        snapshot = ReactiveReducerWorkSnapshotV1.parse(owner._core.scoring_work_snapshot(), self.binding)
+        self._scoring_snapshot = snapshot
+        value = snapshot.as_dict()
+        rows = [value, *value.get("candidate_work", [])]
+        if any(row["status"] == "ACTIVE" for row in rows):
+            raise ValueError("terminated invocation retained ACTIVE reducer work")
+        if self.execution_outcome == "COMPLETE":
+            if any(row["status"] != "COMPLETE" for row in rows):
+                raise ValueError("returned invocation has non-complete reducer work status")
+            if type(self.output_owner) is not self._output_type:
+                raise TypeError("exact reactive native output owner required")
+            output = ReactiveReducerWorkSnapshotV1.parse(self.output_owner.scoring_work_snapshot(), self.binding)
+            if output != snapshot:
+                raise ValueError("reactive output and original reducer work owner disagree")
+            if any(row["scoring_status"] == "INVALID" for row in rows):
+                raise ValueError("returned invocation requires valid work and a valid finalized reducer receipt")
+        if self._snapshot is not None:
+            validate_reducer_physical_join(value, self._snapshot.as_dict(),
+                                          returned=self.execution_outcome == "COMPLETE")
+
+    def _read_required(self, owner):
+        failure = None
+        try:
+            self._read(owner)
+        except BaseException as error:
+            failure = error
+            self.capture_error_type = _exception_type(error)
+            raise
+        finally:
+            def read():
+                try:
+                    self._read_scoring(owner)
+                except BaseException as error:
+                    self._scoring_capture_error_type = _exception_type(error)
+                    raise
+            _finalize(read, failure)
+
     def consume(self, owner, method, *args):
         self._prepare(owner, method)
         failure = None
@@ -111,9 +186,13 @@ class ReactiveWorkCaptureV1:
             finally:
                 def read():
                     try:
-                        self._read(owner)
+                        if self._scoring:
+                            self._read_required(owner)
+                        else:
+                            self._read(owner)
                     except BaseException as error:
-                        self.capture_error_type = _exception_type(error)
+                        if not self._scoring:
+                            self.capture_error_type = _exception_type(error)
                         raise
                 _finalize(read, failure)
             try:
