@@ -5,6 +5,47 @@
   "completion_current": {
     "phase": "Q121-16.7",
     "current_source_native_status": "PASS_PROCESS_SCALAR_POOL_LIFETIME_OTHER_OWNERS_OPEN",
+    "carry_current_closeout_reconciliation": {
+      "as_of": "2026-11-18",
+      "report": "docs/upgrades/q121-16/CARRY_CURRENT_CLOSEOUT_RECONCILIATION_REPORT.md",
+      "index": "docs/upgrades/q121-16/carry_current_closeout_reconciliation_result.json",
+      "status": "PASS_COLD_RECONCILIATION_NOT_WHOLE_CARRY",
+      "adopted_origins": 28,
+      "adopted_terminal_attempts": 3584,
+      "adopted_complete": 2068,
+      "adopted_pruned": 1516,
+      "abandoned_terminal_attempts": 112,
+      "unknown_intents": 1,
+      "all_terminal_attempts": 3696,
+      "all_intents": 3697,
+      "current_source_private_tests": 41,
+      "unchanged_ledger_tests_reused": 53,
+      "cleanup_successor_tests": 7,
+      "unique_witnesses": 101,
+      "source_entries": 2893,
+      "unchanged_source_entries": 2855,
+      "changed_source_entries": 38,
+      "source_dispositions": {"conditional": 25, "unresolved": 10, "test_source_only": 3},
+      "new_financial_calls": 0,
+      "new_optimizer_attempts": 0,
+      "new_learner_fits": 0,
+      "new_builds": 0,
+      "original_public_wfo_return": false,
+      "old_global_python_work": "UNCERTIFIED_RETAINED",
+      "current_native_financial_equivalence_qualified": false,
+      "historical_429group_dedup_repeated": false,
+      "whole_phase_qualified": false,
+      "ci_release": false
+    },
+    "mode1_legacy_completion_authority_review": {
+      "report": "docs/upgrades/q121-16/MODE1_LEGACY_COMPLETION_AUTHORITY_REVIEW.md",
+      "inspected_prefixes": 2,
+      "source_derived_successful_initializations_per_inspected_prefix": 61,
+      "native_start_telemetry": false,
+      "whole_scoring_progress_qualified": false,
+      "strict_mode1_overall": "INCONCLUSIVE",
+      "new_benchmark_or_account_calls": 0
+    },
     "process_public_lifetime_qualification": {
       "as_of": "2026-11-18",
       "report": "docs/upgrades/q121-16/PROCESS_PUBLIC_LIFETIME_REPORT.md",
@@ -1958,13 +1999,17 @@
       "id": "R05",
       "owner": "Q121-16.7",
       "kind": "SUPPORTED_LATENCY_REGRESSION_FINDING",
-      "status": "KEEP_GATE_PREPARE_REMEDIATION"
+      "status": "CURRENT_MATCHED_LATENCY_SUBGATE_PASS_OVERALL_INCONCLUSIVE_WHOLE_WORK_MISSING",
+      "evidence": "docs/upgrades/q121-16/MODE1_CURRENT_MATCHED_REPORT.md",
+      "additional_authority_review": "docs/upgrades/q121-16/MODE1_LEGACY_COMPLETION_AUTHORITY_REVIEW.md"
     },
     {
       "id": "R06",
       "owner": "Q121-16.7",
       "kind": "FRESH_CARRY_STUDY_CLAIM_NOT_QUALIFIED",
-      "status": "CURRENT_FIXED_PILOT_PASS_STUDY_WRITER_PHASE_COST_AND_FULL_STUDY_OPEN"
+      "status": "ADOPTED_28_ORIGINS_COLD_LEDGER_PASS_PUBLIC_RETURN_WORK_CURRENT_DEPENDENCY_DISPOSITION_OPEN",
+      "evidence": "docs/upgrades/q121-16/carry_current_closeout_reconciliation_result.json",
+      "new_optimizer_study_required_by_this_reconciliation": false
     },
     {
       "id": "R07",

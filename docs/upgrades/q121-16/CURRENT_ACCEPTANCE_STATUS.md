@@ -14,11 +14,31 @@ pilots/five730Daccounts, economics, all12preset render identities, original-rout
 source binding and carried U08consumer chain are complete in their stated scopes.
 The[index](phase_16_6_acceptance.json) preserves every failure, negative economics,
 unavailable field and approved fidelity limit; not a full-guide/releasePASS.
-Remaining mandatory work is16.7actual-work/Mode1performance/fullcurrentCarry/
+Remaining mandatory work is16.7actual-work/Mode1performance/Carry dependency,
+original-public-return/work disposition and remaining owner
 soak/resources, then16.8final-source/artifact/installed/coverage/docs/handoff.
 No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
+
+**Latest Carry current-closeout reconciliation,18November2026UTC:**
+[report](CARRY_CURRENT_CLOSEOUT_RECONCILIATION_REPORT.md),
+[index](carry_current_closeout_reconciliation_result.json).
+28adopted origins/3,584attempts are present:2,068COMPLETE/1,516PRUNED from27
+original origins plus the approved final-origin replacement. The old final
+origin's112terminal attempts/one UNKNOWN intent stay separate; total3,696terminal
+attempts/3,697intents. No optimizer/account/fit rerun.41current source tests,
+53exactly unchanged ledger tests reused,7cleanup tests,architecture/fullcold PASS.
+2,893source entries:2,855unchanged/38changed/0missing;all old changed blobs match
+their seals. Per-path dispositions25conditional/10UNRESOLVED/3test-source-only;
+no blanket current-native financial-equivalence proof. Original publicWFO FAIL,
+lostPythonwork/sixcounter gap and existing economics/support limits stay. Host
+153PIDs/80,656protected/sevenfiles/sixinternallinks/scratch0,observedfree+86,016B.
+All FAILs/preimages/metadata retained,no repeated429dedup. R06is no longer an
+unrun28x128optimizer;close dependency/public-return/work disposition next.
+[Mode1 authority review](MODE1_LEGACY_COMPLETION_AUTHORITY_REVIEW.md) adds only
+two-prefix source-derived successful-start reconstruction,not whole-work counters;
+strict Mode1 overall INCONCLUSIVE and remaining16.7/16.8remain unchanged.
 
 **Latest persistent process scalar-pool lifetime, 18 November 2026 UTC:**
 [Report](PROCESS_PUBLIC_LIFETIME_REPORT.md), [index](process_public_lifetime_result.json).
@@ -1672,8 +1692,8 @@ No requirement is added to the guide's310records/96WPs.
 |R02 /16.5 |Archive row-order playback does not prove strict sequence, true venue queue/latency or calibrated cost fidelity |Owner accepted the release-claim limitation: keep these missing claims BLOCKED and bounded/modeled integration usable with its declared assumptions. No extra download or synthetic-as-observed relabeling; not full-guide PASS. |
 |R03 /16.6 |CLOSED_SCOPED:11controls/fourpilots/five730Daccounts, economics and all52registered visual requests/12preset identities qualified; registered economics reports no material gain within scope |Preserve accounts/visuals without rerun. Final installed-source qualification remains R08. FX invalidity and modeled TA timing/USD index-point instrument stay explicit; no peg or standalone-equity addition. |
 |R04 /16.7 |Financial six-counter source/retained population and eight current Carry fixed controls qualified; complete legacy owners and whole-public-study work remain open |Complete route-authoritative legacy producers and the full study census. Preserve zero/UNAVAILABLE/NOT_APPLICABLE distinctions; never infer fills from positions or empty outputs. |
-|R05 /16.7 |Mode1 B2/B0 p50 ratio1.106559, CI[1.066604,1.153291], fails latency margin; overall is INCONCLUSIVE for missing counters |Profile permitted fixed workload, qualify any narrow optimization, then prospectively register only affected matched measurements. Keep p50<=1.05/p95<=1.10/RSS<=1.10 unless owner explicitly approves a separate evidenced exception. |
-|R06 /16.7 |Four current reference-writer role accounts/727fresh source nodes/full readbacks/late score-audit parity/money oracle qualified; full current28x128study not admitted |Assemble whole-queue storage/time/RSS/readback/one-hour-clock admission, including unique inputs/meta/output and resource feasibility, then actual study. Fixed-role costs/savings/old37313.792709s are not a queue ETA or bound. Preserve all completed controls; no P-TA/P-EXEC/optimizer rerun. |
+|R05 /16.7 |Historical1.106559p50finding stays; current matched latency subgate PASS but strict overall INCONCLUSIVE for whole-work support; cold median remains slower |Use current matched report and Mode1 authority review. Two inspected legacy prefixes support source-derived successful starts,not scoring progress/all timing calls. Preserve locked p50/p95/RSS gates and every failure;do not rerun a study solely to manufacture missing old counters. |
+|R06 /16.7 |28adopted origins/3,584terminal attempts,typed28/MET and four continuous accounts already retained; cold ledger/source-delta reconciliation PASS |Do not rerun optimizer. Close original public-return FAIL/Python-work disposition and current-source/artifact invalidation:38changed paths have25conditional/10unresolved/3test-only dispositions. Old physical work, missing report support and new-binary equivalence are not invented. Register only genuinely invalidated witnesses after that review. |
 |R07 /16.7 |Registered visual scope closed in16.6; static/numeric R1 bounded lifetime/resource proofs now exist, while remaining owner/refcount/cancel/composition coverage stays OPEN |Preserve52requests/446pages/944exports and qualified owner evidence without rerun. Complete distinct remaining lifetimes under the owner map; peak RSS or one Core never certifies all routes. Any scope exclusion needs a named claim and owner approval. |
 |R08 /16.8 |Final total disposition and release-scope matrix still depend on R01--R07; remote/public proofs absent |Join current evidence to mandatory rows, docs/errors/issues/rollback and artifact invalidation. Requalify only changed dependencies after future patches. Propose CI/portable builds/publication only after accepted local scope; no dispatch under this review. |
 

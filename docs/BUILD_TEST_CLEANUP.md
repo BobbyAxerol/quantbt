@@ -1,5 +1,17 @@
 # Build And Test Cleanup
 
+Latest Q121-16.7 [Carry current closeout](upgrades/q121-16/CARRY_CURRENT_CLOSEOUT_RECONCILIATION_REPORT.md):
+41current source/53exact ledger tests reused/sevencleanup tests,architecture/
+fullcold PASS,0native/account/optimizer/build. Host153PIDs/80,656protected,
+oneexactplantransition;seveninactive synthetic files/sixinternallinks unlinked
+withoutfollowing,scratch0,observedfree+86,016B/final5,428,297,728B/5,859,376inodes,
+HWM84,320,256B/retained6,057,984Bbeforepublication. All original/failed outputs,
+source/data/alphas/artifacts/env/offlinecache kept;empty-archive cleanupFAIL and
+prelaunch failures retained,429dedup not repeated. Remaining peak prospectively
+24MiBcombined+8MiBpublication/Git,5GiBreserve unchanged. R06now28adoptedorigins/
+3,584attempts,not an unrunoptimizer;public-return/work/current-dependency gaps
+and16.7/16.8remainOPEN,noCI/release.
+
 Latest Q121-16.7 [process scalar-pool lifetime](upgrades/q121-16/PROCESS_PUBLIC_LIFETIME_REPORT.md):
 197tests/37subtests/architecture/144parent-worker calls/fullcold PASS in scoped
 five-child-generation owner;151callers/150financial tasks,all FAILs kept,

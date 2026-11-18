@@ -50160,6 +50160,46 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Carry current-closeout reconciliation result /2026-11-18UTC:**
+[report](../docs/upgrades/q121-16/CARRY_CURRENT_CLOSEOUT_RECONCILIATION_REPORT.md),
+[index](../docs/upgrades/q121-16/carry_current_closeout_reconciliation_result.json),
+[cleanup](../docs/maintenance/Q121_16_7_CARRY_CURRENT_CLOSEOUT_CLEANUP.md).
+28adopted origins/3,584terminal attempts=2,068COMPLETE+1,516PRUNED;27original
+origins plus approvedfinalreplacement. Oldorigin27's112terminal attempts and
+one UNKNOWN intent separately retained;3,696terminals/3,697intentsoverall.
+Exactattempt IDs/seed/params/objective/disposition/returned-trial joins PASS,
+15,809inputpins/fullcold readback;no optimizer/account/fit/native/build rerun.
+41current private source tests+53unchangedledger tests reused+7cleanup tests,
+architecturePASS; oldsuitecosts booked,not extraunique witnesses. All2,893source
+entries authenticated:2,855unchanged/38changed/0missing;old changedGitblobs match
+originalseals. Source dispositions25conditional/10UNRESOLVED/3test-source-only;
+shared/new-transitive/currentbinary financialequivalence not blanketqualified.
+Keep original publicWFO FAIL/globalPythonwork gap, all28selectedMETpairs/four
+continuousaccounts/economics and missing CI/state/activity support. CurrentR06
+is no longer a not-admitted28x128optimizer;close dependency/public-return/work
+disposition without repeating completed search. Sourcefixture/schema/line-cap/
+archivecleanup/prelaunchFAILs and exactpreimages kept. Finalreadallowance160MiB
+prospective includesfailed reads; booked113,357,173Bbeforepublication;old64MiB
+cap not retroactivelyPASS. Resourceforecast refined tostricter24MiBcombined+
+8MiBGit/publication,old32MiBindividualcaps/5GiBreserve/11:00UTCstopunchanged.
+Host153PIDs/80,656pins/sevenfiles/sixinternallinks/scratch0/free+86,016B;
+no repeated429dedup,noCI/release or wholephasePASS.
+[Mode1 source-authority review](../docs/upgrades/q121-16/MODE1_LEGACY_COMPLETION_AUTHORITY_REVIEW.md)
+retains strict overallINCONCLUSIVE:two inspectedprefixes support61successful
+initializations each byoriginalsource/returned-counter joins,not whole-work or
+scoring-progress telemetry;bankrupttail metric sample_count is not visitedrows.
+
+**Carry current-closeout reconciliation admission /2026-11-18UTC:**
+[bounded source/cold package](../docs/upgrades/q121-16/CARRY_CURRENT_CLOSEOUT_RECONCILIATION_ADMISSION.md)
+joins27inherited origins/approved final-origin replacement/adopted versus
+abandoned and unresolved attempts, then audits latest Carry-seal dependencies
+against95d7e52current source. Preserve original public-returnFAIL/globalPythonwork
+gap, all economics/accounts/models and old costs; no optimizer/account rerun.
+Source/metadata64MiBread cap,pure negatives/architecture/host custody before
+current R06disposition. Source600s+180booking,RSS512MiB,32MiBretained/32MiBscratch,
+5GiBplus64MiBforecast,11:00UTCstop. No native/build/network/CI/release or automatic
+wholeCarry/phasePASS; only actual dependency and population evidence may close.
+
 **Process public-lifetime result /2026-11-18UTC:**
 [report](../docs/upgrades/q121-16/PROCESS_PUBLIC_LIFETIME_REPORT.md),
 [index](../docs/upgrades/q121-16/process_public_lifetime_result.json).
