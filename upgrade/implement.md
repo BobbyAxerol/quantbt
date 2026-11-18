@@ -49963,6 +49963,54 @@ No native/account/build/16.7/CI/release; whole16.6stillopen. Any gate-scope
 change must be prospective and owner-approved, never a readiness-flag rewrite.
 
 <a id="q121-16-7"></a>
+**Owner-requested pre-release execution/metrics audit / 2026-11-18 UTC:**
+Continue the existing full completion goal, preserve completed optimizers and
+accounts, and add the following explicit acceptance work before final16.8source
+freeze/release review. [Audit admission](../docs/upgrades/q121-16/PRE_RELEASE_EXECUTION_METRICS_AUDIT_ADMISSION.md)
+and [current audit report](../docs/upgrades/q121-16/PRE_RELEASE_EXECUTION_METRICS_AUDIT_REPORT.md)
+bind the original source references, executed evidence and missing controls.
+This is not a new phase or permission to claim venue equivalence.
+
+**Goal / Guide / Boundaries:** verify entry/protection chronology on the actual
+generic event and specialized intrabar contracts, and make realized-PnL closed
+trade/action statistics usable in the official report without silently renaming
+bar metrics. Follow [guide15](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-15),
+[guide42](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#v14-testplan),
+[execution clock](../docs/contracts/v1_1_execution_clock.md),
+[intrabar](../docs/fast_intrabar.md), [Reporting V1](../docs/metrics/REPORTING_CONTRACT_V1.md)
+and the existing completion/cleanup contract. No new order-book/live trading
+system, automatic OKX certification, methodology/Ridge/sampler change or
+completed optimization rerun. User-raised issues are findings to qualify, not
+proof that every current fill is wrong.
+
+| ID | Work / Required Decisions | Tests / Evidence / Exit |
+| --- | --- | --- |
+| EXM-01 | Separate generic V2/V3 from specialized OHLC bracket behavior. Audit named OHLC/OLHC opening-gap precedence, dual-touch policies, activation and pre-entry extrema. Preserve explicit conservative legacy semantics until a versioned change is registered. | Literal long/short open-gap and both-touch expected traces; entry-at-open versus intrabar entry; stop/limit prices, quantity, fees and ambiguity. Pure-resolver evidence is not an end-to-end Python/Numba/Rust certificate. |
+| EXM-02 | Reconcile child-before-parent/already-active-peer matching, OCO waiting siblings, late attachment and stop-limit ambiguity custody. Reproduce each source discrepancy before patch; unsupported late-parent behavior needs explicit activation or rejection, not silent waiting. | Tiny static/reactive Python/Rust matrices under declared V2/V3; no OCO resurrection or protection before eligibility; no discarded no-fill ambiguity history; original failure packets retained. |
+| EXM-03 | Compare a versioned, product/account-specific OKX profile against current official order/algo documentation: attached versus standalone, trigger source, trigger versus execution price, reduce-only and position side. | Current official source/revision links and a capability matrix. Generic modeled bracket remains NOT_CLAIMED as an exact venue profile; OHLC alone cannot prove tick order. No broad venue-conformance gate is waived into PASS. |
+| EXM-04 | Qualify the executed outcome producer, cost basis, episode/action identity and scope before using existing closed-trade reducers. Accumulate partial reductions, split reversals, allocate recorded fees/funding once, preserve open residuals and terminal/liquidation dispositions. Fix demonstrated attribution loss at adapters rather than reconstructing campaigns from bars. | Net-PnL/cost/account reconciliation, partial exits/reversals/scale-in/out/breakevens, open trades, missing/truncated/horizon/currency guards, immutable outcomes and cross-route ledger parity. No ledger means UNAVAILABLE, not zero wins or empty complete population. |
+| EXM-05 | Integrate clearly named closed-trade/action win rate, count, net PnL, PF and expectancy into official metrics/show_metrics through shared reducers. Register additive/versioned default-display migration before patch; legacy state/period metrics remain explicitly labeled compatibility fields and do not change optimizer objectives. | Completed-observation counterexamples, default/opt-in/JSON/text/scope/retention tests; bar hit rate cannot substitute for closed outcomes; no hidden account replay or optional-ledger materialization on score hot paths. |
+| EXM-06 | Reconcile every fix with current16.7work/performance and final16.8source/artifact/docs/privacy coverage. | Rerun only invalidated proof; affected native build requires fresh source/artifact admission. Present overall scope, remaining debt, accepted limits and economics to the owner before requesting CI/release. |
+
+**Current Execution / Resources / Cleanup:** source review and bounded cold
+reducer/pure-resolver audit first; no production financial/default change,
+native import/account, optimizer/model fit/build or CI/release in this lane.
+One hour fresh wall/300command seconds, RSS512MiB, retained8MiB/scratch16MiB/
+publication8MiB, reserve5GiB plus full32MiBforecast; host ownership and exact
+source/artifact/evidence custody before cleanup/commit. Runtime/native fixes
+require registered contracts, expected traces and prospective admission under
+the continuing authority, not an expired lane's grant. No scope reduction.
+Current results:45reporting tests PASS(6new/39focused regressions),architecture
+and no-native census PASS;four pure-resolver named-path/open-gap counterexamples
+and two agreeing controls retained. No end-to-end fill/venue PASS or production
+fix claimed. [Machine evidence](../docs/upgrades/q121-16/pre_release_execution_metrics_audit.json)
+records exact receipts,resource custody and limitations.
+**Exit / Debt / Handoff:** audit PASS only describes the checked cold scope.
+Unreproduced execution risks, incomplete native outcome production and unshipped
+default-report migration remain OPEN until qualified or explicitly dispositioned
+by the owner. Keep all earlier16.7/16.8obligations and accepted fidelity limits;
+do not claim complete release readiness from this amendment.
+
 **Current public remaining-join qualification / 2026-11-18 UTC:**
 [admission](../docs/upgrades/q121-16/REACTIVE_REMAINING_JOIN_PUBLIC_ADMISSION.md),
 [report](../docs/upgrades/q121-16/REACTIVE_REMAINING_JOIN_PUBLIC_REPORT.md),

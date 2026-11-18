@@ -21,6 +21,21 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Owner-requested execution/trade-metric audit,18November2026UTC:**
+[report](PRE_RELEASE_EXECUTION_METRICS_AUDIT_REPORT.md),
+[admission](PRE_RELEASE_EXECUTION_METRICS_AUDIT_ADMISSION.md).
+45cold reporting tests PASS(6new/39focused regressions),architecture/no-native
+census PASS. Four original pure-resolver gap/named-path counterexamples and two
+agreeing controls retained;not native/account or end-to-end fill qualification.
+Source review identifies parent/child priority,OCO waiting-sibling,ambiguity/
+late-attachment and fill-attribution gaps requiring exact original-route tests.
+Existing closed-trade reducers work with complete net outcomes;native outcome
+production and official default-metric migration remain OPEN,not implemented
+by relabeling bar hit rates. Current official OKX comparison does not promote
+generic modeled brackets into venue conformance.0production/native/account/
+optimizer/fit/build changes. These are explicit pre-release acceptance items;
+all original16.7/16.8work and accepted fidelity limits remain;noCI/release.
+
 **Current public batch/reuse/cold-OOS qualification,18November2026UTC:**
 [report](REACTIVE_REMAINING_JOIN_PUBLIC_REPORT.md),
 [index](reactive_remaining_public_result.json).Six fixed Mode4 public calls/
