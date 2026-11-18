@@ -21,6 +21,21 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Owner-approved execution priority,18November2026UTC:**
+P0--P3implementation is now approved,with P0chronology/risk first. The original
+review's waiting-for-approval disposition is historical. Follow the
+[source admission](EVENT_CHRONOLOGY_P0_SOURCE_ADMISSION.md) and
+[approved correction plan](../../../upgrade/implement.md#q121-16-7-execution-p0-p3).
+Execution and pre-command projection must share opening/path/settlement phases;
+legacyV2/V3/defaults are not silently redefined. Boundary/first-passage source
+math now has49Python and11standaloneRust units PASS,with architecturePASS:
+[report](EVENT_CHRONOLOGY_P0_ARITHMETIC_REPORT.md). This is not a whole-crate,
+FFI,wheel or public-runtime certificate. The eight original next-open
+counterexamples are NOT yet fixed by an
+integrated runtime. The separate reducer-public lane is
+[checkpointed PARTIAL](REACTIVE_REDUCER_PUBLIC_CHECKPOINT.md),not a prerequisite
+to further P0work. No more telemetry controls,CI or release launched.
+
 **Reducer native library units,18November2026UTC:**
 [report](REACTIVE_REDUCER_NATIVE_UNIT_REPORT.md),
 [index](reactive_reducer_native_unit_result.json). Offline compiler/exact binary

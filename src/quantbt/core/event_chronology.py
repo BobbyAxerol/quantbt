@@ -1,0 +1,145 @@
+"""Price-boundary arithmetic for the chronological event-clock correction.
+
+These pure functions do not mutate an account or certify an execution route.
+Valuation and risk prices are separate, already-admitted observations.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+import math
+from numbers import Real
+from typing import Sequence
+
+
+@dataclass(frozen=True, slots=True)
+class BoundaryAccountV1:
+    equity: float
+    initial_margin: float
+    maintenance_margin: float
+    gross_notional: float
+    free_initial_margin: float
+
+
+def _finite(value: Real, name: str) -> float:
+    if isinstance(value, bool) or not isinstance(value, Real):
+        raise TypeError(f"{name} requires a real number, not a boolean")
+    value = float(value)
+    if not math.isfinite(value):
+        raise ValueError(f"{name} must be finite")
+    return value
+
+
+def _vector(values: Sequence[Real], name: str, *, positive=False, nonnegative=False) -> tuple[float, ...]:
+    result = tuple(_finite(value, name) for value in values)
+    if not result:
+        raise ValueError(f"{name} must not be empty")
+    if positive and any(value <= 0.0 for value in result):
+        raise ValueError(f"{name} must be positive")
+    if nonnegative and any(value < 0.0 for value in result):
+        raise ValueError(f"{name} must be nonnegative")
+    return result
+
+
+def _aligned(positions, **vectors):
+    quantity = _vector(positions, "positions")
+    result = {name: _vector(values, name, positive=name != "maintenance_ratios",
+                             nonnegative=name == "maintenance_ratios")
+              for name, values in vectors.items()}
+    if any(len(values) != len(quantity) for values in result.values()):
+        raise ValueError("boundary vectors must have identical lengths")
+    return quantity, result
+
+
+def _checked(value: float) -> float:
+    if not math.isfinite(value):
+        raise ValueError("boundary arithmetic overflow")
+    return value
+
+
+def mark_boundary(
+    equity: Real,
+    positions: Sequence[Real],
+    previous_valuation_prices: Sequence[Real],
+    valuation_prices: Sequence[Real],
+    risk_prices: Sequence[Real],
+    multipliers: Sequence[Real],
+    leverages: Sequence[Real],
+    maintenance_ratios: Sequence[Real],
+) -> BoundaryAccountV1:
+    """Mark actual inventory and compute gross-cross margins at one boundary.
+
+    Free initial margin is descriptive, not a liquidation predicate. A caller
+    must still distinguish reducing orders from orders that add exposure.
+    """
+    equity = _finite(equity, "equity")
+    quantity, v = _aligned(positions, previous_valuation_prices=previous_valuation_prices,
+        valuation_prices=valuation_prices, risk_prices=risk_prices, multipliers=multipliers,
+        leverages=leverages, maintenance_ratios=maintenance_ratios)
+    initial = maintenance = gross = 0.0
+    for i, position in enumerate(quantity):
+        pnl = _checked(position * (v["valuation_prices"][i] - v["previous_valuation_prices"][i])
+                       * v["multipliers"][i])
+        equity = _checked(equity + pnl)
+        notional = _checked(abs(position) * v["risk_prices"][i] * v["multipliers"][i])
+        gross = _checked(gross + notional)
+        initial = _checked(initial + notional / v["leverages"][i])
+        maintenance = _checked(maintenance + notional * v["maintenance_ratios"][i])
+    return BoundaryAccountV1(equity, initial, maintenance, gross, _checked(equity - initial))
+
+
+def first_passage_fraction(start: Real, end: Real, threshold: Real, at_or_above: bool) -> float | None:
+    """Find the first inclusive threshold crossing on the remaining segment."""
+    if type(at_or_above) is not bool:
+        raise TypeError("at_or_above requires an exact boolean")
+    start, end, threshold = (_finite(value, name) for value, name in
+                             ((start, "start"), (end, "end"), (threshold, "threshold")))
+    if min(start, end, threshold) <= 0.0:
+        raise ValueError("segment prices and threshold must be positive")
+    satisfied = start >= threshold if at_or_above else start <= threshold
+    if satisfied:
+        return 0.0
+    reached = end >= threshold if at_or_above else end <= threshold
+    if not reached:
+        return None
+    return _checked((threshold - start) / (end - start))
+
+
+def risk_crossing_fraction(
+    equity_start: Real,
+    positions: Sequence[Real],
+    valuation_start: Sequence[Real],
+    valuation_end: Sequence[Real],
+    risk_start: Sequence[Real],
+    risk_end: Sequence[Real],
+    multipliers: Sequence[Real],
+    maintenance_ratios: Sequence[Real],
+) -> float | None:
+    """First E-MM crossing while inventory is constant and prices are linear.
+
+    Endpoint prices describe a declared modeled segment, not information the
+    strategy or admission logic receives at the starting boundary. A zero
+    fraction also covers nonpositive equity with no exposure; the account
+    owner, not this helper, decides bankruptcy versus liquidation disposition.
+    """
+    equity_start = _finite(equity_start, "equity_start")
+    quantity, v = _aligned(positions, valuation_start=valuation_start, valuation_end=valuation_end,
+        risk_start=risk_start, risk_end=risk_end, multipliers=multipliers,
+        maintenance_ratios=maintenance_ratios)
+    equity_end = equity_start
+    mm_start = mm_end = 0.0
+    for i, position in enumerate(quantity):
+        multiplier = v["multipliers"][i]
+        pnl = _checked(position * (v["valuation_end"][i] - v["valuation_start"][i]) * multiplier)
+        equity_end = _checked(equity_end + pnl)
+        mm_start = _checked(mm_start + abs(position) * v["risk_start"][i] * multiplier * v["maintenance_ratios"][i])
+        mm_end = _checked(mm_end + abs(position) * v["risk_end"][i] * multiplier * v["maintenance_ratios"][i])
+    head_start = _checked(equity_start - mm_start)
+    head_end = _checked(equity_end - mm_end)
+    if head_start <= 0.0:
+        return 0.0
+    if head_end > 0.0:
+        return None
+    return _checked(head_start / _checked(head_start - head_end))
+
+
+__all__ = ["BoundaryAccountV1", "mark_boundary", "first_passage_fraction", "risk_crossing_fraction"]

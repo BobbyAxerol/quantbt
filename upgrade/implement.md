@@ -50318,6 +50318,30 @@ metadata reconstruction has run. Unsealed successor drafts remain NOT_RUN.
 Preserve that wheel/raw account/FAIL/source evidence;close inactive scratch and
 return to execution work,not more telemetry controls as a prerequisite to P0.
 
+**P0 Source Start / 2026-11-18 UTC:**
+[admission](../docs/upgrades/q121-16/EVENT_CHRONOLOGY_P0_SOURCE_ADMISSION.md),
+baseline0a7c3b0. Establish declared opening valuation/IM/MM and first-passage
+arithmetic with independent solvent/under-maintenance/insolvent gap controls;
+then integrate both actual execution and pre-command projections/caches.
+Provisional V4must not be advertised by the registry or old wheels before its
+consumers exist. Preserve V2/V3and defaults;no always-exit-first/toggle-risk fix.
+This arithmetic stage alone cannot close P0or certify endpoints. Fresh90min/
+600commands,oneworker/thread,sourceRSS512MiB/compiler2GiB,retained64MiB/
+scratch64MiB,reserve5GiB+128MiBforecast. Disjoint source writers then seal,
+Python oracle/standalone Rust mathematical units,architecture/custody/cleanup;
+no account/optimizer/fullnative wheel/CI/release. All original phase gates stay.
+
+**P0 Arithmetic Source Result / 2026-11-18 UTC:**
+[report](../docs/upgrades/q121-16/EVENT_CHRONOLOGY_P0_ARITHMETIC_REPORT.md).
+49Python isolated math cases and11exact standaloneRust units/architecturePASS.
+Opening equity/IM/MM,negative-free-IM versus true maintenance failure,actual
+signed inventory,distinct valuation/risk feeds and first-crossing fractions
+implemented without account mutation. Rust helper belongs to engine owner,
+not the higher execution crate. PublicV4registry/defaults remain unchanged.
+Actual static/reactive/Numba/Rust execution,projection/cache,child/funding/expiry
+integration and original8counterexample correction still OPEN;no runtime/P0/
+whole-phase/installed/releasePASS from these units. Full proof/custody retained.
+
 **Current Rust event unit result / 2026-11-18 UTC:**
 [report](../docs/upgrades/q121-16/EVENT_PARENT_RUST_UNIT_REPORT.md),
 [index](../docs/upgrades/q121-16/event_parent_rust_unit_result.json). Offline
