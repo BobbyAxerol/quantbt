@@ -41,6 +41,19 @@ def _route(module, core):
                     or len(dict(marker)) != len(marker) or route not in dict(marker)):
                 raise ValueError("unsupported native actual-work route/unit handshake")
             return route
+    if type(core) is getattr(module, "NativeExecutionRunnerCore", None):
+        marker = getattr(module, "EXECUTION_RUNNER_ACTUAL_WORK_SCHEMA_VERSION", _MISSING)
+        if marker is _MISSING:
+            return None
+        if type(marker) is not int or marker != 1:
+            raise ValueError("unsupported native execution runner actual-work schema version")
+        units = getattr(module, "EXECUTION_ACTUAL_WORK_ROUTE_UNITS_V1", None)
+        if (type(units) is not tuple or any(type(row) is not tuple or len(row) != 2
+                or type(row[0]) is not str or type(row[1]) is not str
+                or ROUTE_UNITS.get(row[0]) != row[1] for row in units)
+                or len(dict(units)) != len(units) or "GENERIC_EXECUTION" not in dict(units)):
+            raise ValueError("unsupported native actual-work route/unit handshake")
+        return "GENERIC_EXECUTION"
     raise TypeError("native actual-work request owner type mismatch")
 
 

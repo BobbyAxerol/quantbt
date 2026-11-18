@@ -50160,6 +50160,32 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Reusable execution-runner source result / 2026-11-18 UTC:**
+[report](../docs/upgrades/q121-16/EXECUTION_RUNNER_WORK_SOURCE_REPORT.md),
+[index](../docs/upgrades/q121-16/execution_runner_work_source_result.json).
+817 current pure tests (110 new/702 shared/five harness), format/architecture PASS;
+existing runner methods expose the common producer with opt-in/versioned exact
+owner transport, default executor body unchanged. Nine Rust tests authored
+NOT_RUN, zero compile/build/native accounts/optimizer. Review found no actionable
+source issue; native-execution fault composition remains required, not waived.
+The 6af46c82 wheel lacks the addition's marker; affected native/runtime proof is
+pending. Host149 PIDs/72,580 pins/four exact transitions/scratch0, no files or
+links deleted. Parent plan content recovered by exact protected hash, not original
+stat metadata; owner hunk retained. Commands/format/cleanup plus180sbooking
+206.384275/600s, same06:45UTC stop. Remaining owner/lifetime/fullWFO/performance/
+16.8 work unchanged; no phase promotion/CI/release or repeated scientific run.
+
+**Reusable execution-runner source admission / 2026-11-18 UTC:**
+[contract and tests](../docs/upgrades/q121-16/EXECUTION_RUNNER_WORK_SOURCE_ADMISSION.md)
+closes the confirmed missing capsule transport on existing mutable runner
+`execute`/`execute_typed`. Reuse FullSession's observed executor and shared
+capsule; add opt-in/versioned exact-owner preflight, preserve default execution,
+accounting, error/reset semantics and all historical evidence. Disjoint writers,
+then source/pure/format/architecture/host cleanup; no compile/build/native account
+or optimizer in this lane. Source RSS512MiB, scratch/retained32MiB each,
+600 cumulative command seconds, fresh06:45UTC stop,5GiB reserve plus64MiB peak.
+Native qualification and remaining lifetimes/fullWFO/performance/16.8 stay open.
+
 **Actual RC06 public-wrapper result /2026-11-18UTC:**
 [report](../docs/upgrades/q121-16/PACKAGE_PUBLIC_OWNER_REPORT.md),
 [index](../docs/upgrades/q121-16/package_public_owner_result.json).

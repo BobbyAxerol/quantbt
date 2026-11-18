@@ -4,6 +4,26 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "current_source_native_status": "NOT_BUILT_FOR_REUSABLE_RUNNER_CAPTURE_ADDITION",
+    "execution_runner_work_source": {
+      "as_of": "2026-11-18",
+      "report": "docs/upgrades/q121-16/EXECUTION_RUNNER_WORK_SOURCE_REPORT.md",
+      "index": "docs/upgrades/q121-16/execution_runner_work_source_result.json",
+      "status": "PASS_RUNNER_SOURCE_NATIVE_NOT_RUN",
+      "current_pure_pass": 817,
+      "new_protocol_pass": 110,
+      "shared_protocol_pass": 702,
+      "source_harness_pass": 5,
+      "rust_tests_authored": 9,
+      "rust_tests_executed": 0,
+      "native_execution_fault_composition_qualified": false,
+      "current_source_native_qualified": false,
+      "native_accounts": 0,
+      "native_builds": 0,
+      "optimizer_study_reruns": 0,
+      "whole_phase_qualified": false,
+      "ci_release": false
+    },
     "current_public_wrapper_qualification_ref": "package_public_owner_qualification",
     "package_public_owner_qualification": {
       "as_of": "2026-11-18",

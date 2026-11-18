@@ -1,5 +1,15 @@
 # Build And Test Cleanup
 
+Latest Q121-16.7 [reusable-runner source](upgrades/q121-16/EXECUTION_RUNNER_WORK_SOURCE_REPORT.md):
+817 current pure/format/architecture PASS; nine Rust tests authored NOT_RUN,
+zero native imports/compile/build/accounts/optimizer. Host149 PIDs/72,580 pins,
+four exact source/document transitions; empty inactive directories only,
+zero files/links, scratch0, observed free -110,592B/final5,552,308,224B/
+5,863,672 inodes, current-image HWM76,242,944B, retained3,014,656B before
+publication/32MiB. All source/old FAILs/artifacts/data/alphas/env/cache kept;
+parent plan content reconstructed and hash-verified, not original stat metadata.
+Native fault/runtime/lifetime, other owners/fullWFO/performance/16.8 remain OPEN.
+
 Latest Q121-16.7 [finite public package wrappers](upgrades/q121-16/PACKAGE_PUBLIC_OWNER_REPORT.md):
 38pure/86subtests/architecture/22zero-account preparations/50roster calls/full
 cold PASS;36success/10expected adapter errors/four pre-boundary rejects,0finance

@@ -58,6 +58,36 @@ must not be replayed or lose its counters. Financial/clock/producer/full-study
 qualification remains separate. These are computation observations, not trade
 statistics, economic edge, leakage proofs or a speedup certificate.
 
+## Reusable Execution Runner
+
+The source contract adds keyword-only `work_capture=None` to the existing
+runner's `execute()` and `execute_typed()` methods. It reuses the FullSession
+producer, with `full_session_metric_calendar_steps_including_opening_v1`.
+Native build and actual runner qualification are pending for this addition;
+the previously qualified `6af46c82` wheel lacks its capability marker.
+
+The low-level explicit flow is:
+
+```python
+from quantbt.optimization.legacy_native_bridge import prepare_native_work
+
+runner = cache.new_runner(request)
+work_plan = prepare_native_work(runner)
+output = runner.execute_typed(work_capture=work_plan.capsule)
+observed = work_plan.read().metadata()
+```
+
+Require `EXECUTION_RUNNER_ACTUAL_WORK_SCHEMA_VERSION == 1` as well as the shared
+capture/route-unit handshake. Use a fresh capsule for every invocation. Missing
+capability is unavailable only with explicit consent; a malformed advertised
+capability rejects before dispatch. Default calls retain their original path.
+
+The fingerprint describes the immutable request, not a mutable runner generation
+or a research task. Starts/steps/commands/fills come from the original executor;
+diagnostic run counts are not substitutes. Bind generations and logical tasks in
+the surrounding plan before making WFO claims. This is not automatic whole-WFO
+capture, a new cancellation API or permission to reset carried accounts.
+
 ## Reactive Source Capture
 
 Experimental source-only numeric adapter integration is explicit, separate from

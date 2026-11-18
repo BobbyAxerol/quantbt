@@ -9,6 +9,7 @@ use std::sync::Arc;
 mod bar_controller_output;
 mod bar_controller_request;
 mod carry_request;
+mod execution_runner_work;
 mod execution_work_capture;
 mod feedback_financial;
 mod feedback_session;
@@ -6072,16 +6073,33 @@ impl NativeExecutionRunnerCore {
 impl NativeExecutionRunnerCore {
     /// Execute once and return profile-specific typed SoA output. The Python
     /// boundary is one detached call; no callback or result replay occurs.
-    fn execute_typed(&mut self, py: Python<'_>) -> PyResult<Py<PyAny>> {
-        let result = self.execute_result(py)?;
-        native_request_typed_output(py, result)
+    #[pyo3(signature = (*, work_capture=None))]
+    fn execute_typed(
+        &mut self,
+        py: Python<'_>,
+        work_capture: Option<PyRef<'_, execution_work_capture::NativeActualWorkCaptureCore>>,
+    ) -> PyResult<Py<PyAny>> {
+        execution_runner_work::execute(self, py, work_capture.as_deref(), |result| {
+            native_request_typed_output(py, result)
+        })
     }
 
     /// Explicit legacy cold-path adaptation for clients still expecting the
     /// historical dictionary surface.
-    fn execute(&mut self, py: Python<'_>) -> PyResult<Py<PyDict>> {
-        let result = self.execute_result(py)?;
-        native_request_output_payload(py, result)
+    #[pyo3(signature = (*, work_capture=None))]
+    fn execute(
+        &mut self,
+        py: Python<'_>,
+        work_capture: Option<PyRef<'_, execution_work_capture::NativeActualWorkCaptureCore>>,
+    ) -> PyResult<Py<PyDict>> {
+        execution_runner_work::execute(self, py, work_capture.as_deref(), |result| {
+            native_request_output_payload(py, result)
+        })
+    }
+
+    #[getter]
+    fn fingerprint(&self) -> String {
+        self.request.fingerprint_hex()
     }
 
     /// Reset scope is explicit. `account_only` is intentionally unsupported:
@@ -9988,6 +10006,7 @@ fn _quantbt_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_class::<financial_output::FinancialReplayOutputCore>()?;
     module.add_class::<financial_work::FinancialActualWorkCore>()?;
     execution_work_capture::register(module)?;
+    execution_runner_work::register(module)?;
     session_physical_work::register(module)?;
     module.add(
         "REACTIVE_PHYSICAL_WORK_SCHEMA_V1",

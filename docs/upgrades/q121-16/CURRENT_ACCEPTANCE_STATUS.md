@@ -20,6 +20,20 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Latest reusable-runner source qualification, 18 November 2026 UTC:**
+[report](EXECUTION_RUNNER_WORK_SOURCE_REPORT.md),
+[index](execution_runner_work_source_result.json). Existing mutable runner
+methods now expose the shared authoritative producer through a default-off,
+separately versioned capsule transport. 817 current pure tests (110 new / 702
+shared / five harness), format and architecture PASS; zero native imports,
+compilation, accounts or study reruns. Nine Rust tests are authored NOT_RUN;
+native-execution fault composition and actual lifetime/soak remain required.
+Review found no actionable source issue, not a native proof. The earlier 6af46c82
+wheel lacks the new marker; it remains historical scoped evidence, not a current
+artifact for this addition. Host149 PIDs/72,580 pins/scratch0; all artifacts and
+FAILs retained. Native build/runtime, other owners/fullWFO/performance/16.8 stay
+OPEN. No CI/release or scope reduction.
+
 **Latest actual package public-wrapper qualification,18November2026UTC:**
 [report](PACKAGE_PUBLIC_OWNER_REPORT.md),[index](package_public_owner_result.json).
 Current38pure/86subtests/architecture/exact6af46c82staging/22zero-account public
