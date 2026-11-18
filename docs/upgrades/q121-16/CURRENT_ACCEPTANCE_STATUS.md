@@ -21,6 +21,19 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Current Rust engine/execution units,18November2026UTC:**
+[report](EVENT_PARENT_RUST_UNIT_REPORT.md),
+[index](event_parent_rust_unit_result.json). Exact retained binaries collect
+and execute555engine+67execution tests PASS,0failed/ignored/filtered. All27
+parent-outcome witnesses and named-opening-path witness now have compiled
+library evidence,not just authored tests. Production source/economics unchanged;
+offline one-job validation profile,no wheel/JIT/Python financial/optimizer/CI/
+release. Two inherited private-interface warning headers and duplicate crate
+summary are retained with explicit count units. Host189PIDs/87,293protected/
+full1,067,209,858Breadback;54inactive compiler files removed,scratch0,exact
+binaries/logs/source/data/envs preserved. FFI/current wheel/public-native/
+installed/compiledNumba and remaining EXM/16.7/16.8gates remain OPEN.
+
 **Late-parent actual outcomes,18November2026UTC:**
 [report](EVENT_PARENT_OUTCOME_REPORT.md),
 [index](event_parent_outcome_source_result.json). Twenty-four original Python

@@ -49963,6 +49963,35 @@ No native/account/build/16.7/CI/release; whole16.6stillopen. Any gate-scope
 change must be prospective and owner-approved, never a readiness-flag rewrite.
 
 <a id="q121-16-7"></a>
+**Current Rust event unit result / 2026-11-18 UTC:**
+[report](../docs/upgrades/q121-16/EVENT_PARENT_RUST_UNIT_REPORT.md),
+[index](../docs/upgrades/q121-16/event_parent_rust_unit_result.json). Offline
+compile/retained exact binary/complete roster/once-only named results PASS:
+555engine+67execution=622tests,0failed/ignored/filtered. All27parent-outcome
+and named-opening-path witnesses now compiled/executed in library scope;
+historical NOT_RUN receipts unchanged. No production/economics change,wheel,
+Python financial/JIT/optimizer/network/CI/release. Two inherited rendered
+private-interface warning headers/duplicate crate summary retained,not hidden
+by JSON-only parsing.48.583699169sguarded,max sampledRSS1,190,535,168B. Host189
+PIDs/87,293protected/full1,067,209,858Breadback;54inactive compiler files removed,
+scratch0,observedfree+67,629,056B;both exact binaries/source/FAILs/data/env/cache
+kept. FFI/current wheel/public Rust/installed/compiledNumba,EXM03--06and original
+16.7/16.8remain OPEN;no whole-phase/guide/performance/releasePASS.
+
+**Current Rust event unit admission / 2026-11-18 UTC:**
+[contract](../docs/upgrades/q121-16/EVENT_PARENT_RUST_UNIT_ADMISSION.md),baseline
+8889798. Compile offline/locked engine+execution library tests,no-run JSON;
+retain exact binaries/lineage,collect full names,then execute serially once.
+Require27parent-outcome witnesses and named-path opening test alongside current
+crate regressions;actual roster/results determine counts. Rust synthetic units
+execute accounting,not zero native code or market studies.0Python financial/JIT/
+optimizer/wheel/installed/network/privatealpha/CI/release. New45m/1800commands,
+900compile/120unit commands,oneworker/testthread,RSS2GiB(native)/512MiB(metadata),
+scratch2GiB/retained96MiB/publication16MiB,reserve5GiBpluswholeforecast. Preserve
+preimages/FAILs/binaries/logs,host custody and exact compiler scratch cleanup;
+no blind retry or pass from authored tests. FFI/current wheel/public controls,
+ambiguity/intrabar protection/closed-trade reporting and original16.7/16.8remain.
+
 **Late parent source result / 2026-11-18 UTC:**
 [report](../docs/upgrades/q121-16/EVENT_PARENT_OUTCOME_REPORT.md),
 [index](../docs/upgrades/q121-16/event_parent_outcome_source_result.json).
