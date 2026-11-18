@@ -50160,6 +50160,53 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Mixed prepared-owner result / 2026-11-18UTC:**
+[report](../docs/upgrades/q121-16/PREPARED_OWNER_LIFETIME_REPORT.md),
+[index](../docs/upgrades/q121-16/prepared_owner_lifetime_result.json).
+66currentpure/architecture/298calls/3576slots/fullcold/144cycles PASS in segmented
+scope;3506observedstarts/openings,9348commands/fills,46queued rows/24offslots
+unmeasured,three typed metric calendars.16stale checks/eight expected report
+faults/bothaccountfrontiers/escaped outputs/plateau/release qualified. Original
+refcountFAIL retained; coldfinancePASS does not certify its ownership baseline.
+Only291unused batches use new owner,not exactresume;one owner spans all144cycles
+and bothprojections.0financialretry/optimizer/build;no engine speedup claim.
+67.090269540guardedseconds+13.002088591cleanup+240sbooking, same04:30UTCstop.
+Host151PIDs/71,797pins/oneplantransition;71files/3internal linksremovedwithout
+following,scratch0/free+6,520,832B. Remainingowners/fullWFO/scoring/performance/
+16.8mandatory,no phasepromotion/CI/release or repeated historicaldedup/science.
+
+**Prepared stale-error custody successor / 2026-11-18UTC:** [diagnosis and
+segmented continuation](../docs/upgrades/q121-16/PREPARED_OWNER_REFERENCE_SUCCESSOR.md)
+keeps original soak FAIL and all seven completed calls. Expected stale-error
+tracebacks can retain old bindings until GC; prove with archived source/pure
+weakrefs and release that traceback after saving/validating the error. Cold
+recovery validates saved finance, not the original ownership baseline. Unused
+291calls alone use a distinct owner;144cycles stay persistent, no exact-resume
+or one-owner-across-all-frontiers claim. No added account/roster/cap/default.
+
+**Prepared harness codec successor / 2026-11-18UTC:** original4pilot batches/
+48slots PASS retained, no replay. The conservative old time forecast exceeds
+900s because cold checks repeatedly parse the closed codec; [source-only
+successor](../docs/upgrades/q121-16/PREPARED_OWNER_CODEC_SUCCESSOR.md) prepares
+immutable codec functions once, checks every original packet/type/bit and
+remeasures cold validation only. New entry/config binds original immutable
+startup inputs/exact wheel; current pure/architecture/cold gates before main.
+No financial/production/roster/output/cap change, no engine speedup claim.
+
+**Mixed prepared-owner admission / 2026-11-18 UTC:** under the
+[finite current-artifact protocol](../docs/upgrades/q121-16/PREPARED_OWNER_LIFETIME_ADMISSION.md),
+reuse existing evaluator/typed requests for12actual implementations across both
+public projections, independent account/counter units, queued/running frontier,
+reset/rebind/stale/error/output lifetime and144-cycle resource composition.
+Exact f2fcb0a0 wheel/source gates before pilot; measured whole-queue forecast
+before main. Maximum298batchcalls/3576slots/3552started-account allowance,
+16zero-account stale checks; no inferred starts or full-WFO generation claim.
+Nonzero fees/Decimal oracles include weight/equity versus pct-transition sizing;
+no optimizer/model/science rerun/build/source/default change. Fresh04:30UTCstop,
+1800commandsseconds/source600,RSS512MiB/2GiB,scratch64MiB/retained96MiB plus
+5GiBreserve; explicit all-1 plan/environment, native worker distinct from caller.
+All old failures/output caps/cleanup and remaining16.7/16.8requirements stay.
+
 **Current signal/target public-owner result / 2026-11-18 UTC:**
 [report](../docs/upgrades/q121-16/SIGNAL_TARGET_PUBLIC_OWNER_REPORT.md),
 [index](../docs/upgrades/q121-16/signal_target_public_owner_result.json).

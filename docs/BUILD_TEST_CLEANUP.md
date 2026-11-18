@@ -1,5 +1,14 @@
 # Build And Test Cleanup
 
+Latest Q121-16.7 [mixed prepared owner](upgrades/q121-16/PREPARED_OWNER_LIFETIME_REPORT.md):
+66currentpure/architecture/298calls/3576slots/fullcold/144cycles PASS in segmented
+scope; originalrefcountFAIL/oneownershipbaselineINCONCLUSIVE retained,0finance
+retry/build/optimizer. Host151PIDs/71,797pins/oneplanpreimage;71inactivefiles/
+threeinternal links removedwithoutfollowing,scratch0/free+6,520,832B/final
+5,617,958,912B/5,863,382inodes,HWM57,085,952B/retained18,399,232Bbeforepublication/
+96MiB. All source/fulloutputs/artifacts/FAILs/data/alphas/env/cache kept; native
+staging removed. Otherowners/fullWFO/strictperformance/16.8remain OPEN.
+
 Latest Q121-16.7 [current signal/target public owners](upgrades/q121-16/SIGNAL_TARGET_PUBLIC_OWNER_REPORT.md):
 116pure/architecture/614calls/both144-cycle lifetimes/full cold census PASS;
 0financial retry/optimizer/build,16expected report faults kept. Host161PIDs/

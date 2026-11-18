@@ -20,6 +20,22 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Latest mixed prepared-owner qualification,18November2026UTC:**
+[report](PREPARED_OWNER_LIFETIME_REPORT.md),
+[index](prepared_owner_lifetime_result.json).66current pure/architecture/exact
+f2fcb0a0 staging/298calls/3576slots/full cold census and144cycles PASS in the
+segmented scope.3506observed starts/openings,9348commands/fills,46queued rows;
+24offslots unmeasured. Distinct source-owned scoring units remain separate.
+Both account-frontier cancels,16stale preflight checks,eight expected report
+faults and escaped output/resource release qualified. Original refcount FAIL
+retained: cold financial audit passed, its ownership baseline remains
+INCONCLUSIVE_GC_RELEASE. Traceback fixture fixed;291unused batches ran under a
+new owner, not exact resume or repeated finance. Three process-scoped owners
+overall;both projections share one owner for all144cycles. Plateau range
+4,055,040B/slope47,251.53B percycle pass locked gates, not zero RSS growth or
+engine speedup. Host151PIDs/71,797pins/scratch0, exact staging removed. Other
+owners/fullWFO/scoring/strictperformance/16.8remain OPEN; no CI/release.
+
 **Latest current public-owner qualification, 18 November 2026 UTC:**
 [report](SIGNAL_TARGET_PUBLIC_OWNER_REPORT.md),
 [index](signal_target_public_owner_result.json). Exact f2fcb0a0 current native,
