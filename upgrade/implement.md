@@ -50237,6 +50237,40 @@ architecturePASS. Official Binance/OKX current docs reviewed;multi-TP reuse and
 virtual-stop limitation confirmed by source. Correction plan only;financial
 production/defaults unchanged. Full custody/cleanup indexed in linked receipt.
 
+**Read-Only Revalidation / 2026-11-18 UTC / Current HEAD `b5ab216`:**
+The owner's P0--P3 request remains a review/planning request. Rechecked all24
+retained public archive SHA-256 values:24match,0mismatch,no account replay.
+ASTs of `_process_single_bar`,`_liquidated_intrabar`,`_margin_required` and
+`_engine_event_v2` match the original `8f2ea68` diagnostic baseline;the Rust
+`step_inner` function text also matches. This is dependency-scoped reuse of the
+original8counterexamples,not a new24-run test or current installed-wheel proof.
+Other source changes after that baseline are not declared globally unchanged.
+
+| Priority | Current Finding | Required Closure |
+| --- | --- | --- |
+| P0 | Confirmed generic next-open chronology defect;opening admission also reads current-bar close state. | Versioned open/path/settlement/close policy,opening insolvency and future-close mutation controls before shared Python/Numba/Rust correction. The admission dependency is source-confirmed;its own behavioral counterexample remains to be captured. |
+| P1 | Financial multi-TP primitives already exist;specialized OHLC tape has one TP. | Reuse shared quantity/protection ownership and add only missing relative-level/tape integration. Proposed type/endpoint names are not existing public capabilities. |
+| P2 | Generic modeled protection is not a certified Binance/OKX attached-order profile. | Effective-dated product/account/units/activation validation and recorded-event reconciliation;unsupported combinations reject. No live OMS expansion. |
+| P3 | Existing library/source tests do not certify the corrected clock or all routes. | Named original-counterexample,causality,partial/runner,accounting,backend and Mode4/5/holdout policy-continuity evidence,then affected16.8artifacts. |
+
+P1/P2implementation must preserve these exact boundaries:current targets use
+fixed ticks/lots,not a frozen percentage-Q0/VWAP contract. Nonempty recorded
+reports currently reject every algorithm/package bundle,not merely some such
+combinations (`core/order_execution.py`,native `order_request/mod.rs`). Register
+any required ingress extension and no-double-accounting proof before use.
+Existing Nautilus/Binance backtest integration is not absent;it does not certify
+the proposed native Binance/OKX attached-order translation profiles.
+
+Funding is not a fixed fourth phase after every intrabar fill:insert each
+settlement at its declared clock,retain the approved funding-before-fill tie
+where applicable,and recheck maintenance afterward. Genuine opening maintenance
+failure still precedes an ordinary opening exit;negative free initial margin
+alone does not establish liquidation. Preserve specialized-intrabar scope and
+historical V2reproduction rather than labeling every endpoint defective.
+Official Binance/OKX references in the linked report were rechecked;triggered,
+accepted and filled remain distinct. No production/default change,build,new
+financial execution,optimizer,CI or release is authorized by this revalidation.
+
 **Current Rust event unit result / 2026-11-18 UTC:**
 [report](../docs/upgrades/q121-16/EVENT_PARENT_RUST_UNIT_REPORT.md),
 [index](../docs/upgrades/q121-16/event_parent_rust_unit_result.json). Offline
