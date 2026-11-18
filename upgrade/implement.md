@@ -49963,6 +49963,161 @@ No native/account/build/16.7/CI/release; whole16.6stillopen. Any gate-scope
 change must be prospective and owner-approved, never a readiness-flag rewrite.
 
 <a id="q121-16-7"></a>
+<a id="q121-16-7-execution-p0-p3"></a>
+**Owner-requested P0--P3 verification and proposed correction / 2026-11-18 UTC:**
+Status `REVIEW_COMPLETE / EIGHT_V3_COUNTEREXAMPLES / IMPLEMENTATION_AWAITS_APPROVAL`.
+[Review report](../docs/upgrades/q121-16/EXECUTION_P0_P3_REVIEW_REPORT.md),
+[admission](../docs/upgrades/q121-16/EXECUTION_P0_P3_REVIEW_ADMISSION.md),
+[machine index](../docs/upgrades/q121-16/execution_p0_p3_review_result.json).
+This is a dependency-ordered amendment within existing16.7 EXM01--06, before
+final16.8, not four additional roadmap phases or a change to310/96counts.
+Latest owner request authorizes checking and writing this plan, not production
+implementation of P0--P3. Earlier completed parent/OCO/named-open evidence keeps
+its exact scope; no old FAIL or accepted fidelity limit becomes PASS.
+
+**Goal / Guide / Baseline:** make declared next-open and contingent execution
+causal and financially consistent, expose reusable multi-TP execution where
+expressible, and carry the same frozen policy into Mode4/5/holdout. Baseline
+`8f2ea68`; follow [guide13](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#chapter-13),
+[Q121-10](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-10),
+[Q121-15](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-15),
+[guide42](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#v14-testplan),
+[execution clock](../docs/contracts/v1_1_execution_clock.md),
+[Q121-10 profiles](../docs/upgrades/q121-10/oco_bracket_profiles.md),
+[architecture](../docs/architecture/execution-plan.md) and
+[completion authority](../docs/upgrades/q121-16/COMPLETION_EXECUTION_CONTRACT.md).
+No live exchange OMS, new account ledger, silent fee/sizing/margin relaxation,
+automatic sampler/Ridge change or unregistered optimizer/study rerun.
+
+**Verified Findings / Limits:**24new Python public controls,all complete objects
+saved before comparison;20V3 and4V2. V3 has8next-open counterexamples/12agreeing
+terminal controls;4V2comparators agree with the frozen close convention.
+At capital1000/19contracts/price100/leverage2/fee0.0004,solvent next-open exits
+should leave998.48(no gap),618.632(long open80)or618.328(short open120),but
+current V3liquidates to0before matching. Positive-equity-under-maintenance and
+negative-equity controls still require liquidation;terminal agreement does not
+certify event timing. Static/reactive Python are executed;Rust generic has the
+same ordering by source review only,not new compiled/runtime parity. Specialized
+intrabar already checks open margin first and must not be mislabeled the same
+defect. Existing financial `AlgorithmBracket` supports up to64targets,partial
+budgets and last/mark/index;single-TP OHLC integration and common relative
+specification remain gaps. Generic virtual protection/TP commitment contention
+is a disclosed profile limit,not venue-native reserved protection.
+
+**P0 -- Execution Clock And Policy Freeze (Blocking):**
+- Register an immutable corrected clock/version and compatibility/migration
+  decision before financial source edits. Preserve V2historical reproduction;
+  old V3close-risk convention remains labeled legacy,not chronological proof.
+  New wheel capability must reject unsupported corrected requests before any
+  mutation. Do not silently redefine old contract IDs or defaults.
+- At open,MTM carried actual positions from prior valuation using declared risk
+  feed;apply due opening events/expiry under a sealed tie rule,check genuine
+  maintenance failure,then process eligible opening commands. Negative free
+  initial margin alone does not bar a valid reduce-only exit. Check risk/fees
+  after each accepted fill;no always-exit-first or disabled-liquidation shortcut.
+- Opening admission must not consult the future close/equity or later H/L.
+  Unavailable/stale mark/index must reject or use an explicitly modeled profile,
+  not silently substitute last. Account scope remains gross-cross/netting unless
+  a separately supported capability is declared;no implied isolated/hedge model.
+- Process remaining ordered path segments,activated children and maintenance
+  crossings chronologically. Explicit OHLC/OLHC is a modeled path,not observed
+  ticks;unknown path needs an explicit conservative/ambiguous/reject disposition.
+  A child cannot consume extrema preceding its actual parent fill. Seal tie
+  priorities for order/risk crossings,expiry,cancel/replacement and activation.
+- Interleave funding at its actual declared settlement boundary,not always last
+  in the bar. Freeze entitlement quantity,rate/price source,economic/available
+  clocks and same-timestamp ordering;retain prior funding-before-fill convention
+  where applicable. Recheck margin after carry;no bar-label/timezone shift.
+  Only after close processing commit context for new decisions.
+- Freeze worksheet per strategy/profile:entry market/limit/stop/stop-limit,
+  TP resting-limit versus triggered market/limit,trigger source/comparator,
+  absolute/relative levels and anchor,sizing/lot rounding,partial-entry handling,
+  first/full/terminal activation,Q0/VWAP freeze,runner,reversal,terminal policy.
+  Unspecified combinations fail before search,not an optimistic default.
+
+**P1 -- Shared Bracket And Bounded OHLC Multi-TP Integration:**
+- Inventory/reuse `OrderCommand`,`AlgorithmBracket`,`ProfitTarget`,exact numeric
+  units,lot grids,package quantity links,parent facts and canonical financial
+  owner. The proposed `LevelSpec`/`QuantitySpec`/`TriggerSpec`/`BracketSpec`,
+  `ContingentOrderResolver`/`BracketCampaignState` are design roles,not permission
+  to duplicate existing enums,mutable accounts or independently computed PnL.
+- Levels distinguish absolute price,point/tick distance and percent,anchored to
+  permitted signal price or actual fill/VWAP. A price interval is not a fill
+  policy. Resolve dependent levels only after actual fills;validate positivity,
+  side/tick/minimum rules and immutable source/cutoff identities.
+- Quantities distinguish fixed lots,percentage of actual eligible filled Q0 and
+  residual. Freeze incremental versus terminal Q0/VWAP and later-fill resizing;
+  round on lot grid,allocate dust explicitly. Cumulative exits<=actual entries;
+  pending/working/cancel-pending exits keep their commitments. Rejected children
+  leave visible protection deficits,not invented fills or released reservations.
+- Keep TP1independent of TP2--4and runner;stop covers eligible remaining exposure
+  under explicit cancellation/arbitration,not an all-siblings-one-OCO shortcut.
+  Do not promise continuously reserved protection from today's virtual guards.
+- Prefer extending the existing specialized evaluator/typed intent tape. A thin
+  `intrabar_multi_tp(...)` is a proposed name only;decide after shared-plan/API
+  review. Compile bar-based Fib-style intents where semantics are representable;
+  otherwise reject/use the existing callback owner explicitly. No hidden replay
+  or callback loop per bar merely to adapt a fully expressible tape.
+
+**P2 -- Product/Venue Translation And Lifecycle Profiles:**
+- Separate proposed BinanceUsdMExecutionAdapter/OKXSwapExecutionAdapter roles as
+  backtest/recorded-event translation profiles,not live REST/WebSocket clients.
+  Version product/account applicability,routing,quantity denomination,multiplier,
+  tick/lot/minimum,trigger source,type/field combinations and source revisions.
+  Unsupported account inventory/feeds/profile combinations reject before mutation.
+- Use official documents with retrieval/effective/knowledge dates. Current rules
+  used historically require explicit counterfactual consent. Generic synthetic
+  bracket,standalone algo and attached/split venue bracket are not equivalent.
+  Keep `full_or_cancel` terminal-with-fill distinct from strict-full activation.
+- Define partial parent/TP,Q0/VWAP and residual,reject/cancel/fill race,expiry,
+  corrections/dedup/reconciliation and Close-All ownership. A campaign cannot
+  close unrelated shared inventory without an explicit account-level mandate.
+  Trigger/ack/accepted/working/partial/filled/canceled are separate states.
+- Recorded reconnect snapshots/reports may reconcile only supported ingress
+  combinations. If algorithm+recorded reports needs a contract extension,register
+  it and prove no double accounting first. Live authenticated reconnect/queue
+  fidelity remains outside this amendment;not a reason to construct a live OMS.
+
+**P3 -- Validation, WFO Continuity And Artifact Closure:**
+| Gate | Required Evidence Before PASS |
+| --- | --- |
+| Clock/risk | Original8counterexamples corrected;calm/V2compatibility preserved;genuine positive-under-MM/insolvent open still liquidates;entry admission independent of future close;funding/open/close/tie and multi-symbol stress assumptions explicit. |
+| Parent/children | Long/short x open/intrabar entry x gap/both-touch x partial/full/terminal;changed actual fill changes bracket;no pre-entry extrema;stop-limit may remain triggered-unfilled;no discarded historical ambiguity. |
+| Multi-TP lifecycle | TP1does not cancel later targets/runner;partial TP and late parent fills;rounding/dust;reject/cancel rejection/fill race;no oversell or early reservation reuse;terminal residual/protection deficit reported. |
+| Causality | Mutate future bars/rates/labels without changing earlier commands;causal expected traces independent of implementation;positive permitted-fill mutation must affect subsequent levels/quantity. |
+| Accounting/reporting | Order transitions,actual quantities/prices,fees,funding,margin,equity and campaign cost allocation reconcile;reuse EXM04/05closed-outcome producer/reducers,no bar-win-rate substitute,no invented liquidation fill. |
+| Backend/retention | Python oracle,compiledNumba and Rust only where the identical contract is advertised;score/compact/audit accounting parity,ownership/rollback/reset/segmentation;unsupported shape guarded. Library units alone are not installed/public PASS. |
+| Mode4/5/holdout | Same policy/profile hash and declared reset/carried account schedule across evaluation;campaigns spanning folds retain entry-time bracket provenance,only explicit future-effective amend may change it;selected audit matches score and no stale intent tape. |
+| Performance/artifacts | Measure matched expressible tape versus callback and fresh/prepared costs,physical work/RSS/output,not a speed promise;changed economics separate from B0/B1perf claims;exact source/FFI/wheel/sdist/installed/docs requalification in16.8before release review. |
+
+**Execution / Resources / Cleanup:**implementation begins only after owner
+approval of this proposal,then tiny algebraic/source tests before runtime.
+Register exact affected route/case roster,output bounds,source/artifact pins and
+whole-queue runtime forecast before each native/build/study lane. Existing
+completion ceilings remain:oneworker/numeric thread,sourceRSS512MiB/runtime2GiB,
+RAMavailable>=512MiB,diskreserve>=5GiBpluswholeforecast;no arbitrary long-study
+launch or reduced trials/horizon to make time. Existing findings/economic studies
+stay historical;reuse by dependency identity,rerun only invalidated required
+proof. Preserve complete outputs before assertions/renderer and every FAIL;
+host ownership/hash custody and exact inactive scratch cleanup each lane.
+Review lane itself:60min/300commandseconds,retained32MiB+publication8MiB/
+scratch16MiB;24interpreted accounts,no native/JIT/build/optimizer/CI/release.
+
+**Deliverables / Exit / Debt:**versioned clock+policy worksheet,shared typed
+resolver/campaign specification,venue eligibility matrix,named expected traces,
+full result/reason/ambiguity/accounting ledgers,route/WFO/retention/performance
+matrix,docs/examples and affected16.8invalidation map. P0blocks chronological
+next-open certification;P1/P2are capability work,not automatically existing
+bugs. No partial suite,venue documentation or terminal-equity agreement can
+certify all gates. Keep16.7/16.8and EXM04/05OPEN until actual proofs and any
+explicit owner scope disposition;no automatic release or default promotion.
+
+**Journal:**2026-11-18review/admission/source sidecar complete;24actual public
+returns captured,8V3mismatches,16contract-specific terminal agreements;
+architecturePASS. Official Binance/OKX current docs reviewed;multi-TP reuse and
+virtual-stop limitation confirmed by source. Correction plan only;financial
+production/defaults unchanged. Full custody/cleanup indexed in linked receipt.
+
 **Current Rust event unit result / 2026-11-18 UTC:**
 [report](../docs/upgrades/q121-16/EVENT_PARENT_RUST_UNIT_REPORT.md),
 [index](../docs/upgrades/q121-16/event_parent_rust_unit_result.json). Offline

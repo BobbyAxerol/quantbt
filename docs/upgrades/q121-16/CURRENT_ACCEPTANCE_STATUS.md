@@ -21,6 +21,21 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**P0--P3 execution review,18November2026UTC:**
+[report](EXECUTION_P0_P3_REVIEW_REPORT.md),
+[plan](../../../upgrade/implement.md#q121-16-7-execution-p0-p3).
+24new interpreted Python public controls/24complete objects:8V3next-open
+counterexamples,12V3agreeing terminal controls,4V2legacy agreements. Generic
+whole-bar risk liquidation precedes valid solvent opening exits;opening
+maintenance failures must still liquidate. Rust generic ordering is a source
+finding,not fresh runtime parity;specialized intrabar is a different contract.
+Existing financial multi-TP primitives must be reused;venue profiles and OHLC
+multi-TP integration are not claimed implemented. Funding must follow declared
+settlement clocks,not universally the last intrabar phase. P0--P3correction
+proposal awaits owner approval;no production/default/native/JIT/build/optimizer
+change. ArchitecturePASS does not fix financial counterexamples.16.7/16.8and
+official closed-trade outcome/reporting work remain OPEN,noCI/release.
+
 **Current Rust engine/execution units,18November2026UTC:**
 [report](EVENT_PARENT_RUST_UNIT_REPORT.md),
 [index](event_parent_rust_unit_result.json). Exact retained binaries collect
