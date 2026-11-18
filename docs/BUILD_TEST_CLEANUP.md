@@ -1,5 +1,15 @@
 # Build And Test Cleanup
 
+Latest Q121-16.7 [process scalar-pool lifetime](upgrades/q121-16/PROCESS_PUBLIC_LIFETIME_REPORT.md):
+197tests/37subtests/architecture/144parent-worker calls/fullcold PASS in scoped
+five-child-generation owner;151callers/150financial tasks,all FAILs kept,
+0finance retry/productionchange/build/optimizer. Host152PIDs/80,519protected/
+oneexactplanpreimage;fourinactivefiles/fourinternalpytestlinks removed without
+following,scratch0/free+12,472,320B/final5,464,993,792B/5,859,562inodes,
+HWM81,932,288B/retained19,382,272Bbeforepublication/64MiB. Exactsource/wheel/
+allpackets/errors/FAILs/data/alphas/env/offlinecachekept,no repeated429dedup.
+Freshstaging required nextuse. Otherowners/fullWFO/performance/16.8OPEN,noCI/release.
+
 Latest Q121-16.7 [numeric R1 audit/scalar lifetimes](upgrades/q121-16/NUMERIC_PUBLIC_LIFETIME_REPORT.md):
 153current pure/architecture/two144-cycle passes/fullcold PASS in scoped owner.
 328calls total includes32interrupted prefix;3supervisor FAILs preserved,no cold

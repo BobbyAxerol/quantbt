@@ -50160,6 +50160,36 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Process public-lifetime result /2026-11-18UTC:**
+[report](../docs/upgrades/q121-16/PROCESS_PUBLIC_LIFETIME_REPORT.md),
+[index](../docs/upgrades/q121-16/process_public_lifetime_result.json).
+197currenttests/37subtests/architecture/exact12f85765/source5startup/fullcold
+PASS:144calls on one parent ForkReactiveWfoWorkerV1, five child generations2--6,
+not one Core144times.151caller attempts/150financial tasks,144nativecompletions/
+143normalparentreturns/3callbackerrors/3activecancels/1predispatchcancel and one
+retained off-pilot harness error. Original nativefinance reused,no redispatch.
+Captured146starts/4,567commands/fills/18,313committedsteps;4tasksworkunknown,
+physicalscored_bars/fullsixcounter/whole-WFO lineage unavailable. WarmRSSrange
+65,536B/slope983.49B/cycle;epoch-boundCore/marketrefs2/3,parentrefs4;liveFD/thread
+9/1parent,11/1child;released5/1/nochild. Seven graceful closes/escapedchecksPASS.
+Three supervisor FAILs/preimages/costs kept,0production/Rust/build/optimizer
+change. Host152PIDs/80,519protected/scratch0;all source/artifacts/packets/data/env
+kept,no repeated429dedup. Metric-executor/Python/Rustcallback/sparse/block/batch/
+staticrefs/otherowners/fullWFO/scoring/strictperf/clonepolicy/16.8remainmandatory.
+No completeRC05/RC12/wholephasePASS,scope reduction,CI orrelease.
+
+**Process public-lifetime admission /2026-11-18UTC:**
+[registered tranche](../docs/upgrades/q121-16/PROCESS_PUBLIC_LIFETIME_ADMISSION.md)
+qualifies existing ForkReactiveWfoWorkerV1 scalar-pool transport,real forks/
+callback errors/activecancel/discard/close and segmented144parent-worker calls.
+Source/codec/safe-fork/exact12f85765gates beforefive pilots+onezero-dispatch cancel,
+measured forecast beforemain;max150financialtasks/151caller attempts. Child-local
+full original output beforeIPC,actualwire buffers,boundedfingerprint;activekill
+native counters unknown,contextwitness separate. No production/nativebuild or
+optimizer;source600s,total1800s+180booking,RSS2GiB,64MiBretained/16MiBscratch,
+5GiB+80MiBforecast,11:00UTCstop. Metricwitness/Python/Rustcallback/batch/staticrefs/
+otherowners/fullWFO/scoring/performance/clonepolicy/16.8remain mandatory.
+
 **Numeric public-lifetime result /2026-11-18UTC:**
 [report](../docs/upgrades/q121-16/NUMERIC_PUBLIC_LIFETIME_REPORT.md),
 [index](../docs/upgrades/q121-16/numeric_public_lifetime_result.json).

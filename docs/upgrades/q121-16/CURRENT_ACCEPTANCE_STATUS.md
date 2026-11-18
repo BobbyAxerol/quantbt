@@ -20,6 +20,23 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Latest persistent process scalar-pool lifetime, 18 November 2026 UTC:**
+[Report](PROCESS_PUBLIC_LIFETIME_REPORT.md), [index](process_public_lifetime_result.json).
+197 current tests/37 subtests, architecture/exact-wheel/startup, cold pilot reuse,
+144 calls on one parent worker and full cold census PASS. Five main child
+generations2--6 are explicit, not one Core144times.151callers/150financial tasks:
+144native completions/143normal parent returns,3callback errors/3active cancels/
+1predispatch cancel/1retained parent harness error. No account redispatch.
+Captured146starts/4,567commands/fills/18,313committedsteps;4tasks work unknown,
+scored_bars/fullsixcounter/whole-WFO lineage unavailable. Warm RSS range65,536B,
+slope983.49B/cycle;Core/marketrefs2/3,parentrefs4;live FD/thread9/1parent,11/1child,
+released5/1/nochild. Seven graceful closes and escaped-value checksPASS.
+Three supervisor FAILs and all costs retained;0production/nativebuild/optimizer
+change. Host152PIDs/80,519protected/scratch0;all packets/artifacts/data/env kept,
+429-group dedup not repeated. Metric-executor/Python/Rustcallback/sparse/block/
+batch/staticrefs/otherowners/fullWFO/scoring/strictperformance/clonepolicy/16.8
+remain OPEN. This is not complete RC05/RC12, fullphase or CI/releasePASS.
+
 **Latest numeric R1 audit/scalar lifetime qualification,18November2026UTC:**
 [report](NUMERIC_PUBLIC_LIFETIME_REPORT.md),[index](numeric_public_lifetime_result.json).
 153current pure/architecture/exact12f85765staging/startup/full cold census PASS.
