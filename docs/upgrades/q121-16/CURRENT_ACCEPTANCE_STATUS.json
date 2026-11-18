@@ -5,6 +5,28 @@
   "completion_current": {
     "phase": "Q121-16.7",
     "current_source_native_status": "SCOPED_EVENT_AND_NAMED_INTRABAR_SOURCE_PASS_COMPILED_NATIVE_AND_OTHER_GATES_OPEN",
+    "reactive_reducer_receipt_source": {
+      "as_of": "2026-11-18",
+      "report": "docs/upgrades/q121-16/REACTIVE_REDUCER_RECEIPT_SOURCE_REPORT.md",
+      "index": "docs/upgrades/q121-16/reactive_reducer_receipt_source_result.json",
+      "status": "INTERNAL_PRODUCER_UNITS_PASS_EXTERNAL_TRANSPORT_AND_WHOLE_LEDGER_OPEN",
+      "source_baseline": "015ef79",
+      "current_standalone_rust_units_pass": 12,
+      "original_pre_review_standalone_units_pass": 10,
+      "native_tests_typecheck": "PASS",
+      "shared_owner_integration_witnesses_authored_not_run": 3,
+      "score_fields_float_bits_compared": 18,
+      "score_fields_integer_compared": 3,
+      "v1_json_and_scored_bars_null_preserved": true,
+      "external_getter_or_transport_qualified": false,
+      "python_original_metric_observer_qualified": false,
+      "python_financial_calls": 0,
+      "wheel_producers": 0,
+      "optimizer_calls": 0,
+      "six_counter_complete": false,
+      "whole_phase_qualified": false,
+      "ci_release": false
+    },
     "public_outcome_projection": {
       "as_of": "2026-11-18",
       "report": "docs/upgrades/q121-16/OUTCOME_PROJECTION_SOURCE_REPORT.md",

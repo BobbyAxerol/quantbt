@@ -49963,6 +49963,35 @@ No native/account/build/16.7/CI/release; whole16.6stillopen. Any gate-scope
 change must be prospective and owner-approved, never a readiness-flag rewrite.
 
 <a id="q121-16-7"></a>
+**Reducer-owned scoring receipt source admission / 2026-11-18 UTC:**
+[Contract](../docs/upgrades/q121-16/REACTIVE_REDUCER_RECEIPT_SOURCE_ADMISSION.md),
+[current report](../docs/upgrades/q121-16/REACTIVE_REDUCER_RECEIPT_SOURCE_REPORT.md),
+[index](../docs/upgrades/q121-16/reactive_reducer_receipt_source_result.json),
+baseline015ef79,continuing actual-work authority. Instrument original reducer
+mark entry/completion,finite bar/daily acceptance and terminal population
+selection;optional fixed-size receipt only with existing physical capture.
+Mirror progress into shared work owner without error-harvest finalization,
+default score changes or new account. Standalone original/capture-off/on Rust
+score comparison and unit roster required;source integration separately checked.
+V1JSON/capability/strict validator and scored_bars=None unchanged:marks are not
+return samples or an approved cross-backend scored-bar mapping. External getter/
+schema/process/whole-WFO/native-installed/Python-observer proof still required;
+this producer increment is not six-counter/phase completion. Fresh90min/
+900commandseconds,oneworker/thread,sourceRSS512MiB/compile2GiB,scratch2GiB/
+retained64MiB/publication8MiB,diskreserve5GiBpluswholeforecast,RAM>=512MiB.
+Offline standalone Rust units and bounded native-test typecheck only;no wheel,
+Python finance/JIT/optimizer/network/CI/release. Exact sources/binary/FAILs/
+preimages retained;host custody and exact inactive compiler cleanup before exit.
+Current post-review12compiled standalone scorer units/native test typecheck/
+architecturePASS;all18f64+3integer fields agree with original/capture-off/on in
+fourclockfixtures;5actualmarks can select2daily samples. Independent review's
+extra per-mark mutex removed;actual duplicate/after-finalization reducer tests
+added. Three shared-owner integration witnesses authored/typechecked NOT_RUN.
+Original compile/list prelaunch failures,pre-review10PASS/typecheck and complete
+costs remain;no Python financial/optimizer rerun. Internal source increment only,
+externalgetter/versionedtransport/process/native-public/installed/Python metric
+owner and fullsixcounter/16.7/16.8remain OPEN,not narrower completion.
+
 **Outcome projection source correction admission / 2026-11-18 UTC:**
 [Contract](../docs/upgrades/q121-16/OUTCOME_PROJECTION_SOURCE_ADMISSION.md),
 [current report](../docs/upgrades/q121-16/OUTCOME_PROJECTION_SOURCE_REPORT.md),

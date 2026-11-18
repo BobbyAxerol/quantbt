@@ -6,6 +6,11 @@
 //! `NativeEventScoreRequirements::scalar_score_contract` reducer semantics
 //! with fixed-size state plus one position-sized vector.
 
+#[path = "reactive_score_work.rs"]
+pub(crate) mod work;
+
+use work::ReducerWorkReceiptV1;
+
 const NS_PER_DAY: i64 = 86_400_000_000_000;
 
 #[derive(Clone, Copy, Debug, Default)]
@@ -71,6 +76,7 @@ pub(crate) struct ReactiveScoreSnapshotV1 {
 /// because the score contract explicitly exposes per-symbol activity metrics.
 #[derive(Debug)]
 pub(crate) struct ReactiveOnlineScoreV1 {
+    work: Option<ReducerWorkReceiptV1>,
     initial_capital: f64,
     trading_days: f64,
     bar_annualization: f64,
@@ -139,6 +145,7 @@ impl ReactiveOnlineScoreV1 {
             return Err("reactive scalar score tape timestamps must be monotonic".to_owned());
         }
         Ok(Self {
+            work: None,
             initial_capital,
             trading_days: trading_days as f64,
             bar_annualization,
@@ -191,10 +198,26 @@ impl ReactiveOnlineScoreV1 {
         })
     }
 
+    pub(crate) fn enable_work_capture(&mut self) {
+        let receipt = self.work.get_or_insert_with(Default::default);
+        if self.previous_equity.is_some() {
+            receipt
+                .invalid_reason
+                .get_or_insert("CAPTURE_ENABLED_AFTER_FIRST_MARK");
+        }
+    }
+
+    pub(crate) fn work_snapshot(&self) -> Option<ReducerWorkReceiptV1> {
+        self.work
+    }
+
     #[inline]
     fn observe_bar_return(&mut self, value: f64) {
         if !value.is_finite() {
             return;
+        }
+        if let Some(work) = &mut self.work {
+            work.accept_bar();
         }
         self.bar.push(value);
         if value > 0.0 {
@@ -214,6 +237,9 @@ impl ReactiveOnlineScoreV1 {
     fn observe_daily_return(&mut self, value: f64) {
         if !value.is_finite() {
             return;
+        }
+        if let Some(work) = &mut self.work {
+            work.accept_daily();
         }
         self.daily.push(value);
         if value > 0.0 {
@@ -263,6 +289,9 @@ impl ReactiveOnlineScoreV1 {
         initial_margin: f64,
         maintenance_margin: f64,
     ) -> Result<(), String> {
+        if let Some(work) = &mut self.work {
+            work.enter_mark();
+        }
         if !equity.is_finite()
             || !initial_margin.is_finite()
             || !maintenance_margin.is_finite()
@@ -322,6 +351,9 @@ impl ReactiveOnlineScoreV1 {
         }
         self.daily_day = Some(day);
         self.daily_close = Some(equity);
+        if let Some(work) = &mut self.work {
+            work.complete_mark();
+        }
         Ok(())
     }
 
@@ -335,6 +367,9 @@ impl ReactiveOnlineScoreV1 {
         }
 
         let use_daily = self.daily_points >= 2;
+        if let Some(work) = &mut self.work {
+            work.finish(use_daily);
+        }
         let (
             moments,
             downside_sq,

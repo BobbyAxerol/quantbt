@@ -247,6 +247,13 @@ fn single_real_dispatch_and_metric_observations_match_financial_capture_off() {
             );
             let work = on.physical_work_snapshot(py).unwrap().unwrap();
             assert_eq!(text(&work, "status"), "COMPLETE");
+            let receipt = on.physical_work.as_ref().unwrap().score_receipt();
+            assert_eq!(receipt.is_some(), scalar);
+            if let Some(receipt) = receipt {
+                assert_eq!(receipt.completed_marks, 6);
+                assert_eq!(receipt.selected_samples, Some(6));
+                assert!(receipt.finalized);
+            }
             assert_eq!(uint(&work, "python_callback_dispatches"), Some(6));
             assert_eq!(
                 uint(&work, "metric_observations_completed"),
@@ -493,7 +500,7 @@ fn invalid_batch_identity_roster_is_rejected_before_any_owner_is_attached() {
 fn observation_failure_overflow_and_poison_never_become_fabricated_success() {
     let work = ReactiveWorkV1::single([1; 32], true);
     work.enter_observation(31);
-    work.complete_observation(31, false);
+    work.complete_observation(31, false, None);
     assert_eq!(work.lock().observations_entered, Some(1));
     assert_eq!(work.lock().observations_completed, Some(0));
     assert!(work.lock().observation_failed);
@@ -512,8 +519,8 @@ fn observation_failure_overflow_and_poison_never_become_fabricated_success() {
 fn duplicate_observation_completion_is_detected_and_terminal_state_is_frozen() {
     let work = ReactiveWorkV1::single([2; 32], true);
     work.enter_observation(31);
-    work.complete_observation(31, true);
-    work.complete_observation(31, true);
+    work.complete_observation(31, true, None);
+    work.complete_observation(31, true, None);
     assert_eq!(work.lock().observations_completed, Some(1));
     assert_eq!(
         work.lock().invalid_reason,
@@ -522,7 +529,39 @@ fn duplicate_observation_completion_is_detected_and_terminal_state_is_frozen() {
     work.finish(false, None, None);
     work.callback();
     work.enter_observation(32);
-    work.complete_observation(32, true);
+    work.complete_observation(32, true, None);
     assert_eq!(work.lock().callbacks, Some(0));
     assert_eq!(work.lock().observations_completed, Some(1));
+}
+
+#[test]
+fn reducer_receipt_prefix_survives_shared_owner_drop_without_finalization() {
+    let mut reducer =
+        crate::reactive_score::ReactiveOnlineScoreV1::new(1000., 1, 365, 8760., 0, 2).unwrap();
+    reducer.enable_work_capture();
+    let owner = ReactiveWorkV1::single([3; 32], true);
+    reducer.observe(0, 1000., &[0.], 0., 0.).unwrap();
+    owner.record_score_receipt(reducer.work_snapshot());
+    assert!(reducer.observe(1, f64::NAN, &[0.], 0., 0.).is_err());
+    owner.record_score_receipt(reducer.work_snapshot());
+    owner.finish(false, None, None);
+    let retained = owner.clone();
+    drop(reducer);
+    drop(owner);
+    let receipt = retained.score_receipt().unwrap();
+    assert_eq!((receipt.entered_marks, receipt.completed_marks), (2, 1));
+    assert!(!receipt.finalized);
+    assert_eq!(receipt.selected_population, None);
+}
+
+#[test]
+fn callback_only_and_scoring_disabled_owners_do_not_gain_score_receipts() {
+    let receipt = Some(crate::reactive_score::work::ReducerWorkReceiptV1::default());
+    for owner in [
+        ReactiveWorkV1::single([4; 32], false),
+        ReactiveWorkV1::batch([5; 32]),
+    ] {
+        owner.record_score_receipt(receipt);
+        assert!(owner.score_receipt().is_none());
+    }
 }

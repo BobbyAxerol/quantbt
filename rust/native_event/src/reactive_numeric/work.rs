@@ -1,5 +1,6 @@
 //! Opt-in source observations, not account, callback or scheduler state.
 
+use crate::reactive_score::work::ReducerWorkReceiptV1;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use quantbt_engine::session::InteractiveWorkSnapshotV1;
@@ -24,6 +25,7 @@ struct WorkState {
     last_entered_bar: Option<usize>,
     last_completed_bar: Option<usize>,
     observation_failed: bool,
+    score_receipt: Option<ReducerWorkReceiptV1>,
     physical: Option<InteractiveWorkSnapshotV1>,
     invalid_reason: Option<&'static str>,
 }
@@ -51,6 +53,7 @@ impl ReactiveWorkV1 {
             last_entered_bar: None,
             last_completed_bar: None,
             observation_failed: false,
+            score_receipt: None,
             physical: None,
             invalid_reason: None,
         })))
@@ -123,7 +126,12 @@ impl ReactiveWorkV1 {
         state.last_entered_bar = Some(bar);
     }
 
-    pub(super) fn complete_observation(&self, bar: usize, succeeded: bool) {
+    pub(super) fn complete_observation(
+        &self,
+        bar: usize,
+        succeeded: bool,
+        score_receipt: Option<ReducerWorkReceiptV1>,
+    ) {
         let mut state = self.lock();
         if state.status != "ACTIVE" {
             return;
@@ -142,6 +150,7 @@ impl ReactiveWorkV1 {
         } else {
             state.observation_failed = true;
         }
+        state.score_receipt = score_receipt;
     }
 
     pub(super) fn finish(
@@ -159,6 +168,19 @@ impl ReactiveWorkV1 {
         if invalid_reason.is_some() {
             state.invalid_reason = invalid_reason;
         }
+    }
+
+    pub(super) fn record_score_receipt(&self, receipt: Option<ReducerWorkReceiptV1>) {
+        let mut state = self.lock();
+        if state.status != "ACTIVE" || !state.scalar_metrics {
+            return;
+        }
+        state.score_receipt = receipt;
+    }
+
+    #[cfg(test)]
+    pub(super) fn score_receipt(&self) -> Option<ReducerWorkReceiptV1> {
+        self.lock().score_receipt
     }
 
     pub(super) fn payload<'py>(

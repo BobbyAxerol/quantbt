@@ -92,6 +92,14 @@ capture, a new cancellation API or permission to reset carried accounts.
 
 ## Reactive Source Capture
 
+The [internal reducer receipt increment](upgrades/q121-16/REACTIVE_REDUCER_RECEIPT_SOURCE_REPORT.md)
+now counts actual mark reductions and accepted bar/daily samples at the native
+scorer. Twelve standalone compiled units and native test type-check qualify
+that source increment, not an installed consumer. Versioned external getter/
+schema/process transport and scoring-calendar mapping are still required;
+V1 payloads and `scored_bars=None` remain unchanged. In particular, native
+objective reduction does not measure subsequent Python original-result metrics.
+
 Experimental opt-in numeric adapter integration is explicit, separate from
 the target ledger above. It requires the matching native
 `REACTIVE_PHYSICAL_WORK_SCHEMA_V1` marker/classes; an old wheel rejects an

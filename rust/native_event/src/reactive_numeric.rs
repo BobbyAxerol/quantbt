@@ -2959,7 +2959,7 @@ impl ReactiveNumericRunnerCore {
                 step.maintenance_margin,
             );
             if let Some(work) = &output.physical_work {
-                work.complete_observation(bar, observation.is_ok());
+                work.complete_observation(bar, observation.is_ok(), reducer.work_snapshot());
             }
             observation?;
         }
@@ -3651,7 +3651,7 @@ impl ReactiveNumericRunnerCore {
             ));
         }
         let n_symbols = self.inner.market.n_symbols;
-        let score_reducer = if self.retention.scalar_metrics {
+        let mut score_reducer = if self.retention.scalar_metrics {
             Some(
                 ReactiveOnlineScoreV1::new(
                     self.inner.initial_capital,
@@ -3670,6 +3670,11 @@ impl ReactiveNumericRunnerCore {
         } else {
             None
         };
+        if self.physical_work.is_some()
+            && let Some(reducer) = score_reducer.as_mut()
+        {
+            reducer.enable_work_capture();
+        }
         Ok(ReactiveRunData {
             physical_work: self.physical_work.clone(),
             final_positions: vec![0.0; n_symbols],
@@ -3843,6 +3848,9 @@ impl ReactiveNumericRunnerCore {
     fn finish_run_output(&self, output: &mut ReactiveRunData) {
         if let Some(mut reducer) = output.score_reducer.take() {
             output.score_snapshot = Some(reducer.finish());
+            if let Some(work) = &output.physical_work {
+                work.record_score_receipt(reducer.work_snapshot());
+            }
         }
         self.capture_terminal_active_orders(output);
     }
