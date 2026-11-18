@@ -50160,6 +50160,39 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Current signal/target public-owner result / 2026-11-18 UTC:**
+[report](../docs/upgrades/q121-16/SIGNAL_TARGET_PUBLIC_OWNER_REPORT.md),
+[index](../docs/upgrades/q121-16/signal_target_public_owner_result.json).
+116pure/current architecture/exact f2fcb0a0 source-origin native/614calls/1848slots,
+both144-cycle lifetimes and full cold census PASS. Observed905signal+881target
+starts/openings,3572commands/fills,117,047,296completed metric-calendar steps;
+48offslots unmeasured,14queued nonexecution. Both account-frontier cancels,
+reset/generation/mode-specific parity/16expected post-finance report faults,
+escaped snapshots/plateau/release PASS. No unexpected failure/finance retry/
+optimizer/model/build; target and signal clocks/schema/units remain distinct.
+Default diagnostic numeric-thread reservations and actual launch env/observed
+threads are disclosed, not a strict one-OS-thread/performance certificate.
+424.412723852guardedseconds+15.573968906cleanup,240splanning/closeout booking,
+same04:00UTCstop. Host161PIDs/68,965pins/oneplanpreimage,4inactivefiles/3internal
+links removed withoutfollowing,scratch0/free+6,234,112B. Core remains source,
+not final installed wheel. Otherowner/fullWFO/scoring/strictperformance/16.8
+mandatory; no whole-phase promotion,CI/release or repeated completed science.
+
+**Current signal/target public-owner admission / 2026-11-18 UTC:** under the
+[registered recommendation](../docs/upgrades/q121-16/SIGNAL_TARGET_PUBLIC_OWNER_ADMISSION.md),
+fresh-stage existing f2fcb0a0 native and separately qualify signal/affected target
+owners through raw off/on parity, account-frontier cancellation/reset, expected
+post-finance report failures, escaped snapshots and144-cycle lifetimes. Signal
+pilot covers all six hooks with separate shared/per-fold/prepared references;
+target keeps its own execution clock/schema. Maximum614calls/1848inputslots/
+1840started-account allowance, not measured starts; no optimizer/model/study
+rerun or build. Pure/architecture/exact origins precede pilots and measured
+whole-queue forecasts; no automatic financial retry. Fresh04:00UTC18November/
+1800commandseconds including240splanning/closeout, source512MiB/runtime2GiB,
+scratch64MiB/retained96MiB plus5GiBreserve. All output/counter/error/custody gates
+remain; shared helpers do not conflate signal and target scoring units. Other
+owners/full-WFO/scoring/strict performance/16.8 remain mandatory, no CI/release.
+
 **Signal/target native qualification result / 2026-11-18 UTC:**
 [report](../docs/upgrades/q121-16/SIGNAL_WFO_NATIVE_QUALIFICATION_REPORT.md),
 [index](../docs/upgrades/q121-16/signal_wfo_native_qualification_result.json).

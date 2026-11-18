@@ -20,6 +20,21 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Latest current public-owner qualification, 18 November 2026 UTC:**
+[report](SIGNAL_TARGET_PUBLIC_OWNER_REPORT.md),
+[index](signal_target_public_owner_result.json). Exact f2fcb0a0 current native,
+core source,116pure/current architecture,614public calls/1848slots and both
+144-cycle lifetimes/full cold census PASS. Observed1786native starts/openings,
+3572commands/fills,117,047,296opening-inclusive steps;48capture-off slots remain
+unmeasured,14queued rows attest nonexecution. Both account-frontier cancels,
+reset/16expected post-finance report faults/escaped snapshots/plateau/release
+PASS;0unexpected failure/financial retry/optimizer/build. Signal and target
+units/clocks remain distinct; not strict single-OS-thread/matched performance
+or full-WFO qualification. Host161PIDs/68,965pins/scratch0, exact staging removed,
+all outputs/source/artifacts/old FAILs kept. The native report below is its
+earlier unit/surface scope, not the latest runtime disposition. Remaining
+owners/full-WFO/scoring/strict performance/16.8 still OPEN; no CI/release.
+
 **Latest current-native qualification, 18 November 2026 UTC:**
 [report](SIGNAL_WFO_NATIVE_QUALIFICATION_REPORT.md),
 [index](signal_wfo_native_qualification_result.json).213current pure/current
@@ -32,9 +47,10 @@ Three FAILs retained/accessor and retention-fixture fixed; embedded NumPy
 environment repaired using the same FFI executable, no FFI rebuild. Old32MiB
 retained overrun81,920B remains NOT_PASS; prospective tail36MiB/post-exit guard.
 Final150hostPIDs/63,913pins/scratch0/native staging removed, exact binaries/
-wheel/source/all failures preserved. Public signal/affected-target lifetimes,
-whole-WFO/other owners/performance and16.8still OPEN. Clone-policy deprecation
-review remains before final freeze; no CI/release or economic-benefit claim.
+wheel/source/all failures preserved. Its then-open public-owner work is now
+qualified above; whole-WFO/other owners/performance and16.8still OPEN. Read-only
+clone-policy review is complete; explicit compatibility policy/tests remain
+before final freeze. No CI/release or economic-benefit claim.
 
 **Latest signal-WFO source, 17 November 2026 UTC:**
 [report](SIGNAL_WFO_WORK_SOURCE_REPORT.md),
@@ -45,9 +61,9 @@ no alternate account/RNG/financial calculation.721current pure nodes/current
 architecture PASS at unchanged threshold; all299historical target wires read
 losslessly without account replay. Two FAILs/713historical PASS kept; three
 read-only reviews complete. Host157PIDs/63,718pins/11preimages, scratch0/no
-files deleted/free-45,056B. Zero new native/compile/build/optimizer. Rust/FFI
-tests authored but NOT_RUN, current native artifact and signal/target lifecycle
-requalification mandatory. The a678/target144-cycle proof below is historical
+files deleted/free-45,056B. Zero new native/compile/build/optimizer in that source
+lane. Its then-NOT_RUN Rust/FFI and runtime work now has separate successor
+qualification above. The a678/target144-cycle proof below is historical
 for its artifact, not current-source qualification. Full WFO/remaining owners/
 strict performance/16.8 OPEN; no CI/release or speedup claim.
 Operational recovery adds17custody/RSS tests and a qualified publisher:

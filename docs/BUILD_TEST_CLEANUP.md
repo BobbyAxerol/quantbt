@@ -1,5 +1,14 @@
 # Build And Test Cleanup
 
+Latest Q121-16.7 [current signal/target public owners](upgrades/q121-16/SIGNAL_TARGET_PUBLIC_OWNER_REPORT.md):
+116pure/architecture/614calls/both144-cycle lifetimes/full cold census PASS;
+0financial retry/optimizer/build,16expected report faults kept. Host161PIDs/
+68,965protected/oneplanpreimage; fourinactivefiles/three internal links removed
+without following, scratch0/free+6,234,112B/final5,663,965,184B/5,866,561inodes.
+HWM56,061,952B/retained25,554,944B before publication/96MiB. All source/full
+outputs/artifacts/oldFAILs/data/alphas/env/cache kept; next native use needs fresh
+exact staging. Other owners/fullWFO/scoring/performance/16.8remain OPEN.
+
 Latest Q121-16.7 [current signal/target native](upgrades/q121-16/SIGNAL_WFO_NATIVE_QUALIFICATION_REPORT.md):
 213pure/current architecture/33batch+99FFI units and exact native-only metadata
 PASS. One default wheel f2fcb0a0/ELF6429aeac; no financial study/optimizer rerun.
