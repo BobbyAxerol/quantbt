@@ -232,6 +232,8 @@ class _ReactiveSelectionEngine(WalkForwardEngine):
             for key, row in rows.items()
         }
         self._precomputed_failures = {}
+        self._precomputed_work_capture = None
+        self._precomputed_work_origins = {}
 
     def merge_precomputed_score_rows(
         self,
@@ -346,10 +348,6 @@ class _ReactiveSelectionEngine(WalkForwardEngine):
         if self._precomputed_score_rows is not None:
             from ..optimization.work_capture import current_capture
             capture = current_capture()
-            if capture is not None and capture._reactive_work is not None:
-                from .reactive_wfo_work import mark_unjoined_branch
-
-                mark_unjoined_branch("precomputed_score_reuse")
             rows: list[dict[str, float]] = []
             missing: list[tuple[str, int, str, int, int]] = []
             for marker in markers:
@@ -364,6 +362,10 @@ class _ReactiveSelectionEngine(WalkForwardEngine):
                     "reactive WFO fixed candidate matrix omitted a precomputed score binding: "
                     f"{missing[0]!r}"
                 )
+            if capture is not None and capture._reactive_work is not None:
+                from .reactive_wfo_batch_work import reuse_origins
+
+                reuse_origins(self, markers)
             return rows
         from ..optimization.work_capture import current_capture
         capture = current_capture()
@@ -667,10 +669,6 @@ def run_cold_oos_segments(runtime: Any, *, folds, selected, params_by_fold):
     results: list[ReactiveWfoFoldResultV1] = []
     from ..optimization.work_capture import current_capture
     capture = current_capture()
-    if capture is not None and capture._reactive_work is not None:
-        from .reactive_wfo_work import mark_unjoined_branch
-
-        mark_unjoined_branch("selected_cold_oos")
     for fold in folds:
         runtime._check_canceled()
         params = dict(params_by_fold.get(int(fold.fold_id), selected.params))
@@ -680,13 +678,18 @@ def run_cold_oos_segments(runtime: Any, *, folds, selected, params_by_fold):
             evaluation_index=fold.test_index,
             stage="selected_outer_oos_cold_audit",
         )
-        strategy = runtime._adapter.build_strategy(params=params, task=task)
-        # A cold audit retains the exact absolute clock used by selection.
-        result = runtime._prepared_runner.run_window(
-            strategy,
-            start_bar=int(task.start_bar),
-            end_bar=int(task.end_bar),
-        )
+        if capture is not None and capture._reactive_work is not None:
+            from .reactive_wfo_cold_work import run_cold_audit
+
+            result, strategy = run_cold_audit(runtime, task, params)
+        else:
+            strategy = runtime._adapter.build_strategy(params=params, task=task)
+            # A cold audit retains the exact absolute clock used by selection.
+            result = runtime._prepared_runner.run_window(
+                strategy,
+                start_bar=int(task.start_bar),
+                end_bar=int(task.end_bar),
+            )
         fingerprint = getattr(strategy, "quantbt_state_fingerprint", None)
         results.append(
             ReactiveWfoFoldResultV1(

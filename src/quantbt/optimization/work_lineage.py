@@ -486,6 +486,62 @@ def physical_task(ordinal, *, allow_unplanned=False):
 
 
 @contextmanager
+def physical_batch():
+    """Enter one shared dispatch without inventing serial participant calls."""
+    collector = owner()
+    if collector is None:
+        yield ()
+        return
+    collector._check()
+    batch = _BATCH.get()
+    current = _TASK.get()
+    if (batch is None or batch.collector is not collector or not batch.open
+            or current is not None and (current._owner is not collector or current.id != batch.parent_task_id)):
+        raise RuntimeError("shared dispatch requires its active original batch")
+    ids = tuple(batch.ids[p] for p in batch.positions)
+    if not ids or any(collector._tasks[i - 1].outcome != "NOT_STARTED" for i in ids):
+        raise RuntimeError("shared physical participants can start only once")
+    for task_id in ids:
+        collector._put(collector._tasks[task_id - 1], outcome="PARTIAL")
+
+    def finish(error):
+        collector._check()
+        for task_id in ids:
+            task = collector._tasks[task_id - 1]
+            if task.outcome != "PARTIAL":
+                raise RuntimeError("shared physical participant changed while dispatch was live")
+            collector._put(task, outcome=_outcome(error),
+                exception_type=None if error is None else _exception_type(error))
+
+    with _finishing(finish):
+        yield ids
+
+
+def reused_tasks(origins):
+    """Reserve source-local reuse relations atomically, without execution."""
+    collector = owner()
+    if collector is None:
+        return ()
+    collector._check()
+    if type(origins) is not tuple:
+        raise TypeError("immutable original reuse roster required")
+    specs = []
+    for row in origins:
+        if type(row) is not tuple or len(row) != 3:
+            raise ValueError("source task, role and labels required for each reuse")
+        source_task_id, role, labels = row
+        if type(source_task_id) is not int or not 1 <= source_task_id <= len(collector._tasks):
+            raise ValueError("existing capture-local source task required for reuse")
+        source = collector._tasks[source_task_id - 1]
+        if source.disposition != "PHYSICAL" or source.outcome != "COMPLETE":
+            raise ValueError("reuse requires a completed original source evaluation")
+        specs.append(TaskSpec(role, labels, source.generation_ids))
+    collector._reserve(tuple(specs))
+    return tuple(collector._register(spec, disposition="CACHE_HIT", outcome="REUSED", source_task_id=row[0])
+                 for spec, row in zip(specs, origins, strict=True))
+
+
+@contextmanager
 def account_scope(span_id):
     collector = owner()
     if collector is None:

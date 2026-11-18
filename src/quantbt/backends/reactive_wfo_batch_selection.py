@@ -325,6 +325,12 @@ class ReactiveWfoBatchSelectionMixinV1:
         rows = scheduler.score_markers(markers)
         engine.merge_precomputed_score_rows(rows)
         engine.merge_precomputed_failures(scheduler.failures)
+        from ..optimization.work_capture import current_capture
+        capture = current_capture()
+        if capture is not None and capture._reactive_work is not None:
+            from .reactive_wfo_batch_work import remember_origins
+
+            remember_origins(engine, scheduler)
         self._score_calls += len(markers)
         self._score_bars += sum(int(marker.task.bars) for marker in markers)
         self._score_seconds += perf_counter() - started

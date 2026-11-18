@@ -1,5 +1,15 @@
 # Build And Test Cleanup
 
+Latest Q121-16.7 [remaining reactive source joins](upgrades/q121-16/REACTIVE_REMAINING_JOIN_SOURCE_REPORT.md):
+664current source/cold tests and architecture PASS,0native/account/optimizer/
+fit/build. Host149PIDs/81,273protected/fiveexact source-document preimages;
+35inactive scratch files/16internal links removed without following,scratch0,
+observedfree+364,544B (not net task saving),HWM57,257,984B. Cache inventory
+selected zero safe files,no cache deletion or repeated429dedup. Original
+prelaunch/read failures retained; finite tail keeps5GiBreserve. Final second
+custody pass before commit; current affected public/native,wholeWFO/performance/
+soak/16.8remain OPEN,noCI/release.
+
 Latest Q121-16.7 [reactive public WFO controls](upgrades/q121-16/REACTIVE_WFO_PUBLIC_CONTROLS_REPORT.md):
 12public calls/116native intents/112complete returns/four expected errors;
 34pure/27subtests/architecture/fullcold and32audit-account arithmetic PASS.

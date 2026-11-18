@@ -95,7 +95,7 @@ capture, a new cancellation API or permission to reset carried accounts.
 Experimental opt-in numeric adapter integration is explicit, separate from
 the target ledger above. It requires the matching native
 `REACTIVE_PHYSICAL_WORK_SCHEMA_V1` marker/classes; an old wheel rejects an
-explicit capture before execution. Current-source scalar/process public-WFO
+explicit capture before execution. Earlier pinned-source scalar/process public-WFO
 controls have a [bounded exact-wheel witness](upgrades/q121-16/REACTIVE_WFO_PUBLIC_CONTROLS_REPORT.md).
 It does not qualify installed core artifacts, all routes or whole-WFO counters;
 do not infer those claims from cold tests.
@@ -173,12 +173,18 @@ not user ContextVars, account/RNG state or parent records.
 Bindings are derived from the original prepared task/params, market identity,
 economics and measurement/retention/cutoff metadata. They are not features or
 a standalone no-leakage proof. Native observations remain in their existing
-unit; this option does not convert them into scored bars. Batch precomputed
-reuse and selected cold-OOS branches not yet joined are explicitly marked in
-source-plan reasons rather than omitted from a whole-study completeness claim.
+unit; this option does not convert them into scored bars. Batch participants,
+precomputed origin reuse and selected cold-OOS now have
+[source wiring](upgrades/q121-16/REACTIVE_REMAINING_JOIN_SOURCE_REPORT.md).
+R3B uses one shared callback owner; participants retain separate native account
+facts, not allocated callback counts. Reused score tasks reference their original
+capture-local physical task/generation without new execution. Missing/foreign
+provenance is rejected explicitly. Cold-OOS uses the existing control hook and
+does not enable a new reducer or alter the requested profile. Actual current
+native/public qualification for these additions is still required.
 Source/cold tests do not replace installed/native public-WFO qualification.
 
-Current fixed-param Mode1/4 controls cover scalar/process capture off/on and
+Earlier pinned-source fixed-param Mode1/4 controls cover scalar/process capture off/on and
 callback-error prefixes:112 complete native returns/four registered error
 intents,42 observed enabled score records. Original outputs and financial paths
 agree within the declared timing/sidecar exclusions;32 cold-OOS windows remain

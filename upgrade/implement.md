@@ -49963,6 +49963,46 @@ No native/account/build/16.7/CI/release; whole16.6stillopen. Any gate-scope
 change must be prospective and owner-approved, never a readiness-flag rewrite.
 
 <a id="q121-16-7"></a>
+**Resource HOLD after source tests / 2026-11-18 UTC:**
+[disposition](../docs/upgrades/q121-16/REACTIVE_REMAINING_JOIN_RESOURCE_HOLD.md).
+664source tests/architecture PASS;final custody/commit and new native runtime
+HELD because staging exceeded publication forecast and disk fell below5GiB.
+No financial rerun/cache mutation;successor preflight stopped before entry or
+journal,all plans/FAILs/staged work kept. Need safe capacity,then revalidate and
+finish custody/commit;no whole-phase resourcePASS or CI/release.
+
+**Reactive batch/reuse/cold-OOS source result / 2026-11-18 UTC:**
+[report](../docs/upgrades/q121-16/REACTIVE_REMAINING_JOIN_SOURCE_REPORT.md),
+[index](../docs/upgrades/q121-16/reactive_remaining_join_source_result.json).
+664source/cold tests (28new/636regressions),architecture/no-native census PASS;
+shared R3B participant tasks and separate callback owner,capture-local exact
+precomputed origins/atomic reuse slots,selected cold-OOS existing control hook
+implemented. No new account/reducer/deadline/profile/financial/default change;
+0native/account/optimizer/fit/build. Earlier actual controls remain historical
+for17c53f1,not current qualification for these additions.59.128757583guarded
+command-seconds,source treeRSS213,938,176B/scratch143,360B;not speedup proof.
+Host149PIDs/81,273protected/fiveexact preimage transitions;35scratch files/
+16internal links removed without following,scratch0,observedfree+364,544B.
+Zero safe bytecode targets,no cache deletion/repeated429dedup. Prelaunch/read
+failures retained,[finite cold tail](../docs/upgrades/q121-16/REACTIVE_REMAINING_JOIN_COLD_TAIL.md)
+preserves5GiBreserve/current total caps. Final custody before commit;current
+native/public,original-metric/mature-meta,wholeleaf/scoring,performance/soak and
+16.8remain required,16.7OPEN,noCI/release or scope reduction.
+
+**Reactive batch/reuse/cold-OOS source admission / 2026-11-18 UTC:** under the
+[remaining-join contract](../docs/upgrades/q121-16/REACTIVE_REMAINING_JOIN_SOURCE_ADMISSION.md),
+join one real batch dispatch to ordered participant tasks/shared callback owner;
+link precomputed consumers to capture-local original source tasks without new
+execution; capture selected cold-OOS through the existing prepared control hook
+without changing profile,metric,clock/account or default. Main owns batch/reuse/
+shared lineage;disjoint agent owns only cold helper/tests. Seal after writers;
+source/failure/capacity/lifetime/disabled/architecture tests before later native
+qualification. No native/account/optimizer/fit/build/network/CI/release here.
+Read-only cache inventory selected zero safe files,no deletion/repeated429dedup.
+Prospective source footprint5.5MiBretained/0.25MiBscratch/1.5MiBpublication,
+5GiBreserve,600command seconds including180final allowance,14:00UTC stop.
+Whole-WFO/scoredbars/performance/mature-meta/soak/16.8remain required,16.7OPEN.
+
 **Reactive whole-WFO public-control result / 2026-11-18 UTC:**
 [report](../docs/upgrades/q121-16/REACTIVE_WFO_PUBLIC_CONTROLS_REPORT.md),
 [index](../docs/upgrades/q121-16/reactive_wfo_public_controls_result.json).
