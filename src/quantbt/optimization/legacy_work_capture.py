@@ -13,7 +13,7 @@ from .work_capture import CaptureCapacityError, _exception_type, _finalize, _lim
 from .legacy_native_work import NativeWorkBatch
 
 SCHEMA = "quantbt.actual_work.legacy_bridge.v1"
-ROUTES = frozenset({"rust_direct_target", "rust_prepared_batch"})
+ROUTES = frozenset({"rust_direct_target", "rust_prepared_batch", "rust_package_scenario_batch"})
 
 
 def integer(value, name, *, minimum=0):
@@ -40,6 +40,9 @@ class LegacyRequestIdentity:
         if self.route == "rust_direct_target":
             if len(self.request_signatures) != 1 or self.binding_rows:
                 raise ValueError("direct target requires one request and no batch rows")
+        elif self.route == "rust_package_scenario_batch":
+            if self.binding_rows or len(self.request_signatures) > 65_536:
+                raise ValueError("scenario inputs have native ordinals, not prepared candidate bindings")
         elif len(self.binding_rows) != len(self.request_signatures):
             raise ValueError("one exact binding row per prepared request required")
         for row in self.binding_rows:
@@ -134,6 +137,12 @@ class LegacyBridgeRecord:
                 if any((native.candidate_id, native.fold_id, native.scenario_id) != binding[1:]
                        for native, binding in zip(self.native_work.rows, self.request.binding_rows, strict=True)):
                     raise ValueError("native work logical IDs disagree with prepared Python bindings")
+            elif self.request.route == "rust_package_scenario_batch":
+                for i, native in enumerate(self.native_work.rows):
+                    if (native.scenario_id != i or native.request_fingerprint != self.request.request_signatures[i]
+                            or any(value is not None for value in (native.runtime_id, native.runtime_generation,
+                                                                  native.candidate_id, native.fold_id))):
+                        raise ValueError("scenario native ordinal/fingerprint identity mismatch")
             elif any(value is not None for native in self.native_work.rows for value in (
                     native.runtime_id, native.runtime_generation, native.candidate_id, native.fold_id, native.scenario_id)):
                 raise ValueError("direct native work cannot contain prepared runtime/binding IDs")
@@ -164,7 +173,8 @@ class LegacyCaptureSnapshot:
                 or any(type(r) is not LegacyBridgeRecord or r.invocation != i
                 for i, r in enumerate(self.records, 1))):
             raise ValueError("immutable contiguous legacy records required")
-        if sum(max(1, len(r.request.binding_rows), len(r.task_ids)) for r in self.records) > self.maximum_records:
+        if sum(max(1, len(r.request.request_signatures), len(r.request.binding_rows), len(r.task_ids))
+               for r in self.records) > self.maximum_records:
             raise ValueError("legacy binding row capacity exceeded")
         native_ids = [r.native_work.call_id for r in self.records if r.native_work is not None]
         if len(native_ids) != len(set(native_ids)):
@@ -202,7 +212,7 @@ class LegacyCaptureSnapshot:
                     if total is not None and total <= (1 << 64) - 1:
                         row[field], row[field + "_status"] = total, "OBSERVED_NATIVE_OWNER"
             row["task_row_alignment"] = ("UNBOUND" if not record.task_ids else
-                "MATCHED" if len(record.task_ids) == max(1, len(record.request.binding_rows)) else "MISMATCH")
+                "MATCHED" if len(record.task_ids) == len(record.request.request_signatures) else "MISMATCH")
         return value
 
 
@@ -226,7 +236,7 @@ class LegacyWorkCollector:
         self.check()
         if type(identity) is not LegacyRequestIdentity: raise TypeError("typed legacy request identity required")
         task_ids = active_task_ids()
-        rows = max(1, len(identity.binding_rows), len(task_ids))
+        rows = max(1, len(identity.request_signatures), len(identity.binding_rows), len(task_ids))
         if len(self.records) >= self._maximum or self._reserved_rows + rows > self._maximum:
             raise CaptureCapacityError("legacy bridge capacity exceeded before dispatch")
         row = LegacyBridgeRecord(len(self.records) + 1, task_ids, identity)
@@ -272,20 +282,28 @@ class _Invocation:
         self.put(execution_outcome="COMPLETE")
         return result
 
-    def call_native(self, receiver, *, entries=None):
+    def call_native(self, receiver, *, entries=None, dictionary=False):
         from .legacy_native_bridge import prepare_native_work
         row = self.row()
         if row.execution_crossings or row.native_work_status != "NOT_REQUESTED":
             raise RuntimeError("legacy invocation cannot retry execution or native capture setup")
         try:
-            plan = prepare_native_work(receiver, entries=entries)
-            delegate = receiver.execute_typed if entries is None else receiver.execute_score
+            if type(dictionary) is not bool or dictionary and entries is not None:
+                raise TypeError("dictionary capture is a direct-request projection only")
+            plan = (prepare_native_work(receiver, entries=entries, allow_unavailable_route=True) if dictionary
+                    else prepare_native_work(receiver, entries=entries))
+            delegate = (receiver.execute if dictionary else receiver.execute_typed) if entries is None else receiver.execute_score
             args = () if entries is None else ([entry.native_binding for entry in entries],)
+            if row.request.route == "rust_package_scenario_batch" and plan is not None:
+                if tuple(item.request_fingerprint for item in plan.expected) != row.request.request_signatures:
+                    raise ValueError("scenario roster changed before native dispatch")
         except BaseException as error:
             self.put(native_work_status="ERROR", native_work_error_type=_exception_type(error))
             raise
         if plan is None:
-            self.put(native_work_status="UNAVAILABLE", native_work_unavailable_reason="NATIVE_CAPABILITY_UNAVAILABLE")
+            reason = ("PACKAGE_SCENARIO_NATIVE_CAPABILITY_UNAVAILABLE" if row.request.route == "rust_package_scenario_batch"
+                      else "NATIVE_CAPABILITY_UNAVAILABLE")
+            self.put(native_work_status="UNAVAILABLE", native_work_unavailable_reason=reason)
             return self.call(delegate, *args)
         self._native_capsule = plan.capsule
         original = None
@@ -366,6 +384,13 @@ class _Invocation:
 
 def direct_identity(request):
     return LegacyRequestIdentity("rust_direct_target", (request.signature,))
+
+
+def scenario_identity(request):
+    from .legacy_native_bridge import scenario_request_fingerprints
+    fingerprints = scenario_request_fingerprints(request.core)
+    return LegacyRequestIdentity("rust_package_scenario_batch",
+                                 (request.signature,) if fingerprints is None else fingerprints)
 
 
 def batch_identity(entries):

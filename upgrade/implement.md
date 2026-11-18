@@ -50160,6 +50160,32 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Package-wrapper work source result /2026-11-18UTC:**
+[report](../docs/upgrades/q121-16/PACKAGE_WRAPPER_WORK_SOURCE_REPORT.md),
+[index](../docs/upgrades/q121-16/package_wrapper_work_source_result.json).
+702currentpure/architecture/original v1 preparation+v2 flowPASS;57new protocol/
+exactwrapper cases,645shared cases. Ten v1/v2 branches share opt-in original
+dictionary crossing; scenario source uses per-request native probes/ordinals,
+unknown suffixes and separate output frontiers. Missing capability explicit,
+malformed advertised capability/contradictory task labels rejected. Three peer
+findings fixed, fixturelineageFAIL kept;12Rust tests authoredNOT_EXECUTED,
+0realnative/account/compile/build/optimizer. Host148PIDs/71,845pins/sevenexact
+sourcepreimages;empty scratch only/0files+links,scratch0/free+8,192B. Guarded
+15.848616665s+cleanup14.851467077s+120sbooking, same04:00UTCstop. Current exact
+artifact/actual RC06/resource/financialcalendar/fullWFO/otherlifetimes/strict
+performance/16.8remain mandatory;no studyreplay/phasepromotion/CI/release.
+
+**Package-wrapper work source admission /2026-11-18UTC:** [finite contract](../docs/upgrades/q121-16/PACKAGE_WRAPPER_WORK_SOURCE_ADMISSION.md)
+nests all ten v1/v2 portfolio/package wrapper branches in the existing opt-in
+capture, preserving exact default dictionary execution/output. Scenario work
+uses original per-request common-session probes and one serial score loop,
+explicit capability/fingerprint/ordinal identity and unknown unentered suffix;
+no accounts inferred from matrix rows. Disjoint writers then seal/pure/negative/
+architecture/hostcleanup;0native/account/compile/build/optimizer here. Fresh
+04:00UTCstop,600source seconds,RSS512MiB,scratch32MiB/retained32MiB plus5GiBreserve.
+Affected source certificates invalidated; runtime/current artifact/remaining
+owners/fullWFO/performance/16.8stay mandatory,no study replay or CI/release.
+
 **Mixed prepared-owner result / 2026-11-18UTC:**
 [report](../docs/upgrades/q121-16/PREPARED_OWNER_LIFETIME_REPORT.md),
 [index](../docs/upgrades/q121-16/prepared_owner_lifetime_result.json).

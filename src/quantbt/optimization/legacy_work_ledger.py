@@ -334,6 +334,16 @@ def _reconcile(plan, legacy):
                     for name, value in native_ids.items():
                         if value is not None and (type(value) is not int or value != getattr(row, name)):
                             reasons.add(f"task_native_identity_mismatch:{task.id}:{name}")
+            if row is not None and bridge.request.route == "rust_package_scenario_batch" and row_ids:
+                task = tasks.get(row_ids[0])
+                if task is not None:
+                    labels = dict(task.labels)
+                    scenario = labels.get("native_scenario_id", labels.get("scenario_id"))
+                    if scenario is not None and (type(scenario) is not int or scenario != row.scenario_id):
+                        reasons.add(f"task_native_identity_mismatch:{task.id}:scenario_id")
+                    for name in ("candidate_id", "fold_id"):
+                        if "native_"+name in labels:
+                            reasons.add(f"task_native_identity_mismatch:{task.id}:{name}")
             row_terminal = (row is not None and row.received
                             and (row.native_status is not None or row.outcome == "QUEUED_CANCELED"))
             row_outcome = ("PARTIAL" if not row_terminal else "CANCELLED" if row.outcome == "QUEUED_CANCELED"

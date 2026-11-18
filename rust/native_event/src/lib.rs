@@ -20,6 +20,7 @@ mod financial_transport;
 mod financial_work;
 mod order_output;
 mod order_request;
+mod package_scenario_work;
 mod prepared_evaluation;
 mod product_output;
 mod product_request;
@@ -5532,110 +5533,21 @@ impl NativePackageScenarioBatchCore {
         self.inner.scenario_count()
     }
 
+    #[getter]
+    fn request_fingerprints(&self) -> Vec<String> {
+        self.inner.request_fingerprints()
+    }
+
     /// Execute independent score-only scenarios under one PyO3 entry. The
     /// returned columns are flat numeric arrays; detailed package provenance
     /// remains an explicit selected-scenario audit rerun.
-    fn execute(&self, py: Python<'_>) -> PyResult<Py<PyDict>> {
-        let batch = self.inner.clone();
-        let output = py
-            .detach(move || batch.score())
-            .map_err(pyo3::exceptions::PyValueError::new_err)?;
-        let payload = PyDict::new(py);
-        let rows = output.rows;
-        payload.set_item(
-            "scenario_id",
-            PyArray1::from_vec(py, rows.iter().map(|row| row.scenario_id).collect()),
-        )?;
-        payload.set_item(
-            "final_equity",
-            PyArray1::from_vec(py, rows.iter().map(|row| row.final_equity).collect()),
-        )?;
-        payload.set_item(
-            "total_fee",
-            PyArray1::from_vec(py, rows.iter().map(|row| row.total_fee).collect()),
-        )?;
-        payload.set_item(
-            "total_funding",
-            PyArray1::from_vec(py, rows.iter().map(|row| row.total_funding).collect()),
-        )?;
-        payload.set_item(
-            "total_turnover",
-            PyArray1::from_vec(py, rows.iter().map(|row| row.total_turnover).collect()),
-        )?;
-        payload.set_item(
-            "fill_count",
-            PyArray1::from_vec(py, rows.iter().map(|row| row.fill_count).collect()),
-        )?;
-        payload.set_item(
-            "rejected_count",
-            PyArray1::from_vec(py, rows.iter().map(|row| row.rejected_count).collect()),
-        )?;
-        payload.set_item(
-            "liquidated",
-            PyArray1::from_vec(py, rows.iter().map(|row| row.liquidated).collect()),
-        )?;
-        payload.set_item(
-            "package_count",
-            PyArray1::from_vec(
-                py,
-                rows.iter().map(|row| row.package_count as u64).collect(),
-            ),
-        )?;
-        payload.set_item(
-            "accepted_package_count",
-            PyArray1::from_vec(
-                py,
-                rows.iter()
-                    .map(|row| row.accepted_package_count as u64)
-                    .collect(),
-            ),
-        )?;
-        payload.set_item(
-            "residual_package_count",
-            PyArray1::from_vec(
-                py,
-                rows.iter()
-                    .map(|row| row.residual_package_count as u64)
-                    .collect(),
-            ),
-        )?;
-        payload.set_item(
-            "residual_gross_notional_total",
-            PyArray1::from_vec(
-                py,
-                rows.iter()
-                    .map(|row| row.residual_gross_notional_total)
-                    .collect(),
-            ),
-        )?;
-        payload.set_item(
-            "outstanding_residual_gross_notional_total",
-            PyArray1::from_vec(
-                py,
-                rows.iter()
-                    .map(|row| row.outstanding_residual_gross_notional_total)
-                    .collect(),
-            ),
-        )?;
-        let mut terminal_fingerprint = Vec::with_capacity(rows.len() * 32);
-        let mut request_fingerprint = Vec::with_capacity(rows.len() * 32);
-        for row in &rows {
-            terminal_fingerprint.extend_from_slice(&row.terminal_fingerprint);
-            request_fingerprint.extend_from_slice(&row.request_fingerprint);
-        }
-        payload.set_item(
-            "terminal_fingerprint_bytes",
-            PyArray1::from_vec(py, terminal_fingerprint),
-        )?;
-        payload.set_item(
-            "request_fingerprint_bytes",
-            PyArray1::from_vec(py, request_fingerprint),
-        )?;
-        payload.set_item("fingerprint_width", 32_usize)?;
-        payload.set_item("worker_count", output.worker_count)?;
-        payload.set_item("native_entry_calls", output.native_entry_calls)?;
-        payload.set_item("market_copy_bytes", output.market_copy_bytes)?;
-        Ok(payload.unbind())
+    #[pyo3(signature = (*, work_capture=None))]
+    fn execute(
+        &self,
+        py: Python<'_>,
+        work_capture: Option<PyRef<'_, execution_work_capture::NativeActualWorkCaptureCore>>,
+    ) -> PyResult<Py<PyDict>> {
+        package_scenario_work::execute(py, &self.inner, work_capture.as_deref())
     }
 }
 
@@ -10041,6 +9953,10 @@ fn _quantbt_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add("LIQUIDITY_EXECUTION_SCHEMA_VERSION", 1u32)?;
     module.add("ORDER_ALGORITHMS_SCHEMA_VERSION", 1u32)?;
     module.add("PACKAGE_EXECUTION_SCHEMA_VERSION", 1u32)?;
+    module.add(
+        "PACKAGE_SCENARIO_ACTUAL_WORK_SCHEMA_VERSION",
+        package_scenario_work::SCHEMA_VERSION,
+    )?;
     module.add("ORDER_EFFECTIVE_RULES_SCHEMA_VERSION", 1u32)?;
     module.add(
         "PCT_EQUITY_ACCEPTED_QTY_ACTIVITY_V1",

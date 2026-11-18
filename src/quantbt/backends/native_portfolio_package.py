@@ -26,6 +26,7 @@ from ..core.instrument_registry_v2 import InstrumentRegistryV2
 from ..core.market_calendar_v2 import PreparedMarketHandleV2
 from ..preparation.native_execution import NativeExecutionPreparationCache
 from ._native_event_rust import RustFullAuditResult
+from ._native_market_work import execute_market_request
 
 
 _OUTPUT_PROFILES = {
@@ -230,12 +231,7 @@ def run_portfolio_target_market(
         external_id_start=int(external_id_start),
         output_profile=_output_profile(report_level),
     )
-    return RustNativeMarketExecution(
-        payload=dict(request.core.execute()),
-        request_signature=request.signature,
-        workload=request.workload,
-        symbols=tuple(str(symbol) for symbol in symbols),
-    )
+    return execute_market_request(request, symbols, RustNativeMarketExecution)
 
 
 def run_shared_portfolio_target_market(
@@ -349,12 +345,7 @@ def run_shared_portfolio_target_market(
         equity_fraction=equity_fraction_values,
         output_profile=_output_profile(report_level),
     )
-    return RustNativeMarketExecution(
-        payload=dict(request.core.execute()),
-        request_signature=request.signature,
-        workload=request.workload,
-        symbols=tuple(str(symbol) for symbol in symbols),
-    )
+    return execute_market_request(request, symbols, RustNativeMarketExecution)
 
 
 def run_atomic_package_market(
@@ -443,12 +434,7 @@ def run_atomic_package_market(
         max_staleness_ns=int(max_staleness_ns),
         output_profile=_output_profile(report_level),
     )
-    return RustNativeMarketExecution(
-        payload=dict(request.core.execute()),
-        request_signature=request.signature,
-        workload=request.workload,
-        symbols=tuple(str(symbol) for symbol in symbols),
-    )
+    return execute_market_request(request, symbols, RustNativeMarketExecution)
 
 
 def run_bounded_package_market(
@@ -548,12 +534,7 @@ def run_bounded_package_market(
         venue_sequence=venue_sequence,
         output_profile=_output_profile(report_level),
     )
-    return RustNativeMarketExecution(
-        payload=dict(request.core.execute()),
-        request_signature=request.signature,
-        workload=request.workload,
-        symbols=tuple(str(symbol) for symbol in symbols),
-    )
+    return execute_market_request(request, symbols, RustNativeMarketExecution)
 
 
 def run_bounded_package_market_scenarios(
@@ -650,12 +631,7 @@ def run_bounded_package_market_scenarios(
         quantity_ratios=quantity_ratios,
         fill_fractions=fill_fractions,
     )
-    return RustNativeMarketExecution(
-        payload=dict(request.core.execute()),
-        request_signature=request.signature,
-        workload=request.workload,
-        symbols=tuple(str(symbol) for symbol in symbols),
-    )
+    return execute_market_request(request, symbols, RustNativeMarketExecution, scenarios=True)
 
 
 def _v2_market_registry_inputs(

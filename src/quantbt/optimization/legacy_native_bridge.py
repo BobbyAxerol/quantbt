@@ -57,8 +57,10 @@ class NativeWorkPlan:
         return NativeWorkBatch.parse(batch.as_dict(), self.expected)
 
 
-def prepare_native_work(receiver, *, entries=None):
+def prepare_native_work(receiver, *, entries=None, allow_unavailable_route=False):
     """Inspect only the module already loaded by the qualified execution route."""
+    if type(allow_unavailable_route) is not bool:
+        raise TypeError("explicit unavailable-route policy required")
     module = sys.modules.get("_quantbt_native")
     marker = _MISSING if module is None else getattr(module, "EXECUTION_ACTUAL_WORK_CAPTURE_SCHEMA_VERSION", _MISSING)
     if marker is _MISSING:
@@ -69,9 +71,18 @@ def prepare_native_work(receiver, *, entries=None):
     batch_type = _class(module, "NativeActualWorkBatchCore")
     if not callable(getattr(capsule_type, "snapshot", None)) or not callable(getattr(batch_type, "as_dict", None)):
         raise TypeError("native actual-work capability lacks terminal snapshot/dictionary methods")
-    if entries is None:
+    scenario_type = getattr(module, "NativePackageScenarioBatchCore", None)
+    if entries is None and isinstance(scenario_type, type) and type(receiver) is scenario_type:
+        fingerprints = scenario_request_fingerprints(receiver)
+        if fingerprints is None:
+            return None
+        expected = tuple(ExpectedWorkRow(i, fingerprint, "GENERIC_EXECUTION", scenario_id=i)
+                         for i, fingerprint in enumerate(fingerprints))
+    elif entries is None:
         route = _route(module, receiver)
         if route is None:
+            if allow_unavailable_route:
+                return None
             raise TypeError("direct actual-work bridge requires a qualified target owner or extended route handshake")
         expected = (ExpectedWorkRow(0, receiver.fingerprint, route),)
     else:
@@ -106,6 +117,32 @@ def prepare_native_work(receiver, *, entries=None):
             or not callable(getattr(capsule, "snapshot", None))):
         raise TypeError("native actual-work fresh capsule capacity mismatch")
     return NativeWorkPlan(capsule, batch_type, expected)
+
+
+def scenario_request_fingerprints(receiver):
+    """Read an explicitly supported immutable native scenario roster, not score rows."""
+    module = sys.modules.get("_quantbt_native")
+    marker = _MISSING if module is None else getattr(module, "PACKAGE_SCENARIO_ACTUAL_WORK_SCHEMA_VERSION", _MISSING)
+    if marker is _MISSING:
+        return None
+    if type(marker) is not int or marker != 1:
+        raise ValueError("unsupported native package scenario actual-work schema version")
+    capture_marker = getattr(module, "EXECUTION_ACTUAL_WORK_CAPTURE_SCHEMA_VERSION", None)
+    units = getattr(module, "EXECUTION_ACTUAL_WORK_ROUTE_UNITS_V1", None)
+    if (type(capture_marker) is not int or capture_marker != 1 or type(units) is not tuple
+            or any(type(row) is not tuple or len(row) != 2 or type(row[0]) is not str
+                   or type(row[1]) is not str or ROUTE_UNITS.get(row[0]) != row[1] for row in units)
+            or len(dict(units)) != len(units) or "GENERIC_EXECUTION" not in dict(units)):
+        raise ValueError("native package scenario requires the shared route/unit capture contract")
+    if type(receiver) is not _class(module, "NativePackageScenarioBatchCore"):
+        raise TypeError("native package scenario owner type mismatch")
+    count, raw = receiver.scenario_count, receiver.request_fingerprints
+    if type(count) is not int or not 1 <= count <= 65_536 or type(raw) not in (tuple, list) or len(raw) != count:
+        raise ValueError("bounded complete native package scenario fingerprint roster required")
+    fingerprints = tuple(raw)
+    for i, fingerprint in enumerate(fingerprints):
+        ExpectedWorkRow(i, fingerprint, "GENERIC_EXECUTION", scenario_id=i)
+    return fingerprints
 
 
 def check_output_rows(batch, rows):

@@ -1,5 +1,13 @@
 # Build And Test Cleanup
 
+Latest Q121-16.7 [package-wrapper source](upgrades/q121-16/PACKAGE_WRAPPER_WORK_SOURCE_REPORT.md):
+702currentpure/architecture/sourceflowPASS;fixtureFAILretained,12Rust tests
+authoredNOT_EXECUTED,0native/account/compile/build/optimizer. Host148PIDs/
+71,845pins/sevenexactpreimages;emptyinactive synthetic dirs only,0files/links,
+scratch0/free+8,192B/final5,600,038,912B/5,863,299inodes,HWM57,425,920B/
+retained2,318,336Bbeforepublication/32MiB. All source/artifacts/FAILs/data/
+alphas/env/cachekept. Native/runtime/fullWFO/otherowners/performance/16.8OPEN.
+
 Latest Q121-16.7 [mixed prepared owner](upgrades/q121-16/PREPARED_OWNER_LIFETIME_REPORT.md):
 66currentpure/architecture/298calls/3576slots/fullcold/144cycles PASS in segmented
 scope; originalrefcountFAIL/oneownershipbaselineINCONCLUSIVE retained,0finance

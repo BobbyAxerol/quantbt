@@ -20,6 +20,22 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Latest package-wrapper source,18November2026UTC:**
+[report](PACKAGE_WRAPPER_WORK_SOURCE_REPORT.md),
+[index](package_wrapper_work_source_result.json).702current pure/architecture/
+original v1 preparation and v2 argument-flow comparison PASS;57new protocol/
+exact-wrapper cases,645shared cases,zero skip. Five v1/five v2 branches use the
+same default dictionary execution plus opt-in shared capture. Scenario source
+observes original requests, not score-row counts; explicit capability/ordinal/
+fingerprint/unknown-suffix/error custody added. Three review findings fixed;
+fixture-lineage FAIL retained and corrected without weakening ingress. Twelve
+Rust tests authored NOT_EXECUTED, zero real native import/account/compile/build/
+optimizer. Host148PIDs/71,845pins/sevenpreimages/scratch0,empty directories only.
+Current f2fcb0a0does not advertise the new scenario capability; its retained
+owner receipts are not certification of this new source. Rust/exact artifact/
+actual RC06/resource proof/fullWFO/other lifetimes/performance/16.8remain open;
+no repeated completed study, phase promotion, CI or release.
+
 **Latest mixed prepared-owner qualification,18November2026UTC:**
 [report](PREPARED_OWNER_LIFETIME_REPORT.md),
 [index](prepared_owner_lifetime_result.json).66current pure/architecture/exact

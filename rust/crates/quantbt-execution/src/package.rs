@@ -4,9 +4,11 @@
 //! tape layout and bounded audit retention only; it never owns an account or
 //! replays a fill ledger outside the shared execution session.
 
+use std::panic::{self, AssertUnwindSafe};
 use std::sync::Arc;
 
 use quantbt_domain::commands::CommandTapeV5;
+use quantbt_domain::execution_work::{ExecutionWorkProbeV1, ExecutionWorkSnapshotV1};
 use quantbt_engine::AuditRetentionV1;
 use quantbt_package::{PackageExecutionResultV2, PackageIntentV2, PackageStateV2};
 
@@ -293,6 +295,35 @@ pub struct PackageScenarioBatchOutputV2 {
     pub market_copy_bytes: usize,
 }
 
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum PackageScenarioWorkOutcomeV1 {
+    Success,
+    Error,
+    Panic,
+}
+
+pub type PackageScenarioWorkObserverV1<'a> =
+    dyn FnMut(usize, ExecutionWorkSnapshotV1, PackageScenarioWorkOutcomeV1) + 'a;
+
+fn observe_request<T>(
+    ordinal: usize,
+    observer: &mut PackageScenarioWorkObserverV1<'_>,
+    execute: impl FnOnce(&mut ExecutionWorkProbeV1) -> Result<T, String>,
+) -> Result<T, String> {
+    let mut probe = ExecutionWorkProbeV1::new();
+    let result = panic::catch_unwind(AssertUnwindSafe(|| execute(&mut probe)));
+    let outcome = match &result {
+        Ok(Ok(_)) => PackageScenarioWorkOutcomeV1::Success,
+        Ok(Err(_)) => PackageScenarioWorkOutcomeV1::Error,
+        Err(_) => PackageScenarioWorkOutcomeV1::Panic,
+    };
+    observer(ordinal, probe.snapshot(), outcome);
+    match result {
+        Ok(result) => result,
+        Err(payload) => panic::resume_unwind(payload),
+    }
+}
+
 impl PackageScenarioBatchV2 {
     pub fn new(
         template: Arc<NativeExecutionTemplateV1>,
@@ -323,14 +354,42 @@ impl PackageScenarioBatchV2 {
         self.requests.len()
     }
 
+    #[must_use]
+    pub fn request_fingerprints(&self) -> Vec<String> {
+        self.requests
+            .iter()
+            .map(NativeExecutionRequestV1::fingerprint_hex)
+            .collect()
+    }
+
     /// Execute all independent scenarios inside one Rust entry.  The mutable
     /// runner is intentionally shared serially, rather than the account state:
     /// `execute_request` resets it before every scenario.
     pub fn score(&self) -> Result<PackageScenarioBatchOutputV2, String> {
+        self.score_with_observer(None)
+    }
+
+    pub fn score_observed(
+        &self,
+        observer: &mut PackageScenarioWorkObserverV1<'_>,
+    ) -> Result<PackageScenarioBatchOutputV2, String> {
+        self.score_with_observer(Some(observer))
+    }
+
+    fn score_with_observer(
+        &self,
+        mut observer: Option<&mut PackageScenarioWorkObserverV1<'_>>,
+    ) -> Result<PackageScenarioBatchOutputV2, String> {
         let mut runner = NativeExecutionRunnerV1::new(Arc::clone(&self.template))?;
         let mut rows = Vec::with_capacity(self.requests.len());
         for (index, request) in self.requests.iter().enumerate() {
-            let result = runner.execute_request(request)?;
+            let result = if let Some(observer) = observer.as_deref_mut() {
+                observe_request(index, observer, |probe| {
+                    runner.execute_request_observed(request, probe)
+                })?
+            } else {
+                runner.execute_request(request)?
+            };
             let score = result.score();
             let audit = match &result.workload_audit {
                 NativeWorkloadAuditV1::PackageMarketV2(audit) => audit,
@@ -369,3 +428,7 @@ impl PackageScenarioBatchV2 {
         })
     }
 }
+
+#[cfg(test)]
+#[path = "package_work_tests.rs"]
+mod work_tests;
