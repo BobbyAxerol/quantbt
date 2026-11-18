@@ -21,6 +21,18 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Reducer native library units,18November2026UTC:**
+[report](REACTIVE_REDUCER_NATIVE_UNIT_REPORT.md),
+[index](reactive_reducer_native_unit_result.json). Offline compiler/exact binary
+collection PASS;136unique named nodes qualified,including all19required
+getter/work witnesses and three earlier NOT_RUN integration controls. First
+unit attempt121PASS/15NumPy-pathFAIL;unchanged-binary successor15PASS/121filtered.
+Union is not a fresh unfiltered suite. Test-only array length12to11corrected;
+all compiler/dependency/prelaunchFAILs/warnings/binary/costs retained. No new
+wheel,Python-public-financial/IPC-WFO/optimizer or P0--P3clock implementation.
+Source529cases/architecture kept;exact wheel/public/installed/whole ledger and
+all remaining16.7/16.8gates OPEN,noCI/release.
+
 **Reducer getter/capture/process source,18November2026UTC:**
 [report](REACTIVE_REDUCER_TRANSPORT_SOURCE_REPORT.md),
 [index](reactive_reducer_transport_source_result.json).303new unique source

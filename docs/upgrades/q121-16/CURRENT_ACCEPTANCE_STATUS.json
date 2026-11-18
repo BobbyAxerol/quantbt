@@ -5,6 +5,25 @@
   "completion_current": {
     "phase": "Q121-16.7",
     "current_source_native_status": "SCOPED_EVENT_AND_NAMED_INTRABAR_SOURCE_PASS_COMPILED_NATIVE_AND_OTHER_GATES_OPEN",
+    "reactive_reducer_native_units": {
+      "as_of": "2026-11-18",
+      "report": "docs/upgrades/q121-16/REACTIVE_REDUCER_NATIVE_UNIT_REPORT.md",
+      "index": "docs/upgrades/q121-16/reactive_reducer_native_unit_result.json",
+      "status": "136_NATIVE_LIBRARY_NODES_QUALIFIED_WHEEL_AND_PUBLIC_ROUTES_OPEN",
+      "source_baseline": "1f1b67d",
+      "unique_native_nodes_pass": 136,
+      "required_getter_work_witnesses_pass": 19,
+      "initial_unit_pass": 121,
+      "initial_dependency_fail_retained": 15,
+      "successor_unit_pass": 15,
+      "successor_filtered_reused": 121,
+      "production_economics_changed": false,
+      "wheel_producers": 0,
+      "python_public_financial_calls": 0,
+      "optimizer_calls": 0,
+      "whole_phase_qualified": false,
+      "ci_release": false
+    },
     "reactive_reducer_transport_source": {
       "as_of": "2026-11-18",
       "report": "docs/upgrades/q121-16/REACTIVE_REDUCER_TRANSPORT_SOURCE_REPORT.md",

@@ -49964,6 +49964,29 @@ change must be prospective and owner-approved, never a readiness-flag rewrite.
 
 <a id="q121-16-7"></a>
 **Reducer getter/capture/process source admission / 2026-11-18 UTC:**
+Native unit successor:[admission](../docs/upgrades/q121-16/REACTIVE_REDUCER_NATIVE_UNIT_ADMISSION.md),
+current[report](../docs/upgrades/q121-16/REACTIVE_REDUCER_NATIVE_UNIT_REPORT.md),
+[index](../docs/upgrades/q121-16/reactive_reducer_native_unit_result.json):136unique
+native library nodes/all19required getter-work witnesses qualified. First
+compileFAIL(test array12vs11)retained;only test constant corrected. Exact
+compiled binary retained/collected;initial121PASS/15missingNumPyFAIL,then same
+binary15PASS/121filtered after explicit existing dependency-root integration,
+not a fresh unfiltered full suite. No successful unit/study rerun,wheel,
+Python-public-financial/actualIPC-WFO/optimizer/production-economics change.
+AllFAILs/warnings/source/dependency/binary/costs and host cleanup/custody kept.
+Source529case evidence remains valid;exact wheel/public/installed/whole ledger
+and original16.7/16.8/P0--P3approval gates remain OPEN,no phase/releasePASS.
+
+source1f1b67d. After529source cases/architecture and host cleanup,freeze19named
+witnesses,offline/locked native test compile with explicit test-onlylibpython
+linkage,retain compiler-authenticated binary,collect then execute all units
+serially once.0wheel/Python-public-financial/actualIPC-WFO/optimizer/network.
+Fresh45m/1800commands,compile900/unitsmetadata120,oneworker/thread,RSS2GiB
+native/512MiBmetadata,scratch4GiB/retained128MiB/publication16MiB,diskreserve
+5GiBpluswholeforecast,RAMavailable512MiB. PreserveFAILs/binary/source/warnings;
+host owner/hash custody and exact compiler scratch cleanup. UnitPASS is not
+exact-wheel/public/installed/whole-ledger or phasePASS;P0--P3stillawaitsapproval.
+
 Current source result:[report](../docs/upgrades/q121-16/REACTIVE_REDUCER_TRANSPORT_SOURCE_REPORT.md),
 [index](../docs/upgrades/q121-16/reactive_reducer_transport_source_result.json).
 303new unique source cases+226focused regressions/architecturePASS;four native

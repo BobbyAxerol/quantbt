@@ -99,8 +99,10 @@ Read `capture.reactive_scoring_snapshot()` separately from the unchanged
 physical V1 view. The required native marker is
 `REACTIVE_REDUCER_WORK_SCHEMA_V1 == "quantbt.reactive.reducer_work.v1"`.
 Missing capability rejects before capture mutation. Source/cold tests pass;
-new native getter compilation/execution, exact-wheel/process/public-WFO and
-installed qualification remain required before treating this as certified
+the [native unit report](upgrades/q121-16/REACTIVE_REDUCER_NATIVE_UNIT_REPORT.md)
+now qualifies 136 library nodes, including all 19 required getter/work witnesses.
+Exact-wheel/process/public-WFO and installed qualification remain required
+before treating this as certified
 end-to-end telemetry. Invalid prefixes and disabled cold metrics stay explicit;
 `scored_bars` remains null and `six_counter_complete` remains false.
 

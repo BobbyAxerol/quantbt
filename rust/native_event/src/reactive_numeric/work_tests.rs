@@ -115,7 +115,7 @@ fn inner<'py>(value: &Bound<'py, PyDict>) -> Bound<'py, PyDict> {
         .unwrap()
 }
 
-const SCORING_FIELDS: [&str; 12] = [
+const SCORING_FIELDS: [&str; 11] = [
     "schema", "request_fingerprint", "role", "status", "candidate_index",
     "shared_callback_owner", "scoring_status", "owner_invalid_reason", "receipt",
     "scored_bars", "six_counter_complete",
