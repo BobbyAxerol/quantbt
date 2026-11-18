@@ -21,6 +21,23 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Generic matching frontier/OCO/fill-order correction,18November2026UTC:**
+[report](EVENT_MATCHING_FRONTIER_REPORT.md),
+[index](event_matching_frontier_result.json). Twelve original Python controls
+retain10counterexamples/twoagreeing controls. Static/reactive now drain the
+initial active priority before appended children;waiting OCO cannot resurrect.
+Static V2/V3fill tuples/compactledger follow exact FILL events,not slot order;
+V1projection is stable chronological.111current source tests PASS(48matrix/
+17new cold/37reused regression/9remaining),architecturePASS. Ninety complete
+public objects retained;one additional completed V1 comparator has equality
+assertions but no standalone packet,kept as an explicit scope gap. Original
+native-registry test FAIL remains;deferred to native/installed,not skippedPASS.
+0native-loaded/session/JIT/build/optimizer/financial retry;physical starts and
+sixcounter not inferred. Host188PIDs/86,156pins/full1,058,158,724Breadback,
+empty scratch only/scratch0. Compiled/native/installed,late-parent facts,
+historical ambiguity,pre-entry extrema/TP-SL and closed-trade default migration
+remain OPEN with all original16.7/16.8gates;noCI/release.
+
 **Named intrabar opening precedence correction,18November2026UTC:**
 [report](INTRABAR_NAMED_OPEN_SOURCE_REPORT.md),
 [index](intrabar_named_open_source_result.json). Four actual original Python

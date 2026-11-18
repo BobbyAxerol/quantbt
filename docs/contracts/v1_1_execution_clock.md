@@ -66,5 +66,30 @@ is recorded. `effective_timestamp_ns` is when its account mutation becomes
 eligible. They may be equal for close-boundary funding and different for
 next-bar orders. Both are mandatory in Canonical Trace V2.
 
+## Matching Frontier And Fill Reporting
+
+After effective commands, matching starts from the active priority snapshot.
+Children activated by a fill join the tail after already-eligible peers, in
+stable creation order. The phase continues until that finite frontier drains;
+slot placement before the parent cannot delay an otherwise eligible child.
+OCO cancellation covers both active and waiting pending siblings. A canceled
+waiting sibling must not reactivate after a later parent fill. This is generic
+command priority, not an automatically imposed stop-first bracket policy.
+
+Static V2/V3 public fills and compact fill ledgers follow actual FILL-event
+order. Per-command terminal reports remain in command order. Missing, duplicate
+or inconsistent event coverage is an error, not permission to guess same-bar
+sequence. V1 without lifecycle events uses stable fill-bar order with its
+existing same-bar command priority. Static diagnostic matching scans include
+frontier construction and queue visits; those counts are not a speedup claim.
+
+The candidate correction and its exact source qualification are documented in
+[the matching-frontier report](../upgrades/q121-16/EVENT_MATCHING_FRONTIER_REPORT.md).
+These rules do not infer an observed intrabar path. Market-parent controls do
+not certify protection following an intrabar limit/stop parent, historical
+late attachment, or retained stop-limit ambiguity history; those additional
+acceptance items remain explicit before release. They also do not certify OKX
+venue behavior or replace a separately versioned higher-fidelity contract.
+
 The machine-readable companion is
 [`contracts/v1_1_correctness_contract.json`](../../contracts/v1_1_correctness_contract.json).

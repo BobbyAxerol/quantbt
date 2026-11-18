@@ -661,6 +661,7 @@ def _engine_event_v2(
     fill_reason = np.zeros(n_commands, dtype=np.int64)
     fill_ambiguity = np.zeros(n_commands, dtype=np.int64)
     id_to_slot = np.full(n_ids, -1, dtype=np.int64)
+    matching_queue = np.empty(n_commands, dtype=np.int64)
 
     max_events = n_commands * 8 + n_bars
     event_bar = np.full(max_events, -1, dtype=np.int64)
@@ -878,9 +879,17 @@ def _engine_event_v2(
                 reject_code[k] = REJECT_UNSUPPORTED_ACTION
                 rejected_bar[i] += 1
 
-        # Match active order slots. Children activated by an earlier parent fill
-        # can fill in the same bar if they appear later in command order.
+        # Freeze eligible priority; newly activated children follow existing peers.
+        queue_end = 0
         for oid in range(n_commands):
+            matching_scan_count += 1
+            if active[oid] == 1 and command_status[oid] == ORDER_STATUS_PENDING:
+                matching_queue[queue_end] = oid
+                queue_end += 1
+        cursor = 0
+        while cursor < queue_end:
+            oid = matching_queue[cursor]
+            cursor += 1
             matching_scan_count += 1
             if active[oid] != 1 or command_status[oid] != ORDER_STATUS_PENDING:
                 continue
@@ -991,7 +1000,7 @@ def _engine_event_v2(
             order_id = command_order_id[oid]
             for child in range(n_commands):
                 relationship_scan_count += 1
-                if waiting_parent[child] == 1 and command_parent_order_id[child] == order_id:
+                if waiting_parent[child] == 1 and command_status[child] == ORDER_STATUS_PENDING and command_parent_order_id[child] == order_id:
                     if (
                         command_activation[child] == ACTIVATION_ON_PARENT_FIRST_FILL
                         or (
@@ -1001,6 +1010,10 @@ def _engine_event_v2(
                     ):
                         waiting_parent[child] = 0
                         active[child] = 1
+                        if queue_end >= n_commands:
+                            raise RuntimeError("matching frontier exceeds command slots")
+                        matching_queue[queue_end] = child
+                        queue_end += 1
                         event_count = _record_order_event(
                             event_count, event_bar, event_command, event_type,
                             event_status, event_related_command, i, child,
@@ -1011,7 +1024,7 @@ def _engine_event_v2(
             if oco_group >= 0:
                 for sibling in range(n_commands):
                     relationship_scan_count += 1
-                    if sibling != oid and active[sibling] == 1 and command_status[sibling] == ORDER_STATUS_PENDING:
+                    if sibling != oid and (active[sibling] == 1 or waiting_parent[sibling] == 1) and command_status[sibling] == ORDER_STATUS_PENDING:
                         if command_oco_group_id[sibling] == oco_group:
                             active[sibling] = 0
                             waiting_parent[sibling] = 0

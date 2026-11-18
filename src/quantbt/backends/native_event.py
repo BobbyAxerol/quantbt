@@ -165,6 +165,7 @@ from ._native_event_rust import (
     _build_rust_command_intent_report,
     resolve_native_event_backend,
 )
+from .native_event_fill_order import fill_order_from_events
 
 
 def _event_type_name(event_type: int) -> str:
@@ -1363,7 +1364,11 @@ class _NativeEventReactiveSession:
         return state
 
     def _match_orders(self, bar: int) -> None:
-        for state in tuple(self.pending):
+        matching_queue = [state for state in self.pending if state.active and state.status == ORDER_STATUS_PENDING]
+        cursor = 0
+        while cursor < len(matching_queue):
+            state = matching_queue[cursor]
+            cursor += 1
             if not state.active or state.status != ORDER_STATUS_PENDING:
                 continue
             command = state.command
@@ -1460,18 +1465,19 @@ class _NativeEventReactiveSession:
                 self.fills.append(fill)
             self._event(bar, command, "fill", ORDER_STATUS_FILLED)
             self._terminalize_state(state)
-            self._activate_children(bar, state, parent_fully_filled)
+            self._activate_children(bar, state, parent_fully_filled, matching_queue)
             self._cancel_oco_siblings(bar, state)
 
     def _activate_children(
-        self, bar: int, parent: _ReactiveOrderState, parent_fully_filled: bool
+        self, bar: int, parent: _ReactiveOrderState, parent_fully_filled: bool,
+        matching_queue: List[_ReactiveOrderState],
     ) -> None:
         parent_id = parent.command.order_id
         if not parent_id:
             return
         children = self.children_by_parent_id.get(parent_id, ())
         for child in tuple(children):
-            if child.waiting_parent and child.command.parent_order_id == parent_id:
+            if child.waiting_parent and child.status == ORDER_STATUS_PENDING and child.command.parent_order_id == parent_id:
                 if (
                     child.command.activation_policy is OrderActivationPolicy.ON_PARENT_FIRST_FILL
                     or (
@@ -1481,6 +1487,7 @@ class _NativeEventReactiveSession:
                 ):
                     child.waiting_parent = False
                     child.active = True
+                    matching_queue.append(child)
                     self._active_snapshot_dirty = True
                     self._event(bar, child.command, "activate", ORDER_STATUS_PENDING, related_order_id=parent_id)
         self.children_by_parent_id[parent_id] = [child for child in children if self._is_pending(child)]
@@ -3487,12 +3494,18 @@ class NativeEventBackend:
         )
         engine_finished_ns = perf_counter_ns() if diagnostics_requested else 0
 
+        fill_order = fill_order_from_events(
+            fill_bar=fill_bar, fill_qty=fill_qty, event_count=int(event_count),
+            event_bar=event_bar, event_command=event_command, event_type=event_type,
+            fill_event_code=ORDER_EVENT_FILL,
+        )
         fill_ledger = self._build_compact_fill_ledger(
             compiled_commands=compiled_commands,
             fill_bar=fill_bar,
             fill_qty=fill_qty,
             fill_price=fill_price,
             fill_fee=fill_fee,
+            fill_order=fill_order,
         )
         command_ledger = self._build_compact_command_ledger(
             compiled_commands=compiled_commands,
@@ -3517,7 +3530,7 @@ class NativeEventBackend:
             event_related_command=event_related_command,
         )
         fills = (
-            self._build_fills(compiled_commands.sorted_commands, idx, fill_bar, fill_qty, fill_price, fill_fee)
+            self._build_fills(compiled_commands.sorted_commands, idx, fill_bar, fill_qty, fill_price, fill_fee, fill_order=fill_order)
             if plan.materialize_python_objects
             else ()
         )
@@ -6123,19 +6136,20 @@ class NativeEventBackend:
         fill_qty: np.ndarray,
         fill_price: np.ndarray,
         fill_fee: np.ndarray,
+        fill_order: Optional[np.ndarray] = None,
     ) -> CompactFillLedger:
         mask = (fill_bar >= 0) & (fill_qty != 0.0)
-        command_index = np.nonzero(mask)[0].astype(np.int64)
+        command_index = np.nonzero(mask)[0].astype(np.int64) if fill_order is None else fill_order
         return CompactFillLedger(
-            bar=np.ascontiguousarray(fill_bar[mask], dtype=np.int64),
+            bar=np.ascontiguousarray(fill_bar[command_index], dtype=np.int64),
             command_index=np.ascontiguousarray(command_index, dtype=np.int64),
-            original_index=np.ascontiguousarray(compiled_commands.original_index[mask], dtype=np.int64),
-            order_id_code=np.ascontiguousarray(compiled_commands.command_order_id[mask], dtype=np.int64),
-            symbol_code=np.ascontiguousarray(compiled_commands.command_symbol[mask], dtype=np.int64),
-            side=np.ascontiguousarray(compiled_commands.command_side[mask], dtype=np.int64),
-            qty=np.ascontiguousarray(fill_qty[mask], dtype=np.float64),
-            price=np.ascontiguousarray(fill_price[mask], dtype=np.float64),
-            fee=np.ascontiguousarray(fill_fee[mask], dtype=np.float64),
+            original_index=np.ascontiguousarray(compiled_commands.original_index[command_index], dtype=np.int64),
+            order_id_code=np.ascontiguousarray(compiled_commands.command_order_id[command_index], dtype=np.int64),
+            symbol_code=np.ascontiguousarray(compiled_commands.command_symbol[command_index], dtype=np.int64),
+            side=np.ascontiguousarray(compiled_commands.command_side[command_index], dtype=np.int64),
+            qty=np.ascontiguousarray(fill_qty[command_index], dtype=np.float64),
+            price=np.ascontiguousarray(fill_price[command_index], dtype=np.float64),
+            fee=np.ascontiguousarray(fill_fee[command_index], dtype=np.float64),
             id_values=tuple(compiled_commands.id_values),
             symbols=tuple(compiled_commands.symbols),
         )
@@ -7763,9 +7777,13 @@ class NativeEventBackend:
         return pd.DataFrame(rows)
 
     @staticmethod
-    def _build_fills(sorted_orders, idx, fill_bar, fill_qty, fill_price, fill_fee) -> List[Fill]:
+    def _build_fills(sorted_orders, idx, fill_bar, fill_qty, fill_price, fill_fee, *, fill_order=None) -> List[Fill]:
         fills: List[Fill] = []
         filled_indices = np.flatnonzero(fill_bar >= 0)
+        if fill_order is None:
+            filled_indices = filled_indices[np.argsort(fill_bar[filled_indices], kind="stable")]
+        else:
+            filled_indices = fill_order
         for sorted_idx in filled_indices:
             order = sorted_orders[int(sorted_idx)][1]
             bar = int(fill_bar[sorted_idx])

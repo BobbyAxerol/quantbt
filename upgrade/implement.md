@@ -49963,6 +49963,55 @@ No native/account/build/16.7/CI/release; whole16.6stillopen. Any gate-scope
 change must be prospective and owner-approved, never a readiness-flag rewrite.
 
 <a id="q121-16-7"></a>
+**Matching frontier/OCO/output-order actual result / 2026-11-18 UTC:**
+[report](../docs/upgrades/q121-16/EVENT_MATCHING_FRONTIER_REPORT.md),
+[index](../docs/upgrades/q121-16/event_matching_frontier_result.json).
+Twelve original controls retain10counterexamples/twoagreeing. New48long/short/
+V2/V3/static/reactive cells plus17cold order tests PASS;37unchanged regressions
+reused and9remaining source nodes PASS,total111/architecturePASS. Static and
+Python reactive now preserve existing active priority before appended children;
+waiting OCO cancellation prevents later resurrection. V2/V3public/compact fills
+use validated FILL-event order;V1projection stablechronological;terminal command
+rows unchanged. Ninety full public objects retained,no financial retry. One
+additional V1 comparator only has passed equality assertions,not a retained
+standalone packet;keep gap. Native-registry import test originalFAIL deferred,
+not skipped/PASS.0native/JIT/build/optimizer/network/CI/release;physical starts/
+sixcounter not inferred. Host188PIDs/86,156pins/full1,058,158,724Breadback,
+scratch0/0files/links removed,observedfree+8,192B;all preimages/FAILs kept.
+Compiled/native/installed,late-parent authoritative facts,historical ambiguity,
+intrabar-parent/TP-SL chronology and official closed-trade report remain OPEN,
+alongside original16.7/16.8obligations. This is not full EXM-02or releasePASS.
+
+**Matching-frontier output-order amendment / 2026-11-18 UTC:**
+Twelve original controls retained:10mismatches/twoagreeing OCO controls. Static
+public fills/compactledger also use slot order rather than execution order,
+including child-before-parent/later-bar-first artifacts. Before source patch,
+[amendment](../docs/upgrades/q121-16/EVENT_MATCHING_FRONTIER_ORDERING_AMENDMENT.md)
+registers exact FILL-event ordering with one-to-one/bar/index coverage checks
+for V2/V3. V1without lifecycle ledger uses stable fill-bar/same-bar command
+order. Keep command-terminal arrays in command order and all prices/qty/costs;
+pure negative tests and public fill/ledger order required. Original before
+harness/objects remain retained;no account rerun or budget/phase expansion.
+
+**Generic matching frontier and waiting-OCO admission / 2026-11-18 UTC:**
+[admission](../docs/upgrades/q121-16/EVENT_MATCHING_FRONTIER_ADMISSION.md)
+continues EXM-02 through actual static/callback Python routes. Goal: no missed
+child-before-parent fill, no newly activated child jumping already-active peer,
+and no waiting OCO sibling resurrection. Freeze the active priority snapshot,
+append activated children in stable order and drain a bounded queue once per
+eligible order;cancel OCO across pending active/waiting siblings. Keep V2close/
+V3open prices,full-versus-first fill,expiry/margin/costs and generic unordered
+OHLC limits;no automatic stop-first/venue claim. Twelve original controls before
+patch;long/short x V2/V3 x static/reactive x six scenarios after,plus existing
+lifecycle/full-demand regressions. Persist original full public outputs before
+assertions,maximum256public invocations,no financial retry or optimizer rerun.
+Interpreted source only:0native/JIT/build/optimizer/network/CI/release;compiled/
+artifact/installed proof pending. Late-parent attachment and historical stop-limit
+ambiguity remain required separate fixes,not waived by queue/OCO success.
+Fresh2h/900commandseconds,one worker/thread/RSS512MiB,retained64MiB/scratch64MiB/
+publication8MiB,reserve5GiB plus136MiBforecast;source/doc preimages before patch,
+all errors retained,host ownership and full custody/cleanup before commit.
+
 **Named-path opening precedence source result / 2026-11-18 UTC:**
 [report](../docs/upgrades/q121-16/INTRABAR_NAMED_OPEN_SOURCE_REPORT.md),
 [index](../docs/upgrades/q121-16/intrabar_named_open_source_result.json).
