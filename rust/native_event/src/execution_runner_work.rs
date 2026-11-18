@@ -29,10 +29,14 @@ pub(crate) fn execute<R>(
             || WorkIdentity::direct(fingerprint, ExecutionWorkRouteV1::GenericExecution),
             |probe| {
                 dispatched = true;
-                match probe {
+                let result = match probe {
                     Some(probe) => runner.execute_request_observed(&request, probe),
                     None => runner.execute_request(&request),
-                }
+                }?;
+                // Synthetic unit faults only, after the real native return.
+                #[cfg(test)]
+                let result = tests::inject_native_result(result)?;
+                Ok(result)
             },
             |value| {
                 counted = true;

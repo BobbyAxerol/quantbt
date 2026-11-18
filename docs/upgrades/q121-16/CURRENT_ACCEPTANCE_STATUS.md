@@ -20,7 +20,22 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
-**Latest reusable-runner source qualification, 18 November 2026 UTC:**
+**Latest reusable-runner native qualification, 18 November 2026 UTC:**
+[report](EXECUTION_RUNNER_NATIVE_QUALIFICATION_REPORT.md),
+[index](execution_runner_native_qualification_result.json).876current pure/
+format/architecture,118unfiltered FFI units/all11runner tests and exact12f85765
+wheel metadata PASS;66execution-library tests source-bound reuse, not new runs.
+Two synthetic post-native return faults preserve original error/panic/work and
+owner semantics; genuine partial executor failures are not certified by them.
+One default0.4.4wheel/ELF2d2fe5ef, RECORD/origin/core1.2.1/API0.4/ABI0.5/22caps/
+newrunner marker1;metadata constructs0accounts,external science/optimizer0.
+Prelaunch failure retained;actual hard caps/5GiBreserve unchanged. Exact generated
+bytecode cleanup preserves bothenvs/RECORD/numeric/source;historical429dedup only
+read-verified,not repeated. Final149hostPIDs/72,721pins/scratch0beforepublication.
+Public runner/process/financial/package lifetimes,checkpoint/sink/fullWFO/scoring/
+strictperformance/clonepolicy/16.8remain OPEN;no scope reduction or CI/release.
+
+**Earlier reusable-runner source qualification, 18 November 2026 UTC:**
 [report](EXECUTION_RUNNER_WORK_SOURCE_REPORT.md),
 [index](execution_runner_work_source_result.json). Existing mutable runner
 methods now expose the shared authoritative producer through a default-off,

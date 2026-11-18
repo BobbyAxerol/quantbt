@@ -12,8 +12,57 @@ use quantbt_execution::{
     AccountModelV1, ExecutionContractV1, InstrumentTableV1, NativeExecutionRequestV1,
     NativeOutputProfileV1, WorkloadPayloadV1,
 };
+use std::any::Any;
+use std::cell::RefCell;
 use std::ffi::CString;
 use std::sync::Arc;
+
+enum NativeResultFault {
+    Error(String),
+    Panic(Box<dyn Any + Send>),
+}
+
+thread_local! {
+    static NATIVE_RESULT_FAULT: RefCell<Option<NativeResultFault>> = const { RefCell::new(None) };
+}
+
+struct NativeResultFaultGuard;
+
+impl NativeResultFaultGuard {
+    fn arm(fault: NativeResultFault) -> Self {
+        let ready = NATIVE_RESULT_FAULT.with(|slot| slot.borrow().is_none());
+        assert!(ready, "stale TEST-ONLY synthetic native-result fault");
+        NATIVE_RESULT_FAULT.with(|slot| *slot.borrow_mut() = Some(fault));
+        Self
+    }
+
+    fn assert_consumed(&self) {
+        let ready = NATIVE_RESULT_FAULT.with(|slot| slot.borrow().is_none());
+        assert!(
+            ready,
+            "TEST-ONLY synthetic native-result fault was not consumed"
+        );
+    }
+}
+
+impl Drop for NativeResultFaultGuard {
+    fn drop(&mut self) {
+        let pending = NATIVE_RESULT_FAULT.with(|slot| slot.borrow_mut().take());
+        drop(pending);
+    }
+}
+
+pub(super) fn inject_native_result(
+    result: NativeExecutionResultV1,
+) -> Result<NativeExecutionResultV1, String> {
+    // Release the TLS borrow before returning an error or resuming the exact box.
+    let fault = NATIVE_RESULT_FAULT.with(|slot| slot.borrow_mut().take());
+    match fault {
+        None => Ok(result),
+        Some(NativeResultFault::Error(error)) => Err(error),
+        Some(NativeResultFault::Panic(payload)) => panic::resume_unwind(payload),
+    }
+}
 
 fn command(side: Side, index: u32) -> OrderCommandV5 {
     OrderCommandV5 {
@@ -176,6 +225,92 @@ fn complete_work(py: Python<'_>, value: &Py<NativeActualWorkCaptureCore>, finger
             .unwrap(),
         "full_session_metric_calendar_steps_including_opening_v1"
     );
+}
+
+fn synthetic_native_return_work(
+    py: Python<'_>,
+    value: &Py<NativeActualWorkCaptureCore>,
+    fingerprint: &str,
+    call_status: &str,
+    outcome: &str,
+) {
+    let snapshot = snapshot(py, value);
+    for (key, expected) in [("call_status", call_status), ("capture_status", "COMPLETE")] {
+        assert_eq!(
+            snapshot
+                .get_item(key)
+                .unwrap()
+                .unwrap()
+                .extract::<String>()
+                .unwrap(),
+            expected,
+            "{key}"
+        );
+    }
+    assert_eq!(integer(&snapshot, "received_rows"), 1);
+    assert!(
+        snapshot
+            .get_item("capture_complete")
+            .unwrap()
+            .unwrap()
+            .extract::<bool>()
+            .unwrap()
+    );
+    let observed = row(&snapshot);
+    // The executor succeeded before injection; this is not a real market failure.
+    for (key, expected) in [
+        ("request_fingerprint", fingerprint),
+        ("outcome", outcome),
+        ("native_status", "COMPLETE"),
+        ("capture_status", "COMPLETE"),
+        (
+            "scoring_unit",
+            "full_session_metric_calendar_steps_including_opening_v1",
+        ),
+    ] {
+        assert_eq!(
+            observed
+                .get_item(key)
+                .unwrap()
+                .unwrap()
+                .extract::<String>()
+                .unwrap(),
+            expected,
+            "{key}"
+        );
+    }
+    for (key, expected) in [
+        ("input_ordinal", 0),
+        ("account_starts", 1),
+        ("opening_baseline_observations", 1),
+        ("entered_scoring_bars", 5),
+        ("scored_bars", 5),
+        ("commands", 2),
+        ("fills", 2),
+        ("last_entered_bar", 4),
+        ("last_completed_bar", 4),
+    ] {
+        assert_eq!(integer(&observed, key), expected, "{key}");
+    }
+    for key in [
+        "received",
+        "native_capture_complete",
+        "progress_valid",
+        "capture_complete",
+    ] {
+        assert!(
+            observed
+                .get_item(key)
+                .unwrap()
+                .unwrap()
+                .extract::<bool>()
+                .unwrap(),
+            "{key}"
+        );
+    }
+    for key in ["output_ordinal", "unavailable_reason"] {
+        assert!(observed.get_item(key).unwrap().unwrap().is_none(), "{key}");
+    }
 }
 
 fn freeze<'py>(py: Python<'py>, value: Bound<'py, PyDict>) -> Bound<'py, PyAny> {
@@ -436,5 +571,153 @@ fn adapter_panic_preserves_original_payload_and_committed_runner_owner() {
                 .unwrap()
                 .is_none()
         );
+    });
+}
+
+#[test]
+fn synthetic_native_return_error_preserves_exact_error_probe_boundary_and_owner() {
+    Python::initialize();
+    Python::attach(|py| {
+        let mut runner = owner(NativeOutputProfileV1::Score);
+        let cap = capsule(py);
+        assert!(cap.borrow(py).snapshot().is_err());
+        let original = "TEST-ONLY synthetic native-result error after successful execution";
+        let injection = NativeResultFaultGuard::arm(NativeResultFault::Error(original.to_owned()));
+        let mut adaptations = 0;
+        let result: PyResult<()> = execute(&mut runner, py, Some(&cap.borrow(py)), |_| {
+            adaptations += 1;
+            Ok(())
+        });
+        let error = result.unwrap_err();
+        injection.assert_consumed();
+        assert!(
+            error
+                .value(py)
+                .get_type()
+                .is(&py.get_type::<PyValueError>())
+        );
+        assert_eq!(error.value(py).str().unwrap().to_str().unwrap(), original);
+        assert_eq!(adaptations, 0);
+        assert_eq!(runner.boundary_calls, 1);
+        assert_eq!(runner.full_rebuilds, 0);
+        assert!(!runner.closed());
+        assert_eq!(runner.runner.as_ref().unwrap().run_count(), 1);
+        assert_eq!(runner.runner.as_ref().unwrap().explicit_reset_count(), 0);
+        synthetic_native_return_work(py, &cap, &runner.fingerprint(), "FAILED", "NATIVE_ERROR");
+
+        let frozen = snapshot(py, &cap);
+        let before = runner.diagnostics(py).unwrap();
+        let stale: PyResult<()> = execute(&mut runner, py, Some(&cap.borrow(py)), |_| {
+            adaptations += 1;
+            Ok(())
+        });
+        assert!(stale.unwrap_err().is_instance_of::<PyValueError>(py));
+        assert_eq!(adaptations, 0);
+        assert!(
+            before
+                .bind(py)
+                .eq(runner.diagnostics(py).unwrap().bind(py))
+                .unwrap()
+        );
+        assert!(frozen.eq(snapshot(py, &cap)).unwrap());
+
+        runner.reset("scenario_state", 0).unwrap();
+        let next = capsule(py);
+        assert!(next.borrow(py).snapshot().is_err());
+        money(runner.execute(py, Some(next.borrow(py))).unwrap().bind(py));
+        complete_work(py, &next, &runner.fingerprint());
+        assert_ne!(
+            integer(&frozen, "call_id"),
+            integer(&snapshot(py, &next), "call_id")
+        );
+        assert_eq!(runner.boundary_calls, 2);
+        assert_eq!(runner.runner.as_ref().unwrap().run_count(), 2);
+        assert_eq!(runner.runner.as_ref().unwrap().explicit_reset_count(), 1);
+        assert!(frozen.eq(snapshot(py, &cap)).unwrap());
+        injection.assert_consumed();
+    });
+}
+
+#[test]
+fn synthetic_native_return_panic_preserves_exact_box_probe_and_unavailable_owner() {
+    Python::initialize();
+    Python::attach(|py| {
+        let mut runner = owner(NativeOutputProfileV1::Score);
+        let cap = capsule(py);
+        assert!(cap.borrow(py).snapshot().is_err());
+        let token = Arc::new(83_u64);
+        let original: Box<dyn Any + Send> = Box::new(Arc::clone(&token));
+        let identity = original.downcast_ref::<Arc<u64>>().unwrap() as *const Arc<u64>;
+        let injection = NativeResultFaultGuard::arm(NativeResultFault::Panic(original));
+        let mut adaptations = 0;
+        let payload = panic::catch_unwind(AssertUnwindSafe(|| {
+            let _: PyResult<()> = execute(&mut runner, py, Some(&cap.borrow(py)), |_| {
+                adaptations += 1;
+                Ok(())
+            });
+        }))
+        .unwrap_err();
+        injection.assert_consumed();
+        let received = payload.downcast_ref::<Arc<u64>>().unwrap();
+        assert!(Arc::ptr_eq(received, &token));
+        assert_eq!(received as *const Arc<u64>, identity);
+        assert_eq!(adaptations, 0);
+        assert!(runner.runner.is_none());
+        assert!(!runner.closed());
+        assert_eq!(runner.boundary_calls, 0);
+        assert_eq!(runner.full_rebuilds, 0);
+        synthetic_native_return_work(py, &cap, &runner.fingerprint(), "UNWOUND", "NATIVE_PANIC");
+
+        let frozen = snapshot(py, &cap);
+        let next = capsule(py);
+        let unavailable: PyResult<()> = execute(&mut runner, py, Some(&next.borrow(py)), |_| {
+            adaptations += 1;
+            Ok(())
+        });
+        let error = unavailable.unwrap_err();
+        assert!(
+            error
+                .value(py)
+                .get_type()
+                .is(&py.get_type::<PyRuntimeError>())
+        );
+        assert_eq!(
+            error.value(py).str().unwrap().to_str().unwrap(),
+            "native execution runner is unavailable"
+        );
+        assert_eq!(adaptations, 0);
+        assert!(next.borrow(py).snapshot().is_err());
+        for scope in ["scenario_state", "full_rebuild"] {
+            let error = runner.reset(scope, 0).unwrap_err();
+            assert!(error.is_instance_of::<PyRuntimeError>(py));
+            assert_eq!(
+                error.value(py).str().unwrap().to_str().unwrap(),
+                "native execution runner is unavailable"
+            );
+        }
+        assert!(runner.runner.is_none());
+        assert_eq!(runner.boundary_calls, 0);
+        assert_eq!(runner.full_rebuilds, 0);
+        assert!(frozen.eq(snapshot(py, &cap)).unwrap());
+
+        // Only a distinct owner executes next; the unavailable owner never retries.
+        let mut independent = owner(NativeOutputProfileV1::Score);
+        money(
+            independent
+                .execute(py, Some(next.borrow(py)))
+                .unwrap()
+                .bind(py),
+        );
+        complete_work(py, &next, &independent.fingerprint());
+        assert_ne!(
+            integer(&frozen, "call_id"),
+            integer(&snapshot(py, &next), "call_id")
+        );
+        assert_eq!(independent.boundary_calls, 1);
+        assert_eq!(independent.runner.as_ref().unwrap().run_count(), 1);
+        assert!(runner.runner.is_none());
+        assert_eq!(runner.boundary_calls, 0);
+        assert!(frozen.eq(snapshot(py, &cap)).unwrap());
+        injection.assert_consumed();
     });
 }

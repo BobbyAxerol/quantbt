@@ -4,7 +4,30 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
-    "current_source_native_status": "NOT_BUILT_FOR_REUSABLE_RUNNER_CAPTURE_ADDITION",
+    "current_source_native_status": "PASS_REUSABLE_RUNNER_UNITS_AND_METADATA_PUBLIC_SOAK_OPEN",
+    "execution_runner_native_qualification": {
+      "as_of": "2026-11-18",
+      "report": "docs/upgrades/q121-16/EXECUTION_RUNNER_NATIVE_QUALIFICATION_REPORT.md",
+      "index": "docs/upgrades/q121-16/execution_runner_native_qualification_result.json",
+      "status": "PASS_RUNNER_UNITS_AND_EXACT_NATIVE_METADATA_NOT_PUBLIC_SOAK",
+      "current_pure_pass": 876,
+      "rust_ffi_current_pass": 118,
+      "runner_rust_tests_executed": 11,
+      "execution_source_tests_reused": 66,
+      "synthetic_post_native_return_faults": 2,
+      "real_partial_executor_faults_qualified": false,
+      "native_wheel_sha256": "12f857650c8f7ed8ec3e65e5c559fd140425992019c3300cfd15decb22b2b4f9",
+      "native_elf_sha256": "2d2fe5ef8ca13b0f4edd86c1d0c429836c8b355de37d74329c34d834b7d461a3",
+      "emitted_wheels": 1,
+      "python_financial_calls": 0,
+      "rust_internal_synthetic_account_count": "NOT_INFERRED_FROM_TEST_COUNT",
+      "optimizer_study_reruns": 0,
+      "historical_429group_dedup_repeated": false,
+      "current_source_native_qualified": true,
+      "public_runner_lifetime_soak_qualified": false,
+      "whole_phase_qualified": false,
+      "ci_release": false
+    },
     "execution_runner_work_source": {
       "as_of": "2026-11-18",
       "report": "docs/upgrades/q121-16/EXECUTION_RUNNER_WORK_SOURCE_REPORT.md",
@@ -51,7 +74,7 @@
       "whole_phase_qualified": false,
       "ci_release": false
     },
-    "current_native_qualification_ref": "package_native_tail_qualification",
+    "current_native_qualification_ref": "execution_runner_native_qualification",
     "package_native_tail_qualification": {
       "as_of": "2026-11-18",
       "report": "docs/upgrades/q121-16/PACKAGE_NATIVE_TAIL_REPORT.md",

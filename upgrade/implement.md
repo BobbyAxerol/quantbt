@@ -50160,6 +50160,40 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Reusable runner native result / 2026-11-18 UTC:**
+[report](../docs/upgrades/q121-16/EXECUTION_RUNNER_NATIVE_QUALIFICATION_REPORT.md),
+[index](../docs/upgrades/q121-16/execution_runner_native_qualification_result.json).
+876current pure/format/architecture and118unfiltered FFI tests/all11runner cases
+PASS;66execution-library tests dependency-reused,not run again. Two test-only
+post-success native-return faults preserve original error/panic/probe/owner;
+not genuine partial-market-failure certification. One default0.4.4wheel12f85765/
+ELF2d2fe5ef/RECORD/origin/core1.2.1/API0.4/ABI0.5/22caps/newrunner marker1 PASS;
+metadata0accounts,no externalfinance/optimizer reruns. Source/native budgets
+437.8491/600booked and596.7030/1800measured seconds,08:15stop retained. Initial
+compileprelaunchFAILkept;correct byte/MiB and per-stage forecasts registered
+before runtime,not actual cap/reserve waivers. Generatedbytecode4,837files
+cleanup+115,273,728observedB,bothenvs/RECORD/numeric/sourcepreserved;historical
+429group/2611pathsdedupreadbackPASSonly,not repeatedrecovery. Final149hostPIDs/
+72,721pins/scratch0/free5,608,001,536B,39,628,800Bretainedbeforepublication/64MiB;
+all artifacts/FAILs/data/alphas kept. Actual public lifetimes/processcancel,
+financial/package/checkpoint/sink/fullWFO/metriccalendar/strictperformance/
+clonepolicy and16.8remain required;no wholephase promotion or CI/release.
+
+**Reusable runner native-qualification admission / 2026-11-18 UTC:**
+[source-fault and conditional native gates](../docs/upgrades/q121-16/EXECUTION_RUNNER_NATIVE_QUALIFICATION_ADMISSION.md)
+close the review gap with explicitly test-only executor-return faults, then
+inventory exact inactive compiler outputs and protected capacity before any
+compile. Offline current FFI units/exact executable, serial cleanup and at most
+one default0.4.4 wheel only after all gates PASS. Initial272MiB whole-peak
+forecast is NOT_ADMITTED at current free space; 5GiB reserve stays. New08:15UTC
+stop/1800 combined compiler seconds, source512MiB/native2GiB, no optimizer/study,
+network/CI/release. Actual public lifetime/soak roster remains separate, all old
+costs/FAILs retained; no source-only or metadata-only full-phase certificate.
+The admission's capacity supplement selects only generated, unrecorded bytecode
+in two exact site-packages roots after pure/host/hash gates; both environments,
+sources, numeric caches and evidence remain. Historical429group dedup is already
+complete and gets read-only verification only, not repeated recovery.
+
 **Reusable execution-runner source result / 2026-11-18 UTC:**
 [report](../docs/upgrades/q121-16/EXECUTION_RUNNER_WORK_SOURCE_REPORT.md),
 [index](../docs/upgrades/q121-16/execution_runner_work_source_result.json).
