@@ -4,6 +4,25 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "package_native_partial_qualification": {
+      "as_of": "2026-11-18",
+      "report": "docs/upgrades/q121-16/PACKAGE_NATIVE_QUALIFICATION_REPORT.md",
+      "index": "docs/upgrades/q121-16/package_native_qualification_result.json",
+      "status": "PARTIAL_NATIVE_EXECUTION_PASS_FFI_CAPACITY_HELD",
+      "current_harness_pass": 33,
+      "rust_execution_pass": 66,
+      "new_execution_witnesses_executed": 4,
+      "new_ffi_witnesses_executed": 0,
+      "ffi_resource_failures_retained": 2,
+      "current_ffi_qualified": false,
+      "current_native_artifact_qualified": false,
+      "python_financial_calls": 0,
+      "optimizer_study_reruns": 0,
+      "proposed_320_mib_peak_admitted": false,
+      "historical_429group_dedup_repeated": false,
+      "whole_phase_qualified": false,
+      "ci_release": false
+    },
     "package_wrapper_work_source": {
       "as_of": "2026-11-18",
       "report": "docs/upgrades/q121-16/PACKAGE_WRAPPER_WORK_SOURCE_REPORT.md",

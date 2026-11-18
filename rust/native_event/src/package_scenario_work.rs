@@ -11,9 +11,7 @@ use quantbt_execution::package::{
     PackageScenarioBatchOutputV2, PackageScenarioBatchV2, PackageScenarioWorkOutcomeV1,
 };
 
-use crate::execution_work_capture::{
-    NativeActualWorkCaptureCore, WorkCaptureTicket, WorkIdentity,
-};
+use crate::execution_work_capture::{NativeActualWorkCaptureCore, WorkCaptureTicket, WorkIdentity};
 
 pub(crate) const SCHEMA_VERSION: u32 = 1;
 
@@ -65,9 +63,8 @@ fn run<R>(
         .map_err(PyValueError::new_err)?;
     let ticket = call.ticket();
     let worker_ticket = ticket.clone();
-    let result = py.detach(|| {
-        panic::catch_unwind(AssertUnwindSafe(|| execute(Some(worker_ticket))))
-    });
+    let result =
+        py.detach(|| panic::catch_unwind(AssertUnwindSafe(|| execute(Some(worker_ticket)))));
     match result {
         Ok(Ok(output)) => {
             let input_ordinals = output
@@ -150,7 +147,10 @@ fn payload(py: Python<'_>, output: PackageScenarioBatchOutputV2) -> PyResult<Py<
     )?;
     payload.set_item(
         "package_count",
-        PyArray1::from_vec(py, rows.iter().map(|row| row.package_count as u64).collect()),
+        PyArray1::from_vec(
+            py,
+            rows.iter().map(|row| row.package_count as u64).collect(),
+        ),
     )?;
     payload.set_item(
         "accepted_package_count",

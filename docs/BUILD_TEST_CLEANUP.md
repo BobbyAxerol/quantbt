@@ -1,5 +1,15 @@
 # Build And Test Cleanup
 
+Latest Q121-16.7 [package-native partial](upgrades/q121-16/PACKAGE_NATIVE_QUALIFICATION_REPORT.md):
+33pure/architecture/format/66execution units PASS;two FFI resource FAILs before
+tests kept,eight authored FFI witnesses NOT_EXECUTED,no new wheel/account/study.
+Exact cache subset/bytecode and four serial/source cleanups kept protected
+sources,all numeric caches/binaries/logs/FAILs/data/env;historical429group dedup
+not repeated. Final149hostPIDs/72,056pins/38files+30internal links removed without
+following,scratch0/free+557,056B/final5,635,760,128B/5,864,375inodes,HWM79,093,760B,
+retained20,680,704B beforepublication/40MiB. Current FFI/artifact/public RC06/
+wholeWFO/otherowners/performance/16.8OPEN;320MiBforecast NOT_ADMITTED,no CI/release.
+
 Latest Q121-16.7 [package-wrapper source](upgrades/q121-16/PACKAGE_WRAPPER_WORK_SOURCE_REPORT.md):
 702currentpure/architecture/sourceflowPASS;fixtureFAILretained,12Rust tests
 authoredNOT_EXECUTED,0native/account/compile/build/optimizer. Host148PIDs/

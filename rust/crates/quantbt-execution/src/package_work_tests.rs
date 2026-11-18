@@ -27,7 +27,7 @@ fn template() -> Arc<NativeExecutionTemplateV1> {
                 .unwrap(),
             ),
             InstrumentTableV1::sequential(vec![1.0], vec![5.0], vec![0.001]).unwrap(),
-            AccountModelV1::new(1_000.0, 0.005, 0.0, false).unwrap(),
+            AccountModelV1::new(1_000.0, 0.005, 0.0, true).unwrap(),
             ExecutionContractV1::new(CONTRACT_EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE).unwrap(),
         )
         .unwrap(),
@@ -109,7 +109,11 @@ fn assert_row_bits(expected: &PackageScenarioScoreRowV2, actual: &PackageScenari
 fn scenario_observation_preserves_all_score_bits_and_ordered_duplicate_fingerprints() {
     for duplicate in [false, true] {
         let first = vec![intent(7, 1, 1.0)];
-        let second = if duplicate { first.clone() } else { vec![intent(8, 1, 0.5)] };
+        let second = if duplicate {
+            first.clone()
+        } else {
+            vec![intent(8, 1, 0.5)]
+        };
         let batch = PackageScenarioBatchV2::new(template(), vec![first, second]).unwrap();
         let fingerprints = batch.request_fingerprints();
         assert_eq!(batch.scenario_count(), 2);
@@ -136,7 +140,10 @@ fn scenario_observation_preserves_all_score_bits_and_ordered_duplicate_fingerpri
             assert_eq!(*observed_ordinal, ordinal);
             assert_eq!(*outcome, PackageScenarioWorkOutcomeV1::Success);
             assert_eq!(probe.route, Some(ExecutionWorkRouteV1::GenericExecution));
-            assert_eq!(probe.request_fingerprint, batch.requests[ordinal].fingerprint());
+            assert_eq!(
+                probe.request_fingerprint,
+                batch.requests[ordinal].fingerprint()
+            );
             assert_eq!(probe.request_fingerprint, actual.request_fingerprint);
             assert_eq!(probe.status, ExecutionWorkStatusV1::Complete);
             assert_eq!(probe.account_starts, Some(1));
@@ -147,6 +154,8 @@ fn scenario_observation_preserves_all_score_bits_and_ordered_duplicate_fingerpri
             assert!(probe.capture_complete);
             assert!(actual.total_fee > 0.0);
             assert!(actual.total_funding.abs() > 0.0);
+            let quantity = if ordinal == 0 || duplicate { 1.0 } else { 0.5 };
+            assert!((actual.total_funding - 100.0 * quantity * 0.001).abs() < 1e-12);
         }
     }
 }
@@ -223,7 +232,9 @@ fn scenario_probe_unwind_is_published_before_resuming_the_identical_payload() {
             1,
             &mut |ordinal, probe, outcome| observation = Some((ordinal, probe, outcome)),
             |probe| {
-                let mut run = probe.begin(ExecutionWorkRouteV1::GenericExecution, [3; 32]).unwrap();
+                let mut run = probe
+                    .begin(ExecutionWorkRouteV1::GenericExecution, [3; 32])
+                    .unwrap();
                 run.probe().record_account_start();
                 run.probe().enter_scoring_bar(0);
                 run.probe().complete_scoring_bar(0, true);
@@ -235,7 +246,10 @@ fn scenario_probe_unwind_is_published_before_resuming_the_identical_payload() {
         )
     }));
     let payload = result.unwrap_err();
-    assert!(Arc::ptr_eq(payload.downcast_ref::<Arc<String>>().unwrap(), &original));
+    assert!(Arc::ptr_eq(
+        payload.downcast_ref::<Arc<String>>().unwrap(),
+        &original
+    ));
     let (ordinal, prefix, outcome) = observation.unwrap();
     assert_eq!(ordinal, 1);
     assert_eq!(outcome, PackageScenarioWorkOutcomeV1::Panic);

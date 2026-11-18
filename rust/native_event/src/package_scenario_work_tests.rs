@@ -14,13 +14,18 @@ use quantbt_execution::{
     AccountModelV1, ExecutionContractV1, InstrumentTableV1, NativeExecutionTemplateV1,
 };
 use quantbt_package::{
-    LegQuantitySourceV1, PackageExecutionPolicyV2, PackageId, PackageIntentV2,
-    PackageLegIntentV2, ResidualRiskPolicyV1,
+    LegQuantitySourceV1, PackageExecutionPolicyV2, PackageId, PackageIntentV2, PackageLegIntentV2,
+    ResidualRiskPolicyV1,
 };
 
 macro_rules! field {
     ($value:expr, $key:expr, $kind:ty) => {
-        $value.get_item($key).unwrap().unwrap().extract::<$kind>().unwrap()
+        $value
+            .get_item($key)
+            .unwrap()
+            .unwrap()
+            .extract::<$kind>()
+            .unwrap()
     };
 }
 
@@ -92,13 +97,20 @@ fn batch(scenarios: Vec<Vec<PackageIntentV2>>) -> PackageScenarioBatchV2 {
 }
 
 fn fingerprints(count: usize) -> Vec<String> {
-    (1..=count).map(|value| format!("{value:02x}").repeat(32)).collect()
+    (1..=count)
+        .map(|value| format!("{value:02x}").repeat(32))
+        .collect()
 }
 
 // Authored transport fixtures, not inferred observations of financial rows.
 fn probe(ordinal: usize, outcome: PackageScenarioWorkOutcomeV1) -> ExecutionWorkSnapshotV1 {
     let mut probe = ExecutionWorkProbeV1::new();
-    probe.start(ExecutionWorkRouteV1::GenericExecution, [ordinal as u8 + 1; 32]).unwrap();
+    probe
+        .start(
+            ExecutionWorkRouteV1::GenericExecution,
+            [ordinal as u8 + 1; 32],
+        )
+        .unwrap();
     probe.record_account_start();
     probe.enter_scoring_bar(0);
     probe.complete_scoring_bar(0, true);
@@ -159,32 +171,70 @@ fn scenario_dictionary_off_on_preserves_every_field_dtype_bit_and_keyword_surfac
         let module = PyModule::new(py, "_quantbt_native").unwrap();
         crate::_quantbt_native(&module).unwrap();
         assert_eq!(
-            module.getattr("PACKAGE_SCENARIO_ACTUAL_WORK_SCHEMA_VERSION").unwrap().extract::<u32>().unwrap(),
+            module
+                .getattr("PACKAGE_SCENARIO_ACTUAL_WORK_SCHEMA_VERSION")
+                .unwrap()
+                .extract::<u32>()
+                .unwrap(),
             1
         );
         assert_eq!(
-            module.getattr("EXECUTION_ACTUAL_WORK_CAPTURE_SCHEMA_VERSION").unwrap().extract::<u32>().unwrap(),
+            module
+                .getattr("EXECUTION_ACTUAL_WORK_CAPTURE_SCHEMA_VERSION")
+                .unwrap()
+                .extract::<u32>()
+                .unwrap(),
             1
         );
-        assert!(module.getattr("EXECUTION_ACTUAL_WORK_ROUTE_UNITS_V1").is_ok());
+        assert!(
+            module
+                .getattr("EXECUTION_ACTUAL_WORK_ROUTE_UNITS_V1")
+                .is_ok()
+        );
 
         for duplicate in [false, true] {
             let first = vec![intent(7, 1, 1.0)];
-            let second = if duplicate { first.clone() } else { vec![intent(8, 1, 0.5)] };
+            let second = if duplicate {
+                first.clone()
+            } else {
+                vec![intent(8, 1, 0.5)]
+            };
             let batch = batch(vec![first, second]);
             let expected_fingerprints = batch.request_fingerprints();
             let core = Py::new(py, crate::NativePackageScenarioBatchCore { inner: batch }).unwrap();
             let bound = core.bind(py);
-            assert_eq!(bound.getattr("scenario_count").unwrap().extract::<usize>().unwrap(), 2);
-            let exposed = bound.getattr("request_fingerprints").unwrap();
-            assert_eq!(exposed.extract::<Vec<String>>().unwrap(), expected_fingerprints);
-            exposed.cast::<PyList>().unwrap().set_item(0, "mutated caller list").unwrap();
             assert_eq!(
-                bound.getattr("request_fingerprints").unwrap().extract::<Vec<String>>().unwrap(),
+                bound
+                    .getattr("scenario_count")
+                    .unwrap()
+                    .extract::<usize>()
+                    .unwrap(),
+                2
+            );
+            let exposed = bound.getattr("request_fingerprints").unwrap();
+            assert_eq!(
+                exposed.extract::<Vec<String>>().unwrap(),
+                expected_fingerprints
+            );
+            exposed
+                .cast::<PyList>()
+                .unwrap()
+                .set_item(0, "mutated caller list")
+                .unwrap();
+            assert_eq!(
+                bound
+                    .getattr("request_fingerprints")
+                    .unwrap()
+                    .extract::<Vec<String>>()
+                    .unwrap(),
                 expected_fingerprints
             );
 
-            let off = bound.call_method0("execute").unwrap().cast_into::<PyDict>().unwrap();
+            let off = bound
+                .call_method0("execute")
+                .unwrap()
+                .cast_into::<PyDict>()
+                .unwrap();
             let capsule = Py::new(py, NativeActualWorkCaptureCore::new(2).unwrap()).unwrap();
             let kwargs = PyDict::new(py);
             kwargs.set_item("work_capture", &capsule).unwrap();
@@ -200,14 +250,28 @@ fn scenario_dictionary_off_on_preserves_every_field_dtype_bit_and_keyword_surfac
             assert_eq!(off_keys, on_keys);
             assert_eq!(off_keys.len(), 19);
             for key in [
-                "final_equity", "total_fee", "total_funding", "total_turnover",
-                "residual_gross_notional_total", "outstanding_residual_gross_notional_total",
+                "final_equity",
+                "total_fee",
+                "total_funding",
+                "total_turnover",
+                "residual_gross_notional_total",
+                "outstanding_residual_gross_notional_total",
             ] {
                 let expected = field!(off, key, PyReadonlyArray1<'_, f64>);
                 let actual = field!(on, key, PyReadonlyArray1<'_, f64>);
                 assert_eq!(
-                    expected.as_slice().unwrap().iter().map(|value| value.to_bits()).collect::<Vec<_>>(),
-                    actual.as_slice().unwrap().iter().map(|value| value.to_bits()).collect::<Vec<_>>()
+                    expected
+                        .as_slice()
+                        .unwrap()
+                        .iter()
+                        .map(|value| value.to_bits())
+                        .collect::<Vec<_>>(),
+                    actual
+                        .as_slice()
+                        .unwrap()
+                        .iter()
+                        .map(|value| value.to_bits())
+                        .collect::<Vec<_>>()
                 );
             }
             macro_rules! arrays_equal {
@@ -219,13 +283,26 @@ fn scenario_dictionary_off_on_preserves_every_field_dtype_bit_and_keyword_surfac
                     }
                 };
             }
-            arrays_equal!(u64, ["scenario_id", "package_count", "accepted_package_count", "residual_package_count"]);
+            arrays_equal!(
+                u64,
+                [
+                    "scenario_id",
+                    "package_count",
+                    "accepted_package_count",
+                    "residual_package_count"
+                ]
+            );
             arrays_equal!(i64, ["fill_count", "rejected_count"]);
             arrays_equal!(bool, ["liquidated"]);
-            arrays_equal!(u8, ["terminal_fingerprint_bytes", "request_fingerprint_bytes"]);
+            arrays_equal!(
+                u8,
+                ["terminal_fingerprint_bytes", "request_fingerprint_bytes"]
+            );
             for (key, expected) in [
-                ("fingerprint_width", 32), ("worker_count", 1),
-                ("native_entry_calls", 1), ("market_copy_bytes", 0),
+                ("fingerprint_width", 32),
+                ("worker_count", 1),
+                ("native_entry_calls", 1),
+                ("market_copy_bytes", 0),
             ] {
                 assert_eq!(field!(off, key, usize), expected);
                 assert_eq!(field!(on, key, usize), expected);
@@ -239,7 +316,12 @@ fn scenario_dictionary_off_on_preserves_every_field_dtype_bit_and_keyword_surfac
                 assert_eq!(field!(row, "output_ordinal", usize), ordinal);
                 assert_eq!(field!(row, "request_fingerprint", String), *fingerprint);
                 assert_eq!(field!(row, "route", String), "GENERIC_EXECUTION");
-                for key in ["runtime_id", "runtime_generation", "candidate_id", "fold_id"] {
+                for key in [
+                    "runtime_id",
+                    "runtime_generation",
+                    "candidate_id",
+                    "fold_id",
+                ] {
                     assert!(row.get_item(key).unwrap().unwrap().is_none());
                 }
                 assert_eq!(field!(row, "account_starts", u64), 1);
@@ -255,16 +337,28 @@ fn scenario_capture_off_is_lazy_and_keeps_original_execution_and_error_flow() {
     Python::initialize();
     Python::attach(|py| {
         let value = run(
-            py, None, || panic!("capture-off must not construct identities"),
-            |ticket| { assert!(ticket.is_none()); Ok(output(&[0, 1])) },
+            py,
+            None,
+            || panic!("capture-off must not construct identities"),
+            |ticket| {
+                assert!(ticket.is_none());
+                Ok(output(&[0, 1]))
+            },
             |output| Ok(output.rows.len()),
-        ).unwrap();
+        )
+        .unwrap();
         assert_eq!(value, 2);
         let error = run::<usize>(
-            py, None, || panic!("capture-off identity"),
-            |ticket| { assert!(ticket.is_none()); Err("original scenario error".into()) },
+            py,
+            None,
+            || panic!("capture-off identity"),
+            |ticket| {
+                assert!(ticket.is_none());
+                Err("original scenario error".into())
+            },
             |_| panic!("failed execution must skip adaptation"),
-        ).unwrap_err();
+        )
+        .unwrap_err();
         assert!(error.is_instance_of::<PyValueError>(py));
         assert!(error.to_string().contains("original scenario error"));
     });
@@ -287,7 +381,10 @@ fn scenario_error_freezes_original_received_prefix_and_unknown_unentered_suffix(
         let snapshot = snapshot(py, &capsule);
         assert_eq!(field!(snapshot, "call_status", String), "FAILED");
         assert_eq!(field!(snapshot, "received_rows", usize), 2);
-        assert_eq!(field!(row(&snapshot, 0), "outcome", String), "NATIVE_SUCCESS");
+        assert_eq!(
+            field!(row(&snapshot, 0), "outcome", String),
+            "NATIVE_SUCCESS"
+        );
         let failed = row(&snapshot, 1);
         assert_eq!(field!(failed, "outcome", String), "NATIVE_ERROR");
         assert_eq!(field!(failed, "native_status", String), "FAILED");
@@ -298,11 +395,23 @@ fn scenario_error_freezes_original_received_prefix_and_unknown_unentered_suffix(
         assert!(!field!(suffix, "received", bool));
         assert_eq!(field!(suffix, "capture_status", String), "UNRECEIVED");
         assert_eq!(field!(suffix, "unavailable_reason", String), "NOT_RECEIVED");
-        for key in ["account_starts", "commands", "fills", "native_status", "outcome"] {
+        for key in [
+            "account_starts",
+            "commands",
+            "fills",
+            "native_status",
+            "outcome",
+        ] {
             assert!(suffix.get_item(key).unwrap().unwrap().is_none());
         }
         for ordinal in 0..3 {
-            assert!(row(&snapshot, ordinal).get_item("output_ordinal").unwrap().unwrap().is_none());
+            assert!(
+                row(&snapshot, ordinal)
+                    .get_item("output_ordinal")
+                    .unwrap()
+                    .unwrap()
+                    .is_none()
+            );
         }
     });
 }
@@ -316,7 +425,9 @@ fn scenario_panic_resumes_identical_payload_with_received_prefix_and_unknown_suf
         let sent = Arc::clone(&original);
         let result = panic::catch_unwind(AssertUnwindSafe(|| {
             let _ = run::<usize>(
-                py, Some(&capsule), || roster(fingerprints(3)),
+                py,
+                Some(&capsule),
+                || roster(fingerprints(3)),
                 |ticket| {
                     let ticket = ticket.unwrap();
                     publish_successes(&ticket, 1);
@@ -330,7 +441,10 @@ fn scenario_panic_resumes_identical_payload_with_received_prefix_and_unknown_suf
             );
         }));
         let payload = result.unwrap_err();
-        assert!(Arc::ptr_eq(payload.downcast_ref::<Arc<String>>().unwrap(), &original));
+        assert!(Arc::ptr_eq(
+            payload.downcast_ref::<Arc<String>>().unwrap(),
+            &original
+        ));
         let snapshot = snapshot(py, &capsule);
         assert_eq!(field!(snapshot, "call_status", String), "UNWOUND");
         assert_eq!(field!(snapshot, "received_rows", usize), 2);
@@ -341,7 +455,13 @@ fn scenario_panic_resumes_identical_payload_with_received_prefix_and_unknown_suf
         assert!(!field!(prefix, "capture_complete", bool));
         let suffix = row(&snapshot, 2);
         assert!(!field!(suffix, "received", bool));
-        assert!(suffix.get_item("account_starts").unwrap().unwrap().is_none());
+        assert!(
+            suffix
+                .get_item("account_starts")
+                .unwrap()
+                .unwrap()
+                .is_none()
+        );
         assert!(suffix.get_item("outcome").unwrap().unwrap().is_none());
     });
 }
@@ -354,7 +474,9 @@ fn scenario_adapter_failure_keeps_original_python_error_and_all_native_prefixes(
         let original = PyTypeError::new_err("original scenario dictionary failure");
         let sent = original.clone_ref(py);
         let error = run::<usize>(
-            py, Some(&capsule), || roster(fingerprints(2)),
+            py,
+            Some(&capsule),
+            || roster(fingerprints(2)),
             |ticket| {
                 publish_successes(&ticket.unwrap(), 2);
                 Ok(output(&[0, 1]))
@@ -363,7 +485,8 @@ fn scenario_adapter_failure_keeps_original_python_error_and_all_native_prefixes(
                 assert!(capsule.snapshot().is_err());
                 Err(sent)
             },
-        ).unwrap_err();
+        )
+        .unwrap_err();
         assert!(error.value(py).is(original.value(py)));
         let snapshot = snapshot(py, &capsule);
         assert_eq!(field!(snapshot, "call_status", String), "FAILED");
@@ -390,8 +513,13 @@ fn scenario_capacity_identity_and_capsule_reuse_fail_before_execution() {
             (&invalid, vec!["not a fingerprint".into()]),
         ] {
             let result = run::<usize>(
-                py, Some(capsule), || roster(ids),
-                |_| { calls.fetch_add(1, Ordering::Relaxed); Ok(output(&[0, 1])) },
+                py,
+                Some(capsule),
+                || roster(ids),
+                |_| {
+                    calls.fetch_add(1, Ordering::Relaxed);
+                    Ok(output(&[0, 1]))
+                },
                 |_| Ok(1),
             );
             assert!(result.is_err());
@@ -400,18 +528,26 @@ fn scenario_capacity_identity_and_capsule_reuse_fail_before_execution() {
         assert_eq!(calls.load(Ordering::Relaxed), 0);
         let capsule = NativeActualWorkCaptureCore::new(2).unwrap();
         run(
-            py, Some(&capsule), || roster(fingerprints(2)),
+            py,
+            Some(&capsule),
+            || roster(fingerprints(2)),
             |ticket| {
                 calls.fetch_add(1, Ordering::Relaxed);
                 publish_successes(&ticket.unwrap(), 2);
                 Ok(output(&[0, 1]))
             },
             |_| Ok(()),
-        ).unwrap();
+        )
+        .unwrap();
         let saved = snapshot(py, &capsule);
         let reused = run::<usize>(
-            py, Some(&capsule), || roster(fingerprints(2)),
-            |_| { calls.fetch_add(1, Ordering::Relaxed); Ok(output(&[0, 1])) },
+            py,
+            Some(&capsule),
+            || roster(fingerprints(2)),
+            |_| {
+                calls.fetch_add(1, Ordering::Relaxed);
+                Ok(output(&[0, 1]))
+            },
             |_| Ok(1),
         );
         assert!(reused.is_err());
@@ -426,7 +562,9 @@ fn scenario_mapping_follows_only_successfully_adapted_original_rows() {
     Python::attach(|py| {
         let capsule = NativeActualWorkCaptureCore::new(2).unwrap();
         run(
-            py, Some(&capsule), || roster(fingerprints(2)),
+            py,
+            Some(&capsule),
+            || roster(fingerprints(2)),
             |ticket| {
                 publish_successes(&ticket.unwrap(), 2);
                 Ok(output(&[1]))
@@ -436,10 +574,17 @@ fn scenario_mapping_follows_only_successfully_adapted_original_rows() {
                 assert_eq!(output.rows[0].scenario_id, 1);
                 Ok(())
             },
-        ).unwrap();
+        )
+        .unwrap();
         let snapshot = snapshot(py, &capsule);
         assert!(!field!(snapshot, "capture_complete", bool));
-        assert!(row(&snapshot, 0).get_item("output_ordinal").unwrap().unwrap().is_none());
+        assert!(
+            row(&snapshot, 0)
+                .get_item("output_ordinal")
+                .unwrap()
+                .unwrap()
+                .is_none()
+        );
         assert_eq!(field!(row(&snapshot, 1), "output_ordinal", usize), 0);
     });
 }
@@ -450,26 +595,35 @@ fn scenario_frozen_snapshot_outlives_capsule_and_independent_calls() {
     Python::attach(|py| {
         let capsule = NativeActualWorkCaptureCore::new(2).unwrap();
         run(
-            py, Some(&capsule), || roster(fingerprints(2)),
+            py,
+            Some(&capsule),
+            || roster(fingerprints(2)),
             |ticket| {
                 publish_successes(&ticket.unwrap(), 2);
                 Ok(output(&[0, 1]))
             },
             |_| Ok(()),
-        ).unwrap();
+        )
+        .unwrap();
         let saved = capsule.snapshot().unwrap();
         let before = saved.as_dict(py).unwrap();
         drop(capsule);
         let next = NativeActualWorkCaptureCore::new(2).unwrap();
         run(
-            py, Some(&next), || roster(fingerprints(2)),
+            py,
+            Some(&next),
+            || roster(fingerprints(2)),
             |ticket| {
                 publish_successes(&ticket.unwrap(), 2);
                 Ok(output(&[0, 1]))
             },
             |_| Ok(()),
-        ).unwrap();
-        assert_ne!(field!(before, "call_id", u64), field!(snapshot(py, &next), "call_id", u64));
+        )
+        .unwrap();
+        assert_ne!(
+            field!(before, "call_id", u64),
+            field!(snapshot(py, &next), "call_id", u64)
+        );
         assert!(saved.as_dict(py).unwrap().eq(&before).unwrap());
     });
 }

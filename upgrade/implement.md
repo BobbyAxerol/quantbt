@@ -50160,6 +50160,29 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Package-native partial result /2026-11-18UTC:**
+[report](../docs/upgrades/q121-16/PACKAGE_NATIVE_QUALIFICATION_REPORT.md),
+[index](../docs/upgrades/q121-16/package_native_qualification_result.json).
+33currentpure/architecture/format/66execution unitsPASS;four new scenario
+witnesses executed,eight FFI witnesses NOT_EXECUTED. Original funding-switch
+fixture FAIL fixed only in tests;both exercised binaries/65PASS+1FAIL kept.
+Two FFI compiles stopped at resource guards before tests;0Pythonfinancial/
+optimizer/study/newwheel. Proposed opt1/codegen16/320MiBwholepeak NOT_ADMITTED,
+5GiBreserve unchanged. Source702reuse,all FAILs/costs/inactive compiler cleanup
+retained;final149hostPIDs/72,056pins,scratch0/free+557,056B. Historical429group
+dedup not repeated. Exact FFI/native/public RC06/otherowners/fullWFO/scoring/
+performance/16.8remain mandatory,fullgoalunchanged,no CI/release/phasepromotion.
+
+**Package native qualification admission /2026-11-18UTC:** [serial protocol](../docs/upgrades/q121-16/PACKAGE_NATIVE_QUALIFICATION_ADMISSION.md)
+qualifies affected execution/FFI units before one default offline0.4.4producer
+and exact zero-account surface. Review four specific inactive Cargo build/
+fingerprint roots to admit staged peak; preserve artifacts/libraries/data/all
+FAILs. Source/format/preimage/host gates first, per-stage compiler cleanup after
+retaining exercised binaries. Scratch256MiB/retained40MiB/combined268MiB,1worker,
+RSS512MiB/2GiB,1800commandseconds+240sbooking,fresh05:00UTCstop,5GiBreserve plus
+whole forecast. No Pythonfinancial/session/study/optimizer/network/CI/release;
+actual public RC06/fullWFO/otherowners/scoring/performance/16.8remain mandatory.
+
 **Package-wrapper work source result /2026-11-18UTC:**
 [report](../docs/upgrades/q121-16/PACKAGE_WRAPPER_WORK_SOURCE_REPORT.md),
 [index](../docs/upgrades/q121-16/package_wrapper_work_source_result.json).

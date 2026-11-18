@@ -20,6 +20,19 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Latest package-native partial qualification,18November2026UTC:**
+[report](PACKAGE_NATIVE_QUALIFICATION_REPORT.md),
+[index](package_native_qualification_result.json).33current pure/current
+architecture/rustfmt and66execution units PASS;four new scenario witnesses
+executed,eight FFI witnesses remain NOT_EXECUTED. Source702Python cases reused.
+Initial funding-switch fixture FAIL corrected without changing production;
+original65PASS/1FAIL and both exercised binaries retained. Two FFI compiles
+stopped at resource guards before tests;no current FFI/new native wheel/surface/
+actual RC06certificate. Proposed opt1/codegen16/320MiBpeak NOT_ADMITTED because
+whole forecast plus5GiB reserve does not fit. All FAILs/costs kept;seven host
+cleanups complete,scratch0,final149PIDs/72,056pins. Historical429group dedup not
+repeated. Full16.7/16.8goal and every remaining target unchanged;no CI/release.
+
 **Latest package-wrapper source,18November2026UTC:**
 [report](PACKAGE_WRAPPER_WORK_SOURCE_REPORT.md),
 [index](package_wrapper_work_source_result.json).702current pure/architecture/
