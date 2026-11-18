@@ -90,3 +90,16 @@ Invalid prefixes stay retained without enforcing repaired/finalized totals.
 Process validation failure still retains both raw sidecars before discard;
 the original financial error retains precedence. These are source joins, not
 an assertion of actual process/whole-WFO qualification before runtime proofs.
+
+## Mixed Batch Outcomes
+A normally returned batch means the shared orchestration completed, not that
+every candidate succeeded. A physical/reducer participant with matching
+`FAILED` status may retain its own prefix or finalized-prefix receipt while
+the root and healthy candidates are COMPLETE. Preserve the candidate-error
+payload without inventing completion or totals. Only COMPLETE participants
+require a valid finalized receipt on a returned batch; failed participants
+remain failed even if their numerical reducer finalized its shorter prefix.
+ACTIVE participants, status/identity disagreement and invalid COMPLETE
+participants still reject. Single-run and shared-root completion rules do not
+change. This clarification restores opt-in compatibility with the existing
+native candidate-local error contract, not a new financial policy.

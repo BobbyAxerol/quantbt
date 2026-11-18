@@ -222,7 +222,8 @@ def validate_reducer_physical_join(native, physical, *, returned):
     for row, original in zip(rows, originals, strict=True):
         _need(row["status"] != "ACTIVE" and row["status"] == original["status"],
               "reducer and physical work execution statuses disagree")
-        if returned:
+        local_failure = returned and row["role"] == "BATCH_PARTICIPANT" and row["status"] == "FAILED"
+        if returned and not local_failure:
             _need(row["status"] == "COMPLETE" and row["scoring_status"] != "INVALID",
                   "returned invocation requires valid work and a valid finalized reducer receipt")
         if row["role"] == "SHARED_BATCH_CALLBACK_OWNER":
@@ -241,7 +242,7 @@ def validate_reducer_physical_join(native, physical, *, returned):
             _need(receipt["entered_marks"] == original["metric_observations_entered"]
                   and receipt["completed_marks"] == original["metric_observations_completed"],
                   "reducer and physical metric observation counts disagree")
-        if returned and enabled:
+        if returned and enabled and not local_failure:
             _need(status == "FINALIZED", "returned scored invocation requires a valid finalized reducer receipt")
 
 

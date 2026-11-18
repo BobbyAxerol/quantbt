@@ -140,15 +140,13 @@ class ReactiveWorkCaptureV1:
         if any(row["status"] == "ACTIVE" for row in rows):
             raise ValueError("terminated invocation retained ACTIVE reducer work")
         if self.execution_outcome == "COMPLETE":
-            if any(row["status"] != "COMPLETE" for row in rows):
+            if value["status"] != "COMPLETE":
                 raise ValueError("returned invocation has non-complete reducer work status")
             if type(self.output_owner) is not self._output_type:
                 raise TypeError("exact reactive native output owner required")
             output = ReactiveReducerWorkSnapshotV1.parse(self.output_owner.scoring_work_snapshot(), self.binding)
             if output != snapshot:
                 raise ValueError("reactive output and original reducer work owner disagree")
-            if any(row["scoring_status"] == "INVALID" for row in rows):
-                raise ValueError("returned invocation requires valid work and a valid finalized reducer receipt")
         if self._snapshot is not None:
             validate_reducer_physical_join(value, self._snapshot.as_dict(),
                                           returned=self.execution_outcome == "COMPLETE")

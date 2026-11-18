@@ -49963,6 +49963,38 @@ No native/account/build/16.7/CI/release; whole16.6stillopen. Any gate-scope
 change must be prospective and owner-approved, never a readiness-flag rewrite.
 
 <a id="q121-16-7"></a>
+**Reducer exact-wheel/public-route qualification admission /2026-11-18UTC:**
+Prospective mixed-batch amendment before anyfinancialoutcome:compilednative
+contract returns completedroot/codes[0,1]/FAILEDparticipant;newPythoncapture
+currently rejectsallnonCOMPLETEchildren. Reproduce sourcecounterexample,then
+restore opt-in compatibility for physicallymatchedFAILEDparticipant prefixes;
+healthy/root/single/ACTIVE/foreign/invalidCOMPLETEguards remain. No Rust/
+accounting/financialpolicy change. Add exactly2flat32bar localfailure off/on
+controls;currentceiling supersedes totalsbelow:135dispatch/139accountslots,
+same caps/deadline. Failedcandidate staysfailed even ifshort-prefix numerical
+reducer finalized;no complete-account total or repairedreceipt. Exactsource
+preimages/newtests and affectedregression before one wheel/actualcontrols.
+
+[contract](../docs/upgrades/q121-16/REACTIVE_REDUCER_PUBLIC_QUALIFICATION_ADMISSION.md),
+baselineb5ab216. Source529/native136/all19required witnesses qualified;old
+wheels lack new marker,getter/actual-route proof. One fresh default offline
+release wheel,RECORD/source/origin/handshake/newgetter surface before accounts.
+Reuse fixed32bar17dispatch/19account-slot roster and180daily12public-WFOcalls/
+116dispatches;total133nativeintents/135accountslots,0optimizer/fit/privatealpha.
+On requests explicitscoring opt-in;off economics/defaults unchanged. Separate
+receipt populations/prefixes,disabledcoldOOS,processPID/epoch/request and source
+task joins;raw/returned/fullsidecars stored before assertions,no account replay.
+Disjoint harness source workers stop before seal,pure/negative/architecture,
+build,zeroaccountstartup;32bar audit andWFOscalarMode4paired pilots then whole
+remaining output/time reforecast before continuation. Newfailure retained/cold
+diagnosis/prospective successor;no blanket retry or lost FAIL. Fresh3h/3600total
+commandseconds/source600/build900percommand1800producer/controls120each,
+oneworker/thread,sourceRSS512MiB/runtime2GiB,RAMavailable512MiB,scratch4GiB/
+retained128MiB/publication16MiB,5GiBreservepluswholeforecast. Existing packet/
+header/sidecar/publiccaps unchanged;metadata predictions are not static bounds.
+Preserve exactwheel/source/FAILs/old economics/envs and host custody/cleanup.
+No P0--P3clock/default edit,wholeledger/maturemeta/installed/phasePASS,CI/release.
+
 **Reducer getter/capture/process source admission / 2026-11-18 UTC:**
 Native unit successor:[admission](../docs/upgrades/q121-16/REACTIVE_REDUCER_NATIVE_UNIT_ADMISSION.md),
 current[report](../docs/upgrades/q121-16/REACTIVE_REDUCER_NATIVE_UNIT_REPORT.md),
@@ -50084,14 +50116,16 @@ cold recovery reuses all packets/no account rerun,all costs remain in grant.
 
 <a id="q121-16-7-execution-p0-p3"></a>
 **Owner-requested P0--P3 verification and proposed correction / 2026-11-18 UTC:**
-Status `REVIEW_COMPLETE / EIGHT_V3_COUNTEREXAMPLES / IMPLEMENTATION_AWAITS_APPROVAL`.
+Status `REVIEW_COMPLETE / EIGHT_V3_COUNTEREXAMPLES / IMPLEMENTATION_APPROVED_P0_FIRST`.
 [Review report](../docs/upgrades/q121-16/EXECUTION_P0_P3_REVIEW_REPORT.md),
 [admission](../docs/upgrades/q121-16/EXECUTION_P0_P3_REVIEW_ADMISSION.md),
 [machine index](../docs/upgrades/q121-16/execution_p0_p3_review_result.json).
 This is a dependency-ordered amendment within existing16.7 EXM01--06, before
 final16.8, not four additional roadmap phases or a change to310/96counts.
-Latest owner request authorizes checking and writing this plan, not production
-implementation of P0--P3. Earlier completed parent/OCO/named-open evidence keeps
+The original review request authorized checking and writing this plan. The
+subsequent owner message on2026-11-18explicitly approves P0--P3implementation
+and gives execution correctness priority over telemetry continuation.
+Earlier completed parent/OCO/named-open evidence keeps
 its exact scope; no old FAIL or accepted fidelity limit becomes PASS.
 
 **Goal / Guide / Baseline:** make declared next-open and contingent execution
@@ -50268,8 +50302,21 @@ failure still precedes an ordinary opening exit;negative free initial margin
 alone does not establish liquidation. Preserve specialized-intrabar scope and
 historical V2reproduction rather than labeling every endpoint defective.
 Official Binance/OKX references in the linked report were rechecked;triggered,
-accepted and filled remain distinct. No production/default change,build,new
-financial execution,optimizer,CI or release is authorized by this revalidation.
+accepted and filled remain distinct. That revalidation itself authorized no
+production/default change,build,new financial execution,optimizer,CI or release.
+
+**Subsequent Owner Approval And Priority / 2026-11-18 UTC:**
+Owner approves the above P0--P3correction scope. Execute P0clock/policy first,
+then P1shared bracket/tape,P2explicit venue profiles and P3cross-route/WFO
+qualification. Freeze contract/compatibility and expected traces before financial
+source edits;do not disable liquidation,grant unconditional exit priority or
+silently redefine V2/V3historical contracts. No CI/release authority is added.
+The separate reducer-public telemetry lane is checkpointed PARTIAL:one native
+wheel/RECORD/startups and source gates passed;one audit-off account completed,
+but its local metadata serializer failed. No retry,other30public calls or cold
+metadata reconstruction has run. Unsealed successor drafts remain NOT_RUN.
+Preserve that wheel/raw account/FAIL/source evidence;close inactive scratch and
+return to execution work,not more telemetry controls as a prerequisite to P0.
 
 **Current Rust event unit result / 2026-11-18 UTC:**
 [report](../docs/upgrades/q121-16/EVENT_PARENT_RUST_UNIT_REPORT.md),
