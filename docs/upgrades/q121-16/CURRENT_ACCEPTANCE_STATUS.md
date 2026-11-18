@@ -21,6 +21,27 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Original-metric/mature-meta public qualification,18November2026UTC:**
+[report](REACTIVE_MATURE_METRIC_PUBLIC_REPORT.md),
+[index](reactive_mature_metric_public_result.json). Seven unique technical
+public calls/1,386native intents and complete returns,0native errors;48pure
+tests/architecture/exact-wheel/startup PASS. Active inprocess/process capture
+off/on financial/public decision/numerical fit/RNG parity PASS;five mature
+fit/ranking folds per retained run,minimum12matured origins. Future-market
+mutation preserves15prefix decisions/14wholly preceding account segments;
+actual cold MetaHistory/Ridge/selector excludes six unavailable revisions and
+responds to a permitted-label positive control.126cold accounts reconcile to
+max3.637978807091713e-12equity error. Six public archives retain864terminal trial
+rows(216nonpruned/648pruned)and30returned model artifacts. First shadow-off's
+public object/RNG/144trial-slot ledger were not saved after writer failure;
+198raw native pairs agree but full shadow public/RNG parity stays OPEN. Two
+original FAILs retained;second recovered cold,no financial retry. Fourcapture-on
+runs measure792account starts/24,984callbacks/22,788reducer observations,not
+scored bars or complete fit-work.0production/nativebuild/default change.
+Eight-attempt technical searches are not128/256-trial economic studies.
+Full physical/scoring/leaf authority,other16.7work,new execution/trade metrics
+and16.8remain OPEN,noCI/release.
+
 **Owner-requested execution/trade-metric audit,18November2026UTC:**
 [report](PRE_RELEASE_EXECUTION_METRICS_AUDIT_REPORT.md),
 [admission](PRE_RELEASE_EXECUTION_METRICS_AUDIT_ADMISSION.md).
@@ -51,7 +72,8 @@ scratch0. This closes these exact new paths,not original-metric/mature-meta,
 all routes/leaf/scored-bars,sixcounter,performance/otherowners/soak or16.8.
 
 **Remaining delivery gates:**16.7 still owns complete physical/scoring authority,
-original-metric/mature-meta proof,Mode1strict work/cold-performance disposition,
+uncovered original-metric branches and missing first shadow public/RNG ledger,
+Mode1strict work/cold-performance disposition,
 Carry current-source/public-return/report-support closure and distinct owner
 reset/cancel/soak/clone policy.16.8 owns final source/artifact/installed/310record/
 96WP/docs/privacy/handoff qualification. Previously accepted fidelity/data
@@ -1783,7 +1805,7 @@ No requirement is added to the guide's310records/96WPs.
 |R01 /16.5 |CLOSED_SCOPED: approved1MiBreport scope, complete source bounds and15actual whole-packet controls qualified; all old failures/operational exceptions retained. |Preserve the final V2evidence; no further Packet A account rerun. Final installed/portable artifact work remains R08. |
 |R02 /16.5 |Archive row-order playback does not prove strict sequence, true venue queue/latency or calibrated cost fidelity |Owner accepted the release-claim limitation: keep these missing claims BLOCKED and bounded/modeled integration usable with its declared assumptions. No extra download or synthetic-as-observed relabeling; not full-guide PASS. |
 |R03 /16.6 |CLOSED_SCOPED:11controls/fourpilots/five730Daccounts, economics and all52registered visual requests/12preset identities qualified; registered economics reports no material gain within scope |Preserve accounts/visuals without rerun. Final installed-source qualification remains R08. FX invalidity and modeled TA timing/USD index-point instrument stay explicit; no peg or standalone-equity addition. |
-|R04 /16.7 |664source witnesses cover shared R3B, precomputed source reuse and cold-OOS joins; earlier116-intent public controls remain valid only for their pinned source |Qualify current affected native/public batch/reuse/cold-OOS and original-metric/mature-meta routes; reconcile whole leaf/scoring authority. Source joins and reducer observations are not whole-study/installed-core or scored-bar completeness. |
+|R04 /16.7 |Current batch/reuse/cold-OOS and original-metric active inprocess/process/mature-meta controls now have scoped public/native proof; first shadow public/RNG/144-slot ledger is lost |Complete expected-leaf/error/unreturned and scoring authority,keeping missing-first-public disposition explicit. 1,386native returns/six archives/864trial rows/30returned models do not prove whole-work/sixcounter/scored-bars or installed-core qualification. No optimizer replay merely to manufacture lost evidence. |
 |R05 /16.7 |Historical1.106559p50finding stays; current matched latency subgate PASS but strict overall INCONCLUSIVE for whole-work support; cold median remains slower |Use current matched report and Mode1 authority review. Two inspected legacy prefixes support source-derived successful starts,not scoring progress/all timing calls. Preserve locked p50/p95/RSS gates and every failure;do not rerun a study solely to manufacture missing old counters. |
 |R06 /16.7 |28adopted origins/3,584terminal attempts,typed28/MET and four continuous accounts already retained; cold ledger/source-delta reconciliation PASS |Do not rerun optimizer. Close original public-return FAIL/Python-work disposition and current-source/artifact invalidation:38changed paths have25conditional/10unresolved/3test-only dispositions. Old physical work, missing report support and new-binary equivalence are not invented. Register only genuinely invalidated witnesses after that review. |
 |R07 /16.7 |Registered visual scope closed in16.6; static/numeric R1 bounded lifetime/resource proofs now exist, while remaining owner/refcount/cancel/composition coverage stays OPEN |Preserve52requests/446pages/944exports and qualified owner evidence without rerun. Complete distinct remaining lifetimes under the owner map; peak RSS or one Core never certifies all routes. Any scope exclusion needs a named claim and owner approval. |

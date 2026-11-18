@@ -49963,6 +49963,52 @@ No native/account/build/16.7/CI/release; whole16.6stillopen. Any gate-scope
 change must be prospective and owner-approved, never a readiness-flag rewrite.
 
 <a id="q121-16-7"></a>
+**Original-metric/mature-meta actual result / 2026-11-18 UTC:**
+[report](../docs/upgrades/q121-16/REACTIVE_MATURE_METRIC_PUBLIC_REPORT.md),
+[index](../docs/upgrades/q121-16/reactive_mature_metric_public_result.json),
+[partial closeout](../docs/upgrades/q121-16/REACTIVE_MATURE_METRIC_CLOSEOUT.md).
+Seven unique calls/1,386native intents and complete returns/0native errors;
+48pure tests/architecture/exact-wheel/startup PASS. Active inprocess/process
+off/on full financial/public numerical decision/RNG parity;five mature ranked
+folds per retained run,minimum12origins;futureOHLC preserves15prefix decisions/
+14wholly prior account segments;actual MetaHistory/Ridge/selector cold mutation
+excludes six unavailable revisions with permitted-label sensitivity control.
+126cold accounts:max equity error3.637978807091713e-12. Six public archives retain
+864terminal rows(216nonpruned/648pruned)/30returned model artifacts. Firstshadow
+writer lost public/RNG/trial/model/history vintages;its144registered slots are
+NOT durably observed terminal rows.198raw native pairs agree,but full shadow
+public/RNG certificate stays OPEN. Both original FAILs preserved;second cold
+recovered,no financial retry.792capture-on starts/24,984callbacks/22,788native
+reducer observations are not scored bars/sixcounter/complete fit work. This
+technical8attempt/fold fixture does not replace128/256-trial economic studies.
+Host198PIDs/81,744priorpins/full1,046,879,195Breadback;fourinactive files/two
+internal links removed without following,scratch0,+6,266,880Bobserved free.
+Remaining leaf/scoring,Mode1strict/coldperformance,Carry current-source/public/
+work,distinctowners/clone,new execution/trade-metric obligations and16.8remain
+OPEN,no production/default/nativebuild/CI/release. Final custody follows docs.
+
+**Original-metric/mature-meta technical admission / 2026-11-18 UTC:**
+[fresh admission](../docs/upgrades/q121-16/REACTIVE_MATURE_METRIC_PUBLIC_ADMISSION.md)
+qualifies existing original-result executor/observer/capture routes before
+broader performance claims. Original sequential TPE is required by the public
+meta route; fixed matrices are rejected,not bypassed. Reuse the public fixture
+at610daily bars/18monthly origins/45D IS,8attempts per fold,seed17,original
+Ridge V1 lambda10/min12/full ranking and observer. Seven declared calls:
+shadow and active inprocess capture-off/on,active process capture-off/on,and
+active future-OHLC mutation after2025-05-01.0existing optimizer reruns;at most
+1,008new technical proposal slots/4,096native intents. This is not the128+-trial
+economic study gate. Preserve complete native/public/task/model/snapshot/RNG
+outputs and actual publication clocks;compare numerical/financial decisions,
+not wall-vintage IDs. Cold unavailable-label mutation and permitted-label
+sensitivity controls add no accounts. Shadow pilot pair must prove actual
+>=12origin fit/ranking and support full queue/output forecast before remaining
+calls. Source/pure/negative/architecture/exact-wheel/origin/startup first;
+no production/Rust/default/model change or CI/release. Fresh2h/1,800command
+seconds,sourceRSS512MiB/runtime2GiB,retained96MiB/scratch32MiB/publication8MiB,
+5GiBreserve plus whole136MiBforecast,host cleanup/custody before commit.
+Original-metric full-study/scored-bars/sixcounter,strictperformance/Carry/
+distinctowner lifetimes,new execution/trade-metric issues and16.8remain OPEN.
+
 **Owner-requested pre-release execution/metrics audit / 2026-11-18 UTC:**
 Continue the existing full completion goal, preserve completed optimizers and
 accounts, and add the following explicit acceptance work before final16.8source
