@@ -21,7 +21,20 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
-**Latest reactive whole-WFO source wiring,18November2026UTC:**
+**Latest reactive public-WFO controls,18November2026UTC:**
+[report](REACTIVE_WFO_PUBLIC_CONTROLS_REPORT.md),
+[index](reactive_wfo_public_controls_result.json).Current-source/public Mode1/4
+scalar/process capture-off/on and registered callback errors:12calls,116native
+intents,112complete returns/four errors;34pure nodes/27subtests,architecture,
+exact-wheel origins and fullcold financial parity PASS.32audit accounts reconcile
+to maximum3.637978807091713e-12 equity error.42enabled score records retain actual
+work,including error prefixes;32cold-OOS windows explicitly unjoined. No account
+retry/optimizer/fit/build/default change;operational failures/forecast erratum kept.
+This is scoped current-source proof,not installed-core,mature-meta,allroutes or
+whole-WFO/sixcounter/scored-bar qualification. Batch/precomputed/cold-OOS joins,
+remaining performance/soak and16.7/16.8remain OPEN;noCI/release.
+
+**Prior reactive whole-WFO source wiring,18November2026UTC:**
 [report](REACTIVE_WFO_SOURCE_CAPTURE_REPORT.md),
 [index](reactive_wfo_source_capture_result.json).636current pure/cold tests across
 15suites and architecturePASS;57collector/29wiring/550affected regressions.
@@ -1705,7 +1718,7 @@ No requirement is added to the guide's310records/96WPs.
 |R01 /16.5 |CLOSED_SCOPED: approved1MiBreport scope, complete source bounds and15actual whole-packet controls qualified; all old failures/operational exceptions retained. |Preserve the final V2evidence; no further Packet A account rerun. Final installed/portable artifact work remains R08. |
 |R02 /16.5 |Archive row-order playback does not prove strict sequence, true venue queue/latency or calibrated cost fidelity |Owner accepted the release-claim limitation: keep these missing claims BLOCKED and bounded/modeled integration usable with its declared assumptions. No extra download or synthetic-as-observed relabeling; not full-guide PASS. |
 |R03 /16.6 |CLOSED_SCOPED:11controls/fourpilots/five730Daccounts, economics and all52registered visual requests/12preset identities qualified; registered economics reports no material gain within scope |Preserve accounts/visuals without rerun. Final installed-source qualification remains R08. FX invalidity and modeled TA timing/USD index-point instrument stay explicit; no peg or standalone-equity addition. |
-|R04 /16.7 |Financial/legacy producers and bounded owner proofs exist; reactive scalar/process/original-metric shared capture now has636source witnesses,not actual public-WFO proof |Complete explicit batch/precomputed/cold-OOS joins, qualify affected public routes and reconcile the whole leaf roster. Keep reducer-observation/scored-bar units and zero/UNAVAILABLE/NOT_APPLICABLE distinct; no raw native status or source suite alone promotes whole-study completeness. |
+|R04 /16.7 |Reactive shared capture has636source witnesses plus current-source public Mode1/4 scalar/process off/on/error controls;116native intents,42enabled score records,32cold-OOS audit windows still unjoined |Complete batch/precomputed/cold-OOS joins, original-metric/mature-meta and remaining affected public routes, then reconcile the whole leaf roster. Reducer observations are not scored bars; scoped control PASS is not whole-study/installed-core completeness. |
 |R05 /16.7 |Historical1.106559p50finding stays; current matched latency subgate PASS but strict overall INCONCLUSIVE for whole-work support; cold median remains slower |Use current matched report and Mode1 authority review. Two inspected legacy prefixes support source-derived successful starts,not scoring progress/all timing calls. Preserve locked p50/p95/RSS gates and every failure;do not rerun a study solely to manufacture missing old counters. |
 |R06 /16.7 |28adopted origins/3,584terminal attempts,typed28/MET and four continuous accounts already retained; cold ledger/source-delta reconciliation PASS |Do not rerun optimizer. Close original public-return FAIL/Python-work disposition and current-source/artifact invalidation:38changed paths have25conditional/10unresolved/3test-only dispositions. Old physical work, missing report support and new-binary equivalence are not invented. Register only genuinely invalidated witnesses after that review. |
 |R07 /16.7 |Registered visual scope closed in16.6; static/numeric R1 bounded lifetime/resource proofs now exist, while remaining owner/refcount/cancel/composition coverage stays OPEN |Preserve52requests/446pages/944exports and qualified owner evidence without rerun. Complete distinct remaining lifetimes under the owner map; peak RSS or one Core never certifies all routes. Any scope exclusion needs a named claim and owner approval. |

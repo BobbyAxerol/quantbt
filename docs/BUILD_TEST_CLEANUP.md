@@ -1,5 +1,16 @@
 # Build And Test Cleanup
 
+Latest Q121-16.7 [reactive public WFO controls](upgrades/q121-16/REACTIVE_WFO_PUBLIC_CONTROLS_REPORT.md):
+12public calls/116native intents/112complete returns/four expected errors;
+34pure/27subtests/architecture/fullcold and32audit-account arithmetic PASS.
+No financial retry,optimizer/fit/build/default change. Host146/151PIDs,
+81,215protected first-pass paths;exact native/pytest generations5files/3links
+then2files/4links removed without following,scratch0,observedfree
++6,279,168/+2,150,400B (not net task saving). Retained operational FAILs/forecast
+scope erratum and all source/artifacts/outputs/data/alphas/env/offline dependencies
+stay. Final custody requires the second bounded hash pass. No repeated429dedup;
+remaining joins/wholeWFO/performance/soak/16.8OPEN,noCI/release.
+
 Latest Q121-16.7 [reactive whole-WFO source wiring](upgrades/q121-16/REACTIVE_WFO_SOURCE_CAPTURE_REPORT.md):
 636current pure/cold tests/architecturePASS,0native/account/optimizer/fit/build.
 Original312PASS/1FAIL/preimages/cost kept. Host153PIDs/80,714protected/eight exact

@@ -92,11 +92,13 @@ capture, a new cancellation API or permission to reset carried accounts.
 
 ## Reactive Source Capture
 
-Experimental source-only numeric adapter integration is explicit, separate from
+Experimental opt-in numeric adapter integration is explicit, separate from
 the target ledger above. It requires the matching native
 `REACTIVE_PHYSICAL_WORK_SCHEMA_V1` marker/classes; an old wheel rejects an
-explicit capture before execution. Actual wheel/process/public-WFO qualification
-is still required; do not infer it from the cold tests.
+explicit capture before execution. Current-source scalar/process public-WFO
+controls have a [bounded exact-wheel witness](upgrades/q121-16/REACTIVE_WFO_PUBLIC_CONTROLS_REPORT.md).
+It does not qualify installed core artifacts, all routes or whole-WFO counters;
+do not infer those claims from cold tests.
 
 Earlier metadata/class-surface qualification and later
 [actual controls](upgrades/q121-16/REACTIVE_ACTUAL_CONTROL_REPORT.md) /
@@ -175,3 +177,11 @@ unit; this option does not convert them into scored bars. Batch precomputed
 reuse and selected cold-OOS branches not yet joined are explicitly marked in
 source-plan reasons rather than omitted from a whole-study completeness claim.
 Source/cold tests do not replace installed/native public-WFO qualification.
+
+Current fixed-param Mode1/4 controls cover scalar/process capture off/on and
+callback-error prefixes:112 complete native returns/four registered error
+intents,42 observed enabled score records. Original outputs and financial paths
+agree within the declared timing/sidecar exclusions;32 cold-OOS windows remain
+explicitly unjoined. Reducer observations retain their own unit even when equal
+to this fixture's execution steps. No optimizer/mature-meta/speedup/whole-study
+or installed-core claim follows.

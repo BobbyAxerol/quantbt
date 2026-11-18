@@ -4,7 +4,33 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
-    "current_source_native_status": "PASS_REACTIVE_WFO_SOURCE_CURRENT_PUBLIC_ROUTE_QUALIFICATION_PENDING",
+    "current_source_native_status": "PASS_REACTIVE_PUBLIC_SCALAR_PROCESS_CONTROLS_BATCH_COLD_OOS_WHOLE_STUDY_OPEN",
+    "reactive_wfo_public_controls": {
+      "as_of": "2026-11-18",
+      "report": "docs/upgrades/q121-16/REACTIVE_WFO_PUBLIC_CONTROLS_REPORT.md",
+      "index": "docs/upgrades/q121-16/reactive_wfo_public_controls_result.json",
+      "status": "PASS_SCOPED_PUBLIC_SCALAR_PROCESS_CONTROLS_NOT_WHOLE_WFO",
+      "public_calls": 12,
+      "native_execution_intents": 116,
+      "complete_native_returns": 112,
+      "registered_error_intents": 4,
+      "observed_enabled_score_records": 42,
+      "cold_oos_unjoined_windows": 32,
+      "current_pure_nodes": 34,
+      "additional_unittest_subtests": 27,
+      "cold_audit_accounts": 32,
+      "native_source_changed": false,
+      "new_optimizer_proposals": 0,
+      "new_model_fits": 0,
+      "new_builds": 0,
+      "financial_retries": 0,
+      "installed_core_qualified": false,
+      "whole_study_qualified": false,
+      "six_counter_complete": false,
+      "scored_bars": null,
+      "operational_failures_and_forecast_erratum_retained": true,
+      "ci_release": false
+    },
     "reactive_wfo_source_capture": {
       "as_of": "2026-11-18",
       "report": "docs/upgrades/q121-16/REACTIVE_WFO_SOURCE_CAPTURE_REPORT.md",
@@ -2019,8 +2045,9 @@
       "id": "R04",
       "owner": "Q121-16.7",
       "kind": "PRODUCER_TELEMETRY_GAP",
-      "status": "REACTIVE_SHARED_SOURCE_WIRING_PASS_NATIVE_PUBLIC_BATCH_AND_WHOLE_STUDY_OPEN",
-      "latest_source_evidence": "docs/upgrades/q121-16/reactive_wfo_source_capture_result.json"
+      "status": "REACTIVE_PUBLIC_SCALAR_PROCESS_PASS_BATCH_COLD_OOS_AND_WHOLE_STUDY_OPEN",
+      "latest_source_evidence": "docs/upgrades/q121-16/reactive_wfo_source_capture_result.json",
+      "latest_public_evidence": "docs/upgrades/q121-16/reactive_wfo_public_controls_result.json"
     },
     {
       "id": "R05",

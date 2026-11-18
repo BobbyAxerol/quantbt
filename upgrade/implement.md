@@ -49963,6 +49963,39 @@ No native/account/build/16.7/CI/release; whole16.6stillopen. Any gate-scope
 change must be prospective and owner-approved, never a readiness-flag rewrite.
 
 <a id="q121-16-7"></a>
+**Reactive whole-WFO public-control result / 2026-11-18 UTC:**
+[report](../docs/upgrades/q121-16/REACTIVE_WFO_PUBLIC_CONTROLS_REPORT.md),
+[index](../docs/upgrades/q121-16/reactive_wfo_public_controls_result.json).
+Current-source Mode1/4 scalar/process capture-off/on and callback-error controls
+complete:12public calls,116native intents,112complete returns/four registered
+errors,0proposals/fits/builds or financial retry. Exact wheel12f85765/source/
+RECORD/origin/startup,34pure nodes/27subtests,architecture/fullcold parity PASS;
+32audit account arithmetic maxerror3.637978807091713e-12 (1e-9 recombination
+tolerance,raw financial parity exact).42enabled score records retain actual
+1,326steps/callback/reducer observations,82commands/fills;32cold-OOS windows
+remain unjoined,scored_bars null/sixcounter andwhole-study false. Native/public
+financial fields match;full public runtime metadata parity not claimed.
+All operational failures and body-only pilot forecast erratum retained;92.046517
+guarded command-seconds,314,695,680BtreeRSS, no speedup claim. Host146/151PIDs,
+81,215protected first-pass paths,exact scratch5files/3links then2files/4links,
+observedfree+6,279,168/+2,150,400B,scratch0. Final custody before commit; no
+repeated429dedup. Batch/precomputed/cold-OOS joins,original-metric/mature-meta,
+performance/soak and16.8remain required;16.7OPEN,noCI/release or scope reduction.
+
+**Reactive whole-WFO public-control admission / 2026-11-18 UTC:** under the
+[fixed synthetic/exact-artifact contract](../docs/upgrades/q121-16/REACTIVE_WFO_PUBLIC_CONTROL_ADMISSION.md),
+qualify Mode1/4 scalar/process capture-off/on on the existing public Phase76
+fixture, fixed params and zero optimizer proposals. Eight normal calls plus
+four intentional callback-error calls, at most128 native execution intents;
+persist full native/public output before assertions, compare exact financial
+fields and disclose unjoined precomputed/cold-OOS work. Source/oracle/architecture
+and exact-wheel zero-account startup precede the scalar Mode4 pilot pair and
+whole remaining forecast. First initialization stopped before lane/account on
+capacity; prospective retained8MiB/scratch8MiB/publication8MiB, unchanged5GiB
+reserve,13:00UTC stop and1,200command-seconds. No source financial/Rust/default
+change, optimizer/study replay/build/CI/release. Other joins, mature meta,
+performance/soak and16.8 remain required;16.7OPEN, not whole-WFO qualification.
+
 **Reactive work join source result / 2026-11-17 UTC:**
 [report](../docs/upgrades/q121-16/REACTIVE_WORK_JOIN_SOURCE_REPORT.md),
 [index](../docs/upgrades/q121-16/reactive_work_join_source_result.json).
