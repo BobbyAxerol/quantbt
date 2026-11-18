@@ -163,6 +163,11 @@ For a short, the same conservative loss-first rule applies.
 Gap stops fill at the open when the open is worse than the trigger. Take-profit
 uses limit-style behavior by default.
 
+The reference endpoint preserves the oracle's `result.liquidated` and
+`result.liquidation_bar` on the common result surface, including `False/-1`
+when liquidation did not occur. These agree with its metadata and actual fill
+trace; projecting them does not rerun execution or change the liquidation model.
+
 Explicit `ohlc_path` and `olhc_path` start at the open. If exactly one carried
 protection is crossed there, including equality, it wins before later high/low
 touches. Stops still use worse-open pricing and declared slippage/tick rules;

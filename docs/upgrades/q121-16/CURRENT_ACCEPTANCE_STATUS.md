@@ -21,6 +21,21 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Public outcome projection correction,18November2026UTC:**
+[report](OUTCOME_PROJECTION_SOURCE_REPORT.md),
+[index](outcome_projection_source_result.json).
+Original6reference accounts+4synthetic audit projections retain8counterexamples.
+Common Rust Fill metadata now preserves supplied campaign/cycle/level and other
+command metadata without overriding engine provenance;reference endpoint now
+preserves actual liquidation/bar.13new+25focused source tests/architecturePASS;
+16actual reference executions total,13public endpoint returns/11synthetic
+projections,40full captured source/result packets,no native/JIT/build/optimizer.
+Financial predicates/clock unchanged;arbitrary downstream consumers may observe
+the intentional provenance/disposition correction. Final core artifact/installed
+qualification,closed-outcome/default report,P0--P3and all original16.7/16.8
+obligations remain OPEN. Cold join/receipt-name failures retained and recovered
+without account replay. No performance-only or whole-phase/release claim.
+
 **P0--P3 execution review,18November2026UTC:**
 [report](EXECUTION_P0_P3_REVIEW_REPORT.md),
 [plan](../../../upgrade/implement.md#q121-16-7-execution-p0-p3).

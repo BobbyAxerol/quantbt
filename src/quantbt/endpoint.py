@@ -2979,6 +2979,8 @@ class QuantBTEndpoint:
             symbols=[symbol],
             initial_capital=float(self.config.account.initial_capital),
             leverage=float(self.config.account.leverage),
+            liquidated=bool(oracle.liquidated),
+            liquidation_bar=int(oracle.liquidation_bar),
             fills=oracle.fills,
             fees=oracle.fees,
             funding=oracle.funding,

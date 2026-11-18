@@ -49963,6 +49963,38 @@ No native/account/build/16.7/CI/release; whole16.6stillopen. Any gate-scope
 change must be prospective and owner-approved, never a readiness-flag rewrite.
 
 <a id="q121-16-7"></a>
+**Outcome projection source correction admission / 2026-11-18 UTC:**
+[Contract](../docs/upgrades/q121-16/OUTCOME_PROJECTION_SOURCE_ADMISSION.md),
+[current report](../docs/upgrades/q121-16/OUTCOME_PROJECTION_SOURCE_REPORT.md),
+[index](../docs/upgrades/q121-16/outcome_projection_source_result.json),
+baseline `ecc3261`,within continuing16.7 EXM04/06,not P0--P3implementation.
+Original6actual Python reference accounts+4synthetic Rust-audit projections
+retain8counterexamples:4missing Fill campaign/cycle/level mappings and4false/-1
+common liquidation dispositions;2calm controls agree. Capture all original
+oracle/common objects before assertions. Preserve supplied command metadata
+in a new outer Fill dict,engine-generated provenance wins;project authoritative
+reference liquidation/bar to BacktestResultV2. No invented IDs/closed trades,
+recursive user-object ownership promise,financial predicate,clock/default,
+funding/fee/sizing/sampler/Ridge/estimator change. Native/JIT/build/optimizer/
+network/CI/release0. New tests cover lineage/offset/externalIDs/missingmetadata/
+retention/mapping independence/public liquidation and unchanged financial paths;
+only invalidated/required focused source regressions rerun. Current native/
+compiled/installed and net-closed-trade producer/default migration stay OPEN.
+Fresh2h/600commandseconds,120percommand,oneworker/thread/RSS512MiB,
+retained64MiB/scratch32MiB/publication8MiB,reserve5GiBplus104MiBforecast;
+<=128reference accounts/256public-or-synthetic projections,complete objects
+saved before assertions,source preimages/FAILs retained,host custody/exact
+inactive scratch cleanup and current core artifact invalidation required.
+Current13new+25focused source tests/architecturePASS;16reference accounts total,
+13public returns/11synthetic projections/40full captured source-result packets.
+These counts do not multiply source/public captures into account executions.
+Clock and numerical financial predicates unchanged;corrected provenance/status
+can intentionally change downstream interpretation,not a performance-only patch.
+Cold financial/output readback,host cleanup and final custody indexed in report;
+no whole-phase/closed-trade default/compiled-native/installed/releasePASS.
+Original cold-join and successor receipt-name failures retained;identity-based
+cold recovery reuses all packets/no account rerun,all costs remain in grant.
+
 <a id="q121-16-7-execution-p0-p3"></a>
 **Owner-requested P0--P3 verification and proposed correction / 2026-11-18 UTC:**
 Status `REVIEW_COMPLETE / EIGHT_V3_COUNTEREXAMPLES / IMPLEMENTATION_AWAITS_APPROVAL`.

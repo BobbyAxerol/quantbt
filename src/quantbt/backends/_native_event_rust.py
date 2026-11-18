@@ -681,12 +681,12 @@ class RustFullAuditResult:
                     side=OrderSide.BUY if int(side) > 0 else OrderSide.SELL,
                     qty=float(qty), price=float(price), fee=float(fee), order_id=order_id(order_code),
                     liquidity=label,
-                    metadata={"backend": "rust_full_contract", "bar": int(bar),
+                    metadata={**meta, "backend": "rust_full_contract", "bar": int(bar),
                               "liquidity_provenance": source, "liquidity_contract": "legacy_order_type_label_v1"},
                 )
-                for bar, order_code, symbol, side, qty, price, fee, label, source in zip(
+                for bar, order_code, symbol, side, qty, price, fee, label, source, meta in zip(
                     self.fill_bar, self.fill_order_id, self.fill_symbol, self.fill_side,
-                    self.fill_qty, self.fill_price, self.fill_fee, liquidity, liquidity_sources,
+                    self.fill_qty, self.fill_price, self.fill_fee, liquidity, liquidity_sources, fill_meta,
                 )
             )
         else:
