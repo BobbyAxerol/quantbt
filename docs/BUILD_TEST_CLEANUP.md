@@ -1,5 +1,15 @@
 # Build And Test Cleanup
 
+Latest Q121-16.7 [numeric R1 audit/scalar lifetimes](upgrades/q121-16/NUMERIC_PUBLIC_LIFETIME_REPORT.md):
+153current pure/architecture/two144-cycle passes/fullcold PASS in scoped owner.
+328calls total includes32interrupted prefix;3supervisor FAILs preserved,no cold
+account rerun/productionchange/build/optimizer. Host153PIDs/77,058pins/oneexact
+plantransition;11inactivefiles/4internal links removedwithoutfollowing,scratch0/
+free+12,513,280B/final5,525,118,976B/5,863,379inodes,HWM79,675,392B/
+retained17,719,296Bbeforepublication/64MiB. Raw/public/work/error/FAIL/source/
+artifacts/data/alphas/env/offlinecachekept,no repeated429dedup. Fresh staging
+required next use. Otherowners/staticrefs/fullWFO/performance/16.8OPEN,noCI/release.
+
 Latest Q121-16.7 [static public owner](upgrades/q121-16/STATIC_PUBLIC_OWNER_REPORT.md):
 718pure/architecture/147financialcalls/144same-Corecycles/fullcold PASS in bounded
 scope;4expected consumer faults,2closed preflights,0retry/build/optimizer.

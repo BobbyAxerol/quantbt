@@ -20,6 +20,23 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Latest numeric R1 audit/scalar lifetime qualification,18November2026UTC:**
+[report](NUMERIC_PUBLIC_LIFETIME_REPORT.md),[index](numeric_public_lifetime_result.json).
+153current pure/architecture/exact12f85765staging/startup/full cold census PASS.
+Two distinct retention owners each144same-Core calls/reset/staged callback error/
+cooperative cancel/epoch isolation/escaped output/release/fresh recovery.296current
+required-pass calls plus32original interrupted-prefix calls=328total;318returns/
+10intended native failures,2offaccounts work unknown. Captured326starts/10,066
+commands/fills/40,478committedsteps;not scored bars or complete sixcounter lineage.
+Scalar observations22,162including oldprefix;audit metrics unavailable. Both
+RSS64--144range/slope0,Core/marketrefs2/2,live strategies0,FD5/thread1/children0.
+Namespace/wrongcancelclass/JSONexport FAILs retained;oldPIDnot resumed or spliced,
+new scalar pass separately admitted/all32costs booked,noaccount rerun for cold
+recovery. Host153PIDs/77,058pins/scratch0;all raw/public/error/FAIL/source/artifacts/
+data/env kept,0productionchange/build/optimizer/deduprepeat. Python/Rustcallback/
+process/financial/package/checkpoint/sink/staticrefcounts/fullWFO/scoring/strict
+performance/clonepolicy/16.8remain OPEN;no scope reduction or CI/release.
+
 **Latest static public-owner qualification,18November2026UTC:**
 [report](STATIC_PUBLIC_OWNER_REPORT.md),[index](static_public_owner_result.json).
 718current pure/architecture/exact12f85765staging/startup and147financial calls/
@@ -1640,7 +1657,7 @@ No requirement is added to the guide's310records/96WPs.
 |R04 /16.7 |Financial six-counter source/retained population and eight current Carry fixed controls qualified; complete legacy owners and whole-public-study work remain open |Complete route-authoritative legacy producers and the full study census. Preserve zero/UNAVAILABLE/NOT_APPLICABLE distinctions; never infer fills from positions or empty outputs. |
 |R05 /16.7 |Mode1 B2/B0 p50 ratio1.106559, CI[1.066604,1.153291], fails latency margin; overall is INCONCLUSIVE for missing counters |Profile permitted fixed workload, qualify any narrow optimization, then prospectively register only affected matched measurements. Keep p50<=1.05/p95<=1.10/RSS<=1.10 unless owner explicitly approves a separate evidenced exception. |
 |R06 /16.7 |Four current reference-writer role accounts/727fresh source nodes/full readbacks/late score-audit parity/money oracle qualified; full current28x128study not admitted |Assemble whole-queue storage/time/RSS/readback/one-hour-clock admission, including unique inputs/meta/output and resource feasibility, then actual study. Fixed-role costs/savings/old37313.792709s are not a queue ETA or bound. Preserve all completed controls; no P-TA/P-EXEC/optimizer rerun. |
-|R07 /16.7 |Registered visual/preset artist/export scope closed in16.6; sustained memory/reset/cancel/soak remain unqualified |Preserve52requests/446pages/944exports without rerender. Qualify sustained reuse/failure/resource behavior; peak RSS alone is not a soak certificate. Any scope exclusion needs a named claim and owner approval. |
+|R07 /16.7 |Registered visual scope closed in16.6; static/numeric R1 bounded lifetime/resource proofs now exist, while remaining owner/refcount/cancel/composition coverage stays OPEN |Preserve52requests/446pages/944exports and qualified owner evidence without rerun. Complete distinct remaining lifetimes under the owner map; peak RSS or one Core never certifies all routes. Any scope exclusion needs a named claim and owner approval. |
 |R08 /16.8 |Final total disposition and release-scope matrix still depend on R01--R07; remote/public proofs absent |Join current evidence to mandatory rows, docs/errors/issues/rollback and artifact invalidation. Requalify only changed dependencies after future patches. Propose CI/portable builds/publication only after accepted local scope; no dispatch under this review. |
 
 Performance verdicts remain6PASS/28INCONCLUSIVE; the historical27Q121-15 rows

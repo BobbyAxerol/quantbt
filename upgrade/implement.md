@@ -50160,6 +50160,34 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Numeric public-lifetime result /2026-11-18UTC:**
+[report](../docs/upgrades/q121-16/NUMERIC_PUBLIC_LIFETIME_REPORT.md),
+[index](../docs/upgrades/q121-16/numeric_public_lifetime_result.json).
+153current source/cold/architecture/exact12f85765artifact/twoR1retention lifetimes
+PASS:144same-Core calls per audit/scalar,explicit independent-account resets,
+staged-error/cancel/epoch isolation/escaped output/release/fresh recovery.296new
+required-pass calls+32oldinterruptedprefix=328,318returns/10intended nativeerrors;
+all FAILs/costs retained,no originalPID continuation or spliced resource series.
+Actual captured326starts/10,066commands/fills/40,478committedsteps;2offunknown;
+physical scored bars/fullsixcounter lineage unavailable. BothRSS64--144range/
+slope0,Core/marketrefs2/2,live strategies0,FD5/thread1/children0. Cold repairs
+never reran finance;newscalar resource pass explicitly admitted before use.
+Host153PIDs/77,058pins/scratch0,all outputs/errors/source/artifacts/FAILs/env/data
+kept;0productionchange/nativebuild/optimizer/deduprepeat. Other Python/Rustcallback/
+process/financial/package/checkpoint/sink/staticrefs/fullWFO/scoring/strictperf/
+clonepolicy/16.8 remainmandatory,no completeRC05/RC12/phasePASS orCI/release.
+
+**Numeric public-lifetime admission /2026-11-18UTC:**
+[registered tranche](../docs/upgrades/q121-16/NUMERIC_PUBLIC_LIFETIME_ADMISSION.md)
+uses existing numeric R1 owner in audit/scalar retention,exact12f85765wheel,
+no financialsource/nativebuild/default change. Pure/source/origin gates before
+three pilots per mode;measured forecast before144same-Core calls per mode,
+callbackstaging/cancel/reset/release,escaped outputs and onefresh recovery.
+Max296financialcalls,independent normal/churn/prefix oracles,live refcounts and
+weakstrategy/resource samples;source600s,total1800s+180booking,64MiBretained/
+16MiBscratch,5GiB+80MiBforecast,10:00UTCstop. Other owners/fullWFO/scoring/
+performance/clonepolicy/16.8remain mandatory,no study rerun or CI/release.
+
 **Static public-owner result /2026-11-18UTC:**
 [report](../docs/upgrades/q121-16/STATIC_PUBLIC_OWNER_REPORT.md),
 [index](../docs/upgrades/q121-16/static_public_owner_result.json).
