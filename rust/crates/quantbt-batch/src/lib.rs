@@ -1964,7 +1964,7 @@ fn execute_native_wfo_work(
         }
     };
     let result = if let Some(work) = row_work.as_deref_mut() {
-        work.bind_request(request.fingerprint);
+        work.bind_request(request.fingerprint());
         runner.execute_request_observed(&request, work.probe())
     } else { runner.execute_request(&request) };
     if let Some(work) = row_work {

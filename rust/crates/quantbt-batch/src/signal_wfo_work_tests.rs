@@ -72,7 +72,15 @@ fn signal_selected_audit_has_its_own_capture_and_actual_account_population() {
     assert_ne!(snapshot.call_id, score_capture.snapshot().unwrap().call_id);
     for row in &audit.rows {
         let original = score.rows.iter().find(|old| old.candidate_id == row.candidate_id && old.fold_id == row.fold_id).unwrap();
-        assert_row_bits(original, row);
+        // Request identity includes retention; all economics and terminal state do not.
+        let comparable = WfoCandidateMetricRowV2 { request_fingerprint: original.request_fingerprint, ..row.clone() };
+        assert_row_bits(original, &comparable);
+        assert_ne!(original.request_fingerprint, row.request_fingerprint);
+        let captured = snapshot.rows.iter().find(|work| work.candidate_id == row.candidate_id && work.fold_id == row.fold_id).unwrap();
+        assert_eq!(captured.request_fingerprint, Some(row.request_fingerprint));
+        let score_work = score_capture.snapshot().unwrap();
+        let source = score_work.rows.iter().find(|work| work.candidate_id == row.candidate_id && work.fold_id == row.fold_id).unwrap();
+        assert_eq!(source.request_fingerprint, Some(original.request_fingerprint));
     }
     runtime.close().unwrap();
 }

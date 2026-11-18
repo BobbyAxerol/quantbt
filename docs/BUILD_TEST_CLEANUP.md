@@ -1,5 +1,15 @@
 # Build And Test Cleanup
 
+Latest Q121-16.7 [current signal/target native](upgrades/q121-16/SIGNAL_WFO_NATIVE_QUALIFICATION_REPORT.md):
+213pure/current architecture/33batch+99FFI units and exact native-only metadata
+PASS. One default wheel f2fcb0a0/ELF6429aeac; no financial study/optimizer rerun.
+Old32MiB retained overrun81,920B remains NOT_PASS, tail36MiB prospective.
+Three serial compiler/staging cleanups54/547/342files, final10internal links,
+observedfree+54,464,512/+248,639,488/+139,755,520B; source/binaries/wheel/FAILs
+kept. Final150hostPIDs/63,913pins/scratch0/HWM75,186,176B/free5,715,857,408B/
+5,872,276inodes, retained34,623,488B before publication. Fresh staging required
+next use. Actual public lifetimes/full-WFO/other owners/16.8 remain OPEN.
+
 Latest Q121-16.7 [signal WFO source](upgrades/q121-16/SIGNAL_WFO_WORK_SOURCE_REPORT.md):
 721current pure/architecture/299historical target wire readbacks PASS; initial
 collection/architecture FAILs retained, zero native/account/compile/build. Host

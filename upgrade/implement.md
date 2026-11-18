@@ -50160,6 +50160,40 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Signal/target native qualification result / 2026-11-18 UTC:**
+[report](../docs/upgrades/q121-16/SIGNAL_WFO_NATIVE_QUALIFICATION_REPORT.md),
+[index](../docs/upgrades/q121-16/signal_wfo_native_qualification_result.json).
+213current pure/current architecture/33full batch+99full FFI units PASS; no
+ignored/filtered units. Accessor compile FAIL fixed by public getter, score/
+audit fixture respects retention-dependent request identity while every other
+financial/terminal bit stays exact. FFI NumPy-path FAIL recovered on the same
+compiled executable, no FFI rebuild; all original FAILs/binaries/logs kept.
+One default native0.4.4wheel f2fcb0a0/ELF6429aeac freshly RECORD/origin staged,
+core source1.2.1/API0.4/ABI0.5,22financial caps/six signal+six target hooks;
+surface zero financial/session construction, Rust synthetic accounts disclosed.
+Old32MiB overrun81,920B remains NOT_PASS_OVERRUN_RETAINED; tail36MiB prospective
+with post-child guard, no resource/history waiver. Three serial compiler/
+staging cleanups54/547/342files, final10links, source/artifacts/FAILs preserved;
+final150hostPIDs/63,913pins/scratch0/HWM75,186,176B, retained34,623,488B before
+publication. No study/optimizer/CI/release. Current public signal/affected-target
+lifetimes/whole-WFO/other owners/performance/16.8mandatory. Review new PyO3
+snapshot-clone deprecation before final source freeze; no silent suppression
+or promotion of this unit/metadata certificate to runtime/whole-phase PASS.
+
+**Signal-WFO native qualification admission / 2026-11-17 UTC:** under the
+[serial protocol](../docs/upgrades/q121-16/SIGNAL_WFO_NATIVE_QUALIFICATION_ADMISSION.md),
+source/harness/architecture gates precede full affected batch and FFI offline
+units, preserving actual executables before per-stage compiler cleanup. Only
+after both PASS, produce one default release native wheel and fresh RECORD/
+origin/marker/class metadata proof. Synthetic internal accounts in unit tests
+are disclosed, not called zero-account; surface stage is zero-execution.
+Fresh01:30UTC18November/1,800commandseconds, one job/numeric/test thread with
+existing1/3worker fixtures; Rust2GiB/source512MiB RSS,320MiB scratch/32MiB retained
+plus5GiB reserve from measured symbol-free peaks. No assumed cleanup credit,
+source/default/financial change, optimizer rerun, network/CI/release. Actual
+signal/affected-target public lifetimes/full-WFO and remaining16.7/16.8 follow
+their own gates; no full-phase promotion from native unit/surface PASS.
+
 **Signal-WFO source result / 2026-11-17 UTC:**
 [report](../docs/upgrades/q121-16/SIGNAL_WFO_WORK_SOURCE_REPORT.md),
 [index](../docs/upgrades/q121-16/signal_wfo_work_source_result.json),

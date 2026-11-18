@@ -1,6 +1,6 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
-17 November 2026, UTC. **PARTIAL_ACCEPTANCE / 16.5_SCOPED_COMPLETE / 16.6_SCOPED_COMPLETE / 16.7_AND_16.8_OPEN**.
+18 November 2026, UTC. **PARTIAL_ACCEPTANCE / 16.5_SCOPED_COMPLETE / 16.6_SCOPED_COMPLETE / 16.7_AND_16.8_OPEN**.
 This is the current-status reconciliation under existing Q121-16.5--16.8 and
 N01--N05, not a new phase, execution grant or replacement receipt. The unified
 [plan](../../../upgrade/implement.md#q121-night-package) remains authoritative.
@@ -19,6 +19,22 @@ soak/resources, then16.8final-source/artifact/installed/coverage/docs/handoff.
 No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
+
+**Latest current-native qualification, 18 November 2026 UTC:**
+[report](SIGNAL_WFO_NATIVE_QUALIFICATION_REPORT.md),
+[index](signal_wfo_native_qualification_result.json).213current pure/current
+architecture,33batch units and99FFI units PASS; full suites/no ignored or
+filtered cases. One default native0.4.4wheel f2fcb0a0/ELF6429aeac freshly
+RECORD-staged with core source1.2.1/API0.4/ABI0.5, financial22caps and six
+signal/six target capture hooks. Metadata surface constructed/executed zero
+accounts; synthetic Rust unit accounts are not counted from test totals.
+Three FAILs retained/accessor and retention-fixture fixed; embedded NumPy
+environment repaired using the same FFI executable, no FFI rebuild. Old32MiB
+retained overrun81,920B remains NOT_PASS; prospective tail36MiB/post-exit guard.
+Final150hostPIDs/63,913pins/scratch0/native staging removed, exact binaries/
+wheel/source/all failures preserved. Public signal/affected-target lifetimes,
+whole-WFO/other owners/performance and16.8still OPEN. Clone-policy deprecation
+review remains before final freeze; no CI/release or economic-benefit claim.
 
 **Latest signal-WFO source, 17 November 2026 UTC:**
 [report](SIGNAL_WFO_WORK_SOURCE_REPORT.md),
