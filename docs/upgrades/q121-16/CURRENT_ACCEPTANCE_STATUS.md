@@ -20,6 +20,19 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Latest actual package public-wrapper qualification,18November2026UTC:**
+[report](PACKAGE_PUBLIC_OWNER_REPORT.md),[index](package_public_owner_result.json).
+Current38pure/86subtests/architecture/exact6af46c82staging/22zero-account public
+preparations and50financial-roster calls PASS:36complete adaptations,10expected
+postcommit adapter errors,four pre-boundary rejects.46source-closed helper
+crossings/52requested slots;capture observes32starts/openings/88commands/fills,
+20offslots unmeasured. Full payload dtype/bit parity,cold50raw+joined census and
+finite escaped lifetime PASS;scenario positions not exported/not inferred.
+Initial scalar-fixture FAIL/18PASS retained,not a financial retry. Host148PIDs/
+72,532pins/scratch0;no source/Rust/default/build/optimizer or repeated dedup.
+Only finite RC06 is qualified;package144cycles/other owners/fullWFO/scoring/
+strictperformance/clonepolicy/final16.8remain OPEN,no CI/release.
+
 **Latest current package-native qualification,18November2026UTC:**
 [report](PACKAGE_NATIVE_TAIL_REPORT.md),[index](package_native_tail_result.json).
 Current15pure/architecture/full107FFI units/eight new scenario witnesses PASS;

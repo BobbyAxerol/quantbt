@@ -50160,6 +50160,33 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Actual RC06 public-wrapper result /2026-11-18UTC:**
+[report](../docs/upgrades/q121-16/PACKAGE_PUBLIC_OWNER_REPORT.md),
+[index](../docs/upgrades/q121-16/package_public_owner_result.json).
+Current38pure/86subtests/architecture/exact6af46c82staging/22zero-account public
+preparations/50roster calls/fullcold PASS:36success/10expected postcommit adapter
+errors/four pre-boundary rejects.46source-closed helper crossings/52requested
+slots;32observed starts/openings/88commands/fills,20offslots unmeasured. Full
+payload dtype/bit parity and finite escaped lifetime qualified,not package144cycle
+soak/scenario positions/fullWFO. Scalar-fixture18PASS/1FAIL kept;current38include
+invalidated reruns,0financial retry/source/Rust/default/build/optimizer change.
+Host148PIDs/72,532pins/scratch0/one exact plan preimage,all artifacts/FAILs kept.
+Commands+cleanup+120sbooking152.557035/600s,same06:15UTCstop. Historical429group
+dedup not repeated. Remaining owners/scoring/fullWFO/strictperformance/clonepolicy/
+16.8mandatory,no wholephase promotion/CI/release.
+
+**Actual RC06 public-wrapper admission /2026-11-18UTC:**
+[fixed roster](../docs/upgrades/q121-16/PACKAGE_PUBLIC_OWNER_ADMISSION.md) uses
+exact6af46c82wheel/source1.2.1,ten v1/v2 branches on same five-bar tiny economics.
+Maximum50outercalls/46nativecrossings/52inputslots includes10postcommit adapter
+faults and4zero-dispatch rejects;capture-on/off totals distinct,full dtype/bit
+payload/counter/financial/lifetime checks. Source/output/pure/zero-account exact
+startup before finance;one worker/thread,RSS512MiB/2GiB,scratch/retained64MiB each,
+5GiBreserve+whole128MiBforecast,600scommand/cleanup/planning envelope,fresh06:15UTC
+stop for this new runtime work,not renewal of native tail. No engine/account/
+method/source change,build,optimizer/science rerun,network,CI/release. Remaining
+owners/fullWFO/scoring/soak/performance/16.8stay mandatory.
+
 **Current package-native tail result /2026-11-18UTC:**
 [report](../docs/upgrades/q121-16/PACKAGE_NATIVE_TAIL_REPORT.md),
 [index](../docs/upgrades/q121-16/package_native_tail_result.json).

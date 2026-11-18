@@ -1,5 +1,15 @@
 # Build And Test Cleanup
 
+Latest Q121-16.7 [finite public package wrappers](upgrades/q121-16/PACKAGE_PUBLIC_OWNER_REPORT.md):
+38pure/86subtests/architecture/22zero-account preparations/50roster calls/full
+cold PASS;36success/10expected adapter errors/four pre-boundary rejects,0finance
+retry/build/optimizer. Host148PIDs/72,532protected/one exact plan transition;
+fourinactive files/twointernal links removed without following,scratch0/free
++6,758,400B/final5,565,849,600B/5,863,744inodes,HWM76,435,456B,retained4,325,376B
+beforepublication/64MiB. Exactwheel/source/allraw+joined outputs/FAILs/data/
+alphas/env/cache kept;no globalcache or repeated429group dedup. Stagingremoved;
+package144cycle/otherowners/fullWFO/scoring/performance/16.8OPEN,noCI/release.
+
 Latest Q121-16.7 [current package-native tail](upgrades/q121-16/PACKAGE_NATIVE_TAIL_REPORT.md):
 15pure/architecture/107FFI units/66execution source-reuse/exact6af46c82wheel
 metadata PASS;old timeout/pin/fixture/preflight FAILs kept,0external science/
