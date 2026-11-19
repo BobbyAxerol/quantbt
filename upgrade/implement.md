@@ -50469,6 +50469,38 @@ protected readbacks indexed;sourcecore+nativewheel only,not installedpair.
 PublicRustfacade/staticbatch/wholeoutput/compiledNumba/WFO and all remaining
 P0/P1--3/EXM04--05/16.7/16.8remain OPEN,noCI/release/defaultpromotion.
 
+**P0 Public-Rust Order-View Foundation / 2026-11-19 UTC:**
+[admission](../docs/upgrades/q121-16/EVENT_CHRONOLOGY_ORDER_VIEWS_ADMISSION.md),
+baseline661da42. Publiccontext/report integration requires typed actualactive
+orders and per-command dispositions:legacyfloatrows and last-fill/status guesses
+cannot certify it. Extend the same nativeowner with output-only optincapture
+and detached read-only views;preserve stepV1/V4hash/legacydefaults. DisjointRust/
+Pythonwriters then pure/ownership/format/architecture,offlineunits/onewheel and
+<=8fresh bounded getter/lifecycle controls;no20-account or optimizer rerun.
+Fresh3h from00:46UTC,600source/1800buildqualification/600controls seconds,
+oneworker/thread,RSS512MiBsource/2GiBnative,retained128MiB+16MiBpublication,
+scratch4GiB,reserve5GiB+4240MiBforecast;completeoutputs/FAILs/preimages andhost
+cleanup required. This supports fullstatic/callback/resultintegration next,
+not narrowed minimal-onlycompletion;allremainingP0/P1--3/16.7/16.8stayrequired.
+
+**P0 Typed Order-View Result / 2026-11-19 UTC:**
+[report](../docs/upgrades/q121-16/EVENT_CHRONOLOGY_ORDER_VIEWS_REPORT.md),
+[index](../docs/upgrades/q121-16/event_chronology_order_views_result.json).
+52DTO/harness tests,845unique Rust nodes(595engine/67execution/35domain/148FFI),
+one default wheel/RECORD/origin/surface and8fresh directaccounts/32steps/cold
+PASS. Actual workingqty/price,acceptance/reject/source rows,cancel-allzero,
+replacement,reduce3toactual1,expiry,openingliquidation absence andcaptureNone
+are explicit typed facts. OptinpreservesoldV1cost/schema/hash/defaults;reset/
+checkpoint/detachedownership covered. No previous20-account/optimizer replay.
+Initial594PASS/1FAILfixture wrongly expectedunknownparentrejection;successor
+usesknownterminalnofillparentwithoutchangingruntime. Domain/execution/FFI
+binaries reusedbyexactnon-testdependencyidentity;fullnewengine595PASS. Two
+unit targets dispatchedafterFAILretainedascost/operationalexception,nodirect
+financeorwheelbeforecorrectedgate.374.19guardedseconds/peak1,325,449,216B;
+hostcleanup/custody indexed,not a speed claim. LegacyCountOnlyterminalreject
+projection remains anexplicitP3sourceaudit risk,not accepteddebt. PublicRust
+adapter/fulloutputs/Numba/WFO/P0/P1--3/16.7/16.8remainrequired,noCI/release.
+
 **Current Rust event unit result / 2026-11-18 UTC:**
 [report](../docs/upgrades/q121-16/EVENT_PARENT_RUST_UNIT_REPORT.md),
 [index](../docs/upgrades/q121-16/event_parent_rust_unit_result.json). Offline

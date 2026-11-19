@@ -89,6 +89,275 @@ fn close(actual: f64, expected: f64) {
     );
 }
 
+fn order_view_action(action: i64, order_id: i64, target_id: i64) -> Command {
+    let mut command = place(order_id, SIDE_BUY, 1.0);
+    command.0[0] = action;
+    command.0[7] = target_id;
+    if action == ACTION_CANCEL_ALL {
+        command.0[1] = -1;
+        command.0[2] = 0;
+        command.0[3] = -1;
+    }
+    command
+}
+
+#[test]
+fn chronology_order_views_all_actions_empty_cancel_all_and_exact_ids() {
+    let exact = (1_i64 << 53) + 1;
+    for mask in [0, OUTPUT_ALL] {
+        let mut owner = engine(market(&[[100.0; 4]; 2]), ModeledPathV1::OHLC, 0.0);
+        owner.set_chronological_order_views(true).unwrap();
+        run(&mut owner, 0, &[], mask);
+        let mut amend = order_view_action(ACTION_AMEND, -1, exact);
+        amend.1 = [2.0, 55.0, 0.0];
+        let mut replace = limit(exact + 1, SIDE_BUY, 3.0, 60.0);
+        replace.0[0] = ACTION_REPLACE;
+        replace.0[7] = exact;
+        let mut commands = vec![
+            limit(exact, SIDE_BUY, 1.0, 50.0),
+            amend,
+            replace,
+            order_view_action(ACTION_CANCEL, -1, exact),
+            order_view_action(ACTION_CANCEL_ALL, -1, -1),
+            limit(exact + 2, SIDE_BUY, 1.0, 50.0),
+            limit(exact + 3, SIDE_SELL, 1.0, 150.0),
+            order_view_action(ACTION_CANCEL_ALL, -1, -1),
+        ];
+        for (index, command) in commands.iter_mut().enumerate() {
+            command.0[12] = exact + 100 + index as i64;
+        }
+        let output = run(&mut owner, 1, &commands, mask);
+        let dispositions = owner.chronological_command_dispositions().unwrap();
+        assert_eq!(dispositions.len(), commands.len());
+        assert_eq!(output.event_count, 8);
+        assert_eq!(output.fill_count, 0);
+        for (index, row) in dispositions.iter().enumerate() {
+            assert_eq!(row.local_row, index as i64);
+            assert_eq!(row.source_command_index, commands[index].0[12]);
+            assert_eq!(
+                (row.action, row.order_id, row.target_id),
+                (
+                    commands[index].0[0],
+                    commands[index].0[6],
+                    commands[index].0[7]
+                )
+            );
+            assert!(row.accepted);
+            assert_eq!(row.reject_code, 0);
+            assert_eq!(
+                (row.legacy_event_start, row.legacy_event_end),
+                (index as i64, index as i64 + 1)
+            );
+        }
+        assert_eq!(
+            dispositions
+                .iter()
+                .map(|row| row.canceled_count)
+                .collect::<Vec<_>>(),
+            vec![0, 0, 0, 1, 0, 0, 0, 2]
+        );
+        assert!(owner.chronological_active_orders().order_id.is_empty());
+    }
+}
+
+#[test]
+fn chronology_order_views_early_rejections_and_count_only_reason_evidence() {
+    for mask in [0, OUTPUT_ALL] {
+        let mut owner = engine(market(&[[100.0; 4]; 3]), ModeledPathV1::OLHC, 0.0);
+        owner.set_chronological_order_views(true).unwrap();
+        run(&mut owner, 0, &[], mask);
+        run(
+            &mut owner,
+            1,
+            &[
+                limit(999, SIDE_BUY, 1.0, 50.0),
+                order_view_action(ACTION_CANCEL, -1, 999),
+            ],
+            mask,
+        );
+        let invalid = place(1, SIDE_BUY, 0.0);
+        let mut dangling = place(2, SIDE_BUY, 1.0);
+        dangling.0[8] = 999;
+        dangling.0[11] = ACTIVATION_ON_PARENT_FIRST_FILL;
+        let live = limit(3, SIDE_BUY, 1.0, 50.0);
+        let mut replacement = limit(4, SIDE_BUY, 1.0, 60.0);
+        replacement.0[0] = ACTION_REPLACE;
+        replacement.0[7] = 3;
+        replacement.0[8] = 999;
+        replacement.0[11] = ACTIVATION_ON_PARENT_FIRST_FILL;
+        let commands = [
+            invalid,
+            dangling,
+            live,
+            replacement,
+            order_view_action(ACTION_CANCEL, -1, 999),
+            order_view_action(ACTION_AMEND, -1, 999),
+            order_view_action(ACTION_REPLACE, 5, 999),
+            order_view_action(999, 6, -1),
+        ];
+        let output = run(&mut owner, 2, &commands, mask);
+        let rows = owner.chronological_command_dispositions().unwrap();
+        assert_eq!(rows.len(), 8);
+        assert_eq!(output.rejected_count, 7);
+        assert_eq!(
+            rows.iter().map(|row| row.reject_code).collect::<Vec<_>>(),
+            vec![2, 7, 0, 7, 3, 3, 3, 6]
+        );
+        for (index, row) in rows.iter().enumerate() {
+            assert_eq!(row.accepted, index == 2);
+            assert_eq!(
+                (row.legacy_event_start, row.legacy_event_end),
+                (index as i64, index as i64 + 1)
+            );
+        }
+        assert_eq!(owner.chronological_active_orders().order_id, vec![3]);
+    }
+}
+
+#[test]
+fn chronology_order_views_disabled_reset_and_opening_liquidation_absence() {
+    let data = market(&[[100.0; 4], [100.0; 4], [40.0; 4]]);
+    let mut owner = engine(Arc::clone(&data), ModeledPathV1::OHLC, 0.0004);
+    assert!(owner.chronological_command_dispositions().is_none());
+    owner.set_chronological_order_views(false).unwrap();
+    run(&mut owner, 0, &[], 0);
+    run(&mut owner, 1, &[place(1, SIDE_BUY, 19.0)], 0);
+    assert!(owner.chronological_command_dispositions().is_none());
+    assert!(owner.set_chronological_order_views(true).is_err());
+    owner.reset();
+    owner.set_chronological_order_views(true).unwrap();
+    run(&mut owner, 0, &[], 0);
+    assert_eq!(owner.chronological_command_dispositions().unwrap().len(), 0);
+    run(&mut owner, 1, &[place(1, SIDE_BUY, 19.0)], 0);
+    assert_eq!(owner.chronological_command_dispositions().unwrap().len(), 1);
+    let output = run(&mut owner, 2, &[place(2, SIDE_SELL, 19.0)], 0);
+    assert!(output.liquidated);
+    assert!(
+        owner
+            .chronological_command_dispositions()
+            .unwrap()
+            .is_empty()
+    );
+    owner.reset();
+    assert!(
+        owner
+            .chronological_command_dispositions()
+            .unwrap()
+            .is_empty()
+    );
+    assert!(owner.chronological_active_orders().order_id.is_empty());
+}
+
+#[test]
+fn chronology_order_views_transaction_checkpoint_restore_and_identity() {
+    let data = market(&[[100.0; 4]; 3]);
+    let mut owner = engine(Arc::clone(&data), ModeledPathV1::OHLC, 0.0);
+    owner.set_chronological_order_views(true).unwrap();
+    run(&mut owner, 0, &[], 0);
+    owner.begin_bar_transaction(1).unwrap();
+    run(&mut owner, 1, &[limit(1, SIDE_BUY, 1.0, 50.0)], 0);
+    assert_eq!(owner.chronological_command_dispositions().unwrap().len(), 1);
+    owner.retry_bar_transaction().unwrap();
+    assert!(
+        owner
+            .chronological_command_dispositions()
+            .unwrap()
+            .is_empty()
+    );
+    assert!(owner.chronological_active_orders().order_id.is_empty());
+    run(&mut owner, 1, &[limit(2, SIDE_BUY, 1.0, 50.0)], 0);
+    owner.abort_bar_transaction().unwrap();
+    assert!(
+        owner
+            .chronological_command_dispositions()
+            .unwrap()
+            .is_empty()
+    );
+    run(&mut owner, 1, &[limit(3, SIDE_BUY, 1.0, 50.0)], 0);
+    let saved = owner.chronological_command_dispositions().unwrap().to_vec();
+    let checkpoint = owner
+        .checkpoint_session(CallerStateV1::new("order-views-v1".into(), vec![1]).unwrap())
+        .unwrap();
+    let mut restored = engine(Arc::clone(&data), ModeledPathV1::OHLC, 0.0);
+    assert!(
+        restored
+            .restore_session(&checkpoint, "order-views-v1")
+            .is_err()
+    );
+    restored.set_chronological_order_views(true).unwrap();
+    restored
+        .restore_session(&checkpoint, "order-views-v1")
+        .unwrap();
+    assert_eq!(
+        restored.chronological_command_dispositions().unwrap(),
+        saved.as_slice()
+    );
+    assert_eq!(restored.chronological_active_orders().order_id, vec![3]);
+    run(&mut owner, 2, &[order_view_action(ACTION_CANCEL, -1, 3)], 0);
+    assert_eq!(
+        restored.chronological_command_dispositions().unwrap(),
+        saved.as_slice()
+    );
+    assert_eq!(restored.chronological_active_orders().order_id, vec![3]);
+}
+
+#[test]
+fn chronology_order_views_capture_does_not_change_v1_semantic_records() {
+    let data = market(&[[100.0; 4]; 2]);
+    let mut plain = engine(Arc::clone(&data), ModeledPathV1::OHLC, 0.0);
+    let mut capture = engine(data, ModeledPathV1::OHLC, 0.0);
+    capture.set_chronological_order_views(true).unwrap();
+    for bar in 0..2 {
+        let commands = if bar == 0 {
+            vec![]
+        } else {
+            vec![place(1, SIDE_BUY, 1.0)]
+        };
+        let a = run(&mut plain, bar, &commands, OUTPUT_ALL);
+        let b = run(&mut capture, bar, &commands, OUTPUT_ALL);
+        assert_eq!(
+            (a.event_count, a.fill_count, a.equity),
+            (b.event_count, b.fill_count, b.equity)
+        );
+        assert_eq!(
+            plain.chronological_records(),
+            capture.chronological_records()
+        );
+    }
+}
+
+#[test]
+fn chronology_order_views_completion_evidence_preserves_legacy_count_only_reporting() {
+    let mut counters = StepCounters::default();
+    let mut sink = DetailSink::CountOnly(&mut counters);
+    sink.event(
+        EVENT_REJECT,
+        STATUS_REJECTED,
+        -1,
+        99,
+        0,
+        REJECT_UNKNOWN_ORDER,
+    );
+    assert_eq!(sink.last_reject_code(), 0);
+    assert_eq!(sink.completion_reject_code(), REJECT_UNKNOWN_ORDER);
+    let mut owner = engine(market(&[[100.0; 4]; 2]), ModeledPathV1::OHLC, 0.0);
+    owner.set_chronological_order_views(true).unwrap();
+    let command = order_view_action(ACTION_CANCEL, -1, 99);
+    assert!(
+        owner
+            .finish_chronological_command(0, &command.0, true, 0, 0, 0, 0)
+            .is_err()
+    );
+    assert!(
+        owner
+            .chronological_command_dispositions()
+            .unwrap()
+            .is_empty()
+    );
+    assert_eq!(owner.next_bar(), 0);
+    assert_eq!(owner.equity, owner.initial_capital);
+}
+
 #[test]
 fn solvent_open_exit_precedes_later_adverse_wick_both_paths_and_sides() {
     for path in [ModeledPathV1::OHLC, ModeledPathV1::OLHC] {

@@ -95,6 +95,7 @@ fn capabilities(py: Python<'_>) -> PyResult<Bound<'_, PyDict>> {
     }
     values.set_item("native_wfo_signal_actual_work_v1", true)?;
     values.set_item("native_event_chronological_step_v1", true)?;
+    values.set_item("native_event_chronological_order_views_v1", true)?;
     Ok(values)
 }
 
@@ -7757,6 +7758,8 @@ struct FullReactiveSessionCore {
     chronology_last_base: Option<FullStepResultCore>,
     chronology_semantic_cursor: u64,
     chronology_last_step: Option<session_chronology::SnapshotIdentity>,
+    chronology_last_order_views: Option<session_chronology::OrderViewsSnapshot>,
+    chronology_order_views_enabled: bool,
 }
 
 impl FullReactiveSessionCore {
@@ -7780,6 +7783,8 @@ impl FullReactiveSessionCore {
             chronology_last_base: None,
             chronology_semantic_cursor: 0,
             chronology_last_step: None,
+            chronology_last_order_views: None,
+            chronology_order_views_enabled: false,
         }
     }
 
@@ -7939,6 +7944,19 @@ impl FullReactiveSessionCore {
         session_chronology::snapshot(self, py)
     }
 
+    fn set_chronological_order_views(&mut self, capture_commands: bool) -> PyResult<()> {
+        session_chronology::configure_order_views(self, capture_commands)
+    }
+
+    #[pyo3(signature = (retain_active=true))]
+    fn chronological_order_views_v1(
+        &self,
+        py: Python<'_>,
+        retain_active: bool,
+    ) -> PyResult<Py<PyDict>> {
+        session_chronology::order_views(self, py, retain_active)
+    }
+
     fn step(
         &mut self,
         py: Python<'_>,
@@ -8067,6 +8085,7 @@ impl FullReactiveSessionCore {
         self.chronology_last_records.clear();
         self.chronology_semantic_cursor = 0;
         self.chronology_last_step = None;
+        self.chronology_last_order_views = None;
     }
 
     fn order_arena_counters(&self) -> (usize, usize, u64, u64) {

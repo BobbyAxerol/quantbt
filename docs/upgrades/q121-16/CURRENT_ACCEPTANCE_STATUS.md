@@ -21,6 +21,16 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**P0 typed order views,19November2026UTC:**
+[report](EVENT_CHRONOLOGY_ORDER_VIEWS_REPORT.md),
+[index](event_chronology_order_views_result.json).52source tests/845uniqueRust
+nodes and8newdirectaccounts/32steps/coldPASS onone defaultwheel. Workingorder
+andper-command facts now remaininteger-exact,detached,optin andclock-bound;
+requestedquantity/acceptance arenotfilledquantity. Initialfixture/dispatchFAIL
+retained;recovery changes nofinancialruntime,no prior20-account/optimizer rerun.
+PublicRustadapter/fullresultintegration andfullP0/P1--3remainOPEN. P3also owns
+the disclosedlegacyCountOnlyterminal-reject source risk;not an accepted waiver.
+
 **P0 native boundary,19November2026UTC:**
 [report](EVENT_CHRONOLOGY_FFI_REPORT.md),[index](event_chronology_ffi_result.json).
 117Python source tests/834Rust units and20directFFI accounts PASS on one newly

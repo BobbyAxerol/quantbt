@@ -250,6 +250,8 @@ pub struct StepCounters {
     pub rejected_count: i64,
     pub canceled_count: i64,
     pub canceled_event_count: i64,
+    /// Completion evidence for count-only command capture; not an event counter.
+    pub last_reject_code: i64,
 }
 
 #[derive(Default)]
@@ -574,6 +576,12 @@ impl DetailSink<'_> {
         }
     }
 
+    fn completion_reject_code(&self) -> i64 {
+        match self {
+            Self::CountOnly(counters) | Self::Collect { counters, .. } => counters.last_reject_code,
+        }
+    }
+
     #[inline]
     pub fn event(
         &mut self,
@@ -586,6 +594,7 @@ impl DetailSink<'_> {
     ) {
         match self {
             Self::CountOnly(counters) => {
+                counters.last_reject_code = reject_code;
                 counters.event_count += 1;
                 counters.canceled_event_count += i64::from(kind == EVENT_CANCEL);
                 if kind == EVENT_REPLACE {
@@ -593,6 +602,7 @@ impl DetailSink<'_> {
                 }
             }
             Self::Collect { counters, buffers } => {
+                counters.last_reject_code = reject_code;
                 counters.event_count += 1;
                 counters.canceled_event_count += i64::from(kind == EVENT_CANCEL);
                 if kind == EVENT_REPLACE {
@@ -2970,6 +2980,8 @@ impl FullSession {
             let order_id = code[6];
             let target_id = code[7];
             let rejected_before = rejected;
+            let chronology_event_start = chronology::counts(sink).0;
+            let chronology_canceled_before = canceled;
             let canceled_before = self
                 .terminal_capture
                 .as_ref()
@@ -2997,6 +3009,15 @@ impl FullSession {
                         if let Some(capture) = self.terminal_capture.as_mut() {
                             capture.finish_command(action, true, REJECT_UNSUPPORTED_ORDER_TYPE, 0);
                         }
+                        self.finish_chronological_command(
+                            command_index,
+                            code,
+                            false,
+                            REJECT_UNSUPPORTED_ORDER_TYPE,
+                            canceled - chronology_canceled_before,
+                            chronology_event_start,
+                            chronology::counts(sink).0,
+                        )?;
                         continue;
                     }
                     let mut order = self.build_request_order(code, value, expiry[command_index])?;
@@ -3017,6 +3038,15 @@ impl FullSession {
                                 if let Some(capture) = self.terminal_capture.as_mut() {
                                     capture.finish_command(action, true, reject_code, 0);
                                 }
+                                self.finish_chronological_command(
+                                    command_index,
+                                    code,
+                                    false,
+                                    reject_code,
+                                    canceled - chronology_canceled_before,
+                                    chronology_event_start,
+                                    chronology::counts(sink).0,
+                                )?;
                                 continue;
                             }
                         };
@@ -3058,6 +3088,15 @@ impl FullSession {
                 ACTION_CANCEL => {
                     if let Some(handle) = self.find_pending(target_id) {
                         let Some(order) = self.release_order(handle)? else {
+                            self.finish_chronological_command(
+                                command_index,
+                                code,
+                                true,
+                                0,
+                                canceled - chronology_canceled_before,
+                                chronology_event_start,
+                                chronology::counts(sink).0,
+                            )?;
                             continue;
                         };
                         canceled += 1;
@@ -3156,6 +3195,15 @@ impl FullSession {
                                     if let Some(capture) = self.terminal_capture.as_mut() {
                                         capture.finish_command(action, true, reject_code, 0);
                                     }
+                                    self.finish_chronological_command(
+                                        command_index,
+                                        code,
+                                        false,
+                                        reject_code,
+                                        canceled - chronology_canceled_before,
+                                        chronology_event_start,
+                                        chronology::counts(sink).0,
+                                    )?;
                                     continue;
                                 }
                             }
@@ -3292,6 +3340,15 @@ impl FullSession {
                     canceled_slots,
                 );
             }
+            self.finish_chronological_command(
+                command_index,
+                code,
+                rejected == rejected_before,
+                sink.completion_reject_code(),
+                canceled - chronology_canceled_before,
+                chronology_event_start,
+                chronology::counts(sink).0,
+            )?;
         }
 
         Ok((rejected, canceled))

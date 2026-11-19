@@ -92,10 +92,25 @@ pub enum ChronologyRecordV1 {
     Liquidation(ChronologicalLiquidationV1),
 }
 
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ChronologicalCommandDispositionV1 {
+    pub local_row: i64,
+    pub source_command_index: i64,
+    pub action: i64,
+    pub order_id: i64,
+    pub target_id: i64,
+    pub accepted: bool,
+    pub reject_code: i64,
+    pub canceled_count: i64,
+    pub legacy_event_start: i64,
+    pub legacy_event_end: i64,
+}
+
 #[derive(Clone, Debug, PartialEq)]
 pub(super) struct ChronologyIdentityV1 {
     profile: Arc<ChronologicalOHLCV1>,
     minimum_notionals: Arc<[f64]>,
+    capture_commands: bool,
 }
 
 #[derive(Clone)]
@@ -107,6 +122,7 @@ pub(super) struct ChronologyStateV1 {
     point: ChronologyPointV1,
     records: Vec<ChronologyRecordV1>,
     liquidation: Option<ChronologicalLiquidationV1>,
+    command_dispositions: Vec<ChronologicalCommandDispositionV1>,
 }
 
 impl ChronologyStateV1 {
@@ -115,6 +131,7 @@ impl ChronologyStateV1 {
         self.point = self.initial_point;
         self.records.clear();
         self.liquidation = None;
+        self.command_dispositions.clear();
     }
 
     pub(super) fn identity(&self) -> ChronologyIdentityV1 {
@@ -219,6 +236,7 @@ impl FullSession {
             identity: ChronologyIdentityV1 {
                 profile: Arc::new(profile),
                 minimum_notionals: minimum_notionals.into(),
+                capture_commands: false,
             },
             initial_prices: prices.clone().into(),
             initial_point: point,
@@ -226,6 +244,7 @@ impl FullSession {
             point,
             records: Vec::new(),
             liquidation: None,
+            command_dispositions: Vec::new(),
         });
         self.event_contract_code = CHRONOLOGICAL_CONTRACT_CODE_V1;
         self.margin_cache.valid = false;
@@ -234,6 +253,99 @@ impl FullSession {
             ..Default::default()
         });
         self.invalidate_derived_account_cache();
+        Ok(())
+    }
+
+    pub fn set_chronological_order_views(&mut self, capture_commands: bool) -> Result<(), String> {
+        self.runtime
+            .ensure_ready()
+            .map_err(|error| error.to_string())?;
+        if self.chronology.is_none()
+            || self.event_contract_code != CHRONOLOGICAL_CONTRACT_CODE_V1
+            || self.last_bar.is_some()
+            || self.bar_transaction.is_some()
+            || self.orders_len() != 0
+            || self.positions.iter().any(|value| *value != 0.0)
+            || self.equity != self.initial_capital
+        {
+            return Err(
+                "chronology order views require a configured pristine session before execution"
+                    .to_owned(),
+            );
+        }
+        let state = self
+            .chronology
+            .as_mut()
+            .expect("validated chronology owner");
+        state.identity.capture_commands = capture_commands;
+        state.command_dispositions.clear();
+        Ok(())
+    }
+
+    #[must_use]
+    pub fn chronological_command_dispositions(
+        &self,
+    ) -> Option<&[ChronologicalCommandDispositionV1]> {
+        self.chronology.as_ref().and_then(|state| {
+            state
+                .identity
+                .capture_commands
+                .then_some(state.command_dispositions.as_slice())
+        })
+    }
+
+    #[must_use]
+    pub fn chronological_active_orders(&self) -> ActiveOrderBuffer {
+        let mut output = ActiveOrderBuffer::default();
+        for handle in self.lifecycle_indexes.live_priority_iter() {
+            if let Some(order) = self.orders.get(handle) {
+                output.push(order);
+            }
+        }
+        output
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    pub(super) fn finish_chronological_command(
+        &mut self,
+        local_row: usize,
+        code: &[i64],
+        accepted: bool,
+        reject_code: i64,
+        canceled_count: i64,
+        legacy_event_start: i64,
+        legacy_event_end: i64,
+    ) -> Result<(), String> {
+        let Some(state) = self
+            .chronology
+            .as_mut()
+            .filter(|state| state.identity.capture_commands)
+        else {
+            return Ok(());
+        };
+        if legacy_event_start < 0
+            || legacy_event_end <= legacy_event_start
+            || canceled_count < 0
+            || (!accepted && !(1..=8).contains(&reject_code))
+        {
+            return Err(
+                "chronology command completion is missing valid legacy event evidence".to_owned(),
+            );
+        }
+        state
+            .command_dispositions
+            .push(ChronologicalCommandDispositionV1 {
+                local_row: local_row as i64,
+                source_command_index: code[12],
+                action: code[0],
+                order_id: code[6],
+                target_id: code[7],
+                accepted,
+                reject_code: if accepted { 0 } else { reject_code },
+                canceled_count,
+                legacy_event_start,
+                legacy_event_end,
+            });
         Ok(())
     }
 
@@ -734,6 +846,7 @@ impl FullSession {
         buffers.clear();
         let state = self.chronology.as_mut().expect("chronological owner");
         state.records.clear();
+        state.command_dispositions.clear();
         state.point = ChronologyPointV1 {
             phase: ChronologyPhaseV1::Open,
             segment: -1,

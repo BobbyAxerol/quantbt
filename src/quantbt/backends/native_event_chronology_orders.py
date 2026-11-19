@@ -1,0 +1,87 @@
+"""Detached native working-order/command views, never a financial evaluator."""
+from __future__ import annotations
+
+from collections.abc import Mapping
+from dataclasses import dataclass
+
+from .native_event_chronology_wire import _float, _integer, _need, I64_MAX, I64_MIN
+from ..core.generated_chronology_contracts import CHRONOLOGY_BUNDLE_FINGERPRINT
+
+ORDER_VIEWS_SCHEMA = "quantbt.native_event.chronology_order_views.v1"
+ORDER_VIEWS_FIELDS = frozenset(("schema", "bundle_fingerprint", "bar_index",
+                               "active_orders", "command_dispositions"))
+
+
+@dataclass(frozen=True, slots=True)
+class ChronologyOrderViewsV1:
+    bar_index: int
+    active_orders: tuple | None
+    command_dispositions: tuple | None
+
+
+def decode_chronological_order_views_v1(payload, *, bar_index, n_symbols,
+                                       legacy_event_count, retain_active=True,
+                                       capture_commands=True, command_count=None,
+                                       unprocessed_due_liquidation=False):
+    """Check a cold getter against the admitted step without guessing outcomes.
+
+    ``unprocessed_due_liquidation`` must come from the verified native step's
+    opening/prior liquidation witness, not an exception or missing capture.
+    """
+    _integer(bar_index); _integer(n_symbols, 1); _integer(legacy_event_count)
+    _need(type(retain_active) is bool and type(capture_commands) is bool
+          and type(unprocessed_due_liquidation) is bool, "explicit order-view retention")
+    if command_count is not None:
+        _integer(command_count)
+    _need(isinstance(payload, Mapping) and set(payload) == ORDER_VIEWS_FIELDS,
+          "exact order-view fields")
+    _need(payload["schema"] == ORDER_VIEWS_SCHEMA, "order-view version")
+    _need(payload["bundle_fingerprint"] == CHRONOLOGY_BUNDLE_FINGERPRINT, "order-view bundle")
+    _need(_integer(payload["bar_index"]) == bar_index, "committed order-view bar")
+    active, dispositions = payload["active_orders"], payload["command_dispositions"]
+    _need((active is not None) == retain_active, "active-order retention identity")
+    _need((dispositions is not None) == capture_commands, "command-capture retention identity")
+    cells = 5
+    if active is not None:
+        _need(isinstance(active, tuple), "typed active-order tuple")
+        seen = set()
+        for row in active:
+            _need(isinstance(row, tuple) and len(row) == 14, "active-order row14")
+            cells += 15
+            _need(cells <= 100_000, "order-view cell budget")
+            identity = _integer(row[0])
+            _need(identity not in seen, "unique active order identity")
+            seen.add(identity)
+            _integer(row[1], 0, n_symbols - 1)
+            _need(type(row[2]) is int and row[2] in {-1, 1}, "active-order side")
+            kind = _integer(row[3], 0, 3)
+            _need(_float(row[4]) > 0.0, "positive active quantity")
+            price, trigger = _float(row[5], minimum=0.0), _float(row[6], minimum=0.0)
+            _need(kind not in {1, 3} or price > 0.0, "positive limit price")
+            _need(kind not in {2, 3} or trigger > 0.0, "positive trigger price")
+            _integer(row[7], 0, 3); _integer(row[8], 0, I64_MAX)
+            for value in row[9:12]: _integer(value, -1)
+            _integer(row[12], 0, 2); _integer(row[13], 0, 1)
+    if dispositions is not None:
+        _need(isinstance(dispositions, tuple), "typed command-disposition tuple")
+        if command_count is not None:
+            _need(len(dispositions) == command_count
+                  or (not dispositions and unprocessed_due_liquidation), "complete command dispositions")
+        previous_end = 0
+        for local_index, row in enumerate(dispositions):
+            _need(isinstance(row, tuple) and len(row) == 10, "command-disposition row10")
+            cells += 11
+            _need(cells <= 100_000, "order-view cell budget")
+            _need(_integer(row[0]) == local_index, "stable local command row")
+            _integer(row[1], -1); action = _integer(row[2], I64_MIN)
+            _integer(row[3], -1); _integer(row[4], -1)
+            _need(type(row[5]) is bool, "exact accepted boolean")
+            reason = _integer(row[6], 0, 8)
+            _need((row[5] and reason == 0) or (not row[5] and reason > 0), "command acceptance/reason")
+            _need(0 <= action <= 4 or (not row[5] and reason == 6), "unsupported action must be rejected explicitly")
+            _integer(row[7])
+            first, end = _integer(row[8]), _integer(row[9])
+            _need(previous_end <= first < end <= legacy_event_count,
+                  "command spans within committed legacy events")
+            previous_end = end
+    return ChronologyOrderViewsV1(bar_index, active, dispositions)

@@ -10,11 +10,32 @@ use quantbt_domain::generated_chronology_contracts::{
     CHRONOLOGY_BUNDLE_FINGERPRINT, CONTRACT_CODE, CONTRACT_ID,
 };
 use quantbt_engine::session::chronology::{
-    ChronologicalOHLCV1, ChronologyPhaseV1, ChronologyPointV1, ChronologyRecordV1, ModeledPathV1,
+    ChronologicalCommandDispositionV1, ChronologicalOHLCV1, ChronologyPhaseV1, ChronologyPointV1,
+    ChronologyRecordV1, ModeledPathV1,
 };
+use std::collections::HashSet;
 
 const SNAPSHOT_SCHEMA: &str = "quantbt.native_event.chronology_step.v1";
 const MAX_TUPLE_CELLS: usize = 100_000;
+const ORDER_VIEWS_SCHEMA: &str = "quantbt.native_event.chronology_order_views.v1";
+
+pub(crate) struct OrderViewsSnapshot {
+    bar: usize,
+    active: full::ActiveOrderBuffer,
+    commands: Option<Vec<ChronologicalCommandDispositionV1>>,
+}
+
+impl OrderViewsSnapshot {
+    fn capture(session: &full::FullSession, bar: usize) -> Self {
+        Self {
+            bar,
+            active: session.chronological_active_orders(),
+            commands: session
+                .chronological_command_dispositions()
+                .map(|rows| rows.to_vec()),
+        }
+    }
+}
 
 #[derive(Clone, Copy)]
 pub(crate) struct SnapshotIdentity {
@@ -65,7 +86,29 @@ pub(crate) fn configure(
     owner
         .inner
         .set_chronological_ohlc(profile, minimum_notionals)
-        .map_err(PyValueError::new_err)
+        .map_err(PyValueError::new_err)?;
+    owner.chronology_order_views_enabled = false;
+    owner.chronology_last_order_views = None;
+    Ok(())
+}
+
+pub(crate) fn configure_order_views(
+    owner: &mut FullReactiveSessionCore,
+    capture_commands: bool,
+) -> PyResult<()> {
+    owner
+        .inner
+        .set_chronological_order_views(capture_commands)
+        .map_err(PyValueError::new_err)?;
+    owner.chronology_order_views_enabled = true;
+    owner.chronology_last_order_views = None;
+    Ok(())
+}
+
+fn retain_order_views(owner: &mut FullReactiveSessionCore, bar: usize) {
+    owner.chronology_last_order_views = owner
+        .chronology_order_views_enabled
+        .then(|| OrderViewsSnapshot::capture(&owner.inner, bar));
 }
 
 pub(crate) fn require_legacy_route(session: &full::FullSession) -> PyResult<()> {
@@ -140,6 +183,7 @@ pub(crate) fn step(
         &mut owner.chronology_work_buffers,
     );
     owner.chronology_last_records = owner.inner.chronological_records().to_vec();
+    retain_order_views(owner, bar);
     let begin = owner.chronology_semantic_cursor;
     owner.chronology_last_step = Some(SnapshotIdentity {
         bar,
@@ -175,7 +219,7 @@ pub(crate) fn step(
         let _ = error
             .value(py)
             .setattr("quantbt_chronology_snapshot", payload);
-        return Err(error);
+        return Err(attach_order_views(owner, py, error));
     }
     Ok(payload)
 }
@@ -189,7 +233,233 @@ fn output_error(owner: &mut FullReactiveSessionCore, py: Python<'_>, error: PyEr
             .value(py)
             .setattr("quantbt_session_diagnostics", payload);
     }
+    attach_order_views(owner, py, error)
+}
+
+fn attach_order_views(owner: &FullReactiveSessionCore, py: Python<'_>, error: PyErr) -> PyErr {
+    if let Ok(payload) = order_views(owner, py, true) {
+        let _ = error
+            .value(py)
+            .setattr("quantbt_chronology_order_views", payload);
+    }
     error
+}
+
+pub(crate) fn order_views(
+    owner: &FullReactiveSessionCore,
+    py: Python<'_>,
+    retain_active: bool,
+) -> PyResult<Py<PyDict>> {
+    if !owner.chronology_order_views_enabled {
+        return Err(PyValueError::new_err(
+            "configure chronology order views before execution",
+        ));
+    }
+    let identity = owner.chronology_last_step.ok_or_else(|| {
+        PyValueError::new_err("no committed typed chronology boundary for order views")
+    })?;
+    let views = owner
+        .chronology_last_order_views
+        .as_ref()
+        .ok_or_else(|| PyValueError::new_err("committed chronology order views are missing"))?;
+    let base = owner.chronology_last_base.as_ref().ok_or_else(|| {
+        PyValueError::new_err("committed chronology order views are missing their base")
+    })?;
+    let status = owner.inner.runtime_status();
+    if owner.inner.chronological_profile().is_none()
+        || owner.inner.event_contract_code != CONTRACT_CODE
+        || views.bar != identity.bar
+        || status.committed_bar != Some(identity.bar)
+        || status.next_bar
+            != identity
+                .bar
+                .checked_add(1)
+                .ok_or_else(|| PyValueError::new_err("chronology order view bar overflow"))?
+        || status.uncertain_bar.is_some()
+        || status.tentative_bar.is_some()
+    {
+        return Err(PyValueError::new_err(
+            "chronology order views require their exact committed non-tentative boundary",
+        ));
+    }
+    emit_order_views(
+        py,
+        views,
+        retain_active,
+        base.event_count,
+        owner.inner.market.n_symbols,
+    )
+}
+
+fn validate_active_orders(active: &full::ActiveOrderBuffer, symbols: usize) -> PyResult<()> {
+    let rows = active.order_id.len();
+    if [
+        active.symbol.len(),
+        active.side.len(),
+        active.order_type.len(),
+        active.qty.len(),
+        active.price.len(),
+        active.trigger.len(),
+        active.tif.len(),
+        active.flags.len(),
+        active.parent_id.len(),
+        active.group_id.len(),
+        active.oco_id.len(),
+        active.activation.len(),
+        active.waiting_parent.len(),
+    ]
+    .iter()
+    .any(|length| *length != rows)
+    {
+        return Err(PyValueError::new_err(
+            "chronology active-order columns are not aligned",
+        ));
+    }
+    finite(&active.qty)?;
+    finite(&active.price)?;
+    finite(&active.trigger)?;
+    let mut identifiers = HashSet::with_capacity(rows);
+    if active.qty.iter().any(|qty| *qty <= 0.0)
+        || active
+            .symbol
+            .iter()
+            .any(|symbol| *symbol < 0 || *symbol as usize >= symbols)
+        || active.side.iter().any(|side| ![-1, 1].contains(side))
+        || active.order_type.iter().any(|kind| !(0..=3).contains(kind))
+        || active
+            .order_id
+            .iter()
+            .any(|id| *id < 0 || !identifiers.insert(*id))
+        || active.price.iter().any(|price| *price < 0.0)
+        || active.trigger.iter().any(|trigger| *trigger < 0.0)
+        || active.tif.iter().any(|tif| !(0..=3).contains(tif))
+        || active.flags.iter().any(|flags| *flags < 0)
+        || active
+            .parent_id
+            .iter()
+            .chain(&active.group_id)
+            .chain(&active.oco_id)
+            .any(|id| *id < -1)
+        || active
+            .activation
+            .iter()
+            .any(|activation| !(0..=2).contains(activation))
+        || active
+            .waiting_parent
+            .iter()
+            .any(|waiting| ![0, 1].contains(waiting))
+        || (0..rows).any(|i| {
+            (matches!(active.order_type[i], 1 | 3) && active.price[i] <= 0.0)
+                || (matches!(active.order_type[i], 2 | 3) && active.trigger[i] <= 0.0)
+        })
+    {
+        return Err(PyValueError::new_err(
+            "chronology active-order values are invalid",
+        ));
+    }
+    Ok(())
+}
+
+fn encode_active_orders<'py>(
+    py: Python<'py>,
+    active: &full::ActiveOrderBuffer,
+) -> PyResult<Bound<'py, PyTuple>> {
+    let mut rows = Vec::with_capacity(active.order_id.len());
+    for i in 0..active.order_id.len() {
+        let cells = vec![
+            active.order_id[i].into_py_any(py)?,
+            active.symbol[i].into_py_any(py)?,
+            active.side[i].into_py_any(py)?,
+            active.order_type[i].into_py_any(py)?,
+            active.qty[i].into_py_any(py)?,
+            active.price[i].into_py_any(py)?,
+            active.trigger[i].into_py_any(py)?,
+            active.tif[i].into_py_any(py)?,
+            active.flags[i].into_py_any(py)?,
+            active.parent_id[i].into_py_any(py)?,
+            active.group_id[i].into_py_any(py)?,
+            active.oco_id[i].into_py_any(py)?,
+            active.activation[i].into_py_any(py)?,
+            active.waiting_parent[i].into_py_any(py)?,
+        ];
+        rows.push(PyTuple::new(py, cells)?);
+    }
+    PyTuple::new(py, rows)
+}
+
+fn emit_order_views(
+    py: Python<'_>,
+    views: &OrderViewsSnapshot,
+    retain_active: bool,
+    legacy_event_count: i64,
+    symbols: usize,
+) -> PyResult<Py<PyDict>> {
+    let bar = i64::try_from(views.bar)
+        .map_err(|_| PyValueError::new_err("chronology order view bar exceeds i64"))?;
+    if legacy_event_count < 0 {
+        return Err(PyValueError::new_err(
+            "chronology order views have an invalid legacy event count",
+        ));
+    }
+    let mut budget = TupleBudget::default();
+    budget.add(5)?;
+    if retain_active {
+        budget.rows(views.active.order_id.len(), 14)?;
+        validate_active_orders(&views.active, symbols)?;
+    }
+    if let Some(commands) = &views.commands {
+        budget.rows(commands.len(), 10)?;
+        let mut previous_end = 0;
+        for (index, command) in commands.iter().enumerate() {
+            if i64::try_from(index).ok() != Some(command.local_row)
+                || command.source_command_index < -1
+                || (!(0..=4).contains(&command.action)
+                    && (command.accepted || command.reject_code != 6))
+                || command.order_id < -1
+                || command.target_id < -1
+                || command.canceled_count < 0
+                || command.legacy_event_start < previous_end
+                || command.legacy_event_end <= command.legacy_event_start
+                || command.legacy_event_end > legacy_event_count
+                || (command.accepted && command.reject_code != 0)
+                || (!command.accepted && !(1..=8).contains(&command.reject_code))
+            {
+                return Err(PyValueError::new_err(
+                    "chronology command dispositions have invalid completion evidence",
+                ));
+            }
+            previous_end = command.legacy_event_end;
+        }
+    }
+    let payload = PyDict::new(py);
+    payload.set_item("schema", ORDER_VIEWS_SCHEMA)?;
+    payload.set_item("bundle_fingerprint", CHRONOLOGY_BUNDLE_FINGERPRINT)?;
+    payload.set_item("bar_index", bar)?;
+    if retain_active {
+        payload.set_item("active_orders", encode_active_orders(py, &views.active)?)?;
+    } else {
+        payload.set_item("active_orders", py.None())?;
+    }
+    if let Some(commands) = &views.commands {
+        let rows = commands.iter().map(|command| {
+            (
+                command.local_row,
+                command.source_command_index,
+                command.action,
+                command.order_id,
+                command.target_id,
+                command.accepted,
+                command.reject_code,
+                command.canceled_count,
+                command.legacy_event_start,
+                command.legacy_event_end,
+            )
+        });
+        payload.set_item("command_dispositions", PyTuple::new(py, rows)?)?;
+    } else {
+        payload.set_item("command_dispositions", py.None())?;
+    }
+    Ok(payload.unbind())
 }
 
 pub(crate) fn snapshot(
@@ -835,11 +1105,494 @@ fn emit(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use pyo3::types::{PyBool, PyFloat, PyInt};
     use quantbt_engine::session::chronology::ChronologicalLiquidationV1;
 
     const EXACT_ID: i64 = (1_i64 << 53) + 1;
     const OPENING: i64 = EXACT_ID + 100;
     const CLOSING: i64 = OPENING + 10;
+
+    fn order_views_fixture() -> OrderViewsSnapshot {
+        OrderViewsSnapshot {
+            bar: 1,
+            active: full::ActiveOrderBuffer {
+                order_id: vec![EXACT_ID],
+                symbol: vec![0],
+                side: vec![1],
+                order_type: vec![1],
+                qty: vec![1.0],
+                price: vec![50.0],
+                trigger: vec![0.0],
+                tif: vec![0],
+                flags: vec![0],
+                parent_id: vec![-1],
+                group_id: vec![EXACT_ID + 5],
+                oco_id: vec![EXACT_ID + 9],
+                activation: vec![0],
+                waiting_parent: vec![0],
+            },
+            commands: Some(vec![
+                ChronologicalCommandDispositionV1 {
+                    local_row: 0,
+                    source_command_index: EXACT_ID + 1,
+                    action: 0,
+                    order_id: EXACT_ID,
+                    target_id: -1,
+                    accepted: true,
+                    reject_code: 0,
+                    canceled_count: 0,
+                    legacy_event_start: 0,
+                    legacy_event_end: 1,
+                },
+                ChronologicalCommandDispositionV1 {
+                    local_row: 1,
+                    source_command_index: EXACT_ID + 2,
+                    action: 1,
+                    order_id: -1,
+                    target_id: EXACT_ID + 100,
+                    accepted: false,
+                    reject_code: 3,
+                    canceled_count: 0,
+                    legacy_event_start: 1,
+                    legacy_event_end: 2,
+                },
+            ]),
+        }
+    }
+
+    fn order_views_pristine_owner() -> FullReactiveSessionCore {
+        let market = full::FullMarketData::new(
+            vec![10, 20, 30],
+            vec![100.0; 3],
+            vec![100.0; 3],
+            vec![100.0; 3],
+            vec![100.0; 3],
+            vec![0.0; 3],
+            vec![0.0; 3],
+            vec![false; 3],
+            1,
+        )
+        .unwrap();
+        let mut inner = full::FullSession::new(
+            std::sync::Arc::new(market),
+            vec![1.0],
+            vec![2.0],
+            vec![0.0],
+            1000.0,
+            0.005,
+            0.0,
+            false,
+        )
+        .unwrap();
+        inner
+            .set_chronological_ohlc(
+                ChronologicalOHLCV1::new(vec![0, 10, 20], ModeledPathV1::OHLC),
+                vec![0.0],
+            )
+            .unwrap();
+        FullReactiveSessionCore::wrap(inner)
+    }
+
+    fn order_views_committed_owner() -> FullReactiveSessionCore {
+        let mut owner = order_views_pristine_owner();
+        configure_order_views(&mut owner, true).unwrap();
+        let mut code = [0; full::CODE_WIDTH];
+        code[2] = 1;
+        code[3] = 1;
+        code[6] = EXACT_ID;
+        code[7..11].fill(-1);
+        code[12] = EXACT_ID + 2;
+        for bar in 0..2 {
+            let codes: &[i64] = if bar == 0 { &[] } else { &code };
+            let values: &[f64] = if bar == 0 { &[] } else { &[1.0, 50.0, 0.0] };
+            let expiry: &[i64] = if bar == 0 { &[] } else { &[-1] };
+            let (result, boundary_error) = owner
+                .inner
+                .step_with_buffers_retaining_commit(
+                    bar,
+                    codes,
+                    values,
+                    expiry,
+                    bar,
+                    0,
+                    false,
+                    &mut owner.chronology_work_buffers,
+                )
+                .unwrap();
+            assert!(boundary_error.is_none());
+            let count = result.event_count as u64;
+            owner.chronology_last_base = Some(owner.project_completed_step(result, 0));
+            std::mem::swap(
+                &mut owner.chronology_buffers,
+                &mut owner.chronology_work_buffers,
+            );
+            owner.chronology_last_records = owner.inner.chronological_records().to_vec();
+            retain_order_views(&mut owner, bar);
+            let begin = owner.chronology_semantic_cursor;
+            owner.chronology_semantic_cursor += count;
+            owner.chronology_last_step = Some(SnapshotIdentity {
+                bar,
+                output_mask: 0,
+                semantic_begin: begin,
+                semantic_end: owner.chronology_semantic_cursor,
+            });
+        }
+        owner
+    }
+
+    #[test]
+    fn order_views_opt_out_has_no_output_capture_or_financial_work() {
+        let mut owner = order_views_pristine_owner();
+        let scans = owner.inner.engine_scan_counters();
+        let equity = owner.inner.equity;
+        assert!(!owner.chronology_order_views_enabled);
+        retain_order_views(&mut owner, usize::MAX);
+        assert!(owner.chronology_last_order_views.is_none());
+        assert_eq!(owner.inner.next_bar(), 0);
+        assert_eq!(owner.inner.engine_scan_counters(), scans);
+        assert_eq!(owner.inner.equity, equity);
+        assert!(owner.inner.chronological_command_dispositions().is_none());
+        configure_order_views(&mut owner, false).unwrap();
+        assert!(owner.chronology_order_views_enabled);
+        assert!(owner.inner.chronological_command_dispositions().is_none());
+        owner.reset();
+        assert!(owner.chronology_order_views_enabled);
+        assert!(owner.chronology_last_order_views.is_none());
+    }
+
+    #[test]
+    fn order_views_tuple14_tuple10_exact_types_and_detached_ownership() {
+        Python::initialize();
+        Python::attach(|py| {
+            let mut views = order_views_fixture();
+            let payload = emit_order_views(py, &views, true, 2, 1).unwrap();
+            let mapping = payload.bind(py);
+            assert_eq!(mapping.len(), 5);
+            assert_eq!(
+                mapping
+                    .get_item("schema")
+                    .unwrap()
+                    .unwrap()
+                    .extract::<String>()
+                    .unwrap(),
+                ORDER_VIEWS_SCHEMA
+            );
+            assert_eq!(
+                mapping
+                    .get_item("bundle_fingerprint")
+                    .unwrap()
+                    .unwrap()
+                    .extract::<String>()
+                    .unwrap(),
+                CHRONOLOGY_BUNDLE_FINGERPRINT
+            );
+            assert_eq!(
+                mapping
+                    .get_item("bar_index")
+                    .unwrap()
+                    .unwrap()
+                    .extract::<i64>()
+                    .unwrap(),
+                1
+            );
+            let active = mapping
+                .get_item("active_orders")
+                .unwrap()
+                .unwrap()
+                .cast_into::<PyTuple>()
+                .unwrap();
+            let row = active.get_item(0).unwrap().cast_into::<PyTuple>().unwrap();
+            assert_eq!(row.len(), 14);
+            for i in [0, 1, 2, 3, 7, 8, 9, 10, 11, 12, 13] {
+                assert!(row.get_item(i).unwrap().is_instance_of::<PyInt>());
+            }
+            for i in [4, 5, 6] {
+                assert!(row.get_item(i).unwrap().is_instance_of::<PyFloat>());
+            }
+            assert_eq!(row.get_item(0).unwrap().extract::<i64>().unwrap(), EXACT_ID);
+            assert_eq!(
+                row.get_item(10).unwrap().extract::<i64>().unwrap(),
+                EXACT_ID + 5
+            );
+            assert_eq!(
+                row.get_item(11).unwrap().extract::<i64>().unwrap(),
+                EXACT_ID + 9
+            );
+            let commands = mapping
+                .get_item("command_dispositions")
+                .unwrap()
+                .unwrap()
+                .cast_into::<PyTuple>()
+                .unwrap();
+            let command = commands
+                .get_item(0)
+                .unwrap()
+                .cast_into::<PyTuple>()
+                .unwrap();
+            assert_eq!(command.len(), 10);
+            assert!(command.get_item(5).unwrap().is_instance_of::<PyBool>());
+            assert_eq!(
+                command.get_item(1).unwrap().extract::<i64>().unwrap(),
+                EXACT_ID + 1
+            );
+            views.active.price[0] = 75.0;
+            views.commands.as_mut().unwrap()[0].source_command_index = 2;
+            assert_eq!(row.get_item(5).unwrap().extract::<f64>().unwrap(), 50.0);
+            assert_eq!(
+                command.get_item(1).unwrap().extract::<i64>().unwrap(),
+                EXACT_ID + 1
+            );
+            mapping.set_item("active_orders", py.None()).unwrap();
+            let later = emit_order_views(py, &views, true, 2, 1).unwrap();
+            assert!(
+                !later
+                    .bind(py)
+                    .get_item("active_orders")
+                    .unwrap()
+                    .unwrap()
+                    .is_none()
+            );
+            views.active.clear();
+            views.commands = None;
+            let absent = emit_order_views(py, &views, false, 2, 1).unwrap();
+            assert!(
+                absent
+                    .bind(py)
+                    .get_item("active_orders")
+                    .unwrap()
+                    .unwrap()
+                    .is_none()
+            );
+            assert!(
+                absent
+                    .bind(py)
+                    .get_item("command_dispositions")
+                    .unwrap()
+                    .unwrap()
+                    .is_none()
+            );
+            views.commands = Some(Vec::new());
+            let empty = emit_order_views(py, &views, true, 2, 1).unwrap();
+            for key in ["active_orders", "command_dispositions"] {
+                assert_eq!(
+                    empty
+                        .bind(py)
+                        .get_item(key)
+                        .unwrap()
+                        .unwrap()
+                        .cast::<PyTuple>()
+                        .unwrap()
+                        .len(),
+                    0
+                );
+            }
+        });
+    }
+
+    #[test]
+    fn order_views_strict_validation_unknown_action_and_cell_budget() {
+        Python::initialize();
+        Python::attach(|py| {
+            let invalidators: &[fn(&mut OrderViewsSnapshot)] = &[
+                |v| v.active.order_id[0] = -1,
+                |v| v.active.qty[0] = 0.0,
+                |v| v.active.price[0] = 0.0,
+                |v| v.active.trigger[0] = -1.0,
+                |v| {
+                    v.active.order_type[0] = 2;
+                    v.active.trigger[0] = 0.0;
+                },
+                |v| v.active.price[0] = f64::NAN,
+                |v| v.active.tif[0] = 4,
+                |v| v.active.flags[0] = -1,
+                |v| v.active.parent_id[0] = -2,
+                |v| v.active.group_id[0] = -2,
+                |v| v.active.oco_id[0] = -2,
+                |v| v.active.activation[0] = 3,
+                |v| v.active.waiting_parent[0] = 2,
+                |v| v.active.qty.clear(),
+                |v| v.commands.as_mut().unwrap()[0].source_command_index = -2,
+                |v| v.commands.as_mut().unwrap()[0].action = 99,
+                |v| v.commands.as_mut().unwrap()[0].order_id = -2,
+                |v| v.commands.as_mut().unwrap()[0].target_id = -2,
+                |v| v.commands.as_mut().unwrap()[0].reject_code = 3,
+                |v| v.commands.as_mut().unwrap()[1].reject_code = 9,
+                |v| v.commands.as_mut().unwrap()[0].legacy_event_end = 0,
+            ];
+            for invalidate in invalidators {
+                let mut views = order_views_fixture();
+                invalidate(&mut views);
+                assert!(emit_order_views(py, &views, true, 2, 1).is_err());
+            }
+            let mut views = order_views_fixture();
+            let command = &mut views.commands.as_mut().unwrap()[1];
+            command.action = 99;
+            command.reject_code = 6;
+            assert!(emit_order_views(py, &views, true, 2, 1).is_ok());
+            let mut commands = Vec::new();
+            for index in 0..9091_i64 {
+                let mut command = views.commands.as_ref().unwrap()[0].clone();
+                command.local_row = index;
+                command.legacy_event_start = index;
+                command.legacy_event_end = index + 1;
+                commands.push(command);
+            }
+            views.commands = Some(commands);
+            assert!(emit_order_views(py, &views, false, 9091, 1).is_err());
+        });
+    }
+
+    #[test]
+    fn order_views_getter_is_read_only_and_preserves_saved_failed_step_views() {
+        Python::initialize();
+        Python::attach(|py| {
+            let mut owner = order_views_committed_owner();
+            let before = (
+                owner.inner.next_bar(),
+                owner.inner.equity,
+                owner.event_cursor,
+                owner.chronology_semantic_cursor,
+            );
+            let saved = owner.chronological_order_views_v1(py, true).unwrap();
+            assert!(
+                owner
+                    .inner
+                    .step_with_buffers_retaining_commit(
+                        1,
+                        &[],
+                        &[],
+                        &[],
+                        0,
+                        0,
+                        false,
+                        &mut owner.chronology_work_buffers
+                    )
+                    .is_err()
+            );
+            assert!(
+                owner
+                    .chronological_order_views_v1(py, false)
+                    .unwrap()
+                    .bind(py)
+                    .get_item("active_orders")
+                    .unwrap()
+                    .unwrap()
+                    .is_none()
+            );
+            assert_eq!(
+                before,
+                (
+                    owner.inner.next_bar(),
+                    owner.inner.equity,
+                    owner.event_cursor,
+                    owner.chronology_semantic_cursor
+                )
+            );
+            owner.inner.begin_bar_transaction(2).unwrap();
+            assert!(owner.chronological_order_views_v1(py, true).is_err());
+            owner.inner.abort_bar_transaction().unwrap();
+            assert!(owner.chronological_order_views_v1(py, true).is_ok());
+            owner.chronology_last_order_views.as_mut().unwrap().bar = 0;
+            assert!(owner.chronological_order_views_v1(py, true).is_err());
+            owner.chronology_last_order_views.as_mut().unwrap().bar = 1;
+            let mut code = [0; full::CODE_WIDTH];
+            code[0] = 1;
+            code[7] = EXACT_ID;
+            assert!(
+                owner
+                    .inner
+                    .step_with_buffers_retaining_commit(
+                        2,
+                        &code,
+                        &[0.0; 3],
+                        &[15],
+                        1,
+                        0,
+                        false,
+                        &mut owner.chronology_work_buffers
+                    )
+                    .is_err()
+            );
+            assert!(owner.inner.runtime_status().uncertain_bar.is_some());
+            assert!(owner.chronological_order_views_v1(py, true).is_err());
+            assert_eq!(
+                owner
+                    .chronology_last_order_views
+                    .as_ref()
+                    .unwrap()
+                    .active
+                    .order_id,
+                vec![EXACT_ID]
+            );
+            owner.reset();
+            assert!(owner.chronology_order_views_enabled);
+            assert!(owner.chronological_order_views_v1(py, true).is_err());
+            let row = saved
+                .bind(py)
+                .get_item("active_orders")
+                .unwrap()
+                .unwrap()
+                .cast_into::<PyTuple>()
+                .unwrap()
+                .get_item(0)
+                .unwrap()
+                .cast_into::<PyTuple>()
+                .unwrap();
+            assert_eq!(row.get_item(0).unwrap().extract::<i64>().unwrap(), EXACT_ID);
+            assert_eq!(row.get_item(5).unwrap().extract::<f64>().unwrap(), 50.0);
+        });
+    }
+
+    #[test]
+    fn order_views_postcommit_exception_attaches_actual_output_without_execution() {
+        Python::initialize();
+        Python::attach(|py| {
+            let mut owner = order_views_committed_owner();
+            let before = (
+                owner.inner.next_bar(),
+                owner.inner.equity,
+                owner.event_cursor,
+                owner.chronology_semantic_cursor,
+            );
+            let error = output_error(
+                &mut owner,
+                py,
+                PyValueError::new_err("synthetic postcommit codec failure"),
+            );
+            let views = error
+                .value(py)
+                .getattr("quantbt_chronology_order_views")
+                .unwrap()
+                .cast_into::<PyDict>()
+                .unwrap();
+            assert_eq!(
+                views
+                    .get_item("bar_index")
+                    .unwrap()
+                    .unwrap()
+                    .extract::<i64>()
+                    .unwrap(),
+                1
+            );
+            assert_eq!(views.len(), 5);
+            assert!(
+                error
+                    .value(py)
+                    .getattr("quantbt_session_diagnostics")
+                    .is_ok()
+            );
+            assert_eq!(
+                before,
+                (
+                    owner.inner.next_bar(),
+                    owner.inner.equity,
+                    owner.event_cursor,
+                    owner.chronology_semantic_cursor
+                )
+            );
+            assert!(owner.chronological_order_views_v1(py, true).is_ok());
+        });
+    }
 
     fn fixture() -> (
         FullStepResultCore,
