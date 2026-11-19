@@ -882,6 +882,24 @@ class NativeExecutionPreparationCache:
             raise TypeError("market must be NativePreparedMarket from this preparation cache")
         return prepare_intrabar_request(self, market, **kwargs)
 
+    def chronological_template(self, market: NativePreparedMarket, **kwargs: object) -> NativePreparedTemplate:
+        """Prepare a V2 chronological template in the existing bounded tier."""
+        from .native_chronological_requests import prepare_chronological_template
+
+        return prepare_chronological_template(self, market, **kwargs)
+
+    def chronological_window_template(self, template: NativePreparedTemplate, **kwargs: object) -> NativePreparedTemplate:
+        """Prepare a strict local clock window without sharing account state."""
+        from .native_chronological_requests import prepare_chronological_window
+
+        return prepare_chronological_window(self, template, **kwargs)
+
+    def chronological_command_request(self, template: NativePreparedTemplate, **kwargs: object) -> NativePreparedRequest:
+        """Prepare a V2 exact-expiry request; mutable runners remain separate."""
+        from .native_chronological_requests import prepare_chronological_command_request
+
+        return prepare_chronological_command_request(self, template, **kwargs)
+
     def new_runner(self, request: NativePreparedRequest) -> Any:
         """Create a fresh mutable runner from one immutable cached request."""
 

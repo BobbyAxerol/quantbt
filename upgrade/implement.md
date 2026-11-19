@@ -50179,6 +50179,48 @@ uses lightweight order protocol;expiry counter follows actual terminalfacts.
 Existing exact native wheel reused,no producer/optimizer/CI/release/speedclaim.
 Typedruntime/IR/Numba/wholeWFO/native scopedcancel/publicMTP/P2/P3/16.7/16.8OPEN.
 
+**P0 shared Python preparation/consumer continuation / 2026-11-19 UTC:**
+[Admission](../docs/upgrades/q121-16/EVENT_CHRONOLOGY_PREPARED_ADMISSION.md),
+baseline `3df5973`. Extend existing bounded preparation tiers with versioned
+chronological templates/windows/requests; exact units, full identity/schema/
+capability guards, no mutable account/RNG cache. Strict immutable consumer
+snapshot preserves originalnativeMETV2/chronology/retention/terminal facts and
+shared RawEngineSummary; do not invent missing RawResultV1perbar counters or
+replace oldmetricpolicy. Source/fake/negative/legacy pure gates and20savednative
+packet cold reuse precede exact priorwheel staging and<=16registered prepared
+controls. No Rustbuild/optimizer/science rerun/network/CI/release/defaultchange.
+90minutes/1,200commandseconds,oneworker/thread,RSS512MiBsource/2GiBnative,
+scratch256MiB,retained64MiB+8publication,reserve5GiBpluswhole328MiBforecast;
+all FAILs/preimages/output/costs retained,host ownership/two protectedhash passes
+and exactinactive scratchcleanup. Wholepublic/IR/WFO/P0/P1--3/16.7/16.8OPEN.
+
+Source-only preparation successor retains the first pure FAIL:267PASS then a
+legacy-template negative fixture accessed a missing fake opening field before
+reaching ingress. Correct only that fixture. Independent review also found
+unframed adjacent scalar cache keys can alias distinct economics/window bounds;
+frame the new V2 scalar groups and add paired collision controls. Legacy digest
+semantics stay unchanged and require separate shared-cache review before final
+closure. Re-seal all affected cache dependencies and run the current pure roster;
+prior267nodes are historical,not counted as current reuse after the key change.
+No native execution/build/optimizer occurred before these source corrections;
+all costs remain within the original lane deadline and cumulative grant.
+The same pre-runtime review tightens exclusive event-span boundaries, retained
+non-fill event/command provenance and missing-bar retention debits, with negative
+controls; do not certify contradictory complete audits. Native cancel/amend/
+replace acknowledgements remain distinct from order-state transitions. No
+accounting, native source, fee, risk predicate or saved packet is altered.
+Current [report](../docs/upgrades/q121-16/EVENT_CHRONOLOGY_PREPARED_REPORT.md)/
+[index](../docs/upgrades/q121-16/event_chronology_prepared_result.json):642fresh
+source/pure nodes andarchitecturePASS;20oldnative packets cold-consumed/copied/
+pickled without account replay. Exactpriorwheel reused,12prepared executions/
+12complete current packetsPASS;seven direct-native fullmatches,five candidate/
+window/reset/one-shot controls. Independent exit accounting/custody/cleanup is
+in theindex. No mutable accountcache,zero-filled missing counters,metricpolicy
+change,producer/optimizer/financialretry. OriginalfixtureFAIL/267historicalPASS
+retained,notadded to642. Legacy unframedscalar digest callers still require
+correctness review;newV2groups framed. Public/IR/WFO/Numba/fullP0/P1--3/original
+16.7/16.8stayOPEN,noCI/release/speedclaim. Hostcleanup only registeredscratch.
+
 **P0 typed request FFI continuation / 2026-11-19 UTC:**
 [Admission](../docs/upgrades/q121-16/EVENT_CHRONOLOGY_REQUEST_FFI_ADMISSION.md),
 baseline `2578482`. Expose the qualified immutable template/request and existing

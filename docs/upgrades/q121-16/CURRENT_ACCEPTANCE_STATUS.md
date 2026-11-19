@@ -21,6 +21,20 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**P0 shared preparation/consumer,19November2026UTC:**
+[report](EVENT_CHRONOLOGY_PREPARED_REPORT.md),[index](event_chronology_prepared_result.json).
+642current source/pure nodes and architecturePASS;20previous native packets
+cold-decoded/copy/pickle checked without account replay. Exact prior0.4.4wheel
+reused;12new prepared executions/12complete current packetsPASS,including seven
+direct-native matches and five candidate/window/reset/one-shot controls.
+Existing cache tiers/shared account summary retained;no mutable account/RNG
+cache,no invented perbar counters or native METV2reinterpretation. Firstpure
+fixtureFAIL/267historicalPASS kept,not added to current642. V2scalar cache keys
+framed after independent collision finding;other legacy digest callers remain
+explicit correctness review before closure. Fullpublic/IR/WFO/Numba/P0/P1--3/
+original16.7/16.8remainOPEN,nooptimizer/build/CI/release orspeedclaim. Cold
+accounting,host custody and exactinactive scratchcleanup are indexed at exit.
+
 **P0 exact typed native boundary,19November2026UTC:**
 [report](EVENT_CHRONOLOGY_REQUEST_FFI_REPORT.md),[index](event_chronology_request_ffi_result.json).
 182current FFI nodesPASS(13new/169regressions);834library nodes dependency-reused,
