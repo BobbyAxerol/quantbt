@@ -4,6 +4,30 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "intrabar_entry_margin_native": {
+      "as_of": "2026-11-19",
+      "report": "docs/upgrades/q121-16/INTRABAR_ENTRY_MARGIN_NATIVE_REPORT.md",
+      "index": "docs/upgrades/q121-16/intrabar_entry_margin_native_result.json",
+      "status": "BOUNDED_EXACT_NATIVE_PUBLIC_PREPARED_RETENTION_OWNERSHIP_PASS",
+      "native_wheel_sha256": "1eae5de0b57fb03ca6782815db19e579cb4bd20c68169aab81ccc055522e427b",
+      "native_executions": 61,
+      "public_helper_calls": 52,
+      "facade_calls": 4,
+      "direct_calls": 5,
+      "complete_public_objects": 56,
+      "complete_native_outputs": 61,
+      "current_harness_source_nodes_pass": 13,
+      "permanent_repository_regressions_pass": 9,
+      "prior_source_outputs_reused": 104,
+      "financial_retry": false,
+      "native_wheel_producers": 1,
+      "retained_prefinance_harness_failures": 2,
+      "corrected_native_wheel_runtime_qualified": true,
+      "final_installed_core_pair_qualified": false,
+      "default_migration_closed": false,
+      "whole_phase_complete": false,
+      "ci_release": false
+    },
     "intrabar_entry_margin_policy": {
       "as_of": "2026-11-19",
       "report": "docs/upgrades/q121-16/INTRABAR_ENTRY_MARGIN_REPORT.md",
@@ -110,7 +134,7 @@
       "whole_phase_qualified": false,
       "ci_release": false
     },
-    "current_source_native_status": "P0_POST_FEE_POLICY_SOURCE_NUMBA_LIBRARY_PASS_EXACT_NATIVE_RUNTIME_AND_FULL_P0_P1_P3_OPEN",
+    "current_source_native_status": "P0_POST_FEE_BOUNDED_EXACT_NATIVE_PUBLIC_PASS_FULL_CHRONOLOGY_MULTI_TP_P2_P3_AND_FINAL_PAIR_OPEN",
     "reactive_reducer_native_units": {
       "as_of": "2026-11-18",
       "report": "docs/upgrades/q121-16/REACTIVE_REDUCER_NATIVE_UNIT_REPORT.md",

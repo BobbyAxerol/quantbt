@@ -61,6 +61,19 @@ Fee-zero equality remains admissible.
   output identifies the effective policy. Final native-wheel/installed parity
   must be established on the exact artifact before a public native claim.
 
+The [bounded native qualification](../upgrades/q121-16/INTRABAR_ENTRY_MARGIN_NATIVE_REPORT.md)
+now covers source-core plus an isolated exact wheel on 61 native executions,
+including facade/prepared and retention/ownership controls. It does not replace
+final installed-core-pair or WFO qualification. If effective native policy does
+not match the requested contract, the adapter raises and preserves the original
+payload on `quantbt_native_intrabar_output`; `quantbt_execution_complete=True`
+means native returned, not that accounting/policy reconciliation passed. Do not
+rerun a completed financial call merely because public adaptation failed.
+
+The policy does not shrink sizing automatically. An allocation that consumes
+all initial-margin capacity before fees can therefore reject; inspect rejection
+counts and reserve costs explicitly instead of treating inactivity as robustness.
+
 This policy does not by itself certify full chronological execution, all
 protection/liquidation interactions, venue fidelity or WFO continuity. See the
 [P0--P3 plan](../../upgrade/implement.md#q121-16-7-execution-p0-p3) and

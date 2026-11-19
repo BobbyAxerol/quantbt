@@ -21,6 +21,19 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**P0 exact native post-fee policy,19November2026UTC:**
+[report](INTRABAR_ENTRY_MARGIN_NATIVE_REPORT.md),
+[index](intrabar_entry_margin_native_result.json).Oneexact default0.4.4wheel
+`1eae5de0...`;RECORD/origin/product/schemaPASS.61nativeexecutionsPASS:52matched
+publichelper+4facade/prepared+5retention/ownership;56completepublic/61native
+coldoutputsPASS,no sourceaccount/financialretry/optimizer.13currentharness+
+9permanentrepositorytestsPASS(overlappingvalidatorcontrols,not22economics
+experiments);prior79Python/91Rustnodesdependencyreuseonly. Effective native
+policyvalidated;postcommit mismatchretainspayload,notsilentretry. Twoprefinance
+harnessFAILskept;oneproducer,no rebuild. Defaultlegacyreproductionnotcapacity
+approval. Thisclosesboundednative-runtimegap,notthefinalinstalledcorepair,
+wholeP0chronology/publicmultiTP/P2/P3/WFO/16.7/16.8. NoCI/release/speedclaim.
+
 **P0 explicit post-fee entry admission,19November2026UTC:**
 [report](INTRABAR_ENTRY_MARGIN_REPORT.md),[index](intrabar_entry_margin_result.json).
 79unique Python nodes qualified(12unchanged metadata reuse+67fresh),104full

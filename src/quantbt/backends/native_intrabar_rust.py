@@ -161,6 +161,17 @@ def _profile_code(report_level: str) -> int:
     raise ValueError("report_level must be minimal, standard, audit, or score")
 
 
+def _entry_margin_metadata(contract: ExecutionContract, payload: Dict[str, Any]) -> Dict[str, str]:
+    expected = contract.entry_margin_policy.value
+    actual = payload.get("entry_margin_policy", EntryMarginPolicy.LEGACY_PRE_FEE_V1.value)
+    if actual != expected:
+        error = RuntimeError(f"native intrabar entry margin policy mismatch: expected {expected!r}, received {actual!r}")
+        error.quantbt_native_intrabar_output = payload
+        error.quantbt_execution_complete = True
+        raise error
+    return {} if actual == EntryMarginPolicy.LEGACY_PRE_FEE_V1.value else {"entry_margin_policy": actual}
+
+
 def _contract_codes(contract: ExecutionContract, tape: PreparedMarketTape) -> tuple[int, int, int]:
     if contract.engine_id != "intrabar_bracket_v1":
         raise ValueError("Rust intrabar adapter requires intrabar_bracket_v1")
@@ -492,6 +503,7 @@ def run_rust_intrabar_kernel(
             "produce the public BacktestResultV2 surface; use minimal, standard, or audit"
         )
     payload = dict(prepared_request.request.core.execute())
+    entry_margin_metadata = _entry_margin_metadata(contract, payload)
 
     _bar_timestamp_semantics, same_bar_policy, _take_profit_gap_policy = _contract_codes(contract, tape)
     sizing = sizing_mode.value if hasattr(sizing_mode, "value") else str(sizing_mode)
@@ -559,6 +571,7 @@ def run_rust_intrabar_kernel(
         "ambiguity_policy_id": int(same_bar_policy),
         "ambiguity_bar": ambiguity_bar,
         "ambiguity_policy": ambiguity_policy,
+        **entry_margin_metadata,
     }
     if session_enabled:
         metadata.update(

@@ -50713,6 +50713,46 @@ then remainingP0chronology/P1public/P2/P3/WFO/closedoutcomes/16.7/16.8required.
 Previousgoalturn progressedb87f1d2;thisturnimplementedandqualifiedboundedP0
 capacitypolicy,notwholephasecompletion.
 
+**P0 Exact Entry-Margin Native Start / 2026-11-19 UTC:**
+[admission](../docs/upgrades/q121-16/INTRABAR_ENTRY_MARGIN_NATIVE_ADMISSION.md),
+baseline56dc731. Consume/validateeffective nativepolicy inpublicadapter;do not
+reportcallercontract as executionproof. Reuse104complete sourceoutputs,no
+reference/Numba rerun. Oneexactdefaultnativewheel/RECORD/origin/schemahandshake,
+52matchedRustpublic-helpercases+5retention/ownership+4facade/preparedcalls,
+atmost61nativeexecutions/56publiccalls;rawandpubliccapturebeforeoracle. No
+Rustfinancial/fee/sizing/clock/defaultchange,optimizerorcorewheel.90minfrom
+04:58:15UTC,source300/native1800/control600commandseconds,oneworker/thread,
+RSS512MiBsource/2GiBnative,scratch4GiB/retained128+16MiB/reserve5GiBplusforecast.
+Exactpreimagesbeforeedit;source/bounds/reusegatesbeforeoneproducer/surface/
+finance,coldaccounting/custody/hostcleanuprequired. AllFAILs/debitskept,no
+financialretry. FullP0/P1publicmultiTP/P2/P3/WFO/installedpair/16.7/16.8OPEN.
+Previousgoalturn progressed56dc731/79uniquePython/91freshRust/104coldPASS.
+
+**P0 Exact Entry-Margin Native Result / 2026-11-19 UTC:**
+[report](../docs/upgrades/q121-16/INTRABAR_ENTRY_MARGIN_NATIVE_REPORT.md),
+[index](../docs/upgrades/q121-16/intrabar_entry_margin_native_result.json).
+Oneexactdefault0.4.4wheel1eae5de0.../extension8f6a1c27...,RECORD/origin/product/
+schema1PASS;threeinvalidnumericpolicycodesrejectbeforefinance.61native
+executionsPASS(52publichelper/4facade-prepared/5directretention-ownership),
+56publicobjects/61rawoutputscoldPASS. Reused104reference/compiledNumbaoutputs,
+no sourceaccount/financialretry/optimizer.13currentharness+9permanentrepository
+testsPASS;overlappingvalidatorcoverage,noteconomicexperiments. Prior79Python/
+91Rustlibrarynodesdependencyreuseonly. Effectivepolicyfromnativevalidated;
+mismatchkeepscompleteoutputinexception,doesnotauthorizefinancialretry.
+TwoprefinanceharnessFAILs(outputname/getterassumption)kept;zeroaccounts
+atthosefailures. Actualpreparedmarketprotocol/source-signatureusedaftertest,
+notinventednativefingerprint. Oneproducer,noRustfinancialchange/rebuild;
+Pythoncustodycompletionandnaming/protocolsuccessorswithoriginalcaps/deadline.
+Costs290.858801987s/maxsampledRSS1156882432B;maxnativeJSON5400B/21arrays/363Braw,
+maxpublic9908B;notperformance/longauditclaim. Hostcleanup/custodyindexed,
+alloutputs/artifact/source/FAILsretained. Defaultlegacycapacitygapnotwaived;
+noautopromotion. Sourcecore+isolatednativewheel,notfinalinstalledcorepair.
+FullP0chronology/P1publicmultiTP/P2/P3/WFO/reporting/16.7/16.8remainrequired.
+Next complete remaining executioncontracts/routeproofs before finalartifact
+freeze;do notrerunqualifiedoptimizerstudies. NoCI/push/release.
+Previousgoalturn progressed56dc731;thisturnclosesboundednativefeeadmission
+qualification,notwholegoal/phasecompletion.
+
 **Current Rust event unit result / 2026-11-18 UTC:**
 [report](../docs/upgrades/q121-16/EVENT_PARENT_RUST_UNIT_REPORT.md),
 [index](../docs/upgrades/q121-16/event_parent_rust_unit_result.json). Offline
