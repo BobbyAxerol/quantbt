@@ -21,6 +21,18 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Reactive scoring calendar,19November2026UTC:**
+[report](SCORING_CALENDAR_SOURCE_REPORT.md),[index](scoring_calendar_source_result.json).
+Default-off actual native reducer bar-entry/completion probe, separate strict
+schema/unit and existing once-only capture opt-in are implemented. 439new Python
+cases/367affected V1 regressions/11actual compiled domain units/architecture and
+syntax gatesPASS; publication requires six additional cold controls. Nine native
+FFI tests remain authored NOT_EXECUTED. Prior c65wheel does not qualify changed
+Rust inputs/new capability; current native/FFI/public/process-WFO qualification
+is still required. No native account/optimizer/build or six-counter/whole-WFO/
+R04/16.7/16.8/P0--P3/CI/release closure. Exact binary/source/evidence retention,
+two host hash passes and inactive scratch cleanup are required by final index.
+
 **Carry dependency applicability,19November2026UTC:**
 [report](CARRY_APPLICABILITY_REPORT.md),[index](carry_applicability_result.json).
 All50prior inventory-only paths now have named scoped source dispositions,

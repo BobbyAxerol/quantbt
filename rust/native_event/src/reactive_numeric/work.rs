@@ -4,10 +4,15 @@ use crate::reactive_score::work::ReducerWorkReceiptV1;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use quantbt_engine::session::InteractiveWorkSnapshotV1;
+use quantbt_domain::scoring_calendar_work::ScoringCalendarProbeV1;
 use std::sync::{Arc, Mutex, MutexGuard};
+
+mod calendar;
 
 pub(super) const SCHEMA: &str = "quantbt.reactive.physical_work.v1";
 pub(super) const REDUCER_SCHEMA: &str = "quantbt.reactive.reducer_work.v1";
+pub(super) const CALENDAR_SCHEMA: &str =
+    quantbt_domain::scoring_calendar_work::SCORING_CALENDAR_SCHEMA_V1;
 const MAX_SCORING_PARTICIPANTS: usize = 64;
 
 #[derive(Clone)]
@@ -30,6 +35,9 @@ struct WorkState {
     score_receipt: Option<ReducerWorkReceiptV1>,
     physical: Option<InteractiveWorkSnapshotV1>,
     invalid_reason: Option<&'static str>,
+    calendar_enabled: bool,
+    scoring_calendar: Option<ScoringCalendarProbeV1>,
+    calendar_error: Option<&'static str>,
 }
 
 fn add(value: &mut Option<u64>) {
@@ -187,6 +195,9 @@ impl ReactiveWorkV1 {
             score_receipt: None,
             physical: None,
             invalid_reason: None,
+            calendar_enabled: false,
+            scoring_calendar: None,
+            calendar_error: None,
         })))
     }
 
@@ -246,6 +257,9 @@ impl ReactiveWorkV1 {
         if state.status != "ACTIVE" {
             return;
         }
+        if let Some(calendar) = &mut state.scoring_calendar {
+            calendar.enter(bar);
+        }
         if !state.scalar_metrics
             || state.last_entered_bar != state.last_completed_bar
             || state.last_completed_bar.is_some_and(|last| bar <= last)
@@ -266,6 +280,9 @@ impl ReactiveWorkV1 {
         let mut state = self.lock();
         if state.status != "ACTIVE" {
             return;
+        }
+        if let Some(calendar) = &mut state.scoring_calendar {
+            calendar.complete(bar, succeeded);
         }
         if !state.scalar_metrics
             || state.last_entered_bar != Some(bar)
@@ -298,6 +315,10 @@ impl ReactiveWorkV1 {
         state.physical = physical;
         if invalid_reason.is_some() {
             state.invalid_reason = invalid_reason;
+        }
+        let calendar_succeeded = succeeded && state.invalid_reason.is_none() && state.calendar_error.is_none();
+        if let Some(calendar) = &mut state.scoring_calendar {
+            calendar.finish(calendar_succeeded);
         }
     }
 

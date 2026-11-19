@@ -17,11 +17,15 @@ class ReactiveWorkCaptureV1:
     derivation of the caller's request hash or a whole-study lineage collector.
     """
 
-    def __init__(self, binding: ReactiveWorkBindingV1, *, scoring=False):
+    def __init__(self, binding: ReactiveWorkBindingV1, *, scoring=False, calendar=False):
         if type(binding) is not ReactiveWorkBindingV1:
             raise TypeError("typed reactive work binding required")
         if type(scoring) is not bool:
             raise TypeError("scoring must be an exact bool")
+        if type(calendar) is not bool:
+            raise TypeError("calendar must be an exact bool")
+        if calendar and not scoring:
+            raise ValueError("scoring calendar requires scoring=True")
         self.binding = binding
         self._scoring = scoring
         self._owner = (os.getpid(), threading.get_ident())
@@ -29,6 +33,11 @@ class ReactiveWorkCaptureV1:
         self._snapshot = None
         self._scoring_snapshot = None
         self._scoring_capture_error_type = None
+        self._calendar = None
+        if calendar:
+            from .reactive_calendar_capture import ReactiveCalendarCaptureV1
+
+            self._calendar = ReactiveCalendarCaptureV1(binding)
         self.output_owner = None
         self.execution_crossings = 0
         self.execution_outcome = "NOT_DISPATCHED"
@@ -48,6 +57,14 @@ class ReactiveWorkCaptureV1:
     def scoring_snapshot(self):
         self._check()
         return self._scoring_snapshot
+
+    def calendar_snapshot(self):
+        self._check()
+        return None if self._calendar is None else self._calendar.snapshot
+
+    def calendar_metadata(self):
+        self._check()
+        return None if self._calendar is None else self._calendar.metadata()
 
     def scoring_metadata(self):
         self._check()
@@ -110,10 +127,18 @@ class ReactiveWorkCaptureV1:
             except BaseException as error:
                 self._scoring_capture_error_type = _exception_type(error)
                 raise
+        if self._calendar is not None:
+            try:
+                self._calendar.preflight(module, expected, self._output_type)
+            except BaseException as error:
+                self._calendar.capture_error_type = _exception_type(error)
+                raise
         if batch:
             core.begin_physical_work_capture(self.binding.batch_fingerprint, list(self.binding.request_fingerprints))
         else:
             core.begin_physical_work_capture(self.binding.request_fingerprints[0])
+        if self._calendar is not None:
+            self._calendar.enable(core)
 
     def _read(self, owner):
         value = owner._core.physical_work_snapshot()
@@ -161,11 +186,18 @@ class ReactiveWorkCaptureV1:
             raise
         finally:
             def read():
+                scoring_error = None
                 try:
                     self._read_scoring(owner)
                 except BaseException as error:
+                    scoring_error = error
                     self._scoring_capture_error_type = _exception_type(error)
                     raise
+                finally:
+                    if self._calendar is not None:
+                        _finalize(lambda: self._calendar.read(owner._core, self.output_owner,
+                            returned=self.execution_outcome == "COMPLETE",
+                            physical=None if self._snapshot is None else self._snapshot.as_dict()), scoring_error)
             _finalize(read, failure)
 
     def consume(self, owner, method, *args):

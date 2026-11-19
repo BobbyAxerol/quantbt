@@ -10291,6 +10291,10 @@ fn _quantbt_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
         "REACTIVE_REDUCER_WORK_SCHEMA_V1",
         reactive_numeric::REACTIVE_REDUCER_WORK_SCHEMA_V1,
     )?;
+    module.add(
+        "REACTIVE_SCORING_CALENDAR_SCHEMA_V1",
+        reactive_numeric::REACTIVE_SCORING_CALENDAR_SCHEMA_V1,
+    )?;
     target_wfo_work::register(module)?;
     signal_wfo_work::register(module)?;
     module.add("FINANCIAL_ACTUAL_WORK_SCHEMA_VERSION", 1_u32)?;

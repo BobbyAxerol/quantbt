@@ -51997,6 +51997,37 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Native scoring-calendar source result /2026-11-19UTC:**
+[report](../docs/upgrades/q121-16/SCORING_CALENDAR_SOURCE_REPORT.md),
+[index](../docs/upgrades/q121-16/scoring_calendar_source_result.json).
+439new snapshot/capture/source-placement Python cases+367affected V1regressions,
+11actual standalone compiled domain units/architecture/syntax PASS. Separate
+default-off native actual reducer bar calendar and detached strict consumer;
+V1/defaults/scored_bars=None unchanged,no inferred requested-tail counts. Nine
+native FFI units authored NOT_EXECUTED;syntax review is not linked typecheck.
+Priorc65wheel not current-source/new-capability qualification; exact native,
+public/process/WFO joins still required.0native/account/optimizer/fit/build,
+no completedstudy rerun. Sixpublicationcontrols/twohosthashpasses/exactinactive
+cleanup/retained exercisedbinary required byexitindex. R04/16.7/16.8/P0--P3/
+whole-WFO/sixcounter/CI/release remainOPEN;allhistoricalFAILs/costs stay.
+
+**Native scoring-calendar source admission /2026-11-19UTC:**
+[contract](../docs/upgrades/q121-16/SCORING_CALENDAR_SOURCE_ADMISSION.md),
+baseline012038d/full-goal authority. Default-off O(1) native calendar probe binds
+actual validated absolute window, enters/completes at the real scalar reducer
+call;first-zero visit counts once,early termination keeps only visitedprefix.
+V1receipts/scored_bars=None/defaults unchanged; newversioned schema/unit/strict
+detached consumer and existingcaptureopt-in failclosed onoldwheel. Sharedbatch
+callback gets no fictitious candidate scorebars;invalid/overflow/errors preserve
+knownprefix and never alterfinance or reducerfinalization. MainRust/FFI/capture
+and disjoint Pythonconsumer/test worker;freeze beforepure/architecture/actual
+standalone-domain sourceunits. NativeFFI/wheel/public/wholeWFO remain required,
+oldc65/sourceunits not reissued forchanged inputs.22:18:15--00:00UTC/900commands
+including180publication,source512MiB/compiler2GiB,RSS;retained96MiB/scratch256MiB,
+5GiBreserve+352MiBforecast,24MiBanalysis;exactpreimages/twohosthashpasses/cleanup/
+commit. Noaccount/optimizer/fit/wheel/install/network/benchmark/privatealpha/
+CI/release, methodologychange orR04/16.7/16.8completeclaim.
+
 **Reactive whole-WFO source wiring result /2026-11-18UTC:**
 [report](../docs/upgrades/q121-16/REACTIVE_WFO_SOURCE_CAPTURE_REPORT.md),
 [index](../docs/upgrades/q121-16/reactive_wfo_source_capture_result.json),

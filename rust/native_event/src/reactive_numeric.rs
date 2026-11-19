@@ -10,6 +10,7 @@ mod work;
 use work::ReactiveWorkV1;
 pub(crate) const REACTIVE_PHYSICAL_WORK_SCHEMA_V1: &str = work::SCHEMA;
 pub(crate) const REACTIVE_REDUCER_WORK_SCHEMA_V1: &str = work::REDUCER_SCHEMA;
+pub(crate) const REACTIVE_SCORING_CALENDAR_SCHEMA_V1: &str = work::CALENDAR_SCHEMA;
 
 use std::collections::{BTreeMap, HashSet};
 use std::sync::Arc;
@@ -1811,6 +1812,10 @@ fn put_bool(
 
 #[pymethods]
 impl ReactiveNumericRunOutputCore {
+    fn scoring_calendar_snapshot<'py>(&self, py: Python<'py>) -> PyResult<Option<Bound<'py, PyDict>>> {
+        self.physical_work.as_ref().map_or(Ok(None), |work| work.calendar_payload(py))
+    }
+
     fn physical_work_snapshot<'py>(&self, py: Python<'py>) -> PyResult<Option<Bound<'py, PyDict>>> {
         self.physical_work
             .as_ref()
@@ -3681,6 +3686,9 @@ impl ReactiveNumericRunnerCore {
         {
             reducer.enable_work_capture();
         }
+        if let Some(work) = &self.physical_work {
+            work.bind_calendar_window(start_bar, end_bar);
+        }
         Ok(ReactiveRunData {
             physical_work: self.physical_work.clone(),
             final_positions: vec![0.0; n_symbols],
@@ -4263,6 +4271,14 @@ impl ReactiveNumericRunnerCore {
 
 #[pymethods]
 impl ReactiveNumericRunnerCore {
+    fn enable_scoring_calendar_capture(&mut self) -> PyResult<()> {
+        self.enable_scoring_calendar_work()
+    }
+
+    fn scoring_calendar_snapshot<'py>(&self, py: Python<'py>) -> PyResult<Option<Bound<'py, PyDict>>> {
+        self.scoring_calendar_payload(py)
+    }
+
     fn begin_physical_work_capture(&mut self, request_fingerprint: &str) -> PyResult<()> {
         self.start_physical_work(request_fingerprint)
     }
@@ -4700,6 +4716,10 @@ pub(crate) struct ReactiveCandidateBatchRunOutputCore {
 
 #[pymethods]
 impl ReactiveCandidateBatchRunOutputCore {
+    fn scoring_calendar_snapshot<'py>(&self, py: Python<'py>) -> PyResult<Option<Bound<'py, PyDict>>> {
+        self.scoring_calendar_payload(py)
+    }
+
     fn physical_work_snapshot<'py>(&self, py: Python<'py>) -> PyResult<Option<Bound<'py, PyDict>>> {
         self.physical_work_payload(py)
     }
@@ -5180,6 +5200,14 @@ impl ReactiveCandidateBatchRunnerCore {
 
 #[pymethods]
 impl ReactiveCandidateBatchRunnerCore {
+    fn enable_scoring_calendar_capture(&mut self) -> PyResult<()> {
+        self.enable_scoring_calendar_work()
+    }
+
+    fn scoring_calendar_snapshot<'py>(&self, py: Python<'py>) -> PyResult<Option<Bound<'py, PyDict>>> {
+        self.scoring_calendar_payload(py)
+    }
+
     fn begin_physical_work_capture(
         &mut self,
         batch_fingerprint: &str,

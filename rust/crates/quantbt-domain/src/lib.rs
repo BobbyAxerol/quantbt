@@ -21,6 +21,7 @@ pub mod instrument_v2;
 pub mod market_v2;
 pub mod numeric;
 pub mod quantity_contract;
+pub mod scoring_calendar_work;
 pub mod trace_v2;
 
 pub use chronological_commands::ChronologicalCommandTapeV1;

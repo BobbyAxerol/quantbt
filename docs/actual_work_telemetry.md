@@ -92,6 +92,28 @@ capture, a new cancellation API or permission to reset carried accounts.
 
 ## Reactive Source Capture
 
+The [scoring-calendar source increment](upgrades/q121-16/SCORING_CALENDAR_SOURCE_REPORT.md)
+adds an explicit low-level opt-in:
+
+```python
+work = ReactiveWorkCaptureV1(binding, scoring=True, calendar=True)
+# Pass this fresh capture to the existing reactive run, then harvest:
+calendar = work.calendar_snapshot()
+calendar_facts = None if calendar is None else calendar.as_dict()
+```
+
+This requires the separate native marker
+`REACTIVE_SCORING_CALENDAR_SCHEMA_V1 == "quantbt.reactive.scoring_calendar.v1"`.
+It counts actual completed scalar-reducer bar visits in a validated absolute
+window, not requested bars or daily-return samples. Early termination retains
+the visited prefix; failures/overflow remain explicit. Shared batch callback
+owners have no candidate bar receipt. `calendar=False` remains the default;
+old wheels reject the opt-in before execution. Source/standalone-domain tests
+are qualified, but the new FFI/exact-wheel/public and process/WFO transport
+qualification is still open. The generic `capture_actual_work` API does not yet
+enable this calendar option. V1 `scored_bars=None` and all six-counter/whole-study
+limitations below are unchanged. Use only with an appropriately qualified wheel.
+
 The [reducer transport source qualification](upgrades/q121-16/REACTIVE_REDUCER_TRANSPORT_SOURCE_REPORT.md)
 adds separate opt-in `ReactiveWorkCaptureV1(binding, scoring=True)` and
 `capture_actual_work(..., lineage=True, reactive=True, reactive_scoring=True)`.

@@ -4,6 +4,26 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "reactive_scoring_calendar_source": {
+      "as_of": "2026-11-19",
+      "report": "docs/upgrades/q121-16/SCORING_CALENDAR_SOURCE_REPORT.md",
+      "index": "docs/upgrades/q121-16/scoring_calendar_source_result.json",
+      "status": "SOURCE_AND_STANDALONE_DOMAIN_PASS_NATIVE_FFI_AND_PUBLIC_QUALIFICATION_OPEN",
+      "new_python_cases": 439,
+      "affected_v1_regression_cases": 367,
+      "actual_compiled_domain_units": 11,
+      "authored_native_ffi_units_not_executed": 9,
+      "default_calendar_capture": false,
+      "new_native_accounts": 0,
+      "optimizer_proposals": 0,
+      "native_wheel_builds": 0,
+      "current_native_binary_qualified": false,
+      "whole_wfo_capture_qualified": false,
+      "six_counter_complete": false,
+      "full_r04_complete": false,
+      "whole_phase_complete": false,
+      "ci_release": false
+    },
     "carry_dependency_applicability": {
       "as_of": "2026-11-19",
       "report": "docs/upgrades/q121-16/CARRY_APPLICABILITY_REPORT.md",
