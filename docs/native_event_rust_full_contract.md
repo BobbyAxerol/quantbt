@@ -1132,8 +1132,10 @@ Scale-in, partial reductions, reversal fee allocation and open residuals remain
 explicit. Producer/template, full calendar, public fill/path and liquidation
 witness identities must reconcile before a source is admitted.
 
-This is currently [source/unit qualification](upgrades/q121-16/EVENT_OUTCOMES_SOURCE_REPORT.md),
-not exact-wheel/installed-endpoint acceptance. Old wheels and unsupported or
+The current local candidate has [bounded original-public qualification](upgrades/q121-16/EVENT_OUTCOMES_NATIVE_REPORT.md)
+on twelve synthetic accounts, with complete cold readbacks and matched
+audit/score accounting. This is not final installed core/native-pair, whole
+WFO/performance or release acceptance. Old wheels and unsupported or
 truncated authority remain unavailable. Non-fill liquidation is reconciled as
 account economics, not an invented executed closing trade, and makes the whole
 automatic closed-trade report unavailable. Score/compact/default economics,

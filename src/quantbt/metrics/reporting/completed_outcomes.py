@@ -9,7 +9,8 @@ from .ledger import reduce_ledger
 
 _PRODUCER_MODULE = "quantbt.core.executed_outcomes"
 _SOURCES = (("quantbt.core.outcome_source", "ExecutedOutcomeSourceV1"),
-            ("quantbt.core.intrabar_outcome_source", "IntrabarOutcomeSourceV1"))
+            ("quantbt.core.intrabar_outcome_source", "IntrabarOutcomeSourceV1"),
+            ("quantbt.core.event_outcome_source", "EventOutcomeSourceV1"))
 _SOURCE_KEY = "executed_outcome_source_v1"
 _VERSION = "quantbt.closed-outcomes-report.v1"
 

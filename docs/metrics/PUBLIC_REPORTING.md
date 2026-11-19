@@ -10,7 +10,8 @@ not change `tearsheet()` or any optimizer/scientific metric formula.
 
 ## Automatic Closed-Position Outcomes
 
-The admitted native FillReplay V2 and Rust intrabar **audit** routes supply
+The admitted native FillReplay V2, Rust intrabar and Rust chronological V4
+memory-**audit** routes supply
 immutable executed account facts. Completed endpoint/result `full_report()` reduces those facts
 through the shared Reporting V1 ledger reducer into `closed_outcomes_v1`.
 `show_metrics()` displays closed count, net win count/rate, net PnL, net profit
@@ -26,11 +27,11 @@ Open episodes remain open and do not enter closed win rate. Breakevens stay in
 the closed denominator; zero closed episodes has undefined win rate, not 0%.
 
 The automatic group requires the exact full result, source identity, calendar,
-complete trace and terminal account reconciliation. Scoped clones cannot reuse
+complete required source facts and terminal account reconciliation. Scoped clones cannot reuse
 the full population implicitly. Compact/score output and other routes without
 an admitted source return N/A, not a manufactured empty complete ledger.
-Generic native-event automatic production remains unqualified here. Closed
-actions need their separate authoritative roster and remain unavailable.
+Generic event results outside the admitted Rust V4 scope remain unqualified.
+Closed actions need their separate authoritative roster and remain unavailable.
 Formatting never replays an account or constructs missing ledger evidence.
 
 ```python
@@ -68,6 +69,17 @@ remain available, but exact elapsed holding time is N/A because OHLC bar labels
 do not supply precise opening/fill instants. These controls apply to completed
 full-scope results, not implicit cross-fold campaign attribution. See the
 [intrabar outcome qualification](../upgrades/q121-16/INTRABAR_OUTCOMES_REPORT.md).
+
+Rust chronological event support uses `native_event_executed_outcomes_v1` on
+the unpublished local0.4.4 candidate. Native producer/template and full-calendar
+identity, accepted fills, account paths and liquidation witnesses must agree.
+One optional audit journal retains at most16,384 rows; score/compact do not
+allocate it. Its non-fill liquidation convention is reconciled as account
+economics, not fabricated into an executed closing trade: the whole automatic
+trade report is unavailable rather than a selected winning subset. Twelve
+original public controls qualify the bounded behavior; they do not establish
+venue fidelity, broad WFO or performance. See the
+[native event public qualification](../upgrades/q121-16/EVENT_OUTCOMES_NATIVE_REPORT.md).
 
 ## Account Report
 
@@ -157,6 +169,7 @@ convert audit row counts into full counters or charge embedded slippage twice.
 | Intrabar, command/event, numeric W3 segment | Retained recorded equity | Explicit recorded attribution required |
 | Admitted FillReplay V2 audit | Exact retained native account and full calendar | Automatic `closed_outcomes_v1`, flat-to-flat position episodes; no inferred actions |
 | Admitted Rust intrabar audit | Native journal and full calendar, single or multi-TP | Automatic position episodes and separate account-adjustment reconciliation; no precise intrabar holding clock or inferred actions |
+| Admitted Rust chronological V4 memory audit | Native facts, exact producer/calendar and full result | Automatic net position episodes; non-fill liquidation reconciles money but leaves whole trade report unavailable |
 | Options/Nautilus-compatible result with equity | Recorded equity only; no new domain certification | Do not reinterpret package/settlement tables implicitly |
 | Native V2 compact/audit | Explicit native index; truncated detail disclosed | Never infer completeness from profile name |
 | Scalar/native V2 score | N/A if paths omitted; no rerun | N/A unless separate authoritative ledger supplied |

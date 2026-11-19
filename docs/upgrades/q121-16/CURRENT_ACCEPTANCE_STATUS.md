@@ -21,9 +21,21 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Native event executed outcomes public controls,19November2026UTC:**
+[report](EVENT_OUTCOMES_NATIVE_REPORT.md),[index](event_outcomes_native_result.json).
+12original publicnative accounts/12wholecold PASS on newdefaultc65aeaecwheel;
+13publicrequestattempts includeonepreserved no-accountconfigpreflightFAIL.
+330currentaffectedPython/37harnessnodes PASS;697engine/211FFIdependency-reused
+byexactunchangedRusthash,not rerun/summed. Officialreportregistry gap corrected
+beforefinance;netepisodes/funding/multiplier/openresidual/liquidation verified.
+Audit/scorefullaccountpathsequal. Nooptimizer/oldstudy/accountreplay;scoreand
+non-fillliquidationwholetrademetrics explicitlyunavailable. Currentnativewheel
+isnotfinalinstalledcorepair/wholeP0--P3/WFO/performance/16.7/16.8orCI/releasePASS.
+Hostcustody/cleanup measuredinindex;allFAILs andhistoricalsourceproofretained.
+
 **Native event executed outcomes source,19November2026UTC:**
 [report](EVENT_OUTCOMES_SOURCE_REPORT.md),[index](event_outcomes_source_result.json).
-326currentPython/697engine/211FFI andarchitecture/formatPASS;fullunitrosters,
+326source-eraPython/697engine/211FFI andarchitecture/formatPASS;fullunitrosters,
 not sums of earlier reruns. Optional actualnativefill/funding/liquidation facts
 feed shared netpositionepisodes;nativeproducer/calendar andliquidationwitness
 checks are explicit. Two sourcefixtureFAILs kept;0Pythonfinancialaccounts/
