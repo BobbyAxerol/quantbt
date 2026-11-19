@@ -4123,6 +4123,11 @@ class NativeEventBackend:
         score_end_bar = len(idx) if _end_bar is None else int(_end_bar)
         if not 0 <= score_start_bar < score_end_bar <= len(idx):
             raise ValueError("reactive score window must satisfy 0 <= start_bar < end_bar <= market bars")
+        if runtime == "legacy_python_loop" and (score_start_bar != 0 or score_end_bar != len(idx)):
+            raise NotImplementedError(
+                "legacy_python_loop does not support non-full prepared windows; "
+                "its callback loop must not score the full tape as a requested window"
+            )
         if (
             not _return_score
             and (score_start_bar != 0 or score_end_bar != len(idx))

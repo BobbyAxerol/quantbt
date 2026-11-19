@@ -50180,6 +50180,59 @@ Existing exact native wheel reused,no producer/optimizer/CI/release/speedclaim.
 Typedruntime/IR/Numba/wholeWFO/native scopedcancel/publicMTP/P2/P3/16.7/16.8OPEN.
 
 **P0 shared Python preparation/consumer continuation / 2026-11-19 UTC:**
+Public score/whole-tape integration must preserve the original scoring method:
+[source/library admission](../docs/upgrades/q121-16/PUBLIC_EVENT_SCORE_SHARED_ADMISSION.md),
+baseline `ff4dd20`. Native METV2 and public legacy scalar differ in samples,
+Sortino/CAGR/side/activity statistics;do not substitute one for the other.
+Relocate/re-export the existing std-only Rust reactive scalar reducer to the
+shared engine metric layer;add explicit versioned policy/result to chronological
+request/collector,borrow original-pass account observations and carry fullmetric
+identity. No-policy/nativeMETV2/default identities stay frozen;public elapsed
+microseconds distinct from native-reactive elapsednanoseconds. Review selected
+zero-base policy setter/fingerprint preservation. Legacy callback non-full
+window bounds are currently ignored:must fix the actual boundary before claiming
+WFO support,not route tests through a full-tape substitute. Source stage is2h/
+1,800commandseconds,oneworker/thread,RSS512MiBsource/2GiBRust,scratch3GiB/
+retained96MiB+8publication,reserve5GiBpluswhole3,176MiBforecast;full affectedRust
+rosters/format/architecture and named expectedvaluecontrols before claim.
+0externalPython/nativefinancial calls/wheelproducer/optimizer/research rerun/
+network/CI/release;Rust units doexecute synthetic transitions. Preserve all
+source/preimages/FAILs/binaries/costs,host twohash custody/exactinactive scratch
+cleanup. Public/FFI/WFO/installed followthrough remainsmandatory after this
+sourcegate;P0/P1--3/original16.7/16.8remainOPEN.
+
+Shared score source qualification retained its first compileFAIL: six repeated
+test-array expressions required explicit slice coercion; zero Rust test nodes
+had run. Correct only those fixtures,add actual liquidation-tail and rejected
+runner/valid-request controls,then seal a source successor in the original2h/
+1,800commandsecond grant. OriginalPython source/pure controls unchanged and
+reused by exact input hashes;Rust source must compile and run fresh. No wheel,
+Python-nativefinancial request,optimizer/default/release change or deadline reset.
+Offline engine/execution/library compilation thenPASS. Two cold retention
+harness failures (syntax and actual `_quantbt_native` target name) retained;
+recover already-copied exactbinaries by hash,never overwrite or rebuild.
+Initial FFI roster149PASS/23environmentFAIL:embedded Python lacked thevenv
+site-packages path. Add only that explicit currentdependencyroot to harness,
+keep same compiled binaries/source and149PASS;run exactly23blockednodes,then
+verify full172-node union.No production/default/financial-account retry.
+All23continued FFI nodesPASS;first cold census parserFAIL retained because
+panic text interrupts five inline status lines. Recover census from exact
+libtest23-name failure footer+149PASS+full172-name roster and successful23-node
+continuation,without rerunning any unit/account. Preserve both original logs.
+Current[report](../docs/upgrades/q121-16/PUBLIC_EVENT_SCORE_SHARED_REPORT.md)/
+[index](../docs/upgrades/q121-16/public_event_score_shared_result.json):129unique
+Pythonpure/preflight and61domain+677engine+128execution+172FFI=1,038uniqueRust
+nodesPASS,format/architecturePASS.22newnamedRusttests;tenoldreducer/worknodes
+relocated,notcountedagainasnewcoverage. Explicitpublicmetricpolicyconsumesthe
+samecommittedFullSessionobservations;flatroundtrip999.92/twofills versuslegacy
+activitycount3,liquidationpath[1000,999.24,0,0]/fourmarks preserved. No-policy
+request/defaultmetricidentityunchanged;selectedzero-base setter/identityfixed.
+Legacycallbacknon-fullwindowrejectionpreventswrongfulfull-tapescoring,notactual
+windowedexecution. Fullpublic/FFI/cache/WFOpolicyconnection,closed-net-outcome
+winrate,publicmultiTP/P2/P3/original16.7/16.8remainOPEN.NoexternalPython/native
+finance,wheelproducer/optimizer/CI/release;Rustunitsexecutesyntheticaccounts.
+Hosttwoprotectedhashpasses/exactinactivescratchcleanupandallFAILcostsindexed.
+
 Shared key integrity follow-up under the same approved P0priority:
 [admission](../docs/upgrades/q121-16/PREPARATION_KEY_INTEGRITY_ADMISSION.md),
 baseline `bb815eb`. Retain the existing unframed scalar collision with a cold

@@ -11,10 +11,12 @@ pub mod chronology;
 pub mod execution_model;
 pub mod fill_replay;
 pub mod legacy;
+pub mod legacy_event_score;
 pub mod market;
 pub mod metrics_v2;
 pub mod orders;
 pub mod output;
+pub mod public_event_score;
 pub mod session;
 
 #[cfg(feature = "runtime-profiling")]

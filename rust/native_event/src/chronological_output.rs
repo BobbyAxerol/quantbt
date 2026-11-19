@@ -415,6 +415,7 @@ mod tests {
             request_fingerprint: [0x12; 32],
             template_fingerprint: [0x34; 32],
             policy_fingerprint: [0x56; 32],
+            public_event_score: None,
             requirements: if profile == StaticOutputProfile::Audit {
                 OutputRequirementsV1::audit_with_detail_limit(32)
             } else {

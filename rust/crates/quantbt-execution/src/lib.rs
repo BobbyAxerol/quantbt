@@ -2030,6 +2030,10 @@ fn fingerprint_metric_contract_v2(hash: &mut FingerprintWriter, contract: Metric
     hash.u8(contract.zero_variance_policy as u8);
     hash.u8(contract.short_run_policy as u8);
     hash.u8(contract.trade_count_definition as u8);
+    if contract.zero_base_return_policy != quantbt_engine::ZeroBaseReturnPolicyV1::Skip {
+        hash.bytes(b"metric-zero-base-return-policy-v1");
+        hash.u8(contract.zero_base_return_policy as u8);
+    }
 }
 
 pub(crate) fn terminal_fingerprint_v2(output: &NativeExecutionOutputV1) -> [u8; 32] {
@@ -2576,6 +2580,10 @@ pub(crate) fn hex_fingerprint(fingerprint: [u8; 32]) -> String {
     }
     output
 }
+
+#[cfg(test)]
+#[path = "metric_identity_tests.rs"]
+mod metric_identity_tests;
 
 #[cfg(test)]
 mod tests {

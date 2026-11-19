@@ -4,6 +4,10 @@
 use std::sync::Arc;
 
 use quantbt_domain::chronological_commands::ChronologicalCommandTapeV1;
+use quantbt_engine::public_event_score::{
+    PUBLIC_EVENT_SCORE_SCHEMA_V1, PublicEventScoreOutputV1, PublicEventScorePolicyV1,
+    PublicEventScorePreparationV1,
+};
 use quantbt_engine::{
     FullSession, NATIVE_EXECUTION_OUTPUT_VERSION_V1, NativeChronologicalOutputV1,
     NativeScoreOutputV1, OutputRequirementsV1, StaticOutputProfile,
@@ -26,6 +30,7 @@ pub struct NativeChronologicalRequestV2 {
     tape: ChronologicalCommandTapeV1,
     requirements: OutputRequirementsV1,
     fingerprint: [u8; 32],
+    public_score_plan: Option<NativePublicEventScorePlanV1>,
 }
 
 impl NativeChronologicalRequestV2 {
@@ -57,12 +62,13 @@ impl NativeChronologicalRequestV2 {
                 ));
             }
         }
-        let fingerprint = request_fingerprint(&template, &tape, requirements);
+        let fingerprint = request_fingerprint(&template, &tape, requirements, None);
         Ok(Self {
             template,
             tape,
             requirements,
             fingerprint,
+            public_score_plan: None,
         })
     }
 
@@ -79,6 +85,30 @@ impl NativeChronologicalRequestV2 {
     #[must_use]
     pub const fn requirements(&self) -> OutputRequirementsV1 {
         self.requirements
+    }
+
+    pub fn with_public_event_score_plan(
+        mut self,
+        plan: NativePublicEventScorePlanV1,
+    ) -> Result<Self, String> {
+        if plan.template_fingerprint != self.template.fingerprint() {
+            return Err("public event score plan belongs to another template".to_owned());
+        }
+        plan.preparation
+            .validate_source(self.template.market(), self.template.market_range())?;
+        self.fingerprint = request_fingerprint(
+            &self.template,
+            &self.tape,
+            self.requirements,
+            Some(plan.policy()),
+        );
+        self.public_score_plan = Some(plan);
+        Ok(self)
+    }
+
+    #[must_use]
+    pub fn public_event_score_plan(&self) -> Option<&NativePublicEventScorePlanV1> {
+        self.public_score_plan.as_ref()
     }
 
     #[must_use]
@@ -104,6 +134,7 @@ fn request_fingerprint(
     template: &NativeChronologicalTemplateV2,
     tape: &ChronologicalCommandTapeV1,
     requirements: OutputRequirementsV1,
+    public_score: Option<PublicEventScorePolicyV1>,
 ) -> [u8; 32] {
     let mut hash = FingerprintWriter::new();
     hash.bytes(NATIVE_CHRONOLOGICAL_REQUEST_SCHEMA_V2.as_bytes());
@@ -133,7 +164,50 @@ fn request_fingerprint(
     if let Some(limit) = requirements.detail_row_limit {
         hash.usize(limit);
     }
+    if let Some(policy) = public_score {
+        hash.bytes(PUBLIC_EVENT_SCORE_SCHEMA_V1.as_bytes());
+        hash.i64(policy.trading_days());
+        hash.f64(policy.bar_annualization());
+        hash.f64(policy.elapsed_days());
+        hash.i64(policy.first_ns());
+        hash.i64(policy.last_ns());
+        hash.usize(policy.bars());
+    }
     hash.finish()
+}
+
+/// Prepared once per immutable template/window and reused across candidates.
+#[derive(Clone)]
+pub struct NativePublicEventScorePlanV1 {
+    template_fingerprint: [u8; 32],
+    preparation: PublicEventScorePreparationV1,
+}
+
+impl NativePublicEventScorePlanV1 {
+    pub fn new(
+        template: &NativeChronologicalTemplateV2,
+        trading_days: i64,
+    ) -> Result<Self, String> {
+        let (start, end) = template.market_range();
+        Ok(Self {
+            template_fingerprint: template.fingerprint(),
+            preparation: PublicEventScorePreparationV1::new(
+                Arc::clone(template.market()),
+                start,
+                end,
+                trading_days,
+            )?,
+        })
+    }
+
+    #[must_use]
+    pub const fn template_fingerprint(&self) -> [u8; 32] {
+        self.template_fingerprint
+    }
+    #[must_use]
+    pub fn policy(&self) -> PublicEventScorePolicyV1 {
+        self.preparation.policy()
+    }
 }
 
 /// One independent mutable account. Only immutable preparation is shared.
@@ -179,10 +253,24 @@ impl NativeChronologicalRunnerV2 {
         // A failed execution can have committed earlier bars. Never retry it
         // implicitly, even if an error left the visible cursor at zero.
         self.consumed = true;
-        let output = self.owner.run_chronological_output_with_requirements_v1(
-            request.tape(),
-            request.requirements(),
-        )?;
+        let (output, public_event_score) = if let Some(plan) = &request.public_score_plan {
+            let (output, score) = self
+                .owner
+                .run_chronological_output_with_public_event_score_v1(
+                    request.tape(),
+                    request.requirements(),
+                    &plan.preparation,
+                )?;
+            (output, Some(score))
+        } else {
+            (
+                self.owner.run_chronological_output_with_requirements_v1(
+                    request.tape(),
+                    request.requirements(),
+                )?,
+                None,
+            )
+        };
         Ok(NativeChronologicalResultV2 {
             request_version: NATIVE_CHRONOLOGICAL_REQUEST_VERSION_V2,
             protocol_version: NATIVE_EXECUTION_PROTOCOL_VERSION_V1,
@@ -191,6 +279,7 @@ impl NativeChronologicalRunnerV2 {
             policy_fingerprint: self.template.policy_fingerprint(),
             requirements: request.requirements(),
             output,
+            public_event_score,
         })
     }
 }
@@ -206,6 +295,7 @@ pub struct NativeChronologicalResultV2 {
     pub policy_fingerprint: [u8; 32],
     pub requirements: OutputRequirementsV1,
     pub output: NativeChronologicalOutputV1,
+    pub public_event_score: Option<PublicEventScoreOutputV1>,
 }
 
 impl NativeChronologicalResultV2 {

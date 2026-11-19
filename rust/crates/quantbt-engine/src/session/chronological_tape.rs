@@ -174,6 +174,35 @@ impl FullSession {
         tape: &ChronologicalCommandTapeV1,
         requirements: OutputRequirementsV1,
     ) -> Result<NativeChronologicalOutputV1, String> {
+        self.run_chronological_collector_v1(tape, requirements, None)
+    }
+
+    pub fn run_chronological_output_with_public_event_score_v1(
+        &mut self,
+        tape: &ChronologicalCommandTapeV1,
+        requirements: OutputRequirementsV1,
+        preparation: &crate::public_event_score::PublicEventScorePreparationV1,
+    ) -> Result<
+        (
+            NativeChronologicalOutputV1,
+            crate::public_event_score::PublicEventScoreOutputV1,
+        ),
+        String,
+    > {
+        preparation.validate_source(&self.market, self.market_range())?;
+        let policy = preparation.policy();
+        let mut reducer = policy.fresh_reducer(self.equity, self.market.n_symbols)?;
+        let output = self.run_chronological_collector_v1(tape, requirements, Some(&mut reducer))?;
+        let public_score = policy.finish(&mut reducer)?;
+        Ok((output, public_score))
+    }
+
+    fn run_chronological_collector_v1(
+        &mut self,
+        tape: &ChronologicalCommandTapeV1,
+        requirements: OutputRequirementsV1,
+        public_score: Option<&mut crate::legacy_event_score::ReactiveOnlineScoreV1>,
+    ) -> Result<NativeChronologicalOutputV1, String> {
         requirements.validate()?;
         self.ensure_no_bar_transaction()?;
         self.ensure_execution_work_run_ready()?;
@@ -194,10 +223,11 @@ impl FullSession {
         }
         self.set_chronological_order_views(requirements.retain_detail)?;
         self.set_chronological_order_journal(requirements.retain_detail)?;
-        let (accounting, chronology) = self.run_static_output_with_requirements_v1(
+        let (accounting, chronology) = self.run_static_output_with_public_score_v1(
             tape.shape_tape(),
             Some(tape),
             requirements,
+            public_score,
         )?;
         Ok(NativeChronologicalOutputV1 {
             accounting,

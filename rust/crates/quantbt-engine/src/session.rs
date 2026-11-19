@@ -1371,7 +1371,8 @@ impl FullSession {
             contract.zero_variance_policy,
             contract.short_run_policy,
             contract.trade_count_definition,
-        )?;
+        )?
+        .with_zero_base_return_policy(contract.zero_base_return_policy);
         Ok(())
     }
 
@@ -4106,6 +4107,16 @@ impl FullSession {
         chronological: Option<&quantbt_domain::chronological_commands::ChronologicalCommandTapeV1>,
         requirements: OutputRequirementsV1,
     ) -> Result<(NativeExecutionOutputV1, Option<ChronologicalAuditV1>), String> {
+        self.run_static_output_with_public_score_v1(tape, chronological, requirements, None)
+    }
+
+    fn run_static_output_with_public_score_v1(
+        &mut self,
+        tape: &CommandTapeV5,
+        chronological: Option<&quantbt_domain::chronological_commands::ChronologicalCommandTapeV1>,
+        requirements: OutputRequirementsV1,
+        mut public_score: Option<&mut crate::legacy_event_score::ReactiveOnlineScoreV1>,
+    ) -> Result<(NativeExecutionOutputV1, Option<ChronologicalAuditV1>), String> {
         self.ensure_no_bar_transaction()?;
         self.ensure_execution_work_run_ready()?;
         requirements.validate()?;
@@ -4220,6 +4231,19 @@ impl FullSession {
                 self.terminal_capture = None;
                 self.mark_output_incomplete(error.clone());
                 return Err(error);
+            }
+            if let Some(reducer) = public_score.as_deref_mut() {
+                if let Err(error) = reducer.observe(
+                    self.timestamp_ns(bar),
+                    step.equity,
+                    &self.positions,
+                    step.initial_margin,
+                    step.maintenance_margin,
+                ) {
+                    self.terminal_capture = None;
+                    self.mark_output_incomplete(error.clone());
+                    return Err(error);
+                }
             }
             self.complete_execution_work_bar(bar);
         }

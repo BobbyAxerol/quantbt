@@ -21,6 +21,19 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Shared public-event score source,19November2026UTC:**
+[report](PUBLIC_EVENT_SCORE_SHARED_REPORT.md),[index](public_event_score_shared_result.json).
+129Pythonpure/preflightPASS;61domain+677engine+128execution+172FFI=1,038unique
+RustnodesPASS,including22newnamedcontrols;tenoldreducer/worknodes relocated,
+notadditionalnewcoverage. ExistingRustreactivescorer isshared,notduplicated;
+explicitpolicyobservesthesamecommittedaccountpass,no-policy/defaultidentities
+preserved. Zero-base setter/fingerprintdefects fixed;legacycallbacknon-full
+windowrejectsbeforeaccountinstead ofscoringfulltape,notwindowimplementation.
+FFI149PASSreused+23environmentblockednodescontinued;compile/coldharness/census
+FAILsretained,no financialretry/rebuild. NoexternalPython/nativefinancialcalls,
+wheelproduceroroptimizer;Rustunitsexecutesynthetictransitions. Actualpublic/
+FFIpolicy/WFO/closedtradewinrate/fullP0/P1--3/16.7/16.8remainOPEN,noCI/release.
+
 **Shared preparation key integrity,19November2026UTC:**
 [report](PREPARATION_KEY_INTEGRITY_REPORT.md),[index](preparation_key_integrity_result.json).
 Old-source cold reproducer confirmed a wrong cached account template. Shared

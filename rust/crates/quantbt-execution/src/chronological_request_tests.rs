@@ -360,7 +360,7 @@ fn request_fingerprint_covers_commands_retention_and_separate_template_policy_id
     ] {
         assert_ne!(
             base.fingerprint(),
-            request_fingerprint(&prepared, &commands, requirements)
+            request_fingerprint(&prepared, &commands, requirements, None)
         );
     }
     let mut changed = place(1, Side::Buy, 1.0);
@@ -694,3 +694,6 @@ fn parent_child_cannot_reuse_a_high_before_parent_fill() {
     close(result.score().final_equity, 1020.9156);
     assert_eq!(result.score().final_positions, vec![0.0]);
 }
+
+#[path = "chronological_public_score_tests.rs"]
+mod public_score_contract;
