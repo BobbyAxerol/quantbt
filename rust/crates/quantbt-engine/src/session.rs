@@ -22,7 +22,13 @@ use chronological_tape::{CommandExpiryV1, CommandExpiryValueV1};
 mod chronology_preparation_tests;
 #[cfg(test)]
 mod chronology_tests;
+mod executed_outcomes;
 mod execution_work;
+pub use executed_outcomes::{
+    EVENT_OUTCOME_ROW_LIMIT_V1, EventOutcomeFactV1, EventOutcomeSnapshotV1,
+};
+#[cfg(test)]
+mod executed_outcomes_tests;
 mod interactive_work;
 pub use interactive_work::{INTERACTIVE_WORK_SCHEMA_V1, InteractiveWorkSnapshotV1};
 #[cfg(test)]
@@ -1074,6 +1080,7 @@ pub struct FullSession {
     runtime: runtime::SessionRuntimeV1,
     causal_clock: Option<causal_clock::CausalClock>,
     chronology: Option<chronology::ChronologyStateV1>,
+    executed_outcomes: Option<executed_outcomes::EventOutcomeJournalV1>,
     pub compaction_count: u64,
     pub terminal_orders_removed: u64,
 }
@@ -1189,6 +1196,7 @@ impl FullSession {
             runtime: runtime::SessionRuntimeV1::default(),
             causal_clock: None,
             chronology: None,
+            executed_outcomes: None,
             compaction_count: 0,
             terminal_orders_removed: 0,
         })
@@ -1209,6 +1217,7 @@ impl FullSession {
     }
 
     pub fn reset(&mut self) {
+        self.reset_executed_outcomes();
         self.execution_work = None;
         self.interactive_work = None;
         self.execution_work_step_active = false;
@@ -1940,6 +1949,7 @@ impl FullSession {
     }
 
     fn liquidate(&mut self, bar: usize, reason: i64) {
+        self.observe_non_fill_liquidation(bar);
         self.liquidated = true;
         self.liquidation_bar = bar as i64;
         self.liquidation_reason = reason;
@@ -3703,6 +3713,16 @@ impl FullSession {
                 exec_price,
             )?;
             self.record_execution_work_fills(1);
+            self.observe_executed_fill(
+                bar,
+                symbol,
+                i64::from(order.side),
+                qty,
+                exec_price,
+                fee,
+                current,
+                new_position,
+            );
             fee_total += fee;
             turnover += notional;
             self.record_chronological_order(

@@ -1122,6 +1122,23 @@ The route is not selected by `backend="auto"`, and it makes no claim for L2,
 queue priority, partial-fill matching, grid/DCA state machines, multi-symbol
 cross-margin, portfolio, package, or options execution.
 
+### Chronological Native Event Net Outcomes Candidate
+
+The unpublished0.4.4 source adds capability
+`native_event_executed_outcomes_v1` for full Rust chronological V4 memory-audit
+results. Actual native fill/cost-basis/funding facts feed the shared net
+position-episode reporting reducer; bars or partial TP fills are not trades.
+Scale-in, partial reductions, reversal fee allocation and open residuals remain
+explicit. Producer/template, full calendar, public fill/path and liquidation
+witness identities must reconcile before a source is admitted.
+
+This is currently [source/unit qualification](upgrades/q121-16/EVENT_OUTCOMES_SOURCE_REPORT.md),
+not exact-wheel/installed-endpoint acceptance. Old wheels and unsupported or
+truncated authority remain unavailable. Non-fill liquidation is reconciled as
+account economics, not an invented executed closing trade, and makes the whole
+automatic closed-trade report unavailable. Score/compact/default economics,
+legacy metric keys and ABI remain unchanged; no performance claim is made.
+
 ### Opt-In Multi-TP On The Existing Intrabar Route
 
 The unpublished0.4.4 candidate adds `native_intrabar_multi_tp_v1`/schema1.

@@ -2180,6 +2180,8 @@ class RustReactiveSessionAdapter:
         chronology=None,
         start_bar: int = 0,
         end_bar: Optional[int] = None,
+        capture_executed_outcomes: bool = False,
+        executed_outcome_currency: Optional[str] = None,
     ) -> None:
         self.window = ReactiveWindowV1.resolve(len(idx), start_bar=start_bar, end_bar=end_bar)
         self._module = _require_r1_extension()
@@ -2386,6 +2388,10 @@ class RustReactiveSessionAdapter:
                 )
                 self._core.set_chronological_order_views(True)
                 self._core.set_chronological_order_journal(True)
+                if capture_executed_outcomes:
+                    from .native_event_outcomes import initialize_capture
+                    initialize_capture(self, requested=True, capabilities=extension_status.capabilities,
+                        currency=executed_outcome_currency)
             elif not hasattr(self._core, "set_event_contract"):
                 if self.event_contract.contract_code != 2:
                     raise NativeEventRustBackendError(

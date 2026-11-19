@@ -50887,6 +50887,33 @@ fixedbeforefinance. Hosttwohashpass/exactinactivecleanup required inindex.
 Notvenuebook/partial/attached/recorded+algorithm/fullP2/P3/performance/16.7/16.8
 qualification;alloriginalremaining obligationsstayrequired,noCI/release.
 
+**EXM04/05 Native Event Outcome Authority Admission /2026-11-19UTC:**
+Current source/unit[result](../docs/upgrades/q121-16/EVENT_OUTCOMES_SOURCE_REPORT.md)/
+[index](../docs/upgrades/q121-16/event_outcomes_source_result.json):326Python/
+697engine/211FFI currentdistinctnodes,architecture/formatPASS. Optionalactual
+nativefacts/sharednetepisodes;producer/calendar/liquidationbindingcorrected.
+Twofixture/harnessFAILs retained,0Pythonfinancialaccounts/optimizer/producerwheel.
+Hosttwohashcustody/inactivescratchcleanup required;currentexactwheel/public/
+installedfinancialcontrols andallfullP0--P3/16.7/16.8stillOPEN,noCI/release.
+Independent review successor before first FFI compile retains286pure/697engine
+earlierPASS and exactpreimages. Fix nativeproducer/fullcalendarbinding and
+liquidationprice/writeoffwitness checks; caller metadata alone is not authority.
+Current-source/FFI qualification required; same21:11:40UTChardstop/budgets,
+0Pythonfinancialaccounts/producerwheels. Priorproof countsnotaddedtoreruns.
+[contract](../docs/upgrades/q121-16/EVENT_OUTCOMES_CONTRACT.md)/
+[admission](../docs/upgrades/q121-16/EVENT_OUTCOMES_ADMISSION.md),baselinee6dedf9.
+ExistingFullSession actual-fill/funding/termination hooks feed optional native
+average-cost facts through existingpositionhelper,not a secondaccount/Python
+price matcher. Detachedtypedsource feeds sharednetepisode/officialreport;
+non-fillliquidation reconciles separatelyand makesclosedtradereport unavailable,
+neverfakefills orbiasedclosedsubset. Score/legacydefaults preserved, audit-only
+capability/version/immutablebuffers/rollback/reset/sourceidentity required.
+Source/negative/architecture/offlineRust unitsbefore exactwheel/admittedfinance;
+nooptimizer/oldaccount replay/network/CI/release.18:11:40--21:11:40UTC,600source+
+1800Rustcommands,oneworker/thread,RSS512MiBsource/2GiBnative,scratch3GiB/
+retained192+8MiB,reserve5GiB+3272MiBforecast;allpreimages/FAIL/costs/hostcustody/
+inactivecleanup required. FullP0--P3/performance/16.7/16.8stillOPEN,not waived.
+
 **P0 Source Start / 2026-11-18 UTC:**
 [admission](../docs/upgrades/q121-16/EVENT_CHRONOLOGY_P0_SOURCE_ADMISSION.md),
 baseline0a7c3b0. Establish declared opening valuation/IM/MM and first-passage

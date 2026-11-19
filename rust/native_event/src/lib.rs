@@ -12,6 +12,7 @@ mod carry_request;
 mod chronological_output;
 mod chronological_public_score;
 mod chronological_request;
+mod event_outcomes;
 mod execution_runner_work;
 mod execution_work_capture;
 mod feedback_financial;
@@ -104,6 +105,7 @@ fn capabilities(py: Python<'_>) -> PyResult<Bound<'_, PyDict>> {
     values.set_item("native_event_chronological_step_v1", true)?;
     values.set_item("native_event_chronological_order_views_v1", true)?;
     values.set_item("native_event_chronological_order_journal_v1", true)?;
+    values.set_item("native_event_executed_outcomes_v1", true)?;
     values.set_item("native_event_chronological_batch_v1", true)?;
     values.set_item("native_event_chronological_request_v2", true)?;
     values.set_item("native_event_public_scalar_score_v1", true)?;
@@ -8056,6 +8058,22 @@ impl FullReactiveSessionCore {
 
     fn chronological_order_journal_v1(&self, py: Python<'_>) -> PyResult<Py<PyDict>> {
         session_chronology::order_journal(self, py)
+    }
+
+    fn set_executed_outcome_capture_v1(&mut self, limit: usize) -> PyResult<()> {
+        self.inner
+            .set_executed_outcome_capture(limit)
+            .map_err(pyo3::exceptions::PyValueError::new_err)
+    }
+
+    fn executed_outcome_snapshot_v1(&self, py: Python<'_>) -> PyResult<Option<Py<PyDict>>> {
+        event_outcomes::snapshot(self, py)
+    }
+
+    fn executed_outcome_scope_identity_v1(&self) -> PyResult<String> {
+        event_outcomes::binding(self)
+            .map(|value| value.0)
+            .map_err(pyo3::exceptions::PyValueError::new_err)
     }
 
     fn advance_chronological_v1(

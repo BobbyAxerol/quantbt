@@ -1,5 +1,6 @@
 """Shared flat-to-flat attribution from authoritative executed account deltas."""
 from dataclasses import dataclass
+from collections.abc import Mapping
 import math
 
 from ..metrics.reporting.ledger_inputs import RecordedOutcome
@@ -86,7 +87,12 @@ class PositionEpisodesV1:
     def finish(self, *, final_sequence, terminal_unrealized=None):
         records = list(self.records)
         for col, episode in self.active.items():
-            unrealized = terminal_unrealized if len(self.active) == 1 else None
+            if isinstance(terminal_unrealized, Mapping):
+                if episode.symbol not in terminal_unrealized:
+                    raise OutcomeInvalid("per-symbol terminal unrealized observation required")
+                unrealized = terminal_unrealized[episode.symbol]
+            else:
+                unrealized = terminal_unrealized if len(self.active) == 1 else None
             records.append(episode.record(self.source, sequence=final_sequence+col,
                 bar=self.source.bar_count-1, open_unrealized=unrealized))
         return tuple(records)

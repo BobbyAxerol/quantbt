@@ -15,6 +15,7 @@ pub(super) struct MutableBarCheckpoint {
     // Historical parent facts use their own per-bar undo journal, not this clone.
     causal_clock: Option<super::causal_clock::CausalClock>,
     chronology: Option<super::chronology::ChronologyStateV1>,
+    executed_outcomes: Option<super::executed_outcomes::EventOutcomeCheckpointV1>,
     positions: Vec<f64>,
     equity: f64,
     liquidated: bool,
@@ -45,6 +46,7 @@ impl MutableBarCheckpoint {
         Self {
             causal_clock: session.causal_clock.clone(),
             chronology: session.chronology.clone(),
+            executed_outcomes: session.outcome_checkpoint(),
             positions: session.positions.clone(),
             equity: session.equity,
             liquidated: session.liquidated,
@@ -74,6 +76,7 @@ impl MutableBarCheckpoint {
     pub(super) fn restore(&self, session: &mut FullSession) {
         session.causal_clock.clone_from(&self.causal_clock);
         session.chronology.clone_from(&self.chronology);
+        session.restore_outcome_checkpoint(self.executed_outcomes.as_ref());
         session.positions.clone_from(&self.positions);
         session.equity = self.equity;
         session.liquidated = self.liquidated;

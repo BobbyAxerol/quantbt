@@ -2921,7 +2921,10 @@ class NativeEventBackend:
         """
         if self.config.chronology is not None:
             kwargs.setdefault("chronology", self.config.chronology)
+        capture_outcomes = kwargs.pop("capture_executed_outcomes", False)
         if backend_selection.resolved == "rust":
+            kwargs["capture_executed_outcomes"] = capture_outcomes
+            kwargs["executed_outcome_currency"] = self.config.account.base_currency
             key = self._reactive_market_cache_key(kwargs)
             cached_core = self._rust_prepared_market_cores.get(key)
             kwargs["prepared_market_core"] = cached_core
@@ -4370,6 +4373,8 @@ class NativeEventBackend:
             event_contract=clock,
             retain_terminal_orders=level != "score",
             score_requirements=score_requirements,
+            capture_executed_outcomes=(level == "audit" and
+                (self.config.audit_sink if audit_sink is None else _normalize_native_event_audit_sink(audit_sink)) == "memory"),
             **({"start_bar": score_start_bar, "end_bar": score_end_bar} if not callback_window.is_full else {}),
         )
         execution_counters = getattr(session, "execution_counters", None)
@@ -5835,6 +5840,9 @@ class NativeEventBackend:
             from .native_event_chronological_public import project_result
             try:
                 project_result(result, session=session, commands=primary_commands, report_level=report_level)
+                if report_level == "audit" and metadata["audit_sink"] == "memory":
+                    from .native_event_outcomes import attach_outcome_source
+                    attach_outcome_source(result, session=session)
             except BaseException as error:
                 error.quantbt_partial_owner = session
                 raise

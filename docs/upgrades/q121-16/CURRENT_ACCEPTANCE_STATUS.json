@@ -4,6 +4,26 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "native_event_executed_outcomes_source": {
+      "as_of": "2026-11-19",
+      "report": "docs/upgrades/q121-16/EVENT_OUTCOMES_SOURCE_REPORT.md",
+      "index": "docs/upgrades/q121-16/event_outcomes_source_result.json",
+      "status": "SOURCE_AND_NATIVE_UNITS_PASS_PUBLIC_AND_ARTIFACT_QUALIFICATION_OPEN",
+      "current_pure_nodes": 326,
+      "current_engine_nodes": 697,
+      "current_ffi_nodes": 211,
+      "python_financial_accounts": 0,
+      "native_wheel_producers": 0,
+      "optimizer_proposals": 0,
+      "source_fixture_failures_retained": 2,
+      "native_producer_and_full_calendar_bound": true,
+      "liquidation_reference_witness_checked": true,
+      "bar_returns_used_as_trade_pnl": false,
+      "actual_public_financial_qualification": false,
+      "whole_p0_p3_complete": false,
+      "final_installed_pair_qualified": false,
+      "ci_release": false
+    },
     "venue_modeled_financial_controls": {
       "as_of": "2026-11-19",
       "report": "docs/upgrades/q121-16/VENUE_PROFILE_NATIVE_REPORT.md",

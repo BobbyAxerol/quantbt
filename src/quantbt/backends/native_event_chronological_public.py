@@ -90,6 +90,7 @@ def run_static(backend, *, chronology, compiled, commands, level, plan, selectio
         slippage=backend.config.execution.slippage_rate, use_funding=backend.config.use_funding,
         event_contract=backend.config.execution_contract if backend.config.chronology is not None else 4,
         chronology=chronology, retain_terminal_orders=plan.keep_command_terminal_state,
+        capture_executed_outcomes=(level == "audit" and audit_sink == "memory"),
         score_requirements=requirements)
     try:
         advance_static(backend, owner=owner, selection=selection, compiled=compiled, ordered=ordered, idx=idx)

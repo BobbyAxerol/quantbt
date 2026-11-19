@@ -1321,10 +1321,13 @@ impl FullSession {
                 self.chronological_expire(bar, self.timestamp_ns(bar), &mut sink, &mut totals.3)?;
                 if self.use_funding && self.has_funding_event(bar) {
                     for symbol in 0..self.market.n_symbols {
-                        funding += self.positions[symbol]
+                        let position = self.positions[symbol];
+                        let cost = position
                             * self.valuation_price(bar, symbol)
                             * self.contract_sizes[symbol]
                             * self.funding(bar, symbol);
+                        funding += cost;
+                        self.observe_executed_funding(bar, symbol, position, cost);
                     }
                     if !funding.is_finite() || !(self.equity - funding).is_finite() {
                         return Err("chronological funding arithmetic overflow".to_owned());

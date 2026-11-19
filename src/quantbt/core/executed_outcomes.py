@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
+    from .event_outcome_source import EventOutcomeSourceV1
     from .intrabar_outcome_source import IntrabarOutcomeSourceV1
 
 from ..metrics.report_contracts import ReportingContractV1, ReportingCoverageV1
@@ -19,7 +20,7 @@ from .outcome_source import (
 class ProducedOutcomesV1:
     ledger: LedgerObservations
     contract: ReportingContractV1
-    source: ExecutedOutcomeSourceV1 | IntrabarOutcomeSourceV1
+    source: ExecutedOutcomeSourceV1 | IntrabarOutcomeSourceV1 | EventOutcomeSourceV1
     reconciliation: tuple = ()
 
 
@@ -27,8 +28,13 @@ def produce_completed_outcomes(result):
     metadata = getattr(result, "metadata", {}) or {}
     source = metadata.get("executed_outcome_source_v1")
     if source is None:
-        raise OutcomeUnavailable("complete admitted executed-outcome source is not retained")
+        raise OutcomeUnavailable(metadata.get("executed_outcome_unavailable_reason",
+            "complete admitted executed-outcome source is not retained"))
     if type(source) is not ExecutedOutcomeSourceV1:
+        from .event_outcome_source import EventOutcomeSourceV1
+        if type(source) is EventOutcomeSourceV1:
+            from .event_outcomes import produce_event_outcomes
+            return produce_event_outcomes(result, source)
         from .intrabar_outcome_source import IntrabarOutcomeSourceV1
         if type(source) is IntrabarOutcomeSourceV1:
             from .intrabar_outcomes import produce_intrabar_outcomes
