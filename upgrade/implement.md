@@ -50437,6 +50437,38 @@ Gitbaseline+preservedownerhunk,not originalstatmetadata. Host custody/cleanup
 and all costs indexed. Publicnative/FFI/whole-output/Numba/WFO and all remaining
 P0/P1--3/16.7/16.8remain OPEN,noCI/release or speedup claim.
 
+**P0 Chronology FFI Start / 2026-11-18 UTC:**
+[admission](../docs/upgrades/q121-16/EVENT_CHRONOLOGY_FFI_ADMISSION.md),baseline
+352cde3. Preserve exactV4hash andV2/V3;generate separate shared clock bundle,
+extend existingFullReactiveSessionCore with explicitprofile/handshake and
+detached typed step transport. Exact offsets join trigger/funding/liquidation
+to phase/nativelegacy events;semantic versuslegacy counters remain distinct.
+Puredecoder/negativeownership,offlineRust+FFIunits,one default wheel and exact
+nativeboundary controls follow source gates. <=20fresh directFFIaccounts,
+fullcapturebeforeassertion;no old optimizer/account replay. Fresh3h from23:54:34,
+600source/1800buildqualification/600controls commandseconds,oneworker/thread,
+RSS512MiBsource/2GiBnative,retained128MiB+16MiBpublication,scratch4GiB,
+reserve5GiB+4240MiBforecast;host custody/cleanup beforecommit. Publicfacade/
+staticbatch/compiledNumba/WFOandfullP0/P1--3/16.7/16.8remain required,not waived.
+
+**P0 Chronology Native Boundary Result / 2026-11-19 UTC:**
+[report](../docs/upgrades/q121-16/EVENT_CHRONOLOGY_FFI_REPORT.md),
+[index](../docs/upgrades/q121-16/event_chronology_ffi_result.json).
+117Python source tests and834Rust units(589engine/67execution/35domain/143FFI)
+PASS;one default offline wheel/RECORD/origin/descriptor qualified.20directFFI
+accounts/60committed steps,60complete input+60output packets and cold readback
+PASS,no financial retry/optimizer. Opening exit998.48/618.632/618.328correct;
+genuine opening insolvency/under-MM still liquidates;parent suffix,funding
+before close fill,expiry,exactlargeIDs,score/audit and detachedreset witnesses
+PASS. Shared separate registry preserves exactV4hash and V2/V3;typed offsets
+keep legacy/semantic counts distinct. Pre-seal review closed IRguard bypass,
+post-commit result loss and overwritten trace storage,with boundary-cancel unit.
+Initialpreimage/purefixture/retentionimportFAILs,costs and artifacts retained.
+367.68guardedseconds/peak1,318,391,808B;not a performance claim. Host cleanup/
+protected readbacks indexed;sourcecore+nativewheel only,not installedpair.
+PublicRustfacade/staticbatch/wholeoutput/compiledNumba/WFO and all remaining
+P0/P1--3/EXM04--05/16.7/16.8remain OPEN,noCI/release/defaultpromotion.
+
 **Current Rust event unit result / 2026-11-18 UTC:**
 [report](../docs/upgrades/q121-16/EVENT_PARENT_RUST_UNIT_REPORT.md),
 [index](../docs/upgrades/q121-16/event_parent_rust_unit_result.json). Offline

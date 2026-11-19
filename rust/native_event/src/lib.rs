@@ -32,6 +32,7 @@ mod reactive_numeric;
 mod reactive_score;
 mod risk_output;
 mod risk_request;
+mod session_chronology;
 mod session_physical_work;
 mod session_runtime;
 mod signal_wfo_work;
@@ -93,6 +94,7 @@ fn capabilities(py: Python<'_>) -> PyResult<Bound<'_, PyDict>> {
         values.set_item(*capability, true)?;
     }
     values.set_item("native_wfo_signal_actual_work_v1", true)?;
+    values.set_item("native_event_chronological_step_v1", true)?;
     Ok(values)
 }
 
@@ -2077,6 +2079,7 @@ struct SparseTapeOutput {
 }
 
 #[pyclass(frozen, skip_from_py_object)]
+#[derive(Clone)]
 struct FullStepResultCore {
     #[pyo3(get)]
     equity: f64,
@@ -7748,6 +7751,12 @@ struct FullReactiveSessionCore {
     order_delta_cursor: u64,
     position_delta_cursor: u64,
     last_positions: Vec<f64>,
+    chronology_buffers: full::StepBuffers,
+    chronology_work_buffers: full::StepBuffers,
+    chronology_last_records: Vec<quantbt_engine::session::chronology::ChronologyRecordV1>,
+    chronology_last_base: Option<FullStepResultCore>,
+    chronology_semantic_cursor: u64,
+    chronology_last_step: Option<session_chronology::SnapshotIdentity>,
 }
 
 impl FullReactiveSessionCore {
@@ -7765,7 +7774,52 @@ impl FullReactiveSessionCore {
             order_delta_cursor: 0,
             position_delta_cursor: 0,
             last_positions,
+            chronology_buffers: full::StepBuffers::default(),
+            chronology_work_buffers: full::StepBuffers::default(),
+            chronology_last_records: Vec::new(),
+            chronology_last_base: None,
+            chronology_semantic_cursor: 0,
+            chronology_last_step: None,
         }
+    }
+
+    fn project_completed_step(
+        &mut self,
+        result: full::FullStepResult,
+        mask: u8,
+    ) -> FullStepResultCore {
+        let changed_positions = self
+            .inner
+            .positions
+            .iter()
+            .zip(self.last_positions.iter())
+            .filter(|(current, previous)| (*current - *previous).abs() > 1e-15)
+            .count() as u64;
+        self.last_positions.clone_from(&self.inner.positions);
+        self.total_fee += result.fee;
+        self.total_turnover += result.turnover;
+        self.total_funding += result.funding;
+        self.total_rejected += result.rejected_count;
+        self.total_canceled += result.canceled_count;
+        let projected = FullStepResultCore::from_result(
+            result,
+            mask,
+            self.total_fee,
+            self.total_turnover,
+            self.total_funding,
+            self.total_rejected,
+            self.total_canceled,
+            self.fill_cursor,
+            self.event_cursor,
+            self.order_delta_cursor,
+            self.position_delta_cursor,
+            changed_positions,
+        );
+        self.fill_cursor = projected.fill_end;
+        self.event_cursor = projected.event_end;
+        self.order_delta_cursor = projected.order_delta_end;
+        self.position_delta_cursor = projected.position_delta_end;
+        projected
     }
 }
 
@@ -7854,6 +7908,37 @@ impl FullReactiveSessionCore {
         self.inner.event_contract_code
     }
 
+    fn set_chronological_ohlc(
+        &mut self,
+        opening_ns: PyReadonlyArray1<'_, i64>,
+        path: &str,
+        minimum_notionals: PyReadonlyArray1<'_, f64>,
+        bundle_fingerprint: &str,
+    ) -> PyResult<()> {
+        session_chronology::configure(
+            self,
+            opening_ns,
+            path,
+            minimum_notionals,
+            bundle_fingerprint,
+        )
+    }
+
+    fn step_chronological_v1(
+        &mut self,
+        py: Python<'_>,
+        bar: usize,
+        codes: PyReadonlyArray2<'_, i64>,
+        values: PyReadonlyArray2<'_, f64>,
+        expiry: PyReadonlyArray1<'_, i64>,
+    ) -> PyResult<Py<PyDict>> {
+        session_chronology::step(self, py, bar, codes, values, expiry)
+    }
+
+    fn chronological_snapshot_v1(&mut self, py: Python<'_>) -> PyResult<Py<PyDict>> {
+        session_chronology::snapshot(self, py)
+    }
+
     fn step(
         &mut self,
         py: Python<'_>,
@@ -7862,6 +7947,7 @@ impl FullReactiveSessionCore {
         command_values: PyReadonlyArray2<'_, f64>,
         command_expiry: PyReadonlyArray1<'_, i64>,
     ) -> PyResult<Py<PyDict>> {
+        session_chronology::require_legacy_route(&self.inner)?;
         let codes_shape = command_codes.shape();
         let values_shape = command_values.shape();
         if codes_shape.len() != 2 || codes_shape[1] != full::CODE_WIDTH {
@@ -7907,6 +7993,7 @@ impl FullReactiveSessionCore {
         command_values: PyReadonlyArray2<'_, f64>,
         command_expiry: PyReadonlyArray1<'_, i64>,
     ) -> PyResult<Py<FullStepResultCore>> {
+        session_chronology::require_legacy_route(&self.inner)?;
         let codes_shape = command_codes.shape();
         let values_shape = command_values.shape();
         if codes_shape.len() != 2 || codes_shape[1] != full::CODE_WIDTH {
@@ -7939,37 +8026,7 @@ impl FullReactiveSessionCore {
                 mask,
             )
             .map_err(|message| session_runtime::step_error(py, &self.inner, message))?;
-        let changed_positions = self
-            .inner
-            .positions
-            .iter()
-            .zip(self.last_positions.iter())
-            .filter(|(current, previous)| (*current - *previous).abs() > 1e-15)
-            .count() as u64;
-        self.last_positions.clone_from(&self.inner.positions);
-        self.total_fee += result.fee;
-        self.total_turnover += result.turnover;
-        self.total_funding += result.funding;
-        self.total_rejected += result.rejected_count;
-        self.total_canceled += result.canceled_count;
-        let projected = FullStepResultCore::from_result(
-            result,
-            mask,
-            self.total_fee,
-            self.total_turnover,
-            self.total_funding,
-            self.total_rejected,
-            self.total_canceled,
-            self.fill_cursor,
-            self.event_cursor,
-            self.order_delta_cursor,
-            self.position_delta_cursor,
-            changed_positions,
-        );
-        self.fill_cursor = projected.fill_end;
-        self.event_cursor = projected.event_end;
-        self.order_delta_cursor = projected.order_delta_end;
-        self.position_delta_cursor = projected.position_delta_end;
+        let projected = self.project_completed_step(result, mask);
         Py::new(py, projected)
     }
 
@@ -7987,8 +8044,9 @@ impl FullReactiveSessionCore {
     }
 
     /// Return terminal active orders without advancing the market clock.
-    fn terminal_active_orders(&self) -> Vec<Vec<f64>> {
-        self.inner.terminal_active_order_rows()
+    fn terminal_active_orders(&self) -> PyResult<Vec<Vec<f64>>> {
+        session_chronology::require_legacy_route(&self.inner)?;
+        Ok(self.inner.terminal_active_order_rows())
     }
 
     fn reset(&mut self) {
@@ -8003,6 +8061,12 @@ impl FullReactiveSessionCore {
         self.order_delta_cursor = 0;
         self.position_delta_cursor = 0;
         self.last_positions.fill(0.0);
+        self.chronology_buffers.clear();
+        self.chronology_last_base = None;
+        self.chronology_work_buffers.clear();
+        self.chronology_last_records.clear();
+        self.chronology_semantic_cursor = 0;
+        self.chronology_last_step = None;
     }
 
     fn order_arena_counters(&self) -> (usize, usize, u64, u64) {
@@ -8016,6 +8080,10 @@ impl FullReactiveSessionCore {
 
     fn release_step_buffer_capacity(&mut self, max_capacity: usize) {
         self.inner.release_resettable_scratch_capacity(max_capacity);
+        self.chronology_buffers
+            .release_excess_capacity(max_capacity);
+        self.chronology_work_buffers
+            .release_excess_capacity(max_capacity);
     }
 
     fn step_buffer_capacities(&self) -> (usize, usize, usize) {
@@ -8128,6 +8196,7 @@ impl FullReactiveSessionCore {
         command_values: PyReadonlyArray2<'_, f64>,
         command_expiry: PyReadonlyArray1<'_, i64>,
     ) -> PyResult<Py<PyDict>> {
+        session_chronology::require_legacy_route(&self.inner)?;
         let ptr = command_ptr.as_slice()?;
         let codes = command_codes.as_slice()?;
         let code_shape = command_codes.shape();
@@ -8178,6 +8247,7 @@ impl FullReactiveSessionCore {
         command_values: PyReadonlyArray2<'_, f64>,
         command_expiry: PyReadonlyArray1<'_, i64>,
     ) -> PyResult<Py<PyDict>> {
+        session_chronology::require_legacy_route(&self.inner)?;
         let ptr = command_ptr.as_slice()?;
         let codes = command_codes.as_slice()?;
         let code_shape = command_codes.shape();
@@ -8232,6 +8302,7 @@ impl FullReactiveSessionCore {
         command_values: PyReadonlyArray2<'_, f64>,
         command_expiry: PyReadonlyArray1<'_, i64>,
     ) -> PyResult<Py<PyDict>> {
+        session_chronology::require_legacy_route(&self.inner)?;
         let ptr = command_ptr.as_slice()?;
         let codes = command_codes.as_slice()?;
         let code_shape = command_codes.shape();
@@ -8303,6 +8374,7 @@ impl FullReactiveSessionCore {
         signal: PyReadonlyArray1<'_, f64>,
         parameters: Option<PyReadonlyArray1<'_, f64>>,
     ) -> PyResult<Py<PyDict>> {
+        session_chronology::require_legacy_route(&self.inner)?;
         let signal = signal.as_slice()?.to_vec();
         let parameters = match parameters {
             Some(values) => Some(values.as_slice()?.to_vec()),
@@ -8342,6 +8414,7 @@ impl FullReactiveSessionCore {
         signal: PyReadonlyArray1<'_, f64>,
         parameters: Option<PyReadonlyArray1<'_, f64>>,
     ) -> PyResult<Py<PyDict>> {
+        session_chronology::require_legacy_route(&self.inner)?;
         let signal = signal.as_slice()?.to_vec();
         let parameters = match parameters {
             Some(values) => Some(values.as_slice()?.to_vec()),
@@ -8381,6 +8454,7 @@ impl FullReactiveSessionCore {
         signal: PyReadonlyArray1<'_, f64>,
         parameters: Option<PyReadonlyArray1<'_, f64>>,
     ) -> PyResult<Py<PyDict>> {
+        session_chronology::require_legacy_route(&self.inner)?;
         let signal = signal.as_slice()?.to_vec();
         let parameters = match parameters {
             Some(values) => Some(values.as_slice()?.to_vec()),
@@ -10026,6 +10100,10 @@ fn _quantbt_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(capabilities, module)?)?;
     module.add_function(wrap_pyfunction!(semantic_descriptor, module)?)?;
     module.add_function(wrap_pyfunction!(product_descriptor, module)?)?;
+    module.add_function(wrap_pyfunction!(
+        session_chronology::event_chronology_descriptor_v1,
+        module
+    )?)?;
     module.add_function(wrap_pyfunction!(run_fill_replay_v2_native, module)?)?;
     module.add_function(wrap_pyfunction!(
         financial_replay::run_financial_account_v1,

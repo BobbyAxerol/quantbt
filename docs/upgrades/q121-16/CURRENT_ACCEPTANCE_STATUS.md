@@ -1,6 +1,6 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
-18 November 2026, UTC. **PARTIAL_ACCEPTANCE / 16.5_SCOPED_COMPLETE / 16.6_SCOPED_COMPLETE / 16.7_AND_16.8_OPEN**.
+19 November 2026, UTC. **PARTIAL_ACCEPTANCE / 16.5_SCOPED_COMPLETE / 16.6_SCOPED_COMPLETE / 16.7_AND_16.8_OPEN**.
 This is the current-status reconciliation under existing Q121-16.5--16.8 and
 N01--N05, not a new phase, execution grant or replacement receipt. The unified
 [plan](../../../upgrade/implement.md#q121-night-package) remains authoritative.
@@ -20,6 +20,17 @@ soak/resources, then16.8final-source/artifact/installed/coverage/docs/handoff.
 No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
+
+**P0 native boundary,19November2026UTC:**
+[report](EVENT_CHRONOLOGY_FFI_REPORT.md),[index](event_chronology_ffi_result.json).
+117Python source tests/834Rust units and20directFFI accounts PASS on one newly
+built default wheel;60committed steps with complete input/output,cold accounting,
+exactinteger IDs,funding/expiry,parent suffix andscore/audit/reset witnesses.
+IRguard bypass andpost-commit cancellation-output loss corrected. V4bundle and
+legacydefaults stay frozen;allFAILs preserved,no financialretry/optimizer.
+This supersedes the earlier FFI-NOT-RUN state below only for rawtypedstep;
+publicRustfacade/staticbatch/compiledNumba/wholeoutput/WFO/installedpair and
+fullP0/P1--3/16.7/16.8remain OPEN. Host custody/cleanup in the index,noCI/release.
 
 **Owner-approved execution priority,18November2026UTC:**
 P0--P3implementation is now approved,with P0chronology/risk first. The original

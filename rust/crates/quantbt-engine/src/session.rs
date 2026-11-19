@@ -2596,6 +2596,36 @@ impl FullSession {
         materialize_rows: bool,
         buffers: &mut StepBuffers,
     ) -> Result<FullStepResult, String> {
+        self.step_with_buffers_retaining_commit(
+            bar,
+            codes,
+            values,
+            expiry,
+            command_count,
+            output_mask,
+            materialize_rows,
+            buffers,
+        )
+        .and_then(|(step, boundary_error)| match boundary_error {
+            Some(message) => Err(message),
+            None => Ok(step),
+        })
+    }
+
+    /// Output owners must retain a committed step even when cancellation arrives
+    /// at its closing boundary. The legacy wrapper still returns that error.
+    #[allow(clippy::too_many_arguments)]
+    pub fn step_with_buffers_retaining_commit(
+        &mut self,
+        bar: usize,
+        codes: &[i64],
+        values: &[f64],
+        expiry: &[i64],
+        command_count: usize,
+        output_mask: u8,
+        materialize_rows: bool,
+        buffers: &mut StepBuffers,
+    ) -> Result<(FullStepResult, Option<String>), String> {
         self.ensure_execution_work_step_allowed()?;
         self.runtime
             .ensure_ready()
@@ -2639,10 +2669,12 @@ impl FullSession {
                     self.runtime.commit(bar);
                 }
                 self.complete_interactive_work(bar, true);
-                self.runtime
+                let boundary_error = self
+                    .runtime
                     .ensure_ready()
-                    .map_err(|error| error.to_string())?;
-                Ok(step)
+                    .err()
+                    .map(|error| error.to_string());
+                Ok((step, boundary_error))
             }
             Ok(Err(message)) => {
                 self.complete_interactive_work(bar, false);
@@ -3294,7 +3326,7 @@ impl FullSession {
             }
             let decision = self.fill_decision(&order, bar);
             if self.chronology.is_some() && decision.triggered && !order.trigger_armed {
-                self.record_chronological_trigger(order.order_id);
+                self.record_chronological_trigger(order.order_id, chronology::counts(&sink));
             }
             if let Some(order_mut) = self.orders.get_mut(handle) {
                 order_mut.trigger_armed = decision.triggered;

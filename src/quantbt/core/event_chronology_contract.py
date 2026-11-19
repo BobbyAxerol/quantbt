@@ -8,6 +8,7 @@ from numbers import Integral
 
 import numpy as np
 import pandas as pd
+from .generated_chronology_contracts import CHRONOLOGY_BUNDLE_FINGERPRINT, CHRONOLOGY_CLOCK_SPEC_JSON
 
 
 EVENT_LIFECYCLE_V4_CHRONOLOGICAL = "event_lifecycle_v4_chronological"
@@ -15,23 +16,9 @@ EVENT_LIFECYCLE_V4_CHRONOLOGICAL = "event_lifecycle_v4_chronological"
 
 def chronology_clock_spec():
     """An additive bundle; never rewrite the frozen native V2/V3 registry."""
-    return dict(contract_id=EVENT_LIFECYCLE_V4_CHRONOLOGICAL, contract_code=4,
-        contract_version=4, classification="OPT_IN_MODELED_PYTHON",
-        bar_timestamp_semantics="close_label_with_explicit_opening_clock",
-        observation_phase="post_execution_bar_close", command_activation_phase="next_bar_open",
-        phase_sequence=("MARK_TO_OPEN", "OPEN_EXPIRY", "OPEN_MAINTENANCE", "COMMANDS",
-            "MATCH_OPEN", "ORDERED_PATH_FIRST_CROSSINGS", "CLOSE_PRICE_MAINTENANCE",
-            "CLOSE_EXPIRY", "FUNDING_AT_CLOSE", "FUNDING_MAINTENANCE", "MATCH_CLOSE", "SNAPSHOT"),
-        last_bar_policy="commands_outside_tape",
-        fill_policy=dict(market="current_point_slippage_v1", limit="current_point_limit_capped_v1",
-            stop_market="trigger_then_current_point_market_v1", stop_limit="trigger_then_working_limit_v1",
-            ambiguity="explicit_joint_ohlc_or_olhc_v1", contingent_priority="remaining_suffix_append_v1",
-            minimum_notional="resolved_fill_price_v1", margin_admission="post_fill_equity_current_point_im_v1"))
-
-
-CHRONOLOGY_BUNDLE_FINGERPRINT = hashlib.sha256(
-    json.dumps(chronology_clock_spec(), sort_keys=True, separators=(",", ":")).encode("ascii")
-).hexdigest()
+    result = json.loads(CHRONOLOGY_CLOCK_SPEC_JSON)
+    result["phase_sequence"] = tuple(result["phase_sequence"])
+    return result
 
 
 @dataclass(frozen=True, slots=True)

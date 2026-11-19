@@ -276,6 +276,32 @@ mod tests {
     }
 
     #[test]
+    fn retained_commit_output_survives_a_boundary_cancellation() {
+        let mut engine = session();
+        engine.step(0, &[], &[], &[], 0).unwrap();
+        engine.runtime.interrupt_at_next_commit = true;
+        let mut buffers = super::super::StepBuffers::default();
+        let (step, boundary_error) = engine
+            .step_with_buffers_retaining_commit(
+                1,
+                &[],
+                &[],
+                &[],
+                0,
+                super::super::OUTPUT_ALL,
+                false,
+                &mut buffers,
+            )
+            .unwrap();
+        assert!(boundary_error.unwrap().contains("Canceled"));
+        assert_eq!(step.equity, 20_000.0);
+        assert_eq!(step.positions, vec![0.0]);
+        assert_eq!(engine.runtime_status().committed_bar, Some(1));
+        assert_eq!(engine.next_bar(), 2);
+        assert!(!engine.runtime_status().ready);
+    }
+
+    #[test]
     fn cancel_arriving_during_explicit_commit_does_not_reopen_or_rollback_transaction() {
         let mut engine = session();
         engine.step(0, &[], &[], &[], 0).unwrap();

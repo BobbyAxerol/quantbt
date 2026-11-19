@@ -637,3 +637,99 @@ fn joint_path_does_not_mix_incompatible_adverse_extrema_between_symbols() {
     close(result.equity, 1000.0);
     assert_eq!(result.positions, vec![15.0, -15.0]);
 }
+
+#[test]
+fn trigger_and_funding_offsets_locate_extra_events_without_timestamp_sorting() {
+    let mut owner = engine(funding_market(), ModeledPathV1::OLHC, 0.0);
+    run(&mut owner, 0, &[], OUTPUT_ALL);
+    run(&mut owner, 1, &[place(1, SIDE_BUY, 1.0)], OUTPUT_ALL);
+    let result = run(&mut owner, 2, &[closing_stop()], OUTPUT_ALL);
+    assert_eq!((result.event_count, result.fill_count), (2, 1));
+    let mut observed = Vec::new();
+    for record in owner.chronological_records() {
+        match record {
+            ChronologyRecordV1::Trigger {
+                event_offset,
+                fill_offset,
+                order_id,
+                ..
+            } => {
+                observed.push(("trigger", *event_offset, *fill_offset));
+                assert_eq!(*order_id, 2);
+            }
+            ChronologyRecordV1::Funding {
+                event_offset,
+                fill_offset,
+                amount,
+                ..
+            } => {
+                observed.push(("funding", *event_offset, *fill_offset));
+                close(*amount, 10.0);
+            }
+            _ => {}
+        }
+    }
+    assert_eq!(observed, vec![("trigger", 1, 0), ("funding", 1, 0)]);
+}
+
+#[test]
+fn liquidation_offset_is_after_actual_fill_and_before_pending_cancel() {
+    let mut owner = engine(market(&[[100.0; 4], [100.0; 4]]), ModeledPathV1::OHLC, 0.0);
+    owner.maintenance_ratio = 0.9;
+    run(&mut owner, 0, &[], OUTPUT_ALL);
+    let result = run(
+        &mut owner,
+        1,
+        &[place(1, SIDE_BUY, 19.0), reduce(place(2, SIDE_SELL, 19.0))],
+        OUTPUT_ALL,
+    );
+    let point = owner.chronological_liquidation().unwrap();
+    assert_eq!((point.event_offset, point.fill_offset), (3, 1));
+    assert_eq!(result.events[2][0], EVENT_FILL);
+    assert_eq!(result.events[3][0], EVENT_CANCEL);
+}
+
+#[test]
+fn typed_fill_buffers_preserve_external_ids_above_float_exactness() {
+    let mut owner = engine(
+        market(&[[100.0; 4], [100.0; 4]]),
+        ModeledPathV1::OHLC,
+        0.0004,
+    );
+    run(&mut owner, 0, &[], OUTPUT_ALL);
+    let command = place((1_i64 << 60) + 7, SIDE_BUY, 1.0);
+    let mut buffers = StepBuffers::default();
+    let result = owner
+        .step_with_buffers(
+            1,
+            &command.0,
+            &command.1,
+            &[command.2],
+            1,
+            OUTPUT_ALL,
+            false,
+            &mut buffers,
+        )
+        .unwrap();
+    assert!(result.fills.is_empty());
+    assert_eq!(result.fill_count, 1);
+    assert_eq!(buffers.fills.order_id, vec![(1_i64 << 60) + 7]);
+    close(result.equity, 999.96);
+}
+
+#[test]
+fn native_profile_and_minimum_witnesses_survive_reset_without_mutable_aliases() {
+    let mut owner = engine(market(&[[100.0; 4], [100.0; 4]]), ModeledPathV1::OLHC, 0.0);
+    assert_eq!(
+        owner.chronological_profile().unwrap().opening_ns(),
+        &[0, 10]
+    );
+    assert_eq!(owner.chronological_minimum_notionals(), Some(&[0.0][..]));
+    run(&mut owner, 0, &[], OUTPUT_ALL);
+    owner.reset();
+    assert_eq!(
+        owner.chronological_profile().unwrap().path(),
+        ModeledPathV1::OLHC
+    );
+    assert!(owner.chronological_records().is_empty());
+}

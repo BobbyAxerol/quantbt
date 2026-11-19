@@ -1,0 +1,25 @@
+{
+  "contract_id": "event_lifecycle_v4_chronological",
+  "contract_code": 4,
+  "contract_version": 4,
+  "classification": "OPT_IN_MODELED_PYTHON",
+  "bar_timestamp_semantics": "close_label_with_explicit_opening_clock",
+  "observation_phase": "post_execution_bar_close",
+  "command_activation_phase": "next_bar_open",
+  "phase_sequence": [
+    "MARK_TO_OPEN", "OPEN_EXPIRY", "OPEN_MAINTENANCE", "COMMANDS",
+    "MATCH_OPEN", "ORDERED_PATH_FIRST_CROSSINGS", "CLOSE_PRICE_MAINTENANCE",
+    "CLOSE_EXPIRY", "FUNDING_AT_CLOSE", "FUNDING_MAINTENANCE", "MATCH_CLOSE", "SNAPSHOT"
+  ],
+  "last_bar_policy": "commands_outside_tape",
+  "fill_policy": {
+    "market": "current_point_slippage_v1",
+    "limit": "current_point_limit_capped_v1",
+    "stop_market": "trigger_then_current_point_market_v1",
+    "stop_limit": "trigger_then_working_limit_v1",
+    "ambiguity": "explicit_joint_ohlc_or_olhc_v1",
+    "contingent_priority": "remaining_suffix_append_v1",
+    "minimum_notional": "resolved_fill_price_v1",
+    "margin_admission": "post_fill_equity_current_point_im_v1"
+  }
+}

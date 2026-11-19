@@ -3,7 +3,8 @@
 use super::*;
 use crate::chronology::{first_passage_fraction, mark_boundary, risk_crossing_fraction};
 
-pub const CHRONOLOGICAL_CONTRACT_CODE_V1: i64 = 4;
+pub const CHRONOLOGICAL_CONTRACT_CODE_V1: i64 =
+    quantbt_domain::generated_chronology_contracts::CONTRACT_CODE;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum ModeledPathV1 {
@@ -55,6 +56,8 @@ pub struct ChronologyPointV1 {
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct ChronologicalLiquidationV1 {
+    pub event_offset: i64,
+    pub fill_offset: i64,
     pub equity: f64,
     pub maintenance_margin: f64,
     pub positions: Vec<f64>,
@@ -74,10 +77,14 @@ pub enum ChronologyRecordV1 {
     },
     Trigger {
         point: ChronologyPointV1,
+        event_offset: i64,
+        fill_offset: i64,
         order_id: i64,
     },
     Funding {
         point: ChronologyPointV1,
+        event_offset: i64,
+        fill_offset: i64,
         amount: f64,
         positions: Vec<f64>,
         prices: Vec<f64>,
@@ -115,7 +122,7 @@ impl ChronologyStateV1 {
     }
 }
 
-fn counts(sink: &DetailSink<'_>) -> (i64, i64) {
+pub(super) fn counts(sink: &DetailSink<'_>) -> (i64, i64) {
     let counters = match sink {
         DetailSink::CountOnly(counters) | DetailSink::Collect { counters, .. } => counters,
     };
@@ -235,6 +242,20 @@ impl FullSession {
         self.chronology
             .as_ref()
             .map_or(&[], |state| state.records.as_slice())
+    }
+
+    #[must_use]
+    pub fn chronological_profile(&self) -> Option<&ChronologicalOHLCV1> {
+        self.chronology
+            .as_ref()
+            .map(|state| state.identity.profile.as_ref())
+    }
+
+    #[must_use]
+    pub fn chronological_minimum_notionals(&self) -> Option<&[f64]> {
+        self.chronology
+            .as_ref()
+            .map(|state| state.identity.minimum_notionals.as_ref())
     }
 
     #[must_use]
@@ -372,10 +393,12 @@ impl FullSession {
         )
     }
 
-    pub(super) fn record_chronological_trigger(&mut self, order_id: i64) {
+    pub(super) fn record_chronological_trigger(&mut self, order_id: i64, offsets: (i64, i64)) {
         let state = self.chronology.as_mut().expect("chronological owner");
         state.records.push(ChronologyRecordV1::Trigger {
             point: state.point,
+            event_offset: offsets.0,
+            fill_offset: offsets.1,
             order_id,
         });
     }
@@ -428,8 +451,11 @@ impl FullSession {
         canceled: &mut i64,
     ) -> Result<(), String> {
         let (_, maintenance_margin) = self.close_margin(bar);
+        let offsets = counts(sink);
         let state = self.chronology.as_mut().expect("chronological owner");
         let witness = ChronologicalLiquidationV1 {
+            event_offset: offsets.0,
+            fill_offset: offsets.1,
             equity: self.equity,
             maintenance_margin,
             positions: self.positions.clone(),
@@ -798,6 +824,8 @@ impl FullSession {
                     let state = self.chronology.as_mut().unwrap();
                     state.records.push(ChronologyRecordV1::Funding {
                         point: state.point,
+                        event_offset: counts(&sink).0,
+                        fill_offset: counts(&sink).1,
                         amount: funding,
                         positions: self.positions.clone(),
                         prices: state.prices.clone(),
