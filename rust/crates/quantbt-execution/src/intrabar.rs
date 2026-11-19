@@ -13,6 +13,11 @@ use quantbt_engine::{
     NativeMetricSnapshotV2, OnlineMetricReducerV2,
 };
 
+mod multi_tp;
+mod multi_tp_walk;
+use multi_tp::MultiTpCampaignV1;
+pub use multi_tp::{IntrabarMultiTpPlanV1, MultiTpTargetV1, MultiTpTerminalV1};
+
 pub const INTRABAR_LEVEL_ABSOLUTE_PRICE: u8 = 1;
 pub const INTRABAR_LEVEL_PRICE_DISTANCE: u8 = 2;
 pub const INTRABAR_LEVEL_PERCENT_DISTANCE: u8 = 3;
@@ -380,6 +385,7 @@ pub struct IntrabarRequestV1 {
     audit_detail_limit: usize,
     execution_model: ExecutionModelPlanV1,
     fingerprint: [u8; 32],
+    multi_tp: Option<IntrabarMultiTpPlanV1>,
 }
 
 impl IntrabarRequestV1 {
@@ -426,6 +432,7 @@ impl IntrabarRequestV1 {
             audit_detail_limit,
             execution_model,
             fingerprint,
+            multi_tp: None,
         })
     }
 
@@ -470,8 +477,12 @@ impl IntrabarRequestV1 {
     }
 
     pub fn execute(&self) -> IntrabarExecutionResultV1 {
-        self.execute_inner(None)
+        self.execute_checked()
             .expect("intrabar accounting must yield valid metric observations")
+    }
+
+    pub fn execute_checked(&self) -> Result<IntrabarExecutionResultV1, String> {
+        self.execute_inner(None)
     }
 
     /// Execute with a fresh, caller-owned invocation-work probe.
@@ -494,6 +505,10 @@ impl IntrabarRequestV1 {
         let n = self.market.n_bars;
         let mut result = IntrabarExecutionResultV1::new(self.output, n, self.audit_detail_limit);
         let mut state = IntrabarStateV1::new(self.account.initial_capital);
+        let mut campaign: Option<MultiTpCampaignV1> = None;
+        if self.multi_tp.is_some() {
+            result.multi_tp_policy_id = Some("intrabar_multi_tp_v1");
+        }
         if let Some(probe) = work.as_deref_mut() {
             probe.record_account_start();
         }
@@ -586,6 +601,10 @@ impl IntrabarRequestV1 {
                 let side = exit_side(state.position);
                 let price = self.market_price(open_ref, side);
                 let qty = state.position.abs();
+                let liquidation_basis = self
+                    .multi_tp
+                    .as_ref()
+                    .map(|_| (state.equity, self.margin_at(state.position, open_ref).1));
                 let fee = self.fee(qty, price);
                 state.equity +=
                     state.position * (price - open_ref) * self.account.contract_size - fee;
@@ -612,6 +631,15 @@ impl IntrabarRequestV1 {
                 flags |= INTRABAR_FLAG_EXIT_FILLED | INTRABAR_FLAG_LIQUIDATION;
                 state.liquidated = true;
                 state.liquidation_bar = t as i64;
+                if let Some((before, maintenance)) = liquidation_basis {
+                    result.capture_multi_tp_liquidation(
+                        t,
+                        open_ref,
+                        before,
+                        maintenance,
+                        state.equity,
+                    );
+                }
                 state.equity = 0.0;
                 state.clear_position();
                 result.snapshot(
@@ -630,6 +658,35 @@ impl IntrabarRequestV1 {
                 continue;
             }
 
+            if self.multi_tp.is_some()
+                && state.position != 0.0
+                && self.multi_tp_risk_at_point(
+                    t,
+                    &mut state,
+                    open_ref,
+                    &mut flags,
+                    &mut bar_fee,
+                    &mut sequence,
+                    &mut result,
+                    &mut work,
+                )?
+            {
+                result.snapshot(
+                    self.output,
+                    0.0,
+                    0.0,
+                    0.0,
+                    f64::NAN,
+                    f64::NAN,
+                    bar_fee,
+                    bar_funding,
+                    flags,
+                    0.0,
+                    0.0,
+                );
+                continue;
+            }
+
             if self.contract.bar_timestamp_semantics == INTRABAR_BAR_TIMESTAMP_OPEN
                 && state.position != 0.0
                 && self.market.funding_mask[t]
@@ -640,6 +697,35 @@ impl IntrabarRequestV1 {
                 bar_funding += cost;
                 result.total_funding += cost;
                 flags |= INTRABAR_FLAG_FUNDING;
+            }
+
+            if self.multi_tp.is_some()
+                && state.position != 0.0
+                && self.multi_tp_risk_at_point(
+                    t,
+                    &mut state,
+                    open_ref,
+                    &mut flags,
+                    &mut bar_fee,
+                    &mut sequence,
+                    &mut result,
+                    &mut work,
+                )?
+            {
+                result.snapshot(
+                    self.output,
+                    0.0,
+                    0.0,
+                    0.0,
+                    f64::NAN,
+                    f64::NAN,
+                    bar_fee,
+                    bar_funding,
+                    flags,
+                    0.0,
+                    0.0,
+                );
+                continue;
             }
 
             let mut pending_side = self.intent.entry_side[t - 1];
@@ -837,7 +923,11 @@ impl IntrabarRequestV1 {
                     side,
                 );
                 qty = self.quantize_quantity(qty, price).abs();
-                if qty <= 0.0 || !self.has_initial_margin(state.equity, qty, price) {
+                let proposed_entry_fee = self.multi_tp.as_ref().map(|_| self.fee(qty, price));
+                let fee_admitted = proposed_entry_fee
+                    .is_none_or(|fee| self.has_initial_margin(state.equity - fee, qty, price));
+                if qty <= 0.0 || !self.has_initial_margin(state.equity, qty, price) || !fee_admitted
+                {
                     flags |= INTRABAR_FLAG_REJECTED;
                     result.rejected_count += 1;
                     result.snapshot(
@@ -855,15 +945,33 @@ impl IntrabarRequestV1 {
                     );
                     continue;
                 }
-                let fee = self.fee(qty, price);
+                let initial = self.initial_bracket(t - 1, side, price);
+                let resolved_campaign =
+                    self.resolve_multi_tp_entry(t - 1, side, qty, price, initial.0)?;
+                let next_campaign_id = if resolved_campaign.is_some() {
+                    Some(
+                        result
+                            .active_multi_tp_campaign_id
+                            .checked_add(1)
+                            .ok_or("multi-TP campaign ID overflow")?,
+                    )
+                } else {
+                    None
+                };
+                let fee = proposed_entry_fee.unwrap_or_else(|| self.fee(qty, price));
                 state.equity -= fee;
                 bar_fee += fee;
                 result.total_fee += fee;
                 state.position = qty * f64::from(side);
                 state.average_entry = price;
                 last_ref = price;
-                (state.active_stop, state.active_take_profit) =
-                    self.initial_bracket(t - 1, side, price);
+                (state.active_stop, state.active_take_profit) = initial;
+                campaign = resolved_campaign;
+                if let Some(current) = campaign.as_ref() {
+                    state.active_take_profit = current.next_price();
+                    result.active_multi_tp_campaign_id =
+                        next_campaign_id.expect("resolved campaign identity");
+                }
                 let reason = if flags & INTRABAR_FLAG_REVERSAL != 0 {
                     INTRABAR_FILL_REVERSAL_ENTRY
                 } else {
@@ -898,7 +1006,26 @@ impl IntrabarRequestV1 {
                 }
             }
 
-            if state.position != 0.0
+            if self.multi_tp.is_some() && state.position != 0.0 {
+                let current = campaign
+                    .as_mut()
+                    .ok_or("multi-TP position has no resolved campaign")?;
+                let protective_flat = self.advance_multi_tp_bar(
+                    t,
+                    &mut state,
+                    current,
+                    &mut last_ref,
+                    &mut flags,
+                    &mut bar_fee,
+                    &mut bar_funding,
+                    &mut sequence,
+                    &mut result,
+                    &mut work,
+                )?;
+                if protective_flat && let Some(session_state) = session_state.as_mut() {
+                    session_state.protective_exit_on_previous_bar = true;
+                }
+            } else if state.position != 0.0
                 && let Some(exit) = self.resolve_intrabar_exit(
                     sign(state.position),
                     open_ref,
@@ -954,7 +1081,10 @@ impl IntrabarRequestV1 {
             }
 
             if state.position != 0.0 {
-                if self.maintenance_breached_worst(
+                if self.multi_tp.is_some() {
+                    state.active_stop =
+                        self.update_trailing(t, state.position, close_ref, state.active_stop);
+                } else if self.maintenance_breached_worst(
                     state.equity,
                     state.position,
                     last_ref,
@@ -1023,6 +1153,7 @@ impl IntrabarRequestV1 {
             }
 
             if self.contract.bar_timestamp_semantics == INTRABAR_BAR_TIMESTAMP_CLOSE
+                && self.multi_tp.is_none()
                 && state.position != 0.0
                 && self.market.funding_mask[t]
             {
@@ -1099,6 +1230,9 @@ impl IntrabarRequestV1 {
         result.final_position = state.position;
         result.liquidated = state.liquidated;
         result.liquidation_bar = state.liquidation_bar;
+        result.multi_tp_terminal = campaign
+            .as_ref()
+            .map(|current| current.terminal(state.position != 0.0));
         self.observe_metric(
             &mut metric_reducer,
             n - 1,
@@ -1486,6 +1620,8 @@ pub struct IntrabarFillV1 {
     pub reason: i16,
     pub ambiguity: bool,
     pub same_bar_policy: u8,
+    pub campaign_id: u64,
+    pub target_index: i16,
 }
 
 impl IntrabarFillV1 {
@@ -1511,6 +1647,8 @@ impl IntrabarFillV1 {
             reason,
             ambiguity,
             same_bar_policy,
+            campaign_id: 0,
+            target_index: -1,
         }
     }
 }
@@ -1621,6 +1759,16 @@ impl IntrabarAuditV1 {
     }
 }
 
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct IntrabarMultiTpLiquidationV1 {
+    pub bar: i64,
+    pub reference_price: f64,
+    pub pre_fill_equity: f64,
+    pub maintenance_margin: f64,
+    pub post_fill_equity: f64,
+    pub zero_equity_adjustment: f64,
+}
+
 #[derive(Clone, Debug)]
 pub struct IntrabarExecutionResultV1 {
     pub output_profile: IntrabarOutputProfileV1,
@@ -1642,6 +1790,10 @@ pub struct IntrabarExecutionResultV1 {
     pub metrics: NativeMetricSnapshotV2,
     pub request_fingerprint: [u8; 32],
     pub terminal_fingerprint: [u8; 32],
+    pub multi_tp_policy_id: Option<&'static str>,
+    pub multi_tp_terminal: Option<MultiTpTerminalV1>,
+    pub multi_tp_liquidation: Option<IntrabarMultiTpLiquidationV1>,
+    active_multi_tp_campaign_id: u64,
 }
 
 impl IntrabarExecutionResultV1 {
@@ -1671,7 +1823,28 @@ impl IntrabarExecutionResultV1 {
             metrics: NativeMetricSnapshotV2::default(),
             request_fingerprint: [0; 32],
             terminal_fingerprint: [0; 32],
+            multi_tp_policy_id: None,
+            multi_tp_terminal: None,
+            multi_tp_liquidation: None,
+            active_multi_tp_campaign_id: 0,
         }
+    }
+    fn capture_multi_tp_liquidation(
+        &mut self,
+        bar: usize,
+        reference_price: f64,
+        pre_fill_equity: f64,
+        maintenance_margin: f64,
+        post_fill_equity: f64,
+    ) {
+        self.multi_tp_liquidation = Some(IntrabarMultiTpLiquidationV1 {
+            bar: bar as i64,
+            reference_price,
+            pre_fill_equity,
+            maintenance_margin,
+            post_fill_equity,
+            zero_equity_adjustment: -post_fill_equity,
+        });
     }
     #[allow(clippy::too_many_arguments)]
     fn snapshot(
@@ -1738,7 +1911,8 @@ impl IntrabarExecutionResultV1 {
             *value += fee;
         }
     }
-    fn record_fill(&mut self, fill: IntrabarFillV1, contract_size: f64) {
+    fn record_fill(&mut self, mut fill: IntrabarFillV1, contract_size: f64) {
+        fill.campaign_id = self.active_multi_tp_campaign_id;
         self.total_turnover += fill.qty.abs() * fill.price.abs() * contract_size;
         if self.output_profile == IntrabarOutputProfileV1::Audit && self.audit.retain() {
             self.audit.fills.push(fill);
@@ -1939,6 +2113,37 @@ fn terminal_fingerprint(result: &IntrabarExecutionResultV1) -> [u8; 32] {
     }
     fingerprint_push(&mut state, &[u8::from(result.liquidated)]);
     fingerprint_push(&mut state, &result.liquidation_bar.to_le_bytes());
+    if let Some(policy) = result.multi_tp_policy_id {
+        fingerprint_push(&mut state, policy.as_bytes());
+        if let Some(witness) = result.multi_tp_liquidation {
+            fingerprint_push(&mut state, &witness.bar.to_le_bytes());
+            for value in [
+                witness.reference_price,
+                witness.pre_fill_equity,
+                witness.maintenance_margin,
+                witness.post_fill_equity,
+                witness.zero_equity_adjustment,
+            ] {
+                fingerprint_push(&mut state, &value.to_bits().to_le_bytes());
+            }
+        }
+        if let Some(terminal) = &result.multi_tp_terminal {
+            fingerprint_push(&mut state, &[u8::from(terminal.active)]);
+            for value in [
+                terminal.initial_lots,
+                terminal.remaining_lots,
+                terminal.runner_initial_lots,
+            ] {
+                fingerprint_push(&mut state, &value.to_le_bytes());
+            }
+            for value in &terminal.unfilled_target_lots {
+                fingerprint_push(&mut state, &value.to_le_bytes());
+            }
+            for value in &terminal.target_prices {
+                fingerprint_push(&mut state, &value.to_bits().to_le_bytes());
+            }
+        }
+    }
     let mut out = [0_u8; 32];
     for (index, value) in state.iter().enumerate() {
         out[index * 8..index * 8 + 8].copy_from_slice(&value.to_le_bytes());
@@ -1956,3 +2161,7 @@ fn bool_bytes(values: &[bool]) -> Vec<u8> {
 #[cfg(test)]
 #[path = "intrabar_work_tests.rs"]
 mod work_tests;
+
+#[cfg(test)]
+#[path = "intrabar_multi_tp_tests.rs"]
+mod multi_tp_tests;

@@ -21,6 +21,21 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**P1 intrabar multi-TP core result,19November2026UTC:**
+[report](INTRABAR_MULTI_TP_CORE_REPORT.md),
+[index](intrabar_multi_tp_core_result.json).88fresh execution-crate Rust tests
+PASS,including21new named multi-TP controls and67existing regressions;format/
+architecture/exactbinary/fullrosterPASS. Shared actual-entry quotas now execute
+within existing IntrabarState:ordered risk/stop/targets,independent TP/runner,
+actual fees/funding/residual andcampaign provenance. Long/short targetfirst1180,
+adversefirst900;fee0.0004=>1179.128/1179.272;solventgap618.632;trueMM/insolvency
+stillliquidate. DefaultNone scopedlegacytestsPASS.305Python/616engine/48domain
+witnesses dependency-reused,notfresh counts.0externalPythonaccounts/wheels/
+optimizer;librarytests execute synthetic financialtransitions. One shell
+prelaunchFAILretained,nofinancialretry. Legacy fee-inclusive IM alignment is
+explicitP0remaining,notwaived. Public/FFI/Numba/WFO/venue/closedoutcomes andfull
+P0--P3/16.7/16.8remainOPEN,noCI/release orspeedclaim.
+
 **P1 actual-fill/resolution source result,19November2026UTC:**
 [report](CONTINGENT_BRACKET_SOURCE_REPORT.md),
 [index](contingent_bracket_source_result.json).305fresh Python source/cold nodes

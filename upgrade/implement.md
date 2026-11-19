@@ -50634,6 +50634,45 @@ FullP1campaign/tape/public/partial-cancel/runner protection andP0remaining/P2/P3
 or unrelatedperformance lane. Hostcustody/exactscratchcleanup indexed before
 localcommit;newbasis notcertified by priornativewheel.
 
+**P1 Intrabar Multi-TP Core Start / 2026-11-19 UTC:**
+[admission](../docs/upgrades/q121-16/INTRABAR_MULTI_TP_CORE_ADMISSION.md),
+baseline1197c94. Integrate shared actual-fill anchored target quotas into the
+existing specialized IntrabarState account,not anotherledger orPythoncallback.
+Explicitwith_multi_tp(plan),defaultNonefinancial/hashpath preserved. Named
+OHLC/OLHCfirst-crossing risk/stop/targets,funding-boundary ties,residual runner,
+actualfees/position/provenance andretention/repeat-run expected controls before
+publictransport. 10@100/four2-lotTP110/120/130/140/runner90=>1180,targetfirst;
+stopfirst900;fee0.0004=>1179.128(long)/1179.272(short). Solventgap618.632 and
+genuineMMfailure remainnegative/positivecontrols. Source600/library1800commands,
+threehoursfrom03:53:08UTC,oneworker/thread,sourceRSS512MiB/native2GiB,
+retained96+16MiB/scratch2GiB/reserve5GiBplusforecast. ZeroexternalPythonfinance/
+wheel/optimizer/JIT/network/CI/release. FullP1public/FFI/Numba/partial-cancel/
+WFOandP0remaining/P2/P3/16.7/16.8remainrequired,not replacedbycoreunitPASS.
+Previousgoalturn progressed1197c94/305Python+731Rust/source/librarycustodyPASS.
+
+**P1 Intrabar Multi-TP Core Result / 2026-11-19 UTC:**
+[report](../docs/upgrades/q121-16/INTRABAR_MULTI_TP_CORE_REPORT.md),
+[index](../docs/upgrades/q121-16/intrabar_multi_tp_core_result.json).
+88fresh execution-crate Rust testsPASS:21new named multiTPfunctions+67existing,
+zero failed/ignored/filtered;format/architecture/exactbinary/fullrosterPASS.
+ExistingIntrabarStateowns all postings;actual-fill shared quotas freeze targets,
+ordered risk/stop/TP preserves runner andindependent children. Handcontrols:
+long/short targetfirst1180/adversefirst900;fee0.0004=>1179.128/1179.272;
+actual7/four20%=>1each/runner3;solventgap618.632;trueMM/insolvency andfunding
+stillliquidate with explicit zero-equity adjustment.305Python/616engine/48domain
+priornodes dependency-revalidated,notnewexecutions.0externalPythonaccounts/
+wheels/optimizer;Rustunits execute synthetic financialtransitions. Scoped
+guardedcommands20.230508259s,maxsampledRSS894758912B;notperformanceclaim.
+Shellmissing-python prelaunchFAIL retained,no financialretry/libraryFAIL.
+Exactinactivecompiler cleanup/protectedcustody indexed;source/binary/logs/FAILs
+retained. Legacy pre-fee IM predicate remains explicitP0alignment obligation;
+the newprofile rejects fee-infeasible entries. PublicFFI/capability/errorcustody/
+PythonNumba/partialcancel/WFO/venue/closedoutcomes/fullP0--P3 and16.7/16.8OPEN.
+Next prioritize thatP0capacityalignment andthen completepublicmultiTPcontracts,
+not optimizer reruns or unrelatedtelemetry. NoCI/release/defaultpromotion.
+Previousgoalturn wasstatus-only/no-progress;thisturn producedtheimplemented
+andcompiled financialcore and88fresh namedPASS,not a whole-goalcompletion.
+
 **Current Rust event unit result / 2026-11-18 UTC:**
 [report](../docs/upgrades/q121-16/EVENT_PARENT_RUST_UNIT_REPORT.md),
 [index](../docs/upgrades/q121-16/event_parent_rust_unit_result.json). Offline

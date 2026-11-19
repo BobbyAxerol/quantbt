@@ -4,6 +4,28 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "intrabar_multi_tp_core": {
+      "as_of": "2026-11-19",
+      "report": "docs/upgrades/q121-16/INTRABAR_MULTI_TP_CORE_REPORT.md",
+      "index": "docs/upgrades/q121-16/intrabar_multi_tp_core_result.json",
+      "status": "RUST_CORE_PASS_PUBLIC_TRANSPORT_AND_FULL_P0_P1_P3_OPEN",
+      "fresh_execution_crate_tests_pass": 88,
+      "new_multi_tp_named_tests_pass": 21,
+      "existing_execution_regressions_pass": 67,
+      "dependency_reused_python_nodes": 305,
+      "dependency_reused_engine_nodes": 616,
+      "dependency_reused_domain_nodes": 48,
+      "external_python_financial_calls": 0,
+      "wheel_producers": 0,
+      "optimizer_calls": 0,
+      "rust_unit_financial_transitions_executed": true,
+      "legacy_fee_inclusive_margin_alignment_open": true,
+      "public_multi_tp_qualified": false,
+      "full_p0_complete": false,
+      "full_p1_complete": false,
+      "whole_phase_complete": false,
+      "ci_release": false
+    },
     "contingent_bracket_source": {
       "as_of": "2026-11-19",
       "report": "docs/upgrades/q121-16/CONTINGENT_BRACKET_SOURCE_REPORT.md",
@@ -65,7 +87,7 @@
       "whole_phase_qualified": false,
       "ci_release": false
     },
-    "current_source_native_status": "P1_RESOLUTION_CORE_FILL_BASIS_LIBRARY_PASS_PUBLIC_MULTI_TP_AND_NEW_BASIS_ARTIFACT_OPEN",
+    "current_source_native_status": "P1_MULTI_TP_CORE_LIBRARY_PASS_PUBLIC_FFI_NUMBA_WFO_AND_LEGACY_FEE_IM_ALIGNMENT_OPEN",
     "reactive_reducer_native_units": {
       "as_of": "2026-11-18",
       "report": "docs/upgrades/q121-16/REACTIVE_REDUCER_NATIVE_UNIT_REPORT.md",
