@@ -89,6 +89,14 @@ Audit/score money, actual inventory feedback, funding and future-prefix
 isolation pass in the bounded fixtures. This does not establish numeric-V4/IR,
 cross-fold episode attribution, arbitrary strategy causality or performance.
 
+WFO's default `auto` report uses its OOS/test view. If that view is a proper
+subset of the executed account, the full native witness cannot automatically
+certify its closed-trade population: closed outcomes remain N/A, not zero.
+Use `full_report(scope="full")["closed_outcomes_v1"]` for admitted full-account
+episodes. This does not make retrospective Mode5 data independent OOS or turn
+fold IS/OOS scores into trade outcomes. See the actual saved-account
+[scope qualification](../upgrades/q121-16/WFO_OUTCOME_SCOPE_REPORT.md).
+
 ## Account Report
 
 ```python

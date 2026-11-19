@@ -4,6 +4,23 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "wfo_official_outcome_report_scopes": {
+      "as_of": "2026-11-19",
+      "report": "docs/upgrades/q121-16/WFO_OUTCOME_SCOPE_REPORT.md",
+      "index": "docs/upgrades/q121-16/wfo_outcome_scope_result.json",
+      "status": "SCOPED_COLD_REPORT_QUALIFIED_FULL_PHASE_OPEN",
+      "current_public_scope_regression_nodes": 12,
+      "saved_final_accounts_checked": 3,
+      "new_native_accounts": 0,
+      "optimizer_proposals": 0,
+      "native_builds": 0,
+      "cold_derived_public_provenance_retained": true,
+      "automatic_partial_scope_episode_attribution": false,
+      "whole_p0_p3_complete": false,
+      "final_installed_pair_qualified": false,
+      "performance_claim": false,
+      "ci_release": false
+    },
     "native_event_callback_prepared_outcomes": {
       "as_of": "2026-11-19",
       "report": "docs/upgrades/q121-16/EVENT_OUTCOMES_CALLBACK_REPORT.md",

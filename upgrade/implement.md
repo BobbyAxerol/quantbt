@@ -2,20 +2,21 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Current acceptance (14 November2026; Packet B eleven actual controls qualified):**
+**Current acceptance (19 November 2026 UTC):**
 [Current status and eight decision rows](../docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md)
-supersede only the dashboard labels below, never original receipts. Q121-16.1--
-16.5 are closed in their accepted local scopes;16.6--16.8 remain partial as
-listed below. No whole-guide/release-ready claim, CI/push or publication.
+and this living dashboard supersede old status labels, never original receipts.
+Q121-16.1--16.6 are closed in their accepted local scopes;16.7/16.8 and full
+P0--P3 remain open. No whole-guide/release-ready claim, CI/push or publication.
 
 | Owner | Current evidence | Still open |
 |---|---|---|
 |16.5 /N01--N09 |Bounded scope complete:15actual Packet Aaccounts, complete source/error bounds,343distinct source/regression IDs, prefix/retention/default/copy and final custodyPASS |Strict fidelity claims BLOCKED under accepted scope; not whole-guide or artifact releasePASS |
-|16.6 /N03+Packet B |11actual native controls;217cold/source nodes; accounting/history/retention/prefix/ownershipPASS; finite USD conversion controls; F0/F1and48schedule projections |Full TA/carry coordinator, long lossless audit, five joint accounts, FXintraday limits and remaining renders |
-|16.7 /N04 |17public/fourAPF timing cells; P-TA28x128; P-EXEC coldPASS; opt-in telemetry contract and source/reuse audits |Producer wiring/complete lineage; Mode1 latency regression; current Carry study and sustained resource coverage |
-|16.8 /N05+successors |Earlier exact artifacts/six financial controls and installed rostersPASS; not new Packet B code |Final-source artifacts/installed proof, accepted-scope handoff and remote/public gates |
+|16.6 /N03+Packet B |SCOPED_COMPLETE:11controls/fourpilots/five730Dshared accounts, finite paid USD conversion, economics,52visualrequests/12presets and U08consumer chain |Final affected installed-source proof belongs to16.8; accepted modeled timing/FX/fidelity limits remain explicit |
+|16.7 /N04+P0--P3 |Matched latency subgate, scoped owner/work proofs,28adopted Carry origins, compiled chronology/multi-TP, venue lowering and actual net-outcome reporting controls |Whole-work/scored-bar lineage, strict performance/Carry dependency disposition, remaining lifetimes and full P0--P3 qualification; no optimizer rerun merely to replace lost evidence |
+|16.8 /N05+successors |Earlier artifacts/installed controls stay historical; new default native c65aeaec/source has bounded public qualification |Final-source core/native pair and affected installed/portable consumers,310records/96WPs, docs/privacy/migration/handoff and remote/public gates |
 
-[Current Packet B actual controls](../docs/upgrades/q121-16/CONTROLLER_ACTUAL_CONTROLS_REPORT.md)
+**Historical 14 November Packet B checkpoint, not current remaining work:**
+[Packet B actual controls](../docs/upgrades/q121-16/CONTROLLER_ACTUAL_CONTROLS_REPORT.md)
 qualify the fixed conversion/controller route, not the long shared replay.
 [Historical Packet B source report](../docs/upgrades/q121-16/PACKET_B_SOURCE_REPORT.md)
 and [facts](../docs/upgrades/q121-16/packet_b_source_result.json): source-only
@@ -50888,6 +50889,15 @@ Notvenuebook/partial/attached/recorded+algorithm/fullP2/P3/performance/16.7/16.8
 qualification;alloriginalremaining obligationsstayrequired,noCI/release.
 
 **EXM04/05 Native Event Outcome Authority Admission /2026-11-19UTC:**
+Next [WFO report-scope admission](../docs/upgrades/q121-16/WFO_OUTCOME_SCOPE_ADMISSION.md):
+three saved final-account returns only, twelve public scope regression nodes,
+endpoint/result/show parity and no full-population transplant to OOS subsets.
+Original Mode4 public artifact remains explicitly cold-derived; no account,
+optimizer, native import/build or completed producer rerun.20:41:33--21:10UTC,
+600commandseconds/oneworker/thread/RSS512MiB,24MiBretained/16MiBscratch,
+5GiBreserve+forecast; exactpreimages/hosttwohashcustody/inactivecleanup.
+Living top dashboard is synchronized, historical receipts are not rewritten;
+full P0--P3/wholeWFO/performance/16.7/16.8 remainOPEN,noCI/release.
 Current [callback/prepared report](../docs/upgrades/q121-16/EVENT_OUTCOMES_CALLBACK_REPORT.md)/
 [index](../docs/upgrades/q121-16/event_outcomes_callback_result.json): fiveoriginal
 public accounts/fivewholecold PASS on existingc65aeaec wheel, zero rebuild/
