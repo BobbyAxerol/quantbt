@@ -50115,6 +50115,40 @@ Original cold-join and successor receipt-name failures retained;identity-based
 cold recovery reuses all packets/no account rerun,all costs remain in grant.
 
 <a id="q121-16-7-execution-p0-p3"></a>
+**P0 prepared static scalar continuation / 2026-11-19 UTC:**
+[Admission](../docs/upgrades/q121-16/EVENT_CHRONOLOGY_SCALAR_ADMISSION.md),
+baseline `98a9155`. Connect compiled static command scoring to the existing
+chronological Python/Rust owner and the same bounded driver as public audit;
+online scalar retention does not rerun accounts or retain dense ledgers.
+Validate exact source/primitive binding, explicit opens/window clocks, expiry
+timing, finite account overrides, route capabilities and prelaunch limits.
+Legacy V2/V3 remain frozen. This is prepared command data, not a Numba V4
+financial kernel or final typed-runtime/IR/WFO qualification. Source/negative
+gates precede reuse of the exact native wheel; no producer or optimizer.
+At most96matched accounts including failures; two-hour lane,1,800commandseconds,
+oneworker/thread,RSS512MiBsource/2GiBnative,scratch256MiB/retained64MiB+
+8MiBpublication,reserve5GiBpluswhole328MiBforecast. Full outputs before oracle,
+independent dense accounting and scalar metric parity,host protected custody/
+exact inactive scratch cleanup. FullP0/P1--3/16.7/16.8remainOPEN,noCI/release.
+Pre-runtime review also found native CANCEL_ALL tag/metadata filters absent
+from the primitive ABI. Static score/audit reject before account creation;
+callback dispatch rejects before sending that command. Python V4 keeps metadata
+for its actual cancellation predicate. Registered metadata fixture is twoPython
+accounts/twoRustprelaunch rejects,not native parity;total96requests/<=94accounts.
+Native scoped-cancel implementation remainsOPEN,not waived by this guard.
+Current [report](../docs/upgrades/q121-16/EVENT_CHRONOLOGY_SCALAR_REPORT.md)/
+[index](../docs/upgrades/q121-16/event_chronology_scalar_result.json):300fresh
+current source/cold tests and architecturePASS.98requests/96accounts,
+48Python/48Rust;two native scope prelaunch rejects not parity successes.
+47scalar/audit pairs/independent accounting,46crossbackend pairs,two exact
+GTDnative scalar controls and prefixmutationPASS.Original oracleFAIL retained;
+two complete outputs validated cold and reused unchanged,no account retry.
+Streaming score versus cold-report fields remain separated;provisional metric
+patch withdrawn before qualification,estimators/defaultsunchanged. Scopeguard
+uses lightweight order protocol;expiry counter follows actual terminalfacts.
+Existing exact native wheel reused,no producer/optimizer/CI/release/speedclaim.
+Typedruntime/IR/Numba/wholeWFO/native scopedcancel/publicMTP/P2/P3/16.7/16.8OPEN.
+
 **Owner-requested P0--P3 verification and proposed correction / 2026-11-18 UTC:**
 Status `REVIEW_COMPLETE / EIGHT_V3_COUNTEREXAMPLES / IMPLEMENTATION_APPROVED_P0_FIRST`.
 [Review report](../docs/upgrades/q121-16/EXECUTION_P0_P3_REVIEW_REPORT.md),

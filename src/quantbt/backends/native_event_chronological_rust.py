@@ -6,7 +6,7 @@ from ..core.orders import OrderAction
 from ..core.reactive import NativeFillEvent, NativeOrderEvent
 from ..core.schema import OrderSide
 from .native_event_chronology_wire import decode_chronological_step_v1
-from .native_event_chronology_orders import decode_chronological_order_views_v1
+from .native_event_chronology_orders import decode_chronological_order_views_v1, validate_native_scopes
 from .native_event_chronology_journal import decode_chronological_order_journal_v1
 
 NAMES = {0: "place", 1: "cancel", 2: "replace", 3: "amend", 4: "fill",
@@ -53,6 +53,7 @@ class RustChronologyProjection:
         owner._chronology_liquidation = None
         owner._chronology_last_batch = None
         owner._chronology_last_batch_input = None
+        owner.expired_count = 0
 
     def public_id(self, code):
         if code < 0 or code in self.anonymous:
@@ -71,6 +72,12 @@ class RustChronologyProjection:
 
     def prepare(self, commands, codes, values, expiry):
         owner = self.owner
+        try:
+            validate_native_scopes(commands)
+        except BaseException as error:
+            error.quantbt_partial_owner = owner
+            error.quantbt_unsubmitted_commands = tuple(commands)
+            raise
         self.commands = tuple(commands)
         for row, command in enumerate(commands):
             source = self.sequence
@@ -259,6 +266,8 @@ class RustChronologyProjection:
                 state = self._state(fact)
                 kind, status, code = fact[5], fact[6], fact[7]
                 name = "liquidate" if liquidating and kind == 1 else NAMES[kind]
+                if name == "expire":
+                    owner.expired_count += 1
                 if name == "liquidate": state.terminal_event = name
                 initiating = source or state.command
                 if kind == 1 and source is None and raw is not None and raw[3] >= 0:

@@ -8,7 +8,7 @@ import importlib.util
 
 import numpy as np
 import pandas as pd
-from ..core.orders import OrderAction
+from .native_event_chronological_tape import bind_commands, validate_native_scopes
 
 
 def validate_sink(level, sink, path):
@@ -22,6 +22,49 @@ def validate_sink(level, sink, path):
     if any((Path(path) / (name + "." + suffix)).exists() for name in ("command_report", "order_events", "fill_ledger")):
         raise FileExistsError("chronological audit exports cannot overwrite existing evidence")
 
+def advance_static(backend, *, owner, selection, compiled, ordered, idx):
+    """One shared driver; output retention never changes financial processing."""
+    for row, command in enumerate(ordered):
+        owner.schedule(int(compiled.command_bar[row]), (command,))
+    if selection.resolved == "rust":
+        first = 0
+        while first < len(idx):
+            backend._runtime_safe_point()
+            if len(owner.scheduled.get(first, ())) > 4096:
+                owner.process_bar(first)
+                owner.release_bar_payload(first)
+                owner.execution_counters["static_native_step_compat_bars"] = (
+                    owner.execution_counters.get("static_native_step_compat_bars", 0) + 1)
+                first += 1
+            else:
+                end, rows = first, 0
+                while end < len(idx) and end - first < 16:
+                    count = len(owner.scheduled.get(end, ()))
+                    if rows + count > 4096:
+                        break
+                    rows += count
+                    end += 1
+                owner.process_static_batch(first, end)
+                first = end
+            backend._runtime_safe_point()
+    else:
+        for bar in range(len(idx)):
+            backend._runtime_safe_point()
+            owner.process_bar(bar)
+            owner.release_bar_payload(bar)
+
+
+def static_metadata(selection, owner):
+    metadata = dict(state_owner=selection.resolved, authoritative_mutable_state_count=1,
+        primary_engine_runs=1, oracle_engine_runs=0, static_python_strategy_callbacks=0,
+        compiled_preparation_reused=True,
+        compiled_tape_binding_validation="one_source_primitive_recompilation_no_execution")
+    if selection.resolved == "rust":
+        metadata.update(static_execution_transport="bounded_native_chronology_batch_v1",
+            static_python_financial_steps=0, native_batch_max_bars=16)
+        if owner.execution_counters.get("static_native_step_compat_bars", 0):
+            metadata["static_execution_transport"] = "bounded_batch_with_declared_native_step_compat"
+    return metadata
 
 
 def run_static(backend, *, chronology, compiled, commands, level, plan, selection,
@@ -30,19 +73,10 @@ def run_static(backend, *, chronology, compiled, commands, level, plan, selectio
     from .native_event import NativeEventScoreRequirements
 
     validate_sink(level, audit_sink, audit_sink_path)
-    if len(compiled.sorted_commands) != len(commands) or any(
-        commands[original] is not command for original, command in compiled.sorted_commands
-    ):
-        raise ValueError("chronological compiled preparation must own the exact command objects")
-    seen = set()
-    for row, (_, command) in enumerate(compiled.sorted_commands):
-        chronology.validate_expiry(idx, command)
-        if int(compiled.command_bar[row]) <= 0:
-            raise ValueError("chronological commands must follow the opening observation")
-        if command.action in {OrderAction.PLACE, OrderAction.REPLACE} and command.order_id:
-            if command.order_id in seen:
-                raise ValueError("chronological order IDs must be unique; use amend or replacement with a new ID")
-            seen.add(command.order_id)
+    ordered, timing_fingerprint = bind_commands(chronology=chronology, compiled=compiled,
+        commands=commands, idx=idx)
+    if selection.resolved == "rust":
+        validate_native_scopes(ordered)
     requirements = replace(NativeEventScoreRequirements.public_reactive_contract(plan),
         need_terminal_orders=plan.keep_command_terminal_state,
         need_context_fills=False, need_context_events=False, need_context_active_orders=False,
@@ -57,38 +91,8 @@ def run_static(backend, *, chronology, compiled, commands, level, plan, selectio
         event_contract=backend.config.execution_contract if backend.config.chronology is not None else 4,
         chronology=chronology, retain_terminal_orders=plan.keep_command_terminal_state,
         score_requirements=requirements)
-    ordered = tuple(command for _, command in compiled.sorted_commands)
     try:
-        for row, command in enumerate(ordered):
-            bar = int(compiled.command_bar[row])
-            if bar < len(idx):
-                owner.schedule(bar, (command,))
-        if selection.resolved == "rust":
-            first = 0
-            while first < len(idx):
-                backend._runtime_safe_point()
-                if len(owner.scheduled.get(first, ())) > 4096:
-                    owner.process_bar(first)
-                    owner.release_bar_payload(first)
-                    owner.execution_counters["static_native_step_compat_bars"] = (
-                        owner.execution_counters.get("static_native_step_compat_bars", 0) + 1)
-                    first += 1
-                else:
-                    end, rows = first, 0
-                    while end < len(idx) and end - first < 16:
-                        count = len(owner.scheduled.get(end, ()))
-                        if rows + count > 4096:
-                            break
-                        rows += count
-                        end += 1
-                    owner.process_static_batch(first, end)
-                    first = end
-                backend._runtime_safe_point()
-        else:
-            for bar in range(len(idx)):
-                backend._runtime_safe_point()
-                owner.process_bar(bar)
-                owner.release_bar_payload(bar)
+        advance_static(backend, owner=owner, selection=selection, compiled=compiled, ordered=ordered, idx=idx)
         if plan.materialize_active_orders:
             owner.materialize_terminal_active_orders()
         owner.finalize_context_observability()
@@ -97,14 +101,8 @@ def run_static(backend, *, chronology, compiled, commands, level, plan, selectio
             replay_result=None, primary_commands=ordered, quantity_preflight=quantity_preflight,
             audit_sink=audit_sink, audit_sink_path=audit_sink_path)
         result.metadata.update(backend._backend_selection_metadata(selection))
-        result.metadata.update(engine="event_v4_static_single_pass", state_owner=selection.resolved,
-            authoritative_mutable_state_count=1, primary_engine_runs=1, oracle_engine_runs=0,
-            static_python_strategy_callbacks=0, compiled_preparation_reused=True)
-        if selection.resolved == "rust":
-            result.metadata.update(static_execution_transport="bounded_native_chronology_batch_v1",
-                static_python_financial_steps=0, native_batch_max_bars=16)
-            if owner.execution_counters.get("static_native_step_compat_bars", 0):
-                result.metadata["static_execution_transport"] = "bounded_batch_with_declared_native_step_compat"
+        result.metadata.update(static_metadata(selection, owner), engine="event_v4_static_single_pass",
+            chronological_command_timing_fingerprint=timing_fingerprint)
         if level == "audit" and audit_sink == "memory":
             backend._attach_reactive_accounting_trace(result, contract_sizes=contract_sizes)
         return result

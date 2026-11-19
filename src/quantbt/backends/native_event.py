@@ -1431,7 +1431,10 @@ class _NativeEventReactiveSession:
         parent = self.parent_outcomes.lookup(command.parent_order_id)
         late_activation = (command.activation_policy is not OrderActivationPolicy.IMMEDIATE
                            and parent is not None and self._parent_eligible(command, parent))
-        stored_command = _compact_score_command(command) if self.compact_score_state else command
+        # V4 cancel scopes can match campaign/cycle/level metadata. Retention
+        # must not strip facts that participate in financial order selection.
+        stored_command = (_compact_score_command(command)
+            if self.compact_score_state and self.chronology is None else command)
         state = _ReactiveOrderState(
             command=stored_command,
             command_index=self.command_seq,
@@ -4932,10 +4935,10 @@ class NativeEventBackend:
         not change the public endpoint default or the audit ``run_orders``
         contract.
         """
-        if self.config.chronology is not None:
-            raise NotImplementedError("compiled scalar kernels do not yet implement chronological V4")
         if market_arrays is None:
             raise ValueError("run_compiled_tape_score requires prepared market_arrays")
+        if self.config.chronology is not None and not isinstance(compiled_commands, CompiledOrderCommandArrays):
+            raise TypeError("chronological score requires CompiledOrderCommandArrays")
         idx = validate_datetime(datetime_index)
         symbol_list = list(compiled_commands.symbols)
         if not symbol_list:
@@ -4947,9 +4950,9 @@ class NativeEventBackend:
 
         clock = get_event_clock_contract(self.config.execution_contract)
         if opens is None:
-            if clock.contract_id == EVENT_LIFECYCLE_V3_NEXT_OPEN:
+            if clock.contract_id in (EVENT_LIFECYCLE_V3_NEXT_OPEN, EVENT_LIFECYCLE_V4_CHRONOLOGICAL):
                 raise ValueError(
-                    "run_compiled_tape_score with event_lifecycle_v3_next_open requires explicit opens"
+                    "run_compiled_tape_score with " + clock.contract_id + " requires explicit opens"
                 )
             opens_arr = np.ascontiguousarray(market_arrays.closes, dtype=np.float64)
         elif isinstance(opens, np.ndarray):
@@ -4979,6 +4982,13 @@ class NativeEventBackend:
         funding_enabled = bool(self.config.use_funding if use_funding is None else use_funding)
         if initial <= 0.0 or maint < 0.0 or slip < 0.0 or np.any(contract_sizes <= 0.0) or np.any(leverages <= 0.0):
             raise ValueError("invalid scalar score account or execution configuration")
+
+        if self.config.chronology is not None:
+            from .native_event_chronological_score import run_score
+            return run_score(self, idx=idx, symbols=symbol_list, compiled=compiled_commands,
+                market_arrays=market_arrays, opens_arr=opens_arr, contract_sizes=contract_sizes,
+                leverages=leverages, fee_rates=fee_rates, initial=initial, maint=maint, slip=slip,
+                funding_enabled=funding_enabled, trading_days=trading_days)
 
         if self._backend_selection.resolved == "rust":
             runner = RustFullRunner(

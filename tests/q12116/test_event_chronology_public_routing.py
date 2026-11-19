@@ -478,7 +478,7 @@ def test_v4_callback_rejects_hidden_or_unsupported_execution_before_preparation(
         engine.run_strategy(datetime_index=(), closes={}, strategy=SimpleNamespace(on_bar=forbidden), **kwargs)
 
 
-@pytest.mark.parametrize("route", ("ir", "batch", "compiled_scalar"))
+@pytest.mark.parametrize("route", ("ir", "batch"))
 def test_v4_unimplemented_routes_stay_guarded_without_preparation(monkeypatch, route):
     engine = routing.NativeEventBackend(routing.NativeEventConfig(
         account=AccountConfig(initial_capital=1000.0), native_backend="python", execution_contract=profile()))
@@ -488,8 +488,6 @@ def test_v4_unimplemented_routes_stay_guarded_without_preparation(monkeypatch, r
             engine.prepare_native_strategy_ir(datetime_index=(), closes={}, program=None)
         elif route == "batch":
             engine.prepare_rust_batched_runner(datetime_index=pd.date_range("2026-01-01", periods=2, tz="UTC"), closes={})
-        else:
-            engine.run_compiled_tape_score(datetime_index=(), compiled_commands=None, market_arrays=None)
 
 
 @pytest.mark.parametrize("runtime", ("numeric_every_bar_v1", "numeric_sparse_wake_v1", "numeric_block_intent_v1"))

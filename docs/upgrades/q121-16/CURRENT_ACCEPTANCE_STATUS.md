@@ -21,6 +21,19 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**P0 prepared static scalar,19November2026UTC:**
+[report](EVENT_CHRONOLOGY_SCALAR_REPORT.md),[index](event_chronology_scalar_result.json).
+300current source/cold nodes and architecturePASS.98requests/96accounts:
+48Python/48Rust;two unsupported native scoped-cancel requests rejected before
+accountcreation.47scalar/audit pairs and independent dense accountingPASS;
+46crossbackend pairs,two exact nativeGTDcontrols and future-prefix controlsPASS.
+Samechronological owner/driver,online scalar retention,no accountreplay/optimizer/
+wheelproducer.Original oracleFAILkept,two complete outputs cold-reused unchanged;
+streaming versus cold-report contract preserved,no metric estimator change.
+Scope guard moved to lightweight protocol;expiry counter now follows nativefacts.
+Exact existing wheel reused,not final installedpair or speedproof. Native scoped
+cancel,typedruntime/IR/Numba/wholeWFO,publicmultiTP/P2/P3/16.7/16.8remainOPEN.
+
 **P0 exact native post-fee policy,19November2026UTC:**
 [report](INTRABAR_ENTRY_MARGIN_NATIVE_REPORT.md),
 [index](intrabar_entry_margin_native_result.json).Oneexact default0.4.4wheel

@@ -414,7 +414,7 @@ def test_cancel_all_keeps_each_actual_retired_order_and_one_aggregate_command(co
     first = place(cold, "alpha", order_type=cold.schema.OrderType.LIMIT, price=50.0)
     second = place(cold, "beta", order_type=cold.schema.OrderType.LIMIT, price=150.0,
                    side=cold.schema.OrderSide.SELL)
-    cancel = action(cold, "cancel_all", tag="cancel-group", metadata={"campaign_id": "cleanup"})
+    cancel = action(cold, "cancel_all")
     prepare(projection, (first, second, cancel), (0, 1, -1))
     packet = step_payload(cold, events=((0, 0, 0, -1, 0, 0), (0, 0, 1, -1, 0, 0),
                                        (1, 1, -1, -1, -1, 0)), canceled=2)
@@ -431,7 +431,7 @@ def test_cancel_all_keeps_each_actual_retired_order_and_one_aggregate_command(co
     assert [event.metadata["lifecycle_order_status"] for event in cancellations] == [
         "CANCELED", "CANCELED", "COMMAND_ACCEPTED"]
     assert [event.target_order_id for event in cancellations] == ["alpha", "beta", None]
-    assert all(event.tag == "cancel-group" and event.campaign_id == "cleanup" for event in cancellations)
+    assert all(event.tag is None and event.campaign_id is None for event in cancellations)
     assert [(state.command.order_id, state.status) for state in owner.orders] == [("alpha", 2), ("beta", 2)]
     assert owner.fills == []
     assert owner.execution_counters["native_legacy_event_count"] == 3
@@ -661,7 +661,9 @@ def test_reset_releases_projection_lineage_cursors_orders_and_retry_identity(col
     consume(fixture)
     projection, owner = fixture.projection, fixture.owner
     before = deepcopy((owner.scalar_calls, owner.fills, owner.events))
+    owner.expired_count = 3
     projection.reset()
+    assert owner.expired_count == 0
     assert projection.native_cursor == projection.public_cursor == projection.sequence == 0
     assert projection.sources == projection.creators == projection.states == {}
     assert projection.anonymous == set() and projection.commands == projection.raw_active == ()
@@ -671,6 +673,24 @@ def test_reset_releases_projection_lineage_cursors_orders_and_retry_identity(col
     codes, _, expiry = prepare(projection, (fixture.command,), (0,))
     assert codes[0, 12] == 0 and expiry.tolist() == [-1]
     assert owner.scalar_calls == before[0]
+
+
+@pytest.mark.parametrize("retain", (False, True))
+def test_expiry_count_comes_from_actual_native_terminal_fact_even_without_audit(cold, retain):
+    owner = Owner(cold, retain=retain)
+    projection = cold.Projection(owner)
+    command = place(cold, order_type=cold.schema.OrderType.LIMIT, price=50.0,
+        tif=cold.schema.TimeInForce.GTD, expires_at=owner.idx[1])
+    prepare(projection, (command,), (0,))
+    packet = step_payload(cold, events=((0, 0, 0, -1, 0, 0), (5, 2, 0, -1, 0, 0)),
+        records=((0, *OPEN, 10, 20, 0, 1, 0, 0), (0, *CLOSE, 10, 20, 1, 2, 0, 0)),
+        canceled=1, positions=(0.0,))
+    facts = (fact(0, 0, 0, order_type=1, price=50.0, tif=3),
+             fact(1, 5, 0, status=2, order_type=1, price=50.0, tif=3, point=CLOSE))
+    projection.consume(1, packet, views_payload(cold, (disposition(0, 0, 0, 0),)), journal_payload(cold, facts))
+    assert owner.expired_count == 1 and owner.fills == []
+    assert [event.event_name for event in owner.events_by_bar[1]] == ["place", "expire"]
+    assert len(owner.events) == 2 * int(retain)
 
 
 @pytest.mark.parametrize("kind,status", [(0, 1), (1, 0), (2, 1), (3, 2), (4, 3), (5, 0), (6, 2), (7, 0)])

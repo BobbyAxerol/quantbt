@@ -65,10 +65,29 @@ The current candidate supports modeled last-price risk, full eligible quantity,
 gross-cross/net inventory and zero-equity terminal allocation, not venue mark
 tiers, isolated/hedge inventory or observed intrabar ticks. Public Python
 static/callback/factory controls are qualified in their
-[scoped report](../upgrades/q121-16/EVENT_CHRONOLOGY_PUBLIC_REPORT.md). Native
-Rust owner integration is qualified separately before FFI/wheel publication;
-compiled Numba, public native, export sinks and WFO continuity must not inherit
-that claim. Legacy V2/V3 IDs, generated bundle and defaults are not redefined.
+[scoped report](../upgrades/q121-16/EVENT_CHRONOLOGY_PUBLIC_REPORT.md). Explicit
+public Rust static/callback and bounded static batching have separate
+[qualification](../upgrades/q121-16/EVENT_CHRONOLOGY_BATCH_REPORT.md); they do not
+certify compiled Numba, typed prepared execution, Strategy IR or whole-WFO
+continuity. Legacy V2/V3 IDs, generated bundle and defaults are not redefined.
+
+`run_compiled_tape_score` accepts V4 with prepared markets, compiled source
+commands and explicit opens. It reuses that same chronological owner/driver,
+retaining online metrics instead of dense paths and full ledgers. Its command
+binding validates source against primitive arrays once per call; this admission
+cost is disclosed, not a zero-copy or speedup claim. The separate
+`chronological_command_timing_fingerprint` distinguishes exact open/close expiry
+boundaries and the complete window profile, but is not a full account/WFO cache
+identity. A prepared command tape does not imply a Numba-compiled financial
+kernel. See the [route admission](../upgrades/q121-16/EVENT_CHRONOLOGY_SCALAR_ADMISSION.md).
+
+Python V4 retains command metadata used by scoped cancellation. Rust's current
+primitive ABI cannot express `CANCEL_ALL` tag/tag-prefix or campaign/cycle/level
+filters: static routes reject before account creation; callback dispatch rejects
+before sending the unsupported command, retaining any earlier committed account
+prefix. It must not silently widen the cancellation. Native scoped-cancel
+implementation remains open; ordinary encoded symbol/side/type/ID-group filters
+are not rejected by this guard.
 
 ## Late Parent Attachments
 
