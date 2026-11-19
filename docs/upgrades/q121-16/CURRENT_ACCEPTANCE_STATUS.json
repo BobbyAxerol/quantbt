@@ -4,6 +4,25 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "carry_dependency_applicability": {
+      "as_of": "2026-11-19",
+      "report": "docs/upgrades/q121-16/CARRY_APPLICABILITY_REPORT.md",
+      "index": "docs/upgrades/q121-16/carry_applicability_result.json",
+      "status": "NAMED_SOURCE_DISPOSITIONS_NOT_GLOBAL_FINANCIAL_OR_BINARY_QUALIFICATION",
+      "prior_inventory_only_paths_now_named": 50,
+      "distinct_assertion_nodes": 35,
+      "actual_native_accounts": 0,
+      "optimizer_proposals": 0,
+      "native_builds": 0,
+      "fresh_import_initialization_qualified": false,
+      "current_binary_long_account_equivalence": false,
+      "plain_policy_and_permitted_wrapper_distinct": true,
+      "original_public_return": "FAIL_RETAINED_NOT_RECONSTRUCTED",
+      "original_global_python_work": "UNAVAILABLE_NOT_RECONSTRUCTED",
+      "full_r06_complete": false,
+      "whole_phase_complete": false,
+      "ci_release": false
+    },
     "carry_current_source_reuse": {
       "as_of": "2026-11-19",
       "report": "docs/upgrades/q121-16/CARRY_CURRENT_REUSE_REPORT.md",

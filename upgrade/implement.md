@@ -52031,6 +52031,27 @@ source/document preimages/hostcleanup/commit required;0native/account/optimizer/
 fit/build/network/CI/release. Full remaining16.7/16.8scope unchanged.
 
 **Carry current-source reuse result /2026-11-19UTC:**
+Applicability[report](../docs/upgrades/q121-16/CARRY_APPLICABILITY_REPORT.md)/
+[index](../docs/upgrades/q121-16/carry_applicability_result.json):all50previous
+inventory-only paths now have named source dispositions,not50financialPASS.
+35distinct assertions/architecture/main andmergedcoldPASS;0native/account/
+optimizer/build. Main four sharedmodule/twohelper-test/fourregistryproofs,
+30Python/eightlegacy Rust/twobuildtoolreviews;generatedPythoninregistrygrouponly.
+Reached preexistinglineage/financialselector/permittedwrapperASTequal;17support
+sources use13Gitpairs/threeoriginal local-sealpins/onecurrent-only newguard.
+PlainCarrypolicyiswrappedbyFinancialWFO'spermittedprotocol,notdirectordinary
+dispatchthroughoutWFO. AlloldFAIL/lostwork/costskept;freshimport/setup/default
+field/handshake/finalinstalled/currentbinaryaccountingwitnessesremain. No
+completedstudy rerun,noeconomics/defaultchange/R06wholephase/CIreleasePASS.
+Follow-on [dependency applicability admission](../docs/upgrades/q121-16/CARRY_APPLICABILITY_ADMISSION.md)
+under existing full-goal authority,baseline4c1fb58:review actual shared Rust/
+registry dependencies and changed Python caller/import boundaries. Main and
+one read-only sidecar have disjoint scopes;source/metadata16MiBcombined,
+600commandseconds including180publication,RSS512MiB,retained24MiB/scratch16MiB,
+hardstop22:20UTC/5GiBreserve+remainingforecast. Pure negatives/architecture/source
+seal before audit;twohosthashpasses/exactinactivecleanup/commit. No financial
+body/native/account/optimizer/fit/build/install/benchmark/network/CI/release;
+no completedstudy rerun,automaticbinaryparity orscopewaiver.
 [report](../docs/upgrades/q121-16/CARRY_CURRENT_REUSE_REPORT.md),
 [index](../docs/upgrades/q121-16/carry_current_reuse_result.json).
 2,893oldsealed source entries authenticated:2,815unchanged/78changed/0missing,
