@@ -76,4 +76,18 @@ def format_closed_outcomes_section(group: Mapping | None) -> str:
     width = max(len(label) for label, _ in rows)
     lines = ["  Closed Position Episodes (Net)"]
     lines.extend(f"    {label:<{width}}  {value}" for label, value in rows)
+    provenance = group.get("provenance") if available else None
+    account = provenance.get("executed_account_reconciliation") if isinstance(provenance, Mapping) else None
+    if isinstance(account, Mapping):
+        lines.append("  Executed Account Reconciliation")
+        for key, label in (("initial_equity", "Opening Equity"),
+                ("all_episode_realized_net", "All-Episode Realized Net"),
+                ("terminal_unrealized", "Open Unrealized PnL"),
+                ("non_trading_account_adjustment", "Account Adjustment (Non-Trading)"),
+                ("terminal_equity", "Terminal Equity"), ("reconciliation_error", "Reconciliation Error")):
+            value, currency = account.get(key), group.get("currency")
+            text = (f"{value:,.4f} {currency}" if not isinstance(value, bool)
+                and isinstance(value, (int, float)) and math.isfinite(value)
+                and isinstance(currency, str) and currency else "N/A [invalid account observation]")
+            lines.append(f"    {label:<32}  {text}")
     return "\n".join(lines)

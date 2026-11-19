@@ -8,7 +8,8 @@ from .ledger import reduce_ledger
 
 
 _PRODUCER_MODULE = "quantbt.core.executed_outcomes"
-_SOURCE_MODULE = "quantbt.core.outcome_source"
+_SOURCES = (("quantbt.core.outcome_source", "ExecutedOutcomeSourceV1"),
+            ("quantbt.core.intrabar_outcome_source", "IntrabarOutcomeSourceV1"))
 _SOURCE_KEY = "executed_outcome_source_v1"
 _VERSION = "quantbt.closed-outcomes-report.v1"
 
@@ -49,9 +50,8 @@ def completed_outcome_metrics(result):
     if not isinstance(metadata, Mapping):
         return group
     source = metadata.get(_SOURCE_KEY)
-    source_module = sys.modules.get(_SOURCE_MODULE)
-    source_type = vars(source_module).get("ExecutedOutcomeSourceV1") if source_module is not None else None
-    if not isinstance(source_type, type) or type(source) is not source_type:
+    source_types = tuple(vars(sys.modules[module]).get(name) for module, name in _SOURCES if module in sys.modules)
+    if not any(isinstance(source_type, type) and type(source) is source_type for source_type in source_types):
         return group
 
     producer = import_module(_PRODUCER_MODULE)
@@ -86,6 +86,9 @@ def completed_outcome_metrics(result):
 
     reduced = reduce_ledger(produced.ledger, contract).to_metadata()
     group.update(reduced)
+    reconciliation = getattr(produced, "reconciliation", ())
+    if reconciliation:
+        group["provenance"]["executed_account_reconciliation"] = dict(reconciliation)
     if not reduced["provenance"]["population_complete"]:
         group["reason"] = reduced["provenance"]["unavailable_reason"]
     else:

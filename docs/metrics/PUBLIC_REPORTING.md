@@ -10,8 +10,8 @@ not change `tearsheet()` or any optimizer/scientific metric formula.
 
 ## Automatic Closed-Position Outcomes
 
-The admitted native FillReplay V2 **audit** route supplies immutable executed
-account facts. Completed endpoint/result `full_report()` reduces those facts
+The admitted native FillReplay V2 and Rust intrabar **audit** routes supply
+immutable executed account facts. Completed endpoint/result `full_report()` reduces those facts
 through the shared Reporting V1 ledger reducer into `closed_outcomes_v1`.
 `show_metrics()` displays closed count, net win count/rate, net PnL, net profit
 factor and expected net payoff, with units, support and validity. This is a
@@ -29,12 +29,12 @@ The automatic group requires the exact full result, source identity, calendar,
 complete trace and terminal account reconciliation. Scoped clones cannot reuse
 the full population implicitly. Compact/score output and other routes without
 an admitted source return N/A, not a manufactured empty complete ledger.
-Native event/intrabar automatic production remains unqualified here. Closed
+Generic native-event automatic production remains unqualified here. Closed
 actions need their separate authoritative roster and remain unavailable.
 Formatting never replays an account or constructs missing ledger evidence.
 
 ```python
-report = bt.full_report()  # after an admitted FillReplay V2 audit run
+report = bt.full_report()  # after an admitted native audit run
 group = report["closed_outcomes_v1"]
 bt.show_metrics()
 
@@ -48,6 +48,26 @@ Explicit `ReportingRequest(...)` behavior is unchanged and still requires its
 own declared population, scope and evidence. See the
 [executed-outcome qualification](../upgrades/q121-16/EXECUTED_OUTCOMES_REPORTING_REPORT.md)
 for actual native controls and remaining route limitations.
+
+Rust intrabar's versioned native capability is
+`native_intrabar_executed_outcomes_v1`. It records actual accepted quantities,
+owner realized deltas, fee/funding order and any zero-equity liquidation
+adjustment. TP1--TP4 plus a runner are **one position episode**, not five wins.
+The default report separately reconciles opening equity, all-episode realized
+net, open unrealized, non-trading account adjustment and terminal equity. A
+model liquidation adjustment is not silently added to trading PnL or funding;
+it can be positive or negative under the existing zero-equity convention.
+This is simulated native authority, not venue-calibrated liquidation.
+
+The journal has its own bounded audit retention; it does not displace existing
+fill/ambiguity rows. Any missing/truncated necessary detail returns N/A. Native
+score/compact allocate no journal. On older wheels without its capability,
+automatic closed outcomes remain unavailable rather than reconstructed from
+bars. Facts are immutable through result copy/pickle. Recorded holding bars
+remain available, but exact elapsed holding time is N/A because OHLC bar labels
+do not supply precise opening/fill instants. These controls apply to completed
+full-scope results, not implicit cross-fold campaign attribution. See the
+[intrabar outcome qualification](../upgrades/q121-16/INTRABAR_OUTCOMES_REPORT.md).
 
 ## Account Report
 
@@ -136,6 +156,7 @@ convert audit row counts into full counters or charge embedded slippage twice.
 | Legacy vectorized, pct-equity, portfolio, basket/package | Retained equity | Explicit recorded attribution required |
 | Intrabar, command/event, numeric W3 segment | Retained recorded equity | Explicit recorded attribution required |
 | Admitted FillReplay V2 audit | Exact retained native account and full calendar | Automatic `closed_outcomes_v1`, flat-to-flat position episodes; no inferred actions |
+| Admitted Rust intrabar audit | Native journal and full calendar, single or multi-TP | Automatic position episodes and separate account-adjustment reconciliation; no precise intrabar holding clock or inferred actions |
 | Options/Nautilus-compatible result with equity | Recorded equity only; no new domain certification | Do not reinterpret package/settlement tables implicitly |
 | Native V2 compact/audit | Explicit native index; truncated detail disclosed | Never infer completeness from profile name |
 | Scalar/native V2 score | N/A if paths omitted; no rerun | N/A unless separate authoritative ledger supplied |

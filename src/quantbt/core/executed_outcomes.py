@@ -1,5 +1,10 @@
 """Cold executed-outcome producer over an admitted native account witness."""
+from __future__ import annotations
 from dataclasses import dataclass
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from .intrabar_outcome_source import IntrabarOutcomeSourceV1
 
 from ..metrics.report_contracts import ReportingContractV1, ReportingCoverageV1
 from ..metrics.reporting.ledger_inputs import LedgerObservations
@@ -14,7 +19,8 @@ from .outcome_source import (
 class ProducedOutcomesV1:
     ledger: LedgerObservations
     contract: ReportingContractV1
-    source: ExecutedOutcomeSourceV1
+    source: ExecutedOutcomeSourceV1 | IntrabarOutcomeSourceV1
+    reconciliation: tuple = ()
 
 
 def produce_completed_outcomes(result):
@@ -22,6 +28,11 @@ def produce_completed_outcomes(result):
     source = metadata.get("executed_outcome_source_v1")
     if source is None:
         raise OutcomeUnavailable("complete admitted executed-outcome source is not retained")
+    if type(source) is not ExecutedOutcomeSourceV1:
+        from .intrabar_outcome_source import IntrabarOutcomeSourceV1
+        if type(source) is IntrabarOutcomeSourceV1:
+            from .intrabar_outcomes import produce_intrabar_outcomes
+            return produce_intrabar_outcomes(result, source)
     if type(source) is not ExecutedOutcomeSourceV1:
         raise OutcomeInvalid("typed executed-outcome source required")
     if metadata.get("engine_id") != "fill_replay_v2_rust" or metadata.get("accounting_authority") != "linear_gross_cross_v1":

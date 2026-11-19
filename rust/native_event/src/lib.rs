@@ -23,6 +23,7 @@ mod financial_request;
 mod financial_transport;
 mod financial_work;
 mod intrabar_multi_tp;
+mod intrabar_outcomes;
 mod order_output;
 mod order_request;
 mod package_scenario_work;
@@ -108,6 +109,7 @@ fn capabilities(py: Python<'_>) -> PyResult<Bound<'_, PyDict>> {
     values.set_item("native_event_public_scalar_score_v1", true)?;
     values.set_item("native_event_callback_window_v1", true)?;
     values.set_item("native_intrabar_multi_tp_v1", true)?;
+    values.set_item("native_intrabar_executed_outcomes_v1", true)?;
     Ok(values)
 }
 
@@ -2632,6 +2634,7 @@ fn intrabar_result_payload(
         result.multi_tp_liquidation.as_ref(),
         &result.audit.fills,
     )?;
+    intrabar_outcomes::append_payload(py, &payload, &result)?;
 
     if let Some(paths) = result.paths {
         payload.set_item("equity", PyArray1::from_vec(py, paths.equity))?;

@@ -127,6 +127,17 @@ reconstruct account economics from candles. Completed `full_report()` adds
 remain unavailable; an audit profile name alone is not a completeness witness.
 See [public reporting and text migration](PUBLIC_REPORTING.md#automatic-closed-position-outcomes).
 
+The additional `native_intrabar_v1` producer uses the same episode accumulator
+over a versioned native audit journal. The native owner supplies actual realized
+fill deltas, signed funding and explicit zero-equity account adjustments. Net
+trade PnL excludes non-trading adjustments; reconcile them separately with open
+unrealized and terminal equity. Immutable source/fill/path/horizon identity and
+full native counts are mandatory. Truncated journals or necessary fills are
+unavailable. Bar labels and recorded event sequence order the full population;
+exact opening instants are not supplied, so elapsed holding time remains N/A
+while recorded holding bars may be reduced. No venue/strategy-action/whole-WFO
+attribution is inferred by this adapter.
+
 An action is an authoritative action/campaign/package ID. All its obligations
 must be closed/settled; unrelated open account positions do not block closure.
 Opposite-side legs aggregate net PnL **before** action win/loss classification.

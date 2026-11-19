@@ -314,6 +314,9 @@ impl IntrabarRequestV1 {
         state.equity = equity;
         *bar_funding = funding;
         result.total_funding = total;
+        if let Some(outcomes) = result.executed_outcomes.as_mut() {
+            outcomes.record_funding(t, state.position, cost);
+        }
         *flags |= INTRABAR_FLAG_FUNDING;
         Ok(())
     }
@@ -392,11 +395,18 @@ impl IntrabarRequestV1 {
         if reason == INTRABAR_FILL_TAKE_PROFIT {
             fill.target_index = target_index;
         }
+        let position_before = state.position;
         state.equity = equity;
         state.position = residual;
         *bar_fee = next_bar_fee;
         result.total_fee = total_fee;
-        result.record_fill(fill, self.account.contract_size);
+        result.record_fill(
+            fill,
+            self.account.contract_size,
+            position_before,
+            state.position,
+            state.average_entry,
+        );
         result.fill_count = next_fill;
         *sequence = next_sequence;
         if let Some(probe) = work.as_deref_mut() {
@@ -420,6 +430,9 @@ impl IntrabarRequestV1 {
                     maintenance_margin,
                     state.equity,
                 );
+                if let Some(outcomes) = result.executed_outcomes.as_mut() {
+                    outcomes.record_zero_equity_adjustment(t, state.equity);
+                }
                 state.equity = 0.0;
             }
             _ => unreachable!("multi-TP emits only protective exits and liquidation"),

@@ -21,6 +21,24 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Actual native intrabar outcomes,19November2026UTC:**
+[report](INTRABAR_OUTCOMES_REPORT.md),[index](intrabar_outcomes_result.json).
+The existing Rust owner now records versioned audit-only actual realized/
+position/fee/funding facts and separate zero-equity adjustments. Shared
+flat-to-flat attribution feeds the official net report for TP1--4/runner,
+single TP,reversal,session/final exits and funding/liquidation.627current
+Python source tests/142execution/203FFI/34cold-harness testsPASS;738unchanged
+domain/engine nodes dependency-reused. Exactdefault0.4.4wheelca432488...;
+29actual accounts/whole-output cold audits,21old financial comparisons and
+12saved FillReplay group regressionsPASS,no old account rerun. One saved
+account cold-recovered,only28remainingexecuted;factory/identity-oracleFAILs
+kept. Different inactive input fields explain public/helper request IDs by
+zero-account reconstruction;other old financial fields/terminalIDs match
+exactly,not falsely same full inputidentity. Score/compact nojournal;
+truncated/missing authority N/A,bar holding times not invented,no inferred
+actions or venue equivalence. Fullnative-event/CountOnly/P0--P3/WFO/performance/
+final16.8remainOPEN,nooptimizer/CI/release. Hostcustody/cleanupinindex.
+
 **Executed outcomes and official net reporting,19November2026UTC:**
 [report](EXECUTED_OUTCOMES_REPORTING_REPORT.md),
 [index](executed_outcomes_reporting_result.json). First admitted producer uses

@@ -16,9 +16,11 @@ use quantbt_engine::{
 mod entry_margin;
 mod multi_tp;
 mod multi_tp_walk;
+mod outcomes;
 pub use entry_margin::IntrabarEntryMarginPolicyV1;
 use multi_tp::MultiTpCampaignV1;
 pub use multi_tp::{IntrabarMultiTpPlanV1, MultiTpTargetV1, MultiTpTerminalV1};
+pub use outcomes::{IntrabarOutcomeFactV1, IntrabarOutcomeJournalV1};
 
 pub const INTRABAR_LEVEL_ABSOLUTE_PRICE: u8 = 1;
 pub const INTRABAR_LEVEL_PRICE_DISTANCE: u8 = 2;
@@ -507,7 +509,12 @@ impl IntrabarRequestV1 {
         mut work: Option<&mut ExecutionWorkProbeV1>,
     ) -> Result<IntrabarExecutionResultV1, String> {
         let n = self.market.n_bars;
-        let mut result = IntrabarExecutionResultV1::new(self.output, n, self.audit_detail_limit);
+        let mut result = IntrabarExecutionResultV1::new(
+            self.output,
+            n,
+            self.audit_detail_limit,
+            self.account.initial_capital,
+        );
         result.entry_margin_policy_id = self.entry_margin_policy.name();
         let mut state = IntrabarStateV1::new(self.account.initial_capital);
         let mut campaign: Option<MultiTpCampaignV1> = None;
@@ -628,6 +635,9 @@ impl IntrabarRequestV1 {
                         self.contract.same_bar_policy,
                     ),
                     self.account.contract_size,
+                    state.position,
+                    0.0,
+                    state.average_entry,
                 );
                 result.fill_count += 1;
                 if let Some(probe) = work.as_deref_mut() {
@@ -644,6 +654,9 @@ impl IntrabarRequestV1 {
                         maintenance,
                         state.equity,
                     );
+                }
+                if let Some(outcomes) = result.executed_outcomes.as_mut() {
+                    outcomes.record_zero_equity_adjustment(t, state.equity);
                 }
                 state.equity = 0.0;
                 state.clear_position();
@@ -701,6 +714,9 @@ impl IntrabarRequestV1 {
                 state.equity -= cost;
                 bar_funding += cost;
                 result.total_funding += cost;
+                if let Some(outcomes) = result.executed_outcomes.as_mut() {
+                    outcomes.record_funding(t, state.position, cost);
+                }
                 flags |= INTRABAR_FLAG_FUNDING;
             }
 
@@ -768,6 +784,9 @@ impl IntrabarRequestV1 {
                             self.contract.same_bar_policy,
                         ),
                         self.account.contract_size,
+                        state.position,
+                        0.0,
+                        state.average_entry,
                     );
                     result.fill_count += 1;
                     if let Some(probe) = work.as_deref_mut() {
@@ -841,6 +860,9 @@ impl IntrabarRequestV1 {
                         self.contract.same_bar_policy,
                     ),
                     self.account.contract_size,
+                    state.position,
+                    0.0,
+                    state.average_entry,
                 );
                 result.fill_count += 1;
                 if let Some(probe) = work.as_deref_mut() {
@@ -997,6 +1019,9 @@ impl IntrabarRequestV1 {
                         self.contract.same_bar_policy,
                     ),
                     self.account.contract_size,
+                    0.0,
+                    state.position,
+                    state.average_entry,
                 );
                 result.fill_count += 1;
                 if let Some(probe) = work.as_deref_mut() {
@@ -1069,6 +1094,9 @@ impl IntrabarRequestV1 {
                         self.contract.same_bar_policy,
                     ),
                     self.account.contract_size,
+                    state.position,
+                    0.0,
+                    state.average_entry,
                 );
                 result.fill_count += 1;
                 if let Some(probe) = work.as_deref_mut() {
@@ -1124,6 +1152,9 @@ impl IntrabarRequestV1 {
                             self.contract.same_bar_policy,
                         ),
                         self.account.contract_size,
+                        state.position,
+                        0.0,
+                        state.average_entry,
                     );
                     result.fill_count += 1;
                     if let Some(probe) = work.as_deref_mut() {
@@ -1132,6 +1163,9 @@ impl IntrabarRequestV1 {
                     flags |= INTRABAR_FLAG_EXIT_FILLED | INTRABAR_FLAG_LIQUIDATION;
                     state.liquidated = true;
                     state.liquidation_bar = t as i64;
+                    if let Some(outcomes) = result.executed_outcomes.as_mut() {
+                        outcomes.record_zero_equity_adjustment(t, state.equity);
+                    }
                     state.equity = 0.0;
                     state.clear_position();
                 } else {
@@ -1171,6 +1205,9 @@ impl IntrabarRequestV1 {
                 state.equity -= cost;
                 bar_funding += cost;
                 result.total_funding += cost;
+                if let Some(outcomes) = result.executed_outcomes.as_mut() {
+                    outcomes.record_funding(t, state.position, cost);
+                }
                 flags |= INTRABAR_FLAG_FUNDING;
             }
             let (initial_margin, maintenance_margin) = self.margin_at(state.position, close_ref);
@@ -1215,6 +1252,9 @@ impl IntrabarRequestV1 {
                     self.contract.same_bar_policy,
                 ),
                 self.account.contract_size,
+                state.position,
+                0.0,
+                state.average_entry,
             );
             result.fill_count += 1;
             if let Some(probe) = work.as_deref_mut() {
@@ -1235,6 +1275,9 @@ impl IntrabarRequestV1 {
 
         result.final_equity = state.equity;
         result.final_position = state.position;
+        if let Some(outcomes) = result.executed_outcomes.as_mut() {
+            outcomes.finish(&state, self.close(n - 1), self.account.contract_size);
+        }
         result.liquidated = state.liquidated;
         result.liquidation_bar = state.liquidation_bar;
         result.multi_tp_terminal = campaign
@@ -1792,6 +1835,7 @@ pub struct IntrabarExecutionResultV1 {
     pub liquidation_bar: i64,
     pub paths: Option<IntrabarPathsV1>,
     pub audit: IntrabarAuditV1,
+    pub executed_outcomes: Option<IntrabarOutcomeJournalV1>,
     pub session: Option<IntrabarSessionStateV1>,
     pub execution_model_id: &'static str,
     pub metric_contract: MetricContractV2,
@@ -1805,7 +1849,12 @@ pub struct IntrabarExecutionResultV1 {
 }
 
 impl IntrabarExecutionResultV1 {
-    fn new(profile: IntrabarOutputProfileV1, n: usize, audit_limit: usize) -> Self {
+    fn new(
+        profile: IntrabarOutputProfileV1,
+        n: usize,
+        audit_limit: usize,
+        initial_equity: f64,
+    ) -> Self {
         Self {
             entry_margin_policy_id: "legacy_pre_fee_v1",
             output_profile: profile,
@@ -1826,6 +1875,8 @@ impl IntrabarExecutionResultV1 {
             } else {
                 IntrabarAuditV1::with_limit(0)
             },
+            executed_outcomes: (profile == IntrabarOutputProfileV1::Audit)
+                .then(|| IntrabarOutcomeJournalV1::with_limit(audit_limit, initial_equity)),
             session: None,
             execution_model_id: "bar_touch_v1",
             metric_contract: MetricContractV2::crypto_daily(),
@@ -1920,9 +1971,26 @@ impl IntrabarExecutionResultV1 {
             *value += fee;
         }
     }
-    fn record_fill(&mut self, mut fill: IntrabarFillV1, contract_size: f64) {
+    fn record_fill(
+        &mut self,
+        mut fill: IntrabarFillV1,
+        contract_size: f64,
+        position_before: f64,
+        position_after: f64,
+        average_entry: f64,
+    ) {
         fill.campaign_id = self.active_multi_tp_campaign_id;
         self.total_turnover += fill.qty.abs() * fill.price.abs() * contract_size;
+        if let Some(outcomes) = self.executed_outcomes.as_mut() {
+            outcomes.record_fill(
+                self.fill_count,
+                &fill,
+                position_before,
+                position_after,
+                average_entry,
+                contract_size,
+            );
+        }
         if self.output_profile == IntrabarOutputProfileV1::Audit && self.audit.retain() {
             self.audit.fills.push(fill);
         }

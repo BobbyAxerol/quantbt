@@ -51383,6 +51383,40 @@ isimplementationauthority,notpending;fullP0/P1/P2/P3,CountOnly,event/intrabar
 outcomeproduction,WFO/performance/16.8remainmandatory. Hostcustody/cleanup
 recordedinindex;notallroute/software/releasePASS.
 
+**EXM-04/05 actual intrabar outcome continuation /2026-11-19UTC:** baseline7b45d1e,
+[admission](../docs/upgrades/q121-16/INTRABAR_OUTCOMES_ADMISSION.md).
+Qualify the next actual owner,not a price-bar matcher: native intrabar audit
+records its own actual fill position/realized/fee facts,signed funding and
+explicit liquidation zero-equity adjustments. Shared episode accumulator,
+immutable source and existing ReportingV1/default reports preserve partial TP,
+runner/open residuals and net classification. Account adjustments stay separate
+from trade net. Versioned/bounded audit-only journal;legacyfinancial inputs/
+fingerprints/output/accounting unchanged,score/compact no outcome allocation.
+Pure/negative/architecture and offline Rust/FFI gates before one exact wheel and
+<=32tinyclinicalaccounts;old financial packets reused only by valid identity,
+not optimizer/account replay. Opening12:35:42UTC/hardstop15:35:42UTC,2,400command
+seconds,oneworker/thread,source512MiB/native2GiB,RAMavailable512MiB,retained96MiB+
+8publication/scratch3GiB,reserve5GiBpluswhole3,176MiBforecast. Keep every FAIL/
+preimage/output,hosttwohashpasses/exactinactivecleanup. FullP0--P3,event,
+CountOnly,WFO,performance/final16.8stillmandatory;noCI/release/scope reduction.
+
+Current result:[report](../docs/upgrades/q121-16/INTRABAR_OUTCOMES_REPORT.md)/
+[index](../docs/upgrades/q121-16/intrabar_outcomes_result.json).
+627currentPythonsource/142execution/203FFI/34cold-harnessnodesPASS;738domain/
+enginenodesexactdependencyreuse,notnewruns. Oneexactdefault0.4.4wheelca432488...,
+29actualintrabaraccounts/29whole-packetcoldreadbacksPASS;oneactualsavedaccount
+coldrecovered,only28remainingexecuted.21oldnativefinancialpacketsand12old
+FillReplayreportgroupscomparedcold,0oldaccount/optimizer/financialretry.
+PublicfactoryslippagekeywordFAILoccurredbeforeaccount;request-IDoracleFAIL
+kept,public/helperinactiveknobsboundbyzero-accountrequestreconstruction,
+notignoredidentities. Allotheroldfinancialfields/terminalfingerprintsbitmatch.
+Nativeauditfacts/sharedaccumulator/defaultreportkeepactualpartialTP/runner/
+reversal/fundingandliquidationgross/costs;zero-equityaccountadjustmentsremain
+separatefromtradingPnL. Score/compactallocate nojournal;truncated/missing
+authorityN/A;OHLCbarlabelsdonotinventexactholdinginstants/actions/venueproof.
+FullP0--P3,CountOnly,genericnative-eventoutcomes,WFO/performance/16.8stillOPEN.
+Hostcustody/cleanup/source-historybytesinindex,noCI/release/defaultpromotion.
+
 **Current Execution / Resources / Cleanup:** source review and bounded cold
 reducer/pure-resolver audit first; no production financial/default change,
 native import/account, optimizer/model fit/build or CI/release in this lane.

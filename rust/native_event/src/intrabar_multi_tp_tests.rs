@@ -9,6 +9,87 @@ const CELL: [i64; 7] = [1, 10, 1, 1, 1, 5, 1];
 const POLICY: IntrabarEntryMarginPolicyV1 = IntrabarEntryMarginPolicyV1::PostEntryFeeV1;
 
 #[test]
+fn executed_outcomes_export_exact_shape_and_keep_compact_score_omitted() {
+    Python::initialize();
+    Python::attach(|py| {
+        assert!(
+            capabilities(py)
+                .unwrap()
+                .get_item("native_intrabar_executed_outcomes_v1")
+                .unwrap()
+                .unwrap()
+                .extract::<bool>()
+                .unwrap()
+        );
+        for profile in 0_u8..=2 {
+            let kwargs = request_kwargs(py);
+            kwargs.set_item("output_profile", profile).unwrap();
+            kwargs.set_item("close_on_last_bar", true).unwrap();
+            let request = decode_request(py, &kwargs).unwrap();
+            let output = request.call_method0(py, "execute").unwrap();
+            let payload = output.bind(py).cast::<PyDict>().unwrap();
+            if profile != 2 {
+                assert!(
+                    payload
+                        .get_item("executed_outcome_facts_v1")
+                        .unwrap()
+                        .is_none()
+                );
+                assert!(payload.get_item("executed_outcome_i64").unwrap().is_none());
+                assert!(payload.get_item("executed_outcome_f64").unwrap().is_none());
+                continue;
+            }
+            let header = item(payload, "executed_outcome_facts_v1");
+            let header = header.cast::<PyDict>().unwrap();
+            assert_eq!(
+                item(header, "schema").extract::<String>().unwrap(),
+                "quantbt.intrabar.executed_outcomes.v1"
+            );
+            assert_eq!(item(header, "event_count").extract::<u64>().unwrap(), 2);
+            assert_eq!(
+                item(header, "total_realized").extract::<f64>().unwrap(),
+                0.0
+            );
+            assert!(!item(header, "invalid").extract::<bool>().unwrap());
+            let integer = item(payload, "executed_outcome_i64");
+            let integer = integer
+                .extract::<numpy::PyReadonlyArray2<'_, i64>>()
+                .unwrap();
+            let financial = item(payload, "executed_outcome_f64");
+            let financial = financial
+                .extract::<numpy::PyReadonlyArray2<'_, f64>>()
+                .unwrap();
+            assert_eq!(integer.shape(), &[2, 4]);
+            assert_eq!(financial.shape(), &[2, 6]);
+            assert_eq!(integer.as_array().row(0).to_vec(), vec![0, 1, 0, 0]);
+            assert_eq!(integer.as_array().row(1).to_vec(), vec![1, 1, 0, 1]);
+            assert_eq!(financial.as_array()[(0, 3)], 0.4);
+            assert_eq!(financial.as_array()[(1, 3)], 0.4);
+        }
+    });
+}
+
+#[test]
+fn executed_outcomes_truncation_is_explicit_and_preserves_native_totals() {
+    Python::initialize();
+    Python::attach(|py| {
+        let kwargs = request_kwargs(py);
+        kwargs.set_item("output_profile", 2).unwrap();
+        kwargs.set_item("audit_detail_limit", 1).unwrap();
+        kwargs.set_item("close_on_last_bar", true).unwrap();
+        let request = decode_request(py, &kwargs).unwrap();
+        let output = request.call_method0(py, "execute").unwrap();
+        let payload = output.bind(py).cast::<PyDict>().unwrap();
+        let header = item(payload, "executed_outcome_facts_v1");
+        let header = header.cast::<PyDict>().unwrap();
+        assert_eq!(item(header, "retained_rows").extract::<u64>().unwrap(), 1);
+        assert_eq!(item(header, "dropped_rows").extract::<u64>().unwrap(), 1);
+        assert_eq!(item(payload, "fill_count").extract::<u64>().unwrap(), 2);
+        assert_eq!(item(header, "total_fee").extract::<f64>().unwrap(), 0.8);
+    });
+}
+
+#[test]
 fn actual_entry_quota_errors_are_value_errors_with_and_without_work_capture() {
     Python::initialize();
     Python::attach(|py| {

@@ -381,13 +381,15 @@ def prepare_rust_intrabar_request(
         raise NotImplementedError("Rust intrabar authority is certified for one symbol only")
     if len(intent.entry_side) != tape.n_bars:
         raise ValueError("intent length must match market tape")
+    profile = _profile_code(report_level)
+    if profile == 2 and (not isinstance(account.base_currency, str) or not account.base_currency.strip()):
+        raise ValueError("audit intrabar outcomes require an explicit base_currency")
     target_kwargs = multi_tp_request_kwargs(intent, contract, qty_step=qty_step, tick_size=tick_size)
     _native_module()
     bar_timestamp_semantics, same_bar_policy, take_profit_gap_policy = _contract_codes(contract, tape)
     n = tape.n_bars
     level_mode = intent.level_mode.value if hasattr(intent.level_mode, "value") else str(intent.level_mode)
     sizing = sizing_mode.value if hasattr(sizing_mode, "value") else str(sizing_mode)
-    profile = _profile_code(report_level)
     if audit_detail_limit is None:
         audit_detail_limit = multi_tp_detail_limit(intent, n)
 
@@ -510,7 +512,7 @@ def run_rust_intrabar_kernel(
     payload = dict(prepared_request.request.core.execute())
     with retained_intrabar_output(payload):
         return _adapt_rust_intrabar_output(
-            payload=payload, prepared_request=prepared_request, tape=tape, intent=intent,
+            payload=payload, prepared_request=prepared_request, tape=tape, intent=intent, account=account,
             contract=contract, sizing_mode=sizing_mode, fixed_notional=fixed_notional,
             equity_fraction=equity_fraction, risk_fraction=risk_fraction, qty_step=qty_step,
             min_qty=min_qty, min_notional=min_notional, tick_size=tick_size,
@@ -519,7 +521,7 @@ def run_rust_intrabar_kernel(
         )
 
 
-def _adapt_rust_intrabar_output(*, payload, prepared_request, tape, intent, contract,
+def _adapt_rust_intrabar_output(*, payload, prepared_request, tape, intent, account, contract,
         sizing_mode, fixed_notional, equity_fraction, risk_fraction, qty_step,
         min_qty, min_notional, tick_size, session_policy, session_tape, report_level,
         prepared_market, reuse_request):
@@ -614,7 +616,7 @@ def _adapt_rust_intrabar_output(*, payload, prepared_request, tape, intent, cont
         )
     else:
         metadata["session_execution_enabled"] = False
-    return NativeIntrabarKernelResult(
+    result = NativeIntrabarKernelResult(
         equity=pd.Series(np.asarray(payload["equity"], dtype=np.float64), index=index, name="equity"),
         position=pd.Series(np.asarray(payload["position"], dtype=np.float64), index=index, name=f"Position_{tape.symbols[0]}"),
         average_entry=pd.Series(np.asarray(payload["average_entry"], dtype=np.float64), index=index, name="average_entry"),
@@ -635,3 +637,9 @@ def _adapt_rust_intrabar_output(*, payload, prepared_request, tape, intent, cont
         report_level=str(report_level).lower().strip(),
         metadata=metadata,
     )
+    if "executed_outcome_facts_v1" in payload:
+        from ..core.intrabar_outcome_source import build_intrabar_outcome_source
+        metadata["native_account_currency"] = account.base_currency
+        metadata["executed_outcome_source_v1"] = build_intrabar_outcome_source(
+            payload=payload, result=result, tape=tape, account=account)
+    return result

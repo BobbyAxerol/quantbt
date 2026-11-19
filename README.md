@@ -179,7 +179,7 @@ The four populations stay separate: `account_period`, `execution`,
 declared units, and each metric its sample count, coverage and validity.
 Declare the baseline, clock, sampling and annual periods explicitly.
 Completed reports also include `closed_outcomes_v1`: an admitted native
-FillReplay V2 audit account exposes net closed-position-episode statistics;
+FillReplay V2 or Rust intrabar audit account exposes net closed-position-episode statistics;
 unsupported or omitted outcome evidence stays N/A. Default metrics text
 separates this population from legacy bar/state statistics. See
 [automatic outcomes and legacy text migration](docs/metrics/PUBLIC_REPORTING.md#automatic-closed-position-outcomes).
