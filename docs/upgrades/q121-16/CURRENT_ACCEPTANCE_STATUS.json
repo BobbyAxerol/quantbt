@@ -4,6 +4,19 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "intrabar_zero_maintenance_opening": {
+      "as_of": "2026-11-19",
+      "report": "docs/upgrades/q121-16/INTRABAR_ZERO_MM_REPORT.md",
+      "index": "docs/upgrades/q121-16/intrabar_zero_mm_result.json",
+      "status": "ZERO_MM_OPENING_INSOLVENCY_CURRENT_REFERENCE_NATIVE_QUALIFIED_FULL_P0_P3_OPEN",
+      "current_python_tests_pass": 452,
+      "current_reference_accounts": 5,
+      "new_native_accounts": 1,
+      "native_wheel_producers": 0,
+      "previous_native_accounts_rerun": 0,
+      "whole_p0_p3_complete": false,
+      "ci_release": false
+    },
     "intrabar_ordered_risk": {
       "as_of": "2026-11-19",
       "report": "docs/upgrades/q121-16/INTRABAR_ORDERED_RISK_REPORT.md",

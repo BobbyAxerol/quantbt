@@ -191,3 +191,27 @@ def test_reference_integrates_path_with_one_actual_owner(tmp_path, side, qty, mm
     assert result.fills[-1].reason.value == ("liquidation" if qty == 190. else "stop_loss")
     assert result.metadata["execution_contract"] == inputs["contract"].to_metadata()
     assert not int(result.event_flags.iloc[-1]) & int(IntrabarEventFlag.FUNDING)
+
+
+def test_zero_maintenance_opening_insolvency_precedes_rescue_credit(tmp_path):
+    frame = pd.DataFrame([[100.]*4, [100.]*4, [40.]*4], columns=["open", "high", "low", "close"],
+        index=pd.date_range("2024-01-01", periods=3, freq="1h", tz="UTC"))
+    inputs = dict(tape=prepare_market_tape(data=frame, symbols=["SYNTH"], use_funding=True,
+            bar_timestamp_semantics="open", funding_event_timestamps=[frame.index[2]], funding_event_rates=[-.2]),
+        intent=IntrabarIntentTape.from_arrays(entry_side=[1, 0, 0], entry_size=[19.]*3,
+            technical_exit=[False, True, False], level_mode=IntrabarLevelMode.ABSOLUTE_PRICE),
+        account=AccountConfig(initial_capital=1000., leverage=2., maintenance_ratio=0.),
+        contract=ExecutionContract.intrabar_bracket_chronological(same_bar_policy=IntrabarSameBarPolicy.OLHC_PATH,
+            close_on_last_bar=False))
+    root = Path(os.environ.get("Q121_ORDERED_REFERENCE_PACKETS", tmp_path))
+    root.mkdir(parents=True, exist_ok=True)
+    token = str(uuid.uuid4())
+    with gzip.open(root/(token+".input.pkl.gz"), "xb") as stream:
+        pickle.dump(inputs, stream, protocol=5)
+    result = run_intrabar_reference(**inputs)
+    with gzip.open(root/(token+".result.pkl.gz"), "xb") as stream:
+        pickle.dump(result, stream, protocol=5)
+    assert result.liquidated and result.equity.iloc[-1] == 0.
+    assert result.funding.sum() == 0.
+    assert result.fills[-1].reason.value == "liquidation"
+    assert result.fills[-1].price == 40. and result.fills[-1].qty == 19.

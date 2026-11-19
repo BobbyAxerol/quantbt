@@ -21,6 +21,15 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Zero-maintenance opening insolvency,19November2026UTC:**
+[follow-up](INTRABAR_ZERO_MM_REPORT.md),[index](intrabar_zero_mm_result.json).
+Actual pre-fix reference credited152to an already-140opening and returned12;
+new chronological predicate now liquidates before credit,includingMM0.
+452currentPythonPASS(not451+452),fivecurrent reference accounts,onenewnative
+account/fullcold andarchitecturePASS. Exact9cea3280wheel reused,zeroRustchange/
+build/oldnativeaccount replay. Previous13native/204FFI/156execution qualification
+retained in unchanged Rust/adapter scope. FullP0--P3/16.7/16.8remainOPEN.
+
 **Ordered intrabar risk,19November2026UTC:**
 [report](INTRABAR_ORDERED_RISK_REPORT.md),[index](intrabar_ordered_risk_result.json).
 Owner reaffirmed P0--P3implementation approval,not pending. Scalar legacy

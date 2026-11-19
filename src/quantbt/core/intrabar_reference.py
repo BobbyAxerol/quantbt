@@ -354,7 +354,10 @@ def run_intrabar_reference(
             reentry_block_from_previous_bar = bool(protective_exit_on_previous_bar)
             protective_exit_on_previous_bar = False
 
-        if position != 0.0 and _maintenance_breached(equity, position, open_ref, contract_size, account.maintenance_ratio):
+        if position != 0.0 and (
+            _maintenance_breached(equity, position, open_ref, contract_size, account.maintenance_ratio)
+            or (ordered_risk and equity <= 0.0)
+        ):
             side = -1 if position > 0.0 else 1
             price = _market_price(open_ref, side, slippage_rate, tick_size=tick_size)
             fee = abs(position) * price * contract_size * fee_rate

@@ -50718,6 +50718,23 @@ Explicit old-wheel/Numba guards,no defaultpromotion orvenuefidelity. Hosttwo
 protectedhashpasses/exactinactivecleanup are required inindex. FullP0--P3,
 WFO/Numba,original16.7andfinal16.8remainOPEN;this doesnotcloseentirephase.
 
+**P0 Zero-Maintenance Follow-Up /2026-11-19UTC:** before final source freeze,
+register the[bounded zero-MM admission](../docs/upgrades/q121-16/INTRABAR_ZERO_MM_ADMISSION.md).
+Probe one reference opening-insolvency/funding-credit case before any correction;
+then fix only its chronological opening predicate if confirmed. Requalify source
+and one new exact-wheel native control,not the13completed accounts or a build.
+Keep all original receipts;fullP0--P3/16.7/16.8remainOPEN,noCI/release.
+
+Follow-up[result](../docs/upgrades/q121-16/INTRABAR_ZERO_MM_REPORT.md)/
+[index](../docs/upgrades/q121-16/intrabar_zero_mm_result.json):pre-fix reference
+returned12after crediting152to already-140opening atMM0. New chronological
+predicate now handles insolvency before credit.452currentPython/fivecurrent
+reference accounts/onenewnative/fullcold/architecturePASS;exact9cea3280wheel
+reused,zeroRustchange/build/oldnativeaccount replay. Earlier451source count is
+superseded,notadded;previous13native/204FFI/156execution proofs retain only their
+unchanged dependency scope. Host twohashpasses/inactivecleanup inindex.
+FullP0--P3/16.7/16.8remainOPEN,no defaultpromotion/CI/release.
+
 **P0 Source Start / 2026-11-18 UTC:**
 [admission](../docs/upgrades/q121-16/EVENT_CHRONOLOGY_P0_SOURCE_ADMISSION.md),
 baseline0a7c3b0. Establish declared opening valuation/IM/MM and first-passage
