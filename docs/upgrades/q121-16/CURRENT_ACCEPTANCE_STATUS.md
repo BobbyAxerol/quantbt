@@ -21,6 +21,18 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**P0 exact typed native boundary,19November2026UTC:**
+[report](EVENT_CHRONOLOGY_REQUEST_FFI_REPORT.md),[index](event_chronology_request_ffi_result.json).
+182current FFI nodesPASS(13new/169regressions);834library nodes dependency-reused,
+notrerun. Oneexact default0.4.4wheel `dc7a68ba...`;RECORD/origin/handshakePASS.
+20Python/native complete executions across19fixtures,including explicitreset;
+20savedcold audits andfiveprefinance rejectsPASS. Exactexpiry/mask,largeIDs,
+opening/gap/MM/funding/parent/retention/lifetime controls preserve independent
+accounting. Shared FullSession/request,committed Rust output retained before
+adaptation;explicitcoldexports copy,notzero-copy. No financialerror retry,
+optimizer/study rerun orFAIL recovery. Pythoncache/publicconsumer/IR/WFO,
+fullP0/P1--3/performance/16.7/16.8OPEN;noCI/release/defaultpromotion.
+
 **P0 typed chronological library request,19November2026UTC:**
 [report](EVENT_CHRONOLOGY_TYPED_REPORT.md),[index](event_chronology_typed_result.json).
 61domain+655engine+118execution=834current unfiltered nodesPASS;43new named

@@ -72,7 +72,7 @@ pub(crate) fn event_chronology_descriptor_v1(py: Python<'_>) -> PyResult<Bound<'
     Ok(descriptor)
 }
 
-fn configuration_path(path: &str, fingerprint: &str) -> PyResult<ModeledPathV1> {
+pub(crate) fn configuration_path(path: &str, fingerprint: &str) -> PyResult<ModeledPathV1> {
     if fingerprint != CHRONOLOGY_BUNDLE_FINGERPRINT {
         return Err(PyValueError::new_err(
             "chronology bundle fingerprint mismatch",
@@ -470,7 +470,7 @@ fn emit_order_journal(
     Ok(payload.unbind())
 }
 
-fn encode_order_transition<'py>(
+pub(crate) fn encode_order_transition<'py>(
     py: Python<'py>,
     row: &ChronologicalOrderTransitionV1,
 ) -> PyResult<Bound<'py, PyTuple>> {
@@ -1209,7 +1209,7 @@ fn validate(
     Ok(count)
 }
 
-fn encode_record<'py>(
+pub(crate) fn encode_record<'py>(
     py: Python<'py>,
     record: &ChronologyRecordV1,
 ) -> PyResult<Bound<'py, PyTuple>> {

@@ -9,6 +9,8 @@ use std::sync::Arc;
 mod bar_controller_output;
 mod bar_controller_request;
 mod carry_request;
+mod chronological_output;
+mod chronological_request;
 mod execution_runner_work;
 mod execution_work_capture;
 mod feedback_financial;
@@ -98,6 +100,7 @@ fn capabilities(py: Python<'_>) -> PyResult<Bound<'_, PyDict>> {
     values.set_item("native_event_chronological_order_views_v1", true)?;
     values.set_item("native_event_chronological_order_journal_v1", true)?;
     values.set_item("native_event_chronological_batch_v1", true)?;
+    values.set_item("native_event_chronological_request_v2", true)?;
     Ok(values)
 }
 
@@ -10234,6 +10237,14 @@ fn _quantbt_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_class::<prepared_evaluation::NativePreparedEvaluationRuntimeCore>()?;
     module.add_class::<prepared_evaluation::NativePreparedEvaluationMatrixCore>()?;
     module.add_class::<NativeExecutionTemplateCore>()?;
+    module.add_class::<chronological_request::NativeChronologicalTemplateCoreV2>()?;
+    module.add_class::<chronological_request::NativeChronologicalRequestCoreV2>()?;
+    module.add_class::<chronological_request::NativeChronologicalRunnerCoreV2>()?;
+    module.add_class::<chronological_output::NativeChronologicalOutputCore>()?;
+    module.add_function(wrap_pyfunction!(
+        chronological_request::chronological_request_descriptor_v2,
+        module
+    )?)?;
     module.add_class::<feedback_session::NativeFeedbackSessionCore>()?;
     module.add_class::<feedback_session::NativeSessionCheckpointCore>()?;
     module.add_class::<feedback_session::FeedbackStepCore>()?;

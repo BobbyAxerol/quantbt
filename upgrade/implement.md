@@ -50179,6 +50179,31 @@ uses lightweight order protocol;expiry counter follows actual terminalfacts.
 Existing exact native wheel reused,no producer/optimizer/CI/release/speedclaim.
 Typedruntime/IR/Numba/wholeWFO/native scopedcancel/publicMTP/P2/P3/16.7/16.8OPEN.
 
+**P0 typed request FFI continuation / 2026-11-19 UTC:**
+[Admission](../docs/upgrades/q121-16/EVENT_CHRONOLOGY_REQUEST_FFI_ADMISSION.md),
+baseline `2578482`. Expose the qualified immutable template/request and existing
+FullSession runner through focused PyO3 classes; exact UTC plus presence mask,
+schema/capability preflight, complete committed Rust output retained before
+adaptation. Reuse canonical score/path/fill/chronology encoders; no invented V1
+header, new ledger, default or method. Source/pure/format/architecture then
+offline FFI units,one exact default wheel and<=24registered Python executions;
+reuse834library witnesses only by unchanged source identity. Two-hour lane,
+1,800commandseconds,oneworker/thread,RSS512MiBsource/2GiBnative,scratch4GiB,
+retained128MiB+16publication,reserve5GiBpluswhole4,240MiBforecast. Retain all
+FAILs/outputs/preimages/costs;host custody and exactinactive scratch cleanup.
+Cache/IR/WFO/fullP0/P1--3/16.7/16.8stayOPEN;nooptimizer/network/CI/release.
+Current [report](../docs/upgrades/q121-16/EVENT_CHRONOLOGY_REQUEST_FFI_REPORT.md)/
+[index](../docs/upgrades/q121-16/event_chronology_request_ffi_result.json):182FFI
+nodesPASS(13new/169regressions),834unchanged library nodes reused/notrerun.
+Exactdefault0.4.4wheel `dc7a68ba...`,RECORD/origin/schema/handshakePASS.
+20completePython/native executions/19fixtures,includingexplicitreset;
+fivepreflight rejects/20coldpacketsPASS. Opening998.48,gaps618.632/618.328,
+trueMM,exactexpiry/-1ns,largeIDs,funding989.92,parent1020.9156 andretention/
+reset/close lifetime reconcile independently. No financialerror retry/newFAIL/
+optimizer/study rerun. Coldexportcopies retained columns,notzero-copy;
+boundedboundarycertificate only,not Pythoncache/wholepublic/IR/WFO/performance/
+fullP0/P1--3/16.7/16.8. Hostcustody/registered scratchcleanup inindex,noCI/release.
+
 **P0 typed exact-expiry request continuation / 2026-11-19 UTC:**
 [Admission](../docs/upgrades/q121-16/EVENT_CHRONOLOGY_TYPED_ADMISSION.md),
 baseline `2a55d9d`. Extend immutable V2 preparation with a typed chronological
