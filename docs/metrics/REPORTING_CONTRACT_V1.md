@@ -116,6 +116,17 @@ Do not choose a new matching or cost-allocation algorithm in reporting.
 Partial exits, scale-in/out, reversals, rejection and forced closure require
 existing completed identities/cost allocation; insufficient inputs yield N/A.
 
+The versioned `native_fill_replay_v2` executed-outcome producer admits actual
+audit-account before/after positions, realized PnL, cash, fees and signed funding.
+Its immutable source binds the full trace, result paths, native counters,
+terminal totals, currency and horizon. It records flat-to-flat position episodes;
+partial exits accumulate, reversals split the actual fee pro rata closed/opened
+quantity, and open residuals remain open. It does not infer strategy actions or
+reconstruct account economics from candles. Completed `full_report()` adds
+`closed_outcomes_v1` through these existing reducers. Other/unretained producers
+remain unavailable; an audit profile name alone is not a completeness witness.
+See [public reporting and text migration](PUBLIC_REPORTING.md#automatic-closed-position-outcomes).
+
 An action is an authoritative action/campaign/package ID. All its obligations
 must be closed/settled; unrelated open account positions do not block closure.
 Opposite-side legs aggregate net PnL **before** action win/loss classification.

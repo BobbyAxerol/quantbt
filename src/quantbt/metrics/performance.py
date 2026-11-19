@@ -605,8 +605,10 @@ def full_report(result: BacktestResult, trading_days: int = 365) -> Dict:
     Returns an ordered dict of all key metrics.
     Suitable for programmatic use; viz/tearsheet renders it.
     """
+    from .reporting.completed_outcomes import completed_outcome_metrics
+
     positions = result.positions[[f"Position_{sym}" for sym in result.symbols]].to_numpy(dtype=np.float64)
-    return compute_performance_metrics(
+    report = compute_performance_metrics(
         timestamps=result.equity.index,
         equity=result.equity.to_numpy(dtype=np.float64),
         returns=result.returns.to_numpy(dtype=np.float64),
@@ -616,3 +618,5 @@ def full_report(result: BacktestResult, trading_days: int = 365) -> Dict:
         liquidated=bool(result.liquidated),
         trading_days=trading_days,
     )
+    report["closed_outcomes_v1"] = completed_outcome_metrics(result)
+    return report

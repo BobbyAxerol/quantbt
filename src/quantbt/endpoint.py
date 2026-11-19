@@ -4766,7 +4766,20 @@ def _fills_to_frame(fills) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def format_metrics_report(report: Dict) -> str:
+def format_metrics_report(report: Dict, *, display_version: str = "closed_outcomes_v1") -> str:
+    """Render completed metrics with an explicit, versioned display policy."""
+    if display_version == "legacy_v1":
+        return _format_metrics_report_legacy_v1(report)
+    if display_version != "closed_outcomes_v1":
+        raise ValueError(f"unknown metrics display_version: {display_version!r}")
+    from .metrics.reporting.closed_display import format_closed_outcomes_section, legacy_population_labels_for_display
+
+    legacy = _format_metrics_report_legacy_v1(legacy_population_labels_for_display(report))
+    section = format_closed_outcomes_section(report.get("closed_outcomes_v1"))
+    return legacy + "\n" + section + "\n"
+
+
+def _format_metrics_report_legacy_v1(report: Dict) -> str:
     """
     Format a metrics dictionary as a legacy-style text report.
 

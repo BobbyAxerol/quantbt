@@ -3,8 +3,51 @@
 Reporting observes a **completed result**. It does not rerun execution, change
 account state, allocate guessed trades or alter WFO/meta scoring. The optional
 `reporting=` keyword is available on endpoint/result `full_report()`,
-`show_metrics()` and `quick_plot()`. Existing calls and dictionaries are unchanged.
-`tearsheet()` and `quantbt.metrics.full_report()` retain their legacy contract.
+`show_metrics()` and `quick_plot()`. Existing call signatures and legacy numeric
+keys are retained. Completed `full_report()` adds `closed_outcomes_v1`; default
+metrics text includes its clearly named net closed-position section. This does
+not change `tearsheet()` or any optimizer/scientific metric formula.
+
+## Automatic Closed-Position Outcomes
+
+The admitted native FillReplay V2 **audit** route supplies immutable executed
+account facts. Completed endpoint/result `full_report()` reduces those facts
+through the shared Reporting V1 ledger reducer into `closed_outcomes_v1`.
+`show_metrics()` displays closed count, net win count/rate, net PnL, net profit
+factor and expected net payoff, with units, support and validity. This is a
+position episode, not an individual fill, order or strategy campaign.
+
+An episode runs from flat to flat per symbol. Scale-ins and partial exits stay
+together; a reversal closes one episode and starts another. Actual native
+realized PnL is authority, not a price-based rematching algorithm. Recorded
+fees and signed funding are allocated once; a reversal's single fee is split
+by actual closed/opened quantity. Embedded slippage is not charged twice.
+Open episodes remain open and do not enter closed win rate. Breakevens stay in
+the closed denominator; zero closed episodes has undefined win rate, not 0%.
+
+The automatic group requires the exact full result, source identity, calendar,
+complete trace and terminal account reconciliation. Scoped clones cannot reuse
+the full population implicitly. Compact/score output and other routes without
+an admitted source return N/A, not a manufactured empty complete ledger.
+Native event/intrabar automatic production remains unqualified here. Closed
+actions need their separate authoritative roster and remain unavailable.
+Formatting never replays an account or constructs missing ledger evidence.
+
+```python
+report = bt.full_report()  # after an admitted FillReplay V2 audit run
+group = report["closed_outcomes_v1"]
+bt.show_metrics()
+
+from quantbt.endpoint import format_metrics_report
+old_text = format_metrics_report(report, display_version="legacy_v1")
+```
+
+`legacy_v1` reproduces the old formatter text explicitly. Default text labels
+the compatibility metrics as state/period populations, never closed trades.
+Explicit `ReportingRequest(...)` behavior is unchanged and still requires its
+own declared population, scope and evidence. See the
+[executed-outcome qualification](../upgrades/q121-16/EXECUTED_OUTCOMES_REPORTING_REPORT.md)
+for actual native controls and remaining route limitations.
 
 ## Account Report
 
@@ -92,6 +135,7 @@ convert audit row counts into full counters or charge embedded slippage twice.
 |---|---|---|
 | Legacy vectorized, pct-equity, portfolio, basket/package | Retained equity | Explicit recorded attribution required |
 | Intrabar, command/event, numeric W3 segment | Retained recorded equity | Explicit recorded attribution required |
+| Admitted FillReplay V2 audit | Exact retained native account and full calendar | Automatic `closed_outcomes_v1`, flat-to-flat position episodes; no inferred actions |
 | Options/Nautilus-compatible result with equity | Recorded equity only; no new domain certification | Do not reinterpret package/settlement tables implicitly |
 | Native V2 compact/audit | Explicit native index; truncated detail disclosed | Never infer completeness from profile name |
 | Scalar/native V2 score | N/A if paths omitted; no rerun | N/A unless separate authoritative ledger supplied |

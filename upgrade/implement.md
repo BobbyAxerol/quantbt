@@ -51350,6 +51350,39 @@ proof that every current fill is wrong.
 | EXM-05 | Integrate clearly named closed-trade/action win rate, count, net PnL, PF and expectancy into official metrics/show_metrics through shared reducers. Register additive/versioned default-display migration before patch; legacy state/period metrics remain explicitly labeled compatibility fields and do not change optimizer objectives. | Completed-observation counterexamples, default/opt-in/JSON/text/scope/retention tests; bar hit rate cannot substitute for closed outcomes; no hidden account replay or optional-ledger materialization on score hot paths. |
 | EXM-06 | Reconcile every fix with current16.7work/performance and final16.8source/artifact/docs/privacy coverage. | Rerun only invalidated proof; affected native build requires fresh source/artifact admission. Present overall scope, remaining debt, accepted limits and economics to the owner before requesting CI/release. |
 
+**EXM-04/05 executed-facts/report continuation /2026-11-19UTC:** baseline793f2da,
+[admission](../docs/upgrades/q121-16/EXECUTED_OUTCOMES_REPORTING_ADMISSION.md).
+Connect existing native FillReplayV2 audit owner facts to a shared immutable
+source witness/position-episode producer,then existing ReportingV1 reducers and
+official completed full_report/show_metrics. No bar/target matching or second
+account:realized deltas/actualfee/signedfunding/positiontransitions are native
+facts. Freeze flat-to-flat episodes,partial accumulation,reversal fee split by
+actual closed/opened quantities,missing actions UNAVAILABLE and strict complete
+scope/terminal/source/currency checks. Register additive closed_outcomes_v1 and
+default clearlynamed net closed-episode statistics;legacy numeric/scientific
+keys unchanged,explicit legacy_v1 text reproduction. Pure/negative/ownership/
+architecture before exact unchanged01df3084wheel staging/at most16tinypublic
+accounts;no build/optimizer/research rerun. Openingread11:55:24UTC/hardstop13:55:24UTC,
+1,200commandseconds,oneworker/thread,source512MiB/runtime2GiB,RAMavailable512MiB,
+retained48MiB+8publication/scratch128MiB,reserve5GiB+whole184MiBforecast.
+Preserve every FAIL/fulloutput/source preimage,hosttwohashpasses/exactinactive
+cleanup. Other native-event/intrabar/CountOnly/venue/WFO/fullEXM04--05/16.7/16.8
+remainmandatory;this first-source integration is not a scope reduction orrelease.
+
+Current result:[report](../docs/upgrades/q121-16/EXECUTED_OUTCOMES_REPORTING_REPORT.md)/
+[index](../docs/upgrades/q121-16/executed_outcomes_reporting_result.json).
+137source/reducer/display tests/architecturePASS;exactunchanged01df3084wheel
+reused,12actualnativeaccounts+onelegacydisplayaccount,13completecoldpackets/
+11account-pathmutationrejectsPASS. Flat-to-flat nativepositionepisodesretain
+partialgross/costs,reversalsignedquantityfees,fundingcredits/openresiduals;
+nativecash/realized/acceptedcountsreconcilewithoutaccountreplay. Official
+full_report/show_metricsaddsnetclosedgroup;legacykeys/objectivesunchanged,
+explicitlegacy_v1textmatches. Missingcompact/otherrouteauthorityreturnsN/A,
+notzerowins/inferredactions.0build/optimizer/financialretry. OwnerP0--P3approval
+isimplementationauthority,notpending;fullP0/P1/P2/P3,CountOnly,event/intrabar
+outcomeproduction,WFO/performance/16.8remainmandatory. Hostcustody/cleanup
+recordedinindex;notallroute/software/releasePASS.
+
 **Current Execution / Resources / Cleanup:** source review and bounded cold
 reducer/pure-resolver audit first; no production financial/default change,
 native import/account, optimizer/model fit/build or CI/release in this lane.

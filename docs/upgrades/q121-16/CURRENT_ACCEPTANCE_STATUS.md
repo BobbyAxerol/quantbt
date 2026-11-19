@@ -21,6 +21,21 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Executed outcomes and official net reporting,19November2026UTC:**
+[report](EXECUTED_OUTCOMES_REPORTING_REPORT.md),
+[index](executed_outcomes_reporting_result.json). First admitted producer uses
+actual native FillReplayV2 audit facts, not candle-based fill matching or a new
+account. Immutable source/full-calendar/terminal reconciliation precedes shared
+closed-position-episode reducers. Partial reductions, scale-in, reversal fee
+allocation, funding signs and open residuals are explicit.137source/reducer/
+display tests,architecture,12actual native accounts,onelegacy display account
+and13complete cold packetsPASS.11public-path mutation rejectsPASS. Legacy
+scientific keys match;defaultfull_report/show_metrics adds clearly named net
+closed outcomes;explicitlegacy_v1 formatter retains oldtext. Compact and missing
+authority remainN/A,noinferredactions. Exact01df3084wheel reused unchanged,
+0build/optimizer/financialretry. Native-event/intrabar automatic outcomes,
+CountOnly,fullP0--P3/WFO/performance/final16.8remainOPEN;noCI/release.
+
 **Existing intrabar multi-TP public/prepared route,19November2026UTC:**
 [report](INTRABAR_MULTI_TP_PUBLIC_REPORT.md),
 [index](intrabar_multi_tp_public_result.json). Existing Rust endpoint,prepared
