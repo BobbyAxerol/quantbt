@@ -752,3 +752,25 @@ def test_projection_trace_carries_exact_opening_and_closing_clock_for_audit(cold
         assert event.metadata["close_timestamp_ns"] == 20
         assert event.metadata["path"] == "OHLC"
         assert event.metadata["timestamp_semantics"] == "bar_close_label_with_modeled_phase"
+
+
+def test_batch_compaction_keeps_later_command_sources_until_all_rows_project(cold):
+    owner = Owner(cold, ids=("alpha", "beta"), retain=False)
+    projection = cold.Projection(owner)
+    first, second = place(cold, "alpha"), place(cold, "beta")
+    prepare(projection, (first, second), (0, 1))
+    projection.defer_compaction = True
+    for bar, command, code in ((1, first, 0), (2, second, 1)):
+        projection.commands = (command,)
+        packet = step_payload(cold, bar=bar, semantic=projection.native_cursor,
+            event_begin=(bar-1)*2, fill_begin=bar-1,
+            events=((0,0,code,-1,0,0),(4,1,code,-1,0,0)),
+            fills=((code,0,1,1.0,100.0,0.0,0,0,0),))
+        facts = (fact(0,0,code,source=code),fact(1,4,code,status=1,source=code,filled=1.0))
+        projection.consume(bar,packet,views_payload(cold,(disposition(0,code,0,code),),bar=bar),
+            journal_payload(cold,facts,bar=bar))
+        assert projection.sources[1] is second
+    projection.defer_compaction = False
+    projection._compact()
+    assert projection.sources == projection.states == projection.creators == {}
+    assert owner.orders == owner.fills == owner.events == []

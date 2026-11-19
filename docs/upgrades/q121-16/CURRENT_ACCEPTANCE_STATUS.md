@@ -21,6 +21,19 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**P0 bounded native batch result,19November2026UTC:**
+[report](EVENT_CHRONOLOGY_BATCH_REPORT.md),
+[index](event_chronology_batch_result.json).421unique source/cold nodes by
+284+136+one dependency-checked union,876Rust nodes andone exact default wheel.
+Twenty-nine new public accounts andfour fresh/reset/segmentation runs allPASS;
+33cold outputsPASS,zero financial retry/optimizer. Originalopen100/later-adverse
+public shape now has named current Rust controls:998.48;solventgap exits retain
+618.632/618.328;true openingMMfailure stillliquidates. StaticV4uses1..16bar
+chunks in the same financialowner;callbacks remain perstep. This proves bounded
+correctness/ownership,not speedup,learned future-mutation orwhole-WFO. Oneoriginal
+fixture-importFAIL and prelaunch errors remain. Prepared/Numba/IR/fullP0,
+sharedmultiTP/venueprofiles/closedoutcomes and16.7/16.8remainOPEN. NoCI/release.
+
 **P0 bounded public Rust integration,19November2026UTC:**
 [report](EVENT_CHRONOLOGY_PUBLIC_RUST_REPORT.md),
 [index](event_chronology_public_rust_result.json).318unique qualified source/

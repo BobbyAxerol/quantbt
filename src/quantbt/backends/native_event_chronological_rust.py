@@ -45,11 +45,14 @@ class RustChronologyProjection:
         self.sequence = 0
         self.commands = ()
         self.raw_active = ()
+        self.defer_compaction = False
         owner.orders = []
         owner._chronology_source_commands = []
         owner._chronology_dropped_commands = []
         owner._chronology_command_outcomes = []
         owner._chronology_liquidation = None
+        owner._chronology_last_batch = None
+        owner._chronology_last_batch_input = None
 
     def public_id(self, code):
         if code < 0 or code in self.anonymous:
@@ -143,6 +146,13 @@ class RustChronologyProjection:
             n_symbols=len(owner.symbols), legacy_event_count=base["event_count"],
             command_count=len(self.commands), unprocessed_due_liquidation=unprocessed)
         journal = decode_chronological_order_journal_v1(journal_payload, step=step, n_symbols=len(owner.symbols))
+        return self._consume_decoded(bar, step, views, journal)
+
+    def _consume_decoded(self, bar, step, views, journal):
+        owner = self.owner
+        _need(step.bar_index == views.bar_index == journal.bar_index == bar,
+              "decoded step/order frontiers disagree")
+        base = step.base_values()
         for disposition in views.command_dispositions:
             facts = [fact for fact in journal.records if disposition[8] <= fact[0] < disposition[9]]
             if disposition[2] in {1, 4}:
@@ -189,12 +199,16 @@ class RustChronologyProjection:
         counters["native_semantic_event_count"] = self.native_cursor
         counters["public_chronological_event_count"] = self.public_cursor
         counters["native_order_journal_rows"] = counters.get("native_order_journal_rows", 0) + len(journal.records)
-        if not owner.retain_terminal_orders:
+        if not self.defer_compaction:
+            self._compact()
+        return step
+
+    def _compact(self):
+        if not self.owner.retain_terminal_orders:
             self.states = {code: state for code, state in self.states.items() if state.status == 0}
             live_sources = {state.command_index for state in self.states.values()}
             self.sources = {source: command for source, command in self.sources.items() if source in live_sources}
             self.creators = {code: command for code, command in self.creators.items() if code in self.states}
-        return step
 
     def materialize_active(self):
         owner = self.owner

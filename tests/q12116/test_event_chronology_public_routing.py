@@ -37,6 +37,8 @@ CAPABILITIES = (
     "native_event_chronological_order_views_v1",
     "native_event_chronological_order_journal_v1",
 )
+BATCH_CAPABILITY = "native_event_chronological_batch_v1"
+STATIC_CAPABILITIES = (*CAPABILITIES, BATCH_CAPABILITY)
 NORMALIZED = ("chronological_step_v1", "chronological_order_views_v1", "chronological_order_journal_v1")
 LEGACY_CLOCKS = (EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE, EVENT_LIFECYCLE_V3_NEXT_OPEN)
 
@@ -61,7 +63,7 @@ def wheel_status(*, missing=(), old_product=False):
     if old_product:
         descriptor["product_registry_fingerprint"] = BASELINE_PRODUCT_FINGERPRINT
     raw = {name: True for name in NATIVE_EVENT_EXTENSION_CAPABILITIES}
-    raw.update({name: True for name in CAPABILITIES})
+    raw.update({name: True for name in STATIC_CAPABILITIES})
     raw.update({name: False for name in missing})
     raw[EVENT_LIFECYCLE_V4_CHRONOLOGICAL] = True  # Not a routing capability.
     module = ModuleType("_quantbt_native")
@@ -86,7 +88,9 @@ def resolve(*, requested="rust", status=None, mode="static_commands", report="au
     return bridge.resolve_native_event_backend(
         requested=requested, extension_status=status, workload_id="event_chronological_v4",
         execution_contract_id=EVENT_LIFECYCLE_V4_CHRONOLOGICAL, strategy_mode=mode,
-        profile=report, required_capabilities=CAPABILITIES, environment={},
+        profile=report,
+        required_capabilities=STATIC_CAPABILITIES if mode == "static_commands" else CAPABILITIES,
+        environment={},
     )
 
 
@@ -125,13 +129,30 @@ def test_generator_rejects_v4_promotion_declaration(monkeypatch, field, value):
         generator.load_and_validate()
 
 
-@pytest.mark.parametrize("enabled", CAPABILITIES)
+@pytest.mark.parametrize("enabled", STATIC_CAPABILITIES)
 def test_transport_capabilities_normalize_independently(enabled):
     normalized = normalize_native_event_capabilities({"native_event_v2_full_contract": True, enabled: True})
-    for raw, canonical in zip(CAPABILITIES, NORMALIZED):
+    names = (*NORMALIZED, "chronological_batch_v1")
+    for raw, canonical in zip(STATIC_CAPABILITIES, names):
         assert normalized[canonical] is (raw == enabled)
     old = normalize_native_event_capabilities({EVENT_LIFECYCLE_V4_CHRONOLOGICAL: True})
-    assert not any(old[name] for name in NORMALIZED)
+    assert not any(old[name] for name in names)
+
+
+def test_batch_capability_is_not_implied_by_base_v4_or_legacy_batch_flags():
+    raw = {name: True for name in CAPABILITIES}
+    raw.update(native_event_v2_full_contract=True, rust_batched_tape=True, core_abi_0_5=True)
+    normalized = normalize_native_event_capabilities(raw)
+    assert all(normalized[name] for name in NORMALIZED)
+    assert normalized["chronological_batch_v1"] is False
+
+
+def test_missing_batch_rejects_static_routing_but_not_callbacks():
+    status = wheel_status(missing=(BATCH_CAPABILITY,))
+    assert status.compatible
+    with pytest.raises(bridge.NativeEventRustBackendError, match="native_missing_capabilities"):
+        resolve(status=status, mode="static_commands")
+    assert resolve(status=status, mode="python_callback_compat").resolved == "rust"
 
 
 @pytest.mark.parametrize("mode", ("static_commands", "python_callback_compat"))
@@ -367,7 +388,8 @@ def test_planner_unsupported_v4_modes_reject_before_native_probe(workload, mode,
         resolve_execution_plan(request, rust_capability_loader=forbidden, environment={})
 
 
-def test_static_rust_v4_hands_off_to_existing_chronology_helper_without_owner_creation(monkeypatch):
+@pytest.mark.parametrize("missing_batch", (False, True))
+def test_static_rust_v4_requires_batch_before_existing_chronology_handoff(monkeypatch, missing_batch):
     idx = pd.date_range("2026-01-01", periods=2, freq="h", tz="UTC")
     chronology = ChronologicalOHLCV1(tuple(int(value) - 1 for value in idx.asi8), "OHLC")
     engine = routing.NativeEventBackend(routing.NativeEventConfig(
@@ -376,16 +398,17 @@ def test_static_rust_v4_hands_off_to_existing_chronology_helper_without_owner_cr
     market = SimpleNamespace(idx=idx, symbols=("x",), signature=engine._market_signature(idx, ["x"]),
         closes=np.full((2, 1), 100.0), highs=np.full((2, 1), 100.0), lows=np.full((2, 1), 100.0),
         funding=np.zeros((2, 1)), is_funding_bar=np.zeros(2, dtype=bool))
-    selection = resolve(status=wheel_status())
+    status = wheel_status(missing=(BATCH_CAPABILITY,) if missing_batch else ())
     seen = {}
     def select(**kwargs):
         seen["selection"] = kwargs
-        return selection
+        return bridge.resolve_native_event_backend(extension_status=status, environment={}, **kwargs)
     def quantities(**kwargs):
         seen["defer_notional"] = kwargs["defer_notional"]
         return (), {"changed_count": 0, "dropped_count": 0}
     marker = object()
     def handoff(owner, **kwargs):
+        seen["handoff"] = True
         assert owner is engine
         assert kwargs["selection"].resolved == "rust" and kwargs["chronology"] is chronology
         return marker
@@ -395,19 +418,27 @@ def test_static_rust_v4_hands_off_to_existing_chronology_helper_without_owner_cr
     monkeypatch.setattr(engine, "_apply_command_quantity_constraints", quantities)
     monkeypatch.setattr(engine, "compile_order_commands", lambda **kwargs: SimpleNamespace())
     monkeypatch.setattr(import_module("quantbt.backends.native_event_chronological_public"), "run_static", handoff)
-    result = engine.run_order_commands(datetime_index=idx, commands=(), closes={}, market_arrays=market,
+    kwargs = dict(datetime_index=idx, commands=(), closes={}, market_arrays=market,
         symbols=["x"], _prepared_opens_arr=np.full((2, 1), 100.0))
-    assert result is marker and seen["defer_notional"] is True
+    if missing_batch:
+        with pytest.raises(bridge.NativeEventRustBackendError, match="native_missing_capabilities"):
+            engine.run_order_commands(**kwargs)
+        assert "handoff" not in seen and "defer_notional" not in seen
+    else:
+        assert engine.run_order_commands(**kwargs) is marker
+        assert seen["defer_notional"] is True and seen["handoff"] is True
     assert seen["selection"]["workload_id"] == "event_chronological_v4"
-    assert set(CAPABILITIES).issubset(seen["selection"]["required_capabilities"])
+    assert set(STATIC_CAPABILITIES).issubset(seen["selection"]["required_capabilities"])
 
 
-def test_callback_rust_v4_declares_transports_without_callback_or_owner_creation(monkeypatch):
+@pytest.mark.parametrize("missing_batch", (False, True))
+def test_callback_rust_v4_declares_transports_without_callback_or_owner_creation(monkeypatch, missing_batch):
     engine = routing.NativeEventBackend(routing.NativeEventConfig(
         account=AccountConfig(initial_capital=1000.0), native_backend="python",
         execution_contract=profile(), reactive_kernel_mode="single_pass", audit_mode="native_trace"))
     engine.config = replace(engine.config, native_backend="rust")
-    engine._backend_selection = resolve(status=wheel_status(), mode="python_callback_compat")
+    status = wheel_status(missing=(BATCH_CAPABILITY,) if missing_batch else ())
+    engine._backend_selection = resolve(status=status, mode="python_callback_compat")
     monkeypatch.setattr(engine, "_runtime_route_selection", lambda selection: selection)
     monkeypatch.setattr(engine, "_record_runtime_route", lambda selection: None)
     adapter = SimpleNamespace(requirements=SimpleNamespace(active_orders="none", context_mode="view"), strategy_id="routing-only")

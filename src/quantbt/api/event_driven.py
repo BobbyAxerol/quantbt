@@ -124,7 +124,7 @@ def execute_native_event_lifecycle(
             "bar_fill_reason_v1",
         )
     if chronology is not None:
-        required += _CHRONOLOGY_RUST_CAPABILITIES
+        required += _CHRONOLOGY_RUST_CAPABILITIES + ("native_event_chronological_batch_v1",)
     profile = _profile(report_level)
     request = BacktestRequest(
         endpoint_mode="orders",

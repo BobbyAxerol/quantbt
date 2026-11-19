@@ -1,7 +1,9 @@
 """Bounded public V4 admission controls. Authoring is not an execution receipt.
 
-109 planned successful public calls, plus 25 prelaunch rejection attempts; no
-private-owner execution, native extension, optimizer, compilation, or replay.
+109 planned successful public calls, unchanged. The historical admission had
+25 prelaunch rejection fixtures; current source has 23 after moving Rust static
+and callback admission to pure positive/missing-capability routing witnesses.
+No private-owner execution, native extension, optimizer, compilation, or replay.
 The parent must finish source writers and seal inputs before collecting/running.
 Every attempted call is retained before assertions, including expected errors.
 """
@@ -786,7 +788,7 @@ def test_invalid_sources_reject_before_owner(api, capture, forbid_owner, defect)
 
 
 @pytest.mark.parametrize("unsupported", (
-    "rust_static", "rust_reactive", "numeric_every_bar_v1", "numeric_sparse_wake_v1",
+    "numeric_every_bar_v1", "numeric_sparse_wake_v1",
     "numeric_block_intent_v1",
     "replay_certified", "audit_replay", "precompiled", "prepared_without_openings",
     "mismatched_override",
@@ -798,11 +800,9 @@ def test_unsupported_consumers_reject_before_owner(api, capture, forbid_owner, u
     options = dict(account=api["AccountConfig"](initial_capital=1000),
                    execution_contract=profile, native_backend="python",
                    reactive_kernel_mode="single_pass", audit_mode="native_trace")
-    reactive = unsupported in {"rust_reactive", "numeric_every_bar_v1", "numeric_sparse_wake_v1",
+    reactive = unsupported in {"numeric_every_bar_v1", "numeric_sparse_wake_v1",
                               "numeric_block_intent_v1", "replay_certified", "audit_replay"}
-    if unsupported.startswith("rust_"):
-        options["native_backend"] = "rust"
-    elif unsupported.startswith("numeric_"):
+    if unsupported.startswith("numeric_"):
         options["reactive_runtime"] = unsupported
     elif unsupported == "replay_certified":
         options["reactive_kernel_mode"] = "replay_certified"

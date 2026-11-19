@@ -254,7 +254,7 @@ pub struct StepCounters {
     pub last_reject_code: i64,
 }
 
-#[derive(Default)]
+#[derive(Clone, Default)]
 pub struct FillBuffer {
     pub order_id: Vec<i64>,
     pub symbol: Vec<i64>,
@@ -322,7 +322,7 @@ impl FillBuffer {
     }
 }
 
-#[derive(Default)]
+#[derive(Clone, Default)]
 pub struct EventBuffer {
     pub kind: Vec<i64>,
     pub status: Vec<i64>,
@@ -377,7 +377,7 @@ impl EventBuffer {
     }
 }
 
-#[derive(Default)]
+#[derive(Clone, Default)]
 pub struct ActiveOrderBuffer {
     pub order_id: Vec<i64>,
     pub symbol: Vec<i64>,
@@ -461,7 +461,7 @@ impl ActiveOrderBuffer {
     }
 }
 
-#[derive(Default)]
+#[derive(Clone, Default)]
 pub struct StepBuffers {
     pub fills: FillBuffer,
     pub events: EventBuffer,

@@ -63,10 +63,32 @@ def run_static(backend, *, chronology, compiled, commands, level, plan, selectio
             bar = int(compiled.command_bar[row])
             if bar < len(idx):
                 owner.schedule(bar, (command,))
-        for bar in range(len(idx)):
-            backend._runtime_safe_point()
-            owner.process_bar(bar)
-            owner.release_bar_payload(bar)
+        if selection.resolved == "rust":
+            first = 0
+            while first < len(idx):
+                backend._runtime_safe_point()
+                if len(owner.scheduled.get(first, ())) > 4096:
+                    owner.process_bar(first)
+                    owner.release_bar_payload(first)
+                    owner.execution_counters["static_native_step_compat_bars"] = (
+                        owner.execution_counters.get("static_native_step_compat_bars", 0) + 1)
+                    first += 1
+                else:
+                    end, rows = first, 0
+                    while end < len(idx) and end - first < 16:
+                        count = len(owner.scheduled.get(end, ()))
+                        if rows + count > 4096:
+                            break
+                        rows += count
+                        end += 1
+                    owner.process_static_batch(first, end)
+                    first = end
+                backend._runtime_safe_point()
+        else:
+            for bar in range(len(idx)):
+                backend._runtime_safe_point()
+                owner.process_bar(bar)
+                owner.release_bar_payload(bar)
         if plan.materialize_active_orders:
             owner.materialize_terminal_active_orders()
         owner.finalize_context_observability()
@@ -78,6 +100,11 @@ def run_static(backend, *, chronology, compiled, commands, level, plan, selectio
         result.metadata.update(engine="event_v4_static_single_pass", state_owner=selection.resolved,
             authoritative_mutable_state_count=1, primary_engine_runs=1, oracle_engine_runs=0,
             static_python_strategy_callbacks=0, compiled_preparation_reused=True)
+        if selection.resolved == "rust":
+            result.metadata.update(static_execution_transport="bounded_native_chronology_batch_v1",
+                static_python_financial_steps=0, native_batch_max_bars=16)
+            if owner.execution_counters.get("static_native_step_compat_bars", 0):
+                result.metadata["static_execution_transport"] = "bounded_batch_with_declared_native_step_compat"
         if level == "audit" and audit_sink == "memory":
             backend._attach_reactive_accounting_trace(result, contract_sizes=contract_sizes)
         return result

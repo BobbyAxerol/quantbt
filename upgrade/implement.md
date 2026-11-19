@@ -50561,6 +50561,45 @@ multisymbol,shared multiTP,venue profiles,closed outcomes/CountOnly reporting
 and allremaining16.7/16.8stayrequired. V4bundle/V2/V3/defaults preserved;
 host custody/cleanup indexed before local commit,noCI/push/release.
 
+**P0 Native Chronology Batch Start / 2026-11-19 UTC:**
+[admission](../docs/upgrades/q121-16/EVENT_CHRONOLOGY_BATCH_ADMISSION.md),
+baseline187153f. Extend the existing FullReactiveSessionCore and adapter with
+one native/GIL-released 1..16-bar chunk, Rust-owned copied inputs, exact existing
+step/views/journal and actual output-cell limit100000. No new financial owner,
+no discarded audit or hidden strategy callback. Register separate batchV1cap,
+keep V4bundle/legacydefaults/auto policy frozen; static uses chunk execution,
+callbacks retain per-step causality. Preserve committed prefixes and uncertain
+state on failure, no financial retry. Source/pure/architecture before offline
+units/one exact default wheel and<=64tiny new account controls; old50/20/8and
+optimizer studies not rerun. Four hours from02:45UTC,600source/1800native/
+600runtime commandseconds,oneworker/thread,RSS512MiBsource/2GiBnative,
+retained128+16MiB/scratch4GiB/reserve5GiB+4240MiBforecast,hostcustody/exactcleanup
+beforecommit. PreparedABI0.5/Numba/IR/WFO/fullP0/P1--3and16.7/16.8remain required;
+this is not a performance or release certificate.
+
+**P0 Bounded Native Batch Result / 2026-11-19 UTC:**
+[report](../docs/upgrades/q121-16/EVENT_CHRONOLOGY_BATCH_REPORT.md),
+[index](../docs/upgrades/q121-16/event_chronology_batch_result.json).
+421unique source/cold nodes by284unchanged+136continuation+oneoracle union;
+605engine+67execution+35domain+169FFI=876exact Rust nodesPASS. One default
+wheel f87b36d2113966c1c6e6bc582aa5d62ebac52e1d042f58190caa88a5cb7891c5.
+29new public accounts/36execution boundaries andfour directfresh/reset/
+segmentation runs allPASS;33cold outputsPASS,noaccount oroptimizer retry.
+Originalopen100/later-adverse is now a named publicRust control:998.48;
+gaplong618.632/short618.328and genuineopenMM/insolvency dispositions preserve
+independent arithmetic. StaticV4advances1..16bars through the same Rust owner,
+retaining exact committed step/order/journal;callbacks stayperstep. Malformed
+preflight,copyownership,cancel/outputoverflow/uncertain/reset tested;no second
+ledger,no truncated audit,no speedup claim. OriginalsourcefixtureFAIL and
+exclusive-seal rejection retained;pre-finance oracle shadowing fixed by a
+separate pure witness,no account rerun. V4bundle/V2/V3/defaults frozen.
+FullP0prepared/Numba/IR/public/WFO,sharedmultiTP,P2venueprofiles,P3closedoutcome/
+CountOnlyreporting andoriginal16.7/16.8gates remain required. Hostcustody/exact
+cleanup indexed beforelocalcommit,noCI/release. Next prioritize sharedbracket
+correctness and remainingP0route qualification,not another unrelatedoptimizer.
+Prior goal turn was read-only/status clarification (no financial progress);
+this turn completes actual source/native/accounting evidence,not a newphase.
+
 **Current Rust event unit result / 2026-11-18 UTC:**
 [report](../docs/upgrades/q121-16/EVENT_PARENT_RUST_UNIT_REPORT.md),
 [index](../docs/upgrades/q121-16/event_parent_rust_unit_result.json). Offline

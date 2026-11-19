@@ -365,6 +365,7 @@
       "chronological_step_v1": true,
       "chronological_order_views_v1": true,
       "chronological_order_journal_v1": true,
+      "chronological_batch_v1": true,
       "oco": true,
       "funding": true,
       "liquidation": true,
@@ -375,6 +376,7 @@
     "chronological_step_v1": ["native_event_chronological_step_v1"],
     "chronological_order_views_v1": ["native_event_chronological_order_views_v1"],
     "chronological_order_journal_v1": ["native_event_chronological_order_journal_v1"],
+    "chronological_batch_v1": ["native_event_chronological_batch_v1"],
     "single_symbol": [
       "native_event_v2_full_contract",
       "reactive_session",
@@ -554,6 +556,7 @@
     "native_event_chronological_step_v1",
     "native_event_chronological_order_views_v1",
     "native_event_chronological_order_journal_v1",
+    "native_event_chronological_batch_v1",
     "native_event_v2_quantity_preflight",
     "event_contract_registry_v1",
     "event_lifecycle_v2_next_bar_close",

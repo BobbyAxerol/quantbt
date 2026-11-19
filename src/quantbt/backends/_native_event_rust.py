@@ -2180,6 +2180,7 @@ class RustReactiveSessionAdapter:
     ) -> None:
         self._module = _require_r1_extension()
         extension_status = probe_native_event_rust_extension(module=self._module)
+        self._batch_chronology_capable = bool(extension_status.capabilities.get("native_event_chronological_batch_v1", False))
         self.chronology = chronology
         if chronology is not None:
             from .native_event_chronology_wire import validate_chronology_descriptor
@@ -2842,6 +2843,11 @@ class RustReactiveSessionAdapter:
 
     def _consume_step(self, bar: int, payload) -> None:
         self._consume_legacy_step(bar, payload)
+
+    def process_static_batch(self, first: int, end: int) -> None:
+        from .native_event_chronological_batch_runtime import process_static_batch
+
+        process_static_batch(self, first, end)
 
     def _consume_legacy_step(self, bar: int, payload) -> None:
         read, has = step_access(payload)

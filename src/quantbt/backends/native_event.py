@@ -3420,6 +3420,7 @@ class NativeEventBackend:
             required.add('native_event_parent_outcomes_v1')
         if chronology is not None:
             required.update(_CHRONOLOGY_RUST_CAPABILITIES)
+            required.add("native_event_chronological_batch_v1")
         if clock.contract_id == EVENT_LIFECYCLE_V3_NEXT_OPEN:
             required.update(
                 {

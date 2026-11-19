@@ -7,7 +7,7 @@ This table is the release-facing contract for the optional Rust companion. Autom
 ## Registry
 
 - Product registry: `quantbt-native-event-product-v1` schema `1`
-- Product fingerprint: `1067eca0f519f02a5995253937abf0265b7f8c63f7a2a827d5446f1f7ccffc25`
+- Product fingerprint: `c1f915bb7e54678ac8990060ca31809b8d09de69d945ae4a577efe27c58c86d0`
 - Lifecycle registry fingerprint: `601d639f1c398ac81f3c8231c30d067372c80e71ae4e5f097182f00c5c91f05d`
 - Core distribution: `quantbt-engine==1.2.1`
 - Native distribution: `quantbt-native==0.4.4` (published: `false`)

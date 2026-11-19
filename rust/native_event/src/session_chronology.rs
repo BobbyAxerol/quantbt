@@ -15,16 +15,24 @@ use quantbt_engine::session::chronology::{
 };
 use std::collections::HashSet;
 
+mod batch;
+#[cfg(test)]
+mod batch_tests;
+mod capture;
+pub(crate) use batch::{NativeChronologyBatch, advance, batch_snapshot};
+
 const SNAPSHOT_SCHEMA: &str = "quantbt.native_event.chronology_step.v1";
 const MAX_TUPLE_CELLS: usize = 100_000;
 const ORDER_VIEWS_SCHEMA: &str = "quantbt.native_event.chronology_order_views.v1";
 const ORDER_JOURNAL_SCHEMA: &str = "quantbt.native_event.chronology_order_journal.v1";
 
+#[derive(Clone)]
 pub(crate) struct OrderJournalSnapshot {
     bar: usize,
     records: Vec<ChronologicalOrderTransitionV1>,
 }
 
+#[derive(Clone)]
 pub(crate) struct OrderViewsSnapshot {
     bar: usize,
     active: full::ActiveOrderBuffer,
@@ -96,6 +104,7 @@ pub(crate) fn configure(
     owner.chronology_order_views_enabled = false;
     owner.chronology_last_order_views = None;
     owner.chronology_last_order_journal = None;
+    owner.chronology_last_batch = None;
     Ok(())
 }
 
@@ -184,30 +193,53 @@ pub(crate) fn step(
             "invalid chronology bar or typed command buffer shapes",
         ));
     }
+    let boundary_error = complete_native_step(
+        owner,
+        bar,
+        codes.as_slice()?,
+        values.as_slice()?,
+        expiry.as_slice()?,
+        code_shape[0],
+    )
+    .map_err(|message| session_runtime::step_error(py, &owner.inner, message))?;
+    let payload = snapshot(owner, py)?;
+    if let Some(message) = boundary_error {
+        let error = session_runtime::step_error(py, &owner.inner, message);
+        let _ = error
+            .value(py)
+            .setattr("quantbt_chronology_snapshot", payload);
+        return Err(attach_order_outputs(owner, py, error));
+    }
+    Ok(payload)
+}
+
+fn complete_native_step(
+    owner: &mut FullReactiveSessionCore,
+    bar: usize,
+    codes: &[i64],
+    values: &[f64],
+    expiry: &[i64],
+    rows: usize,
+) -> Result<Option<String>, String> {
     let mask = owner.inner.output_mask;
     if mask & full::OUTPUT_ACTIVE_ORDERS != 0 {
-        return Err(PyValueError::new_err(
-            "chronology typed-step transport does not support legacy float active-order rows; request output mask 0..7 explicitly",
-        ));
+        return Err("chronology typed-step transport does not support legacy float active-order rows; request output mask 0..7 explicitly".to_owned());
     }
-    // Never request legacy float rows or active-order projections on this route.
-    let (result, boundary_error) = owner
-        .inner
-        .step_with_buffers_retaining_commit(
-            bar,
-            codes.as_slice()?,
-            values.as_slice()?,
-            expiry.as_slice()?,
-            code_shape[0],
-            mask & (full::OUTPUT_POSITIONS | full::OUTPUT_FILLS | full::OUTPUT_EVENTS),
-            false,
-            &mut owner.chronology_work_buffers,
-        )
-        .map_err(|message| session_runtime::step_error(py, &owner.inner, message))?;
+    let (result, boundary_error) = owner.inner.step_with_buffers_retaining_commit(
+        bar,
+        codes,
+        values,
+        expiry,
+        rows,
+        mask & (full::OUTPUT_POSITIONS | full::OUTPUT_FILLS | full::OUTPUT_EVENTS),
+        false,
+        &mut owner.chronology_work_buffers,
+    )?;
 
     // Financial execution has committed. Save every owner-side result before any codec work.
     owner.chronology_last_base =
         Some(owner.project_completed_step(result, mask & full::OUTPUT_POSITIONS));
+    owner.chronology_last_batch = None;
     std::mem::swap(
         &mut owner.chronology_buffers,
         &mut owner.chronology_work_buffers,
@@ -222,37 +254,33 @@ pub(crate) fn step(
         semantic_begin: begin,
         semantic_end: begin,
     });
-    let count = semantic_count(
-        owner
-            .chronology_last_base
-            .as_ref()
-            .expect("saved committed base")
-            .event_count,
-        &owner.chronology_last_records,
-    )
-    .map_err(|error| output_error(owner, py, error))?;
-    let end = begin.checked_add(count as u64).ok_or_else(|| {
-        output_error(
-            owner,
-            py,
-            PyValueError::new_err("chronology semantic cursor overflow"),
-        )
-    })?;
+    let legacy = owner
+        .chronology_last_base
+        .as_ref()
+        .expect("saved committed base")
+        .event_count;
+    let extra = owner
+        .chronology_last_records
+        .iter()
+        .filter(|record| !matches!(record, ChronologyRecordV1::PhaseSpan { .. }))
+        .count();
+    let count = i64::try_from(extra)
+        .ok()
+        .and_then(|extra| legacy.checked_add(extra))
+        .filter(|count| legacy >= 0 && *count >= 0);
+    let end = count.and_then(|count| begin.checked_add(count as u64));
+    let Some(end) = end else {
+        let message = "chronology semantic cursor overflow".to_owned();
+        owner.inner.mark_output_incomplete(message.clone());
+        return Err(message);
+    };
     owner.chronology_semantic_cursor = end;
     owner
         .chronology_last_step
         .as_mut()
         .expect("saved committed identity")
         .semantic_end = end;
-    let payload = snapshot(owner, py)?;
-    if let Some(message) = boundary_error {
-        let error = session_runtime::step_error(py, &owner.inner, message);
-        let _ = error
-            .value(py)
-            .setattr("quantbt_chronology_snapshot", payload);
-        return Err(attach_order_outputs(owner, py, error));
-    }
-    Ok(payload)
+    Ok(boundary_error)
 }
 
 fn output_error(owner: &mut FullReactiveSessionCore, py: Python<'_>, error: PyErr) -> PyErr {

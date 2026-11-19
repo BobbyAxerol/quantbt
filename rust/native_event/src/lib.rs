@@ -97,6 +97,7 @@ fn capabilities(py: Python<'_>) -> PyResult<Bound<'_, PyDict>> {
     values.set_item("native_event_chronological_step_v1", true)?;
     values.set_item("native_event_chronological_order_views_v1", true)?;
     values.set_item("native_event_chronological_order_journal_v1", true)?;
+    values.set_item("native_event_chronological_batch_v1", true)?;
     Ok(values)
 }
 
@@ -7762,6 +7763,7 @@ struct FullReactiveSessionCore {
     chronology_last_order_views: Option<session_chronology::OrderViewsSnapshot>,
     chronology_order_views_enabled: bool,
     chronology_last_order_journal: Option<session_chronology::OrderJournalSnapshot>,
+    chronology_last_batch: Option<session_chronology::NativeChronologyBatch>,
 }
 
 impl FullReactiveSessionCore {
@@ -7788,6 +7790,7 @@ impl FullReactiveSessionCore {
             chronology_last_order_views: None,
             chronology_order_views_enabled: false,
             chronology_last_order_journal: None,
+            chronology_last_batch: None,
         }
     }
 
@@ -7959,6 +7962,22 @@ impl FullReactiveSessionCore {
         session_chronology::order_journal(self, py)
     }
 
+    fn advance_chronological_v1(
+        &mut self,
+        py: Python<'_>,
+        first_bar: usize,
+        command_ptr: PyReadonlyArray1<'_, i64>,
+        codes: PyReadonlyArray2<'_, i64>,
+        values: PyReadonlyArray2<'_, f64>,
+        expiry: PyReadonlyArray1<'_, i64>,
+    ) -> PyResult<Py<PyDict>> {
+        session_chronology::advance(self, py, first_bar, command_ptr, codes, values, expiry)
+    }
+
+    fn chronological_batch_snapshot_v1(&mut self, py: Python<'_>) -> PyResult<Py<PyDict>> {
+        session_chronology::batch_snapshot(self, py)
+    }
+
     #[pyo3(signature = (retain_active=true))]
     fn chronological_order_views_v1(
         &self,
@@ -8098,6 +8117,7 @@ impl FullReactiveSessionCore {
         self.chronology_last_step = None;
         self.chronology_last_order_views = None;
         self.chronology_last_order_journal = None;
+        self.chronology_last_batch = None;
     }
 
     fn order_arena_counters(&self) -> (usize, usize, u64, u64) {
