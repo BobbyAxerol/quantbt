@@ -163,6 +163,22 @@ For a short, the same conservative loss-first rule applies.
 Gap stops fill at the open when the open is worse than the trigger. Take-profit
 uses limit-style behavior by default.
 
+The candidate adds the opt-in contract
+`ExecutionContract.intrabar_bracket_chronological(same_bar_policy=...)` to the
+existing reference and explicit Rust routes. An explicit `OHLC_PATH` or
+`OLHC_PATH` is mandatory. It uses post-entry-fee admission, checks genuine
+opening maintenance before ordinary exits, rechecks after funding, and orders
+maintenance/SL/TP by first passage along the declared path (risk first at ties).
+The Rust route requires `native_intrabar_ordered_risk_v1` schema1 and rejects
+older wheels before execute. Numba does not support this new contract and rejects
+it explicitly. The legacy `intrabar_bracket_v1` default remains unchanged for
+reproduction; agreement with it is not proof of chronological margin correctness.
+This is a modeled last-price gross-cross/netting convention, not exchange
+liquidation or observed tick order. Current qualification is recorded in the
+[P0 report](upgrades/q121-16/INTRABAR_ORDERED_RISK_REPORT.md):13actual native
+controls and full cold readbacks are qualified locally. That does not certify
+whole WFO or the final installed core artifact pair.
+
 The reference endpoint preserves the oracle's `result.liquidated` and
 `result.liquidation_bar` on the common result surface, including `False/-1`
 when liquidation did not occur. These agree with its metadata and actual fill

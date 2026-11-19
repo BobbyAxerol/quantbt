@@ -197,6 +197,8 @@ def run_intrabar_kernel(
         raise ValueError("fee_rate and slippage_rate must be >= 0")
     level = _normalize_report_level(report_level)
     contract = contract or ExecutionContract.intrabar_bracket()
+    if contract.engine_id == "intrabar_bracket_chronological_v1":
+        raise NotImplementedError("chronological intrabar is not qualified on the Numba kernel")
     if contract.engine_id != "intrabar_bracket_v1":
         raise ValueError("run_intrabar_kernel requires intrabar_bracket_v1 contract")
     _validate_intrabar_contract_supported(contract)
@@ -380,6 +382,8 @@ def run_intrabar_session_kernel(
         raise ValueError("fee_rate and slippage_rate must be >= 0")
     level = _normalize_report_level(report_level)
     contract = contract or ExecutionContract.intrabar_bracket()
+    if contract.engine_id == "intrabar_bracket_chronological_v1":
+        raise NotImplementedError("chronological intrabar is not qualified on the Numba session kernel")
     if contract.engine_id != "intrabar_bracket_v1":
         raise ValueError("run_intrabar_session_kernel requires intrabar_bracket_v1 contract")
     _validate_intrabar_contract_supported(contract)

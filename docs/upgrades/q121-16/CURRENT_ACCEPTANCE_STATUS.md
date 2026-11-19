@@ -21,6 +21,19 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Ordered intrabar risk,19November2026UTC:**
+[report](INTRABAR_ORDERED_RISK_REPORT.md),[index](intrabar_ordered_risk_result.json).
+Owner reaffirmed P0--P3implementation approval,not pending. Scalar legacy
+protection-before-maintenance is reproduced: reference-900,native metric panic,
+not a completed native-900account. Explicit chronological contract on existing
+reference/Rust routes now orders actual path risk/SL/TP and funding rechecks;
+true opening failure still liquidates,solvent exits remain valid.451Python/
+156distinct execution(155exact reuse+1fresh)/204freshFFI/architecture/format,
+13actual native accounts/fullcold and66packet negativesPASS. Exact0.4.4wheel
+9cea3280...;old defaults/identities preserved,Numba rejects new contract.
+Nooptimizer/old-study replay/financialretry/CI/release. FullP0--P3,WFO,
+original16.7andfinal16.8remainOPEN;this is execution correctness,not ML research.
+
 **Actual native intrabar outcomes,19November2026UTC:**
 [report](INTRABAR_OUTCOMES_REPORT.md),[index](intrabar_outcomes_result.json).
 The existing Rust owner now records versioned audit-only actual realized/

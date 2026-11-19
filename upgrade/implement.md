@@ -50694,6 +50694,30 @@ metadata reconstruction has run. Unsealed successor drafts remain NOT_RUN.
 Preserve that wheel/raw account/FAIL/source evidence;close inactive scratch and
 return to execution work,not more telemetry controls as a prerequisite to P0.
 
+**Owner Reaffirmation / 2026-11-19 UTC:** owner explicitly approves implementation
+of P0--P3 now, not merely planning. Continue execution correctness first; no new
+ML/sampler research or CI/release authority. The
+[ordered intrabar risk continuation](../docs/upgrades/q121-16/INTRABAR_ORDERED_RISK_ADMISSION.md)
+reproduces the single-TP maintenance/protection ordering before adding a
+versioned policy on existing endpoints. Preserve defaults and original evidence;
+source, native, WFO and artifact qualification remain separate required gates.
+
+**P0 Ordered Intrabar Result / 2026-11-19 UTC:**
+[report](../docs/upgrades/q121-16/INTRABAR_ORDERED_RISK_REPORT.md)/
+[index](../docs/upgrades/q121-16/intrabar_ordered_risk_result.json).
+Actual reference counterexamples confirm scalar protection before maintenance;
+native legacy instead panics at its negative metric guard,not a completed-900
+account. Versioned chronological contract on existing reference/Rust owners now
+orders first-passage maintenance/SL/TP,actual-fill marks and settlement rechecks;
+opening insolvency remains first,solvent exits beat later wicks.451Python,
+156distinctexecution(155exactsource reuse+onefixture retest),204freshFFI,
+13nativeclinical/fullcold and66packet negativesPASS;oneexact0.4.4wheel9cea3280.
+Sixlegacyreference diagnostics/fournewreference accounts separately counted;
+allthreeFAILs/costs/history kept. Nooptimizer/oldstudy replay/financialretry.
+Explicit old-wheel/Numba guards,no defaultpromotion orvenuefidelity. Hosttwo
+protectedhashpasses/exactinactivecleanup are required inindex. FullP0--P3,
+WFO/Numba,original16.7andfinal16.8remainOPEN;this doesnotcloseentirephase.
+
 **P0 Source Start / 2026-11-18 UTC:**
 [admission](../docs/upgrades/q121-16/EVENT_CHRONOLOGY_P0_SOURCE_ADMISSION.md),
 baseline0a7c3b0. Establish declared opening valuation/IM/MM and first-passage

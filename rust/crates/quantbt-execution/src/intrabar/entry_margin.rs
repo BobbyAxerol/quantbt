@@ -39,6 +39,11 @@ impl IntrabarRequestV1 {
         if self.multi_tp.is_some() && policy != IntrabarEntryMarginPolicyV1::PostEntryFeeV1 {
             return Err("multi-TP requires post_entry_fee_v1 admission".to_owned());
         }
+        if self.risk_order_policy == IntrabarRiskOrderPolicyV1::ChronologicalPathV1
+            && policy != IntrabarEntryMarginPolicyV1::PostEntryFeeV1
+        {
+            return Err("chronological_path_v1 requires post_entry_fee_v1 admission".to_owned());
+        }
         self.entry_margin_policy = policy;
         self.refresh_policy_fingerprint();
         Ok(self)
@@ -74,6 +79,19 @@ impl IntrabarRequestV1 {
             .multi_tp
             .as_ref()
             .map_or(base, |plan| plan.mix_fingerprint(base));
+        if self.risk_order_policy == IntrabarRiskOrderPolicyV1::ChronologicalPathV1 {
+            let mut state = [0_u64; 4];
+            for (index, word) in state.iter_mut().enumerate() {
+                let mut bytes = [0_u8; 8];
+                bytes.copy_from_slice(&self.fingerprint[index * 8..index * 8 + 8]);
+                *word = u64::from_le_bytes(bytes);
+            }
+            fingerprint_push(&mut state, b"quantbt-intrabar-risk-order-v1");
+            fingerprint_push(&mut state, &[self.risk_order_policy as u8]);
+            for (index, word) in state.iter().enumerate() {
+                self.fingerprint[index * 8..index * 8 + 8].copy_from_slice(&word.to_le_bytes());
+            }
+        }
     }
 }
 

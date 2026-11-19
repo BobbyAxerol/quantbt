@@ -99,8 +99,26 @@ class ExecutionContract:
             raise ValueError("engine_id is required")
         policy = EntryMarginPolicy(self.entry_margin_policy)
         object.__setattr__(self, "entry_margin_policy", policy)
-        if policy is EntryMarginPolicy.POST_ENTRY_FEE_V1 and self.engine_id != "intrabar_bracket_v1":
+        if policy is EntryMarginPolicy.POST_ENTRY_FEE_V1 and self.engine_id not in {
+            "intrabar_bracket_v1", "intrabar_bracket_chronological_v1"
+        }:
             raise ValueError("entry_margin_policy=post_entry_fee_v1 requires engine_id=intrabar_bracket_v1")
+        if self.engine_id == "intrabar_bracket_chronological_v1":
+            object.__setattr__(self, "same_bar_policy", IntrabarSameBarPolicy(self.same_bar_policy))
+            if self.same_bar_policy not in {IntrabarSameBarPolicy.OHLC_PATH, IntrabarSameBarPolicy.OLHC_PATH}:
+                raise ValueError("chronological intrabar requires an explicit OHLC/OLHC path")
+            if policy is not EntryMarginPolicy.POST_ENTRY_FEE_V1:
+                raise ValueError("chronological intrabar requires post_entry_fee_v1")
+            required = {"signal_phase": SignalPhase.BAR_CLOSE, "entry_fill_phase": FillPhase.NEXT_OPEN,
+                "market_fill_policy": MarketFillPolicy.NEXT_OPEN, "funding_phase": FundingPhase.POSITION_AT_EVENT,
+                "stop_gap_policy": StopGapPolicy.OPEN_WORSE_THAN_TRIGGER,
+                "liquidation_priority": LiquidationPriority.LIQUIDATION_FIRST_AT_GAP,
+                "trailing_update_phase": TrailingUpdatePhase.NEXT_BAR}
+            for name, expected in required.items():
+                if getattr(self, name) != expected:
+                    raise ValueError("chronological intrabar requires " + name + "=" + expected.value)
+                object.__setattr__(self, name, expected)
+            object.__setattr__(self, "take_profit_gap_policy", TakeProfitGapPolicy(self.take_profit_gap_policy))
 
     @classmethod
     def close_target(cls) -> "ExecutionContract":
@@ -143,6 +161,27 @@ class ExecutionContract:
             take_profit_gap_policy=take_profit_gap_policy,
             close_on_last_bar=close_on_last_bar,
             entry_margin_policy=entry_margin_policy,
+        )
+
+    @classmethod
+    def intrabar_bracket_chronological(
+        cls,
+        *,
+        same_bar_policy: IntrabarSameBarPolicy,
+        close_on_last_bar: bool = True,
+        take_profit_gap_policy: TakeProfitGapPolicy = TakeProfitGapPolicy.LIMIT_PRICE_CONSERVATIVE,
+    ) -> "ExecutionContract":
+        """Modeled path order with maintenance before protection at a tie."""
+        return cls(
+            engine_id="intrabar_bracket_chronological_v1",
+            signal_phase=SignalPhase.BAR_CLOSE,
+            entry_fill_phase=FillPhase.NEXT_OPEN,
+            market_fill_policy=MarketFillPolicy.NEXT_OPEN,
+            same_bar_policy=same_bar_policy,
+            trailing_update_phase=TrailingUpdatePhase.NEXT_BAR,
+            take_profit_gap_policy=take_profit_gap_policy,
+            close_on_last_bar=close_on_last_bar,
+            entry_margin_policy=EntryMarginPolicy.POST_ENTRY_FEE_V1,
         )
 
     @classmethod

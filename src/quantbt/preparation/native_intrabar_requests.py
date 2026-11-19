@@ -143,6 +143,7 @@ def prepare_intrabar_request(
     reuse_request: bool = True,
     entry_margin_policy: int = 1,
     multi_tp_targets: object | None = None,
+    risk_order_policy: int = 1,
 ):
     """Build/reuse one immutable single-symbol intrabar Rust request.
 
@@ -183,6 +184,10 @@ def prepare_intrabar_request(
         raise ValueError("native intrabar audit_detail_limit must be > 0")
     if isinstance(entry_margin_policy, (bool, np.bool_)) or not isinstance(entry_margin_policy, (int, np.integer)) or entry_margin_policy not in (1, 2):
         raise ValueError("native intrabar entry_margin_policy must be integer 1 (legacy) or 2 (post entry fee v1)")
+    if isinstance(risk_order_policy, (bool, np.bool_)) or not isinstance(risk_order_policy, Integral) or risk_order_policy not in (1, 2):
+        raise ValueError("native intrabar risk_order_policy must be integer 1 (legacy) or 2 (chronological)")
+    if risk_order_policy == 2 and (entry_margin_policy != 2 or same_bar_policy not in (4, 5)):
+        raise ValueError("chronological intrabar requires post-entry-fee admission and OHLC/OLHC")
     if multi_tp_targets is not None:
         if entry_margin_policy != 2:
             raise ValueError("native intrabar multi_tp_targets requires entry_margin_policy=2 (post entry fee v1)")
@@ -295,6 +300,8 @@ def prepare_intrabar_request(
     )
     if entry_margin_policy == 2:
         scalar_contract += ("entry_margin_policy_v1", 2)
+    if risk_order_policy == 2:
+        scalar_contract += ("risk_order_policy_v1", 2)
     numeric_scalars = np.asarray(
         [
             float(initial_capital), float(leverage), float(maintenance_ratio), float(margin_buffer),
@@ -328,6 +335,16 @@ def prepare_intrabar_request(
 
     with cache._lock:
         policy_kwargs = {}
+        if risk_order_policy == 2:
+            native = cache._native()
+            capabilities = getattr(native, "capabilities", None)
+            capabilities = capabilities() if callable(capabilities) else None
+            version = getattr(getattr(native, "NativeIntrabarRequestCore", None), "risk_order_policy_schema_version", None)
+            version = version() if callable(version) else None
+            if (not isinstance(capabilities, Mapping) or capabilities.get("native_intrabar_ordered_risk_v1") is not True
+                    or type(version) is not int or version != 1):
+                raise RuntimeError("installed quantbt-native lacks native_intrabar_ordered_risk_v1 schema 1")
+            policy_kwargs["risk_order_policy"] = 2
         if entry_margin_policy == 2:
             native = cache._native()
             core_type = getattr(native, "NativeIntrabarRequestCore", None)

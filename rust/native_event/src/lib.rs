@@ -110,6 +110,7 @@ fn capabilities(py: Python<'_>) -> PyResult<Bound<'_, PyDict>> {
     values.set_item("native_event_callback_window_v1", true)?;
     values.set_item("native_intrabar_multi_tp_v1", true)?;
     values.set_item("native_intrabar_executed_outcomes_v1", true)?;
+    values.set_item("native_intrabar_ordered_risk_v1", true)?;
     Ok(values)
 }
 
@@ -2320,6 +2321,11 @@ impl NativeIntrabarRequestCore {
         1
     }
 
+    #[staticmethod]
+    fn risk_order_policy_schema_version() -> u8 {
+        1
+    }
+
     #[classmethod]
     #[pyo3(signature = (
         prepared,
@@ -2364,7 +2370,8 @@ impl NativeIntrabarRequestCore {
         suppress_entry_on_force_flat_bar=true,
         entry_margin_policy=1,
         *,
-        multi_tp_targets=None
+        multi_tp_targets=None,
+        risk_order_policy=1
     ))]
     #[allow(clippy::too_many_arguments)]
     fn from_prepared(
@@ -2412,9 +2419,13 @@ impl NativeIntrabarRequestCore {
         suppress_entry_on_force_flat_bar: bool,
         entry_margin_policy: u8,
         multi_tp_targets: Option<PyReadonlyArray3<'_, i64>>,
+        risk_order_policy: u8,
     ) -> PyResult<Self> {
         let entry_margin_policy =
             execution::intrabar::IntrabarEntryMarginPolicyV1::try_from(entry_margin_policy)
+                .map_err(pyo3::exceptions::PyValueError::new_err)?;
+        let risk_order_policy =
+            execution::intrabar::IntrabarRiskOrderPolicyV1::try_from(risk_order_policy)
                 .map_err(pyo3::exceptions::PyValueError::new_err)?;
         let market = prepared.borrow(py).inner.clone();
         let multi_tp_plan = multi_tp_targets
@@ -2508,6 +2519,9 @@ impl NativeIntrabarRequestCore {
                 .map_err(pyo3::exceptions::PyValueError::new_err)?,
             None => inner,
         };
+        let inner = inner
+            .with_risk_order_policy(risk_order_policy)
+            .map_err(pyo3::exceptions::PyValueError::new_err)?;
         Ok(Self {
             inner: Arc::new(inner),
         })
@@ -2541,6 +2555,11 @@ impl NativeIntrabarRequestCore {
     #[getter]
     fn entry_margin_policy_id(&self) -> &'static str {
         self.inner.entry_margin_policy().name()
+    }
+
+    #[getter]
+    fn risk_order_policy_id(&self) -> &'static str {
+        self.inner.risk_order_policy().name()
     }
 
     #[pyo3(signature = (*, work_capture=None))]
@@ -2597,6 +2616,9 @@ fn intrabar_result_payload(
     payload.set_item("liquidation_bar", result.liquidation_bar)?;
     if result.entry_margin_policy_id != "legacy_pre_fee_v1" {
         payload.set_item("entry_margin_policy", result.entry_margin_policy_id)?;
+    }
+    if result.risk_order_policy_id != "legacy_protection_first_v1" {
+        payload.set_item("risk_order_policy", result.risk_order_policy_id)?;
     }
     payload.set_item("execution_model_id", result.execution_model_id)?;
     payload.set_item("request_fingerprint", &request_fingerprint)?;

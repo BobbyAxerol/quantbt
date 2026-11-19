@@ -127,4 +127,5 @@ def build_intrabar_outcome_source(*, payload, result, tape, account):
         paths_identity=completed_paths_identity(view, tuple(tape.symbols)),
         fills_identity=fill_identity(result.fills_report), market_signature=tape.signature,
         request_fingerprint=payload["request_fingerprint"], terminal_fingerprint=payload["terminal_fingerprint"],
-        clock_policy="modeled_bar_label_"+tape.bar_timestamp_semantics, liquidated=bool(payload["liquidated"]))
+        clock_policy=("chronological_path_v1:" if payload.get("risk_order_policy") == "chronological_path_v1" else "")
+            +"modeled_bar_label_"+tape.bar_timestamp_semantics, liquidated=bool(payload["liquidated"]))

@@ -94,7 +94,8 @@ impl IntrabarRequestV1 {
                         );
                     }
                 }
-                // The closing settlement precedes every fill tied to that endpoint.
+                // Ordered risk checks price arrival before settlement; legacy keeps
+                // its funding-first endpoint. Protection follows settlement in both.
                 if segment == 3
                     && !close_boundary
                     && (event.is_none()
@@ -102,6 +103,15 @@ impl IntrabarRequestV1 {
                         || *last_ref == end)
                 {
                     self.multi_tp_mark(state, last_ref, end)?;
+                    if self.risk_order_policy == IntrabarRiskOrderPolicyV1::ChronologicalPathV1
+                        && self.multi_tp_risk_at_point(
+                            t, state, end, flags, bar_fee, sequence, result, work,
+                        )?
+                    {
+                        campaign.remaining_lots = 0;
+                        *last_ref = close;
+                        return Ok(false);
+                    }
                     self.multi_tp_close_funding(t, state, end, flags, bar_funding, result)?;
                     close_boundary = true;
                     if self.multi_tp_risk_at_point(
@@ -250,7 +260,7 @@ impl IntrabarRequestV1 {
         Ok(true)
     }
 
-    fn multi_tp_risk_fraction(
+    pub(super) fn multi_tp_risk_fraction(
         &self,
         state: &IntrabarStateV1,
         start: f64,
@@ -268,7 +278,7 @@ impl IntrabarRequestV1 {
         )
     }
 
-    fn multi_tp_mark(
+    pub(super) fn multi_tp_mark(
         &self,
         state: &mut IntrabarStateV1,
         reference: &mut f64,
@@ -289,7 +299,7 @@ impl IntrabarRequestV1 {
         Ok(())
     }
 
-    fn multi_tp_close_funding(
+    pub(super) fn multi_tp_close_funding(
         &self,
         t: usize,
         state: &mut IntrabarStateV1,
@@ -322,7 +332,7 @@ impl IntrabarRequestV1 {
     }
 
     #[allow(clippy::too_many_arguments)]
-    fn multi_tp_fill(
+    pub(super) fn multi_tp_fill(
         &self,
         t: usize,
         state: &mut IntrabarStateV1,
@@ -444,7 +454,7 @@ impl IntrabarRequestV1 {
     }
 }
 
-fn choose_event(event: &mut Option<(f64, i16)>, fraction: Option<f64>, index: i16) {
+pub(super) fn choose_event(event: &mut Option<(f64, i16)>, fraction: Option<f64>, index: i16) {
     if let Some(fraction) = fraction
         && event.is_none_or(|(previous, priority)| {
             fraction < previous || (fraction == previous && index < priority)

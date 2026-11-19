@@ -1252,9 +1252,9 @@ class QuantBTEndpoint:
         mode_value = level_mode.value if hasattr(level_mode, "value") else str(level_mode)
         metadata.setdefault("intrabar_level_mode", mode_value)
         metadata.setdefault("intrabar_sizing_mode", IntrabarSizingMode(intrabar_sizing_mode).value)
-        metadata.setdefault("execution_contract_id", "intrabar_bracket_v1")
         contract = execution_contract or ExecutionContract.intrabar_bracket(close_on_last_bar=close_on_last_bar)
-        metadata.setdefault("execution_contract", contract.to_metadata())
+        _require_matching_metadata(metadata, "execution_contract_id", contract.engine_id)
+        _require_matching_metadata(metadata, "execution_contract", contract.to_metadata())
         if session_policy is not None:
             metadata["session_policy"] = session_policy.to_metadata()
         return cls(
@@ -1293,6 +1293,8 @@ class QuantBTEndpoint:
         metadata.setdefault("intrabar_sizing_mode", IntrabarSizingMode(intrabar_sizing_mode).value)
         metadata.setdefault("execution_contract_id", "intrabar_bracket_v1")
         contract = execution_contract or ExecutionContract.intrabar_bracket(close_on_last_bar=close_on_last_bar)
+        if contract.engine_id == "intrabar_bracket_chronological_v1":
+            raise NotImplementedError("chronological intrabar is not qualified on the Numba endpoint")
         metadata.setdefault("execution_contract", contract.to_metadata())
         if session_policy is not None:
             metadata["session_policy"] = session_policy.to_metadata()
@@ -1339,14 +1341,14 @@ class QuantBTEndpoint:
         mode_value = level_mode.value if hasattr(level_mode, "value") else str(level_mode)
         metadata.setdefault("intrabar_level_mode", mode_value)
         metadata.setdefault("intrabar_sizing_mode", IntrabarSizingMode(intrabar_sizing_mode).value)
-        metadata.setdefault("execution_contract_id", "intrabar_bracket_v1")
         metadata.setdefault("rust_intrabar_explicit", True)
         if audit_detail_limit is not None:
             if int(audit_detail_limit) <= 0:
                 raise ValueError("audit_detail_limit must be > 0 when supplied")
             metadata["intrabar_audit_detail_limit"] = int(audit_detail_limit)
         contract = execution_contract or ExecutionContract.intrabar_bracket(close_on_last_bar=close_on_last_bar)
-        metadata.setdefault("execution_contract", contract.to_metadata())
+        _require_matching_metadata(metadata, "execution_contract_id", contract.engine_id)
+        _require_matching_metadata(metadata, "execution_contract", contract.to_metadata())
         if session_policy is not None:
             metadata["session_policy"] = session_policy.to_metadata()
         return cls(

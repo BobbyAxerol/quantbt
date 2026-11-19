@@ -89,6 +89,26 @@ prefix. It must not silently widen the cancellation. Native scoped-cancel
 implementation remains open; ordinary encoded symbol/side/type/ID-group filters
 are not rejected by this guard.
 
+## Specialized Intrabar Ordered Risk Candidate
+
+`intrabar_bracket_chronological_v1` is an explicit contract on the existing
+single-symbol intrabar owner, not an alias for legacy `intrabar_bracket_v1` or
+generic V4. It requires a declared OHLC/OLHC modeled path and post-entry-fee
+admission. Opening MTM/maintenance precedes open commands; opening settlement
+is followed by another risk check. Actual entry fills are marked to opening
+reference before path risk. First-passage order is maintenance, stop, then TP
+at ties. At close: price-arrival risk, settlement, risk, endpoint protection;
+trailing updates apply to later bars. No later wick changes an already completed
+earlier exit. True opening insolvency still liquidates before a normal exit.
+
+The legacy zero-equity liquidation adjustment is retained and reported separately
+from realized trading PnL. This is not exchange margin tiers, partial liquidation,
+isolated/hedge accounting or observed price sequence. Versioned native handshake
+and request/terminal identity prevent old wheels or cached legacy requests from
+silently executing it. Numba/new-contract scope is explicitly unsupported;
+Mode4/5/holdout and final installed proofs remain separate gates. See the
+[prospective admission](../upgrades/q121-16/INTRABAR_ORDERED_RISK_ADMISSION.md).
+
 ## Late Parent Attachments
 
 Parent outcome facts belong to the session, not the requested report level.

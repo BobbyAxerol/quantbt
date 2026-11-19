@@ -18,9 +18,13 @@ def produce_intrabar_outcomes(result, source):
     metadata = result.metadata
     if metadata.get("audit_detail_truncated") is True:
         raise OutcomeUnavailable("native intrabar actual fill detail is truncated")
-    if (metadata.get("engine_id") != "intrabar_bracket_v1" or metadata.get("backend") != "rust_intrabar" or
+    if (metadata.get("engine_id") not in {"intrabar_bracket_v1", "intrabar_bracket_chronological_v1"} or metadata.get("backend") != "rust_intrabar" or
             metadata.get("rust_intrabar_authority") is not True or metadata.get("report_level") != "audit"):
         raise OutcomeInvalid("different intrabar account authority/profile")
+    ordered = metadata.get("engine_id") == "intrabar_bracket_chronological_v1"
+    if (source.clock_policy.startswith("chronological_path_v1:") != ordered or
+            (ordered and metadata.get("risk_order_policy") != "chronological_path_v1")):
+        raise OutcomeInvalid("intrabar outcome execution clock mismatch")
     index = result.equity.index
     if (len(index) != source.bar_count or int(index[0].value) != source.opening_ns or
             int(index[-1].value) != source.closing_ns):

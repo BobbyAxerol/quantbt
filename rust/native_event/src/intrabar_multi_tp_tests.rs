@@ -501,9 +501,60 @@ fn ffi_advertises_schema_one_and_new_optional_keyword_last() {
             .extract::<String>()
             .unwrap();
         assert!(
-            signature.ends_with(", *, multi_tp_targets=None)"),
+            signature.ends_with(", *, multi_tp_targets=None, risk_order_policy=1)"),
             "{signature}"
         );
+    });
+}
+
+#[test]
+fn ffi_risk_order_policy_is_optin_versioned_and_keeps_legacy_identity() {
+    Python::initialize();
+    Python::attach(|py| {
+        assert_eq!(
+            NativeIntrabarRequestCore::risk_order_policy_schema_version(),
+            1
+        );
+        assert!(
+            item(
+                &capabilities(py).unwrap(),
+                "native_intrabar_ordered_risk_v1"
+            )
+            .extract::<bool>()
+            .unwrap()
+        );
+        let kwargs = request_kwargs(py);
+        let legacy = decode_request(py, &kwargs).unwrap();
+        kwargs.set_item("risk_order_policy", 1).unwrap();
+        let explicit = decode_request(py, &kwargs).unwrap();
+        assert_eq!(
+            legacy.borrow(py).fingerprint(),
+            explicit.borrow(py).fingerprint()
+        );
+        kwargs.set_item("risk_order_policy", 2).unwrap();
+        assert!(decode_request(py, &kwargs).is_err());
+        kwargs.set_item("entry_margin_policy", 2).unwrap();
+        let ordered = decode_request(py, &kwargs).unwrap();
+        assert_ne!(
+            legacy.borrow(py).fingerprint(),
+            ordered.borrow(py).fingerprint()
+        );
+        assert_eq!(
+            ordered.borrow(py).risk_order_policy_id(),
+            "chronological_path_v1"
+        );
+        let payload = ordered.borrow(py).execute(py, None).unwrap();
+        let payload = payload.bind(py);
+        assert_eq!(
+            item(payload, "risk_order_policy")
+                .extract::<String>()
+                .unwrap(),
+            "chronological_path_v1"
+        );
+        kwargs.set_item("same_bar_policy", 1).unwrap();
+        assert!(decode_request(py, &kwargs).is_err());
+        kwargs.set_item("risk_order_policy", 3).unwrap();
+        assert!(decode_request(py, &kwargs).is_err());
     });
 }
 

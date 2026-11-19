@@ -17,10 +17,12 @@ mod entry_margin;
 mod multi_tp;
 mod multi_tp_walk;
 mod outcomes;
+mod risk_order;
 pub use entry_margin::IntrabarEntryMarginPolicyV1;
 use multi_tp::MultiTpCampaignV1;
 pub use multi_tp::{IntrabarMultiTpPlanV1, MultiTpTargetV1, MultiTpTerminalV1};
 pub use outcomes::{IntrabarOutcomeFactV1, IntrabarOutcomeJournalV1};
+pub use risk_order::IntrabarRiskOrderPolicyV1;
 
 pub const INTRABAR_LEVEL_ABSOLUTE_PRICE: u8 = 1;
 pub const INTRABAR_LEVEL_PRICE_DISTANCE: u8 = 2;
@@ -391,6 +393,7 @@ pub struct IntrabarRequestV1 {
     fingerprint: [u8; 32],
     multi_tp: Option<IntrabarMultiTpPlanV1>,
     entry_margin_policy: IntrabarEntryMarginPolicyV1,
+    risk_order_policy: IntrabarRiskOrderPolicyV1,
 }
 
 impl IntrabarRequestV1 {
@@ -439,6 +442,7 @@ impl IntrabarRequestV1 {
             fingerprint,
             multi_tp: None,
             entry_margin_policy: IntrabarEntryMarginPolicyV1::LegacyPreFeeV1,
+            risk_order_policy: IntrabarRiskOrderPolicyV1::LegacyProtectionFirstV1,
         })
     }
 
@@ -516,6 +520,8 @@ impl IntrabarRequestV1 {
             self.account.initial_capital,
         );
         result.entry_margin_policy_id = self.entry_margin_policy.name();
+        result.risk_order_policy_id = self.risk_order_policy.name();
+        let ordered_risk = self.risk_order_policy == IntrabarRiskOrderPolicyV1::ChronologicalPathV1;
         let mut state = IntrabarStateV1::new(self.account.initial_capital);
         let mut campaign: Option<MultiTpCampaignV1> = None;
         if self.multi_tp.is_some() {
@@ -608,6 +614,7 @@ impl IntrabarRequestV1 {
             }
 
             if state.position != 0.0
+                && !ordered_risk
                 && self.maintenance_breached(state.equity, state.position, open_ref)
             {
                 let side = exit_side(state.position);
@@ -676,7 +683,7 @@ impl IntrabarRequestV1 {
                 continue;
             }
 
-            if self.multi_tp.is_some()
+            if (self.multi_tp.is_some() || ordered_risk)
                 && state.position != 0.0
                 && self.multi_tp_risk_at_point(
                     t,
@@ -711,6 +718,14 @@ impl IntrabarRequestV1 {
             {
                 let cost =
                     state.position * open_ref * self.account.contract_size * self.market.funding[t];
+                if ordered_risk
+                    && (!cost.is_finite()
+                        || !(state.equity - cost).is_finite()
+                        || !(bar_funding + cost).is_finite()
+                        || !(result.total_funding + cost).is_finite())
+                {
+                    return Err("ordered intrabar opening funding is nonfinite".to_owned());
+                }
                 state.equity -= cost;
                 bar_funding += cost;
                 result.total_funding += cost;
@@ -720,7 +735,7 @@ impl IntrabarRequestV1 {
                 flags |= INTRABAR_FLAG_FUNDING;
             }
 
-            if self.multi_tp.is_some()
+            if (self.multi_tp.is_some() || ordered_risk)
                 && state.position != 0.0
                 && self.multi_tp_risk_at_point(
                     t,
@@ -1057,6 +1072,21 @@ impl IntrabarRequestV1 {
                 if protective_flat && let Some(session_state) = session_state.as_mut() {
                     session_state.protective_exit_on_previous_bar = true;
                 }
+            } else if ordered_risk && state.position != 0.0 {
+                let protective_flat = self.advance_ordered_risk_bar(
+                    t,
+                    &mut state,
+                    &mut last_ref,
+                    &mut flags,
+                    &mut bar_fee,
+                    &mut bar_funding,
+                    &mut sequence,
+                    &mut result,
+                    &mut work,
+                )?;
+                if protective_flat && let Some(session_state) = session_state.as_mut() {
+                    session_state.protective_exit_on_previous_bar = true;
+                }
             } else if state.position != 0.0
                 && let Some(exit) = self.resolve_intrabar_exit(
                     sign(state.position),
@@ -1116,7 +1146,7 @@ impl IntrabarRequestV1 {
             }
 
             if state.position != 0.0 {
-                if self.multi_tp.is_some() {
+                if self.multi_tp.is_some() || ordered_risk {
                     state.active_stop =
                         self.update_trailing(t, state.position, close_ref, state.active_stop);
                 } else if self.maintenance_breached_worst(
@@ -1195,6 +1225,7 @@ impl IntrabarRequestV1 {
 
             if self.contract.bar_timestamp_semantics == INTRABAR_BAR_TIMESTAMP_CLOSE
                 && self.multi_tp.is_none()
+                && !ordered_risk
                 && state.position != 0.0
                 && self.market.funding_mask[t]
             {
@@ -1822,6 +1853,7 @@ pub struct IntrabarMultiTpLiquidationV1 {
 #[derive(Clone, Debug)]
 pub struct IntrabarExecutionResultV1 {
     pub entry_margin_policy_id: &'static str,
+    pub risk_order_policy_id: &'static str,
     pub output_profile: IntrabarOutputProfileV1,
     pub final_equity: f64,
     pub final_position: f64,
@@ -1857,6 +1889,7 @@ impl IntrabarExecutionResultV1 {
     ) -> Self {
         Self {
             entry_margin_policy_id: "legacy_pre_fee_v1",
+            risk_order_policy_id: "legacy_protection_first_v1",
             output_profile: profile,
             final_equity: 0.0,
             final_position: 0.0,
@@ -2193,6 +2226,9 @@ fn terminal_fingerprint(result: &IntrabarExecutionResultV1) -> [u8; 32] {
     if result.entry_margin_policy_id != "legacy_pre_fee_v1" {
         fingerprint_push(&mut state, result.entry_margin_policy_id.as_bytes());
     }
+    if result.risk_order_policy_id != "legacy_protection_first_v1" {
+        fingerprint_push(&mut state, result.risk_order_policy_id.as_bytes());
+    }
     if let Some(policy) = result.multi_tp_policy_id {
         fingerprint_push(&mut state, policy.as_bytes());
         if let Some(witness) = result.multi_tp_liquidation {
@@ -2245,3 +2281,7 @@ mod work_tests;
 #[cfg(test)]
 #[path = "intrabar_multi_tp_tests.rs"]
 mod multi_tp_tests;
+
+#[cfg(test)]
+#[path = "intrabar_ordered_risk_tests.rs"]
+mod ordered_risk_tests;

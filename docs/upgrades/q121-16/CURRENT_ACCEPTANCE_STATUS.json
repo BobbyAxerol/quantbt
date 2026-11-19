@@ -4,6 +4,28 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "intrabar_ordered_risk": {
+      "as_of": "2026-11-19",
+      "report": "docs/upgrades/q121-16/INTRABAR_ORDERED_RISK_REPORT.md",
+      "index": "docs/upgrades/q121-16/intrabar_ordered_risk_result.json",
+      "status": "BOUNDED_CHRONOLOGICAL_INTRABAR_LOCAL_QUALIFIED_FULL_P0_P3_OPEN",
+      "owner_implementation_approval_reaffirmed": true,
+      "python_source_tests_pass": 451,
+      "execution_unique_nodes_qualified": 156,
+      "execution_exact_unchanged_pass_reused": 155,
+      "execution_corrected_node_fresh_pass": 1,
+      "ffi_fresh_pass": 204,
+      "native_clinical_accounts": 13,
+      "complete_cold_packets": 13,
+      "actual_packet_negative_checks": 66,
+      "native_wheel_sha256": "9cea3280d758012d6143560461bc860744e1e9ce41ad5a264f807c6b41127e15",
+      "default_promoted": false,
+      "whole_p0_p3_complete": false,
+      "whole_wfo_complete": false,
+      "final_installed_core_pair_qualified": false,
+      "optimizer_calls": 0,
+      "ci_release": false
+    },
     "intrabar_executed_outcomes": {
       "as_of": "2026-11-19",
       "report": "docs/upgrades/q121-16/INTRABAR_OUTCOMES_REPORT.md",

@@ -177,7 +177,7 @@ def _entry_margin_metadata(contract: ExecutionContract, payload: Dict[str, Any])
 
 
 def _contract_codes(contract: ExecutionContract, tape: PreparedMarketTape) -> tuple[int, int, int]:
-    if contract.engine_id != "intrabar_bracket_v1":
+    if contract.engine_id not in {"intrabar_bracket_v1", "intrabar_bracket_chronological_v1"}:
         raise ValueError("Rust intrabar adapter requires intrabar_bracket_v1")
     same_bar = contract.same_bar_policy.value
     if same_bar not in _SAME_BAR_CODE:
@@ -440,6 +440,7 @@ def prepare_rust_intrabar_request(
         audit_detail_limit=int(audit_detail_limit),
         reuse_request=bool(reuse_request),
         **({"entry_margin_policy": 2} if contract.entry_margin_policy is EntryMarginPolicy.POST_ENTRY_FEE_V1 else {}),
+        **({"risk_order_policy": 2} if contract.engine_id == "intrabar_bracket_chronological_v1" else {}),
         **_session_kwargs(session_policy, session_tape),
         **target_kwargs,
     )
@@ -527,6 +528,13 @@ def _adapt_rust_intrabar_output(*, payload, prepared_request, tape, intent, acco
         prepared_market, reuse_request):
     profile = prepared_request.output_profile
     entry_margin_metadata = _entry_margin_metadata(contract, payload)
+    expected_risk_order = ("chronological_path_v1" if contract.engine_id == "intrabar_bracket_chronological_v1"
+        else "legacy_protection_first_v1")
+    if payload.get("risk_order_policy", "legacy_protection_first_v1") != expected_risk_order:
+        error = RuntimeError("native intrabar risk order policy mismatch")
+        error.quantbt_native_intrabar_output = payload
+        error.quantbt_execution_complete = True
+        raise error
     target_metadata = multi_tp_output_metadata(intent, payload)
 
     _bar_timestamp_semantics, same_bar_policy, _take_profit_gap_policy = _contract_codes(contract, tape)
@@ -548,7 +556,7 @@ def _adapt_rust_intrabar_output(*, payload, prepared_request, tape, intent, acco
     session_enabled = bool(payload["session_execution_enabled"])
     metadata = {
         "engine": "intrabar_bracket_rust_v1" if not session_enabled else "intrabar_session_bracket_rust_v1",
-        "engine_id": "intrabar_bracket_v1",
+        "engine_id": contract.engine_id,
         "backend": "rust_intrabar",
         "backend_alias": "rust_intrabar_session" if session_enabled else "rust_intrabar",
         "kernel_version": "bracket_intrabar_rust_v1" if not session_enabled else "session_intrabar_rust_v1",
@@ -596,6 +604,7 @@ def _adapt_rust_intrabar_output(*, payload, prepared_request, tape, intent, acco
         "ambiguity_bar": ambiguity_bar,
         "ambiguity_policy": ambiguity_policy,
         **entry_margin_metadata,
+        **({"risk_order_policy": expected_risk_order} if contract.engine_id == "intrabar_bracket_chronological_v1" else {}),
         **target_metadata,
     }
     if session_enabled:
