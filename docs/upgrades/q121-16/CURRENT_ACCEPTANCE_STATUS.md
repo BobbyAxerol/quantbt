@@ -21,6 +21,19 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Carry current-source reuse, 19 November 2026 UTC:**
+[report](CARRY_CURRENT_REUSE_REPORT.md),[index](carry_current_reuse_result.json).
+All2,893 old source entries authenticated:2,815unchanged/78changed/0missing;
+135added source paths inventoried separately.52distinct source/cold nodes,
+four additional publication nodes,five subtests and architecture PASS;
+13financial authority hashes unchanged.
+Reachable decimal preexisting source canonically equal, not declared unreachable.
+Current697engine/211FFI rosters reused by exact pins/logs;161+5applicable named
+financial nodes selected, no rerun. Ten old unresolved rows have explicit
+current boundaries;shared registration/current-binary parity and50inventory-only
+rows are not blanketqualified. Original public-returnFAIL/lostPythonwork retained;
+0finance/optimizer/fit/build. R06/16.7/16.8/P0--P3 remain open,noCI/release.
+
 **WFO official outcome report scopes, 19 November 2026 UTC:**
 [report](WFO_OUTCOME_SCOPE_REPORT.md),[index](wfo_outcome_scope_result.json).
 12 new public scope regression nodes/architecture and three saved-account
@@ -2362,7 +2375,7 @@ No requirement is added to the guide's310records/96WPs.
 |R03 /16.6 |CLOSED_SCOPED:11controls/fourpilots/five730Daccounts, economics and all52registered visual requests/12preset identities qualified; registered economics reports no material gain within scope |Preserve accounts/visuals without rerun. Final installed-source qualification remains R08. FX invalidity and modeled TA timing/USD index-point instrument stay explicit; no peg or standalone-equity addition. |
 |R04 /16.7 |Current batch/reuse/cold-OOS and original-metric active inprocess/process/mature-meta controls now have scoped public/native proof; first shadow public/RNG/144-slot ledger is lost |Complete expected-leaf/error/unreturned and scoring authority,keeping missing-first-public disposition explicit. 1,386native returns/six archives/864trial rows/30returned models do not prove whole-work/sixcounter/scored-bars or installed-core qualification. No optimizer replay merely to manufacture lost evidence. |
 |R05 /16.7 |Historical1.106559p50finding stays; current matched latency subgate PASS but strict overall INCONCLUSIVE for whole-work support; cold median remains slower |Use current matched report and Mode1 authority review. Two inspected legacy prefixes support source-derived successful starts,not scoring progress/all timing calls. Preserve locked p50/p95/RSS gates and every failure;do not rerun a study solely to manufacture missing old counters. |
-|R06 /16.7 |28adopted origins/3,584terminal attempts,typed28/MET and four continuous accounts already retained; cold ledger/source-delta reconciliation PASS |Do not rerun optimizer. Close original public-return FAIL/Python-work disposition and current-source/artifact invalidation:38changed paths have25conditional/10unresolved/3test-only dispositions. Old physical work, missing report support and new-binary equivalence are not invented. Register only genuinely invalidated witnesses after that review. |
+|R06 /16.7 |28adopted origins/3,584terminal attempts,typed28/MET and four continuous accounts retained; current seal audit now2,815unchanged/78changed/135added-source paths,52source/cold nodes PASS |Do not rerun optimizer. Original public-returnFAIL/lostPythonwork stay explicit. Ten old unresolved paths now have current source dispositions, not global binary parity; shared registration and50inventory-only rows require final applicability/coverage review. Old work/missing support/current-binary long-account equivalence are not invented. |
 |R07 /16.7 |Registered visual scope closed in16.6; static/numeric R1 bounded lifetime/resource proofs now exist, while remaining owner/refcount/cancel/composition coverage stays OPEN |Preserve52requests/446pages/944exports and qualified owner evidence without rerun. Complete distinct remaining lifetimes under the owner map; peak RSS or one Core never certifies all routes. Any scope exclusion needs a named claim and owner approval. |
 |R08 /16.8 |Final total disposition and release-scope matrix still depend on R01--R07; remote/public proofs absent |Join current evidence to mandatory rows, docs/errors/issues/rollback and artifact invalidation. Requalify only changed dependencies after future patches. Propose CI/portable builds/publication only after accepted local scope; no dispatch under this review. |
 

@@ -52030,7 +52030,35 @@ scratch16MiBeach/combined24MiB,5GiBreserve+8MiBGitforecast,13:00UTCstop. Exact
 source/document preimages/hostcleanup/commit required;0native/account/optimizer/
 fit/build/network/CI/release. Full remaining16.7/16.8scope unchanged.
 
+**Carry current-source reuse result /2026-11-19UTC:**
+[report](../docs/upgrades/q121-16/CARRY_CURRENT_REUSE_REPORT.md),
+[index](../docs/upgrades/q121-16/carry_current_reuse_result.json).
+2,893oldsealed source entries authenticated:2,815unchanged/78changed/0missing,
+135addedsource paths separately inventoried.52distinct current source/cold nodes,
+fouradditionalpublicationnodes/fivesubtests/architecturePASS;13actualfinancial
+authority files unchanged.
+Reachable decimal preexisting logic Rust-parser/formatter equal after removing
+only exact additivehelper; not dismissed as unreachable. Existing697engine/
+211FFI rosters exactpin/log reused,161+5applicable named nodes selected,0rerun.
+TenoldUNRESOLVED rows explicitly disposed at source/request boundary; shared
+registration/binaryparity and50inventory-only paths are not blanketqualified.
+0native/account/optimizer/fit/build/financialbodydecode; originalpublicreturn
+FAIL/lostPythonwork/abandonedattempts/unknownintent/economicssupport kept.
+Twohostprotectedhashpasses/exactinactivecleanup required byfinalindex. No
+completedstudy rerun,sourceeconomicchange,performanceclaim orCI/release.
+R06andremainingR04/R05/R07/P0--P3/16.7/16.8stayOPEN withinfullcompletiongoal.
+
 **Carry current-closeout reconciliation result /2026-11-18UTC:**
+Current R06 [reuse-boundary admission](../docs/upgrades/q121-16/CARRY_CURRENT_REUSE_ADMISSION.md),
+baseline46b3314: rebind original source seal/current HEAD, all current deltas
+and ten old unresolved rows to actual financial/callback/collector contracts.
+Source/cold tests, exact historical IDs/flags and current applicable Rust-proof
+joins only; no oldoptimizer/account/financialbody rerun or newbinary-equivalence
+claim.20:55:41--22:25:41UTC/900commandseconds including180publication,
+oneworker/thread/RSS512MiB/scratch32MiB/retained40MiB/sourceanalysis32MiB,
+5GiBreserve+forecast,exactpreimages/hosttwohashcustody/inactivecleanup.
+Originalpublic-returnFAIL/lostwork/unsupportedresearchfields stay explicit;
+R04/R05/R07/P0--P3/16.8 not waived, noCI/release.
 [report](../docs/upgrades/q121-16/CARRY_CURRENT_CLOSEOUT_RECONCILIATION_REPORT.md),
 [index](../docs/upgrades/q121-16/carry_current_closeout_reconciliation_result.json),
 [cleanup](../docs/maintenance/Q121_16_7_CARRY_CURRENT_CLOSEOUT_CLEANUP.md).
