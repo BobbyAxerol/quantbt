@@ -8,6 +8,40 @@ the current public auto-routing scope is maintained in
 Native Strategy IR v1 `score` at 2,000 or more bars is promoted, while static
 command tapes and callback/reactive routes remain Python-auto.
 
+## Candidate Callback Windows
+
+The local 1.2.1 candidate supports fresh/reset-flat legacy Python callback
+windows through the existing `PreparedNativeEventStrategyRunner.score(...)`
+and `run_window(...)` methods. This does not automatically add legacy callbacks
+to the numeric W3 scheduler or provide continuous deployed-account carry.
+See the [current qualification and limits](upgrades/q121-16/REACTIVE_CALLBACK_WINDOW_REPORT.md).
+
+- `start_bar` and exclusive `end_bar` must be integers, not booleans/floats.
+  The market remains shared; retained result paths contain only that window.
+- Callback and source-ledger bars remain absolute. Result arrays and the public
+  liquidation bar are window-local; metadata records the source offset and
+  absolute liquidation witness.
+- Initialize observes the first window bar with a fresh flat account. It does
+  not settle funding or execute earlier history. New commands first become
+  eligible on the following bar. End-close/finalize intents are audit-only,
+  even when a later row exists in the prepared market.
+- Non-full callback windows require `single_pass` and `native_trace` without
+  hidden oracle replay. Rust additionally requires capability
+  `native_event_callback_window_v1`; incompatible wheels reject before account
+  construction. V2/V3 historical timing and defaults remain distinct from the
+  explicit `ChronologicalOHLCV1` model.
+- After liquidation, scalar reduction retains zero-account observations through
+  the requested horizon without calling the strategy again. This corrects prior
+  truncated bankruptcy scores, not the underlying bankruptcy outcome.
+- Fill budgets use actual committed fills, not retained ledger rows. The guard
+  checks after each committed bar, so an exceeded budget returns the original
+  error with `quantbt_partial_owner`; it does not undo fills or promise a
+  pre-fill stop. Safe-point cancellation likewise preserves the partial owner.
+
+Use a fresh strategy instance for each independent score/audit call. These
+windows do not certify arbitrary strategy code as causal, change selectors or
+samplers, or turn bar hit rates into closed-trade win rates.
+
 ## Phase 53A Pure Rust Core
 
 Phase 53A keeps the **public** extension contract at API `0.4`, moves the full

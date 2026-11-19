@@ -1286,6 +1286,17 @@ impl FullSession {
         if bar > 0 {
             self.last_bar = Some(bar - 1);
         }
+        if self.chronology.is_some() {
+            let prices: Vec<_> = (0..self.market.n_symbols)
+                .map(|symbol| self.close(bar, symbol))
+                .collect();
+            self.chronology
+                .as_mut()
+                .expect("checked chronological owner")
+                .begin_fresh_observation_at(bar, &prices);
+            self.margin_cache.valid = false;
+            self.invalidate_derived_account_cache();
+        }
         Ok(())
     }
 

@@ -46,6 +46,7 @@ from ..errors import CommandValidationError, EngineErrorContext, NativeProtocolE
 from ..preparation.cache import ResetScope
 from ..strategies.commands import CommandBatchView
 from .native_audit_projection import command_terminal_report, legacy_liquidity, terminal_columns, terminal_fill_summary
+from .native_reactive_window import ReactiveWindowV1
 from .native_step_access import step_access
 
 
@@ -2177,9 +2178,25 @@ class RustReactiveSessionAdapter:
         score_requirements=None,
         prepared_market_core=None,
         chronology=None,
+        start_bar: int = 0,
+        end_bar: Optional[int] = None,
     ) -> None:
+        self.window = ReactiveWindowV1.resolve(len(idx), start_bar=start_bar, end_bar=end_bar)
         self._module = _require_r1_extension()
         extension_status = probe_native_event_rust_extension(module=self._module)
+        if not self.window.is_full:
+            full_core = getattr(self._module, "FullReactiveSessionCore", None)
+            if (
+                not extension_status.capabilities.get("native_event_callback_window_v1", False)
+                or not extension_status.capabilities.get("native_event_v2_full_contract", False)
+                or not hasattr(self._module, "FullPreparedMarketCore")
+                or not callable(getattr(full_core, "begin_fresh_at", None))
+            ):
+                raise NativeEventRustBackendError(
+                    "non-full callback windows require native_event_callback_window_v1 "
+                    "and FullReactiveSessionCore.begin_fresh_at; rebuild/install the native wheel "
+                    "or use backend='python'"
+                )
         self._batch_chronology_capable = bool(extension_status.capabilities.get("native_event_chronological_batch_v1", False))
         self.chronology = chronology
         if chronology is not None:
@@ -2208,6 +2225,7 @@ class RustReactiveSessionAdapter:
             )
         self.idx = idx.as_unit("ns") if chronology is not None else idx
         idx = self.idx
+        self.result_idx = self.window.result_index(idx)
         self.symbols = list(symbols)
         self.symbols_tuple = tuple(symbols)
         self.market_arrays = market_arrays
@@ -2309,21 +2327,22 @@ class RustReactiveSessionAdapter:
             positions=np.zeros(len(self.symbols), dtype=np.float64),
             equity=float(initial_capital),
         )
-        self.processed_bar = -1
+        self.processed_bar = self.window.start - 1
         self.generation = 0
         self.closed = False
         self.poisoned = False
         self.reset_count = 0
         n_bars = len(idx)
-        self.equity_path = None if self.scalar_score else np.zeros(n_bars, dtype=np.float64)
-        self.pos_path = None if self.scalar_score else np.zeros((n_bars, len(self.symbols)), dtype=np.float64)
-        self.fee_path = None if self.scalar_score else np.zeros(n_bars, dtype=np.float64)
-        self.turnover_path = None if self.scalar_score else np.zeros(n_bars, dtype=np.float64)
-        self.funding_path = None if self.scalar_score else np.zeros(n_bars, dtype=np.float64)
-        self.initial_margin_path = None if self.scalar_score else np.zeros(n_bars, dtype=np.float64)
-        self.maintenance_margin_path = None if self.scalar_score else np.zeros(n_bars, dtype=np.float64)
-        self.rejected_bar = None if self.scalar_score else np.zeros(n_bars, dtype=np.int64)
-        self.canceled_bar = None if self.scalar_score else np.zeros(n_bars, dtype=np.int64)
+        result_bars = self.window.size
+        self.equity_path = None if self.scalar_score else np.zeros(result_bars, dtype=np.float64)
+        self.pos_path = None if self.scalar_score else np.zeros((result_bars, len(self.symbols)), dtype=np.float64)
+        self.fee_path = None if self.scalar_score else np.zeros(result_bars, dtype=np.float64)
+        self.turnover_path = None if self.scalar_score else np.zeros(result_bars, dtype=np.float64)
+        self.funding_path = None if self.scalar_score else np.zeros(result_bars, dtype=np.float64)
+        self.initial_margin_path = None if self.scalar_score else np.zeros(result_bars, dtype=np.float64)
+        self.maintenance_margin_path = None if self.scalar_score else np.zeros(result_bars, dtype=np.float64)
+        self.rejected_bar = None if self.scalar_score else np.zeros(result_bars, dtype=np.int64)
+        self.canceled_bar = None if self.scalar_score else np.zeros(result_bars, dtype=np.int64)
         self.empty_fills: tuple[NativeFillEvent, ...] = ()
         self.empty_events: tuple[NativeOrderEvent, ...] = ()
         self.empty_active_orders: tuple[NativeActiveOrderSnapshot, ...] = ()
@@ -2426,6 +2445,9 @@ class RustReactiveSessionAdapter:
                 float(slippage),
                 False,
             )
+        if not self.window.is_full:
+            # Clock configuration must precede the seek, which advances last_bar.
+            self._core.begin_fresh_at(self.window.start)
         self.size_helper = self._size_order
         self._chronology_projection = None
         self._chronology_last_payload = None
@@ -2584,6 +2606,8 @@ class RustReactiveSessionAdapter:
             )
 
     def schedule(self, bar: int, commands: Sequence[OrderCommand]) -> None:
+        if not self.window.is_full and not self.window.start <= int(bar) < self.window.end:
+            return
         if self.chronology is not None:
             if commands and (int(bar) <= self.processed_bar or int(bar) <= 0):
                 raise ValueError("chronological commands must follow the opening observation and cannot backdate")
@@ -2610,7 +2634,9 @@ class RustReactiveSessionAdapter:
             )
         batch._check()
         n_rows = int(batch.length)
-        if n_rows == 0 or int(bar) >= len(self.idx):
+        if n_rows == 0 or int(bar) >= self.window.end or (
+            not self.window.is_full and int(bar) < self.window.start
+        ):
             return {
                 "changed_count": 0,
                 "dropped_count": 0,
@@ -2731,6 +2757,8 @@ class RustReactiveSessionAdapter:
                 "Rust reactive session is poisoned after a prior native failure",
                 context=EngineErrorContext(NativeProtocolError.error_code, "engine_run", bar_index=int(bar)),
             )
+        if not self.window.is_full and not self.window.start <= int(bar) < self.window.end:
+            raise ValueError("reactive bar must stay within the requested callback window")
         if bar <= self.processed_bar:
             return
         for current_bar in range(self.processed_bar + 1, int(bar) + 1):
@@ -2847,9 +2875,12 @@ class RustReactiveSessionAdapter:
     def process_static_batch(self, first: int, end: int) -> None:
         from .native_event_chronological_batch_runtime import process_static_batch
 
+        if not self.window.is_full and not self.window.start <= first < end <= self.window.end:
+            raise ValueError("chronological static batch must stay within the requested callback window")
         process_static_batch(self, first, end)
 
     def _consume_legacy_step(self, bar: int, payload) -> None:
+        local_bar = self.window.local(bar)
         read, has = step_access(payload)
         projection = self._projection
         projection.equity = float(read("equity", 0.0))
@@ -2870,19 +2901,19 @@ class RustReactiveSessionAdapter:
         projection.total_turnover = float(read("total_turnover", projection.total_turnover + turnover))
         projection.total_funding = float(read("total_funding", projection.total_funding + funding))
         if self.equity_path is not None:
-            self.equity_path[bar] = projection.equity
+            self.equity_path[local_bar] = projection.equity
         if self.pos_path is not None:
-            self.pos_path[bar, :] = projection.positions
+            self.pos_path[local_bar, :] = projection.positions
         if self.fee_path is not None:
-            self.fee_path[bar] = fee
+            self.fee_path[local_bar] = fee
         if self.turnover_path is not None:
-            self.turnover_path[bar] = turnover
+            self.turnover_path[local_bar] = turnover
         if self.funding_path is not None:
-            self.funding_path[bar] = funding
+            self.funding_path[local_bar] = funding
         if self.initial_margin_path is not None:
-            self.initial_margin_path[bar] = initial_margin
+            self.initial_margin_path[local_bar] = initial_margin
         if self.maintenance_margin_path is not None:
-            self.maintenance_margin_path[bar] = maintenance_margin
+            self.maintenance_margin_path[local_bar] = maintenance_margin
         projection.liquidated = bool(read("liquidated", False))
         projection.liquidation_bar = int(read("liquidation_bar", -1))
         projection.liquidation_reason = int(read("liquidation_reason", 0))
@@ -2905,9 +2936,9 @@ class RustReactiveSessionAdapter:
             projection.rejected_count = int(read("total_rejected", projection.rejected_count + rejected))
             projection.canceled_count = int(read("total_canceled", projection.canceled_count + canceled))
             if self.rejected_bar is not None:
-                self.rejected_bar[bar] += rejected
+                self.rejected_bar[local_bar] += rejected
             if self.canceled_bar is not None:
-                self.canceled_bar[bar] += canceled
+                self.canceled_bar[local_bar] += canceled
         fills = []
         for fill_row in (read("fills", None) or ()):
             if self._full_contract:
@@ -2970,11 +3001,11 @@ class RustReactiveSessionAdapter:
                 projection.event_count += 1
                 if name == "reject":
                     if self.rejected_bar is not None:
-                        self.rejected_bar[bar] += 1
+                        self.rejected_bar[local_bar] += 1
                     projection.rejected_count += 1
                 if name == "cancel":
                     if self.canceled_bar is not None:
-                        self.canceled_bar[bar] += 1
+                        self.canceled_bar[local_bar] += 1
                     projection.canceled_count += 1
             if self.retain_event_ledger:
                 self.events.append(event)
@@ -3088,6 +3119,8 @@ class RustReactiveSessionAdapter:
         if scope is ResetScope.FULL_REBUILD:
             raise NotImplementedError("full_rebuild must be performed by the backend preparation layer")
         self._core.reset()
+        if not self.window.is_full:
+            self._core.begin_fresh_at(self.window.start)
         self._projection = _RustNativeProjection(
             positions=np.zeros(len(self.symbols), dtype=np.float64),
             equity=float(self.initial_capital),
@@ -3113,7 +3146,7 @@ class RustReactiveSessionAdapter:
             self._chronology_projection.reset()
             self._chronology_last_payload = None
         self._active_snapshot_cache = self.empty_active_orders
-        self.processed_bar = -1
+        self.processed_bar = self.window.start - 1
         self.generation += 1
         self.poisoned = False
         self.reset_count += 1
@@ -3144,14 +3177,15 @@ class RustReactiveSessionAdapter:
 
     def context(self, bar: int) -> NativeStrategyContext:
         self.process_bar(bar)
+        local_bar = self.window.local(bar)
         self.execution_counters["contexts_materialized"] += 1
         initial_margin = (
-            float(self.initial_margin_path[int(bar)])
+            float(self.initial_margin_path[local_bar])
             if self.initial_margin_path is not None
             else float(self.last_initial_margin)
         )
         maintenance_margin = (
-            float(self.maintenance_margin_path[int(bar)])
+            float(self.maintenance_margin_path[local_bar])
             if self.maintenance_margin_path is not None
             else float(self.last_maintenance_margin)
         )

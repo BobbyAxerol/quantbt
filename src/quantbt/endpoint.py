@@ -61,6 +61,7 @@ from .core.intrabar_reference import (
 from .core.intrabar_session import IntrabarSessionTape, SessionExecutionPolicy
 from .core.intrabar_kernel import FillReplayTape, run_fill_replay_kernel, run_intrabar_kernel, run_intrabar_session_kernel
 from .backends.native_intrabar_rust import prepare_rust_intrabar_market, run_rust_intrabar_kernel
+from .backends.native_reactive_window import ReactiveWindowV1
 from .core.fill_replay_v2 import (
     FillReplayTapeV2,
     FundingReplayTapeV2,
@@ -561,10 +562,8 @@ class PreparedNativeEventStrategyRunner:
 
         if strategy is None:
             raise ValueError("prepared native-event window runner requires strategy=...")
-        start = int(start_bar)
-        end = int(end_bar)
-        if not 0 <= start < end <= len(self.idx):
-            raise ValueError("prepared native-event window must satisfy 0 <= start_bar < end_bar <= market bars")
+        window = ReactiveWindowV1.resolve(len(self.idx), start_bar, end_bar)
+        start, end = window.start, window.end
         config = self.endpoint.config
         level = report_level or config.report_level
         result = self.backend.run_strategy(
@@ -631,6 +630,7 @@ class PreparedNativeEventStrategyRunner:
         """
         if strategy is None:
             raise ValueError("prepared native-event score requires strategy=...")
+        window = ReactiveWindowV1.resolve(len(self.idx), start_bar, end_bar)
         config = self.endpoint.config
         score = self.backend.run_strategy_score(
             datetime_index=self.idx,
@@ -660,8 +660,8 @@ class PreparedNativeEventStrategyRunner:
             _prepared_reactive_market_binding=self.reactive_market_binding,
             trading_days=trading_days,
             score_requirements=score_requirements,
-            _start_bar=int(start_bar),
-            _end_bar=None if end_bar is None else int(end_bar),
+            _start_bar=window.start,
+            _end_bar=window.end,
         )
         object.__setattr__(self, "scores", self.scores + 1)
         return replace(

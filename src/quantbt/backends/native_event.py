@@ -86,6 +86,7 @@ from .native_event_chronological import (
     process_bar as process_chronological_bar,
 )
 from ..core.event_chronology_contract import EVENT_LIFECYCLE_V4_CHRONOLOGICAL
+from .native_reactive_window import ReactiveWindowV1, retain_partial_owner
 from ..core.native_event_promotion import NativeBackendPolicy
 from ..core.arbitrage import (
     ArbitrageSpec,
@@ -1003,7 +1004,11 @@ class _NativeEventReactiveSession:
         retain_terminal_orders: bool = True,
         score_requirements: Optional[NativeEventScoreRequirements] = None,
         chronology: Optional[ChronologicalOHLCV1] = None,
+        start_bar: int = 0,
+        end_bar: Optional[int] = None,
     ) -> None:
+        self.window = ReactiveWindowV1.resolve(len(idx), start_bar, end_bar)
+        self.result_idx = self.window.result_index(idx)
         if chronology is not None:
             if not isinstance(chronology, ChronologicalOHLCV1):
                 raise TypeError("chronology requires ChronologicalOHLCV1")
@@ -1014,7 +1019,9 @@ class _NativeEventReactiveSession:
             chronology.validate_market(idx, market_arrays, opens_arr)
         self.chronology = chronology
         self._chronology_policy_fingerprint = None if chronology is None else chronology.fingerprint
-        self._chronology_prices = None if chronology is None else market_arrays.closes[0].copy()
+        self._chronology_prices = (
+            None if chronology is None else market_arrays.closes[self.window.start].copy()
+        )
         self._chronology_trace = {}
         self._chronology_current_command = None
         self._chronology_current_outcome = None
@@ -1107,7 +1114,7 @@ class _NativeEventReactiveSession:
         self.children_by_parent_id: Dict[str, List[_ReactiveOrderState]] = {}
         self.members_by_oco_group: Dict[str, List[_ReactiveOrderState]] = {}
         self.expiry_by_bar: Dict[int, List[_ReactiveOrderState]] = {}
-        self.processed_bar = -1
+        self.processed_bar = self.window.start - 1
         self.generation = 0
         self.last_initial_margin = 0.0
         self.last_maintenance_margin = 0.0
@@ -1142,7 +1149,7 @@ class _NativeEventReactiveSession:
             "commands_retimed": 0,
             "commands_quantized": 0,
         }
-        n_bars = len(idx)
+        n_bars = self.window.size
         n_syms = len(symbols)
         requirements = score_requirements
         self.equity_path = np.zeros(n_bars, dtype=np.float64) if requirements is None or requirements.need_equity_path else None
@@ -1159,13 +1166,14 @@ class _NativeEventReactiveSession:
             if requirements is not None and requirements.need_trade_stats
             else None
         )
-        self._record_bar(0)
+        self._record_bar(self.window.start)
 
     def schedule(self, bar: int, commands: Sequence[OrderCommand]) -> None:
-        if not commands or bar >= len(self.idx):
+        if not commands or bar < self.window.start or bar >= self.window.end:
             return
+        self.window.local(bar)
         if self.chronology is not None:
-            if bar <= 0 or bar <= self.processed_bar:
+            if bar <= self.window.start or bar <= self.processed_bar:
                 raise ValueError("chronology commands require an unprocessed bar after opening observation")
             for command in commands:
                 self.chronology.validate_expiry(self.idx, command)
@@ -1181,6 +1189,8 @@ class _NativeEventReactiveSession:
             self.events_by_bar.pop(int(bar), None)
 
     def process_bar(self, bar: int) -> None:
+        self.window.local(bar)
+        bar = int(bar)
         if bar <= self.processed_bar:
             return
         started_ns = perf_counter_ns()
@@ -1253,13 +1263,17 @@ class _NativeEventReactiveSession:
         )
 
     def _process_single_bar(self, bar: int) -> None:
+        local_bar = self.window.local(bar)
         if self.chronology is not None:
+            if bar == self.window.start:
+                self._record_bar(bar)
+                return
             process_chronological_bar(self, bar)
             return
         if self.liquidated:
             self._record_bar(bar)
             return
-        if bar > 0:
+        if bar > self.window.start:
             for s in range(len(self.symbols)):
                 p = self.current_pos[s]
                 if p != 0.0:
@@ -1268,11 +1282,11 @@ class _NativeEventReactiveSession:
                         * (self.market_arrays.closes[bar, s] - self.market_arrays.closes[bar - 1, s])
                         * self.contract_sizes[s]
                     )
-        if bar > 0 and self._liquidated_intrabar(bar):
+        if bar > self.window.start and self._liquidated_intrabar(bar):
             self._liquidate(bar, LIQ_INTRABAR)
             self._record_bar(bar)
             return
-        if bar > 0 and self.use_funding and self.market_arrays.is_funding_bar[bar]:
+        if bar > self.window.start and self.use_funding and self.market_arrays.is_funding_bar[bar]:
             funding_cost = 0.0
             for s in range(len(self.symbols)):
                 p = self.current_pos[s]
@@ -1286,8 +1300,8 @@ class _NativeEventReactiveSession:
             self.equity -= funding_cost
             self.total_funding += float(funding_cost)
             if self.funding_path is not None:
-                self.funding_path[bar] += funding_cost
-        if bar > 0:
+                self.funding_path[local_bar] += funding_cost
+        if bar > self.window.start:
             _, close_mm = self._refresh_close_margin(bar)
             if close_mm > 0.0 and self.equity <= close_mm:
                 self._liquidate(bar, LIQ_AFTER_FUNDING)
@@ -1305,17 +1319,16 @@ class _NativeEventReactiveSession:
         self._record_bar(bar)
 
     def _record_bar(self, bar: int) -> None:
-        if bar < 0 or bar >= len(self.idx):
-            return
+        local_bar = self.window.local(bar)
         init_margin, maint_margin = self._refresh_close_margin(bar)
         if self.equity_path is not None:
-            self.equity_path[bar] = float(self.equity)
+            self.equity_path[local_bar] = float(self.equity)
         if self.pos_path is not None:
-            self.pos_path[bar, :] = self.current_pos
+            self.pos_path[local_bar, :] = self.current_pos
         if self.initial_margin_path is not None:
-            self.initial_margin_path[bar] = float(init_margin)
+            self.initial_margin_path[local_bar] = float(init_margin)
         if self.maintenance_margin_path is not None:
-            self.maintenance_margin_path[bar] = float(maint_margin)
+            self.maintenance_margin_path[local_bar] = float(maint_margin)
         if self.online_score is not None and self.online_score.last_observed_bar != int(bar):
             self.online_score.observe(
                 self.idx.asi8[bar],
@@ -1459,7 +1472,7 @@ class _NativeEventReactiveSession:
             self.members_by_oco_group.setdefault(command.oco_group_id, []).append(state)
         if command.expires_at is not None and self.chronology is None:
             expiry_bar = max(self._expiry_bar(command.expires_at), int(bar) + 1)
-            if 0 <= expiry_bar < len(self.idx):
+            if self.window.start <= expiry_bar < self.window.end:
                 self.expiry_by_bar.setdefault(expiry_bar, []).append(state)
         self._active_snapshot_dirty = True
         self._event(bar, command, event_name, ORDER_STATUS_PENDING)
@@ -1559,9 +1572,9 @@ class _NativeEventReactiveSession:
             self.current_pos[state.symbol_col] += delta
             self.margin_dirty = True
             if self.fee_path is not None:
-                self.fee_path[bar] += fee_cost
+                self.fee_path[self.window.local(bar)] += fee_cost
             if self.turnover_path is not None:
-                self.turnover_path[bar] += trade_notional
+                self.turnover_path[self.window.local(bar)] += trade_notional
             self.total_fee += float(fee_cost)
             self.total_turnover += float(trade_notional)
             state.status = ORDER_STATUS_FILLED
@@ -1666,7 +1679,7 @@ class _NativeEventReactiveSession:
         state.terminal_event = event_name
         self.canceled_count += 1
         if self.canceled_bar is not None:
-            self.canceled_bar[bar] += 1
+            self.canceled_bar[self.window.local(bar)] += 1
         self._event(
             bar,
             command,
@@ -1693,7 +1706,7 @@ class _NativeEventReactiveSession:
         if event_name == "reject":
             self.rejected_count += 1
             if self.rejected_bar is not None:
-                self.rejected_bar[bar] += 1
+                self.rejected_bar[self.window.local(bar)] += 1
         if event_name == "expire":
             self.expired_count += 1
         chronology_detail = {}
@@ -4119,15 +4132,14 @@ class NativeEventBackend:
             idx = validate_datetime(datetime_index)
         if len(idx) == 0:
             raise ValueError("native-event strategy execution requires at least one market bar")
-        score_start_bar = int(_start_bar)
-        score_end_bar = len(idx) if _end_bar is None else int(_end_bar)
-        if not 0 <= score_start_bar < score_end_bar <= len(idx):
-            raise ValueError("reactive score window must satisfy 0 <= start_bar < end_bar <= market bars")
-        if runtime == "legacy_python_loop" and (score_start_bar != 0 or score_end_bar != len(idx)):
-            raise NotImplementedError(
-                "legacy_python_loop does not support non-full prepared windows; "
-                "its callback loop must not score the full tape as a requested window"
-            )
+        callback_window = ReactiveWindowV1.resolve(len(idx), _start_bar, _end_bar)
+        score_start_bar, score_end_bar = callback_window.start, callback_window.end
+        self._runtime_limit("max_bars", callback_window.size, "MAX_BARS")
+        if runtime == "legacy_python_loop" and not callback_window.is_full:
+            if kernel_mode != "single_pass" or self.config.audit_mode not in {None, "native_trace"}:
+                raise NotImplementedError(
+                    "prepared callback windows require single_pass and native_trace without hidden replay"
+                )
         if (
             not _return_score
             and (score_start_bar != 0 or score_end_bar != len(idx))
@@ -4358,6 +4370,7 @@ class NativeEventBackend:
             event_contract=clock,
             retain_terminal_orders=level != "score",
             score_requirements=score_requirements,
+            **({"start_bar": score_start_bar, "end_bar": score_end_bar} if not callback_window.is_full else {}),
         )
         execution_counters = getattr(session, "execution_counters", None)
         if execution_counters is None:
@@ -4416,7 +4429,8 @@ class NativeEventBackend:
             if not _return_score:
                 emitted_audit_tape.extend(commands)
 
-        session.process_bar(0)
+        with retain_partial_owner(session):
+            session.process_bar(score_start_bar)
 
         def expand_scoped(commands, bar: int, *, context=None):
             if isinstance(commands, CommandBatchView):
@@ -4481,7 +4495,7 @@ class NativeEventBackend:
                 execution_counters["bars_with_commands"] += 1
                 execution_counters["commands_retimed"] += 1
             if isinstance(commands, CommandBatchView) and hasattr(session, "schedule_command_batch"):
-                if effective_bar >= len(idx):
+                if effective_bar >= score_end_bar:
                     command_compile_ns += perf_counter_ns() - compile_started_ns
                     return (), len(commands)
                 materialized = ()
@@ -4539,6 +4553,9 @@ class NativeEventBackend:
                     session=session,
                     bar=max(0, effective_bar - 1),
                 )
+            if effective_bar >= score_end_bar:
+                command_compile_ns += perf_counter_ns() - compile_started_ns
+                return (), len(commands)
             scheduled, ignored = self._retime_reactive_commands(
                 commands=commands,
                 effective_bar=effective_bar,
@@ -4567,85 +4584,85 @@ class NativeEventBackend:
         # receives the already-projected final bar. Numeric callbacks use
         # guarded views and do not need a Python context object here.
         compatibility_context = strategy_adapter.requirements.context_mode == "compatibility"
-        initial_context = session.context(0) if compatibility_context else None
-        last_context = initial_context
-        initial_commands = expand_scoped(
-            strategy_adapter.call(session, "initialize", 0, context=initial_context),
-            0,
-            context=initial_context,
-        )
-        scheduled, ignored = schedule_reactive_batch(initial_commands, 1)
-        ignored_commands_after_end += ignored
-        if ignored:
-            record_outside_tape(
-                self._record_reactive_commands_outside_tape(
-                    commands=materialize_outside_tape(initial_commands, 0),
-                    effective_bar=1,
-                    emitted_order_ids=emitted_order_ids,
-                ),
-                count=ignored,
+        with retain_partial_owner(session):
+            initial_context = session.context(score_start_bar) if compatibility_context else None
+            last_context = initial_context
+            initial_commands = expand_scoped(
+                strategy_adapter.call(session, "initialize", score_start_bar, context=initial_context),
+                score_start_bar,
+                context=initial_context,
             )
+            scheduled, ignored = schedule_reactive_batch(initial_commands, score_start_bar + 1)
+            ignored_commands_after_end += ignored
+            if ignored:
+                record_outside_tape(
+                    self._record_reactive_commands_outside_tape(
+                        commands=materialize_outside_tape(initial_commands, score_start_bar),
+                        effective_bar=score_start_bar + 1,
+                        emitted_order_ids=emitted_order_ids,
+                    ),
+                    count=ignored,
+                )
 
-        for bar in range(len(idx)):
-            self._runtime_safe_point(started_ns=run_started_ns)
-            session.process_bar(bar)
-            self._runtime_limit("max_fills", len(getattr(session, "fills", ())), "MAX_FILLS")
-            if session.liquidated:
-                session.release_bar_payload(bar)
-                break
-            callback_allowed = strategy_adapter.should_callback(session, bar)
-            # Sparse compatibility strategies should pay for a snapshot only
-            # when their declared schedule actually wakes them. ``finalize``
-            # historically receives the terminal-bar snapshot, so retain that
-            # one even if its on-bar callback is suppressed.
-            needs_context = compatibility_context and (callback_allowed or bar == len(idx) - 1)
-            bar_context = session.context(bar) if needs_context else None
-            if bar_context is not None:
-                last_context = bar_context
-            before_callbacks = strategy_adapter.callback_count
-            commands = expand_scoped(
-                strategy_adapter.call(
-                    session,
-                    "on_bar_close",
+        with retain_partial_owner(session):
+            for bar in range(score_start_bar, score_end_bar):
+                self._runtime_safe_point(started_ns=run_started_ns)
+                session.process_bar(bar)
+                self._runtime_limit("max_fills", int(session.fill_count), "MAX_FILLS")
+                if session.liquidated:
+                    session.release_bar_payload(bar)
+                    continue
+                callback_allowed = strategy_adapter.should_callback(session, bar)
+                # Keep a terminal snapshot even when a sparse callback is suppressed.
+                needs_context = compatibility_context and (callback_allowed or bar == score_end_bar - 1)
+                bar_context = session.context(bar) if needs_context else None
+                if bar_context is not None:
+                    last_context = bar_context
+                before_callbacks = strategy_adapter.callback_count
+                commands = expand_scoped(
+                    strategy_adapter.call(
+                        session,
+                        "on_bar_close",
+                        bar,
+                        context=bar_context,
+                        callback_allowed=callback_allowed,
+                    ),
                     bar,
                     context=bar_context,
-                    callback_allowed=callback_allowed,
-                ),
-                bar,
-                context=bar_context,
-            )
-            callback_count += strategy_adapter.callback_count - before_callbacks
-            session.release_bar_payload(bar)
-            scheduled, ignored = schedule_reactive_batch(commands, bar + 1)
-            ignored_commands_after_end += ignored
-            if ignored:
-                record_outside_tape(
-                    self._record_reactive_commands_outside_tape(
-                        commands=materialize_outside_tape(commands, bar),
-                        effective_bar=bar + 1,
-                        emitted_order_ids=emitted_order_ids,
-                    ),
-                    count=ignored,
                 )
+                callback_count += strategy_adapter.callback_count - before_callbacks
+                session.release_bar_payload(bar)
+                scheduled, ignored = schedule_reactive_batch(commands, bar + 1)
+                ignored_commands_after_end += ignored
+                if ignored:
+                    record_outside_tape(
+                        self._record_reactive_commands_outside_tape(
+                            commands=materialize_outside_tape(commands, bar),
+                            effective_bar=bar + 1,
+                            emitted_order_ids=emitted_order_ids,
+                        ),
+                        count=ignored,
+                    )
 
-        last_bar = max(0, min(len(idx) - 1, int(session.processed_bar)))
-        if not session.liquidated:
-            final_commands = expand_scoped(
-                strategy_adapter.call(session, "finalize", last_bar, context=last_context),
-                last_bar,
-                context=last_context,
-            )
-            scheduled, ignored = schedule_reactive_batch(final_commands, len(idx))
-            ignored_commands_after_end += ignored
-            if ignored:
-                record_outside_tape(
-                    self._record_reactive_commands_outside_tape(
-                        commands=materialize_outside_tape(final_commands, last_bar),
-                        effective_bar=len(idx),
-                        emitted_order_ids=emitted_order_ids,
-                    ),
-                    count=ignored,
+        last_bar = max(score_start_bar, min(score_end_bar - 1, int(session.processed_bar)))
+        with retain_partial_owner(session):
+            if not session.liquidated:
+                final_commands = expand_scoped(
+                    strategy_adapter.call(session, "finalize", last_bar, context=last_context),
+                    last_bar,
+                    context=last_context,
                 )
+                scheduled, ignored = schedule_reactive_batch(final_commands, score_end_bar)
+                ignored_commands_after_end += ignored
+                if ignored:
+                    record_outside_tape(
+                        self._record_reactive_commands_outside_tape(
+                            commands=materialize_outside_tape(final_commands, last_bar),
+                            effective_bar=score_end_bar,
+                            emitted_order_ids=emitted_order_ids,
+                        ),
+                        count=ignored,
+                    )
 
         finalize_context_observability = getattr(session, "finalize_context_observability", None)
         if callable(finalize_context_observability):
@@ -5534,6 +5551,14 @@ class NativeEventBackend:
         if (getattr(session, "chronology", None) is not None
             and get_event_clock_contract(session.event_contract).contract_id != EVENT_LIFECYCLE_V4_CHRONOLOGICAL):
             raise NotImplementedError("internal chronology is not a public V2/V3 score contract")
+        idx = getattr(session, "result_idx", session.idx)
+        window = getattr(session, "window", None)
+        start = 0 if window is None else int(window.start)
+        end = len(session.idx) if window is None else int(window.end)
+        absolute_liquidation_bar = int(session.liquidation_bar)
+        liquidation_bar = (
+            absolute_liquidation_bar - start if absolute_liquidation_bar >= start else -1
+        )
         required = {
             "equity_path": session.equity_path,
             "pos_path": session.pos_path,
@@ -5553,6 +5578,7 @@ class NativeEventBackend:
         }
         score_metadata = {
             **metadata,
+            **(window.metadata() if window is not None else {}),
             "lifecycle_counters": counters,
             "execution_counters": dict(getattr(session, "execution_counters", {})),
             "score_direct_arrays": True,
@@ -5561,6 +5587,17 @@ class NativeEventBackend:
             "score_requirements": asdict(requirements),
             "score_primitive_order_state": bool(getattr(session, "compact_score_state", False)),
             "trading_days": int(trading_days),
+            "prepared_market_window": {
+                "start_bar": start,
+                "end_bar": end,
+                "bar_coordinate": "absolute_prepared_market",
+            },
+            "bar_coordinate": "absolute_prepared_market" if start else "local_market",
+            "prepared_market_bar_offset": start,
+            "result_bar_coordinate": "window_local",
+            "ledger_bar_coordinate": "absolute_prepared_market",
+            "liquidation_bar_coordinate": "window_local",
+            "absolute_liquidation_bar": absolute_liquidation_bar,
         }
         if getattr(session, "chronology", None) is not None:
             score_metadata.update(chronological_profile_v1=session.chronology.to_metadata(),
@@ -5575,7 +5612,7 @@ class NativeEventBackend:
                     returns[1:] = equity[1:] / equity[:-1] - 1.0
                 returns[~np.isfinite(returns)] = 0.0
             accounting = NativeAccountingArrays(
-                timestamps=np.ascontiguousarray(session.idx.asi8, dtype=np.int64),
+                timestamps=np.ascontiguousarray(idx.asi8, dtype=np.int64),
                 equity=equity,
                 returns=returns,
                 positions=required["pos_path"],
@@ -5587,12 +5624,12 @@ class NativeEventBackend:
                 initial_capital=float(session.initial_capital),
                 leverage=float(np.mean(leverages)),
                 liquidated=bool(session.liquidated),
-                liquidation_bar=int(session.liquidation_bar),
+                liquidation_bar=liquidation_bar,
             )
             from ..metrics.performance import compute_performance_metrics
 
             metrics = compute_performance_metrics(
-                timestamps=session.idx,
+                timestamps=idx,
                 equity=accounting.equity,
                 returns=accounting.returns,
                 positions=accounting.positions,
@@ -5608,7 +5645,7 @@ class NativeEventBackend:
                 rejection_count=counters["rejected_count"],
                 cancellation_count=counters["canceled_count"],
                 liquidated=bool(session.liquidated),
-                liquidation_bar=int(session.liquidation_bar),
+                liquidation_bar=liquidation_bar,
                 metrics=metrics,
                 metadata=score_metadata,
             )
@@ -5616,7 +5653,7 @@ class NativeEventBackend:
         online = getattr(session, "online_score", None)
         if online is None:
             raise RuntimeError("scalar native-event score requires online metric state")
-        metrics = online.finish(session.idx)
+        metrics = online.finish(idx)
         metrics["liquidated"] = bool(session.liquidated)
         metrics["total_fee"] = float(getattr(session, "total_fee", 0.0))
         metrics["total_funding"] = float(getattr(session, "total_funding", 0.0))
@@ -5637,7 +5674,7 @@ class NativeEventBackend:
             rejection_count=counters["rejected_count"],
             cancellation_count=counters["canceled_count"],
             liquidated=bool(session.liquidated),
-            liquidation_bar=int(session.liquidation_bar),
+            liquidation_bar=liquidation_bar,
             metrics=metrics,
             metadata=score_metadata,
         )
@@ -5660,7 +5697,15 @@ class NativeEventBackend:
         if (getattr(session, "chronology", None) is not None
             and get_event_clock_contract(session.event_contract).contract_id != EVENT_LIFECYCLE_V4_CHRONOLOGICAL):
             raise NotImplementedError("internal chronology is not a public V2/V3 result contract")
-        idx = session.idx
+        idx = getattr(session, "result_idx", session.idx)
+        window = getattr(session, "window", None)
+        start = 0 if window is None else int(window.start)
+        end = len(session.idx) if window is None else int(window.end)
+        market_slice = slice(None) if window is None else window.slice
+        absolute_liquidation_bar = int(session.liquidation_bar)
+        liquidation_bar = (
+            absolute_liquidation_bar - start if absolute_liquidation_bar >= start else -1
+        )
         clock = get_event_clock_contract(session.event_contract)
         equity = pd.Series(session.equity_path.copy(), index=idx, name="equity")
         returns = equity.pct_change().replace([np.inf, -np.inf], np.nan).fillna(0.0)
@@ -5669,7 +5714,7 @@ class NativeEventBackend:
             index=idx,
         )
         closes = pd.DataFrame(
-            {f"Close_{symbol}": market_arrays.closes[:, j].copy() for j, symbol in enumerate(symbol_list)},
+            {f"Close_{symbol}": market_arrays.closes[market_slice, j].copy() for j, symbol in enumerate(symbol_list)},
             index=idx,
         )
         margin = pd.DataFrame(
@@ -5728,6 +5773,7 @@ class NativeEventBackend:
             )
 
         metadata = {
+            **(window.metadata() if window is not None else {}),
             "backend": "native_event",
             "engine": _event_engine_name(clock, "reactive_single_pass"),
             "report_level": report_level,
@@ -5755,6 +5801,17 @@ class NativeEventBackend:
             "single_pass_replay_certified": bool(replay_result is not None),
             "event_clock_contract": clock.to_metadata(),
             "execution_contract_id": clock.contract_id,
+            "prepared_market_window": {
+                "start_bar": start,
+                "end_bar": end,
+                "bar_coordinate": "absolute_prepared_market",
+            },
+            "bar_coordinate": "absolute_prepared_market" if start else "local_market",
+            "prepared_market_bar_offset": start,
+            "result_bar_coordinate": "window_local",
+            "ledger_bar_coordinate": "absolute_prepared_market",
+            "liquidation_bar_coordinate": "window_local",
+            "absolute_liquidation_bar": absolute_liquidation_bar,
         }
         result = BacktestResultV2(
             equity=equity,
@@ -5765,7 +5822,7 @@ class NativeEventBackend:
             initial_capital=self.config.account.initial_capital,
             leverage=float(np.mean(leverages)),
             liquidated=bool(session.liquidated),
-            liquidation_bar=int(session.liquidation_bar),
+            liquidation_bar=liquidation_bar,
             orders=orders,
             fills=fills,
             fees=pd.Series(session.fee_path.copy(), index=idx, name="fees"),

@@ -21,6 +21,21 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Callback windows and metric horizon, 19 November 2026 UTC:**
+[report](REACTIVE_CALLBACK_WINDOW_REPORT.md),
+[index](reactive_callback_window_result.json). The existing prepared runner now
+supports legacy callback reset-flat windows with absolute source coordinates,
+local retained paths and audit-only end intents. Actual fill budgets and complete
+bankruptcy scalar horizons are corrected. Independent review also found and
+fixed an opening funding-event mismatch in native chronology; later settlement
+remains active. Current source:282 Python pure +677 engine +128 execution +181 FFI
+PASS. Exact final0.4.4 wheel `c4a2783f...`;65 calls/66 clinical invocations and
+all saved-output readbacks PASS, including eight expected budget/cancel errors.
+Earlier64 invocations/first wheel are historical, not current-engine proof.
+Baseline/harness failures and all costs remain. Zero optimizer/study or CI/release.
+This supersedes the old unsupported-window disposition only, not numeric W3
+eligibility, continuous deployment, full P0/P1--3, original16.7 or16.8 closure.
+
 **Typed public scalar boundary/consumer,19November2026UTC:**
 [report](EVENT_CHRONOLOGY_PUBLIC_SCORE_BOUNDARY_REPORT.md),
 [index](event_chronology_public_score_boundary_result.json).

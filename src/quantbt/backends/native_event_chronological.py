@@ -188,7 +188,8 @@ def process_bar(owner, bar):
                 entitlement_positions=tuple(map(float, owner.current_pos)),
                 valuation_prices=tuple(map(float, owner._chronology_prices))))
             if owner.funding_path is not None:
-                owner.funding_path[bar] += cost
+                window = getattr(owner, "window", None)
+                owner.funding_path[bar if window is None else window.local(bar)] += cost
         if not check_risk(owner, bar, LIQ_AFTER_FUNDING):
             owner._match_orders(bar)
     owner._compact_pending()

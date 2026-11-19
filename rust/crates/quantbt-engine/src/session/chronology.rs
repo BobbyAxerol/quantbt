@@ -350,6 +350,7 @@ pub(super) struct ChronologyStateV1 {
     identity: ChronologyIdentityV1,
     initial_prices: Arc<[f64]>,
     initial_point: ChronologyPointV1,
+    opening_observation_bar: usize,
     prices: Vec<f64>,
     point: ChronologyPointV1,
     records: Vec<ChronologyRecordV1>,
@@ -360,6 +361,7 @@ pub(super) struct ChronologyStateV1 {
 
 impl ChronologyStateV1 {
     pub(super) fn reset(&mut self) {
+        self.opening_observation_bar = 0;
         self.prices.copy_from_slice(&self.initial_prices);
         self.point = self.initial_point;
         self.records.clear();
@@ -370,6 +372,11 @@ impl ChronologyStateV1 {
 
     pub(super) fn identity(&self) -> ChronologyIdentityV1 {
         self.identity.clone()
+    }
+
+    pub(super) fn begin_fresh_observation_at(&mut self, bar: usize, prices: &[f64]) {
+        self.opening_observation_bar = bar;
+        self.prices.copy_from_slice(prices);
     }
 }
 
@@ -461,6 +468,7 @@ impl FullSession {
             },
             initial_prices: Arc::clone(&preparation.initial_prices),
             initial_point: point,
+            opening_observation_bar: 0,
             prices,
             point,
             records: Vec::new(),
@@ -1213,7 +1221,11 @@ impl FullSession {
         materialize_rows: bool,
         buffers: &mut StepBuffers,
     ) -> Result<FullStepResult, String> {
-        if (bar == 0 && command_count != 0) || self.chronology.is_none() {
+        let opening_observation = self
+            .chronology
+            .as_ref()
+            .is_some_and(|state| state.opening_observation_bar == bar);
+        if (opening_observation && command_count != 0) || self.chronology.is_none() {
             return Err("chronological commands must follow the opening observation".to_owned());
         }
         if self.event_contract_code != CHRONOLOGICAL_CONTRACT_CODE_V1
@@ -1249,7 +1261,7 @@ impl FullSession {
         };
         let mut totals = (0.0, 0.0, 0, 0);
         let mut funding = 0.0;
-        if bar > 0 && !self.liquidated {
+        if !opening_observation && !self.liquidated {
             let open: Vec<_> = (0..self.market.n_symbols)
                 .map(|symbol| self.open(bar, symbol))
                 .collect();

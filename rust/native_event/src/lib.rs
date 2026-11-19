@@ -33,6 +33,8 @@ mod qms_numeric;
 mod reactive_hot_loop;
 mod reactive_numeric;
 mod reactive_score;
+#[cfg(test)]
+mod reactive_window_tests;
 mod risk_output;
 mod risk_request;
 mod session_chronology;
@@ -103,6 +105,7 @@ fn capabilities(py: Python<'_>) -> PyResult<Bound<'_, PyDict>> {
     values.set_item("native_event_chronological_batch_v1", true)?;
     values.set_item("native_event_chronological_request_v2", true)?;
     values.set_item("native_event_public_scalar_score_v1", true)?;
+    values.set_item("native_event_callback_window_v1", true)?;
     Ok(values)
 }
 
@@ -7943,6 +7946,13 @@ impl FullReactiveSessionCore {
     fn set_event_contract(&mut self, contract_code: i64) -> PyResult<()> {
         self.inner
             .set_event_contract(contract_code)
+            .map_err(pyo3::exceptions::PyValueError::new_err)
+    }
+
+    /// Seek only a pristine/reset account, preserving absolute market coordinates.
+    fn begin_fresh_at(&mut self, bar: usize) -> PyResult<()> {
+        self.inner
+            .begin_fresh_at(bar)
             .map_err(pyo3::exceptions::PyValueError::new_err)
     }
 

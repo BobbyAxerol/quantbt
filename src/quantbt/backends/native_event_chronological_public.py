@@ -167,7 +167,7 @@ def project_result(result, *, session, commands, report_level):
                 status = "ACCEPTED" if disposition[1] else "REJECTED"
             elif id(command) in dropped_ids:
                 status = "DROPPED_QUANTITY_PREFLIGHT"
-            elif session.liquidated and command.timestamp <= session.idx[-1]:
+            elif session.liquidated and command.timestamp <= getattr(session, "result_idx", session.idx)[-1]:
                 status = "NOT_PROCESSED_ACCOUNT_LIQUIDATED"
             else:
                 status = "OUTSIDE_TAPE"

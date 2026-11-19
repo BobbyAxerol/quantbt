@@ -216,7 +216,12 @@ def build_canonical_execution_trace(
     liquidation = _frame(metadata.get("liquidation_attribution_v1"))
 
     command_details = _command_details(command_report)
-    lifecycle_by_bar = _group_rows(lifecycle_report, "bar")
+    ledger_offset = (
+        int(metadata.get("prepared_market_bar_offset", 0))
+        if metadata.get("ledger_bar_coordinate", metadata.get("bar_coordinate")) == "absolute_prepared_market"
+        else 0
+    )
+    lifecycle_by_bar = _group_rows(lifecycle_report, "bar", offset=ledger_offset)
     phase_by_bar = _group_rows(phase_report, "bar")
     fills_by_bar: dict[int, list[object]] = {}
     for fill in tuple(getattr(result, "fills", ()) or ()):
@@ -418,12 +423,12 @@ def _frame(value) -> pd.DataFrame:
     return value if isinstance(value, pd.DataFrame) else pd.DataFrame()
 
 
-def _group_rows(frame: pd.DataFrame, field: str) -> dict[int, list[dict[str, object]]]:
+def _group_rows(frame: pd.DataFrame, field: str, *, offset: int = 0) -> dict[int, list[dict[str, object]]]:
     if frame.empty or field not in frame:
         return {}
     grouped: dict[int, list[dict[str, object]]] = {}
     for record in frame.to_dict("records"):
-        grouped.setdefault(int(record[field]), []).append(record)
+        grouped.setdefault(int(record[field]) - offset, []).append(record)
     return grouped
 
 

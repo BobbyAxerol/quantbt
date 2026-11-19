@@ -50279,6 +50279,55 @@ release/speedclaim. Actualfacade/planner/WFO/budget/cancel/publicMTP/P2/P3/
 closednetreporting/original16.7/16.8remainOPEN;notwaivedbytypedboundaryPASS.
 Hosttwohashcustodyandonlyregisteredinactivescratchcleanupindexedat exit.
 
+**P0/P3 actual callback window continuation / 2026-11-19 UTC:**
+Previousturn progressed`cebd2cd`;typedboundaryaloneisnotwholepublic/WFO.
+Continueunder[admission](../docs/upgrades/q121-16/REACTIVE_CALLBACK_WINDOW_ADMISSION.md):
+fresh/reset-flat `[start,end)`account,absolutecallback/prefixcoordinates,
+window-sizedretention,request-indexresults/localliquidationbar+absolutesidecar.
+ReuseexistingFullSession.begin_fresh_at;versionednativecapability/oldwheel
+pre-accountrefusal,nomutableaccountcache.Newend-closeintentsexecuteoutside
+neitherwindow norparent-suffix.Replay/oraclesremainexplicitunsupportedfor
+non-fullcallbacks;numericR1/R2/R3unchanged.Nocontinuous-deploymentclaim.
+Firstretain<=4Pythonbaselinecounterexamplesforpotentialliquidation-tail
+scalarpopulationandretained-ledgermax_fillsgaps,thenpatchonlyconfirmederrors.
+Full-horizonzeromarksafterliquidation,nostrategycallbacks/orders;formulasstay,
+historicaltruncatedscalarvaluesnotclaimedunchanged.Actualfillcounterand
+partial-ownererrorcustodyrequired.Source/pure/FFI/architecturebeforeonewheel
+and<=64boundedruntimeaccounts,0optimizer/studyrerun/CI/release.
+Planning10:05:38UTC/hardstop12:05:38UTC,2,400commandseconds/900percommand,
+oneworker/thread,RSS512MiBsource/2GiBnative,scratch3GiB/retained128MiB+
+8publication,reserve5GiBplus3,208MiBforecast.Hosttwohashcustody/exactinactive
+scratchcleanup;priorFAILs/costskept,remainingP1--3/16.7/16.8staymandatory.
+
+Opening-observation review successor under the same admission: first64clinical
+invocations passed their accounting controls, then independent review found
+Rust emits a zero funding event on a nonzero fresh opening boundary. This can
+change event-sensitive callbacks, so those64 are historical, not current-engine
+qualification. Seal the fresh opening observation in existing ChronologyState,
+reset it explicitly, retain ordinary later funding. One additional wheel/two
+total and66 current-source clinical invocations admitted by in-scope completion
+authority;130runtime+4baseline aggregate,0optimizer/study/financial-error retry.
+Affected engine/execution/FFI units must run fresh; original deadline/RSS/disk/
+retained/command caps unchanged. All failed harness and old source outputs kept.
+
+**Callback Window Result / 2026-11-19 UTC:**
+[Report](../docs/upgrades/q121-16/REACTIVE_CALLBACK_WINDOW_REPORT.md) and
+[index](../docs/upgrades/q121-16/reactive_callback_window_result.json):
+282 current Python source tests, 677 engine, 128 execution and 181 FFI tests
+PASS. Current exact wheel `c4a2783f...`; 65 calls / 66 clinical executions,
+57 successful returns, eight expected budget/cancel errors and one same-owner
+reset execution. All saved outputs and six suffix mutations PASS. The prior
+64 executions and first wheel are historical after the opening-event fix.
+Baseline four invocations include two uncertified harness failures and one
+capture replacement; raw erroneous successful-summary count3 is explicitly
+corrected to2 without rewriting it. All failures and costs retained.
+No optimizer/study, financial-logic retry, CI or release. Only fresh/reset-flat
+callback-window scope is qualified; whole public/planner/WFO, remaining exception
+routes, public multi-TP, venue profiles, closed-net reporting and original16.7/
+16.8 gates stay mandatory. Previous read-only status turn was NO_PROGRESS;
+this continuation changes and verifies actual execution/accounting behavior.
+Host cleanup and two protected hash passes are required in the linked index.
+
 Shared key integrity follow-up under the same approved P0priority:
 [admission](../docs/upgrades/q121-16/PREPARATION_KEY_INTEGRITY_ADMISSION.md),
 baseline `bb815eb`. Retain the existing unframed scalar collision with a cold
