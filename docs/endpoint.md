@@ -2936,6 +2936,13 @@ on the Rust chronological intrabar route; see
 [policy, plan schema and runnable example](meta_selection/EXECUTION_WFO.md#opt-in-multi-tp-windows).
 This does not enable multi-TP on Python/Numba or certify mature meta models
 for the new execution policy.
+Optional [venue translation profiles](venue_execution_profiles.md) validate
+versioned Binance/OKX payloads and can lower representable commands to the
+original modeled event endpoint with explicit config/consent. This is not
+venue-equivalent matching or attached-protection execution qualification.
+Modeled lowering requires the exact `execution_index` as well as the unchanged
+endpoint config: its close-label timestamp resolves to an actual opening, and
+a decision after that opening is rejected rather than backdated.
 Meta admission for these execution routes remains Mode 4/per-fold-causal, with synthetic software evidence
 separate from economic promotion. Delivery uses explicit pre-expiry flatten/roll,
 not cash settlement. Existing standalone endpoints/defaults are unchanged.

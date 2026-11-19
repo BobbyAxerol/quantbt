@@ -1,0 +1,82 @@
+# Venue Execution Profiles
+
+Local Q121 candidate, not released or a live API client. The typed
+`BinanceUsdMExecutionAdapter` and `OKXSwapExecutionAdapter` translate explicitly
+declared products/account scope/orders to versioned, inspectable payloads.
+They do not place trades, obtain fills, calculate fees or create an account.
+
+```bash
+python -m examples.venue_execution_profiles
+```
+
+The runnable example constructs mappings and canonical commands only. Its
+grids and multipliers are illustrative; current rules are used retrospectively
+with explicit counterfactual consent, not called historical/causal venue facts.
+Read [the source contract and current limits](upgrades/q121-16/VENUE_PROFILE_SOURCE_CONTRACT.md).
+
+## Configure And Inspect
+
+Supply an `InstrumentDefinitionV1`, exact tick/lot grids, quantity denomination,
+multiplier, minimum lots/notional, settlement asset, venue symbol and a typed
+profile revision with source URLs/effective/knowledge window. No symbol-suffix
+guess can replace those declarations. Current translation supports linear
+quote-settled net/cross scope only; unsupported hedge/isolated/inverse shapes
+reject before any account. Today's rules are not an automatically valid vintage.
+
+```python
+from examples.venue_execution_profiles import build_example
+
+mapped, endpoint, command = build_example("okx_swap")
+print(mapped.route, mapped.payload)
+print(mapped.to_metadata())
+```
+
+Both illustrative examples express one ETH of underlying exposure, but the
+payload quantities differ: Binance `quantity="1.000"` in declared base units;
+OKX `sz="10"` contracts with multiplier0.1. **Do not multiply that multiplier
+into `sz`**. The original financial endpoint uses it for notional/PnL. The
+mapping retains source, units, minimums and counterfactual status.
+
+## Explicit Modeled Execution
+
+`mapped.to_order_command(timestamp, execution_config=endpoint.config,
+execution_index=market.index, allow_modeled_execution=True)` can lower ordinary market/limit and last-source
+stop types to the existing `OrderCommand`. It verifies symbol, settlement
+currency, net/cross account, multiplier, effective tick/lot/minimums and explicit
+chronological OHLC policy. Execute using that unchanged config; the translator
+does not modify it or certify an unrelated endpoint. Minimum-notional
+affordability still needs the actual eligible execution price and native gate.
+
+The command timestamp is an **effective bar-close label**, not its execution
+instant. Supply the exact aware, ordered market calendar aligned with the
+chronological policy's opening clocks. The adapter rejects the initial snapshot
+row, unknown labels and any decision later than the selected row's actual open;
+it never shifts the command or backdates a decision. GTD is checked against that
+actual open and explicit calendar boundaries. Metadata
+`venue_modeled_execution_binding_v2` records the row, close label, actual open,
+calendar and policy fingerprints. Full calendar hashes are input identities,
+not fingerprints of a past causal decision.
+
+The consent does **not** assert venue-equivalent book/price-band/STP/partial-fill
+behavior. Price or size unavailable at decision is not invented by this adapter.
+Mark/index triggers, post-only, TP predicates, dynamic Close-All and attached
+plans refuse this narrower lowering when their semantics are not represented.
+Triggering never becomes a fabricated fill. No legacy/default route changes.
+
+## Attached And Independent Protection
+
+The adapters preserve ordinary versus conditional routing. Binance Close-All
+requires an explicit account-position scope authorization and incompatible
+quantity/reduceOnly combinations reject; the adapter never freezes a guessed
+account quantity. Close-All execution remains unsupported by this lowering.
+
+OKX independent conditional and attached split orders stay distinct. Split
+targets must satisfy the exact common source/type, unique levels, child-count
+and parent-size allocation constraints. A residual runner is not silently
+encoded as a valid split-attached order. Generated payload validity is not
+proof of attached activation, partial-parent protection, cancel/fill races or
+recorded reconnect/accounting; those require the separately qualified lifecycle.
+
+The [source qualification report](upgrades/q121-16/VENUE_PROFILE_SOURCE_REPORT.md)
+states what was actually tested. Financial/installed qualification and full
+P2/P3 closure remain separate; unsupported combinations are not fake PASSes.

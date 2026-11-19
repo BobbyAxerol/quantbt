@@ -50806,6 +50806,60 @@ reused,zeroRustchange/build/privatealphastudy/CI/release. Exactusedsourceversion
 fullpackets,hosttwohashpass/inactivecleanupandwork/resources indexed. FullP0--P3,
 newcontractmaturemeta/currentperformance/16.7/16.8remainrequired,not waived.
 
+**P2 Venue Profile Source Continuation /2026-11-19UTC:**
+[admission](../docs/upgrades/q121-16/VENUE_PROFILE_SOURCE_ADMISSION.md),baseline
+8b13929. Confirmedmissing Binance/OKX native translation profiles,not a claim
+that existinggeneric modeled execution was venuecertified. Recheck<=4official
+documents,freeze exact supported field/routing/unit/account/source-vintage
+matrix and expected traces before source. Reuse existing typedprimitive/
+recorded authority;no secondaccount/liveOMS ortrigger-as-fill. Explicit
+currentcounterfactual/historicalcutoffs,netcross limits and CloseAllownership;
+unsupported attach/recordedalgorithm combinations remainrequired gaps,not
+silently promoted. Source/pure/negative/architecture first,0native/account/
+optimizer/build/CI/release.3h from16:57:20UTC/900sourcecommands,oneworker/thread,
+RSS512MiB,scratch64MiB/retained32+8publication,reserve5GiB+104MiBforecast;
+sourcepreimages/allFAILs/hosttwohashpass/exactinactivecleanup beforecommit.
+Actualfinancialintegration/admission andfullP0--P3/16.7/16.8stillrequired.
+
+**P2 Venue Profile Source Result /2026-11-19UTC:**
+[report](../docs/upgrades/q121-16/VENUE_PROFILE_SOURCE_REPORT.md),
+[index](../docs/upgrades/q121-16/venue_profile_source_result.json).
+443current source/pure/exampleconstruction cases andarchitecturePASS,0native
+imports/financialentries/accounts/optimizer/build. ExistingOrderCommand/exact
+grids/profilevintage/actualexecutionconfig reused;netcross/currency/multiplier/
+effectivegrid checks,conditional/attachedrouting and fieldconstraints explicit.
+Unitexample1ETH=Binance1.000base orOKX10contracts*0.1;no quantitymultiplierbug.
+Independentreview/pureactualhelper confirmed44032lots@step0.1lowered4403.2then
+preflight4403.1/44031lots. Newlowering refusesunstablecounts withoutclippingor
+changingglobalrounding;counterexample/source kept.434/436/441earlierPASSnot
+addedto443. BoundedsourceURL/payload/provenance/expiredGTDguards;no silent
+mark/index/TPpredicate/postOnly/CloseAll/attachedlowering. Hosttwohashpass/
+exactinactivecleanup/sourceversions/costs indexed. Pythonartifactinvalidation
+belongs16.8;Rustunchanged. Financialcontrols/attached/partial/cancel/recorded+
+algorithm and fullP0--P3/16.7/16.8stillrequired,not sourcePASSinference.
+
+**P2 Venue Lowering Clock Continuation /2026-11-19UTC:**
+[admission](../docs/upgrades/q121-16/VENUE_PROFILE_CLOCK_ADMISSION.md).
+Actual zero-account counterexamples confirm old helper accepted a00:30decision
+on01:00close-label executing00:00, and rejected a valid closing-boundary GTD.
+Require exact execution_index aligned with declared opening clocks; decision
+must precede actualopen, not just close-label. Keep canonical timestamps and
+native clock unchanged; version modeled-binding metadataV2, enforce explicit
+expiry boundaries and preserve initial443pure proof as historical source scope.
+Source/pure/negative/architecture before financial admission. Same19:57:20UTC
+hardstop/combined900sourcecommandseconds/40MiBretained; no budget reset,
+native/account/build/optimizer/CI/release. Exact preimages/FAIL/costs/hosttwohash
+custody and inactive cleanup required; fullP0--P3/16.7/16.8remainOPEN.
+
+Clock source[result](../docs/upgrades/q121-16/VENUE_PROFILE_CLOCK_REPORT.md)/
+[index](../docs/upgrades/q121-16/venue_profile_clock_result.json):492current
+distinct pure nodesPASS,including49newclockcases;443historicalnotaddedagain.
+Actualopening/close-label,ns/uscalendar,late-decision andGTDpositive/negative
+guards;canonical timestamps and account/Rust/defaults unchanged.0nativeimports/
+accounts/optimizer/build;sourceexamples corrected. Hostcustody/architecture/
+inactivecleanup required inindex;actual financial integration/fullP0--P3 and
+16.7/16.8remainOPEN. Pylance2814313alreadyexited,noSIGTERM orotherservice stop.
+
 **P0 Source Start / 2026-11-18 UTC:**
 [admission](../docs/upgrades/q121-16/EVENT_CHRONOLOGY_P0_SOURCE_ADMISSION.md),
 baseline0a7c3b0. Establish declared opening valuation/IM/MM and first-passage

@@ -62,6 +62,16 @@ numeraire checks, paired uncertainty, JSON/Markdown and canonical view-data.
 Supplied provenance is not native execution certification; the analyzer never
 adds standalone curves or launches a financial replay.
 
+### Venue Translation Profiles (Unreleased Q121 Candidate)
+
+Explicit Binance USD-M and OKX SWAP research adapters now preserve declared
+units, multiplier, grids, rule vintage, routing and conditional/attached fields.
+Source-qualified translation is **not** venue matching or financial acceptance.
+Only representable commands lower with explicit modeled-execution consent and
+matching original account/grid configuration and exact calendar/opening clocks.
+Effective close labels cannot backdate decisions to earlier opens. See [usage and limits](docs/venue_execution_profiles.md)
+and the [source qualification](docs/upgrades/q121-16/VENUE_PROFILE_SOURCE_REPORT.md).
+
 ### Canonical Domain Plots (Unreleased Q121 Candidate)
 
 Completed endpoints and results accept additive keyword-only `view`, `preset`

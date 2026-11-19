@@ -21,6 +21,24 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Venue lowering clock correction,19November2026UTC:**
+[report](VENUE_PROFILE_CLOCK_REPORT.md),[index](venue_profile_clock_result.json).
+492current pure cases PASS, including actual-open/close-label admission,
+GTD and exact calendar guards; supersedes affected443-case lowering source,
+not historical receipts. Zero native imports/accounts/optimizer/build. Old
+helper accepted00:30decision at00:00actualopen via01:00label; corrected boundary
+requires execution_index and separately versioned modeled bindingV2 without
+shifting canonical timestamps. Full financial/P2/P3/16.7/16.8remainOPEN.
+
+**Venue translation source,19November2026UTC:**
+[report](VENUE_PROFILE_SOURCE_REPORT.md),[index](venue_profile_source_result.json).
+Explicit immutable Binance/OKX adapters and shared typed/source-vintage/unit/
+config boundaries now exist.443current pure cases/example construction and
+architecturePASS,0native import/account/optimizer/build. Actual pure step0.1/
+44032lot counterexample returned44031through existing preflight; new lowering
+refuses instability,not a global rounding fix or quantity clip. Fullfinancial/
+attached-lifecycle/recorded-composition/P2/P3/16.7/16.8remainOPEN,noCI/release.
+
 **Multi-TP WFO policy transport,19November2026UTC:**
 [report](INTRABAR_WFO_POLICY_REPORT.md),[index](intrabar_wfo_policy_result.json).
 Actual constructor gap reproduced,then additive V2plan/explicitRust chronological
