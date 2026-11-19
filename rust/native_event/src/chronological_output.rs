@@ -164,6 +164,21 @@ impl NativeChronologicalOutputCore {
     }
 
     #[getter]
+    fn public_event_score(&self, py: Python<'_>) -> PyResult<Option<Py<PyDict>>> {
+        self.result
+            .public_event_score
+            .map(|score| {
+                crate::chronological_public_score::encode_output(
+                    py,
+                    self.result.template_fingerprint,
+                    score,
+                )
+                .map(Bound::unbind)
+            })
+            .transpose()
+    }
+
+    #[getter]
     fn audit_complete(&self) -> Option<bool> {
         self.result.output.audit_complete()
     }
@@ -187,6 +202,9 @@ impl NativeChronologicalOutputCore {
         payload.set_item("detail_row_limit", requirements.detail_row_limit)?;
         payload.set_item("detail_retention", py.None())?;
         payload.set_item("terminal_state_v1", py.None())?;
+        if let Some(score) = self.public_event_score(py)? {
+            payload.set_item("public_event_score_v1", score)?;
+        }
 
         let score = NativeScoreFieldsCore::from_native(py, self.result.score().clone());
         add_score_fields(py, &payload, &score)?;

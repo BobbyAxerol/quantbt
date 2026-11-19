@@ -17,6 +17,7 @@ _TEMPLATE_SCHEMA = "native-chronological-template-cache-v2"
 _WINDOW_SCHEMA = "native-chronological-template-window-cache-v2"
 _REQUEST_SCHEMA = "native-chronological-request-cache-v2"
 _WORKLOAD = "chronological_command_tape_v2"
+_PUBLIC_SCORE_SCHEMA = "public-event-scalar-score-v1"
 
 
 def _native(cache: Any) -> tuple[Any, str]:
@@ -67,6 +68,92 @@ def _integer(value: object, *, name: str, maximum: int) -> int:
     if not 0 <= result <= maximum:
         raise ValueError(f"{name} is outside the supported range")
     return result
+
+
+def _public_score_support(native: Any) -> None:
+    capabilities = native.capabilities()
+    if not isinstance(capabilities, Mapping) or capabilities.get(
+        "native_event_public_scalar_score_v1"
+    ) is not True:
+        raise RuntimeError("installed quantbt-native lacks native_event_public_scalar_score_v1")
+    descriptor = native.chronological_request_descriptor_v2()
+    if not isinstance(descriptor, Mapping) or (
+        type(descriptor.get("public_score_schema")) is not str
+        or descriptor["public_score_schema"] != _PUBLIC_SCORE_SCHEMA
+    ):
+        raise RuntimeError("installed quantbt-native chronological descriptor mismatch: public_score_schema")
+
+
+def _public_score(core: Any) -> tuple[str, dict[str, Any]] | None:
+    fingerprint = getattr(core, "public_score_fingerprint", None)
+    policy = getattr(core, "public_score_policy", None)
+    if fingerprint is None and policy is None:
+        # Older V2 wheels have neither getter and remain valid when disabled.
+        return None
+    if (
+        not isinstance(fingerprint, str) or len(fingerprint) != 64
+        or any(value not in "0123456789abcdef" for value in fingerprint)
+        or not isinstance(policy, dict)
+        or set(policy) != {
+            "schema", "policy_fingerprint", "trading_days", "bar_annualization",
+            "elapsed_days", "first_ns", "last_ns", "bars",
+        }
+        or policy["schema"] != _PUBLIC_SCORE_SCHEMA
+        or policy["policy_fingerprint"] != fingerprint
+    ):
+        raise ValueError("chronological public score fingerprint/policy does not match native owner")
+    days = _integer(policy["trading_days"], name="public score trading_days", maximum=2**63 - 1)
+    bars = _integer(policy["bars"], name="public score bars", maximum=int(np.iinfo(np.uintp).max))
+    first, last = policy["first_ns"], policy["last_ns"]
+    if (
+        days == 0 or bars == 0
+        or any(isinstance(value, (bool, np.bool_)) or not isinstance(value, Integral)
+               for value in (first, last))
+    ):
+        raise ValueError("chronological public score policy has invalid clocks/convention")
+    first, last = int(first), int(last)
+    if (
+        not -(2**63) < first <= last <= 2**63 - 1
+        or last - first > 2**63 - 1
+        or (bars == 1) != (first == last)
+    ):
+        raise ValueError("chronological public score policy has invalid clocks/convention")
+    _account_number(policy["bar_annualization"], name="public score bar_annualization", positive=True)
+    _account_number(policy["elapsed_days"], name="public score elapsed_days")
+    return fingerprint, dict(policy)
+
+
+def _match_public_score(score: Any, *, trading_days: int | None, bars: int) -> None:
+    if trading_days is None:
+        valid = score is None
+    else:
+        valid = score is not None and (
+            score[1]["trading_days"] == trading_days and score[1]["bars"] == bars
+        )
+    if not valid:
+        raise ValueError("chronological public score policy does not match requested template")
+
+
+def _public_score_key(key: tuple[str, ...], score: Any) -> tuple[str, ...]:
+    from .native_execution import _digest
+
+    if score is None:
+        return key
+    return (*key, _PUBLIC_SCORE_SCHEMA, score[0], _digest(_PUBLIC_SCORE_SCHEMA, score[1]))
+
+
+def _window_public_score(core: Any, parent_score: Any, *, start: int, end: int) -> None:
+    score = _public_score(core)
+    days = None if parent_score is None else parent_score[1]["trading_days"]
+    _match_public_score(score, trading_days=days, bars=end - start)
+    if score is not None:
+        policy, parent = score[1], parent_score[1]
+        if (
+            not parent["first_ns"] <= policy["first_ns"] <= policy["last_ns"] <= parent["last_ns"]
+            or (policy["first_ns"] == parent["first_ns"]) != (start == 0)
+            or (policy["last_ns"] == parent["last_ns"]) != (end == parent["bars"])
+        ):
+            raise ValueError("chronological public score window policy does not match local view")
 
 
 def _boolean(value: object, *, name: str) -> bool:
@@ -165,13 +252,22 @@ def prepare_chronological_template(
     maintenance_ratio: float,
     slippage_rate: float,
     use_funding: bool,
+    public_score_trading_days: int | None = None,
 ):
-    """Prepare/reuse output-independent V2 economics and exact opening clocks."""
+    """Prepare/reuse V2 economics/clocks with an optional native scalar policy."""
 
     from .native_execution import NativePreparedTemplate, _PREPARATION_SCHEMA, _digest
 
     with cache._lock:
         native, bundle = _native(cache)
+        days = None
+        if public_score_trading_days is not None:
+            days = _integer(
+                public_score_trading_days, name="public_score_trading_days", maximum=2**63 - 1,
+            )
+            if days == 0:
+                raise ValueError("public_score_trading_days must be positive")
+            _public_score_support(native)
         _market(market, native)
         if not isinstance(path, str) or path not in ("OHLC", "OLHC"):
             raise ValueError("chronological path must be exactly OHLC or OLHC")
@@ -210,14 +306,21 @@ def prepare_chronological_template(
             opening, path, *arrays, (capital, maintenance, slippage, funding),
         )
         key = (_TEMPLATE_SCHEMA, signature)
+        if days is not None:
+            # The base digest already binds every market, clock and economic input.
+            key += (_PUBLIC_SCORE_SCHEMA, str(days))
         cached = cache._template_cache.get(key)
         if cached is not None:
             _template(cached, native)
+            _match_public_score(_public_score(cached.core), trading_days=days, bars=market.core.bars)
             if cached.market.core is market.core and cached.market.symbols == market.symbols:
                 return cached
+        score_options = {} if days is None else {"public_score_trading_days": days}
         core = native.NativeChronologicalTemplateCoreV2.from_prepared(
             market.core, opening, path, *arrays, capital, maintenance, slippage, funding, bundle,
+            **score_options,
         )
+        _match_public_score(_public_score(core), trading_days=days, bars=market.core.bars)
         record = NativePreparedTemplate(
             core=core,
             market=market,
@@ -238,6 +341,10 @@ def prepare_chronological_window(cache: Any, template: Any, *, start: int, end: 
     with cache._lock:
         native, bundle = _native(cache)
         _template(template, native)
+        score = _public_score(template.core)
+        if score is not None:
+            _match_public_score(score, trading_days=score[1]["trading_days"], bars=template.core.bars)
+            _public_score_support(native)
         maximum = int(np.iinfo(np.uintp).max)
         start = _integer(start, name="start", maximum=maximum)
         end = _integer(end, name="end", maximum=maximum)
@@ -247,12 +354,15 @@ def prepare_chronological_window(cache: Any, template: Any, *, start: int, end: 
             _WINDOW_SCHEMA, _PREPARATION_SCHEMA, bundle, template.market.signature,
             template.signature, (start, end),
         ))
+        key = _public_score_key(key, score)
         cached = cache._template_cache.get(key)
         if cached is not None:
             _template(cached, native)
+            _window_public_score(cached.core, score, start=start, end=end)
             if cached.market.core is template.market.core:
                 return cached
         core = template.core.window(start, end)
+        _window_public_score(core, score, start=start, end=end)
         record = NativePreparedTemplate(
             core=core,
             market=template.market,
@@ -289,6 +399,10 @@ def prepare_chronological_command_request(
     with cache._lock:
         native, bundle = _native(cache)
         _template(template, native)
+        score = _public_score(template.core)
+        if score is not None:
+            _match_public_score(score, trading_days=score[1]["trading_days"], bars=template.core.bars)
+            _public_score_support(native)
         profile = _integer(output_profile, name="output_profile", maximum=2)
         limit = None
         if detail_row_limit is not None:
@@ -341,6 +455,7 @@ def prepare_chronological_command_request(
                 _REQUEST_SCHEMA, _PREPARATION_SCHEMA, bundle, template.market.signature,
                 template.signature, _WORKLOAD, *arrays, (profile, limit),
             ))
+            key = _public_score_key(key, score)
         if key is not None:
             cached = cache._request_cache.get(key)
             if cached is not None:
@@ -353,6 +468,8 @@ def prepare_chronological_command_request(
                 ):
                     raise ValueError("chronological request fingerprint/header does not match native owner")
                 _template(cached.template, native)
+                if _public_score(cached.core) != score or _public_score(cached.template.core) != score:
+                    raise ValueError("chronological public score request policy does not match template")
                 if cached.market_signature != cached.template.market.signature:
                     raise ValueError("chronological request fingerprint/header does not match native owner")
                 if (
@@ -365,6 +482,8 @@ def prepare_chronological_command_request(
             template.core, ptr, codes, values, expiry, present,
             output_profile=profile, detail_row_limit=limit,
         )
+        if _public_score(core) != score:
+            raise ValueError("chronological public score request policy does not match template")
         record = NativePreparedRequest(
             core=core,
             template=template,

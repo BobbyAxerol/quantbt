@@ -4,7 +4,7 @@ import math
 
 import numpy as np
 
-from .native_event_chronology_wire import _integer, _need, I64_MIN, U64_MAX
+from .native_event_chronology_wire import _integer, _need, I64_MIN, I64_MAX, U64_MAX
 
 OUTPUT_SCHEMA = "quantbt.native_event.chronological_output.v2"
 REQUEST_SCHEMA = "native-chronological-request-v2"
@@ -38,6 +38,23 @@ TERMINAL_BOOLS = ("reduce_only", "processed", "working_state_available", "active
 TERMINAL_FLOATS = ("qty", "remaining_qty", "price", "trigger")
 TERMINAL_FIELDS = {"version", "schema", "canceled_order_count", "canceled_event_count",
     "canceled_orders_by_bar", *TERMINAL_INTS, *TERMINAL_BOOLS, *TERMINAL_FLOATS}
+PUBLIC_SCORE_FIELD = "public_event_score_v1"
+PUBLIC_SCORE_SCHEMA = "public-event-scalar-score-v1"
+PUBLIC_SCORE_POLICY_FIELDS = frozenset(("schema", "policy_fingerprint", "trading_days",
+    "bar_annualization", "elapsed_days", "first_ns", "last_ns", "bars"))
+PUBLIC_SCORE_INTS = ("max_dd_duration_days", "avg_dd_duration_days", "num_trades")
+PUBLIC_SCORE_FLOATS = ("initial_capital", "final_equity", "total_return_pct", "cagr_pct",
+    "sharpe", "sortino", "calmar", "omega", "max_drawdown_pct", "avg_drawdown_pct",
+    "profit_factor", "long_hitrate_pct", "short_hitrate_pct", "avg_win_pct", "avg_loss_pct",
+    "expectancy_pct", "max_initial_margin", "max_maintenance_margin")
+PUBLIC_SCORE_WORK_INTS = ("entered_marks", "completed_marks", "bar_samples", "daily_samples",
+    "finalization_attempts", "selected_samples")
+PUBLIC_SCORE_WORK_FIELDS = (*PUBLIC_SCORE_WORK_INTS, "finalized", "selected_population", "invalid_reason")
+PUBLIC_SCORE_FIELDS = PUBLIC_SCORE_POLICY_FIELDS | {
+    *("score_" + name for name in (*PUBLIC_SCORE_INTS, *PUBLIC_SCORE_FLOATS)),
+    *("reducer_" + name for name in PUBLIC_SCORE_WORK_FIELDS)}
+_NS_PER_DAY = 86_400_000_000_000
+_PERCENTAGE_TOLERANCE = 1e-9
 
 
 def _array(value, dtype, size, name, *, finite=False):
@@ -52,6 +69,88 @@ def _fingerprint(value):
     _need(type(value) is str and len(value) == 64 and all(c in "0123456789abcdef" for c in value),
           "exact hexadecimal fingerprint")
     return value
+
+
+def _public_score_policy(policy, fingerprint, closing_ns):
+    _need(isinstance(policy, Mapping) and set(policy) == PUBLIC_SCORE_POLICY_FIELDS,
+          "exact admitted public score policy fields")
+    _need(type(policy["schema"]) is str and policy["schema"] == PUBLIC_SCORE_SCHEMA,
+          "public score schema")
+    _need(_fingerprint(policy["policy_fingerprint"]) == _fingerprint(fingerprint),
+          "admitted public score fingerprint")
+    _integer(policy["trading_days"], 1)
+    _need(_integer(policy["bars"], 1, U64_MAX) == len(closing_ns), "public score bar count")
+    first = _integer(policy["first_ns"], I64_MIN + 1)
+    last = _integer(policy["last_ns"], I64_MIN + 1)
+    _need(first == int(closing_ns[0]) and last == int(closing_ns[-1])
+          and 0 <= last - first <= I64_MAX, "public score closing clock projection")
+    for name in ("bar_annualization", "elapsed_days"):
+        _need(type(policy[name]) is float and math.isfinite(policy[name]), "public score f64 " + name)
+    _need(policy["bar_annualization"] > 0.0 and policy["elapsed_days"] >= 0.0,
+          "public score annualization/duration")
+    # The public policy truncates submicroseconds before Timedelta.total_seconds().
+    span = last - first
+    seconds = span // _NS_PER_DAY * 86_400 + span % _NS_PER_DAY // 1_000_000_000
+    elapsed = (seconds + (span % 1_000_000_000 // 1_000) / 1_000_000.0) / 86_400.0
+    _need(policy["elapsed_days"] == elapsed, "public score elapsed clock projection")
+
+
+def _public_score(payload, policy, fingerprint, closing_ns, n_symbols):
+    if policy is None:
+        _need(fingerprint is None and PUBLIC_SCORE_FIELD not in payload, "unrequested public score sidecar")
+        return set()
+    _public_score_policy(policy, fingerprint, closing_ns)
+    score = payload.get(PUBLIC_SCORE_FIELD)
+    _need(isinstance(score, Mapping) and set(score) == PUBLIC_SCORE_FIELDS, "exact public score fields")
+    for name in PUBLIC_SCORE_POLICY_FIELDS:
+        _need(type(score[name]) is type(policy[name]) and score[name] == policy[name],
+              "admitted public score policy " + name)
+    for name in PUBLIC_SCORE_FLOATS:
+        value = score["score_" + name]
+        _need(type(value) is float and (math.isfinite(value)
+              or name in {"sortino", "omega", "profit_factor"} and value == math.inf),
+              "public score f64 metric " + name)
+    for name in PUBLIC_SCORE_INTS:
+        _integer(score["score_" + name])
+    _need(score["score_initial_capital"] > 0.0, "positive public score initial capital")
+    for name in ("final_equity", "max_initial_margin", "max_maintenance_margin"):
+        _need(score["score_" + name] == payload[name], "public score/account projection " + name)
+    _need(score["score_profit_factor"] == score["score_omega"], "public score shared loss ratio")
+    for name in ("long_hitrate_pct", "short_hitrate_pct"):
+        _need(0.0 <= score["score_" + name] <= 100.0 + _PERCENTAGE_TOLERANCE,
+              "public score activity hitrate " + name)
+    # Native sums positive drawdowns sequentially; a fixed tolerance can reject
+    # a valid long plateau. Bound accumulation and final percentage scaling.
+    rounding = (len(closing_ns) + 3) * 2.0**-53
+    accumulation_error = (score["score_max_drawdown_pct"] * rounding / (1.0 - rounding)
+                          if rounding < 1.0 else math.inf)
+    drawdown_tolerance = max(_PERCENTAGE_TOLERANCE, accumulation_error)
+    _need(score["score_max_drawdown_pct"] >= 0.0
+          and 0.0 <= score["score_avg_drawdown_pct"] <= score["score_max_drawdown_pct"] + drawdown_tolerance
+          and score["score_avg_win_pct"] >= 0.0 and score["score_avg_loss_pct"] <= 0.0,
+          "public score drawdown/return ranges")
+    bars = len(closing_ns)
+    days = closing_ns // _NS_PER_DAY
+    daily_returns = int(np.count_nonzero(days[1:] != days[:-1]))
+    _need(0 <= score["score_avg_dd_duration_days"] <= score["score_max_dd_duration_days"] <= daily_returns,
+          "public score observed daily durations")
+    _need(n_symbols <= score["score_num_trades"] <= min(I64_MAX, n_symbols * bars),
+          "public score legacy activity count")
+    for name in PUBLIC_SCORE_WORK_INTS:
+        _integer(score["reducer_" + name], maximum=U64_MAX)
+    _need(score["reducer_entered_marks"] == score["reducer_completed_marks"] == bars
+          and score["reducer_finalization_attempts"] == 1
+          and type(score["reducer_finalized"]) is bool and score["reducer_finalized"]
+          and score["reducer_invalid_reason"] is None, "complete public score reducer work")
+    # The reducer can skip nonfinite returns; never reconstruct them from paths.
+    _need(1 <= score["reducer_bar_samples"] <= bars
+          and 0 <= score["reducer_daily_samples"] <= daily_returns, "public score sample support")
+    population = "daily_returns" if daily_returns else "bar_returns"
+    samples = score["reducer_daily_samples"] if daily_returns else score["reducer_bar_samples"]
+    _need(type(score["reducer_selected_population"]) is str
+          and score["reducer_selected_population"] == population
+          and score["reducer_selected_samples"] == samples, "public score selected population/count")
+    return {PUBLIC_SCORE_FIELD}
 
 
 def validate_clocks(opening, closing, n_symbols):
@@ -106,7 +205,8 @@ def _terminal(payload, n_bars):
 
 
 def validate_packet(payload, *, opening_ns, closing_ns, n_symbols,
-                    request_fingerprint, template_fingerprint, policy_fingerprint):
+                    request_fingerprint, template_fingerprint, policy_fingerprint,
+                    public_score_policy=None, public_score_fingerprint=None):
     validate_clocks(opening_ns, closing_ns, n_symbols)
     _need(isinstance(payload, Mapping) and all(type(name) is str for name in payload), "output mapping")
     _need(BASE_FIELDS <= set(payload), "complete native output header")
@@ -149,7 +249,8 @@ def validate_packet(payload, *, opening_ns, closing_ns, n_symbols,
     for metric, source in (("final_equity", "final_equity"), ("turnover", "total_turnover"),
         ("total_fee", "total_fee"), ("total_funding", "total_funding"), *((name, name) for name in COUNTS)):
         _need(payload["native_metric_" + metric] == payload[source], "metric/account projection " + source)
-    allowed = set(BASE_FIELDS)
+    allowed = set(BASE_FIELDS) | _public_score(payload, public_score_policy, public_score_fingerprint,
+                                              closing_ns, n_symbols)
     if paths:
         allowed.update(PATH_FIELDS)
         for name in PATH_FIELDS:

@@ -165,15 +165,32 @@ fn request_fingerprint(
         hash.usize(limit);
     }
     if let Some(policy) = public_score {
-        hash.bytes(PUBLIC_EVENT_SCORE_SCHEMA_V1.as_bytes());
-        hash.i64(policy.trading_days());
-        hash.f64(policy.bar_annualization());
-        hash.f64(policy.elapsed_days());
-        hash.i64(policy.first_ns());
-        hash.i64(policy.last_ns());
-        hash.usize(policy.bars());
+        fingerprint_public_policy(&mut hash, policy);
     }
     hash.finish()
+}
+
+fn fingerprint_public_policy(hash: &mut FingerprintWriter, policy: PublicEventScorePolicyV1) {
+    hash.bytes(PUBLIC_EVENT_SCORE_SCHEMA_V1.as_bytes());
+    hash.i64(policy.trading_days());
+    hash.f64(policy.bar_annualization());
+    hash.f64(policy.elapsed_days());
+    hash.i64(policy.first_ns());
+    hash.i64(policy.last_ns());
+    hash.usize(policy.bars());
+}
+
+/// Metric identity is separate from the financial template and retention.
+#[must_use]
+pub fn public_event_score_fingerprint_hex_v1(
+    template_fingerprint: [u8; 32],
+    policy: PublicEventScorePolicyV1,
+) -> String {
+    let mut hash = FingerprintWriter::new();
+    hash.bytes(b"native-public-event-score-plan-v1");
+    hash.bytes(&template_fingerprint);
+    fingerprint_public_policy(&mut hash, policy);
+    super::hex_fingerprint(hash.finish())
 }
 
 /// Prepared once per immutable template/window and reused across candidates.
@@ -207,6 +224,11 @@ impl NativePublicEventScorePlanV1 {
     #[must_use]
     pub fn policy(&self) -> PublicEventScorePolicyV1 {
         self.preparation.policy()
+    }
+
+    #[must_use]
+    pub fn fingerprint_hex(&self) -> String {
+        public_event_score_fingerprint_hex_v1(self.template_fingerprint, self.policy())
     }
 }
 

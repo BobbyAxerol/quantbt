@@ -50233,6 +50233,52 @@ winrate,publicmultiTP/P2/P3/original16.7/16.8remainOPEN.NoexternalPython/native
 finance,wheelproducer/optimizer/CI/release;Rustunitsexecutesyntheticaccounts.
 Hosttwoprotectedhashpasses/exactinactivescratchcleanupandallFAILcostsindexed.
 
+**P0/P3 typed public score boundary continuation / 2026-11-19 UTC:**
+Previousgoalturn progressed `be0ddc0`; scopedscorelibrary qualification isnot
+the requested wholepublic/WFO endstate. Continuewith
+[integrated admission](../docs/upgrades/q121-16/EVENT_CHRONOLOGY_PUBLIC_SCORE_BOUNDARY_ADMISSION.md):
+existingchronologicaltemplates optionallypreparepublic_score_trading_days once,
+localwindowsrederiveexactcalendarpolicy;request/result/capabilityandsharedcache/
+immutableconsumercarryitsseparateidentity,withoutchangingdefaultMETV2oraccount.
+Oldwheelsrejectoptinbeforeaccount. ExistingNativeEventScalarScoreResultadapter,
+notasecondreducer/accountorforcedwhole-tapeWFOroute. Source/pure/librarygates
+precedeoneexactreleasewheelandatmost24tinyserialnativeaccounts,completeoutputs
+beforeoracle,priorpackets/independentarithmetic/oldPythonreducerwithoutaccount
+replay. Twohours/2,400commandseconds/900percommand,oneworker/thread,
+RSS512MiBsource/2GiBnative,scratch3GiB/retained128MiB+8publication,
+reserve5GiBpluswhole3,208MiBforecast. Hosttwohashcustody/exactinactivescratch
+cleanup;allFAILs/costskept,0optimizer/network/CI/release. Actualwindow/budget/
+callback/WFO/P1--3/original16.7/16.8closurestillmandatory,notsubstitutedbyguard.
+Firstsource-reuseprelaunchwasrefusedbyexclusiveownerwhilepuretestsremainedlive;
+nochild/accountlaunched,entryandouter0.279625897secondcostretained. Waitforpure
+completion,sealharness-onlygate-namecontinuationandperformsource-reuseonce.
+972currentpuretestsPASSwithoutproduction/sourcefixturechangesorunitrerun.
+ProducerRSSclassificationFAILretained:buildwasincorrectlygiven512MiBsourcecap
+andstoppedat550,416,384Bbeforewheel/account. Understandingauto-approval,
+admitoneproducer-successorwiththealreadyapproved2GiBcap:twoattempts/atmostone
+completedwheel,alloldcostsinoriginalgrant/deadline. NoRust/economicpatchorunit
+rerun. KeeprawPASSseparatefromnewoutput-sealextension;neverturnoldFAILintoPASS.
+Read-onlyreviewconfirmedvalidlongpositive-DDplateaucanexceedfixed1e-9percent
+consumerboundbyaccumulationrounding;openingzeroDDdoesnotenterpositive-DDmean.
+Aftercompletedwheel/beforefinance,fixonlyPythonadmissiontoanobservation-count
+roundingbound;add2,097,152-termindependentpurecounterexampleandnegativecase.
+Metricformulas/account/feeprojectionsandRustsourcesunchanged;reruncurrent973
+puretests/architecture,retainhistorical972andqualifyexistingwheelwithoutrebuild.
+Current[report](../docs/upgrades/q121-16/EVENT_CHRONOLOGY_PUBLIC_SCORE_BOUNDARY_REPORT.md)/
+[index](../docs/upgrades/q121-16/event_chronology_public_score_boundary_result.json):
+973currentPythonpure/128execution/177FFIPASS;738priorunchangeddomain/engine
+nodesreusedwithsource/binary/logproof,notsummed asfresh.Onecompleteddefault
+0.4.4wheel9b80c83baftertwoattempts,RECORD/origin/handshakePASS;20actualcomplete
+nativeoutputs/20coldreadbacksPASS,12oldfinancial/tracecomparisonsand20oldPython
+scalarmetriccomparisonsPASS,noprioraccountrerun.Two-symbolaccount1009.84/fee
+0.16/fourfills/twoprofitableclosedlegsbutlegacybarhitrates0%/activitycount6:
+notclosedtradewinrate. Explicitmetricplanpreparedonce,disabledkeys/identities
+unchanged,252/365/localwindow/candidate/reset/retentionisolated.Newconsumer
+roundingbounddoesnotchangeaccount/metrics;allFAILs/costskept,0optimizer/CI/
+release/speedclaim. Actualfacade/planner/WFO/budget/cancel/publicMTP/P2/P3/
+closednetreporting/original16.7/16.8remainOPEN;notwaivedbytypedboundaryPASS.
+Hosttwohashcustodyandonlyregisteredinactivescratchcleanupindexedat exit.
+
 Shared key integrity follow-up under the same approved P0priority:
 [admission](../docs/upgrades/q121-16/PREPARATION_KEY_INTEGRITY_ADMISSION.md),
 baseline `bb815eb`. Retain the existing unframed scalar collision with a cold

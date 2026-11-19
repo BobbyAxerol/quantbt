@@ -21,6 +21,20 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Typed public scalar boundary/consumer,19November2026UTC:**
+[report](EVENT_CHRONOLOGY_PUBLIC_SCORE_BOUNDARY_REPORT.md),
+[index](event_chronology_public_score_boundary_result.json).
+973currentPythonpure/128execution/177FFItestsPASS;738unchangeddomain/engine
+nodesdependency-reused,notrerun.Onecompleteddefault0.4.4wheel9b80c83b/RECORD/
+origin/handshakePASS;20completeactualnativeoutputsandcoldreadbacksPASS,
+12priorfinancial/tracecomparisonsandall20publicscalarreducercomparisonsPASS.
+Existingcachetiers/template/request/immutableconsumer/scalarresultconnected;
+disabledkeys/identitiespreserved,explicit252/365/windowpolicyisolated.
+Longpositive-DDroundingadmissionfixedwithoutmetric/accountchange;old972PASS,
+owner-prelaunch/buildRSS-classificationFAILsandcostsretained.Twoattempts/
+onewheel,zerofinancialretry/optimizer.Ledgerwinrate/publicfacade/planner/
+wholeWFO/budget/cancel/P1--3/original16.7/16.8remainOPEN,noCI/release/speedclaim.
+
 **Shared public-event score source,19November2026UTC:**
 [report](PUBLIC_EVENT_SCORE_SHARED_REPORT.md),[index](public_event_score_shared_result.json).
 129Pythonpure/preflightPASS;61domain+677engine+128execution+172FFI=1,038unique

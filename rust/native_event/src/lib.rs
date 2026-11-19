@@ -10,6 +10,7 @@ mod bar_controller_output;
 mod bar_controller_request;
 mod carry_request;
 mod chronological_output;
+mod chronological_public_score;
 mod chronological_request;
 mod execution_runner_work;
 mod execution_work_capture;
@@ -101,6 +102,7 @@ fn capabilities(py: Python<'_>) -> PyResult<Bound<'_, PyDict>> {
     values.set_item("native_event_chronological_order_journal_v1", true)?;
     values.set_item("native_event_chronological_batch_v1", true)?;
     values.set_item("native_event_chronological_request_v2", true)?;
+    values.set_item("native_event_public_scalar_score_v1", true)?;
     Ok(values)
 }
 

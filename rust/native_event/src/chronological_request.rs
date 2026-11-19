@@ -5,18 +5,39 @@ use std::sync::Arc;
 use numpy::{PyReadonlyArray1, PyReadonlyArray2, PyUntypedArrayMethods};
 use pyo3::exceptions::{PyRuntimeError, PyValueError};
 use pyo3::prelude::*;
-use pyo3::types::{PyDict, PyType};
+use pyo3::types::{PyBool, PyDict, PyType};
 use quantbt_domain::ChronologicalCommandTapeV1;
 use quantbt_domain::generated_chronology_contracts::CHRONOLOGY_BUNDLE_FINGERPRINT;
 use quantbt_engine::{ChronologicalOHLCV1, OutputRequirementsV1, StaticOutputProfile};
 use quantbt_execution::chronological::NativeChronologicalTemplateV2;
 use quantbt_execution::chronological_request::{
     NATIVE_CHRONOLOGICAL_REQUEST_SCHEMA_V2, NativeChronologicalRequestV2,
-    NativeChronologicalResultV2, NativeChronologicalRunnerV2,
+    NativeChronologicalResultV2, NativeChronologicalRunnerV2, NativePublicEventScorePlanV1,
 };
 
 use crate::chronological_output::NativeChronologicalOutputCore;
 use crate::{FullPreparedMarketCore, execution, full};
+
+fn public_score_days(py: Python<'_>, value: Option<Py<PyAny>>) -> PyResult<Option<i64>> {
+    match value {
+        None => Ok(None),
+        Some(value) if value.bind(py).is_none() => Ok(None),
+        Some(value) => {
+            if value.bind(py).is_instance_of::<PyBool>() {
+                return Err(PyValueError::new_err(
+                    "public_score_trading_days must be a positive nonboolean i64",
+                ));
+            }
+            let days = value.extract::<i64>(py)?;
+            if days <= 0 {
+                return Err(PyValueError::new_err(
+                    "public_score_trading_days must be positive",
+                ));
+            }
+            Ok(Some(days))
+        }
+    }
+}
 
 #[pyfunction]
 pub(crate) fn chronological_request_descriptor_v2(py: Python<'_>) -> PyResult<Bound<'_, PyDict>> {
@@ -32,17 +53,24 @@ pub(crate) fn chronological_request_descriptor_v2(py: Python<'_>) -> PyResult<Bo
     output.set_item("workloads", ("static_command_tape",))?;
     output.set_item("account_authority", "FullSession")?;
     output.set_item("legacy_registry_unchanged", true)?;
+    output.set_item(
+        "public_score_schema",
+        quantbt_engine::public_event_score::PUBLIC_EVENT_SCORE_SCHEMA_V1,
+    )?;
+    output.set_item("public_score_default", "disabled")?;
     Ok(output)
 }
 
 #[pyclass]
 pub(crate) struct NativeChronologicalTemplateCoreV2 {
     inner: Arc<NativeChronologicalTemplateV2>,
+    public_score_plan: Option<NativePublicEventScorePlanV1>,
 }
 
 #[pymethods]
 impl NativeChronologicalTemplateCoreV2 {
     #[classmethod]
+    #[pyo3(signature=(prepared,opening_ns,path,minimum_notionals,contract_sizes,leverages,fee_rates,initial_capital,maintenance_ratio,slippage_rate,use_funding,bundle_fingerprint,*,public_score_trading_days=None))]
     #[allow(clippy::too_many_arguments)]
     fn from_prepared(
         _cls: &Bound<'_, PyType>,
@@ -59,7 +87,9 @@ impl NativeChronologicalTemplateCoreV2 {
         slippage_rate: f64,
         use_funding: bool,
         bundle_fingerprint: &str,
+        public_score_trading_days: Option<Py<PyAny>>,
     ) -> PyResult<Self> {
+        let public_score_trading_days = public_score_days(py, public_score_trading_days)?;
         let path = crate::session_chronology::configuration_path(path, bundle_fingerprint)?;
         let instruments = execution::InstrumentTableV1::sequential(
             contract_sizes.as_slice()?.to_vec(),
@@ -82,18 +112,31 @@ impl NativeChronologicalTemplateCoreV2 {
             minimum_notionals.as_slice()?.to_vec(),
         )
         .map_err(PyValueError::new_err)?;
+        let public_score_plan = public_score_trading_days
+            .map(|days| NativePublicEventScorePlanV1::new(&inner, days))
+            .transpose()
+            .map_err(PyValueError::new_err)?;
         Ok(Self {
             inner: Arc::new(inner),
+            public_score_plan,
         })
     }
 
     fn window(&self, start: usize, end: usize) -> PyResult<Self> {
-        self.inner
+        let inner = self
+            .inner
             .window(start, end)
-            .map(|inner| Self {
-                inner: Arc::new(inner),
-            })
-            .map_err(PyValueError::new_err)
+            .map_err(PyValueError::new_err)?;
+        let public_score_plan = self
+            .public_score_plan
+            .as_ref()
+            .map(|plan| NativePublicEventScorePlanV1::new(&inner, plan.policy().trading_days()))
+            .transpose()
+            .map_err(PyValueError::new_err)?;
+        Ok(Self {
+            inner: Arc::new(inner),
+            public_score_plan,
+        })
     }
     #[getter]
     fn bars(&self) -> usize {
@@ -114,6 +157,28 @@ impl NativeChronologicalTemplateCoreV2 {
             .iter()
             .map(|value| format!("{value:02x}"))
             .collect()
+    }
+
+    #[getter]
+    fn public_score_fingerprint(&self) -> Option<String> {
+        self.public_score_plan
+            .as_ref()
+            .map(NativePublicEventScorePlanV1::fingerprint_hex)
+    }
+
+    #[getter]
+    fn public_score_policy(&self, py: Python<'_>) -> PyResult<Option<Py<PyDict>>> {
+        self.public_score_plan
+            .as_ref()
+            .map(|plan| {
+                crate::chronological_public_score::encode_policy(
+                    py,
+                    plan.policy(),
+                    &plan.fingerprint_hex(),
+                )
+                .map(Bound::unbind)
+            })
+            .transpose()
     }
 }
 
@@ -225,9 +290,14 @@ impl NativeChronologicalRequestCoreV2 {
             expiry_present.as_slice()?,
         )
         .map_err(PyValueError::new_err)?;
-        let inner =
+        let mut inner =
             NativeChronologicalRequestV2::new(Arc::clone(&template.inner), tape, requirements)
                 .map_err(PyValueError::new_err)?;
+        if let Some(plan) = &template.public_score_plan {
+            inner = inner
+                .with_public_event_score_plan(plan.clone())
+                .map_err(PyValueError::new_err)?;
+        }
         Ok(Self {
             inner: Arc::new(inner),
         })
@@ -235,6 +305,28 @@ impl NativeChronologicalRequestCoreV2 {
     #[getter]
     fn fingerprint(&self) -> String {
         self.inner.fingerprint_hex()
+    }
+
+    #[getter]
+    fn public_score_fingerprint(&self) -> Option<String> {
+        self.inner
+            .public_event_score_plan()
+            .map(NativePublicEventScorePlanV1::fingerprint_hex)
+    }
+
+    #[getter]
+    fn public_score_policy(&self, py: Python<'_>) -> PyResult<Option<Py<PyDict>>> {
+        self.inner
+            .public_event_score_plan()
+            .map(|plan| {
+                crate::chronological_public_score::encode_policy(
+                    py,
+                    plan.policy(),
+                    &plan.fingerprint_hex(),
+                )
+                .map(Bound::unbind)
+            })
+            .transpose()
     }
     fn new_runner(&self) -> PyResult<NativeChronologicalRunnerCoreV2> {
         Ok(NativeChronologicalRunnerCoreV2 {
@@ -335,6 +427,10 @@ impl NativeChronologicalRunnerCoreV2 {
         Ok(result.unbind())
     }
 }
+
+#[cfg(test)]
+#[path = "chronological_public_score_request_tests.rs"]
+mod public_score_tests;
 
 #[cfg(test)]
 mod tests {
