@@ -4,6 +4,26 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "contingent_bracket_source": {
+      "as_of": "2026-11-19",
+      "report": "docs/upgrades/q121-16/CONTINGENT_BRACKET_SOURCE_REPORT.md",
+      "index": "docs/upgrades/q121-16/contingent_bracket_source_result.json",
+      "status": "SHARED_RESOLUTION_AND_CORE_FILL_BASIS_PASS_FULL_P1_OPEN",
+      "python_source_tests_pass": 305,
+      "new_contingent_python_cases": 126,
+      "existing_numeric_regressions": 179,
+      "rust_unique_nodes_pass": 731,
+      "external_python_financial_calls": 0,
+      "wheel_producers": 0,
+      "optimizer_calls": 0,
+      "rust_unit_financial_transitions_executed": true,
+      "default_basis_capture_enabled": false,
+      "public_multi_tp_qualified": false,
+      "new_basis_native_artifact_qualified": false,
+      "full_p1_complete": false,
+      "whole_phase_complete": false,
+      "ci_release": false
+    },
     "bounded_native_chronology_batch": {
       "as_of": "2026-11-19",
       "report": "docs/upgrades/q121-16/EVENT_CHRONOLOGY_BATCH_REPORT.md",
@@ -45,7 +65,7 @@
       "whole_phase_qualified": false,
       "ci_release": false
     },
-    "current_source_native_status": "BOUNDED_STATIC_RUST_V4_ACCOUNTING_OWNERSHIP_PASS_FULL_P0_P1_P3_AND_OTHER_GATES_OPEN",
+    "current_source_native_status": "P1_RESOLUTION_CORE_FILL_BASIS_LIBRARY_PASS_PUBLIC_MULTI_TP_AND_NEW_BASIS_ARTIFACT_OPEN",
     "reactive_reducer_native_units": {
       "as_of": "2026-11-18",
       "report": "docs/upgrades/q121-16/REACTIVE_REDUCER_NATIVE_UNIT_REPORT.md",

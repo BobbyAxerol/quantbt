@@ -50600,6 +50600,40 @@ correctness and remainingP0route qualification,not another unrelatedoptimizer.
 Prior goal turn was read-only/status clarification (no financial progress);
 this turn completes actual source/native/accounting evidence,not a newphase.
 
+**P1 Shared Actual-Fill Source Start / 2026-11-19 UTC:**
+[admission](../docs/upgrades/q121-16/CONTINGENT_BRACKET_SOURCE_ADMISSION.md),
+baseline22ef29c. Next implement shared exact tick/lot relative-level and target
+allocation contracts plus opt-in accepted-revision actual-fill basis in the
+existing FullSession. Requestedquantity andsignalclose are not actualQ0/VWAP.
+Keep disabledpath/no extra basis allocation,legacyfinancial semantics,existing
+quantity/rounding primitives and native financial-owner distinctions. Independent
+controls110=>99/132(long),121/88(short);actual7/four20%=>1each/runner3;
+4@100+6@110=>VWAP106. Transaction/aliases/retention/checkpoint/reset and current
+Rust regressions before public integration. Source600/native1800commands,
+twohoursfrom03:28:01UTC,oneworker/thread,sourceRSS512MiB/native2GiB,
+retained96+16MiB/scratch2GiB/reserve5GiBpluswholeforecast. No externalnative
+account/wheel/optimizer/JIT/network/CI/release. FullP1tape/lifecycle/public,
+P0remaining/P2/P3and16.7/16.8remainrequired;source-only is not an endpointPASS.
+Previousgoalturn progressed:22ef29c,33newaccountcontrols andcoldPASS;no blocker.
+
+**P1 Shared Actual-Fill Source Result / 2026-11-19 UTC:**
+[report](../docs/upgrades/q121-16/CONTINGENT_BRACKET_SOURCE_REPORT.md),
+[index](../docs/upgrades/q121-16/contingent_bracket_source_result.json).
+Sharedexact levels/targetquotas andopt-in actual-fill basis nowimplemented.
+305freshPythonPASS(126new/179numeric),48domain+616engine+67execution=731exact
+Rust librarynodesPASS,architecture/formatPASS. Actual4@100+6@110=>VWAP106;
+slippage101/99,reduce-clipped7ratherthanrequested10,unfilledfirst/averageNone,
+acceptedrevision/aliases/rollback/checkpoint/reset andretention0/full witnesses.
+Disabledcapture preserves priorfinancial path inregisteredcontrols,noextra
+basiscolumn. Existingfloating genericowner isnot exact-lotfinancialaccount;
+tick/lotresolverhandoff stillrequires routequalification. NoexternalPython
+account/session,wheel,optimizer,study,JIT/network/CI/release. Rustunits doexecute
+syntheticfinancialtransitions;not publicendpoint proof. No failedcommand/retry.
+FullP1campaign/tape/public/partial-cancel/runner protection andP0remaining/P2/P3/
+16.7/16.8stayrequired. Next integrate actual multiTP lifecycle,no newoptimizer
+or unrelatedperformance lane. Hostcustody/exactscratchcleanup indexed before
+localcommit;newbasis notcertified by priornativewheel.
+
 **Current Rust event unit result / 2026-11-18 UTC:**
 [report](../docs/upgrades/q121-16/EVENT_PARENT_RUST_UNIT_REPORT.md),
 [index](../docs/upgrades/q121-16/event_parent_rust_unit_result.json). Offline

@@ -259,6 +259,20 @@ fn rounded(numerator: i128, denominator: i128, mode: RoundingMode) -> NumericRes
     checked_count(if numerator < 0 { -count } else { count })
 }
 
+/// Round an exact ratio after validating the symmetric-i128 boundary.
+pub fn round_ratio_count(
+    numerator: i128,
+    denominator: i128,
+    rounding: RoundingMode,
+) -> NumericResult<i64> {
+    let numerator = checked(Some(numerator))?;
+    let denominator = checked(Some(denominator))?;
+    if denominator <= 0 {
+        return Err(error("INVALID_NUMBER", "denominator"));
+    }
+    rounded(numerator, denominator, rounding)
+}
+
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub struct DecimalQuantumV1 {
     step: ExactDecimalV1,
@@ -356,12 +370,18 @@ impl DecimalQuantumV1 {
         if factors.is_empty() || factors.len() > 8 {
             return Err(error("INVALID_NUMBER", "product lattice"));
         }
-        if factors.iter().any(|value| value.coefficient == 0) { return Ok(1); }
+        if factors.iter().any(|value| value.coefficient == 0) {
+            return Ok(1);
+        }
         let (mut numerator, mut denominator) = (1_i128, 1_i128);
-        for value in factors.iter().map(|value| value.ratio()).chain(core::iter::once({
-            let step = self.step.ratio();
-            Rational::new(step.denominator, step.numerator)
-        })) {
+        for value in factors
+            .iter()
+            .map(|value| value.ratio())
+            .chain(core::iter::once({
+                let step = self.step.ratio();
+                Rational::new(step.denominator, step.numerator)
+            }))
+        {
             let a = value.numerator.abs();
             let b = value.denominator;
             let left = gcd(numerator, b);

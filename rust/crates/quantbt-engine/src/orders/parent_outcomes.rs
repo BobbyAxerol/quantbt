@@ -1,5 +1,7 @@
 //! Compact accepted-revision facts, independent of terminal reporting retention.
 
+use super::ParentFillBasisV1;
+use super::parent_fill_basis::BasisBitsV1;
 use std::collections::HashMap;
 
 const EVER_FILLED: u8 = 1;
@@ -23,12 +25,14 @@ pub struct ParentOutcomeSnapshotV1 {
     primary_ids: Vec<i64>,
     flags: Vec<u8>,
     aliases: HashMap<i64, usize>,
+    fill_basis: Option<Vec<BasisBitsV1>>,
 }
 
 #[derive(Debug)]
 enum UndoV1 {
     Flags { index: usize, previous: u8 },
     Alias { alias: i64, previous: Option<usize> },
+    FillBasis { index: usize, previous: BasisBitsV1 },
 }
 
 /// Session-local history costs O(accepted revisions and distinct aliases).
@@ -39,6 +43,7 @@ pub struct ParentOutcomeStoreV1 {
     primary_ids: Vec<i64>,
     flags: Vec<u8>,
     aliases: HashMap<i64, usize>,
+    fill_basis: Option<Vec<BasisBitsV1>>,
     transaction_start: Option<usize>,
     undo: Vec<UndoV1>,
 }
@@ -52,9 +57,42 @@ impl ParentOutcomeStoreV1 {
             primary_ids: Vec::new(),
             flags: Vec::new(),
             aliases: HashMap::new(),
+            fill_basis: None,
             transaction_start: None,
             undo: Vec::new(),
         }
+    }
+
+    pub fn set_fill_basis_capture(&mut self, enabled: bool) -> Result<(), String> {
+        self.ensure_committed()?;
+        if !self.primary_ids.is_empty() {
+            return Err(
+                "parent fill basis capture must be configured before accepted revisions".to_owned(),
+            );
+        }
+        if enabled {
+            self.fill_basis.get_or_insert_with(Vec::new);
+        } else {
+            self.fill_basis = None;
+        }
+        Ok(())
+    }
+
+    #[must_use]
+    pub fn fill_basis_enabled(&self) -> bool {
+        self.fill_basis.is_some()
+    }
+
+    #[must_use]
+    pub fn fill_basis(&self, alias: i64) -> Option<ParentFillBasisV1> {
+        let index = *self.aliases.get(&alias)?;
+        self.fill_basis_for_revision(index)
+    }
+
+    /// Campaigns bind an accepted revision, not a subsequently rebound alias.
+    #[must_use]
+    pub fn fill_basis_for_revision(&self, index: usize) -> Option<ParentFillBasisV1> {
+        Some(self.fill_basis.as_ref()?.get(index)?.view())
     }
 
     /// Append a fresh accepted revision, even when its primary ID was used before.
@@ -90,6 +128,11 @@ impl ParentOutcomeStoreV1 {
         self.flags
             .try_reserve(1)
             .map_err(|_| "parent outcome flag allocation failed".to_owned())?;
+        if let Some(basis) = self.fill_basis.as_mut() {
+            basis
+                .try_reserve(1)
+                .map_err(|_| "parent fill basis allocation failed".to_owned())?;
+        }
         self.aliases
             .try_reserve(missing_aliases)
             .map_err(|_| "parent outcome alias allocation failed".to_owned())?;
@@ -101,6 +144,9 @@ impl ParentOutcomeStoreV1 {
 
         self.primary_ids.push(primary_id);
         self.flags.push(0);
+        if let Some(basis) = self.fill_basis.as_mut() {
+            basis.push(BasisBitsV1::default());
+        }
         self.bind_alias(primary_id, index);
         for &alias in aliases {
             self.bind_alias(alias, index);
@@ -123,10 +169,49 @@ impl ParentOutcomeStoreV1 {
     /// The caller supplies only positive actual fills and authoritative demand completion.
     /// A legacy terminal FILLED label alone must not set `full`.
     pub fn observe_fill(&mut self, index: Option<usize>, full: bool) -> Result<(), String> {
+        if self.fill_basis.is_some() && index.is_some() {
+            return Err(
+                "captured parent basis requires actual quantity and execution price".to_owned(),
+            );
+        }
         self.add_flags(
             index,
             EVER_FILLED | if full { FULL_FILL_REACHED } else { 0 },
         )
+    }
+
+    /// Disabled capture preserves the original flag-only path and its allocation.
+    pub fn observe_actual_fill(
+        &mut self,
+        index: Option<usize>,
+        full: bool,
+        quantity: f64,
+        price: f64,
+    ) -> Result<(), String> {
+        let Some(bases) = self.fill_basis.as_ref() else {
+            return self.observe_fill(index, full);
+        };
+        let Some(index) = index else {
+            return Ok(());
+        };
+        let previous = *bases
+            .get(index)
+            .ok_or("invalid parent fill basis revision index")?;
+        let next = previous.with_fill(quantity, price)?;
+        if self.transaction_start.is_some() {
+            self.undo
+                .try_reserve(2)
+                .map_err(|_| "parent fill basis journal allocation failed".to_owned())?;
+        }
+        self.add_flags(
+            Some(index),
+            EVER_FILLED | if full { FULL_FILL_REACHED } else { 0 },
+        )?;
+        if self.transaction_start.is_some() {
+            self.undo.push(UndoV1::FillBasis { index, previous });
+        }
+        self.fill_basis.as_mut().expect("captured basis")[index] = next;
+        Ok(())
     }
 
     pub fn mark_terminal(&mut self, index: Option<usize>) -> Result<(), String> {
@@ -147,6 +232,11 @@ impl ParentOutcomeStoreV1 {
         while let Some(change) = self.undo.pop() {
             match change {
                 UndoV1::Flags { index, previous } => self.flags[index] = previous,
+                UndoV1::FillBasis { index, previous } => {
+                    self.fill_basis
+                        .as_mut()
+                        .expect("basis capture immutable during transaction")[index] = previous;
+                }
                 UndoV1::Alias { alias, previous } => match previous {
                     // Rebinding never removes a key, so restoration cannot grow the map.
                     Some(index) => {
@@ -160,6 +250,9 @@ impl ParentOutcomeStoreV1 {
         }
         self.primary_ids.truncate(start);
         self.flags.truncate(start);
+        if let Some(basis) = self.fill_basis.as_mut() {
+            basis.truncate(start);
+        }
         Ok(())
     }
 
@@ -185,6 +278,7 @@ impl ParentOutcomeStoreV1 {
             &self.primary_ids,
             &self.flags,
             &self.aliases,
+            self.fill_basis.as_deref(),
         )
     }
 
@@ -192,6 +286,9 @@ impl ParentOutcomeStoreV1 {
         self.ensure_committed()?;
         if snapshot.max_records != self.max_records {
             return Err("parent outcome snapshot record limit mismatch".to_owned());
+        }
+        if snapshot.fill_basis.is_some() != self.fill_basis.is_some() {
+            return Err("parent fill basis snapshot capture profile mismatch".to_owned());
         }
         if snapshot.primary_ids.len() != snapshot.flags.len()
             || snapshot.primary_ids.len() > self.max_records
@@ -207,15 +304,26 @@ impl ParentOutcomeStoreV1 {
         {
             return Err("invalid parent outcome snapshot".to_owned());
         }
+        if snapshot.fill_basis.as_ref().is_some_and(|basis| {
+            basis.len() != snapshot.flags.len()
+                || basis
+                    .iter()
+                    .zip(&snapshot.flags)
+                    .any(|(basis, flags)| !basis.valid(flags & EVER_FILLED != 0))
+        }) {
+            return Err("invalid parent actual-fill basis snapshot".to_owned());
+        }
         let copy = ParentOutcomeSnapshotV1::copy_from(
             snapshot.max_records,
             &snapshot.primary_ids,
             &snapshot.flags,
             &snapshot.aliases,
+            snapshot.fill_basis.as_deref(),
         )?;
         self.primary_ids = copy.primary_ids;
         self.flags = copy.flags;
         self.aliases = copy.aliases;
+        self.fill_basis = copy.fill_basis;
         self.undo.clear();
         Ok(())
     }
@@ -225,6 +333,9 @@ impl ParentOutcomeStoreV1 {
         self.primary_ids.clear();
         self.flags.clear();
         self.aliases.clear();
+        if let Some(basis) = self.fill_basis.as_mut() {
+            basis.clear();
+        }
         self.undo.clear();
         self.transaction_start = None;
     }
@@ -236,6 +347,11 @@ impl ParentOutcomeStoreV1 {
         }
         if self.flags.capacity() > max_capacity {
             self.flags.shrink_to(max_capacity);
+        }
+        if let Some(basis) = self.fill_basis.as_mut() {
+            if basis.capacity() > max_capacity {
+                basis.shrink_to(max_capacity);
+            }
         }
         if self.aliases.capacity() > max_capacity {
             self.aliases.shrink_to(max_capacity);
@@ -255,10 +371,13 @@ impl ParentOutcomeStoreV1 {
         self.aliases.len()
     }
 
-    /// Largest retained capacity of the two compact record columns.
+    /// Largest retained capacity of compact records, including opt-in basis.
     #[must_use]
     pub fn record_capacity(&self) -> usize {
-        self.primary_ids.capacity().max(self.flags.capacity())
+        self.primary_ids
+            .capacity()
+            .max(self.flags.capacity())
+            .max(self.fill_basis.as_ref().map_or(0, Vec::capacity))
     }
 
     #[must_use]
@@ -312,6 +431,7 @@ impl ParentOutcomeSnapshotV1 {
         primary_ids: &[i64],
         flags: &[u8],
         aliases: &HashMap<i64, usize>,
+        fill_basis: Option<&[BasisBitsV1]>,
     ) -> Result<Self, String> {
         let mut copied_ids = Vec::new();
         let mut copied_flags = Vec::new();
@@ -328,14 +448,28 @@ impl ParentOutcomeSnapshotV1 {
         copied_ids.extend_from_slice(primary_ids);
         copied_flags.extend_from_slice(flags);
         copied_aliases.extend(aliases.iter().map(|(&alias, &index)| (alias, index)));
+        let copied_basis = fill_basis
+            .map(|basis| {
+                let mut copy = Vec::new();
+                copy.try_reserve_exact(basis.len())
+                    .map_err(|_| "parent fill basis snapshot allocation failed".to_owned())?;
+                copy.extend_from_slice(basis);
+                Ok::<_, String>(copy)
+            })
+            .transpose()?;
         Ok(Self {
             max_records,
             primary_ids: copied_ids,
             flags: copied_flags,
             aliases: copied_aliases,
+            fill_basis: copied_basis,
         })
     }
 }
+
+#[cfg(test)]
+#[path = "parent_outcomes_basis_tests.rs"]
+mod basis_tests;
 
 #[cfg(test)]
 mod tests {

@@ -697,3 +697,135 @@ fn rejected_arena_insert_publishes_no_facts_and_store_errors_are_not_order_rejec
     assert_eq!(failed.active_external_alias_count(), 0);
     assert_eq!(failed.orders_len(), 0);
 }
+
+#[test]
+fn captured_actual_basis_uses_partial_accepted_fills_and_is_retention_independent() {
+    for mask in [0, OUTPUT_ALL] {
+        let market = Arc::new(
+            FullMarketData::new(
+                vec![0, 1, 2, 3],
+                vec![100.0, 100.0, 110.0, 110.0],
+                vec![100.0, 100.0, 110.0, 110.0],
+                vec![100.0, 100.0, 110.0, 110.0],
+                vec![100.0, 100.0, 110.0, 110.0],
+                vec![0.0, 4.0, 6.0, 0.0],
+                vec![0.0; 4],
+                vec![false; 4],
+                1,
+            )
+            .unwrap(),
+        );
+        let mut on = with_market(Arc::clone(&market), CONTRACT_EVENT_LIFECYCLE_V3_NEXT_OPEN);
+        let mut off = with_market(market, CONTRACT_EVENT_LIFECYCLE_V3_NEXT_OPEN);
+        on.set_parent_fill_basis_capture(true).unwrap();
+        for owner in [&mut on, &mut off] {
+            owner
+                .set_execution_model(ExecutionModelPlanV1::Cost(
+                    CostModelV1::new(0.0, 0.0, 0.0, 0.0, Some(1.0)).unwrap(),
+                ))
+                .unwrap();
+        }
+        for bar in 0..3 {
+            let commands = if bar == 1 {
+                vec![place(1, SIDE_BUY, 10.0)]
+            } else {
+                vec![]
+            };
+            let left = run_mask(&mut on, bar, &commands, mask);
+            let right = run_mask(&mut off, bar, &commands, mask);
+            assert_eq!(on.equity.to_bits(), off.equity.to_bits());
+            assert_eq!(on.positions, off.positions);
+            assert_eq!(left.fills.qty, right.fills.qty);
+            assert_eq!(left.fills.price, right.fills.price);
+            assert_eq!(left.fills.fee, right.fills.fee);
+        }
+        let basis = on.parent_fill_basis(1).unwrap();
+        assert_eq!(basis.quantity, 10.0);
+        assert_eq!(basis.first_price, Some(100.0));
+        assert_eq!(basis.price_quantity_sum, 1060.0);
+        assert_eq!(basis.average_fill_price(), Some(106.0));
+        assert_eq!(basis.fill_count, 2);
+        assert!(off.parent_fill_basis(1).is_none());
+    }
+}
+
+#[test]
+fn captured_basis_uses_slipped_price_clipped_quantity_and_no_rejected_price() {
+    for side in [SIDE_BUY, SIDE_SELL] {
+        let mut engine = session();
+        engine.set_parent_fill_basis_capture(true).unwrap();
+        engine
+            .set_execution_model(ExecutionModelPlanV1::legacy(0.01).unwrap())
+            .unwrap();
+        run(&mut engine, 0, &[]);
+        run(&mut engine, 1, &[place(1, side, 7.0)]);
+        assert_eq!(
+            engine.parent_fill_basis(1).unwrap().average_fill_price(),
+            Some(if side == SIDE_BUY { 101.0 } else { 99.0 })
+        );
+        let mut exit = place(2, -side, 10.0);
+        exit.0[5] = 1;
+        run(&mut engine, 2, &[exit]);
+        let basis = engine.parent_fill_basis(2).unwrap();
+        assert_eq!(basis.quantity, 7.0);
+        assert_eq!(
+            basis.average_fill_price(),
+            Some(if side == SIDE_BUY { 99.0 } else { 101.0 })
+        );
+        assert!(!engine.parent_outcomes.lookup(2).unwrap().full_fill_reached);
+        run(&mut engine, 3, &[place(3, SIDE_BUY, 1_000_000.0)]);
+        let rejected = engine.parent_fill_basis(3).unwrap();
+        assert_eq!(rejected.quantity, 0.0);
+        assert_eq!(rejected.first_price, None);
+        assert_eq!(rejected.average_fill_price(), None);
+    }
+}
+
+#[test]
+fn captured_basis_transaction_checkpoint_and_reset_keep_actual_revision_provenance() {
+    let market = market();
+    let contract = CONTRACT_EVENT_LIFECYCLE_V3_NEXT_OPEN;
+    let mut engine = with_market(Arc::clone(&market), contract);
+    engine.set_parent_fill_basis_capture(true).unwrap();
+    cost_model(&mut engine);
+    run(&mut engine, 0, &[]);
+    run(&mut engine, 1, &[place(1, SIDE_BUY, 10.0)]);
+    assert_eq!(engine.parent_fill_basis(1).unwrap().quantity, 3.0);
+    let before = engine.parent_outcomes.snapshot().unwrap();
+    engine.begin_bar_transaction(2).unwrap();
+    run(&mut engine, 2, &[]);
+    assert_eq!(engine.parent_fill_basis(1).unwrap().quantity, 6.0);
+    engine.retry_bar_transaction().unwrap();
+    assert_eq!(engine.parent_fill_basis(1).unwrap().quantity, 3.0);
+    run(&mut engine, 2, &[replace(limit(2, SIDE_BUY, 2.0, 50.0), 1)]);
+    assert_eq!(engine.parent_fill_basis(1).unwrap().quantity, 0.0);
+    engine.abort_bar_transaction().unwrap();
+    assert_eq!(engine.parent_outcomes.snapshot().unwrap(), before);
+    let caller = CallerStateV1::new("fill-basis-v1".to_owned(), vec![]).unwrap();
+    let checkpoint = engine.checkpoint_session(caller.clone()).unwrap();
+    let mut restored = with_market(Arc::clone(&market), contract);
+    restored.set_parent_fill_basis_capture(true).unwrap();
+    cost_model(&mut restored);
+    restored
+        .restore_session(&checkpoint, "fill-basis-v1")
+        .unwrap();
+    assert_eq!(restored.parent_fill_basis(1), engine.parent_fill_basis(1));
+    let mut disabled = with_market(market, contract);
+    cost_model(&mut disabled);
+    assert!(
+        disabled
+            .restore_session(&checkpoint, "fill-basis-v1")
+            .is_err()
+    );
+    assert_eq!(disabled.equity, 10_000.0);
+    assert!(disabled.positions.iter().all(|qty| *qty == 0.0));
+    run(&mut engine, 2, &[]);
+    run(&mut restored, 2, &[]);
+    assert_eq!(restored.parent_fill_basis(1), engine.parent_fill_basis(1));
+    assert!(restored.set_parent_fill_basis_capture(false).is_err());
+    restored.reset();
+    assert!(restored.parent_fill_basis(1).is_none());
+    run(&mut restored, 0, &[]);
+    run(&mut restored, 1, &[place(1, SIDE_BUY, 2.0)]);
+    assert_eq!(restored.parent_fill_basis(1).unwrap().quantity, 2.0);
+}

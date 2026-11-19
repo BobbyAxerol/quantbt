@@ -21,6 +21,19 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**P1 actual-fill/resolution source result,19November2026UTC:**
+[report](CONTINGENT_BRACKET_SOURCE_REPORT.md),
+[index](contingent_bracket_source_result.json).305fresh Python source/cold nodes
+(126new+179numeric regressions),731exact Rust library nodes(48domain/616engine/
+67execution),architecture/formatPASS. Shared exact tick/lot resolver andopt-in
+accepted-revision actual quantity/firstprice/VWAP basis implemented in existing
+owner,includingpartial/slippage/reduce-clipped/reject/retention/transaction/
+checkpoint/reset controls. Disabledpath keeps financial results in the scoped
+comparisons;no defaultbasiscolumn. Zero externalPython accounts/wheels/optimizer;
+Rusttests do execute synthetic financialtransitions. PublicmultiTP/campaign
+arbitration/Numba/WFO/installed andfullP1/P0remaining/P2/P3/16.7/16.8stayOPEN.
+Priorwheel is not qualification of newbasis. NoCI/release orspeedclaim.
+
 **P0 bounded native batch result,19November2026UTC:**
 [report](EVENT_CHRONOLOGY_BATCH_REPORT.md),
 [index](event_chronology_batch_result.json).421unique source/cold nodes by

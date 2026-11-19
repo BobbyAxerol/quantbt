@@ -1402,6 +1402,19 @@ impl FullSession {
         self.parent_outcomes.alias_count()
     }
 
+    /// Capture only actual execution facts; no report-retention or financial policy change.
+    pub fn set_parent_fill_basis_capture(&mut self, enabled: bool) -> Result<(), String> {
+        if self.last_bar.is_some() || self.bar_transaction.is_some() || self.orders_len() != 0 {
+            return Err("parent fill basis capture must be configured before execution".to_owned());
+        }
+        self.parent_outcomes.set_fill_basis_capture(enabled)
+    }
+
+    #[must_use]
+    pub fn parent_fill_basis(&self, alias: i64) -> Option<crate::orders::ParentFillBasisV1> {
+        self.parent_outcomes.fill_basis(alias)
+    }
+
     #[must_use]
     pub fn parent_outcome_record_capacity(&self) -> usize {
         self.parent_outcomes.record_capacity()
@@ -3635,8 +3648,12 @@ impl FullSession {
             });
             self.execution_model
                 .commit_fill(fill, symbol, &mut self.liquidity_ledger)?;
-            self.parent_outcomes
-                .observe_fill(order.parent_outcome_index, !partial)?;
+            self.parent_outcomes.observe_actual_fill(
+                order.parent_outcome_index,
+                !partial,
+                qty,
+                exec_price,
+            )?;
             self.record_execution_work_fills(1);
             fee_total += fee;
             turnover += notional;

@@ -7,6 +7,7 @@
 //! until its complete SoA migration is certified in a later execution phase.
 
 pub mod commands;
+pub mod contingent_contract;
 pub mod enums;
 pub mod errors;
 pub mod execution_work;
