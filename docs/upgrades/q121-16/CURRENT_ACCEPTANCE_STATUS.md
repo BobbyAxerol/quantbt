@@ -21,6 +21,20 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**P0 explicit post-fee entry admission,19November2026UTC:**
+[report](INTRABAR_ENTRY_MARGIN_REPORT.md),[index](intrabar_entry_margin_result.json).
+79unique Python nodes qualified(12unchanged metadata reuse+67fresh),104full
+financialoutputs andindependentcold accountingPASS;52reference+52compiledNumba
+interfacecalls,104Numbaauditpasses+52referencepasses.91fresh Rustexecution
+unitsPASS;native cargo-check--tests/format/architecturePASS. Explicitpostfee
+policyrejects10@100/fee0.0004withoutcharge;9admitted999.64;reversalusesactual
+post-exitfunds;reducingexitsnotblockedbyinitialmargin. Legacydefaultmetadata/
+fingerprint controls preserved,notcapacityapproval. MultiTPrequirescorrected
+policy;native schema/cache guards authored/tested with fakeconstructors,not
+nativefinancialoutputs.12PASS/preparationERRORretained;zeroaccountretry.
+Exactwheel/runtime/public/ownership/WFO/defaultmigration andfullP0--P3/
+16.7/16.8remainOPEN,noCI/release/optimizer orspeedclaim.
+
 **P1 intrabar multi-TP core result,19November2026UTC:**
 [report](INTRABAR_MULTI_TP_CORE_REPORT.md),
 [index](intrabar_multi_tp_core_result.json).88fresh execution-crate Rust tests

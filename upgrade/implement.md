@@ -50673,6 +50673,46 @@ not optimizer reruns or unrelatedtelemetry. NoCI/release/defaultpromotion.
 Previousgoalturn wasstatus-only/no-progress;thisturn producedtheimplemented
 andcompiled financialcore and88fresh namedPASS,not a whole-goalcompletion.
 
+**P0 Post-Fee Entry Margin Start / 2026-11-19 UTC:**
+[admission](../docs/upgrades/q121-16/INTRABAR_ENTRY_MARGIN_ADMISSION.md),
+baselineb87f1d2. Extend existingExecutionContract with named legacy_pre_fee_v1
+and explicitpost_entry_fee_v1;legacydefault metadata/identity preserved,unknown
+or unrelated-engine combinationsreject. Corrected Python/Numba/Rustentrygate
+usesactual proposedentryfee beforeIMadmission;reject commitsnofee/position,
+reversalusespost-exitfunds,maintenance/reducingexit/sizingunchanged. Native
+transport hasversioned supportguard andcache/fingerprint separation;multiTP
+cannot optoutofpostfee. Smallindependent financialcontrols beforepublicnative
+qualification;no newengine/endpoint/optimizer.90minfrom04:37:23UTC,source600/
+offlineRustJIT1800commandseconds,oneworker/thread,RSS512MiBsource/2GiBruntime,
+scratch2GiB/retained96+16MiB/reserve5GiBplusforecast. Exactpreimages sealedbefore
+disjointwriters;fulloutputs beforeassertions,allFAILs/costsretained,hostcleanup
+required. Newwheel/publicRustaccountmatrix remainsdownstream,notwaived.
+Previousgoalturn progressedb87f1d2/88fresh RustcorePASS;fullP0--P3/16.7/16.8OPEN.
+
+**P0 Post-Fee Entry Margin Result / 2026-11-19 UTC:**
+[report](../docs/upgrades/q121-16/INTRABAR_ENTRY_MARGIN_REPORT.md),
+[contract](../docs/contracts/intrabar_entry_margin_v1.md),
+[index](../docs/upgrades/q121-16/intrabar_entry_margin_result.json).
+79unique Python nodes qualified:12metadataPASSreusedunchanged+67freshremaining;
+52financialcases/104interfacecalls(52reference+52compiledNumba),104internal
+Numbaauditpasses+52referencepasses,104fullsavedoutputs/coldaccountingPASS.
+91fresh RustexecutionunitsPASS(3new/21multiTP/67existing),nativecargo-check
+--tests/format/architecturePASS. Explicitpost_entry_fee_v1rejects10@100/fee
+0.0004withoutfee/position;9admits999.64;actualslippage/multiplier/lot/buffer/
+leverage/reversal/sessioncontrolsPASS. Reducingexitretainsactualpost-exitfunds;
+maintenancegateunchanged. Namedlegacydefaultmetadata/fingerprintkept,notwaiver
+ofcapacitygap/defaultmigration. MultiTPcannotdisablecorrectedpolicy;builder
+ordercanonical. Nativeversionedguard/cacheidentitysourceandfakeconstructor
+testsPASS,notwheel/publicfinancialproof. FirstpreparationERRORafter12metadata
+PASS retained;successorcreatedscratchparentthenonly67remainingnodes,zero
+financialretry. Costs107.298702577s/maxsampledRSS901308416B,not speedclaim;
+inheritedprivate-interface/PyO3warningskept. Hostcleanup/protectedcustodyindexed,
+source/packets/binary/FAILsretained.0wheelproducer/externalnativefinancialcall/
+optimizer/network/CI/release. Next exactwheel/publicprepared/retention controls,
+then remainingP0chronology/P1public/P2/P3/WFO/closedoutcomes/16.7/16.8required.
+Previousgoalturn progressedb87f1d2;thisturnimplementedandqualifiedboundedP0
+capacitypolicy,notwholephasecompletion.
+
 **Current Rust event unit result / 2026-11-18 UTC:**
 [report](../docs/upgrades/q121-16/EVENT_PARENT_RUST_UNIT_REPORT.md),
 [index](../docs/upgrades/q121-16/event_parent_rust_unit_result.json). Offline

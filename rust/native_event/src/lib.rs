@@ -2298,6 +2298,11 @@ struct NativeIntrabarRequestCore {
 
 #[pymethods]
 impl NativeIntrabarRequestCore {
+    #[staticmethod]
+    fn entry_margin_policy_schema_version() -> u8 {
+        1
+    }
+
     #[classmethod]
     #[pyo3(signature = (
         prepared,
@@ -2339,7 +2344,8 @@ impl NativeIntrabarRequestCore {
         max_long_entries_per_session=-1,
         max_short_entries_per_session=-1,
         cancel_pending_on_session_change=true,
-        suppress_entry_on_force_flat_bar=true
+        suppress_entry_on_force_flat_bar=true,
+        entry_margin_policy=1
     ))]
     #[allow(clippy::too_many_arguments)]
     fn from_prepared(
@@ -2385,7 +2391,11 @@ impl NativeIntrabarRequestCore {
         max_short_entries_per_session: i64,
         cancel_pending_on_session_change: bool,
         suppress_entry_on_force_flat_bar: bool,
+        entry_margin_policy: u8,
     ) -> PyResult<Self> {
+        let entry_margin_policy =
+            execution::intrabar::IntrabarEntryMarginPolicyV1::try_from(entry_margin_policy)
+                .map_err(pyo3::exceptions::PyValueError::new_err)?;
         let market = prepared.borrow(py).inner.clone();
         let intent = execution::intrabar::IntrabarIntentV1::new(
             entry_side.as_slice()?.to_vec(),
@@ -2458,6 +2468,15 @@ impl NativeIntrabarRequestCore {
             audit_detail_limit,
         )
         .map_err(pyo3::exceptions::PyValueError::new_err)?;
+        let inner = if entry_margin_policy
+            == execution::intrabar::IntrabarEntryMarginPolicyV1::LegacyPreFeeV1
+        {
+            inner
+        } else {
+            inner
+                .with_entry_margin_policy(entry_margin_policy)
+                .map_err(pyo3::exceptions::PyValueError::new_err)?
+        };
         Ok(Self {
             inner: Arc::new(inner),
         })
@@ -2486,6 +2505,11 @@ impl NativeIntrabarRequestCore {
     #[getter]
     fn session_enabled(&self) -> bool {
         self.inner.session_enabled()
+    }
+
+    #[getter]
+    fn entry_margin_policy_id(&self) -> &'static str {
+        self.inner.entry_margin_policy().name()
     }
 
     #[pyo3(signature = (*, work_capture=None))]
@@ -2540,6 +2564,9 @@ fn intrabar_result_payload(
     payload.set_item("canceled_count", metric_fields.canceled_count)?;
     payload.set_item("liquidated", result.liquidated)?;
     payload.set_item("liquidation_bar", result.liquidation_bar)?;
+    if result.entry_margin_policy_id != "legacy_pre_fee_v1" {
+        payload.set_item("entry_margin_policy", result.entry_margin_policy_id)?;
+    }
     payload.set_item("execution_model_id", result.execution_model_id)?;
     payload.set_item("request_fingerprint", &request_fingerprint)?;
     payload.set_item("terminal_fingerprint", &terminal_fingerprint)?;

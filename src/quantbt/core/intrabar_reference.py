@@ -16,7 +16,12 @@ from typing import Dict, Optional, Sequence
 import numpy as np
 import pandas as pd
 
-from .execution_contract import ExecutionContract, IntrabarSameBarPolicy, TakeProfitGapPolicy
+from .execution_contract import (
+    EntryMarginPolicy,
+    ExecutionContract,
+    IntrabarSameBarPolicy,
+    TakeProfitGapPolicy,
+)
 from .constraints import quantize_signed_quantity
 from .intrabar_session import (
     EntryPositionPolicy,
@@ -252,6 +257,7 @@ def run_intrabar_reference(
     if contract.engine_id != "intrabar_bracket_v1":
         raise ValueError("run_intrabar_reference requires intrabar_bracket_v1 contract")
     _validate_intrabar_contract_supported(contract)
+    entry_margin_post_fee = contract.entry_margin_policy is EntryMarginPolicy.POST_ENTRY_FEE_V1
     sizing_code = IntrabarSizingMode(sizing_mode)
 
     idx = pd.DatetimeIndex(pd.to_datetime(tape.timestamps_ns, utc=True))
@@ -494,7 +500,9 @@ def run_intrabar_reference(
                 stop_arr[t] = 0.0 if not np.isfinite(active_stop) else active_stop
                 tp_arr[t] = 0.0 if not np.isfinite(active_tp) else active_tp
                 continue
-            if not _has_initial_margin(equity, qty, price, contract_size, account.leverage, account.margin_buffer):
+            fee = qty * price * contract_size * fee_rate
+            admission_equity = equity - fee if entry_margin_post_fee else equity
+            if not _has_initial_margin(admission_equity, qty, price, contract_size, account.leverage, account.margin_buffer):
                 flags_arr[t] |= int(IntrabarEventFlag.REJECTED)
                 rejected_count += 1
                 equity_arr[t] = equity
@@ -503,7 +511,6 @@ def run_intrabar_reference(
                 stop_arr[t] = 0.0 if not np.isfinite(active_stop) else active_stop
                 tp_arr[t] = 0.0 if not np.isfinite(active_tp) else active_tp
                 continue
-            fee = qty * price * contract_size * fee_rate
             equity -= fee
             fee_arr[t] += fee
             position = qty * side

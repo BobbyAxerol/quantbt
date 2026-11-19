@@ -15,7 +15,7 @@ from typing import Any, Dict, Optional
 import numpy as np
 import pandas as pd
 
-from ..core.execution_contract import ExecutionContract, IntrabarSameBarPolicy, TakeProfitGapPolicy
+from ..core.execution_contract import EntryMarginPolicy, ExecutionContract, IntrabarSameBarPolicy, TakeProfitGapPolicy
 from ..core.intrabar_kernel import NativeIntrabarKernelResult
 from ..core.intrabar_reference import IntrabarFill, IntrabarFillReason, IntrabarIntentTape, IntrabarLevelMode, IntrabarSizingMode
 from ..core.intrabar_session import (
@@ -422,6 +422,7 @@ def prepare_rust_intrabar_request(
         output_profile=profile,
         audit_detail_limit=int(audit_detail_limit),
         reuse_request=bool(reuse_request),
+        **({"entry_margin_policy": 2} if contract.entry_margin_policy is EntryMarginPolicy.POST_ENTRY_FEE_V1 else {}),
         **_session_kwargs(session_policy, session_tape),
     )
     return PreparedRustIntrabarRequestV1(

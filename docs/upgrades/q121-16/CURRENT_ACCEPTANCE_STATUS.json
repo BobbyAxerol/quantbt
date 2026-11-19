@@ -4,6 +4,29 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "intrabar_entry_margin_policy": {
+      "as_of": "2026-11-19",
+      "report": "docs/upgrades/q121-16/INTRABAR_ENTRY_MARGIN_REPORT.md",
+      "index": "docs/upgrades/q121-16/intrabar_entry_margin_result.json",
+      "status": "PYTHON_COMPILED_NUMBA_AND_RUST_LIBRARY_PASS_NATIVE_WHEEL_RUNTIME_OPEN",
+      "python_unique_nodes_qualified": 79,
+      "python_nodes_reused": 12,
+      "python_nodes_fresh": 67,
+      "reference_interface_calls": 52,
+      "numba_interface_calls": 52,
+      "numba_internal_audit_passes": 104,
+      "full_cold_financial_packets_pass": 104,
+      "fresh_rust_execution_nodes_pass": 91,
+      "native_source_typecheck_pass": true,
+      "native_wheel_producers": 0,
+      "external_native_financial_calls": 0,
+      "financial_retry": false,
+      "legacy_default_changed": false,
+      "corrected_native_wheel_runtime_qualified": false,
+      "default_migration_closed": false,
+      "whole_phase_complete": false,
+      "ci_release": false
+    },
     "intrabar_multi_tp_core": {
       "as_of": "2026-11-19",
       "report": "docs/upgrades/q121-16/INTRABAR_MULTI_TP_CORE_REPORT.md",
@@ -87,7 +110,7 @@
       "whole_phase_qualified": false,
       "ci_release": false
     },
-    "current_source_native_status": "P1_MULTI_TP_CORE_LIBRARY_PASS_PUBLIC_FFI_NUMBA_WFO_AND_LEGACY_FEE_IM_ALIGNMENT_OPEN",
+    "current_source_native_status": "P0_POST_FEE_POLICY_SOURCE_NUMBA_LIBRARY_PASS_EXACT_NATIVE_RUNTIME_AND_FULL_P0_P1_P3_OPEN",
     "reactive_reducer_native_units": {
       "as_of": "2026-11-18",
       "report": "docs/upgrades/q121-16/REACTIVE_REDUCER_NATIVE_UNIT_REPORT.md",

@@ -57,7 +57,7 @@ impl IntrabarMultiTpPlanV1 {
         Ok(Self { rows })
     }
 
-    fn mix_fingerprint(&self, base: [u8; 32]) -> [u8; 32] {
+    pub(super) fn mix_fingerprint(&self, base: [u8; 32]) -> [u8; 32] {
         let mut state = [0_u64; 4];
         for (index, word) in state.iter_mut().enumerate() {
             let mut bytes = [0_u8; 8];
@@ -195,8 +195,9 @@ impl IntrabarRequestV1 {
                 );
             }
         }
-        self.fingerprint = plan.mix_fingerprint(self.fingerprint);
         self.multi_tp = Some(plan);
+        self.entry_margin_policy = IntrabarEntryMarginPolicyV1::PostEntryFeeV1;
+        self.refresh_policy_fingerprint();
         Ok(self)
     }
 

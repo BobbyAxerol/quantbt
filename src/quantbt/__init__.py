@@ -260,6 +260,7 @@ from .core.research_audit import (
 from .core.execution_contract import (
     EXECUTION_CONTRACT_REGISTRY,
     AmbiguityPolicy,
+    EntryMarginPolicy,
     ExecutionContract,
     FillPhase,
     FundingPhase,
@@ -1065,6 +1066,7 @@ __all__ = [
     "DcaGridSpec",
     "EXECUTION_CONTRACT_REGISTRY",
     "ExecutionConfig",
+    "EntryMarginPolicy",
     "ExecutionContract",
     "FeeModel",
     "Fill",

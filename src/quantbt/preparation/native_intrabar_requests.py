@@ -79,6 +79,7 @@ def prepare_intrabar_request(
     cancel_pending_on_session_change: bool = True,
     suppress_entry_on_force_flat_bar: bool = True,
     reuse_request: bool = True,
+    entry_margin_policy: int = 1,
 ):
     """Build/reuse one immutable single-symbol intrabar Rust request.
 
@@ -112,6 +113,8 @@ def prepare_intrabar_request(
         raise ValueError("native intrabar output_profile must be 0 (score), 1 (compact), or 2 (audit)")
     if int(audit_detail_limit) <= 0:
         raise ValueError("native intrabar audit_detail_limit must be > 0")
+    if isinstance(entry_margin_policy, (bool, np.bool_)) or not isinstance(entry_margin_policy, (int, np.integer)) or entry_margin_policy not in (1, 2):
+        raise ValueError("native intrabar entry_margin_policy must be integer 1 (legacy) or 2 (post entry fee v1)")
 
     side, side_copies, side_bytes = _normalise_array(
         entry_side, dtype=np.dtype(np.int8), ndim=1, name="entry_side"
@@ -195,6 +198,8 @@ def prepare_intrabar_request(
         bool(cancel_pending_on_session_change),
         bool(suppress_entry_on_force_flat_bar),
     )
+    if entry_margin_policy == 2:
+        scalar_contract += ("entry_margin_policy_v1", 2)
     numeric_scalars = np.asarray(
         [
             float(initial_capital), float(leverage), float(maintenance_ratio), float(margin_buffer),
@@ -224,6 +229,15 @@ def prepare_intrabar_request(
         key = (_REQUEST_SCHEMA, signature)
 
     with cache._lock:
+        policy_kwargs = {}
+        if entry_margin_policy == 2:
+            native = cache._native()
+            core_type = getattr(native, "NativeIntrabarRequestCore", None)
+            version = getattr(core_type, "entry_margin_policy_schema_version", None)
+            schema_version = version() if callable(version) else None
+            if type(schema_version) is not int or schema_version != 1:
+                raise RuntimeError("installed quantbt-native does not support entry_margin_policy=post_entry_fee_v1 schema 1")
+            policy_kwargs["entry_margin_policy"] = 2
         if key is not None:
             cached = cache._request_cache.get(key)
             if cached is not None:
@@ -272,6 +286,7 @@ def prepare_intrabar_request(
             max_short_entries_per_session=int(max_short_entries_per_session),
             cancel_pending_on_session_change=bool(cancel_pending_on_session_change),
             suppress_entry_on_force_flat_bar=bool(suppress_entry_on_force_flat_bar),
+            **policy_kwargs,
         )
         request_bytes = int(sum(array.nbytes for array in arrays.values()))
         record = NativePreparedRequest(

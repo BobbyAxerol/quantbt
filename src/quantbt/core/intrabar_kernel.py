@@ -16,7 +16,12 @@ import numpy as np
 import pandas as pd
 from numba import njit
 
-from .execution_contract import ExecutionContract, IntrabarSameBarPolicy, TakeProfitGapPolicy
+from .execution_contract import (
+    EntryMarginPolicy,
+    ExecutionContract,
+    IntrabarSameBarPolicy,
+    TakeProfitGapPolicy,
+)
 from .intrabar_reference import IntrabarFill, IntrabarFillReason, IntrabarIntentTape, IntrabarLevelMode, IntrabarSizingMode, _validate_intrabar_contract_supported
 from .intrabar_session import EntryPositionPolicy, IntrabarSessionTape, ProtectiveExitReentryPolicy, SessionCounterBasis, SessionExecutionPolicy
 from .market_tape import PreparedMarketTape
@@ -650,6 +655,7 @@ def _run_intrabar_pass(
         _level_mode_code(intent.level_mode),
         _same_bar_policy_code(contract.same_bar_policy),
         _tp_policy_code(contract.take_profit_gap_policy),
+        bool(contract.entry_margin_policy is EntryMarginPolicy.POST_ENTRY_FEE_V1),
         bool(contract.close_on_last_bar),
         bool(record_fills),
         fill_bar,
@@ -739,6 +745,7 @@ def _run_intrabar_session_pass(
         _level_mode_code(intent.level_mode),
         _same_bar_policy_code(contract.same_bar_policy),
         _tp_policy_code(contract.take_profit_gap_policy),
+        bool(contract.entry_margin_policy is EntryMarginPolicy.POST_ENTRY_FEE_V1),
         bool(contract.close_on_last_bar),
         bool(record_fills),
         fill_bar,
@@ -785,6 +792,7 @@ def _engine_intrabar_bracket_v1(
     level_mode,
     same_bar_policy,
     tp_gap_policy,
+    entry_margin_post_fee,
     close_on_last_bar,
     record_fills,
     fill_bar,
@@ -916,7 +924,9 @@ def _engine_intrabar_bracket_v1(
                 stop_arr[t] = 0.0 if not np.isfinite(active_stop) else active_stop
                 tp_arr[t] = 0.0 if not np.isfinite(active_tp) else active_tp
                 continue
-            if not _has_initial_margin_numba(equity, qty, price, contract_size, leverage, margin_buffer):
+            fee = qty * price * contract_size * fee_rate
+            admission_equity = equity - fee if entry_margin_post_fee else equity
+            if not _has_initial_margin_numba(admission_equity, qty, price, contract_size, leverage, margin_buffer):
                 flags_arr[t] |= FLAG_REJECTED
                 rejected_count += 1
                 equity_arr[t] = equity
@@ -925,7 +935,6 @@ def _engine_intrabar_bracket_v1(
                 stop_arr[t] = 0.0 if not np.isfinite(active_stop) else active_stop
                 tp_arr[t] = 0.0 if not np.isfinite(active_tp) else active_tp
                 continue
-            fee = qty * price * contract_size * fee_rate
             equity -= fee
             fee_arr[t] += fee
             position = qty * side
@@ -1102,6 +1111,7 @@ def _engine_intrabar_session_bracket_v1(
     level_mode,
     same_bar_policy,
     tp_gap_policy,
+    entry_margin_post_fee,
     close_on_last_bar,
     record_fills,
     fill_bar,
@@ -1309,7 +1319,9 @@ def _engine_intrabar_session_bracket_v1(
                 stop_arr[t] = 0.0 if not np.isfinite(active_stop) else active_stop
                 tp_arr[t] = 0.0 if not np.isfinite(active_tp) else active_tp
                 continue
-            if not _has_initial_margin_numba(equity, qty, price, contract_size, leverage, margin_buffer):
+            fee = qty * price * contract_size * fee_rate
+            admission_equity = equity - fee if entry_margin_post_fee else equity
+            if not _has_initial_margin_numba(admission_equity, qty, price, contract_size, leverage, margin_buffer):
                 flags_arr[t] |= FLAG_REJECTED
                 rejected_count += 1
                 equity_arr[t] = equity
@@ -1318,7 +1330,6 @@ def _engine_intrabar_session_bracket_v1(
                 stop_arr[t] = 0.0 if not np.isfinite(active_stop) else active_stop
                 tp_arr[t] = 0.0 if not np.isfinite(active_tp) else active_tp
                 continue
-            fee = qty * price * contract_size * fee_rate
             equity -= fee
             fee_arr[t] += fee
             position = qty * side

@@ -13,8 +13,10 @@ use quantbt_engine::{
     NativeMetricSnapshotV2, OnlineMetricReducerV2,
 };
 
+mod entry_margin;
 mod multi_tp;
 mod multi_tp_walk;
+pub use entry_margin::IntrabarEntryMarginPolicyV1;
 use multi_tp::MultiTpCampaignV1;
 pub use multi_tp::{IntrabarMultiTpPlanV1, MultiTpTargetV1, MultiTpTerminalV1};
 
@@ -386,6 +388,7 @@ pub struct IntrabarRequestV1 {
     execution_model: ExecutionModelPlanV1,
     fingerprint: [u8; 32],
     multi_tp: Option<IntrabarMultiTpPlanV1>,
+    entry_margin_policy: IntrabarEntryMarginPolicyV1,
 }
 
 impl IntrabarRequestV1 {
@@ -433,6 +436,7 @@ impl IntrabarRequestV1 {
             execution_model,
             fingerprint,
             multi_tp: None,
+            entry_margin_policy: IntrabarEntryMarginPolicyV1::LegacyPreFeeV1,
         })
     }
 
@@ -504,6 +508,7 @@ impl IntrabarRequestV1 {
     ) -> Result<IntrabarExecutionResultV1, String> {
         let n = self.market.n_bars;
         let mut result = IntrabarExecutionResultV1::new(self.output, n, self.audit_detail_limit);
+        result.entry_margin_policy_id = self.entry_margin_policy.name();
         let mut state = IntrabarStateV1::new(self.account.initial_capital);
         let mut campaign: Option<MultiTpCampaignV1> = None;
         if self.multi_tp.is_some() {
@@ -923,7 +928,9 @@ impl IntrabarRequestV1 {
                     side,
                 );
                 qty = self.quantize_quantity(qty, price).abs();
-                let proposed_entry_fee = self.multi_tp.as_ref().map(|_| self.fee(qty, price));
+                let proposed_entry_fee = (self.entry_margin_policy
+                    == IntrabarEntryMarginPolicyV1::PostEntryFeeV1)
+                    .then(|| self.fee(qty, price));
                 let fee_admitted = proposed_entry_fee
                     .is_none_or(|fee| self.has_initial_margin(state.equity - fee, qty, price));
                 if qty <= 0.0 || !self.has_initial_margin(state.equity, qty, price) || !fee_admitted
@@ -1771,6 +1778,7 @@ pub struct IntrabarMultiTpLiquidationV1 {
 
 #[derive(Clone, Debug)]
 pub struct IntrabarExecutionResultV1 {
+    pub entry_margin_policy_id: &'static str,
     pub output_profile: IntrabarOutputProfileV1,
     pub final_equity: f64,
     pub final_position: f64,
@@ -1799,6 +1807,7 @@ pub struct IntrabarExecutionResultV1 {
 impl IntrabarExecutionResultV1 {
     fn new(profile: IntrabarOutputProfileV1, n: usize, audit_limit: usize) -> Self {
         Self {
+            entry_margin_policy_id: "legacy_pre_fee_v1",
             output_profile: profile,
             final_equity: 0.0,
             final_position: 0.0,
@@ -2113,6 +2122,9 @@ fn terminal_fingerprint(result: &IntrabarExecutionResultV1) -> [u8; 32] {
     }
     fingerprint_push(&mut state, &[u8::from(result.liquidated)]);
     fingerprint_push(&mut state, &result.liquidation_bar.to_le_bytes());
+    if result.entry_margin_policy_id != "legacy_pre_fee_v1" {
+        fingerprint_push(&mut state, result.entry_margin_policy_id.as_bytes());
+    }
     if let Some(policy) = result.multi_tp_policy_id {
         fingerprint_push(&mut state, policy.as_bytes());
         if let Some(witness) = result.multi_tp_liquidation {

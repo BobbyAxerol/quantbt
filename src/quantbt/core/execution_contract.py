@@ -72,6 +72,11 @@ class AmbiguityPolicy(str, Enum):
     LOWER_TIMEFRAME_REQUIRED = "lower_timeframe_required"
 
 
+class EntryMarginPolicy(str, Enum):
+    LEGACY_PRE_FEE_V1 = "legacy_pre_fee_v1"
+    POST_ENTRY_FEE_V1 = "post_entry_fee_v1"
+
+
 @dataclass(frozen=True)
 class ExecutionContract:
     engine_id: str
@@ -87,10 +92,15 @@ class ExecutionContract:
     close_on_last_bar: bool = True
     ambiguity_policy: AmbiguityPolicy = AmbiguityPolicy.FLAG_AND_CONSERVATIVE
     strict_data: bool = True
+    entry_margin_policy: EntryMarginPolicy = EntryMarginPolicy.LEGACY_PRE_FEE_V1
 
     def __post_init__(self) -> None:
         if not self.engine_id:
             raise ValueError("engine_id is required")
+        policy = EntryMarginPolicy(self.entry_margin_policy)
+        object.__setattr__(self, "entry_margin_policy", policy)
+        if policy is EntryMarginPolicy.POST_ENTRY_FEE_V1 and self.engine_id != "intrabar_bracket_v1":
+            raise ValueError("entry_margin_policy=post_entry_fee_v1 requires engine_id=intrabar_bracket_v1")
 
     @classmethod
     def close_target(cls) -> "ExecutionContract":
@@ -121,6 +131,7 @@ class ExecutionContract:
         trailing_update_phase: TrailingUpdatePhase = TrailingUpdatePhase.NEXT_BAR,
         take_profit_gap_policy: TakeProfitGapPolicy = TakeProfitGapPolicy.LIMIT_PRICE_CONSERVATIVE,
         close_on_last_bar: bool = True,
+        entry_margin_policy: EntryMarginPolicy = EntryMarginPolicy.LEGACY_PRE_FEE_V1,
     ) -> "ExecutionContract":
         return cls(
             engine_id="intrabar_bracket_v1",
@@ -131,6 +142,7 @@ class ExecutionContract:
             trailing_update_phase=trailing_update_phase,
             take_profit_gap_policy=take_profit_gap_policy,
             close_on_last_bar=close_on_last_bar,
+            entry_margin_policy=entry_margin_policy,
         )
 
     @classmethod
@@ -191,6 +203,8 @@ class ExecutionContract:
 
     def to_metadata(self) -> Dict:
         payload = asdict(self)
+        if self.entry_margin_policy is EntryMarginPolicy.LEGACY_PRE_FEE_V1:
+            payload.pop("entry_margin_policy")
         for key, value in list(payload.items()):
             if isinstance(value, Enum):
                 payload[key] = value.value
@@ -217,6 +231,7 @@ class ExecutionContract:
             close_on_last_bar=bool(payload.get("close_on_last_bar", True)),
             ambiguity_policy=AmbiguityPolicy(payload.get("ambiguity_policy", AmbiguityPolicy.FLAG_AND_CONSERVATIVE.value)),
             strict_data=bool(payload.get("strict_data", True)),
+            entry_margin_policy=EntryMarginPolicy(payload.get("entry_margin_policy", EntryMarginPolicy.LEGACY_PRE_FEE_V1.value)),
         )
 
 
