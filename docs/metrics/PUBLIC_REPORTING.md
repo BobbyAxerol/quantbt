@@ -81,6 +81,14 @@ original public controls qualify the bounded behavior; they do not establish
 venue fidelity, broad WFO or performance. See the
 [native event public qualification](../upgrades/q121-16/EVENT_OUTCOMES_NATIVE_REPORT.md).
 
+Five additional [callback/prepared controls](../upgrades/q121-16/EVENT_OUTCOMES_CALLBACK_REPORT.md)
+qualify explicit Rust legacy-Python V4 callbacks and the existing prepared
+runner on that exact wheel. They check complete native facts and official
+net reports against the saved static baselines without rerunning them.
+Audit/score money, actual inventory feedback, funding and future-prefix
+isolation pass in the bounded fixtures. This does not establish numeric-V4/IR,
+cross-fold episode attribution, arbitrary strategy causality or performance.
+
 ## Account Report
 
 ```python

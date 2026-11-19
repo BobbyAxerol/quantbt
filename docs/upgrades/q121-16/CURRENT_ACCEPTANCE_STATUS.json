@@ -4,6 +4,27 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "native_event_callback_prepared_outcomes": {
+      "as_of": "2026-11-19",
+      "report": "docs/upgrades/q121-16/EVENT_OUTCOMES_CALLBACK_REPORT.md",
+      "index": "docs/upgrades/q121-16/event_outcomes_callback_result.json",
+      "status": "BOUNDED_CALLBACK_PREPARED_AND_NET_REPORT_PASS_FULL_PHASE_OPEN",
+      "actual_native_accounts": 5,
+      "successful_original_public_returns": 5,
+      "public_request_attempts": 6,
+      "retained_no_account_preflight_failures": 1,
+      "whole_cold_accounts_checked_without_rerun": 5,
+      "distinct_harness_nodes": 37,
+      "native_wheel_sha256": "c65aeaecdc1cd169f9bbb69b4354e67d68f636501f7de3fe6a96cec9c8eee2a2",
+      "native_builds": 0,
+      "optimizer_proposals": 0,
+      "callback_prepared_score_static_money_equal": true,
+      "future_prefix_unchanged": true,
+      "whole_p0_p3_complete": false,
+      "final_installed_pair_qualified": false,
+      "performance_claim": false,
+      "ci_release": false
+    },
     "native_event_executed_outcomes_public": {
       "as_of": "2026-11-19",
       "report": "docs/upgrades/q121-16/EVENT_OUTCOMES_NATIVE_REPORT.md",

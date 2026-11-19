@@ -1141,6 +1141,16 @@ account economics, not an invented executed closing trade, and makes the whole
 automatic closed-trade report unavailable. Score/compact/default economics,
 legacy metric keys and ABI remain unchanged; no performance claim is made.
 
+The [callback/prepared qualification](upgrades/q121-16/EVENT_OUTCOMES_CALLBACK_REPORT.md)
+adds five original full-run controls on that same wheel. Explicit Rust V4
+`legacy_python_loop` / single-pass / native-trace audit callbacks and the
+prepared reactive runner return the same admitted outcome source and net
+reports as the matched static controls, with actual inventory feedback and
+funding. Score money agrees without materializing audit outcomes. The public
+profile owns low-level mode choices; direct single-symbol calls take a
+DataFrame, while preparation additionally accepts a symbol/frame mapping.
+This is not numeric-V4/IR, cross-fold or arbitrary-strategy causality proof.
+
 ### Opt-In Multi-TP On The Existing Intrabar Route
 
 The unpublished0.4.4 candidate adds `native_intrabar_multi_tp_v1`/schema1.

@@ -50888,6 +50888,25 @@ Notvenuebook/partial/attached/recorded+algorithm/fullP2/P3/performance/16.7/16.8
 qualification;alloriginalremaining obligationsstayrequired,noCI/release.
 
 **EXM04/05 Native Event Outcome Authority Admission /2026-11-19UTC:**
+Current [callback/prepared report](../docs/upgrades/q121-16/EVENT_OUTCOMES_CALLBACK_REPORT.md)/
+[index](../docs/upgrades/q121-16/event_outcomes_callback_result.json): fiveoriginal
+public accounts/fivewholecold PASS on existingc65aeaec wheel, zero rebuild/
+optimizer/completed-account rerun. Actual6callbacks/oneRustowner/nooracle;
+direct/prepared/score/static money parity, funding and future-prefix verified.
+37distinct harnessnodes include affectedrerun/unaffectedreuse; architecturePASS.
+Sixpublicrequests includeone retained no-owner inputpreflightFAIL; redundant
+profile fixtureFAILand refused registration overwrite also retained/charged.
+Exactsourcepreimages/fullpackets/hosttwohashcustody/inactivecleanuprequired.
+WholeP0--P3/WFO/maturemeta/performance/soak/installedpair/16.7/16.8remainOPEN,
+not waived; noCI/release or defaultpromotion.
+Registered[callback/prepared admission](../docs/upgrades/q121-16/EVENT_OUTCOMES_CALLBACK_ADMISSION.md),
+baseline1e4e7a5:fiveoriginal publiccallback/prepared/scorescope/futuremutation/
+funding accounts onexactc65aeaecwheel;staticfinancialbaselines reusedcold,not
+replayed. Source/config/strategy/cold/architecture thenfreshorigin+zerofinance
+surfacebeforedebit.20:13:43--21:13:43UTC/1200commandseconds/oneworker/thread,
+RSS512MiBsource/2GiBnative,scratch64MiB/retained48+8MiB,disk5GiB+forecast;
+fulloutputs/allFAIL/hostcustody/inactivecleanup.0build/optimizer/network/CI/
+release. FullP0--P3/16.7/16.8remainOPEN;staticPASSisnotcallbackcertification.
 Current[public report](../docs/upgrades/q121-16/EVENT_OUTCOMES_NATIVE_REPORT.md)/
 [index](../docs/upgrades/q121-16/event_outcomes_native_result.json):12native
 originalreturns/12wholecoldPASS,13attemptedpublicrequests includingonekept
