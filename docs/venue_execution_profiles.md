@@ -78,5 +78,9 @@ proof of attached activation, partial-parent protection, cancel/fill races or
 recorded reconnect/accounting; those require the separately qualified lifecycle.
 
 The [source qualification report](upgrades/q121-16/VENUE_PROFILE_SOURCE_REPORT.md)
-states what was actually tested. Financial/installed qualification and full
-P2/P3 closure remain separate; unsupported combinations are not fake PASSes.
+states what was actually tested. The
+[bounded native controls](upgrades/q121-16/VENUE_PROFILE_NATIVE_REPORT.md)
+qualify supported modeled financial lowering on the exact local wheel, including
+actual units, fees, trigger-versus-fill and clock boundaries. Installed final
+artifact qualification and full P2/P3 closure remain separate; unsupported
+combinations are not fake PASSes.

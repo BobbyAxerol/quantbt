@@ -21,6 +21,15 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Venue modeled financial controls,19November2026UTC:**
+[report](VENUE_PROFILE_NATIVE_REPORT.md),[index](venue_profile_native_result.json).
+12original public native accounts/fullcold and24currentharness testsPASS;
+exact9cea3280wheel reused,no Rust/build/optimizer/oldaccount retry. Sameactual
+1ETH exposure viaBinancebase/OKXcontracts reconciles long/short/stopmarket costs;
+triggered-unfilled staysunfilled, closingGTDworks, score/audit pathsand future
+prefix/commands/fills/lifecycle/account pathsagree. Source-fixtureFAILandcosts
+retained; notvenuebook/attached/partial/recorded/P2fullqualification.16.7/16.8OPEN.
+
 **Venue lowering clock correction,19November2026UTC:**
 [report](VENUE_PROFILE_CLOCK_REPORT.md),[index](venue_profile_clock_result.json).
 492current pure cases PASS, including actual-open/close-label admission,

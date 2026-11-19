@@ -4,6 +4,25 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "venue_modeled_financial_controls": {
+      "as_of": "2026-11-19",
+      "report": "docs/upgrades/q121-16/VENUE_PROFILE_NATIVE_REPORT.md",
+      "index": "docs/upgrades/q121-16/venue_profile_native_result.json",
+      "status": "BOUNDED_MODELED_FINANCIAL_ACCEPTANCE_FULL_P2_P3_AND_PHASE_OPEN",
+      "original_native_accounts": 12,
+      "original_public_returns": 12,
+      "cold_accounts_checked_without_rerun": 12,
+      "current_harness_pure_cases": 24,
+      "native_wheel_sha256": "9cea3280d758012d6143560461bc860744e1e9ce41ad5a264f807c6b41127e15",
+      "native_builds": 0,
+      "optimizer_proposals": 0,
+      "old_account_reruns": 0,
+      "venue_execution_equivalence": false,
+      "attached_activation_qualified": false,
+      "whole_p0_p3_complete": false,
+      "final_installed_pair_qualified": false,
+      "ci_release": false
+    },
     "venue_lowering_clock_source": {
       "as_of": "2026-11-19",
       "report": "docs/upgrades/q121-16/VENUE_PROFILE_CLOCK_REPORT.md",

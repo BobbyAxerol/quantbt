@@ -50860,6 +50860,33 @@ accounts/optimizer/build;sourceexamples corrected. Hostcustody/architecture/
 inactivecleanup required inindex;actual financial integration/fullP0--P3 and
 16.7/16.8remainOPEN. Pylance2814313alreadyexited,noSIGTERM orotherservice stop.
 
+**P2 Bounded Native Integration Admission /2026-11-19UTC:**
+[contract/admission](../docs/upgrades/q121-16/VENUE_PROFILE_NATIVE_ADMISSION.md),
+baseline6b3e092.12unique synthetic public original-event calls join actual
+Binancebase/OKXcontract quantities to sameconfig/calendar/exact9cea3280wheel;
+long/short/stopmarket/triggered-unfilled/closingGTD/retention/futuremutation.
+Literal net/cost/path/source oracle and complete native/public capture before
+assertions;no venueequivalence/attached/wholeP2claim. Source/pure/architecture,
+freshstage/origin/zeroaccountsurface precede finance.17:45:50--18:45:50UTC,
+1200commandseconds/oneworker/thread/RSS512MiBsource/2GiBnative,scratch128MiB/
+retained48+8MiB,diskreserve5GiB+184MiBforecast,allFAIL/costs/custody/hostcleanup.
+No previousaccount/optimizer rerun,Rustbuild/privatealpha/network/CI/release;
+fullP0--P3/16.7/16.8remainOPEN and required,not narrowed.
+
+Bounded native[result](../docs/upgrades/q121-16/VENUE_PROFILE_NATIVE_REPORT.md)/
+[index](../docs/upgrades/q121-16/venue_profile_native_result.json):12unique
+original publicnative accounts/12fullcold/24currentharness testsPASS. Exact
+9cea3280wheel/RECORD/origin/source/capability reuse,zeroRustbuild/optimizer/
+oldaccount replay.1ETH actualexposure reconciles Binance1base/OKX10contracts
+with0.1multiplier:long net8.396,short8.404,stopmarket8.388;triggeredstoplimit
+has0fills/cost,closingGTDadmittedatopen. Bothscore/audit accountpathsand future
+prefix/commands/fullfills/lifecycle/equity/positions/cost/funding/margin agree.
+Nativeheadermax9267B/publiccapturemax36677Bwithinunchangedcaps. Sourcefixture
+profileFAILretained;vintage/wheel/allrequest/liveguard/mutationpreflightfindings
+fixedbeforefinance. Hosttwohashpass/exactinactivecleanup required inindex.
+Notvenuebook/partial/attached/recorded+algorithm/fullP2/P3/performance/16.7/16.8
+qualification;alloriginalremaining obligationsstayrequired,noCI/release.
+
 **P0 Source Start / 2026-11-18 UTC:**
 [admission](../docs/upgrades/q121-16/EVENT_CHRONOLOGY_P0_SOURCE_ADMISSION.md),
 baseline0a7c3b0. Establish declared opening valuation/IM/MM and first-passage
