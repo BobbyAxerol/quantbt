@@ -21,6 +21,19 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**P0 typed chronological library request,19November2026UTC:**
+[report](EVENT_CHRONOLOGY_TYPED_REPORT.md),[index](event_chronology_typed_result.json).
+61domain+655engine+118execution=834current unfiltered nodesPASS;43new named
+tests,791existing regressions. Exact optional UTC expiry,includingSome(-1),
+request/source/retention identity andfresh/reset runner use the sameFullSession,
+static output collector andmetric reducer. Chronological audit sidecar retains
+phase/command/order facts with explicit completeness;profile limits do not
+change accounting. Format/architecture/exactbinaries/fullrostersPASS. First
+display-parser verificationFAILkept;fourcoldcontrols andsaved-log recoveryPASS,
+zero unit/account rerun.0Python publicaccounts/wheelproducer/optimizer;Rust
+tests execute tiny synthetic transitions. FFI/cache/IR/WFO/currentartifact,
+publicmultiTP/P2/P3/fullP0/16.7/16.8OPEN;noCI/release/performanceclaim.
+
 **P0 versioned preparation foundation,19November2026UTC:**
 [report](EVENT_CHRONOLOGY_TEMPLATE_REPORT.md),[index](event_chronology_template_result.json).
 637engine+106execution library nodes PASS,including36new named controls;

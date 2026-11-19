@@ -1,8 +1,9 @@
 //! Versioned typed execution requests for the shared QuantBT Rust runtime.
 //!
 //! This crate deliberately sits above `quantbt-engine`: it owns immutable
-//! request/provenance data and lowers every supported workload to the same
-//! [`CommandTapeV5`] consumed by [`FullSession`].  It owns no mutable account,
+//! request/provenance data and lowers legacy workloads to [`CommandTapeV5`]
+//! consumed by [`FullSession`]. Exact-UTC chronological tapes use an explicit
+//! typed expiry transport through that same owner. It owns no mutable account,
 //! order, lifecycle, or matching state.  A fresh `FullSession` remains the
 //! single authoritative execution owner for every request run.
 
@@ -33,6 +34,7 @@ use quantbt_portfolio::{PortfolioMarginAllocationPolicy, PortfolioTargetTape};
 use quantbt_strategy_ir::{PARAMETER_WIDTH, StrategyProgram};
 
 pub mod chronological;
+pub mod chronological_request;
 pub mod intrabar;
 pub mod package;
 pub mod target;

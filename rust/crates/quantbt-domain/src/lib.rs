@@ -6,6 +6,7 @@
 //! P0-compatible static reader remains on the established API 0.4 wire tape
 //! until its complete SoA migration is certified in a later execution phase.
 
+pub mod chronological_commands;
 pub mod commands;
 pub mod contingent_contract;
 pub mod enums;
@@ -22,6 +23,7 @@ pub mod numeric;
 pub mod quantity_contract;
 pub mod trace_v2;
 
+pub use chronological_commands::ChronologicalCommandTapeV1;
 pub use commands::{CommandTapeV5, LegacyCommandTapeV4, OrderCommandV5};
 pub use enums::{ActivationPolicy, CommandAction, OrderStatus, OrderType, Side, TimeInForce};
 pub use errors::DomainError;

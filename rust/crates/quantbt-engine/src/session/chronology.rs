@@ -736,10 +736,13 @@ impl FullSession {
             .map_or_else(|| self.close(bar, symbol), |state| state.prices[symbol])
     }
 
-    fn validate_chronological_expiry(&self, expiry: i64) -> Result<Option<usize>, String> {
-        if expiry == -1 {
+    pub(super) fn validate_chronological_expiry(
+        &self,
+        expiry: Option<i64>,
+    ) -> Result<Option<usize>, String> {
+        let Some(expiry) = expiry else {
             return Ok(None);
-        }
+        };
         let profile = &self
             .chronology
             .as_ref()
@@ -761,11 +764,19 @@ impl FullSession {
         &self,
         code: &[i64],
         value: &[f64],
-        expiry: i64,
+        expiry: super::CommandExpiryValueV1,
     ) -> Result<OrderState, String> {
         if self.chronology.is_none() {
-            return Ok(Self::build_order(code, value, expiry));
+            return match expiry {
+                super::CommandExpiryValueV1::Legacy(value_expiry) => {
+                    Ok(Self::build_order(code, value, value_expiry))
+                }
+                super::CommandExpiryValueV1::Exact(_) => {
+                    Err("exact UTC expiry requires a chronological session".to_owned())
+                }
+            };
         }
+        let expiry = expiry.exact_ns();
         let bar = self.validate_chronological_expiry(expiry)?;
         let mut order = Self::build_order(code, value, bar.map_or(-1, |bar| bar as i64));
         if self
@@ -775,7 +786,7 @@ impl FullSession {
         {
             order.command_index = code[12];
         }
-        order.expires_at_ns = bar.map(|_| expiry);
+        order.expires_at_ns = expiry;
         Ok(order)
     }
 
@@ -1196,7 +1207,7 @@ impl FullSession {
         bar: usize,
         codes: &[i64],
         values: &[f64],
-        expiry: &[i64],
+        expiry: super::CommandExpiryV1<'_>,
         command_count: usize,
         output_mask: u8,
         materialize_rows: bool,
@@ -1212,8 +1223,8 @@ impl FullSession {
                 "chronology execution contract/model changed after configuration".to_owned(),
             );
         }
-        for &expiry in expiry {
-            self.validate_chronological_expiry(expiry)?;
+        for index in 0..expiry.len() {
+            self.validate_chronological_expiry(expiry.at(index).exact_ns())?;
         }
         buffers.clear();
         let state = self.chronology.as_mut().expect("chronological owner");

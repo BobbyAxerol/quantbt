@@ -12,7 +12,12 @@ mod transaction;
 use transaction::BarTransaction;
 pub mod causal_clock;
 mod checkpoint;
+mod chronological_tape;
 pub mod chronology;
+pub use chronological_tape::{
+    ChronologicalAuditV1, ChronologicalBarAuditV1, NativeChronologicalOutputV1,
+};
+use chronological_tape::{CommandExpiryV1, CommandExpiryValueV1};
 #[cfg(test)]
 mod chronology_preparation_tests;
 #[cfg(test)]
@@ -2663,6 +2668,30 @@ impl FullSession {
         materialize_rows: bool,
         buffers: &mut StepBuffers,
     ) -> Result<(FullStepResult, Option<String>), String> {
+        self.step_with_expiry_buffers_retaining_commit(
+            bar,
+            codes,
+            values,
+            CommandExpiryV1::Legacy(expiry),
+            command_count,
+            output_mask,
+            materialize_rows,
+            buffers,
+        )
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn step_with_expiry_buffers_retaining_commit(
+        &mut self,
+        bar: usize,
+        codes: &[i64],
+        values: &[f64],
+        expiry: CommandExpiryV1<'_>,
+        command_count: usize,
+        output_mask: u8,
+        materialize_rows: bool,
+        buffers: &mut StepBuffers,
+    ) -> Result<(FullStepResult, Option<String>), String> {
         self.ensure_execution_work_step_allowed()?;
         self.runtime
             .ensure_ready()
@@ -2737,7 +2766,7 @@ impl FullSession {
         bar: usize,
         codes: &[i64],
         values: &[f64],
-        expiry: &[i64],
+        expiry: CommandExpiryV1<'_>,
         command_count: usize,
         output_mask: u8,
         materialize_rows: bool,
@@ -3000,7 +3029,7 @@ impl FullSession {
         bar: usize,
         codes: &[i64],
         values: &[f64],
-        expiry: &[i64],
+        expiry: CommandExpiryV1<'_>,
         command_count: usize,
         mut sink: &mut DetailSink<'_>,
     ) -> Result<(i64, i64), String> {
@@ -3054,7 +3083,8 @@ impl FullSession {
                         )?;
                         continue;
                     }
-                    let mut order = self.build_request_order(code, value, expiry[command_index])?;
+                    let mut order =
+                        self.build_request_order(code, value, expiry.at(command_index))?;
                     let activation_parent =
                         match self.admit_parent_attachment(&mut order, &[order_id]) {
                             Ok(parent) => parent,
@@ -3234,7 +3264,7 @@ impl FullSession {
                             && code[1] >= 0
                             && code[1] < self.market.n_symbols as i64;
                         let mut order =
-                            self.build_request_order(code, value, expiry[command_index])?;
+                            self.build_request_order(code, value, expiry.at(command_index))?;
                         let activation_parent = if valid {
                             match self.admit_parent_attachment(&mut order, &aliases) {
                                 Ok(parent) => parent,
@@ -3751,6 +3781,11 @@ impl FullSession {
         buffers: &mut StepBuffers,
         scratch: &mut TypedCommandScratch,
     ) -> Result<FullStepResult, String> {
+        if self.chronology.is_some() {
+            return Err(
+                "chronological typed commands require explicit UTC expiry transport".to_owned(),
+            );
+        }
         scratch.encode(commands);
         self.step_with_buffers(
             bar,
@@ -4056,6 +4091,21 @@ impl FullSession {
         tape: &CommandTapeV5,
         requirements: OutputRequirementsV1,
     ) -> Result<NativeExecutionOutputV1, String> {
+        if self.chronology.is_some() {
+            return Err(
+                "chronological typed commands require explicit UTC expiry transport".to_owned(),
+            );
+        }
+        self.run_static_output_with_requirements_v1(tape, None, requirements)
+            .map(|(output, _)| output)
+    }
+
+    fn run_static_output_with_requirements_v1(
+        &mut self,
+        tape: &CommandTapeV5,
+        chronological: Option<&quantbt_domain::chronological_commands::ChronologicalCommandTapeV1>,
+        requirements: OutputRequirementsV1,
+    ) -> Result<(NativeExecutionOutputV1, Option<ChronologicalAuditV1>), String> {
         self.ensure_no_bar_transaction()?;
         self.ensure_execution_work_run_ready()?;
         requirements.validate()?;
@@ -4078,6 +4128,8 @@ impl FullSession {
             .then(|| AuditRetentionV1::new(requirements.detail_row_limit.unwrap_or(0)));
         let mut step_buffers = StepBuffers::default();
         let mut typed_scratch = TypedCommandScratch::with_capacity(8);
+        let mut chronology = (chronological.is_some() && requirements.retain_detail)
+            .then(|| ChronologicalAuditV1::new(requirements.detail_row_limit.unwrap_or(0)));
 
         self.terminal_capture = requirements
             .retain_detail
@@ -4095,17 +4147,29 @@ impl FullSession {
                 capture.current_slot = None;
             }
             tape_offset += tape.commands_at(bar).len();
-            let step = self.step_typed_output_with_work(
-                bar,
-                commands,
-                if requirements.retain_detail {
-                    OUTPUT_FILLS | OUTPUT_EVENTS
-                } else {
-                    0
-                },
-                &mut step_buffers,
-                &mut typed_scratch,
-            );
+            let output_mask = if requirements.retain_detail {
+                OUTPUT_FILLS | OUTPUT_EVENTS
+            } else {
+                0
+            };
+            let step = if let Some(tape) = chronological {
+                self.step_chronological_typed_output_with_work(
+                    bar,
+                    commands,
+                    tape.expiry_ns_at(bar),
+                    output_mask,
+                    &mut step_buffers,
+                    &mut typed_scratch,
+                )
+            } else {
+                self.step_typed_output_with_work(
+                    bar,
+                    commands,
+                    output_mask,
+                    &mut step_buffers,
+                    &mut typed_scratch,
+                )
+            };
             let step = match step {
                 Ok(step) => step,
                 Err(error) => {
@@ -4137,6 +4201,9 @@ impl FullSession {
                 (fills.as_mut(), events.as_mut(), detail_retention.as_mut())
             {
                 append_step_details_v1(fills, events, retention, &step_buffers, bar);
+            }
+            if let Some(chronology) = chronology.as_mut() {
+                chronology.append(self, bar);
             }
             score.max_initial_margin = score.max_initial_margin.max(step.initial_margin);
             score.max_maintenance_margin =
@@ -4185,7 +4252,7 @@ impl FullSession {
         self.runtime
             .ensure_ready()
             .map_err(|error| error.to_string())?;
-        match requirements.profile {
+        let output: Result<NativeExecutionOutputV1, String> = match requirements.profile {
             StaticOutputProfile::Score => Ok(NativeExecutionOutputV1::Score(score)),
             StaticOutputProfile::Compact => Ok(NativeExecutionOutputV1::Compact(Box::new(
                 NativeCompactOutputV1 {
@@ -4206,7 +4273,8 @@ impl FullSession {
                     terminal_state,
                 },
             ))),
-        }
+        };
+        Ok((output?, chronology))
     }
 
     /// Execute a typed workload whose command slice is resolved causally by

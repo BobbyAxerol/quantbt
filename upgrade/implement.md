@@ -50179,6 +50179,40 @@ uses lightweight order protocol;expiry counter follows actual terminalfacts.
 Existing exact native wheel reused,no producer/optimizer/CI/release/speedclaim.
 Typedruntime/IR/Numba/wholeWFO/native scopedcancel/publicMTP/P2/P3/16.7/16.8OPEN.
 
+**P0 typed exact-expiry request continuation / 2026-11-19 UTC:**
+[Admission](../docs/upgrades/q121-16/EVENT_CHRONOLOGY_TYPED_ADMISSION.md),
+baseline `2a55d9d`. Extend immutable V2 preparation with a typed chronological
+tape/request; optional exact UTC i64 expiry remains distinct from V5 bar units,
+including Some(-1) versus None. Reuse FullSession lifecycle and the canonical
+static output/metric collector; bounded chronological sidecars disclose any
+omissions. Legacy V1/V5/default identities stay frozen. Domain/engine/execution
+source, format, architecture and exact offline full-library rosters precede
+any claim; units execute tiny synthetic financial transitions, not Python-public
+or installed/native/whole-WFO qualification. Two-hour lane,1,800 commandseconds,
+oneworker/thread,RSS512MiBsource/2GiBcompile,scratch3GiB/retained96MiB+
+8publication,reserve5GiBpluswhole3,176MiBforecast. Exact inactive scratch only,
+host ownership/two protected hash passes,all FAILs/preimages/binaries retained.
+Zero FFI/wheelproducer/optimizer/network/CI/release. Current-artifact,FFI,
+Python cache/IR/WFO and fullP0/P1--3/16.7/16.8 remain required,not waived.
+Cold-only verifier successor under owner auto-approved recommendations:
+all three library binaries returned PASS, but libtest's ` - should panic`
+display suffix was not normalized against the collected function roster.
+Retain the verifier FAIL and all costs; source/binaries/logs unchanged. Fix only
+that exact display parser with positive/negative cold controls, seal successor
+and re-read existing outputs; zero unit/account/compiler replay. Same lane
+deadline/resource/output/cumulative1,800seconds remain,not reset.
+Current [report](../docs/upgrades/q121-16/EVENT_CHRONOLOGY_TYPED_REPORT.md)/
+[index](../docs/upgrades/q121-16/event_chronology_typed_result.json):61domain+
+655engine+118execution=834unfiltered current nodesPASS;43new named tests and
+791existing regressions,noneignored orrerun. Fourcoldparsercontrols/savedlogs
+recover verifier display-suffixFAIL,which remainsretained;financialsource/
+exactbinaries unchanged,no accountretry. Shared FullSession/static collector/
+online metrics carry exactoptionalUTC and bounded chronology sidecar;invalid
+units/clocks/owner/snapshot requests reject before mutation. Original opening
+998.48/gap618.632/618.328,trueMM,funding/expiry/parent/prefix/reset/profile
+controlsPASS. No FFI/publicnative/currentartifact/wholeWFO qualification or
+performance/default promotion;fullP0/P1--3/16.7/16.8OPEN,noCI/release.
+
 **Owner-requested P0--P3 verification and proposed correction / 2026-11-18 UTC:**
 Status `REVIEW_COMPLETE / EIGHT_V3_COUNTEREXAMPLES / IMPLEMENTATION_APPROVED_P0_FIRST`.
 [Review report](../docs/upgrades/q121-16/EXECUTION_P0_P3_REVIEW_REPORT.md),

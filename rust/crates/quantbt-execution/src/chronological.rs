@@ -2,8 +2,9 @@
 //!
 //! Legacy template/request V1 layouts and fingerprints remain unchanged. This
 //! template is not a V1 request with code 4, nor does it execute a V5 expiry bar
-//! as though it were an exact UTC timestamp. Typed request/FFI transport is a
-//! separate boundary; this module only prepares and creates the shared owner.
+//! as though it were an exact UTC timestamp. Typed requests live in the sibling
+//! `chronological_request` module; FFI transport is a separate boundary. This
+//! module only prepares and creates the shared owner.
 
 use std::sync::Arc;
 

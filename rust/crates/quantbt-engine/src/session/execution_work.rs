@@ -125,4 +125,28 @@ impl FullSession {
         self.execution_work_step_active = false;
         result
     }
+
+    #[allow(clippy::too_many_arguments)]
+    pub(super) fn step_chronological_typed_output_with_work(
+        &mut self,
+        bar: usize,
+        commands: &[OrderCommandV5],
+        expiry_ns: &[Option<i64>],
+        output_mask: u8,
+        buffers: &mut StepBuffers,
+        scratch: &mut TypedCommandScratch,
+    ) -> Result<FullStepResult, String> {
+        self.execution_work_step_active = self.execution_work.is_some();
+        let result = self.step_chronological_typed_with_buffers(
+            bar,
+            commands,
+            expiry_ns,
+            output_mask,
+            false,
+            buffers,
+            scratch,
+        );
+        self.execution_work_step_active = false;
+        result
+    }
 }
