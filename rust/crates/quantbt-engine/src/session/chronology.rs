@@ -12,29 +12,234 @@ pub enum ModeledPathV1 {
     OLHC,
 }
 
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Eq)]
 pub struct ChronologicalOHLCV1 {
     opening_ns: Arc<[i64]>,
+    view_start: usize,
+    view_end: usize,
     path: ModeledPathV1,
+}
+
+impl std::fmt::Debug for ChronologicalOHLCV1 {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        formatter
+            .debug_struct("ChronologicalOHLCV1")
+            .field("opening_ns", &self.opening_ns())
+            .field("path", &self.path)
+            .finish()
+    }
+}
+
+impl PartialEq for ChronologicalOHLCV1 {
+    fn eq(&self, other: &Self) -> bool {
+        self.opening_ns() == other.opening_ns() && self.path == other.path
+    }
 }
 
 impl ChronologicalOHLCV1 {
     #[must_use]
     pub fn new(opening_ns: Vec<i64>, path: ModeledPathV1) -> Self {
+        let view_end = opening_ns.len();
         Self {
             opening_ns: opening_ns.into(),
+            view_start: 0,
+            view_end,
             path,
         }
     }
 
     #[must_use]
     pub fn opening_ns(&self) -> &[i64] {
-        &self.opening_ns
+        &self.opening_ns[self.view_start..self.view_end]
     }
 
     #[must_use]
     pub const fn path(&self) -> ModeledPathV1 {
         self.path
+    }
+
+    /// Retain a nonempty local clock window without copying its source.
+    pub fn window(&self, start: usize, end: usize) -> Result<Self, String> {
+        if start >= end || end > self.view_end - self.view_start {
+            return Err("chronology clock window is outside source view".to_owned());
+        }
+        Ok(Self {
+            opening_ns: Arc::clone(&self.opening_ns),
+            view_start: self.view_start + start,
+            view_end: self.view_start + end,
+            path: self.path,
+        })
+    }
+}
+
+/// Validate a local chronology profile against an exact immutable market range.
+/// No session or account state is created or advanced.
+pub fn validate_chronological_preparation_v1(
+    market: &FullMarketData,
+    market_start: usize,
+    market_end: usize,
+    profile: &ChronologicalOHLCV1,
+    minimum_notionals: &[f64],
+    slippage: f64,
+) -> Result<(), String> {
+    if market_start >= market_end || market_end > market.n_bars {
+        return Err("chronology market range is outside source tape".to_owned());
+    }
+    if market.n_symbols == 0 {
+        return Err("full market tape must contain bars and symbols".to_owned());
+    }
+    let width = market
+        .n_bars
+        .checked_mul(market.n_symbols)
+        .ok_or_else(|| "market dimensions overflow".to_owned())?;
+    if market.timestamps_ns.len() != market.n_bars
+        || market.opens.len() != width
+        || market.highs.len() != width
+        || market.lows.len() != width
+        || market.closes.len() != width
+        || market.volumes.len() != width
+        || market.funding.len() != width
+        || market.funding_mask.len() != market.n_bars
+    {
+        return Err("full market arrays have inconsistent shapes".to_owned());
+    }
+    ExecutionModelPlanV1::legacy(slippage)?;
+    if slippage >= 1.0 {
+        return Err(
+            "chronology requires a pristine session and the declared full-quantity cost model"
+                .to_owned(),
+        );
+    }
+    let openings = profile.opening_ns();
+    if openings.len() != market_end - market_start
+        || minimum_notionals.len() != market.n_symbols
+        || minimum_notionals
+            .iter()
+            .any(|value| !value.is_finite() || *value < 0.0)
+    {
+        return Err(
+            "chronology requires aligned opening clocks and finite minimum notionals".to_owned(),
+        );
+    }
+    let closings = &market.timestamps_ns[market_start..market_end];
+    for (bar, &opening) in openings.iter().enumerate() {
+        if opening == i64::MIN
+            || opening >= closings[bar]
+            || (bar > 0 && opening < closings[bar - 1])
+        {
+            return Err("chronology opening/closing intervals overlap or are invalid".to_owned());
+        }
+        let row_start = (market_start + bar) * market.n_symbols;
+        for symbol in 0..market.n_symbols {
+            let index = row_start + symbol;
+            let (open, high, low, close) = (
+                market.opens[index],
+                market.highs[index],
+                market.lows[index],
+                market.closes[index],
+            );
+            if [open, high, low, close]
+                .iter()
+                .any(|value| !value.is_finite() || *value <= 0.0)
+                || high < open.max(close)
+                || low > open.min(close)
+                || low > high
+                || !market.funding[index].is_finite()
+            {
+                return Err(
+                    "chronology requires finite positive OHLC envelopes and funding".to_owned(),
+                );
+            }
+        }
+    }
+    Ok(())
+}
+
+/// Shared validated inputs, with no mutable financial or execution state.
+#[derive(Clone)]
+pub struct ChronologicalPreparationV1 {
+    market: Arc<FullMarketData>,
+    market_start: usize,
+    market_end: usize,
+    profile: Arc<ChronologicalOHLCV1>,
+    minimum_notionals: Arc<[f64]>,
+    slippage: f64,
+    initial_prices: Arc<[f64]>,
+}
+
+impl ChronologicalPreparationV1 {
+    pub fn new(
+        market: Arc<FullMarketData>,
+        market_start: usize,
+        market_end: usize,
+        profile: ChronologicalOHLCV1,
+        minimum_notionals: Vec<f64>,
+        slippage: f64,
+    ) -> Result<Self, String> {
+        validate_chronological_preparation_v1(
+            &market,
+            market_start,
+            market_end,
+            &profile,
+            &minimum_notionals,
+            slippage,
+        )?;
+        let row_start = market_start * market.n_symbols;
+        let initial_prices = Arc::from(&market.closes[row_start..row_start + market.n_symbols]);
+        Ok(Self {
+            market,
+            market_start,
+            market_end,
+            profile: Arc::new(profile),
+            minimum_notionals: minimum_notionals.into(),
+            slippage,
+            initial_prices,
+        })
+    }
+
+    #[must_use]
+    pub fn market(&self) -> &Arc<FullMarketData> {
+        &self.market
+    }
+
+    #[must_use]
+    pub const fn market_range(&self) -> (usize, usize) {
+        (self.market_start, self.market_end)
+    }
+
+    #[must_use]
+    pub fn profile(&self) -> &ChronologicalOHLCV1 {
+        &self.profile
+    }
+
+    #[must_use]
+    pub fn minimum_notionals(&self) -> &[f64] {
+        &self.minimum_notionals
+    }
+
+    #[must_use]
+    pub const fn slippage(&self) -> f64 {
+        self.slippage
+    }
+
+    /// Derive a local subview of already validated immutable inputs.
+    pub fn window(&self, start: usize, end: usize) -> Result<Self, String> {
+        if start >= end || end > self.market_end - self.market_start {
+            return Err("chronology market window is outside prepared view".to_owned());
+        }
+        let market_start = self.market_start + start;
+        let row_start = market_start * self.market.n_symbols;
+        Ok(Self {
+            market: Arc::clone(&self.market),
+            market_start,
+            market_end: self.market_start + end,
+            profile: Arc::new(self.profile.window(start, end)?),
+            minimum_notionals: Arc::clone(&self.minimum_notionals),
+            slippage: self.slippage,
+            initial_prices: Arc::from(
+                &self.market.closes[row_start..row_start + self.market.n_symbols],
+            ),
+        })
     }
 }
 
@@ -190,6 +395,19 @@ impl FullSession {
         profile: ChronologicalOHLCV1,
         minimum_notionals: Vec<f64>,
     ) -> Result<(), String> {
+        self.ensure_chronological_configuration_pristine()?;
+        let preparation = ChronologicalPreparationV1::new(
+            Arc::clone(&self.market),
+            self.market_start,
+            self.market_end,
+            profile,
+            minimum_notionals,
+            self.slippage,
+        )?;
+        self.set_prepared_chronological_ohlc(&preparation)
+    }
+
+    fn ensure_chronological_configuration_pristine(&mut self) -> Result<(), String> {
         self.runtime
             .ensure_ready()
             .map_err(|error| error.to_string())?;
@@ -208,67 +426,40 @@ impl FullSession {
                     .to_owned(),
             );
         }
-        if profile.opening_ns.len() != self.n_bars()
-            || minimum_notionals.len() != self.market.n_symbols
-            || minimum_notionals
-                .iter()
-                .any(|value| !value.is_finite() || *value < 0.0)
+        Ok(())
+    }
+
+    /// Install validated shared inputs without rescanning the market tape.
+    pub fn set_prepared_chronological_ohlc(
+        &mut self,
+        preparation: &ChronologicalPreparationV1,
+    ) -> Result<(), String> {
+        self.ensure_chronological_configuration_pristine()?;
+        if !Arc::ptr_eq(&self.market, &preparation.market)
+            || (self.market_start, self.market_end) != preparation.market_range()
+            || self.slippage.to_bits() != preparation.slippage.to_bits()
         {
             return Err(
-                "chronology requires aligned opening clocks and finite minimum notionals"
+                "prepared chronology requires the same market owner, range, and slippage"
                     .to_owned(),
             );
         }
-        for bar in 0..self.n_bars() {
-            let opening = profile.opening_ns[bar];
-            let closing = self.timestamp_ns(bar);
-            if opening == i64::MIN
-                || opening >= closing
-                || (bar > 0 && opening < self.timestamp_ns(bar - 1))
-            {
-                return Err(
-                    "chronology opening/closing intervals overlap or are invalid".to_owned(),
-                );
-            }
-            for symbol in 0..self.market.n_symbols {
-                let (open, high, low, close) = (
-                    self.open(bar, symbol),
-                    self.high(bar, symbol),
-                    self.low(bar, symbol),
-                    self.close(bar, symbol),
-                );
-                if [open, high, low, close]
-                    .iter()
-                    .any(|value| !value.is_finite() || *value <= 0.0)
-                    || high < open.max(close)
-                    || low > open.min(close)
-                    || low > high
-                    || !self.funding(bar, symbol).is_finite()
-                {
-                    return Err(
-                        "chronology requires finite positive OHLC envelopes and funding".to_owned(),
-                    );
-                }
-            }
-        }
-        let prices: Vec<_> = (0..self.market.n_symbols)
-            .map(|symbol| self.close(0, symbol))
-            .collect();
+        let prices = preparation.initial_prices.to_vec();
         let point = ChronologyPointV1 {
             phase: ChronologyPhaseV1::Open,
             segment: -1,
             fraction: 0.0,
-            opening_ns: profile.opening_ns[0],
+            opening_ns: preparation.profile.opening_ns()[0],
             closing_ns: self.timestamp_ns(0),
         };
         self.chronology = Some(ChronologyStateV1 {
             identity: ChronologyIdentityV1 {
-                profile: Arc::new(profile),
-                minimum_notionals: minimum_notionals.into(),
+                profile: Arc::clone(&preparation.profile),
+                minimum_notionals: Arc::clone(&preparation.minimum_notionals),
                 capture_commands: false,
                 retain_order_journal: false,
             },
-            initial_prices: prices.clone().into(),
+            initial_prices: Arc::clone(&preparation.initial_prices),
             initial_point: point,
             prices,
             point,
@@ -556,7 +747,7 @@ impl FullSession {
             .identity
             .profile;
         let closing = &self.market.timestamps_ns[self.market_start..self.market_end];
-        if profile.opening_ns.binary_search(&expiry).is_err()
+        if profile.opening_ns().binary_search(&expiry).is_err()
             && closing.binary_search(&expiry).is_err()
         {
             return Err(
@@ -1033,7 +1224,7 @@ impl FullSession {
             phase: ChronologyPhaseV1::Open,
             segment: -1,
             fraction: 0.0,
-            opening_ns: state.identity.profile.opening_ns[bar],
+            opening_ns: state.identity.profile.opening_ns()[bar],
             closing_ns: self.market.timestamps_ns[self.market_start + bar],
         };
         let mut counters = StepCounters::default();

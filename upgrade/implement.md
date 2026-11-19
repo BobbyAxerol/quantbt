@@ -50115,6 +50115,36 @@ Original cold-join and successor receipt-name failures retained;identity-based
 cold recovery reuses all packets/no account rerun,all costs remain in grant.
 
 <a id="q121-16-7-execution-p0-p3"></a>
+**P0 versioned preparation foundation / 2026-11-19 UTC:**
+[Admission](../docs/upgrades/q121-16/EVENT_CHRONOLOGY_TEMPLATE_ADMISSION.md),
+baseline `57bc165`. Add immutable NativeChronologicalTemplateV2,not a V1/code4
+bypass;reuse canonical market/instruments/account and existing FullSession.
+Shared pure market/profile validation creates no account; opening-clock views
+share immutable storage,visible equality and exact local/nested offsets.
+Validated preparation is shared with fresh sessions,not revalidated with a full
+OHLC scan per candidate;exact source/range/slippage and pristine guards remain.
+Full identity covers every opening/closing timestamp and permitted market view;
+stable policy identity excludes window data but retains execution economics.
+V1 layouts/fingerprints/defaults stay frozen. Source and full offline engine/
+execution library units before any future FFI/wheel;no Python financial accounts,
+optimizer,network,CI/release. Exact typed expiry/request/IR/WFO and public
+capability remain required,not claimed by a library preparation constructor.
+Two-hour lane,600source+1,800compile/unit commandseconds,oneworker/thread,
+RSS512MiBsource/2GiBcompile,scratch3GiB/retained96MiB+8publication,
+reserve5GiBpluswhole3,176MiBforecast. Retain exactbinaries/rosters/FAILs/source
+preimages;host custody and only registered inactive scratch cleanup before exit.
+Current [report](../docs/upgrades/q121-16/EVENT_CHRONOLOGY_TEMPLATE_REPORT.md)/
+[index](../docs/upgrades/q121-16/event_chronology_template_result.json):637engine+
+106execution units PASS,36new named tests,none ignored/filtered;format/
+architecture/exactbinaries/fullrostersPASS. V2immutable preparation and same
+FullSession implement window/source/pristine controls;policy identity separate
+from full calendar/data identity. No full OHLC rescan on prepared installation,
+but not measured speedproof. Original open/gap/MM/funding/expiry/parent/reset
+financial controlsPASS. Mutable-receiver compileFAILretained;no tests ran in
+that failure,no unit/account retry. Zero externalPythonfinance/wheelproducer/
+optimizer;librarytests do execute synthetic transitions. Exacttypedexpiry/
+request/FFI/cache/IR/WFO/currentnativeartifact and fullP0/P1--3/16.7/16.8OPEN.
+
 **P0 prepared static scalar continuation / 2026-11-19 UTC:**
 [Admission](../docs/upgrades/q121-16/EVENT_CHRONOLOGY_SCALAR_ADMISSION.md),
 baseline `98a9155`. Connect compiled static command scoring to the existing

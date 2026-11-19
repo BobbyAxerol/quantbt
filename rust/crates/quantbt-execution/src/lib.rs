@@ -32,6 +32,7 @@ use quantbt_package::{
 use quantbt_portfolio::{PortfolioMarginAllocationPolicy, PortfolioTargetTape};
 use quantbt_strategy_ir::{PARAMETER_WIDTH, StrategyProgram};
 
+pub mod chronological;
 pub mod intrabar;
 pub mod package;
 pub mod target;

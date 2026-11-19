@@ -21,6 +21,19 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**P0 versioned preparation foundation,19November2026UTC:**
+[report](EVENT_CHRONOLOGY_TEMPLATE_REPORT.md),[index](event_chronology_template_result.json).
+637engine+106execution library nodes PASS,including36new named controls;
+format/architecture/exactbinaries/fullrostersPASS. ImmutableV2template shares
+validated engine preparation and clock/minima views;fresh FullSession checks
+source/range/slippage/pristine state without full tape revalidation. Stable
+policy versus exact window identities,local/nested clocks,future-outside-view,
+independent account/reset and original financial controlsPASS. Firstcompile
+mutable-receiverFAILkept,no unit/test/account retry.0Python/native publicaccounts,
+wheelproducer/optimizer;Rusttests do execute synthetic financial transitions.
+Typed exact-expiry request/FFI/cache/IR/WFO/current artifact and fullP0/P1--3/
+16.7/16.8remainOPEN;not a native/public or performance certificate,noCI/release.
+
 **P0 prepared static scalar,19November2026UTC:**
 [report](EVENT_CHRONOLOGY_SCALAR_REPORT.md),[index](event_chronology_scalar_result.json).
 300current source/cold nodes and architecturePASS.98requests/96accounts:

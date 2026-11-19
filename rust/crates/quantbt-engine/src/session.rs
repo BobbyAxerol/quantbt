@@ -14,6 +14,8 @@ pub mod causal_clock;
 mod checkpoint;
 pub mod chronology;
 #[cfg(test)]
+mod chronology_preparation_tests;
+#[cfg(test)]
 mod chronology_tests;
 mod execution_work;
 mod interactive_work;
@@ -27,6 +29,10 @@ mod q121_order_semantics_tests;
 pub mod runtime;
 mod scheduler;
 pub use checkpoint::{CallerStateV1, SessionCheckpointV1};
+pub use chronology::{
+    ChronologicalOHLCV1, ChronologicalPreparationV1, ModeledPathV1,
+    validate_chronological_preparation_v1,
+};
 pub use runtime::{CancellationHandleV1, RuntimeErrorCodeV1, RuntimeFailureV1, RuntimeStatusV1};
 
 use crate::execution_model::{
