@@ -50180,6 +50180,36 @@ Existing exact native wheel reused,no producer/optimizer/CI/release/speedclaim.
 Typedruntime/IR/Numba/wholeWFO/native scopedcancel/publicMTP/P2/P3/16.7/16.8OPEN.
 
 **P0 shared Python preparation/consumer continuation / 2026-11-19 UTC:**
+Shared key integrity follow-up under the same approved P0priority:
+[admission](../docs/upgrades/q121-16/PREPARATION_KEY_INTEGRITY_ADMISSION.md),
+baseline `bb815eb`. Retain the existing unframed scalar collision with a cold
+reproducer,then version/frame all private preparation digest parts and expose
+keyformat in diagnostics. No native/financial/default identity redefinition;
+historical Python keys remain historical,rebuild preparation for current source.
+Pure collision/cache/affected-consumer regression andarchitecture gates precede
+exact priorwheel reuse,20request identity reconstructions without execution and
+at most two new flat legacy accounts(capital1.0/1.02). No optimizer/build or prior
+account rerun.90min/1,200commandseconds,oneworker/thread,RSS512MiBsource/2GiBnative,
+scratch256MiB/retained64MiB+8publication,reserve5GiBpluswhole328MiBforecast;
+all source/preimages/FAILs/costs/wholeoutputs retained,host two-hash custody and
+only registeredinactive scratchcleanup. Public/WFO/fullP0/P1--3/16.7/16.8OPEN.
+Initial cold reproducer stopped before native/account work:its fake template
+constructor omitted the real keyword-only `event_contract_code`. Keep FAIL and
+cost,correct that fake signature and seal one cold successor on unchanged old
+production source before the key correction;no financial retry or budget reset.
+Current [report](../docs/upgrades/q121-16/PREPARATION_KEY_INTEGRITY_REPORT.md)/
+[index](../docs/upgrades/q121-16/preparation_key_integrity_result.json):oldcache
+counterexample retained,versioned typed/length-framed shared digest across14
+callsites,636currentpure nodes/architecturePASS. Exactpriornativewheel reused;
+20request/template/policy nativeidentities unchanged without account execution;
+two flat nativeaccount controls preserve actualcapital1.00/1.02,zero fills/costs.
+Firstfake constructorFAILkept,nofinancialretry/build/optimizer. Python market
+and aggregate scenario-batch signaturesdochange;keyformat/sourceversion needed
+for comparisons,no historicalreceipt ornativefingerprint rewritten. Thiscloses
+the unframedsharedkeyfinding,notwholepublic/WFO/fullP0/P1--3/16.7/16.8. Custody/
+hostscratchcleanup indexed;plancontent reconstruction frombb815eb+ownerhunk is
+explicit,notoriginal filesystemstat. NoCI/release orspeedclaim.
+
 [Admission](../docs/upgrades/q121-16/EVENT_CHRONOLOGY_PREPARED_ADMISSION.md),
 baseline `3df5973`. Extend existing bounded preparation tiers with versioned
 chronological templates/windows/requests; exact units, full identity/schema/

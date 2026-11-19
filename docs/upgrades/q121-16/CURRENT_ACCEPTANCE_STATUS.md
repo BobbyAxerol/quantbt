@@ -21,6 +21,18 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Shared preparation key integrity,19November2026UTC:**
+[report](PREPARATION_KEY_INTEGRITY_REPORT.md),[index](preparation_key_integrity_result.json).
+Old-source cold reproducer confirmed a wrong cached account template. Shared
+versioned typed/length-framed keys now cover all14callers;636currentpure nodes/
+architecturePASS. Exactpriorwheel reused;20native request/template/policy
+identities reconstructed unchanged without account replay. Two newflat native
+accounts preserve respective capital1.00/1.02 and zero fills/costs. Initialfake
+signatureFAILretained;no financialretry/build/optimizer. Python market and
+scenario-batch aggregate signatures dochange;keyformat/source version separates
+them from native fingerprints. This closes the preparedreport's unframed-key
+finding only;public/IR/WFO/fullP0/P1--3/16.7/16.8remainOPEN,no speed/CI/release.
+
 **P0 shared preparation/consumer,19November2026UTC:**
 [report](EVENT_CHRONOLOGY_PREPARED_REPORT.md),[index](event_chronology_prepared_result.json).
 642current source/pure nodes and architecturePASS;20previous native packets

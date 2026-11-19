@@ -32,6 +32,7 @@ from .native_intrabar_requests import prepare_intrabar_request
 
 
 _PREPARATION_SCHEMA = "native-execution-preparation-v1"
+_CACHE_KEY_FORMAT = "quantbt-native-preparation-key-v2"
 _MARKET_SCHEMA = "native-prepared-market-v1"
 _TEMPLATE_SCHEMA = "native-execution-template-v1"
 _REQUEST_SCHEMA = "native-execution-request-cache-v1"
@@ -39,19 +40,27 @@ _REQUEST_SCHEMA = "native-execution-request-cache-v1"
 
 
 def _digest(namespace: str, *parts: object) -> str:
-    """Hash exact normalized content; never use Python object identity."""
+    """Hash typed, length-framed normalized content, never adjacent JSON text."""
 
     digest = hashlib.sha256()
-    digest.update(namespace.encode("ascii"))
+    digest.update(_CACHE_KEY_FORMAT.encode("ascii") + b"\0")
+
+    def frame(kind: bytes, payload: bytes) -> None:
+        digest.update(kind)
+        digest.update(len(payload).to_bytes(8, "big"))
+        digest.update(payload)
+
+    frame(b"N", namespace.encode("ascii"))
     for part in parts:
         if isinstance(part, np.ndarray):
             array = np.ascontiguousarray(part)
-            digest.update(str(array.dtype).encode("ascii"))
-            digest.update(str(array.shape).encode("ascii"))
-            digest.update(array.tobytes())
+            if array.dtype.kind not in "biuf":
+                raise ValueError("native preparation keys require real numeric or boolean arrays")
+            frame(b"A", json.dumps([array.dtype.str, array.shape], separators=(",", ":")).encode("ascii"))
+            frame(b"B", array.tobytes())
             continue
-        digest.update(
-            json.dumps(part, sort_keys=True, separators=(",", ":"), default=str).encode("utf-8")
+        frame(b"J",
+            json.dumps(part, sort_keys=True, separators=(",", ":")).encode("utf-8")
         )
     return digest.hexdigest()
 
@@ -934,6 +943,7 @@ class NativeExecutionPreparationCache:
             request = self._request_cache.diagnostics
             return {
                 "schema": _PREPARATION_SCHEMA,
+                "cache_key_format": _CACHE_KEY_FORMAT,
                 "generation": int(self._generation),
                 "cache_hit": int(market["cache_hit"] + template["cache_hit"] + request["cache_hit"]),
                 "cache_miss": int(market["cache_miss"] + template["cache_miss"] + request["cache_miss"]),
