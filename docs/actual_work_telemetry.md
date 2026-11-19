@@ -108,9 +108,11 @@ It counts actual completed scalar-reducer bar visits in a validated absolute
 window, not requested bars or daily-return samples. Early termination retains
 the visited prefix; failures/overflow remain explicit. Shared batch callback
 owners have no candidate bar receipt. `calendar=False` remains the default;
-old wheels reject the opt-in before execution. Source/standalone-domain tests
-are qualified, but the new FFI/exact-wheel/public and process/WFO transport
-qualification is still open. The generic `capture_actual_work` API does not yet
+old wheels reject the opt-in before execution. The
+[native qualification](upgrades/q121-16/SCORING_CALENDAR_NATIVE_REPORT.md) now
+executes the full domain/engine/FFI library rosters and verifies the exact
+`03fbdb24...` wheel surface. Actual public-loop calendar controls and process/WFO
+transport qualification remain open. The generic `capture_actual_work` API does not yet
 enable this calendar option. V1 `scored_bars=None` and all six-counter/whole-study
 limitations below are unchanged. Use only with an appropriately qualified wheel.
 

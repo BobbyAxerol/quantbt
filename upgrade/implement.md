@@ -51997,6 +51997,33 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Scoring-calendar native result /2026-11-19UTC:**
+[report](../docs/upgrades/q121-16/SCORING_CALENDAR_NATIVE_REPORT.md),
+[index](../docs/upgrades/q121-16/scoring_calendar_native_result.json).
+Fullcurrent72domain/697engine/220FFIlibrary runsPASS,including11+9calendar units;
+exactdefaultrelease03fbdb24wheel/RECORD/origin/API0.4/ABI0.5/marker/fourclasssurface
+PASS.31distinct harnessnodes;806source/cold nodes requalified with nineexplicit
+test-sourcepins after historical genericseal omission,notinventedoldhashes.
+Originalpure/pure-02/verifyFAILs/declinedcompilepreflight/allcostskept. Libtest
+expectedpanic suffix joins exactrosternames;native runsnotrepeated. NoRust/
+economics/default change,publicfinancialaccount/optimizer/fit/researchrerun.
+Sourcepreimages/exactwheel/binaries/twohosthashpasses/inactivecleanup required
+byexitindex. Actualcalendarloop/process/WFO/wholeleaf/sixcounter/R04/16.7/16.8/
+P0--P3/finalinstalled/performance/CI/release remainOPEN.
+
+**Scoring-calendar native admission /2026-11-19UTC:**
+[contract](../docs/upgrades/q121-16/SCORING_CALENDAR_NATIVE_ADMISSION.md),
+baseline269031f/fullcompletionauthority. Exact unchanged source reuse and finite
+harness/architecture before actual offline locked full domain/engine/FFIlibrary
+units,thenone defaultreleasewheel/exactstaging/zeroaccount marker/getters/origin
+qualification. Initiallysuspected physicalV1assertion alreadychecksabsentkey;
+noRust/runtime/schemafix needed. Retain compilerexecutables/rosters/logs/allFAILs;
+not Pythonfinancial/public/process/WFO qualification.23:01--00:00UTC,
+1800commandsincluding180publication,oneworker/thread,512MiBsource/2GiBnativeRSS,
+3GiBscratch/128MiBretained,5GiBreserve+wholeforecast. Exactpreimages/twohosthash
+passes/inactivecleanup/commit;no optimizer/oldstudy rerun,network/CI/release.
+R04/16.7/16.8/P0--P3/sixcounter/whole-WFO remainOPEN pendingactual widerproof.
+
 **Native scoring-calendar source result /2026-11-19UTC:**
 [report](../docs/upgrades/q121-16/SCORING_CALENDAR_SOURCE_REPORT.md),
 [index](../docs/upgrades/q121-16/scoring_calendar_source_result.json).

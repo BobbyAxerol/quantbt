@@ -21,6 +21,18 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Reactive scoring-calendar native,19November2026UTC:**
+[report](SCORING_CALENDAR_NATIVE_REPORT.md),[index](scoring_calendar_native_result.json).
+72domain/697engine/220FFI full current library testsPASS,including11+9calendar
+witnesses;one default-release exact03fbdb24wheel/RECORD/origin/API0.4/ABI0.5/
+marker/fourclasssurfacePASS.806source/cold tests requalified with explicit test
+pins after a historical seal gap was found;31distinct accepted harness nodes.
+ThreeFAILs/declinedcompilepreflight/preimages/costs retained;zero publicfinancial
+accounts,optimizerorfit,andno Rust/economics/default change. Actual-loop calendar,
+process/WFO transport/wholeleaf/sixcounter and finalinstalledpair remainOPEN.
+Twohosthashpasses/inactivecleanup/retained exactbinaries required byexitindex;
+no wholeR04/16.7/16.8/P0--P3/performance/CI/releasePASS.
+
 **Reactive scoring calendar,19November2026UTC:**
 [report](SCORING_CALENDAR_SOURCE_REPORT.md),[index](scoring_calendar_source_result.json).
 Default-off actual native reducer bar-entry/completion probe, separate strict
