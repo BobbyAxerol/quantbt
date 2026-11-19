@@ -21,6 +21,17 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Multi-TP WFO policy transport,19November2026UTC:**
+[report](INTRABAR_WFO_POLICY_REPORT.md),[index](intrabar_wfo_policy_result.json).
+Actual constructor gap reproduced,then additive V2plan/explicitRust chronological
+policy through existing window/slice/stitch/adapter;V1/defaults unchanged.
+148distinct pure nodes/architecture,sevenliteral clinical accounts andthree
+publicWFO controls/fullcoldPASS:34newnative accounts,10proposal slots,zero old
+study/account reruns/build. Mode4firstIS unchanged under futureOHLCmutation;
+Mode5onefullsampledict,notindependentOOS. Two publicresults cold-derived from
+stored outputs,not original-return certificates;allfive harnessFAILs/cost kept.
+FullP0--P3/maturemeta/currentperformance/16.7/16.8remainOPEN,noCI/release.
+
 **Compiled chronological intrabar,19November2026UTC:**
 [report](INTRABAR_NUMBA_CHRONOLOGY_REPORT.md),[index](intrabar_numba_chronology_result.json).
 Existing scalar/session Numba owners now support explicit single-TP chronological

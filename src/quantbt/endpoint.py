@@ -5986,6 +5986,7 @@ def _intrabar_intent_from_endpoint_input(
     signal_col: Optional[str],
     intent_cols: Dict[str, str],
     level_mode: IntrabarLevelMode,
+    multi_tp=None,
 ) -> IntrabarIntentTape:
     signed_signal = None
     if signal is not None:
@@ -6021,6 +6022,7 @@ def _intrabar_intent_from_endpoint_input(
         exit_long=_optional_intent_col(frame, index, intent_cols, "exit_long", dtype=bool),
         exit_short=_optional_intent_col(frame, index, intent_cols, "exit_short", dtype=bool),
         level_mode=level_mode,
+        multi_tp=multi_tp,
     )
 
 

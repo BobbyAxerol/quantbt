@@ -9,6 +9,9 @@ import numpy as np
 import pandas as pd
 
 from .core.intrabar_session import IntrabarSessionTape
+from .contracts.intrabar_multi_tp import IntrabarMultiTpPlanV1
+from .core.wfo_intrabar_plan import (MULTI_TP_WINDOW_SCHEMA, SCALAR_WINDOW_SCHEMA,
+    validate_window_plan, slice_window_plan, stitch_window_plans)
 from .core.orders import OrderCommand
 
 if TYPE_CHECKING:
@@ -26,6 +29,10 @@ def validate_execution_route(config, wf):
     allowed = {"orders", "native_event_strategy"} if financial and wf.target_mode == "event_driven" else expected[wf.target_mode]
     if endpoint is None or endpoint.mode not in allowed:
         raise ValueError("execution endpoint and WFO route are incompatible")
+    from .core.wfo_intrabar_policy import validate_multi_tp_endpoint
+    marker = validate_multi_tp_endpoint(endpoint)
+    if marker is not None and wf.target_mode != "intrabar":
+        raise ValueError("WFO multi-TP policy requires target_mode='intrabar'")
     if endpoint.metadata.get("financial_contract") == "native_currency_v1":
         from .core.financial_wfo import FinancialWfoProviderV1
         if wf.target_mode != "event_driven" or type(config.wfo_financial_provider) is not FinancialWfoProviderV1:
@@ -67,15 +74,18 @@ class WfoExecutionWindow:
     strategy_factory: Callable | None = field(default=None, repr=False)
     parts: tuple = field(default=(), repr=False)
     schema: str = "wfo-execution-window-v1"
+    multi_tp: IntrabarMultiTpPlanV1 | None = None
 
     def __post_init__(self):
         idx = self.index
-        if (self.schema != "wfo-execution-window-v1" or self.route not in EXECUTION_ROUTES
+        if (self.schema not in {SCALAR_WINDOW_SCHEMA, MULTI_TP_WINDOW_SCHEMA} or self.route not in EXECUTION_ROUTES
                 or not isinstance(idx, pd.DatetimeIndex) or len(idx) == 0
                 or idx.tz is None or not idx.is_unique or not idx.is_monotonic_increasing):
             raise ValueError("execution window requires an exact aware calendar and registered schema/route")
         object.__setattr__(self, "commands", tuple(self.commands))
         object.__setattr__(self, "parts", tuple(self.parts))
+        validate_window_plan(route=self.route, index=idx, intent=self.intent,
+            plan=self.multi_tp, schema=self.schema)
         if self.route == "intrabar":
             if (not isinstance(self.intent, pd.DataFrame) or not self.intent.index.equals(idx)
                     or "entry_signal" not in self.intent):
@@ -108,7 +118,8 @@ class WfoExecutionWindow:
             force_flat_at_open=self.session.force_flat_at_open[rows])
         return replace(self, index=index,
             intent=None if self.intent is None else self.intent.loc[index].copy(),
-            session=session, commands=tuple(c for c in self.commands if pd.Timestamp(c.timestamp) in index))
+            session=session, commands=tuple(c for c in self.commands if pd.Timestamp(c.timestamp) in index),
+            multi_tp=slice_window_plan(self.multi_tp, rows))
 
 
 def _assembly_index(index):
@@ -237,10 +248,12 @@ def stitch_execution_windows(outputs, index):
     if route != "intrabar":
         return WfoExecutionWindow(route, index,
             commands=tuple(c for p in parts for c in p.commands), parts=parts)
+    multi_tp = stitch_window_plans(parts, index)
     columns = parts[0].intent.columns
     if any(not p.intent.columns.equals(columns) for p in parts):
         raise ValueError("intrabar intent schema cannot change across folds")
-    intent = pd.DataFrame({c: pd.Series(False if parts[0].intent[c].dtype == bool else 0.,
+    intent = pd.DataFrame({c: pd.Series(np.nan if multi_tp is not None and c == "take_profit_value"
+        else False if parts[0].intent[c].dtype == bool else 0.,
         index=index, dtype=parts[0].intent[c].dtype) for c in columns})
     for p in parts:
         intent.loc[p.index] = p.intent
@@ -256,7 +269,8 @@ def stitch_execution_windows(outputs, index):
             allowed[rows], flat[rows] = p.session.entry_allowed_at_open, p.session.force_flat_at_open
         session = IntrabarSessionTape(session_id=ids,
             entry_allowed_at_open=allowed, force_flat_at_open=flat)
-    return WfoExecutionWindow(route, index, intent=intent, session=session, parts=parts)
+    return WfoExecutionWindow(route, index, intent=intent, session=session, parts=parts,
+        schema=MULTI_TP_WINDOW_SCHEMA if multi_tp is not None else SCALAR_WINDOW_SCHEMA, multi_tp=multi_tp)
 
 
 def _callback_timestamp_ns(timestamp):
@@ -372,6 +386,9 @@ def execute_window(config, data, output, *, symbols=None):
         raise ValueError("execution endpoint and WFO route are incompatible")
     if config.metadata.get("financial_contract") == "native_currency_v1":
         raise TypeError("native-currency WFO cannot execute an ordinary bar/callback window")
+    if output.route == "intrabar":
+        from .core.wfo_intrabar_policy import validate_multi_tp_payload
+        validate_multi_tp_payload(config, output)
     endpoint = QuantBTEndpoint(config)
     frame = ({s: f.loc[output.index] for s, f in data.items()}
              if isinstance(data, dict) else data.loc[output.index])
@@ -384,8 +401,13 @@ def execute_window(config, data, output, *, symbols=None):
         frame = frame.copy()
         for c in output.intent:
             frame[c] = output.intent[c]
-        result = endpoint.backtest(data=frame, signal_col="entry_signal", symbols=symbols,
-            session_tape=output.session, intent_cols={c: c for c in output.intent if c != "entry_signal"})
+        if output.multi_tp is None:
+            result = endpoint.backtest(data=frame, signal_col="entry_signal", symbols=symbols,
+                session_tape=output.session, intent_cols={c: c for c in output.intent if c != "entry_signal"})
+        else:
+            from .core.wfo_intrabar_policy import multi_tp_intent
+            intent = multi_tp_intent(endpoint.config, frame, output)
+            result = endpoint.backtest(data=frame, intent=intent, symbols=symbols, session_tape=output.session)
         from .core.constraints import build_quantity_constraints
         result.metadata["quantity_constraints"] = build_quantity_constraints(
             result.symbols, instruments=config.instruments, qty_step=config.qty_step,
@@ -418,4 +440,6 @@ def execute_window(config, data, output, *, symbols=None):
         command_timestamp_semantics="effective_bar" if output.route in {"order_commands", "delivery_arbitrage"} else "signal_bar_close",
         execution_contract_id=result.metadata.get("execution_contract_id", intrabar.get("engine_id")),
         financial_replays=0)
+    if output.multi_tp is not None:
+        result.metadata["wfo_execution_window"]["multi_tp_policy"] = "intrabar_multi_tp_v1"
     return result

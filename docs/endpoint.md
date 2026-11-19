@@ -2931,6 +2931,11 @@ routes: `intrabar`, `event_driven`, `order_commands`, `delivery_arbitrage`.
 Pass `execution_endpoint=financial_endpoint` to the existing constructor;
 the strategy returns `WfoExecutionWindow`, not an effective signal proxy.
 Read [stable calls and fold-account semantics](meta_selection/EXECUTION_WFO.md).
+The local Q121 candidate also accepts explicitly versioned multi-TP windows
+on the Rust chronological intrabar route; see
+[policy, plan schema and runnable example](meta_selection/EXECUTION_WFO.md#opt-in-multi-tp-windows).
+This does not enable multi-TP on Python/Numba or certify mature meta models
+for the new execution policy.
 Meta admission for these execution routes remains Mode 4/per-fold-causal, with synthetic software evidence
 separate from economic promotion. Delivery uses explicit pre-expiry flatten/roll,
 not cash settlement. Existing standalone endpoints/defaults are unchanged.

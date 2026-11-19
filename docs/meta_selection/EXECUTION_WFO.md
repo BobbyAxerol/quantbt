@@ -87,6 +87,33 @@ keeps its existing update semantics. For safety review use the
 [independent carry/session tests](../../tests/meta_selection/test_e06_intrabar_fold_contract.py).
 Do not place duplicate account/fee/backend settings on the WFO wrapper.
 
+### Opt-In Multi-TP Windows
+
+The local Q121 candidate additionally transports `IntrabarMultiTpPlanV1` through
+the same `WfoExecutionWindow`. This requires the explicit Rust intrabar endpoint
+with a chronological post-entry-fee contract, positive lot/tick grids and
+`metadata={"wfo_intrabar_multi_tp_policy": "intrabar_multi_tp_v1"}`. Return
+`WfoExecutionWindow("intrabar", index, intent=intent, multi_tp=plan,
+schema="wfo-intrabar-multi-tp-window-v2")` on every scored/deployment window.
+The plan must cover exactly those rows with a fixed target count across folds;
+`take_profit_value` must be absent or all NaN. Scalar V1 windows and their
+defaults remain unchanged. Missing/unknown policy, mixed scalar/plan windows,
+or unsupported Python/Numba execution are rejected, not silently approximated.
+
+The engine allocates targets from the actual entry quantity. Slicing/stitching
+preserves exact target rows, pending next-open entries and session quotas;
+new fold parameters do not amend a held campaign. A new campaign takes the
+new entry row's plan. Inactive padding never authorizes a new entry. The policy
+marker separates scalar and multi-TP meta-history compatibility, but is not
+evidence that an old scalar model is qualified on the new contract.
+
+Run `python -m examples.wfo_intrabar_multi_tp` for the small synthetic transport
+example. Its two-candidate panel is software conformance, not enough trials
+for economic research, sampler comparison or mature-meta qualification.
+Mode 4 uses two causal monthly folds; `make_endpoint(mode="mode_5_full_robust")`
+instead calibrates one dict on the full sample, without an independent-OOS claim.
+See the [actual controls, accounting and limitations](../upgrades/q121-16/INTRABAR_WFO_POLICY_REPORT.md).
+
 For callbacks, return
 `WfoExecutionWindow("event_driven", test_index, strategy_factory=factory)`.
 Each factory must return a new alpha instance implementing the existing

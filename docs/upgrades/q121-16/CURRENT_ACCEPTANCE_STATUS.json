@@ -4,6 +4,25 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "intrabar_multi_tp_wfo_transport": {
+      "as_of": "2026-11-19",
+      "report": "docs/upgrades/q121-16/INTRABAR_WFO_POLICY_REPORT.md",
+      "index": "docs/upgrades/q121-16/intrabar_wfo_policy_result.json",
+      "status": "BOUNDED_TRANSPORT_QUALIFIED_FULL_P0_P3_AND_16_7_16_8_OPEN",
+      "distinct_pure_nodes": 148,
+      "new_native_accounts": 34,
+      "clinical_native_accounts": 7,
+      "software_wfo_native_accounts": 27,
+      "software_proposal_slots": 10,
+      "cold_derived_public_results": 2,
+      "existing_study_or_account_reruns": 0,
+      "native_wheel_producers": 0,
+      "whole_p0_p3_complete": false,
+      "new_contract_mature_meta_qualified": false,
+      "performance_qualified": false,
+      "final_installed_pair_qualified": false,
+      "ci_release": false
+    },
     "intrabar_compiled_chronology": {
       "as_of": "2026-11-19",
       "report": "docs/upgrades/q121-16/INTRABAR_NUMBA_CHRONOLOGY_REPORT.md",

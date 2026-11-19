@@ -50772,6 +50772,40 @@ retry. MissingNumba executed-outcome authority staysN/A. No speed/WFO/venue/
 wholeP0--P3/16.7/16.8PASS inferred;all original outstanding gates remain. Fullhost
 twohashpass/inactivecleanup and source/artifact/work ledger indexed.
 
+**P1/P3 Multi-TP WFO Policy Continuation /2026-11-19UTC:**
+[admission](../docs/upgrades/q121-16/INTRABAR_WFO_POLICY_ADMISSION.md),baseline
+304a916. Close a real public transport gap:existing multiTPRust owner is not
+expressible through sharedWfoExecutionWindow's scalarDataFrame. First capture
+constructor refusal with0accounts,then extend the same typedwindow with explicit
+V2/plan and endpointpolicy marker;preserve V1/scalar defaults. Exactrow slice/
+stitch/finalassembly,strictsignal magnitude/normalization and compatibility
+identity before existing native execution;no newaccount/endpoint orRustbuild.
+Pure/negative/architecture then tiny actualfold-carry/runner/accounting controls,
+then bounded publicMode4/Mode5software-conformance studies and causalmutations.
+Two-proposal fixtures do not replace scientificresearch or maturemeta evidence.
+Fresh3h from16:08:12UTC/1800commandseconds,oneworker/thread,source512MiB/runtime
+2GiB,RAMreserve512MiB,scratch256MiB/retained96+8MiB,diskreserve5GiB+360MiB;
+<=128nativeattempts/32proposal slots,fulloutputs beforeassertions and allcosts/
+FAILs/sourcepreimages/hosttwohashpasscleanup. No previousstudy/account replay,
+CI/release orwholeP0--P3/16.7/16.8PASS. Other original obligations stayrequired.
+
+**P1/P3 Multi-TP WFO Transport Result /2026-11-19UTC:**
+[report](../docs/upgrades/q121-16/INTRABAR_WFO_POLICY_REPORT.md),
+[index](../docs/upgrades/q121-16/intrabar_wfo_policy_result.json).
+148distinct currentpure nodes/architecture,sevenactual literal clinical
+accounts andthreepublicWFOsoftware controls/fullcoldPASS. Sameexisting Rust
+account owns targets/runner/actualentry,sessionquota/pendingcrossfold,funding
+andnetepisode reconciliation;V2plan and explicitpolicymarker separatehistories,
+legacyV1/scalar pathsunchanged.34newnativeaccounts=7clinical+27WFO,10software
+proposal slots;Mode4firstIS/pool/selection unchanged afterfutureOHLCmutation,
+Mode5onefullsampledict. Itsfullhorizon differsfromMode4OOS,not equitysuperiority.
+Two publicpackets cold-derived fromexact savedoutputs,not originalreturn proof;
+readonlymapping/nonfinitecapture andonewindow/savedstudyprotocol harnessfixes,
+allfiveFAILs/costs kept,noactualoptimizer/accountretry. Nativewheel9cea3280
+reused,zeroRustchange/build/privatealphastudy/CI/release. Exactusedsourceversions,
+fullpackets,hosttwohashpass/inactivecleanupandwork/resources indexed. FullP0--P3,
+newcontractmaturemeta/currentperformance/16.7/16.8remainrequired,not waived.
+
 **P0 Source Start / 2026-11-18 UTC:**
 [admission](../docs/upgrades/q121-16/EVENT_CHRONOLOGY_P0_SOURCE_ADMISSION.md),
 baseline0a7c3b0. Establish declared opening valuation/IM/MM and first-passage
