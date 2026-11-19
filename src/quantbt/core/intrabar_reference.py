@@ -583,8 +583,13 @@ def run_intrabar_reference(
             if boundary.reason is not None:
                 reason = IntrabarFillReason(boundary.reason)
                 side, qty = (-1 if position > 0 else 1), abs(position)
-                price = (_market_price(last_ref, side, slippage_rate, tick_size=tick_size)
-                    if boundary.limit_price is None else _quantize_price(boundary.limit_price, side, tick_size))
+                if boundary.limit_price is None:
+                    price = _market_price(last_ref, side, slippage_rate, tick_size=tick_size)
+                elif boundary.limit_price == active_tp:
+                    price = active_tp
+                else:
+                    improved = _quantize_price(boundary.limit_price, side, tick_size)
+                    price = max(active_tp, improved) if position > 0 else min(active_tp, improved)
                 fee = qty*price*contract_size*fee_rate
                 equity += position*(price-last_ref)*contract_size-fee
                 fee_arr[t] += fee

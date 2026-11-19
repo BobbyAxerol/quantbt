@@ -21,6 +21,20 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Compiled chronological intrabar,19November2026UTC:**
+[report](INTRABAR_NUMBA_CHRONOLOGY_REPORT.md),[index](intrabar_numba_chronology_result.json).
+Existing scalar/session Numba owners now support explicit single-TP chronological
+risk; actual nopython, legacy regression and immutable prepared-financial V2
+provenance qualified.745distinct source nodes (dependency-scoped reuse,reruns not summed),20newnative
+accounts (13public+7kernel),12savednative comparisons,threeactual public prepared
+Numba retention accounts/fullcold andsixnegativepacket checksPASS. Exact9cea3280
+wheel reused,zeroRustchange/build/optimizer/oldnativeaccount replay. Seven FAILs
+and all costs kept; missing Numba net-outcome authority remains unavailable.
+FullP0--P3/wholeWFO/performance/16.7/16.8remainOPEN,noCI/release.
+Independent actual pre-fix scalar/session/reference TP2201.6filled2201.5;
+chronological stored-limit handling corrected and matched to fournewnative
+decimal-tick controls. Legacy is explicitly preserved; old counterexamples stay.
+
 **Zero-maintenance opening insolvency,19November2026UTC:**
 [follow-up](INTRABAR_ZERO_MM_REPORT.md),[index](intrabar_zero_mm_result.json).
 Actual pre-fix reference credited152to an already-140opening and returned12;
@@ -39,7 +53,8 @@ reference/Rust routes now orders actual path risk/SL/TP and funding rechecks;
 true opening failure still liquidates,solvent exits remain valid.451Python/
 156distinct execution(155exact reuse+1fresh)/204freshFFI/architecture/format,
 13actual native accounts/fullcold and66packet negativesPASS. Exact0.4.4wheel
-9cea3280...;old defaults/identities preserved,Numba rejects new contract.
+9cea3280...;old defaults/identities preserved. Numba refusal at that earlier
+cutoff is superseded by the compiled continuation above.
 Nooptimizer/old-study replay/financialretry/CI/release. FullP0--P3,WFO,
 original16.7andfinal16.8remainOPEN;this is execution correctness,not ML research.
 

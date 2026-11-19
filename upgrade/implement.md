@@ -50735,6 +50735,43 @@ superseded,notadded;previous13native/204FFI/156execution proofs retain only thei
 unchanged dependency scope. Host twohashpasses/inactivecleanup inindex.
 FullP0--P3/16.7/16.8remainOPEN,no defaultpromotion/CI/release.
 
+**P0 Compiled Numba Continuation /2026-11-19UTC:**
+[admission](../docs/upgrades/q121-16/INTRABAR_NUMBA_CHRONOLOGY_ADMISSION.md),
+baselinefdb6662. Connect the same frozen chronological scalar contract to both
+existing Numba kernels and public/prepared consumers;keep legacy behavior when
+disabled,multi-TP explicitly unsupported and absent net-outcome authority N/A.
+Pure/source/architecture before real nopython audit/scalar/session controls;
+reuse supported saved Rust packets by exact financial identity,do not rerun the
+13completednative accounts or a wheel producer. Source/clock/fill/accounting,
+retention/prefix and consumer proofs remain distinct;no wholeWFO/performance/
+P0--P3/16.7/16.8PASS orCI/release inferred. Wholeprospective resource/cleanup
+budget and complete-output/FAIL custody are recorded in admission.
+
+**P0 Compiled Numba Result /2026-11-19UTC:**
+[report](../docs/upgrades/q121-16/INTRABAR_NUMBA_CHRONOLOGY_REPORT.md)/
+[index](../docs/upgrades/q121-16/intrabar_numba_chronology_result.json).
+Both existing Numba owners execute the explicit chronological single-TP contract
+in nopython,without fallback or default promotion.745distinct source nodes
+qualified (730initial+7newpreparednegatives+3sizing+5tick,dependency-scoped
+reuse not summedreruns),12newNumba
+comparisons against savednative accounts,20newnative (13public+7kernel) matched
+controls,threeactual publicpreparedNumba retention accounts/fullcold/sixpacket
+negativesPASS. Fullpaths/fills/costs/flags and independent literal amounts
+agree; exact9cea3280wheel reused,zeroRustchange/build/optimizer/oldnativeaccount
+rerun. PreparedfinancialV2fixes confirmed oldpublic path-signature alias,
+config/clock/funding drift and mutable metadata/runner-policy substitution;
+oldunboundhandles reprepare,Python profile signatures intentionally versioned.
+Independent review/reproduction also confirmed a shared reference/Numba
+decimalTP double-rounding error:2201.6storedtarget filled2201.5. Chronological
+owners now keep the stored limit;fournewnative matched controls/current scalar/
+session nopython and an explicit unchangedlegacy witnessPASS. Threeprefixtick
+diagnostics retained as old,not current;native cap16to20 prospectively amended
+within owner auto-approved scope,time/RSS/output/retained caps unchanged.
+Seven supervisorFAILs/allcosts retained;source/cold recovery is not account
+retry. MissingNumba executed-outcome authority staysN/A. No speed/WFO/venue/
+wholeP0--P3/16.7/16.8PASS inferred;all original outstanding gates remain. Fullhost
+twohashpass/inactivecleanup and source/artifact/work ledger indexed.
+
 **P0 Source Start / 2026-11-18 UTC:**
 [admission](../docs/upgrades/q121-16/EVENT_CHRONOLOGY_P0_SOURCE_ADMISSION.md),
 baseline0a7c3b0. Establish declared opening valuation/IM/MM and first-passage

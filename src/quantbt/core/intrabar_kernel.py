@@ -26,6 +26,7 @@ from .intrabar_reference import IntrabarFill, IntrabarFillReason, IntrabarIntent
 from .intrabar_session import EntryPositionPolicy, IntrabarSessionTape, ProtectiveExitReentryPolicy, SessionCounterBasis, SessionExecutionPolicy
 from .market_tape import PreparedMarketTape
 from .schema import AccountConfig
+from .intrabar_ordered_numba import ordered_intrabar_boundary_numba
 
 
 LEVEL_ABSOLUTE_PRICE = 1
@@ -197,9 +198,7 @@ def run_intrabar_kernel(
         raise ValueError("fee_rate and slippage_rate must be >= 0")
     level = _normalize_report_level(report_level)
     contract = contract or ExecutionContract.intrabar_bracket()
-    if contract.engine_id == "intrabar_bracket_chronological_v1":
-        raise NotImplementedError("chronological intrabar is not qualified on the Numba kernel")
-    if contract.engine_id != "intrabar_bracket_v1":
+    if contract.engine_id not in {"intrabar_bracket_v1", "intrabar_bracket_chronological_v1"}:
         raise ValueError("run_intrabar_kernel requires intrabar_bracket_v1 contract")
     _validate_intrabar_contract_supported(contract)
     if contract.same_bar_policy is IntrabarSameBarPolicy.REJECT_AMBIGUOUS:
@@ -290,7 +289,7 @@ def run_intrabar_kernel(
     symbol = tape.symbols[0]
     metadata = {
         "engine": "intrabar_bracket_v1",
-        "engine_id": "intrabar_bracket_v1",
+        "engine_id": contract.engine_id,
         "backend": "native_intrabar",
         "backend_alias": "native_intrabar",
         "kernel_version": "intrabar_numba_v1",
@@ -321,6 +320,8 @@ def run_intrabar_kernel(
             "tick_size": float(tick_size),
         },
     }
+    if contract.engine_id == "intrabar_bracket_chronological_v1":
+        metadata["risk_order_policy"] = "chronological_path_v1"
     return NativeIntrabarKernelResult(
         equity=pd.Series(equity, index=idx, name="equity"),
         position=pd.Series(position, index=idx, name=f"Position_{symbol}"),
@@ -382,9 +383,7 @@ def run_intrabar_session_kernel(
         raise ValueError("fee_rate and slippage_rate must be >= 0")
     level = _normalize_report_level(report_level)
     contract = contract or ExecutionContract.intrabar_bracket()
-    if contract.engine_id == "intrabar_bracket_chronological_v1":
-        raise NotImplementedError("chronological intrabar is not qualified on the Numba session kernel")
-    if contract.engine_id != "intrabar_bracket_v1":
+    if contract.engine_id not in {"intrabar_bracket_v1", "intrabar_bracket_chronological_v1"}:
         raise ValueError("run_intrabar_session_kernel requires intrabar_bracket_v1 contract")
     _validate_intrabar_contract_supported(contract)
     if contract.same_bar_policy is IntrabarSameBarPolicy.REJECT_AMBIGUOUS:
@@ -488,7 +487,8 @@ def run_intrabar_session_kernel(
     symbol = tape.symbols[0]
     metadata = {
         "engine": "intrabar_session_bracket_v1",
-        "engine_id": "intrabar_session_bracket_v1",
+        "engine_id": (contract.engine_id if contract.engine_id == "intrabar_bracket_chronological_v1"
+            else "intrabar_session_bracket_v1"),
         "backend": "native_intrabar",
         "backend_alias": "native_intrabar_session",
         "kernel_version": "intrabar_session_numba_v1",
@@ -530,6 +530,8 @@ def run_intrabar_session_kernel(
             "tick_size": float(tick_size),
         },
     }
+    if contract.engine_id == "intrabar_bracket_chronological_v1":
+        metadata["risk_order_policy"] = "chronological_path_v1"
     return NativeIntrabarKernelResult(
         equity=pd.Series(equity, index=idx, name="equity"),
         position=pd.Series(position, index=idx, name=f"Position_{symbol}"),
@@ -668,6 +670,7 @@ def _run_intrabar_pass(
         _same_bar_policy_code(contract.same_bar_policy),
         _tp_policy_code(contract.take_profit_gap_policy),
         bool(contract.entry_margin_policy is EntryMarginPolicy.POST_ENTRY_FEE_V1),
+        bool(contract.engine_id == "intrabar_bracket_chronological_v1"),
         bool(contract.close_on_last_bar),
         bool(record_fills),
         fill_bar,
@@ -758,6 +761,7 @@ def _run_intrabar_session_pass(
         _same_bar_policy_code(contract.same_bar_policy),
         _tp_policy_code(contract.take_profit_gap_policy),
         bool(contract.entry_margin_policy is EntryMarginPolicy.POST_ENTRY_FEE_V1),
+        bool(contract.engine_id == "intrabar_bracket_chronological_v1"),
         bool(contract.close_on_last_bar),
         bool(record_fills),
         fill_bar,
@@ -805,6 +809,7 @@ def _engine_intrabar_bracket_v1(
     same_bar_policy,
     tp_gap_policy,
     entry_margin_post_fee,
+    ordered_risk,
     close_on_last_bar,
     record_fills,
     fill_bar,
@@ -852,7 +857,10 @@ def _engine_intrabar_bracket_v1(
         if position != 0.0:
             equity += position * (open_ref - closes[t - 1]) * contract_size
 
-        if position != 0.0 and _maintenance_breached_numba(equity, position, open_ref, contract_size, maintenance_ratio):
+        if position != 0.0 and (
+            _maintenance_breached_numba(equity, position, open_ref, contract_size, maintenance_ratio)
+            or (ordered_risk and equity <= 0.0)
+        ):
             side = -1 if position > 0.0 else 1
             price = _market_price_numba(open_ref, side, slippage_rate, tick_size)
             qty = abs(position)
@@ -872,6 +880,21 @@ def _engine_intrabar_bracket_v1(
             equity -= funding_cost
             funding_arr[t] = funding_cost
             flags_arr[t] |= FLAG_FUNDING
+
+        if ordered_risk and position != 0.0 and equity <= abs(position)*open_ref*contract_size*maintenance_ratio:
+            side = -1 if position > 0.0 else 1
+            price = _market_price_numba(open_ref, side, slippage_rate, tick_size)
+            qty = abs(position)
+            fee = qty*price*contract_size*fee_rate
+            fee_arr[t] += fee
+            fill_count = _record_fill_numba(record_fills, fill_count, t, seq, side, qty, price, fee, FILL_LIQUIDATION, fill_bar, fill_seq, fill_side, fill_qty, fill_price, fill_fee, fill_reason)
+            flags_arr[t] |= FLAG_EXIT_FILLED | FLAG_LIQUIDATION
+            liquidated = True
+            liquidation_bar = t
+            equity = position = avg_entry = 0.0
+            active_stop = active_tp = np.nan
+            equity_arr[t] = 0.0
+            continue
 
         pending_side = entry_side[t - 1]
         pending_size = entry_size[t - 1]
@@ -959,20 +982,26 @@ def _engine_intrabar_bracket_v1(
             flags_arr[t] |= FLAG_ENTRY_FILLED
 
         if position != 0.0:
-            exit_side, exit_price, exit_reason, ambiguous = _resolve_intrabar_exit_numba(
-                1 if position > 0.0 else -1,
-                open_ref,
-                highs[t],
-                lows[t],
-                active_stop,
-                active_tp,
-                same_bar_policy,
-                tp_gap_policy,
-                slippage_rate,
-                tick_size,
-            )
-            if exit_reason != 0:
+            if ordered_risk:
+                equity, last_ref, exit_reason, limit, cost, ambiguous, funded = ordered_intrabar_boundary_numba(
+                    equity, position, last_ref, open_ref, highs[t], lows[t], close_ref, active_stop,
+                    active_tp, contract_size, maintenance_ratio, same_bar_policy == SAME_BAR_OHLC_PATH,
+                    bar_timestamp_semantics == BAR_TS_CLOSE and funding_mask[t], funding_rates[t],
+                    tp_gap_policy == TP_OPEN_PRICE_IMPROVEMENT)
+                funding_arr[t] += cost
+                if funded:
+                    flags_arr[t] |= FLAG_FUNDING
                 if ambiguous:
+                    flags_arr[t] |= FLAG_AMBIGUOUS
+                    ambiguity_count += 1
+                exit_side = -1 if position > 0.0 else 1
+                exit_price = _chronological_exit_price_numba(last_ref, limit, active_tp, exit_side, slippage_rate, tick_size)
+            else:
+                exit_side, exit_price, exit_reason, ambiguous = _resolve_intrabar_exit_numba(
+                    1 if position > 0.0 else -1, open_ref, highs[t], lows[t], active_stop,
+                    active_tp, same_bar_policy, tp_gap_policy, slippage_rate, tick_size)
+            if exit_reason != 0:
+                if ambiguous and not ordered_risk:
                     flags_arr[t] |= FLAG_AMBIGUOUS
                     ambiguity_count += 1
                 qty = abs(position)
@@ -982,7 +1011,12 @@ def _engine_intrabar_bracket_v1(
                 fill_count = _record_fill_numba(record_fills, fill_count, t, seq, exit_side, qty, exit_price, fee, exit_reason, fill_bar, fill_seq, fill_side, fill_qty, fill_price, fill_fee, fill_reason)
                 seq += 1
                 flags_arr[t] |= FLAG_EXIT_FILLED
-                if exit_reason == FILL_STOP_LOSS:
+                if exit_reason == FILL_LIQUIDATION:
+                    flags_arr[t] |= FLAG_LIQUIDATION
+                    liquidated = True
+                    liquidation_bar = t
+                    equity = 0.0
+                elif exit_reason == FILL_STOP_LOSS:
                     flags_arr[t] |= FLAG_STOP_FILLED
                 else:
                     flags_arr[t] |= FLAG_TP_FILLED
@@ -992,7 +1026,9 @@ def _engine_intrabar_bracket_v1(
                 active_tp = np.nan
 
         if position != 0.0:
-            if _maintenance_breached_worst_numba(equity, position, last_ref, highs[t], lows[t], contract_size, maintenance_ratio):
+            if ordered_risk:
+                active_stop = _update_trailing_numba(trailing_value[t], position, close_ref, active_stop, level_mode, tick_size)
+            elif _maintenance_breached_worst_numba(equity, position, last_ref, highs[t], lows[t], contract_size, maintenance_ratio):
                 side = -1 if position > 0.0 else 1
                 worst = lows[t] if position > 0.0 else highs[t]
                 price = _market_price_numba(worst, side, slippage_rate, tick_size)
@@ -1021,7 +1057,7 @@ def _engine_intrabar_bracket_v1(
             tp_arr[t] = 0.0
             continue
 
-        if bar_timestamp_semantics == BAR_TS_CLOSE and position != 0.0 and funding_mask[t]:
+        if not ordered_risk and bar_timestamp_semantics == BAR_TS_CLOSE and position != 0.0 and funding_mask[t]:
             funding_cost = position * close_ref * contract_size * funding_rates[t]
             equity -= funding_cost
             funding_arr[t] = funding_cost
@@ -1124,6 +1160,7 @@ def _engine_intrabar_session_bracket_v1(
     same_bar_policy,
     tp_gap_policy,
     entry_margin_post_fee,
+    ordered_risk,
     close_on_last_bar,
     record_fills,
     fill_bar,
@@ -1195,7 +1232,10 @@ def _engine_intrabar_session_bracket_v1(
         reentry_block_from_previous_bar = protective_exit_on_previous_bar
         protective_exit_on_previous_bar = False
 
-        if position != 0.0 and _maintenance_breached_numba(equity, position, open_ref, contract_size, maintenance_ratio):
+        if position != 0.0 and (
+            _maintenance_breached_numba(equity, position, open_ref, contract_size, maintenance_ratio)
+            or (ordered_risk and equity <= 0.0)
+        ):
             side = -1 if position > 0.0 else 1
             price = _market_price_numba(open_ref, side, slippage_rate, tick_size)
             qty = abs(position)
@@ -1215,6 +1255,21 @@ def _engine_intrabar_session_bracket_v1(
             equity -= funding_cost
             funding_arr[t] = funding_cost
             flags_arr[t] |= FLAG_FUNDING
+
+        if ordered_risk and position != 0.0 and equity <= abs(position)*open_ref*contract_size*maintenance_ratio:
+            side = -1 if position > 0.0 else 1
+            price = _market_price_numba(open_ref, side, slippage_rate, tick_size)
+            qty = abs(position)
+            fee = qty*price*contract_size*fee_rate
+            fee_arr[t] += fee
+            fill_count = _record_fill_numba(record_fills, fill_count, t, seq, side, qty, price, fee, FILL_LIQUIDATION, fill_bar, fill_seq, fill_side, fill_qty, fill_price, fill_fee, fill_reason)
+            flags_arr[t] |= FLAG_EXIT_FILLED | FLAG_LIQUIDATION
+            liquidated = True
+            liquidation_bar = t
+            equity = position = avg_entry = 0.0
+            active_stop = active_tp = np.nan
+            equity_arr[t] = 0.0
+            continue
 
         force_flat_bar = force_flat_at_open[t]
         if force_flat_bar and position != 0.0:
@@ -1358,20 +1413,26 @@ def _engine_intrabar_session_bracket_v1(
                 short_entry_count += 1
 
         if position != 0.0:
-            exit_side, exit_price, exit_reason, ambiguous = _resolve_intrabar_exit_numba(
-                1 if position > 0.0 else -1,
-                open_ref,
-                highs[t],
-                lows[t],
-                active_stop,
-                active_tp,
-                same_bar_policy,
-                tp_gap_policy,
-                slippage_rate,
-                tick_size,
-            )
-            if exit_reason != 0:
+            if ordered_risk:
+                equity, last_ref, exit_reason, limit, cost, ambiguous, funded = ordered_intrabar_boundary_numba(
+                    equity, position, last_ref, open_ref, highs[t], lows[t], close_ref, active_stop,
+                    active_tp, contract_size, maintenance_ratio, same_bar_policy == SAME_BAR_OHLC_PATH,
+                    bar_timestamp_semantics == BAR_TS_CLOSE and funding_mask[t], funding_rates[t],
+                    tp_gap_policy == TP_OPEN_PRICE_IMPROVEMENT)
+                funding_arr[t] += cost
+                if funded:
+                    flags_arr[t] |= FLAG_FUNDING
                 if ambiguous:
+                    flags_arr[t] |= FLAG_AMBIGUOUS
+                    ambiguity_count += 1
+                exit_side = -1 if position > 0.0 else 1
+                exit_price = _chronological_exit_price_numba(last_ref, limit, active_tp, exit_side, slippage_rate, tick_size)
+            else:
+                exit_side, exit_price, exit_reason, ambiguous = _resolve_intrabar_exit_numba(
+                    1 if position > 0.0 else -1, open_ref, highs[t], lows[t], active_stop,
+                    active_tp, same_bar_policy, tp_gap_policy, slippage_rate, tick_size)
+            if exit_reason != 0:
+                if ambiguous and not ordered_risk:
                     flags_arr[t] |= FLAG_AMBIGUOUS
                     ambiguity_count += 1
                 qty = abs(position)
@@ -1381,7 +1442,12 @@ def _engine_intrabar_session_bracket_v1(
                 fill_count = _record_fill_numba(record_fills, fill_count, t, seq, exit_side, qty, exit_price, fee, exit_reason, fill_bar, fill_seq, fill_side, fill_qty, fill_price, fill_fee, fill_reason)
                 seq += 1
                 flags_arr[t] |= FLAG_EXIT_FILLED
-                if exit_reason == FILL_STOP_LOSS:
+                if exit_reason == FILL_LIQUIDATION:
+                    flags_arr[t] |= FLAG_LIQUIDATION
+                    liquidated = True
+                    liquidation_bar = t
+                    equity = 0.0
+                elif exit_reason == FILL_STOP_LOSS:
                     flags_arr[t] |= FLAG_STOP_FILLED
                     protective_exit_on_previous_bar = True
                 else:
@@ -1393,7 +1459,9 @@ def _engine_intrabar_session_bracket_v1(
                 active_tp = np.nan
 
         if position != 0.0:
-            if _maintenance_breached_worst_numba(equity, position, last_ref, highs[t], lows[t], contract_size, maintenance_ratio):
+            if ordered_risk:
+                active_stop = _update_trailing_numba(trailing_value[t], position, close_ref, active_stop, level_mode, tick_size)
+            elif _maintenance_breached_worst_numba(equity, position, last_ref, highs[t], lows[t], contract_size, maintenance_ratio):
                 side = -1 if position > 0.0 else 1
                 worst = lows[t] if position > 0.0 else highs[t]
                 price = _market_price_numba(worst, side, slippage_rate, tick_size)
@@ -1422,7 +1490,7 @@ def _engine_intrabar_session_bracket_v1(
             tp_arr[t] = 0.0
             continue
 
-        if bar_timestamp_semantics == BAR_TS_CLOSE and position != 0.0 and funding_mask[t]:
+        if not ordered_risk and bar_timestamp_semantics == BAR_TS_CLOSE and position != 0.0 and funding_mask[t]:
             funding_cost = position * close_ref * contract_size * funding_rates[t]
             equity -= funding_cost
             funding_arr[t] = funding_cost
@@ -1529,6 +1597,17 @@ def _engine_fill_replay_v1(opens, closes, fill_bar, fill_seq, fill_side, fill_qt
 def _market_price_numba(price, side, slippage_rate, tick_size):
     raw = price * (1.0 + slippage_rate if side > 0 else 1.0 - slippage_rate)
     return _quantize_price_numba(raw, side, tick_size)
+
+
+@njit(cache=True, nogil=True)
+def _chronological_exit_price_numba(reference, limit, target, exit_side, slippage_rate, tick_size):
+    if not np.isfinite(limit):
+        return _market_price_numba(reference, exit_side, slippage_rate, tick_size)
+    # The active target is already on-grid; rounding it twice can lose a tick.
+    if limit == target:
+        return target
+    improved = _quantize_price_numba(limit, exit_side, tick_size)
+    return max(target, improved) if exit_side < 0 else min(target, improved)
 
 
 @njit(cache=True, nogil=True)

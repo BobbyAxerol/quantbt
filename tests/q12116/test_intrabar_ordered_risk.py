@@ -90,14 +90,13 @@ def test_contract_is_explicit_versioned_and_roundtrips_without_changing_legacy()
 def test_public_factories_bind_the_actual_contract_without_account_execution():
     from quantbt.endpoint import QuantBTEndpoint
     contract = ExecutionContract.intrabar_bracket_chronological(same_bar_policy=IntrabarSameBarPolicy.OLHC_PATH)
-    for factory in (QuantBTEndpoint.intrabar_bracket_reference, QuantBTEndpoint.intrabar_bracket_rust):
+    for factory in (QuantBTEndpoint.intrabar_bracket_reference, QuantBTEndpoint.intrabar_bracket_rust,
+                    QuantBTEndpoint.intrabar_bracket):
         endpoint = factory(execution_contract=contract)
         assert endpoint.config.metadata["execution_contract_id"] == contract.engine_id
         assert endpoint.config.metadata["execution_contract"] == contract.to_metadata()
         with pytest.raises(ValueError, match="execution_contract_id"):
             factory(execution_contract=contract, metadata={"execution_contract_id": "intrabar_bracket_v1"})
-    with pytest.raises(NotImplementedError, match="Numba"):
-        QuantBTEndpoint.intrabar_bracket(execution_contract=contract)
 
 
 @pytest.mark.parametrize("name,value", [("signal_phase", "bar_open"), ("market_fill_policy", "close"),

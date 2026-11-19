@@ -1,0 +1,178 @@
+"""Compiled single-position boundary geometry, without account/fill mutation."""
+
+import numpy as np
+from numba import njit
+from numba.extending import register_jitable
+
+
+# Frozen admission codes; importing intrabar_kernel here would create a cycle.
+REASON_NONE = 0
+REASON_STOP = 5
+REASON_TP = 6
+REASON_LIQUIDATION = 7
+
+
+@register_jitable
+def _real_scalar(value):
+    if isinstance(value, (bool, np.bool_)) or not isinstance(
+        value,
+        (int, float, np.int8, np.int16, np.int32, np.int64,
+         np.uint8, np.uint16, np.uint32, np.uint64, np.float32, np.float64),
+    ):
+        raise TypeError("boundary inputs require real numeric scalars, not booleans")
+    return float(value)
+
+
+@register_jitable
+def _finite_scalar(value):
+    value = _real_scalar(value)
+    if not np.isfinite(value):
+        raise ValueError("boundary inputs must be finite")
+    return value
+
+
+@register_jitable
+def _positive_scalar(value):
+    value = _finite_scalar(value)
+    if value <= 0.0:
+        raise ValueError("boundary prices and contract_size must be positive")
+    return value
+
+
+@register_jitable
+def _level_scalar(value):
+    value = _real_scalar(value)
+    if not np.isnan(value) and (not np.isfinite(value) or value <= 0.0):
+        raise ValueError("stop and target must be NaN or finite positive prices")
+    return value
+
+
+@register_jitable
+def _checked(value):
+    if not np.isfinite(value):
+        raise ValueError("boundary arithmetic overflow")
+    return value
+
+
+@register_jitable
+def _first_passage(start, end, level, above):
+    if (start >= level if above else start <= level):
+        return 0.0
+    if (end >= level if above else end <= level):
+        return _checked((level - start) / (end - start))
+    return np.nan
+
+
+@register_jitable
+def _risk_fraction(equity, position, start, end, contract_size, maintenance_ratio):
+    pnl = _checked(position * (end - start) * contract_size)
+    equity_end = _checked(equity + pnl)
+    mm_start = _checked(abs(position) * start * contract_size * maintenance_ratio)
+    mm_end = _checked(abs(position) * end * contract_size * maintenance_ratio)
+    head_start = _checked(equity - mm_start)
+    head_end = _checked(equity_end - mm_end)
+    if head_start <= 0.0:
+        return 0.0
+    if head_end > 0.0:
+        return np.nan
+    return _checked(head_start / _checked(head_start - head_end))
+
+
+@njit(cache=True, nogil=True)
+def ordered_intrabar_boundary_numba(
+    equity, position, last_reference, open_price, high, low, close, stop, target,
+    contract_size, maintenance_ratio, high_first, has_close_funding,
+    close_funding_rate, improve_tp_gap,
+):
+    """Return (equity, reference, reason, limit, funding, ambiguous, applied).
+
+    Stop/target and an absent limit use NaN. The funding rate must be finite
+    even when its explicit presence flag is false. Quantities are actual signed
+    inventory, never rounded here. Callers own OHLC tape validation and fills.
+    All arithmetic helpers remain ordinary Python functions under ``py_func``.
+    """
+    equity = _finite_scalar(equity)
+    position = _finite_scalar(position)
+    last_reference = _positive_scalar(last_reference)
+    open_price = _positive_scalar(open_price)
+    high = _positive_scalar(high)
+    low = _positive_scalar(low)
+    close = _positive_scalar(close)
+    stop = _level_scalar(stop)
+    target = _level_scalar(target)
+    contract_size = _positive_scalar(contract_size)
+    maintenance_ratio = _finite_scalar(maintenance_ratio)
+    close_funding_rate = _finite_scalar(close_funding_rate)
+    if maintenance_ratio < 0.0:
+        raise ValueError("maintenance_ratio must be nonnegative")
+    if not isinstance(high_first, (bool, np.bool_)):
+        raise TypeError("high_first requires a boolean")
+    if not isinstance(has_close_funding, (bool, np.bool_)):
+        raise TypeError("has_close_funding requires a boolean")
+    if not isinstance(improve_tp_gap, (bool, np.bool_)):
+        raise TypeError("improve_tp_gap requires a boolean")
+
+    side = 1 if position > 0.0 else -1
+    equity = _checked(equity + _checked(position * (open_price - last_reference) * contract_size))
+    current = open_price
+    funding = 0.0
+    stop_hit = np.isfinite(stop) and (low <= stop if side > 0 else high >= stop)
+    tp_hit = np.isfinite(target) and (high >= target if side > 0 else low <= target)
+    ambiguous = bool(stop_hit and tp_hit)
+    first_extreme = high if high_first else low
+    second_extreme = low if high_first else high
+    # The duplicate opening point resolves gaps before either modeled extreme.
+    points = (open_price, open_price, first_extreme, second_extreme, close)
+
+    for segment in range(4):
+        end = points[segment + 1]
+        fraction = _risk_fraction(equity, position, current, end, contract_size, maintenance_ratio)
+        reason = REASON_NONE if np.isnan(fraction) else REASON_LIQUIDATION
+        if np.isfinite(stop):
+            crossed = _first_passage(current, end, stop, side < 0)
+            if not np.isnan(crossed) and (reason == REASON_NONE or crossed < fraction):
+                fraction = crossed
+                reason = REASON_STOP
+        if np.isfinite(target):
+            crossed = _first_passage(current, end, target, side > 0)
+            if not np.isnan(crossed) and (reason == REASON_NONE or crossed < fraction):
+                fraction = crossed
+                reason = REASON_TP
+
+        if reason != REASON_NONE and (
+            segment != 3 or fraction < 1.0 or reason == REASON_LIQUIDATION
+        ):
+            reference = current if fraction == 0.0 else end if fraction == 1.0 else _checked(
+                current + (end - current) * fraction
+            )
+            equity = _checked(equity + _checked(position * (reference - current) * contract_size))
+            limit = target if reason == REASON_TP else np.nan
+            if reason == REASON_TP and segment == 0 and improve_tp_gap:
+                limit = max(open_price, target) if side > 0 else min(open_price, target)
+            return equity, reference, reason, limit, funding, ambiguous, False
+
+        equity = _checked(equity + _checked(position * (end - current) * contract_size))
+        current = end
+        if segment == 3:
+            # A close credit cannot rescue arrival insolvency; settlement can
+            # still cause insolvency before a protective event at the close.
+            if not np.isnan(_risk_fraction(
+                equity, position, current, current, contract_size, maintenance_ratio,
+            )):
+                return equity, current, REASON_LIQUIDATION, np.nan, funding, ambiguous, False
+            if has_close_funding:
+                funding = _checked(position * current * contract_size * close_funding_rate)
+                equity = _checked(equity - funding)
+            funding_applied = bool(has_close_funding)
+            if not np.isnan(_risk_fraction(
+                equity, position, current, current, contract_size, maintenance_ratio,
+            )):
+                return equity, current, REASON_LIQUIDATION, np.nan, funding, ambiguous, funding_applied
+            if reason != REASON_NONE:
+                limit = target if reason == REASON_TP else np.nan
+                return equity, current, reason, limit, funding, ambiguous, funding_applied
+
+    return equity, current, REASON_NONE, np.nan, funding, ambiguous, bool(has_close_funding)
+
+
+__all__ = ["ordered_intrabar_boundary_numba"]

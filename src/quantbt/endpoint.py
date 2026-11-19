@@ -386,6 +386,7 @@ class PreparedIntrabarRunner:
     session_policy: Optional[SessionExecutionPolicy] = None
     session_tape: Optional[IntrabarSessionTape] = None
     rust_prepared_market: object = None
+    _bound_profile: object = field(default=None, repr=False)
 
     @property
     def market(self) -> PreparedMarketTape:
@@ -393,6 +394,20 @@ class PreparedIntrabarRunner:
 
     def run(self, intent: IntrabarIntentTape, *, report_level: Optional[str] = None) -> BacktestResultV2:
         config = self.endpoint.config
+        from .preparation.intrabar_profile import IntrabarPreparedProfileV2, bind_intrabar_profile_v2
+        bound = getattr(self, "_bound_profile", None)
+        if type(bound) is not IntrabarPreparedProfileV2:
+            raise ValueError("prepared intrabar runner requires fresh V2 financial preparation")
+        actual = bind_intrabar_profile_v2(config=config, market_signature=self.tape.signature,
+            bar_timestamp_semantics=self.tape.bar_timestamp_semantics, symbol=self.symbol,
+            contract=_execution_contract_from_config(config), execution_kwargs=self.endpoint._intrabar_execution_kwargs(self.symbol),
+            contract_size=_scalar_for_symbol(config.contract_size, self.symbol),
+            session_policy=_session_policy_from_config(config), session_tape=self.session_tape)
+        runner_policy = None if self.session_policy is None else self.session_policy.to_metadata()
+        if (actual.encoded != bound.encoded
+                or self.contract.to_metadata() != actual.to_metadata()["execution_contract"]
+                or runner_policy != actual.to_metadata()["session_policy"]):
+            raise ValueError("prepared intrabar financial configuration changed; prepare a fresh runner")
         level = report_level or config.report_level
         kwargs = {
             "tape": self.tape,
@@ -453,7 +468,7 @@ class PreparedIntrabarRunner:
             "symbol": self.symbol,
             "phase": "31F_prepared_intrabar_runner",
             "prepared_runner": True,
-            "profile_metadata": dict(self.profile_metadata),
+            "profile_metadata": bound.to_metadata(),
             "fills_report": kernel.fills_report,
             "positions_report": pd.DataFrame({f"Position_{self.symbol}": kernel.position}, index=idx),
         }
@@ -990,19 +1005,13 @@ class QuantBTEndpoint:
         if session_tape is not None and len(session_tape.session_id) != tape.n_bars:
             raise ValueError("session_tape length must match prepared market tape length")
         symbol = symbol_list[0]
-        profile = {
-            "mode": self.config.mode,
-            "backend": self.config.backend,
-            "account": asdict(self.config.account),
-            "execution": asdict(self.config.execution),
-            "fee_rate": self.config.v2_fee_rate,
-            "contract_size": _scalar_for_symbol(self.config.contract_size, symbol),
-            "intrabar": self._intrabar_execution_kwargs(symbol),
-            "data_signature": tape.signature,
-            "session_policy": None if session_policy is None else session_policy.to_metadata(),
-            "session_tape_signature": None if session_tape is None else session_tape.signature,
-        }
-        profile["prepared_signature"] = _prepared_profile_signature(tape.signature, profile)
+        from .preparation.intrabar_profile import bind_intrabar_profile_v2
+        bound = bind_intrabar_profile_v2(config=self.config, market_signature=tape.signature,
+            bar_timestamp_semantics=tape.bar_timestamp_semantics, symbol=symbol, contract=contract,
+            execution_kwargs=self._intrabar_execution_kwargs(symbol),
+            contract_size=_scalar_for_symbol(self.config.contract_size, symbol),
+            session_policy=session_policy, session_tape=session_tape)
+        profile = bound.to_metadata()
         rust_prepared_market = None
         if str(self.config.mode).lower().strip() == "intrabar_bracket_rust":
             from .preparation.native_execution import NativeExecutionPreparationCache
@@ -1024,6 +1033,7 @@ class QuantBTEndpoint:
             session_policy=session_policy,
             session_tape=session_tape,
             rust_prepared_market=rust_prepared_market,
+            _bound_profile=bound,
         )
 
     def prepare_native_event_strategy(
@@ -1291,11 +1301,9 @@ class QuantBTEndpoint:
         mode_value = level_mode.value if hasattr(level_mode, "value") else str(level_mode)
         metadata.setdefault("intrabar_level_mode", mode_value)
         metadata.setdefault("intrabar_sizing_mode", IntrabarSizingMode(intrabar_sizing_mode).value)
-        metadata.setdefault("execution_contract_id", "intrabar_bracket_v1")
         contract = execution_contract or ExecutionContract.intrabar_bracket(close_on_last_bar=close_on_last_bar)
-        if contract.engine_id == "intrabar_bracket_chronological_v1":
-            raise NotImplementedError("chronological intrabar is not qualified on the Numba endpoint")
-        metadata.setdefault("execution_contract", contract.to_metadata())
+        _require_matching_metadata(metadata, "execution_contract_id", contract.engine_id)
+        _require_matching_metadata(metadata, "execution_contract", contract.to_metadata())
         if session_policy is not None:
             metadata["session_policy"] = session_policy.to_metadata()
         return cls(

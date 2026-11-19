@@ -105,9 +105,11 @@ The legacy zero-equity liquidation adjustment is retained and reported separatel
 from realized trading PnL. This is not exchange margin tiers, partial liquidation,
 isolated/hedge accounting or observed price sequence. Versioned native handshake
 and request/terminal identity prevent old wheels or cached legacy requests from
-silently executing it. Numba/new-contract scope is explicitly unsupported;
+silently executing it. The single-TP scalar/session Numba owners now implement
+the same explicit chronological contract; multi-TP on Numba remains unsupported.
 Mode4/5/holdout and final installed proofs remain separate gates. See the
-[prospective admission](../upgrades/q121-16/INTRABAR_ORDERED_RISK_ADMISSION.md).
+[prospective admission](../upgrades/q121-16/INTRABAR_ORDERED_RISK_ADMISSION.md) and
+[compiled qualification](../upgrades/q121-16/INTRABAR_NUMBA_CHRONOLOGY_REPORT.md).
 
 ## Late Parent Attachments
 
