@@ -2176,10 +2176,27 @@ class RustReactiveSessionAdapter:
         retain_terminal_orders: bool = True,
         score_requirements=None,
         prepared_market_core=None,
+        chronology=None,
     ) -> None:
         self._module = _require_r1_extension()
         extension_status = probe_native_event_rust_extension(module=self._module)
+        self.chronology = chronology
+        if chronology is not None:
+            from .native_event_chronology_wire import validate_chronology_descriptor
+
+            required = ("native_event_chronological_step_v1",
+                        "native_event_chronological_order_views_v1",
+                        "native_event_chronological_order_journal_v1")
+            if not all(extension_status.capabilities.get(name, False) for name in required):
+                raise NativeEventRustBackendError("chronological V4 requires typed step, order views and journal capabilities")
+            validate_chronology_descriptor(self._module.event_chronology_descriptor_v1())
+            chronology.validate_market(idx, market_arrays, opens_arr)
         self._full_contract = bool(extension_status.capabilities.get("native_event_v2_full_contract", False))
+        if chronology is not None and not self._full_contract:
+            raise NativeEventRustBackendError("chronological V4 requires the full native account owner")
+        if chronology is not None and (list(symbols) != list(market_arrays.symbols)
+                or not np.isfinite(slippage) or not 0 <= slippage < 1):
+            raise ValueError("chronology requires aligned market symbols and finite slippage in [0, 1)")
         self._parent_outcomes_capable = bool(extension_status.capabilities.get('native_event_parent_outcomes_v1', False))
         if not self._full_contract:
             validate_rust_r1_support(
@@ -2188,7 +2205,8 @@ class RustReactiveSessionAdapter:
                 use_funding=use_funding,
                 maintenance_ratio=maintenance_ratio,
             )
-        self.idx = idx
+        self.idx = idx.as_unit("ns") if chronology is not None else idx
+        idx = self.idx
         self.symbols = list(symbols)
         self.symbols_tuple = tuple(symbols)
         self.market_arrays = market_arrays
@@ -2202,7 +2220,7 @@ class RustReactiveSessionAdapter:
         self.maintenance_ratio = float(maintenance_ratio)
         self.slippage = float(slippage)
         self.use_funding = bool(use_funding)
-        self.event_contract = get_event_clock_contract(event_contract)
+        self.event_contract = get_event_clock_contract(4 if chronology is not None else event_contract)
         self.retain_terminal_orders = bool(retain_terminal_orders)
         self.score_requirements = score_requirements
         self.scalar_score = bool(
@@ -2338,7 +2356,17 @@ class RustReactiveSessionAdapter:
                 np.ascontiguousarray(self.fee_rates, dtype=np.float64),
                 float(initial_capital), float(maintenance_ratio), float(slippage), bool(use_funding),
             )
-            if not hasattr(self._core, "set_event_contract"):
+            if chronology is not None:
+                from ..core.generated_chronology_contracts import CHRONOLOGY_BUNDLE_FINGERPRINT
+
+                self._core.set_chronological_ohlc(
+                    np.asarray(chronology.opening_ns, dtype=np.int64), chronology.path,
+                    np.ascontiguousarray(constraints.min_notional, dtype=np.float64),
+                    CHRONOLOGY_BUNDLE_FINGERPRINT,
+                )
+                self._core.set_chronological_order_views(True)
+                self._core.set_chronological_order_journal(True)
+            elif not hasattr(self._core, "set_event_contract"):
                 if self.event_contract.contract_code != 2:
                     raise NativeEventRustBackendError(
                         "installed _quantbt_native wheel does not expose versioned event contracts"
@@ -2349,11 +2377,11 @@ class RustReactiveSessionAdapter:
             # the Python adapter.  Other projections are requested only when
             # the strategy/ledger can observe them.
             output_mask = _FULL_OUTPUT_POSITIONS
-            if self.retain_fill_ledger or self.emit_context_fills:
+            if chronology is not None or self.retain_fill_ledger or self.emit_context_fills:
                 output_mask |= _FULL_OUTPUT_FILLS
-            if self.retain_event_ledger or self.emit_context_events:
+            if chronology is not None or self.retain_event_ledger or self.emit_context_events:
                 output_mask |= _FULL_OUTPUT_EVENTS
-            if self.emit_context_active_orders:
+            if chronology is None and self.emit_context_active_orders:
                 output_mask |= _FULL_OUTPUT_ACTIVE_ORDERS
             self._core.set_output_mask(output_mask)
         elif self._prepared_market_core_capable and hasattr(self._module, "PreparedMarketCore"):
@@ -2398,6 +2426,12 @@ class RustReactiveSessionAdapter:
                 False,
             )
         self.size_helper = self._size_order
+        self._chronology_projection = None
+        self._chronology_last_payload = None
+        if chronology is not None:
+            from .native_event_chronological_rust import RustChronologyProjection
+
+            self._chronology_projection = RustChronologyProjection(self)
 
     @property
     def current_pos(self) -> np.ndarray:
@@ -2499,8 +2533,11 @@ class RustReactiveSessionAdapter:
                 raise NativeEventRustBackendError(
                     f"quantity preflight received unknown symbol={command.symbol!r}"
                 ) from exc
-            close = float(self.market_arrays.closes[int(bar), column])
-            price = float(command.price) if command.price is not None else close
+            # V4 admits notional at the actual eligible native fill point.
+            # Quantity/lot filtering must not read that bar's future close.
+            price = (1.0 if self.chronology is not None else
+                     float(command.price) if command.price is not None else
+                     float(self.market_arrays.closes[int(bar), column]))
             signed = command.signed_qty
             quantity = abs(
                 quantize_signed_quantity(
@@ -2509,15 +2546,24 @@ class RustReactiveSessionAdapter:
                     float(self.contract_sizes[column]),
                     float(self.constraints.qty_step[column]),
                     float(self.constraints.min_qty[column]),
-                    float(self.constraints.min_notional[column]),
+                    0.0 if self.chronology is not None else float(self.constraints.min_notional[column]),
                 )
             )
             if quantity <= 0.0:
                 continue
             if abs(quantity - float(command.qty)) > 1e-12:
-                out.append(replace(command, qty=quantity))
+                actual = replace(command, qty=quantity)
+                out.append(actual)
+                if self.chronology is not None and self.retain_terminal_orders:
+                    self._chronology_source_commands.append((actual, command))
             else:
                 out.append(command)
+        if self.chronology is not None and self.retain_terminal_orders:
+            retained = {id(command) for command in out}
+            self._chronology_dropped_commands.extend(command for command in commands
+                if command.action in (OrderAction.PLACE, OrderAction.REPLACE)
+                and id(command) not in retained
+                and not any(original is command for _, original in self._chronology_source_commands))
         self.execution_counters["commands_quantized"] += len(commands)
         return tuple(out)
 
@@ -2537,6 +2583,11 @@ class RustReactiveSessionAdapter:
             )
 
     def schedule(self, bar: int, commands: Sequence[OrderCommand]) -> None:
+        if self.chronology is not None:
+            if commands and (int(bar) <= self.processed_bar or int(bar) <= 0):
+                raise ValueError("chronological commands must follow the opening observation and cannot backdate")
+            for command in commands:
+                self.chronology.validate_expiry(self.idx, command)
         if any(command.activation_policy is not OrderActivationPolicy.IMMEDIATE for command in commands) and not self._parent_outcomes_capable:
             raise NativeEventRustBackendError('parent-dependent requests require native_event_parent_outcomes_v1')
         if commands and int(bar) < len(self.idx):
@@ -2550,6 +2601,8 @@ class RustReactiveSessionAdapter:
         bar as the compatibility command path.
         """
 
+        if self.chronology is not None:
+            raise NotImplementedError("chronological V4 primitive writer requires its own qualified identity contract")
         if not self._full_contract:
             raise NativeEventRustBackendError(
                 "numeric command batches require native_event_v2_full_contract"
@@ -2723,6 +2776,8 @@ class RustReactiveSessionAdapter:
                     )
                     command_count = len(commands)
                 batch = None
+                if self._chronology_projection is not None:
+                    self._chronology_projection.prepare(commands, full_codes, full_values, full_expiry)
             else:
                 batch = compile_rust_r1_command_batch(
                     commands,
@@ -2733,11 +2788,15 @@ class RustReactiveSessionAdapter:
                 command_count = len(commands)
             try:
                 if self._full_contract:
-                    for command in commands:
-                        if command.order_id:
-                            self._commands_by_id[command.order_id] = command
-                    step_method = getattr(self._core, "step_typed", self._core.step)
-                    payload = step_method(current_bar, full_codes, full_values, full_expiry)
+                    if self._chronology_projection is not None:
+                        payload, views, journal = self._chronology_projection.step_native(
+                            self._core, current_bar, full_codes, full_values, full_expiry)
+                    else:
+                        for command in commands:
+                            if command.order_id:
+                                self._commands_by_id[command.order_id] = command
+                        step_method = getattr(self._core, "step_typed", self._core.step)
+                        payload = step_method(current_bar, full_codes, full_values, full_expiry)
                 else:
                     for command in batch.commands:
                         if command.order_id:
@@ -2745,7 +2804,7 @@ class RustReactiveSessionAdapter:
                     payload = self._core.step(current_bar, batch.codes, batch.values, batch.expiry)
             except Exception as exc:
                 self.poisoned = True
-                raise NativeProtocolError(
+                error = NativeProtocolError(
                     f"Rust reactive step failed: {type(exc).__name__}: {exc}",
                     context=EngineErrorContext(
                         NativeProtocolError.error_code,
@@ -2753,8 +2812,18 @@ class RustReactiveSessionAdapter:
                         bar_index=int(current_bar),
                         timestamp_ns=int(self.idx.asi8[current_bar]),
                     ),
-                ) from exc
-            self._consume_step(current_bar, payload)
+                )
+                error.quantbt_partial_owner = self
+                raise error from exc
+            try:
+                if self._chronology_projection is not None:
+                    self._chronology_projection.consume(current_bar, payload, views, journal)
+                else:
+                    self._consume_step(current_bar, payload)
+            except Exception as exc:
+                self.poisoned = True
+                exc.quantbt_partial_owner = self
+                raise
             self.processed_bar = current_bar
             self.execution_counters["bars_processed"] += 1
             self.execution_counters["commands_compiled"] += int(command_count)
@@ -2764,14 +2833,17 @@ class RustReactiveSessionAdapter:
                 if self._full_contract
                 else batch.codes.nbytes + batch.values.nbytes + batch.expiry.nbytes
             )
-            self.execution_counters["pyo3_calls"] += 1
-            self.execution_counters["gil_reacquisitions"] += 1
+            self.execution_counters["pyo3_calls"] += 3 if self.chronology is not None else 1
+            self.execution_counters["gil_reacquisitions"] += 3 if self.chronology is not None else 1
             self.execution_counters["command_bytes_copied"] = self.execution_counters["bytes_copied_to_rust"]
             self.execution_counters["native_step_ns"] = self.execution_counters.get("native_step_ns", 0) + (
                 perf_counter_ns() - step_started_ns
             )
 
     def _consume_step(self, bar: int, payload) -> None:
+        self._consume_legacy_step(bar, payload)
+
+    def _consume_legacy_step(self, bar: int, payload) -> None:
         read, has = step_access(payload)
         projection = self._projection
         projection.equity = float(read("equity", 0.0))
@@ -2949,7 +3021,9 @@ class RustReactiveSessionAdapter:
                 group_id = None
                 oco_group_id = None
             order_id = self._id_from_code(int(order_code))
-            command = self._commands_by_id.get(order_id or "")
+            chronological = getattr(self, "_chronology_projection", None)
+            command = (chronological.creators.get(int(order_code)) if chronological is not None
+                       else self._commands_by_id.get(order_id or ""))
             side = OrderSide.BUY if int(side_sign) > 0 else OrderSide.SELL
             kind = {
                 _R1_ORDER_MARKET: OrderType.MARKET,
@@ -2984,6 +3058,9 @@ class RustReactiveSessionAdapter:
         """Fetch the terminal active-order report without another native step."""
 
         if self.emit_context_active_orders:
+            return self._active_snapshot_cache
+        if self._chronology_projection is not None:
+            self._active_snapshot_cache = self._chronology_projection.materialize_active()
             return self._active_snapshot_cache
         if not self._full_contract or not hasattr(self._core, "terminal_active_orders"):
             return self._active_snapshot_cache
@@ -3026,6 +3103,9 @@ class RustReactiveSessionAdapter:
         self._commands_by_id.clear()
         self._id_to_code.clear()
         self._id_values.clear()
+        if self._chronology_projection is not None:
+            self._chronology_projection.reset()
+            self._chronology_last_payload = None
         self._active_snapshot_cache = self.empty_active_orders
         self.processed_bar = -1
         self.generation += 1

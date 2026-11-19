@@ -201,6 +201,13 @@ _LEGACY_EVENT_TO_LIFECYCLE_KIND = {
     ORDER_EVENT_REJECT: LifecycleEventKind.REJECT,
 }
 
+_CHRONOLOGY_RUST_CAPABILITIES = (
+    "native_event_chronological_step_v1",
+    "native_event_chronological_order_views_v1",
+    "native_event_chronological_order_journal_v1",
+)
+
+
 def _event_engine_name(clock: EventClockContract, suffix: str) -> str:
     version = f"v{clock.contract_version}"
     return f"event_{version}_{suffix}"
@@ -261,8 +268,8 @@ class NativeEventConfig:
             if not isinstance(self.execution_contract, ChronologicalOHLCV1):
                 raise ValueError("V4 requires a ChronologicalOHLCV1 request with explicit path and opening clocks")
             requested = str(self.native_backend or os.environ.get("QUANTBT_NATIVE_BACKEND", "auto")).lower().strip()
-            if requested not in {"python", "auto"} or self.reactive_runtime != "legacy_python_loop":
-                raise NotImplementedError("chronological V4 currently requires the Python owner, not Rust/numeric execution")
+            if requested == "replay_certified" or self.reactive_runtime != "legacy_python_loop":
+                raise NotImplementedError("chronological V4 does not support replay or numeric co-runtime execution")
         else:
             object.__setattr__(self, "execution_contract", clock)
         object.__setattr__(self, "native_static_abi", _normalize_native_static_abi(self.native_static_abi))
@@ -2026,7 +2033,9 @@ class NativeEventBackend:
         self._backend_selection = resolve_native_event_backend(
             requested=config.native_backend,
             backend_policy=config.backend_policy,
+            workload_id=("event_chronological_v4" if config.chronology is not None else "event_python_callback_v2_v3"),
             execution_contract_id=get_event_clock_contract(config.execution_contract).contract_id,
+            required_capabilities=(() if config.chronology is None else _CHRONOLOGY_RUST_CAPABILITIES),
             defer_explicit_error=True,
         )
         # Keys use object identity in addition to the immutable market
@@ -2894,6 +2903,8 @@ class NativeEventBackend:
         execution semantics fail explicitly under backend='rust' rather than
         silently switching domain behavior.
         """
+        if self.config.chronology is not None:
+            kwargs.setdefault("chronology", self.config.chronology)
         if backend_selection.resolved == "rust":
             key = self._reactive_market_cache_key(kwargs)
             cached_core = self._rust_prepared_market_cores.get(key)
@@ -2907,8 +2918,6 @@ class NativeEventBackend:
                     size_bytes=self._reactive_market_bytes(kwargs),
                 )
             return session
-        if self.config.chronology is not None:
-            kwargs["chronology"] = self.config.chronology
         return _NativeEventReactiveSession(**kwargs)
 
     def _backend_selection_metadata(
@@ -3233,7 +3242,7 @@ class NativeEventBackend:
         _prepared_leverages: Optional[np.ndarray] = None,
         _prepared_fee_rates: Optional[np.ndarray] = None,
         _prepared_quantity_constraints=None,
-        execution_contract: Optional[Union[str, EventClockContract]] = None,
+        execution_contract: Optional[Union[str, EventClockContract, ChronologicalOHLCV1]] = None,
         diagnostics_enabled: Optional[bool] = None,
         _force_python_backend: bool = False,
     ) -> BacktestResultV2:
@@ -3290,8 +3299,8 @@ class NativeEventBackend:
             if chronology is None:
                 raise ValueError("V4 requires a ChronologicalOHLCV1 request")
             requested = str(self.config.native_backend or os.environ.get("QUANTBT_NATIVE_BACKEND", "auto")).lower().strip()
-            if requested not in {"python", "auto"}:
-                raise NotImplementedError("chronological V4 Rust execution is not implemented")
+            if requested == "replay_certified":
+                raise NotImplementedError("chronological V4 does not support replay-certified execution")
         elif chronology is not None:
             raise ValueError("chronological profile cannot execute with a legacy clock override")
         if _prepared_quantity_constraints is not None:
@@ -3410,7 +3419,7 @@ class NativeEventBackend:
         if any(command.activation_policy is not OrderActivationPolicy.IMMEDIATE for command in command_rows):
             required.add('native_event_parent_outcomes_v1')
         if chronology is not None:
-            required.add(EVENT_LIFECYCLE_V4_CHRONOLOGICAL)
+            required.update(_CHRONOLOGY_RUST_CAPABILITIES)
         if clock.contract_id == EVENT_LIFECYCLE_V3_NEXT_OPEN:
             required.update(
                 {
@@ -3422,7 +3431,7 @@ class NativeEventBackend:
         static_selection = resolve_native_event_backend(
             requested=self.config.native_backend,
             backend_policy=self.config.backend_policy,
-            workload_id="event_static_tape_v2_v3",
+            workload_id=("event_chronological_v4" if chronology is not None else "event_static_tape_v2_v3"),
             execution_contract_id=clock.contract_id,
             strategy_mode="static_commands",
             profile=level,
@@ -4017,9 +4026,7 @@ class NativeEventBackend:
         )
         if self.config.chronology is not None:
             if kernel_mode != "single_pass" or runtime != "legacy_python_loop" or self.config.audit_mode not in {None, "native_trace"}:
-                raise NotImplementedError("chronological callbacks require single_pass Python and native_trace audit, without hidden replay")
-            if backend_selection.resolved != "python":
-                raise NotImplementedError("chronological V4 requires the Python owner")
+                raise NotImplementedError("chronological callbacks require single_pass, legacy_python_loop and native_trace audit, without hidden replay")
         if backend_selection.resolved == "replay_certified":
             kernel_mode = "replay_certified"
         requested_report_level = self.config.report_level if report_level is None else report_level
@@ -4078,9 +4085,13 @@ class NativeEventBackend:
                     or hasattr(strategy, "native_context_requirements")
                 ),
                 required_capabilities=(
-                    ("native_event_v2_full_contract",)
-                    if backend_selection.extension.capabilities.get("native_event_v2_full_contract", False)
-                    else ()
+                    _CHRONOLOGY_RUST_CAPABILITIES
+                    if self.config.chronology is not None
+                    else (
+                        ("native_event_v2_full_contract",)
+                        if backend_selection.extension.capabilities.get("native_event_v2_full_contract", False)
+                        else ()
+                    )
                 ),
                 metadata=(
                     ("context_mode", strategy_adapter.requirements.context_mode),

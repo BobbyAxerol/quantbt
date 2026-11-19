@@ -27,10 +27,8 @@ def validate_sink(level, sink, path):
 def run_static(backend, *, chronology, compiled, commands, level, plan, selection,
                quantity_preflight, audit_sink, audit_sink_path, idx, symbols,
                market_arrays, opens_arr, constraints, contract_sizes, leverages, fee_rates):
-    from .native_event import _NativeEventReactiveSession, NativeEventScoreRequirements
+    from .native_event import NativeEventScoreRequirements
 
-    if selection.resolved != "python":
-        raise NotImplementedError("chronological V4 requires the Python owner")
     validate_sink(level, audit_sink, audit_sink_path)
     if len(compiled.sorted_commands) != len(commands) or any(
         commands[original] is not command for original, command in compiled.sorted_commands
@@ -49,7 +47,8 @@ def run_static(backend, *, chronology, compiled, commands, level, plan, selectio
         need_terminal_orders=plan.keep_command_terminal_state,
         need_context_fills=False, need_context_events=False, need_context_active_orders=False,
         need_context_positions=False, need_context_margin=False)
-    owner = _NativeEventReactiveSession(idx=idx, symbols=symbols, market_arrays=market_arrays,
+    owner = backend._create_reactive_session(backend_selection=selection,
+        idx=idx, symbols=symbols, market_arrays=market_arrays,
         opens_arr=opens_arr, volumes_arr=np.zeros_like(opens_arr), constraints=constraints,
         contract_sizes=contract_sizes, leverages=leverages, fee_rates=fee_rates,
         initial_capital=backend.config.account.initial_capital,
@@ -76,7 +75,7 @@ def run_static(backend, *, chronology, compiled, commands, level, plan, selectio
             replay_result=None, primary_commands=ordered, quantity_preflight=quantity_preflight,
             audit_sink=audit_sink, audit_sink_path=audit_sink_path)
         result.metadata.update(backend._backend_selection_metadata(selection))
-        result.metadata.update(engine="event_v4_static_single_pass", state_owner="python",
+        result.metadata.update(engine="event_v4_static_single_pass", state_owner=selection.resolved,
             authoritative_mutable_state_count=1, primary_engine_runs=1, oracle_engine_runs=0,
             static_python_strategy_callbacks=0, compiled_preparation_reused=True)
         if level == "audit" and audit_sink == "memory":

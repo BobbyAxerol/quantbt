@@ -7,7 +7,7 @@ This table is the release-facing contract for the optional Rust companion. Autom
 ## Registry
 
 - Product registry: `quantbt-native-event-product-v1` schema `1`
-- Product fingerprint: `e70e73d02d91c4715787012f3e620bef2ca8b06301e7fef0b0b9fc78d0156af1`
+- Product fingerprint: `1067eca0f519f02a5995253937abf0265b7f8c63f7a2a827d5446f1f7ccffc25`
 - Lifecycle registry fingerprint: `601d639f1c398ac81f3c8231c30d067372c80e71ae4e5f097182f00c5c91f05d`
 - Core distribution: `quantbt-engine==1.2.1`
 - Native distribution: `quantbt-native==0.4.4` (published: `false`)
@@ -51,6 +51,7 @@ The `Auto profiles` column is the exact profile shape eligible for generated `ba
 
 | Workload | Contracts | Strategy mode | Auto profiles | Maturity | Auto |
 |---|---|---|---|---|---|
+| `event_chronological_v4` | `event_lifecycle_v4_chronological` | `static_commands, python_callback_compat` | `score, minimal, standard, audit` | `experimental` | `false` |
 | `event_static_tape_v2_v3` | `event_lifecycle_v2_next_bar_close, event_lifecycle_v3_next_open` | `static_commands` | `score, minimal, standard, audit` | `certified` | `false` |
 | `event_python_callback_v2_v3` | `event_lifecycle_v2_next_bar_close, event_lifecycle_v3_next_open` | `python_callback_compat` | `score, minimal, standard, audit` | `experimental` | `false` |
 | `native_strategy_ir_v1` | `event_lifecycle_v2_next_bar_close, event_lifecycle_v3_next_open` | `ir_v1` | `score` | `promoted` | `true` |

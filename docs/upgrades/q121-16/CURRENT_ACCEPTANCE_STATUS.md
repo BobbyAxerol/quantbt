@@ -21,6 +21,20 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**P0 bounded public Rust integration,19November2026UTC:**
+[report](EVENT_CHRONOLOGY_PUBLIC_RUST_REPORT.md),
+[index](event_chronology_public_rust_result.json).318unique qualified source/
+cold nodes(314+four exact oracle nodes),861Rust nodes andone exact default wheel.
+Fifty unique public account attempts:49successful runtime returns,one failed
+adaptation reconstructed from saved committed owner facts;all50cold accounting
+controlsPASS,no financialretry. Opening gaps still permit valid reducing exits;
+true opening maintenance failure still liquidates. The two original runtime/
+oracle FAIL receipts remain,not relabeled. V4static/callback now use the existing
+Rust owner through experimental explicit-only routing;V2/V3/defaults frozen.
+This supersedes the earlier raw-boundary-only state for this bounded public
+scope. Batched/compiledNumba/wholepublicmatrix/WFO/installedcorepair,fullP0/P1--3,
+CountOnlyreporting andremaining16.7/16.8stay OPEN. NoCI/release or speed claim.
+
 **P0 typed order views,19November2026UTC:**
 [report](EVENT_CHRONOLOGY_ORDER_VIEWS_REPORT.md),
 [index](event_chronology_order_views_result.json).52source tests/845uniqueRust

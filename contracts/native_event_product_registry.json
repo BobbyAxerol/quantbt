@@ -343,7 +343,7 @@
     }
   },
   "stable_capability_matrix": {
-    "version": "full-contract-v3-parent-outcomes-0.4",
+    "version": "full-contract-v4-chronology-transports-0.4",
     "capabilities": {
       "single_symbol": true,
       "market": true,
@@ -362,6 +362,9 @@
       "fok": true,
       "parent_child": true,
       "late_parent_attachment": true,
+      "chronological_step_v1": true,
+      "chronological_order_views_v1": true,
+      "chronological_order_journal_v1": true,
       "oco": true,
       "funding": true,
       "liquidation": true,
@@ -369,6 +372,9 @@
     }
   },
   "capability_normalization": {
+    "chronological_step_v1": ["native_event_chronological_step_v1"],
+    "chronological_order_views_v1": ["native_event_chronological_order_views_v1"],
+    "chronological_order_journal_v1": ["native_event_chronological_order_journal_v1"],
     "single_symbol": [
       "native_event_v2_full_contract",
       "reactive_session",
@@ -545,6 +551,9 @@
     "native_event_v2_tif_expiry",
     "native_event_v2_relationships",
     "native_event_parent_outcomes_v1",
+    "native_event_chronological_step_v1",
+    "native_event_chronological_order_views_v1",
+    "native_event_chronological_order_journal_v1",
     "native_event_v2_quantity_preflight",
     "event_contract_registry_v1",
     "event_lifecycle_v2_next_bar_close",
@@ -601,6 +610,21 @@
     "rust_intrabar_prepared_market_v1"
   ],
   "workloads": [
+    {
+      "id": "event_chronological_v4",
+      "contracts": ["event_lifecycle_v4_chronological"],
+      "strategy_modes": ["static_commands", "python_callback_compat"],
+      "profiles": ["score", "minimal", "standard", "audit"],
+      "max_symbols": null,
+      "account_models": ["linear_quote_settled_gross_cross"],
+      "portfolio_modes": [],
+      "package_policies": [],
+      "trace_schemas": ["canonical-execution-trace-v1"],
+      "maturity": "experimental",
+      "platforms": ["cpython-3.11+", "linux-x86_64-local"],
+      "auto_promotion": false,
+      "promotion_hold_reason": "explicit_only_chronological_public_qualification_pending"
+    },
     {
       "id": "event_static_tape_v2_v3",
       "contracts": [

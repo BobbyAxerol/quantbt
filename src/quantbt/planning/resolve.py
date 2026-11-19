@@ -55,6 +55,7 @@ def _promotion_context(
         workload_id=native_event_workload_id(
             workload=request.workload.value,
             strategy_mode=request.strategy_mode.value,
+            execution_contract_id=request.execution_contract_id,
         ),
         execution_contract_id=request.execution_contract_id,
         strategy_mode=request.strategy_mode.value,

@@ -10,14 +10,20 @@ use quantbt_domain::generated_chronology_contracts::{
     CHRONOLOGY_BUNDLE_FINGERPRINT, CONTRACT_CODE, CONTRACT_ID,
 };
 use quantbt_engine::session::chronology::{
-    ChronologicalCommandDispositionV1, ChronologicalOHLCV1, ChronologyPhaseV1, ChronologyPointV1,
-    ChronologyRecordV1, ModeledPathV1,
+    ChronologicalCommandDispositionV1, ChronologicalOHLCV1, ChronologicalOrderTransitionV1,
+    ChronologyPhaseV1, ChronologyPointV1, ChronologyRecordV1, ModeledPathV1,
 };
 use std::collections::HashSet;
 
 const SNAPSHOT_SCHEMA: &str = "quantbt.native_event.chronology_step.v1";
 const MAX_TUPLE_CELLS: usize = 100_000;
 const ORDER_VIEWS_SCHEMA: &str = "quantbt.native_event.chronology_order_views.v1";
+const ORDER_JOURNAL_SCHEMA: &str = "quantbt.native_event.chronology_order_journal.v1";
+
+pub(crate) struct OrderJournalSnapshot {
+    bar: usize,
+    records: Vec<ChronologicalOrderTransitionV1>,
+}
 
 pub(crate) struct OrderViewsSnapshot {
     bar: usize,
@@ -89,6 +95,7 @@ pub(crate) fn configure(
         .map_err(PyValueError::new_err)?;
     owner.chronology_order_views_enabled = false;
     owner.chronology_last_order_views = None;
+    owner.chronology_last_order_journal = None;
     Ok(())
 }
 
@@ -109,6 +116,29 @@ fn retain_order_views(owner: &mut FullReactiveSessionCore, bar: usize) {
     owner.chronology_last_order_views = owner
         .chronology_order_views_enabled
         .then(|| OrderViewsSnapshot::capture(&owner.inner, bar));
+}
+
+pub(crate) fn configure_order_journal(
+    owner: &mut FullReactiveSessionCore,
+    retain: bool,
+) -> PyResult<()> {
+    owner
+        .inner
+        .set_chronological_order_journal(retain)
+        .map_err(PyValueError::new_err)?;
+    owner.chronology_last_order_journal = None;
+    Ok(())
+}
+
+fn retain_order_journal(owner: &mut FullReactiveSessionCore, bar: usize) {
+    owner.chronology_last_order_journal =
+        owner
+            .inner
+            .chronological_order_journal()
+            .map(|records| OrderJournalSnapshot {
+                bar,
+                records: records.to_vec(),
+            });
 }
 
 pub(crate) fn require_legacy_route(session: &full::FullSession) -> PyResult<()> {
@@ -184,6 +214,7 @@ pub(crate) fn step(
     );
     owner.chronology_last_records = owner.inner.chronological_records().to_vec();
     retain_order_views(owner, bar);
+    retain_order_journal(owner, bar);
     let begin = owner.chronology_semantic_cursor;
     owner.chronology_last_step = Some(SnapshotIdentity {
         bar,
@@ -219,7 +250,7 @@ pub(crate) fn step(
         let _ = error
             .value(py)
             .setattr("quantbt_chronology_snapshot", payload);
-        return Err(attach_order_views(owner, py, error));
+        return Err(attach_order_outputs(owner, py, error));
     }
     Ok(payload)
 }
@@ -233,16 +264,217 @@ fn output_error(owner: &mut FullReactiveSessionCore, py: Python<'_>, error: PyEr
             .value(py)
             .setattr("quantbt_session_diagnostics", payload);
     }
-    attach_order_views(owner, py, error)
+    attach_order_outputs(owner, py, error)
 }
 
-fn attach_order_views(owner: &FullReactiveSessionCore, py: Python<'_>, error: PyErr) -> PyErr {
+fn attach_order_outputs(owner: &FullReactiveSessionCore, py: Python<'_>, error: PyErr) -> PyErr {
     if let Ok(payload) = order_views(owner, py, true) {
         let _ = error
             .value(py)
             .setattr("quantbt_chronology_order_views", payload);
     }
+    if let Ok(payload) = order_journal(owner, py) {
+        let _ = error
+            .value(py)
+            .setattr("quantbt_chronology_order_journal", payload);
+    }
     error
+}
+
+pub(crate) fn order_journal(
+    owner: &FullReactiveSessionCore,
+    py: Python<'_>,
+) -> PyResult<Py<PyDict>> {
+    let identity = owner.chronology_last_step.ok_or_else(|| {
+        PyValueError::new_err("no committed typed chronology boundary for order journal")
+    })?;
+    let base = owner.chronology_last_base.as_ref().ok_or_else(|| {
+        PyValueError::new_err("committed chronology order journal is missing its base")
+    })?;
+    let status = owner.inner.runtime_status();
+    let profile = owner.inner.chronological_profile().ok_or_else(|| {
+        PyValueError::new_err("committed chronology order journal is missing its profile")
+    })?;
+    if owner.inner.event_contract_code != CONTRACT_CODE
+        || status.committed_bar != Some(identity.bar)
+        || status.next_bar
+            != identity
+                .bar
+                .checked_add(1)
+                .ok_or_else(|| PyValueError::new_err("chronology order journal bar overflow"))?
+        || status.uncertain_bar.is_some()
+        || status.tentative_bar.is_some()
+    {
+        return Err(PyValueError::new_err(
+            "chronology order journal requires its exact committed non-tentative boundary",
+        ));
+    }
+    let records = if owner.inner.chronological_order_journal().is_some() {
+        let journal = owner
+            .chronology_last_order_journal
+            .as_ref()
+            .filter(|journal| journal.bar == identity.bar)
+            .ok_or_else(|| {
+                PyValueError::new_err("committed chronology order journal is missing")
+            })?;
+        Some(journal.records.as_slice())
+    } else {
+        if owner.chronology_last_order_journal.is_some() {
+            return Err(PyValueError::new_err(
+                "chronology order journal capture identity mismatch",
+            ));
+        }
+        None
+    };
+    let opening = *profile.opening_ns().get(identity.bar).ok_or_else(|| {
+        PyValueError::new_err("chronology order journal bar is outside opening clocks")
+    })?;
+    let closing = owner
+        .inner
+        .timestamp_ns_at(identity.bar)
+        .map_err(PyValueError::new_err)?;
+    emit_order_journal(
+        py,
+        identity.bar,
+        records,
+        base.event_count,
+        base.fill_count,
+        opening,
+        closing,
+        owner.inner.market.n_symbols,
+    )
+}
+
+#[allow(clippy::too_many_arguments)]
+fn emit_order_journal(
+    py: Python<'_>,
+    bar: usize,
+    records: Option<&[ChronologicalOrderTransitionV1]>,
+    events: i64,
+    fills: i64,
+    opening: i64,
+    closing: i64,
+    symbols: usize,
+) -> PyResult<Py<PyDict>> {
+    let bar = i64::try_from(bar)
+        .map_err(|_| PyValueError::new_err("chronology order journal bar exceeds i64"))?;
+    if events < 0 || fills < 0 {
+        return Err(PyValueError::new_err(
+            "chronology order journal has invalid native counts",
+        ));
+    }
+    let mut budget = TupleBudget::default();
+    budget.add(4)?;
+    if let Some(records) = records {
+        budget.rows(records.len(), 24)?;
+        let mut previous_offsets = (0, 0);
+        let mut previous_point = (0, -1, 0.0);
+        for row in records {
+            validate_point(row.point, opening, closing)?;
+            finite(&[row.qty, row.price, row.trigger, row.filled_qty])?;
+            let offsets = (row.event_offset, row.fill_offset);
+            let point = (
+                phase_code(row.point.phase),
+                row.point.segment,
+                row.point.fraction,
+            );
+            let status_valid = match row.event_kind {
+                0 | 3 | 6 => row.status == 0 && row.filled_qty == 0.0,
+                1 | 5 => row.status == 2,
+                2 => [0, 2].contains(&row.status) && row.filled_qty == 0.0,
+                4 => {
+                    [0, 1].contains(&row.status) && row.filled_qty > 0.0 && row.fill_offset < fills
+                }
+                7 => row.status == 3 && row.reject_code > 0 && row.filled_qty == 0.0,
+                _ => false,
+            };
+            if !status_valid
+                || row.event_offset < previous_offsets.0
+                || row.event_offset >= events
+                || row.fill_offset < previous_offsets.1
+                || row.fill_offset > fills
+                || point < previous_point
+                || row.order_id < 0
+                || row.symbol < 0
+                || row.symbol as usize >= symbols
+                || ![-1, 1].contains(&row.side)
+                || !(0..=3).contains(&row.order_type)
+                || row.qty <= 0.0
+                || row.price < 0.0
+                || row.trigger < 0.0
+                || row.filled_qty < 0.0
+                || row.filled_qty > row.qty
+                || (matches!(row.order_type, 1 | 3) && row.price <= 0.0)
+                || (matches!(row.order_type, 2 | 3) && row.trigger <= 0.0)
+                || !(0..=3).contains(&row.tif)
+                || !(0..=1).contains(&row.flags)
+                || [row.parent_id, row.group_id, row.oco_id]
+                    .iter()
+                    .any(|id| *id < -1)
+                || !(0..=2).contains(&row.activation)
+                || ![0, 1].contains(&row.waiting_parent)
+                || (row.event_kind == 6 && row.waiting_parent != 0)
+                || row.source_command_index < -1
+                || !(0..=8).contains(&row.reject_code)
+                || (!matches!(row.event_kind, 1 | 7) && row.reject_code != 0)
+            {
+                return Err(PyValueError::new_err(
+                    "chronology order journal has invalid native transition values or offsets",
+                ));
+            }
+            previous_offsets = offsets;
+            previous_point = point;
+        }
+    }
+    let payload = PyDict::new(py);
+    payload.set_item("schema", ORDER_JOURNAL_SCHEMA)?;
+    payload.set_item("bundle_fingerprint", CHRONOLOGY_BUNDLE_FINGERPRINT)?;
+    payload.set_item("bar_index", bar)?;
+    if let Some(records) = records {
+        let rows = records
+            .iter()
+            .map(|row| encode_order_transition(py, row))
+            .collect::<PyResult<Vec<_>>>()?;
+        payload.set_item("records", PyTuple::new(py, rows)?)?;
+    } else {
+        payload.set_item("records", py.None())?;
+    }
+    Ok(payload.unbind())
+}
+
+fn encode_order_transition<'py>(
+    py: Python<'py>,
+    row: &ChronologicalOrderTransitionV1,
+) -> PyResult<Bound<'py, PyTuple>> {
+    PyTuple::new(
+        py,
+        vec![
+            row.event_offset.into_py_any(py)?,
+            row.fill_offset.into_py_any(py)?,
+            phase_code(row.point.phase).into_py_any(py)?,
+            i64::from(row.point.segment).into_py_any(py)?,
+            row.point.fraction.into_py_any(py)?,
+            row.event_kind.into_py_any(py)?,
+            row.status.into_py_any(py)?,
+            row.order_id.into_py_any(py)?,
+            row.symbol.into_py_any(py)?,
+            row.side.into_py_any(py)?,
+            row.order_type.into_py_any(py)?,
+            row.qty.into_py_any(py)?,
+            row.price.into_py_any(py)?,
+            row.trigger.into_py_any(py)?,
+            row.tif.into_py_any(py)?,
+            row.flags.into_py_any(py)?,
+            row.parent_id.into_py_any(py)?,
+            row.group_id.into_py_any(py)?,
+            row.oco_id.into_py_any(py)?,
+            row.activation.into_py_any(py)?,
+            row.waiting_parent.into_py_any(py)?,
+            row.source_command_index.into_py_any(py)?,
+            row.filled_qty.into_py_any(py)?,
+            row.reject_code.into_py_any(py)?,
+        ],
+    )
 }
 
 pub(crate) fn order_views(
@@ -1112,6 +1344,428 @@ mod tests {
     const OPENING: i64 = EXACT_ID + 100;
     const CLOSING: i64 = OPENING + 10;
 
+    fn order_journal_record() -> ChronologicalOrderTransitionV1 {
+        ChronologicalOrderTransitionV1 {
+            event_offset: 0,
+            fill_offset: 0,
+            point: ChronologyPointV1 {
+                phase: ChronologyPhaseV1::Open,
+                segment: -1,
+                fraction: 0.0,
+                opening_ns: OPENING,
+                closing_ns: CLOSING,
+            },
+            event_kind: 0,
+            status: 0,
+            order_id: EXACT_ID,
+            symbol: 0,
+            side: -1,
+            order_type: 3,
+            qty: 2.0,
+            price: 150.0,
+            trigger: 140.0,
+            tif: 3,
+            flags: 1,
+            parent_id: EXACT_ID + 1,
+            group_id: EXACT_ID + 2,
+            oco_id: EXACT_ID + 3,
+            activation: 1,
+            waiting_parent: 1,
+            source_command_index: EXACT_ID + 4,
+            filled_qty: 0.0,
+            reject_code: 0,
+        }
+    }
+
+    #[test]
+    fn order_journal_tuple24_exact_keys_types_ids_and_detached_ownership() {
+        Python::initialize();
+        Python::attach(|py| {
+            let mut records = vec![order_journal_record()];
+            let saved =
+                emit_order_journal(py, 1, Some(&records), 1, 0, OPENING, CLOSING, 1).unwrap();
+            let second =
+                emit_order_journal(py, 1, Some(&records), 1, 0, OPENING, CLOSING, 1).unwrap();
+            let mapping = saved.bind(py);
+            assert_eq!(mapping.len(), 4);
+            for (key, expected) in [
+                ("schema", ORDER_JOURNAL_SCHEMA),
+                ("bundle_fingerprint", CHRONOLOGY_BUNDLE_FINGERPRINT),
+            ] {
+                assert_eq!(
+                    mapping
+                        .get_item(key)
+                        .unwrap()
+                        .unwrap()
+                        .extract::<String>()
+                        .unwrap(),
+                    expected
+                );
+            }
+            assert_eq!(
+                mapping
+                    .get_item("bar_index")
+                    .unwrap()
+                    .unwrap()
+                    .extract::<i64>()
+                    .unwrap(),
+                1
+            );
+            let rows = mapping
+                .get_item("records")
+                .unwrap()
+                .unwrap()
+                .cast_into::<PyTuple>()
+                .unwrap();
+            let row = rows.get_item(0).unwrap().cast_into::<PyTuple>().unwrap();
+            assert_eq!(row.len(), 24);
+            for index in 0..24 {
+                let cell = row.get_item(index).unwrap();
+                if [4, 11, 12, 13, 22].contains(&index) {
+                    assert!(cell.is_instance_of::<PyFloat>());
+                } else {
+                    assert!(cell.is_instance_of::<PyInt>());
+                }
+            }
+            for (index, value) in [
+                (7, EXACT_ID),
+                (16, EXACT_ID + 1),
+                (17, EXACT_ID + 2),
+                (18, EXACT_ID + 3),
+                (21, EXACT_ID + 4),
+            ] {
+                assert_eq!(
+                    row.get_item(index).unwrap().extract::<i64>().unwrap(),
+                    value
+                );
+            }
+            assert_eq!(row.get_item(3).unwrap().extract::<i64>().unwrap(), -1);
+            assert_eq!(row.get_item(9).unwrap().extract::<i64>().unwrap(), -1);
+            records.clear();
+            mapping.set_item("records", py.None()).unwrap();
+            assert_eq!(row.get_item(11).unwrap().extract::<f64>().unwrap(), 2.0);
+            assert_eq!(
+                second
+                    .bind(py)
+                    .get_item("records")
+                    .unwrap()
+                    .unwrap()
+                    .cast::<PyTuple>()
+                    .unwrap()
+                    .len(),
+                1
+            );
+        });
+    }
+
+    #[test]
+    fn order_journal_none_empty_and_default_capture_cost_are_distinct() {
+        Python::initialize();
+        Python::attach(|py| {
+            let mut owner = order_views_pristine_owner();
+            let before = (
+                owner.inner.next_bar(),
+                owner.inner.equity,
+                owner.inner.engine_scan_counters(),
+            );
+            retain_order_journal(&mut owner, usize::MAX);
+            assert!(owner.chronology_last_order_journal.is_none());
+            assert!(owner.inner.chronological_order_journal().is_none());
+            assert_eq!(
+                before,
+                (
+                    owner.inner.next_bar(),
+                    owner.inner.equity,
+                    owner.inner.engine_scan_counters()
+                )
+            );
+            let off = emit_order_journal(py, 0, None, 0, 0, OPENING, CLOSING, 1).unwrap();
+            assert!(off.bind(py).get_item("records").unwrap().unwrap().is_none());
+            let empty = emit_order_journal(py, 0, Some(&[]), 0, 0, OPENING, CLOSING, 1).unwrap();
+            assert_eq!(
+                empty
+                    .bind(py)
+                    .get_item("records")
+                    .unwrap()
+                    .unwrap()
+                    .cast::<PyTuple>()
+                    .unwrap()
+                    .len(),
+                0
+            );
+            configure_order_journal(&mut owner, true).unwrap();
+            assert!(owner.inner.chronological_command_dispositions().is_none());
+            owner.reset();
+            assert!(
+                owner
+                    .inner
+                    .chronological_order_journal()
+                    .unwrap()
+                    .is_empty()
+            );
+            assert!(owner.chronological_order_journal_v1(py).is_err());
+        });
+    }
+
+    #[test]
+    fn order_journal_codec_rejects_nonfinite_units_status_offsets_and_cell_overflow() {
+        Python::initialize();
+        Python::attach(|py| {
+            let valid = order_journal_record();
+            assert!(
+                emit_order_journal(py, 1, Some(&[valid.clone()]), 1, 0, OPENING, CLOSING, 1)
+                    .is_ok()
+            );
+            let mut invalids = Vec::new();
+            let mut bad = valid.clone();
+            bad.event_offset = -1;
+            invalids.push(bad);
+            let mut bad = valid.clone();
+            bad.event_offset = 1;
+            invalids.push(bad);
+            let mut bad = valid.clone();
+            bad.fill_offset = 1;
+            invalids.push(bad);
+            let mut bad = valid.clone();
+            bad.qty = f64::NAN;
+            invalids.push(bad);
+            let mut bad = valid.clone();
+            bad.qty = 0.0;
+            invalids.push(bad);
+            let mut bad = valid.clone();
+            bad.filled_qty = 3.0;
+            invalids.push(bad);
+            let mut bad = valid.clone();
+            bad.price = -1.0;
+            invalids.push(bad);
+            let mut bad = valid.clone();
+            bad.trigger = f64::INFINITY;
+            invalids.push(bad);
+            let mut bad = valid.clone();
+            bad.status = 1;
+            invalids.push(bad);
+            let mut bad = valid.clone();
+            bad.symbol = 1;
+            invalids.push(bad);
+            let mut bad = valid.clone();
+            bad.source_command_index = -2;
+            invalids.push(bad);
+            let mut bad = valid.clone();
+            bad.waiting_parent = 2;
+            invalids.push(bad);
+            let mut bad = valid.clone();
+            bad.point.fraction = 0.5;
+            invalids.push(bad);
+            let mut bad = valid.clone();
+            bad.point.closing_ns += 1;
+            invalids.push(bad);
+            for bad in invalids {
+                assert!(
+                    emit_order_journal(py, 1, Some(&[bad]), 1, 0, OPENING, CLOSING, 1).is_err()
+                );
+            }
+            assert!(
+                emit_order_journal(py, 1, Some(&vec![valid; 4000]), 1, 0, OPENING, CLOSING, 1)
+                    .is_err()
+            );
+        });
+    }
+
+    #[test]
+    fn order_journal_codec_preserves_native_terminal_and_activation_meanings() {
+        Python::initialize();
+        Python::attach(|py| {
+            for (kind, status, filled, reject) in [
+                (0, 0, 0.0, 0),
+                (1, 2, 0.0, 1),
+                (2, 2, 0.0, 0),
+                (2, 0, 0.0, 0),
+                (3, 0, 0.0, 0),
+                (4, 1, 1.0, 0),
+                (5, 2, 0.0, 0),
+                (6, 0, 0.0, 0),
+                (7, 3, 0.0, 1),
+            ] {
+                let mut record = order_journal_record();
+                record.event_kind = kind;
+                record.status = status;
+                record.filled_qty = filled;
+                record.reject_code = reject;
+                record.waiting_parent = 0;
+                record.source_command_index = -1;
+                let payload =
+                    emit_order_journal(py, 1, Some(&[record]), 1, 1, OPENING, CLOSING, 1).unwrap();
+                let row = payload
+                    .bind(py)
+                    .get_item("records")
+                    .unwrap()
+                    .unwrap()
+                    .cast_into::<PyTuple>()
+                    .unwrap()
+                    .get_item(0)
+                    .unwrap()
+                    .cast_into::<PyTuple>()
+                    .unwrap();
+                assert_eq!(row.get_item(5).unwrap().extract::<i64>().unwrap(), kind);
+                assert_eq!(row.get_item(6).unwrap().extract::<i64>().unwrap(), status);
+                assert_eq!(row.get_item(21).unwrap().extract::<i64>().unwrap(), -1);
+                assert_eq!(row.get_item(22).unwrap().extract::<f64>().unwrap(), filled);
+                assert_eq!(row.get_item(23).unwrap().extract::<i64>().unwrap(), reject);
+            }
+        });
+    }
+
+    #[test]
+    fn order_journal_getter_rejects_uncertain_tentative_stale_and_reset_owners() {
+        Python::initialize();
+        Python::attach(|py| {
+            let mut owner = committed_order_owner(true);
+            let saved = owner.chronological_order_journal_v1(py).unwrap();
+            let before = (
+                owner.inner.next_bar(),
+                owner.inner.equity,
+                owner.event_cursor,
+                owner.chronology_semantic_cursor,
+            );
+            assert!(configure_order_journal(&mut owner, false).is_err());
+            assert!(
+                owner
+                    .inner
+                    .step_with_buffers_retaining_commit(
+                        1,
+                        &[],
+                        &[],
+                        &[],
+                        0,
+                        0,
+                        false,
+                        &mut owner.chronology_work_buffers,
+                    )
+                    .is_err()
+            );
+            assert!(owner.chronological_order_journal_v1(py).is_ok());
+            assert_eq!(
+                before,
+                (
+                    owner.inner.next_bar(),
+                    owner.inner.equity,
+                    owner.event_cursor,
+                    owner.chronology_semantic_cursor
+                )
+            );
+            owner.inner.begin_bar_transaction(2).unwrap();
+            assert!(owner.chronological_order_journal_v1(py).is_err());
+            owner.inner.abort_bar_transaction().unwrap();
+            assert!(owner.chronological_order_journal_v1(py).is_ok());
+            owner.chronology_last_order_journal.as_mut().unwrap().bar = 0;
+            assert!(owner.chronological_order_journal_v1(py).is_err());
+            owner.chronology_last_order_journal.as_mut().unwrap().bar = 1;
+            let mut code = [0; full::CODE_WIDTH];
+            code[0] = 1;
+            code[7] = EXACT_ID;
+            assert!(
+                owner
+                    .inner
+                    .step_with_buffers_retaining_commit(
+                        2,
+                        &code,
+                        &[0.0; 3],
+                        &[15],
+                        1,
+                        0,
+                        false,
+                        &mut owner.chronology_work_buffers,
+                    )
+                    .is_err()
+            );
+            assert!(owner.inner.runtime_status().uncertain_bar.is_some());
+            assert!(owner.chronological_order_journal_v1(py).is_err());
+            owner.reset();
+            assert!(owner.chronological_order_journal_v1(py).is_err());
+            assert!(
+                owner
+                    .inner
+                    .chronological_order_journal()
+                    .unwrap()
+                    .is_empty()
+            );
+            let row = saved
+                .bind(py)
+                .get_item("records")
+                .unwrap()
+                .unwrap()
+                .cast_into::<PyTuple>()
+                .unwrap()
+                .get_item(0)
+                .unwrap()
+                .cast_into::<PyTuple>()
+                .unwrap();
+            assert_eq!(row.get_item(7).unwrap().extract::<i64>().unwrap(), EXACT_ID);
+            assert_eq!(
+                row.get_item(21).unwrap().extract::<i64>().unwrap(),
+                EXACT_ID + 2
+            );
+        });
+    }
+
+    #[test]
+    fn order_journal_postcommit_exception_attaches_encodable_detached_output() {
+        Python::initialize();
+        Python::attach(|py| {
+            let mut owner = committed_order_owner(true);
+            let before = (
+                owner.inner.next_bar(),
+                owner.inner.equity,
+                owner.event_cursor,
+                owner.chronology_semantic_cursor,
+            );
+            let error = output_error(
+                &mut owner,
+                py,
+                PyValueError::new_err("synthetic postcommit codec failure"),
+            );
+            let journal = error
+                .value(py)
+                .getattr("quantbt_chronology_order_journal")
+                .unwrap()
+                .cast_into::<PyDict>()
+                .unwrap();
+            assert_eq!(journal.len(), 4);
+            assert_eq!(
+                journal
+                    .get_item("bar_index")
+                    .unwrap()
+                    .unwrap()
+                    .extract::<i64>()
+                    .unwrap(),
+                1
+            );
+            assert_eq!(
+                before,
+                (
+                    owner.inner.next_bar(),
+                    owner.inner.equity,
+                    owner.event_cursor,
+                    owner.chronology_semantic_cursor
+                )
+            );
+            assert!(owner.chronological_order_journal_v1(py).is_ok());
+            let off = order_views_committed_owner()
+                .chronological_order_journal_v1(py)
+                .unwrap();
+            assert!(off.bind(py).get_item("records").unwrap().unwrap().is_none());
+            let capabilities = crate::capabilities(py).unwrap();
+            assert!(
+                capabilities
+                    .get_item("native_event_chronological_order_journal_v1")
+                    .unwrap()
+                    .unwrap()
+                    .extract::<bool>()
+                    .unwrap()
+            );
+        });
+    }
+
     fn order_views_fixture() -> OrderViewsSnapshot {
         OrderViewsSnapshot {
             bar: 1,
@@ -1194,8 +1848,13 @@ mod tests {
     }
 
     fn order_views_committed_owner() -> FullReactiveSessionCore {
+        committed_order_owner(false)
+    }
+
+    fn committed_order_owner(retain_journal: bool) -> FullReactiveSessionCore {
         let mut owner = order_views_pristine_owner();
         configure_order_views(&mut owner, true).unwrap();
+        configure_order_journal(&mut owner, retain_journal).unwrap();
         let mut code = [0; full::CODE_WIDTH];
         code[2] = 1;
         code[3] = 1;
@@ -1228,6 +1887,7 @@ mod tests {
             );
             owner.chronology_last_records = owner.inner.chronological_records().to_vec();
             retain_order_views(&mut owner, bar);
+            retain_order_journal(&mut owner, bar);
             let begin = owner.chronology_semantic_cursor;
             owner.chronology_semantic_cursor += count;
             owner.chronology_last_step = Some(SnapshotIdentity {

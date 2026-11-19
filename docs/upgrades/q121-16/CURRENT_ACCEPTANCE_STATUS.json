@@ -4,7 +4,27 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
-    "current_source_native_status": "SCOPED_EVENT_AND_NAMED_INTRABAR_SOURCE_PASS_COMPILED_NATIVE_AND_OTHER_GATES_OPEN",
+    "public_rust_chronology": {
+      "as_of": "2026-11-19",
+      "report": "docs/upgrades/q121-16/EVENT_CHRONOLOGY_PUBLIC_RUST_REPORT.md",
+      "index": "docs/upgrades/q121-16/event_chronology_public_rust_result.json",
+      "status": "SCOPED_PUBLIC_CONTROLS_WITH_COLD_RECOVERY_FULL_P0_OPEN",
+      "unique_source_nodes_qualified": 318,
+      "rust_unique_nodes_pass": 861,
+      "public_invocations": 50,
+      "successful_runtime_returns": 49,
+      "cold_reconstructed_reports": 1,
+      "financial_reruns": 0,
+      "original_failure_receipts_retained": 2,
+      "native_wheel_sha256": "9a65614e62f5cfff21ca27dc2a54be84e5d5eba978f1c0a9e434e3cbd36f9a69",
+      "legacy_defaults_changed": false,
+      "auto_promoted": false,
+      "installed_core_pair_qualified": false,
+      "full_p0_qualified": false,
+      "whole_phase_qualified": false,
+      "ci_release": false
+    },
+    "current_source_native_status": "SCOPED_PUBLIC_RUST_V4_WITH_COLD_RECOVERY_FULL_P0_AND_OTHER_GATES_OPEN",
     "reactive_reducer_native_units": {
       "as_of": "2026-11-18",
       "report": "docs/upgrades/q121-16/REACTIVE_REDUCER_NATIVE_UNIT_REPORT.md",

@@ -1002,3 +1002,425 @@ fn native_profile_and_minimum_witnesses_survive_reset_without_mutable_aliases() 
     );
     assert!(owner.chronological_records().is_empty());
 }
+
+#[test]
+fn chronology_journal_configuration_requires_profile_and_pristine_owner() {
+    let data = market(&[[100.0; 4]; 2]);
+    let mut owner = FullSession::new(
+        data,
+        vec![1.0],
+        vec![2.0],
+        vec![0.0],
+        1000.0,
+        0.005,
+        0.0,
+        false,
+    )
+    .unwrap();
+    for retain in [false, true] {
+        assert!(owner.set_chronological_order_journal(retain).is_err());
+    }
+    assert!(owner.chronological_order_journal().is_none());
+    owner
+        .set_chronological_ohlc(
+            ChronologicalOHLCV1::new(vec![0, 10], ModeledPathV1::OHLC),
+            vec![0.0],
+        )
+        .unwrap();
+    owner.begin_bar_transaction(0).unwrap();
+    assert!(owner.set_chronological_order_journal(true).is_err());
+    owner.abort_bar_transaction().unwrap();
+    owner.set_chronological_order_journal(true).unwrap();
+    assert!(owner.chronological_command_dispositions().is_none());
+    run(&mut owner, 0, &[], 0);
+    assert!(owner.set_chronological_order_journal(false).is_err());
+}
+
+#[test]
+fn chronology_journal_cancel_all_captures_each_actual_terminal_identity() {
+    let exact = (1_i64 << 53) + 1;
+    for mask in [0, OUTPUT_ALL] {
+        let mut owner = engine(market(&[[100.0; 4]; 2]), ModeledPathV1::OHLC, 0.0);
+        owner.set_chronological_order_journal(true).unwrap();
+        run(&mut owner, 0, &[], mask);
+        let mut first = limit(exact, SIDE_BUY, 2.0, 50.0);
+        first.0[12] = exact + 10;
+        let mut second = limit(exact + 1, SIDE_SELL, 3.0, 150.0);
+        second.0[12] = -1;
+        let result = run(
+            &mut owner,
+            1,
+            &[first, second, order_view_action(ACTION_CANCEL_ALL, -1, -1)],
+            mask,
+        );
+        let rows = owner.chronological_order_journal().unwrap();
+        assert_eq!(rows.len(), 4);
+        assert_eq!(
+            (result.event_count, result.fill_count, result.canceled_count),
+            (3, 0, 2)
+        );
+        for (row, id, source, qty) in [
+            (&rows[2], exact, exact + 10, 2.0),
+            (&rows[3], exact + 1, -1, 3.0),
+        ] {
+            assert_eq!((row.event_offset, row.fill_offset), (2, 0));
+            assert_eq!(
+                (row.event_kind, row.status, row.order_id),
+                (EVENT_CANCEL, STATUS_CANCELED, id)
+            );
+            assert_eq!(row.source_command_index, source);
+            close(row.qty, qty);
+            close(row.filled_qty, 0.0);
+        }
+        assert!(owner.chronological_active_orders().order_id.is_empty());
+    }
+}
+
+#[test]
+fn chronology_journal_replace_has_old_retirement_then_new_accepted_state() {
+    let mut owner = engine(market(&[[100.0; 4]; 2]), ModeledPathV1::OLHC, 0.0);
+    owner.set_chronological_order_journal(true).unwrap();
+    run(&mut owner, 0, &[], 0);
+    let mut replacement = limit(22, SIDE_BUY, 3.0, 60.0);
+    replacement.0[0] = ACTION_REPLACE;
+    replacement.0[7] = 11;
+    replacement.0[12] = 902;
+    let result = run(
+        &mut owner,
+        1,
+        &[
+            limit(11, SIDE_BUY, 2.0, 50.0),
+            replacement,
+            order_view_action(ACTION_CANCEL, -1, 11),
+        ],
+        OUTPUT_ALL,
+    );
+    let rows = owner.chronological_order_journal().unwrap();
+    assert_eq!(rows.len(), 4);
+    assert_eq!((rows[1].event_offset, rows[2].event_offset), (1, 1));
+    assert_eq!(
+        (rows[1].event_kind, rows[1].status, rows[1].order_id),
+        (EVENT_REPLACE, STATUS_CANCELED, 11)
+    );
+    assert_eq!(
+        (rows[2].event_kind, rows[2].status, rows[2].order_id),
+        (EVENT_REPLACE, STATUS_PENDING, 22)
+    );
+    assert_eq!(
+        (rows[1].qty, rows[1].price, rows[2].qty, rows[2].price),
+        (2.0, 50.0, 3.0, 60.0)
+    );
+    assert_eq!(rows[3].order_id, 22);
+    assert_eq!(rows[3].source_command_index, 902);
+    assert_eq!(rows[3].status, STATUS_CANCELED);
+    assert_eq!(result.events[2][1], STATUS_FILLED);
+    assert_eq!(result.event_count, 3);
+}
+
+#[test]
+fn chronology_journal_amend_uses_actual_retained_quantity_and_prices() {
+    let mut owner = engine(market(&[[100.0; 4]; 2]), ModeledPathV1::OHLC, 0.0);
+    owner.set_chronological_order_journal(true).unwrap();
+    run(&mut owner, 0, &[], 0);
+    let mut first = order_view_action(ACTION_AMEND, -1, 1);
+    first.1 = [0.0, 60.0, 0.0];
+    let mut second = first;
+    second.1 = [4.0, 0.0, 80.0];
+    let result = run(
+        &mut owner,
+        1,
+        &[limit(1, SIDE_BUY, 2.0, 50.0), first, second],
+        OUTPUT_ALL,
+    );
+    let rows = owner.chronological_order_journal().unwrap();
+    assert_eq!(rows.len(), 3);
+    assert_eq!(
+        (rows[1].qty, rows[1].price, rows[1].trigger),
+        (2.0, 60.0, 0.0)
+    );
+    assert_eq!(
+        (rows[2].qty, rows[2].price, rows[2].trigger),
+        (4.0, 60.0, 80.0)
+    );
+    for (index, row) in rows.iter().enumerate().skip(1) {
+        assert_eq!(
+            (row.event_kind, row.status, row.order_id),
+            (EVENT_AMEND, STATUS_PENDING, 1)
+        );
+        assert_eq!(row.event_offset, index as i64);
+        assert_eq!(result.events[index][1], STATUS_FILLED);
+    }
+}
+
+#[test]
+fn chronology_journal_fill_clamp_records_actual_quantity_before_fill_emission() {
+    let mut owner = engine(market(&[[100.0; 4]; 3]), ModeledPathV1::OHLC, 0.0004);
+    owner.set_chronological_order_journal(true).unwrap();
+    run(&mut owner, 0, &[], 0);
+    run(&mut owner, 1, &[place(1, SIDE_BUY, 1.0)], 0);
+    let result = run(
+        &mut owner,
+        2,
+        &[reduce(place(2, SIDE_SELL, 3.0))],
+        OUTPUT_ALL,
+    );
+    let rows = owner.chronological_order_journal().unwrap();
+    assert_eq!(rows.len(), 2);
+    assert_eq!((rows[1].event_offset, rows[1].fill_offset), (1, 0));
+    assert_eq!(
+        (rows[1].event_kind, rows[1].status),
+        (EVENT_FILL, STATUS_FILLED)
+    );
+    close(rows[1].qty, 3.0);
+    close(rows[1].filled_qty, 1.0);
+    close(result.fills[0][3], rows[1].filled_qty);
+    close(result.fee, 0.04);
+    close(result.equity, 999.92);
+    assert_eq!(result.positions, vec![0.0]);
+    assert!(owner.chronological_active_orders().order_id.is_empty());
+}
+
+#[test]
+fn chronology_journal_fill_precedes_changed_activation_and_oco_retirement() {
+    let mut owner = engine(market(&[[100.0; 4]; 2]), ModeledPathV1::OHLC, 0.0);
+    owner.set_chronological_order_journal(true).unwrap();
+    run(&mut owner, 0, &[], 0);
+    let mut parent = place(1, SIDE_BUY, 1.0);
+    parent.0[10] = 77;
+    let mut child = reduce(limit(2, SIDE_SELL, 1.0, 150.0));
+    child.0[8] = 1;
+    child.0[11] = ACTIVATION_ON_PARENT_FIRST_FILL;
+    let mut sibling = limit(3, SIDE_BUY, 1.0, 50.0);
+    sibling.0[10] = 77;
+    let result = run(&mut owner, 1, &[parent, child, sibling], OUTPUT_ALL);
+    let rows = owner.chronological_order_journal().unwrap();
+    assert_eq!(rows.len(), 6);
+    assert_eq!(rows[1].waiting_parent, 1);
+    assert_eq!(
+        (
+            rows[3].event_kind,
+            rows[3].order_id,
+            rows[3].event_offset,
+            rows[3].fill_offset
+        ),
+        (EVENT_FILL, 1, 3, 0)
+    );
+    assert_eq!(
+        (
+            rows[4].event_kind,
+            rows[4].order_id,
+            rows[4].event_offset,
+            rows[4].fill_offset
+        ),
+        (EVENT_ACTIVATE, 2, 4, 1)
+    );
+    assert_eq!(rows[4].waiting_parent, 0);
+    assert_eq!(
+        (
+            rows[5].event_kind,
+            rows[5].order_id,
+            rows[5].event_offset,
+            rows[5].fill_offset
+        ),
+        (EVENT_CANCEL, 3, 5, 1)
+    );
+    assert_eq!((result.event_count, result.fill_count), (6, 1));
+}
+
+#[test]
+fn chronology_journal_expiry_and_funding_preserve_native_phase_offsets() {
+    for expiry in [20, 30] {
+        let mut owner = engine(funding_market(), ModeledPathV1::OLHC, 0.0);
+        owner.set_chronological_order_journal(true).unwrap();
+        run(&mut owner, 0, &[], 0);
+        run(&mut owner, 1, &[place(1, SIDE_BUY, 1.0)], 0);
+        let mut stop = closing_stop();
+        stop.0[4] = TIF_GTD;
+        stop.2 = expiry;
+        let result = run(&mut owner, 2, &[stop], OUTPUT_ALL);
+        let rows = owner.chronological_order_journal().unwrap();
+        assert_eq!(rows.len(), 2);
+        let terminal = &rows[1];
+        assert_eq!(
+            (terminal.event_kind, terminal.status, terminal.order_id),
+            (EVENT_EXPIRE, STATUS_CANCELED, 2)
+        );
+        assert_eq!((terminal.event_offset, terminal.fill_offset), (1, 0));
+        assert_eq!(
+            terminal.point.phase,
+            if expiry == 20 {
+                ChronologyPhaseV1::Open
+            } else {
+                ChronologyPhaseV1::Close
+            }
+        );
+        assert!(owner.chronological_records().iter().any(|record| matches!(
+            record,
+            ChronologyRecordV1::Funding {
+                event_offset: 2,
+                fill_offset: 0,
+                ..
+            }
+        )));
+        assert_eq!(result.fill_count, 0);
+        close(result.funding, 10.0);
+    }
+}
+
+#[test]
+fn chronology_journal_reject_and_liquidation_cancel_are_actual_native_releases() {
+    let mut owner = engine(market(&[[100.0; 4]; 2]), ModeledPathV1::OHLC, 0.0);
+    owner.set_chronological_order_journal(true).unwrap();
+    run(&mut owner, 0, &[], 0);
+    let result = run(&mut owner, 1, &[place(1, SIDE_BUY, 100.0)], OUTPUT_ALL);
+    let rejected = &owner.chronological_order_journal().unwrap()[1];
+    assert_eq!(
+        (rejected.event_kind, rejected.status, rejected.order_id),
+        (EVENT_REJECT, STATUS_REJECTED, 1)
+    );
+    assert_eq!((rejected.event_offset, rejected.fill_offset), (1, 0));
+    assert_eq!(rejected.reject_code, REJECT_INSUFFICIENT_MARGIN);
+    assert_eq!((result.fill_count, result.rejected_count), (0, 1));
+
+    owner.reset();
+    owner.maintenance_ratio = 0.9;
+    run(&mut owner, 0, &[], 0);
+    let result = run(
+        &mut owner,
+        1,
+        &[place(2, SIDE_BUY, 19.0), reduce(place(3, SIDE_SELL, 19.0))],
+        OUTPUT_ALL,
+    );
+    let rows = owner.chronological_order_journal().unwrap();
+    assert_eq!(rows.len(), 4);
+    assert_eq!(
+        (
+            rows[2].event_kind,
+            rows[2].event_offset,
+            rows[2].fill_offset
+        ),
+        (EVENT_FILL, 2, 0)
+    );
+    assert_eq!(
+        (rows[3].event_kind, rows[3].order_id, rows[3].status),
+        (EVENT_CANCEL, 3, STATUS_CANCELED)
+    );
+    assert_eq!((rows[3].event_offset, rows[3].fill_offset), (3, 1));
+    assert!(result.liquidated);
+    close(result.equity, 0.0);
+}
+
+#[test]
+fn chronology_journal_reset_retry_abort_checkpoint_and_opt_in_identity() {
+    let data = market(&[[100.0; 4]; 3]);
+    let mut owner = engine(Arc::clone(&data), ModeledPathV1::OHLC, 0.0);
+    owner.set_chronological_order_journal(true).unwrap();
+    run(&mut owner, 0, &[], 0);
+    assert!(owner.set_chronological_order_journal(false).is_err());
+    owner.begin_bar_transaction(1).unwrap();
+    run(&mut owner, 1, &[limit(1, SIDE_BUY, 1.0, 50.0)], 0);
+    let first = owner.chronological_order_journal().unwrap().to_vec();
+    owner.retry_bar_transaction().unwrap();
+    assert!(owner.chronological_order_journal().unwrap().is_empty());
+    run(&mut owner, 1, &[limit(1, SIDE_BUY, 1.0, 50.0)], 0);
+    assert_eq!(
+        owner.chronological_order_journal().unwrap(),
+        first.as_slice()
+    );
+    owner.abort_bar_transaction().unwrap();
+    assert!(owner.chronological_order_journal().unwrap().is_empty());
+    run(&mut owner, 1, &[limit(1, SIDE_BUY, 1.0, 50.0)], 0);
+    let saved = owner.chronological_order_journal().unwrap().to_vec();
+    let checkpoint = owner
+        .checkpoint_session(CallerStateV1::new("order-journal-v1".into(), vec![9]).unwrap())
+        .unwrap();
+    let mut restored = engine(data, ModeledPathV1::OHLC, 0.0);
+    assert!(
+        restored
+            .restore_session(&checkpoint, "order-journal-v1")
+            .is_err()
+    );
+    restored.set_chronological_order_journal(true).unwrap();
+    restored
+        .restore_session(&checkpoint, "order-journal-v1")
+        .unwrap();
+    assert_eq!(
+        restored.chronological_order_journal().unwrap(),
+        saved.as_slice()
+    );
+    run(
+        &mut owner,
+        2,
+        &[order_view_action(ACTION_CANCEL_ALL, -1, -1)],
+        0,
+    );
+    assert_eq!(
+        restored.chronological_order_journal().unwrap(),
+        saved.as_slice()
+    );
+    let next = run(&mut restored, 2, &[], 0);
+    assert_eq!(next.event_count, 0);
+    assert!(restored.chronological_order_journal().unwrap().is_empty());
+    owner.reset();
+    assert!(owner.chronological_order_journal().unwrap().is_empty());
+    run(&mut owner, 0, &[], 0);
+    run(&mut owner, 1, &[limit(1, SIDE_BUY, 1.0, 50.0)], 0);
+    assert_eq!(
+        owner.chronological_order_journal().unwrap(),
+        first.as_slice()
+    );
+}
+
+#[test]
+fn chronology_journal_default_opt_out_preserves_v1_finance_records_and_scan_cost() {
+    let data = funding_market();
+    let mut plain = engine(Arc::clone(&data), ModeledPathV1::OLHC, 0.0004);
+    let mut retained = engine(data, ModeledPathV1::OLHC, 0.0004);
+    plain.set_chronological_order_views(true).unwrap();
+    retained.set_chronological_order_views(true).unwrap();
+    retained.set_chronological_order_journal(true).unwrap();
+    assert!(plain.chronological_order_journal().is_none());
+    assert_eq!(plain.chronological_order_journal_capacity(), 0);
+    for (bar, commands) in [
+        (0, vec![]),
+        (1, vec![place(1, SIDE_BUY, 1.0)]),
+        (2, vec![closing_stop()]),
+    ] {
+        let a = run(&mut plain, bar, &commands, OUTPUT_ALL);
+        let b = run(&mut retained, bar, &commands, OUTPUT_ALL);
+        assert_eq!(
+            (
+                a.equity,
+                a.fee,
+                a.funding,
+                a.turnover,
+                a.fill_count,
+                a.event_count
+            ),
+            (
+                b.equity,
+                b.fee,
+                b.funding,
+                b.turnover,
+                b.fill_count,
+                b.event_count
+            )
+        );
+        assert_eq!(a.fills, b.fills);
+        assert_eq!(a.events, b.events);
+        assert_eq!(
+            plain.chronological_records(),
+            retained.chronological_records()
+        );
+        assert_eq!(
+            plain.chronological_command_dispositions(),
+            retained.chronological_command_dispositions()
+        );
+        assert_eq!(
+            plain.engine_scan_counters(),
+            retained.engine_scan_counters()
+        );
+        assert!(plain.chronological_order_journal().is_none());
+        assert_eq!(plain.chronological_order_journal_capacity(), 0);
+    }
+}

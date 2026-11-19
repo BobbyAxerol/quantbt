@@ -6,7 +6,7 @@ from dataclasses import asdict, dataclass
 import os
 from typing import Sequence
 
-from ..backends.native_event import NativeEventBackend, NativeEventConfig
+from ..backends.native_event import NativeEventBackend, NativeEventConfig, _CHRONOLOGY_RUST_CAPABILITIES
 from ..core.event_contracts import EVENT_LIFECYCLE_V3_NEXT_OPEN, get_event_clock_contract
 from ..core.event_chronology_contract import ChronologicalOHLCV1, EVENT_LIFECYCLE_V4_CHRONOLOGICAL
 from ..core.constraints import QuantityConstraints
@@ -101,8 +101,8 @@ def execute_native_event_lifecycle(
     if clock.contract_id == EVENT_LIFECYCLE_V4_CHRONOLOGICAL:
         if chronology is None:
             raise ValueError("V4 requires a ChronologicalOHLCV1 request")
-        if str(native_backend or os.environ.get("QUANTBT_NATIVE_BACKEND", "auto")).lower().strip() not in {"python", "auto"}:
-            raise NotImplementedError("chronological V4 Rust execution is not implemented")
+        if str(native_backend or os.environ.get("QUANTBT_NATIVE_BACKEND", "auto")).lower().strip() == "replay_certified":
+            raise NotImplementedError("chronological V4 does not support replay-certified execution")
     requested_backend = str(native_backend or "auto").lower().strip()
     # Declare the complete static-command capability shape for every backend
     # request.  Stage-B ``auto`` must validate the same V2/V3 contract as an
@@ -124,7 +124,7 @@ def execute_native_event_lifecycle(
             "bar_fill_reason_v1",
         )
     if chronology is not None:
-        required += (EVENT_LIFECYCLE_V4_CHRONOLOGICAL,)
+        required += _CHRONOLOGY_RUST_CAPABILITIES
     profile = _profile(report_level)
     request = BacktestRequest(
         endpoint_mode="orders",

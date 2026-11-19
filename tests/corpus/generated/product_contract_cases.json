@@ -19,6 +19,7 @@
       "default_stage": "static_ir",
       "expected": "registry_scoped",
       "explicit_or_python_workloads": [
+        "event_chronological_v4",
         "event_static_tape_v2_v3",
         "event_python_callback_v2_v3",
         "native_wfo_prepared_signal_v2",
@@ -40,6 +41,6 @@
       "promotion_table_version": "native-event-promotion-v4-phase78-ir-score-a4"
     }
   ],
-  "registry_fingerprint": "e70e73d02d91c4715787012f3e620bef2ca8b06301e7fef0b0b9fc78d0156af1",
+  "registry_fingerprint": "1067eca0f519f02a5995253937abf0265b7f8c63f7a2a827d5446f1f7ccffc25",
   "schema": "quantbt-product-contract-corpus-v1"
 }

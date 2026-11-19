@@ -155,10 +155,22 @@ def current_native_platform_tags() -> tuple[str, ...]:
     )
 
 
-def native_event_workload_id(*, workload: str, strategy_mode: str) -> str:
-    """Map planner-level workload/mode values to one registry descriptor."""
+def native_event_workload_id(
+    *, workload: str, strategy_mode: str, execution_contract_id: str | None = None,
+) -> str:
+    """Map the explicit clock and workload/mode to one registry descriptor."""
 
     key = (str(workload), str(strategy_mode))
+    if execution_contract_id == "event_lifecycle_v4_chronological":
+        if key in {
+            ("static_command_tape", "static_commands"),
+            ("python_callback", "python_callback_compat"),
+        }:
+            return "event_chronological_v4"
+        raise NativePromotionError(
+            "chronological V4 supports only static_commands and "
+            "python_callback_compat workloads"
+        )
     mapping = {
         ("static_command_tape", "static_commands"): "event_static_tape_v2_v3",
         ("python_callback", "python_callback_compat"): "event_python_callback_v2_v3",

@@ -731,7 +731,7 @@ impl FullMarketData {
 
 #[derive(Clone, Copy)]
 struct OrderState {
-    command_index: usize,
+    command_index: i64,
     /// Output-only static slot identity. It never participates in matching.
     terminal_slot: Option<usize>,
     parent_outcome_index: Option<usize>,
@@ -861,7 +861,7 @@ impl StaticTerminalCaptureV1 {
             return;
         };
         let retired = event_kind >= 0;
-        self.output.command_index[slot] = order.command_index as i64;
+        self.output.command_index[slot] = order.command_index;
         self.output.working_state_available[slot] = true;
         self.output.status[slot] = status;
         self.output.reject_code[slot] = reject_code;
@@ -1987,10 +1987,6 @@ impl FullSession {
     /// Terminal records are emitted before this function. Release visits only
     /// this order and its aliases, updates lifecycle indexes, and invalidates
     /// stale handles. There is no hot historical compaction pass.
-    fn release_order(&mut self, handle: OrderHandle) -> Result<Option<OrderState>, String> {
-        self.release_order_with_terminal(handle, STATUS_CANCELED, EVENT_CANCEL, 0.0, 0)
-    }
-
     fn release_order_with_terminal(
         &mut self,
         handle: OrderHandle,
@@ -2110,7 +2106,7 @@ impl FullSession {
     fn build_order(code: &[i64], values: &[f64], expires_bar: i64) -> OrderState {
         let active = code[11] == ACTIVATION_IMMEDIATE;
         OrderState {
-            command_index: code[12].max(0) as usize,
+            command_index: code[12].max(0),
             terminal_slot: None,
             parent_outcome_index: None,
             order_id: code[6],
@@ -2466,6 +2462,11 @@ impl FullSession {
                     child_mut.active = true;
                 }
                 self.lifecycle_indexes.set_activation(handle, true, false);
+                self.record_chronological_order_handle(
+                    handle,
+                    chronology::counts(sink),
+                    EVENT_ACTIVATE,
+                );
                 Self::add_event(
                     sink,
                     EVENT_ACTIVATE,
@@ -2507,7 +2508,14 @@ impl FullSession {
                 && sibling.status == STATUS_PENDING
                 && (sibling.active || sibling.waiting_parent)
             {
-                self.release_order(handle)?;
+                self.release_order_observed(
+                    handle,
+                    STATUS_CANCELED,
+                    EVENT_CANCEL,
+                    0.0,
+                    0,
+                    chronology::counts(sink),
+                )?;
                 canceled += 1;
                 Self::add_event(
                     sink,
@@ -2870,7 +2878,14 @@ impl FullSession {
                 && order.expires_bar >= 0
                 && bar as i64 >= order.expires_bar
             {
-                self.release_order_with_terminal(handle, STATUS_CANCELED, EVENT_EXPIRE, 0.0, 0)?;
+                self.release_order_observed(
+                    handle,
+                    STATUS_CANCELED,
+                    EVENT_EXPIRE,
+                    0.0,
+                    0,
+                    chronology::counts(&sink),
+                )?;
                 canceled += 1;
                 Self::add_event(
                     &mut sink,
@@ -3051,7 +3066,12 @@ impl FullSession {
                             }
                         };
                     match self.insert_order(order, &[order_id])? {
-                        Some(_) => {
+                        Some(handle) => {
+                            self.record_chronological_order_handle(
+                                handle,
+                                chronology::counts(sink),
+                                EVENT_PLACE,
+                            );
                             Self::add_event(
                                 &mut sink,
                                 EVENT_PLACE,
@@ -3061,6 +3081,11 @@ impl FullSession {
                                 code[1],
                             );
                             if let Some(parent_id) = activation_parent {
+                                self.record_chronological_order_handle(
+                                    handle,
+                                    chronology::counts(sink),
+                                    EVENT_ACTIVATE,
+                                );
                                 Self::add_event(
                                     &mut sink,
                                     EVENT_ACTIVATE,
@@ -3087,7 +3112,15 @@ impl FullSession {
                 }
                 ACTION_CANCEL => {
                     if let Some(handle) = self.find_pending(target_id) {
-                        let Some(order) = self.release_order(handle)? else {
+                        let Some(order) = self.release_order_observed(
+                            handle,
+                            STATUS_CANCELED,
+                            EVENT_CANCEL,
+                            0.0,
+                            0,
+                            chronology::counts(sink),
+                        )?
+                        else {
                             self.finish_chronological_command(
                                 command_index,
                                 code,
@@ -3138,6 +3171,11 @@ impl FullSession {
                             }
                             (order.order_id, order.symbol as i64)
                         };
+                        self.record_chronological_order_handle(
+                            handle,
+                            chronology::counts(sink),
+                            EVENT_AMEND,
+                        );
                         Self::add_event(
                             &mut sink,
                             EVENT_AMEND,
@@ -3210,12 +3248,13 @@ impl FullSession {
                         } else {
                             None
                         };
-                        self.release_order_with_terminal(
+                        self.release_order_observed(
                             handle,
                             STATUS_CANCELED,
                             EVENT_REPLACE,
                             0.0,
                             0,
+                            chronology::counts(sink),
                         )?;
                         if !valid {
                             rejected += 1;
@@ -3230,7 +3269,12 @@ impl FullSession {
                             );
                         } else {
                             match self.insert_order(order, &aliases)? {
-                                Some(_) => {
+                                Some(handle) => {
+                                    self.record_chronological_order_handle(
+                                        handle,
+                                        chronology::counts(sink),
+                                        EVENT_REPLACE,
+                                    );
                                     Self::add_event(
                                         &mut sink,
                                         EVENT_REPLACE,
@@ -3240,6 +3284,11 @@ impl FullSession {
                                         code[1],
                                     );
                                     if let Some(parent_id) = activation_parent {
+                                        self.record_chronological_order_handle(
+                                            handle,
+                                            chronology::counts(sink),
+                                            EVENT_ACTIVATE,
+                                        );
                                         Self::add_event(
                                             &mut sink,
                                             EVENT_ACTIVATE,
@@ -3305,7 +3354,17 @@ impl FullSession {
                     self.lifecycle_candidates.truncate(retained);
                     for candidate_index in 0..retained {
                         let handle = self.lifecycle_candidates[candidate_index];
-                        if self.release_order(handle)?.is_some() {
+                        if self
+                            .release_order_observed(
+                                handle,
+                                STATUS_CANCELED,
+                                EVENT_CANCEL,
+                                0.0,
+                                0,
+                                chronology::counts(sink),
+                            )?
+                            .is_some()
+                        {
                             canceled += 1;
                         }
                     }
@@ -3400,7 +3459,14 @@ impl FullSession {
                     continue;
                 }
                 if order.tif as i64 != TIF_GTC && order.tif as i64 != TIF_GTD {
-                    self.release_order(handle)?;
+                    self.release_order_observed(
+                        handle,
+                        STATUS_CANCELED,
+                        EVENT_CANCEL,
+                        0.0,
+                        0,
+                        chronology::counts(sink),
+                    )?;
                     canceled += 1;
                     Self::add_event(
                         &mut sink,
@@ -3421,12 +3487,13 @@ impl FullSession {
                     || (current > 0.0 && order.side as i64 == SIDE_BUY)
                     || (current < 0.0 && order.side as i64 == SIDE_SELL)
                 {
-                    self.release_order_with_terminal(
+                    self.release_order_observed(
                         handle,
                         STATUS_CANCELED,
                         EVENT_CANCEL,
                         0.0,
                         REJECT_REDUCE_ONLY_NO_POSITION,
+                        chronology::counts(sink),
                     )?;
                     canceled += 1;
                     Self::add_event_with_reject(
@@ -3461,7 +3528,14 @@ impl FullSession {
             )?
             else {
                 if order.tif as i64 != TIF_GTC && order.tif as i64 != TIF_GTD {
-                    self.release_order(handle)?;
+                    self.release_order_observed(
+                        handle,
+                        STATUS_CANCELED,
+                        EVENT_CANCEL,
+                        0.0,
+                        0,
+                        chronology::counts(sink),
+                    )?;
                     canceled += 1;
                     Self::add_event(
                         &mut sink,
@@ -3479,7 +3553,14 @@ impl FullSession {
             let partial = fill.quantity + 1e-12 < order.qty;
             // FOK must not reserve/consume partial synthetic liquidity.
             if order.tif as i64 == TIF_FOK && partial {
-                self.release_order(handle)?;
+                self.release_order_observed(
+                    handle,
+                    STATUS_CANCELED,
+                    EVENT_CANCEL,
+                    0.0,
+                    0,
+                    chronology::counts(sink),
+                )?;
                 canceled += 1;
                 Self::add_event(
                     &mut sink,
@@ -3521,12 +3602,13 @@ impl FullSession {
                 }
             };
             if reject_code != REJECT_NONE {
-                self.release_order_with_terminal(
+                self.release_order_observed(
                     handle,
                     STATUS_REJECTED,
                     EVENT_REJECT,
                     0.0,
                     reject_code,
+                    chronology::counts(sink),
                 )?;
                 rejected += 1;
                 Self::add_event_with_reject(
@@ -3558,6 +3640,18 @@ impl FullSession {
             self.record_execution_work_fills(1);
             fee_total += fee;
             turnover += notional;
+            self.record_chronological_order(
+                &order,
+                chronology::counts(sink),
+                EVENT_FILL,
+                if !partial || self.execution_model.is_legacy_equivalent() {
+                    STATUS_FILLED
+                } else {
+                    STATUS_PENDING
+                },
+                qty,
+                0,
+            );
             sink.fill(
                 order.order_id,
                 order.symbol as i64,
@@ -3583,12 +3677,13 @@ impl FullSession {
             // quantity. Explicit cost/participation models retain accepted leaves.
             if partial && !self.execution_model.is_legacy_equivalent() {
                 if order.tif as i64 == TIF_IOC {
-                    self.release_order_with_terminal(
+                    self.release_order_observed(
                         handle,
                         STATUS_CANCELED,
                         EVENT_CANCEL,
                         qty,
                         0,
+                        chronology::counts(sink),
                     )?;
                     canceled += 1;
                     Self::add_event(

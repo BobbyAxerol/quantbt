@@ -50501,6 +50501,66 @@ hostcleanup/custody indexed,not a speed claim. LegacyCountOnlyterminalreject
 projection remains anexplicitP3sourceaudit risk,not accepteddebt. PublicRust
 adapter/fulloutputs/Numba/WFO/P0/P1--3/16.7/16.8remainrequired,noCI/release.
 
+**P0 Public Rust Integration Start / 2026-11-19 UTC:**
+[admission](../docs/upgrades/q121-16/EVENT_CHRONOLOGY_PUBLIC_RUST_ADMISSION.md),
+baselineb535498. ExtendexistingRustReactiveSessionAdapter/static-callback API
+andcommonresult/context;no secondfinancialowner orfakecallbacks. Sharedexplicit
+experimentalV4routing,separatedescriptor/caps,actualfillnotional/exactexpiry,
+phase-offsetmerge,semantic/legacycounts,actualcommand/working/fillfacts and
+allreportlevelsare required. PreserveV4hash/legacyregistries/defaults;newproduct
+metadatahashneedsone newlyqualifiedwheel,notcompatibilitywaiver. Disjointsource
+writers beforeseal;pure/architecturethenmetadata-nativequalificationand<=128
+tinypublicinvocationswithcompletecapture/prelaunchrejectsplit,nooldoptimizer/
+20rawstep/8viewsrerun.4hfrom01:28UTC,600source/1800native/600runtimecommand
+seconds,oneworker/thread,RSS512MiBsource/2GiBnative,retained128+16MiB,scratch4GiB,
+reserve5GiB+4240MiBforecast,hostcustody/cleanupbeforecommit. Initialperbarstatic
+Rustrouteisnotbatchedperfqualification;numeric/IR/batch/Numba/WFOandallremaining
+P0/P1--3/16.7/16.8stayrequired,noautomaticpromotion/CI/release.
+
+**Public Rust routing/product source plan / 2026-11-19 UTC:** This disjoint
+writer owns native_event.py, api/event_driven.py, the product registry/generator
+and focused pure routing tests. Register explicit-only experimental
+event_chronological_v4 with separate raw typed-step/order-view/transition-journal requirements;
+keep auto on Python, legacy lifecycle/runtime descriptors and the V4 bundle
+unchanged. Route static/callback clocks through the shared promotion authority,
+preserve unsupported numeric/IR/batch/Numba/replay guards and actual-fill
+minimum-notional policy. Main owns session adapter, factory/projector and the
+serial generator/format/pure/native/financial gates. Generated Python/Rust,
+compatibility docs, corpus and manifest must be refreshed together by main;
+the changed product identity requires a newly qualified wheel, never a
+fingerprint-mismatch waiver. No tests/build/accounts/network/commit or generator
+execution are authorized for this source writer.
+
+Routing source handoff: the parent must pass execution_contract_id through
+planning.resolve._promotion_context to core.native_event_promotion's workload
+mapping for static/callback V4; those files remain outside this writer's grant.
+The new pure clock-routing witness requires that integration plus the pending
+five-file product generation. No verification gates were executed here.
+
+**P0 Bounded Public Rust Integration Result / 2026-11-19 UTC:**
+[report](../docs/upgrades/q121-16/EVENT_CHRONOLOGY_PUBLIC_RUST_REPORT.md),
+[index](../docs/upgrades/q121-16/event_chronology_public_rust_result.json).
+Shared clock-aware planner/backend routing and all five generated outputs are
+now integrated; the source-writer handoff above is historical. The existing
+Rust account owns actual execution, with opt-in tuple24 order transitions and
+exact typed step/views; no Python matching/PnL owner or automatic promotion.
+318unique source/cold nodes qualified(314plusfour exact oracle nodes),
+605engine+67execution+35domain+154FFI=861uniqueRust nodes PASS. One exact default
+native wheel9a65614e62f5cfff21ca27dc2a54be84e5d5eba978f1c0a9e434e3cbd36f9a69.
+Fifty unique public account attempts:49successful returns plusone audit-adapter
+failure reconstructed cold from the committed native account; all50cold financial
+controlsPASS. The original missing-close-clock and final anonymous-callback-ID
+oracle FAIL receipts/costs remain. No account/optimizer or native-build retry;
+old20raw/8view controls were not rerun. Solvent gap exits retain618.632/618.328;
+true opening maintenance failure/insolvency still liquidates. Parent suffix,
+OCO,amend/replace/cancel-all,funding/minimum and report-level controls remain
+separate named evidence. Public static Rust is a perbar correctness path,not
+batched/compiledNumba/WFO/installed-core-pair or speed certification. Original
+open100/later-adverse public shape,broader public/prepared/reset/export/mutation/
+multisymbol,shared multiTP,venue profiles,closed outcomes/CountOnly reporting
+and allremaining16.7/16.8stayrequired. V4bundle/V2/V3/defaults preserved;
+host custody/cleanup indexed before local commit,noCI/push/release.
+
 **Current Rust event unit result / 2026-11-18 UTC:**
 [report](../docs/upgrades/q121-16/EVENT_PARENT_RUST_UNIT_REPORT.md),
 [index](../docs/upgrades/q121-16/event_parent_rust_unit_result.json). Offline

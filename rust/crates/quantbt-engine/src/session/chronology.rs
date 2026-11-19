@@ -107,10 +107,37 @@ pub struct ChronologicalCommandDispositionV1 {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+pub struct ChronologicalOrderTransitionV1 {
+    pub event_offset: i64,
+    pub fill_offset: i64,
+    pub point: ChronologyPointV1,
+    pub event_kind: i64,
+    pub status: i64,
+    pub order_id: i64,
+    pub symbol: i64,
+    pub side: i64,
+    pub order_type: i64,
+    pub qty: f64,
+    pub price: f64,
+    pub trigger: f64,
+    pub tif: i64,
+    pub flags: i64,
+    pub parent_id: i64,
+    pub group_id: i64,
+    pub oco_id: i64,
+    pub activation: i64,
+    pub waiting_parent: i64,
+    pub source_command_index: i64,
+    pub filled_qty: f64,
+    pub reject_code: i64,
+}
+
+#[derive(Clone, Debug, PartialEq)]
 pub(super) struct ChronologyIdentityV1 {
     profile: Arc<ChronologicalOHLCV1>,
     minimum_notionals: Arc<[f64]>,
     capture_commands: bool,
+    retain_order_journal: bool,
 }
 
 #[derive(Clone)]
@@ -123,6 +150,7 @@ pub(super) struct ChronologyStateV1 {
     records: Vec<ChronologyRecordV1>,
     liquidation: Option<ChronologicalLiquidationV1>,
     command_dispositions: Vec<ChronologicalCommandDispositionV1>,
+    order_journal: Vec<ChronologicalOrderTransitionV1>,
 }
 
 impl ChronologyStateV1 {
@@ -132,6 +160,7 @@ impl ChronologyStateV1 {
         self.records.clear();
         self.liquidation = None;
         self.command_dispositions.clear();
+        self.order_journal.clear();
     }
 
     pub(super) fn identity(&self) -> ChronologyIdentityV1 {
@@ -237,6 +266,7 @@ impl FullSession {
                 profile: Arc::new(profile),
                 minimum_notionals: minimum_notionals.into(),
                 capture_commands: false,
+                retain_order_journal: false,
             },
             initial_prices: prices.clone().into(),
             initial_point: point,
@@ -245,6 +275,7 @@ impl FullSession {
             records: Vec::new(),
             liquidation: None,
             command_dispositions: Vec::new(),
+            order_journal: Vec::new(),
         });
         self.event_contract_code = CHRONOLOGICAL_CONTRACT_CODE_V1;
         self.margin_cache.valid = false;
@@ -280,6 +311,137 @@ impl FullSession {
         state.identity.capture_commands = capture_commands;
         state.command_dispositions.clear();
         Ok(())
+    }
+
+    pub fn set_chronological_order_journal(&mut self, retain: bool) -> Result<(), String> {
+        self.runtime
+            .ensure_ready()
+            .map_err(|error| error.to_string())?;
+        if self.chronology.is_none()
+            || self.event_contract_code != CHRONOLOGICAL_CONTRACT_CODE_V1
+            || self.last_bar.is_some()
+            || self.bar_transaction.is_some()
+            || self.orders_len() != 0
+            || self.positions.iter().any(|value| *value != 0.0)
+            || self.equity != self.initial_capital
+        {
+            return Err(
+                "chronology order journal requires a configured pristine session before execution"
+                    .to_owned(),
+            );
+        }
+        let state = self
+            .chronology
+            .as_mut()
+            .expect("validated chronology owner");
+        state.identity.retain_order_journal = retain;
+        state.order_journal.clear();
+        Ok(())
+    }
+
+    #[must_use]
+    pub fn chronological_order_journal(&self) -> Option<&[ChronologicalOrderTransitionV1]> {
+        self.chronology.as_ref().and_then(|state| {
+            state
+                .identity
+                .retain_order_journal
+                .then_some(state.order_journal.as_slice())
+        })
+    }
+
+    #[cfg(test)]
+    pub(super) fn chronological_order_journal_capacity(&self) -> usize {
+        self.chronology
+            .as_ref()
+            .map_or(0, |state| state.order_journal.capacity())
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    pub(super) fn record_chronological_order(
+        &mut self,
+        order: &OrderState,
+        offsets: (i64, i64),
+        event_kind: i64,
+        status: i64,
+        filled_qty: f64,
+        reject_code: i64,
+    ) {
+        let Some(state) = self
+            .chronology
+            .as_mut()
+            .filter(|state| state.identity.retain_order_journal)
+        else {
+            return;
+        };
+        state.order_journal.push(ChronologicalOrderTransitionV1 {
+            event_offset: offsets.0,
+            fill_offset: offsets.1,
+            point: state.point,
+            event_kind,
+            status,
+            order_id: order.order_id,
+            symbol: i64::from(order.symbol),
+            side: i64::from(order.side),
+            order_type: i64::from(order.order_type),
+            qty: order.qty,
+            price: order.price,
+            trigger: order.trigger,
+            tif: i64::from(order.tif),
+            flags: i64::from(order.flags),
+            parent_id: order.parent_id,
+            group_id: order.group_id,
+            oco_id: order.oco_id,
+            activation: i64::from(order.activation),
+            waiting_parent: i64::from(order.waiting_parent),
+            source_command_index: order.command_index,
+            filled_qty,
+            reject_code,
+        });
+    }
+
+    pub(super) fn record_chronological_order_handle(
+        &mut self,
+        handle: OrderHandle,
+        offsets: (i64, i64),
+        event_kind: i64,
+    ) {
+        if self
+            .chronology
+            .as_ref()
+            .is_some_and(|state| state.identity.retain_order_journal)
+        {
+            if let Some(order) = self.orders.get(handle).copied() {
+                self.record_chronological_order(&order, offsets, event_kind, order.status, 0.0, 0);
+            }
+        }
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    pub(super) fn release_order_observed(
+        &mut self,
+        handle: OrderHandle,
+        status: i64,
+        event_kind: i64,
+        filled_qty: f64,
+        reject_code: i64,
+        offsets: (i64, i64),
+    ) -> Result<Option<OrderState>, String> {
+        let released =
+            self.release_order_with_terminal(handle, status, event_kind, filled_qty, reject_code)?;
+        // Fills are captured before sink.fill, before child activation and OCO cancellation.
+        if event_kind != EVENT_FILL {
+            if let Some(order) = &released {
+                self.record_chronological_order(
+                    order,
+                    offsets,
+                    event_kind,
+                    status,
+                    filled_qty,
+                    reject_code,
+                );
+            }
+        }
+        Ok(released)
     }
 
     #[must_use]
@@ -415,6 +577,13 @@ impl FullSession {
         }
         let bar = self.validate_chronological_expiry(expiry)?;
         let mut order = Self::build_order(code, value, bar.map_or(-1, |bar| bar as i64));
+        if self
+            .chronology
+            .as_ref()
+            .is_some_and(|state| state.identity.retain_order_journal)
+        {
+            order.command_index = code[12];
+        }
         order.expires_at_ns = bar.map(|_| expiry);
         Ok(order)
     }
@@ -585,9 +754,14 @@ impl FullSession {
             .append_live_priority_handles(&mut self.lifecycle_candidates);
         for index in 0..self.lifecycle_candidates.len() {
             let handle = self.lifecycle_candidates[index];
-            if let Some(order) =
-                self.release_order_with_terminal(handle, STATUS_CANCELED, EVENT_CANCEL, 0.0, 0)?
-            {
+            if let Some(order) = self.release_order_observed(
+                handle,
+                STATUS_CANCELED,
+                EVENT_CANCEL,
+                0.0,
+                0,
+                counts(sink),
+            )? {
                 *canceled += 1;
                 Self::add_event(
                     sink,
@@ -636,7 +810,14 @@ impl FullSession {
             if order.status == STATUS_PENDING
                 && order.expires_at_ns.is_some_and(|expiry| expiry <= clock)
             {
-                self.release_order_with_terminal(handle, STATUS_CANCELED, EVENT_EXPIRE, 0.0, 0)?;
+                self.release_order_observed(
+                    handle,
+                    STATUS_CANCELED,
+                    EVENT_EXPIRE,
+                    0.0,
+                    0,
+                    counts(sink),
+                )?;
                 *canceled += 1;
                 Self::add_event(
                     sink,
@@ -847,6 +1028,7 @@ impl FullSession {
         let state = self.chronology.as_mut().expect("chronological owner");
         state.records.clear();
         state.command_dispositions.clear();
+        state.order_journal.clear();
         state.point = ChronologyPointV1 {
             phase: ChronologyPhaseV1::Open,
             segment: -1,
