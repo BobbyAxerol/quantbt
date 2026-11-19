@@ -50532,6 +50532,38 @@ is a disclosed profile limit,not venue-native reserved protection.
   Unspecified combinations fail before search,not an optimistic default.
 
 **P1 -- Shared Bracket And Bounded OHLC Multi-TP Integration:**
+Current public-integration continuation (19 November 2026 UTC), baseline
+`df089b5`: [admission](../docs/upgrades/q121-16/INTRABAR_MULTI_TP_PUBLIC_ADMISSION.md).
+Connect the qualified actual-entry Rust core to existing intent/preparation/
+intrabar endpoint/evaluator, with exact typed target rows, explicit post-fee
+admission, capability guards and complete campaign/target/residual outputs.
+Do not add another engine or silently run one TP on unsupported routes.
+Source/negative/architecture/Rust gates before one wheel and at most48 clinical
+executions. Planning11:14:07UTC/hard stop13:14:07UTC,2,400commandseconds,
+one worker/thread, RSS512MiBsource/2GiBnative, scratch3GiB/retained128MiB+
+8MiBpublication, reserve5GiB+whole3,208MiBforecast. Preserve failures and exact
+outputs; host two-pass custody and registered inactive scratch cleanup required.
+Broader partial/cancel/venue/Numba/WFO/P3/16.7/16.8 obligations remain mandatory.
+
+Current result:[report](../docs/upgrades/q121-16/INTRABAR_MULTI_TP_PUBLIC_REPORT.md)/
+[index](../docs/upgrades/q121-16/intrabar_multi_tp_public_result.json).
+Existing Rust endpoint/prepared runner/evaluator execute actual-entry plans;
+32actual accounts/32complete native-public cold readbacks,fourretentionpairs,
+onefuture-open-campaign mutation and64targets/66fillsPASS.25saved accounts
+cold-reused after oracleFAIL,onlysevenunusedexecuted;0financialrerun/optimizer.
+462Pythonpure/201freshFFI/10currentcold-oracle testsPASS;866financial library
+nodesexactdependencyreuse,notnewruns. Exactdefault0.4.4wheel01df3084...,
+RECORD/origin/handshake/32zero-accountrequestpreflightsPASS. Independent review
+fixed uncaptured target-allocation panic byusingexistingexecute_checked,
+sameValueErrorwithcaptureoff/on;no financialmathchange. Fourcompilerattempts/
+onecompileFAIL retained,onlyfinalbinary201nodesrun;oversized159,798,120Btest
+copyretainedlosslesslyin32,397,811Barchive,original128MiBguardFAILnotPASS.
+Empty-tableoracleandaliasednegativefixtureFAILskept,coldrecoverynotaccount
+retry. Publicmetadatahasfrozenfinaltargets/quotas/liquidationanduint64fill
+campaign/targetIDs,notinventedper-fillresidual. Python/Numba multiTPreject
+preaccount. FullP0/P1partial/venue/P3/WFO/closednetmetrics/performance/16.7/
+16.8remainmandatory;noCI/release/defaultpromotion.Hostcustody/cleanupinindex.
+
 - Inventory/reuse `OrderCommand`,`AlgorithmBracket`,`ProfitTarget`,exact numeric
   units,lot grids,package quantity links,parent facts and canonical financial
   owner. The proposed `LevelSpec`/`QuantitySpec`/`TriggerSpec`/`BracketSpec`,

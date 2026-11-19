@@ -20,6 +20,7 @@ _EXPORTS = {
         "DataIntervalV1", "OpeningStateV1", "DataLayerV1", "DataRequirementV1",
         "DataCapabilityManifestV1", "DataCapabilityRequestV1", "preflight_data_capabilities")},
     **{name: ".bundle" for name in ("QualifiedMiniBundle", "read_mini_bundle")},
+    **{name: ".intrabar_multi_tp" for name in ("IntrabarMultiTpPlanV1", "MultiTpTargetV1")},
 }
 
 __all__ = list(_EXPORTS)

@@ -22,6 +22,7 @@ mod financial_replay;
 mod financial_request;
 mod financial_transport;
 mod financial_work;
+mod intrabar_multi_tp;
 mod order_output;
 mod order_request;
 mod package_scenario_work;
@@ -106,6 +107,7 @@ fn capabilities(py: Python<'_>) -> PyResult<Bound<'_, PyDict>> {
     values.set_item("native_event_chronological_request_v2", true)?;
     values.set_item("native_event_public_scalar_score_v1", true)?;
     values.set_item("native_event_callback_window_v1", true)?;
+    values.set_item("native_intrabar_multi_tp_v1", true)?;
     Ok(values)
 }
 
@@ -2307,6 +2309,11 @@ struct NativeIntrabarRequestCore {
 #[pymethods]
 impl NativeIntrabarRequestCore {
     #[staticmethod]
+    fn multi_tp_schema_version() -> u8 {
+        1
+    }
+
+    #[staticmethod]
     fn entry_margin_policy_schema_version() -> u8 {
         1
     }
@@ -2353,7 +2360,9 @@ impl NativeIntrabarRequestCore {
         max_short_entries_per_session=-1,
         cancel_pending_on_session_change=true,
         suppress_entry_on_force_flat_bar=true,
-        entry_margin_policy=1
+        entry_margin_policy=1,
+        *,
+        multi_tp_targets=None
     ))]
     #[allow(clippy::too_many_arguments)]
     fn from_prepared(
@@ -2400,11 +2409,17 @@ impl NativeIntrabarRequestCore {
         cancel_pending_on_session_change: bool,
         suppress_entry_on_force_flat_bar: bool,
         entry_margin_policy: u8,
+        multi_tp_targets: Option<PyReadonlyArray3<'_, i64>>,
     ) -> PyResult<Self> {
         let entry_margin_policy =
             execution::intrabar::IntrabarEntryMarginPolicyV1::try_from(entry_margin_policy)
                 .map_err(pyo3::exceptions::PyValueError::new_err)?;
         let market = prepared.borrow(py).inner.clone();
+        let multi_tp_plan = multi_tp_targets
+            .map(|targets| {
+                intrabar_multi_tp::decode_targets(targets, market.n_bars, entry_margin_policy)
+            })
+            .transpose()?;
         let intent = execution::intrabar::IntrabarIntentV1::new(
             entry_side.as_slice()?.to_vec(),
             entry_size.as_slice()?.to_vec(),
@@ -2485,6 +2500,12 @@ impl NativeIntrabarRequestCore {
                 .with_entry_margin_policy(entry_margin_policy)
                 .map_err(pyo3::exceptions::PyValueError::new_err)?
         };
+        let inner = match multi_tp_plan {
+            Some(plan) => inner
+                .with_multi_tp(plan)
+                .map_err(pyo3::exceptions::PyValueError::new_err)?,
+            None => inner,
+        };
         Ok(Self {
             inner: Arc::new(inner),
         })
@@ -2538,7 +2559,7 @@ impl NativeIntrabarRequestCore {
             },
             |probe| match probe {
                 Some(probe) => request.execute_observed(probe),
-                None => Ok(request.execute()),
+                None => request.execute_checked(),
             },
             |result| intrabar_result_payload(py, result, request.bar_count()),
         )
@@ -2603,6 +2624,14 @@ fn intrabar_result_payload(
     payload.set_item("audit_detail_retained_rows", result.audit.retained_rows)?;
     payload.set_item("audit_detail_dropped_rows", result.audit.dropped_rows)?;
     payload.set_item("audit_detail_truncated", result.audit.dropped_rows > 0)?;
+    intrabar_multi_tp::append_payload(
+        py,
+        &payload,
+        result.multi_tp_policy_id,
+        result.multi_tp_terminal.as_ref(),
+        result.multi_tp_liquidation.as_ref(),
+        &result.audit.fills,
+    )?;
 
     if let Some(paths) = result.paths {
         payload.set_item("equity", PyArray1::from_vec(py, paths.equity))?;

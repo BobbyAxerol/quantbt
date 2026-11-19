@@ -32,6 +32,10 @@ from ..preparation.native_execution import (
     NativePreparedMarket,
     NativePreparedRequest,
 )
+from .native_intrabar_multi_tp import (
+    add_multi_tp_fill_columns, multi_tp_detail_limit, multi_tp_output_metadata,
+    multi_tp_request_kwargs, retained_intrabar_output,
+)
 
 
 class RustIntrabarUnavailable(RuntimeError):
@@ -253,7 +257,7 @@ def _fills_report(fills: tuple[IntrabarFill, ...], payload: Dict[str, Any]) -> p
     same_bar_policy = np.asarray(payload["fill_same_bar_policy"], dtype=np.uint8)
     if len(ambiguity) != len(fills) or len(same_bar_policy) != len(fills):
         raise RuntimeError("Rust intrabar audit fill columns do not match the materialized fill count")
-    return pd.DataFrame(
+    return add_multi_tp_fill_columns(pd.DataFrame(
         [
             {
                 "bar_index": fill.bar_index,
@@ -269,7 +273,7 @@ def _fills_report(fills: tuple[IntrabarFill, ...], payload: Dict[str, Any]) -> p
             }
             for index, fill in enumerate(fills)
         ]
-    )
+    ), payload)
 
 
 @dataclass(frozen=True, slots=True)
@@ -377,6 +381,7 @@ def prepare_rust_intrabar_request(
         raise NotImplementedError("Rust intrabar authority is certified for one symbol only")
     if len(intent.entry_side) != tape.n_bars:
         raise ValueError("intent length must match market tape")
+    target_kwargs = multi_tp_request_kwargs(intent, contract, qty_step=qty_step, tick_size=tick_size)
     _native_module()
     bar_timestamp_semantics, same_bar_policy, take_profit_gap_policy = _contract_codes(contract, tape)
     n = tape.n_bars
@@ -384,8 +389,7 @@ def prepare_rust_intrabar_request(
     sizing = sizing_mode.value if hasattr(sizing_mode, "value") else str(sizing_mode)
     profile = _profile_code(report_level)
     if audit_detail_limit is None:
-        # At most three fills plus one ambiguity marker can occur per bar.
-        audit_detail_limit = max(1, n * 4 + 4)
+        audit_detail_limit = multi_tp_detail_limit(intent, n)
 
     if prepared_market is None:
         prepared_market = prepare_rust_intrabar_market(
@@ -435,6 +439,7 @@ def prepare_rust_intrabar_request(
         reuse_request=bool(reuse_request),
         **({"entry_margin_policy": 2} if contract.entry_margin_policy is EntryMarginPolicy.POST_ENTRY_FEE_V1 else {}),
         **_session_kwargs(session_policy, session_tape),
+        **target_kwargs,
     )
     return PreparedRustIntrabarRequestV1(
         request=request,
@@ -503,7 +508,24 @@ def run_rust_intrabar_kernel(
             "produce the public BacktestResultV2 surface; use minimal, standard, or audit"
         )
     payload = dict(prepared_request.request.core.execute())
+    with retained_intrabar_output(payload):
+        return _adapt_rust_intrabar_output(
+            payload=payload, prepared_request=prepared_request, tape=tape, intent=intent,
+            contract=contract, sizing_mode=sizing_mode, fixed_notional=fixed_notional,
+            equity_fraction=equity_fraction, risk_fraction=risk_fraction, qty_step=qty_step,
+            min_qty=min_qty, min_notional=min_notional, tick_size=tick_size,
+            session_policy=session_policy, session_tape=session_tape, report_level=report_level,
+            prepared_market=prepared_market, reuse_request=reuse_request,
+        )
+
+
+def _adapt_rust_intrabar_output(*, payload, prepared_request, tape, intent, contract,
+        sizing_mode, fixed_notional, equity_fraction, risk_fraction, qty_step,
+        min_qty, min_notional, tick_size, session_policy, session_tape, report_level,
+        prepared_market, reuse_request):
+    profile = prepared_request.output_profile
     entry_margin_metadata = _entry_margin_metadata(contract, payload)
+    target_metadata = multi_tp_output_metadata(intent, payload)
 
     _bar_timestamp_semantics, same_bar_policy, _take_profit_gap_policy = _contract_codes(contract, tape)
     sizing = sizing_mode.value if hasattr(sizing_mode, "value") else str(sizing_mode)
@@ -572,6 +594,7 @@ def run_rust_intrabar_kernel(
         "ambiguity_bar": ambiguity_bar,
         "ambiguity_policy": ambiguity_policy,
         **entry_margin_metadata,
+        **target_metadata,
     }
     if session_enabled:
         metadata.update(

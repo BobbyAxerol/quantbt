@@ -21,6 +21,20 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Existing intrabar multi-TP public/prepared route,19November2026UTC:**
+[report](INTRABAR_MULTI_TP_PUBLIC_REPORT.md),
+[index](intrabar_multi_tp_public_result.json). Existing Rust endpoint,prepared
+runner/evaluator now execute actual-entry target plans:32clinical accounts,
+32whole-output cold readbacks;25saved accounts reused after oracle failure,
+onlysevenremaining executed. Fourretentionpairs/futurecampaignmutationPASS;
+64targets retain66fills.462Pythonpure/201freshFFI/10cold-oracle testsPASS;
+866unchangedfinancial library nodes reused,notnew runs. Exact0.4.4wheel
+`01df3084...`;checked execution replaces an uncaptured allocation panic with
+the same ValueError as capture. Compiler/test/oracle/retention FAILs kept;
+oversized testbinary archived losslessly,not old resourcePASS. Zerooptimizer/
+study/financialrerun/CI/release. Python/Numba multiTPexplicitly unsupported;
+partial/venue/fullP0/P1/P3/WFO/closed-netmetrics/16.7/16.8remainOPEN.
+
 **Callback windows and metric horizon, 19 November 2026 UTC:**
 [report](REACTIVE_CALLBACK_WINDOW_REPORT.md),
 [index](reactive_callback_window_result.json). The existing prepared runner now

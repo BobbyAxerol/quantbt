@@ -183,6 +183,10 @@ def run_intrabar_kernel(
     `report_level="audit"` triggers the second pass and materializes sparse
     fills. `minimal` and `standard` keep fill accounting as counters/flags only.
     """
+    if intent.multi_tp is not None:
+        raise NotImplementedError(
+            "run_intrabar_kernel multi_tp financial execution is not implemented for Numba"
+        )
     from .portfolio_validation import validate_gross_cross_account
     validate_gross_cross_account(account, allow_margin_buffer=True)
     if tape.n_symbols != 1:
@@ -360,6 +364,10 @@ def run_intrabar_session_kernel(
     report_level: str = "standard",
 ) -> NativeIntrabarKernelResult:
     """Run the fast session-aware single-symbol intrabar kernel."""
+    if intent.multi_tp is not None:
+        raise NotImplementedError(
+            "run_intrabar_session_kernel multi_tp financial execution is not implemented for Numba"
+        )
     from .portfolio_validation import validate_gross_cross_account
     validate_gross_cross_account(account, allow_margin_buffer=True)
     if tape.n_symbols != 1:

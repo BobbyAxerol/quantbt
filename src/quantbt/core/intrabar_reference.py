@@ -16,6 +16,7 @@ from typing import Dict, Optional, Sequence
 import numpy as np
 import pandas as pd
 
+from ..contracts.intrabar_multi_tp import IntrabarMultiTpPlanV1
 from .execution_contract import (
     EntryMarginPolicy,
     ExecutionContract,
@@ -92,6 +93,7 @@ class IntrabarIntentTape:
     exit_long: Optional[np.ndarray] = None
     exit_short: Optional[np.ndarray] = None
     level_mode: IntrabarLevelMode = IntrabarLevelMode.PERCENT_DISTANCE
+    multi_tp: IntrabarMultiTpPlanV1 | None = None
 
     def __post_init__(self) -> None:
         n = len(self.entry_side)
@@ -101,6 +103,13 @@ class IntrabarIntentTape:
             value = getattr(self, name)
             if value is not None and len(value) != n:
                 raise ValueError(f"{name} must have the same length as entry_side")
+        if self.multi_tp is not None:
+            if type(self.multi_tp) is not IntrabarMultiTpPlanV1:
+                raise TypeError("multi_tp must be an IntrabarMultiTpPlanV1 or None")
+            if self.multi_tp.bars != n:
+                raise ValueError("multi_tp bars must match the length of entry_side")
+            if self.take_profit_value is not None and not np.all(np.isnan(self.take_profit_value)):
+                raise ValueError("take_profit_value must be absent or all NaN when multi_tp is provided")
 
     @classmethod
     def from_arrays(
@@ -115,6 +124,7 @@ class IntrabarIntentTape:
         exit_long: Optional[Sequence] = None,
         exit_short: Optional[Sequence] = None,
         level_mode: IntrabarLevelMode = IntrabarLevelMode.PERCENT_DISTANCE,
+        multi_tp: IntrabarMultiTpPlanV1 | None = None,
     ) -> "IntrabarIntentTape":
         legacy_exit = None if technical_exit is None else np.ascontiguousarray(technical_exit, dtype=np.bool_)
         return cls(
@@ -127,6 +137,7 @@ class IntrabarIntentTape:
             exit_long=legacy_exit if exit_long is None and legacy_exit is not None else _optional_bool_array(exit_long),
             exit_short=legacy_exit if exit_short is None and legacy_exit is not None else _optional_bool_array(exit_short),
             level_mode=level_mode,
+            multi_tp=multi_tp,
         )
 
     @classmethod
@@ -144,12 +155,14 @@ class IntrabarIntentTape:
         exit_long_col: str = "exit_long",
         exit_short_col: str = "exit_short",
         level_mode: IntrabarLevelMode = IntrabarLevelMode.PERCENT_DISTANCE,
+        multi_tp: IntrabarMultiTpPlanV1 | None = None,
     ) -> "IntrabarIntentTape":
         """Build intrabar intents from an alpha output frame.
 
         This is an adapter convenience only. Strategy code still owns signal
         causality; the intrabar kernel still owns fills, SL/TP/trailing, fee,
-        funding, margin, and liquidation semantics.
+        funding, margin, and liquidation semantics. Multi-TP plans are passed
+        explicitly, never inferred from frame attributes or aligned by index.
         """
 
         if not isinstance(frame, pd.DataFrame):
@@ -180,6 +193,7 @@ class IntrabarIntentTape:
             exit_long=optional(exit_long_col),
             exit_short=optional(exit_short_col),
             level_mode=level_mode,
+            multi_tp=multi_tp,
         )
 
 
@@ -238,6 +252,10 @@ def run_intrabar_reference(
 
     Decision arrays at index `t-1` become executable at `open[t]`.
     """
+    if intent.multi_tp is not None:
+        raise NotImplementedError(
+            "run_intrabar_reference multi_tp financial execution is not implemented for the Python reference"
+        )
     from .portfolio_validation import validate_gross_cross_account
     validate_gross_cross_account(account, allow_margin_buffer=True)
     if tape.n_symbols != 1:

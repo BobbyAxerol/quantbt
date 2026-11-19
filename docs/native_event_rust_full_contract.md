@@ -1122,6 +1122,57 @@ The route is not selected by `backend="auto"`, and it makes no claim for L2,
 queue priority, partial-fill matching, grid/DCA state machines, multi-symbol
 cross-margin, portfolio, package, or options execution.
 
+### Opt-In Multi-TP On The Existing Intrabar Route
+
+The unpublished0.4.4 candidate adds `native_intrabar_multi_tp_v1`/schema1.
+An explicit immutable plan is carried by the same `IntrabarIntentTape`; levels
+and share quotas resolve from the actual admitted entry, on the declared tick
+and lot grids. `multi_tp=None` keeps the scalar-TP path. Reference/Numba routes
+reject multi-TP before execution; their earlier parity certificate is scalar-only.
+This profile is full-eligible market entry, one campaign and modeled OHLC/OLHC,
+not observed partial liquidity or venue attached-order semantics.
+
+```python
+import pandas as pd
+from quantbt.endpoint import QuantBTEndpoint
+from quantbt.contracts.contingent import LevelSpecV1, QuantitySpecV1
+from quantbt.contracts.intrabar_multi_tp import IntrabarMultiTpPlanV1, MultiTpTargetV1
+from quantbt.contracts.numeric import RoundingMode
+from quantbt.core.execution_contract import EntryMarginPolicy, ExecutionContract, IntrabarSameBarPolicy
+from quantbt.core.intrabar_reference import IntrabarIntentTape
+
+data = pd.DataFrame({"open": [100., 100.], "high": [100., 145.],
+    "low": [100., 85.], "close": [100., 100.], "volume": [1000., 1000.]},
+    index=pd.date_range("2022-01-01", periods=2, freq="h", tz="UTC"))
+targets = tuple(MultiTpTargetV1(LevelSpecV1("distance_ticks", ticks),
+    QuantitySpecV1("share", 1, 5), RoundingMode.EXACT) for ticks in (10, 20, 30, 40))
+intent = IntrabarIntentTape.from_arrays(entry_side=[1, 0], entry_size=[10., 0.],
+    stop_value=[90., 90.], level_mode="absolute_price",
+    multi_tp=IntrabarMultiTpPlanV1.for_bars(targets, len(data)))
+contract = ExecutionContract.intrabar_bracket(same_bar_policy=IntrabarSameBarPolicy.OHLC_PATH,
+    entry_margin_policy=EntryMarginPolicy.POST_ENTRY_FEE_V1, close_on_last_bar=False)
+endpoint = QuantBTEndpoint.intrabar_bracket_rust(initial_capital=1000., leverage=2.,
+    execution_contract=contract, fee_rate=0., qty_step=1., tick_size=1.,
+    use_funding=False, report_level="audit")
+result = endpoint.backtest(data=data, intent=intent, symbols=["ETH"])
+fills = result.metadata["fills_report"]
+```
+
+This hand-calculated fixture returns1,180 after four two-unit targets and the
+two-unit runner stop. Reverse path order returns900; path choice is economically
+material and not inferred. Funding, gap and real opening margin failures remain
+active. SL/TP cannot use a range from before their actual parent entry.
+
+Use the same tape with `endpoint.prepare_intrabar(data=data, symbols=["ETH"]).run(intent)`
+or `PreparedIntrabarEvaluator`; neither implies whole Mode4/5 WFO qualification.
+Audit adds exact `campaign_id`/`target_index` columns. Metadata retains
+`multi_tp_terminal` and `multi_tp_liquidation`; these are final state/witnesses,
+not per-fill residual history. An invalid actual-entry quota raises `ValueError`
+with telemetry off or on, not a Rust panic. Complete native output remains
+attached to post-execution adaptation errors; broader native failure custody is
+not certified by that statement. See the
+[public qualification](upgrades/q121-16/INTRABAR_MULTI_TP_PUBLIC_REPORT.md).
+
 The controlled 2,000-bar evidence records exact Python-reference/Numba/Rust
 path and terminal parity, one native boundary, zero Python callbacks, bounded
 audit retention, a direct score kernel of `20.90M bars/s`, and the separately
