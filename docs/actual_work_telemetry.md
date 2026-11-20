@@ -59,7 +59,8 @@ with capture_actual_work(
 ) as capture:
     with work_span("strategy_evaluation", "research.generate_targets") as generation:
         targets = generate_targets()
-    with task_scope("candidate_is", generation_ids=(generation.id,)):
+        generation_id = generation.id
+    with task_scope("candidate_is", generation_ids=(generation_id,)):
         result = original_portfolio_call(targets)
 
 ledger = capture.numba_portfolio_ledger_snapshot(scoring_unit=UNIT)
@@ -428,3 +429,32 @@ agree within the declared timing/sidecar exclusions;32 cold-OOS windows remain
 explicitly unjoined. Reducer observations retain their own unit even when equal
 to this fixture's execution steps. No optimizer/mature-meta/speedup/whole-study
 or installed-core claim follows.
+
+## Financial Python Measurement Join
+
+The [financial metric view](upgrades/q121-16/FINANCIAL_METRIC_JOIN_REPORT.md)
+composes the unchanged financial ledger V1 when source metric capture is enabled:
+
+```python
+with capture_actual_work(
+    run_id=research_run_id,
+    producer_revision=python_source_manifest_sha256,
+    native_work_binding=qualified_native_binding,
+    lineage=True,
+    metrics=True,
+) as capture:
+    result = endpoint.backtest(...)
+
+ledger = capture.financial_work_ledger_snapshot()
+evidence = None if ledger is None else ledger.metadata()
+```
+
+This example assumes an already configured financial WFO caller; it does not
+enable a financial route or manufacture its scheduler/source lineage. V2 retains
+original metric dispatches, source/task/request joins, unattributed reports and
+failed prefixes. Its canonical return support is the input count of actual
+Python MET reductions, including repeated inputs; it is not unique days, native
+bar visits or closed trades. Native counters/default V1 layout and flags stay
+unchanged. A closed instrumented scope does not certify the complete required
+whole-WFO metric population. Source/MET tests do not replace actual native/public
+and final installed-artifact qualification.

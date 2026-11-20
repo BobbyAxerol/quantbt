@@ -274,7 +274,12 @@ def _report(times, unit_nav, returns, opening_at, opening_nav, source):
         returns=ReturnObservations(values=returns, end_times_ns=times,
             partial_mask=np.zeros(len(times), dtype=np.bool_), sampling="observed_daily_utc",
             witness=METRIC_IDENTITY + ":authoritative_opening_complete_grid_exact_capital"))
-    return reduce_account(observations, policy, backend="python")
+    from .work_capture import metric_work_scope
+
+    with metric_work_scope("FinancialWfo.daily_nav_return_sample", "return_sample_support") as work:
+        if work is not None:
+            work.record_sample_count(len(observations.returns.values), unit="canonical_returns_v1")
+        return reduce_account(observations, policy, backend="python")
 
 
 def score_financial_wfo(result, request, expected_grid_times_ns, opening_at_ns):

@@ -344,7 +344,8 @@ class _Capture:
         if self._lineage is None:
             return None
         from .financial_work_ledger import build_financial_work_ledger
-        return build_financial_work_ledger(self.lineage_snapshot(),self.financial_snapshot())
+        return build_financial_work_ledger(self.lineage_snapshot(),self.financial_snapshot(),
+            **({"metric":self.metric_snapshot()} if self._metrics_enabled else {}))
 
     def reactive_snapshot(self):
         """Detached original reactive dispatches; scoring/whole-study proof is separate."""

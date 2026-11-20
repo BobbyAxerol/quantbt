@@ -55081,6 +55081,22 @@ No formula/default/accounting change, optimizer, Rust build, CI/release or
 speedup claim. Finite bound-public portfolio gap closed, not historical source
 plans/wholeWFO/externalmetrics/R07soak/remaining16.7/16.8/installed qualification.
 
+**Financial Python metric/source join /2026-11-20UTC:**
+[Admission](../docs/upgrades/q121-16/FINANCIAL_METRIC_JOIN_ADMISSION.md),
+[report](../docs/upgrades/q121-16/FINANCIAL_METRIC_JOIN_REPORT.md) and
+[index](../docs/upgrades/q121-16/financial_metric_join_result.json): opt-in
+composedV2joins original metric/source/task/request/bridge facts, preserves
+unattributed/failed prefixes and counts actual canonical inputs at the MET
+boundary, not native bars/unique days.40current new+181regression nodes/architecture/
+actual Python MET off-on parity and12original-default V1 vectors PASS.
+V1 class/layout/counters/defaults and financial math unchanged; corrected
+telemetry example to read generationID before span closure.
+Three review counterexamples retained/corrected; missing native custody keeps
+known metric inputs without false attribution or native zeros.
+0native/JIT/account/optimizer/build; host/hash/exact scratch cleanup required byindex. Actual
+financial caller/control-bar authority, wholeWFO/remainingR04/R05/R07/16.7/
+16.8/finalinstalled/CIrelease remain OPEN; no old-study/account rerun.
+
 **Reactive scoring-unit mapping result /2026-11-20UTC:**
 [358distinct current source nodes](../docs/upgrades/q121-16/REACTIVE_SCORING_MAP_REPORT.md),
 architecture/sixloaderguards and full cold reuse of eight original actual

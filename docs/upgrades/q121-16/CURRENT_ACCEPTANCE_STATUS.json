@@ -4,6 +4,26 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "financial_metric_source_join": {
+      "as_of": "2026-11-20",
+      "report": "docs/upgrades/q121-16/FINANCIAL_METRIC_JOIN_REPORT.md",
+      "index": "docs/upgrades/q121-16/financial_metric_join_result.json",
+      "status": "SOURCE_AND_PYTHON_MET_REDUCER_QUALIFIED_ACTUAL_FINANCIAL_CALLER_OPEN",
+      "new_source_tests": 40,
+      "existing_regression_tests": 181,
+      "distinct_source_tests": 221,
+      "review_counterexamples_retained_and_corrected": 3,
+      "original_default_schema_vectors": 12,
+      "native_accounts": 0,
+      "optimizer_proposals": 0,
+      "v1_layout_and_default_metadata_unchanged": true,
+      "native_counters_unchanged": true,
+      "canonical_return_inputs_are_native_bars": false,
+      "required_whole_metric_population_qualified": false,
+      "actual_financial_caller_qualified": false,
+      "final_installed_pair_qualified": false,
+      "ci_release": false
+    },
     "numba_portfolio_bound_public": {
       "as_of": "2026-11-20",
       "report": "docs/upgrades/q121-16/PORTFOLIO_BOUND_PUBLIC_REPORT.md",

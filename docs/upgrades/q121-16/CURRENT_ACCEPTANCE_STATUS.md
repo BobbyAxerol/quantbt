@@ -21,6 +21,18 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Financial Python metric/source view,20November2026UTC:**
+[Report](FINANCIAL_METRIC_JOIN_REPORT.md)/[index](financial_metric_join_result.json).
+40current new+181regression source nodes, architecture, actual Python MET off/on parity
+and12original-default V1 vectors PASS. Explicit opt-in V2 binds metric context
+to task/request/bridge; unknown reports and sample support remain explicit.
+Return inputs are not native bars; V1 class/layout/counters/defaults unchanged.
+Three review counterexamples retained and corrected; unknown native custody
+does not erase observed metric inputs or acquire false attribution.
+No native/JIT/account/optimizer/build. Final host/hash/cleanup required byindex.
+Actual financial caller, native controller bar authority, wholeWFO/otherR04/
+R05/R07/16.7/16.8/finalinstalled/CIrelease remainOPEN.
+
 **Actual bound portfolio callers,20November2026UTC:**
 [Report](PORTFOLIO_BOUND_PUBLIC_REPORT.md)/[index](portfolio_bound_public_result.json).
 Eight successor SDK callers/seven original Numba accounts/six public returns/
