@@ -543,6 +543,13 @@ inherit authority; unregistered reports remain unbound. Registry references do
 not keep results alive. Canonical sample support is still not native scored
 bars or unique days. Old saved reports are not retroactively attributed.
 
-Current [qualification](upgrades/q121-16/OUTER_REPORT_ATTRIBUTION_REPORT.md)
-is source-scoped, not affected public/native, installed or whole-WFO PASS.
+The earlier [source qualification](upgrades/q121-16/OUTER_REPORT_ATTRIBUTION_REPORT.md)
+is source-scoped, not by itself public/native, installed or whole-WFO PASS.
+The subsequent [current public/native qualification](upgrades/q121-16/OUTER_REPORT_PUBLIC_REPORT.md)
+now covers three fixed Mode 4 scalar, Mode 1 process and Mode 5 batch calls:
+32 execution dispatches, 35 account starts and all 18 original cold reports
+attributed to their actual source. The explicit native calendar mapping and
+independent retained financial checks pass in that registered scope. Broader
+workload/whole-study coverage and final installed artifacts remain separate;
+old unbound reports do not acquire retrospective authority.
 No caller option, report formula, execution or default changes.

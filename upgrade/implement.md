@@ -51997,6 +51997,33 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Original report current public/native result /2026-11-20UTC:**
+[Report](../docs/upgrades/q121-16/OUTER_REPORT_PUBLIC_REPORT.md)/
+[index](../docs/upgrades/q121-16/outer_report_public_result.json).
+Threepublic calls/32native dispatches/35starts/41tasks/sixcache reads;18original
+cold report leaves bound,strict actualIPC and1,023native scalar visits. Nine
+audit paths/maxerror3.638e-12 and32payloads/15,446savedfinancial nodesPASS.
+Three registered candidate-local native failures retained,not hidden by successful
+enclosing dispatches.30prefinance/33current harness/architecturePASS,213unchanged source witnesses
+reused,no optimizer/fit/build/study/account retry. Two prefinanceFAILs retained;
+guard-closure/empty-worker review gaps fixed beforefinance. Exactb0e2074cwheel,
+complete packets/JSONwork view/host two-hash/exact cleanup required byindex.
+Affected public attribution gap closed;broaderR04/R05/R07/16.7/16.8remain OPEN,
+no wholephase/default/performance/CIrelease promotion.
+
+**Original report public/native admission /2026-11-20UTC:**
+[Fixed three-call contract/budget](../docs/upgrades/q121-16/OUTER_REPORT_PUBLIC_ADMISSION.md),
+baselined619fbc. Reuse213source witnesses/exact existingb0e2074cwheel;new harness/
+negative/architecture/zero-account origin/handshake gates before three actual
+fixed Mode4scalar/Mode1process/Mode5batch calls,at most32dispatches/35slots.
+Nine cold results/eighteen report leaves must bind their original task/source/
+request,with full native/calendar/source/accounting and saved financial parity.
+No optimizer/fit/study replay/build/JIT/network. Hardstop20:00UTC/1800commandseconds
+incl240custody,oneworker/thread,RSS2GiBruntime/512MiBsource,scratch128MiB/retained
+96MiBplus16publication,reserve5GiBpluswholeforecast. All outputs before assertions,
+no financial retry;exact source history/FAILs/cost/host two-hash cleanup/local
+commit. Whole-work/R05/R07/16.8remain required,noCIrelease/default promotion.
+
 **Outer original-result report attribution source result /2026-11-20UTC:**
 [Report](../docs/upgrades/q121-16/OUTER_REPORT_ATTRIBUTION_REPORT.md)/
 [index](../docs/upgrades/q121-16/outer_report_attribution_result.json).

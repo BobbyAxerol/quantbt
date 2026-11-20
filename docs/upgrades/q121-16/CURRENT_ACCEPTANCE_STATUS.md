@@ -21,6 +21,21 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Original report current public/native qualification,20November2026UTC:**
+[Report](OUTER_REPORT_PUBLIC_REPORT.md)/[index](outer_report_public_result.json).
+Three public calls,32native dispatches/35starts/41logical tasks/sixcache reads;
+all18cold report leaves bind original task/generation/request. Exact process
+epoch/capture checks and independent1,023native scalar visits.32payloads/15,446
+saved financial node comparisons,nine audit accounts/maxerror3.638e-12PASS.
+Three registered candidate-local native failures stay distinct from enclosing
+successful dispatches.30prefinance/33current harness and architecturePASS;213unchanged source witnesses
+reused,no optimizer/fit/build/study/account retry. Two prefinanceFAILs retained;
+guard roster and stale-empty-worker review gaps fixed before finance. Two
+publication preflight failures retained;gate-alias precedence corrected and
+original mandatory30-node PASS before every account independently reconciled. Exact
+b0e2074cwheel;host/two-hash/exact cleanup required. This closes the affected
+public attribution gap,not widerR04/R05/R07/16.8 or CIrelease qualification.
+
 **Original cold-OOS report attribution,20November2026UTC:**
 [Report](OUTER_REPORT_ATTRIBUTION_REPORT.md)/
 [index](outer_report_attribution_result.json).213distinct current source nodes
