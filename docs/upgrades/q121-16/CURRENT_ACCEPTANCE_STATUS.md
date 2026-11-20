@@ -21,6 +21,18 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Carry financial boundary source,20November2026UTC:**
+[report](CARRY_BOUNDARY_SOURCE_REPORT.md)/[index](carry_boundary_source_result.json).
+Real pre-fix financial windows accepted an unused inherited multi-TP field;
+non-None now rejects before provider/account. Default-None replacement/slice/
+stitch/economics and legacy pre-fee metadata remain unchanged.37new distinct
+source nodes/74existing regressions and fresh public source imports PASS;
+real permitted-wrapper gate/count/error/staged-intent controls qualified,
+not native execution or submitted-fill evidence. Typed-cancel fixtureFAIL
+retained;0native/account/optimizer/build. R06fresh-source setup/window/default/
+wrapper questions covered; actual exact-native/accounting and final installed
+pair remainOPEN, as do R04/R05/R07/16.7/16.8/P0--P3/CIrelease.
+
 **Detached reactive work ledger,20November2026UTC:**
 [report](REACTIVE_WORK_LEDGER_REPORT.md),
 [index](reactive_work_ledger_result.json). Original source-plan/physical/reducer/
@@ -2507,7 +2519,7 @@ No requirement is added to the guide's310records/96WPs.
 |R03 /16.6 |CLOSED_SCOPED:11controls/fourpilots/five730Daccounts, economics and all52registered visual requests/12preset identities qualified; registered economics reports no material gain within scope |Preserve accounts/visuals without rerun. Final installed-source qualification remains R08. FX invalidity and modeled TA timing/USD index-point instrument stay explicit; no peg or standalone-equity addition. |
 |R04 /16.7 |Current batch/reuse/cold-OOS and original-metric active inprocess/process/mature-meta controls have scoped public/native proof; new calendar controls join38dispatches/41slots/69logicaltasks and1,181actual native scalar visits; first shadow public/RNG/144-slot ledger remains lost |Complete broader expected-leaf/error/unreturned and external-metric/whole-work authority,keeping missing-first-public disposition explicit. Current bounded native calendars and historical1,386returns/six archives/864trial rows/30models do not prove all-work/sixcounter or installed-core qualification. No optimizer replay merely to manufacture lost evidence. |
 |R05 /16.7 |Historical1.106559p50finding stays; current matched latency subgate PASS but strict overall INCONCLUSIVE for whole-work support; cold median remains slower |Use current matched report and Mode1 authority review. Two inspected legacy prefixes support source-derived successful starts,not scoring progress/all timing calls. Preserve locked p50/p95/RSS gates and every failure;do not rerun a study solely to manufacture missing old counters. |
-|R06 /16.7 |28adopted origins/3,584terminal attempts,typed28/MET/four continuous accounts retained;2,815unchanged/78changed/135added-source census,all50previous inventory-only rows now have named source dispositions |Do not rerun optimizer. Original public-returnFAIL/lostPythonwork stay explicit. Source boundaries are not global binary parity. Complete finite final import/setup,financial-window/default-field,handshake/permitted-wrapper and affected current-artifact accounting witnesses;no account mutator change identified here. Old work/missing support/current-binary long-account equivalence are not invented. |
+|R06 /16.7 |28adopted origins/3,584terminal attempts,typed28/MET/four continuous accounts retained; all50inventory-only rows have source dispositions.37new/74existing source controls now qualify fresh import/setup,defaultNone window/slice/stitch,legacy margin and permitted-wrapper boundaries; silently ignored financial multi-TP now rejects |Do not rerun optimizer. Original public-returnFAIL/lostPythonwork stay explicit. Complete actual exact-artifact descriptor/origin and affected current-native accounting/passive-boundary/retention composition. Fake readers and source equality are not binary/accounting PASS. Final core consumer is invalidated by the ingress guard; Rust unchanged. Old work/missing support/current-binary long-account equivalence are not invented. |
 |R07 /16.7 |Registered visual scope closed in16.6; static/numeric R1 bounded lifetime/resource proofs now exist, while remaining owner/refcount/cancel/composition coverage stays OPEN |Preserve52requests/446pages/944exports and qualified owner evidence without rerun. Complete distinct remaining lifetimes under the owner map; peak RSS or one Core never certifies all routes. Any scope exclusion needs a named claim and owner approval. |
 |R08 /16.8 |Final total disposition and release-scope matrix still depend on R01--R07; remote/public proofs absent |Join current evidence to mandatory rows, docs/errors/issues/rollback and artifact invalidation. Requalify only changed dependencies after future patches. Propose CI/portable builds/publication only after accepted local scope; no dispatch under this review. |
 

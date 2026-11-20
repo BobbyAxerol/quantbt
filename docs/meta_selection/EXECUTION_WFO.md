@@ -262,6 +262,12 @@ mark/FX, bankruptcy or accounting/provenance failures still raise. IS search
 pruning is a separate opt-in. See the
 [exact contract](../upgrades/q121-16-3/undefined_oos_amendment.md).
 
+`FinancialWfoWindowV1` uses its explicit financial provider/request contract.
+Its inherited optional `multi_tp` field must remain `None`; non-`None` values
+are rejected at construction rather than silently ignored. Intrabar multi-TP
+uses the separate explicitly enabled intrabar route described above, not a
+financial-window conversion or an automatic replacement for its callback policy.
+
 The ordinary endpoint returns the complete WFO result and its existing financial
 reports. Access the opt-in sidecar without keeping the caller's history alive:
 

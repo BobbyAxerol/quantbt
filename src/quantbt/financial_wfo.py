@@ -31,6 +31,8 @@ class FinancialWfoWindowV1(WfoExecutionWindow):
             raise TypeError("financial WFO requires its typed provider and explicit event execution route")
         if self.intent is not None or self.session is not None or self.commands or self.strategy_factory is not None:
             raise ValueError("financial WFO cannot mix legacy intent/commands/callback inputs")
+        if self.multi_tp is not None:
+            raise ValueError("financial WFO cannot consume an intrabar multi_tp plan")
         if not isinstance(self.params, Mapping):
             raise TypeError("financial WFO parameters must be explicit")
         if type(self.interval_ns) is not int or self.interval_ns <= 0:

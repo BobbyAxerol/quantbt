@@ -51997,6 +51997,25 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Carry financial boundary source admission /2026-11-20UTC:**
+[R06 source/cold controls](../docs/upgrades/q121-16/CARRY_BOUNDARY_SOURCE_ADMISSION.md)
+reproduce and reject silently ignored inherited multi-TP on financial windows;
+qualify default-None replace/slice/stitch, registry/legacy-margin setup and
+permitted callback boundaries. Preserve completed28x128study/fouraccounts and
+lost-public/work dispositions. No native import/account/optimizer/build or
+performance/default promotion. Exact-artifact/accounting gates stay separate.
+
+**Carry financial boundary source result /2026-11-20UTC:**
+[Report](../docs/upgrades/q121-16/CARRY_BOUNDARY_SOURCE_REPORT.md)/
+[index](../docs/upgrades/q121-16/carry_boundary_source_result.json):37distinct new
+source nodes/74regressions/fresh public imports PASS. Unsupported financial
+multi-TP acceptance reproduced, then rejected with a two-line ingress guard;
+defaultNone/calendars/stitch/nominal economics unchanged. Real permitted wrapper
+and schema/product validators qualified in source-only scope. Original fixture
+FAIL kept;0native/accounts/optimizer/build. Final host custody/cleanup required
+byindex. R06actualnative/accounting,remainingR04/R05/R07/16.7/16.8/P0--P3/final
+installed/CIrelease remainOPEN; no completed study/account replay.
+
 **Reactive detached work ledger admission /2026-11-20UTC:**
 Owner-authorized [source/cold reconciliation](../docs/upgrades/q121-16/REACTIVE_WORK_LEDGER_ADMISSION.md)
 joins the existing planner, physical, reducer and calendar owners. Reuse seven

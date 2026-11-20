@@ -4,6 +4,26 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "carry_boundary_source": {
+      "as_of": "2026-11-20",
+      "report": "docs/upgrades/q121-16/CARRY_BOUNDARY_SOURCE_REPORT.md",
+      "index": "docs/upgrades/q121-16/carry_boundary_source_result.json",
+      "status": "SOURCE_SETUP_CALLBACK_BOUNDARIES_PASS_CURRENT_NATIVE_ACCOUNTING_OPEN",
+      "current_distinct_new_source_tests": 37,
+      "current_regression_tests": 74,
+      "baseline_unsupported_multi_tp_reproduced": true,
+      "financial_multi_tp_non_none_now_rejected": true,
+      "default_none_or_financial_economics_changed": false,
+      "fresh_public_source_import_qualified": true,
+      "permitted_wrapper_source_qualified": true,
+      "actual_native_descriptor_qualified": false,
+      "current_native_accounting_qualified": false,
+      "new_native_accounts": 0,
+      "native_builds": 0,
+      "optimizer_proposals": 0,
+      "whole_phase_complete": false,
+      "ci_release": false
+    },
     "reactive_work_ledger": {
       "as_of": "2026-11-20",
       "report": "docs/upgrades/q121-16/REACTIVE_WORK_LEDGER_REPORT.md",
@@ -3461,6 +3481,9 @@
       "kind": "FRESH_CARRY_STUDY_CLAIM_NOT_QUALIFIED",
       "status": "ADOPTED_28_ORIGINS_COLD_LEDGER_PASS_PUBLIC_RETURN_WORK_CURRENT_DEPENDENCY_DISPOSITION_OPEN",
       "evidence": "docs/upgrades/q121-16/carry_current_closeout_reconciliation_result.json",
+      "current_source_boundary_proof": "docs/upgrades/q121-16/carry_boundary_source_result.json",
+      "fresh_source_setup_default_window_and_wrapper_qualified": true,
+      "actual_current_native_accounting_and_descriptor_qualified": false,
       "new_optimizer_study_required_by_this_reconciliation": false
     },
     {
