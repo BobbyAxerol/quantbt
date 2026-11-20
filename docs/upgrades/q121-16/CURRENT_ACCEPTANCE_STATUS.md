@@ -21,6 +21,19 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Detached reactive work ledger,20November2026UTC:**
+[report](REACTIVE_WORK_LEDGER_REPORT.md),
+[index](reactive_work_ledger_result.json). Original source-plan/physical/reducer/
+calendar joins now retain disjoint generation, bridge, shared-callback and
+account units. Cold reuse of seven cases matches38dispatches/41slots/69tasks,
+sixcachehits/22unstarted/1,244callbacks/1,181native scalar visits;0newaccounts/
+optimizer/build. Five complete case plans reconcile; two interrupted plans
+retain missing-work reasons, not smaller complete totals.49current new pure
+nodes/291distinct existing regression nodes and architecture PASS; original
+fixture and owner-busy prelaunch failures preserved. Source-local cache joins
+do not invent legacy execution keys. External metric work/scoredbars/sixcounter/
+wholeWFO remain unqualified, as do remainingR04--R07/16.7/16.8/P0--P3/CIrelease.
+
 **Actual calendar process/public WFO,20November2026UTC:**
 [report](REACTIVE_CALENDAR_WFO_ACTUAL_REPORT.md),
 [index](reactive_calendar_wfo_actual_result.json). Seven cases/38original native

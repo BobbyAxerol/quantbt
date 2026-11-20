@@ -51997,6 +51997,28 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Reactive detached work ledger admission /2026-11-20UTC:**
+Owner-authorized [source/cold reconciliation](../docs/upgrades/q121-16/REACTIVE_WORK_LEDGER_ADMISSION.md)
+joins the existing planner, physical, reducer and calendar owners. Reuse seven
+retained actual controls; no new native/account/optimizer/benchmark/build.
+Preserve task dispositions and failed/unreturned work, count shared owners
+once, leave external metric work and unqualified `scored_bars` unavailable.
+Source/cold gates and cleanup precede certification; no whole-study PASS or
+performance/default promotion follows from a detached join.
+
+**Reactive detached work ledger result /2026-11-20UTC:**
+[Report](../docs/upgrades/q121-16/REACTIVE_WORK_LEDGER_REPORT.md)/
+[index](../docs/upgrades/q121-16/reactive_work_ledger_result.json):49current new
+pure and291distinct existing regression nodes, architecture and retained-work
+reconciliation PASS. Seven old controls cold-joined:38dispatches/41slots/69tasks,
+6cachehits/22unstarted/1,244callbacks/1,181native scalar visits. Five completed
+case plans reconcile; two interrupted plans retain missing-work dispositions.
+Source-local reuse follows actual generation/task links, not invented legacy
+keys. Participant and enclosing delegate outcomes separate. Fixture/prelaunch
+FAILs and earlier unresolved outputs retained;0newnative/accounts/optimizer/
+build. Final host custody/cleanup required byindex. Externalmetric/scoredbar/
+wholeledger, remainingR04--R07/16.7/16.8/P0--P3/finalinstalled/CIrelease stayOPEN.
+
 **Reactive calendar actual process/public result /2026-11-20UTC:**
 [report](../docs/upgrades/q121-16/REACTIVE_CALENDAR_WFO_ACTUAL_REPORT.md),
 [index](../docs/upgrades/q121-16/reactive_calendar_wfo_actual_result.json).

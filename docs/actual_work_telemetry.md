@@ -42,6 +42,19 @@ capability; missing capabilities remain unavailable, not zero or array-derived.
 
 ## Views And Scope
 
+`reactive_work_ledger_snapshot()` reconciles the existing reactive source,
+physical, reducer and calendar snapshots when `lineage=True, reactive=True`
+were enabled. Enable `reactive_scoring=True, reactive_calendar=True` to supply
+both sidecars; otherwise their absence is explicit, not a measured zero.
+The [scoped source and retained-evidence proof](upgrades/q121-16/REACTIVE_WORK_LEDGER_REPORT.md)
+counts generation/crossing/shared-callback/account owners separately, retains
+every planned/cache-hit/unstarted/failed/unreturned task, and blocks unresolved
+population totals. Five completed retained case plans reconcile; two interrupted
+plans keep their unstarted tasks. Participant outcome and enclosing dispatch
+outcome remain separate. Its `scored_bars` is still unavailable: native scalar
+visits are not accepted return samples or external Python metric work. This is
+not a six-counter, producer-authentication or whole-study certificate.
+
 `source_plan_snapshot()` is a detached planner/source view. Its task roster
 exists independently of returned native rows. It is not a financial-account
 join: raw financial task fields must not be read as legacy account entry status.

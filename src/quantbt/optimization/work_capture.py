@@ -346,6 +346,16 @@ class _Capture:
         self._check()
         return None if self._reactive_work is None else self._reactive_work.calendar_snapshot()
 
+    def reactive_work_ledger_snapshot(self):
+        """Cold disjoint reconciliation; external metrics and whole-study proof stay separate."""
+        self._check()
+        if self._lineage is None or self._reactive_work is None:
+            return None
+        from .reactive_work_ledger import build_reactive_work_ledger
+
+        return build_reactive_work_ledger(self.source_plan_snapshot(), self.reactive_snapshot(),
+                                         self.reactive_scoring_snapshot(), self.reactive_calendar_snapshot())
+
 
 class _Span:
     def __init__(self, capture: _Capture, index: int):
