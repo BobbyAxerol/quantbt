@@ -4,6 +4,26 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "financial_metric_native_caller": {
+      "as_of": "2026-11-20",
+      "report": "docs/upgrades/q121-16/FINANCIAL_METRIC_NATIVE_REPORT.md",
+      "index": "docs/upgrades/q121-16/financial_metric_native_result.json",
+      "status": "ONE_STATIC_NATIVE_WINDOW_ACCOUNT_AND_METRIC_JOIN_PASS_FULL_PHASE_OPEN",
+      "native_accounts": 1,
+      "harness_nodes": 10,
+      "metric_records": 4,
+      "bound_metric_records": 3,
+      "outside_task_report_reads_unattributed": 1,
+      "canonical_return_input_samples": 3,
+      "native_scored_bars": null,
+      "native_scored_bars_status": "NOT_APPLICABLE",
+      "whole_wfo_qualified": false,
+      "required_metric_population_qualified": false,
+      "old_account_or_optimizer_reruns": 0,
+      "builds": 0,
+      "legacy_source_review_pending_reproduction": "docs/upgrades/q121-16/FINANCIAL_LEDGER_ALIAS_SOURCE_REVIEW.md",
+      "ci_release": false
+    },
     "financial_metric_source_join": {
       "as_of": "2026-11-20",
       "report": "docs/upgrades/q121-16/FINANCIAL_METRIC_JOIN_REPORT.md",
@@ -20,7 +40,9 @@
       "native_counters_unchanged": true,
       "canonical_return_inputs_are_native_bars": false,
       "required_whole_metric_population_qualified": false,
-      "actual_financial_caller_qualified": false,
+      "actual_financial_caller_qualified": true,
+      "actual_financial_caller_scope": "ONE_STATIC_WINDOW_NOT_WHOLE_WFO_OR_FEEDBACK",
+      "actual_financial_caller_evidence": "docs/upgrades/q121-16/financial_metric_native_result.json",
       "final_installed_pair_qualified": false,
       "ci_release": false
     },

@@ -55097,6 +55097,21 @@ known metric inputs without false attribution or native zeros.
 financial caller/control-bar authority, wholeWFO/remainingR04/R05/R07/16.7/
 16.8/finalinstalled/CIrelease remain OPEN; no old-study/account rerun.
 
+**Actual financial-window metric caller /2026-11-20UTC:**
+[Admission](../docs/upgrades/q121-16/FINANCIAL_METRIC_NATIVE_ADMISSION.md),
+[report](../docs/upgrades/q121-16/FINANCIAL_METRIC_NATIVE_REPORT.md) and
+[index](../docs/upgrades/q121-16/financial_metric_native_result.json): one
+original static native account, complete wallet/daily/event/score arithmetic,
+three bound metric records/one deliberately unbound external read PASS.
+Canonical inputs3are not native scored bars(N/A).10current harness nodes,
+preparation/architecture/exact c02wheel surface/fullcold PASS; original fixture
+field-access FAIL kept,0account/optimizer rerun/build. All404Rust pins unchanged;
+host/protected hashes/exact staging cleanup required byindex. This is not whole
+publicWFO/feedback/installed qualification. Three
+[legacy financial reuse reader gaps](../docs/upgrades/q121-16/FINANCIAL_LEDGER_ALIAS_SOURCE_REVIEW.md)
+are source-inspection findings pending finite reproduction/correction, not
+hidden by this physical-only proof. RemainingR04/R05/R07/16.7/16.8/CIrelease OPEN.
+
 **Reactive scoring-unit mapping result /2026-11-20UTC:**
 [358distinct current source nodes](../docs/upgrades/q121-16/REACTIVE_SCORING_MAP_REPORT.md),
 architecture/sixloaderguards and full cold reuse of eight original actual

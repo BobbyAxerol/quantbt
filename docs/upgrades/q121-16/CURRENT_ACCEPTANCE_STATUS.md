@@ -21,6 +21,19 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Actual financial-window metric caller,20November2026UTC:**
+[Report](FINANCIAL_METRIC_NATIVE_REPORT.md)/[index](financial_metric_native_result.json).
+One actual static native account, original NAV[1001,999,1003], all seven wallet
+buckets/full daily/event/score facts and four metric records PASS; three records
+bound, one outside-task read deliberately unbound. Canonical inputs3, native
+scored bars N/A.10current harness nodes/preparation/architecture/exact wheel/
+full cold PASS; initial preaccount fixture FAIL kept. No account/optimizer
+rerun/build, unchanged404Rust pins. Host/hash/staging cleanup required byindex.
+This is shared-window caller proof, not whole public WFO or feedback. Separate
+[legacy source review](FINANCIAL_LEDGER_ALIAS_SOURCE_REVIEW.md) records three
+reader gaps pending finite reproduction/correction; otherR04/R05/R07/16.7/
+16.8/finalinstalled/CIrelease remainOPEN.
+
 **Financial Python metric/source view,20November2026UTC:**
 [Report](FINANCIAL_METRIC_JOIN_REPORT.md)/[index](financial_metric_join_result.json).
 40current new+181regression source nodes, architecture, actual Python MET off/on parity
@@ -30,7 +43,8 @@ Return inputs are not native bars; V1 class/layout/counters/defaults unchanged.
 Three review counterexamples retained and corrected; unknown native custody
 does not erase observed metric inputs or acquire false attribution.
 No native/JIT/account/optimizer/build. Final host/hash/cleanup required byindex.
-Actual financial caller, native controller bar authority, wholeWFO/otherR04/
+The bounded static caller is subsequently qualified above. Native controller
+bar authority, wholeWFO/otherR04/
 R05/R07/16.7/16.8/finalinstalled/CIrelease remainOPEN.
 
 **Actual bound portfolio callers,20November2026UTC:**
