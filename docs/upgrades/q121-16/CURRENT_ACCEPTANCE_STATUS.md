@@ -21,6 +21,20 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**2026-11-20 legacy/direct cache compositions:**
+[Report](LEGACY_COMPOSITION_REPORT.md)/[index](legacy_composition_result.json).
+PackageV1/V2,directtarget sixmethods/twovariants and directintrabar threecases/
+tworetentions each144cycles:623financialcalls/683observedstarts;624attempted
+requests include one sourceguardprelaunch refusal. Eight post-native adapter
+exceptions keep nativeCOMPLETE separate. Allfourparentplateaus0spread/slope,
+stableinputs/releasedOSowners;wholecold5759files/6043294logicalbytes.
+Native work units separate:FullSession306starts/1530observations,target224/1606,
+intrabar153/765. FullWFOidentityUNBOUND. Reconstructed exactplanbytepreimage and
+inherited-helper versus originaldirectguard scope explicitly reconciled,not
+oldguardPASS. No financialretry/SDK/Rust/default/build/optimizer/fit change.
+Host/twohash/exactscratchcleanup required byindex;compiledportfolio/signal,
+wholework/performance/P0--P3/16.7/16.8remainOPEN,noCIrelease.
+
 **2026-11-20 remaining reactive compositions:**
 [Report](REACTIVE_COMPOSITION_REPORT.md)/[index](reactive_composition_result.json).
 Nine owner/retention compositions each144maincalls,18freshreferences/ninepost-

@@ -51997,6 +51997,38 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Legacy/direct composition result /2026-11-20UTC:**
+[Report](../docs/upgrades/q121-16/LEGACY_COMPOSITION_REPORT.md)/
+[index](../docs/upgrades/q121-16/legacy_composition_result.json).
+Four cache/handle lifetimes each144cycles:packageV1/V2,directtarget sixmethods/
+twovariants,directintrabar threecases/tworetentions.623financialinvocations/
+683observedstarts;624attempts include a sourcecaptureguardprelaunch refusal,
+not an account. Eight expectedpost-native adapterexceptions preserve native
+success. Allfourlockedplateaus0spread/slope,stableinputrefs/releasedOSowners.
+Fullcold5759files/6043294logicalbytes;actualunitrows FullSession306starts/1530
+observations,target224/1606,intrabar153/765,not summeduniversalbars. Original
+taskidentityUNBOUND.15source nodes beforefinance;latercold/publication count
+inindex. Exactreconstructedplanbytepreimage and inheritedhelpercommitments/
+ctime versus originaldirectpercommandguard are explicit,not historicalguard
+PASS. No financialretry/SDK/Rust/default/build/JIT/optimizer/fit change;
+exactb0e2074cwheel/416Rust inputs. Host/twohash/exactscratchcleanup/localcommit
+mandatory. Compiledportfolio/signal,wholework/performance/P0--P3/16.7/16.8OPEN.
+
+**Legacy/direct cache composition admission /2026-11-20UTC:**
+[Four-owner bounded plan](../docs/upgrades/q121-16/LEGACY_COMPOSITION_ADMISSION.md),
+baselinef218307. PackageV1/V2cache/realV2handle owners,one direct-target cache
+covering sixmethods/twovariants,and direct intrabar cache covering threecases/
+tworetentions;144cycles each after independent references. Actual payload-
+preserving adapterfaults/clear/release/escaped output and fixedrefs/OSresources,
+not duplicate one-soak-peralias. Ceiling623financialinvocations/683requestedslots,
+actual counts/starts remain separately measured. Existing binary fee/literal
+money controls/exactb0e2074cwheel,zero nativebuild/JIT/optimizer/studyreplay.
+New03:30UTCNov21stop/7200commandsecondsincl240metadata/360custody,oneworker/
+thread,source512MiB/runtime2GiB,scratch128MiB,retained128MiBplus16publication,
+5GiBreservepluswholeforecast;source/pure/identity/pilot admission before finance.
+REGISTERED_NOT_RUN;host/twohash/exactscratchcleanup/localcommit mandatory.
+Compiledportfolio/signal,wholework/performance/P0--P3/16.8 remainOPEN,noCIrelease.
+
 **Remaining reactive compositions result /2026-11-20UTC:**
 [Report](../docs/upgrades/q121-16/REACTIVE_COMPOSITION_REPORT.md)/
 [index](../docs/upgrades/q121-16/reactive_composition_result.json).

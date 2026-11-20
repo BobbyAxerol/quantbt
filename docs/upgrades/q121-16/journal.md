@@ -1420,6 +1420,17 @@ numeraire/presets,16.7telemetry/performance/carry/soak and16.8artifact/handoff
 remain separate; no whole-guide, economic edge, portable/public consumer or
 release-ready claim. No next-phase execution was activated.
 
+## 2026-11-20 - Legacy And Direct Cache Resource Compositions
+
+[Report](LEGACY_COMPOSITION_REPORT.md)/[index](legacy_composition_result.json).
+Baselinef218307;four owners144cycles each,623financialcalls/683observedstarts,
+624attempts including one captureguardprelaunch failure. Eight expected
+post-native adapterexceptions,zero financialretry/SDK/Rust/default/build/JIT/
+optimizer/fit change. Allfourplateaus0spread/slope;fullcold5759files/6043294B.
+Exactdocumentbyte reconstruction/inheritedhelpercommitments and originalguard
+limits disclosed,oldFAILkept. Final host/twohash/exactscratchcleanup required.
+Othercompiledowners/work/performance/P0--P3/16.7/16.8OPEN,noCIrelease.
+
 ## 2026-11-20 - Remaining Reactive Owner Resource Compositions
 
 [Report](REACTIVE_COMPOSITION_REPORT.md)/[index](reactive_composition_result.json).
