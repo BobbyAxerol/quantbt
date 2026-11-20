@@ -51997,6 +51997,35 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Actual native ambiguity public result /2026-11-20UTC:**
+[Report](../docs/upgrades/q121-16/ORDER_AMBIGUITY_PUBLIC_CONTROLS_REPORT.md)/
+[index](../docs/upgrades/q121-16/order_ambiguity_public_controls_result.json).
+16original public calls:14successful returns/two expected capacity failures,
+zero account retry/build/JIT/optimizer.24current harness nodes/architecture/
+exactb3215511identity PASS; typed/compat/default static, callback/prepared
+dense/scalar, explicit windows/intermediate prefix/future,V4andempty population.
+Full financial differences0off/on and savedNumba; raw source-ID/window projection
+and detached prior output qualified. Original relative-pin pureFAIL and PA14
+tuple/list oracleFAIL kept; PA14cold-recovered,no financial rerun. Final cold
+alias-mapping preflightFAIL retained; actual native tables/raw event columns
+remain mandatory/exact with negative controls. Error owner/
+cause/uncertain-frontier facts retained,not terminal/account rollback fiction.
+Final host/two-hash/exact staging cleanup required byindex. RemainingP0--P3/
+R04/R05/R07/16.7/16.8stay mandatory; noCI/release/performance/default promotion.
+
+**Native ambiguity actual public admission /2026-11-20UTC:**
+[Frozen16calls/gates/budget](../docs/upgrades/q121-16/ORDER_AMBIGUITY_PUBLIC_CONTROLS_ADMISSION.md),
+baseline6f5c396.14expected successful public calls plus two explicit capacity
+errors; static typed/compat, callback, prepared dense/scalar, shifted window/
+future mutation, V4chronology, empty/default and detached reused preparation.
+Source/negative/architecture gates, fresh exactb3215511wheel identity, output
+before assertion, full cold/accounting/prefix/ownership then host two-hash/exact
+scratch cleanup. No financial retry/study/build/default change;1800commandseconds
+including180custody,hardstop17:00UTC,oneworker/thread,RSS2GiB/source512MiB,
+scratch128MiB/retained64MiBplus16publication,reserve5GiBpluswholeforecast.
+Actual outcomes NOT_RUN at registration; otherP0--P3/R04/R05/R07/16.7/16.8
+remain mandatory. NoCI/release or performance claim.
+
 **Native public ambiguity compiled result /2026-11-20UTC:**
 [Report](../docs/upgrades/q121-16/ORDER_AMBIGUITY_PUBLIC_NATIVE_REPORT.md)/
 [index](../docs/upgrades/q121-16/order_ambiguity_public_native_result.json).

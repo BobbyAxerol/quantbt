@@ -21,6 +21,23 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Actual native ambiguity public controls,20November2026UTC:**
+[Report](ORDER_AMBIGUITY_PUBLIC_CONTROLS_REPORT.md)/
+[index](order_ambiguity_public_controls_result.json).16original public calls:
+14successful returns/two expected capacity errors,zero financial retry/build/
+optimizer/JIT. Typed/compat/default static, callback, immutable prepared reuse,
+dense/scalar, shifted intermediate/final windows/future mutation,V4paths and
+empty population qualified. Full money differences0off/on and savedNumba;
+independent six-column raw/cold projection and detached original resultPASS.
+24current harness nodes/architecture/exactb3215511identity PASS. Relative-pin
+pureFAIL and tuple/list PA14oracleFAIL retained; PA14cold-recovered,not rerun.
+Final cold alias-mapping preflightFAIL also retained; actual native tables/raw
+event columns remain mandatory and are compared exactly,not made optional.
+Actual failed typed/static and callback diagnostic states retained, no whole-bar
+rollback or fabricated terminal money/history. Final host/two-hash/exact staging
+cleanup required byindex. Public-call total is not native-owner allocation count.
+RemainingP0--P3/R04/R05/R07/16.7/16.8stay mandatory,noCI/release/performanceclaim.
+
 **Native ambiguity public/window compiled qualification,20November2026UTC:**
 [Report](ORDER_AMBIGUITY_PUBLIC_NATIVE_REPORT.md)/
 [index](order_ambiguity_public_native_result.json). Current full751engine/

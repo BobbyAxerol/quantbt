@@ -1,5 +1,13 @@
 # V1.1 Execution Clock Contract
 
+The frozen [actual public ambiguity roster](../upgrades/q121-16/ORDER_AMBIGUITY_PUBLIC_CONTROLS_REPORT.md)
+now qualifies14successful returns/two explicit capacity errors on exact current
+native0.4.4: typed/compat static, callback/prepared dense/scalar and declared
+window support. Money is unchanged by capture; first ambiguity survives later
+fill/cancel/expiry, unobserved stays null and empty is explicitly available.
+Future-window mutation does not change the earlier prefix. This is bounded
+public proof,not whole WFO/venue fidelity or final installed-pair certification.
+
 Current native public/window ambiguity bridges have
 [compiled library/artifact evidence](../upgrades/q121-16/ORDER_AMBIGUITY_PUBLIC_NATIVE_REPORT.md):
 all29engine/6execution/20FFI named witnesses executed within complete current

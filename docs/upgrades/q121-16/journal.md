@@ -1,5 +1,26 @@
 # Q121-16 Journal
 
+## 2026-11-20 - Actual Native Public Ambiguity History
+
+[Report](ORDER_AMBIGUITY_PUBLIC_CONTROLS_REPORT.md)/
+[index](order_ambiguity_public_controls_result.json):16original public calls,
+14successful returns/two expected capacity errors,no account rerun. Current
+24harness nodes/architecture/fresh exactb3215511wheel/source origin/financial
+handshake PASS. Static typed/compat/default, callback, prepared run/dense/scalar,
+window intermediate/final/future,V4andempty controls; full financial maximum
+differences0off/on and against savedNumba. Raw int64source-ID/window mapping,
+original result immutability and full cold readback PASS. Failed static runner
+has one prior creation and rejects snapshot; callback preserves committed0/
+uncertain1/poisoned actual diagnostics,not terminal success/whole-bar rollback.
+Relative-pin pureFAIL and PA14tuple/list oracleFAIL retained; separate cold
+recovery used saved original PA14packet,not account replacement. Final cold
+preflightFAIL used Python-only aliases; exact native lifecycle/fill/phase tables
+and raw event columns now required with negative controls,not removed. All old proof/
+source versions/costs retained. Final host/two-hash/exact scratch cleanup required
+byindex. No production/economics/default/build/JIT/optimizer/network/CIrelease;
+public calls are not a universal native-owner count. WiderP0--P3/R04/R05/R07/
+16.7/16.8remain mandatory.
+
 ## 2026-11-20 - Native Public Ambiguity Compiled Qualification
 
 [Report](ORDER_AMBIGUITY_PUBLIC_NATIVE_REPORT.md)/
