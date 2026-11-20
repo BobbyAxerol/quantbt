@@ -51997,6 +51997,29 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Static request ownership admission /2026-11-20UTC:**
+[Finite reference-only control](../docs/upgrades/q121-16/STATIC_REQUEST_OWNERSHIP_ADMISSION.md)
+closes the missing Python request/cache observation without repeating static
+accounts. Three independent score/compact/audit lifetimes,144cache lookups per
+profile,supported reset/rejected reset/clear/close and one fresh successor each;
+maximum six native runner constructions,zero executions. Exact current wheel,
+guarded source/cold tests and immutable reference sampling required. Old missing
+series remains missing; no inferred native-Arc/resource/performance/economic PASS.
+Host custody and exact scratch cleanup precede local commit; other gates remain.
+
+**Static request ownership result /2026-11-20UTC:**
+[Report](../docs/upgrades/q121-16/STATIC_REQUEST_OWNERSHIP_REPORT.md)/
+[index](../docs/upgrades/q121-16/static_request_ownership_result.json):
+score/compact/audit,432cache lookups,30cached reference samples all4,after-clear
+all3,empty caches/released wrappers/stable request and fresh successor owners.
+216distinct current source checks/cold readback PASS,zero financial execution,
+no replay of147static accounts. Original bootstrap/ownershipFAILs retained;
+constructor classifier raw0 is UNAVAILABLE,not promoted to six or full-admission
+PASS. Six is the saved native runner-owner roster. This closes only the current
+Python-reference observation; old missing series/nativeArc/soak/wholework and
+remainingR04/R05/R07/16.7/16.8/P0--P3/finalinstalled/CIrelease remainOPEN.
+Final host hashes/exact inactive scratch cleanup required byindex.
+
 **Carry exact-native boundary admission /2026-11-20UTC:**
 [Eight bounded controls](../docs/upgrades/q121-16/CARRY_BOUNDARY_NATIVE_ADMISSION.md)
 reuse exactc02dc97bwheel after source/pure/RECORD/origin/handshake/preparation

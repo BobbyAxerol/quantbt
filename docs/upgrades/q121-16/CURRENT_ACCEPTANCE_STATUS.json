@@ -4,6 +4,30 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "static_request_reference_observations": {
+      "as_of": "2026-11-20",
+      "report": "docs/upgrades/q121-16/STATIC_REQUEST_OWNERSHIP_REPORT.md",
+      "index": "docs/upgrades/q121-16/static_request_ownership_result.json",
+      "status": "REFERENCE_OBSERVATIONS_PASS_CONSTRUCTOR_INTERCEPTION_UNQUALIFIED",
+      "profile_lifetimes": 3,
+      "cache_lookups": 432,
+      "recorded_cached_samples": 30,
+      "cached_request_reference_count": 4,
+      "after_clear_request_reference_count": 3,
+      "observed_runner_owners": 6,
+      "constructor_call_count": null,
+      "constructor_counter_status": "UNAVAILABLE_CAPTURE_CLASSIFICATION_FAILED",
+      "raw_constructor_counter_not_promoted": true,
+      "new_financial_executions": 0,
+      "old_static_calls_rerun": 0,
+      "current_distinct_source_checks": 216,
+      "original_fail_receipts_preserved": 2,
+      "native_arc_reclamation_qualified": false,
+      "resource_soak_or_performance_claim": false,
+      "full_admission_pass": false,
+      "whole_phase_complete": false,
+      "ci_release": false
+    },
     "carry_boundary_native": {
       "as_of": "2026-11-20",
       "report": "docs/upgrades/q121-16/CARRY_BOUNDARY_NATIVE_REPORT.md",
@@ -3519,10 +3543,14 @@
       "status": "VISUAL_AND_SCOPED_STATIC_NUMERIC_OWNER_PROOFS_REMAINING_LIFETIMES_OPEN",
       "current_scoped_proof_refs": [
         "docs/upgrades/q121-16/static_public_owner_result.json",
-        "docs/upgrades/q121-16/numeric_public_lifetime_result.json"
+        "docs/upgrades/q121-16/numeric_public_lifetime_result.json",
+        "docs/upgrades/q121-16/static_request_ownership_result.json"
       ],
       "remaining_scope_authority": "docs/upgrades/q121-16/REMAINING_RESET_CANCEL_SOAK_MAP.md",
       "static_request_refcount_series_qualified": false,
+      "static_request_refcount_series_scope": "ORIGINAL_144_ACCOUNT_EXECUTION_SERIES_MISSING",
+      "current_static_python_reference_observations_qualified": true,
+      "current_static_constructor_interception_qualified": false,
       "all_distinct_lifetimes_qualified": false
     },
     {
