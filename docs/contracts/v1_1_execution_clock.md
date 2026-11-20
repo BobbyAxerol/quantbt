@@ -54,8 +54,10 @@ null first bar. Amend keeps an instance; replacement is a new instance. Instance
 coordinate and executed-window support are explicit. Missing/omitted/unsupported
 history is not measured zero, and no extra lifecycle event is generated.
 See [source qualification](../upgrades/q121-16/ORDER_AMBIGUITY_SOURCE_REPORT.md).
-Compiled Numba/native transport/installed proof are separate pending gates;
-this source result does not certify historical ambiguity on an old native wheel.
+The [finite compiled Numba qualification](../upgrades/q121-16/ORDER_AMBIGUITY_NUMBA_REPORT.md)
+also covers ten static controls and the omitted-history legacy signature.
+Native transport/chronology/checkpoint/installed proof remain separate pending
+gates; neither result certifies historical ambiguity on an old native wheel.
 
 ## Explicit Chronological V4 Candidate
 

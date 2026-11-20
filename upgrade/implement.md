@@ -51997,6 +51997,35 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Order ambiguity compiled Numba result / 2026-11-20 UTC:**
+[Report](../docs/upgrades/q121-16/ORDER_AMBIGUITY_NUMBA_REPORT.md)/
+[index](../docs/upgrades/q121-16/order_ambiguity_numba_result.json).
+Ten actual static public returns and one private legacy-None kernel return
+qualified with real nopython dispatch, old35-field tuple byte-exact and all
+financial-path errors0 against original interpreter evidence.15current harness
+nodes=13reused+2qualified, architecture/preflight/fullcold PASS. Three preparation
+FAILs/blocked launch/costs/preimages retained, no finance retry/optimizer/build/
+Rust or service termination. Exercised isolated JIT cache archived losslessly;
+final host/two-hash/exact cleanup required byindex. No performance/wholephase
+claim; native/FFI/chronology/CountOnly/checkpoint/installed and fullP0--P3/16.7/
+16.8 remain OPEN. Original source receipt remains historical, not rewritten.
+
+**Order ambiguity compiled Numba admission / 2026-11-20 UTC:**
+[Admission](../docs/upgrades/q121-16/ORDER_AMBIGUITY_NUMBA_ADMISSION.md),
+baseline e958d1e. Qualify ten fixed five-bar static long/short public calls
+against original sealed interpreter outputs; first case also one independent
+legacy-None kernel invocation. Real CPUDispatcher/nopython, no py_func fallback;
+full input/raw/public output before assertions, exact legacy tuple and locked
+absolute financial tolerances. Pure/architecture/zero-account preflight first;
+one fresh process per case, no financial retry or old optimizer rerun. One
+worker/numeric thread, runtimeRSS2GiB/source512MiB, scratch256MiB/retained96MiB
+plus16MiBpublication, disk5GiBpluswhole368MiBforecast, RAMavailable512MiB;
+1200commandseconds including180custody, first600s/others120s, stop13:30UTC.
+Preserve exercised isolated JIT cache losslessly, all FAILs/source/preimages;
+host two-hash/exact inactive cleanup. No Rust/native build/network/CI/release,
+performance or whole-phase claim. Native history/FFI/chronology/CountOnly/
+checkpoint/installed and remaining16.7/16.8 obligations stay OPEN.
+
 **Order ambiguity Python source result / 2026-11-20 UTC:**
 [Report](../docs/upgrades/q121-16/ORDER_AMBIGUITY_SOURCE_REPORT.md)/
 [index](../docs/upgrades/q121-16/order_ambiguity_source_result.json).

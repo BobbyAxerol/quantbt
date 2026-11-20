@@ -1,5 +1,22 @@
 # Q121-16 Journal
 
+## 2026-11-20 - Compiled Static Numba Ambiguity Qualification
+
+[Report](ORDER_AMBIGUITY_NUMBA_REPORT.md)/[index](order_ambiguity_numba_result.json):
+ten actual static public returns plus one private legacy-None original kernel
+return, two true nopython specializations, full35-field legacy tuple byte-exact.
+Financial errors against saved interpreter outputs all0; code2/bar1 history
+retained independently of eventual fill0, unknown/observed-zero distinguished.
+15current harness nodes=13unaffected reused+2qualified, architecture/preflight/
+fullcold PASS, no account retry/Rust/optimizer/build/default or timing promotion.
+Three preparation FAILs (ordinal mapping, Timestamp inventory, output-column/
+finally receipt) and one blocked launch remain with all costs/preimages.
+Exercised2,163,600B isolated compiler cache retained losslessly in542,214B;
+host/two-hash/exact inactive cleanup required byindex. Pylance approved PID was
+already absent; no signal/service/kernel change. Read-only reviewer closed.
+Finite static compiled qualification only; native/FFI/chronology/CountOnly/
+checkpoint/installed/P0--P3/16.7/16.8 remain mandatory, noCI/release.
+
 ## 2026-11-20 - Primary Order Ambiguity Python History
 
 [Report](ORDER_AMBIGUITY_SOURCE_REPORT.md)/[index](order_ambiguity_source_result.json):

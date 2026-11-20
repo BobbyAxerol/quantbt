@@ -21,6 +21,18 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Compiled Numba ambiguity history, 20 November 2026 UTC:**
+[Report](ORDER_AMBIGUITY_NUMBA_REPORT.md)/[index](order_ambiguity_numba_result.json).
+Ten original public static controls plus one private legacy-None kernel return
+PASS with real nopython dispatch, no fallback. All financial-path maximum errors
+against sealed interpreter outputs0; old35-field tuple byte-exact.15distinct
+current harness nodes (13reused+2qualified), architecture/zero-account preflight
+and fullcold PASS. Three preparation FAILs/blocked launch/preimages/costs kept;
+no finance retry, Rust/build/optimizer/service stop. Exact isolated exercised
+JIT cache archived before final host/two-hash cleanup required byindex. Finite
+static compiled gate closed, not native/FFI/chronology/CountOnly/checkpoint/
+installed or wholeP0--P3/16.7/16.8/performance/CIrelease PASS.
+
 **Primary ambiguity history, 20 November 2026 UTC:**
 [Report](ORDER_AMBIGUITY_SOURCE_REPORT.md)/[index](order_ambiguity_source_result.json).
 Python static/reactive matcher now retains first ambiguity separately from
