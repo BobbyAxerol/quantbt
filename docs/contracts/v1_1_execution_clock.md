@@ -1,5 +1,13 @@
 # V1.1 Execution Clock Contract
 
+Current native public/window ambiguity bridges have
+[compiled library/artifact evidence](../upgrades/q121-16/ORDER_AMBIGUITY_PUBLIC_NATIVE_REPORT.md):
+all29engine/6execution/20FFI named witnesses executed within complete current
+library rosters; base/typed/window versioned capability surfaces qualified on
+exact native0.4.4wheelb3215511. This is not actual public account/window or
+installed-pair qualification; those controls remain open. The historical clock
+contracts below keep their own defaults and evidence boundaries.
+
 This document is the Phase 57 specification for the two native-event timing
 contracts. It does not change a public default and is intentionally more
 precise than a statement such as "next bar".

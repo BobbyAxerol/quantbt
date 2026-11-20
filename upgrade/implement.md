@@ -51997,6 +51997,31 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Native public ambiguity compiled result /2026-11-20UTC:**
+[Report](../docs/upgrades/q121-16/ORDER_AMBIGUITY_PUBLIC_NATIVE_REPORT.md)/
+[index](../docs/upgrades/q121-16/order_ambiguity_public_native_result.json).
+Complete751engine/162execution/241FFI units PASS, including29/6/20named
+witnesses;18new harness nodes/architecture and501exact Python source witnesses
+reused without rerun. One default offline native0.4.4wheelb3215511, output seal/
+RECORD/origin/version/unchanged financial handshake/base+typed+window surface
+PASS with zero separate Python public accounts. Existing warnings/oldFAILs/
+allcosts preserved, no production/economics/default change or current native
+guardedFAIL. Final host/two-hash/exact compiler-stage cleanup required byindex.
+Actual public-history controls/installed and remainingP0--P3/R04/R05/R07/16.7/
+16.8still mandatory; no study/JIT/network/CIrelease or wholephase closure.
+
+**Native public ambiguity compiled admission /2026-11-20UTC:**
+[Prospective gates/budget](../docs/upgrades/q121-16/ORDER_AMBIGUITY_PUBLIC_NATIVE_ADMISSION.md),
+baseline80f0395. Reuse exact501Python source witnesses, then current full offline
+engine/execution/FFI libraries requiring29/6/20named ambiguity witnesses. One
+default native0.4.4wheel only after completePASS; output seal/RECORD/origin/
+versions/financial handshake/base+typed+window surfaces with zero separate
+Python public accounts.1,800commandseconds including180custody, oneworker/
+thread, nativeRSS2GiB/source512MiB, scratch3GiB/retained128MiBplus16publication,
+reserve5GiBpluswholeforecast, hardstop17:15UTC. Preserve all FAILs/used binaries/
+versions/costs, host two-hash/exact scratch cleanup/local commit. Actual public/
+installed and remainingP0--P3/R04/R05/R07/16.7/16.8stay mandatory; noCI/release.
+
 **Native ambiguity public/window source result / 2026-11-20UTC:**
 [Report](../docs/upgrades/q121-16/ORDER_AMBIGUITY_PUBLIC_SOURCE_REPORT.md)/
 [index](../docs/upgrades/q121-16/order_ambiguity_public_source_result.json).

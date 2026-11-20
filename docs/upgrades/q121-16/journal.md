@@ -1,5 +1,22 @@
 # Q121-16 Journal
 
+## 2026-11-20 - Native Public Ambiguity Compiled Qualification
+
+[Report](ORDER_AMBIGUITY_PUBLIC_NATIVE_REPORT.md)/
+[index](order_ambiguity_public_native_result.json): complete751engine/162execution/
+241FFI library units PASS, including all29/6/20named ambiguity witnesses.
+18new harness nodes/architecture PASS,501unchanged Python source witnesses
+reused by exact-node/log/test/source custody, not rerun. One default offline
+0.4.4wheelb3215511/ELF1ddef866; RECORD/origin/financial handshake/base+typed+
+window capability surface PASS with zero separate Python public accounts.
+Existing unrelated compiler warnings and every historical FAIL retained;
+current native lane has no guardedFAIL. No production/accounting/default change,
+optimizer/study/JIT/network/CIrelease. Library test totals are not account counts;
+compiled but unexecuted integration targets are not certified. Exact binary
+archives/logs/wheel stay; final host/two-hash/current-doc history/exact scratch
+cleanup required byindex. Actual public history controls and remainingP0--P3/
+R04/R05/R07/16.7/16.8remain mandatory.
+
 ## 2026-11-20 - Native Ambiguity Public Consumer And Window Source
 
 [Report](ORDER_AMBIGUITY_PUBLIC_SOURCE_REPORT.md)/

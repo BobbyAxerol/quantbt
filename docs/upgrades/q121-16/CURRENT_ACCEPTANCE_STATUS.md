@@ -21,6 +21,20 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Native ambiguity public/window compiled qualification,20November2026UTC:**
+[Report](ORDER_AMBIGUITY_PUBLIC_NATIVE_REPORT.md)/
+[index](order_ambiguity_public_native_result.json). Current full751engine/
+162execution/241FFI libraries PASS, all29/6/20authored witnesses executed;
+18new harness nodes/architecture and501exact-source Python nodes reused.
+One default0.4.4wheelb3215511/ELF1ddef866, additive seal/RECORD/origin/API0.4/
+ABI0.5/unchanged financial handshake/three capture capabilities and same-owner
+base+typed+window methods PASS. No separate Python public account construction;
+unit counts are not account counts. Existing compiler warnings retained,
+no current guarded native-laneFAIL, no production/economics/default change.
+Final host/two-hash/exact compiler-stage cleanup required byindex. Actual
+public history/installed and remainingP0--P3/R04/R05/R07/16.7/16.8remain mandatory;
+no optimizer/JIT/network/CIrelease or wholephase promotion.
+
 **Native ambiguity public/window source,20November2026UTC:**
 [Report](ORDER_AMBIGUITY_PUBLIC_SOURCE_REPORT.md)/
 [index](order_ambiguity_public_source_result.json). Active-only exact capture
