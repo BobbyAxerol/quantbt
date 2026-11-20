@@ -41,6 +41,9 @@ def request_binding(runtime, marker, *, retention, observer_seed=None):
     if calendar_enabled(active_collector()):
         payload.update(schema="quantbt.reactive.wfo_request_identity.v3",
                        calendar_capture="quantbt.reactive.scoring_calendar.v1")
+    if getattr(active_collector(), "metric_records", None) is not None:
+        payload.update(schema="quantbt.reactive.wfo_request_identity.v4",
+                       python_metric_capture="quantbt.metric_work.capture.v1")
     return ReactiveWorkBindingV1((digest(payload),))
 
 
@@ -83,13 +86,20 @@ def collect_dispatch(runtime, marker, ordinal, *, route, retention, delegate,
             task.bind_generations((generation.id,))
         handle = collector.begin(binding, route=route, labels=(("retention", retention),))
         options = dict(snapshot=snapshot, transport=transport)
+        metric_options = {}
+        if getattr(collector, "metric_records", None) is not None:
+            from .reactive_wfo_metric_work import request as metric_request, getters
+
+            metric_options["metric_work"] = metric_request(collector)
+            options.update(getters(runtime, process=route in {"process", "metric_process"}))
         required = scoring_enabled(collector)
         if required:
             options.update(scoring_snapshot=scoring_snapshot, scoring_transport=scoring_transport)
         if calendar_enabled(collector):
             options.update(calendar_snapshot=calendar_snapshot, calendar_transport=calendar_transport)
-            return handle.run(lambda: delegate(binding, scoring_work=True, calendar_work=True), **options)
-        return handle.run(lambda: delegate(binding, scoring_work=True) if required else delegate(binding), **options)
+            return handle.run(lambda: delegate(binding, scoring_work=True, calendar_work=True, **metric_options), **options)
+        return handle.run(lambda: delegate(binding, scoring_work=True, **metric_options)
+                          if required else delegate(binding, **metric_options), **options)
 
 
 def score_marker(runtime, marker, ordinal):
@@ -98,13 +108,15 @@ def score_marker(runtime, marker, ordinal):
         return metric_call(boundary, marker, include_observation=True, ordinal=ordinal)[0]
     process = runtime.runtime_config.worker_mode == "process"
 
-    def delegate(binding, *, scoring_work=False, calendar_work=False):
+    def delegate(binding, *, scoring_work=False, calendar_work=False, metric_work=None):
         options = {} if binding is None else {"physical_work": binding}
         if scoring_work:
             options["scoring_work"] = True
         if calendar_work:
             options["calendar_work"] = True
         if process:
+            if metric_work is not None:
+                options["metric_work"] = metric_work
             return runtime._ensure_process_worker().score(marker,
                 canceled=lambda: runtime._cancel.canceled, **options)
         return runtime._ensure_scalar_sessions().score(marker, **options)[0]
@@ -143,10 +155,11 @@ def metric_call(boundary, marker, *, include_observation=True, observer_seed=Non
     runtime = boundary.runtime
     process = runtime.runtime_config.worker_mode == "process"
 
-    def delegate(binding, *, scoring_work=False, calendar_work=False):
+    def delegate(binding, *, scoring_work=False, calendar_work=False, metric_work=None):
         return boundary._execute(marker, include_observation=include_observation,
             observer_seed=observer_seed, physical_work=binding,
-            **({"scoring_work": True} if scoring_work else {}), **({"calendar_work": True} if calendar_work else {}))
+            **({"scoring_work": True} if scoring_work else {}), **({"calendar_work": True} if calendar_work else {}),
+            **({"metric_work": metric_work} if metric_work is not None else {}))
 
     def snapshot():
         owner = runtime._process_worker if process else boundary._executor

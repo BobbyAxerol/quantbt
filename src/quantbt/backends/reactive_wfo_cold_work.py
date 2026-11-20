@@ -25,7 +25,7 @@ def run_cold_audit(runtime, task, params):
 
     capture = None
 
-    def delegate(binding, *, scoring_work=False, calendar_work=False):
+    def delegate(binding, *, scoring_work=False, calendar_work=False, metric_work=None):
         nonlocal capture
         options = {}
         if binding is not None:

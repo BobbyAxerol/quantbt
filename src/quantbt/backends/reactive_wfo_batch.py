@@ -243,7 +243,9 @@ class ReactiveWfoCandidateBatchSchedulerV1:
             if int(error_code) == 0:
                 rows.append(_score_row_from_payload(output))
                 if self._metric_witness is not None:
-                    packet = self._metric_witness.reduce(marker, output, runner)
+                    from .reactive_wfo_metric_work import reduce_batch_metric
+
+                    packet = reduce_batch_metric(self._metric_witness, marker, output, runner, work_capture, local_id)
                     self._witnesses[key] = packet
                 continue
             failure = {

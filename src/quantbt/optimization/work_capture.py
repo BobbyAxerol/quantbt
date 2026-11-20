@@ -7,7 +7,7 @@ prepare-only span does not certify an account, coverage, or ledger completeness.
 
 from __future__ import annotations
 
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from contextvars import ContextVar
 from dataclasses import asdict, dataclass, replace
 import os
@@ -174,7 +174,7 @@ class CaptureSnapshot:
 class _Capture:
     def __init__(self, run_id: str, producer_revision: str, maximum_records: int, native_work_binding=None,
                  lineage=False, legacy=False, numba_units=False, numba_portfolio=False, reactive=False,
-                 reactive_scoring=False, reactive_calendar=False):
+                 reactive_scoring=False, reactive_calendar=False, metrics=False):
         self._run_id, self._revision = run_id, producer_revision
         self._maximum_records = maximum_records
         self._pid, self._thread = os.getpid(), threading.current_thread()
@@ -190,6 +190,7 @@ class _Capture:
         self._reactive_work = None
         self._reactive_scoring = reactive_scoring
         self._reactive_calendar = reactive_calendar
+        self._metrics_enabled, self._metric_work = metrics, None
         if lineage:
             from .work_lineage import WorkLineageCollector
             self._lineage = WorkLineageCollector(self)
@@ -354,7 +355,19 @@ class _Capture:
         from .reactive_work_ledger import build_reactive_work_ledger
 
         return build_reactive_work_ledger(self.source_plan_snapshot(), self.reactive_snapshot(),
-                                         self.reactive_scoring_snapshot(), self.reactive_calendar_snapshot())
+                                         self.reactive_scoring_snapshot(), self.reactive_calendar_snapshot(),
+                                         **({"metric": self.reactive_metric_snapshot(),
+                                             "outer_metric": self.metric_snapshot()} if self._metrics_enabled else {}))
+
+    def metric_snapshot(self):
+        """Original Python report/support dispatches, never inferred scoring bars."""
+        self._check()
+        return None if self._metric_work is None else self._metric_work.snapshot()
+
+    def reactive_metric_snapshot(self):
+        """Detached local/worker measurement ownership beside native work."""
+        self._check()
+        return None if self._reactive_work is None else self._reactive_work.metric_snapshot()
 
 
 class _Span:
@@ -435,7 +448,7 @@ def detach_inherited_capture_after_fork() -> bool:
 def capture_actual_work(*, run_id: str, producer_revision: str,
                         maximum_records: int = 100_000, native_work_binding=None, lineage=False, legacy=False,
                         numba_units=False, numba_portfolio=False, reactive=False, reactive_scoring=False,
-                        reactive_calendar=False):
+                        reactive_calendar=False, metrics=False):
     """Owner-local source scope; overflow raises before delegation, never truncates."""
     if current_capture() is not None:
         raise RuntimeError("nested actual-work captures are forbidden")
@@ -456,13 +469,21 @@ def capture_actual_work(*, run_id: str, producer_revision: str,
         raise TypeError("reactive_scoring requires an explicit boolean and enabled reactive capture")
     if type(reactive_calendar) is not bool or reactive_calendar and not reactive_scoring:
         raise TypeError("reactive_calendar requires an explicit boolean and enabled reactive_scoring capture")
+    if type(metrics) is not bool:
+        raise TypeError("metrics requires an explicit boolean")
     capture = _Capture(run_id, producer_revision, maximum_records, native_work_binding, lineage, legacy,
-                       numba_units, numba_portfolio, reactive, reactive_scoring, reactive_calendar)
+                       numba_units, numba_portfolio, reactive, reactive_scoring, reactive_calendar, metrics)
+    metric_context = nullcontext()
+    if metrics:
+        from .metric_work_source import source_metric_scope
+
+        metric_context = source_metric_scope(capture)
     token = _ACTIVE.set(capture)
     parent_token = _PARENT.set(None)
     original = None
     try:
-        yield capture
+        with metric_context:
+            yield capture
     except BaseException as error:
         original = error
         raise

@@ -10,6 +10,7 @@ import numpy as np
 import pandas as pd
 
 from ...core.runtime_governance import RuntimeBudgetError, RuntimeCanceledError
+from ...metrics.work_capture import metric_work_scope, observe_metric_call
 
 from .common import MetaRecordError, digest, utc
 from .records import (
@@ -125,6 +126,7 @@ class ResultMetricAdapter:
         self.contract = contract
         self._accepted_contract_units = contract == supported[1]
 
+    @observe_metric_call(source="ResultMetricAdapter.observe", operation="observation")
     def observe(
         self,
         result,
@@ -177,11 +179,16 @@ class ResultMetricAdapter:
             report = result.full_report(
                 trading_days=self.contract.trading_days, scope="full"
             )
-        sample = _array_returns_for_stats(
-            result.equity.index,
-            result.equity.to_numpy(dtype=float),
-            result.returns.to_numpy(dtype=float),
-        )
+        with metric_work_scope(
+            source="ResultMetricAdapter.return_sample", operation="return_sample_support",
+        ) as metric_work:
+            sample = _array_returns_for_stats(
+                result.equity.index,
+                result.equity.to_numpy(dtype=float),
+                result.returns.to_numpy(dtype=float),
+            )
+            if metric_work is not None:
+                metric_work.record_sample_count(len(sample), unit="canonical_returns_v1")
         count = len(sample)
         std = float(np.std(sample, ddof=1)) if count > 1 else None
         raw = float(report["sharpe"])

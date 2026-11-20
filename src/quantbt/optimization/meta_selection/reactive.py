@@ -43,7 +43,7 @@ class ReactiveMetricBoundary:
             self._executor.cancel_active()
 
     def execute(self, marker, *, include_observation=True, observer_seed=None, physical_work=None,
-                scoring_work=False, calendar_work=False):
+                scoring_work=False, calendar_work=False, metric_work=None):
         if type(scoring_work) is not bool:
             raise TypeError("scoring_work requires an exact boolean")
         if scoring_work:
@@ -64,10 +64,15 @@ class ReactiveMetricBoundary:
                 observer_seed=observer_seed)
         return self._execute(marker, include_observation=include_observation,
             observer_seed=observer_seed, physical_work=physical_work,
-            **({"scoring_work": True} if scoring_work else {}), **({"calendar_work": True} if calendar_work else {}))
+            **({"scoring_work": True} if scoring_work else {}), **({"calendar_work": True} if calendar_work else {}),
+            **({"metric_work": metric_work} if metric_work is not None else {}))
 
     def _execute(self, marker, *, include_observation=True, observer_seed=None, physical_work=None,
-                 scoring_work=False, calendar_work=False):
+                 scoring_work=False, calendar_work=False, metric_work=None):
+        if metric_work is not None:
+            from ...backends.reactive_process_metric_work import validate_metric_request
+
+            validate_metric_request(metric_work, physical_work, self.executor())
         if type(calendar_work) is not bool:
             raise TypeError("calendar_work requires an exact boolean")
         if calendar_work:
@@ -91,6 +96,8 @@ class ReactiveMetricBoundary:
             from .common import MetaRecordError
 
             try:
+                if metric_work is not None:
+                    work_options["metric_work"] = metric_work
                 packet = owner._ensure_process_worker().score(marker,
                     canceled=lambda: owner._cancel.canceled, witness_binding=binding, **work_options)
             except ReactiveWfoWorkerError as exc:

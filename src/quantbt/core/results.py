@@ -12,6 +12,7 @@ from typing import Dict, List, Mapping, Sequence
 import numpy as np
 import pandas as pd
 
+from ..metrics.work_capture import observe_metric_call
 from .orders import Fill, OrderIntent, Trade
 from .types import BacktestResult
 
@@ -69,6 +70,7 @@ class BacktestResultV2:
     def daily_returns(self) -> pd.Series:
         return self.daily_equity.pct_change().dropna()
 
+    @observe_metric_call(source="BacktestResultV2.full_report", operation="report_request")
     def full_report(self, trading_days: int = 365, scope: str = "auto", *, reporting=None) -> Dict:
         """Return the standard QuantBT metrics dictionary for this result."""
         if reporting is not None:
@@ -173,6 +175,7 @@ class BacktestScalarScoreResult:
 
         return ResearchDecisionReport.from_result(self, access=access, source_ref=source_ref, **options)
 
+    @observe_metric_call(source="BacktestScalarScoreResult.full_report", operation="report_read")
     def full_report(self, trading_days: int = 365, scope: str = "auto", *, reporting=None) -> Dict:
         """Return the immutable report captured by the score execution."""
         if reporting is not None:
@@ -307,6 +310,7 @@ class NativeEventScoreResult:
     def maintenance_margin(self) -> np.ndarray:
         return self.accounting.maintenance_margin
 
+    @observe_metric_call(source="NativeEventScoreResult.full_report", operation="report_request")
     def full_report(self, trading_days: int = 365, scope: str = "auto", *, reporting=None) -> Dict:
         if reporting is not None:
             from ..metrics.reporting.public import reporting_metadata
@@ -393,6 +397,7 @@ class NativeEventScalarScoreResult:
     def total_turnover(self) -> float:
         return float(self.metadata.get("total_turnover", 0.0))
 
+    @observe_metric_call(source="NativeEventScalarScoreResult.full_report", operation="report_read")
     def full_report(self, trading_days: int = 365, scope: str = "auto", *, reporting=None) -> Dict:
         """Return the online report captured for this score run.
 

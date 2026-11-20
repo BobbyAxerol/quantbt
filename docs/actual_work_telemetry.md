@@ -40,6 +40,54 @@ manifest. A caller-supplied digest or typed snapshot cannot authenticate a
 producer. Legacy target counters require the compatible native actual-work
 capability; missing capabilities remain unavailable, not zero or array-derived.
 
+## Python Metric Dispatch Capture
+
+The additive source option `metrics=True` observes supported Python measurement
+boundaries. It defaults to `False`; it does not enable a native scorer or ask a
+result to compute another report. See the
+[source qualification](upgrades/q121-16/EXTERNAL_METRIC_SOURCE_REPORT.md).
+Actual process/public/installed qualification remains separate from these cold
+source controls.
+
+```python
+with capture_actual_work(
+    run_id=research_run_id,
+    producer_revision=python_source_manifest_sha256,
+    lineage=True,
+    reactive=True,
+    metrics=True,
+) as capture:
+    result = prepared_reactive_wfo.backtest(...)
+
+outside_invocations = capture.metric_snapshot()
+per_invocation = capture.reactive_metric_snapshot()
+ledger = capture.reactive_work_ledger_snapshot()
+```
+
+The outer view contains instrumented calls outside reactive invocations; nested
+invocations temporarily suspend that sink and have separate local/worker views.
+Read both views, not their sum with a second copy from the joined ledger. A
+report outside a financial task is explicitly retained without inventing a task.
+
+Records distinguish `report_request`, `report_read`, `observation` and
+`return_sample_support`. Sample support is the count returned by the original
+canonical selection, in `canonical_returns_v1`, not executed bars or days. The
+financial daily-NAV scorer invocation and its precomputed-score observation are
+separate dispatches, not two financial reductions. Arbitrary uninstrumented
+caller reducers remain uncovered, not measured zero.
+
+Snapshot records retain only immutable identity/context, outcome, qualified
+error type and optional support count, never result arrays, financial objects,
+RNG, callbacks or exceptions. Explicit record limits fail without replaying the
+account. Process acceptance joins request/session/generation/PID, root binding
+and every record binding before parsing; raw bounded rejection custody is kept.
+A closed partial prefix or non-null `capture_error_type` is not complete
+coverage, including a capacity error caught by caller code. Worker loss is unavailable,
+not zero. The metric-enabled joined ledger uses schema V2; disabled V1 output is
+unchanged. `scored_bars=None`, `six_counter_complete=False` and whole-study
+limitations still apply: report calls, native visits and return samples are
+different populations.
+
 ## Views And Scope
 
 `reactive_work_ledger_snapshot()` reconciles the existing reactive source,

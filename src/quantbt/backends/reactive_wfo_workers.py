@@ -375,7 +375,12 @@ def _fork_score_worker_main(
             request_id = int(request["request_id"])
             marker = request["marker"]
             work_owner = sessions if metric_executor is None else metric_executor
+            metric_state = None
             try:
+                if "metric_work" in request:
+                    from .reactive_process_metric_work import begin_worker_metric_work
+
+                    metric_state = begin_worker_metric_work(request, session_id, generation)
                 work_options = {}
                 if "physical_work" in request:
                     from ..optimization.reactive_native_work import ReactiveWorkBindingV1
@@ -395,6 +400,11 @@ def _fork_score_worker_main(
                     packet.validate(binding=request["witness_binding"])
                     row = None
                     session_metadata = _worker_owner_diagnostics(metric_executor)
+                metric_sidecar = {}
+                if "metric_work" in request:
+                    from .reactive_process_metric_work import finish_worker_metric_work
+
+                    metric_sidecar = finish_worker_metric_work(metric_state, request, session_id, generation)
                 response_connection.send(
                     {
                         "kind": "score",
@@ -408,9 +418,15 @@ def _fork_score_worker_main(
                         **_worker_work_sidecar(request, work_owner, session_id, generation),
                         **_worker_reducer_sidecar(request, work_owner, session_id, generation),
                         **_worker_calendar_sidecar(request, work_owner, session_id, generation),
+                        **metric_sidecar,
                     }
                 )
             except BaseException as exc:  # Process boundary must return one typed failure row.
+                metric_sidecar = {}
+                if "metric_work" in request:
+                    from .reactive_process_metric_work import finish_worker_metric_work
+
+                    metric_sidecar = finish_worker_metric_work(metric_state, request, session_id, generation, original=exc)
                 response_connection.send(
                     {
                         "kind": "error",
@@ -425,6 +441,7 @@ def _fork_score_worker_main(
                         **_worker_work_sidecar(request, work_owner, session_id, generation, original=exc),
                         **_worker_reducer_sidecar(request, work_owner, session_id, generation, original=exc),
                         **_worker_calendar_sidecar(request, work_owner, session_id, generation, original=exc),
+                        **metric_sidecar,
                     }
                 )
                 # A failed callback may have poisoned native or strategy scratch.
@@ -495,6 +512,7 @@ class ForkReactiveWfoWorkerV1:
         self._last_calendar_work = None
         self._last_calendar_work_transport = None
         self._last_calendar_work_owner = None
+        self._last_metric_work = self._last_metric_work_transport = self._last_metric_work_owner = None
         self._closed = False
 
     @property
@@ -535,7 +553,7 @@ class ForkReactiveWfoWorkerV1:
         self._identity = self._identity.next_generation()
 
     def score(self, marker, *, canceled: Callable[[], bool], witness_binding=None, physical_work=None,
-              scoring_work=False, calendar_work=False):
+              scoring_work=False, calendar_work=False, metric_work=None):
         self._last_physical_work = None
         self._last_physical_work_transport = None
         self._last_physical_work_owner = None
@@ -545,6 +563,11 @@ class ForkReactiveWfoWorkerV1:
         self._last_calendar_work = None
         self._last_calendar_work_transport = None
         self._last_calendar_work_owner = None
+        self._last_metric_work = self._last_metric_work_transport = self._last_metric_work_owner = None
+        if metric_work is not None:
+            from .reactive_process_metric_work import validate_metric_request
+
+            metric_work = validate_metric_request(metric_work, physical_work, self._metric_executor)
         if type(scoring_work) is not bool:
             raise TypeError("scoring_work requires an exact boolean")
         if scoring_work:
@@ -580,7 +603,8 @@ class ForkReactiveWfoWorkerV1:
             "marker": marker, "witness_binding": witness_binding,
             **({} if physical_work is None else {"physical_work": physical_work.to_payload()}),
             **({"scoring_work": True} if scoring_work else {}),
-            **({"calendar_work": True} if calendar_work else {})})
+            **({"calendar_work": True} if calendar_work else {}),
+            **({"metric_work": metric_work} if metric_work is not None else {})})
         while True:
             if canceled():
                 self._cancel_and_discard()
@@ -597,14 +621,20 @@ class ForkReactiveWfoWorkerV1:
                 raise ReactiveWfoWorkerError("reactive WFO worker closed its response channel") from None
             if (response.get("request_id") != request_id
                     or response.get("generation") != self._identity.generation
-                    or calendar_work and (type(response.get("request_id")) is not int
-                                          or type(response.get("generation")) is not int)):
+                    or (calendar_work or metric_work is not None) and (type(response.get("request_id")) is not int
+                                                                     or type(response.get("generation")) is not int)):
                 if calendar_work:
                     from .reactive_process_calendar import reject_calendar_response
 
                     rejected = reject_calendar_response(response)
                     self._last_calendar_work_owner = rejected.raw_owner
                     self._last_calendar_work_transport = rejected.transport
+                if metric_work is not None:
+                    from .reactive_process_metric_work import reject_metric_response
+
+                    rejected = reject_metric_response(response)
+                    self._last_metric_work_owner = rejected.raw_owner
+                    self._last_metric_work_transport = rejected.transport
                 self._discard(join_timeout=0.0)
                 raise ReactiveWfoWorkerError("reactive WFO worker returned an out-of-order/stale response")
             work_error = None
@@ -659,6 +689,18 @@ class ForkReactiveWfoWorkerV1:
                 self._last_calendar_work = harvested.snapshot
                 self._last_calendar_work_transport = harvested.transport
                 self._last_calendar_work_owner = harvested.raw_owner
+                if work_error is None and harvested.error is not None and response.get("kind") != "error":
+                    work_error = harvested.error
+            if metric_work is not None:
+                from .reactive_process_metric_work import harvest_metric_response
+
+                physical = None if self._last_physical_work is None else self._last_physical_work["capture"]
+                harvested = harvest_metric_response(response, physical_work, metric_work,
+                    session_id=self._identity.session_id, generation=self._identity.generation,
+                    request_id=request_id, worker_pid=self._process.pid, physical_capture=physical)
+                self._last_metric_work = harvested.snapshot
+                self._last_metric_work_transport = harvested.transport
+                self._last_metric_work_owner = harvested.raw_owner
                 if work_error is None and harvested.error is not None and response.get("kind") != "error":
                     work_error = harvested.error
             if work_error is not None:
@@ -739,6 +781,16 @@ class ForkReactiveWfoWorkerV1:
         from .reactive_process_work import detach_process_work_candidate
 
         return None if self._last_calendar_work_transport is None else detach_process_work_candidate(self._last_calendar_work_transport)
+
+    def metric_work_snapshot(self):
+        from .reactive_process_metric_work import detach_metric_payload
+
+        return None if self._last_metric_work is None else detach_metric_payload(self._last_metric_work)
+
+    def metric_work_transport_snapshot(self):
+        from .reactive_process_metric_work import detach_metric_payload
+
+        return None if self._last_metric_work_transport is None else detach_metric_payload(self._last_metric_work_transport)
 
     def _cancel_and_discard(self) -> None:
         self._discard(join_timeout=0.1, terminate=True)

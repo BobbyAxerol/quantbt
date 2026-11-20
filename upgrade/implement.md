@@ -51997,6 +51997,35 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**External Python metric work source admission /2026-11-20UTC:**
+[Original measurement/transport scope](../docs/upgrades/q121-16/EXTERNAL_METRIC_SOURCE_ADMISSION.md)
+adds a neutral immutable default-off metric recorder, shared source/request
+ownership and local/scalar/original-result/batch/cold/process custody. Actual
+report requests, existing-score reads and return-sample support remain distinct
+from native scoring bars; no performance formula/metricID/RNG/account/default
+change. Preserve failed/partial/raw process work before reset, no account retry.
+Disjoint source writers freeze before pure/adversarial/real-pure-reducer/
+regression/architecture,host custody and exact cleanup. 0native/account/fork/
+optimizer/fit/build/benchmark/network/CIrelease in this source lane. Actual
+public/native/process and final installed qualification remain separate gates;
+no lost historical ledger replay or six-counter/whole-study promotion.
+
+**External Python metric work source result /2026-11-20UTC:**
+[Report](../docs/upgrades/q121-16/EXTERNAL_METRIC_SOURCE_REPORT.md)/
+[index](../docs/upgrades/q121-16/external_metric_source_result.json):
+701distinct current source nodes=49recorder/result+169source/transport/financial+
+483regressions; architecture PASS, ten publication guards separate. Two cold
+identity counterexamples preserved, remote-record and detached inner/physical
+joins corrected. Capacity/context-error prefixes remain incomplete after close.
+Default-off neutral capture, disjoint outer/invocation owners, explicit sample
+units and bounded raw/error worker custody; no metric formula/ID/account/RNG
+change. RequestV4/ledgerV2 opt-in only, V1--V3/defaults unchanged. Zero native/
+account/fork/optimizer/build; simulated connections/source-extracted financial
+methods are source proofs, not actual IPC/public/installed qualification.
+Final host hash passes/exact cleanup required byindex. Actual measurement,
+sixcounter/scoredbars/wholeWFO and remainingR04/R05/R07/16.7/16.8/P0--P3/
+finalinstalled/CIrelease remainOPEN; old lost work not recreated.
+
 **Static request ownership admission /2026-11-20UTC:**
 [Finite reference-only control](../docs/upgrades/q121-16/STATIC_REQUEST_OWNERSHIP_ADMISSION.md)
 closes the missing Python request/cache observation without repeating static

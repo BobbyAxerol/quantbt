@@ -21,6 +21,20 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Original Python metric work,20November2026UTC:**
+[Report](EXTERNAL_METRIC_SOURCE_REPORT.md)/[index](external_metric_source_result.json).
+Default-off neutral recorder now joins original report/reused-score/observation/
+canonical-support dispatches to source tasks and existing local/worker channels.
+Outer reports and nested invocation producers stay disjoint; opt-in requestV4/
+ledgerV2, legacy defaults unchanged.701distinct current source/regression tests
+and architecture PASS; ten publication guards separate. Two cold identity
+counterexamples preserved and corrected; capacity/context-fault prefixes never
+become complete merely by closing. Zero native/account/fork/optimizer/build;
+simulated worker functions and source-extracted financial methods are not actual
+IPC/installed qualification. Scoredbars remain null, sixcounter/wholeWFO false.
+Final host custody/cleanup required byindex. Actual current process/public
+measurement, remainingR04/R05/R07/16.7/16.8/P0--P3/finalinstalled/CIrelease OPEN.
+
 **Static Python request ownership,20November2026UTC:**
 [Report](STATIC_REQUEST_OWNERSHIP_REPORT.md)/[index](static_request_ownership_result.json).
 Three native prepared score/compact/audit lifetimes/432cache lookups observed:

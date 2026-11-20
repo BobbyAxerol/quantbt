@@ -3,6 +3,11 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
 import json
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from ..metrics.work_capture import MetricWorkSnapshotV1
+    from .reactive_metric_source import MetricSourceSnapshot
 
 from .reactive_calendar_source import CalendarSourceSnapshot
 from .reactive_scoring_capture import ReducerSourceSnapshot
@@ -75,14 +80,25 @@ class ReactiveWorkLedgerV1:
     reactive: ReactiveCaptureSnapshot | None
     reducer: ReducerSourceSnapshot | None = None
     calendar: CalendarSourceSnapshot | None = None
+    metric: MetricSourceSnapshot | None = None
+    outer_metric: MetricWorkSnapshotV1 | None = None
     units: tuple[ReactiveWorkUnitV1, ...] = field(init=False)
     reasons: tuple[str, ...] = field(init=False)
 
     def __post_init__(self):
         _need(type(self.plan) is WorkPlanSnapshotV1, "typed original source plan required")
-        for snapshot, cls in ((self.reactive, ReactiveCaptureSnapshot),
-                              (self.reducer, ReducerSourceSnapshot),
-                              (self.calendar, CalendarSourceSnapshot)):
+        owners = ((self.reactive, ReactiveCaptureSnapshot), (self.reducer, ReducerSourceSnapshot),
+                  (self.calendar, CalendarSourceSnapshot))
+        if self.metric is not None:
+            from .reactive_metric_source import MetricSourceSnapshot
+
+            owners += ((self.metric, MetricSourceSnapshot),)
+        if self.outer_metric is not None:
+            from ..metrics.work_capture import MetricWorkSnapshotV1
+
+            _need(self.metric is not None, "outer metric view requires reactive metric ownership")
+            owners += ((self.outer_metric, MetricWorkSnapshotV1),)
+        for snapshot, cls in owners:
             _need(snapshot is None or type(snapshot) is cls, "exact optional owner snapshot")
             if snapshot is not None:
                 _need((snapshot.run_id, snapshot.producer_revision) ==
@@ -132,6 +148,47 @@ class ReactiveWorkLedgerV1:
             physical_invocations=0 if self.reactive is None else len(self.reactive.records),
             native_account_slots=sum(u.kind == "native_account" for u in self.units),
             historical_timing_gates_changed=False)
+        if self.metric is not None:
+            from .reactive_metric_source import validate_physical_metric_join
+
+            _need(self.reactive is not None and len(self.metric.records) == len(self.reactive.records),
+                  "metric/physical source roster mismatch")
+            for observed, physical in zip(self.metric.records, self.reactive.records, strict=True):
+                _need((observed.invocation, observed.task_ids, observed.binding, observed.route,
+                       observed.outcome, observed.closed, observed.producer_pid) ==
+                      (physical.invocation, physical.task_ids, physical.binding, physical.route,
+                       physical.outcome, physical.closed, physical.producer_pid),
+                      "metric/physical original source identity mismatch")
+                validate_physical_metric_join(observed, physical, self.plan.producer_revision)
+            metric = self.metric.metadata()
+            value.update(schema="quantbt.actual_work.reactive_ledger.v2",
+                external_metric_work="CAPTURED_DISPATCHES_NOT_BAR_COUNTERS" if metric["coverage_complete"]
+                                     else "INCOMPLETE_DISPATCH_CUSTODY_NOT_ZERO",
+                external_metric_capture=metric,
+                external_metric_outside_invocations=None,
+                external_metric_outside_invocations_status="NOT_CAPTURED_NOT_ZERO",
+                external_metric_instrumented_capture_complete=False)
+            if self.outer_metric is not None:
+                _need(self.outer_metric.binding is None, "outer report work has no invented financial request")
+                task_ids = {task.id for task in tasks}
+                spans = {span.id for span in self.plan.source_spans}
+                for record in self.outer_metric.records:
+                    context = dict(record.context)
+                    _need(set(context) == {"source_span_id", "task_ids"}
+                          and type(context["task_ids"]) is tuple
+                          and all(task in task_ids for task in context["task_ids"])
+                          and (context["source_span_id"] is None or context["source_span_id"] in spans),
+                          "foreign/missing outer report source context")
+                terminal = self.outer_metric.capture_error_type is None and all(
+                    r.outcome != "PARTIAL" for r in self.outer_metric.records)
+                value.update(external_metric_outside_invocations=self.outer_metric.metadata(),
+                    external_metric_outside_invocations_status="OPEN_SCOPE_NOT_COMPLETE" if not
+                        self.outer_metric.capture_closed else "CLOSED_DISPATCH_SCOPE" if terminal
+                        else "CLOSED_PREFIX_NOT_COMPLETE",
+                    external_metric_instrumented_capture_complete=metric["coverage_complete"] and
+                        self.outer_metric.capture_closed and terminal,
+                    report_dispatches_without_financial_task=[r.id for r in self.outer_metric.records
+                                                              if not dict(r.context)["task_ids"]])
         return json.loads(json.dumps(value, allow_nan=False))
 
 
@@ -305,5 +362,5 @@ def _sidecars(ledger, row, reasons):
             reasons.add(f"executed_sidecar_owner_missing:{row.invocation}")
 
 
-def build_reactive_work_ledger(plan, reactive, reducer=None, calendar=None):
-    return ReactiveWorkLedgerV1(plan, reactive, reducer, calendar)
+def build_reactive_work_ledger(plan, reactive, reducer=None, calendar=None, *, metric=None, outer_metric=None):
+    return ReactiveWorkLedgerV1(plan, reactive, reducer, calendar, metric, outer_metric)

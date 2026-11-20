@@ -196,6 +196,7 @@ class ReactiveCollector:
         self.records, self._handles, self._open = [], {}, True
         self.scoring_records = [] if getattr(capture, "_reactive_scoring", False) else None
         self.calendar_records = [] if getattr(capture, "_reactive_calendar", False) else None
+        self.metric_records = [] if getattr(capture, "_metrics_enabled", False) else None
         self._epochs = {}
 
     def check(self, *, live=True):
@@ -236,6 +237,10 @@ class ReactiveCollector:
             from .reactive_calendar_source import new_record
 
             self.calendar_records.append(new_record(row))
+        if self.metric_records is not None:
+            from .reactive_metric_source import new_record
+
+            self.metric_records.append(new_record(row))
         handle = ReactiveHandle(self, row.invocation - 1)
         self._handles[row.invocation] = handle
         return handle
@@ -256,6 +261,8 @@ class ReactiveCollector:
             self.scoring_records[:] = [replace(row, closed=True) for row in self.scoring_records]
         if self.calendar_records is not None:
             self.calendar_records[:] = [replace(row, closed=True) for row in self.calendar_records]
+        if self.metric_records is not None:
+            self.metric_records[:] = [replace(row, closed=True) for row in self.metric_records]
         self._open = False
         self._handles.clear()
         self._epochs.clear()
@@ -293,6 +300,17 @@ class ReactiveCollector:
         return CalendarSourceSnapshot(capture._run_id, capture._revision,
                                       tuple(self.calendar_records), not self._open)
 
+    def metric_snapshot(self):
+        capture = self.check(live=False)
+        if self.metric_records is None:
+            return None
+        if any(handle._running for handle in self._handles.values()):
+            raise RuntimeError("live metric source observations are not exposed")
+        from .reactive_metric_source import MetricSourceSnapshot
+
+        return MetricSourceSnapshot(capture._run_id, capture._revision,
+                                    tuple(self.metric_records), not self._open)
+
 
 class ReactiveHandle:
     def __init__(self, collector, index):
@@ -313,7 +331,8 @@ class ReactiveHandle:
         return row
 
     def run(self, delegate_zero_arg, *, snapshot, transport=None,
-            scoring_snapshot=None, scoring_transport=None, calendar_snapshot=None, calendar_transport=None):
+            scoring_snapshot=None, scoring_transport=None, calendar_snapshot=None, calendar_transport=None,
+            metric_snapshot=None, metric_transport=None):
         row = self._row()
         if not callable(delegate_zero_arg) or not callable(snapshot) or transport is not None and not callable(transport):
             raise TypeError("original zero-argument delegate and snapshot/transport callables required")
@@ -323,19 +342,39 @@ class ReactiveHandle:
         if self.collector.calendar_records is not None and (not callable(calendar_snapshot)
                 or calendar_transport is not None and not callable(calendar_transport)):
             raise TypeError("requested calendar source requires its getter before delegation")
+        if self.collector.metric_records is not None:
+            if row.route in _PROCESS_ROUTES and (not callable(metric_snapshot) or not callable(metric_transport)):
+                raise TypeError("requested worker metric work requires both getters before delegation")
+            self._metric_getter, self._metric_transport = metric_snapshot, metric_transport
         self._used, self._running = True, True
         self.collector.records[self.index] = replace(row, dispatches=1, outcome="PARTIAL")
         original = None
         try:
+            if self.collector.metric_records is not None:
+                from .metric_work_source import invocation_metric_scope
+
+                with invocation_metric_scope(self):
+                    return delegate_zero_arg()
             return delegate_zero_arg()
         except BaseException as error:
             original = error
             raise
         finally:
             try:
-                _finalize(lambda: self._harvest(snapshot, transport, original,
-                    scoring_snapshot, scoring_transport, calendar_snapshot, calendar_transport), original)
+                previous = None
+                try:
+                    _finalize(lambda: self._harvest(snapshot, transport, original,
+                        scoring_snapshot, scoring_transport, calendar_snapshot, calendar_transport), original)
+                except BaseException as error:
+                    previous = error
+                    raise
+                finally:
+                    if self.collector.metric_records is not None:
+                        from .reactive_metric_source import harvest
+
+                        _finalize(lambda: harvest(self, original), original if original is not None else previous)
             finally:
+                self._metric_getter = self._metric_transport = None
                 self._running = False
                 self.collector._handles.pop(row.invocation, None)
 

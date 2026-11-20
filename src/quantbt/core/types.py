@@ -115,3 +115,11 @@ class BacktestResult:
 
         options = {} if figsize is None else {"figsize": figsize}
         return tearsheet(self, theme=theme, benchmark=benchmark, scope=scope, **options)
+
+
+# Bind the result before metrics.__init__ imports performance's result type.
+from ..metrics.work_capture import observe_metric_call
+
+BacktestResult.full_report = observe_metric_call(
+    source="BacktestResult.full_report", operation="report_request",
+)(BacktestResult.full_report)

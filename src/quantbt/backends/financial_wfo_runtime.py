@@ -4,6 +4,7 @@ from types import MappingProxyType
 
 from ..core.financial_transport import financial_component
 from ..metrics.financial_wfo import FinancialWfoScore, score_financial_wfo
+from ..metrics.work_capture import observe_metric_call
 from ..optimization.work_capture import current_capture, work_span
 from ..optimization.work_lineage import account_scope
 from .financial_replay_adapter import NativeFinancialReplayResult
@@ -40,6 +41,7 @@ class _PermittedFinancialCallbacks(FinancialCallbackPolicy):
 class FinancialWfoResultV1(NativeFinancialReplayResult):
     score: FinancialWfoScore | None = None
 
+    @observe_metric_call(source="FinancialWfoResultV1.full_report", operation="report_read")
     def full_report(self, trading_days=365, scope="auto", *, reporting=None):
         if trading_days != 365 or scope not in {"auto", "full", "test", "oos"} or reporting is not None:
             raise ValueError("financial WFO uses its explicit UTC daily 365/exact-flow measurement contract")
@@ -62,6 +64,16 @@ class FinancialWfoResultV1(NativeFinancialReplayResult):
         return self.full_report()
 
 
+def _measure_original_daily_nav(result, request, grid_times, opening_at, *, binding=None):
+    from ..metrics.work_capture import current_metric_capture, metric_work_scope
+
+    if current_metric_capture() is None:
+        return score_financial_wfo(result, request, grid_times, opening_at)
+    with metric_work_scope("FinancialWfo.original_daily_nav_measurement", "observation",
+                           binding=binding):
+        return score_financial_wfo(result, request, grid_times, opening_at)
+
+
 def execute_financial_window(config, window):
     from ..endpoint import QuantBTEndpoint
     from ..core.financial_wfo_economics import financial_wfo_economics_identity
@@ -78,6 +90,7 @@ def execute_financial_window(config, window):
             account_scope(None if work is None else work.id) as invocation:
         execution = window.prepare(config.report_level)
         request = financial_component(execution.request)
+        identity = None
         if work is not None:
             from ..metrics.financial_wfo import financial_wfo_request_identity
             identity = financial_wfo_request_identity(request)
@@ -94,7 +107,8 @@ def execute_financial_window(config, window):
         plan = request.observation_plan
         if work is not None:
             work.set_phase("measurement")
-        score = score_financial_wfo(result, request, plan.grid_times, plan.opening_at)
+        score = _measure_original_daily_nav(result, request, plan.grid_times, plan.opening_at,
+                                           binding=identity)
         meta = {**result.metadata, "financial_wfo_economics_id": financial_wfo_economics_identity(request),
             "financial_wfo_source_signature": window.source_signature,
             "wfo_execution_window": dict(schema=window.schema, route=window.route,

@@ -18,6 +18,7 @@ class OriginalReactiveWitnessExecutor:
     """
 
     physical_work_schema = SCHEMA
+    metric_work_schema = "quantbt.metric_work.capture.v1"
 
     @property
     def scoring_work_schema(self):

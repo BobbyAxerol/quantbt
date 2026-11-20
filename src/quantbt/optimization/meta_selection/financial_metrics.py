@@ -9,6 +9,7 @@ import pandas as pd
 from ...contracts._shared import require_digest
 from ...core.financial_wfo import DAY_NS, FinancialWfoPeriodV1
 from ...metrics.financial_wfo import METRIC_IDENTITY, FinancialWfoScore, FinancialWfoStatus
+from ...metrics.work_capture import observe_metric_call
 from .common import MetaRecordError, digest
 from .records import MetricContract, MetricObservation, OutcomeStatus
 
@@ -52,6 +53,7 @@ class FinancialMetricAdapterV1:
 
     contract = FINANCIAL_METRIC_CONTRACT_V1
 
+    @observe_metric_call(source="FinancialMetricAdapterV1.observe", operation="observation")
     def observe(self, result, *, expected_index, economics_id, input_signature,
                 report=None, execution_config=None, prepared_witness=None):
         from ...backends.financial_wfo_runtime import FinancialWfoResultV1
