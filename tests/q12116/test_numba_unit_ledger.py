@@ -179,7 +179,7 @@ def test_shared_generation_and_alias_cache_have_all_consumers_but_two_accounts(c
     first = replace(plan(cold).logical_tasks[0], execution_key="same", execution_attempt_id="first")
     second = replace(first, id=2, role="counterfactual_forward", execution_attempt_id="second")
     alias = cold.lineage.LogicalTask(3, "history_label", (), (1,), disposition="ALIAS",
-                                    outcome="REUSED", source_task_id=1)
+                                    outcome="REUSED", source_task_id=1, generations_bound=True)
     cached = replace(alias, id=4, disposition="CACHE_HIT", execution_key="same",
                      execution_attempt_id="fourth", reused_from_execution_attempt_id="first")
     source_plan = plan(cold, tasks=(first, second, alias, cached))
@@ -520,6 +520,27 @@ def test_unresolved_reuse_has_no_additional_account(cold, disposition):
     result = data(cold, plan(cold, tasks=(first, reused)))
     assert f"unresolved_{disposition.lower()}:2" in result["reasons"]
     assert len(accounts(result)) == 1
+
+
+@pytest.mark.parametrize("disposition", ["ALIAS", "CACHE_HIT"])
+def test_reused_generation_relation_must_be_explicitly_bound(cold, disposition):
+    first = replace(plan(cold).logical_tasks[0], execution_key="key", execution_attempt_id="attempt")
+    reused = replace(first, id=2, disposition=disposition, outcome="REUSED", source_task_id=1,
+        generation_ids=(2,), generations_bound=False, execution_attempt_id=None,
+        reused_from_execution_attempt_id="attempt")
+    source_plan = plan(cold, tasks=(first, reused), sources=(plan(cold).source_spans[0],
+        replace(plan(cold).source_spans[0], id=2)))
+    result = data(cold, source_plan)
+    assert not result["coverage_complete"] and "generation_binding_missing:2" in result["reasons"]
+
+
+@pytest.mark.parametrize("changes", [{"execution_key":"foreign"}, {"reused_from_execution_attempt_id":"foreign"}])
+def test_alias_supplied_identity_cannot_conflict_with_origin(cold, changes):
+    first = replace(plan(cold).logical_tasks[0], execution_key="key", execution_attempt_id="attempt")
+    alias = replace(first, **(dict(id=2, disposition="ALIAS", outcome="REUSED", source_task_id=1,
+        execution_attempt_id=None, reused_from_execution_attempt_id="attempt") | changes))
+    with pytest.raises(ValueError, match="alias.*identity mismatch"):
+        data(cold, plan(cold, tasks=(first, alias)))
 
 
 def test_existing_reducer_receives_planner_roster_including_missing_unit(cold, monkeypatch):

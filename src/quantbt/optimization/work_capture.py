@@ -316,6 +316,20 @@ class _Capture:
         self._check()
         return None if self._numba_portfolio is None else self._numba_portfolio.snapshot()
 
+    def numba_portfolio_ledger_snapshot(self, *, scoring_unit=None):
+        """Cold portfolio source/physical join; no account getter or execution."""
+        self._check()
+        if scoring_unit is not None:
+            from .portfolio_scoring_unit import validate_scoring_unit
+
+            validate_scoring_unit(scoring_unit)
+        if self._lineage is None or self._numba_portfolio is None:
+            return None
+        from .numba_portfolio_ledger import build_numba_portfolio_ledger
+
+        return build_numba_portfolio_ledger(self.source_plan_snapshot(), self.numba_portfolio_snapshot(),
+                                           scoring_unit=scoring_unit)
+
     def numba_unit_ledger_snapshot(self):
         """Cold source/Numba reconciliation, not mixed-route qualification."""
         self._check()

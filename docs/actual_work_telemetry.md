@@ -40,6 +40,40 @@ manifest. A caller-supplied digest or typed snapshot cannot authenticate a
 producer. Legacy target counters require the compatible native actual-work
 capability; missing capabilities remain unavailable, not zero or array-derived.
 
+## Numba Portfolio Source Join
+
+The [portfolio ledger](upgrades/q121-16/NUMBA_PORTFOLIO_LEDGER_REPORT.md) reuses
+the original portfolio-loop producer. Supply genuine scheduler/generation
+lineage; the ledger does not derive it from successful account rows:
+
+```python
+from quantbt.optimization.portfolio_scoring_unit import UNIT
+from quantbt.optimization.work_capture import work_span
+from quantbt.optimization.work_lineage import task_scope
+
+with capture_actual_work(
+    run_id=research_run_id,
+    producer_revision=python_source_manifest_sha256,
+    lineage=True,
+    numba_portfolio=True,
+) as capture:
+    with work_span("strategy_evaluation", "research.generate_targets") as generation:
+        targets = generate_targets()
+    with task_scope("candidate_is", generation_ids=(generation.id,)):
+        result = original_portfolio_call(targets)
+
+ledger = capture.numba_portfolio_ledger_snapshot(scoring_unit=UNIT)
+evidence = None if ledger is None else ledger.metadata()
+```
+
+Without the explicit unit, new ledger V1 keeps `scored_bars` unavailable; with
+it, V2 maps completed opening-exclusive execution-calendar steps, not external
+Python sample counts. Submitted/committed leg changes are not closed trades;
+liquidation zeroing is not another fill. Disabled capture stays lazy. Missing
+or conflicting source relations stay unqualified; optional alias identity
+fields, when supplied, must agree with the origin. Producer authentication,
+accounting and whole-WFO coverage require separate evidence.
+
 ## Explicit Reactive Scoring Unit
 
 The [reactive scored-bar mapping](upgrades/q121-16/REACTIVE_SCORING_MAP_REPORT.md)

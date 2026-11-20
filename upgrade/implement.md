@@ -55029,6 +55029,32 @@ actual packets without account/optimizer/build rerun; source/physical/reducer/
 calendar identities and missing-work blockers stay mandatory. Whole-study,
 external report attribution, other route units and16.8 remain open.
 
+**Numba portfolio ledger admission /2026-11-20 06:55UTC:**
+Implement the missing [portfolio source/physical reconciliation](../docs/upgrades/q121-16/NUMBA_PORTFOLIO_LEDGER_ADMISSION.md)
+and lazy existing-capture reader. Reuse unchanged raw producers; extract only
+common generation/physical-task validation from the existing Numba-unit ledger.
+Explicit named opening-exclusive execution-calendar mapping, not Python sample
+counts or cross-route equivalence; raw owner/default behavior stays unchanged.
+Source/cold<=600s/RSS512MiB/scratch64MiB/retained48MiB, hard08:30UTC,
+disk5GiB+forecast. Old packets with missing lineage stay unqualified; no account/
+JIT/optimizer/build. Bound current public transport still requires a separately
+registered finite runtime roster after source gates;16.7/16.8 remain OPEN.
+
+**Numba portfolio ledger source result /2026-11-20UTC:**
+[261distinct current source nodes](../docs/upgrades/q121-16/NUMBA_PORTFOLIO_LEDGER_REPORT.md),
+eightharnessguards/architecture and complete cold source reuse PASS. Shared
+validation exactly preserves1,022original routed outputs(870complete/seven
+disabled/145held),0rerun of876accounts.34old portfolio owners validate;
+10public owners map25submissions/22executions/70opening-exclusive steps,not
+closedtrades. Missing portfolio source plans not fabricated. Three inherited
+source false-coverage cases corrected; fourFAILs/all costs retained. Default
+raw owners/kernels/accounting unchanged;0JIT/native/account/optimizer/build.
+Final host/protected hash passes/exact scratch cleanup required by
+the[index](../docs/upgrades/q121-16/numba_portfolio_ledger_result.json).
+Current bound-public portfolio, externalmeasurement/wholework, remaining
+R04/R05/R07/16.7/16.8/finalinstalled/CIrelease remain OPEN. R07inventory reuses
+existing named scope and does not require universal144-cycle repetitions.
+
 **Reactive scoring-unit mapping result /2026-11-20UTC:**
 [358distinct current source nodes](../docs/upgrades/q121-16/REACTIVE_SCORING_MAP_REPORT.md),
 architecture/sixloaderguards and full cold reuse of eight original actual

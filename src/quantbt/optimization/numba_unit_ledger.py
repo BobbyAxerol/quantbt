@@ -10,6 +10,7 @@ from .numba_unit_capture import (
     NumbaUnitCaptureSnapshot, NumbaUnitRecord, SCORING_UNIT,
 )
 from .source_work_plan import WorkPlanSnapshotV1
+from .source_work_reconciliation import claim_physical_tasks, reconcile_generation_plan
 from .work_telemetry import (
     CounterEvidence, DEFINITIONS, ROLES, SOURCES, _reduce_counter_evidence, _sha, _text,
 )
@@ -173,59 +174,15 @@ class NumbaUnitLedgerV1:
 
 
 def _planner_units(plan):
-    tasks = {task.id: task for task in plan.logical_tasks}
-    sources = {span.id: span for span in plan.source_spans}
-    reasons, consumers, attempts = set(plan.reasons), {}, set()
-    if not plan.capture_closed:
-        reasons.add("source_capture_open")
-    for task in plan.logical_tasks:
-        if task.role not in ROLES:
-            reasons.add(f"task_role_unbound:{task.id}")
-        if task.outcome in {"NOT_STARTED", "PARTIAL"}:
-            reasons.add(f"task_{task.outcome.lower()}:{task.id}")
-        if (task.financial_span_id is not None or task.window_outcome is not None
-                or task.window_exception_type is not None or task.account_entered
-                or task.account_outcome is not None or task.bridge_invocations):
-            reasons.add(f"unsupported_financial_owner_scope:{task.id}")
-        for generation in task.generation_ids:
-            consumers.setdefault(generation, []).append(task.id)
-            if generation not in sources or sources[generation].kind != "strategy_evaluation":
-                reasons.add(f"generation_source_missing:{task.id}:{generation}")
-        if task.disposition == "PHYSICAL":
-            if not task.generation_ids or not task.generations_bound:
-                reasons.add(f"generation_binding_missing:{task.id}")
-            if (task.source_task_id is not None or task.reused_from_execution_attempt_id is not None
-                    or task.outcome == "REUSED"):
-                reasons.add(f"physical_task_disposition_mismatch:{task.id}")
-            if task.execution_attempt_id is not None:
-                _need(task.execution_attempt_id not in attempts, "duplicate physical execution attempt ID")
-                attempts.add(task.execution_attempt_id)
-        else:
-            origin = tasks.get(task.source_task_id)
-            if (origin is None or origin.id >= task.id or origin.disposition != "PHYSICAL"
-                    or origin.outcome != "COMPLETE" or task.outcome != "REUSED"
-                    or task.disposition == "CACHE_HIT" and (task.execution_key is None
-                        or task.execution_key != origin.execution_key or origin.execution_attempt_id is None
-                        or task.reused_from_execution_attempt_id != origin.execution_attempt_id)):
-                reasons.add(f"unresolved_{task.disposition.lower()}:{task.id}")
-            if (origin is not None and task.request_contract is not None
-                    and task.request_contract != origin.request_contract):
-                _need(False, "reused task request identity mismatch")
+    tasks, sources, generations, reasons = reconcile_generation_plan(plan)
     units = []
-    for source in plan.source_spans:
-        if source.kind != "strategy_evaluation":
-            reasons.add(f"unsupported_source_owner_scope:{source.id}:{source.kind}")
-            continue
-        ids = tuple(consumers.get(source.id, ()))
-        if not ids:
-            reasons.add(f"generation_consumers_missing:{source.id}")
-        role = None if not ids or tasks[ids[0]].role not in ROLES else tasks[ids[0]].role
+    for generation in generations:
         counters = tuple(_counter(name, plan.producer_revision, 1) if name == "strategy_evaluations" else
             _na(name, plan.producer_revision, "OWNED_BY_NUMBA_ACCOUNT_NOT_GENERATION_DISPATCH")
             for name in DEFINITIONS)
-        complete = source.outcome != "PARTIAL"
-        units.append(NumbaUnitWorkUnitV1(f"{plan.run_id}/generation/{source.id}", "strategy_dispatch",
-            source.id, role, ids, None, None, complete, complete, source.outcome, counters))
+        units.append(NumbaUnitWorkUnitV1(f"{plan.run_id}/generation/{generation.source_span_id}", "strategy_dispatch",
+            generation.source_span_id, generation.role, generation.task_ids, None, None,
+            generation.terminal, generation.terminal, generation.outcome, counters))
     return tasks, sources, units, reasons
 
 
@@ -296,30 +253,7 @@ def _reconcile(plan, snapshot):
     _need(tuple(r.invocation for r in rows) == tuple(range(1, len(rows) + 1)), "contiguous invocation IDs")
     if snapshot is not None and not snapshot.capture_closed:
         reasons.add("numba_capture_open")
-    claimed = {}
-    for row in rows:
-        _need(row.parent_span_id is None or row.parent_span_id in sources, "foreign parent source span")
-        if not row.task_ids:
-            reasons.add(f"numba_task_unbound:{row.invocation}")
-            continue
-        _need(len(row.task_ids) == 1, "one original physical task per Numba account")
-        task = tasks.get(row.task_ids[0])
-        _need(task is not None, "foreign Numba request task")
-        _need(task.disposition == "PHYSICAL", "nonphysical task cannot claim fresh Numba execution")
-        _need(task.id not in claimed, "duplicate/conflicting owner for physical task")
-        if task.request_contract is not None:
-            _need(task.request_contract == row.request_sha256, "task request identity mismatch")
-        parent = row.parent_span_id
-        while parent is not None:
-            source = sources[parent]
-            if source.kind == "strategy_evaluation":
-                _need(parent in task.generation_ids, "task/source generation identity mismatch")
-            parent = source.parent_id
-            _need(parent is None or parent in sources, "foreign source ancestor")
-        if task.outcome == "COMPLETE" and (row.preparation_exception_type is not None
-                or row.dispatch_outcome in {"FAILED", "CANCELLED"} or row.adapter_exception_type is not None):
-            reasons.add(f"task_numba_outcome_mismatch:{task.id}")
-        claimed[task.id] = row
+    claimed = claim_physical_tasks(rows, tasks, sources, reasons, owner="numba")
     units.extend(_account_unit(plan, task, claimed.get(task.id)) for task in plan.logical_tasks
                  if task.disposition == "PHYSICAL")
     if not units:

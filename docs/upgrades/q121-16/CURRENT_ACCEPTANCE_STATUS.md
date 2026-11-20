@@ -21,6 +21,19 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Portfolio ledger/shared-source validation,20November2026UTC:**
+[Report](NUMBA_PORTFOLIO_LEDGER_REPORT.md)/[index](numba_portfolio_ledger_result.json).
+261distinct current source nodes/eightharnessguards/architecture PASS. Shared
+generation/physical-task validation preserves all1,022original routed ledger
+outputs:870complete/sevendisabled/145held,0rerun of876accounts. Portfolio's34
+old owners/92attempts validate;10public owners map25submissions/22executions/
+70opening-exclusive steps,notclosedtrades. Missing original portfolio source
+plans remain missing. Three old source false-coverage counterexamples corrected;
+fouroriginalFAILs/cost preserved,0JIT/native/account/optimizer/build. Final
+host/hash/cleanup required byindex. Current bound-public portfolio, external
+metrics, broaderR04/R05/R07/16.7/16.8/installed/CIrelease remainOPEN. R07audit
+reuses scoped witnesses and does not impose universal144-cycle reruns.
+
 **Explicit reactive scored-bar mapping,20November2026UTC:**
 [Report](REACTIVE_SCORING_MAP_REPORT.md)/[index](reactive_scoring_map_result.json).
 Default V1/V2 unchanged; explicit keyword-only scalar calendar unit uses V3.
