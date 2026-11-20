@@ -80,6 +80,7 @@ def execute_native_event_lifecycle(
     calendar_contract: str = "legacy_v1",
     runtime_budget: RuntimeBudgetV1 | None = None,
     shadow_evidence_dir: str | None = None,
+    native_order_ambiguity_capture_limit: int | None = None,
 ) -> NativeEventLifecycleOutcome:
     """Execute the P1 static-command compatibility route.
 
@@ -88,6 +89,16 @@ def execute_native_event_lifecycle(
     trace, and metadata behavior stay exact while P1 ownership migrates.
     """
 
+    from ..core.order_ambiguity import (
+        native_order_ambiguity_request_metadata,
+        validate_native_order_ambiguity_limit,
+    )
+
+    validate_native_order_ambiguity_limit(native_order_ambiguity_capture_limit)
+    if (native_order_ambiguity_capture_limit is not None
+            and str(native_backend or os.environ.get("QUANTBT_NATIVE_BACKEND", "auto")).lower().strip()
+            not in {"auto", "rust"}):
+        raise NotImplementedError("native order ambiguity capture requires the resolved Rust backend")
     requested_calendar_contract = str(calendar_contract).lower().strip()
     if requested_calendar_contract not in {"legacy_v1", "exact_v2"}:
         raise ValueError("calendar_contract must be legacy_v1 or exact_v2")
@@ -145,9 +156,14 @@ def execute_native_event_lifecycle(
         # sessions set this false and retain scalar counters only.
         public_result=True,
         required_capabilities=required,
-        metadata=() if chronology is None else (("chronology_profile_fingerprint", chronology.fingerprint),),
+        metadata=(
+            (() if chronology is None else (("chronology_profile_fingerprint", chronology.fingerprint),))
+            + tuple(native_order_ambiguity_request_metadata(native_order_ambiguity_capture_limit).items())
+        ),
     )
     plan = resolve_execution_plan(request)
+    if native_order_ambiguity_capture_limit is not None and plan.backend.value != "rust":
+        raise NotImplementedError("native order ambiguity capture requires the resolved Rust backend")
     preparation = prepare_native_event_lifecycle(
         plan=plan,
         datetime_index=datetime_index,
@@ -189,6 +205,7 @@ def execute_native_event_lifecycle(
             backend_policy=plan.backend_policy,
             execution_contract=chronology or clock,
             native_static_abi=native_static_abi,
+            native_order_ambiguity_capture_limit=native_order_ambiguity_capture_limit,
             diagnostics=diagnostics,
             runtime_budget=runtime_budget or RuntimeBudgetV1(),
             shadow_evidence_dir=shadow_evidence_dir,

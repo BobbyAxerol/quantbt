@@ -233,6 +233,7 @@ class NativeEventConfig:
     oracle_sample_seed: int = 0
     execution_contract: Union[str, EventClockContract, ChronologicalOHLCV1] = EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE
     native_static_abi: str = "0.5"
+    native_order_ambiguity_capture_limit: int | None = None
     diagnostics: bool = False
     prepared_cache_max_bytes: int = 256 * 1024 * 1024
     prepared_cache_max_entries: int = 8
@@ -240,6 +241,8 @@ class NativeEventConfig:
     shadow_evidence_dir: Optional[str] = None
 
     def __post_init__(self) -> None:
+        from ..core.order_ambiguity import validate_native_order_ambiguity_limit
+        validate_native_order_ambiguity_limit(self.native_order_ambiguity_capture_limit)
         validate_gross_cross_account(self.account)
         defaults = ExecutionConfig()
         for name in ("fill_price_policy", "same_bar_policy", "allow_partial_fill", "reject_on_insufficient_margin"):
@@ -2122,6 +2125,21 @@ class NativeEventBackend:
             "native_runs" if selection.resolved == "rust" else "python_runs"
         )
 
+    def _require_ambiguity_route(self, selection, *, runtime=None, kernel_mode=None, force_python=False):
+        if self.config.native_order_ambiguity_capture_limit is None:
+            return
+        if (selection.resolved != "rust" or force_python
+                or runtime not in (None, "legacy_python_loop")
+                or kernel_mode not in (None, "single_pass")
+                or self.config.audit_mode not in (None, "native_trace")):
+            raise NotImplementedError("native ambiguity capture requires primary full-contract Rust execution without replay or numeric co-runtime")
+        if selection.extension.capabilities.get("native_event_order_ambiguity_history_v1") is not True:
+            raise NativeEventRustBackendError("requested native ambiguity capture requires native_event_order_ambiguity_history_v1")
+
+    def _reject_ambiguity_route(self, route):
+        if self.config.native_order_ambiguity_capture_limit is not None:
+            raise NotImplementedError(f"native ambiguity capture is unsupported for {route}")
+
     def _shadow_evidence_dir(self) -> Path:
         if self.config.shadow_evidence_dir:
             return Path(self.config.shadow_evidence_dir)
@@ -2318,6 +2336,7 @@ class NativeEventBackend:
         accidentally repacks the market or evolves a different account setup.
         """
 
+        self._reject_ambiguity_route("numeric reactive co-runtime")
         if clock.contract_id == EVENT_LIFECYCLE_V4_CHRONOLOGICAL:
             raise NotImplementedError("numeric Rust co-runtime does not yet implement chronological V4")
         cache_kwargs = {
@@ -2927,9 +2946,11 @@ class NativeEventBackend:
         if self.config.chronology is not None:
             kwargs.setdefault("chronology", self.config.chronology)
         capture_outcomes = kwargs.pop("capture_executed_outcomes", False)
+        self._require_ambiguity_route(backend_selection)
         if backend_selection.resolved == "rust":
             kwargs["capture_executed_outcomes"] = capture_outcomes
             kwargs["executed_outcome_currency"] = self.config.account.base_currency
+            kwargs["native_order_ambiguity_capture_limit"] = self.config.native_order_ambiguity_capture_limit
             key = self._reactive_market_cache_key(kwargs)
             cached_core = self._rust_prepared_market_cores.get(key)
             kwargs["prepared_market_core"] = cached_core
@@ -2957,6 +2978,7 @@ class NativeEventBackend:
         """
 
         selection = self._backend_selection if selection is None else selection
+        from ..core.order_ambiguity import native_order_ambiguity_request_metadata
         return {
             "native_event_backend_requested": selection.requested,
             "native_event_backend_resolved": selection.resolved,
@@ -2969,6 +2991,7 @@ class NativeEventBackend:
             "native_event_promotion_v1": selection.promotion.to_dict(),
             "prepared_market_cache": self._rust_prepared_market_cores.diagnostics,
             "runtime_governance_v1": self.runtime_diagnostics,
+            **native_order_ambiguity_request_metadata(self.config.native_order_ambiguity_capture_limit),
         }
 
     def clear_prepared_caches(self) -> None:
@@ -3102,6 +3125,7 @@ class NativeEventBackend:
             event_contract=clock,
             prepared_market_core=prepared_market_core,
             native_static_abi=self.config.native_static_abi,
+            native_order_ambiguity_capture_limit=self.config.native_order_ambiguity_capture_limit,
         )
 
     def prepare_native_strategy_ir(
@@ -3135,6 +3159,7 @@ class NativeEventBackend:
         and symbol layout and are never copied per scenario.
         """
 
+        self._reject_ambiguity_route("Native-IR")
         if get_event_clock_contract(execution_contract or self.config.execution_contract).contract_id == EVENT_LIFECYCLE_V4_CHRONOLOGICAL:
             raise NotImplementedError("Native-IR execution does not yet implement chronological V4")
         from .native_strategy_ir import NativeIRExecutionRunner
@@ -3466,6 +3491,7 @@ class NativeEventBackend:
         )
         if not _force_python_backend:
             static_selection = self._runtime_route_selection(static_selection)
+        self._require_ambiguity_route(static_selection, force_python=_force_python_backend)
         self._record_runtime_route(
             static_selection if not _force_python_backend else replace(static_selection, resolved="python")
         )
@@ -3526,6 +3552,7 @@ class NativeEventBackend:
                 opens_arr=opens_arr,
                 event_contract=clock,
                 native_static_abi=self.config.native_static_abi,
+                native_order_ambiguity_capture_limit=self.config.native_order_ambiguity_capture_limit,
             )
             engine_started_ns = perf_counter_ns() if diagnostics_requested else 0
             # A public ``score`` request still needs dense account paths for a
@@ -3602,6 +3629,7 @@ class NativeEventBackend:
                 initial_capital=float(self.config.account.initial_capital),
                 leverage=float(np.mean(leverages)),
                 include_audit_reports=rust_output_profile == "audit",
+                order_ambiguity=runner.order_ambiguity,
                 metadata={
                     **self._backend_selection_metadata(static_selection),
                     "quantity_preflight": quantity_preflight,
@@ -4055,7 +4083,6 @@ class NativeEventBackend:
                 "omit it or use a static/prepared route until that counter is certified"
             )
         backend_selection = self._runtime_route_selection(self._backend_selection)
-        self._record_runtime_route(backend_selection)
         kernel_mode = _normalize_reactive_kernel_mode(
             self.config.reactive_kernel_mode if reactive_kernel_mode is None else reactive_kernel_mode
         )
@@ -4070,6 +4097,8 @@ class NativeEventBackend:
                 raise NotImplementedError("chronological callbacks require single_pass, legacy_python_loop and native_trace audit, without hidden replay")
         if backend_selection.resolved == "replay_certified":
             kernel_mode = "replay_certified"
+        self._require_ambiguity_route(backend_selection, runtime=runtime, kernel_mode=kernel_mode)
+        self._record_runtime_route(backend_selection)
         requested_report_level = self.config.report_level if report_level is None else report_level
         level = _normalize_native_event_report_level(requested_report_level)
         plan = _native_event_artifact_plan(level)
@@ -4137,7 +4166,8 @@ class NativeEventBackend:
                 metadata=(
                     ("context_mode", strategy_adapter.requirements.context_mode),
                     ("strategy_id", strategy_adapter.strategy_id),
-                ),
+                ) + (() if self.config.native_order_ambiguity_capture_limit is None else
+                    (("native_order_ambiguity_capture_v1", {"limit": self.config.native_order_ambiguity_capture_limit}),)),
             )
         )
         planning_ns = perf_counter_ns() - planning_started_ns
@@ -4983,6 +5013,7 @@ class NativeEventBackend:
         not change the public endpoint default or the audit ``run_orders``
         contract.
         """
+        self._require_ambiguity_route(self._backend_selection)
         if market_arrays is None:
             raise ValueError("run_compiled_tape_score requires prepared market_arrays")
         if self.config.chronology is not None and not isinstance(compiled_commands, CompiledOrderCommandArrays):
@@ -5053,6 +5084,7 @@ class NativeEventBackend:
                 opens_arr=opens_arr,
                 event_contract=clock,
                 native_static_abi=self.config.native_static_abi,
+                native_order_ambiguity_capture_limit=self.config.native_order_ambiguity_capture_limit,
             )
             # Metrics still need dense equity/position paths, but never an
             # audit ledger. ABI 0.5 compact is therefore the narrowest exact
@@ -5130,6 +5162,10 @@ class NativeEventBackend:
                 "native_metric_v2": native_metric_v2,
                 "native_result_v2": native_result_v2,
             }
+            if self.config.native_order_ambiguity_capture_limit is not None:
+                from ..core.order_ambiguity import native_order_ambiguity_request_metadata
+                metadata.update(native_order_ambiguity_request_metadata(self.config.native_order_ambiguity_capture_limit))
+                metadata["order_ambiguity_history_v1"] = runner.order_ambiguity.metadata()
             metrics.update({
                 "total_fee": float(audit.total_fee),
                 "total_funding": float(audit.total_funding),
@@ -5233,6 +5269,7 @@ class NativeEventBackend:
         min_notional: Optional[Union[float, Dict[str, float]]] = None,
         _retain_account_attribution: bool = False,
     ) -> BacktestResultV2:
+        self._reject_ambiguity_route("legacy OrderIntent execution")
         idx = validate_datetime(datetime_index)
         symbol_list = symbols or list(closes.keys())
 
@@ -5625,6 +5662,11 @@ class NativeEventBackend:
             "liquidation_bar_coordinate": "window_local",
             "absolute_liquidation_bar": absolute_liquidation_bar,
         }
+        capture_limit = getattr(session, "native_order_ambiguity_capture_limit", None)
+        if capture_limit is not None:
+            from ..core.order_ambiguity import native_order_ambiguity_request_metadata
+            score_metadata.update(native_order_ambiguity_request_metadata(capture_limit))
+            score_metadata["order_ambiguity_history_v1"] = session.order_ambiguity_history().metadata()
         if getattr(session, "chronology", None) is not None:
             score_metadata.update(chronological_profile_v1=session.chronology.to_metadata(),
                 execution_policy_fingerprint=session.chronology.fingerprint,
@@ -5840,7 +5882,9 @@ class NativeEventBackend:
             "absolute_liquidation_bar": absolute_liquidation_bar,
         }
         from .order_ambiguity_projection import reactive_history, unavailable_history
-        if replay_result is not None:
+        if getattr(session, "native_order_ambiguity_capture_limit", None) is not None:
+            ambiguity_history = session.order_ambiguity_history().metadata()
+        elif replay_result is not None:
             ambiguity_history = replay_result.metadata.get("order_ambiguity_history_v1")
         elif isinstance(session,_NativeEventReactiveSession):
             ambiguity_history = reactive_history(session).metadata()

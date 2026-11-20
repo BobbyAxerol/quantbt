@@ -51997,6 +51997,35 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Native ambiguity public/window source result / 2026-11-20UTC:**
+[Report](../docs/upgrades/q121-16/ORDER_AMBIGUITY_PUBLIC_SOURCE_REPORT.md)/
+[index](../docs/upgrades/q121-16/order_ambiguity_public_source_result.json).
+Exact optional capture configuration/active-only request identity/cache partition,
+same-owner typed request/runner and explicit capture windows source-integrated;
+primary detached facts and failed-owner custody, no replay/inferred history.
+501current Python source nodes(458exact reused+43current)/format/architecturePASS;29engine/6execution/
+20FFI witnesses authoredNOT_RUN. Five Rust review issues and Python static-reducer
+self-reference fixed in source; old c71wheel historical for affected Rust. Four pure fixture/entryFAILs and
+architectureFAIL/immutable reseal refusal/preimages/costs retained. Preparation
+observer preflight split under unchanged1000line architecture rule. Zero native/
+compile/account/JIT/optimizer/build/CIrelease; final host two-hash/exact cleanup
+required byindex. Current native/public/installed and remainingP0--P3/R04/R05/R07/
+16.7/16.8stay required; no economic/default/performance or phase promotion.
+
+**Native ambiguity public source admission / 2026-11-20 UTC:**
+[Frozen request/window/identity contract](../docs/upgrades/q121-16/ORDER_AMBIGUITY_PUBLIC_SOURCE_ADMISSION.md),
+baselineb1b25e4. Opt-in limit across current full-contract static/prepared/
+reactive/chronological consumers, default identity unchanged. Same FullSession
+explicit callback-window rights, typed immutable request/runner bridge, detached
+primary snapshot and source-bound public metadata; unsupported routes reject
+before mutation, no replay/fill inference or automatic backend promotion.
+Source/pure/format/architecture first; Rust witnesses NOT_RUN until compiled
+admission.900commandseconds including180custody,120percommand,oneworker/RSS512MiB,
+scratch96MiB/retained128MiBplus16publication,reserve5GiBpluswhole240MiBforecast,
+stop16:30UTC. Disjoint Rust/Python writes, all versions/FAILs/costs preserved,
+host two-hash/exact cleanup/local commit. Zero compile/native/account/JIT/build/
+optimizer/CIrelease; current native/public/installed and remainingphase mandatory.
+
 **Native ambiguity compiled result / 2026-11-20 UTC:**
 [Report](../docs/upgrades/q121-16/ORDER_AMBIGUITY_NATIVE_QUALIFICATION_REPORT.md)/
 [index](../docs/upgrades/q121-16/order_ambiguity_native_result.json).

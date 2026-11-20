@@ -110,6 +110,8 @@ fn capabilities(py: Python<'_>) -> PyResult<Bound<'_, PyDict>> {
     values.set_item("native_event_chronological_order_journal_v1", true)?;
     values.set_item("native_event_executed_outcomes_v1", true)?;
     values.set_item("native_event_order_ambiguity_history_v1", true)?;
+    values.set_item("native_event_typed_order_ambiguity_v1", true)?;
+    values.set_item("native_event_order_ambiguity_window_v1", true)?;
     values.set_item("native_event_chronological_batch_v1", true)?;
     values.set_item("native_event_chronological_request_v2", true)?;
     values.set_item("native_event_public_scalar_score_v1", true)?;
@@ -5345,6 +5347,19 @@ impl NativeExecutionRequestCore {
         self.inner.audit_detail_row_limit()
     }
 
+    fn with_order_ambiguity_capture_v1(&self, limit: &Bound<'_, PyAny>) -> PyResult<Self> {
+        let limit = order_ambiguity::capture_limit(limit)?;
+        let inner = self.inner.as_ref().clone()
+            .with_order_ambiguity_capture(limit)
+            .map_err(pyo3::exceptions::PyValueError::new_err)?;
+        Ok(Self { inner: Arc::new(inner) })
+    }
+
+    #[getter]
+    fn order_ambiguity_capture_limit(&self) -> Option<usize> {
+        self.inner.order_ambiguity_capture_limit()
+    }
+
     #[getter]
     fn command_count(&self) -> usize {
         self.inner.command_count()
@@ -6172,6 +6187,19 @@ impl NativeExecutionRunnerCore {
 
 #[pymethods]
 impl NativeExecutionRunnerCore {
+    fn order_ambiguity_snapshot_v1(&self, py: Python<'_>) -> PyResult<Option<Py<PyDict>>> {
+        if self.closed {
+            return Err(pyo3::exceptions::PyRuntimeError::new_err("native execution runner is closed"));
+        }
+        let runner = self.runner.as_ref().ok_or_else(|| {
+            pyo3::exceptions::PyRuntimeError::new_err("native execution runner is unavailable")
+        })?;
+        runner.order_ambiguity_snapshot()
+            .map_err(pyo3::exceptions::PyValueError::new_err)?
+            .map(|snapshot| order_ambiguity::emit(py, &snapshot))
+            .transpose()
+    }
+
     /// Execute once and return profile-specific typed SoA output. The Python
     /// boundary is one detached call; no callback or result replay occurs.
     #[pyo3(signature = (*, work_capture=None))]
@@ -8078,6 +8106,18 @@ impl FullReactiveSessionCore {
         self.inner
             .set_order_ambiguity_capture(limit)
             .map_err(pyo3::exceptions::PyValueError::new_err)
+    }
+
+    fn set_order_ambiguity_capture_window_v1(
+        &mut self,
+        limit: &Bound<'_, PyAny>,
+        start: &Bound<'_, PyAny>,
+        end: &Bound<'_, PyAny>,
+    ) -> PyResult<()> {
+        self.inner.set_order_ambiguity_capture_window(
+            order_ambiguity::capture_limit(limit)?,
+            order_ambiguity::window_bar(start)?, order_ambiguity::window_bar(end)?,
+        ).map_err(pyo3::exceptions::PyValueError::new_err)
     }
 
     fn order_ambiguity_snapshot_v1(&self, py: Python<'_>) -> PyResult<Option<Py<PyDict>>> {

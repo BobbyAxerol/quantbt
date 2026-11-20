@@ -4,10 +4,11 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from ..core.order_ambiguity import OrderAmbiguityHistoryV1, OrderAmbiguityObservationV1
+from ..core.order_ambiguity import (
+    NATIVE_ORDER_AMBIGUITY_LIMIT_V1, OrderAmbiguityHistoryV1, OrderAmbiguityObservationV1,
+)
 
 
-NATIVE_ORDER_AMBIGUITY_LIMIT_V1 = 65_536
 _HEADER_FIELDS = frozenset(("schema", "version", "population", "identity_kind",
     "source_start_bar", "source_end_bar", "executed_end_bar", "complete",
     "capture_limit", "record_count"))

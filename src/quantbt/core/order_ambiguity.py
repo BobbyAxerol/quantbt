@@ -4,6 +4,20 @@ from dataclasses import asdict, dataclass
 import numpy as np
 
 
+NATIVE_ORDER_AMBIGUITY_LIMIT_V1 = 65_536
+
+
+def validate_native_order_ambiguity_limit(value):
+    if value is not None and (type(value) is not int or not 1 <= value <= NATIVE_ORDER_AMBIGUITY_LIMIT_V1):
+        raise ValueError("native_order_ambiguity_capture_limit requires None or an exact int in 1..65536")
+    return value
+
+
+def native_order_ambiguity_request_metadata(value):
+    limit = validate_native_order_ambiguity_limit(value)
+    return {} if limit is None else {"native_order_ambiguity_capture_v1": {"limit": limit}}
+
+
 @dataclass(frozen=True, slots=True)
 class OrderAmbiguityObservationV1:
     order_instance: int

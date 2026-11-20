@@ -20,6 +20,7 @@ def request_binding(runtime, marker, *, retention, observer_seed=None):
     from ..optimization.meta_selection.common import digest, wire
     from ..optimization.meta_selection.observer import canonical_metric_contract, economics_identity
     from ..optimization.reactive_native_work import ReactiveWorkBindingV1
+    from ..core.order_ambiguity import native_order_ambiguity_request_metadata
 
     task = marker.task
     if (task.market_signature != runtime._adapter.market_signature
@@ -35,6 +36,9 @@ def request_binding(runtime, marker, *, retention, observer_seed=None):
         calendar_ns=[int(index[0].value), int(index[-1].value)],
         fold_account_policy=runtime.config.fold_account_policy, retention=retention,
         trading_days=int(runtime.config.scoring_trading_days), observer_seed=observer_seed)
+    payload.update(native_order_ambiguity_request_metadata(
+        getattr(runtime.endpoint.config, "native_order_ambiguity_capture_limit", None)
+    ))
     if scoring_enabled(active_collector()):
         payload.update(schema="quantbt.reactive.wfo_request_identity.v2",
                        reducer_capture="quantbt.reactive.reducer_work.v1")

@@ -66,6 +66,15 @@ The [subsequent compiled producer qualification](../upgrades/q121-16/ORDER_AMBIG
 executes current engine/FFI witnesses and checks an exact native wheel. It also
 fixes capture-enabled fresh seek falsely claiming an unexecuted prefix as full
 support. Public factory/installed history integration remains a separate gate.
+The [public consumer/window source increment](../upgrades/q121-16/ORDER_AMBIGUITY_PUBLIC_SOURCE_REPORT.md)
+adds opt-in `native_order_ambiguity_capture_limit` (exact int1..65536, default
+None). Requested history is independent of report retention and bound to the
+actual native owner, explicit half-open window and committed prefix. Typed
+requests require a retained runner; direct temporary execution and unsupported
+backend/runtime combinations reject, never reconstruct history from fills.
+These consumers/new typed/window capabilities are source-qualified only until
+current native and actual public/installed gates run; old wheels are not upgraded
+by the Python option. Default identity/accounting and legacy timing stay intact.
 
 ## Explicit Chronological V4 Candidate
 

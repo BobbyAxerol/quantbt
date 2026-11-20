@@ -14,6 +14,9 @@ pub(crate) fn execute<R>(
     capture: Option<&NativeActualWorkCaptureCore>,
     adapt: impl FnOnce(NativeExecutionResultV1) -> PyResult<R>,
 ) -> PyResult<R> {
+    if let Some(runner) = owner.runner.as_mut() {
+        runner.invalidate_order_ambiguity_snapshot();
+    }
     if capture.is_none() {
         return adapt(owner.execute_result(py)?);
     }

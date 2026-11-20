@@ -21,6 +21,22 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Native ambiguity public/window source,20November2026UTC:**
+[Report](ORDER_AMBIGUITY_PUBLIC_SOURCE_REPORT.md)/
+[index](order_ambiguity_public_source_result.json). Active-only exact capture
+configuration/identity/cache partition now reaches static/prepared/callback/
+chronology consumers on the existing owner; unsupported routes reject before
+finance. Explicit window rights, retained typed runner, detached primary facts
+and failure custody; no replay/fill inference or default economic change.
+501current source nodes(458exact reused+43current)/format/architecturePASS;29engine/6execution/20FFI
+current witnesses authoredNOT_RUN. Five independent Rust review findings fixed
+in source plus static-reducer self-reference found/fixed by Python review;
+old c71wheel now historical for changed Rust. Four pure fixture/entryFAILs,
+architectureFAIL/immutable reseal refusal and all costs retained.
+Zero compile/native/account/JIT/optimizer/build/CIrelease; final host/two-hash/
+exact cleanup required byindex. Actual public history/native/installed and
+remainingP0--P3/R04/R05/R07/16.7/16.8remain mandatory, no wholephase promotion.
+
 **Native ambiguity compiled producer, 20 November 2026 UTC:**
 [Report](ORDER_AMBIGUITY_NATIVE_QUALIFICATION_REPORT.md)/
 [index](order_ambiguity_native_result.json). Current745engine/236FFI full units

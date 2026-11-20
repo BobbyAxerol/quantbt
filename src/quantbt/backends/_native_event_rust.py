@@ -594,6 +594,7 @@ class RustFullAuditResult:
         metadata: Optional[Mapping[str, object]] = None,
         include_audit_reports: bool = True,
         bar_offset: int = 0,
+        order_ambiguity=None,
     ):
         """Materialize the common result surface outside the Rust hot path."""
         from ..core.results import BacktestResultV2
@@ -757,9 +758,11 @@ class RustFullAuditResult:
             else -1
         )
         result_metadata["absolute_liquidation_bar"] = absolute_liquidation_bar
-        from .order_ambiguity_projection import unavailable_history
-        result_metadata["order_ambiguity_history_v1"] = unavailable_history(
-            offset,offset+len(idx),omitted=not include_audit_reports).metadata()
+        from .native_order_ambiguity_capture import project_native_capture
+        aliases = ({**dict(enumerate(self.id_values)), **dict(self.external_id_values)}
+            if order_ambiguity is not None else {})
+        result_metadata["order_ambiguity_history_v1"] = project_native_capture(order_ambiguity,
+            aliases=aliases, start=offset, end=offset+len(idx), omitted=not include_audit_reports)
         return BacktestResultV2(
             equity=equity,
             returns=equity.pct_change().replace([np.inf, -np.inf], np.nan).fillna(0.0),
@@ -1483,6 +1486,7 @@ class RustFullRunner:
         prepared_market_core=None,
         max_tape_cache_bytes: int = 64 * 1024 * 1024,
         native_static_abi: str = "0.5",
+        native_order_ambiguity_capture_limit: int | None = None,
     ) -> None:
         self.idx = pd.DatetimeIndex(idx)
         self.symbols = tuple(symbols)
@@ -1510,6 +1514,9 @@ class RustFullRunner:
         if requested_abi not in aliases:
             raise ValueError("native_static_abi must be '0.5' or '0.4_compat'")
         self.native_static_abi = aliases[requested_abi]
+        from ..core.order_ambiguity import validate_native_order_ambiguity_limit
+        self._native_order_ambiguity_capture_limit = validate_native_order_ambiguity_limit(native_order_ambiguity_capture_limit)
+        self.order_ambiguity = None
         if int(max_tape_cache_bytes) < 0:
             raise ValueError("max_tape_cache_bytes must be >= 0")
         self.max_tape_cache_bytes = int(max_tape_cache_bytes)
@@ -1518,6 +1525,9 @@ class RustFullRunner:
         self._module = _require_r1_extension()
         status = probe_native_event_rust_extension(module=self._module)
         self._parent_outcomes_capable = bool(status.capabilities.get('native_event_parent_outcomes_v1', False))
+        from .native_order_ambiguity_capture import require_native_capture
+        require_native_capture(self._module, status.capabilities, limit=self.native_order_ambiguity_capture_limit,
+            typed=self.native_static_abi == "0.5")
         required = {
             "native_event_v2_full_contract", "native_event_v2_multisymbol",
             "native_event_v2_funding", "native_event_v2_liquidation",
@@ -1550,8 +1560,8 @@ class RustFullRunner:
         self._cached_tape_arrays: Optional[tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]] = None
         self._cached_tape_bytes = 0
         self._typed_template = None
-        self._typed_requests: dict[tuple[str, str], object] = {}
-        self._typed_runners: dict[tuple[str, str], object] = {}
+        self._typed_requests: dict[tuple[object, ...], object] = {}
+        self._typed_runners: dict[tuple[object, ...], object] = {}
         self._last_typed_diagnostics: Mapping[str, object] = {}
         self._typed_diagnostics: dict[tuple[str, str], Mapping[str, object]] = {}
         self._session = None
@@ -1596,6 +1606,10 @@ class RustFullRunner:
                 )
         else:
             self._session.set_event_contract(self.event_contract.contract_code)
+        if self.native_order_ambiguity_capture_limit is not None:
+            from .native_order_ambiguity_capture import configure_native_capture
+            configure_native_capture(self._session, limit=self.native_order_ambiguity_capture_limit,
+                start=0, end=len(self.idx), total_bars=len(self.idx))
         return self._session
 
     def _tape_arrays(self, compiled_commands: CompiledOrderCommandArrays):
@@ -1633,6 +1647,8 @@ class RustFullRunner:
         )
         normalized_profile = str(profile).lower().strip()
         key = (fingerprint, normalized_profile)
+        if self.native_order_ambiguity_capture_limit is not None:
+            key += ("native_order_ambiguity_v1", self.native_order_ambiguity_capture_limit)
         request = self._typed_requests.get(key)
         runner = self._typed_runners.get(key)
         if request is None or runner is None:
@@ -1645,6 +1661,8 @@ class RustFullRunner:
                 expiry,
                 output_profile=self._typed_profile_code(normalized_profile),
             )
+            if self.native_order_ambiguity_capture_limit is not None:
+                request = request.with_order_ambiguity_capture_v1(self.native_order_ambiguity_capture_limit)
             runner = request.new_runner()
             self._typed_requests[key] = request
             self._typed_runners[key] = runner
@@ -1658,6 +1676,7 @@ class RustFullRunner:
         optional cold-path behavior for existing callers.
         """
 
+        self.order_ambiguity = None
         if self.native_static_abi != "0.5":
             raise NativeEventRustBackendError(
                 "run_tape_typed requires native_static_abi='0.5'; ABI 0.4 is compatibility-only"
@@ -1666,11 +1685,22 @@ class RustFullRunner:
 
         request, runner = self._typed_request(compiled_commands, profile)
         with static_runner_invocation(request, runner) as output:
+            self._capture_ambiguity(runner, compiled_commands, output)
             if hasattr(runner, "diagnostics"):
                 diagnostics = dict(runner.diagnostics())
                 self._last_typed_diagnostics = diagnostics
                 self._typed_diagnostics[(str(request.fingerprint), str(profile).lower().strip())] = diagnostics
             return output
+
+    def _capture_ambiguity(self, owner, compiled_commands, output):
+        if self.native_order_ambiguity_capture_limit is not None:
+            from .native_order_ambiguity_capture import capture_after_run
+            self.order_ambiguity = capture_after_run(owner, limit=self.native_order_ambiguity_capture_limit,
+                aliases=dict(enumerate(compiled_commands.id_values)), start=0, end=len(self.idx), output=output)
+
+    @property
+    def native_order_ambiguity_capture_limit(self):
+        return self._native_order_ambiguity_capture_limit
 
     @property
     def tape_cache_bytes(self) -> int:
@@ -1691,6 +1721,7 @@ class RustFullRunner:
         self._typed_runners.clear()
         self._last_typed_diagnostics = {}
         self._typed_diagnostics.clear()
+        self.order_ambiguity = None
         self._command_buffer.clear()
 
     def clear_caches(self) -> None:
@@ -1803,12 +1834,16 @@ class RustFullRunner:
         return info
 
     def run_tape_score(self, compiled_commands: CompiledOrderCommandArrays) -> Mapping[str, object]:
+        self.order_ambiguity = None
         if self.native_static_abi == "0.5":
             # Public compatibility helper only. Static endpoint execution uses
             # ``run_tape_typed`` directly and does not build this mapping.
             return dict(self.run_tape_typed(compiled_commands, profile="score").as_dict())
         ptr, codes, values, expiry = self._tape_arrays(compiled_commands)
-        return self._new_session().run_tape_score(ptr, codes, values, expiry)
+        owner = self._new_session()
+        payload = owner.run_tape_score(ptr, codes, values, expiry)
+        self._capture_ambiguity(owner, compiled_commands, payload)
+        return payload
 
     def run_tape_compact(self, compiled_commands: CompiledOrderCommandArrays) -> Mapping[str, object]:
         """Run one tape with dense account paths but without audit row ledgers.
@@ -1818,6 +1853,7 @@ class RustFullRunner:
         materialization; endpoint report adaptation remains outside Rust.
         """
 
+        self.order_ambiguity = None
         if self.native_static_abi == "0.5":
             payload = dict(self.run_tape_typed(compiled_commands, profile="compact").as_dict())
             for key in (
@@ -1833,6 +1869,7 @@ class RustFullRunner:
                 "installed _quantbt_native wheel does not expose the ABI 0.5 compact static-tape profile"
             )
         payload = dict(session.run_tape_compact(ptr, codes, values, expiry))
+        self._capture_ambiguity(session, compiled_commands, payload)
         for key in (
             "equity", "positions", "fees", "turnover", "funding", "initial_margin", "maintenance_margin",
         ):
@@ -1841,6 +1878,7 @@ class RustFullRunner:
         return payload
 
     def run_tape_audit(self, compiled_commands: CompiledOrderCommandArrays) -> RustFullAuditResult:
+        self.order_ambiguity = None
         if self.native_static_abi == "0.5":
             payload = self.run_tape_typed(compiled_commands, profile="audit")
             return RustFullAuditResult.from_audit_payload(
@@ -1856,7 +1894,9 @@ class RustFullRunner:
                 },
             )
         ptr, codes, values, expiry = self._tape_arrays(compiled_commands)
-        payload = self._new_session().run_tape_audit(ptr, codes, values, expiry)
+        owner = self._new_session()
+        payload = owner.run_tape_audit(ptr, codes, values, expiry)
+        self._capture_ambiguity(owner, compiled_commands, payload)
         return RustFullAuditResult.from_audit_payload(
             payload,
             n_bars=len(self.idx),
@@ -2185,10 +2225,17 @@ class RustReactiveSessionAdapter:
         end_bar: Optional[int] = None,
         capture_executed_outcomes: bool = False,
         executed_outcome_currency: Optional[str] = None,
+        native_order_ambiguity_capture_limit: int | None = None,
     ) -> None:
         self.window = ReactiveWindowV1.resolve(len(idx), start_bar=start_bar, end_bar=end_bar)
+        from ..core.order_ambiguity import validate_native_order_ambiguity_limit
+        self.native_order_ambiguity_capture_limit = validate_native_order_ambiguity_limit(native_order_ambiguity_capture_limit)
+        self._ambiguity_last_committed_output = None
         self._module = _require_r1_extension()
         extension_status = probe_native_event_rust_extension(module=self._module)
+        from .native_order_ambiguity_capture import require_native_capture
+        require_native_capture(self._module, extension_status.capabilities,
+            limit=self.native_order_ambiguity_capture_limit, windowed=not self.window.is_full)
         if not self.window.is_full:
             full_core = getattr(self._module, "FullReactiveSessionCore", None)
             if (
@@ -2454,6 +2501,10 @@ class RustReactiveSessionAdapter:
                 float(slippage),
                 False,
             )
+        if self.native_order_ambiguity_capture_limit is not None:
+            from .native_order_ambiguity_capture import configure_native_capture
+            configure_native_capture(self._core, limit=self.native_order_ambiguity_capture_limit,
+                start=self.window.start, end=self.window.end, total_bars=len(idx))
         if not self.window.is_full:
             # Clock configuration must precede the seek, which advances last_bar.
             self._core.begin_fresh_at(self.window.start)
@@ -2854,6 +2905,8 @@ class RustReactiveSessionAdapter:
                 error.quantbt_partial_owner = self
                 raise error from exc
             try:
+                if self.native_order_ambiguity_capture_limit is not None:
+                    self._ambiguity_last_committed_output = payload
                 if self._chronology_projection is not None:
                     self._chronology_projection.consume(current_bar, payload, views, journal)
                 else:
@@ -3114,6 +3167,22 @@ class RustReactiveSessionAdapter:
         self.execution_counters["active_snapshot_materializations"] += 1
         return self._active_snapshot_cache
 
+    def order_ambiguity_history(self):
+        if self.closed or self.poisoned:
+            raise NativeProtocolError("native ambiguity history requires a live committed session")
+        from .native_order_ambiguity_capture import capture_after_run
+        output = self._ambiguity_last_committed_output
+        if getattr(self, "chronology", None) is not None:
+            output = dict(last_step=getattr(self, "_chronology_last_payload", None),
+                last_batch=getattr(self, "_chronology_last_batch", None))
+        try:
+            return capture_after_run(self._core, limit=self.native_order_ambiguity_capture_limit,
+                aliases=dict(enumerate(self._id_values)), start=self.window.start, end=self.window.end,
+                committed_end=max(self.window.start, min(self.window.end, self.processed_bar+1)), output=output)
+        except BaseException as error:
+            error.quantbt_partial_owner = self
+            raise
+
     def reset(self, scope: ResetScope | str = ResetScope.ACCOUNT_AND_ORDERS) -> None:
         """Reset mutable native state while retaining immutable market/capacity."""
 
@@ -3128,6 +3197,7 @@ class RustReactiveSessionAdapter:
         if scope is ResetScope.FULL_REBUILD:
             raise NotImplementedError("full_rebuild must be performed by the backend preparation layer")
         self._core.reset()
+        self._ambiguity_last_committed_output = None
         if not self.window.is_full:
             self._core.begin_fresh_at(self.window.start)
         self._projection = _RustNativeProjection(

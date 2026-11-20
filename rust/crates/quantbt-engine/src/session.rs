@@ -1288,7 +1288,7 @@ impl FullSession {
         if bar >= self.n_bars() {
             return Err("fresh session start is outside the full prepared market tape".to_owned());
         }
-        if bar > 0 && self.order_ambiguity.is_some() {
+        if self.order_ambiguity.as_ref().is_some_and(|archive| archive.start() != bar) {
             return Err("native order ambiguity capture forbids skipping source bars".to_owned());
         }
         if self.last_bar.is_some()
@@ -2736,6 +2736,9 @@ impl FullSession {
         // checked arithmetic so malicious lengths never overflow at the FFI.
         if bar >= self.n_bars() || bar != self.next_bar() {
             return Err("bar_index must be the next bar inside the prepared tape".to_owned());
+        }
+        if let Some(archive) = &self.order_ambiguity {
+            archive.check_bar(bar)?;
         }
         if command_count.checked_mul(CODE_WIDTH) != Some(codes.len())
             || command_count.checked_mul(VALUE_WIDTH) != Some(values.len())

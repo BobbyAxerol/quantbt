@@ -112,7 +112,21 @@ class BacktestEngineV2:
         prepared_instruments: Optional[InstrumentRegistryV2] = None,
         calendar_contract: str = "legacy_v1",
         auto_run: bool = True,
+        native_order_ambiguity_capture_limit: Optional[int] = None,
     ):
+        from .core.order_ambiguity import validate_native_order_ambiguity_limit
+
+        validate_native_order_ambiguity_limit(native_order_ambiguity_capture_limit)
+        if native_order_ambiguity_capture_limit is not None:
+            if (str(backend).lower().strip() != "native_event"
+                    or str(native_backend or "auto").lower().strip() not in {"auto", "rust"}):
+                raise NotImplementedError("native order ambiguity capture requires the resolved Rust native-event backend")
+            if str(reactive_runtime).lower().strip() != "legacy_python_loop":
+                raise NotImplementedError("native order ambiguity capture does not support numeric co-runtime or IR")
+            if orders is not None and len(orders):
+                raise NotImplementedError("native order ambiguity capture requires OrderCommand inputs, not OrderIntent")
+            if any(value is not None for value in (signals, positions, target_units, basket, signal)):
+                raise NotImplementedError("native order ambiguity capture does not support signal or basket inputs")
         self.backend = backend.lower().strip()
         if self.backend not in self.VALID_BACKENDS:
             raise ValueError(f"backend must be one of {sorted(self.VALID_BACKENDS)}")
@@ -121,6 +135,7 @@ class BacktestEngineV2:
         self.native_backend = native_backend
         self.backend_policy = backend_policy
         self.native_static_abi = str(native_static_abi)
+        self.native_order_ambiguity_capture_limit = native_order_ambiguity_capture_limit
         self.target_runtime = str(target_runtime).lower().strip()
         self.signals = signals
         self.account = account or AccountConfig(initial_capital=100_000.0)
@@ -134,7 +149,9 @@ class BacktestEngineV2:
         self.target_units = target_units
         self.orders = tuple(orders or ())
         self.order_commands = tuple(order_commands or ())
-        self._explicit_order_commands = order_commands is not None
+        self._explicit_order_commands = order_commands is not None or (
+            native_order_ambiguity_capture_limit is not None and orders is not None
+        )
         self.strategy = strategy
         self.event_engine_version = str(event_engine_version).lower().strip()
         self.execution_contract = execution_contract
@@ -253,7 +270,10 @@ class BacktestEngineV2:
 
     def _run_native_event(self) -> BacktestResultV2:
         if self.prepared_market is not None:
-            if self.strategy is not None or self.basket is not None or not (self.order_commands or self.orders):
+            if (self.strategy is not None or self.basket is not None
+                    or not (self.order_commands or self.orders
+                            or (self.native_order_ambiguity_capture_limit is not None
+                                and self._explicit_order_commands))):
                 raise NotImplementedError(
                     "PreparedMarketHandleV2 currently lowers explicit static order tapes only; "
                     "reactive/basket/signal lowering remains on its certified route"
@@ -291,6 +311,7 @@ class BacktestEngineV2:
                     native_backend=self.native_backend,
                     backend_policy=self.backend_policy,
                     native_static_abi=self.native_static_abi,
+                    native_order_ambiguity_capture_limit=self.native_order_ambiguity_capture_limit,
                     execution_contract=(
                         self.execution_contract
                         if self.execution_contract is not None
@@ -365,7 +386,7 @@ class BacktestEngineV2:
                 min_notional=self.min_notional,
             )
 
-        if self.order_commands or self.event_engine_version in {
+        if self.order_commands or self.native_order_ambiguity_capture_limit is not None or self.event_engine_version in {
             "v2",
             "event_v2",
             "lifecycle",
@@ -423,6 +444,7 @@ class BacktestEngineV2:
                 native_backend=self.native_backend,
                 backend_policy=self.backend_policy,
                 native_static_abi=self.native_static_abi,
+                native_order_ambiguity_capture_limit=self.native_order_ambiguity_capture_limit,
                 execution_contract=(
                     self.execution_contract
                     if self.execution_contract is not None

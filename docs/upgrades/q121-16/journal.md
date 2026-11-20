@@ -1,5 +1,27 @@
 # Q121-16 Journal
 
+## 2026-11-20 - Native Ambiguity Public Consumer And Window Source
+
+[Report](ORDER_AMBIGUITY_PUBLIC_SOURCE_REPORT.md)/
+[index](order_ambiguity_public_source_result.json): optional exact capture limit
+forwarded through current public/prepared/event WFO identities, same-owner typed
+builder/runner and declared callback windows. Detached primary snapshot, strict
+source/ID/window support, retention independence and full failure owner custody;
+unsupported routes fail before finance, defaults/economic identity unchanged.
+501current source nodes(458exact reused+43current) and focused format/architecturePASS;29engine/
+6execution/20FFI witnesses authoredNOT_RUN. Independent Rust review caught five
+source gaps, corrected before compilation; entry clearing/chronology custody/
+exact-int window ingress were strengthened. Preparation observer preflight
+extracted after architecture rejected1008lines, no threshold/exception inflation.
+Python review also found static reducer self-reference, now bound to actual
+session configuration and qualified dense/scalar off/on with window/metric
+regressions. Four pure fixture/entryFAILs, architectureFAIL, immutable reseal
+refusal and every source version/cost retained. Earlier458PASS versions are not added to
+current counts. Zero compile/native/account/JIT/optimizer/build/network/CIrelease.
+Final host/two-hash/exact scratch cleanup required byindex. Old c71artifact
+remains historical for changed Rust; current native/public/installed and all
+remainingP0--P3/R04/R05/R07/16.7/16.8stay mandatory.
+
 ## 2026-11-20 - Native Ambiguity Compiled Producer And Fresh-Seek Fix
 
 [Report](ORDER_AMBIGUITY_NATIVE_QUALIFICATION_REPORT.md)/

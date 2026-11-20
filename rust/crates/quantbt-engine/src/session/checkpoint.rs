@@ -57,7 +57,7 @@ pub struct SessionCheckpointV1 {
     state: MutableBarCheckpoint,
     // A full history copy belongs only to this explicit committed checkpoint.
     parent_outcomes: ParentOutcomeSnapshotV1,
-    order_ambiguity: Option<(usize, Vec<super::order_ambiguity::OrderAmbiguityRecordV1>)>,
+    order_ambiguity: Option<((usize, usize, usize), Vec<super::order_ambiguity::OrderAmbiguityRecordV1>)>,
     committed_bar: Option<usize>,
     caller: CallerStateV1,
 }
@@ -110,7 +110,7 @@ impl FullSession {
             order_ambiguity: self
                 .order_ambiguity
                 .as_ref()
-                .map(|archive| (archive.limit(), archive.checkpoint())),
+                .map(|archive| (archive.config(), archive.checkpoint())),
             committed_bar: status.committed_bar,
             caller,
         })
@@ -139,8 +139,8 @@ impl FullSession {
             && self.execution_model == checkpoint.execution
             && self.metric_contract == checkpoint.metric
             && self.output_mask == checkpoint.output_mask
-            && self.order_ambiguity.as_ref().map(|archive| archive.limit())
-                == checkpoint.order_ambiguity.as_ref().map(|(limit, _)| *limit)
+            && self.order_ambiguity.as_ref().map(|archive| archive.config())
+                == checkpoint.order_ambiguity.as_ref().map(|(config, _)| *config)
             && caller_schema == checkpoint.caller.schema();
         let compatible = compatible
             && self.chronology.as_ref().map(|state| state.identity())

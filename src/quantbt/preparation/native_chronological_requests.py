@@ -386,9 +386,18 @@ def prepare_chronological_command_request(
     output_profile: int = 0,
     detail_row_limit: int | None = None,
     reuse_request: bool = True,
+    native_order_ambiguity_capture_limit: int | None = None,
 ):
     """Prepare exact UTC commands, optionally bypassing only Python L4 reuse."""
 
+    from ..core.order_ambiguity import validate_native_order_ambiguity_limit
+
+    validate_native_order_ambiguity_limit(native_order_ambiguity_capture_limit)
+    if native_order_ambiguity_capture_limit is not None:
+        raise NotImplementedError(
+            "native order ambiguity capture is not bridged for general typed chronological requests; "
+            "use the public chronological command or callback route"
+        )
     from .native_execution import (
         NativePreparedRequest,
         NativePreparedTemplate,

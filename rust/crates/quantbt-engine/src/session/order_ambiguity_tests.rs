@@ -1022,7 +1022,7 @@ fn populated_typed_static_capture_preserves_all_retention_profiles() {
 
 #[test]
 fn invalid_matcher_code_cannot_consume_the_first_observation() {
-    let mut archive = OrderAmbiguityArchiveV1::new(1);
+    let mut archive = OrderAmbiguityArchiveV1::new(1, 0, 1);
     archive.register(0, 0, i64::MIN);
     let before = archive.records[0];
     for invalid in [-1, 3, i64::MAX] {
@@ -1075,4 +1075,314 @@ fn captured_fresh_seek_cannot_certify_unexecuted_prefix_after_later_steps() {
     run(&mut disabled, 3, &[], 0);
     assert_eq!(disabled.next_bar(), 4);
     assert_eq!(disabled.order_ambiguity_snapshot().unwrap(), None);
+}
+
+#[test]
+fn declared_window_configuration_and_guards_never_mutate_account_or_seek() {
+    let mut owner = engine(market(&[[100.0; 4]; 6]));
+    for (limit, start, end) in [(0, 2, 4), (65_537, 2, 4), (4, 2, 2), (4, 4, 2), (4, 2, 7)] {
+        assert!(
+            owner
+                .set_order_ambiguity_capture_window(limit, start, end)
+                .is_err()
+        );
+        assert!(owner.order_ambiguity.is_none());
+    }
+    owner.set_order_ambiguity_capture_window(4, 2, 4).unwrap();
+    let before = snapshot(&owner);
+    assert_eq!(
+        (
+            before.source_start_bar,
+            before.source_end_bar,
+            before.executed_end_bar
+        ),
+        (2, 4, 0)
+    );
+    assert_eq!(owner.next_bar(), 0);
+    assert_eq!(owner.equity, owner.initial_capital);
+    assert!(owner.positions.iter().all(|value| *value == 0.0));
+    assert_eq!(owner.next_order_sequence, 0);
+    assert!(
+        attempt(&mut owner, 0, &[place(1, ORDER_MARKET, 1.0, 0.0, 0.0)], 0)
+            .0
+            .is_err()
+    );
+    assert!(owner.begin_fresh_at(1).is_err());
+    assert!(owner.begin_fresh_at(3).is_err());
+    assert_eq!(snapshot(&owner), before);
+    owner.begin_fresh_at(2).unwrap();
+    assert!(owner.order_ambiguity_snapshot().is_err());
+    run(
+        &mut owner,
+        2,
+        &[place(i64::MIN, ORDER_STOP_LIMIT, 1.0, 104.0, 105.0)],
+        0,
+    );
+    let partial = snapshot(&owner);
+    assert_eq!(partial.executed_end_bar, 1);
+    assert!(!partial.complete);
+    assert_eq!(partial.records[0].sequence, 0);
+    run(&mut owner, 3, &[], 0);
+    let complete = snapshot(&owner);
+    assert_eq!(complete.executed_end_bar, 2);
+    assert!(complete.complete);
+    let money = (
+        owner.equity,
+        owner.positions.clone(),
+        owner.next_order_sequence,
+    );
+    assert!(
+        attempt(
+            &mut owner,
+            4,
+            &[place(2, ORDER_MARKET, 1.0, 0.0, 0.0)],
+            OUTPUT_ALL
+        )
+        .0
+        .is_err()
+    );
+    assert_eq!(snapshot(&owner), complete);
+    assert_eq!(
+        (
+            owner.equity,
+            owner.positions.clone(),
+            owner.next_order_sequence
+        ),
+        money
+    );
+    assert!(owner.clear_order_ambiguity_capture().is_err());
+    assert!(owner.set_order_ambiguity_capture_window(4, 2, 5).is_err());
+}
+
+#[test]
+fn declared_window_offsets_observations_and_default_financial_parity() {
+    let data = market(&[[100.0, 110.0, 90.0, 100.0]; 8]);
+    let mut owner = FullSession::new_window(
+        Arc::clone(&data),
+        2,
+        7,
+        vec![1.0],
+        vec![5.0],
+        vec![0.001],
+        10_000.0,
+        0.005,
+        0.0,
+        true,
+    )
+    .unwrap();
+    owner
+        .set_event_contract(CONTRACT_EVENT_LIFECYCLE_V3_NEXT_OPEN)
+        .unwrap();
+    let mut plain = FullSession::new_window(
+        data,
+        2,
+        7,
+        vec![1.0],
+        vec![5.0],
+        vec![0.001],
+        10_000.0,
+        0.005,
+        0.0,
+        true,
+    )
+    .unwrap();
+    plain
+        .set_event_contract(CONTRACT_EVENT_LIFECYCLE_V3_NEXT_OPEN)
+        .unwrap();
+    owner.set_order_ambiguity_capture_window(8, 1, 4).unwrap();
+    owner.begin_fresh_at(1).unwrap();
+    plain.begin_fresh_at(1).unwrap();
+    let commands = [place(i64::MAX, ORDER_STOP_LIMIT, 1.0, 104.0, 105.0)];
+    let actual = run(&mut owner, 1, &commands, OUTPUT_ALL);
+    let expected = run(&mut plain, 1, &commands, OUTPUT_ALL);
+    assert_outcome(&actual, &expected);
+    let partial = snapshot(&owner);
+    assert_eq!((partial.source_start_bar, partial.source_end_bar), (3, 6));
+    assert_eq!(partial.executed_end_bar, 1);
+    assert_eq!(partial.records[0].first_bar, Some(0));
+    assert_eq!(
+        partial.records[0].first_code,
+        FILL_AMBIGUITY_STOP_LIMIT_PATH_UNKNOWN
+    );
+    for bar in 2..4 {
+        assert_outcome(&run(&mut owner, bar, &[], 0), &run(&mut plain, bar, &[], 0));
+    }
+    let complete = snapshot(&owner);
+    assert!(complete.complete);
+    assert_eq!(complete.executed_end_bar, 3);
+    assert_eq!(complete.records[0].first_bar, Some(0));
+    assert!(plain.order_ambiguity.is_none());
+}
+
+#[test]
+fn declared_window_transactions_checkpoint_and_reset_preserve_only_declared_support() {
+    let data = market(&[[100.0, 110.0, 90.0, 100.0]; 6]);
+    let mut owner = engine(Arc::clone(&data));
+    owner.set_order_ambiguity_capture_window(4, 2, 5).unwrap();
+    owner.begin_fresh_at(2).unwrap();
+    run(&mut owner, 2, &[], 0);
+    let before = snapshot(&owner);
+    owner.begin_bar_transaction(3).unwrap();
+    let commands = [place(-2, ORDER_STOP_LIMIT, 1.0, 104.0, 105.0)];
+    run(&mut owner, 3, &commands, 0);
+    assert!(owner.order_ambiguity_snapshot().is_err());
+    owner.retry_bar_transaction().unwrap();
+    assert!(owner.order_ambiguity.as_ref().unwrap().records.is_empty());
+    run(&mut owner, 3, &commands, 0);
+    owner.abort_bar_transaction().unwrap();
+    assert_eq!(snapshot(&owner), before);
+    owner.begin_bar_transaction(3).unwrap();
+    run(&mut owner, 3, &commands, 0);
+    owner.commit_bar_transaction().unwrap();
+    let committed = snapshot(&owner);
+    assert_eq!(committed.records[0].first_bar, Some(1));
+    let caller = CallerStateV1::new("window-v1".to_owned(), vec![1]).unwrap();
+    let checkpoint = owner.checkpoint_session(caller.clone()).unwrap();
+    for (limit, start, end) in [(3, 2, 5), (4, 1, 5), (4, 2, 6), (4, 0, 6)] {
+        let mut target = engine(Arc::clone(&data));
+        target
+            .set_order_ambiguity_capture_window(limit, start, end)
+            .unwrap();
+        assert!(
+            target
+                .restore_session(&checkpoint, caller.schema())
+                .is_err()
+        );
+        assert_eq!(target.next_bar(), 0);
+    }
+    let mut target = engine(data);
+    target.set_order_ambiguity_capture_window(4, 2, 5).unwrap();
+    target
+        .restore_session(&checkpoint, caller.schema())
+        .unwrap();
+    assert_eq!(snapshot(&target), committed);
+    run(&mut target, 4, &[], 0);
+    assert!(snapshot(&target).complete);
+    assert_eq!(snapshot(&owner), committed);
+    owner.reset();
+    let reset = snapshot(&owner);
+    assert_eq!(
+        (
+            reset.limit,
+            reset.source_start_bar,
+            reset.source_end_bar,
+            reset.executed_end_bar
+        ),
+        (4, 2, 5, 0)
+    );
+    assert!(reset.records.is_empty() && !reset.complete);
+    assert!(owner.order_ambiguity.as_ref().unwrap().undo.is_empty());
+    owner.begin_fresh_at(2).unwrap();
+    run(&mut owner, 2, &commands, 0);
+    assert_eq!(snapshot(&owner).records[0].sequence, 0);
+    owner.reset();
+    owner.clear_order_ambiguity_capture().unwrap();
+    assert!(owner.order_ambiguity.is_none());
+    assert_eq!(owner.order_ambiguity_snapshot().unwrap(), None);
+    owner.begin_fresh_at(4).unwrap();
+}
+
+#[test]
+fn declared_window_old_row_undo_is_relative_and_scales_with_changes() {
+    let bars = [
+        [100.0; 4],
+        [100.0; 4],
+        [100.0, 102.0, 98.0, 100.0],
+        [100.0, 110.0, 90.0, 100.0],
+        [100.0; 4],
+        [100.0; 4],
+    ];
+    let mut owner = engine(market(&bars));
+    owner.set_order_ambiguity_capture_window(4, 2, 5).unwrap();
+    owner.begin_fresh_at(2).unwrap();
+    run(
+        &mut owner,
+        2,
+        &[place(1, ORDER_STOP_LIMIT, 1.0, 104.0, 105.0)],
+        0,
+    );
+    let before = snapshot(&owner);
+    assert!(before.records[0].evaluated);
+    assert_eq!(before.records[0].first_bar, None);
+    let pointer = owner.order_ambiguity.as_ref().unwrap().records.as_ptr();
+    owner.begin_bar_transaction(3).unwrap();
+    assert_eq!(
+        owner.order_ambiguity.as_ref().unwrap().records.as_ptr(),
+        pointer
+    );
+    assert_eq!(owner.order_ambiguity.as_ref().unwrap().undo.capacity(), 0);
+    for _ in 0..2 {
+        run(&mut owner, 3, &[], 0);
+        let archive = owner.order_ambiguity.as_ref().unwrap();
+        assert_eq!(archive.undo.len(), 1);
+        assert_eq!(archive.records[0].first_bar, Some(1));
+        owner.retry_bar_transaction().unwrap();
+        assert_eq!(
+            owner.order_ambiguity.as_ref().unwrap().records,
+            before.records
+        );
+    }
+    run(&mut owner, 3, &[], 0);
+    owner.abort_bar_transaction().unwrap();
+    assert_eq!(snapshot(&owner), before);
+    owner.begin_bar_transaction(3).unwrap();
+    run(&mut owner, 3, &[], 0);
+    owner.commit_bar_transaction().unwrap();
+    assert_eq!(snapshot(&owner).records[0].first_bar, Some(1));
+    assert!(owner.order_ambiguity.as_ref().unwrap().undo.is_empty());
+}
+
+#[test]
+fn pristine_clear_and_reconfigure_reject_hidden_creation_and_tentative_state() {
+    let mut owner = engine(market(&[[100.0; 4]; 4]));
+    owner.clear_order_ambiguity_capture().unwrap();
+    assert!(owner.order_ambiguity.is_none());
+    owner.set_order_ambiguity_capture_window(4, 1, 3).unwrap();
+    owner.begin_bar_transaction(0).unwrap();
+    assert!(owner.clear_order_ambiguity_capture().is_err());
+    assert!(owner.set_order_ambiguity_capture(8).is_err());
+    owner.abort_bar_transaction().unwrap();
+    owner.next_order_sequence = 1;
+    assert!(owner.clear_order_ambiguity_capture().is_err());
+    assert!(owner.set_order_ambiguity_capture_window(8, 1, 4).is_err());
+    owner.reset();
+    owner.set_order_ambiguity_capture(8).unwrap();
+    let full = snapshot(&owner);
+    assert_eq!(
+        (full.limit, full.source_start_bar, full.source_end_bar),
+        (8, 0, 4)
+    );
+    assert!(owner.begin_fresh_at(1).is_err());
+    owner.clear_order_ambiguity_capture().unwrap();
+    assert!(owner.order_ambiguity.is_none());
+    owner.begin_fresh_at(1).unwrap();
+}
+
+#[test]
+fn declared_chronological_start_rejects_zero_seek_before_any_observation_write() {
+    let mut owner = engine(market(&[[100.0, 110.0, 90.0, 100.0]; 4]));
+    owner
+        .set_chronological_ohlc(
+            ChronologicalOHLCV1::new(vec![0, 10, 20, 30], ModeledPathV1::OHLC),
+            vec![0.0],
+        )
+        .unwrap();
+    owner.set_order_ambiguity_capture_window(4, 2, 4).unwrap();
+    let before = snapshot(&owner);
+    let status = owner.runtime_status();
+    assert!(
+        owner
+            .begin_fresh_at(0)
+            .err()
+            .unwrap()
+            .contains("skipping source bars")
+    );
+    assert_eq!(owner.next_bar(), 0);
+    assert_eq!(owner.runtime_status(), status);
+    assert_eq!(snapshot(&owner), before);
+    assert_eq!(owner.equity, owner.initial_capital);
+    owner.begin_fresh_at(2).unwrap();
+    assert_eq!(owner.next_bar(), 2);
+    run(&mut owner, 2, &[], 0);
+    assert_eq!(snapshot(&owner).executed_end_bar, 1);
 }

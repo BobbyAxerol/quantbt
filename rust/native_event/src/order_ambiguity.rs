@@ -3,7 +3,7 @@
 use numpy::{PyArray2, ndarray::Array2};
 use pyo3::exceptions::{PyOverflowError, PyValueError};
 use pyo3::prelude::*;
-use pyo3::types::PyDict;
+use pyo3::types::{PyDict, PyInt};
 use quantbt_engine::session::order_ambiguity::{
     ORDER_AMBIGUITY_RECORD_LIMIT_V1, OrderAmbiguitySnapshotV1,
 };
@@ -11,6 +11,30 @@ use quantbt_engine::session::order_ambiguity::{
 use super::FullReactiveSessionCore;
 
 const INTEGER_WIDTH: usize = 6;
+
+pub(super) fn window_bar(value: &Bound<'_, PyAny>) -> PyResult<usize> {
+    if !value.is_exact_instance_of::<PyInt>() {
+        return Err(PyValueError::new_err(
+            "native order ambiguity window requires exact int coordinates",
+        ));
+    }
+    value.extract::<usize>()
+}
+
+pub(super) fn capture_limit(value: &Bound<'_, PyAny>) -> PyResult<usize> {
+    if !value.is_exact_instance_of::<PyInt>() {
+        return Err(PyValueError::new_err(
+            "native order ambiguity capture limit requires an exact int",
+        ));
+    }
+    let limit = value.extract::<usize>()?;
+    if !(1..=ORDER_AMBIGUITY_RECORD_LIMIT_V1).contains(&limit) {
+        return Err(PyValueError::new_err(
+            "native order ambiguity capture limit must be in 1..=65536",
+        ));
+    }
+    Ok(limit)
+}
 
 pub(super) fn snapshot(
     owner: &FullReactiveSessionCore,
@@ -29,7 +53,7 @@ fn narrow(value: usize, field: &str) -> PyResult<i64> {
         .map_err(|_| PyOverflowError::new_err(format!("native ambiguity {field} exceeds int64")))
 }
 
-fn emit(py: Python<'_>, snapshot: &OrderAmbiguitySnapshotV1) -> PyResult<Py<PyDict>> {
+pub(super) fn emit(py: Python<'_>, snapshot: &OrderAmbiguitySnapshotV1) -> PyResult<Py<PyDict>> {
     let rows = snapshot.records.len();
     if !(1..=ORDER_AMBIGUITY_RECORD_LIMIT_V1).contains(&snapshot.limit) || rows > snapshot.limit {
         return Err(PyValueError::new_err(
@@ -649,6 +673,387 @@ mod tests {
                 .call_method0("order_ambiguity_snapshot_v1")
                 .unwrap();
             assert!(payload.is_exact_instance_of::<PyDict>());
+        });
+    }
+
+    fn typed_request(
+        profile: crate::execution::NativeOutputProfileV1,
+    ) -> crate::NativeExecutionRequestCore {
+        use quantbt_domain::commands::CommandTapeV5;
+        use quantbt_domain::enums::{
+            ActivationPolicy, CommandAction, OrderType, Side, TimeInForce,
+        };
+        use quantbt_domain::ids::{ExternalOrderId, SymbolId};
+        let template = Arc::new(
+            crate::execution::NativeExecutionTemplateV1::from_session(&owner().inner).unwrap(),
+        );
+        let commands = [i64::MIN, i64::MAX]
+            .into_iter()
+            .enumerate()
+            .map(|(index, id)| quantbt_domain::OrderCommandV5 {
+                action: CommandAction::Place,
+                symbol: Some(SymbolId(0)),
+                side: Some(Side::Buy),
+                order_type: Some(OrderType::Market),
+                tif: Some(TimeInForce::Gtc),
+                reduce_only: false,
+                external_id: ExternalOrderId(id),
+                target_id: ExternalOrderId(-1),
+                parent_id: ExternalOrderId(-1),
+                group_id: -1,
+                oco_id: -1,
+                activation: Some(ActivationPolicy::Immediate),
+                command_index: index as u32,
+                qty: 1.0,
+                limit_price: 0.0,
+                stop_price: 0.0,
+                expire_bar: None,
+            })
+            .collect();
+        crate::NativeExecutionRequestCore {
+            inner: Arc::new(
+                crate::execution::NativeExecutionRequestV1::from_template(
+                    template,
+                    profile,
+                    crate::execution::WorkloadPayloadV1::CommandTape(
+                        CommandTapeV5::new(vec![0, 0, 2, 2], commands).unwrap(),
+                    ),
+                )
+                .unwrap(),
+            ),
+        }
+    }
+
+    #[test]
+    fn window_capability_and_setter_use_local_bounds_without_execution() {
+        Python::initialize();
+        Python::attach(|py| {
+            let capabilities = crate::capabilities(py).unwrap();
+            for capability in [
+                "native_event_order_ambiguity_history_v1",
+                "native_event_typed_order_ambiguity_v1",
+                "native_event_order_ambiguity_window_v1",
+            ] {
+                assert!(
+                    capabilities
+                        .get_item(capability)
+                        .unwrap()
+                        .unwrap()
+                        .extract::<bool>()
+                        .unwrap()
+                );
+            }
+            let owner = Py::new(py, owner()).unwrap();
+            for value in [false, true] {
+                assert!(
+                    owner
+                        .bind(py)
+                        .call_method1(
+                            "set_order_ambiguity_capture_window_v1",
+                            (4_usize, value, 3_usize)
+                        )
+                        .is_err()
+                );
+                assert!(
+                    owner
+                        .bind(py)
+                        .call_method1(
+                            "set_order_ambiguity_capture_window_v1",
+                            (4_usize, 1_usize, value)
+                        )
+                        .is_err()
+                );
+            }
+            assert!(
+                owner
+                    .bind(py)
+                    .call_method1(
+                        "set_order_ambiguity_capture_window_v1",
+                        (4_usize, 1.0_f64, 3_usize)
+                    )
+                    .is_err()
+            );
+            assert!(
+                owner
+                    .bind(py)
+                    .call_method1(
+                        "set_order_ambiguity_capture_window_v1",
+                        (4_usize, 1_usize, 3.0_f64)
+                    )
+                    .is_err()
+            );
+            assert!(
+                owner
+                    .bind(py)
+                    .call_method1(
+                        "set_order_ambiguity_capture_window_v1",
+                        (4_usize, -1_i64, 3_usize)
+                    )
+                    .is_err()
+            );
+            owner
+                .bind(py)
+                .call_method1(
+                    "set_order_ambiguity_capture_window_v1",
+                    (4_usize, 1_usize, 3_usize),
+                )
+                .unwrap();
+            assert_eq!(owner.borrow(py).inner.next_bar(), 0);
+            let before = owner
+                .borrow(py)
+                .order_ambiguity_snapshot_v1(py)
+                .unwrap()
+                .unwrap();
+            assert_eq!(integer(&header(py, &before), "source_start_bar"), 2);
+            assert_eq!(integer(&header(py, &before), "source_end_bar"), 4);
+            assert_eq!(integer(&header(py, &before), "executed_end_bar"), 0);
+            assert!(
+                owner
+                    .bind(py)
+                    .call_method1(
+                        "set_order_ambiguity_capture_window_v1",
+                        (4_usize, 1_usize, 4_usize)
+                    )
+                    .is_err()
+            );
+            owner
+                .bind(py)
+                .call_method1("begin_fresh_at", (1_usize,))
+                .unwrap();
+            assert!(owner.borrow(py).order_ambiguity_snapshot_v1(py).is_err());
+            let mut owner = owner.borrow_mut(py);
+            owner.inner.step(1, &[], &[], &[], 0).unwrap();
+            let partial = owner.order_ambiguity_snapshot_v1(py).unwrap().unwrap();
+            assert_eq!(integer(&header(py, &partial), "executed_end_bar"), 1);
+            assert!(
+                !header(py, &partial)
+                    .get_item("complete")
+                    .unwrap()
+                    .unwrap()
+                    .extract::<bool>()
+                    .unwrap()
+            );
+            owner.inner.step(2, &[], &[], &[], 0).unwrap();
+            let complete = owner.order_ambiguity_snapshot_v1(py).unwrap().unwrap();
+            assert_eq!(integer(&header(py, &complete), "executed_end_bar"), 2);
+            assert!(
+                header(py, &complete)
+                    .get_item("complete")
+                    .unwrap()
+                    .unwrap()
+                    .extract::<bool>()
+                    .unwrap()
+            );
+        });
+    }
+
+    #[test]
+    fn typed_builder_is_additive_immutable_exact_int_and_bounded() {
+        Python::initialize();
+        Python::attach(|py| {
+            let request = Py::new(
+                py,
+                typed_request(crate::execution::NativeOutputProfileV1::Score),
+            )
+            .unwrap();
+            let original = request.borrow(py).fingerprint();
+            assert!(
+                request
+                    .bind(py)
+                    .getattr("order_ambiguity_capture_limit")
+                    .unwrap()
+                    .is_none()
+            );
+            for value in [0_i64, -1, 65_537] {
+                assert!(
+                    request
+                        .bind(py)
+                        .call_method1("with_order_ambiguity_capture_v1", (value,))
+                        .is_err()
+                );
+            }
+            assert!(
+                request
+                    .bind(py)
+                    .call_method1("with_order_ambiguity_capture_v1", (true,))
+                    .is_err()
+            );
+            assert!(
+                request
+                    .bind(py)
+                    .call_method1("with_order_ambiguity_capture_v1", (4.0_f64,))
+                    .is_err()
+            );
+            let active = request
+                .bind(py)
+                .call_method1("with_order_ambiguity_capture_v1", (4_usize,))
+                .unwrap();
+            assert_eq!(
+                active
+                    .getattr("order_ambiguity_capture_limit")
+                    .unwrap()
+                    .extract::<usize>()
+                    .unwrap(),
+                4
+            );
+            assert_ne!(
+                active
+                    .getattr("fingerprint")
+                    .unwrap()
+                    .extract::<String>()
+                    .unwrap(),
+                original
+            );
+            assert_eq!(request.borrow(py).fingerprint(), original);
+            assert_eq!(request.borrow(py).order_ambiguity_capture_limit(), None);
+            let runner = active.call_method0("new_runner").unwrap();
+            assert!(
+                runner
+                    .getattr("order_ambiguity_snapshot_v1")
+                    .unwrap()
+                    .is_callable()
+            );
+            assert!(runner.call_method0("order_ambiguity_snapshot_v1").is_err());
+        });
+    }
+
+    #[test]
+    fn typed_runner_shared_emit_is_exact_owned_and_survives_reset_rebuild_close() {
+        Python::initialize();
+        Python::attach(|py| {
+            for profile in [
+                crate::execution::NativeOutputProfileV1::Score,
+                crate::execution::NativeOutputProfileV1::Compact,
+                crate::execution::NativeOutputProfileV1::Audit,
+            ] {
+                let plain = typed_request(profile);
+                let active = crate::NativeExecutionRequestCore {
+                    inner: Arc::new(
+                        plain
+                            .inner
+                            .as_ref()
+                            .clone()
+                            .with_order_ambiguity_capture(4)
+                            .unwrap(),
+                    ),
+                };
+                let mut first = active.new_runner().unwrap();
+                let mut independent = active.new_runner().unwrap();
+                first.execute_result(py).unwrap();
+                let native = first
+                    .runner
+                    .as_ref()
+                    .unwrap()
+                    .order_ambiguity_snapshot()
+                    .unwrap()
+                    .unwrap();
+                let expected = emit(py, &native).unwrap();
+                let retained = first.order_ambiguity_snapshot_v1(py).unwrap().unwrap();
+                assert_eq!(
+                    integers(py, &retained).as_array(),
+                    integers(py, &expected).as_array()
+                );
+                assert_eq!(integers(py, &retained).shape(), [2, 6]);
+                assert_eq!(integers(py, &retained).as_array()[[0, 2]], i64::MIN);
+                assert_eq!(integers(py, &retained).as_array()[[1, 2]], i64::MAX);
+                assert_eq!(integer(&header(py, &retained), "source_start_bar"), 1);
+                assert_eq!(integer(&header(py, &retained), "source_end_bar"), 4);
+                assert!(independent.order_ambiguity_snapshot_v1(py).is_err());
+                header(py, &retained).set_item("capture_limit", 99).unwrap();
+                retained
+                    .bind(py)
+                    .set_item("integers", "caller replacement")
+                    .unwrap();
+                let detached = first.order_ambiguity_snapshot_v1(py).unwrap().unwrap();
+                assert_eq!(integer(&header(py, &detached), "capture_limit"), 4);
+                first.reset("account_and_orders", 0).unwrap();
+                assert!(first.order_ambiguity_snapshot_v1(py).is_err());
+                first.execute_result(py).unwrap();
+                first.reset("full_rebuild", 0).unwrap();
+                assert!(first.order_ambiguity_snapshot_v1(py).is_err());
+                first.execute_result(py).unwrap();
+                let rebuilt = first.order_ambiguity_snapshot_v1(py).unwrap().unwrap();
+                assert_eq!(
+                    integers(py, &rebuilt).as_array(),
+                    integers(py, &detached).as_array()
+                );
+                independent.execute_result(py).unwrap();
+                first.close();
+                assert!(first.order_ambiguity_snapshot_v1(py).is_err());
+                drop(first);
+                assert_eq!(integers(py, &detached).shape(), [2, 6]);
+                assert_eq!(integer(&header(py, &detached), "capture_limit"), 4);
+                assert!(
+                    independent
+                        .order_ambiguity_snapshot_v1(py)
+                        .unwrap()
+                        .is_some()
+                );
+                let mut disabled = plain.new_runner().unwrap();
+                disabled.execute_result(py).unwrap();
+                assert!(disabled.order_ambiguity_snapshot_v1(py).unwrap().is_none());
+            }
+        });
+    }
+
+    #[test]
+    fn typed_runner_unavailable_and_failed_owner_never_return_certified_zero() {
+        Python::initialize();
+        Python::attach(|py| {
+            let plain = typed_request(crate::execution::NativeOutputProfileV1::Score);
+            let active = crate::NativeExecutionRequestCore {
+                inner: Arc::new(
+                    plain
+                        .inner
+                        .as_ref()
+                        .clone()
+                        .with_order_ambiguity_capture(1)
+                        .unwrap(),
+                ),
+            };
+            let mut runner = active.new_runner().unwrap();
+            assert!(runner.execute_result(py).is_err());
+            assert!(runner.order_ambiguity_snapshot_v1(py).is_err());
+            let owner = runner.runner.take().unwrap();
+            assert!(runner.order_ambiguity_snapshot_v1(py).is_err());
+            runner.runner = Some(owner);
+            runner.reset("full_rebuild", 0).unwrap();
+            assert!(runner.order_ambiguity_snapshot_v1(py).is_err());
+            runner.close();
+            assert!(runner.order_ambiguity_snapshot_v1(py).is_err());
+        });
+    }
+
+    #[test]
+    fn reused_work_capsule_preflight_invalidates_only_previous_snapshot() {
+        Python::initialize();
+        Python::attach(|py| {
+            let plain = typed_request(crate::execution::NativeOutputProfileV1::Score);
+            let active = crate::NativeExecutionRequestCore {
+                inner: Arc::new(
+                    plain
+                        .inner
+                        .as_ref()
+                        .clone()
+                        .with_order_ambiguity_capture(4)
+                        .unwrap(),
+                ),
+            };
+            let mut owner = active.new_runner().unwrap();
+            let work = crate::execution_work_capture::NativeActualWorkCaptureCore::new(1).unwrap();
+            crate::execution_runner_work::execute(&mut owner, py, Some(&work), |_| Ok(())).unwrap();
+            let previous = owner.order_ambiguity_snapshot_v1(py).unwrap().unwrap();
+            let generation = owner.runner.as_ref().unwrap().generation();
+            assert!(
+                crate::execution_runner_work::execute(&mut owner, py, Some(&work), |_| Ok(()))
+                    .is_err()
+            );
+            assert!(owner.order_ambiguity_snapshot_v1(py).is_err());
+            assert_eq!(owner.boundary_calls, 1);
+            assert_eq!(owner.runner.as_ref().unwrap().generation(), generation);
+            assert_eq!(integers(py, &previous).shape(), [2, 6]);
+            owner.execute_result(py).unwrap();
+            assert!(owner.order_ambiguity_snapshot_v1(py).unwrap().is_some());
         });
     }
 }

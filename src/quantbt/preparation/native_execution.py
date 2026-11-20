@@ -19,6 +19,7 @@ from typing import Any, Optional, Sequence
 import numpy as np
 
 from .cache import CachePolicy, PreparedObjectCache
+from .native_observers import require_prepared_ambiguity_capture
 from .native_target_requests import (
     prepare_direct_target_request,
     prepare_transient_direct_target_request,
@@ -408,9 +409,16 @@ class NativeExecutionPreparationCache:
         command_values: object,
         command_expiry: object,
         output_profile: int = 0,
+        native_order_ambiguity_capture_limit: int | None = None,
     ) -> NativePreparedRequest:
         """Prepare/reuse an L4 static command request with no mutable state."""
 
+        from ..core.order_ambiguity import (
+            native_order_ambiguity_request_metadata,
+            validate_native_order_ambiguity_limit,
+        )
+
+        validate_native_order_ambiguity_limit(native_order_ambiguity_capture_limit)
         ptr, ptr_copies, ptr_bytes = _normalise_array(
             command_ptr, dtype=np.dtype(np.int64), ndim=1, name="command_ptr"
         )
@@ -436,8 +444,15 @@ class NativeExecutionPreparationCache:
             values,
             expiry,
         )
+        if native_order_ambiguity_capture_limit is not None:
+            signature = _digest(
+                _REQUEST_SCHEMA, signature,
+                native_order_ambiguity_request_metadata(native_order_ambiguity_capture_limit),
+            )
         key = (_REQUEST_SCHEMA, signature)
         with self._lock:
+            if native_order_ambiguity_capture_limit is not None:
+                require_prepared_ambiguity_capture(self._native())
             cached = self._request_cache.get(key)
             if cached is not None:
                 return cached
@@ -450,6 +465,8 @@ class NativeExecutionPreparationCache:
                 expiry,
                 output_profile=int(output_profile),
             )
+            if native_order_ambiguity_capture_limit is not None:
+                core = core.with_order_ambiguity_capture_v1(native_order_ambiguity_capture_limit)
             request_bytes = int(ptr.nbytes + codes.nbytes + values.nbytes + expiry.nbytes)
             record = NativePreparedRequest(
                 core=core,
@@ -472,9 +489,15 @@ class NativeExecutionPreparationCache:
         signal: object,
         parameters: object | None = None,
         output_profile: int = 0,
+        native_order_ambiguity_capture_limit: int | None = None,
     ) -> NativePreparedRequest:
         """Prepare/reuse a native strategy-IR request over the same template."""
 
+        from ..core.order_ambiguity import validate_native_order_ambiguity_limit
+
+        validate_native_order_ambiguity_limit(native_order_ambiguity_capture_limit)
+        if native_order_ambiguity_capture_limit is not None:
+            raise NotImplementedError("native order ambiguity capture does not support strategy IR requests")
         signal_array, signal_copies, signal_bytes = _normalise_array(
             signal, dtype=np.dtype(np.float64), ndim=1, name="signal"
         )

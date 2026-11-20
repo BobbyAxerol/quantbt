@@ -314,6 +314,7 @@ class EndpointConfig:
     native_backend: Optional[str] = None
     backend_policy: Optional[str] = None
     native_static_abi: str = "0.5"
+    native_order_ambiguity_capture_limit: Optional[int] = None
     target_runtime: str = "numba"
     sizing: str = "signal_notional"
     account: AccountConfig = field(default_factory=lambda: AccountConfig(initial_capital=100_000.0))
@@ -364,6 +365,11 @@ class EndpointConfig:
     wfo_financial_provider: object = None
     walkforward_target_mode: str = "signal_notional"
     metadata: Dict = field(default_factory=dict)
+
+    def __post_init__(self) -> None:
+        from .core.order_ambiguity import validate_native_order_ambiguity_limit
+
+        validate_native_order_ambiguity_limit(self.native_order_ambiguity_capture_limit)
 
     @property
     def v2_fee_rate(self) -> float:
@@ -513,11 +519,19 @@ class PreparedNativeEventStrategyRunner:
     runs: int = 0
     scores: int = 0
 
+    def _execution_config(self) -> EndpointConfig:
+        config = self.endpoint.config
+        prepared_limit = self.profile_metadata.get("native_order_ambiguity_capture_limit")
+        if config.native_order_ambiguity_capture_limit != prepared_limit:
+            raise ValueError("prepared native-event ambiguity capture limit changed; prepare a new runner")
+        _validate_native_order_ambiguity_config(config)
+        return config
+
     def run(self, strategy, *, report_level: Optional[str] = None) -> BacktestResultV2:
         """Run the prepared strategy and return the public BacktestResultV2."""
         if strategy is None:
             raise ValueError("prepared native-event runner requires strategy=...")
-        config = self.endpoint.config
+        config = self._execution_config()
         level = report_level or config.report_level
         result = self.backend.run_strategy(
             datetime_index=self.idx,
@@ -577,9 +591,9 @@ class PreparedNativeEventStrategyRunner:
 
         if strategy is None:
             raise ValueError("prepared native-event window runner requires strategy=...")
+        config = self._execution_config()
         window = ReactiveWindowV1.resolve(len(self.idx), start_bar, end_bar)
         start, end = window.start, window.end
-        config = self.endpoint.config
         level = report_level or config.report_level
         result = self.backend.run_strategy(
             datetime_index=self.idx,
@@ -645,8 +659,8 @@ class PreparedNativeEventStrategyRunner:
         """
         if strategy is None:
             raise ValueError("prepared native-event score requires strategy=...")
+        config = self._execution_config()
         window = ReactiveWindowV1.resolve(len(self.idx), start_bar, end_bar)
-        config = self.endpoint.config
         score = self.backend.run_strategy_score(
             datetime_index=self.idx,
             strategy=strategy,
@@ -705,12 +719,14 @@ class PreparedNativeEventStrategyRunner:
 
         if strategy is None:
             raise ValueError("prepared reactive candidate batch requires strategy=...")
+        config = self._execution_config()
+        if config.native_order_ambiguity_capture_limit is not None:
+            raise NotImplementedError("native order ambiguity capture does not support numeric candidate batches")
         if int(candidate_count) <= 0:
             raise ValueError("prepared reactive candidate batch requires candidate_count > 0")
         adapter = PreparedStrategyAdapter.prepare(strategy)
         if adapter.requirements.context_mode != "numeric":
             raise NotImplementedError("reactive candidate batches require numeric StrategyContextRequirements")
-        config = self.endpoint.config
         symbols = list(self.symbols)
         constraints = build_quantity_constraints(
             symbols,
@@ -764,10 +780,12 @@ class PreparedNativeEventStrategyRunner:
 
         if strategy is None:
             raise ValueError("prepared reactive scalar score requires strategy=...")
+        config = self._execution_config()
+        if config.native_order_ambiguity_capture_limit is not None:
+            raise NotImplementedError("native order ambiguity capture does not support numeric scalar sessions")
         adapter = PreparedStrategyAdapter.prepare(strategy)
         if adapter.requirements.context_mode != "numeric":
             raise NotImplementedError("prepared reactive scalar sessions require numeric StrategyContextRequirements")
-        config = self.endpoint.config
         symbols = list(self.symbols)
         constraints = build_quantity_constraints(
             symbols,
@@ -843,6 +861,7 @@ class QuantBTEndpoint:
         >>> result = endpoint.backtest(data=df, signal_col="position")
         """
         self.config = config or _config_from_kwargs(**kwargs)
+        _validate_native_order_ambiguity_config(self.config)
         self.result: Optional[Union[BacktestResult, BacktestResultV2]] = None
         self.engine = None
 
@@ -1055,6 +1074,7 @@ class QuantBTEndpoint:
         is replayed many times with different strategy parameters.
         """
         config = self.config
+        _validate_native_order_ambiguity_config(config)
         if str(config.backend).lower().strip() not in {"native_event", "auto"}:
             raise ValueError("prepare_native_event_strategy requires backend='native_event' or auto")
         symbol_list = list(symbols or config.symbols or (closes.keys() if closes is not None else []))
@@ -1113,6 +1133,7 @@ class QuantBTEndpoint:
                 native_backend=config.native_backend,
                 backend_policy=config.backend_policy,
                 native_static_abi=config.native_static_abi,
+                native_order_ambiguity_capture_limit=config.native_order_ambiguity_capture_limit,
                 execution_contract=(
                     config.execution_contract
                     if config.execution_contract is not None
@@ -1160,6 +1181,8 @@ class QuantBTEndpoint:
             "bars": int(len(idx)),
             "data_signature": market.signature,
         }
+        if config.native_order_ambiguity_capture_limit is not None:
+            profile["native_order_ambiguity_capture_limit"] = config.native_order_ambiguity_capture_limit
         return PreparedNativeEventStrategyRunner(
             endpoint=self,
             idx=idx,
@@ -2505,6 +2528,12 @@ class QuantBTEndpoint:
             Optional symbol override for this run.
         """
         mode = self.config.mode.lower().strip()
+        _validate_native_order_ambiguity_config(self.config)
+        if self.config.native_order_ambiguity_capture_limit is not None:
+            if orders is not None and len(orders):
+                raise NotImplementedError("native order ambiguity capture requires OrderCommand inputs, not OrderIntent")
+            if any(value is not None for value in (signal, signal_col, positions, basket)):
+                raise NotImplementedError("native order ambiguity capture does not support signal or basket inputs")
         financial_backend = self.config.metadata.get("fill_replay_accounting_backend") == "native_currency_v1"
         financial_orders = (mode != "walk_forward" and
             self.config.metadata.get("event_accounting_backend") == "native_currency_v1")
@@ -3439,6 +3468,7 @@ class QuantBTEndpoint:
             native_backend=self.config.native_backend,
             backend_policy=self.config.backend_policy,
             native_static_abi=self.config.native_static_abi,
+            native_order_ambiguity_capture_limit=self.config.native_order_ambiguity_capture_limit,
             target_runtime=self.config.target_runtime,
             account=self.config.account,
             execution=self.config.execution,
@@ -3647,6 +3677,7 @@ class QuantBTEndpoint:
             native_backend=self.config.native_backend,
             backend_policy=self.config.backend_policy,
             native_static_abi=self.config.native_static_abi,
+            native_order_ambiguity_capture_limit=self.config.native_order_ambiguity_capture_limit,
             orders=orders,
             order_commands=order_commands,
             event_engine_version=event_version,
@@ -3696,6 +3727,7 @@ class QuantBTEndpoint:
             native_backend=self.config.native_backend,
             backend_policy=self.config.backend_policy,
             native_static_abi=self.config.native_static_abi,
+            native_order_ambiguity_capture_limit=self.config.native_order_ambiguity_capture_limit,
             strategy=strategy,
             event_engine_version="v2",
             execution_contract=self.config.execution_contract,
@@ -3761,6 +3793,7 @@ class QuantBTEndpoint:
                 native_backend=self.config.native_backend,
                 backend_policy=self.config.backend_policy,
                 native_static_abi=self.config.native_static_abi,
+                native_order_ambiguity_capture_limit=self.config.native_order_ambiguity_capture_limit,
                 order_commands=commands,
                 event_engine_version="v2",
                 execution_contract=self.config.execution_contract,
@@ -3850,6 +3883,7 @@ class QuantBTEndpoint:
             native_backend=self.config.native_backend,
             backend_policy=self.config.backend_policy,
             native_static_abi=self.config.native_static_abi,
+            native_order_ambiguity_capture_limit=self.config.native_order_ambiguity_capture_limit,
             basket=spec,
             signal=sig,
             closes=close_map,
@@ -3933,6 +3967,7 @@ class QuantBTEndpoint:
                     native_backend=self.config.native_backend,
                     backend_policy=self.config.backend_policy,
                     native_static_abi=self.config.native_static_abi,
+                    native_order_ambiguity_capture_limit=self.config.native_order_ambiguity_capture_limit,
                     runtime_budget=self.config.runtime_budget,
                     shadow_evidence_dir=self.config.shadow_evidence_dir,
                 )
@@ -4737,6 +4772,8 @@ def _endpoint_run_config_payload(config: EndpointConfig) -> Dict:
         payload["nautilus"] = _jsonable(
             asdict(config.nautilus_config) if is_dataclass(config.nautilus_config) else vars(config.nautilus_config)
         )
+    if config.native_order_ambiguity_capture_limit is not None:
+        payload["native_order_ambiguity_capture_limit"] = config.native_order_ambiguity_capture_limit
     return payload
 
 
@@ -4950,6 +4987,32 @@ def _pop_dataclass_kwargs(kwargs: Dict, dataclass_type) -> Dict:
         if key in kwargs:
             out[key] = kwargs.pop(key)
     return out
+
+
+def _validate_native_order_ambiguity_config(config: EndpointConfig) -> None:
+    limit = config.native_order_ambiguity_capture_limit
+    if limit is None:
+        return
+    from .core.order_ambiguity import validate_native_order_ambiguity_limit
+
+    validate_native_order_ambiguity_limit(limit)
+    if (config.metadata.get("event_accounting_backend") == "native_currency_v1"
+            or config.metadata.get("fill_replay_accounting_backend") == "native_currency_v1"
+            or config.wfo_financial_provider is not None):
+        raise NotImplementedError("native order ambiguity capture does not support native-currency accounting")
+    mode = str(config.mode).lower().strip()
+    if mode == "walk_forward":
+        execution = config.wfo_execution_config
+        if execution is None or execution.native_order_ambiguity_capture_limit != limit:
+            raise NotImplementedError("native order ambiguity capture requires a matching event WFO execution config")
+        _validate_native_order_ambiguity_config(execution)
+        return
+    if mode not in {"orders", "native_event_strategy"} or _resolve_backend(config) != "native_event":
+        raise NotImplementedError("native order ambiguity capture requires a native-event command or callback route")
+    if str(config.native_backend or "auto").lower().strip() not in {"auto", "rust"}:
+        raise NotImplementedError("native order ambiguity capture requires the resolved Rust backend")
+    if str(config.reactive_runtime).lower().strip() != "legacy_python_loop":
+        raise NotImplementedError("native order ambiguity capture does not support numeric co-runtime or IR")
 
 
 def _resolve_backend(config: EndpointConfig) -> str:

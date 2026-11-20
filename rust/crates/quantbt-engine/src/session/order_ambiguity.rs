@@ -1,6 +1,6 @@
 //! Opt-in history of accepted native creations, independent of arena lifetime.
 //! Submitted/skipped intents are not records; a created order remains a record
-//! even if the matcher later rejects it. All record bars are market-range local.
+//! even if the matcher later rejects it. Record bars are capture-window local.
 
 use super::FullSession;
 
@@ -28,23 +28,40 @@ pub struct OrderAmbiguitySnapshotV1 {
 
 pub(super) struct OrderAmbiguityArchiveV1 {
     limit: usize,
+    start: usize,
+    end: usize,
     records: Vec<OrderAmbiguityRecordV1>,
     transaction_start: Option<usize>,
     undo: Vec<(usize, OrderAmbiguityRecordV1)>,
 }
 
 impl OrderAmbiguityArchiveV1 {
-    fn new(limit: usize) -> Self {
+    fn new(limit: usize, start: usize, end: usize) -> Self {
         Self {
             limit,
+            start,
+            end,
             records: Vec::new(),
             transaction_start: None,
             undo: Vec::new(),
         }
     }
 
-    pub(super) fn limit(&self) -> usize {
-        self.limit
+    pub(super) fn config(&self) -> (usize, usize, usize) {
+        (self.limit, self.start, self.end)
+    }
+
+    pub(super) fn start(&self) -> usize {
+        self.start
+    }
+
+    pub(super) fn check_bar(&self, bar: usize) -> Result<(), String> {
+        if !(self.start..self.end).contains(&bar) {
+            return Err(
+                "native order ambiguity bar is outside the declared capture window".to_owned(),
+            );
+        }
+        Ok(())
     }
 
     pub(super) fn is_empty(&self) -> bool {
@@ -73,6 +90,8 @@ impl OrderAmbiguityArchiveV1 {
     }
 
     pub(super) fn observe(&mut self, sequence: u64, bar: usize, code: i64) -> Result<(), String> {
+        self.check_bar(bar)?;
+        let bar = bar - self.start;
         if !(0..=2).contains(&code) {
             return Err("native order ambiguity matcher code is outside 0..=2".to_owned());
         }
@@ -142,15 +161,48 @@ impl OrderAmbiguityArchiveV1 {
 impl FullSession {
     /// Opt in before any execution; reset retains this declared capture limit.
     pub fn set_order_ambiguity_capture(&mut self, limit: usize) -> Result<(), String> {
-        self.runtime
-            .ensure_ready()
-            .map_err(|error| error.to_string())?;
+        self.set_order_ambiguity_capture_window(limit, 0, self.n_bars())
+    }
+
+    /// Declare local support without stepping, seeking, or changing account state.
+    pub fn set_order_ambiguity_capture_window(
+        &mut self,
+        limit: usize,
+        start: usize,
+        end: usize,
+    ) -> Result<(), String> {
         if !(1..=ORDER_AMBIGUITY_RECORD_LIMIT_V1).contains(&limit) {
             return Err("native order ambiguity capture limit must be in 1..=65536".to_owned());
         }
+        if start >= end || end > self.n_bars() {
+            return Err(
+                "native order ambiguity capture window must satisfy start < end <= n_bars"
+                    .to_owned(),
+            );
+        }
+        self.ensure_order_ambiguity_pristine()?;
+        self.order_ambiguity = Some(Box::new(OrderAmbiguityArchiveV1::new(limit, start, end)));
+        Ok(())
+    }
+
+    /// Independent typed reuse must reset first, including when disabling capture.
+    pub fn clear_order_ambiguity_capture(&mut self) -> Result<(), String> {
+        if self.order_ambiguity.is_none() {
+            return Ok(());
+        }
+        self.ensure_order_ambiguity_pristine()?;
+        self.order_ambiguity = None;
+        Ok(())
+    }
+
+    fn ensure_order_ambiguity_pristine(&mut self) -> Result<(), String> {
+        self.runtime
+            .ensure_ready()
+            .map_err(|error| error.to_string())?;
         let status = self.runtime_status();
         if status.committed_bar.is_some()
             || status.uncertain_bar.is_some()
+            || status.tentative_bar.is_some()
             || self.last_bar.is_some()
             || self.bar_transaction.is_some()
             || self.terminal_capture.is_some()
@@ -174,7 +226,6 @@ impl FullSession {
                 "native order ambiguity capture requires a ready pristine owner".to_owned(),
             );
         }
-        self.order_ambiguity = Some(Box::new(OrderAmbiguityArchiveV1::new(limit)));
         Ok(())
     }
 
@@ -194,13 +245,15 @@ impl FullSession {
             );
         }
         Ok(self.order_ambiguity.as_ref().map(|archive| {
-            let (source_start_bar, source_end_bar) = self.market_range();
+            let (offset, _) = self.market_range();
             OrderAmbiguitySnapshotV1 {
                 limit: archive.limit,
-                source_start_bar,
-                source_end_bar,
-                executed_end_bar: status.committed_bar.map_or(0, |bar| bar + 1),
-                complete: status.committed_bar == Some(self.n_bars() - 1),
+                source_start_bar: offset + archive.start,
+                source_end_bar: offset + archive.end,
+                executed_end_bar: status
+                    .committed_bar
+                    .map_or(0, |bar| (bar + 1).saturating_sub(archive.start)),
+                complete: status.committed_bar == Some(archive.end - 1),
                 records: archive.checkpoint(),
             }
         }))
