@@ -1,5 +1,22 @@
 # Q121-16 Journal
 
+## 2026-11-20 - Native Ambiguity Compiled Producer And Fresh-Seek Fix
+
+[Report](ORDER_AMBIGUITY_NATIVE_QUALIFICATION_REPORT.md)/
+[index](order_ambiguity_native_result.json): current745engine/236FFI full units,
+23+15new witnesses,19current pure harness nodes/architecture and corrected
+default0.4.4wheelc71bd8ae/RECORD/origin/version/additive same-owner surface PASS.
+323exact unchanged Python source nodes reused, not rerun. Read-only review
+found capture+fresh-seek2+steps2/3 could falsely certify all4source bars. Actual
+red Rust diagnostic retained; nonzero seek now rejects before mutation only
+with capture enabled. Old744/236and initial unstaged wheel0ec01f94remain
+historical. Two immutable-write harness recoveries and one blocked prechild
+build launch retained; no unit replay for cold-verifier output-path recovery.
+Two total artifact producers, no overwritten wheel/receipt or Python financial
+account/optimizer/JIT/network/CIrelease. All costs within original grant; final
+host/two-hash/exact inactive scratch cleanup required byindex. Remaining public
+history/factory/installed/P0--P3/R04/R05/R07/16.7/16.8 remain mandatory.
+
 ## 2026-11-20 - Native Ambiguity Archive Source And Transport
 
 [Report](ORDER_AMBIGUITY_NATIVE_SOURCE_REPORT.md)/

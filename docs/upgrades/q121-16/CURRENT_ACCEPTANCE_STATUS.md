@@ -21,6 +21,19 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Native ambiguity compiled producer, 20 November 2026 UTC:**
+[Report](ORDER_AMBIGUITY_NATIVE_QUALIFICATION_REPORT.md)/
+[index](order_ambiguity_native_result.json). Current745engine/236FFI full units
+PASS, all23+15new witnesses,19current harness nodes/architecture and exact
+default0.4.4wheelc71bd8ae/RECORD/origin/handshake/class surface PASS.323unchanged
+Python nodes reused separately. Reviewer found real fresh-seek false-completion;
+actual red diagnostic kept, capture-enabled nonzero seek now rejects before
+mutation; disabled/default behavior preserved. Old744/236and first unstaged
+wheel remain historical. Two harness immutable-write failures/blocked launch
+and all costs retained, no Python account/optimizer/JIT/network/CIrelease.
+Final host/two-hash/exact cleanup required byindex. Public factory/history/
+retention/installed and remainingP0--P3/16.7/16.8 stay required, not fullPASS.
+
 **Native ambiguity archive source, 20 November 2026 UTC:**
 [Report](ORDER_AMBIGUITY_NATIVE_SOURCE_REPORT.md)/
 [index](order_ambiguity_native_source_result.json). Existing FullSession now

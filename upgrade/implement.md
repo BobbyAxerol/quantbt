@@ -51997,6 +51997,37 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Native ambiguity compiled result / 2026-11-20 UTC:**
+[Report](../docs/upgrades/q121-16/ORDER_AMBIGUITY_NATIVE_QUALIFICATION_REPORT.md)/
+[index](../docs/upgrades/q121-16/order_ambiguity_native_result.json).
+745current engine/236FFI full units,23+15new witnesses,19current harness nodes/
+architecture and corrected exact0.4.4wheelc71bd8ae/RECORD/origin/handshake/same
+owner methods PASS.323unchanged Python source nodes reused. Actual red native
+diagnostic reproduces reviewer-found fresh-seek false-completion, now rejected
+before mutation only with capture enabled. Old744/236/unstaged0ec01f94wheel,
+two immutable-write harness failures/blocked launch and all costs retained.
+Two total artifact producers, no Python account/study/optimizer/JIT/CIrelease.
+Final host/two-hash/exact cleanup required byindex; public history/factories/
+installed/remainingP0--P3/16.7/16.8 stay mandatory, no default promotion.
+
+**Native ambiguity compiled admission / 2026-11-20 UTC:**
+[Fresh-seek successor](../docs/upgrades/q121-16/ORDER_AMBIGUITY_NATIVE_SEEK_SUCCESSOR.md)
+records a real complete-support gap from independent review. Preserve the
+first744engine/236FFI proof and unstaged initial wheel; add one red Rust witness,
+guard capture-enabled nonzero fresh seek before mutation, qualify current
+23+15witnesses/full libraries and one new separately sealed wheel. All costs
+stay inside1,800seconds/14:30UTC, no Python account/study retry or cap increase.
+[Prospective admission](../docs/upgrades/q121-16/ORDER_AMBIGUITY_NATIVE_QUALIFICATION_ADMISSION.md),
+baselinea86a114. Reuse exact323Python source proofs; new harness/source guards
+before offline full engine/FFI libraries requiring22+15new witnesses. One default
+native0.4.4wheel only after all testsPASS; output seal/RECORD/origin/version/
+existing-owner capability surface, no Python financial accounts or public
+factory promotion.1,800commandseconds including180custody,900compiler/build,
+oneworker/nativeRSS2GiB/source512MiB,scratch3GiB/retained128MiB,reserve5GiBplus
+wholeforecast,hardstop14:30UTC. Failure stops pending documented successor,
+allFAILs/costs/usedbinaries/source preserved, host two-hash/exact scratch cleanup.
+Native-public/installed/wholeP0--P3/16.7/16.8 remain mandatory; noCI/release.
+
 **Native ambiguity archive source result / 2026-11-20 UTC:**
 [Report](../docs/upgrades/q121-16/ORDER_AMBIGUITY_NATIVE_SOURCE_REPORT.md)/
 [index](../docs/upgrades/q121-16/order_ambiguity_native_source_result.json).

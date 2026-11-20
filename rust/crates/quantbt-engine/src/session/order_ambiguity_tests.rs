@@ -674,10 +674,9 @@ fn snapshots_are_detached_read_only_and_reject_uncommitted_or_failed_owners() {
     owner.mark_output_incomplete("required sink failed".to_owned());
     assert!(owner.order_ambiguity_snapshot().is_err());
     owner.reset();
-    owner.begin_fresh_at(2).unwrap();
-    assert!(owner.order_ambiguity_snapshot().is_err());
-    let caller = CallerStateV1::new("ambiguity-test-v1".to_owned(), vec![]).unwrap();
-    assert!(owner.checkpoint_session(caller).is_err());
+    assert!(owner.begin_fresh_at(2).is_err());
+    assert_eq!(snapshot(&owner).executed_end_bar, 0);
+    assert_eq!(owner.next_bar(), 0);
 }
 
 #[test]
@@ -1038,4 +1037,42 @@ fn invalid_matcher_code_cannot_consume_the_first_observation() {
         archive.records[0].first_code,
         FILL_AMBIGUITY_STOP_LIMIT_PATH_UNKNOWN
     );
+}
+
+#[test]
+fn captured_fresh_seek_cannot_certify_unexecuted_prefix_after_later_steps() {
+    let mut owner = captured(&[[100.0; 4]; 4], 2);
+    let before = snapshot(&owner);
+    match owner.begin_fresh_at(2) {
+        Ok(()) => {
+            run(&mut owner, 2, &[], 0);
+            run(&mut owner, 3, &[], 0);
+            let escaped = snapshot(&owner);
+            assert!(
+                !escaped.complete,
+                "unexecuted source prefix falsely certified: {escaped:?}"
+            );
+            panic!("capture-enabled nonzero fresh seek must reject before mutation");
+        }
+        Err(error) => assert_eq!(
+            error,
+            "native order ambiguity capture forbids skipping source bars"
+        ),
+    }
+    assert_eq!(snapshot(&owner), before);
+    assert_eq!(owner.next_bar(), 0);
+    owner.begin_fresh_at(0).unwrap();
+    for bar in 0..4 {
+        run(&mut owner, bar, &[], 0);
+    }
+    assert!(snapshot(&owner).complete);
+    owner.reset();
+    assert!(owner.begin_fresh_at(2).is_err());
+    assert_eq!(owner.next_bar(), 0);
+    let mut disabled = engine(market(&[[100.0; 4]; 4]));
+    disabled.begin_fresh_at(2).unwrap();
+    run(&mut disabled, 2, &[], 0);
+    run(&mut disabled, 3, &[], 0);
+    assert_eq!(disabled.next_bar(), 4);
+    assert_eq!(disabled.order_ambiguity_snapshot().unwrap(), None);
 }

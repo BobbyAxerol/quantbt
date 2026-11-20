@@ -4,6 +4,28 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "order_ambiguity_native_qualification": {
+      "as_of": "2026-11-20",
+      "report": "docs/upgrades/q121-16/ORDER_AMBIGUITY_NATIVE_QUALIFICATION_REPORT.md",
+      "index": "docs/upgrades/q121-16/order_ambiguity_native_result.json",
+      "status": "CURRENT_ENGINE_FFI_AND_EXACT_WHEEL_PASS_PUBLIC_FACTORIES_OPEN",
+      "current_engine_units": 745,
+      "current_ffi_units": 236,
+      "new_engine_witnesses": 23,
+      "new_ffi_witnesses": 15,
+      "current_harness_nodes": 19,
+      "unchanged_python_source_nodes_reused": 323,
+      "native_wheel_sha256": "c71bd8ae19b5f1844964213d3dbef8a816246fc2e4c3f5e66dd0ca9331494f42",
+      "artifact_producers_including_superseded": 2,
+      "fresh_seek_false_completion_reproduced_and_fixed": true,
+      "python_financial_accounts": 0,
+      "optimizer_proposals": 0,
+      "public_factories_enabled": false,
+      "final_installed_pair_qualified": false,
+      "whole_phase_complete": false,
+      "performance_claim": false,
+      "ci_release": false
+    },
     "order_ambiguity_native_source": {
       "as_of": "2026-11-20",
       "report": "docs/upgrades/q121-16/ORDER_AMBIGUITY_NATIVE_SOURCE_REPORT.md",

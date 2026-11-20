@@ -62,6 +62,10 @@ The [native archive source increment](../upgrades/q121-16/ORDER_AMBIGUITY_NATIVE
 defines accepted-native-creation sequence and committed-history transport;
 its Rust witnesses have not yet run. It does not enable public factories or
 certify native financial behavior merely because pure schema tests pass.
+The [subsequent compiled producer qualification](../upgrades/q121-16/ORDER_AMBIGUITY_NATIVE_QUALIFICATION_REPORT.md)
+executes current engine/FFI witnesses and checks an exact native wheel. It also
+fixes capture-enabled fresh seek falsely claiming an unexecuted prefix as full
+support. Public factory/installed history integration remains a separate gate.
 
 ## Explicit Chronological V4 Candidate
 

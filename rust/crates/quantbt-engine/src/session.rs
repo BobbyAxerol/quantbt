@@ -1288,6 +1288,9 @@ impl FullSession {
         if bar >= self.n_bars() {
             return Err("fresh session start is outside the full prepared market tape".to_owned());
         }
+        if bar > 0 && self.order_ambiguity.is_some() {
+            return Err("native order ambiguity capture forbids skipping source bars".to_owned());
+        }
         if self.last_bar.is_some()
             || self.liquidated
             || self.orders_len() != 0
