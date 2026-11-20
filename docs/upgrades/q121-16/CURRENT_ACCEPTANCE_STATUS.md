@@ -21,6 +21,20 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Six direct immutable lifetimes, 20 November 2026 UTC:**
+[Report](DIRECT_TARGET_LIFETIME_REPORT.md)/[index](direct_target_lifetime_result.json).
+RC01 units/notional/weight/fraction/transition/static-DCA pairs PASS: two original
+pairs reused, four successor pairs added. Thirteen total accounts include one
+original single weights account cold-recovered after an incorrect oracle;
+that incomplete owner lifetime is not promoted or resumed. All inputs unchanged,
+only independent lot arithmetic corrected; successor clocks explicitly shifted.
+26 commands/fills, 104 opening-inclusive steps, full money/output/frozen-prefix/
+cache-clear/weak-release and 227 current pure checks PASS. Original FAILs/costs
+retained; no production change, build, optimizer or completed-study rerun.
+FDs 5, one thread, no children; bounded lifetime, not RC12 plateau/Arc proof.
+Final host custody/cleanup required by index. Other R04/R05/R07/16.7/16.8,
+installed/CI/release remain open.
+
 **Financial reuse reader, 20 November 2026 UTC:**
 [Report](FINANCIAL_REUSE_VALIDATION_REPORT.md)/[index](financial_reuse_validation_result.json).
 Ten original typed false-coverage cases retained; five now reject, five remain

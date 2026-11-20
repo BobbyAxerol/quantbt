@@ -51997,6 +51997,23 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**RC01 direct immutable lifetime result / 2026-11-20 UTC:**
+[Admission](../docs/upgrades/q121-16/DIRECT_TARGET_LIFETIME_ADMISSION.md),
+[report](../docs/upgrades/q121-16/DIRECT_TARGET_LIFETIME_REPORT.md),
+[index](../docs/upgrades/q121-16/direct_target_lifetime_result.json).
+Six public direct routes complete their two-call/cache-clear/output-retention/
+backend-release contract. Original units/notional pairs reused; four successor
+pairs added. Thirteen actual accounts total includes original single weights A
+cold-recovered after my incorrect independent lot arithmetic; no engine/input
+change or fake owner resume. Original FAILs and all costs retained. 227 current
+pure nodes/architecture/exact wheel/13-account cold readback PASS, 26 actual
+commands/fills and 104 opening-inclusive native steps. Full money/native/public
+outputs, distinct buffers, frozen source/work, empty caches and cleared backend
+weakrefs retained. FDs5/thread1/no children; not RC12 plateau/Arc reclamation.
+No production source, Rust build, optimizer, completed-study rerun or default
+promotion. Final host hashes/exact cleanup required by index. Other R04/R05/R07,
+16.7/16.8/final installed/CI/release remain open.
+
 **Financial reuse source correction / 2026-11-20 UTC:**
 [Admission](../docs/upgrades/q121-16/FINANCIAL_REUSE_VALIDATION_ADMISSION.md),
 [report](../docs/upgrades/q121-16/FINANCIAL_REUSE_VALIDATION_REPORT.md) and

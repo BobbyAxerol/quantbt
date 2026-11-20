@@ -1,5 +1,24 @@
 # Q121-16 Journal
 
+## 2026-11-20 - Six Direct Immutable Output Lifetimes
+
+[Report](DIRECT_TARGET_LIFETIME_REPORT.md)/[index](direct_target_lifetime_result.json).
+RC01 six routes now have two independent requests, retained original output/work,
+cache clear and backend release. Units/notional pairs retained; weights original
+single account cold-audited after my wrong lot oracle, new pair separately
+admitted; remaining three routes first executed. Thirteen total accounts,
+26 commands/fills, 104 opening-inclusive steps. No input, production/Rust,
+accounting/default change, optimizer or completed-study rerun.
+
+227 current pure tests, architecture, exact existing wheel, full 13-account cold
+readback PASS. Both original FAILs and all costs retained. Source/custody tests
+cover output overflow, owner errors, actual-work pilot admission and inert codec
+readback; no executable pickle used by cold audit. FD5/thread1/no children,
+cache entries/resident bytes0 and backend weakrefs cleared. Escaped outputs
+remain intentionally live; no sustained plateau/Arc claim. Final host hashes/
+exact scratch cleanup required by index. Other R04/R05/R07/16.7/16.8 remain
+open, no CI/release/default promotion.
+
 ## 2026-11-20 - Financial Reuse Reader Validation
 
 [Report](FINANCIAL_REUSE_VALIDATION_REPORT.md)/[index](financial_reuse_validation_result.json).

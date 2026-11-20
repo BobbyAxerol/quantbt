@@ -4,6 +4,27 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "direct_target_lifetimes": {
+      "as_of": "2026-11-20",
+      "report": "docs/upgrades/q121-16/DIRECT_TARGET_LIFETIME_REPORT.md",
+      "index": "docs/upgrades/q121-16/direct_target_lifetime_result.json",
+      "status": "RC01_SIX_IMMUTABLE_PUBLIC_LIFETIMES_PASS_NOT_SUSTAINED_SOAK",
+      "complete_lifetimes": 6,
+      "actual_native_accounts": 13,
+      "reused_original_complete_pairs": 2,
+      "successor_accounts": 8,
+      "extra_original_weight_account_cold_recovered": 1,
+      "current_pure_tests": 227,
+      "native_metric_steps": 104,
+      "submitted_commands": 26,
+      "committed_nonzero_fills": 26,
+      "production_source_changed": false,
+      "optimizer_proposals": 0,
+      "builds": 0,
+      "sustained_soak_qualified": false,
+      "whole_phase_complete": false,
+      "ci_release": false
+    },
     "financial_reuse_validation": {
       "as_of": "2026-11-20",
       "report": "docs/upgrades/q121-16/FINANCIAL_REUSE_VALIDATION_REPORT.md",
@@ -3753,8 +3774,9 @@
       "id": "R07",
       "owner": "Q121-16.7",
       "kind": "SUSTAINED_RESET_CANCEL_SOAK_COVERAGE",
-      "status": "VISUAL_AND_SCOPED_STATIC_NUMERIC_OWNER_PROOFS_REMAINING_LIFETIMES_OPEN",
+      "status": "VISUAL_AND_SCOPED_DIRECT_STATIC_NUMERIC_OWNER_PROOFS_REMAINING_LIFETIMES_OPEN",
       "current_scoped_proof_refs": [
+        "docs/upgrades/q121-16/direct_target_lifetime_result.json",
         "docs/upgrades/q121-16/static_public_owner_result.json",
         "docs/upgrades/q121-16/numeric_public_lifetime_result.json",
         "docs/upgrades/q121-16/static_request_ownership_result.json"
