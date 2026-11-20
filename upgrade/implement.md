@@ -55055,6 +55055,32 @@ Current bound-public portfolio, externalmeasurement/wholework, remaining
 R04/R05/R07/16.7/16.8/finalinstalled/CIrelease remain OPEN. R07inventory reuses
 existing named scope and does not require universal144-cycle repetitions.
 
+**Bound actual portfolio caller registration /2026-11-20UTC:**
+[Finite admission](../docs/upgrades/q121-16/PORTFOLIO_BOUND_PUBLIC_ADMISSION.md)
+locks eight ordinary SDK callers/seven original Numba kernel invocations,
+same-instance preflight/report-fault recovery and explicit generation bindings.
+Two-symbol fixed/equity/legacy accounting, full/scalar tuple parity and frozen
+owner history are checked independently. No optimizer, old control rerun,
+production formula/default change, Rust build or financial speed claim.
+Hard09:15UTC/1,800s commands/RSS2GiB/scratch256MiB/retained64MiB,
+disk5GiB+336MiB whole forecast; exact host cleanup and protected hashes required.
+Actual runtime remains NOT_RUN until pure/architecture/startup gates pass.
+This is not a full WFO or persistent-soak certificate;16.7/16.8 remain OPEN.
+
+**Bound actual portfolio caller result /2026-11-20UTC:**
+[Report](../docs/upgrades/q121-16/PORTFOLIO_BOUND_PUBLIC_REPORT.md) and
+[index](../docs/upgrades/q121-16/portfolio_bound_public_result.json): eight
+successor SDK callers/seven original Numba accounts/six public returns/two
+expected errors PASS. Original source-only generation-ID harness FAIL kept,
+nine cumulative attempts/zero financial reruns. Explicit real generation/task
+binding maps49opening-exclusive steps/32submitted/32committed legs. Independent
+whole accounting/sidecars, full/scalar tuple parity, same-instance error recovery
+and frozen owner/pickle history PASS.36distinct current harness tests,
+architecture/startup/cold PASS; finalhost/twohash/cleanup required byindex.
+No formula/default/accounting change, optimizer, Rust build, CI/release or
+speedup claim. Finite bound-public portfolio gap closed, not historical source
+plans/wholeWFO/externalmetrics/R07soak/remaining16.7/16.8/installed qualification.
+
 **Reactive scoring-unit mapping result /2026-11-20UTC:**
 [358distinct current source nodes](../docs/upgrades/q121-16/REACTIVE_SCORING_MAP_REPORT.md),
 architecture/sixloaderguards and full cold reuse of eight original actual

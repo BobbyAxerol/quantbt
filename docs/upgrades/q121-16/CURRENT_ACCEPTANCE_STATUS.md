@@ -21,6 +21,18 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Actual bound portfolio callers,20November2026UTC:**
+[Report](PORTFOLIO_BOUND_PUBLIC_REPORT.md)/[index](portfolio_bound_public_result.json).
+Eight successor SDK callers/seven original Numba accounts/six public returns/
+two expected errors PASS; one earlier source-only harness FAIL kept, cumulative
+nine attempts. Explicit original generation/task binding maps49calendar steps,
+32submitted/32committed legs, not closed trades. Whole accounting/sidecars,
+full/scalar tuple parity, same-instance recovery and frozen snapshot history
+PASS;36distinct current harness nodes/architecture/cold PASS. No optimizer,
+old-account rerun, Rust build or formula/default change. Final host/hash/cleanup
+required byindex. Bounded portfolio caller gap closed; wholeWFO/externalmetrics,
+R07soak, otherR04/R05/16.7/16.8/finalinstalled/CIrelease remainOPEN.
+
 **Portfolio ledger/shared-source validation,20November2026UTC:**
 [Report](NUMBA_PORTFOLIO_LEDGER_REPORT.md)/[index](numba_portfolio_ledger_result.json).
 261distinct current source nodes/eightharnessguards/architecture PASS. Shared
