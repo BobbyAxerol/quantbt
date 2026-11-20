@@ -21,6 +21,18 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Terminal scalar calendar current native,20November2026UTC:**
+[report](TERMINAL_SCORE_CALENDAR_NATIVE_REPORT.md),
+[index](terminal_score_calendar_native_result.json). Full current72domain/
+708engine/220FFI library rosters PASS; 820unchanged Python source cases reused
+by exact hashes, not rerun. Five harness/five publication controls and
+architecture PASS. One defaultrelease c02dc97bwheel/RECORD/origin/API0.4/ABI0.5/
+calendar surface qualified; zero Python financial accounts/optimizer/fit or
+native-lane retries. Actual runtime parity, process/WFO/sixcounter/R04/remaining
+16.7/16.8/P0--P3/finalinstalled/CIrelease remain OPEN. Raw bankrupt scores are
+not eligibility certificates. Exact binaries/two host hash passes/inactive
+compiler/staging cleanup required by index; historical source FAIL preserved.
+
 **Terminal scalar calendar correction,20November2026UTC:**
 [report](TERMINAL_SCORE_CALENDAR_SOURCE_REPORT.md),
 [index](terminal_score_calendar_source_result.json). 820source/cold Python tests,

@@ -51997,6 +51997,33 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Terminal scalar calendar native result /2026-11-20UTC:**
+[report](../docs/upgrades/q121-16/TERMINAL_SCORE_CALENDAR_NATIVE_REPORT.md),
+[index](../docs/upgrades/q121-16/terminal_score_calendar_native_result.json).
+Fullcurrent72domain/708engine/220FFI library rosters PASS, including11terminal
+engine fixtures;820Python source cases exact-hash reused,not rerun. Fiveharness/
+fivepublication/architecture PASS. One defaultrelease c02dc97bwheel/RECORD/
+origin/API0.4/ABI0.5/calendar surface PASS;212.865sbuild/1,194,168,320BsampledRSS,
+not a benchmark.0Pythonfinancialaccounts/optimizer/fit/retry/newlaneFAIL;oldsource
+publicationFAIL kept. Linked native helper qualified, actual runtime/account/
+metric parity still pending;raw bankrupt scores are not eligibility certificates.
+Exact binaries/preimages/two host hash passes/inactive compiler/staging cleanup/
+localcommit required by index. Process/WFO/wholeleaf/sixcounter/R04/remaining
+16.7/16.8/P0--P3/finalinstalled/CIrelease OPEN;no default or method change.
+
+**Terminal scalar calendar native admission /2026-11-20UTC:**
+[contract](../docs/upgrades/q121-16/TERMINAL_SCORE_CALENDAR_NATIVE_ADMISSION.md),
+baselineca7ccfb/full completion authority. Exact unchanged820Python/21reducer
+source reuse, finite harness/architecture, then offline locked full current
+domain/engine/FFI library rosters; libpython only for the FFI test executable.
+Retain exact binaries/rosters before one default release wheel0.4.4/API0.4/ABI0.5,
+RECORD/output seal/origin/calendar surface. No Python financial account/optimizer/
+fit/benchmark/oldstudy/network/CI/release. Hard stop02:00UTC/1800commands incl180
+publication,1worker/thread,512MiBsource/2GiBnativeRSS,3GiBscratch/128MiBretained,
+5GiB+whole peak,exactpreimages/twohosthashpasses/inactivecleanup/localcommit.
+Actual runtime/process/WFO equivalence and whole16.7/16.8/P0--P3 remain required;
+unit/surface qualification is not a financial/runtime certificate.
+
 **Terminal scalar calendar source result /2026-11-20UTC:**
 [report](../docs/upgrades/q121-16/TERMINAL_SCORE_CALENDAR_SOURCE_REPORT.md),
 [index](../docs/upgrades/q121-16/terminal_score_calendar_source_result.json).
