@@ -4,6 +4,28 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "consumer_lifetimes": {
+      "as_of": "2026-11-20",
+      "report": "docs/upgrades/q121-16/CONSUMER_LIFETIME_REPORT.md",
+      "index": "docs/upgrades/q121-16/consumer_lifetime_result.json",
+      "status": "SCOPED_COLD_CONSUMER_LIFETIMES_PASS_OTHER_OWNERS_OPEN",
+      "distinct_current_nodes": 17,
+      "historical_sixteen_node_pass_not_added_again": true,
+      "independent_review_gaps_closed": ["DIRECT_EPISODE_OPTION_PARTITION", "ORIGINAL_TOOL_FIXTURE_SOURCE_PINS"],
+      "architecture": "PASS",
+      "production_source_changed": false,
+      "financial_executions": 0,
+      "native_accounts": 0,
+      "optimizer_proposals": 0,
+      "model_fits": 0,
+      "native_builds": 0,
+      "guarded_failures_retained": 1,
+      "persistent_144_cycle_soak_qualified": false,
+      "installed_import_surface_qualified": false,
+      "whole_phase_complete": false,
+      "final_custody_required": true,
+      "ci_release": false
+    },
     "outer_report_public": {
       "as_of": "2026-11-20",
       "report": "docs/upgrades/q121-16/OUTER_REPORT_PUBLIC_REPORT.md",

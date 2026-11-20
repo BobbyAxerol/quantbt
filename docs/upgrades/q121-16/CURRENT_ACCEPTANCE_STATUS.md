@@ -21,6 +21,19 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**RC11 cold consumer lifetimes,20November2026UTC:**
+[Report](CONSUMER_LIFETIME_REPORT.md)/[index](consumer_lifetime_result.json).
+17distinct current nodes/architecturePASS: APF/report cache eviction, exception,
+clear/close/GC and escaped output; actual StudySink/StudyArchive projection,
+append/budget/manifest/COMMIT failure, poisoned/finalized refusal and independent
+new-owner success. Independent review closes direct option partition and exact
+tool/fixture source joins; old16PASS not added again. CollectionFAIL/preimages/
+cost retained; no SDK/Rust,
+native/account/optimizer/fit/build or financial/study replay. Source-isolated
+method proof,not installed imports,144cycle or all-owner soak. Final host/two-
+hash/exact archived-scratch cleanup required byindex. OtherRC11/R07/RC12,
+R04/R05/16.7/16.8remainOPEN,noCIrelease.
+
 **Original report current public/native qualification,20November2026UTC:**
 [Report](OUTER_REPORT_PUBLIC_REPORT.md)/[index](outer_report_public_result.json).
 Three public calls,32native dispatches/35starts/41logical tasks/sixcache reads;

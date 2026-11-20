@@ -1,5 +1,22 @@
 # Q121-16 Journal
 
+## 2026-11-20 - RC11 Cold Consumer Failure And Release Composition
+
+[Report](CONSUMER_LIFETIME_REPORT.md)/[index](consumer_lifetime_result.json):
+17distinct current source/cold nodes/architecturePASS. Actual APF/report caches preserve
+escaped outputs across eviction/clear/close/GC and original errors; actual
+StudySink/StudyArchive preserves emitted prefix through projection,append,
+budget,manifest/COMMIT failure and refuses poisoned/finalized continuation.
+Independent new owner succeeds; authored chunks are not optimizer/account
+evidence. Original collectionFAIL/preimages/cost retained,root namespace and
+fixture-side-effect recovery only. Publisher exact-entry registration binding
+reviewed before launch; independent review adds direct episode-option partition
+and complete original tool/fixture hash comparison. Prior16-node PASS retained,
+not added to current17. No SDK/Rust/finance/native/fit/build/study rerun. Final
+host/two-hash/exact losslessly archived scratch cleanup required. Scoped RC11
+progress,not persistent144cycle/installed/all-owner PASS; otherR04/R05/R07/RC12/
+16.7/16.8remainOPEN,noCIrelease.
+
 ## 2026-11-20 - Original Report Public And Native Qualification
 
 [Report](OUTER_REPORT_PUBLIC_REPORT.md)/[index](outer_report_public_result.json):

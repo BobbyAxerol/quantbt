@@ -51997,6 +51997,34 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**RC11 cold consumer lifetime result /2026-11-20UTC:**
+[Report](../docs/upgrades/q121-16/CONSUMER_LIFETIME_REPORT.md)/
+[index](../docs/upgrades/q121-16/consumer_lifetime_result.json).
+17distinct current source/cold nodes/architecturePASS. Actual APF/report caches:
+error identity,eviction,clear/close/GC,escaped output and independent success.
+Actual StudySink/StudyArchive: durable emitted prefix,append/budget/manifest/
+COMMIT failure,poisoned/finalized refusal and new-owner success. Original
+collectionFAIL/preimages/cost kept; source namespace/fixture recovery only,
+publisher original-registration SHA join corrected before launch. Independent
+review adds direct option partition and exact tool/fixture dependency joins;
+prior16-node PASS not added again. No SDK/Rust/
+account/native/optimizer/fit/build/study replay. Final host/two-hash/exact archived
+scratch cleanup required byindex. Not installed imports,144cycle or allowner
+soak; otherRC11/R07/RC12/R04/R05/16.7/16.8stay required,noCIrelease.
+
+**RC11 consumer lifetime admission /2026-11-20UTC:**
+[Exact source/cold contract](../docs/upgrades/q121-16/CONSUMER_LIFETIME_ADMISSION.md),
+baseline d6a1697. Qualify actual APF/report cache and StudySink/StudyArchive
+failure-release-independent-success compositions; immutable escaped outputs,
+bounded eviction and poisoned/finalized writer refusal. Reuse source-compatible
+conformance, no financial/study replay, no raw-controller-phase to scored-bar
+substitution. New900commandseconds including180custody, hardstop20:45UTC,
+oneworker/thread,RSS512MiB,scratch64MiB/retained32MiBplus16publication,
+reserve5GiBpluswholeforecast. Disjoint code-only test writer closes before seal;
+preserve original preimages/FAILs/cost, host/two-hash/exact scratch cleanup/local
+commit. No native/account/optimizer/fit/build/JIT/network/CIrelease. Actual outcomes
+NOT_RUN at registration; otherR04/R05/R07/RC12/16.8 remain required.
+
 **Original report current public/native result /2026-11-20UTC:**
 [Report](../docs/upgrades/q121-16/OUTER_REPORT_PUBLIC_REPORT.md)/
 [index](../docs/upgrades/q121-16/outer_report_public_result.json).
