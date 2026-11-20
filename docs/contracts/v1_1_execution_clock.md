@@ -158,6 +158,16 @@ Mode4/5/holdout and final installed proofs remain separate gates. See the
 [prospective admission](../upgrades/q121-16/INTRABAR_ORDERED_RISK_ADMISSION.md) and
 [compiled qualification](../upgrades/q121-16/INTRABAR_NUMBA_CHRONOLOGY_REPORT.md).
 
+## Selected Multi-TP Policy Handoff
+
+The finite [selected multi-TP handoff qualification](../upgrades/q121-16/INTRABAR_POLICY_HANDOFF_REPORT.md)
+authenticates the same policy across27original Mode4/5/mutation accounts and
+two original Mayholdout accounts. Equal stored selected dicts share a single
+physical execution per profile; source bindings remain distinct. The holdout
+is reset-flat,not a carried April--May campaign or an independent-alpha claim.
+This does not waive partial-parent/venue-attached/CountOnly/action/final-installed
+gates or imply every execution route has the same economic contract.
+
 ## Late Parent Attachments
 
 Parent outcome facts belong to the session, not the requested report level.

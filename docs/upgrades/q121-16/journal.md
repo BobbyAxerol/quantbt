@@ -1,5 +1,26 @@
 # Q121-16 Journal
 
+## 2026-11-20 - Selected Multi-TP Policy Handoff And Fixed Holdout
+
+[Report](INTRABAR_POLICY_HANDOFF_REPORT.md)/
+[index](intrabar_policy_handoff_result.json):34original accounts/three saved
+public+trial pairs authenticated;27WFOmembers share exact economic/execution
+policy components,actual Mode4last-fold/Mode5global selected dict bothdistance2.
+57current pure/architecture PASS; existing Mode5account22/120rows/37fills
+independently reconciled without finance. Four original zero-account request
+preparations deduplicated before outcomes into two physical audit/minimal31row
+Mayaccounts. Eight fills/three closed campaigns/one open8units,terminal equity
+991.6713112138166/fees5.911/realized-1/UPL-1.4176887861834757/funding0.
+Independent full-path error<=2.274e-13,all audit/minimal money differences0.
+Current exactb3215511wheel/RECORD/origin/financialhandshake and actual original-
+pass work PASS; separate fullcold successor reuses both outputs,not accounts.
+Initial profiler/nonfinite-inventory/output-pin/certificate-key FAILs retained,
+all used versions/preparations/costs preserved. Explicit reset-flat synthetic
+holdout is not carried April--May deployment or independent alpha edge/new
+mature meta. Final host/two-hash/exact cleanup required byindex. No production/
+accounting/default/optimizer/fit/build/JIT/network/CIrelease; remainingP0--P3/
+R04/R05/R07/16.7/16.8stay mandatory.
+
 ## 2026-11-20 - Actual Native Public Ambiguity History
 
 [Report](ORDER_AMBIGUITY_PUBLIC_CONTROLS_REPORT.md)/

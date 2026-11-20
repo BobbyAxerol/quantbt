@@ -21,6 +21,22 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Selected multi-TP WFO policy handoff,20November2026UTC:**
+[Report](INTRABAR_POLICY_HANDOFF_REPORT.md)/
+[index](intrabar_policy_handoff_result.json). All34prior accounts/three public+
+trial pairs authenticated,27WFOpolicy components agree; both actual selected
+dicts distance2.57current pure/architecture and existing120row/37fill Mode5
+account arithmetic PASS,cold-only. Four zero-account request preparations
+deduplicated before outcomes into two original31row Mayholdout accounts,
+audit/minimal. Eight fills/three closed campaigns/oneopen8units,terminal equity
+991.6713112138166/fees5.911/funding0; independent full-path error<=2.274e-13,
+retention difference0. Exactb3215511wheel/origin/financialhandshake,original-pass
+work and fullcold PASS. Four guardedFAILs kept; original preflight and both
+accounts cold-recovered,no rerun. Reset-flat synthetic holdout,not continuous
+April--May deployment,independent alpha edge or new mature meta. Final host/
+two-hash/exact cleanup required byindex. RemainingP0--P3/R04/R05/R07/16.7/16.8
+stay mandatory,no optimizer/fit/build/JIT/CIrelease/default/performance claim.
+
 **Actual native ambiguity public controls,20November2026UTC:**
 [Report](ORDER_AMBIGUITY_PUBLIC_CONTROLS_REPORT.md)/
 [index](order_ambiguity_public_controls_result.json).16original public calls:

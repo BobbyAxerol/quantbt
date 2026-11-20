@@ -51997,6 +51997,37 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Selected multi-TP policy handoff result /2026-11-20UTC:**
+[Report](../docs/upgrades/q121-16/INTRABAR_POLICY_HANDOFF_REPORT.md)/
+[index](../docs/upgrades/q121-16/intrabar_policy_handoff_result.json).
+34original accounts/three saved public+trial pairs authenticated;27WFOmembers
+same policy components,actual selected Mode4last-fold/Mode5global dictdistance2.
+57current pure/architecture PASS; one existing120row/37fill selected account
+independently reconciled cold. Four zero-account preparations/two pre-outcome
+deduplicated physical31row holdout accounts,audit/minimal;8fills/three closed
+campaigns/oneopen8units,terminal991.6713112138166/fees5.911/funding0.
+Full accounting maximum error2.274e-13,retention differences0,exactb3215511
+artifact/financialhandshake/original-pass work/fullcold PASS. Four FAILs retained;
+preflight and account certificates cold-recovered,not financial rerun.
+Reset-flat synthetic Mayaccount,not carriedApril--May deployment or independent
+alpha edge/new mature meta. Final host/two-hash/exact scratch cleanup required
+byindex; no production/default/optimizer/fit/build/JIT/network/CIrelease change.
+OtherP0--P3/R04/R05/R07/16.7/16.8remain mandatory.
+
+**Multi-TP policy handoff admission /2026-11-20UTC:**
+[Saved-role/policy join and conditional fixed holdout](../docs/upgrades/q121-16/INTRABAR_POLICY_HANDOFF_ADMISSION.md),
+baselinef9f1af6. Cold authenticate prior34accounts/three public outputs/trials;
+extract exact stored Mode4/5selected dicts and policy/profile components, no
+old-account/study replay. Source/negative/architecture and exact current wheel
+gates before at mostfour logical May2021holdout controls; dedup exact immutable
+request/profile identities before finance, preserve explicit source bindings.
+Use original strategy/config, no optimizer/fit; full accounting/provenance/
+retention then host two-hash/exact cleanup.1800commandseconds/17:30UTChardstop,
+oneworker/thread,RSS2GiB/source512MiB,scratch128MiB/retained64MiBplus16publication,
+reserve5GiBpluswholeforecast. StageAunexecuted at registration; unknown role/
+selection blocks its claim. OtherP0--P3/R04/R05/R07/16.7/16.8remain mandatory;
+noCI/release or new-method/economic/mature-meta claim.
+
 **Actual native ambiguity public result /2026-11-20UTC:**
 [Report](../docs/upgrades/q121-16/ORDER_AMBIGUITY_PUBLIC_CONTROLS_REPORT.md)/
 [index](../docs/upgrades/q121-16/order_ambiguity_public_controls_result.json).
