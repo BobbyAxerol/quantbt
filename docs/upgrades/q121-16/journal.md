@@ -1,5 +1,24 @@
 # Q121-16 Journal
 
+## 2026-11-20 - Current Controller Rust And Exact Native Wheel
+
+[Report](FINANCIAL_CONTROLLER_WORK_NATIVE_REPORT.md)/
+[index](financial_controller_work_native_result.json): 72domain/722engine/
+221FFI full current library nodes PASS, all15new witnesses actually executed.
+Eight harness controls/architecture and exact unchanged1,441Python-source reuse
+qualified. Initial FFI220PASS/oneFAIL kept; exact capability assertion22to23,
+uniqueness/new-name test only, no production/finance change. Original/exercised
+binaries retained; domain/engine not rerun after the FFI-only fixture edit.
+
+One offline default release wheelcd5274b8,219.665860seconds/peak1,179,996,160B;
+fresh stage/RECORD/origin/version/23capabilities/24sidecar+22legacygetters PASS.
+Entry script's missed pre-edit archive recovered by exact inverse/hash, not
+original stat metadata. Host/two-hash/exact scratch cleanup required byindex;
+all FAILs/costs/artifacts/data/alphas/env/dependencies stay. No Python financial
+account/optimizer/JIT/network, collector activation or metric/default change.
+Public static/feedback/getter/counter-unit joins and remaining16.7/16.8 stay
+open; no whole-WFO/installed-core/economic/performance/CIrelease claim.
+
 ## 2026-11-20 - Financial Controller Raw Work Source
 
 [Report](FINANCIAL_CONTROLLER_WORK_SOURCE_REPORT.md)/

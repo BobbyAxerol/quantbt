@@ -15,12 +15,14 @@ unique installations, actual range completions and retries kept separate.
 authenticate a producer. Failure/uncertainty, account/config identity and
 checkpoint inheritance remain explicit, and null is never measured zero.
 
-This is currently source-qualified, not compiled/native-runtime or installed
-qualification. The old wheel does not implement this new source capability.
-The V1 scoring layout/defaults remain unchanged: controller `scored_bars` is
-still unavailable. Do not substitute daily NAV observations or last bar IDs,
-or activate a scoring-unit join without the separately qualified request/
-window/source/account/capture contract.
+Current [native qualification](upgrades/q121-16/FINANCIAL_CONTROLLER_WORK_NATIVE_REPORT.md)
+executes all 15 new Rust witnesses and verifies the exact `cd5274b8...` wheel surface.
+That is not Python static/feedback account, installed-core or whole-WFO proof;
+the old wheel does not implement this source capability. The V1 scoring layout/
+defaults remain unchanged: controller `scored_bars` is still unavailable. Do not
+substitute daily NAV observations or last bar IDs, or activate a scoring-unit
+join without the separately qualified request/window/source/account/capture
+contract.
 
 ## Terminal Scalar Calendar
 

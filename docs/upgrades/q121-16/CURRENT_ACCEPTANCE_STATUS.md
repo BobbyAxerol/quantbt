@@ -21,6 +21,18 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Financial controller current native, 20 November 2026 UTC:**
+[Report](FINANCIAL_CONTROLLER_WORK_NATIVE_REPORT.md)/
+[index](financial_controller_work_native_result.json).
+72domain/722engine/221FFI full Rust library nodes PASS, including all15new
+controller witnesses. Eight current harness controls and unchanged1,441Python
+source nodes qualified/reused separately. Exactly one default wheelcd5274b8,
+RECORD/origin/version/23capabilities/24newgetters/22legacygetters PASS. One
+old22-capability assertion FAIL retained; only the FFI metadata fixture changed,
+not production/accounting. Final host custody/exact scratch cleanup required
+byindex. No Python public account, optimizer, scoring-map or whole-WFO claim;
+static/feedback public joins and remaining R04/R05/R07/16.7/16.8 stay open.
+
 **Financial controller raw-work source, 20 November 2026 UTC:**
 [Report](FINANCIAL_CONTROLLER_WORK_SOURCE_REPORT.md)/
 [index](financial_controller_work_source_result.json).
