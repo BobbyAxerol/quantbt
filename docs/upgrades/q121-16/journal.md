@@ -1,5 +1,30 @@
 # Q121-16 Journal
 
+## 2026-11-20 - Public Controller Accounts And Original Failed Prefix
+
+[Report](FINANCIAL_CONTROLLER_PUBLIC_REPORT.md)/[index](financial_controller_public_result.json):
+89source/harness nodes, architecture and eight original accounts/full cold PASS
+in bounded scope. Seven completed horizons and one registered callback failure;
+20fills/commands,43execution crossings, callbacks/getters/close separate. Source
+V3 binds original native controller prefixes, keeps old unavailable scoring
+population and no whole-study/delta claim. Raw normal opens2/range1, failed1/1,
+event-only absent. No finance retry/build/optimizer/JIT/default change.
+
+Retain four FAILs and preimages/costs: source Git blocked before spawn; event-only
+NOT_APPLICABLE misclassified; failed prefix wrongly expected terminal NAV/no
+failed event; route comparator wrongly expected identical callback histories.
+Cold-recover A07/A08 originals. A08 cash997.9688/residual400/NAVnull/INCOMPLETE,
+never terminal PASS. Off/on892non-work leaves exact, cross-route966financial/
+fiveboundary leaves exact with all raw callback differences kept. Parent tests
+authored after code-only agent closed without a file; separate read-only P0--P3
+review closed. Host two-hash/inactive scratch cleanup required byindex; all
+artifacts/data/alphas/env/offline dependencies kept. Remaining R04/R05/R07,
+P0--P3/16.7/16.8/final installed/CIrelease OPEN.
+Separate publication preflight FAIL retained before deletion; exact missing
+admission-only plan bytes recovered against the used registration hash, current
+owner hunk untouched, no original stat metadata claimed. Both hash passes and
+all cost/deadline gates remain mandatory, no account rerun.
+
 ## 2026-11-20 - Optional Controller Capture And Original Source Join
 
 [Report](FINANCIAL_CONTROLLER_CAPTURE_SOURCE_REPORT.md)/

@@ -51997,6 +51997,36 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Financial controller public result / 2026-11-20 UTC:**
+[Report](../docs/upgrades/q121-16/FINANCIAL_CONTROLLER_PUBLIC_REPORT.md)/
+[index](../docs/upgrades/q121-16/financial_controller_public_result.json):
+89current source/harness nodes, architecture, eight original accounts and full
+cold readback PASS in scoped qualification. Seven full horizons; one registered
+failed callback keeps cash997.9688/residual400/NAVnull/INCOMPLETE, not a terminal
+account PASS.20fills/commands,43execution crossings, original callbacks/getters/
+close separately observed. Raw controller twoopens/onerange normal, one/one
+failed prefix; event-only absent, not measured zero. Off/on892native leaves
+equal; static/feedback966financial/boundary leaves equal with complete callback
+event-history/ordinal/duplicate-status differences explicitly retained. Four
+FAILs/preimages/costs kept, zero account retries/build/optimizer/science reruns.
+Host two-hash/exact cleanup required by index. No scored-bar substitution,
+prefix-delta/whole-WFO or performance claim. Remaining R04/R05/R07, P0--P3,
+16.7/16.8/final installed/CI/release stay OPEN.
+
+**Financial controller public admission / 2026-11-20 UTC:**
+[Frozen eight-account admission](../docs/upgrades/q121-16/FINANCIAL_CONTROLLER_PUBLIC_ADMISSION.md)
+qualifies source-local static/feedback, controller capture off/on, retention,
+event-only absence and registered callback-failure prefixes on exact cd5274b8
+native. One account per case; source/architecture/identity gates first, complete
+output before assertions, no account retry/build/optimizer or old-study rerun.
+Original money, raw-work units, source joins, callback crossings and closed-owner
+getter behavior must reconcile. Measured finite output admission is not a static
+bound or whole-WFO/scoring certificate. One worker, source512MiB/native2GiB,
+scratch128MiB/retained96MiB, command1200s including180s custody, hard stop15:00UTC;
+5GiB disk reserve plus full forecast. Current source writers close before seal;
+host two-hash cleanup, every FAIL/cost and owner dirty change preserved.
+This admission does not close R04/R05/R07/16.7/16.8 or authorize CI/release.
+
 **RC01 direct immutable lifetime result / 2026-11-20 UTC:**
 [Admission](../docs/upgrades/q121-16/DIRECT_TARGET_LIFETIME_ADMISSION.md),
 [report](../docs/upgrades/q121-16/DIRECT_TARGET_LIFETIME_REPORT.md),

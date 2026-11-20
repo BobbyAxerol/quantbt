@@ -21,6 +21,19 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Public controller capture/accounts, 20 November 2026 UTC:**
+[Report](FINANCIAL_CONTROLLER_PUBLIC_REPORT.md)/[index](financial_controller_public_result.json).
+89source/harness nodes/architecture/eight original public accounts/full cold
+PASS in scope. Seven full horizons, one expected failed prefix with cash997.9688,
+residual400 and native NAVnull/INCOMPLETE.20fills/commands/43execution crossings;
+normal twoopens/onecompletedrange and event-only NOT_APPLICABLE, not scored bars.
+Off/on full non-work native equality; cross-route financial/requested-boundary
+equality with original callback event-history/ordinal/status differences retained.
+Four FAILs kept and two original accounts cold-recovered, no financial retry,
+build/optimizer/default change. Final host custody/cleanup required byindex.
+This supersedes the public-runtime-open limitation below only for this finite
+roster; R04/R05/R07, P0--P3,16.7/16.8/final installed/CI/release remain OPEN.
+
 **Optional controller capture/source view, 20 November 2026 UTC:**
 [Report](FINANCIAL_CONTROLLER_CAPTURE_SOURCE_REPORT.md)/
 [index](financial_controller_capture_source_result.json).

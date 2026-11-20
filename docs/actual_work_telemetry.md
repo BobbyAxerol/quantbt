@@ -6,6 +6,16 @@ qualification is separate; do not infer it from a detached ledger's schema.
 
 ## Financial Controller Raw Work
 
+The current [public controller qualification](upgrades/q121-16/FINANCIAL_CONTROLLER_PUBLIC_REPORT.md)
+uses eight original SDK static/feedback accounts on the exact current wheel.
+Capture off/on preserves all non-work native fields; cross-route financial
+facts and five requested boundaries match while callback event histories,
+scheduler ordinals and unavailable duplicate counts are reported separately.
+Audit/compact/score keep the same account and controller counts. An expected
+failed callback retains its complete committed raw prefix, residual inventory,
+failed event and null terminal NAV; capture completeness is not account success.
+No scoring-bar, whole-WFO, inherited-prefix-delta or speedup claim follows.
+
 The additive [controller producer source](upgrades/q121-16/FINANCIAL_CONTROLLER_WORK_SOURCE_REPORT.md)
 has a separate frozen `bar_controller_work` sidecar and explicit
 `financial_bar_controller_actual_work_v1` capability. Its unit is
