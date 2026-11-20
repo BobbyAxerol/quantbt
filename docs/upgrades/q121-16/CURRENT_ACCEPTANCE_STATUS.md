@@ -21,6 +21,20 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Terminal scalar calendar correction,20November2026UTC:**
+[report](TERMINAL_SCORE_CALENDAR_SOURCE_REPORT.md),
+[index](terminal_score_calendar_source_result.json). 820source/cold Python tests,
+21actual standalone reducer units (11new) and architecture PASS; nine publication
+controls including cold binary recovery. One publication-order failure retained.
+Successful liquidated scalar sparse/block/batch completion
+now has a focused metric-only source path matching the existing public padded
+calendar; no new account steps/flows/callbacks or inferred work counts. Failed
+prefixes, V1 formulas/defaults and censored-bankruptcy rules stay unchanged.
+Zero accounts/optimizer/fit/wheel. Linked FFI/exact native artifact and actual
+runtime/process/WFO parity are still pending; old03fbwheel is historical, not
+patched-source qualification. Whole16.7/16.8/P0--P3/installed/CIrelease OPEN.
+Exact preimages, two host hash passes and inactive scratch cleanup required.
+
 **Actual reactive calendar,19-20November2026UTC:**
 [report](SCORING_CALENDAR_ACTUAL_REPORT.md),[index](scoring_calendar_actual_result.json).
 17original dispatches/21accountslots,270measured scalar visits/12applicableowners,

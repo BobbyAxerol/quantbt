@@ -6,6 +6,7 @@
 //! every bar still calls Python, but it does not return to Python between the
 //! engine transition and the next callback boundary.
 
+mod score_completion;
 mod work;
 use work::ReactiveWorkV1;
 pub(crate) const REACTIVE_PHYSICAL_WORK_SCHEMA_V1: &str = work::SCHEMA;
@@ -3995,6 +3996,7 @@ impl ReactiveNumericRunnerCore {
             output.gil_acquisitions = output.python_callback_calls.saturating_add(1);
         }
         self.check_interrupt(&mut output)?;
+        self.complete_terminal_score_calendar(py, release_between_callbacks, &mut output, start_bar, end_bar)?;
         self.finish_run_output(&mut output);
         Py::new(py, ReactiveNumericRunOutputCore::from_data(output))
     }
@@ -4119,6 +4121,7 @@ impl ReactiveNumericRunnerCore {
             output.gil_acquisitions = output.python_callback_calls.saturating_add(1);
         }
         self.check_interrupt(&mut output)?;
+        self.complete_terminal_score_calendar(py, release_between_callbacks, &mut output, start_bar, end_bar)?;
         self.finish_run_output(&mut output);
         Py::new(py, ReactiveNumericRunOutputCore::from_data(output))
     }
@@ -4264,6 +4267,7 @@ impl ReactiveNumericRunnerCore {
             output.gil_acquisitions = output.python_callback_calls.saturating_add(1);
         }
         self.check_interrupt(&mut output)?;
+        self.complete_terminal_score_calendar(py, release_between_callbacks, &mut output, start_bar, end_bar)?;
         self.finish_run_output(&mut output);
         Py::new(py, ReactiveNumericRunOutputCore::from_data(output))
     }
@@ -5164,6 +5168,11 @@ impl ReactiveCandidateBatchRunnerCore {
         for (candidate, output) in self.candidates.iter_mut().zip(outputs.iter_mut()) {
             if release_between_callbacks {
                 output.gil_acquisitions = output.python_callback_calls.saturating_add(1);
+            }
+            if candidate.error_code == 0 {
+                candidate
+                    .core
+                    .complete_terminal_score_calendar(py, release_between_callbacks, output, start_bar, end_bar)?;
             }
             candidate.core.finish_run_output(output);
             candidate.core.run_completed = candidate.error_code == 0;

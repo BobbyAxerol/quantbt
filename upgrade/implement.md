@@ -51997,6 +51997,35 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Terminal scalar calendar source result /2026-11-20UTC:**
+[report](../docs/upgrades/q121-16/TERMINAL_SCORE_CALENDAR_SOURCE_REPORT.md),
+[index](../docs/upgrades/q121-16/terminal_score_calendar_source_result.json).
+820current source/cold Python cases/21actual standalone reducer units including
+11new terminal fixtures/architecture PASS;nine publication/recovery controls.
+One publication-order FAIL kept; exact cold binary recovery, no unit/account rerun.
+Metric-only native completion source matches the existing padded public calendar
+without advancing accounts/flows/orders/callbacks or fabricating work. Failed
+prefixes, V1 math/defaults and bankruptcy censoring unchanged.0accounts/optimizer/
+fit/wheel. Linked FFI/exact artifact/actual runtime parity still PENDING;03fbwheel
+is historical not patched-source qualification. Exact preimages/retained exercised
+binary/two host custody passes/inactive cleanup/local commit required by index.
+Process/WFO/wholeleaf/sixcounter/R04/16.7/16.8/P0--P3/finalinstalled/CIrelease OPEN.
+
+**Terminal scalar calendar parity source admission /2026-11-20UTC:**
+[contract](../docs/upgrades/q121-16/TERMINAL_SCORE_CALENDAR_ADMISSION.md),
+baseline9325604/full completion authority. Fix the real liquidation calendar
+mismatch against the existing public padded-result contract: successful scalar
+sparse/block/batch reducers visit remaining requested timestamps with retained
+terminal state, without execution/account/order/callback/flow mutation or fake
+bar counters. Absolute windows/cancellation and failed prefixes stay explicit;
+V1 formulas/defaults and bankruptcy validity unchanged. Independent actual
+reducer source units plus placement/regression/architecture before any native
+producer admission. Hard stop01:45UTC/600commands including180publication,
+source512MiB/compiler2GiB,64MiBscratch/48MiBretained/5GiB+peak. Exact preimages,
+two host custody passes/inactive cleanup/local commit;0account/optimizer/fit/
+wheel/network/CI/release. Changed Rust is NOT qualified by the historical03fb
+wheel; linked FFI/exact artifact and actual runtime/process/WFO remain required.
+
 **Actual scoring-calendar result /2026-11-20UTC:**
 [report](../docs/upgrades/q121-16/SCORING_CALENDAR_ACTUAL_REPORT.md),
 [index](../docs/upgrades/q121-16/scoring_calendar_actual_result.json).

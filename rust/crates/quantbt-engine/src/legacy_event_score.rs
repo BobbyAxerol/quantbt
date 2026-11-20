@@ -545,6 +545,10 @@ impl ReactiveOnlineScoreV1 {
 }
 
 #[cfg(test)]
+#[path = "legacy_event_score_terminal_tests.rs"]
+mod terminal_calendar_tests;
+
+#[cfg(test)]
 mod tests {
     use super::ReactiveOnlineScoreV1;
 

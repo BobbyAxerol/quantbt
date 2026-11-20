@@ -4,6 +4,15 @@ The source API is opt-in. It does not change the strategy, executor, sampler,
 selection policy, fills or metrics. Current installed-artifact/public-factory
 qualification is separate; do not infer it from a detached ledger's schema.
 
+Terminal scalar calendar [source correction](upgrades/q121-16/TERMINAL_SCORE_CALENDAR_SOURCE_REPORT.md)
+distinguishes actual account steps from actual metric observations after
+liquidation. A successful sparse/block scalar account can stop execution early
+while the scorer visits the remaining submitted timestamps with the retained
+terminal state, matching the established public padded-result contract. These
+are real reducer calls, not additional fills/flows/callbacks or inferred counters.
+Bankruptcy remains censored for meta eligibility. Source tests do not qualify
+the patched native artifact or actual runtime/WFO route.
+
 ```python
 from quantbt.optimization.work_capture import capture_actual_work
 
