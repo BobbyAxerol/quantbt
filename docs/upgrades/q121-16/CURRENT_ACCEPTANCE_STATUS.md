@@ -21,6 +21,20 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Actual Python metric IPC/public scope,20November2026UTC:**
+[Report](EXTERNAL_METRIC_ACTUAL_REPORT.md)/[index](external_metric_actual_result.json).
+Eightcases/40original dispatches/45slots/45starts,22local+6worker+18outer metric
+records.12observations/26reportrequests/eightsupport records;44/30samples per
+window,296sum across repeated populations,notuniquedays orscoredbars.17account
+arithmetic checks(maxerror3.64e-12),38saved reference windows/17,202exact encoded
+nodes and original witness/RNG parity PASS. Four batch arithmetic checks remain
+conditional on original funding.211current distinct harness checks/architecture/
+fullcold PASS;five original FAILs kept,0financialretry/optimizer/build. Native
+1,753steps/1,333scalarvisits/1,248callbacks/82commands/fills retainseparateunits.
+Final host custody/cleanup required byindex. Outer report attribution,financial
+measurement-route transport,sixcounter/wholeWFO,R04/R05/R07/16.7/16.8/P0--P3/
+finalinstalled/CIrelease remainOPEN;not a timing/economic-superiority claim.
+
 **Original Python metric work,20November2026UTC:**
 [Report](EXTERNAL_METRIC_SOURCE_REPORT.md)/[index](external_metric_source_result.json).
 Default-off neutral recorder now joins original report/reused-score/observation/

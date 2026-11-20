@@ -51997,6 +51997,37 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**External Python metric actual result /2026-11-20UTC:**
+[Report](../docs/upgrades/q121-16/EXTERNAL_METRIC_ACTUAL_REPORT.md)/
+[index](../docs/upgrades/q121-16/external_metric_actual_result.json):
+eightfixedcases/40original executiondispatches/45slots,22local+6worker+18outer
+records;one original reduction perwitness,correctbatch participant bindings,
+44/30canonical support,296repeated-population sum notunique days/scored bars.
+211distinct current harness checks/architecture/fullcold,17account arithmetic
+checks(maxNAVerror3.64e-12),38saved finite reference windows/17,202exact encoded
+nodes,original score/RNG parity PASS. Four batch pathchecks explicitlycondition
+onoriginal funding. Native45starts/1,753steps/1,333scalarvisits/1,248callbacks/
+82commands/fills keepownunits. Five supervisor FAILs/sourcepreimages/cost kept;
+completedbatch/M4 cold-recovered,0finance retry/optimizer/build/science rerun.
+Finalhosthashpasses/exactcleanup required byindex. Actualreactive scope only;
+outerreport attribution/financial daily-NAV route/sixcounter/wholeWFO and
+remainingR04/R05/R07/16.7/16.8/P0--P3/finalinstalled/CIrelease remainOPEN.
+
+**External Python metric actual admission /2026-11-20UTC:**
+[Fixed current IPC/public controls](../docs/upgrades/q121-16/EXTERNAL_METRIC_ACTUAL_ADMISSION.md)
+use exact existingc02dc97bwheel after pure/architecture/RECORD/origin/zero-account
+surface gates. Seven finite public/calendar reference cases plus original-batch
+witness primitive:40native dispatch intents/45slots/eightcases,0optimizer/build.
+Original-metric local pilot gates queue forecast. Preregister exact three-record
+witness trees, four-record per-candidate batch trees, scalar/cold empty scopes,
+44/30canonical samples and nine separate outer fold reports. Keep request/epoch/
+PID/record bindings, raw/error/failed prefixes, task roster, independent account/
+financial-reference/RNG equality and full original outputs before assertions.
+Not a whole-sixcounter/performance/installed certificate or oldstudy rerun.
+New07:00UTCstop/1800combined seconds/600source,oneworker/thread,source512MiB/
+native2GiB,RSS,retained96MiB/scratch256MiB,5GiBreserve+fullforecast. Parent source
+custody/exactpreimages/twohosthashpasses/inactivecleanup/localcommit;noCI/release.
+
 **External Python metric work source admission /2026-11-20UTC:**
 [Original measurement/transport scope](../docs/upgrades/q121-16/EXTERNAL_METRIC_SOURCE_ADMISSION.md)
 adds a neutral immutable default-off metric recorder, shared source/request

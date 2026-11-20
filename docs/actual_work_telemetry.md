@@ -49,6 +49,13 @@ result to compute another report. See the
 Actual process/public/installed qualification remains separate from these cold
 source controls.
 
+The later [actual reactive controls](upgrades/q121-16/EXTERNAL_METRIC_ACTUAL_REPORT.md)
+qualify the current bounded IPC/public path: 40 execution dispatches/45 slots,
+distinct local/worker/outer records and original financial/RNG checks. They do
+not qualify installed core artifacts, financial daily-NAV transport, arbitrary
+reducers or whole-WFO/six-counter mapping. In particular, original cold-segment
+reporting and an explicit later `fold_metrics()` request are separate work.
+
 ```python
 with capture_actual_work(
     run_id=research_run_id,
