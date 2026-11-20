@@ -21,6 +21,21 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Terminal calendar actual runtime,20November2026UTC:**
+[report](TERMINAL_SCORE_CALENDAR_ACTUAL_REPORT.md),
+[index](terminal_score_calendar_actual_result.json). Eight original dispatches/
+nine slots; seven public successes, one expected cancel and one intentional
+failed batch participant, zero retry/build/optimizer/fit. Sparse/block/batch
+32 metric visits versus3 physical steps; all22score fields exact against bounded
+saved full-calendar reference. Offset9/mutation equality and audit padding PASS.
+Cancel observed64,387actual metric visits/three account steps, failed prefix,
+no completed score, independent token epoch/reset. Captured total64,502visits/
+sevenowners/22physicalsteps; defaultoff3reportedbars kept separate.34primary/
+168subtests+fivepublication/architecture PASS; no operational FAIL. Direct gap
+closed in registered roster, not bankrupt eligibility or full strategy parity.
+Process/WFO/wholeleaf/sixcounter/R04/remaining16.7/16.8/P0--P3/finalinstalled/
+CIrelease remainOPEN. Two host custody passes/exact inactive cleanup required.
+
 **Terminal scalar calendar current native,20November2026UTC:**
 [report](TERMINAL_SCORE_CALENDAR_NATIVE_REPORT.md),
 [index](terminal_score_calendar_native_result.json). Full current72domain/

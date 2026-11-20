@@ -51997,6 +51997,38 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Terminal scalar calendar actual result /2026-11-20UTC:**
+[report](../docs/upgrades/q121-16/TERMINAL_SCORE_CALENDAR_ACTUAL_REPORT.md),
+[index](../docs/upgrades/q121-16/terminal_score_calendar_actual_result.json).
+Eight original dispatches/nine slots; seven public returns/one expected cancel/
+one rejected batch candidate;0retry/Rust/build/optimizer/fit. Sparse/block/batch
+real32metricvisits/3physicalsteps,22scorefields exact against bounded source-bound
+saved everybar reference. Offset9/outside-window mutation/auditpadding PASS.
+Cancel64,387actualvisits/3physicalsteps at64boundary, failed prefix/no score;
+reset/output/raw custody and independent cancellation epoch PASS. Captured total
+64,502metricvisits/sevenowners/22physicalsteps,defaultoff3bars separate/unmeasured
+probe.34primary/168subtests+fivepublication/architecture PASS,no operationalFAIL.
+Direct registered gap closed, not bankrupt eligibility, venue or fullstrategy
+qualification. Exact preimages/two host hash passes/inactive cleanup/localcommit
+required by index; process/WFO/wholeleaf/sixcounter/R04/remaining16.7/16.8/P0--P3/
+finalinstalled/CIrelease OPEN. No old receipt/result relabelled or study replayed.
+
+**Terminal scalar calendar actual admission /2026-11-20UTC:**
+[contract](../docs/upgrades/q121-16/TERMINAL_SCORE_CALENDAR_ACTUAL_ADMISSION.md),
+baseline061ef81/full completion authority. Exact c02dc97bwheel/fresh origin and
+zero-account ingress before eight dispatches/nine slots: sparseoff/on,block,
+mixedbatch,offset/mutation,audit and actual mid-tail cancellation. Reuse old
+32h everybar reference only after exact Rust change-map/production-prefix/
+fixed patch-inversion proof; no old optimizer or account replay. Financial
+steps and actual metric calls separate; cancel only PASS with real >3/<1M
+prefix/64-check boundary, failed owner and immutable reset/capture, not timer.
+Independent cold oracle, full output before assertions, firstpair gate before
+six unused cases. Hard stop02:30UTC/1800commands incl180publication,1financial/
+numericworker plus one cancel-only coordinator,512MiBsource/2GiBnativeRSS,
+256MiBscratch/96MiBretained/5GiB+peak;exactpreimages/twohosthashpasses/cleanup/
+localcommit.0Rust/build/optimizer/fit/network/CI/release;process/WFO/wholeleaf/
+sixcounter/R04/remaining16.7/16.8/P0--P3/finalinstalled remain required.
+
 **Terminal scalar calendar native result /2026-11-20UTC:**
 [report](../docs/upgrades/q121-16/TERMINAL_SCORE_CALENDAR_NATIVE_REPORT.md),
 [index](../docs/upgrades/q121-16/terminal_score_calendar_native_result.json).
