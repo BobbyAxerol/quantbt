@@ -168,7 +168,7 @@ def _commands(rows, event_bound, *, payload, events, orders):
         if not row[5]:
             _need(not any(isinstance(order, tuple) and len(order) == 24
                           and order[21] == row[1] and first <= order[0] < end
-                          and (order[5] in {0, 6} or order[5] == 1 and order[6] == 0)
+                          and (order[5] in {0, 6} or order[5] == 2 and order[6] == 0)
                           for order in orders), "rejected command/accepted order provenance")
         available = events[1] - events[0]
         for offset in range(first, min(end, available)):
@@ -180,10 +180,11 @@ def _commands(rows, event_bound, *, payload, events, orders):
                   (kind == 7 and status == 3 and code == reason),
                   "command outcome/canonical event identity")
             if offset == first and row[5]:
-                _need(kind == {0: 0, 1: 2, 2: 3, 3: 1, 4: 2}[action],
+                _need(kind == {0: 0, 1: 1, 2: 2, 3: 3, 4: 1}[action],
                       "command action/canonical completion identity")
-            if action in {0, 3}:
-                _need(_at(payload, "event_order_id", actual) == row[3],
+            if action in {0, 2} or offset == first:
+                expected_order = -1 if action in {1, 3} else row[3]
+                _need(_at(payload, "event_order_id", actual) == expected_order,
                       "command order/canonical identity")
 
 
@@ -191,25 +192,25 @@ def _order_event(row, payload, actual, commands):
     kind, status, order, symbol, reason = row[5], row[6], row[7], row[8], row[23]
     canonical = tuple(_at(payload, name, actual) for name in (
         "event_kind", "event_status", "event_order_id", "event_symbol", "event_reject_code"))
-    if kind in {0, 4, 5, 6, 7} or (kind == 1 and status == 0):
+    if kind in {0, 4, 5, 6, 7} or (kind == 2 and status == 0):
         _need(canonical == (kind, status, order, symbol, reason),
               "order journal native event identity")
     elif kind == 3:
         _need(canonical == (3, 1, -1, symbol, 0)
               and _at(payload, "event_target_id", actual) == order,
               "amend journal/native completion identity")
-    elif kind == 2:
+    elif kind == 1:
         cancel_all = any(command[2] == 4 and command[5] and command[7] > 0
                          and command[8] <= row[0] < command[9] for command in commands)
-        _need(canonical[0] == 2 and canonical[1] in {1, 2} and canonical[4] == 0
+        _need(canonical[0] == 1 and canonical[1] in {1, 2} and canonical[4] == 0
               and (canonical[3] == symbol or cancel_all and canonical[3] == -1)
               and (canonical[2] == order or _at(payload, "event_target_id", actual) == order or cancel_all),
               "cancel journal/native completion identity")
     else:
         # A replace releases the old slot before its success/rejection event;
         # requested target can be an alias, so do not invent old-slot identity.
-        _need(any(command[2] == 3 and command[8] <= row[0] < command[9]
-                  and canonical[0] == (1 if command[5] else 7)
+        _need(any(command[2] == 2 and command[8] <= row[0] < command[9]
+                  and canonical[0] == (2 if command[5] else 7)
                   and canonical[2] == command[3]
                   and _at(payload, "event_target_id", actual) == command[4]
                   for command in commands), "replace release/completion provenance")

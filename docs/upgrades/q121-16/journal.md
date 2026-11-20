@@ -1,5 +1,25 @@
 # Q121-16 Journal
 
+## 2026-11-20 - Native Creator Scopes And Callback/Consumer Corrections
+
+[Report](CHRONOLOGICAL_CANCEL_SCOPE_REPORT.md)/
+[index](chronological_cancel_scope_result.json):immutable CSR scopes on the
+existing V4 native owner/request,actual creator/live eligibility,AMEND/REPLACE,
+empty versus absent scope and old-capability rejection. Independent review
+corrected unknown creator0alias and pre-budget map allocation. Actual public
+controls found Python callback stale expansion and typed consumer swapped native
+event codes;both fixed without rewriting old money or rebuilding unchanged Rust.
+1031current source/22harness/76domain/760engine/163execution/245FFI qualified;
+one defaultb0e2074cwheel/origin/handshake.31attempts,28current account bindings,
+three superseded callbacks;12static accounts reused,six exact transition pairs,
+two future-metadata prefixes. First prepared output cold-recovered,not rerun;
+other two retain live release/cache-clear proof. Seven guardedFAILs and three
+prelaunch refusals kept. Future-cold archive addition invalidated its roster,
+not original source bytes;exact fresh reconciliation retains that operational
+FAIL. Final host/two-hash/exact cleanup and machine exit receipt required.
+Remaining P0--P3/R04/R05/R07/16.7/16.8 stay open,no optimizer/fit/CIrelease,
+default/performance/venue/final-installed promotion.
+
 ## 2026-11-20 - Selected Multi-TP Policy Handoff And Fixed Holdout
 
 [Report](INTRABAR_POLICY_HANDOFF_REPORT.md)/

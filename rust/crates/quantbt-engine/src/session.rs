@@ -8,6 +8,7 @@
 
 use std::sync::Arc;
 
+mod cancel_scopes;
 mod transaction;
 use transaction::BarTransaction;
 pub mod causal_clock;
@@ -62,6 +63,7 @@ use crate::output::{
     NativeExecutionOutputV1, NativeFillOutputV1, NativePathOutputV1, NativeScoreOutputV1,
     NativeTerminalStateOutputV1, OutputRequirementsV1, StaticOutputProfile, StaticTapeOutput,
 };
+use quantbt_domain::cancel_creator_scope::CancelCreatorScopeV1;
 use quantbt_domain::commands::{CommandTapeV5, OrderCommandV5};
 use quantbt_domain::execution_work::ExecutionWorkProbeV1;
 use quantbt_domain::ids::{ExternalOrderId, OrderHandle, SymbolId};
@@ -1288,7 +1290,11 @@ impl FullSession {
         if bar >= self.n_bars() {
             return Err("fresh session start is outside the full prepared market tape".to_owned());
         }
-        if self.order_ambiguity.as_ref().is_some_and(|archive| archive.start() != bar) {
+        if self
+            .order_ambiguity
+            .as_ref()
+            .is_some_and(|archive| archive.start() != bar)
+        {
             return Err("native order ambiguity capture forbids skipping source bars".to_owned());
         }
         if self.last_bar.is_some()
@@ -2712,6 +2718,7 @@ impl FullSession {
             output_mask,
             materialize_rows,
             buffers,
+            None,
         )
     }
 
@@ -2726,6 +2733,7 @@ impl FullSession {
         output_mask: u8,
         materialize_rows: bool,
         buffers: &mut StepBuffers,
+        cancel_scopes: Option<&CancelCreatorScopeV1>,
     ) -> Result<(FullStepResult, Option<String>), String> {
         self.ensure_execution_work_step_allowed()?;
         self.runtime
@@ -2746,6 +2754,7 @@ impl FullSession {
         {
             return Err("full command buffers do not match command count".to_owned());
         }
+        self.validate_cancel_creator_scope_step(codes, cancel_scopes)?;
         if self
             .active_bar_transaction()
             .is_some_and(|active| active != bar)
@@ -2765,6 +2774,7 @@ impl FullSession {
                 output_mask,
                 materialize_rows,
                 buffers,
+                cancel_scopes,
             )
         }));
         match result {
@@ -2809,6 +2819,7 @@ impl FullSession {
         output_mask: u8,
         materialize_rows: bool,
         buffers: &mut StepBuffers,
+        cancel_scopes: Option<&CancelCreatorScopeV1>,
     ) -> Result<FullStepResult, String> {
         if self
             .active_bar_transaction()
@@ -2828,6 +2839,7 @@ impl FullSession {
                 output_mask,
                 materialize_rows,
                 buffers,
+                cancel_scopes,
             );
         }
         buffers.clear();
@@ -2985,7 +2997,7 @@ impl FullSession {
         }
 
         let (command_rejected, command_canceled) =
-            self.process_commands(bar, codes, values, expiry, command_count, &mut sink)?;
+            self.process_commands(bar, codes, values, expiry, command_count, &mut sink, None)?;
         rejected += command_rejected;
         canceled += command_canceled;
 
@@ -3070,6 +3082,7 @@ impl FullSession {
         expiry: CommandExpiryV1<'_>,
         command_count: usize,
         mut sink: &mut DetailSink<'_>,
+        cancel_scopes: Option<&CancelCreatorScopeV1>,
     ) -> Result<(i64, i64), String> {
         let mut rejected = 0_i64;
         let mut canceled = 0_i64;
@@ -3435,7 +3448,9 @@ impl FullSession {
                             && (code[3] < 0 || code[3] == order.order_type as i64)
                             && (code[8] < 0 || code[8] == order.parent_id)
                             && (code[9] < 0 || code[9] == order.group_id)
-                            && (code[10] < 0 || code[10] == order.oco_id);
+                            && (code[10] < 0 || code[10] == order.oco_id)
+                            && cancel_scopes
+                                .is_none_or(|scope| scope.allows(code[12], order.command_index));
                         if matches {
                             self.lifecycle_candidates[retained] = handle;
                             retained += 1;
@@ -4224,6 +4239,7 @@ impl FullSession {
                     output_mask,
                     &mut step_buffers,
                     &mut typed_scratch,
+                    tape.cancel_scopes(),
                 )
             } else {
                 self.step_typed_output_with_work(

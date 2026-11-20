@@ -1,3 +1,4 @@
+use crate::cancel_creator_scope::CancelCreatorScopeV1;
 use crate::commands::{CommandTapeV5, OrderCommandV5};
 use crate::errors::DomainError;
 
@@ -8,6 +9,7 @@ use crate::errors::DomainError;
 pub struct ChronologicalCommandTapeV1 {
     shape_tape: CommandTapeV5,
     expiry_ns: Box<[Option<i64>]>,
+    cancel_scopes: Option<CancelCreatorScopeV1>,
 }
 
 impl ChronologicalCommandTapeV1 {
@@ -32,7 +34,24 @@ impl ChronologicalCommandTapeV1 {
         Ok(Self {
             shape_tape: CommandTapeV5::new(offsets, commands)?,
             expiry_ns: expiry_ns.into_boxed_slice(),
+            cancel_scopes: None,
         })
+    }
+
+    pub fn with_cancel_scopes(mut self, scopes: CancelCreatorScopeV1) -> Result<Self, DomainError> {
+        if self.cancel_scopes.is_some() {
+            return Err(DomainError::InvalidShape(
+                "cancel scopes are already installed on the immutable tape",
+            ));
+        }
+        scopes.validate_tape((0..self.bars()).flat_map(|bar| self.commands_at(bar)))?;
+        self.cancel_scopes = Some(scopes);
+        Ok(self)
+    }
+
+    #[must_use]
+    pub fn cancel_scopes(&self) -> Option<&CancelCreatorScopeV1> {
+        self.cancel_scopes.as_ref()
     }
 
     #[must_use]
@@ -351,6 +370,25 @@ mod tests {
     fn command_bar_access_keeps_v5_bounds() {
         let tape = ChronologicalCommandTapeV1::new(vec![0, 0], vec![], vec![]).unwrap();
         let _ = tape.commands_at(tape.bars());
+    }
+
+    #[test]
+    fn scoped_tape_requires_cancel_and_real_unique_source_creators() {
+        let creator = command(1);
+        let mut cancel = command(9);
+        cancel.action = CommandAction::CancelAll;
+        let tape =
+            ChronologicalCommandTapeV1::new(vec![0, 0, 2], vec![creator, cancel], vec![None; 2])
+                .unwrap();
+        let scopes = CancelCreatorScopeV1::new(vec![9], vec![0, 1], vec![1]).unwrap();
+        assert!(tape.cancel_scopes().is_none());
+        let scoped = tape.clone().with_cancel_scopes(scopes.clone()).unwrap();
+        assert_eq!(scoped.cancel_scopes(), Some(&scopes));
+        assert!(scoped.with_cancel_scopes(scopes).is_err());
+        for (id, creator) in [(1, 1), (9, 42), (42, 1)] {
+            let scopes = CancelCreatorScopeV1::new(vec![id], vec![0, 1], vec![creator]).unwrap();
+            assert!(tape.clone().with_cancel_scopes(scopes).is_err());
+        }
     }
 
     #[test]

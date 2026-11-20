@@ -3,6 +3,7 @@
 
 use std::sync::Arc;
 
+use quantbt_domain::cancel_creator_scope::{CANCEL_CREATOR_SCOPE_SCHEMA_V1, CancelCreatorScopeV1};
 use quantbt_domain::chronological_commands::ChronologicalCommandTapeV1;
 use quantbt_engine::public_event_score::{
     PUBLIC_EVENT_SCORE_SCHEMA_V1, PublicEventScoreOutputV1, PublicEventScorePolicyV1,
@@ -80,6 +81,25 @@ impl NativeChronologicalRequestV2 {
     #[must_use]
     pub const fn tape(&self) -> &ChronologicalCommandTapeV1 {
         &self.tape
+    }
+
+    pub fn with_cancel_creator_scopes(
+        mut self,
+        scopes: CancelCreatorScopeV1,
+    ) -> Result<Self, String> {
+        self.tape = self
+            .tape
+            .with_cancel_scopes(scopes)
+            .map_err(|error| error.to_string())?;
+        self.fingerprint = request_fingerprint(
+            &self.template,
+            &self.tape,
+            self.requirements,
+            self.public_score_plan
+                .as_ref()
+                .map(NativePublicEventScorePlanV1::policy),
+        );
+        Ok(self)
     }
 
     #[must_use]
@@ -166,6 +186,19 @@ fn request_fingerprint(
     }
     if let Some(policy) = public_score {
         fingerprint_public_policy(&mut hash, policy);
+    }
+    if let Some(scopes) = tape.cancel_scopes() {
+        hash.bytes(CANCEL_CREATOR_SCOPE_SCHEMA_V1.as_bytes());
+        for values in [
+            scopes.command_indices(),
+            scopes.offsets(),
+            scopes.creator_indices(),
+        ] {
+            hash.usize(values.len());
+            for &value in values {
+                hash.i64(value);
+            }
+        }
     }
     hash.finish()
 }

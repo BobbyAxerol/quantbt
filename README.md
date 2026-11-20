@@ -431,7 +431,7 @@ result = bt.simulate(
 )
 ```
 
-For the source candidate's corrected Python chronology, provide verified UTC
+For the source candidate's explicit chronology, provide verified UTC
 `opening_times` in the same order/length as the close-labelled `df.index`:
 
 ```python
@@ -451,8 +451,13 @@ result = bt.simulate(data=df, order_commands=commands, symbols=["BTCUSDT"])
 Choose one joint OHLC/OLHC model before outcomes, not a favorable sequence per
 trade. This is modeled last-price/gross-cross execution, not observed intrabar
 ticks or exchange liquidation. V4 audit is single-pass plus independent
-accounting, not a hidden replay. Rust/NumBa/WFO/export/installed qualification
-is still pending; see the [scoped source report](docs/upgrades/q121-16/EVENT_CHRONOLOGY_PUBLIC_REPORT.md).
+accounting, not a hidden replay. Rust static/callback/prepared and scalar routes
+have bounded local qualification; this does not certify every Numba/WFO/export
+combination or the final installed release pair. The candidate also supports
+creator-based tag/prefix/campaign/cycle/level `CANCEL_ALL` scopes on V4: filters
+apply to actual working orders at dispatch, not a prior callback snapshot.
+AMEND retains creator identity; REPLACE creates a new one. Missing capability
+rejects explicitly. See the [current scoped report](docs/upgrades/q121-16/CHRONOLOGICAL_CANCEL_SCOPE_REPORT.md).
 
 | Profile | Intended use | Retained output |
 |---|---|---|

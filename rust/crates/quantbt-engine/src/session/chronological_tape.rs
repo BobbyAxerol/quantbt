@@ -141,6 +141,30 @@ impl FullSession {
         buffers: &mut StepBuffers,
         scratch: &mut TypedCommandScratch,
     ) -> Result<FullStepResult, String> {
+        self.step_chronological_typed_with_scopes_buffers(
+            bar,
+            commands,
+            expiry_ns,
+            output_mask,
+            materialize_rows,
+            buffers,
+            scratch,
+            None,
+        )
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    pub fn step_chronological_typed_with_scopes_buffers(
+        &mut self,
+        bar: usize,
+        commands: &[OrderCommandV5],
+        expiry_ns: &[Option<i64>],
+        output_mask: u8,
+        materialize_rows: bool,
+        buffers: &mut StepBuffers,
+        scratch: &mut TypedCommandScratch,
+        cancel_scopes: Option<&CancelCreatorScopeV1>,
+    ) -> Result<FullStepResult, String> {
         if self.chronology.is_none()
             || commands.len() != expiry_ns.len()
             || commands.iter().any(|command| command.expire_bar.is_some())
@@ -162,6 +186,7 @@ impl FullSession {
             output_mask,
             materialize_rows,
             buffers,
+            cancel_scopes,
         )?;
         match boundary_error {
             Some(error) => Err(error),

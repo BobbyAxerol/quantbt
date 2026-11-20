@@ -4496,6 +4496,8 @@ class NativeEventBackend:
             rows = commands if isinstance(commands, tuple) else tuple(commands)
             if not rows:
                 return ()
+            if self.config.chronology is not None:
+                return rows
             if not any(
                 command.action is OrderAction.CANCEL_ALL and self._has_string_cancel_scope(command)
                 for command in rows

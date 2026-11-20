@@ -6,6 +6,7 @@
 //! P0-compatible static reader remains on the established API 0.4 wire tape
 //! until its complete SoA migration is certified in a later execution phase.
 
+pub mod cancel_creator_scope;
 pub mod chronological_commands;
 pub mod commands;
 pub mod contingent_contract;

@@ -155,6 +155,34 @@ def prepare(projection, commands, native_ids=None):
     return codes, values, expiry
 
 
+def test_scope_compiler_failure_keeps_owner_unsubmitted_and_projection_unchanged(cold, monkeypatch):
+    owner = Owner(cold)
+    projection = cold.Projection(owner)
+    command = place(cold)
+    cancel = action(cold, "cancel_all", tag="entry")
+    function = cold.Projection.prepare
+    monkeypatch.setitem(function.__globals__, "validate_native_scopes", lambda *args, **kwargs: True)
+    name = function.__globals__["__package__"].rsplit(".", 1)[0] + ".core.chronological_cancel_scope"
+    module = ModuleType(name)
+    failure = ValueError("scope comparison budget exceeded")
+
+    def reject(*args):
+        raise failure
+
+    module.compile_cancel_creator_scopes = reject
+    monkeypatch.setitem(sys.modules, name, module)
+    before = (projection.sequence, dict(projection.sources), dict(projection.creators),
+              projection.commands, tuple(owner._id_values), dict(owner._commands_by_id))
+    with pytest.raises(ValueError, match="scope comparison budget exceeded") as caught:
+        prepare(projection, (command, cancel), (0, -1))
+    assert caught.value is failure
+    assert caught.value.quantbt_partial_owner is owner
+    assert caught.value.quantbt_unsubmitted_commands == (command, cancel)
+    assert projection.cancel_scope is None
+    assert before == (projection.sequence, projection.sources, projection.creators,
+                      projection.commands, tuple(owner._id_values), owner._commands_by_id)
+
+
 def step_payload(cold, *, events=(), fills=(), records=None, bar=1, semantic=0,
                  event_begin=0, fill_begin=0, equity=731.125, fee=0.0, funding=0.0,
                  rejected=0, canceled=0, positions=(1.0,)):

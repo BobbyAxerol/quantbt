@@ -39,7 +39,8 @@ def run_score(backend, *, idx, symbols, compiled, market_arrays, opens_arr,
         strategy_mode="static_commands", profile="score", bars=len(idx), symbol_count=len(symbols),
         required_capabilities=tuple(sorted(required))))
     if selection.resolved == "rust":
-        validate_native_scopes(ordered)
+        from ._native_event_rust import _require_r1_extension
+        validate_native_scopes(ordered, native_loader=_require_r1_extension)
     backend._record_runtime_route(selection)
     requirements = NativeEventScoreRequirements(need_trade_stats=True,
         need_context_fills=False, need_context_events=False, need_context_active_orders=False,

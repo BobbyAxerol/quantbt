@@ -4,6 +4,9 @@ use super::chronology::{
 };
 use super::*;
 
+#[path = "cancel_scope_tests.rs"]
+mod cancel_scope_tests;
+
 type Command = ([i64; CODE_WIDTH], [f64; VALUE_WIDTH], i64);
 
 fn market(bars: &[[f64; 4]]) -> Arc<FullMarketData> {

@@ -51997,6 +51997,37 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Native scoped CANCEL_ALL result /2026-11-20UTC:**
+[Report](../docs/upgrades/q121-16/CHRONOLOGICAL_CANCEL_SCOPE_REPORT.md)/
+[index](../docs/upgrades/q121-16/chronological_cancel_scope_result.json).
+1031current source/22harness/76domain/760engine/163execution/245FFI nodes and
+architecture qualified;18new Rust witnesses. One exact default0.4.4wheelb0e2074c,
+RECORD/origin/unchanged financial handshake/new scope capability.31account
+attempts yield28current logical bindings and three superseded callbacks;12static
+accounts reused,no old optimizer/study replay. Six exact static transition pairs,
+23current backend accounts/three prepared outputs/two future-metadata accounts
+qualified. Real callback stale-expansion and typed consumer code joins corrected;
+original wrong callback money/FAIL retained. Earlier prepared output cold-reused,
+not rerun;two remaining accounts prove live release. Seven guardedFAILs/three
+prelaunch refusals kept. Future-cold archive roster addition is independently
+reconciled with exact old source bytes,not an original guardPASS. Final host/
+two-hash/exact cleanup required byindex. No broader P0--P3/R04/R05/R07/16.7/16.8,
+installed/performance/venue/CIrelease promotion.
+
+**Native scoped CANCEL_ALL admission /2026-11-20UTC:**
+[Contract/qualification budget](../docs/upgrades/q121-16/CHRONOLOGICAL_CANCEL_SCOPE_ADMISSION.md),
+baseline3344025. Add opt-in immutable creator-index scope relation to the
+existing chronological owner/request,not Python snapshot-based cancel expansion
+or a separate account. Exact tag/prefix/campaign/cycle/level semantics and native
+pending/waiting eligibility; standard filters remain ANDed. No-scope legacy
+IDs/buffers/default fingerprints stay frozen; explicit capability/old-wheel
+rejection. Source/negative/library/FFI gates before one default local wheel and
+at most32tiny accounts with full output/accounting/retention/prefix parity.
+New3600commandseconds/18:45UTCstop,oneworker/thread,RSS512MiBsource/2GiBnative,
+scratch3GiB/retained96MiBplus16publication,reserve5GiBpluswholeforecast. Preserve
+all source versions/FAILs/costs;host two-hash/exact cleanup/local commit. No
+optimizer/fit/network/JIT/CIrelease; all remainingP0--P3/16.7/16.8stay required.
+
 **Selected multi-TP policy handoff result /2026-11-20UTC:**
 [Report](../docs/upgrades/q121-16/INTRABAR_POLICY_HANDOFF_REPORT.md)/
 [index](../docs/upgrades/q121-16/intrabar_policy_handoff_result.json).

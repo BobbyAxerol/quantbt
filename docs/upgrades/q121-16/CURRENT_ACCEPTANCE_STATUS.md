@@ -21,6 +21,21 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Native scoped cancellation,20November2026UTC:**
+[Report](CHRONOLOGICAL_CANCEL_SCOPE_REPORT.md)/
+[index](chronological_cancel_scope_result.json).1031current source/22harness/
+76domain/760engine/163execution/245FFI and architecture qualified;one exact
+b0e2074cwheel/capability/origin/financial handshake.31account attempts,28current
+logical bindings,three superseded callbacks;12static accounts not rerun.
+Six exact transition pairs,23backend/three prepared/two future-metadata accounts
+qualified. Actual callback stale-snapshot bug and typed consumer native event-code
+joins fixed;wrong old callback money and all seven guardedFAILs retained.
+Prepared tag cold-recovered,not replayed. Future-cold source-roster FAIL retained:
+only a new preimage archive,all original source bytes exact;fresh reconciliation,
+not original guardPASS. Host/two-hash/exact cleanup required byindex. Remaining
+P0--P3/R04/R05/R07/16.7/16.8 stay mandatory;no optimizer/fit/CIrelease/default/
+performance/venue or final installed-pair claim.
+
 **Selected multi-TP WFO policy handoff,20November2026UTC:**
 [Report](INTRABAR_POLICY_HANDOFF_REPORT.md)/
 [index](intrabar_policy_handoff_result.json). All34prior accounts/three public+

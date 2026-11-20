@@ -21,6 +21,7 @@ pub(super) struct OwnedChunk {
     codes: Vec<i64>,
     values: Vec<f64>,
     expiry: Vec<i64>,
+    cancel_scopes: Option<CancelCreatorScopeV1>,
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -94,6 +95,7 @@ pub(super) fn validate_input(
         codes: codes.to_vec(),
         values: values.to_vec(),
         expiry: expiry.to_vec(),
+        cancel_scopes: None,
     })
 }
 
@@ -121,13 +123,14 @@ pub(super) fn run_with_limit(
     for offset in 0..input.ptr.len() - 1 {
         let bar = input.first + offset;
         let (first, end) = (input.ptr[offset], input.ptr[offset + 1]);
-        let result = complete_native_step(
+        let result = complete_native_step_with_cancel_scopes(
             owner,
             bar,
             &input.codes[first * full::CODE_WIDTH..end * full::CODE_WIDTH],
             &input.values[first * full::VALUE_WIDTH..end * full::VALUE_WIDTH],
             &input.expiry[first..end],
             end - first,
+            input.cancel_scopes.as_ref(),
         );
         let boundary = match result {
             Ok(boundary) => boundary,
@@ -213,7 +216,21 @@ pub(crate) fn advance(
     values: PyReadonlyArray2<'_, f64>,
     expiry: PyReadonlyArray1<'_, i64>,
 ) -> PyResult<Py<PyDict>> {
-    let input = validate_input(
+    advance_with_cancel_scopes(owner, py, first, ptr, codes, values, expiry, None)
+}
+
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn advance_with_cancel_scopes(
+    owner: &mut FullReactiveSessionCore,
+    py: Python<'_>,
+    first: usize,
+    ptr: PyReadonlyArray1<'_, i64>,
+    codes: PyReadonlyArray2<'_, i64>,
+    values: PyReadonlyArray2<'_, f64>,
+    expiry: PyReadonlyArray1<'_, i64>,
+    scopes: Option<CancelCreatorScopeV1>,
+) -> PyResult<Py<PyDict>> {
+    let mut input = validate_input(
         owner,
         first,
         ptr.as_slice()?,
@@ -224,6 +241,10 @@ pub(crate) fn advance(
         expiry.as_slice()?,
     )
     .map_err(PyValueError::new_err)?;
+    if let Some(scopes) = &scopes {
+        crate::cancel_creator_scope::validate_rows(scopes, &input.codes)?;
+    }
+    input.cancel_scopes = scopes;
     let result = py.detach(|| run_owned(owner, &input));
     match result {
         Ok(None) => batch_snapshot(owner, py),

@@ -44,6 +44,7 @@ class RustChronologyProjection:
         self.anonymous = set()
         self.sequence = 0
         self.commands = ()
+        self.cancel_scope = None
         self.raw_active = ()
         self.defer_compaction = False
         owner.orders = []
@@ -62,7 +63,12 @@ class RustChronologyProjection:
         return self.owner._id_values[code]
 
     def step_native(self, core, bar, codes, values, expiry):
-        payload = core.step_chronological_v1(bar, codes, values, expiry)
+        options = {}
+        if self.cancel_scope is not None:
+            from .native_chronological_cancel_scope import scope_kwargs
+            options = scope_kwargs(self.cancel_scope, self.owner._module)
+        payload = core.step_chronological_v1(bar, codes, values, expiry,
+            **options)
         self.owner._chronology_last_payload = (payload, None, None)
         views = core.chronological_order_views_v1(True)
         self.owner._chronology_last_payload = (payload, views, None)
@@ -73,12 +79,22 @@ class RustChronologyProjection:
     def prepare(self, commands, codes, values, expiry):
         owner = self.owner
         try:
-            validate_native_scopes(commands)
+            scoped = validate_native_scopes(commands, native=getattr(owner, "_module", None))
+            scope = None
+            if scoped:
+                from ..core.chronological_cancel_scope import compile_cancel_creator_scopes
+                indexed = tuple((self.sequence + row, command) for row, command in enumerate(commands))
+                creators = {source: command for source, command in self.sources.items()
+                    if command.action in {OrderAction.PLACE, OrderAction.REPLACE}}
+                creators.update((source, command) for source, command in indexed
+                    if command.action in {OrderAction.PLACE, OrderAction.REPLACE})
+                scope = compile_cancel_creator_scopes(indexed, creators)
         except BaseException as error:
             error.quantbt_partial_owner = owner
             error.quantbt_unsubmitted_commands = tuple(commands)
             raise
         self.commands = tuple(commands)
+        self.cancel_scope = scope
         for row, command in enumerate(commands):
             source = self.sequence
             self.sequence += 1
@@ -95,6 +111,7 @@ class RustChronologyProjection:
                     owner._commands_by_id[command.order_id] = command
             if command.expires_at is not None:
                 expiry[row] = expiry_ns(command.expires_at)
+        owner._chronology_last_cancel_scope = self.cancel_scope
 
     def _state(self, fact):
         from .native_event import _ReactiveOrderState

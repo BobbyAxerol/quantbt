@@ -43,7 +43,12 @@ def transport(monkeypatch):
     module(".core.orders", OrderAction=NS(PLACE="place", REPLACE="replace"))
     module(".backends.native_event", NativeEventScoreRequirements=Requirements)
     compiler = module(".backends._native_event_rust")
+    compiler._require_r1_extension = lambda: None
     decoder = module(".backends.native_event_chronology_batch")
+    # This fixture certifies dispatch orchestration only, not typed ingress.
+    module(".backends.native_event_chronological_tape",
+           bind_commands=lambda *, chronology, compiled, commands, idx: (tuple(commands), "transport-fixture"),
+           validate_native_scopes=lambda commands, **kwargs: None)
 
     def load(suffix, filename):
         spec = importlib.util.spec_from_file_location(prefix + suffix, ROOT / "src/quantbt/backends" / filename)

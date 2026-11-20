@@ -13,13 +13,19 @@ ORDER_VIEWS_FIELDS = frozenset(("schema", "bundle_fingerprint", "bar_index",
                                "active_orders", "command_dispositions"))
 
 
-def validate_native_scopes(commands):
+def validate_native_scopes(commands, *, native=None, native_loader=None):
     """Reject filters absent from the native primitive ABI, never drop them."""
     for command in commands:
         if command.action is OrderAction.CANCEL_ALL and (
             command.tag is not None or command.tag_prefix is not None
             or any(key in command.metadata for key in ("campaign_id", "cycle_id", "level_id"))
         ):
+            if native is None and native_loader is not None:
+                native = native_loader()
+            if native is not None:
+                from .native_chronological_cancel_scope import require_scope_support
+                require_scope_support(native)
+                return True
             raise NotImplementedError(
                 "chronological Rust CANCEL_ALL tag/metadata scopes are not represented by the native command ABI")
 

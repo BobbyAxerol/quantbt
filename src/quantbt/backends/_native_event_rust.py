@@ -2924,6 +2924,9 @@ class RustReactiveSessionAdapter:
                 if self._full_contract
                 else batch.codes.nbytes + batch.values.nbytes + batch.expiry.nbytes
             )
+            if self._chronology_projection is not None and getattr(self._chronology_projection, "cancel_scope", None) is not None:
+                from .native_chronological_cancel_scope import scope_bytes
+                self.execution_counters["bytes_copied_to_rust"] += scope_bytes(self._chronology_projection.cancel_scope)
             self.execution_counters["pyo3_calls"] += 3 if self.chronology is not None else 1
             self.execution_counters["gil_reacquisitions"] += 3 if self.chronology is not None else 1
             self.execution_counters["command_bytes_copied"] = self.execution_counters["bytes_copied_to_rust"]

@@ -76,7 +76,8 @@ def run_static(backend, *, chronology, compiled, commands, level, plan, selectio
     ordered, timing_fingerprint = bind_commands(chronology=chronology, compiled=compiled,
         commands=commands, idx=idx)
     if selection.resolved == "rust":
-        validate_native_scopes(ordered)
+        from ._native_event_rust import _require_r1_extension
+        validate_native_scopes(ordered, native_loader=_require_r1_extension)
     requirements = replace(NativeEventScoreRequirements.public_reactive_contract(plan),
         need_terminal_orders=plan.keep_command_terminal_state,
         need_context_fills=False, need_context_events=False, need_context_active_orders=False,

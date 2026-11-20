@@ -387,6 +387,7 @@ def prepare_chronological_command_request(
     detail_row_limit: int | None = None,
     reuse_request: bool = True,
     native_order_ambiguity_capture_limit: int | None = None,
+    cancel_creator_scope=None,
 ):
     """Prepare exact UTC commands, optionally bypassing only Python L4 reuse."""
 
@@ -408,6 +409,8 @@ def prepare_chronological_command_request(
     with cache._lock:
         native, bundle = _native(cache)
         _template(template, native)
+        from .native_cancel_scope import validate_scope, scope_schema
+        cancel_creator_scope = validate_scope(native, cancel_creator_scope)
         score = _public_score(template.core)
         if score is not None:
             _match_public_score(score, trading_days=score[1]["trading_days"], bars=template.core.bars)
@@ -465,6 +468,8 @@ def prepare_chronological_command_request(
                 template.signature, _WORKLOAD, *arrays, (profile, limit),
             ))
             key = _public_score_key(key, score)
+            if cancel_creator_scope is not None:
+                key += (scope_schema(cancel_creator_scope), cancel_creator_scope.fingerprint)
         if key is not None:
             cached = cache._request_cache.get(key)
             if cached is not None:
@@ -481,6 +486,8 @@ def prepare_chronological_command_request(
                     raise ValueError("chronological public score request policy does not match template")
                 if cached.market_signature != cached.template.market.signature:
                     raise ValueError("chronological request fingerprint/header does not match native owner")
+                if getattr(cached.core, "cancel_creator_scope_schema", None) != scope_schema(cancel_creator_scope):
+                    raise ValueError("chronological cached cancel scope identity does not match requested policy")
                 if (
                     cached.template.core is template.core
                     and cached.template.market.core is template.market.core
@@ -490,7 +497,11 @@ def prepare_chronological_command_request(
         core = native.NativeChronologicalRequestCoreV2.from_template_command_tape(
             template.core, ptr, codes, values, expiry, present,
             output_profile=profile, detail_row_limit=limit,
+            **({} if cancel_creator_scope is None else {
+                "cancel_scope_" + name: value for name, value in cancel_creator_scope.as_native().items()}),
         )
+        if getattr(core, "cancel_creator_scope_schema", None) != scope_schema(cancel_creator_scope):
+            raise ValueError("chronological native cancel scope identity does not match requested policy")
         if _public_score(core) != score:
             raise ValueError("chronological public score request policy does not match template")
         record = NativePreparedRequest(
@@ -498,7 +509,8 @@ def prepare_chronological_command_request(
             template=template,
             signature=str(core.fingerprint),
             workload=_WORKLOAD,
-            request_bytes=int(sum(array.nbytes for array in arrays)),
+            request_bytes=int(sum(array.nbytes for array in arrays) + (0 if cancel_creator_scope is None
+                else sum(array.nbytes for array in cancel_creator_scope.as_native().values()))),
             market_signature=template.market.signature,
         )
         if key is not None:

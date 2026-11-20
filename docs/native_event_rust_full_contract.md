@@ -1122,6 +1122,33 @@ The route is not selected by `backend="auto"`, and it makes no claim for L2,
 queue priority, partial-fill matching, grid/DCA state machines, multi-symbol
 cross-margin, portfolio, package, or options execution.
 
+### Chronological Creator-Based Cancel Scopes Candidate
+
+The unpublished0.4.4 candidate adds separate capability
+`native_event_cancel_creator_scope_v1`. Explicit V4 `CANCEL_ALL` can combine
+tag/tag-prefix and campaign/cycle/level metadata with existing symbol/side/type/
+parent/group/OCO filters. Matching uses actual accepted live/waiting creator
+identities at dispatch. AMEND keeps that identity; REPLACE owns its new creator.
+Unknown/rejected/terminal/future creators cannot become targets by external-ID
+aliasing. MetadataNone keeps its declared matching semantics.
+
+Python prepares immutable int64 CSR predicates, not a stale list of per-order
+CANCEL commands. The existing Rust owner applies them; no second account,
+metadata matcher inside the financial loop or cross-run mutable cache is added.
+Prepared requests include the scope in immutable identity. No scope preserves
+the old path; an explicitly empty relation matches none. Old wheels reject a
+required capability before static execution or before a callback dispatch,
+retaining already committed owner state and unsubmitted commands on error.
+
+[Local qualification](upgrades/q121-16/CHRONOLOGICAL_CANCEL_SCOPE_REPORT.md)
+covers static/callback/low-retention/scalar/prepared paths, exact transition
+pairs and a fixed future-metadata prefix witness. A shared typed trace consumer
+now joins native CANCEL1/REPLACE2/AMEND3 codes correctly; that correction does
+not change native money or rewrite old output. Final installed1.2.1/0.4.4,
+whole-WFO/performance and remaining P0--P3/16.7/16.8 still have separate gates.
+This is linear chronological V4, not venue attached orders, an L2 queue claim,
+or a new native-currency package/coordinator contract.
+
 ### Chronological Native Event Net Outcomes Candidate
 
 The unpublished0.4.4 source adds capability

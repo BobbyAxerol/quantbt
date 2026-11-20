@@ -403,6 +403,37 @@ fn assert_batch_shape(py: Python<'_>, payload: &Py<PyDict>, first: usize, next: 
 }
 
 #[test]
+fn scoped_batch_checks_row_budget_before_source_identity_map_without_mutation() {
+    use numpy::{IntoPyArray, PyArray2, PyArrayMethods};
+    Python::initialize();
+    Python::attach(|py| {
+        let mut owner = flat_owner(2);
+        let before = state(&owner);
+        let rows = super::batch::MAX_ROWS + 1;
+        let ptr = vec![0_i64, 0, rows as i64].into_pyarray(py);
+        let codes = PyArray2::from_vec2(py, &vec![vec![-1_i64; full::CODE_WIDTH]; rows]).unwrap();
+        let values = PyArray2::from_vec2(py, &vec![vec![0.0; full::VALUE_WIDTH]; rows]).unwrap();
+        let expiry = vec![-1_i64; rows].into_pyarray(py);
+        let scope = CancelCreatorScopeV1::new(vec![9], vec![0, 0], vec![]).unwrap();
+        let error = super::batch::advance_with_cancel_scopes(
+            &mut owner,
+            py,
+            0,
+            ptr.readonly(),
+            codes.readonly(),
+            values.readonly(),
+            expiry.readonly(),
+            Some(scope),
+        )
+        .err()
+        .unwrap();
+        assert!(error.to_string().contains("row budget"));
+        assert_eq!(state(&owner), before);
+        assert!(owner.chronology_last_batch.is_none());
+    });
+}
+
+#[test]
 fn batch_getters_before_execution_and_failed_preflight_do_not_poison_owner() {
     Python::initialize();
     Python::attach(|py| {

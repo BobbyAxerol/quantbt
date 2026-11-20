@@ -787,13 +787,7 @@ impl FullSession {
         let expiry = expiry.exact_ns();
         let bar = self.validate_chronological_expiry(expiry)?;
         let mut order = Self::build_order(code, value, bar.map_or(-1, |bar| bar as i64));
-        if self
-            .chronology
-            .as_ref()
-            .is_some_and(|state| state.identity.retain_order_journal)
-        {
-            order.command_index = code[12];
-        }
+        order.command_index = code[12];
         order.expires_at_ns = expiry;
         Ok(order)
     }
@@ -1220,6 +1214,7 @@ impl FullSession {
         output_mask: u8,
         materialize_rows: bool,
         buffers: &mut StepBuffers,
+        cancel_scopes: Option<&CancelCreatorScopeV1>,
     ) -> Result<FullStepResult, String> {
         let opening_observation = self
             .chronology
@@ -1278,8 +1273,15 @@ impl FullSession {
             self.chronological_span(&sink, start);
             if !opening_liquidated {
                 let start = counts(&sink);
-                let (rejected, canceled) =
-                    self.process_commands(bar, codes, values, expiry, command_count, &mut sink)?;
+                let (rejected, canceled) = self.process_commands(
+                    bar,
+                    codes,
+                    values,
+                    expiry,
+                    command_count,
+                    &mut sink,
+                    cancel_scopes,
+                )?;
                 totals.2 += rejected;
                 totals.3 += canceled;
                 self.chronological_expire(

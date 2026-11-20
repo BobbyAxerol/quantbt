@@ -243,8 +243,39 @@ pub(crate) struct NativeChronologicalRequestCoreV2 {
 
 #[pymethods]
 impl NativeChronologicalRequestCoreV2 {
+    fn with_cancel_creator_scopes_v1(
+        &self,
+        command_indices: PyReadonlyArray1<'_, i64>,
+        offsets: PyReadonlyArray1<'_, i64>,
+        creator_indices: PyReadonlyArray1<'_, i64>,
+    ) -> PyResult<Self> {
+        let scopes = crate::cancel_creator_scope::decode(
+            Some(command_indices),
+            Some(offsets),
+            Some(creator_indices),
+        )?
+        .expect("explicit scoped request");
+        Ok(Self {
+            inner: Arc::new(
+                self.inner
+                    .as_ref()
+                    .clone()
+                    .with_cancel_creator_scopes(scopes)
+                    .map_err(PyValueError::new_err)?,
+            ),
+        })
+    }
+
+    #[getter]
+    fn cancel_creator_scope_schema(&self) -> Option<&'static str> {
+        self.inner
+            .tape()
+            .cancel_scopes()
+            .map(|_| quantbt_domain::cancel_creator_scope::CANCEL_CREATOR_SCOPE_SCHEMA_V1)
+    }
+
     #[classmethod]
-    #[pyo3(signature=(template,command_ptr,command_codes,command_values,expiry_ns,expiry_present,*,output_profile=0,detail_row_limit=None))]
+    #[pyo3(signature=(template,command_ptr,command_codes,command_values,expiry_ns,expiry_present,*,output_profile=0,detail_row_limit=None,cancel_scope_command_indices=None,cancel_scope_offsets=None,cancel_scope_creator_indices=None))]
     #[allow(clippy::too_many_arguments)]
     fn from_template_command_tape(
         _cls: &Bound<'_, PyType>,
@@ -256,6 +287,9 @@ impl NativeChronologicalRequestCoreV2 {
         expiry_present: PyReadonlyArray1<'_, bool>,
         output_profile: u8,
         detail_row_limit: Option<usize>,
+        cancel_scope_command_indices: Option<PyReadonlyArray1<'_, i64>>,
+        cancel_scope_offsets: Option<PyReadonlyArray1<'_, i64>>,
+        cancel_scope_creator_indices: Option<PyReadonlyArray1<'_, i64>>,
     ) -> PyResult<Self> {
         let profile = match output_profile {
             0 => StaticOutputProfile::Score,
@@ -278,7 +312,7 @@ impl NativeChronologicalRequestCoreV2 {
             }
             None => OutputRequirementsV1::resolve(profile),
         };
-        let tape = decode_tape(
+        let mut tape = decode_tape(
             template.inner.bar_count(),
             template.inner.instruments().len(),
             command_ptr.as_slice()?,
@@ -290,6 +324,15 @@ impl NativeChronologicalRequestCoreV2 {
             expiry_present.as_slice()?,
         )
         .map_err(PyValueError::new_err)?;
+        if let Some(scopes) = crate::cancel_creator_scope::decode(
+            cancel_scope_command_indices,
+            cancel_scope_offsets,
+            cancel_scope_creator_indices,
+        )? {
+            tape = tape
+                .with_cancel_scopes(scopes)
+                .map_err(|error| PyValueError::new_err(error.to_string()))?;
+        }
         let mut inner =
             NativeChronologicalRequestV2::new(Arc::clone(&template.inner), tape, requirements)
                 .map_err(PyValueError::new_err)?;

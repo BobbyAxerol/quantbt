@@ -13,6 +13,55 @@ use quantbt_engine::{
 
 type Command = (OrderCommandV5, Option<i64>);
 
+#[test]
+fn cancel_scope_changes_only_enabled_request_identity_and_keeps_retention_accounting() {
+    let prepared = template(&[[100.0; 4]; 3], ModeledPathV1::OHLC);
+    let mut first = place(1, Side::Buy, 1.0);
+    first.order_type = Some(OrderType::Limit);
+    first.limit_price = 90.0;
+    let mut second = first;
+    second.external_id = ExternalOrderId(2);
+    second.command_index = 2;
+    let mut cancel = place(9, Side::Buy, 0.0);
+    cancel.action = CommandAction::CancelAll;
+    cancel.symbol = None;
+    cancel.side = None;
+    cancel.order_type = None;
+    let rows: &[&[Command]] = &[&[], &[(first, None), (second, None)], &[(cancel, None)]];
+    let unscoped = request(Arc::clone(&prepared), rows, audit_requirements());
+    let repeated = request(Arc::clone(&prepared), rows, audit_requirements());
+    assert_eq!(unscoped.fingerprint(), repeated.fingerprint());
+    let scope = CancelCreatorScopeV1::new(vec![9], vec![0, 1], vec![1]).unwrap();
+    let scoped = unscoped
+        .clone()
+        .with_cancel_creator_scopes(scope.clone())
+        .unwrap();
+    assert_ne!(unscoped.fingerprint(), scoped.fingerprint());
+    assert_eq!(
+        unscoped.template().fingerprint(),
+        scoped.template().fingerprint()
+    );
+    let plain = unscoped.execute().unwrap();
+    let result = scoped.execute().unwrap();
+    assert_eq!(plain.output.accounting.score().canceled_count, 2);
+    assert_eq!(result.output.accounting.score().canceled_count, 1);
+    close(result.output.accounting.score().final_equity, 1000.0);
+    let score = request(
+        prepared,
+        rows,
+        OutputRequirementsV1::resolve(StaticOutputProfile::Score),
+    )
+    .with_cancel_creator_scopes(scope)
+    .unwrap()
+    .execute()
+    .unwrap();
+    assert_eq!(score.output.accounting.score().canceled_count, 1);
+    close(
+        score.output.accounting.score().final_equity,
+        result.output.accounting.score().final_equity,
+    );
+}
+
 fn market(bars: &[[f64; 4]]) -> FullMarketData {
     FullMarketData::new(
         (1..=bars.len() as i64).map(|bar| bar * 10).collect(),

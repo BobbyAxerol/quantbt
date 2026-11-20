@@ -6,6 +6,7 @@ use pyo3::IntoPyObjectExt;
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 use pyo3::types::{PyDict, PyTuple};
+use quantbt_domain::cancel_creator_scope::CancelCreatorScopeV1;
 use quantbt_domain::generated_chronology_contracts::{
     CHRONOLOGY_BUNDLE_FINGERPRINT, CONTRACT_CODE, CONTRACT_ID,
 };
@@ -19,7 +20,9 @@ mod batch;
 #[cfg(test)]
 mod batch_tests;
 mod capture;
-pub(crate) use batch::{NativeChronologyBatch, advance, batch_snapshot};
+pub(crate) use batch::{
+    NativeChronologyBatch, advance, advance_with_cancel_scopes, batch_snapshot,
+};
 
 const SNAPSHOT_SCHEMA: &str = "quantbt.native_event.chronology_step.v1";
 const MAX_TUPLE_CELLS: usize = 100_000;
@@ -167,6 +170,18 @@ pub(crate) fn step(
     values: PyReadonlyArray2<'_, f64>,
     expiry: PyReadonlyArray1<'_, i64>,
 ) -> PyResult<Py<PyDict>> {
+    step_with_cancel_scopes(owner, py, bar, codes, values, expiry, None)
+}
+
+pub(crate) fn step_with_cancel_scopes(
+    owner: &mut FullReactiveSessionCore,
+    py: Python<'_>,
+    bar: usize,
+    codes: PyReadonlyArray2<'_, i64>,
+    values: PyReadonlyArray2<'_, f64>,
+    expiry: PyReadonlyArray1<'_, i64>,
+    scopes: Option<&CancelCreatorScopeV1>,
+) -> PyResult<Py<PyDict>> {
     if owner.inner.chronological_profile().is_none()
         || owner.inner.event_contract_code != CONTRACT_CODE
     {
@@ -193,13 +208,17 @@ pub(crate) fn step(
             "invalid chronology bar or typed command buffer shapes",
         ));
     }
-    let boundary_error = complete_native_step(
+    if let Some(scopes) = scopes {
+        crate::cancel_creator_scope::validate_rows(scopes, codes.as_slice()?)?;
+    }
+    let boundary_error = complete_native_step_with_cancel_scopes(
         owner,
         bar,
         codes.as_slice()?,
         values.as_slice()?,
         expiry.as_slice()?,
         code_shape[0],
+        scopes,
     )
     .map_err(|message| session_runtime::step_error(py, &owner.inner, message))?;
     let payload = snapshot(owner, py)?;
@@ -213,6 +232,7 @@ pub(crate) fn step(
     Ok(payload)
 }
 
+#[cfg(test)]
 fn complete_native_step(
     owner: &mut FullReactiveSessionCore,
     bar: usize,
@@ -221,20 +241,50 @@ fn complete_native_step(
     expiry: &[i64],
     rows: usize,
 ) -> Result<Option<String>, String> {
+    complete_native_step_with_cancel_scopes(owner, bar, codes, values, expiry, rows, None)
+}
+
+#[allow(clippy::too_many_arguments)]
+fn complete_native_step_with_cancel_scopes(
+    owner: &mut FullReactiveSessionCore,
+    bar: usize,
+    codes: &[i64],
+    values: &[f64],
+    expiry: &[i64],
+    rows: usize,
+    scopes: Option<&CancelCreatorScopeV1>,
+) -> Result<Option<String>, String> {
     let mask = owner.inner.output_mask;
     if mask & full::OUTPUT_ACTIVE_ORDERS != 0 {
         return Err("chronology typed-step transport does not support legacy float active-order rows; request output mask 0..7 explicitly".to_owned());
     }
-    let (result, boundary_error) = owner.inner.step_with_buffers_retaining_commit(
-        bar,
-        codes,
-        values,
-        expiry,
-        rows,
-        mask & (full::OUTPUT_POSITIONS | full::OUTPUT_FILLS | full::OUTPUT_EVENTS),
-        false,
-        &mut owner.chronology_work_buffers,
-    )?;
+    let output_mask = mask & (full::OUTPUT_POSITIONS | full::OUTPUT_FILLS | full::OUTPUT_EVENTS);
+    let (result, boundary_error) = if let Some(scopes) = scopes {
+        owner
+            .inner
+            .step_with_cancel_creator_scopes_retaining_commit(
+                bar,
+                codes,
+                values,
+                expiry,
+                rows,
+                output_mask,
+                false,
+                &mut owner.chronology_work_buffers,
+                scopes,
+            )?
+    } else {
+        owner.inner.step_with_buffers_retaining_commit(
+            bar,
+            codes,
+            values,
+            expiry,
+            rows,
+            output_mask,
+            false,
+            &mut owner.chronology_work_buffers,
+        )?
+    };
 
     // Financial execution has committed. Save every owner-side result before any codec work.
     owner.chronology_last_base =

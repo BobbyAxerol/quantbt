@@ -1,6 +1,7 @@
 //! Optional observations for one typed output invocation, never account state.
 
 use super::{FullSession, FullStepResult, StepBuffers, TypedCommandScratch};
+use quantbt_domain::cancel_creator_scope::CancelCreatorScopeV1;
 use quantbt_domain::commands::OrderCommandV5;
 use quantbt_domain::execution_work::{
     ExecutionWorkProbeV1, ExecutionWorkRouteV1, ExecutionWorkSnapshotV1,
@@ -135,9 +136,10 @@ impl FullSession {
         output_mask: u8,
         buffers: &mut StepBuffers,
         scratch: &mut TypedCommandScratch,
+        cancel_scopes: Option<&CancelCreatorScopeV1>,
     ) -> Result<FullStepResult, String> {
         self.execution_work_step_active = self.execution_work.is_some();
-        let result = self.step_chronological_typed_with_buffers(
+        let result = self.step_chronological_typed_with_scopes_buffers(
             bar,
             commands,
             expiry_ns,
@@ -145,6 +147,7 @@ impl FullSession {
             false,
             buffers,
             scratch,
+            cancel_scopes,
         );
         self.execution_work_step_active = false;
         result

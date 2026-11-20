@@ -8,6 +8,7 @@ use std::sync::Arc;
 
 mod bar_controller_output;
 mod bar_controller_request;
+mod cancel_creator_scope;
 mod carry_request;
 mod chronological_output;
 mod chronological_public_score;
@@ -106,6 +107,7 @@ fn capabilities(py: Python<'_>) -> PyResult<Bound<'_, PyDict>> {
     values.set_item("native_wfo_signal_actual_work_v1", true)?;
     values.set_item("financial_bar_controller_actual_work_v1", true)?;
     values.set_item("native_event_chronological_step_v1", true)?;
+    values.set_item("native_event_cancel_creator_scope_v1", true)?;
     values.set_item("native_event_chronological_order_views_v1", true)?;
     values.set_item("native_event_chronological_order_journal_v1", true)?;
     values.set_item("native_event_executed_outcomes_v1", true)?;
@@ -6156,9 +6158,7 @@ struct NativeExecutionRunnerCore {
 impl NativeExecutionRunnerCore {
     fn take_runner(&mut self) -> PyResult<execution::NativeExecutionRunnerV1> {
         if self.closed {
-            return Err(pyo3::exceptions::PyRuntimeError::new_err(
-                "native execution runner is closed",
-            ));
+            return Err(pyo3::exceptions::PyRuntimeError::new_err("native execution runner is closed"));
         }
         self.runner.take().ok_or_else(|| {
             pyo3::exceptions::PyRuntimeError::new_err("native execution runner is unavailable")
@@ -6189,7 +6189,9 @@ impl NativeExecutionRunnerCore {
 impl NativeExecutionRunnerCore {
     fn order_ambiguity_snapshot_v1(&self, py: Python<'_>) -> PyResult<Option<Py<PyDict>>> {
         if self.closed {
-            return Err(pyo3::exceptions::PyRuntimeError::new_err("native execution runner is closed"));
+            return Err(pyo3::exceptions::PyRuntimeError::new_err(
+                "native execution runner is closed",
+            ));
         }
         let runner = self.runner.as_ref().ok_or_else(|| {
             pyo3::exceptions::PyRuntimeError::new_err("native execution runner is unavailable")
@@ -8065,6 +8067,8 @@ impl FullReactiveSessionCore {
         )
     }
 
+    #[pyo3(signature=(bar,codes,values,expiry,*,cancel_scope_command_indices=None,cancel_scope_offsets=None,cancel_scope_creator_indices=None))]
+    #[allow(clippy::too_many_arguments)]
     fn step_chronological_v1(
         &mut self,
         py: Python<'_>,
@@ -8072,8 +8076,28 @@ impl FullReactiveSessionCore {
         codes: PyReadonlyArray2<'_, i64>,
         values: PyReadonlyArray2<'_, f64>,
         expiry: PyReadonlyArray1<'_, i64>,
+        cancel_scope_command_indices: Option<PyReadonlyArray1<'_, i64>>,
+        cancel_scope_offsets: Option<PyReadonlyArray1<'_, i64>>,
+        cancel_scope_creator_indices: Option<PyReadonlyArray1<'_, i64>>,
     ) -> PyResult<Py<PyDict>> {
-        session_chronology::step(self, py, bar, codes, values, expiry)
+        let scopes = cancel_creator_scope::decode(
+            cancel_scope_command_indices,
+            cancel_scope_offsets,
+            cancel_scope_creator_indices,
+        )?;
+        if let Some(scopes) = &scopes {
+            session_chronology::step_with_cancel_scopes(
+                self,
+                py,
+                bar,
+                codes,
+                values,
+                expiry,
+                Some(scopes),
+            )
+        } else {
+            session_chronology::step(self, py, bar, codes, values, expiry)
+        }
     }
 
     fn chronological_snapshot_v1(&mut self, py: Python<'_>) -> PyResult<Py<PyDict>> {
@@ -8130,6 +8154,8 @@ impl FullReactiveSessionCore {
             .map_err(pyo3::exceptions::PyValueError::new_err)
     }
 
+    #[pyo3(signature=(first_bar,command_ptr,codes,values,expiry,*,cancel_scope_command_indices=None,cancel_scope_offsets=None,cancel_scope_creator_indices=None))]
+    #[allow(clippy::too_many_arguments)]
     fn advance_chronological_v1(
         &mut self,
         py: Python<'_>,
@@ -8138,8 +8164,29 @@ impl FullReactiveSessionCore {
         codes: PyReadonlyArray2<'_, i64>,
         values: PyReadonlyArray2<'_, f64>,
         expiry: PyReadonlyArray1<'_, i64>,
+        cancel_scope_command_indices: Option<PyReadonlyArray1<'_, i64>>,
+        cancel_scope_offsets: Option<PyReadonlyArray1<'_, i64>>,
+        cancel_scope_creator_indices: Option<PyReadonlyArray1<'_, i64>>,
     ) -> PyResult<Py<PyDict>> {
-        session_chronology::advance(self, py, first_bar, command_ptr, codes, values, expiry)
+        let scopes = cancel_creator_scope::decode(
+            cancel_scope_command_indices,
+            cancel_scope_offsets,
+            cancel_scope_creator_indices,
+        )?;
+        if scopes.is_some() {
+            session_chronology::advance_with_cancel_scopes(
+                self,
+                py,
+                first_bar,
+                command_ptr,
+                codes,
+                values,
+                expiry,
+                scopes,
+            )
+        } else {
+            session_chronology::advance(self, py, first_bar, command_ptr, codes, values, expiry)
+        }
     }
 
     fn chronological_batch_snapshot_v1(&mut self, py: Python<'_>) -> PyResult<Py<PyDict>> {

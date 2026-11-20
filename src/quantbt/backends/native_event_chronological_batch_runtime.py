@@ -35,7 +35,13 @@ def process_static_batch(owner, first, end):
     counters["native_batch_invocations"]=counters.get("native_batch_invocations",0)+1
     counters["pyo3_calls"]+=1
     try:
-        payload=owner._core.advance_chronological_v1(first,pointers,codes,values,expiry)
+        scope=getattr(projection,"cancel_scope",None)
+        options={};scope_nbytes=0
+        if scope is not None:
+            from .native_chronological_cancel_scope import scope_kwargs,scope_bytes
+            options=scope_kwargs(scope,owner._module);scope_nbytes=scope_bytes(scope)
+        payload=owner._core.advance_chronological_v1(first,pointers,codes,values,expiry,
+            **options)
         owner._chronology_last_batch=payload
         counters["gil_reacquisitions"]+=1
         counters["native_batches_completed"]=counters.get("native_batches_completed",0)+1
@@ -56,7 +62,7 @@ def process_static_batch(owner, first, end):
         projection._compact()
         counters["commands_compiled"]+=len(commands)
         counters["command_buffer_growths"]=owner._full_command_buffer.growth_count
-        byte_count=int(pointers.nbytes+codes.nbytes+values.nbytes+expiry.nbytes)
+        byte_count=int(pointers.nbytes+codes.nbytes+values.nbytes+expiry.nbytes+scope_nbytes)
         counters["bytes_copied_to_rust"]+=byte_count
         counters["command_bytes_copied"]=counters["bytes_copied_to_rust"]
         counters["native_batch_tuple_cells"]=counters.get("native_batch_tuple_cells",0)+batch.tuple_cells
