@@ -21,6 +21,20 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**2026-11-20 remaining reactive compositions:**
+[Report](REACTIVE_COMPOSITION_REPORT.md)/[index](reactive_composition_result.json).
+Nine owner/retention compositions each144maincalls,18freshreferences/ninepost-
+release/twobatchlocal controls:1325invocations/1917requestedslots,not inferred
+native starts. Pythoncallback,Rustcallback,sparse/block/batchaudit/scalar and
+original metric-witness process;allnineparent/finalchildplateaus0spread/slope,
+released5FD/1thread/0children. Actualnumericrows1476starts/45688commands/fills/
+183674steps;callback/processunknowns not fabricated.36expected exceptions,
+fullcold12787files/20475333logicalbytes;one initial sourceFAILretained,no finance
+retry/build/optimizer/fit. Test-owned Rustcallbackreuse,unavailable batch error
+terminalgetter/killedchildUNKNOWN explicit;not wholeWFO/performance/installed
+or all-ownerPASS. Host/twohash/exactscratchcleanup required byindex.
+Otherowners/work/P0--P3/16.7/16.8OPEN.
+
 **2026-11-20 consumer resources:**
 [report](CONSUMER_RESOURCE_REPORT.md)/[index](consumer_resource_result.json).
 Canonical/research APF,ReportingCache andStudySink/StudyArchive each144cycles;

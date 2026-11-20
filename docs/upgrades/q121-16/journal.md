@@ -1419,3 +1419,20 @@ Strict observed0/6and prior16.4limits stay unchanged. Parent16.6shared replay/
 numeraire/presets,16.7telemetry/performance/carry/soak and16.8artifact/handoff
 remain separate; no whole-guide, economic edge, portable/public consumer or
 release-ready claim. No next-phase execution was activated.
+
+## 2026-11-20 - Remaining Reactive Owner Resource Compositions
+
+[Report](REACTIVE_COMPOSITION_REPORT.md)/[index](reactive_composition_result.json).
+Baseline442ef08; nine compositions144maincalls each,18freshreferences/nine
+postrelease/twobatchlocal controls:1325invocations/1917requestedslots. Exact
+existingb0e2074cwheel/416Rust inputs; no SDK/Rust/default change,financial retry,
+optimizer/fit/build/JIT/network.36expected exceptions kept; all parent/final-
+childplateaus0spread/slope,released5FD/1thread/0children. Cold12787files/
+20475333logicalbytes;numeric measured1476starts/45688commands/fills/183674steps,
+not counts inferred for callback/process.19prefinance/21later source nodes and
+final publication nodes distinguished. Original source-importFAIL preserved;
+review fixed baseline/transient retention beforefinance. Cold-only mappings
+preserve localbar0/metric audit-plus-score; no account rerun. Batch getter absent,
+killed-child terminalworkUNKNOWN,auxiliarythreadplan4/sampledoneOSthread and
+test-owned callbackreuse explicit. Host/twohash/exactscratchcleanup required.
+Otherowners/work/P0--P3/16.7/16.8 remainOPEN,noCIrelease.

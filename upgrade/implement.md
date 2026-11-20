@@ -51997,6 +51997,46 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Remaining reactive compositions result /2026-11-20UTC:**
+[Report](../docs/upgrades/q121-16/REACTIVE_COMPOSITION_REPORT.md)/
+[index](../docs/upgrades/q121-16/reactive_composition_result.json).
+Nine owner/retention compositions each144maincalls plus18freshreferences/nine
+postrelease/twobatchlocal controls:1325actualinvocations/1917requestedslots,
+not inferred native starts. Full output/independent money,actualreset/cancel/
+fault/recovery/stale-view and escaped assertionsPASS;36expected original errors.
+Measurednumericrows1476starts/45688commands/fills/183674steps,callback/process
+unknowns explicit. Allnineparent/finalmetricchildplateaus0spread/slope,released
+5FD/1thread/0children.19source nodes beforefinance,21cold/source then final
+publication nodes inindex;one initialsourceimportFAILretained,no financial
+retry/build/JIT/optimizer/fit. Exactb0e2074cwheel/416Rust inputs unchanged.
+Pythonfreshsessions/test-owned RustcallbacksameCorereuse remain distinct.
+Batcherror terminalgetterunavailable;callbackboundary/work are not fulljournal.
+Killedprocess terminalworkUNKNOWN;auxiliarythreadplan4/sampledoneOSthread is
+not one-threadbenchmarkproof. Cold12787files/20475333logicalbytes;host/twohash/
+exactscratchcleanup/localcommit required. Otherlegacy/directowners,
+wholeWFO/work/performance/P0--P3/16.7/16.8 remainmandatory,noCIrelease.
+
+**Remaining reactive compositions admission /2026-11-20UTC:**
+[Nine owner/retention plan](../docs/upgrades/q121-16/REACTIVE_COMPOSITION_ADMISSION.md),
+baseline442ef08. Six identities:Pythoncallback,Rustcallback,metric-witness
+process,sparse,block,candidatebatch;numericthree have audit/scalar separately.
+Reuse existing authored128bar/constant100/1000capital/fee1of128oracle and exact
+b0e2074cwheel with416Rust inputs. Two fresh referencecalls+144main+onefresh
+postrelease per composition;two extra batchlocal-rejection controls. Maximum
+1325invocations/1917requestedslots,not inferred actualstarts;zero optimizer/
+fits/oldstudyreplay/build/network. Pythonfreshsessions retainpublicpreparation;
+RustcallbacksameCore uses explicit test-owned factoryreuse,not new publicAPI.
+Actual reset/cancel/fault/recovery/stale/escaped outputs and sourceinputrights
+are checked perowner,not inferred fromR1or metric_executorNone. Seal allsource/
+negative/architecture and pilotforecast before ramps;keep unknown killed-child
+work and unsupporteddiagnostics explicit. New02:00UTCNov21hardstop/7200command
+secondsincl240metadata+360custody,onefinancialworker/thread,source512MiB/runtime
+tree2GiB,scratch128MiB,retained192MiBplus16publication/Git,5GiBreserve pluswhole
+forecast. Locked64/96/128spread<=max8MiB/5%RSS64,slope<=65536Bpercycle,fixedrefs/
+releasedOSowners;completeoutputcaps unchanged,losslessshardedmanifests allowed.
+REGISTERED_NOT_RUN;host/twohash/exactscratchcleanup/localcommit required.
+Other legacy/direct/work/performance/P0--P3/16.8remainmandatory,noCIrelease.
+
 **RC11 consumer/scoped RC12 resource result /2026-11-20UTC:**
 [Report](../docs/upgrades/q121-16/CONSUMER_RESOURCE_REPORT.md)/
 [index](../docs/upgrades/q121-16/consumer_resource_result.json).
