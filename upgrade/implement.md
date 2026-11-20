@@ -51997,6 +51997,38 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Reactive calendar actual process/public result /2026-11-20UTC:**
+[report](../docs/upgrades/q121-16/REACTIVE_CALENDAR_WFO_ACTUAL_REPORT.md),
+[index](../docs/upgrades/q121-16/reactive_calendar_wfo_actual_result.json).
+Seven actualcases/38dispatches/41slots: scalar M4/process M1/fullsample fixed
+batch M5/originalmetric IS+observerlocal/process/twoexpectedcallbackerrors.
+1,181native scalar visits/1,601accountsteps/1,244callbacks,32applicableowners/
+9coldN/A/3sharedcallback-only;69logicaltasks=41entered+22NOT_STARTED+6CACHE_HIT.
+Three failed batch onebar prefixes retain finalized reducer populations but
+incomplete calendars/failed execution; not repaired tosuccess.13completeaccount
+arithmetic controls within1e-9/maximum3.64e-12;28savedfinancialwindows exact,
+12,292encodednodes,local/processmetric/RNG PASS.79currentpure/tenpublication/
+architecture PASS; fourharness/coldFAILs and originals preserved,0accountrerun/
+optimizer/fit/build. Actual IPC/calendar scoped qualification now present, not
+wholework/externalmetric/oldlostshadow proof. c02dc97bwheel retained; twohosthash
+passes/inactive stagingcleanup/localcommit required byindex. RemainingR04--R07/
+16.7/16.8/P0--P3/finalinstalled/CIreleaseOPEN;no oldstudyreplay/defaultpromotion.
+
+**Reactive calendar actual process/public admission /2026-11-20UTC:**
+[contract](../docs/upgrades/q121-16/REACTIVE_CALENDAR_WFO_ACTUAL_ADMISSION.md),
+baselinebb3053c/full completion authority. Seven finite cases,38native dispatches/
+41slots: public M4scalar/M1process/M5batch-local, originalmetriclocal/process
+IS+observerforward and two callback failures;0optimizer/fit/build. Fixed Phase76
+180D/45D/monthly or M5fullsample, same20k/fees/MM/slippage/funding/reset-flat.
+Fresh c02dc97b staging/RECORD/origin/handshake/zero-account ingress and independent
+oracle negatives before finance; firstscalar pilot then wholequeueforecast.
+Everyoriginal raw output/error/task/epoch/PID/triplet before assertions, no
+account retry or old study replay. Cap1800commandseconds incl180pub/120each,
+hardstop04:00UTC,1financial/numericworker/RSS2GiB(source512MiB),256MiBscratch/
+96MiBretained/5GiB+remainingpeak. Source/coldgate before native; two host hash
+passes/inactive cleanup/localcommit. Actual source joins don't silently close
+externalmetric/wholeleaf/sixcounter/R05/R06/R07/16.8/P0--P3/CIrelease.
+
 **Reactive calendar process/WFO source result /2026-11-20UTC:**
 [report](../docs/upgrades/q121-16/REACTIVE_CALENDAR_WFO_SOURCE_REPORT.md),
 [index](../docs/upgrades/q121-16/reactive_calendar_wfo_source_result.json).

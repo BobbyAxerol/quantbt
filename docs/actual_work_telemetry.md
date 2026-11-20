@@ -14,7 +14,8 @@ Bankruptcy remains censored for meta eligibility. The
 [current native](upgrades/q121-16/TERMINAL_SCORE_CALENDAR_NATIVE_REPORT.md) and
 [actual direct controls](upgrades/q121-16/TERMINAL_SCORE_CALENDAR_ACTUAL_REPORT.md)
 subsequently qualify the exact `c02dc97b...` wheel within their bounded scopes.
-Process/public-WFO calendar integration has separate source-only qualification
+Process/public-WFO calendar integration now has separate
+[actual scoped qualification](upgrades/q121-16/REACTIVE_CALENDAR_WFO_ACTUAL_REPORT.md)
 below; it is not inferred from those direct controls.
 
 ```python
@@ -130,8 +131,9 @@ off-on checks; one baseline has a retained wrapper failure and cold projection.
 Those earlier controls exposed a terminal calendar difference between every-bar
 and sparse execution; their original receipt is not a metric-parity PASS. The
 later terminal correction/direct controls above close the registered scalar
-metric parity gap without adding account work. Whole-leaf and actual process/
-public-WFO calendar qualification remain open. V1 `scored_bars=None` and all
+metric parity gap without adding account work. Scoped actual process/public-WFO
+calendar controls are now qualified below; whole-leaf/whole-study completeness
+remains open. V1 `scored_bars=None` and all
 six-counter/whole-study limitations below are unchanged. Use only with an
 appropriately qualified wheel.
 
@@ -160,8 +162,11 @@ capture. Read calendar facts separately from physical/reducer V1. Request V1/V2
 identity is unchanged; calendar opts into request identity V3. Process transport
 binds request/session/generation/PID and validates all three owner receipts before
 acceptance, retaining raw rejection/error custody without a financial retry.
-Source tests cover scalar/original-metric/process/batch/cold-OOS wiring but do
-not certify actual IPC or current public-WFO runtime. A disabled scalar scorer
+Source tests cover scalar/original-metric/process/batch/cold-OOS wiring. The
+later actual controls additionally qualify seven fixed cases with original
+task/window/child identity,1,181native scalar visits and distinct account/callback
+units. They do not qualify all studies or external Python metric reductions.
+A disabled scalar scorer
 stays NOT_APPLICABLE, not zero; external Python metrics need their own authority.
 Only `native_work.receipt.scored_bars` in the validated calendar view represents
 actual native visits. Its summary V1-style `scored_bars` remains unavailable;

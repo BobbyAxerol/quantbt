@@ -21,6 +21,20 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Actual calendar process/public WFO,20November2026UTC:**
+[report](REACTIVE_CALENDAR_WFO_ACTUAL_REPORT.md),
+[index](reactive_calendar_wfo_actual_result.json). Seven cases/38original native
+dispatches/41slots,32applicableowners/1,181actual scalar visits/1,601accountsteps/
+1,244callbacks;9coldN/A/3sharedcallback-only owners.69logicaltasks=41entered+
+22NOT_STARTED+6CACHE_HIT, not69accounts. Three failed batch prefixes/two expected
+callback errors retained.13account arithmetic checks within1e-9;28savedfinancial
+windows exact/12,292encodednodes; local/process originalmetric/RNG checks PASS.
+79currentpure/tenpublication/architecture PASS; fourharnessFAILs kept,0account
+retry/build/optimizer/fit. Actual scoped IPC/calendar now qualified; native
+visits are not externalPython reduction or whole-sixcounter authority. Exact
+staging/hosthashpasses/inactive cleanup required byindex. RemainingR04--R07/
+16.7/16.8/P0--P3/finalinstalled/CIrelease OPEN; no old study replay.
+
 **Calendar process/WFO source,20November2026UTC:**
 [report](REACTIVE_CALENDAR_WFO_SOURCE_REPORT.md),
 [index](reactive_calendar_wfo_source_result.json). Default-off calendar capture
@@ -2478,7 +2492,7 @@ No requirement is added to the guide's310records/96WPs.
 |R01 /16.5 |CLOSED_SCOPED: approved1MiBreport scope, complete source bounds and15actual whole-packet controls qualified; all old failures/operational exceptions retained. |Preserve the final V2evidence; no further Packet A account rerun. Final installed/portable artifact work remains R08. |
 |R02 /16.5 |Archive row-order playback does not prove strict sequence, true venue queue/latency or calibrated cost fidelity |Owner accepted the release-claim limitation: keep these missing claims BLOCKED and bounded/modeled integration usable with its declared assumptions. No extra download or synthetic-as-observed relabeling; not full-guide PASS. |
 |R03 /16.6 |CLOSED_SCOPED:11controls/fourpilots/five730Daccounts, economics and all52registered visual requests/12preset identities qualified; registered economics reports no material gain within scope |Preserve accounts/visuals without rerun. Final installed-source qualification remains R08. FX invalidity and modeled TA timing/USD index-point instrument stay explicit; no peg or standalone-equity addition. |
-|R04 /16.7 |Current batch/reuse/cold-OOS and original-metric active inprocess/process/mature-meta controls now have scoped public/native proof; first shadow public/RNG/144-slot ledger is lost |Complete expected-leaf/error/unreturned and scoring authority,keeping missing-first-public disposition explicit. 1,386native returns/six archives/864trial rows/30returned models do not prove whole-work/sixcounter/scored-bars or installed-core qualification. No optimizer replay merely to manufacture lost evidence. |
+|R04 /16.7 |Current batch/reuse/cold-OOS and original-metric active inprocess/process/mature-meta controls have scoped public/native proof; new calendar controls join38dispatches/41slots/69logicaltasks and1,181actual native scalar visits; first shadow public/RNG/144-slot ledger remains lost |Complete broader expected-leaf/error/unreturned and external-metric/whole-work authority,keeping missing-first-public disposition explicit. Current bounded native calendars and historical1,386returns/six archives/864trial rows/30models do not prove all-work/sixcounter or installed-core qualification. No optimizer replay merely to manufacture lost evidence. |
 |R05 /16.7 |Historical1.106559p50finding stays; current matched latency subgate PASS but strict overall INCONCLUSIVE for whole-work support; cold median remains slower |Use current matched report and Mode1 authority review. Two inspected legacy prefixes support source-derived successful starts,not scoring progress/all timing calls. Preserve locked p50/p95/RSS gates and every failure;do not rerun a study solely to manufacture missing old counters. |
 |R06 /16.7 |28adopted origins/3,584terminal attempts,typed28/MET/four continuous accounts retained;2,815unchanged/78changed/135added-source census,all50previous inventory-only rows now have named source dispositions |Do not rerun optimizer. Original public-returnFAIL/lostPythonwork stay explicit. Source boundaries are not global binary parity. Complete finite final import/setup,financial-window/default-field,handshake/permitted-wrapper and affected current-artifact accounting witnesses;no account mutator change identified here. Old work/missing support/current-binary long-account equivalence are not invented. |
 |R07 /16.7 |Registered visual scope closed in16.6; static/numeric R1 bounded lifetime/resource proofs now exist, while remaining owner/refcount/cancel/composition coverage stays OPEN |Preserve52requests/446pages/944exports and qualified owner evidence without rerun. Complete distinct remaining lifetimes under the owner map; peak RSS or one Core never certifies all routes. Any scope exclusion needs a named claim and owner approval. |
