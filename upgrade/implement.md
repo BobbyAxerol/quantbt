@@ -51997,6 +51997,39 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Actual scoring-calendar result /2026-11-20UTC:**
+[report](../docs/upgrades/q121-16/SCORING_CALENDAR_ACTUAL_REPORT.md),
+[index](../docs/upgrades/q121-16/scoring_calendar_actual_result.json).
+17originalnative dispatches/21accountslots;270measuredscalarvisits/12applicable
+owners;sixoff/on fullfinancial/accounting/reset/directcalendarchecksPASS.269
+distinct sourceassertions+sixpublicationcontrols;batch-offwrapperFAIL/raw kept,
+financialbaselinecold-derived/notoriginalpublicsuccess;twoexpectedcallbackerrors.
+Zeroaccountretry/Rust/build/optimizer/fit. Runtime-specificliquidation32versus3
+visits exposeslegacymeasurementgap:daily1/Sharpe0/PF+inf versusbar3/Sharpe-54.2178/
+PF0 atsameequity0/DD100%. MetricprofileparityOPEN;source/contract/undefined/
+bankruptcy diagnosis fromsavedaccounts ismandatory before equivalentWFOclaims.
+Do notforcecountertailorretunemethods. Sourceworkeranalysiscapexception retained,
+notPASS;prospectiveaggregate64MiB/oldcapkept. Exactpreimages/outputs/twohosthash
+passes/inactivecleanup/commit requiredbyindex. Process/WFO/wholeleaf/sixcounter/
+R04/remaining16.7/16.8/P0--P3/finalinstalled/performance/CIrelease remainOPEN.
+
+**Actual scoring-calendar control admission /2026-11-19UTC:**
+[contract](../docs/upgrades/q121-16/SCORING_CALENDAR_ACTUAL_ADMISSION.md),
+baseline156b3c5/fullcompletionauthority. Exact03fbdb24wheel,17literal dispatches/
+21accountslots:regular/sparse/block/batch/mixed/auditoff-onpairs pluscallback/
+finalerror,absoluteoffsetandeverybar/sparseliquidation. Predict270completed
+scalarvisits/12applicableowners,notmeasured;sharedcallback/auditunavailable.
+Countactualreducer calls:everybarcontinuespostliquidation,sparsecanstop;do not
+forceashortprefixorcross-runtime metric equivalence. Fullraw/public/error
+capturebeforeasserts,independentfinance/calendaroracles,reset/outputcustody,
+pilotpairbeforeunchangedremainingroster. Disjointsourceoracleworker,freeze/
+pure/architecture/exactstage/zeroaccountingress beforefinance.23:29--01:00UTC,
+1800commandsincl180publication,1financialworker/thread,RSS2GiB/source512MiB,
+128MiBscratch/64MiBretained/5GiB+192MiBforecast,24MiBanalysisincl6MiBsidecar.
+Twohosthashpasses/exactinactivecleanup/preimages/commit;noRust/build/optimizer/
+fit/oldstudy/network/CI/release. Process/WFO/wholeleaf/sixcounter/remaining
+R04/16.7/16.8/P0--P3/finalinstalledstillrequired.
+
 **Scoring-calendar native result /2026-11-19UTC:**
 [report](../docs/upgrades/q121-16/SCORING_CALENDAR_NATIVE_REPORT.md),
 [index](../docs/upgrades/q121-16/scoring_calendar_native_result.json).

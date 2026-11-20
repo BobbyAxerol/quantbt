@@ -1,6 +1,6 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
-19 November 2026, UTC. **PARTIAL_ACCEPTANCE / 16.5_SCOPED_COMPLETE / 16.6_SCOPED_COMPLETE / 16.7_AND_16.8_OPEN**.
+20 November 2026, UTC. **PARTIAL_ACCEPTANCE / 16.5_SCOPED_COMPLETE / 16.6_SCOPED_COMPLETE / 16.7_AND_16.8_OPEN**.
 This is the current-status reconciliation under existing Q121-16.5--16.8 and
 N01--N05, not a new phase, execution grant or replacement receipt. The unified
 [plan](../../../upgrade/implement.md#q121-night-package) remains authoritative.
@@ -20,6 +20,19 @@ soak/resources, then16.8final-source/artifact/installed/coverage/docs/handoff.
 No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
+
+**Actual reactive calendar,19-20November2026UTC:**
+[report](SCORING_CALENDAR_ACTUAL_REPORT.md),[index](scoring_calendar_actual_result.json).
+17original dispatches/21accountslots,270measured scalar visits/12applicableowners,
+six off/on fullfinancial comparisons/accounting/reset/nativecalendarscopesPASS.
+269current sourceassertions+sixpublicationcontrols;one wrapperFAIL kept and
+financialbaselinecold-derived,notoriginalpublicsuccess;twoexpectedcallbackerrors.
+Noaccountretry/build/optimizer/fit. Everybar liquidation32visits versus sparse3
+revealslegacy populationgap:daily1/Sharpe0 versusbar3/Sharpe-54.2178 atsame
+equity0/DD100%. Metricprofile equivalence is OPEN,notPASS;reuse saved accounts
+forcontract diagnosis. Sidecaranalysiscap exceptionretained,notresourcePASS.
+Process/WFO/wholeleaf/sixcounter/R04/remaining16.7/16.8/P0--P3/installed/CIrelease
+remainOPEN. Hostcustody/exactinactivecleanup requiredbyfinalindex.
 
 **Reactive scoring-calendar native,19November2026UTC:**
 [report](SCORING_CALENDAR_NATIVE_REPORT.md),[index](scoring_calendar_native_result.json).

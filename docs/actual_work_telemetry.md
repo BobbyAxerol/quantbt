@@ -111,8 +111,13 @@ owners have no candidate bar receipt. `calendar=False` remains the default;
 old wheels reject the opt-in before execution. The
 [native qualification](upgrades/q121-16/SCORING_CALENDAR_NATIVE_REPORT.md) now
 executes the full domain/engine/FFI library rosters and verifies the exact
-`03fbdb24...` wheel surface. Actual public-loop calendar controls and process/WFO
-transport qualification remain open. The generic `capture_actual_work` API does not yet
+`03fbdb24...` wheel surface. The [actual direct controls](upgrades/q121-16/SCORING_CALENDAR_ACTUAL_REPORT.md)
+now measure270visits across12applicable owners with bounded accounting/reset/
+off-on checks; one baseline has a retained wrapper failure and cold projection.
+Every-bar can continue reducer visits after liquidation while sparse stops.
+That exposes an unresolved legacy return-population/metric-profile difference,
+not a telemetry-induced financial change or metric-parity PASS. Process/WFO
+transport and whole-leaf qualification remain open. The generic `capture_actual_work` API does not yet
 enable this calendar option. V1 `scored_bars=None` and all six-counter/whole-study
 limitations below are unchanged. Use only with an appropriately qualified wheel.
 
