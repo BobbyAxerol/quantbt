@@ -684,9 +684,19 @@ def _engine_event_v2(
     slippage:               float,
     use_funding:            bool,
     event_contract_code:    int,
+    ambiguity_evaluated=None,
+    ambiguity_first_bar=None,
+    ambiguity_first_code=None,
 ):
     if event_contract_code != EVENT_CONTRACT_V2_NEXT_BAR_CLOSE and event_contract_code != EVENT_CONTRACT_V3_NEXT_OPEN:
         raise ValueError("compiled event kernel supports only legacy V2/V3, not chronological V4")
+    if ambiguity_evaluated is not None:
+        if (ambiguity_first_bar is None or ambiguity_first_code is None
+                or len(ambiguity_evaluated)!=n_commands or len(ambiguity_first_bar)!=n_commands
+                or len(ambiguity_first_code)!=n_commands):
+            raise ValueError("complete optional order ambiguity buffers required")
+    elif ambiguity_first_bar is not None or ambiguity_first_code is not None:
+        raise ValueError("complete optional order ambiguity buffers required")
     equity_curve = np.zeros(n_bars, dtype=np.float64)
     pos_out      = np.zeros((n_bars, n_syms), dtype=np.float64)
     fee_arr      = np.zeros(n_bars, dtype=np.float64)
@@ -1006,6 +1016,11 @@ def _engine_event_v2(
                 closes[i, sym], slippage,
             )
             trigger_armed[oid] = armed
+            if ambiguity_evaluated is not None:
+                ambiguity_evaluated[oid] = True
+                if ambiguity != 0 and ambiguity_first_code[oid] == 0:
+                    ambiguity_first_bar[oid] = i
+                    ambiguity_first_code[oid] = ambiguity
             fill_reason[oid] = reason
             fill_ambiguity[oid] = ambiguity
 

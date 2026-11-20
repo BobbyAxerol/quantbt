@@ -1,5 +1,26 @@
 # Q121-16 Journal
 
+## 2026-11-20 - Primary Order Ambiguity Python History
+
+[Report](ORDER_AMBIGUITY_SOURCE_REPORT.md)/[index](order_ambiguity_source_result.json):
+four pre-patch history gaps reproduced; first matcher ambiguity now survives
+fill/cancel/expiry/amend and replace starts new instance.272distinct current
+source nodes (271fresh+one cold-original assertions),89original Python public
+returns,48frontier regressions/fullcold/old financial and lifecycle parity PASS.
+Source code2/bar1 stays separate from eventual fill0, never-observed from known
+zero; coordinate/window/immutable copies explicit. One enum1 oracle FAIL kept,
+actual account reused cold, no finance retry. Initial frontier forecast96 was
+double counted, actual full matrix48; no duplicate executions to match count.
+Native reader unavailable/omitted rather than caller-injected AVAILABLE; zero
+native/JIT/optimizer/build. Read-only reviewer/disjoint test writer closed before
+seals. Host two-hash/exact inactive scratch cleanup required byindex; source,
+owner hunk/artifacts/FAILs/data/alphas/env/cache kept. Rust/FFI/chronology/CountOnly/
+checkpoint/compiled Numba/installed qualification and fullP0--P3/16.7/16.8remain
+mandatory, not waived; noCI/release/default/performance promotion.
+Two publication-preflight FAILs kept before deletion; earlier gate/worker bytes
+recovered against used SHA256, current source untouched/no old stat metadata
+claimed. All used pins audited together; second exact async duration unknown,
+conservative180s upper bound charged. Both host hash passes remain required.
 ## 2026-11-20 - Public Controller Accounts And Original Failed Prefix
 
 [Report](FINANCIAL_CONTROLLER_PUBLIC_REPORT.md)/[index](financial_controller_public_result.json):

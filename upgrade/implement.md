@@ -51997,6 +51997,39 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Order ambiguity Python source result / 2026-11-20 UTC:**
+[Report](../docs/upgrades/q121-16/ORDER_AMBIGUITY_SOURCE_REPORT.md)/
+[index](../docs/upgrades/q121-16/order_ambiguity_source_result.json).
+272distinct current source nodes=215fresh focused+48frontier+8tail+one cold-reused
+original failed-node assertions.89original public Python returns retained;
+four before/after pairs preserve full financial/old lifecycle outputs while
+first matcher ambiguity survives fill/cancel/expiry/amend and replacement starts
+new instance. Code2/bar1 separate from eventual fill0; never-observed differs
+from observed/no ambiguity and unsupported/omitted. Future suffix affects later
+PnL, not earlier facts; immutable/deepcopy/pickle/ownership source tests PASS.
+One wrong-enum oracle FAIL retained; no account retry/JIT/native/optimizer/build.
+Native source adapter reports UNAVAILABLE, not injected zero/AVAILABLE. Final
+host two-hash/exact scratch cleanup required byindex. Actual Rust/FFI/chronology/
+CountOnly/checkpoint/compiled Numba/artifact/installed proof remains mandatory,
+not waived. R04/R05/R07/P0--P3/16.7/16.8 OPEN;noCI/release/performance claim.
+
+**Order ambiguity history source continuation / 2026-11-20 UTC:**
+[Admission](../docs/upgrades/q121-16/ORDER_AMBIGUITY_SOURCE_ADMISSION.md), baseline
+bd93311. Preserve first matcher ambiguity separately from eventual fill codes,
+with observed/no-ambiguity versus never-observed/missing/omitted support. Freeze
+order-instance/source-command identity and immutable window coordinates; amend
+keeps history, replace has a new instance. Four original Python public returns
+before patch, then long/short static/reactive fill/cancel/expiry/untouched and
+negative/schema/ownership/frontier gates. Complete output before assertions,
+no financial retry, fill/event/accounting/default change or synthetic events.
+First increment shared contract/Python/optional Numba buffers; compiled Numba,
+Rust/FFI/static/reactive/chronology/checkpoint/exact installed proof remain part
+of full closure, not waived into PASS. No native/JIT/build/optimizer/network.
+Hard stop14:00UTC,900commands including180custody,120s/command,oneworker/thread,
+RSS512MiB,retained64MiB+16publication/scratch64MiB,reserve5GiB+whole144MiBforecast.
+All source/doc preimages/FAILs/raw outputs retained; host two-hash exact inactive
+cleanup/local commit. No CI/release; original16.7/16.8/P0--P3 remain required.
+
 **Financial controller public result / 2026-11-20 UTC:**
 [Report](../docs/upgrades/q121-16/FINANCIAL_CONTROLLER_PUBLIC_REPORT.md)/
 [index](../docs/upgrades/q121-16/financial_controller_public_result.json):

@@ -45,6 +45,18 @@ fills at the worse open. If an unarmed stop-limit trigger and limit are both
 crossed inside one OHLC bar without a known path, the order is armed and no
 same-bar limit fill is claimed. The trace records the ambiguity.
 
+Retained Python static/reactive results expose additive
+`metadata["order_ambiguity_history_v1"]` primary-matcher provenance. It preserves
+the first ambiguity independently of an eventual fill's current ambiguity code:
+code2 is stop-limit path unknown; a later unambiguous fill may correctly remain0.
+Never-observed orders have null code/bar; observed/no ambiguity has code0 and
+null first bar. Amend keeps an instance; replacement is a new instance. Instance
+coordinate and executed-window support are explicit. Missing/omitted/unsupported
+history is not measured zero, and no extra lifecycle event is generated.
+See [source qualification](../upgrades/q121-16/ORDER_AMBIGUITY_SOURCE_REPORT.md).
+Compiled Numba/native transport/installed proof are separate pending gates;
+this source result does not certify historical ambiguity on an old native wheel.
+
 ## Explicit Chronological V4 Candidate
 
 `ChronologicalOHLCV1` is a separate opt-in request for

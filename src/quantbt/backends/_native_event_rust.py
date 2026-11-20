@@ -757,6 +757,9 @@ class RustFullAuditResult:
             else -1
         )
         result_metadata["absolute_liquidation_bar"] = absolute_liquidation_bar
+        from .order_ambiguity_projection import unavailable_history
+        result_metadata["order_ambiguity_history_v1"] = unavailable_history(
+            offset,offset+len(idx),omitted=not include_audit_reports).metadata()
         return BacktestResultV2(
             equity=equity,
             returns=equity.pct_change().replace([np.inf, -np.inf], np.nan).fillna(0.0),

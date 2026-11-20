@@ -21,6 +21,16 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Primary ambiguity history, 20 November 2026 UTC:**
+[Report](ORDER_AMBIGUITY_SOURCE_REPORT.md)/[index](order_ambiguity_source_result.json).
+Python static/reactive matcher now retains first ambiguity separately from
+eventual fill;272distinct current source nodes/89original public returns/full
+cold and old financial-output parity PASS in scope. One enum-oracle FAIL kept,
+account cold-reused without rerun. Native adapter truthfully unavailable until
+new producer, not zero. Compiled Numba/Rust/FFI/chronology/checkpoint/CountOnly/
+exact installed gates remain required; no full EXM-02/P0--P3/16.7/16.8 PASS.
+Final host custody/cleanup required byindex; no optimizer/build/native/JIT/CIrelease.
+
 **Public controller capture/accounts, 20 November 2026 UTC:**
 [Report](FINANCIAL_CONTROLLER_PUBLIC_REPORT.md)/[index](financial_controller_public_result.json).
 89source/harness nodes/architecture/eight original public accounts/full cold

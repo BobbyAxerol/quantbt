@@ -690,6 +690,7 @@ class _ReactiveOrderState:
     executed_qty: float = 0.0
     executed_price: float = 0.0
     executed_fee: float = 0.0
+    ambiguity_history: Optional[tuple[int, int]] = None
 
 
 def _compact_score_command(command: OrderCommand) -> OrderCommand:
@@ -1494,7 +1495,7 @@ class _NativeEventReactiveSession:
                 continue
             point = None if self._chronology_prices is None else float(self._chronology_prices[state.symbol_col])
             was_armed = state.trigger_armed
-            touched, exec_price, trigger_armed, _, _ = self._touched_price(
+            touched, exec_price, trigger_armed, _, ambiguity = self._touched_price(
                 command.order_type,
                 command.side,
                 state.working_price,
@@ -1506,6 +1507,10 @@ class _NativeEventReactiveSession:
                 self.market_arrays.closes[bar, state.symbol_col] if point is None else point,
             )
             state.trigger_armed = trigger_armed
+            if self.retain_terminal_orders:
+                previous = state.ambiguity_history
+                if previous is None or previous[1] == 0:
+                    state.ambiguity_history = (int(bar), int(ambiguity)) if ambiguity else (-1, 0)
             if self.chronology is not None and trigger_armed and not was_armed:
                 self._event(bar, command, "trigger", ORDER_STATUS_PENDING)
             if not touched:
@@ -3674,6 +3679,9 @@ class NativeEventBackend:
                 attach_canonical_execution_trace(result)
             return result
 
+        ambiguity_evaluated = np.zeros(compiled_commands.n_commands, dtype=bool) if plan.keep_command_terminal_state else None
+        ambiguity_first_bar = np.full(compiled_commands.n_commands, -1, dtype=np.int64) if plan.keep_command_terminal_state else None
+        ambiguity_first_code = np.zeros(compiled_commands.n_commands, dtype=np.int64) if plan.keep_command_terminal_state else None
         (
             equity_arr,
             pos_arr,
@@ -3746,6 +3754,9 @@ class NativeEventBackend:
             slippage=self.config.execution.slippage_rate,
             use_funding=bool(self.config.use_funding),
             event_contract_code=clock.contract_code,
+            ambiguity_evaluated=ambiguity_evaluated,
+            ambiguity_first_bar=ambiguity_first_bar,
+            ambiguity_first_code=ambiguity_first_code,
         )
         engine_finished_ns = perf_counter_ns() if diagnostics_requested else 0
 
@@ -3882,6 +3893,15 @@ class NativeEventBackend:
                 "fill_ambiguity_code": fill_ambiguity,
             }
         )
+        from ..core.order_ambiguity import history_from_buffers
+        from .order_ambiguity_projection import unavailable_history
+        history_end = int(liq_idx) + 1 if liq_flag else len(idx)
+        ambiguity_history = (history_from_buffers(
+            order_ids=tuple(None if int(code)<0 else compiled_commands.id_values[int(code)]
+                for code in compiled_commands.command_order_id),
+            actions=tuple(map(int,compiled_commands.command_action)),evaluated=ambiguity_evaluated,
+            first_bar=ambiguity_first_bar,first_code=ambiguity_first_code,start_bar=0,end_bar=history_end)
+            if ambiguity_evaluated is not None else unavailable_history(0,history_end,omitted=True))
         report_finished_ns = perf_counter_ns() if diagnostics_requested else 0
         metadata = {
             "backend": "native_event",
@@ -3914,6 +3934,7 @@ class NativeEventBackend:
             "event_clock_contract": clock.to_metadata(),
             "execution_contract_id": clock.contract_id,
             "fill_policy_diagnostics": fill_policy_diagnostics,
+            "order_ambiguity_history_v1": ambiguity_history.metadata(),
         }
         if diagnostics_requested:
             metadata["engine_diagnostics_v1"] = EngineDiagnosticsV1(
@@ -5818,6 +5839,16 @@ class NativeEventBackend:
             "liquidation_bar_coordinate": "window_local",
             "absolute_liquidation_bar": absolute_liquidation_bar,
         }
+        from .order_ambiguity_projection import reactive_history, unavailable_history
+        if replay_result is not None:
+            ambiguity_history = replay_result.metadata.get("order_ambiguity_history_v1")
+        elif isinstance(session,_NativeEventReactiveSession):
+            ambiguity_history = reactive_history(session).metadata()
+        else:
+            ambiguity_history = unavailable_history(start,min(end,int(session.processed_bar)+1),
+                omitted=not plan.keep_command_terminal_state).metadata()
+        metadata["order_ambiguity_history_v1"] = (ambiguity_history if ambiguity_history is not None else
+            unavailable_history(start,end).metadata())
         result = BacktestResultV2(
             equity=equity,
             returns=returns,

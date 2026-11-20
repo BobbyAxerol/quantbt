@@ -4,6 +4,28 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "order_ambiguity_python_source": {
+      "as_of": "2026-11-20",
+      "report": "docs/upgrades/q121-16/ORDER_AMBIGUITY_SOURCE_REPORT.md",
+      "index": "docs/upgrades/q121-16/order_ambiguity_source_result.json",
+      "status": "PYTHON_PRIMARY_HISTORY_QUALIFIED_COMPILED_NUMBA_AND_NATIVE_OPEN",
+      "current_distinct_source_nodes": 272,
+      "fresh_focused_nodes": 215,
+      "frontier_regressions": 48,
+      "lifecycle_future_adapter_nodes": 8,
+      "cold_reused_original_node_assertions": 1,
+      "original_public_python_returns": 89,
+      "retained_guarded_failures": 1,
+      "retained_publication_preflight_failures": 2,
+      "financial_retries": 0,
+      "financial_native_calls": 0,
+      "jit_executions": 0,
+      "builds": 0,
+      "native_history_qualified": false,
+      "compiled_numba_qualified": false,
+      "whole_phase_complete": false,
+      "ci_release": false
+    },
     "financial_controller_public": {
       "as_of": "2026-11-20",
       "report": "docs/upgrades/q121-16/FINANCIAL_CONTROLLER_PUBLIC_REPORT.md",
@@ -3823,10 +3845,11 @@
       "id": "EXM_EXECUTION_AND_CLOSED_TRADE_REPORT",
       "owner": "Q121-16.7 / Q121-16.8",
       "kind": "OWNER_REQUESTED_PRE_RELEASE_CORRECTNESS_AND_REPORT_MIGRATION",
-      "status": "NAMED_OPEN_AND_MATCHING_FRONTIER_SOURCE_FIXED_NATIVE_LATE_PARENT_AMBIGUITY_AND_TRADE_REPORT_OPEN",
+      "status": "SCOPED_EXECUTION_AND_NET_REPORT_EVIDENCE_PYTHON_HISTORY_FIXED_NATIVE_HISTORY_AND_FULL_QUALIFICATION_OPEN",
       "audit": "docs/upgrades/q121-16/PRE_RELEASE_EXECUTION_METRICS_AUDIT_REPORT.md",
       "current_named_path_source_evidence": "docs/upgrades/q121-16/intrabar_named_open_source_result.json",
       "current_matching_frontier_source_evidence": "docs/upgrades/q121-16/event_matching_frontier_result.json",
+      "current_order_ambiguity_source_evidence": "docs/upgrades/q121-16/order_ambiguity_source_result.json",
       "automatic_okx_conformance_claim": false
     },
     {
