@@ -51997,6 +51997,42 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**RC10 supported checkpoint result /2026-11-20UTC:**
+[Report](../docs/upgrades/q121-16/CHECKPOINT_COMPOSITION_REPORT.md)/
+[index](../docs/upgrades/q121-16/checkpoint_composition_result.json).
+Five source/architecture/current offline engine/external harnessPASS;41compiled
+definitions,ten sealed actual testsPASS,31notexecuted. Seven existing witnesses
+run on current Rlibs plus three new exact compositions. Six cuts qualify in
+supported contracts:funding,primaryfill10/feedback12,pendingcancel23/effective24,
+interest/payment,expiry/settlement,caller reportflushcodec/cursor. Full state/
+suffix equality,independent money,27e-9BASEsecondresidual and18reportrows
+exactlyonce. New test source outside rust/,416Rust inputs/nativewheel unchanged;
+no Pythonfinancialaccount/optimizer/oldstudy or nativewheelrebuild. Internal
+Rust accounts are actual tests,not inferred zero. Final host/two-hash/exact
+compiler cleanup required. RC10conditional scope closes,not arbitrarystrategy/
+publicfinancialcallback/persistence/active-sink resume or all16.7/16.8.
+[R07remaining-owner inventory](../docs/upgrades/q121-16/R07_REMAINING_OWNER_RECONCILIATION.md)
+retains missing reactive/legacy/direct/consumer lifetimes and work/performance
+authority;no stale-source promotion,scope waiver,CIrelease or wholephasePASS.
+
+**RC10 supported checkpoint admission /2026-11-20UTC:**
+[Six-cut source/current-library plan](../docs/upgrades/q121-16/CHECKPOINT_COMPOSITION_ADMISSION.md),
+baseline86a71c2. Reconcile original evidence, then one current offline engine
+library and one external test harness against exact Cargo engine/domain Rlibs.
+Seven named existing integration witnesses plus three missing compositions:
+primary fill10/beforefeedback12,pendingcancel23/effective24,and caller pending
+reportflush with explicit codec/publication cursor. Compare complete supported
+state/suffix and literal money,not terminalNAVonly. InternalCarryfork is not
+public financial callback resume; unsupported/tentative/poisoned/active-sink
+contracts still reject. New test source outside rust/keeps the existing native
+wheel's full416Rust inputs exact;no wheel rebuild,optimizer or old public
+account/study replay. New23:00UTC hardstop/1800commandseconds incl240custody+
+120metadata,oneworker/thread,RSS512MiBsource/2GiBcompiler-test,scratch1GiB,
+retained96MiBplus16publication,reserve5GiBpluswholeforecast. Complete writers
+before sealing;source/negative/architecture before compile,exact listing and
+one execution per sealed test,host/two-hash/exact cleanup/local commit. Native
+library/tests NOT_RUN at registration;other owners/work/performance/16.8OPEN.
+
 **RC09/financial RC12 result /2026-11-20UTC:**
 [Report](../docs/upgrades/q121-16/FINANCIAL_LIFETIME_REPORT.md)/
 [index](../docs/upgrades/q121-16/financial_lifetime_result.json).

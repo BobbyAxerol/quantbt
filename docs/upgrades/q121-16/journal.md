@@ -1,5 +1,23 @@
 # Q121-16 Journal
 
+## 2026-11-20 - Six Supported Checkpoint Cuts On Current Engine
+
+[Report](CHECKPOINT_COMPOSITION_REPORT.md)/[index](checkpoint_composition_result.json):
+five source controls/architecture/current engine Rlibs/external harnessPASS;
+41compiled definitions,ten exact actual testsPASS,31notexecuted. Seven existing
+integration bodies run against current library;three new tests close primary
+fill-beforefeedback,pendingcancel and caller reportflush. Fork leaves parent
+unchanged;full exposed state/suffix matches one-shot. Literal27e-9BASE-second
+hedge residual,finiteIM3/MM1.5 and100NAV;caller fees0.08/funding0.2/equity19999.72,
+18normalized rows exactlyonce. No wheel/Rustproduction/SDK/default change,
+all416Rust inputs exact;zero Pythonfinancialaccounts/optimizer/oldstudy replay.
+Source outside rust/does not invalidate the native binary. Internal Rust
+accounts are real tests,not zero finance or one account per test. Final host/
+two-hash/exact compiler cleanup required;conditional RC10not publicfinancial/
+arbitrary caller/persisted/active-sink resume. Independent R07inventory retains
+missing reactive,legacy/direct and cold-consumer sustained owners pluswork/
+performance/16.8. No scope reduction,all-owner/wholephase or CIrelease claim.
+
 ## 2026-11-20 - Native Financial Lifetimes And Bounded Resource Closure
 
 [Report](FINANCIAL_LIFETIME_REPORT.md)/[index](financial_lifetime_result.json):

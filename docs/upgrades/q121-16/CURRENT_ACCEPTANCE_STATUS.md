@@ -21,6 +21,23 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**RC10 supported checkpoint composition,20November2026UTC:**
+[Report](CHECKPOINT_COMPOSITION_REPORT.md)/[index](checkpoint_composition_result.json).
+Five source controls/architecture,one current offline engine library and one
+external test harnessPASS.41definitions compiled,ten sealed named tests actually
+PASS,31notexecuted. Six supported cuts:before funding,primaryfill10/feedback12,
+pendingcancel23/effective24,accruedinterest/payment,expiry/settlement,and explicit
+caller pending-report codec/cursor. Parent/fork/one-shot fullstate/suffix and
+literal money agree;18normalized report rows publish exactly once. All416Rust
+inputs remain exact;new test source outside rust/,zero nativewheelbuild/Python
+financialaccount/optimizer/researchreplay. Internal Rust accounts are actual,
+not zero or suite-count inference. Final host/two-hash/exact compiler cleanup
+required byindex. RC10conditional scope closes,not public financialcallback/
+arbitrary strategy/persistence/active-sink resume or allR07/16.7/16.8. The
+[remaining-owner reconciliation](R07_REMAINING_OWNER_RECONCILIATION.md) identifies
+the reactive/legacy/direct/consumer compositions still required;no scope waiver,
+performance/CIrelease or blanket all-ownerPASS.
+
 **RC09 financial lifetimes and scoped RC12,20November2026UTC:**
 [Report](FINANCIAL_LIFETIME_REPORT.md)/[index](financial_lifetime_result.json).
 441original native invocations:6pilots+three144cycle lifetimes+3post-release,
