@@ -174,7 +174,7 @@ class CaptureSnapshot:
 class _Capture:
     def __init__(self, run_id: str, producer_revision: str, maximum_records: int, native_work_binding=None,
                  lineage=False, legacy=False, numba_units=False, numba_portfolio=False, reactive=False,
-                 reactive_scoring=False, reactive_calendar=False, metrics=False):
+                 reactive_scoring=False, reactive_calendar=False, metrics=False, financial_controller=False):
         self._run_id, self._revision = run_id, producer_revision
         self._maximum_records = maximum_records
         self._pid, self._thread = os.getpid(), threading.current_thread()
@@ -196,7 +196,8 @@ class _Capture:
             self._lineage = WorkLineageCollector(self)
         if native_work_binding is not None:
             from .financial_work_capture import FinancialWorkCollector
-            self._financial_work = FinancialWorkCollector(self, native_work_binding)
+            self._financial_work = FinancialWorkCollector(self, native_work_binding,
+                controller_work=financial_controller)
         if legacy:
             from .legacy_work_capture import LegacyWorkCollector
             self._legacy_work = LegacyWorkCollector(self)
@@ -282,6 +283,12 @@ class _Capture:
         self._check()
         return None if self._financial_work is None else self._financial_work.snapshot()
 
+    def financial_controller_snapshot(self):
+        """Detached native-controller prefixes; no scoring-bar or delta inference."""
+        self._check()
+        controller = None if self._financial_work is None else getattr(self._financial_work, "_controller", None)
+        return None if controller is None else controller.snapshot()
+
     def lineage_snapshot(self):
         """Detached planner/dispatch joins; unresolved relations stay explicit."""
         self._check()
@@ -344,8 +351,10 @@ class _Capture:
         if self._lineage is None:
             return None
         from .financial_work_ledger import build_financial_work_ledger
+        controller=self.financial_controller_snapshot()
         return build_financial_work_ledger(self.lineage_snapshot(),self.financial_snapshot(),
-            **({"metric":self.metric_snapshot()} if self._metrics_enabled else {}))
+            **({"metric":self.metric_snapshot()} if self._metrics_enabled else {}),
+            **({"controller":controller} if controller is not None else {}))
 
     def reactive_snapshot(self):
         """Detached original reactive dispatches; scoring/whole-study proof is separate."""
@@ -468,7 +477,7 @@ def detach_inherited_capture_after_fork() -> bool:
 def capture_actual_work(*, run_id: str, producer_revision: str,
                         maximum_records: int = 100_000, native_work_binding=None, lineage=False, legacy=False,
                         numba_units=False, numba_portfolio=False, reactive=False, reactive_scoring=False,
-                        reactive_calendar=False, metrics=False):
+                        reactive_calendar=False, metrics=False, financial_controller=False):
     """Owner-local source scope; overflow raises before delegation, never truncates."""
     if current_capture() is not None:
         raise RuntimeError("nested actual-work captures are forbidden")
@@ -491,8 +500,10 @@ def capture_actual_work(*, run_id: str, producer_revision: str,
         raise TypeError("reactive_calendar requires an explicit boolean and enabled reactive_scoring capture")
     if type(metrics) is not bool:
         raise TypeError("metrics requires an explicit boolean")
+    if type(financial_controller) is not bool or financial_controller and (native_work_binding is None or not lineage):
+        raise TypeError("financial_controller requires an explicit boolean, native binding and enabled lineage")
     capture = _Capture(run_id, producer_revision, maximum_records, native_work_binding, lineage, legacy,
-                       numba_units, numba_portfolio, reactive, reactive_scoring, reactive_calendar, metrics)
+                       numba_units, numba_portfolio, reactive, reactive_scoring, reactive_calendar, metrics, financial_controller)
     metric_context = nullcontext()
     if metrics:
         from .metric_work_source import source_metric_scope

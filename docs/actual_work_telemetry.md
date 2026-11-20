@@ -24,6 +24,34 @@ substitute daily NAV observations or last bar IDs, or activate a scoring-unit
 join without the separately qualified request/window/source/account/capture
 contract.
 
+An optional [shared capture/source view](upgrades/q121-16/FINANCIAL_CONTROLLER_CAPTURE_SOURCE_REPORT.md)
+retains those prefixes without changing legacy metadata:
+
+```python
+with capture_actual_work(
+    run_id=research_run_id,
+    producer_revision=python_source_manifest_sha256,
+    native_work_binding=qualified_native_binding,
+    lineage=True,
+    financial_controller=True,
+    metrics=True,
+) as capture:
+    result = endpoint.backtest(...)
+
+controller = capture.financial_controller_snapshot()
+ledger = capture.financial_work_ledger_snapshot()
+```
+
+As with the measurement example below, this assumes an already configured
+financial WFO caller supplying its genuine generation/task/window lineage;
+the flag does not create that scheduler or a financial route. V3 adds
+`native_controller_work` while preserving original V1/V2 fields and reasons.
+The normalized view reconstructs all original capture fields, stores each raw
+prefix once and never sums inherited prefixes as newly executed work. Getter/
+metadata decoding is extra opt-in work, not an additional execute/advance/
+submit and not a free operation. Current source qualification does not replace
+the separately required actual static/feedback or installed-core proof.
+
 ## Terminal Scalar Calendar
 
 Terminal scalar calendar [source correction](upgrades/q121-16/TERMINAL_SCORE_CALENDAR_SOURCE_REPORT.md)

@@ -1,5 +1,25 @@
 # Q121-16 Journal
 
+## 2026-11-20 - Optional Controller Capture And Original Source Join
+
+[Report](FINANCIAL_CONTROLLER_CAPTURE_SOURCE_REPORT.md)/
+[index](financial_controller_capture_source_result.json): explicit
+`financial_controller=True` retains original sidecar observations; normalized
+V3 joins invocation/request/task/account without duplicate raw snapshots,
+scoring-bar substitution or inherited-prefix summation. V1/V2 fields/defaults
+stay exact; opt-in read-only getter overhead is explicit, not execution work.
+
+106 new source nodes plus 1,500 regressions and 60 cold checks qualified.
+Forty unchanged collector nodes reused; current 65 join/accessor1 after actual
+lineage-marker classification correction. Original tuple/list fixture, blocked
+cold Git call, accessor/diagnostic FAILs/preimages/costs stay. Classification
+never clears unknown fills/commands/capture errors or original base reasons.
+Twelve V1 vectors/nine saved scopes/five layouts and cd5274b8 Rust inputs exact.
+No native/account/JIT/optimizer/build/network. One code-only subagent closed
+before sealing; source namespace proof is not installed/runtime acceptance.
+Host/two-hash/exact scratch cleanup required by index. Public static/feedback
+accounts and remaining16.7/16.8 remain open; no CI/release/default promotion.
+
 ## 2026-11-20 - Current Controller Rust And Exact Native Wheel
 
 [Report](FINANCIAL_CONTROLLER_WORK_NATIVE_REPORT.md)/

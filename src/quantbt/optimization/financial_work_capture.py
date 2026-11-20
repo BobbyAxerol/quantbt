@@ -123,7 +123,7 @@ class FinancialCaptureSnapshot:
 
 
 class FinancialWorkCollector:
-    def __init__(self, capture, binding):
+    def __init__(self, capture, binding, *, controller_work=False):
         if type(binding) is not NativeWorkBinding:
             raise TypeError("native_work_binding requires NativeWorkBinding")
         self.capture, self.binding = capture, binding
@@ -132,6 +132,13 @@ class FinancialWorkCollector:
         self._file_state = None
         self.identity_status, self.identity_error_type = "OPEN", None
         binding.verify_file()
+        if type(controller_work) is not bool:
+            raise TypeError("controller_work requires an explicit boolean")
+        self._controller = None
+        if controller_work:
+            from .financial_controller_capture import ControllerWorkCollector
+
+            self._controller = ControllerWorkCollector(self)
 
     def verify_module(self, module):
         from ..contracts.compatibility import BoundaryHandshakeV1, require_native_boundary
@@ -146,6 +153,8 @@ class FinancialWorkCollector:
                        for name in ("FinancialActualWorkCore", "run_financial_account_v1",
                                     "q121_boundary_descriptor", "NativeFeedbackSessionCore"))):
             raise ValueError("native work module file/spec origin mismatch")
+        if self._controller is not None:
+            self._controller.verify_module(module, implementation)
         state = Path(self.binding.extension_path).stat()
         signature = (state.st_dev, state.st_ino, state.st_size, state.st_mtime_ns, state.st_ctime_ns)
         if self._module is not None:
@@ -175,6 +184,8 @@ class FinancialWorkCollector:
         identity = financial_wfo_request_identity(financial_component(request))
         _sha(identity, "financial request identity")
         owner = _FinancialInvocation(self, len(self.records) + 1, _PARENT.get(), identity, route)
+        if self._controller is not None:
+            self._controller.begin(owner)
         self.records.append(owner)
         return owner
 
@@ -230,6 +241,8 @@ class _FinancialInvocation:
         if self.native_work is not None and self.native_work != parsed:
             raise ValueError("terminal native work snapshot changed")
         self.native_work = parsed
+        if self.collector._controller is not None:
+            self.collector._controller.observe(self.invocation, snapshot, parsed)
 
     def result(self, native):
         try:

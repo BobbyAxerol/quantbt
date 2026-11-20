@@ -331,11 +331,15 @@ def _reconcile_snapshots(lineage,financial):
     return tuple(units),tuple(sorted(reasons))
 
 
-def build_financial_work_ledger(lineage,financial,*,metric=None):
+def build_financial_work_ledger(lineage,financial,*,metric=None,controller=None):
     """Reconcile immutable captures; never inspect native owners or execute work."""
     result=FinancialWorkLedgerV1(lineage,financial)
     if metric is not None:
         from .financial_metric_work import FinancialMetricWorkLedgerV2
 
-        return FinancialMetricWorkLedgerV2(result,metric)
+        result=FinancialMetricWorkLedgerV2(result,metric)
+    if controller is not None:
+        from .financial_controller_ledger import FinancialControllerWorkLedgerV3
+
+        result=FinancialControllerWorkLedgerV3(result,controller)
     return result

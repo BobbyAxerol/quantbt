@@ -55195,6 +55195,23 @@ scoring mapping or default promotion. Current public static/feedback/failed/
 ownership/window-unit joins and remainingR04/R05/R07/16.7/16.8/P0--P3/installed/
 CIrelease remain OPEN; no old-study/account rerun or performance/economic claim.
 
+**Controller capture and original source join /2026-11-20UTC:**
+[Admission](../docs/upgrades/q121-16/FINANCIAL_CONTROLLER_CAPTURE_SOURCE_ADMISSION.md),
+[report](../docs/upgrades/q121-16/FINANCIAL_CONTROLLER_CAPTURE_SOURCE_REPORT.md),
+[index](../docs/upgrades/q121-16/financial_controller_capture_source_result.json).
+Explicit shared-capture flag retains native controller prefixes and composes
+normalized V3 source/bridge/request/account evidence without changing V1/V2
+fields, default behavior, unavailable scored bars or inherited-prefix semantics.
+106 new source nodes/1,500 affected regressions/60 cold checks qualified;
+architecture and host/two-hash/exact scratch cleanup required byindex. Twelve
+V1 vectors/nine saved scopes/five layouts/all Rust inputs exact; cd5274b8 reused,
+no build/native/account/optimizer/JIT/network. Four FAILs/preimages/costs kept,
+including actual new-view live-lineage reason classification now corrected;
+no unknown fills/commands/errors forgiven or base reasons removed. Read-only
+getter/metadata overhead explicit, no extra financial execute/advance/submit.
+Public static/feedback/ownership/full-output/window-unit runtime and remaining
+R04/R05/R07/16.7/16.8/P0--P3/installed/CIrelease stay OPEN; no performance claim.
+
 **Owner continuation / 2026-11-15UTC:**16.6scoped acceptance is complete.
 Proceed under the[existing full completion contract](../docs/upgrades/q121-16/COMPLETION_EXECUTION_CONTRACT.md),
 without newremote authority. Read-only[actual-work producer inventory](../docs/upgrades/q121-16/PERFORMANCE_ACTUAL_WORK_WIRING_INVENTORY.md)

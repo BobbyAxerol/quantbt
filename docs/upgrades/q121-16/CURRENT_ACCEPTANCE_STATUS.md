@@ -21,6 +21,20 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Optional controller capture/source view, 20 November 2026 UTC:**
+[Report](FINANCIAL_CONTROLLER_CAPTURE_SOURCE_REPORT.md)/
+[index](financial_controller_capture_source_result.json).
+The shared financial bridge now retains the controller sidecar only when
+`financial_controller=True`; V3 joins original invocation/request/source/native
+identity without changing V1/V2 counters, unavailable bars or defaults.
+1,606 distinct source nodes and 60 cold checks PASS; architecture and final
+host custody are required by index. Twelve default vectors/nine saved scopes/
+five layouts and all Rust inputs stay exact. Four FAIL receipts remain,
+including a real V3 live-lineage reason-classification gap now corrected with
+negative tests. Additional read-only getter overhead is explicit; no extra
+financial execution, native build, account/study or performance claim. Actual
+static/feedback public proof and remaining R04/R05/R07/16.7/16.8 stay open.
+
 **Financial controller current native, 20 November 2026 UTC:**
 [Report](FINANCIAL_CONTROLLER_WORK_NATIVE_REPORT.md)/
 [index](financial_controller_work_native_result.json).
