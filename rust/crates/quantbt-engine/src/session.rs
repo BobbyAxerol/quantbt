@@ -30,6 +30,7 @@ pub use executed_outcomes::{
 #[cfg(test)]
 mod executed_outcomes_tests;
 mod interactive_work;
+pub mod order_ambiguity;
 pub use interactive_work::{INTERACTIVE_WORK_SCHEMA_V1, InteractiveWorkSnapshotV1};
 #[cfg(test)]
 mod execution_work_tests;
@@ -1081,6 +1082,7 @@ pub struct FullSession {
     causal_clock: Option<causal_clock::CausalClock>,
     chronology: Option<chronology::ChronologyStateV1>,
     executed_outcomes: Option<executed_outcomes::EventOutcomeJournalV1>,
+    order_ambiguity: Option<Box<order_ambiguity::OrderAmbiguityArchiveV1>>,
     pub compaction_count: u64,
     pub terminal_orders_removed: u64,
 }
@@ -1197,6 +1199,7 @@ impl FullSession {
             causal_clock: None,
             chronology: None,
             executed_outcomes: None,
+            order_ambiguity: None,
             compaction_count: 0,
             terminal_orders_removed: 0,
         })
@@ -1218,6 +1221,9 @@ impl FullSession {
 
     pub fn reset(&mut self) {
         self.reset_executed_outcomes();
+        if let Some(archive) = &mut self.order_ambiguity {
+            archive.clear();
+        }
         self.execution_work = None;
         self.interactive_work = None;
         self.execution_work_step_active = false;
@@ -1992,6 +1998,7 @@ impl FullSession {
         mut order: OrderState,
         aliases: &[i64],
     ) -> Result<Option<OrderHandle>, String> {
+        self.check_order_ambiguity_capacity()?;
         order.terminal_slot = self
             .terminal_capture
             .as_ref()
@@ -2027,6 +2034,9 @@ impl FullSession {
             .ok_or_else(|| "arena lost freshly inserted order".to_owned())?;
         self.lifecycle_indexes.insert(handle, state);
         self.order_aliases.bind_all(handle, aliases);
+        if let Some(archive) = &mut self.order_ambiguity {
+            archive.register(sequence, order.command_index, order.order_id);
+        }
         Ok(Some(handle))
     }
 
@@ -3319,6 +3329,9 @@ impl FullSession {
                         } else {
                             None
                         };
+                        if valid {
+                            self.check_order_ambiguity_capacity()?;
+                        }
                         self.release_order_observed(
                             handle,
                             STATUS_CANCELED,
@@ -3512,6 +3525,9 @@ impl FullSession {
                 continue;
             }
             let decision = self.fill_decision(&order, bar);
+            if let Some(archive) = &mut self.order_ambiguity {
+                archive.observe(order.sequence, bar, decision.ambiguity)?;
+            }
             if self.chronology.is_some() && decision.triggered && !order.trigger_armed {
                 self.record_chronological_trigger(order.order_id, chronology::counts(&sink));
             }

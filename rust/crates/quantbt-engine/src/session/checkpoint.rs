@@ -57,6 +57,7 @@ pub struct SessionCheckpointV1 {
     state: MutableBarCheckpoint,
     // A full history copy belongs only to this explicit committed checkpoint.
     parent_outcomes: ParentOutcomeSnapshotV1,
+    order_ambiguity: Option<(usize, Vec<super::order_ambiguity::OrderAmbiguityRecordV1>)>,
     committed_bar: Option<usize>,
     caller: CallerStateV1,
 }
@@ -69,6 +70,8 @@ impl FullSession {
         let status = self.runtime_status();
         if !status.ready
             || status.tentative_bar.is_some()
+            || (self.order_ambiguity.is_some()
+                && (status.uncertain_bar.is_some() || status.committed_bar != self.last_bar))
             || self.bar_transaction.is_some()
             || self.terminal_capture.is_some()
         {
@@ -104,6 +107,10 @@ impl FullSession {
             chronology_identity: self.chronology.as_ref().map(|state| state.identity()),
             state: MutableBarCheckpoint::capture(self),
             parent_outcomes,
+            order_ambiguity: self
+                .order_ambiguity
+                .as_ref()
+                .map(|archive| (archive.limit(), archive.checkpoint())),
             committed_bar: status.committed_bar,
             caller,
         })
@@ -132,6 +139,8 @@ impl FullSession {
             && self.execution_model == checkpoint.execution
             && self.metric_contract == checkpoint.metric
             && self.output_mask == checkpoint.output_mask
+            && self.order_ambiguity.as_ref().map(|archive| archive.limit())
+                == checkpoint.order_ambiguity.as_ref().map(|(limit, _)| *limit)
             && caller_schema == checkpoint.caller.schema();
         let compatible = compatible
             && self.chronology.as_ref().map(|state| state.identity())
@@ -148,6 +157,8 @@ impl FullSession {
             || self.bar_transaction.is_some()
             || self.terminal_capture.is_some()
             || self.orders_len() != 0
+            || (self.order_ambiguity.is_some() && self.next_order_sequence != 0)
+            || self.order_ambiguity.as_ref().is_some_and(|archive| !archive.is_empty())
             || self.parent_outcome_record_count() != 0
             || self.parent_outcome_alias_count() != 0
             || self.equity != self.initial_capital
@@ -167,6 +178,11 @@ impl FullSession {
                 committed_bar: status.committed_bar,
             })?;
         checkpoint.state.restore(self);
+        if let (Some(archive), Some((_, records))) =
+            (&mut self.order_ambiguity, &checkpoint.order_ambiguity)
+        {
+            archive.restore(records);
+        }
         self.session_reset_count = target_reset_count;
         self.runtime.restore_watermark(checkpoint.committed_bar);
         self.set_deadline(target_deadline);

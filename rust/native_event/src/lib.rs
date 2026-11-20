@@ -26,6 +26,7 @@ mod financial_work;
 mod financial_controller_work;
 mod intrabar_multi_tp;
 mod intrabar_outcomes;
+mod order_ambiguity;
 mod order_output;
 mod order_request;
 mod package_scenario_work;
@@ -108,6 +109,7 @@ fn capabilities(py: Python<'_>) -> PyResult<Bound<'_, PyDict>> {
     values.set_item("native_event_chronological_order_views_v1", true)?;
     values.set_item("native_event_chronological_order_journal_v1", true)?;
     values.set_item("native_event_executed_outcomes_v1", true)?;
+    values.set_item("native_event_order_ambiguity_history_v1", true)?;
     values.set_item("native_event_chronological_batch_v1", true)?;
     values.set_item("native_event_chronological_request_v2", true)?;
     values.set_item("native_event_public_scalar_score_v1", true)?;
@@ -8070,6 +8072,16 @@ impl FullReactiveSessionCore {
 
     fn executed_outcome_snapshot_v1(&self, py: Python<'_>) -> PyResult<Option<Py<PyDict>>> {
         event_outcomes::snapshot(self, py)
+    }
+
+    fn set_order_ambiguity_capture_v1(&mut self, limit: usize) -> PyResult<()> {
+        self.inner
+            .set_order_ambiguity_capture(limit)
+            .map_err(pyo3::exceptions::PyValueError::new_err)
+    }
+
+    fn order_ambiguity_snapshot_v1(&self, py: Python<'_>) -> PyResult<Option<Py<PyDict>>> {
+        order_ambiguity::snapshot(self, py)
     }
 
     fn executed_outcome_scope_identity_v1(&self) -> PyResult<String> {

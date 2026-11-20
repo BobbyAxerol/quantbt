@@ -45,7 +45,7 @@ class OrderAmbiguityHistoryV1:
             raise ValueError("explicit ambiguity-history support status required")
         if type(self.source) is not str or not self.source:
             raise ValueError("primary producer or missing-support reason required")
-        if type(self.identity_kind) is not str or self.identity_kind not in ("static_command_slot", "reactive_creation_sequence", "unavailable"):
+        if type(self.identity_kind) is not str or self.identity_kind not in ("static_command_slot", "reactive_creation_sequence", "native_creation_sequence", "unavailable"):
             raise ValueError("explicit source order-instance coordinate required")
         if (type(self.start_bar) is not int or type(self.end_bar) is not int
                 or not 0 <= self.start_bar <= self.end_bar):

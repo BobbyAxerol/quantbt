@@ -1,5 +1,20 @@
 # Q121-16 Journal
 
+## 2026-11-20 - Native Ambiguity Archive Source And Transport
+
+[Report](ORDER_AMBIGUITY_NATIVE_SOURCE_REPORT.md)/
+[index](order_ambiguity_native_source_result.json): default-off FullSession
+accepted-creation archive, real matcher latch and retirement persistence;
+O(changes) per-bar undo, explicit checkpoint/reset/committed snapshot guards,
+detached six-int64-column FFI and strict immutable Python parser.323pure nodes,
+format/architecture PASS.22engine+15FFI witnesses authored NOT_RUN, including
+populated typed-static capture on/off across three retention profiles. Zero
+compile/native/account/JIT/optimizer/build/CIrelease; no actual native financial
+parity claimed. Writers closed before sealed qualification. Baseline/preformat/
+exercised document versions retained; final host/two-hash/exact inactive cleanup
+required byindex. Native artifact/public factories/chronology/retention/installed
+and remainingP0--P3/R04/R05/R07/16.7/16.8 remain mandatory.
+
 ## 2026-11-20 - Compiled Static Numba Ambiguity Qualification
 
 [Report](ORDER_AMBIGUITY_NUMBA_REPORT.md)/[index](order_ambiguity_numba_result.json):

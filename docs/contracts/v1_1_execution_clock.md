@@ -58,6 +58,10 @@ The [finite compiled Numba qualification](../upgrades/q121-16/ORDER_AMBIGUITY_NU
 also covers ten static controls and the omitted-history legacy signature.
 Native transport/chronology/checkpoint/installed proof remain separate pending
 gates; neither result certifies historical ambiguity on an old native wheel.
+The [native archive source increment](../upgrades/q121-16/ORDER_AMBIGUITY_NATIVE_SOURCE_REPORT.md)
+defines accepted-native-creation sequence and committed-history transport;
+its Rust witnesses have not yet run. It does not enable public factories or
+certify native financial behavior merely because pure schema tests pass.
 
 ## Explicit Chronological V4 Candidate
 

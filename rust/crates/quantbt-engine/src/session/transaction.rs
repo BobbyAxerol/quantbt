@@ -12,7 +12,7 @@ pub(super) struct BarTransaction {
 
 #[derive(Clone)]
 pub(super) struct MutableBarCheckpoint {
-    // Historical parent facts use their own per-bar undo journal, not this clone.
+    // Historical parent/ambiguity facts use per-bar undo journals, not this clone.
     causal_clock: Option<super::causal_clock::CausalClock>,
     chronology: Option<super::chronology::ChronologyStateV1>,
     executed_outcomes: Option<super::executed_outcomes::EventOutcomeCheckpointV1>,
@@ -125,6 +125,9 @@ impl FullSession {
         }
         let checkpoint = MutableBarCheckpoint::capture(self);
         self.parent_outcomes.begin()?;
+        if let Some(archive) = &mut self.order_ambiguity {
+            archive.begin();
+        }
         self.bar_transaction = Some(Box::new(BarTransaction { bar, checkpoint }));
         self.begin_interactive_work_transaction();
         Ok(())
@@ -140,6 +143,9 @@ impl FullSession {
             return Err("no active bar transaction to retry".to_owned());
         }
         self.parent_outcomes.retry()?;
+        if let Some(archive) = &mut self.order_ambiguity {
+            archive.retry();
+        }
         let transaction = self
             .bar_transaction
             .take()
@@ -163,6 +169,9 @@ impl FullSession {
         }
         let bar = transaction.bar;
         self.parent_outcomes.commit()?;
+        if let Some(archive) = &mut self.order_ambiguity {
+            archive.commit();
+        }
         self.runtime.commit(bar);
         self.bar_transaction = None;
         self.commit_interactive_work_transaction(bar);
@@ -177,6 +186,9 @@ impl FullSession {
             return Err("no active bar transaction to abort".to_owned());
         }
         self.parent_outcomes.abort()?;
+        if let Some(archive) = &mut self.order_ambiguity {
+            archive.abort();
+        }
         let transaction = self
             .bar_transaction
             .take()

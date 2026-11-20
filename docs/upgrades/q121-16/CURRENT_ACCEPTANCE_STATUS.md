@@ -21,6 +21,18 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Native ambiguity archive source, 20 November 2026 UTC:**
+[Report](ORDER_AMBIGUITY_NATIVE_SOURCE_REPORT.md)/
+[index](order_ambiguity_native_source_result.json). Existing FullSession now
+owns default-off accepted-creation history, changed-record transaction undo,
+explicit checkpoint/reset and committed snapshot guards. Dedicated detached FFI
+and strict immutable Python parser preserve exact int64 identity/unknown-zero
+distinction.323current source nodes/format/architecture PASS;22engine+15FFI
+witnesses authored NOT_RUN. Zero compile/native/account/JIT/optimizer/build.
+Final host/two-hash/exact cleanup required byindex. Compiled/native/public
+factory/chronology/retention/installed and fullP0--P3/16.7/16.8 remain required;
+synthetic source tests are not an actual native financial certificate.
+
 **Compiled Numba ambiguity history, 20 November 2026 UTC:**
 [Report](ORDER_AMBIGUITY_NUMBA_REPORT.md)/[index](order_ambiguity_numba_result.json).
 Ten original public static controls plus one private legacy-None kernel return

@@ -4,6 +4,24 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "order_ambiguity_native_source": {
+      "as_of": "2026-11-20",
+      "report": "docs/upgrades/q121-16/ORDER_AMBIGUITY_NATIVE_SOURCE_REPORT.md",
+      "index": "docs/upgrades/q121-16/order_ambiguity_native_source_result.json",
+      "status": "SOURCE_IMPLEMENTED_AND_PURE_QUALIFIED_NATIVE_NOT_COMPILED_OR_EXECUTED",
+      "current_source_nodes": 323,
+      "authored_engine_tests_not_run": 22,
+      "authored_ffi_tests_not_run": 15,
+      "native_rust_tests_executed": 0,
+      "native_accounts": 0,
+      "optimizer_proposals": 0,
+      "builds": 0,
+      "public_factories_enabled": false,
+      "native_history_qualified": false,
+      "whole_phase_complete": false,
+      "performance_claim": false,
+      "ci_release": false
+    },
     "order_ambiguity_compiled_numba": {
       "as_of": "2026-11-20",
       "report": "docs/upgrades/q121-16/ORDER_AMBIGUITY_NUMBA_REPORT.md",

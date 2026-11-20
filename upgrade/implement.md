@@ -51997,6 +51997,34 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Native ambiguity archive source result / 2026-11-20 UTC:**
+[Report](../docs/upgrades/q121-16/ORDER_AMBIGUITY_NATIVE_SOURCE_REPORT.md)/
+[index](../docs/upgrades/q121-16/order_ambiguity_native_source_result.json).
+323current Python source/harness nodes,format/architecture PASS.22engine and
+15FFI witnesses authored NOT_RUN, including populated typed-static retention
+parity. Existing default-off FullSession archive/journal/checkpoint/reset and
+detached exact-int64 transport/parser implemented, not compiled or account
+qualified. Zero native/JIT/optimizer/build/CIrelease; final host two-hash/exact
+cleanup required byindex. Public factory/native/chronology/retention/installed
+qualification and remaining P0--P3/16.7/16.8 stay required, no default promotion.
+
+**Native ambiguity archive source admission / 2026-11-20 UTC:**
+[Frozen producer/FFI/consumer contract](../docs/upgrades/q121-16/ORDER_AMBIGUITY_NATIVE_SOURCE_ADMISSION.md),
+baseline80e54f6. Existing FullSession owns opt-in bounded accepted-creation
+history; latch real matcher facts before no-fill exits, preserve after arena
+retirement, keep explicit native sequence/population. O(changes) transactional
+undo, full copy only explicit checkpoint, reset/CountOnly/ownership guards.
+Dedicated detached FFI output and strict shared immutable Python parser, no
+fake zero/AVAILABLE from old wheel, event/financial/default change or replay.
+Two disjoint writers close before sealed source/negative/format/architecture
+gates; author Rust tests NOT_RUN pending compiled/native qualification. Source
+only, no compile/JIT/native/account/optimizer/build/network/CIrelease.900command
+seconds including180custody,120percommand,oneworker/RSS512MiB,scratch64MiB/
+retained96MiBplus16publication,reserve5GiBpluswhole176MiBforecast,stop15:30UTC.
+Every preimage/FAIL/cost/owner change preserved, host two-hash/exact cleanup.
+Native build/public/factory/static/reactive/installed and full16.7/16.8 remain
+required; this increment does not replace those gates with synthetic proof.
+
 **Order ambiguity compiled Numba result / 2026-11-20 UTC:**
 [Report](../docs/upgrades/q121-16/ORDER_AMBIGUITY_NUMBA_REPORT.md)/
 [index](../docs/upgrades/q121-16/order_ambiguity_numba_result.json).
