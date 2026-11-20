@@ -51997,6 +51997,41 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**RC11 consumer/scoped RC12 resource result /2026-11-20UTC:**
+[Report](../docs/upgrades/q121-16/CONSUMER_RESOURCE_REPORT.md)/
+[index](../docs/upgrades/q121-16/consumer_resource_result.json).
+Four actual source owners each144cycles:canonical/research APF,ReportingCache,
+StudySink/StudyArchive. First outputs/errors survive eviction/clear/release and
+independent successors;three cache plateaus spread0/slope0,inputrefs5;
+studyspread270336B/slope4224Bpercycle. All released5FD/1thread/0children.
+Study10generations/6sealed/4incomplete,366records/349chunks/202rows;
+40poisoned/finalizedrefusals/four incomplete-read refusals. Zero finance/native/
+JIT/optimizer/model-fit/build/network or completedstudyreplay. Original study
+cycle16JSONoverflow473684Bretained losslessly/FAIL;three completed caches reused
+by exact source/full-file proof,not rerun;one independent source-only study
+successor within unchanged caps/deadline. Forty current source nodes plus
+nine literal/publication tests/architecture/fullcold;2429files/33392193logical bytes
+reconciled. Final host/two-hash/exactscratchcleanup required byindex. Scoped
+RC11/consumerRC12closed only;other owners/work/performance/P0--P3/16.8OPEN,
+no installed,wholephase,CIrelease or universalleak-freedom claim.
+
+**RC11 consumer/scoped RC12 resource admission /2026-11-20UTC:**
+[Four-owner source-only registration](../docs/upgrades/q121-16/CONSUMER_RESOURCE_ADMISSION.md),
+baseline0afff3e. Canonical APF/research caches, ReportingCache and actual
+StudySink/StudyArchive each receive128main+16settling cycles; preserve first
+immutable outputs across eviction,clear,error,release and independent successor.
+Register generation changes and original-error paths before execution; failed
+archives remain retained,not resumed WFO. Source/negative/architecture gates
+precede one cold resource worker;no financial/native/JIT/optimizer/model fit,
+build/network or completed-study replay. Samples0/1/4/8/16/32/64/96/128/144/
+released include actual refs,census,RSS,FD/thread/children;locked64/96/128
+spread<=max8MiB/5%RSS64 and positive slope<=65536B/cycle,stable input refs and
+released OS owners. New23:15UTC hardstop/1200commandseconds incl240custody+
+120metadata,oneworker/thread,RSS512MiB,scratch64MiB,retained64MiBplus16publication,
+5GiBreserve pluswholeforecast. Keep exact original source/output/error evidence,
+hostPID/FD/maps/twohash/exactscratchcleanup and localcommit. REGISTERED_NOT_RUN;
+other owners/work/performance/16.8remainOPEN,noCIrelease or installed proof.
+
 **RC10 supported checkpoint result /2026-11-20UTC:**
 [Report](../docs/upgrades/q121-16/CHECKPOINT_COMPOSITION_REPORT.md)/
 [index](../docs/upgrades/q121-16/checkpoint_composition_result.json).

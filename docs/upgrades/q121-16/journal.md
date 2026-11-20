@@ -1,5 +1,23 @@
 # Q121-16 Journal
 
+## 2026-11-20 - Four Actual Consumer Resource Lifetimes
+
+[Report](CONSUMER_RESOURCE_REPORT.md)/[index](consumer_resource_result.json):
+canonical/research APF,ReportingCache andrealStudySink/StudyArchive each144cycles.
+First immutable outputs survive churn/error/clear/close/GC andindependent owner;
+original error identity/prefix/optional/empty/codecbytes retained. Three cache
+RSSplateaus0spread/0slope;study270336Bspread/4224Bpositive slope,inputrefs5,
+released5FDs/1thread/0children. Study10generations/6sealed/4incomplete,
+366records/349chunks/202rows,40sink/fourincomplete-readrefusals. Original
+cycle16aggregate473684Boverflow retained losslessly/FAIL;three completed
+caches reused by exact executed-helper/dependency/fullfileproof,no rerun.
+One independent source-only study successor,not liveWFOrecovery.40current
+source nodes/nine literal-publication tests/architecture/fullcold2429files/33392193B.
+Zero finance/native/fit/JIT/optimizer/build/network/productionchange. Used source/
+document preimages andmetadataFAILretained;host/two-hash/exactscratchcleanup
+required byindex. ScopedRC11/consumerRC12only;remaining owners/work/performance/
+P0--P3/16.7/16.8remainmandatory,noCI/release or universalresourceclaim.
+
 ## 2026-11-20 - Six Supported Checkpoint Cuts On Current Engine
 
 [Report](CHECKPOINT_COMPOSITION_REPORT.md)/[index](checkpoint_composition_result.json):

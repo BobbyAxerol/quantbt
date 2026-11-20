@@ -21,6 +21,18 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**2026-11-20 consumer resources:**
+[report](CONSUMER_RESOURCE_REPORT.md)/[index](consumer_resource_result.json).
+Canonical/research APF,ReportingCache andStudySink/StudyArchive each144cycles;
+three cacheRSSplateaus0spread/0slope,study270336B/4224Bpercycle,inputrefs5 and
+released5FDs/1thread/0children. Study10generations/6sealed/4incomplete,
+366records/349chunks/202rows;original errors and all archive bytes remain.
+Original cycle16outputoverflow/FAIL retained;no completed cache rerun,one
+independent source-only study successor,zero finance/optimizer/fit/build.
+40current source nodes plus nine literal/publication tests,architecture/fullcold2429files/
+33392193logicalbytes. Host/twohash/exactcleanup required byindex. ScopedRC11/
+consumerRC12only;remaining owners/work/performance/P0--P3/16.7/16.8OPEN,noCIrelease.
+
 **RC10 supported checkpoint composition,20November2026UTC:**
 [Report](CHECKPOINT_COMPOSITION_REPORT.md)/[index](checkpoint_composition_result.json).
 Five source controls/architecture,one current offline engine library and one
