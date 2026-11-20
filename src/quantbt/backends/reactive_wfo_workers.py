@@ -163,7 +163,7 @@ class ReactiveScalarSessionPoolV1:
     def _requirements_key(requirements: object) -> str:
         return repr(requirements)
 
-    def score(self, marker, *, physical_work=None, scoring_work=False) -> tuple[dict[str, float], object]:
+    def score(self, marker, *, physical_work=None, scoring_work=False, calendar_work=False) -> tuple[dict[str, float], object]:
         if self._closed:
             raise RuntimeError("reactive scalar session pool is closed")
         if type(scoring_work) is not bool:
@@ -172,13 +172,19 @@ class ReactiveScalarSessionPoolV1:
             from .reactive_process_scoring import check_scoring_request
 
             check_scoring_request(scoring_work, physical_work)
+        if type(calendar_work) is not bool:
+            raise TypeError("calendar_work requires an exact boolean")
+        if calendar_work:
+            from .reactive_process_calendar import check_calendar_request
+
+            check_calendar_request(calendar_work, physical_work, scoring_work=scoring_work)
         self._physical_work_capture = None
         if physical_work is not None:
             from .reactive_process_work import scalar_work_binding
             from .reactive_work import ReactiveWorkCaptureV1
 
             self._physical_work_capture = ReactiveWorkCaptureV1(scalar_work_binding(physical_work),
-                **({"scoring": True} if scoring_work else {}))
+                **({"scoring": True} if scoring_work else {}), **({"calendar": True} if calendar_work else {}))
         strategy = self._adapter.build_strategy(params=marker.params, task=marker.task)
         requirements = resolve_strategy_requirements(strategy)
         if requirements.context_mode != "numeric":
@@ -246,6 +252,10 @@ class ReactiveScalarSessionPoolV1:
         capture = self._physical_work_capture
         return None if capture is None else capture.scoring_metadata()
 
+    def calendar_work_snapshot(self):
+        capture = self._physical_work_capture
+        return None if capture is None else capture.calendar_metadata()
+
     def cancel_active(self) -> None:
         """Signal the currently running native score without touching its state.
 
@@ -312,6 +322,13 @@ def _worker_reducer_sidecar(request, owner, session_id, generation, *, original=
 
     return worker_scoring_sidecar(request, owner, session_id, generation, original=original)
 
+def _worker_calendar_sidecar(request, owner, session_id, generation, *, original=None):
+    if request.get("calendar_work") is not True:
+        return {}
+    from .reactive_process_calendar import worker_calendar_sidecar
+
+    return worker_calendar_sidecar(request, owner, session_id, generation, original=original)
+
 
 def _worker_owner_diagnostics(owner, *, original=None):
     try:
@@ -366,6 +383,8 @@ def _fork_score_worker_main(
                     work_options["physical_work"] = ReactiveWorkBindingV1.from_payload(request["physical_work"])
                 if "scoring_work" in request:
                     work_options["scoring_work"] = request["scoring_work"]
+                if "calendar_work" in request:
+                    work_options["calendar_work"] = request["calendar_work"]
                 if metric_executor is None:
                     row, fingerprint = sessions.score(marker, **work_options)
                     packet = None
@@ -388,6 +407,7 @@ def _fork_score_worker_main(
                         "worker_memory": _memory_snapshot(os.getpid()),
                         **_worker_work_sidecar(request, work_owner, session_id, generation),
                         **_worker_reducer_sidecar(request, work_owner, session_id, generation),
+                        **_worker_calendar_sidecar(request, work_owner, session_id, generation),
                     }
                 )
             except BaseException as exc:  # Process boundary must return one typed failure row.
@@ -404,6 +424,7 @@ def _fork_score_worker_main(
                         "worker_memory": _memory_snapshot(os.getpid()),
                         **_worker_work_sidecar(request, work_owner, session_id, generation, original=exc),
                         **_worker_reducer_sidecar(request, work_owner, session_id, generation, original=exc),
+                        **_worker_calendar_sidecar(request, work_owner, session_id, generation, original=exc),
                     }
                 )
                 # A failed callback may have poisoned native or strategy scratch.
@@ -471,6 +492,9 @@ class ForkReactiveWfoWorkerV1:
         self._last_scoring_work = None
         self._last_scoring_work_transport = None
         self._last_scoring_work_owner = None
+        self._last_calendar_work = None
+        self._last_calendar_work_transport = None
+        self._last_calendar_work_owner = None
         self._closed = False
 
     @property
@@ -511,19 +535,29 @@ class ForkReactiveWfoWorkerV1:
         self._identity = self._identity.next_generation()
 
     def score(self, marker, *, canceled: Callable[[], bool], witness_binding=None, physical_work=None,
-              scoring_work=False):
+              scoring_work=False, calendar_work=False):
         self._last_physical_work = None
         self._last_physical_work_transport = None
         self._last_physical_work_owner = None
         self._last_scoring_work = None
         self._last_scoring_work_transport = None
         self._last_scoring_work_owner = None
+        self._last_calendar_work = None
+        self._last_calendar_work_transport = None
+        self._last_calendar_work_owner = None
         if type(scoring_work) is not bool:
             raise TypeError("scoring_work requires an exact boolean")
         if scoring_work:
             from .reactive_process_scoring import check_scoring_request
 
             check_scoring_request(scoring_work, physical_work, self._metric_executor)
+        if type(calendar_work) is not bool:
+            raise TypeError("calendar_work requires an exact boolean")
+        if calendar_work:
+            from .reactive_process_calendar import check_calendar_request
+
+            check_calendar_request(calendar_work, physical_work, scoring_work=scoring_work,
+                                   executor=self._metric_executor)
         if physical_work is not None:
             from .reactive_process_work import scalar_work_binding
             from ..optimization.reactive_native_work import SCHEMA
@@ -545,7 +579,8 @@ class ForkReactiveWfoWorkerV1:
         self._request_connection.send({"kind": "score", "request_id": request_id,
             "marker": marker, "witness_binding": witness_binding,
             **({} if physical_work is None else {"physical_work": physical_work.to_payload()}),
-            **({"scoring_work": True} if scoring_work else {})})
+            **({"scoring_work": True} if scoring_work else {}),
+            **({"calendar_work": True} if calendar_work else {})})
         while True:
             if canceled():
                 self._cancel_and_discard()
@@ -561,7 +596,15 @@ class ForkReactiveWfoWorkerV1:
                 self._discard(join_timeout=0.0)
                 raise ReactiveWfoWorkerError("reactive WFO worker closed its response channel") from None
             if (response.get("request_id") != request_id
-                    or response.get("generation") != self._identity.generation):
+                    or response.get("generation") != self._identity.generation
+                    or calendar_work and (type(response.get("request_id")) is not int
+                                          or type(response.get("generation")) is not int)):
+                if calendar_work:
+                    from .reactive_process_calendar import reject_calendar_response
+
+                    rejected = reject_calendar_response(response)
+                    self._last_calendar_work_owner = rejected.raw_owner
+                    self._last_calendar_work_transport = rejected.transport
                 self._discard(join_timeout=0.0)
                 raise ReactiveWfoWorkerError("reactive WFO worker returned an out-of-order/stale response")
             work_error = None
@@ -603,8 +646,21 @@ class ForkReactiveWfoWorkerV1:
                 self._last_scoring_work_transport = harvested.transport
                 self._last_scoring_work_owner = harvested.raw_owner
                 if work_error is None and harvested.error is not None and response.get("kind") != "error":
-                    self._discard(join_timeout=0.0, terminate=True)
-                    raise harvested.error
+                    work_error = harvested.error
+            if calendar_work:
+                from .reactive_process_calendar import harvest_calendar_response
+
+                physical = None if self._last_physical_work is None else self._last_physical_work["capture"]
+                scoring = None if self._last_scoring_work is None else self._last_scoring_work["capture"]
+                harvested = harvest_calendar_response(response, physical_work,
+                    session_id=self._identity.session_id, generation=self._identity.generation,
+                    request_id=request_id, worker_pid=self._process.pid,
+                    physical_capture=physical, scoring_capture=scoring)
+                self._last_calendar_work = harvested.snapshot
+                self._last_calendar_work_transport = harvested.transport
+                self._last_calendar_work_owner = harvested.raw_owner
+                if work_error is None and harvested.error is not None and response.get("kind") != "error":
+                    work_error = harvested.error
             if work_error is not None:
                 self._discard(join_timeout=0.0, terminate=True)
                 raise work_error
@@ -673,6 +729,16 @@ class ForkReactiveWfoWorkerV1:
         from .reactive_process_work import detach_process_work_candidate
 
         return None if self._last_scoring_work_transport is None else detach_process_work_candidate(self._last_scoring_work_transport)
+
+    def calendar_work_snapshot(self):
+        from .reactive_process_work import detach_process_work_candidate
+
+        return None if self._last_calendar_work is None else detach_process_work_candidate(self._last_calendar_work)
+
+    def calendar_work_transport_snapshot(self):
+        from .reactive_process_work import detach_process_work_candidate
+
+        return None if self._last_calendar_work_transport is None else detach_process_work_candidate(self._last_calendar_work_transport)
 
     def _cancel_and_discard(self) -> None:
         self._discard(join_timeout=0.1, terminate=True)

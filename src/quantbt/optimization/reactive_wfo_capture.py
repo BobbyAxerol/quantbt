@@ -195,6 +195,7 @@ class ReactiveCollector:
         self._capture = weakref.ref(capture)
         self.records, self._handles, self._open = [], {}, True
         self.scoring_records = [] if getattr(capture, "_reactive_scoring", False) else None
+        self.calendar_records = [] if getattr(capture, "_reactive_calendar", False) else None
         self._epochs = {}
 
     def check(self, *, live=True):
@@ -231,6 +232,10 @@ class ReactiveCollector:
             from .reactive_scoring_capture import new_record
 
             self.scoring_records.append(new_record(row))
+        if self.calendar_records is not None:
+            from .reactive_calendar_source import new_record
+
+            self.calendar_records.append(new_record(row))
         handle = ReactiveHandle(self, row.invocation - 1)
         self._handles[row.invocation] = handle
         return handle
@@ -249,6 +254,8 @@ class ReactiveCollector:
         self.records[:] = [replace(row, closed=True) for row in self.records]
         if self.scoring_records is not None:
             self.scoring_records[:] = [replace(row, closed=True) for row in self.scoring_records]
+        if self.calendar_records is not None:
+            self.calendar_records[:] = [replace(row, closed=True) for row in self.calendar_records]
         self._open = False
         self._handles.clear()
         self._epochs.clear()
@@ -275,6 +282,17 @@ class ReactiveCollector:
                       "duplicate/stale/foreign worker request")
         self._epochs[session] = (generation, value["request_id"], value["worker_pid"])
 
+    def calendar_snapshot(self):
+        capture = self.check(live=False)
+        if self.calendar_records is None:
+            return None
+        if any(handle._running for handle in self._handles.values()):
+            raise RuntimeError("live scoring calendar source observations are not exposed")
+        from .reactive_calendar_source import CalendarSourceSnapshot
+
+        return CalendarSourceSnapshot(capture._run_id, capture._revision,
+                                      tuple(self.calendar_records), not self._open)
+
 
 class ReactiveHandle:
     def __init__(self, collector, index):
@@ -295,13 +313,16 @@ class ReactiveHandle:
         return row
 
     def run(self, delegate_zero_arg, *, snapshot, transport=None,
-            scoring_snapshot=None, scoring_transport=None):
+            scoring_snapshot=None, scoring_transport=None, calendar_snapshot=None, calendar_transport=None):
         row = self._row()
         if not callable(delegate_zero_arg) or not callable(snapshot) or transport is not None and not callable(transport):
             raise TypeError("original zero-argument delegate and snapshot/transport callables required")
         if self.collector.scoring_records is not None and (not callable(scoring_snapshot)
                 or scoring_transport is not None and not callable(scoring_transport)):
             raise TypeError("requested reducer source requires its getter before delegation")
+        if self.collector.calendar_records is not None and (not callable(calendar_snapshot)
+                or calendar_transport is not None and not callable(calendar_transport)):
+            raise TypeError("requested calendar source requires its getter before delegation")
         self._used, self._running = True, True
         self.collector.records[self.index] = replace(row, dispatches=1, outcome="PARTIAL")
         original = None
@@ -313,12 +334,13 @@ class ReactiveHandle:
         finally:
             try:
                 _finalize(lambda: self._harvest(snapshot, transport, original,
-                    scoring_snapshot, scoring_transport), original)
+                    scoring_snapshot, scoring_transport, calendar_snapshot, calendar_transport), original)
             finally:
                 self._running = False
                 self.collector._handles.pop(row.invocation, None)
 
-    def _harvest(self, snapshot, transport, original, scoring_snapshot, scoring_transport):
+    def _harvest(self, snapshot, transport, original, scoring_snapshot, scoring_transport,
+                 calendar_snapshot, calendar_transport):
         failure = None
         try:
             self._harvest_physical(snapshot, transport, original)
@@ -326,11 +348,20 @@ class ReactiveHandle:
             failure = error
             raise
         finally:
-            if self.collector.scoring_records is not None:
-                from .reactive_scoring_capture import harvest
+            prior = original if original is not None else failure
+            try:
+                if self.collector.scoring_records is not None:
+                    from .reactive_scoring_capture import harvest
 
-                prior = original if original is not None else failure
-                _finalize(lambda: harvest(self, scoring_snapshot, scoring_transport, original), prior)
+                    _finalize(lambda: harvest(self, scoring_snapshot, scoring_transport, original), prior)
+            except BaseException as error:
+                prior = prior if prior is not None else error
+                raise
+            finally:
+                if self.collector.calendar_records is not None:
+                    from .reactive_calendar_source import harvest
+
+                    _finalize(lambda: harvest(self, calendar_snapshot, calendar_transport, original), prior)
 
     def _harvest_physical(self, snapshot, transport, original):
         row = self.collector.records[self.index]

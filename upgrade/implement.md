@@ -51997,6 +51997,40 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Reactive calendar process/WFO source result /2026-11-20UTC:**
+[report](../docs/upgrades/q121-16/REACTIVE_CALENDAR_WFO_SOURCE_REPORT.md),
+[index](../docs/upgrades/q121-16/reactive_calendar_wfo_source_result.json).
+Default-off capture/immutable source and process triplet receipts now wired
+through scalar/metric/process/batch/cold-OOS. Exact original invocation/task/
+request/session/generation/PID, all-getter/raw/error custody before discard;
+strict stale rejection retained, requestV3 only opt-in, V1/V2/defaults and
+execution/accounting/scoring/RNG/model/selector unchanged. 303new/938affected
+distinct current source tests +tenpublicationcontrols/architecture PASS; six
+fixture/setup/read-guard FAILs and all costs retained, exact unaffected-node
+reuse with changed-fixture parameters invalidated. 0native/fork/account/optimizer/
+fit/build; exact c02dc97b wheel retained, not imported/rebuilt here. Namespace
+source proof, not actual IPC/public-WFO. Two host custody passes/exact inactive
+cleanup/local commit required by result; actual process/public calendar,
+externalmetrics/wholeleaf/sixcounter/R04/remaining16.7/16.8/P0--P3/finalinstalled/
+CIrelease OPEN. Next prospective runtime admission, no old optimizer replay.
+
+**Reactive calendar process/WFO source admission /2026-11-20UTC:**
+[contract](../docs/upgrades/q121-16/REACTIVE_CALENDAR_WFO_SOURCE_ADMISSION.md),
+baseline28359c5/full completion authority. Existing WFO owner/worker/collector
+does not yet request the measured native calendar; direct controls are not a
+whole-WFO join. Add default-off reactive_calendar requiring reactive_scoring/
+reactive/lineage; separate versioned immutable source/process receipts, exact
+request/session/generation/PID and physical/reducer/calendar validation, harvest
+all requested sidecars once before reset/discard with original-error priority.
+V1/defaults/scored_bars=None/RNG/account/model/selector unchanged; requestV3 only
+for opt-in,scalar-disabled cold views not external-metric proof. Two disjoint
+source workers freeze before pure/regression/architecture;0native/fork/account/
+optimizer/fit/build/network/CI/release. Hard stop03:00UTC/600commands incl180pub,
+1testworker/thread/RSS512MiB,64MiBscratch/48MiBretained/5GiB+peak,20MiBanalysis.
+Exact source/test/doc preimages, two host custody passes/inactive cleanup/local
+commit. Actual IPC/public/WFO/expectedleaf/sixcounter/R04/remaining16.7/16.8/
+P0--P3/finalinstalled remain required, not substituted by source doubles.
+
 **Terminal scalar calendar actual result /2026-11-20UTC:**
 [report](../docs/upgrades/q121-16/TERMINAL_SCORE_CALENDAR_ACTUAL_REPORT.md),
 [index](../docs/upgrades/q121-16/terminal_score_calendar_actual_result.json).

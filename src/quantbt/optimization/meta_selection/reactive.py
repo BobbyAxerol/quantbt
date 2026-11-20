@@ -43,13 +43,19 @@ class ReactiveMetricBoundary:
             self._executor.cancel_active()
 
     def execute(self, marker, *, include_observation=True, observer_seed=None, physical_work=None,
-                scoring_work=False):
+                scoring_work=False, calendar_work=False):
         if type(scoring_work) is not bool:
             raise TypeError("scoring_work requires an exact boolean")
         if scoring_work:
             from ...backends.reactive_process_scoring import check_scoring_request
 
             check_scoring_request(scoring_work, physical_work)
+        if type(calendar_work) is not bool:
+            raise TypeError("calendar_work requires an exact boolean")
+        if calendar_work:
+            from ...backends.reactive_process_calendar import check_calendar_request
+
+            check_calendar_request(calendar_work, physical_work, scoring_work=scoring_work)
         capture = current_capture()
         if physical_work is None and capture is not None and capture._reactive_work is not None:
             from ...backends.reactive_wfo_work import metric_call
@@ -58,10 +64,16 @@ class ReactiveMetricBoundary:
                 observer_seed=observer_seed)
         return self._execute(marker, include_observation=include_observation,
             observer_seed=observer_seed, physical_work=physical_work,
-            **({"scoring_work": True} if scoring_work else {}))
+            **({"scoring_work": True} if scoring_work else {}), **({"calendar_work": True} if calendar_work else {}))
 
     def _execute(self, marker, *, include_observation=True, observer_seed=None, physical_work=None,
-                 scoring_work=False):
+                 scoring_work=False, calendar_work=False):
+        if type(calendar_work) is not bool:
+            raise TypeError("calendar_work requires an exact boolean")
+        if calendar_work:
+            from ...backends.reactive_process_calendar import check_calendar_request
+
+            check_calendar_request(calendar_work, physical_work, scoring_work=scoring_work)
         owner, task = self.runtime, marker.task
         owner._check_canceled()
         executor = self.executor()
@@ -72,6 +84,8 @@ class ReactiveMetricBoundary:
 
             check_scoring_request(scoring_work, physical_work)
             work_options["scoring_work"] = True
+        if calendar_work:
+            work_options["calendar_work"] = True
         if owner.runtime_config.worker_mode == "process":
             from ...backends.reactive_wfo_workers import ReactiveWfoWorkerError
             from .common import MetaRecordError

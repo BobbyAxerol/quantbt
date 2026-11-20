@@ -4,6 +4,27 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "reactive_calendar_wfo_source": {
+      "as_of": "2026-11-20",
+      "report": "docs/upgrades/q121-16/REACTIVE_CALENDAR_WFO_SOURCE_REPORT.md",
+      "index": "docs/upgrades/q121-16/reactive_calendar_wfo_source_result.json",
+      "status": "SOURCE_CALENDAR_PROCESS_WFO_WIRING_PASS_ACTUAL_RUNTIME_PENDING",
+      "current_distinct_new_source_tests": 303,
+      "current_distinct_regression_tests": 938,
+      "publication_controls": 10,
+      "retained_failed_commands": 6,
+      "native_accounts": 0,
+      "native_forks": 0,
+      "optimizer_proposals": 0,
+      "ml_fits": 0,
+      "native_builds": 0,
+      "source_transport_qualified": true,
+      "actual_ipc_calendar_transport_qualified": false,
+      "public_wfo_calendar_qualified": false,
+      "six_counter_complete": false,
+      "whole_phase_complete": false,
+      "ci_release": false
+    },
     "terminal_scalar_calendar_actual": {
       "as_of": "2026-11-20",
       "report": "docs/upgrades/q121-16/TERMINAL_SCORE_CALENDAR_ACTUAL_REPORT.md",

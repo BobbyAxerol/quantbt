@@ -10,8 +10,12 @@ liquidation. A successful sparse/block scalar account can stop execution early
 while the scorer visits the remaining submitted timestamps with the retained
 terminal state, matching the established public padded-result contract. These
 are real reducer calls, not additional fills/flows/callbacks or inferred counters.
-Bankruptcy remains censored for meta eligibility. Source tests do not qualify
-the patched native artifact or actual runtime/WFO route.
+Bankruptcy remains censored for meta eligibility. The
+[current native](upgrades/q121-16/TERMINAL_SCORE_CALENDAR_NATIVE_REPORT.md) and
+[actual direct controls](upgrades/q121-16/TERMINAL_SCORE_CALENDAR_ACTUAL_REPORT.md)
+subsequently qualify the exact `c02dc97b...` wheel within their bounded scopes.
+Process/public-WFO calendar integration has separate source-only qualification
+below; it is not inferred from those direct controls.
 
 ```python
 from quantbt.optimization.work_capture import capture_actual_work
@@ -123,12 +127,45 @@ executes the full domain/engine/FFI library rosters and verifies the exact
 `03fbdb24...` wheel surface. The [actual direct controls](upgrades/q121-16/SCORING_CALENDAR_ACTUAL_REPORT.md)
 now measure270visits across12applicable owners with bounded accounting/reset/
 off-on checks; one baseline has a retained wrapper failure and cold projection.
-Every-bar can continue reducer visits after liquidation while sparse stops.
-That exposes an unresolved legacy return-population/metric-profile difference,
-not a telemetry-induced financial change or metric-parity PASS. Process/WFO
-transport and whole-leaf qualification remain open. The generic `capture_actual_work` API does not yet
-enable this calendar option. V1 `scored_bars=None` and all six-counter/whole-study
-limitations below are unchanged. Use only with an appropriately qualified wheel.
+Those earlier controls exposed a terminal calendar difference between every-bar
+and sparse execution; their original receipt is not a metric-parity PASS. The
+later terminal correction/direct controls above close the registered scalar
+metric parity gap without adding account work. Whole-leaf and actual process/
+public-WFO calendar qualification remain open. V1 `scored_bars=None` and all
+six-counter/whole-study limitations below are unchanged. Use only with an
+appropriately qualified wheel.
+
+### Calendar Source Opt-In
+
+The [process/WFO source increment](upgrades/q121-16/REACTIVE_CALENDAR_WFO_SOURCE_REPORT.md)
+adds a separate opt-in to the existing capture API:
+
+```python
+with capture_actual_work(
+    run_id=research_run_id,
+    producer_revision=python_source_manifest_sha256,
+    lineage=True,
+    reactive=True,
+    reactive_scoring=True,
+    reactive_calendar=True,
+) as capture:
+    result = endpoint.backtest(...)
+
+calendar = capture.reactive_calendar_snapshot()
+calendar_evidence = None if calendar is None else calendar.metadata()
+```
+
+The default is `False`; booleans are exact and calendar capture requires reducer
+capture. Read calendar facts separately from physical/reducer V1. Request V1/V2
+identity is unchanged; calendar opts into request identity V3. Process transport
+binds request/session/generation/PID and validates all three owner receipts before
+acceptance, retaining raw rejection/error custody without a financial retry.
+Source tests cover scalar/original-metric/process/batch/cold-OOS wiring but do
+not certify actual IPC or current public-WFO runtime. A disabled scalar scorer
+stays NOT_APPLICABLE, not zero; external Python metrics need their own authority.
+Only `native_work.receipt.scored_bars` in the validated calendar view represents
+actual native visits. Its summary V1-style `scored_bars` remains unavailable;
+the view does not silently become a complete six-counter/whole-study ledger.
 
 The [reducer transport source qualification](upgrades/q121-16/REACTIVE_REDUCER_TRANSPORT_SOURCE_REPORT.md)
 adds separate opt-in `ReactiveWorkCaptureV1(binding, scoring=True)` and

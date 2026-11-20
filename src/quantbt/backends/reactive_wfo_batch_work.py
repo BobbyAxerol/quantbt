@@ -3,7 +3,7 @@ import weakref
 from types import SimpleNamespace
 
 from ..optimization.work_capture import current_capture, work_span
-from .reactive_wfo_work import active_collector, request_binding, scoring_enabled
+from .reactive_wfo_work import active_collector, request_binding, scoring_enabled, calendar_enabled
 
 
 def marker_role(marker):
@@ -52,12 +52,15 @@ def collect_batch(scheduler, markers, delegate):
             handle = collector.begin(binding, route="batch", labels=(("retention", retention),))
 
             def execute():
-                state[0] = ReactiveWorkCaptureV1(binding, **({"scoring": True} if scoring_enabled(collector) else {}))
+                state[0] = ReactiveWorkCaptureV1(binding, **({"scoring": True} if scoring_enabled(collector) else {}),
+                    **({"calendar": True} if calendar_enabled(collector) else {}))
                 return delegate(state[0])
 
             options = dict(snapshot=lambda: None if state[0] is None else state[0].metadata())
             if scoring_enabled(collector):
                 options["scoring_snapshot"] = lambda: None if state[0] is None else state[0].scoring_metadata()
+            if calendar_enabled(collector):
+                options["calendar_snapshot"] = lambda: None if state[0] is None else state[0].calendar_metadata()
             result = handle.run(execute, **options)
         for marker, task_id, request in zip(markers, task_ids, requests, strict=True):
             scheduler._work_origins[reactive_wfo_marker_key(marker)] = (task_id, request, retention)

@@ -12,6 +12,9 @@ def active_collector():
 def scoring_enabled(collector):
     return collector is not None and getattr(collector, "scoring_records", None) is not None
 
+def calendar_enabled(collector):
+    return collector is not None and getattr(collector, "calendar_records", None) is not None
+
 
 def request_binding(runtime, marker, *, retention, observer_seed=None):
     from ..optimization.meta_selection.common import digest, wire
@@ -35,6 +38,9 @@ def request_binding(runtime, marker, *, retention, observer_seed=None):
     if scoring_enabled(active_collector()):
         payload.update(schema="quantbt.reactive.wfo_request_identity.v2",
                        reducer_capture="quantbt.reactive.reducer_work.v1")
+    if calendar_enabled(active_collector()):
+        payload.update(schema="quantbt.reactive.wfo_request_identity.v3",
+                       calendar_capture="quantbt.reactive.scoring_calendar.v1")
     return ReactiveWorkBindingV1((digest(payload),))
 
 
@@ -64,7 +70,7 @@ def marker_scope(marker, ordinal, *, role=None):
 
 def collect_dispatch(runtime, marker, ordinal, *, route, retention, delegate,
                      snapshot, transport=None, observer_seed=None, role=None,
-                     scoring_snapshot=None, scoring_transport=None):
+                     scoring_snapshot=None, scoring_transport=None, calendar_snapshot=None, calendar_transport=None):
     collector = active_collector()
     if collector is None:
         return delegate(None)
@@ -80,6 +86,9 @@ def collect_dispatch(runtime, marker, ordinal, *, route, retention, delegate,
         required = scoring_enabled(collector)
         if required:
             options.update(scoring_snapshot=scoring_snapshot, scoring_transport=scoring_transport)
+        if calendar_enabled(collector):
+            options.update(calendar_snapshot=calendar_snapshot, calendar_transport=calendar_transport)
+            return handle.run(lambda: delegate(binding, scoring_work=True, calendar_work=True), **options)
         return handle.run(lambda: delegate(binding, scoring_work=True) if required else delegate(binding), **options)
 
 
@@ -89,10 +98,12 @@ def score_marker(runtime, marker, ordinal):
         return metric_call(boundary, marker, include_observation=True, ordinal=ordinal)[0]
     process = runtime.runtime_config.worker_mode == "process"
 
-    def delegate(binding, *, scoring_work=False):
+    def delegate(binding, *, scoring_work=False, calendar_work=False):
         options = {} if binding is None else {"physical_work": binding}
         if scoring_work:
             options["scoring_work"] = True
+        if calendar_work:
+            options["calendar_work"] = True
         if process:
             return runtime._ensure_process_worker().score(marker,
                 canceled=lambda: runtime._cancel.canceled, **options)
@@ -114,19 +125,28 @@ def score_marker(runtime, marker, ordinal):
         owner = runtime._process_worker
         return None if owner is None else owner.scoring_work_transport_snapshot()
 
+    def calendar_snapshot():
+        owner = runtime._process_worker if process else runtime._scalar_sessions
+        return None if owner is None else owner.calendar_work_snapshot()
+
+    def calendar_transport():
+        owner = runtime._process_worker
+        return None if owner is None else owner.calendar_work_transport_snapshot()
+
     return collect_dispatch(runtime, marker, ordinal, route="process" if process else "scalar",
         retention="score", delegate=delegate, snapshot=snapshot, transport=transport if process else None,
-        scoring_snapshot=scoring_snapshot, scoring_transport=scoring_transport if process else None)
+        scoring_snapshot=scoring_snapshot, scoring_transport=scoring_transport if process else None,
+        calendar_snapshot=calendar_snapshot, calendar_transport=calendar_transport if process else None)
 
 
 def metric_call(boundary, marker, *, include_observation=True, observer_seed=None, ordinal=0):
     runtime = boundary.runtime
     process = runtime.runtime_config.worker_mode == "process"
 
-    def delegate(binding, *, scoring_work=False):
+    def delegate(binding, *, scoring_work=False, calendar_work=False):
         return boundary._execute(marker, include_observation=include_observation,
             observer_seed=observer_seed, physical_work=binding,
-            **({"scoring_work": True} if scoring_work else {}))
+            **({"scoring_work": True} if scoring_work else {}), **({"calendar_work": True} if calendar_work else {}))
 
     def snapshot():
         owner = runtime._process_worker if process else boundary._executor
@@ -144,8 +164,17 @@ def metric_call(boundary, marker, *, include_observation=True, observer_seed=Non
         owner = runtime._process_worker
         return None if owner is None else owner.scoring_work_transport_snapshot()
 
+    def calendar_snapshot():
+        owner = runtime._process_worker if process else boundary._executor
+        return None if owner is None else owner.calendar_work_snapshot()
+
+    def calendar_transport():
+        owner = runtime._process_worker
+        return None if owner is None else owner.calendar_work_transport_snapshot()
+
     role = "observer_forward" if marker.task.stage == "post_seal_counterfactual_forward" else None
     return collect_dispatch(runtime, marker, ordinal, route="metric_process" if process else "metric",
         retention="original_metric_witness_minimal", delegate=delegate, snapshot=snapshot,
         transport=transport if process else None, observer_seed=observer_seed, role=role,
-        scoring_snapshot=scoring_snapshot, scoring_transport=scoring_transport if process else None)
+        scoring_snapshot=scoring_snapshot, scoring_transport=scoring_transport if process else None,
+        calendar_snapshot=calendar_snapshot, calendar_transport=calendar_transport if process else None)

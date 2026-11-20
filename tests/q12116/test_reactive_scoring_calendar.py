@@ -149,7 +149,8 @@ def test_exact_public_contract_reuses_existing_cold_binding(cold):
     assert cold.calendar.UNIT == UNIT
     assert cold.calendar.ReactiveWorkBindingV1 is cold.physical.ReactiveWorkBindingV1
     assert cold.calendar.__all__ == ["SCHEMA", "UNIT", "ReactiveScoringCalendarSnapshotV1",
-                                    "validate_calendar_physical_join"]
+                                    "validate_calendar_physical_join", "PYTHON_CAPTURE_SCHEMA",
+                                    "validate_calendar_capture", "validate_calendar_reducer_join"]
     observed = parse(cold, work()).as_dict()
     assert set(observed) == set(OWNER_FIELDS)
     assert set(observed["receipt"]) == set(RECEIPT_FIELDS)

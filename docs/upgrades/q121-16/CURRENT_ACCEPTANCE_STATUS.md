@@ -21,6 +21,20 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Calendar process/WFO source,20November2026UTC:**
+[report](REACTIVE_CALENDAR_WFO_SOURCE_REPORT.md),
+[index](reactive_calendar_wfo_source_result.json). Default-off calendar capture
+now connects scalar/original-metric/process/batch/cold-OOS source owners with
+separate immutable/versioned triplet receipts; exact original task/epoch/PID,
+all-getter/error/raw custody and V3-only opt-in identity. 303new/938affected
+current source nodes, tenpublicationcontrols andarchitecture PASS; six original
+fixture/harness FAILs retained, current reuse excludes invalidated parameters.
+Zero native/accounts/forks/optimizer/fit/build; Rust source unchanged, no
+economics/default change. Source namespace proof only, not actual IPC/publicWFO.
+Two host hash passes/exact scratch cleanup required by index. Actual calendar
+transport/publicWFO, externalmetrics/wholeleaf/sixcounter/R04/remaining16.7/
+16.8/P0--P3/finalinstalled/CIrelease remain OPEN. No old study replay.
+
 **Terminal calendar actual runtime,20November2026UTC:**
 [report](TERMINAL_SCORE_CALENDAR_ACTUAL_REPORT.md),
 [index](terminal_score_calendar_actual_result.json). Eight original dispatches/
