@@ -40,6 +40,38 @@ manifest. A caller-supplied digest or typed snapshot cannot authenticate a
 producer. Legacy target counters require the compatible native actual-work
 capability; missing capabilities remain unavailable, not zero or array-derived.
 
+## Explicit Reactive Scoring Unit
+
+The [reactive scored-bar mapping](upgrades/q121-16/REACTIVE_SCORING_MAP_REPORT.md)
+adds a keyword-only read option; it does not execute another account or metric.
+Capture the existing native calendar/reducer beside physical work:
+
+```python
+from quantbt.optimization.reactive_scoring_calendar import UNIT
+
+with capture_actual_work(
+    run_id=research_run_id,
+    producer_revision=python_source_manifest_sha256,
+    lineage=True,
+    reactive=True,
+    reactive_scoring=True,
+    reactive_calendar=True,
+    metrics=True,
+) as capture:
+    result = prepared_reactive_wfo.backtest(...)
+
+mapped = capture.reactive_work_ledger_snapshot(scoring_unit=UNIT)
+evidence = None if mapped is None else mapped.metadata()
+```
+
+This explicit option produces ledger V3; omitting it preserves V1/V2. The unit
+is completed native scalar calendar visits, not account steps or return samples.
+Disabled native scalar metrics are NOT_APPLICABLE, not zero Python work. Invalid
+or incomplete local custody stays unavailable, and unresolved expected tasks
+still block totals even when other account-prefix counters are known.
+`execution_counter_values_available` is scoped numerical availability, not a
+whole-study/financial certificate. Read external metric views separately.
+
 ## Python Metric Dispatch Capture
 
 The additive source option `metrics=True` observes supported Python measurement

@@ -82,10 +82,15 @@ class ReactiveWorkLedgerV1:
     calendar: CalendarSourceSnapshot | None = None
     metric: MetricSourceSnapshot | None = None
     outer_metric: MetricWorkSnapshotV1 | None = None
+    scoring_unit: str | None = field(default=None, kw_only=True)
     units: tuple[ReactiveWorkUnitV1, ...] = field(init=False)
     reasons: tuple[str, ...] = field(init=False)
 
     def __post_init__(self):
+        if self.scoring_unit is not None:
+            from .reactive_scoring_units import validate_scoring_unit
+
+            validate_scoring_unit(self.scoring_unit)
         _need(type(self.plan) is WorkPlanSnapshotV1, "typed original source plan required")
         owners = ((self.reactive, ReactiveCaptureSnapshot), (self.reducer, ReducerSourceSnapshot),
                   (self.calendar, CalendarSourceSnapshot))
@@ -113,8 +118,9 @@ class ReactiveWorkLedgerV1:
         incomplete = frozenset(u.unit_id for u in self.units if not u.capture_complete)
         counters = _reduce_counter_evidence(enabled=True, expected_ids=tuple(records),
             records=records, incomplete_ids=incomplete)
-        counters["scored_bars"] = {**counters["scored_bars"], "status": "UNAVAILABLE", "value": None,
-            "qualification_reasons": ["ROUTE_SCORING_UNIT_NOT_QUALIFIED"]}
+        if self.scoring_unit is None:
+            counters["scored_bars"] = {**counters["scored_bars"], "status": "UNAVAILABLE", "value": None,
+                "qualification_reasons": ["ROUTE_SCORING_UNIT_NOT_QUALIFIED"]}
         for name, counter in counters.items():
             blocked = list(self.reasons)
             if counter["value"] is not None and counter["value"] > _MAX:
@@ -189,6 +195,10 @@ class ReactiveWorkLedgerV1:
                         self.outer_metric.capture_closed and terminal,
                     report_dispatches_without_financial_task=[r.id for r in self.outer_metric.records
                                                               if not dict(r.context)["task_ids"]])
+        if self.scoring_unit is not None:
+            from .reactive_scoring_units import mapping_metadata
+
+            value.update(mapping_metadata(counters))
         return json.loads(json.dumps(value, allow_nan=False))
 
 
@@ -274,6 +284,7 @@ def _reconcile(ledger):
             accounts = native["candidate_work"]
         else:
             accounts = [native]
+        calendars = _account_calendars(ledger, row, native, accounts)
         for ordinal, account in enumerate(accounts):
             physical = account["physical"]
             if physical is None or not physical["physical_capture_complete"]:
@@ -284,7 +295,8 @@ def _reconcile(ledger):
             if row.binding.batch_fingerprint is None:
                 values["callbacks"] = account["python_callback_dispatches"]
             units.append(_unit(prefix + f"/account/{ordinal}", "native_account", row,
-                               revision, values, physical=physical, ordinal=ordinal))
+                               revision, values, physical=physical, ordinal=ordinal,
+                               scoring=calendars[ordinal]))
     for task in tasks.values():
         if task.disposition == "PHYSICAL":
             count = len(linked.get(task.id, ()))
@@ -309,11 +321,48 @@ def _cache_relation(task, origin):
                     and labels[key] == original[key] for key in ("candidate_id", "fold_id", "stage")))
 
 
-def _unit(identity, kind, row, revision, owned, *, physical=None, ordinal=None):
+def _account_calendars(ledger, row, native, accounts):
+    if ledger.scoring_unit is None:
+        return [None] * len(accounts)
+    from .reactive_scoring_units import calendar_bar_counter
+
+    revision = ledger.plan.producer_revision
+    payloads, reason = [], None
+    if (not ledger.reactive.capture_closed or not row.closed or row.capture_status != "CAPTURED" or row.capture_errors
+            or row.capture_error_type is not None or row.native_capture_error_type is not None
+            or native["invalid_reason"] is not None):
+        reason = "SCORING_PHYSICAL_CUSTODY_INCOMPLETE"
+    for name, source in (("CALENDAR", ledger.calendar), ("REDUCER", ledger.reducer)):
+        side = None if source is None else source.records[row.invocation - 1]
+        if (source is None or not source.capture_closed or not side.closed
+                or side.capture_status != "CAPTURED" or side.errors or side.native_work is None
+                or side.outcome != row.outcome):
+            reason = reason or "SCORING_" + name + "_CUSTODY_INCOMPLETE"
+            payloads.append(None)
+        else:
+            payload = side.native_work.as_dict()
+            payloads.append(payload["candidate_work"] if row.binding.batch_fingerprint is not None else [payload])
+    result = []
+    for ordinal, account in enumerate(accounts):
+        physical = account["physical"]
+        blocked = reason
+        if (account["invalid_reason"] is not None or physical is None
+                or not physical["physical_capture_complete"]):
+            blocked = blocked or "SCORING_PHYSICAL_OWNER_INCOMPLETE"
+        if blocked is None and payloads[1][ordinal]["scoring_status"] == "INVALID":
+            blocked = "SCORING_REDUCER_INVALID"
+        result.append(_counter("scored_bars", revision, reason=blocked) if blocked else
+                      calendar_bar_counter(payloads[0][ordinal], revision))
+    return result
+
+
+def _unit(identity, kind, row, revision, owned, *, physical=None, ordinal=None, scoring=None):
     complete = row.closed and row.capture_status == "CAPTURED" and not row.capture_errors
     if kind == "native_account":
         complete = complete and physical is not None and physical["physical_capture_complete"]
-    values = tuple(_counter(name, revision, owned[name],
+        if scoring is not None:
+            complete = complete and scoring.status != "UNAVAILABLE"
+    values = tuple(scoring if name == "scored_bars" and scoring is not None else _counter(name, revision, owned[name],
         reason=("ROUTE_SCORING_UNIT_NOT_QUALIFIED" if name == "scored_bars" else
                 "OWNER_COUNTER_UNAVAILABLE") if owned[name] is None else None)
         if name in owned else _counter(name, revision, applicable=False) for name in DEFINITIONS)
@@ -362,5 +411,7 @@ def _sidecars(ledger, row, reasons):
             reasons.add(f"executed_sidecar_owner_missing:{row.invocation}")
 
 
-def build_reactive_work_ledger(plan, reactive, reducer=None, calendar=None, *, metric=None, outer_metric=None):
-    return ReactiveWorkLedgerV1(plan, reactive, reducer, calendar, metric, outer_metric)
+def build_reactive_work_ledger(plan, reactive, reducer=None, calendar=None, *, metric=None, outer_metric=None,
+                               scoring_unit=None):
+    return ReactiveWorkLedgerV1(plan, reactive, reducer, calendar, metric, outer_metric,
+                                scoring_unit=scoring_unit)

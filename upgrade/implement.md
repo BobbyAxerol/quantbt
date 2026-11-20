@@ -55018,6 +55018,31 @@ lineage, current Carry and resource gates remain mandatory. Separate generation
 records prevent full-IS/shard duplication; failed preparation never gets a fake
 request SHA. Historical reducers/receipts are unchanged.
 
+**Reactive scoring-unit mapping admission / 2026-11-20 06:30UTC:**
+Under the existing completion goal, implement the explicit default-off
+[reactive calendar mapping](../docs/upgrades/q121-16/REACTIVE_SCORING_MAP_ADMISSION.md).
+Only actual completed scalar calendar visits may map to scored bars; Python
+return samples and requested/reused bars do not. Ledger V1/V2 stay unchanged;
+explicit unit opt-in uses V3. Source/cold only, <=600s commands, RSS512MiB,
+scratch64MiB/retained32MiB, hard08:00UTC, disk5GiB+forecast. Reuse immutable
+actual packets without account/optimizer/build rerun; source/physical/reducer/
+calendar identities and missing-work blockers stay mandatory. Whole-study,
+external report attribution, other route units and16.8 remain open.
+
+**Reactive scoring-unit mapping result /2026-11-20UTC:**
+[358distinct current source nodes](../docs/upgrades/q121-16/REACTIVE_SCORING_MAP_REPORT.md),
+architecture/sixloaderguards and full cold reuse of eight original actual
+packets PASS.40dispatches/45slots/1,333local native visits reconcile; six
+complete scopes1,327, two failed prefixes6with expected totalsnull for22
+unstarted tasks. Six cache hits are not additional execution. Explicit V3
+mapping only; V1/V2/defaults/accounting/native unchanged. Independent review
+caught and corrected per-unit custody qualification; original cold importFAIL
+and duplicate registration prelaunchFAIL retained.0newnative/accounts/optimizer/
+build; final host/protected hash passes and exact scratch cleanup required by
+the[index](../docs/upgrades/q121-16/reactive_scoring_map_result.json).
+Whole-work/externalreport attribution/other route units, R04/R05/R07/16.7/
+16.8/P0--P3/finalinstalled/CIrelease remain open; no old study rerun.
+
 **Owner continuation / 2026-11-15UTC:**16.6scoped acceptance is complete.
 Proceed under the[existing full completion contract](../docs/upgrades/q121-16/COMPLETION_EXECUTION_CONTRACT.md),
 without newremote authority. Read-only[actual-work producer inventory](../docs/upgrades/q121-16/PERFORMANCE_ACTUAL_WORK_WIRING_INVENTORY.md)

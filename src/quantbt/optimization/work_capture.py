@@ -347,15 +347,20 @@ class _Capture:
         self._check()
         return None if self._reactive_work is None else self._reactive_work.calendar_snapshot()
 
-    def reactive_work_ledger_snapshot(self):
+    def reactive_work_ledger_snapshot(self, *, scoring_unit=None):
         """Cold disjoint reconciliation; external metrics and whole-study proof stay separate."""
         self._check()
+        if scoring_unit is not None:
+            from .reactive_scoring_units import validate_scoring_unit
+
+            validate_scoring_unit(scoring_unit)
         if self._lineage is None or self._reactive_work is None:
             return None
         from .reactive_work_ledger import build_reactive_work_ledger
 
         return build_reactive_work_ledger(self.source_plan_snapshot(), self.reactive_snapshot(),
                                          self.reactive_scoring_snapshot(), self.reactive_calendar_snapshot(),
+                                         **({"scoring_unit": scoring_unit} if scoring_unit is not None else {}),
                                          **({"metric": self.reactive_metric_snapshot(),
                                              "outer_metric": self.metric_snapshot()} if self._metrics_enabled else {}))
 

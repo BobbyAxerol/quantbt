@@ -21,6 +21,19 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Explicit reactive scored-bar mapping,20November2026UTC:**
+[Report](REACTIVE_SCORING_MAP_REPORT.md)/[index](reactive_scoring_map_result.json).
+Default V1/V2 unchanged; explicit keyword-only scalar calendar unit uses V3.
+358distinct current source nodes/architecture and eight saved actual-packet
+joins PASS; six loader/publication guards separate.40original dispatches/45slots/
+1,333native visits: six complete scopes1,327, two error prefixes6with totalnull
+because22expected tasks not started; six cache hits not multiplied. Per-unit
+source/custody gaps fail closed. Initial review finding/cold importFAIL and
+duplicate seal prelaunchFAIL kept;0newnative/account/optimizer/build. Required
+final host/hash cleanup is inindex. Numerical execution-counter availability
+does not promote wholeWFO/externalreport attribution, remainingR04/R05/R07/
+16.7/16.8/P0--P3/installed/CIrelease. Original artifacts/financial outputs stay.
+
 **Actual Python metric IPC/public scope,20November2026UTC:**
 [Report](EXTERNAL_METRIC_ACTUAL_REPORT.md)/[index](external_metric_actual_result.json).
 Eightcases/40original dispatches/45slots/45starts,22local+6worker+18outer metric
