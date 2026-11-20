@@ -5,9 +5,11 @@ from contextlib import contextmanager
 def source_context(capture):
     from .work_capture import _PARENT
     from .work_lineage import active_task_ids
+    from .reactive_result_report_work import original_report_context
 
     capture._check()
-    return (("source_span_id", _PARENT.get()), ("task_ids", active_task_ids()))
+    return original_report_context(capture) or (
+        ("source_span_id", _PARENT.get()), ("task_ids", active_task_ids()))
 
 
 @contextmanager

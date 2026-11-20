@@ -21,6 +21,17 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Original cold-OOS report attribution,20November2026UTC:**
+[Report](OUTER_REPORT_ATTRIBUTION_REPORT.md)/
+[index](outer_report_attribution_result.json).213distinct current source nodes
+and architecturePASS. Weak original-result provenance restores only metric
+context at existing cold score/fold report boundaries;no task reopen,account
+replay or strong result retention. Strict source/request/generation/parent/cache/
+alias and candidate-slot joins qualified. Three guardedFAILs/one seal refusal
+retained;old unbound reports stay. Zero native/account/optimizer/fit/build/JIT/
+network. Host/two-hash/exact cleanup required byindex. Affected public/native,
+whole expected-work/R05/R07/16.8remain OPEN,noCIrelease.
+
 **Native scoped cancellation,20November2026UTC:**
 [Report](CHRONOLOGICAL_CANCEL_SCOPE_REPORT.md)/
 [index](chronological_cancel_scope_result.json).1031current source/22harness/

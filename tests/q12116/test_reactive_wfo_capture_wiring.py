@@ -49,6 +49,7 @@ def wiring(cold, monkeypatch):
         return module
 
     capture = sys.modules[package + ".optimization.work_capture"]
+    load(".core.order_ambiguity", "src/quantbt/core/order_ambiguity.py")
     load(".optimization.work_telemetry", "src/quantbt/optimization/work_telemetry.py")
     lineage = load(".optimization.work_lineage", "src/quantbt/optimization/work_lineage.py")
     load(".optimization.source_work_plan", "src/quantbt/optimization/source_work_plan.py")

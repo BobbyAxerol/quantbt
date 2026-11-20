@@ -176,15 +176,9 @@ class ReactiveWorkLedgerV1:
                 external_metric_instrumented_capture_complete=False)
             if self.outer_metric is not None:
                 _need(self.outer_metric.binding is None, "outer report work has no invented financial request")
-                task_ids = {task.id for task in tasks}
-                spans = {span.id for span in self.plan.source_spans}
-                for record in self.outer_metric.records:
-                    context = dict(record.context)
-                    _need(set(context) == {"source_span_id", "task_ids"}
-                          and type(context["task_ids"]) is tuple
-                          and all(task in task_ids for task in context["task_ids"])
-                          and (context["source_span_id"] is None or context["source_span_id"] in spans),
-                          "foreign/missing outer report source context")
+                from .reactive_report_join import join_outer_reports
+
+                outer_join = join_outer_reports(self.plan, self.reactive, self.outer_metric)
                 terminal = self.outer_metric.capture_error_type is None and all(
                     r.outcome != "PARTIAL" for r in self.outer_metric.records)
                 value.update(external_metric_outside_invocations=self.outer_metric.metadata(),
@@ -193,8 +187,8 @@ class ReactiveWorkLedgerV1:
                         else "CLOSED_PREFIX_NOT_COMPLETE",
                     external_metric_instrumented_capture_complete=metric["coverage_complete"] and
                         self.outer_metric.capture_closed and terminal,
-                    report_dispatches_without_financial_task=[r.id for r in self.outer_metric.records
-                                                              if not dict(r.context)["task_ids"]])
+                    report_dispatches_without_financial_task=outer_join["report_dispatches_without_financial_task"],
+                    external_metric_outer_attribution=outer_join)
         if self.scoring_unit is not None:
             from .reactive_scoring_units import mapping_metadata
 

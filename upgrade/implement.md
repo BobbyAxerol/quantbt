@@ -51997,6 +51997,30 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Outer original-result report attribution source result /2026-11-20UTC:**
+[Report](../docs/upgrades/q121-16/OUTER_REPORT_ATTRIBUTION_REPORT.md)/
+[index](../docs/upgrades/q121-16/outer_report_attribution_result.json).
+213distinct current source nodes/architecturePASS,zero native/account/optimizer/
+fit/build/JIT/network. Weak capture-local original-result provenance and metric-
+only restoration at existing cold/fold report calls;strict physical source/
+generation/request/parent/cache/alias joins. Three guardedFAILs/one seal refusal
+preserved,old unbound records unchanged. Exact host/two-hash/inactive scratch
+cleanup required byindex. Affected public/native,whole-work/R05/R07/16.8remain
+OPEN,noCIrelease,default/economic/performance change or whole-phase promotion.
+
+**Outer original-result report attribution admission /2026-11-20UTC:**
+[Contract/budget](../docs/upgrades/q121-16/OUTER_REPORT_ATTRIBUTION_ADMISSION.md),
+baselinecada370. Bind original cold-OOS results weakly to current capture/task/
+physical invocation; restore only metric provenance at existing report calls,
+not accounts or tasks. Cold join exact source/request/parent/alias populations;
+samples remain distinct from scored bars. Source/negative/affected regression/
+architecture gates only,zero native/account/optimizer/fit/build/JIT/network.
+Hardstop19:00UTC/1200commandseconds incl240custody,oneworker/thread,RSS512MiB,
+scratch64MiB/retained64MiBplus16publication,reserve5GiBpluswholeforecast.
+Preserve old unbound reports and FAILs;no retrospective attribution. Exact used
+preimages,host two-hash/exact cleanup/localcommit. Public/native,whole-work,
+R05/R07/16.8remain required,noCI/release.
+
 **Native scoped CANCEL_ALL result /2026-11-20UTC:**
 [Report](../docs/upgrades/q121-16/CHRONOLOGICAL_CANCEL_SCOPE_REPORT.md)/
 [index](../docs/upgrades/q121-16/chronological_cancel_scope_result.json).

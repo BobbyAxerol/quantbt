@@ -1,5 +1,16 @@
 # Q121-16 Journal
 
+## 2026-11-20 - Original Cold-OOS Report Source Attribution
+
+[Report](OUTER_REPORT_ATTRIBUTION_REPORT.md)/
+[index](outer_report_attribution_result.json):weak original-result provenance,
+existing score/fold report scopes and strict source/generation/request/parent/
+cache/alias joins.213current source nodes/architecturePASS,zero native/account/
+optimizer/fit/build/JIT/network. No task reopen,report reorder,strong result
+retention or retrospective attribution. Three guardedFAILs/one seal refusal
+stay;independent review gaps fixed with negative controls. Host/two-hash/exact
+cleanup required;public/native,whole-work/R05/R07/16.7/16.8OPEN,noCIrelease.
+
 ## 2026-11-20 - Native Creator Scopes And Callback/Consumer Corrections
 
 [Report](CHRONOLOGICAL_CANCEL_SCOPE_REPORT.md)/

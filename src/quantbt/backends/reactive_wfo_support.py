@@ -176,7 +176,7 @@ class ReactiveWalkForwardResultV1:
 
         rows = []
         for item in self.fold_results:
-            metrics = item.result.full_report()
+            metrics = _original_result_report(item.result)
             rows.append(
                 {
                     "fold_id": int(item.fold_id),
@@ -612,8 +612,15 @@ def _resolve_candidate_matrix_ranges(
     return derived, "derived_from_fixed_candidate_matrix"
 
 
+def _original_result_report(result):
+    from ..optimization.reactive_result_report_work import original_result_report_scope
+
+    with original_result_report_scope(result):
+        return result.full_report()
+
+
 def _score_row_from_result(result) -> dict[str, float]:
-    report = result.full_report()
+    report = _original_result_report(result)
     return {
         "final_equity": float(report["final_equity"]),
         "sharpe": float(report["sharpe"]),

@@ -37,6 +37,10 @@ def run_cold_audit(runtime, task, params):
         strategy = runtime._adapter.build_strategy(params=params, task=task)
         result = runtime._prepared_runner.run_window(
             strategy, start_bar=task.start_bar, end_bar=task.end_bar, **options)
+        if metric_work is not None:
+            from ..optimization.reactive_result_report_work import register_original_result
+
+            register_original_result(result, binding)
         return result, strategy
 
     if active_collector() is None:

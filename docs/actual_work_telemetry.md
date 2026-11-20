@@ -529,3 +529,20 @@ reuse rows. Different genuine generations may reuse the same exact request;
 they do not multiply account work. The existing prebuilt selected-replay
 no-generation convention remains supported. Missing relations retain observed
 unit evidence but block aggregate coverage, not produce a measured zero.
+
+### Original Cold-OOS Report Attribution
+
+With existing `capture_actual_work(..., lineage=True, reactive=True,
+metrics=True)`, original cold-OOS results are weakly bound to their original
+task/generation/request. Existing score-row and `fold_metrics()` report calls
+restore only measurement context, not an account/task. New outer metadata
+`external_metric_outer_attribution` uses separate schema
+`quantbt.actual_work.reactive_report_join.v1`: exact source, parent, candidate
+slot and reuse identity must match. Copied/pickled/new-capture results do not
+inherit authority; unregistered reports remain unbound. Registry references do
+not keep results alive. Canonical sample support is still not native scored
+bars or unique days. Old saved reports are not retroactively attributed.
+
+Current [qualification](upgrades/q121-16/OUTER_REPORT_ATTRIBUTION_REPORT.md)
+is source-scoped, not affected public/native, installed or whole-WFO PASS.
+No caller option, report formula, execution or default changes.

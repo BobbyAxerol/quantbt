@@ -4,6 +4,24 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "outer_report_attribution_source": {
+      "as_of": "2026-11-20",
+      "report": "docs/upgrades/q121-16/OUTER_REPORT_ATTRIBUTION_REPORT.md",
+      "index": "docs/upgrades/q121-16/outer_report_attribution_result.json",
+      "status": "SOURCE_SCOPED_PASS_PUBLIC_NATIVE_AND_WHOLE_WORK_OPEN",
+      "distinct_current_source_nodes": 213,
+      "new_source_nodes": 37,
+      "architecture": "PASS",
+      "actual_native_accounts": 0,
+      "optimizer_proposals": 0,
+      "native_builds": 0,
+      "guarded_failures_retained": 3,
+      "prelaunch_seal_refusals_retained": 1,
+      "old_unbound_records_rewritten": false,
+      "whole_study_qualified": false,
+      "final_custody_required": true,
+      "ci_release": false
+    },
     "chronological_cancel_scope": {
       "as_of": "2026-11-20",
       "report": "docs/upgrades/q121-16/CHRONOLOGICAL_CANCEL_SCOPE_REPORT.md",

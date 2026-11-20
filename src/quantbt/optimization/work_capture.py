@@ -191,6 +191,7 @@ class _Capture:
         self._reactive_scoring = reactive_scoring
         self._reactive_calendar = reactive_calendar
         self._metrics_enabled, self._metric_work = metrics, None
+        self._metric_results = {} if metrics else None
         if lineage:
             from .work_lineage import WorkLineageCollector
             self._lineage = WorkLineageCollector(self)
