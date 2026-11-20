@@ -21,6 +21,23 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**RC09 financial lifetimes and scoped RC12,20November2026UTC:**
+[Report](FINANCIAL_LIFETIME_REPORT.md)/[index](financial_lifetime_result.json).
+441original native invocations:6pilots+three144cycle lifetimes+3post-release,
+scheduled/feedback/sequential package.439native COMPLETE/2expected INCOMPLETE;
+438source COMPLETE/3FAILED are separate.628commands/1059actual fills,
+344798cold financial leaf comparisons and independent account moneyPASS.
+Seven original registered errors preserve commit/error boundaries.27source
+nodes/architecture preceded finance;31current nodes include four later epoch
+tests,not31prefinance or58distinct. All three locked RSS/ref/FD/thread/child
+gatesPASS; original raw/error/work/output survives reuse and endpoint release.
+Four guardedFAILs retained,all441packets cold-reused without account retry;
+exactb0e2074cwheel,zero build/optimizer/fit/JIT/network. Final publisher binds
+original ignored runtime helpers and exact cold-only preimages. Host/two-hash/
+exact archived-scratch cleanup required byindex. This closes only RC09/scoped
+financialRC12,not financial checkpoint/reset,other owners,R04/R05/R07/16.7/16.8
+or CIrelease. Existing benchmark INCONCLUSIVE and fidelity limits stay.
+
 **RC11 cold consumer lifetimes,20November2026UTC:**
 [Report](CONSUMER_LIFETIME_REPORT.md)/[index](consumer_lifetime_result.json).
 17distinct current nodes/architecturePASS: APF/report cache eviction, exception,

@@ -51997,6 +51997,40 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**RC09/financial RC12 result /2026-11-20UTC:**
+[Report](../docs/upgrades/q121-16/FINANCIAL_LIFETIME_REPORT.md)/
+[index](../docs/upgrades/q121-16/financial_lifetime_result.json).
+441actual original native invocations=6pilots+432main+3post-release,three144cycle
+scheduled/feedback/sequential-package lifetimes.439nativeCOMPLETE/2expected
+INCOMPLETE;438sourceCOMPLETE/3FAILED and seven registered errors retain distinct
+boundaries.628submittedcommands/1059actualfills/6254quote fee counts;
+344798cold financial leaf comparisons/independent money and allthree locked
+resource gatesPASS.27source nodes/architecture precededfinance;31current source
+nodes include four later epoch tests,not an inflated prefincount. Exactexisting
+b0e2074cwheel,source-core1.2.1/native0.4.4;no financial retry,SDK/Rust/default/
+optimizer/fit/build/JIT/network change. Four guardedFAILs retained;whole441
+packets cold-reused with original commandepoch/nativeowner,not barePID9.
+[Final publisher](../docs/upgrades/q121-16/FINANCIAL_LIFETIME_PUBLICATION_SUCCESSOR.md)
+joins original ignored helpers/preimages and archives/readbacks exact scratch
+before host/two-hash cleanup. Otherowners/RC10/R04/R05/R07/16.7/16.8remainOPEN;
+no financial checkpoint/reset,universal leak-freedom,CIrelease or speedupclaim.
+
+**RC09/financial RC12 admission /2026-11-20UTC:**
+[Fixed native financial lifetime roster](../docs/upgrades/q121-16/FINANCIAL_LIFETIME_ADMISSION.md),
+baseline065b0b7. Three actual origins(static,feedback,package), two pilot accounts
+then conditional144cycle persistent-endpoint lifetime and one post-release
+account each,<=441financial invocations total. Highchurn16roundtrips,actual
+callback/raw-submit and test-owned adaptation/post-close/consumer errors,
+complete original finance/work/error custody before assertions. Source/negative/
+architecture then exact existingb0e2074cwheel and zero-account handshake;
+measured queue forecast before ramp. No financial checkpoint/reset fiction,
+optimizer/fit/build/study replay/network/CIrelease. New2400commandseconds incl240
+custody,22:00UTChardstop,oneworker/thread,RSS512MiBsource/2GiBruntime,
+scratch256MiB/retained128MiBplus16publication,reserve5GiBpluswholeforecast.
+Locked prior-owner plateau/ref/FD/thread gates,source preimages/FAILs/debits,
+host two-hash/exact cleanup/local commit. Actual controls NOT_RUN at registration;
+otherR04/R05/R07/RC10/16.7/16.8remain mandatory.
+
 **RC11 cold consumer lifetime result /2026-11-20UTC:**
 [Report](../docs/upgrades/q121-16/CONSUMER_LIFETIME_REPORT.md)/
 [index](../docs/upgrades/q121-16/consumer_lifetime_result.json).
