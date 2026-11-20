@@ -55162,6 +55162,23 @@ the[index](../docs/upgrades/q121-16/reactive_scoring_map_result.json).
 Whole-work/externalreport attribution/other route units, R04/R05/R07/16.7/
 16.8/P0--P3/finalinstalled/CIrelease remain open; no old study rerun.
 
+**Financial controller raw-work source /2026-11-20UTC:**
+[Admission](../docs/upgrades/q121-16/FINANCIAL_CONTROLLER_WORK_SOURCE_ADMISSION.md),
+[report](../docs/upgrades/q121-16/FINANCIAL_CONTROLLER_WORK_SOURCE_REPORT.md),
+[index](../docs/upgrades/q121-16/financial_controller_work_source_result.json).
+Separate frozen native OHLC attempt/install/completion sidecar, explicit
+capability and typed parser; 1,441 distinct current source nodes (718focused,
+716regression, seven guard) and financial-hook/old-getter cold proof PASS.
+Architecture/final host custody required byindex. Fifteen Rust witnesses
+authored NOT_RUN; zero compile/native/account/build/optimizer. Legacy V1
+fields/defaults/scored-bar availability unchanged, no daily-NAV substitution.
+Counters preserve failed/uncertain prefixes and checkpoint owner identity;
+no financial/order policy change. Three regression FAILs and manifest-path
+failure retained, exact dependency reuse recorded. Changed Rust source means
+old c02 wheel is historical, not current producer qualification. Next native
+test/build/public-unit join admission remains required; R04/R05/R07/16.7/
+16.8/P0--P3/installed/CIrelease remain open, no old-study/account rerun.
+
 **Owner continuation / 2026-11-15UTC:**16.6scoped acceptance is complete.
 Proceed under the[existing full completion contract](../docs/upgrades/q121-16/COMPLETION_EXECUTION_CONTRACT.md),
 without newremote authority. Read-only[actual-work producer inventory](../docs/upgrades/q121-16/PERFORMANCE_ACTUAL_WORK_WIRING_INVENTORY.md)

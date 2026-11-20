@@ -258,6 +258,7 @@ impl FinancialReplayOutputCore {
     }
 
     pub(crate) fn attach_carry(&mut self, report:CarryReportV1, ladder:Vec<LiquidityPointV1>) {
+        self.actual_work = self.actual_work.clone().with_controller_work(report.bar_controller_work);
         if let Some(value) = report.command_work {
             self.actual_work = self.actual_work.clone().with_carry_commands(value,
                 report.work_order_contract, report.work_bar_controller_contract);

@@ -4,6 +4,26 @@ The source API is opt-in. It does not change the strategy, executor, sampler,
 selection policy, fills or metrics. Current installed-artifact/public-factory
 qualification is separate; do not infer it from a detached ledger's schema.
 
+## Financial Controller Raw Work
+
+The additive [controller producer source](upgrades/q121-16/FINANCIAL_CONTROLLER_WORK_SOURCE_REPORT.md)
+has a separate frozen `bar_controller_work` sidecar and explicit
+`financial_bar_controller_actual_work_v1` capability. Its unit is
+`native_bar_controller_completed_ohlc_range_phases_v1`, with dispatch attempts,
+unique installations, actual range completions and retries kept separate.
+`NativeControllerWorkSnapshotV1` validates detached scalars only; it does not
+authenticate a producer. Failure/uncertainty, account/config identity and
+checkpoint inheritance remain explicit, and null is never measured zero.
+
+This is currently source-qualified, not compiled/native-runtime or installed
+qualification. The old wheel does not implement this new source capability.
+The V1 scoring layout/defaults remain unchanged: controller `scored_bars` is
+still unavailable. Do not substitute daily NAV observations or last bar IDs,
+or activate a scoring-unit join without the separately qualified request/
+window/source/account/capture contract.
+
+## Terminal Scalar Calendar
+
 Terminal scalar calendar [source correction](upgrades/q121-16/TERMINAL_SCORE_CALENDAR_SOURCE_REPORT.md)
 distinguishes actual account steps from actual metric observations after
 liquidation. A successful sparse/block scalar account can stop execution early

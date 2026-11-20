@@ -4,6 +4,27 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "financial_controller_work_source": {
+      "as_of": "2026-11-20",
+      "report": "docs/upgrades/q121-16/FINANCIAL_CONTROLLER_WORK_SOURCE_REPORT.md",
+      "index": "docs/upgrades/q121-16/financial_controller_work_source_result.json",
+      "status": "RAW_CONTROLLER_SOURCE_QUALIFIED_NATIVE_NOT_RUN_FULL_PHASE_OPEN",
+      "current_distinct_source_nodes": 1441,
+      "focused_source_nodes": 718,
+      "affected_regression_nodes": 716,
+      "guard_nodes": 7,
+      "rust_witnesses_authored_not_run": 15,
+      "raw_unit": "native_bar_controller_completed_ohlc_range_phases_v1",
+      "legacy_scored_bars_mapping_activated": false,
+      "legacy_v1_layout_unchanged": true,
+      "rust_source_changed": true,
+      "current_native_artifact_qualified": false,
+      "native_accounts": 0,
+      "optimizer_proposals": 0,
+      "builds": 0,
+      "whole_phase_complete": false,
+      "ci_release": false
+    },
     "direct_target_lifetimes": {
       "as_of": "2026-11-20",
       "report": "docs/upgrades/q121-16/DIRECT_TARGET_LIFETIME_REPORT.md",

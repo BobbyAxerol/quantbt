@@ -23,6 +23,7 @@ mod financial_replay;
 mod financial_request;
 mod financial_transport;
 mod financial_work;
+mod financial_controller_work;
 mod intrabar_multi_tp;
 mod intrabar_outcomes;
 mod order_output;
@@ -102,6 +103,7 @@ fn capabilities(py: Python<'_>) -> PyResult<Bound<'_, PyDict>> {
         values.set_item(*capability, true)?;
     }
     values.set_item("native_wfo_signal_actual_work_v1", true)?;
+    values.set_item("financial_bar_controller_actual_work_v1", true)?;
     values.set_item("native_event_chronological_step_v1", true)?;
     values.set_item("native_event_chronological_order_views_v1", true)?;
     values.set_item("native_event_chronological_order_journal_v1", true)?;
@@ -10280,6 +10282,8 @@ fn _quantbt_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     )?)?;
     module.add_class::<financial_output::FinancialReplayOutputCore>()?;
     module.add_class::<financial_work::FinancialActualWorkCore>()?;
+    module.add_class::<financial_controller_work::FinancialBarControllerWorkCoreV1>()?;
+    module.add("FINANCIAL_BAR_CONTROLLER_WORK_SCHEMA_VERSION", 1_u32)?;
     execution_work_capture::register(module)?;
     execution_runner_work::register(module)?;
     session_physical_work::register(module)?;

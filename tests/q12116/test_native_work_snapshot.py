@@ -112,8 +112,10 @@ def admit(request):
 def test_scalar_fields_match_exact_native_getter_roster_and_are_read_once():
     native_source = (ROOT / "rust/native_event/src/financial_work.rs").read_text()
     getters = tuple(re.findall(r"#\[getter\]\s+fn ([a-z_]+)\(", native_source))
-    assert getters == SCALAR_FIELDS
-    assert tuple(field.name for field in fields(NativeWorkSnapshotV1)) == getters
+    assert getters == ("bar_controller_work", *SCALAR_FIELDS)
+    assert ("fn bar_controller_work(&self) -> Option<crate::financial_controller_work::"
+            "FinancialBarControllerWorkCoreV1>") in native_source
+    assert tuple(field.name for field in fields(NativeWorkSnapshotV1)) == SCALAR_FIELDS
     source = ScalarSnapshotDouble(values())
     source.values["unrelated_account"] = object()
     result = read_native_work(source)

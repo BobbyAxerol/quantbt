@@ -7,6 +7,8 @@ use std::{collections::BTreeMap, sync::Arc};
 
 #[path = "budget_tests.rs"]
 mod budget_tests;
+#[path = "work_tests.rs"]
+mod work_tests;
 
 const A: AccountId = AccountId(0);
 const I: InstrumentId = InstrumentId(0);

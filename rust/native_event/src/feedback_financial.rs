@@ -218,6 +218,7 @@ impl FinancialFeedbackOwner {
 
     pub fn actual_work_snapshot(&self) -> crate::financial_work::FinancialActualWorkCore {
         crate::financial_work::FinancialActualWorkCore::new(self.session.actual_work_snapshot())
+            .with_controller_work(self.session.bar_controller_actual_work_snapshot())
             .replace_callback_ingress(self.callback_submissions)
     }
 

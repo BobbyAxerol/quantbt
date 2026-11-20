@@ -125,6 +125,7 @@ impl CarrySessionV1 {
             return invalid("bar controller instrument has direct financial fills");
         }
         self.bar_controller = Some(state);
+        self.controller_work.configure(config);
         Ok(())
     }
 

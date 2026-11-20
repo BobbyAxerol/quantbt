@@ -298,6 +298,7 @@ pub struct CarryTraceV1 {
 }
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct CarryReportV1 {
+    pub bar_controller_work: Option<super::BarControllerWorkSnapshotV1>,
     pub command_work: Option<super::SubmittedCommandWorkV1>,
     pub work_order_contract: bool,
     pub work_bar_controller_contract: bool,

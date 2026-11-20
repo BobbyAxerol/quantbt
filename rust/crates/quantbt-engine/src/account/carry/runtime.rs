@@ -5,6 +5,7 @@ use std::collections::BTreeMap;
 
 /// Metadata and cursors wrap the existing financial mutation authority.
 pub struct CarrySessionV1 {
+    pub(super) controller_work: super::ControllerWorkV1,
     pub(super) submitted_command_work: super::SubmittedCommandWorkV1,
     pub(super) work_order_contract: bool,
     pub(super) work_bar_controller_contract: bool,
@@ -193,6 +194,7 @@ impl CarrySessionV1 {
         let mut state=CarryStateV1::default();
         state.products.managed=product_managed;
         Ok(Self {
+            controller_work: super::ControllerWorkV1::default(),
             submitted_command_work: super::SubmittedCommandWorkV1::default(),
             work_order_contract,
             work_bar_controller_contract,
@@ -315,6 +317,7 @@ impl CarrySessionV1 {
             order.generation = order.generation.checked_add(1).ok_or(FinancialErrorV1::Overflow)?;
         }
         Ok(Self {
+            controller_work: self.controller_work,
             submitted_command_work: self.submitted_command_work,
             work_order_contract: self.work_order_contract,
             work_bar_controller_contract: self.work_bar_controller_contract,
@@ -394,6 +397,7 @@ impl CarrySessionV1 {
         report.work_order_contract = self.work_order_contract;
         report.work_bar_controller_contract = self.work_bar_controller_contract;
         report.bar_controller = self.bar_controller_snapshot();
+        report.bar_controller_work = self.bar_controller_actual_work_snapshot();
         report.fx_validity = self.fx_validity.values().cloned().collect();
         if let Some(orders) = &self.order_execution {
             match orders.output(&self.account, self.retention, self.frame.as_of) {

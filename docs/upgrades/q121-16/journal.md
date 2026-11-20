@@ -1,5 +1,25 @@
 # Q121-16 Journal
 
+## 2026-11-20 - Financial Controller Raw Work Source
+
+[Report](FINANCIAL_CONTROLLER_WORK_SOURCE_REPORT.md)/
+[index](financial_controller_work_source_result.json): separate frozen OHLC
+attempt/install/completion sidecar; counters outside taken controller state,
+retained ordinary-failure prefixes, panic uncertainty, sticky-null overflow,
+checkpoint/new-owner identity and exact typed scalar parser. Legacy V1 fields,
+22 getter bodies, financial equations and scoring definitions unchanged.
+No implicit daily-NAV-to-native-bar mapping or collector activation.
+
+1,441 distinct current source nodes: 718 focused, 716 regression, seven guard;
+717+522 reused by exact dependencies, one+201 successor nodes run. Three
+regression FAILs and manifest archive-path failure/preimages retained. Cold
+seven-file hook projection/22 getter bodies/five unchanged sources PASS;
+architecture and host/two-hash/exact scratch cleanup required by index.
+Fifteen Rust tests authored NOT_RUN, zero compile/build/native/accounts/JIT/
+optimizer/network. Rust edits invalidate affected current-wheel claims:
+old c02 wheel is retained historical evidence, not the new producer. Current
+native/public/window-unit proof and remaining16.7/16.8 stay open, no CI/release.
+
 ## 2026-11-20 - Six Direct Immutable Output Lifetimes
 
 [Report](DIRECT_TARGET_LIFETIME_REPORT.md)/[index](direct_target_lifetime_result.json).

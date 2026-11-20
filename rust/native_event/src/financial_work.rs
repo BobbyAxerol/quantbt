@@ -14,11 +14,17 @@ pub(crate) fn observe_callback_tuple(previous: Option<u64>, commands: &Bound<'_,
 pub(crate) struct FinancialActualWorkCore {
     inner: FinancialWorkSnapshotV1,
     typed_callback_submissions: Option<u64>,
+    controller_work: Option<quantbt_engine::account::carry::BarControllerWorkSnapshotV1>,
 }
 
 impl FinancialActualWorkCore {
     pub(crate) fn new(inner: FinancialWorkSnapshotV1) -> Self {
-        Self { typed_callback_submissions: inner.commands.callback, inner }
+        Self { typed_callback_submissions: inner.commands.callback, inner, controller_work: None }
+    }
+
+    pub(crate) fn with_controller_work(mut self,
+        work: Option<quantbt_engine::account::carry::BarControllerWorkSnapshotV1>) -> Self {
+        self.controller_work = work; self
     }
 
     pub(crate) fn replace_callback_ingress(mut self, attempts: Option<u64>) -> Self {
@@ -41,6 +47,10 @@ impl FinancialActualWorkCore {
 
 #[pymethods]
 impl FinancialActualWorkCore {
+    #[getter]
+    fn bar_controller_work(&self) -> Option<crate::financial_controller_work::FinancialBarControllerWorkCoreV1> {
+        self.controller_work.map(crate::financial_controller_work::FinancialBarControllerWorkCoreV1::new)
+    }
     #[getter]
     fn schema_version(&self) -> u32 { self.inner.schema_version }
     #[getter]

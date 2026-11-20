@@ -10,9 +10,13 @@ mod observations;
 mod transfers;
 mod types;
 mod work;
+mod controller_work;
 #[cfg(test)]
 mod test_safety;
 
 pub use runtime::*;
 pub use types::*;
 pub use work::*;
+pub use controller_work::BarControllerWorkSnapshotV1;
+pub use controller_work::{CONTROLLER_WORK_SCHEMA_V1, CONTROLLER_WORK_UNIT_V1};
+use controller_work::ControllerWorkV1;

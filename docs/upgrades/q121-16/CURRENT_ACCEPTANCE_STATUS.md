@@ -21,6 +21,21 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Financial controller raw-work source, 20 November 2026 UTC:**
+[Report](FINANCIAL_CONTROLLER_WORK_SOURCE_REPORT.md)/
+[index](financial_controller_work_source_result.json).
+Separate frozen native OHLC attempt/install/completion counters authored;
+1,441 distinct current source/cold nodes and exact old-getter/financial-diff
+checks PASS. Architecture and final host custody are required by the index.
+Fifteen Rust witnesses remain NOT_RUN; no compile/build/account/optimizer.
+Explicit new capability, owner/config/failure/checkpoint identity and sticky-null
+overflow; no legacy scoring/default or financial policy change. Old controller
+bars stay unavailable: daily NAV inputs do not replace native controller work.
+Three regression FAILs and manifest recovery stay retained. Affected Rust
+source changed, so the old exact wheel is historical, not this producer's
+current runtime certificate. Native/exact-wheel/public joins and broader
+R04/R05/R07/16.7/16.8 remain open; no CI/release.
+
 **Six direct immutable lifetimes, 20 November 2026 UTC:**
 [Report](DIRECT_TARGET_LIFETIME_REPORT.md)/[index](direct_target_lifetime_result.json).
 RC01 units/notional/weight/fraction/transition/static-DCA pairs PASS: two original

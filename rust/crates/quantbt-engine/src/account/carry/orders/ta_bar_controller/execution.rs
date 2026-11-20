@@ -11,6 +11,7 @@ impl CarrySessionV1 {
     }
 
     pub(in crate::account::carry::orders) fn bar_controller_open(&mut self, event: &CarryEventV1, input: &BarOpenV1) -> FinancialResult<()> {
+        self.controller_work.open_attempt();
         source_clock(event, input.bar_id, false)?;
         if input.open_ticks <= 0 || input.capacity_lots < 0 || !matches!(input.side, -1..=1)
             || (input.side == 0 && (input.distance_numerator != 0 || input.distance_denominator != 1)) {
@@ -20,7 +21,7 @@ impl CarrySessionV1 {
         self.with_bar_state(|session, state| {
             if input.policy_id != state.config.policy_id { return invalid("bar controller policy identity"); }
             if let Some(previous) = &state.bar {
-                if previous.input == *input { return Ok(()); }
+                if previous.input == *input { session.controller_work.duplicate_open(); return Ok(()); }
                 if input.bar_id != previous.input.bar_id.checked_add(BAR_HOUR_NS_V1 as u64).ok_or(FinancialErrorV1::Overflow)?
                     || !previous.range_finished || state.pending.is_some() {
                     return invalid("bar controller prior range/IOC must finish before next open");
@@ -31,6 +32,7 @@ impl CarrySessionV1 {
             state.bar = Some(OpenState { input: input.clone(), at: event.available_at, cause: event.event_id,
                 remaining: input.capacity_lots, close_attempted: false, entry_attempted: false,
                 range: None, range_finished: false });
+            session.controller_work.open_started(input.bar_id);
             session.observe_bar_mark(state, event, input.open_ticks)?;
             session.bar_audit(state, event, None, "OPEN_AVAILABLE")?;
             session.drive_bar_open(state, event)
@@ -38,6 +40,7 @@ impl CarrySessionV1 {
     }
 
     pub(in crate::account::carry::orders) fn bar_controller_range(&mut self, event: &CarryEventV1, input: &BarRangeV1) -> FinancialResult<()> {
+        self.controller_work.range_attempt();
         source_clock(event, input.bar_id, true)?;
         if input.capacity_lots < 0 || input.low_ticks <= 0
             || input.low_ticks > input.open_ticks.min(input.close_ticks)
@@ -50,13 +53,15 @@ impl CarrySessionV1 {
                 return invalid("bar controller range identity/open differs");
             }
             if let Some(previous) = &bar.range {
-                return if previous == input { Ok(()) } else { Err(FinancialErrorV1::DuplicateConflict) };
+                return if previous == input { session.controller_work.duplicate_range(); Ok(()) }
+                    else { Err(FinancialErrorV1::DuplicateConflict) };
             }
             if state.pending.is_some() { return invalid("bar controller open IOC still pending at range"); }
             session.preflight_bar_audit(state, 2)?;
             session.bar_no_working_orders(state)?;
             session.observe_bar_mark(state, event, input.close_ticks)?;
             state.bar.as_mut().expect("bar").range = Some(input.clone());
+            session.controller_work.range_started(input.bar_id);
             let position = session.bar_position(state)?;
             let selected = if position.lots == 0 { None } else {
                 let level = state.levels.ok_or(FinancialErrorV1::InvalidInput("bar position lacks actual-fill protection"))?;
@@ -77,6 +82,7 @@ impl CarrySessionV1 {
                     reason, source: event.event_id, source_economic_at: event.economic_at, ambiguous }), "NO_RANGE_CAPACITY")?;
             } else { session.bar_audit(state, event, None, "RANGE_NO_EXIT")?; }
             state.bar.as_mut().expect("bar").range_finished = true;
+            session.controller_work.range_completed(input.bar_id);
             Ok(())
         })
     }
@@ -206,6 +212,7 @@ impl CarrySessionV1 {
             if position.lots == 0 { state.levels = None; state.exit_latched = false; }
             if matches!(pending.reason, BarOrderReasonV1::Stop | BarOrderReasonV1::TakeProfit) {
                 state.bar.as_mut().expect("bar").range_finished = true;
+                session.controller_work.range_completed(state.bar.as_ref().expect("bar").input.bar_id);
                 return Ok(());
             }
             let bar = state.bar.as_mut().expect("bar");
