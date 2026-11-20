@@ -4,6 +4,27 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "financial_reuse_validation": {
+      "as_of": "2026-11-20",
+      "report": "docs/upgrades/q121-16/FINANCIAL_REUSE_VALIDATION_REPORT.md",
+      "index": "docs/upgrades/q121-16/financial_reuse_validation_result.json",
+      "status": "SOURCE_REUSE_READER_CORRECTED_SAVED_VALID_OUTPUTS_UNCHANGED_FULL_PHASE_OPEN",
+      "focused_tests": 65,
+      "regression_tests": 393,
+      "cold_checks": 114,
+      "original_false_coverage_counterexamples": 10,
+      "rejected_counterexamples": 5,
+      "incomplete_counterexamples": 5,
+      "exact_saved_scopes": 1039,
+      "default_v1_vectors": 12,
+      "different_generation_exact_request_reuse_supported": true,
+      "native_accounts": 0,
+      "optimizer_proposals": 0,
+      "accounting_changed": false,
+      "whole_wfo_qualified": false,
+      "final_installed_pair_qualified": false,
+      "ci_release": false
+    },
     "financial_metric_native_caller": {
       "as_of": "2026-11-20",
       "report": "docs/upgrades/q121-16/FINANCIAL_METRIC_NATIVE_REPORT.md",
@@ -21,7 +42,8 @@
       "required_metric_population_qualified": false,
       "old_account_or_optimizer_reruns": 0,
       "builds": 0,
-      "legacy_source_review_pending_reproduction": "docs/upgrades/q121-16/FINANCIAL_LEDGER_ALIAS_SOURCE_REVIEW.md",
+      "legacy_source_review_original": "docs/upgrades/q121-16/FINANCIAL_LEDGER_ALIAS_SOURCE_REVIEW.md",
+      "legacy_source_review_follow_up": "docs/upgrades/q121-16/financial_reuse_validation_result.json",
       "ci_release": false
     },
     "financial_metric_source_join": {

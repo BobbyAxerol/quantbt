@@ -9,6 +9,7 @@ import json
 from .financial_work_capture import FinancialCaptureSnapshot
 from .work_lineage import LineageSnapshot,LogicalTask,PhysicalAccount,SCHEMA as LINEAGE_SCHEMA
 from .work_capture import CapturedSpan,_labels
+from .source_work_reconciliation import claim_physical_execution_attempt,validate_reuse_identity
 from .work_telemetry import (CounterEvidence,DEFINITIONS,ROLES,SOURCES,
                              _reduce_counter_evidence,_sha,_text)
 
@@ -212,7 +213,7 @@ def _reconcile_snapshots(lineage,financial):
     if not lineage.capture_closed:reasons.add("capture_open")
     if financial is None:reasons.add("financial_binding_missing")
     elif financial.identity_status!="VERIFIED_CLOSED":reasons.add("financial_capture_incomplete")
-    consumers={};claims={};units=[]
+    consumers={};claims={};units=[];attempts=set()
     for task in lineage.logical_tasks:
         if task.role not in ROLES:reasons.add(f"unbound_role:{task.id}")
         if task.outcome in {"NOT_STARTED","PARTIAL"}:reasons.add(f"task_{task.outcome.lower()}:{task.id}")
@@ -221,11 +222,15 @@ def _reconcile_snapshots(lineage,financial):
             consumers.setdefault(generation,[]).append(task.id)
             if generation not in sources or sources[generation].kind!="strategy_evaluation":
                 reasons.add(f"generation_source_missing:{task.id}")
+        if task.generation_ids and not task.generations_bound:reasons.add(f"generation_binding_missing:{task.id}")
         if task.disposition=="PHYSICAL":
             prebuilt=(task.role=="selected_replay" and dict(task.labels).get("generation_contract")
                 =="prebuilt_financial_window_no_strategy_dispatch_v1")
             if not task.generation_ids and not prebuilt:reasons.add(f"generation_link_missing:{task.id}")
-            if task.generation_ids and not task.generations_bound:reasons.add(f"generation_binding_missing:{task.id}")
+            if (task.source_task_id is not None or task.reused_from_execution_attempt_id is not None
+                    or task.outcome=="REUSED"):
+                reasons.add(f"physical_task_disposition_mismatch:{task.id}")
+            claim_physical_execution_attempt(task,attempts)
             if task.financial_span_id is not None:
                 if task.financial_span_id in claims:reasons.add(f"duplicate_source_claim:{task.financial_span_id}")
                 claims[task.financial_span_id]=task
@@ -233,10 +238,16 @@ def _reconcile_snapshots(lineage,financial):
         elif task.disposition in {"ALIAS","CACHE_HIT"}:
             origin=tasks.get(task.source_task_id)
             if (origin is None or origin.id>=task.id or origin.disposition!="PHYSICAL" or origin.outcome!="COMPLETE"
+                    or task.outcome!="REUSED"
                     or task.disposition=="CACHE_HIT" and (task.execution_key is None or task.execution_key!=origin.execution_key
                         or origin.execution_attempt_id is None
                         or task.reused_from_execution_attempt_id!=origin.execution_attempt_id)):
                 reasons.add(f"unresolved_{task.disposition.lower()}:{task.id}")
+            if (task.financial_span_id is not None or task.window_outcome is not None
+                    or task.window_exception_type is not None or task.account_entered
+                    or task.account_outcome is not None or task.bridge_invocations):
+                reasons.add(f"reused_task_fresh_account_claim:{task.id}")
+            validate_reuse_identity(task,origin)
         else:reasons.add(f"unknown_task_disposition:{task.id}")
     for source in lineage.source_spans:
         if source.outcome=="PARTIAL":reasons.add(f"source_partial:{source.id}")

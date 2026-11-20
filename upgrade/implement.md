@@ -51997,6 +51997,25 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Financial reuse source correction / 2026-11-20 UTC:**
+[Admission](../docs/upgrades/q121-16/FINANCIAL_REUSE_VALIDATION_ADMISSION.md),
+[report](../docs/upgrades/q121-16/FINANCIAL_REUSE_VALIDATION_REPORT.md) and
+[index](../docs/upgrades/q121-16/financial_reuse_validation_result.json).
+Retain ten original typed false-coverage cases: five now reject, five stay HELD.
+Require supplied generation/request/key/attempt relations, unique present
+physical attempts and allocator-consistent reuse dispositions/no fresh account
+claims. Share only neutral identity predicates, not nonfinancial source policy.
+MET rejects contradictory reuse; different-generation exact-request reuse and
+prebuilt selected-replay/no-generation remain valid. 65 focused/393 regression
+tests, 114 cold checks and 12 original V1 vectors PASS. All 1,039 saved scopes
+match exactly: 1,022 routed (870 complete/seven disabled/145 held), eight
+portfolio and nine financial. No account/JIT/optimizer/build or accounting,
+counter, metric, RNG/default/layout change. Original seal-collision prelaunch
+failure retained; fresh source registration only, no reset of cost/deadline.
+Final host hashes/exact scratch cleanup required by index. Reuse-reader scope
+closed only; whole work, controller bars, R04/R05/R07, 16.7/16.8, installed and
+CI/release remain open. No completed financial study rerun.
+
 **External Python metric actual result /2026-11-20UTC:**
 [Report](../docs/upgrades/q121-16/EXTERNAL_METRIC_ACTUAL_REPORT.md)/
 [index](../docs/upgrades/q121-16/external_metric_actual_result.json):

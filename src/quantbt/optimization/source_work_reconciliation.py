@@ -19,6 +19,27 @@ class GenerationDispatch:
     outcome: str
 
 
+def claim_physical_execution_attempt(task, attempts):
+    """Reject a duplicated supplied execution identity, not an absent identity."""
+    if task.execution_attempt_id is not None:
+        _need(task.execution_attempt_id not in attempts, "duplicate physical execution attempt ID")
+        attempts.add(task.execution_attempt_id)
+
+
+def validate_reuse_identity(task, origin):
+    """Check optional reuse claims without imposing a source-owner policy."""
+    if origin is None:
+        return
+    if task.request_contract is not None:
+        _need(task.request_contract == origin.request_contract, "reused task request identity mismatch")
+    if task.disposition == "ALIAS":
+        _need(task.execution_key is None or task.execution_key == origin.execution_key,
+              "alias execution key identity mismatch")
+        _need(task.reused_from_execution_attempt_id is None
+              or task.reused_from_execution_attempt_id == origin.execution_attempt_id,
+              "alias reused attempt identity mismatch")
+
+
 def reconcile_generation_plan(plan):
     """Validate the independent source roster once, without allocating accounts."""
     _need(type(plan) is WorkPlanSnapshotV1, "typed neutral source plan required")
@@ -52,9 +73,7 @@ def reconcile_generation_plan(plan):
             if (task.source_task_id is not None or task.reused_from_execution_attempt_id is not None
                     or task.outcome == "REUSED"):
                 reasons.add(f"physical_task_disposition_mismatch:{task.id}")
-            if task.execution_attempt_id is not None:
-                _need(task.execution_attempt_id not in attempts, "duplicate physical execution attempt ID")
-                attempts.add(task.execution_attempt_id)
+            claim_physical_execution_attempt(task, attempts)
         else:
             origin = tasks.get(task.source_task_id)
             if (origin is None or origin.id >= task.id or origin.disposition != "PHYSICAL"
@@ -63,15 +82,7 @@ def reconcile_generation_plan(plan):
                         or task.execution_key != origin.execution_key or origin.execution_attempt_id is None
                         or task.reused_from_execution_attempt_id != origin.execution_attempt_id)):
                 reasons.add(f"unresolved_{task.disposition.lower()}:{task.id}")
-            if (origin is not None and task.request_contract is not None
-                    and task.request_contract != origin.request_contract):
-                _need(False, "reused task request identity mismatch")
-            if origin is not None and task.disposition == "ALIAS":
-                _need(task.execution_key is None or task.execution_key == origin.execution_key,
-                      "alias execution key identity mismatch")
-                _need(task.reused_from_execution_attempt_id is None
-                      or task.reused_from_execution_attempt_id == origin.execution_attempt_id,
-                      "alias reused attempt identity mismatch")
+            validate_reuse_identity(task, origin)
     generations = []
     for source in plan.source_spans:
         if source.kind != "strategy_evaluation":

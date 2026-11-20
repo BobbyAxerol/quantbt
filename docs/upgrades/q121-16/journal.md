@@ -1,5 +1,22 @@
 # Q121-16 Journal
 
+## 2026-11-20 - Financial Reuse Reader Validation
+
+[Report](FINANCIAL_REUSE_VALIDATION_REPORT.md)/[index](financial_reuse_validation_result.json).
+Preserved ten original typed counterexamples before correction; five rejected,
+five incomplete, never zero-filled. Different-generation exact-request cache
+reads and prebuilt no-generation replay remain valid. MET cannot certify reuse
+with contradictory outcome or fresh account claims. Shared identity helpers do
+not impose neutral nonfinancial policy on financial windows.
+
+65 focused/393 regression tests and 114 cold checks PASS. Twelve original V1
+vectors and all 1,039 saved scopes match exactly; no financial/optimizer replay,
+JIT, native import/build, accounting/counter/metric/default/layout change.
+Seal invocation reused an exclusive filename and failed before tests; successor
+registration and original failure/cost retained. Final host custody and exact
+scratch cleanup required by index. Remaining R04/R05/R07/16.7/16.8/installed
+work stays open; no CI/release/default promotion.
+
 ## 2026-11-17 - Actual Target-WFO FFI, Prefix And Lifetime
 
 [Report](TARGET_WFO_FFI_CONTROL_REPORT.md)/[index](target_wfo_ffi_control_result.json):

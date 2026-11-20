@@ -28,8 +28,12 @@ def _physical_task(task, tasks):
         return task
     origin = tasks.get(task.source_task_id)
     _need(origin is not None and origin.id < task.id and origin.disposition == "PHYSICAL"
-          and origin.outcome == "COMPLETE" and task.generations_bound
-          and task.generation_ids == origin.generation_ids, "unresolved metric alias/cache origin")
+          and origin.outcome == "COMPLETE" and task.outcome == "REUSED"
+          and (not task.generation_ids or task.generations_bound), "unresolved metric alias/cache origin")
+    _need(task.financial_span_id is None and task.window_outcome is None
+          and task.window_exception_type is None and not task.account_entered
+          and task.account_outcome is None and not task.bridge_invocations,
+          "metric reused task claims fresh financial work")
     if task.disposition == "CACHE_HIT":
         _need(task.execution_key is not None and task.execution_key == origin.execution_key
               and origin.execution_attempt_id is not None

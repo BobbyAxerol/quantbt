@@ -99,7 +99,8 @@ def shared():
     second = bridge(2, 3)
     first = replace(lineage.logical_tasks[0], execution_key="exact", execution_attempt_id="first")
     other = replace(first, id=2, financial_span_id=3, bridge_invocations=(2,), execution_attempt_id="second")
-    alias = LogicalTask(3, "candidate_is", (), (1,), disposition="ALIAS", outcome="REUSED", source_task_id=1)
+    alias = LogicalTask(3, "candidate_is", (), (1,), disposition="ALIAS", outcome="REUSED", source_task_id=1,
+        generations_bound=True)
     cached = replace(alias, id=4, disposition="CACHE_HIT", execution_key="exact",
         execution_attempt_id="fourth", reused_from_execution_attempt_id="first")
     lineage = replace(lineage, logical_tasks=(first, other, alias, cached),

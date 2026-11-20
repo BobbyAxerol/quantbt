@@ -21,6 +21,19 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**Financial reuse reader, 20 November 2026 UTC:**
+[Report](FINANCIAL_REUSE_VALIDATION_REPORT.md)/[index](financial_reuse_validation_result.json).
+Ten original typed false-coverage cases retained; five now reject, five remain
+explicitly incomplete. Optional matching alias fields and different-generation
+exact-request reuse stay valid; MET rejects fresh-account/disposition conflicts.
+65 focused plus 393 regression tests and 114 cold checks PASS. All 1,039 saved
+scopes match exactly (1,022 routed, eight portfolio, nine financial), including
+the original 145 held/seven disabled routed scopes. Twelve default V1 vectors
+and class/layout/counter authority unchanged. Zero new account/optimizer/build;
+seal-name prelaunch failure retained. Final host/hash/cleanup required by index.
+The earlier source review is now reconciled within this scope; whole-WFO,
+remaining R04/R05/R07, 16.7/16.8 and installed/CI/release remain open.
+
 **Actual financial-window metric caller,20November2026UTC:**
 [Report](FINANCIAL_METRIC_NATIVE_REPORT.md)/[index](financial_metric_native_result.json).
 One actual static native account, original NAV[1001,999,1003], all seven wallet
@@ -30,8 +43,8 @@ scored bars N/A.10current harness nodes/preparation/architecture/exact wheel/
 full cold PASS; initial preaccount fixture FAIL kept. No account/optimizer
 rerun/build, unchanged404Rust pins. Host/hash/staging cleanup required byindex.
 This is shared-window caller proof, not whole public WFO or feedback. Separate
-[legacy source review](FINANCIAL_LEDGER_ALIAS_SOURCE_REVIEW.md) records three
-reader gaps pending finite reproduction/correction; otherR04/R05/R07/16.7/
+[legacy source review](FINANCIAL_LEDGER_ALIAS_SOURCE_REVIEW.md) retains the
+original reader findings, now corrected in the follow-up above; otherR04/R05/R07/16.7/
 16.8/finalinstalled/CIrelease remainOPEN.
 
 **Financial Python metric/source view,20November2026UTC:**

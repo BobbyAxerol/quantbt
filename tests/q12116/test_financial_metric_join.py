@@ -140,7 +140,7 @@ def test_actual_bridge_relation_cannot_be_borrowed_from_another_task(field):
 def test_explicit_reused_task_report_does_not_add_account_work(disposition):
     left,right=snapshots();origin=replace(left.logical_tasks[0],execution_key='same',execution_attempt_id='original')
     alias=replace(origin,id=2,disposition=disposition,outcome='REUSED',source_task_id=1,
-        financial_span_id=None,bridge_invocations=(),account_entered=False,account_outcome=None,
+        financial_span_id=None,window_outcome=None,bridge_invocations=(),account_entered=False,account_outcome=None,
         execution_attempt_id='reader',reused_from_execution_attempt_id='original')
     left=replace(left,logical_tasks=(origin,alias))
     row=replace(metric().records[0],context=(('source_span_id',None),('task_ids',(2,))))
@@ -154,7 +154,7 @@ def test_explicit_reused_task_report_does_not_add_account_work(disposition):
 def test_unresolved_alias_does_not_inherit_metric_ownership(field):
     left,right=snapshots();origin=replace(left.logical_tasks[0],execution_key='same',execution_attempt_id='original')
     alias=replace(origin,id=2,disposition='ALIAS',outcome='REUSED',source_task_id=1,
-        financial_span_id=None,bridge_invocations=(),account_entered=False,account_outcome=None)
+        financial_span_id=None,window_outcome=None,bridge_invocations=(),account_entered=False,account_outcome=None)
     alias=replace(alias,**{field:False if field=='generations_bound' else 99 if field=='source_task_id' else 'foreign'})
     left=replace(left,logical_tasks=(origin,alias))
     row=replace(metric().records[0],context=(('source_span_id',None),('task_ids',(2,))))

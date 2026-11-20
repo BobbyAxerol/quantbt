@@ -458,3 +458,14 @@ bar visits or closed trades. Native counters/default V1 layout and flags stay
 unchanged. A closed instrumented scope does not certify the complete required
 whole-WFO metric population. Source/MET tests do not replace actual native/public
 and final installed-artifact qualification.
+
+The [reuse reader validation](upgrades/q121-16/FINANCIAL_REUSE_VALIDATION_REPORT.md)
+requires every supplied generation binding and reuse identity to be consistent.
+ALIAS may omit optional request/key/attempt claims; supplied claims must match
+the original physical task. CACHE_HIT requires the exact key/original-attempt
+reference. Duplicate present physical attempt IDs reject. Reused tasks must
+not claim a fresh account/window/bridge, and MET cannot certify contradictory
+reuse rows. Different genuine generations may reuse the same exact request;
+they do not multiply account work. The existing prebuilt selected-replay
+no-generation convention remains supported. Missing relations retain observed
+unit evidence but block aggregate coverage, not produce a measured zero.
