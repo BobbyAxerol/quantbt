@@ -51997,6 +51997,30 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Carry exact-native boundary admission /2026-11-20UTC:**
+[Eight bounded controls](../docs/upgrades/q121-16/CARRY_BOUNDARY_NATIVE_ADMISSION.md)
+reuse exactc02dc97bwheel after source/pure/RECORD/origin/handshake/preparation
+gates. Four public synthetic fixture contracts xscore/audit cover actual-fill
+carry fees/funding, partial fee-bearing SELL exit, pre-fill funding at policy
+boundary and terminal debt/reservation/cancel state. First score pilot gates
+the remaining seven. Capture full original native/public/work before assertions;
+no old account/optimizer replay or real-market claim. R06qualification depends
+on actual outputs, independent accounting and cold parity; other16.7/16.8gates
+remain separate. No build/CI/release/default change.
+
+**Carry exact-native boundary result /2026-11-20UTC:**
+[Report](../docs/upgrades/q121-16/CARRY_BOUNDARY_NATIVE_REPORT.md)/
+[index](../docs/upgrades/q121-16/carry_boundary_native_result.json):77pure tests,
+eight original bounded native accounts/four score-audit pairs/full cold and
+actual descriptor/origin PASS.24fills/26commands/124callbacks/288executionFFI
+crossings; Carry audit Decimal daily NAV error0. Fees/funding, actual partial
+exit, pre-fill boundary quantity and preserved terminal obligations qualified.
+No accountretry/optimizer/build; original source/current-native R06questions
+are covered, completed study adopted under original provenance without rerun.
+Original public-returnFAIL/lostwork and oldaccount identities remain; no global
+current-binary long-account equivalence or sustained-soak claim. Final host
+custody/cleanup required byindex; R04/R05/R07/16.7/16.8/P0--P3/CIrelease OPEN.
+
 **Carry financial boundary source admission /2026-11-20UTC:**
 [R06 source/cold controls](../docs/upgrades/q121-16/CARRY_BOUNDARY_SOURCE_ADMISSION.md)
 reproduce and reject silently ignored inherited multi-TP on financial windows;

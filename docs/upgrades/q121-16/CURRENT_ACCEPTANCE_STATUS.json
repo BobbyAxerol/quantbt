@@ -4,6 +4,29 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "carry_boundary_native": {
+      "as_of": "2026-11-20",
+      "report": "docs/upgrades/q121-16/CARRY_BOUNDARY_NATIVE_REPORT.md",
+      "index": "docs/upgrades/q121-16/carry_boundary_native_result.json",
+      "status": "EIGHT_CURRENT_NATIVE_BOUNDARIES_PASS_RETAINED_STUDY_REUSE_ORIGINAL_PROVENANCE",
+      "current_pure_tests": 77,
+      "new_native_accounts": 8,
+      "score_audit_pairs": 4,
+      "committed_fills": 24,
+      "submitted_commands": 26,
+      "user_callbacks": 124,
+      "execution_ffi_crossings": 288,
+      "optimizer_proposals": 0,
+      "native_builds": 0,
+      "account_retries": 0,
+      "actual_native_descriptor_qualified": true,
+      "registered_current_native_accounting_qualified": true,
+      "retained_study_reuse_qualified_with_original_provenance": true,
+      "current_binary_long_account_equivalence": false,
+      "final_installed_pair_qualified": false,
+      "whole_phase_complete": false,
+      "ci_release": false
+    },
     "carry_boundary_source": {
       "as_of": "2026-11-20",
       "report": "docs/upgrades/q121-16/CARRY_BOUNDARY_SOURCE_REPORT.md",
@@ -3478,12 +3501,15 @@
     {
       "id": "R06",
       "owner": "Q121-16.7",
-      "kind": "FRESH_CARRY_STUDY_CLAIM_NOT_QUALIFIED",
-      "status": "ADOPTED_28_ORIGINS_COLD_LEDGER_PASS_PUBLIC_RETURN_WORK_CURRENT_DEPENDENCY_DISPOSITION_OPEN",
+      "kind": "RETAINED_CARRY_REUSE_AND_CURRENT_BOUNDARY_QUALIFICATION",
+      "status": "SCOPED_CURRENT_BOUNDARY_QUALIFIED_RETAINED_STUDY_ORIGINAL_PROVENANCE",
       "evidence": "docs/upgrades/q121-16/carry_current_closeout_reconciliation_result.json",
       "current_source_boundary_proof": "docs/upgrades/q121-16/carry_boundary_source_result.json",
+      "current_native_boundary_proof": "docs/upgrades/q121-16/carry_boundary_native_result.json",
       "fresh_source_setup_default_window_and_wrapper_qualified": true,
-      "actual_current_native_accounting_and_descriptor_qualified": false,
+      "actual_registered_current_native_accounting_and_descriptor_qualified": true,
+      "current_binary_long_account_equivalence": false,
+      "final_installed_pair_qualified": false,
       "new_optimizer_study_required_by_this_reconciliation": false
     },
     {
