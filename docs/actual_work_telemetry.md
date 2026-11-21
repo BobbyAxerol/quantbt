@@ -600,3 +600,15 @@ independent retained financial checks pass in that registered scope. Broader
 workload/whole-study coverage and final installed artifacts remain separate;
 old unbound reports do not acquire retrospective authority.
 No caller option, report formula, execution or default changes.
+
+### Frozen Snapshot Ownership
+
+Five native work snapshots explicitly preserve their existing Rust owned
+extraction compatibility under locked PyO3. Signal/target/batch snapshots clone
+immutable Arc owners; financial/controller snapshots copy scalar values.
+Existing explicit extraction opt-outs and mutable owners do not change.
+Borrowed wrappers, retained owned payloads and detached report dictionaries
+have distinct lifetimes. This is not Python copy/deepcopy/pickle support or a
+new account-sharing feature. See the [ownership policy](native/snapshot_extraction_policy.md)
+and [five-test/full-FFI qualification](upgrades/q121-16/SNAPSHOT_CLONE_POLICY_REPORT.md).
+Final installed artifacts and whole-work authority remain separately qualified.

@@ -3,7 +3,7 @@ use pyo3::prelude::*;
 use quantbt_engine::account::carry::BarControllerWorkSnapshotV1;
 
 #[derive(Clone)]
-#[pyclass(frozen, module = "_quantbt_native")]
+#[pyclass(frozen, from_py_object, module = "_quantbt_native")]
 pub(crate) struct FinancialBarControllerWorkCoreV1 {
     inner: BarControllerWorkSnapshotV1,
 }
@@ -97,6 +97,112 @@ mod tests {
             let uncertain = FinancialBarControllerWorkCoreV1::new(uncertain);
             assert!(!uncertain.capture_complete());
             assert_eq!(uncertain.completed_range_phases(), Some(1));
+        });
+    }
+}
+
+// Q121 snapshot owned-extraction compatibility witnesses.
+#[cfg(test)]
+mod snapshot_owned_extraction_compatibility_tests {
+    use super::*;
+    use pyo3::exceptions::PyTypeError;
+    use pyo3::types::PyDict;
+    use quantbt_engine::account::carry::{
+        FinancialWorkSnapshotV1, SubmittedCommandWorkV1,
+        CONTROLLER_WORK_SCHEMA_V1, CONTROLLER_WORK_UNIT_V1,
+    };
+
+    #[test]
+    fn controller_snapshot_clone_compatibility() {
+        Python::initialize();
+        Python::attach(|py| {
+            let snapshot = BarControllerWorkSnapshotV1 {
+                schema_version: CONTROLLER_WORK_SCHEMA_V1,
+                unit: CONTROLLER_WORK_UNIT_V1,
+                account_owner: 43,
+                account_generation: 7,
+                request_declares_controller: true,
+                configured: true,
+                controller_state_present: true,
+                policy_id: Some(41),
+                policy_account: Some(3),
+                symbol: Some(5),
+                instrument: Some(8),
+                open_dispatch_attempts: Some(9),
+                range_dispatch_attempts: Some(6),
+                opened_bar_phases: Some(8),
+                started_range_phases: Some(5),
+                completed_range_phases: Some(4),
+                duplicate_open_dispatches: Some(1),
+                duplicate_range_dispatches: Some(1),
+                last_open_bar_id: Some(17),
+                last_range_bar_id: Some(16),
+                last_completed_bar_id: Some(15),
+                failed_event: Some(23),
+                uncertain_event: None,
+                capture_complete: true,
+            };
+            let fixtures = [
+                snapshot,
+                BarControllerWorkSnapshotV1 {
+                    account_generation: 8,
+                    open_dispatch_attempts: None,
+                    completed_range_phases: None,
+                    last_completed_bar_id: None,
+                    failed_event: None,
+                    uncertain_event: Some(31),
+                    capture_complete: false,
+                    ..snapshot
+                },
+            ];
+            for expected in fixtures {
+                let saved = Py::new(py, FinancialBarControllerWorkCoreV1::new(expected)).unwrap();
+                let object = saved.bind(py).as_any();
+                let shared = object.extract::<PyRef<'_, FinancialBarControllerWorkCoreV1>>().unwrap();
+                let guard = object.extract::<PyClassGuard<'_, FinancialBarControllerWorkCoreV1>>().unwrap();
+                let mut extracted = object.extract::<FinancialBarControllerWorkCoreV1>().unwrap();
+                assert_eq!(extracted.inner, expected);
+                assert_eq!(shared.inner, expected);
+                assert_eq!(guard.inner, expected);
+
+                extracted.inner.account_owner = 999;
+                extracted.inner.policy_id = Some(997);
+                extracted.inner.completed_range_phases = Some(991);
+                extracted.inner.uncertain_event = Some(983);
+                extracted.inner.capture_complete = !expected.capture_complete;
+                assert_ne!(extracted.inner, expected);
+                assert_eq!(shared.inner, expected);
+                assert_eq!(guard.inner, expected);
+                assert_eq!(object.getattr("account_owner").unwrap().extract::<u64>().unwrap(), expected.account_owner);
+                assert_eq!(object.getattr("account_generation").unwrap().extract::<u64>().unwrap(), expected.account_generation);
+                assert_eq!(object.getattr("policy_id").unwrap().extract::<Option<u64>>().unwrap(), expected.policy_id);
+                assert_eq!(object.getattr("completed_range_phases").unwrap().extract::<Option<u64>>().unwrap(), expected.completed_range_phases);
+                assert_eq!(object.getattr("failed_event").unwrap().extract::<Option<u64>>().unwrap(), expected.failed_event);
+                assert_eq!(object.getattr("uncertain_event").unwrap().extract::<Option<u64>>().unwrap(), expected.uncertain_event);
+                assert_eq!(object.getattr("capture_complete").unwrap().extract::<bool>().unwrap(), expected.capture_complete);
+            }
+
+            let dictionary = PyDict::new(py);
+            let other = Py::new(py, crate::financial_work::FinancialActualWorkCore::new(FinancialWorkSnapshotV1 {
+                schema_version: 1,
+                account_owner: 43,
+                account_generation: 7,
+                original_nonzero_fills: Some(13),
+                order_contract: true,
+                bar_controller_contract: false,
+                commands: SubmittedCommandWorkV1 {
+                    callback: Some(5),
+                    ..SubmittedCommandWorkV1::default()
+                },
+            })).unwrap();
+            for wrong in [dictionary.as_any(), other.bind(py).as_any()] {
+                let error = wrong.extract::<FinancialBarControllerWorkCoreV1>().map_err(PyErr::from).err().unwrap();
+                assert!(error.is_instance_of::<PyTypeError>(py));
+                let error = wrong.extract::<PyRef<'_, FinancialBarControllerWorkCoreV1>>().map_err(PyErr::from).err().unwrap();
+                assert!(error.is_instance_of::<PyTypeError>(py));
+                let error = wrong.extract::<PyClassGuard<'_, FinancialBarControllerWorkCoreV1>>().map_err(PyErr::from).err().unwrap();
+                assert!(error.is_instance_of::<PyTypeError>(py));
+            }
         });
     }
 }

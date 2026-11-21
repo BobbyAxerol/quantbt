@@ -37,7 +37,7 @@ impl NativeSignalWfoWorkCaptureCore {
     }
 }
 
-#[pyclass(frozen, name = "NativeSignalWfoWorkSnapshotV1", module = "_quantbt_native")]
+#[pyclass(frozen, from_py_object, name = "NativeSignalWfoWorkSnapshotV1", module = "_quantbt_native")]
 #[derive(Clone)]
 pub(crate) struct NativeSignalWfoWorkSnapshotCore {
     pub(crate) inner: Arc<TargetWfoWorkSnapshotV1>,

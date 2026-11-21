@@ -21,6 +21,20 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**2026-11-21 frozen snapshot compatibility:**
+[Report](SNAPSHOT_CLONE_POLICY_REPORT.md)/
+[index](snapshot_clone_policy_result.json). Exactly five frozen Clone pyclasses
+now explicitly preserve owned extraction; existing skip/mutable/schema/default
+contracts unchanged.10current source nodes/architecture/five direct extraction
+witnesses/full250FFIroster PASS; five are a subset,not255tests. One default
+offline nativewheel5860ebed/RECORD/origin/handshake/classsurface/fullcold PASS.
+ThreeArc identity/refcount/finalWeak and two scalar/optional copy paths qualified.
+First18authored error-type compile failures retained; officialPyErrconversion
+fixes tests only. Python financial/optimizer/fit runs0; Rustinternal accounts
+not inferred fromtestcounts. Source/pubtests/host/twohash/exact compiler cleanup
+required byindex. Oldowner dependency/wholework/performance/wholeRustformat/
+P0--P3/16.7/16.8remain OPEN,noCIrelease or final installed-pair claim.
+
 **2026-11-21 observer/error expected populations:**
 [Report](EXPECTED_WORK_FAILURES_REPORT.md)/
 [index](expected_work_failures_result.json). Five original metric/observer/

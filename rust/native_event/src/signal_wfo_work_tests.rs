@@ -518,3 +518,101 @@ assert capsule.snapshot().as_dict() == work
 "#);
     });
 }
+
+// Q121 snapshot owned-extraction compatibility witnesses.
+#[test]
+fn snapshot_clone_compatibility_signal_preserves_shared_arc_and_final_release() {
+    use signal_wfo_work::NativeSignalWfoWorkSnapshotCore as Signal;
+    use target_wfo_work::NativeTargetWfoWorkSnapshotCore as Target;
+    Python::initialize();
+    Python::attach(|py| {
+        let payload = snapshot(ExecutionWorkRouteV1::GenericExecution);
+        let weak = Arc::downgrade(&payload);
+        let object = Py::new(py, Signal { inner: Arc::clone(&payload) }).unwrap();
+        let bound = object.bind(py);
+        assert_eq!(Arc::strong_count(&payload), 2);
+        let borrowed = bound.extract::<PyRef<'_, Signal>>().unwrap();
+        let guarded = bound.extract::<PyClassGuard<'_, Signal>>().unwrap();
+        assert!(Arc::ptr_eq(&payload, &borrowed.inner));
+        assert!(Arc::ptr_eq(&payload, &guarded.inner));
+        assert_eq!(Arc::strong_count(&payload), 2);
+        let owned = bound.extract::<Signal>().unwrap();
+        assert!(Arc::ptr_eq(&payload, &owned.inner));
+        assert_eq!(Arc::strong_count(&payload), 3);
+        assert_eq!(owned.inner.as_ref(), payload.as_ref());
+        let same_python = bound.extract::<Py<Signal>>().unwrap();
+        assert!(same_python.bind(py).is(bound));
+        assert_eq!(Arc::strong_count(&payload), 3);
+        drop(same_python);
+        let other = Py::new(py, Target { inner: Arc::clone(&payload) }).unwrap();
+        assert!(other.bind(py).extract::<Signal>().map_err(PyErr::from).err().unwrap().is_instance_of::<pyo3::exceptions::PyTypeError>(py));
+        assert!(other.bind(py).extract::<PyRef<'_, Signal>>().map_err(PyErr::from).err().unwrap().is_instance_of::<pyo3::exceptions::PyTypeError>(py));
+        assert!(PyDict::new(py).extract::<Signal>().map_err(PyErr::from).err().unwrap().is_instance_of::<pyo3::exceptions::PyTypeError>(py));
+        assert!(PyDict::new(py).extract::<PyClassGuard<'_, Signal>>().map_err(PyErr::from).err().unwrap().is_instance_of::<pyo3::exceptions::PyTypeError>(py));
+        let projection = bound.call_method0("as_dict").unwrap().cast_into::<PyDict>().unwrap();
+        projection.set_item("call_id", 999).unwrap();
+        projection.set_item("rows", Vec::<u64>::new()).unwrap();
+        assert_eq!(bound.getattr("call_id").unwrap().extract::<u64>().unwrap(), 41);
+        assert!(bound.setattr("call_id", 999).is_err());
+        assert_eq!(owned.inner.rows.len(), 1);
+        drop(other);
+        drop(guarded);
+        drop(borrowed);
+        drop(payload);
+        drop(object);
+        assert_eq!(Arc::strong_count(&owned.inner), 1);
+        assert_eq!(owned.inner.rows[0].candidate_id, 303);
+        assert!(weak.upgrade().is_some());
+        drop(owned);
+        assert!(weak.upgrade().is_none());
+        assert_eq!(projection.get_item("call_id").unwrap().unwrap().extract::<u64>().unwrap(), 999);
+    });
+}
+
+#[test]
+fn snapshot_clone_compatibility_target_preserves_shared_arc_and_final_release() {
+    use signal_wfo_work::NativeSignalWfoWorkSnapshotCore as Signal;
+    use target_wfo_work::NativeTargetWfoWorkSnapshotCore as Target;
+    Python::initialize();
+    Python::attach(|py| {
+        let payload = snapshot(ExecutionWorkRouteV1::DirectTarget);
+        let weak = Arc::downgrade(&payload);
+        let object = Py::new(py, Target { inner: Arc::clone(&payload) }).unwrap();
+        let bound = object.bind(py);
+        let borrowed = bound.extract::<PyRef<'_, Target>>().unwrap();
+        let guarded = bound.extract::<PyClassGuard<'_, Target>>().unwrap();
+        assert!(Arc::ptr_eq(&payload, &borrowed.inner));
+        assert!(Arc::ptr_eq(&payload, &guarded.inner));
+        assert_eq!(Arc::strong_count(&payload), 2);
+        let owned = bound.extract::<Target>().unwrap();
+        assert!(Arc::ptr_eq(&payload, &owned.inner));
+        assert_eq!(Arc::strong_count(&payload), 3);
+        assert_eq!(owned.inner.as_ref(), payload.as_ref());
+        let same_python = bound.extract::<Py<Target>>().unwrap();
+        assert!(same_python.bind(py).is(bound));
+        assert_eq!(Arc::strong_count(&payload), 3);
+        drop(same_python);
+        let other = Py::new(py, Signal { inner: Arc::clone(&payload) }).unwrap();
+        assert!(other.bind(py).extract::<Target>().map_err(PyErr::from).err().unwrap().is_instance_of::<pyo3::exceptions::PyTypeError>(py));
+        assert!(other.bind(py).extract::<PyClassGuard<'_, Target>>().map_err(PyErr::from).err().unwrap().is_instance_of::<pyo3::exceptions::PyTypeError>(py));
+        assert!(PyDict::new(py).extract::<Target>().map_err(PyErr::from).err().unwrap().is_instance_of::<pyo3::exceptions::PyTypeError>(py));
+        assert!(PyDict::new(py).extract::<PyRef<'_, Target>>().map_err(PyErr::from).err().unwrap().is_instance_of::<pyo3::exceptions::PyTypeError>(py));
+        let projection = bound.call_method0("as_dict").unwrap().cast_into::<PyDict>().unwrap();
+        projection.set_item("call_status", "INVENTED").unwrap();
+        projection.set_item("rows", Vec::<u64>::new()).unwrap();
+        assert_eq!(bound.getattr("call_id").unwrap().extract::<u64>().unwrap(), 41);
+        assert!(bound.setattr("call_id", 999).is_err());
+        assert_eq!(owned.inner.rows.len(), 1);
+        drop(other);
+        drop(guarded);
+        drop(borrowed);
+        drop(payload);
+        drop(object);
+        assert_eq!(Arc::strong_count(&owned.inner), 1);
+        assert_eq!(owned.inner.call_status, "COMPLETE");
+        assert!(weak.upgrade().is_some());
+        drop(owned);
+        assert!(weak.upgrade().is_none());
+        assert_eq!(projection.get_item("call_status").unwrap().unwrap().extract::<String>().unwrap(), "INVENTED");
+    });
+}

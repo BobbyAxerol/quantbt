@@ -573,7 +573,7 @@ struct FrozenBatch {
     rows: Vec<FrozenRow>,
 }
 
-#[pyclass(frozen, module = "_quantbt_native")]
+#[pyclass(frozen, from_py_object, module = "_quantbt_native")]
 #[derive(Clone)]
 pub(crate) struct NativeActualWorkBatchCore {
     inner: Arc<FrozenBatch>,

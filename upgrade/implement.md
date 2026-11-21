@@ -51997,6 +51997,36 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Frozen snapshot extraction result /2026-11-21UTC:**
+[Report](../docs/upgrades/q121-16/SNAPSHOT_CLONE_POLICY_REPORT.md)/
+[index](../docs/upgrades/q121-16/snapshot_clone_policy_result.json).
+Five production annotations only,append-only tests,genuine twelve preimages.
+10currentpure/architecture/five actual extraction witnesses/full250FFI PASS;
+five subset,not255. ThreeArc identity/refcount/Weakrelease and two scalar/optional
+copy contracts preserved,all explicit skips/mutable owners unchanged. One
+defaultofflinewheel5860ebed/outputseal/RECORD/origin/handshake/surface/coldPASS.
+FirstcompileFAIL18test error-type assertions preserved; officialPyErrconversion
+fix,test-only successor requalified.0Pythonfinancial/optimizer/fit/JIT/network;
+Rustinternalaccountsnot inferredfromtestcounts. Publicationtests/host/twofullhash/
+exactreproduciblecompilercleanup/localcommit required. WholeRustformat and
+olderdependency/wholework/performance/P0--P3/16.7/16.8stayOPEN,noCIrelease.
+
+**Frozen snapshot extraction admission /2026-11-21UTC:**
+[Scope](../docs/upgrades/q121-16/SNAPSHOT_CLONE_POLICY_ADMISSION.md),baseline05d43bf.
+Preserve implicit owned-extraction compatibility through explicit from_py_object
+on five frozen PyO3 snapshots:signal/target WFO,batch,financial/controller work.
+Existing skip classes/mutable owners/schema/defaults stay unchanged. Five focused
+owned/borrowed/Arc identity-release/scalar-isolation/wrong-type witnesses and
+affected full FFI regression precede one offline wheel/outputseal/RECORD/origin/
+handshake/surface proof. No Python financial execute/account or study replay.
+Five DOCS/seven Rust preimages captured before edits; only annotation production
+delta plus additive cfg(test) witnesses allowed. Source512MiB/native2GiB,
+scratch4GiB/retained256MiBplus16publication,disk5GiBpluswholepeak,oneworker/thread,
+3,600commandsecondsincl120metadata/360custody; inherited1,800admission still
+conservative;03:30UTCNov21hardstop. Full affected-source invalidation, independent
+review,host/twohash/exactcleanup/localcommit mandatory. Final16.8/nativeinstalled/
+performance/remainingR04/R05/R07/P0--P3 stayOPEN,noCIrelease/wholephasepromotion.
+
 **Expected observer/failure population result /2026-11-21UTC:**
 [Report](../docs/upgrades/q121-16/EXPECTED_WORK_FAILURES_REPORT.md)/
 [index](../docs/upgrades/q121-16/expected_work_failures_result.json).

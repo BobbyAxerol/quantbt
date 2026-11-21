@@ -10,7 +10,7 @@ pub(crate) fn observe_callback_tuple(previous: Option<u64>, commands: &Bound<'_,
 }
 
 #[derive(Clone)]
-#[pyclass(frozen, module = "_quantbt_native")]
+#[pyclass(frozen, from_py_object, module = "_quantbt_native")]
 pub(crate) struct FinancialActualWorkCore {
     inner: FinancialWorkSnapshotV1,
     typed_callback_submissions: Option<u64>,
@@ -184,6 +184,150 @@ mod tests {
             assert_eq!(original.submitted_commands(), Some(0));
             assert_eq!(original.replace_callback_ingress(Some(4)).submitted_commands(), Some(4));
             assert_eq!(saved.bind(py).getattr("submitted_commands").unwrap().extract::<u64>().unwrap(), 0);
+        });
+    }
+}
+
+// Q121 snapshot owned-extraction compatibility witnesses.
+#[cfg(test)]
+mod snapshot_owned_extraction_compatibility_tests {
+    use super::*;
+    use pyo3::exceptions::PyTypeError;
+    use pyo3::types::PyDict;
+    use quantbt_engine::account::carry::{
+        BarControllerWorkSnapshotV1, SubmittedCommandWorkV1,
+        CONTROLLER_WORK_SCHEMA_V1, CONTROLLER_WORK_UNIT_V1,
+    };
+
+    #[test]
+    fn financial_snapshot_clone_compatibility() {
+        Python::initialize();
+        Python::attach(|py| {
+            let controller = BarControllerWorkSnapshotV1 {
+                schema_version: CONTROLLER_WORK_SCHEMA_V1,
+                unit: CONTROLLER_WORK_UNIT_V1,
+                account_owner: 43,
+                account_generation: 7,
+                request_declares_controller: true,
+                configured: true,
+                controller_state_present: true,
+                policy_id: Some(41),
+                policy_account: Some(3),
+                symbol: Some(5),
+                instrument: Some(8),
+                open_dispatch_attempts: Some(9),
+                range_dispatch_attempts: Some(6),
+                opened_bar_phases: Some(8),
+                started_range_phases: Some(5),
+                completed_range_phases: Some(4),
+                duplicate_open_dispatches: Some(1),
+                duplicate_range_dispatches: Some(1),
+                last_open_bar_id: Some(17),
+                last_range_bar_id: Some(16),
+                last_completed_bar_id: Some(15),
+                failed_event: Some(23),
+                uncertain_event: None,
+                capture_complete: true,
+            };
+            let snapshot = FinancialWorkSnapshotV1 {
+                schema_version: 1,
+                account_owner: 43,
+                account_generation: 7,
+                original_nonzero_fills: Some(13),
+                order_contract: true,
+                bar_controller_contract: true,
+                commands: SubmittedCommandWorkV1 {
+                    static_external: Some(2),
+                    callback: Some(11),
+                    algorithm: Some(3),
+                    package: Some(7),
+                    bar_controller: Some(4),
+                    atomic_package: Some(6),
+                },
+            };
+            let fixtures = [
+                FinancialActualWorkCore {
+                    inner: snapshot,
+                    typed_callback_submissions: Some(5),
+                    controller_work: Some(controller),
+                },
+                FinancialActualWorkCore {
+                    inner: FinancialWorkSnapshotV1 {
+                        account_generation: 8,
+                        original_nonzero_fills: None,
+                        bar_controller_contract: false,
+                        commands: SubmittedCommandWorkV1 {
+                            callback: None,
+                            algorithm: None,
+                            ..snapshot.commands
+                        },
+                        ..snapshot
+                    },
+                    typed_callback_submissions: None,
+                    controller_work: None,
+                },
+            ];
+            for fixture in fixtures {
+                let expected = (
+                    fixture.inner,
+                    fixture.typed_callback_submissions,
+                    fixture.controller_work,
+                );
+                let saved = Py::new(py, fixture).unwrap();
+                let object = saved.bind(py).as_any();
+                let shared = object.extract::<PyRef<'_, FinancialActualWorkCore>>().unwrap();
+                let guard = object.extract::<PyClassGuard<'_, FinancialActualWorkCore>>().unwrap();
+                let mut extracted = object.extract::<FinancialActualWorkCore>().unwrap();
+                for value in [&extracted, &*shared, &*guard] {
+                    assert_eq!(
+                        (value.inner, value.typed_callback_submissions, value.controller_work),
+                        expected,
+                    );
+                }
+
+                extracted.inner.account_owner = 999;
+                extracted.inner.original_nonzero_fills = Some(997);
+                extracted.inner.commands.callback = Some(991);
+                extracted.typed_callback_submissions = Some(983);
+                extracted.controller_work = Some(BarControllerWorkSnapshotV1 {
+                    policy_id: Some(977),
+                    completed_range_phases: Some(971),
+                    ..controller
+                });
+                assert_ne!(
+                    (extracted.inner, extracted.typed_callback_submissions, extracted.controller_work),
+                    expected,
+                );
+                for value in [&*shared, &*guard] {
+                    assert_eq!(
+                        (value.inner, value.typed_callback_submissions, value.controller_work),
+                        expected,
+                    );
+                }
+                assert_eq!(object.getattr("account_owner").unwrap().extract::<u64>().unwrap(), expected.0.account_owner);
+                assert_eq!(object.getattr("account_generation").unwrap().extract::<u64>().unwrap(), expected.0.account_generation);
+                assert_eq!(object.getattr("original_nonzero_fills").unwrap().extract::<Option<u64>>().unwrap(), expected.0.original_nonzero_fills);
+                assert_eq!(object.getattr("callback_submissions").unwrap().extract::<Option<u64>>().unwrap(), expected.0.commands.callback);
+                assert_eq!(object.getattr("typed_callback_submissions").unwrap().extract::<Option<u64>>().unwrap(), expected.1);
+                let saved_controller = object.getattr("bar_controller_work").unwrap();
+                if let Some(value) = expected.2 {
+                    assert_eq!(saved_controller.getattr("policy_id").unwrap().extract::<Option<u64>>().unwrap(), value.policy_id);
+                    assert_eq!(saved_controller.getattr("completed_range_phases").unwrap().extract::<Option<u64>>().unwrap(), value.completed_range_phases);
+                } else {
+                    assert!(saved_controller.is_none());
+                }
+            }
+
+            let dictionary = PyDict::new(py);
+            let other = Py::new(py, crate::financial_controller_work::FinancialBarControllerWorkCoreV1::new(controller)).unwrap();
+            for wrong in [dictionary.as_any(), other.bind(py).as_any()] {
+                let error = wrong.extract::<FinancialActualWorkCore>().map_err(PyErr::from).err().unwrap();
+                assert!(error.is_instance_of::<PyTypeError>(py));
+                let error = wrong.extract::<PyRef<'_, FinancialActualWorkCore>>().map_err(PyErr::from).err().unwrap();
+                assert!(error.is_instance_of::<PyTypeError>(py));
+                let error = wrong.extract::<PyClassGuard<'_, FinancialActualWorkCore>>().map_err(PyErr::from).err().unwrap();
+                assert!(error.is_instance_of::<PyTypeError>(py));
+            }
         });
     }
 }

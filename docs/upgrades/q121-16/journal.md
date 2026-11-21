@@ -1,5 +1,22 @@
 # Q121-16 Journal
 
+## 2026-11-21 - Explicit Frozen Snapshot Compatibility
+
+Prior research turn was PROGRESS (`05d43bf`); the intervening status read found
+the retained successful compile receipt, not another running job. Continued
+that exact executable, not a replacement compile. [Report](SNAPSHOT_CLONE_POLICY_REPORT.md)/
+[index](snapshot_clone_policy_result.json): five explicit frozen extraction
+policies preserve implicitPyO3Clone behavior, existing skips/mutable owners and
+financial math unchanged. Genuine fiveDOCS/sevenRust preimages;10current pure/
+architecture/five extraction/full250FFI/exact5860ebedwheel metadata/fullcoldPASS.
+Original75.261scompileFAIL on18test error-type calls preserved; documented
+officialPyErrconversion and sealed successor, no relaxed matcher or finance.
+ZeroPythonfinancial accounts/optimizer/fit/JIT/network; internalRustunit engines
+not equated to250accountcalls. Publisher tests/host/twohash/exact reproducible
+compiler/staging cleanup required before commit, retaining binary/wheel/logs.
+Wholeworkspaceformat/olderdependencyjoin/wholework/performance/P0--P3/16.7/16.8
+remainOPEN. No final installed/core-pair/CIrelease/default promotion.
+
 ## 2026-11-21 - Observer, Batch And Unstarted Expected Work
 
 [Report](EXPECTED_WORK_FAILURES_REPORT.md)/

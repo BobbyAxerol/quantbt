@@ -4,6 +4,28 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "frozen_snapshot_extraction_compatibility": {
+      "as_of": "2026-11-21",
+      "report": "docs/upgrades/q121-16/SNAPSHOT_CLONE_POLICY_REPORT.md",
+      "index": "docs/upgrades/q121-16/snapshot_clone_policy_result.json",
+      "status": "PASS_EXPLICIT_FROZEN_EXTRACTION_NATIVE_COMPATIBILITY_NOT_WHOLE_PHASE",
+      "current_source_nodes": 10,
+      "direct_native_extraction_tests": 5,
+      "full_ffi_tests_including_five": 250,
+      "native_wheel_sha256": "5860ebed7f50d9eba9fdd1fc7718cbaa918013c294e4ebd8e9f05ded87cf9937",
+      "explicit_frozen_clone_policies": 5,
+      "existing_skip_classes_unchanged": true,
+      "python_copy_pickle_qualified": false,
+      "native_release_wheels_emitted": 1,
+      "python_financial_accounts": 0,
+      "optimizer_proposals": 0,
+      "model_fits": 0,
+      "original_compile_failure_retained": true,
+      "whole_workspace_format_qualified": false,
+      "final_custody_required": true,
+      "whole_phase_complete": false,
+      "ci_release": false
+    },
     "expected_observer_failure_populations": {
       "as_of": "2026-11-21",
       "report": "docs/upgrades/q121-16/EXPECTED_WORK_FAILURES_REPORT.md",
@@ -2672,7 +2694,8 @@
       "core_installed_wheel_qualified": false,
       "original_retained_gate": "NOT_PASS_OVERRUN_81920B_RETAINED",
       "snapshot_clone_policy_review_required": false,
-      "snapshot_clone_explicit_policy_and_qualification_pending": true,
+      "snapshot_clone_explicit_policy_and_qualification_pending": false,
+      "snapshot_clone_successor_report": "docs/upgrades/q121-16/SNAPSHOT_CLONE_POLICY_REPORT.md",
       "actual_public_runtime_soak_qualified": false,
       "whole_phase_qualified": false,
       "ci_release": false
