@@ -592,7 +592,8 @@ fn action_membership_reversal_closes_old_campaign_and_keeps_new_residual_open() 
             100.0 - 10.0 * f64::from(side),
             100.0 + 10.0 * f64::from(side),
             90.0,
-        ];
+        ]
+        .into_boxed_slice();
         let targets = [side, -side, 1]
             .iter()
             .map(|direction| {

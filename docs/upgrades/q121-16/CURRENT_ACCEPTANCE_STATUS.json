@@ -4,6 +4,25 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "native_campaign_action_artifact": {
+      "as_of": "2026-11-21",
+      "report": "docs/upgrades/q121-16/INTRABAR_ACTION_NATIVE_REPORT.md",
+      "index": "docs/upgrades/q121-16/intrabar_action_native_result.json",
+      "status": "PASS_CURRENT_NATIVE_ARTIFACT_NOT_PUBLIC_ACCOUNT_PARITY",
+      "execution_tests": 166,
+      "ffi_tests": 252,
+      "new_action_tests_subset": 5,
+      "ignored_or_filtered": 0,
+      "distinct_harness_nodes": 8,
+      "wheel_sha256": "2585355867aa28f4bcd24ffa1bbb1744f3c985c6cab608c98ca735da470ce648",
+      "external_python_financial_accounts_optimizer": 0,
+      "rust_unit_internal_finance": "TEST_COUNTS_ARE_NOT_ACCOUNT_COUNTS",
+      "public_accounting_parity": "NOT_EVALUATED_BY_METADATA_INCREMENT",
+      "original_failed_compiler_retained": true,
+      "whole_phase_complete": false,
+      "final_custody_required": true,
+      "ci_release_default_promotion": false
+    },
     "native_campaign_action_source": {
       "as_of": "2026-11-21",
       "report": "docs/upgrades/q121-16/INTRABAR_ACTION_SOURCE_REPORT.md",

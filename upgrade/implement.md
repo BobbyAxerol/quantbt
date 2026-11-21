@@ -50116,6 +50116,33 @@ Original cold-join and successor receipt-name failures retained;identity-based
 cold recovery reuses all packets/no account rerun,all costs remain in grant.
 
 <a id="q121-16-7-execution-p0-p3"></a>
+**Native campaign action artifact admission /2026-11-21UTC:**
+[Contract](../docs/upgrades/q121-16/INTRABAR_ACTION_NATIVE_ADMISSION.md),baseline9b7287a.
+Source272distinctnodes/fourpublicationPASS alreadyretained;nowonlyaffected
+execution/FFI fullunfilteredofflineunits/exactbinaries,one defaultreleasewheel,
+outputseal/RECORD/origin/version/capability/existingfinancialdescriptor. Native
+unitfixturesfinancialtransitionsarenotPythonaccounts;Pythonexecute/session/
+optimizer/buildretryforbidden. Source/harness/architecturegatesbeforecompile;
+fivegenuinestatuspreimages/frozenSDK-Rust/test/harnessinputs. One worker/thread,
+RSS512MiBsource/2GiBnative,scratch4GiB/retained256MiBplus16publication,
+5GiBreservepluswholepeak;2400commandsecondsincl120metadata/360custody,
+inheritedguard1800measuredseconds,900percompile/build,hardstop21Nov16:00UTC.
+Host/twohash/exactinactivecompiler-stagingcleanup/localcommitbeforeexit.
+NoexternalPythonfinance/JIT/network/CIrelease. Actualpublicparity/mirroredshort
+gap/partialparent/installed/fullP0--P3/R04/R05/16.7/16.8remainmandatory.
+
+Current [native report](../docs/upgrades/q121-16/INTRABAR_ACTION_NATIVE_REPORT.md)/
+[index](../docs/upgrades/q121-16/intrabar_action_native_result.json):166execution/
+252FFI fullunfilteredPASS;fivenewmembershipnodesincluded,notadditive. One
+offline25853558defaultwheel/native0.4.4/API0.4/ABI0.5;freshRECORD/origin/newcap/
+unchangedfinancialdescriptor/fivesnapshotclasses/coldbinaryreadbackPASS.
+InitialfixtureVec/BoxcompileFAILretained/exactboxed-slicetest-onlysuccessor,
+eightharnessnodesrequalified,expected/productionpredicatesunchanged. Noexternal
+Pythonaccount/optimizer;internalRustfinancialfixturesarenotaccountcounts.
+Build220.706489s/RSS1192165376B/scratch429563904B,notexecutionperformanceclaim.
+Finalpublication/hosttwohash/exactcleanuprequired;actualpublicmoney/openrunner/
+shortgap/installed/fullP0--P3/R04/R05/16.7/16.8remainOPEN,noCIrelease.
+
 **Native campaign action authority source admission /2026-11-21UTC:**
 [Contract](../docs/upgrades/q121-16/INTRABAR_ACTION_SOURCE_ADMISSION.md),baselineea72aaf.
 ContinuingP1/P3/EXM04--05,notnewroadmap/WP orfinancialstudy. Addpassiveu64

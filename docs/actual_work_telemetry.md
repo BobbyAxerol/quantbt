@@ -641,6 +641,10 @@ Generic/financial owners without typed action membership stay unavailable.
 The [source increment](upgrades/q121-16/INTRABAR_ACTION_SOURCE_REPORT.md) has
 272distinct source tests, but its changed Rust producer is not yet a qualified
 artifact; no current native runtime or installed claim follows from that result.
+The later [native artifact increment](upgrades/q121-16/INTRABAR_ACTION_NATIVE_REPORT.md)
+qualifies166execution/252FFI units and one exact supporting wheel. Its Python
+consumer is metadata-only; actual endpoint financial parity and final installed
+consumers remain separate, and test counts are not physical account starts.
 
 Historical work/resource receipts also require separate native-producer and
 actual Python-owner source bindings. A wheel hash, version number or shared

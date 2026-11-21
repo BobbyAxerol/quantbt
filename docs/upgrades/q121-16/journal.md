@@ -1,5 +1,21 @@
 # Q121-16 Journal
 
+## 2026-11-21 - Native Campaign Action Current Artifact
+
+Baseline9b7287a;[report](INTRABAR_ACTION_NATIVE_REPORT.md)/
+[index](intrabar_action_native_result.json).166execution/252FFI fullunfiltered
+currentunitsPASS,fivenewactionnodesincluded. Exact compiler-authenticated
+binaries/rostersarchived/readback;oneoffline25853558defaultwheel,RECORD/origin/
+version/capability/existingfinancialdescriptor/fivesnapshotclasses/coldPASS.
+InitialcompileE0308newfixtureVec/Boxmismatchretained;genuinepreimage/exact
+boxed-sliceconversiononly,expected/productionunchanged,eightharnessnodes
+requalified. Doccorrectsexactclosed_outcomes_v1key,notAPIchange. Build220.706489s/
+ownedRSS1192165376B/scratchpeak429563904B,notexecutionbenchmark.
+ZeroexternalPythonaccounts/optimizer;Rustinternaltransitionsnotaccountcounts.
+Finalpublication/hosttwohash/exactinactivecompiler-stagingcleanuprequired.
+Actualpublicnet-action/openrunner/shortgapcontrolsnext,notwholeP0--P3/R04/R05/
+16.7/16.8/CIreleasePASS. AllFAILs/oldwheels/science/cache/envretained.
+
 ## 2026-11-21 - Native Campaign Action Authority Source
 
 Baselineea72aaf;[report](INTRABAR_ACTION_SOURCE_REPORT.md)/

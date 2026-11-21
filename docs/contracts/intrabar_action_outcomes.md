@@ -48,7 +48,7 @@ populations, even when their counts happen to agree in this restricted profile.
 
 ## Public Reporting
 
-Existing result `full_report()` integration retains the `closed_outcomes` group;
+Existing result `full_report()` integration retains the `closed_outcomes_v1` group;
 its nested `closed_action` contains source, contract, metrics and support.
 Official text adds **Closed Campaign Actions (Net)** separately from **Closed
 Position Episodes (Net)** when the action authority is available or invalid.
@@ -63,8 +63,10 @@ endpoint, account engine or default execution policy is introduced.
 ## Qualification State
 
 The [source report](../upgrades/q121-16/INTRABAR_ACTION_SOURCE_REPORT.md) records
-source-only tests and synthetic recorded examples. Rust tests are authored but
-not run in that increment; the changed native producer requires a new qualified
-artifact and actual public controls. An older wheel without the sidecar remains
-action-unavailable. Source test success is not native/accounting parity,
-installed-consumer or release qualification.
+source-only tests and synthetic recorded examples. The later
+[native qualification](../upgrades/q121-16/INTRABAR_ACTION_NATIVE_REPORT.md)
+runs166execution/252FFI tests and verifies one exact wheel and its capability;
+no external Python account is run in that artifact increment. Public controls
+and installed consumers remain separate. An older wheel without the sidecar
+remains action-unavailable. Neither source nor metadata success is full public
+accounting parity, installed-consumer or release qualification.
