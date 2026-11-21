@@ -4,6 +4,28 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "historical_owner_dependency_census": {
+      "as_of": "2026-11-21",
+      "report": "docs/upgrades/q121-16/OWNER_DEPENDENCY_JOIN_REPORT.md",
+      "index": "docs/upgrades/q121-16/owner_dependency_join_result.json",
+      "status": "PASS_REGISTERED_SOURCE_CENSUS_WITH_RUNTIME_BOUNDARIES_OPEN",
+      "source_tests": 53,
+      "subtests_separate": 84,
+      "native_producers": 5,
+      "registered_rust_comparisons_not_unique_files": 1937,
+      "actual_sdk_owner_registrations": 6,
+      "registered_sdk_comparisons_not_unique_files": 3167,
+      "current_tracked_source_paths": 1024,
+      "git_objects": 1346,
+      "readonly_git_commands_per_pass": 26,
+      "complete_census_json_bytes": 723567,
+      "separate_native_and_actual_owner_sdk_axes": true,
+      "runtime_boundaries_still_open": 9,
+      "new_native_finance_optimizer_build_network": 0,
+      "whole_phase_complete": false,
+      "final_custody_required": true,
+      "ci_release": false
+    },
     "frozen_snapshot_extraction_compatibility": {
       "as_of": "2026-11-21",
       "report": "docs/upgrades/q121-16/SNAPSHOT_CLONE_POLICY_REPORT.md",

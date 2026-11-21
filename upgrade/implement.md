@@ -51997,6 +51997,36 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Historical owner dependency census result /2026-11-21UTC:**
+[Report](../docs/upgrades/q121-16/OWNER_DEPENDENCY_JOIN_REPORT.md)/
+[index](../docs/upgrades/q121-16/owner_dependency_join_result.json).
+53source nodes/84subtests/actualreadonlyGitcensus/architecture/fullcoldPASS.
+Five nativeproducers1937registeredRustcomparisons andsixactualownerSDK
+registrations3167comparisons,notuniquefiles/accounts. Separate axes: do not
+substitute producerGitSDKtrees foractualruntimeSDKpins. Full1024current
+trackedpaths/1346objects/723567Boutput/26Gitcommands perpass retained. Nine
+declared input joins retain changedsource/namedlaterwitnesses/runtimegaps;
+no blanket144cycle/optimizer replay or newcurrent-runtimePASS. ZeroSDK/native/
+finance/JIT/build/optimizer/network. GenuinefiveDOCS/sixpreresultpreimages,
+host/twohash/exactscratchcleanup/localcommit required. R07/R04/R05/P0--P3/
+16.7/16.8remainOPEN,noCIrelease or scope waiver.
+
+**Historical owner dependency census admission /2026-11-21UTC:**
+[Scope](../docs/upgrades/q121-16/OWNER_DEPENDENCY_JOIN_ADMISSION.md),baselinefb7ff76.
+Complete registeredRustpin/Gitobject joins for five native producers,not wheel
+prefixes treatedascommits. Source-only inventory of RC02/03prepared,RC04WFO,
+RC05static/R1/scalarprocess,RC07preparedintrabar andRC08routedNumba. Preserve
+old/current changedfiles,actualsourcecounts,originalmanifest identities and
+namedlaterwitnesses. Pure malformed/object/path/hash/population negatives,
+actualreadonly census,architecture,coldreadback,independentreview,host/twohash/
+exactscratchcleanup/localcommit required. Five genuineDOCSpreimages beforeedit.
+Fresh1200sourcecommandsecondsincl120metadata/360custody,300percommand,
+RSS512MiB/scratch64MiB/retained64MiBplus16publication,oneworker/thread,
+04:00UTCNov21hardstop,disk5GiBpluswholepeak/RAMavailable512MiB. No finance,
+staging/native/JIT/build/optimizer/network/CIrelease or runtime/phasePASS.
+Exact finite runtimecontrols require a separate frozen roster/admission within
+the continuinggoal; no automatic144cycle replay or waiverofmissingboundaries.
+
 **Frozen snapshot extraction result /2026-11-21UTC:**
 [Report](../docs/upgrades/q121-16/SNAPSHOT_CLONE_POLICY_REPORT.md)/
 [index](../docs/upgrades/q121-16/snapshot_clone_policy_result.json).

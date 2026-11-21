@@ -1,5 +1,22 @@
 # Q121-16 Journal
 
+## 2026-11-21 - Historical Owner Source And Dependency Census
+
+Prior goal turn PROGRESS (`fb7ff76`): five explicit snapshot policies, full250FFI,
+exactwheel/cold/hostcleanup qualified. Current [report](OWNER_DEPENDENCY_JOIN_REPORT.md)/
+[index](owner_dependency_join_result.json) joins1937registered Rust comparisons
+across five actual native source trees and3167SDK comparisons from six actual
+owner registrations, separately from producer SDK snapshots. Corrected source
+interpretation before any tests; wheel prefixes/baseline labels are not commits.
+53pure nodes/84subtests,26actualreadonlyGitcommands,architecture/fullcoldPASS;
+all1024current trackedpaths/1346objects/full723567Boutput retained. NewSDKfiles,
+changedsource and nine declared pending runtime boundaries remain explicit.
+Independent subprocess/import guards establish noSDK/native/JIT/finance/
+optimizer/fit/build/network. GenuinefiveDOCS/sixpreresultpreimages; host/twohash/
+exactscratchcleanup/localcommit required. No renewed oldruntimePASS or blanket
+144cycle/research replay; source census is not complete call-graph equivalence.
+R07/R04/R05/P0--P3/16.7/16.8remainOPEN,noCIrelease/defaultpromotion.
+
 ## 2026-11-21 - Explicit Frozen Snapshot Compatibility
 
 Prior research turn was PROGRESS (`05d43bf`); the intervening status read found

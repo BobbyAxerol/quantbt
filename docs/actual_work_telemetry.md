@@ -612,3 +612,11 @@ have distinct lifetimes. This is not Python copy/deepcopy/pickle support or a
 new account-sharing feature. See the [ownership policy](native/snapshot_extraction_policy.md)
 and [five-test/full-FFI qualification](upgrades/q121-16/SNAPSHOT_CLONE_POLICY_REPORT.md).
 Final installed artifacts and whole-work authority remain separately qualified.
+
+Historical work/resource receipts also require separate native-producer and
+actual Python-owner source bindings. A wheel hash, version number or shared
+account engine is not that dependency proof. The [current source census](upgrades/q121-16/OWNER_DEPENDENCY_JOIN_REPORT.md)
+retains full original/current hashes and additions for both axes; it does not
+renew historical runtime/whole-work/performance qualification. Unchanged named
+owners and changed transitive consumers must be interpreted separately before
+deciding which finite current boundary controls are still required.
