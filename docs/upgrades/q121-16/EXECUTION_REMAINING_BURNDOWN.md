@@ -1,0 +1,44 @@
+# Remaining Execution Acceptance Burndown
+
+21 November 2026. Read-only source/evidence audit under the already-approved
+P0--P3 and continuing completion contract. This is not a new phase, gate PASS,
+source fix, account execution or waiver. Historical OPEN headings do not revoke
+later scoped witnesses; unresolved source risks are not confirmed runtime bugs.
+
+| Owner | Already qualified | Genuinely remaining action |
+|---|---|---|
+|P0same-bar execution |Current generic/native chronological controls and primary ambiguity history |Join the exact long/short x open/intrabar entry x gap/both-touch x activation matrix from saved traces; execute only unsupported cells after admission |
+|P1multi-TP |Actual-fill resolution, independent targets, rounding/dust and runner native/public controls |Temporal partial parent/TP, late-fill Q0/VWAP, cancel-reject/fill races and protection/reservation deficits; reuse matching Packet A G01--G03 contracts first |
+|P2venue profiles |Source translation plus modeled native units/trigger/expiry |Separate supported/explicitly rejected attached activation/partial/cancel, Close-All ownership and recorded-report/algorithm combinations; payload validation is not lifecycle proof |
+|EXM04/05closed action |Full-scope episode outcomes and shared action reducers exist |Native authoritative action membership/closure/settlement, once-only net-cost allocation and official display integration. Episode/campaign counts are not action win rates |
+|P3CountOnly |Chronological completion has a separate accessor |Trace reachability of session error_count returning0for CountOnly into legacy terminal capture; independently reproduce before any fix. This is a source risk, not yet a public financial counterexample |
+|P3/EXM06final qualification |Source-core/exact-native public controls and selected policy handoff |Final dependency-scoped wheel/sdist/native/installed/docs and execution-specific matched cost qualification; preserve R04/R05gates |
+
+Evidence: [multi-TP public](INTRABAR_MULTI_TP_PUBLIC_REPORT.md),
+[venue native](VENUE_PROFILE_NATIVE_REPORT.md),
+[policy handoff](INTRABAR_POLICY_HANDOFF_REPORT.md),
+[outcome scope](WFO_OUTCOME_SCOPE_REPORT.md),
+[Packet A exact cases](../q121-16-5/NIGHT_PACKET_A_V2_FINAL_REPORT.md),
+[current source ledger](CURRENT_ACCEPTANCE_STATUS.md).
+The CountOnly candidate is `rust/crates/quantbt-engine/src/session.rs`:
+`error_count()` and its legacy terminal observation consumer; do not infer
+reachability or a correct patch from the getter alone.
+
+## Order Of Work
+
+First reconcile exact existing witnesses and reproduce any remaining source
+defect with small literal controls. Complete necessary in-scope production fixes
+before final artifact freeze; do not repeat entire soaks after unrelated changes.
+Then use dependency-scoped finite current controls for the remaining RC05owners
+and affected execution/accounting/report paths. Preserve incomplete/unsupported
+states; no full optimizer/research-study replay to manufacture missing evidence.
+
+Mode4/Mode5policy transport, frozen fold-spanning bracket handoff and reset-flat
+selected holdout already have bounded witnesses; reuse them. They are not a new
+continuous-deployment or arbitrary mature-meta proof. Proper-subset OOS outcome
+authority remains unavailable unless exact scope can be proven.
+
+Modeled OHLC/OLHC is not observed chronology. The accepted queue/ack-latency/
+empirical-cost and venue-native RFQ/spread limits remain BLOCKED, without
+opening a new fidelity/data project. Q121-16.7/P0--P3/16.8remain open; no CI,
+push, merge, tag, release, publication or default promotion.

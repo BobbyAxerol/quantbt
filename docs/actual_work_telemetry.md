@@ -638,3 +638,12 @@ and direct-target metric calendars stay distinct. Reset preserves compatible
 immutable WFO batches; do not apply the different prepared-evaluation stale
 generation contract. Full native/public/work/metadata and escaped-output
 checks qualify this dependency bridge, not whole-study lineage or a new soak.
+
+The [routed cold consumer bridge](upgrades/q121-16/ROUTED_REPORT_CURRENT_REPORT.md)
+reuses21original routed packets/cases without native execution or JIT. Current
+report and typed ledger consumers retain original producer vintages, failed
+outer tasks versus completed physical dispatches, capture-off nulls and rejected
+cashcarry's unavailable physical counters. All old metric keys match the exact
+historical source; added closed-action reporting remains unavailable without
+typed authority. Cold restoration is not a current account, renewed resource
+soak, financial callback or whole-study execution certificate.

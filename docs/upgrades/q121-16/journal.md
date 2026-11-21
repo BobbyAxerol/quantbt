@@ -1,5 +1,23 @@
 # Q121-16 Journal
 
+## 2026-11-21 - Routed Cold Consumer Dependency Bridge
+
+After9f6d6a4/3f2bbdecurrentWFO boundaryclosure and0bd1dbeprospectiveadmission,
+[report](ROUTED_REPORT_CURRENT_REPORT.md)/[index](routed_report_current_result.json)
+joins21originalcases/187files/116packets/234665B.13fullpublicresults restore
+losslessly;6reportfaults/2nativecurrencypreflightrejections remain. Historical
+metrickeys/currentauto-full/off-on observer andtypedledger/fullcoldparityPASS;
+closedactionstillunavailable,notemptymeasured.13currentpytest/56namednegatives/
+4publication/architecturePASS,zeroaccount/native/JIT/optimizer/fit/build/network.
+FourguardedFAILs,allsourceversions/cost andearlierincompletecoldviewscopeskept;
+timestampns/sUTCexactroundtrip andall-pinchildreadback do notchangeeconomics.
+65individualreportfiles/pass pluscompletecompositeoutputs retained;onlymetric
+PIDnormalizedincoldcomparison. FivegenuineDOCSpreimages/host/twohash/exact
+cleanup/localcommit required. RC08coldjoin,notrenewedsoak/wholephasePASS.
+[Executionburndown](EXECUTION_REMAINING_BURNDOWN.md) distinguishes realP0--P3
+gaps,closed-actionauthority andCountOnlysourcerisk;noextraaccountorfixfromaudit.
+RC05static/R1/scalarprocess,R04/R05/P0--P3/16.7/16.8remainOPEN.
+
 ## 2026-11-21 - Current Signal And Target WFO Boundaries
 
 Previous increment28723f8 closed finiteprepared dependencyboundaries. Current

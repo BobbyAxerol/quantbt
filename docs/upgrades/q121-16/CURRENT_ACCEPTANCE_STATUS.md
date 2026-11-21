@@ -21,6 +21,19 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**2026-11-21 current routed-report/ledger dependency bridge:**
+[Report](ROUTED_REPORT_CURRENT_REPORT.md)/[index](routed_report_current_result.json).
+21originalcases/187files/116packets/234665B exactmanifest;13publicresults
+losslesslyrestored,6reportfaults/2preflightrejections kept. Allhistoricalmetric
+keys/currentauto-full/observeroff-on andtypedledgers agree;closed-actionauthority
+staysunavailable.13currentpytestnodes+56namednegativechecks/4publicationnodes,
+unchangedproductionarchitecture/fullindependentcoldPASS.65reportfiles/pass,
+onlymetricproducerPIDnormalized. FourguardedFAILs/sourceversions/cost kept;
+zeroSDKruntime/native/JIT/account/optimizer/fit/build/network. Host/twohash/
+exactcleanup required byindex. RC08coldjoin,notrenewedroutedsoak/wholeWFO.
+RC05static/R1/scalarprocess,R04/R05/P0--P3/16.7/16.8remainOPEN;see
+[executionburndown](EXECUTION_REMAINING_BURNDOWN.md),notnewgatePASS.
+
 **2026-11-21 current signal/target WFO dependency bridge:**
 [Report](WFO_CURRENT_BOUNDARY_REPORT.md)/[index](wfo_current_boundary_result.json).
 40actual batchcalls/128inputslots;28captures/92rows/78measuredstarts/14queued,
