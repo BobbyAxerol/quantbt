@@ -134,8 +134,15 @@ or declare a completed export. Existing account-error custody is unchanged.
 JSONL retains the existing pandas finite-float/millisecond-ISO convention, not
 arbitrary exact-f64 or nanosecond replay. Keep the original typed/native data
 when exact replay is required. Parquet needs a separately installed pandas
-engine; routing tests alone do not certify that dependency or actual roundtrip.
-The [lineage qualification](upgrades/q121-16/EVENT_EXPORT_LINEAGE_REPORT.md)
+engine. The [actual codec qualification](upgrades/q121-16/EVENT_PARQUET_REPORT.md)
+checks PyArrow25.0.0 and typed roundtrips, separately from final installed-core
+acceptance. Nullable nested integer IDs can lose precision with pandas' default
+Parquet-to-object conversion even when the file stores exact int64 values.
+Use `pd.read_parquet(path, dtype_backend="pyarrow")` or
+`pyarrow.parquet.read_table(path).to_pylist()` when exact identifiers matter;
+do not cast those IDs through float. JSONL and Parquet are not universal
+interchangeable replay encodings. The
+[lineage qualification](upgrades/q121-16/EVENT_EXPORT_LINEAGE_REPORT.md)
 distinguishes source/cold rendering from actual installed endpoint acceptance.
 
 ## Certification Levels

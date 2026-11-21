@@ -7,7 +7,7 @@ This register does not waive missing requirements or certify full-phase PASS.
 
 | Owner | Already qualified | Genuinely remaining action |
 |---|---|---|
-|P0same-bar execution |Current chronological/short-gap/joint-risk controls, supported-route matrix and canonical non-null export source/cold repair |Complete actual Parquet/current installed non-null export and affected artifact joins; do not demand unsupported Cartesian backend cells |
+|P0same-bar execution |Current chronological/short-gap/joint-risk controls, supported-route matrix, canonical non-null export repair and actual typed Parquet codec |Complete current installed non-null export and affected artifact joins; preserve default pandas nested-ID conversion limitation; do not demand unsupported Cartesian backend cells |
 |P1multi-TP |Actual-fill resolution/quotas, seven temporal accounts and three relative-stop expiry/retention accounts with complete history/frontier parity |Final supported lifecycle matrix. Expired retries can hit MAXIMUM_ACTIONS and cancel remaining TP; no full-protection/venue equivalence claim |
 |P2venue profiles |Source translation plus modeled native units/trigger/expiry |Separate supported/explicitly rejected attached activation/partial/cancel, Close-All ownership and recorded-report/algorithm combinations; payload validation is not lifecycle proof |
 |EXM04/05closed action |Full-scope episodes/shared reducers; native synchronous MTP action membership, once-only costs, official display and six actual controls |Generic/financial/async lifecycle action membership and authoritative completion remain separate; no settlement/cancel closure inferred from flat inventory |
@@ -33,6 +33,12 @@ wrapper/two native-request current controls also close the named static owner
 dependency boundary; historical constructor counts remain unqualified.
 
 ## Order Of Work
+
+[Actual Parquet](EVENT_PARQUET_REPORT.md):one exact locked codec wheel,
+14current source/cold nodes, three typed fixtures and24new files from8saved
+public successes PASS;0accounts/optimizer/QuantBT-native/build. Default-reader
+integer-loss FAIL retained, typed readers exact. Current installed endpoint,
+P2/asyncactions/R04R05/16.8remain required; no source-account change.
 
 [Canonical lineage repair](EVENT_EXPORT_LINEAGE_REPORT.md):actual source red,
 27current source/cold nodes, full two-format/table failure matrix and24new

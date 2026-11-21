@@ -1,5 +1,17 @@
 # Q121-16 Journal
 
+## 2026-11-21 - Actual Parquet Codec Qualification
+
+Baseline2b2f5f9;[report](EVENT_PARQUET_REPORT.md). One exactlocked PyArrow25.0.0
+wheel/oneGET/RECORD/platform/requirements,14current source/cold nodes and
+architecture PASS. Actual typed ID/nanosecond/null/empty fixtures and24exports
+from8saved public results PASS; passive financial hashes unchanged.0accounts/
+QuantBT-native/optimizer/build. Default pandas nullable-struct conversion loses
+large-ID precision; original FAIL/file kept, typed rawArrow/pandas readers exact.
+Cold recovery reused first file, no redownload/restage. Final hosttwohash/
+exacttargetcleanup and retainedwheel indexed. Current installed endpoint/P2/
+asyncactions/R04R05/16.7/16.8remain mandatory; no CI/release/default promotion.
+
 ## 2026-11-21 - Canonical Export Lineage Source Repair
 
 Baseline19d5109;[report](EVENT_EXPORT_LINEAGE_REPORT.md). Actualproject_result

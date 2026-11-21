@@ -8,6 +8,14 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+[Actual Parquet codec](EVENT_PARQUET_REPORT.md):14current source/cold nodes and
+architecture PASS; one exact locked PyArrow25.0.0wheel, three typed fixtures and
+24new files from eight saved public results PASS. No account/native-QuantBT/
+optimizer/build; passive financial hashes unchanged. Default pandas nested-null
+struct conversion loses large-ID precision; original FAIL retained, typed
+Arrow/pandas reading exact. Final host custody indexed; current installed core,
+P2/async-action/performance/16.7/16.8remain OPEN.
+
 [Canonical export lineage](EVENT_EXPORT_LINEAGE_REPORT.md):real source red
 reproduced stale campaign/omitted tag-cycle-level-parent-OCO. Narrow V4writer
 nowusesexistingcanonicalpublicfills;account/clock/metric/default/Rust unchanged.

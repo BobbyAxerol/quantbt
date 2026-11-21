@@ -50116,6 +50116,18 @@ Original cold-join and successor receipt-name failures retained;identity-based
 cold recovery reuses all packets/no account rerun,all costs remain in grant.
 
 <a id="q121-16-7-execution-p0-p3"></a>
+**Actual Parquet codec result /2026-11-21UTC:**
+[Report](../docs/upgrades/q121-16/EVENT_PARQUET_REPORT.md)/
+[admission](../docs/upgrades/q121-16/EVENT_PARQUET_ADMISSION.md). One exactlocked
+PyArrow25.0.0wheel/oneGET/RECORD/platform/requirements;14current source/cold
+nodes/architecture,three typed fixtures and24newexportsfrom8savedpublicresults
+PASS. Everycanonicalfield/order/passivefinancialhashpreserved;0accounts/native
+QuantBT/optimizer/build. Originaldefaultpandasnullable-struct integer-lossFAIL
+retained;rawArrowandexplicittypedpandasreaderspreserveIDs/nanoseconds. No data
+clipping/floatIDcoercion/mainenvdependencychange. Hosttwohash/exactscratchcleanup
+andexactwheelretentionindexed;currentinstallednonnullendpoint/P2/asyncactions/
+R04R05/16.7/16.8remainmandatory,noCIrelease/defaultpromotion.
+
 **Canonical export-lineage result /2026-11-21UTC:**
 [Report](../docs/upgrades/q121-16/EVENT_EXPORT_LINEAGE_REPORT.md). Actualsource
 redprovesstalecampaign/missingnonnulltag-cycle-level-parent-OCO;V4writerreads

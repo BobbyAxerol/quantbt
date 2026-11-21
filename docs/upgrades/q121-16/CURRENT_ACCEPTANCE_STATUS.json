@@ -4,6 +4,26 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "actual_parquet_codec": {
+      "as_of": "2026-11-21",
+      "report": "docs/upgrades/q121-16/EVENT_PARQUET_REPORT.md",
+      "index": "docs/upgrades/q121-16/event_parquet_result.json",
+      "status": "SOURCE_CODEC_AND_SAVED_RENDER_QUALIFIED_REQUIRES_CUSTODY",
+      "current_distinct_source_nodes": 14,
+      "codec_version": "25.0.0",
+      "http_requests": 1,
+      "typed_codec_fixtures": 3,
+      "original_public_results": 8,
+      "new_parquet_tables": 24,
+      "maximum_table_bytes": 17510,
+      "default_pandas_nested_integer_loss_retained": true,
+      "typed_integer_and_nanosecond_roundtrip": true,
+      "physical_accounts": 0,
+      "optimizer_proposals": 0,
+      "quantbt_native_imports_builds": 0,
+      "installed_core_proof": false,
+      "whole_phase_complete": false
+    },
     "canonical_event_export_lineage": {
       "as_of": "2026-11-21",
       "report": "docs/upgrades/q121-16/EVENT_EXPORT_LINEAGE_REPORT.md",
