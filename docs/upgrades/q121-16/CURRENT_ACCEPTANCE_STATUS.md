@@ -8,21 +8,34 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+[Recorded-policy public accounting](RECORDED_ALGORITHM_PUBLIC_REPORT.md):12new
+completed public accounts/13financial invocations,49current source/cold nodes,
+architecture/fullcold PASS on exact91e5aa78wheel. Actual3@100+2@110anchors104;
+TP2@114/stop3@94/fees4 gives19,986/net-14. Cumulative retry/mode/retention
+aggregate parity, native21/client25 knowledge, partial-terminal versus strictfull
+and bounded future-command mutation PASS.25audit fill rows/33aggregate original
+fills; score/compact details omitted, not fabricated. Original source-order
+pre-account rejection and R04oracleFAIL kept; one prospective fixture successor,
+R04cold recovery without account rerun. Hosttwohash/exactcleanup indexed;
+remaining recorded branches/attached/Close-All/async-actions/R04R05/16.7/16.8OPEN.
+
 [Recorded-policy native artifact](RECORDED_ALGORITHM_NATIVE_REPORT.md):257fresh
 unfiltered FFI nodes PASS;963engine/execution/integration nodes reused after
 331dependency/binary/log checks, not rerun. One91e5aa78wheel/RECORD/ELF/origin/
 source-output/25-capability descriptor PASS, old24preserved. No external public
 V2account/session or optimizer; metadata/unit qualification does not close its
-accounting, clocks, retry/partial/cancel/prefix/retention gates. Hosttwohash/
+accounting, clocks, retry/partial/cancel/prefix/retention gates at that cutoff.
+The later public report above qualifies only its named controls. Hosttwohash/
 exactscratchcleanup indexed; P2/async-actions/R04R05/16.7/16.8remain OPEN.
 
 [Recorded facts with bracket policies](RECORDED_ALGORITHM_SOURCE_REPORT.md):
 explicit schema2/source capability,366current pure/cold nodes, formatting and
 architecture PASS. Legacy schema1field/pickle shape preserved; native/client
-task command guards include callback ingress.3Rust tests authored NOT_RUN;
-0native/accounts/build/optimizer/network. Current native artifacts do not
-qualify this extension. Exact native then public accounting/mutation controls
-remain required; attached/Close-All/async-actions/R04R05/16.7/16.8still OPEN.
+task command guards include callback ingress. At that source-only cutoff3Rust
+tests were NOT_RUN and no native/accounts/build executed; later native and
+public reports above supersede those missing-runtime claims only for their
+named rosters. Further recorded/callback/cancel/error branches and attached/
+Close-All/async-actions/R04R05/16.7/16.8still OPEN.
 
 [Actual Parquet codec](EVENT_PARQUET_REPORT.md):14current source/cold nodes and
 architecture PASS; one exact locked PyArrow25.0.0wheel, three typed fixtures and

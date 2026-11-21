@@ -9,7 +9,7 @@ This register does not waive missing requirements or certify full-phase PASS.
 |---|---|---|
 |P0same-bar execution |Current chronological/short-gap/joint-risk controls, supported-route matrix, canonical non-null export repair and actual typed Parquet codec |Complete current installed non-null export and affected artifact joins; preserve default pandas nested-ID conversion limitation; do not demand unsupported Cartesian backend cells |
 |P1multi-TP |Actual-fill resolution/quotas, seven temporal accounts and three relative-stop expiry/retention accounts with complete history/frontier parity |Final supported lifecycle matrix. Expired retries can hit MAXIMUM_ACTIONS and cancel remaining TP; no full-protection/venue equivalence claim |
-|P2venue profiles |Source translation, modeled native units/trigger/expiry, explicit recorded/algorithm V2 source and exact native artifact |Qualify public recorded-policy accounting and frontiers, then attached activation/partial/cancel and Close-All ownership; artifact/helper validation is not lifecycle proof |
+|P2venue profiles |Source translation, modeled native units/trigger/expiry, explicit recorded/algorithm V2, exact artifact and twelve public accounting/knowledge controls |Remaining recorded branches/callback/cancel races, attached activation/partial/cancel and Close-All ownership; named accounting controls are not whole venue lifecycle proof |
 |EXM04/05closed action |Full-scope episodes/shared reducers; native synchronous MTP action membership, once-only costs, official display and six actual controls |Generic/financial/async lifecycle action membership and authoritative completion remain separate; no settlement/cancel closure inferred from flat inventory |
 |P3CountOnly |Current source excludes supported active-terminal/CountOnly overlap; six profile controls plus audit caps0/1 agree |Named supported-path question closed, no Rust fix justified; no claim about arbitrary private-state injection/panic recovery |
 |P3/EXM06final qualification |Source-core/exact-native public controls and selected policy handoff |Final dependency-scoped wheel/sdist/native/installed/docs and execution-specific matched cost qualification; preserve R04/R05gates |
@@ -34,11 +34,21 @@ dependency boundary; historical constructor counts remain unqualified.
 
 ## Order Of Work
 
+[Recorded-policy public](RECORDED_ALGORITHM_PUBLIC_REPORT.md):12completed
+accounts/13financial invocations,49current source/cold nodes/architecture/fullcold
+PASS. ActualVWAP104/final19,986/net-14, once-only cumulative retry, score/compact
+aggregate parity, native21/client25, partial-terminal versus strictfull, future
+command prefix qualified.25audit fill rows/33aggregatefills; no invented score
+detail. Source-order pre-account rejection/one fixture successor and R04cold
+oracle recovery retained, no completed-account rerun. Further recorded/callback/
+cancel/error branches, attached/Close-All/async-actions/R04R05/16.7/16.8remain.
+
 [Recorded-policy native](RECORDED_ALGORITHM_NATIVE_REPORT.md):257fresh FFI
 nodes PASS,963native nodes exact-reused;331dependencies verified. One new
 91e5aa78wheel/RECORD/ELF/origin/25capabilities PASS; no external public V2account.
 Three source-authored Rust predicates now executed, not an actual retry/VWAP/
-accounting/causality certificate. Those controls on this exact wheel remain next.
+accounting/causality certificate at that lane's cutoff. The later public report
+above supplies the named accounting/frontier witnesses, not all P2branches.
 
 [Recorded-policy source](RECORDED_ALGORITHM_SOURCE_REPORT.md):366current source/
 cold nodes, formatting/architecture PASS; schema1shape unchanged, explicit V2

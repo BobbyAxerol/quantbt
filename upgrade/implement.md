@@ -50116,6 +50116,31 @@ Original cold-join and successor receipt-name failures retained;identity-based
 cold recovery reuses all packets/no account rerun,all costs remain in grant.
 
 <a id="q121-16-7-execution-p0-p3"></a>
+**Recorded-policy public accounting result /2026-11-21UTC:**
+[Report](../docs/upgrades/q121-16/RECORDED_ALGORITHM_PUBLIC_REPORT.md)/
+[index](../docs/upgrades/q121-16/recorded_algorithm_public_result.json),baseline1be353f.
+12completedaccounts/13financialinvocations(exact91e5aa78wheel),49current source/
+cold nodes/architecture/fullcold PASS. ActualVWAP104/final19,986/net-14/fees4,
+cumulativeretry/retentionaggregate/native21-client25/strictfull-terminal/prefix
+qualified.25audit fill rows/33aggregatefills; no fabricated scorecompactdetails.
+Source-orderpreaccountFAIL/onefixture successor/R04coldrecovery and allharness
+FAILskept,no completedaccount rerun.0production/Rust/build/optimizer/network.
+125arrays/45108Bheader/70934Bpacket/3061BJSON within unchangedcaps;hosttwohash/
+exactinactivecleanup/localcommitindexed. Remainingrecorded/callback/cancel/error/
+attached/Close-All/asyncactions/R04R05/16.7/16.8mandatory,noCIrelease/defaultpromotion.
+
+**Recorded-policy public controls admission /2026-11-21UTC:**
+[Admission](../docs/upgrades/q121-16/RECORDED_ALGORITHM_PUBLIC_ADMISSION.md),
+baseline1be353f. Twelve new once-only TINY_DOMAIN controls on exact91e5aa78
+wheel after source/architecture/freshstaging/zero-account preflight: incremental/
+cumulative retry,native/clientfrontiers,retention,prefix/futuremutation,strictfull/
+terminalwithfill. Handoracle19,986/net-14 remains expected,not observed. Keep
+fullraw/publicbeforeassertions,nooptimizer/build/oldaccountrerun/network/CIrelease.
+New20:15UTCstop/3,000allcostseconds/1workerthread/source512MiB/native2GiB,
+scratch128MiB/retained64+8MiB/disk5GiB+200MiB;native/publiccapsunchanged.
+FirsthistorymatcherFAIL retained;exactproducerstatusrecoverybeforeimages/accounts.
+Hosttwohash/inactivecleanup/localcommitrequired;P2/16.7/16.8remainOPEN.
+
 **Recorded-policy native artifact /2026-11-21UTC:**
 [Admission](../docs/upgrades/q121-16/RECORDED_ALGORITHM_NATIVE_ADMISSION.md)/
 [report](../docs/upgrades/q121-16/RECORDED_ALGORITHM_NATIVE_REPORT.md),baseline76fde50.

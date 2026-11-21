@@ -1,5 +1,19 @@
 # Q121-16 Journal
 
+## 2026-11-21 - Recorded-Algorithm Public Accounting Controls
+
+Baseline1be353f;[report](RECORDED_ALGORITHM_PUBLIC_REPORT.md).12completed
+publicV2accounts/13financial invocations on exact91e5aa78wheel;49current source/
+cold nodes,architecture/fullcold PASS.3@100+2@110anchor104,TP2@114/stop3@94,
+fees4/final19,986/net-14. Cumulative retry/native-client21/25/retentionaggregate/
+prefix/strictfull versus terminalwithfill qualified.25auditrows/33aggregatefills,
+scorecompactdetailomitted. Initial history/pure/profile/source-orderpreaccount/
+R04oracleFAILs preserved; fixture successor preapproved/documented, R04cold-only
+recovery0newaccounts.0production/Rust/build/optimizer/network/CIrelease/default
+change; no completed account rerun.125arrays/45108Bheader/70934Bpacket/3061BJSON,
+peakRSS180187136B. Hosttwohash/exactinactivecleanup required/indexed. Remaining
+recorded/callback/cancel/error/attached/Close-All/asyncactions/R04R05/16.7/16.8OPEN.
+
 ## 2026-11-21 - Recorded-Algorithm Exact Native Artifact
 
 Baseline76fde50;[report](RECORDED_ALGORITHM_NATIVE_REPORT.md).257fresh unfiltered
