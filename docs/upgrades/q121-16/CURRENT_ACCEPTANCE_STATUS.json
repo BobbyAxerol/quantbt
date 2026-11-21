@@ -4,6 +4,25 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "fill_bracket_temporal_lifecycle": {
+      "as_of": "2026-11-21",
+      "report": "docs/upgrades/q121-16/FILL_BRACKET_LIFECYCLE_REPORT.md",
+      "status": "PASS_SEVEN_ACTUAL_PUBLIC_TEMPORAL_ACCOUNTS_FULL_COLD_REQUIRES_CUSTODY",
+      "physical_accounts": 7,
+      "actual_fills": 26,
+      "account_retries": 0,
+      "source_nodes": 24,
+      "history_snapshots": 165,
+      "paired_prefix_frontiers": 24,
+      "prefix_through": 19,
+      "native_client_same_money_distinct_child_lineage": true,
+      "max_financial_json_bytes": 83932,
+      "max_native_arrays": 169,
+      "max_native_header_bytes": 52584,
+      "max_native_packet_raw_bytes": 89918,
+      "production_changes": false,
+      "whole_phase_complete": false
+    },
     "fill_anchored_bracket_public_successor": {
       "as_of": "2026-11-21",
       "report": "docs/upgrades/q121-16/FILL_ANCHORED_BRACKET_PUBLIC_SUCCESSOR_REPORT.md",

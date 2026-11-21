@@ -8,6 +8,16 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+[Temporal actual-fill lifecycle](FILL_BRACKET_LIFECYCLE_REPORT.md):sevenonce-only
+accounts/26fills/fullcoldPASS on060028d6. Lateparent afterpartialTP extends only
+unfilledquota;clientcancel transit versusnative immediate cancel givesdifferent
+lastchildrole withsameNAV19980. Terminalcancel waits7/anchor730/7;strictfull
+staysinactive. ActualrelativeG01/G03reject/cancelpending boundariesPASS;165NAV
+snapshots/fullhistorybits and24frontierprefixesthrough19PASS.24source/architecture
+PASS,initialwireassertionFAILkept/corrected,noaccountretry/production/build/
+optimizerchange. Finalhost/twohash/exactcleanupindexed. Relativeexpiry/P2/
+asyncactions/P0matrix/R04R05/16.7/16.8stillOPEN,noCIrelease/defaultpromotion.
+
 [Actual-fill public accounts](FILL_ANCHORED_BRACKET_PUBLIC_SUCCESSOR_REPORT.md):
 12once-only accounts/31actual fills on060028d6PASS accounting, native sidecar,
 official JSON/text and complete cold comparison.26source/negative/architecture

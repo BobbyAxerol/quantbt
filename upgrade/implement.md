@@ -50116,6 +50116,41 @@ Original cold-join and successor receipt-name failures retained;identity-based
 cold recovery reuses all packets/no account rerun,all costs remain in grant.
 
 <a id="q121-16-7-execution-p0-p3"></a>
+**Temporal actual-fill result /2026-11-21UTC:**
+[Report](../docs/upgrades/q121-16/FILL_BRACKET_LIFECYCLE_REPORT.md). Sevenonce-only
+accounts/26fills/exact060028d6/fullcoldPASS;0accountretry/production/build/
+optimizer/JIT/network. Native/clientsameNAV19980butlastStop1vsTP2lineage;
+lateparentafterTPonlysupplementsunfilledquota,frozen100anchor. Terminalcancel
+ack7/freezes730/7,strictfull7of10notactivated. RelativeG01/G03rejection/reserve/
+pendingfrontiersPASS;165NAVsamples/fullhistorybits,24prefixfrontiers+commands/
+reportsthrough19PASS.24source/architecturePASS;initial17PASS1FAILtuple/listwire
+assertionkept,onlystructuredcomparison+negativescalarcheckcorrected. Pre-outcome
+STPcross/native-delaydesignerrorscorrectedwithimages,notproductionbugs. Native
+169arrays/52584Bheader/37334Barrayarchive/89918Bpacket/83932BJSONmaxima;default
+capsunchanged,prospective1MiBJSONallowanceunusedabove256KiB. Initialcoldcost
+64.417412spluspublication/custody/metadata. Finalhost/twohash/exactscratchcleanup
+indexed. Relativeexpiry/P2/asyncactions/P0matrix/R04R05/16.7/16.8stillOPEN.
+
+**Temporal actual-fill lifecycle admission /2026-11-21UTC:**
+[Admission](../docs/upgrades/q121-16/FILL_BRACKET_LIFECYCLE_ADMISSION.md),
+baseline440936e/current060028d6,seven new once-only accounts after source/
+architecture/freshstage/zeroaccount gates. Do not rerun12completedcontrols.
+T01/T02lateparentafterTP/quotaresizing/clientcancelpendingversusnativeimmediate
+cancelwithdifferentfinalchildrole;T03/T04latefillincanceltransport/terminal
+versusstrictfull;T05--07actualrelativepolicyonexistingG01/G03literal/future
+envelopes,fullfrontier/history/independentmoney/coldprefix. Pre-outcome reviewer
+caught STPcrossandwrongnativecancel assumption;preserveoriginaldesignimages,
+keep taker/STP/latencies unchanged,prospectivelyuseTP125/135/145/155withparent
+limit120;bothterminalNAV19980butfinalTPversusStoplineagemustdiffer. No runtime
+bug claimed by fixture correction. Fresh envelopes afterpolicychange regenerate
+requiredcapability. FinancialJSON1MiBonlythreeexactbusinessrequests/default256KiB
+otherwise,native256arrays/256KiBheader/4MiBunchanged,alloutputretained/no trim.
+Hardstop21Nov19UTC,2400failure-inclusivecommandsecondsincl120metadata/360custody,
+1800controller,180other/120account,1worker/thread,RSS512MiBsource/2GiBnative,
+scratch128MiB/retained96MiB+16publication,disk5GiBpluswhole240MiBforecast.
+Ninegenuinepreimages/hosttwohash/exactscratchcleanup/localcommit;0optimizer/
+build/JIT/network/CIrelease. P2/asyncactions/P0matrix/R04R05/16.7/16.8stayrequired.
+
 **Actual-fill public successor result /2026-11-21UTC:**
 [Report](../docs/upgrades/q121-16/FILL_ANCHORED_BRACKET_PUBLIC_SUCCESSOR_REPORT.md).
 12once-onlypublicaccounts/31actualfills/exact060028d6freshstage/zero-account

@@ -1,14 +1,14 @@
 # Remaining Execution Acceptance Burndown
 
-21 November 2026. Read-only source/evidence audit under the already-approved
-P0--P3 and continuing completion contract. This is not a new phase, gate PASS,
-source fix, account execution or waiver. Historical OPEN headings do not revoke
-later scoped witnesses; unresolved source risks are not confirmed runtime bugs.
+21 November 2026. Current requirement/evidence reconciliation under approved
+P0--P3 and the continuing completion contract. New finite control results are
+named below; historical OPEN headings do not revoke later scoped witnesses.
+This register does not waive missing requirements or certify full-phase PASS.
 
 | Owner | Already qualified | Genuinely remaining action |
 |---|---|---|
 |P0same-bar execution |Current generic/native chronological controls, primary ambiguity history and both actual short MTP carried-gap policies |Finish exact supported matrix reconciliation; do not demand unsupported MTP intrabar/partial-entry Cartesian cells |
-|P1multi-TP |Actual-fill resolution, independent targets, rounding/dust and runner native/public controls |Temporal partial parent/TP, late-fill Q0/VWAP, cancel-reject/fill races and protection/reservation deficits; reuse matching Packet A G01--G03 contracts first |
+|P1multi-TP |Actual-fill resolution/quotas plus seven public temporal late-entry/TP/cancel-race/reject/deficit controls and full history/prefix proof |Relative child-expiry public witness or exact dependency disposition; final supported lifecycle matrix. Generic/venue distinction remains |
 |P2venue profiles |Source translation plus modeled native units/trigger/expiry |Separate supported/explicitly rejected attached activation/partial/cancel, Close-All ownership and recorded-report/algorithm combinations; payload validation is not lifecycle proof |
 |EXM04/05closed action |Full-scope episodes/shared reducers; native synchronous MTP action membership, once-only costs, official display and six actual controls |Generic/financial/async lifecycle action membership and authoritative completion remain separate; no settlement/cancel closure inferred from flat inventory |
 |P3CountOnly |Current source excludes supported active-terminal/CountOnly overlap; six profile controls plus audit caps0/1 agree |Named supported-path question closed, no Rust fix justified; no claim about arbitrary private-state injection/panic recovery |
@@ -34,6 +34,12 @@ dependency boundary; historical constructor counts remain unqualified.
 
 ## Order Of Work
 
+[Seven temporal controls](FILL_BRACKET_LIFECYCLE_REPORT.md) now PASS:26fills,
+lateparent afterTP, native/client cancel lineage,terminal-versusstrictfull,
+G01/G03relative-policyreject/cancelpending/reserves,165NAVsamples and24paired
+prefix frontiers. No production/accountretry/build/optimizer. Relative expiry
+is still a named acceptance item; do not infer its public proof from unit tests.
+
 [Twelve actual public controls](FILL_ANCHORED_BRACKET_PUBLIC_SUCCESSOR_REPORT.md)
 now PASS on060028d6:31fills/partial-entry activation/resolution/TPpartial-stop/
 minimumfee/accounting/officialreport/fullcold,with11unchangedrequests+K09Sclock.
@@ -45,30 +51,26 @@ Keep historical unused-slot statements time-scoped to their earlier lane.
 793engine/4native-client integration/166execution/254FFI unfiltered PASS and
 one exact060028d6wheel. Definition0fixture is invalid and retained unexecuted;
 valid definition1beforedecision2reproduces/fixes the distinct source issue.
-All12public slots remain unused: seal successor binding the new artifact and
-K09S clock before those accounts, without altering economic expectations.
+At that native lane's exit12public slots were unused; the completed public
+successor above subsequently consumed them, without changing economics.
 
-[Public preparation](FILL_ANCHORED_BRACKET_PUBLIC_PREPARATION_REPORT.md) now
-qualifies105cold witnesses/12recipes but all12accounts are still unused. Fix
-the verified [premature grid binding](FILL_ANCHORED_BRACKET_GRID_DIAGNOSIS.md)
-under a separate source/native admission before public runtime; no blanket
-grid1fallback, removed case or account rerun. Current hold is a concrete source
-issue, not an economic failure or evidence that unit/build qualification proves
-the entire public lifecycle.
+[Historical public preparation](FILL_ANCHORED_BRACKET_PUBLIC_PREPARATION_REPORT.md)
+qualified105cold witnesses/12recipes with no accounts, retaining its grid hold.
+The separate repair and public successor above resolve that named source/runtime
+dependency; original receipts remain unchanged, not a blanket lifecycle PASS.
 
-Current [actual-fill bracket source](FILL_ANCHORED_BRACKET_SOURCE_REPORT.md)
+The historical [actual-fill bracket source](FILL_ANCHORED_BRACKET_SOURCE_REPORT.md)
 closes the missing source composition of shared relative levels/quotas with
 the existing partial-parent lifecycle.724source/format/architecture PASS,
-35Rust witnesses authored NOT_RUN. Next: compile/qualify affected execution/FFI
-and one exact wheel, then finite actual parent/TP/commitment controls. This is
-not yet current native, venue-attached or financial-action closure. Reuse old
+35Rust witnesses then authored NOT_RUN; the later named native/public results
+above supersede that then-pending execution, not venue/financial-action closure. Reuse old
 accounts only under their exact unchanged dependencies, not as new-policy runs.
 
-The [native successor](FILL_ANCHORED_BRACKET_NATIVE_REPORT.md) now passes793
+The historical [native successor](FILL_ANCHORED_BRACKET_NATIVE_REPORT.md) passed793
 engine/166execution/254FFIunits and one exact885cbbdfwheel metadata/cold proof;
-35new units are included, not additive. No Python account has run for this
-policy. Next required proof is finite actual public partial-parent/accounting,
-not another optimizer or a replay of completed research. Historical FAILs stay.
+35new units included, not additive. Its own lane executed no Python account;
+later060028d6public/temporal controls supply the named actual accounts. No new
+optimizer or replay of completed research is justified. Historical FAILs stay.
 
 First reconcile exact existing witnesses and reproduce any remaining source
 defect with small literal controls. Complete necessary in-scope production fixes

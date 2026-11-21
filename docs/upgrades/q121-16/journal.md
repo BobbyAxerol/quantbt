@@ -1,5 +1,23 @@
 # Q121-16 Journal
 
+## 2026-11-21 - Temporal Actual-Fill Accounts And Cancel Lineage
+
+Baseline440936e;[report](FILL_BRACKET_LIFECYCLE_REPORT.md). Sevenonce-only
+publicaccounts/26fills/060028d6/fullcoldPASS,0accountretry/production/build/
+optimizer/JIT/network. ClientlastTP2fillversusnative marketStop1at135different
+lineage/sameNAV19980;lateparentquota subtractsactualpriorTP. Terminalcancel5/7
+withlatefill6activates730/7at7onlyterminalpolicy,strictfullnotactivated. Relative
+G01/G03boundaryreject/cancelpending/reservechecksPASS,165NAVsamples/fullnative-
+publicbufferbits;24actor/accountfrontier+command/reportprefixesthrough19PASS.
+24source/architecturePASS,initial17PASS/1FAILtuple-listwireassertionretained;
+onlystructurednormalization+negativemutationtestchanged. Pre-outcome source
+reviewcorrectedSTPcross/native-delayfixtureassumptions,preserveddesignimages,
+notcorebugs. Max169arrays/52584Bheader/37334Barrayarchive/89918Bpacket/83932BJSON;
+prospectiveT05--07financial1MiBallowanceunusedabove256KiB,defaultunchanged.
+Initialcoldcommands64.417412swithallFAILcosts;publication/custody/metadataadded.
+Finalhost/twohash/exactcleanuprequired. Relativeexpiry/P2/asyncactions/P0matrix/
+R04R05/16.7/16.8remainOPEN,noCIrelease/defaultpromotion.
+
 ## 2026-11-21 - Twelve Actual Public Partial-Parent Accounts
 
 Baseline5fe70c4;[report](FILL_ANCHORED_BRACKET_PUBLIC_SUCCESSOR_REPORT.md).

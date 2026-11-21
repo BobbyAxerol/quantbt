@@ -53,6 +53,12 @@ entry, partial TP/stop, exact grid and short-side witnesses. They use synthetic
 opportunities and explicit modeled rules, not venue-attached lifecycle or
 observed queue calibration. Partial entry under strict-full can remain without
 activated protection; this policy choice is reported, not silently repaired.
+The [temporal lifecycle controls](../upgrades/q121-16/FILL_BRACKET_LIFECYCLE_REPORT.md)
+also check late entry after partial TP, terminal cancel knowledge, rejection
+deficits and cancel-pending budgets. Native-local cancel and client transport
+may select different children at identical prices/quantities; matching NAV is
+not proof of matching lifecycle. Neither profile adds continuously reserved
+stop protection or venue-attached semantics.
 
 ## Activation And Late Fills
 
