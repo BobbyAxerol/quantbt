@@ -51997,6 +51997,38 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Current R1/default scalar-process bridge result /2026-11-21UTC:**
+[Report](../docs/upgrades/q121-16/REACTIVE_CURRENT_BOUNDARY_REPORT.md)/
+[index](../docs/upgrades/q121-16/reactive_current_boundary_result.json).32attempts/
+31financialdispatches:20R1audit-scalar/11defaultprocess,predispatchnofinance.
+27knownstarts/2831committedsteps/607commands-fills,threeoffUNMEASURED/one
+killedterminalUNKNOWN. Originalfixtures/oracles/current5860wheel/fulloutput/
+error-cancel-recovery/reset/staletoken/escapedrelease/actualIPC/samechild/
+newPIDepochs/parentcaptureisolationPASS;R1Core-marketrefsall2.26pure/architecture/
+stage/startup/fullcoldPASS;fivepublicationnodes/host/twohash/exactcleanup/local
+commit required. No production/default/build/JIT/optimizer/fit/network/retry or
+renewed144soak. FivegenuineDOCSpreimages/all prior FAILs/unknowns retained.
+FirstpublicationFAIL/sourcepreimages/cost kept;real detachedbinding cold
+successor preserves validation and never reruns finance.
+NamedcurrentRC05dependencybridgesclose in scope,notwholeR07/R04/R05/P0--P3/
+16.7/16.8 orCIreleasePASS.
+
+**Current R1/default scalar-process bridge admission /2026-11-21UTC:**
+[Scope](../docs/upgrades/q121-16/REACTIVE_CURRENT_BOUNDARY_ADMISSION.md),baselinee0d57bd.
+Originalimmutable128bar numeric/process fixtures/oracles and actual consume/IPC
+custody,existingexact5860wheel. TwoR1retentions10calls each plusdefaultprocess
+12attempts/11dispatches,total32attempts/31financialdispatches:off-on/churn,
+error/cancel-immediaterecovery/reset/staletoken,childdiscard/predispatch,
+samechildreuse/newPIDepochs/escapedrelease. Defaultmetric_executorNone,notlater
+metricwitness substitute;parentcapture tests forkisolation. Killedterminalwork
+UNKNOWN/scoredunitsunavailable preserved. Source/negative/architecture/stage/
+zeroaccountstartup first;alloutputs beforeassertions/no accountretry orold144soak.
+2400commandseconds incl120metadata/360custody,21Nov14:00UTCstop,oneworker+one
+child/numericpools1,source512MiB/native2GiB,scratch512MiB/retained96MiBplus16pub,
+5GiBreservepluswholepeak. GenuinefiveDOCSpreimages/all source/helperpins,
+host/twohash/exactcleanup/localcommit required. No SDK/Rust/default/build/JIT/
+optimizer/fit/network/CIrelease;R04/R05/P0--P3/16.7/16.8remainOPEN.
+
 **Current static owner/rejection bridge result /2026-11-21UTC:**
 [Report](../docs/upgrades/q121-16/STATIC_CURRENT_BOUNDARY_REPORT.md)/
 [index](../docs/upgrades/q121-16/static_current_boundary_result.json).16once-only

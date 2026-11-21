@@ -21,6 +21,19 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**2026-11-21 current R1/default scalar-process dependency bridge:**
+[Report](REACTIVE_CURRENT_BOUNDARY_REPORT.md)/[index](reactive_current_boundary_result.json).
+Originalfixtures/exact5860wheel;32attempts/31financialdispatches,notnew144soak.
+R1audit/scalar ten each/defaultprocess eleven pluspredispatch cancel.27known
+capturedstarts/2831committedsteps/607commands-fills;threeoffUNMEASURED/one
+killedterminalUNKNOWN. Error/cancel/immediaterecovery/staletoken/reset/escaped
+release anddefaultpoolactualIPC/samechild/newPIDepochs/inheritedcaptureisolation
+PASS.26pure/architecture/stage/startup/fullcoldPASS;fivepublicationnodes and
+host/twohash/exactcleanup required. No source/default/build/optimizer/retry.
+One initial publication-import FAIL retained;real detached binding cold
+successor does not rerun finance or weaken validation.
+NamedcurrentRC05bridgescomplete in scope,notwholeR07/R04/R05/P0--P3/16.7/16.8.
+
 **2026-11-21 current static owner/rejection bridge:**
 [Report](STATIC_CURRENT_BOUNDARY_REPORT.md)/[index](static_current_boundary_result.json).
 Sixteen once-only financial invocations on existing5860ebed:14wrapper/twoexplicit

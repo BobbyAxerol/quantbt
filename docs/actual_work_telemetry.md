@@ -4,6 +4,14 @@ The source API is opt-in. It does not change the strategy, executor, sampler,
 selection policy, fills or metrics. Current installed-artifact/public-factory
 qualification is separate; do not infer it from a detached ledger's schema.
 
+The [current R1/default-process bridge](upgrades/q121-16/REACTIVE_CURRENT_BOUNDARY_REPORT.md)
+retains27known captured starts/2,831committed steps/607commands-fills across
+three owners. Three off calls are unmeasured and one actively killed child's
+terminal work is UNKNOWN; a predispatch cancellation has no financial dispatch.
+Committed steps/reducer observations are not silently promoted to whole-WFO
+scored bars. Current default process capture isolation is distinct from the
+separate metric-executor process capability and from historical resource soaks.
+
 The [current static dependency controls](upgrades/q121-16/STATIC_CURRENT_BOUNDARY_REPORT.md)
 qualify existing wrapper/request recovery, resets and audit caps on the current
 wheel. Twelve captured calls report twelve starts/689commands/sevenfills and

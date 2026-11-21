@@ -1,5 +1,23 @@
 # Q121-16 Journal
 
+## 2026-11-21 - Current R1 And Default Scalar-Process Boundaries
+
+Baselinee0d57bd;[report](REACTIVE_CURRENT_BOUNDARY_REPORT.md)/
+[index](reactive_current_boundary_result.json). Original128barfixtures/oracles/
+consume/IPC delegates onexisting5860wheel;32attempts/31financialdispatches,
+R1audit/scalarten each/defaultprocesseleven pluspredispatch.27knownstarts/
+2831committedsteps/607commands-fills;threeoffUNMEASURED/one killedterminalUNKNOWN.
+Full deterministicfinancial/retention/error/cancel/recovery/reset/staletoken/
+escapedrelease PASS. R1Core/marketrefsall2;actualdefaultmetric_executorNone,
+samechild/session/newPIDepochs/parentcaptureforkisolation andboundedfullIPC PASS.
+26pure/architecture/stage/startup/fullcoldPASS;fivepublicationnodes/host/twohash/
+exactcleanup required. OnepublicationFAIL retains eagerfacadebinding import;
+exact real detached binding coldsuccessor/negativevalidation,notfinanceretry.
+No financialretry/SDK/Rust/
+default/build/JIT/optimizer/fit/network change orrenewed144soak. Fivegenuine
+DOCSpreimages/all current/historical evidence kept. NamedRC05dependencybridges
+close in scope;R04/R05/P0--P3/16.7/16.8remainOPEN,noCIrelease.
+
 ## 2026-11-21 - Current Static Owner And Supported Rejection
 
 Baseline7ca596f;[report](STATIC_CURRENT_BOUNDARY_REPORT.md)/
