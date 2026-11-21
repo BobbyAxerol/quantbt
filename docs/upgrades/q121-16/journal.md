@@ -1,5 +1,19 @@
 # Q121-16 Journal
 
+## 2026-11-21 - Current Joint Risk And Actual JSONL
+
+Baseline2d95f2c;[report](EVENT_JOINT_RISK_EXPORT_REPORT.md)/
+[route matrix](EVENT_JOINT_RISK_EXPORT_SUPPORTED_MATRIX.md).9once-only accounts,
+8publicsuccesses/1expectedwritererror,18entryfills. Matched10/-10remain1000;
+real19/-19reachMM23.880597OHLC/14.070352OLHCthenzero-equityliquidation.
+Python/Rustpaths/directnativeIDs-journal-fills-dispositions-clockjoinsPASS,
+24actualJSONLtables;failedexportfullnative/stoppedowner/partialartifactkept.
+29currentpure/coldnegative/architecturePASS. Imported-codec/pre-export-null/
+sandbox-wrapperFAILskept;Q01coldrecovered,0accountrerun/production/build/JIT/
+optimizer/network. PositiveParquet/non-nulllineage/P2/asyncactions/performance/
+16.7/16.8remainOPEN.111.342105sguardedbeforepublicationplusmetadata/custody,
+twohosthashpasses/exactcleanuprequired. NoCIrelease/defaultpromotion.
+
 ## 2026-11-21 - Relative Stop Expiry And Retention
 
 Baseline4a035ab;[report](FILL_BRACKET_EXPIRY_REPORT.md). Threeonce-onlyaccounts/

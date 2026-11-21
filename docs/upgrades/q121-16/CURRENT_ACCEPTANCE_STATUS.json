@@ -4,6 +4,26 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "event_joint_risk_export": {
+      "as_of": "2026-11-21",
+      "report": "docs/upgrades/q121-16/EVENT_JOINT_RISK_EXPORT_REPORT.md",
+      "index": "docs/upgrades/q121-16/event_joint_risk_export_result.json",
+      "status": "PASS_NINE_JOINT_RISK_JSONL_ACCOUNTS_REQUIRES_FINAL_CUSTODY",
+      "physical_accounts": 9,
+      "successful_public_returns": 8,
+      "expected_post_commit_export_errors": 1,
+      "actual_entry_fills": 18,
+      "account_retries": 0,
+      "distinct_source_cold_nodes": 29,
+      "actual_jsonl_tables": 24,
+      "direct_native_public_accounts": 4,
+      "direct_native_stopped_owner_accounts": 1,
+      "paired_backend_financial_paths": true,
+      "parquet_positive_roundtrip": false,
+      "non_null_export_enrichment_qualified": false,
+      "production_changes": false,
+      "whole_phase_complete": false
+    },
     "fill_bracket_relative_expiry_retention": {
       "as_of": "2026-11-21",
       "report": "docs/upgrades/q121-16/FILL_BRACKET_EXPIRY_REPORT.md",

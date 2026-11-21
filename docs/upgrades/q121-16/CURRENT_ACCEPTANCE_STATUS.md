@@ -8,6 +8,16 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+[Joint risk/JSONL](EVENT_JOINT_RISK_EXPORT_REPORT.md):nineonce-only accounts,
+8originalpublicsuccesses/1expectedpost-commitexporterror,18actualentryfills.
+Python/RustOHLC/OLHCmatchedhedgesremain1000;realbreachesreachMM23.880597/
+14.070352thenliquidateunderexistingconvention.24actualJSONLtables/native-ID/
+journal/fill/clock/pathjoinsPASS,includingcoldstoppedowner(notpublicsuccess).
+29source/cold/negative/architecturePASS;threeFAILsretained,noaccountrerun/
+production/build/optimizer. [Supported matrix](EVENT_JOINT_RISK_EXPORT_SUPPORTED_MATRIX.md)
+reconcilesoldwitnessscopes;positiveParquet/non-nullexportlineage/P2/asyncactions/
+performance/16.7/16.8remainOPEN. Hosttwohash/exactcleanuprequired,indexed.
+
 [Relative stop expiry/retention](FILL_BRACKET_EXPIRY_REPORT.md):threeonce-only
 accounts/228NAVsnapshots/162frontiers on060028d6/fullcoldPASS; all requested
 history bits and every frontier field match audit/score/compact. Stop expires5

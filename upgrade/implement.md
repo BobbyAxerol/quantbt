@@ -50116,6 +50116,33 @@ Original cold-join and successor receipt-name failures retained;identity-based
 cold recovery reuses all packets/no account rerun,all costs remain in grant.
 
 <a id="q121-16-7-execution-p0-p3"></a>
+**Current joint-risk/export result /2026-11-21UTC:**
+[Report](../docs/upgrades/q121-16/EVENT_JOINT_RISK_EXPORT_REPORT.md)/
+[supportedmatrix](../docs/upgrades/q121-16/EVENT_JOINT_RISK_EXPORT_SUPPORTED_MATRIX.md).
+9once-onlyaccounts/8publicreturns/1expectedpost-commitwritererror/18entryfills;
+matched10/-10equity1000,real19/-19MM23.880597OHLC/14.070352OLHCthenliquidation.
+Python/Rustpaths/directnativejournal-ID-fill-clock-dispositionjoinsand24actual
+JSONLtablesPASS;errorfullnative/stoppedownercoldPASS,notpublicsuccess.29source/
+coldnegative/architecturePASS,3FAILsretained,Q01coldrecovery/0accountrerun/
+production/build/JIT/optimizer/network. Route matrixreconcilesoldwitnesses,
+doesnotcertifypositiveParquet/non-nullmetadataexportorfullP0--P3/16.7/16.8.
+111.342105sguardedpluspublication/metadata/custody;twohosthashpasses/exactcleanup
+indexed. P2/asyncactions/performance/finalartifactsstayrequired,noCIrelease.
+
+**Joint-risk/export admission /2026-11-21UTC:**
+[Admission](../docs/upgrades/q121-16/EVENT_JOINT_RISK_EXPORT_ADMISSION.md),baseline2d95f2c.
+Eightnewonce-onlyPython/RustxOHLC/OLHCxmatched/true-breachaccountsplusoneexpected
+post-commitJSONLfailure. Sharedcapital1000/leverage10/MM0.005,zeroallcosts;
+matched10/-10cannotcombineincompatibleextrema,true19/-19mustliquidateatthe
+actualfirst-segmentMMcrossing. Fullnative/public/errorcustodybeforeassertions,
+all8actualJSONLroundtrips;missingparquetenginepreflightonly,positiveparquet
+remains16.8requirement. Source/architecture/freshexact060028d6stage/zeroaccount
+gatesbefore9slots,0production/build/JIT/optimizer/network/retry.19UTCstop,
+2400allcostseconds/1800controllerincl120metadata360custody,180other120account,
+1worker/thread,RSS512MiBsource2GiBnative,scratch128MiB/retained96MiB+16pub,
+disk5GiBplus240MiBwholepeak. Genuinepreimages/twohosthashpasses/exactcleanup/
+localcommit;P2/asyncactions/performance/16.7/16.8stayrequired,noCIrelease.
+
 **Relative expiry/retention result /2026-11-21UTC:**
 [Report](../docs/upgrades/q121-16/FILL_BRACKET_EXPIRY_REPORT.md). Threeonce-only
 G02relativeaccounts/audit-score-compact/fullcoldPASS,228NAVsamples/162frontiers;
