@@ -51997,6 +51997,40 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Independent expected-task population result /2026-11-21UTC:**
+[Report](../docs/upgrades/q121-16/EXPECTED_WORK_POPULATION_REPORT.md)/
+[index](../docs/upgrades/q121-16/expected_work_population_result.json).
+New shared cold consumer compares declared workflow identities with original
+source plans; no observed-success-derived expectations. Freeze precedes actual
+task-packet decode; original registration/current declaration/source hashes
+bind the three original public Mode4scalar/Mode1process/Mode5batch fixtures.
+41 expected tasks /35 original physical units /six cache readers /18 reports /
+1,023 native scalar visits reconcile. Three native participant FAILED remain
+distinct from completed logical scopes; census does not promote whole study.
+75 current focused/harness +414 disjoint regression nodes/architecture PASS;
+closed reader/controller proofs reused, not reopened or financially rerun.
+First optional-planner/native-request cold FAIL and prelaunch owner-busy refusal
+retained. Original invocation/candidate-slot request joins and expectation
+registration/source drift negatives qualify. Five genuine document preimages;
+final host/two protected hashes/exact scratch cleanup/local commit mandatory.
+Zero native/JIT/account/optimizer/fit/build/network/CIrelease. Remaining whole
+R04/R05/P0--P3/16.7/16.8 mandatory; no lost historical public/RNG proof invented.
+
+**Independent expected-task population admission /2026-11-21UTC:**
+[Source/cold scope](../docs/upgrades/q121-16/EXPECTED_WORK_POPULATION_ADMISSION.md),
+baseline0591749,REGISTERED_NOT_RUN. Shared typed expectations compare the existing
+source plan against independent workflow/pre-account identities,including roles,
+declared labels,physical/alias/cache dispositions and original reuse origins.
+Missing/extra/failed/unstarted/partial work stays visible;no census-only promotion
+of counters,accounting,clock or whole-study authority. Reuse closed financial
+reader/controller receipts rather than stale pending headers;qualify three saved
+public reactive routes without account/optimizer replay. Prospective1,200command
+seconds incl120metadata/360custody,03:30UTCNov21hardstop,oneworker/thread,RSS512MiB,
+scratch64MiB/retained64MiBplus16publication,5GiBreservepluswholepeak. Five exact
+pre-edit documents captured;all exercised sources pinned,pure/regression/
+architecture/cold/host-twohash-exactcleanup/localcommit required. R04/R05/P0--P3/
+16.7/16.8 remainOPEN;zero native/JIT/account/build/fit/network/CIrelease.
+
 **Compiled portfolio/signal composition result /2026-11-21UTC:**
 [Report](../docs/upgrades/q121-16/COMPILED_PORTFOLIO_COMPOSITION_REPORT.md)/
 [index](../docs/upgrades/q121-16/compiled_portfolio_composition_result.json).

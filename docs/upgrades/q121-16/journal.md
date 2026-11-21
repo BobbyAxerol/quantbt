@@ -1,5 +1,29 @@
 # Q121-16 Journal
 
+## 2026-11-21 - Independent Expected Work And Saved-Packet Joins
+
+[Report](EXPECTED_WORK_POPULATION_REPORT.md)/
+[index](expected_work_population_result.json). The preceding compiled-resource
+goal turn was PROGRESS (`0591749`); the intervening read-only status response
+was not completion. Revalidated current evidence and continued the actual R04
+gap rather than reopening already-closed reader/controller findings.
+Added shared cold caller-declared census with strict typed identity, original
+reuse and missing/extra/outcome reporting. Expectations frozen from original
+pre-account plans/runtime/workflow before observed task packet decode; exact
+original command registration and current source applicability required.
+75 focused/harness and 414 disjoint regression nodes / architecture PASS.
+Three old public fixtures join 41 tasks / 35 physical units / six cache reads /
+18 reports / 1,023 scalar visits; three native participant failures remain.
+Optional planner request was initially mistaken for native fingerprint: FAIL
+retained, fixed by original invocation/candidate-slot request join, no account
+rerun. Prelaunch owner-busy refusal retained; sequential architecture PASS.
+Independent reviewers closed physical reuse contradiction and freeze-registration
+gap before final publication. Original 65-test/1,039-scope reader and eight-account
+controller proofs reused with exact source/AST applicability, not newly executed.
+Zero native/JIT/account/optimizer/fit/build/network/CI/release. Five genuine
+document preimages; final host/two-hash/exact scratch cleanup/local commit
+mandatory. Whole R04/performance/P0--P3/16.7/16.8 remain open.
+
 ## 2026-11-21 - Compiled Portfolio And Signal Owner Resources
 
 [Report](COMPILED_PORTFOLIO_COMPOSITION_REPORT.md)/

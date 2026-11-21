@@ -1,6 +1,6 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
-20 November 2026, UTC. **PARTIAL_ACCEPTANCE / 16.5_SCOPED_COMPLETE / 16.6_SCOPED_COMPLETE / 16.7_AND_16.8_OPEN**.
+21 November 2026, UTC. **PARTIAL_ACCEPTANCE / 16.5_SCOPED_COMPLETE / 16.6_SCOPED_COMPLETE / 16.7_AND_16.8_OPEN**.
 This is the current-status reconciliation under existing Q121-16.5--16.8 and
 N01--N05, not a new phase, execution grant or replacement receipt. The unified
 [plan](../../../upgrade/implement.md#q121-night-package) remains authoritative.
@@ -20,6 +20,23 @@ soak/resources, then16.8final-source/artifact/installed/coverage/docs/handoff.
 No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
+
+**2026-11-21 independent expected population:**
+[Report](EXPECTED_WORK_POPULATION_REPORT.md)/
+[index](expected_work_population_result.json). New shared cold consumer compares
+independent workflow expectations with the original source plan, preserving
+missing/extra/failed/unstarted/partial work and strict reuse/request identities.
+Source declarations were frozen before this lane decoded observed task packets;
+original/current registration and unchanged workflow hashes bind that freeze.
+Three original public fixtures reconcile 41 expected tasks, 35 physical units,
+six cache readers, 18 reports and 1,023 native scalar visits. Three native batch
+participant failures remain distinct from COMPLETE logical scopes. 75 current
+focused/harness plus 414 disjoint regression nodes and architecture PASS.
+Closed reader/controller proofs reused, not reopened or financially rerun.
+First cold-join FAIL and prelaunch owner-busy refusal retained. Zero new native/
+JIT/account/optimizer/fit/build/network. Final host/two-hash/exact cleanup required
+by index. Bounded census is not whole R04, financial success, arbitrary WFO,
+performance or release qualification; remaining R04/R05/P0--P3/16.7/16.8 OPEN.
 
 **2026-11-21 compiled portfolio/signal resources:**
 [Report](COMPILED_PORTFOLIO_COMPOSITION_REPORT.md)/

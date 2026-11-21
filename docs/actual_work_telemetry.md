@@ -4,6 +4,45 @@ The source API is opt-in. It does not change the strategy, executor, sampler,
 selection policy, fills or metrics. Current installed-artifact/public-factory
 qualification is separate; do not infer it from a detached ledger's schema.
 
+## Independent Expected Tasks
+
+The cold [expected-population consumer](upgrades/q121-16/EXPECTED_WORK_POPULATION_REPORT.md)
+compares a caller-declared workflow with the existing source plan. Declare its
+tasks before reading observed outcomes; do not build it from captured successes:
+
+```python
+from quantbt.optimization.work_population import (
+    ExpectedWorkTaskV1, WorkPopulationManifestV1, reconcile_work_population,
+)
+
+expected = WorkPopulationManifestV1(
+    run_id=research_run_id,
+    producer_revision=python_source_manifest_sha256,
+    registration_sha256=workflow_registration_sha256,
+    tasks=(ExpectedWorkTaskV1(
+        key="fold-0/is", role="candidate_is",
+        labels=(("fold_id", 0), ("stage", "IS")),
+    ),),
+)
+# After the declared caller finishes, read its original capture; never replay it.
+census = reconcile_work_population(expected, capture.source_plan_snapshot()).metadata()
+```
+
+Supply the complete independently declared task roster, not just the example
+row. Matching uses one fixed label projection per role/disposition; omitted
+actual label fields do not match an explicitly declared null. Reused tasks name
+an earlier physical expectation through `source_key`; a cache read is not a new
+execution. Supplied request/execution identities must agree with the origin.
+Missing/extra/failed/canceled/unstarted/partial work remains in the result.
+
+`population_complete` describes the declared logical census only, not successful
+finance. `all_physical_tasks_terminal` also allows FAILED/CANCELLED. Neither
+authenticates the caller's registration or producer, establishes counters or
+proves independent OOS. Join original route-ledger/scoring/report evidence and
+its exact source/artifact qualification separately. Three saved Mode 4 scalar,
+Mode 1 process and Mode 5 fixed-batch fixtures currently qualify this composition;
+arbitrary workflow and final installed-pair qualification remain separate.
+
 ## Financial Controller Raw Work
 
 The current [public controller qualification](upgrades/q121-16/FINANCIAL_CONTROLLER_PUBLIC_REPORT.md)
