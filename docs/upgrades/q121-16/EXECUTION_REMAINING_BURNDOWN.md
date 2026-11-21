@@ -34,6 +34,14 @@ dependency boundary; historical constructor counts remain unqualified.
 
 ## Order Of Work
 
+Current [actual-fill bracket source](FILL_ANCHORED_BRACKET_SOURCE_REPORT.md)
+closes the missing source composition of shared relative levels/quotas with
+the existing partial-parent lifecycle.724source/format/architecture PASS,
+35Rust witnesses authored NOT_RUN. Next: compile/qualify affected execution/FFI
+and one exact wheel, then finite actual parent/TP/commitment controls. This is
+not yet current native, venue-attached or financial-action closure. Reuse old
+accounts only under their exact unchanged dependencies, not as new-policy runs.
+
 First reconcile exact existing witnesses and reproduce any remaining source
 defect with small literal controls. Complete necessary in-scope production fixes
 before final artifact freeze; do not repeat entire soaks after unrelated changes.

@@ -109,6 +109,11 @@ impl AlgorithmStateV1 {
         let supplied_at = self.actor_at(report);
         let at = supplied_at.max(self.frontier.unwrap_or(supplied_at));
         self.advance(at)?;
+        if self.children[index].role == AlgorithmChildRoleV1::Entry
+            && let Some(basis) = &mut self.fill_bracket
+        {
+            basis.observe_entry_report(report)?;
+        }
         // Catch-up may include a historical now-known notice. Record its retry
         // identity, but never replace a newer publisher snapshot with that row.
         let key = (report.available_at, report.report_id);
@@ -127,6 +132,7 @@ impl AlgorithmStateV1 {
                 kind: report.kind,
             },
         );
+        self.reconcile_fill_bracket(at)?;
         self.reconcile_protection_activation(at)?;
         self.reconcile_protection_rearm(at)?;
         self.evaluate_known_protection(at)?;
@@ -243,9 +249,8 @@ impl AlgorithmStateV1 {
     }
 
     fn protection_fill(&mut self, role: AlgorithmChildRoleV1, at: i64) {
-        let oco = match self.spec.policy {
-            AlgorithmPolicyV1::Bracket { oco, .. } => oco,
-            _ => return,
+        let Some(oco) = self.bracket_oco() else {
+            return;
         };
         if oco != OcoCancelV1::Fill {
             return;

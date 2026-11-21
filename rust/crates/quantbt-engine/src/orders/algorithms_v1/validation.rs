@@ -35,7 +35,9 @@ pub(super) fn reference(policy: &AlgorithmPolicyV1) -> Option<BboReferenceV1> {
 pub(super) fn protective(policy: &AlgorithmPolicyV1) -> bool {
     matches!(
         policy,
-        AlgorithmPolicyV1::Bracket { .. } | AlgorithmPolicyV1::Trailing { .. }
+        AlgorithmPolicyV1::Bracket { .. }
+            | AlgorithmPolicyV1::FillBracket { .. }
+            | AlgorithmPolicyV1::Trailing { .. }
     )
 }
 
@@ -167,6 +169,21 @@ pub(super) fn validate(spec: &AlgorithmSpecV1) -> FinancialResult<()> {
             }
             if allocated > count(spec.template.demand) {
                 return Err(bad("algorithm split targets exceed original demand"));
+            }
+        }
+        AlgorithmPolicyV1::FillBracket { spec: plan } => {
+            super::fill_bracket::FillBracketStateV1::new(
+                plan.clone(),
+                spec.template.side,
+                count(spec.template.demand),
+            )?;
+            if let Some(expiry) = plan.stop_expires_at {
+                if expiry <= spec.submit_at
+                    || expiry > spec.deadline_at
+                    || matches!(spec.template.tif, OrderTimeInForceV1::Gtd { expires_at } if expiry > expires_at)
+                {
+                    return Err(bad("algorithm stop expiry outside submit/deadline"));
+                }
             }
         }
         AlgorithmPolicyV1::Trailing {

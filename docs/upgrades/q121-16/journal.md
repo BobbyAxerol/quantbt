@@ -1,5 +1,18 @@
 # Q121-16 Journal
 
+## 2026-11-21 - Actual-Fill Partial-Parent Bracket Source
+
+Baselinee8d061c;[report](FILL_ANCHORED_BRACKET_SOURCE_REPORT.md).
+724source nodes/format/architecture PASS;35Rust tests authored NOT_RUN.
+Compose shared exact levels/quantities into existing AlgorithmState/CarrySession;
+explicit first/full/terminal activation, freeze actual prefix anchor/prices,
+grow cumulative quota without reissuing filled/pending children. Strict ingress
+and capability order_contingent_bracket_v1; exact detached state in summary.
+No new account/ledger/venue claim/defaultchange. Genuine18source+7docpreimages,
+two disjoint writers closed before tests. 0native/account/build/optimizer/JIT;
+native/current legacy parity and actual partial-parent controls remain required.
+Final host/twohash/cleanup and local commit follow;16.7/16.8open,noCIrelease.
+
 ## 2026-11-21 - Actual Public MTP Actions And Mirrored Short Gap
 
 Baseline514ed95;[report](INTRABAR_ACTION_PUBLIC_REPORT.md)/

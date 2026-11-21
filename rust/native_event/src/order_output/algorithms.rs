@@ -3,6 +3,7 @@ use super::{ArraySchema, readonly, schema};
 use numpy::PyArray1;
 use pyo3::prelude::*;
 use quantbt_engine::orders::{algorithms_v1::*, execution_v1::*};
+mod contingent;
 
 #[derive(Clone)]
 #[pyclass(frozen, skip_from_py_object, module = "_quantbt_native")]
@@ -41,6 +42,7 @@ pub struct AlgorithmExecutionCore {
     child_values: Vec<i64>,
     #[pyo3(get)]
     pub child_roles: Option<Vec<String>>,
+    fill_brackets: Vec<(u64, FillBracketOutputV1)>,
 }
 
 impl AlgorithmExecutionCore {
@@ -69,6 +71,7 @@ impl AlgorithmExecutionCore {
             child_ids: Vec::new(),
             child_values: Vec::new(),
             child_roles: audit.then(Vec::new),
+            fill_brackets: Vec::new(),
         };
         for row in rows {
             let k = &row.known;
@@ -86,8 +89,12 @@ impl AlgorithmExecutionCore {
                 AlgorithmPolicyV1::Slicing { twap: true, .. } => "twap",
                 AlgorithmPolicyV1::Slicing { twap: false, .. } => "visible_slicing",
                 AlgorithmPolicyV1::Bracket { .. } => "bracket",
+                AlgorithmPolicyV1::FillBracket { .. } => "bracket_actual_fill_v1",
                 AlgorithmPolicyV1::Trailing { .. } => "trailing",
             });
+            if let Some(state) = &k.fill_bracket {
+                result.fill_brackets.push((k.spec.policy_id, state.clone()));
+            }
             result.locus.push(match k.spec.locus {
                 AlgorithmLocusV1::Client => "client",
                 AlgorithmLocusV1::Native => "native_modeled",
@@ -241,6 +248,15 @@ impl AlgorithmExecutionCore {
 
 #[pymethods]
 impl AlgorithmExecutionCore {
+    fn contingent_bracket_states<'py>(
+        &self,
+        py: Python<'py>,
+    ) -> PyResult<Option<Bound<'py, pyo3::types::PyDict>>> {
+        if self.fill_brackets.is_empty() {
+            return Ok(None);
+        }
+        contingent::states(py, &self.fill_brackets).map(Some)
+    }
     #[getter]
     fn array_schema(&self) -> Vec<ArraySchema> {
         vec![

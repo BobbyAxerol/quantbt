@@ -8,6 +8,16 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+[Actual-fill bracket source](FILL_ANCHORED_BRACKET_SOURCE_REPORT.md):724distinct
+Python source nodes/touched Rust format/architecture PASS;35new Rust witnesses
+authored NOT_RUN. The existing algorithm now has an opt-in relative actual-fill
+policy with explicit activation, frozen first/VWAP anchor and cumulative actual
+quota, direct/envelope capability guards and exact detached report sidecar.
+No native artifact/account/installed/performance qualification is granted by
+this source increment; affected legacy protection also needs native parity.
+Final two-pass custody/cleanup required. Defaults and historical evidence stay;
+P0--P3,16.7/16.8remain OPEN,no CI/release.
+
 [Q121-16.6scoped acceptance](PHASE_16_6_ACCEPTANCE_REPORT.md) now joins all five
 plan requirement rows to actual evidence. Eleven controls, coordinator/four
 pilots/five730Daccounts, economics, all12preset render identities, original-route

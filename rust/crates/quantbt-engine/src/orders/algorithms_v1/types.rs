@@ -1,3 +1,4 @@
+use super::fill_bracket::{FillBracketOutputV1, FillBracketSpecV1};
 use crate::orders::{budget_v1::OrderQuoteBudgetModeV1, execution_v1::*};
 
 pub const MAXIMUM_ALGORITHM_ACTIONS_V1: usize = 4_096;
@@ -105,6 +106,9 @@ pub enum AlgorithmPolicyV1 {
         /// Absolute UTC ns, unchanged across retries; None retains parent GTD.
         stop_expires_at: Option<i64>,
         take_profits: Vec<ProfitTargetV1>,
+    },
+    FillBracket {
+        spec: FillBracketSpecV1,
     },
     Trailing {
         source: TriggerSourceV1,
@@ -298,6 +302,7 @@ pub struct AlgorithmOutputV1 {
     pub profit_triggered: Vec<bool>,
     pub trailing_extreme_ticks: Option<i64>,
     pub trailing_stop_ticks: Option<i64>,
+    pub fill_bracket: Option<FillBracketOutputV1>,
     pub status: AlgorithmStatusV1,
     pub reason: Option<&'static str>,
     pub actions: usize,

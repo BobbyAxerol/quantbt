@@ -10,7 +10,9 @@ use crate::{
 fn protective(spec: &AlgorithmSpecV1) -> bool {
     matches!(
         spec.policy,
-        AlgorithmPolicyV1::Bracket { .. } | AlgorithmPolicyV1::Trailing { .. }
+        AlgorithmPolicyV1::Bracket { .. }
+            | AlgorithmPolicyV1::FillBracket { .. }
+            | AlgorithmPolicyV1::Trailing { .. }
     )
 }
 
@@ -48,8 +50,13 @@ impl CarrySessionV1 {
             .as_ref()
             .ok_or(FinancialErrorV1::InvalidInput("orders not configured"))?;
         for spec in specs.iter().filter(|spec| protective(spec)) {
-            if let AlgorithmPolicyV1::Bracket { take_profits, .. } = &spec.policy {
-                if take_profits.len() + 2 > order.profile.maximum_commands_per_callback {
+            let targets = match &spec.policy {
+                AlgorithmPolicyV1::Bracket { take_profits, .. } => Some(take_profits.len()),
+                AlgorithmPolicyV1::FillBracket { spec } => Some(spec.take_profits.len()),
+                _ => None,
+            };
+            if let Some(targets) = targets {
+                if targets + 2 > order.profile.maximum_commands_per_callback {
                     return Err(FinancialErrorV1::InvalidInput(
                         "split protection exceeds command batch capacity",
                     ));

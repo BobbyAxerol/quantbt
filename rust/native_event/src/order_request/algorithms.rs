@@ -2,6 +2,7 @@
 use super::{commands, parse::*};
 use pyo3::prelude::*;
 use quantbt_engine::orders::{algorithms_v1::*, execution_v1::*};
+mod contingent;
 
 pub(super) fn source(row: &Bound<'_, PyAny>, name: &str) -> PyResult<TriggerSourceV1> {
     match text(row, name)?.as_str() {
@@ -85,6 +86,9 @@ fn policy(row: &Bound<'_, PyAny>) -> PyResult<AlgorithmPolicyV1> {
                     })
                 })
                 .collect::<PyResult<Vec<_>>>()?,
+        },
+        "bracket_actual_fill_v1" => AlgorithmPolicyV1::FillBracket {
+            spec: contingent::policy(row)?,
         },
         "trailing" => {
             let distance = row.getattr("distance")?;
@@ -199,7 +203,9 @@ pub(super) fn financial_combinations(
     for spec in specs {
         if !matches!(
             spec.policy,
-            AlgorithmPolicyV1::Bracket { .. } | AlgorithmPolicyV1::Trailing { .. }
+            AlgorithmPolicyV1::Bracket { .. }
+                | AlgorithmPolicyV1::FillBracket { .. }
+                | AlgorithmPolicyV1::Trailing { .. }
         ) {
             continue;
         }
@@ -212,8 +218,17 @@ pub(super) fn financial_combinations(
                         profile,
                         ..
                     } => {
-                        if matches!(&spec.policy, AlgorithmPolicyV1::Bracket { take_profits, .. }
-                            if take_profits.len()+2 > profile.maximum_commands_per_callback)
+                        let targets = match &spec.policy {
+                            AlgorithmPolicyV1::Bracket { take_profits, .. } => {
+                                Some(take_profits.len())
+                            }
+                            AlgorithmPolicyV1::FillBracket { spec } => {
+                                Some(spec.take_profits.len())
+                            }
+                            _ => None,
+                        };
+                        if targets
+                            .is_some_and(|count| count + 2 > profile.maximum_commands_per_callback)
                         {
                             return Err(error("split protection exceeds command batch capacity"));
                         }

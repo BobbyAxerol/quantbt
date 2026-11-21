@@ -23,6 +23,10 @@ impl AlgorithmStateV1 {
                             .all(|child| child.terminal)
                 }
             },
+            AlgorithmPolicyV1::FillBracket { .. } => self
+                .fill_bracket
+                .as_ref()
+                .is_some_and(|state| state.resolved().is_some()),
             _ => false,
         };
         if eligible && !self.protection.activated {
@@ -59,10 +63,8 @@ impl AlgorithmStateV1 {
     }
 
     pub(super) fn evaluate_known_protection(&mut self, at: i64) -> FinancialResult<()> {
-        let source = match self.spec.policy {
-            AlgorithmPolicyV1::Bracket { source, .. }
-            | AlgorithmPolicyV1::Trailing { source, .. } => source,
-            _ => return Ok(()),
+        let Some(source) = self.bracket_source() else {
+            return Ok(());
         };
         if let Some(observation) = self.observations[source.index()] {
             self.push_trace(
@@ -88,13 +90,10 @@ impl AlgorithmStateV1 {
         if self.stopped.is_some() || at >= self.spec.deadline_at {
             return Ok(());
         }
-        match self.spec.policy.clone() {
-            AlgorithmPolicyV1::Bracket {
-                source: selected,
-                stop_ticks,
-                take_profits,
-                ..
-            } if source == selected && self.protection.activated => {
+        if let Some(rules) = self.bracket_rules() {
+            if source == rules.source && self.protection.activated {
+                let stop_ticks = rules.stop_ticks;
+                let take_profits = rules.take_profits.to_vec();
                 if self.adverse_cross(price, stop_ticks) {
                     self.trigger_stop(stop_ticks, at);
                 } else if self.protection.winner != Some(ExitFamily::Stop) {
@@ -121,6 +120,9 @@ impl AlgorithmStateV1 {
                     }
                 }
             }
+            return Ok(());
+        }
+        match self.spec.policy.clone() {
             AlgorithmPolicyV1::Trailing {
                 source: selected,
                 activation_ticks,
@@ -261,13 +263,7 @@ impl AlgorithmStateV1 {
     }
 
     fn trigger_oco(&mut self, family: ExitFamily, at: i64) {
-        let trigger_cancel = matches!(
-            self.spec.policy,
-            AlgorithmPolicyV1::Bracket {
-                oco: OcoCancelV1::Trigger,
-                ..
-            }
-        );
+        let trigger_cancel = self.bracket_oco() == Some(OcoCancelV1::Trigger);
         if !trigger_cancel || self.protection.winner.is_some() {
             return;
         }
@@ -303,28 +299,28 @@ impl AlgorithmStateV1 {
             return Ok(());
         }
         if self.protection.stop_triggered && self.protection.winner != Some(ExitFamily::Profit) {
-            let limit = match self.spec.policy {
-                AlgorithmPolicyV1::Bracket {
-                    stop_limit_ticks, ..
-                } => stop_limit_ticks,
-                AlgorithmPolicyV1::Trailing {
-                    stop_limit_offset_ticks,
-                    ..
-                } => match stop_limit_offset_ticks {
-                    Some(offset) => Some(
-                        i64::try_from(
-                            i128::from(
-                                self.protection
-                                    .trailing_stop
-                                    .ok_or(Error::InvalidInput("algorithm trailing trigger"))?,
-                            ) - i128::from(self.spec.template.side) * i128::from(offset),
-                        )
-                        .map_err(|_| Error::Overflow)?,
-                    ),
-                    None => None,
-                },
-                _ => return Ok(()),
-            };
+            let limit =
+                if let Some(rules) = self.bracket_rules() {
+                    rules.stop_limit_ticks
+                } else {
+                    match self.spec.policy {
+                        AlgorithmPolicyV1::Trailing {
+                            stop_limit_offset_ticks,
+                            ..
+                        } => match stop_limit_offset_ticks {
+                            Some(offset) => Some(
+                                i64::try_from(
+                                    i128::from(self.protection.trailing_stop.ok_or(
+                                        Error::InvalidInput("algorithm trailing trigger"),
+                                    )?) - i128::from(self.spec.template.side) * i128::from(offset),
+                                )
+                                .map_err(|_| Error::Overflow)?,
+                            ),
+                            None => None,
+                        },
+                        _ => return Ok(()),
+                    }
+                };
             let style = match limit {
                 Some(value) => OrderStyleV1::Limit {
                     price_ticks: quantize(value, -self.spec.template.side, multiple)?,
@@ -340,10 +336,10 @@ impl AlgorithmStateV1 {
             )?;
             return Ok(());
         }
-        let targets = match &self.spec.policy {
-            AlgorithmPolicyV1::Bracket { take_profits, .. } => take_profits.clone(),
-            _ => return Ok(()),
+        let Some(rules) = self.bracket_rules() else {
+            return Ok(());
         };
+        let targets = rules.take_profits.to_vec();
         if self.protection.winner == Some(ExitFamily::Stop) {
             return Ok(());
         }

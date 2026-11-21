@@ -1,3 +1,4 @@
+use super::fill_bracket::FillBracketStateV1;
 use super::{types::*, validation::*};
 use crate::account::native_currency::{FinancialErrorV1 as Error, FinancialResult};
 use crate::orders::{execution_v1::*, liquidity_v1::LiquidityLevelViewV1};
@@ -108,6 +109,7 @@ pub struct AlgorithmStateV1 {
     pub(super) stopped: Option<&'static str>,
     pub(super) observations: [Option<Observation>; 3],
     pub(super) protection: Protection,
+    pub(super) fill_bracket: Option<FillBracketStateV1>,
     pub(super) projection: AlgorithmOutputV1,
 }
 
@@ -121,10 +123,19 @@ impl AlgorithmStateV1 {
         };
         let profit_count = match &spec.policy {
             AlgorithmPolicyV1::Bracket { take_profits, .. } => take_profits.len(),
+            AlgorithmPolicyV1::FillBracket { spec } => spec.take_profits.len(),
             _ => 0,
         };
         let rng = match spec.policy {
             AlgorithmPolicyV1::Slicing { random_seed, .. } => random_seed,
+            _ => None,
+        };
+        let fill_bracket = match &spec.policy {
+            AlgorithmPolicyV1::FillBracket { spec: plan } => Some(FillBracketStateV1::new(
+                plan.clone(),
+                spec.template.side,
+                target,
+            )?),
             _ => None,
         };
         let projection = AlgorithmOutputV1 {
@@ -151,6 +162,7 @@ impl AlgorithmStateV1 {
             profit_triggered: vec![false; profit_count],
             trailing_extreme_ticks: None,
             trailing_stop_ticks: None,
+            fill_bracket: fill_bracket.as_ref().map(FillBracketStateV1::output),
             status: AlgorithmStatusV1::Waiting,
             reason: None,
             actions: 0,
@@ -187,6 +199,7 @@ impl AlgorithmStateV1 {
                 winner: None,
                 revision: 0,
             },
+            fill_bracket,
             projection,
         })
     }
@@ -307,6 +320,7 @@ impl AlgorithmStateV1 {
         price_tick_multiple: i64,
     ) -> FinancialResult<AlgorithmDecisionV1> {
         let mut staged = self.clone();
+        staged.initialize_contingent_grid(price_tick_multiple)?;
         let decision = staged.decide_inner(at, levels, price_tick_multiple)?;
         staged.refresh_projection()?;
         *self = staged;
@@ -491,6 +505,7 @@ impl AlgorithmStateV1 {
             profit_triggered: self.protection.profit_triggered.clone(),
             trailing_extreme_ticks: self.protection.extreme,
             trailing_stop_ticks: self.protection.trailing_stop,
+            fill_bracket: self.fill_bracket.as_ref().map(FillBracketStateV1::output),
             status,
             reason,
             actions: self.actions,

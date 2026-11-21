@@ -50116,6 +50116,38 @@ Original cold-join and successor receipt-name failures retained;identity-based
 cold recovery reuses all packets/no account rerun,all costs remain in grant.
 
 <a id="q121-16-7-execution-p0-p3"></a>
+**Partial-parent source result /2026-11-21UTC:**
+[Report](../docs/upgrades/q121-16/FILL_ANCHORED_BRACKET_SOURCE_REPORT.md),
+724Python source/touchedRustformat/architecture PASS,35Rust witnesses authored
+NOT_RUN. Existing owner gains typed actual-fill relative policy/frozenprices/
+cumulativequotas/capabilityguard/exact detachedsidecar,notanotheraccount.
+No native/account/build/optimizer run; affected native/legacy parity remains
+required before new wheel/public partial-parent qualification. Final custody/
+cleanup/localcommit required;P0--P3/16.7/16.8notclosed,noCIrelease.
+
+**Partial-parent fill-anchored bracket source admission /2026-11-21UTC:**
+[Contract](../docs/upgrades/q121-16/FILL_ANCHORED_BRACKET_SOURCE_ADMISSION.md),baselinee8d061c.
+ContinueP1/P2/P3capability,notanotherphaseorwaiver. Existing absolute/fixed
+AlgorithmBracketunchanged;newopt-inbracket_actual_fill_v1onexistingtask/
+CarrySession/controller andsharedLevel/Quantity/numericresolvers. Explicit
+first/full/parentterminal activation,firstfill/activationVWAP actualdetailanchor;
+freezepricesatactivation,cumulativeactualquota grows withlatefills,existing
+working/submit/cancelpendingcommitmentsnotreused. Exacti128basis/canonicaldetail
+IDs/gridnormalizationandroundonce;nodemand/quote/accountshadowprice. Shares
+forpartialactivation,fixed/mixedonlystrict-full,existingfixedpolicykeepsits
+owncontract. Newcontentrequiredcaporder_contingent_bracket_v1failsoldwheel
+beforemutation;typedinputs/strictsharedcomponentwhitelist/boundedstateoutput/
+metadataandnegativetestsrequired. Noaccount/engine/PnLduplicate ordefaultchange.
+Genuine18existingsource+7docpreimagescapturedbeforewriters;twodisjointworkers,
+no guardedtestswhilewriterslive. Sourcepure/oldcontract/architecture/touched
+formatfirst,Rusttests authoredNOT_RUN;native/build/publicpartialcontrolsneed
+separateadmissionaftergates. Hardstop21Nov16:00UTC,2400commandsecondsincl120
+metadata/360custody,inherited1800measuredguard,180percommand,oneworker/thread/
+RSS512MiB,scratch64MiB/retained128MiBplus16publication,5GiBreserveplus208MiB
+wholepeak. Hosttwohash/exactcleanup/localcommitmandatory. No native/compile/
+build/account/JIT/optimizer/network/CIrelease. FullremainingP1/P2/actions/
+R04/R05/16.7/16.8stayrequired;sourceincrementisnotartifact/runtimeclosure.
+
 **Native campaign action actual-public admission /2026-11-21UTC:**
 [Contract](../docs/upgrades/q121-16/INTRABAR_ACTION_PUBLIC_ADMISSION.md),baseline514ed95.
 Exactlysixonce-onlypublicaccounts onqualified25853558wheel,no build/research/

@@ -2,6 +2,19 @@
 
 
 def algorithm_summary(output):
+    contingent = {}
+    if "bracket_actual_fill_v1" in output.policy_kind:
+        reader = getattr(output, "contingent_bracket_states", None)
+        if not callable(reader):
+            raise ValueError("actual-fill bracket output requires its native state reader")
+        state = reader()
+        if (type(state) is not dict or state.get("schema") != "quantbt.order.contingent_bracket_state.v1"
+                or type(state.get("tasks")) is not list):
+            raise ValueError("invalid actual-fill bracket state schema")
+        for row in state["tasks"]:
+            if type(row) is not dict or type(row.get("policy_id")) is not int or row["policy_id"] in contingent:
+                raise ValueError("duplicate or invalid actual-fill bracket policy identity")
+            contingent[row["policy_id"]] = row
     schema = {name: (width, columns) for name, _dtype, width, columns in output.array_schema}
 
     def rows(name):
@@ -23,6 +36,13 @@ def algorithm_summary(output):
             "reason": output.reasons[i],
             "actual_original_completion": counts["actual_filled_count"] / target if target > 0 else None,
             "trace_dropped": output.trace_dropped[i]})
+        if output.policy_kind[i] == "bracket_actual_fill_v1":
+            state = contingent.pop(identity["policy_id"], None)
+            if state is None:
+                raise ValueError("actual-fill bracket state missing for the original policy")
+            tasks[-1]["contingent_bracket"] = state
+    if contingent:
+        raise ValueError("foreign actual-fill bracket state has no matching policy")
     return {"schema_version": output.schema_version, "tasks": tasks,
         "detail_status": "OMITTED_BY_RETENTION" if not output.audit_available else
             "PARTIAL_TRACE" if any(output.trace_dropped) else "AVAILABLE",

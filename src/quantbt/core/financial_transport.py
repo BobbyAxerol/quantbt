@@ -14,12 +14,16 @@ from typing import Literal, Union, get_args, get_origin, get_type_hints
 
 from ..contracts._shared import ContractError
 from ..contracts.compatibility import BoundaryHandshakeV1
+from ..contracts.contingent import LevelSpecV1, QuantitySpecV1
+from ..contracts.numeric import RoundingMode
 from . import carry, financial_observations, liquidity_execution
 from . import order_algorithms, order_business, order_execution, order_risk_observations, package_execution, product_lifecycle, risk
 from .financial_replay import FinancialReplayRequest
 from .fx_invalidation import CAPABILITY as _FX_INVALIDATION_CAPABILITY, validate_fx_invalidation
 from .order_bar_controller import (CAPABILITY as _BAR_CAPABILITY, AUDIT_CAPABILITY as _BAR_AUDIT_CAPABILITY,
                                    required_capabilities as controller_capabilities)
+from .order_contingent import (CAPABILITY as _CONTINGENT_CAPABILITY,
+                               required_capabilities as contingent_capabilities)
 
 __all__ = ["FinancialExecutionRequestV1", "financial_component"]
 
@@ -36,6 +40,7 @@ _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     _FX_INVALIDATION_CAPABILITY,
     _BAR_CAPABILITY,
     _BAR_AUDIT_CAPABILITY,
+    _CONTINGENT_CAPABILITY,
 ))
 _HANDSHAKE_DEFAULT = BoundaryHandshakeV1()
 _HANDSHAKE_FIELDS = frozenset(item.name for item in fields(BoundaryHandshakeV1))
@@ -45,7 +50,7 @@ _ENVELOPE_FIELDS = frozenset(("schema_version", "handshake", "financial"))
 _COMPONENT_MODULES = (
     "financial_replay", "financial_observations", "carry", "product_lifecycle", "risk",
     "order_execution", "order_execution_rules", "order_recorded", "order_algorithms", "liquidity_execution",
-    "package_execution", "package_events", "order_risk_observations", "order_business",
+    "package_execution", "package_events", "order_risk_observations", "order_business", "order_contingent",
 )
 
 
@@ -85,6 +90,7 @@ def _required_capabilities(financial: FinancialReplayRequest) -> tuple[str, ...]
     if validate_fx_invalidation(financial):
         required.add(_FX_INVALIDATION_CAPABILITY)
     required.update(controller_capabilities(financial))
+    required.update(contingent_capabilities(financial))
     for name, record_type, capability in (
         ("carry_bundle", carry.CarryBundle, "financial_carry_v1"),
         ("product_bundle", product_lifecycle.ProductBundle, "financial_products_v1"),
@@ -179,10 +185,12 @@ def _component_contracts() -> dict:
         if isinstance(value, type) and is_dataclass(value)
         and value.__module__ == module.__name__ and value.__dataclass_params__.frozen
     }
+    # Only these shared records are financial leaves; do not register their modules.
+    records.update((LevelSpecV1, QuantitySpecV1))
     namespace = {record.__name__: record for record in records}
     contracts = {}
     for record in records:
-        module = next(module for module in modules if module.__name__ == record.__module__)
+        module = import_module(record.__module__)
         hints = get_type_hints(record, globalns=vars(module), localns=namespace)
         contracts[record] = tuple((item, hints[item.name]) for item in fields(record))
     return contracts
@@ -209,7 +217,7 @@ def _validate_tree(value: object, expected: object, path: str,
     if origin in (Union, UnionType):
         expected = next(item for item in arguments if _matches(value, item))
         origin, arguments = get_origin(expected), get_args(expected)
-    if origin is Literal or expected in (str, int, float, bool, type(None)):
+    if origin is Literal or expected in (str, int, float, bool, type(None), RoundingMode):
         return
     identity = (id(value), expected)
     if id(value) in active:

@@ -113,9 +113,11 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
     from .fx_invalidation import CAPABILITY, validate_fx_invalidation
     from .order_business import OrderBusinessResponsePlan, required_order_capabilities
     from .order_bar_controller import required_capabilities as controller_capabilities
+    from .order_contingent import required_capabilities as contingent_capabilities
     envelope = FinancialExecutionRequestV1.from_mapping(request) if type(request) is dict else request
     request = financial_component(envelope)
     bar_capabilities = controller_capabilities(request)
+    bracket_capabilities = contingent_capabilities(request)
     needs_fx_invalidation = (type(envelope) is not FinancialExecutionRequestV1
                              and validate_fx_invalidation(request))
     order_capabilities = ()
@@ -131,12 +133,13 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
     if type(envelope) is FinancialExecutionRequestV1:
         from ..contracts.compatibility import require_native_boundary
         require_native_boundary(envelope.handshake, native)
-    elif needs_fx_invalidation or order_capabilities or bar_capabilities:
+    elif needs_fx_invalidation or order_capabilities or bar_capabilities or bracket_capabilities:
         from ..contracts.compatibility import BoundaryHandshakeV1, require_native_boundary
         required = set(order_capabilities)
         if needs_fx_invalidation:
             required.add(CAPABILITY)
         required.update(bar_capabilities)
+        required.update(bracket_capabilities)
         require_native_boundary(BoundaryHandshakeV1(required_capabilities=tuple(sorted(required))), native)
 
     if request.observation_plan is not None:

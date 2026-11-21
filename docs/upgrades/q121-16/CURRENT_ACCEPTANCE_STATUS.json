@@ -4,6 +4,18 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "fill_anchored_bracket_source": {
+      "as_of": "2026-11-21",
+      "report": "docs/upgrades/q121-16/FILL_ANCHORED_BRACKET_SOURCE_REPORT.md",
+      "status": "SOURCE_QUALIFIED_REQUIRES_FINAL_CUSTODY_NATIVE_NOT_QUALIFIED",
+      "distinct_source_nodes": 724,
+      "authored_rust_nodes_not_run": 35,
+      "capability": "order_contingent_bracket_v1",
+      "financial_invocations": 0,
+      "native_compile_builds": 0,
+      "legacy_defaults_changed": false,
+      "whole_phase_complete": false
+    },
     "native_campaign_action_public": {
       "as_of": "2026-11-21",
       "report": "docs/upgrades/q121-16/INTRABAR_ACTION_PUBLIC_REPORT.md",

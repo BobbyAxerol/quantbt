@@ -404,6 +404,9 @@ impl AlgorithmStateV1 {
                     },
                     AlgorithmChildRoleV1::Stop,
                 ) => *expiry,
+                (AlgorithmPolicyV1::FillBracket { spec }, AlgorithmChildRoleV1::Stop) => {
+                    spec.stop_expires_at.unwrap_or(self.spec.deadline_at)
+                }
                 _ => self.spec.deadline_at,
             };
             place.tif = OrderTimeInForceV1::Gtd { expires_at };

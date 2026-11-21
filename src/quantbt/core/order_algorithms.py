@@ -10,6 +10,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Literal
 
+from ..contracts.contingent import allocate_targets_v1
+from .order_contingent import ActualFillBracket, FillProfitTarget
 from .order_execution import (
     OrderExecutionCommand, _I64_MAX, _I64_MIN, _U64_MAX, _choice, _event, _integer, _tuple,
 )
@@ -17,6 +19,7 @@ from .order_execution import (
 __all__ = [
     "BboReference", "ProfitTarget", "TrailingDistance", "AlgorithmBbo",
     "AlgorithmChase", "AlgorithmSlicing", "AlgorithmBracket", "AlgorithmTrailing",
+    "FillProfitTarget", "ActualFillBracket",
     "ExecutionAlgorithmTask", "ExecutionAlgorithmObservation", "ExecutionAlgorithmBundle",
 ]
 
@@ -173,7 +176,8 @@ class AlgorithmTrailing:
             _integer(self.stop_limit_offset_ticks, "stop_limit_offset_ticks", high=_I64_MAX)
 
 
-_POLICY_TYPES = (AlgorithmBbo, AlgorithmChase, AlgorithmSlicing, AlgorithmBracket, AlgorithmTrailing)
+_POLICY_TYPES = (AlgorithmBbo, AlgorithmChase, AlgorithmSlicing, AlgorithmBracket, AlgorithmTrailing,
+                 ActualFillBracket)
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -197,7 +201,7 @@ class ExecutionAlgorithmTask:
     maximum_actions: int
     command_id_base: int
     template: OrderExecutionCommand
-    policy: AlgorithmBbo | AlgorithmChase | AlgorithmSlicing | AlgorithmBracket | AlgorithmTrailing
+    policy: AlgorithmBbo | AlgorithmChase | AlgorithmSlicing | AlgorithmBracket | AlgorithmTrailing | ActualFillBracket
 
     def __post_init__(self) -> None:
         _integer(self.policy_id, "policy_id")
@@ -223,7 +227,7 @@ class ExecutionAlgorithmTask:
         if self.template.tif == "gtd" and self.template.expires_at <= self.submit_at:
             raise ValueError("template.expires_at must be after submit_at")
         if type(self.policy) not in _POLICY_TYPES:
-            raise TypeError("policy must be an AlgorithmBbo/Chase/Slicing/Bracket/Trailing record")
+            raise TypeError("policy must be an AlgorithmBbo/Chase/Slicing/Bracket/Trailing or ActualFillBracket record")
         reference = None
         if type(self.policy) in (AlgorithmBbo, AlgorithmChase, AlgorithmSlicing):
             reference = self.policy.reference
@@ -237,18 +241,22 @@ class ExecutionAlgorithmTask:
         if type(self.policy) is AlgorithmChase:
             if self.policy.max_attempts > self.maximum_actions - 1:
                 raise ValueError("max_attempts must not exceed maximum_actions - 1")
-        if type(self.policy) in (AlgorithmBracket, AlgorithmTrailing):
+        if type(self.policy) in (AlgorithmBracket, AlgorithmTrailing, ActualFillBracket):
             if self.template.demand_unit != "lots":
                 raise ValueError("bracket and trailing policies require lots demand, not quote budgets")
             if self.template.reduce_only:
                 raise ValueError("protective policy requires an entry template, not reduce_only")
-        if type(self.policy) is AlgorithmBracket:
+        if type(self.policy) in (AlgorithmBracket, ActualFillBracket):
             expiry = self.policy.stop_expires_at
             if expiry is not None:
                 if not self.submit_at < expiry <= self.deadline_at:
                     raise ValueError("stop_expires_at must satisfy submit_at < expiry <= deadline_at")
                 if self.template.tif == "gtd" and expiry > self.template.expires_at:
                     raise ValueError("stop_expires_at must not exceed template.expires_at")
+        if type(self.policy) is ActualFillBracket:
+            allocate_targets_v1(self.template.demand_count,
+                                tuple(target.quantity for target in self.policy.take_profits))
+        if type(self.policy) is AlgorithmBracket:
             if sum(target.lots for target in self.policy.take_profits) > self.template.demand_count:
                 raise ValueError("sum of take_profits lots must not exceed template.demand_count")
             previous = self.policy.stop_ticks
