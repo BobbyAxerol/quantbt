@@ -8,22 +8,32 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+[Actual-fill public accounts](FILL_ANCHORED_BRACKET_PUBLIC_SUCCESSOR_REPORT.md):
+12once-only accounts/31actual fills on060028d6PASS accounting, native sidecar,
+official JSON/text and complete cold comparison.26source/negative/architecture
+PASS;11original requests unchanged,K09S only clock0->1, no retry/build/optimizer.
+PartialTPstop NAV19880;minimumfee variant19875;grid5VWAP106stop95,TP115..145.
+Prefix/anchor/legacy/fee contrastsPASS;performance/closed-action claims remain
+unavailable without the appropriate return/closure authority. Host/twohash/
+exact scratch cleanup indexed;broaderP0--P3/R04R05/16.7/16.8stillOPEN,noCIrelease.
+
 [Effective-grid repair](FILL_ANCHORED_BRACKET_GRID_REPAIR_REPORT.md):793engine/
 4integration/166execution/254FFI unfiltered PASS; one060028d6wheel has exact
 RECORD/origin/24capabilities/cold proof. Remove only eager setup binding; first
 transactional decision binds effective grid, immutable afterward. Valid clock
 successor0/1/2reproduced old failure; saved red log cold-recovered, not rerun.
 Original K09equal-clock input remains unexecuted/not native-feasible.18current
-harness/format/architecturePASS,0Python financial accounts;12public slots still
-unused pending successor. Old885cbbdfqualification is historical. Final host/
+harness/format/architecturePASS,0Python financial accounts in that native lane;
+the public successor above later uses the12slots. Old885cbbdfqualification is historical. Final host/
 two-hash/exact cleanup indexed in report;16.7/16.8remain OPEN,noCIrelease.
 
 [Actual-fill public preparation](FILL_ANCHORED_BRACKET_PUBLIC_PREPARATION_REPORT.md)
 has105current pure/negative nodes and architecture PASS,12immutable requests/
-literal expectations exported. **0public accounts attempted; runtime HELD** by
+literal expectations exported. **That historical lane attempted0accounts and remains HELD** by
 an explicit guard. Source review found premature initial-grid binding before an
 effective definition; the repair above supersedes that source/artifact gap but
-does not execute these prepared accounts. Do not
+does not execute those original prepared accounts. The successor above records
+the actual accounts separately. Do not
 call cold builder/codec arithmetic an actual account PASS or skip the grid case.
 No optimizer/build/network/CI/release in this preparation lane; scope stays open.
 

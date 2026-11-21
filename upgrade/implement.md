@@ -50116,6 +50116,35 @@ Original cold-join and successor receipt-name failures retained;identity-based
 cold recovery reuses all packets/no account rerun,all costs remain in grant.
 
 <a id="q121-16-7-execution-p0-p3"></a>
+**Actual-fill public successor result /2026-11-21UTC:**
+[Report](../docs/upgrades/q121-16/FILL_ANCHORED_BRACKET_PUBLIC_SUCCESSOR_REPORT.md).
+12once-onlypublicaccounts/31actualfills/exact060028d6freshstage/zero-account
+preflight/fullraw+sidecar/independentmoney/officialJSON-text/fullcoldPASS.
+11originalfingerprints,K09Sonlydefinitionclock0->1,prices/fees/expectationssame;
+oldinvalidK09/holdkept. First/full/terminal/strictpartial,partialTP+stop/minfee/
+changedactualanchor/futureprefix/grid5/legacy/shortfirst-fullPASS. NAV19880vs
+19875withfee5;grid5VWAP106stop95TP115..145,runner2.26source/architecturePASS,
+125arrays/45789Bheader/25949Barrayarchive/71738Bpacket/3216Bfinance maxima.
+No accountretry/build/optimizer/JIT/network/capchange. Two read-onlymetadata
+inspectionerrorsretained,0guardedruntimeFAIL;initialcoldcommands78.930706s,
+allpublication/custody/metadataadditional. Finalhost/twohash/exactscratchcleanup
+indexed;broaderP0--P3/asyncactions/R04R05/16.7/16.8remainOPEN,noCIrelease.
+
+**Actual-fill public successor admission /2026-11-21UTC:**
+[Admission](../docs/upgrades/q121-16/FILL_ANCHORED_BRACKET_PUBLIC_SUCCESSOR_ADMISSION.md),
+baseline5fe70c4/complete148251pin native custody. Run the12previously unused
+public slots only after source/architecture/fresh060028d6staging/zero-account
+surface gates. Eleven requests identical to frozen preparation; logical K09
+fixture_revisionK09S changes only definition clocks0->1beforedecision2, same
+IDs/prices/fees/grid5/expectedaccount. Keep old invalidK09/hold/105receipts.
+Thin pinned case/codec/oracle/runtime reuse; full native before adaptation,
+sidecar/report/independentwallet-position-fill-fee/prefix/legacy cold checks.
+Oneattempt/account,0optimizer/build/JIT/network/CIrelease. Hardstop21Nov19UTC,
+2400failure-inclusivecommandsecondsincl120metadata/360custody,1800controller,
+120/account/180other,1worker/thread,RSS2GiBruntime/512MiBsource,scratch128MiB,
+retained128MiB+16publication,disk5GiBpluswhole272MiBforecast. Ninegenuine
+preimages/hosttwohash/exactscratchcleanup/localcommit; wholephase stays OPEN.
+
 **Effective-grid native result /2026-11-21UTC:**
 [Report](../docs/upgrades/q121-16/FILL_ANCHORED_BRACKET_GRID_REPAIR_REPORT.md).
 Valid setup0/definition1/firstdecision2reproduces old first-action

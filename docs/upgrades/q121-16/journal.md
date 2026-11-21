@@ -1,5 +1,21 @@
 # Q121-16 Journal
 
+## 2026-11-21 - Twelve Actual Public Partial-Parent Accounts
+
+Baseline5fe70c4;[report](FILL_ANCHORED_BRACKET_PUBLIC_SUCCESSOR_REPORT.md).
+Exact060028d6freshstage/12zeroaccountpreflightPASS;12once-onlypublicaccounts,
+31actualfills/fullraw+callablesidecar/independentwallet-position-fee/official
+JSON-text/fullcoldPASS.11originalfingerprints,K09Sonlydefinitionclock0->1,
+sameprices/fees/expectations,oldinvalidK09/holdpreserved. First/full/terminal/
+strictpartial,TPpartialthenstop/minfee/actualanchormutation/futureprefix/grid5/
+legacy/shortfirst-full allPASS. NAV19880/19875feecontrast5,grid5anchor106stop95/
+TP115..145;no fabricatedperformanceorclosed-actionwinrate.26source/architecture
+PASS;125arrays/45789Bheader/25949Barrayarchive/71738Bpayload/3216Bfinance maxima,
+no capchange. Initialcoldcommandtotal78.930706s pluspublication/custody/metadata;
+two read-only metadatainspectionerrorsretained,noaccount/suitererun.0guarded
+runtimeFAIL/financialretry/build/optimizer/JIT/network. Finalhost/twohash/exact
+scratchcleanuprequired;broaderP0--P3/R04R05/16.7/16.8OPEN,noCIrelease.
+
 ## 2026-11-21 - Valid-Prefix Grid Red/Green And Native Artifact
 
 Baselinef667430;[report](FILL_ANCHORED_BRACKET_GRID_REPAIR_REPORT.md).

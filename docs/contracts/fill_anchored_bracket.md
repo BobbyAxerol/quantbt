@@ -47,6 +47,13 @@ a valid definition installed before that decision is respected. Once bound,
 the multiple is immutable even before price activation. This is not automatic
 regridding of an existing campaign.
 
+The [public account controls](../upgrades/q121-16/FILL_ANCHORED_BRACKET_PUBLIC_SUCCESSOR_REPORT.md)
+qualify the existing financial order endpoint with first/full/terminal actual
+entry, partial TP/stop, exact grid and short-side witnesses. They use synthetic
+opportunities and explicit modeled rules, not venue-attached lifecycle or
+observed queue calibration. Partial entry under strict-full can remain without
+activated protection; this policy choice is reported, not silently repaired.
+
 ## Activation And Late Fills
 
 Prices and anchor freeze at activation. `activation_lots` is the actual prefix

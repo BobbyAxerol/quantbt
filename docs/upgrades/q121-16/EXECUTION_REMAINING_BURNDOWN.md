@@ -34,6 +34,13 @@ dependency boundary; historical constructor counts remain unqualified.
 
 ## Order Of Work
 
+[Twelve actual public controls](FILL_ANCHORED_BRACKET_PUBLIC_SUCCESSOR_REPORT.md)
+now PASS on060028d6:31fills/partial-entry activation/resolution/TPpartial-stop/
+minimumfee/accounting/officialreport/fullcold,with11unchangedrequests+K09Sclock.
+No account retry. This closes the finite resolver controls, not the remaining
+cancel-reject/late-fill/venue/async-action matrix or R04/R05/16.8qualification.
+Keep historical unused-slot statements time-scoped to their earlier lane.
+
 [Grid lifetime repair](FILL_ANCHORED_BRACKET_GRID_REPAIR_REPORT.md) now has
 793engine/4native-client integration/166execution/254FFI unfiltered PASS and
 one exact060028d6wheel. Definition0fixture is invalid and retained unexecuted;

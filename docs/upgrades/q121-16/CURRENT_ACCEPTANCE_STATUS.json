@@ -4,6 +4,22 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "fill_anchored_bracket_public_successor": {
+      "as_of": "2026-11-21",
+      "report": "docs/upgrades/q121-16/FILL_ANCHORED_BRACKET_PUBLIC_SUCCESSOR_REPORT.md",
+      "status": "PASS_TWELVE_ACTUAL_PUBLIC_ACCOUNTS_FULL_COLD_REQUIRES_CUSTODY",
+      "physical_accounts": 12,
+      "actual_fills": 31,
+      "account_retries": 0,
+      "source_nodes": 26,
+      "fixture_revision_k09": "K09S_ONLY_DEFINITION_CLOCKS_0_TO_1",
+      "wheel_sha256": "060028d629ea8792624c71628a7bb4d0e4218caceb4964bc5b4e9adc3c9b45e7",
+      "max_native_arrays": 125,
+      "max_native_header_bytes": 45789,
+      "max_native_array_archive_raw_bytes": 25949,
+      "max_financial_json_bytes": 3216,
+      "whole_phase_complete": false
+    },
     "fill_anchored_bracket_grid_repair": {
       "as_of": "2026-11-21",
       "report": "docs/upgrades/q121-16/FILL_ANCHORED_BRACKET_GRID_REPAIR_REPORT.md",
@@ -15,7 +31,8 @@
       "counterexample_cold_recovered_without_rerun": true,
       "old_k09_equal_clock_native_feasible": false,
       "python_financial_accounts": 0,
-      "public_account_slots_unused": 12,
+      "public_account_slots_unused_at_native_lane_exit": 12,
+      "public_successor_later_consumed_slots": 12,
       "whole_phase_complete": false
     },
     "fill_anchored_bracket_public_preparation": {
