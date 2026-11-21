@@ -52,14 +52,7 @@ impl CarrySessionV1 {
             }
             let mut state = AlgorithmStateV1::new(spec.clone())?;
             state.initialize_submit_latency(order.profile.submit_latency_ns)?;
-            if matches!(spec.policy, AlgorithmPolicyV1::FillBracket { .. }) {
-                state.initialize_contingent_grid(
-                    *order
-                        .price_tick_multiples
-                        .get(&spec.template.symbol)
-                        .ok_or(FinancialErrorV1::InvalidInput("algorithm price grid"))?,
-                )?;
-            }
+            // The first transactional decision freezes the then-effective grid.
             state.set_audit(self.retention == FinancialRetentionV1::Audit);
             if states.insert(spec.policy_id, state).is_some() {
                 return Err(FinancialErrorV1::DuplicateConflict);

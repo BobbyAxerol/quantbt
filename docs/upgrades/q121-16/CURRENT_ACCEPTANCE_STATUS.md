@@ -8,16 +8,26 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+[Effective-grid repair](FILL_ANCHORED_BRACKET_GRID_REPAIR_REPORT.md):793engine/
+4integration/166execution/254FFI unfiltered PASS; one060028d6wheel has exact
+RECORD/origin/24capabilities/cold proof. Remove only eager setup binding; first
+transactional decision binds effective grid, immutable afterward. Valid clock
+successor0/1/2reproduced old failure; saved red log cold-recovered, not rerun.
+Original K09equal-clock input remains unexecuted/not native-feasible.18current
+harness/format/architecturePASS,0Python financial accounts;12public slots still
+unused pending successor. Old885cbbdfqualification is historical. Final host/
+two-hash/exact cleanup indexed in report;16.7/16.8remain OPEN,noCIrelease.
+
 [Actual-fill public preparation](FILL_ANCHORED_BRACKET_PUBLIC_PREPARATION_REPORT.md)
 has105current pure/negative nodes and architecture PASS,12immutable requests/
 literal expectations exported. **0public accounts attempted; runtime HELD** by
 an explicit guard. Source review found premature initial-grid binding before an
-effective definition; [diagnosis](FILL_ANCHORED_BRACKET_GRID_DIAGNOSIS.md) requires
-a narrow lifetime repair and native integration/artifact proof first. Do not
+effective definition; the repair above supersedes that source/artifact gap but
+does not execute these prepared accounts. Do not
 call cold builder/codec arithmetic an actual account PASS or skip the grid case.
 No optimizer/build/network/CI/release in this preparation lane; scope stays open.
 
-[Actual-fill native artifact](FILL_ANCHORED_BRACKET_NATIVE_REPORT.md):793engine/
+[Historical actual-fill native artifact](FILL_ANCHORED_BRACKET_NATIVE_REPORT.md):793engine/
 166execution/254FFI unfiltered current units PASS,35new witnesses included.
 One default offline wheel885cbbdf...,exact RECORD/origin/24-capability descriptor/
 callable state surface/fullcold PASS. Original253PASS/1FAIL/capability fixture,

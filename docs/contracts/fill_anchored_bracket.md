@@ -41,6 +41,11 @@ Levels use venue grid ticks. The exact price-count ratio is normalized by the
 immutable encoding-count-per-tick multiple, resolved and rounded once with the
 shared numeric rules, then checked and scaled back to encoding counts. Later
 incompatible grid changes reject; active prices are never silently rescaled.
+Metadata setup does not select a bootstrap grid. The first permitted
+transactional policy decision binds the then-effective definition's multiple;
+a valid definition installed before that decision is respected. Once bound,
+the multiple is immutable even before price activation. This is not automatic
+regridding of an existing campaign.
 
 ## Activation And Late Fills
 

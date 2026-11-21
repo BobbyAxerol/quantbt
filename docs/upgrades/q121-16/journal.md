@@ -1,5 +1,21 @@
 # Q121-16 Journal
 
+## 2026-11-21 - Valid-Prefix Grid Red/Green And Native Artifact
+
+Baselinef667430;[report](FILL_ANCHORED_BRACKET_GRID_REPAIR_REPORT.md).
+Keep unexecuted invalid equal-clock K09;valid configure0/definition1/decision2
+integration reproduces first-action DuplicateConflict. Red oracle expected an
+unrefreshed projection to show internalgrid1; exact original log/binary/exit101
+cold-recovered without rerun. Remove only eager metadata binding; immutable
+first transactional decision binding retained.793engine/4integration/166execution/
+254FFI unfiltered PASS;35existing feature nodes included, not extra. Native+
+client VWAP106/grid5/stop95/TP115..145/runner2/NAV19940, future prefix and legacy
+parity PASS. One060028d6offline wheel/RECORD/origin/24caps/coldPASS;18source/
+format/architecturePASS. Build222.107948s/RSS1203138560B/scratch640114688B,
+not speedup claim.0Pythonaccounts/optimizer/JIT,12public slots still unused;
+K09S successor only clock correction. Final host/twohash/exactcleanup indexed
+in report. FAIL/prelaunch/costs kept;P0--P3/16.7/16.8OPEN,noCIrelease.
+
 ## 2026-11-21 - Public Bracket Preparation Finds Premature Grid Binding
 
 Baseline9d74d39;[report](FILL_ANCHORED_BRACKET_PUBLIC_PREPARATION_REPORT.md)/

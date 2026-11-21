@@ -27,6 +27,15 @@ not close P0-P3,16.7or16.8. Follow the
 
 ## Why No Finance Was Launched
 
+**Later source-preflight erratum:** K09's definition effective0equals the
+bootstrap effective0and is not runtime-feasible under the native revision
+contract. It remains unchanged in the frozen manifest and has never been run.
+The [repair admission](FILL_ANCHORED_BRACKET_GRID_REPAIR_ADMISSION.md) registers
+a definition1successor before decision2, with unchanged prices/fees/amounts.
+The105source tests did not certify native revision feasibility. Prior document
+bytes are retained; this clarification does not turn the original fixture into
+a native/account PASS or count an unattempted successor as evidence.
+
 The builder review found a real source inconsistency for K09: metadata setup
 freezes grid1before an effective definition at0installs grid5, then the first
 decision2correctly rejects a changed frozen grid. This was found before staging

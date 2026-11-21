@@ -34,6 +34,13 @@ dependency boundary; historical constructor counts remain unqualified.
 
 ## Order Of Work
 
+[Grid lifetime repair](FILL_ANCHORED_BRACKET_GRID_REPAIR_REPORT.md) now has
+793engine/4native-client integration/166execution/254FFI unfiltered PASS and
+one exact060028d6wheel. Definition0fixture is invalid and retained unexecuted;
+valid definition1beforedecision2reproduces/fixes the distinct source issue.
+All12public slots remain unused: seal successor binding the new artifact and
+K09S clock before those accounts, without altering economic expectations.
+
 [Public preparation](FILL_ANCHORED_BRACKET_PUBLIC_PREPARATION_REPORT.md) now
 qualifies105cold witnesses/12recipes but all12accounts are still unused. Fix
 the verified [premature grid binding](FILL_ANCHORED_BRACKET_GRID_DIAGNOSIS.md)

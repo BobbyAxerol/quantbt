@@ -50116,13 +50116,47 @@ Original cold-join and successor receipt-name failures retained;identity-based
 cold recovery reuses all packets/no account rerun,all costs remain in grant.
 
 <a id="q121-16-7-execution-p0-p3"></a>
+**Effective-grid native result /2026-11-21UTC:**
+[Report](../docs/upgrades/q121-16/FILL_ANCHORED_BRACKET_GRID_REPAIR_REPORT.md).
+Valid setup0/definition1/firstdecision2reproduces old first-action
+DuplicateConflict;red oracle cold-recovered from exact saved log/binary/exit101,
+no rerun. Only eager configure-time bind removed, strict first-decision grid
+immutability/numeric/accounting/defaults retained.793engine/4integration/
+166execution/254FFI currentunfilteredPASS,0ignored/filtered. Native+client
+VWAP106/grid5/stop95/TP115..145/runner2/NAV19940,prefix/legacyPASS. One060028d6
+defaultofflinewheel/RECORD/origin/24caps/coldPASS;18source/format/architecturePASS.
+Build222.107948s/RSS1203138560B,not speedup. AllFAILs/prelaunch/costs retained.
+OriginalK09equal-clockrequest unexecuted/notnativefeasible;12publicslotsunused,
+newartifact/K09Sclock successor required. Finalhost/twohash/exactscratchcleanup
+indexed;P0--P3/R04R05/16.7/16.8stillOPEN,noCIrelease/defaultpromotion.
+
+**Effective-grid repair admission /2026-11-21UTC:**
+[Admission](../docs/upgrades/q121-16/FILL_ANCHORED_BRACKET_GRID_REPAIR_ADMISSION.md).
+Continue approved P0--P3/16.7scope; no public account has run. Pre-execution
+erratum: original K09definition0equals bootstrap0and violates strict revision
+successor clocks. Preserve frozen request/105source receipts; they do not prove
+native feasibility. Valid successor uses configure0/definition1/firstdecision2,
+unchanged prices/fees/financial expectations. Do not move bootstrap or weaken
+revision/grid guards. Author real CarrySession integration; retain exact
+expected-red binary/log before removing only eager configure-time grid binding.
+First transactional decide still binds effective grid; afterward immutable.
+Full engine/new integration/execution/FFI rosters, one offline default wheel,
+RECORD/origin/24capability/sidecar/cold qualification precede a public successor.
+Hardstop21Nov18:00UTC,3000failure-inclusive commandseconds,900compile/build,
+180other,1worker/thread,RSS2GiBnative/512MiBsource,scratch4GiB,retained256MiB
+plus16publication,disk5GiBpluswhole4368MiBforecast. Genuine10preimages plus
+clock-erratum originals; host/two-hash/exact cleanup before commit. No Python
+financial account/optimizer/JIT/network/CI/release;12public slots remain unused.
+
 **Public preparation/effective-grid finding /2026-11-21UTC:**
 [Report](../docs/upgrades/q121-16/FILL_ANCHORED_BRACKET_PUBLIC_PREPARATION_REPORT.md)/
 [diagnosis](../docs/upgrades/q121-16/FILL_ANCHORED_BRACKET_GRID_DIAGNOSIS.md).
 105current pure/negative/architecture PASS;12immutable requests/expectations/
 fingerprints exported, all12accountslots unused. Source builderreview found
-configure_algorithms prematurelybindsgrid1beforedefinitiongrid5at0,firstdecide2
+configure_algorithms prematurelybindsgrid1beforedefinitiongrid5,firstdecide2
 thenrejectschange. Explicitruntimeholdguardblocksallstage/accountdispatch.
+Clock erratum above supersedes the original definition0feasibility assumption;
+the source issue must be reproduced on definition1before patching production.
 Do notskipcase,nativereplayorclaimeconomics. Recommenddeferinitialbindingto
 existingtransactionalfirstdecide;preservepostbindimmutability/legacy/fees/risk/
 numeric/scheduler,requireactualRustintegrationred/green+source/nativeartifact
