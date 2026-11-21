@@ -9,6 +9,7 @@ pub struct IntrabarOutcomeFactV1 {
     /// Fill = 0, funding = 1, zero-equity account adjustment = 2.
     pub kind: u8,
     pub fill_index: i64,
+    pub action_id: u64,
     pub position_before: f64,
     pub position_after: f64,
     pub realized_delta: f64,
@@ -80,6 +81,7 @@ impl IntrabarOutcomeJournalV1 {
             bar,
             kind: 0,
             fill_index,
+            action_id: fill.campaign_id,
             position_before,
             position_after,
             realized_delta,
@@ -89,12 +91,24 @@ impl IntrabarOutcomeJournalV1 {
         });
     }
 
+    #[cfg(test)]
     pub(super) fn record_funding(&mut self, bar: usize, position: f64, cost: f64) {
+        self.record_funding_with_action(bar, position, cost, 0);
+    }
+
+    pub(super) fn record_funding_with_action(
+        &mut self,
+        bar: usize,
+        position: f64,
+        cost: f64,
+        action_id: u64,
+    ) {
         self.record(IntrabarOutcomeFactV1 {
             sequence: self.event_count,
             bar,
             kind: 1,
             fill_index: -1,
+            action_id,
             position_before: position,
             position_after: position,
             realized_delta: 0.0,
@@ -110,6 +124,7 @@ impl IntrabarOutcomeJournalV1 {
             bar,
             kind: 2,
             fill_index: -1,
+            action_id: 0,
             position_before: 0.0,
             position_after: 0.0,
             realized_delta: 0.0,

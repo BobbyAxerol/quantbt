@@ -325,7 +325,16 @@ impl IntrabarRequestV1 {
         *bar_funding = funding;
         result.total_funding = total;
         if let Some(outcomes) = result.executed_outcomes.as_mut() {
-            outcomes.record_funding(t, state.position, cost);
+            outcomes.record_funding_with_action(
+                t,
+                state.position,
+                cost,
+                if state.position != 0.0 {
+                    result.active_multi_tp_campaign_id
+                } else {
+                    0
+                },
+            );
         }
         *flags |= INTRABAR_FLAG_FUNDING;
         Ok(())

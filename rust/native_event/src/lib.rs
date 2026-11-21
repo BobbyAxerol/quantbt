@@ -120,6 +120,7 @@ fn capabilities(py: Python<'_>) -> PyResult<Bound<'_, PyDict>> {
     values.set_item("native_event_callback_window_v1", true)?;
     values.set_item("native_intrabar_multi_tp_v1", true)?;
     values.set_item("native_intrabar_executed_outcomes_v1", true)?;
+    values.set_item("native_intrabar_action_membership_v1", true)?;
     values.set_item("native_intrabar_ordered_risk_v1", true)?;
     Ok(values)
 }

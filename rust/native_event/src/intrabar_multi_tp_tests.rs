@@ -28,6 +28,18 @@ fn executed_outcomes_export_exact_shape_and_keep_compact_score_omitted() {
             let request = decode_request(py, &kwargs).unwrap();
             let output = request.call_method0(py, "execute").unwrap();
             let payload = output.bind(py).cast::<PyDict>().unwrap();
+            assert!(
+                payload
+                    .get_item("executed_action_membership_v1")
+                    .unwrap()
+                    .is_none()
+            );
+            assert!(
+                payload
+                    .get_item("executed_action_ids_u64")
+                    .unwrap()
+                    .is_none()
+            );
             if profile != 2 {
                 assert!(
                     payload
@@ -86,6 +98,174 @@ fn executed_outcomes_truncation_is_explicit_and_preserves_native_totals() {
         assert_eq!(item(header, "dropped_rows").extract::<u64>().unwrap(), 1);
         assert_eq!(item(payload, "fill_count").extract::<u64>().unwrap(), 2);
         assert_eq!(item(header, "total_fee").extract::<f64>().unwrap(), 0.8);
+    });
+}
+
+#[test]
+fn action_membership_capability_and_mtp_audit_retention_are_explicit() {
+    Python::initialize();
+    Python::attach(|py| {
+        assert!(
+            item(
+                &capabilities(py).unwrap(),
+                "native_intrabar_action_membership_v1"
+            )
+            .extract::<bool>()
+            .unwrap()
+        );
+        for profile in 0_u8..=2 {
+            for limit in [0_usize, 1, 100] {
+                for empty in [false, true] {
+                    let kwargs = request_kwargs(py);
+                    kwargs.set_item("entry_margin_policy", 2).unwrap();
+                    kwargs
+                        .set_item("multi_tp_targets", tensor(py, (2, 1, 7)))
+                        .unwrap();
+                    kwargs.set_item("output_profile", profile).unwrap();
+                    kwargs.set_item("audit_detail_limit", limit).unwrap();
+                    kwargs.set_item("close_on_last_bar", true).unwrap();
+                    if empty {
+                        kwargs
+                            .set_item("entry_side", PyArray1::from_vec(py, vec![0_i8; 2]))
+                            .unwrap();
+                    }
+                    let request = decode_request(py, &kwargs).unwrap();
+                    let output = request.call_method0(py, "execute").unwrap();
+                    let payload = output.bind(py).cast::<PyDict>().unwrap();
+                    if profile != 2 {
+                        assert!(
+                            payload
+                                .get_item("executed_action_membership_v1")
+                                .unwrap()
+                                .is_none()
+                        );
+                        assert!(
+                            payload
+                                .get_item("executed_action_ids_u64")
+                                .unwrap()
+                                .is_none()
+                        );
+                        continue;
+                    }
+                    let header = item(payload, "executed_action_membership_v1");
+                    let header = header.cast::<PyDict>().unwrap();
+                    assert_eq!(header.len(), 7);
+                    for (name, expected) in [
+                        ("schema", "quantbt.intrabar.action_membership.v1"),
+                        ("policy", "single_campaign_synchronous_v1"),
+                        ("closure", "native_flat_fill_no_async_obligations_v1"),
+                    ] {
+                        assert_eq!(item(header, name).extract::<String>().unwrap(), expected);
+                    }
+                    let event_count = if empty { 0 } else { 2 };
+                    let retained = limit.min(event_count);
+                    assert_eq!(
+                        item(header, "event_count").extract::<usize>().unwrap(),
+                        event_count
+                    );
+                    assert_eq!(
+                        item(header, "retained_rows").extract::<usize>().unwrap(),
+                        retained
+                    );
+                    assert_eq!(
+                        item(header, "dropped_rows").extract::<usize>().unwrap(),
+                        event_count - retained
+                    );
+                    assert!(!item(header, "invalid").extract::<bool>().unwrap());
+                    let ids = item(payload, "executed_action_ids_u64");
+                    assert_eq!(
+                        ids.getattr("dtype")
+                            .unwrap()
+                            .str()
+                            .unwrap()
+                            .to_str()
+                            .unwrap(),
+                        "uint64"
+                    );
+                    let ids = ids.extract::<PyReadonlyArray1<'_, u64>>().unwrap();
+                    assert_eq!(ids.shape(), &[retained]);
+                    assert_eq!(ids.as_slice().unwrap(), vec![1_u64; retained]);
+                    assert_eq!(
+                        array::<u64>(payload, "fill_campaign_id"),
+                        vec![1_u64; retained]
+                    );
+                    let old = item(payload, "executed_outcome_facts_v1");
+                    let old = old.cast::<PyDict>().unwrap();
+                    for name in ["event_count", "retained_rows", "dropped_rows"] {
+                        assert_eq!(
+                            item(header, name).extract::<u64>().unwrap(),
+                            item(old, name).extract::<u64>().unwrap()
+                        );
+                    }
+                }
+            }
+        }
+    });
+}
+
+#[test]
+fn action_membership_export_preserves_huge_unsigned_ids_and_invalid_status() {
+    Python::initialize();
+    Python::attach(|py| {
+        let kwargs = request_kwargs(py);
+        kwargs.set_item("entry_margin_policy", 2).unwrap();
+        kwargs
+            .set_item("multi_tp_targets", tensor(py, (2, 1, 7)))
+            .unwrap();
+        kwargs.set_item("output_profile", 2).unwrap();
+        kwargs.set_item("close_on_last_bar", true).unwrap();
+        let request = decode_request(py, &kwargs).unwrap();
+        let original = request.borrow(py).inner.execute_checked().unwrap();
+        for ids in [[0, (1_u64 << 53) + 1], [(1_u64 << 63) + 1, u64::MAX]] {
+            let mut result = original.clone();
+            let facts = result.executed_outcomes.as_mut().unwrap();
+            assert_eq!(facts.rows.len(), ids.len());
+            for (row, action_id) in facts.rows.iter_mut().zip(ids) {
+                row.action_id = action_id;
+            }
+            facts.invalid = true;
+            let payload = PyDict::new(py);
+            crate::intrabar_outcomes::append_payload(py, &payload, &result).unwrap();
+            assert_eq!(array::<u64>(&payload, "executed_action_ids_u64"), ids);
+            let header = item(&payload, "executed_action_membership_v1");
+            assert!(
+                item(header.cast::<PyDict>().unwrap(), "invalid")
+                    .extract::<bool>()
+                    .unwrap()
+            );
+            let integer = item(&payload, "executed_outcome_i64");
+            let integer = integer
+                .extract::<numpy::PyReadonlyArray2<'_, i64>>()
+                .unwrap();
+            assert_eq!(integer.shape(), &[2, 4]);
+            assert_eq!(integer.as_array().row(0).to_vec(), vec![0, 1, 0, 0]);
+            assert_eq!(integer.as_array().row(1).to_vec(), vec![1, 1, 0, 1]);
+            let financial = item(&payload, "executed_outcome_f64");
+            let financial = financial
+                .extract::<numpy::PyReadonlyArray2<'_, f64>>()
+                .unwrap();
+            assert_eq!(financial.shape(), &[2, 6]);
+            assert_eq!(financial.as_array()[(0, 3)], 0.4);
+            assert_eq!(financial.as_array()[(1, 3)], 0.4);
+        }
+        for policy in [None, Some("foreign_policy_v1")] {
+            let mut result = original.clone();
+            result.multi_tp_policy_id = policy;
+            let payload = PyDict::new(py);
+            crate::intrabar_outcomes::append_payload(py, &payload, &result).unwrap();
+            assert!(
+                payload
+                    .get_item("executed_action_membership_v1")
+                    .unwrap()
+                    .is_none()
+            );
+            assert!(
+                payload
+                    .get_item("executed_action_ids_u64")
+                    .unwrap()
+                    .is_none()
+            );
+        }
     });
 }
 

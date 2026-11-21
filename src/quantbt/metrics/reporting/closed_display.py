@@ -53,6 +53,19 @@ def _metric_text(metric, name):
     return f"{text} [{status}; {support}]"
 
 
+def format_closed_actions_section(group: Mapping) -> str:
+    """Display the separately supplied native action population and support."""
+    status = group.get("status", "unavailable")
+    available = status in {"available", "valid"}
+    metrics = {row.get("metric_id"): row for row in group.get("metrics", ()) if isinstance(row, Mapping)}
+    rows = [("Support", "Available" if available else f"N/A [{status}: {group.get('reason') or 'action authority unavailable'}]")]
+    rows.extend((label, _metric_text(metrics.get("reporting.closed_action." + name), name) if available else "N/A")
+                for name, label in _ROWS)
+    width = max(len(label) for label, _ in rows)
+    return "\n".join(["  Closed Campaign Actions (Net)", *(
+        f"    {label:<{width}}  {value}" for label, value in rows)])
+
+
 def format_closed_outcomes_section(group: Mapping | None) -> str:
     """Use only serialized metric facts; never obtain or reduce an outcome ledger."""
     if group is None:
@@ -90,4 +103,7 @@ def format_closed_outcomes_section(group: Mapping | None) -> str:
                 and isinstance(value, (int, float)) and math.isfinite(value)
                 and isinstance(currency, str) and currency else "N/A [invalid account observation]")
             lines.append(f"    {label:<32}  {text}")
+    actions = group.get("closed_action") if isinstance(group, Mapping) else None
+    if isinstance(actions, Mapping) and actions.get("status") in {"available", "valid", "invalid"}:
+        lines.append(format_closed_actions_section(actions))
     return "\n".join(lines)

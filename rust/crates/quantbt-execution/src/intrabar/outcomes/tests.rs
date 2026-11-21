@@ -122,11 +122,14 @@ fn assert_complete(result: &IntrabarExecutionResultV1) {
     let facts = journal(result);
     assert_eq!(facts.event_count, facts.rows.len() as u64);
     assert_eq!(facts.dropped_rows, 0);
+    let mut campaign_id = 0;
     for (sequence, row) in facts.rows.iter().enumerate() {
         assert_eq!(row.sequence, sequence as u64);
         if row.kind == 0 {
             let fill = &result.audit.fills[row.fill_index as usize];
             assert_eq!(row.bar, fill.bar as usize);
+            assert_eq!(row.action_id, fill.campaign_id);
+            campaign_id = fill.campaign_id;
             assert_eq!(row.fee.to_bits(), fill.fee.to_bits());
             assert_eq!(row.funding_cost, 0.0);
             assert_eq!(row.account_adjustment, 0.0);
@@ -134,6 +137,14 @@ fn assert_complete(result: &IntrabarExecutionResultV1) {
             assert_eq!(row.fill_index, -1);
             assert_eq!(row.fee, 0.0);
             assert_eq!(row.realized_delta, 0.0);
+            assert_eq!(
+                row.action_id,
+                if row.kind == 1 && row.position_before != 0.0 {
+                    campaign_id
+                } else {
+                    0
+                }
+            );
         }
     }
     reconcile(result);
@@ -190,6 +201,7 @@ fn partial_targets_report_actual_residual_realized_and_unrealized() {
         assert_eq!(facts.rows[2].position_before, result.final_position);
         assert_eq!(facts.rows[2].position_after, result.final_position);
         near(facts.rows[2].funding_cost, cost);
+        assert!(facts.rows.iter().all(|row| row.action_id == 1));
         near(facts.total_realized, 20.0);
         near(facts.terminal_unrealized, 40.0);
         assert_complete(&result);
@@ -223,6 +235,7 @@ fn opening_funding_precedes_exit_and_never_charges_new_entry() {
             );
             assert_eq!(facts.rows[1].position_before, 10.0 * f64::from(side));
             near(facts.rows[1].funding_cost, 10.0 * f64::from(side));
+            assert_eq!(facts.rows[1].action_id, u64::from(multi_tp));
             assert_eq!(facts.rows[2].fill_index, 1);
             assert_eq!(result.audit.fills[1].reason, INTRABAR_FILL_TECHNICAL_EXIT);
             assert_complete(&result);
@@ -249,6 +262,7 @@ fn close_funding_precedes_terminal_close() {
                 vec![0, 1, 0]
             );
             near(facts.rows[1].funding_cost, -10.0 * f64::from(side));
+            assert_eq!(facts.rows[1].action_id, u64::from(multi_tp));
             assert_eq!(facts.rows[2].position_after, 0.0);
             assert_eq!(result.audit.fills[1].reason, INTRABAR_FILL_FINAL_CLOSE);
             assert_complete(&result);
@@ -568,6 +582,121 @@ fn nonfinite_observations_are_diagnostic_even_after_truncation() {
     flat.finish(&IntrabarStateV1::new(7.0), f64::MAX, f64::MAX);
     assert_eq!(flat.terminal_unrealized, 0.0);
     assert!(!flat.invalid);
+}
+
+#[test]
+fn action_membership_reversal_closes_old_campaign_and_keeps_new_residual_open() {
+    for side in [-1, 1] {
+        let mut request = fixture(&[FLAT; 3], &[side, -side, 0]);
+        request.intent.stop_value = vec![
+            100.0 - 10.0 * f64::from(side),
+            100.0 + 10.0 * f64::from(side),
+            90.0,
+        ];
+        let targets = [side, -side, 1]
+            .iter()
+            .map(|direction| {
+                vec![MultiTpTargetV1 {
+                    level: LevelSpecV1::AbsoluteTicks(100 + 10 * i64::from(*direction)),
+                    quantity: QuantitySpecV1::Share {
+                        numerator: 1,
+                        denominator: 5,
+                    },
+                    rounding: RoundingMode::Exact,
+                }]
+            })
+            .collect();
+        funding(&mut request, 1, 0.01);
+        funding(&mut request, 2, -0.01);
+        let result = request
+            .with_multi_tp(IntrabarMultiTpPlanV1::new(targets).unwrap())
+            .unwrap()
+            .execute_checked()
+            .unwrap();
+        let facts = journal(&result);
+        assert_eq!(
+            facts
+                .rows
+                .iter()
+                .map(|row| row.action_id)
+                .collect::<Vec<_>>(),
+            vec![1, 1, 1, 2, 2]
+        );
+        assert_eq!(facts.rows[2].position_after, 0.0);
+        assert_eq!(facts.rows[3].position_before, 0.0);
+        assert_eq!(result.audit.fills[1].reason, INTRABAR_FILL_REVERSAL_EXIT);
+        assert_eq!(result.audit.fills[2].reason, INTRABAR_FILL_REVERSAL_ENTRY);
+        assert_eq!(result.final_position, -10.0 * f64::from(side));
+        assert!(result.multi_tp_terminal.as_ref().unwrap().active);
+        near(facts.rows[1].funding_cost, 10.0 * f64::from(side));
+        near(facts.rows[4].funding_cost, 10.0 * f64::from(side));
+        assert_complete(&result);
+    }
+}
+
+#[test]
+fn action_membership_partial_target_then_stop_does_not_fund_flat_inventory() {
+    for side in [-1, 1] {
+        let mut request = fixture(&[FLAT, [100.0, 115.0, 85.0, 100.0], FLAT], &[side, 0, 0]);
+        funding(&mut request, 1, 0.01);
+        funding(&mut request, 2, -0.01);
+        let result = ladder(request, side).execute_checked().unwrap();
+        let facts = journal(&result);
+        assert_eq!(facts.rows.len(), 3);
+        assert!(
+            facts
+                .rows
+                .iter()
+                .all(|row| row.kind == 0 && row.action_id == 1)
+        );
+        assert_eq!(result.audit.fills[1].reason, INTRABAR_FILL_TAKE_PROFIT);
+        assert_eq!(result.audit.fills[2].reason, INTRABAR_FILL_STOP_LOSS);
+        assert_eq!(facts.rows[1].position_after, 8.0 * f64::from(side));
+        assert_eq!(facts.rows[2].position_after, 0.0);
+        assert_eq!(result.total_funding, 0.0);
+        assert_complete(&result);
+    }
+}
+
+#[test]
+fn passive_action_ids_preserve_uint64_and_legacy_funding_defaults() {
+    let mut facts = IntrabarOutcomeJournalV1::with_limit(8, 1_000.0);
+    for campaign_id in [0, (1_u64 << 53) + 1, u64::MAX] {
+        let mut fill = IntrabarFillV1::new(
+            1,
+            0,
+            1,
+            1.0,
+            100.0,
+            0.0,
+            INTRABAR_FILL_ENTRY,
+            false,
+            INTRABAR_SAME_BAR_OHLC_PATH,
+        );
+        fill.campaign_id = campaign_id;
+        facts.record_fill(0, &fill, 0.0, 1.0, 0.0, 1.0);
+        facts.record_funding_with_action(1, 1.0, -2.0, campaign_id);
+    }
+    facts.record_funding(2, 0.0, 0.0);
+    facts.record_zero_equity_adjustment(2, -3.0);
+    assert_eq!(
+        facts
+            .rows
+            .iter()
+            .map(|row| row.action_id)
+            .collect::<Vec<_>>(),
+        vec![
+            0,
+            0,
+            (1_u64 << 53) + 1,
+            (1_u64 << 53) + 1,
+            u64::MAX,
+            u64::MAX,
+            0,
+            0
+        ]
+    );
+    assert!(!facts.invalid);
 }
 
 #[test]

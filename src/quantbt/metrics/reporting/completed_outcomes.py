@@ -94,6 +94,31 @@ def completed_outcome_metrics(result):
         group["reason"] = reduced["provenance"]["unavailable_reason"]
     else:
         group.update(status="available", reason=None)
+    action_producer = getattr(producer, "produce_completed_actions", None)
+    if callable(action_producer):
+        try:
+            actions = action_producer(result, produced)
+        except producer.OutcomeUnavailable as error:
+            group["closed_action"]["reason"] = str(error)
+        except producer.OutcomeInvalid as error:
+            group["closed_action"].update(status="invalid", reason=str(error))
+            failure = getattr(error, "action_source_failure", None)
+            if failure is not None:
+                group["closed_action"]["source_failure"] = failure
+        else:
+            if (actions.source.parent_result_identity != source.result_identity
+                    or actions.ledger.coverage.result_identity != source.result_identity
+                    or actions.contract.unit != "closed_action" or actions.contract.scope != "full"
+                    or actions.contract.grouping != "authoritative_action_id"):
+                group["closed_action"].update(status="invalid", reason="native action authority/result contract mismatch")
+            else:
+                action_group = dict(status="available", reason=None, population="closed_native_campaign_action",
+                    result_identity=source.result_identity, source_identity=actions.source.result_identity,
+                    source=actions.source.to_metadata(), contract=actions.contract.to_metadata(),
+                    **reduce_ledger(actions.ledger, actions.contract).to_metadata())
+                if not action_group["provenance"]["population_complete"]:
+                    action_group.update(status="unavailable", reason=action_group["provenance"]["unavailable_reason"])
+                group["closed_action"] = action_group
     return group
 
 

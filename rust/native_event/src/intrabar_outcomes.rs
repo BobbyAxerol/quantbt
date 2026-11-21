@@ -1,8 +1,8 @@
 //! Cold, versioned export of the existing intrabar owner's recorded facts.
-use numpy::{PyArray2, ndarray::Array2};
+use numpy::{PyArray1, PyArray2, ndarray::Array2};
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
-use quantbt_execution::intrabar::IntrabarExecutionResultV1;
+use quantbt_execution::intrabar::{IntrabarExecutionResultV1, IntrabarOutputProfileV1};
 
 pub(super) fn append_payload(
     py: Python<'_>,
@@ -59,5 +59,23 @@ pub(super) fn append_payload(
         "executed_outcome_f64",
         PyArray2::from_owned_array(py, financial),
     )?;
+    if result.output_profile == IntrabarOutputProfileV1::Audit
+        && result.multi_tp_policy_id == Some("intrabar_multi_tp_v1")
+    {
+        let membership = PyDict::new(py);
+        membership.set_item("schema", "quantbt.intrabar.action_membership.v1")?;
+        membership.set_item("policy", "single_campaign_synchronous_v1")?;
+        membership.set_item("closure", "native_flat_fill_no_async_obligations_v1")?;
+        membership.set_item("event_count", journal.event_count)?;
+        membership.set_item("retained_rows", journal.rows.len())?;
+        membership.set_item("dropped_rows", journal.dropped_rows)?;
+        membership.set_item("invalid", journal.invalid)?;
+        let action_ids = journal.rows.iter().map(|fact| fact.action_id).collect();
+        payload.set_item("executed_action_membership_v1", membership)?;
+        payload.set_item(
+            "executed_action_ids_u64",
+            PyArray1::from_vec(py, action_ids),
+        )?;
+    }
     Ok(())
 }

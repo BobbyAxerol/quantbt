@@ -50116,6 +50116,37 @@ Original cold-join and successor receipt-name failures retained;identity-based
 cold recovery reuses all packets/no account rerun,all costs remain in grant.
 
 <a id="q121-16-7-execution-p0-p3"></a>
+**Native campaign action authority source admission /2026-11-21UTC:**
+[Contract](../docs/upgrades/q121-16/INTRABAR_ACTION_SOURCE_ADMISSION.md),baselineea72aaf.
+ContinuingP1/P3/EXM04--05,notnewroadmap/WP orfinancialstudy. Addpassiveu64
+nativecampaignmembership alongsideunchangedoutcomeV1buffers,onlyMTPaudit;
+actualfillcampaignIDs/allthreefundingsites/flat-and-writeoffID0. Versioned
+sidecar/capability/immutabletypedsource binds fullaccount/request/terminal;
+strictdtype/truncation/invalid/foreignprofile guards. Reusevalidatedepisode
+ledger/commonactionreducer,once-onlynativefees/funding,explicitopenresidual/
+nativeflatclosure,noasyncobligations onlyforthissynchronousprofile. Official
+JSON/text addsseparateClosedCampaignActions(Net),notbarwinrateorallgeneric
+orders. KeepProducedOutcomesV1fields/financialpredicates/legacykeys unchanged.
+Source-only:disjointRust/Pythonwriters,pure/negative/affectedregression/
+architecture/touchedformat afterseal;Rusttests authoredNOT_RUN,no native/
+compile/build/account/JIT/optimizer/network/CIrelease. Genuineallfile/fiveDOCS
+preimagescaptured;1200commandsecondsincl120metadata/360custody,21Nov14:00UTC,
+oneworker/thread/RSS512MiB,scratch64MiB/retained96MiBplus16publication,
+5GiBreservepluswholepeak. Host/twohash/exactcleanup/localcommit required.
+Actualnative/installed/fullP0--P3/R04/R05/16.7/16.8remainmandatoryafter source.
+
+Current [source report](../docs/upgrades/q121-16/INTRABAR_ACTION_SOURCE_REPORT.md)/
+[index](../docs/upgrades/q121-16/intrabar_action_source_result.json):272distinct
+currentnodes,160unchangedreuse+112successorPASS;initial160PASS/1FAIL/58unrun
+retained. ArchitecturePASS,fourpublicationnodes/sixcomplete recordedexamples/
+hosttwohash-exactcleanup required. Nativefullbinding/once-onlygross-fee-funding/
+net/actionroster andseparateofficialClosedCampaignActions(Net);openrunnernot
+closedloss,malformedoptionalsidecarindependentinvalidwithrawcustody. Direct
+producerrevalidatesstaleresults. FiveRusttests authoredNOT_RUN;zero native/
+account/JIT/compile/build/optimizer,newwheel/runtimeparity/installedmandatory.
+Originalfailureisharnessnamespaceattribute,notfinancialregression;guard
+successor preservespredicate/validsourcePASS/cost. NotwholeP0--P3/phasePASS.
+
 **P0 versioned preparation foundation / 2026-11-19 UTC:**
 [Admission](../docs/upgrades/q121-16/EVENT_CHRONOLOGY_TEMPLATE_ADMISSION.md),
 baseline `57bc165`. Add immutable NativeChronologicalTemplateV2,not a V1/code4

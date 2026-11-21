@@ -21,6 +21,19 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**2026-11-21 native campaign action membership/reporting source:**
+[Report](INTRABAR_ACTION_SOURCE_REPORT.md)/[index](intrabar_action_source_result.json).
+272distinct current source nodes:160unchanged reused plus112successorPASS;
+initial160PASS/1FAIL and costs retained. ArchitecturePASS;fourpublication
+nodes/six recorded examples/final host-twohash-exactcleanup required byindex.
+Passiveuint64 membership onlyMTPaudit,immutablefullbinding/actualfill-and-funding
+IDs/once-onlynativecosts/commonactionreducer;separateClosedCampaignActions(Net).
+Openrunner excluded fromclosedwinrate;invalid optional action sidecar preserves
+fullraw evidence without discarding valid episodeaccounting. DirectcoldAPI
+revalidates currentresult. FiveRusttests authoredNOT_RUN,zero native/account/
+compile/build/JIT/optimizer;newnativeartifact/actualparity/installedREQUIRED.
+NotwholeP0--P3/R04/R05/16.7/16.8PASS,noCIrelease/defaultpromotion.
+
 **2026-11-21 current R1/default scalar-process dependency bridge:**
 [Report](REACTIVE_CURRENT_BOUNDARY_REPORT.md)/[index](reactive_current_boundary_result.json).
 Originalfixtures/exact5860wheel;32attempts/31financialdispatches,notnew144soak.

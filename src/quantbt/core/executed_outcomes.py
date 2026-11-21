@@ -24,6 +24,13 @@ class ProducedOutcomesV1:
     reconciliation: tuple = ()
 
 
+def produce_completed_actions(result, produced):
+    """Use native membership after episode validation, not an inferred action ID."""
+    from .intrabar_actions import produce_intrabar_actions
+
+    return produce_intrabar_actions(result, produced)
+
+
 def produce_completed_outcomes(result):
     metadata = getattr(result, "metadata", {}) or {}
     source = metadata.get("executed_outcome_source_v1")

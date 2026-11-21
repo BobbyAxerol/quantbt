@@ -4,6 +4,26 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "native_campaign_action_source": {
+      "as_of": "2026-11-21",
+      "report": "docs/upgrades/q121-16/INTRABAR_ACTION_SOURCE_REPORT.md",
+      "index": "docs/upgrades/q121-16/intrabar_action_source_result.json",
+      "status": "PASS_SOURCE_NOT_NATIVE_ARTIFACT",
+      "distinct_source_nodes": 272,
+      "reused_source_nodes": 160,
+      "successor_source_nodes": 112,
+      "publication_nodes_required": 4,
+      "recorded_source_examples": 6,
+      "authored_new_rust_tests": 5,
+      "rust_tests_status": "NOT_RUN",
+      "native_artifact_status": "REQUIRES_NEW_QUALIFICATION",
+      "runtime_accounting_parity": "NOT_EVALUATED_ON_CHANGED_NATIVE_SOURCE",
+      "financial_accounts_optimizer_compile_builds": 0,
+      "original_failed_commands_retained": 1,
+      "whole_phase_complete": false,
+      "final_custody_required": true,
+      "ci_release_default_promotion": false
+    },
     "current_r1_default_scalar_process_bridge": {
       "as_of": "2026-11-21",
       "report": "docs/upgrades/q121-16/REACTIVE_CURRENT_BOUNDARY_REPORT.md",

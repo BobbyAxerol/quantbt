@@ -651,4 +651,6 @@ def _adapt_rust_intrabar_output(*, payload, prepared_request, tape, intent, acco
         metadata["native_account_currency"] = account.base_currency
         metadata["executed_outcome_source_v1"] = build_intrabar_outcome_source(
             payload=payload, result=result, tape=tape, account=account)
+        from ..core.intrabar_action_source import attach_intrabar_action_source
+        attach_intrabar_action_source(payload=payload, result=result, source=metadata["executed_outcome_source_v1"])
     return result

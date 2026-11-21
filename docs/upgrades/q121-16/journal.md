@@ -1,5 +1,23 @@
 # Q121-16 Journal
 
+## 2026-11-21 - Native Campaign Action Authority Source
+
+Baselineea72aaf;[report](INTRABAR_ACTION_SOURCE_REPORT.md)/
+[index](intrabar_action_source_result.json). Passiveu64nativecampaignmembership,
+unchangedV1outcomebuffers,onlyMTPaudit;immutableparent/request/terminal/fullscope
+binding,actualfill/allfundingsites,flat/writeoffID0. Reusevalidatedepisodes/
+commonactionreducer,checkgross/fees/funding/net once,openrunnerexcluded from
+closedactionwinrate. OfficialJSON/textseparatelabeledpopulation;generic/financial
+authoritynotinvented. Independentreview's staleinput/optional-sidecarfailure
+fixed/tested;invalid optionalfullsidecar preserved separatelyfromvalidaccount.
+Original160PASS/1FAIL/58unrun219collection retained;harnessparentattributefix/
+equivalentname-firstguard53tests/59unqualifiedtail=>112PASSwith160deselected,
+272distinctcurrent source nodes. ArchitecturePASS;fourpublication nodes/six
+recordedexamples/finalhost-twohash-exactcleanup required. No native/account/
+JIT/optimizer/compile/build;fiveRusttestsNOT_RUN,newartifact/runtimeparity/
+installedmandatory. Genuineallinheritedsource/fiveDOCSpreimages retained.
+No wholeP0--P3/R04/R05/16.7/16.8/CIreleasePASS ordefaultpromotion.
+
 ## 2026-11-21 - Current R1 And Default Scalar-Process Boundaries
 
 Baselinee0d57bd;[report](REACTIVE_CURRENT_BOUNDARY_REPORT.md)/

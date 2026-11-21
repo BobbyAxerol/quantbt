@@ -8,7 +8,8 @@ from .outcome_source import OutcomeInvalid, OutcomeUnavailable, completed_paths_
 from .position_episodes import PositionEpisodesV1, near
 
 
-def produce_intrabar_outcomes(result, source):
+def validate_intrabar_outcome_binding(result, source):
+    """Rebind an admitted source to current result data without replay/reduction."""
     if type(source) is not IntrabarOutcomeSourceV1:
         raise OutcomeInvalid("typed native intrabar outcome authority required")
     if source.invalid:
@@ -47,6 +48,11 @@ def produce_intrabar_outcomes(result, source):
     fills = metadata.get("fills_report")
     if fills is None or fill_identity(fills) != source.fills_identity or len(fills) != source.fill_count:
         raise OutcomeInvalid("intrabar actual fill population differs from source")
+    return index, fills
+
+
+def produce_intrabar_outcomes(result, source):
+    index, fills = validate_intrabar_outcome_binding(result, source)
     episodes = PositionEpisodesV1(source)
     fee_by_bar = np.zeros(source.bar_count)
     funding_by_bar = np.zeros(source.bar_count)

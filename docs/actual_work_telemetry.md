@@ -629,6 +629,19 @@ new account-sharing feature. See the [ownership policy](native/snapshot_extracti
 and [five-test/full-FFI qualification](upgrades/q121-16/SNAPSHOT_CLONE_POLICY_REPORT.md).
 Final installed artifacts and whole-work authority remain separately qualified.
 
+### Native Campaign Action Population
+
+The [campaign-action contract](contracts/intrabar_action_outcomes.md) adds
+separate passive membership for `intrabar_multi_tp_v1` audit results. It is
+report authority, not another account execution or physical-work counter.
+Native IDs join existing validated fill/funding facts and episode ledgers;
+closed actions use net fees/funding once, while open runners remain open.
+Do not substitute campaign count for native starts, fills, steps or scored bars.
+Generic/financial owners without typed action membership stay unavailable.
+The [source increment](upgrades/q121-16/INTRABAR_ACTION_SOURCE_REPORT.md) has
+272distinct source tests, but its changed Rust producer is not yet a qualified
+artifact; no current native runtime or installed claim follows from that result.
+
 Historical work/resource receipts also require separate native-producer and
 actual Python-owner source bindings. A wheel hash, version number or shared
 account engine is not that dependency proof. The [current source census](upgrades/q121-16/OWNER_DEPENDENCY_JOIN_REPORT.md)
