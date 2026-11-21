@@ -21,6 +21,20 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**2026-11-21 current prepared dependency bridge:**
+[Report](PREPARED_CURRENT_BOUNDARY_REPORT.md)/
+[index](prepared_current_boundary_result.json).16actualbatchcalls/192slots,
+14capturedcapsules/168rows/122starts/46queued,324commands/fills;24offslots
+UNMEASURED. Both projections/twelve implementations,literal money/raw/public
+parity,immediatefaultrecovery/reset/stale/escapedoutputs PASS on5860ebed.
+Twoactualaccount-frontiercancels,eightstale preflights,16stable2to2reference
+pairs; noaccountretry/SDK/Rust/build/optimizer/defaultchange.29source nodes
+(16exactreuse+13current),sixpublication nodes,architecture/startup/coldPASS.
+Expiredpreentryrefusals and firstfixtureFAIL kept; genuinelynew deadline
+beforeexecution,notoldguardPASS. Host/twohash/exactcleanup required byindex.
+FiniteRC02/03/07bridge,notnew144plateau orrenewedhistoricalINCONCLUSIVE.
+RemainingWFO/static/R1/scalarprocess/routedjoins,R04/R05/P0--P3/16.7/16.8OPEN.
+
 **2026-11-21 historical owner dependency census:**
 [Report](OWNER_DEPENDENCY_JOIN_REPORT.md)/
 [index](owner_dependency_join_result.json).53source tests/84subtests,actual

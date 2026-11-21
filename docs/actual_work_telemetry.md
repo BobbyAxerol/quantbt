@@ -620,3 +620,12 @@ retains full original/current hashes and additions for both axes; it does not
 renew historical runtime/whole-work/performance qualification. Unchanged named
 owners and changed transitive consumers must be interpreted separately before
 deciding which finite current boundary controls are still required.
+
+The [current prepared boundary bridge](upgrades/q121-16/PREPARED_CURRENT_BOUNDARY_REPORT.md)
+now executes twelve request implementations through both projections on the
+current artifact, including account-frontier cancellation/reset/stale binding,
+post-native adaptation errors and escaped outputs. Its14captured batches have
+122actual starts and46attested queued rows;24capture-off input slots remain
+unmeasured. FullSession,target and intrabar calendars stay separate. This is
+not automatic whole-WFO lineage,universal scored-bar equality or a renewed
+historical resource-soak certificate.

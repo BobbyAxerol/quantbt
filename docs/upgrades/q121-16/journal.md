@@ -1,5 +1,23 @@
 # Q121-16 Journal
 
+## 2026-11-21 - Current Prepared Projection And Owner Boundaries
+
+Previous goal turn PROGRESS (`12fc953`) proved source census,notruntime. Current
+[report](PREPARED_CURRENT_BOUNDARY_REPORT.md)/[index](prepared_current_boundary_result.json)
+uses exact5860ebed wheel,twelve originalrequests/twoprojections andthree
+unchanged literal oracles.16batchcalls/192slots,14captures/168rows/122starts/
+46queued/324commands-fills,24offslotsUNMEASURED. Actualtwoaccount-frontier
+cancels,eightstalerejections,16stable2to2references,immediatefault/reset/fresh
+matrix/escapedoutput/release PASS.29source nodes(16ASTreuse+13current),six
+publicationnodes/architecture/freshstaging/startup/coldPASS,no SDK/Rust/default/
+optimizer/build/researchreplay/finance retry. First purefixture missingerrors
+FAIL retained; only affectednode andnever-run protocol tail executed. Pre-entry
+deadline expiry and mistakenlyattemptedpure bothretained,zero enteredwork;
+prospective19:30Vietnam successor andprior0.525695176scost kept. Source/runtime
+versions andfiveDOCSpreimages retained;host/twohash/exactcleanup required.
+Finitepreparedbridge,notnew144cycleplateau/renewedoldownershipINCONCLUSIVE.
+WFO/static/R1/scalarprocess/routedjoins,R04/R05/P0--P3/16.7/16.8remainOPEN.
+
 ## 2026-11-21 - Historical Owner Source And Dependency Census
 
 Prior goal turn PROGRESS (`fb7ff76`): five explicit snapshot policies, full250FFI,
