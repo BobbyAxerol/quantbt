@@ -51997,6 +51997,41 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Compiled portfolio/signal composition result /2026-11-21UTC:**
+[Report](../docs/upgrades/q121-16/COMPILED_PORTFOLIO_COMPOSITION_REPORT.md)/
+[index](../docs/upgrades/q121-16/compiled_portfolio_composition_result.json).
+Four actual compiled public owners each144cycles,610financialinvocations;
+fixed156/equity156/legacy148/signal150,including constructor/warm/acquisition.
+Alloriginalaccounts runonce;8post-returnconsumerexceptions,fullnativeNumba/
+public/work custody and independent999.8equity/0.2fee/200turnover/flatpaths.
+Actualportfolio460starts/3220steps/1076committedlegs;units150/1050/300,not
+universalbars. FourlockedresourcegatesPASS:fixed/equityspread0/slope0,
+legacy245760B/3840Bpercycle,signal270336B/4224Bpercycle. Inputrefs7/4/4/4,
+values/identitiesmatchprefinance;released5FD/1thread/0children. Fullcold4339
+files/30393104logicalB;nonadditivecodes/cursors preservednotaggregated.
+SevenregisteredFAILs kept;fixed8referencescold-recoveredwithoutaccountretry,
+threeexactharnesspreimagebytes reconstructednotoriginalstat;parent4DOCSactual
+pre-editcapture.21source nodes beforefirst8/26beforeother602;latercoldtests
+separate. ZeroSDK/Rust/default/build/optimizer/fit/networkchange;realisolated
+JIT. Host/twohash/exactscratchcleanup/localcommit mandatory. RemainingR04/R05/
+P0--P3/16.7/16.8OPEN;noCIrelease/allowner/wholephase/speedupclaim.
+
+**Compiled portfolio/signal composition admission /2026-11-20UTC:**
+[Four public owners](../docs/upgrades/q121-16/COMPILED_PORTFOLIO_COMPOSITION_ADMISSION.md),
+baseline7ae40f4,REGISTERED_NOT_RUN. Fixed/equity NativePortfolioBackend,legacy
+MultiSymbolPortfolio publicrun,and signal-notional NativeVectorizedBackend,
+each144cycles with realJIT;freshreference/postrelease ceiling610calls,actual
+kernel starts counted separately. Legacyconstructor finance is counted,not
+hidden in startup. Fullraw/public/work beforeassertions,consumerfaults16/64,
+escapedoutput/inputrefs/RSS/FD/thread/release and cold independentmoney checks.
+03:30UTCNov21hardstop/7200commandsecondsincl240metadata/360custody;oneworker/
+thread,source512MiB/runtime2GiB,isolatedscratchJIT128MiB,retained128MiBplus16
+publication/Git,5GiBreservepluswholeforecast. Fourdocumentpreimages captured
+beforeedits,alltransitivehelpers directlypinned;source/origin/pilotforecast
+gates beforefinance/ramp. ZeroRustbuild/staging/optimizer/fit/network/studyreplay.
+Host/twohash/exactscratchcleanup/localcommit required. Wholework/performance/
+P0--P3/16.7/16.8 remainOPEN,noCIrelease.
+
 **Legacy/direct composition result /2026-11-20UTC:**
 [Report](../docs/upgrades/q121-16/LEGACY_COMPOSITION_REPORT.md)/
 [index](../docs/upgrades/q121-16/legacy_composition_result.json).

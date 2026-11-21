@@ -1,5 +1,25 @@
 # Q121-16 Journal
 
+## 2026-11-21 - Compiled Portfolio And Signal Owner Resources
+
+[Report](COMPILED_PORTFOLIO_COMPOSITION_REPORT.md)/
+[index](compiled_portfolio_composition_result.json):fixed/equity/legacy/signal
+each144cycles,610actualcompiledfinancialcalls;constructors/warm/acquisition
+counted,zero accountretry/optimizer/fit/Rustbuild/defaultchange. Independent
+wholemoney/fullpublic/raw/work/escapedbuffer/ownerreleasechecksPASS;eight
+post-returnconsumererrors separate from finance. FourlockedplateausPASS,
+legacy245760B/3840Bpercycle andsignal270336B/4224Bpercycle explicit;fixed/equity0.
+Stableinputrefs7/4/4/4,prefinancevalues/IDs,released5FD/1thread/0children.
+Source21nodes beforefirst8/26beforeother602;latercoldderivedcounter/docsnodes
+separate. Cold4339files/30393104B;code/cursorfieldsremainraw,notsummedwork.
+SevenregisteredFAILs plus preimage/prelaunchoperationalrefusals preserved.
+Fixedreferencescold-recovered,notreplayed;threeoriginalharnesssourcebyte
+preimages reconstructedbysealedhash,notstat/Git/financialreconstruction.
+ParentfourDOCSbaselinegenuinelycapturedbeforeedit. Actualportfolio460starts/
+3220steps/1076legs,units150/1050/300;standaloneWFOidentitynotinvented.
+Finalhost/twohash/exactisolatedJITscratchcleanup/localcommitrequired. Remaining
+R04/R05/P0--P3/16.7/16.8OPEN,noallowner/performance/CIreleasepromotion.
+
 ## 2026-11-20 - Four Actual Consumer Resource Lifetimes
 
 [Report](CONSUMER_RESOURCE_REPORT.md)/[index](consumer_resource_result.json):

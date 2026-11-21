@@ -21,6 +21,21 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**2026-11-21 compiled portfolio/signal resources:**
+[Report](COMPILED_PORTFOLIO_COMPOSITION_REPORT.md)/
+[index](compiled_portfolio_composition_result.json). Four actual owners each144
+cycles,610financialinvocations with realJIT,zero accountretry/SDK/Rust/default/
+build/optimizer/fit/networkchange. Actualportfolio460starts/3220steps/1076legs,
+units150/1050/300;scoredbar/fullWFOauthoritynotinvented. Eightpost-return
+consumererrors keep successfulfinance distinct. LockedresourcegatesPASS:
+fixed/equity0spread/slope,legacy245760B/3840Bpercycle,signal270336B/4224Bpercycle;
+stableinputrefs7/4/4/4/values/identities,released5FD/1thread/0children.
+Fullcold4339files/30393104logicalB;nonadditivefieldsremainoriginalonly.
+SevenregisteredFAILs and source-preimage byte-reconstruction limits explicit;
+fixed8referencescold-reused,notrerun. Host/twohash/exactscratchcleanuprequired
+byindex. This is RC08/scopedRC12,notwhole16.7:remainingwholework/performance/
+P0--P3/16.8 stayOPEN,noCIrelease.
+
 **2026-11-20 legacy/direct cache compositions:**
 [Report](LEGACY_COMPOSITION_REPORT.md)/[index](legacy_composition_result.json).
 PackageV1/V2,directtarget sixmethods/twovariants and directintrabar threecases/
