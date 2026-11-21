@@ -21,6 +21,23 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**2026-11-21 observer/error expected populations:**
+[Report](EXPECTED_WORK_FAILURES_REPORT.md)/
+[index](expected_work_failures_result.json). Five original metric/observer/
+private-batch/error fixtures independently match32declared tasks,10executed
+units and22NOT_STARTED. Local310nativevisits include two3-visitfailedprefixes;
+their full-plan totals staynull. All22local/sixworker metric records and296
+repeated canonical-support samples bind original physical/task requests.
+Prior three-control proof reused: eight-control mixed-generation technical
+cohort73tasks/45executed/sixcache/22unstarted/1333localvisits,notonestudy.
+29current pure/architecture/coldPASS,firstoracle-callFAILretained,zeronew
+native/account/optimizer/fit/build/JIT/network. Exact archived source versions/
+namedASTapplicability, frozenexpectationregistration and complete outputs remain.
+Host/twohash/exactscratchcleanup required byindex. [R07inventory](EXPECTED_WORK_FAILURES_OWNER_INVENTORY.md)
+finds subsequent receipts for all named missing compositions; affected older
+dependencies/clone policy remain, not blanket lifetime repetition. R04/R05/
+P0--P3/16.7/16.8remainOPEN,noCIrelease.
+
 **2026-11-21 independent expected population:**
 [Report](EXPECTED_WORK_POPULATION_REPORT.md)/
 [index](expected_work_population_result.json). New shared cold consumer compares
@@ -2988,7 +3005,7 @@ No requirement is added to the guide's310records/96WPs.
 |R04 /16.7 |Current batch/reuse/cold-OOS and original-metric active inprocess/process/mature-meta controls have scoped public/native proof; new calendar controls join38dispatches/41slots/69logicaltasks and1,181actual native scalar visits; first shadow public/RNG/144-slot ledger remains lost |Complete broader expected-leaf/error/unreturned and external-metric/whole-work authority,keeping missing-first-public disposition explicit. Current bounded native calendars and historical1,386returns/six archives/864trial rows/30models do not prove all-work/sixcounter or installed-core qualification. No optimizer replay merely to manufacture lost evidence. |
 |R05 /16.7 |Historical1.106559p50finding stays; current matched latency subgate PASS but strict overall INCONCLUSIVE for whole-work support; cold median remains slower |Use current matched report and Mode1 authority review. Two inspected legacy prefixes support source-derived successful starts,not scoring progress/all timing calls. Preserve locked p50/p95/RSS gates and every failure;do not rerun a study solely to manufacture missing old counters. |
 |R06 /16.7 |SCOPED_CURRENT_BOUNDARY_QUALIFIED: original28origins/3,584attempts/typed28/MET/fouraccounts adopted with provenance; all50source dispositions,37new/74existing source tests and eight current-native controls/four retention pairs now qualified |No optimizer rerun required by identified changes. Preserve original public-returnFAIL/lostwork/112abandoned/oneUNKNOWN; do not retag old accounts as current-binary executions. Actual descriptor/fee/funding/partial/terminal/callback boundaries passed on exactc02dc97b. Final installed-core/native proof is R08; other owner lifetimes remain R07, not closed by eight controls. |
-|R07 /16.7 |Registered visual scope closed in16.6; static/numeric R1 bounded lifetimes and current static Python request-reference observations exist; other owners/cancel/composition coverage remains OPEN |Preserve52requests/446pages/944exports and qualified owner evidence without rerun. Static constructor-intercept classifier remains unqualified despite valid saved reference samples; do not promote raw0. Complete distinct remaining lifetimes under the owner map; neither stable RSS nor one Core certifies all routes. Any scope exclusion needs a named claim and owner approval. |
+|R07 /16.7 |Registered visual scope and named missing owner compositions now have subsequent receipts; current-source dependency and clone closure remain OPEN |Use the current owner inventory, not stale missing-runtime headers. Preserve all finite/segmented scopes,52visual requests/446pages/944exports, constructor-classifier null and killed-worker UNKNOWN. Reconcile affected older dependencies and explicit PyO3 clone policy; no blanket lifetime/optimizer replay or scope exclusion. |
 |R08 /16.8 |Final total disposition and release-scope matrix still depend on R01--R07; remote/public proofs absent |Join current evidence to mandatory rows, docs/errors/issues/rollback and artifact invalidation. Requalify only changed dependencies after future patches. Propose CI/portable builds/publication only after accepted local scope; no dispatch under this review. |
 
 Performance verdicts remain6PASS/28INCONCLUSIVE; the historical27Q121-15 rows

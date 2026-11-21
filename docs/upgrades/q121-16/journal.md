@@ -1,5 +1,28 @@
 # Q121-16 Journal
 
+## 2026-11-21 - Observer, Batch And Unstarted Expected Work
+
+[Report](EXPECTED_WORK_FAILURES_REPORT.md)/
+[index](expected_work_failures_result.json). Previous goal turn was PROGRESS
+(`b28bfcf`), authenticated before continuation. Closed the five saved observer/
+metric/private-batch/error declaration joins without new finance:32tasks,
+10original executed units,22NOT_STARTED,310localnativevisits. Both failed
+three-visit prefixes retain null full-plan totals; all28Python metric records
+rejoin original physical requests,296support samples are not unique days/bars.
+Exact protected runtime/marker preimages match old request hashes; required
+caller/label ASTs and unchanged planner source establish declaration identity.
+Expectations frozen before observed task decode and not regenerated after FAIL.
+First cold call passed a string instead of required case mapping; strict oracle
+rejected it, original FAIL/preimage/cost kept, source-only successor qualified.
+29current pure/architecture/completecoldPASS;zeroSDK/Rust/default/native/JIT/
+account/optimizer/fit/build/network/CIrelease. Prior three-control proof reused,
+mixed-generation eight-control cohort explicit,notonestudy or new economics.
+Independent R07 audit finds all named missing compositions now have receipts;
+remaining older dependency/clone requirements are explicit in the
+[inventory](EXPECTED_WORK_FAILURES_OWNER_INVENTORY.md), not another universal
+soak. Genuine five document preimages, host/twohash/exactcleanup/localcommit
+required. WholeR04/R05/P0--P3/16.7/16.8stayOPEN.
+
 ## 2026-11-21 - Independent Expected Work And Saved-Packet Joins
 
 [Report](EXPECTED_WORK_POPULATION_REPORT.md)/

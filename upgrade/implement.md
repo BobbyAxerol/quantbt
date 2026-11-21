@@ -51997,6 +51997,40 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Expected observer/failure population result /2026-11-21UTC:**
+[Report](../docs/upgrades/q121-16/EXPECTED_WORK_FAILURES_REPORT.md)/
+[index](../docs/upgrades/q121-16/expected_work_failures_result.json).
+Five original controls match32independently declared tasks:10actual saved native
+units,22NOT_STARTED,310localvisits;two3-visitfailedprefixes retainnullwhole-plan
+totals. All22local/sixworker Python metric records and296repeatedsupport samples
+join original invocation/candidate-slot requests. Expectation freeze precedes
+observed task decode; actual preimages match original runtime/marker source
+hashes and required AST bodies,notoldaccountsrelabeledcurrentbinary.
+Prior three-control proof reused, eight-control mixed-generation technical
+cohort73tasks/45executed/sixcache/22unstarted/1333localvisits,notonestudy.
+29current pure/architecture/fullcoldPASS; first typed-case-callFAIL/preimages/
+cost retained,zero finance/optimizer/fit/build/JIT/network. Five genuine DOCS
+preimages;host/twohash/exactscratchcleanup/localcommit required. Independent
+[R07inventory](../docs/upgrades/q121-16/EXPECTED_WORK_FAILURES_OWNER_INVENTORY.md)
+finds subsequent receipts for all named missing runtime compositions; affected
+older dependencies and explicit clone policy remain,notblanket144cycle repeats.
+R04/R05/P0--P3/16.7/16.8 remain mandatory;noCIrelease/wholephasepromotion.
+
+**Expected observer/failure population admission /2026-11-21UTC:**
+[Cold-only scope](../docs/upgrades/q121-16/EXPECTED_WORK_FAILURES_ADMISSION.md),
+baselineb28bfcf. Register 32 expected tasks from five original metric/local/
+process/private-batch/sentinel-error workflows, before packet decode. Preserve
+22 NOT_STARTED tasks, two actual failed prefixes and original Python metric
+ownership; independent invocations/candidate-slot requests, not success counts.
+Reuse prior three public-control closure; no new account/optimizer/fit or lost
+first-shadow reconstruction. Exact archived source preimages/named AST joins
+handle later source changes without current-binary relabeling. Five genuine
+document preimages captured. Source-only1,200seconds incl120metadata/360custody,
+03:30UTCNov21hardstop,oneworker/thread,RSS512MiB,scratch64MiB,retained64MiBplus16
+publication/Git,disk5GiBpluswholeforecast. Pure/negative/architecture/complete
+cold/source seals/review/host-twohash-exactcleanup/localcommit required.
+R04/R05/R07/P0--P3/16.7/16.8 remain OPEN;no finance/JIT/build/network/CIrelease.
+
 **Independent expected-task population result /2026-11-21UTC:**
 [Report](../docs/upgrades/q121-16/EXPECTED_WORK_POPULATION_REPORT.md)/
 [index](../docs/upgrades/q121-16/expected_work_population_result.json).

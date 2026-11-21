@@ -43,6 +43,14 @@ its exact source/artifact qualification separately. Three saved Mode 4 scalar,
 Mode 1 process and Mode 5 fixed-batch fixtures currently qualify this composition;
 arbitrary workflow and final installed-pair qualification remain separate.
 
+The [observer/error extension](upgrades/q121-16/EXPECTED_WORK_FAILURES_REPORT.md)
+also qualifies original local/process metric, private batch and sentinel-error
+plans. A completely identified census can still contain NOT_STARTED tasks:
+publish those tasks with unavailable execution counters, not executed zeros.
+Two qualified failed prefixes retain three local native visits each while their
+full-plan totals remain null. Local/worker Python metric records and canonical
+sample support remain separate from native visits and unique observations.
+
 ## Financial Controller Raw Work
 
 The current [public controller qualification](upgrades/q121-16/FINANCIAL_CONTROLLER_PUBLIC_REPORT.md)
