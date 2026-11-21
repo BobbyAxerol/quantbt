@@ -4,6 +4,14 @@ The source API is opt-in. It does not change the strategy, executor, sampler,
 selection policy, fills or metrics. Current installed-artifact/public-factory
 qualification is separate; do not infer it from a detached ledger's schema.
 
+The [current static dependency controls](upgrades/q121-16/STATIC_CURRENT_BOUNDARY_REPORT.md)
+qualify existing wrapper/request recovery, resets and audit caps on the current
+wheel. Twelve captured calls report twelve starts/689commands/sevenfills and
+1,536 FullSession calendar steps including opening; four off calls stay
+unmeasured. Audit terminal rejection remains available with detail caps0/1;
+score/compact do not invent it. This is not a new resource soak, constructor
+count, throughput claim or whole-WFO/performance qualification.
+
 ## Independent Expected Tasks
 
 The cold [expected-population consumer](upgrades/q121-16/EXPECTED_WORK_POPULATION_REPORT.md)

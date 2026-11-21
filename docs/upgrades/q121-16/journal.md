@@ -1,5 +1,22 @@
 # Q121-16 Journal
 
+## 2026-11-21 - Current Static Owner And Supported Rejection
+
+Baseline7ca596f;[report](STATIC_CURRENT_BOUNDARY_REPORT.md)/
+[index](static_current_boundary_result.json). Original128bar fixture reused;
+16once-only current native invocations (14wrapper/two explicit request),
+12captured starts/689commands/sevenfills/1536FullSession steps;four offcalls
+UNMEASURED. Exact money/off-on/fault-immediate recovery/three resets/closed
+owner/release andauditcaps0/1/fullcoldPASS. Seven requestrefs3/nineteen input
+arrayrefs stable; two closed/two non-audit cap preflights.52pure/architecture/
+stage/startup PASS;four publication nodes/host/twohash/exactcleanup required.
+Independent draft review caught nonexistent payload cap key before sealing;
+actual requestgetter/full physical detail counts now verified. Supported
+terminal capture requiresCollect,notCountOnly;no Rust patch/build justified.
+No production/default/optimizer/fit/JIT/network/retry/renewed144soak. Sixgenuine
+doc preimages include burndown disposition;all prior FAIL/UNKNOWN/economics
+retained. OtherRC05/R04/R05/P0--P3/16.7/16.8remainOPEN,noCIrelease.
+
 ## 2026-11-21 - Routed Cold Consumer Dependency Bridge
 
 After9f6d6a4/3f2bbdecurrentWFO boundaryclosure and0bd1dbeprospectiveadmission,

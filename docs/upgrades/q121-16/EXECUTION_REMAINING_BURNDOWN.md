@@ -11,7 +11,7 @@ later scoped witnesses; unresolved source risks are not confirmed runtime bugs.
 |P1multi-TP |Actual-fill resolution, independent targets, rounding/dust and runner native/public controls |Temporal partial parent/TP, late-fill Q0/VWAP, cancel-reject/fill races and protection/reservation deficits; reuse matching Packet A G01--G03 contracts first |
 |P2venue profiles |Source translation plus modeled native units/trigger/expiry |Separate supported/explicitly rejected attached activation/partial/cancel, Close-All ownership and recorded-report/algorithm combinations; payload validation is not lifecycle proof |
 |EXM04/05closed action |Full-scope episode outcomes and shared action reducers exist |Native authoritative action membership/closure/settlement, once-only net-cost allocation and official display integration. Episode/campaign counts are not action win rates |
-|P3CountOnly |Chronological completion has a separate accessor |Trace reachability of session last_reject_code returning0for CountOnly into legacy terminal capture; independently reproduce before any fix. This is a source risk, not yet a public financial counterexample |
+|P3CountOnly |Current source excludes supported active-terminal/CountOnly overlap; six profile controls plus audit caps0/1 agree |Named supported-path question closed, no Rust fix justified; no claim about arbitrary private-state injection/panic recovery |
 |P3/EXM06final qualification |Source-core/exact-native public controls and selected policy handoff |Final dependency-scoped wheel/sdist/native/installed/docs and execution-specific matched cost qualification; preserve R04/R05gates |
 
 Evidence: [multi-TP public](INTRABAR_MULTI_TP_PUBLIC_REPORT.md),
@@ -20,9 +20,12 @@ Evidence: [multi-TP public](INTRABAR_MULTI_TP_PUBLIC_REPORT.md),
 [outcome scope](WFO_OUTCOME_SCOPE_REPORT.md),
 [Packet A exact cases](../q121-16-5/NIGHT_PACKET_A_V2_FINAL_REPORT.md),
 [current source ledger](CURRENT_ACCEPTANCE_STATUS.md).
-The CountOnly candidate is `rust/crates/quantbt-engine/src/session.rs`:
-`DetailSink::last_reject_code()` and its legacy terminal observation consumer; do not infer
-reachability or a correct patch from the getter alone.
+The CountOnly candidate in `rust/crates/quantbt-engine/src/session.rs` was
+reviewed, not patched: active terminal capture requires detail, which selects
+Collect. See [current static qualification](STATIC_CURRENT_BOUNDARY_REPORT.md)
+and [reachability review](STATIC_CURRENT_BOUNDARY_SOURCE_REVIEW.md). Fourteen
+wrapper/two native-request current controls also close the named static owner
+dependency boundary; historical constructor counts remain unqualified.
 
 ## Order Of Work
 

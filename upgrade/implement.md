@@ -51997,6 +51997,36 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Current static owner/rejection bridge result /2026-11-21UTC:**
+[Report](../docs/upgrades/q121-16/STATIC_CURRENT_BOUNDARY_REPORT.md)/
+[index](../docs/upgrades/q121-16/static_current_boundary_result.json).16once-only
+invocations/14wrapper+twoexplicitrequests;12measuredstarts/689commands/sevenfills/
+1536FullSession steps,fouroffUNMEASURED. Full money/off-on/fault-recovery/three
+resets/close/escapedrelease/caps0-1 andfullcoldPASS,requestrefsall3/nineteeninput
+refs stable.52pure/architecture/stage/startupPASS;fourpublicationnodes and
+host/twohash/exactcleanup/localcommit required. No supported active-terminal
+CountOnly overlap found;no Rust patch/build justified. Zero production/default/
+optimizer/retry/renewed144soak,constructorcountsnotqualified. Sixgenuinedoc
+preimages/all original outputs retained. R1/defaultscalarprocess,R04/R05/P0--P3/
+16.7/16.8remainOPEN,noCIrelease.
+
+**Current static owner/rejection bridge admission /2026-11-21UTC:**
+[Scope](../docs/upgrades/q121-16/STATIC_CURRENT_BOUNDARY_ADMISSION.md),baseline7ca596f.
+Sixteen once-only current static invocations: eight original owner off/on/fault/
+recovery/three resets/independent release; six score/compact/audit rejection
+controls off/on; two explicit native-request audit caps0/1. Full outputs before
+assertions, exact original money/work/input-reference/escaped-owner parity.
+CountOnly private last_reject_code alone is not a supported bug: active terminal
+capture requires detail/Collect. Review all public setters/error/reset boundaries
+and qualify real current profiles before any Rust patch/build. Source/negative/
+architecture/exact5860wheel stage/zero-account startup gates before finance.
+1800commandseconds incl120metadata/360custody;hardstop21Nov14:00UTC,oneworker/
+thread,source512MiB/native2GiB,scratch512MiB/retained96MiBplus16publication,
+reserve5GiBpluswholepeak. Genuine five-doc preimages/all source pins,host/twohash/
+exact cleanup/local commit required. No SDK/Rust/default/build/optimizer/fit/JIT/
+network/retry/CIrelease;old144soak and constructor-null limits not renewed.
+OtherRC05/R04/R05/P0--P3/16.7/16.8remainOPEN.
+
 **Current routed-report dependency bridge result /2026-11-21UTC:**
 [Report](../docs/upgrades/q121-16/ROUTED_REPORT_CURRENT_REPORT.md)/
 [index](../docs/upgrades/q121-16/routed_report_current_result.json).21original
