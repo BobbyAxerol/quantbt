@@ -137,7 +137,15 @@ def run_native_financial_orders(request, *, strategy, input_mode, report_level, 
                 component, command_validator, work)
     bundle = component.order_bundle
     liquidity = bundle.liquidity_bundle
+    from ..core.order_recorded_algorithms import RecordedAlgorithmOrderBundleV2
+    recorded_policy = {} if type(bundle) is not RecordedAlgorithmOrderBundleV2 else {
+        "recorded_algorithm_schema": 2,
+        "recorded_algorithm_execution_source": bundle.execution_source,
+        "recorded_algorithm_task_fidelity": "MODELED_COMMANDS_WITH_CALLER_RECORDED_EXECUTIONS",
+        "recorded_algorithm_venue_equivalence": False,
+    }
     return adapt_native_financial_result(request, native, extra_metadata={
+        **recorded_policy,
         "engine_id": "native_currency_order_events_v1",
         "matching_certified": False,
         "matching_status": "RECORDED_FACTS_NO_SYNTHETIC_MATCHING" if bundle.recorded_reports else "MODELED_ORDER_PROFILE_V1_CANDIDATE",

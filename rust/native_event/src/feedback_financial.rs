@@ -16,6 +16,7 @@ pub(super) struct FinancialFeedbackOwner {
     done: bool,
     failed: bool,
     recorded_reports: bool,
+    recorded_algorithms: bool,
 }
 
 impl FinancialFeedbackOwner {
@@ -31,6 +32,8 @@ impl FinancialFeedbackOwner {
         let horizon = native.valuation.as_of;
         let recorded_reports = carry.as_ref().is_some_and(|bundle| bundle.events.iter().any(|row|
             matches!(&row.action, CarryActionV1::Order(OrderActionV1::ObservedReport { .. }))));
+        let recorded_algorithms = recorded_reports && carry.as_ref().is_some_and(|bundle| bundle.events.iter().any(|row|
+            matches!(&row.action, CarryActionV1::Order(OrderActionV1::ConfigureAlgorithms(_)))));
         let mut session = CarrySessionV1::new(
             native,
             carry.ok_or_else(|| PyValueError::new_err("missing order causal bundle"))?,
@@ -50,6 +53,7 @@ impl FinancialFeedbackOwner {
             done: false,
             failed: false,
             recorded_reports,
+            recorded_algorithms,
         })
     }
 
@@ -101,6 +105,10 @@ impl FinancialFeedbackOwner {
         }) {
             self.stop_failed_callback();
             return Err(PyValueError::new_err("recorded reports require lots-based callback commands; no funds reserved"));
+        }
+        if self.recorded_algorithms && !crate::order_request::recorded_algorithm_callbacks_permitted(&commands) {
+            self.stop_failed_callback();
+            return Err(PyValueError::new_err("recorded algorithm v2 callback requires GTC/GTD lots without post-only; no funds reserved"));
         }
         match py.detach(|| self.session.submit_order_commands(&commands)) {
             Ok(()) => Ok(()),

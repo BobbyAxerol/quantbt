@@ -21,6 +21,7 @@ mod packages;
 mod parse;
 mod rules;
 mod recorded;
+mod recorded_algorithms;
 mod risk_observations;
 
 use guards::{INTERNAL_SOURCE, SETUP_ID};
@@ -65,6 +66,10 @@ pub(crate) fn callback_commands(
         return Err(error("callback command capacity"));
     }
     values.iter().map(|row| commands::command(&row)).collect()
+}
+
+pub(crate) fn recorded_algorithm_callbacks_permitted(commands: &[OrderCommandV1]) -> bool {
+    recorded_algorithms::callback_commands_permitted(commands)
 }
 
 fn internal(id: u64, at: i64, action: OrderActionV1) -> CarryEventV1 {
@@ -135,8 +140,12 @@ pub(crate) fn merge(
     if bundle.is_none() {
         return Ok(false);
     }
-    if unsigned(&bundle, "schema_version")? != 1 {
+    let order_schema = unsigned(&bundle, "schema_version")?;
+    if !matches!(order_schema, 1 | 2) {
         return Err(error("unsupported schema_version"));
+    }
+    if order_schema == 2 || recorded_algorithms::is_variant(&bundle)? {
+        recorded_algorithms::validate(&bundle, request)?;
     }
     let limits = Limits::read(&bundle, carry.as_ref())?;
     let business_plan = business::plan(&bundle)?;
@@ -161,7 +170,7 @@ pub(crate) fn merge(
         optional_attr(&bundle, "package_bundle")?.filter(|value| !value.is_none());
     let recorded = reports.as_ref().is_some_and(|rows| !rows.is_empty());
     if recorded && (!opportunities.is_empty() || liquidity_bundle.is_some()
-        || algorithm_bundle.is_some() || package_bundle.is_some()
+        || (algorithm_bundle.is_some() && order_schema != 2) || package_bundle.is_some()
         || !fee_profiles.is_empty() || !definitions.is_empty() || business_plan.is_some()) {
         return Err(error("recorded reports cannot mix synthetic execution or fee/definition revisions"));
     }

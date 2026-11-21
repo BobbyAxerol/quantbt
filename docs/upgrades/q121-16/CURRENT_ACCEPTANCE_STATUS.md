@@ -8,6 +8,14 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+[Recorded facts with bracket policies](RECORDED_ALGORITHM_SOURCE_REPORT.md):
+explicit schema2/source capability,366current pure/cold nodes, formatting and
+architecture PASS. Legacy schema1field/pickle shape preserved; native/client
+task command guards include callback ingress.3Rust tests authored NOT_RUN;
+0native/accounts/build/optimizer/network. Current native artifacts do not
+qualify this extension. Exact native then public accounting/mutation controls
+remain required; attached/Close-All/async-actions/R04R05/16.7/16.8still OPEN.
+
 [Actual Parquet codec](EVENT_PARQUET_REPORT.md):14current source/cold nodes and
 architecture PASS; one exact locked PyArrow25.0.0wheel, three typed fixtures and
 24new files from eight saved public results PASS. No account/native-QuantBT/

@@ -364,6 +364,7 @@ class OrderExecutionBundle:
         from .order_recorded import OrderExecutionRecordedReport
         from .order_risk_observations import OrderRiskObservationPlan
         from .order_business import OrderBusinessResponsePlan
+        from .order_recorded_algorithms import validate_bundle as validate_recorded_bundle
         if self.business_response_plan is not None and type(self.business_response_plan) is not OrderBusinessResponsePlan:
             raise TypeError("business_response_plan must be OrderBusinessResponsePlan")
         if self.risk_observation_plan is not None:
@@ -371,17 +372,7 @@ class OrderExecutionBundle:
                 raise TypeError("risk_observation_plan must be OrderRiskObservationPlan")
             self.risk_observation_plan.validate_bundle(self)
         _tuple(self.recorded_reports, "recorded_reports", OrderExecutionRecordedReport)
-        if self.recorded_reports:
-            if (self.opportunities or self.liquidity_bundle is not None
-                    or self.algorithm_bundle is not None or self.package_bundle is not None
-                    or self.business_response_plan is not None):
-                raise ValueError("recorded_reports cannot mix with synthetic execution inputs")
-            if self.fee_profiles or self.definition_events:
-                raise ValueError("recorded fee-volume/definition revisions are not supported")
-            if any(row.mode != self.profile.report_mode for row in self.recorded_reports):
-                raise ValueError("recorded report mode must match profile.report_mode")
-            if any(row.command.demand_unit not in (None, "lots") for row in self.scheduled_commands):
-                raise ValueError("recorded reports require lots-based commands")
+        validate_recorded_bundle(self)
         liquidity_events = ()
         algorithm_events = ()
         package_events = ()

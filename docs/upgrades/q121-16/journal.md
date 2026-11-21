@@ -1,5 +1,19 @@
 # Q121-16 Journal
 
+## 2026-11-21 - Recorded-Algorithm Versioned Source Integration
+
+Baselinef71a465;[report](RECORDED_ALGORITHM_SOURCE_REPORT.md). Explicit
+RecordedAlgorithmOrderBundleV2 reuses existing native fact/account and task
+authority.366current source/cold nodes, formatting and architecture PASS;
+42new contract/7local/317regression nodes, earlier runs not added.3new Rust
+tests authored NOT_RUN,0native/account/JIT/build/optimizer/network. Independent
+review prompted base-fee/correction/immediate-TIF exclusions, schema-downgrade
+and callback-ingress guards. Legacy DTOfields/pickle shape unchanged; old
+wheel must reject new capability.18genuine initial source/document images plus
+one feedback image, final hosttwohash/exactcleanup indexed. Native/public
+financial proofs and broader P2/asyncactions/R04R05/16.7/16.8remain mandatory.
+No CI/release/default promotion or research rerun.
+
 ## 2026-11-21 - Actual Parquet Codec Qualification
 
 Baseline2b2f5f9;[report](EVENT_PARQUET_REPORT.md). One exactlocked PyArrow25.0.0

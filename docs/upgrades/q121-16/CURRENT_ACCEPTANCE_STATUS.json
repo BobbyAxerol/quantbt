@@ -4,6 +4,25 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "recorded_algorithm_source": {
+      "as_of": "2026-11-21",
+      "report": "docs/upgrades/q121-16/RECORDED_ALGORITHM_SOURCE_REPORT.md",
+      "index": "docs/upgrades/q121-16/recorded_algorithm_source_result.json",
+      "status": "SOURCE_QUALIFIED_NATIVE_AND_PUBLIC_NOT_YET_QUALIFIED",
+      "input_bundle_schema": 2,
+      "capability": "order_recorded_algorithms_v1",
+      "legacy_bundle_fields_unchanged": true,
+      "current_distinct_source_nodes": 366,
+      "new_contract_nodes": 42,
+      "local_source_nodes": 7,
+      "focused_regression_nodes": 317,
+      "new_rust_tests_authored_not_run": 3,
+      "physical_accounts": 0,
+      "native_imports_builds": 0,
+      "optimizer_proposals": 0,
+      "affected_native_artifact_requalification_required": true,
+      "whole_phase_complete": false
+    },
     "actual_parquet_codec": {
       "as_of": "2026-11-21",
       "report": "docs/upgrades/q121-16/EVENT_PARQUET_REPORT.md",

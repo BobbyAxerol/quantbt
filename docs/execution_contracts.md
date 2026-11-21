@@ -147,6 +147,14 @@ distinguishes source/cold rendering from actual installed endpoint acceptance.
 
 ## Certification Levels
 
+The candidate recorded-policy schema2 combines caller-recorded execution facts
+with modeled `ActualFillBracket` commands through the existing financial owner.
+It requires `order_recorded_algorithms_v1`; schema1 remains unchanged. This
+extension is currently [source-qualified only](upgrades/q121-16/RECORDED_ALGORITHM_SOURCE_REPORT.md),
+not an installed/native or venue-attached lifecycle certificate. In particular,
+corrections, nonzero declared spot-base fees, IOC/FOK/post-only and competing
+matching inputs are rejected; callback commands obey the same exclusions.
+
 | Level | Label | Meaning |
 |---:|---|---|
 | 0 | Legacy / unspecified | Backtest ran, but execution-sensitive claims are not certified |

@@ -50116,6 +50116,22 @@ Original cold-join and successor receipt-name failures retained;identity-based
 cold recovery reuses all packets/no account rerun,all costs remain in grant.
 
 <a id="q121-16-7-execution-p0-p3"></a>
+**Recorded-policy source increment /2026-11-21UTC:**
+[Admission](../docs/upgrades/q121-16/RECORDED_ALGORITHM_SOURCE_ADMISSION.md)/
+[report](../docs/upgrades/q121-16/RECORDED_ALGORITHM_SOURCE_REPORT.md),baselinef71a465.
+Explicit frozen RecordedAlgorithmOrderBundleV2/schema2/execution_facts_v1
+requires order_recorded_algorithms_v1; existing schema1fields/defaults/pickle
+shape unchanged. ActualFillBracket tasks reuse existing report/fact accounting;
+no new ledger/matcher.366current source/cold nodes(42new,7local,317regression),
+touched-new-Rust formatting/architecture PASS;3new Rust tests NOT_RUN.
+0native/account/build/JIT/optimizer/network. Reject corrections,nonzero declared
+spot-base fees,immediate/post-only placements,competing fill/product authorities;
+callback ingress checks before staging,subclass/downgrade guarded.19genuine
+preimages(18initial+1feedback),hosttwohash/exactscratchcleanup required/indexed.
+Old artifacts retain historical scopes; new native then actual public causal/
+accounting/retention controls remain mandatory before P2closure. Attached,
+Close-All,asyncactions,R04R05/16.7/16.8stay OPEN;noCIrelease/defaultpromotion.
+
 **Actual Parquet codec result /2026-11-21UTC:**
 [Report](../docs/upgrades/q121-16/EVENT_PARQUET_REPORT.md)/
 [admission](../docs/upgrades/q121-16/EVENT_PARQUET_ADMISSION.md). One exactlocked

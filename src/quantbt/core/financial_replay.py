@@ -15,6 +15,7 @@ from .financial_observations import FinancialObservationPlan, FinancialObservati
 if TYPE_CHECKING:
     from .risk import RiskRequest
     from .order_execution import OrderExecutionBundle
+    from .order_recorded_algorithms import RecordedAlgorithmOrderBundleV2
 
 
 @dataclass(frozen=True, slots=True)
@@ -102,7 +103,7 @@ class FinancialReplayRequest:
     carry_bundle: CarryBundle | None = None
     product_bundle: ProductBundle | None = None
     risk_request: RiskRequest | None = None
-    order_bundle: OrderExecutionBundle | None = None
+    order_bundle: OrderExecutionBundle | RecordedAlgorithmOrderBundleV2 | None = None
     observation_plan: FinancialObservationPlan | FinancialObservationPlanV2 | None = None
     schema_version: int = field(default=1, init=False)
 
@@ -114,10 +115,12 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
     from .order_business import OrderBusinessResponsePlan, required_order_capabilities
     from .order_bar_controller import required_capabilities as controller_capabilities
     from .order_contingent import required_capabilities as contingent_capabilities
+    from .order_recorded_algorithms import required_capabilities as recorded_algorithm_capabilities
     envelope = FinancialExecutionRequestV1.from_mapping(request) if type(request) is dict else request
     request = financial_component(envelope)
     bar_capabilities = controller_capabilities(request)
     bracket_capabilities = contingent_capabilities(request)
+    recorded_capabilities = recorded_algorithm_capabilities(request)
     needs_fx_invalidation = (type(envelope) is not FinancialExecutionRequestV1
                              and validate_fx_invalidation(request))
     order_capabilities = ()
@@ -133,13 +136,14 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
     if type(envelope) is FinancialExecutionRequestV1:
         from ..contracts.compatibility import require_native_boundary
         require_native_boundary(envelope.handshake, native)
-    elif needs_fx_invalidation or order_capabilities or bar_capabilities or bracket_capabilities:
+    elif needs_fx_invalidation or order_capabilities or bar_capabilities or bracket_capabilities or recorded_capabilities:
         from ..contracts.compatibility import BoundaryHandshakeV1, require_native_boundary
         required = set(order_capabilities)
         if needs_fx_invalidation:
             required.add(CAPABILITY)
         required.update(bar_capabilities)
         required.update(bracket_capabilities)
+        required.update(recorded_capabilities)
         require_native_boundary(BoundaryHandshakeV1(required_capabilities=tuple(sorted(required))), native)
 
     if request.observation_plan is not None:
@@ -170,7 +174,9 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
         raise RuntimeError("native wheel lacks compatible product-lifecycle schema; no silent product fallback")
     if request.risk_request is not None and getattr(native, "FINANCIAL_RISK_SCHEMA_VERSION", 0) != request.risk_request.schema_version:
         raise RuntimeError("native wheel lacks compatible financial-risk schema; no silent gross fallback")
-    if request.order_bundle is not None and getattr(native, "ORDER_EXECUTION_SCHEMA_VERSION", 0) != request.order_bundle.schema_version:
+    # V2 retains the base order ABI; its additional reader is capability-gated.
+    order_schema = 1 if recorded_capabilities else (None if request.order_bundle is None else request.order_bundle.schema_version)
+    if request.order_bundle is not None and getattr(native, "ORDER_EXECUTION_SCHEMA_VERSION", 0) != order_schema:
         raise RuntimeError("native wheel lacks compatible order-execution schema; no silent replay-only fallback")
     if request.order_bundle is not None and request.order_bundle.risk_observation_plan is not None:
         request.order_bundle.risk_observation_plan.validate_bundle(request.order_bundle)
