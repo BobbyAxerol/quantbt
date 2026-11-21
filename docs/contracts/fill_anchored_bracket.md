@@ -27,8 +27,12 @@ The algorithm validates owned child/command identity; the basis additionally
 validates task/account/symbol/side and exact report/detail identity. Exact
 integer products accumulate in checked i128. Repeated reports are idempotent;
 conflicting identities, overlapping detail intervals and regressive correction
-bases reject transactionally. Recorded reports plus algorithm ownership remain
-subject to their existing unsupported-combination guard.
+bases reject transactionally. Legacy schema1 still rejects recorded reports
+mixed with algorithms. The explicit `RecordedAlgorithmOrderBundleV2` variant
+permits only its capability-gated original-fill contract; it does not remove
+that legacy guard or admit corrections, synthetic matching or nonzero spot-base
+fees. See the [recorded-policy contract](../upgrades/q121-16/RECORDED_ALGORITHM_SOURCE_ADMISSION.md)
+and [actual public accounting/frontier controls](../upgrades/q121-16/RECORDED_ALGORITHM_PUBLIC_REPORT.md).
 
 First fill means the earliest `(economic_at, report_id)` in the **complete,
 currently available** execution prefix. It does not permit seeing an unavailable

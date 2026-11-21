@@ -4,6 +4,23 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "recorded_feedback_custody_source": {
+      "as_of": "2026-11-21",
+      "report": "docs/upgrades/q121-16/RECORDED_FEEDBACK_CUSTODY_SOURCE_REPORT.md",
+      "index": "docs/upgrades/q121-16/recorded_feedback_custody_source_result.json",
+      "status": "SOURCE_QUALIFIED_ACTUAL_RECORDED_CALLBACK_CONTROLS_NOT_RUN",
+      "source_reds_reproduced": 2,
+      "current_fresh_source_cold_nodes": 67,
+      "new_custody_nodes": 13,
+      "existing_regression_nodes": 50,
+      "guard_nodes": 4,
+      "registered_python_stub_method_calls": 2,
+      "failed_result_getter_retry": false,
+      "actual_financial_accounts": 0,
+      "native_imports_builds": 0,
+      "optimizer_proposals": 0,
+      "whole_phase_complete": false
+    },
     "recorded_algorithm_public": {
       "as_of": "2026-11-21",
       "report": "docs/upgrades/q121-16/RECORDED_ALGORITHM_PUBLIC_REPORT.md",

@@ -50116,6 +50116,31 @@ Original cold-join and successor receipt-name failures retained;identity-based
 cold recovery reuses all packets/no account rerun,all costs remain in grant.
 
 <a id="q121-16-7-execution-p0-p3"></a>
+**Recorded feedback custody source result /2026-11-21UTC:**
+[Report](../docs/upgrades/q121-16/RECORDED_FEEDBACK_CUSTODY_SOURCE_REPORT.md)/
+[index](../docs/upgrades/q121-16/recorded_feedback_custody_source_result.json),
+baseline2827e8b. Two exactmethod REDs kept; one Python adapter error boundary
+recovers readonly partial once beforeclose/preserves nativepartial/originalerror/
+never retries failedgetter; close failure carries alreadyobtainedraw.67fresh
+source/coldnodes(13new+50regression+4guard)/architecturePASS.0actualnative/account/
+build/optimizer/HTTP;2registeredPythonstubcalls separate. All priorPASS/FAIL/
+guardrecoverieskept;ten genuinepreimages/twohosthash/exactcleanup/localcommit
+required/indexed. Rust/economicmath/defaults unchanged; actual14recordedcontrols,
+attached/Close-All/asyncactions/R04R05/16.7/16.8remainmandatory,noCIrelease.
+
+**Recorded feedback custody source continuation /2026-11-21UTC:**
+[Admission](../docs/upgrades/q121-16/RECORDED_FEEDBACK_CUSTODY_SOURCE_ADMISSION.md),
+baseline2827e8b. Independent source review confirms recorded callback preflight
+rejects correctly but can lose available financial partial before owner close.
+Exactmethod RED before patch; narrowly recover detached partial once/preserve
+nativepartial/originalerror/no getterretry; preserve completed result on close
+failure.0native/account/optimizer/build/HTTP; no financialmath/default change.
+Focused custody/work regressions,architecture,ten genuinepreimages/twohosthash/
+exactinactivecleanup/localcommit. New20:15UTCstop/1200allcostseconds/source512MiB/
+scratch64MiB/retained48+8MiB/disk5GiB+120MiB. Fourteen new lifecycle/callback
+controls need separate expectedtrace/runtimeadmission on existing91e5aa78wheel;
+old12accountsnotrerun. Attached/Close-All/asyncactions/R04R05/16.7/16.8mandatory.
+
 **Recorded-policy public accounting result /2026-11-21UTC:**
 [Report](../docs/upgrades/q121-16/RECORDED_ALGORITHM_PUBLIC_REPORT.md)/
 [index](../docs/upgrades/q121-16/recorded_algorithm_public_result.json),baseline1be353f.

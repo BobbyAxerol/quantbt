@@ -1,5 +1,18 @@
 # Q121-16 Journal
 
+## 2026-11-21 - Recorded Feedback Custody Source Repair
+
+Baseline2827e8b;[report](RECORDED_FEEDBACK_CUSTODY_SOURCE_REPORT.md). Submission
+rejection/close failure exactmethod REDs reproduced missing partial; originals
+kept. One Python adapter function repaired for once-only readonly result capture
+before close, existing partial/original exception preservation/no failed-getter
+retry.67fresh source/cold nodes(13new/50regression/4guard),architecturePASS;
+0actualnative/account/JIT/optimizer/build/HTTP. Initial26PASS/guardFAIL and40node
+continuation retained; finalsingle-registry proof reran67, two stub calls not
+financial invocations. Stale schema1/V2bracket doc corrected. Ten genuine images,
+hosttwohash/exactinactivecleanup required/indexed. Actual14recordedcontrols and
+P2/attached/Close-All/asyncactions/R04R05/16.7/16.8OPEN,noCIrelease/defaultchange.
+
 ## 2026-11-21 - Recorded-Algorithm Public Accounting Controls
 
 Baseline1be353f;[report](RECORDED_ALGORITHM_PUBLIC_REPORT.md).12completed

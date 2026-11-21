@@ -34,6 +34,13 @@ dependency boundary; historical constructor counts remain unqualified.
 
 ## Order Of Work
 
+[Feedback error custody source](RECORDED_FEEDBACK_CUSTODY_SOURCE_REPORT.md):
+two reproduced REDs,67fresh source/cold nodes/architecturePASS. Error-path partial
+recovery before close/preserve native partial/original error/no getter retry;
+successful path unaffected.0actualnative/account/build/optimizer, two explicitly
+registered stub method calls. Actual fourteen recorded lifecycle/callback/error
+controls and attached/Close-All/asyncactions/R04R05/16.7/16.8remain mandatory.
+
 [Recorded-policy public](RECORDED_ALGORITHM_PUBLIC_REPORT.md):12completed
 accounts/13financial invocations,49current source/cold nodes/architecture/fullcold
 PASS. ActualVWAP104/final19,986/net-14, once-only cumulative retry, score/compact

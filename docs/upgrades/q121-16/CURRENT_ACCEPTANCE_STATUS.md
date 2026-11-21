@@ -8,6 +8,16 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+[Financial feedback error custody](RECORDED_FEEDBACK_CUSTODY_SOURCE_REPORT.md):
+two exact-method REDs reproduced missing partials at submission rejection and
+close failure. Narrow Python error-boundary repair,67fresh source/cold nodes
+and architecture PASS; no retry of failed result getters, no original-error /
+native-partial replacement or account math change.0actualnative/account/build/
+optimizer/HTTP; two registered Python stub method calls recorded separately.
+Actual recorded lifecycle/callback controls remain required on retained91e5aa78,
+not a source-PASS substitute. Hosttwohash/exactscratchcleanup indexed;
+P2/asyncactions/R04R05/16.7/16.8still OPEN.
+
 [Recorded-policy public accounting](RECORDED_ALGORITHM_PUBLIC_REPORT.md):12new
 completed public accounts/13financial invocations,49current source/cold nodes,
 architecture/fullcold PASS on exact91e5aa78wheel. Actual3@100+2@110anchors104;

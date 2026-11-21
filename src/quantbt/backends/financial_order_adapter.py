@@ -68,8 +68,15 @@ def _feedback_execution(request, module, strategy, callback, component, command_
     factory = getattr(module, "NativeFeedbackSessionCore", None)
     if factory is None or not hasattr(factory, "from_financial_request"):
         raise RuntimeError("native wheel lacks financial feedback owner; no callback replay fallback")
+    result_attempted, last_result = False, None
     def call(name, delegate, *args):
-        return delegate(*args) if work is None else work.call(name, delegate, *args)
+        nonlocal result_attempted, last_result
+        if name == "result":
+            result_attempted = True
+        value = delegate(*args) if work is None else work.call(name, delegate, *args)
+        if name == "result":
+            last_result = value
+        return value
     owner = call("construct", factory.from_financial_request, request)
     calls, original = 0, None
     try:
@@ -96,6 +103,14 @@ def _feedback_execution(request, module, strategy, callback, component, command_
         return native, calls
     except BaseException as error:
         original = error
+        # Decoder/preflight failures may not carry the failed owner's snapshot.
+        # Preserve it before close, without retrying a failed result getter.
+        if not result_attempted:
+            try:
+                if getattr(error, "quantbt_financial_partial", None) is None:
+                    setattr(error, "quantbt_financial_partial", call("result", owner.financial_result))
+            except BaseException as reporting_error:
+                _safe_note(error, f"financial error stopped; partial capture failed: {type(reporting_error).__name__}")
         if work is not None:
             work.recover(owner, error)
         raise
@@ -106,6 +121,12 @@ def _feedback_execution(request, module, strategy, callback, component, command_
             if work is not None:
                 work.cleanup_failed(error)
             if original is None:
+                if last_result is not None:
+                    try:
+                        if getattr(error, "quantbt_financial_partial", None) is None:
+                            setattr(error, "quantbt_financial_partial", last_result)
+                    except BaseException as reporting_error:
+                        _safe_note(error, f"financial cleanup failed; result capture failed: {type(reporting_error).__name__}")
                 raise
             _safe_note(original, "financial owner cleanup failed: " + type(error).__name__)
 
