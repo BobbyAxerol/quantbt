@@ -51997,6 +51997,32 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Current signal/target dependency bridge result /2026-11-21UTC:**
+[Report](../docs/upgrades/q121-16/WFO_CURRENT_BOUNDARY_REPORT.md)/
+[index](../docs/upgrades/q121-16/wfo_current_boundary_result.json).40batchcalls/
+128slots,28captures/92rows/78starts/14queued/156commands-fills;36offUNMEASURED.
+Bothruntimes/ingressmodes/selectedaudit/literalmoney/fullpublicmetadata/fault/
+immediaterecovery/reset/closedbatch/inputrefs/escapedreleasePASS,2actual
+accountfrontiercancels.33currentpure+5publication/architecture/stage/startup/
+coldPASS,exact5860ebed/noSDK/Rust/default/build/optimizer/retry. Twozeroaccount
+startupFAILs/preimages/emptyarchive/costkept;signalinputscoldreused/notrerun.
+Host/twohash/exactcleanup/localcommit required. FiniteRC04bridge,notnew144soak/
+wholeWFO/performance. Otherjoins/R04/R05/P0--P3/16.7/16.8remainOPEN,noCIrelease.
+
+**Current signal/target dependency bridge admission /2026-11-21UTC:**
+[Scope](../docs/upgrades/q121-16/WFO_CURRENT_BOUNDARY_ADMISSION.md),baseline28723f8.
+Originalimmutablefixtures/literaloracles/constructors/invocationcustody onexact
+5860ebed;signal24calls/76slots,target16/52,total40/128one-shot. Shared/per-fold/
+prepared,selectedaudit,off/on,fault/immediaterecovery,precancel/activefrontier/
+reset,closedbatch/inputrefs/escapedoutputs;nativeunitsnotmerged,offUNMEASURED.
+Source/negative/architecture/exactstage/zeroaccountstartup beforefinance,full
+packetsbeforeassertions/coldreadback. Historical144soaks notrerun/renewed.
+FivegenuineDOCSpreimages captured;oneworker/pools1,source512MiB/native2GiB,
+scratch512MiB/retained128MiBplus16publication,reserve5GiBpluswholepeak,
+1800commandsecondsincl120metadata/360custody;hardstop14:00UTC/21:00Vietnam.
+NoSDK/Rust/default/build/JIT/optimizer/fit/network/retry/CIrelease. Host/twohash/
+exactcleanup/localcommit required;otherowners/R04/R05/P0--P3/16.7/16.8OPEN.
+
 **Current prepared dependency bridge result /2026-11-21UTC:**
 [Report](../docs/upgrades/q121-16/PREPARED_CURRENT_BOUNDARY_REPORT.md)/
 [index](../docs/upgrades/q121-16/prepared_current_boundary_result.json).
