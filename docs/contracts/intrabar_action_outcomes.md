@@ -66,7 +66,9 @@ The [source report](../upgrades/q121-16/INTRABAR_ACTION_SOURCE_REPORT.md) record
 source-only tests and synthetic recorded examples. The later
 [native qualification](../upgrades/q121-16/INTRABAR_ACTION_NATIVE_REPORT.md)
 runs166execution/252FFI tests and verifies one exact wheel and its capability;
-no external Python account is run in that artifact increment. Public controls
-and installed consumers remain separate. An older wheel without the sidecar
+no external Python account is run in that artifact increment. The subsequent
+[six actual public controls](../upgrades/q121-16/INTRABAR_ACTION_PUBLIC_REPORT.md)
+verify net action reporting, open runner and two short carried-gap policies
+without financial retry. Final installed consumers remain separate. An older wheel without the sidecar
 remains action-unavailable. Neither source nor metadata success is full public
 accounting parity, installed-consumer or release qualification.

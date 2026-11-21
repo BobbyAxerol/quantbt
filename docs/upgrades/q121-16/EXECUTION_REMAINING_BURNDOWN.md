@@ -7,10 +7,10 @@ later scoped witnesses; unresolved source risks are not confirmed runtime bugs.
 
 | Owner | Already qualified | Genuinely remaining action |
 |---|---|---|
-|P0same-bar execution |Current generic/native chronological controls and primary ambiguity history |Join the exact long/short x open/intrabar entry x gap/both-touch x activation matrix from saved traces; execute only unsupported cells after admission |
+|P0same-bar execution |Current generic/native chronological controls, primary ambiguity history and both actual short MTP carried-gap policies |Finish exact supported matrix reconciliation; do not demand unsupported MTP intrabar/partial-entry Cartesian cells |
 |P1multi-TP |Actual-fill resolution, independent targets, rounding/dust and runner native/public controls |Temporal partial parent/TP, late-fill Q0/VWAP, cancel-reject/fill races and protection/reservation deficits; reuse matching Packet A G01--G03 contracts first |
 |P2venue profiles |Source translation plus modeled native units/trigger/expiry |Separate supported/explicitly rejected attached activation/partial/cancel, Close-All ownership and recorded-report/algorithm combinations; payload validation is not lifecycle proof |
-|EXM04/05closed action |Full-scope episode outcomes and shared action reducers exist |Native authoritative action membership/closure/settlement, once-only net-cost allocation and official display integration. Episode/campaign counts are not action win rates |
+|EXM04/05closed action |Full-scope episodes/shared reducers; native synchronous MTP action membership, once-only costs, official display and six actual controls |Generic/financial/async lifecycle action membership and authoritative completion remain separate; no settlement/cancel closure inferred from flat inventory |
 |P3CountOnly |Current source excludes supported active-terminal/CountOnly overlap; six profile controls plus audit caps0/1 agree |Named supported-path question closed, no Rust fix justified; no claim about arbitrary private-state injection/panic recovery |
 |P3/EXM06final qualification |Source-core/exact-native public controls and selected policy handoff |Final dependency-scoped wheel/sdist/native/installed/docs and execution-specific matched cost qualification; preserve R04/R05gates |
 
@@ -20,6 +20,11 @@ Evidence: [multi-TP public](INTRABAR_MULTI_TP_PUBLIC_REPORT.md),
 [outcome scope](WFO_OUTCOME_SCOPE_REPORT.md),
 [Packet A exact cases](../q121-16-5/NIGHT_PACKET_A_V2_FINAL_REPORT.md),
 [current source ledger](CURRENT_ACCEPTANCE_STATUS.md).
+The [current MTP action/public bridge](INTRABAR_ACTION_PUBLIC_REPORT.md) adds
+sixonce-onlyaccounts/current25853558wheel/fullcold:partialTPstopnet-60.776,
+openrunnerrealized12/closedwinratenull,andshortgapnet179.272/-60.824 withthe
+openingTPinbothpolicies. It does notclose partialparent/venue lifecycle,
+allgenericfinancialactions,legacyaggregatefinite-metricorperformancegates.
 The CountOnly candidate in `rust/crates/quantbt-engine/src/session.rs` was
 reviewed, not patched: active terminal capture requires detail, which selects
 Collect. See [current static qualification](STATIC_CURRENT_BOUNDARY_REPORT.md)

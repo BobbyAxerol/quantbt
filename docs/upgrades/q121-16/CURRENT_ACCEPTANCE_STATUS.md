@@ -21,6 +21,20 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**2026-11-21 actual native MTP campaign actions/short-gap:**
+[Report](INTRABAR_ACTION_PUBLIC_REPORT.md)/[index](intrabar_action_public_result.json).
+Sixonce-onlypublicaccounts/current25853558wheel,all6zeroaccountpreflights/
+literal money/raw-public/accountreconciliation/officialactionJSON-text/fullcold/
+stalesourcerejectionPASS. PartialTPstopnet-60.776=>oneclosed/zero wins;
+openrunnerrealized12/8unitsopen=>closed0/winratenull. ShortgapopeningTP90
+beforelaterextremes,bothpoliciesnet179.272/-60.824.14distinctsource nodes
+(8reuse+6focused),architecturePASS;fourpublication/hosttwohash/exactcleanup
+required. TwoharnessFAILsretained:legacyinfheadertagging/coldbranchmatcher;
+firstaccountcoldreused,only5newafterrecovery,not7accounts. No SDK/Rust/build/
+JIT/optimizer/financialretry. MaxfinancialJSON40092B/native29arrays/1191B/
+6396Bheader. OnlysynchronousnativeMTPaction/cellsscope;partialparent/venue/
+genericfinancialactions/R04/R05/16.7/16.8OPEN,noCIrelease.
+
 **2026-11-21 native campaign action artifact:**
 [Report](INTRABAR_ACTION_NATIVE_REPORT.md)/[index](intrabar_action_native_result.json).
 166execution/252FFI currentfullrosterPASS,zeroignored/filtered;fivenewtests

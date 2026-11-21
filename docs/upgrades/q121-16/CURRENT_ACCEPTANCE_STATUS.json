@@ -4,6 +4,26 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "native_campaign_action_public": {
+      "as_of": "2026-11-21",
+      "report": "docs/upgrades/q121-16/INTRABAR_ACTION_PUBLIC_REPORT.md",
+      "index": "docs/upgrades/q121-16/intrabar_action_public_result.json",
+      "status": "PASS_SIX_ACTUAL_PUBLIC_ACCOUNTS_AND_FULL_COLD",
+      "financial_invocations": 6,
+      "financial_retries": 0,
+      "first_account_cold_reused_after_harness_fail": true,
+      "distinct_source_nodes": 14,
+      "source_nodes_reused": 8,
+      "source_nodes_successor": 6,
+      "new_mirrored_short_gap_policies": 2,
+      "max_financial_json_bytes": 40092,
+      "max_native_array_count": 29,
+      "max_native_array_bytes": 1191,
+      "max_native_header_bytes": 6396,
+      "whole_phase_complete": false,
+      "final_custody_required": true,
+      "ci_release_default_promotion": false
+    },
     "native_campaign_action_artifact": {
       "as_of": "2026-11-21",
       "report": "docs/upgrades/q121-16/INTRABAR_ACTION_NATIVE_REPORT.md",

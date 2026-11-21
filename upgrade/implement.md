@@ -50116,6 +50116,37 @@ Original cold-join and successor receipt-name failures retained;identity-based
 cold recovery reuses all packets/no account rerun,all costs remain in grant.
 
 <a id="q121-16-7-execution-p0-p3"></a>
+**Native campaign action actual-public admission /2026-11-21UTC:**
+[Contract](../docs/upgrades/q121-16/INTRABAR_ACTION_PUBLIC_ADMISSION.md),baseline514ed95.
+Exactlysixonce-onlypublicaccounts onqualified25853558wheel,no build/research/
+optimizerreplay. Existingtypedfixtures/forwarding:longladder/partialTPstop/
+stopfirst/openrunnerfunding,andgenuinelymissingmirroredshortcarriedgap both
+OHLC/OLHCpolicies. Independentliteral fills/fee/funding/net/closeddenominator;
+openrunnerwinratenull,actualnativeIDs/once-onlycosts/commonJSON-text/fullcold/
+stalesource/copy checks. Genuine6docpreimages/source-harness-artifactpins,
+pure/architecture/freshstage/zeroaccountall6preflightbeforeexecute;debit/raw/
+public/reportbeforeassertions,neverretryfinancialintent. Fixed-inputforecast
+plusfullmeasuredcaps,notstaticboundclaim. 60min/21Nov15:00UTC/900guarded+
+120metadata+360custody within1380seconds,180percommand,oneworker/thread,
+RSS512MiBsource/2GiBnative,scratch128MiB/retained64MiBplus16publication,
+5GiBreservepluswholepeak208MiB. Hosttwohash/exactcleanup/localcommitrequired.
+No JIT/network/CIrelease/defaultpromotion. Partialparent/venue/generic-financial
+actions/fullP0--P3/R04/R05/16.7/16.8remainmandatory,notwaivedbythesesixcases.
+
+Current [public report](../docs/upgrades/q121-16/INTRABAR_ACTION_PUBLIC_REPORT.md)/
+[index](../docs/upgrades/q121-16/intrabar_action_public_result.json):sixonce-only
+accounts/current25853558wheel,all6zeroaccountpreflights/literal fills-fee-funding/
+equity/fullactionroster/officialJSON-text/fullcold/stalesourcePASS. PartialTP
+stopnet-60.776=oneclosedloss;openrunner12realized/8open/closedwinratenull.
+MirroredshortgapTP90atopeninbothpoliciesbeforelaterextremes,nets179.272/-60.824.
+14distinctsource nodes(8exactreuse+6focused),architecturePASS;fourpublication/
+hosttwohash/exactcleanuprequired. Headerinf/coldbranchmatcherFAILsretained,
+fulloriginalpackets/costkept,onefirstaccountcoldrecoveredthenonly5new,not7.
+No SDK/Rust/accountingchange/build/JIT/optimizer/retry. Fixedactualcapsfinancial
+40092B/native29arrays1191B/6396Bheader;notgeneralstaticbound. Onlysupported
+synchronousMTPactions/twoshortgapcellsscope;partialparent/venue/genericfinancial
+actions/legacyaggregatefinite metrics/R04/R05/16.7/16.8stillOPEN,noCIrelease.
+
 **Native campaign action artifact admission /2026-11-21UTC:**
 [Contract](../docs/upgrades/q121-16/INTRABAR_ACTION_NATIVE_ADMISSION.md),baseline9b7287a.
 Source272distinctnodes/fourpublicationPASS alreadyretained;nowonlyaffected

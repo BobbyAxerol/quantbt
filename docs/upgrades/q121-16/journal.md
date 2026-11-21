@@ -1,5 +1,22 @@
 # Q121-16 Journal
 
+## 2026-11-21 - Actual Public MTP Actions And Mirrored Short Gap
+
+Baseline514ed95;[report](INTRABAR_ACTION_PUBLIC_REPORT.md)/
+[index](intrabar_action_public_result.json). Sixonce-onlypublicaccounts/exact
+25853558wheel,zeroaccountall6preflight/literalfills-fee-funding-net/account
+reconciliation/publicJSON-text/fullcold/stalesourcePASS. PartialTPstopone
+closedloss-60.776;openrunnerrealized12/8unitsopen/closedwinratenull. Short
+gapTP90atopenbothpoliciesbeforelaterextremes,nets179.272/-60.824. Source14
+distinct(8exactreuse+6focused),architecturePASS;fourpublication/hosttwohash/
+exactcleanuprequired. FirstheadermeasurementFAILhaslegacyCAGR/PFinf;raw/full
+outputkept,existingnonfinitetags,coldrecoverywithoutaccountreplay,only5new
+controls. BranchmatcherFAILalso retained;freshbranchnegativeadded,noengine/
+accountingchange. Measuredcapsfinancial40092B/native29arrays1191B/6396Bheader.
+No financialretry/optimizer/build/JIT/network/defaultchange. NativeMTPscopeonly,
+partialparent/venue/genericfinancialactions/legacyaggregatefinite metrics/
+R04/R05/16.7/16.8OPEN,noCIrelease. Genuine7documentpreimages/allFAILskept.
+
 ## 2026-11-21 - Native Campaign Action Current Artifact
 
 Baseline9b7287a;[report](INTRABAR_ACTION_NATIVE_REPORT.md)/

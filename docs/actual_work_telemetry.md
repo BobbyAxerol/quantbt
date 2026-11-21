@@ -645,6 +645,11 @@ The later [native artifact increment](upgrades/q121-16/INTRABAR_ACTION_NATIVE_RE
 qualifies166execution/252FFI units and one exact supporting wheel. Its Python
 consumer is metadata-only; actual endpoint financial parity and final installed
 consumers remain separate, and test counts are not physical account starts.
+The [six subsequent public controls](upgrades/q121-16/INTRABAR_ACTION_PUBLIC_REPORT.md)
+now qualify actual supported MTP action/net-cost/open-runner reporting and two
+short carried-gap policies. Their six durable native debits count six accounts;
+cold recovery/report reduction adds zero accounts. This does not automatically
+establish whole-WFO actual-work lineage, async package completion or a new soak.
 
 Historical work/resource receipts also require separate native-producer and
 actual Python-owner source bindings. A wheel hash, version number or shared
