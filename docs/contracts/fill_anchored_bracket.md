@@ -115,3 +115,13 @@ See the [source admission](../upgrades/q121-16/FILL_ANCHORED_BRACKET_SOURCE_ADMI
 and [current report](../upgrades/q121-16/FILL_ANCHORED_BRACKET_SOURCE_REPORT.md).
 Source tests do not certify a compiled wheel, matching/accounting parity or
 venue-native attached protection. Those require separate actual native proof.
+
+The later [recorded lifecycle report](../upgrades/q121-16/RECORDED_LIFECYCLE_PUBLIC_REPORT.md)
+qualifies named actual V2 spot/position and callback/error controls. Native-local
+cancel is immediate; client cancellation uses declared latency/received state.
+A pre-cancel execution reported after resources are reallocated stays an actual
+fact and may produce an explicit transient CurrencyShortfall and safe algorithm
+Incomplete. Complete account NAV is not complete policy/action protection.
+Do not hide that discrepancy, discard the fill or call the two loci policy-
+equivalent merely because final money matches. Attached venue lifecycle and
+Close-All ownership still need their own qualification.

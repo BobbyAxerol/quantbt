@@ -4,6 +4,27 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "recorded_lifecycle_public": {
+      "as_of_utc": "2026-11-21",
+      "report": "docs/upgrades/q121-16/RECORDED_LIFECYCLE_PUBLIC_REPORT.md",
+      "index": "docs/upgrades/q121-16/recorded_lifecycle_public_result.json",
+      "status": "SIXTEEN_SCOPED_CONTROLS_FINANCIAL_AND_ERROR_CUSTODY_QUALIFIED",
+      "qualified_controls": 16,
+      "financial_invocations": 17,
+      "harness_aborted_accounts_retained": 1,
+      "bounded_incomplete_control_replacements": 1,
+      "complete_public_results": 11,
+      "expected_original_errors_with_full_partials": 5,
+      "current_distinct_source_cold_publication_nodes": 93,
+      "qualified_actual_fill_rows": 51,
+      "qualified_actual_received_snapshots": 22,
+      "native_race_policy_incomplete_with_discrepancy": ["L01", "L05"],
+      "clean_risk_or_venue_equivalence_claim": false,
+      "completed_account_reruns": 0,
+      "optimizer_proposals": 0,
+      "native_builds": 0,
+      "whole_phase_complete": false
+    },
     "recorded_feedback_custody_source": {
       "as_of": "2026-11-21",
       "report": "docs/upgrades/q121-16/RECORDED_FEEDBACK_CUSTODY_SOURCE_REPORT.md",

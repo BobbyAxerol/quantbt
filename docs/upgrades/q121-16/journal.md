@@ -1887,3 +1887,19 @@ preserve localbar0/metric audit-plus-score; no account rerun. Batch getter absen
 killed-child terminalworkUNKNOWN,auxiliarythreadplan4/sampledoneOSthread and
 test-owned callbackreuse explicit. Host/twohash/exactscratchcleanup required.
 Otherowners/work/P0--P3/16.7/16.8 remainOPEN,noCIrelease.
+## 2026-11-21 UTC - Actual Recorded Lifecycle And Feedback Qualification
+
+[Report](RECORDED_LIFECYCLE_PUBLIC_REPORT.md)/
+[index](recorded_lifecycle_public_result.json), baseline0ce770c.
+Sixteen qualified controls/seventeen charged financial invocations; one
+instrumentation-aborted original and one bounded replacement retained. Eleven
+complete public results/five original expected errors with full native partials;
+93current source/cold/publication nodes,architecture/fullcold PASS. Fifty-one
+qualified fills/fees,22received snapshots,actual long/short position checks.
+Native pre-cancel late fills retain transient CurrencyShortfall and safe policy
+Incomplete; same final money is not policy parity. No warning erased, failed
+account relabeled,completed account rerun,production/Rust/build/optimizer change.
+Seven guarded FAILs and premature zero-account surface disclosure kept; all
+source/cold recoveries and the incomplete-control replacement preregistered.
+Hosttwohash/exactinactivecleanup/localcommit indexed; attached/Close-All/async
+actions/R04R05/16.7/16.8still mandatory, no CI/release/default promotion.

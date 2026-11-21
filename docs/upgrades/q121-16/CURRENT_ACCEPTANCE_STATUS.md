@@ -8,14 +8,28 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+[Recorded lifecycle and actual feedback](RECORDED_LIFECYCLE_PUBLIC_REPORT.md):
+16qualified controls/17financial invocations (one retained instrumentation
+abort and one bounded replacement),93current source/cold/publication nodes,
+architecture/fullcold PASS. Eleven complete public results and five expected
+original errors with full native partials;51qualified fill rows/fees,22actual
+received snapshots. Long/short positions,partial/cancel race,lateparent anchor,
+trigger-not-fill,no-op static parity and original-error/rollback custody checked.
+Native late-fill cases correctly retain CurrencyShortfall and safe policy
+Incomplete despite complete money; client policy differs. No clean-risk/venue/
+closed-action/full-phase claim. All FAILs and old accounts preserved;0completed
+account reruns/build/optimizer/network. Hosttwohash/exactcleanup indexed;
+attached/Close-All/asyncactions/R04R05/16.7/16.8remain mandatory.
+
 [Financial feedback error custody](RECORDED_FEEDBACK_CUSTODY_SOURCE_REPORT.md):
 two exact-method REDs reproduced missing partials at submission rejection and
 close failure. Narrow Python error-boundary repair,67fresh source/cold nodes
 and architecture PASS; no retry of failed result getters, no original-error /
 native-partial replacement or account math change.0actualnative/account/build/
 optimizer/HTTP; two registered Python stub method calls recorded separately.
-Actual recorded lifecycle/callback controls remain required on retained91e5aa78,
-not a source-PASS substitute. Hosttwohash/exactscratchcleanup indexed;
+At that source-only cutoff actual controls were missing; the later named
+lifecycle report above supplies them on91e5aa78, not all venue/action coverage.
+Hosttwohash/exactscratchcleanup indexed;
 P2/asyncactions/R04R05/16.7/16.8still OPEN.
 
 [Recorded-policy public accounting](RECORDED_ALGORITHM_PUBLIC_REPORT.md):12new

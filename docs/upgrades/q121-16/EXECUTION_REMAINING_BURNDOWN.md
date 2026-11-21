@@ -9,7 +9,7 @@ This register does not waive missing requirements or certify full-phase PASS.
 |---|---|---|
 |P0same-bar execution |Current chronological/short-gap/joint-risk controls, supported-route matrix, canonical non-null export repair and actual typed Parquet codec |Complete current installed non-null export and affected artifact joins; preserve default pandas nested-ID conversion limitation; do not demand unsupported Cartesian backend cells |
 |P1multi-TP |Actual-fill resolution/quotas, seven temporal accounts and three relative-stop expiry/retention accounts with complete history/frontier parity |Final supported lifecycle matrix. Expired retries can hit MAXIMUM_ACTIONS and cancel remaining TP; no full-protection/venue equivalence claim |
-|P2venue profiles |Source translation, modeled native units/trigger/expiry, explicit recorded/algorithm V2, exact artifact and twelve public accounting/knowledge controls |Remaining recorded branches/callback/cancel races, attached activation/partial/cancel and Close-All ownership; named accounting controls are not whole venue lifecycle proof |
+|P2venue profiles |Source translation, modeled native units/trigger/expiry, explicit recorded/algorithm V2, exact artifact, twelve prior controls and sixteen later lifecycle/callback/error/position controls |Attached activation/partial/cancel and Close-All ownership; native recorded late-fill policy can safely stop with explicit discrepancies, not clean-risk or whole venue lifecycle proof |
 |EXM04/05closed action |Full-scope episodes/shared reducers; native synchronous MTP action membership, once-only costs, official display and six actual controls |Generic/financial/async lifecycle action membership and authoritative completion remain separate; no settlement/cancel closure inferred from flat inventory |
 |P3CountOnly |Current source excludes supported active-terminal/CountOnly overlap; six profile controls plus audit caps0/1 agree |Named supported-path question closed, no Rust fix justified; no claim about arbitrary private-state injection/panic recovery |
 |P3/EXM06final qualification |Source-core/exact-native public controls and selected policy handoff |Final dependency-scoped wheel/sdist/native/installed/docs and execution-specific matched cost qualification; preserve R04/R05gates |
@@ -34,12 +34,21 @@ dependency boundary; historical constructor counts remain unqualified.
 
 ## Order Of Work
 
+[Recorded lifecycle/feedback](RECORDED_LIFECYCLE_PUBLIC_REPORT.md):16qualified
+controls/17charged financial invocations,93current source/cold/publication nodes,
+architecture/fullcold PASS.51qualified fills/22received snapshots; five expected
+errors retain full actual partials/NAVnull. Original L09instrumentation abort
+and bounded replacement charged; no completed-account rerun. Exact warnings /
+safety stop preserved for native late-fill races, not claimed policy success.
+The registered generic recorded lifecycle/callback roster is now qualified;
+attached/Close-All/asyncactions/R04R05/16.7/16.8remain required.
+
 [Feedback error custody source](RECORDED_FEEDBACK_CUSTODY_SOURCE_REPORT.md):
 two reproduced REDs,67fresh source/cold nodes/architecturePASS. Error-path partial
 recovery before close/preserve native partial/original error/no getter retry;
 successful path unaffected.0actualnative/account/build/optimizer, two explicitly
-registered stub method calls. Actual fourteen recorded lifecycle/callback/error
-controls and attached/Close-All/asyncactions/R04R05/16.7/16.8remain mandatory.
+registered stub method calls. Later named lifecycle controls above supply the
+actual proof; attached/Close-All/asyncactions/R04R05/16.7/16.8remain mandatory.
 
 [Recorded-policy public](RECORDED_ALGORITHM_PUBLIC_REPORT.md):12completed
 accounts/13financial invocations,49current source/cold nodes/architecture/fullcold

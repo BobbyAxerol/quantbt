@@ -50116,6 +50116,36 @@ Original cold-join and successor receipt-name failures retained;identity-based
 cold recovery reuses all packets/no account rerun,all costs remain in grant.
 
 <a id="q121-16-7-execution-p0-p3"></a>
+**Recorded lifecycle/callback result /2026-11-21UTC:**
+[Report](../docs/upgrades/q121-16/RECORDED_LIFECYCLE_PUBLIC_REPORT.md)/
+[index](../docs/upgrades/q121-16/recorded_lifecycle_public_result.json),baseline0ce770c.
+16qualified controls/17financial invocations including1retained harnessabort and
+1bounded interruptedcontrol replacement;11complete publicresults/5expected
+originalerrors withfullnativepartials.93current source/cold/publicationnodes,
+architecture/fullcoldPASS;51qualifiedfills/22receivedsnapshots. Native latefill
+races preserve CurrencyShortfall/safe policyIncomplete,notcleanrisk;client
+money matches butpolicy differs. Fullcapture/error/ownership/rollback/noopstatic/
+stoplimit/lateparent/longshortposition proofs,allFAILs retained.0completedaccount
+reruns/production/Rust/build/optimizer/network;exact91e5aa78wheel unchanged.
+250arrays/92548Bheader/143198Bpacket/3121BJSON withinunchangedcaps. Hosttwohash/
+exactinactivecleanup/localcommitindexed. Attached/Close-All/asyncactions/R04R05/
+16.7/16.8remainmandatory,noCIrelease/defaultpromotion.
+
+**Recorded lifecycle/callback continuation /2026-11-21UTC:**
+[Admission](../docs/upgrades/q121-16/RECORDED_LIFECYCLE_PUBLIC_ADMISSION.md),
+baseline0ce770c. Sixteen once-only public controls on existing91e5aa78wheel:
+partial/cancel race,lateparent/frozenanchor,stoplimit triggerwithoutfill,terminal
+activation,actualreceived callback/noop,originaluser/preflight/financialerrors
+withfullpartial custody,pluslong/shortposition counterparts. Independentreview
+corrected native-local zero-latency assumption BEFORE accounts;late reports
+must have economic fills before effective cancel,not merely earlier receipt.
+No oldaccount/optimizer rerun/build/network/default/CIrelease. Source/cold/
+negative/architecture then fresh exactstaging/preflight before accounts;new
+22:30UTCstop/3600allcostseconds/source512MiB/native2GiB/scratch128MiB/
+retained128+8MiB/disk5GiB+264MiB. Fullraw/contextbeforeassertions,hosttwohash/
+exactinactivecleanup/localcommit required;attached/Close-All/asyncactions/R04R05/
+16.7/16.8remainmandatory,not phasecompletion.
+
 **Recorded feedback custody source result /2026-11-21UTC:**
 [Report](../docs/upgrades/q121-16/RECORDED_FEEDBACK_CUSTODY_SOURCE_REPORT.md)/
 [index](../docs/upgrades/q121-16/recorded_feedback_custody_source_result.json),
