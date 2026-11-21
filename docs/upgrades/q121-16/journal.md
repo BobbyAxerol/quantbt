@@ -1,5 +1,20 @@
 # Q121-16 Journal
 
+## 2026-11-21 - Public Bracket Preparation Finds Premature Grid Binding
+
+Baseline9d74d39;[report](FILL_ANCHORED_BRACKET_PUBLIC_PREPARATION_REPORT.md)/
+[diagnosis](FILL_ANCHORED_BRACKET_GRID_DIAGNOSIS.md).105currentpure/architecture
+PASS,12immutable request/expectation fingerprints exported,0accounts/stage/
+native/build/optimizer/JIT/network. Original103/104executions retained, notextra
+definitions. Newsidecar fullpacket/readback/failure andcash/positionjournal
+negatives qualified. Builderreview found configuregrid1beforedefinitiongrid5
+andfirstdecide2conflict;runtimeguardblockswholequeuebeforeaccounts. Recommend
+initialgridbindingatfirstpermittedtransactionaldecide,keepimmutabilityafterward;
+actualRustintegration/nativefix/artifact qualification remains. K09fractionstop
+strengthenedprospectively106->95versuspre-rounded105->90, nofinanceexpectation
+retune. Agentimages/allcostskept,finalhost/twohash/exactscratchcleanuprequired.
+P0--P3/16.7/16.8stillOPEN,noCIrelease/defaultpromotion.
+
 ## 2026-11-21 - Actual-Fill Bracket Native Artifact
 
 Baselinead8aca0pluscapability-testfixture;[report](FILL_ANCHORED_BRACKET_NATIVE_REPORT.md).

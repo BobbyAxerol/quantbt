@@ -50116,6 +50116,40 @@ Original cold-join and successor receipt-name failures retained;identity-based
 cold recovery reuses all packets/no account rerun,all costs remain in grant.
 
 <a id="q121-16-7-execution-p0-p3"></a>
+**Public preparation/effective-grid finding /2026-11-21UTC:**
+[Report](../docs/upgrades/q121-16/FILL_ANCHORED_BRACKET_PUBLIC_PREPARATION_REPORT.md)/
+[diagnosis](../docs/upgrades/q121-16/FILL_ANCHORED_BRACKET_GRID_DIAGNOSIS.md).
+105current pure/negative/architecture PASS;12immutable requests/expectations/
+fingerprints exported, all12accountslots unused. Source builderreview found
+configure_algorithms prematurelybindsgrid1beforedefinitiongrid5at0,firstdecide2
+thenrejectschange. Explicitruntimeholdguardblocksallstage/accountdispatch.
+Do notskipcase,nativereplayorclaimeconomics. Recommenddeferinitialbindingto
+existingtransactionalfirstdecide;preservepostbindimmutability/legacy/fees/risk/
+numeric/scheduler,requireactualRustintegrationred/green+source/nativeartifact
+qualificationbeforefreshpublicsuccessor. K09fractionstopregisteredbeforeany
+outcome distinguishescorrect106->95frompremature105->90;financesunchanged.
+103/104earlierexecutions/agentimages/allcostskept. Finaltwohash/hostcleanup/
+commitrequired;P0--P3/16.7/16.8notclosed,noCIrelease.
+
+**Actual-fill public controls admission /2026-11-21UTC:**
+[Contract](../docs/upgrades/q121-16/FILL_ANCHORED_BRACKET_PUBLIC_ADMISSION.md),
+baseline9d74d39/current885cbbdfwheel; nativecustody147030pins/twohash/scratch0
+complete.12newonce-onlypublicclinicalaccounts: first/full/terminal/strictpartial,
+TPpartial+stop,minimumfee,actualanchormutation,futureprefix,grid5,matchedlegacy,
+first/fullshort. Exactopportunities/clocks/expectedquantities/NAVdeclaredbefore
+outcomes. Notalpha/venuecalibration,nooptimizer/studyrerun/newbuild/defaultchange.
+Two disjoint source writers; no guardedtestswhilewriterslive. Pure/negative/
+architecturebeforefreshstage/zeroaccountpreflight, thenoneguardedcasepercommand.
+Capturefullnative beforepublicadapter,includingnewcallablesidecarinexplicit
+metadata;fullreport/showmetrics andcoldaccounting/prefix/legacycomparisons.
+Keepcaps256arrays/256KiBheader/4MiBnative,256KiBfinance/2MiBpublic; measured
+prospectivefixtureadmissionnotuniversalstaticproof,overflowretained/stops.
+Hardstop21Nov19:00UTC,2400commandsecondsincl120metadata/360custody,1800inherited
+measuredguard,120/account/180other,oneworker/thread/RSS2GiBruntime/512MiBsource,
+scratch128MiB/retained128MiBplus16publication,5GiBreservepluswhole272MiBpeak.
+Genuine9docpreimages/hosttwohash/exactcleanup/localcommitmandatory. No account
+retry/captrimming/network/JIT/CIrelease; fullP0--P3/16.7/16.8scope stays intact.
+
 **Actual-fill native result /2026-11-21UTC:**
 [Report](../docs/upgrades/q121-16/FILL_ANCHORED_BRACKET_NATIVE_REPORT.md).
 793engine/166execution/254FFI current unfiltered unitsPASS,35newsubsetincluded.

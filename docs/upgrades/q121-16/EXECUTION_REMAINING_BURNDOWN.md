@@ -34,6 +34,14 @@ dependency boundary; historical constructor counts remain unqualified.
 
 ## Order Of Work
 
+[Public preparation](FILL_ANCHORED_BRACKET_PUBLIC_PREPARATION_REPORT.md) now
+qualifies105cold witnesses/12recipes but all12accounts are still unused. Fix
+the verified [premature grid binding](FILL_ANCHORED_BRACKET_GRID_DIAGNOSIS.md)
+under a separate source/native admission before public runtime; no blanket
+grid1fallback, removed case or account rerun. Current hold is a concrete source
+issue, not an economic failure or evidence that unit/build qualification proves
+the entire public lifecycle.
+
 Current [actual-fill bracket source](FILL_ANCHORED_BRACKET_SOURCE_REPORT.md)
 closes the missing source composition of shared relative levels/quotas with
 the existing partial-parent lifecycle.724source/format/architecture PASS,

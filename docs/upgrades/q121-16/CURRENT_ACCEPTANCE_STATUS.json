@@ -4,6 +4,17 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "fill_anchored_bracket_public_preparation": {
+      "as_of": "2026-11-21",
+      "report": "docs/upgrades/q121-16/FILL_ANCHORED_BRACKET_PUBLIC_PREPARATION_REPORT.md",
+      "status": "SOURCE_QUALIFIED_RUNTIME_HELD_EFFECTIVE_GRID_LIFETIME",
+      "distinct_current_source_nodes": 105,
+      "registered_physical_accounts": 12,
+      "attempted_physical_accounts": 0,
+      "source_grid_inconsistency_verified": true,
+      "native_counterexample_or_fix_not_yet_executed": true,
+      "whole_phase_complete": false
+    },
     "fill_anchored_bracket_native": {
       "as_of": "2026-11-21",
       "report": "docs/upgrades/q121-16/FILL_ANCHORED_BRACKET_NATIVE_REPORT.md",

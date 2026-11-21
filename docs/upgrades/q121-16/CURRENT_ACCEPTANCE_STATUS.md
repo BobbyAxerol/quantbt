@@ -8,6 +8,15 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+[Actual-fill public preparation](FILL_ANCHORED_BRACKET_PUBLIC_PREPARATION_REPORT.md)
+has105current pure/negative nodes and architecture PASS,12immutable requests/
+literal expectations exported. **0public accounts attempted; runtime HELD** by
+an explicit guard. Source review found premature initial-grid binding before an
+effective definition; [diagnosis](FILL_ANCHORED_BRACKET_GRID_DIAGNOSIS.md) requires
+a narrow lifetime repair and native integration/artifact proof first. Do not
+call cold builder/codec arithmetic an actual account PASS or skip the grid case.
+No optimizer/build/network/CI/release in this preparation lane; scope stays open.
+
 [Actual-fill native artifact](FILL_ANCHORED_BRACKET_NATIVE_REPORT.md):793engine/
 166execution/254FFI unfiltered current units PASS,35new witnesses included.
 One default offline wheel885cbbdf...,exact RECORD/origin/24-capability descriptor/
