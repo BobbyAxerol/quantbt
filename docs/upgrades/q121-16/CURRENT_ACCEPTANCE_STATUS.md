@@ -21,6 +21,18 @@ No account or optimizer rerun was used for the final preset/U08closeout.
 
 ## Q121-16.7 Current Source Progress
 
+**2026-11-21 current signal/target WFO dependency bridge:**
+[Report](WFO_CURRENT_BOUNDARY_REPORT.md)/[index](wfo_current_boundary_result.json).
+40actual batchcalls/128inputslots;28captures/92rows/78measuredstarts/14queued,
+156commands/fills;36offslotsUNMEASURED. Originalbothruntimes/ingressmodes/
+selectedaudit/literalmoney/fullpublicmetadata parity,4postnativefaults/immediate
+recovery,2actualaccount-frontiercancels/reset/closedbatch/inputrefs/escaped
+release PASS on5860ebed.33current source+5publication nodes,architecture/
+freshstage/startup/fullcoldPASS;twozeroaccountstartupFAILs/preimageskept,
+nofinancialretry/SDK/Rust/build/optimizer/defaultchange. Host/twohash/exact
+cleanup required byindex. FiniteRC04bridge,notnew144soak/wholeWFOorperformance.
+Static/R1/scalarprocess/routedjoins,R04/R05/P0--P3/16.7/16.8remainOPEN.
+
 **2026-11-21 current prepared dependency bridge:**
 [Report](PREPARED_CURRENT_BOUNDARY_REPORT.md)/
 [index](prepared_current_boundary_result.json).16actualbatchcalls/192slots,

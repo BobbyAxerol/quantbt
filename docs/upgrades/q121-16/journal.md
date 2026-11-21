@@ -1,5 +1,21 @@
 # Q121-16 Journal
 
+## 2026-11-21 - Current Signal And Target WFO Boundaries
+
+Previous increment28723f8 closed finiteprepared dependencyboundaries. Current
+[report](WFO_CURRENT_BOUNDARY_REPORT.md)/[index](wfo_current_boundary_result.json)
+uses originalfixtures/constructors/invocationoracles onexact5860ebed.40calls/
+128slots,28captures/92rows/78starts/14queued/156commands-fills;36offslots
+UNMEASURED. Bothscore/audit/ingress/fullpublicmetadata/fault-immediaterecovery/
+reset/closedbatch/inputrefs/escapedoutput/release andactualfrontiercancelsPASS.
+33currentpure/5publication/architecture/stage/startup/fullcoldPASS. First
+twozeroaccountstartupFAILs/emptyarchive/preimages/cost retained; independent
+review caught dataclasswrapper/closedexception mistakes beforefinance. Original
+signalinputs/receipt coldreused,targetpreparedonce;noaccount/optimizerretry,
+SDK/Rust/default/build/JIT/networkchange. FivegenuineDOCSpreimages,host/twohash/
+exactcleanup/localcommit required. FiniteRC04bridge,notrenewed144soak/whole
+WFO/performance. Static/R1/scalarprocess/routedjoins,R04/R05/P0--P3/16.7/16.8OPEN.
+
 ## 2026-11-21 - Current Prepared Projection And Owner Boundaries
 
 Previous goal turn PROGRESS (`12fc953`) proved source census,notruntime. Current

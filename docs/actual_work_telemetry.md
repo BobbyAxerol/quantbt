@@ -629,3 +629,12 @@ post-native adaptation errors and escaped outputs. Its14captured batches have
 unmeasured. FullSession,target and intrabar calendars stay separate. This is
 not automatic whole-WFO lineage,universal scored-bar equality or a renewed
 historical resource-soak certificate.
+
+The [current signal/target WFO boundary bridge](upgrades/q121-16/WFO_CURRENT_BOUNDARY_REPORT.md)
+adds40finite batch calls, preserving the original independent-account fold
+contract and selected-audit retention. Its28captures contain78measured starts
+and14attested queued rows;36offslots remain unmeasured. Generic FullSession
+and direct-target metric calendars stay distinct. Reset preserves compatible
+immutable WFO batches; do not apply the different prepared-evaluation stale
+generation contract. Full native/public/work/metadata and escaped-output
+checks qualify this dependency bridge, not whole-study lineage or a new soak.
