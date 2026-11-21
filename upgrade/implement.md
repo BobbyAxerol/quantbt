@@ -51997,6 +51997,20 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Current routed-report dependency bridge admission /2026-11-21UTC:**
+[Scope](../docs/upgrades/q121-16/ROUTED_REPORT_CURRENT_ADMISSION.md),baseline3f2bbde,
+REGISTERED_NOT_RUN. Exactly21savedcases/187files/116packets,fullmanifest/hash
+reverification;restoreonlyallowlistedpublicresult/plan/work types,exactcurrent
+report/ledger consumers,originalsourceoracles/hashcheckedGitmetricbaseline.
+Missingauthority/off/failedoutertask/completedphysicaldispatch andcashcarry
+rejection remainseparate. Pure/negative/architecture beforeactualcoldbridge;
+source-only/noSDKruntime/native/JIT/account/optimizer/fit/build/network/CIrelease.
+Source512MiB/scratch64MiB/retained64MiBplus16publication,1200commandseconds
+incl120metadata/360custody,hardstop14:00UTC/21:00Vietnam,reserve5GiBpluswholepeak.
+FivegenuineDOCSpreimages captured;fullsource/packet/helperpins,host/twohash/
+exactcleanup/localcommit required. Draftnotqualified;otherboundaries and
+R04/R05/P0--P3/16.7/16.8remainOPEN,norepeatedrouted144soak.
+
 **Current signal/target dependency bridge result /2026-11-21UTC:**
 [Report](../docs/upgrades/q121-16/WFO_CURRENT_BOUNDARY_REPORT.md)/
 [index](../docs/upgrades/q121-16/wfo_current_boundary_result.json).40batchcalls/
