@@ -1,5 +1,19 @@
 # Q121-16 Journal
 
+## 2026-11-21 - Relative Stop Expiry And Retention
+
+Baseline4a035ab;[report](FILL_BRACKET_EXPIRY_REPORT.md). Threeonce-onlyaccounts/
+060028d6/fullcoldPASS;228NAVsamples/162frontiers,allrequestedhistorybits and
+frontierfieldsagreeaudit/score/compact. Stop6expires5whileTP4working atfirst
+boundary;TPGTD100unchanged,subsequentboundedexpiredretrieshitMAXIMUM_ACTIONS,
+explicitlycancelTP5,retainbase10/NAV2000through100. No inventedcompletion.
+E01terminal-expiryassertionFAILkept;source-backedcoldrecovery/6newnegativetests,
+zeroaccountrerun.16currentpure/architecturePASS;max169arrays/57873Bheader/
+96243Bpacket/349568BfinancialJSON,onlyexact3identity1MiBwaiver/defaultunchanged.
+45.446851sguardedbeforepublicationplusmetadata/custody;hosttwohash/exactcleanup
+required.0production/build/JIT/optimizer/network/CIrelease. P2/asyncactions/
+P0matrix/R04R05/16.7/16.8remainOPEN.
+
 ## 2026-11-21 - Temporal Actual-Fill Accounts And Cancel Lineage
 
 Baseline440936e;[report](FILL_BRACKET_LIFECYCLE_REPORT.md). Sevenonce-only

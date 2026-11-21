@@ -8,6 +8,15 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+[Relative stop expiry/retention](FILL_BRACKET_EXPIRY_REPORT.md):threeonce-only
+accounts/228NAVsnapshots/162frontiers on060028d6/fullcoldPASS; all requested
+history bits and every frontier field match audit/score/compact. Stop expires5
+whileTP4working atfirstboundary;TPGTD100unchanged,laterexplicitMAXIMUM_ACTIONS
+cancelsTP5,openbase10/NAV2000through100. Notfullprotection/completion.16source/
+architecturePASS;E01oracleFAILretained/coldrecovered,noaccountretry/production/
+build/optimizer. JSONmax349568Bwithinprospectiveexact1MiBwaiver,defaultunchanged.
+Finalhost/twohash/exactcleanupindexed;P2/asyncactions/P0matrix/R04R05/16.7/16.8OPEN.
+
 [Temporal actual-fill lifecycle](FILL_BRACKET_LIFECYCLE_REPORT.md):sevenonce-only
 accounts/26fills/fullcoldPASS on060028d6. Lateparent afterpartialTP extends only
 unfilledquota;clientcancel transit versusnative immediate cancel givesdifferent

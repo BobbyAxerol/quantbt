@@ -60,6 +60,13 @@ may select different children at identical prices/quantities; matching NAV is
 not proof of matching lifecycle. Neither profile adds continuously reserved
 stop protection or venue-attached semantics.
 
+The [relative expiry controls](../upgrades/q121-16/FILL_BRACKET_EXPIRY_REPORT.md)
+add actual stop-child expiry and full requested history/frontier parity across
+audit/score/compact. A TP retains its own expiry, but policy termination may
+explicitly cancel it earlier. In the bounded expired-stop retry fixture,
+`MAXIMUM_ACTIONS` cancels the remaining TP and leaves inventory open. Do not
+describe that incomplete, unprotected residual as successful bracket closure.
+
 ## Activation And Late Fills
 
 Prices and anchor freeze at activation. `activation_lots` is the actual prefix

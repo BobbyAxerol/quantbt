@@ -50116,6 +50116,35 @@ Original cold-join and successor receipt-name failures retained;identity-based
 cold recovery reuses all packets/no account rerun,all costs remain in grant.
 
 <a id="q121-16-7-execution-p0-p3"></a>
+**Relative expiry/retention result /2026-11-21UTC:**
+[Report](../docs/upgrades/q121-16/FILL_BRACKET_EXPIRY_REPORT.md). Threeonce-only
+G02relativeaccounts/audit-score-compact/fullcoldPASS,228NAVsamples/162frontiers;
+allrequestedhistorybits/frontierfieldsidentical. Stop6expires5whileTP4working
+atfirstboundary,TPGTD100unchanged;boundedexpiredretrieshitMAXIMUM_ACTIONS,
+explicitlycancelTP5,base10/NAV2000retainedthrough100. Notfullprotection/closure.
+16currentpure/architecturePASS,E01oracleFAILcoldrecovered/noaccountrerun;
+allFAILcostskept.169arrays/57873Bheader/96243Bpacket/349568BfinancialJSONmaxima;
+prospective3identity1MiBwaiveronly,defaultsunchanged.0production/build/JIT/
+optimizer/network;finalhosttwohash/exactscratchcleanupindexed. Namedrelative
+expirywitnessclosed;P2/asyncactions/P0matrix/R04R05/16.7/16.8stillrequired,
+noCIrelease/defaultpromotion.
+
+**Relative expiry/retention admission /2026-11-21UTC:**
+[Admission](../docs/upgrades/q121-16/FILL_BRACKET_EXPIRY_ADMISSION.md),baseline4a035ab.
+Three new once-onlyG02relative-stop accounts,audit/score/compact usingfacade
+audit/optimize/research;physicalrequestunchangedexceptrelativepolicy/retention,
+stop-expiry5/TP-deadline100,opening2000,entry10@100,expectedquote1000/base10/
+NAV2000. Requireactual-fill+expirycapabilities;fullrequestedfrontiers/NAVhistory/
+same-clockboundedretry/stop-vs-TPexpiry/coldmoney-history-frontierbitparity.
+No seven-accountretry/production/build/optimizer/JIT/network/CIrelease. Source/
+architecture/freshstaging/allthreezeroaccount gatesbeforefinance. Financial1MiB
+onlythreeexactrequests/public2MiB,native256arrays/256KiBheader/4MiBunchanged,
+no outputtrim/staticuniversalboundclaim. Hardstop21Nov19UTC/2400allcostseconds
+incl120metadata/360custody,1800controller,180other/120account,1worker/thread,
+RSS512MiBsource/2GiBnative,scratch128MiB/retained96MiB+16publication,
+disk5GiBplus240MiBforecast. Ninegenuinepreimages/hosttwohash/exactcleanup/
+localcommit. FullP1matrix/P2/asyncactions/P0/R04R05/16.7/16.8stayrequired.
+
 **Temporal actual-fill result /2026-11-21UTC:**
 [Report](../docs/upgrades/q121-16/FILL_BRACKET_LIFECYCLE_REPORT.md). Sevenonce-only
 accounts/26fills/exact060028d6/fullcoldPASS;0accountretry/production/build/

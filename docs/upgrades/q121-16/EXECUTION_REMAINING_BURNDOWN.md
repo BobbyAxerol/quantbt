@@ -8,7 +8,7 @@ This register does not waive missing requirements or certify full-phase PASS.
 | Owner | Already qualified | Genuinely remaining action |
 |---|---|---|
 |P0same-bar execution |Current generic/native chronological controls, primary ambiguity history and both actual short MTP carried-gap policies |Finish exact supported matrix reconciliation; do not demand unsupported MTP intrabar/partial-entry Cartesian cells |
-|P1multi-TP |Actual-fill resolution/quotas plus seven public temporal late-entry/TP/cancel-race/reject/deficit controls and full history/prefix proof |Relative child-expiry public witness or exact dependency disposition; final supported lifecycle matrix. Generic/venue distinction remains |
+|P1multi-TP |Actual-fill resolution/quotas, seven temporal accounts and three relative-stop expiry/retention accounts with complete history/frontier parity |Final supported lifecycle matrix. Expired retries can hit MAXIMUM_ACTIONS and cancel remaining TP; no full-protection/venue equivalence claim |
 |P2venue profiles |Source translation plus modeled native units/trigger/expiry |Separate supported/explicitly rejected attached activation/partial/cancel, Close-All ownership and recorded-report/algorithm combinations; payload validation is not lifecycle proof |
 |EXM04/05closed action |Full-scope episodes/shared reducers; native synchronous MTP action membership, once-only costs, official display and six actual controls |Generic/financial/async lifecycle action membership and authoritative completion remain separate; no settlement/cancel closure inferred from flat inventory |
 |P3CountOnly |Current source excludes supported active-terminal/CountOnly overlap; six profile controls plus audit caps0/1 agree |Named supported-path question closed, no Rust fix justified; no claim about arbitrary private-state injection/panic recovery |
@@ -34,11 +34,17 @@ dependency boundary; historical constructor counts remain unqualified.
 
 ## Order Of Work
 
+[Three relative expiry/retention controls](FILL_BRACKET_EXPIRY_REPORT.md) now PASS:
+stop-expiry5/TPGTD100remainseparate;maximum-actions explicitlycancelsTP5,
+terminalbase10/NAV2000through100.228NAVsamples/162frontiers,allretentionhistory
+bits/frontierfieldsagree. OriginalE01oracleFAILcoldrecovered,noaccountrerun.
+This closes the named public relative-expiry witness, not venue lifecycle.
+
 [Seven temporal controls](FILL_BRACKET_LIFECYCLE_REPORT.md) now PASS:26fills,
 lateparent afterTP, native/client cancel lineage,terminal-versusstrictfull,
 G01/G03relative-policyreject/cancelpending/reserves,165NAVsamples and24paired
-prefix frontiers. No production/accountretry/build/optimizer. Relative expiry
-is still a named acceptance item; do not infer its public proof from unit tests.
+prefix frontiers. No production/accountretry/build/optimizer. Its then-open
+relative expiry item is now covered by the separate three-account result above.
 
 [Twelve actual public controls](FILL_ANCHORED_BRACKET_PUBLIC_SUCCESSOR_REPORT.md)
 now PASS on060028d6:31fills/partial-entry activation/resolution/TPpartial-stop/
