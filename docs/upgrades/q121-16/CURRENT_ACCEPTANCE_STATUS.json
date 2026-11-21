@@ -4,6 +4,26 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "canonical_event_export_lineage": {
+      "as_of": "2026-11-21",
+      "report": "docs/upgrades/q121-16/EVENT_EXPORT_LINEAGE_REPORT.md",
+      "index": "docs/upgrades/q121-16/event_export_lineage_result.json",
+      "status": "SOURCE_AND_SAVED_RENDER_QUALIFIED_REQUIRES_FINAL_CUSTODY",
+      "distinct_source_cold_nodes": 27,
+      "production_report_metadata_changed": true,
+      "account_clock_metric_defaults_changed": false,
+      "native_builds": 0,
+      "financial_accounts": 0,
+      "original_public_results_re_rendered": 8,
+      "new_jsonl_tables": 24,
+      "maximum_table_bytes": 3963,
+      "nonnull_lineage_source_qualified": true,
+      "parquet_writer_routing_only": true,
+      "parquet_positive_roundtrip": false,
+      "current_installed_nonnull_endpoint_qualified": false,
+      "core_artifact_requalification_required": true,
+      "whole_phase_complete": false
+    },
     "event_joint_risk_export": {
       "as_of": "2026-11-21",
       "report": "docs/upgrades/q121-16/EVENT_JOINT_RISK_EXPORT_REPORT.md",

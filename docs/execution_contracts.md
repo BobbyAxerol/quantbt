@@ -26,7 +26,8 @@ their domain.
 | `intrabar_bracket_v1` | `intrabar_bracket`, `intrabar_bracket_reference` | bar close | next bar open, then high/low path | SL/TP/trailing/reversal | Level 2 now, Level 3+ with parity bundle |
 | `fill_replay_v1` | `fill_replay` | explicit fills supplied | explicit fill tape | alpha-owned | Level 1 accounting replay |
 | `event_lifecycle_v2_next_bar_close` | native-event compatibility routes | command/event driven | market at effective-bar close; legacy OHLC triggers | order-owned, legacy frozen | reproducibility contract |
-| `event_lifecycle_v3_next_open` | `event_driven`, explicit lifecycle, reactive strategy | prior close observation or explicit tape | actual effective-bar open plus versioned gap rules | order-owned, ambiguity flagged | Level 2 with Python/Rust parity |
+| `event_lifecycle_v3_next_open` | `event_driven`, explicit lifecycle, reactive strategy | prior close observation or explicit tape | actual effective-bar open plus versioned gap rules | legacy close-risk ordering, ambiguity flagged | historical compatibility, not corrected chronology |
+| `event_lifecycle_v4_chronological` | explicit `ChronologicalOHLCV1` on supported native-event routes | prior close or explicit causal tape | open, declared joint path, close | opening and path risk checks, last-risk/close funding | named Python/Rust controls; explicit opt-in |
 | `nautilus` | `nautilus_validation`, order/package validation | event driven | Nautilus simulation | external engine | Level 4 route when configured |
 
 ## Close Target
@@ -106,10 +107,36 @@ the right place for order/package semantics that cannot be reduced to a compact
 single-symbol bracket tape.
 
 V2 is retained under its honest next-bar-close name for historical replay.
-V3 is the causal close-to-next-open contract and requires real open prices.
-The two IDs never alias to each other. Exact clock, gap, stop-limit ambiguity,
+V3 requires real open prices but retains legacy close-risk ordering; it is not
+the corrected chronological contract. V4 requires an explicit joint OHLC/OLHC
+path and opening clocks through `ChronologicalOHLCV1`. It preserves genuine
+opening/path maintenance failures and does not combine incompatible extrema
+from different symbols. This is modeled chronology, not observed ticks or an
+exchange liquidation model. Neither V4 nor a newer wheel silently changes the
+V2/V3 defaults. The IDs never alias to each other. Exact clock, gap, stop-limit ambiguity,
 bar-zero, final-bar, and typed lifecycle semantics are maintained in the
 [native-event contract registry](contracts/contract_registry.md).
+See the [supported execution matrix](upgrades/q121-16/EVENT_JOINT_RISK_EXPORT_SUPPORTED_MATRIX.md)
+for endpoint, preparation, backend and WFO evidence boundaries.
+
+## Chronological Audit Exports
+
+For supported V4 audit routes, existing `audit_sink="jsonl"` or `"parquet"`
+and `audit_sink_path` export command, lifecycle-event and fill tables. Fill
+metadata comes from the same canonical public fills returned to the caller,
+including tag, campaign/cycle/level, parent and OCO identities. Multiple partial
+fills are retained separately even when they share an order ID; rendering does
+not execute the account again or recompute metrics.
+
+Files are created exclusively. A later write failure may leave completed and
+partial files; it does not erase those files, replace the original exception
+or declare a completed export. Existing account-error custody is unchanged.
+JSONL retains the existing pandas finite-float/millisecond-ISO convention, not
+arbitrary exact-f64 or nanosecond replay. Keep the original typed/native data
+when exact replay is required. Parquet needs a separately installed pandas
+engine; routing tests alone do not certify that dependency or actual roundtrip.
+The [lineage qualification](upgrades/q121-16/EVENT_EXPORT_LINEAGE_REPORT.md)
+distinguishes source/cold rendering from actual installed endpoint acceptance.
 
 ## Certification Levels
 

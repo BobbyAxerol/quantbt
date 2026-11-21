@@ -1,5 +1,20 @@
 # Q121-16 Journal
 
+## 2026-11-21 - Canonical Export Lineage Source Repair
+
+Baseline19d5109;[report](EVENT_EXPORT_LINEAGE_REPORT.md). Actualproject_result
+redfixtureprovesstalecampaign/missingnonnulltag-cycle-level-parent-OCO;
+writerusesexistingcanonicalpublicfills,notearlierNativeFillEventmetadata.
+Projectionprefix/exportconditionASTandotherfinancial/Rustsourcesunchanged.
+27distinctcurrentpure/coldnegativePASS,architecturePASS;8originalpublicresults
+re-rendered24tables(16commands/16fills/36events),nonmetadata/passivemetadata
+hashesunchanged.0accounts/native/JIT/build/optimizer/network. Initialfixture
+FAILandbaselineREDkept;independentreviewaddedlater-file/two-formatfailures/
+nonemptylifecycletests.10inherited+1newlyprotectedexistingdocpreimages;
+partialfirstarchive/initfailurepreserved.53.074521sguardedpluspublication/
+metadata/hosttwohash/exactcleanup;currentcore/installednonnullandactualParquet
+stillrequirequalification.P2/asyncactions/performance/16.7/16.8OPEN,noCIrelease.
+
 ## 2026-11-21 - Current Joint Risk And Actual JSONL
 
 Baseline2d95f2c;[report](EVENT_JOINT_RISK_EXPORT_REPORT.md)/

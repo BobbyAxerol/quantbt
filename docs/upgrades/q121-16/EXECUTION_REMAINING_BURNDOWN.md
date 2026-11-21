@@ -7,7 +7,7 @@ This register does not waive missing requirements or certify full-phase PASS.
 
 | Owner | Already qualified | Genuinely remaining action |
 |---|---|---|
-|P0same-bar execution |Current chronological/short-gap controls, nine new public joint-risk/export cases and exact supported-route matrix |Complete positive Parquet/non-null export lineage and final affected artifact joins; do not demand unsupported Cartesian backend cells |
+|P0same-bar execution |Current chronological/short-gap/joint-risk controls, supported-route matrix and canonical non-null export source/cold repair |Complete actual Parquet/current installed non-null export and affected artifact joins; do not demand unsupported Cartesian backend cells |
 |P1multi-TP |Actual-fill resolution/quotas, seven temporal accounts and three relative-stop expiry/retention accounts with complete history/frontier parity |Final supported lifecycle matrix. Expired retries can hit MAXIMUM_ACTIONS and cancel remaining TP; no full-protection/venue equivalence claim |
 |P2venue profiles |Source translation plus modeled native units/trigger/expiry |Separate supported/explicitly rejected attached activation/partial/cancel, Close-All ownership and recorded-report/algorithm combinations; payload validation is not lifecycle proof |
 |EXM04/05closed action |Full-scope episodes/shared reducers; native synchronous MTP action membership, once-only costs, official display and six actual controls |Generic/financial/async lifecycle action membership and authoritative completion remain separate; no settlement/cancel closure inferred from flat inventory |
@@ -33,6 +33,12 @@ wrapper/two native-request current controls also close the named static owner
 dependency boundary; historical constructor counts remain unqualified.
 
 ## Order Of Work
+
+[Canonical lineage repair](EVENT_EXPORT_LINEAGE_REPORT.md):actual source red,
+27current source/cold nodes, full two-format/table failure matrix and24new
+renders from8original public accounts PASS. No account/optimizer/native/build;
+only Python audit producer changed. All financial fields and original packets
+unchanged. Actual Parquet and current installed endpoint remain unqualified.
 
 [Joint risk/export](EVENT_JOINT_RISK_EXPORT_REPORT.md):8original public successes
 plus1expected post-commit writer error,9accounts/18fills/no retry. Joint paths

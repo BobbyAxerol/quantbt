@@ -50116,6 +50116,31 @@ Original cold-join and successor receipt-name failures retained;identity-based
 cold recovery reuses all packets/no account rerun,all costs remain in grant.
 
 <a id="q121-16-7-execution-p0-p3"></a>
+**Canonical export-lineage result /2026-11-21UTC:**
+[Report](../docs/upgrades/q121-16/EVENT_EXPORT_LINEAGE_REPORT.md). Actualsource
+redprovesstalecampaign/missingnonnulltag-cycle-level-parent-OCO;V4writerreads
+existingcanonicalpublicfills. OnlyPythonreportmetadatachanged;projectionprefix/
+exportconditionAST,otherfinancial/Rustsourcesanddefaultsunchanged.27current
+pure/coldnegative/architecturePASS,24newtablesfrom8originalpublicresultscold
+rendered;nonmetadatafields/nonexportmetadatahashesunchanged.0accounts/retries/
+native/JIT/build/optimizer/network. FirstfixtureFAIL/baselineRED/partialinitial
+imagearchivekept;11genuinepreimages,twohosthashpasses/exactcleanupindexed.
+ActualParquet/currentinstallednonnullendpoint/coreartifactsstillrequire16.8;
+P2/asyncactions/performance/16.7/16.8stayrequired,noCIrelease/defaultpromotion.
+
+**Canonical export-lineage source continuation /2026-11-21UTC:**
+[Admission](../docs/upgrades/q121-16/EVENT_EXPORT_LINEAGE_ADMISSION.md),baseline19d5109.
+Source-onlyred/greenchecksfornonnulltag/campaign/cycle/level/parent/OCO;
+ifconfirmed,fixonlyV4auditfillserializationtotheexistingcanonicalpublicfills,
+notaccounting/metrics/clock/Rust/defaults. Focusedunit/negative/architecture/
+saved8public-resultre-renderproofs;0accounts/retries/optimizer/JIT/nativebuild/
+network. Existing24exportsremainhistorical/unchanged. Parquetwriter-routing
+isnotpositiveParquetengineproof;optionaldependencyremainsseparate. New17:55UTC
+stop/1800allcostsecondsincl120metadata360custody/controller1200,180percommand,
+1worker/thread/RSS512MiB/scratch64MiB/retained48MiB+8pub/disk5GiB+120MiBforecast.
+Genuinesource/documentimages,twohosthashpasses/exactcleanup/localcommit;
+P2/asyncactions/performance/16.8remainrequired,noCIrelease/defaultpromotion.
+
 **Current joint-risk/export result /2026-11-21UTC:**
 [Report](../docs/upgrades/q121-16/EVENT_JOINT_RISK_EXPORT_REPORT.md)/
 [supportedmatrix](../docs/upgrades/q121-16/EVENT_JOINT_RISK_EXPORT_SUPPORTED_MATRIX.md).

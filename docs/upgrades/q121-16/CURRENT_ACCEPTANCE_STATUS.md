@@ -8,6 +8,16 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+[Canonical export lineage](EVENT_EXPORT_LINEAGE_REPORT.md):real source red
+reproduced stale campaign/omitted tag-cycle-level-parent-OCO. Narrow V4writer
+nowusesexistingcanonicalpublicfills;account/clock/metric/default/Rust unchanged.
+27currentpure/coldnegative/architecturePASS;8originalpublicresultsre-rendered
+to24newJSONLtables,allnon-metadatafields/non-exportmetadatahashesunchanged,
+0accounts/native/JIT/build/optimizer. FirstfixtureFAILandbaselineREDretained;
+later-file/two-formatcollision/failurematrixandnonemptylifecyclechecksPASS.
+ActualParquetandcurrentinstallednonnullendpointremain16.8requirements;
+finalhosttwohash/exactcleanupindexed,P2/asyncactions/performance/16.7/16.8OPEN.
+
 [Joint risk/JSONL](EVENT_JOINT_RISK_EXPORT_REPORT.md):nineonce-only accounts,
 8originalpublicsuccesses/1expectedpost-commitexporterror,18actualentryfills.
 Python/RustOHLC/OLHCmatchedhedgesremain1000;realbreachesreachMM23.880597/

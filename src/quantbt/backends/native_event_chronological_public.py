@@ -193,21 +193,27 @@ def project_result(result, *, session, commands, report_level):
             metadata["command_report"] = pd.DataFrame(rows)
             metadata["order_report"] = metadata["command_report"]
     if report_level == "audit" and metadata["audit_sink"] not in {"none", "memory"}:
-        root = Path(metadata["audit_sink_path"])
-        root.mkdir(parents=True, exist_ok=True)
-        tables = dict(command_report=metadata["command_report"], order_events=frame,
-            fill_ledger=pd.DataFrame([dict(timestamp=fill.timestamp, symbol=fill.symbol,
-                side=fill.side.value, qty=fill.qty, price=fill.price, fee=fill.fee,
-                order_id=fill.order_id, metadata=dict(fill.metadata)) for fill in session.fills]))
-        artifacts = {}
-        for name, table in tables.items():
-            suffix = "jsonl" if metadata["audit_sink"] == "jsonl" else "parquet"
-            target = root / (name + "." + suffix)
-            if suffix == "jsonl":
-                with target.open("x") as stream:
-                    table.to_json(stream, orient="records", lines=True, date_format="iso")
-            else:
-                with target.open("xb") as stream:
-                    table.to_parquet(stream, index=False)
-            artifacts[name] = str(target)
-        metadata["audit_artifacts"] = dict(format=metadata["audit_sink"], **artifacts)
+        _write_audit_tables(result)
+
+
+def _write_audit_tables(result):
+    """Render the same canonical fills returned to the caller, without replay."""
+    metadata = result.metadata
+    root = Path(metadata["audit_sink_path"])
+    root.mkdir(parents=True, exist_ok=True)
+    tables = dict(command_report=metadata["command_report"], order_events=metadata["chronology_lifecycle_v1"],
+        fill_ledger=pd.DataFrame([dict(timestamp=fill.timestamp, symbol=fill.symbol,
+            side=fill.side.value, qty=fill.qty, price=fill.price, fee=fill.fee,
+            order_id=fill.order_id, metadata=dict(fill.metadata)) for fill in result.fills]))
+    artifacts = {}
+    for name, table in tables.items():
+        suffix = "jsonl" if metadata["audit_sink"] == "jsonl" else "parquet"
+        target = root / (name + "." + suffix)
+        if suffix == "jsonl":
+            with target.open("x") as stream:
+                table.to_json(stream, orient="records", lines=True, date_format="iso")
+        else:
+            with target.open("xb") as stream:
+                table.to_parquet(stream, index=False)
+        artifacts[name] = str(target)
+    metadata["audit_artifacts"] = dict(format=metadata["audit_sink"], **artifacts)
