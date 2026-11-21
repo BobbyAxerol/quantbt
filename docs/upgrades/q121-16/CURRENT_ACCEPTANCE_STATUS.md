@@ -8,6 +8,14 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+[Recorded-policy native artifact](RECORDED_ALGORITHM_NATIVE_REPORT.md):257fresh
+unfiltered FFI nodes PASS;963engine/execution/integration nodes reused after
+331dependency/binary/log checks, not rerun. One91e5aa78wheel/RECORD/ELF/origin/
+source-output/25-capability descriptor PASS, old24preserved. No external public
+V2account/session or optimizer; metadata/unit qualification does not close its
+accounting, clocks, retry/partial/cancel/prefix/retention gates. Hosttwohash/
+exactscratchcleanup indexed; P2/async-actions/R04R05/16.7/16.8remain OPEN.
+
 [Recorded facts with bracket policies](RECORDED_ALGORITHM_SOURCE_REPORT.md):
 explicit schema2/source capability,366current pure/cold nodes, formatting and
 architecture PASS. Legacy schema1field/pickle shape preserved; native/client

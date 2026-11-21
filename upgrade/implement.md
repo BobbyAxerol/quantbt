@@ -50116,6 +50116,18 @@ Original cold-join and successor receipt-name failures retained;identity-based
 cold recovery reuses all packets/no account rerun,all costs remain in grant.
 
 <a id="q121-16-7-execution-p0-p3"></a>
+**Recorded-policy native artifact /2026-11-21UTC:**
+[Admission](../docs/upgrades/q121-16/RECORDED_ALGORITHM_NATIVE_ADMISSION.md)/
+[report](../docs/upgrades/q121-16/RECORDED_ALGORITHM_NATIVE_REPORT.md),baseline76fde50.
+257fresh unfiltered FFI nodes PASS(including3new predicates);963engine/execution/
+integration nodes reused after331dependency/binary/log checks,not rerun. One
+offline default0.4.4wheel91e5aa78/ELF8343780d/RECORD/origin/source-output/25caps
+PASS;old24andAPI0.4/ABI0.5 preserved.0external publicV2accounts/session/optimizer/
+JIT/network. Compile91.76/build222.08s are cost only,not matched speedup;
+existingwarningsretained. Hosttwohash/exactcompiler/stagingcleanup indexed.
+Actualrecorded-policy accounting/VWAP/retry/knowledge/partial/cancel/prefix/
+retention controls remain required onthiswheel;noP2/16.7/16.8orCIreleasePASS.
+
 **Recorded-policy source increment /2026-11-21UTC:**
 [Admission](../docs/upgrades/q121-16/RECORDED_ALGORITHM_SOURCE_ADMISSION.md)/
 [report](../docs/upgrades/q121-16/RECORDED_ALGORITHM_SOURCE_REPORT.md),baselinef71a465.

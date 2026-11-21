@@ -1,5 +1,18 @@
 # Q121-16 Journal
 
+## 2026-11-21 - Recorded-Algorithm Exact Native Artifact
+
+Baseline76fde50;[report](RECORDED_ALGORITHM_NATIVE_REPORT.md).257fresh unfiltered
+FFI nodes PASS,963engine/execution/integration nodes reused under331unchanged
+dependencies and exact binary/log readback. One offline default wheel91e5aa78/
+ELF8343780d/RECORD/origin/source-output/25capabilities PASS;old24/header preserved.
+Three new Rust predicates now executed. No external public V2account/session,
+optimizer/JIT/network/CI/release or default promotion. Compile91.76/build222.08s,
+peak1.216GBRSS/424.4MBscratch, not matched speedup. Existing warnings retained.
+Final hosttwohash/exactcompiler/stagingcleanup indexed. Actual public recorded
+accounting/knowledge/retry/partial/cancel/retention/prefix and broaderP2/async/
+R04R05/16.7/16.8remain required; no completed financial study/account rerun.
+
 ## 2026-11-21 - Recorded-Algorithm Versioned Source Integration
 
 Baselinef71a465;[report](RECORDED_ALGORITHM_SOURCE_REPORT.md). Explicit
