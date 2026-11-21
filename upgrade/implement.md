@@ -50116,6 +50116,31 @@ Original cold-join and successor receipt-name failures retained;identity-based
 cold recovery reuses all packets/no account rerun,all costs remain in grant.
 
 <a id="q121-16-7-execution-p0-p3"></a>
+**Actual-fill native result /2026-11-21UTC:**
+[Report](../docs/upgrades/q121-16/FILL_ANCHORED_BRACKET_NATIVE_REPORT.md).
+793engine/166execution/254FFI current unfiltered unitsPASS,35newsubsetincluded.
+Oneoffline default885cbbdfwheel/RECORD/origin/24caps/callablestate/fullcoldPASS;
+0Pythonaccount/optimizer/JIT. Oldcapabilityfixture253PASS/1FAIL retained, only
+expected24+explicitnewcap;rostername/surfaceorderoracleFAILscoldrecovered,
+no productionaccountingchange orfinance retry.11currentharness/architecturePASS.
+Build226.175420s/RSS1199960064B/scratch626204672B;allFAIL/costs kept. Final
+twohash/hostcleanup/localcommit required, thenfiniteactualpublicpartial-parent
+controls with outputadmission; P0--P3/16.7/16.8notclosed,noCIrelease.
+
+**Actual-fill native admission /2026-11-21UTC:**
+[Contract](../docs/upgrades/q121-16/FILL_ANCHORED_BRACKET_NATIVE_ADMISSION.md),
+baselinead8aca0. Completed source custody144792pins/twohash/scratch0;724source
+plusfourpublication/format/architecture PASS. Now qualify full affected engine/
+execution/FFI rosters,33newengine+2FFIsubsets,thenoneoffline defaultreleasewheel,
+RECORD/origin/handshake/callablesurface andcold/hostcleanup. NoPythonaccount/
+optimizer/JIT/network/CIrelease. Sourceharnessgatesbeforecompile; allFAILs/costs
+retained, no silentretry. Hardstop21Nov18:00UTC,2400commandsecondsincl120metadata/
+360custody;1800inheritedmeasuredguard,900compile/build/180other,oneworker/thread,
+RSS2GiBnative/512MiBsource,scratch4GiB/retained256MiBplus16publication,
+5GiBreservepluswhole4368MiBforecast,RAM512MiB/1850beforebuild. Currentplanning
+free12.69GB/available4.8GB,actualprelaunchchecksrequired. No actualpartial-parent
+runtimeclaimbyunit/build; finitepubliccontrolsneedsubsequentadmission.
+
 **Partial-parent source result /2026-11-21UTC:**
 [Report](../docs/upgrades/q121-16/FILL_ANCHORED_BRACKET_SOURCE_REPORT.md),
 724Python source/touchedRustformat/architecture PASS,35Rust witnesses authored

@@ -42,6 +42,12 @@ and one exact wheel, then finite actual parent/TP/commitment controls. This is
 not yet current native, venue-attached or financial-action closure. Reuse old
 accounts only under their exact unchanged dependencies, not as new-policy runs.
 
+The [native successor](FILL_ANCHORED_BRACKET_NATIVE_REPORT.md) now passes793
+engine/166execution/254FFIunits and one exact885cbbdfwheel metadata/cold proof;
+35new units are included, not additive. No Python account has run for this
+policy. Next required proof is finite actual public partial-parent/accounting,
+not another optimizer or a replay of completed research. Historical FAILs stay.
+
 First reconcile exact existing witnesses and reproduce any remaining source
 defect with small literal controls. Complete necessary in-scope production fixes
 before final artifact freeze; do not repeat entire soaks after unrelated changes.

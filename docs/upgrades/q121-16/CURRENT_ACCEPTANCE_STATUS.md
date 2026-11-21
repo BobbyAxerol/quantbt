@@ -8,6 +8,15 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+[Actual-fill native artifact](FILL_ANCHORED_BRACKET_NATIVE_REPORT.md):793engine/
+166execution/254FFI unfiltered current units PASS,35new witnesses included.
+One default offline wheel885cbbdf...,exact RECORD/origin/24-capability descriptor/
+callable state surface/fullcold PASS. Original253PASS/1FAIL/capability fixture,
+retention/surface-oracle FAILs retained; no accounting fix or financial retry.
+11current harness tests/architecture PASS;0Python account/optimizer/JIT. Final
+custody/cleanup required. Actual partial-parent public-account proof remains
+next, not closed by native unit/build evidence.16.7/16.8stay OPEN,noCIrelease.
+
 [Actual-fill bracket source](FILL_ANCHORED_BRACKET_SOURCE_REPORT.md):724distinct
 Python source nodes/touched Rust format/architecture PASS;35new Rust witnesses
 authored NOT_RUN. The existing algorithm now has an opt-in relative actual-fill

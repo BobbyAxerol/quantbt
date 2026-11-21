@@ -4,6 +4,19 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "fill_anchored_bracket_native": {
+      "as_of": "2026-11-21",
+      "report": "docs/upgrades/q121-16/FILL_ANCHORED_BRACKET_NATIVE_REPORT.md",
+      "status": "NATIVE_ARTIFACT_QUALIFIED_REQUIRES_FINAL_CUSTODY_PUBLIC_ACCOUNT_NOT_EVALUATED",
+      "current_engine_units": 793,
+      "current_execution_units": 166,
+      "current_ffi_units": 254,
+      "new_unit_subset_not_additive": 35,
+      "wheel_sha256": "885cbbdf150d344d5b4e8dc75cf6b0cb1cfdff193dce726a799c95084ecd7ebd",
+      "python_financial_accounts": 0,
+      "retained_fail_receipts": 4,
+      "whole_phase_complete": false
+    },
     "fill_anchored_bracket_source": {
       "as_of": "2026-11-21",
       "report": "docs/upgrades/q121-16/FILL_ANCHORED_BRACKET_SOURCE_REPORT.md",

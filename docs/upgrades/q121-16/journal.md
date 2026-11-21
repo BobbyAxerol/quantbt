@@ -1,5 +1,19 @@
 # Q121-16 Journal
 
+## 2026-11-21 - Actual-Fill Bracket Native Artifact
+
+Baselinead8aca0pluscapability-testfixture;[report](FILL_ANCHORED_BRACKET_NATIVE_REPORT.md).
+793engine/166execution/254FFI currentunfiltered PASS,35newsubsetnotadditive.
+One default wheel885cbbdf.../RECORD/origin/24caps/callablestate/fullcold PASS.
+Original253PASS/1FAIL expected23caps updatedto24+explicitnewcap, no runtimechange;
+binary/FAIL kept. Rosternamecollision coldrecovered, surfaceorderoracle corrected
+againstpinnedproducer, no rebuild/unit/account rerun for coldrecoveries.
+11currentharness/architecturePASS;0Pythonaccounts/optimizer/JIT. Build226.175420s/
+RSS1199960064B/scratchpeak626204672B;initialcoldcommandtotal443.644645s,
+allFAILs/publication/cleanupcostsretained. Finaltwohash/hostcleanup/localcommit
+required. Publicpartialparent/accounting/venue/actions/R04R05/16.7/16.8OPEN;
+noCIrelease/defaultpromotion.
+
 ## 2026-11-21 - Actual-Fill Partial-Parent Bracket Source
 
 Baselinee8d061c;[report](FILL_ANCHORED_BRACKET_SOURCE_REPORT.md).
