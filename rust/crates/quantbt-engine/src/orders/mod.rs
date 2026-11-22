@@ -3,6 +3,7 @@ pub mod aliases;
 pub mod arena;
 pub mod bar_controller_v1;
 pub mod budget_v1;
+pub mod close_all_v1;
 pub mod execution_v1;
 pub mod indexes;
 pub mod lifecycle_v1;

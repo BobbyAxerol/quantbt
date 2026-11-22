@@ -148,6 +148,10 @@ def run_native_financial_orders(request, *, strategy, input_mode, report_level, 
         raise TypeError("financial order strategy must implement on_order_event(context)")
     if input_mode == "orders" and strategy is not None:
         raise ValueError("static financial order input does not accept strategy")
+    from ..core.order_close_all import required_capabilities as close_all_capabilities
+    close_all = bool(close_all_capabilities(component))
+    if close_all and input_mode != "orders":
+        raise NotImplementedError("close-all v1 requires static native-currency orders")
     venue_metadata = {}
     if venue_binding is not None:
         from ..adapters.venue_attached import VenueAttachedBindingV1
@@ -177,6 +181,10 @@ def run_native_financial_orders(request, *, strategy, input_mode, report_level, 
     }
     return adapt_native_financial_result(request, native, extra_metadata={
         **venue_metadata,
+        **({"account_position_close_all_v1": native.order_execution.close_all_states(),
+            "close_all_quantity_authority": "COMMITTED_NATIVE_POSITION_AT_TRIGGER",
+            "close_all_scope": "MODELED_WHOLE_NET_POSITION_NOT_CAMPAIGN_OWNERSHIP",
+            "close_all_venue_equivalence": False} if close_all else {}),
         **recorded_policy,
         "engine_id": "native_currency_order_events_v1",
         "matching_certified": False,

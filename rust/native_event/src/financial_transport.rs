@@ -1,5 +1,9 @@
 //! Financial-only Q121 envelope reader. Versions alone grant no other reader.
-use pyo3::{exceptions::PyValueError, prelude::*, types::{PyDict, PyInt, PyString, PyTuple}};
+use pyo3::{
+    exceptions::PyValueError,
+    prelude::*,
+    types::{PyDict, PyInt, PyString, PyTuple},
+};
 
 const VERSIONS: [(&str, &str); 7] = [
     ("request_schema", "quantbt.execution_request.q121.v1"),
@@ -10,20 +14,31 @@ const VERSIONS: [(&str, &str); 7] = [
     ("native_api", crate::API_VERSION),
     ("core_abi", crate::INTERNAL_ABI_VERSION),
 ];
-const CAPABILITIES: [&str; 25] = [
+const CAPABILITIES: [&str; 26] = [
     "financial_actual_work_v1",
     "financial_bar_controller_actual_work_v1",
-    "financial_envelope_v1", "financial_account_v1", "financial_carry_v1",
-    "financial_products_v1", "financial_risk_v1", "order_execution_v1",
-    "order_recorded_reports_v1", "financial_observations_v1",
-    "order_effective_rules_v1", "liquidity_execution_v1", "order_algorithms_v1",
+    "financial_envelope_v1",
+    "financial_account_v1",
+    "financial_carry_v1",
+    "financial_products_v1",
+    "financial_risk_v1",
+    "order_execution_v1",
+    "order_recorded_reports_v1",
+    "financial_observations_v1",
+    "order_effective_rules_v1",
+    "liquidity_execution_v1",
+    "order_algorithms_v1",
     "order_contingent_bracket_v1",
     "order_recorded_algorithms_v1",
-    "package_execution_v1", "historical_funding_entitlement_v1",
+    "order_account_close_all_v1",
+    "package_execution_v1",
+    "historical_funding_entitlement_v1",
     "order_risk_observations_v1",
     "financial_observation_budget_v2",
     "financial_fx_invalidation_v1",
-    "order_business_responses_v1", "order_report_frontiers_v1", "order_protective_expiry_v1",
+    "order_business_responses_v1",
+    "order_report_frontiers_v1",
+    "order_protective_expiry_v1",
     "financial_ohlc_controller_v1",
     quantbt_engine::orders::bar_controller_v1::BAR_AUDIT_CAPABILITY_V2,
 ];
@@ -35,7 +50,9 @@ fn error(message: impl std::fmt::Display) -> PyErr {
 #[pyfunction]
 pub(crate) fn q121_boundary_descriptor(py: Python<'_>) -> PyResult<Bound<'_, PyDict>> {
     let out = PyDict::new(py);
-    for (field, value) in VERSIONS { out.set_item(field, value)?; }
+    for (field, value) in VERSIONS {
+        out.set_item(field, value)?;
+    }
     out.set_item("required_capabilities", CAPABILITIES.to_vec())?;
     Ok(out)
 }
@@ -50,13 +67,26 @@ pub(crate) fn component<'py>(request: &Bound<'py, PyAny>) -> PyResult<Bound<'py,
         request.clone()
     } else {
         if request.hasattr("financial")? || request.hasattr("handshake")? {
-            return Err(error("expected exact FinancialExecutionRequestV1 or strict envelope mapping"));
+            return Err(error(
+                "expected exact FinancialExecutionRequestV1 or strict envelope mapping",
+            ));
         }
         // The explicit legacy component path retains its existing lowering.
-        request.py().import("quantbt.core.fx_invalidation")?
-            .getattr("validate_fx_invalidation")?.call1((request,))?;
-        request.py().import("quantbt.core.order_bar_controller")?
-            .getattr("validate_request")?.call1((request,))?;
+        request
+            .py()
+            .import("quantbt.core.fx_invalidation")?
+            .getattr("validate_fx_invalidation")?
+            .call1((request,))?;
+        request
+            .py()
+            .import("quantbt.core.order_bar_controller")?
+            .getattr("validate_request")?
+            .call1((request,))?;
+        request
+            .py()
+            .import("quantbt.core.order_close_all")?
+            .getattr("required_capabilities")?
+            .call1((request,))?;
         return Ok(request.clone());
     };
     let schema = envelope.getattr("schema_version")?;
@@ -72,11 +102,17 @@ pub(crate) fn component<'py>(request: &Bound<'py, PyAny>) -> PyResult<Bound<'py,
         }
     }
     let caps = handshake.getattr("required_capabilities")?;
-    if !caps.is_exact_instance_of::<PyTuple>() { return Err(error("capabilities must be a tuple")); }
+    if !caps.is_exact_instance_of::<PyTuple>() {
+        return Err(error("capabilities must be a tuple"));
+    }
     for value in caps.cast::<PyTuple>()?.iter() {
-        if !value.is_exact_instance_of::<PyString>() { return Err(error("invalid capability type")); }
+        if !value.is_exact_instance_of::<PyString>() {
+            return Err(error("invalid capability type"));
+        }
         let cap = value.extract::<String>()?;
-        if !CAPABILITIES.contains(&cap.as_str()) { return Err(error(format!("unsupported capability {cap}"))); }
+        if !CAPABILITIES.contains(&cap.as_str()) {
+            return Err(error(format!("unsupported capability {cap}")));
+        }
     }
     envelope.getattr("financial")
 }

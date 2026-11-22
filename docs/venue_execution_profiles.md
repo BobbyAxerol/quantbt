@@ -132,3 +132,19 @@ Partial-cancel can finish the financial account while retaining a generic
 algorithm `Incomplete` request-remainder status; do not report policy success
 from flat inventory or NAV alone. Final installed-core qualification and
 dynamic Close-All remain separate requirements.
+
+## Quantity-Free Close-All Candidate
+
+`quantbt.core.order_close_all` defines `AccountPositionCloseAllMandateV1`,
+`AccountPositionCloseAllTaskV1` and explicit `ExecutionAlgorithmBundleV2`.
+The mandate authorizes the whole native net account/instrument position,
+including inventory unrelated to a campaign. It is not inferred from a Boolean
+translation guard, opening position size or client-received inventory.
+The new capability `order_account_close_all_v1` is mandatory; old wheels must
+reject before account construction. Legacy V1inputs remain unchanged.
+
+This candidate is [source-qualified only](upgrades/q121-16/CLOSE_ALL_SOURCE_REPORT.md).
+Native tests/build and actual public accounting/lifecycle proofs are still
+required. Do not call the source candidate usable on the previously qualified
+wheel. Its explicit modeled first-observation/IOC/pending-exit conventions are
+not a blanket Binance/OKX or live OMS conformance claim.

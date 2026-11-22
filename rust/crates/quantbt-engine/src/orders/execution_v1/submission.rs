@@ -72,6 +72,14 @@ impl OrderExecutionStateV1 {
                 }
                 continue;
             }
+            if let Some(reason) = self.close_all_command_guard(command)? {
+                batch.commands.push(SubmittedCommandV1 {
+                    command: command.clone(),
+                    requested_at: at,
+                    early_rejection: Some(reason),
+                });
+                continue;
+            }
             let (order_id, request_kind) = command_request(command)?;
             let handle = self.aliases.resolve(order_id as i64);
             let rejection = match &command.kind {

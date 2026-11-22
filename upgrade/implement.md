@@ -51068,6 +51068,13 @@ preaccount. FullP0/P1partial/venue/P3/WFO/closednetmetrics/performance/16.7/
   or callback loop per bar merely to adapt a fully expressible tape.
 
 **P2 -- Product/Venue Translation And Lifecycle Profiles:**
+- 22November2026 [Close-All source](../docs/upgrades/q121-16/CLOSE_ALL_SOURCE_REPORT.md):
+  quantity-free whole-position mandate/task and native trigger-time committed
+  quantity latch, existing IOC/risk/matching/financial owner, newcap26.697current
+  Python source/transport/method-body nodes/architecture/formatPASS;31Rust nodes
+  authoredNOT_RUN.0compile/native/account/build/optimizer. Native/public/legacy/
+  performance qualification remains mandatory; old91e5aa78is not new-source
+  proof. Asyncactions/R04R05/16.7/16.8remain OPEN; noCI/release/scope reduction.
 - 22November2026 actual continuation: [eight attached accounts](../docs/upgrades/q121-16/VENUE_ATTACHED_PUBLIC_REPORT.md)
   qualify the explicit single/split/full/partial-cancel/long-short/prefix subset
   on91e5aa78:16actualfillrows/fees/fullcoldPASS,22source+13coldnegative nodes,

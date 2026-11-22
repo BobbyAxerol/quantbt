@@ -40,6 +40,7 @@ impl CarrySessionV1 {
         mut request: FinancialReplayRequestV1,
         bundle: CarryBundleV1,
     ) -> FinancialResult<Self> {
+        super::orders::close_all::validate_ingress(&request, &bundle)?;
         if request.version != 1 || bundle.version != CARRY_SCHEMA_V1 || bundle.maximum_events == 0 {
             return Err(FinancialErrorV1::InvalidInput(
                 "carry/request version or capacity",
@@ -75,9 +76,14 @@ impl CarrySessionV1 {
         let mut product_managed = std::collections::BTreeSet::new();
         let mut liquidity_identities = BTreeMap::new();
         let mut liquidity_retries = std::collections::BTreeSet::new();
-        let fx_invalidation_enabled = bundle.events.iter().any(|event|
-            matches!(event.action, CarryActionV1::FxInvalidation { .. }));
-        let work_order_contract = bundle.events.iter().any(|event| matches!(&event.action, CarryActionV1::Order(_)));
+        let fx_invalidation_enabled = bundle
+            .events
+            .iter()
+            .any(|event| matches!(event.action, CarryActionV1::FxInvalidation { .. }));
+        let work_order_contract = bundle
+            .events
+            .iter()
+            .any(|event| matches!(&event.action, CarryActionV1::Order(_)));
         let work_bar_controller_contract = bundle.events.iter().any(|event| matches!(&event.action,
             CarryActionV1::Order(crate::orders::execution_v1::OrderActionV1::ConfigureBarController(_)
                 | crate::orders::execution_v1::OrderActionV1::ConfigureBarControllerV2 { .. })));
@@ -121,11 +127,18 @@ impl CarrySessionV1 {
                     || asset == request.valuation.reporting_currency
                     || !event.fees.is_empty()
                 {
-                    return Err(FinancialErrorV1::InvalidInput("FX invalidation currency/fees"));
+                    return Err(FinancialErrorV1::InvalidInput(
+                        "FX invalidation currency/fees",
+                    ));
                 }
             }
-            if let CarryActionV1::Product(crate::account::products::ProductActionV1::Define(ref profile)) = event.action {
-                if profile.instrument.0 as usize >= request.plan.instruments.len() {return Err(FinancialErrorV1::UnknownInstrument);}
+            if let CarryActionV1::Product(crate::account::products::ProductActionV1::Define(
+                ref profile,
+            )) = event.action
+            {
+                if profile.instrument.0 as usize >= request.plan.instruments.len() {
+                    return Err(FinancialErrorV1::UnknownInstrument);
+                }
                 product_managed.insert(profile.instrument);
             }
             if financial.contains_key(&event.event_id)
@@ -145,28 +158,49 @@ impl CarrySessionV1 {
                 duplicates += 1;
                 continue;
             }
-            if let CarryActionV1::Order(crate::orders::execution_v1::OrderActionV1::Opportunity(ref opportunity)) = event.action {
-                let identity = (opportunity.clone(), event.economic_at, event.available_at, event.received_at);
-                if let Some(old) = liquidity_identities.insert(opportunity.liquidity_id, identity.clone()) {
+            if let CarryActionV1::Order(crate::orders::execution_v1::OrderActionV1::Opportunity(
+                ref opportunity,
+            )) = event.action
+            {
+                let identity = (
+                    opportunity.clone(),
+                    event.economic_at,
+                    event.available_at,
+                    event.received_at,
+                );
+                if let Some(old) =
+                    liquidity_identities.insert(opportunity.liquidity_id, identity.clone())
+                {
                     if old != identity {
-                        return Err(FinancialErrorV1::InvalidInput("conflicting liquidity source identity"));
+                        return Err(FinancialErrorV1::InvalidInput(
+                            "conflicting liquidity source identity",
+                        ));
                     }
                     liquidity_retries.insert(event.event_id);
                 }
             }
             let (actor, phase) = match &event.action {
                 CarryActionV1::Order(action) => action.actor_phase(),
-                _ => (ActorV1::Exchange, match event.action {
-                CarryActionV1::FundingEntitlement { .. } => ClockPhaseV1::FundingBoundary,
-                CarryActionV1::FundingEstimate { .. }
-                | CarryActionV1::FxObservation { .. }
-                | CarryActionV1::FxInvalidation { .. }
-                | CarryActionV1::MarkObservation { .. }
-                | CarryActionV1::Product(crate::account::products::ProductActionV1::Define(_))
-                | CarryActionV1::Product(crate::account::products::ProductActionV1::Fixing { .. })
-                | CarryActionV1::Product(crate::account::products::ProductActionV1::Halt { .. }) => ClockPhaseV1::Observation,
-                _ => ClockPhaseV1::Scheduled,
-                }),
+                _ => (
+                    ActorV1::Exchange,
+                    match event.action {
+                        CarryActionV1::FundingEntitlement { .. } => ClockPhaseV1::FundingBoundary,
+                        CarryActionV1::FundingEstimate { .. }
+                        | CarryActionV1::FxObservation { .. }
+                        | CarryActionV1::FxInvalidation { .. }
+                        | CarryActionV1::MarkObservation { .. }
+                        | CarryActionV1::Product(
+                            crate::account::products::ProductActionV1::Define(_),
+                        )
+                        | CarryActionV1::Product(
+                            crate::account::products::ProductActionV1::Fixing { .. },
+                        )
+                        | CarryActionV1::Product(
+                            crate::account::products::ProductActionV1::Halt { .. },
+                        ) => ClockPhaseV1::Observation,
+                        _ => ClockPhaseV1::Scheduled,
+                    },
+                ),
             };
             events.push(ClockEventV1 {
                 id: EventIdV1(event.event_id),
@@ -179,8 +213,12 @@ impl CarrySessionV1 {
                     received: TimestampNs(event.received_at),
                 },
                 at: ClockInstantV1 {
-                    ts: EventTimesV1 {economic: TimestampNs(event.economic_at), available: TimestampNs(event.available_at),
-                        received: TimestampNs(event.received_at)}.known_at(actor),
+                    ts: EventTimesV1 {
+                        economic: TimestampNs(event.economic_at),
+                        available: TimestampNs(event.available_at),
+                        received: TimestampNs(event.received_at),
+                    }
+                    .known_at(actor),
                     microstep: event.microstep,
                 },
                 phase,
@@ -191,8 +229,8 @@ impl CarrySessionV1 {
             .admit_batch(&events)
             .map_err(|_| FinancialErrorV1::InvalidInput("carry causal/source ordering"))?;
         let account = FinancialAccountV1::new(request.plan, request.opening, request.retention)?;
-        let mut state=CarryStateV1::default();
-        state.products.managed=product_managed;
+        let mut state = CarryStateV1::default();
+        state.products.managed = product_managed;
         Ok(Self {
             controller_work: super::ControllerWorkV1::default(),
             submitted_command_work: super::SubmittedCommandWorkV1::default(),
@@ -230,7 +268,9 @@ impl CarrySessionV1 {
 
     pub fn advance_through(&mut self, cutoff: i64) -> FinancialResult<()> {
         if self.order_callbacks {
-            return Err(FinancialErrorV1::InvalidInput("callback session requires actor-paused advance"));
+            return Err(FinancialErrorV1::InvalidInput(
+                "callback session requires actor-paused advance",
+            ));
         }
         if self.poisoned {
             return Err(FinancialErrorV1::Poisoned);
@@ -260,15 +300,23 @@ impl CarrySessionV1 {
     /// One existing economic dispatch boundary, shared by whole-run execution
     /// and actor-paused session adapters. Neither owner replays prior finance.
     pub(super) fn dispatch_node(&mut self, node: &ClockEventV1) -> FinancialResult<()> {
-        if self.economic.get(&node.id.0).is_some_and(|event| matches!(&event.action,
-            CarryActionV1::Order(crate::orders::execution_v1::OrderActionV1::Submit(_)))) {
+        if self.economic.get(&node.id.0).is_some_and(|event| {
+            matches!(
+                &event.action,
+                CarryActionV1::Order(crate::orders::execution_v1::OrderActionV1::Submit(_))
+            )
+        }) {
             self.observe_submitted_commands(super::CommandWorkOriginV1::StaticExternal, 1);
         }
         let external_flow = self.observation_dispatch_start(node)?;
         self.dispatch_times = Some(node.times);
         // The clock has dispatched this real cause. A failed order handler
         // poisons the session, so no dependent operation can continue from it.
-        if self.economic.get(&node.id.0).is_some_and(|event| matches!(event.action, CarryActionV1::Order(_))) {
+        if self
+            .economic
+            .get(&node.id.0)
+            .is_some_and(|event| matches!(event.action, CarryActionV1::Order(_)))
+        {
             self.account.complete_external_cause(node.id.0);
         }
         let result = self.guarded_dispatch(node.id.0, |session| {
@@ -314,7 +362,10 @@ impl CarrySessionV1 {
         let mut order_execution = self.order_execution.clone();
         if let Some(order) = &mut order_execution {
             order.owner = account.owner;
-            order.generation = order.generation.checked_add(1).ok_or(FinancialErrorV1::Overflow)?;
+            order.generation = order
+                .generation
+                .checked_add(1)
+                .ok_or(FinancialErrorV1::Overflow)?;
         }
         Ok(Self {
             controller_work: self.controller_work,
@@ -349,7 +400,8 @@ impl CarrySessionV1 {
     }
 
     pub fn valuation(&self) -> FinancialResult<FinancialValuationV1> {
-        self.account.full_valuation(&self.product_frame(&self.state,&self.frame,self.frame.as_of))
+        self.account
+            .full_valuation(&self.product_frame(&self.state, &self.frame, self.frame.as_of))
     }
     /// The account and clock can only be advanced or checkpointed together.
     pub fn account(&self) -> &FinancialAccountV1 {
@@ -386,7 +438,11 @@ impl CarrySessionV1 {
                     recalled,
                     due_shortfall: i64::try_from((due - i128::from(b.available.max(0))).max(0))
                         .map_err(|_| FinancialErrorV1::Overflow)?,
-                    borrow_terms: self.state.borrow.get(&(account, currency)).map(|v| v.terms.clone()),
+                    borrow_terms: self
+                        .state
+                        .borrow
+                        .get(&(account, currency))
+                        .map(|v| v.terms.clone()),
                 })
             })
             .collect()
@@ -402,14 +458,21 @@ impl CarrySessionV1 {
         if let Some(orders) = &self.order_execution {
             match orders.output(&self.account, self.retention, self.frame.as_of) {
                 Ok(mut output) => {
-                    let mut matches=self.package_match_sources();
-                    for row in &mut output.packages {row.adverse=self.package_adverse_report(&row.state,self.frame.as_of);row.matches=matches.remove(&row.state.spec.package_id).unwrap_or_default();}
+                    let mut matches = self.package_match_sources();
+                    for row in &mut output.packages {
+                        row.adverse = self.package_adverse_report(&row.state, self.frame.as_of);
+                        row.matches = matches
+                            .remove(&row.state.spec.package_id)
+                            .unwrap_or_default();
+                    }
                     report.order_execution = Some(output)
-                },
-                Err(error) => report.outstanding.push(format!("order output unavailable: {error}")),
+                }
+                Err(error) => report
+                    .outstanding
+                    .push(format!("order output unavailable: {error}")),
             }
         }
-        report.product_state=self.state.products.clone();
+        report.product_state = self.state.products.clone();
         report.pending_events = self.clock.pending_len();
         for (&(a, c), b) in &self.account.state().balances {
             if b.principal != 0
@@ -444,8 +507,13 @@ impl CarrySessionV1 {
                     .push(format!("income claim{id}: unpaid={}", claim.remaining));
             }
         }
-        for (&id,claim) in &self.state.products.claims {
-            if claim.remaining!=0 {report.outstanding.push(format!("product settlement{id}: unpaid={}",claim.remaining));}
+        for (&id, claim) in &self.state.products.claims {
+            if claim.remaining != 0 {
+                report.outstanding.push(format!(
+                    "product settlement{id}: unpaid={}",
+                    claim.remaining
+                ));
+            }
         }
         for (&(a, i), p) in &self.account.state().positions {
             if p.lots != 0 {
@@ -545,8 +613,16 @@ impl CarrySessionV1 {
                         .filter(|c| c.from == account && c.amount.currency == amount.currency)
                         .map(|c| c.amount.count),
                 )
-                .chain(self.state.products.claims.values()
-                    .filter(|c|c.account==account && c.currency==amount.currency && c.remaining>0).map(|c|c.remaining))
+                .chain(
+                    self.state
+                        .products
+                        .claims
+                        .values()
+                        .filter(|c| {
+                            c.account == account && c.currency == amount.currency && c.remaining > 0
+                        })
+                        .map(|c| c.remaining),
+                )
                 .try_fold(0, add)?;
             if self
                 .balance(account, amount.currency)?
@@ -559,11 +635,26 @@ impl CarrySessionV1 {
                 ));
             }
         }
-        if let FinancialOperationKindV1::SettlePayable{account,amount}=op.kind {
-            let protected=self.state.products.claims.values().filter(|c|c.account==account && c.currency==amount.currency && c.remaining<0)
-                .try_fold(0i128,|sum,c|sum.checked_add(-i128::from(c.remaining)).ok_or(FinancialErrorV1::Overflow))?;
-            if i128::from(self.balance(account,amount.currency)?.payable)-i128::from(amount.count)<protected {
-                return Err(FinancialErrorV1::InvalidInput("product payable requires its settlement payment"));
+        if let FinancialOperationKindV1::SettlePayable { account, amount } = op.kind {
+            let protected = self
+                .state
+                .products
+                .claims
+                .values()
+                .filter(|c| {
+                    c.account == account && c.currency == amount.currency && c.remaining < 0
+                })
+                .try_fold(0i128, |sum, c| {
+                    sum.checked_add(-i128::from(c.remaining))
+                        .ok_or(FinancialErrorV1::Overflow)
+                })?;
+            if i128::from(self.balance(account, amount.currency)?.payable)
+                - i128::from(amount.count)
+                < protected
+            {
+                return Err(FinancialErrorV1::InvalidInput(
+                    "product payable requires its settlement payment",
+                ));
             }
         }
         let locked_debit = match op.kind {
@@ -608,9 +699,15 @@ impl CarrySessionV1 {
         }
         Ok(())
     }
-    pub(in crate::account::carry) fn process(&mut self, event: &CarryEventV1) -> FinancialResult<()> {
-        if self.fx_invalidation_enabled && matches!(event.action,
-            CarryActionV1::FxObservation { .. } | CarryActionV1::FxInvalidation { .. })
+    pub(in crate::account::carry) fn process(
+        &mut self,
+        event: &CarryEventV1,
+    ) -> FinancialResult<()> {
+        if self.fx_invalidation_enabled
+            && matches!(
+                event.action,
+                CarryActionV1::FxObservation { .. } | CarryActionV1::FxInvalidation { .. }
+            )
         {
             return self.process_fx_observation(event);
         }
@@ -623,7 +720,7 @@ impl CarrySessionV1 {
                 #[cfg(feature = "runtime-profiling")]
                 let _profile = crate::runtime_profile::Span::new("carry.lifecycle_clone", 1);
                 Some(self.state.clone())
-            },
+            }
         };
         self.process_staged(event, state)
     }
@@ -653,18 +750,23 @@ impl CarrySessionV1 {
         };
         let mut operations = Vec::new();
         let (product_row, handled) = if let Some(state) = &mut state {
-            let product_row=self.product_event(event,state,&mut frame,&mut operations,&mut trace)?;
-            let handled = product_row.is_some() || self.borrowing(event, state, &mut operations, &mut trace)?
+            let product_row =
+                self.product_event(event, state, &mut frame, &mut operations, &mut trace)?;
+            let handled = product_row.is_some()
+                || self.borrowing(event, state, &mut operations, &mut trace)?
                 || self.income(event, state, &mut frame, &mut operations, &mut trace)?
                 || self.transfers(event, state, &mut operations, &mut trace)?;
             (product_row, handled)
         } else {
-            (None, self.price_observation(event, &self.state, &mut frame, &mut trace)?)
+            (
+                None,
+                self.price_observation(event, &self.state, &mut frame, &mut trace)?,
+            )
         };
         if !handled {
             return Err(FinancialErrorV1::InvalidInput("unsupported carry action"));
         }
-        let package_delta=self.package_frame_delta(&frame)?;
+        let package_delta = self.package_frame_delta(&frame)?;
         if !event.fees.is_empty() {
             let mut fee = Self::operation(
                 event,
@@ -679,8 +781,13 @@ impl CarrySessionV1 {
             operations.push(fee);
         }
         if !operations.is_empty() {
-            self.commit_account_effects(event.event_id, event.economic_at,
-                event.available_at, Some(event.received_at), &operations)?;
+            self.commit_account_effects(
+                event.event_id,
+                event.economic_at,
+                event.available_at,
+                Some(event.received_at),
+                &operations,
+            )?;
         }
         if let Some(state) = state {
             self.state = state;
@@ -693,10 +800,12 @@ impl CarrySessionV1 {
         self.report.shortfalls += usize::from(trace.disposition == CarryDispositionV1::Shortfall);
         self.report.rejected += usize::from(trace.disposition == CarryDispositionV1::Rejected);
         if self.retention != FinancialRetentionV1::Score {
-            if let Some(row)=product_row {self.report.product_trace.push(row);}
+            if let Some(row) = product_row {
+                self.report.product_trace.push(row);
+            }
             self.report.trace.push(trace);
         }
-        self.package_after_carry(event,package_delta)?;
+        self.package_after_carry(event, package_delta)?;
         Ok(())
     }
     fn failure(self, error: FinancialErrorV1) -> CarryReplayFailureV1 {
@@ -750,15 +859,33 @@ pub fn run_observed_financial_carry_v1(
     request: FinancialReplayRequestV1,
     bundle: CarryBundleV1,
     observations: Option<FinancialObservationPlanV1>,
-) -> Result<(FinancialReplayOutputV1, CarryReportV1, Vec<LiquidityPointV1>), CarryReplayFailureV1> {
-    run_budgeted_financial_carry_v1(request, bundle, observations.map(FinancialObservationPlan::V1))
+) -> Result<
+    (
+        FinancialReplayOutputV1,
+        CarryReportV1,
+        Vec<LiquidityPointV1>,
+    ),
+    CarryReplayFailureV1,
+> {
+    run_budgeted_financial_carry_v1(
+        request,
+        bundle,
+        observations.map(FinancialObservationPlan::V1),
+    )
 }
 
 pub fn run_budgeted_financial_carry_v1(
     request: FinancialReplayRequestV1,
     bundle: CarryBundleV1,
     observations: Option<FinancialObservationPlan>,
-) -> Result<(FinancialReplayOutputV1, CarryReportV1, Vec<LiquidityPointV1>), CarryReplayFailureV1> {
+) -> Result<
+    (
+        FinancialReplayOutputV1,
+        CarryReportV1,
+        Vec<LiquidityPointV1>,
+    ),
+    CarryReplayFailureV1,
+> {
     let cutoff = request.valuation.as_of;
     let early = |error| CarryReplayFailureV1 {
         financial: FinancialReplayFailureV1 {
@@ -773,12 +900,16 @@ pub fn run_budgeted_financial_carry_v1(
     };
     let mut session = CarrySessionV1::new(request, bundle).map_err(early)?;
     if let Some(plan) = observations {
-        if let Err(error) = session.enable_budgeted_observations(plan) {return Err(session.failure(error));}
+        if let Err(error) = session.enable_budgeted_observations(plan) {
+            return Err(session.failure(error));
+        }
     }
     if let Err(error) = session.advance_through(cutoff) {
         return Err(session.failure(error));
     }
-    if let Err(error) = session.finish_observations(cutoff) {return Err(session.failure(error));}
+    if let Err(error) = session.finish_observations(cutoff) {
+        return Err(session.failure(error));
+    }
     let valuation = match session.valuation() {
         Ok(value) => value,
         Err(error) => {

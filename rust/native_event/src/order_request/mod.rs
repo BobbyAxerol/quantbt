@@ -12,6 +12,7 @@
 //! External fields are preserved; setup is their sole added causal dependency.
 mod algorithms;
 mod business;
+mod close_all;
 mod commands;
 mod guards;
 mod limits;
@@ -19,10 +20,10 @@ mod liquidity;
 mod model;
 mod packages;
 mod parse;
-mod rules;
 mod recorded;
 mod recorded_algorithms;
 mod risk_observations;
+mod rules;
 
 use guards::{INTERNAL_SOURCE, SETUP_ID};
 use limits::Limits;
@@ -151,8 +152,11 @@ pub(crate) fn merge(
     let business_plan = business::plan(&bundle)?;
     let risk_observations = risk_observations::source(&bundle, risk, native)?;
     if risk_observations.is_some()
-        && optional_attr(request, "product_bundle")?.is_some_and(|v| !v.is_none()) {
-        return Err(error("committed order-risk observations do not support product-managed marks"));
+        && optional_attr(request, "product_bundle")?.is_some_and(|v| !v.is_none())
+    {
+        return Err(error(
+            "committed order-risk observations do not support product-managed marks",
+        ));
     }
     let scheduled = rows(&bundle, "scheduled_commands", limits.maximum_events)?;
     let opportunities = rows(&bundle, "opportunities", limits.maximum_events)?;
@@ -166,13 +170,20 @@ pub(crate) fn merge(
         optional_attr(&bundle, "liquidity_bundle")?.filter(|value| !value.is_none());
     let algorithm_bundle =
         optional_attr(&bundle, "algorithm_bundle")?.filter(|value| !value.is_none());
-    let package_bundle =
-        optional_attr(&bundle, "package_bundle")?.filter(|value| !value.is_none());
+    let package_bundle = optional_attr(&bundle, "package_bundle")?.filter(|value| !value.is_none());
     let recorded = reports.as_ref().is_some_and(|rows| !rows.is_empty());
-    if recorded && (!opportunities.is_empty() || liquidity_bundle.is_some()
-        || (algorithm_bundle.is_some() && order_schema != 2) || package_bundle.is_some()
-        || !fee_profiles.is_empty() || !definitions.is_empty() || business_plan.is_some()) {
-        return Err(error("recorded reports cannot mix synthetic execution or fee/definition revisions"));
+    if recorded
+        && (!opportunities.is_empty()
+            || liquidity_bundle.is_some()
+            || (algorithm_bundle.is_some() && order_schema != 2)
+            || package_bundle.is_some()
+            || !fee_profiles.is_empty()
+            || !definitions.is_empty()
+            || business_plan.is_some())
+    {
+        return Err(error(
+            "recorded reports cannot mix synthetic execution or fee/definition revisions",
+        ));
     }
     let algorithm_rows = algorithm_bundle
         .as_ref()
@@ -193,7 +204,9 @@ pub(crate) fn merge(
         native.operations.len(),
         carry.as_ref().map_or(0, |bundle| bundle.events.len()),
         1,
-        business_plan.as_ref().map_or(0, |plan| 1 + plan.responses.len()),
+        business_plan
+            .as_ref()
+            .map_or(0, |plan| 1 + plan.responses.len()),
         usize::from(risk_observations.is_some()),
         scheduled.len(),
         opportunities.len(),
@@ -208,6 +221,37 @@ pub(crate) fn merge(
     guards::external_inputs(native, risk, carry.as_ref(), started_at)?;
     let profile = model::profile(&bundle.getattr("profile")?)?;
     let instruments = model::instruments(&bundle, &native.plan)?;
+    let close_all_specs = if let Some(value) = &algorithm_bundle {
+        match unsigned(value, "schema_version")? {
+            1 => Vec::new(),
+            2 => {
+                if recorded
+                    || package_bundle.is_some()
+                    || business_plan.is_some()
+                    || !definitions.is_empty()
+                    || !fee_profiles.is_empty()
+                    || !native.operations.is_empty()
+                    || carry.as_ref().is_some_and(|b| !b.events.is_empty())
+                    || optional_attr(request, "product_bundle")?.is_some_and(|v| !v.is_none())
+                {
+                    return Err(error(
+                        "close-all cannot mix external lifecycle/operation controllers",
+                    ));
+                }
+                close_all::specs(
+                    value,
+                    &scheduled,
+                    &instruments,
+                    &profile,
+                    native,
+                    started_at,
+                )?
+            }
+            _ => return Err(error("unsupported algorithm schema")),
+        }
+    } else {
+        Vec::new()
+    };
     let mut added = Vec::with_capacity(1 + scheduled.len() + opportunities.len() + decisions.len());
     added.push(internal(
         SETUP_ID,
@@ -223,8 +267,11 @@ pub(crate) fn merge(
     const ALGORITHM_SETUP_ID: u64 = SETUP_ID + (1 << 53);
     const RISK_OBSERVATIONS_SETUP_ID: u64 = SETUP_ID + (1 << 52);
     if let Some(source) = risk_observations {
-        added.push(internal(RISK_OBSERVATIONS_SETUP_ID, started_at,
-            OrderActionV1::ConfigureRiskObservations(source)));
+        added.push(internal(
+            RISK_OBSERVATIONS_SETUP_ID,
+            started_at,
+            OrderActionV1::ConfigureRiskObservations(source),
+        ));
     }
     if let Some(value) = &liquidity_bundle {
         added.push(internal(
@@ -234,21 +281,29 @@ pub(crate) fn merge(
         ));
     }
     if let Some(value) = &algorithm_bundle {
-        let specs = algorithms::specs(value, &scheduled, started_at, native.valuation.as_of)?;
-        if specs.iter().any(|spec| {
-            !added.iter().any(|event| {
-                matches!(&event.action,
+        if !close_all_specs.is_empty() {
+            added.push(internal(
+                ALGORITHM_SETUP_ID,
+                started_at,
+                OrderActionV1::ConfigureCloseAll(close_all_specs),
+            ));
+        } else {
+            let specs = algorithms::specs(value, &scheduled, started_at, native.valuation.as_of)?;
+            if specs.iter().any(|spec| {
+                !added.iter().any(|event| {
+                    matches!(&event.action,
             CarryActionV1::Order(OrderActionV1::Configure { instruments, .. })
             if instruments.iter().any(|binding| binding.symbol == spec.template.symbol))
-            })
-        }) {
-            return Err(error("algorithm instrument not bound"));
+                })
+            }) {
+                return Err(error("algorithm instrument not bound"));
+            }
+            added.push(internal(
+                ALGORITHM_SETUP_ID,
+                started_at,
+                OrderActionV1::ConfigureAlgorithms(specs),
+            ));
         }
-        added.push(internal(
-            ALGORITHM_SETUP_ID,
-            started_at,
-            OrderActionV1::ConfigureAlgorithms(specs),
-        ));
         if let Some(values) = &algorithm_rows {
             for row in values.iter() {
                 added.push(external(
@@ -277,11 +332,15 @@ pub(crate) fn merge(
         let command = commands::command(&row.getattr("command")?)?;
         if recorded {
             let lots = match &command.kind {
-                OrderCommandKindV1::Place(intent) => matches!(intent.demand, OrderDemandV1::Lots(_)),
+                OrderCommandKindV1::Place(intent) => {
+                    matches!(intent.demand, OrderDemandV1::Lots(_))
+                }
                 OrderCommandKindV1::Amend { total, .. } => matches!(total, OrderDemandV1::Lots(_)),
                 OrderCommandKindV1::Cancel { .. } => true,
             };
-            if !lots { return Err(error("recorded reports require lots-based commands")); }
+            if !lots {
+                return Err(error("recorded reports require lots-based commands"));
+            }
         }
         let event = external(&row, OrderActionV1::Submit(command), started_at, limits)?;
         if let CarryActionV1::Order(OrderActionV1::Submit(command)) = &event.action {
@@ -295,7 +354,12 @@ pub(crate) fn merge(
     }
     if let Some(values) = reports {
         for row in values.iter() {
-            added.push(external(&row, recorded::action(&row, profile.report_mode)?, started_at, limits)?);
+            added.push(external(
+                &row,
+                recorded::action(&row, profile.report_mode)?,
+                started_at,
+                limits,
+            )?);
         }
     }
     if let Some(values) = liquidity_rows {
@@ -319,8 +383,15 @@ pub(crate) fn merge(
         ));
     }
     if let Some(value) = &package_bundle {
-        packages::merge(value, &scheduled, native, started_at, limits,
-            carry.as_ref().map_or(0, |bundle| bundle.events.len()), &mut added)?;
+        packages::merge(
+            value,
+            &scheduled,
+            native,
+            started_at,
+            limits,
+            carry.as_ref().map_or(0, |bundle| bundle.events.len()),
+            &mut added,
+        )?;
     }
     if risk_observations.is_some() {
         for event in &mut added {
@@ -357,7 +428,14 @@ pub(crate) fn merge(
         algorithms::financial_combinations(specs, &added)?;
     }
     if let Some(plan) = business_plan {
-        business::merge(&bundle, plan, started_at, native.valuation.as_of, limits, &mut added)?;
+        business::merge(
+            &bundle,
+            plan,
+            started_at,
+            native.valuation.as_of,
+            limits,
+            &mut added,
+        )?;
     }
     guards::combined(native, carry.as_ref(), &added, limits)?;
     let target = carry.get_or_insert_with(|| CarryBundleV1 {

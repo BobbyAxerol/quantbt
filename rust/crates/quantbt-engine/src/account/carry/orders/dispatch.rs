@@ -11,10 +11,15 @@ impl CarrySessionV1 {
     ) -> FinancialResult<()> {
         self.preflight_order_frontier(action)?;
         self.guard_bar_controller_action(action)?;
+        self.guard_close_all_action(action)?;
         match action {
-            OrderActionV1::ConfigureBarController(config) => self.configure_bar_controller(event, config)?,
-            OrderActionV1::ConfigureBarControllerV2 { config, audit_budget } =>
-                self.configure_bar_controller_v2(event, config, audit_budget)?,
+            OrderActionV1::ConfigureBarController(config) => {
+                self.configure_bar_controller(event, config)?
+            }
+            OrderActionV1::ConfigureBarControllerV2 {
+                config,
+                audit_budget,
+            } => self.configure_bar_controller_v2(event, config, audit_budget)?,
             OrderActionV1::BarControllerOpen(open) => self.bar_controller_open(event, open)?,
             OrderActionV1::BarControllerRange(range) => self.bar_controller_range(event, range)?,
             OrderActionV1::ConfigureBusinessResponses(plan) => {
@@ -80,6 +85,8 @@ impl CarrySessionV1 {
             OrderActionV1::CommandArrival(command) => self.order_command_arrival(event, command)?,
             OrderActionV1::ConfigureLiquidity(spec) => self.configure_liquidity(spec)?,
             OrderActionV1::ConfigureAlgorithms(specs) => self.configure_algorithms(event, specs)?,
+            OrderActionV1::ConfigureCloseAll(specs) => self.configure_close_all(event, specs)?,
+            OrderActionV1::CloseAllWake { policy_id } => self.close_all_wake(event, *policy_id)?,
             OrderActionV1::ConfigurePackages(specs) => self.configure_packages(event, specs)?,
             OrderActionV1::PackageWake { package_id, locus } => {
                 self.package_wake(event, *package_id, *locus)?
@@ -179,6 +186,7 @@ impl CarrySessionV1 {
             } => self.order_observed_report(event, report, *admission, operation.as_ref())?,
         }
         self.refresh_algorithms(event, action)?;
+        self.refresh_close_all(event)?;
         self.refresh_packages(event, action)?;
         self.refresh_bar_controller(event, action)?;
         self.capture_report_frontier(event, action)?;

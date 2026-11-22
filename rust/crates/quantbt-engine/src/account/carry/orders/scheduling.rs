@@ -90,14 +90,39 @@ impl CarrySessionV1 {
         at: i64,
     ) -> FinancialResult<()> {
         self.guard_bar_controller_commands(commands)?;
+        self.guard_close_all_external_commands(commands)?;
         if let Some(order) = &self.order_execution {
             for command in commands {
                 for package in order.packages.values() {
                     for node in &package.spec.nodes {
-                        let crate::orders::packages_v1::PackageLegActionV1::Trade(template)=&node.action else{continue};
-                        let OrderCommandKindV1::Place(p)=&template.kind else{continue};
-                        let target=match &command.kind{OrderCommandKindV1::Place(p)=>p.order_id,OrderCommandKindV1::Cancel{order_id}|OrderCommandKindV1::Amend{order_id,..}=>*order_id};
-                        if (template.command_id..=template.command_id+package.spec.maximum_steps as u64+package.spec.maximum_attempts as u64+32).contains(&command.command_id)||!matches!(command.kind,OrderCommandKindV1::Cancel{..})&&(p.order_id..=p.order_id+package.spec.maximum_attempts as u64+2).contains(&target){return Err(FinancialErrorV1::InvalidInput("external command overlaps package-owned namespace"));}
+                        let crate::orders::packages_v1::PackageLegActionV1::Trade(template) =
+                            &node.action
+                        else {
+                            continue;
+                        };
+                        let OrderCommandKindV1::Place(p) = &template.kind else {
+                            continue;
+                        };
+                        let target = match &command.kind {
+                            OrderCommandKindV1::Place(p) => p.order_id,
+                            OrderCommandKindV1::Cancel { order_id }
+                            | OrderCommandKindV1::Amend { order_id, .. } => *order_id,
+                        };
+                        if (template.command_id
+                            ..=template.command_id
+                                + package.spec.maximum_steps as u64
+                                + package.spec.maximum_attempts as u64
+                                + 32)
+                            .contains(&command.command_id)
+                            || !matches!(command.kind, OrderCommandKindV1::Cancel { .. })
+                                && (p.order_id
+                                    ..=p.order_id + package.spec.maximum_attempts as u64 + 2)
+                                    .contains(&target)
+                        {
+                            return Err(FinancialErrorV1::InvalidInput(
+                                "external command overlaps package-owned namespace",
+                            ));
+                        }
                     }
                 }
                 for state in order.algorithms.values() {
@@ -132,8 +157,15 @@ impl CarrySessionV1 {
         by: ActorV1,
         local: bool,
     ) -> FinancialResult<()> {
-        self.stage_actor_order_step(cause, commands, at, by, local, Vec::new(),
-            CommandWorkOriginV1::AlreadyCountedClient)
+        self.stage_actor_order_step(
+            cause,
+            commands,
+            at,
+            by,
+            local,
+            Vec::new(),
+            CommandWorkOriginV1::AlreadyCountedClient,
+        )
     }
 
     pub(super) fn stage_actor_order_step(
@@ -156,8 +188,11 @@ impl CarrySessionV1 {
         for row in prepared.commands() {
             // Declared responses own the venue answer clock for named commands.
             // Local validation happens now; acceptance is still deferred.
-            let declared = order.business_plan.as_ref().is_some_and(|plan|
-                plan.responses.iter().any(|response| response.command_id == row.command.command_id));
+            let declared = order.business_plan.as_ref().is_some_and(|plan| {
+                plan.responses
+                    .iter()
+                    .any(|response| response.command_id == row.command.command_id)
+            });
             let latency = if local || declared {
                 0
             } else {

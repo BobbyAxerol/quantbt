@@ -153,6 +153,7 @@ impl CarrySessionV1 {
                 "positive algorithm trigger observation",
             ));
         }
+        self.close_all_observation(event, symbol, source, price_ticks)?;
         self.feed_algorithm_observation(
             event,
             AlgorithmLocusV1::Native,

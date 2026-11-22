@@ -47,6 +47,7 @@ pub struct OrderExecutionOutputV1 {
     pub callback_failed: bool,
     pub liquidity: Option<LiquidityExecutionOutputV1>,
     pub algorithms: Vec<super::algorithm_output::AlgorithmExecutionOutputV1>,
+    pub close_all: Vec<crate::orders::close_all_v1::CloseAllOutputV1>,
     pub packages: Vec<super::package_output::PackageExecutionOutputV1>,
 }
 
@@ -93,10 +94,22 @@ impl OrderExecutionStateV1 {
                 .count()
         };
         Ok(OrderExecutionOutputV1 {
-            business_responses: self.business_plan.as_ref().map(|plan| plan.responses.iter()
-                .map(|row| (row.clone(), self.business_pending.contains(&row.command_id),
-                    self.business_resolved.contains(&row.command_id))).collect()),
-            report_frontiers: self.business_plan.as_ref().filter(|plan| plan.capture_frontiers)
+            business_responses: self.business_plan.as_ref().map(|plan| {
+                plan.responses
+                    .iter()
+                    .map(|row| {
+                        (
+                            row.clone(),
+                            self.business_pending.contains(&row.command_id),
+                            self.business_resolved.contains(&row.command_id),
+                        )
+                    })
+                    .collect()
+            }),
+            report_frontiers: self
+                .business_plan
+                .as_ref()
+                .filter(|plan| plan.capture_frontiers)
                 .map(|_| self.frontiers.clone()),
             schema_version: ORDER_EXECUTION_SCHEMA_V1,
             profile: self.profile.clone(),
@@ -143,7 +156,12 @@ impl OrderExecutionStateV1 {
             }),
             callback_failed: self.callback_failed,
             algorithms: self.algorithm_output(retention, as_of)?,
-            packages: self.package_output(account,retention,as_of)?,
+            close_all: self
+                .close_all
+                .values()
+                .map(|state| state.output().clone())
+                .collect(),
+            packages: self.package_output(account, retention, as_of)?,
             liquidity: self
                 .liquidity
                 .as_ref()

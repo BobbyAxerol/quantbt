@@ -20,6 +20,7 @@ from ..contracts.numeric import validate_rate
 if TYPE_CHECKING:
     from .package_execution import PackageExecutionBundle
     from .order_algorithms import ExecutionAlgorithmBundle
+    from .order_close_all import ExecutionAlgorithmBundleV2
     from .liquidity_execution import LiquidityExecutionBundle
     from .risk import RiskRequest
     from .order_execution_rules import OrderExecutionFeeProfile, OrderExecutionDefinition
@@ -351,7 +352,7 @@ class OrderExecutionBundle:
     fee_profiles: tuple[OrderExecutionFeeProfile, ...] = ()
     definition_events: tuple[OrderExecutionDefinition, ...] = ()
     liquidity_bundle: LiquidityExecutionBundle | None = None
-    algorithm_bundle: ExecutionAlgorithmBundle | None = None
+    algorithm_bundle: ExecutionAlgorithmBundle | ExecutionAlgorithmBundleV2 | None = None
     package_bundle: PackageExecutionBundle | None = None
     recorded_reports: tuple[OrderExecutionRecordedReport, ...] = ()
     business_response_plan: OrderBusinessResponsePlan | None = None
@@ -436,6 +437,8 @@ class OrderExecutionBundle:
             if any(event.available_at < self.started_at for event in events):
                 raise ValueError("event available_at must not precede started_at")
         if self.algorithm_bundle is not None:
+            from ._order_close_all_validation import validate_bundle as validate_close_all_bundle
+            validate_close_all_bundle(self)
             from ._order_algorithm_compatibility import validate_algorithm_combinations
             validate_algorithm_combinations(self)
         if self.business_response_plan is not None:

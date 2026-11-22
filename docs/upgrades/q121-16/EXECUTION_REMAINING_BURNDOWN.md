@@ -34,6 +34,13 @@ dependency boundary; historical constructor counts remain unqualified.
 
 ## Order Of Work
 
+[Close-All source](CLOSE_ALL_SOURCE_REPORT.md): quantity-free mandate/task,
+current-position latch before wake and existing IOC/financial owner integration.
+697Pythonnodes/architecture/formatPASS;31Rust nodes authoredNOT_RUN. Newcap26
+requires native compile/build/FFI/exact-artifact/public-account and affected
+legacy/performance proof; old91e5aa78is not this source. No account/optimizer
+rerun here. Asyncactions/R04R05/16.7/16.8remain required.
+
 [Actual attached subset](VENUE_ATTACHED_PUBLIC_REPORT.md):8once-onlyaccounts,
 16actualfillrows/fees/fullcoldPASS on91e5aa78.22source+13coldnegative nodes and
 16legacy endpoint-lowering nodes nowPASS/zero extraaccounts;architecturePASS.

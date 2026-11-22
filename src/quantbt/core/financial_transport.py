@@ -27,6 +27,8 @@ from .order_contingent import (CAPABILITY as _CONTINGENT_CAPABILITY,
 from .order_recorded_algorithms import (CAPABILITY as _RECORDED_ALGORITHM_CAPABILITY,
                                       RecordedAlgorithmOrderBundleV2,
                                       required_capabilities as recorded_algorithm_capabilities)
+from .order_close_all import (CAPABILITY as _CLOSE_ALL_CAPABILITY, ExecutionAlgorithmBundleV2,
+                             required_capabilities as close_all_capabilities)
 
 __all__ = ["FinancialExecutionRequestV1", "financial_component"]
 
@@ -45,6 +47,7 @@ _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     _BAR_AUDIT_CAPABILITY,
     _CONTINGENT_CAPABILITY,
     _RECORDED_ALGORITHM_CAPABILITY,
+    _CLOSE_ALL_CAPABILITY,
 ))
 _HANDSHAKE_DEFAULT = BoundaryHandshakeV1()
 _HANDSHAKE_FIELDS = frozenset(item.name for item in fields(BoundaryHandshakeV1))
@@ -54,7 +57,7 @@ _ENVELOPE_FIELDS = frozenset(("schema_version", "handshake", "financial"))
 _COMPONENT_MODULES = (
     "financial_replay", "financial_observations", "carry", "product_lifecycle", "risk",
     "order_execution", "order_execution_rules", "order_recorded", "order_algorithms", "liquidity_execution",
-    "package_execution", "package_events", "order_risk_observations", "order_business", "order_contingent", "order_recorded_algorithms",
+    "package_execution", "package_events", "order_risk_observations", "order_business", "order_contingent", "order_recorded_algorithms", "order_close_all",
 )
 
 
@@ -71,7 +74,7 @@ def _state(value: object, names: frozenset[str], path: str) -> None:
 def _schema(value: object, path: str) -> None:
     version = getattr(value, "schema_version", None)
     expected = 2 if type(value) in (financial_observations.FinancialObservationPlanV2,
-                                   RecordedAlgorithmOrderBundleV2) else 1
+                                   RecordedAlgorithmOrderBundleV2, ExecutionAlgorithmBundleV2) else 1
     if type(version) is not int or version != expected:
         raise ContractError("SCHEMA_VERSION_MISMATCH", path + ".schema_version", f"expected version {expected}")
 
@@ -96,6 +99,7 @@ def _required_capabilities(financial: FinancialReplayRequest) -> tuple[str, ...]
         required.add(_FX_INVALIDATION_CAPABILITY)
     required.update(controller_capabilities(financial))
     required.update(contingent_capabilities(financial))
+    required.update(close_all_capabilities(financial))
     for name, record_type, capability in (
         ("carry_bundle", carry.CarryBundle, "financial_carry_v1"),
         ("product_bundle", product_lifecycle.ProductBundle, "financial_products_v1"),
@@ -145,7 +149,8 @@ def _required_capabilities(financial: FinancialReplayRequest) -> tuple[str, ...]
             required.add("order_recorded_reports_v1")
         for name, record_type, capability in (
             ("liquidity_bundle", liquidity_execution.LiquidityExecutionBundle, "liquidity_execution_v1"),
-            ("algorithm_bundle", order_algorithms.ExecutionAlgorithmBundle, "order_algorithms_v1"),
+            ("algorithm_bundle", ExecutionAlgorithmBundleV2 if type(orders.algorithm_bundle) is ExecutionAlgorithmBundleV2
+             else order_algorithms.ExecutionAlgorithmBundle, "order_algorithms_v1"),
             ("package_bundle", package_execution.PackageExecutionBundle, "package_execution_v1"),
         ):
             component = getattr(orders, name)

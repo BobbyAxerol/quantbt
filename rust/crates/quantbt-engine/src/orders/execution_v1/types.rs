@@ -136,7 +136,9 @@ pub enum OrderActionV1 {
     BarControllerOpen(crate::orders::bar_controller_v1::BarOpenV1),
     BarControllerRange(crate::orders::bar_controller_v1::BarRangeV1),
     ConfigureBusinessResponses(super::OrderBusinessResponsePlanV1),
-    BusinessResponse { response_event_id: u64 },
+    BusinessResponse {
+        response_event_id: u64,
+    },
     ConfigurePackages(Vec<crate::orders::packages_v1::PackageSpecV1>),
     PackageWake {
         package_id: u64,
@@ -190,6 +192,10 @@ pub enum OrderActionV1 {
     },
     ConfigureLiquidity(crate::orders::liquidity_v1::LiquiditySpecV1),
     ConfigureAlgorithms(Vec<crate::orders::algorithms_v1::AlgorithmSpecV1>),
+    ConfigureCloseAll(Vec<crate::orders::close_all_v1::CloseAllSpecV1>),
+    CloseAllWake {
+        policy_id: u64,
+    },
     AlgorithmWake {
         policy_id: u64,
         locus: crate::orders::algorithms_v1::AlgorithmLocusV1,
@@ -259,6 +265,7 @@ impl OrderActionV1 {
             | Self::Definition { .. }
             | Self::ConfigureLiquidity(_)
             | Self::ConfigureAlgorithms(_)
+            | Self::ConfigureCloseAll(_)
             | Self::ConfigurePackages(_)
             | Self::PackageQuote(_)
             | Self::PackageRiskUpdate(_)
@@ -267,6 +274,7 @@ impl OrderActionV1 {
             | Self::Liquidity(_)
             | Self::Opportunity(_) => (Actor::Exchange, Phase::Observation),
             Self::Submit(_) | Self::Decision { .. } => (Actor::Client, Phase::Decision),
+            Self::CloseAllWake { .. } => (Actor::Native, Phase::Decision),
             Self::AlgorithmWake { locus, .. } | Self::PackageWake { locus, .. } => (
                 match locus {
                     crate::orders::algorithms_v1::AlgorithmLocusV1::Client => Actor::Client,

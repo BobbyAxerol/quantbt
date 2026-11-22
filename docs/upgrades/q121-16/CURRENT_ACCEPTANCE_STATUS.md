@@ -8,6 +8,14 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+[Close-All source candidate](CLOSE_ALL_SOURCE_REPORT.md):697current Python
+source/transport/method-body nodes, architecture/formatPASS. Quantity-free
+whole-position mandate and native observation-time latch integrated with the
+existing financial owner; capability26declared.31Rust nodes authored NOT_RUN,
+0compile/native/account/build/optimizer. Not executable on old91e5aa78; actual
+native/account/retention/legacy/performance qualification remains required.
+Asyncactions/R04R05/16.7/16.8still OPEN; no financial-unchanged/full-phase claim.
+
 [Actual attached venue subset](VENUE_ATTACHED_PUBLIC_REPORT.md):8once-only
 public accounts/16actual fills and fees/fullcoldPASS on91e5aa78;22request/source
 +13cold negative nodes and16previously deferred zero-account lowering nodes

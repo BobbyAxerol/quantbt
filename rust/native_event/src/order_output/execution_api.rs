@@ -7,6 +7,10 @@ use pyo3::prelude::*;
 
 #[pymethods]
 impl OrderExecutionOutputCore {
+    /// Detached bounded task snapshots, not current-account access.
+    fn close_all_states<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, pyo3::types::PyDict>> {
+        super::close_all::states(py, &self.close_all)
+    }
     #[getter]
     /// Exact decimal strings in (price, quantity) order for each instrument;
     /// retain full i128 precision even when the numeric i64 view is masked.
