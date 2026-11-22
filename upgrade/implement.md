@@ -52369,6 +52369,25 @@ andlocalreportrequired;zeroexternalaccounts/optimizer/network/CI/release.
 PublicH07/H08/invalidatedH06successorneedseparateadmissionafternativegates;
 R04/R05/16.7/16.8remainOPEN. AdmissionisnotexecutionorartifactPASS.
 
+**22November2026 funded trace native qualification result:**
+[Report](../docs/upgrades/q121-16/FINANCIAL_FUNDED_TRACE_NATIVE_REPORT.md),
+[index](../docs/upgrades/q121-16/financial_funded_trace_native_result.json).
+80currentpure/337freshunfilteredFFIunitsPASS;876engineunitsdependency/binary/
+logreuseonly,notnewexecution. Exactoneoffline/lockeddefault0.4.4wheel315fd984/
+ELF86edf484/API0.4/ABI0.5/orderedcap28/RECORD/origin/classmetadata/coldPASS.
+Readonlycounterunitprovestotal18/retained2withoutchangingoldworkcounter.
+Existing1989sourceproofvalidated,notrerun;0externalfinancialaccounts/buildretry/
+optimizer/study/defaultpromotion. Firstpuregit-in-guardFAILretained;S1moves
+rosterinventorytopreflight/directhashinsideguard,fullparentsourcechecksremain.
+PublisherprogressresolverFAILkept;9originalcallrecordsrecovered/3NOT_CAPTURED,
+all80JUnit/stdoutPASSnotfakeprogress,noaccount/unittest/wheelrerun.
+Guardedcommands399.942106sbeforepublication+separatepreparation/custody;peakRSS
+1268330496B/scratch431382528B,qualificationnotbenchmark. Additionalnativeinteger
+capturedwithoutarray/capchange,notuniversalstaticbound. Hosttwohash/exactignored
+scratchcleanuprequiredbyindex;allsource/sixoldaccounts/H06UNAVAILABLE/FAILs/
+artifactskept. H07/H08andoneinvalidatedH06successorneedseparateadmission;
+publicfunded-order/installedcore/R04/R05/16.7/16.8remainOPEN,noCI/release.
+
 **22November2026 financial-funding attribution source result:**
 [Report](../docs/upgrades/q121-16/FINANCIAL_FUNDING_ATTRIBUTION_SOURCE_REPORT.md):
 832currentpurePASS(164newfunding+668regression),architecture/coldPASS;zero

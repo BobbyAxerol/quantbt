@@ -1,0 +1,185 @@
+{
+  "admission_commit": "26cf48b",
+  "ci_release": false,
+  "commands": {
+    "cold": {
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_unchanged": true,
+      "status": "PASS",
+      "wall_seconds": 3.4229910569265485
+    },
+    "compile-ffi": {
+      "log_sha256": "65dc79405a325d99849c5c2810e3a3894c0639197942de722bb5ea256b89095c",
+      "source_unchanged": true,
+      "status": "PASS",
+      "wall_seconds": 103.4121912010014
+    },
+    "native-build": {
+      "log_sha256": "6ec936dfb4fe60b95ece89d873e10ff546ac4cd82d89a517dbae05becd49f6ff",
+      "source_unchanged": true,
+      "status": "PASS",
+      "wall_seconds": 235.62842287006788
+    },
+    "retain-ffi": {
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_unchanged": true,
+      "status": "PASS",
+      "wall_seconds": 7.413426683982834
+    },
+    "run-ffi": {
+      "log_sha256": "e46b8588f917f4941a6aa9b87eb65fb63506437daf7e47bb87a9bb7296eee899",
+      "source_unchanged": true,
+      "status": "PASS",
+      "wall_seconds": 5.8464941151905805
+    },
+    "seal-build": {
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_unchanged": true,
+      "status": "PASS",
+      "wall_seconds": 1.4542904349509627
+    },
+    "source-pure": {
+      "log_sha256": "beb4f626cc5e06e2fc37c424fa63f84dfedfeecec27531755694fb958cfb17f9",
+      "source_unchanged": true,
+      "status": "FAIL_RETAINED_NO_RETRY",
+      "wall_seconds": 3.5222408180125058
+    },
+    "source-pure-s1": {
+      "log_sha256": "8030d3a263e008c97f5a295179bf56ee333bf5c181d89a6f14be1848d4f4b10f",
+      "source_unchanged": true,
+      "status": "PASS",
+      "wall_seconds": 33.04778270586394
+    },
+    "stage": {
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_unchanged": true,
+      "status": "PASS",
+      "wall_seconds": 1.4583418320398778
+    },
+    "surface": {
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_unchanged": true,
+      "status": "PASS",
+      "wall_seconds": 3.3597583591472358
+    },
+    "verify-units": {
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_unchanged": true,
+      "status": "PASS",
+      "wall_seconds": 1.3761660719756037
+    }
+  },
+  "external_python_financial_accounts": 0,
+  "financial_accounts": 0,
+  "fresh_ffi_nodes": 337,
+  "guarded_command_seconds": 399.9421061491594,
+  "installed_core_qualified": false,
+  "native_artifact": {
+    "build_receipt": ".maturin/q121-16-7/attempt-001/financial-funded-trace-native-01/commands/native-build/output-sealed.json",
+    "build_role": "NON_PROFILING_LOCAL_CANDIDATE",
+    "files": {
+      "_quantbt_native/__init__.py": "0f126297d1089905c778923e8b3afa883aa815b2a5e5b7ef208185d66bf9a1f9",
+      "_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so": "86edf48480867e84be8a907ba5f130f2e5733f61d100349b7c40e088397c5828"
+    },
+    "record_verified_members": 6,
+    "scope": "CLOSE_ALL_EXACT_METADATA_ZERO_EXTERNAL_ACCOUNTS",
+    "site_packages_modified": false,
+    "wheel": ".maturin/q121-16-7/attempt-001/financial-funded-trace-native-01/wheels/quantbt_native-0.4.4-cp312-cp312-manylinux_2_34_x86_64.whl",
+    "wheel_sha256": "315fd984ec4b5c9bf869c65d21dbf182e22f2cd2d4d25e30edc33d8512af3fee"
+  },
+  "native_wheel_builds": 1,
+  "open_scopes": [
+    "H07/H08 and invalidated H06 successor after separate admission",
+    "public funded-order report",
+    "general correction lineage and carry-in/action authority",
+    "R04/R05 and remaining16.7",
+    "final16.8/artifacts/installed",
+    "remote portability/CI/release"
+  ],
+  "optimizer_proposals": 0,
+  "preparation_ledger": {
+    "cold-preparation.json": 0.32965410593897104,
+    "compile-ffi-preparation.json": 0.40275297313928604,
+    "format-preparation.json": 0.11553959781304002,
+    "native-build-preparation.json": 0.38551474502310157,
+    "planning-preparation.json": 0.8862590477801859,
+    "retain-ffi-preparation.json": 0.34295789105817676,
+    "run-ffi-preparation.json": 0.44469223683699965,
+    "seal-build-preparation.json": 0.35637368611060083,
+    "seal-preparation.json": 2.552433227887377,
+    "source-pure-preparation.json": 0.3361337131354958,
+    "source-pure-s1-preparation.json": 0.33545705606229603,
+    "source-s1-preparation.json": 2.385105441091582,
+    "stage-preparation.json": 0.34144035493955016,
+    "surface-preparation.json": 0.35558618302457035,
+    "verify-units-preparation.json": 0.3621040559373796
+  },
+  "preparation_seconds": 9.932004315778613,
+  "protected_parent": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/financial-funded-trace-count-source-01/final-protected-delta-recovered.json",
+  "public_capture_qualified": false,
+  "public_funded_order_proof": false,
+  "readonly_proof": {
+    "binary_sha256": "2f302932c42706581ae719b8e5bcc39d2b57c19a1750962ce4df364d403d4e73",
+    "getter_value": 2,
+    "kind": "NAMED_RUST_UNIT_INTERNAL_FIXTURE_NOT_LIVE_PYTHON_SETTER",
+    "log_sha256": "e46b8588f917f4941a6aa9b87eb65fb63506437daf7e47bb87a9bb7296eee899",
+    "node": "financial_audit::tests::retained_carry_trace_population_is_not_total_order_dispatch_work",
+    "setter_rejected": true
+  },
+  "references": {
+    ".maturin/q121-16-7/attempt-001/financial-funded-trace-native-01/SOURCE_S1_RECOVERY.md": "b559c70a1811c1a52e4a6eee223fcafcf9fcff13ebfac614a89431ee9a7caa90",
+    ".maturin/q121-16-7/attempt-001/financial-funded-trace-native-01/candidate.json": "90ac9676b79f11b9d0f51ac6eeccd2d3b65428516f52b83a151bc786ee9a2315",
+    ".maturin/q121-16-7/attempt-001/financial-funded-trace-native-01/commands/source-pure/receipt.json": "b5cc21e9454139ac823a1ab4cd355b97e03024db0c837bb4c7e943a2fc094e51",
+    ".maturin/q121-16-7/attempt-001/financial-funded-trace-native-01/output-scalar-inventory.json": "77a809e1134b4390f4f49469d6a4fb71a676b58efafeee57bd9080e16f39745c",
+    ".maturin/q121-16-7/attempt-001/financial-funded-trace-native-01/qualification.json": "727d68a67b1848b5503e113a0c1df401e37bc020c42d52f4992a0c3c6f448808",
+    ".maturin/q121-16-7/attempt-001/financial-funded-trace-native-01/registration-s1.json": "cc584f02f6d30d39a787b111a9033383f20486c12bc2c7eb073f6c73e7b36e0e",
+    ".maturin/q121-16-7/attempt-001/financial-funded-trace-native-01/source-pure-s1.xml": "148185efe50aff7d2247c7164ee228a66a12bffb5d14a3c1b41ee3f41d5a40fa",
+    ".maturin/q121-16-7/attempt-001/financial-funded-trace-native-01/surface-observed.json": "e5101a9c25387e02d1a92df8de67c5108d98f5ebc35963ff060567c2db9f1769",
+    ".maturin/q121-16-7/attempt-001/financial-funded-trace-native-01/surface.json": "5ea5ca4878e5bd94f40aacebc53fbfab3dcb346e241570f9b05710fd086aa033",
+    ".maturin/q121-16-7/attempt-001/financial-funded-trace-native-01/units.json": "ab95178d5a7c916bfeaf6444b2844fca9e96e56e9f08f7ee9f6b1d0cc8cd8e86"
+  },
+  "required_terminal_receipt": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/financial-funded-trace-native-01/publication-s1/final-custody.json",
+  "required_terminal_status": "PASS_FUNDED_TRACE_NATIVE_UNITS_ONE_WHEEL_NOT_PUBLIC_CONTROLS",
+  "retained_failures": [
+    "commands/source-pure/receipt.json"
+  ],
+  "reused_engine_nodes": 876,
+  "runtime_qualification": {
+    "ci_release": false,
+    "cleanup_publisher": "MAIN_LANE_REQUIRED",
+    "engine_reuse": {
+      "archive_sha256": "f81f2a475852106db4dfeb1534ae5396140373bef3e726728f9a9e72b73e19c8",
+      "binary_sha256": "781233ccdbf0764d3d3fdfea3b38feaa9656f008a8b0f9a88ff6dbf8d539d56e",
+      "dependency_files": 350,
+      "metadata_sha256": "1525280a60f10437d1d50858cadee2559d342ef3994a12d0ab24451466f186cd",
+      "passed": 876,
+      "run_receipt_sha256": "d5fe05190523ab9109a562e481d7fe12856d65bfab31ff2e7395c7c793450fbc",
+      "status": "REUSED_EXACT_ENGINE_LIBRARY_NOT_NEW_EXECUTION"
+    },
+    "external_python_financial_accounts": 0,
+    "financial_accounts": 0,
+    "fresh_nodes": 337,
+    "installed_core_qualified": false,
+    "optimizer_proposals": 0,
+    "public_capture_qualified": false,
+    "public_funded_order_proof": false,
+    "reused_engine_nodes": 876,
+    "source_reuse": {
+      "delta_sha256": "1e11ea1ec3f9e6d64bf4144706e4b8be132d127a912a72d5bf44bcd56c27d76f",
+      "post_validation_sha256": "f40463b9e64f4ac730d2228b999bce85e2416e185b809a076676881b43553f7d",
+      "registration_sha256": "de2a104bdc4008577e4af229082620e6e58693f8f4cb4499bda1b87e82bb66d8",
+      "source_nodes": 1989,
+      "terminal_sha256": "5d8bc7bd81ca9c4abf00b56bd532d2dd7fd465e7e2530661ef734865a7155afe"
+    },
+    "status": "PASS_FUNDED_TRACE_NATIVE_UNITS_ONE_WHEEL_NOT_CUSTODY",
+    "surface_sha256": "5ea5ca4878e5bd94f40aacebc53fbfab3dcb346e241570f9b05710fd086aa033",
+    "units_sha256": "ab95178d5a7c916bfeaf6444b2844fca9e96e56e9f08f7ee9f6b1d0cc8cd8e86",
+    "whole_phase_complete": false
+  },
+  "schema": "quantbt.q121167.funded-trace-native-result.v1",
+  "source_baseline": "4b3240b",
+  "source_nodes": 80,
+  "source_reuse_nodes": 1989,
+  "status": "PASS_FUNDED_TRACE_NATIVE_UNITS_ONE_WHEEL_PENDING_CUSTODY",
+  "whole_phase_complete": false
+}
