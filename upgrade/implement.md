@@ -52405,6 +52405,27 @@ samecaps,twocompletehosthash/ownerchecks/exactignoredscratchcleanup.
 H06expectedclosednet-15.36/H07correctednet19.52/H08unpaidUNAVAILABLE,
 notyetexecuted;R04/R05/actionauthority/16.7/16.8remainOPEN,noCI/release.
 
+**22November2026 funded public tail result:**
+[Report](../docs/upgrades/q121-16/FINANCIAL_FUNDED_PUBLIC_TAIL_REPORT.md),
+[index](../docs/upgrades/q121-16/financial_funded_public_tail_result.json).
+Threeonce-onlyactualpubliccontrols+fullcoldPASS: H06successorordinaryorders
+net-15.36/fee0.06/fund0.30/closed1win0/counter18totalvs2trace;H07corrected
+fund0.40/net19.52/closed1win1;H08cashNAV1019.92butunpaidfundedmetricsUNAVAILABLE,
+notzerocost/win. Current171distinctsource=157exactprefixreuse+14fresh,
+oneentrystabilityrequalified;original166-attempttimeguard90.223529s/158full
+stagePASS/terminalJUnitandinventoryNOT_CAPTUREDretained,notfakewholePASS.
+Architecture/stage/zeroaccountpreflight/actualreadonly/sourcebinding/copy-
+pickle/tamper/freeadaptguard/officialfull_report-show_metricsPASS;financialJSON
+24826/24448/4822Bwithfullraw/pagesbeforeassertions,samecaps. Exactly3new+6old
+financialinvocations=9includingoldH06UNAVAILABLE,0optimizer/build/JIT/replay;
+129.399876sguardedbeforepublication+allseparateprep/custody,peakRSS185737216B.
+Exact315fd984wheel/86edf484ELFreused,noinstalledcore/venue/alphaedgeclaim.
+Publishermetric-statusliteralFAILretained;exactvalidvsavailableoraclesuccessor,
+noamount/support/guardchangeandnoaccountrerun.
+Twocompleteinheritedhash/hostowner/exactignoredscratchcleanuprequiredbyindex;
+allsources/rawaccounts/FAILs/artifactskept. Generalcorrection/carry-in/action
+authority/R04/R05/16.7/16.8remainOPEN,noCI/release/defaultpromotion.
+
 **22November2026 financial-funding attribution source result:**
 [Report](../docs/upgrades/q121-16/FINANCIAL_FUNDING_ATTRIBUTION_SOURCE_REPORT.md):
 832currentpurePASS(164newfunding+668regression),architecture/coldPASS;zero
