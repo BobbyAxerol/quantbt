@@ -109,6 +109,15 @@ PnL comes from native realized-count deltas and signed fees, not candles or
 requested order quantities. Currency names are declared native IDs such as
 `currency:0`, with their actual quantum, not an inferred USD/stablecoin peg.
 
+The additional ordinary-order profile uses original committed fills and fully
+reconciled Reserve/Release facts, flat opening inventory and discharged endpoint
+reservation obligations in that same native currency. Available-to-Reserved
+transfers are not PnL or trades. Fill/position/fee links, original financial root
+IDs, batch counters and actual clock frontiers are validated; receipt metadata
+does not advance client knowledge. It uses the same episode/reducer contract,
+not a second account or matching model. See the
+[order source scope](../upgrades/q121-16/FINANCIAL_ORDER_OUTCOME_SOURCE_REPORT.md).
+
 Closed count, win rate, net PnL, PF and expectancy use the existing reducer.
 Multiple partial exits are not multiple wins. Open residual realized net is
 reported separately; missing unrealized value, holding bars, denominators and
@@ -126,11 +135,13 @@ accepts explicit positive `maximum_pages`, `maximum_rows`, `maximum_bytes` for a
 bounded caller-controlled report query. Exceeding a limit makes the closed group
 unavailable with its reason; the original native audit remains pageable. No
 financial horizon reduction, audit truncation or replay is performed. Unsupported
-funding/correction/carry-in/order/product/currency/action profiles remain explicit.
+funding/correction/carry-in/product/currency/action and unqualified order /
+algorithm/reservation tuples remain explicit.
 A bare audit profile or a newly paired request/old result is not a complete
 source. Source tests and archived-count checks are not current public/installed
 qualification; see the
-[registered integration scope](../upgrades/q121-16/FINANCIAL_OUTCOME_REPORT_SOURCE_ADMISSION.md).
+[registered source scope](../upgrades/q121-16/FINANCIAL_OUTCOME_REPORT_SOURCE_ADMISSION.md)
+and [current public-control admission](../upgrades/q121-16/FINANCIAL_OUTCOME_PUBLIC_CONTROLS_ADMISSION.md).
 
 ## Account Report
 
@@ -221,6 +232,7 @@ convert audit row counts into full counters or charge embedded slippage twice.
 | Admitted FillReplay V2 audit | Exact retained native account and full calendar | Automatic `closed_outcomes_v1`, flat-to-flat position episodes; no inferred actions |
 | Admitted Rust intrabar audit | Native journal and full calendar, single or multi-TP | Automatic position episodes and separate account-adjustment reconciliation; no precise intrabar holding clock or inferred actions |
 | Admitted Rust chronological V4 memory audit | Native facts, exact producer/calendar and full result | Automatic net position episodes; non-fill liquidation reconciles money but leaves whole trade report unavailable |
+| Audited native-currency V2, declared static/ordinary-order profile | Bound complete native counts; not an inferred FX NAV/return panel | Lazy position episodes from realized counts/fees; flat opening/single currency and reconciled costs/resources required; no inferred actions |
 | Options/Nautilus-compatible result with equity | Recorded equity only; no new domain certification | Do not reinterpret package/settlement tables implicitly |
 | Native V2 compact/audit | Explicit native index; truncated detail disclosed | Never infer completeness from profile name |
 | Scalar/native V2 score | N/A if paths omitted; no rerun | N/A unless separate authoritative ledger supplied |

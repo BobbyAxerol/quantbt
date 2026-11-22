@@ -127,7 +127,7 @@ reconstruct account economics from candles. Completed `full_report()` adds
 remain unavailable; an audit profile name alone is not a completeness witness.
 See [public reporting and text migration](PUBLIC_REPORTING.md#automatic-closed-position-outcomes).
 
-The additional source-only native-currency financial bridge is opt-in through
+The additional cold native-currency financial reporting bridge is opt-in through
 the audited V2 request, not the legacy V1/score path. Its exact before-execution
 request witness and committed owner/header must agree with complete operation,
 fee, position and cash facts. The first profile is static, flat-opening,
@@ -138,6 +138,17 @@ Independent slippage and open unrealized are unavailable when not recorded;
 actual fill-price slippage is not subtracted a second time. The observed opening
 Available balance supplies only the closed-ledger native-currency baseline,
 not a claim of FX NAV or a canonical account return panel.
+
+The ordinary-order profile additionally joins original native fill operations,
+Reserve/Release resources and explicit order/report-to-financial-root links.
+It requires flat opening Linear inventory, the same single native currency and
+discharged opening/terminal reservation obligations. Available and Reserved
+postings reconcile per operation and at the endpoint; transfers between those
+buckets are not economics. Native batch generation is not operation count.
+Actual global/actor clocks are checked without treating future receipt metadata
+as current knowledge. This produces position episodes, not completed economic
+actions. Unsupported resource consumption or other cost authority stays
+unavailable; no shadow buying-power or matching engine is introduced.
 
 Financial reports construct this source lazily and use the same ledger reducer.
 Default source budgets are4096 total page reads over two complete fact-identity

@@ -52250,6 +52250,34 @@ net19.92issyntheticsource,notnativeaccountoractualcallbackproof. Cold12oldpacket
 finance/JIT/build/optimizer;review/publisher/hosttwohashcleanuprequiredbyindex.
 Currentpublic/installed,widerfunding/correction/lifetime/action/16.7/16.8OPEN,noCIrelease.
 
+**22November2026 combined financial-outcome public admission:**
+[Admission](../docs/upgrades/q121-16/FINANCIAL_OUTCOME_PUBLIC_CONTROLS_ADMISSION.md),
+baselinee2717c6. Fiveonce-onlytinycurrentpubliccontrols:fullclose/partial/reversal
+andflat-openingordinaryorderstatic/noopcallbackpair. Same842aa2c9nativewheel/
+04b4bc04ELF,nobuild; currentbeforebinding/sharedclosedreportdidnotexistonold12
+accounts,soarchivedfactsarenotcurrentruntimeproof. Literalnet19.92/11.95open/
+24.94andorderloss-15.06; nooptimizer/study/rerunforreceipt. Pure/architecture/
+freshRECORD/origin/zeroaccounthandshakebeforemax5invocations; durabledebit/raw
+outputbeforeassert,fullcold+pairedchecks,unknownfailurestops. Source512MiB/
+native2GiB,1thread,scratch256MiB/retained96+16MiB,1800commands/120peraccount,
+custody360,22Nov12:00stop,reserve5GiB+wholeforecast; unchangedoutputcaps.
+Threegenuinepreimages/publicdocs/ownerhunk/allcosts/hosttwohashcleanup;
+noJIT/build/network/CI/release/phasepromotion,widerauthorities/16.7/16.8OPEN.
+
+**22November2026 combined financial-outcome public result:**
+[Report](../docs/upgrades/q121-16/FINANCIAL_OUTCOME_PUBLIC_CONTROLS_REPORT.md),
+fiveoriginalpublicinvocations/fivePASS,163currentpure/architecture/fullcoldPASS;
+same842aa2c9wheel/04b4bc04ELF,nobuild/JIT/optimizer/studyrerun. Actualbefore
+binding/sharedproducer/full_report/show_metrics/copy-pickle/ownershipqualified.
+Closednet19.92/24.94/order-15.06;partial11.95realized,twoopenlots,zeroclosed,
+winratenullnotzero. Reversal3fills/2episodes;reserve-releaseisnotPnL. Fouractual
+noopcallbacks/orderpairmoneyandmetricstatusequal,notarbitrarycallbackproof.
+32historicalPASS/instrumentationFAILretained,notaddedto163. FullfinancialJSON
+22173--23245B/auditdrain15--27rows,measuredfixedrosterboundsnotuniversal.
+Finalpublisher/twohash/hostcleanuprequiredbyindex;allraw/FAIL/costs/ownerhunk
+preserved. Funding/corrections/carry-in/products/packages/mixed/actionauthority,
+installed/remaining16.7/16.8OPEN,noCI/release/defaultpromotion.
+
 **22November2026 public-audit actual-controls result:**
 [Report](../docs/upgrades/q121-16/FINANCIAL_AUDIT_PUBLIC_CONTROLS_REPORT.md):
 12original financial invocations/12qualifiedcontrols,10publicreturns/twoexpected
