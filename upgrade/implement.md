@@ -53017,6 +53017,32 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Affected default-report segment result /2026-11-22UTC:**
+[Report](../docs/upgrades/q121-16/REPORT_FINAL_COST_REPORT.md)/
+[index](../docs/upgrades/q121-16/report_final_cost_result.json).84report calls/
+18qualified input accounts/20cumulative setup intents,zero proposals or plots.
+All15financial coordinates/legacy report values equal; only current key
+`closed_outcomes_v1`added,correctlyUNAVAILABLE for this source fixture.
+Warmcurrentp50=2.438197ms, B0ratio1.050268; coldcurrent31.797363ms vsB04.259596ms.
+Conditional segment gateINCONCLUSIVE/different complete output,notoldfullplot
+cell/wholeworkPASS. Twoharness/resourceFAILs retained;82samplesreused,onlytwo
+coldslotscontinued. Exact16groups/272newpaths dedup preservedbytes/path/SHA,
+observedfree+124391424B; old144MiBgateFAILkept,newtail192MiBprospective.
+Cold84reports/306completefields/17partialfields and hosttwohash/exactscratch
+cleanup required byindex. No SDK/native/default patch/build/research/CIrelease.
+
+**Affected default-report segment admission /2026-11-22UTC:**
+[Finite scope](../docs/upgrades/q121-16/REPORT_FINAL_COST_ADMISSION.md),
+baseline42e94bf. Independent bounded P0--P3 review identifies the changed
+default `full_report`/canonicalJSON segment of original `plot_report`;
+same B0/ENTRY/current315 arms/account fixture,84report calls from18original
+financial setups,zero proposals. No old full-plot latency claim, extra plots,
+newalpha/profile/nativebuild or16.6reopening. Fullraw results/reports, complete
+financial/input parity and all output differences retained; changed output/work
+not silently same-contractPASS. Locked20pairs/block4/16384/seed731/statistical
+limits kept. Pure/architecture/zeroaccount readiness before finance, finite
+runtime/hosttwohash/exactscratch cleanup before exit; final16.8still required.
+
 **Affected final-source Mode1 result /2026-11-22UTC:**
 [Report](../docs/upgrades/q121-16/MODE1_FINAL_MATCHED_REPORT.md)/
 [index](../docs/upgrades/q121-16/mode1_final_matched_result.json). Exactly84calls/
