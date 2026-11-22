@@ -52195,6 +52195,34 @@ build/optimizer/network; noFAILsourcecommandthisincrement,priorFAILskept.
 Hosttwohash/exactscratchcustodyrequiredbyindex; currentactualpublicqualification,
 outcomeproducer/report/funding/correction/action/remaining16.7/16.8OPEN,noCIrelease.
 
+**22November2026 financial-outcome report source admission:**
+[Admission](../docs/upgrades/q121-16/FINANCIAL_OUTCOME_REPORT_SOURCE_ADMISSION.md),
+baseline10fbb4d. Normalizeactualnativeoperation/fee/position/cash,bindtypedsource,
+exact-countprojectionthenexistingRecordedOutcome/ledger/sharedreducer. First
+flat-opening/single-native-currency/staticlinearprofile; widercorrection/funding/
+carry-in/orders/mixed/actionauthorityremainmandatory,notfakezero/emptyPASS.
+Lazy additiveclosed_outcomes_v1onlyauditedV2report;V1/score keys/hotpathunchanged,
+noextraaccount/Ridge/sampler/defaultpromotion. Default4096pagereadsacrosstwofull
+content-identitypasses/200000populationrows/32MiBpersnapshot; owner/headeralone
+notrowproof. Callerlimits/explicitunavailableonbudget,nevertruncate/replay.
+Source600/RSS512MiB/scratch64MiB/retained32+16MiB,22Nov12:00UTCstop/reserve5GiB+
+wholeforecast,6genuinepreimages/closedwriters/seal/pure/architecture/hosttwohash
+cleanupbeforecommit. Actualpublic/installed/remaining16.7/16.8OPEN,noCIrelease.
+
+**22November2026 financial-outcome report source result:**
+[Report](../docs/upgrades/q121-16/FINANCIAL_OUTCOME_REPORT_SOURCE_REPORT.md):
+1,183current source/mockcasesPASS(projection192/report125/shared39/binding320/
+feature507),architecture/coldPASS; firststaticflat-opening/single-native-currency
+linearprofile,lazyV2closed_outcomes_v1throughsharedreducer,V1/scoreunchanged.
+Exactnativegross/fees/cash,partialsopen,reversalfeeFractions,twopassrowidentity,
+typedimmutabletransport,status/errorcustody; noPnLfrombars/priceorNAV.
+Independentreviewserialization-handlerfix+2negativecases;original1,181PASSand
+allcostskept,notnewcases. Cold12oldpackets:3nativecountprojections/9unavailable;
+A02net19.92closed1,A03net11.95open2lots,A04net24.94closed2. Notcurrentpublicreport
+orretroactiveexecutionbinding. Zeroactualnative/finance/JIT/build/optimizer;
+sixpreimages/ownerhunk/hosttwohashcleanuprequiredbyindex. Widerfunding/correction/
+carry-in/orders/mixedcurrency/action/currentpublic/installed/16.7/16.8OPEN,noCIrelease.
+
 **22November2026 public-audit actual-controls result:**
 [Report](../docs/upgrades/q121-16/FINANCIAL_AUDIT_PUBLIC_CONTROLS_REPORT.md):
 12original financial invocations/12qualifiedcontrols,10publicreturns/twoexpected

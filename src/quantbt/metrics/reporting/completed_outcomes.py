@@ -10,7 +10,8 @@ from .ledger import reduce_ledger
 _PRODUCER_MODULE = "quantbt.core.executed_outcomes"
 _SOURCES = (("quantbt.core.outcome_source", "ExecutedOutcomeSourceV1"),
             ("quantbt.core.intrabar_outcome_source", "IntrabarOutcomeSourceV1"),
-            ("quantbt.core.event_outcome_source", "EventOutcomeSourceV1"))
+            ("quantbt.core.event_outcome_source", "EventOutcomeSourceV1"),
+            ("quantbt.core.financial_outcome_source", "FinancialOutcomeSourceV1"))
 _SOURCE_KEY = "executed_outcome_source_v1"
 _VERSION = "quantbt.closed-outcomes-report.v1"
 
@@ -56,13 +57,13 @@ def completed_outcome_metrics(result):
         return group
 
     producer = import_module(_PRODUCER_MODULE)
-    group.update(
-        source=source.to_metadata(),
-        source_identity=source.result_identity,
-        result_identity=source.result_identity,
-        currency=source.currency,
-    )
     try:
+        group.update(
+            source=source.to_metadata(),
+            source_identity=source.result_identity,
+            result_identity=source.result_identity,
+            currency=source.currency,
+        )
         produced = producer.produce_completed_outcomes(result)
     except producer.OutcomeUnavailable as error:
         group["reason"] = str(error)

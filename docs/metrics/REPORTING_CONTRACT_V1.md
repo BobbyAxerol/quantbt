@@ -127,6 +127,29 @@ reconstruct account economics from candles. Completed `full_report()` adds
 remain unavailable; an audit profile name alone is not a completeness witness.
 See [public reporting and text migration](PUBLIC_REPORTING.md#automatic-closed-position-outcomes).
 
+The additional source-only native-currency financial bridge is opt-in through
+the audited V2 request, not the legacy V1/score path. Its exact before-execution
+request witness and committed owner/header must agree with complete operation,
+fee, position and cash facts. The first profile is static, flat-opening,
+single-native-currency linear position episodes. Native realized counts and
+signed fees are reconciled exactly before conversion to report amounts. Partial
+exits remain open; reversal fees use rational closed/opened-lot allocation.
+Independent slippage and open unrealized are unavailable when not recorded;
+actual fill-price slippage is not subtracted a second time. The observed opening
+Available balance supplies only the closed-ledger native-currency baseline,
+not a claim of FX NAV or a canonical account return panel.
+
+Financial reports construct this source lazily and use the same ledger reducer.
+Default source budgets are4096 total page reads over two complete fact-identity
+passes/200000 population rows/32MiB raw JSON per snapshot; explicit core
+factory limits may be supplied. Budget excess or unqualified cost/lifetime/
+currency profiles are unavailable, never a truncated winning subset or an
+account replay. Correction restatement, funding entitlement-time allocation,
+carry-in and action completion require their own authority. An original native
+audit packet cannot retroactively gain a before-execution witness. Current
+actual-public/installed qualification remains separate from source tests; see
+the [source admission](../upgrades/q121-16/FINANCIAL_OUTCOME_REPORT_SOURCE_ADMISSION.md).
+
 The additional `native_intrabar_v1` producer uses the same episode accumulator
 over a versioned native audit journal. The native owner supplies actual realized
 fill deltas, signed funding and explicit zero-equity account adjustments. Net

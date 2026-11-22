@@ -1,0 +1,126 @@
+"""Native counts to recorded outcomes, then the existing reporting contracts."""
+
+from fractions import Fraction
+import math
+
+from ..metrics.report_contracts import ReportingContractV1, ReportingCoverageV1
+from ..metrics.reporting.ledger_inputs import LedgerObservations, RecordedOutcome
+from .financial_outcome_projection import project_recorded_financial_pages
+from .financial_outcome_source import (
+    FinancialOutcomeSourceV1,
+    validate_financial_result,
+    validate_financial_units,
+    validate_financial_facts,
+)
+from .outcome_source import OutcomeInvalid, OutcomeUnavailable
+
+
+def _amount(count, quantum):
+    if (
+        type(count) not in (int, Fraction)
+        or type(quantum) is not Fraction
+        or quantum <= 0
+    ):
+        raise OutcomeInvalid(
+            "exact financial count and positive rational quantum required"
+        )
+    exact = Fraction(count) * quantum
+    try:
+        value = float(exact)
+    except (ValueError, OverflowError) as error:
+        raise OutcomeUnavailable(
+            "native financial amount cannot be represented by Reporting V1"
+        ) from error
+    if not math.isfinite(value) or exact and value == 0:
+        raise OutcomeUnavailable(
+            "nonfinite or nonzero-to-zero financial report conversion"
+        )
+    return value
+
+
+def produce_financial_outcomes(result, source):
+    if type(source) is not FinancialOutcomeSourceV1:
+        raise OutcomeInvalid("typed native financial outcome source required")
+    source.validate()
+    metadata = validate_financial_result(result, source.binding)
+    validate_financial_facts(result, source)
+    validate_financial_units(metadata, source.pages, source.currency_id)
+    recorded = project_recorded_financial_pages(
+        source.pages, reporting_currency=source.currency_id
+    )
+    quantum = Fraction(recorded.quantum)
+    initial = _amount(recorded.opening_available_count, quantum)
+    if initial <= 0:
+        raise OutcomeUnavailable(
+            "Reporting V1 requires a positive observed scope-opening baseline"
+        )
+    rows = tuple(
+        RecordedOutcome(
+            trade_id=row.trade_id,
+            symbol=f"instrument:{row.instrument}",
+            side=row.side,
+            currency=source.currency,
+            closed_at_ns=row.closed_at_ns,
+            close_sequence=row.close_sequence,
+            opened_at_ns=row.opened_at_ns,
+            net_pnl=_amount(row.net_count, quantum),
+            gross_pnl=_amount(row.gross_count, quantum),
+            allocated_fee=_amount(row.fee_count, quantum),
+            allocated_funding_cost=0.0,
+            allocated_slippage_cost=None,
+            open_unrealized_pnl=None,
+            close_reason=None if row.closed_at_ns is None else row.close_transition,
+        )
+        for row in recorded.projection.episodes
+    )
+    coverage = ReportingCoverageV1(
+        result_identity=source.result_identity,
+        producer=source.producer,
+        profile="static-linear-native-counts-v1",
+        ledger="complete",
+        retained_rows=len(rows),
+        dropped_rows=0,
+    )
+    closing = source.binding.request.closing_ns
+    ledger = LedgerObservations(
+        records=rows,
+        coverage=coverage,
+        matching="position_episode",
+        valuation_time_ns=closing,
+    )
+    contract = ReportingContractV1(
+        scope="full",
+        unit="closed_trade",
+        currency=source.currency,
+        baseline_equity=initial,
+        baseline_time_ns=source.binding.request.opening_ns,
+        scope_end_ns=closing,
+        sampling="explicit_period_returns",
+        annual_periods=365.0,
+        equity_clock="recorded_event",
+        matching="position_episode",
+        ledger_scope="closed_in_scope_lifetime",
+        cost_basis="authoritative_net",
+        slippage_basis="included_in_fill_price",
+    )
+    from .executed_outcomes import ProducedOutcomesV1
+
+    return ProducedOutcomesV1(
+        ledger,
+        contract,
+        source,
+        (
+            ("native_count_projection", recorded.projection.to_metadata()),
+            (
+                "cash_reconciliation",
+                "EXACT_NATIVE_COUNTS_AVAILABLE_BUCKET_ONLY_NOT_FX_NAV",
+            ),
+            ("opening_available_count", recorded.opening_available_count),
+            ("terminal_available_count", recorded.terminal_available_count),
+            (
+                "financial_discrepancies",
+                list(source.pages.rows("account.discrepancies")),
+            ),
+            ("slippage", "ACTUAL_FILL_PRICE_ALREADY_INCLUDED_NO_SECOND_CHARGE"),
+        ),
+    )

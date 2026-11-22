@@ -185,6 +185,9 @@ class NativeFinancialReplayResult:
                     "calibration_status": self.metadata.get("empirical_model_calibration"),
                     "cost_policy": "ACTUAL_FILL_PRICES_PLUS_POSTED_FEES_NO_ADDITIONAL_IMPACT",
                 }
+        if "financial_execution_binding_status" in self.metadata:
+            from ._financial_outcome_reporting import financial_completed_outcome_metrics
+            report["closed_outcomes_v1"] = financial_completed_outcome_metrics(self)
         return report
 
 

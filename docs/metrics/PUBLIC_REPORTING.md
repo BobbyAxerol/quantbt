@@ -97,6 +97,41 @@ episodes. This does not make retrospective Mode5 data independent OOS or turn
 fold IS/OOS scores into trade outcomes. See the actual saved-account
 [scope qualification](../upgrades/q121-16/WFO_OUTCOME_SCOPE_REPORT.md).
 
+## Native-Currency Financial Results
+
+Audited V2 financial results have a separate before/after execution binding.
+Their `summary()` and endpoint `full_report()` / JSON `show_metrics()` add the
+same `closed_outcomes_v1` group lazily. Legacy financial V1/score reports retain
+their existing keys and do not read an audit or hash the request for this group.
+The first source profile is static recorded fills, flat opening positions and
+one native settlement/reporting currency with Linear instruments. Net episode
+PnL comes from native realized-count deltas and signed fees, not candles or
+requested order quantities. Currency names are declared native IDs such as
+`currency:0`, with their actual quantum, not an inferred USD/stablecoin peg.
+
+Closed count, win rate, net PnL, PF and expectancy use the existing reducer.
+Multiple partial exits are not multiple wins. Open residual realized net is
+reported separately; missing unrealized value, holding bars, denominators and
+action-completion authority stay unavailable. Raw NAV and account status remain
+separate from these native-currency cash/episode checks; no account-return panel
+is inferred from terminal NAV. Adverse cash and diagnostic flags are not removed
+to improve the reported population.
+
+The lazy source factory defaults to4096 total page reads over two complete
+fact-identity passes/200000 population rows/32MiB raw JSON per snapshot. Owner /
+generation alone is not enough: full retained content is checked again before
+reduction, without executing the account. The second snapshot is transient.
+`quantbt.core.financial_outcome_source.build_financial_outcome_source`
+accepts explicit positive `maximum_pages`, `maximum_rows`, `maximum_bytes` for a
+bounded caller-controlled report query. Exceeding a limit makes the closed group
+unavailable with its reason; the original native audit remains pageable. No
+financial horizon reduction, audit truncation or replay is performed. Unsupported
+funding/correction/carry-in/order/product/currency/action profiles remain explicit.
+A bare audit profile or a newly paired request/old result is not a complete
+source. Source tests and archived-count checks are not current public/installed
+qualification; see the
+[registered integration scope](../upgrades/q121-16/FINANCIAL_OUTCOME_REPORT_SOURCE_ADMISSION.md).
+
 ## Account Report
 
 ```python
