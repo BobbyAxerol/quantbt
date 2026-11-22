@@ -61,6 +61,8 @@ pub struct FinancialReplayOutputCore {
     #[pyo3(get)]
     pub carry_visited: usize,
     #[pyo3(get)]
+    pub carry_trace_rows_v1: usize,
+    #[pyo3(get)]
     pub carry_observations: usize,
     #[pyo3(get)]
     pub carry_shortfalls: usize,
@@ -160,7 +162,7 @@ impl FinancialReplayOutputCore {
             position_realized_counts: Vec::new(),
             liquidity_counts: Vec::new(),
             transfer_claims: Vec::new(),
-            carry_visited:0,carry_observations:0,carry_shortfalls:0,carry_rejected:0,carry_pending_events:0,
+            carry_visited:0,carry_trace_rows_v1:0,carry_observations:0,carry_shortfalls:0,carry_rejected:0,carry_pending_events:0,
             lifecycle_status:"NOT_REQUESTED",carry_outstanding:Vec::new(),carry_trace:Vec::new(),carry_liquidity:Vec::new(),
             fx_validity_metadata:Vec::new(),
             fx_validity_ids:Vec::new(),
@@ -286,6 +288,7 @@ impl FinancialReplayOutputCore {
         self.order_execution = report.order_execution.clone();
         self.attach_product(&report.product_state,&report.product_trace);
         self.carry_visited=report.visited;
+        self.carry_trace_rows_v1=report.trace.len();
         self.carry_observations=report.observations;
         self.carry_shortfalls=report.shortfalls;
         self.carry_rejected=report.rejected;

@@ -44,13 +44,15 @@ def test_codec_stays_private_and_public_audit_capability_is_explicit_and_additiv
             in re.sub(r"\s+", "", text("rust/native_event/src/financial_audit_request.rs")))
     name = "rust/native_event/src/financial_transport.rs"
     before = re.findall(r"const CAPABILITIES: \[&str; 26\] = \[\n(.*?)\n\];", public_preimage(name), re.S)
-    after = re.findall(r"const CAPABILITIES: \[&str; 27\] = \[\n(.*?)\n\];", text(name), re.S)
+    after = re.findall(r"const CAPABILITIES: \[&str; 28\] = \[\n(.*?)\n\];", text(name), re.S)
     assert len(before) == len(after) == 1
     capability = "    crate::financial_audit_request::CAPABILITY,\n"
     assert (after[0] + "\n").count(capability) == 1
-    assert (after[0] + "\n").replace(capability, "", 1) == before[0] + "\n"
+    trace_capability = '    "financial_carry_trace_rows_v1",\n'
+    assert (after[0] + "\n").count(trace_capability) == 1
+    assert (after[0] + "\n").replace(capability, "", 1).replace(trace_capability, "", 1) == before[0] + "\n"
     entries = [line.strip().removesuffix(",") for line in after[0].splitlines()]
-    assert len(entries) == len(set(entries)) == 27
+    assert len(entries) == len(set(entries)) == 28
 
 
 def test_carry_capture_is_confined_to_explicit_owner_and_test_only_fixtures():
@@ -106,6 +108,14 @@ def test_legacy_terminal_output_projection_and_execution_report_schema_are_exact
     key = str(ROOT / name) if str(ROOT / name) in pins else name
     assert hashlib.sha256(before.encode("utf-8")).hexdigest() == pins[key]
     after = text(name)
+    # Explicit additive trace-population output; legacy projection stays exact.
+    for addition in (
+        "    #[pyo3(get)]\n    pub carry_trace_rows_v1: usize,\n",
+        "carry_trace_rows_v1:0,",
+        "        self.carry_trace_rows_v1=report.trace.len();\n",
+    ):
+        assert addition not in before and after.count(addition) == 1
+        after = after.replace(addition, "", 1)
     for addition in (
         "    pub(crate) audit_facts: Option<std::sync::Arc<crate::financial_audit::FinancialAuditOutputV1>>,\n",
         "            audit_facts: None,\n",

@@ -53,6 +53,37 @@ fn default_output_omits_audit_and_never_claims_an_empty_complete_population() {
 }
 
 #[test]
+fn retained_carry_trace_population_is_not_total_order_dispatch_work() {
+    use quantbt_engine::account::carry::{CarryDispositionV1, CarryReportV1, CarryTraceV1};
+
+    let (owner, _) = fixture::fixture();
+    let mut root = output(&owner);
+    assert_eq!(root.carry_trace_rows_v1, 0);
+    let report = CarryReportV1 {
+        visited: 18,
+        trace: vec![1001, 1002].into_iter().enumerate().map(|(index, event_id)| CarryTraceV1 {
+            event_id, economic_at: 7 + index as i64, available_at: 7 + index as i64,
+            account: Some(fixture::A), currency: Some(fixture::Q), eligible_count: 3,
+            amount_count: if index == 0 { 0 } else { -30 }, requested_count: 999,
+            disposition: CarryDispositionV1::Applied,
+        }).collect(),
+        ..Default::default()
+    };
+    root.attach_carry(report, vec![]);
+    assert_eq!(root.carry_visited, 18);
+    assert_eq!(root.carry_trace_rows_v1, 2);
+    Python::initialize();
+    Python::attach(|py| {
+        let root = Py::new(py, root).unwrap();
+        let count = root.getattr(py, "carry_trace_rows_v1").unwrap().extract::<usize>(py).unwrap();
+        let trace = root.getattr(py, "carry_trace").unwrap();
+        assert_eq!(count, 2);
+        assert_eq!(trace.bind(py).len().unwrap(), 9 * count);
+        assert!(root.bind(py).setattr("carry_trace_rows_v1", 18).is_err());
+    });
+}
+
+#[test]
 fn explicit_metadata_and_pages_bind_actual_owner_and_preserve_full_native_postings() {
     let (owner, snapshot) = fixture::fixture();
     let mut root = output(&owner);

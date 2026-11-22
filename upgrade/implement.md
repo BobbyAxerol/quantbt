@@ -52325,6 +52325,35 @@ retained96+16MiB,5GiBreservepluswholeforecast;existingoutputcapsunchanged.
 Source/currentruntimeNOT_RUNatadmission,genuineplanpreimage/allFAIL/costs/
 hosttwohashcleanuprequired;widerauthorities/16.7/16.8OPEN,noCIrelease.
 
+**22November2026 funded mixed-event trace-count repair admission:**
+[Admission](../docs/upgrades/q121-16/FINANCIAL_FUNDED_TRACE_COUNT_REPAIR_ADMISSION.md):
+actualH06cash/gross/fees/fundingreconcile,butorderdispatchesmakecarry_visited18
+whiletheretainedfundingtracehas2rows.Pythoncurrentlyconflatesthesepopulations
+andcorrectlyreturnsUNAVAILABLE;thisisarealreportingcompatibilitygap.
+Sixaccountsalreadyconsumed,H07/H08NOT_RUN;originaleight-controlclosureOPEN,
+142sourcePASSdonotcertifythenewmixed-nativecase.Noaccountreplayorwaiver.
+Newsource-onlysuccessor:readonlynativecarry_trace_rows_v1fromreportbefore
+export,versionedoutputcapability,strictPythonpopulationvalidation/legacy
+fallback;cash/account/eventtimingunchanged.Genuinepreimagesbeforeedits,
+oneworker/thread/sourceRSS512MiB,60min/600commandseconds,scratch64MiB/
+retained40MiB(32->40custody-manifestamendment),5GiBplus104MiBforecast.AllFAIL/costs/currentrawkept,hostcustody
+required.Nativecompile/build/actualsuccessoraccountsneedwrittenadmission
+aftersourcegates;noCI/release,16.7/16.8remainOPEN.
+
+**22November2026 funded mixed-event trace-count repair result:**
+[Report](../docs/upgrades/q121-16/FINANCIAL_FUNDED_TRACE_COUNT_REPAIR_REPORT.md):
+1989currentdistinctsourcePASS(20new/1969regression),eightseparatecustodytests,
+architecturePASS.Newreadonlynativecarry_trace_rows_v1sampledbeforeexport,
+explicit28thoutputcapability,strictPythoncount/total/readonly/completeness
+checks;legacycounter/fallback/accountingunchanged.OneRusttestauthoredand
+descriptorwitnessupdated,NOT_RUN;zeronative/account/build/JIT/optimizerhere.
+OriginalH06cash-15.36/funding-0.30andUNAVAILABLEreportretained,sixoldaccounts
+consumed,H07/H08NOT_RUN;nooriginalaccountreplayorfalseeight-controlPASS.
+Boundary6PASS/fixture-sourceFAILretained,598currentrequalifiednotdoublecounted.
+Twohash/host/ignoredscratchcleanuprequiredbyindex.AllFAIL/costs/preimageskept;
+reconstructedplan/privateharnesspreimagegapexplicit,productionimagesgenuine.
+Exactnativewheel/currentpublicfunded-order/R04/R05/16.7/16.8remainOPEN,noCIrelease.
+
 **22November2026 financial-funding attribution source result:**
 [Report](../docs/upgrades/q121-16/FINANCIAL_FUNDING_ATTRIBUTION_SOURCE_REPORT.md):
 832currentpurePASS(164newfunding+668regression),architecture/coldPASS;zero

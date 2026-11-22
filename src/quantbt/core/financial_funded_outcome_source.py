@@ -168,12 +168,10 @@ def _restore(base, chronology, identity):
 
 
 def _chronology(native, binding, pages, limits):
+    from .financial_carry_trace_count import retained_carry_trace_rows
+
     binding.validate_native(native)
-    visited = getattr(native, "carry_visited", None)
-    if visited is None:
-        raise OutcomeUnavailable("native complete carry visited count is not retained")
-    if type(visited) is not int or visited < 0:
-        raise OutcomeInvalid("exact native carry visited count required")
+    visited = retained_carry_trace_rows(native)
     count, size = _population(pages)
     if (
         visited > 200_000
