@@ -53017,6 +53017,25 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Original P3 route-cost result /2026-11-22UTC:**
+[Admission](../docs/upgrades/q121-16/EXECUTION_ROUTE_COST_ADMISSION.md),
+[report](../docs/upgrades/q121-16/EXECUTION_ROUTE_COST_REPORT.md),
+[index](../docs/upgrades/q121-16/execution_route_cost_result.json).
+Two existing finite controls only,112final-cohort calls/128cumulative intents,
+127complete results/2159fullfields,one incomplete capture;zero proposals.
+Tape/callback24bars have equal principal economics/causal commands but distinct
+full audit/provenance;static warm p50/p95cost ratios1.79565/1.54919are not a
+B0regression or comparable-output speed claim. Original2barMTP prepared/fresh
+p50/p95ratios0.74962/0.82442;warm latency subgatePASS,cold31.7949vs34.0101ms
+does not improve. Bothwhole-workgatesINCONCLUSIVE/missing independent counters.
+Sixharness/resourceFAILs kept;complete56tape calls reused,interrupted11prepared
+observations not merged into the final warmcohort. Old48MiBgateFAIL preserved,
+new64MiBprospective afterfulloutputinventory.29current source/negativechecks,
+architecture/fullcold PASS;hosttwohash/exactscratch cleanup required byindex.
+No SDK/Rust/default/nativebuild/alpha/economicsstudy/16.6reopening. Remaining
+affected finalartifact/installed/coverage/handoff16.8,not an additional profile,
+blanketsoak or optimizer rerun;no CI/release promotion.
+
 **Affected default-report segment result /2026-11-22UTC:**
 [Report](../docs/upgrades/q121-16/REPORT_FINAL_COST_REPORT.md)/
 [index](../docs/upgrades/q121-16/report_final_cost_result.json).84report calls/
