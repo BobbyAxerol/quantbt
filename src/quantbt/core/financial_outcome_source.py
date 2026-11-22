@@ -140,6 +140,14 @@ class FinancialOutcomeSourceV1:
     def quantum(self):
         return self.pages.rows("account.plan_currencies")[0]["quantum"]
 
+    @property
+    def profile(self):
+        if "carry.execution" in self.pages.metadata()["sections"]:
+            execution = self.pages.rows("carry.execution")
+            if len(execution) == 1 and execution[0]["configured"]:
+                return "order_linear_position_episode_v1"
+        return "static_linear_position_episode_v1"
+
     def _payload(self):
         return dict(
             schema=self.schema,
@@ -173,7 +181,7 @@ class FinancialOutcomeSourceV1:
             result_identity=self.result_identity,
             currency=self.currency,
             quantum=self.quantum,
-            profile="static_linear_position_episode_v1",
+            profile=self.profile,
             raw_capture=self.pages.to_metadata(),
             execution=self.binding.to_metadata(),
             authority="COMMITTED_NATIVE_FACTS_NOT_ACTION_COMPLETION",
@@ -237,12 +245,33 @@ def validate_financial_result(result, binding):
         raise OutcomeUnavailable(
             "financial outcome profile requires complete financial status"
         )
-    if metadata.get("engine_id") != "native_currency_financial_events_v1" or any(
+    engine = metadata.get("engine_id")
+    order = engine == "native_currency_order_events_v1"
+    if any(
         metadata.get(name) is not None
-        for name in ("carry_schema", "product_schema", "order_schema", "risk_schema")
+        for name in ("carry_schema", "product_schema", "risk_schema")
     ):
         raise OutcomeUnavailable(
             "financial outcome profile for carry/product/order/risk needs separate authority"
+        )
+    if order:
+        if (
+            type(metadata.get("order_schema")) is not int
+            or metadata["order_schema"] != 1
+        ):
+            raise OutcomeUnavailable(
+                "financial outcomes require the declared order V1 profile"
+            )
+        if metadata.get("algorithm_schema") is not None:
+            raise OutcomeUnavailable(
+                "financial algorithm outcome profile needs separate authority"
+            )
+    elif (
+        engine != "native_currency_financial_events_v1"
+        or metadata.get("order_schema") is not None
+    ):
+        raise OutcomeUnavailable(
+            "financial outcome engine/profile needs separate authority"
         )
     if (
         metadata.get("retention") != "audit"
@@ -252,6 +281,14 @@ def validate_financial_result(result, binding):
             "financial outcome retention/horizon differs from executed request"
         )
     return metadata
+
+
+def validate_financial_profile(metadata, source):
+    order = metadata.get("engine_id") == "native_currency_order_events_v1"
+    if order != (source.profile == "order_linear_position_episode_v1"):
+        raise OutcomeInvalid(
+            "financial result route differs from retained native execution profile"
+        )
 
 
 def validate_financial_units(metadata, pages, currency):
@@ -338,9 +375,11 @@ def build_financial_outcome_source(
         )
     currency = currencies[0]["currency"]
     validate_financial_units(metadata, pages, currency)
-    return FinancialOutcomeSourceV1(
+    source = FinancialOutcomeSourceV1(
         binding=binding, pages=pages, currency_id=currency, limits=limits
     )
+    validate_financial_profile(metadata, source)
+    return source
 
 
 def validate_financial_facts(result, source):

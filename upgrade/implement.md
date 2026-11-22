@@ -52223,6 +52223,33 @@ orretroactiveexecutionbinding. Zeroactualnative/finance/JIT/build/optimizer;
 sixpreimages/ownerhunk/hosttwohashcleanuprequiredbyindex. Widerfunding/correction/
 carry-in/orders/mixedcurrency/action/currentpublic/installed/16.7/16.8OPEN,noCIrelease.
 
+**22November2026 financial-order outcome source admission:**
+[Admission](../docs/upgrades/q121-16/FINANCIAL_ORDER_OUTCOME_SOURCE_ADMISSION.md),
+baseline9f32dae. Extendactualflat-opening/single-currencyLinearpositionepisodes
+tooriginalorderfills+Reserve/Release,dischargedopening/terminalobligations.
+Joinnativeposition/fee/resource/orderlinks,Available+Reservedconservation;
+generationisbatchcounter,notoperationcount. Reuseexactepisode/sharedreport,
+nomatching/risk/pricePnLengine,notactioncompletion. Funding/correction/carry-in/
+mixedauthorityseparate; oldcarry-inorderpacketsstayunavailable. Threegenuine
+preimages/disjointwriters/seal/pure/cold/architecture/hosttwohashcleanup.
+Source600/RSS512MiB/scratch64MiB/retained64+16MiB,22Nov12:00stop,reserve5GiB+
+wholeforecast,allparentcostskept. Zeroactualnative/finance/JIT/build/optimizer;
+combinedcurrentpubliccontrolsrequireseparateadmission;16.7/16.8OPEN,noCIrelease.
+
+**22November2026 financial-order outcome source result:**
+[Report](../docs/upgrades/q121-16/FINANCIAL_ORDER_OUTCOME_SOURCE_REPORT.md):
+1,322current source/mockcasesPASS(orderprojection110/orderreport29+existing1183),
+architecture/coldPASS. Nativeoperation/position/fee/resource/linkjoins,two-bucket
+cashconservation,Reserve/ReleaseisnotPnL,batchcounterboundsnotopcount.
+Clocksuccessorcheckscommitted/global/actorfrontiers+microsteps;clientmaylag,
+future_receiptisnotknowledge,received<availablecontradictsnativeingress.
+Original1,314PASS/report/index/preimages/allcostskept,notnewcases. Exactepisodes/
+sharedstatistics/staticcontractpreserved. Literal6roots/2batches/2fills/1episode/
+net19.92issyntheticsource,notnativeaccountoractualcallbackproof. Cold12oldpackets
+3staticprojections/9unavailable;carry-inA07/A08notrelabeled. Zeroactualnative/
+finance/JIT/build/optimizer;review/publisher/hosttwohashcleanuprequiredbyindex.
+Currentpublic/installed,widerfunding/correction/lifetime/action/16.7/16.8OPEN,noCIrelease.
+
 **22November2026 public-audit actual-controls result:**
 [Report](../docs/upgrades/q121-16/FINANCIAL_AUDIT_PUBLIC_CONTROLS_REPORT.md):
 12original financial invocations/12qualifiedcontrols,10publicreturns/twoexpected

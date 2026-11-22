@@ -11,6 +11,7 @@ from .financial_outcome_source import (
     validate_financial_result,
     validate_financial_units,
     validate_financial_facts,
+    validate_financial_profile,
 )
 from .outcome_source import OutcomeInvalid, OutcomeUnavailable
 
@@ -45,9 +46,18 @@ def produce_financial_outcomes(result, source):
     metadata = validate_financial_result(result, source.binding)
     validate_financial_facts(result, source)
     validate_financial_units(metadata, source.pages, source.currency_id)
-    recorded = project_recorded_financial_pages(
-        source.pages, reporting_currency=source.currency_id
-    )
+    validate_financial_profile(metadata, source)
+    order = source.profile == "order_linear_position_episode_v1"
+    if order:
+        from .financial_order_outcome_projection import project_order_financial_pages
+
+        recorded = project_order_financial_pages(
+            source.pages, reporting_currency=source.currency_id
+        )
+    else:
+        recorded = project_recorded_financial_pages(
+            source.pages, reporting_currency=source.currency_id
+        )
     quantum = Fraction(recorded.quantum)
     initial = _amount(recorded.opening_available_count, quantum)
     if initial <= 0:
@@ -76,7 +86,9 @@ def produce_financial_outcomes(result, source):
     coverage = ReportingCoverageV1(
         result_identity=source.result_identity,
         producer=source.producer,
-        profile="static-linear-native-counts-v1",
+        profile="order-linear-native-counts-v1"
+        if order
+        else "static-linear-native-counts-v1",
         ledger="complete",
         retained_rows=len(rows),
         dropped_rows=0,

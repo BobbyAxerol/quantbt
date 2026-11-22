@@ -1,0 +1,61 @@
+{
+  "account_replays": 0,
+  "actual_public_execution_qualified": false,
+  "archived_cases": 12,
+  "ci_release": false,
+  "cold_claim": "ARCHIVED_NATIVE_COUNTS_NOT_CURRENT_PUBLIC_REPORT",
+  "cold_result": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/financial-order-outcome-source-01/cold-s1.json",
+  "cold_sha256": "27fbcf7b737a5b427fafa9e66a7b9146d0f5b06a3b0cffdccd2a990b51239af1",
+  "gates": {
+    "architecture": {
+      "receipt": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/financial-order-outcome-source-01/commands/architecture-s1/receipt.json",
+      "sha256": "8f1bdfb4c8f7324c529ba827060e62deb4abf147f79f24e4163b0a5e2b5bde56"
+    },
+    "cold": {
+      "receipt": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/financial-order-outcome-source-01/commands/cold-s1/receipt.json",
+      "sha256": "941e332d749210db3055e6bf67708165f8dcd5bcc116617f782d8b11bedcce6f"
+    },
+    "pure": {
+      "receipt": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/financial-order-outcome-source-01/commands/pure-s1/receipt.json",
+      "sha256": "77ecb5fbec4b06ea0713932d752402d480f8fb24ddf337fd9ab99b5ca08f908b"
+    }
+  },
+  "independent_review": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/financial-order-outcome-source-01/publication/independent-review.json",
+  "native_builds": 0,
+  "native_imports": 0,
+  "new_financial_invocations": 0,
+  "new_order_projection_cases": 110,
+  "new_order_report_cases": 29,
+  "official_financial_report_qualified": false,
+  "optimizer_proposals": 0,
+  "original_source_nodes": 1314,
+  "original_source_nodes_invalidated_after_clock_review": 1314,
+  "required_exit_custody": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/financial-order-outcome-source-01/publication/final-custody.json",
+  "retained_command_failures": {},
+  "review_resolution": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/financial-order-outcome-source-01/publication/review-resolution.json",
+  "review_resolution_sha256": "a3862d67806f44205dd317c902518bd7d1ccb3c7da712498f30dba28ee6a8ba8",
+  "schema": "quantbt.q121167.financial_order_outcome_source.result.v1",
+  "source_baseline": "9f32dae",
+  "source_files": {
+    "/root/bobby/pool_alpha/quantbt/src/quantbt/core/financial_order_outcome_projection.py": "8419d0b15a8f5caf57e71aa9e7bb760d0cb63d43d6eaf67f6b0851f381d01c94",
+    "/root/bobby/pool_alpha/quantbt/src/quantbt/core/financial_outcome_source.py": "a4971e655bc6829e3dc9863a5409e68d6d135828ae87fc141341cb5b166fa396",
+    "/root/bobby/pool_alpha/quantbt/src/quantbt/core/financial_outcomes.py": "b6192324924a700cdfcff47a58772f0e00d2eba1ada68f7e041385c8bf65631f",
+    "/root/bobby/pool_alpha/quantbt/tests/q12116/financial_order_outcome_report_fixture.py": "a6ed6692b7a0e85d16587c2c758fd973695a2048db3db0750b4b135b41677e01",
+    "/root/bobby/pool_alpha/quantbt/tests/q12116/test_financial_order_outcome_projection.py": "cccb2048305796f012f122cd21d8cfd92af80d22b7a8f6469ebc33581feec89d",
+    "/root/bobby/pool_alpha/quantbt/tests/q12116/test_financial_order_outcome_reporting.py": "9e6d5be2721232ba4b567f98a09c113ce1bd39bcacbac7e434fcceb6b869c4af"
+  },
+  "source_module_cases": {
+    "tests/q12116/test_completed_outcome_reporting.py": 39,
+    "tests/q12116/test_financial_audit_feature_roots.py": 507,
+    "tests/q12116/test_financial_execution_binding.py": 320,
+    "tests/q12116/test_financial_order_outcome_projection.py": 110,
+    "tests/q12116/test_financial_order_outcome_reporting.py": 29,
+    "tests/q12116/test_financial_outcome_projection.py": 192,
+    "tests/q12116/test_financial_outcome_reporting.py": 125
+  },
+  "source_nodes": 1322,
+  "status": "PASS_FINANCIAL_ORDER_OUTCOME_SOURCE_NOT_CURRENT_PUBLIC_RUNTIME",
+  "supported_static_native_count_projections": 3,
+  "unavailable_profiles_or_capture": 9,
+  "whole_phase_complete": false
+}
