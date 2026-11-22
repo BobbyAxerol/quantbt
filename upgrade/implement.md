@@ -49971,6 +49971,15 @@ No native/account/build/16.7/CI/release; whole16.6stillopen. Any gate-scope
 change must be prospective and owner-approved, never a readiness-flag rewrite.
 
 <a id="q121-16-7"></a>
+**22 November2026 final declared-work/source applicability reconciliation:**
+[Admission](../docs/upgrades/q121-16/FINAL_WORK_APPLICABILITY_ADMISSION.md)
+authenticates the later named source/census/public/resource witnesses and
+separates genuine remaining dependencies from superseded historical OPEN
+headings. No new profile/account/optimizer/build/timing run. Preserve all
+INCONCLUSIVE/UNKNOWN/false generic flags; changed reachable Mode1 preparation,
+scalar metric wrapper, config and capability probes require a separately
+admitted affected remeasurement, not repair of missing old counters.
+
 **22 November2026 R04 original financial report public integration:**
 [Finite admission](../docs/upgrades/q121-16/FINANCIAL_ORIGINAL_PUBLIC_WFO_ADMISSION.md)
 qualifies only the affected two-fold fixed-params public caller after9a918e6:
