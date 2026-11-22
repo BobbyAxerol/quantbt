@@ -161,6 +161,56 @@ pub(super) fn session(lots: i64, events: Vec<CarryEventV1>) -> CarrySessionV1 {
     CarrySessionV1::new(request(lots, FinancialRetentionV1::Audit), bundle(events)).unwrap()
 }
 
+pub(super) fn session_with_risk(lots: i64, events: Vec<CarryEventV1>) -> CarrySessionV1 {
+    use crate::account::risk::*;
+    let request = request(lots, FinancialRetentionV1::Audit);
+    let risk = RiskRequestV1 {
+        version: 1,
+        frame: request.valuation.clone(),
+        profiles: vec![RiskProfileV1 {
+            account: A,
+            profile_id: 1,
+            revision: 1,
+            effective_at: 0,
+            available_at: 0,
+            maximum_age_ns: 1000,
+            method: RiskMethodV1::Gross,
+            collateral: vec![RiskCollateralScheduleV1 {
+                currency: C,
+                mode: RiskTierModeV1::Marginal,
+                tiers: vec![RiskCollateralTierV1 {
+                    upper_bound: None,
+                    factor: 1.0,
+                }],
+                locked_eligible: false,
+            }],
+            margin: RiskMarginParametersV1 {
+                initial_rate: 0.1,
+                maintenance_rate: 0.05,
+                initial_floor: 0.0,
+                maintenance_floor: 0.0,
+                initial_addon: 0.0,
+                maintenance_addon: 0.0,
+            },
+        }],
+        scenarios: vec![],
+        obligations: vec![],
+        horizons: vec![0, 100],
+        commitments: vec![],
+        planner: None,
+        factor_bands: vec![],
+    };
+    let mut bundle = bundle(events);
+    for event in &mut bundle.events {
+        if let CarryActionV1::Order(OrderActionV1::Configure { risk: target, .. }) =
+            &mut event.action
+        {
+            *target = Some(Box::new(risk.clone()));
+        }
+    }
+    CarrySessionV1::new(request, bundle).unwrap()
+}
+
 pub(super) fn observation(id: u64, at: i64, price_ticks: i64) -> CarryEventV1 {
     event(
         id,

@@ -1,6 +1,6 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
-21 November 2026, UTC. **PARTIAL_ACCEPTANCE / 16.5_SCOPED_COMPLETE / 16.6_SCOPED_COMPLETE / 16.7_AND_16.8_OPEN**.
+22 November 2026, UTC. **PARTIAL_ACCEPTANCE / 16.5_SCOPED_COMPLETE / 16.6_SCOPED_COMPLETE / 16.7_AND_16.8_OPEN**.
 This is the current-status reconciliation under existing Q121-16.5--16.8 and
 N01--N05, not a new phase, execution grant or replacement receipt. The unified
 [plan](../../../upgrade/implement.md#q121-night-package) remains authoritative.
@@ -8,10 +8,19 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+[Close-All native candidate](CLOSE_ALL_NATIVE_REPORT.md):1,261current named
+Rust tests PASS (engine824/execution166/integration4/FFI267), including new41as
+a subset. One exact4c5153b6wheel/RECORD/ELF/origin/source-output seal and26caps
+PASS; API0.4/ABI0.5and prior25ordered capabilities retained. Original engine /
+resource-assertion/descriptor-golden FAILs and all costs kept; only fixtures /
+goldens changed in this lane, no margin/accounting relaxation.0external Python
+financial accounts/optimizer. Public Close-All, affected legacy/performance,
+asyncactions/R04R05/16.7/16.8remain OPEN; host custody required by report index.
+
 [Close-All source candidate](CLOSE_ALL_SOURCE_REPORT.md):697current Python
 source/transport/method-body nodes, architecture/formatPASS. Quantity-free
 whole-position mandate and native observation-time latch integrated with the
-existing financial owner; capability26declared.31Rust nodes authored NOT_RUN,
+existing financial owner; capability26declared. At that source cutoff31Rust nodes were NOT_RUN,
 0compile/native/account/build/optimizer. Not executable on old91e5aa78; actual
 native/account/retention/legacy/performance qualification remains required.
 Asyncactions/R04R05/16.7/16.8still OPEN; no financial-unchanged/full-phase claim.

@@ -6,7 +6,7 @@ use support::*;
 
 #[test]
 fn current_five_not_received_two_is_latched_in_observation_before_any_wake() {
-    let mut s = session(
+    let mut s = session_with_risk(
         2,
         vec![
             opportunity(3, 5, 1, 3),
@@ -133,7 +133,7 @@ fn pretrigger_reduction_changes_native_snapshot_not_original_inventory() {
 
 #[test]
 fn partial_ioc_retains_remainder_and_later_addition_does_not_enlarge_or_retry_child() {
-    let mut s = session(
+    let mut s = session_with_risk(
         5,
         vec![
             opportunity(9, 10, -1, 2),
@@ -380,7 +380,7 @@ fn same_timestamp_new_reducing_placement_is_rejected_without_borrowing_mandate()
 
 #[test]
 fn same_timestamp_addition_after_trigger_does_not_enlarge_latched_child() {
-    let mut s = session(
+    let mut s = session_with_risk(
         5,
         vec![
             opportunity(8, 10, 1, 3),

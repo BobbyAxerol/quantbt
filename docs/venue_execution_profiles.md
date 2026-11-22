@@ -143,8 +143,10 @@ translation guard, opening position size or client-received inventory.
 The new capability `order_account_close_all_v1` is mandatory; old wheels must
 reject before account construction. Legacy V1inputs remain unchanged.
 
-This candidate is [source-qualified only](upgrades/q121-16/CLOSE_ALL_SOURCE_REPORT.md).
-Native tests/build and actual public accounting/lifecycle proofs are still
-required. Do not call the source candidate usable on the previously qualified
-wheel. Its explicit modeled first-observation/IOC/pending-exit conventions are
-not a blanket Binance/OKX or live OMS conformance claim.
+The [source report](upgrades/q121-16/CLOSE_ALL_SOURCE_REPORT.md) is followed by
+[native qualification](upgrades/q121-16/CLOSE_ALL_NATIVE_REPORT.md):1,261current
+Rust nodes and one exact26-capability wheel pass units/artifact metadata.
+Actual public accounting/lifecycle, final installed-core and matched cost
+proofs remain required. Do not call this candidate usable on the previously
+qualified25-capability wheel. Its explicit modeled first-observation/IOC /
+pending-exit conventions are not blanket Binance/OKX or live OMS conformance.

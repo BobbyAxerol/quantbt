@@ -106,3 +106,230 @@ pub(super) fn states<'py>(
     output.set_item("tasks", tasks)?;
     Ok(output)
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::order_output::execution::OrderExecutionOutputCore;
+    use quantbt_domain::ids::{AccountId, InstrumentId};
+    use quantbt_engine::orders::{execution_v1::*, lifecycle_v1::ReportModeV1};
+
+    fn output() -> CloseAllOutputV1 {
+        CloseAllOutputV1 {
+            spec: CloseAllSpecV1 {
+                policy_id: u64::MAX,
+                profile_revision: 1,
+                task_id: 70,
+                order_id: 700,
+                command_id_base: 7000,
+                account: AccountId(7),
+                symbol: 0,
+                instrument: InstrumentId(0),
+                side: -1,
+                source: TriggerSourceV1::Last,
+                trigger_kind: CloseAllTriggerKindV1::StopMarket,
+                trigger_ticks: 100,
+                starts_at: 1,
+                submit_at: 10,
+                deadline_at: 30,
+                mandate: CloseAllMandateV1 {
+                    mandate_id: u64::MAX,
+                    revision: 1,
+                    account: AccountId(7),
+                    symbol: 0,
+                    instrument: InstrumentId(0),
+                    profile_revision: 1,
+                    definition_revision: 1,
+                    known_at: i64::MIN,
+                    effective_from: 0,
+                    effective_to: 30,
+                    profile_fingerprint: "a".repeat(64),
+                    definition_fingerprint: "b".repeat(64),
+                    whole_position_authorized: true,
+                },
+            },
+            arm_at: 10,
+            trigger: Some(CloseAllTriggerObservationV1 {
+                event_id: u64::MAX,
+                source_id: u64::MAX - 1,
+                source_sequence: u64::MAX - 2,
+                revision: u32::MAX,
+                economic_at: 9,
+                available_at: 10,
+                received_at: 60,
+                source: TriggerSourceV1::Last,
+                price_ticks: 99,
+            }),
+            position_snapshot_lots: Some(5),
+            latched_lots: Some(5),
+            place_command_id: Some(7000),
+            cancel_command_id: Some(7001),
+            child_order_id: Some(700),
+            filled_lots: 2,
+            working_lots: 0,
+            terminal_unfilled_lots: 3,
+            status: CloseAllStatusV1::Expired,
+            reason: Some("DEADLINE"),
+            terminal_at: Some(30),
+            transition_count: 6,
+        }
+    }
+
+    fn owner<'py>(py: Python<'py>, rows: Vec<CloseAllOutputV1>) -> Bound<'py, PyAny> {
+        let native = OrderExecutionOutputV1 {
+            business_responses: None,
+            report_frontiers: None,
+            schema_version: 1,
+            profile: OrderExecutionProfileV1 {
+                revision: 1,
+                report_mode: ReportModeV1::Incremental,
+                maximum_orders: 1,
+                maximum_reports_per_order: 1,
+                maximum_commands_per_callback: 1,
+                submit_latency_ns: 0,
+                cancel_latency_ns: 0,
+                amend_latency_ns: 0,
+                feedback_latency_ns: 0,
+            },
+            instruments: vec![],
+            definition_history: vec![],
+            report_definitions: None,
+            fee_volumes: vec![],
+            commands: vec![],
+            orders: vec![],
+            report_count: 0,
+            original_fill_count: 0,
+            correction_count: 0,
+            rejected_count: 0,
+            reports: None,
+            account_report_count: 0,
+            delivered_account_report_count: 0,
+            account_reports: None,
+            callback_failed: false,
+            liquidity: None,
+            algorithms: vec![],
+            close_all: rows,
+            packages: vec![],
+        };
+        Py::new(py, OrderExecutionOutputCore::adapt(&native))
+            .unwrap()
+            .into_bound(py)
+            .into_any()
+    }
+
+    #[test]
+    fn getter_serializes_exact_ids_clocks_mandate_and_terminal_quantities() {
+        Python::initialize();
+        Python::attach(|py| {
+            let owner = owner(py, vec![output()]);
+            let result = owner.call_method0("close_all_states").unwrap();
+            let expected = py.eval(c"{'schema': 'quantbt.account-position-close-all-output.v1', 'quantity_authority': 'COMMITTED_NATIVE_POSITION_AT_TRIGGER', 'venue_equivalence': False, 'tasks': [{'policy_id': 2**64-1, 'profile_revision': 1, 'task_id': 70, 'order_id': 700, 'command_id_base': 7000, 'account': 7, 'symbol': 0, 'instrument': 0, 'side': -1, 'source': 'last', 'trigger_kind': 'stop_market', 'trigger_ticks': 100, 'starts_at': 1, 'submit_at': 10, 'deadline_at': 30, 'arm_at': 10, 'mandate': {'mandate_id': 2**64-1, 'revision': 1, 'account': 7, 'symbol': 0, 'instrument': 0, 'profile_revision': 1, 'definition_revision': 1, 'known_at': -2**63, 'effective_from': 0, 'effective_to': 30, 'profile_fingerprint': 'a'*64, 'definition_fingerprint': 'b'*64, 'whole_position_authorized': True, 'scope': 'whole_net_position', 'venue': 'binance_usdm', 'position_mode': 'net', 'margin_mode': 'cross'}, 'trigger': {'event_id': 2**64-1, 'source_id': 2**64-2, 'source_sequence': 2**64-3, 'revision': 2**32-1, 'economic_at': 9, 'available_at': 10, 'received_at': 60, 'price_ticks': 99}, 'position_snapshot_lots': 5, 'latched_lots': 5, 'place_command_id': 7000, 'cancel_command_id': 7001, 'child_order_id': 700, 'filled_lots': 2, 'working_lots': 0, 'terminal_unfilled_lots': 3, 'status': 'Expired', 'reason': 'DEADLINE', 'terminal_at': 30, 'transition_count': 6}]}", None, None).unwrap();
+            assert!(result.is_exact_instance_of::<PyDict>());
+            assert!(result.eq(&expected).unwrap());
+            let tasks = result.get_item("tasks").unwrap();
+            assert!(tasks.is_exact_instance_of::<PyList>());
+            let task = tasks.get_item(0).unwrap();
+            assert!(task.is_exact_instance_of::<PyDict>());
+            for field in ["mandate", "trigger"] {
+                assert!(
+                    task.get_item(field)
+                        .unwrap()
+                        .is_exact_instance_of::<PyDict>()
+                );
+            }
+        });
+    }
+
+    #[test]
+    fn getter_preserves_absent_snapshots_as_none_and_legacy_tasks_as_empty() {
+        Python::initialize();
+        Python::attach(|py| {
+            let empty = owner(py, vec![]).call_method0("close_all_states").unwrap();
+            assert_eq!(empty.get_item("tasks").unwrap().len().unwrap(), 0);
+            let mut value = output();
+            value.trigger = None;
+            value.position_snapshot_lots = None;
+            value.latched_lots = None;
+            value.place_command_id = None;
+            value.cancel_command_id = None;
+            value.child_order_id = None;
+            value.filled_lots = 0;
+            value.terminal_unfilled_lots = 0;
+            value.status = CloseAllStatusV1::Scheduled;
+            value.reason = None;
+            value.terminal_at = None;
+            value.transition_count = 0;
+            let result = owner(py, vec![value])
+                .call_method0("close_all_states")
+                .unwrap();
+            let task = result.get_item("tasks").unwrap().get_item(0).unwrap();
+            for field in [
+                "trigger",
+                "position_snapshot_lots",
+                "latched_lots",
+                "place_command_id",
+                "cancel_command_id",
+                "child_order_id",
+                "reason",
+                "terminal_at",
+            ] {
+                assert!(task.get_item(field).unwrap().is_none(), "{field}");
+            }
+            for field in [
+                "filled_lots",
+                "working_lots",
+                "terminal_unfilled_lots",
+                "transition_count",
+            ] {
+                assert_eq!(
+                    task.get_item(field).unwrap().extract::<i64>().unwrap(),
+                    0,
+                    "{field}"
+                );
+            }
+            assert_eq!(
+                task.get_item("status")
+                    .unwrap()
+                    .extract::<String>()
+                    .unwrap(),
+                "Scheduled"
+            );
+        });
+    }
+
+    #[test]
+    fn getter_detaches_nested_mutations_each_read_and_survives_owner_drop() {
+        Python::initialize();
+        Python::attach(|py| {
+            let owner = owner(py, vec![output()]);
+            let pristine = owner.call_method0("close_all_states").unwrap();
+            let first = owner.call_method0("close_all_states").unwrap();
+            let tasks = first.get_item("tasks").unwrap();
+            let task = tasks.get_item(0).unwrap();
+            task.get_item("mandate")
+                .unwrap()
+                .set_item("profile_fingerprint", "changed")
+                .unwrap();
+            task.get_item("trigger")
+                .unwrap()
+                .set_item("price_ticks", 0)
+                .unwrap();
+            task.set_item("latched_lots", 999).unwrap();
+            first.set_item("quantity_authority", "changed").unwrap();
+            tasks.call_method0("clear").unwrap();
+            let again = owner.call_method0("close_all_states").unwrap();
+            assert!(!first.is(&again));
+            assert!(again.eq(&pristine).unwrap());
+            drop(owner);
+            assert!(again.eq(&pristine).unwrap());
+            let task = again.get_item("tasks").unwrap().get_item(0).unwrap();
+            assert_eq!(
+                task.get_item("latched_lots")
+                    .unwrap()
+                    .extract::<i64>()
+                    .unwrap(),
+                5
+            );
+        });
+    }
+}

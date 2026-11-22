@@ -51068,6 +51068,22 @@ preaccount. FullP0/P1partial/venue/P3/WFO/closednetmetrics/performance/16.7/
   or callback loop per bar merely to adapt a fully expressible tape.
 
 **P2 -- Product/Venue Translation And Lifecycle Profiles:**
+- 22November2026 [Close-All native qualification](../docs/upgrades/q121-16/CLOSE_ALL_NATIVE_REPORT.md):
+  current1,261named Rust tests PASS (824engine/166execution/4integration/267FFI),
+  including new41as subset; one exact4c5153b6default offline wheel/source-output/
+  RECORD/ELF/origin/26capsPASS. Prior25relative order and API0.4/ABI0.5preserved.
+  Original engine/resource-assertion/descriptor-golden FAILs retained; only
+  fixture/golden repairs, no production/accounting/margin change in this lane.
+  Zero external Python accounts/optimizer; public Close-All, legacy/performance,
+  asyncactions/R04R05/16.7/16.8remain required. Terminal host custody/cleanup and
+  local commit indexed in report; noCI/release/default or whole-phase claim.
+- 22November2026 [Close-All native admission](../docs/upgrades/q121-16/CLOSE_ALL_NATIVE_ADMISSION.md):
+  source327dc92continues through cold FFI witnesses, full affected Rust libraries,
+  integration and one offline default wheel after gates. API0.4/ABI0.5unchanged;
+  newcap26must preserve prior25order. Zero external Python financial accounts /
+  optimizer; public controls remain separate required proof. Hardstop04:00UTC,
+  source512MiB/native2GiB, scratch4GiB/retained128+16MiB, disk5GiBpluswholepeak;
+  every failure/cost retained, exact host custody/cleanup before local closure.
 - 22November2026 [Close-All source](../docs/upgrades/q121-16/CLOSE_ALL_SOURCE_REPORT.md):
   quantity-free whole-position mandate/task and native trigger-time committed
   quantity latch, existing IOC/risk/matching/financial owner, newcap26.697current
