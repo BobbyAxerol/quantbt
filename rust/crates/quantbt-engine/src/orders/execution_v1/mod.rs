@@ -2,6 +2,7 @@
 //! No cash/position book, Python bridge or duplicate market loader lives here.
 
 mod algorithm_output;
+mod audit_links;
 mod business;
 mod frontiers;
 pub mod effective_rules;
@@ -12,6 +13,7 @@ mod state;
 mod submission;
 mod types;
 pub use algorithm_output::AlgorithmExecutionOutputV1;
+pub use audit_links::{ExecutionOperationLinksV1, OrderExecutionAuditLinksV1};
 pub use business::*;
 pub use frontiers::*;
 pub use output::*;

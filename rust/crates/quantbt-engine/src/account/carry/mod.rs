@@ -1,5 +1,6 @@
 //! Sparse economic lifecycle; owns no second balance book or strategy loop.
 mod borrowing;
+mod audit_snapshot;
 mod financial;
 mod fx;
 mod income;
@@ -15,6 +16,7 @@ mod controller_work;
 mod test_safety;
 
 pub use runtime::*;
+pub use audit_snapshot::*;
 pub use types::*;
 pub use work::*;
 pub use controller_work::BarControllerWorkSnapshotV1;

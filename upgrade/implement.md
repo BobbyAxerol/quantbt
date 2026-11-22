@@ -52148,6 +52148,29 @@ proof that every current fill is wrong.
 | EXM-05 | Integrate clearly named closed-trade/action win rate, count, net PnL, PF and expectancy into official metrics/show_metrics through shared reducers. Register additive/versioned default-display migration before patch; legacy state/period metrics remain explicitly labeled compatibility fields and do not change optimizer objectives. | Completed-observation counterexamples, default/opt-in/JSON/text/scope/retention tests; bar hit rate cannot substitute for closed outcomes; no hidden account replay or optional-ledger materialization on score hot paths. |
 | EXM-06 | Reconcile every fix with current16.7work/performance and final16.8source/artifact/docs/privacy coverage. | Rerun only invalidated proof; affected native build requires fresh source/artifact admission. Present overall scope, remaining debt, accepted limits and economics to the owner before requesting CI/release. |
 
+**22November2026 financial audit bridge source continuation:**
+[Result](../docs/upgrades/q121-16/FINANCIAL_AUDIT_BRIDGE_SOURCE_REPORT.md):
+323current sourcePASS (232auditinput/84legacytransport/7guards),13custody tests,
+format/architecturePASS;23Rust witnesses authoredNOT_EXECUTED. No source-test
+FAIL; preparation127/explicit reconstructed-plan provenance retained. Native
+capability unadvertised,0account/build/optimizer,publicintegrationstillOPEN.
+Final host/twohash/exactcleanup receipt required by result index beforecommit.
+[Admission](../docs/upgrades/q121-16/FINANCIAL_AUDIT_BRIDGE_SOURCE_ADMISSION.md),
+baseline0a0102e. Preserve legacy request identity; explicit auditedV2 input and
+capability requirement, detached bounded native carry/report-operation lineage,
+lossless operation-page codec. No native capability promotion before complete
+public/partial-owner integration and native qualification. Source/negative and
+architecture gates; Rust witnesses authored are NOT_EXECUTED until admitted.
+Source600s/RSS512MiB/scratch64MiB/retained64+16MiB,hardstop22Nov06:10UTC,
+5GiBreserve plus192MiB forecast. Genuine preimages, closed disjoint writers and
+host/twohash/exactcleanup/localcommit. Zero account/build/optimizer/network;
+actual outcome/report/R04/R05/final16.8 obligations remain OPEN.
+Prospective [native-unit admission](../docs/upgrades/q121-16/FINANCIAL_AUDIT_BRIDGE_NATIVE_UNIT_ADMISSION.md):
+only after source gates, offline locked unfiltered engine/FFI libraries, exact
+exercised binaries retained; Rust-unit account mutations are not external
+Python finance. No wheel or capability promotion; fresh lane/custody/resources
+and failure-inclusive1800s cap before execution,22Nov08:00UTC hardstop.
+
 **22November2026 financial audit authority foundation:**
 [current result](../docs/upgrades/q121-16/FINANCIAL_AUDIT_AUTHORITY_FOUNDATION_REPORT.md):
 1,133current unfiltered Rust testsPASS (858engine/275FFI),42new included notadded;

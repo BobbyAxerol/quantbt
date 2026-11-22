@@ -20,6 +20,7 @@ mod feedback_financial;
 mod feedback_session;
 mod financial_observations;
 mod financial_output;
+mod financial_audit_operations;
 mod financial_replay;
 mod financial_request;
 mod financial_transport;

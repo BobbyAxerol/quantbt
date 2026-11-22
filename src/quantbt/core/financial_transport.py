@@ -19,6 +19,8 @@ from ..contracts.numeric import RoundingMode
 from . import carry, financial_observations, liquidity_execution
 from . import order_algorithms, order_business, order_execution, order_risk_observations, package_execution, product_lifecycle, risk
 from .financial_replay import FinancialReplayRequest
+from .financial_audit import (CAPABILITY as _AUDIT_CAPABILITY, FinancialAuditedReplayRequestV2,
+                             required_capabilities as audit_capabilities)
 from .fx_invalidation import CAPABILITY as _FX_INVALIDATION_CAPABILITY, validate_fx_invalidation
 from .order_bar_controller import (CAPABILITY as _BAR_CAPABILITY, AUDIT_CAPABILITY as _BAR_AUDIT_CAPABILITY,
                                    required_capabilities as controller_capabilities)
@@ -48,6 +50,7 @@ _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     _CONTINGENT_CAPABILITY,
     _RECORDED_ALGORITHM_CAPABILITY,
     _CLOSE_ALL_CAPABILITY,
+    _AUDIT_CAPABILITY,
 ))
 _HANDSHAKE_DEFAULT = BoundaryHandshakeV1()
 _HANDSHAKE_FIELDS = frozenset(item.name for item in fields(BoundaryHandshakeV1))
@@ -55,7 +58,7 @@ _VERSION_FIELDS = tuple(name for name in BoundaryHandshakeV1.__dataclass_fields_
                         if name != "required_capabilities")
 _ENVELOPE_FIELDS = frozenset(("schema_version", "handshake", "financial"))
 _COMPONENT_MODULES = (
-    "financial_replay", "financial_observations", "carry", "product_lifecycle", "risk",
+    "financial_replay", "financial_audit", "financial_observations", "carry", "product_lifecycle", "risk",
     "order_execution", "order_execution_rules", "order_recorded", "order_algorithms", "liquidity_execution",
     "package_execution", "package_events", "order_risk_observations", "order_business", "order_contingent", "order_recorded_algorithms", "order_close_all",
 )
@@ -74,7 +77,8 @@ def _state(value: object, names: frozenset[str], path: str) -> None:
 def _schema(value: object, path: str) -> None:
     version = getattr(value, "schema_version", None)
     expected = 2 if type(value) in (financial_observations.FinancialObservationPlanV2,
-                                   RecordedAlgorithmOrderBundleV2, ExecutionAlgorithmBundleV2) else 1
+                                   RecordedAlgorithmOrderBundleV2, ExecutionAlgorithmBundleV2,
+                                   FinancialAuditedReplayRequestV2) else 1
     if type(version) is not int or version != expected:
         raise ContractError("SCHEMA_VERSION_MISMATCH", path + ".schema_version", f"expected version {expected}")
 
@@ -93,8 +97,10 @@ def _tuple(value: object, path: str) -> tuple:
 
 
 def _required_capabilities(financial: FinancialReplayRequest) -> tuple[str, ...]:
-    _root(financial, FinancialReplayRequest, "financial")
+    _root(financial, FinancialAuditedReplayRequestV2 if type(financial) is FinancialAuditedReplayRequestV2
+          else FinancialReplayRequest, "financial")
     required = set(_BASE_CAPABILITIES)
+    required.update(audit_capabilities(financial))
     if validate_fx_invalidation(financial):
         required.add(_FX_INVALIDATION_CAPABILITY)
     required.update(controller_capabilities(financial))
@@ -273,7 +279,7 @@ class FinancialExecutionRequestV1:
     not a per-bridge copy. Native capability negotiation remains mandatory.
     """
 
-    financial: FinancialReplayRequest
+    financial: FinancialReplayRequest | FinancialAuditedReplayRequestV2
     handshake: BoundaryHandshakeV1 | None = None
     schema_version: int = field(default=1, init=False)
 
@@ -294,7 +300,7 @@ class FinancialExecutionRequestV1:
     def validate_components(self) -> None:
         """Validate immutable field types once at native cold ingress, not economics."""
         self.validate()
-        _validate_tree(self.financial, FinancialReplayRequest, "financial",
+        _validate_tree(self.financial, FinancialReplayRequest | FinancialAuditedReplayRequestV2, "financial",
                        _component_contracts(), set(), set())
 
     @classmethod
