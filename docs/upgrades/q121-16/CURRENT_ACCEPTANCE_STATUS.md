@@ -8,6 +8,18 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**22 November: current installed family and explicit financial WFO.**
+[Report](INSTALLED_FINANCIAL_REPORT.md): two final-artifact outside-checkout
+targets,14native accounts/six public calls/16fills,zero optimizer/fit/account
+replay. Financed carry NAV988, calendar NAV1007/residual-1far lot, fixed WFO
+NAV20,070/59daily returns/180physical snapshots and13original metric joins
+per target independently PASS; full typed public/native output saved first.
+Eight current harness tests/architecture/docs PASS. One pre-account missing
+surface-receipt FAIL retained; narrow successor reused two valid accounts and
+ran only twelve previously unexecuted accounts. No SDK/native/default change.
+Terminal inherited host custody required by index; remaining affected presets,
+310/96/manifests/handoff stayOPEN, not whole16.8or release PASS.
+
 **22 November: current installed Mode 4/5 and APF reporting.**
 [Report](INSTALLED_RESEARCH_REPORT.md): final wheel/sdist/native, two isolated
 targets,24proposals/44financial invocations/six original public returns;

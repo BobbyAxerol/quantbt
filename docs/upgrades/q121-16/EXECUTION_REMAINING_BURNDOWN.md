@@ -5,6 +5,14 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
+Current [installed family/financial-WFO result](INSTALLED_FINANCIAL_REPORT.md)
+adds14native accounts on two final-artifact targets, unchanged financed-carry/
+calendar fixtures and fixed explicit-provider WFO. Complete accounting/history/
+original metric joins PASS;zero optimizer or account replay. One pre-account
+harness FAIL retained and repaired without repeating two valid family accounts.
+Affected preset-instance joins and310/96/manifests/handoff remain; this does
+not reopen16.6or certify every family/provider/backend combination.
+
 Current [installed research/report result](INSTALLED_RESEARCH_REPORT.md) adds
 two final-artifact Mode4/Mode5/winner/donor/APF/CLI/plot witnesses.24proposals/
 44financial invocations;22paired complete financial leaves agree;no economic
