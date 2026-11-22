@@ -57242,6 +57242,28 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Current installed execution result /2026-11-22UTC:**
+[Report](../docs/upgrades/q121-16/INSTALLED_EXECUTION_REPORT.md),
+[index](../docs/upgrades/q121-16/installed_execution_result.json).
+Two exact current outside-checkout targets:8once-only calls/24fills,all17fields
+savedbeforeassertions,actual12JSONL/Parquet files,fullreports/defaultdisplay/
+literal multi-TP sequence/canonical high-ID lineage PASS.30puretests and
+architecture/docs PASS;2cold-oracleFAILs retained/recovered withoutaccountreplay.
+16fields equal;metadata complete with declared path mapping and one separately
+retained measured native-step duration,notbyte-equal timing. Producer/native/
+defaultunchanged,zerooptimizer/build/network/CIrelease. Hostcleanup and inherited
+custody required byindex;remainingcurrent consumers/310/96/manifests/handoff OPEN.
+
+**Installed execution admission /2026-11-22UTC:**
+[Exact tranche](../docs/upgrades/q121-16/INSTALLED_EXECUTION_ADMISSION.md):
+two outside-checkout current core/native targets and one shared locked codec;
+four controls each (multi-TP favorable/adverse and actual JSONL/Parquet parent-
+child export), eight prospective calls, zero optimizer/build/network. Source,
+RECORD/isolation/codec and zero-account gates precede finance; complete output
+before assertions, no blind retry. This is affected installed execution/export
+qualification only, not a new strategy/fidelity project or whole16.8PASS.
+Full remaining consumer/coverage/handoff scope is unchanged;16.6staysclosed.
+
 **Current core producer result /2026-11-22UTC:**
 [Admission](../docs/upgrades/q121-16/FINAL_CORE_ARTIFACT_ADMISSION.md),
 [report](../docs/upgrades/q121-16/FINAL_CORE_ARTIFACT_REPORT.md),
@@ -57260,7 +57282,8 @@ export/route/report/plot/310-record/five-manifest/remotehandoff still required;
 no16.6reopening,oldstudyreplay,wholephase,CIrelease ordefault promotion.
 
 **Status:** CURRENT_SOURCE_ARTIFACT_PRODUCER_PASS /
-CURRENT_INSTALLED_AND_COVERAGE_QUALIFICATION_OPEN.
+CURRENT_INSTALLED_EXECUTION_EXPORT_SCOPED_PASS /
+REMAINING_INSTALLED_AND_COVERAGE_QUALIFICATION_OPEN.
 HistoricalN05qualified onecore producer, sixfinancial controls, twoinstalled
 Mode4/5/winner/donor/report/APF/CLI/plot rosters,326regressionnodes andcleanup
 on its exact olderpair. Those receipts/FAILs remain,notcurrent632membersource

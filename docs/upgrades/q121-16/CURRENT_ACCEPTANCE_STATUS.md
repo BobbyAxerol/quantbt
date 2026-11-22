@@ -8,6 +8,16 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**22 November: current installed execution/export tranche.**
+[Report](INSTALLED_EXECUTION_REPORT.md): two outside-checkout exact current
+core/native targets,8once-only calls/24fills/136actual result-field captures,
+12actual JSONL/Parquet exports;30puretests/architecture/docs and complete cold
+financial/report/sequence/lineage checks PASS. Two supplementary oracle FAILs
+remain; recovery used saved packets,0accountreplays. Metadata timing observations
+are retained separately, not claimed byte-equal or faster. Host cleanup required
+by index. Current other installed consumers/310records/96WPs/manifests and16.8
+handoff stayopen; no16.6reopening, optimizer/build/network/CI/release/default change.
+
 **22 November: original financial report through public WFO.**
 [Affected caller](FINANCIAL_ORIGINAL_PUBLIC_WFO_REPORT.md): one fixed two-fold
 public call/five native accounts/zero proposals;18current source nodes,

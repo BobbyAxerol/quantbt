@@ -5,6 +5,13 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
+Current [installed execution/export result](INSTALLED_EXECUTION_REPORT.md)
+closes the named two-target intrabar/chronological export/closed-outcome-display
+witnesses:8actual calls/24fills,30puretests,complete saved-packet cold checks,
+noaccount replay. One measured timing field remains separately recorded, not
+byte-equal. Other current installed/coverage/handoff work remains; no extra
+profiles, studies or16.6reopening are authorized by this result.
+
 Current [scope reconciliation](COMPLETION_SCOPE_RECONCILIATION.md) separates
 approved remaining acceptance from possible future extensions. Later resource
 boundary joins supersede the older missing-composition list; retain the old
