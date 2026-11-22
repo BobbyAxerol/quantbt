@@ -51068,6 +51068,24 @@ preaccount. FullP0/P1partial/venue/P3/WFO/closednetmetrics/performance/16.7/
   or callback loop per bar merely to adapt a fully expressible tape.
 
 **P2 -- Product/Venue Translation And Lifecycle Profiles:**
+- 22November2026 [Close-All actual public qualification](../docs/upgrades/q121-16/CLOSE_ALL_PUBLIC_REPORT.md):
+  fifteen named controls/fullcoldPASS from16attempts (one retained causal-ingress
+  rejection);103current source/cold/report nodes and architecturePASS. Trigger
+  quantity/partial/no fill/later addition/deadline/pending exit/minimum/high IDs,
+  exact prefix/retention and matched ordinary-close economics checked on4c5153b6.
+  Official full_report/show_metrics gain opt-in native snapshot; legacy keys
+  unchanged.10audit fill rows/14aggregate fills, omitted detail not fabricated.
+  No completed-account rerun/build/optimizer; source-roster FAIL and all costs
+  kept. Final lifecycle/asyncactions/R04R05/16.7/16.8remain required; host custody /
+  cleanup/local commit indexed in report, not wholevenue/phase/release PASS.
+- 22November2026 [Close-All public admission](../docs/upgrades/q121-16/CLOSE_ALL_PUBLIC_ADMISSION.md):
+  fifteen new tiny-domain once-only public accounts planned on exact4c5153b6,
+  not an optimizer or old account rerun. Source/pure/writer/oracle/origin gates
+  before runtime; opening inventory seeds the independent journal. Opt-in
+  official report gains native Close-All snapshot without changing legacy keys.
+  Audit/score/compact, trigger size, no/partial fill, deadline, pending cancel,
+  prefix and matched ordinary-close controls; financial claims remain scoped.
+  New budget/source/RSS/output/host-custody caps in admission; no build/CI/release.
 - 22November2026 [Close-All native qualification](../docs/upgrades/q121-16/CLOSE_ALL_NATIVE_REPORT.md):
   current1,261named Rust tests PASS (824engine/166execution/4integration/267FFI),
   including new41as subset; one exact4c5153b6default offline wheel/source-output/

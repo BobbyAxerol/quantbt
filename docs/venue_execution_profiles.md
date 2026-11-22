@@ -146,7 +146,17 @@ reject before account construction. Legacy V1inputs remain unchanged.
 The [source report](upgrades/q121-16/CLOSE_ALL_SOURCE_REPORT.md) is followed by
 [native qualification](upgrades/q121-16/CLOSE_ALL_NATIVE_REPORT.md):1,261current
 Rust nodes and one exact26-capability wheel pass units/artifact metadata.
-Actual public accounting/lifecycle, final installed-core and matched cost
-proofs remain required. Do not call this candidate usable on the previously
+At that native-only cutoff actual public accounting/lifecycle remained required;
+the named controls below now supply that static subset. Final installed-core
+and matched cost proofs remain required. Do not call this candidate usable on the previously
 qualified25-capability wheel. Its explicit modeled first-observation/IOC /
 pending-exit conventions are not blanket Binance/OKX or live OMS conformance.
+
+The later [15named public controls](upgrades/q121-16/CLOSE_ALL_PUBLIC_REPORT.md)
+qualify this synthetic static subset on exact4c5153b6with actual accounting,
+prefix/retention and detached getter checks. `full_report/show_metrics` add
+`account_position_close_all` only when the feature is configured, directly from
+native state. A task can be Filled while later inventory remains; partial IOC
+remainder, no liquidity and rejected commitment/minimum remain explicit.
+No campaign/closed-action claim is inferred. Final installed-core, supported
+lifecycle reconciliation and matched cost gates remain separate requirements.

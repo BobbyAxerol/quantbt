@@ -128,6 +128,8 @@ class NativeFinancialReplayResult:
             if algorithms is not None:
                 from ._algorithm_reporting import algorithm_summary
                 report["algorithms"] = algorithm_summary(algorithms)
+            if "account_position_close_all_v1" in self.metadata:
+                report["account_position_close_all"] = orders.close_all_states()
             if liquidity is not None:
                 report["liquidity"] = {
                     "schema_version": liquidity.schema_version,

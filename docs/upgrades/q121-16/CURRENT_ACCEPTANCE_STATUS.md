@@ -8,13 +8,25 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+[Close-All public controls](CLOSE_ALL_PUBLIC_REPORT.md):15named controls /
+16attempted native invocations,103current source/cold/report nodes and full cold
+accounting/prefix/retention/ordinary-reference PASS on exact4c5153b6. Native
+quantity at trigger, partial/no fill, later addition, deadline/pending exit,
+minimum rejection and exact high IDs checked. Official full_report/show_metrics
+now include opt-in native state; legacy keys unchanged.10retained audit fill
+rows/14aggregate original fills; omitted score/compact detail stays unavailable.
+Original source-order ingress FAIL and pure-roster FAIL kept; no completed
+account rerun/build/optimizer. No venue/closed-action/full-phase claim;
+asyncactions/final lifecycle/R04R05/16.7/16.8remain OPEN, host custody indexed.
+
 [Close-All native candidate](CLOSE_ALL_NATIVE_REPORT.md):1,261current named
 Rust tests PASS (engine824/execution166/integration4/FFI267), including new41as
 a subset. One exact4c5153b6wheel/RECORD/ELF/origin/source-output seal and26caps
 PASS; API0.4/ABI0.5and prior25ordered capabilities retained. Original engine /
 resource-assertion/descriptor-golden FAILs and all costs kept; only fixtures /
 goldens changed in this lane, no margin/accounting relaxation.0external Python
-financial accounts/optimizer. Public Close-All, affected legacy/performance,
+financial accounts/optimizer at that native-only cutoff. The later public
+controls above close only their named static scope; affected legacy/performance,
 asyncactions/R04R05/16.7/16.8remain OPEN; host custody required by report index.
 
 [Close-All source candidate](CLOSE_ALL_SOURCE_REPORT.md):697current Python

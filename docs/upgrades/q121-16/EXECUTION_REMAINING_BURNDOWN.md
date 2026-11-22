@@ -9,7 +9,7 @@ This register does not waive missing requirements or certify full-phase PASS.
 |---|---|---|
 |P0same-bar execution |Current chronological/short-gap/joint-risk controls, supported-route matrix, canonical non-null export repair and actual typed Parquet codec |Complete current installed non-null export and affected artifact joins; preserve default pandas nested-ID conversion limitation; do not demand unsupported Cartesian backend cells |
 |P1multi-TP |Actual-fill resolution/quotas, seven temporal accounts and three relative-stop expiry/retention accounts with complete history/frontier parity |Final supported lifecycle matrix. Expired retries can hit MAXIMUM_ACTIONS and cancel remaining TP; no full-protection/venue equivalence claim |
-|P2venue profiles |Source translation, modeled native units/trigger/expiry, explicit recorded/algorithm V2, lifecycle/callback/error/position controls, eight attached accounts and Close-All1,261Rust-node/exact26-capability artifact qualification |Public Close-All quantity/ownership and final supported lifecycle matrix; accepted attached subset is not every venue shape, and native recorded late-fill policy can safely stop with explicit discrepancies, not clean-risk or whole venue proof |
+|P2venue profiles |Source translation, modeled native units/trigger/expiry, explicit recorded/algorithm V2, lifecycle/callback/error/position controls, eight attached accounts, Close-All1,261Rust-node artifact and15named public controls with official state reporting |Final supported lifecycle matrix and affected final artifact/cost proofs; qualified subsets are not every venue shape, and native recorded late-fill policy can safely stop with explicit discrepancies, not clean-risk or whole venue proof |
 |EXM04/05closed action |Full-scope episodes/shared reducers; native synchronous MTP action membership, once-only costs, official display and six actual controls |Generic/financial/async lifecycle action membership and authoritative completion remain separate; no settlement/cancel closure inferred from flat inventory |
 |P3CountOnly |Current source excludes supported active-terminal/CountOnly overlap; six profile controls plus audit caps0/1 agree |Named supported-path question closed, no Rust fix justified; no claim about arbitrary private-state injection/panic recovery |
 |P3/EXM06final qualification |Source-core/exact-native public controls and selected policy handoff |Final dependency-scoped wheel/sdist/native/installed/docs and execution-specific matched cost qualification; preserve R04/R05gates |
@@ -33,6 +33,14 @@ wrapper/two native-request current controls also close the named static owner
 dependency boundary; historical constructor counts remain unqualified.
 
 ## Order Of Work
+
+[Close-All public](CLOSE_ALL_PUBLIC_REPORT.md):15qualified controls from16native
+attempts;103current pure/cold/report nodes, accounting, exact prefix/retention /
+ordinary-reference/fullcoldPASS. Official report now uses detached native state;
+partial/no fill/Rejected do not become policy success from NAV.10audit fill rows /
+14aggregate fills, omitted detail explicit. Original source-order/pure-roster
+FAILs kept; no completed-account rerun/build/optimizer. Final lifecycle matrix,
+asyncactions/R04R05/16.7/16.8remain mandatory; no wholevenue/release claim.
 
 [Close-All native](CLOSE_ALL_NATIVE_REPORT.md): current1,261Rust nodes PASS,
 new41included; exact4c5153b6wheel/RECORD/ELF/origin and26-capability metadata
