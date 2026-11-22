@@ -2495,6 +2495,7 @@ class QuantBTEndpoint:
         *,
         meta_history=None,
         financial_request=None,
+        venue_binding=None,
     ):
         """
         Run the configured backtest and store the result.
@@ -2526,6 +2527,10 @@ class QuantBTEndpoint:
             multi-symbol signed fills and scheduled funding rows.
         symbols:
             Optional symbol override for this run.
+        venue_binding:
+            Optional exact ``VenueAttachedBindingV1`` for isolated static
+            native-currency orders. Other routes reject it before execution.
+            The binding declares a modeled venue subset, not venue certification.
         """
         mode = self.config.mode.lower().strip()
         _validate_native_order_ambiguity_config(self.config)
@@ -2537,6 +2542,9 @@ class QuantBTEndpoint:
         financial_backend = self.config.metadata.get("fill_replay_accounting_backend") == "native_currency_v1"
         financial_orders = (mode != "walk_forward" and
             self.config.metadata.get("event_accounting_backend") == "native_currency_v1")
+        if venue_binding is not None and (not financial_orders
+                or self.config.metadata.get("financial_family_spec") is not None):
+            raise ValueError("venue_binding requires the static native-currency order route, not family/WFO/bar execution")
         if financial_orders:
             if any(value is not None for value in (data, signal, signal_col, positions, orders, order_commands,
                     basket, closes, highs, lows, hedge_ratios, datetime_index, symbols, params, param_ranges, chain,
@@ -2554,7 +2562,8 @@ class QuantBTEndpoint:
                     report_level=self.config.report_level)
             else:
                 self.result = run_native_financial_orders(financial_request, strategy=strategy,
-                    input_mode=self.config.metadata["financial_order_input_mode"], report_level=self.config.report_level)
+                    input_mode=self.config.metadata["financial_order_input_mode"], report_level=self.config.report_level,
+                    venue_binding=venue_binding)
             return self.result
         if financial_request is not None or financial_backend:
             if mode != "fill_replay" or not financial_backend:

@@ -34,6 +34,13 @@ dependency boundary; historical constructor counts remain unqualified.
 
 ## Order Of Work
 
+[Attached binding source](VENUE_ATTACHED_BINDING_SOURCE_REPORT.md): explicit
+dated OKX rule and immutable binding compile a supported subset to the existing
+native actual-fill task.497current pure/method-body nodes/architecturePASS,
+16legacy endpoint nodes deferred,0native/account/build/optimizer. Source-only
+proof is not attached execution qualification. Actual full/partial-cancel/split
+controls, Close-All ownership, asyncactions/R04R05/16.7/16.8remain required.
+
 [Recorded lifecycle/feedback](RECORDED_LIFECYCLE_PUBLIC_REPORT.md):16qualified
 controls/17charged financial invocations,93current source/cold/publication nodes,
 architecture/fullcold PASS.51qualified fills/22received snapshots; five expected

@@ -84,3 +84,43 @@ qualify supported modeled financial lowering on the exact local wheel, including
 actual units, fees, trigger-versus-fill and clock boundaries. Installed final
 artifact qualification and full P2/P3 closure remain separate; unsupported
 combinations are not fake PASSes.
+
+## Explicit Attached Native Binding
+
+`quantbt.adapters.venue_attached` adds `OKXAttachedRuleV1` and
+`VenueAttachedBindingV1.compile(...)`. It compiles supported attached intent to
+the existing `ExecutionAlgorithmTask`/`ActualFillBracket`, not another engine.
+Pass the binding through the existing static financial-order call:
+
+```python
+result = endpoint.backtest(financial_request=request, venue_binding=binding)
+```
+
+The request must already contain exactly `binding.task`; compilation does not
+insert orders, infer an account, or mutate the request. `simulate` forwards the
+same keyword. The caller explicitly binds numeric account/symbol/settlement IDs
+to the venue context, which preserves its string identity, units and source
+revision. Result metadata `venue_attached_binding_v1` records that association.
+The core financial transport and native schema remain unchanged.
+
+Single TP uses its actual filled quantity; split TP uses fixed contract quotas
+and requires full parent fill. The explicitly dated rule chooses old full-only
+or updated full/partial-then-canceled activation for single TP. No rollout clock
+is inferred from the announcement date. This subset admits conditional limit
+TP plus one SL, common last/mark/index source, a native GTC market/limit parent,
+and an isolated static task with subsequent parent cancels. Exact grids,
+multiplier, minima, native profile and window must match before native access.
+Actual-VWAP direction remains native-validated at activation.
+
+Market/resting TP, SL-only, mixed sources, opening inventory, external operations,
+additional policies, lifecycle/definition/carry overrides and feedback/family/WFO
+binding routes explicitly reject. Close-All execution is still unsupported;
+authorization for payload translation does not resolve current position size.
+Fill-OCO, reservations and execution retain the generic modeled native contract,
+not full OKX equivalence. The nested mapping's `attached_activation` remains
+`NOT_QUALIFIED` for translation alone; binding metadata separately identifies
+the compiled activation. No automatic default promotion occurs.
+
+The [source report](upgrades/q121-16/VENUE_ATTACHED_BINDING_SOURCE_REPORT.md)
+distinguishes pure/method-body proof from actual accounts and installed
+qualification, which remain required before runtime/release claims.

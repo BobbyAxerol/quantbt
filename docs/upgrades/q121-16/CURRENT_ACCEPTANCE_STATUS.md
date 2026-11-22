@@ -8,6 +8,14 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+[Attached venue binding source](VENUE_ATTACHED_BINDING_SOURCE_REPORT.md):
+497distinct current pure/method-body nodes and architecturePASS; explicit dated
+OKX single versus split activation, exact static task/request/units/provenance
+binding on existing endpoint.16legacy endpoint-dependent nodes remain deferred,
+not passed. Original104PASS/1FAIL guard receipt and review invalidations kept;
+0native/account/build/optimizer. Actual attached lifecycle, Close-All ownership,
+asyncactions/R04R05/16.7/16.8remain mandatory; not venue certification.
+
 [Recorded lifecycle and actual feedback](RECORDED_LIFECYCLE_PUBLIC_REPORT.md):
 16qualified controls/17financial invocations (one retained instrumentation
 abort and one bounded replacement),93current source/cold/publication nodes,

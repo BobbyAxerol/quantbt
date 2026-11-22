@@ -131,7 +131,8 @@ def _feedback_execution(request, module, strategy, callback, component, command_
             _safe_note(original, "financial owner cleanup failed: " + type(error).__name__)
 
 
-def run_native_financial_orders(request, *, strategy, input_mode, report_level, command_validator=None):
+def run_native_financial_orders(request, *, strategy, input_mode, report_level, command_validator=None,
+                               venue_binding=None):
     from ..core.financial_transport import FinancialExecutionRequestV1, financial_component
     if type(request) is dict:
         request = FinancialExecutionRequestV1.from_mapping(request)
@@ -147,6 +148,15 @@ def run_native_financial_orders(request, *, strategy, input_mode, report_level, 
         raise TypeError("financial order strategy must implement on_order_event(context)")
     if input_mode == "orders" and strategy is not None:
         raise ValueError("static financial order input does not accept strategy")
+    venue_metadata = {}
+    if venue_binding is not None:
+        from ..adapters.venue_attached import VenueAttachedBindingV1
+        if type(venue_binding) is not VenueAttachedBindingV1:
+            raise TypeError("venue_binding must be exact VenueAttachedBindingV1")
+        if input_mode != "orders":
+            raise NotImplementedError("attached binding requires static financial orders")
+        venue_binding.validate_request(request)
+        venue_metadata = {"venue_attached_binding_v1": venue_binding.to_metadata()}
     calls = 0
     if input_mode == "orders":
         native = run_financial_replay(request)
@@ -166,6 +176,7 @@ def run_native_financial_orders(request, *, strategy, input_mode, report_level, 
         "recorded_algorithm_venue_equivalence": False,
     }
     return adapt_native_financial_result(request, native, extra_metadata={
+        **venue_metadata,
         **recorded_policy,
         "engine_id": "native_currency_order_events_v1",
         "matching_certified": False,

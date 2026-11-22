@@ -51068,6 +51068,12 @@ preaccount. FullP0/P1partial/venue/P3/WFO/closednetmetrics/performance/16.7/
   or callback loop per bar merely to adapt a fully expressible tape.
 
 **P2 -- Product/Venue Translation And Lifecycle Profiles:**
+- 22November2026 source continuation: [attached binding source](../docs/upgrades/q121-16/VENUE_ATTACHED_BINDING_SOURCE_REPORT.md)
+  adds an explicit dated OKX rule and immutable native task/request binding on
+  the existing static financial-order endpoint.497distinct current source/
+  method-body nodes/architecturePASS;16legacy endpoint nodes deferred.0native/
+  accounts/build/optimizer, no venue-equivalence claim. Actual attached full/
+  partial-cancel/split, Close-All/async-action/R04R05/16.7/16.8remain required.
 - Separate proposed BinanceUsdMExecutionAdapter/OKXSwapExecutionAdapter roles as
   backtest/recorded-event translation profiles,not live REST/WebSocket clients.
   Version product/account applicability,routing,quantity denomination,multiplier,
