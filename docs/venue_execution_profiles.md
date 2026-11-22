@@ -124,3 +124,11 @@ the compiled activation. No automatic default promotion occurs.
 The [source report](upgrades/q121-16/VENUE_ATTACHED_BINDING_SOURCE_REPORT.md)
 distinguishes pure/method-body proof from actual accounts and installed
 qualification, which remain required before runtime/release claims.
+
+The later [eight actual attached controls](upgrades/q121-16/VENUE_ATTACHED_PUBLIC_REPORT.md)
+qualify this named single/split/full/partial-cancel/prefix subset on exact
+native91e5aa78. The16deferred legacy lowering nodes also pass with zero accounts.
+Partial-cancel can finish the financial account while retaining a generic
+algorithm `Incomplete` request-remainder status; do not report policy success
+from flat inventory or NAV alone. Final installed-core qualification and
+dynamic Close-All remain separate requirements.

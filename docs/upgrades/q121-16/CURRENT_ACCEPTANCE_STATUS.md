@@ -8,6 +8,14 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+[Actual attached venue subset](VENUE_ATTACHED_PUBLIC_REPORT.md):8once-only
+public accounts/16actual fills and fees/fullcoldPASS on91e5aa78;22request/source
++13cold negative nodes and16previously deferred zero-account lowering nodes
+PASS, architecturePASS. Old/new single, split/full, long/short and prefix
+commands/actual postings checked; A02retains policy Incomplete/request remainder
+despite COMPLETE/flat money. No venue/closed-action/full-phase claim. No build,
+oldaccount/optimizer rerun; dynamicClose-All/asyncactions/R04R05/16.7/16.8OPEN.
+
 [Attached venue binding source](VENUE_ATTACHED_BINDING_SOURCE_REPORT.md):
 497distinct current pure/method-body nodes and architecturePASS; explicit dated
 OKX single versus split activation, exact static task/request/units/provenance

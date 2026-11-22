@@ -9,7 +9,7 @@ This register does not waive missing requirements or certify full-phase PASS.
 |---|---|---|
 |P0same-bar execution |Current chronological/short-gap/joint-risk controls, supported-route matrix, canonical non-null export repair and actual typed Parquet codec |Complete current installed non-null export and affected artifact joins; preserve default pandas nested-ID conversion limitation; do not demand unsupported Cartesian backend cells |
 |P1multi-TP |Actual-fill resolution/quotas, seven temporal accounts and three relative-stop expiry/retention accounts with complete history/frontier parity |Final supported lifecycle matrix. Expired retries can hit MAXIMUM_ACTIONS and cancel remaining TP; no full-protection/venue equivalence claim |
-|P2venue profiles |Source translation, modeled native units/trigger/expiry, explicit recorded/algorithm V2, exact artifact, twelve prior controls and sixteen later lifecycle/callback/error/position controls |Attached activation/partial/cancel and Close-All ownership; native recorded late-fill policy can safely stop with explicit discrepancies, not clean-risk or whole venue lifecycle proof |
+|P2venue profiles |Source translation, modeled native units/trigger/expiry, explicit recorded/algorithm V2, lifecycle/callback/error/position controls and eight explicit attached single/split/full/partial-cancel/prefix accounts |Dynamic Close-All quantity/ownership and final supported lifecycle matrix; accepted attached subset is not every venue shape, and native recorded late-fill policy can safely stop with explicit discrepancies, not clean-risk or whole venue proof |
 |EXM04/05closed action |Full-scope episodes/shared reducers; native synchronous MTP action membership, once-only costs, official display and six actual controls |Generic/financial/async lifecycle action membership and authoritative completion remain separate; no settlement/cancel closure inferred from flat inventory |
 |P3CountOnly |Current source excludes supported active-terminal/CountOnly overlap; six profile controls plus audit caps0/1 agree |Named supported-path question closed, no Rust fix justified; no claim about arbitrary private-state injection/panic recovery |
 |P3/EXM06final qualification |Source-core/exact-native public controls and selected policy handoff |Final dependency-scoped wheel/sdist/native/installed/docs and execution-specific matched cost qualification; preserve R04/R05gates |
@@ -33,6 +33,14 @@ wrapper/two native-request current controls also close the named static owner
 dependency boundary; historical constructor counts remain unqualified.
 
 ## Order Of Work
+
+[Actual attached subset](VENUE_ATTACHED_PUBLIC_REPORT.md):8once-onlyaccounts,
+16actualfillrows/fees/fullcoldPASS on91e5aa78.22source+13coldnegative nodes and
+16legacy endpoint-lowering nodes nowPASS/zero extraaccounts;architecturePASS.
+Single actual3versus requested5, split full-only, basis104long/short and future
+prefixchecked. Partial-cancel preserves generic policyIncomplete/request
+remainder despitefinancialCOMPLETE/flat. No oldaccount/optimizer/build rerun.
+Close-All/asyncactions/R04R05/16.7/16.8remain required, not wholevenue PASS.
 
 [Attached binding source](VENUE_ATTACHED_BINDING_SOURCE_REPORT.md): explicit
 dated OKX rule and immutable binding compile a supported subset to the existing

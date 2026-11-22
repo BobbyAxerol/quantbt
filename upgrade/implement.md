@@ -51068,6 +51068,13 @@ preaccount. FullP0/P1partial/venue/P3/WFO/closednetmetrics/performance/16.7/
   or callback loop per bar merely to adapt a fully expressible tape.
 
 **P2 -- Product/Venue Translation And Lifecycle Profiles:**
+- 22November2026 actual continuation: [eight attached accounts](../docs/upgrades/q121-16/VENUE_ATTACHED_PUBLIC_REPORT.md)
+  qualify the explicit single/split/full/partial-cancel/long-short/prefix subset
+  on91e5aa78:16actualfillrows/fees/fullcoldPASS,22source+13coldnegative nodes,
+  16previously deferred endpoint-lowering nodes PASS, architecturePASS. A02keeps
+  policyIncomplete/request remainder despite COMPLETE/flat money;not wholevenue
+  equivalence or actionwinrate.0oldaccount/optimizer/build rerun. Close-All,
+  asyncactions/R04R05/16.7/16.8remain mandatory;hostcustody indexed in report.
 - 22November2026 source continuation: [attached binding source](../docs/upgrades/q121-16/VENUE_ATTACHED_BINDING_SOURCE_REPORT.md)
   adds an explicit dated OKX rule and immutable native task/request binding on
   the existing static financial-order endpoint.497distinct current source/
