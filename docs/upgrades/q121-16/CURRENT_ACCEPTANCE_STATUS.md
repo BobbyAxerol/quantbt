@@ -8,6 +8,16 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**22 November: original financial report through public WFO.**
+[Affected caller](FINANCIAL_ORIGINAL_PUBLIC_WFO_REPORT.md): one fixed two-fold
+public call/five native accounts/zero proposals;18current source nodes,
+architecture and complete cold accounting/provenance PASS. All13metric records,
+including three post-task original-wrapper report reads, join the correct
+account. Source clocks and complete public attachment cycle checked. Original
+supervisor oracle FAIL remains; cold recovery used zero account replays.
+Generic required-population/full-study flags stay false; terminal host custody
+is required by the machine index.16.7/16.8remain open, no CI/release.
+
 **22 November: current scope and resource reconciliation.**
 The [requirement-level register](COMPLETION_SCOPE_RECONCILIATION.md) supersedes
 stale remaining-work wording, not historical receipts. Five later prepared,

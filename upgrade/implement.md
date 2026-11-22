@@ -49971,6 +49971,14 @@ No native/account/build/16.7/CI/release; whole16.6stillopen. Any gate-scope
 change must be prospective and owner-approved, never a readiness-flag rewrite.
 
 <a id="q121-16-7"></a>
+**22 November2026 R04 original financial report public integration:**
+[Finite admission](../docs/upgrades/q121-16/FINANCIAL_ORIGINAL_PUBLIC_WFO_ADMISSION.md)
+qualifies only the affected two-fold fixed-params public caller after9a918e6:
+one call/five accounts/zero proposals, original attachment/report provenance,
+save-first accounting and independent source/metric census. Old accounts and
+FAILs remain; no selected replay, new study, native build or expanded profile.
+Source/zero-account/artifact gates must precede runtime;16.7/16.8 remain open.
+
 **22 November2026 R04 financial original-report source continuation:**
 [Admission](../docs/upgrades/q121-16/FINANCIAL_ORIGINAL_REPORT_SOURCE_ADMISSION.md)
 reuses the existing weak original-result registry/context for financial WFO
