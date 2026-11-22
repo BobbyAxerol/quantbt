@@ -8,6 +8,17 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**22 November: original requirement and manifest census.**
+[Cold audit](ACCEPTANCE_CURRENT_AUDIT_REPORT.md):310IDs/96original WPs exact,
+306historical JSON Pointers resolved,632core/457Rust pins and four current
+artifact/consumer index+terminal joins verified. Twelve current negative tests,
+architecture/docs PASS;two source-only reader FAILs retained/recovered without
+finance. Five historical manifest mappings/nine hashes checked;one data-final
+mapping remains prose. This is integrity/census,not310full-clause acceptances;
+all row-level applicability decisions still require explicit consolidation.
+No310rerun request,16.6reopening or new research scope. Required inherited
+no-deletion custody indexed;existing preset/manifests/handoff remain open.
+
 **22 November: current installed family and explicit financial WFO.**
 [Report](INSTALLED_FINANCIAL_REPORT.md): two final-artifact outside-checkout
 targets,14native accounts/six public calls/16fills,zero optimizer/fit/account

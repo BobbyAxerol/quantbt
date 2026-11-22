@@ -5,6 +5,13 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
+The [current cold census](ACCEPTANCE_CURRENT_AUDIT_REPORT.md) resolves the
+310-ID/96-WP inventory and306historical pointer integrity, with four exact
+current artifact/consumer+terminal joins. It does not reissue row-level full
+acceptance or require310new runs. Next is expected-clause/current-witness and
+accepted-disposition consolidation, plus affected preset/manifests/handoff.
+Twelve current boundary checks PASS;two reader FAILs retained,zero finance.
+
 Current [installed family/financial-WFO result](INSTALLED_FINANCIAL_REPORT.md)
 adds14native accounts on two final-artifact targets, unchanged financed-carry/
 calendar fixtures and fixed explicit-provider WFO. Complete accounting/history/
