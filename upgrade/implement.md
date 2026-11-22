@@ -52264,6 +52264,36 @@ custody360,22Nov12:00stop,reserve5GiB+wholeforecast; unchangedoutputcaps.
 Threegenuinepreimages/publicdocs/ownerhunk/allcosts/hosttwohashcleanup;
 noJIT/build/network/CI/release/phasepromotion,widerauthorities/16.7/16.8OPEN.
 
+**22November2026 financial-funding attribution source admission:**
+[Admission](../docs/upgrades/q121-16/FINANCIAL_FUNDING_ATTRIBUTION_SOURCE_ADMISSION.md),
+baselinebf973b0. ExistingEXM-04/05,nofreshphase/default/finance/build. Immutable
+completeCarryTrace9-intclockauthorityandpaid-entitlement/payment/episodejoins;
+actualnotrequestedlots,fundingbeforeequal-timefill,latepaymentbelongsoriginal
+episode,finalnativeamount/revisionnotrate-pricePnL. ReconcileallFundingcash
+counts/nativepostings,preservezero/credits/corrections;pending/ambiguousrights
+unavailable,knowninconsistencyinvalid. Static/ordercurrentprofilesunchanged.
+Independentsource/negative/transport/affectedregressions/architecture;archived
+fundingcoldfactsifcomplete,notcurrentpublicbinding/runtime.600sourcecommands+
+120publisher/360custodywithin1200,RSS512MiB/scratch64MiB/retained64+16MiB,
+reserve5GiB+wholeforecast/22Nov12:00stop. Genuineplanpreimage/allFAIL/costs,
+hosttwohashcleanup/localcommit;fundedreportintegration/widerauthorities/
+16.7/16.8OPEN,noCIrelease.
+
+**22November2026 financial-funding attribution source result:**
+[Report](../docs/upgrades/q121-16/FINANCIAL_FUNDING_ATTRIBUTION_SOURCE_REPORT.md):
+832currentpurePASS(164newfunding+668regression),architecture/coldPASS;zero
+native/account/JIT/build/optimizer. Completeimmutable9-columntrace/nativepaid
+paymentstate/actual-fillprefix/episodeattribution;nativecorrelation_idjoin,
+credit/debit/zero/partial/reversal/equalboundary/delayedpaymenttested. No
+rate-pricePnL/newaccount/reducer. Finalasofpaymentvintages/cashcountsreconcile,
+notper-correctioneventtargetlineage. Pending/eventfees/missingrightsnotzero.
+ArchivedA09actual-3notrequested-10/credit0.3/twotracerowsretained;carry-inmeans
+UNAVAILABLElifetime,notpositivefundedreport/newbinding. TwofixtureFAILs/50and52
+overlappingPASS/allcosts/untimedreadonlyinspectionretained. Existingproducer/
+static-orderoutputsunchanged;boundfundedsource/commonreport/currentnative
+qualificationstillrequired. Publisher/hosttwohash/exactcleanuprequiredbyindex;
+widercorrection/action/16.7/16.8OPEN,noCIrelease.
+
 **22November2026 combined financial-outcome public result:**
 [Report](../docs/upgrades/q121-16/FINANCIAL_OUTCOME_PUBLIC_CONTROLS_REPORT.md),
 fiveoriginalpublicinvocations/fivePASS,163currentpure/architecture/fullcoldPASS;
