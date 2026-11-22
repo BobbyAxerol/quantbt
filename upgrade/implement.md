@@ -52279,6 +52279,21 @@ reserve5GiB+wholeforecast/22Nov12:00stop. Genuineplanpreimage/allFAIL/costs,
 hosttwohashcleanup/localcommit;fundedreportintegration/widerauthorities/
 16.7/16.8OPEN,noCIrelease.
 
+**22November2026 bound-funded source integration admission:**
+[Admission](../docs/upgrades/q121-16/FINANCIAL_FUNDED_SOURCE_INTEGRATION_ADMISSION.md),
+baselineae509f2,existingEXM-04/05/06. Composeversionedfundedsourcewithunchanged
+V1binding/pagesandfullreadonlynativechronology;twofactpasses/owner/horizon/
+limitsthencommonproducer/reducer. Net=gross-fees+signedpaidfunding,cost=-credit;
+unpaid/missingrightsnotzero. Normalizestatic/ordinary-orderfundingwithnative
+per-operation/Available+Reserved/terminalcashandpositionreconciliation;never
+filterpagesoraddaccountengine. Oldnofundingidentities/defaults/hotpathsstable.
+Source/coldonly,literalactual-consumerandaffectedregressionsbeforefreshnative
+runtimeadmission;noaccount/JIT/build/optimizer/network/CIrelease.900source+
+180publisher+360custodywithin1800,sourcecommand300,RSS512MiB/scratch64MiB/
+retained96+16MiB/reserve5GiB+wholeforecast/22Nov15:00UTCstop. Genuineexisting
+preimages/allFAIL/costs/ownerhunk/hosttwohashcleanup/localcommit;publicfunded,
+widercorrection/action/R04/R05/16.7/16.8remainOPEN.
+
 **22November2026 financial-funding attribution source result:**
 [Report](../docs/upgrades/q121-16/FINANCIAL_FUNDING_ATTRIBUTION_SOURCE_REPORT.md):
 832currentpurePASS(164newfunding+668regression),architecture/coldPASS;zero
