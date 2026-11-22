@@ -66,6 +66,13 @@ fn explicit_metadata_and_pages_bind_actual_owner_and_preserve_full_native_postin
             .unwrap();
         let metadata = metadata.bind(py);
         assert_eq!(
+            field(metadata, "financial_status")
+                .extract::<String>()
+                .unwrap(),
+            "COMPLETE"
+        );
+        assert!(metadata.get_item("request_status").is_err());
+        assert_eq!(
             field(metadata, "schema").extract::<String>().unwrap(),
             "quantbt.financial-audit.v1"
         );

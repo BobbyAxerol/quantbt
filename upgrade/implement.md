@@ -52148,6 +52148,18 @@ proof that every current fill is wrong.
 | EXM-05 | Integrate clearly named closed-trade/action win rate, count, net PnL, PF and expectancy into official metrics/show_metrics through shared reducers. Register additive/versioned default-display migration before patch; legacy state/period metrics remain explicitly labeled compatibility fields and do not change optimizer objectives. | Completed-observation counterexamples, default/opt-in/JSON/text/scope/retention tests; bar hit rate cannot substitute for closed outcomes; no hidden account replay or optional-ledger materialization on score hot paths. |
 | EXM-06 | Reconcile every fix with current16.7work/performance and final16.8source/artifact/docs/privacy coverage. | Rerun only invalidated proof; affected native build requires fresh source/artifact admission. Present overall scope, remaining debt, accepted limits and economics to the owner before requesting CI/release. |
 
+**22November2026 current public-audit native qualification:**
+[Native report](../docs/upgrades/q121-16/FINANCIAL_AUDIT_PUBLIC_NATIVE_REPORT.md):
+1,043current source/cold,876engine+336FFI=1,212RustPASS;56new included, all1,156
+predecessor names retained. Exact0.4.4wheel842aa2c9/ELF04b4bc04,API0.4/ABI0.5,
+orderedcap27,RECORD/origin/method metadataPASS,0externalPythonaccount/optimizer.
+Old872/4 and335/1libraryFAILs,failed default producer,prelaunch/receipt errors
+and all costs remain. Fixture valuation corrected without amount changes;
+production account accessor restored after incorrect test-only declaration.
+`financial_status` is not request completion; no automatic closed-ledger claim.
+Final host/twohash/exactscratch custody required by result index. Public controls,
+actual outcome producer/report,R04/R05,remaining16.7and16.8OPEN,noCI/release.
+
 **22November2026 public financial audit capture integration:**
 [Source admission](../docs/upgrades/q121-16/FINANCIAL_AUDIT_PUBLIC_CAPTURE_SOURCE_ADMISSION.md),
 baselinedfb93ee. [Source result](../docs/upgrades/q121-16/FINANCIAL_AUDIT_PUBLIC_CAPTURE_SOURCE_REPORT.md):

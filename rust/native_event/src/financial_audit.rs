@@ -123,7 +123,7 @@ impl FinancialAuditOutputV1 {
                 "PARTIAL"
             },
         )?;
-        output.set_item("request_status", self.request_status)?;
+        output.set_item("financial_status", self.request_status)?;
         output.set_item(
             "scope",
             "retained_committed_facts_only_not_action_completion",

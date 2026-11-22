@@ -1,5 +1,4 @@
 use super::*;
-use crate::account::native_currency::*;
 use quantbt_domain::{
     ids::{AccountId, CurrencyId, InstrumentId},
     quantity_contract::{DecimalQuantumV1, PriceDomain, RoundingMode},
@@ -55,10 +54,22 @@ fn request(retention: FinancialRetentionV1) -> FinancialReplayRequestV1 {
         valuation: FinancialValuationFrameV1 {
             as_of: 3,
             reporting_currency: C,
-            fx_to_reporting: vec![],
-            instrument_marks: vec![],
-            collateral_haircuts: vec![],
-            locked_collateral_eligible: vec![],
+            fx_to_reporting: vec![Some(FinancialPriceV1 {
+                value: 1.0,
+                economic_at: 0,
+                available_at: 0,
+                revision: 1,
+                maximum_age_ns: 3,
+            })],
+            instrument_marks: vec![Some(FinancialPriceV1 {
+                value: 10.0,
+                economic_at: 0,
+                available_at: 0,
+                revision: 1,
+                maximum_age_ns: 3,
+            })],
+            collateral_haircuts: vec![1.0],
+            locked_collateral_eligible: vec![false],
             profile_revision: 0,
         },
     }

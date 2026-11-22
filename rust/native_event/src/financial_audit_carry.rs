@@ -101,9 +101,6 @@ fn optional_u(value: Option<u64>) -> Cell {
 fn optional_s(value: Option<i64>) -> Cell {
     value.map_or(Cell::Null, S)
 }
-fn optional_f(value: Option<f64>) -> Cell {
-    value.map_or(Cell::Null, F)
-}
 impl FinancialCarryPagesV1 {
     pub(crate) fn capture(
         snapshot: Arc<CarryAuditSnapshotV1>,
@@ -135,6 +132,7 @@ impl FinancialCarryPagesV1 {
         })
     }
 
+    #[cfg(test)]
     pub(crate) fn snapshot(&self) -> &CarryAuditSnapshotV1 {
         &self.snapshot
     }
