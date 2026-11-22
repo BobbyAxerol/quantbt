@@ -52388,6 +52388,23 @@ scratchcleanuprequiredbyindex;allsource/sixoldaccounts/H06UNAVAILABLE/FAILs/
 artifactskept. H07/H08andoneinvalidatedH06successorneedseparateadmission;
 publicfunded-order/installedcore/R04/R05/16.7/16.8remainOPEN,noCI/release.
 
+**22November2026 funded public tail admission:**
+[Admission](../docs/upgrades/q121-16/FINANCIAL_FUNDED_PUBLIC_TAIL_ADMISSION.md),
+baseline11efd50; native315fd984/ELF86edf484/337freshFFI+876enginereuse/cap28/
+80source+61cold/terminaltwohash/scratch0qualified. Prospectiveexactthree
+once-onlypubliccontrols:H07/H08NOT_RUNandoneinvalidatedH06successor;
+originalsixdebits/H06UNAVAILABLEkept,cumulativemax9,0successfulaccountreruns.
+Freezeunchangedrequesthashes/expectedmoney/counters/outputsbeforeoutcomes;
+pure/negative/architecture/writerthenfreshstage/zeroaccountpreflightbefore
+finance. NoRust/corebuildorsearch/defaultchange. Fresh60minfromimplementation/
+1800allcommands,sourcecold300/runtime600/custody360,120percontrol,oneworker/
+thread,RSS512MiBsource/2GiBruntime,scratch256MiB/retained64+16MiB,5GiBplus
+whole336MiBforecast/availableRAM512MiB. Fullpacket/pages/binding/financial/
+public/ownershipoutputbeforeassertions,coldrecoverynotblindaccountretry;
+samecaps,twocompletehosthash/ownerchecks/exactignoredscratchcleanup.
+H06expectedclosednet-15.36/H07correctednet19.52/H08unpaidUNAVAILABLE,
+notyetexecuted;R04/R05/actionauthority/16.7/16.8remainOPEN,noCI/release.
+
 **22November2026 financial-funding attribution source result:**
 [Report](../docs/upgrades/q121-16/FINANCIAL_FUNDING_ATTRIBUTION_SOURCE_REPORT.md):
 832currentpurePASS(164newfunding+668regression),architecture/coldPASS;zero
