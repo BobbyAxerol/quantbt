@@ -197,14 +197,21 @@ def run_native_financial_replay(request, *, report_level):
         raise ValueError("financial_request.retention must match endpoint report_level")
     if component.order_bundle is not None:
         raise ValueError("fill_replay is accounting from facts, not matching; use event_driven with native_currency_v1 for order_bundle")
+    from ..core.financial_execution_binding import prepare_financial_binding
+    binding = prepare_financial_binding(request)
     native = run_financial_replay(request)
-    return adapt_native_financial_result(request, native)
+    return adapt_native_financial_result(request, native, execution_binding=binding)
 
 
-def adapt_native_financial_result(request, native, *, extra_metadata=None):
+def adapt_native_financial_result(request, native, *, extra_metadata=None, execution_binding=None):
     """One cold reporting adapter for replay and the order-session variant."""
     from ..core.carry import requires_historical_funding
     from ..core.financial_transport import FinancialExecutionRequestV1, financial_component
+    from ..core.financial_execution_binding import METADATA_KEYS
+    if extra_metadata and any(key in METADATA_KEYS for key in extra_metadata):
+        error = ValueError("extra_metadata cannot inject reserved financial execution binding")
+        error.quantbt_financial_partial = native
+        raise error
     envelope = FinancialExecutionRequestV1.from_mapping(request) if type(request) is dict else request
     request = financial_component(envelope)
     metadata = {
@@ -246,6 +253,15 @@ def adapt_native_financial_result(request, native, *, extra_metadata=None):
             bar_controller_timing="MODELED_RANGE_END_PLUS_1MS_OPEN_PLUS_2MS_NO_BACKDATE",
             bar_controller_default_promotion=False)
     metadata.update(extra_metadata or {})
+    if execution_binding is not None:
+        from ..core.financial_execution_binding import complete_financial_binding
+        bound = complete_financial_binding(envelope, native, execution_binding)
+        metadata.update(financial_execution_binding_v1=bound,
+            financial_execution_binding_status="BOUND_ACTUAL_EXECUTION_NOT_OUTCOME_POPULATION")
+    else:
+        from ..core.financial_audit import FinancialAuditedReplayRequestV2
+        if type(request) is FinancialAuditedReplayRequestV2:
+            metadata["financial_execution_binding_status"] = "UNAVAILABLE_FREE_ADAPTATION_NOT_EXECUTION_BOUND"
     history = None
     if request.observation_plan is not None:
         from .financial_observations import FinancialObservationHistory

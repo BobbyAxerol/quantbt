@@ -161,6 +161,8 @@ def run_native_financial_orders(request, *, strategy, input_mode, report_level, 
             raise NotImplementedError("attached binding requires static financial orders")
         venue_binding.validate_request(request)
         venue_metadata = {"venue_attached_binding_v1": venue_binding.to_metadata()}
+    from ..core.financial_execution_binding import prepare_financial_binding
+    binding = prepare_financial_binding(request)
     calls = 0
     if input_mode == "orders":
         native = run_financial_replay(request)
@@ -179,7 +181,7 @@ def run_native_financial_orders(request, *, strategy, input_mode, report_level, 
         "recorded_algorithm_task_fidelity": "MODELED_COMMANDS_WITH_CALLER_RECORDED_EXECUTIONS",
         "recorded_algorithm_venue_equivalence": False,
     }
-    return adapt_native_financial_result(request, native, extra_metadata={
+    return adapt_native_financial_result(request, native, execution_binding=binding, extra_metadata={
         **venue_metadata,
         **({"account_position_close_all_v1": native.order_execution.close_all_states(),
             "close_all_quantity_authority": "COMMITTED_NATIVE_POSITION_AT_TRIGGER",
