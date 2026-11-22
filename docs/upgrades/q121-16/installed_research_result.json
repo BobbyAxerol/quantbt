@@ -1,0 +1,141 @@
+{
+  "account_replays": 0,
+  "actual_export_files": 76,
+  "actual_figures": 96,
+  "actual_financial_invocations": 44,
+  "actual_proposal_slots": 24,
+  "artifacts": {
+    "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/financial-funded-trace-native-01/wheels/quantbt_native-0.4.4-cp312-cp312-manylinux_2_34_x86_64.whl": "315fd984ec4b5c9bf869c65d21dbf182e22f2cd2d4d25e30edc33d8512af3fee",
+    "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/final-core-artifacts-01/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl": "3d7fce69c364742c11151752c7a8ac23818e8cbc8bcb3ad76d1138993e30041f",
+    "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/final-core-artifacts-01/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl": "3d7fce69c364742c11151752c7a8ac23818e8cbc8bcb3ad76d1138993e30041f"
+  },
+  "builds": 0,
+  "ci_release": false,
+  "economic_superiority": "NOT_QUALIFIED",
+  "evidence": {
+    "capture-junit.xml": {
+      "path": ".maturin/q121-16-8/attempt-002/installed-research-01/capture-junit.xml",
+      "sha256": "b7939df5df144ce1e31ecec65e41967a5f4b71de30847ed85e564cf20f55f4a7"
+    },
+    "cold-result.json": {
+      "path": ".maturin/q121-16-8/attempt-002/installed-research-01/cold-result.json",
+      "sha256": "21037516acae765dc14fabeeaab49f1185d852c74dc446f3a4444e8dd1645f51"
+    },
+    "cross-target-summary.json": {
+      "path": ".maturin/q121-16-8/attempt-002/installed-research-01/cross-target-summary.json",
+      "sha256": "3ac29e3030f97d6ad4a973f2e867e3f8c56e2d3bb4dd8ee417778132e208fe15"
+    },
+    "entry.json": {
+      "path": ".maturin/q121-16-8/attempt-002/installed-research-01/entry.json",
+      "sha256": "fa831d6b573a7a7e7ee1ed20e2d3caba95988e002d8222c71c995c8df31570ed"
+    },
+    "financial-admission.json": {
+      "path": ".maturin/q121-16-8/attempt-002/installed-research-01/financial-admission.json",
+      "sha256": "bd1fddd5fa53ead28faf51aa37ef4c62ad1b867e44a38af3c1dc7760157e8d41"
+    },
+    "installed-sdist.json": {
+      "path": ".maturin/q121-16-8/attempt-002/installed-research-01/installed-sdist.json",
+      "sha256": "e577331f7561b273967e6152dd713f97be77d6432d7c4df3f658b31586f0bcd3"
+    },
+    "installed-wheel.json": {
+      "path": ".maturin/q121-16-8/attempt-002/installed-research-01/installed-wheel.json",
+      "sha256": "9448ae4a58e0bf10f58348de17e3e471b4b27a41189a125ae1577b654de2e118"
+    },
+    "preset-reuse-inventory.json": {
+      "path": ".maturin/q121-16-8/attempt-002/installed-research-01/preset-reuse-inventory.json",
+      "sha256": "9c7e68c3879fe1bd83ee9ef26ee69e65487732a78efb63fa97008fd014863f59"
+    },
+    "pure-result.json": {
+      "path": ".maturin/q121-16-8/attempt-002/installed-research-01/pure-result.json",
+      "sha256": "2cd04c4f3fbddfe2d94edee8af9f7e991f7fe7362d6cd252021c3dc496666abc"
+    },
+    "sdist/apf/cli/cli-proof.json": {
+      "path": ".maturin/q121-16-8/attempt-002/installed-research-01/sdist/apf/cli/cli-proof.json",
+      "sha256": "7cdffe8a13e8f197073a7679239ce085e42b1a6b5a44ab97ad55fb83d04adf36"
+    },
+    "sdist/apf/result.json": {
+      "path": ".maturin/q121-16-8/attempt-002/installed-research-01/sdist/apf/result.json",
+      "sha256": "ecf7854f340528d70b3b790aa78c21bd049e887cecaec7e757c73d8cfa9285db"
+    },
+    "sdist/identity/identity.json": {
+      "path": ".maturin/q121-16-8/attempt-002/installed-research-01/sdist/identity/identity.json",
+      "sha256": "2cef28b75ec81e3370b41ab14e2a6dc3261368ef0156596b4554a105c13a7939"
+    },
+    "sdist/mode5/result.json": {
+      "path": ".maturin/q121-16-8/attempt-002/installed-research-01/sdist/mode5/result.json",
+      "sha256": "e6804edb8596ccf257edb7da74e4cb76da1027abfa5dd6fa43c5a36faa800f44"
+    },
+    "source-gates.json": {
+      "path": ".maturin/q121-16-8/attempt-002/installed-research-01/source-gates.json",
+      "sha256": "d74f70e03ab2d9c7a8e5618de2ee8aa378b4873da88b62c1c3fb2427cb11ca44"
+    },
+    "wheel/apf/cli/cli-proof.json": {
+      "path": ".maturin/q121-16-8/attempt-002/installed-research-01/wheel/apf/cli/cli-proof.json",
+      "sha256": "22c2d21f5cb492a50b3d6c8351b10673cd37200425e930ed8249446773dd0024"
+    },
+    "wheel/apf/result.json": {
+      "path": ".maturin/q121-16-8/attempt-002/installed-research-01/wheel/apf/result.json",
+      "sha256": "eec9aa8967b6a519556de1244ac5631fc69574c5489300b469a1116d03a1244c"
+    },
+    "wheel/identity/identity.json": {
+      "path": ".maturin/q121-16-8/attempt-002/installed-research-01/wheel/identity/identity.json",
+      "sha256": "ccdc44393f82edac207ccaa3b8600f14cf186c1fa5cd07615f61d68872d5da6d"
+    },
+    "wheel/mode5/result.json": {
+      "path": ".maturin/q121-16-8/attempt-002/installed-research-01/wheel/mode5/result.json",
+      "sha256": "3451fec103f9a4612833914e2c5aa08d92d37f67ee68d607132db7ecab33948b"
+    }
+  },
+  "financial_leaf_raw_byte_parity_pairs": 22,
+  "independent_oos": false,
+  "maximum_financial_invocations": 46,
+  "maximum_proposal_slots": 24,
+  "production_changed": false,
+  "public_returns": 6,
+  "remaining": [
+    "current family/financial-WFO installed consumers",
+    "other affected final installed preset instances",
+    "310 records/96 original work packages and final manifests/privacy/migration/handoff"
+  ],
+  "report": "docs/upgrades/q121-16/INSTALLED_RESEARCH_REPORT.md",
+  "report_sha256": "8991d96b3d83b1011f956c7b3d7c0b725f88e0a60c1683c15937ec44bb0ff354",
+  "required_custody_delta": ".maturin/q121-16-8/attempt-002/installed-research-01/final-protected-delta.json",
+  "required_terminal_receipt": ".maturin/q121-16-8/attempt-002/installed-research-01/final-custody.json",
+  "schema": "quantbt.q121168.current_installed_research.v1",
+  "source_tests": {
+    "current_harness": 8,
+    "focused_shared_tests": 12
+  },
+  "status": "PASS_NAMED_INSTALLED_RESEARCH_REPORTING_CUSTODY_REQUIRED",
+  "targets": {
+    "sdist": {
+      "apf_financial_replays": 0,
+      "donor_fresh_trials": 1,
+      "economic_superiority": "NOT_QUALIFIED",
+      "figures": 48,
+      "files": 38,
+      "financial_invocations": 22,
+      "full_graph_manifests": 34,
+      "proposals": 12,
+      "public_returns": 3,
+      "selected_baseline": "16b4c855c3f65dcad904a08cb5d3ad934991f696a2a7a2ab0b54c27b09771a0d",
+      "selected_challenger": "16b4c855c3f65dcad904a08cb5d3ad934991f696a2a7a2ab0b54c27b09771a0d",
+      "visual_bytes": 2886824
+    },
+    "wheel": {
+      "apf_financial_replays": 0,
+      "donor_fresh_trials": 1,
+      "economic_superiority": "NOT_QUALIFIED",
+      "figures": 48,
+      "files": 38,
+      "financial_invocations": 22,
+      "full_graph_manifests": 34,
+      "proposals": 12,
+      "public_returns": 3,
+      "selected_baseline": "16b4c855c3f65dcad904a08cb5d3ad934991f696a2a7a2ab0b54c27b09771a0d",
+      "selected_challenger": "16b4c855c3f65dcad904a08cb5d3ad934991f696a2a7a2ab0b54c27b09771a0d",
+      "visual_bytes": 2886824
+    }
+  },
+  "whole_phase_complete": false
+}

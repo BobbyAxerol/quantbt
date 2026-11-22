@@ -5,6 +5,12 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
+Current [installed research/report result](INSTALLED_RESEARCH_REPORT.md) adds
+two final-artifact Mode4/Mode5/winner/donor/APF/CLI/plot witnesses.24proposals/
+44financial invocations;22paired complete financial leaves agree;no economic
+benefit/default/wholephase claim. Source-exact12-preset rendering evidence is
+reused,not944newexports;other affected installed roles and final coverage remain.
+
 Current [installed execution/export result](INSTALLED_EXECUTION_REPORT.md)
 closes the named two-target intrabar/chronological export/closed-outcome-display
 witnesses:8actual calls/24fills,30puretests,complete saved-packet cold checks,

@@ -8,6 +8,17 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**22 November: current installed Mode 4/5 and APF reporting.**
+[Report](INSTALLED_RESEARCH_REPORT.md): final wheel/sdist/native, two isolated
+targets,24proposals/44financial invocations/six original public returns;
+Mode4/Mode5/winner/donor/reconciliation/APF frames/folder/CLI and96figures/
+76exports PASS. Twenty focused tests and complete graph/source/RECORD checks
+PASS;22paired financial-leaf payloads byte-identical,0accountreplays or failures.
+Baseline/challenger chose the same candidate: no economic superiority claim.
+22vizfiles match prior12-preset renderer proof; affected other installed roles,
+family/financial-WFO consumers,310/96/manifests and finalhandoff remain OPEN.
+Terminal host cleanup required by index; no16.6reopening or CI/release.
+
 **22 November: current installed execution/export tranche.**
 [Report](INSTALLED_EXECUTION_REPORT.md): two outside-checkout exact current
 core/native targets,8once-only calls/24fills/136actual result-field captures,

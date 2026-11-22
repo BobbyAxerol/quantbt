@@ -57242,6 +57242,30 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Current installed research/report result /2026-11-22UTC:**
+[Report](../docs/upgrades/q121-16/INSTALLED_RESEARCH_REPORT.md),
+[index](../docs/upgrades/q121-16/installed_research_result.json).
+Two current outside-checkout targets:24proposals/44financial invocations,
+six original public returns, Mode4/Mode5/winner/donor/reconciliation and
+APF frames/folder/CLI PASS;20focused source tests, architecture/docs PASS.
+96figures/76complete exports retain all pages;22paired complete financial
+leaves byte-identical. Same selected baseline/challenger,not economics benefit.
+22vizfiles source-exact to12-preset proof;no944-export rerun. NoSDK/default/
+build/network/real-study rerun;terminal host custody required byindex. Remaining
+family/financial-WFO/other affected preset instances/310/96/manifests/handoff
+stayOPEN;this is not whole16.8 or release qualification.
+
+**Current installed research/report admission /2026-11-22UTC:**
+[Finite protocol](../docs/upgrades/q121-16/INSTALLED_RESEARCH_ADMISSION.md):
+same final wheel/sdist/native, two fresh outside-checkout targets; original
+public synthetic Mode4/Mode5/winner/donor example (24proposal slots/46financial
+invocations maximum total), APF frames/folder/CLI and canonical exports. Source,
+negative/architecture and zero-account gates precede finance; shared visual
+budgets and complete save-first outputs retained. This is installed integration
+qualification, not a new economics/ML/sampler study; no completed real study,
+P-TA/P-CARRY/P-EXEC or eight execution/export controls rerun. Other applicable
+consumers/coverage/handoff remain open, not waived by this tranche.
+
 **Current installed execution result /2026-11-22UTC:**
 [Report](../docs/upgrades/q121-16/INSTALLED_EXECUTION_REPORT.md),
 [index](../docs/upgrades/q121-16/installed_execution_result.json).
