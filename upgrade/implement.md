@@ -52148,6 +52148,30 @@ proof that every current fill is wrong.
 | EXM-05 | Integrate clearly named closed-trade/action win rate, count, net PnL, PF and expectancy into official metrics/show_metrics through shared reducers. Register additive/versioned default-display migration before patch; legacy state/period metrics remain explicitly labeled compatibility fields and do not change optimizer objectives. | Completed-observation counterexamples, default/opt-in/JSON/text/scope/retention tests; bar hit rate cannot substitute for closed outcomes; no hidden account replay or optional-ledger materialization on score hot paths. |
 | EXM-06 | Reconcile every fix with current16.7work/performance and final16.8source/artifact/docs/privacy coverage. | Rerun only invalidated proof; affected native build requires fresh source/artifact admission. Present overall scope, remaining debt, accepted limits and economics to the owner before requesting CI/release. |
 
+**22November2026 financial-outcome source admission:**
+[Admission](../docs/upgrades/q121-16/FINANCIAL_OUTCOME_SOURCE_ADMISSION.md),
+baseline4519ba0. Shared immutable/bounded account-audit page consumer and exact
+native-count episode/cost projection before source binding/officialreport;
+no PnLfrombars,shadowaccount,requestedqty or implied asyncclosure. Flat-opening
+common-currency linear first increment; correction/funding/mixed/action
+authority remains explicit mandatory follow-up, not fullEXMclosure. Saved12
+publicpackets availableforcoldreuse,0native/account/optimizer/build/network.
+Source600s/RSS512MiB/scratch64MiB/retained96+16MiB,22Nov11:00UTCstop,
+reserve5GiBpluswholeforecast. Closedwriters/seal/pure/negative/format/
+architecture/hosttwohashcleanup beforecommit; actualintegration/16.7/16.8OPEN.
+
+**22November2026 financial-outcome source result:**
+[Report](../docs/upgrades/q121-16/FINANCIAL_OUTCOME_SOURCE_REPORT.md):407current
+source/cold andarchitecturePASS,threepresealreviewfindingsfixed; exactsaved12
+publicpacketscold-read,9completerawcaptures/3native-countprojections,0newfinance/
+nativeimport/JIT/build/optimizer. A02net19.92closed,A03net11.95stillopen2lots,
+A04net24.94twoclosedepisodes/3fills. Reversalfeesrational/countconserved;
+omitted/partial/correction/funding/carry-in/mixed/incomplete stayexplicit,
+notemptyledgerPASS. TwocoldconsumerFAILs,402/406historicaltestsandallcosts kept;
+noaccountreplay. Host/twohash/exactscratchcustodyrequiredbyresultindex.
+Actualrequest-sourcebinding,officialfinancialreport,asyncauthorityandremaining
+16.7/16.8stillOPEN,noCI/release.
+
 **22November2026 public-audit actual-controls result:**
 [Report](../docs/upgrades/q121-16/FINANCIAL_AUDIT_PUBLIC_CONTROLS_REPORT.md):
 12original financial invocations/12qualifiedcontrols,10publicreturns/twoexpected
