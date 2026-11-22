@@ -113,6 +113,14 @@ class LedgerObservations:
             (row.opened_at_ns is not None and row.opened_at_ns > self.valuation_time_ns) or
             (row.closed_at_ns is not None and row.closed_at_ns > self.valuation_time_ns) for row in self.records):
             raise ValueError("recorded outcome beyond declared valuation observation")
+        if any(type(roster) is not ActionRoster for roster in self.rosters):
+            from .action_lifecycle import ActionRosterV2
+            records = {row.trade_id: row for row in self.records}
+            for roster in self.rosters:
+                if type(roster) is ActionRosterV2:
+                    roster.validate_observation(records, self.coverage, self.valuation_time_ns)
+                elif isinstance(roster, ActionRosterV2):
+                    raise ValueError("unsupported versioned action roster subclass")
         object.__setattr__(self, "identity", identity(dict(records=[asdict(r) for r in self.records],
                            rosters=[asdict(r) for r in self.rosters], matching=self.matching,
                            coverage=asdict(self.coverage), valuation_time_ns=self.valuation_time_ns)))

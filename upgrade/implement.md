@@ -52148,6 +52148,29 @@ proof that every current fill is wrong.
 | EXM-05 | Integrate clearly named closed-trade/action win rate, count, net PnL, PF and expectancy into official metrics/show_metrics through shared reducers. Register additive/versioned default-display migration before patch; legacy state/period metrics remain explicitly labeled compatibility fields and do not change optimizer objectives. | Completed-observation counterexamples, default/opt-in/JSON/text/scope/retention tests; bar hit rate cannot substitute for closed outcomes; no hidden account replay or optional-ledger materialization on score hot paths. |
 | EXM-06 | Reconcile every fix with current16.7work/performance and final16.8source/artifact/docs/privacy coverage. | Rerun only invalidated proof; affected native build requires fresh source/artifact admission. Present overall scope, remaining debt, accepted limits and economics to the owner before requesting CI/release. |
 
+**22November2026 async completion source continuation:**
+[current report](../docs/upgrades/q121-16/ASYNC_ACTION_COMPLETION_SOURCE_REPORT.md):
+265named source/cold/official-report nodes,21custody tests and architecturePASS, including101
+existing synchronous campaign nodes; no duplicate historical count. Complete
+V2membership and terminal authority now distinguish flat-but-pending actions,
+unsealed population and missing whole-action valuation. Legacy identity and
+float-addition order preserved; prospective source successor/initial receipts
+retained; one pre-cleanup progress-instrumentation FAIL recovered cold, all60
+original progress records retained and affected21custody tests currentPASS.
+0native/account/build/optimizer/JIT; current core/installed and actual
+generic/financial producer obligations remain OPEN. Final host custody/cleanup
+required by index, not wholeEXM/16.7/16.8PASS.
+[admission](../docs/upgrades/q121-16/ASYNC_ACTION_COMPLETION_SOURCE_ADMISSION.md),
+baseline9564691. Add explicit versioned reporting authority for asynchronous
+action membership/completion; preserve the synchronous ActionRoster identity.
+All currently known legs closed is not sufficient when order/debt/settlement
+obligations remain. Exact result/cutoff/availability, closure ordering, once-only
+cost allocation and N/A for unsealed membership precede population statistics.
+Source/cold literal/negative/legacy tests and architecture only, no account,
+native/build/optimizer/JIT. Fresh bounded resources, genuine preimages and final
+host two-pass custody/cleanup in admission. Actual generic/financial producers,
+R04/R05/final16.8 remain required; this is not route or whole-phase PASS.
+
 **EXM-04/05 executed-facts/report continuation /2026-11-19UTC:** baseline793f2da,
 [admission](../docs/upgrades/q121-16/EXECUTED_OUTCOMES_REPORTING_ADMISSION.md).
 Connect existing native FillReplayV2 audit owner facts to a shared immutable

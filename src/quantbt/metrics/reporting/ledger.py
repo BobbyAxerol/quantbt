@@ -133,34 +133,13 @@ def reduce_ledger(observations, contract, *, backend="python", retain_population
         reason = "recorded currency conversion required; mixed currencies cannot be summed"
     if contract.ledger_scope != "closed_in_scope_lifetime":
         reason = "in-scope attribution requires recorded scope-entry marks and allocated boundary costs"
-    population, selected_rows, adjustments = [], [], 0.
+    population, selected_rows, adjustments, open_action_ids = [], [], 0., set()
     closed_rows = [row for row in observations.records if row.closed_at_ns is not None]
     if contract.unit == "closed_action" and not reason:
-        records = {row.trade_id: row for row in observations.records}
-        rosters = {roster.action_id: roster for roster in observations.rosters}
-        if observations.records and (not rosters or any(row.action_id not in rosters for row in observations.records)):
-            reason = "complete authoritative action roster missing"
-        else:
-            represented = set()
-            for roster in observations.rosters:
-                members = [records.get(name) for name in roster.outcome_ids]
-                if any(row is None or row.action_id != roster.action_id for row in members):
-                    reason = "action roster contains missing or inconsistent obligations"
-                    break
-                represented.update(roster.outcome_ids)
-                if all(row.closed_at_ns is not None for row in members):
-                    final = max(members, key=lambda row: (row.closed_at_ns, row.close_sequence))
-                    if contract.baseline_time_ns <= final.closed_at_ns <= contract.scope_end_ns:
-                        try:
-                            value = sum(recorded_net(row, contract.slippage_basis) for row in members) + roster.shared_net_adjustment
-                        except LookupError as error:
-                            reason = str(error)
-                            break
-                        population.append((final.closed_at_ns, final.close_sequence, value, members))
-                        selected_rows.extend(members)
-                        adjustments += roster.shared_net_adjustment
-            if represented != set(records) and not reason:
-                reason = "authoritative roster does not cover the entire declared outcome population"
+        from .action_population import collect_actions
+        actions = collect_actions(observations, contract, recorded_net)
+        population, selected_rows, adjustments = actions.population, actions.selected_rows, actions.shared_adjustment
+        open_action_ids, reason = actions.open_action_ids, actions.reason
     elif not reason:
         for row in closed_rows:
             if contract.baseline_time_ns <= row.closed_at_ns <= contract.scope_end_ns:
@@ -177,6 +156,19 @@ def reduce_ledger(observations, contract, *, backend="python", retain_population
                     raw_records=len(observations.records), population_complete=reason is None,
                     ledger_valuation_time_ns=observations.valuation_time_ns,
                     close_order="timestamp_ns then recorded unique close sequence")
+    explicit = []
+    if contract.unit == "closed_action" and observations.rosters:
+        from .action_lifecycle import ActionRosterV2
+        explicit = [roster for roster in observations.rosters if type(roster) is ActionRosterV2]
+    if explicit:
+        metadata["action_completion_authority"] = dict(schema="quantbt.action-completion.v1",
+            explicit_rosters=len(explicit), legacy_synchronous_rosters=len(observations.rosters)-len(explicit),
+            complete_membership_rosters=sum(roster.completion.membership_complete for roster in explicit),
+            open_actions=len(open_action_ids) if reason is None else None, pending_obligations=sum(
+                len(roster.completion.pending_obligation_ids) for roster in explicit),
+            observation_cutoff_ns=observations.valuation_time_ns)
+        if retain_population:
+            metadata["action_completion_witnesses"] = [roster.to_metadata() for roster in explicit]
     if reason:
         for name in CORE_KEYS + EXTRA_KEYS:
             builder.add(prefix + name, status="unavailable", reason=reason)
@@ -220,7 +212,7 @@ def reduce_ledger(observations, contract, *, backend="python", retain_population
                         reason=None if available else "recorded cost allocation missing")
         open_rows = [row for row in observations.records if row.closed_at_ns is None]
         open_observed = observations.valuation_time_ns == contract.scope_end_ns
-        open_count = len(open_rows) if contract.unit == "closed_trade" else len({row.action_id for row in open_rows})
+        open_count = len(open_rows) if contract.unit == "closed_trade" else len(open_action_ids)
         builder.add(prefix + "open_at_observation_end_count", open_count if open_observed else None,
                     unit="count", count=len(observations.records), status=None if open_observed else "unavailable",
                     reason=None if open_observed else "matched observation-end roster witness missing")
@@ -230,15 +222,17 @@ def reduce_ledger(observations, contract, *, backend="python", retain_population
             realized_rows = open_rows
             if contract.unit == "closed_action":
                 # An unfinished action retains realized PnL from its closed legs.
-                open_ids = {row.action_id for row in open_rows}
-                realized_rows = [row for row in observations.records if row.action_id in open_ids]
+                realized_rows = [row for row in observations.records if row.action_id in open_action_ids]
                 open_adjustment = sum(roster.shared_net_adjustment for roster in observations.rosters
-                                      if roster.action_id in open_ids)
+                                      if roster.action_id in open_action_ids)
             try:
                 open_realized = sum(recorded_net(row, contract.slippage_basis) for row in realized_rows) + open_adjustment
             except LookupError:
                 pass
-            if all(row.open_unrealized_pnl is not None for row in open_rows):
+            if contract.unit == "closed_action" and explicit:
+                from .action_population import open_action_unrealized
+                open_unrealized = open_action_unrealized(observations, open_action_ids)
+            elif all(row.open_unrealized_pnl is not None for row in open_rows):
                 open_unrealized = sum(row.open_unrealized_pnl for row in open_rows)
         for name, value in (("open_realized_net_pnl", open_realized), ("open_unrealized_pnl", open_unrealized)):
             builder.add(prefix + name, value, unit=contract.currency, count=open_count,

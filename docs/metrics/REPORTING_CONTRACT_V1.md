@@ -145,6 +145,46 @@ Timestamp/symbol equality alone is not an action ID. Existing bounded roll/
 pre-expiry flatten retains recorded IDs; do not invent hold-through-expiry or
 chain unrelated roll packages into one campaign.
 
+### Explicit Asynchronous Completion
+
+Legacy `ActionRoster` means a complete synchronous roster: all member outcomes
+closing is its closure rule. Do not use it for a partial asynchronous snapshot.
+For orders, settlements, debt or claims that can outlive the known position
+outcomes, use `ActionRosterV2` with immutable `ActionCompletionV1` from
+`quantbt.metrics.reporting.action_lifecycle`.
+
+The completion witness binds action/source/request/result identities, the exact
+ledger observation cutoff, availability, membership completeness and explicit
+pending obligation IDs. `status="open"` remains open even when every known leg
+is closed or inventory is flat. Its realized member PnL and recorded shared
+adjustment appear only in `open_realized_net_pnl`, not closed wins. Unsealed
+membership makes the entire action population unavailable, not an empty complete
+population. The leg/trade report remains a distinct population.
+
+`status="closed"` requires a complete roster, no pending obligations and a
+terminal economic timestamp/sequence with a completion witness already available
+at the observation cutoff. All member outcomes must be closed by that boundary.
+Action scope, holding duration and streak ordering use this terminal boundary,
+which can be later than the last leg close because settlement is still pending.
+The full witness is retained in provenance only with `retain_population=True`;
+the normal report includes its schema, counts and observation cutoff. Input
+identity always includes the entire immutable witness.
+
+Example: two closed legs net +117/-80 and shared cost -5 have +32 realized PnL.
+While a debt repayment is pending, closed-action count is 0 and open-action count
+is 1. Without a separate whole-action valuation, unrealized PnL remains N/A;
+flat legs do not prove a zero debt/claim mark. A finite `open_unrealized_pnl`
+with `valuation_witness` supplies the whole-action amount, not an extra amount
+to add to per-leg unrealized values. After an authoritative repayment/completion witness, the same recorded
+allocation contributes one closed action with +32; do not deduct those costs
+again. Future costs cannot be predicted or silently inserted by this reducer.
+
+Typed caller-supplied provenance is not a signature, automatic native action
+production or proof of complete economics. A native/package adapter must first
+join authoritative membership, realized/cost facts and terminal obligations.
+Current native-currency snapshots/package execution status alone do not supply
+that authority. Missing automatic route support continues to report N/A.
+
 For complete closed outcomes `x_i` in one currency, G=sum positive x,
 L=absolute sum negative x, N=closed_count:
 

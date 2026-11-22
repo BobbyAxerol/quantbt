@@ -34,6 +34,15 @@ dependency boundary; historical constructor counts remain unqualified.
 
 ## Order Of Work
 
+[Async action source](ASYNC_ACTION_COMPLETION_SOURCE_REPORT.md): versioned
+completion and whole-action valuation authority now have265current source/cold/
+official-report nodes,21custody tests and architecture PASS; explicit terminal and settlement
+scope, partial membership N/A, signed costs and original legacy sum order checked.
+Generic/financial automatic membership/realized/cost joins are not closed by
+this shared contract. A pre-cleanup telemetry FAIL/cold recovery is retained;
+no native/account/build/optimizer runs; final host custody
+indexed. Continue lifecycle/R04/R05/16.7/16.8without replaying old studies.
+
 [Close-All public](CLOSE_ALL_PUBLIC_REPORT.md):15qualified controls from16native
 attempts;103current pure/cold/report nodes, accounting, exact prefix/retention /
 ordinary-reference/fullcoldPASS. Official report now uses detached native state;

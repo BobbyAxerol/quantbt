@@ -8,6 +8,16 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+[Async completion source continuation](ASYNC_ACTION_COMPLETION_SOURCE_REPORT.md):
+265current source/cold/report nodes,21custody tests and architecture PASS. Explicit
+ActionRosterV2/ActionCompletionV1 keep flat known legs with pending obligations
+outside closed wins; missing whole-action valuation stays N/A. Legacy identity,
+synchronous campaign controls and recorded float-sum order retained. Initial
+264/source and20custody receipts kept, not summed; one pre-cleanup telemetry
+FAIL/cold recovery retained, final custody referenced by index. No new
+account/native/build/optimizer; actual generic/financial source
+integration, R04/R05 and16.7/16.8remain OPEN.
+
 [Close-All public controls](CLOSE_ALL_PUBLIC_REPORT.md):15named controls /
 16attempted native invocations,103current source/cold/report nodes and full cold
 accounting/prefix/retention/ordinary-reference PASS on exact4c5153b6. Native
