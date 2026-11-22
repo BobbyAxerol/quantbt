@@ -146,6 +146,10 @@ class FinancialOutcomeSourceV1:
             execution = self.pages.rows("carry.execution")
             if len(execution) == 1 and execution[0]["configured"]:
                 return "order_linear_position_episode_v1"
+        if any(
+            row["kind"] == "Correction" for row in self.pages.rows("account.operations")
+        ):
+            return "corrected_static_linear_position_episode_v1"
         return "static_linear_position_episode_v1"
 
     def _payload(self):

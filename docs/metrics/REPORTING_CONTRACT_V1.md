@@ -181,6 +181,18 @@ per-correction-event targets or general fill-restatement effects. See the
 for qualification boundaries; no actual native/installed claim follows from
 source doubles alone. Legacy contracts and non-funding identities are retained.
 
+Same-quantity static PositionFill corrections have a separate versioned
+attribution lens, `quantbt.financial.same_quantity_corrections.v1`. It consumes
+the original committed position/cash/fee journals, retains their knowledge time,
+and allocates each native correction delta to the original episode. It never
+recomputes PnL from price, creates another fill or silently changes the original
+snapshot. Net and effective fees reconcile to current native cash; the original
+closing clock remains the physical exit, not the later correction publication.
+Reports retain explicit `known_as_of` and correction lineage. Quantity-changing
+or void corrections and corrected reversal fills require broader native
+split-effect/boundary authority; missing evidence remains unavailable. This
+does not change the V1 estimator, optimizer objective or action-completion gate.
+
 The additional `native_intrabar_v1` producer uses the same episode accumulator
 over a versioned native audit journal. The native owner supplies actual realized
 fill deltas, signed funding and explicit zero-equity account adjustments. Net

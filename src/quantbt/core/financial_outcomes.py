@@ -41,6 +41,7 @@ def _amount(count, quantum):
 
 def produce_financial_outcomes(result, source):
     funded = False
+    correction = None
     if type(source) is not FinancialOutcomeSourceV1:
         from .financial_funded_outcome_source import (
             FinancialFundedOutcomeSourceV1,
@@ -71,6 +72,12 @@ def produce_financial_outcomes(result, source):
         from .financial_order_outcome_projection import project_order_financial_pages
 
         recorded = project_order_financial_pages(
+            source.pages, reporting_currency=source.currency_id
+        )
+    elif not funded and source.profile == "corrected_static_linear_position_episode_v1":
+        from .financial_correction_attribution import project_corrected_financial_pages
+
+        recorded, correction = project_corrected_financial_pages(
             source.pages, reporting_currency=source.currency_id
         )
     elif not funded:
@@ -112,6 +119,8 @@ def produce_financial_outcomes(result, source):
     )
     if funded:
         coverage_profile = "funded-" + coverage_profile
+    elif correction is not None:
+        coverage_profile = "corrected-" + coverage_profile
     coverage = ReportingCoverageV1(
         result_identity=source.result_identity,
         producer=source.producer,
@@ -160,6 +169,8 @@ def produce_financial_outcomes(result, source):
         if funded
         else ()
     )
+    if correction is not None:
+        reconciliation += (("native_correction_attribution", correction),)
     return ProducedOutcomesV1(
         ledger,
         contract,

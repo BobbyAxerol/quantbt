@@ -1,0 +1,66 @@
+{
+  "account_replays": 0,
+  "actual_live_owner_qualified": false,
+  "baseline": "ed30a23",
+  "ci_release": false,
+  "cold_result": ".maturin/q121-16-7/attempt-001/financial-correction-source-01/cold.json",
+  "current_receipts": {
+    "architecture": {
+      "receipt": ".maturin/q121-16-7/attempt-001/financial-correction-source-01/commands/architecture/receipt.json",
+      "sha256": "73283de8f527249faac54fc2e2fd85fa5493eadb51a31f2c338397daa4898a42"
+    },
+    "cold": {
+      "receipt": ".maturin/q121-16-7/attempt-001/financial-correction-source-01/commands/cold/receipt.json",
+      "sha256": "08954efaeb1658938da3a39e62ae3520ead96a221f13b628b3434aa2ec475c03"
+    },
+    "pure-funding": {
+      "receipt": ".maturin/q121-16-7/attempt-001/financial-correction-source-01/commands/pure-funding/receipt.json",
+      "sha256": "a0d457f15ac3623f660f31a891159f29297db04f564ed5fdb8ebd382c86943dc"
+    },
+    "pure-new-s1": {
+      "receipt": ".maturin/q121-16-7/attempt-001/financial-correction-source-01/commands/pure-new-s1/receipt.json",
+      "sha256": "332b749890f82a5fa41aac2ce29f45b3b7b4fb33e40e084b3381efc1f09c5b47"
+    },
+    "pure-orders": {
+      "receipt": ".maturin/q121-16-7/attempt-001/financial-correction-source-01/commands/pure-orders/receipt.json",
+      "sha256": "709671ac9f4f686b0ab0618e094faa69c94d87db024aed93ec87d630bd590102"
+    },
+    "pure-static": {
+      "receipt": ".maturin/q121-16-7/attempt-001/financial-correction-source-01/commands/pure-static/receipt.json",
+      "sha256": "59de593947f8645c70071ec198b4477d88ef645a54c52a0d4d3b53240a84ae3f"
+    }
+  },
+  "installed_core_qualified": false,
+  "lane": ".maturin/q121-16-7/attempt-001/financial-correction-source-01",
+  "native_builds": 0,
+  "new_financial_invocations": 0,
+  "optimizer_proposals": 0,
+  "preservation": "GENUINE_PREIMAGES_AND_TWO_HOST_HASH_PASSES_REQUIRED",
+  "protected_delta": ".maturin/q121-16-7/attempt-001/financial-correction-source-01/publication-s1/final-protected-delta.json",
+  "publisher_nodes_reused": 11,
+  "remaining": [
+    "quantity-changing/void corrections",
+    "corrected reversal split effects",
+    "carry-in and obligation authority",
+    "economic action completion",
+    "actual public-owner correction qualification",
+    "R04/R05 and remaining16.7",
+    "final16.8"
+  ],
+  "retained_custody_failure": ".maturin/q121-16-7/attempt-001/financial-correction-source-01/publication/custody-attempt-01.json",
+  "retained_failure_actions": [
+    "pure-new"
+  ],
+  "schema": "quantbt.q121167.financial_correction_source_result.v1",
+  "source_counts": {
+    "pure-funding": 364,
+    "pure-new-s1": 52,
+    "pure-orders": 202,
+    "pure-static": 805
+  },
+  "source_nodes": 1423,
+  "status": "PASS_SOURCE_COLD_REQUIRES_FINAL_HOST_CUSTODY",
+  "successor_publisher_nodes_expected": 4,
+  "terminal_receipt": ".maturin/q121-16-7/attempt-001/financial-correction-source-01/publication-s1/final-custody.json",
+  "whole_phase_complete": false
+}

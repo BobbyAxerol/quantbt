@@ -319,8 +319,8 @@ def _cash(pages, operations, fills, opening, terminal, projection):
         )
 
 
-def project_recorded_financial_pages(pages, *, reporting_currency):
-    """Join all actual facts; no original request, price arithmetic or account replay."""
+def _recorded_context(pages, *, reporting_currency):
+    """Validate common scope/units without choosing a journal attribution lens."""
     if type(pages) is not FinancialAuditPagesV1:
         raise OutcomeInvalid("exact FinancialAuditPagesV1 required")
     pages.validate()
@@ -380,8 +380,35 @@ def project_recorded_financial_pages(pages, *, reporting_currency):
     )
     opening = _balance(pages.rows("account.opening_balances"), account, currency)
     terminal = _balance(pages.rows("account.terminal_balances"), account, currency)
+    return (
+        metadata,
+        account,
+        currency,
+        units,
+        instruments,
+        opening_positions,
+        terminal_positions,
+        opening,
+        terminal,
+    )
+
+
+def project_recorded_financial_pages(pages, *, reporting_currency):
+    """Join all actual facts; no original request, price arithmetic or account replay."""
+    (
+        metadata,
+        account,
+        currency,
+        units,
+        instruments,
+        opening_positions,
+        terminal_positions,
+        opening,
+        terminal,
+    ) = _recorded_context(pages, reporting_currency=reporting_currency)
     operations, fills = _fills(pages, metadata, account, currency, instruments)
-    if len(operations) > accounts[0]["maximum_operations"]:
+    currencies = pages.rows("account.plan_currencies")
+    if len(operations) > pages.rows("account.plan_accounts")[0]["maximum_operations"]:
         raise OutcomeInvalid("actual operations exceed declared account capacity")
     projection = project_financial_position_episodes(
         fills,

@@ -135,7 +135,7 @@ accepts explicit positive `maximum_pages`, `maximum_rows`, `maximum_bytes` for a
 bounded caller-controlled report query. Exceeding a limit makes the closed group
 unavailable with its reason; the original native audit remains pageable. No
 financial horizon reduction, audit truncation or replay is performed. Unsupported
-funding/correction/carry-in/product/currency/action and unqualified order /
+broader funding/correction/carry-in/product/currency/action and unqualified order /
 algorithm/reservation tuples remain explicit.
 A bare audit profile or a newly paired request/old result is not a complete
 source. Source tests and archived-count checks are not current public/installed
@@ -163,6 +163,21 @@ This extension is undergoing separate
 [bound-source qualification](../upgrades/q121-16/FINANCIAL_FUNDED_SOURCE_INTEGRATION_ADMISSION.md);
 source/getter-double proofs do not certify a current public or installed funded
 run. Legacy V1/score and the qualified non-funding profiles keep their contracts.
+
+The unpublished `corrected_static_linear_position_episode_v1` source profile
+adds same-quantity PositionFill revisions on the flat-opening/common-currency
+static Linear route. It joins the original target and replacement revision,
+attributes native realized-count deltas and fee differences exactly once, and
+preserves the original physical episode IDs/times and raw as-observed pages.
+`native_correction_attribution` in report reconciliation identifies the known
+revision and each allocated delta; corrections do not add fills or trades.
+This is current-known explanatory attribution, not a rewritten causal run.
+Quantity-changing/void revisions, corrected reversal fills, obligation-bearing
+profiles and unrepresentable derived count offsets remain unavailable, never
+fabricated zero costs or invalid-account claims. See the
+[source/cold contract](../upgrades/q121-16/FINANCIAL_CORRECTION_SOURCE_ADMISSION.md).
+Synthetic shared-report and saved-packet proofs are distinct from current live
+owner and installed-artifact qualification.
 
 ## Account Report
 

@@ -732,7 +732,7 @@ def test_noncomplete_financial_status_is_unavailable_before_page_reads(status):
         "foreign_fee",
     ],
 )
-def test_unimplemented_authority_is_unavailable_not_zero(profile):
+def test_unsupported_or_contradictory_authority_never_becomes_zero(profile):
     def change(rows):
         if profile == "carry_in":
             rows["account.opening_positions"][0].update(lots=1, average_entry=100.0)
@@ -772,7 +772,7 @@ def test_unimplemented_authority_is_unavailable_not_zero(profile):
             result, instrument_units=((0, 0, "1", "1", profile, "positive"),)
         )
     group = bridge.financial_completed_outcome_metrics(result)
-    assert_group(group, "unavailable")
+    assert_group(group, "invalid" if profile == "correction" else "unavailable")
     assert group["metrics"] == []
     case.delegate.assert_called_once_with(case.request)
 

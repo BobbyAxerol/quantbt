@@ -52148,7 +52148,28 @@ proof that every current fill is wrong.
 | EXM-05 | Integrate clearly named closed-trade/action win rate, count, net PnL, PF and expectancy into official metrics/show_metrics through shared reducers. Register additive/versioned default-display migration before patch; legacy state/period metrics remain explicitly labeled compatibility fields and do not change optimizer objectives. | Completed-observation counterexamples, default/opt-in/JSON/text/scope/retention tests; bar hit rate cannot substitute for closed outcomes; no hidden account replay or optional-ledger materialization on score hot paths. |
 | EXM-06 | Reconcile every fix with current16.7work/performance and final16.8source/artifact/docs/privacy coverage. | Rerun only invalidated proof; affected native build requires fresh source/artifact admission. Present overall scope, remaining debt, accepted limits and economics to the owner before requesting CI/release. |
 
-**22November2026 financial-outcome source admission:**
+**22November2026 correction attribution source result:**
+[Report](../docs/upgrades/q121-16/FINANCIAL_CORRECTION_SOURCE_REPORT.md):1423current
+source/regression/architecture andsavedA05coldPASS,0newaccount/native/build/
+optimizer. Gross16/fee0.12/net15.88,twooriginalfills/oneepisode; target/revision
+lineage andrawknowledge clockskept. 52new+805static+364funding+202order/shared;
+original45PASS/1fixtureFAIL andcostretained,45affected repeatsnotnewnodes.
+Samequantitynonreversaltargetscope only;quantity/void/split-effect/action
+authority andactualpublic/installed/R04/R05/16.7/16.8OPEN. Twohashhostcustody
+requiredbyindex,nativearithmetic/defaultsunchanged,noCIrelease.
+
+**22November2026 correction attribution source admission:**
+[Contract](../docs/upgrades/q121-16/FINANCIAL_CORRECTION_SOURCE_ADMISSION.md),
+baselineed30a23,existingEXM-04/05/06. ReuseA05raw; linked same-quantity revisions,
+native realized/fee deltas and original episode identity,0account/native/build/
+optimizer. Explicit derived count-offset normalization,neverpricePnL or fake
+nativejournal. Quantity-changing/void/correctedreversal/obligationauthority stays
+requiredfollow-up,notwaived. Source600s/allwork1800s/wall60min,RSS512MiB,
+scratch64MiB/retained48+16MiB,5GiBreserve+forecast. Seal/pure/negative/affected
+regression,coldA05,architecture andhosttwohashcleanup beforecommit; wider
+correction/action/R04/R05/16.7/16.8OPEN,noCIrelease.
+
+**22November2026 financial-outcome source admission (original):**
 [Admission](../docs/upgrades/q121-16/FINANCIAL_OUTCOME_SOURCE_ADMISSION.md),
 baseline4519ba0. Shared immutable/bounded account-audit page consumer and exact
 native-count episode/cost projection before source binding/officialreport;
