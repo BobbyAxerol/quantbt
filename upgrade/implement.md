@@ -52310,6 +52310,21 @@ Requiredpublishernegative/hosttwohash/twoPID/exactscratchcleanupreceiptsinindex;
 zeronative/account/JIT/build/optimizer. Source/coldqualificationonly,current
 publicfunded/installed/widercorrection/action/R04/R05/16.7/16.8OPEN,noCIrelease.
 
+**22November2026 current funded public-control admission:**
+[Admission](../docs/upgrades/q121-16/FINANCIAL_FUNDED_PUBLIC_CONTROLS_ADMISSION.md),
+baselinef44d411,existingEXM-04/05/06. Eightnewtinyactualpublicfundedcontrols:
+longdebit/shortcredit/partial/delayedpayment/equal-timefunding/orderfunding/
+finalpaymentrevision/unpaidentitlement;literalcountsandepisode-netexpectations
+registeredbeforeoutcomes. Nostudy/optimizerornofundingaccountrerun. Builders/
+independentoracle/losslesswriter/negativeandarchitecturegatesbeforefreshstage
+exact842aa2c9wheel/04b4bc04ELF/RECORD/origin/capability/zeroaccounthandshake.
+Thenmax8once-onlyfinancialcalls,rawbeforeassert/coldrecovery,noautoretry.
+Fresh120minfromimplementation/1800commandseconds,source600/native600/
+publisher180/custody360,source512MiB/runtime2GiB,oneworker/thread,scratch256MiB/
+retained96+16MiB,5GiBreservepluswholeforecast;existingoutputcapsunchanged.
+Source/currentruntimeNOT_RUNatadmission,genuineplanpreimage/allFAIL/costs/
+hosttwohashcleanuprequired;widerauthorities/16.7/16.8OPEN,noCIrelease.
+
 **22November2026 financial-funding attribution source result:**
 [Report](../docs/upgrades/q121-16/FINANCIAL_FUNDING_ATTRIBUTION_SOURCE_REPORT.md):
 832currentpurePASS(164newfunding+668regression),architecture/coldPASS;zero
