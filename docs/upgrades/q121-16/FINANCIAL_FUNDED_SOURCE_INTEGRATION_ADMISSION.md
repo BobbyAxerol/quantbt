@@ -108,3 +108,15 @@ failure-inclusive work ledger, two full inherited hash passes, two host
 PID/FD/maps checks, exact ignored inactive scratch cleanup and local commit.
 Funded public/runtime, wider correction/action/R04/R05/16.7and16.8remain OPEN
 until their own evidence is complete; no CI/push/release or default promotion.
+
+## Opening-Baseline Review Amendment
+
+Source review found a real foundation gap: a complete flat opening may retain
+explicit zero-lot rows and an already-realized baseline. Rebuilding its comparison
+projection with an empty opening tuple rejects that valid native representation.
+Preserve all recorded zero-lot/realized baseline rows, validate their account /
+instrument, and compare with the same native opening state. Do not strip rows,
+erase prior realized counts or count them as current PnL. Nonzero carry-in lots
+remain unavailable. The additional existing foundation source preimage is
+retained before this narrow fix; add explicit flat-row/baseline and invalid-owner
+tests to the new normalization suite and retain the existing164regression cases.

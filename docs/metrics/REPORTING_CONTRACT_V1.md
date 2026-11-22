@@ -161,6 +161,26 @@ audit packet cannot retroactively gain a before-execution witness. Current
 actual-public/installed qualification remains separate from source tests; see
 the [source admission](../upgrades/q121-16/FINANCIAL_OUTCOME_REPORT_SOURCE_ADMISSION.md).
 
+The unpublished funded-source extension uses the same RecordedOutcome and
+ReportingContractV1, not another estimator. Native final paid funding counts
+are assigned through complete entitlement-time chronology and original fills.
+`net_pnl = realized_gross - signed_fees + signed_paid_funding`, while
+`allocated_funding_cost = -signed_paid_funding`. The original static/order
+profile never admits monetary carry merely because metadata requests it.
+A distinct typed source and funded cash-conservation projection are required.
+
+Both snapshots retain and compare the same original owner/header, complete
+pages and readonly int64 trace. Combined page/trace limits are explicit; missing
+or unpaid rights are unavailable, known contradictions invalid. Full native
+cash includes all signed paid-funding effects and discharged reservation
+transfers, while reporting still cannot infer FX NAV, unrealized/risk bases or
+action completion. Existing zero-lot opening realized baselines are excluded
+from current lifetime PnL. Final native payment revisions do not certify missing
+per-correction-event targets or general fill-restatement effects. See the
+[funded integration contract](../upgrades/q121-16/FINANCIAL_FUNDED_SOURCE_INTEGRATION_ADMISSION.md)
+for qualification boundaries; no actual native/installed claim follows from
+source doubles alone. Legacy contracts and non-funding identities are retained.
+
 The additional `native_intrabar_v1` producer uses the same episode accumulator
 over a versioned native audit journal. The native owner supplies actual realized
 fill deltas, signed funding and explicit zero-equity account adjustments. Net

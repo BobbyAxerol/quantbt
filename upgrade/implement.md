@@ -52287,12 +52287,28 @@ limitsthencommonproducer/reducer. Net=gross-fees+signedpaidfunding,cost=-credit;
 unpaid/missingrightsnotzero. Normalizestatic/ordinary-orderfundingwithnative
 per-operation/Available+Reserved/terminalcashandpositionreconciliation;never
 filterpagesoraddaccountengine. Oldnofundingidentities/defaults/hotpathsstable.
+Reviewamendmentpreserveszerolot/openingrealizedbaselinesincomparison;noerasure
+oroldPnLcountedasnew. Additionalgenuinefoundationpreimagebeforefix.
 Source/coldonly,literalactual-consumerandaffectedregressionsbeforefreshnative
 runtimeadmission;noaccount/JIT/build/optimizer/network/CIrelease.900source+
 180publisher+360custodywithin1800,sourcecommand300,RSS512MiB/scratch64MiB/
 retained96+16MiB/reserve5GiB+wholeforecast/22Nov15:00UTCstop. Genuineexisting
 preimages/allFAIL/costs/ownerhunk/hosttwohashcleanup/localcommit;publicfunded,
 widercorrection/action/R04/R05/16.7/16.8remainOPEN.
+
+**22November2026 bound-funded source integration result:**
+[Report](../docs/upgrades/q121-16/FINANCIAL_FUNDED_SOURCE_INTEGRATION_REPORT.md):
+2229currentnodes/16rootsPASS,including70newnormalizer+130newsharedconsumer;
+architectureandfiveoriginalboundreportgroupscold-equalityPASS. Typedfunded
+sourcejoinsunchangedV1binding/fullnativepages/readonlychronology,twofactpasses;
+sameproducer/ReportingV1/reducer,net=gross-fees+paidfunding,cost=-credit.
+Partialstaysopen,delayedcashbelongsentitledepisode,zerolotopeningrealized
+baselinepreservedwithoutoldprofit. Initial75PASS/JSONtupleFAILkept;newreport
+containersonlynormalizedtolists,attemptedbundleinvalidated/requalified,
+overlapsnotadded. Ninegenuineancestralpreimages/failedsource/allcostsretained.
+Requiredpublishernegative/hosttwohash/twoPID/exactscratchcleanupreceiptsinindex;
+zeronative/account/JIT/build/optimizer. Source/coldqualificationonly,current
+publicfunded/installed/widercorrection/action/R04/R05/16.7/16.8OPEN,noCIrelease.
 
 **22November2026 financial-funding attribution source result:**
 [Report](../docs/upgrades/q121-16/FINANCIAL_FUNDING_ATTRIBUTION_SOURCE_REPORT.md):

@@ -143,6 +143,27 @@ qualification; see the
 [registered source scope](../upgrades/q121-16/FINANCIAL_OUTCOME_REPORT_SOURCE_ADMISSION.md)
 and [current public-control admission](../upgrades/q121-16/FINANCIAL_OUTCOME_PUBLIC_CONTROLS_ADMISSION.md).
 
+The unpublished candidate's funded extension composes that original execution
+binding with complete native entitlement/payment pages and a readonly carry
+chronology. It follows the same report factory, typed producer registry and
+ledger reducer. Episode net is native realized gross minus recorded fees plus
+signed funding paid by the result's as-of horizon; allocated funding cost is the
+negative of that credit. Payment after close remains assigned to the episode
+entitled at the economic boundary, not the position held when cash arrives.
+Funding precedes an equal-time fill. Open residuals remain open; unpaid or
+unattributable funding does not become zero cost or a complete population.
+
+Combined page/trace row and JSON limits apply to both fact-reading passes.
+Report metadata retains identities/counts without duplicating the full trace;
+the original complete native facts remain accessible. Funding payment vintages
+are as-of values, not a claim of per-correction-event lineage, FX NAV, fill
+restatement or economic action completion. Explicit zero-lot opening rows and
+prior realized baselines are preserved without counting old PnL as new profit.
+This extension is undergoing separate
+[bound-source qualification](../upgrades/q121-16/FINANCIAL_FUNDED_SOURCE_INTEGRATION_ADMISSION.md);
+source/getter-double proofs do not certify a current public or installed funded
+run. Legacy V1/score and the qualified non-funding profiles keep their contracts.
+
 ## Account Report
 
 ```python

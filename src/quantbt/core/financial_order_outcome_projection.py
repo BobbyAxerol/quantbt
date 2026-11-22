@@ -58,13 +58,19 @@ _ALLOWED_SECTIONS = (
     }
 )
 _KINDS = {"PositionFill", "Reserve", "Release"}
+_FUNDING_SECTIONS = {
+    "carry.entitlements",
+    "carry.funding_payments",
+    "carry.estimates",
+}
 
 
-def _context(pages, metadata):
+def _context(pages, metadata, *, funding=False, execution=True):
+    if type(funding) is not bool or type(execution) is not bool:
+        raise OutcomeInvalid("exact funding/execution context flags required")
+    allowed = _ALLOWED_SECTIONS | _FUNDING_SECTIONS if funding else _ALLOWED_SECTIONS
     if any(
-        count
-        for name, count in metadata["sections"].items()
-        if name not in _ALLOWED_SECTIONS
+        count for name, count in metadata["sections"].items() if name not in allowed
     ):
         raise OutcomeUnavailable(
             "monetary carry/products/flows/packages are unsupported"
@@ -133,17 +139,30 @@ def _context(pages, metadata):
             raise OutcomeInvalid("native frontiers do not cover committed availability")
     expected_rows = sum(
         metadata["sections"][name]
-        for name in (_DIAGNOSTICS | {"carry.execution_links"})
+        for name in (
+            _DIAGNOSTICS
+            | {"carry.execution_links"}
+            | (_FUNDING_SECTIONS if funding else set())
+        )
     )
     if frontier["retained_source_rows"] != expected_rows:
         raise OutcomeInvalid("native order dependency row count mismatch")
-    execution = pages.rows("carry.execution")[0]
-    if not execution["configured"]:
-        raise OutcomeUnavailable("configured native order execution authority required")
-    if execution["owner"] != metadata["account_owner"]:
-        raise OutcomeInvalid("native order/account owner mismatch")
-    # The execution owner's generation is independent of the account batch counter.
-    _unsigned(execution["generation"], "order execution generation", 64)
+    execution_header = pages.rows("carry.execution")[0]
+    if execution:
+        if not execution_header["configured"]:
+            raise OutcomeUnavailable(
+                "configured native order execution authority required"
+            )
+        if execution_header["owner"] != metadata["account_owner"]:
+            raise OutcomeInvalid("native order/account owner mismatch")
+        # Execution generation is independent of the account batch counter.
+        _unsigned(execution_header["generation"], "order execution generation", 64)
+    elif (
+        execution_header["configured"] or metadata["sections"]["carry.execution_links"]
+    ):
+        raise OutcomeUnavailable(
+            "static native carry requires unconfigured execution and no order links"
+        )
     if metadata["sections"]["account.operations"] and frontier["frontier"] is None:
         raise OutcomeUnavailable("known native order frontier required")
     products = pages.rows("carry.products")[0]
@@ -212,14 +231,21 @@ def _discharged(pages, account, currency):
             )
 
 
-def _operations(pages, metadata, account, capacity):
+def _operations(pages, metadata, account, capacity, *, funding=False):
+    if type(funding) is not bool:
+        raise OutcomeInvalid("exact funding operation flag required")
     operations = pages.rows("account.operations")
     known, sources, last = {}, set(), None
     for index, row in enumerate(operations):
-        if row["kind"] not in _KINDS or row["parent_row"] is not None:
+        if (
+            row["kind"] not in _KINDS
+            and not (funding and row["kind"] == "SettledCashflow")
+        ) or row["parent_row"] is not None:
             raise OutcomeUnavailable(
                 "only original PositionFill/Reserve/Release roots supported"
             )
+        if row["kind"] == "SettledCashflow" and row["channel"] != "Funding":
+            raise OutcomeUnavailable("other cash channels are not funding")
         if (
             row["row"] != index
             or row["root_row"] != index
@@ -261,10 +287,20 @@ def _operations(pages, metadata, account, capacity):
     return operations, known
 
 
-def _members(pages, operations, currency):
+def _members(pages, operations, currency, *, funding=False):
+    if type(funding) is not bool:
+        raise OutcomeInvalid("exact funding membership flag required")
     fees, resources, previous = {}, {}, -1
     for row in pages.rows("account.fees"):
         index = row["operation_row"]
+        if (
+            funding
+            and index < len(operations)
+            and operations[index]["kind"] == "SettledCashflow"
+        ):
+            raise OutcomeUnavailable(
+                "funding-event fees require separate cost membership"
+            )
         if index >= len(operations) or operations[index]["kind"] != "PositionFill":
             raise OutcomeInvalid("native fee is not joined to an admitted fill")
         if row["currency"] != currency:
@@ -397,8 +433,31 @@ def _links(pages, fills, known):
 
 
 def _cash(
-    pages, operations, known, fills, resources, account, currency, opening, terminal
+    pages,
+    operations,
+    known,
+    fills,
+    resources,
+    account,
+    currency,
+    opening,
+    terminal,
+    *,
+    funding=None,
 ):
+    funding_fee_rows, funding_postings = set(), {}
+    if funding is not None:
+        from .financial_funding_attribution import FinancialFundingAttributionV1
+
+        if type(funding) is not FinancialFundingAttributionV1:
+            raise OutcomeInvalid("exact financial funding attribution required")
+        funding.validate()
+        if funding.pages_identity != pages.identity or (
+            funding.account,
+            funding.currency,
+        ) != (account, currency):
+            raise OutcomeInvalid("funding cash pages/owner/currency identity mismatch")
+        funding_fee_rows = {row["operation_row"] for row in pages.rows("account.fees")}
     balances, deltas, previous = {"Available": opening, "Reserved": 0}, {}, -1
     for row in pages.rows("account.cash_postings"):
         operation = known.get(row["operation_id"])
@@ -420,10 +479,25 @@ def _cash(
         bucket = row["bucket"]
         if bucket not in balances:
             raise OutcomeUnavailable("only Available/Reserved cash journals supported")
+        is_funding = funding is not None and operation["kind"] == "SettledCashflow"
+        if is_funding:
+            identity = operation["operation_id"]
+            funding_postings[identity] = funding_postings.get(identity, 0) + 1
+            if bucket != "Available" or funding_postings[identity] > 1:
+                raise OutcomeInvalid(
+                    "funding cash root needs its unique Available posting"
+                )
+        explicit_zero_funding = (
+            is_funding
+            and operation["channel"] == "Funding"
+            and operation["count"] == 0
+            and operation["row"] not in funding_fee_rows
+        )
         if (
             operation["row"] < previous
             or row["before_count"] != balances[bucket]
             or row["before_count"] == row["after_count"]
+            and not explicit_zero_funding
         ):
             raise OutcomeInvalid("native cash bucket journal order/continuity mismatch")
         if bucket == "Reserved" and min(row["before_count"], row["after_count"]) < 0:
@@ -435,7 +509,7 @@ def _cash(
         balances[bucket] = row["after_count"]
         previous = operation["row"]
     by_fill = {fill.operation_id: fill for fill in fills}
-    reservation_deltas = {}
+    reservation_deltas, funding_total = {}, 0
     # Roll forward only source-assigned Reserved postings, never spending decisions.
     for operation in operations:
         identity, kind = operation["operation_id"], operation["kind"]
@@ -449,6 +523,18 @@ def _cash(
                 fill.after_realized_count - fill.before_realized_count - fill.fee_count
             )
         )
+        if funding is not None and kind == "SettledCashflow":
+            if operation["channel"] != "Funding":
+                raise OutcomeUnavailable("other cash channels are not funding")
+            if (operation["account"], operation["currency"]) != (account, currency):
+                raise OutcomeInvalid("native funding operation owner/currency mismatch")
+            if operation["row"] in funding_fee_rows:
+                raise OutcomeUnavailable(
+                    "funding-event fees require separate cost membership"
+                )
+            # Cash roots retain signed correction deltas, not final payment amounts.
+            expected = operation["count"]
+            funding_total += expected
         if sum(changes.values()) != expected:
             raise OutcomeInvalid(
                 "per-operation Available+Reserved realized/fee mismatch"
@@ -482,6 +568,10 @@ def _cash(
                     "reservation consumption/remainder semantics are unsupported"
                 )
             reservation_deltas[token] = remaining
+    if funding is not None and funding_total != funding.funding_count:
+        raise OutcomeInvalid(
+            "native Funding-channel cash and attribution do not reconcile"
+        )
     if balances != {"Available": terminal, "Reserved": 0} or any(
         reservation_deltas.values()
     ):

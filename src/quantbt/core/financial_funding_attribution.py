@@ -285,10 +285,16 @@ def _facts(pages, fills, projection, chronology):
     instrument_ids = {row["instrument"] for row in instruments}
     if len(instrument_ids) != len(instruments):
         raise OutcomeInvalid("duplicate funding instrument definition")
-    if any(row["lots"] for row in pages.rows("account.opening_positions")):
+    opening = pages.rows("account.opening_positions")
+    if any(row["lots"] for row in opening):
         raise OutcomeUnavailable(
             "funding episode attribution requires full flat-opening lifetime"
         )
+    if any(
+        row["account"] != account or row["instrument"] not in instrument_ids
+        for row in opening
+    ):
+        raise OutcomeInvalid("opening funding baseline has a foreign owner/instrument")
     if type(projection) is not FinancialEpisodeProjectionV1 or type(fills) is not tuple:
         raise OutcomeInvalid(
             "typed native episode projection and immutable fills required"
@@ -305,6 +311,15 @@ def _facts(pages, fills, projection, chronology):
         currency=currency,
         opening_ns=header["declared_opening_at"],
         closing_ns=header["requested_as_of"],
+        opening_positions=tuple(
+            (
+                row["account"],
+                row["instrument"],
+                row["lots"],
+                row["realized_native_count"],
+            )
+            for row in opening
+        ),
     )
     if projection != expected:
         raise OutcomeInvalid(

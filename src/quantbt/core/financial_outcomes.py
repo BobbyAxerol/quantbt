@@ -40,21 +40,40 @@ def _amount(count, quantum):
 
 
 def produce_financial_outcomes(result, source):
+    funded = False
     if type(source) is not FinancialOutcomeSourceV1:
-        raise OutcomeInvalid("typed native financial outcome source required")
+        from .financial_funded_outcome_source import (
+            FinancialFundedOutcomeSourceV1,
+            validate_funded_native_facts,
+        )
+
+        funded = type(source) is FinancialFundedOutcomeSourceV1
+        if not funded:
+            raise OutcomeInvalid("typed native financial outcome source required")
     source.validate()
-    metadata = validate_financial_result(result, source.binding)
-    validate_financial_facts(result, source)
-    validate_financial_units(metadata, source.pages, source.currency_id)
-    validate_financial_profile(metadata, source)
-    order = source.profile == "order_linear_position_episode_v1"
-    if order:
+    if funded:
+        metadata = validate_funded_native_facts(result, source)
+        order = source.base.profile == "order_linear_position_episode_v1"
+        from .financial_funded_outcome_projection import project_funded_financial_pages
+
+        recorded = project_funded_financial_pages(
+            source.pages, source.chronology, reporting_currency=source.currency_id
+        )
+        funding = dict(recorded.funding.episode_amounts)
+    else:
+        metadata = validate_financial_result(result, source.binding)
+        validate_financial_facts(result, source)
+        validate_financial_units(metadata, source.pages, source.currency_id)
+        validate_financial_profile(metadata, source)
+        order = source.profile == "order_linear_position_episode_v1"
+        funding = None
+    if not funded and order:
         from .financial_order_outcome_projection import project_order_financial_pages
 
         recorded = project_order_financial_pages(
             source.pages, reporting_currency=source.currency_id
         )
-    else:
+    elif not funded:
         recorded = project_recorded_financial_pages(
             source.pages, reporting_currency=source.currency_id
         )
@@ -73,22 +92,30 @@ def produce_financial_outcomes(result, source):
             closed_at_ns=row.closed_at_ns,
             close_sequence=row.close_sequence,
             opened_at_ns=row.opened_at_ns,
-            net_pnl=_amount(row.net_count, quantum),
+            net_pnl=_amount(
+                row.net_count + funding[row.trade_id] if funded else row.net_count,
+                quantum,
+            ),
             gross_pnl=_amount(row.gross_count, quantum),
             allocated_fee=_amount(row.fee_count, quantum),
-            allocated_funding_cost=0.0,
+            allocated_funding_cost=_amount(-funding[row.trade_id], quantum)
+            if funded
+            else 0.0,
             allocated_slippage_cost=None,
             open_unrealized_pnl=None,
             close_reason=None if row.closed_at_ns is None else row.close_transition,
         )
         for row in recorded.projection.episodes
     )
+    coverage_profile = (
+        "order-linear-native-counts-v1" if order else "static-linear-native-counts-v1"
+    )
+    if funded:
+        coverage_profile = "funded-" + coverage_profile
     coverage = ReportingCoverageV1(
         result_identity=source.result_identity,
         producer=source.producer,
-        profile="order-linear-native-counts-v1"
-        if order
-        else "static-linear-native-counts-v1",
+        profile=coverage_profile,
         ledger="complete",
         retained_rows=len(rows),
         dropped_rows=0,
@@ -117,6 +144,22 @@ def produce_financial_outcomes(result, source):
     )
     from .executed_outcomes import ProducedOutcomesV1
 
+    funding_metadata = None
+    if funded:
+        funding_metadata = recorded.funding.to_metadata()
+        for name in ("episode_amounts", "payments"):
+            funding_metadata[name] = [list(row) for row in funding_metadata[name]]
+    reconciliation = (
+        (
+            ("native_funding_attribution", funding_metadata),
+            (
+                "funding_basis",
+                "PAID_NATIVE_FINAL_VINTAGE_AS_OF_OBSERVATION_NOT_FUTURE_OR_ACTION_COMPLETION",
+            ),
+        )
+        if funded
+        else ()
+    )
     return ProducedOutcomesV1(
         ledger,
         contract,
@@ -125,7 +168,9 @@ def produce_financial_outcomes(result, source):
             ("native_count_projection", recorded.projection.to_metadata()),
             (
                 "cash_reconciliation",
-                "EXACT_NATIVE_COUNTS_AVAILABLE_BUCKET_ONLY_NOT_FX_NAV",
+                "EXACT_NATIVE_COUNTS_WITH_PAID_FUNDING_NOT_FX_NAV"
+                if funded
+                else "EXACT_NATIVE_COUNTS_AVAILABLE_BUCKET_ONLY_NOT_FX_NAV",
             ),
             ("opening_available_count", recorded.opening_available_count),
             ("terminal_available_count", recorded.terminal_available_count),
@@ -134,5 +179,6 @@ def produce_financial_outcomes(result, source):
                 list(source.pages.rows("account.discrepancies")),
             ),
             ("slippage", "ACTUAL_FILL_PRICE_ALREADY_INCLUDED_NO_SECOND_CHARGE"),
-        ),
+        )
+        + reconciliation,
     )

@@ -212,7 +212,9 @@ def _restore(binding, pages, currency, limits, identity):
     return value
 
 
-def validate_financial_result(result, binding):
+def validate_financial_result(result, binding, *, funded=False):
+    if type(funded) is not bool:
+        raise OutcomeInvalid("exact financial funded-profile flag required")
     metadata = getattr(result, "metadata", None)
     if not isinstance(metadata, Mapping):
         raise OutcomeUnavailable("financial result metadata is not retained")
@@ -247,13 +249,19 @@ def validate_financial_result(result, binding):
         )
     engine = metadata.get("engine_id")
     order = engine == "native_currency_order_events_v1"
-    if any(
-        metadata.get(name) is not None
-        for name in ("carry_schema", "product_schema", "risk_schema")
+    carry = metadata.get("carry_schema")
+    if (
+        any(
+            metadata.get(name) is not None for name in ("product_schema", "risk_schema")
+        )
+        or carry is not None
+        and not (funded and type(carry) is int and carry == 1)
     ):
         raise OutcomeUnavailable(
             "financial outcome profile for carry/product/order/risk needs separate authority"
         )
+    if funded and (type(carry) is not int or carry != 1):
+        raise OutcomeUnavailable("funded outcomes require the native carry V1 profile")
     if order:
         if (
             type(metadata.get("order_schema")) is not int
@@ -355,6 +363,22 @@ def build_financial_outcome_source(
         raise OutcomeUnavailable(
             "financial outcomes require two bounded fact-reading passes"
         )
+    if (
+        isinstance(metadata, Mapping)
+        and type(metadata.get("carry_schema")) is int
+        and metadata["carry_schema"] == 1
+        and type(binding) is FinancialExecutedBindingV1
+    ):
+        binding.validate()
+        header = _decode(binding.audit_header_json)
+        if header["sections"].get("carry.entitlements", 0) or header["sections"].get(
+            "carry.funding_payments", 0
+        ):
+            from .financial_funded_outcome_source import (
+                build_funded_financial_outcome_source,
+            )
+
+            return build_funded_financial_outcome_source(result, binding, limits=limits)
     metadata = validate_financial_result(result, binding)
     reader = getattr(result.native, "financial_audit_page_v1", None)
     if not callable(reader):
