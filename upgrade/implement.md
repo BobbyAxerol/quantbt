@@ -52148,6 +52148,26 @@ proof that every current fill is wrong.
 | EXM-05 | Integrate clearly named closed-trade/action win rate, count, net PnL, PF and expectancy into official metrics/show_metrics through shared reducers. Register additive/versioned default-display migration before patch; legacy state/period metrics remain explicitly labeled compatibility fields and do not change optimizer objectives. | Completed-observation counterexamples, default/opt-in/JSON/text/scope/retention tests; bar hit rate cannot substitute for closed outcomes; no hidden account replay or optional-ledger materialization on score hot paths. |
 | EXM-06 | Reconcile every fix with current16.7work/performance and final16.8source/artifact/docs/privacy coverage. | Rerun only invalidated proof; affected native build requires fresh source/artifact admission. Present overall scope, remaining debt, accepted limits and economics to the owner before requesting CI/release. |
 
+**22November2026 financial audit authority foundation:**
+[current result](../docs/upgrades/q121-16/FINANCIAL_AUDIT_AUTHORITY_FOUNDATION_REPORT.md):
+1,133current unfiltered Rust testsPASS (858engine/275FFI),42new included notadded;
+9source guards/26cold custody tests/format/architecturePASS. Original operations,
+fees/revisions/realizedbefore-after and actor/physical membership validated with
+detached budgeted snapshots. Two compressed/readback binaries retained; no
+wheel/externalaccount/optimizer/oldstudy rerun. Existing compiler warnings kept.
+Public capture/carry/action-source and16.7/16.8remainrequired, not closed by this
+internal foundation. Final host custody/twohashpass/cleanup indexed beforecommit.
+[source admission](../docs/upgrades/q121-16/FINANCIAL_AUDIT_AUTHORITY_FOUNDATION_ADMISSION.md)
+and [native-unit admission](../docs/upgrades/q121-16/FINANCIAL_AUDIT_AUTHORITY_NATIVE_ADMISSION.md),
+baseline914a37a. Preserve original account operations/fees/revisions and full
+position realized-before/after plus package native membership/physical versus
+received clocks. Explicit bounded snapshots only; no new default account,
+hot-path copy, derived PnL or action closure. Source/format/architecture then
+offline locked engine/FFI unfiltered tests, exact exercised binaries retained.
+Public opt-in transport/carry/action-source integration remains required;
+no wheel/public account/optimizer/CI/release in this foundation. Original source
+preimages, all FAIL/costs and host two-pass custody/cleanup before commit.
+
 **22November2026 async completion source continuation:**
 [current report](../docs/upgrades/q121-16/ASYNC_ACTION_COMPLETION_SOURCE_REPORT.md):
 265named source/cold/official-report nodes,21custody tests and architecturePASS, including101

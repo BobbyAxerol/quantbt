@@ -34,6 +34,13 @@ dependency boundary; historical constructor counts remain unqualified.
 
 ## Order Of Work
 
+[Financial audit authority](FINANCIAL_AUDIT_AUTHORITY_FOUNDATION_REPORT.md):
+internal original-fact snapshots and membership now have1,133unfiltered native
+test PASS (42new included),9source/26custody/format/architecture PASS. Capture
+remains explicit, not default cost or a false action-completion witness. No
+wheel/external account/optimizer; public capture transport, carry dependencies
+and actual financial/action producer remain required. Full exit custody indexed.
+
 [Async action source](ASYNC_ACTION_COMPLETION_SOURCE_REPORT.md): versioned
 completion and whole-action valuation authority now have265current source/cold/
 official-report nodes,21custody tests and architecture PASS; explicit terminal and settlement

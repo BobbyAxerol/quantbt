@@ -185,6 +185,16 @@ join authoritative membership, realized/cost facts and terminal obligations.
 Current native-currency snapshots/package execution status alone do not supply
 that authority. Missing automatic route support continues to report N/A.
 
+The internal financial audit foundation preserves original committed operation
+payloads (including revisions and signed fees), full before/after realized
+position postings and opening/terminal state without replay. Its `Complete`
+capture means complete retained committed facts, not a successful original run,
+a full requested horizon or economic action completion. A separately captured
+package membership view retains actor and physical clocks independently. These
+foundations must be joined through an explicit public capture/source bridge
+before automatic financial action metrics become available; default score and
+legacy package adaptation do not silently enable this capture.
+
 For complete closed outcomes `x_i` in one currency, G=sum positive x,
 L=absolute sum negative x, N=closed_count:
 

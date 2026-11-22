@@ -1,7 +1,9 @@
 //! Immutable cold SoA package observations, never a second economic reducer.
+use super::package_membership::PackageAuditMembershipV1;
 use super::{ArraySchema, readonly, schema};
 use numpy::PyArray1;
 use pyo3::prelude::*;
+use pyo3::types::PyDict;
 use quantbt_engine::orders::{
     algorithms_v1::AlgorithmLocusV1, execution_v1::package_output::PackageExecutionOutputV1,
     packages_v1::*,
@@ -49,6 +51,7 @@ pub struct PackageExecutionCore {
     match_ids: Vec<u64>,
     match_valid: Vec<bool>,
     match_values: Vec<i64>,
+    audit_membership: Option<PackageAuditMembershipV1>,
 }
 impl PackageExecutionCore {
     pub(super) fn adapt(rows: &[PackageExecutionOutputV1]) -> Self {
@@ -83,6 +86,7 @@ impl PackageExecutionCore {
             match_ids: vec![],
             match_valid: vec![],
             match_values: vec![],
+            audit_membership: None,
         };
         for r in rows {
             let s = &r.state;
@@ -212,9 +216,23 @@ impl PackageExecutionCore {
         }
         o
     }
+
+    pub(super) fn adapt_with_audit_membership(rows: &[PackageExecutionOutputV1]) -> Self {
+        let mut output = Self::adapt(rows);
+        output.audit_membership = PackageAuditMembershipV1::capture(rows);
+        output
+    }
 }
 #[pymethods]
 impl PackageExecutionCore {
+    /// Explicit cold read; deliberately not a raw-codec property.
+    fn audit_membership_v1<'py>(&self, py: Python<'py>) -> PyResult<Option<Bound<'py, PyDict>>> {
+        self.audit_membership
+            .as_ref()
+            .map(|membership| membership.to_pydict(py))
+            .transpose()
+    }
+
     #[getter]
     fn array_schema(&self) -> Vec<ArraySchema> {
         vec![
@@ -443,5 +461,168 @@ impl PackageExecutionCore {
     fn trace_values<'p>(&self, py: Python<'p>) -> Option<Bound<'p, PyArray1<i64>>> {
         self.audit_available
             .then(|| readonly(py, self.trace_values.clone()))
+    }
+}
+
+#[cfg(test)]
+pub(super) fn audit_membership_test_rows() -> Vec<PackageExecutionOutputV1> {
+    use quantbt_domain::ids::{AccountId, CurrencyId};
+    use quantbt_engine::{
+        account::carry::CarryActionV1,
+        orders::execution_v1::package_output::PackageAdverseV1,
+    };
+
+    let high = (1_u64 << 53) + 1;
+    let mut state = PackageStateV1::new(PackageSpecV1 {
+        package_id: u64::MAX,
+        profile_revision: high,
+        account: AccountId(u32::MAX),
+        starts_at: 0,
+        deadline_at: 2_000,
+        policy: PackagePolicyV1::Concurrent,
+        nodes: [u64::MAX, high]
+            .into_iter()
+            .map(|node_id| PackageLegV1 {
+                node_id,
+                after: vec![],
+                not_before: 0,
+                resource: None,
+                recovery: false,
+                action: PackageLegActionV1::Financial {
+                    action: Box::new(CarryActionV1::Borrow {
+                        account: AccountId(u32::MAX),
+                        currency: CurrencyId(0),
+                        count: 1,
+                    }),
+                    fees: vec![],
+                    reference_node: None,
+                },
+            })
+            .collect(),
+        locus: AlgorithmLocusV1::Client,
+        maximum_steps: 8,
+        maximum_attempts: 2,
+        retry_delay_ns: 1,
+        recovery_policy: PackageRecoveryV1::Abandon,
+        hedge: None,
+        target_units: 1,
+        net_limit_count: None,
+        net_currency: None,
+        fees_included: false,
+        sweep_currency: None,
+        risk_recovery: false,
+    })
+    .unwrap();
+    state.actor_at = Some(900);
+    state.physical_observed_at = Some(100);
+    state.physical_valid_until = Some(1_500);
+    state.reason = Some("LATE_RECEIPT");
+    state.stopped = true;
+    state.failed = true;
+    state.pending_atomic = true;
+    let node = state.nodes.get_mut(&high).unwrap();
+    node.orders = vec![u64::MAX, high, u64::MAX, 0];
+    node.event_ids = vec![high + 1, u64::MAX, 0, high + 1];
+    node.received_reports = [u64::MAX, high, 0].into_iter().collect();
+    node.received_account_reports = [u64::MAX, high + 2, 1].into_iter().collect();
+    node.disposition = "SUBMITTED";
+    node.reason = Some("WAITING_RECEIPT");
+    node.last_at = Some(900);
+    node.physical_disposition = "APPLIED";
+    node.physical_at = Some(100);
+    let first = PackageExecutionOutputV1 {
+        matches: vec![],
+        adverse: PackageAdverseV1::unavailable("NOT_REQUESTED"),
+        state,
+        as_of: 1_000,
+        audit: true,
+        // Membership must not depend on aggregate legs, balances or trace rows.
+        legs: vec![],
+        quantity_complete: false,
+        lifecycle_complete: false,
+        sweep_complete: None,
+        balances: vec![],
+    };
+    let mut second = first.clone();
+    second.state.spec.package_id = high;
+    second.state.actor_at = None;
+    second.state.physical_observed_at = None;
+    second.state.physical_valid_until = None;
+    second.state.reason = None;
+    vec![first, second]
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn legacy_adapt_omits_membership_even_when_audit_is_available() {
+        let rows = audit_membership_test_rows();
+        let legacy = PackageExecutionCore::adapt(&rows);
+        assert!(legacy.audit_available);
+        assert!(legacy.audit_membership.is_none());
+        let captured = PackageExecutionCore::adapt_with_audit_membership(&rows);
+        assert!(captured.audit_membership.is_some());
+        assert_eq!(legacy.array_schema(), captured.array_schema());
+        macro_rules! unchanged {
+            ($($field:ident),+ $(,)?) => {
+                $(assert_eq!(legacy.$field, captured.$field, stringify!($field));)+
+            };
+        }
+        unchanged!(
+            schema_version,
+            audit_available,
+            policies,
+            loci,
+            reasons,
+            adverse_status,
+            leg_dispositions,
+            leg_units,
+            trace_kinds,
+            trace_reasons,
+            ids,
+            values,
+            flags,
+            risk,
+            risk_valid,
+            leg_ids,
+            leg_values,
+            balance_ids,
+            balances,
+            trace_ids,
+            trace_valid,
+            trace_values,
+            mandate_ids,
+            mandate_values,
+            mandate_clocks,
+            mandate_valid,
+            match_ids,
+            match_valid,
+            match_values,
+        );
+    }
+
+    #[test]
+    fn explicit_capture_distinguishes_empty_from_omitted_and_rejects_mixed_retention() {
+        assert!(PackageExecutionCore::adapt(&[]).audit_membership.is_none());
+        assert!(
+            PackageExecutionCore::adapt_with_audit_membership(&[])
+                .audit_membership
+                .is_some()
+        );
+        let mut rows = audit_membership_test_rows();
+        rows[1].audit = false;
+        assert!(
+            PackageExecutionCore::adapt_with_audit_membership(&rows)
+                .audit_membership
+                .is_none()
+        );
+        rows[0].audit = false;
+        assert!(
+            PackageExecutionCore::adapt_with_audit_membership(&rows)
+                .audit_membership
+                .is_none()
+        );
     }
 }

@@ -34,6 +34,7 @@ mod instruments;
 mod known_liquidity;
 mod liquidity;
 mod orders;
+mod package_membership;
 mod packages;
 mod reports;
 mod rules;

@@ -8,6 +8,15 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+[Financial audit authority foundation](FINANCIAL_AUDIT_AUTHORITY_FOUNDATION_REPORT.md):
+1,133current unfiltered Rust nodes PASS (858engine/275FFI,42new as subset),
+9source guards/26cold custody tests/format/architecture PASS. Explicit bounded
+original-fact snapshots and detached package membership preserve realized,
+revision/cost/clock provenance without a new default capture or PnL model.
+Two exercised binaries compressed/read back;0wheel/external account/optimizer.
+This is internal native qualification, not the still-required public capture /
+carry/financial action integration or16.7/16.8closure. Host custody indexed.
+
 [Async completion source continuation](ASYNC_ACTION_COMPLETION_SOURCE_REPORT.md):
 265current source/cold/report nodes,21custody tests and architecture PASS. Explicit
 ActionRosterV2/ActionCompletionV1 keep flat known legs with pending obligations
