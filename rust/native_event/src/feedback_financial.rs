@@ -9,6 +9,8 @@ use quantbt_engine::account::{carry::CarrySessionV1, native_currency::*, risk::*
 use quantbt_engine::{account::carry::CarryActionV1, orders::execution_v1::{OrderActionV1, OrderCommandKindV1, OrderDemandV1}};
 
 pub(super) struct FinancialFeedbackOwner {
+    audit: Option<crate::financial_audit_request::FinancialAuditPlanV1>,
+    audit_observation: std::sync::OnceLock<crate::financial_audit::FinancialAuditObservationV1>,
     callback_submissions: Option<u64>,
     session: CarrySessionV1,
     horizon: i64,
@@ -23,7 +25,8 @@ impl FinancialFeedbackOwner {
     pub fn new(request: &Bound<'_, PyAny>) -> PyResult<Self> {
         #[cfg(feature = "runtime-profiling")]
         quantbt_engine::runtime_profile::reset();
-        let (native, carry, final_risk, orders, observations) = crate::financial_replay::lower_request(request)?;
+        let crate::financial_replay::LoweredFinancialRequestV1 { financial: native, carry, risk: final_risk,
+            has_orders: orders, observations, audit } = crate::financial_replay::lower_request(request)?;
         if !orders {
             return Err(PyValueError::new_err(
                 "financial feedback requires an order_bundle",
@@ -46,6 +49,8 @@ impl FinancialFeedbackOwner {
             .enable_order_callbacks()
             .map_err(|error| PyValueError::new_err(error.to_string()))?;
         Ok(Self {
+            audit,
+            audit_observation: std::sync::OnceLock::new(),
             callback_submissions: Some(0),
             session,
             horizon,
@@ -191,6 +196,18 @@ impl FinancialFeedbackOwner {
         #[cfg(feature = "runtime-profiling")]
         quantbt_engine::runtime_profile::dump();
         output.actual_work = self.actual_work_snapshot();
+        if let Some((plan, observed)) = self.audit_observation() {
+            if let Err(reason) = output.attach_audit(plan, observed) {
+                // A failed callback's original error stays primary in the
+                // frontend. Its incomplete owner still exposes retained facts.
+                if self.done && !self.failed {
+                    let error = PyValueError::new_err(format!("financial audit required output failed after committed execution: {reason}"));
+                    let _ = error.value(py).setattr("quantbt_financial_audit_error", reason);
+                    let _ = error.value(py).setattr("quantbt_financial_partial", Py::new(py, output)?);
+                    return Err(error);
+                }
+            }
+        }
         Ok(output)
     }
 
@@ -210,6 +227,11 @@ impl FinancialFeedbackOwner {
         if let Ok(ladder) = self.session.liquidity_ladder() {
             partial.attach_carry(self.session.finish_report(), ladder);
         }
+        if let Some((plan, observed)) = self.audit_observation() {
+            if let Err(reason) = partial.attach_audit(plan, observed) {
+                let _ = error.value(py).setattr("quantbt_financial_audit_error", reason);
+            }
+        }
         partial.actual_work = self.actual_work_snapshot();
         if let Ok(partial) = Py::new(py, partial) {
             let _ = error
@@ -217,6 +239,12 @@ impl FinancialFeedbackOwner {
                 .setattr("quantbt_financial_partial", partial);
         }
         error
+    }
+
+    fn audit_observation(&self) -> Option<(crate::financial_audit_request::FinancialAuditPlanV1,
+        crate::financial_audit::FinancialAuditObservationV1)> {
+        if !self.done && !self.failed { return None; }
+        self.audit.map(|plan| (plan, self.audit_observation.get_or_init(|| plan.observe_session(&self.session)).clone()))
     }
 
     fn stop_failed_callback(&mut self) {

@@ -12,6 +12,7 @@ fn readonly<'py, T: Element>(py: Python<'py>, values: Vec<T>) -> Bound<'py, PyAr
 
 #[pyclass(frozen, module = "_quantbt_native")]
 pub struct FinancialReplayOutputCore {
+    pub(crate) audit_facts: Option<std::sync::Arc<crate::financial_audit::FinancialAuditOutputV1>>,
     pub(crate) actual_work: crate::financial_work::FinancialActualWorkCore,
     pub(crate) observations: Option<FinancialObservationHistoryV1>,
     bar_controller_snapshot: Option<quantbt_engine::orders::bar_controller_v1::BarControllerSnapshotV1>,
@@ -101,6 +102,14 @@ pub struct FinancialReplayOutputCore {
 }
 
 impl FinancialReplayOutputCore {
+    pub(crate) fn attach_audit(&mut self, plan: crate::financial_audit_request::FinancialAuditPlanV1,
+        observed: crate::financial_audit::FinancialAuditObservationV1) -> Result<(), String> {
+        let packages = self.order_execution.as_ref().map(|orders| orders.packages.as_slice());
+        let facts = crate::financial_audit::FinancialAuditOutputV1::capture(plan, observed, packages, self.status);
+        let failure = (!facts.complete()).then(|| facts.failure_reason());
+        self.audit_facts = Some(std::sync::Arc::new(facts));
+        failure.map_or(Ok(()), Err)
+    }
     pub(crate) fn adapt(
         account: &FinancialAccountV1,
         valuation: Option<&FinancialValuationV1>,
@@ -109,6 +118,7 @@ impl FinancialReplayOutputCore {
         status: &'static str,
     ) -> Self {
         let mut result = Self {
+            audit_facts: None,
             actual_work: crate::financial_work::FinancialActualWorkCore::new(
                 quantbt_engine::account::carry::FinancialWorkSnapshotV1::account_only(account)),
             observations: None,
@@ -295,6 +305,14 @@ impl FinancialReplayOutputCore {
 
 #[pymethods]
 impl FinancialReplayOutputCore {
+    fn financial_audit_metadata_v1<'py>(&self, py: Python<'py>) -> PyResult<Option<Bound<'py, pyo3::types::PyDict>>> {
+        self.audit_facts.as_ref().map(|facts| facts.metadata(py)).transpose()
+    }
+    fn financial_audit_page_v1<'py>(&self, py: Python<'py>, section: &Bound<'py, PyAny>, start: &Bound<'py, PyAny>,
+        limit: &Bound<'py, PyAny>, maximum_cells: &Bound<'py, PyAny>) -> PyResult<Bound<'py, pyo3::types::PyDict>> {
+        self.audit_facts.as_ref().ok_or_else(|| pyo3::exceptions::PyValueError::new_err("financial audit was not requested"))?
+            .page(py, section, start, limit, maximum_cells)
+    }
     #[getter]
     fn actual_work(&self) -> crate::financial_work::FinancialActualWorkCore { self.actual_work.clone() }
     #[getter]

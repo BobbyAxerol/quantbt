@@ -52148,12 +52148,28 @@ proof that every current fill is wrong.
 | EXM-05 | Integrate clearly named closed-trade/action win rate, count, net PnL, PF and expectancy into official metrics/show_metrics through shared reducers. Register additive/versioned default-display migration before patch; legacy state/period metrics remain explicitly labeled compatibility fields and do not change optimizer objectives. | Completed-observation counterexamples, default/opt-in/JSON/text/scope/retention tests; bar hit rate cannot substitute for closed outcomes; no hidden account replay or optional-ledger materialization on score hot paths. |
 | EXM-06 | Reconcile every fix with current16.7work/performance and final16.8source/artifact/docs/privacy coverage. | Rerun only invalidated proof; affected native build requires fresh source/artifact admission. Present overall scope, remaining debt, accepted limits and economics to the owner before requesting CI/release. |
 
+**22November2026 public financial audit capture integration:**
+[Source admission](../docs/upgrades/q121-16/FINANCIAL_AUDIT_PUBLIC_CAPTURE_SOURCE_ADMISSION.md),
+baselinedfb93ee. [Source result](../docs/upgrades/q121-16/FINANCIAL_AUDIT_PUBLIC_CAPTURE_SOURCE_REPORT.md):
+1,005current pure +10custody tests,format/architecturePASS; two assertion FAILs
+retained,0native/account/build/optimizer. 56new Rust witnesses authoredNOT_RUN
+(68textual census includes12existing); historical1,156not relabeledcurrent.
+Wire existing auditedV2 request on native static/feedback routes,
+same committed owner and immutable final Rust observer; preserve partial errors.
+Lossless bounded account/carry/package pages and exact feature/capability
+ingress, defaultV1 output unchanged. Public result forwarding only, no PnL or
+action-closure inference. Source/negative/architecture before separately admitted
+native/artifact/once-only controls. 600source seconds,RSS512MiB,scratch64MiB,
+retained96+16MiB,22Nov08:00UTC stop,5GiBreserve+256MiB forecast. All frozen new
+source pins must enter custody delta. Actual outcome/reducer/R04/R05/16.8OPEN.
+
 **22November2026 financial audit bridge source continuation:**
 [Native-unit result](../docs/upgrades/q121-16/FINANCIAL_AUDIT_BRIDGE_NATIVE_UNIT_REPORT.md):
 current870engine/286FFI=1,156unfilteredPASS;23newincludednotadded. Exact two
 exercised binaries archived/readback,323+13source tests dependency-reused,
-0externalPythonfinance/wheel/optimizer. No new commandFAIL,existing warnings
-retained; finalhost/twohash/exactcleanup required by native result index.
+0externalPythonfinance/wheel/optimizer. No native commandFAIL; cold metadata
+failures, warning logs and append-only source-pin supplement retained. Final
+native host/twohash/exactcleanupPASS in native result index, scratch0.
 Publiccapture/actualproducer/report and16.7/16.8remainOPEN,capunadvertised.
 [Result](../docs/upgrades/q121-16/FINANCIAL_AUDIT_BRIDGE_SOURCE_REPORT.md):
 323current sourcePASS (232auditinput/84legacytransport/7guards),13custody tests,

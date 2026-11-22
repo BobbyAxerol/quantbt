@@ -9,10 +9,19 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 LANE = ROOT / ".maturin/q121-16-7/attempt-001/financial-audit-bridge-source-01"
+PUBLIC_LANE = ROOT / ".maturin/q121-16-7/attempt-001/financial-audit-public-source-01"
 
 
 def text(name):
     return (ROOT / name).read_text(encoding="utf-8")
+
+
+def public_preimage(name):
+    manifest = json.loads((PUBLIC_LANE / "pre-edit.json").read_bytes())
+    with tarfile.open(PUBLIC_LANE / "pre-edit.tar.gz") as archive:
+        image = archive.extractfile(name).read()
+    assert hashlib.sha256(image).hexdigest() == manifest[name]
+    return image.decode("utf-8")
 
 
 def test_preimages_preserve_sources_and_document_reconstructed_plan_provenance():
@@ -27,20 +36,43 @@ def test_preimages_preserve_sources_and_document_reconstructed_plan_provenance()
     assert "reconstructed" in exception["plan"] and "no original stat claim" in exception["plan"]
 
 
-def test_codec_is_private_explicit_and_not_advertised_as_available_native_capability():
+def test_codec_stays_private_and_public_audit_capability_is_explicit_and_additive():
     assert "mod financial_audit_operations;" in text("rust/native_event/src/lib.rs")
-    assert "financial_outcome_audit_v1" not in text("rust/native_event/src/financial_transport.rs")
     assert "FinancialOperationPagesV1" not in text("rust/native_event/src/financial_output.rs")
     assert "FinancialOperationPagesV1" not in text("rust/native_event/src/financial_replay.rs")
+    assert ('pub(crate)constCAPABILITY:&str="financial_outcome_audit_v1";'
+            in re.sub(r"\s+", "", text("rust/native_event/src/financial_audit_request.rs")))
+    name = "rust/native_event/src/financial_transport.rs"
+    before = re.findall(r"const CAPABILITIES: \[&str; 26\] = \[\n(.*?)\n\];", public_preimage(name), re.S)
+    after = re.findall(r"const CAPABILITIES: \[&str; 27\] = \[\n(.*?)\n\];", text(name), re.S)
+    assert len(before) == len(after) == 1
+    capability = "    crate::financial_audit_request::CAPABILITY,\n"
+    assert (after[0] + "\n").count(capability) == 1
+    assert (after[0] + "\n").replace(capability, "", 1) == before[0] + "\n"
+    entries = [line.strip().removesuffix(",") for line in after[0].splitlines()]
+    assert len(entries) == len(set(entries)) == 27
 
 
-def test_new_carry_capture_has_no_implicit_default_call_site():
-    excluded = {"audit_snapshot.rs", "audit_snapshot_tests.rs", "audit_links.rs"}
-    calls = []
+def test_carry_capture_is_confined_to_explicit_owner_and_test_only_fixtures():
+    owner = "rust/native_event/src/financial_audit.rs"
+    test_modules = {
+        "rust/crates/quantbt-engine/src/account/carry/audit_snapshot_tests.rs":
+            "rust/crates/quantbt-engine/src/account/carry/audit_snapshot.rs",
+        "rust/native_event/src/financial_audit_carry_tests.rs":
+            "rust/native_event/src/financial_audit_carry.rs",
+    }
+    for name, parent in test_modules.items():
+        assert f'#[cfg(test)]\n#[path = "{Path(name).name}"]\nmod tests;' in text(parent)
+    allowed = {owner, *test_modules}
+    calls = {}
     for path in (ROOT / "rust").rglob("*.rs"):
-        if path.name not in excluded and re.search(r"(?:\.|::)\s*capture_audit_dependencies\s*\(", path.read_text()):
-            calls.append(str(path.relative_to(ROOT)))
-    assert not calls
+        count = len(re.findall(r"(?:\.|::)\s*capture_audit_dependencies\s*\(", path.read_text(encoding="utf-8")))
+        if count:
+            calls[str(path.relative_to(ROOT))] = count
+    assert set(calls) <= allowed, "unexpected carry capture owner: " + str(set(calls) - allowed)
+    assert calls.get(owner) == 1
+    assert re.search(r"\bsession\.capture_audit_dependencies\(self\.as_of,self\.maximum_auxiliary_rows,?\)",
+                     re.sub(r"\s+", "", text(owner)))
     assert "mod audit_snapshot;" in text("rust/crates/quantbt-engine/src/account/carry/mod.rs")
     assert "mod audit_links;" in text("rust/crates/quantbt-engine/src/orders/execution_v1/mod.rs")
 
@@ -65,12 +97,32 @@ def test_named_authored_rust_witnesses_are_not_counted_as_executed(name, minimum
     assert len(names) == len(set(names)) and len(names) >= minimum
 
 
-def test_legacy_terminal_output_and_execution_report_schema_remain_byte_identical():
-    # Baseline hashes are source guards, not a claimed output/account parity run.
+def test_legacy_terminal_output_projection_and_execution_report_schema_are_exact():
+    # Exact source projection, not a claimed output/account parity run.
     original = ROOT / ".maturin/q121-16-7/attempt-001/financial-audit-foundation-01/registration.json"
     pins = json.loads(original.read_bytes())["source_pins"]
-    for name in ("rust/native_event/src/financial_output.rs",
-                 "rust/crates/quantbt-engine/src/orders/execution_v1/output.rs"):
+    name = "rust/native_event/src/financial_output.rs"
+    before = public_preimage(name)
+    key = str(ROOT / name) if str(ROOT / name) in pins else name
+    assert hashlib.sha256(before.encode("utf-8")).hexdigest() == pins[key]
+    after = text(name)
+    for addition in (
+        "    pub(crate) audit_facts: Option<std::sync::Arc<crate::financial_audit::FinancialAuditOutputV1>>,\n",
+        "            audit_facts: None,\n",
+    ):
+        assert addition not in before and after.count(addition) == 1
+        after = after.replace(addition, "", 1)
+    # Only these newly added, four-space-indented methods are excluded. All
+    # legacy fields, initialization, adaptation, getters and arrays stay exact.
+    for method in ("attach_audit", "financial_audit_metadata_v1", "financial_audit_page_v1"):
+        pattern = r"^    (?:pub\(crate\) )?fn " + method + r"\b.*?^    }\n"
+        assert not re.search(pattern, before, re.M | re.S)
+        after, count = re.subn(pattern, "", after, flags=re.M | re.S)
+        assert count == 1
+    assert after == before
+
+    # The execution output itself still has the original whole-file hash guard.
+    for name in ("rust/crates/quantbt-engine/src/orders/execution_v1/output.rs",):
         key = str(ROOT / name)
         if key not in pins:
             key = name

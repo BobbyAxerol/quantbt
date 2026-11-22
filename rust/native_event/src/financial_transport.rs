@@ -14,7 +14,7 @@ const VERSIONS: [(&str, &str); 7] = [
     ("native_api", crate::API_VERSION),
     ("core_abi", crate::INTERNAL_ABI_VERSION),
 ];
-const CAPABILITIES: [&str; 26] = [
+const CAPABILITIES: [&str; 27] = [
     "financial_actual_work_v1",
     "financial_bar_controller_actual_work_v1",
     "financial_envelope_v1",
@@ -41,6 +41,7 @@ const CAPABILITIES: [&str; 26] = [
     "order_protective_expiry_v1",
     "financial_ohlc_controller_v1",
     quantbt_engine::orders::bar_controller_v1::BAR_AUDIT_CAPABILITY_V2,
+    crate::financial_audit_request::CAPABILITY,
 ];
 
 fn error(message: impl std::fmt::Display) -> PyErr {
@@ -70,6 +71,10 @@ pub(crate) fn component<'py>(request: &Bound<'py, PyAny>) -> PyResult<Bound<'py,
             return Err(error(
                 "expected exact FinancialExecutionRequestV1 or strict envelope mapping",
             ));
+        }
+        if crate::financial_audit_request::validate_component(request)?
+            && !CAPABILITIES.contains(&crate::financial_audit_request::CAPABILITY) {
+            return Err(error("native wheel lacks financial_outcome_audit_v1; no audit fallback"));
         }
         // The explicit legacy component path retains its existing lowering.
         request

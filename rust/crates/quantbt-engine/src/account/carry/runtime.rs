@@ -833,6 +833,9 @@ impl CarrySessionV1 {
 #[cfg(test)]
 #[path = "price_observation_tests.rs"]
 mod price_observation_tests;
+#[cfg(test)]
+#[path = "final_observer_tests.rs"]
+mod final_observer_tests;
 
 #[derive(Debug)]
 pub struct CarryReplayFailureV1 {
@@ -886,6 +889,26 @@ pub fn run_budgeted_financial_carry_v1(
     ),
     CarryReplayFailureV1,
 > {
+    run_financial_carry_with_final_observer_v1(request, bundle, observations, |_| ()).0
+}
+
+/// Cold, read-only projection from the actual owner before it is moved into
+/// success/failure output. This is not a strategy callback or another replay.
+/// A rejected constructor has no owner to observe. Projection errors belong
+/// in T and must not replace the original financial result.
+#[doc(hidden)]
+pub fn run_financial_carry_with_final_observer_v1<T, F>(
+    request: FinancialReplayRequestV1,
+    bundle: CarryBundleV1,
+    observations: Option<FinancialObservationPlan>,
+    observe: F,
+) -> (
+    Result<(FinancialReplayOutputV1, CarryReportV1, Vec<LiquidityPointV1>), CarryReplayFailureV1>,
+    Option<T>,
+)
+where
+    F: FnOnce(&CarrySessionV1) -> T,
+{
     let cutoff = request.valuation.as_of;
     let early = |error| CarryReplayFailureV1 {
         financial: FinancialReplayFailureV1 {
@@ -898,36 +921,44 @@ pub fn run_budgeted_financial_carry_v1(
         report: CarryReportV1::default(),
         ladder: Vec::new(),
     };
-    let mut session = CarrySessionV1::new(request, bundle).map_err(early)?;
+    let mut session = match CarrySessionV1::new(request, bundle) {
+        Ok(session) => session,
+        Err(error) => return (Err(early(error)), None),
+    };
+    let failed = |session: CarrySessionV1, error, observe: F| {
+        let captured = observe(&session);
+        (Err(session.failure(error)), Some(captured))
+    };
     if let Some(plan) = observations {
         if let Err(error) = session.enable_budgeted_observations(plan) {
-            return Err(session.failure(error));
+            return failed(session, error, observe);
         }
     }
     if let Err(error) = session.advance_through(cutoff) {
-        return Err(session.failure(error));
+        return failed(session, error, observe);
     }
     if let Err(error) = session.finish_observations(cutoff) {
-        return Err(session.failure(error));
+        return failed(session, error, observe);
     }
     let valuation = match session.valuation() {
         Ok(value) => value,
         Err(error) => {
-            return Err(session.failure(error));
+            return failed(session, error, observe);
         }
     };
     let report = match session.finish_report_checked() {
         Ok(report) => report,
-        Err(error) => return Err(session.failure(error)),
+        Err(error) => return failed(session, error, observe),
     };
     let ladder = match session.liquidity_ladder() {
         Ok(value) => value,
         Err(error) => {
-            return Err(session.failure(error));
+            return failed(session, error, observe);
         }
     };
+    let captured = observe(&session);
     let accepted_operations = session.account.operation_count();
-    Ok((
+    (Ok((
         FinancialReplayOutputV1 {
             account: session.account,
             valuation,
@@ -937,5 +968,5 @@ pub fn run_budgeted_financial_carry_v1(
         },
         report,
         ladder,
-    ))
+    )), Some(captured))
 }

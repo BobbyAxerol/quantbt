@@ -131,6 +131,8 @@ def _restore_request(values):
 def required_capabilities(request: FinancialReplayRequest) -> tuple[str, ...]:
     """Validate explicit V2 ingress before loading native or mutating an owner."""
     if not isinstance(request, FinancialAuditedReplayRequestV2):
+        if hasattr(request, "audit_plan"):
+            raise TypeError("reserved audit_plan requires exact FinancialAuditedReplayRequestV2")
         return ()
     from .financial_transport import _component_contracts, _root, _validate_tree
 

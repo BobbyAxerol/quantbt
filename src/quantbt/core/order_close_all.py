@@ -150,8 +150,7 @@ def required_capabilities(request) -> tuple[str, ...]:
         raise TypeError("exact ExecutionAlgorithmBundleV2 required")
     if type(algorithms) is not ExecutionAlgorithmBundleV2:
         return ()
-    from .financial_replay import FinancialReplayRequest
-    if type(request) is not FinancialReplayRequest:
-        raise TypeError("close-all requires exact FinancialReplayRequest")
+    from .financial_transport import _financial_root
+    _financial_root(request)
     validate_request(request)
     return (CAPABILITY,)

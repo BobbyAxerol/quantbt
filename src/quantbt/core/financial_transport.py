@@ -90,6 +90,12 @@ def _root(value: object, record_type: type, path: str) -> None:
     _schema(value, path)
 
 
+def _financial_root(value: object, path: str = "financial") -> None:
+    """Check only the two exact financial root schemas, without copying fields."""
+    _root(value, FinancialAuditedReplayRequestV2 if type(value) is FinancialAuditedReplayRequestV2
+          else FinancialReplayRequest, path)
+
+
 def _tuple(value: object, path: str) -> tuple:
     if type(value) is not tuple:
         raise _error(path, "expected an immutable tuple")
@@ -97,8 +103,7 @@ def _tuple(value: object, path: str) -> tuple:
 
 
 def _required_capabilities(financial: FinancialReplayRequest) -> tuple[str, ...]:
-    _root(financial, FinancialAuditedReplayRequestV2 if type(financial) is FinancialAuditedReplayRequestV2
-          else FinancialReplayRequest, "financial")
+    _financial_root(financial)
     required = set(_BASE_CAPABILITIES)
     required.update(audit_capabilities(financial))
     if validate_fx_invalidation(financial):

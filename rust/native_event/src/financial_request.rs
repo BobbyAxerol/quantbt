@@ -250,7 +250,8 @@ pub(crate) fn price(value: &Bound<'_, PyAny>) -> PyResult<Option<FinancialPriceV
 }
 
 pub(crate) fn lower(value: &Bound<'_, PyAny>) -> PyResult<FinancialReplayRequestV1> {
-    if int_attr(value, "schema_version")? != 1 {
+    let schema = int_attr(value, "schema_version")?;
+    if schema != 1 && !(schema == 2 && crate::financial_audit_request::validate_component(value)?) {
         return Err(error("unsupported financial request schema"));
     }
     let maximum_operations =

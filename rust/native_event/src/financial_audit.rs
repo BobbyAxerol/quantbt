@@ -1,0 +1,261 @@
+//! Optional owned facts from the actual completed/failed native owner. This is
+//! not a trade/PnL reducer, checkpoint, account replay or action-close oracle.
+use crate::{
+    financial_audit_account::FinancialAccountPagesV1, financial_audit_carry::FinancialCarryPagesV1,
+    financial_audit_request::FinancialAuditPlanV1,
+};
+use pyo3::{exceptions::PyValueError, prelude::*, types::PyDict};
+use quantbt_engine::{
+    account::{
+        carry::{CarryAuditCaptureV1, CarryAuditSnapshotV1, CarrySessionV1},
+        native_currency::{FinancialAccountV1, FinancialAuditCaptureV1, FinancialAuditSnapshotV1},
+    },
+    orders::execution_v1::package_output::PackageExecutionOutputV1,
+};
+use std::sync::Arc;
+
+type AccountCapture = Result<Arc<FinancialAuditSnapshotV1>, String>;
+type CarryCapture = Result<Arc<CarryAuditSnapshotV1>, String>;
+
+#[derive(Clone)]
+pub(crate) struct FinancialAuditObservationV1 {
+    account: AccountCapture,
+    carry: Option<CarryCapture>,
+}
+
+pub(crate) struct FinancialAuditOutputV1 {
+    plan: FinancialAuditPlanV1,
+    request_status: &'static str,
+    observed: FinancialAuditObservationV1,
+    account: Result<FinancialAccountPagesV1, String>,
+    carry: Option<Result<FinancialCarryPagesV1, String>>,
+}
+
+impl FinancialAuditPlanV1 {
+    pub(crate) fn observe_account(
+        self,
+        account: &FinancialAccountV1,
+    ) -> FinancialAuditObservationV1 {
+        let captured = account
+            .capture_audit_snapshot(self.as_of, self.budget)
+            .map_err(|e| e.to_string())
+            .and_then(|capture| match capture {
+                FinancialAuditCaptureV1::Complete(snapshot) => Ok(Arc::new(snapshot)),
+                FinancialAuditCaptureV1::Omitted { .. } => {
+                    Err("requested financial audit was omitted by retention".into())
+                }
+            });
+        FinancialAuditObservationV1 {
+            account: captured,
+            carry: None,
+        }
+    }
+
+    pub(crate) fn observe_session(self, session: &CarrySessionV1) -> FinancialAuditObservationV1 {
+        let mut captured = self.observe_account(session.account());
+        captured.carry = Some(
+            session
+                .capture_audit_dependencies(self.as_of, self.maximum_auxiliary_rows)
+                .map_err(|e| e.to_string())
+                .and_then(|capture| match capture {
+                    CarryAuditCaptureV1::Complete(snapshot) => Ok(Arc::new(snapshot)),
+                    CarryAuditCaptureV1::Omitted { .. } => {
+                        Err("requested carry audit was omitted by retention".into())
+                    }
+                }),
+        );
+        captured
+    }
+}
+
+impl FinancialAuditOutputV1 {
+    pub(crate) fn capture(
+        plan: FinancialAuditPlanV1,
+        observed: FinancialAuditObservationV1,
+        packages: Option<&[PackageExecutionOutputV1]>,
+        request_status: &'static str,
+    ) -> Self {
+        let account = observed.account.clone().and_then(|snapshot| {
+            FinancialAccountPagesV1::capture(snapshot).map_err(|e| e.to_string())
+        });
+        let carry = observed.carry.clone().map(|result| result.and_then(|snapshot| {
+            if packages.is_none() && snapshot.execution_links().is_some() {
+                return Err("configured native order output is unavailable; no empty membership substitute".into());
+            }
+            FinancialCarryPagesV1::capture(snapshot, packages.unwrap_or(&[]), plan.maximum_auxiliary_rows).map_err(|e| e.to_string())
+        }));
+        Self {
+            plan,
+            observed,
+            account,
+            carry,
+            request_status,
+        }
+    }
+
+    pub(crate) fn complete(&self) -> bool {
+        self.account.is_ok() && self.carry.as_ref().is_none_or(Result::is_ok)
+    }
+
+    pub(crate) fn failure_reason(&self) -> String {
+        [
+            self.account.as_ref().err().map(|s| format!("account: {s}")),
+            self.carry
+                .as_ref()
+                .and_then(|c| c.as_ref().err())
+                .map(|s| format!("carry/package: {s}")),
+        ]
+        .into_iter()
+        .flatten()
+        .collect::<Vec<_>>()
+        .join("; ")
+    }
+
+    pub(crate) fn metadata<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+        let output = PyDict::new(py);
+        output.set_item("schema", "quantbt.financial-audit.v1")?;
+        output.set_item("schema_version", 1_u32)?;
+        output.set_item(
+            "capture_status",
+            if self.complete() {
+                "COMPLETE"
+            } else {
+                "PARTIAL"
+            },
+        )?;
+        output.set_item("request_status", self.request_status)?;
+        output.set_item(
+            "scope",
+            "retained_committed_facts_only_not_action_completion",
+        )?;
+        output.set_item("declared_opening_at", self.plan.opening_at)?;
+        output.set_item("requested_as_of", self.plan.as_of)?;
+        output.set_item("profile_revision", self.plan.profile_revision)?;
+        let limits = PyDict::new(py);
+        limits.set_item("page_rows", self.plan.page_rows)?;
+        limits.set_item("maximum_page_cells", self.plan.maximum_page_cells)?;
+        output.set_item("page_limits", limits)?;
+        let groups = PyDict::new(py);
+        let sections = PyDict::new(py);
+        for (group, state, error) in [
+            (
+                "account",
+                if self.account.is_ok() {
+                    "COMPLETE"
+                } else {
+                    "FAILED"
+                },
+                self.account.as_ref().err(),
+            ),
+            (
+                "carry_package",
+                match &self.carry {
+                    None => "NOT_APPLICABLE",
+                    Some(Ok(_)) => "COMPLETE",
+                    Some(Err(_)) => "FAILED",
+                },
+                self.carry.as_ref().and_then(|c| c.as_ref().err()),
+            ),
+        ] {
+            let value = PyDict::new(py);
+            value.set_item("status", state)?;
+            value.set_item("reason", error)?;
+            groups.set_item(group, value)?;
+        }
+        if let Ok(snapshot) = &self.observed.account {
+            output.set_item("account_owner", snapshot.owner())?;
+            output.set_item("account_generation", snapshot.generation())?;
+            output.set_item(
+                "last_committed_operation",
+                snapshot.last_committed_operation(),
+            )?;
+            output.set_item("last_available_at", snapshot.last_available_at())?;
+            output.set_item(
+                "original_nonzero_fill_count",
+                snapshot.original_nonzero_fill_count(),
+            )?;
+        }
+        if let Ok(account) = &self.account {
+            for (name, rows) in account.sections() {
+                sections.set_item(name, rows)?;
+            }
+        }
+        if let Some(Ok(carry)) = &self.carry {
+            for (name, rows) in carry.sections() {
+                sections.set_item(name, rows)?;
+            }
+        }
+        if let Some(Ok(carry)) = &self.observed.carry {
+            output.set_item("carry_account_owner", carry.account_owner())?;
+            output.set_item("carry_account_generation", carry.account_generation())?;
+        }
+        output.set_item("groups", groups)?;
+        output.set_item("sections", sections)?;
+        Ok(output)
+    }
+
+    pub(crate) fn page<'py>(
+        &self,
+        py: Python<'py>,
+        section: &Bound<'py, PyAny>,
+        start: &Bound<'py, PyAny>,
+        limit: &Bound<'py, PyAny>,
+        maximum_cells: &Bound<'py, PyAny>,
+    ) -> PyResult<Bound<'py, PyDict>> {
+        let (section, start, limit, maximum_cells) =
+            crate::financial_audit_request::page_arguments(
+                section,
+                start,
+                limit,
+                maximum_cells,
+                self.plan,
+            )?;
+        let error = |reason: &str| {
+            PyValueError::new_err(format!("financial audit page unavailable: {reason}"))
+        };
+        let output = if section.starts_with("account.") {
+            self.account.as_ref().map_err(|e| error(e))?.page(
+                py,
+                &section,
+                start,
+                limit,
+                maximum_cells - 3,
+            )?
+        } else if section.starts_with("carry.") || section.starts_with("package.") {
+            self.carry
+                .as_ref()
+                .ok_or_else(|| error("no carry owner"))?
+                .as_ref()
+                .map_err(|e| error(e))?
+                .page(py, &section, start, limit, maximum_cells - 3)?
+        } else {
+            return Err(error("unknown section"));
+        };
+        let (owner, generation) = match &self.observed.account {
+            Ok(account) => (account.owner(), account.generation()),
+            Err(_) => {
+                let carry = self
+                    .observed
+                    .carry
+                    .as_ref()
+                    .ok_or_else(|| error("no source identity"))?
+                    .as_ref()
+                    .map_err(|e| error(e))?;
+                (carry.account_owner(), carry.account_generation())
+            }
+        };
+        output.set_item("schema", "quantbt.financial-audit-page.v1")?;
+        if output.contains("version")? {
+            output.del_item("version")?;
+        }
+        output.set_item("schema_version", 1_u32)?;
+        output.set_item("account_owner", owner)?;
+        output.set_item("account_generation", generation)?;
+        output.set_item("observed_at", self.plan.as_of)?;
+        Ok(output)
+    }
+}
+
+#[cfg(test)]
+#[path = "financial_audit_tests.rs"]
+mod tests;

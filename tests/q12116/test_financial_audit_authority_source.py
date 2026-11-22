@@ -46,14 +46,73 @@ def test_explicit_snapshot_module_is_owned_by_existing_native_currency_account()
     assert "capture_audit_snapshot" in source
 
 
-def test_snapshot_capture_has_no_default_production_call_site():
-    forbidden = []
+def test_snapshot_capture_is_confined_to_explicit_owner_and_test_only_fixtures():
+    owner = "rust/native_event/src/financial_audit.rs"
+    test_modules = {
+        "rust/crates/quantbt-engine/src/account/native_currency/audit_snapshot_tests.rs":
+            ("rust/crates/quantbt-engine/src/account/native_currency/audit_snapshot.rs", "tests"),
+        "rust/crates/quantbt-engine/src/account/carry/final_observer_tests.rs":
+            ("rust/crates/quantbt-engine/src/account/carry/runtime.rs", "final_observer_tests"),
+        "rust/native_event/src/financial_audit_account_tests.rs":
+            ("rust/native_event/src/financial_audit_account.rs", "tests"),
+        "rust/native_event/src/financial_audit_tests.rs": (owner, "tests"),
+    }
+    for name, (parent, module) in test_modules.items():
+        assert (f'#[cfg(test)]\n#[path = "{Path(name).name}"]\nmod {module};'
+                in text(ROOT / parent))
+    fixture = "rust/native_event/src/financial_audit_account_test_fixture.rs"
+    for parent, module in (("financial_audit_account_tests.rs", "fixtures"),
+                           ("financial_audit_tests.rs", "fixture")):
+        assert (f'#[path = "{Path(fixture).name}"]\nmod {module};'
+                in text(ROOT / "rust/native_event/src" / parent))
+    allowed = {owner, fixture, *test_modules}
+    calls = {}
     for path in (ROOT / "rust").rglob("*.rs"):
-        if path.name in {"audit_snapshot.rs", "audit_snapshot_tests.rs"}:
-            continue
-        if re.search(r"(?:\.|::)\s*capture_audit_snapshot\s*\(", text(path)):
-            forbidden.append(str(path.relative_to(ROOT)))
-    assert not forbidden, "explicit foundation must not silently add capture work: " + str(forbidden)
+        count = len(re.findall(r"(?:\.|::)\s*capture_audit_snapshot\s*\(", text(path)))
+        if count:
+            calls[str(path.relative_to(ROOT))] = count
+    assert set(calls) <= allowed, "unexpected account capture owner: " + str(set(calls) - allowed)
+    assert calls.get(owner) == 1
+    source = text(ROOT / owner)
+    assert "impl FinancialAuditPlanV1" in source
+    assert re.search(r"\baccount\.capture_audit_snapshot\(self\.as_of,self\.budget,?\)",
+                     re.sub(r"\s+", "", source))
+
+
+def test_default_financial_adapt_omits_audit_and_public_accessors_are_methods():
+    body = text(ROOT / "rust/native_event/src/financial_output.rs")
+    methods = re.findall(r"^    pub\(crate\) fn adapt\(.*?^    }\n", body, re.M | re.S)
+    assert len(methods) == 1
+    assert methods[0].count("audit_facts: None,") == 1
+    for forbidden in ("capture_audit_", "attach_audit", "observe_account", "observe_session"):
+        assert forbidden not in methods[0]
+    for name in ("financial_audit_metadata_v1", "financial_audit_page_v1"):
+        matches = list(re.finditer(r"^    fn " + name + r"\b", body, re.M))
+        assert len(matches) == 1
+        prefix = body[:matches[0].start()].rstrip()
+        assert not re.search(r"#\[(?:getter(?:\([^]]*\))?|pyo3\([^]]*\bget\b[^]]*\))\]\s*$", prefix)
+    assert ("self.audit_facts.as_ref().map(|facts|facts.metadata(py)).transpose()"
+            in re.sub(r"\s+", "", body))
+    assert '"financial audit was not requested"' in body
+
+
+def test_public_capture_requires_opt_in_and_feedback_requires_a_terminal_owner():
+    request = text(ROOT / "rust/native_event/src/financial_audit_request.rs")
+    assert "if!request_v2(request)?{returnOk(None);}" in re.sub(r"\s+", "", request)
+    replay = text(ROOT / "rust/native_event/src/financial_replay.rs")
+    assert "let audit = crate::financial_audit_request::lower(request)?;" in replay
+    assert re.search(
+        r"if let Some\(plan\) = audit \{\s*"
+        r"run_financial_carry_with_final_observer_v1\(request, bundle, observations, "
+        r"\|session\| plan\.observe_session\(session\)\)\s*} else \{\s*"
+        r"\(run_budgeted_financial_carry_v1\(request, bundle, observations\), None\)",
+        replay,
+    )
+    assert "let captured = audit.and_then(|plan| match &executed {" in replay
+    feedback = text(ROOT / "rust/native_event/src/feedback_financial.rs")
+    assert "if !self.done && !self.failed { return None; }" in feedback
+    assert ("self.audit.map(|plan| (plan, self.audit_observation.get_or_init(|| "
+            "plan.observe_session(&self.session)).clone()))" in feedback)
 
 
 def test_default_package_adapt_initializes_no_membership_and_preserves_array_layout():

@@ -21,6 +21,45 @@ class NativeFinancialReplayResult:
     def nav(self):
         return self.native.nav
 
+    def financial_audit_metadata(self):
+        """Read detached audit metadata from this retained owner, or None."""
+        reader = getattr(self.native, "financial_audit_metadata_v1", None)
+        if not callable(reader):
+            raise RuntimeError("native wheel lacks financial_outcome_audit_v1; no audit reconstruction")
+        return reader()
+
+    def financial_audit_page(self, section, start, limit=None, maximum_cells=None):
+        """Read one bounded native page without capturing or replaying an account."""
+        if type(section) is not str:
+            raise TypeError("section must be an exact Python str")
+        for name, value, minimum in (("start", start, 0), ("limit", limit, 1),
+                                     ("maximum_cells", maximum_cells, 1)):
+            if value is None and name != "start":
+                continue
+            if type(value) is not int:
+                raise TypeError(name + " must be an exact Python int")
+            if value < minimum:
+                raise ValueError(f"{name} must be >= {minimum}")
+        metadata = self.financial_audit_metadata()
+        if metadata is None:
+            raise RuntimeError("financial audit was not requested for this result")
+        page_limits = metadata.get("page_limits") if type(metadata) is dict else None
+        if (type(page_limits) is not dict
+                or type(page_limits.get("page_rows")) is not int
+                or not 1 <= page_limits["page_rows"] <= 64
+                or type(page_limits.get("maximum_page_cells")) is not int
+                or not 1 <= page_limits["maximum_page_cells"] <= 4096):
+            raise RuntimeError("native financial audit metadata has invalid page_limits")
+        if limit is None:
+            limit = page_limits["page_rows"]
+        if maximum_cells is None:
+            maximum_cells = page_limits["maximum_page_cells"]
+        if limit > page_limits["page_rows"]:
+            raise ValueError("limit exceeds configured financial audit page_rows")
+        if maximum_cells > page_limits["maximum_page_cells"]:
+            raise ValueError("maximum_cells exceeds configured financial audit maximum_page_cells")
+        return self.native.financial_audit_page_v1(section, start, limit, maximum_cells)
+
     def quick_plot(self, theme="dark", figsize=(14,9), scope="auto", *,
                    view="canonical", preset=None, export=None):
         """Plot retained native facts; explicit research presets include history, never inferred TWR."""

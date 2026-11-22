@@ -1,19 +1,21 @@
 use crate::{carry_request, financial_output::FinancialReplayOutputCore, financial_request};
 use pyo3::{exceptions::PyValueError, prelude::*};
-use quantbt_engine::account::carry::run_budgeted_financial_carry_v1;
+use quantbt_engine::account::carry::{run_budgeted_financial_carry_v1, run_financial_carry_with_final_observer_v1};
 use quantbt_engine::account::native_currency::{run_budgeted_financial_replay_v1, FinancialObservationPlan};
 
-pub(crate) fn lower_request(
-    request: &Bound<'_, PyAny>,
-) -> PyResult<(
-    quantbt_engine::account::native_currency::FinancialReplayRequestV1,
-    Option<quantbt_engine::account::carry::CarryBundleV1>,
-    Option<quantbt_engine::account::risk::RiskRequestV1>,
-    bool,
-    Option<FinancialObservationPlan>,
-)> {
+pub(crate) struct LoweredFinancialRequestV1 {
+    pub financial: quantbt_engine::account::native_currency::FinancialReplayRequestV1,
+    pub carry: Option<quantbt_engine::account::carry::CarryBundleV1>,
+    pub risk: Option<quantbt_engine::account::risk::RiskRequestV1>,
+    pub has_orders: bool,
+    pub observations: Option<FinancialObservationPlan>,
+    pub audit: Option<crate::financial_audit_request::FinancialAuditPlanV1>,
+}
+
+pub(crate) fn lower_request(request: &Bound<'_, PyAny>) -> PyResult<LoweredFinancialRequestV1> {
     let component = crate::financial_transport::component(request)?;
     let request = &component;
+    let audit = crate::financial_audit_request::lower(request)?;
     let mut carry = carry_request::lower(request)?;
     let native = financial_request::lower(request)?;
     crate::product_request::merge(request, &native.valuation, &mut carry)?;
@@ -21,7 +23,7 @@ pub(crate) fn lower_request(
     let initial = crate::order_request::initial_risk(request, &native)?;
     let has_orders = crate::order_request::merge(request, &native, initial.as_ref(), &mut carry)?;
     let observations = crate::financial_observations::lower(request, native.valuation.as_of)?;
-    Ok((native, carry, risk, has_orders, observations))
+    Ok(LoweredFinancialRequestV1 { financial: native, carry, risk, has_orders, observations, audit })
 }
 
 #[pyfunction]
@@ -29,18 +31,28 @@ pub(crate) fn run_financial_account_v1(
     py: Python<'_>,
     request: &Bound<'_, PyAny>,
 ) -> PyResult<FinancialReplayOutputCore> {
-    let (request, carry, risk_request, _, observations) = lower_request(request)?;
-    let output = py.detach(|| {
-        let executed = if let Some(bundle) = carry {
-            run_budgeted_financial_carry_v1(request, bundle, observations)
+    let LoweredFinancialRequestV1 { financial: request, carry, risk: risk_request, observations, audit, .. } = lower_request(request)?;
+    let (output, captured) = py.detach(|| {
+        let (executed, captured) = if let Some(bundle) = carry {
+            let (executed, captured) = if let Some(plan) = audit {
+                run_financial_carry_with_final_observer_v1(request, bundle, observations, |session| plan.observe_session(session))
+            } else {
+                (run_budgeted_financial_carry_v1(request, bundle, observations), None)
+            };
+            (executed
                 .map(|(output, report, ladder)| (output, Some((report, ladder))))
-                .map_err(|failure| (failure.financial, Some((failure.report, failure.ladder))))
+                .map_err(|failure| (failure.financial, Some((failure.report, failure.ladder)))), captured)
         } else {
-            run_budgeted_financial_replay_v1(request, observations)
+            let executed = run_budgeted_financial_replay_v1(request, observations);
+            let captured = audit.and_then(|plan| match &executed {
+                Ok(output) => Some(plan.observe_account(&output.account)),
+                Err(failure) => failure.account.as_ref().map(|account| plan.observe_account(account)),
+            });
+            (executed
                 .map(|output| (output, None))
-                .map_err(|failure| (failure, None))
+                .map_err(|failure| (failure, None)), captured)
         };
-        executed.map(|(output, carry)| {
+        (executed.map(|(output, carry)| {
             let ladder = carry
                 .as_ref()
                 .map_or(&[][..], |(_, ladder)| ladder.as_slice());
@@ -48,7 +60,7 @@ pub(crate) fn run_financial_account_v1(
                 quantbt_engine::account::risk::assess_risk_v1(&output.account, request, ladder)
             });
             (output, carry, risk)
-        })
+        }), captured)
     });
     match output {
         Ok((output, carry, risk)) => {
@@ -67,18 +79,30 @@ pub(crate) fn run_financial_account_v1(
             if let Some((report, ladder)) = carry {
                 result.attach_carry(report, ladder);
             }
+            let audit_error = match (audit, captured) {
+                (Some(plan), Some(observed)) => result.attach_audit(plan, observed).err(),
+                (Some(_), None) => Some("requested audit has no final native owner observation".into()),
+                _ => None,
+            };
             match risk {
                 Some(Ok(risk)) => result.financial_risk = Some(risk),
                 Some(Err(error)) => {
                     let error = PyValueError::new_err(format!(
                         "risk assessment failed after financial replay: {error}"
                     ));
+                    if let Some(reason) = audit_error { let _ = error.value(py).setattr("quantbt_financial_audit_error", reason); }
                     let _ = error
                         .value(py)
                         .setattr("quantbt_financial_partial", Py::new(py, result)?);
                     return Err(error);
                 }
                 None => (),
+            }
+            if let Some(reason) = audit_error {
+                let error = PyValueError::new_err(format!("financial audit required output failed after committed execution: {reason}"));
+                let _ = error.value(py).setattr("quantbt_financial_audit_error", reason);
+                let _ = error.value(py).setattr("quantbt_financial_partial", Py::new(py, result)?);
+                return Err(error);
             }
             Ok(result)
         }
@@ -96,6 +120,11 @@ pub(crate) fn run_financial_account_v1(
                 if let Some((report, ladder)) = carry {
                     partial.attach_carry(report, ladder);
                     partial.lifecycle_status = "CARRY_INCOMPLETE";
+                }
+                if let (Some(plan), Some(observed)) = (audit, captured) {
+                    if let Err(reason) = partial.attach_audit(plan, observed) {
+                        let _ = error.value(py).setattr("quantbt_financial_audit_error", reason);
+                    }
                 }
                 let partial = Py::new(py, partial)?;
                 let _ = error

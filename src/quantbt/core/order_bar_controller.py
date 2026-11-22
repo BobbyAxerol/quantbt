@@ -287,12 +287,13 @@ def validate_request(request) -> bool:
             events.append(event)
     if not events:
         return False
-    from .financial_replay import FinancialReplayRequest
+    from .financial_transport import _financial_root
 
-    if type(request) is not FinancialReplayRequest or type(bundle) is not CarryBundle or type(bundle.events) is not tuple:
+    _financial_root(request)
+    if type(bundle) is not CarryBundle or type(bundle.events) is not tuple:
         raise TypeError("controller requests require exact immutable financial/carry records")
-    if type(request.schema_version) is not int or request.schema_version != 1 or type(bundle.schema_version) is not int or bundle.schema_version != 1:
-        raise ValueError("controller requires financial/carry schema version 1")
+    if type(bundle.schema_version) is not int or bundle.schema_version != 1:
+        raise ValueError("controller requires carry schema version 1")
     _count(bundle.maximum_events, "maximum_events", 1)
     if len(bundle.events) > bundle.maximum_events:
         raise ValueError("carry events exceed the declared bound")

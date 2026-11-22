@@ -17,7 +17,7 @@ def validate_fx_invalidation(request: FinancialReplayRequest) -> bool:
     """
     # Reuse the strict immutable record walk without a transport import cycle.
     from .financial_transport import (
-        _component_contracts, _error, _root, _tuple, _validate_tree,
+        _component_contracts, _error, _financial_root, _root, _tuple, _validate_tree,
     )
 
     bundle = getattr(request, "carry_bundle", None)
@@ -37,7 +37,7 @@ def validate_fx_invalidation(request: FinancialReplayRequest) -> bool:
         return False
 
     # Only feature-bearing requests gain the strict immutable ingress contract.
-    _root(request, FinancialReplayRequest, "financial")
+    _financial_root(request)
     _root(bundle, CarryBundle, prefix)
     _tuple(bundle.events, prefix + ".events")
     contracts = _component_contracts()
