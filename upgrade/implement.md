@@ -52149,6 +52149,12 @@ proof that every current fill is wrong.
 | EXM-06 | Reconcile every fix with current16.7work/performance and final16.8source/artifact/docs/privacy coverage. | Rerun only invalidated proof; affected native build requires fresh source/artifact admission. Present overall scope, remaining debt, accepted limits and economics to the owner before requesting CI/release. |
 
 **22November2026 financial audit bridge source continuation:**
+[Native-unit result](../docs/upgrades/q121-16/FINANCIAL_AUDIT_BRIDGE_NATIVE_UNIT_REPORT.md):
+current870engine/286FFI=1,156unfilteredPASS;23newincludednotadded. Exact two
+exercised binaries archived/readback,323+13source tests dependency-reused,
+0externalPythonfinance/wheel/optimizer. No new commandFAIL,existing warnings
+retained; finalhost/twohash/exactcleanup required by native result index.
+Publiccapture/actualproducer/report and16.7/16.8remainOPEN,capunadvertised.
 [Result](../docs/upgrades/q121-16/FINANCIAL_AUDIT_BRIDGE_SOURCE_REPORT.md):
 323current sourcePASS (232auditinput/84legacytransport/7guards),13custody tests,
 format/architecturePASS;23Rust witnesses authoredNOT_EXECUTED. No source-test
