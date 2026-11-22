@@ -96,17 +96,24 @@ When native observation history was explicitly retained, native-financial
 wallet buckets, native lots, reported fees and package/leg progress. They do
 not infer TWR, leg PnL or missing observations; default financial plots remain
 terminal snapshots. See the [projection contract](docs/upgrades/q121-15/public_plot_contract.md).
-Native-currency financial requests are not a supported WFO tuple: a preflight
-`WFO_NATIVE_CURRENCY_UNSUPPORTED` error prevents terminal NAV from being used
-as a nonexistent Sharpe path. Existing bars/commands/intent WFO contracts are
-qualified separately.
+Native-currency WFO is a separate opt-in through
+`quantbt.core.financial_wfo.FinancialWfoProviderV1`, explicit account/window
+clocks and the versioned daily-NAV/exact-TWR scorer. A provider builds actual
+requests, never an equity curve; independent candidate accounts remain separate
+from continuous carried deployment. Unsupported tuples reject before search:
+Mode 2 financial execution and diagnostics-first financial Mode 5 are not
+supported. Existing bars/commands/intent WFO contracts are qualified separately.
+See the [financial contract](docs/upgrades/q121-16-3/financial_wfo_contract.md),
+[bounded route qualification](docs/upgrades/q121-16-3/BOUNDED_QUALIFICATION_REPORT.md)
+and [current public-report witness](docs/upgrades/q121-16/FINANCIAL_ORIGINAL_PUBLIC_WFO_REPORT.md).
 The unreleased Q121-16.2 candidate additionally offers an opt-in
 [typed financial envelope, recorded-report ingress](docs/upgrades/q121-16-2/TRANSPORT_USAGE.md)
 and [explicit NAV observations](docs/upgrades/q121-16-2/NAV_USAGE.md).
 These reuse the existing native financial authority and reject unsupported
 schema/capability combinations. Recorded quantities never invent fills/fees;
-requested observations survive score retention. This does not activate
-financial-request WFO or claim venue authentication/calibration.
+requested observations survive score retention. An ordinary financial envelope
+does not activate the separate WFO provider or claim venue authentication/calibration;
+terminal NAV alone is never inferred to be a historical Sharpe path.
 Source qualification is Q121-15; installed-package/export qualification remains
 Q121-16. These options are not a claim about the currently published package.
 
@@ -458,6 +465,16 @@ creator-based tag/prefix/campaign/cycle/level `CANCEL_ALL` scopes on V4: filters
 apply to actual working orders at dispatch, not a prior callback snapshot.
 AMEND retains creator identity; REPLACE creates a new one. Missing capability
 rejects explicitly. See the [current scoped report](docs/upgrades/q121-16/CHRONOLOGICAL_CANCEL_SCOPE_REPORT.md).
+
+The explicit Rust intrabar route also accepts `IntrabarMultiTpPlanV1`: exact
+grid target quotas and remaining-stop/runner behavior resolve from actual entry
+fills under its declared OHLC/OLHC policy. Fresh, prepared and evaluator paths
+share the same financial contract. This is not orderbook liquidity or a partial
+parent-fill model; Python/Numba multi-TP shapes reject explicitly. See the
+[supported control matrix](docs/upgrades/q121-16/INTRABAR_MULTI_TP_PUBLIC_REPORT.md).
+Native-financial actual-fill bracket and quantity-free Close-All are separate
+opt-in lifecycles, not aliases for that intrabar plan or full venue equivalence;
+their [profiles and limits](docs/venue_execution_profiles.md) remain explicit.
 
 | Profile | Intended use | Retained output |
 |---|---|---|

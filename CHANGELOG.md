@@ -23,10 +23,20 @@ All notable changes to `quantbt-engine` are documented here.
   comparisons; its scoped owner disposition does not relabel statistical gates.
   A narrow legacy BarTouch partial reduce-only lifecycle repair is included;
   the candidate is not described as universally financial-source-unchanged.
-- Preserve existing WFO methodology/defaults and legacy APIs. Native-currency
-  financial-request WFO rejects explicitly: no historical NAV scorer is inferred
-  from terminal snapshots. Current local installed-pair qualification belongs to
-  Q121-16; remote matrices, release and public consumers require later approval.
+- Added explicit financial WFO providers with declared account/window clocks,
+  daily native-NAV/exact-TWR scoring and separate independent diagnostics versus
+  carried deployment. Ordinary financial requests do not activate this route;
+  financial Mode 2 and diagnostics-first financial Mode 5 remain unsupported.
+  Existing WFO methodology/defaults and legacy APIs are preserved; terminal NAV
+  never substitutes for missing history.
+- Added opt-in chronological OHLC execution, fill-anchored multi-TP/runner
+  contracts, recorded/attached venue subsets and quantity-free account Close-All.
+  Generic net/cross and modeled paths are not isolated/hedge inventory, observed
+  orderbook or whole-venue certification. Official closed-outcome reporting keeps
+  position episodes, actions, account periods and unavailable evidence separate.
+  Current-source artifact/installed qualification belongs to Q121-16.8; remote
+  matrices, release and publication require separate approval. Historical
+  benchmarks, failed receipts and inconclusive support are not relabeled PASS.
 
 ## [1.2.0] - 2026-10-23
 

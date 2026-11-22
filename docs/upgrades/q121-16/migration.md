@@ -22,8 +22,8 @@ silently upgrades every existing account/endpoint into a native-currency run.
 | Explicit financial request | Rust `run_financial_account_v1`, native-currency balances/debt/claims, declared schema-versioned carry/product/risk/order/liquidity/algorithm/package components |
 | Arbitrage/portfolio family facade | Uses actual supported typed family request; not independent-equity sums, universal atomicity or calibrated venue margin |
 | Generic callback | Python strategy policy; the declared native financial/execution authority remains separate from callback-language ownership |
-| Existing WFO/Mode4/Mode5 | Original schedule, sampler, selector, account continuity and information-right contracts remain; no new financial-request scorer is invented |
-| Native-currency financial request plus WFO | `WFO_NATIVE_CURRENCY_UNSUPPORTED` before expensive work; terminal NAV is not a history or a Sharpe scorer |
+| Existing WFO/Mode4/Mode5 | Original schedule, sampler, selector, scientific metric IDs, account continuity and information-right contracts remain; the financial scorer is a separate explicit version |
+| Native-currency financial WFO provider | Explicit `FinancialWfoProviderV1` builds actual requests with opening/closing/daily-grid and nominal economics identity; independent diagnostic accounts versus one carried deployment owner. Mode2 and diagnostics-first financial Mode5 reject; an ordinary financial request/envelope does not activate this route |
 | APF | Read-only retained account evidence and exact external-flow boundary valuations; no default score, capital or allocation change |
 | Canonical plots | Optional retained-fact projection, lazy Matplotlib, actual domain units/availability and additive keyword-only options; no execution replay |
 
@@ -33,6 +33,13 @@ See actual public examples in
 [completed endpoint exports](../q121-15/public_example.py) and installed
 consumer receipts indexed by this phase. These are public synthetic qualification
 controls, not private alpha economics or live venue profiles.
+
+The [financial WFO contract](../q121-16-3/financial_wfo_contract.md),
+[bounded route tests](../q121-16-3/BOUNDED_QUALIFICATION_REPORT.md) and
+[current original public-report control](FINANCIAL_ORIGINAL_PUBLIC_WFO_REPORT.md)
+have distinct evidence scopes. Missing/stale marks, FX or flow boundaries remain
+invalid; terminal NAV is not a path. Finite nominal contract support does not
+certify arbitrary carried-order policies or independent OOS economics.
 
 ## Handshake Distinctions
 
@@ -53,8 +60,10 @@ or raise at full redemption. The candidate uses a log-difference fallback only
 for that positive underflow branch. Ordinary quotient/log bits, raw accounting,
 fills, fees, objective, Ridge, sampler and WFO methodology are unchanged. Negative
 NAV remains a real loss; the correction does not clip bankruptcy or invent NAV.
-Corev1 artifacts predate this repair. Corev3 and its sdist-built wheel are the
-selected numerical source; their receipts identify exact bytes.
+Corev1 artifacts predate this repair; Corev3 and its sdist-built wheel certified
+that earlier numerical source. Those receipts remain historical, not certificates
+for later execution/report changes. The [final producer admission](FINAL_CORE_ARTIFACT_ADMISSION.md)
+registers current-source wheel/sdist qualification without rewriting old receipts.
 
 ## Rollback And Limits
 
