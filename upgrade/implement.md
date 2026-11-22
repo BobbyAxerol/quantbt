@@ -2,7 +2,7 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Current acceptance (19 November 2026 UTC):**
+**Current acceptance (22 November 2026 UTC):**
 [Current status and eight decision rows](../docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md)
 and this living dashboard supersede old status labels, never original receipts.
 Q121-16.1--16.6 are closed in their accepted local scopes;16.7/16.8 and full
@@ -12,8 +12,15 @@ P0--P3 remain open. No whole-guide/release-ready claim, CI/push or publication.
 |---|---|---|
 |16.5 /N01--N09 |Bounded scope complete:15actual Packet Aaccounts, complete source/error bounds,343distinct source/regression IDs, prefix/retention/default/copy and final custodyPASS |Strict fidelity claims BLOCKED under accepted scope; not whole-guide or artifact releasePASS |
 |16.6 /N03+Packet B |SCOPED_COMPLETE:11controls/fourpilots/five730Dshared accounts, finite paid USD conversion, economics,52visualrequests/12presets and U08consumer chain |Final affected installed-source proof belongs to16.8; accepted modeled timing/FX/fidelity limits remain explicit |
-|16.7 /N04+P0--P3 |Matched latency subgate, scoped owner/work proofs,28adopted Carry origins, compiled chronology/multi-TP, venue lowering and actual net-outcome reporting controls |Whole-work/scored-bar lineage, strict performance/Carry dependency disposition, remaining lifetimes and full P0--P3 qualification; no optimizer rerun merely to replace lost evidence |
-|16.8 /N05+successors |Earlier artifacts/installed controls stay historical; new default native c65aeaec/source has bounded public qualification |Final-source core/native pair and affected installed/portable consumers,310records/96WPs, docs/privacy/migration/handoff and remote/public gates |
+|16.7 /N04+P0--P3 |Matched latency subgate, named resource/composition and later dependency-boundary proofs,28adopted Carry origins, compiled chronology/multi-TP, venue subsets and actual net-outcome reporting controls |Consolidated whole-work/scoring/metric joins, strict performance disposition, final source applicability and supported P0--P3 closure; no new blanket soak or optimizer rerun merely to replace lost evidence |
+|16.8 /N05+successors |Earlier core artifacts/installed controls stay historical; exact native315fd984 has funded trace-counter qualification |Final-source core/native pair and affected installed consumers,310records/96WPs, docs/privacy/migration/handoff; remote/public gates require separate approval |
+
+**Owner scope reminder /22 November2026UTC:** follow only approved16.7/P0--P3,
+then16.8; do not open additional profiles, research or financial controls.
+[Current reconciliation](../docs/upgrades/q121-16/COMPLETION_SCOPE_RECONCILIATION.md)
+records existing evidence and genuine remaining gates. Historical "still
+required" journal wording alone does not enlarge the approved work. Keep all
+FAIL/UNKNOWN/INCONCLUSIVE, scientific results and16.6scoped completion intact.
 
 **Historical 14 November Packet B checkpoint, not current remaining work:**
 [Packet B actual controls](../docs/upgrades/q121-16/CONTROLLER_ACTUAL_CONTROLS_REPORT.md)

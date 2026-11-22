@@ -1,0 +1,162 @@
+{
+  "baseline": "a7e02d7",
+  "ci_release": false,
+  "commands": [
+    {
+      "argv": [
+        "/root/bobby/pool_alpha/quantbt/.venv/bin/python",
+        "-B",
+        "tools/check_docs_links.py",
+        "--check-anchors",
+        "--file",
+        "docs/upgrades/q121-16/COMPLETION_SCOPE_RECONCILIATION.md",
+        "--file",
+        "docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md",
+        "--file",
+        "docs/upgrades/q121-16/EXECUTION_REMAINING_BURNDOWN.md",
+        "--file",
+        "upgrade/implement.md"
+      ],
+      "exit_code": 0,
+      "log_sha256": "ca65673fe8e5ae9128f3a0a12340394b038214ee063c2dd91edfa61638439868",
+      "seconds": 0.8307910789735615
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 0.09921481180936098
+    }
+  ],
+  "current_source_paths": 1128,
+  "frozen_source_manifest_sha256": "5b2b2a530ea57285c67677aa9d4fcbd216b11fa637493f9c5fdd4bd633306102",
+  "gates_waived": false,
+  "historical_performance_disposition_changed": false,
+  "named_resource_bridge_count": 5,
+  "native_accounts": 0,
+  "native_builds": 0,
+  "new_benchmark_samples": 0,
+  "optimizer_proposals": 0,
+  "phase16_7_complete": false,
+  "phase16_8_complete": false,
+  "production_edits": false,
+  "remaining": [
+    "R04 consolidated route/scoring/metric/dependency qualification",
+    "R05 affected-source measurement and strict disposition",
+    "P0-P3 supported lifecycle and official metric/artifact closure",
+    "final source/artifact applicability and Q121-16.8 handoff"
+  ],
+  "required_exit_custody": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/completion-scope-reconciliation-01/final-custody.json",
+  "schema": "quantbt.q121.completion_scope_reconciliation.v1",
+  "source_applicability_qualified": false,
+  "status": "PASS_SELECTED_EVIDENCE_INTEGRITY_PHASES_OPEN",
+  "witnesses": [
+    {
+      "delta_path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/prepared-current-boundary-01/publication/final-protected-delta.json",
+      "delta_sha256": "16c7ee0024896240889b73e6a4817e40215cc5651667cd4fc4f1bff5509ad4da",
+      "historical_cleanup_status": "PASS_PREPARED_CURRENT_BOUNDARY_CUSTODY_NOT_WHOLE_PHASE",
+      "index": "prepared_current_boundary_result.json",
+      "original_status": "PASS_CURRENT_PREPARED_BOUNDARIES_NOT_NEW_SOAK",
+      "scope": "HISTORICAL_EVIDENCE_INTEGRITY_NOT_CURRENT_RUNTIME_RENEWAL",
+      "sha256": "69ba2c862352db2043644e40df2ee0262ed2fdccbb19d900101bfe5f2d10a105",
+      "terminal_path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/prepared-current-boundary-01/publication/final-custody.json",
+      "terminal_sha256": "4503e921d6eb2c3eec0aa0a711fa9b533426eede42bfdf41ba614c2a18aa55ae"
+    },
+    {
+      "delta_path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/wfo-current-boundary-01/publication/final-protected-delta.json",
+      "delta_sha256": "d10183728f4342741fe271df624e2aa9ea0ee07a2c2c26188350564536f36406",
+      "historical_cleanup_status": "PASS_WFO_CURRENT_BOUNDARY_CUSTODY_NOT_WHOLE_PHASE",
+      "index": "wfo_current_boundary_result.json",
+      "original_status": "PASS_CURRENT_SIGNAL_TARGET_WFO_BOUNDARIES_NOT_NEW_SOAK",
+      "scope": "HISTORICAL_EVIDENCE_INTEGRITY_NOT_CURRENT_RUNTIME_RENEWAL",
+      "sha256": "582ef53b873125ae40aaa06e5a28f20678ab9bab5b8f56518d0b0b220049cf91",
+      "terminal_path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/wfo-current-boundary-01/publication/final-custody.json",
+      "terminal_sha256": "4e6bc62ebd24821d326bd23db4f6ad12a54587e527dce8f872b07b350d7c80f4"
+    },
+    {
+      "delta_path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/static-current-boundary-01/publication/final-protected-delta.json",
+      "delta_sha256": "fa5677c2229f041d801b7b3b6509addf4bb5a14d3cf3414b2186c62b528ca83b",
+      "historical_cleanup_status": "PASS_STATIC_CURRENT_BOUNDARY_CUSTODY_NOT_WHOLE_PHASE",
+      "index": "static_current_boundary_result.json",
+      "original_status": "PASS_CURRENT_STATIC_OWNER_AND_SUPPORTED_REJECTION_NOT_NEW_SOAK",
+      "scope": "HISTORICAL_EVIDENCE_INTEGRITY_NOT_CURRENT_RUNTIME_RENEWAL",
+      "sha256": "75a955f15823093e330bd0f8f04d9932741fe0365c145473bb1e2f70e035ec67",
+      "terminal_path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/static-current-boundary-01/publication/final-custody.json",
+      "terminal_sha256": "b3d6c47f3233167d67db7b9ee59721a7fa4652f6053755c333c107107287fecc"
+    },
+    {
+      "delta_path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/reactive-current-boundary-01/publication/final-protected-delta.json",
+      "delta_sha256": "428d44b925890bf56293199af68acf369c2709000d5bb92ee4c850002e83f371",
+      "historical_cleanup_status": "PASS_REACTIVE_CURRENT_BOUNDARY_CUSTODY_NOT_WHOLE_PHASE",
+      "index": "reactive_current_boundary_result.json",
+      "original_status": "PASS_CURRENT_R1_DEFAULT_PROCESS_BOUNDARIES_NOT_NEW_SOAK",
+      "scope": "HISTORICAL_EVIDENCE_INTEGRITY_NOT_CURRENT_RUNTIME_RENEWAL",
+      "sha256": "05337f7c563fb3e60d351daee4d2ccd50217e7d05804aad8384b8e8bf7e5eede",
+      "terminal_path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/reactive-current-boundary-01/publication/final-custody.json",
+      "terminal_sha256": "d4ab9390e3b69b0058242a3d24642260c75e2f559f5b1e902cc0e9bde05390e5"
+    },
+    {
+      "delta_path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/routed-report-current-01/publication/final-protected-delta.json",
+      "delta_sha256": "7d845af253085f62056a797ec99a90651334431e16520b383ffe1e251b579eaf",
+      "historical_cleanup_status": "PASS_ROUTED_REPORT_CURRENT_CUSTODY_NOT_WHOLE_PHASE",
+      "index": "routed_report_current_result.json",
+      "original_status": "PASS_CURRENT_ROUTED_COLD_CONSUMERS_NOT_NEW_EXECUTION",
+      "scope": "HISTORICAL_EVIDENCE_INTEGRITY_NOT_CURRENT_RUNTIME_RENEWAL",
+      "sha256": "d94d8a9b2de8bdb32b3aadee8c5616e26c356e61cb2f8f5be2b602e6aa6f5412",
+      "terminal_path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/routed-report-current-01/publication/final-custody.json",
+      "terminal_sha256": "eca62dc80607c924f405949f771c25e07182d66eb9c47b48b8e906a91b1ae53a"
+    },
+    {
+      "index": "current_public_wfo_work_result.json",
+      "original_status": "PASS_CURRENT_MODE1_CLOSED_SOURCE_NATIVE_WORK_AND_FINANCIAL_PARITY",
+      "scope": "HISTORICAL_EVIDENCE_INTEGRITY_NOT_CURRENT_RUNTIME_RENEWAL",
+      "sha256": "0af24e341172aa90908c1914d14b37e1c22823f23815780f9a6022be0a0d95f1"
+    },
+    {
+      "index": "expected_work_population_result.json",
+      "original_status": "PASS_EXPECTED_LOGICAL_POPULATION_AND_SAVED_ACCOUNT_REPORT_JOINS_NOT_WHOLE_WFO",
+      "scope": "HISTORICAL_EVIDENCE_INTEGRITY_NOT_CURRENT_RUNTIME_RENEWAL",
+      "sha256": "821a7d76ea99417366484ddbcd2dfcdc7c7c6d75ac04f58e360c4d4bbaaf3261"
+    },
+    {
+      "index": "expected_work_failures_result.json",
+      "original_status": "PASS_EXPECTED_OBSERVER_BATCH_AND_UNSTARTED_POPULATIONS_NOT_WHOLE_PHASE",
+      "scope": "HISTORICAL_EVIDENCE_INTEGRITY_NOT_CURRENT_RUNTIME_RENEWAL",
+      "sha256": "8baac285a0bc363dd7e54f7f0dcb6ecfe245ba04e056b3e0100ff6f2d16c62cc"
+    },
+    {
+      "index": "external_metric_actual_result.json",
+      "original_status": "ACTUAL_IPC_PUBLIC_METRIC_SCOPED_PASS_WHOLE_LEDGER_OPEN",
+      "scope": "HISTORICAL_EVIDENCE_INTEGRITY_NOT_CURRENT_RUNTIME_RENEWAL",
+      "sha256": "5df12f863e0f1aa5b15359d92fd5f42a01270c9c2b9bf08ee81e219075cb4d2b"
+    },
+    {
+      "index": "mode1_current_matched_result.json",
+      "original_status": "OUTPUT_PARITY_AND_CONDITIONAL_SEGMENTED_LATENCY_PASS_OVERALL_INCONCLUSIVE",
+      "scope": "HISTORICAL_EVIDENCE_INTEGRITY_NOT_CURRENT_RUNTIME_RENEWAL",
+      "sha256": "9c211efa3144ed3c198866580479290681e0fc717cd3558b42f786472c1df5a8"
+    },
+    {
+      "index": "carry_boundary_native_result.json",
+      "original_status": "EIGHT_CURRENT_NATIVE_BOUNDARIES_PASS_RETAINED_STUDY_ORIGINAL_PROVENANCE",
+      "scope": "HISTORICAL_EVIDENCE_INTEGRITY_NOT_CURRENT_RUNTIME_RENEWAL",
+      "sha256": "d20b273bbdd86f00ad08024f0e59d8a24478272617793499862257350d4e7ba0"
+    },
+    {
+      "index": "financial_correction_source_result.json",
+      "original_status": "PASS_SOURCE_COLD_REQUIRES_FINAL_HOST_CUSTODY",
+      "scope": "HISTORICAL_EVIDENCE_INTEGRITY_NOT_CURRENT_RUNTIME_RENEWAL",
+      "sha256": "b3b6847be28b01c3970fd0333e5a3e9364824df158fcecab0fb741e63585da22"
+    },
+    {
+      "index": "financial_funded_trace_native_result.json",
+      "original_status": "PASS_FUNDED_TRACE_NATIVE_UNITS_ONE_WHEEL_PENDING_CUSTODY",
+      "scope": "HISTORICAL_EVIDENCE_INTEGRITY_NOT_CURRENT_RUNTIME_RENEWAL",
+      "sha256": "ffc90ee26227e0c0503667f8438ed5828773df949039266b4f4a23f8d137f31d"
+    }
+  ]
+}

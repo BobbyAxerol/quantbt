@@ -5,6 +5,13 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
+Current [scope reconciliation](COMPLETION_SCOPE_RECONCILIATION.md) separates
+approved remaining acceptance from possible future extensions. Later resource
+boundary joins supersede the older missing-composition list; retain the old
+receipts and their limits. Do not open additional action/correction profiles,
+financial controls or research merely because a historical journal lists them
+as a possible follow-up. The original P0--P3 requirements remain unchanged.
+
 | Owner | Already qualified | Genuinely remaining action |
 |---|---|---|
 |P0same-bar execution |Current chronological/short-gap/joint-risk controls, supported-route matrix, canonical non-null export repair and actual typed Parquet codec |Complete current installed non-null export and affected artifact joins; preserve default pandas nested-ID conversion limitation; do not demand unsupported Cartesian backend cells |
