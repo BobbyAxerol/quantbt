@@ -53017,6 +53017,29 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Affected final-source Mode1 result /2026-11-22UTC:**
+[Report](../docs/upgrades/q121-16/MODE1_FINAL_MATCHED_REPORT.md)/
+[index](../docs/upgrades/q121-16/mode1_final_matched_result.json). Exactly84calls/
+1344proposal slots, no extra conditioning/retry/build/production change.
+All15financial fields/14canonical lineage coordinates equal. Current warm
+p50/p95=0.606862/0.671086s, ratiosB0=0.976436/0.909196, RSSratio1.021600;
+locked latency subgatesPASS, whole-workINCONCLUSIVE preserved. Cold median
+2.134709s remains9.7%slowerB0. Fourteenpure/architecture/exactstage/startupPASS;
+cold84bindings/45representativefields and host/twohash/exactscratchcleanup
+required byindex. No16.6reopening/newalphastudy/wholephase/installed/CIrelease
+promotion; every historical FAIL/UNKNOWN/INCONCLUSIVE remains intact.
+
+**Affected final-source Mode1 admission /2026-11-22UTC:**
+[Finite scope](../docs/upgrades/q121-16/MODE1_FINAL_MATCHED_ADMISSION.md),
+baselinee1343c4. Only the original capture-off `wfo_mode1` workload;
+B0/ENTRY/current315native,84calls/1344proposal slots, three warmups/20ordered
+pairs/fivecold per arm. Keep recipe/seed/economics/fulloutputs and locked
+1.05/1.10/1.10gates; inactive ambiguity=None comparator explicitly tested.
+No production/build/newalpha/sampler study,16.6reopening or whole-work promotion.
+Source/architecture/exactstage/zeroaccountpreflight before timing; alloutputs/
+FAILs/costs kept. Fresh finite queue forecast and host/twohash/exactcleanup
+required. Source/runtime/remaining16.7/16.8status not inferred from this admission.
+
 **Current R1/default scalar-process bridge result /2026-11-21UTC:**
 [Report](../docs/upgrades/q121-16/REACTIVE_CURRENT_BOUNDARY_REPORT.md)/
 [index](../docs/upgrades/q121-16/reactive_current_boundary_result.json).32attempts/
