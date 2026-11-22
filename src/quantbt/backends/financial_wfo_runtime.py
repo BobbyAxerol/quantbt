@@ -7,6 +7,9 @@ from ..metrics.financial_wfo import FinancialWfoScore, score_financial_wfo
 from ..metrics.work_capture import observe_metric_call
 from ..optimization.work_capture import current_capture, work_span
 from ..optimization.work_lineage import account_scope
+from ..optimization.reactive_result_report_work import (
+    observe_original_result_report, register_financial_result, transfer_financial_result,
+)
 from .financial_replay_adapter import NativeFinancialReplayResult
 from .financial_wfo_adapter import execute_financial_wfo_account
 from ._financial_callback import FinancialCallbackPolicy
@@ -37,10 +40,11 @@ class _PermittedFinancialCallbacks(FinancialCallbackPolicy):
             return self.strategy.on_order_event(context)
 
 
-@dataclass(frozen=True, slots=True)
+@dataclass(frozen=True, slots=True, weakref_slot=True)
 class FinancialWfoResultV1(NativeFinancialReplayResult):
     score: FinancialWfoScore | None = None
 
+    @observe_original_result_report
     @observe_metric_call(source="FinancialWfoResultV1.full_report", operation="report_read")
     def full_report(self, trading_days=365, scope="auto", *, reporting=None):
         if trading_days != 365 or scope not in {"auto", "full", "test", "oos"} or reporting is not None:
@@ -118,7 +122,9 @@ def execute_financial_window(config, window):
                 opening_at_ns=plan.opening_at, closing_at_ns=request.as_of,
                 first_permitted_action_at_ns=(window.parts[0] if window.parts else window).period.first_action_at_ns,
                 closing_decision_policy="VALUATION_AND_PASSIVE_ECONOMICS_ONLY", financial_replays=0)}
-        return FinancialWfoResultV1(result.native, MappingProxyType(meta), result.observation_history, score)
+        result = FinancialWfoResultV1(result.native, MappingProxyType(meta), result.observation_history, score)
+        register_financial_result(result, identity)
+        return result
 
 
 def attach_financial_wfo_result(result, wf_result, scorer):
@@ -137,8 +143,10 @@ def attach_financial_wfo_result(result, wf_result, scorer):
         trial_table=wf_result.trial_table, candidate_table=wf_result.candidate_table,
         best_trial=wf_result.best_trial, report_scope="oos",
         prepared_scoring_cache=scorer.prepared_cache_metadata())
+    original = result
     result = replace(result, metadata=MappingProxyType({**result.metadata,
         "walk_forward": MappingProxyType(metadata), "walk_forward_result": wf_result}))
+    transfer_financial_result(original, result)
     wf_result.backtest_result = result
     scorer.release_prepared_state()
     return result

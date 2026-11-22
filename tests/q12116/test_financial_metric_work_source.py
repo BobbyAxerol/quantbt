@@ -66,6 +66,12 @@ def cold(monkeypatch):
     work = importlib.util.module_from_spec(spec)
     monkeypatch.setitem(sys.modules, spec.name, work)
     spec.loader.exec_module(work)
+    for name in ("work_capture", "reactive_result_report_work"):
+        spec = importlib.util.spec_from_file_location(package + ".optimization." + name,
+            SOURCE / "optimization" / (name + ".py"))
+        module = importlib.util.module_from_spec(spec)
+        monkeypatch.setitem(sys.modules, spec.name, module)
+        spec.loader.exec_module(module)
     path = "backends/financial_wfo_runtime.py"
     runtime = ModuleType(package + ".backends.financial_wfo_runtime")
     runtime.__package__ = package + ".backends"
@@ -157,10 +163,10 @@ def test_measurement_binding_is_existing_request_or_inherited_context(cold, pare
 def test_exact_full_report_is_a_single_precomputed_read(cold, enabled, failed):
     path = "backends/financial_wfo_runtime.py"
     parsed = tree(path)
-    recorder_import = next(node for node in parsed.body if isinstance(node, ast.ImportFrom)
-                           and node.module == "metrics.work_capture")
+    recorder_imports = [node for node in parsed.body if isinstance(node, ast.ImportFrom)
+                       and node.module in {"metrics.work_capture", "optimization.reactive_result_report_work"}]
     method = named(named(parsed.body, "FinancialWfoResultV1").body, "full_report")
-    extract([recorder_import, method], path, vars(cold.runtime))
+    extract([*recorder_imports, method], path, vars(cold.runtime))
     summary = Mock(return_value={"literal_parent": 17})
 
     class Parent:

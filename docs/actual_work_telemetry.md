@@ -69,6 +69,23 @@ sample support remain separate from native visits and unique observations.
 
 ## Financial Controller Raw Work
 
+### Original Financial Result Reports
+
+When financial/native lineage and metric capture are both enabled, reports on
+the original `FinancialWfoResultV1` retain their financial window/task/request
+context even after that task closes. The source implementation uses the existing
+capture-local weak registry, not the latest account or a new financial execution.
+The runtime's metadata-only WFO wrapper moves that association only when native,
+observation-history and score objects are unchanged. Copies, restored objects
+and a different capture do not inherit original-result reporting rights.
+
+Reports inside the same original task can run after its financial window closes;
+the still-active outer task need not be prematurely finalized. Failed/incomplete
+or conflicting original custody rejects attribution. Metric-only/unregistered
+results remain unattributed. This changes provenance only, not report values,
+account clocks or whole-study qualification. Source and actual/installed proof
+are distinct; see the [source admission](upgrades/q121-16/FINANCIAL_ORIGINAL_REPORT_SOURCE_ADMISSION.md).
+
 The current [public controller qualification](upgrades/q121-16/FINANCIAL_CONTROLLER_PUBLIC_REPORT.md)
 uses eight original SDK static/feedback accounts on the exact current wheel.
 Capture off/on preserves all non-work native fields; cross-route financial

@@ -49971,6 +49971,16 @@ No native/account/build/16.7/CI/release; whole16.6stillopen. Any gate-scope
 change must be prospective and owner-approved, never a readiness-flag rewrite.
 
 <a id="q121-16-7"></a>
+**22 November2026 R04 financial original-report source continuation:**
+[Admission](../docs/upgrades/q121-16/FINANCIAL_ORIGINAL_REPORT_SOURCE_ADMISSION.md)
+reuses the existing weak original-result registry/context for financial WFO
+reports after task closure. Saved actual metric record4 is the retained missing
+attribution witness, not a new account or financial error. Strict original bridge/
+window/task/request identity; metadata-only attachment transfer, copy isolation
+and weak release. No new profile/cache/endpoint, native/economic change or
+optimizer/account run. Source gates/custody precede separately admitted affected
+actual public/installed proof; whole R04/16.7/16.8 remain open.
+
 **Reducer exact-wheel/public-route qualification admission /2026-11-18UTC:**
 Prospective mixed-batch amendment before anyfinancialoutcome:compilednative
 contract returns completedroot/codes[0,1]/FAILEDparticipant;newPythoncapture
