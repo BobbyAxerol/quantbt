@@ -52148,6 +52148,31 @@ proof that every current fill is wrong.
 | EXM-05 | Integrate clearly named closed-trade/action win rate, count, net PnL, PF and expectancy into official metrics/show_metrics through shared reducers. Register additive/versioned default-display migration before patch; legacy state/period metrics remain explicitly labeled compatibility fields and do not change optimizer objectives. | Completed-observation counterexamples, default/opt-in/JSON/text/scope/retention tests; bar hit rate cannot substitute for closed outcomes; no hidden account replay or optional-ledger materialization on score hot paths. |
 | EXM-06 | Reconcile every fix with current16.7work/performance and final16.8source/artifact/docs/privacy coverage. | Rerun only invalidated proof; affected native build requires fresh source/artifact admission. Present overall scope, remaining debt, accepted limits and economics to the owner before requesting CI/release. |
 
+**22November2026 public-audit actual-controls result:**
+[Report](../docs/upgrades/q121-16/FINANCIAL_AUDIT_PUBLIC_CONTROLS_REPORT.md):
+12original financial invocations/12qualifiedcontrols,10publicreturns/twoexpected
+errors,current139pure/architecture/fullcoldPASS;4actualnoopcallbacks. Exact
+842aa2c9wheel reused,0accountreplay/build/optimizer. Audit/score andstatic/
+feedback moneyagree; correctionfee vintages,funding actual3notrequested10,
+openresidual/missingFX/partialerror/ownership checked.40nativecashrows/23audit
+operationrows are nottrades. Legacynewfillcounter null staysNOT_COMPARABLE,
+notzeroorfill-parityPASS. ThreeharnessFAILs/allcosts kept;A01cold-recovered
+without account rerun. Finaltwohash/host/exactcleanup requiredbyindex;
+producer/report,asyncauthority/R04/R05/remaining16.7/16.8OPEN,noCIrelease.
+
+**22November2026 public-audit actual-controls admission:**
+[Admission](../docs/upgrades/q121-16/FINANCIAL_AUDIT_PUBLIC_CONTROLS_ADMISSION.md),
+baseline34beab0, same exact842aa2c9wheel/committed owner, no newbuild/optimizer.
+Twelve tiny frozen public requests: legacy/audited/score, partial/reversal/
+correction, missingFX, static/noopfeedback, funding, originalfailure and
+capture-capacityfailure. Pure/negative/architecture then freshstage/exactorigin/
+zeroaccount plan before finance; full packet/pages/errors before assertions.
+1800commands/120percontrol,oneworker/thread,RSS512MiBsource/2GiBruntime,
+scratch256MiB/retained96+16MiB,22Nov10:00UTCstop,reserve5GiBpluswholeforecast.
+Bounded lossless explicit-page drain separate from unchanged packetcaps;
+captureCOMPLETE is not actioncompletion. Parent twohash/host/exactcleanup,
+allFAIL/costs kept; producer/report/R04/R05/16.7/16.8remainOPEN,noCIrelease.
+
 **22November2026 current public-audit native qualification:**
 [Native report](../docs/upgrades/q121-16/FINANCIAL_AUDIT_PUBLIC_NATIVE_REPORT.md):
 1,043current source/cold,876engine+336FFI=1,212RustPASS;56new included, all1,156
