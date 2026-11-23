@@ -5,6 +5,17 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
+[Typed successor](TYPED_OWNER_REPLACEMENT_REPORT.md) closes the exact missing
+current typed-owner control after explicit replacement/deadline approval:
+one new case,twoowners/threeepochs,30getters/10snapshots/fournewcoldnegatives
+PASS;threecomplete oldcases reused. Aggregate5attempts/4qualifiedcases/
+8owners/11epochs retains originaltypedUNCERTIFIED/missingreturn andallcosts.
+Owner explicitly accepted the conditional localR05exception;strictperformance
+INCONCLUSIVE stays,nooverallperformancePASS orCIrelease.13newpureguards/
+4encoderdependencyreuse,exact8eeb/d8/640package/463Rust,0build/studyreplay.
+Other33WPpartials/310/734/currentbranch/finalhandoff gates remain;finish exact
+existing-witness reconciliation before any further finite runtime admission.
+
 [Literal work-package adjudication](LITERAL_WORK_PACKAGE_ADJUDICATION_REPORT.md)
 now decides all96 original clauses:56literal satisfied/7exact-owner-bounded/
 33partial,each with its precise remainder.17pure/negative/reference guards PASS;

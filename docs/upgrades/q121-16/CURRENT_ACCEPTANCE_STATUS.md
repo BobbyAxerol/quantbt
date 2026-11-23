@@ -8,6 +8,21 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**23 November: owner-approved typed replacement qualified; R05 local exception accepted.**
+[Report](TYPED_OWNER_REPLACEMENT_REPORT.md) /
+[result](typed_owner_replacement_result.json):one new typed case/two owners/
+three epochs,originalinput/execution unchanged;loss0/reset/tiny999.9/IM20,
+all30getters/10snapshots/eightfrontiers/fullescapedhashes andfournewcold
+adversaries PASS. Three complete old controls/sixadversaries reused,notrerun.
+Aggregate5attempts/4distinctqualifiedcases/8owners/11epochs/54debits includes
+theoriginaltypedFAIL/UNCERTIFIED;missingfirstreturn/countsremainnull.
+13newpureguards plus4encoder cases dependency-reused;fresh exact8eeb/d8stage,
+640package/463Rust unchanged,0build/optimizer/fit/economicstudyreplay.
+Owner accepted conditional localR05exception;strictINCONCLUSIVE andallreceipts
+stay,nooverallperformancePASS orCIreleasegrant. Othercoveragegatesstillrequired.
+Requiredhost/twohash/exactscratchcustodyindexed;33WPpartials/310/734/final
+handoff and16.7/16.8 remainOPEN,no16.6reopening/defaultpromotion.
+
 **23 November: all96 original work-package clauses explicitly adjudicated.**
 [Report](LITERAL_WORK_PACKAGE_ADJUDICATION_REPORT.md) /
 [decisions](literal_work_package_adjudication.json):56satisfied literal role,
