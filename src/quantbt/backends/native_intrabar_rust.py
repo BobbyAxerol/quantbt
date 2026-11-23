@@ -510,16 +510,26 @@ def run_rust_intrabar_kernel(
             "report_level='score' is a direct NativeIntrabarRequestCore primitive and cannot "
             "produce the public BacktestResultV2 surface; use minimal, standard, or audit"
         )
-    payload = dict(prepared_request.request.core.execute())
-    with retained_intrabar_output(payload):
-        return _adapt_rust_intrabar_output(
-            payload=payload, prepared_request=prepared_request, tape=tape, intent=intent, account=account,
-            contract=contract, sizing_mode=sizing_mode, fixed_notional=fixed_notional,
-            equity_fraction=equity_fraction, risk_fraction=risk_fraction, qty_step=qty_step,
-            min_qty=min_qty, min_notional=min_notional, tick_size=tick_size,
-            session_policy=session_policy, session_tape=session_tape, report_level=report_level,
-            prepared_market=prepared_market, reuse_request=reuse_request,
-        )
+    from ..optimization.legacy_work_capture import direct_identity, legacy_invocation
+
+    def identity():
+        request = prepared_request.request
+        if request.signature != request.core.fingerprint:
+            raise ValueError("intrabar work request fingerprint mismatch")
+        return direct_identity(request)
+
+    with legacy_invocation(identity) as work:
+        payload = dict(prepared_request.request.core.execute() if work is None else
+                       work.call_native(prepared_request.request.core, dictionary=True))
+        with retained_intrabar_output(payload):
+            return _adapt_rust_intrabar_output(
+                payload=payload, prepared_request=prepared_request, tape=tape, intent=intent, account=account,
+                contract=contract, sizing_mode=sizing_mode, fixed_notional=fixed_notional,
+                equity_fraction=equity_fraction, risk_fraction=risk_fraction, qty_step=qty_step,
+                min_qty=min_qty, min_notional=min_notional, tick_size=tick_size,
+                session_policy=session_policy, session_tape=session_tape, report_level=report_level,
+                prepared_market=prepared_market, reuse_request=reuse_request,
+            )
 
 
 def _adapt_rust_intrabar_output(*, payload, prepared_request, tape, intent, account, contract,

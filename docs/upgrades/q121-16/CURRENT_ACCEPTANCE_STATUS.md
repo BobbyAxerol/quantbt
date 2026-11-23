@@ -8,6 +8,17 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**23 November: public intrabar actual-work source gap corrected.**
+[Report](PUBLIC_INTRABAR_WORK_SOURCE_REPORT.md),
+[result](public_intrabar_work_source_result.json): exact-body reproduction
+confirmed a bare public native call outside the existing bridge. The narrow
+opt-in fix has27final focused/571affected source tests and architecture PASS;0real
+native/account/optimizer/build calls. Default once-only dictionary execution,
+original errors/raw-output custody preserved in source tests. Current core
+artifact qualification is reopened only for the changed backend; native463pins
+and primitive RC07/RC12 owner are unaffected. Installed boundary/full-study
+off/on work remain pending, R04UNKNOWN/R05INCONCLUSIVE/16.7/16.8OPEN,noCI/release.
+
 **23 November: current direct intrabar audit resource qualifier.**
 [Report](CURRENT_INTRABAR_AUDIT_RESOURCE_REPORT.md),
 [result](current_intrabar_audit_resource_result.json):78actual native audit calls

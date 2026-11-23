@@ -5,6 +5,14 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
+[Public intrabar source successor](PUBLIC_INTRABAR_WORK_SOURCE_REPORT.md)
+corrects its bare execution boundary to the existing opt-in work bridge:
+27final focused/571affected source tests and architecture PASS, no financial run.
+Affected core artifact and actual installed public-boundary proof are now
+explicitly pending before the missing whole-study meta-off/on cost pair.
+Native d8/463inputs and primitive RC07/RC12 lifetimes are unchanged; no repeat
+of their78accounts is required. R04/R05/broad310/96handoff remain open.
+
 [Current audit-owner successor](CURRENT_INTRABAR_AUDIT_RESOURCE_REPORT.md)
 discharges the specific RC07/RC12 direct-audit journal qualifier named below:
 78actual native audit calls,15final pure nodes, complete cold packet audit and
