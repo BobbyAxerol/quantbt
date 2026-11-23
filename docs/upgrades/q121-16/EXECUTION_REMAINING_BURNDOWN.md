@@ -5,6 +5,14 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
+The [clause/witness map](ACCEPTANCE_SCOPE_MAP_REPORT.md) now reviews all310rows/
+734fields, including context/phase metadata.65bounded current named fields,
+655historical/source joins and14specific witness cards remain distinct;no
+unreviewed fields andno whole-requirement promotion.876engine/337FFIcurrent
+named execution/dependency proof verified without rerunning units or accounts.
+Resolve the specific cards and component dependency joins before any new
+bounded runtime admission;no blankettournament/soak or16.6reopening.
+
 The [current cold census](ACCEPTANCE_CURRENT_AUDIT_REPORT.md) resolves the
 310-ID/96-WP inventory and306historical pointer integrity, with four exact
 current artifact/consumer+terminal joins. It does not reissue row-level full

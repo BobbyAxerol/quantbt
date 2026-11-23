@@ -8,6 +8,17 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**23 November: actual clause/witness review map.**
+[Map report](ACCEPTANCE_SCOPE_MAP_REPORT.md):310rows/734original fields/96WP
+links;65current bounded named fields,655historical/dependency associations,
+14specific unlocated witness cards,0unreviewed. Counts include setup/metadata,
+not test/requirement PASS percentages. Exact current876engine/337FFInamed
+execution/source/log/binary custody verified cold,0new unit/account runs.
+Ten tool negatives/architecture/docs PASS;one cold generator FAIL retained,
+original reviews/maps preserved. Required inherited no-deletion custody indexed.
+Remaining scope is actual dependency/route/witness/disposition qualification,
+affected presets/current manifests/handoff,not310newstudies or16.6reopening.
+
 **22 November: original requirement and manifest census.**
 [Cold audit](ACCEPTANCE_CURRENT_AUDIT_REPORT.md):310IDs/96original WPs exact,
 306historical JSON Pointers resolved,632core/457Rust pins and four current
