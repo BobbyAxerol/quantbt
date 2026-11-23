@@ -4,6 +4,31 @@ The source API is opt-in. It does not change the strategy, executor, sampler,
 selection policy, fills or metrics. Current installed-artifact/public-factory
 qualification is separate; do not infer it from a detached ledger's schema.
 
+## Public Intrabar
+
+The [current installed public boundary](upgrades/q121-16/PUBLIC_INTRABAR_WORK_RUNTIME_REPORT.md)
+qualifies `QuantBTEndpoint.intrabar_bracket_rust` with the existing
+`capture_actual_work(..., lineage=True, legacy=True, metrics=True)` scope.
+Capture disabled keeps the original dictionary execution; enabled capture
+retains the original INTRABAR native unit and adaptation-error prefix, without
+another account. Configure account fields through `AccountConfig` and use the
+endpoint's existing `slippage_bps` input; no new endpoint keyword is introduced.
+
+The seven short terminal/protection/liquidation controls have full raw/public/
+returned-report off/on parity. Four captured native starts are observed; three
+off calls are unmeasured. This does not qualify all WFO routes or long-study
+performance. A supplied typed intent has no strategy-generation dispatch:
+the original general source helper can retain `source_spans_missing`,
+`generation_binding_missing` and UNAVAILABLE aggregate totals while its
+native unit has valid counters. Do not fabricate a generation span or infer
+source completeness from a successful account. Full WFO needs its genuine
+scheduler/generation/attempt/observer/deployment population separately.
+
+Original report-request records preserve operation/outcome/task attribution;
+their sample support can remain null. A closed empty metric owner after a
+pre-report adapter failure is distinct from a missing capture. Exact returned
+report parity is not independent revalidation of every metric definition.
+
 The [current R1/default-process bridge](upgrades/q121-16/REACTIVE_CURRENT_BOUNDARY_REPORT.md)
 retains27known captured starts/2,831committed steps/607commands-fills across
 three owners. Three off calls are unmeasured and one actively killed child's

@@ -8,6 +8,20 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**23 November: public intrabar exact artifacts and actual boundary qualified.**
+[Report](PUBLIC_INTRABAR_WORK_RUNTIME_REPORT.md),
+[result](public_intrabar_work_runtime_result.json): current640member core wheel/
+sdist/derived-wheel, two RECORD/origin targets and seven once-only public
+controls PASS the bounded contract. Native d8/463inputs reused. Six normal
+returns/one declared adapter error; four measured native starts/20steps/
+eightfills/sevencommands, off work not requested. Full native/public/report
+off/on parity and final cold calendars/returns/fills/margin/metric-call joins
+PASS; original census non-PASS/all six null totals remain for prebuilt intent.
+124unique preparation/cold nodes; all supervisor/oracle FAILs retained, zero
+account/optimizer/fit retry or native build. Final review/host custody indexed.
+Whole-study off/on/R04UNKNOWN/R05INCONCLUSIVE and310/96handoff remain OPEN;
+16.7/16.8 not complete,noCI/release.
+
 **23 November: public intrabar actual-work source gap corrected.**
 [Report](PUBLIC_INTRABAR_WORK_SOURCE_REPORT.md),
 [result](public_intrabar_work_source_result.json): exact-body reproduction

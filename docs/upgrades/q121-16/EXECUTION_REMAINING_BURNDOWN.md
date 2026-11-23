@@ -5,6 +5,15 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
+[Public intrabar runtime successor](PUBLIC_INTRABAR_WORK_RUNTIME_REPORT.md)
+closes the affected source/artifact/boundary qualifier below: one current
+core producer/two fresh targets/seven actual public requests, complete final
+cold audit and off/on raw/public/report parity. Four native starts measured;
+prebuilt generation/global six-counter totals remain explicitly unavailable.
+All original FAILs/independent review gaps and source-valid reuse retained,
+0financial retry/optimizer/fit/native build. Actual full-study off/on work and
+R04/R05/broad310/96handoff still OPEN; no repeated primitive RC07/RC12 accounts.
+
 [Public intrabar source successor](PUBLIC_INTRABAR_WORK_SOURCE_REPORT.md)
 corrects its bare execution boundary to the existing opt-in work bridge:
 27final focused/571affected source tests and architecture PASS, no financial run.
