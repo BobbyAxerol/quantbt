@@ -57242,6 +57242,23 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Risk/physical-account composition checkpoint /2026-11-23UTC:**
+[Report](../docs/upgrades/q121-16/RISK_LEG_COMPOSITION_REPORT.md),
+[overlay](../docs/upgrades/q121-16/risk_leg_composition_reconciliation.json),
+[index](../docs/upgrades/q121-16/risk_leg_composition_result.json).
+Five once-only installed native batches/six physical account partitions PASS:
+inverse actual quantized settlement plus whole-NAV analytic/three-h FD;
+call/put one-sided kink slopes with null unique Greeks; two physical accounts,
+own-cash reject and other committed fill without foreign financing/rollback.
+Four rational goldens/22negatives,34full manifest readbacks/33actual-packet
+adversaries PASS.636current core/463Rust inputs and exact prior wheels reused;
+no production/default/version change, build/optimizer/fit or account retry.
+Three pre-finance harness FAILs and sidecar preparation errors retained; review
+and inherited terminal host custody required by index.19followups now10bounded/
+5historical/1unsupported/3opencompositions,not whole-row PASSs. HDA-03/LEG-06/
+A121-21plus broader310/96applicability/routes/presets/privacy/handoff remain.
+No16.6reopening/newresearch/CI/release; R04UNKNOWN/R05INCONCLUSIVE unchanged.
+
 **Registration/attribution checkpoint /2026-11-23UTC:**
 [Report](../docs/upgrades/q121-16/REGISTRATION_ATTRIBUTION_CLOSURE_REPORT.md),
 [overlay](../docs/upgrades/q121-16/registration_attribution_reconciliation.json),

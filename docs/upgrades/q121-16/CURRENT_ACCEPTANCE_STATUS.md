@@ -8,6 +8,22 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**23 November: five actual inverse/kink/physical-account controls qualified.**
+[Report](RISK_LEG_COMPOSITION_REPORT.md),
+[overlay](risk_leg_composition_reconciliation.json): exact current installed
+artifacts, five native batch calls/six physical account partitions; zero optimizer,
+fit, build or account retry. Actual quantized inverse settlement and three-bump
+whole-NAV FD reconcile; call/put kink one-sided slopes preserve null Greeks;
+account B rejects for own-cash shortage while A's fill survives. Four rational
+goldens/22 negatives, full five-packet audit/33 actual-packet negatives PASS.
+Three pre-finance harness FAILs and sidecar preparation failures retained.
+Two reproduced P2 roster gaps are fixed in the final cold consumer without
+rerunning accounts; original review/helper retained as narrower evidence.
+Required review/host custody indexed. Three bounded subclause joins, not whole
+rows:19followups now10bounded/5historical/1unsupported/3opencompositions.
+HDA-03/LEG-06/A121-21 and broader310/96 applicability/routes/presets/handoff
+remain; no16.6reopening, new research or release, R04/R05 unchanged.
+
 **23 November: optional research registration qualified; saved attribution remains partial.**
 [Report](REGISTRATION_ATTRIBUTION_CLOSURE_REPORT.md),
 [overlay](registration_attribution_reconciliation.json): A121-17's missing

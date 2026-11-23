@@ -5,6 +5,17 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
+[Risk/account composition closeout](RISK_LEG_COMPOSITION_REPORT.md): five
+once-only installed accounts (six physical partitions), quantized inverse
+before/after settlement FD, one-sided kink/null Greeks and physical account
+reject/other-fill survival are now bounded current witnesses. Full saved packets
+and33 adversarial mutations checked; no optimizer/build/account retry. Two
+independent-review roster holes fixed in final cold validation, originals kept. All
+preparation FAILs/costs remain, required host custody indexed. Concrete remaining
+compositions: HDA-03, LEG-06, A121-21. Broader310/96 clauses/current applicability,
+public routes/presets/privacy/migration/handoff and R04UNKNOWN/R05INCONCLUSIVE
+remain; this is not full acceptance or a release authorization.
+
 [Registration/attribution closeout](REGISTRATION_ATTRIBUTION_CLOSURE_REPORT.md)
 qualifies the bounded A121-17 optional choice-registration contract:24current
 nodes, four default regressions, reviewed source, core636member artifact parity
