@@ -5,6 +5,17 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
+[Required-work certificate](REQUIRED_WORK_CERTIFICATE_REPORT.md) now joins the
+actual independent populations, original native units and28+18measurement
+records across eight case scopes, preserving22unstarted tasks and native/logical
+failure distinction. Five-account/13metric financial and seven-owner portfolio
+cohorts have exact current cold reductions;58pure/adversarial nodes/13claim
+negatives PASS, no new accounts/optimizer/JIT/build. Remaining specific gates:
+the missing matched whole-study Mode4 meta-off/on arm, current direct intrabar
+audit resource applicability RC07/RC12, and old unobserved portfolio metric
+population. Existing active full-size studies and unaffected resource scopes
+are not unrun work. Broad R04UNKNOWN/R05INCONCLUSIVE and310/96handoff stay open.
+
 [Controller execution-unit closeout](FINAL_CLAUSE_DEPENDENCY_REPORT.md) closes
 the actual R04 unit-mapping gap only:61new tests, eight saved-input/source and
 fresh installed comparisons,640-member core wheel/sdist/derived-wheel PASS;

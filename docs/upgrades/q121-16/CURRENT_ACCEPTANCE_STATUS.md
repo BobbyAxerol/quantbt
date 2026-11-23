@@ -8,6 +8,20 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**23 November: declared work/native/metric composition and final applicability.**
+[Report](REQUIRED_WORK_CERTIFICATE_REPORT.md),
+[certificate](required_work_certificate_reviewed.json): current source joins73expected
+tasks/45actual participant units/six cache readers/22unstarted tasks across eight
+separate scopes;28original metric/18outer report records retained. Separately,
+five financial accounts/six generations/13metrics and eight portfolio callers/
+seven compiled owners re-reduce exactly; zero account/optimizer/JIT/build runs.
+58final pure/adversarial nodes and13claim negatives PASS. Exact640/463sources
+unchanged. Active full-size/mature studies are present, but the matched Mode4
+meta-off/on full-study cost pair is not. RC07/RC12 retain a current audit-journal
+resource qualifier; old score/other-owner scopes are not reopened. Portfolio
+external metric population stays NOT_CAPTURED, not zero. R04UNKNOWN/
+R05INCONCLUSIVE/16.7/16.8OPEN; final independent review/host custody indexed.
+
 **23 November: explicit financial controller execution-unit qualification.**
 [Report](FINAL_CLAUSE_DEPENDENCY_REPORT.md),
 [reconciliation](final_clause_dependency_reconciliation.json):61current tests,

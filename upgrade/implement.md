@@ -57242,6 +57242,22 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Required work/applicability checkpoint /2026-11-23UTC:**
+[Report](../docs/upgrades/q121-16/REQUIRED_WORK_CERTIFICATE_REPORT.md),
+[certificate](../docs/upgrades/q121-16/required_work_certificate_reviewed.json).
+Current source joins73expected tasks/45actual participant units/six reuse
+readers/22unstarted tasks and28original metric/18outer report records in eight
+separate scopes. Financial five-account/six-generation/13metric and portfolio
+eight-caller/seven-owner cohorts reduce exactly;58final pure/adversarial nodes,
+13claim negatives PASS,0new accounts/optimizer/JIT/build. Exact640/463sources
+unchanged; final independent review and host custody indexed. Original active
+full-size/mature studies exist, but no matched Mode4 meta-off/on full-study cost
+pair was found in the registered rosters. RC07/RC12 have one current direct-
+audit journal resource qualifier; preserve unaffected score/other-owner scopes.
+Portfolio old external metric population is NOT_CAPTURED,not zero. Broad
+R04UNKNOWN/R05INCONCLUSIVE/16.7/16.8OPEN,other310/96joins/handoff remain; noCI/
+release/newresearch or automatic scope waiver.
+
 **Financial execution-unit/dependency checkpoint /2026-11-23UTC:**
 [Report](../docs/upgrades/q121-16/FINAL_CLAUSE_DEPENDENCY_REPORT.md),
 [reconciliation](../docs/upgrades/q121-16/final_clause_dependency_reconciliation.json).
