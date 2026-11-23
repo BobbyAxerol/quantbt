@@ -8,6 +8,20 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**23 November: accrued-claim and net-next-leg compositions qualified.**
+[Report](CLAIM_NEXT_LEG_COMPOSITION_REPORT.md),
+[overlay](claim_next_leg_reconciliation.json):14once-only public/native calls,
+12complete accounts/two planned INCOMPLETE spendability prefixes; zero optimizer,
+fit, build or account retry. Actual yield0.2BASE changes NAV198to218/delta-0.17to
++0.03 exactly once; partial/final payout preserves NAV/risk, locked/claim value
+cannot fund reserve. Seven sequential package controls join fees, actual net
+resource, quote budget, minima, zero/no-order and residual custody. Source59/39
+adversaries and actual14-packet/87mutation cold checks PASS; original review/
+source errors and read-budget exception retained, no retrospective resource PASS.
+Required review/host custody indexed.19followups now12bounded/5historical/
+1unsupported/1opencomposition,A121-21,not whole rows. Broad310/96 applicability/
+routes/presets/handoff and R04UNKNOWN/R05INCONCLUSIVE remain;16.8OPEN,no release.
+
 **23 November: five actual inverse/kink/physical-account controls qualified.**
 [Report](RISK_LEG_COMPOSITION_REPORT.md),
 [overlay](risk_leg_composition_reconciliation.json): exact current installed

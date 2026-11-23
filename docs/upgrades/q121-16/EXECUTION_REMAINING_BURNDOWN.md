@@ -5,6 +5,17 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
+[Claim/next-leg composition closeout](CLAIM_NEXT_LEG_COMPOSITION_REPORT.md):
+14once-only public/native controls (12complete,two expected incomplete prefixes),
+actual reward-to-cash risk/no-double-income, locked/unpaid spendability and seven
+sequential fee/resource/minimum/zero-lot controls now have bounded current
+witnesses.86full saved manifests/87actual-packet negatives checked; no account
+retry, optimizer or build. Three true source-oracle findings fixed before runtime;
+one suggested JSON error disproved, original read-budget exception retained.
+Required actual review/host custody indexed. A121-21attribution is the remaining
+concrete composition; all310/96 broader current applicability/routes/presets/
+privacy/migration/handoff and R04UNKNOWN/R05INCONCLUSIVE remain, no release.
+
 [Risk/account composition closeout](RISK_LEG_COMPOSITION_REPORT.md): five
 once-only installed accounts (six physical partitions), quantized inverse
 before/after settlement FD, one-sided kink/null Greeks and physical account

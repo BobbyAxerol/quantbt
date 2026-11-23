@@ -57242,6 +57242,25 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Claim/next-leg composition checkpoint /2026-11-23UTC:**
+[Report](../docs/upgrades/q121-16/CLAIM_NEXT_LEG_COMPOSITION_REPORT.md),
+[overlay](../docs/upgrades/q121-16/claim_next_leg_reconciliation.json),
+[index](../docs/upgrades/q121-16/claim_next_leg_result.json).
+14once-only public/native batches:12complete accounts/two planned incomplete
+spendability prefixes PASS their exact oracle. Accrual/payout risk and ordered
+journal reconcile without double income; claims/locked units cannot fund cash
+reserve, paid cash can. Seven sequential fee/resource/quote/minimum/zero-lot
+controls retain residuals and exact next-leg funds. Seven source claim goldens/
+59negatives,seven LEG decoder goldens/39negatives,14actual packet/86manifest/
+87mutation cold proof PASS. Three source-oracle issues fixed before runtime;
+one JSON finding disconfirmed; original source errors/read-budget exception
+retained,not retrospective resource PASS.636core/463Rust inputs/exact wheels
+reused,no production/default/version change,build/optimizer/fit/account retry.
+Review and inherited terminal host custody required by index.19followups now
+12bounded/5historical/1unsupported/1opencomposition,A121-21,not whole-row PASSs.
+Broader310/96applicability/routes/presets/privacy/handoff remain;R04UNKNOWN/
+R05INCONCLUSIVE,no16.6reopening/newresearch/CI/release.
+
 **Risk/physical-account composition checkpoint /2026-11-23UTC:**
 [Report](../docs/upgrades/q121-16/RISK_LEG_COMPOSITION_REPORT.md),
 [overlay](../docs/upgrades/q121-16/risk_leg_composition_reconciliation.json),
