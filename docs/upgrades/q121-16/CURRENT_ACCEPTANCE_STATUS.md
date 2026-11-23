@@ -8,6 +8,18 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**23 November: mature Mode 4 cost-pair source preparation qualified.**
+[Report](MATURE_META_COST_PAIR_PREPARATION_REPORT.md),
+[result](mature_meta_cost_pair_preparation_result.json): local matched off/active
+factory, prospective proposal/task/panel census and durable input journal;
+86 current unique source/pure nodes, static 640/463 artifact identity and
+independent 28-origin calendar model. Two reviewed validator defects reproduced
+red and corrected; original bytes, red assertions and earlier PASS receipts
+retained. Zero SDK/native imports/accounts/optimizer/fit/staging/build.
+Actual installed configuration, writer/pilot/output/full-queue admission and
+the full 7,168-slot comparative pair remain NOT_RUN, not a mature WFO PASS.
+Final host custody indexed; R04/R05/310/96 and 16.7/16.8 remain OPEN, no CI/release.
+
 **23 November: public intrabar exact artifacts and actual boundary qualified.**
 [Report](PUBLIC_INTRABAR_WORK_RUNTIME_REPORT.md),
 [result](public_intrabar_work_runtime_result.json): current640member core wheel/

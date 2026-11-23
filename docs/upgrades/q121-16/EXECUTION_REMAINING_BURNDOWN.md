@@ -5,6 +5,14 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
+[Mature cost-pair source preparation](MATURE_META_COST_PAIR_PREPARATION_REPORT.md)
+now has 86 current source/pure nodes, a matched factory, prospective input
+census and durable journal; two review counterexamples reproduced/corrected.
+No new production/math/default change, SDK/native import, account, optimizer,
+fit or build. Current artifacts remain reusable after fresh staging. Actual
+configuration/writer/pilot/queue admission and full off/active 28-by-128 studies
+remain pending; source preparation is not a substitute. R04/R05/310/96 stay open.
+
 [Public intrabar runtime successor](PUBLIC_INTRABAR_WORK_RUNTIME_REPORT.md)
 closes the affected source/artifact/boundary qualifier below: one current
 core producer/two fresh targets/seven actual public requests, complete final
