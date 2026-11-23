@@ -5,6 +5,17 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
+[Installed rejection-ledger successor](GENERATION_REJECTION_LEDGER_ARTIFACT_REPORT.md)
+closes the preceding source-only artifact action:one640member core producer/
+derived equality,two exact targets/four reviewed complete saved-study reductions,
+five measured coordinates plus callbackN/A,0financial/optimizer/model/nativebuild.
+Original four narrower cold returns/FAILs/nullledgers remain;byteparity/172-entry
+guards/current member hashes/overflow custody enforced. Remaining work is the
+finite final reconciliation:FS-A01/FS-A02,FA-RC07-AUDIT,FA-R05-OWNER and named
+T03/E121-03,T40,CAU-04 composition applicability,full310/734/96/five-manifest/
+route/preset/handoff graph. No new study merely for missing historical counters;
+R04historicalUNKNOWN/R05strictINCONCLUSIVE and acceptedfidelitylimits unchanged.
+
 [Known source-rejection predicate](GENERATION_REJECTION_LEDGER_SOURCE_REPORT.md)
 is now source-qualified:781current unique nodes,expectedred/currentASTreuse/
 architecture and14+14original exception joins. Only one package telemetry

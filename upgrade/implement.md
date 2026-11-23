@@ -53017,6 +53017,19 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Installed rejection-ledger/full-pair work qualification /2026-11-23UTC:**
+[Report](../docs/upgrades/q121-16/GENERATION_REJECTION_LEDGER_ARTIFACT_REPORT.md),
+[result](../docs/upgrades/q121-16/generation_rejection_ledger_artifact_result.json).
+Two exact targets/four reviewed full saved-study reductions;five measured
+coordinates plus callbackN/A,source2,001/2,463,native1,988/2,450,MET1,987/7,347.
+21current pure nodes/12actual-input negatives/two172-entry guard probes;
+original four narrower returns/allFAILs/nullledgers kept.0newfinance/proposals/
+fits/nativebuild/reinstall/studyretry. Actual study calls retain e768capture
+identity;current8eebcore qualifies only the installed reduction successor.
+Final FS-A01/FS-A02/FA-RC07/FA-R05and310/734/96/five-manifest joins remain;
+historicalR04UNKNOWN/R05strictINCONCLUSIVE notsilentlypromoted. Hostcustody
+indexed,16.6notreopened,16.7/16.8OPEN,noCI/release/newresearch.
+
 **Known pre-task rejection ledger source /2026-11-23UTC:**
 [Report](../docs/upgrades/q121-16/GENERATION_REJECTION_LEDGER_SOURCE_REPORT.md),
 [result](../docs/upgrades/q121-16/generation_rejection_ledger_source_result.json).
@@ -57282,6 +57295,19 @@ commit; revert only that new optimization through approved flags/artifact select
 
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
+
+**Installed rejection-ledger artifact successor /2026-11-23UTC:**
+[Report](../docs/upgrades/q121-16/GENERATION_REJECTION_LEDGER_ARTIFACT_REPORT.md),
+[result](../docs/upgrades/q121-16/generation_rejection_ledger_artifact_result.json).
+One current640member core wheel/derivedwheel8eeb1d3f,sdist1780513d;metadata/
+RECORD/privacy/two exactoutside targets/fourreviewed complete telemetry
+reductions qualified,native d8/463inputs reused. Guard/member/parity/overflow
+review gaps resolved inlocalharness;originalhelpers/four firstreturns kept.
+Noaccount/optimizer/fit/nativebuild/reinstallation orhistoricalstatusrewrite.
+Source/layout node/import scope separatefrominstalled SDK execution. Required
+host/twohash/exactscratch custody indexed. Remaining finalclause/currentness/
+310rows/734fields/96WPs/five manifests/ownerhandoff,not an optimizer rerun;
+no wholephase/portability/default/CIrelease claim.
 
 **Public intrabar current artifact/boundary checkpoint /2026-11-23UTC:**
 [Report](../docs/upgrades/q121-16/PUBLIC_INTRABAR_WORK_RUNTIME_REPORT.md),

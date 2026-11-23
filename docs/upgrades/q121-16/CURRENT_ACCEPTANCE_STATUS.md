@@ -8,6 +8,21 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**23 November: current rejection-ledger core and saved-study consumers qualified.**
+[Report](GENERATION_REJECTION_LEDGER_ARTIFACT_REPORT.md),
+[result](generation_rejection_ledger_artifact_result.json):640member core wheel/
+derivedwheel8eeb1d3f,sdist1780513d,exact metadata/RECORD/privacy and two outside
+targets;native d8/463pins reused. Four reviewed full saved-study reductions
+match complete bytes;off/active source2,001/2,463,native1,988/2,450,MET1,987/7,347.
+Five coordinates MEASURED,callbackNOT_APPLICABLE/null;old six null ledgers and
+all originalFAILs unchanged.21current pure nodes/12actual-input negatives/two
+172-entry guard probes PASS;four earlier narrower cold returns retained.
+Zero new accounts/proposals/fits/nativebuild/reinstall/study retry. Actual
+original call provenance stays e768,not relabeled as new8eeb executions.
+Required host/twohash/exactscratch custody indexed. Remaining final clause/
+currentness/310/734/96/five-manifest joins and owner handoff,not another optimizer;
+historicalR04UNKNOWN/R05strictINCONCLUSIVE preserved,16.7/16.8OPEN,noCI/release.
+
 **23 November: explicit pre-task rejection counter source correction qualified.**
 [Report](GENERATION_REJECTION_LEDGER_SOURCE_REPORT.md),
 [result](generation_rejection_ledger_source_result.json): one package reducer

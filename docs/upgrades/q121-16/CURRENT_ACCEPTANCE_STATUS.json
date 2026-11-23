@@ -22,8 +22,23 @@
       "index": "docs/upgrades/q121-16/generation_rejection_ledger_source_result.json",
       "current_unique_source_nodes": 781,
       "changed_package_sources": 1,
-      "core_artifact_and_installed_reduction": "PENDING",
+      "core_artifact_and_installed_reduction": "QUALIFIED_BY_CURRENT_INSTALLED_SUCCESSOR",
+      "current_artifact_index": "docs/upgrades/q121-16/generation_rejection_ledger_artifact_result.json",
       "financial_executions": 0,
+      "whole_phase_complete": false
+    },
+    "generation_rejection_ledger_runtime": {
+      "as_of_utc": "2026-11-23",
+      "report": "docs/upgrades/q121-16/GENERATION_REJECTION_LEDGER_ARTIFACT_REPORT.md",
+      "index": "docs/upgrades/q121-16/generation_rejection_ledger_artifact_result.json",
+      "core_wheel_sha256": "8eeb1d3f63f2ed459fafda2a2a987d8b0fa7527319073f988b706079929be780",
+      "package_source_members": 640,
+      "native_source_members": 463,
+      "reviewed_cold_reductions": 4,
+      "original_cold_returns_retained": 4,
+      "whole_derived_ledger_byte_parity": true,
+      "financial_executions": 0,
+      "original_null_ledgers_unchanged": true,
       "whole_phase_complete": false
     },
     "recorded_lifecycle_public": {
