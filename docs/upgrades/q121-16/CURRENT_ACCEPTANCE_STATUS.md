@@ -8,6 +8,21 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**23 November: full matched mature Mode 4 cost pair completed.**
+[Report](MATURE_META_COST_PAIR_RUNTIME_REPORT.md),
+[result](mature_meta_cost_pair_runtime_result.json): two original public calls,
+28origins/128attempts each,7,168slots and exactly equal native pool signatures.
+Off/active have1,988/2,450native starts,3,947/4,409logical tasks and319.662/366.730s
+public time;active actually fits/ranks15matured origins with15models/min12history.
+No financial/optimizer replay,new methodology,SDK/native change or build.
+Off post-return validator FAIL cold-recovered from complete saved output,
+not rewritten;active originalwrapperPASS.71unique source nodes/full cold and
+28source-rejection joins:each arm's14orphan generations uniquely match archived
+pre-task nonpositive-intent prunes. Original six normalized totals stay null/
+UNAVAILABLE andwhole-workINCONCLUSIVE;native rows are separate measured units.
+Source-error/consumer representation,R04/R05and310/96handoff remainOPEN.
+Required host/twohash/exactscratch custody indexed;16.6notreopened,noCI/release.
+
 **23 November: mature Mode 4 cost-pair source preparation qualified.**
 [Report](MATURE_META_COST_PAIR_PREPARATION_REPORT.md),
 [result](mature_meta_cost_pair_preparation_result.json): local matched off/active

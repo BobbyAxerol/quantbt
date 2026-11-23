@@ -5,6 +5,18 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
+[Full mature cost pair](MATURE_META_COST_PAIR_RUNTIME_REPORT.md) now completes
+the missing Task D comparative execution:two original28x128studies,7,168slots,
+equal native pools and15actual learned origins/min12matured/15models. Native
+starts1,988off/2,450active and public319.662/366.730s are measured;one descriptive
+pair is not a p50/p95gate. Off wrapperFAIL retained/cold-certified;no finance
+retry,new SDK/native/math/default/build.71unique source nodes and full cold
+joins classify all14pre-task rejected generations per arm. Remaining concrete
+telemetry issue:SDKconsumer requirement leaves six original totalsUNAVAILABLE
+despite explained pre-task rejections. Do not rewrite them;qualify that narrow
+representation and final applicability next. Broader R04/R05/310/96and16.8OPEN,
+host custody indexed,noCI/release.
+
 [Mature cost-pair source preparation](MATURE_META_COST_PAIR_PREPARATION_REPORT.md)
 now has 86 current source/pure nodes, a matched factory, prospective input
 census and durable journal; two review counterexamples reproduced/corrected.

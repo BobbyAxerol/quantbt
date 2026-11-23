@@ -53017,6 +53017,21 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Full mature Mode4 off/active cost pair /2026-11-23UTC:**
+[Report](../docs/upgrades/q121-16/MATURE_META_COST_PAIR_RUNTIME_REPORT.md),
+[result](../docs/upgrades/q121-16/mature_meta_cost_pair_runtime_result.json).
+Two original28x128publicstudies/7,168attempts,exact native pool signature parity;
+off/active1,988/2,450native starts and319.662/366.730spublictime.15actual learned
+origins/min12matured/15models;not a latency distribution/economic promotion.
+Off fullreturnedoutput cold-certified after node-validatorFAIL;originalFAIL
+kept,activewrapperPASS,nooptimizer/accountretry/SDK/nativechange/build.
+71current unique source nodes and fullcold/source joins:all14orphan generations
+perarm match original pre-task nonpositive-price prunes. SDKsixcounter totals
+remainUNAVAILABLE/null,notpartialnative sums;consumer/error representation
+needsnarrowqualification. Required host/twohash/exactscratchcustody indexed.
+TaskDmissing comparativewitness present,notwholeR04/R05/310/96/16.7/16.8PASS;
+16.6notreopened,noCI/release/default orresearch expansion.
+
 **Mature Mode4 cost-pair preparation /2026-11-23UTC:**
 [Admission](../docs/upgrades/q121-16/MATURE_META_COST_PAIR_PREPARATION.md),
 [report](../docs/upgrades/q121-16/MATURE_META_COST_PAIR_PREPARATION_REPORT.md),
