@@ -8,6 +8,18 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**23 November: API-04 explicit archive-format assertions added.**
+[Report](APF_ARCHIVE_FORMAT_ASSERTION_REPORT.md) /
+[result](apf_archive_format_assertion_result.json):five new source-layout tests
+PASS for non-JSON rejection before table access, pickle bytes falsely labeled
+JSON and the same-route valid JSON control. Pickle decoders are forbidden in
+all cases. No production/old-test modification, account/proposal/fit/build or
+installed consumer. Existing640/463source/artifact identities remain exact;
+the explicit source assertion gap is closed, not whole-row/installed security
+acceptance. Shared mutable pytest cache update is disclosed/snapshotted within
+caps,not silently deleted. Final host custody indexed;other named composition/
+consumer/current-clause joins and16.7/16.8remainOPEN,noCI/release.
+
 **23 November: final clause joins and concrete remaining proofs.**
 [Current report](FINAL_ACCEPTANCE_JOIN_REPORT.md) /
 [structured result](final_acceptance_join_result.json) supersede the older

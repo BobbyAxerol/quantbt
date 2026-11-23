@@ -57308,6 +57308,17 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**APF archive-format assertion checkpoint /2026-11-23UTC:**
+[Admission](../docs/upgrades/q121-16/APF_ARCHIVE_FORMAT_ASSERTION_ADMISSION.md),
+[report](../docs/upgrades/q121-16/APF_ARCHIVE_FORMAT_ASSERTION_REPORT.md),
+[result](../docs/upgrades/q121-16/apf_archive_format_assertion_result.json).
+API-04 explicit source gap closed byfive new tests:non-JSON descriptor rejects
+beforetableIO,disguisedpickle rejects JSON decode,validJSONsame-routepositive.
+No production/old-test change/account/optimizer/fit/build/installedconsumer;
+640/463sources/currentartifactbytesunchanged. Shared mutablepytestcache update
+snapshotted/disclosedwithinexistingcaps;hostcustodyindexed. Not whole-row/
+installedsecurityorphasePASS;othernamedproofs/handoffOPEN,noCI/release.
+
 **Final acceptance join checkpoint /2026-11-23UTC:**
 [Admission](../docs/upgrades/q121-16/FINAL_ACCEPTANCE_JOIN_ADMISSION.md),
 [report](../docs/upgrades/q121-16/FINAL_ACCEPTANCE_JOIN_REPORT.md),

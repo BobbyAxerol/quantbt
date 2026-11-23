@@ -4,6 +4,20 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "apf_archive_format_assertion": {
+      "as_of_utc": "2026-11-23",
+      "report": "docs/upgrades/q121-16/APF_ARCHIVE_FORMAT_ASSERTION_REPORT.md",
+      "index": "docs/upgrades/q121-16/apf_archive_format_assertion_result.json",
+      "current_new_source_nodes": 5,
+      "explicit_source_assertion_gap": "CLOSED_NON_JSON_AND_DISGUISED_PICKLE_WITH_JSON_CONTROL",
+      "production_source_changes": 0,
+      "old_source_tests_unchanged": true,
+      "financial_executions": 0,
+      "builds": 0,
+      "installed_consumers": 0,
+      "whole_requirement_pass": false,
+      "whole_phase_complete": false
+    },
     "final_clause_join": {
       "as_of_utc": "2026-11-23",
       "report": "docs/upgrades/q121-16/FINAL_ACCEPTANCE_JOIN_REPORT.md",

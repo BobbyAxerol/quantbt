@@ -5,6 +5,14 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
+[API-04 source-assertion successor](APF_ARCHIVE_FORMAT_ASSERTION_REPORT.md)
+closes the explicit non-JSON/pickle negative-test gap in the named review
+below:five new current tests PASS,including same-route JSON positive control;
+no production/old-test changes/account/proposal/fit/build/installed target.
+Current reader bytes match retained distributions. Broader final-row/installed
+security joins remain separate. Shared pytest node-ID cache update is preserved
+and disclosed within caps;host custody required byindex,noCI/release.
+
 [Final clause reconciliation](FINAL_ACCEPTANCE_JOIN_REPORT.md) now joins
 FS-A01/FS-A02 to the actual 28x128 off/active pair and installed full work
 reduction;FA-RC07-AUDIT to78calls/exact direct-owner dependency reuse.
