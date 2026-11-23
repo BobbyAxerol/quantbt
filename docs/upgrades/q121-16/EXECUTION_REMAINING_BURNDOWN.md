@@ -5,6 +5,15 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
+[Closed-HTF conformance](CLOSED_HTF_PREFIX_REPORT.md) adds the named CAU-03
+caller-owned protocol witness:26pure/eightcoldnegatives,fouronce-only native
+accounts/95feature records,raw account/feature/command joins and actual prefix/
+timezone/gap contrasts. No optimizer/fit/replay/build/network. Classic-V3 public
+bar coordinate plus source-matched pricing/descriptor is a composed contract
+proof,not a directOPENjournal. Generic external HTF services/other routes are
+not promoted. This named gap is no longer unrun; ATM-10 and final affected
+artifact/manifest/route/handoff obligations remain.
+
 [Combined hedge qualification](COMBINED_HEDGE_QUALIFICATION_REPORT.md) adds
 three current-source matched installed controls for HDA-10/HDA-12:exact
 cumulative retry during cancel-pending preserves fills/fees/knowledge/actions;

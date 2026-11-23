@@ -8,6 +8,18 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**23 November: closed-HTF prefix conformance on the actual native route.**
+[Report](CLOSED_HTF_PREFIX_REPORT.md):26pure/eightcoldnegative checks and
+fouronce-only native accounts PASS.95feature records preserve complete-bin
+closure, UTC/DST parity, consecutive warmup, stale/gap flags and suffix-prefix
+invariance; original graphs join to account, feature and command views. Zero
+optimizer/fit/replay/build/network. Independent review warnings retained and
+followed by raw joins/exact index-clock assertions. Classic-V3 phase evidence
+is explicitly composed,not an exported OPEN journal or physical-ns claim.
+This is a caller-owned example/protocol witness for CAU-03,not a generic SDK
+HTF service or new alpha study. Terminal host custody required by index.
+ATM-10/finalmanifest-route/affectedAPFartifact/handoff remain open,no release.
+
 **23 November: combined late-report/retry and hedge-deadline controls.**
 [Report](COMBINED_HEDGE_QUALIFICATION_REPORT.md):three source-matched installed
 account owners/nine fills, zero replay/optimizer/build/network. HDA-10 baseline
