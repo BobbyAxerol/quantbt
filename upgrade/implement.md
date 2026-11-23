@@ -57242,6 +57242,24 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Current acceptance integration /2026-11-23UTC:**
+[Admission](../docs/upgrades/q121-16/FINAL_ACCEPTANCE_INTEGRATION_ADMISSION.md),
+[report](../docs/upgrades/q121-16/FINAL_ACCEPTANCE_INTEGRATION_REPORT.md),
+[matrix](../docs/upgrades/q121-16/current_acceptance_integration.json),
+[index](../docs/upgrades/q121-16/final_acceptance_integration_result.json).
+Exact310IDs/734fields/96WPs and five originals preserved;635current coremembers/
+463Rustinputs,per-component8/20changed+3/6added scopes and current parent/APF
+named joins checked without runtime/build.1,405JUnit/91MiBlookup locates636of651
+selected names across146requirements,not newPASScounts. Thirty boundary/three
+source-invalidation negatives PASS; original source FAIL and11stale references
+on three changed files retained. Four open administrative cards were not the
+full remaining behavioral roster:19explicit inherited follow-ups plus exact
+dependency/public-route/oracle/mutation joins remain. Reuse exact saved evidence
+first; only genuinely absent required execution needs a finite new admission.
+Required inherited hostcustody indexed;16.8/fullacceptanceOPEN,R04UNKNOWN/
+R05INCONCLUSIVE/accepted profile limits unchanged,no study rerun/16.6reopening/
+newresearch/CI/release.
+
 **Public-parent/APF installed checkpoint /2026-11-23UTC:**
 [Admission](../docs/upgrades/q121-16/ATOMIC_PARENT_INSTALLED_QUALIFICATION_ADMISSION.md),
 [report](../docs/upgrades/q121-16/ATOMIC_PARENT_INSTALLED_QUALIFICATION_REPORT.md),

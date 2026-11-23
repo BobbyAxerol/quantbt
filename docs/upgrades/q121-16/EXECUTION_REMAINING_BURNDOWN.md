@@ -5,6 +5,18 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
+[Current acceptance integration](FINAL_ACCEPTANCE_INTEGRATION_REPORT.md) now
+pins exact635core/463Rust dependencies, per-manifest data/source/artifact axes
+and named parent/APF current proofs, preserving all310IDs/734fields/96WPs.
+The remaining scope is not just four administrative cards:19explicit inherited
+behavioral subclauses and their exact dependency/public-route/oracle/mutation
+joins remain in `current_acceptance_integration.json`. Source definitions and
+636located names are not full current execution certificates. Eleven historical
+references changed on three files and remain invalidated,not silently repinned.
+Next:targeted existing-witness reuse for the listed follow-ups; only genuinely
+missing required controls receive a bounded execution admission. No repeat of
+completed studies,parent accounts/APF consumers or reopening16.6;no release.
+
 [Installed parent/APF qualification](ATOMIC_PARENT_INSTALLED_QUALIFICATION_REPORT.md):
 18actual public controls/158cold comparisons now qualified,not an unrun queue.
 C01retained output cold-recovered; no financial replay. Sixteen actual snapshot

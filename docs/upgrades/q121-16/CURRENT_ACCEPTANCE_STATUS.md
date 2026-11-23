@@ -8,6 +8,20 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**23 November: current310/96manifest/dependency integration and named-receipt lookup.**
+[Report](FINAL_ACCEPTANCE_INTEGRATION_REPORT.md):all310IDs/734fields/96WPs and
+five originals preserved; current parent/APF joins supersede only their named
+pending scopes.635core members/463Rust inputs current;8existing core/20Rust
+changes plus3/6additions are explicit,not blanket runtime requalification.
+Thirty boundary/three invalidation negatives PASS; one retained source guard
+FAIL correctly exposed11old references on three changed files. Sealed lookup
+read1,405JUnit files/91MiB, locating636of651selected names across146requirements;
+these are not new tests or PASS counts. Critically,four old open cards did not
+exhaust behavioral obligations:19explicit inherited subclause follow-ups plus
+exact dependency actions remain. Locate/reuse first; missing mandatory execution
+needs a finite admission,no repeated studies. Three-axis limits/R04UNKNOWN/
+R05INCONCLUSIVE unchanged;required hostcustody indexed,16.8OPEN,no release.
+
 **23 November: actual atomic-parent and affected APF installed qualification.**
 [Report](ATOMIC_PARENT_INSTALLED_QUALIFICATION_REPORT.md):18presealed public
 accounts completed once,158retained cold comparisons;16actual owned/readonly
