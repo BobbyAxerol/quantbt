@@ -5,6 +5,18 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
+[Final scope/parent review](FINAL_SCOPE_AND_PARENT_CONTRACT_REPORT.md) now
+consolidates exact310IDs/734fields/96WPs and five original manifest mappings.
+The additive data-final binding is structured;69bounded current fields,
+661historical/dependency associations and four specific open cards are not
+requirement PASS counts.16claim-boundary negatives/architecture PASS,zero
+accounts/optimizer/build or library changes. ATM-10source gap confirmed:
+parent quantity commands/revisions and generation-safe queued/late feedback
+are absent; childcancel/quote revoke cannot substitute. The linked proposal
+is design only,so next is finite in-scope source implementation admission,
+then affected artifacts/public controls. Final clause/route/preset/dependency
+joins, changed APF artifact and handoff remain;R04/R05not promoted,no16.6rerun.
+
 [Closed-HTF conformance](CLOSED_HTF_PREFIX_REPORT.md) adds the named CAU-03
 caller-owned protocol witness:26pure/eightcoldnegatives,fouronce-only native
 accounts/95feature records,raw account/feature/command joins and actual prefix/

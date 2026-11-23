@@ -8,6 +8,20 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**23 November: five-manifest/310-ID/96-WP consolidation and actual parent gap.**
+[Cold report](FINAL_SCOPE_AND_PARENT_CONTRACT_REPORT.md) and
+[structured successor](final_scope_reconciliation.json) preserve734original
+fields:69bounded current named,661historical/dependency, four specific open
+cards and zero unreviewed. These are field dispositions,not PASS percentages.
+The data-final prose pointer now has a structured additive source/fixture/
+route/oracle/artifact mapping; original five manifests are unchanged. Sixteen
+claim-boundary negatives/architecture PASS,zero runtime or library changes.
+ATM-10has a confirmed missing parent-command/revision surface,not a runtime
+failure; [contract](ATOMIC_PARENT_CONTROL_CONTRACT_PROPOSAL.md) is design only.
+ACC-01/09/12full obligations, affected APF artifacts and exact dependency/route/
+handoff work remain open. R04UNKNOWN/R05INCONCLUSIVE and accepted fidelity
+limits stay unchanged. Required inherited host custody is indexed,no release.
+
 **23 November: closed-HTF prefix conformance on the actual native route.**
 [Report](CLOSED_HTF_PREFIX_REPORT.md):26pure/eightcoldnegative checks and
 fouronce-only native accounts PASS.95feature records preserve complete-bin
