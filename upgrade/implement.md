@@ -57242,6 +57242,25 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Behavioral witness/public edge checkpoint /2026-11-23UTC:**
+[Report](../docs/upgrades/q121-16/BEHAVIORAL_WITNESS_RECONCILIATION_REPORT.md),
+[structured overlay](../docs/upgrades/q121-16/behavioral_witness_reconciliation.json),
+[index](../docs/upgrades/q121-16/behavioral_witness_result.json).
+Five actual installed APF calls/two completed-report successors PASS; deposit
+dependence, constant cash, late/missing/stale coverage, supplied environment
+segments, overlapping support and public undefined/no_loss metrics are bounded
+current witnesses. Full-output cold audit/nineteen claim negatives/architecture
+PASS; no financial account, optimizer, fit, build or successful consumer rerun.
+Original explicit-sampling fixture FAIL and publication-order link FAIL kept;
+separate daily/exact-binary successors do not certify the old1/8fixture.
+Exact19inherited follow-ups preserved: six bounded current rows, five located
+historical details, one existing unsupported built-in schedule boundary and
+seven remaining composition/revision/attribution items. Not whole-row PASSs or
+all remaining310/96work; current applicability/broader clauses/route/preset/
+privacy/migration/handoff remain. Required inherited host custody indexed.
+R04UNKNOWN/R05INCONCLUSIVE/accepted profile limits stay; no16.6reopening/new
+research/CI/release/defaultpromotion or production patch.
+
 **Current acceptance integration /2026-11-23UTC:**
 [Admission](../docs/upgrades/q121-16/FINAL_ACCEPTANCE_INTEGRATION_ADMISSION.md),
 [report](../docs/upgrades/q121-16/FINAL_ACCEPTANCE_INTEGRATION_REPORT.md),

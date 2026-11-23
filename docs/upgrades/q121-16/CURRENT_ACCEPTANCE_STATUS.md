@@ -8,6 +8,23 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**23 November: seven bounded public edge controls and exact witness recovery.**
+[Report](BEHAVIORAL_WITNESS_RECONCILIATION_REPORT.md),
+[structured overlay](behavioral_witness_reconciliation.json): five installed APF
+calls and two completed-report successors PASS on exact current artifacts;
+zero financial accounts, optimizer proposals, fits or builds. Deposit-neutral
+dependence, constant correlation, missing/stale/late coverage, separate supplied
+environments, overlapping support and degenerate public metrics are now actual
+bounded witnesses, not pending executions. Full saved-output audit and nineteen
+claim negatives PASS. Original metric fixture ingress FAIL and documentation
+publication-order FAIL retained; no successful public case was rerun.
+Six inherited rows have bounded current subclauses; five exact historical
+execution details and the existing unsupported dynamic-schedule boundary were
+located. Seven public composition/revision/attribution obligations remain, plus
+historical applicability and other310/96clause/route/preset/handoff work; this is
+not seven whole-row PASSs or a new scope waiver. Required host custody is indexed.
+R04UNKNOWN/R05INCONCLUSIVE and accepted profile limits unchanged;16.8OPEN.
+
 **23 November: current310/96manifest/dependency integration and named-receipt lookup.**
 [Report](FINAL_ACCEPTANCE_INTEGRATION_REPORT.md):all310IDs/734fields/96WPs and
 five originals preserved; current parent/APF joins supersede only their named

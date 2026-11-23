@@ -5,6 +5,19 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
+[Public edge/witness reconciliation](BEHAVIORAL_WITNESS_RECONCILIATION_REPORT.md)
+supersedes the pending status only for five actual APF controls and two public
+completed-report successors: full outputs and nineteen cold claim negatives
+PASS, zero financial accounts/optimizer/fits/builds. Six inherited rows gain
+bounded current public subclauses; five exact historical callback/reset/triangle/
+posting/prefix details are located, not automatically final-wheel qualified.
+CAU-11 retains its existing unsupported built-in boundary, not a new refit API.
+Remaining concrete compositions are HDA-03/05/06 and LEG-06/09; A121-17requires
+an exact revision-label control and A121-21an authoritative residual-ledger join.
+These seven items do not exhaust current dependency/broader-clause/310-ID/96-WP/
+route/preset/privacy/handoff work. All old FAILs/nonpass/profile limits remain.
+Do not rerun the seven consumers,18parent accounts or completed studies.
+
 [Current acceptance integration](FINAL_ACCEPTANCE_INTEGRATION_REPORT.md) now
 pins exact635core/463Rust dependencies, per-manifest data/source/artifact axes
 and named parent/APF current proofs, preserving all310IDs/734fields/96WPs.
