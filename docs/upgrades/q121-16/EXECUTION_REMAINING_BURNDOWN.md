@@ -5,6 +5,15 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
+[Public parent source preparation](ATOMIC_PARENT_PUBLIC_PREPARATION_REPORT.md):
+18source request/golden packets sealed;88unique PASS/197subtests and source
+origin/architecture gates PASS,zero native/accounts/build/optimizer. Capture
+explicitly handles the new parent method skipped by the generic raw codec.
+Before18actual controls:raw independent joins,ownership/retention/prefix and
+whole-output admission,then final affected core/APF artifact+installed proof.
+Input-size/synthetic protocol PASS is not a native output/financial certificate.
+ATM-10/16.8remainOPEN;no study rerun,16.6reopening or release.
+
 [Atomic parent native checkpoint](ATOMIC_PARENT_NATIVE_REPORT.md):896engine/
 339FFI exact named PASS;521unchanged Python source cases reused. One default
 release wheel and fresh metadata-only surface PASS,not a public economic-control

@@ -8,6 +8,17 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**23 November: public parent request/oracle/capture source preparation.**
+[Report](ATOMIC_PARENT_PUBLIC_PREPARATION_REPORT.md):18immutable actual-source
+requests/literal goldens sealed,largest input7,256bytes;88unique PASS nodes/
+197subtests and architecture PASS. Source contracts enforce spot+linear units,
+gross risk, fees and separate clocks; explicit parent-getter capture preserves
+base/None/errors.29source modules,no SDK/native/account/build/optimizer.
+Native-known prefix and terminal-versus-cancellation wording fixed before
+outcomes. Input size/synthetic getter tests do not prove native output bounds
+or ownership. Raw oracle/output admission,affected core/APF artifacts and
+18actual controls remain; ATM-10/16.8OPEN. Required host custody indexed.
+
 **23 November: atomic parent native units and exact release surface.**
 [Native report](ATOMIC_PARENT_NATIVE_REPORT.md):896engine/339FFI named tests
 PASS;521unchanged Python cases reused,not rerun. One default offline release
