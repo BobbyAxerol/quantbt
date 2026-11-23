@@ -1,9 +1,19 @@
 # Remaining Execution Acceptance Burndown
 
-22 November 2026. Current requirement/evidence reconciliation under approved
+23 November 2026. Current requirement/evidence reconciliation under approved
 P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
+
+The [capital-risk/metric closure](ACCEPTANCE_RISK_METRIC_CLOSURE_REPORT.md)
+adds actual source/public witnesses for the earlier I72-01/API-08/I72-15
+portions:70selected current tests, units/signedscaling/nullstatuses/fullcanonical
+legacy parity. Three APF package files now differ from the old coreartifact;
+affected producer/installed APF qualification is required after source freeze.
+This is not a new economic study or a reason to repeat valid execution accounts.
+HDA10/HDA12 follow-ups are feasible on existing contracts; atomic parent-control
+composition is not exposed and remains a separate software/scope decision.
+No parent-control PASS is inferred from canceling a child or an adjacent test.
 
 The [additive witness reconciliation](ACCEPTANCE_WITNESS_RECONCILIATION_REPORT.md)
 locates four existing exact source/historical witnesses among11reviewed

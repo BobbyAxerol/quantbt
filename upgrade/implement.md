@@ -57242,6 +57242,22 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Capital-risk/metric-status source closure /2026-11-23UTC:**
+[Admission](../docs/upgrades/q121-16/ACCEPTANCE_RISK_METRIC_CLOSURE_ADMISSION.md),
+[report](../docs/upgrades/q121-16/ACCEPTANCE_RISK_METRIC_CLOSURE_REPORT.md),
+[index](../docs/upgrades/q121-16/acceptance_risk_metric_result.json).
+I72-01/API-08 fixed-capital APF model-risk units now in fullJSON/Markdown;
+originalrisk/covariance/weights/returns unchanged,once-onlyrisk reuse. Exact
+I72-15 populationstatus/count/reason tests;70selected currentPASS,expected
+missing-fieldRED/coldreaderFAIL retained,11completecapsules/canonicallegacyparity,
+0native/accounts/optimizer/build/network. Fourpubliccurrency/zero/overflow/
+underflowcontrols follow independentreview's scope warning. Two existing APF
+packagefiles changed/oneadded:affected coreproducer/installed APFproof required
+after sourcefreeze;oldreceipts/unaffectedexecutions preserved,noNative rebuild.
+Required inheritedhostcustody/source-docpreimages/scratchreceipt indexed.
+Combinedhedge/deadlinefollow-ups/sourceHTF/manifests/atomicparent scope remain;
+no newphase,scope waiver,16.6reopening orreleaseclaim.
+
 **Existing witness reconciliation /2026-11-23UTC:**
 [Admission](../docs/upgrades/q121-16/ACCEPTANCE_WITNESS_RECONCILIATION_ADMISSION.md),
 [report](../docs/upgrades/q121-16/ACCEPTANCE_WITNESS_RECONCILIATION_REPORT.md),

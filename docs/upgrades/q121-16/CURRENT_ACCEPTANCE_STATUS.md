@@ -1,12 +1,27 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
-22 November 2026, UTC. **PARTIAL_ACCEPTANCE / 16.5_SCOPED_COMPLETE / 16.6_SCOPED_COMPLETE / 16.7_AND_16.8_OPEN**.
+23 November 2026, UTC. **PARTIAL_ACCEPTANCE / 16.5_SCOPED_COMPLETE / 16.6_SCOPED_COMPLETE / 16.7_AND_16.8_OPEN**.
 This is the current-status reconciliation under existing Q121-16.5--16.8 and
 N01--N05, not a new phase, execution grant or replacement receipt. The unified
 [plan](../../../upgrade/implement.md#q121-night-package) remains authoritative.
 Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
+
+**23 November: capital-risk/report omission and exact metric-status source closure.**
+[Report](ACCEPTANCE_RISK_METRIC_CLOSURE_REPORT.md):APF fullJSON/Markdown now
+carry fixed-capital model variance/volatility and signed contributions, units/
+interval/basis, explicit missing/currency/zero/numeric statuses.70selected
+current source tests PASS (36targeted+30regression+4public boundaries), expected
+missing-field RED retained,zero native/account/optimizer/build/network.
+Two full pre/post controls have unchanged canonical legacy values/types;
+11complete captures read back. Independent static review has no correctness
+findings; its helper-only limit was followed by actual public controls.
+Two existing APF package files changed/one added:the earlier coreartifact is
+not a certificate for this new view; affected final producer/installed APF proof
+remains required after source freeze. No native rebuild or study rerun implied.
+Other behavioral/manifest/route/disposition work remains open,including the
+unexposed atomic parent-control composition;no scope reduction/fullPASS.
 
 **23 November: existing witness reconciliation, no financial replay.**
 [Additive report](ACCEPTANCE_WITNESS_RECONCILIATION_REPORT.md):11behavioral

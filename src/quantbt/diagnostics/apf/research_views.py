@@ -49,6 +49,22 @@ def markdown_analysis(analysis):
             f"Fit cutoff: {fit['fit_available_at_ns']} UTC ns; training observations: {fit['observations']}.",
             f"Allocator: {fit['weights']['policy']}; weights: {fit['weights']['weights']}; residual cash: {fit['weights']['cash_weight']}.",
             f"Risk estimator: {fit['covariance']['estimator']}; status: {fit['covariance']['status']}."]
+        capital = allocator.get("capital_risk")
+        if capital is not None:
+            currency = escape(capital["currency"]).replace("|", "\\|").replace("\n", " ").replace("\r", " ")
+            lines += ["", "### Fixed-Capital Model Risk", "",
+                f"Status: {capital['status']}; fixed opening capital: {capital['capital']} {currency}; interval: {capital['interval_ns']} ns.",
+                "Frozen train model, not current-NAV risk, not realized PnL or an execution certificate."]
+            if capital["status"] == "VALID":
+                lines += [f"Model variance: {capital['variance']:.8g} {currency}^2; volatility: {capital['volatility']:.8g} {currency} per interval.",
+                    "", f"| Component | Variance ({currency}^2) | Volatility ({currency}) |",
+                    "| --- | ---: | ---: |"]
+                for key, var, vol in zip(fit["run_keys"], capital["variance_components"], capital["volatility_components"], strict=True):
+                    label = escape(key["run_id"]).replace("|", "\\|").replace("\n", " ").replace("\r", " ")
+                    lines.append(f"| {label} | {var:.8g} | {vol:.8g} |")
+                lines += ["Signed hedge contributions are retained; their sums reconcile to the model totals."]
+            else:
+                lines += ["Reason: " + str(capital["reason"])]
     factor = analysis["factor_replication"]
     lines += ["", "Factor/replication status: "+factor["status"]]
     if "oos_r2_train_mean_baseline" in factor:

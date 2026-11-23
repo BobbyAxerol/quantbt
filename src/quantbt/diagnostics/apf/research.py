@@ -8,6 +8,7 @@ from .contribution import baseline_weights, contribution
 from .contracts import RunKey
 from .errors import EvidenceError
 from .models import fit_research, replication, risk_components
+from .capital_risk import capital_risk
 from .recipes import APFMandate, APFRecipe
 from .research_inputs import aligned, series_map
 from .research_metrics import path_metrics
@@ -85,8 +86,13 @@ def build_research(result, *, recipe, candidate, baseline=None, mandate=None, tr
             cost = mandate.allocator_cost_per_period if mandate is not None else 0.
             y = joint["values"]@np.asarray(weights)+fit.data["weights"]["cash_weight"]*cash_return-cost
             frozen = path_metrics(y,joint["intervals"],plan["reporting_currency"],plan["year_days"],recipe.tail_mass)
+            return_risk = risk_components(fit.data["covariance"]["matrix"], weights)
             allocator = dict(status="FROZEN_TRAIN_ONLY_RESEARCH_NOT_DEPLOYABLE",fit=fit.data,
-                evaluation=frozen,risk=risk_components(fit.data["covariance"]["matrix"],weights),
+                evaluation=frozen,risk=return_risk,
+                capital_risk=capital_risk(return_risk,
+                    capital=mandate.initial_capital if mandate is not None else None,
+                    currency=plan["risk_numeraire"], reporting_currency=plan["reporting_currency"],
+                    interval_ns=plan["frequency_ns"]),
                 cash_return_assumption=cash_return,allocator_cost_assumption=cost,
                 size_selection="NO_EVALUATION_WINNER_SELECTION; IN_SAMPLE_EXPANSION_IS_NOT_EDGE")
             if refs:

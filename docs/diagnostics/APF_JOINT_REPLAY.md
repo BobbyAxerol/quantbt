@@ -6,6 +6,28 @@ are unchanged.
 
 ## Two Different Questions
 
+### Fixed-Capital Risk Units
+
+When an APF research allocator has a qualified train-only covariance, its full
+JSON and Markdown include `analysis.allocator.capital_risk`. The existing
+dimensionless `risk` result is unchanged. With explicitly declared fixed
+opening capital C, variance and its signed components scale by C squared;
+volatility and its Euler components scale by C. Currency, interval, component
+order and capital basis accompany the values. For example, scaling20,000USD
+to200,000USD multiplies model volatility by10, not100, while variance scales
+by100. Return dependence and the fitted allocation procedure do not change.
+Here C is `APFMandate.initial_capital` in the matching declared APF analysis
+return/risk currency, not automatically a native wallet balance.
+
+This is a fixed-capital, frozen-train model view per declared interval, not
+current-NAV risk, realized PnL attribution, VaR/ES, annualized risk or executable
+joint-account evidence. Signed hedge components are retained. Missing capital
+or interval, or a mismatch between return currency and risk numeraire, yields
+an explicit unavailable reason; display FX is never used as a peg or a new
+risk-return panel. Zero variance and unrepresentable numeric values keep their
+own statuses and null volatility/invalid values. This view does not change
+weights, estimation, scores, capital, orders or default account metrics.
+
 `apf(..., analysis_recipe=..., mandate=...)` still computes the declared
 independent-sleeve return screen. Its weighted return paths are not actual
 shared-account executions.
