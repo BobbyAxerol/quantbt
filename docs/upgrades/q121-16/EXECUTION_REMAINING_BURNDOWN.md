@@ -5,6 +5,14 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
+[Current audit-owner successor](CURRENT_INTRABAR_AUDIT_RESOURCE_REPORT.md)
+discharges the specific RC07/RC12 direct-audit journal qualifier named below:
+78actual native audit calls,15final pure nodes, complete cold packet audit and
+234money negatives PASS. Three declared post-native adapter faults retained;
+score/optimizer/fit/build calls0. Finite plateau and wrapper/OS ownership only,
+not universal leak freedom or fullWFO cost. Existing other-owner scopes remain
+reusable. Matched full-study off/on and R04/R05/310/96handoff still OPEN.
+
 [Required-work certificate](REQUIRED_WORK_CERTIFICATE_REPORT.md) now joins the
 actual independent populations, original native units and28+18measurement
 records across eight case scopes, preserving22unstarted tasks and native/logical

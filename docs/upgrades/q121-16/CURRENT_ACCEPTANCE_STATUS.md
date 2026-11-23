@@ -8,6 +8,18 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**23 November: current direct intrabar audit resource qualifier.**
+[Report](CURRENT_INTRABAR_AUDIT_RESOURCE_REPORT.md),
+[result](current_intrabar_audit_resource_result.json):78actual native audit calls
+(3fresh references/72reuse/3fresh recoveries),15final source tests and full
+78-packet cold audit/234money negatives PASS in the bounded RC07/RC12 scope.
+Accounting, actual work, escaped outputs and wrapper/OS ownership reconcile;
+RSS at32/48/64audit calls is176,693,248B, spread/slope0. Exact640/463sources and
+current artifacts unchanged,0optimizer/fit/build/score calls. This discharges
+only the direct-audit qualifier below, not all resource scopes or universal
+leak freedom. Host custody indexed. Whole-study matched off/on cost,
+R04UNKNOWN/R05INCONCLUSIVE and remaining310/96handoff stay OPEN,noCI/release.
+
 **23 November: declared work/native/metric composition and final applicability.**
 [Report](REQUIRED_WORK_CERTIFICATE_REPORT.md),
 [certificate](required_work_certificate_reviewed.json): current source joins73expected
