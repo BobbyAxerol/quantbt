@@ -5,6 +5,17 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
+[Literal work-package adjudication](LITERAL_WORK_PACKAGE_ADJUDICATION_REPORT.md)
+now decides all96 original clauses:56literal satisfied/7exact-owner-bounded/
+33partial,each with its precise remainder.17pure/negative/reference guards PASS;
+342references/168files verified. Partial identity/clock/ownership,ledger/family,
+order/package,APF wrapper/dependence and prepared/WFO/durable-output joins are
+listed in the machine-readable decisions,not33new finance requests. Preserve
+all310/734 identities,typedUNCERTIFIED,R05strictINCONCLUSIVE and unsupported
+fidelityBLOCKED.0newSDK/account/optimizer/build;host custody required. Finish
+existing-witness applicability before proposing any genuinely missing finite
+control;do not rerun completed economics.16.7/16.8/handoff remainOPEN.
+
 [Exact-current owner controls](FINAL_NATIVE_OWNER_CONFORMANCE_REPORT.md)
 qualify dictionary liquidation/reset and both R121-05 callback branches:
 three complete controls/four attempts,six owners/eight epochs,29pure nodes

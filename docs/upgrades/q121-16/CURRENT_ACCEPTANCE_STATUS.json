@@ -4,6 +4,23 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.8",
+    "literal_work_package_adjudication": {
+      "as_of_utc": "2026-11-23",
+      "report": "docs/upgrades/q121-16/LITERAL_WORK_PACKAGE_ADJUDICATION_REPORT.md",
+      "index": "docs/upgrades/q121-16/literal_work_package_adjudication.json",
+      "original_work_packages": 96,
+      "literal_satisfied": 56,
+      "exact_owner_bounded": 7,
+      "partial_with_exact_remainder": 33,
+      "evidence_references": 342,
+      "distinct_evidence_files": 168,
+      "current_unique_pure_nodes": 17,
+      "new_financial_calls": 0,
+      "source_changes": 0,
+      "builds": 0,
+      "linked_requirements_auto_promoted": false,
+      "whole_phase_complete": false
+    },
     "final_native_owner": {
       "as_of_utc": "2026-11-23",
       "report": "docs/upgrades/q121-16/FINAL_NATIVE_OWNER_CONFORMANCE_REPORT.md",
