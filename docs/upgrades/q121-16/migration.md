@@ -44,13 +44,21 @@ certify arbitrary carried-order policies or independent OOS economics.
 ## Handshake Distinctions
 
 Actual financial transport checks callable native execution, independent component
-schema versions and core/native product compatibility. No missing schema/capability
-is inferred from the0.4.4 label. The separate canonical execution-envelope reader
-`q121_boundary_descriptor` is not exported by this selected native artifact;
-explicit requests requiring that reader remain rejected with
-`SCHEMA_HANDSHAKE_REQUIRED`. Contract-validation fixtures for that proposed
-envelope are not proof that native supports it. This distinction must remain in
-the capability matrix, not be hidden by manufacturing a descriptor in Python.
+schema versions and core/native product compatibility. The current exact native
+candidate exports `q121_boundary_descriptor`; its declared capabilities include
+`financial_envelope_v1` and `package_parent_control_v1`. The reader accepts the
+supported financial-only `FinancialExecutionRequestV1`/strict mapping or the
+explicit component-direct route, not arbitrary canonical execution requests.
+Presence of the descriptor or the0.4.4 label does not grant an undeclared
+capability, component combination or account model.
+
+A missing descriptor still raises `SCHEMA_HANDSHAKE_REQUIRED` at the boundary
+check; mismatched versions, missing required capabilities and unsupported
+financial components retain their distinct pre-mutation rejections. Never
+manufacture a descriptor in Python to make an older artifact appear compatible.
+The [final applicability report](FINAL_APPLICABILITY_REPORT.md) binds this
+correction to the current reader source, exact artifact and saved installed
+handshake; it does not certify a universal execution-envelope interpreter.
 
 ## Atomic Package Parent Controls
 

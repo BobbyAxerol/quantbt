@@ -8,6 +8,24 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**23 November: final APF/witness applicability and five structured manifest successors.**
+[Report](FINAL_APPLICABILITY_REPORT.md) /
+[result](final_applicability_result.json):three APF member changes resolved by
+actual branch review;later installed activated-attribution witness reused via
+37APF/72total identical dependencies,not relabeled as a current-core run.
+ACC-04 posting,LEG-05 V1 partial triangle andAPI-06 sealed-prefix numeric/status
+scopes reusable;two exact-final native conformance gaps remain R121-07/R121-05.
+Five original manifest identities now have exact scoped path/hash/pointer
+successors and executable command intents;310/734/96literal identities kept,
+notfull-row/WP acceptance.18distinct pure/cold checks PASS;source mapping FAIL
+and first-host-custody FAIL/genuine preimages retained after narrow recoveries.
+First tracked handoff document requires exact original HEAD/pre-edit bytes;
+source allocation reduced to keep combined900s after conservative200s debit. Migration
+corrected for actual financial-only descriptor and historical handoff version.
+0newSDK/native/account/optimizer/fit/build/installedtarget/network. Required
+host custody indexed. R05owner disposition still explicit,not inferred;
+16.7/16.8OPEN,no16.6reopening orCI/release.
+
 **23 November: five current installed public controls and the correct base Mode5 caller.**
 [Report](PUBLIC_CLAUSE_CONTROLS_REPORT.md) /
 [result](public_clause_controls_result.json):five once-only financial public

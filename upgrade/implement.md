@@ -57308,6 +57308,26 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Final applicability and manifest successors /2026-11-23UTC:**
+[Admission](../docs/upgrades/q121-16/FINAL_APPLICABILITY_ADMISSION.md),
+[recovery](../docs/upgrades/q121-16/FINAL_APPLICABILITY_SOURCE_RECOVERY.md),
+[report](../docs/upgrades/q121-16/FINAL_APPLICABILITY_REPORT.md),
+[result](../docs/upgrades/q121-16/final_applicability_result.json).
+Three APF changes mapped to actual selected consumers;later installed activated
+attribution reused by37APF/72exactdependencies,not current-artifact rerun.
+ACC-04/LEG-05/API-06 numeric/status/prefix scopes reusable;R121-07/R121-05
+exact-final native conformance remains. Five immutable manifest identities have
+structured scoped source/data/artifact/command successors;310IDs/734fields/
+96literalWPclauses preserved,notcount-based acceptance.18distinct pure/cold
+nodes PASS;source mapping/first-custodyFAILs and genuinepreimages retained.
+First tracked handoff document requires exact original HEAD/pre-edit bytes;
+source allocation reduced by200s conservativefailedcharge,total900sunchanged.
+Actual financial-only descriptor and historicalhandoff version docs
+corrected;640package/656totalinputs/463Rust unchanged.0newSDK/native/account/
+optimizer/fit/installedtarget/build/network. Requiredhost/twohash/exactcleanup
+indexed;literalclause/WP/handoff andR05explicitownerdisposition remainOPEN,
+no16.6reopening/CI/release/defaultpromotion.
+
 **Current public-clause and base Mode5 caller checkpoint /2026-11-23UTC:**
 [Admission](../docs/upgrades/q121-16/PUBLIC_CLAUSE_CONTROLS_ADMISSION.md),
 [source amendment](../docs/upgrades/q121-16/PUBLIC_CLAUSE_LINEAGE_SOURCE_AMENDMENT.md),

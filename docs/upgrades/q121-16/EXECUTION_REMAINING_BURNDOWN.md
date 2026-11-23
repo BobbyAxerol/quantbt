@@ -5,6 +5,18 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
+[Final applicability](FINAL_APPLICABILITY_REPORT.md) now resolves the exact
+three APF-member review and five located-witness joins. Actual later installed
+attribution is reusable through72 identical dependencies;ACC-04/LEG-05/API-06
+retain their numeric/status/prefix scopes without account rerun. Exact-final
+R121-07 liquidation/reset andR121-05 full callback mixed-rejection/exception
+conformance remain,not newly diagnosed runtime defects. Five manifest identities
+have structured source/data/artifact/command successors;literal310/734/96
+acceptance andR05owner disposition remain separate.18current pure/cold nodes
+PASS,source mapping/first-custodyFAILs and genuine preimages kept;first tracked
+document is guarded by original HEAD,not a relaxed inherited check.0finance/build/network. Migration
+and historical version wording corrected;host custody indexed,noCI/release.
+
 [Current public clause controls](PUBLIC_CLAUSE_CONTROLS_REPORT.md) now close
 the named lot-grid/multiplier,TWAP-incomplete and public callback/frontier
 proof gaps below in their exact registered scopes:five actual once-only
