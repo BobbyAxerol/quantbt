@@ -5,6 +5,18 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
+[Final installed compositions](FINAL_CONSUMER_COMPOSITIONS_REPORT.md) close the
+actual APF numerical wrapper requirement:3SDKcases/12completeanalyses across
+service/notebook/folder/CLI,12normalizations/0financialreplays,full canonical and
+redacted parity. Effective96:88literal-role/sevenowner-bounded/onepartial.
+One Carry score account is fully saved,NAV19997.0012/fourfills/sixvaliddays/
+BASE0/hedge0; native caps pass but full financial JSON437795B exceeds256KiB.
+Keep FAIL_RETAINED; no score retry/audit execution. Only after an explicit cap
+disposition and cold gates may the unused audit account run; independent audit
+oracle and score/history/account parity remain.17pure harness tests/architecture
+PASS,0build/optimizer/fit/network/production change. Final310/734/handoff and
+16.7/16.8 remain open,R05INCONCLUSIVE/conditional exception unchanged,noCI/release.
+
 [Remaining-eight source closure](REMAINING_EIGHT_CLOSURE_REPORT.md) proves six
 more exact existing-execution/current-branch joins. Effective96:87 literal-role
 satisfied/seven owner-bounded/two partial. The actual remaining compositions are

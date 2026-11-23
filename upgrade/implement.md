@@ -57308,6 +57308,23 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Actual installed APF / Carry overflow retained /2026-11-23UTC:**
+[Admission](../docs/upgrades/q121-16/FINAL_CONSUMER_COMPOSITIONS_ADMISSION.md),
+[report](../docs/upgrades/q121-16/FINAL_CONSUMER_COMPOSITIONS_REPORT.md),
+[result](../docs/upgrades/q121-16/final_consumer_compositions_result.json).
+Exact8eeb/d8wheel staging/origin/member/request checks PASS; actual SDK consumer
+tests3PASS/12completeAPFanalyses,service/notebook/folder/CLI/fullcanonical/private/
+redacted parity,12normalizations/0financialreplays. Q121-13-W05 wrapper remainder
+closed; effective96:88literal-role/sevenexact-owner-bounded/onepartial,not310/734PASS.
+One original Carry score account returned full outputs,NAV19997.0012/fourfills/
+sixvaliddailyobservations/BASE0/hedge0. FinancialJSON437795B exceeds256KiB; keep
+FAIL_RETAINED; no account retry or audit run. Cold numeric/native-cap checks PASS;
+explicit storage amendment,unused audit,independent funding/fill oracle and
+score/history/account parity remain.17pure harness tests/architecture PASS,
+0financial-sourcechange/build/optimizer/fit/network. Requiredhost/twohash/exact
+scratch custody indexed. Old receipts/typedFAIL/R05INCONCLUSIVE andconditional
+exception preserved;final310/734/handoff and16.7/16.8open,no16.6reopen/CIrelease.
+
 **Six remaining source joins and exact consumer preparation /2026-11-23UTC:**
 [Admission](../docs/upgrades/q121-16/REMAINING_EIGHT_CLOSURE_ADMISSION.md),
 [report](../docs/upgrades/q121-16/REMAINING_EIGHT_CLOSURE_REPORT.md),

@@ -8,6 +8,22 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**23 November: actual installed APF wrappers PASS; Carry output overflow retained.**
+[Report](FINAL_CONSUMER_COMPOSITIONS_REPORT.md) /
+[result](final_consumer_compositions_result.json): three actual SDK cases,
+12 complete numerical analyses across service/notebook/folder/CLI, exact
+canonical/redacted parity and zero financial replays. Q121-13-W05's numerical
+wrapper remainder is closed; effective96 disposition is88 literal-role
+satisfied/seven exactly owner-bounded/one partial, not all310/734 PASS.
+One original Carry score account returned NAV19997.0012/fourfills/sixvaliddays/
+BASE0/hedge0 with complete saved outputs. Its public JSON437795B exceeds the
+registered256KiB; FAIL_RETAINED stays, no account retry or audit execution.
+Cold numeric/native-cap checks pass; full JSON/resource and score/audit/oracle
+qualification remain pending explicit amendment and unused audit.17pure harness
+tests/architecture PASS; no SDK/native source changes, build/optimizer/fit/network.
+R05 INCONCLUSIVE/conditional exception and all old receipts remain. Final310/734/
+handoff and16.7/16.8 stay open; no16.6 reopening orCI/release authority.
+
 **23 November: six more source-applicable clauses closed; two consumer groups remain.**
 [Report](REMAINING_EIGHT_CLOSURE_REPORT.md) /
 [decisions](remaining_eight_closure_result.json): effective96-clause tally is
