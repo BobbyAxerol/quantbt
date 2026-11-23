@@ -4,6 +4,25 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "public_clause_controls": {
+      "as_of_utc": "2026-11-23",
+      "report": "docs/upgrades/q121-16/PUBLIC_CLAUSE_CONTROLS_REPORT.md",
+      "index": "docs/upgrades/q121-16/public_clause_controls_result.json",
+      "current_unique_pure_nodes": 38,
+      "financial_public_controls": 5,
+      "actual_fills": 11,
+      "monetary_posting_rows": 62,
+      "signed_position_posting_rows": 8,
+      "cold_mutation_checks": 10,
+      "mode5_base_caller_source_nodes": 27,
+      "new_mode5_financial_studies": 0,
+      "completed_account_reruns": 0,
+      "optimizer_proposals": 0,
+      "production_source_changes": 0,
+      "builds": 0,
+      "whole_requirement_pass": false,
+      "whole_phase_complete": false
+    },
     "apf_archive_format_assertion": {
       "as_of_utc": "2026-11-23",
       "report": "docs/upgrades/q121-16/APF_ARCHIVE_FORMAT_ASSERTION_REPORT.md",

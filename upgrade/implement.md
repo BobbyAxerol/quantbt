@@ -57308,6 +57308,21 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Current public-clause and base Mode5 caller checkpoint /2026-11-23UTC:**
+[Admission](../docs/upgrades/q121-16/PUBLIC_CLAUSE_CONTROLS_ADMISSION.md),
+[source amendment](../docs/upgrades/q121-16/PUBLIC_CLAUSE_LINEAGE_SOURCE_AMENDMENT.md),
+[report](../docs/upgrades/q121-16/PUBLIC_CLAUSE_CONTROLS_REPORT.md),
+[result](../docs/upgrades/q121-16/public_clause_controls_result.json).
+Five once-only current installed public controls/11fills/62monetary postings/
+eightpositiontransitions/fullsavedcold/10mutations PASS. Quantity-ratio992.02,
+neutralexposure997.36,TWAP20%Incomplete andreceivedprefixmutation reconcile.
+38currentpure nodesinclude27correct base-caller/owner/mutation cases;no wrong
+continuous-example retry. T03/E121-03/T40/CAU-04/ECO-07 exact named scopes
+qualified,not whole-row310/734/96/fivemanifestPASS. Production640/Rust463/
+8eebcore/d8nativeunchanged,0optimizer/fit/build/accountretry;pre-financewriter
+correction/preimages/threeoldnarrowerPASSs retained. Hostcustodyindexed;
+R04UNKNOWN/R05strictINCONCLUSIVE/16.7/16.8OPEN,no16.6reopening orCIrelease.
+
 **APF archive-format assertion checkpoint /2026-11-23UTC:**
 [Admission](../docs/upgrades/q121-16/APF_ARCHIVE_FORMAT_ASSERTION_ADMISSION.md),
 [report](../docs/upgrades/q121-16/APF_ARCHIVE_FORMAT_ASSERTION_REPORT.md),

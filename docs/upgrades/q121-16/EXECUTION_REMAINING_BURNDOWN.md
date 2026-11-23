@@ -5,6 +5,17 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
+[Current public clause controls](PUBLIC_CLAUSE_CONTROLS_REPORT.md) now close
+the named lot-grid/multiplier,TWAP-incomplete and public callback/frontier
+proof gaps below in their exact registered scopes:five actual once-only
+financial controls,11fills/62money postings/eight position transitions;
+full cold parity and10adversarial money/status/knowledge checks PASS.
+ECO-07's correct base caller has27new source/owner/mutation cases;the old
+continuous example is source-applicable but is not rerun as the wrong witness.
+38current pure nodes,total0newoptimizer/fit/build/production changes/account
+retries. Whole-row/route/profile/preset/310/734/96/five-manifest/handoff joins
+remain explicit;R04UNKNOWN/R05strictINCONCLUSIVE unchanged,noCI/release.
+
 [API-04 source-assertion successor](APF_ARCHIVE_FORMAT_ASSERTION_REPORT.md)
 closes the explicit non-JSON/pickle negative-test gap in the named review
 below:five new current tests PASS,including same-route JSON positive control;

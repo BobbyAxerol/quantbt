@@ -8,6 +8,22 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**23 November: five current installed public controls and the correct base Mode5 caller.**
+[Report](PUBLIC_CLAUSE_CONTROLS_REPORT.md) /
+[result](public_clause_controls_result.json):five once-only financial public
+controls PASS on8eebcore/d8native,11fills/62monetary postings/eight position
+transitions;full saved-buffer cold audit and10money/status/knowledge mutations
+PASS. Quantity-ratio case992.02 and exposure-neutral case997.36 reconcile;
+TWAP remains20%/Incomplete with one owned spot unit;actual future-price mutation
+preserves the callback prefix before receipt12.38current pure nodes include
+27pinned base-caller/generation-owner cases,not another continuous study.
+No production change,optimizer/fit/build oraccount retry. T03/E121-03/T40/
+CAU-04 named public slices and ECO-07 base-caller join are now evidence-backed;
+not whole-row310/734/96/five-manifest acceptance. Original source-only writer
+review correction and three narrower checks retained without double counting.
+Final host custody indexed;R04UNKNOWN/R05strictINCONCLUSIVE,16.7/16.8OPEN,
+16.6notreopened,noCI/release.
+
 **23 November: API-04 explicit archive-format assertions added.**
 [Report](APF_ARCHIVE_FORMAT_ASSERTION_REPORT.md) /
 [result](apf_archive_format_assertion_result.json):five new source-layout tests
