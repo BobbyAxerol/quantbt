@@ -4,6 +4,25 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "final_clause_join": {
+      "as_of_utc": "2026-11-23",
+      "report": "docs/upgrades/q121-16/FINAL_ACCEPTANCE_JOIN_REPORT.md",
+      "index": "docs/upgrades/q121-16/final_acceptance_join_result.json",
+      "current_unique_pure_nodes": 43,
+      "full_study_pair_and_installed_work_census": "SCOPED_QUALIFIED",
+      "repeated_full_study_latency_gate": "NOT_EVALUATED",
+      "direct_audit_resource_qualifier": "SCOPED_RESOLVED_CURRENT_DEPENDENCY_REUSE",
+      "R05_strict_gate": "INCONCLUSIVE_NO_WAIVER",
+      "requirements": 310,
+      "original_fields": 734,
+      "original_work_packages": 96,
+      "manifest_identities": 5,
+      "whole_row_pass_inferred_from_counts": false,
+      "financial_executions": 0,
+      "optimizer_proposals": 0,
+      "builds": 0,
+      "whole_phase_complete": false
+    },
     "mature_cost_pair": {
       "as_of_utc": "2026-11-23",
       "report": "docs/upgrades/q121-16/MATURE_META_COST_PAIR_RUNTIME_REPORT.md",

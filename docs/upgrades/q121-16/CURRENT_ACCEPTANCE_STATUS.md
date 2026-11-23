@@ -8,6 +8,22 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**23 November: final clause joins and concrete remaining proofs.**
+[Current report](FINAL_ACCEPTANCE_JOIN_REPORT.md) /
+[structured result](final_acceptance_join_result.json) supersede the older
+missing-pair/direct-audit actions below in their exact scope. FS-A01 now has
+the actual full mature off/active pair and installed work census; FS-A02 has
+descriptive costs, not repeated latency gates. FA-RC07-AUDIT is joined to the
+78-call witness and 1,103-pin direct-owner applicability. FA-R05 remains a
+literal unresolved strict gate, not a waiver.43current pure nodes PASS;
+310IDs/734fields/96original WPs/five manifests and19later bounded dispositions
+are preserved, not converted to whole-row PASSs. Named lookup identifies
+targeted T03/E121-03/T40 public proofs, CAU-04 final applicability, API-04
+non-JSON assertion and ECO-07 current consumer binding; CAU-05's fixed
+received-view fixture is reusable.0newfinance/proposals/fits/builds. Required
+host custody indexed;16.6not reopened,16.7/16.8OPEN,noCI/release. Older entries
+are chronological checkpoints, not a second authoritative pending-work list.
+
 **23 November: current rejection-ledger core and saved-study consumers qualified.**
 [Report](GENERATION_REJECTION_LEDGER_ARTIFACT_REPORT.md),
 [result](generation_rejection_ledger_artifact_result.json):640member core wheel/

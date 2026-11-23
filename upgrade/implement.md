@@ -53017,6 +53017,18 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Final full-study/resource clause joins /2026-11-23UTC:**
+[Report](../docs/upgrades/q121-16/FINAL_ACCEPTANCE_JOIN_REPORT.md),
+[result](../docs/upgrades/q121-16/final_acceptance_join_result.json).
+FS-A01 actual28x128off/active pair/current installed work census joined;
+FS-A02 descriptive cost only,no repeated latency claim. FA-RC07-AUDIT resolved
+for its exact78-call direct owner/1,103source pins/two off-path deltas;
+FA-R05 literal strictINCONCLUSIVE/no waiver.43current pure nodes/310IDs/
+734fields/96originalWPs/five manifest identities and19later bounded statuses
+preserved.0newfinance/optimizer/fit/build. Named remaining proofs and inherited
+clauses explicit;no179bug/run inference orwhole-row count promotion. Required
+host custody indexed;16.6notreopened,16.7/16.8OPEN,noCI/release.
+
 **Installed rejection-ledger/full-pair work qualification /2026-11-23UTC:**
 [Report](../docs/upgrades/q121-16/GENERATION_REJECTION_LEDGER_ARTIFACT_REPORT.md),
 [result](../docs/upgrades/q121-16/generation_rejection_ledger_artifact_result.json).
@@ -57295,6 +57307,18 @@ commit; revert only that new optimization through approved flags/artifact select
 
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
+
+**Final acceptance join checkpoint /2026-11-23UTC:**
+[Admission](../docs/upgrades/q121-16/FINAL_ACCEPTANCE_JOIN_ADMISSION.md),
+[report](../docs/upgrades/q121-16/FINAL_ACCEPTANCE_JOIN_REPORT.md),
+[result](../docs/upgrades/q121-16/final_acceptance_join_result.json).
+Additive exact original roster/clause joins,43current pure nodes,19later
+behavioral dispositions and six named source/receipt reviews;0newaccount/
+proposal/fit/build. Current8eebcore/d8native unchanged. Actual T03/E121-03,
+T40,CAU-04,API-04,ECO-07 proof/applicability gaps distinguished from reusable
+CAU-05 and179inherited join obligations. No blanket requirement/WP/manifests/
+installed-route PASS. Final named public/consumer proofs and clause/profile/
+preset/privacy/migration/ownerhandoff remain;host custody indexed,noCI/release.
 
 **Installed rejection-ledger artifact successor /2026-11-23UTC:**
 [Report](../docs/upgrades/q121-16/GENERATION_REJECTION_LEDGER_ARTIFACT_REPORT.md),

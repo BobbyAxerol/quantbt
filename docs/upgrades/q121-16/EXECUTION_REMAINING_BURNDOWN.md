@@ -5,6 +5,19 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
+[Final clause reconciliation](FINAL_ACCEPTANCE_JOIN_REPORT.md) now joins
+FS-A01/FS-A02 to the actual 28x128 off/active pair and installed full work
+reduction;FA-RC07-AUDIT to78calls/exact direct-owner dependency reuse.
+FA-R05 is explicitly handed off INCONCLUSIVE,not waived.43current pure nodes
+and literal310/734/96/five-manifest preservation PASS,0newfinance/build/fit.
+The six named review scopes identify actual next proofs:T03/E121-03 multiplier/
+off-grid composition,T40 incomplete TWAP,CAU-04 current public applicability,
+API-04 explicit non-JSON negative and ECO-07 affected consumer execution.
+CAU-05's exact two-symbol received-view fixture is reusable. Older179join
+groups remain inherited clause obligations,not179bugs or179newruns;19later
+behavioral dispositions are linked without whole-row promotion. No completed
+optimizer rerun,scope expansion,16.6reopening orCI/release authority.
+
 [Installed rejection-ledger successor](GENERATION_REJECTION_LEDGER_ARTIFACT_REPORT.md)
 closes the preceding source-only artifact action:one640member core producer/
 derived equality,two exact targets/four reviewed complete saved-study reductions,
