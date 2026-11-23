@@ -8,6 +8,19 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**23 November: existing witness reconciliation, no financial replay.**
+[Additive report](ACCEPTANCE_WITNESS_RECONCILIATION_REPORT.md):11behavioral
+cards rechecked; four exact historical/source witnesses located, including
+receipt delta0.03to0.13, partial BASE-fee/net hedge, three730-day real-policy
+family/generic pairs and saved-U07 independent first-divergence oracle.
+Original six paired packets read back without account execution. Current
+dependency joins remain explicit:source-search gaps are not new artifactPASSs.
+The additive map now has65current bounded fields/659historical fields/
+10specific cards/0unreviewed,not requirement percentages or rerun counts.
+Twelve boundary checks/architecture PASS;original FAILs and reader diagnostics
+retained. Required no-deletion custody indexed. Current clause/route/preset/
+manifest/handoff qualification remains open;16.6notreopened,noCI/release.
+
 **23 November: actual clause/witness review map.**
 [Map report](ACCEPTANCE_SCOPE_MAP_REPORT.md):310rows/734original fields/96WP
 links;65current bounded named fields,655historical/dependency associations,
