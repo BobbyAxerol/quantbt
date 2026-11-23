@@ -5,6 +5,17 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
+[Installed parent/APF qualification](ATOMIC_PARENT_INSTALLED_QUALIFICATION_REPORT.md):
+18actual public controls/158cold comparisons now qualified,not an unrun queue.
+C01retained output cold-recovered; no financial replay. Sixteen actual snapshot
+ownership checks PASS,C01NOT_RUN,V1absent. Both exact installed targets and
+affected core artifacts/four APF analyses PASS. Operation provenance is explicitly
+namespace/clock/accounting constrained,not direct exported atomic causation.
+All four operational FAILs retained; current29recovery/fourguard nodes qualified.
+Required host cleanup/custody indexed. Next is the remaining expected-clause/
+current-dependency/route/preset/310-ID/96-WP consolidation and local handoff;
+do not rerun these controls or prior completed studies. No16.6reopening/release.
+
 [Public parent source preparation](ATOMIC_PARENT_PUBLIC_PREPARATION_REPORT.md):
 18source request/golden packets sealed;88unique PASS/197subtests and source
 origin/architecture gates PASS,zero native/accounts/build/optimizer. Capture

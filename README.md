@@ -62,6 +62,29 @@ numeraire checks, paired uncertainty, JSON/Markdown and canonical view-data.
 Supplied provenance is not native execution certification; the analyzer never
 adds standalone curves or launches a financial replay.
 
+Frozen allocator research also exposes `analysis.allocator.capital_risk` in full
+JSON and Markdown: fixed opening mandate capital scales the frozen return model,
+with variance/components in currency squared and volatility/components in currency
+per declared model interval, not annualized. Status/reason remain explicit;
+unavailable is not zero. This is not current-NAV risk, realized PnL, VaR,
+collateral or guaranteed hedge safety. See the
+[capital-risk units and limits](docs/upgrades/q121-16/migration.md#apf-fixed-capital-model-risk).
+
+### Atomic Package Parent Controls (Unreleased Q121 Candidate)
+
+Opt-in `PackageExecutionBundleV2` takes `PackageParentControlPlanV1` containing
+`PackageParentCommandV1` actions `cancel` or `replace_total`. Replacement is an
+accepted package-unit TOTAL, not additional units. The core 1.2.1 / native 0.4.4
+candidate requires explicit `package_parent_control_v1` capability support, not
+just matching version labels. V1 remains unchanged; unsupported profiles reject.
+Native effectiveness uses actual matched units, while client-known state follows
+delivered receipts. Late feedback cannot resurrect a terminal parent; amendments
+do not undo committed fills/fees or reset resource/quote debits and work budgets.
+See the [parent contract and pending qualification](docs/upgrades/q121-16/migration.md#atomic-package-parent-controls).
+Check the [current acceptance scope](docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md)
+for exact source/artifact/public-route qualification; native/source checkpoints
+alone are not that qualification.
+
 ### Venue Translation Profiles (Unreleased Q121 Candidate)
 
 Explicit Binance USD-M and OKX SWAP research adapters now preserve declared

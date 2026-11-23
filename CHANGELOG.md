@@ -15,6 +15,20 @@ All notable changes to `quantbt-engine` are documented here.
   returns, causal dependence/contribution analysis and explicit replay bridge.
   Unknown flows/FX/revisions fail closed; physical funds and investment unit NAV
   remain distinct. APF does not change capital, scores or default allocation.
+- Added opt-in `PackageExecutionBundleV2`, `PackageParentControlPlanV1` and
+  `PackageParentCommandV1` for atomic parent `cancel` / `replace_total` (TOTAL,
+  not additional units), gated by explicit `package_parent_control_v1`, not
+  version alone. Actual matched and actor-known state stay separate; late
+  receipts cannot resurrect a parent or reset committed debits/work budgets.
+  V1 is unchanged and unsupported profiles reject. Exact artifact/public-route
+  qualification is tracked separately; see
+  [migration boundaries](docs/upgrades/q121-16/migration.md#atomic-package-parent-controls).
+- Added full APF research JSON/Markdown `analysis.allocator.capital_risk`:
+  fixed opening capital scales frozen-model variance/components in currency
+  squared and volatility/components in currency per interval, not annualized.
+  Status/reason and signed components are retained; this is not realized PnL,
+  VaR, collateral or guaranteed hedge safety. Original return-risk fields and
+  allocation policy are unchanged; installed proof must match the exact source.
 - Added opt-in canonical result/endpoint plotting via keyword-only `view`,
   `preset` and `export`, both themes and PNG/SVG/PDF through lazy Matplotlib.
   Rendering consumes retained facts and never reruns execution.

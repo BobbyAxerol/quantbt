@@ -8,6 +8,21 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**23 November: actual atomic-parent and affected APF installed qualification.**
+[Report](ATOMIC_PARENT_INSTALLED_QUALIFICATION_REPORT.md):18presealed public
+accounts completed once,158retained cold comparisons;16actual owned/readonly
+parent snapshots PASS,C01ownership NOT_RUN after its original oracle failure,
+V1parent absent. C01cold-recovered without rerunning finance; three source/
+pre-owner recovery FAILs also retained. Source-constrained operation namespace/
+clock/accounting provenance is not direct exported atomic causation. Current
+core wheel/sdist/derived-wheel635member parity and both installed origin/request
+proofs PASS; four APF analyses/zero extra accounts verify capital-risk JSON/
+Markdown/units/scaling. Native artifact reused,no rebuild; no optimizer/study
+rerun. Full output caps preserved. Required host custody indexed. Named parent/
+APF witness gaps now qualified in this bounded scope; full310/96expected-clause,
+route/dependency/preset/handoff and ACC-01/09/12/ATM-10full-row disposition remain
+open. R04UNKNOWN/R05INCONCLUSIVE and accepted fidelity limits unchanged,no release.
+
 **23 November: public parent request/oracle/capture source preparation.**
 [Report](ATOMIC_PARENT_PUBLIC_PREPARATION_REPORT.md):18immutable actual-source
 requests/literal goldens sealed,largest input7,256bytes;88unique PASS nodes/

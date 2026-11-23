@@ -52,6 +52,79 @@ explicit requests requiring that reader remain rejected with
 envelope are not proof that native supports it. This distinction must remain in
 the capability matrix, not be hidden by manufacturing a descriptor in Python.
 
+## Atomic Package Parent Controls
+
+Opt in with `quantbt.core.package_execution.PackageExecutionBundleV2` (schema 2)
+and its required `parent_controls=PackageParentControlPlanV1(commands=(...))`.
+The plan and immutable `PackageParentCommandV1` records are in
+`quantbt.core.package_parent_control`. Existing `PackageExecutionBundle` V1
+fields/serialized shape and requests without parent controls remain unchanged.
+The core1.2.1/native0.4.4 candidate requires the explicit native capability
+`package_parent_control_v1` as well as compatible component schemas; version
+labels alone do not establish support. Missing capability rejects before account
+allocation. Controls bind only to `sim_account_atomic`, `modeled_native_spread`
+or `modeled_rfq`; unsupported ordinary package profiles reject.
+
+- `action="cancel"` carries no `target_total_units` and stops only the unfilled
+  remainder when effective; a request is not an effective cancellation.
+- `action="replace_total"` supplies a positive `target_total_units`: TOTAL 8
+  after 5 physically matched leaves 3, not 8 additional or 8 remaining. A TOTAL below
+  actual matched units rejects rather than clipping or rolling back fills.
+- Parent revision starts at 0; `new_revision` must equal `expected_revision + 1`.
+  Stale revisions reject. Logical `command_id` retries require identical economic
+  payload and preserve first effect/receipt clocks; transport `event_id` rows
+  remain separate charged work, not a fresh budget.
+- Declared `economic_at`, `available_at` and `received_at` are request-source
+  clocks, not native effectiveness or acknowledgement. Effectiveness checks
+  actual committed matches; client-locus planning uses delivered knowledge,
+  waiting for its parent acknowledgement and outstanding attempt receipts.
+- Replacement cannot revive a physically completed, canceled or terminal parent.
+  Committed late feedback updates known matched units once, without resurrection
+  or overwriting a newer disposition.
+  Superseded queued attempts cannot commit money, consume quotes or clear a
+  newer active token. Fills, fees and consumed quote/resource debits persist;
+  amendments/retries do not reset attempts, steps, capacity or deadline.
+
+This is parent quantity/cancellation control, not arbitrary graph, account,
+price, margin or recovery-policy replacement. `sim_account_atomic` remains FOK;
+modeled spread/RFQ quotes are not observed venue-native liquidity. The
+[native checkpoint](ATOMIC_PARENT_NATIVE_REPORT.md) and
+[source preparation](ATOMIC_PARENT_PUBLIC_PREPARATION_REPORT.md) have separate
+bounded scopes. Actual public financial controls and affected final core/APF
+artifact/installed proof are tracked under the
+[installed admission](ATOMIC_PARENT_INSTALLED_QUALIFICATION_ADMISSION.md) and
+[current acceptance scope](CURRENT_ACCEPTANCE_STATUS.md); do not infer them
+from an earlier source checkpoint.
+No auto-router, venue parity or default promotion follows.
+
+## APF Fixed-Capital Model Risk
+
+Full research JSON adds `analysis.allocator.capital_risk` with schema
+`quantbt.apf_fixed_capital_risk.v1`; Markdown shows its status and, when `VALID`,
+totals and signed components; otherwise it gives a reason. It is attached to the frozen
+allocator fit, not every APF result or the reduced `public=True` disclosure.
+Original dimensionless `analysis.allocator.risk`, covariance, weights, returns
+and selection policy are unchanged; this view scales that existing model once.
+
+Capital C is `APFMandate.initial_capital`, fixed opening model capital in the
+matching declared risk/return currency, not current NAV or inferred account cash.
+Variance and `variance_components` scale by C squared in currency squared;
+volatility and `volatility_components` scale by C in currency per model interval.
+`interval_ns` is the declared analysis frequency; `annualized=False`.
+Component order is `allocator.fit.run_keys`; negative hedge contributions are
+retained, not clipped. They are model contributions, not guaranteed hedge safety
+or additive drawdown attribution.
+
+Missing capital/interval or mismatched risk/return currencies produce
+`UNAVAILABLE` with a reason, not implicit FX or zero risk. Nonpositive model
+variance retains `UNDEFINED_ZERO_VARIANCE`: `volatility` and
+`volatility_components` are undefined; variance components remain available.
+`INVALID_NUMERIC_OVERFLOW` / `INVALID_NUMERIC_UNDERFLOW` leave monetary-risk
+cells null, not Inf/NaN or fabricated zero. This is not realized PnL attribution,
+VaR/ES, collateral, executable allocation or a confidence interval. The
+[source report](ACCEPTANCE_RISK_METRIC_CLOSURE_REPORT.md) does not replace
+source-matched core artifact and installed APF/report qualification.
+
 ## Numerical Correction
 
 In reporting-only exact TWR, positive finite unit NAVs can produce a quotient
