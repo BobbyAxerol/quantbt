@@ -8,6 +8,19 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**23 November: explicit pre-task rejection counter source correction qualified.**
+[Report](GENERATION_REJECTION_LEDGER_SOURCE_REPORT.md),
+[result](generation_rejection_ledger_source_result.json): one package reducer
+predicate preserves known FAILED feasibility dispatches without inventing a
+scoring task/account.781current unique source nodes (139+636reused/6recertified),
+expected red/architecture and saved14+14exception mapping qualified. Original
+3+3fixtureFAILs/review limits kept;financialmeasurement namespace repair is
+method-only,not account execution. Native463pins unchanged;current core artifact
+must be renewed for this module and installed full-study reduction remains
+pending.0finance/optimizer/fit/nativeimport/staging/build;old ledgers remain
+UNAVAILABLE/null. No detached ancestry/class-authentication/financial claim.
+Required host custody indexed;R04/R05/310/96/16.7/16.8OPEN,noCI/release.
+
 **23 November: full matched mature Mode 4 cost pair completed.**
 [Report](MATURE_META_COST_PAIR_RUNTIME_REPORT.md),
 [result](mature_meta_cost_pair_runtime_result.json): two original public calls,

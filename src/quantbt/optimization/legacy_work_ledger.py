@@ -252,7 +252,11 @@ def _reconcile(plan, legacy):
             reasons.add(f"unsupported_source_owner_scope:{source.id}:{source.kind}")
             continue
         ids = tuple(consumers.get(source.id, ()))
-        if not ids:
+        # This explicit feasibility failure never returned an input for scoring.
+        # Keep its failed dispatch, without inventing a consumer or account.
+        pre_task_rejection = (source.outcome == "FAILED" and source.exception_type
+                              == "quantbt.core.wfo_failures.NonPositiveExecutionPrice")
+        if not ids and not pre_task_rejection:
             reasons.add(f"generation_consumers_missing:{source.id}")
         complete = source.outcome != "PARTIAL"
         counters = tuple(_counter(name, revision, 1) if name == "strategy_evaluations" else

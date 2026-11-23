@@ -5,6 +5,15 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
+[Known source-rejection predicate](GENERATION_REJECTION_LEDGER_SOURCE_REPORT.md)
+is now source-qualified:781current unique nodes,expectedred/currentASTreuse/
+architecture and14+14original exception joins. Only one package telemetry
+reducer changed;all463Rustinputs unchanged. Financial/native/study calls0.
+Remaining exact action is new core artifact/installed source-origin proof and
+full saved-study reduction,not a repeated optimizer. Original null ledgers and
+allFAILs/reviewed ancestry/authentication limits stay. R04/R05/finalapplicability/
+310/96handoff and16.7/16.8remainOPEN,noCI/release.
+
 [Full mature cost pair](MATURE_META_COST_PAIR_RUNTIME_REPORT.md) now completes
 the missing Task D comparative execution:two original28x128studies,7,168slots,
 equal native pools and15actual learned origins/min12matured/15models. Native

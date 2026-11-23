@@ -53017,6 +53017,19 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Known pre-task rejection ledger source /2026-11-23UTC:**
+[Report](../docs/upgrades/q121-16/GENERATION_REJECTION_LEDGER_SOURCE_REPORT.md),
+[result](../docs/upgrades/q121-16/generation_rejection_ledger_source_result.json).
+One narrow opt-in telemetry reducer predicate;FAILED built-in feasibility
+dispatch stays counted/failed/unconsumed,not an invented account/task/zero.
+781current unique source nodes(139+636reused/6recertified),expectedred,
+architecture and14+14saved-source matching;3+3fixtureFAILs/reviewlimits kept.
+No financial/optimizer/model/nativeimport/staging/build;463Rustpins unchanged.
+Current core artifact/installed full saved-study reduction remains required;
+original ledgers/oldFAILs not rewritten. Detached source/native ancestry and
+class authentication remain separately qualified,not inferred from strings.
+Host/twohash/exactscratch custody indexed;R04/R05/310/96/16.7/16.8OPEN,noCI/release.
+
 **Full mature Mode4 off/active cost pair /2026-11-23UTC:**
 [Report](../docs/upgrades/q121-16/MATURE_META_COST_PAIR_RUNTIME_REPORT.md),
 [result](../docs/upgrades/q121-16/mature_meta_cost_pair_runtime_result.json).

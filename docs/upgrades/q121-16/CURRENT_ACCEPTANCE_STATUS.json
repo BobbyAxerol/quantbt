@@ -4,6 +4,28 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.7",
+    "mature_cost_pair": {
+      "as_of_utc": "2026-11-23",
+      "report": "docs/upgrades/q121-16/MATURE_META_COST_PAIR_RUNTIME_REPORT.md",
+      "index": "docs/upgrades/q121-16/mature_meta_cost_pair_runtime_result.json",
+      "original_public_calls": 2,
+      "attempted_proposals": 7168,
+      "learned_origins": 15,
+      "equal_native_pool_signature": true,
+      "original_normalized_totals": "UNAVAILABLE_NULL_UNCHANGED",
+      "financial_replays": 0,
+      "whole_phase_complete": false
+    },
+    "generation_rejection_ledger_source": {
+      "as_of_utc": "2026-11-23",
+      "report": "docs/upgrades/q121-16/GENERATION_REJECTION_LEDGER_SOURCE_REPORT.md",
+      "index": "docs/upgrades/q121-16/generation_rejection_ledger_source_result.json",
+      "current_unique_source_nodes": 781,
+      "changed_package_sources": 1,
+      "core_artifact_and_installed_reduction": "PENDING",
+      "financial_executions": 0,
+      "whole_phase_complete": false
+    },
     "recorded_lifecycle_public": {
       "as_of_utc": "2026-11-21",
       "report": "docs/upgrades/q121-16/RECORDED_LIFECYCLE_PUBLIC_REPORT.md",

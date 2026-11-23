@@ -235,12 +235,16 @@ def financial_method(monkeypatch, *, fails=None, callback=False):
     def score(*args):
         action("measurement")
         return "literal score"
+    def register(result, identity):
+        assert result[0] == "native witness, not an owner" and result[-1] == "literal score"
+        assert identity in (None, "f" * 64)
     namespace = definitions("src/quantbt/backends/financial_wfo_runtime.py",
-        {"_PermittedFinancialCallbacks", "execute_financial_window"},
+        {"_PermittedFinancialCallbacks", "_measure_original_daily_nav", "execute_financial_window"},
         dict(__package__="quantbt.backends", current_capture=current_capture, work_span=work_span,
              account_scope=account_scope, financial_component=lambda request: request,
              FinancialCallbackPolicy=definitions("src/quantbt/backends/_financial_callback.py", {"FinancialCallbackPolicy"}, {})["FinancialCallbackPolicy"],
              execute_financial_wfo_account=execute, score_financial_wfo=score,
+             register_financial_result=register,
              FinancialWfoResultV1=lambda *args: args, MappingProxyType=__import__("types").MappingProxyType))
     window = SimpleNamespace(prepare=prepare, parts=(), route="event_driven", source_signature="b" * 64,
         schema="literal_window", period=SimpleNamespace(opening_at_ns=1, closing_at_ns=3, first_action_at_ns=2))

@@ -69,6 +69,76 @@ def data(plan, legacy):
     return build_legacy_work_ledger(plan, legacy).metadata()
 
 
+def test_explicit_pre_task_price_rejection_retains_dispatch_without_fake_account():
+    plan, legacy = snapshots()
+    rejected = CapturedSpan(2, None, "strategy_evaluation", "cold.generate", (),
+        outcome="FAILED", exception_type="quantbt.core.wfo_failures.NonPositiveExecutionPrice")
+    result = data(replace(plan, source_spans=(*plan.source_spans, rejected)), legacy)
+    assert result["capture_complete"] and result["counters_available"]
+    counter(result, "strategy_evaluations", "MEASURED", 2)
+    counter(result, "native_boundary_calls", "MEASURED", 1)
+    counter(result, "commands", "MEASURED", 5)
+    counter(result, "fills", "MEASURED", 3)
+    counter(result, "callbacks", "NOT_APPLICABLE", None)
+    failed = next(row for row in units(result, "strategy_dispatch") if row["source_span_id"] == 2)
+    assert failed["outcome"] == "FAILED" and failed["task_ids"] == [] and failed["role"] is None
+    assert result["source_spans"][1]["exception_type"] == rejected.exception_type
+    assert result["native_input_rows"] == 1 and not result["full_study_qualified"]
+    assert result["financial_qualification"] == "NOT_ESTABLISHED_BY_COUNTER_RECONCILIATION"
+
+
+@pytest.mark.parametrize("outcome,exception_type", [
+    ("COMPLETE", "quantbt.core.wfo_failures.NonPositiveExecutionPrice"),
+    ("FAILED", "builtins.ValueError"),
+    ("FAILED", "user.NonPositiveExecutionPrice"),
+    ("FAILED", None),
+    ("CANCELLED", "quantbt.core.wfo_failures.NonPositiveExecutionPrice"),
+    ("PARTIAL", "quantbt.core.wfo_failures.NonPositiveExecutionPrice"),
+])
+def test_unbound_unknown_or_incomplete_dispatch_remains_unavailable(outcome, exception_type):
+    plan, legacy = snapshots()
+    if outcome in {"COMPLETE", "PARTIAL"}:
+        with pytest.raises(ValueError, match="PARTIAL/COMPLETE cannot carry exception_type"):
+            CapturedSpan(2, None, "strategy_evaluation", "cold.generate", (),
+                outcome=outcome, exception_type=exception_type)
+        return
+    if exception_type is None:
+        with pytest.raises(ValueError, match="exception_type: canonical nonempty text required"):
+            CapturedSpan(2, None, "strategy_evaluation", "cold.generate", (),
+                outcome=outcome, exception_type=exception_type)
+        return
+    rejected = CapturedSpan(2, None, "strategy_evaluation", "cold.generate", (),
+        outcome=outcome, exception_type=exception_type)
+    result = data(replace(plan, source_spans=(*plan.source_spans, rejected)), legacy)
+    assert not result["capture_complete"] and "generation_consumers_missing:2" in result["reasons"]
+    counter(result, "strategy_evaluations", "UNAVAILABLE", None)
+
+
+def test_pre_task_price_rejection_does_not_hide_unbound_native_execution():
+    plan, legacy = snapshots()
+    rejected = CapturedSpan(2, None, "strategy_evaluation", "cold.generate", (),
+        outcome="FAILED", exception_type="quantbt.core.wfo_failures.NonPositiveExecutionPrice")
+    legacy = replace(legacy, records=(*legacy.records, bridge(2, task_ids=())))
+    result = data(replace(plan, source_spans=(*plan.source_spans, rejected)), legacy)
+    assert not result["capture_complete"] and "task_row_alignment_mismatch:2" in result["reasons"]
+    counter(result, "fills", "UNAVAILABLE", None)
+
+
+def test_nested_rejected_generation_does_not_claim_native_ancestry_or_zero():
+    plan, legacy = snapshots()
+    rejected = CapturedSpan(2, 1, "strategy_evaluation", "cold.generate", (),
+        outcome="FAILED", exception_type="quantbt.core.wfo_failures.NonPositiveExecutionPrice")
+    result = data(replace(plan, source_spans=(*plan.source_spans, rejected)), legacy)
+    counter(result, "strategy_evaluations", "MEASURED", 2)
+    counter(result, "native_boundary_calls", "MEASURED", 1)
+    counter(result, "fills", "MEASURED", 3)
+    assert units(result, "native_row")[0]["task_ids"] == [1]
+    assert units(result, "strategy_dispatch")[1]["task_ids"] == []
+    assert result["producer_attestation"] == "REQUIRES_SEPARATE_SOURCE_AND_ARTIFACT_QUALIFICATION"
+    assert result["source_clock_qualification"] == "NOT_ESTABLISHED_BY_COUNTER_RECONCILIATION"
+    assert result["financial_qualification"] == "NOT_ESTABLISHED_BY_COUNTER_RECONCILIATION"
+
+
 @pytest.mark.parametrize("route", ["GENERIC_EXECUTION", "INTRABAR"])
 def test_extended_owner_keeps_its_observed_unit_without_target_conversion(route):
     plan, legacy = snapshots()
