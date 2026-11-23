@@ -57242,6 +57242,22 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Combined HDA-10/HDA-12 qualification /2026-11-23UTC:**
+[Admission](../docs/upgrades/q121-16/COMBINED_HEDGE_QUALIFICATION_ADMISSION.md),
+[cold recovery](../docs/upgrades/q121-16/COMBINED_HEDGE_COLD_RECOVERY.md),
+[report](../docs/upgrades/q121-16/COMBINED_HEDGE_QUALIFICATION_REPORT.md),
+[index](../docs/upgrades/q121-16/combined_hedge_qualification_result.json).
+Three source-matched installed account owners/nine actual fills,zero replay/
+optimizer/build/network;69distinct finite checks and fullcold PASS. Retry during
+pending cancel preserves money/fees/report-clocks/knowledge/actions; source-derived
+dispatch+1/terminal-ordinal+4 validated after original reducerFAIL,not hidden.
+H12 shortage/deadline keeps actual primary/residual3BASE and270e-9BASE-seconds;
+actor-known cached state separated from physical finalcancels. Prospective
+prefix-band successor documented before execution. Required terminal inherited
+hostcustody indexed; financialsource projection isnot final APF/coreartifact
+qualification. Remaining ATM-10 parent composition/combinedHTF/manifests/
+affected APFproducer/handoff stayOPEN;no16.6reopening or new scope/release.
+
 **Capital-risk/metric-status source closure /2026-11-23UTC:**
 [Admission](../docs/upgrades/q121-16/ACCEPTANCE_RISK_METRIC_CLOSURE_ADMISSION.md),
 [report](../docs/upgrades/q121-16/ACCEPTANCE_RISK_METRIC_CLOSURE_REPORT.md),

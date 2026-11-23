@@ -8,6 +8,19 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**23 November: combined late-report/retry and hedge-deadline controls.**
+[Report](COMBINED_HEDGE_QUALIFICATION_REPORT.md):three source-matched installed
+account owners/nine fills, zero replay/optimizer/build/network. HDA-10 baseline
+and exact logical retry agree on all financial state, fees, report/knowledge
+clocks and actions; HDA-12 preserves the primary and residual3BASE through the
+declared shortage/deadline/cancel lifecycle.69 distinct finite checks PASS.
+Original final-reducer FAIL retained; cold recovery validates dispatch+1 and
+terminal provenance+4 without skipping financial fields or rewriting clocks.
+Required terminal host custody is indexed. This is bounded financial-route
+qualification, not final APF/core artifact certification or observed venue proof.
+ATM-10 parent control, combined HTF, final applicability/manifests and handoff
+remain open; no new research,16.6reopening or release claim.
+
 **23 November: capital-risk/report omission and exact metric-status source closure.**
 [Report](ACCEPTANCE_RISK_METRIC_CLOSURE_REPORT.md):APF fullJSON/Markdown now
 carry fixed-capital model variance/volatility and signed contributions, units/

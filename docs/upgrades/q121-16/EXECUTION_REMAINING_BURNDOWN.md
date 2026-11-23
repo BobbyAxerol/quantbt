@@ -5,6 +5,16 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
+[Combined hedge qualification](COMBINED_HEDGE_QUALIFICATION_REPORT.md) adds
+three current-source matched installed controls for HDA-10/HDA-12:exact
+cumulative retry during cancel-pending preserves fills/fees/knowledge/actions;
+no-liquidity deadline preserves primary and actual residual duration.69distinct
+finite checks/fullcold PASS, original reducerFAIL retained and recovered without
+account replay. Dispatch provenance differences are explicitly verified, not
+financially normalized. Terminal host custody is required. These named gaps
+are no longer an unrun-control request; broader profiles, ATM-10 parent control,
+combined HTF and final affected artifact/manifest/handoff remain open.
+
 The [capital-risk/metric closure](ACCEPTANCE_RISK_METRIC_CLOSURE_REPORT.md)
 adds actual source/public witnesses for the earlier I72-01/API-08/I72-15
 portions:70selected current tests, units/signedscaling/nullstatuses/fullcanonical
