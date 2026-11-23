@@ -140,6 +140,16 @@ pub enum OrderActionV1 {
         response_event_id: u64,
     },
     ConfigurePackages(Vec<crate::orders::packages_v1::PackageSpecV1>),
+    ConfigurePackageParentControls(Vec<crate::orders::packages_v1::PackageParentCommandV1>),
+    ConfigurePackagesControlled {
+        specs: Vec<crate::orders::packages_v1::PackageSpecV1>,
+        commands: Vec<crate::orders::packages_v1::PackageParentCommandV1>,
+    },
+    PackageParentRequest(crate::orders::packages_v1::PackageParentCommandV1),
+    PackageParentEffective { package_id: u64, command_id: u64, cancel: bool },
+    PackageParentFeedback { package_id: u64, command_id: u64 },
+    PackageAtomicControlled { package_id: u64, quote_id: Option<u64>, units: i64, token: u64 },
+    PackageAtomicControlledFeedback { package_id: u64, units: i64, success: bool, token: u64 },
     PackageWake {
         package_id: u64,
         locus: crate::orders::algorithms_v1::AlgorithmLocusV1,
@@ -246,6 +256,14 @@ pub enum OrderActionV1 {
 }
 
 impl OrderActionV1 {
+    pub fn package_atomic_parts(&self) -> Option<(u64, Option<u64>, i64)> {
+        match self {
+            Self::PackageAtomic {package_id,quote_id,units}
+            | Self::PackageAtomicControlled {package_id,quote_id,units,..} => Some((*package_id,*quote_id,*units)),
+            _ => None,
+        }
+    }
+
     pub fn actor_phase(
         &self,
     ) -> (
@@ -267,13 +285,15 @@ impl OrderActionV1 {
             | Self::ConfigureAlgorithms(_)
             | Self::ConfigureCloseAll(_)
             | Self::ConfigurePackages(_)
+            | Self::ConfigurePackageParentControls(_)
+            | Self::ConfigurePackagesControlled { .. }
             | Self::PackageQuote(_)
             | Self::PackageRiskUpdate(_)
             | Self::PackageHedgeUpdate { .. }
             | Self::AlgorithmObservation { .. }
             | Self::Liquidity(_)
             | Self::Opportunity(_) => (Actor::Exchange, Phase::Observation),
-            Self::Submit(_) | Self::Decision { .. } => (Actor::Client, Phase::Decision),
+            Self::Submit(_) | Self::Decision { .. } | Self::PackageParentRequest(_) => (Actor::Client, Phase::Decision),
             Self::CloseAllWake { .. } => (Actor::Native, Phase::Decision),
             Self::AlgorithmWake { locus, .. } | Self::PackageWake { locus, .. } => (
                 match locus {
@@ -289,7 +309,10 @@ impl OrderActionV1 {
             Self::PackageFinancialFeedback { .. }
             | Self::PackageValuationFeedback { .. }
             | Self::PackageAtomicFeedback { .. } => (Actor::Client, Phase::Feedback),
-            Self::PackageFinancial { .. } | Self::PackageAtomic { .. } => {
+            Self::PackageParentFeedback { .. } | Self::PackageAtomicControlledFeedback { .. } => (Actor::Client, Phase::Feedback),
+            Self::PackageParentEffective { cancel: true, .. } => (Actor::Exchange, Phase::CancelEffective),
+            Self::PackageParentEffective { cancel: false, .. } => (Actor::Exchange, Phase::CommandArrival),
+            Self::PackageFinancial { .. } | Self::PackageAtomic { .. } | Self::PackageAtomicControlled { .. } => {
                 (Actor::Exchange, Phase::Execution)
             }
             Self::CommandArrival(OrderCommandV1 {

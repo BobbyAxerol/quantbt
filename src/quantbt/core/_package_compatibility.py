@@ -1,11 +1,13 @@
 """Cold ingress identity checks shared by every financial-order route."""
-from .package_execution import PackageExecutionBundle, PackageTrade
+from .package_execution import PackageExecutionBundle, PackageExecutionBundleV2, PackageTrade
 
 
 def validate_package_combinations(bundle):
     packages = bundle.package_bundle
-    if type(packages) is not PackageExecutionBundle:
-        raise TypeError("package_bundle must be a PackageExecutionBundle")
+    if type(packages) not in (PackageExecutionBundle, PackageExecutionBundleV2):
+        raise TypeError("package_bundle must be a PackageExecutionBundle or PackageExecutionBundleV2")
+    if type(packages) is PackageExecutionBundleV2:
+        PackageExecutionBundleV2.__post_init__(packages)
     symbols = {item.symbol for item in bundle.instruments}
     ranges = []
     for plan in packages.plans:
@@ -30,6 +32,26 @@ def validate_package_combinations(bundle):
                             or os <= task.template.order_id + task.maximum_actions and task.template.order_id <= oe):
                         raise ValueError("package overlaps execution-algorithm namespace")
     events = tuple(getattr(packages, "quotes", ())) + tuple(getattr(packages, "risk_updates", ())) + tuple(getattr(packages, "hedge_updates", ()))
+    if type(packages) is PackageExecutionBundleV2:
+        events += packages.parent_controls.commands
+        identities = {}
+        sources = {}
+        other = (bundle.scheduled_commands, bundle.opportunities, bundle.recorded_reports,
+                 bundle.definition_events,
+                 () if bundle.liquidity_bundle is None else bundle.liquidity_bundle.events,
+                 () if bundle.algorithm_bundle is None else bundle.algorithm_bundle.observations,
+                 () if bundle.business_response_plan is None else bundle.business_response_plan.responses)
+        for group in (events, *other):
+            if type(group) is not tuple:
+                raise TypeError("parent-control transport groups must be immutable tuples")
+            for event in group:
+                if event.event_id in identities and identities[event.event_id] != event:
+                    raise ValueError("parent-control event_id conflicts with another order source")
+                key = (event.source_id, event.source_sequence)
+                if key in sources and sources[key] != event.event_id:
+                    raise ValueError("parent-control source sequence conflicts with another order source")
+                identities[event.event_id] = event
+                sources[key] = event.event_id
     if any(event.available_at < bundle.started_at for event in events):
         raise ValueError("package observation precedes order setup")
     return events

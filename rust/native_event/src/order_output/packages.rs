@@ -52,6 +52,7 @@ pub struct PackageExecutionCore {
     match_valid: Vec<bool>,
     match_values: Vec<i64>,
     audit_membership: Option<PackageAuditMembershipV1>,
+    parent_states: Vec<(u64,PackageParentStateV1,i64,i64,bool)>,
 }
 impl PackageExecutionCore {
     pub(super) fn adapt(rows: &[PackageExecutionOutputV1]) -> Self {
@@ -87,6 +88,9 @@ impl PackageExecutionCore {
             match_valid: vec![],
             match_values: vec![],
             audit_membership: None,
+            parent_states: rows.iter().filter_map(|r|r.state.parent_control.as_ref().map(|p|
+                (r.state.spec.package_id,p.clone(),r.state.matched_units,r.state.known_matched_units,
+                 r.state.stopped || p.canceled || r.state.matched_units==p.accepted_target_units))).collect(),
         };
         for r in rows {
             let s = &r.state;
@@ -225,6 +229,10 @@ impl PackageExecutionCore {
 }
 #[pymethods]
 impl PackageExecutionCore {
+    fn get_parent_control_output(&self)->PyResult<Option<super::PackageParentControlCore>> {
+        if self.parent_states.is_empty() {return Ok(None);}
+        super::PackageParentControlCore::adapt(&self.parent_states).map(Some)
+    }
     /// Explicit cold read; deliberately not a raw-codec property.
     fn audit_membership_v1<'py>(&self, py: Python<'py>) -> PyResult<Option<Bound<'py, PyDict>>> {
         self.audit_membership

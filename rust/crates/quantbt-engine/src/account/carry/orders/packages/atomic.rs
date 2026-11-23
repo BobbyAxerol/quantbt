@@ -22,14 +22,17 @@ impl CarrySessionV1 {
             return Ok(());
         }
         let native = state.spec.locus == AlgorithmLocusV1::Native;
+        if state.parent_control.as_ref().is_some_and(|p| p.canceled || (!native && p.client_waiting())) {
+            return Ok(());
+        }
         let matched = if native {
             state.matched_units
         } else {
             state.known_matched_units
         };
-        let remaining = state
-            .spec
-            .target_units
+        let target = state.parent_control.as_ref().map_or(state.spec.target_units,
+            |p| if native {p.accepted_target_units} else {p.known_target_units});
+        let remaining = target
             .checked_sub(matched)
             .filter(|v| *v >= 0)
             .ok_or(FinancialErrorV1::Overflow)?;
@@ -132,14 +135,12 @@ impl CarrySessionV1 {
             None,
             self.retention == FinancialRetentionV1::Audit,
         );
-        extra.push((
-            OrderActionV1::PackageAtomic {
-                package_id: state.spec.package_id,
-                quote_id,
-                units,
-            },
-            times(effective),
-        ));
+        let action = if let Some(parent) = state.parent_control.as_mut() {
+            let token=state.steps as u64;
+            parent.begin_attempt(token,units,quote_id)?;
+            OrderActionV1::PackageAtomicControlled {package_id:state.spec.package_id,quote_id,units,token}
+        } else { OrderActionV1::PackageAtomic {package_id:state.spec.package_id,quote_id,units} };
+        extra.push((action,times(effective)));
         Ok(())
     }
 
@@ -156,6 +157,21 @@ impl CarrySessionV1 {
             .get(&id)
             .ok_or(FinancialErrorV1::InvalidInput("unknown atomic package"))?
             .clone();
+        if let CarryActionV1::Order(OrderActionV1::PackageAtomicControlled {token,..}) = &event.action {
+            let parent=state.parent_control.as_ref().ok_or(FinancialErrorV1::InvalidInput("parent controls not configured"))?;
+            let attempt=parent.attempts.get(token).ok_or(FinancialErrorV1::InvalidInput("unknown atomic token"))?;
+            if attempt.units!=units || attempt.quote_id!=quote_id {return invalid("atomic token payload");}
+            if attempt.committed.is_some() {
+                return if attempt.cause_event_id==Some(event.event_id) {Ok(())} else {Err(FinancialErrorV1::DuplicateConflict)};
+            }
+            if !parent.eligible_attempt(*token) {
+                let mut workspace=self.checkpoint()?;
+                workspace.finish_controlled_atomic(event,id,units,*token,false,Some("PARENT_SUPERSEDED"))?;
+                *self=workspace;return Ok(());
+            }
+        } else if state.parent_control.is_some() {
+            return invalid("controlled parent requires tokenized attempt");
+        }
         // An exact repeat of an already committed cause cannot consume a quote
         // twice. Failed attempts are also identified by their scheduled cause.
         if state
@@ -218,7 +234,7 @@ impl CarrySessionV1 {
             || event.available_at >= state.spec.deadline_at
             || units <= 0
             || i128::from(state.matched_units) + i128::from(units)
-                > i128::from(state.spec.target_units)
+                > i128::from(state.parent_control.as_ref().map_or(state.spec.target_units,|p|p.accepted_target_units))
             || state
                 .fault_stage
                 .is_some_and(|stage| stage == 0 || stage > 8)
@@ -241,7 +257,7 @@ impl CarrySessionV1 {
                 if !quote_eligible(state, quote, event.available_at)
                     || units < quote.minimum_units
                     || units > source.remaining_units
-                    || (quote.parent_fok && units != state.spec.target_units - state.matched_units)
+                    || (quote.parent_fok && units != state.parent_control.as_ref().map_or(state.spec.target_units,|p|p.accepted_target_units) - state.matched_units)
                 {
                     return invalid("ATOMIC_QUOTE_EXPIRED_REVOKED_OR_SIZE");
                 }

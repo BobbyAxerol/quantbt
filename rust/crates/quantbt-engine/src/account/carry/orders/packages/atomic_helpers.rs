@@ -36,7 +36,7 @@ pub(super) fn quote_eligible(state: &PackageStateV1, quote: &PackageQuoteV1, at:
 }
 
 impl CarrySessionV1 {
-    pub(super) fn atomic_orders(&self) -> FinancialResult<&OrderExecutionStateV1> {
+    pub(in crate::account::carry::orders::packages) fn atomic_orders(&self) -> FinancialResult<&OrderExecutionStateV1> {
         self.order_execution
             .as_ref()
             .ok_or(FinancialErrorV1::InvalidInput("orders not configured"))
@@ -50,7 +50,7 @@ impl CarrySessionV1 {
         if !atomic(state.spec.policy)
             || units <= 0
             || state.matched_units < 0
-            || units > state.spec.target_units
+            || units > state.parent_control.as_ref().map_or(state.spec.target_units,|p|p.accepted_target_units)
             || state.spec.hedge.is_some()
             || state.spec.sweep_currency.is_some()
         {
@@ -349,6 +349,9 @@ impl CarrySessionV1 {
         success: bool,
         reason: Option<&'static str>,
     ) -> FinancialResult<()> {
+        if let CarryActionV1::Order(OrderActionV1::PackageAtomicControlled {token,..}) = &event.action {
+            return self.finish_controlled_atomic(event,id,units,*token,success,reason);
+        }
         let orders = self.atomic_orders()?;
         let received = event
             .available_at
@@ -417,7 +420,7 @@ impl CarrySessionV1 {
         Ok(())
     }
 
-    pub(super) fn atomic_schedule_review(
+    pub(in crate::account::carry::orders::packages) fn atomic_schedule_review(
         &mut self,
         event: &CarryEventV1,
         id: u64,
@@ -496,9 +499,8 @@ impl CarrySessionV1 {
             let Some(cause) = self.economic.get(&pending.cause) else {
                 continue;
             };
-            if !matches!(cause.action, CarryActionV1::Order(OrderActionV1::PackageAtomic {
-                package_id, quote_id: Some(id), ..
-            }) if package_id == state.spec.package_id && id == quote.quote_id)
+            if !matches!(&cause.action, CarryActionV1::Order(action)
+                if action.package_atomic_parts().is_some_and(|(package_id,id,_)|package_id==state.spec.package_id && id==Some(quote.quote_id)))
             {
                 continue;
             }

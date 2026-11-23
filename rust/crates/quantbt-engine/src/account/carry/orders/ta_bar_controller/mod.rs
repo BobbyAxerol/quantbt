@@ -142,6 +142,7 @@ impl CarrySessionV1 {
         let Some(state) = &self.bar_controller else { return Ok(()); };
         match action {
             OrderActionV1::ConfigureAlgorithms(_) | OrderActionV1::ConfigurePackages(_)
+            | OrderActionV1::ConfigurePackagesControlled {..} | OrderActionV1::ConfigurePackageParentControls(_)
             | OrderActionV1::ConfigureLiquidity(_) | OrderActionV1::ConfigureBusinessResponses(_)
             | OrderActionV1::ObservedReport { .. } => invalid("bar controller exclusive modeled execution authority"),
             OrderActionV1::Definition { definition, .. } if definition.binding.symbol == state.config.symbol =>

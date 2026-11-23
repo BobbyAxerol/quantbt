@@ -195,6 +195,7 @@ pub struct PackageStateV1 {
     pub physical_valid_until: Option<i64>,
     pub residual: Option<crate::account::products::residual::ResidualAccumulatorV1>,
     pub fault_stage: Option<u8>,
+    pub parent_control: Option<super::PackageParentStateV1>,
 }
 
 impl PackageStateV1 {
@@ -266,6 +267,7 @@ impl PackageStateV1 {
             physical_valid_until: None,
             residual: None,
             fault_stage: None,
+            parent_control: None,
         })
     }
     pub fn trace(

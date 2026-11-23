@@ -323,7 +323,7 @@ impl CarrySessionV1 {
         self.observe_package_physical(at)?;
         if matches!(
             action,
-            OrderActionV1::ConfigurePackages(_) | OrderActionV1::PackageWake { .. }
+            OrderActionV1::ConfigurePackages(_) | OrderActionV1::ConfigurePackageParentControls(_) | OrderActionV1::ConfigurePackagesControlled {..} | OrderActionV1::PackageWake { .. }
         ) {
             return Ok(());
         }
@@ -341,6 +341,8 @@ impl CarrySessionV1 {
                 | OrderActionV1::PackageFinancialFeedback { .. }
                 | OrderActionV1::PackageValuationFeedback { .. }
                 | OrderActionV1::PackageAtomicFeedback { .. }
+                | OrderActionV1::PackageAtomicControlledFeedback { .. }
+                | OrderActionV1::PackageParentFeedback { .. }
         );
         let native = matches!(
             action,
@@ -355,6 +357,8 @@ impl CarrySessionV1 {
                 | OrderActionV1::Definition { .. }
                 | OrderActionV1::PackageFinancial { .. }
                 | OrderActionV1::PackageAtomic { .. }
+                | OrderActionV1::PackageAtomicControlled { .. }
+                | OrderActionV1::PackageParentEffective { .. }
                 | OrderActionV1::PackageQuote(_)
                 | OrderActionV1::PackageRiskUpdate(_)
                 | OrderActionV1::PackageHedgeUpdate { .. }

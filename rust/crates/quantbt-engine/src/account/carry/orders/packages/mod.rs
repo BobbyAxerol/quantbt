@@ -6,6 +6,10 @@ mod atomic_tests;
 mod financial;
 mod hedge;
 mod lifecycle;
+mod parent;
+mod parent_atomic;
+#[cfg(test)]
+mod parent_tests;
 mod runtime;
 mod sync;
 mod trade;

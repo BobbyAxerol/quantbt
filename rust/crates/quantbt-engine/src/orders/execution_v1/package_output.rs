@@ -152,7 +152,8 @@ impl OrderExecutionStateV1 {
                     | PackagePolicyV1::ModeledNativeSpread
                     | PackagePolicyV1::ModeledRfq
             ) {
-                quantity = package.matched_units == package.spec.target_units;
+                quantity = package.matched_units == package.parent_control.as_ref()
+                    .map_or(package.spec.target_units,|p|p.accepted_target_units);
             }
             if package.spec.nodes.iter().all(|n| n.recovery) {
                 quantity = legs.iter().all(|leg| {

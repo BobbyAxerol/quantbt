@@ -31,6 +31,8 @@ from .order_recorded_algorithms import (CAPABILITY as _RECORDED_ALGORITHM_CAPABI
                                       required_capabilities as recorded_algorithm_capabilities)
 from .order_close_all import (CAPABILITY as _CLOSE_ALL_CAPABILITY, ExecutionAlgorithmBundleV2,
                              required_capabilities as close_all_capabilities)
+from .package_parent_control import (CAPABILITY as _PARENT_CONTROL_CAPABILITY,
+                                     PackageParentControlPlanV1)
 
 __all__ = ["FinancialExecutionRequestV1", "financial_component"]
 
@@ -52,6 +54,7 @@ _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     _RECORDED_ALGORITHM_CAPABILITY,
     _CLOSE_ALL_CAPABILITY,
     _AUDIT_CAPABILITY,
+    _PARENT_CONTROL_CAPABILITY,
 ))
 _HANDSHAKE_DEFAULT = BoundaryHandshakeV1()
 _HANDSHAKE_FIELDS = frozenset(item.name for item in fields(BoundaryHandshakeV1))
@@ -61,7 +64,7 @@ _ENVELOPE_FIELDS = frozenset(("schema_version", "handshake", "financial"))
 _COMPONENT_MODULES = (
     "financial_replay", "financial_audit", "financial_observations", "carry", "product_lifecycle", "risk",
     "order_execution", "order_execution_rules", "order_recorded", "order_algorithms", "liquidity_execution",
-    "package_execution", "package_events", "order_risk_observations", "order_business", "order_contingent", "order_recorded_algorithms", "order_close_all",
+    "package_execution", "package_events", "package_parent_control", "order_risk_observations", "order_business", "order_contingent", "order_recorded_algorithms", "order_close_all",
 )
 
 
@@ -79,7 +82,8 @@ def _schema(value: object, path: str) -> None:
     version = getattr(value, "schema_version", None)
     expected = 2 if type(value) in (financial_observations.FinancialObservationPlanV2,
                                    RecordedAlgorithmOrderBundleV2, ExecutionAlgorithmBundleV2,
-                                   FinancialAuditedReplayRequestV2) else 1
+                                   FinancialAuditedReplayRequestV2,
+                                   package_execution.PackageExecutionBundleV2) else 1
     if type(version) is not int or version != expected:
         raise ContractError("SCHEMA_VERSION_MISMATCH", path + ".schema_version", f"expected version {expected}")
 
@@ -163,12 +167,19 @@ def _required_capabilities(financial: FinancialReplayRequest) -> tuple[str, ...]
             ("liquidity_bundle", liquidity_execution.LiquidityExecutionBundle, "liquidity_execution_v1"),
             ("algorithm_bundle", ExecutionAlgorithmBundleV2 if type(orders.algorithm_bundle) is ExecutionAlgorithmBundleV2
              else order_algorithms.ExecutionAlgorithmBundle, "order_algorithms_v1"),
-            ("package_bundle", package_execution.PackageExecutionBundle, "package_execution_v1"),
+            ("package_bundle", package_execution.PackageExecutionBundleV2
+             if type(orders.package_bundle) is package_execution.PackageExecutionBundleV2
+             else package_execution.PackageExecutionBundle, "package_execution_v1"),
         ):
             component = getattr(orders, name)
             if component is not None:
                 _root(component, record_type, prefix + name)
                 required.add(capability)
+        if type(orders.package_bundle) is package_execution.PackageExecutionBundleV2:
+            _root(orders.package_bundle.parent_controls, PackageParentControlPlanV1,
+                  prefix + "package_bundle.parent_controls")
+            package_execution.PackageExecutionBundleV2.__post_init__(orders.package_bundle)
+            required.add(_PARENT_CONTROL_CAPABILITY)
         if orders.package_bundle is not None and _tuple(
                 orders.package_bundle.risk_updates, prefix + "package_bundle.risk_updates"):
             required.add("financial_risk_v1")

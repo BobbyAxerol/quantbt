@@ -16,6 +16,8 @@ use std::collections::{BTreeMap, BTreeSet};
 mod contracts;
 #[path = "package_input_guards.rs"]
 mod input_guards;
+#[path = "package_parent.rs"]
+mod parent;
 use contracts::{hedge_binding, reservations, validate};
 use input_guards::risk_shape;
 
@@ -455,7 +457,8 @@ pub(super) fn merge(
     existing_events: usize,
     added: &mut Vec<CarryEventV1>,
 ) -> PyResult<()> {
-    if unsigned(bundle, "schema_version")? != u64::from(PACKAGE_EXECUTION_SCHEMA_V1)
+    let version=unsigned(bundle,"schema_version")?;
+    if !matches!(version,1|2)
         || native.admission != FinancialAdmissionV1::ModelProposal
     {
         return Err(error("package schema/model-proposal admission"));
@@ -478,7 +481,9 @@ pub(super) fn merge(
     let quotes = rows(bundle, "quotes", 100_000)?;
     let risks = rows(bundle, "risk_updates", 100_000)?;
     let hedges = rows(bundle, "hedge_updates", 100_000)?;
-    if quotes.len() + risks.len() + hedges.len() > 100_000 {
+    let controls=if version==2 {Some(bundle.getattr("parent_controls")?)} else {None};
+    let control_count=if let Some(ref component)=controls {rows(component,"commands",MAX_PARENT_COMMANDS_V1)?.len()} else {0};
+    if quotes.len() + risks.len() + hedges.len() + control_count > 100_000 {
         return Err(error("combined package fact capacity"));
     }
     limits.input_size(&[
@@ -489,6 +494,7 @@ pub(super) fn merge(
         quotes.len(),
         risks.len(),
         hedges.len(),
+        control_count,
     ])?;
     let mut events = Vec::new();
     for row in quotes.iter() {
@@ -551,10 +557,14 @@ pub(super) fn merge(
             limits,
         )?);
     }
+    let action=if let Some(ref component)=controls {
+        let commands=parent::merge(component,&specs,native,started_at,limits,&mut events,PACKAGE_SETUP_ID)?;
+        OrderActionV1::ConfigurePackagesControlled {specs,commands}
+    } else {OrderActionV1::ConfigurePackages(specs)};
     let mut setup = super::internal(
         PACKAGE_SETUP_ID,
         started_at,
-        OrderActionV1::ConfigurePackages(specs),
+        action,
     );
     setup.causes = added
         .iter()

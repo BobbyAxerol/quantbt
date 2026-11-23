@@ -22,16 +22,12 @@ impl CarrySessionV1 {
             let Some(event) = self.economic.get(&id) else {
                 continue;
             };
-            if let CarryActionV1::Order(OrderActionV1::PackageAtomic {
-                package_id,
-                quote_id,
-                units,
-            }) = &event.action
-            {
-                output.entry(*package_id).or_default().push(PackageMatchV1 {
+            if let CarryActionV1::Order(action) = &event.action {
+                let Some((package_id,quote_id,units))=action.package_atomic_parts() else {continue;};
+                output.entry(package_id).or_default().push(PackageMatchV1 {
                     source_event_id: id,
-                    quote_id: *quote_id,
-                    units: *units,
+                    quote_id,
+                    units,
                     economic_at: event.economic_at,
                     available_at: event.available_at,
                 });

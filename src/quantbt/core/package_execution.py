@@ -9,6 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field, replace
 from decimal import Decimal
 from fractions import Fraction
+from itertools import chain
 from math import isfinite
 from typing import TYPE_CHECKING
 
@@ -21,10 +22,11 @@ from .product_lifecycle import ProductFactor
 
 if TYPE_CHECKING:
     from .package_events import PackageHedgeUpdate, PackageQuote, PackageRiskUpdate
+    from .package_parent_control import PackageParentControlPlanV1
 
 __all__ = [
     "PackageResource", "PackageTrade", "PackageFinancial", "PackageHedge",
-    "PackagePlan", "PackageExecutionBundle",
+    "PackagePlan", "PackageExecutionBundle", "PackageExecutionBundleV2",
 ]
 
 _POLICIES = (
@@ -461,6 +463,51 @@ class PackageExecutionBundle:
         identities = {}
         sources = {}
         for event in events:
+            if event.event_id in identities and identities[event.event_id] != event:
+                raise ValueError("conflicting package event_id")
+            key = (event.source_id, event.source_sequence)
+            if key in sources and sources[key] != event.event_id:
+                raise ValueError("duplicate package source sequence")
+            identities[event.event_id] = event
+            sources[key] = event.event_id
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class PackageExecutionBundleV2(PackageExecutionBundle):
+    """Explicit parent-control scope; V1 fields and serialized shape stay intact.
+
+    Commands share the supplied-fact budget and transport namespaces with all
+    package observations. No clock here declares effectiveness or feedback.
+    """
+
+    parent_controls: PackageParentControlPlanV1
+    schema_version: int = field(default=2, init=False)
+
+    def __post_init__(self) -> None:
+        from .package_parent_control import PackageParentControlPlanV1
+
+        _integer(self.schema_version, "schema_version", 2, 2)
+        _record(self.parent_controls, "parent_controls", PackageParentControlPlanV1)
+        PackageParentControlPlanV1.__post_init__(self.parent_controls)
+        # Check the combined cap before the legacy validator copies facts.
+        for name in ("quotes", "risk_updates", "hedge_updates"):
+            _tuple(getattr(self, name), name, object, 100_000)
+        commands = self.parent_controls.commands
+        if len(self.quotes) + len(self.risk_updates) + len(self.hedge_updates) + len(commands) > 100_000:
+            raise ValueError("combined package facts exceed 100000 events")
+        PackageExecutionBundle.__post_init__(self)
+        by_id = {plan.package_id: plan for plan in self.plans}
+        for command in commands:
+            plan = by_id.get(command.package_id)
+            if plan is None or plan.policy not in _ATOMIC_POLICIES:
+                raise ValueError("parent control must bind a known atomic package plan")
+            if command.account != plan.account:
+                raise ValueError("parent control account must match package plan")
+            if command.economic_at < plan.starts_at or command.received_at >= plan.deadline_at:
+                raise ValueError("parent control request must be at or after starts_at and before deadline_at")
+        identities = {}
+        sources = {}
+        for event in chain(self.quotes, self.risk_updates, self.hedge_updates, commands):
             if event.event_id in identities and identities[event.event_id] != event:
                 raise ValueError("conflicting package event_id")
             key = (event.source_id, event.source_sequence)

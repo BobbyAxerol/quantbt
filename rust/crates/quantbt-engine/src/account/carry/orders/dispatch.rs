@@ -88,6 +88,18 @@ impl CarrySessionV1 {
             OrderActionV1::ConfigureCloseAll(specs) => self.configure_close_all(event, specs)?,
             OrderActionV1::CloseAllWake { policy_id } => self.close_all_wake(event, *policy_id)?,
             OrderActionV1::ConfigurePackages(specs) => self.configure_packages(event, specs)?,
+            OrderActionV1::ConfigurePackageParentControls(commands) => self.configure_package_parent_controls(commands)?,
+            OrderActionV1::ConfigurePackagesControlled {specs,commands} => {
+                let mut workspace=self.checkpoint()?;
+                workspace.configure_packages(event,specs)?;
+                workspace.configure_package_parent_controls(commands)?;
+                *self=workspace;
+            },
+            OrderActionV1::PackageParentRequest(command) => self.package_parent_request(event,command)?,
+            OrderActionV1::PackageParentEffective {package_id,command_id,cancel} => self.package_parent_effective(event,*package_id,*command_id,*cancel)?,
+            OrderActionV1::PackageParentFeedback {package_id,command_id} => self.package_parent_feedback(event,*package_id,*command_id)?,
+            OrderActionV1::PackageAtomicControlled {package_id,quote_id,units,..} => self.package_atomic(event,*package_id,*quote_id,*units)?,
+            OrderActionV1::PackageAtomicControlledFeedback {package_id,units,success,token} => self.package_controlled_atomic_feedback(event,*package_id,*units,*success,*token)?,
             OrderActionV1::PackageWake { package_id, locus } => {
                 self.package_wake(event, *package_id, *locus)?
             }

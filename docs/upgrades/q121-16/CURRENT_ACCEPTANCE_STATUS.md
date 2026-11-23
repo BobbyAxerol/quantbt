@@ -8,6 +8,19 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**23 November: atomic parent source prototype and Python contracts.**
+[Source report](ATOMIC_PARENT_SOURCE_REPORT.md):V1 fields retained; opt-in exact
+V2bundle/schema-one parent commands, native scheduled quantity/revision/token
+state and separate versioned output are implemented in source.521unique Python
+source cases PASS (69reused/452continued), architecture PASS,25Rust syntax parses.
+Nineteen Rust regressions are authored,not executed; no compile/wheel/account.
+Independent review's visibility, completed-before-feedback revival and terminal
+remainder findings were source-fixed,with pre-fix evidence retained. Parser
+offline-toolchain and test-assertion FAILs remain; no gate waiver or actual
+account retry. ATM-10is still OPEN until compiler/exact-wheel/public economic/
+ownership/clock proof. Final native/core/APF artifacts and clause/route/handoff
+remain;16.6notreopened,no release. Required terminal host custody indexed.
+
 **23 November: five-manifest/310-ID/96-WP consolidation and actual parent gap.**
 [Cold report](FINAL_SCOPE_AND_PARENT_CONTRACT_REPORT.md) and
 [structured successor](final_scope_reconciliation.json) preserve734original

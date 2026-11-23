@@ -5,6 +5,16 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
+[Atomic parent source checkpoint](ATOMIC_PARENT_SOURCE_REPORT.md):the earlier
+unexposed gap now has an opt-in V2/source implementation,not native qualification.
+521unique Python contracts/projection/regressions PASS;25Rust syntax parses,
+19Rust regressions authored but not run. Three independent source findings are
+fixed with original counterexamples/preimages retained. Keep both harness FAILs
+and all costs. Next:offline compiler/tests/exact native artifact,then bounded
+public accounting/clock/resource/retention/ownership proof. Native source changed,
+so previous binary/source applicability remains historical; affected final core/
+APF producers follow source stabilization. No study rerun or ATM-10PASS yet.
+
 [Final scope/parent review](FINAL_SCOPE_AND_PARENT_CONTRACT_REPORT.md) now
 consolidates exact310IDs/734fields/96WPs and five original manifest mappings.
 The additive data-final binding is structured;69bounded current fields,

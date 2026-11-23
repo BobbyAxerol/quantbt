@@ -29,7 +29,7 @@ def package_summary(output):
     for identity,values,valid in zip(rows("match_ids"),rows("match_values"),rows("match_valid",bool),strict=True):
         if not valid["quote_id"]:identity["quote_id"]=None
         matches.append({**identity,**values})
-    return {"schema_version": output.schema_version, "packages": packages,
+    result = {"schema_version": output.schema_version, "packages": packages,
             "legs": legs, "balances": balances,
             "atomic_commits":matches,
             "balance_scope": "CANONICAL_ACCOUNT_SNAPSHOT_REPEATED_BY_PACKAGE_NOT_ADDITIVE_WALLETS",
@@ -40,3 +40,9 @@ def package_summary(output):
             "full_pending_residual_envelope": "AUDIT_ONLY_CANONICAL_FULL_FILL_SUBSETS_AT_FROZEN_RESERVE_PRICES_EXPLICIT_UNAVAILABLE_FOR_AMBIGUOUS_PACKETS",
             "detail_status": "OMITTED_BY_RETENTION" if not output.audit_available else
                 "PARTIAL_TRACE" if any(p["trace_dropped"] for p in packages) else "AVAILABLE"}
+    getter = getattr(output, "get_parent_control_output", None)
+    parent = None if getter is None else getter()
+    if parent is not None:
+        from ._package_parent_reporting import parent_control_summary
+        result["parent_control"] = parent_control_summary(parent)
+    return result
