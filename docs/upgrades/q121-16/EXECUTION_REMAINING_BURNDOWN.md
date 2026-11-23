@@ -5,6 +5,15 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
+[Exact-current owner controls](FINAL_NATIVE_OWNER_CONFORMANCE_REPORT.md)
+qualify dictionary liquidation/reset and both R121-05 callback branches:
+three complete controls/four attempts,six owners/eight epochs,29pure nodes
+and six cold adversaries. The typedbar0capture failed on PyO3builtins module
+metadata;complete return missing meansUNCERTIFIED,notfinancialPASS. Exact-class
+30getter preparation now qualified;one replacement is pending explicitowner
+approval. No completed case/optimizer replay or source/native/build change.
+Broader originalclauses/R05performance/310/734/96handoff stayOPEN,noCI/release.
+
 [Final applicability](FINAL_APPLICABILITY_REPORT.md) now resolves the exact
 three APF-member review and five located-witness joins. Actual later installed
 attribution is reusable through72 identical dependencies;ACC-04/LEG-05/API-06

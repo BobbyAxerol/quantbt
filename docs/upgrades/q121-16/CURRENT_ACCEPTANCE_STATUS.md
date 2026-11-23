@@ -8,6 +8,19 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**23 November: three exact-current native owner controls; typed attempt UNCERTIFIED.**
+[Report](FINAL_NATIVE_OWNER_CONFORMANCE_REPORT.md) /
+[result](final_native_owner_result.json):dictionary liquidation/reset/fresh
+parity PASS (0then999.9/IM20);callback exception/sentinel/dirty-refusal/reset
+and mixed[false,true]one-fill0.11fee/1039.89equity PASS. Full saved-output cold
+audit/six adversaries and29pure inputs/encoder checks PASS. Four attempts,
+three qualified controls,six native owners/eight epochs include one incomplete
+typedbar0return. Its builtins-module encoder failure stays FAIL/UNCERTIFIED;
+exact30-getter class preparation qualified,not a recovered return or permission
+to retry. No completed case replay/optimizer/fit/sourcepatch/build/network.
+Required host/twohash/exactscratch custody indexed;typedreplacement awaits
+explicitownerreply,R05performance/literal310/734/96remainOPEN,noCI/release.
+
 **23 November: final APF/witness applicability and five structured manifest successors.**
 [Report](FINAL_APPLICABILITY_REPORT.md) /
 [result](final_applicability_result.json):three APF member changes resolved by

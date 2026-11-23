@@ -4,6 +4,24 @@
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "completion_current": {
     "phase": "Q121-16.8",
+    "final_native_owner": {
+      "as_of_utc": "2026-11-23",
+      "report": "docs/upgrades/q121-16/FINAL_NATIVE_OWNER_CONFORMANCE_REPORT.md",
+      "index": "docs/upgrades/q121-16/final_native_owner_result.json",
+      "current_unique_pure_nodes": 29,
+      "attempted_case_jobs": 4,
+      "qualified_case_controls": 3,
+      "physical_native_owners": 6,
+      "logical_epochs_including_incomplete": 8,
+      "cold_mutations_rejected": 6,
+      "typed_attempt": "UNCERTIFIED_MISSING_BAR0_RETURN",
+      "typed_replacement": "AWAITING_EXPLICIT_OWNER_REPLY",
+      "completed_case_replays": 0,
+      "optimizer_proposals": 0,
+      "source_changes": 0,
+      "builds": 0,
+      "whole_phase_complete": false
+    },
     "final_applicability": {
       "as_of_utc": "2026-11-23",
       "report": "docs/upgrades/q121-16/FINAL_APPLICABILITY_REPORT.md",

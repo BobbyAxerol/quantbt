@@ -57308,6 +57308,21 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Exact-current native owner controls /2026-11-23UTC:**
+[Admission](../docs/upgrades/q121-16/FINAL_NATIVE_OWNER_CONFORMANCE_ADMISSION.md),
+[capture recovery](../docs/upgrades/q121-16/FINAL_NATIVE_OWNER_TYPED_CAPTURE_RECOVERY.md),
+[report](../docs/upgrades/q121-16/FINAL_NATIVE_OWNER_CONFORMANCE_REPORT.md),
+[result](../docs/upgrades/q121-16/final_native_owner_result.json).
+Dictionary liquidation/reset/fresh999.9/IM20 and both R121-05 callback branches
+PASS on exact8eeb/d8pair;three completecontrols/fourattempts,sixnativeowners/
+eightepochs includeoneincomplete typedbar0.29pure inputs/encoder cases andsix
+saved-output adversaries PASS. TypedreturnmissingafterbuiltinsmodulecodecFAIL
+staysUNCERTIFIED;exact30getter preparationdoesnotrecoveroutputorpermitretry.
+Explicit bounded replacementawaitsownerreply;completed controlsneverrerun.
+Nooptimizer/fit/sourcepatch/build/network;640package/463Rustunchanged. Required
+host/twohash/exactcleanupindexed. Literal310/734/96/R05performance andremaining
+broaderownerscopeOPEN;no16.6reopening/CIrelease/defaultpromotion.
+
 **Final applicability and manifest successors /2026-11-23UTC:**
 [Admission](../docs/upgrades/q121-16/FINAL_APPLICABILITY_ADMISSION.md),
 [recovery](../docs/upgrades/q121-16/FINAL_APPLICABILITY_SOURCE_RECOVERY.md),
