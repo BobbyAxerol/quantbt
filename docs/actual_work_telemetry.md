@@ -142,6 +142,32 @@ metadata decoding is extra opt-in work, not an additional execute/advance/
 submit and not a free operation. Current source qualification does not replace
 the separately required actual static/feedback or installed-core proof.
 
+### Explicit Controller Execution Unit
+
+The opt-in [V4 unit contract](upgrades/q121-16/FINANCIAL_CONTROLLER_UNIT_CONTRACT.md)
+maps actual completed native OHLC ranges, not daily NAV samples, to the ledger's
+`scored_bars` coordinate. Its `definition` and `scoring_unit` are both
+`native_bar_controller_completed_ohlc_range_phases_v1`; compare only this named
+unit, never mix it with legacy scalar scoring bars or infer it from bar IDs.
+
+Supply `scoring_unit` and a tuple of frozen
+`FinancialControllerExecutionOriginV1` objects to
+`build_financial_work_ledger(...)` or
+`capture.financial_work_ledger_snapshot(...)`. Each origin binds the original
+run, request, invocation, native binding, owner, commit cursor and source hashes.
+A source-qualified fresh public factory has zero initial work by construction;
+generation zero is not required or evidence of freshness. An observed-prefix
+origin instead requires actual opening observations and subtracts every known
+monotone counter. Unknown/incomplete observations remain `UNAVAILABLE`; known
+contradictions reject. Source hashes supplied by a caller are not authentication.
+
+Omitting the option preserves V1/V2/V3 output. A failed account may retain
+complete committed work without a successful financial horizon; its failure,
+residuals and null NAV remain unchanged. Event-only ranges are
+`NOT_APPLICABLE`, whereas an observed zero command count is measured zero.
+The option does not enable resume, authenticate an artifact or qualify the full
+study/required population. Those qualifications remain separate.
+
 ## Terminal Scalar Calendar
 
 Terminal scalar calendar [source correction](upgrades/q121-16/TERMINAL_SCORE_CALENDAR_SOURCE_REPORT.md)

@@ -5,6 +5,16 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
+[Controller execution-unit closeout](FINAL_CLAUSE_DEPENDENCY_REPORT.md) closes
+the actual R04 unit-mapping gap only:61new tests, eight saved-input/source and
+fresh installed comparisons,640-member core wheel/sdist/derived-wheel PASS;
+native463pins unchanged and zero accounts/optimizer/fit/native build.
+Fresh/observed origins retain genuine identity, nullable counters and failed
+prefix custody. R04 still needs the independent required-route/population and
+full-study off/on certificate; R05strict INCONCLUSIVE, R07final dependency joins
+and broader310/96clause/public/installed/profile/handoff work remain. Use existing
+actual studies/lifetimes first; do not repeat finance based on stale headers.
+
 [Shared-account attribution closeout](SLEEVE_ATTRIBUTION_CLOSURE_REPORT.md)
 adds the bounded current A121-21 read-only API and saved-account witness:
 132 attribution/39 joint/70 adjacent regression nodes, default preimage parity,639-member current

@@ -57242,6 +57242,21 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Financial execution-unit/dependency checkpoint /2026-11-23UTC:**
+[Report](../docs/upgrades/q121-16/FINAL_CLAUSE_DEPENDENCY_REPORT.md),
+[reconciliation](../docs/upgrades/q121-16/final_clause_dependency_reconciliation.json).
+Existing R04 producer now has an opt-in V4 source/account-origin execution-delta
+mapping; no new financial engine/account/Rust or methodology.61current tests,
+eight saved-account/source/installed comparisons and640member exact core
+wheel6585e4af/sdist f6145ab3/derivedwheel PASS;923default nodes reused,
+native d8f8c07a/463pins unchanged. Failed prefix remains FAILED/null NAV,
+event-only ranges N/A and observed zero commands measured zero. All FAILs and
+independent findings retained with exact successor scopes; final host custody
+indexed separately.310IDs/734fields/96WPs/five manifest bindings preserved, not
+whole-clause acceptance. R04required-population/full-study certificate,
+R05strictINCONCLUSIVE/R07current dependency joins and remaining clause/route/
+profile/preset/privacy/handoff remain;16.7/16.8OPEN,noCI/release/newresearch.
+
 **Shared-account attribution checkpoint /2026-11-23UTC:**
 [Report](../docs/upgrades/q121-16/SLEEVE_ATTRIBUTION_CLOSURE_REPORT.md),
 [overlay](../docs/upgrades/q121-16/sleeve_attribution_reconciliation.json),

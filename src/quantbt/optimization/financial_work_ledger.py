@@ -331,8 +331,15 @@ def _reconcile_snapshots(lineage,financial):
     return tuple(units),tuple(sorted(reasons))
 
 
-def build_financial_work_ledger(lineage,financial,*,metric=None,controller=None):
+def build_financial_work_ledger(lineage,financial,*,metric=None,controller=None,scoring_unit=None,controller_origins=()):
     """Reconcile immutable captures; never inspect native owners or execute work."""
+    if type(controller_origins) is not tuple:
+        raise TypeError("immutable financial controller origins required")
+    if scoring_unit is not None or controller_origins:
+        from .financial_controller_units import validate_scoring_unit
+        validate_scoring_unit(scoring_unit)
+        if scoring_unit is None or controller is None:
+            raise ValueError("controller origins require explicit execution unit and controller capture")
     result=FinancialWorkLedgerV1(lineage,financial)
     if metric is not None:
         from .financial_metric_work import FinancialMetricWorkLedgerV2
@@ -342,4 +349,7 @@ def build_financial_work_ledger(lineage,financial,*,metric=None,controller=None)
         from .financial_controller_ledger import FinancialControllerWorkLedgerV3
 
         result=FinancialControllerWorkLedgerV3(result,controller)
+    if scoring_unit is not None:
+        from .financial_controller_units import FinancialControllerExecutionLedgerV4
+        result=FinancialControllerExecutionLedgerV4(result,controller_origins)
     return result

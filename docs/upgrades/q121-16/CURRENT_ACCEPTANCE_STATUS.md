@@ -8,6 +8,18 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**23 November: explicit financial controller execution-unit qualification.**
+[Report](FINAL_CLAUSE_DEPENDENCY_REPORT.md),
+[reconciliation](final_clause_dependency_reconciliation.json):61current tests,
+eight saved-account/source/installed comparisons and640-member core artifacts
+PASS in their bounded scope;923default nodes reused, zero new accounts,
+optimizer/fit/native build. Native463pins unchanged. Explicit fresh/observed
+origins distinguish execution deltas, measured zero, N/A and unknown; failed
+financial outcomes remain failed. Full310IDs/734fields/96WPs/five manifests
+preserved, no blanket row PASS. R04 required-population/full-study certificate,
+R05strict INCONCLUSIVE and remaining clause/dependency/handoff work stay open.
+Final result/host custody is indexed separately; no CI/release.
+
 **23 November: opt-in shared-account attribution/reporting qualified.**
 [Report](SLEEVE_ATTRIBUTION_CLOSURE_REPORT.md),
 [overlay](sleeve_attribution_reconciliation.json),

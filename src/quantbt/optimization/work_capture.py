@@ -346,16 +346,24 @@ class _Capture:
         from .numba_unit_ledger import build_numba_unit_ledger
         return build_numba_unit_ledger(self.source_plan_snapshot(), self.numba_unit_snapshot())
 
-    def financial_work_ledger_snapshot(self):
+    def financial_work_ledger_snapshot(self, *, scoring_unit=None, controller_origins=()):
         """Cold disjoint work-unit reduction; never executes or reads a native owner."""
         self._check()
+        if type(controller_origins) is not tuple:
+            raise TypeError("immutable financial controller origins required")
+        if scoring_unit is not None or controller_origins:
+            from .financial_controller_units import validate_scoring_unit
+            validate_scoring_unit(scoring_unit)
+            if scoring_unit is None or self._financial_work is None or getattr(self._financial_work, "_controller", None) is None:
+                raise ValueError("financial execution unit requires controller capture and explicit unit")
         if self._lineage is None:
             return None
         from .financial_work_ledger import build_financial_work_ledger
         controller=self.financial_controller_snapshot()
         return build_financial_work_ledger(self.lineage_snapshot(),self.financial_snapshot(),
             **({"metric":self.metric_snapshot()} if self._metrics_enabled else {}),
-            **({"controller":controller} if controller is not None else {}))
+            **({"controller":controller} if controller is not None else {}),
+            **({"scoring_unit":scoring_unit,"controller_origins":controller_origins} if scoring_unit is not None else {}))
 
     def reactive_snapshot(self):
         """Detached original reactive dispatches; scoring/whole-study proof is separate."""
