@@ -8,6 +8,18 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**23 November: atomic parent native units and exact release surface.**
+[Native report](ATOMIC_PARENT_NATIVE_REPORT.md):896engine/339FFI named tests
+PASS;521unchanged Python cases reused,not rerun. One default offline release
+wheel0.4.4 and fresh RECORD/origin/29-financial-capability/class surface PASS.
+Fixed native-feedback actor authority and FFI terminal-variable shadowing;
+original890PASS/fiveFAIL, compiler/seal/preparation errors remain. A completed
+wheel's missing seal was cold-recovered,no rebuild. Rust fixture account counts
+are uninstrumented,not zero; standalone public financial controls0.
+Required host custody/cleanup is indexed. ATM-10still needs actual public
+economic/clock/resource/retention/ownership/mutation proof; affected final core/
+APF artifacts and clause/route/handoff remain. No16.6reopening or release.
+
 **23 November: atomic parent source prototype and Python contracts.**
 [Source report](ATOMIC_PARENT_SOURCE_REPORT.md):V1 fields retained; opt-in exact
 V2bundle/schema-one parent commands, native scheduled quantity/revision/token

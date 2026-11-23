@@ -24,6 +24,87 @@ pub struct PackageParentControlCore {
     attempt_flags: Vec<bool>,
 }
 
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use pyo3::types::PyDict;
+    use std::ffi::CString;
+
+    #[test]
+    fn parent_snapshot_units_and_masks_are_versioned_readonly_owned() {
+        let mut parent = PackageParentStateV1::new(10, PackagePolicyV1::ModeledRfq).unwrap();
+        parent
+            .register(&PackageParentCommandV1 {
+                command_id: 600,
+                package_id: 10,
+                account: quantbt_domain::ids::AccountId(0),
+                expected_revision: 0,
+                new_revision: 1,
+                action: PackageParentActionV1::Cancel,
+            })
+            .unwrap();
+        let snapshot = PackageParentControlCore::adapt(&[(10, parent, 3, 1, false)]).unwrap();
+        Python::initialize();
+        Python::attach(|py| {
+            let scope = PyDict::new(py);
+            scope
+                .set_item("value", Py::new(py, snapshot).unwrap())
+                .unwrap();
+            let source = CString::new(
+                r#"
+assert value.schema_version == 1
+assert value.parent_values.tolist() == [10, 10, 10, 3, 1, 7, 0]
+assert value.parent_flags.tolist() == [False, False, False, False]
+assert value.command_flags.tolist() == [False] * 9
+assert value.command_values.tolist() == [0] * 5
+layout = {name: (dtype, width, columns) for name, dtype, width, columns in value.array_schema}
+for name, (dtype, width, columns) in layout.items():
+    array = getattr(value, name)
+    assert str(array.dtype) == dtype and width == len(columns)
+    assert array.size % width == 0
+    assert array.flags.writeable is False
+    if array.size:
+        try:
+            array[0] = 999
+        except ValueError:
+            pass
+        else:
+            raise AssertionError('getter is writable')
+owned = value.parent_values.copy()
+owned[3] = 999
+assert value.parent_values.tolist() == [10, 10, 10, 3, 1, 7, 0]
+try:
+    value.schema_version = 2
+except (AttributeError, TypeError):
+    pass
+else:
+    raise AssertionError('snapshot header is mutable')
+"#,
+            )
+            .unwrap();
+            py.run(source.as_c_str(), Some(&scope), Some(&scope))
+                .unwrap();
+        });
+    }
+
+    #[test]
+    fn parent_snapshot_rejects_invalid_conservation_without_account() {
+        Python::initialize();
+        Python::attach(|_| {
+            let parent = PackageParentStateV1::new(10, PackagePolicyV1::ModeledRfq).unwrap();
+            assert!(
+                PackageParentControlCore::adapt(&[(10, parent.clone(), 11, 0, false)]).is_err()
+            );
+            assert!(
+                PackageParentControlCore::adapt(&[(10, parent.clone(), -1, 0, false)]).is_err()
+            );
+            let stopped = PackageParentControlCore::adapt(&[(10, parent, 3, 1, true)]).unwrap();
+            assert_eq!(stopped.parent_values, vec![10, 10, 10, 3, 1, 0, 7]);
+            assert_eq!(stopped.parent_flags, vec![false, false, false, true]);
+        });
+    }
+}
+
 impl PackageParentControlCore {
     pub(super) fn adapt(rows: &[(u64, PackageParentStateV1, i64, i64, bool)]) -> PyResult<Self> {
         let mut out = Self {
@@ -41,7 +122,7 @@ impl PackageParentControlCore {
             attempt_flags: vec![],
         };
         for (id, parent, matched, known, terminal) in rows {
-            let (eligible, terminal) = parent
+            let (eligible, terminal_units) = parent
                 .quantities(*matched, *terminal)
                 .map_err(|e| PyValueError::new_err(format!("parent output invariant: {e:?}")))?;
             out.parent_ids.extend([
@@ -57,7 +138,7 @@ impl PackageParentControlCore {
                 *matched,
                 *known,
                 eligible,
-                terminal,
+                terminal_units,
             ]);
             out.parent_flags.extend([
                 parent.canceled,

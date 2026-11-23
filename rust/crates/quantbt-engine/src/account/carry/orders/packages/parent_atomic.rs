@@ -198,6 +198,9 @@ impl CarrySessionV1 {
             (!success).then_some("ATOMIC_REJECTED"),
             self.retention == FinancialRetentionV1::Audit,
         );
-        self.atomic_schedule_review(event, id, event.received_at)
+        if state.spec.locus == AlgorithmLocusV1::Client {
+            self.atomic_schedule_review(event, id, event.received_at)?;
+        }
+        Ok(())
     }
 }

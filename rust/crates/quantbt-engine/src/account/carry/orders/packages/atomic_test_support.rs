@@ -79,7 +79,7 @@ pub(super) fn command(
 }
 
 pub(super) fn fixture(lane: Lane) -> CarrySessionV1 {
-    fixture_options(lane,None)
+    fixture_options(lane, None)
 }
 
 pub(super) struct ParentFixture {
@@ -90,11 +90,11 @@ pub(super) struct ParentFixture {
     pub target_units: i64,
 }
 
-pub(super) fn parent_fixture(options: ParentFixture)->CarrySessionV1 {
-    fixture_options(Lane::Quote,Some(options))
+pub(super) fn parent_fixture(options: ParentFixture) -> CarrySessionV1 {
+    fixture_options(Lane::Quote, Some(options))
 }
 
-fn fixture_options(lane:Lane,parent:Option<ParentFixture>)->CarrySessionV1 {
+fn fixture_options(lane: Lane, parent: Option<ParentFixture>) -> CarrySessionV1 {
     let quantum = DecimalQuantumV1::new("1".parse().unwrap()).unwrap();
     let fee = OrderFeeRuleV1 {
         currency: 0,
@@ -151,13 +151,15 @@ fn fixture_options(lane:Lane,parent:Option<ParentFixture>)->CarrySessionV1 {
             Lane::Quote => PackagePolicyV1::ModeledRfq,
         },
         nodes,
-        locus: parent.as_ref().map_or(AlgorithmLocusV1::Native,|p|p.locus),
+        locus: parent
+            .as_ref()
+            .map_or(AlgorithmLocusV1::Native, |p| p.locus),
         maximum_steps: 32,
         maximum_attempts: 4,
         retry_delay_ns: 1,
         recovery_policy: PackageRecoveryV1::Abandon,
         hedge: None,
-        target_units: parent.as_ref().map_or(2,|p|p.target_units),
+        target_units: parent.as_ref().map_or(2, |p| p.target_units),
         net_limit_count: Some(5),
         net_currency: Some(CASH),
         fees_included: true,
@@ -175,9 +177,9 @@ fn fixture_options(lane:Lane,parent:Option<ParentFixture>)->CarrySessionV1 {
                     maximum_orders: 32,
                     maximum_reports_per_order: 32,
                     maximum_commands_per_callback: 16,
-                    submit_latency_ns: parent.as_ref().map_or(0,|p|p.submit_latency),
-                    cancel_latency_ns: if parent.is_some(){4}else{0},
-                    amend_latency_ns: if parent.is_some(){4}else{0},
+                    submit_latency_ns: parent.as_ref().map_or(0, |p| p.submit_latency),
+                    cancel_latency_ns: if parent.is_some() { 4 } else { 0 },
+                    amend_latency_ns: if parent.is_some() { 4 } else { 0 },
                     feedback_latency_ns: 2,
                 },
                 instruments: bindings,
@@ -219,9 +221,18 @@ fn fixture_options(lane:Lane,parent:Option<ParentFixture>)->CarrySessionV1 {
                 }],
             },
         ),
-        event(4, 2, if let Some(ref p)=parent {
-            OrderActionV1::ConfigurePackagesControlled {specs:vec![spec],commands:vec![p.command.clone()]}
-        } else {OrderActionV1::ConfigurePackages(vec![spec])}),
+        event(
+            4,
+            2,
+            if let Some(ref p) = parent {
+                OrderActionV1::ConfigurePackagesControlled {
+                    specs: vec![spec],
+                    commands: vec![p.command.clone()],
+                }
+            } else {
+                OrderActionV1::ConfigurePackages(vec![spec])
+            },
+        ),
         event(
             20,
             5,
@@ -281,15 +292,41 @@ fn fixture_options(lane:Lane,parent:Option<ParentFixture>)->CarrySessionV1 {
             }),
         ));
     }
-    if let Some(p)=parent {
-        events.push(event(700,20,OrderActionV1::PackageParentRequest(p.command.clone())));
-        if p.duplicate {events.push(event(701,21,OrderActionV1::PackageParentRequest(p.command)));}
-        for (event_id,at,quote_id,capacity) in [(702,22,78,1),(703,28,79,2)] {
-            events.push(event(event_id,at,OrderActionV1::PackageQuote(PackageQuoteV1 {
-                quote_id,profile_revision:1,account:ACCOUNT,package_id:PACKAGE,firm:true,revoked:false,
-                valid_until:90,minimum_units:1,maximum_units:capacity,net_currency:CASH,net_price_count:5,
-                fees_included:true,ratios:vec![2,-3,1],prices:vec![10,8,3],parent_fok:false,
-            })));
+    if let Some(p) = parent {
+        events.push(event(
+            700,
+            20,
+            OrderActionV1::PackageParentRequest(p.command.clone()),
+        ));
+        if p.duplicate {
+            events.push(event(
+                701,
+                21,
+                OrderActionV1::PackageParentRequest(p.command),
+            ));
+        }
+        for (event_id, at, quote_id, capacity) in [(702, 22, 78, 1), (703, 28, 79, 2)] {
+            events.push(event(
+                event_id,
+                at,
+                OrderActionV1::PackageQuote(PackageQuoteV1 {
+                    quote_id,
+                    profile_revision: 1,
+                    account: ACCOUNT,
+                    package_id: PACKAGE,
+                    firm: true,
+                    revoked: false,
+                    valid_until: 90,
+                    minimum_units: 1,
+                    maximum_units: capacity,
+                    net_currency: CASH,
+                    net_price_count: 5,
+                    fees_included: true,
+                    ratios: vec![2, -3, 1],
+                    prices: vec![10, 8, 3],
+                    parent_fok: false,
+                }),
+            ));
         }
     }
     CarrySessionV1::new(

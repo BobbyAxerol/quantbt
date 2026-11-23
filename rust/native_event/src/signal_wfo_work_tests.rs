@@ -217,14 +217,15 @@ assert native.SIGNAL_WFO_ACTUAL_WORK_SCHEMA_VERSION == 1
 assert native.TARGET_WFO_ACTUAL_WORK_SCHEMA_VERSION == 1
 assert native.capabilities()['native_wfo_signal_actual_work_v1'] is True
 financial = native.q121_boundary_descriptor()['required_capabilities']
-assert len(financial) == 28
-assert len(set(financial)) == 28
+assert len(financial) == 29
+assert len(set(financial)) == 29
 assert financial[-2] == 'financial_outcome_audit_v1'
 assert financial[-1] == 'financial_carry_trace_rows_v1'
 assert 'order_account_close_all_v1' in financial
 assert 'order_recorded_algorithms_v1' in financial
 assert 'order_contingent_bracket_v1' in financial
 assert 'financial_bar_controller_actual_work_v1' in financial
+assert 'package_parent_control_v1' in financial
 assert 'native_wfo_signal_actual_work_v1' not in financial
 assert type(signal) is native.NativeSignalWfoWorkSnapshotV1
 assert type(target) is native.NativeTargetWfoWorkSnapshotV1

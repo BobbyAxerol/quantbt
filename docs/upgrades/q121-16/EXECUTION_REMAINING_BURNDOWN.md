@@ -5,6 +5,16 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
+[Atomic parent native checkpoint](ATOMIC_PARENT_NATIVE_REPORT.md):896engine/
+339FFI exact named PASS;521unchanged Python source cases reused. One default
+release wheel and fresh metadata-only surface PASS,not a public economic-control
+certificate. Native client-receipt authority and FFI shadowing fixes retain their
+original failures; completed wheel seal cold-recovered without rebuilding.
+Required host custody is indexed. Next:finite public accounting/clock/token/
+resource/retention/ownership/mutation controls and affected final core/APF
+artifact/installed proof,then310/96 clause/route/handoff. No optimizer/study rerun,
+ATM-10PASS,16.6reopening or release. Older entries below are historical snapshots.
+
 [Atomic parent source checkpoint](ATOMIC_PARENT_SOURCE_REPORT.md):the earlier
 unexposed gap now has an opt-in V2/source implementation,not native qualification.
 521unique Python contracts/projection/regressions PASS;25Rust syntax parses,
