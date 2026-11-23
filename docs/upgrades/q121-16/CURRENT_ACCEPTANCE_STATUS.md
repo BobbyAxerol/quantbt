@@ -8,6 +8,21 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**23 November: six more source-applicable clauses closed; two consumer groups remain.**
+[Report](REMAINING_EIGHT_CLOSURE_REPORT.md) /
+[decisions](remaining_eight_closure_result.json): effective96-clause tally is
+87 literal-role satisfied, seven exact-owner-bounded and two partial. Existing
+held-inventory/tick, actual same-bar feedback, legacy overlap, capital-reactive
+and financial-WFO witnesses are joined to their current selected branches.
+25 fresh source/pure guards PASS; no SDK/native/account/optimizer/fit/build/install
+or network execution. New public APF wrappers, three input fixtures and actual
+SDK parity tests are prepared, **not run**. The remaining installed work is12
+read-only APF analyses plus the original carry callback/funding score/audit
+composition (two accounts), subject to [finite admission](APF_WRAPPER_RUNTIME_PROPOSAL.md).
+Prior receipts/texts/FAILs and R05 INCONCLUSIVE remain unchanged. Required host
+custody is indexed; final310/734/handoff and16.7/16.8 remain open. Implementation
+continues under existing approval; CI/release are not authorized. No16.6 reopening.
+
 **23 November: 25 of 33 literal partials closed by actual branch/evidence review.**
 [Report](PARTIAL_BRANCH_CLOSURE_REPORT.md) /
 [decisions](partial_branch_closure_result.json): current 96-clause disposition is

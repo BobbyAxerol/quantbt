@@ -5,6 +5,16 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
+[Remaining-eight source closure](REMAINING_EIGHT_CLOSURE_REPORT.md) proves six
+more exact existing-execution/current-branch joins. Effective96:87 literal-role
+satisfied/seven owner-bounded/two partial. The actual remaining compositions are
+installed APF numerical wrappers (three inputs/four consumers,12 analyses) and
+the original funding/risk-observation Carry callback on score/audit (two accounts),
+not new optimizer studies.25 source/pure guards PASS; public example/fixtures/SDK
+tests prepared but actual SDK tests NOT_RUN. All640/463 SDK/native source members
+and old histories remain unchanged. Final310/734/handoff and16.7/16.8 stay open;
+R05 remains INCONCLUSIVE with its conditional local exception, noCI/release.
+
 [Selected-branch closure](PARTIAL_BRANCH_CLOSURE_REPORT.md) resolves25 of the33
 previous partials by actual current applicability and missing source deliverables.
 The current96-clause tally is81 literal-role satisfied/seven owner-bounded/eight

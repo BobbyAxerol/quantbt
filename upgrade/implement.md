@@ -57308,6 +57308,27 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Six remaining source joins and exact consumer preparation /2026-11-23UTC:**
+[Admission](../docs/upgrades/q121-16/REMAINING_EIGHT_CLOSURE_ADMISSION.md),
+[report](../docs/upgrades/q121-16/REMAINING_EIGHT_CLOSURE_REPORT.md),
+[decisions](../docs/upgrades/q121-16/remaining_eight_closure_result.json).
+Six of the previous eight remainders are now source-applicable to actual named
+executions: held tick-update inventory, same-bar feedback differential, legacy
+public overlap, fresh capital-reactive policy and financial-WFO authority/lineage.
+Effective96 disposition:87 literal-role satisfied/seven owner-bounded/two partial.
+25 fresh source/pure guards PASS; executed preimages, source/reference hashes and
+selected dependency branches checked, not a containing-module census or test count.
+New APF notebook/folder wrappers, public usage/input fixture/actual SDK tests are
+prepared; SDK tests NOT_RUN. The two exact remaining installed groups are12 APF
+analyses and the original carry funding/risk-observation callback on score/audit
+(two accounts), under separate finite admission, not new studies or native build.
+No new SDK/native/account/proposal/fit/build/install/network or financial-source
+change in this lane;640 package/463 Rust members unchanged. Old records/FAILs and
+original310/734/96 wording preserved; R05 stays INCONCLUSIVE under its conditional
+exception. Genuine document/example-index preimages and required host/two-hash/
+exact scratch custody indexed. Final310/734/handoff and16.7/16.8 remain open;
+no16.6 reopening, default promotion orCI/release authority.
+
 **Selected-branch closure /2026-11-23UTC:**
 [Admission](../docs/upgrades/q121-16/PARTIAL_BRANCH_CLOSURE_ADMISSION.md),
 [report](../docs/upgrades/q121-16/PARTIAL_BRANCH_CLOSURE_REPORT.md),
