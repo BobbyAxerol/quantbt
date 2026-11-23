@@ -131,8 +131,16 @@ postings/fills/ownership traces; a nonempty receipt string cannot do that.
 
 ## Current TA/Carry Boundary
 
-The real N03 joint experiment remains held. TA uses USD intrabar derivative
-semantics; carry uses USDT spot/perpetual and actual-fill feedback. Neither a
-1:1 peg, renaming USD, a generic two-spot callback nor addition of the old
-standalone curves closes that gap. See the
-[composition and next admission](../upgrades/q121-16/PACKET_B_COMPOSITION_AND_NEXT_ADMISSION.md).
+The original N03 hold was subsequently addressed within the explicitly bounded
+[five native joint accounts](../upgrades/q121-16/JOINT_FIVE_LONG_ACCOUNT_REPORT.md)
+and [economic report](../upgrades/q121-16/JOINT_SHARED_ACCOUNT_ECONOMICS_REPORT.md).
+TA uses the approved grid/modeled-timing USD/index-point variant, actual USD
+conversion/payment and explicit FX; carry retains USDT spot/perpetual actual-fill
+feedback. These are not exact legacy-TA intrabar parity or venue calibration.
+The original hold/receipts remain historical; never replace them with a peg,
+renaming USD, a generic two-spot callback or addition of standalone curves.
+
+Optional [shared-account attribution](APF_ACCOUNT_ATTRIBUTION.md) joins supplied
+net component amounts and native fee/resource assignments to the same account
+boundaries. It keeps unallocated residual and unavailable netting/collateral
+benefits explicit; it does not certify the provenance of caller-supplied facts.

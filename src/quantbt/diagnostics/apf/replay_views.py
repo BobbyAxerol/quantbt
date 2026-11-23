@@ -22,14 +22,21 @@ def markdown_joint_replay(data):
     lines += ["", "Deltas are decimal returns, not percent or money."]
     lines += ["- " + safe(row["case"] + ": " + row["reason"]) for row in data["blockers"]]
     lines += ["- " + safe(row) for row in data["limitations"]]
+    if "attribution" in data:
+        from .attribution_views import markdown_attribution
+        lines += ["", markdown_attribution(data["attribution"])]
     return "\n".join(lines)
 
 
 def public_joint_replay(data):
-    return dict(status=data["status"], unique_replays=data["unique_replays"],
+    result = dict(status=data["status"], unique_replays=data["unique_replays"],
         family_size=data["family_size"], evidence_scope=data["evidence_scope"],
         drawdown_inference_basis=data["drawdown_inference_basis"],
         execution_verified=False, automatic_execution=False,
         contrasts=[dict(deltas=r["deltas"], intervals=r["intervals"], verdict=r["verdict"])
                    for r in data["contrasts"]],
         blockers=[dict(reason=r["reason"]) for r in data["blockers"]])
+    if "attribution" in data:
+        from .attribution_views import public_attribution
+        result["attribution"] = public_attribution(data["attribution"])
+    return result

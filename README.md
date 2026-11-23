@@ -62,6 +62,12 @@ numeraire checks, paired uncertainty, JSON/Markdown and canonical view-data.
 Supplied provenance is not native execution certification; the analyzer never
 adds standalone curves or launches a financial replay.
 
+Optional [shared-account attribution](docs/diagnostics/APF_ACCOUNT_ATTRIBUTION.md)
+binds explicit net sleeve/capital assignments and native fee/resource facts to
+the same account window. Signed unallocated residual stays visible; fees are
+not charged twice, and netting/collateral benefits are not inferred. This is
+read-only supplied-provenance reconciliation, not automatic allocation.
+
 An optional [research registration](docs/diagnostics/APF_RESEARCH_REGISTRATION.md)
 labels post-outcome recipe/mandate/baseline revisions explicitly as exploratory.
 `APFResearchRegistration` and CLI `--research-registration` use caller-declared

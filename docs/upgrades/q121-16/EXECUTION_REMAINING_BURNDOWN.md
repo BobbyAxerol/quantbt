@@ -5,6 +5,18 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
+[Shared-account attribution closeout](SLEEVE_ATTRIBUTION_CLOSURE_REPORT.md)
+adds the bounded current A121-21 read-only API and saved-account witness:
+132 attribution/39 joint/70 adjacent regression nodes, default preimage parity,639-member current
+core artifacts and fresh installed report parity PASS. Five old accounts and
+1,362 fill/fee joins reused; zero new accounts/optimizer/research fits or native
+builds. Explicit component/capital provenance and signed residual replace only
+the previously missing exclusive-recipe explanation. Generic strategy-intent
+mapping, netting/fee savings and collateral benefits remain unavailable, not
+fabricated. Required review/host custody indexed; broad310/96dependency/route/
+preset/privacy/handoff and R04UNKNOWN/R05INCONCLUSIVE remain. No16.6reopening,
+completed-study rerun or release authorization.
+
 [Claim/next-leg composition closeout](CLAIM_NEXT_LEG_COMPOSITION_REPORT.md):
 14once-only public/native controls (12complete,two expected incomplete prefixes),
 actual reward-to-cash risk/no-double-income, locked/unpaid spendability and seven

@@ -57242,6 +57242,23 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Shared-account attribution checkpoint /2026-11-23UTC:**
+[Report](../docs/upgrades/q121-16/SLEEVE_ATTRIBUTION_CLOSURE_REPORT.md),
+[overlay](../docs/upgrades/q121-16/sleeve_attribution_reconciliation.json),
+[index](../docs/upgrades/q121-16/sleeve_attribution_result.json),
+[API](../docs/diagnostics/APF_ACCOUNT_ATTRIBUTION.md).
+Opt-in immutable same-account/window/currency attribution and explicit signed
+unallocated residual; native fee identities/counts not deducted twice.132new/
+39joint/70adjacent regression cases, genuine preimage default parity,639member current
+core wheel8aba0c9c/sdist e65287ab/derivedwheel and fresh installed reports PASS.
+Five saved730day accounts/1,362original fills reused,0new accounts/optimizer/
+research fit/nativebuild; native d8f8c07a/463pins unchanged. Original harness
+FAILs retained/cold-recovered, independent review and inherited host custody
+indexed. Generic strategy-intent/virtual-book mapping, counterfactual netting/
+fee savings and collateral benefits remain unavailable; bounded A121-21 proof
+is not whole-row PASS. Broader310/96applicability/routes/presets/privacy/handoff,
+R04UNKNOWN/R05INCONCLUSIVE and16.8OPEN; no16.6reopening/newresearch/CI/release.
+
 **Claim/next-leg composition checkpoint /2026-11-23UTC:**
 [Report](../docs/upgrades/q121-16/CLAIM_NEXT_LEG_COMPOSITION_REPORT.md),
 [overlay](../docs/upgrades/q121-16/claim_next_leg_reconciliation.json),

@@ -8,6 +8,21 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**23 November: opt-in shared-account attribution/reporting qualified.**
+[Report](SLEEVE_ATTRIBUTION_CLOSURE_REPORT.md),
+[overlay](sleeve_attribution_reconciliation.json),
+[API](../../diagnostics/APF_ACCOUNT_ATTRIBUTION.md):132 attribution/39 joint
+regression cases plus70 adjacent cases, genuine default preimage parity, current639-member core
+wheel/sdist/derived-wheel and fresh installed five-account reports PASS.
+Five old730-day accounts reused, zero new accounts/optimizer/research fits;
+1,362 original fill fees join once, same-currency component PnL and tiny signed
+residuals reconcile. Native d8f8c07a/463pins unchanged. Original harness FAILs
+retained with cold recovery, not reclassified. Generic strategy-intent mapping,
+counterfactual netting/fee savings and collateral benefits stay unavailable;
+bounded A121-21 proof is not whole-row/guide PASS. Required independent review
+and host custody indexed. Broader310/96 applicability/routes/presets/privacy/
+handoff and R04UNKNOWN/R05INCONCLUSIVE remain;16.8OPEN,no release.
+
 **23 November: accrued-claim and net-next-leg compositions qualified.**
 [Report](CLAIM_NEXT_LEG_COMPOSITION_REPORT.md),
 [overlay](claim_next_leg_reconciliation.json):14once-only public/native calls,
