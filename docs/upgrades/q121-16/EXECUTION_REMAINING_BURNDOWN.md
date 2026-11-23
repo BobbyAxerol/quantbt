@@ -5,6 +5,20 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
+[Selected-branch closure](PARTIAL_BRANCH_CLOSURE_REPORT.md) resolves25 of the33
+previous partials by actual current applicability and missing source deliverables.
+The current96-clause tally is81 literal-role satisfied/seven owner-bounded/eight
+partial. Exact open items are definition-update holdings, generic reactive
+convergence/overlap, thin APF wrappers, capital-reactive replay applicability and
+financial-WFO/current-example joins. These are not eight new phases or studies.
+32 fresh pure/source-reference guards PASS, including conservative receipt SELL
+and pending arithmetic, transition/emitter mapping and failed-suite preservation.
+Zero new SDK/native/account/proposal/fit/build/installed/network or production
+change. Historical verdicts/FAILs and original310/734/96 texts remain unchanged;
+typed successor qualified, conditional localR05exception accepted, metric still
+INCONCLUSIVE. Required host custody indexed; final310/734/handoff and16.7/16.8
+remain open, no16.6 reopening orCI/release authority.
+
 [Typed successor](TYPED_OWNER_REPLACEMENT_REPORT.md) closes the exact missing
 current typed-owner control after explicit replacement/deadline approval:
 one new case,twoowners/threeepochs,30getters/10snapshots/fournewcoldnegatives

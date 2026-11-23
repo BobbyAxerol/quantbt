@@ -8,6 +8,20 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**23 November: 25 of 33 literal partials closed by actual branch/evidence review.**
+[Report](PARTIAL_BRANCH_CLOSURE_REPORT.md) /
+[decisions](partial_branch_closure_result.json): current 96-clause disposition is
+81 satisfied in their literal role, seven exact-owner-bounded and eight partial.
+The new [order source map](order_transition_source_map.json), receipt SELL
+integer/pending proof and synchronous writer/source joins are complete within
+their stated scope. 32 fresh pure/source-reference checks PASS; no new SDK/native/
+account/proposal/fit/build/installed target/network or production change.
+Original 310/734/96 texts, FAILs and earlier verdicts remain unchanged. Typed
+replacement is qualified; strict R05 stays INCONCLUSIVE with the accepted
+conditional local exception. Eight precise remainders and final 310/734/handoff
+stay open, not eight new studies. Required host/two-read/exact scratch custody is
+indexed. Q121-16.6 is not reopened; 16.7/16.8 and CI/release remain unapproved.
+
 **23 November: owner-approved typed replacement qualified; R05 local exception accepted.**
 [Report](TYPED_OWNER_REPLACEMENT_REPORT.md) /
 [result](typed_owner_replacement_result.json):one new typed case/two owners/

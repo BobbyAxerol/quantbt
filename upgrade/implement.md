@@ -57308,6 +57308,25 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Selected-branch closure /2026-11-23UTC:**
+[Admission](../docs/upgrades/q121-16/PARTIAL_BRANCH_CLOSURE_ADMISSION.md),
+[report](../docs/upgrades/q121-16/PARTIAL_BRANCH_CLOSURE_REPORT.md),
+[decisions](../docs/upgrades/q121-16/partial_branch_closure_result.json).
+25 of the33 previous partial clauses are now discharged: original96 disposition
+81 literal-role satisfied/seven exact-owner-bounded/eight precise partials.
+Current order transition/emitter source map, six receipt SELL admission states
+and both pending subsets, APF negative/recap/dependence and synchronous writer
+failure/completion branches are evidence-bound. 32 fresh pure/source-reference
+guards PASS; documentation signature counts are not runtime counts. No new SDK/
+native/account/proposal/fit/build/installed target/network or production edit;
+640 package/463 Rust members unchanged. Every old verdict/FAIL and original
+310/734/96 text retained. Qualified typed successor and conditional local R05
+exception are separate; metric stays INCONCLUSIVE. Required host/two-hash/exact
+scratch custody indexed. Eight clauses need specific definition-update,
+generic reactive overlap, thin-wrapper and financial-WFO/current-example proofs,
+not eight new phases or optimizer replays. Final310/734/handoff and16.7/16.8
+remain open; no16.6 reopening, CI/release or default promotion.
+
 **Typed replacement and R05 owner disposition /2026-11-23UTC:**
 [Admission](../docs/upgrades/q121-16/TYPED_OWNER_REPLACEMENT_ADMISSION.md),
 [report](../docs/upgrades/q121-16/TYPED_OWNER_REPLACEMENT_REPORT.md),
