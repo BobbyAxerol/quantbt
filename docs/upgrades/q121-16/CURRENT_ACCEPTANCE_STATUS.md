@@ -8,6 +8,25 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**23 November: optional research registration qualified; saved attribution remains partial.**
+[Report](REGISTRATION_ATTRIBUTION_CLOSURE_REPORT.md),
+[overlay](registration_attribution_reconciliation.json): A121-17's missing
+post-outcome classification is reproduced and implemented as opt-in frozen
+recipe/mandate/baseline provenance. Separate choice/chronology axes survive
+private/public/Markdown; caller clocks are not authenticated or independent OOS.
+Twenty-four exact current registration nodes/four scoped default regressions,
+architecture/docs and independent review follow-up PASS. New636member core
+wheel19ff11cb/sdist1e6d307e/derived-wheel parity and one fresh installed target
+PASS; three APF calls verify default byte parity, opt-in numeric isolation and
+CLI/frame parity. Native d8f8c07a/463pins reused; no financial account/optimizer/
+new research fit. Historical source/test/dependency/producer/prelaunch failures
+and original P2 retained. Five saved accounts' fees/funding/wallet/NAV joins
+recovered without replay; sleeve/residual/netting/collateral effects remain
+UNAVAILABLE, not zero. Required host custody indexed. Seven bounded rows are
+not whole-row PASSs; six composition/attribution obligations plus other310/96
+dependency/route/preset/handoff remain. R04UNKNOWN/R05INCONCLUSIVE unchanged;
+16.8/fullacceptance OPEN, no release.
+
 **23 November: seven bounded public edge controls and exact witness recovery.**
 [Report](BEHAVIORAL_WITNESS_RECONCILIATION_REPORT.md),
 [structured overlay](behavioral_witness_reconciliation.json): five installed APF

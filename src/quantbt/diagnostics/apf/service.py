@@ -122,7 +122,10 @@ class QuantBTDiagnostics:
     def apf(self, *, runs, plan, **options):
         """APF alias into the same service, not a second numerical implementation."""
         recipe = options.pop("analysis_recipe",None)
+        registration = options.pop("research_registration", None)
         if recipe is None:
+            if registration is not None:
+                raise TypeError("research registration requires an explicit analysis_recipe")
             return self.prepare_returns(runs=runs, plan=plan, **options)
         from .research import build_research
         research_options = {name:options.pop(name) for name in ("mandate","training","execution_bridge") if name in options}
@@ -138,14 +141,24 @@ class QuantBTDiagnostics:
         for name,kind in (("mandate",APFMandate),("training",APFResult),("execution_bridge",Record)):
             if research_options.get(name) is not None and not isinstance(research_options[name],kind):
                 raise TypeError("typed research option required: "+name)
+        if registration is not None:
+            from .registration import APFResearchRegistration
+            if not isinstance(registration, APFResearchRegistration) or not isinstance(plan, APFPlan):
+                raise TypeError("typed research registration and APFPlan required")
+            registration.review(recipe=recipe, mandate=research_options.get("mandate"), baseline=baseline,
+                                asof_ns=plan.asof_ns)
+            research_options["research_registration"] = registration
         bundles = self._validated_snapshot(runs,plan)
         baseline_check = baseline_guard(baseline,options.get("candidate"),bundles,plan,options.get("constituent_action"))
-        key = digest(dict(snapshot=[b.identity for b in bundles],plan=plan.identity,
+        binding = dict(snapshot=[b.identity for b in bundles],plan=plan.identity,
             baseline=baseline_check,recipe=recipe.identity,
             training=getattr(research_options.get("training"),"identity",None),
             mandate=getattr(research_options.get("mandate"),"identity",None),
             bridge=getattr(research_options.get("execution_bridge"),"identity",None),
-            candidate=getattr(candidate,"identity",None),schema="quantbt.apf_research.v1"))
+            candidate=getattr(candidate,"identity",None),schema="quantbt.apf_research.v1")
+        if registration is not None:
+            binding["research_registration"] = registration.identity
+        key = digest(binding)
         if key in self._cache:
             self.work["analysis_cache_hits"] = self.work.get("analysis_cache_hits",0)+1
             self._cache.move_to_end(key)

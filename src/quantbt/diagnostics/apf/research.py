@@ -46,7 +46,8 @@ def _pair(panel, recipe):
     return result
 
 
-def build_research(result, *, recipe, candidate, baseline=None, mandate=None, training=None, execution_bridge=None):
+def build_research(result, *, recipe, candidate, baseline=None, mandate=None, training=None, execution_bridge=None,
+                   research_registration=None):
     if not isinstance(recipe,APFRecipe) or not isinstance(candidate,RunKey):
         raise TypeError("explicit APFRecipe and candidate RunKey required")
     if mandate is not None and not isinstance(mandate,APFMandate):
@@ -142,4 +143,10 @@ def build_research(result, *, recipe, candidate, baseline=None, mandate=None, tr
     data["analysis"]["return_novelty"] = ("EXACT_OBSERVED_CLONE_REWEIGHTING_NOT_NEW_RETURN_DIVERSIFIER"
         if any(p["diagnostics"].get("exact_observed_return_clone") for p in dependence)
         else "NO_EXACT_CLONE_FOUND_NOT_INDEPENDENCE_PROOF")
+    if research_registration is not None:
+        from .registration import APFResearchRegistration
+        if not isinstance(research_registration, APFResearchRegistration):
+            raise TypeError("typed research registration required")
+        data["analysis"]["research_registration"] = research_registration.review(
+            recipe=recipe, mandate=mandate, baseline=baseline, asof_ns=data["plan"]["asof_ns"])
     return APFResult(Record.of(data),result.protected_roots)

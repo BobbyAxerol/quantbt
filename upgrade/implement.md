@@ -57242,6 +57242,28 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Registration/attribution checkpoint /2026-11-23UTC:**
+[Report](../docs/upgrades/q121-16/REGISTRATION_ATTRIBUTION_CLOSURE_REPORT.md),
+[overlay](../docs/upgrades/q121-16/registration_attribution_reconciliation.json),
+[index](../docs/upgrades/q121-16/registration_attribution_result.json),
+[user contract](../docs/diagnostics/APF_RESEARCH_REGISTRATION.md).
+Missing A121-17revision label reproduced; opt-in frozen choice/clock provenance
+implemented without changing default/cache/numerical behavior. Independent P2
+chronology information-loss finding fixed before production; separate axes in
+private/public/Markdown.24current registration nodes/four scoped default
+regressions/architecture/docs/review follow-up PASS.636member core wheel19ff11cb/
+sdist1e6d307e/derived-wheel parity and three exact installed APF/default/CLI
+controls PASS; native d8f8c07a/463sourcepins reused.0financial account/optimizer/
+new research fit; existing regression helper work separately counted. Original
+test-pin/dependency/producer/prelaunch errors and P2 preserved with narrow
+recoveries. A121-21five saved accounts' native-currency fee/funding/wallet/NAV
+joins recovered, but sleeve mapping/residual/netting/collateral effects still
+UNAVAILABLE. No fabricated zero/savings or account replay. Required inherited
+host custody indexed.19followups now7bounded/5historical/1unsupported/6open,
+not whole-row PASSs or all remaining310/96work. Current applicability/routes/
+presets/privacy/migration/handoff remain; R04UNKNOWN/R05INCONCLUSIVE unchanged,
+no16.6reopening/new research/CI/release/defaultpromotion.
+
 **Behavioral witness/public edge checkpoint /2026-11-23UTC:**
 [Report](../docs/upgrades/q121-16/BEHAVIORAL_WITNESS_RECONCILIATION_REPORT.md),
 [structured overlay](../docs/upgrades/q121-16/behavioral_witness_reconciliation.json),

@@ -125,6 +125,23 @@ VaR/ES, collateral, executable allocation or a confidence interval. The
 [source report](ACCEPTANCE_RISK_METRIC_CLOSURE_REPORT.md) does not replace
 source-matched core artifact and installed APF/report qualification.
 
+## APF Research Choice Registration
+
+The optional `APFResearchRegistration` from `quantbt.diagnostics.apf` freezes
+the original recipe, mandate and baseline. Pass it as `research_registration`
+to the existing `.apf` research route, or use CLI `--research-registration`.
+No option means unchanged default JSON/cache/numerical behavior.
+
+Declared post-outcome revisions receive `EXPLORATORY_POST_OUTCOME_REVISION`;
+unknown access remains `CHRONOLOGY_UNVERIFIED`. Private JSON/Markdown retain
+the registered/current choice comparison and materiality; reduced public JSON
+does not expose private registration/baseline/prior-result details. This is
+caller-supplied chronology, not authenticated preregistration, independent OOS,
+full-procedure qualification or automatic deployment permission. See the
+[contract and example](../../diagnostics/APF_RESEARCH_REGISTRATION.md).
+Old artifacts do not acquire this new option merely because their version
+labels match; final source/installed qualification must bind the new module.
+
 ## Numerical Correction
 
 In reporting-only exact TWR, positive finite unit NAVs can produce a quotient

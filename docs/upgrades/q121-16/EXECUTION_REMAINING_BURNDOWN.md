@@ -5,6 +5,19 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
+[Registration/attribution closeout](REGISTRATION_ATTRIBUTION_CLOSURE_REPORT.md)
+qualifies the bounded A121-17 optional choice-registration contract:24current
+nodes, four default regressions, reviewed source, core636member artifact parity
+and three installed APF/CLI controls PASS, zero financial/research runs. Default
+JSON bytes/numerical analysis stay unchanged; declared chronology is separate
+from external authentication/independent OOS. Native463pins reused. A121-21now
+has exact saved five-account fee/funding/wallet/NAV joins but no authoritative
+sleeve residual/attribution: UNAVAILABLE remains, not zero from ledger closure.
+Actual remaining compositions are HDA-03/05/06, LEG-06/09and A121-21, plus broader
+clauses/current applicability/310-ID/96-WP/public-route/preset/privacy/handoff.
+All old FAILs/P2/nonpass limits kept; no repeated completed account/study or
+16.6reopening, CI/release/default promotion.
+
 [Public edge/witness reconciliation](BEHAVIORAL_WITNESS_RECONCILIATION_REPORT.md)
 supersedes the pending status only for five actual APF controls and two public
 completed-report successors: full outputs and nineteen cold claim negatives

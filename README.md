@@ -62,6 +62,12 @@ numeraire checks, paired uncertainty, JSON/Markdown and canonical view-data.
 Supplied provenance is not native execution certification; the analyzer never
 adds standalone curves or launches a financial replay.
 
+An optional [research registration](docs/diagnostics/APF_RESEARCH_REGISTRATION.md)
+labels post-outcome recipe/mandate/baseline revisions explicitly as exploratory.
+`APFResearchRegistration` and CLI `--research-registration` use caller-declared
+audit clocks; they do not authenticate human access or certify independent OOS.
+Omitting the option preserves the existing output and numerical analysis.
+
 Frozen allocator research also exposes `analysis.allocator.capital_risk` in full
 JSON and Markdown: fixed opening mandate capital scales the frozen return model,
 with variance/components in currency squared and volatility/components in currency

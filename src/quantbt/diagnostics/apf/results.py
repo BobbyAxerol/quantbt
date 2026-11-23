@@ -48,6 +48,9 @@ class APFResult:
                     contribution=[dict(size=r["size"],status=r["status"],verdicts={k:v["verdict"] for k,v in r.get("contrasts",{}).items()})
                         for r in data["analysis"]["contribution"]["surface"]],
                     scope="RETURN_SCREEN_NOT_EXECUTION_OR_AUTOMATIC_APPROVAL")
+                if "research_registration" in data["analysis"]:
+                    from .registration import public_registration
+                    summary["analysis"]["research_registration"] = public_registration(data["analysis"]["research_registration"])
             if "joint_replay" in data:
                 from .replay_views import public_joint_replay
                 summary["joint_replay"] = public_joint_replay(data["joint_replay"])

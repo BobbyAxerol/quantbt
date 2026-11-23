@@ -35,6 +35,7 @@ def main(argv=None):
     parser.add_argument("--baseline",help="PortfolioBaseline JSON")
     parser.add_argument("--mandate",help="APFMandate JSON")
     parser.add_argument("--training",help="available prefix roots/runs/plan JSON")
+    parser.add_argument("--research-registration", help="versioned APFResearchRegistration JSON; caller-declared chronology")
     parser.add_argument("--constituent-action",choices=("new_candidate","replace_current_version","incremental_weight_change"))
     args = parser.parse_args(argv)
     plan = _plan(_config(args.plan))
@@ -51,6 +52,9 @@ def main(argv=None):
         if "factor_runs" in config:
             config["factor_runs"] = tuple(RunKey(**k) for k in config["factor_runs"])
         options["analysis_recipe"] = APFRecipe(**config)
+        if args.research_registration:
+            from .registration import APFResearchRegistration
+            options["research_registration"] = APFResearchRegistration.from_dict(_config(args.research_registration))
         if not args.candidate:
             parser.error("research needs an explicit --candidate")
         options["candidate"] = RunKey(**json.loads(args.candidate))
@@ -68,7 +72,7 @@ def main(argv=None):
             options["training"] = train.prepare_returns(runs=tuple(RunKey(**k) for k in config["runs"]),plan=_plan(config["plan"]))
         if args.constituent_action:
             options["constituent_action"] = args.constituent_action
-    elif any((args.candidate,args.baseline,args.mandate,args.training,args.constituent_action)):
+    elif any((args.candidate,args.baseline,args.mandate,args.training,args.constituent_action,args.research_registration)):
         parser.error("research options require --analysis-recipe; return-only calls are unchanged")
     result = service.apf(runs=runs, plan=plan,**options)
     if args.output:

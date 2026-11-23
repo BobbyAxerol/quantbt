@@ -7,6 +7,7 @@ from .errors import ArchiveSecurityError, EvidenceConflict, EvidenceError, Resou
 from .exports import export_evidence
 from .results import APFResult
 from .recipes import APFMandate, APFRecipe
+from .registration import APFResearchRegistration
 from .replay_contracts import APFJointReplayCase, APFJointReplayPlan
 from .bridge import ExecutionEvidence, reconcile_execution, replay_request_manifest
 from .execution_capture import FinancialExecutionWitness, capture_financial_execution
@@ -20,4 +21,5 @@ __all__ = ["APF", "QuantBTDiagnostics", "APFPlan", "APFResult", "EvidenceBudget"
     "LegacyEvidenceAdapter", "evidence_from_backtest_result", "resample_returns", "ArchiveSecurityError",
     "EvidenceConflict", "EvidenceError", "ResourceLimit", "export_evidence", "APFRecipe", "APFMandate",
     "APFJointReplayCase", "APFJointReplayPlan",
+    "APFResearchRegistration",
     "ExecutionEvidence", "reconcile_execution", "replay_request_manifest", "FinancialExecutionWitness", "capture_financial_execution"]

@@ -22,6 +22,13 @@ def markdown_analysis(analysis):
     lines = ["## APF Research Dossier","",escape(analysis["status"]),"",
         "| Size | Comparator | Delta Mean / Period | Delta DD | Verdict |",
         "| --- | --- | ---: | ---: | --- |"]
+    registration = analysis.get("research_registration")
+    if registration is not None:
+        lines[4:4] = ["Research registration: " + registration["status"],
+            "Chronology: " + registration["chronology_status"],
+            "Changed choices: " + (", ".join(registration["changed_components"]) or "none"),
+            f"Materiality registered/current: {registration['registered_materiality']} / {registration['current_materiality']}.",
+            "Caller-declared access history; not externally authenticated or an independent-OOS certificate.", ""]
     for row in surface_rows(analysis):
         def show(name):
             return f"{row[name]:.8g}" if row[name] is not None else "UNAVAILABLE"
