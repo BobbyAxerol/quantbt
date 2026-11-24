@@ -2,8 +2,8 @@
 
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
-**Current acceptance (22 November 2026 UTC):**
-[Current status and eight decision rows](../docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md)
+**Current acceptance (24 November 2026 UTC):**
+[Current status and recorded decisions](../docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md)
 and this living dashboard supersede old status labels, never original receipts.
 Q121-16.1--16.6 are closed in their accepted local scopes;16.7/16.8 and full
 P0--P3 remain open. No whole-guide/release-ready claim, CI/push or publication.
@@ -12,11 +12,13 @@ P0--P3 remain open. No whole-guide/release-ready claim, CI/push or publication.
 |---|---|---|
 |16.5 /N01--N09 |Bounded scope complete:15actual Packet Aaccounts, complete source/error bounds,343distinct source/regression IDs, prefix/retention/default/copy and final custodyPASS |Strict fidelity claims BLOCKED under accepted scope; not whole-guide or artifact releasePASS |
 |16.6 /N03+Packet B |SCOPED_COMPLETE:11controls/fourpilots/five730Dshared accounts, finite paid USD conversion, economics,52visualrequests/12presets and U08consumer chain |Final affected installed-source proof belongs to16.8; accepted modeled timing/FX/fidelity limits remain explicit |
-|16.7 /N04+P0--P3 |Matched latency subgate, named resource/composition and later dependency-boundary proofs,28adopted Carry origins, compiled chronology/multi-TP, venue subsets and actual net-outcome reporting controls |Consolidated whole-work/scoring/metric joins, strict performance disposition, final source applicability and supported P0--P3 closure; no new blanket soak or optimizer rerun merely to replace lost evidence |
-|16.8 /N05+successors |Earlier core artifacts/installed controls stay historical; exact native315fd984 has funded trace-counter qualification |Final-source core/native pair and affected installed consumers,310records/96WPs, docs/privacy/migration/handoff; remote/public gates require separate approval |
+|16.7 /N04+P0--P3 |Matched latency subgate, resource/composition and dependency-boundary proofs,28adopted Carry origins, chronology/multi-TP/venue subsets and net-outcome controls; R05conditional local exception accepted, numerical statusINCONCLUSIVE |Consolidated whole-work/scoring/metric/source applicability and supported P0--P3 closure; no numerical performancePASS or blanket rerun |
+|16.8 /N05+successors |Current coreee115/native d8 and named installed consumers;112selected literal scopes/3accepted limits, all310IDs/734fields and96WPs preserved |195original literal/applicability dispositions; T66official completion population, final five-manifest/docs/privacy/migration/handoff. Remote/public gates require separate approval |
 
-**Owner scope reminder /22 November2026UTC:** follow only approved16.7/P0--P3,
-then16.8; do not open additional profiles, research or financial controls.
+**Owner scope reminder /24 November2026UTC:** follow only approved16.7/P0--P3,
+then16.8. The continuing completion contract allows prospectively registered
+tiny controls for genuinely missing original clauses, not new alpha research,
+profile expansion or replay of still-valid accounts/optimizers.
 [Current reconciliation](../docs/upgrades/q121-16/COMPLETION_SCOPE_RECONCILIATION.md)
 records existing evidence and genuine remaining gates. Historical "still
 required" journal wording alone does not enlarge the approved work. Keep all
@@ -57351,6 +57353,26 @@ commit; revert only that new optimization through approved flags/artifact select
 
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
+
+**Literal compositions and selected-branch reuse /2026-11-24UTC:**
+[Admission](../docs/upgrades/q121-16/LITERAL_COMPOSITIONS_AND_BRANCH_REUSE_ADMISSION.md),
+[report](../docs/upgrades/q121-16/LITERAL_COMPOSITIONS_AND_BRANCH_REUSE_REPORT.md),
+[register](../docs/upgrades/q121-16/effective_requirement_register_literal_reuse.json),
+[joins](../docs/upgrades/q121-16/literal_reuse_manifest_joins.json).
+112selected literal scopes/3accepted limits/195OPEN,310IDs/734fields preserved.
+Market/basefee,explicit principaltheninterest,fill-before-cancel/receipt-afterack
+with normalized immutable retry,and primary63/ratio0.8/raw50.4/floor50 have
+five positive current financial results. Sixattempts include one correctly
+rejected changed-report-clock fixture; three successful accounts reused after
+exact request/assertion/observer AST proof. No enginebug demonstrated by that
+fixture; no production/Rust patch or successful-account rerun. Eleven other
+scopes reuse named outputs with selected-source/callee proofs.0optimizer/fit/
+JIT/build/download. T66official completion-population denominator is a confirmed
+missing reporting implementation; design/source/cold/artifact work remains,
+not satisfied by per-task ratios or closed-trade metrics. Coreee115/native d8
+unchanged; allFAILs/costs kept. Actual host/two-read/exact cleanup terminal
+required byindex.16.6scopedcomplete;16.7/16.8/fivemanifest/handoffOPEN,
+R05INCONCLUSIVE/acceptedlimits unchanged,noCI/push/release/defaultpromotion.
 
 **Original-clause main decisions and current compound controls /2026-11-24UTC:**
 [Admission](../docs/upgrades/q121-16/ORIGINAL_CLAUSE_ADOPTION_BATCH_ADMISSION.md),

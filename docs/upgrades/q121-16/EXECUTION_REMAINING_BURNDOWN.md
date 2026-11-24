@@ -5,6 +5,26 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
+**Latest: four missing literal compositions plus eleven branch-reuse scopes.**
+[Report](LITERAL_COMPOSITIONS_AND_BRANCH_REUSE_REPORT.md),
+[register](effective_requirement_register_literal_reuse.json),
+[manifest successor](literal_reuse_manifest_joins.json).
+112selected/3accepted limits/195OPEN across the unchanged310IDs/734fields.
+Actual market style, explicit principal-first payment, combined late-fill/
+cancel-ack immutable retry and63x0.8floor50 now have saved monetary/clock proof.
+Five positive financial results across six attempts retain the correctly
+rejected changed-report-clock fixture; old successful accounts were not rerun.
+Eleven other additions reuse named outcomes with exact selected-source/callee
+checks, not matching versions alone. T66's missing official completion-
+population denominator is a real source-report gap, distinct from evidence
+lookup and from closed-trade win rate. Design/patch/cold population/artifact
+qualification remain next, without raw accounting or hot-path change.
+Other original requirements/five-manifest/handoff and16.7/16.8 stayOPEN;
+R05INCONCLUSIVE and accepted limits unchanged. Host terminal is separately
+required. NoCI/release/default promotion or16.6reopening.
+
+The97-profile paragraph below is the preserved preceding checkpoint.
+
 **Latest: original-clause main adjudication and bounded current executions.**
 [Report](ORIGINAL_CLAUSE_ADOPTION_REPORT.md),
 [register](effective_requirement_register_original_clauses.json),

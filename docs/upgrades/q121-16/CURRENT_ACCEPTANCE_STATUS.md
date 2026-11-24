@@ -8,6 +8,24 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**24 November: exact missing compositions and selected-branch reuse.**
+[Report](LITERAL_COMPOSITIONS_AND_BRANCH_REUSE_REPORT.md) /
+[register](effective_requirement_register_literal_reuse.json) /
+[decisions](literal_compositions_reuse_result.json).
+112selected literal profiles/3accepted limits/195OPEN, all310IDs/734fields kept.
+Five positive financial results qualify market/base-fee, explicit principal-
+then-interest, fill-before-cancel/receipt-after-ack plus immutable retry, and
+partial63/ratio0.8/raw50.4/floor50. Six calls include one invalid changed-clock
+fixture correctly rejected; three successful accounts reused, not replayed.
+Eleven other scopes reuse actual named evidence with selected-branch proofs.
+No production/Rust change, optimizer/fit/JIT/build/download. T66 is a confirmed
+missing official completion-population reducer; it remainsOPEN, not closed by
+per-task ratios. Coreee115/native d8 unchanged.16.6scopedcomplete;16.7/16.8/
+five-manifest/handoffOPEN,R05INCONCLUSIVE. Host terminal separately required;
+noCI/push/release/defaultpromotion.
+
+The97-profile entry below is the preserved preceding checkpoint.
+
 **24 November: original-clause main review and exact compound controls.**
 [Report](ORIGINAL_CLAUSE_ADOPTION_REPORT.md) /
 [effective register](effective_requirement_register_original_clauses.json) /
