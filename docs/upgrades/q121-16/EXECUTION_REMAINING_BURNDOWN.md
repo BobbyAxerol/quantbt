@@ -5,6 +5,22 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
+**Latest:126selected/3accepted limits/181OPEN.**
+[Report](APF_EXACT_CONTROLS_AND_TRANSPORT_REUSE_REPORT.md),
+[register](effective_requirement_register_apf_transport.json),
+[manifest successor](apf_transport_manifest_joins.json).
+Fourteen actual new source nodes close I72-02/03/09/API-19for declared synthetic
+flows, inception, as-of candidate pool and FX boundaries. T20default schema1
+transport and I72-11Pcash roles reuse actual named evidence;252exact references
+and current selected owners independently checked. No account/optimizer/fit/
+bootstrap/build/install/network repeated. Five reviewed APF combinations remain
+open, not erased by separate partial witnesses; API-21not-listed contract is
+still distinct. Core9a8/native d8 unchanged; all FAILs/negative economics and
+accepted data/fidelity/activity limits stay.16.6notreopened;16.7/16.8/five-manifest/
+handoffOPEN,R05INCONCLUSIVE. Host two-read terminal separately required,noCIrelease.
+
+The120-profile paragraph below is the preserved preceding checkpoint.
+
 **Latest:120selected/3accepted limits/187OPEN.**
 [Paired controls and source adjudication](REMAINING_BRANCH_ADJUDICATION_REPORT.md),
 [register](effective_requirement_register_adjudicated.json),

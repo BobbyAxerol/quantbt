@@ -8,6 +8,22 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**24 November: exact APF flow/inception/availability and transport reuse.**
+[Report](APF_EXACT_CONTROLS_AND_TRANSPORT_REUSE_REPORT.md) /
+[register](effective_requirement_register_apf_transport.json) /
+[result](apf_exact_transport_result.json).
+126selected/3accepted limits/181OPEN, all310IDs/734fields/96WPs preserved.
+14new source nodes/15full records/24normalized panels PASS: flow-neutral
+correlation, before-inception versus flat/missing, newly available family and
+cross-currency flow. T20per-event schedule and I72-11actual cash controls reuse
+named retained executions after252reference/current-source bindings. No account,
+optimizer/fit/analysis/bootstrap/build/install/network rerun; core9a8/native d8
+unchanged. Five other APF literal combinations remainOPEN; NOT_LISTEDenum is
+not added. All failures and negative economics kept. Host terminal separately
+required;16.6scopedcomplete,16.7/16.8/final handoffOPEN,R05INCONCLUSIVE,noCIrelease.
+
+The120-profile entry below is the preserved preceding checkpoint.
+
 **24 November: paired identities/settlement and bounded APF dossier.**
 [Report](REMAINING_BRANCH_ADJUDICATION_REPORT.md) /
 [register](effective_requirement_register_adjudicated.json) /
