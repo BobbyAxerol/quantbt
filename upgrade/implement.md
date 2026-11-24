@@ -53017,6 +53017,27 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Publication repair and union-capacity disposition /2026-11-24UTC:**
+[Admission](../docs/upgrades/q121-16/CORRECTNESS_BLOCKER_REPAIR_ADMISSION.md),
+[report](../docs/upgrades/q121-16/CORRECTNESS_BLOCKER_REPAIR_REPORT.md),
+[index](../docs/upgrades/q121-16/correctness_blocker_repair_result.json),
+[current310/734successor](../docs/upgrades/q121-16/effective_requirement_register_correctness.json).
+Exact union diagnostic exposes CapacityExceeded: carry16/order128 lower by
+minimum, not128 as earlier described. No causal scheduler defect or production
+Rust repair justified. Two explicitly registered budget128 successors on exact
+old wheels PASS: NAV1085/1175,fills1/0,17prefix snapshots/four decisions equal,
+off-bar interest liability5/source identity retained. Old failed/incomplete
+accounts are not relabeled. DiagnosticAudit publication V2 fixes the real late-
+fsync false COMPLETE with durable pending, explicit cleanup error and conservative
+recovery;50storage tests PASS/oneoptimizer node deselected, including three
+actual process-death barriers, not power-loss emulation. Six pure successor
+nodes/oneexactRust diagnosis PASS. All failed diagnostic/compile attempts and
+costs retained.37selected profiles/273main dispositions open, notbugs/runcounts;
+R121-16 scoped POSIX diagnostic storage only, not universal memory/output proof.
+No optimizer/fit/JIT/native wheel producer/download/default promotion. Existing
+five-manifest/handoff and16.7/16.8 remainOPEN,R05INCONCLUSIVE,16.6notreopened,
+noCI/push/release. Required host/two-read/exactcleanup indexed independently.
+
 **Runtime invariants: selected profiles and actual blockers /2026-11-24UTC:**
 [Admission](../docs/upgrades/q121-16/RUNTIME_INVARIANTS_COMPLETION_ADMISSION.md),
 [fixed native roster](../docs/upgrades/q121-16/RUNTIME_INVARIANTS_NATIVE_ROSTER.md),

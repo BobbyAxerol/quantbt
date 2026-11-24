@@ -5,6 +5,24 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
+**Latest: both named runtime blockers have scoped dispositions.**
+[Report](CORRECTNESS_BLOCKER_REPAIR_REPORT.md),
+[register](effective_requirement_register_correctness.json),
+[manifest successor](correctness_blocker_manifest_joins.json).
+Union failure is the effective request cap16, independently exposed as
+CapacityExceeded; no scheduler/money predicate changed. Two prospective
+budget128 controls PASS on current wheels with exact prefix/history/accounting.
+Diagnostic publication V2 fixes the real late-fsync false completion;50storage
+tests include failure/cancel and three process-death boundaries. No optimizer,
+fit/JIT/native wheel build or old account rerun. All FAILs/costs remain.
+37selected profiles/273main dispositions still open; selected storage is not a
+general output-bound/worker-family theorem. Continue main original-clause and
+five-manifest/installed/data/pilot/command applicability reconciliation, reuse
+valid evidence before new execution.16.6notreopened;16.7/16.8/handoffOPEN,
+R05INCONCLUSIVE and accepted fidelity/activity limits unchanged. NoCI/release.
+
+The35-profile paragraph below is a preserved preceding checkpoint.
+
 **Latest: runtime invariants and actual failure diagnosis.**
 [Report](RUNTIME_INVARIANTS_COMPLETION_REPORT.md),
 [current register](effective_requirement_register_runtime.json),

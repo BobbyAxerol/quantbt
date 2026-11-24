@@ -8,6 +8,27 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**24 November: publication repair and union-capacity successor qualified.**
+[Report](CORRECTNESS_BLOCKER_REPAIR_REPORT.md) /
+[result](correctness_blocker_repair_result.json) /
+[current register](effective_requirement_register_correctness.json).
+The union root cause is request capacity16 after native min-lowering, not a
+demonstrated causal scheduler defect. Two explicitly budget128 successor accounts
+PASS on unchanged exact wheels: NAV1085/1175, fills1/0,17prefix samples/four
+decisions equal, off-bar interest liability5 preserved. Old incomplete accounts
+and failed diagnostics remain unchanged. Research DiagnosticAudit V2 repairs
+the reproduced late-fsync false completion using durable pending publication;
+50storage tests PASS including three process-death barriers, one optimizer node
+deselected. Six pure successor nodes and one exact Rust diagnosis PASS; no
+production Rust/core change, optimizer/fit/JIT/native-wheel build or download.
+37selected literal profiles/273records still need disposition or a precise
+witness, not273bugs. R121-16 is selected POSIX diagnostic storage only, not a
+universal output/memory theorem. Full310/734/five-manifest/handoff and16.7/16.8
+remain OPEN;16.6 stays scoped complete, R05INCONCLUSIVE. Required terminal
+host/two-read cleanup is separately indexed. NoCI/push/release/default promotion.
+
+The35-profile entry below is the preserved preceding checkpoint.
+
 **24 November: worker/retention profiles qualified; two runtime issues remain.**
 [Report](RUNTIME_INVARIANTS_COMPLETION_REPORT.md) /
 [current requirement successor](effective_requirement_register_runtime.json) /
