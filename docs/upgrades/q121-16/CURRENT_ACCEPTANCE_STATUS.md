@@ -8,6 +8,26 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**24 November: effective310/734main register and readonly gap witness.**
+[Report](FINAL_MAIN_ADOPTION_REPORT.md) /
+[effective register](effective_requirement_register.json) /
+[five-manifest joins](final_main_manifest_joins.json). Main adopts33selected
+literal profiles with their exact scope, not33fresh financial runs.277records
+still require main adoption or their precise missing witness; this is not a
+claim that277capabilities fail. Historical remainder text is labeled review
+input, never permission to rerun completed accounts. Actual native log/source
+and original methodology/typed/mini-data evidence joins; complete inactive-audit
+AST comparison binds8eebtoee115without changing other package members.
+39pure metadata/AST/write-guard nodes PASS. Two NEW actual installed return
+normalizations close the missing ECO-09 readonly-source assertion:4files/
+2,852bytes and caller frames/manifest unchanged,0mutation attempts, TWR0.10
+versus funds growth0.65 in the published synthetic oracle.0accounts/native
+execution/optimizer/fits/builds; old12wrappers not rerun. Absolute Rust-key
+checkerFAIL retained and its narrow successorPASS. R121-03/11/12/16 and other
+literal/manifest/applicability work remain; R05 INCONCLUSIVE and accepted
+limits stay. Final host cleanup is separately required byindex;16.7/16.8open,
+no16.6reopening/CIrelease.
+
 **24 November: A121-17 endpoint-priority audit qualified on source and exact artifacts.**
 [Admission](APF_ENDPOINT_WEIGHTS_ADMISSION.md) /
 [report](APF_ENDPOINT_WEIGHTS_REPORT.md) /

@@ -5,6 +5,20 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
+[Effective main register](effective_requirement_register.json) now preserves
+all310records/734fields, with33selected literal profiles explicitly adopted
+and277still needing main disposition or a named witness. Counts are not new
+accounts or capability failures. [Report](FINAL_MAIN_ADOPTION_REPORT.md) keeps
+source/public/installed/data/calibration axes separate. Exact8eebtoee115
+default AST bridge and two actual readonly folder/frame normalizations PASS;
+39pure metadata/AST/guard nodes,0new accounts/studies/builds. Old12wrapper
+outputs and native/main controls were reused, not replayed. The current
+R121-03/11/12/16 gaps require exact worker/calendar/retention/failure-roster
+proof; no blanket optimizer or soak rerun. The
+[manifest successor](final_main_manifest_joins.json) adds scoped structured
+bindings while whole-manifest/final handoff remainsOPEN. R05INCONCLUSIVE and
+the owner's accepted data/activity/fidelity boundaries remain.
+
 [A121-17 endpoint-priority audit](APF_ENDPOINT_WEIGHTS_REPORT.md) now closes
 the exact previously missing audit behavior: immutable registered/current
 priorities, exploratory hindsight label, fail-closed current declaration,
