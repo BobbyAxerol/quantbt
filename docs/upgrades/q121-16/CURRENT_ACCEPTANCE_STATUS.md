@@ -8,6 +8,25 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**24 November: exact public APF identity, clone, signed hedge and partial dossier.**
+[Report](APF_COMPOSITION_QUALIFICATION_REPORT.md) /
+[register](effective_requirement_register_apf_composition.json) /
+[result](apf_composition_result.json).
+174selected/3accepted limits/133OPEN; original310/734/96/five manifests kept.
+A121-02/08/13/23 have complete current installed public dossiers, not only kernel
+assertions. Explicit replacement transfers family capital without duplication;
+delayed/stale/missing clone keeps rho+1 and64->60common intervals, no fake
+diversification/zero returns. Signed hedge rho-1/MIln2 retains negative covariance
+and coefficient with contribution/replay limits; disjoint equity-only histories
+retain64returns each, zero paired support and useful missing-input checklist.
+Four nodesPASS on exact current core908/native d8;9actualpublic calls/6analyses/
+17normalizations/3fit-dispatches/2covariances/3solves/one1024x256paired index.
+Saved2,562,522Bhedge overflowFAIL kept; prospective3MiBexact-case waiver and
+strict cold identity/cap gates reuse3records,0refit/draw/normalization retry.
+Other outputs2MiB. A121-05/API-18 remain real integrated leverage/sizing gap;
+API-26andCAU08/11/14 not promoted.0finance/optimizer/build/network/CIrelease.
+16.6notreopened,R05INCONCLUSIVE; terminal host two-read/cleanup required.
+
 **24 November: late financial restatement and exact retained hedge/callback profiles.**
 [Report](RESTATEMENT_AND_RETAINED_EXECUTION_REPORT.md) /
 [register](effective_requirement_register_restatement_reuse.json) /

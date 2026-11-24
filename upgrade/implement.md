@@ -57354,6 +57354,31 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Four current public APF compositions /2026-11-24UTC:**
+[Report](../docs/upgrades/q121-16/APF_COMPOSITION_QUALIFICATION_REPORT.md),
+[register](../docs/upgrades/q121-16/effective_requirement_register_apf_composition.json),
+[result](../docs/upgrades/q121-16/apf_composition_result.json).
+A121-02explicit namespace/revision/schedule candidate identity and supplied
+incumbent-transfer mandate preserve family capital; A121-08delayed/stale/missing
+clone keeps64->60common clocks, rho+1/no novelty and blocks incomplete inference.
+A121-13full signed-hedge dossier keeps rho-1/MIln2, negative covariance/coefficient
+and fixed-grid contribution requiring replay. A121-23disjoint equity-only64day
+histories retain valid individual metrics, zero paired support and actionable
+missing-exposure/replay checklist. Full outputs, not summary/kernel substitutes.
+Four portable nodesPASS on exact existing core908/native d8, whole source/member
+parity; no duplicate source/installed execution.9actual public calls/6analyses/
+17normalizations/7cachehits/3fitdispatches/2covariances/3linear solves/one1024x256
+paired index. First full hedge2,562,522Bexceeds2MiB: FAIL retained, exact-case
+prospective3MiBresource waiver only; all other inputs/results2MiB. Strict cold
+result/source/kwargs identity reuses3saved records, no refit/normalize/draw retry;
+three unrun nodes execute actual service. No horizon/recipe/estimator change.
+A121-05/API-18 remain missing integrated leverage/sizing qualification from
+capital/exposure records; require prospectively versioned existing-planner
+design, not profile-string/log-disclaimer proxies. API-26/CAU08/11/14 stayOPEN.
+174selected/3limits/133OPEN,310/734/96/five manifests intact.0financial accounts/
+oldstudy/optimizer/build/network/CIrelease. Terminal host two-read/cleanup
+required;16.6notreopened,R05numericalINCONCLUSIVE,16.7/16.8/handoffOPEN.
+
 **Late restatement and retained execution qualification /2026-11-24UTC:**
 [Report](../docs/upgrades/q121-16/RESTATEMENT_AND_RETAINED_EXECUTION_REPORT.md),
 [register](../docs/upgrades/q121-16/effective_requirement_register_restatement_reuse.json),

@@ -5,6 +5,22 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
+**Latest:174selected/3accepted limits/133OPEN; four complete public APF compositions.**
+[Report](APF_COMPOSITION_QUALIFICATION_REPORT.md),
+[register](effective_requirement_register_apf_composition.json),
+[manifest successor](apf_composition_manifest_joins.json).
+A121-02/08/13/23 current installed identity/capital-transfer, outage-clone,
+signed-hedge and partial equity-only dossiers qualified.4nodesPASS,9actualcalls/
+6analyses,17normalizations,3fitdispatches,0newfinance/optimizer/build. First full
+hedge overflow remainsFAIL; exact prospective3MiBwaiver, other outputs2MiB and
+cold recovered3records without refit/draw. Independent raw-fact/clock readback.
+A121-05/API-18 are genuine missing integrated risk-sizing/leverage qualifiers,
+not fixed by profile-name proxies or log disclaimers. API-26/CAU08/11/14 remain
+OPEN; no replacement of their actual consumers with smaller helpers.133original
+dispositions/finalsource/applicability/docs/privacy/migration/handoff remain,
+not133bugs/newruns.310/734/96/five manifests kept; R05INCONCLUSIVE,16.6notreopened,
+noCI/release. Host custody separately required by the terminal index.
+
 **Latest:170 selected/3 accepted limits/137 OPEN; late restatement/native reuse.**
 [Report](RESTATEMENT_AND_RETAINED_EXECUTION_REPORT.md),
 [register](effective_requirement_register_restatement_reuse.json),
