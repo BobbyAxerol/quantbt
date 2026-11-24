@@ -8,6 +8,29 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**24 November: integrated APF risk-sizing qualified on current installed core.**
+[Report](APF_RISK_QUALIFICATION_REPORT.md),
+[register](effective_requirement_register_apf_risk.json),
+[result](apf_risk_qualification_result.json).
+API-18/A121-05 now use actual declared pre-period capital/gross exposure, exact
+availability and decimal-ratio qualification in the existing public planner.
+Changing-risk +50%/-50% dossier keeps raw simple/log returns and blocks unsupported
+contribution, rather than assuming log normalization creates equal risk.
+82 source PASS /40 installed PASS:82 distinct nodes,122 executions. Independent
+readback119 returned records/376 risk observations;0 fits/accounts/optimizer.
+New exact core3ab9eaac wheel/sdist/derived and historical908 no-option JSON/Markdown
+parity qualified; native d8 unchanged.176 selected/3 limits/131 OPEN, not a completion
+percentage. Whole16.7/16.8 and handoff remain open;16.6notreopened,R05INCONCLUSIVE,
+no CI/release. Host two-read/cleanup separately required by the terminal receipt.
+
+**24 November: APF risk-sizing implementation in progress, not qualified.**
+Existing API-18/A121-05 gaps are being implemented under approved Q121-16.8 scope.
+[Contract](../../contracts/apf_risk_comparability.md) and genuine source/document
+preimages precede edits. Opt-in qualification uses pre-period capital/exposure;
+it does not change accounting, raw returns, native source or defaults. Source,
+architecture, new-core and installed gates remain required. Previous core908 is
+retained but cannot certify changed source. Counts remain174/3/133; no CI/release.
+
 **24 November: exact public APF identity, clone, signed hedge and partial dossier.**
 [Report](APF_COMPOSITION_QUALIFICATION_REPORT.md) /
 [register](effective_requirement_register_apf_composition.json) /

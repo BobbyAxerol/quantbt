@@ -5,6 +5,23 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
+**Latest: 176 selected /3 accepted limits /131 OPEN; integrated risk qualifier.**
+[Report](APF_RISK_QUALIFICATION_REPORT.md),
+[register](effective_requirement_register_apf_risk.json).
+API-18/A121-05 adopted only for versioned opt-in declared gross/capital evidence,
+not configured exchange leverage or equivalent market risk. Source82/installed40
+PASS, full changing-risk public dossier,119 returned-record/376-observation cold
+checks, current core3ab9eaac and historical default parity. No finance/fit/optimizer/
+native build. Remaining131 original dispositions are not131 bugs/new runs;
+API-26/CAU08/11/14 and final source/applicability/docs/privacy/migration/handoff
+remain open.16.6notreopened,R05INCONCLUSIVE,noCI/release; host custody required.
+
+**In progress: integrated opt-in APF risk-sizing qualification.** API-18/A121-05
+have prospective row/policy/source invalidation contracts and implementation,
+not PASS. Source/architecture/new-core/installed gates remain before adoption;
+native/accounting/defaults unchanged. Core908 is historical, not certification
+of changed source. Counts remain174/3/133;16.7/16.8open,no CI/release.
+
 **Latest:174selected/3accepted limits/133OPEN; four complete public APF compositions.**
 [Report](APF_COMPOSITION_QUALIFICATION_REPORT.md),
 [register](effective_requirement_register_apf_composition.json),

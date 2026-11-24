@@ -68,14 +68,19 @@ class QuantBTDiagnostics:
                 raise ResourceLimit("source snapshot byte/row budget exceeded")
         return bundles
 
-    def prepare_returns(self, *, runs, plan, baseline=None, candidate=None, constituent_action=None):
+    def prepare_returns(self, *, runs, plan, baseline=None, candidate=None, constituent_action=None,
+                        risk_comparison=None):
         bundles = self._validated_snapshot(runs,plan)
         return self._prepare_validated(bundles,runs=runs,plan=plan,baseline=baseline,
-            candidate=candidate,constituent_action=constituent_action)
+            candidate=candidate,constituent_action=constituent_action,risk_comparison=risk_comparison)
 
-    def _prepare_validated(self, bundles, *, runs, plan, baseline=None, candidate=None, constituent_action=None):
+    def _prepare_validated(self, bundles, *, runs, plan, baseline=None, candidate=None, constituent_action=None,
+                           risk_comparison=None):
+        if risk_comparison is not None:
+            from .risk_inputs import validate_risk_inputs
+            validate_risk_inputs(bundles, risk_comparison)
         panels = tuple(self._panel(bundle, plan) for bundle in bundles)
-        compared = comparability(bundles, panels, plan)
+        compared = comparability(bundles, panels, plan, risk_comparison=risk_comparison)
         baseline_check = baseline_guard(baseline, candidate, bundles, plan, constituent_action)
         status = "QUALIFIED_LEVEL_R" if all(p.data["status"] == "SUPPORTED_RETURN" for p in panels) else "PARTIAL_EVIDENCE"
         roots = tuple(str(root) for root in getattr(self.source, "protected_roots", ()))
@@ -130,12 +135,13 @@ class QuantBTDiagnostics:
         recipe = options.pop("analysis_recipe",None)
         registration = options.pop("research_registration", None)
         endpoint_weights = options.pop("endpoint_weights", None)
+        risk_comparison = options.pop("risk_comparison", None)
         if recipe is None:
             if endpoint_weights is not None:
                 raise TypeError("endpoint weights require an explicit analysis_recipe and research_registration")
             if registration is not None:
                 raise TypeError("research registration requires an explicit analysis_recipe")
-            return self.prepare_returns(runs=runs, plan=plan, **options)
+            return self.prepare_returns(runs=runs, plan=plan, risk_comparison=risk_comparison, **options)
         if endpoint_weights is not None and registration is None:
             raise TypeError("endpoint weights require an explicit research_registration")
         from .research import build_research
@@ -162,6 +168,9 @@ class QuantBTDiagnostics:
             if endpoint_weights is not None:
                 research_options["endpoint_weights"] = endpoint_weights
         bundles = self._validated_snapshot(runs,plan)
+        if risk_comparison is not None:
+            from .risk_inputs import validate_risk_inputs
+            validate_risk_inputs(bundles, risk_comparison)
         baseline_check = baseline_guard(baseline,options.get("candidate"),bundles,plan,options.get("constituent_action"))
         binding = dict(snapshot=[b.identity for b in bundles],plan=plan.identity,
             baseline=baseline_check,recipe=recipe.identity,
@@ -173,6 +182,8 @@ class QuantBTDiagnostics:
             binding["research_registration"] = registration.identity
         if endpoint_weights is not None:
             binding["endpoint_weights"] = endpoint_weights.identity
+        if risk_comparison is not None:
+            binding["risk_comparison"] = risk_comparison.identity
         key = digest(binding)
         if key in self._cache:
             self.work["analysis_cache_hits"] = self.work.get("analysis_cache_hits",0)+1
@@ -181,7 +192,7 @@ class QuantBTDiagnostics:
                 *getattr(self.source,"protected_roots",()),
                 *getattr(research_options.get("training"),"protected_roots",()))))
             return APFResult(self._cache[key],roots)
-        result = self._prepare_validated(bundles,runs=runs,plan=plan,**options)
+        result = self._prepare_validated(bundles,runs=runs,plan=plan,risk_comparison=risk_comparison,**options)
         enriched = build_research(result,recipe=recipe,candidate=candidate,baseline=baseline,**research_options)
         roots = tuple(dict.fromkeys((*enriched.protected_roots,
             *getattr(research_options.get("training"),"protected_roots",()))))

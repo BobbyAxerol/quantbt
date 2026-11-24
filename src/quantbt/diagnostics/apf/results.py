@@ -54,6 +54,9 @@ class APFResult:
             if "joint_replay" in data:
                 from .replay_views import public_joint_replay
                 summary["joint_replay"] = public_joint_replay(data["joint_replay"])
+            if "risk_comparison" in data["comparability"]:
+                from .risk_views import public_risk
+                summary["risk_comparison"] = public_risk(data["comparability"]["risk_comparison"])
             return summary
         return data
 
@@ -89,6 +92,9 @@ class APFResult:
                 show("investment_max_drawdown"), safe(", ".join(p["reasons"])) or "none for Level R")) + " |")
         lines += ["", "Physical funds, unit NAV, exposure and replay eligibility remain distinct.", ""]
         lines += ["- " + value for value in data["limitations"]]
+        if "risk_comparison" in data["comparability"]:
+            from .risk_views import markdown_risk
+            lines += ["", markdown_risk(data["comparability"]["risk_comparison"])]
         if "analysis" in data:
             from .research_views import markdown_analysis
             lines += ["",markdown_analysis(data["analysis"])]

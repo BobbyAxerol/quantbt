@@ -9,7 +9,7 @@ def _intervals(panel, *, log=False, plan=None):
             (plan is None or r["data_role"] in plan.allowed_roles and r["stage"] in plan.allowed_stages)}
 
 
-def comparability(bundles, panels, plan):
+def comparability(bundles, panels, plan, *, risk_comparison=None):
     data = [p.data for p in panels]
     manifests = [b.manifest.record.data for b in bundles]
     pairs = []
@@ -62,11 +62,15 @@ def comparability(bundles, panels, plan):
                 remediation=["Supply qualified coincident intervals/FX/flow/capital evidence for blocked outputs."],
                 log_dependence="NOT_RUN_Q12114" if len(common) == len(log_common) else "BLOCKED_INVALID_LOG_SUPPORT"))
     joint = set.intersection(*[_intervals(p,plan=plan) for p in data]) if data else set()
-    return Record.of(dict(schema="quantbt.apf_comparability.v1", pairs=pairs,
+    result = dict(schema="quantbt.apf_comparability.v1", pairs=pairs,
         sample_plan=dict(pairwise="EXACT_COINCIDENT_INTERVALS", joint_intervals=sorted(joint),
             universe=[b.identity for b in bundles], covariance="NOT_RUN_Q12114_REESTIMATE_ON_SAMPLE_OR_UNIVERSE_CHANGE"),
         counts=dict(runs=len(manifests), families=len({m["alpha"]["family_id"] for m in manifests}),
                     lineages=len({m["alpha"]["lineage_id"] for m in manifests}),
                     research_attempts=len({m["research_attempt"] for m in manifests})),
         limitations=["Qualified returns do not establish capital contribution or venue execution.",
-                     "Different risk sizing/leverage is not made equivalent by a logarithm."]))
+                     "Different risk sizing/leverage is not made equivalent by a logarithm."])
+    if risk_comparison is not None:
+        from .risk_comparability import qualify_risk
+        result["risk_comparison"] = qualify_risk(bundles, panels, plan, risk_comparison, pairs)
+    return Record.of(result)

@@ -57354,6 +57354,40 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Integrated declared APF risk qualification /2026-11-24UTC:**
+[Report](../docs/upgrades/q121-16/APF_RISK_QUALIFICATION_REPORT.md),
+[contract](../docs/contracts/apf_risk_comparability.md),
+[register](../docs/upgrades/q121-16/effective_requirement_register_apf_risk.json).
+Existing API-18/A121-05 now have a real opt-in public planner/service qualifier,
+not a profile-string/log-return disclaimer. Exact scoped capital/exposure/source
+rows, observation/availability lookup, age/units/conflict/budget/cache guards;
+raw returns unchanged. Different or unknown sizing remains descriptive and blocks
+unstandardized standalone contribution; matched gross basis is not equal market,
+margin, option or liquidity risk. Actual +50%/-50% changing-base dossier, exact
+near-equal decimal ratios, future corrections, unavailable and disclosure controls.
+82 source nodes PASS,40 installed PASS,82 distinct/122 executions. Independent
+119 returned records/376 risk observations.0 fits/solves/accounts/optimizer.
+One offline core producer/new3ab9eaac wheel/sdist/derived; native d8 unchanged,
+four old members changed/four added. Default full JSON/Markdown/result identity
+matches historical908 on the exact bounded input; no old studies/account rerun.
+176selected/3limits/131OPEN; original310/734/96/five manifests and every failure
+preserved.16.6notreopened,R05numericalINCONCLUSIVE. Host two-read/exact cleanup
+required;16.7/16.8/whole handoff and CI/release readiness remain OPEN.
+
+**APF risk-sizing implementation in progress /2026-11-24UTC:** original
+API-18/A121-05, existing approved full-goal scope, not a new research phase.
+Prospective admission/SPEC and genuine existing-source/document preimages retained
+under `.maturin/q121-16-8/attempt-002/apf-risk-source-01` before implementation.
+Add opt-in versioned pre-period capital/gross-exposure qualification to the
+existing APF planner/service and shared JSON/Markdown disclosure. No account,
+return estimator, allocation, margin, native source or legacy default change.
+Exact availability/scope/source/unit and bounded cache guards are required;
+no profile-label proxy, zero-risk substitution or automatic risk equivalence.
+[Contract](../docs/contracts/apf_risk_comparability.md).
+Source, architecture, new exact core and installed acceptance are still pending:
+old core908 remains historical, not qualification of changed current source.
+Counts remain174selected/3limits/133OPEN; no adoption or CI/release claim.
+
 **Four current public APF compositions /2026-11-24UTC:**
 [Report](../docs/upgrades/q121-16/APF_COMPOSITION_QUALIFICATION_REPORT.md),
 [register](../docs/upgrades/q121-16/effective_requirement_register_apf_composition.json),
