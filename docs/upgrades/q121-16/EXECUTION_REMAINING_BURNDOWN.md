@@ -5,7 +5,25 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
-**Latest:145selected/3accepted limits/162OPEN, with cache/state repairs.**
+**Latest:147selected/3accepted limits/160OPEN.**
+[Report](OPTIONS_LIFECYCLE_AND_COVERAGE_REPORT.md),
+[register](effective_requirement_register_options_lifecycle.json),
+[manifest successor](options_lifecycle_manifest_joins.json).
+E121-12/T61closed only for the new declared bounded European cash-option
+profile. Five full original accounts, one pure node, all115native buffers and
+received views under future-fixing mutation, posting/claim/fee/hedge clocks PASS.
+No source/build/search/fit or completed-account replay; core5fd2/native d8same.
+Remaining original T-field inventory now distinguishes17reuse candidates,
+33actual proof gaps,23further reviews and7limit joins over80fields/40records.
+Do not convert those proposals to PASS without main assertion/source joins.
+CAU-02still needs the real opening actor/phase witness: Python structural
+profile is close-only, while native controller OPEN/RANGE is a distinct actual
+boundary to qualify. Do not invent an on_bar_open API from an unused sentinel.
+CAU-13actual producer-rights and final160dispositions/manifests/docs/privacy/
+migration/handoff remain.16.6notreopened,R05INCONCLUSIVE,noCIrelease;
+host terminal custody separately required.
+
+**Previous:145selected/3accepted limits/162OPEN, with cache/state repairs.**
 [Report](CACHE_BOUNDARY_RECONCILIATION_REPORT.md),
 [register](effective_requirement_register_cache_boundary.json),
 [manifest successor](cache_boundary_manifest_joins.json).

@@ -13,7 +13,7 @@ P0--P3 remain open. No whole-guide/release-ready claim, CI/push or publication.
 |16.5 /N01--N09 |Bounded scope complete:15actual Packet Aaccounts, complete source/error bounds,343distinct source/regression IDs, prefix/retention/default/copy and final custodyPASS |Strict fidelity claims BLOCKED under accepted scope; not whole-guide or artifact releasePASS |
 |16.6 /N03+Packet B |SCOPED_COMPLETE:11controls/fourpilots/five730Dshared accounts, finite paid USD conversion, economics,52visualrequests/12presets and U08consumer chain |Final affected installed-source proof belongs to16.8; accepted modeled timing/FX/fidelity limits remain explicit |
 |16.7 /N04+P0--P3 |Matched latency subgate, resource/composition and dependency-boundary proofs,28adopted Carry origins, chronology/multi-TP/venue subsets and net-outcome controls; R05conditional local exception accepted, numerical statusINCONCLUSIVE |Consolidated whole-work/scoring/metric/source applicability and supported P0--P3 closure; no numerical performancePASS or blanket rerun |
-|16.8 /N05+successors |Current core5fd2a1ea/native d8; prefix-witness freshness and financial actor/unsupported-activation guards, two new accounts; prior typed CAU-09 activation, numeric visible-row repair and APF/carry/transport scopes;145selected literal scopes/3accepted limits, all310IDs/734fields and96WPs preserved |162original literal/applicability dispositions; CAU-02 full bar-open profile and CAU-13 actual producer-rights scope (not speculative fields on immutable input interning); private flat2MiB APF export not positively qualified; final five-manifest/docs/privacy/migration/handoff. Remote/public gates require separate approval |
+|16.8 /N05+successors |Current core5fd2a1ea/native d8 unchanged; five complete option expiry/publication/payment/prefix accounts close E121-12/T61, plus prior prefix freshness/actor/activation/APF/carry scopes;147selected literal scopes/3accepted limits, all310IDs/734fields and96WPs preserved |160original literal/applicability dispositions; real opening actor/phase witness for CAU-02 and actual producer-rights for CAU-13;40T-record/80-field gaps classified, not automatically adopted; private flat2MiB APF export not positively qualified; final five-manifest/docs/privacy/migration/handoff. Remote/public gates require separate approval |
 
 **Owner scope reminder /24 November2026UTC:** follow only approved16.7/P0--P3,
 then16.8. The continuing completion contract allows prospectively registered
@@ -57353,6 +57353,27 @@ commit; revert only that new optimization through approved flags/artifact select
 
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
+
+**European lifecycle whole-output and field coverage /2026-11-24UTC:**
+[Report](../docs/upgrades/q121-16/OPTIONS_LIFECYCLE_AND_COVERAGE_REPORT.md),
+[register](../docs/upgrades/q121-16/effective_requirement_register_options_lifecycle.json),
+[result](../docs/upgrades/q121-16/options_lifecycle_coverage_result.json).
+E121-12/T61now qualified for the explicit bounded synthetic European cash
+profile: five original public/native accounts, complete request/family/config,
+actor views and115buffers each. Expiry20/publication21/payment25and27remain
+distinct; unpublished fixing yields null NAV, later claim25paid10+15without
+new income, hedge-50lots stays. Full native-buffer/actor-prefix equality after
+future fixing125->180PASS; independent postings/fees/wallet/claim/NAV oracle
+PASS. One prospective pure/five actual nodes,0builds/fits/search/retries;
+current5fd2/d8artifacts unchanged. Finite opening bands13/125registered before
+outcomes, not certification of the old wide-band profile or observed options.
+Read-only40T-record/80-field inventory distinguishes17reuse candidates,
+33real proof gaps,23further reviews and7limit joins; none becomes a PASS from
+a suite title. Counts147selected/3limits/160OPEN; all310/734/96/five manifests
+preserved. CAU-02real opening actor/phase proof remains separate from close-only
+Python callbacks; existing native controller OPEN/RANGE is the concrete next
+boundary, not a new endpoint. CAU-13/widerhandoff remainOPEN,16.6notreopened,
+R05INCONCLUSIVE,noCIrelease. Terminal host/two-read cleanup indexed.
 
 **Cache freshness and financial strategy ownership /2026-11-24UTC:**
 [Admission](../docs/upgrades/q121-16/CACHE_BOUNDARY_RECONCILIATION_ADMISSION.md),

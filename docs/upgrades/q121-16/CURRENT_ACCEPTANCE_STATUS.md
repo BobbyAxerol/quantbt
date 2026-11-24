@@ -8,6 +8,24 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**24 November: full European expiry/publication/payment and future-fixing controls.**
+[Report](OPTIONS_LIFECYCLE_AND_COVERAGE_REPORT.md) /
+[register](effective_requirement_register_options_lifecycle.json) /
+[result](options_lifecycle_coverage_result.json).
+147selected/3accepted limits/160OPEN; original310/734/96preserved. E121-12/T61
+now have five complete public/native option-prefix packets and independent
+posting/claim/fee/hedge/received-clock reconciliation. Before fixing publication,
+NAV stays unavailable; after it, claim25is paid10then15without creating income
+twice or closing the hedge. Full115-buffer/actor prefix equality under future
+fixing mutation PASS. One prospective pure/five native pytest nodes PASS,
+0builds/fits/search/retries; existing core5fd2/native d8retained. Finite opening
+bands are explicit, not an old wide-band replay or observed-options claim.
+Read-only40T-record/80-field review yields17reuse candidates/33proof gaps/
+23further reviews/7limit joins, not extra PASS. CAU-02/13and finalhandoff stay
+OPEN,R05INCONCLUSIVE,16.6notreopened,noCIrelease. Host custody separately required.
+
+The145-profile cache entry below is the preserved preceding checkpoint.
+
 **24 November: cache freshness and financial actor ownership.**
 [Report](CACHE_BOUNDARY_RECONCILIATION_REPORT.md) /
 [contract](../../financial_wfo_ownership.md) /
