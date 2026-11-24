@@ -47,11 +47,13 @@ def _pair(panel, recipe):
 
 
 def build_research(result, *, recipe, candidate, baseline=None, mandate=None, training=None, execution_bridge=None,
-                   research_registration=None):
+                   research_registration=None, endpoint_weights=None):
     if not isinstance(recipe,APFRecipe) or not isinstance(candidate,RunKey):
         raise TypeError("explicit APFRecipe and candidate RunKey required")
     if mandate is not None and not isinstance(mandate,APFMandate):
         raise TypeError("typed APFMandate required")
+    if endpoint_weights is not None and research_registration is None:
+        raise TypeError("endpoint weights require an explicit research_registration")
     series = series_map(result)
     if candidate not in series:
         raise EvidenceError("exact candidate missing")
@@ -148,5 +150,6 @@ def build_research(result, *, recipe, candidate, baseline=None, mandate=None, tr
         if not isinstance(research_registration, APFResearchRegistration):
             raise TypeError("typed research registration required")
         data["analysis"]["research_registration"] = research_registration.review(
-            recipe=recipe, mandate=mandate, baseline=baseline, asof_ns=data["plan"]["asof_ns"])
+            recipe=recipe, mandate=mandate, baseline=baseline, asof_ns=data["plan"]["asof_ns"],
+            endpoint_weights=endpoint_weights)
     return APFResult(Record.of(data),result.protected_roots)

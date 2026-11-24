@@ -57308,6 +57308,25 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**A121-17 opt-in endpoint-priority audit /2026-11-24UTC:**
+[Admission](../docs/upgrades/q121-16/APF_ENDPOINT_WEIGHTS_ADMISSION.md),
+[report](../docs/upgrades/q121-16/APF_ENDPOINT_WEIGHTS_REPORT.md),
+[decision](../docs/upgrades/q121-16/apf_endpoint_weights_result.json).
+85sourcecases PASS(61newfinitecases/24existingregistrationcases), actual
+sourceCLI and two exact independently staged core wheel/sdist-wheel consumers
+PASS. Genuine pre-edit V1/default JSON/public/Markdown/identities unchanged.
+Versioned immutable original/current priorities0.6/0.2/0.2 to0.2/0.4/0.4 mark
+post-outcome revision exploratory; explicit current declaration is mandatory
+before source/cache work. These are audit-only priorities, not capital weights
+or a weighted estimator/CI/verdict. Canonical materiality/math/defaults remain.
+One core wheel/sdist producer plus sdist-derived wheel; no Rust rebuild,
+financial account, optimizer or fit. First tuple/list harness FAIL retained;
+cold diagnosis plus one source-only successor, not replayed finance.
+Exact A121-17 audit gap closed only in selected source/installed profile;
+historical receipts stay immutable, full310/734/current-artifact/manifest/
+handoff and16.7/16.8 remain open. Host two-read cleanup separately required
+byindex; R05INCONCLUSIVE/acceptedlimitsstay,no16.6reopening/CIrelease.
+
 **APF literal source closure and exact policy gap /2026-11-24UTC:**
 [Admission](../docs/upgrades/q121-16/APF_LITERAL_COMPLETION_ADMISSION.md),
 [report](../docs/upgrades/q121-16/APF_LITERAL_COMPLETION_REPORT.md),

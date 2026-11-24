@@ -8,6 +8,7 @@ from .exports import export_evidence
 from .results import APFResult
 from .recipes import APFMandate, APFRecipe
 from .registration import APFResearchRegistration
+from .endpoint_weights import APFEndpointWeights
 from .replay_contracts import APFJointReplayCase, APFJointReplayPlan
 from .attribution_contracts import APFAccountAttribution
 from .bridge import ExecutionEvidence, reconcile_execution, replay_request_manifest
@@ -22,5 +23,5 @@ __all__ = ["APF", "QuantBTDiagnostics", "APFPlan", "APFResult", "EvidenceBudget"
     "LegacyEvidenceAdapter", "evidence_from_backtest_result", "resample_returns", "ArchiveSecurityError",
     "EvidenceConflict", "EvidenceError", "ResourceLimit", "export_evidence", "APFRecipe", "APFMandate",
     "APFJointReplayCase", "APFJointReplayPlan", "APFAccountAttribution",
-    "APFResearchRegistration",
+    "APFResearchRegistration", "APFEndpointWeights",
     "ExecutionEvidence", "reconcile_execution", "replay_request_manifest", "FinancialExecutionWitness", "capture_financial_execution"]

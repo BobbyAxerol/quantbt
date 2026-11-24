@@ -5,6 +5,17 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
+[A121-17 endpoint-priority audit](APF_ENDPOINT_WEIGHTS_REPORT.md) now closes
+the exact previously missing audit behavior: immutable registered/current
+priorities, exploratory hindsight label, fail-closed current declaration,
+redaction and V1 parity.85 source cases and actual source/two exact installed
+API/CLI routes PASS; core wheel/sdist rebuilt once, native reused. Priorities
+are not applied to estimator/CI/materiality/verdicts. No account/optimizer/fit
+rerun. The old parity harness FAIL and uncertain normalization telemetry are
+retained separately. Final310/734/data/artifact/pilot/command/five-manifest/
+handoff joins remain, as do16.7/16.8 and R05 INCONCLUSIVE. The paragraph below
+is the preceding time-specific snapshot, superseded only for this named gap.
+
 [APF literal completion](APF_LITERAL_COMPLETION_REPORT.md): A121-03/04/06/14
 specific remainders now have6actual source nodes/18normalizations/8real fits;
 threebyte-identicalpublictestmodules collectandenterexistingCI/releaserosters

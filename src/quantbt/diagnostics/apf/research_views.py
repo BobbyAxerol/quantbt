@@ -29,6 +29,13 @@ def markdown_analysis(analysis):
             "Changed choices: " + (", ".join(registration["changed_components"]) or "none"),
             f"Materiality registered/current: {registration['registered_materiality']} / {registration['current_materiality']}.",
             "Caller-declared access history; not externally authenticated or an independent-OOS certificate.", ""]
+        priorities = registration.get("endpoint_weight_review")
+        if priorities is not None:
+            def weights(value):
+                return str(value["weights"]) if value is not None else "UNREGISTERED"
+            lines[4:4] = ["Endpoint weights registered/current: " + weights(priorities["registered"])
+                + " / " + weights(priorities["current"]) + ".",
+                "Endpoint priorities are audit-only, not capital weights, a weighted estimator, CI allocation or canonical verdict.", ""]
     for row in surface_rows(analysis):
         def show(name):
             return f"{row[name]:.8g}" if row[name] is not None else "UNAVAILABLE"

@@ -8,6 +8,27 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**24 November: A121-17 endpoint-priority audit qualified on source and exact artifacts.**
+[Admission](APF_ENDPOINT_WEIGHTS_ADMISSION.md) /
+[report](APF_ENDPOINT_WEIGHTS_REPORT.md) /
+[decision](apf_endpoint_weights_result.json):85 source tests PASS, including
+61 new finite endpoint cases and24 existing registration cases. Literal
+post-outcome priorities0.6/0.2/0.2 to0.2/0.4/0.4 are marked exploratory;
+registered materiality and canonical calculations are unchanged. Missing
+current weights fail before source/cache work. These are caller-declared
+**audit priorities**, not a weighted estimator or capital allocation.
+Default/V1 private/public JSON, Markdown and identities match genuine pre-edit
+outputs. Actual source CLI and two independently staged wheel/sdist-wheel
+API/CLI consumers PASS; one offline core producer, no Rust rebuild or new
+financial/optimizer/fit study. The new core SHA is
+`ee1159e62510bbc2fdc71ea335d1fdabde911aefc24247931aa1c7803f4028ff`;
+native remains `d8f8c07a5393602cd45a7e644aedc67264738b176b8a3b129ae9ce0c6416d50c`.
+The original tuple/list harness FAIL remains; a zero-work cold diagnosis and
+one source-only replacement are separate receipts. Exact A121-17 audit gap is
+closed in this scoped profile, not all310/734 or full artifact applicability.
+Final host custody is separately required by the decision index.16.7/16.8
+remain open, R05 INCONCLUSIVE; no16.6 reopening, CI or release.
+
 **24 November: four APF literal remainders and retained A121-20 controls joined.**
 [Report](APF_LITERAL_COMPLETION_REPORT.md) /
 [decisions](apf_literal_completion_result.json):6new source nodes/5functions,

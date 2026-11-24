@@ -129,10 +129,15 @@ class QuantBTDiagnostics:
         """APF alias into the same service, not a second numerical implementation."""
         recipe = options.pop("analysis_recipe",None)
         registration = options.pop("research_registration", None)
+        endpoint_weights = options.pop("endpoint_weights", None)
         if recipe is None:
+            if endpoint_weights is not None:
+                raise TypeError("endpoint weights require an explicit analysis_recipe and research_registration")
             if registration is not None:
                 raise TypeError("research registration requires an explicit analysis_recipe")
             return self.prepare_returns(runs=runs, plan=plan, **options)
+        if endpoint_weights is not None and registration is None:
+            raise TypeError("endpoint weights require an explicit research_registration")
         from .research import build_research
         research_options = {name:options.pop(name) for name in ("mandate","training","execution_bridge") if name in options}
         unknown = set(options)-{"baseline","candidate","constituent_action"}
@@ -152,8 +157,10 @@ class QuantBTDiagnostics:
             if not isinstance(registration, APFResearchRegistration) or not isinstance(plan, APFPlan):
                 raise TypeError("typed research registration and APFPlan required")
             registration.review(recipe=recipe, mandate=research_options.get("mandate"), baseline=baseline,
-                                asof_ns=plan.asof_ns)
+                                asof_ns=plan.asof_ns, endpoint_weights=endpoint_weights)
             research_options["research_registration"] = registration
+            if endpoint_weights is not None:
+                research_options["endpoint_weights"] = endpoint_weights
         bundles = self._validated_snapshot(runs,plan)
         baseline_check = baseline_guard(baseline,options.get("candidate"),bundles,plan,options.get("constituent_action"))
         binding = dict(snapshot=[b.identity for b in bundles],plan=plan.identity,
@@ -164,6 +171,8 @@ class QuantBTDiagnostics:
             candidate=getattr(candidate,"identity",None),schema="quantbt.apf_research.v1")
         if registration is not None:
             binding["research_registration"] = registration.identity
+        if endpoint_weights is not None:
+            binding["endpoint_weights"] = endpoint_weights.identity
         key = digest(binding)
         if key in self._cache:
             self.work["analysis_cache_hits"] = self.work.get("analysis_cache_hits",0)+1

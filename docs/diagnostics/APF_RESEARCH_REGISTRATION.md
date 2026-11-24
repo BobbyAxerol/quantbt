@@ -68,3 +68,52 @@ allocator fitting, data selection, joint replay, live deployment, human access
 authenticity or the whole research procedure. `compare_joint_replays` retains
 its own existing retrospective/registration contract; this keyword does not
 add a new route there. No strategy/account is executed by APF analysis.
+
+## Endpoint Priority Audit
+
+`APFEndpointWeights` records caller-declared priorities for the existing
+`mean_return`, `max_drawdown` and `loss_es` statistical endpoints. These are
+**audit metadata**, not capital weights, a composite estimator, confidence
+allocation or coefficients applied to the canonical economic verdict. In
+particular, a changed vector never changes the registered materiality hurdle
+or turns an inconclusive interval into evidence of no edge.
+
+```python
+from quantbt.diagnostics.apf import APFEndpointWeights
+
+original = APFEndpointWeights(mean_return=0.6, max_drawdown=0.2, loss_es=0.2)
+current = APFEndpointWeights(mean_return=0.2, max_drawdown=0.4, loss_es=0.4)
+weighted_registration = replace(registered, endpoint_weights=original)
+review = replace(weighted_registration, reviewed_at_ns=later_review_clock,
+                 prior_result_identity=previous_result.identity,
+                 revision_reason="Endpoint priorities revised after review")
+result = diagnostics.apf(
+    runs=runs, plan=plan, candidate=candidate, baseline=baseline,
+    mandate=mandate, analysis_recipe=recipe,
+    research_registration=review, endpoint_weights=current,
+)
+```
+
+Each named priority must be finite, between zero and one, and the total must
+be one within relative tolerance `1e-12`. Booleans, missing/extra endpoints,
+nonfinite values and unknown schemas fail; no implicit normalization occurs.
+`original.to_dict()` uses `quantbt.apf_endpoint_weights.v1`. Explicit frozen
+weights use registration/review V2. Omitting weights, including explicit
+`None` on a legacy registration, preserves V1 serialization and identity.
+V1 payloads cannot contain this field; V2 payloads must contain valid weights.
+
+A frozen weighted registration requires **explicit current weights** on every
+analysis, even for a cache hit. Omission does not mean unchanged. Introducing
+weights with an older V1 registration is a changed, previously unregistered
+choice, never a retroactive registration. Current weights have their own cache
+binding. Changed vectors with a declared prior result receive
+`EXPLORATORY_POST_OUTCOME_REVISION`; absent access chronology stays unverified.
+
+Private JSON retains both vectors and their identities; Markdown explains the
+audit-only scope. Public JSON retains the classification and changed component
+but hides vectors, choice IDs, registration contents and private reasons.
+
+For CLI parity, save `current.to_dict()` as JSON and add
+`--endpoint-weights current-weights.json` alongside `--analysis-recipe` and
+`--research-registration`. The same typed service validates and classifies the
+choices. Neither CLI nor API fits a weighted estimator from these priorities.
