@@ -16,6 +16,7 @@ from .core.orders import OrderCommand
 
 if TYPE_CHECKING:
     from .walkforward import WalkForwardFold
+    from .strategies.wfo_activation import WfoCallbackActivationPlanV1
 
 
 EXECUTION_ROUTES = frozenset({"intrabar", "event_driven", "order_commands", "delivery_arbitrage"})
@@ -75,6 +76,7 @@ class WfoExecutionWindow:
     parts: tuple = field(default=(), repr=False)
     schema: str = "wfo-execution-window-v1"
     multi_tp: IntrabarMultiTpPlanV1 | None = None
+    callback_activation: "WfoCallbackActivationPlanV1 | None" = None
 
     def __post_init__(self):
         idx = self.index
@@ -84,6 +86,12 @@ class WfoExecutionWindow:
             raise ValueError("execution window requires an exact aware calendar and registered schema/route")
         object.__setattr__(self, "commands", tuple(self.commands))
         object.__setattr__(self, "parts", tuple(self.parts))
+        if self.callback_activation is not None:
+            from .strategies.wfo_activation import WfoCallbackActivationPlanV1
+            if (type(self.callback_activation) is not WfoCallbackActivationPlanV1
+                    or self.route != "event_driven" or self.parts or self.strategy_factory is not None):
+                raise ValueError("callback activation requires one event_driven window without parts/factory")
+            self.callback_activation.validate_start(idx[0])
         validate_window_plan(route=self.route, index=idx, intent=self.intent,
             plan=self.multi_tp, schema=self.schema)
         if self.route == "intrabar":
@@ -97,7 +105,7 @@ class WfoExecutionWindow:
         elif self.intent is not None or self.session is not None:
             raise ValueError("event payload cannot contain intrabar intent/session")
         if self.route == "event_driven":
-            if (not callable(self.strategy_factory) and not self.parts) or self.commands:
+            if (not callable(self.strategy_factory) and not self.parts and self.callback_activation is None) or self.commands:
                 raise ValueError("callback payload requires a fresh no-argument strategy_factory")
         elif self.strategy_factory is not None:
             raise ValueError("command payload cannot contain a callback factory")
@@ -223,7 +231,8 @@ def assemble_final_execution(strategy, **kwargs):
     output = replace(output)  # Revalidate mutable payloads before final execution.
     if output.route != request.route or not output.index.equals(request.index):
         raise ValueError("final execution assembly must preserve route and exact full final index")
-    if output.route == "event_driven" and (output.parts or not callable(output.strategy_factory)):
+    if output.route == "event_driven" and (output.parts or
+            not callable(output.strategy_factory) and output.callback_activation is None):
         raise ValueError("final callback assembly requires a final strategy_factory without diagnostic parts")
     module, name = getattr(assembler, "__module__", None), getattr(assembler, "__qualname__", None)
     return output, {"wfo_execution_assembly": dict(schema=request.schema, scope="final_only",
@@ -232,6 +241,8 @@ def assemble_final_execution(strategy, **kwargs):
 
 def stitch_execution_windows(outputs, index):
     parts = tuple(outputs)
+    if any(getattr(p, "callback_activation", None) is not None for p in parts):
+        raise ValueError("callback activation requires one full final window; use final execution assembly")
     from .financial_wfo import FinancialWfoWindowV1, stitch_financial_windows
     if any(isinstance(p, FinancialWfoWindowV1) for p in parts):
         return stitch_financial_windows(parts, index)
@@ -319,6 +330,15 @@ class _FoldCallbacks:
 
     def __init__(self, window):
         self.parts = window.parts or (window,)
+        self.activation = getattr(window, "callback_activation", None)
+        self.activation_trace = []
+        self._last_activation_clock = None
+        self._activation_handoffs = {}
+        self._activation_actors = None
+        if self.activation is not None:
+            self.parts, handoffs = self.activation.bind(window.index, WfoExecutionWindow)
+            self._activation_handoffs = {id(p): h for p, h in zip(self.parts, handoffs, strict=True)}
+            self._activation_actors = self.activation.actor_owner()
         self.current = None
         self.child = None
         self._calendar = None
@@ -344,6 +364,10 @@ class _FoldCallbacks:
         return self.parts[slot]
 
     def on_bar_close(self, context):
+        if self.activation is not None:
+            if self._last_activation_clock is not None and context.timestamp < self._last_activation_clock:
+                raise ValueError("callback activation clock cannot move backwards")
+            self._last_activation_clock = context.timestamp
         part = self._part_at(context.timestamp)
         if part is None:
             return ()
@@ -353,10 +377,16 @@ class _FoldCallbacks:
             offset = int(part.index.get_loc(context.timestamp))
         local = replace(context, bar_index=offset)
         if part is not self.current:
-            self.current, self.child = part, part.strategy_factory()
+            child = part.strategy_factory()
+            if self.activation is not None:
+                self._activation_actors.claim(child)
+            self.current, self.child = part, child
             self._calendar = calendar
             if not callable(getattr(self.child, "on_bar_close", None)):
                 raise TypeError("strategy_factory must return the event_driven callback protocol")
+            if self.activation is not None:
+                self.activation_trace.append(self.activation.activation_record(
+                    self._activation_handoffs[id(part)], context.timestamp))
             initial = getattr(self.child, "initialize", lambda c: ())(local)
             return tuple(initial or ()) + tuple(self.child.on_bar_close(local) or ())
         return self.child.on_bar_close(local)
@@ -414,7 +444,8 @@ def execute_window(config, data, output, *, symbols=None):
             lot_size=config.lot_size, slot_size=config.slot_size,
             min_qty=config.min_qty, min_notional=config.min_notional).as_dict()
     elif output.route == "event_driven":
-        result = endpoint.backtest(data=frame, strategy=_FoldCallbacks(output), symbols=symbols)
+        callbacks = _FoldCallbacks(output)
+        result = endpoint.backtest(data=frame, strategy=callbacks, symbols=symbols)
     else:
         commands = output.commands
         lifecycle = config.metadata.get("delivery_lifecycle")
@@ -442,4 +473,8 @@ def execute_window(config, data, output, *, symbols=None):
         financial_replays=0)
     if output.multi_tp is not None:
         result.metadata["wfo_execution_window"]["multi_tp_policy"] = "intrabar_multi_tp_v1"
+    if output.callback_activation is not None:
+        result.metadata["wfo_execution_window"]["callback_activation"] = dict(
+            schema=output.callback_activation.schema, events=tuple(callbacks.activation_trace),
+            account_state="continuous_engine_owner_no_training_state_import")
     return result

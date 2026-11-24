@@ -8,6 +8,27 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**24 November: typed callback activation and continuous account qualification.**
+[Report](WFO_ACTIVATION_BINDING_REPORT.md) /
+[API](../../wfo_callback_activation.md) /
+[register](effective_requirement_register_activation.json) /
+[result](wfo_activation_binding_result.json).
+145 selected /3 accepted limits /162 OPEN; original310 IDs/734 fields/96WPs
+preserved. CAU-09 now binds existing immutable handoffs to the current callback
+host: eligible incumbent first, pending only after ready/effective, actual
+activation trace, fresh actor guard and continuous native positions/orders.
+Four installed account controls/independent money-clock-prefix/default parity
+PASS;19 derived-wheel contract nodes plus38 unchanged default nodes, two
+no-refit source nodes and four account nodes give63 current distinct PASS.
+New corebddcd3ad/native d8 unchanged; one old Python member changed/one added,
+638 identical. Financial controls restore sealed models without refitting;
+qualification-only captured20 fits/upper23, not economic/model research.
+All FAILs/older SKIP remain. CAU-02 full bar-open and CAU-13 producer admission
+still OPEN. Host two-read cleanup separately required;16.6notreopened,
+16.7/16.8/handoff OPEN,R05INCONCLUSIVE,noCI/release.
+
+The144-profile entry below is the preserved preceding checkpoint.
+
 **24 November: numeric row ownership repair and instrument/domain controls.**
 [Report](OPEN_CONTRACT_FINISH_REPORT.md) /
 [register](effective_requirement_register_open_contract.json) /

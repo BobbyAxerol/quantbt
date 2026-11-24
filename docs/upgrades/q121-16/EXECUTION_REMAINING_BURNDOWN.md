@@ -5,7 +5,27 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
-**Latest:144 selected/3 accepted limits/163 OPEN.**
+**Latest:145 selected/3 accepted limits/162 OPEN.**
+[Report](WFO_ACTIVATION_BINDING_REPORT.md),
+[register](effective_requirement_register_activation.json),
+[manifest successor](activation_manifest_joins.json).
+CAU-09 typed ready/effective/incumbent admission now reaches the current
+callback host and four actual continuous native accounts. Complete money,
+clock, prefix/default parity and19 derived-wheel contract tests PASS;63current
+distinct nodes including38 unchanged defaults/two no-refit tests/four accounts.
+New corebddcd3ad/native d8,638 existing Python members identical; no optimizer,
+financial-control refit or old account/study rerun. Qualification-only fit
+counters20captured/upper23, not zero or a model research result. Preserve FAILs.
+Next real contract work: CAU-02 full bar-open visibility and CAU-13 typed
+producer/frontier/economics/state admission in existing owners, not another
+cache/account or arbitrary-Python guarantee.162OPEN records need exact scope
+disposition, not162new runs. Final whole-work/manifest/docs/privacy/migration/
+handoff remain; host terminal separately required,R05INCONCLUSIVE,
+16.6notreopened,16.7/16.8OPEN,noCIrelease.
+
+The144-profile paragraph below is the preserved preceding checkpoint.
+
+**Previous:144 selected/3 accepted limits/163 OPEN.**
 [Report](OPEN_CONTRACT_FINISH_REPORT.md),
 [register](effective_requirement_register_open_contract.json),
 [manifest successor](open_contract_manifest_joins.json).

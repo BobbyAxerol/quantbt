@@ -13,7 +13,7 @@ P0--P3 remain open. No whole-guide/release-ready claim, CI/push or publication.
 |16.5 /N01--N09 |Bounded scope complete:15actual Packet Aaccounts, complete source/error bounds,343distinct source/regression IDs, prefix/retention/default/copy and final custodyPASS |Strict fidelity claims BLOCKED under accepted scope; not whole-guide or artifact releasePASS |
 |16.6 /N03+Packet B |SCOPED_COMPLETE:11controls/fourpilots/five730Dshared accounts, finite paid USD conversion, economics,52visualrequests/12presets and U08consumer chain |Final affected installed-source proof belongs to16.8; accepted modeled timing/FX/fidelity limits remain explicit |
 |16.7 /N04+P0--P3 |Matched latency subgate, resource/composition and dependency-boundary proofs,28adopted Carry origins, chronology/multi-TP/venue subsets and net-outcome controls; R05conditional local exception accepted, numerical statusINCONCLUSIVE |Consolidated whole-work/scoring/metric/source applicability and supported P0--P3 closure; no numerical performancePASS or blanket rerun |
-|16.8 /N05+successors |Current core6a4c1446/native d8; numeric visible-row owner repair, actual metadata/domain controls, chronological label adjudication, causal tapes and earlier APF/carry/transport scopes;144selected literal scopes/3accepted limits, all310IDs/734fields and96WPs preserved |163original literal/applicability dispositions; CAU-02 full bar-open profile, CAU-09 typed activation and CAU-13 provenance; private flat2MiB APF export not positively qualified; final five-manifest/docs/privacy/migration/handoff. Remote/public gates require separate approval |
+|16.8 /N05+successors |Current corebddcd3ad/native d8; typed CAU-09 callback activation/four continuous accounts/default parity, numeric visible-row repair, metadata/domains, chronological labels and earlier APF/carry/transport scopes;145selected literal scopes/3accepted limits, all310IDs/734fields and96WPs preserved |162original literal/applicability dispositions; CAU-02 full bar-open profile and CAU-13 producer admission; private flat2MiB APF export not positively qualified; final five-manifest/docs/privacy/migration/handoff. Remote/public gates require separate approval |
 
 **Owner scope reminder /24 November2026UTC:** follow only approved16.7/P0--P3,
 then16.8. The continuing completion contract allows prospectively registered
@@ -57353,6 +57353,28 @@ commit; revert only that new optimization through approved flags/artifact select
 
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
+
+**Typed callback handoff activation /2026-11-24UTC:**
+[Admission](../docs/upgrades/q121-16/WFO_ACTIVATION_BINDING_ADMISSION.md),
+[API](../docs/wfo_callback_activation.md),
+[report](../docs/upgrades/q121-16/WFO_ACTIVATION_BINDING_REPORT.md),
+[register](../docs/upgrades/q121-16/effective_requirement_register_activation.json).
+145 selected/3accepted limits/162OPEN;310IDs/734fields/96WPs preserved.
+CAU-09 now joins existing DecisionHandoff with WfoExecutionWindow and final
+callback assembly: eligible initial incumbent; pending only after ready and
+effective clocks; fresh actor guard and actual activation trace. Task backtest
+first-action provenance is not an invented host live clock. Four actual
+installed Rust accounts prove kept positions/next-open orders, whole actor/
+financial prefix and unbound default parity; independent PnL/fees checks PASS.
+19derived-wheel typed nodes/38unchanged default nodes/two no-refit source
+nodes/four account nodes=63current distinct. Models are restored through strict
+witness/review/ID decoder,0financial-control fits or optimizer/old account reruns.
+Qualification-only counters20captured/upper23, not new economic/ML research.
+One offline core producer/newbddcd3ad wheel/sdist/identical derived-wheel;
+native d8 unchanged,638existing Python members identical. All FAIL/oldSKIP stay.
+CAU-02 full open profile/CAU-13 producer admission remainOPEN. Host/two-read
+cleanup separately required;16.6notreopened,16.7/16.8/five-manifest/handoffOPEN,
+R05INCONCLUSIVE,noCIrelease.
 
 **Numeric visible-row repair and selected original contracts /2026-11-24UTC:**
 [Admission](../docs/upgrades/q121-16/OPEN_CONTRACT_FINISH_ADMISSION.md),

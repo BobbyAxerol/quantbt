@@ -1,8 +1,8 @@
-"""CAU-09 source-stage handoff; readiness admission is not calendar dispatch.
+"""CAU-09 distinguishes legacy calendar dispatch from typed ready admission.
 
 Main owns execution after admission. The runnable node calls the actual WFO
 callback scheduler with typed contexts, not an account or a local scheduler.
-Its declared-window result cannot qualify late-ready parameter eligibility.
+The unbound declared-window result cannot qualify late-ready eligibility.
 """
 
 from __future__ import annotations
@@ -38,10 +38,8 @@ SOURCE_DEPENDENCIES = (
     "src/quantbt/optimization/meta_selection/runtime.py",
 )
 GAP = (
-    "CAU-09 OPEN: WfoExecutionWindow/_FoldCallbacks accepts calendars and "
-    "factories, not DecisionHandoff readiness or an eligible initial incumbent; "
-    "no existing typed request binds both. Do not replace this missing "
-    "activation contract with a local selector, clock, model or pre-split calendar."
+    "Legacy unbound calendars alone do not prove fit readiness. Use explicit "
+    "callback_activation with DecisionHandoff for initial-incumbent admission."
 )
 
 
@@ -159,12 +157,19 @@ def test_actual_calendar_scheduler_keeps_declared_incumbent_window(tmp_path):
 
 
 def test_late_ready_initial_incumbent_activation_contract(tmp_path):
-    """Not runnable as a CAU-09 control until the existing owner is extended."""
-    import pytest
-
+    """The typed plan, not a caller-split calendar, controls actual dispatch."""
+    from quantbt.optimization.meta_selection.handoff import dumps_handoff
+    from tests.q12116.activation_handoff_fixtures import exercise_schedule
     directory = Path(os.environ.get("Q121_EVIDENCE_DIR") or tmp_path)
-    _save(directory, "late_ready_contract", "blocked", dict(
-        status="NOT_EXPRESSIBLE_WITH_EXISTING_TYPED_OWNER", reason=GAP,
-        request=json.loads(FIXTURE.read_text()), accounts=0, constructors=0,
-        callbacks=0, fits=0, scheduler_executed=False, cau09_pass=False))
-    pytest.skip(GAP)
+    window,scheduler,tape,created,commands=exercise_schedule()
+    plan=window.callback_activation
+    _save(directory,"late_ready_contract","typed_output",dict(status="ACTUAL_TYPED_CALLBACK_SCHEDULER_RETURNED",
+        initial=dumps_handoff(plan.initial),pending=dumps_handoff(plan.pending[0]),
+        request=json.loads(FIXTURE.read_text()),schedule=tape,created=created,
+        commands=commands,activation_trace=scheduler.activation_trace,accounts=0,
+        scheduler_executed=True,not_a_financial_fill_witness=True))
+    assert [row['params']['qty'] for row in tape]==[1,1,3,3,3]
+    assert [row['local_bar'] for row in tape]==[0,1,0,1,2]
+    assert created==[{'qty':1},{'qty':3}]
+    assert [c.qty for c in commands]==[1.,3.]
+    assert [r['activated_at'] for r in scheduler.activation_trace]==[window.index[0].isoformat(),window.index[2].isoformat()]
