@@ -8,6 +8,28 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**24 November: full FOK/Chase outputs and APF account/debt assembly.**
+[Report](LITERAL_EXECUTION_AND_APF_ACCOUNT_REPORT.md) /
+[register](effective_requirement_register_literal_execution_apf.json) /
+[result](literal_execution_apf_result.json).
+161selected/3accepted limits/146OPEN; original310/734/96and five manifests kept.
+Three original native calls, zero account retries: price-limit FOK refuses
+partial commit; two Chase requests retain distinct deadline/distance reasons
+and actual/known remainder5without market escalation. NAV20000and four balanced
+reserve postings each;123/133/133whole buffers independently checked. Two new
+oracle mistakes and a retained-level cold error recovered from saved packets,
+not account replay; four final current cold/input nodesPASS. API-27account-only
+report/no fabricated sleeve, API-34named score/capital preimage plus actual
+before/after algebra, and API-11actual retained cash+debt/interest APF joins
+PASS; borrow return0, first interest PnL-0.13127854USDT. One synthetic APF node
+source/installedPASS, six total return normalizations,0fits/search/build/network.
+ACC-03adopts only the authenticated existing mini-reader nonflat opening block,
+not restoration; other20reviewed ECO/ACC remain open. Core5fd2/native d8same;
+all source/operational FAILs kept.16.6notreopened,R05INCONCLUSIVE,noCIrelease;
+host two-read cleanup is separately required by the terminal index.
+
+The154-profile terminal-cache entry below is the preserved preceding checkpoint.
+
 **24 November: actual prepared terminal-cache boundaries and original FOK fixture.**
 [Report](TERMINAL_CACHE_BOUNDARY_REPORT.md) /
 [register](effective_requirement_register_terminal_cache.json) /

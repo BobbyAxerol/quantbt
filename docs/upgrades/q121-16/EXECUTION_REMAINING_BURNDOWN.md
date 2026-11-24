@@ -5,7 +5,25 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
-**Latest:154selected/3accepted limits/153OPEN.**
+**Latest:161selected/3accepted limits/146OPEN.**
+[Report](LITERAL_EXECUTION_AND_APF_ACCOUNT_REPORT.md),
+[register](effective_requirement_register_literal_execution_apf.json),
+[manifest successor](literal_execution_apf_manifest_joins.json).
+T26actual price-limit FOK and T38/E121-35actual Chase stop/reason/remainder
+profiles now have three once-only native packets, complete monetary/clock/
+liquidity/task cold oracles and four current cold/input pytest nodesPASS.
+Visited/pending scheduler counters and invalidated zero-depth audit levels were
+oracle defects, not account failures; originalFAILs remain, no financial retry.
+API-11retained actual borrowing/interest joins to current public APF without
+invented deposit return, API-27account-only/unreconciled-sleeve reporting and
+API-34named formulas/capital before-after algebra PASS. ACC-03uses existing
+mini-reader typed block with seven unchanged reached pins, not restoration.
+21ECO/ACC reviews yield only that one adoption; other gaps stay explicit.
+Core5fd2/native d8unchanged,0optimizer/fit/build/network. Remaining146original
+dispositions plus final manifests/docs/privacy/migration/handoff remain;
+16.6notreopened,R05INCONCLUSIVE,noCIrelease. Host terminal custody separate.
+
+**Previous:154selected/3accepted limits/153OPEN.**
 [Report](TERMINAL_CACHE_BOUNDARY_REPORT.md),
 [register](effective_requirement_register_terminal_cache.json),
 [manifest successor](terminal_cache_manifest_joins.json).

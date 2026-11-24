@@ -13,7 +13,7 @@ P0--P3 remain open. No whole-guide/release-ready claim, CI/push or publication.
 |16.5 /N01--N09 |Bounded scope complete:15actual Packet Aaccounts, complete source/error bounds,343distinct source/regression IDs, prefix/retention/default/copy and final custodyPASS |Strict fidelity claims BLOCKED under accepted scope; not whole-guide or artifact releasePASS |
 |16.6 /N03+Packet B |SCOPED_COMPLETE:11controls/fourpilots/five730Dshared accounts, finite paid USD conversion, economics,52visualrequests/12presets and U08consumer chain |Final affected installed-source proof belongs to16.8; accepted modeled timing/FX/fidelity limits remain explicit |
 |16.7 /N04+P0--P3 |Matched latency subgate, resource/composition and dependency-boundary proofs,28adopted Carry origins, chronology/multi-TP/venue subsets and net-outcome controls; R05conditional local exception accepted, numerical statusINCONCLUSIVE |Consolidated whole-work/scoring/metric/source applicability and supported P0--P3 closure; no numerical performancePASS or blanket rerun |
-|16.8 /N05+successors |Current core5fd2a1ea/native d8 unchanged; CAU-13actual prepared terminal-cache/fee/funding/intent guards join current prefix/actor witnesses, nine idle native preparations/zerofinancials; original E121-26shortage fixture retained;154selected literal scopes/3accepted limits, all310IDs/734fields and96WPs preserved |153original literal/applicability dispositions; T26price-limit/E121-35actual deadline reason/remainder precise gaps, not inferred from source; no arbitrary Python/closure/all-profile claim; private flat2MiB APF export not positively qualified; final five-manifest/docs/privacy/migration/handoff. Remote/public gates require separate approval |
+|16.8 /N05+successors |Current core5fd2a1ea/native d8 unchanged; three actual FOK/Chase packets and APF account-only/debt/score-capital joins plus retained opening refusal;161selected literal scopes/3accepted limits, all310IDs/734fields and96WPs preserved |146original literal/applicability dispositions; full-output/source joins, not146bugs or new runs; no arbitrary Python/closure/all-profile claim; private flat2MiB APF export not positively qualified; final five-manifest/docs/privacy/migration/handoff. Remote/public gates require separate approval |
 
 **Owner scope reminder /24 November2026UTC:** follow only approved16.7/P0--P3,
 then16.8. The continuing completion contract allows prospectively registered
@@ -57353,6 +57353,30 @@ commit; revert only that new optimization through approved flags/artifact select
 
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
+
+**Literal execution and APF account/debt closure /2026-11-24UTC:**
+[Report](../docs/upgrades/q121-16/LITERAL_EXECUTION_AND_APF_ACCOUNT_REPORT.md),
+[register](../docs/upgrades/q121-16/effective_requirement_register_literal_execution_apf.json),
+[result](../docs/upgrades/q121-16/literal_execution_apf_result.json).
+T26actual price-limit FOK, T38distinct Chase distance/deadline and E121-35actual
+task reason/remainder now have three original native requests/full outputs.
+NAV20000, reserve/depletion/fills0, four balanced postings each;123/133/133native
+buffers plus actual/known incomplete task states and original command clocks
+independently checked. FOK/Chase engine never rerun: wrong visited/pending
+counter oracles and invalidated-price audit assumption corrected cold, with
+all failures/preimages/costs retained. Four final current input/cold pytest nodes
+PASS, not four extra accounts. Current source/installed pure APF nodePASS:
+account-only report without invented sleeve PnL; unreconciled sleeveBLOCKED/null;
+named score/capital functions before-after algebra and original producer-pinned
+definitions authenticated. API-11joins real retained borrow cash+1000/debt+1000
+to return0, then actual first accrued interest-0.13127854USDTnegative; no fresh
+loan/native replay or fake investor flow. Six total normalizations,0fit/search/
+build/network. ACC-03authenticates the original mini-reader nonflat typed block
+through seven reached unchanged pins/named producer test, not restoration.
+Only one of21ECO/ACC reviewer records adopted; remaining limits/gaps explicit.
+161selected/3limits/146OPEN;310/734/96/five manifests preserved. Core5fd2/native
+d8unchanged; finaldispositions/docs/privacy/migration/handoff OPEN,R05INCONCLUSIVE,
+16.6notreopened,noCIrelease; host/two-read/exactcleanup terminal indexed.
 
 **Actual terminal cache and original FOK scope /2026-11-24UTC:**
 [Report](../docs/upgrades/q121-16/TERMINAL_CACHE_BOUNDARY_REPORT.md),
