@@ -144,7 +144,8 @@ def test_mixed_window_schema_cannot_silently_drop_targets():
 def test_legacy_window_positional_fields_are_preserved_and_plan_appended():
     from dataclasses import fields
     assert [item.name for item in fields(WfoExecutionWindow)]==[
-        "route","index","intent","session","commands","strategy_factory","parts","schema","multi_tp"]
+        "route","index","intent","session","commands","strategy_factory","parts","schema","multi_tp","callback_activation"]
     old=window(plan=False)
     assert old.schema=="wfo-execution-window-v1" and old.multi_tp is None
+    assert old.callback_activation is None
     assert old.slice(old.index[:2]).multi_tp is None

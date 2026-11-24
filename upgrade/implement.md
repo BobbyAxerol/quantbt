@@ -13,7 +13,7 @@ P0--P3 remain open. No whole-guide/release-ready claim, CI/push or publication.
 |16.5 /N01--N09 |Bounded scope complete:15actual Packet Aaccounts, complete source/error bounds,343distinct source/regression IDs, prefix/retention/default/copy and final custodyPASS |Strict fidelity claims BLOCKED under accepted scope; not whole-guide or artifact releasePASS |
 |16.6 /N03+Packet B |SCOPED_COMPLETE:11controls/fourpilots/five730Dshared accounts, finite paid USD conversion, economics,52visualrequests/12presets and U08consumer chain |Final affected installed-source proof belongs to16.8; accepted modeled timing/FX/fidelity limits remain explicit |
 |16.7 /N04+P0--P3 |Matched latency subgate, resource/composition and dependency-boundary proofs,28adopted Carry origins, chronology/multi-TP/venue subsets and net-outcome controls; R05conditional local exception accepted, numerical statusINCONCLUSIVE |Consolidated whole-work/scoring/metric/source applicability and supported P0--P3 closure; no numerical performancePASS or blanket rerun |
-|16.8 /N05+successors |Current corebddcd3ad/native d8; typed CAU-09 callback activation/four continuous accounts/default parity, numeric visible-row repair, metadata/domains, chronological labels and earlier APF/carry/transport scopes;145selected literal scopes/3accepted limits, all310IDs/734fields and96WPs preserved |162original literal/applicability dispositions; CAU-02 full bar-open profile and CAU-13 producer admission; private flat2MiB APF export not positively qualified; final five-manifest/docs/privacy/migration/handoff. Remote/public gates require separate approval |
+|16.8 /N05+successors |Current core5fd2a1ea/native d8; prefix-witness freshness and financial actor/unsupported-activation guards, two new accounts; prior typed CAU-09 activation, numeric visible-row repair and APF/carry/transport scopes;145selected literal scopes/3accepted limits, all310IDs/734fields and96WPs preserved |162original literal/applicability dispositions; CAU-02 full bar-open profile and CAU-13 actual producer-rights scope (not speculative fields on immutable input interning); private flat2MiB APF export not positively qualified; final five-manifest/docs/privacy/migration/handoff. Remote/public gates require separate approval |
 
 **Owner scope reminder /24 November2026UTC:** follow only approved16.7/P0--P3,
 then16.8. The continuing completion contract allows prospectively registered
@@ -57353,6 +57353,27 @@ commit; revert only that new optimization through approved flags/artifact select
 
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
+
+**Cache freshness and financial strategy ownership /2026-11-24UTC:**
+[Admission](../docs/upgrades/q121-16/CACHE_BOUNDARY_RECONCILIATION_ADMISSION.md),
+[public contract](../docs/financial_wfo_ownership.md),
+[report](../docs/upgrades/q121-16/CACHE_BOUNDARY_RECONCILIATION_REPORT.md),
+[register](../docs/upgrades/q121-16/effective_requirement_register_cache_boundary.json).
+Source-prefix/funding mutation now fails before warm witness reuse; detached
+headers/formulas/equal-prefix identities remain. Financial windows explicitly
+reject the unsupported inherited bar-activation field. Fresh factory actors
+are claimed weakly before wrapping/native dispatch; reused live actors and
+unsupported nonweak objects fail explicitly, no global strong actor/account
+cache.100source/83wheel/84derived-wheel/two new account nodes PASS:103distinct,
+269executions,0fits/search/native builds. All139native buffers/account and eight
+postings independently reconcile; daily NAV20002/20005, receivable5retained.
+One pre-native wire FAIL and wrong prospective oracle are preserved; the
+successor keeps financial inputs unchanged and corrects expected amounts before
+finance, no account retry. Core5fd2a1ea/native d8; three old Python members
+changed/one helper added,637identical. Full CAU-02/13and162record dispositions
+stayOPEN, not blanket cache producer authorization or arbitrary-Python proof.
+Prefix validation adds work, not a speedup. R05INCONCLUSIVE;16.6notreopened,
+16.7/16.8/handoffOPEN,noCIrelease. Terminal host two-read cleanup indexed.
 
 **Typed callback handoff activation /2026-11-24UTC:**
 [Admission](../docs/upgrades/q121-16/WFO_ACTIVATION_BINDING_ADMISSION.md),

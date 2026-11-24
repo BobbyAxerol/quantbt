@@ -13,6 +13,7 @@ from ..optimization.reactive_result_report_work import (
 from .financial_replay_adapter import NativeFinancialReplayResult
 from .financial_wfo_adapter import execute_financial_wfo_account
 from ._financial_callback import FinancialCallbackPolicy
+from ._financial_wfo_ownership import claim_financial_wfo_actor
 
 
 class _PermittedFinancialCallbacks(FinancialCallbackPolicy):
@@ -103,6 +104,7 @@ def execute_financial_window(config, window):
                 invocation.bind_request(identity)
         strategy = None if execution.strategy_factory is None else execution.strategy_factory()
         if strategy is not None:
+            claim_financial_wfo_actor(strategy)
             periods = tuple(child.period for child in window.parts) if window.parts else (window.period,)
             strategy = _PermittedFinancialCallbacks(strategy, periods)
         if work is not None:

@@ -293,8 +293,9 @@ def test_prepared_witness_prefix_and_header_identity(evidence):
     validation = [evidence.call("validate_%d" % ordinal, witness.validate_source,
                                dict(before=witness.metadata)) for ordinal, witness in enumerate(owners)]
     frame.iloc[2, frame.columns.get_loc("close")] += 0.25
-    signatures["post_mutation_before_validation"] = signature(
-        "post_mutation_before_validation", first, frame.iloc[:4], index)
+    lookup_error = evidence.call("post_mutation_before_validation",
+        partial(first.market_signature, frame.iloc[:4], index),
+        dict(frame=frame.iloc[:4], index=index, before=first.metadata), catch=(MetaRecordError,))
     mutation_error = evidence.call("source_mutation", first.validate_source,
         dict(frame=frame, before=first.metadata), catch=(MetaRecordError,))
     metadata = [witness.metadata for witness in owners]
@@ -302,6 +303,7 @@ def test_prepared_witness_prefix_and_header_identity(evidence):
         evidence.call("close_%d" % ordinal, witness.close, dict(before=witness.metadata))
     evidence.seal(signatures=signatures, headers={name: value.hexdigest() for name, value in headers.items()},
                   pristine_header=pristine, isolated_header=isolated.hexdigest(),
+                  prefix_mutation_lookup_error=str(lookup_error),
                   metadata_before_close=metadata, metadata_after_close=[w.metadata for w in owners])
     assert signatures["base"] == signatures["repeat"] == signatures["copied"] == signatures["reference"] == signatures["suffix_prefix"]
     assert signatures["base_full"] != signatures["suffix_full"]
@@ -310,8 +312,8 @@ def test_prepared_witness_prefix_and_header_identity(evidence):
     assert headers["repeat"].hexdigest() == isolated.hexdigest() == pristine
     assert headers["base"].hexdigest() != pristine
     assert all(headers[name].hexdigest() != pristine for name in ("fee", "input", "cutoff"))
-    assert signatures["post_mutation_before_validation"] == signatures["base"]
-    assert metadata[0]["market_hits"] == 2 and metadata[0]["reference_fallbacks"] == 1
+    assert type(lookup_error) is MetaRecordError and str(lookup_error) == "META_WITNESS_SOURCE_MUTATED"
+    assert metadata[0]["market_hits"] == 1 and metadata[0]["reference_fallbacks"] == 1
     assert metadata[0]["header_hits"] == 2 and metadata[0]["header_misses"] == 4
     assert validation == [None] * 4
     assert type(mutation_error) is MetaRecordError and str(mutation_error) == "META_WITNESS_SOURCE_MUTATED"

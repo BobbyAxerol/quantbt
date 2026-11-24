@@ -8,6 +8,25 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**24 November: cache freshness and financial actor ownership.**
+[Report](CACHE_BOUNDARY_RECONCILIATION_REPORT.md) /
+[contract](../../financial_wfo_ownership.md) /
+[register](effective_requirement_register_cache_boundary.json) /
+[result](cache_boundary_reconciliation_result.json).
+Counts remain145selected/3accepted limits/162OPEN; original310/734/96preserved.
+Warm witness lookups now reject source-prefix/funding mutation; financial
+windows reject unsupported bar-activation and reused live strategy actors.
+100source/83wheel/84derived-wheel/two actual financial nodes PASS,103distinct
+nodes/269executions,0fits/optimizer/native builds. Two complete accounts,
+139native buffers each/eight postings/daily NAV20002/20005and ownership
+rejection reconcile independently. One pre-native wire FAIL and incorrect
+prospective oracle remain preserved, corrected before any account. New
+core5fd2a1ea/native d8unchanged;637other Python members identical. Cache remains
+immutable input interning, not arbitrary producer authorization. FullCAU-02/13,
+16.7/16.8/handoff OPEN;R05INCONCLUSIVE,noCIrelease. Host custody separately required.
+
+The145-profile activation entry below is the preserved preceding checkpoint.
+
 **24 November: typed callback activation and continuous account qualification.**
 [Report](WFO_ACTIVATION_BINDING_REPORT.md) /
 [API](../../wfo_callback_activation.md) /

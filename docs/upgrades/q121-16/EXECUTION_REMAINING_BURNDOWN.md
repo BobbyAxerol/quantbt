@@ -5,7 +5,24 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
-**Latest:145 selected/3 accepted limits/162 OPEN.**
+**Latest:145selected/3accepted limits/162OPEN, with cache/state repairs.**
+[Report](CACHE_BOUNDARY_RECONCILIATION_REPORT.md),
+[register](effective_requirement_register_cache_boundary.json),
+[manifest successor](cache_boundary_manifest_joins.json).
+Source-prefix freshness, explicit financial bar-plan rejection and fresh
+financial actor ownership now have100source/83wheel/84derived-wheel/two new
+native account nodes PASS.103distinct/269successful executions,0fits/search/
+native builds; complete139-buffer/eight-posting account audit PASS. Core5fd2a1ea,
+native d8unchanged,637old Python members identical. Keep the pre-native FAIL;
+financial request stayed unchanged when the prospective oracle was corrected.
+Do not add speculative producer fields to immutable input interning: actual
+financial provider/request authority is distinct from a market signature.
+Full CAU-02bar-open visibility and CAU-13producer-rights scope still need
+qualification, not a universal arbitrary-Python proof. Whole310/734/96and five
+manifest/docs/privacy/migration/handoff remain OPEN;16.6notreopened,
+R05numerical INCONCLUSIVE,noCI/release. Terminal host custody separately required.
+
+**Previous:145 selected/3 accepted limits/162 OPEN.**
 [Report](WFO_ACTIVATION_BINDING_REPORT.md),
 [register](effective_requirement_register_activation.json),
 [manifest successor](activation_manifest_joins.json).
