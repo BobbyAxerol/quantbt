@@ -5,6 +5,22 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
+**Latest:170 selected/3 accepted limits/137 OPEN; late restatement/native reuse.**
+[Report](RESTATEMENT_AND_RETAINED_EXECUTION_REPORT.md),
+[register](effective_requirement_register_restatement_reuse.json),
+[manifest successor](restatement_reuse_manifest_joins.json).
+CAU-12 now connects actual late fee postings, actual held native observation,
+unchanged decision prefix and separately bound revised report. Two accounts,
+17callbacks,115buffers/49audit sections each; baseline captured FAIL cold-recovered,
+no account retry. LEG-01/02 newer complete static exact request/native d8 reused
+with whole-core/default AST/actualELF joins; residual27BASE-ns, not27seconds.
+ATM-09 exact direct-native raised/mixed callbacks reused,89complete capsules.
+HDA-09/ATM-02/04/11 remain explicit gaps, not a suite-count promotion. Additional
+closed-trade/action authority for order-bundle correction remains UNAVAILABLE.
+Core908/native d8 unchanged; original310/734/96/five manifests and all failures
+kept.137 original dispositions/final docs/privacy/migration/handoff remain,
+not137bugs/newruns. R05 INCONCLUSIVE,16.6 not reopened,noCI/release.
+
 **Latest:166 selected/3 accepted limits/141 OPEN; current information artifacts qualified.**
 [Report](INFORMATION_NATIVE_QUALIFICATION_REPORT.md),
 [register](effective_requirement_register_information_native.json),

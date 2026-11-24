@@ -57354,6 +57354,32 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Late restatement and retained execution qualification /2026-11-24UTC:**
+[Report](../docs/upgrades/q121-16/RESTATEMENT_AND_RETAINED_EXECUTION_REPORT.md),
+[register](../docs/upgrades/q121-16/effective_requirement_register_restatement_reuse.json),
+[result](../docs/upgrades/q121-16/restatement_reuse_result.json).
+CAU-12 actual native late-fee revision keeps pre20s decision tape and held15s
+OrderDecisionCore immutable; later cash/cancel/report identity differs correctly.
+Two accounts,17callbacks,115whole buffers/49audit sections each. Gross PnL10USD,
+fees.20/.40,NAV20009.80/20009.60,flat;4recorded financial fills,0matching order
+fills. First baseline wrapper calls nonexistent full_report after full packet
+capture; FAIL retained, installed summary cold-recovered with original binding,
+no account replay. Zero-section envelopes derived only from actual zero header
+cardinalities; missing nonempty rows fail. One unused late account public PASS.
+Correction closed-outcome/action population remains UNAVAILABLE, not fabricated.
+LEG-01/02 adopt newer complete exact static nanosecond hedge_request/d8 packet,
+not old8292 transport.27e-9BASE-seconds=27BASE-ns,not27seconds; primary30%,
+actual/target/settlement states distinct. Whole core delta12changed/5added/
+626identical plus exact default AST and actualELF/release-source joins;
+information_view=None/include_completion=False only. ATM-09 adopts89complete
+same-d8 direct numeric callback capsules: raised staged discard differs from
+successful individual reject; not every financial facade. HDA-09/ATM-02/04/11
+stayOPEN. Source fixture/cold-reader/inventory FAILs and all costs kept; duplicate
+atomic sidecars frozen/stopped before main review,not two approval votes.
+170selected/3limits/137OPEN;310/734/96/five manifests kept. Core908/native d8
+unchanged,0build/oldaccount/optimizer/fit. Terminal host two-read/cleanup required;
+16.6notreopened,R05INCONCLUSIVE,16.7/16.8/handoffOPEN,noCI/push/release.
+
 **Information current artifacts and actual native qualification /2026-11-24UTC:**
 [Report](../docs/upgrades/q121-16/INFORMATION_NATIVE_QUALIFICATION_REPORT.md),
 [register](../docs/upgrades/q121-16/effective_requirement_register_information_native.json),

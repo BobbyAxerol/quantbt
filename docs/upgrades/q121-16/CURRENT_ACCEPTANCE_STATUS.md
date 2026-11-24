@@ -8,6 +8,26 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**24 November: late financial restatement and exact retained hedge/callback profiles.**
+[Report](RESTATEMENT_AND_RETAINED_EXECUTION_REPORT.md) /
+[register](effective_requirement_register_restatement_reuse.json) /
+[result](restatement_reuse_result.json).
+170 selected/3 accepted limits/137 OPEN; original310/734/96/five manifests kept.
+CAU-12 has two actual native accounts: gross PnL10, fees.20/.40USD,
+NAV20009.80/20009.60, flat. Complete decision prefix before20s and actual held
+15s native snapshot stay immutable; later cash/command and report identities
+legitimately differ. Baseline wrapper FAIL cold-recovered from full saved facts,
+not rerun; late arm actual public PASS.49 audit sections/115 buffers each,
+17 callbacks total,4 recorded financial fills and0 matching-engine fills.
+LEG-01/02 use newer complete same-d8 exact static nanosecond packet, not old8292
+transport;27e-9 BASE-seconds is27 BASE-ns, never27seconds. ATM-09 uses89 retained
+complete direct-native callback capsules, not every financial facade. HDA-09/
+ATM-02/04/11 remain OPEN. Whole-core delta12changed/5added/626identical and exact
+selected-default AST/ELF joins qualified; core908/native d8 unchanged,0build/
+oldaccount/optimizer/model replay. Correction closed-outcome population remains
+UNAVAILABLE; no fabricated trade metrics. Original failures/costs kept.
+16.6 not reopened,R05 INCONCLUSIVE,noCI/release; terminal host custody required.
+
 **24 November: information path installed and actual native profiles qualified.**
 [Report](INFORMATION_NATIVE_QUALIFICATION_REPORT.md) /
 [register](effective_requirement_register_information_native.json) /
