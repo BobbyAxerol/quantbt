@@ -57308,6 +57308,42 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Carry terminal successor and source-review checkpoint /2026-11-24UTC:**
+[Accounting](../docs/upgrades/q121-16/CARRY_CONSUMER_RECOVERY_REPORT.md),
+[cold closeout](../docs/upgrades/q121-16/CARRY_CONSUMER_COLD_CLOSEOUT_REPORT.md),
+[requirement review](../docs/upgrades/q121-16/FINAL_REQUIREMENT_REVIEW_REPORT.md),
+[bounded SIGINT applicability](../docs/upgrades/q121-16/SIGINT_CURRENT_APPLICABILITY_REPORT.md).
+Original score not rerun; unused audit once, fourfills/NAV19997.0012/flatlegs/
+sixdailygrids/fullnative-history-18fieldparity PASS. Interrupted custody FAIL
+retained; explicit ten-minute successor checked unchanged seal, reused complete
+first hash and finished second:271351files/4712457632B per pass,83.5087s new.
+Cumulative custody467.0763/500s; combined booked743.7750/780s includes interrupted
+work and15s source reservation. Host scratch/staging absent,0newaccount/
+optimizer/build/network. Effective96:89literal-role/sevenexact-owner-bounded,
+not310/734PASS. Independent review preserves310/734 in sixlosslessshards,
+39unique reference/codec guards and two-read host custody; reviewer proposals
+are not final acceptance or bug counts. R121-06 adds12source guards joining an
+actual old committed-callback SIGINT control to its selected current branch,
+notnewsignal/account/native-advanceproof. Main final-record/fivemanifest/
+handoff and16.7/16.8 remainOPEN,R05INCONCLUSIVE/acceptedconditionalexception;
+no16.6reopening/defaultpromotion/CIrelease. Earlier journal states remain historical.
+
+**Approved-cap cold preparation /2026-11-24UTC:**
+[Admission](../docs/upgrades/q121-16/CARRY_CONSUMER_RECOVERY_ADMISSION.md),
+[report](../docs/upgrades/q121-16/CARRY_CONSUMER_COLD_PREPARATION_REPORT.md),
+[checkpoint](../docs/upgrades/q121-16/carry_consumer_cold_preparation_result.json).
+Owner approved1MiB for the two original full financial outputs. Complete saved
+score401574/437795B hash/readback/capture-error/cap checks PASS; old256KiB FAILs
+unchanged, no account replay.18new pure guards plus architecture PASS. ECO-09
+exact fields join actual prior installed APF; first metadata-role guard FAIL/
+source/cost retained and corrected without finance. R12116-record sidecar is
+review input, not automatic whole-record acceptance or ten new engine defects.
+No new SDK/native/account/optimizer/fit/build/install or production change.
+Runtime/custody successor requested separately and pending; audit NOT_RUN.
+Preparation remains open, scratch bytes0; no new terminal-custody/phase-exit claim.
+Keep R05 INCONCLUSIVE/conditional exception, final310/734/five-manifest/handoff
+and16.7/16.8 OPEN; no16.6 reopening/default promotion/CIrelease.
+
 **Actual installed APF / Carry overflow retained /2026-11-23UTC:**
 [Admission](../docs/upgrades/q121-16/FINAL_CONSUMER_COMPOSITIONS_ADMISSION.md),
 [report](../docs/upgrades/q121-16/FINAL_CONSUMER_COMPOSITIONS_REPORT.md),
