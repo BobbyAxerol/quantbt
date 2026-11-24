@@ -5,7 +5,23 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
-**Latest:152selected/3accepted limits/155OPEN.**
+**Latest:154selected/3accepted limits/153OPEN.**
+[Report](TERMINAL_CACHE_BOUNDARY_REPORT.md),
+[register](effective_requirement_register_terminal_cache.json),
+[manifest successor](terminal_cache_manifest_joins.json).
+CAU-13actual fixed prepared scalar cache now has real fee/funding contracts,
+generation-before-hit, changed/failed intent, adaptive read and invalid commit
+proof, joined to current named input/actor/future-prefix witnesses. Nine idle
+native preparations/36events, observed score/account0, test sentinels clearly
+not measured finances. E121-26original shortage OR fixture adopted after exact
+retained outcome/current-branch joins; T26price-limit/E121-35deadline task reason/
+remainder remain precise missing controls. No arbitrary Python/closure or live
+contract hot-swap guarantee. Core5fd2/native d8unchanged,0oldaccount/optimizer/
+buildreplay. Remaining153original dispositions/finalmanifests/docs/privacy/
+migration/handoff OPEN;16.6notreopened,R05INCONCLUSIVE,noCIrelease.
+Host terminal separately required; all operational/source FAILs retained.
+
+**Previous:152selected/3accepted limits/155OPEN.**
 [Report](NATIVE_OPENING_AND_REUSE_REPORT.md),
 [register](effective_requirement_register_native_opening.json),
 [manifest successor](native_opening_manifest_joins.json).

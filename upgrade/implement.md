@@ -13,7 +13,7 @@ P0--P3 remain open. No whole-guide/release-ready claim, CI/push or publication.
 |16.5 /N01--N09 |Bounded scope complete:15actual Packet Aaccounts, complete source/error bounds,343distinct source/regression IDs, prefix/retention/default/copy and final custodyPASS |Strict fidelity claims BLOCKED under accepted scope; not whole-guide or artifact releasePASS |
 |16.6 /N03+Packet B |SCOPED_COMPLETE:11controls/fourpilots/five730Dshared accounts, finite paid USD conversion, economics,52visualrequests/12presets and U08consumer chain |Final affected installed-source proof belongs to16.8; accepted modeled timing/FX/fidelity limits remain explicit |
 |16.7 /N04+P0--P3 |Matched latency subgate, resource/composition and dependency-boundary proofs,28adopted Carry origins, chronology/multi-TP/venue subsets and net-outcome controls; R05conditional local exception accepted, numerical statusINCONCLUSIVE |Consolidated whole-work/scoring/metric/source applicability and supported P0--P3 closure; no numerical performancePASS or blanket rerun |
-|16.8 /N05+successors |Current core5fd2a1ea/native d8 unchanged; two full native opening/RANGE accounts join CAU-02with retained real numeric next-open proof; T27/48/68/69reuse authenticated exact named outcomes;152selected literal scopes/3accepted limits, all310IDs/734fields and96WPs preserved |155original literal/applicability dispositions and actual producer/economics/state rights for CAU-13; no Python opening callback or all-profile claim; private flat2MiB APF export not positively qualified; final five-manifest/docs/privacy/migration/handoff. Remote/public gates require separate approval |
+|16.8 /N05+successors |Current core5fd2a1ea/native d8 unchanged; CAU-13actual prepared terminal-cache/fee/funding/intent guards join current prefix/actor witnesses, nine idle native preparations/zerofinancials; original E121-26shortage fixture retained;154selected literal scopes/3accepted limits, all310IDs/734fields and96WPs preserved |153original literal/applicability dispositions; T26price-limit/E121-35actual deadline reason/remainder precise gaps, not inferred from source; no arbitrary Python/closure/all-profile claim; private flat2MiB APF export not positively qualified; final five-manifest/docs/privacy/migration/handoff. Remote/public gates require separate approval |
 
 **Owner scope reminder /24 November2026UTC:** follow only approved16.7/P0--P3,
 then16.8. The continuing completion contract allows prospectively registered
@@ -57353,6 +57353,28 @@ commit; revert only that new optimization through approved flags/artifact select
 
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
+
+**Actual terminal cache and original FOK scope /2026-11-24UTC:**
+[Report](../docs/upgrades/q121-16/TERMINAL_CACHE_BOUNDARY_REPORT.md),
+[register](../docs/upgrades/q121-16/effective_requirement_register_terminal_cache.json),
+[result](../docs/upgrades/q121-16/terminal_cache_boundary_result.json).
+CAU-13actual immutable prepared scalar contracts/populated terminal cache now
+join current prefix/input/actor witnesses. Nine original idle native owners,
+six real generation calls/two dispatch tripwires/36saved events, observed native
+scores/accounts0; sentinel values are labelled TEST, not economic observations.
+Fee/funding-only identities, warm changed/failed intent, adaptive reads, invalid
+commits and real financial no-contract exclusion PASS. Two current distinct
+pytest nodes, unchanged constructor proof reused by exact dependencyAST. No
+unsupported contract hot swap/closure isolation/all-audit claim. E121-26original
+explicit shortage OR fixture adopted; T26limit/E121-35returned task reason and
+remainder remainOPEN.60refs/13named outcomes/16economic preimages authenticated;
+historical native terminal positive kept historical, not new financial cert.
+Core5fd2/native d8/production unchanged,0oldaccount/optimizer/fit/build/network
+replay. Owner-gate plus missing-parent-log/receipt and coldXML-path FAILs remain,
+conservative1second recovered debit; only cold/preimage successors, no native
+retry.154selected/3limits/153OPEN;310/734/96/five manifests preserved. Final
+dispositions/docs/privacy/migration/handoff OPEN,R05INCONCLUSIVE,16.6notreopened,
+noCIrelease; host/two-read/exactcleanup terminal indexed separately.
 
 **Actual native opening and retained selected-branch joins /2026-11-24UTC:**
 [Report](../docs/upgrades/q121-16/NATIVE_OPENING_AND_REUSE_REPORT.md),

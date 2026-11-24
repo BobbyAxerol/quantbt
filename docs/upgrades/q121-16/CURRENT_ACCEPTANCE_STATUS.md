@@ -8,6 +8,26 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**24 November: actual prepared terminal-cache boundaries and original FOK fixture.**
+[Report](TERMINAL_CACHE_BOUNDARY_REPORT.md) /
+[register](effective_requirement_register_terminal_cache.json) /
+[result](terminal_cache_boundary_result.json).
+154selected/3accepted limits/153OPEN; original310/734/96preserved. CAU-13joins
+real prepared scalar contracts/populated terminal cache to current input/prefix/
+actor witnesses. Nine original idle native preparations, six actual generations,
+two intentional dispatch tripwires and36whole events; observed native scores/
+accounts0, sentinel metrics explicitly NOTfinancial outcomes. Same context,
+fee/funding-only native inputs alter exact contract keys; changed/failed intent,
+adaptive read and invalid commit controls PASS. No unsupported hot mutation,
+closure-isolation or whole-audit claim. E121-26adopts its original explicit
+one-lot-short OR fixture; T26limit/E121-35actual deadline reason/remainder stay
+OPEN. Main authenticates60refs/13named outcomes/16economic preimages,0oldaccount/
+optimizerreplay/builds. Core5fd2/native d8unchanged. Owner-gate/receipt and cold
+XML lookup FAILs/costs kept;16.6notreopened,R05INCONCLUSIVE,noCIrelease.
+Host terminal custody separately required.
+
+The152-profile opening entry below is the preserved preceding checkpoint.
+
 **24 November: native opening actor and exact retained-witness joins.**
 [Report](NATIVE_OPENING_AND_REUSE_REPORT.md) /
 [register](effective_requirement_register_native_opening.json) /
