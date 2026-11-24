@@ -57308,6 +57308,26 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Six selected requirement decisions and funded reset /2026-11-24UTC:**
+[Admission](../docs/upgrades/q121-16/REQUIREMENT_DECISION_COMPLETION_ADMISSION.md),
+[report](../docs/upgrades/q121-16/REQUIREMENT_DECISION_COMPLETION_REPORT.md),
+[index](../docs/upgrades/q121-16/requirement_decision_completion_result.json),
+[96WPchain](../docs/upgrades/q121-16/effective_work_package_ledger.json),
+[fivemanifest successor](../docs/upgrades/q121-16/final_manifest_authority_reconciliation.json).
+Main inspected R121-01/07/08/10 and A121-10/15 assertions, actual original
+executions and selected dependencies; branch limits and prior verdicts retained.
+One separately admitted unchanged-engine Rust control:32dirtybars/funding11.25/
+16pendingorders;reset/fourtinybars matchfresh,2fills/fees0.01/funding0.025/
+NAV9999.965/flat. Two owners/threeepochs source-derived,notgenericruntimecensus.
+First private-constant compile FAIL and schema-helper FAIL retained with
+genuinepreimages;publicenum successor/once-onlycontrol/17unique source guards
+PASS.0productionchange/Pythonaccount/optimizer/fit/wheelbuild/network.
+Effective96exactclausechain derives89literal-role/sevenexact-owner-boundaries,
+not310/734PASS. Other main decisions/data/artifact/pilot/command/handoff joins
+remain OPEN; terminal host/twohash/exactCargoscratch custody indexed separately.
+R05INCONCLUSIVE/conditionalexception andacceptedfidelity/activity/data/lifecycle
+limits stay,no16.6reopening/defaultpromotion/CIrelease.
+
 **Carry terminal successor and source-review checkpoint /2026-11-24UTC:**
 [Accounting](../docs/upgrades/q121-16/CARRY_CONSUMER_RECOVERY_REPORT.md),
 [cold closeout](../docs/upgrades/q121-16/CARRY_CONSUMER_COLD_CLOSEOUT_REPORT.md),

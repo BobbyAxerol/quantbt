@@ -8,6 +8,23 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**24 November: six named requirement decisions and funded-reset control qualified.**
+[Report](REQUIREMENT_DECISION_COMPLETION_REPORT.md) /
+[index](requirement_decision_completion_result.json) closes the exact inspected
+assertions for R121-01/07/08/10 and A121-10/15, with explicit branch limits.
+Only one new public Rust control ran; dirty32bars/funding11.25/16pendingorders
+then reset/tiny matches fresh at all four bars, fees0.01/funding0.025/
+NAV9999.965/flat.17unique source guards PASS; private-constant compile FAIL
+and schema-fixture FAIL retained. No production change, Python account,
+optimizer, fit, wheel rebuild or network. The
+[effective96WPledger](effective_work_package_ledger.json) preserves all exact
+clauses and predecessor decisions;89literal-role/sevenowner-boundary remains
+distinct from310/734acceptance. The
+[five-manifest successor](final_manifest_authority_reconciliation.json) keeps
+local handoff OPEN: other main clause decisions, classified-data/current-artifact/
+pilot/command joins remain. Required terminal host custody is indexed, not
+inferred from accounting. R05 stays INCONCLUSIVE; no16.6reopening orCI/release.
+
 **24 November: Carry score/audit and explicit successor cold-closeout PASS.**
 [Accounting report](CARRY_CONSUMER_RECOVERY_REPORT.md) /
 [terminal closeout](CARRY_CONSUMER_COLD_CLOSEOUT_REPORT.md): original score was
