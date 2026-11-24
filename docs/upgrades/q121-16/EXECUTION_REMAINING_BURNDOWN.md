@@ -5,6 +5,20 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
+**Current:178 selected /3 accepted limits /129 OPEN; consolidated disposition.**
+[Handoff](FINAL_COVERAGE_AND_CI_READINESS.md),
+[complete per-record residuals](final_coverage_disposition.json).
+CAU-11/14have seven once-only exact-artifact native accounts/two installed nodes
+and independent refit/LCG/financial-prefix/continuation accounting;50fills,
+15tiny caller mean/std updates,0optimizer/rebuild/old-account replay. CAU-08
+and129original records remainOPEN; none becomes an approved limit merely by
+being listed. R04has14generation-consumer gaps/arm and unavailable whole-work
+counts; R07remaining owners/restore/soak are not proved by reset alone. Existing
+economic/APF combination and applicability residuals are explicit. Current
+650packaged sources/artifacts/privacy are checked without rebuilding unchanged
+code. R05INCONCLUSIVE,16.6notreopened,16.7/16.8OPEN; noCI/release authorization.
+The final host-owned two-read cleanup is a separate required receipt.
+
 **Latest: 176 selected /3 accepted limits /131 OPEN; integrated risk qualifier.**
 [Report](APF_RISK_QUALIFICATION_REPORT.md),
 [register](effective_requirement_register_apf_risk.json).

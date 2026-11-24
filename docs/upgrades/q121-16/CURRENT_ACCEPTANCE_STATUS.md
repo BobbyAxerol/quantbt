@@ -8,6 +8,22 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**24 November: consolidated coverage and two actual causal profiles.**
+[Current handoff](FINAL_COVERAGE_AND_CI_READINESS.md),
+[register](effective_requirement_register_final_coverage.json),
+[dispositions](final_coverage_disposition.json).
+178 selected /3 accepted limits /129 OPEN; original310/734/96/five manifests
+preserved, not a completion percentage. Two installed nodes/7once-only native
+accounts PASS; independent money/clock/LCG readback checks50fills and15tiny
+caller mean/std updates. No optimizer, completed-account replay, build or network.
+CAU-11covers received-closed-bar caller refit/namespace invariance; CAU-14covers
+seeded slicing suffix/interleaved in-process continuation. Neither creates a
+built-in dynamic WFO schedule or durable financial restore. CAU-08stillOPEN.
+All650 packaged sources/current exact3ab9core+d8native/RECORD/privacy are checked;
+old dependency gaps are not blanket-reissued. R04whole-work and R07remaining
+ownership/snapshot/soak stayOPEN with exact dispositions. R05INCONCLUSIVE,
+16.6notreopened,16.7/16.8OPEN,noCI/release. Full terminal host custody required.
+
 **24 November: integrated APF risk-sizing qualified on current installed core.**
 [Report](APF_RISK_QUALIFICATION_REPORT.md),
 [register](effective_requirement_register_apf_risk.json),

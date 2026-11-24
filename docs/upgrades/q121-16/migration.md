@@ -150,7 +150,27 @@ full-procedure qualification or automatic deployment permission. See the
 Old artifacts do not acquire this new option merely because their version
 labels match; final source/installed qualification must bind the new module.
 
-## Numerical Correction
+## Current Declared Risk And Causality Scope
+
+The optional `APFRiskComparisonV1` passed as `risk_comparison` to
+`QuantBTDiagnostics.prepare_returns` or `.apf` qualifies archived pre-period
+capital/gross-exposure observations. Missing/different sizing remains explicit
+and can block unstandardized contribution. This does not rescale raw returns,
+infer exchange leverage, or make equal gross ratios equal market risk. Omitting
+the option preserves prior output/cache behavior. See the
+[exact input/clock/unit contract](../../contracts/apf_risk_comparability.md).
+
+Current causal qualification includes caller-owned received-closed-bar refits
+and seeded native slicing with in-process pause/interleaving. This adds no new
+built-in adaptive WFO schedule or durable financial checkpoint. Refit namespace
+is caller metadata, not automatically a market-state event. Existing WFO mode,
+sampler, Ridge and activation contracts remain unchanged.
+
+The [current local handoff](FINAL_COVERAGE_AND_CI_READINESS.md) supersedes older
+handoff summaries for current coverage only; original receipts remain historical.
+R05 is still INCONCLUSIVE, and remaining mandatory coverage is not waived.
+
+## Numerical Correction (Retained Reporting Repair)
 
 In reporting-only exact TWR, positive finite unit NAVs can produce a quotient
 that underflows float64 to zero. Previously this could report a null log return
