@@ -13,7 +13,7 @@ P0--P3 remain open. No whole-guide/release-ready claim, CI/push or publication.
 |16.5 /N01--N09 |Bounded scope complete:15actual Packet Aaccounts, complete source/error bounds,343distinct source/regression IDs, prefix/retention/default/copy and final custodyPASS |Strict fidelity claims BLOCKED under accepted scope; not whole-guide or artifact releasePASS |
 |16.6 /N03+Packet B |SCOPED_COMPLETE:11controls/fourpilots/five730Dshared accounts, finite paid USD conversion, economics,52visualrequests/12presets and U08consumer chain |Final affected installed-source proof belongs to16.8; accepted modeled timing/FX/fidelity limits remain explicit |
 |16.7 /N04+P0--P3 |Matched latency subgate, resource/composition and dependency-boundary proofs,28adopted Carry origins, chronology/multi-TP/venue subsets and net-outcome controls; R05conditional local exception accepted, numerical statusINCONCLUSIVE |Consolidated whole-work/scoring/metric/source applicability and supported P0--P3 closure; no numerical performancePASS or blanket rerun |
-|16.8 /N05+successors |Current core5fd2a1ea/native d8 unchanged; five complete option expiry/publication/payment/prefix accounts close E121-12/T61, plus prior prefix freshness/actor/activation/APF/carry scopes;147selected literal scopes/3accepted limits, all310IDs/734fields and96WPs preserved |160original literal/applicability dispositions; real opening actor/phase witness for CAU-02 and actual producer-rights for CAU-13;40T-record/80-field gaps classified, not automatically adopted; private flat2MiB APF export not positively qualified; final five-manifest/docs/privacy/migration/handoff. Remote/public gates require separate approval |
+|16.8 /N05+successors |Current core5fd2a1ea/native d8 unchanged; two full native opening/RANGE accounts join CAU-02with retained real numeric next-open proof; T27/48/68/69reuse authenticated exact named outcomes;152selected literal scopes/3accepted limits, all310IDs/734fields and96WPs preserved |155original literal/applicability dispositions and actual producer/economics/state rights for CAU-13; no Python opening callback or all-profile claim; private flat2MiB APF export not positively qualified; final five-manifest/docs/privacy/migration/handoff. Remote/public gates require separate approval |
 
 **Owner scope reminder /24 November2026UTC:** follow only approved16.7/P0--P3,
 then16.8. The continuing completion contract allows prospectively registered
@@ -57353,6 +57353,26 @@ commit; revert only that new optimization through approved flags/artifact select
 
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
+
+**Actual native opening and retained selected-branch joins /2026-11-24UTC:**
+[Report](../docs/upgrades/q121-16/NATIVE_OPENING_AND_REUSE_REPORT.md),
+[register](../docs/upgrades/q121-16/effective_requirement_register_native_opening.json),
+[result](../docs/upgrades/q121-16/native_opening_reuse_result.json).
+Two complete installed native OPEN/RANGE controls: openingNAV999.976/600lots
+and all24history fields/13snapshots, complete order/fee/controller/posting
+prefix equal under future RANGE mutation; suffix997.9528flat versus999.976/
+600lots differs.139native buffers/account and exact monetary oraclePASS.
+CAU-02joins actual native opening actor to retained real numeric closed-bar/
+next-open result, not Python opening API. T27/48/68/69use62authenticated refs,
+ninesourcepreimages/12named successful JUnit outcomes and exact scalar reset
+packets; selected reached branches, not whole-source/whole-profile promotion.
+Three current distinct pytest nodesPASS; four successful executions including
+historical pure constructor node. Pre-native factory FAIL, two verifier schema
+FAILs and archive quoting FAIL/preimages/costs kept,0account retries/search/fit/
+build/network. Core5fd2/native d8unchanged.152selected/3limits/155OPEN;
+all310IDs/734fields/96WPs/five manifests preserved. CAU-13actual producer reuse,
+remaining dispositions/finaldocs/privacy/migration/handoff OPEN. R05INCONCLUSIVE,
+16.6notreopened,noCIrelease; terminal host/two-read cleanup indexed separately.
 
 **European lifecycle whole-output and field coverage /2026-11-24UTC:**
 [Report](../docs/upgrades/q121-16/OPTIONS_LIFECYCLE_AND_COVERAGE_REPORT.md),

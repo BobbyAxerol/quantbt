@@ -5,7 +5,22 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
-**Latest:147selected/3accepted limits/160OPEN.**
+**Latest:152selected/3accepted limits/155OPEN.**
+[Report](NATIVE_OPENING_AND_REUSE_REPORT.md),
+[register](effective_requirement_register_native_opening.json),
+[manifest successor](native_opening_manifest_joins.json).
+CAU-02selected native OPEN actor now has two full internal-frontier controls:
+all24history fields/13snapshots, order/mask/fee/controller/posting prefixes
+equal before future RANGE, intentionally different suffix accounts. Retained
+real numeric closed-bar/next-open proof stays separate; no Python opening API
+was invented. T27/48/68/69adopt exact reachable selected profiles after62refs,
+nineoriginalsourcepreimages/12named successful nodes/scalar packet checks.
+0oldaccount/studyreplay/optimizer/fit/build; core5fd2/native d8unchanged.
+CAU-13actual producer/economics/state reuse and155original dispositions,
+finalmanifests/docs/privacy/migration/handoff remain. Not155bugs/newruns;
+16.6notreopened,R05INCONCLUSIVE,noCIrelease. Host terminal separately required.
+
+**Previous:147selected/3accepted limits/160OPEN.**
 [Report](OPTIONS_LIFECYCLE_AND_COVERAGE_REPORT.md),
 [register](effective_requirement_register_options_lifecycle.json),
 [manifest successor](options_lifecycle_manifest_joins.json).

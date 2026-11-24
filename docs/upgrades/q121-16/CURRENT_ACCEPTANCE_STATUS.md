@@ -8,6 +8,26 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**24 November: native opening actor and exact retained-witness joins.**
+[Report](NATIVE_OPENING_AND_REUSE_REPORT.md) /
+[register](effective_requirement_register_native_opening.json) /
+[result](native_opening_reuse_result.json).
+152selected/3accepted limits/155OPEN; original310/734/96preserved. Two complete
+current native controller accounts prove identical opening account/order/fee/
+bracket/valuation prefixes under future RANGE mutation; all24history fields,
+13snapshots and139native buffers/account independently audited. OpeningNAV
+999.976/600lots equal; suffix997.9528flat versus999.976/600lots differs as
+registered. CAU-02joins the actual native OPEN actor with retained real numeric
+closed-bar/next-open proof, not a newly claimed Python opening callback.
+T27/48/68/69reuse62authenticated references/ninepreimages/12named JUnit outcomes
+plus actual scalar reset packets; selected current branches, not whole-source
+or all-profile parity. Three distinct current pytest nodesPASS; old constructor
+keyword/verifier/archive FAILs remain,0account retries/fits/search/builds.
+Core5fd2/native d8unchanged; CAU-13and155remaining dispositions/finalhandoff
+OPEN,16.6notreopened,R05INCONCLUSIVE,noCIrelease. Host custody separately required.
+
+The147-profile European entry below is the preserved preceding checkpoint.
+
 **24 November: full European expiry/publication/payment and future-fixing controls.**
 [Report](OPTIONS_LIFECYCLE_AND_COVERAGE_REPORT.md) /
 [register](effective_requirement_register_options_lifecycle.json) /
