@@ -5,6 +5,20 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
+**Current:181 selected /3 accepted limits /126 OPEN; APF report closure.**
+[Report](APF_REPORTING_QUALIFICATION_REPORT.md),
+[current per-record residuals](apf_reporting_disposition.json),
+[handoff](SESSION_HANDOFF_2026_11_24.md).
+I72-06/I72-19/API-22 selected warning/open-MTM/coverage consumer gaps qualified:
+149source nodes and23installed pertarget, whole output/source/clock checks,
+zero account/optimizer. New core578c5865/native d8; changed report payload/identity
+is not blanket reissuance of old APF owner/default/full-output consumers.
+The work/owner correction below stays authoritative for retained mature work;
+126OPEN still need exact existing-witness joins or genuinely missing proof.
+Final dependency graph/docs/privacy/migration/overall handoff remainOPEN;
+R05numericalINCONCLUSIVE,16.6notreopened,noCI/release. Required terminal custody
+and exact cleanup are separately indexed; stop after this round for new session.
+
 **Current:178 selected /3 accepted limits /129 OPEN; consolidated disposition.**
 [Handoff](FINAL_COVERAGE_AND_CI_READINESS.md),
 [complete per-record residuals](final_coverage_disposition.json).

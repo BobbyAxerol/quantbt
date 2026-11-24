@@ -82,6 +82,14 @@ unavailable is not zero. This is not current-NAV risk, realized PnL, VaR,
 collateral or guaranteed hedge safety. See the
 [capital-risk units and limits](docs/upgrades/q121-16/migration.md#apf-fixed-capital-model-risk).
 
+Read-only result reporting also provides `result.sample_coverage()` and
+`result.plot(view="coverage")`: pairwise valid/eligible support stays separate
+from evaluation and joint-training covariance samples. `result.research_warnings()`
+and Markdown expose observed shared losses even when linear correlation is low.
+Normalized panels retain bounded worst-period references and canonical elapsed
+drawdown details including open MTM, with missing-clock/segment limitations.
+See [reporting views, units and examples](docs/diagnostics/APF_REPORTING_VIEWS.md).
+
 ### Atomic Package Parent Controls (Unreleased Q121 Candidate)
 
 Opt-in `PackageExecutionBundleV2` takes `PackageParentControlPlanV1` containing

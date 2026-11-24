@@ -2,7 +2,7 @@
 from math import isfinite
 
 from quantbt.metrics.reporting.flow_units import (
-    FlowAwareReportingContractV1, exact_interval, reduce_unit_path,
+    FlowAwareReportingContractV1, UNIT_DRAWDOWN_DETAIL_METRICS, exact_interval, reduce_unit_path,
 )
 from quantbt.metrics.reporting.drawdown import scan_ordered_mark_depth
 from quantbt.mode5.dossier.records import Record
@@ -22,18 +22,93 @@ def _metric(value, reason=None, unit="ratio"):
                 reason=reason, unit=unit)
 
 
-def _summary(rows, plan, reasons, unit_path, physical_path, coverage_reasons):
+def _worst_periods(rows, reasons):
+    qualified = [(index, row) for index, row in enumerate(rows)
+                 if row["normalization"] == "EXACT" and row["simple_net_return"] is not None]
+    ranked = sorted(qualified, key=lambda item: item[1]["simple_net_return"])
+    selected = ranked[:10]
+    return dict(status="VALID" if selected and not reasons else "OBSERVED_INTERVALS_ONLY" if selected else "UNAVAILABLE",
+        reason="QUALIFIED_OBSERVED_INTERVALS_ONLY" if selected and reasons else None if selected else "NO_QUALIFIED_RETURN_INTERVALS",
+        return_basis="net_mtm_twr_v1", unit="ratio", row_reference_basis="ZERO_BASED_PANEL_ROWS",
+        period_basis="OBSERVED_INTERVALS_NOT_RETROFILLED_CALENDAR_DAYS",
+        population="EXACT_NORMALIZATION_WITH_OBSERVED_SIMPLE_NET_RETURN_INCLUDING_OPEN_MTM",
+        population_count=len(ranked), observed_period_count=max(0, len(rows)-1),
+        unqualified_period_count=max(0, len(rows)-1)-len(ranked), limit=10,
+        returned_count=len(selected), omitted_count=len(ranked)-len(selected),
+        ordering="SIMPLE_NET_RETURN_ASCENDING",
+        tie_policy="EXACT_RETURN_TIES_KEEP_SOURCE_CHRONOLOGY_NO_CUTOFF_EXPANSION",
+        cutoff_tie_omitted_count=sum(row["simple_net_return"] == selected[-1][1]["simple_net_return"]
+            for _, row in ranked[10:]) if selected else 0,
+        rows=[dict(row_index=index, period_start_ns=row["period_start_ns"], period_end_ns=row["period_end_ns"],
+                   segment_id=row["segment_id"], simple_net_return=row["simple_net_return"])
+              for index, row in selected])
+
+
+def _drawdown_reporting(rows, plan, reasons, unit_path):
+    segments, paths = {}, {}
+    for row in rows:
+        segments.setdefault(row["segment_id"], []).append(row)
+    for mark in unit_path:
+        paths.setdefault(mark["segment_id"], []).append(mark)
+    complete = not reasons and len(rows) >= 2 and len(segments) == 1
+    reports, complete_reduced = [], None
+    contract = FlowAwareReportingContractV1(plan.reporting_currency, plan.risk_numeraire, plan.year_days)
+    for segment, observations in segments.items():
+        blocked = next((row for row in observations
+                        if set(row["reasons"])-{"EXPLICIT_SEGMENT_BOUNDARY_NO_STITCHING"}), None)
+        # Keep independently valued boundary marks, but never an invalid account
+        # endpoint or later marks across that interval's missing qualification.
+        marks = [mark for mark in paths.get(segment, []) if blocked is None
+                 or mark["time_ns"] < blocked["period_end_ns"]
+                 or mark["time_ns"] == blocked["period_end_ns"] and mark["origin"] != "ACCOUNT_MARK"]
+        if marks and marks[0]["unit_nav"] > 0:
+            reduced = reduce_unit_path([mark["time_ns"] for mark in marks], [mark["unit_nav"] for mark in marks],
+                                       contract, include_drawdown_details=True)
+            detail = reduced["drawdown_details"]
+            if complete:
+                complete_reduced = reduced
+        else:
+            detail = dict(status="UNAVAILABLE", reason="OBSERVED_POSITIVE_UNIT_PATH_REQUIRED", metrics={}, episodes=None,
+                          observed_start_ns=None, observed_end_ns=None)
+        reports.append(dict(detail, segment_id=segment,
+            scope_status="COMPLETE_HORIZON" if complete else "OBSERVED_PREFIX_ONLY",
+            scope_reason=None if complete else "COMPLETE_INVESTMENT_HORIZON_NOT_QUALIFIED",
+            first_blocked_time_ns=blocked["period_end_ns"] if blocked is not None else None))
+    if len(reports) > 1:
+        status, reason = "INDEPENDENT_SEGMENTS_ONLY", "CONTIGUOUS_SINGLE_SEGMENT_REQUIRED_FOR_ELAPSED_DRAWDOWN"
+    elif reports and reports[0]["status"] == "VALID":
+        status = "VALID" if complete else "OBSERVED_PREFIX_ONLY"
+        reason = None if complete else "COMPLETE_INVESTMENT_HORIZON_NOT_QUALIFIED"
+    else:
+        status, reason = "UNAVAILABLE", reports[0]["reason"] if reports else "OBSERVED_POSITIVE_UNIT_PATH_REQUIRED"
+    return dict(schema="quantbt.apf_unit_drawdown_reporting.v1", status=status, reason=reason,
+        basis="FLOW_ADJUSTED_UNIT_NAV_INCLUDING_OPEN_MTM", duration_unit="nanoseconds",
+        duration_basis="ELAPSED_PEAK_TO_RECOVERY_OR_LAST_OBSERVED_MARK",
+        missing_clock_policy="OBSERVED_ONLY_NO_RETROFILL", segment_policy="INDEPENDENT_NO_STITCHING",
+        segments=reports), complete_reduced
+
+
+def _summary(rows, plan, reasons, unit_path, physical_path, coverage_reasons, drawdown_reporting, reduced, worst_periods):
     unavailable = _metric(None, "COMPLETE_CONTIGUOUS_UNIT_PATH_REQUIRED")
     metrics = dict(total_return=unavailable, cagr=unavailable, investment_max_drawdown=unavailable)
-    if rows and not reasons and len(rows) >= 2 and len({r["segment_id"] for r in rows}) == 1:
-        nav = [r["unit_nav"] for r in unit_path]
-        if all(v is not None for v in nav) and nav[0] > 0:
-            reduced = reduce_unit_path([r["time_ns"] for r in unit_path], nav,
-                FlowAwareReportingContractV1(plan.reporting_currency, plan.risk_numeraire, plan.year_days))
-            for target, source in (("total_return", "account.total_return"), ("cagr", "account.cagr_elapsed"),
-                                   ("investment_max_drawdown", "drawdown.max_depth")):
-                m = reduced[source]
-                metrics[target] = _metric(m["value"], m["reason"])
+    if reduced is not None:
+        for target, source in (("total_return", "account.total_return"), ("cagr", "account.cagr_elapsed"),
+                               ("investment_max_drawdown", "drawdown.max_depth")):
+            m = reduced[source]
+            metrics[target] = _metric(m["value"], m["reason"])
+    for name in UNIT_DRAWDOWN_DETAIL_METRICS:
+        unit = "nanoseconds" if name.endswith("_ns") else "count"
+        metric = _metric(None, drawdown_reporting["reason"], unit)
+        if drawdown_reporting["status"] in {"VALID", "OBSERVED_PREFIX_ONLY"}:
+            source = drawdown_reporting["segments"][0]["metrics"][name]
+            metric = dict(value=source["value"], status=source["status"].upper(), reason=source["reason"], unit=source["unit"])
+            if metric["value"] is not None and drawdown_reporting["status"] == "OBSERVED_PREFIX_ONLY":
+                metric.update(status="OBSERVED_PREFIX_ONLY", reason=drawdown_reporting["reason"])
+        metrics[name] = metric
+    metrics["worst_period_return"] = _metric(worst_periods["rows"][0]["simple_net_return"] if worst_periods["rows"] else None,
+                                            worst_periods["reason"])
+    if worst_periods["status"] == "OBSERVED_INTERVALS_ONLY":
+        metrics["worst_period_return"]["status"] = "OBSERVED_INTERVALS_ONLY"
     if unit_path and metrics["investment_max_drawdown"]["value"] is None:
         segments = {}
         for row in unit_path:
@@ -230,11 +305,15 @@ def normalize(bundle: EvidenceBundle, plan: APFPlan):
         coverage_reasons.append("DECLARED_HORIZON_NOT_FULLY_OBSERVED")
     reasons = sorted(set(global_reasons + coverage_reasons + [r for row in rows for r in row["reasons"]]))
     valid = sum(row["simple_net_return"] is not None for row in rows)
+    worst_periods = _worst_periods(rows, reasons)
+    drawdown_reporting, reduced = _drawdown_reporting(rows, plan, reasons, unit_path)
     return Record.of(dict(schema="quantbt.canonical_return_panel.v1", manifest_id=bundle.manifest.identity,
         evidence_id=bundle.identity, plan_id=plan.identity, rows=rows, invalidity=invalidity,
         status="SUPPORTED_RETURN" if not reasons and valid else "PARTIAL" if valid else "BLOCKED",
         reasons=reasons, qualified_intervals=valid, observed_intervals=max(0, len(rows)-1),
-        metrics=_summary(rows, plan, reasons, unit_path, physical_path, coverage_reasons),
+        metrics=_summary(rows, plan, reasons, unit_path, physical_path, coverage_reasons,
+                         drawdown_reporting, reduced, worst_periods),
+        worst_periods=worst_periods, drawdown_reporting=drawdown_reporting,
         unit_path=unit_path,
         physical_path=[dict(time_ns=t, physical_equity=value) for t,value in physical_path],
         fields_available={"returns": bool(valid), "physical_equity": any(r["physical_equity"] is not None for r in rows),

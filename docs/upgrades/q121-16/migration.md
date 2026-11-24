@@ -16,6 +16,15 @@ silently upgrades every existing account/endpoint into a native-currency run.
 
 ## Supported Contract Selection
 
+The candidate adds read-only APF `sample_coverage()` / `research_warnings()`
+projections and `plot(view="coverage")`; existing plot routing stays unchanged.
+Normalized panels add bounded `worst_periods` and `drawdown_reporting` fields,
+so their serialized identities/cache payloads legitimately change. Original
+returns, flow unitization, risk estimators and financial accounting do not.
+Do not compare a new whole-panel identity with an old one as proof of changed
+PnL. Missing/ambiguous duration clocks remain unavailable; independent segments
+are not stitched. See [exact output/units](../../diagnostics/APF_REPORTING_VIEWS.md).
+
 | Surface | Authority and evidence boundary |
 |---|---|
 | Existing bar targets, pct-equity and portfolio | Preserve their own sizing, clock, gross-cross/netting and backend policies; not silently migrated to native-currency economics |

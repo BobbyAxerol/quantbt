@@ -75,6 +75,16 @@ class APFResult:
             next_offset=offset+limit if offset+limit < len(rows) else None,
             result_id=self.identity))
 
+    def sample_coverage(self):
+        """Detached pairwise, joint-eligible and retained joint-train samples."""
+        from .coverage_views import sample_coverage
+        return sample_coverage(self)
+
+    def research_warnings(self):
+        """Detached descriptive notices from retained research diagnostics."""
+        from .research_views import shared_loss_warnings
+        return Record.of(shared_loss_warnings(self.record.data))
+
     def markdown(self):
         data = self.record.data
         lines = ["# APF Evidence Qualification", "", "Status: " + data["status"], "",
@@ -92,6 +102,9 @@ class APFResult:
                 show("investment_max_drawdown"), safe(", ".join(p["reasons"])) or "none for Level R")) + " |")
         lines += ["", "Physical funds, unit NAV, exposure and replay eligibility remain distinct.", ""]
         lines += ["- " + value for value in data["limitations"]]
+        if any("drawdown_reporting" in item["panel"] for item in data["series"]):
+            from .research_views import markdown_unit_reporting
+            lines += ["", markdown_unit_reporting(data["series"])]
         if "risk_comparison" in data["comparability"]:
             from .risk_views import markdown_risk
             lines += ["", markdown_risk(data["comparability"]["risk_comparison"])]
@@ -126,14 +139,20 @@ class APFResult:
             target = Path(export).resolve()
             if any(target.is_relative_to(Path(root).resolve()) for root in self.protected_roots):
                 raise ArchiveSecurityError("plot export must not write into a protected evidence source")
-        if view in {"canonical","domain"} or preset is not None:
+        if view == "coverage":
+            if size is not None or preset is not None:
+                raise EvidenceError("coverage retains all runs; size and canonical presets do not apply")
+            from .coverage_views import plot_coverage
+            figure = plot_coverage(self.sample_coverage(),theme=theme,figsize=figsize)
+        elif view in {"canonical","domain"} or preset is not None:
             if size is not None:
                 raise ValueError("canonical APF view retains the full surface; use contribution view for one size")
             from ...viz.domain_api import plot_domain_result
             return plot_domain_result(self,view="canonical",preset=preset or "apf",export=export,
                 theme=theme,figsize=figsize)
-        from .research_views import plot_analysis
-        figure = plot_analysis(self.record.data.get("analysis"),theme=theme,size=size,view=view)
+        else:
+            from .research_views import plot_analysis
+            figure = plot_analysis(self.record.data.get("analysis"),theme=theme,size=size,view=view)
         if export is not None:
             from ...viz.domain_renderer import export_figure
             export_figure(figure,export)

@@ -5,6 +5,67 @@ import io
 from .errors import EvidenceError
 
 
+def _shared_loss_rows(analysis):
+    rows = []
+    for pair in analysis.get("dependence", ()):
+        diagnostics = pair["diagnostics"]
+        loss = diagnostics.get("co_loss", {})
+        if loss.get("n", 0) > 0:
+            rows.append(dict(code="OBSERVED_SHARED_LOSS_NOT_EXCLUDED_BY_LINEAR_CORRELATION",
+                reference=pair["reference"], candidate=pair["candidate"],
+                shared_loss_periods=loss["n"], paired_periods=diagnostics["n"],
+                pearson_simple=diagnostics["unconditional"]["pearson_simple"],
+                joint_loss_frequency=loss["frequency"],
+                severity_left=loss["severity_left"], severity_right=loss["severity_right"],
+                finite_quantile_coexceedance=diagnostics["finite_quantile_coexceedance"]["probability"]))
+    return rows
+
+
+def shared_loss_warnings(data):
+    """Project retained diagnostics; no new threshold, estimator or verdict."""
+    analysis = data.get("analysis")
+    rows = _shared_loss_rows(analysis) if analysis is not None else []
+    return dict(schema="quantbt.apf_shared_loss_warnings.v1", snapshot_id=data["snapshot_id"],
+        asof_ns=data["plan"]["asof_ns"],
+        status="UNAVAILABLE_ANALYSIS_NOT_RETAINED" if analysis is None else
+            "OBSERVED_SHARED_LOSS" if rows else "NO_SHARED_LOSS_OBSERVED_NOT_INDEPENDENCE_PROOF",
+        warnings=rows, score_or_capital_mutation=False,
+        basis="RETAINED_PAIRED_PERIODS_NOT_INDEPENDENT_STRESS_EPISODES_OR_CALIBRATED_RISK_FORECAST")
+
+
+def markdown_unit_reporting(series):
+    lines = ["## Observed Investment Risk", "",
+        "Flow-adjusted unit NAV includes open MTM. Observed intervals are not necessarily calendar days; "
+        "elapsed durations are UTC nanoseconds, not underwater bar counts."]
+    for item in series:
+        panel = item["panel"]
+        detail = panel.get("drawdown_reporting")
+        if detail is None:
+            continue
+        name = escape(item["manifest"]["key"]["run_id"]).replace("|", "\\|").replace("\n", " ").replace("\r", " ")
+        lines += ["", f"### {name}", "", f"Elapsed-risk support: {detail['status']}; "
+            f"reason: {detail['reason'] or 'none'}. Segments are never stitched.", "",
+            "| Segment | Scope | Longest Underwater (ns) | Current Open (ns) | Episodes / Recovered |",
+            "| --- | --- | ---: | ---: | --- |"]
+        for segment in detail["segments"]:
+            def value(key):
+                metric = segment["metrics"].get("drawdown." + key, {})
+                return str(metric["value"]) if metric.get("value") is not None else "UNAVAILABLE"
+            identity = escape(str(segment["segment_id"])).replace("|", "\\|").replace("\n", " ").replace("\r", " ")
+            lines.append(f"| {identity} | {segment['scope_status']} | {value('longest_duration_ns')} | "
+                f"{value('current_open_duration_ns')} | {value('episode_count')} / {value('recovered_episode_count')} |")
+        worst = panel["worst_periods"]
+        lines += ["", f"Worst observed intervals: {worst['status']}; {worst['returned_count']} displayed / "
+            f"{worst['population_count']} qualified; {worst['unqualified_period_count']} unqualified, "
+            f"{worst['omitted_count']} omitted ({worst['cutoff_tie_omitted_count']} tied at cutoff).", "",
+            "| Panel Row | Start (UTC ns) | End (UTC ns) | Net Simple Return |",
+            "| ---: | ---: | ---: | ---: |"]
+        for row in worst["rows"]:
+            lines.append(f"| {row['row_index']} | {row['period_start_ns']} | {row['period_end_ns']} | "
+                f"{row['simple_net_return']:.8g} |")
+    return "\n".join(lines)
+
+
 def surface_rows(analysis):
     if analysis is None:
         raise EvidenceError("APF research recipe/result required")
@@ -56,6 +117,16 @@ def markdown_analysis(analysis):
         label = escape(p["reference"]["run_id"]).replace("|","\\|").replace("\n"," ")
         lines.append("| "+" | ".join((label,scalar(u["pearson_simple"]),scalar(u["pearson_log"]),scalar(u["spearman"]),
             scalar(u["mutual_information"]),scalar(d["co_loss"]["frequency"]),scalar(d["finite_quantile_coexceedance"]["probability"])))+" |")
+    shared_losses = _shared_loss_rows(analysis)
+    if shared_losses:
+        lines += ["", "### Shared-Loss Warning", "",
+            "Low linear correlation does not rule out simultaneous losses. "
+            "These are observed paired periods, not independent stress episodes or a calibrated risk forecast."]
+        for pair in shared_losses:
+            name = escape(pair["reference"]["run_id"]).replace("|", "\\|").replace("\n", " ").replace("\r", " ")
+            lines.append(f"- {name}: {pair['shared_loss_periods']} shared-loss periods / {pair['paired_periods']} paired periods; "
+                f"joint-loss frequency {scalar(pair['joint_loss_frequency'])}; finite-quantile co-exceedance {scalar(pair['finite_quantile_coexceedance'])}. "
+                "Conditional severity and tail support remain as recorded; this notice does not change a score or verdict.")
     allocator = analysis["allocator"]
     if "fit" in allocator:
         fit = allocator["fit"]

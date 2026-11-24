@@ -1,0 +1,256 @@
+# Session Handoff: Q121 Local Acceptance
+
+24 November 2026 UTC. Owner requests a new session after the current bounded
+round. This is a continuation, not authority to start a new research phase,
+reset budgets or dispatch CI/release. Read the final terminal below before
+trusting an exit claim. A missing/failed terminal means custody is unfinished.
+
+## Ready Prompt For The New Session
+
+```text
+Tiếp tục QuantBT tại /root/bobby/pool_alpha/quantbt từ
+docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md.
+
+Đọc AGENTS.md, handoff này, COMPLETION_EXECUTION_CONTRACT.md, phần Q121-16.7/
+Q121-16.8 trong upgrade/implement.md và guide chi tiết được link trước khi làm.
+Kiểm tra git status/log, terminal custody, exact source/artifacts và register mới.
+Không restart từ đầu hoặc tin các header lịch sử hơn bằng chứng mới.
+
+Mục tiêu: khép đúng coverage/disposition còn thiếu, causality/actual-work/
+ownership-reset-soak theo scope đã duyệt; chốt applicability, docs, privacy,
+migration và handoff. 16.6 scoped complete, không mở lại. R05 giữ numerical
+INCONCLUSIVE theo ngoại lệ được duyệt, không đổi thành performance PASS.
+
+Trong phạm vi completion contract đã duyệt, tự làm khuyến nghị/recovery hẹp có
+đăng ký và giữ FAIL/chi phí; không hỏi lặp các quyền đã có. Không mở tournament
+ML/sampler, endpoint/account engine mới hoặc research ngoài scope. Bằng chứng
+thiếu vẫn OPEN, chỉ chủ sở hữu được chấp nhận giảm scope. Không rerun optimizer,
+account hay consumer đã hoàn tất chỉ để lấy receipt mới; reuse phải chứng minh
+đúng dependency/contract. Cần chạy mới thì admission hữu hạn trước khi chạy.
+
+Mỗi vòng cập nhật markdown plan/journal và evidence: phạm vi, cách làm, tests,
+resource/output budget, source seal, kết quả, giới hạn và cleanup. Dùng
+apply_patch cho sửa thủ công; giữ hunk riêng của tôi trong implement.md.
+Không xóa evidence/private alpha/source/artifacts, không để secret vào Git/package.
+Không CI/push/merge/tag/release/PyPI/default promotion trước báo cáo tổng thể
+và duyệt riêng. Báo tiến độ ngắn gọn, số liệu đúng support, không tự gọi full PASS.
+
+Đầu tiên đối chiếu terminal của apf-report-closure-01 và successor register,
+lập danh sách việc thực sự còn thiếu từ126OPEN, phân biệt thiếu proof với lỗi
+thật. Ưu tiên joins/cold checks còn tái dùng được; chỉ triển khai và chứng nhận
+phần cần thiết. Không tạo goal mới trừ khi tôi yêu cầu trực tiếp.
+```
+
+## Read Order And Authority
+
+1. [Workspace rules](../../../AGENTS.md) and
+   [completion execution contract](COMPLETION_EXECUTION_CONTRACT.md).
+2. [Q121-16.7 plan](../../../upgrade/implement.md#q121-16-7),
+   [P0–P3 execution subplan](../../../upgrade/implement.md#q121-16-7-execution-p0-p3),
+   [Q121-16.8 plan](../../../upgrade/implement.md#q121-16-8).
+3. [Detailed guide](../../../upgrade/QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md).
+   Expected guide SHA256:
+   `436752f1b60877f24bfe8453b9e99f9abdf34bade345839b4cb7ab3f633955bc`.
+   Follow the linked historical-data guide for data/observed-profile rights;
+   do not invent history or turn modeled execution into venue calibration.
+4. [Ownership architecture](../../architecture/execution-plan.md),
+   [strategy boundary](../../adr/ADR-RP-002-strategy-engine-boundary.md),
+   [causal optimizer schedules](../../adr/ADR-RP-005-wfo-optimizer-schedules.md),
+   [cleanup runbook](../../BUILD_TEST_CLEANUP.md).
+5. [Current status](CURRENT_ACCEPTANCE_STATUS.md),
+   [current structured status](CURRENT_ACCEPTANCE_STATUS.json),
+   [latest report](APF_REPORTING_QUALIFICATION_REPORT.md),
+   [latest evidence](apf_reporting_qualification_result.json),
+   [latest register](effective_requirement_register_apf_reporting.json),
+   [remaining per-record dispositions](apf_reporting_disposition.json).
+6. [Work/owner correction](FINAL_WORK_AND_OWNER_RECONCILIATION.md),
+   [previous final coverage](FINAL_COVERAGE_AND_CI_READINESS.md),
+   [migration](migration.md). Historical receipts retain their original scope.
+
+Do not read enormous one-line JSONs into chat. Use structured parsing to select
+the needed IDs/fields. Follow each evidence path/hash and JSON pointer; a broad
+green suite or an unchanged file hash alone is not an accepted-clause proof.
+
+## Checkout And Session Boundary
+
+- Repository: `/root/bobby/pool_alpha/quantbt`.
+- Existing authorized feature branch: `feat/v1.2.1-economics-apf`, not `main`.
+  Do not switch/reset the worktree. Work under the existing branch approval;
+  generic AGENTS preference for `dev` is not permission to move this checkout.
+- Previous completed commit before this round: `101101d`.
+  The local commit containing this handoff is the new checkpoint; obtain its
+  exact ID with `git log -1`, not a guessed/self-referential hash in this file.
+- Python: `.venv/bin/python -B`; one worker/numeric thread, no environment churn.
+- Preserve the unrelated owner hunk at `upgrade/implement.md` near35954:
+  `x - Documentation link/anchor gate PASS ...` instead of the prior bullet.
+  Never stage/revert it. Stage the phase hunk separately if sharing that file.
+- No agent/background execution should remain from this round at handoff.
+  Verify host owners before deleting scratch; sandbox PID view is insufficient.
+
+## Current Round And Exact Evidence
+
+Private retained lane:
+`.maturin/q121-16-8/attempt-002/apf-report-closure-01`.
+Its main inputs/results are `ADMISSION.md`, genuine `preimages*.json/tar.gz`,
+`collection.json`, three immutable source-result files, `consumer-*/result.json`,
+`cold-result.json`, `applicability.json`, `producer/core-artifacts.json`,
+`publication.json` and command receipts. Retain every failed predecessor.
+
+Required terminal:
+`.maturin/q121-16-8/attempt-002/apf-report-closure-01/closure/final-validation.json`.
+It must bind `closure/custody.json`, `closure/protected-delta.json`, current
+public result, source and artifact pins. Both complete protected-read receipts
+must PASS. Scratch and `/tmp/quantbt-q121-apf-report-closure-01` must be gone.
+Terminal custody hash cannot be embedded in its own earlier sealed report;
+read/verify it directly. Parent is `work-lineage-closure-01/closure`, whose
+protected delta SHA256 is
+`b30f170d6d88a6fc917871560c6d46407658e954d6d42cc1bceff284449f0e9d`.
+
+Latest scoped implementation:
+- Shared-loss notice in structured/Markdown reports, preserving estimator/status.
+- `APFResult.sample_coverage()` and `plot(view="coverage")`, distinct pairwise,
+  full-dossier, evaluation and joint-train identities. No score/refit/route change.
+- Canonical unit-NAV worst observed intervals and elapsed DD including open MTM;
+  unavailable/gap/recapitalization and same-clock limits explicit.
+- Usage docs/README/migration;149source nodes and23new installed nodes pertarget
+  PASS,195valid executions.211public report calls/60fit-replication dispatches/
+  57tiny solves, all qualification work including failed attempts, no tournament.
+- Independent178content objects/66projections/18nonblank source-linked figures.
+- Zero new financial accounts/optimizer/network/native build. One offline core
+  wheel/sdist producer plus its one wheel-only sdist rebuild.
+
+Three report records adopt selected profiles only: I72-06, I72-19, API-22.
+Register:310original records/734fields/96work packages/five original manifests;
+**181selected/3accepted limits/126OPEN**, not126bugs/newruns/completionpercentage.
+
+### Candidate Artifacts
+
+Core1.2.1wheel and sdist-derived wheel:
+`.maturin/q121-16-8/attempt-002/apf-report-closure-01/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl`
+and sibling `artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl`.
+Both SHA256:
+`578c5865857eafce134043a00567fabbf976565b1fc22393edcbc328cf1b0f90`.
+Sdist in `artifacts-core/quantbt_engine-1.2.1.tar.gz`:
+`a1a7350768b81fdc5a0a05ddbb94fe31d76e07e8429b9f90472d3af5dce35405`.
+
+Unchanged native0.4.4:
+`.maturin/q121-16-8/attempt-002/atomic-parent-native-01/wheels/quantbt_native-0.4.4-cp312-cp312-manylinux_2_34_x86_64.whl`.
+Wheel SHA256:
+`d8f8c07a5393602cd45a7e644aedc67264738b176b8a3b129ae9ce0c6416d50c`;
+ELF SHA256:
+`db891b4c6fd4c0621ad1c2ce605a52ed7e580818c2af23dd0908bd2b1fa6365e`.
+463Rustpins have only the already-qualified cfg(test) drift described in
+`correctness-repair-01/native-current-applicability.json`; no release-Rust delta.
+
+Old core `3ab9eaac` is retained, NOT current for changed reporting. Four core
+reporting files changed, one helper added,646members unchanged,651current source
+members. JSON/Markdown and normalized result identity legitimately change.
+No claim of byte-identical historical full-report output. Raw native/account/
+orders/objective/Ridge/sampler source is unchanged. Reuse financial evidence only
+on verified unchanged dependencies, not blanket requalification of all consumers.
+
+## Important Corrections Not To Regress
+
+- R04's14pre-task rejected dispatches per arm are not missing accounts. Four
+  installed reductions already qualified them on23November; the last work/owner
+  round independently read the full17.6/21.3MBledgers against current selected
+  reducer dependencies. Off/on accountstarts1,988/2,450; logicaltasks3,947/4,409;
+  native metriccalendarsteps34,380,072/34,717,032; fills1,008,263/1,018,150.
+  Callback count is N/A/null, not0. Original raw null/historicalUNKNOWN remain.
+  This different-work pair is not a p50/p95 performance sample.
+- R07has78actual direct-audit accounts:72sustained,3references,3recoveries and
+  three declared post-native faults. Not a universal144cycle mandate or durable
+  financial restore. Prior five APF/StudySink source-lifetime tests were current
+  at101101d, not automatic certification of all newly changed report paths.
+- Seven completed causal accounts/50fills/15tiny caller mean/std updates already
+  qualify selected CAU-11/14. Do not rerun them to create newer receipts.
+- R05numericalINCONCLUSIVE stays under the accepted conditional local exception.
+  Historical cold regression and incomplete same-work authority are not erased;
+  no new final-native latency sample or overall performance PASS is claimed.
+- 16.6five actual730-day TA/carry shared-account replays are scoped complete.
+  Do not sum standalone equity curves or reopen/replay those accounts.
+
+## What Still Requires Work
+
+Use each126OPEN record's fields/current action as authority. Suggested order:
+
+1. Reconcile final per-clause dependency applicability on the new core/native
+   pair. Reporting changed, so old APF default/full-output/ownership statements
+   require scoped rejoin or targeted test, not an assumed new PASS. For the
+   prior five lifetime tests, inspect
+   `tests/q12116/test_apf_owner_lifetime_final.py` and the prior owner roster;
+   rerun only if dependency proof cannot certify current behavior. No78account
+   soak rerun merely because report fields were added.
+2. Finish remaining information/causality compositions, notably CAU-08's
+   complete fitted-artifact roles/cutoffs (scaler/threshold/beta/volsurface/
+   impact as actually applicable), without fitting on forbidden future data.
+3. Resolve actual economic/package branch gaps: named E121fee/debt/FX/receipt/
+   cancellation compositions, HDA-09late-hedge full dependency/packet,
+   ATM-02/04current atomic packets and ATM-11profile/access refusal. Inspect
+   saved full packets first; unsupported constructor tests alone are insufficient.
+4. APF/API combinations still include live multi-chunk prefix (API-06), exact
+   clone-group/score authority (API-26), durable economic commit/retry distinction
+   (API-37), and I72-12development-winner confirmation plus actual margin/netting
+   counterfactuals where required. Existing supported in-process continuation
+   does not imply durable account/WFO restore.
+5. Complete ACC-11accepted-clause dependency joins, ACC-12full310/734/96/five
+   terminal reconciliation, affected installed consumers, docs/privacy/migration
+   and comprehensive final report. Only then request separate CI approval.
+
+Some OPEN records are saved-witness/source joins, some require actual missing
+proof or repair; they are not all bugs or new runs. No blanket scope waiver.
+Keep accepted bounded/modeled fidelity and missing observed queue/ack/cost/
+venue-native RFQ claims BLOCKED; do not start data collection to forcePASS.
+Do not revive completed ML/Ridge/sampler research as a performance workaround.
+
+## Execution And Cleanup Rules
+
+Before each lane: scope/contract, exact requests/artifacts/source pins, expected
+work/output, calendar/roles, measured runtime/whole-output forecast, disposable
+inventory and retained budget in Markdown. One numeric worker/thread; source
+RSS512MiB, installed/build2GiB, RAMavailable512MiB. Keep5GiBdisk reserve plus
+whole admitted peak. Source command<=600s, build<=900s/command/1800sproducer;
+finite lane budgets are separate and must not silently reset after interruption.
+
+The current round used source600s/runtime600s/build1800s; source includes90s
+preparation reserve. Host custody is admitted separately at360s within the
+source total. Hardstop25November02:00UTC applies only to this completed round,
+not an automatic execution window in a future session. Keep all old debits.
+Register new bounded work before execution, not guessed universal short limits
+for long accounts. Native packets keep256arrays/256KiBheader/4MiB; publicJSON
+2MiB unless an exact separately documented exception applies. Current existing
+regression-only4MiB exception is not a new public default.
+
+On failure save complete outputs before assertions, preserve FAIL and partial
+owner/debits, diagnose from saved data, register narrow successor and only rerun
+invalidated/incomplete work. No zero score/NAV substitution, field truncation,
+weakened margin/tolerance or hidden source/artifact replacement. Retain exact
+wheel/sdist/ELF and offline dependencies, not extracted temporary consumers.
+
+Cleanup only exact ignored inactive inventory after host-PID checks, two complete
+protected reads and hash reconciliation. No blanket `.maturin`, cache, data or
+environment deletion; private alphas remain local-only. Use hardlink/dedup only
+with a reviewed authorized plan and preserved path/content identity. Record
+actual free-byte/inode change, not directory-size claims.
+
+Use `apply_patch` for manual edits; structured report generation may use the
+repo's reducers. Commit coherent verified work locally, excluding owner hunk.
+Do not amend old FAILs toPASS. New phase or material scope/method/account change
+needs explicit owner approval. Send short Vietnamese progress updates and a
+truthful report with tests, raw support, limitations, remaining work and cleanup.
+
+## First Read-Only Commands
+
+```bash
+cd /root/bobby/pool_alpha/quantbt
+git status --short
+git log -3 --oneline
+sed -n '1,220p' docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md
+cat .maturin/q121-16-8/attempt-002/apf-report-closure-01/closure/final-validation.json
+```
+
+Then parse the latest result/register/disposition with a structured reader for
+specific IDs; verify their referenced hashes and current source before adopting
+them. There is no queued finance/build/test job to resume and no permission to
+publish merely because local artifacts exist. Finish the remaining authorized
+local acceptance, then present the overall report before asking for CI.

@@ -9,6 +9,14 @@ import json
 import math
 
 
+UNIT_DRAWDOWN_DETAIL_METRICS = (
+    "drawdown.mean_recovered_duration_ns", "drawdown.longest_recovered_duration_ns",
+    "drawdown.current_open_duration_ns", "drawdown.longest_duration_ns",
+    "drawdown.deepest_duration_ns", "drawdown.mean_all_episode_duration_ns",
+    "drawdown.episode_count", "drawdown.recovered_episode_count",
+)
+
+
 @dataclass(frozen=True)
 class FlowAwareReportingContractV1:
     reporting_currency: str
@@ -113,8 +121,13 @@ denominator. Further intervals require an explicit recapitalization segment.
                         None if unit_nav > 0 else "NONPOSITIVE_GROSS_RETURN", tuple(observed))
 
 
-def reduce_unit_path(times_ns, unit_nav, contract):
-    """Reuse MET account/DD reducers on a flow-free unit path, never physical NAV."""
+def reduce_unit_path(times_ns, unit_nav, contract, *, include_drawdown_details=False):
+    """Reuse MET account/DD reducers on a flow-free unit path, never physical NAV.
+
+    Optional elapsed details use recorded clocks and the canonical episode rows.
+    Identical same-clock NAVs coalesce with disclosure; differing NAVs retain
+    all-mark depth but cannot certify elapsed episodes through strict-clock MET.
+    """
     import numpy as np
     from quantbt.metrics.report_contracts import ReportingContractV1, ReportingCoverageV1
     from .account import reduce_account
@@ -122,11 +135,16 @@ def reduce_unit_path(times_ns, unit_nav, contract):
 
     if not isinstance(contract, FlowAwareReportingContractV1):
         raise TypeError("versioned flow-aware reporting contract required")
+    if type(include_drawdown_details) is not bool:
+        raise TypeError("explicit boolean drawdown-detail option required")
     times = np.asarray(times_ns, dtype=np.int64)
     nav = np.asarray(unit_nav, dtype=np.float64)
     opening_nav, opening_time = float(nav[0]), int(times[0])
     from .drawdown import scan_ordered_mark_depth
     depth = scan_ordered_mark_depth(times, nav)
+    ordered_mark_count = len(times)
+    conflicting_clock = include_drawdown_details and bool(np.any(
+        (times[1:] == times[:-1]) & (nav[1:] != nav[:-1])))
     # V1 account observations require strict timestamps. Unit-boundary events
     # can share a timestamp: retain the last mark for elapsed growth, while the
     # shared DD kernel above sees every ordered observed extremum.
@@ -139,9 +157,26 @@ def reduce_unit_path(times_ns, unit_nav, contract):
     coverage = ReportingCoverageV1(result_identity=contract.identity, producer="canonical_exact_unitization",
         profile="apf_unit_nav", ledger="unsupported", retained_rows=0, dropped_rows=0,
         reason="APF returns are not a closed-trade/action ledger")
-    report = reduce_account(AccountObservations(times_ns=times, equity=nav, coverage=coverage), baseline)
+    report = reduce_account(AccountObservations(times_ns=times, equity=nav, coverage=coverage), baseline,
+        retain_episodes=include_drawdown_details and not conflicting_clock)
     wanted = {"account.total_return", "account.cagr_elapsed", "drawdown.max_depth"}
     result = {m.metric_id.removeprefix("reporting."): m.to_metadata() for m in report.metrics
               if m.metric_id.removeprefix("reporting.") in wanted}
     result["drawdown.max_depth"]["value"] = depth
+    if include_drawdown_details:
+        reason = "DISTINCT_NAV_AT_SAME_TIMESTAMP_ELAPSED_DRAWDOWN_UNAVAILABLE" if conflicting_clock else None
+        metrics = {name: report.metric(name).to_metadata() for name in UNIT_DRAWDOWN_DETAIL_METRICS}
+        if conflicting_clock:
+            for metric in metrics.values():
+                metric.update(value=None, status="unavailable", reason=reason, sample_count=0)
+        result["drawdown_details"] = dict(
+            status="UNAVAILABLE" if conflicting_clock else "VALID", reason=reason,
+            duration_unit="nanoseconds", duration_basis="ELAPSED_PEAK_TO_RECOVERY_OR_LAST_OBSERVED_MARK",
+            equity_clock="recorded_event", missing_clock_policy="OBSERVED_ONLY_NO_RETROFILL",
+            same_timestamp_policy="DISTINCT_NAV_DURATION_UNAVAILABLE" if conflicting_clock else
+                "IDENTICAL_NAV_MARKS_COALESCED" if ordered_mark_count != len(times) else "STRICTLY_INCREASING",
+            ordered_mark_count=ordered_mark_count, duration_mark_count=None if conflicting_clock else len(times),
+            coalesced_identical_marks=0 if conflicting_clock else ordered_mark_count-len(times),
+            observed_start_ns=opening_time, observed_end_ns=int(times[-1]),
+            metrics=metrics, episodes=None if conflicting_clock else report.episodes.to_rows())
     return result

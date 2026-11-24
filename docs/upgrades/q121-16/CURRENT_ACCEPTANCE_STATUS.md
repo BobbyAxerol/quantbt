@@ -8,6 +8,24 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**24 November: shared APF reporting qualified; session handoff requested.**
+[Report](APF_REPORTING_QUALIFICATION_REPORT.md),
+[current register](effective_requirement_register_apf_reporting.json),
+[residuals](apf_reporting_disposition.json),
+[new-session prompt](SESSION_HANDOFF_2026_11_24.md).
+I72-06/I72-19/API-22 selected profiles now have current public/installed warning,
+open-MTM elapsed/worst-interval and pairwise-versus-joint-train coverage proofs.
+149distinct source nodes/23installed pertarget PASS;195valid executions,
+211public report calls/60fit-replication dispatches/57tiny solves,0finance or
+optimizer. Whole178content objects/66projections/18nonblank figures checked.
+One offline core578c5865producer; d8native unchanged.651current package sources,
+four reporting members changed/one added/646unchanged. Old3ab9full-report identity
+is historical, not silently reissued; raw accounting/orders/native are unchanged.
+181selected/3limits/126OPEN,310/734/96/five original manifests preserved.
+R05INCONCLUSIVE,16.6notreopened,16.7/16.8OPEN,noCI/release. Terminal host two-read
+cleanup required before this round closes; the new session continues actual
+remaining proof/applicability work, not completed-account/optimizer replay.
+
 **24 November: actual-work correction and bounded owner closure.**
 [Reconciliation](FINAL_WORK_AND_OWNER_RECONCILIATION.md) and
 [structured disposition](final_work_owner_result.json) supersede the stale

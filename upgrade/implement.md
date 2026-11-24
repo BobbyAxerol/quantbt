@@ -57354,6 +57354,32 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**APF reporting closure /2026-11-24UTC; current round, no new phase:**
+[Report](../docs/upgrades/q121-16/APF_REPORTING_QUALIFICATION_REPORT.md),
+[register](../docs/upgrades/q121-16/effective_requirement_register_apf_reporting.json),
+[session handoff](../docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md).
+Existing I72-06/I72-19/API-22 selected profiles now connect the public shared-loss
+warning, canonical open-MTM elapsed/worst intervals and actual fitted-dossier
+pairwise coverage heatmap to separate joint-train covariance support.149distinct
+source/23installed pertarget PASS;195valid executions,178whole content objects/
+66projections/18nonblank figures checked.211public reporting calls/60bounded
+fit-replication dispatches/57tiny solves include failed-attempt work, not a model
+tournament.0accounts/optimizer/network/nativebuild; one offline core producer.
+New578c5865core wheel/sdist-derived and d8native;651package sources,646unchanged/
+four report members changed/one added. JSON/Markdown/result identities genuinely
+change, so old full-output/default owner claims are not silently reissued.
+Keep the original overflow, missing-Parquet and inspector-schema FAILs/debits;
+recovery reuses93+10PASS and executes only invalidated/unrun source nodes.
+Existing regression-only4MiBcapture exception is prospective; new/installed
+controls keep2MiB and all fields. Genuine preimages, resource/source/admission,
+exact artifacts, installed/cold/architecture and two-read host cleanup are
+registered under apf-report-closure-01; terminal receipt must PASS before exit.
+181selected/3accepted limits/126OPEN;310/734/96/five manifests preserved.
+16.6notreopened,16.7/16.8OPEN,R05numericalINCONCLUSIVE,noCI/push/release.
+Owner asks to stop after this round and hand off; remaining accepted-clause
+applicability/causality/economic/owner compositions stay explicit in the new
+prompt, with no optimizer/account replay merely to manufacture newer receipts.
+
 **Consolidated current disposition /2026-11-24UTC:**
 The [work/owner correction](../docs/upgrades/q121-16/FINAL_WORK_AND_OWNER_RECONCILIATION.md)
 supersedes the stale missing14generation-consumer gaps/arm summary: four full
