@@ -5,6 +5,25 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
+**Latest:120selected/3accepted limits/187OPEN.**
+[Paired controls and source adjudication](REMAINING_BRANCH_ADJUDICATION_REPORT.md),
+[register](effective_requirement_register_adjudicated.json),
+[manifest successor](adjudicated_manifest_joins.json).
+All194previously-open original fields considered;145non-Treader records retain
+exact evidence/currentness limits. Four genuinely missing public calls close
+T01/T02; T17/T22/ATM-10reuse eight exact native successes without replay.
+Installed synthetic APF research completes actual train128/eval256/contribution;
+its JSON capture overflow remainsFAIL and is recovered only through complete
+bounded archival readback. API-40/I72-22adopt that selected reconstruction/plot
+scope; flat private2MiB export remains unqualified. No source/accounting/Rust
+change, wheel build, optimizer or completed study rerun. Retain all limits and
+failures, especially T20public lowering stillOPEN. Next: exact current public/
+FFI branches and genuinely missing APF flow/inception/identity/score controls;
+no new model research.16.7/16.8/five-manifest/handoffOPEN,R05INCONCLUSIVE;
+16.6notreopened. Host terminal separately required; noCI/release/promotion.
+
+The113-profile paragraph below is the preserved preceding checkpoint.
+
 **Latest: T66 completion population is now an official opt-in report.**
 [Report](COMPLETION_POPULATION_REPORT.md),
 [register](effective_requirement_register_completion.json),

@@ -8,6 +8,24 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**24 November: paired identities/settlement and bounded APF dossier.**
+[Report](REMAINING_BRANCH_ADJUDICATION_REPORT.md) /
+[register](effective_requirement_register_adjudicated.json) /
+[result](remaining_branch_adjudication_result.json).
+120selected literal profiles/3accepted limits/187OPEN, all310IDs/734fields kept.
+Four new exact public calls qualify T01/T02; eight old Rust successes support
+T17/T22/ATM-10through authenticated selected-source checks, not reruns. Existing
+synthetic APF caller now has actual installed prefix128/eval256/fit/contribution
+evidence. Initial full-JSON overflow staysFAIL; cold bounded archival recovery
+keeps every field without another analysis/bootstrap. Three385-row panels,
+23plot sources/seven pages and public-summary export PASS; private flat export
+at2MiB remains rejected/not positively qualified. API-40/I72-22adopt only that
+bounded reconstruction scope. Core9a8fb8af/native d8 unchanged; no optimizer,
+build/download or completed account/study rerun. Host terminal separately
+required.16.6scopedcomplete;16.7/16.8/handoffOPEN,R05INCONCLUSIVE,noCI/release.
+
+The113-profile entry below is the preserved preceding checkpoint.
+
 **24 November: T66 original-entity completion repaired.**
 [Report](COMPLETION_POPULATION_REPORT.md) /
 [register](effective_requirement_register_completion.json) /
