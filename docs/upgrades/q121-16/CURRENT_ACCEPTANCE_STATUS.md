@@ -8,6 +8,25 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**24 November: numeric row ownership repair and instrument/domain controls.**
+[Report](OPEN_CONTRACT_FINISH_REPORT.md) /
+[register](effective_requirement_register_open_contract.json) /
+[result](open_contract_finish_result.json).
+144 selected literal profiles /3 accepted limits /163 OPEN; original310 IDs,
+734 fields and96WPs preserved. E121-01/02 and chronological CAU-10 are adopted
+after actual output/accounting and separate clause review. Four actual native
+accounts include one expected inverse rejection; metadata capture is recovered
+cold without rerunning its completed account. Numeric callback future-owner
+escape is fixed, with seven source and seven derived-wheel tests plus one
+actual public next-open control. New core6a4c1446/native d8 unchanged;638 other
+Python members identical. Fourteen unique PASS nodes/21 PASS executions and
+one explicit late-ready SKIP; all FAILs remain. CAU-02 full bar-open profile,
+CAU-09 typed ready/incumbent binding and CAU-13 producer provenance stay OPEN.
+Host two-read cleanup is separately required. 16.6 not reopened,16.7/16.8/
+handoff OPEN, R05 INCONCLUSIVE; no CI/release readiness claim.
+
+The141-profile entry below is the preserved preceding checkpoint.
+
 **24 November: complete public causal tapes and scoped identity controls.**
 [Report](CAUSAL_PUBLIC_TAPES_REPORT.md) /
 [register](effective_requirement_register_causal_tapes.json) /

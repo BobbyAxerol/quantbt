@@ -1,0 +1,65 @@
+{
+  "schema": "q12116.activation-eligibility-request.v1",
+  "scope": "SYNTHETIC_EXPECTATION_NOT_A_FITTED_MODEL_OR_ACCOUNT_RECEIPT",
+  "account_start": "2026-01-02T00:00:00+00:00",
+  "bar_close_times": [
+    "2026-01-02T00:00:00+00:00",
+    "2026-01-02T01:00:00+00:00",
+    "2026-01-02T02:00:00+00:00",
+    "2026-01-02T03:00:00+00:00",
+    "2026-01-02T04:00:00+00:00"
+  ],
+  "policies": {
+    "incumbent": {
+      "params": {"qty": 1.0},
+      "selection_cutoff": "2026-01-01T20:00:00+00:00",
+      "selected_at": "2026-01-01T21:00:00+00:00",
+      "fit_ready_at": "2026-01-01T22:00:00+00:00",
+      "decision_sealed_at": "2026-01-01T23:00:00+00:00",
+      "ready_at": "2026-01-01T23:00:00+00:00",
+      "activation_at": "2026-01-02T00:00:00+00:00",
+      "eligible_at_account_start_expected": true
+    },
+    "pending": {
+      "params": {"qty": 3.0},
+      "selection_cutoff": "2026-01-01T23:45:00+00:00",
+      "selected_at": "2026-01-02T00:15:00+00:00",
+      "fit_ready_at": "2026-01-02T01:15:00+00:00",
+      "decision_sealed_at": "2026-01-02T01:30:00+00:00",
+      "ready_at": "2026-01-02T01:30:00+00:00",
+      "activation_at": "2026-01-02T02:00:00+00:00",
+      "eligible_at_account_start_expected": false
+    }
+  },
+  "synthetic_context": {
+    "open": 100.0,
+    "high": 101.0,
+    "low": 99.0,
+    "close": 100.0,
+    "volume": 1000.0,
+    "source": "CONSTRUCTOR_VALID_CONTEXT_ONLY_NO_FINANCIAL_SESSION"
+  },
+  "declared_windows": [
+    {"label": "incumbent", "start": 0, "stop": 2},
+    {"label": "pending", "start": 2, "stop": 5}
+  ],
+  "expected_active_schedule": [
+    {"timestamp": "2026-01-02T00:00:00+00:00", "label": "incumbent", "active_params": {"qty": 1.0}, "local_bar": 0},
+    {"timestamp": "2026-01-02T01:00:00+00:00", "label": "incumbent", "active_params": {"qty": 1.0}, "local_bar": 1},
+    {"timestamp": "2026-01-02T02:00:00+00:00", "label": "pending", "active_params": {"qty": 3.0}, "local_bar": 0},
+    {"timestamp": "2026-01-02T03:00:00+00:00", "label": "pending", "active_params": {"qty": 3.0}, "local_bar": 1},
+    {"timestamp": "2026-01-02T04:00:00+00:00", "label": "pending", "active_params": {"qty": 3.0}, "local_bar": 2}
+  ],
+  "expected_commands": [
+    {"timestamp": "2026-01-02T00:00:00+00:00", "order_id": "incumbent", "qty": 1.0},
+    {"timestamp": "2026-01-02T02:00:00+00:00", "order_id": "pending", "qty": 3.0}
+  ],
+  "earliest_action": {
+    "contract": "event_lifecycle_v3_next_open",
+    "incumbent_command_at": "2026-01-02T00:00:00+00:00",
+    "incumbent_earliest_execution_at": "2026-01-02T01:00:00+00:00",
+    "pending_command_at": "2026-01-02T02:00:00+00:00",
+    "pending_earliest_execution_at": "2026-01-02T03:00:00+00:00",
+    "verification": "EXPECTED_ONLY_NOT_ASSERTED_BY_PURE_CALLBACK_SCHEDULER"
+  }
+}

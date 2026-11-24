@@ -5,7 +5,25 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
-**Latest:141selected/3accepted limits/166OPEN.**
+**Latest:144 selected/3 accepted limits/163 OPEN.**
+[Report](OPEN_CONTRACT_FINISH_REPORT.md),
+[register](effective_requirement_register_open_contract.json),
+[manifest successor](open_contract_manifest_joins.json).
+E121-01/02 actual metadata/domain controls and CAU-10 chronological interval
+adjudication are complete in their selected scopes. Four actual accounts,
+including one expected inverse-zero partial rejection; no completed-account
+rerun for capture recovery. Numeric callback ndarray.base future-row escape
+is repaired and qualified on exact core6a4c1446/native d8, with638 unchanged
+Python members.14unique PASS nodes/21executions/one explicit late-ready SKIP.
+CAU-02 full bar-open profile, CAU-09 typed ready/incumbent binding and CAU-13
+producer provenance remain technical work, not new ML research.163OPEN records
+need exact disposition, not163new runs. Final source/manifest/docs/privacy/
+migration/handoff remain; host terminal separately required, R05INCONCLUSIVE,
+16.6notreopened,16.7/16.8OPEN,noCIrelease.
+
+The141-profile paragraph below is the preserved preceding checkpoint.
+
+**Previous:141selected/3accepted limits/166OPEN.**
 [Report](CAUSAL_PUBLIC_TAPES_REPORT.md),
 [register](effective_requirement_register_causal_tapes.json),
 [manifest successor](causal_tapes_manifest_joins.json).

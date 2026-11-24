@@ -13,7 +13,7 @@ P0--P3 remain open. No whole-guide/release-ready claim, CI/push or publication.
 |16.5 /N01--N09 |Bounded scope complete:15actual Packet Aaccounts, complete source/error bounds,343distinct source/regression IDs, prefix/retention/default/copy and final custodyPASS |Strict fidelity claims BLOCKED under accepted scope; not whole-guide or artifact releasePASS |
 |16.6 /N03+Packet B |SCOPED_COMPLETE:11controls/fourpilots/five730Dshared accounts, finite paid USD conversion, economics,52visualrequests/12presets and U08consumer chain |Final affected installed-source proof belongs to16.8; accepted modeled timing/FX/fidelity limits remain explicit |
 |16.7 /N04+P0--P3 |Matched latency subgate, resource/composition and dependency-boundary proofs,28adopted Carry origins, chronology/multi-TP/venue subsets and net-outcome controls; R05conditional local exception accepted, numerical statusINCONCLUSIVE |Consolidated whole-work/scoring/metric/source applicability and supported P0--P3 closure; no numerical performancePASS or blanket rerun |
-|16.8 /N05+successors |Current core6e39defe/native d8; complete causal callback/RNG/command tapes, T66completion, paired identity/settlement, fitted APF/bounded dossier, listing/R2/cache and carry/product/hedge/transport scopes;141selected literal scopes/3accepted limits, all310IDs/734fields and96WPs preserved |166original literal/applicability dispositions; private flat2MiB APF export not positively qualified; final five-manifest/docs/privacy/migration/handoff. Remote/public gates require separate approval |
+|16.8 /N05+successors |Current core6a4c1446/native d8; numeric visible-row owner repair, actual metadata/domain controls, chronological label adjudication, causal tapes and earlier APF/carry/transport scopes;144selected literal scopes/3accepted limits, all310IDs/734fields and96WPs preserved |163original literal/applicability dispositions; CAU-02 full bar-open profile, CAU-09 typed activation and CAU-13 provenance; private flat2MiB APF export not positively qualified; final five-manifest/docs/privacy/migration/handoff. Remote/public gates require separate approval |
 
 **Owner scope reminder /24 November2026UTC:** follow only approved16.7/P0--P3,
 then16.8. The continuing completion contract allows prospectively registered
@@ -57353,6 +57353,27 @@ commit; revert only that new optimization through approved flags/artifact select
 
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
+
+**Numeric visible-row repair and selected original contracts /2026-11-24UTC:**
+[Admission](../docs/upgrades/q121-16/OPEN_CONTRACT_FINISH_ADMISSION.md),
+[artifact successor](../docs/upgrades/q121-16/NUMERIC_VISIBLE_ROW_ARTIFACT_ADMISSION.md),
+[report](../docs/upgrades/q121-16/OPEN_CONTRACT_FINISH_REPORT.md),
+[register](../docs/upgrades/q121-16/effective_requirement_register_open_contract.json).
+144 selected/3accepted limits/163OPEN;310IDs/734fields/96WPs unchanged.
+Reproduced/fixed public numeric ndarray.base escape to unseen rows; lazy
+immutable row-only ownership and lease checks, seven source plus seven
+derived-wheel tests. One actual numeric Rust owner fills first close command
+at next open110, final10020from10000; no new bar-open API. E121-01 metadata
+tick/minimum/alias keeps one physical holding; E121-02 signed/zero/negative
+funding/missing domains and inverse-zero partial reject pass full accounting.
+CAU-10 exact chronological maturity adjudicated from saved outputs, no fit.
+Four actual accounts, zero reruns/search/fit/native build; metadata completed
+account is cold-recovered after encoder failure, all FAIL/debits retained.
+One core producer/new6a4c1446 wheel/sdist/identical derived-wheel, native d8
+unchanged;638other Python members identical.14unique PASS/21PASS executions,
+one explicit late-ready SKIP. CAU-02full open profile,09typed activation,
+13producer provenance remainOPEN. Host/two-read cleanup separately required;
+16.6notreopened,16.7/16.8/five-manifest/handoffOPEN,R05INCONCLUSIVE,noCIrelease.
 
 **Public causal tapes and scoped label/cache controls /2026-11-24UTC:**
 [Admission](../docs/upgrades/q121-16/CAUSAL_PUBLIC_TAPES_ADMISSION.md),
