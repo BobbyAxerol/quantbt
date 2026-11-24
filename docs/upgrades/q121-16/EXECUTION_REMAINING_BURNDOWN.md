@@ -5,7 +5,24 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
-**Latest:161selected/3accepted limits/146OPEN.**
+**Latest:164 selected /3 accepted limits /143 OPEN.**
+[Report](INFORMATION_RIGHTS_AND_REPLAY_REPORT.md),
+[register](effective_requirement_register_information_rights.json),
+[manifest successor](information_rights_manifest_joins.json).
+CAU-03/15/16 selected profiles now connect actual closed-HTF callers/current
+source, current public catalog/registry/train/fit under adversarial future data,
+and complete three-question replay exports with independent claim guards.
+Four real qualification fits/four covariances/six OLS solves/12 normalizations,
+three new distinct pytest nodes,24 historical named outcomes authenticated.
+No account/old-fit/optimizer/build replay; core5fd2/native d8 unchanged.
+CAU-06/07 remain real implementation gaps: actor-specific funding/FX/revision
+selection is not supplied by the existing cash ledger or V1 data intervals.
+The shared information-view design is unimplemented, not another PASS.
+Remaining143 original dispositions and final docs/privacy/migration/handoff
+stay open; these are not143 bugs or automatically143 new runs. R05 stays
+INCONCLUSIVE,16.6 not reopened,no CI/release. Host terminal custody separate.
+
+**Previous:161selected/3accepted limits/146OPEN.**
 [Report](LITERAL_EXECUTION_AND_APF_ACCOUNT_REPORT.md),
 [register](effective_requirement_register_literal_execution_apf.json),
 [manifest successor](literal_execution_apf_manifest_joins.json).

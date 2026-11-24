@@ -8,6 +8,26 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**24 November: joint APF discovery/fit, closed HTF and replay claim separation.**
+[Report](INFORMATION_RIGHTS_AND_REPLAY_REPORT.md) /
+[register](effective_requirement_register_information_rights.json) /
+[result](information_rights_result.json).
+164 selected /3 accepted limits /143 OPEN; original310/734/96 and five manifests
+preserved. Two current public APF analyses connect the same available catalog,
+caller registry, train rows and covariance/weights under future-pool mutation;
+four actual fits/covariance calls, six OLS solves and12 normalizations counted.
+Evaluation changes, frozen training does not; synthetic research weights are
+not deployable allocation or an economic-improvement claim. Closed-HTF joins
+14 named retained outcomes/current sources; three complete modeled replay
+reports keep all five claim flags and reject14 forged claims. Ten historical
+actual replay/capture outcomes remain separate, with no account/old-fit rerun.
+Three new distinct pytest nodes PASS, core5fd2/native d8 unchanged. CAU-06/07
+still lack a qualified public actor/revision information getter; the retained
+design is not implementation. R05 INCONCLUSIVE,16.6 not reopened,no CI/release;
+host two-read custody is separately required by the terminal index.
+
+The161-profile literal-execution entry below is the preceding checkpoint.
+
 **24 November: full FOK/Chase outputs and APF account/debt assembly.**
 [Report](LITERAL_EXECUTION_AND_APF_ACCOUNT_REPORT.md) /
 [register](effective_requirement_register_literal_execution_apf.json) /

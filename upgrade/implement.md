@@ -13,7 +13,7 @@ P0--P3 remain open. No whole-guide/release-ready claim, CI/push or publication.
 |16.5 /N01--N09 |Bounded scope complete:15actual Packet Aaccounts, complete source/error bounds,343distinct source/regression IDs, prefix/retention/default/copy and final custodyPASS |Strict fidelity claims BLOCKED under accepted scope; not whole-guide or artifact releasePASS |
 |16.6 /N03+Packet B |SCOPED_COMPLETE:11controls/fourpilots/five730Dshared accounts, finite paid USD conversion, economics,52visualrequests/12presets and U08consumer chain |Final affected installed-source proof belongs to16.8; accepted modeled timing/FX/fidelity limits remain explicit |
 |16.7 /N04+P0--P3 |Matched latency subgate, resource/composition and dependency-boundary proofs,28adopted Carry origins, chronology/multi-TP/venue subsets and net-outcome controls; R05conditional local exception accepted, numerical statusINCONCLUSIVE |Consolidated whole-work/scoring/metric/source applicability and supported P0--P3 closure; no numerical performancePASS or blanket rerun |
-|16.8 /N05+successors |Current core5fd2a1ea/native d8 unchanged; three actual FOK/Chase packets and APF account-only/debt/score-capital joins plus retained opening refusal;161selected literal scopes/3accepted limits, all310IDs/734fields and96WPs preserved |146original literal/applicability dispositions; full-output/source joins, not146bugs or new runs; no arbitrary Python/closure/all-profile claim; private flat2MiB APF export not positively qualified; final five-manifest/docs/privacy/migration/handoff. Remote/public gates require separate approval |
+|16.8 /N05+successors |Current core5fd2a1ea/native d8 unchanged; joint catalog/registry/train/fit future-pool control, authenticated closed HTF and three-question replay exports;164 selected literal scopes/3accepted limits, all310IDs/734fields and96WPs preserved |143 original literal/applicability dispositions; actual actor/revision information getter still missing, not replaced by cash accounting; full-output/source joins, not143bugs or new runs; private flat2MiB APF export not positively qualified; final five-manifest/docs/privacy/migration/handoff. Remote/public gates require separate approval |
 
 **Owner scope reminder /24 November2026UTC:** follow only approved16.7/P0--P3,
 then16.8. The continuing completion contract allows prospectively registered
@@ -57353,6 +57353,31 @@ commit; revert only that new optimization through approved flags/artifact select
 
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
+
+**Information rights and replay composition /2026-11-24UTC:**
+[Report](../docs/upgrades/q121-16/INFORMATION_RIGHTS_AND_REPLAY_REPORT.md),
+[register](../docs/upgrades/q121-16/effective_requirement_register_information_rights.json),
+[result](../docs/upgrades/q121-16/information_rights_result.json).
+CAU-03/15/16 selected profiles qualify actual caller-owned closed HTF, current
+public APF catalog/registry/train/fit and complete modeled replay questions.
+Two actual APF analyses preserve frozen roster/training/covariance/weights
+under adversarial future suffix/late-best data while evaluation changes.
+Four fits/four covariances/two replication procedures/six OLS solves and12
+normalizations counted; research-only weights, no economic superiority claim.
+HTF UTC/DST/right-closed/readiness/stale/gap/future snapshots and current reached
+sources use14 authenticated historical outcomes, not fresh accounts or a
+physical-tick clock claim. Three replay exports retain five booleans;14 forged
+claim negatives and two request-only manifests guard boundaries. Ten actual
+historical capture/replay outcomes stay separate from new modeled reports.
+Three new distinct current pytest nodes PASS;149 retained reference checks,
+3,706,750 metadata/source bytes,703,846 expanded gzip bytes, no numeric decode
+or completed-account/old-fit/optimizer/build replay. Core5fd2/native d8 intact.
+CAU-06/07 still need a genuine public actor/source/revision information consumer;
+V1 intervals/cash payments are not that path. Versioned shared-view design is
+retained but unimplemented; no new API/default introduced by this batch.
+164 selected /3 limits /143 OPEN;310/734/96/five manifests preserved. Final
+source/coverage/docs/privacy/migration/handoff OPEN,R05 INCONCLUSIVE,
+16.6 not reopened,no CI/release; full host custody indexed separately.
 
 **Literal execution and APF account/debt closure /2026-11-24UTC:**
 [Report](../docs/upgrades/q121-16/LITERAL_EXECUTION_AND_APF_ACCOUNT_REPORT.md),
