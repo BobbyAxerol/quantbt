@@ -101,6 +101,8 @@ def replication(training, evaluation, candidate, references, recipe):
     return dict(status="TRAIN_FITTED_DESCRIPTIVE_NOT_ALPHA_EDGE",train_snapshot=train["snapshot_id"],
         fit_available_at_ns=training.record.data["plan"]["asof_ns"],coefficients=coef.tolist(),rank=int(rank),
         oos_r2_train_mean_baseline=1-float(np.sum((yt-predicted)**2))/denominator if denominator>0 else None,
+        oos_r2_train_mean_baseline_status="VALID" if denominator>0 else "UNDEFINED",
+        oos_r2_train_mean_baseline_reason=None if denominator>0 else "ZERO_TRAIN_MEAN_BASELINE_VARIATION",
         residual=(yt-predicted).tolist(),coefficient_train_half_stability=halves,
         statistical_span="SIGNED_OLS_NO_EXECUTABILITY_CLAIM",
         feasible_projection=dict(weights=projected.tolist(),cash_weight=float(1-projected.sum()),

@@ -28,6 +28,25 @@ The manifest and rows must supply their real provenance, availability, flow and
 valuation contracts. A missing FX, flow boundary, role or valuation is not
 repaired by the wrapper. An in-memory bundle does not certify external facts.
 
+## Availability And Undefined Values
+
+Each `economic_path.status` is explicitly `VALID`, `MISSING`, `STALE`,
+`UNVALUED` or `NOT_LISTED`. Only a valid, causally available full economic NAV
+can produce a return. An unlisted observation has null physical valuation and
+return, with `VALUATION_NOT_LISTED` in its reasons, even if the source supplies
+an indicative number. Missing or unlisted history is not padded with zero;
+a genuinely valid flat interval can return zero. Resuming a broken unit path
+requires an explicit new segment, not an inferred listing or backfilled price.
+The complete-horizon return remains unavailable across that discontinuity.
+
+For fitted research, `oos_r2_train_mean_baseline` uses evaluation squared error
+relative to the training-mean baseline. Its adjacent `_status` and `_reason`
+fields distinguish a defined value from `UNDEFINED` with
+`ZERO_TRAIN_MEAN_BASELINE_VARIATION`. A null R2 is not zero predictive skill.
+These fields are reporting metadata, not a changed fit, allocator or account.
+Their addition can change fitted dossier identities: keep old records immutable
+and use a fresh service/cache after upgrading rather than relabeling old bytes.
+
 ## Application Handler
 
 Use the same explicit selection and plan with committed directory evidence:

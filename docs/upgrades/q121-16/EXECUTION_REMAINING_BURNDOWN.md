@@ -5,6 +5,23 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
+**Latest:138selected/3accepted limits/169OPEN.**
+[Report](APF_ELIGIBILITY_AND_CAUSAL_EVIDENCE_REPORT.md),
+[register](effective_requirement_register_apf_eligibility.json),
+[manifest successor](apf_eligibility_manifest_joins.json).
+API-21/35/36selected profiles now have10actual source nodes, exact NOT_LISTED
+mask/segment behavior, undefined R2 status/reason and full same-owner recipe
+cache/JSON/ownership proof. Four covariance fits/two replication procedures/
+six OLS solves, zero finance/optimizer/bootstrap. New core6e39defe artifacts
+and two fresh installed cold consumers PASS, native d8 unchanged. All old
+numerical formulas and637other package members unchanged; report identity
+changes are explicit, old reports not relabeled. Seven CAU roles remainOPEN;
+complete their exact missing branch/control, do not repeat broad lookup.
+All FAILs/accepted limits stay;16.6notreopened,16.7/16.8/final handoffOPEN,
+R05INCONCLUSIVE,noCIrelease. Host two-read terminal separately required.
+
+The135-profile paragraph below is the preserved preceding checkpoint.
+
 **Latest:135selected/3accepted limits/172OPEN.**
 [Report](LITERAL_CARRY_PRODUCT_COMPOSITIONS_REPORT.md),
 [register](effective_requirement_register_carry_products.json),

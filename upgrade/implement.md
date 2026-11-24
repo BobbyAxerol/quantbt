@@ -13,7 +13,7 @@ P0--P3 remain open. No whole-guide/release-ready claim, CI/push or publication.
 |16.5 /N01--N09 |Bounded scope complete:15actual Packet Aaccounts, complete source/error bounds,343distinct source/regression IDs, prefix/retention/default/copy and final custodyPASS |Strict fidelity claims BLOCKED under accepted scope; not whole-guide or artifact releasePASS |
 |16.6 /N03+Packet B |SCOPED_COMPLETE:11controls/fourpilots/five730Dshared accounts, finite paid USD conversion, economics,52visualrequests/12presets and U08consumer chain |Final affected installed-source proof belongs to16.8; accepted modeled timing/FX/fidelity limits remain explicit |
 |16.7 /N04+P0--P3 |Matched latency subgate, resource/composition and dependency-boundary proofs,28adopted Carry origins, chronology/multi-TP/venue subsets and net-outcome controls; R05conditional local exception accepted, numerical statusINCONCLUSIVE |Consolidated whole-work/scoring/metric/source applicability and supported P0--P3 closure; no numerical performancePASS or blanket rerun |
-|16.8 /N05+successors |Current core9a8fb8af/native d8; T66completion, paired identity/settlement, fitted APF/bounded dossier, exact APF flows, carry/product compositions and selected hedge/guard/transport reuse;135selected literal scopes/3accepted limits, all310IDs/734fields and96WPs preserved |172original literal/applicability dispositions; private flat2MiB APF export not positively qualified; final five-manifest/docs/privacy/migration/handoff. Remote/public gates require separate approval |
+|16.8 /N05+successors |Current core6e39defe/native d8; T66completion, paired identity/settlement, fitted APF/bounded dossier, exact flows/listing masks/undefined R2/cache, carry/product and selected hedge/guard/transport evidence;138selected literal scopes/3accepted limits, all310IDs/734fields and96WPs preserved |169original literal/applicability dispositions; private flat2MiB APF export not positively qualified; final five-manifest/docs/privacy/migration/handoff. Remote/public gates require separate approval |
 
 **Owner scope reminder /24 November2026UTC:** follow only approved16.7/P0--P3,
 then16.8. The continuing completion contract allows prospectively registered
@@ -57353,6 +57353,26 @@ commit; revert only that new optimization through approved flags/artifact select
 
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
+
+**APF explicit listing, undefined R2 and recipe-cache qualification /2026-11-24UTC:**
+[Admission](../docs/upgrades/q121-16/APF_ELIGIBILITY_AND_CAUSAL_EVIDENCE_ADMISSION.md),
+[artifact scope](../docs/upgrades/q121-16/APF_ELIGIBILITY_ARTIFACT_SUBADMISSION.md),
+[report](../docs/upgrades/q121-16/APF_ELIGIBILITY_AND_CAUSAL_EVIDENCE_REPORT.md),
+[register](../docs/upgrades/q121-16/effective_requirement_register_apf_eligibility.json).
+138selected/3acceptedlimits/169OPEN,310IDs/734fields/96WPs preserved.10source
+nodes and architecture PASS; NOT_LISTED blocks returns with reason, explicit
+listing segment keeps valid zeros without stitching. R2 zero-baseline null now
+has adjacent status/reason; scalar formula/all numeric models unchanged by
+genuine whole-AST proof. Same-owner shrinkage0/0.5 uses four covariance fits,
+two replication procedures/sixOLSsolves; warm repeats use cache, no extra fits.
+New exact core6e39defe wheel/sdist/derived-wheel and two installed cold consumers
+PASS, native d8 unchanged,637other package members identical. Installed R2
+body uses labeled saved-coefficient dependency replay, not new fitting. Input-
+row/float-oracle/historical-vintage FAILs and reader collection failure retained.
+Seven reviewed CAU clauses stayOPEN; no repeated broad lookup or study replay.
+No financial/optimizer/bootstrap/network/nativebuild/default change. Host/two
+protected reads/exact cleanup separately required.16.6scopedcomplete;
+16.7/16.8/fivemanifest/handoffOPEN,R05INCONCLUSIVE,noCI/push/release/promotion.
 
 **Literal carry/product compositions and selected hedge/guard reuse /2026-11-24UTC:**
 [Admission](../docs/upgrades/q121-16/LITERAL_CARRY_PRODUCT_COMPOSITIONS_ADMISSION.md),

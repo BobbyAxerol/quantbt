@@ -8,6 +8,23 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**24 November: APF listing, undefined R2 and same-owner recipe cache.**
+[Report](APF_ELIGIBILITY_AND_CAUSAL_EVIDENCE_REPORT.md) /
+[register](effective_requirement_register_apf_eligibility.json) /
+[result](apf_eligibility_causal_result.json).
+138selected/3accepted limits/169OPEN; all310IDs/734fields/96WPs preserved.
+10source nodes PASS: explicit NOT_LISTED masks, null/status/reason for undefined
+R2, strict fitted JSON/ownership and covariance-recipe cache invalidation.
+Four covariance fits/two replication procedures/six OLS solves are counted;
+zero financial/optimizer/bootstrap work. New exact core6e39defe wheel/sdist/
+derived-wheel and two installed cold consumers PASS; native d8 unchanged.
+637other old Python members and all numeric model expressions unchanged.
+All source/cold fixture FAILs remain; seven reviewed CAU roles stayOPEN.
+Required host/two-read cleanup separately indexed;16.6notreopened,
+16.7/16.8/handoffOPEN,R05INCONCLUSIVE,noCI/release.
+
+The135-profile entry below is the preserved preceding checkpoint.
+
 **24 November: literal carry/product controls and selected hedge/guard reuse.**
 [Report](LITERAL_CARRY_PRODUCT_COMPOSITIONS_REPORT.md) /
 [register](effective_requirement_register_carry_products.json) /

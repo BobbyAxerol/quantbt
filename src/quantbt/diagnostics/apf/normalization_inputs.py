@@ -58,7 +58,7 @@ def validate_points(rows, manifest):
             raise EvidenceError("valuation availability precedes observation")
         if not manifest["clock"]["start_ns"] <= key[0] <= manifest["clock"]["watermark_ns"]:
             raise EvidenceError("economic_path outside committed coverage")
-        if row["status"] not in {"VALID", "MISSING", "STALE", "UNVALUED"}:
+        if row["status"] not in {"VALID", "MISSING", "STALE", "UNVALUED", "NOT_LISTED"}:
             raise EvidenceError("explicit mark validity required")
         number(row["equity"], nullable=True)
         if row["status"] == "VALID" and row["equity"] is None:
