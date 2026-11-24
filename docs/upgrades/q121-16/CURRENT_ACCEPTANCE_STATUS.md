@@ -8,6 +8,29 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**24 November: worker/retention profiles qualified; two runtime issues remain.**
+[Report](RUNTIME_INVARIANTS_COMPLETION_REPORT.md) /
+[current requirement successor](effective_requirement_register_runtime.json) /
+[result](runtime_invariants_result.json). Main now adopts35 selected profiles,
+with275 other records still requiring disposition or precise evidence; these
+are not test/bug counts. R121-03 has six actual native-currency accounts across
+three process-pool schedules; money/full economic trace/work match, with only
+source-identified process-local owner provenance excluded and retained. R121-12
+joins eight original invalid-event retention cases through exact current
+dependencies, no rerun.31unique current source nodes;8actual accounts total,
+including one failed union endpoint and one diagnostic native owner,0optimizer/
+fit/JIT/build/package change. The union causal failure is reproduced with a
+complete partial but its root cause and future mutation remain open. A targeted
+storage fault confirms final-fsync failure can still recover COMPLETE: real
+durability debt, not a passing gate. All original failures/costs remain; the
+two serial outputs were cold-recovered, not replayed. Required host/two-read/
+cleanup terminal is separately indexed.16.6 stays scoped complete;16.7/16.8,
+five-manifest handoff and release readiness remain OPEN. R05INCONCLUSIVE and
+accepted data/fidelity/activity boundaries are unchanged.
+
+The33-profile entry below is the preserved preceding checkpoint, not the
+current35-profile successor.
+
 **24 November: effective310/734main register and readonly gap witness.**
 [Report](FINAL_MAIN_ADOPTION_REPORT.md) /
 [effective register](effective_requirement_register.json) /

@@ -53017,6 +53017,29 @@ No completed research study is rerun, no new build or remote/release authority.
 
 #### Phase Q121-16.7 - Matched Public Workloads, WFO Cost And Resource Closure
 
+**Runtime invariants: selected profiles and actual blockers /2026-11-24UTC:**
+[Admission](../docs/upgrades/q121-16/RUNTIME_INVARIANTS_COMPLETION_ADMISSION.md),
+[fixed native roster](../docs/upgrades/q121-16/RUNTIME_INVARIANTS_NATIVE_ROSTER.md),
+[diagnostic reallocation](../docs/upgrades/q121-16/RUNTIME_INVARIANTS_UNION_DIAGNOSTIC.md),
+[report](../docs/upgrades/q121-16/RUNTIME_INVARIANTS_COMPLETION_REPORT.md),
+[index](../docs/upgrades/q121-16/runtime_invariants_result.json),
+[current310/734successor](../docs/upgrades/q121-16/effective_requirement_register_runtime.json).
+R121-03: six real native-currency scenario accounts/three process-pool plans,
+canonical money/full economic trace/work parity; process-local owner provenance
+kept and separately validated, not raw-bitwise parity. R121-12: eight original
+invalid-event score/compact/audit packets adopted through exact current source/
+artifact dependencies; no account rerun.35selected profiles/275stillmainOPEN,
+not capability failures or new run counts.31unique current source nodes.
+Actual8accounts include the failed original union and one diagnostic owner:
+native causal failure reproduced with complete partial, root cause/mutation
+stillOPEN. One storage-only final-fsync fault confirms false durable COMPLETE;
+repair and affected qualification required, not a waiver or softwarePASS.
+0optimizer/fit/JIT/build/package change. OldFAILs, two cold-recovered serial
+outputs, source preimages and every cost remain. Required host/two-read/exact
+cleanup terminal indexed.16.6notreopened;16.7/16.8/finalhandoffOPEN,R05kept
+INCONCLUSIVE,noCI/push/release/default promotion. Continue exact source diagnosis
+and durable publication repair within existing scope under standing approval.
+
 **Final full-study/resource clause joins /2026-11-23UTC:**
 [Report](../docs/upgrades/q121-16/FINAL_ACCEPTANCE_JOIN_REPORT.md),
 [result](../docs/upgrades/q121-16/final_acceptance_join_result.json).

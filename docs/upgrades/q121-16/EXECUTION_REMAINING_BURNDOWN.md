@@ -5,6 +5,24 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
+**Latest: runtime invariants and actual failure diagnosis.**
+[Report](RUNTIME_INVARIANTS_COMPLETION_REPORT.md),
+[current register](effective_requirement_register_runtime.json),
+[manifest successor](runtime_invariants_manifest_joins.json).
+35 selected literal profiles/275 records still needing main disposition or a
+precise witness. Six actual scenario accounts compare real worker counts and
+task order, with complete canonical money/trace/work parity; owner provenance
+is source-scoped, not silently discarded. Eight original invalid-event
+retention cases are adopted without replay. Two failed union owners are not
+completed accounts: root-cause diagnosis/fix and the unrun future-mutation
+control remain. A storage-only final-directory-fsync fault reproduces false
+durable completion and requires repair, crash/late-error tests and affected
+artifact qualification.0newoptimizer/fit/JIT/build/package change. Existing
+source/public/data/pilot/command/five-manifest joins and handoff remain OPEN;
+R05INCONCLUSIVE/accepted limits unchanged. No16.6reopening or CI/release.
+
+The33-profile paragraph below is the preceding preserved checkpoint.
+
 [Effective main register](effective_requirement_register.json) now preserves
 all310records/734fields, with33selected literal profiles explicitly adopted
 and277still needing main disposition or a named witness. Counts are not new
