@@ -8,6 +8,24 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**24 November: four APF literal remainders and retained A121-20 controls joined.**
+[Report](APF_LITERAL_COMPLETION_REPORT.md) /
+[decisions](apf_literal_completion_result.json):6new source nodes/5functions,
+18actual normalizations/6APFcalls/8real covariance fits PASS. Alias-dollar PnL
+and independent-count invariance, beginning/end withdrawals, explicit cash-only
+holdings and candidate-induced32-to24interval cache/refit are now qualified
+in their canonical source scope. Future-only mutation changes evaluation, not
+prefix fits; fresh/warm parity holds. Existing useful/clone/harmful/eightnoise
+outputs are adopted without rerun. Selected core members/RECORD/old installed
+manifest and actual12wrapper-analysis proof join, not six new installed cases.
+Three byte-identical public regression modules collect all six nodes and are
+included by actual ci-core/release discovery; no numerical rerun orCI dispatch.
+A121-17 remains explicitly PARTIAL for statistical endpoint-weight revisions;
+allocator/capital weights are not substituted.0financialaccount/optimizer/
+Ridgefit/native/JIT/build/install/network orproductionchange. Terminal host
+custody required byindex; other310/734/artifact/manifest/handoff and16.7/16.8
+remainOPEN,R05INCONCLUSIVE,no16.6reopening orCI/release.
+
 **24 November: nine literal economic profiles qualified by14 new native tests.**
 [Report](ECONOMIC_LITERAL_CONTROLS_REPORT.md) /
 [decisions](economic_literal_controls_result.json) joins E121-04/05/06/07/08/

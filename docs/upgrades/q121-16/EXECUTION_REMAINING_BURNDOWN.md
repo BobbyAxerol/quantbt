@@ -5,6 +5,18 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
+[APF literal completion](APF_LITERAL_COMPLETION_REPORT.md): A121-03/04/06/14
+specific remainders now have6actual source nodes/18normalizations/8real fits;
+threebyte-identicalpublictestmodules collectandenterexistingCI/releaserosters
+without numerical rerun orremote dispatch;
+A121-20 retained distinguishing controls are adopted, not rerun. Actual
+selected source/wheel RECORD/old installed proof joins are separate from new
+source-only tests. A121-17's exact statistical endpoint-weight revision remains
+OPEN: register the opt-in policy/audit semantics before any patch; no substitute
+allocator weights or new weighted estimator. No new finance/optimizer/build/
+install. Required host custody and final310/734/data/artifact/pilot/command/
+five-manifest/handoff joins remain separate; R05INCONCLUSIVE retained.
+
 [Nine economic literal profiles](ECONOMIC_LITERAL_CONTROLS_REPORT.md) now have
 14actual current Rust controls: E121-04/05/06/07/08/10/15/16/18. The previously
 identified numeric/setup remainders are closed for their registered synthetic
