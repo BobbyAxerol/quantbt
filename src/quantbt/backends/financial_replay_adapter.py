@@ -70,7 +70,10 @@ class NativeFinancialReplayResult:
     def tearsheet(self, theme="dark", *, figsize=(14,9), view="canonical", preset=None, export=None):
         return self.quick_plot(theme=theme,figsize=figsize,view=view,preset=preset,export=export)
 
-    def summary(self):
+    def summary(self, *, include_completion=False):
+        """Read retained facts; opt in to original-entity completion populations."""
+        if type(include_completion) is not bool:
+            raise TypeError("include_completion must be an exact Python bool")
         report = {
             "financial_contract": "native_currency_v1",
             "nav": self.native.nav,
@@ -188,6 +191,9 @@ class NativeFinancialReplayResult:
         if "financial_execution_binding_status" in self.metadata:
             from ._financial_outcome_reporting import financial_completed_outcome_metrics
             report["closed_outcomes_v1"] = financial_completed_outcome_metrics(self)
+        if include_completion:
+            from ._completion_reporting import completion_summary
+            report["completion_v1"] = completion_summary(report)
         return report
 
 

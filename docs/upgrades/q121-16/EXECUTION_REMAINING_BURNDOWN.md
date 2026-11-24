@@ -5,6 +5,22 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
+**Latest: T66 completion population is now an official opt-in report.**
+[Report](COMPLETION_POPULATION_REPORT.md),
+[register](effective_requirement_register_completion.json),
+[manifest successor](completion_manifest_joins.json).
+113selected/3accepted limits/194OPEN. Original tasks remain in the denominator
+when partial/canceled/unfilled; child retries do not add entities, unknown
+support is not zero, and entry quantity is not campaign/lifecycle closure.
+49source nodes, exact default-branch reuse, saved C02 cold report and two fresh
+installed wheel/sdist-derived consumers PASS. New core9a8fb8af/native d8;
+no accounting/Rust change or account/optimizer replay. All FAILs remain.
+Other original requirements, final five-manifest/applicability/docs/privacy/
+migration/handoff and16.7/16.8 stayOPEN;16.6notreopened,R05INCONCLUSIVE.
+Required host/two-read cleanup terminal is indexed separately; noCI/release.
+
+The112-profile paragraph below is the preserved preceding checkpoint.
+
 **Latest: four missing literal compositions plus eleven branch-reuse scopes.**
 [Report](LITERAL_COMPOSITIONS_AND_BRANCH_REUSE_REPORT.md),
 [register](effective_requirement_register_literal_reuse.json),

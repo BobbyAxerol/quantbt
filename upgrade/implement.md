@@ -13,7 +13,7 @@ P0--P3 remain open. No whole-guide/release-ready claim, CI/push or publication.
 |16.5 /N01--N09 |Bounded scope complete:15actual Packet Aaccounts, complete source/error bounds,343distinct source/regression IDs, prefix/retention/default/copy and final custodyPASS |Strict fidelity claims BLOCKED under accepted scope; not whole-guide or artifact releasePASS |
 |16.6 /N03+Packet B |SCOPED_COMPLETE:11controls/fourpilots/five730Dshared accounts, finite paid USD conversion, economics,52visualrequests/12presets and U08consumer chain |Final affected installed-source proof belongs to16.8; accepted modeled timing/FX/fidelity limits remain explicit |
 |16.7 /N04+P0--P3 |Matched latency subgate, resource/composition and dependency-boundary proofs,28adopted Carry origins, chronology/multi-TP/venue subsets and net-outcome controls; R05conditional local exception accepted, numerical statusINCONCLUSIVE |Consolidated whole-work/scoring/metric/source applicability and supported P0--P3 closure; no numerical performancePASS or blanket rerun |
-|16.8 /N05+successors |Current coreee115/native d8 and named installed consumers;112selected literal scopes/3accepted limits, all310IDs/734fields and96WPs preserved |195original literal/applicability dispositions; T66official completion population, final five-manifest/docs/privacy/migration/handoff. Remote/public gates require separate approval |
+|16.8 /N05+successors |Current core9a8fb8af/native d8; T66official completion report, two installed cold consumers and default-path reuse;113selected literal scopes/3accepted limits, all310IDs/734fields and96WPs preserved |194original literal/applicability dispositions; final five-manifest/docs/privacy/migration/handoff. Remote/public gates require separate approval |
 
 **Owner scope reminder /24 November2026UTC:** follow only approved16.7/P0--P3,
 then16.8. The continuing completion contract allows prospectively registered
@@ -57353,6 +57353,25 @@ commit; revert only that new optimization through approved flags/artifact select
 
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
+
+**T66 original-entity completion /2026-11-24UTC:**
+[Admission](../docs/upgrades/q121-16/COMPLETION_POPULATION_ADMISSION.md),
+[report](../docs/upgrades/q121-16/COMPLETION_POPULATION_REPORT.md),
+[register](../docs/upgrades/q121-16/effective_requirement_register_completion.json),
+[joins](../docs/upgrades/q121-16/completion_manifest_joins.json).
+Official opt-in `summary(include_completion=True)` adds separate original-task,
+package and parent populations. Partial/canceled/unfilled members stay in their
+denominator; child retries do not inflate it, unknown is null, entry quantity
+does not imply lifecycle/protection closure. Parent original/accepted targets
+stay distinct.49source nodes/architecture PASS; saved C02 demand5/fill1 yields
+denominator1/incomplete1/ratio0.2 without replay. Default report equals saved
+facts and genuine pre-patch method. New core1.2.1 wheel/sdist/derived-wheel and
+two fresh installed cold consumers PASS, core9a8fb8af/native d8. All other old
+core Python members unchanged, native/default financial path reused by exact
+source proof.0newaccount/optimizer/fit/JIT/nativebuild/download; allFAILs kept.
+113selected/3acceptedlimits/194OPEN,310IDs/734fields/96WPs preserved. Host/two
+protected reads/exact cleanup terminal separately required.16.6scopedcomplete;
+16.7/16.8/five-manifest/handoffOPEN,R05INCONCLUSIVE,noCI/release/promotion.
 
 **Literal compositions and selected-branch reuse /2026-11-24UTC:**
 [Admission](../docs/upgrades/q121-16/LITERAL_COMPOSITIONS_AND_BRANCH_REUSE_ADMISSION.md),

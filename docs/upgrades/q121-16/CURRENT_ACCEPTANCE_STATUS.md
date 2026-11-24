@@ -8,6 +8,24 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**24 November: T66 original-entity completion repaired.**
+[Report](COMPLETION_POPULATION_REPORT.md) /
+[register](effective_requirement_register_completion.json) /
+[result](completion_population_result.json).
+113selected literal profiles/3accepted limits/194OPEN,310IDs/734fields preserved.
+Official `summary(include_completion=True)` keeps incomplete/canceled original
+entities in separate population denominators; quantity/lifecycle/valuation stay
+distinct.49source nodes and architecture PASS. Saved C02 target5/fill1 gives
+denominator1/incomplete1/completion0.2, without rerunning its account. New core
+wheel/sdist/derived-wheel and two exact installed cold consumers PASS; native d8
+unchanged, default financial/report branch reused by exact source/output proof.
+Current core9a8fb8af/native d8; no new account/optimizer/fit/JIT/download or native
+build. All failures retained; terminal host/two-read cleanup separately required.
+16.6scopedcomplete;16.7/16.8/five-manifest/handoffOPEN,R05INCONCLUSIVE;
+noCI/push/release/default promotion.
+
+The112-profile entry below is the preserved preceding checkpoint.
+
 **24 November: exact missing compositions and selected-branch reuse.**
 [Report](LITERAL_COMPOSITIONS_AND_BRANCH_REUSE_REPORT.md) /
 [register](effective_requirement_register_literal_reuse.json) /
