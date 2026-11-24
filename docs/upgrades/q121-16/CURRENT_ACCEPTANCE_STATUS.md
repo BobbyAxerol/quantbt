@@ -8,6 +8,25 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**24 November: information path installed and actual native profiles qualified.**
+[Report](INFORMATION_NATIVE_QUALIFICATION_REPORT.md) /
+[register](effective_requirement_register_information_native.json) /
+[result](information_native_result.json).
+166 selected/3 accepted limits/141 OPEN; original310/734/96/five manifests kept.
+Current core908a06d1 wheel/sdist/derived-wheel match final source; native d8
+unchanged.433 installed PASS nodes per target,16 source input preflights and
+four once-only actual native controls.48 real callbacks/288 complete selections,
+115 native buffers/account and11 postings each independently reconciled.
+Estimate/final messages respect client receipt while fundingUSD2 uses actual
+2lots. Known/available/receipt shift11/12/14->15/16/18 keeps revision0 until18;
+base/no-view/known-delay native numeric buffers equal, unseen-value arm changes
+only eligible suffix. NAV19997.70/19997.60/19997.70/19997.70, open3/4/3/3lots,
+not economic-edge evidence. Fake-fixture origin and cold i1 decoder FAILs kept,
+no production/Rust change/rebuild or account retry. Native owner counters scoped
+by two producer epochs, not four globally unique IDs. Explicit Python-client
+opt-in only, no WFO/native venue-local information/provider-authentication claim.
+16.6 not reopened,R05 INCONCLUSIVE,no CI/release; host terminal custody required.
+
 **24 November: shared information read path implemented, source gate complete.**
 [Report](INFORMATION_VIEW_SOURCE_REPORT.md) /
 [API](../../contracts/information_vintages.md) /

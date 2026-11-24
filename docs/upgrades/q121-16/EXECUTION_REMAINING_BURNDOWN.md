@@ -5,7 +5,23 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
-**Latest implementation: shared information path source-qualified; artifacts pending.**
+**Latest:166 selected/3 accepted limits/141 OPEN; current information artifacts qualified.**
+[Report](INFORMATION_NATIVE_QUALIFICATION_REPORT.md),
+[register](effective_requirement_register_information_native.json),
+[manifest successor](information_native_manifest_joins.json).
+CAU-06/07 now have current core908a06d1/native d8 installed and actual Python
+client getter/decision proofs, not source-only or cash-only substitutes.
+433 PASS/target plus four new actual accounts/48 callbacks/288 selections;
+all115 numeric buffers,posting/fee/funding/position clocks reconcile. Additional
+known-delay control explicitly changes known/available/received, holds old
+revisions until18s, and reuses complete audited base economic buffers.
+All original FAILs/partial support remain;0 oldaccount/optimizer replay or
+native rebuild.141 original dispositions/finalmanifests/docs/privacy/migration/
+handoff remain, not141bugs/newruns. New keyword still rejects static/family/
+bar/WFO; external authenticity/native venue-local consumption not certified.
+R05 INCONCLUSIVE,16.6 not reopened,no CI/release; host custody separate.
+
+**Previous implementation: shared information path source-qualified; artifacts pending.**
 [Report](INFORMATION_VIEW_SOURCE_REPORT.md), [API](../../contracts/information_vintages.md),
 [result](information_view_source_result.json).
 CAU-06/07 read path is implemented rather than replaced by cash accounting.

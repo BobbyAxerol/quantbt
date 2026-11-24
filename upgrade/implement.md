@@ -13,7 +13,7 @@ P0--P3 remain open. No whole-guide/release-ready claim, CI/push or publication.
 |16.5 /N01--N09 |Bounded scope complete:15actual Packet Aaccounts, complete source/error bounds,343distinct source/regression IDs, prefix/retention/default/copy and final custodyPASS |Strict fidelity claims BLOCKED under accepted scope; not whole-guide or artifact releasePASS |
 |16.6 /N03+Packet B |SCOPED_COMPLETE:11controls/fourpilots/five730Dshared accounts, finite paid USD conversion, economics,52visualrequests/12presets and U08consumer chain |Final affected installed-source proof belongs to16.8; accepted modeled timing/FX/fidelity limits remain explicit |
 |16.7 /N04+P0--P3 |Matched latency subgate, resource/composition and dependency-boundary proofs,28adopted Carry origins, chronology/multi-TP/venue subsets and net-outcome controls; R05conditional local exception accepted, numerical statusINCONCLUSIVE |Consolidated whole-work/scoring/metric/source applicability and supported P0--P3 closure; no numerical performancePASS or blanket rerun |
-|16.8 /N05+successors |Shared actor/revision information path implemented;418 source PASS, verified V1 mapping and detached received-only context.164 selected literal scopes/3accepted limits,310IDs/734fields/96WPs preserved; native d8 unchanged |New core/installed and actual native information getter/prefix/accounting qualification required: old core5fd2 no longer matches four changed/two added Python members.143 original dispositions/final five-manifest/docs/privacy/migration/handoff remain; source tests alone do not promote CAU-06/07. Remote/public gates require separate approval |
+|16.8 /N05+successors |Core908a06d1/native d8 current information path qualified:433 installed PASS/target,four real native controls,48 callbacks/288 selections and full115-buffer accounting/default/known-clock proofs.166 selected literal scopes/3limits;310IDs/734fields/96WPs preserved |141 original dispositions/final five-manifest/docs/privacy/migration/handoff remain; Python-client opt-in only,no WFO/native venue-local information or provider-authentication claim. R05 numerical INCONCLUSIVE retained. Remote/public gates require separate approval |
 
 **Owner scope reminder /24 November2026UTC:** follow only approved16.7/P0--P3,
 then16.8. The continuing completion contract allows prospectively registered
@@ -57353,6 +57353,36 @@ commit; revert only that new optimization through approved flags/artifact select
 
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
+
+**Information current artifacts and actual native qualification /2026-11-24UTC:**
+[Report](../docs/upgrades/q121-16/INFORMATION_NATIVE_QUALIFICATION_REPORT.md),
+[register](../docs/upgrades/q121-16/effective_requirement_register_information_native.json),
+[result](../docs/upgrades/q121-16/information_native_result.json).
+One offline current core wheel/sdist/derived-wheel producer; source/RECORD/
+metadata/privacy and exact two-target origins/handshake PASS. Core908a06d1,
+native d8 retained/no Rust build.433 current installed nodes/target; wheel334
+valid PASS reused after fake-implementation origin FAIL then99 remaining PASS,
+sdist433 full PASS. Fixture isolates only its fake implementation; actual
+identity guard is not loosened.15 source request preflights plus one additional
+known-clock preflight,zero account/optimizer/fit during those gates.
+Four new actual native sessions across two producer epochs,not four globally
+unique numeric counters;48 callbacks/288 complete selected signal records.
+Each has115 full native buffers/11 postings/two fills. Independent ledger/
+position/fee/funding and actual client vintage checks PASS.USD20000,100mark,
+native2lot funding debit2; fees.3/.4/.3/.3,NAV19997.7/19997.6/19997.7/19997.7,
+open3/4/3/3lots retained. Base/no-view/all known-delay numeric buffers identical;
+unseen-value/final-receipt mutation preserves prefix before14s, changes suffix.
+Extra known/available/received control11/12/14->15/16/18 holds revision0 through
+three actual middle callbacks, returns revision1 at18. No retune/edge claim.
+Cold decoder original i1 FAIL retained; exact signed-byte/negative-gated
+successor audits saved packets,not account retry. Four construction dispatches,
+0 completed-account/optimizer/model/bootstrap/network replay. All failure/cost
+receipts retained. CAU-06/07 selected client profiles adopted166/3/141; original
+310/734/96/five manifests intact. Signal-only typed vintages do not rewrite
+native payment/valuation/risk facts. New keyword static/family/bar/WFO guard
+unchanged; no venue-local feed,authenticity,automatic wake or default promotion.
+Host ownership/two-read/exactcleanup required.16.6 not reopened,R05 numerical
+INCONCLUSIVE,16.7/16.8/handoff remain OPEN,no CI/push/release.
 
 **Shared information consumer source qualification /2026-11-24UTC:**
 [Report](../docs/upgrades/q121-16/INFORMATION_VIEW_SOURCE_REPORT.md),

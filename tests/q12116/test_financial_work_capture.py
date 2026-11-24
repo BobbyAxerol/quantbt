@@ -34,6 +34,8 @@ def exact(path, names, namespace):
 
 @pytest.fixture
 def setup(tmp_path, monkeypatch):
+    # A preloaded real extension is not the implementation of this unit double.
+    monkeypatch.delitem(sys.modules, "_quantbt_native._quantbt_native", raising=False)
     path = tmp_path / ("_quantbt_native" + importlib.machinery.EXTENSION_SUFFIXES[0])
     path.write_bytes(b"literal cold fixture, not a native extension")
     binding = NativeWorkBinding(str(path), hashlib.sha256(path.read_bytes()).hexdigest(), "c" * 64, "d" * 64)
