@@ -452,6 +452,11 @@ class QualifiedMiniBundle:
         _check(bool(frames), "MISSING_OHLCV", "market_frames", "request did not qualify any OHLCV layers")
         return frames
 
+    def information_view(self, mappings):
+        """Explicit scalar-row/key mappings; no inferred role, basis or receipt."""
+        from .information_bundle import information_from_bundle
+        return information_from_bundle(self, mappings)
+
 
 def _relative_json_path(value):
     _check(isinstance(value, str) and value and "\\" not in value and ":" not in value and "\0" not in value,

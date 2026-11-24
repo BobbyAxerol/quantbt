@@ -19,7 +19,8 @@ def adapter(log):
                 if isinstance(n, ast.FunctionDef) and n.name == "run_native_financial_orders")
     namespace = dict(__package__="quantbt.backends", FinancialReplayRequest=FinancialReplayRequest,
         run_financial_replay=lambda r: log.append(("registered_stub_not_account", r)) or "raw-stub",
-        adapt_native_financial_result=lambda r, raw, extra_metadata: dict(raw=raw, metadata=extra_metadata))
+        adapt_native_financial_result=lambda r, raw, extra_metadata, execution_binding: dict(
+            raw=raw, metadata=extra_metadata, execution_binding=execution_binding))
     exec(compile(ast.Module(body=[node], type_ignores=[]), str(path), "exec"), namespace)
     return namespace[node.name]
 
@@ -29,6 +30,7 @@ def test_adapter_validates_before_any_registered_stub_and_preserves_request():
     result = adapter(log)(r, strategy=None, input_mode="orders", report_level="score", venue_binding=b)
     assert log == [("registered_stub_not_account", r)]
     assert result["raw"] == "raw-stub"
+    assert result["execution_binding"] is None
     assert result["metadata"]["venue_attached_binding_v1"]["fingerprint"] == b.fingerprint
     assert result["metadata"]["algorithm_profile_scope"] == "GENERIC_MODELED_NOT_VENUE_NATIVE_CERTIFICATION"
 

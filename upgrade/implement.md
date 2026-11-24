@@ -13,7 +13,7 @@ P0--P3 remain open. No whole-guide/release-ready claim, CI/push or publication.
 |16.5 /N01--N09 |Bounded scope complete:15actual Packet Aaccounts, complete source/error bounds,343distinct source/regression IDs, prefix/retention/default/copy and final custodyPASS |Strict fidelity claims BLOCKED under accepted scope; not whole-guide or artifact releasePASS |
 |16.6 /N03+Packet B |SCOPED_COMPLETE:11controls/fourpilots/five730Dshared accounts, finite paid USD conversion, economics,52visualrequests/12presets and U08consumer chain |Final affected installed-source proof belongs to16.8; accepted modeled timing/FX/fidelity limits remain explicit |
 |16.7 /N04+P0--P3 |Matched latency subgate, resource/composition and dependency-boundary proofs,28adopted Carry origins, chronology/multi-TP/venue subsets and net-outcome controls; R05conditional local exception accepted, numerical statusINCONCLUSIVE |Consolidated whole-work/scoring/metric/source applicability and supported P0--P3 closure; no numerical performancePASS or blanket rerun |
-|16.8 /N05+successors |Current core5fd2a1ea/native d8 unchanged; joint catalog/registry/train/fit future-pool control, authenticated closed HTF and three-question replay exports;164 selected literal scopes/3accepted limits, all310IDs/734fields and96WPs preserved |143 original literal/applicability dispositions; actual actor/revision information getter still missing, not replaced by cash accounting; full-output/source joins, not143bugs or new runs; private flat2MiB APF export not positively qualified; final five-manifest/docs/privacy/migration/handoff. Remote/public gates require separate approval |
+|16.8 /N05+successors |Shared actor/revision information path implemented;418 source PASS, verified V1 mapping and detached received-only context.164 selected literal scopes/3accepted limits,310IDs/734fields/96WPs preserved; native d8 unchanged |New core/installed and actual native information getter/prefix/accounting qualification required: old core5fd2 no longer matches four changed/two added Python members.143 original dispositions/final five-manifest/docs/privacy/migration/handoff remain; source tests alone do not promote CAU-06/07. Remote/public gates require separate approval |
 
 **Owner scope reminder /24 November2026UTC:** follow only approved16.7/P0--P3,
 then16.8. The continuing completion contract allows prospectively registered
@@ -57353,6 +57353,34 @@ commit; revert only that new optimization through approved flags/artifact select
 
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
+
+**Shared information consumer source qualification /2026-11-24UTC:**
+[Report](../docs/upgrades/q121-16/INFORMATION_VIEW_SOURCE_REPORT.md),
+[API](../docs/contracts/information_vintages.md),
+[result](../docs/upgrades/q121-16/information_view_source_result.json).
+Existing full-goal auto-approval, guide40/CAU-06/07 and41; no new phase/model
+research. Implemented one immutable versioned information owner with exact
+source/unit/basis/role/revision and economic/known/available/received/effective/
+ready/activation clocks. Funding estimate/final separate; no bfill, future
+eligibility, stale/expired observation fallback or financial-assessment promotion.
+Verified bundle lowering reparses actual bytes, preserves V1 kinds/overlap and
+rate policy; caller Greek/haircut/ratio use explicit typed rows, not disguised
+old data. New optional financial callback information(key) binds actual received
+clock and retains detached visible selections, not future owner references.
+Static/family/bar/WFO keyword ingress fails before execution; defaults keep
+prior calls/metadata. No financial envelope, ledger, Rust, objective or ML edit.
+418 distinct source PASS:292 new controls and126 current regressions. Original
+scratch-parent harness ERROR kept after334 PASS; exact sealed source reuse and
+84 remaining nodes completed, no account retry. Two deliberate old fixture
+shape/signature updates registered before execution. Independent cold oracle
+checks32 complete selections/16 callbacks from two explicitly FAKE owners;
+past six callbacks unchanged under final mutation, two eligible suffix change.
+No actual native/account/fit/optimizer/build/install/network work. Architecture
+PASS. Four old core members changed/two new/637 unchanged: old5fd2 artifact is
+retained, not current-source qualification. Native d8 unchanged. Exact core/
+installed and actual native received-clock/prefix/accounting gates remain before
+CAU-06/07 adoption; counts unchanged164/3/143 and310/734/96. Host custody required.
+R05 INCONCLUSIVE,16.6 scoped complete/no reopen,16.7/16.8/handoff OPEN,no CIrelease.
 
 **Information rights and replay composition /2026-11-24UTC:**
 [Report](../docs/upgrades/q121-16/INFORMATION_RIGHTS_AND_REPLAY_REPORT.md),

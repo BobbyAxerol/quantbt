@@ -23,6 +23,7 @@ class FinancialOrderContext:
     observations: Any
     _maximum: int
     _commands: list[OrderExecutionCommand] = field(default_factory=list, repr=False)
+    _information: Any = field(default=None, repr=False, kw_only=True)
 
     @property
     def received_at(self):
@@ -31,6 +32,12 @@ class FinancialOrderContext:
     @property
     def decision_id(self):
         return self.observations.decision_id
+
+    def information(self, key):
+        """Opt-in signal vintage at this context's fixed received frontier."""
+        if self._information is None:
+            raise ValueError("information_view was not supplied for this callback")
+        return self._information.information(key)
 
     def known_balance_count(self, account: int, currency: int, bucket: int = 0):
         """Received native counts (bucket0 is available), or None if unrepresentable."""
@@ -64,7 +71,8 @@ class FinancialOrderContext:
         return tuple(self._commands)
 
 
-def _feedback_execution(request, module, strategy, callback, component, command_validator, work):
+def _feedback_execution(request, module, strategy, callback, component, command_validator, work,
+                        information_view=None):
     factory = getattr(module, "NativeFeedbackSessionCore", None)
     if factory is None or not hasattr(factory, "from_financial_request"):
         raise RuntimeError("native wheel lacks financial feedback owner; no callback replay fallback")
@@ -81,7 +89,11 @@ def _feedback_execution(request, module, strategy, callback, component, command_
     calls, original = 0, None
     try:
         while (observation := call("advance", owner.advance_orders)) is not None:
-            context = FinancialOrderContext(observation, component.order_bundle.profile.maximum_commands_per_callback)
+            information = None if information_view is None else information_view.bind_client(
+                received_at_ns=observation.received_at, decision_id=observation.decision_id,
+                event_id=observation.event_id)
+            context = FinancialOrderContext(observation, component.order_bundle.profile.maximum_commands_per_callback,
+                **({"_information": information} if information is not None else {}))
             try:
                 returned = dispatch_callback(strategy, callback, context, work)
                 commands = context._finished_commands(returned)
@@ -132,7 +144,7 @@ def _feedback_execution(request, module, strategy, callback, component, command_
 
 
 def run_native_financial_orders(request, *, strategy, input_mode, report_level, command_validator=None,
-                               venue_binding=None):
+                               venue_binding=None, information_view=None):
     from ..core.financial_transport import FinancialExecutionRequestV1, financial_component
     if type(request) is dict:
         request = FinancialExecutionRequestV1.from_mapping(request)
@@ -148,6 +160,12 @@ def run_native_financial_orders(request, *, strategy, input_mode, report_level, 
         raise TypeError("financial order strategy must implement on_order_event(context)")
     if input_mode == "orders" and strategy is not None:
         raise ValueError("static financial order input does not accept strategy")
+    if information_view is not None:
+        from ..contracts.information import InformationViewV1
+        if type(information_view) is not InformationViewV1:
+            raise TypeError("information_view must be exact InformationViewV1")
+        if input_mode != "strategy":
+            raise ValueError("information_view requires native-currency strategy callbacks")
     from ..core.order_close_all import required_capabilities as close_all_capabilities
     close_all = bool(close_all_capabilities(component))
     if close_all and input_mode != "orders":
@@ -171,7 +189,8 @@ def run_native_financial_orders(request, *, strategy, input_mode, report_level, 
         from ..optimization.financial_work_capture import financial_execution_work
         with financial_execution_work(request, module, "feedback") as work:
             native, calls = _feedback_execution(request, module, strategy, callback,
-                component, command_validator, work)
+                component, command_validator, work,
+                **({"information_view": information_view} if information_view is not None else {}))
     bundle = component.order_bundle
     liquidity = bundle.liquidity_bundle
     from ..core.order_recorded_algorithms import RecordedAlgorithmOrderBundleV2
@@ -182,6 +201,11 @@ def run_native_financial_orders(request, *, strategy, input_mode, report_level, 
         "recorded_algorithm_venue_equivalence": False,
     }
     return adapt_native_financial_result(request, native, execution_binding=binding, extra_metadata={
+        **({"information_schema": "quantbt.information_view.v1",
+            "information_snapshot_fingerprint": information_view.fingerprint,
+            "information_frontier": "BOUND_TO_CALLBACK_RECEIVED_CLOCK_NOT_AN_EXTRA_WAKEUP",
+            "information_source_authentication": "CALLER_DECLARED_NOT_VENUE_CERTIFIED"}
+           if information_view is not None else {}),
         **venue_metadata,
         **({"account_position_close_all_v1": native.order_execution.close_all_states(),
             "close_all_quantity_authority": "COMMITTED_NATIVE_POSITION_AT_TRIGGER",

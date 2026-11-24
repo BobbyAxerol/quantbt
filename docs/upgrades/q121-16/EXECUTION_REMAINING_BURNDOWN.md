@@ -5,7 +5,21 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
-**Latest:164 selected /3 accepted limits /143 OPEN.**
+**Latest implementation: shared information path source-qualified; artifacts pending.**
+[Report](INFORMATION_VIEW_SOURCE_REPORT.md), [API](../../contracts/information_vintages.md),
+[result](information_view_source_result.json).
+CAU-06/07 read path is implemented rather than replaced by cash accounting.
+One bounded immutable selector, verified scalar bundle lowering and opt-in
+received-clock context binding; contexts have no full future-owner reference.
+418 source PASS nodes/292 new controls, original scratch-parent ERROR retained
+and334 PASS reused before84 remaining nodes. Two explicit fake owners are not
+native accounts. Four existing core members changed/two added/637 unchanged;
+old core5fd2 is retained, NOT current-source/installed qualification. Native d8
+unchanged. Next mandatory gates are exact core/installed and actual native
+getter/decision-prefix/accounting proofs. Counts stay164/3/143, no adoption from
+source tests alone; no CI/release,16.6 not reopened,R05 INCONCLUSIVE.
+
+**Latest literal-adoption checkpoint:164 selected /3 accepted limits /143 OPEN.**
 [Report](INFORMATION_RIGHTS_AND_REPLAY_REPORT.md),
 [register](effective_requirement_register_information_rights.json),
 [manifest successor](information_rights_manifest_joins.json).

@@ -8,6 +8,23 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**24 November: shared information read path implemented, source gate complete.**
+[Report](INFORMATION_VIEW_SOURCE_REPORT.md) /
+[API](../../contracts/information_vintages.md) /
+[result](information_view_source_result.json).
+Counts unchanged164 selected/3 limits/143 OPEN. Funding estimate/final and
+FX/Greek/borrow/haircut/ratio revisions now share one immutable selector;
+verified bundle mapping preserves V1, and opt-in callback contexts retain only
+detached received-visible selections.418 distinct source nodes PASS, including
+292 new and126 current regressions;334 PASS reused after a retained harness
+scratch-parent ERROR,84 blocked/unrun nodes completed. Two fake owners/16
+callbacks/32 full selections reconcile independently;0 actual accounts/builds.
+Four old core members changed/two added/637 identical: old5fd2 core is retained
+but does NOT certify current source; exact new core/installed/native getter
+controls remain required before CAU-06/07 adoption. Native d8 unchanged.
+No count promotion,16.6 not reopened,R05 INCONCLUSIVE,no CI/release.
+Host terminal custody is separately required.
+
 **24 November: joint APF discovery/fit, closed HTF and replay claim separation.**
 [Report](INFORMATION_RIGHTS_AND_REPLAY_REPORT.md) /
 [register](effective_requirement_register_information_rights.json) /

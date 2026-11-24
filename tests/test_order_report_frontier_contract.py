@@ -141,7 +141,8 @@ def test_unknown_fidelity_or_status_is_not_relabelled_as_observed():
 
 
 def test_strategy_context_has_no_schedule_or_actual_frontier_getter():
-    assert {field.name for field in fields(FinancialOrderContext)} == {"observations","_maximum","_commands"}
+    assert {field.name for field in fields(FinancialOrderContext)} == {"observations","_maximum","_commands","_information"}
+    assert next(field for field in fields(FinancialOrderContext) if field.name == "_information").kw_only
     assert not hasattr(FinancialOrderContext,"report_frontiers")
     assert not hasattr(FinancialOrderContext,"business_response_plan")
 
