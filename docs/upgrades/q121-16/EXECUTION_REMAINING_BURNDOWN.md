@@ -5,6 +5,16 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
+[Nine economic literal profiles](ECONOMIC_LITERAL_CONTROLS_REPORT.md) now have
+14actual current Rust controls: E121-04/05/06/07/08/10/15/16/18. The previously
+identified numeric/setup remainders are closed for their registered synthetic
+branches, including principal-waterfall and exact equal-locked supplements.
+No original12control rerun, production change, optimizer/fit/wheel rebuild or
+installed call.36fields preserve18behavioral/18context-metadata roles; source-
+derived15top-level owners are not a generic native census. These decisions
+do not remove the separate current-artifact/installed/other-profile obligations
+or certify all310requirements. Terminal custody remains a separate actual gate.
+
 [Six main requirement decisions](REQUIREMENT_DECISION_COMPLETION_REPORT.md)
 now close the exact inspected R121-01/07/08/10 and A121-10/15 scopes. One
 new Rust funded-reset control passes; no Python account/optimizer/fit/wheel
@@ -15,8 +25,9 @@ bounded without promoting linked requirements. The
 [five-manifest successor](final_manifest_authority_reconciliation.json) leaves
 the local handoff OPEN. Prioritize the remaining original assertion decisions,
 classified data chains, selected artifact/pilot applicability and full command
-joins. Nine reviewed economic rows retain precise remainders; missing lookup
-proof is not a new engine failure or permission to replay an optimizer.
+joins. Its then-open nine economic remainders are superseded only by the exact
+new profiles above; other lookup gaps are not new engine failures or permission
+to replay an optimizer.
 Required host custody/cleanup is separately indexed. R05 INCONCLUSIVE and
 accepted fidelity/activity/data boundaries stay, no16.6reopening orCI/release.
 
