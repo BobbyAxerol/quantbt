@@ -8,6 +8,23 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**24 November: literal carry/product controls and selected hedge/guard reuse.**
+[Report](LITERAL_CARRY_PRODUCT_COMPOSITIONS_REPORT.md) /
+[register](effective_requirement_register_carry_products.json) /
+[result](literal_carry_product_compositions_result.json).
+135selected/3accepted limits/172OPEN; all310IDs/734fields/96WPs preserved.
+Five actual public calls/five instrumented native dispatches/five observed
+owners PASS: dated funding/maturity, no-bar obligations despite stale FX,
+same-mark long/short premium plus separate fee, and partial-fill entitlement.
+HDA-10/12,T62/75/ECO-05reuse named retained evidence after490references,
+23actual named outcomes,21native preimages and full packet/clock checks.
+No production/artifact change or completed-account/optimizer/fit/build rerun.
+One historical-origin verifier FAIL and its cold successor are retained.
+Required host/two-read cleanup is separately indexed;16.6notreopened,
+16.7/16.8/handoffOPEN,R05INCONCLUSIVE,noCI/release.
+
+The126-profile entry below is the preserved preceding checkpoint.
+
 **24 November: exact APF flow/inception/availability and transport reuse.**
 [Report](APF_EXACT_CONTROLS_AND_TRANSPORT_REUSE_REPORT.md) /
 [register](effective_requirement_register_apf_transport.json) /

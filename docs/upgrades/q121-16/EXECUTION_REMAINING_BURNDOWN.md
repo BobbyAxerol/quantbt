@@ -5,6 +5,22 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
+**Latest:135selected/3accepted limits/172OPEN.**
+[Report](LITERAL_CARRY_PRODUCT_COMPOSITIONS_REPORT.md),
+[register](effective_requirement_register_carry_products.json),
+[manifest successor](carry_product_manifest_joins.json).
+Five actual installed public financial calls qualify T07/T18/E121-11/E121-31:
+dated funding plus maturity; actual1/1/3entitlement at partial-fill boundary;
+same-mark premium asset/liability with fee; no-bar due events and stale-FX
+obligations. Five dispatches/observed owners; full postings and clocks checked.
+HDA-10/12,T62/75/ECO-05use exact selected current branches and retained named
+outputs, not reruns. Nine other reader roles remainOPEN; no inferred subtype,
+venue or margin support. No production/accounting/artifact change, optimizer,
+fit/build/network or completed account replay. All FAILs/accepted limits stay;
+16.6notreopened,16.7/16.8/final handoffOPEN,R05INCONCLUSIVE,noCIrelease.
+
+The126-profile paragraph below is the preserved preceding checkpoint.
+
 **Latest:126selected/3accepted limits/181OPEN.**
 [Report](APF_EXACT_CONTROLS_AND_TRANSPORT_REUSE_REPORT.md),
 [register](effective_requirement_register_apf_transport.json),

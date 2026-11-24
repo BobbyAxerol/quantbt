@@ -13,7 +13,7 @@ P0--P3 remain open. No whole-guide/release-ready claim, CI/push or publication.
 |16.5 /N01--N09 |Bounded scope complete:15actual Packet Aaccounts, complete source/error bounds,343distinct source/regression IDs, prefix/retention/default/copy and final custodyPASS |Strict fidelity claims BLOCKED under accepted scope; not whole-guide or artifact releasePASS |
 |16.6 /N03+Packet B |SCOPED_COMPLETE:11controls/fourpilots/five730Dshared accounts, finite paid USD conversion, economics,52visualrequests/12presets and U08consumer chain |Final affected installed-source proof belongs to16.8; accepted modeled timing/FX/fidelity limits remain explicit |
 |16.7 /N04+P0--P3 |Matched latency subgate, resource/composition and dependency-boundary proofs,28adopted Carry origins, chronology/multi-TP/venue subsets and net-outcome controls; R05conditional local exception accepted, numerical statusINCONCLUSIVE |Consolidated whole-work/scoring/metric/source applicability and supported P0--P3 closure; no numerical performancePASS or blanket rerun |
-|16.8 /N05+successors |Current core9a8fb8af/native d8; T66completion, paired identity/settlement, installed fitted APF/bounded dossier, exact APF flow/inception/FX and selected transport/cash reuse;126selected literal scopes/3accepted limits, all310IDs/734fields and96WPs preserved |181original literal/applicability dispositions; private flat2MiB APF export not positively qualified; final five-manifest/docs/privacy/migration/handoff. Remote/public gates require separate approval |
+|16.8 /N05+successors |Current core9a8fb8af/native d8; T66completion, paired identity/settlement, fitted APF/bounded dossier, exact APF flows, carry/product compositions and selected hedge/guard/transport reuse;135selected literal scopes/3accepted limits, all310IDs/734fields and96WPs preserved |172original literal/applicability dispositions; private flat2MiB APF export not positively qualified; final five-manifest/docs/privacy/migration/handoff. Remote/public gates require separate approval |
 
 **Owner scope reminder /24 November2026UTC:** follow only approved16.7/P0--P3,
 then16.8. The continuing completion contract allows prospectively registered
@@ -57353,6 +57353,22 @@ commit; revert only that new optimization through approved flags/artifact select
 
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
+
+**Literal carry/product compositions and selected hedge/guard reuse /2026-11-24UTC:**
+[Admission](../docs/upgrades/q121-16/LITERAL_CARRY_PRODUCT_COMPOSITIONS_ADMISSION.md),
+[report](../docs/upgrades/q121-16/LITERAL_CARRY_PRODUCT_COMPOSITIONS_REPORT.md),
+[register](../docs/upgrades/q121-16/effective_requirement_register_carry_products.json).
+135selected/3acceptedlimits/172OPEN,310IDs/734fields/96WPs preserved. Five actual
+public calls/instrumented native dispatches/observed owners qualify T07/T18/
+E121-11/31: dated funding/maturity, partial actual1/1/3funding, neutral long/short
+premium with separate fee, and no-bar due events retaining debt under staleFX.
+HDA-10/12,T62/75/ECO-05reuse exact retained named packets after490references,
+23named outcomes/21genuine native preimages and selected-source/clock checks.
+Historical-origin verifier FAIL plus cold successor retained; no account retry.
+No production/accounting/artifact change, optimizer/fit/build/network or old
+successful account/study rerun. Required host/two-read cleanup separately indexed.
+16.6scopedcomplete;16.7/16.8/fivemanifest/handoffOPEN,R05INCONCLUSIVE;
+noCI/push/release/defaultpromotion. Other combined witnesses remainOPEN.
 
 **Exact APF compositions and selected transport reuse /2026-11-24UTC:**
 [Admission](../docs/upgrades/q121-16/APF_EXACT_CONTROLS_AND_TRANSPORT_REUSE_ADMISSION.md),
