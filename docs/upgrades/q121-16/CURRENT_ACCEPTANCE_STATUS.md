@@ -1,12 +1,55 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
-23 November 2026, UTC. **PARTIAL_ACCEPTANCE / 16.5_SCOPED_COMPLETE / 16.6_SCOPED_COMPLETE / 16.7_AND_16.8_OPEN**.
+24 November 2026, UTC. **PARTIAL_ACCEPTANCE / 16.5_SCOPED_COMPLETE / 16.6_SCOPED_COMPLETE / 16.7_AND_16.8_OPEN**.
 This is the current-status reconciliation under existing Q121-16.5--16.8 and
 N01--N05, not a new phase, execution grant or replacement receipt. The unified
 [plan](../../../upgrade/implement.md#q121-night-package) remains authoritative.
 Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
+
+**24 November: Carry score/audit and explicit successor cold-closeout PASS.**
+[Accounting report](CARRY_CONSUMER_RECOVERY_REPORT.md) /
+[terminal closeout](CARRY_CONSUMER_COLD_CLOSEOUT_REPORT.md): original score was
+not rerun; the unused audit ran once. Both have four fills, NAV19,997.0012,
+flat terminal legs and exact six-grid accounting/complete-history/measurement
+parity. The old overflow and interrupted-custody FAILs remain unchanged.
+The owner-approved cold successor checked the unchanged seal, reused the first
+full read and completed the second:271,351files/4,712,457,632bytes per pass.
+New custody83.5087s; cumulative custody467.0763/500s and combined booked
+743.7750/780s, including interrupted work and15s source reservation.
+Host checks confirm scratch/staging absent. No account/optimizer/build/network
+ran in closeout. Effective96WP disposition is89literal-role/sevenexact-owner-
+bounded, not whole310/734acceptance. R05 remains INCONCLUSIVE with its accepted
+conditional exception;16.7/16.8 and final manifests/handoff remain open.
+
+**24 November: original requirement source review and independent custody PASS.**
+[Review](FINAL_REQUIREMENT_REVIEW_REPORT.md) preserves310records/734fields in
+six lossless shards, with39unique reference/codec guards. Reviewer proposals
+are not final acceptance counts or reproduced defect counts. Main separately
+joined R121-09/E121-03 to actual existing controls; the
+[R121-06 applicability join](SIGINT_CURRENT_APPLICABILITY_REPORT.md) adds12
+source guards for the original committed-callback SIGINT witness, not a new
+signal/account run or universal native-advance certificate. Independent review
+custody checked271,535files twice and removed82scratchfiles/24internalsymlinks.
+Its receipt does not renew the old Carry grant; Carry closes only through the
+separately approved successor above. No CI/release/default promotion.
+
+The following entries are historical checkpoints, superseded only in the exact
+named scope by later evidence above.
+
+**24 November: approved-cap cold score recovery PASS; audit not run.**
+[Report](CARRY_CONSUMER_COLD_PREPARATION_REPORT.md) /
+[checkpoint](carry_consumer_cold_preparation_result.json): complete retained
+score outputs401574/437795B pass the owner's1MiB amendment, with unchanged old
+overflow FAILs.18new pure/readback/parity/authority guards and architecture PASS;
+no score retry/new account/SDK/native/build/optimizer/fit/install. ECO-09's exact
+two fields join to the actual prior APF consumer proof. R12116-record sidecar is
+review input only, not ten new bugs or blanket record acceptance. The time/custody
+successor is pending; audit remains NOT_RUN and the phase is open. No terminal
+cleanup/phase-exit claim for this preparation. Prior source/artifacts/receipts
+and R05 INCONCLUSIVE/conditional exception stay; final310/734/five-manifest/
+handoff and16.7/16.8 remain open, noCI/release or16.6 reopening.
 
 **23 November: actual installed APF wrappers PASS; Carry output overflow retained.**
 [Report](FINAL_CONSUMER_COMPOSITIONS_REPORT.md) /

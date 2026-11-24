@@ -1,9 +1,39 @@
 # Remaining Execution Acceptance Burndown
 
-23 November 2026. Current requirement/evidence reconciliation under approved
+24 November 2026. Current requirement/evidence reconciliation under approved
 P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
+
+[Carry accounting and cold closeout](CARRY_CONSUMER_COLD_CLOSEOUT_REPORT.md) are
+now scoped PASS. Original score was not rerun; unused audit ran once, with exact
+native/account/history/measurement parity. The first full protected read was
+reused only after unchanged-seal verification; the complete second read passed.
+Combined booked743.7750/780s and cumulative custody467.0763/500s include every
+interrupted attempt and15s reserved source work. Scratch/staging are absent;
+old overflow and interrupted-custody FAILs remain. Effective96WP disposition is
+89literal-role/sevenexact-owner-bounded, not310/734guide acceptance.
+
+[Original requirement review](FINAL_REQUIREMENT_REVIEW_REPORT.md) preserves
+all310records/734fields and has independent host custody. Its reviewer proposals
+remain inputs for exact main adjudication, not engine defect counts. Current
+R121-09/E121-03 and the bounded [callback SIGINT join](SIGINT_CURRENT_APPLICABILITY_REPORT.md)
+reuse actual controls with explicit dependency proofs; no new financial work.
+Remaining: main requirement decisions, five-manifest/current-artifact/accepted-
+limit reconciliation and final handoff.16.7/16.8 remain open;R05 stays
+INCONCLUSIVE under the accepted conditional exception. No16.6reopening orCI/release.
+
+The entries below retain their historical, time-specific state.
+
+[Carry cold preparation](CARRY_CONSUMER_COLD_PREPARATION_REPORT.md) applies the
+owner's1MiB full-JSON amendment to the complete saved score, no account retry or
+old FAIL rewrite.18new pure guards/cold readback/architecture PASS. Original
+audit is NOT_RUN pending explicit time/custody successor, exact-wheel staging
+and all gates. ECO-09 exact fields are joined to prior actual APF; R121 sidecar
+is bounded review input, not new engine findings or automatic full acceptance.
+No new account/SDK/native/optimizer/fit/build/install; preparation remains open,
+scratch bytes0, final custody not claimed. Other310/734/five-manifest/handoff
+and16.7/16.8 work remains; R05 INCONCLUSIVE/conditional exception kept,noCI/release.
 
 [Final installed compositions](FINAL_CONSUMER_COMPOSITIONS_REPORT.md) close the
 actual APF numerical wrapper requirement:3SDKcases/12completeanalyses across
