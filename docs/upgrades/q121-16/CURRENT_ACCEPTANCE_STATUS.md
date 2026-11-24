@@ -8,6 +8,22 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**24 November: complete public causal tapes and scoped identity controls.**
+[Report](CAUSAL_PUBLIC_TAPES_REPORT.md) /
+[register](effective_requirement_register_causal_tapes.json) /
+[result](causal_public_tapes_result.json).
+141selected/3accepted limits/166OPEN;310IDs/734fields/96WPs preserved.
+CAU-01/04/05have five coupled installed public cases and independent full
+prefix/RNG/command/money/position/clock checks.14pytest PASS/one strict known-gap
+XFAIL;18immutable native preparations, zero optimizer/fit/build. Six native
+account constructions include one UNCERTIFIED capture failure, explicitly kept;
+two earlier public attempts were blocked before construction. Label maturity
+and cache identity controls do not qualify arbitrary purge/tape provenance;
+CAU-10/13stayOPEN. Core6e39/native d8 unchanged; R05INCONCLUSIVE,16.6notreopened,
+16.7/16.8/handoffOPEN,noCIrelease. Host terminal separately required.
+
+The138-profile entry below is the preserved preceding checkpoint.
+
 **24 November: APF listing, undefined R2 and same-owner recipe cache.**
 [Report](APF_ELIGIBILITY_AND_CAUSAL_EVIDENCE_REPORT.md) /
 [register](effective_requirement_register_apf_eligibility.json) /

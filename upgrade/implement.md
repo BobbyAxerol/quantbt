@@ -13,7 +13,7 @@ P0--P3 remain open. No whole-guide/release-ready claim, CI/push or publication.
 |16.5 /N01--N09 |Bounded scope complete:15actual Packet Aaccounts, complete source/error bounds,343distinct source/regression IDs, prefix/retention/default/copy and final custodyPASS |Strict fidelity claims BLOCKED under accepted scope; not whole-guide or artifact releasePASS |
 |16.6 /N03+Packet B |SCOPED_COMPLETE:11controls/fourpilots/five730Dshared accounts, finite paid USD conversion, economics,52visualrequests/12presets and U08consumer chain |Final affected installed-source proof belongs to16.8; accepted modeled timing/FX/fidelity limits remain explicit |
 |16.7 /N04+P0--P3 |Matched latency subgate, resource/composition and dependency-boundary proofs,28adopted Carry origins, chronology/multi-TP/venue subsets and net-outcome controls; R05conditional local exception accepted, numerical statusINCONCLUSIVE |Consolidated whole-work/scoring/metric/source applicability and supported P0--P3 closure; no numerical performancePASS or blanket rerun |
-|16.8 /N05+successors |Current core6e39defe/native d8; T66completion, paired identity/settlement, fitted APF/bounded dossier, exact flows/listing masks/undefined R2/cache, carry/product and selected hedge/guard/transport evidence;138selected literal scopes/3accepted limits, all310IDs/734fields and96WPs preserved |169original literal/applicability dispositions; private flat2MiB APF export not positively qualified; final five-manifest/docs/privacy/migration/handoff. Remote/public gates require separate approval |
+|16.8 /N05+successors |Current core6e39defe/native d8; complete causal callback/RNG/command tapes, T66completion, paired identity/settlement, fitted APF/bounded dossier, listing/R2/cache and carry/product/hedge/transport scopes;141selected literal scopes/3accepted limits, all310IDs/734fields and96WPs preserved |166original literal/applicability dispositions; private flat2MiB APF export not positively qualified; final five-manifest/docs/privacy/migration/handoff. Remote/public gates require separate approval |
 
 **Owner scope reminder /24 November2026UTC:** follow only approved16.7/P0--P3,
 then16.8. The continuing completion contract allows prospectively registered
@@ -57353,6 +57353,22 @@ commit; revert only that new optimization through approved flags/artifact select
 
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
+
+**Public causal tapes and scoped label/cache controls /2026-11-24UTC:**
+[Admission](../docs/upgrades/q121-16/CAUSAL_PUBLIC_TAPES_ADMISSION.md),
+[report](../docs/upgrades/q121-16/CAUSAL_PUBLIC_TAPES_REPORT.md),
+[register](../docs/upgrades/q121-16/effective_requirement_register_causal_tapes.json).
+141selected/3acceptedlimits/166OPEN;310IDs/734fields/96WPs retained. Five public
+installed cases close CAU-01/04/05selected clauses: complete append/scramble
+actor/RNG/command prefix, native-local fill10/client12knowledge and39/41quote
+availability. All postings/buckets/fills/NAV checked independently.14pytest
+PASS/one strict known-gap XFAIL;18immutable native preparations,0fits/search/
+build/network. Six account constructions include one UNCERTIFIED capture error
+and its registered replacement; two earlier public attempts blocked before
+construction. All failures/costs kept. CAU-10/13remainOPEN for exact interval/
+provenance scope, not a new ML tournament or an inferred financial leakage bug.
+Current core6e39/native d8 unchanged. Required host/two-read cleanup separate;
+16.6notreopened,16.7/16.8/fivemanifest/handoffOPEN,R05INCONCLUSIVE,noCIrelease.
 
 **APF explicit listing, undefined R2 and recipe-cache qualification /2026-11-24UTC:**
 [Admission](../docs/upgrades/q121-16/APF_ELIGIBILITY_AND_CAUSAL_EVIDENCE_ADMISSION.md),

@@ -1,0 +1,70 @@
+{
+  "schema": "q12116-cau13-source-findings-v1",
+  "status": "SOURCE_INSPECTED_BEHAVIORAL_NODES_NOT_EXECUTED",
+  "findings": [
+    {
+      "id": "CAU13-G01",
+      "source": "src/quantbt/preparation/native_execution.py:NativeExecutionPreparationCache.command_request",
+      "exact_gap": "Key includes template.signature, command workload, output_profile, ptr/codes/values/expiry and optional ambiguity retention. Neither API nor key carries producer economics, strategy mutable state, producer information frontier, selection/fit cutoff or permitted-prefix provenance. Different economics produce a different request under a different template, but identical supplied bytes are not proved to have been regenerated causally. A caller can supply a future-derived/other-economics command tape without this owner detecting its origin.",
+      "behavioral_coverage": "Real native owner assertions cover exact-content hits and changed fees/profile/tape/clock/window invalidation. No invented state/provenance key is used.",
+      "disposition": "OPEN producer-provenance requirement; not a general CAU-13 PASS"
+    },
+    {
+      "id": "CAU13-G02",
+      "source": "src/quantbt/metrics/_financial_wfo_identity.py:request_identity; src/quantbt/core/financial_replay.py:FinancialReplayRequest",
+      "exact_gap": "This cold encoder hashes the complete immutable request including actual recorded fills, attached fee tuples, profile_revision, retention and as_of. It does not validate eligibility, trim a future suffix or establish result execution provenance. FinancialReplayRequest has no mutable strategy-state or decision-producer frontier field. A different raw future suffix must hash differently; that is not proof that hashing rejects an impermissible tape.",
+      "behavioral_coverage": "12 calls on actual frozen request records; unchanged copy equal, ten explicit mutations pairwise distinct; no native_financial_module/run_financial_replay/scoring/account invocation.",
+      "disposition": "Scoped actual-fill input identity control; producer admission remains OPEN"
+    },
+    {
+      "id": "CAU13-G03",
+      "source": "src/quantbt/optimization/meta_selection/witness.py:PreparedMetricWitness.market_signature/validate_source",
+      "exact_gap": "Run-owned row hashes and warm entries are fixed at owner initialization. market_signature does not call validate_source. If its owned backing frame changes after hashing, a warm signature may stay unchanged until explicit validate_source raises META_WITNESS_SOURCE_MUTATED. The test records both actual stale warm return and explicit rejection. No automatic per-lookup mutation-invalidation claim is made.",
+      "behavioral_coverage": "Real owner and reference equality, copied-prefix fallback, changed in-prefix price/funding/cutoff identities, unchanged independent suffix prefix, changed full suffix, explicit before-mutation validations and after-mutation rejection, close/release.",
+      "disposition": "Explicit owner-validation boundary, not automatic invalidation"
+    },
+    {
+      "id": "CAU13-G04",
+      "source": "src/quantbt/optimization/meta_selection/domains/contracts.py:EvaluationBinding.__post_init__",
+      "exact_gap": "CURRENT_IS checks index[-1] <= information_as_of. Forward checks information_as_of <= decision_sealed_at < index[0]. It does not hash payload or join input_signature to payload; it does not inspect a financial operation's available_at/as_of. Tests explicitly register and assert current acceptance of changed-profile/changed-fee payloads retaining an old signature, and a future-operation payload with its honest changed signature. These accepted cases are counterexamples to broader payload/provenance validation, not causal admission passes.",
+      "behavioral_coverage": "Eight real typed binding constructions: two intended accepted calendar controls, three exact errors, three precise payload/provenance gap witnesses. No financial execution.",
+      "disposition": "OPEN payload/provenance join at this owner; other caller guards are not bypassed or disabled"
+    },
+    {
+      "id": "CAU13-G05",
+      "source": "src/quantbt/strategies/reactive_wfo.py:PreparedReactiveWfoStrategyAdapterV1.build_strategy; examples/wfo_meta_reactive_grid.py:FillFeedbackGrid",
+      "exact_gap": "Existing W3 owner prevents reuse of the same live mutable strategy object across tasks and calls an existing strategy reset hook for fresh objects. It is not a serialized-state content cache or resume contract. The test uses the existing example's window/fill_feedback_count fingerprint, not invented strategy-state hashing. strategy_ir_request keys program.fingerprint, signal and parameters; these are not arbitrary mutable callback-state provenance.",
+      "behavioral_coverage": "Existing PreparedGrid creates two real FillFeedbackGrid strategies. Existing state getter observes a source-defined fill_feedback_count mutation. A negative fixture returns retained first strategy; real adapter rejects it before reset. No on_bar_close/run/execute method is invoked.",
+      "disposition": "Live-object state-isolation control only; arbitrary strategy-state tape-cache identity remains OPEN"
+    },
+    {
+      "id": "CAU13-G06",
+      "source": "rust/crates/quantbt-execution/src/lib.rs:fingerprint_template/fingerprint_market_window; src/quantbt/preparation/native_execution.py:window_template/command_request",
+      "exact_gap": "Native window identity binds selected market rows and start/end, not unseen suffix bytes. Python window cache keys also bind the full parent signature, so content-equal windows from changed suffix parents are distinct owners with equal native fingerprints. command_request may then reuse an identical prefix request, retaining its original template and market_signature. That market_signature is an immutable owner/memory-accounting witness, not authentication of a later caller's full source or decision provenance.",
+      "behavioral_coverage": "Three real window constructors; equal prefix4 signatures despite suffix mutation, distinct prefix3 cutoff signature, actual shared prefix request owner and retained original market signature asserted.",
+      "disposition": "Permitted exact-content prefix reuse is scoped; no full-source/provenance inference"
+    }
+  ],
+  "excluded_claims": [
+    "no native/account execution proof was run by author",
+    "no causal callback/RNG tape work duplicated from main",
+    "no generated fill execution or financial-output equality claim",
+    "no general model fitting, mutable-state serialization/resume or generic no-lookahead certification",
+    "no CAU-13 blanket PASS"
+  ],
+  "source_dependencies": [
+    "src/quantbt/preparation/cache.py",
+    "src/quantbt/preparation/native_execution.py",
+    "src/quantbt/optimization/meta_selection/witness.py",
+    "src/quantbt/optimization/meta_selection/observer.py",
+    "src/quantbt/optimization/meta_selection/domains/contracts.py",
+    "src/quantbt/metrics/_financial_wfo_identity.py",
+    "src/quantbt/core/financial_replay.py",
+    "src/quantbt/strategies/reactive_wfo.py",
+    "src/quantbt/endpoint.py",
+    "examples/wfo_meta_reactive_grid.py",
+    "rust/native_event/src/lib.rs",
+    "rust/crates/quantbt-execution/src/lib.rs",
+    "tests/native_event/test_phase54a5_prepared_cache_boundary.py"
+  ]
+}

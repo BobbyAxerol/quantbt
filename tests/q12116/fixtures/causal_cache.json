@@ -1,0 +1,574 @@
+{
+  "schema": "q12116-cau13-literal-cache-protocol-v1",
+  "nodes": [
+    {
+      "nodeid": "tests/q12116/test_literal_causal_cache.py::test_literal_source_gap_boundaries",
+      "tier": "source-only",
+      "native_constructors": 0,
+      "owners": [
+        "AST of NativeExecutionPreparationCache signatures/calls",
+        "AST of FinancialReplayRequest fields"
+      ],
+      "assertions": [
+        "exact command_request signature",
+        "window start/end signature",
+        "real native constructor and existing cache get/put route",
+        "actual financial profile/retention/as_of/operations fields",
+        "enumerated producer/state/frontier fields are absent"
+      ],
+      "interpretation": "Source findings only; absence assertions do not certify CAU-13."
+    },
+    {
+      "nodeid": "tests/q12116/test_literal_causal_cache.py::test_recorded_fill_request_identity",
+      "tier": "pure-typed-owner",
+      "native_constructors": 0,
+      "owner": "quantbt.metrics._financial_wfo_identity.request_identity",
+      "fixture": {
+        "type": "quantbt.core.financial_replay.FinancialReplayRequest",
+        "accounts": [
+          0
+        ],
+        "currencies": [
+          {
+            "quantum": ".01",
+            "rounding": "half_even",
+            "principal_limit": 0
+          }
+        ],
+        "operations": [
+          {
+            "operation_id": 10,
+            "source_event_id": 20,
+            "kind": "position_fill",
+            "payload": [
+              0,
+              0,
+              1
+            ],
+            "economic_at": 10,
+            "available_at": 12,
+            "price": "100",
+            "fees": [
+              [
+                0,
+                100,
+                1
+              ]
+            ]
+          }
+        ],
+        "as_of": 30,
+        "reporting_currency": 0,
+        "fx": [
+          {
+            "value": 1,
+            "economic_at": 0,
+            "available_at": 0
+          }
+        ],
+        "instruments": [
+          {
+            "settlement": 0,
+            "quantity_quantum": "1",
+            "multiplier": "1",
+            "product": "linear",
+            "price_domain": "positive"
+          }
+        ],
+        "opening_balances": [
+          [
+            0,
+            0,
+            [
+              2000000,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "marks": [
+          {
+            "value": 100,
+            "economic_at": 0,
+            "available_at": 0
+          }
+        ],
+        "retention": "audit",
+        "remaining_fields": "Exact source-pinned FinancialReplayRequest/FinancialOperation/FinancialPrice defaults; full runtime input is saved before hashing."
+      },
+      "calls": 12,
+      "mutations": [
+        {
+          "label": "base",
+          "expected": "baseline 64-hex identity"
+        },
+        {
+          "label": "exact_copy",
+          "change": "dataclasses.replace(base) without changed fields",
+          "expected": "equal base"
+        },
+        {
+          "label": "fee",
+          "change": "operations[0].fees=((0,101,1),)",
+          "expected": "different base and every other changed identity"
+        },
+        {
+          "label": "fill_price",
+          "change": "operations[0].price='101'",
+          "expected": "different base and every other changed identity"
+        },
+        {
+          "label": "fill_quantity",
+          "change": "operations[0].payload=(0,0,2)",
+          "expected": "different base and every other changed identity"
+        },
+        {
+          "label": "fill_available",
+          "change": "operations[0].available_at=13",
+          "expected": "different base and every other changed identity"
+        },
+        {
+          "label": "fill_source",
+          "change": "operations[0].source_event_id=21",
+          "expected": "different base and every other changed identity"
+        },
+        {
+          "label": "fill_revision",
+          "change": "operations[0].revision=1",
+          "expected": "different base and every other changed identity"
+        },
+        {
+          "label": "profile_revision",
+          "change": "profile_revision=1",
+          "expected": "different base and every other changed identity"
+        },
+        {
+          "label": "retention",
+          "change": "retention='score'",
+          "expected": "different base and every other changed identity"
+        },
+        {
+          "label": "cutoff",
+          "change": "as_of=31",
+          "expected": "different base and every other changed identity"
+        },
+        {
+          "label": "future_suffix",
+          "change": "append copy of original fill with operation_id=11,source_event_id=21,economic_at=40,available_at=42,price='105'; as_of remains30",
+          "expected": "different base; raw hash includes suffix, not an admission/filter result"
+        }
+      ],
+      "assertions": [
+        "one equal-copy identity and ten pairwise distinct changed identities",
+        "all identities length64",
+        "original fill price/fees/operation tuple unchanged"
+      ],
+      "interpretation": "Actual recorded-fill input identity, not command intent identity, native execution, realized account output or provenance admission."
+    },
+    {
+      "nodeid": "tests/q12116/test_literal_causal_cache.py::test_prepared_witness_prefix_and_header_identity",
+      "tier": "pure-real-cache-owner",
+      "native_constructors": 0,
+      "owners": [
+        "PreparedMetricWitness.__init__",
+        "PreparedMetricWitness.market_signature",
+        "PreparedMetricWitness.header",
+        "PreparedMetricWitness.validate_source",
+        "PreparedMetricWitness.close",
+        "observer.market_signature",
+        "observer.economics_identity",
+        "EndpointConfig"
+      ],
+      "fixture": {
+        "rows": 8,
+        "index": "2026-04-01 through2026-04-08 inclusive UTC, daily",
+        "columns": {
+          "open": "100+i",
+          "high": "101+i",
+          "low": "99+i",
+          "close": "100+i",
+          "volume": 20
+        },
+        "funding": "i/10000 as float64 Series on exact index",
+        "config": "EndpointConfig(fee_rate=.0002,funding_rate=rates,symbols=('ETHUSDT',)); remaining exact source defaults",
+        "permitted_index": "index[1:4]",
+        "owned_prefix": "frame.iloc[:4]",
+        "witness_owners": 4
+      },
+      "mutations": [
+        {
+          "labels": [
+            "base",
+            "repeat",
+            "copied",
+            "reference",
+            "suffix_prefix"
+          ],
+          "change": "warm exact prefix; copied-prefix fallback; existing reference; independent suffix owner with all OHLC rows[4:]+=10 and funding rows[4:]+=.01",
+          "expected": "all equal prefix identity"
+        },
+        {
+          "labels": [
+            "base_full",
+            "suffix_full"
+          ],
+          "change": "same two frames at index[1:]",
+          "expected": "different whole-tape identities"
+        },
+        {
+          "label": "inside",
+          "change": "close row2 +=.5 on independent source owner",
+          "expected": "different base prefix identity"
+        },
+        {
+          "label": "later_cutoff",
+          "change": "prefix extends to frame.iloc[:5], index[1:5]",
+          "expected": "different base prefix identity"
+        },
+        {
+          "label": "funding",
+          "change": "funding row2 +=.01 on independent owner",
+          "expected": "different base prefix identity"
+        },
+        {
+          "label": "economics_fee",
+          "change": "EndpointConfig fee_rate .0002 -> .0003",
+          "expected": "different real economics_identity"
+        },
+        {
+          "labels": [
+            "header_base",
+            "header_repeat"
+          ],
+          "change": "header initial_capital20000.0,real economics_id,metric_id literal-existing-header-contract,input_signature base,index[1:4]",
+          "expected": "equal pristine header hashes; copies are independent"
+        },
+        {
+          "label": "header_fee",
+          "change": "real changed-fee economics identity",
+          "expected": "different pristine header"
+        },
+        {
+          "label": "header_input",
+          "change": "inside-prefix market identity",
+          "expected": "different pristine header"
+        },
+        {
+          "label": "header_cutoff",
+          "change": "calendar index[1:5]",
+          "expected": "different pristine header"
+        },
+        {
+          "label": "header_after_caller_update",
+          "change": "first returned hash.update(b'independent-original-result') then fetch original header",
+          "expected": "returned first hash changes; warm pristine and other returned copy unchanged"
+        },
+        {
+          "label": "post_mutation_before_validation",
+          "change": "original source close row2 +=.25 after warm caching",
+          "expected": "warm identity remains original; this is the explicit validation gap, not an automatic-invalidation PASS"
+        },
+        {
+          "label": "source_mutation",
+          "change": "invoke real validate_source after previous mutation",
+          "expected": "exact MetaRecordError META_WITNESS_SOURCE_MUTATED"
+        }
+      ],
+      "expected_work": {
+        "owner_initializations": 4,
+        "economics_identity_calls": 2,
+        "market_signature_calls": 10,
+        "reference_market_signature_calls": 1,
+        "header_calls": 6,
+        "validate_source_calls": 5,
+        "close_calls": 4,
+        "base_owner_market_hits": 2,
+        "base_owner_reference_fallbacks": 1,
+        "base_owner_header_hits": 2,
+        "base_owner_header_misses": 4
+      },
+      "assertions": [
+        "exact equal/different relationships above",
+        "four clean source validations",
+        "exact mutated-source exception",
+        "all four owners closed and retained_bytes0"
+      ]
+    },
+    {
+      "nodeid": "tests/q12116/test_literal_causal_cache.py::test_permission_guards_and_payload_provenance_gap",
+      "tier": "pure-typed-owner-and-precise-gap",
+      "native_constructors": 0,
+      "owners": [
+        "EvaluationBinding.__init__/__post_init__",
+        "request_identity"
+      ],
+      "fixture": "financial request above; calendar first4 daily rows; domain='financial_request',InputKind.FINANCIAL_REQUEST,params={},stage=CURRENT_IS,information_as_of=index[-1],input_signature=request_identity(payload)",
+      "binding_constructor_calls": 8,
+      "request_identity_calls": 2,
+      "mutations": [
+        {
+          "label": "current",
+          "expected": "typed acceptance with calendar ending exactly at cutoff"
+        },
+        {
+          "label": "future_index",
+          "change": "information_as_of=index[-2]",
+          "expected": "exact MetaRecordError META_DOMAIN_FUTURE_INPUT"
+        },
+        {
+          "label": "forward_valid",
+          "change": "POST_SEAL_FORWARD,index=index[2:],information_as_of=index[0],decision_sealed_at=index[1]",
+          "expected": "typed acceptance"
+        },
+        {
+          "label": "forward_unsealed",
+          "change": "as previous but seal=index[2]",
+          "expected": "exact MetaRecordError META_DOMAIN_UNSEALED_FORWARD"
+        },
+        {
+          "label": "forward_after_cutoff",
+          "change": "POST_SEAL_FORWARD,index=index[2:],cutoff=index[1],seal=index[0]",
+          "expected": "exact MetaRecordError META_DOMAIN_UNSEALED_FORWARD"
+        },
+        {
+          "label": "unverified_payload_gap",
+          "change": "profile_revision1 payload while retaining original input_signature",
+          "expected": "accepted by current source: payload/signature not joined; GAP not causal PASS"
+        },
+        {
+          "label": "other_economics_payload_gap",
+          "change": "fee count101 payload while retaining original input_signature",
+          "expected": "accepted by current source: payload/signature not joined; GAP not economics PASS"
+        },
+        {
+          "label": "future_payload_gap",
+          "change": "payload.as_of=int(index[-1].value),fill.economic_at=as_of+1,fill.available_at=as_of+2; use actual changed payload hash",
+          "expected": "accepted by current source: index cutoff does not inspect payload/frontier; GAP not causal PASS"
+        }
+      ]
+    },
+    {
+      "nodeid": "tests/q12116/test_literal_causal_cache.py::test_existing_strategy_owner_rejects_live_state_reuse",
+      "tier": "pure-real-owner-existing-strategy",
+      "native_constructors": 0,
+      "owners": [
+        "PreparedReactiveWfoStrategyAdapterV1.build_strategy",
+        "examples.wfo_meta_reactive_grid.PreparedGrid.build_strategy",
+        "examples.wfo_meta_reactive_grid.FillFeedbackGrid.reset",
+        "examples.wfo_meta_reactive_grid.FillFeedbackGrid.quantbt_state_fingerprint"
+      ],
+      "fixture": {
+        "task": "ReactiveWfoTaskV1(run_id='literal-cache',candidate_id='candidate-3',fold_id0,stage'is',start0,end4,history_start0,history_end3,train_start=index0,train_end=index3,test_start=index4,test_end=index7,seed731,market_signature='literal-market')",
+        "factory": "existing PreparedGrid",
+        "adapter": "existing run-local owner; nullcontext lifecycle; strategy_builds0",
+        "first_params": {
+          "window": 3
+        },
+        "other_task": "candidate_id='candidate-5',seed732; all other task fields same",
+        "second_params": {
+          "window": 5
+        }
+      },
+      "mutations": [
+        {
+          "label": "fresh",
+          "expected": "two distinct live existing FillFeedbackGrid objects with matching task identities and source-defined fingerprints(3,0)/(5,0)"
+        },
+        {
+          "label": "existing_state_fingerprint",
+          "change": "set existing first.fill_feedback_count0 ->1; invoke existing fingerprint getter",
+          "expected": "exact(3,1); no invented state-hash semantics, no callback invocation"
+        },
+        {
+          "label": "live_reuse",
+          "change": "PreparedGrid subclass returns retained first object for another task; invoke real adapter.build_strategy",
+          "expected": "exact PreparedReactiveWfoUnsupported mutable-reuse message; no reset, first counter stays1; builds stays2 and live weak entries2"
+        }
+      ],
+      "interpretation": "Proves existing live-object reuse guard and existing fingerprint visibility, not serialization/resume or content-key invalidation for arbitrary mutable strategy state. No on_bar_close, run, execute or account callback."
+    },
+    {
+      "nodeid": "tests/q12116/test_literal_causal_cache.py::test_native_preparation_identity_zero_account",
+      "tier": "MAIN_SEPARATE_ZERO_ACCOUNT_NATIVE_CONSTRUCTOR_PREFLIGHT",
+      "native_constructors": 18,
+      "owners": [
+        "NativeExecutionPreparationCache.prepare_market",
+        "prepare_template",
+        "window_template",
+        "command_request",
+        "PreparedObjectCache.get/put",
+        "real delegated native immutable constructors"
+      ],
+      "fixture": {
+        "market": "same8 daily OHLCV rows as witness fixture; arrays float64 C-order(n,1); index int64ns; zero funding(n,1); zero bool funding_mask(n); symbols('ETHUSDT',)",
+        "suffix": "independent market all OHLC rows[4:]+=10",
+        "template": {
+          "contract_sizes": [
+            1
+          ],
+          "leverages": [
+            5
+          ],
+          "fee_rates": [
+            0.0002
+          ],
+          "initial_capital": 10000,
+          "maintenance_ratio": 0.005,
+          "slippage_rate": 0.0001,
+          "use_funding": true,
+          "event_contract_code": 3
+        },
+        "command_tape": {
+          "command_ptr": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "command_codes": [
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              101,
+              -1,
+              -1,
+              -1,
+              -1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "command_values": [
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "command_expiry": [
+            -1
+          ],
+          "output_profile": 2
+        }
+      },
+      "pair_policy": "Every market/template/window/request label invokes the same real owner twice. Every exact pair must return the identical handle and core. No native execution or direct uncached request execution.",
+      "market_labels": [
+        "market",
+        "market_suffix"
+      ],
+      "template_labels": [
+        "template",
+        "template_fee",
+        "template_suffix"
+      ],
+      "window_labels": [
+        {
+          "label": "prefix4",
+          "parent": "template",
+          "start": 0,
+          "end": 4
+        },
+        {
+          "label": "prefix3",
+          "parent": "template",
+          "start": 0,
+          "end": 3
+        },
+        {
+          "label": "suffix_prefix4",
+          "parent": "template_suffix",
+          "start": 0,
+          "end": 4
+        }
+      ],
+      "request_mutations": [
+        {
+          "label": "base",
+          "template": "template",
+          "expected": "baseline"
+        },
+        {
+          "label": "fee",
+          "template": "template_fee",
+          "change": "fee_rates[0]=.0003; identical command bytes",
+          "expected": "different template/core/request identity"
+        },
+        {
+          "label": "suffix",
+          "template": "template_suffix",
+          "change": "changed full market; identical commands",
+          "expected": "different full market/template/request identity"
+        },
+        {
+          "label": "quantity",
+          "change": "command_values[0,0]=2.0",
+          "expected": "different request core/signature"
+        },
+        {
+          "label": "order_id",
+          "change": "command_codes[0,6]=102",
+          "expected": "different request core/signature"
+        },
+        {
+          "label": "expiry",
+          "change": "command_expiry[0]=6",
+          "expected": "different request core/signature"
+        },
+        {
+          "label": "clock",
+          "change": "command_ptr=[0,0,0,1,1,1,1,1,1]",
+          "expected": "different request core/signature"
+        },
+        {
+          "label": "profile",
+          "change": "output_profile2->0",
+          "expected": "different request core/signature; audit versus score getter"
+        },
+        {
+          "label": "prefix4",
+          "template": "prefix4",
+          "change": "local tape ptr[0,0,1,1,1], otherwise same command row",
+          "expected": "new request identity"
+        },
+        {
+          "label": "prefix3",
+          "template": "prefix3",
+          "change": "local tape ptr[0,0,1,1], otherwise same command row",
+          "expected": "new request identity different prefix4"
+        },
+        {
+          "label": "suffix_prefix4",
+          "template": "suffix_prefix4",
+          "change": "local tape exactly same as prefix4",
+          "expected": "same request object/core/signature as prefix4 because window content equal; distinct window owners have equal native window fingerprints"
+        }
+      ],
+      "expected_identity_relationships": [
+        "2 different market signatures/cores",
+        "3 different full template signatures/cores",
+        "3 distinct window cores, prefix4 and suffix_prefix4 equal fingerprint, prefix3 different",
+        "10 unique request signatures/cores across11 labels",
+        "all request signatures equal actual native core.fingerprint",
+        "every request template_fingerprint matches its retained template.signature",
+        "prefix4 shared request retains original market_signature for owner/memory accounting, not current caller provenance"
+      ],
+      "interpretation": "Invalidates real preparation economics/profile/tape identities. Same-prefix reuse is intentionally allowed. No claim that command bytes were generated with eligible information or regenerated after economics change; those producer fields are absent. Actual recorded fills are covered by separate typed request node, not mislabeled as commands."
+    }
+  ]
+}

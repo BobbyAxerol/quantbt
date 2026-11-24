@@ -5,6 +5,21 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
+**Latest:141selected/3accepted limits/166OPEN.**
+[Report](CAUSAL_PUBLIC_TAPES_REPORT.md),
+[register](effective_requirement_register_causal_tapes.json),
+[manifest successor](causal_tapes_manifest_joins.json).
+CAU-01/04/05now have actual complete public callback/RNG/command prefix tapes,
+native fill10/client12knowledge and39/41cross-leg availability, all reconciled
+against independent accounting. Five qualified accounts; one UNCERTIFIED
+capture failure and two blocked pre-construction public attempts retained.
+14pytest PASS/one strict known-gap XFAIL;18immutable preparations,0fits/search/
+builds. CAU-10/13still need original-clause/purge/provenance adjudication, not
+another model study or broad causal lookup. Exact artifacts unchanged;
+16.6notreopened,16.7/16.8/handoffOPEN,R05INCONCLUSIVE,noCIrelease.
+
+The138-profile paragraph below is the preserved preceding checkpoint.
+
 **Latest:138selected/3accepted limits/169OPEN.**
 [Report](APF_ELIGIBILITY_AND_CAUSAL_EVIDENCE_REPORT.md),
 [register](effective_requirement_register_apf_eligibility.json),

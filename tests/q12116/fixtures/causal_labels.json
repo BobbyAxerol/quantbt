@@ -1,0 +1,344 @@
+{
+  "schema": "q121-literal-label-intervals-v1",
+  "fixture": {
+    "corpus_id": "literal-approved",
+    "run_id": "literal-labels-finite-v1",
+    "is_start": "2020-01-01T00:00:00Z",
+    "search_and_candidate_resolution_offset_seconds": 1,
+    "decision_seal_offset_seconds": 2,
+    "first_action": "forward_start",
+    "wall_generated_at": "2026-11-24T00:00:00Z",
+    "clock_mode": "historical_replay",
+    "outcome_origin": "synthetic_counterfactual",
+    "research_exposure": "research_only",
+    "resolved_fold_seed": 71,
+    "candidate_evaluation_id_rule": "{case}-candidate-evaluation",
+    "anchor_evaluation_id_rule": "{case}-anchor-evaluation",
+    "candidate_params": [
+      {
+        "length": 2
+      },
+      {
+        "length": 3
+      }
+    ],
+    "is_sharpes": [
+      0.5,
+      0.8
+    ],
+    "objectives": [
+      0.5,
+      0.4
+    ],
+    "forward_sharpes": [
+      0.2,
+      0.3
+    ],
+    "sample_count": 3,
+    "sample_std": 0.1,
+    "activity_count": 2,
+    "initial_capital": 20000,
+    "initial_mark_equity": 20000,
+    "status": "VALID",
+    "verification": "original_result",
+    "family": {
+      "strategy_id": "literal-strategy-v1",
+      "parameter_schema_id": "literal-params-v1",
+      "descriptor_schema_id": "literal-descriptors-v1",
+      "instrument_id": "synthetic-linear",
+      "timeframe": "1h",
+      "window_policy_id": "literal-label-intervals-v1",
+      "metric_contract_id": "literal-metric-v1",
+      "economics_id": "literal-economics-v1",
+      "scorer_contract_id": "literal-scorer-v1",
+      "anchor_policy_id": "literal-anchor-v1",
+      "sampler_policy_id": "literal-finite-v1",
+      "account_policy_id": "literal-no-account-v1"
+    },
+    "cases": [
+      {
+        "case": "mature_before_cutoff",
+        "is_end": "2020-12-31T00:00:00Z",
+        "forward_start": "2021-01-03T00:00:00Z",
+        "forward_end": "2021-01-06T00:00:00Z",
+        "reporting_lag_seconds": 3600,
+        "label_available_at": "2021-01-06T02:00:00Z",
+        "label_orders": [
+          null,
+          null
+        ],
+        "revision_available_at": "2021-01-06T03:00:00Z",
+        "revision_order": null
+      },
+      {
+        "case": "overlap_mature",
+        "is_end": "2020-12-31T00:01:00Z",
+        "forward_start": "2021-01-07T00:00:00Z",
+        "forward_end": "2021-01-10T00:00:00Z",
+        "reporting_lag_seconds": 3600,
+        "label_available_at": "2021-01-10T01:00:00Z",
+        "label_orders": [
+          null,
+          null
+        ],
+        "revision_available_at": "2021-01-10T02:00:00Z",
+        "revision_order": null
+      },
+      {
+        "case": "crosses_cutoff",
+        "is_end": "2020-12-31T00:02:00Z",
+        "forward_start": "2021-01-09T00:00:00Z",
+        "forward_end": "2021-01-11T00:00:00Z",
+        "reporting_lag_seconds": 3600,
+        "label_available_at": "2021-01-11T02:00:00Z",
+        "label_orders": [
+          null,
+          null
+        ],
+        "revision_available_at": "2021-01-11T03:00:00Z",
+        "revision_order": null
+      },
+      {
+        "case": "lag_not_mature",
+        "is_end": "2020-12-31T00:03:00Z",
+        "forward_start": "2021-01-09T04:00:00Z",
+        "forward_end": "2021-01-10T11:00:00Z",
+        "reporting_lag_seconds": 7200,
+        "label_available_at": "2021-01-10T14:00:00Z",
+        "label_orders": [
+          null,
+          null
+        ],
+        "revision_available_at": "2021-01-10T15:00:00Z",
+        "revision_order": null
+      },
+      {
+        "case": "actual_publication_late",
+        "is_end": "2020-12-31T00:04:00Z",
+        "forward_start": "2021-01-04T00:00:00Z",
+        "forward_end": "2021-01-08T00:00:00Z",
+        "reporting_lag_seconds": 3600,
+        "label_available_at": "2021-01-10T13:00:00Z",
+        "label_orders": [
+          null,
+          null
+        ],
+        "revision_available_at": "2021-01-10T14:00:00Z",
+        "revision_order": null
+      },
+      {
+        "case": "revision_publication_late",
+        "is_end": "2020-12-31T00:05:00Z",
+        "forward_start": "2021-01-05T00:00:00Z",
+        "forward_end": "2021-01-08T06:00:00Z",
+        "reporting_lag_seconds": 3600,
+        "label_available_at": "2021-01-08T08:00:00Z",
+        "label_orders": [
+          null,
+          null
+        ],
+        "revision_available_at": "2021-01-10T13:00:00Z",
+        "revision_order": null
+      },
+      {
+        "case": "boundary_revision_only",
+        "is_end": "2020-12-31T00:06:00Z",
+        "forward_start": "2021-01-06T00:00:00Z",
+        "forward_end": "2021-01-08T12:00:00Z",
+        "reporting_lag_seconds": 3600,
+        "label_available_at": "2021-01-10T11:59:59Z",
+        "label_orders": [
+          null,
+          null
+        ],
+        "revision_available_at": "2021-01-10T12:00:00Z",
+        "revision_order": 4
+      },
+      {
+        "case": "boundary_ordered",
+        "is_end": "2020-12-31T00:07:00Z",
+        "forward_start": "2021-01-06T01:00:00Z",
+        "forward_end": "2021-01-08T13:00:00Z",
+        "reporting_lag_seconds": 3600,
+        "label_available_at": "2021-01-10T12:00:00Z",
+        "label_orders": [
+          2,
+          3
+        ],
+        "revision_available_at": "2021-01-10T12:00:00Z",
+        "revision_order": 4
+      },
+      {
+        "case": "boundary_missing_label_order",
+        "is_end": "2020-12-31T00:08:00Z",
+        "forward_start": "2021-01-06T02:00:00Z",
+        "forward_end": "2021-01-08T14:00:00Z",
+        "reporting_lag_seconds": 3600,
+        "label_available_at": "2021-01-10T12:00:00Z",
+        "label_orders": [
+          2,
+          null
+        ],
+        "revision_available_at": "2021-01-10T12:00:00Z",
+        "revision_order": 4
+      },
+      {
+        "case": "boundary_missing_revision_order",
+        "is_end": "2020-12-31T00:09:00Z",
+        "forward_start": "2021-01-06T03:00:00Z",
+        "forward_end": "2021-01-08T15:00:00Z",
+        "reporting_lag_seconds": 3600,
+        "label_available_at": "2021-01-10T12:00:00Z",
+        "label_orders": [
+          2,
+          3
+        ],
+        "revision_available_at": "2021-01-10T12:00:00Z",
+        "revision_order": null
+      }
+    ],
+    "snapshots": [
+      {
+        "case": "strict_time",
+        "as_of": "2021-01-10T12:00:00Z",
+        "order": null,
+        "included": [
+          "mature_before_cutoff",
+          "overlap_mature"
+        ]
+      },
+      {
+        "case": "label_order_equal",
+        "as_of": "2021-01-10T12:00:00Z",
+        "order": 3,
+        "included": [
+          "mature_before_cutoff",
+          "overlap_mature"
+        ]
+      },
+      {
+        "case": "revision_order_equal",
+        "as_of": "2021-01-10T12:00:00Z",
+        "order": 4,
+        "included": [
+          "mature_before_cutoff",
+          "overlap_mature"
+        ]
+      },
+      {
+        "case": "ordered_visible",
+        "as_of": "2021-01-10T12:00:00Z",
+        "order": 5,
+        "included": [
+          "mature_before_cutoff",
+          "overlap_mature",
+          "boundary_revision_only",
+          "boundary_ordered"
+        ]
+      },
+      {
+        "case": "one_ns_after",
+        "as_of": "2021-01-10T12:00:00.000000001Z",
+        "order": null,
+        "included": [
+          "mature_before_cutoff",
+          "overlap_mature",
+          "boundary_revision_only",
+          "boundary_ordered",
+          "boundary_missing_label_order",
+          "boundary_missing_revision_order"
+        ]
+      },
+      {
+        "case": "all_mature",
+        "as_of": "2021-01-13T12:00:00Z",
+        "order": null,
+        "included": [
+          "mature_before_cutoff",
+          "overlap_mature",
+          "crosses_cutoff",
+          "lag_not_mature",
+          "actual_publication_late",
+          "revision_publication_late",
+          "boundary_revision_only",
+          "boundary_ordered",
+          "boundary_missing_label_order",
+          "boundary_missing_revision_order"
+        ]
+      }
+    ],
+    "boundary_predicates": [
+      {
+        "snapshot_order": 2,
+        "available_evaluation_ids": [],
+        "revision_available": false
+      },
+      {
+        "snapshot_order": 3,
+        "available_evaluation_ids": [
+          "boundary_ordered-anchor-evaluation"
+        ],
+        "revision_available": false
+      },
+      {
+        "snapshot_order": 4,
+        "available_evaluation_ids": [
+          "boundary_ordered-anchor-evaluation",
+          "boundary_ordered-candidate-evaluation"
+        ],
+        "revision_available": false
+      },
+      {
+        "snapshot_order": 5,
+        "available_evaluation_ids": [
+          "boundary_ordered-anchor-evaluation",
+          "boundary_ordered-candidate-evaluation"
+        ],
+        "revision_available": true
+      }
+    ],
+    "validation_probes": [
+      "CandidateForwardRecord: label_available_at = nominal_maturity_at - 1ns; MetaRecordError(label precedes forward end/reporting lag)",
+      "SealedTaskRevision: revision_available_at = latest actual label publication - 1ns; MetaRecordError(revision precedes actual label availability)",
+      "SealedTaskRevision: one forward observation starts 1h late; MetaRecordError(forward window/metric/economics/base-account mismatch)"
+    ],
+    "corrections": {
+      "cases": [
+        "mature_before_cutoff",
+        "crosses_cutoff"
+      ],
+      "available_at": "2021-01-14T12:00:00Z",
+      "later_snapshot_at": "2021-01-14T12:00:00.000000001Z",
+      "candidate_forward_sharpes": [
+        800,
+        -800
+      ],
+      "reason": "registered future outcome correction"
+    },
+    "purge_gap": {
+      "status": "UNIMPLEMENTED_NOT_A_CAU10_PASS",
+      "snapshot": "all_mature",
+      "protected_target_interval": [
+        "2021-01-09T12:00:00Z",
+        "2021-01-12T12:00:00Z"
+      ],
+      "interval_convention": "[start,end); all overlaps have nonzero width, so endpoint convention cannot change this reproducer",
+      "overlapping_cases_expected_excluded": [
+        "overlap_mature",
+        "crosses_cutoff",
+        "lag_not_mature"
+      ],
+      "expected_purged_included": [
+        "mature_before_cutoff",
+        "actual_publication_late",
+        "revision_publication_late",
+        "boundary_revision_only",
+        "boundary_ordered",
+        "boundary_missing_label_order",
+        "boundary_missing_revision_order"
+      ],
+      "minimal_reproducer": "Append the real overlap_mature revision, then MetaHistory.snapshot(as_of=2021-01-13T12:00:00Z, explicit permissions). Its [2021-01-07,2021-01-10) label overlaps the protected interval but is included. snapshot has no protected interval or purge-policy argument.",
+      "recommendation": "A future separately authorized typed target-interval/purge policy must specify overlap rules and provenance at the history/training boundary; no production change, generic gap substitute, model fit or CAU-09 activation claim in this task."
+    }
+  }
+}
