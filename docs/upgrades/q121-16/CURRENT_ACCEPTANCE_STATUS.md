@@ -8,6 +8,21 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**24 November: actual-work correction and bounded owner closure.**
+[Reconciliation](FINAL_WORK_AND_OWNER_RECONCILIATION.md) and
+[structured disposition](final_work_owner_result.json) supersede the stale
+missing-14-per-arm summary below. Four installed reductions were already
+certified on23November; complete independent readback now joins them to the
+unchanged current reducer. Five applicable whole-work coordinates are measured;
+callbacks stay N/A/null, original raw null ledgers/historical R04UNKNOWN stay.
+The78-account direct audit owner remains applicable on selected unchanged
+preparation/bridge/native dependencies. Five new APF/StudySink lifetime source
+nodes PASS,0finance/optimizer/fit/build/reduction replay. All650current sources,
+exact artifacts/RECORD/privacy rechecked.178/3/129 unchanged; remaining literal
+compositions/final dependency graph remain real work, not approved limits.
+R05INCONCLUSIVE,16.6notreopened,16.7/16.8OPEN; noCI/release. Host custody is
+separately indexed by the terminal receipt.
+
 **24 November: consolidated coverage and two actual causal profiles.**
 [Current handoff](FINAL_COVERAGE_AND_CI_READINESS.md),
 [register](effective_requirement_register_final_coverage.json),

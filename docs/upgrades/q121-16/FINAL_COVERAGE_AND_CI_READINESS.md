@@ -5,6 +5,12 @@ This is the consolidated current handoff, not another phase or a release grant.
 Q121-16.6 remains scoped complete. No push, CI, merge, tag, publication or
 production activation is authorized or performed by this work.
 
+**Current correction:** [work/owner reconciliation](FINAL_WORK_AND_OWNER_RECONCILIATION.md)
+authenticates four already-qualified complete mature-pair reductions and the
+78-account direct audit owner on their unchanged selected dependencies. Five
+additional source-only APF/StudySink lifetime nodes PASS. No account, optimizer,
+reduction or build is repeated; historical raw nulls/FAILs and R05 remain intact.
+
 ## Current Decision
 
 The original register is preserved: **310 records, 734 fields, 96 work packages
@@ -42,8 +48,8 @@ for every feature/scaler/beta/volatility-surface/impact producer.
 
 | Area | Required disposition; no smaller substitute |
 | --- | --- |
-| R04 actual work | Mature arms retain14 generation-to-consumer gaps each. Whole-work counters remain unavailable, not zero or invented totals. Lost original public/RNG provenance cannot be reconstructed from a shared seed. Preserve native subtotals separately. |
-| R07 ownership/reset/soak | Existing actual dict/typed reset, immutable snapshots, cancellation and in-process continuation keep their exact scope. They do not establish every prepared/reactive/package/portfolio/APF/StudySink owner, durable financial checkpoint or all long-soak compositions. |
+| R04 actual work | The prior missing-14-per-arm statement is superseded: four certified full reductions qualify exact pre-task rejections, five measured coordinates and callback N/A. Original raw unavailable totals and lost first-shadow provenance remain historical, not reconstructed. Other literal route/composition joins are not automatically qualified. |
+| R07 ownership/reset/soak | Direct audit's 78 actual accounts and five new APF/StudySink source-lifetime nodes qualify their exact owners. Existing dict/typed reset, snapshots, cancellation and in-process continuation retain their scope. These do not establish durable financial restore or every persistent-owner composition. |
 | Economic/package combinations | Remaining literal fee/debt/FX/receipt, pending-hedge, RFQ/refusal and terminal-obligation combinations need exact joined witnesses/current reached dependencies. Separate passing accounts cannot be added together as one combined proof. |
 | APF/report combinations | Some same-dossier clone-budget/score isolation, sample/heatmap, open-MTM/duration, role/confirmation and matched resource/netting counterfactuals remain unjoined. A descriptive return screen is not shared-account execution. |
 | Final matrix | Every row has a recorded disposition. OPEN is still incomplete acceptance, not a new approved limit. The96 work-package role ledger remains distinct from whole linked-requirement PASS. |

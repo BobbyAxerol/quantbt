@@ -12,8 +12,13 @@ CAU-11/14have seven once-only exact-artifact native accounts/two installed nodes
 and independent refit/LCG/financial-prefix/continuation accounting;50fills,
 15tiny caller mean/std updates,0optimizer/rebuild/old-account replay. CAU-08
 and129original records remainOPEN; none becomes an approved limit merely by
-being listed. R04has14generation-consumer gaps/arm and unavailable whole-work
-counts; R07remaining owners/restore/soak are not proved by reset alone. Existing
+being listed. The prior R04 statement about14generation-consumer gaps/arm and
+unavailable whole-work counts was stale, superseded by the
+[current work/owner reconciliation](FINAL_WORK_AND_OWNER_RECONCILIATION.md):
+four previously-qualified full reductions close those exact pre-task rejection
+joins. R07's78-account direct audit owner and five new APF/StudySink lifetime
+nodes qualify selected scope; other owner compositions and durable restore are
+not proved by reset alone. Existing
 economic/APF combination and applicability residuals are explicit. Current
 650packaged sources/artifacts/privacy are checked without rebuilding unchanged
 code. R05INCONCLUSIVE,16.6notreopened,16.7/16.8OPEN; noCI/release authorization.
