@@ -5,6 +5,25 @@ P0--P3 and the continuing completion contract. New finite control results are
 named below; historical OPEN headings do not revoke later scoped witnesses.
 This register does not waive missing requirements or certify full-phase PASS.
 
+**Latest: original-clause main adjudication and bounded current executions.**
+[Report](ORIGINAL_CLAUSE_ADOPTION_REPORT.md),
+[register](effective_requirement_register_original_clauses.json),
+[manifest successor](original_clause_manifest_joins.json).
+All273previouslymain-open records have a main disposition or specific next
+action. Effective310/734counts are97selected profiles/3accepted limits/210OPEN.
+These are not210bugs or financial runs. Eight original tests plus five admitted
+compositions yield14positive public results and one expected native rejection;
+no optimizer, study, successful-account replay or wheel build. Full/partial
+triangle, working/pending hedge, actual retention-policy parity and saved-count
+NAV now have scoped current evidence. Market-style base-fee, exact63x0.8 hedge,
+late-fill-after-ack and incomplete-statistics population remain examples of
+genuinely separate missing compositions; other rows need exact current joins.
+R05INCONCLUSIVE and accepted data/fidelity/activity boundaries stay unchanged.
+16.6notreopened;16.7/16.8/five-manifest/handoffOPEN. Host two-read terminal is
+separately required byindex; noCI/push/release/default promotion.
+
+The37-profile paragraph below is the preserved preceding checkpoint.
+
 **Latest: both named runtime blockers have scoped dispositions.**
 [Report](CORRECTNESS_BLOCKER_REPAIR_REPORT.md),
 [register](effective_requirement_register_correctness.json),

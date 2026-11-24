@@ -57352,6 +57352,28 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Original-clause main decisions and current compound controls /2026-11-24UTC:**
+[Admission](../docs/upgrades/q121-16/ORIGINAL_CLAUSE_ADOPTION_BATCH_ADMISSION.md),
+[control roster](../docs/upgrades/q121-16/ORIGINAL_COMPOUND_CURRENT_ADMISSION.md),
+[report](../docs/upgrades/q121-16/ORIGINAL_CLAUSE_ADOPTION_REPORT.md),
+[register](../docs/upgrades/q121-16/effective_requirement_register_original_clauses.json),
+[manifest joins](../docs/upgrades/q121-16/original_clause_manifest_joins.json).
+All273previouslymain-open records reviewed;310IDs/734original fields preserved.
+97selected literal profiles/3accepted limits/210OPEN, not210bugs or newruns.
+Eight unchanged original tests and five prospective compositions produce
+15public attempted calls:14positive results/one exact native configuration
+rejection. Full outputs precede assertions; independent posting/count/NAV,
+actual callback/report parity, full/partial triangle, pending hedge commitments
+and score/compact versus retained audit pass. No successful account/study rerun,
+optimizer/fit/JIT/build/download or package-source change. Common-grid exact
+negative is one new source node/twoexecutions after one seal successor.
+Source/cold harness FAILs and costs retained; no financial retry. Existing
+coreee115/native d8 unchanged. Market-style base-fee,63x0.8,late-after-ack and
+incomplete-population literal gaps remain separate. Actual terminal host/two
+protected reads and exact inactive cleanup are required bydecision index.
+16.6scopedcomplete;16.7/16.8/fivemanifest/handoffOPEN,R05INCONCLUSIVE;
+noCI/push/release/defaultpromotion or whole-guidePASS.
+
 **Effective main310/734register and readonly assertion /2026-11-24UTC:**
 [Admission](../docs/upgrades/q121-16/FINAL_MAIN_ADOPTION_ADMISSION.md),
 [readonly amendment](../docs/upgrades/q121-16/FINAL_READONLY_SOURCE_WITNESS_ADMISSION.md),

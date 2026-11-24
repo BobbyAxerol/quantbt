@@ -8,6 +8,23 @@ Historical reports retain their original bytes and time-specific dispositions.
 
 ## Latest Phase Disposition
 
+**24 November: original-clause main review and exact compound controls.**
+[Report](ORIGINAL_CLAUSE_ADOPTION_REPORT.md) /
+[effective register](effective_requirement_register_original_clauses.json) /
+[decision index](original_clause_adoption_result.json).
+All273previouslymain-open records reviewed; all310IDs/734fields preserved.
+97selected literal profiles,3accepted limitations,210main literal/applicability
+records stillOPEN, not210bugs or new optimizer jobs. Eight unchanged original
+tests and five prospective compositions give15attempted public financial calls:
+14positive results/one exact native L1 rejection; no completed account/study
+rerun, optimizer/fit/JIT/build/download. Cold money/count/NAV and actual callback
+parity pass; full/partial triangle and three retention policies now have current
+evidence. Coreee115/native d8 unchanged. Limits remain explicit, R05numerically
+INCONCLUSIVE,16.6scoped complete,16.7/16.8/five-manifest/handoff/releaseOPEN.
+Terminal host/two-read cleanup is separately required byindex; noCI/release.
+
+The37-profile entry below is the preserved preceding checkpoint.
+
 **24 November: publication repair and union-capacity successor qualified.**
 [Report](CORRECTNESS_BLOCKER_REPAIR_REPORT.md) /
 [result](correctness_blocker_repair_result.json) /
