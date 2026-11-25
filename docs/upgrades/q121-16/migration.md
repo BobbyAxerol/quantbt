@@ -16,6 +16,24 @@ silently upgrades every existing account/endpoint into a native-currency run.
 
 ## Supported Contract Selection
 
+The [TP/limit audit](TP_LIMIT_MATCHER_AUDIT_REPORT.md) confirms that the frozen
+V2/V3 unordered event model can report a same-bar TP from extrema before a
+limit entry. Core version changes alone do not replace a caller's hardcoded
+V3. The new `UnorderedOHLCVWarning` supports refusal before account creation;
+default reports expose `ohlcv_execution_assumptions_v1` and distinguish modeled
+paths from observed order. These diagnostics do not repair V3's financial
+sequence or alter its reproducibility contract.
+
+For explicit orders or object callbacks select `event_driven_chronological`
+with actual opening clocks and close-labeled data. `profile="audit"` owns
+report_level/reactive_kernel_mode; omit those low-level overrides on this
+facade. Numeric/sparse V4 remains unsupported and rejects; use the supported
+object callback route explicitly. Existing bar/strategy timestamp labels,
+session cutoffs and expiry boundaries need their own verified data contract.
+Do not infer duration across gaps or reinterpret open-labeled data as closes.
+V4 can legitimately change fills/PnL from V3; old reference outcomes remain
+historical. Market-entry brackets do not supply limit-entry behavior.
+
 For new OHLCV work use the explicit chronological constructors described in
 [OHLCV execution](../../ohlcv_execution.md). `event_driven_chronological`
 requires a typed opening-clock/path request; `intrabar_bracket_chronological`

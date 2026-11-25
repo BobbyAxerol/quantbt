@@ -1,5 +1,21 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+**25 November: TP/limit risk confirmed in current V2 and V3.**
+[Audit](TP_LIMIT_MATCHER_AUDIT_REPORT.md) and
+[result](tp_limit_matcher_audit_result.json) qualify the named current V4
+scenarios and expose unsafe legacy whole-bar sequencing. Parent/OCO does not
+prevent pre-entry extrema from becoming a V2/V3 same-bar TP. Both Python/Rust
+and the supplied object/numeric/sparse caller reproduce it. Legacy numerics
+remain frozen; the new pre-execution warning can be made an error, default
+reports expose assumptions, and an explicit object V4 migration passes8cells.
+548source/architecture PASS,120tiny public financial calls,188retained fills/
+480money-position marks,13cells per exact installed target.899engine/340bridge
+units are unchanged-source reuse only. Original FAILs and three zero-account
+constructor-refusal debit corrections stay. Missing real snapshot prevents
+historical342case/18run requalification. V4 remains a declared path,not observed
+venue chronology. Original181/3/126,16.6,R05 unchanged; whole16.8OPEN. Final
+host custody required; noCI/release or unrelated arb/book/FFI work.
+
 **25 November: automatic outcome/accounting successor qualified in named scope.**
 [Current matrix](OHLCV_EXECUTION_MATRIX.md),
 [report](OUTCOME_ACCOUNTING_COMPLETION_REPORT.md) and

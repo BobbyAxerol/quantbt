@@ -1,5 +1,17 @@
 # Remaining Execution Acceptance Burndown
 
+**25 November: current TP/limit counterexample disposition.**
+[Audit](TP_LIMIT_MATCHER_AUDIT_REPORT.md) confirms unsafe V2/V3 unordered
+same-bar entry/TP sequencing; both backends and parent/OCO are affected. This
+supersedes any inference that completed outcome accounting makes legacy fills
+chronological. New warnings/refusal/report notices and explicit V4 object
+migration are qualified in named scope;120financial public calls/188retained
+fills/480marks,548pure source nodes and both13cell installed cohorts. No change
+to legacy financial rules or native source; old899/340unit evidence is scoped
+reuse. Historical strategy coverage remains unqualified without its missing
+market snapshot. Original181/3/126 and broad phase obligations stay. No new
+optimizer/long replay/native build or unrelated arb/book/FFI; noCI/release.
+
 **25 November owner priority: OHLCV before arb/book/FFI.**
 Use the [current route matrix](OHLCV_EXECUTION_MATRIX.md) and
 [outcome/accounting successor](OUTCOME_ACCOUNTING_COMPLETION_REPORT.md).

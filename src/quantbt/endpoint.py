@@ -4901,7 +4901,9 @@ def format_metrics_report(report: Dict, *, display_version: str = "closed_outcom
 
     legacy = _format_metrics_report_legacy_v1(legacy_population_labels_for_display(report))
     section = format_closed_outcomes_section(report.get("closed_outcomes_v1"))
-    return legacy + "\n" + section + "\n"
+    assumptions = report.get("ohlcv_execution_assumptions_v1")
+    notice = "" if not assumptions else "\nExecution model: " + assumptions["summary"] + "\n"
+    return legacy + notice + "\n" + section + "\n"
 
 
 def _format_metrics_report_legacy_v1(report: Dict) -> str:

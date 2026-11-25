@@ -7,6 +7,13 @@ separate a model's assumptions, actual retained proof and current artifact
 qualification. No legacy pending paragraph overrides a later named receipt.
 This is not whole-guide or arbitrage/book/FFI completion.
 
+Latest [TP/limit audit](TP_LIMIT_MATCHER_AUDIT_REPORT.md): current V2/V3 can
+reuse pre-entry extrema for a same-bar TP,including parent/OCO. Treat those
+legacy routes as unsuitable for new intrabar-causality claims. The new warning
+can refuse them before execution; reports expose modeled/observed boundaries.
+Current core581887a7/native496e22f3 qualifies the named V4/caller/price/retention
+controls,not a numerical repair of V2/V3 or observed-history certification.
+
 ## Endpoint and model selection
 
 All chronological paths are declared scenarios, never recovered tick history.
@@ -21,8 +28,8 @@ is an explicit close-execution assumption, not a next-open causal certificate.
 | `pct_equity` | Legacy equity-rebalance engine; its declared close/shift convention | Legacy paths/state statistics; no inferred episode/action roster | Reproduction only; not replaced by a chronology claim |
 | `signal_notional`, portfolio targets | Existing target/portfolio owners; target contract, sizing/shift/netting remain explicit | Retained path/metric contract; a target path alone is not a closed-action ledger | No automatic change of target economics; use event chronology for explicit ordered fills |
 | Grid/DCA legacy adapters | Existing bar adapters and their limit/path assumptions | Original retained outputs; no invented campaign membership | Legacy reproduction; no universal ordered-bar certification |
-| `orders`, `native_event_lifecycle`, reactive/event facade, V2 | Python/Rust event owners; next eligible close, unordered-OHLC legacy | Score/compact/audit have separate facts; outcome only with admitted typed source | Frozen V2, not chronology; original gate results remain historical |
-| Same families, V3 next-open | Same owners; open fill with legacy risk ordering | First-ambiguity history independent of eventual fill; detailed authority depends on retention | Frozen historical contract; opening fill price alone is not corrected risk ordering |
+| `orders`, `native_event_lifecycle`, reactive/event facade, V2 | Python/Rust event owners; next eligible close, unordered-OHLC legacy | Source8counterexamples confirm possible pre-entry-extrema TP; warning/refusal and explicit unordered notice; no inferred episode authority | Frozen reproduction; unsuitable for new intrabar-causality claims,not repaired by parent/OCO |
+| Same families, V3 next-open | Same owners; open fill with legacy risk ordering | Static and supplied object/numeric/sparse caller reproduce unsafe sequence; per-fill NONE is not joint chronology proof | Frozen reproduction with new warning; migrate explicitly to V4/object. Numeric V4 remains unsupported |
 | `event_driven_chronological`, static Python | Existing event facade and V4 owner, explicit opens and joint OHLC/OLHC | Audit default; committed fill/fee/funding source, every-mark reconciliation and shared automatic net episodes | Explicit local selection; current4fca core source/installed proof and prior chronology gates |
 | Same factory, callback Python | Same V4 account; decisions after received completed-bar observations | Same automatic audit facts; callback policy is caller owned | Source and both installed targets; no bar-open future H/L/C/V access |
 | Same factory, static/callback Rust | Existing V4 native step/batch owner, capability gated | Audit/default net episode source; score does not manufacture omitted ledger | Explicit Rust only, no `auto` performance promotion; inherited scoped numeric joins, new496e artifact changes financial-audit namespace |
@@ -60,7 +67,7 @@ report; prior installed counts below are not new executions on the latest pair.
 | Recorded callback/cancel/retry | [Lifecycle](RECORDED_LIFECYCLE_PUBLIC_REPORT.md), [algorithm](RECORDED_ALGORITHM_PUBLIC_REPORT.md) | Original complete output/error witnesses joined; pending policy/debt is preserved even when money is flat |
 | Selected WFO policy/holdout | INTRABAR_POLICY_HANDOFF_REPORT: 27 saved requests, two holdout accounts, identical audit/minimal money | Named reset-flat handoff done; continuous carried deployment is not supplied by this fixture |
 | Official episode/action display/export | [FillReplay](EXECUTED_OUTCOMES_REPORTING_REPORT.md), [callback](EVENT_OUTCOMES_CALLBACK_REPORT.md), [scope](WFO_OUTCOME_SCOPE_REPORT.md), [older installed pair](INSTALLED_EXECUTION_REPORT.md) | Unchanged producers/reducers and original complete saved witnesses joined; new Rust factory net counts/PnL/win rates verified on both current targets |
-| Current artifacts/migration | [Prior checkpoint](OHLCV_EXECUTION_CLOSURE_REPORT.md), [latest outcome successor](OUTCOME_ACCOUNTING_COMPLETION_REPORT.md) and exact producer/consumer receipts | Prior pair14 cells retained; latest pair9 bar/21 financial cases per target, full fills/marks/cash/outcome and source parity. Final host custody is separate |
+| Current artifacts/migration | [Prior checkpoint](OHLCV_EXECUTION_CLOSURE_REPORT.md), [outcome successor](OUTCOME_ACCOUNTING_COMPLETION_REPORT.md), [current TP/limit audit](TP_LIMIT_MATCHER_AUDIT_REPORT.md) | Preserve prior scoped cohorts; latest pair13target cells each,548pure tests and full source/RECORD/origin plus120financial-call readback. New diagnostics change report payloads; final host custody separate |
 | Matched performance and broader continuity | Original 16.7 R04/R05 and per-record dispositions | Not closed by these tiny conformance controls. R05 stays numerical INCONCLUSIVE; no universal runtime, continuous carried deployment or arbitrary causal strategy claim |
 
 The 26 retained gate groups have two private join receipts:

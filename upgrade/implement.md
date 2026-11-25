@@ -57354,6 +57354,32 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Owner TP/limit counterexample audit /2026-11-25UTC, named local qualification.**
+[Admission](../docs/upgrades/q121-16/TP_LIMIT_MATCHER_AUDIT_ADMISSION.md) follows
+7ba6f33 and the supplied private strategy/report. Reproduce same-bar limit-entry/
+TP ordering on V3 and current V4 Python/Rust, parent/OCO and independent orders;
+verify price constraints, actual accounting, callback/retention and affected
+intrabar routes through named prospective controls. A modeled candle path is
+not observed trade chronology. Preserve all raw/FAIL/work, no private alpha in
+Git, no long strategy replay without its missing data/finite admission. Repair
+reached defects with regression before adoption.192whole-lane public cap;
+24initial cells and subsequent prospectively registered rosters total120calls.
+Source/artifact/migration and host cleanup are required.
+Result: [report](../docs/upgrades/q121-16/TP_LIMIT_MATCHER_AUDIT_REPORT.md) /
+[evidence](../docs/upgrades/q121-16/tp_limit_matcher_audit_result.json).
+Current V2/V3 Python/Rust,parent/OCO and supplied V3 object/numeric/sparse
+caller reproduce unsafe pre-entry-extrema TP. Legacy numerics are retained;
+new warning/refusal and report assumptions expose the risk. V4 follows its
+declared path; the explicit-clock object migration passes8actual controls.
+548pure source/architecture PASS;120financial public calls,188retained fills/
+480marks,13cases on each exact installed target. Native899/340units are
+unchanged-source reuse,0newnativebuild. Current663source core581887a7/native
+496e22f3 qualified only for named profiles. Seven original FAILs and three
+zero-account constructor-refusal debit corrections remain. Historical342case/
+18run claims need the absent real market snapshot; no observed-path claim.
+Terminal host two-read cleanup required in tp-limit-matcher-audit-01/closure.
+NoCI/release or unrelated arb/book/FFI; existing181/3/126 and owner hunk unchanged.
+
 **Owner continuation /2026-11-25UTC: finish outcome authority and accounting.**
 [Admission](../docs/upgrades/q121-16/OUTCOME_ACCOUNTING_COMPLETION_ADMISSION.md)
 continues from228d9c1: connect committed Python/Numba audit facts to automatic

@@ -4,6 +4,39 @@ Use the chronological constructors for a new ordered-bar experiment. They
 select the existing account owners with explicit path assumptions and audit
 retention. They do not infer ticks or order-book liquidity from candles.
 
+## Limit entry and a TP in the same candle
+
+The legacy V2/V3 event routes can reuse a candle's extrema from before a limit
+entry. Parent activation/OCO alone does not resolve that ordering. For example,
+buy limit100/TP103/SL98 on O102/H103.5/L99.5/C100.5 remains open on OHLC:
+the high happened before entry. It closes at TP on OLHC. V3 slot matching can
+return entry100 then TP103 for both possible histories. It is unsuitable as
+proof of intrabar causality. Changing the package version does not migrate an
+adapter that explicitly requests V3.
+
+Legacy event configuration now emits `UnorderedOHLCVWarning` before execution.
+To refuse those models in a research process:
+
+```python
+import warnings
+from quantbt import UnorderedOHLCVWarning
+
+warnings.simplefilter("error", UnorderedOHLCVWarning)
+```
+
+Select V4 below and supply actual opening clocks and close-labeled data. Its
+OHLC/OLHC path is still an explicit scenario. Smaller bars/trade prints can
+resolve ordering only where their coverage and remaining ambiguity permit it.
+Missing finer data is not permission to call a chart-level slot outcome an
+observed fill. A per-fill ambiguity code of NONE does not certify the joint
+entry/exit sequence.
+
+The default full report adds `ohlcv_execution_assumptions_v1`, and the default
+text formatter displays it. Explicit `legacy_v1` text reproduction is retained.
+See the [current TP/limit audit](upgrades/q121-16/TP_LIMIT_MATCHER_AUDIT_REPORT.md).
+
+## Explicit chronological selection
+
 ```python
 from quantbt import QuantBTEndpoint, ChronologicalOHLCV1
 
@@ -33,6 +66,11 @@ maintenance/protection in path order. It does not force a terminal exit by
 default; request `close_on_last_bar=True` only when that is your experiment.
 Reference/Numba/Rust remain separate explicitly selected backends. Multi-TP and
 net-outcome reporting require the selected backend's actual capabilities.
+The bracket family enters at its eligible open; it cannot represent the
+strategy's limit entry by replacing a signal or supplying a TP level. Use the
+event route for explicit limit, stop-limit and parent/OCO orders. In V4 a buy
+limit fill is capped at its limit price and a sell fill is floored there,
+including the declared adverse-slippage model; gap improvement stays explicit.
 The event constructor defaults to Python; Rust is an explicit capability-gated
 choice, not a speed promise. Existing legacy constructors/contract IDs retain
 their historical financial conventions.

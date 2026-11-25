@@ -293,6 +293,8 @@ class NativeEventConfig:
             object.__setattr__(self, "backend_policy", selected_policy)
         if self.prepared_cache_max_bytes < 0 or self.prepared_cache_max_entries < 0:
             raise ValueError("prepared cache budgets must be >= 0")
+        from ..core.ohlcv_sequence_notice import warn_legacy_sequence
+        warn_legacy_sequence(clock.contract_id)
 
     @property
     def chronology(self) -> Optional[ChronologicalOHLCV1]:
@@ -2990,7 +2992,10 @@ class NativeEventBackend:
 
         selection = self._backend_selection if selection is None else selection
         from ..core.order_ambiguity import native_order_ambiguity_request_metadata
+        from ..core.ohlcv_sequence_notice import sequence_assumptions
         return {
+            "ohlcv_execution_assumptions_v1": sequence_assumptions(selection.promotion.execution_contract_id,
+                path=None if self.config.chronology is None else self.config.chronology.path),
             "native_event_backend_requested": selection.requested,
             "native_event_backend_resolved": selection.resolved,
             "native_event_rust_available": bool(selection.extension.available),

@@ -619,4 +619,8 @@ def full_report(result: BacktestResult, trading_days: int = 365) -> Dict:
         trading_days=trading_days,
     )
     report["closed_outcomes_v1"] = completed_outcome_metrics(result)
+    from ..core.ohlcv_sequence_notice import assumptions_from_result
+    assumptions = assumptions_from_result(result)
+    if assumptions is not None:
+        report["ohlcv_execution_assumptions_v1"] = assumptions
     return report
