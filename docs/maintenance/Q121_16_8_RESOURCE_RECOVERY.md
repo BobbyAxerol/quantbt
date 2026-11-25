@@ -69,3 +69,9 @@ The cleanup worker's `result.json` status is
 must additionally bind the completed log, publication transition and this
 report. This storage receipt does not certify adaptive accounting/outcome,
 final regression, wheel/sdist consumers or whole16.8acceptance.
+
+## Later capacity snapshot
+
+See [the stronger recovery receipt](Q121_16_8_RESOURCE_RECOVERY_02.md) for the
+next incremental cleanup and its measured available space. The historical
+measurements above remain unchanged.
