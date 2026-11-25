@@ -57354,6 +57354,28 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Owner priority /2026-11-25UTC: OHLCV execution/reporting first.**
+[Bounded admission](../docs/upgrades/q121-16/OHLCV_EXECUTION_CLOSURE_ADMISSION.md)
+requires the current endpoint/contract/backend/retention/outcome/default/artifact
+matrix and original P0--P3 gate reconciliation before returning to arbitrage,
+order-book or FFI backlog. Inspect carry-in/correction/async/scope/cost authority;
+reuse completed accounts/studies, admit only missing controls, and qualify
+discoverable corrected entry points before local adoption. No new account engine,
+implicit OHLC tick path, historical FAIL rewrite or blanket phase PASS.
+16.6 stays closed, R05 INCONCLUSIVE; no CI/push/release. This priority changes
+work order, not original 310/734/96 requirements or unrelated owner edits.
+
+Named result: [matrix](../docs/upgrades/q121-16/OHLCV_EXECUTION_MATRIX.md) /
+[report](../docs/upgrades/q121-16/OHLCV_EXECUTION_CLOSURE_REPORT.md).
+415source/3captureguard tests and28complete two-target public outputs qualified;
+independent56fills/84marks,0optimizer/nativebuild/completedaccount replay.
+29actual public invocations include one uncertified partial; two harnessFAILs
+and the original omitted raw capture remain explicit. New chronological factory
+selection is available locally; existing owners/default IDs remain stable.
+Broader carry-in/correction/async native action authority staysOPEN,not silently
+waived. Current artifact/source joins and final host custody are required;
+remaining arb/book/FFI is not resumed by this scoped result.
+
 **APF reporting closure /2026-11-24UTC; current round, no new phase:**
 [Report](../docs/upgrades/q121-16/APF_REPORTING_QUALIFICATION_REPORT.md),
 [register](../docs/upgrades/q121-16/effective_requirement_register_apf_reporting.json),

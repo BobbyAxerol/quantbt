@@ -1,5 +1,11 @@
 # Fast Intrabar Bracket And Fill Replay
 
+For a new declared-path experiment, use
+[`QuantBTEndpoint.intrabar_bracket_chronological`](ohlcv_execution.md).
+It requires OHLC/OLHC, uses post-fee entry admission and ordered maintenance,
+and defaults to audit without forced terminal close. The historical examples
+below preserve their original factory/default reproduction contract.
+
 Optional meta-enabled WFO uses the existing financial endpoint through
 `QuantBTEndpoint.walk_forward(execution_endpoint=financial, target_mode="intrabar", ...)`.
 The [stable typed call and fold-account contract](meta_selection/EXECUTION_WFO.md)

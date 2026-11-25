@@ -16,6 +16,15 @@ silently upgrades every existing account/endpoint into a native-currency run.
 
 ## Supported Contract Selection
 
+For new OHLCV work use the explicit chronological constructors described in
+[OHLCV execution](../../ohlcv_execution.md). `event_driven_chronological`
+requires a typed opening-clock/path request; `intrabar_bracket_chronological`
+requires OHLC/OLHC and defaults to audit with no terminal flatten. Both reuse
+existing owners. Legacy V2/V3 and intrabar factories retain their old defaults;
+package version alone does not select corrected chronology. Missing episode or
+async-action authority stays unavailable. Current installed qualification is
+scoped by the [matrix](OHLCV_EXECUTION_MATRIX.md), not a blanket artifact claim.
+
 The candidate adds read-only APF `sample_coverage()` / `research_warnings()`
 projections and `plot(view="coverage")`; existing plot routing stays unchanged.
 Normalized panels add bounded `worst_periods` and `drawdown_reporting` fields,

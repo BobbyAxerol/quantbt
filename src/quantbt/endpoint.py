@@ -1394,6 +1394,28 @@ class QuantBTEndpoint:
         )
 
     @classmethod
+    def intrabar_bracket_chronological(
+        cls, *, path: str, backend: str = "rust", close_on_last_bar: bool = False,
+        report_level: str = "audit", **kwargs,
+    ) -> "QuantBTEndpoint":
+        """Use the corrected declared-path bracket on an existing owner.
+
+        ``path`` must be OHLC or OLHC: this is a modeled path, not observed
+        tick order. The contract includes post-entry-fee admission and ordered
+        maintenance/protection. No terminal flatten occurs unless requested.
+        ``backend`` selects rust, numba or reference explicitly. Multi-TP and
+        automatic net-outcome reporting retain each owner's capability limits.
+        """
+        from .planning.ohlcv_entrypoints import bracket_options
+
+        factories = {"rust": cls.intrabar_bracket_rust, "numba": cls.intrabar_bracket,
+                     "reference": cls.intrabar_bracket_reference}
+        if backend not in factories:
+            raise ValueError("chronological bracket backend must be rust, numba or reference")
+        return factories[backend](report_level=report_level,
+            **bracket_options(path, close_on_last_bar, kwargs))
+
+    @classmethod
     def fill_replay(
         cls,
         *,
@@ -1557,6 +1579,24 @@ class QuantBTEndpoint:
         if str(input_mode).lower().strip() == "strategy":
             return cls.native_event_strategy(**resolved)
         return cls.native_event_lifecycle(**resolved)
+
+    @classmethod
+    def event_driven_chronological(
+        cls, *, chronology, input_mode: str = "strategy", profile="audit",
+        backend: str = "python", **kwargs,
+    ) -> "QuantBTEndpoint":
+        """Select V4 on the existing event facade with explicit bar clocks.
+
+        Supply ``ChronologicalOHLCV1(opening_ns=..., path="OHLC"|"OLHC")``;
+        data timestamps name closes. This uses the existing static/callback
+        account owner, with full eligible modeled quantity and last-price risk.
+        Python is the default; Rust is explicit and capability checked. No
+        observed book liquidity or exchange-native execution is inferred.
+        """
+        from .planning.ohlcv_entrypoints import event_options
+
+        return cls.event_driven(input_mode=input_mode, profile=profile, backend=backend,
+                                **event_options(chronology, kwargs))
 
     @classmethod
     def native_event_lifecycle(cls, **kwargs) -> "QuantBTEndpoint":

@@ -94,6 +94,11 @@ by the Python option. Default identity/accounting and legacy timing stay intact.
 
 ## Explicit Chronological V4 Candidate
 
+The discoverable `QuantBTEndpoint.event_driven_chronological` constructor
+selects this existing owner with a mandatory typed clock/path request and audit
+default. See [OHLCV execution](../ohlcv_execution.md). The legacy constructors
+keep their original defaults; no current-wheel version implies a clock switch.
+
 `ChronologicalOHLCV1` is a separate opt-in request for
 `event_lifecycle_v4_chronological`. It requires verified UTC opening clocks and
 a joint modeled `OHLC` or `OLHC` path. The preceding common sequence describes
