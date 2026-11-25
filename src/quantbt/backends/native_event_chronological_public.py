@@ -123,6 +123,12 @@ def project_result(result, *, session, commands, report_level):
     metadata["chronology_journal_retained"] = bool(session.retain_event_ledger)
     metadata["chronology_timestamp_semantics"] = "bar_close_label_with_modeled_phase_not_observed_ticks"
     metadata["chronological_liquidation_v1"] = session._chronology_liquidation
+    if any(command.close_group_on_flat_fill for command in commands):
+        metadata['fill_group_lifecycle_v1']=dict(
+            policy='close_group_on_flat_fill',scope='symbol_and_group',
+            closed_groups=sorted(session.closed_order_groups),
+            future_placements='reject',partial_reduction='keep_group_open',
+            backend='python',campaign_inventory_segregation=False)
     metadata["lifecycle_counters"].update(fill_count=int(session.fill_count),
         event_count=int(session.event_count), rejected_count=int(session.rejected_count),
         canceled_count=int(session.canceled_count))
@@ -179,6 +185,7 @@ def project_result(result, *, session, commands, report_level):
                 side=None if command.side is None else command.side.value,
                 order_type=None if command.order_type is None else command.order_type.value,
                 requested_qty=command.qty, reduce_only=command.reduce_only,
+                group_id=command.group_id,close_group_on_flat_fill=command.close_group_on_flat_fill,
                 working_qty=None if state is None else state.working_qty,
                 fill_qty=0.0 if state is None else state.executed_qty,
                 fill_price=0.0 if state is None else state.executed_price,
@@ -188,6 +195,8 @@ def project_result(result, *, session, commands, report_level):
                 reject_code=state.reject_code if state is not None else disposition[2] if executed else 0))
             if rows[-1]["reject_code"] == 8:
                 rows[-1]["reject_reason"] = "MIN_NOTIONAL_AT_ELIGIBLE_FILL_PRICE"
+            if rows[-1]['reject_code']==9:
+                rows[-1]['reject_reason']='ORDER_GROUP_CLOSED_AFTER_FLAT_EXIT'
         metadata["chronological_command_outcomes_v1"] = pd.DataFrame(rows)
         if report_level in {"standard", "audit"}:
             metadata["command_report"] = pd.DataFrame(rows)

@@ -16,6 +16,11 @@ Completed research/audit runs use the shared result/report surface. Explicit
 score/compact profiles retain only their documented outputs, not full audit data.
 
 This branch prepares **core 1.2.1 / native 0.4.4**, not a publication receipt.
+The explicit Python V4 static DCA cycle can retire pending safety orders when
+an exit makes the position flat. Select `cancel_pending_on_exit_v1` with declared
+reference prices and quantities; legacy defaults retain their documented risks.
+See [execution/migration](docs/conditional_execution.md) and the
+[general portfolio upgrade](docs/portfolio_execution_upgrade.md).
 The Q121 candidate adds typed native-currency ledger/debt/carry/product/order/
 liquidity/package contracts and read-only APF evidence analysis. Capability,
 data fidelity and accounting scope are explicit: modeled execution is not a
@@ -30,8 +35,8 @@ from quantbt import QuantBTEndpoint
 For OHLCV TP/SL/limit experiments, read
 [conditional execution and portfolio assumptions](docs/conditional_execution.md).
 Legacy V2/V3 can reuse pre-entry extrema; V4 requires explicit clocks/path.
-Portfolio targets do not execute conditional orders, and static DCA exits do
-not automatically cancel pending safety orders. The candidate exposes warnings,
+Portfolio targets do not execute conditional orders, and default legacy static
+DCA exits do not automatically cancel pending safety orders. The candidate exposes warnings,
 input refusals and report assumptions; no version upgrade silently changes the
 selected model. These are local candidate changes, not a release receipt.
 

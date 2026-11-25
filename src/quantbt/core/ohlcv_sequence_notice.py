@@ -21,7 +21,20 @@ def structured_dca_protection_assumptions(spec):
         return None
     if all(value is None for value in (spec.take_profit_price,spec.take_profit_pct,spec.stop_loss_price,spec.stop_loss_pct)):
         return None
+    if spec.cycle_policy=='cancel_pending_on_exit_v1':
+        return dict(schema='quantbt.static-dca.protection-assumptions.v2',
+            cycle_policy=spec.cycle_policy,exit_quantity_policy='max_planned_ladder_qty',
+            pending_safety_cancelled_on_exit=True,can_reopen_after_exit=False,
+            protection_follows_reopened_inventory=False,reference_price_source='explicit_predeclared',
+            take_profit_basis='static_full_planned_ladder',
+            summary='Python V4 retires the symbol/group atomically when an exit fill makes it flat. '
+                'Pending orders are cancelled and later placements in that group refuse. '
+                'Percentage TP uses the full planned ladder, not actual fill VWAP. '
+                'This is a static single-cycle model; adaptive DCA and segregated campaign inventory are unsupported.')
     return dict(schema='quantbt.static-dca.protection-assumptions.v1',
+        cycle_policy=spec.cycle_policy,
+        reference_price_source='explicit_predeclared' if spec.entry_price is not None else 'entry_bar_close',
+        take_profit_basis='static_full_planned_ladder',
         exit_quantity_policy='max_planned_ladder_qty',pending_safety_cancelled_on_exit=False,
         can_reopen_after_exit=True,protection_follows_reopened_inventory=False,
         summary='Static DCA exits use maximum planned quantity and OCO cancels exit siblings only. '

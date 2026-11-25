@@ -18,6 +18,8 @@ def run_score(backend, *, idx, symbols, compiled, market_arrays, opens_arr,
     profile = backend.config.chronology
     profile.validate_market(idx, market_arrays, opens_arr)
     ordered, timing = bind_commands(chronology=profile, compiled=compiled, idx=idx)
+    from ..core.order_group_policy import validate_fill_group_commands
+    validate_fill_group_commands(ordered,profile,backend.config.native_backend,backend.config.reactive_runtime)
     numeric = [initial, maint, slip, *contract_sizes, *leverages, *fee_rates]
     if not np.isfinite(numeric).all() or np.any(fee_rates < 0):
         raise ValueError("chronological scalar account/execution inputs must be finite and valid")

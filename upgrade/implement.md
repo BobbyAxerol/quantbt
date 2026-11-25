@@ -57354,6 +57354,35 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Owner DCA cycle/general portfolio continuation /2026-11-25UTC, afterdd4b681.**
+[Cycle admission](../docs/upgrades/q121-16/DCA_CYCLE_PORTFOLIO_ADMISSION.md) and
+[reached beta repair](../docs/upgrades/q121-16/PORTFOLIO_BETA_REPAIR_ADMISSION.md)
+implement explicit Python V4 `cancel_pending_on_exit_v1`, base-fill activation,
+fill-phase symbol/group closure, later-placement refusal and pre-mutation
+closed-group REPLACE refusal. Require declared reference/quantities, no entry-
+bar closing-price fallback; native/Nautilus/legacy clocks refuse the new policy.
+Preserve frozen defaults and original failed evidence. General
+[portfolio design](../docs/portfolio_execution_upgrade.md) reuses planning,
+prepared market, V4 account/matcher and result contracts; allocation methods,
+targets, orders, shared admission and campaign ownership remain distinct.
+Four pure red cases expose one-sided beta exposure retained by non-equity
+`beta_neutral`; explicit `beta_neutral_two_sided_v2` aligns two-pole/zero-beta
+behavior with the existing equity kernel. No financial kernel rewrite.
+Source28actual accounts (24DCA/lifecycle+4realNumba portfolio) pass named literal
+and cold fill/basis/PnL/cost/margin/outcome checks. Final1058source/architecture
+and399pure+7actual accounts per exact wheel/sdist-wheel target PASS. Whole42
+complete returns/94conditional fill-counter events/72retained fills/168marks
+read cold;8guarded FAILs and19valid prefix accounts retained. No account replay:23pre-guard
+tapes have no REPLACE and join by exact restored module AST; beta changes do
+not execute on DCA routes. Corecb0f14b2/sdist5dc9874f/native496e22f3 has666Python
+members:11changed/2added/653unchanged. Final publication and host two-read
+cleanup are required before local commit. Whole42financial actual/64cap,
+160MiBwhole disk/5GiBreserve and21:00UTC finite stop are registered. No default
+promotion, CI/release, unrelated arb/book/FFI or blanket16.8completion.
+Register181/3/126,16.6closed,R05INCONCLUSIVE and owner hunk unchanged.
+Result: [report](../docs/upgrades/q121-16/DCA_CYCLE_PORTFOLIO_REPORT.md) /
+[structured result](../docs/upgrades/q121-16/dca_cycle_portfolio_result.json).
+
 **Owner wider conditional/portfolio audit /2026-11-25UTC, afterdf086b1.**
 [Admission](../docs/upgrades/q121-16/PORTFOLIO_CONDITIONAL_AUDIT_ADMISSION.md):
 audit conditional input ownership across public OHLCV facades,especially shared

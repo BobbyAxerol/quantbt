@@ -2607,6 +2607,19 @@
     },
     "daily_and_event_drawdown_separate": true,
     "daily_valid_endpoints_per_account": 730,
+    "dca_cycle_portfolio_continuation": {
+      "ci_release": false,
+      "complete_returns": 42,
+      "installed_pure_per_target": 399,
+      "report": "docs/upgrades/q121-16/DCA_CYCLE_PORTFOLIO_REPORT.md",
+      "required_terminal": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/dca-cycle-portfolio-01/closure/final-validation.json",
+      "result": "docs/upgrades/q121-16/dca_cycle_portfolio_result.json",
+      "result_sha256": "3ad374e40c09e41838edd5ec8003d13c9a6a63fdb910bfa4e17c97c3cc0737f4",
+      "source_nodes": 1058,
+      "status": "PASS_NAMED_PYTHON_V4_CYCLE_AND_NUMBA_BETA_PROFILES",
+      "whole_phase_complete": false,
+      "whole_public_calls": 42
+    },
     "direct_target_lifetimes": {
       "actual_native_accounts": 13,
       "as_of": "2026-11-20",
@@ -5636,16 +5649,16 @@
     "ohlcv_owner_priority": "OHLCV execution/reporting before remaining arb/book/FFI tasks",
     "ohlcv_owner_priority_successor": {
       "ci_release": false,
-      "complete_returns": 132,
-      "native_units": "899_340_SCOPED_REUSE_NOT_NEW_RUNS",
-      "public_api_calls": 135,
-      "report": "docs/upgrades/q121-16/PORTFOLIO_CONDITIONAL_AUDIT_REPORT.md",
-      "required_terminal": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/portfolio-conditional-audit-01/closure/final-validation.json",
-      "result": "docs/upgrades/q121-16/portfolio_conditional_audit_result.json",
-      "result_sha256": "8d8b7f0084ac851d9236c27c05ca55a373fa87188d7409c4959c6e9275b8100c",
-      "source_nodes": 979,
-      "status": "NAMED_INPUT_REFUSALS_AND_DECLARED_MODELS_QUALIFIED_LEGACY_DCA_AND_STATIC_PROTECTION_LIMITS_EXPLICIT",
-      "whole_phase_complete": false
+      "complete_returns": 42,
+      "installed_pure_per_target": 399,
+      "report": "docs/upgrades/q121-16/DCA_CYCLE_PORTFOLIO_REPORT.md",
+      "required_terminal": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/dca-cycle-portfolio-01/closure/final-validation.json",
+      "result": "docs/upgrades/q121-16/dca_cycle_portfolio_result.json",
+      "result_sha256": "3ad374e40c09e41838edd5ec8003d13c9a6a63fdb910bfa4e17c97c3cc0737f4",
+      "source_nodes": 1058,
+      "status": "PASS_NAMED_PYTHON_V4_CYCLE_AND_NUMBA_BETA_PROFILES",
+      "whole_phase_complete": false,
+      "whole_public_calls": 42
     },
     "open_contract_finish": {
       "actual_work": {
@@ -9451,19 +9464,32 @@
       },
       "core_artifacts": {
         "sdist": {
-          "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/portfolio-conditional-audit-01/current-producer/artifacts-core/quantbt_engine-1.2.1.tar.gz",
-          "sha256": "fe9587c79b9174433f975b6a803f64bb6db5fc42ab2d2db37c39803ec0a541fb"
+          "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/dca-cycle-portfolio-01/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+          "sha256": "5dc9874fcf41133ca2170212e2c9416672595ed80b9693a7a8e5bd8d4f12e1e0"
         },
         "sdist-wheel": {
-          "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/portfolio-conditional-audit-01/current-producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
-          "sha256": "8a2f0507cd5692b1e171ed2eb0501b4339f1d493c6a0c9379765588b26bc4fcc"
+          "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/dca-cycle-portfolio-01/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+          "sha256": "cb0f14b257fcd53dc4128abc427cac170087c8ef1022b87c64f6f28bac69d356"
         },
         "wheel": {
-          "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/portfolio-conditional-audit-01/current-producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
-          "sha256": "8a2f0507cd5692b1e171ed2eb0501b4339f1d493c6a0c9379765588b26bc4fcc"
+          "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/dca-cycle-portfolio-01/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+          "sha256": "cb0f14b257fcd53dc4128abc427cac170087c8ef1022b87c64f6f28bac69d356"
         }
       },
-      "core_sha256": "8a2f0507cd5692b1e171ed2eb0501b4339f1d493c6a0c9379765588b26bc4fcc",
+      "core_sha256": "cb0f14b257fcd53dc4128abc427cac170087c8ef1022b87c64f6f28bac69d356",
+      "dca_cycle_portfolio_continuation": {
+        "ci_release": false,
+        "complete_returns": 42,
+        "installed_pure_per_target": 399,
+        "report": "docs/upgrades/q121-16/DCA_CYCLE_PORTFOLIO_REPORT.md",
+        "required_terminal": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/dca-cycle-portfolio-01/closure/final-validation.json",
+        "result": "docs/upgrades/q121-16/dca_cycle_portfolio_result.json",
+        "result_sha256": "3ad374e40c09e41838edd5ec8003d13c9a6a63fdb910bfa4e17c97c3cc0737f4",
+        "source_nodes": 1058,
+        "status": "PASS_NAMED_PYTHON_V4_CYCLE_AND_NUMBA_BETA_PROFILES",
+        "whole_phase_complete": false,
+        "whole_public_calls": 42
+      },
       "default_core_bridge": {
         "path": ".maturin/q121-16-8/attempt-002/information-native-01/source-applicability.json",
         "sha256": "ef86644b8e9e08ef10061e204a29216efb1dc0ca59d5c65c0f2da85db42a5cd7"
@@ -9662,6 +9688,26 @@
           "sha256": "908a06d152fd480b8966de3d8367bbd2d9a3792f224185e58cbdb1dae4a34dee"
         }
       },
+      "previous_dca_cycle_pair": {
+        "core_artifacts": {
+          "sdist": {
+            "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/portfolio-conditional-audit-01/current-producer/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+            "sha256": "fe9587c79b9174433f975b6a803f64bb6db5fc42ab2d2db37c39803ec0a541fb"
+          },
+          "sdist-wheel": {
+            "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/portfolio-conditional-audit-01/current-producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+            "sha256": "8a2f0507cd5692b1e171ed2eb0501b4339f1d493c6a0c9379765588b26bc4fcc"
+          },
+          "wheel": {
+            "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/portfolio-conditional-audit-01/current-producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+            "sha256": "8a2f0507cd5692b1e171ed2eb0501b4339f1d493c6a0c9379765588b26bc4fcc"
+          }
+        },
+        "core_sha256": "8a2f0507cd5692b1e171ed2eb0501b4339f1d493c6a0c9379765588b26bc4fcc",
+        "native_sha256": "496e22f3589a4e3d0fc9c940a10443b303b4885ee3f8d6da156295d4e9261fa9",
+        "scope": "NAMED_CONDITIONAL_PORTFOLIO_MODELS_AND_INPUT_AUTHORITY_ONLY_OLDER_RECORDS_KEEP_THEIR_OWN_SCOPE",
+        "terminal_required": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/portfolio-conditional-audit-01/closure/final-validation.json"
+      },
       "previous_default_core_bridge": {
         "path": ".maturin/q121-16-8/attempt-002/activation-binding-01/source-applicability-s2.json",
         "sha256": "067a41e1702c19f4ee31e9cd366139de96eaf43ad8c9fbf5734592d4b58a5514"
@@ -9724,8 +9770,8 @@
         "path": ".maturin/q121-16-8/attempt-002/apf-endpoint-weights-01/closure/final-validation.json",
         "sha256": "29d96b7de8d33d15535c54f5a5c788324d3a5f461182900074fac7da2fb5e0d0"
       },
-      "scope": "NAMED_CONDITIONAL_PORTFOLIO_MODELS_AND_INPUT_AUTHORITY_ONLY_OLDER_RECORDS_KEEP_THEIR_OWN_SCOPE",
-      "terminal_required": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/portfolio-conditional-audit-01/closure/final-validation.json",
+      "scope": "NAMED_PYTHON_V4_DCA_CYCLE_AND_NUMBA_BETA_ALLOCATION_ONLY_OLDER_RECORDS_KEEP_THEIR_SCOPE",
+      "terminal_required": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/dca-cycle-portfolio-01/closure/final-validation.json",
       "tp_limit_matcher_audit": {
         "ci_release": false,
         "native_units": "899_340_SCOPED_REUSE_NOT_NEW_RUNS",
@@ -9739,7 +9785,7 @@
         "whole_phase_complete": false
       }
     },
-    "latest_current_pair_current_source_qualified": "NAMED_CONDITIONAL_PORTFOLIO_AND_REPORTING_PROFILES_ONLY",
+    "latest_current_pair_current_source_qualified": "NAMED_DCA_CYCLE_BETA_ALLOCATION_AND_PURE_INPUT_REPORTING_PROFILES_ONLY",
     "latest_financial_source_commit": "3bfdc75",
     "latest_fixed_scope_source_seal": ".maturin/q121-16-5/attempt-001/night-packet-a-v2/N06/round-50/seal.json",
     "latest_resource_only_commit": "9f7655f",

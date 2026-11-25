@@ -1,5 +1,10 @@
 # Portfolio Engine V3 Methodology
 
+The [current workload inventory and general upgrade contract](portfolio_execution_upgrade.md)
+separates allocation, target timing, shared-capital admission, conditional
+matching and multi-alpha inventory. Roadmap sections below do not certify
+`portfolio()` as a TP/limit matcher or a general rebalance scheduler.
+
 ## Conditional Execution Boundary (2026-11-25 candidate)
 
 See the [current execution guide](conditional_execution.md) for the audited

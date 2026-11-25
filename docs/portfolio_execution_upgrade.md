@@ -1,0 +1,90 @@
+# General portfolio execution upgrade
+
+`QuantBTEndpoint.portfolio()` remains a close-target API. Allocation methods and
+execution models are separate capabilities. A weight matrix, risk-parity
+transform or `PortfolioDomainSpec` does not create conditional orders. See
+[conditional execution](conditional_execution.md) and the
+[acceptance matrix](upgrades/q121-16/OHLCV_EXECUTION_MATRIX.md).
+
+## Current workloads
+
+| Workload | Current owner | Boundary |
+|---|---|---|
+| Signal/notional/unit; longshort, market-neutral, directional, equal-weight | Supporting native/legacy portfolio target backend | Shared gross-cross netting at close. `unit` uses allocation/first-price scaling; literal units require supported `target_units`. |
+| Equity weights, target notional/units, gross/net exposure | `native_portfolio` sizing/account loop | Equity-dependent sizing cannot be precomputed from a hypothetical equity curve. |
+| Risk-parity/beta-neutral | Native portfolio allocation transforms | Current risk-parity is inverse rolling volatility, not a covariance risk-budget solver. Beta is supplied by the caller. |
+| Scheduled/threshold rebalances | Caller supplies appropriately timed targets | `PortfolioDomainSpec.rebalance_policy` is declarative, not a general execution scheduler. |
+| Several symbols with explicit limits/stops/TP/SL/parent/OCO | Existing `event_driven_chronological` with symbol-to-frame mapping | One V4 account and explicit joint OHLC/OLHC path. No automatic lowering from the portfolio factory's targets. |
+| Static DCA with cycle retirement | `native_event_dca_grid`, explicit Python V4, `cancel_pending_on_exit_v1` | Full eligible quantities, declared reference/quantities, one net symbol position. Rust/Nautilus and adaptive actual-VWAP protection are unsupported for this policy. |
+| Several alphas trading the same symbol | Caller aggregation on the account's net inventory | Group IDs scope orders; they do not segregate inventory, margin or realized PnL. |
+| Book/async/product/package execution | Their existing specialized contracts | Candle paths do not supply queue priority, cancel acknowledgements or venue margin. Arb/book/FFI work stays separately deferred. |
+
+`portfolio_capability_matrix()` identifies the target backend, close timing,
+absence of a conditional matcher, vectorized allocation boundary and actual
+risk-parity method. Its mode/sizing flags are capability declarations, not
+installed acceptance/performance certificates. The vectorized route uses
+sequential symbol-order admission; audited rebalance owners can reject an
+over-budget rebalance atomically. A pure allocation reference in
+`core/portfolio_execution_contracts.py` is not an executing account timeline.
+
+The candidate corrects a reached `beta_neutral` allocation defect under
+`allocation_contract="beta_neutral_two_sided_v2"`. Non-equity sizing previously
+halved a one-pole beta exposure instead of going flat. Both sizing branches now
+require positive and negative beta contributions; without both, the requested
+allocation is flat. With both, zero-beta legs are retained consistently with
+the existing equity-sizing kernel. Two-sided nonzero-beta scaling is unchanged.
+This version describes requested allocation: lot rounding, tradability and
+margin can still leave accepted beta residuals, which need explicit reporting
+and policy before any exact-neutrality claim. Stored older results keep their
+original allocations and are not rewritten.
+
+## Shared extension in dependency order
+
+1. **Typed intent and clock.** Extend existing planning/prepared requests with
+   target units/notional/weights or orders, observed/available/effective times,
+   schedule, price source and re-entry policy. Strategies own forecasts,
+   covariance, beta, risk budgets and alpha combination. Open-effective orders
+   cannot use that bar's closing price. Declare the weight-sizing valuation point.
+2. **One account and matcher.** Reuse existing multi-symbol V4 lifecycle and
+   accounting for supported candle orders. Lower targets at their execution
+   frontier from actual accepted inventory, outstanding leaves and equity.
+   Requested target rows are insufficient after rejection, protection or partial
+   fills. Summed standalone equity curves cannot represent shared capital.
+3. **Versioned admission.** Declare sequential, all-or-none, pro-rata or
+   reduce-first behavior; reserve costs/margin once and define reductions,
+   increases, lot/minimum rules, atomicity and rejection reasons. Reference
+   policies need account-level implementation/oracles before promotion. Keep
+   existing target economics versioned. Funding, borrow, FX and multipliers use
+   their actual instrument/account contracts.
+4. **Protective ownership.** Declare account-netted versus campaign inventory
+   before adding multi-alpha brackets. Define actual-fill/VWAP anchors, TP/SL
+   resizing, partial exit/OCO behavior, effective cancellation and target re-entry
+   after protection. Group closure owns order lifetime; it cannot supply missing
+   inventory attribution. Unsupported async/refill/ownership combinations refuse.
+5. **One ledger and derived reports.** Link requested/accepted targets, orders,
+   fills, position/basis, realized/unrealized PnL, fees, slippage, funding,
+   cash/FX/margin and lifecycle facts. Symbol/strategy attribution must reconcile
+   to the account once. Closed-trade/action metrics require actual-outcome
+   authority. Carry, correction and WFO continuity retain their specific scopes.
+6. **Certification and adoption.** Gate source and exact wheel/sdist consumers
+   with independent controls, then representative workloads. Profiles change
+   retained output, not economics. Native support needs an explicit compatible
+   capability; never drop a Python lifecycle field from a numeric tape or
+   silently change an explicit Rust request into Python.
+
+## Required acceptance controls
+
+| Gate | Independent witness |
+|---|---|
+| Timing | Future OHLC/signal/fitted-input mutation leaves prior commands/fills fixed; next-open activation, gaps, sparse/stale calendars and unavailable observations. |
+| Matcher | Both sides and paths; limit price bounds; stop gaps/stop-limit arming; TP-before-entry, parent/OCO, equal-time ties, expiry, replace and cancellation; no unprotected reopening. |
+| Shared capital | Symbol permutations under invariant policies; declared sequential order dependence; simultaneous demand, reduction/reversal, partial rejection, costs and post-fill margin/liquidation. |
+| Ownership | Same group across symbols, different groups on one symbol, partial reductions, future placements, rejected replacements and explicit multi-alpha netting conflicts. |
+| Accounting | Every fill's quantity/price/fee, multipliers, basis, realized/unrealized PnL, funding entitlement, cash/NAV/margin and attribution reconciliation. |
+| Output/lifetime | Audit/score economics; immutable outputs across reset/new accounts, prepared reuse, error/cancel boundaries, exact installed imports/RECORD/ELF and bounded retention. |
+
+The target-plus-conditional adapter, campaign inventory segregation, adaptive
+DCA and native fill-triggered group closure remain OPEN. The
+[continuation report](upgrades/q121-16/DCA_CYCLE_PORTFOLIO_REPORT.md) records the
+narrower implementation and actual proof. It does not close this roadmap or
+the main 16.7/16.8 program.

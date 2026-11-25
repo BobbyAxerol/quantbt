@@ -330,6 +330,7 @@ class NativePortfolioBackend:
                     "score_scalar": True,
                     "score_pandas_materialized": False,
                     "trading_days": int(_scalar_score_trading_days),
+                    **({'allocation_contract':'beta_neutral_two_sided_v2'} if portfolio_mode=='beta_neutral' else {}),
                 },
             )
 
@@ -530,13 +531,17 @@ class NativePortfolioBackend:
             long_beta = np.where(beta_notional > 0.0, beta_notional, 0.0).sum(axis=1)
             short_beta = np.where(beta_notional < 0.0, -beta_notional, 0.0).sum(axis=1)
             target = (long_beta + short_beta) / 2.0
-            long_scale = np.divide(target, long_beta, out=np.zeros_like(target), where=long_beta != 0.0)
-            short_scale = np.divide(target, short_beta, out=np.zeros_like(target), where=short_beta != 0.0)
+            valid = (long_beta > 0.0) & (short_beta > 0.0)
+            long_scale = np.divide(target, long_beta, out=np.zeros_like(target), where=valid)
+            short_scale = np.divide(target, short_beta, out=np.zeros_like(target), where=valid)
             out = np.where(
                 beta_notional > 0.0,
                 out * long_scale.reshape(-1, 1),
-                np.where(beta_notional < 0.0, out * short_scale.reshape(-1, 1), 0.0),
+                np.where(beta_notional < 0.0, out * short_scale.reshape(-1, 1), out),
             )
+            # Match the equity-sizing kernel's existing two-pole rule. A
+            # zero-beta leg is retained only when that rebalance is feasible.
+            out = np.where(valid.reshape(-1,1),out,0.0)
 
         return np.ascontiguousarray(out, dtype=np.float64)
 
@@ -635,6 +640,7 @@ class NativePortfolioBackend:
             "target_units_report": target_units_report,
             "accepted_units_report": accepted_units_report,
             "beta": {s: float(betas[j]) for j, s in enumerate(symbol_list)},
+            **({'allocation_contract':'beta_neutral_two_sided_v2'} if mode=='beta_neutral' else {}),
             "fee_series": fees,
             "turnover_series": turnover,
             "slippage_series": slippage,

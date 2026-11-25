@@ -375,10 +375,15 @@ class EndpointConfig:
         if self.mode.lower().strip() == "dca_ladder" or str(self.sizing).lower().strip() in {"dca_ladder","dca"}:
             from .core.ohlcv_sequence_notice import warn_legacy_sequence
             warn_legacy_sequence("dca_ladder_legacy_v1")
-        if self.mode.lower().strip() == "native_event_dca_grid":
+        if self.mode.lower().strip() in {"native_event_dca_grid","nautilus_dca_grid"}:
+            if getattr(self.structured_order_spec,'cycle_policy','static_legacy')!='static_legacy':
+                from .core.order_group_policy import require_python_v4
+                require_python_v4(self.execution_contract,self.native_backend,self.reactive_runtime)
+                if self.mode.lower().strip()!='native_event_dca_grid':
+                    raise ValueError('DCA cycle requires native_event_dca_grid with explicit Python V4')
             from .core.ohlcv_sequence_notice import ConditionalProtectionWarning,structured_dca_protection_assumptions
             assumptions=structured_dca_protection_assumptions(self.structured_order_spec)
-            if assumptions is not None:
+            if assumptions is not None and assumptions['can_reopen_after_exit']:
                 warnings.warn(assumptions['summary'],ConditionalProtectionWarning,stacklevel=3)
 
     @property

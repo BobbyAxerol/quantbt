@@ -1,5 +1,20 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+**25 November: explicit DCA cycle and portfolio beta allocation successor.**
+[Report](DCA_CYCLE_PORTFOLIO_REPORT.md) /
+[result](dca_cycle_portfolio_result.json) /
+[general portfolio design](../../portfolio_execution_upgrade.md).
+Current corecb0f14b2/native496e22f3 qualifies named Python V4 cycle retirement
+and `beta_neutral_two_sided_v2`.1058source/architecture,399pure+7actual accounts
+per exact installed target PASS;42complete original accounts/72retained fills/
+168marks read cold. Static legacy/V2/V3 risks remain; new cycle refuses native/
+Nautilus/legacy clocks, requires declared reference/quantities, and does not
+implement adaptive VWAP protection or segregated campaign inventory. Portfolio
+targets still have no conditional matcher; the general adapter remains OPEN.
+All8guarded FAILs/valid prefixes/debits retained, no financial replay. Terminal
+host custody is required before commit. Register181/3/126,16.6,R05 unchanged;
+no whole16.8PASS, CI/release or default promotion. Older paragraphs retain scope.
+
 **25 November: wider conditional/portfolio successor, named local qualification.**
 [Report](PORTFOLIO_CONDITIONAL_AUDIT_REPORT.md) /
 [result](portfolio_conditional_audit_result.json) /

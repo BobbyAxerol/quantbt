@@ -1,5 +1,22 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+**DCA cycle and portfolio beta successor:** choose explicit Python V4 and
+`DcaGridSpec(cycle_policy="cancel_pending_on_exit_v1")` for static cycle retirement.
+Supply a predeclared reference and quantities; missing-price close fallback,
+notional sizing, legacy clocks and Rust/Nautilus are refused for this policy.
+Base-fill activation, exit-to-flat cancellation and future-group refusal do not
+implement adaptive actual-VWAP TP or separate campaign inventory. Defaults stay
+`static_legacy`. See [execution example](../../conditional_execution.md).
+
+`native_portfolio` now reports `allocation_contract=beta_neutral_two_sided_v2`
+for beta-neutral allocation. Non-equity one-pole beta demand previously retained
+half its exposure; it now becomes flat, matching the existing equity kernel.
+With both poles present, zero-beta legs are retained. Old recorded accounts
+keep their original results; do not reuse them for these corrected branches.
+Accepted exposure after lot/tradability/margin constraints needs its own check.
+The [general portfolio design](../../portfolio_execution_upgrade.md) remains
+OPEN beyond the named [continuation](DCA_CYCLE_PORTFOLIO_REPORT.md).
+
 Latest [conditional/portfolio audit](PORTFOLIO_CONDITIONAL_AUDIT_REPORT.md)
 qualifies core wheel/sdist-derived8a2f0507 with unchanged native496e22f3 for its
 named local profiles. The older4fca/581887cohorts below retain their own original

@@ -193,6 +193,13 @@ def portfolio_capability_matrix() -> pd.DataFrame:
                     and sizing in LEGACY_PORTFOLIO_SIZING_MODES,
                     "native_supported": sizing in NATIVE_PORTFOLIO_SUPPORTED_SIZING_MODES,
                     "native_roadmap": True,
+                    "native_supported_backend": "native_portfolio",
+                    "execution_profile": "close_target_gross_cross_netting",
+                    "target_fill_phase": "close",
+                    "conditional_order_matcher": False,
+                    "vectorized_allocation_mode_supported": mode == 'longshort',
+                    "risk_parity_method": "inverse_rolling_volatility" if mode == 'risk_parity' else None,
+                    "allocation_contract": "beta_neutral_two_sided_v2" if mode=='beta_neutral' else None,
                     "nautilus_validation_phase": "phase_4",
                 }
             )

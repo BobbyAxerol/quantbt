@@ -16,7 +16,8 @@ default migration is implied.
 | Event lifecycle/strategy aliases, V2/V3 | Explicit orders and legacy whole-bar matching | A limit entry followed by TP can reuse a pre-entry extreme. Parent/OCO does not establish price order. |
 | `event_driven_chronological` / V4 | Lifecycle orders/supported object callbacks, explicit opens and OHLC/OLHC path | Correct declared order is not observed trades or venue liquidity. Static multi-symbol mapping and callback capabilities remain distinct. |
 | `native_event_bracket_orders` | Static entry/TP/SL lowered to the selected event contract | Explicitly select V4 for chronological limit-entry protection; default stays legacy. |
-| `native_event_dca_grid` | Static base/safety/exit plan, maximum planned exit quantity | TP/SL does not automatically cancel pending safety orders; later fills can reopen unprotected inventory, including under V4. |
+| `native_event_dca_grid`, default `static_legacy` | Static base/safety/exit plan, maximum planned exit quantity | TP/SL does not automatically cancel pending safety orders; later fills can reopen unprotected inventory, including under V4. |
+| `native_event_dca_grid`, `cancel_pending_on_exit_v1` | Explicit Python V4, declared reference/quantities, base-fill activation and fill-phase retirement | Exit-to-flat cancels pending group orders and refuses later placements. Rust/Nautilus and adaptive actual-VWAP TP are unsupported for this policy. |
 | `dca_ladder` | Legacy close entry, whole-range safety limits and TP priority | TP and post-fill liquidation can reuse pre-entry extrema. Disabling same-bar TP does not certify chronological risk. |
 | Legacy intrabar reference/Numba/Rust | Market entry at eligible open, declared protection policy | No limit-entry input. Stop-first/TP-first are scenario conventions. |
 | `intrabar_bracket_chronological` | Market entry at eligible open, path-ordered protection/risk | Explicit OHLC/OLHC and actual backend capabilities. A signal cannot replace a limit-entry order. |
@@ -111,7 +112,7 @@ intrabar risk. Same-close filling of a close-derived target is an explicit
 execution assumption. Shared capital, accepted units, fees and slippage must
 reconcile on one account; per-symbol buying power is not separate capital.
 
-## Static DCA is not a complete cycle policy
+## Legacy static DCA and explicit cycle retirement
 
 Base1buy100,safety1buy99,TP103,bar O100/H104/L98/C100:
 
@@ -125,6 +126,49 @@ safety orders” requires an explicit on-fill cancellation/protection contract
 that this static plan does not supply. A later close callback cannot undo an
 earlier intrabar reopening. Refuse this plan when complete cycle protection is
 required; do not infer that policy from the chronological matcher.
+
+The opt-in `DcaGridSpec(cycle_policy="cancel_pending_on_exit_v1", ...)` adds
+retirement on the existing Python V4 owner. It requires explicit `entry_price`,
+`base_qty`/`safety_qty`, GTC safety/exits, reduce-only protection and one
+entry/exit activation boundary. The reference must be known before activation.
+The legacy fallback uses the entry bar's close, which is unsuitable for
+open-effective placement. Example, with explicit UTC close-labelled OHLC `df`:
+
+```python
+from quantbt import QuantBTEndpoint
+from quantbt.core.event_chronology_contract import ChronologicalOHLCV1
+from quantbt.core.schema import OrderSide
+from quantbt.core.structured_orders import DcaGridSpec
+
+opening_ns = tuple(int(t) - 15 * 60 * 10**9 for t in df.index.as_unit("ns").asi8)
+clock = ChronologicalOHLCV1(opening_ns, "OHLC")
+spec = DcaGridSpec(
+    symbol="A", entry_timestamp=df.index[1], side=OrderSide.BUY,
+    entry_price=100., base_qty=1., safety_qty=1., safety_order_count=1,
+    take_profit_price=103., stop_loss_price=95.,
+    cycle_policy="cancel_pending_on_exit_v1",
+)
+endpoint = QuantBTEndpoint.native_event_dca_grid(
+    spec, native_backend="python", execution_contract=clock, report_level="audit",
+    initial_capital=10_000., fee_rate=0., slippage_bps=0., use_funding=False,
+)
+result = endpoint.simulate(data=df, symbols=["A"])
+```
+
+Safety and exits wait for an actual base fill. Exit-to-flat cancels pending
+orders in its symbol/group before another match and refuses future placements
+in that group. A rejected replacement leaves its old target intact. Other
+symbols/groups are unaffected; partial reduction keeps the group open. Use a
+new group ID for a new cycle. In the table above, protected OHLC ends flat with
+PnL+3 and OLHC with PnL+7, before fees and for multiplier1.
+
+This is a declared-path full-quantity model. Percentage TP uses the full
+**planned** ladder average, not actual fill VWAP. Notional sizing needs a
+multiplier-aware contract and refuses here. Rust/Nautilus/legacy clocks refuse;
+adaptive refill, partial-liquidity protection and campaign inventory segregation
+remain unsupported. `OrderCommand.close_group_on_flat_fill=True` declares the
+same reduce-only lifetime action with a nonempty `group_id`; it does not create
+independent inventory within the account's net symbol position.
 
 `conditional_protection_assumptions_v1` appears separately from
 `ohlcv_execution_assumptions_v1` in full/default text reports. Correct path
@@ -143,3 +187,6 @@ closed wins.
 See [chronological examples](ohlcv_execution.md), [intrabar policies](fast_intrabar.md),
 [outcome authority](outcome_accounting.md) and the
 [current matrix](upgrades/q121-16/OHLCV_EXECUTION_MATRIX.md).
+
+See the [general portfolio inventory and upgrade contract](portfolio_execution_upgrade.md)
+for target/weight, explicit-order, multi-alpha and WFO integration boundaries.

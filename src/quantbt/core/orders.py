@@ -93,6 +93,7 @@ class OrderCommand:
     tag: Optional[str] = None
     metadata: Dict = field(default_factory=dict)
     tag_prefix: Optional[str] = None
+    close_group_on_flat_fill: bool = False
 
     def __post_init__(self) -> None:
         action = _normalize_order_action(self.action)
@@ -100,6 +101,14 @@ class OrderCommand:
 
         activation = _normalize_activation_policy(self.activation_policy)
         object.__setattr__(self, "activation_policy", activation)
+
+        if type(self.close_group_on_flat_fill) is not bool:
+            raise TypeError('close_group_on_flat_fill must be bool')
+        if self.close_group_on_flat_fill and (
+            action not in (OrderAction.PLACE,OrderAction.REPLACE) or not self.reduce_only
+            or not isinstance(self.group_id,str) or not self.group_id.strip()
+        ):
+            raise ValueError('close_group_on_flat_fill requires a reduce-only PLACE/REPLACE and group_id')
 
         if action in (OrderAction.PLACE, OrderAction.REPLACE):
             if not self.symbol:
@@ -152,6 +161,8 @@ class OrderCommand:
         )
 
     def to_intent(self) -> OrderIntent:
+        if self.close_group_on_flat_fill:
+            raise ValueError('OrderIntent cannot represent close_group_on_flat_fill; retain OrderCommand')
         if self.action is not OrderAction.PLACE:
             raise ValueError("only place commands can be converted to OrderIntent")
         if self.symbol is None or self.side is None or self.order_type is None or self.qty is None:
@@ -314,6 +325,7 @@ def order_intents_to_lifecycle_commands(
                 activation_policy=activation,
                 tag=order.tag,
                 metadata=metadata,
+                close_group_on_flat_fill=metadata.get('close_group_on_flat_fill',False),
             )
         )
     return tuple(commands)

@@ -1153,6 +1153,8 @@ def compile_rust_r1_command_batch(
     bar loop.
     """
     command_tuple = tuple(commands)
+    from ..core.order_group_policy import refuse_native_fill_group
+    refuse_native_fill_group(command_tuple)
     if buffer is None:
         codes = np.full((len(command_tuple), _R1_CODE_WIDTH), -1, dtype=np.int64)
         values = np.zeros((len(command_tuple), _R1_VALUE_WIDTH), dtype=np.float64)
@@ -1236,6 +1238,8 @@ def compile_rust_batched_tape(
     if tuple(compiled_commands.symbols) != (symbol,):
         raise NativeEventRustBackendError("Rust batched tape supports exactly one symbol")
     commands = tuple(command for _, command in compiled_commands.sorted_commands)
+    from ..core.order_group_policy import refuse_native_fill_group
+    refuse_native_fill_group(commands)
     n = len(commands)
     codes = np.full((n, _R1_CODE_WIDTH), -1, dtype=np.int64)
     values = np.zeros((n, _R1_VALUE_WIDTH), dtype=np.float64)
@@ -1306,6 +1310,8 @@ def compile_rust_full_tape(
     fields.  The compiler's stable row order remains authoritative.
     """
     commands = tuple(command for _, command in compiled_commands.sorted_commands)
+    from ..core.order_group_policy import refuse_native_fill_group
+    refuse_native_fill_group(commands)
     n = len(commands)
     if buffer is None:
         codes = np.full((n, _FULL_CODE_WIDTH), -1, dtype=np.int64)
@@ -1355,6 +1361,8 @@ def compile_rust_full_reactive_batch(
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Compile one callback batch for the full ABI without Python objects."""
     rows = tuple(commands)
+    from ..core.order_group_policy import refuse_native_fill_group
+    refuse_native_fill_group(rows)
     if buffer is None:
         codes = np.full((len(rows), _FULL_CODE_WIDTH), -1, dtype=np.int64)
         values = np.zeros((len(rows), _FULL_VALUE_WIDTH), dtype=np.float64)

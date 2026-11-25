@@ -1,5 +1,18 @@
 # Current OHLCV execution and reporting matrix
 
+**Current named successor: corecb0f14b2/native496e22f3.**
+[DCA/portfolio report](DCA_CYCLE_PORTFOLIO_REPORT.md) supersedes blanket static
+DCA unavailability only for explicit Python V4 `cancel_pending_on_exit_v1`:
+declared reference/quantities, actual base-fill activation, atomic exit-to-flat
+group retirement and future-placement/refused-replacement protection.399pure/
+7actual cells per target;1058source and42total accounts/72retained fills/168marks.
+Its audit episodes use committed actual fills; score and portfolio target
+outcomes remain unavailable. `beta_neutral_two_sided_v2` repairs one-pole
+allocation while accepted constraints need separate exposure checks. Legacy
+defaults and native/Nautilus group closure remain unsupported. General
+[portfolio extension](../../portfolio_execution_upgrade.md) is design/OPEN,
+not an already implemented target-plus-TP matcher. Final host custody required.
+
 25 November 2026. Scope: owner-prioritized P0–P3/EXM and outcome/accounting
 closure. The [latest successor](PORTFOLIO_CONDITIONAL_AUDIT_REPORT.md) qualifies
 the named conditional/portfolio profiles on core8a2f0507/native496e22f3; the

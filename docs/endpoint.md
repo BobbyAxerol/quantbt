@@ -4,8 +4,13 @@ For the unreleased 1.2.1 candidate, read the
 [conditional execution guide](conditional_execution.md) before choosing an
 OHLCV route. Target/portfolio routes execute at close and have no conditional
 order matcher. Unsupported order inputs and ignored execution clocks now reject
-before dispatch. V4 orders an explicit OHLC/OLHC model; static DCA safety orders
-can still reopen inventory after TP without replacement protection. Legacy
+before dispatch. V4 orders an explicit OHLC/OLHC model; default static DCA safety
+orders can still reopen inventory after TP without replacement protection. The
+opt-in Python V4 `cancel_pending_on_exit_v1` cycle retires pending orders at an
+exit-to-flat; its declared-reference/quantity and backend requirements are in the
+[execution guide](conditional_execution.md). The
+[portfolio upgrade contract](portfolio_execution_upgrade.md) distinguishes
+target allocation, conditional matching and multi-alpha inventory. Legacy
 whole-bar matching remains explicitly unsafe for entry/TP chronology.
 
 `QuantBTEndpoint` is the public integration layer for notebooks, alpha services,

@@ -1,5 +1,16 @@
 # Build And Test Cleanup
 
+Current Q121-16.8 [DCA cycle/portfolio continuation](upgrades/q121-16/DCA_CYCLE_PORTFOLIO_REPORT.md):
+1058source/architecture,399pure+7actual accounts per exact installed target,
+42complete original returns/72retained fills/168marks cold checked. All8FAILs
+and19valid prefix returns retained; no financial replay/native build. Finite
+160MiBwhole forecast/one worker/5GiBreserve. Only disposable roots are
+`dca-cycle-portfolio-01/scratch` and `/tmp/quantbt-q121-dca-cycle-portfolio-01`.
+Two full inherited SHA reads around host PID/FD/maps-reviewed exact inactive
+unlinking and terminal validation are required before exit/local commit. Keep
+all source/data/alphas/originals/FAILs/artifacts/env/offline dependencies. This
+paragraph is not a cleanup receipt; consult that lane's closure terminal.
+
 Current Q121-16.8 [conditional/portfolio audit](upgrades/q121-16/PORTFOLIO_CONDITIONAL_AUDIT_REPORT.md):
 979source nodes/architecture,351pure and14exact request preparations per current
 target PASS; originalef42pair14financial cells each joined by exact preflight-

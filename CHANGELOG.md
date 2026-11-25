@@ -4,6 +4,21 @@ All notable changes to `quantbt-engine` are documented here.
 
 ## [Unreleased]
 
+- Corrected `native_portfolio` non-equity `beta_neutral` allocation under explicit
+  metadata version `beta_neutral_two_sided_v2`: one-pole beta demand becomes flat;
+  zero-beta legs are retained when both beta poles exist, matching the existing
+  equity-sizing rule. Two-sided nonzero-beta scaling is unchanged. Quantity and
+  margin constraints still require accepted-exposure checks; see
+  [portfolio migration](docs/portfolio_execution_upgrade.md).
+
+- Added opt-in Python V4 DCA `cancel_pending_on_exit_v1`: base-fill activation,
+  fill-phase symbol/group retirement, future-placement refusal and rejection of
+  closed-group replacements before cancelling their old targets. Require an
+  explicit predeclared reference and quantities; unsupported backends/clocks
+  refuse. Legacy defaults remain explicit. Portfolio capability metadata and
+  [general upgrade contract](docs/portfolio_execution_upgrade.md) distinguish
+  allocation, close targets and conditional execution.
+
 - Candidate portfolio: `native_vectorized` refuses unsupported allocation modes
   and discloses sequential symbol-order admission before execution and in reports.
 

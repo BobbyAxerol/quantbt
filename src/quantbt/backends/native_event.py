@@ -1120,6 +1120,7 @@ class _NativeEventReactiveSession:
         self._bar_outcome_journal = None
         self.children_by_parent_id: Dict[str, List[_ReactiveOrderState]] = {}
         self.members_by_oco_group: Dict[str, List[_ReactiveOrderState]] = {}
+        self.closed_order_groups: set[tuple[str,str]] = set()
         self.expiry_by_bar: Dict[int, List[_ReactiveOrderState]] = {}
         self.processed_bar = self.window.start - 1
         self.generation = 0
@@ -1179,6 +1180,8 @@ class _NativeEventReactiveSession:
         if not commands or bar < self.window.start or bar >= self.window.end:
             return
         self.window.local(bar)
+        from ..core.order_group_policy import validate_fill_group_commands
+        validate_fill_group_commands(commands,self.chronology,'python')
         if self.chronology is not None:
             if bar <= self.window.start or bar <= self.processed_bar:
                 raise ValueError("chronology commands require an unprocessed bar after opening observation")
@@ -1351,6 +1354,10 @@ class _NativeEventReactiveSession:
         if action is OrderAction.PLACE:
             self._place_order(bar, command, "place")
         elif action is OrderAction.REPLACE:
+            from .fill_group_lifecycle import group_is_closed,REJECT_CLOSED_ORDER_GROUP
+            if group_is_closed(self,command):
+                self._event(bar,command,'reject',ORDER_STATUS_REJECTED,reject_code=REJECT_CLOSED_ORDER_GROUP)
+                return
             target = self._lookup_pending(command.target_order_id)
             if target is None:
                 self._event(
@@ -1442,6 +1449,10 @@ class _NativeEventReactiveSession:
     ) -> Optional[_ReactiveOrderState]:
         if command.symbol is None or command.symbol not in self.symbol_to_col:
             self._event(bar, command, "reject", ORDER_STATUS_REJECTED)
+            return None
+        from .fill_group_lifecycle import group_is_closed,REJECT_CLOSED_ORDER_GROUP
+        if group_is_closed(self,command):
+            self._event(bar,command,'reject',ORDER_STATUS_REJECTED,reject_code=REJECT_CLOSED_ORDER_GROUP)
             return None
         aliases = tuple(alias for alias in dict.fromkeys((*aliases, command.order_id)) if alias)
         if self._parent_attachment_rejected(command, aliases):
@@ -1627,6 +1638,9 @@ class _NativeEventReactiveSession:
             self._terminalize_state(state)
             self._activate_children(bar, state, parent_fully_filled, matching_queue)
             self._cancel_oco_siblings(bar, state)
+            if command.close_group_on_flat_fill:
+                from .fill_group_lifecycle import close_group_after_fill
+                close_group_after_fill(self,bar,state)
             if self.chronology is not None and check_risk(self, bar, LIQ_AFTER_ORDER):
                 break
 
@@ -1743,6 +1757,9 @@ class _NativeEventReactiveSession:
                                      chronological_event_sequence=self.event_count)
             if reject_code == REJECT_MIN_NOTIONAL_AT_FILL:
                 chronology_detail["reject_reason"] = "MIN_NOTIONAL_AT_ELIGIBLE_FILL_PRICE"
+            from .fill_group_lifecycle import REJECT_CLOSED_ORDER_GROUP
+            if reject_code == REJECT_CLOSED_ORDER_GROUP:
+                chronology_detail['reject_reason']='ORDER_GROUP_CLOSED_AFTER_FLAT_EXIT'
         event = None
         if self.emit_context_events or self.retain_event_ledger:
             event = NativeOrderEvent(
@@ -3360,6 +3377,8 @@ class NativeEventBackend:
             raise
         clock = get_event_clock_contract(execution_contract or self.config.execution_contract)
         chronology = execution_contract if isinstance(execution_contract, ChronologicalOHLCV1) else self.config.chronology
+        from ..core.order_group_policy import validate_fill_group_commands
+        validate_fill_group_commands(command_rows,chronology,self.config.native_backend,self.config.reactive_runtime)
         if clock.contract_id == EVENT_LIFECYCLE_V4_CHRONOLOGICAL:
             if chronology is None:
                 raise ValueError("V4 requires a ChronologicalOHLCV1 request")

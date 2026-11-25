@@ -1,5 +1,16 @@
 # Remaining Execution Acceptance Burndown
 
+**25 November: scoped DCA closure and actual portfolio repair.**
+[Successor](DCA_CYCLE_PORTFOLIO_REPORT.md) implements explicit Python V4 cycle
+retirement and versioned beta-neutral one-pole repair. Source/installed/cold
+qualification covers42complete accounts,72retained conditional fills and168marks;
+1058source/399pure per target. No completed financial replay, native rebuild,
+default promotion, CI/release or register-count change. General portfolio
+target-to-order integration, accepted beta residual policy, adaptive DCA,
+campaign inventory and native cycle retirement remain OPEN. Legacy extrema and
+default static-DCA reopening remain explicit; older blanket statements below
+apply to their original profiles. Final host two-read custody required.
+
 **25 November: current conditional/portfolio boundary and installed successor.**
 [Report](PORTFOLIO_CONDITIONAL_AUDIT_REPORT.md) and
 [guide](../../conditional_execution.md) close the named ignored-input/clock/

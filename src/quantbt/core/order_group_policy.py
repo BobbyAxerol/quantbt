@@ -1,0 +1,57 @@
+"""Admission for fill-triggered order-group closure; no financial owner."""
+from __future__ import annotations
+
+import math
+from numbers import Integral
+
+from .event_chronology_contract import ChronologicalOHLCV1
+from .schema import TimeInForce
+
+DCA_STATIC_LEGACY = 'static_legacy'
+DCA_CANCEL_PENDING_V1 = 'cancel_pending_on_exit_v1'
+
+
+def validate_dca_cycle_spec(spec):
+    if spec.cycle_policy not in {DCA_STATIC_LEGACY, DCA_CANCEL_PENDING_V1}:
+        raise ValueError('unsupported DCA cycle_policy')
+    if spec.cycle_policy == DCA_STATIC_LEGACY:
+        return
+    if not isinstance(spec.package_id,str) or not spec.package_id.strip():
+        raise ValueError('DCA cycle requires a nonempty package_id')
+    if isinstance(spec.safety_order_count,bool) or not isinstance(spec.safety_order_count,Integral):
+        raise ValueError('DCA cycle requires an integer safety_order_count')
+    if spec.entry_price is None:
+        raise ValueError('DCA cycle requires an explicit predeclared reference entry_price')
+    if spec.base_notional is not None or spec.safety_notional is not None:
+        raise ValueError('DCA cycle requires explicit quantities; notional sizing needs an instrument multiplier contract')
+    for name in ('entry_price','base_qty','base_notional','safety_qty','safety_notional',
+                 'step_pct','step_scale','volume_scale','take_profit_price','stop_loss_price',
+                 'take_profit_pct','stop_loss_pct'):
+        value=getattr(spec,name)
+        if value is not None and (not math.isfinite(value) or value<=0):
+            raise ValueError(f'DCA cycle {name} must be finite and positive')
+    if not spec.reduce_only_exits or spec.exit_tif is not TimeInForce.GTC or spec.safety_tif is not TimeInForce.GTC:
+        raise ValueError('DCA cycle requires reduce-only exits and GTC safety/exit orders')
+    if all(getattr(spec,n) is None for n in ('take_profit_price','stop_loss_price','take_profit_pct','stop_loss_pct')):
+        raise ValueError('DCA cycle requires TP or SL protection')
+    import pandas as pd
+    if spec.exit_timestamp is not None and pd.Timestamp(spec.exit_timestamp)!=pd.Timestamp(spec.entry_timestamp):
+        raise ValueError('DCA cycle requires one entry/protection activation boundary')
+
+
+def require_python_v4(chronology, backend, runtime='legacy_python_loop'):
+    if (not isinstance(chronology,ChronologicalOHLCV1) or backend!='python'
+            or runtime!='legacy_python_loop'):
+        raise ValueError('close_group_on_flat_fill requires explicit Python V4 '
+                         "(native_backend='python', ChronologicalOHLCV1, legacy_python_loop)")
+
+
+def validate_fill_group_commands(commands, chronology, backend, runtime='legacy_python_loop'):
+    if any(command.close_group_on_flat_fill for command in commands):
+        require_python_v4(chronology,backend,runtime)
+
+
+def refuse_native_fill_group(commands):
+    if any(command.close_group_on_flat_fill for command in commands):
+        raise ValueError('close_group_on_flat_fill is supported by explicit Python V4 only; '
+                         'the native ABI has no fill-triggered group closure capability')

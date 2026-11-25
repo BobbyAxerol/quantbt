@@ -111,6 +111,11 @@ def command_tape_fingerprint(compiled: CompiledOrderCommandArrays) -> str:
     digest.update(repr(compiled.index_signature).encode("utf-8"))
     digest.update(repr(tuple(compiled.symbols)).encode("utf-8"))
     digest.update(repr(tuple(compiled.id_values)).encode("utf-8"))
+    closure_rows=tuple(i for i,(_,command) in enumerate(compiled.sorted_commands)
+                       if command.close_group_on_flat_fill)
+    if closure_rows:
+        digest.update(b'close_group_on_flat_fill_v1')
+        digest.update(repr(closure_rows).encode('ascii'))
     for name in (
         "command_ptr",
         "command_bar",

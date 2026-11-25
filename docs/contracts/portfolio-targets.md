@@ -1,5 +1,10 @@
 # Portfolio Target Contract
 
+See the [general portfolio extension design](../portfolio_execution_upgrade.md).
+The existing multi-symbol V4 order owner is the shared integration point for
+conditional orders. Target lowering must use accepted inventory at the execution
+frontier; group IDs scope order lifetime and do not segregate campaign inventory.
+
 The unreleased candidate's [conditional execution boundary](../conditional_execution.md)
 is authoritative for current OHLCV assumptions. Targets execute at close and do
 not imply limit/stop/TP matching. Unused order/intent/callback inputs and ignored
