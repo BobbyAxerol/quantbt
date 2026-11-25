@@ -1,5 +1,29 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+Latest [conditional/portfolio audit](PORTFOLIO_CONDITIONAL_AUDIT_REPORT.md)
+qualifies core wheel/sdist-derived8a2f0507 with unchanged native496e22f3 for its
+named local profiles. The older4fca/581887cohorts below retain their own original
+scope. Shared facade inputs now reject when the selected route does not consume
+them; pass None for unselected arguments. Unknown intrabar roles reject; use
+`stop_value`, `take_profit_value` and `trailing_value`, and do not combine an
+explicit intent with a shadowed signal/column source. Legacy V1 OrderIntent
+does not implement V3/V4 clocks; migrate to lifecycle commands explicitly.
+Current351pure/14exact-request preparations per isolated target join retained
+ef42financial cohorts by exact preflight-only AST/662unchanged member proof;
+these are not new financial runs on the replacement pair. Replay/funding
+tapes, explicit intrabar funding schedules and basket/hedge inputs also enforce
+route ownership. DCA sizing aliases emit the legacy ladder warning.
+
+Portfolio targets are close executions without TP/SL/limit/stop matching.
+`native_vectorized` portfolio accepts only longshort and uses sequential
+symbol-order admission; other allocation transforms need `native_portfolio`.
+Supply complete high/low ranges and choose sizing explicitly: `unit` is scaled
+by allocation/first price, while supported `target_units` is literal units.
+Read the [public execution guide](../../conditional_execution.md) before
+comparing portfolios or upgrading DCA. Static safety orders can reopen inventory
+after TP/SL even under V4; `ConditionalProtectionWarning` can refuse such a plan.
+Legacy DCA's same-bar-exit flag does not certify ordered liquidation risk.
+
 ## Pair And Installation
 
 Candidate core1.2.1 requires native0.4.4 on the existing supported Linux/glibc

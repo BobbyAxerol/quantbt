@@ -368,8 +368,18 @@ class EndpointConfig:
 
     def __post_init__(self) -> None:
         from .core.order_ambiguity import validate_native_order_ambiguity_limit
+        from .core.ohlcv_input_contract import validate_bar_execution_configuration
 
         validate_native_order_ambiguity_limit(self.native_order_ambiguity_capture_limit)
+        validate_bar_execution_configuration(self.mode,self.execution_contract,backend=self.backend,portfolio_mode=self.portfolio_mode)
+        if self.mode.lower().strip() == "dca_ladder" or str(self.sizing).lower().strip() in {"dca_ladder","dca"}:
+            from .core.ohlcv_sequence_notice import warn_legacy_sequence
+            warn_legacy_sequence("dca_ladder_legacy_v1")
+        if self.mode.lower().strip() == "native_event_dca_grid":
+            from .core.ohlcv_sequence_notice import ConditionalProtectionWarning,structured_dca_protection_assumptions
+            assumptions=structured_dca_protection_assumptions(self.structured_order_spec)
+            if assumptions is not None:
+                warnings.warn(assumptions['summary'],ConditionalProtectionWarning,stacklevel=3)
 
     @property
     def v2_fee_rate(self) -> float:
@@ -2639,6 +2649,12 @@ class QuantBTEndpoint:
             return self.result
         if outcome_plan is not None:
             raise ValueError("outcome_plan requires explicit native-currency financial execution")
+        from .core.ohlcv_input_contract import validate_bar_execution_inputs
+        validate_bar_execution_inputs(mode,dict(signal=signal,signal_col=signal_col,positions=positions,
+            orders=orders,order_commands=order_commands,strategy=strategy,intent=intent,
+            intent_cols=intent_cols,session_tape=session_tape,fill_replay=fill_replay,funding_replay=funding_replay,
+            funding_event_timestamps=funding_event_timestamps,funding_event_rates=funding_event_rates,
+            basket=basket,hedge_ratios=hedge_ratios))
         if meta_history is not None and mode != "walk_forward":
             raise ValueError("META_ROUTE_UNSUPPORTED: meta_history is a walk_forward runtime handle")
         if mode == "options":
@@ -3495,6 +3511,14 @@ class QuantBTEndpoint:
     def _run_single(self, data, signal, signal_col, datetime_index, symbols):
         frame, idx, sig = _normalize_single_data(data=data, signal=signal, signal_col=signal_col, datetime_index=datetime_index)
         backend = _resolve_backend(self.config)
+        markers = _intrabar_marker_columns(frame)
+        if backend == "native_vectorized" and markers:
+            warnings.warn(
+                "native_vectorized is close_target_v2 and does not certify intrabar SL/TP/trailing columns "
+                f"{markers}; use an explicit intrabar/fill-replay/event contract for those semantics.",
+                RuntimeWarning,
+                stacklevel=2,
+            )
         symbol_list = list(symbols or self.config.symbols or ["DEFAULT"])
         if (
             self.config.mode.lower().strip() == "pct_equity"
@@ -3574,14 +3598,7 @@ class QuantBTEndpoint:
             runtime_budget=self.config.runtime_budget,
             shadow_evidence_dir=self.config.shadow_evidence_dir,
         )
-        markers = _intrabar_marker_columns(frame)
         if backend == "native_vectorized" and markers:
-            warnings.warn(
-                "native_vectorized is close_target_v2 and does not certify intrabar SL/TP/trailing columns "
-                f"{markers}; use a future intrabar/fill-replay/event backend for those semantics.",
-                RuntimeWarning,
-                stacklevel=2,
-            )
             self.engine.result.metadata["intrabar_misuse_markers"] = markers
             self.engine.result.metadata["certification_status"] = "uncertified_intrabar_columns_on_close_target"
         self._store_result(self.engine.result)
@@ -3863,6 +3880,10 @@ class QuantBTEndpoint:
         }
         backend = _resolve_backend(self.config)
         if backend == "native_event":
+            from .core.ohlcv_sequence_notice import structured_dca_protection_assumptions
+            assumptions=structured_dca_protection_assumptions(spec)
+            if assumptions is not None:
+                params['conditional_protection_assumptions_v1']=assumptions
             commands = order_intents_to_lifecycle_commands(plan.orders)
             self.engine = BacktestEngineV2(
                 data=frame,
@@ -4511,6 +4532,25 @@ class QuantBTEndpoint:
         return result
 
     def _run_portfolio(self, data, positions, closes, highs, lows, datetime_index, symbols):
+        from .core.ohlcv_sequence_notice import UnorderedOHLCVWarning
+        if isinstance(data,dict):
+            markers={str(symbol):_intrabar_marker_columns(frame) for symbol,frame in data.items()
+                     if isinstance(frame,pd.DataFrame) and _intrabar_marker_columns(frame)}
+            if markers:
+                warnings.warn("Portfolio targets execute at close and do not execute conditional columns "
+                    f"{markers}; use explicit event orders or intrabar intents for TP/SL/limit behavior.",
+                    UnorderedOHLCVWarning,stacklevel=3)
+        if closes is not None:
+            missing_ranges=highs is None or lows is None or any(
+                symbol not in highs or symbol not in lows for symbol in (symbols or closes))
+        elif isinstance(data,dict):
+            missing_ranges=any(isinstance(frame,pd.DataFrame) and not {'high','low'}.issubset(
+                {str(col).lower() for col in frame.columns}) for frame in data.values())
+        else:
+            missing_ranges=data is None
+        if missing_ranges:
+            warnings.warn("Portfolio intrabar risk needs explicit highs/lows; close fallback does not certify "
+                "intrabar liquidation. Supply both ranges for every symbol.",UnorderedOHLCVWarning,stacklevel=3)
         if (self.config.mode == "walk_forward" and self.config.walkforward_config.meta_selection is not None
                 and self.config.walkforward_target_mode == "portfolio"):
             from .optimization.meta_selection.domains.portfolio_contract import validate_portfolio_payload
@@ -4756,6 +4796,10 @@ def _normalize_result_contract(result) -> None:
 
 def _attach_endpoint_run_config(result, config: EndpointConfig) -> None:
     metadata = result.metadata
+    from .core.ohlcv_sequence_notice import assumptions_from_result
+    assumptions=assumptions_from_result(result)
+    if assumptions is not None:
+        metadata["ohlcv_execution_assumptions_v1"]=assumptions
     if (metadata.get("execution_contract_id") == "event_lifecycle_v4_chronological"
         and "event_driven_facade" in config.metadata):
         metadata["event_driven_facade"] = dict(config.metadata["event_driven_facade"])
@@ -4903,6 +4947,9 @@ def format_metrics_report(report: Dict, *, display_version: str = "closed_outcom
     section = format_closed_outcomes_section(report.get("closed_outcomes_v1"))
     assumptions = report.get("ohlcv_execution_assumptions_v1")
     notice = "" if not assumptions else "\nExecution model: " + assumptions["summary"] + "\n"
+    protection=report.get('conditional_protection_assumptions_v1')
+    if protection:
+        notice += "\nConditional protection: " + protection['summary'] + "\n"
     return legacy + notice + "\n" + section + "\n"
 
 
@@ -6131,6 +6178,8 @@ def _intrabar_intent_from_endpoint_input(
     level_mode: IntrabarLevelMode,
     multi_tp=None,
 ) -> IntrabarIntentTape:
+    from .core.ohlcv_input_contract import validate_intrabar_intent_columns
+    validate_intrabar_intent_columns(intent_cols)
     signed_signal = None
     if signal is not None:
         signed_signal = _strict_series_values(signal, index, name="signal")
@@ -6254,6 +6303,7 @@ def _normalize_single_data(data, signal, signal_col, datetime_index):
 
 def _intrabar_marker_columns(frame: pd.DataFrame) -> list[str]:
     markers = {
+        "limit", "limit_price", "trigger_price", "stop_value", "take_profit_value",
         "exit_price",
         "exit_type",
         "stop_loss",

@@ -1,5 +1,24 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+**25 November: wider conditional/portfolio successor, named local qualification.**
+[Report](PORTFOLIO_CONDITIONAL_AUDIT_REPORT.md) /
+[result](portfolio_conditional_audit_result.json) /
+[public guide](../../conditional_execution.md) take precedence for the current
+core8a2f0507/native496e22f3 pair. Ignored inputs/clocks/unknown intrabar roles and
+unsupported vectorized allocation modes now reject; warnings/report assumptions
+expose portfolio admission/ranges and static DCA reopening.979 distinct source
+nodes and architecture PASS;351 pure nodes and14 exact original request
+preparations per current isolated target PASS, zero new financial calls after
+the final preflight-only change. Both originalef42targets'14financial cohorts
+join through exact restored endpoint AST/662unchanged members and request values.
+135physical API calls/132complete returns/206fills/528marks
+have independent original fill/money/episode/lifecycle readback; prior120returns
+and26historical gate joins retained. Legacy V2/V3/DCA remain unsafe for chronology;
+static DCA complete-cycle protection and target automatic outcomes remain
+unsupported. All18FAILs, fixture invalidation/cost diagnostics and four older
+missing-notice packets stay explicit. No blanket matching guarantee, default
+migration or whole16.8completion. Final terminal custody required; noCI/release.
+
 **25 November: TP/limit risk confirmed in current V2 and V3.**
 [Audit](TP_LIMIT_MATCHER_AUDIT_REPORT.md) and
 [result](tp_limit_matcher_audit_result.json) qualify the named current V4

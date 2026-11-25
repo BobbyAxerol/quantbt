@@ -4,8 +4,22 @@ All notable changes to `quantbt-engine` are documented here.
 
 ## [Unreleased]
 
+- Candidate portfolio: `native_vectorized` refuses unsupported allocation modes
+  and discloses sequential symbol-order admission before execution and in reports.
+
 ### Candidate Core 1.2.1 / Native 0.4.4
 
+- Exposed legacy OHLCV TP/limit sequence risk and explicit V4 migration.
+  Reject ignored conditional inputs/unknown intrabar intent roles, conflicting static order sources and
+  V3/V4 clock requests on legacy V1 OrderIntent execution.
+  Input ownership also covers fill/funding replay, explicit intrabar funding
+  schedules and basket arguments; legacy DCA sizing aliases warn before accounts.
+  Portfolio conditional-column/missing-range and target conditional-column
+  warnings precede execution.
+  Static native DCA safety reopening and legacy ladder assumptions are visible
+  in warnings/reports. Matching numerics/defaults stay explicit; see
+  [conditional execution](docs/conditional_execution.md) and the
+  [current local audit](docs/upgrades/q121-16/PORTFOLIO_CONDITIONAL_AUDIT_REPORT.md).
 - Added explicit versioned Q121 native-currency account, valuation,
   reservations, borrowing/carry, product settlement, order/liquidity and
   multi-leg contracts. Synthetic conformance, observed-slice integration

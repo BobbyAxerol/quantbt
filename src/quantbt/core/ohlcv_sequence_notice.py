@@ -3,12 +3,30 @@ from collections.abc import Mapping
 import warnings
 
 
-LEGACY = frozenset(('event_lifecycle_v2_next_bar_close', 'event_lifecycle_v3_next_open'))
+LEGACY = frozenset(('event_lifecycle_v2_next_bar_close', 'event_lifecycle_v3_next_open', 'event_v1'))
 V4 = 'event_lifecycle_v4_chronological'
 
 
 class UnorderedOHLCVWarning(UserWarning):
     """A legacy candle-range model cannot establish joint intrabar order."""
+
+
+class ConditionalProtectionWarning(UserWarning):
+    """A static order plan does not own complete protective-cycle behavior."""
+
+
+def structured_dca_protection_assumptions(spec):
+    from .structured_orders import DcaGridSpec
+    if not isinstance(spec,DcaGridSpec) or not spec.safety_order_count:
+        return None
+    if all(value is None for value in (spec.take_profit_price,spec.take_profit_pct,spec.stop_loss_price,spec.stop_loss_pct)):
+        return None
+    return dict(schema='quantbt.static-dca.protection-assumptions.v1',
+        exit_quantity_policy='max_planned_ladder_qty',pending_safety_cancelled_on_exit=False,
+        can_reopen_after_exit=True,protection_follows_reopened_inventory=False,
+        summary='Static DCA exits use maximum planned quantity and OCO cancels exit siblings only. '
+                'Pending safety orders can reopen inventory after TP/SL without protection. '
+                'This plan does not implement automatic cycle cancellation or a complete adaptive DCA strategy.')
 
 
 def sequence_assumptions(contract_id, *, path=None):
@@ -20,6 +38,18 @@ def sequence_assumptions(contract_id, *, path=None):
                    'Use event_driven_chronological with explicit opening clocks/path; '
                    'candles alone do not establish observed intrabar order.')
         limit_entry = True
+    elif contract_id == 'dca_ladder_legacy_v1':
+        basis = 'CLOSE_ENTRY_UNORDERED_LADDER_RANGE'
+        summary = ('Legacy DCA ladder uses close entry, whole-bar safety-limit touches and TP priority. '
+                   'TP and post-entry liquidation can reuse pre-entry extremes; no chronological intrabar sequence is certified. '
+                   'Use explicit event_driven_chronological orders for an ordered ladder experiment.')
+        limit_entry = True
+    elif contract_id in ('native_portfolio_v1','numba_portfolio','close_target_v2'):
+        basis = 'CLOSE_TARGET_SIMULTANEOUS_ADVERSE_EXTREMES_RISK'
+        summary = ('Close targets execute at close with shared-capital netting; TP/SL/limit orders are unsupported. '
+                   'Risk uses simultaneous adverse symbol extrema, not observed joint intrabar chronology. '
+                   'Use explicit event orders for conditional execution.')
+        limit_entry = False
     elif contract_id == V4:
         basis = 'DECLARED_OHLC_PATH'
         summary = ('Entry, activation and exits follow the declared candle path. '
@@ -32,11 +62,16 @@ def sequence_assumptions(contract_id, *, path=None):
         limit_entry = False
     else:
         return None
-    return dict(schema='quantbt.ohlcv.execution-assumptions.v1', contract_id=contract_id,
+    if contract_id == 'close_target_v2':
+        summary += ' Targets use sequential symbol-order admission; partial rebalance acceptance is possible.'
+    result = dict(schema='quantbt.ohlcv.execution-assumptions.v1', contract_id=contract_id,
         sequence_basis=basis, path=path, observed_intrabar_order=False,
         joint_sequence_certified=contract_id in (V4, 'intrabar_bracket_chronological_v1'),
         certification_scope='DECLARED_MODEL_ONLY', supports_limit_entry=limit_entry,
         individual_fill_ambiguity_is_joint_sequence_proof=False, summary=summary)
+    if contract_id == 'close_target_v2':
+        result['target_admission'] = 'sequential_symbol_order'
+    return result
 
 
 def assumptions_from_result(result):
@@ -48,10 +83,12 @@ def assumptions_from_result(result):
     profile = metadata.get('chronological_profile_v1')
     profile = profile if isinstance(profile, Mapping) else {}
     contract_id = metadata.get('execution_contract_id') or contract.get('engine_id') or metadata.get('engine_id')
+    if metadata.get('hedge_type') == 'dca_ladder':
+        contract_id = 'dca_ladder_legacy_v1'
     path = profile.get('path') or contract.get('same_bar_policy')
     return sequence_assumptions(contract_id, path=path)
 
 
 def warn_legacy_sequence(contract_id):
-    if contract_id in LEGACY:
+    if contract_id in LEGACY or contract_id == 'dca_ladder_legacy_v1':
         warnings.warn(sequence_assumptions(contract_id)['summary'], UnorderedOHLCVWarning, stacklevel=3)

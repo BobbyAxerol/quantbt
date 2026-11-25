@@ -1,0 +1,145 @@
+# Conditional orders and portfolio execution assumptions
+
+This guide applies to the unreleased core1.2.1/native0.4.4 candidate. Installing
+a version does not select a different model. See the
+[current local audit](upgrades/q121-16/PORTFOLIO_CONDITIONAL_AUDIT_REPORT.md)
+for exact source/artifact tests and remaining limits. No release or automatic
+default migration is implied.
+
+## Select the owner of the order
+
+| Route | What it executes | Boundary |
+|---|---|---|
+| `portfolio`, native/legacy/vectorized target backends | Targets/signals at close, interpreted by the selected sizing and one shared-capital account | No TP/SL/limit/stop matcher. Target generation and any shift remain caller owned. |
+| `signal_notional`, `pct_equity` | Declared target/close contracts | TP/SL/trailing columns do not create protective orders. |
+| Legacy `orders` with `OrderIntent`/V1 | Market-at-close and limit orders; unsupported stops reject | Explicit V3/V4 clock configuration is refused on V1. Use lifecycle commands. |
+| Event lifecycle/strategy aliases, V2/V3 | Explicit orders and legacy whole-bar matching | A limit entry followed by TP can reuse a pre-entry extreme. Parent/OCO does not establish price order. |
+| `event_driven_chronological` / V4 | Lifecycle orders/supported object callbacks, explicit opens and OHLC/OLHC path | Correct declared order is not observed trades or venue liquidity. Static multi-symbol mapping and callback capabilities remain distinct. |
+| `native_event_bracket_orders` | Static entry/TP/SL lowered to the selected event contract | Explicitly select V4 for chronological limit-entry protection; default stays legacy. |
+| `native_event_dca_grid` | Static base/safety/exit plan, maximum planned exit quantity | TP/SL does not automatically cancel pending safety orders; later fills can reopen unprotected inventory, including under V4. |
+| `dca_ladder` | Legacy close entry, whole-range safety limits and TP priority | TP and post-fill liquidation can reuse pre-entry extrema. Disabling same-bar TP does not certify chronological risk. |
+| Legacy intrabar reference/Numba/Rust | Market entry at eligible open, declared protection policy | No limit-entry input. Stop-first/TP-first are scenario conventions. |
+| `intrabar_bracket_chronological` | Market entry at eligible open, path-ordered protection/risk | Explicit OHLC/OLHC and actual backend capabilities. A signal cannot replace a limit-entry order. |
+| `fill_replay` | Supplied fills and accounting | No inferred OHLC matching fidelity. |
+| Rust market-target helpers | Their own units/target/admission/clock contracts | Separate public APIs from `portfolio`; no conditional capability from a target matrix. |
+
+Native-currency/options/book/venue adapters have separate data and execution
+contracts. Optional Nautilus matching is absent from the active environment
+and is not qualified by these local OHLCV controls.
+
+## Unsupported input fails before accounts
+
+The common `backtest`/`simulate` signature does not mean every route consumes
+every argument. Unused non-None order/callback/bracket inputs now raise before
+dispatch, including explicitly empty lists/maps. For example:
+
+```python
+from quantbt import QuantBTEndpoint
+
+portfolio = QuantBTEndpoint.portfolio()
+# Raises: portfolio does not consume order_commands.
+portfolio.simulate(order_commands=[])
+```
+
+Portfolio/target/legacy-ladder routes also refuse ignored `execution_contract`
+configuration. It cannot convert targets into V4 orders. Passing both `orders`
+and `order_commands` raises rather than shadowing one source. Services should
+pass None for unselected inputs. Native-currency routes keep their exclusive
+request validation.
+
+`fill_replay` and `funding_replay` belong only to the fill-replay route.
+Explicit `funding_event_timestamps`/`funding_event_rates` belong to intrabar
+brackets; passing them to portfolio/event targets now refuses instead of
+silently omitting requested funding. Runtime `basket` belongs to basket;
+`hedge_ratios` belongs to arbitrage/WFO. A basket's hedge configuration is
+declared in its BasketSpec, not a silently ignored standalone ratio argument.
+Legacy DCA sizing aliases also emit the ladder warning before accounts.
+
+Intrabar column roles are explicit: `entry_signal`/`signal`, `entry_side`,
+`entry_size`, `stop_value`, `take_profit_value`, `trailing_value`,
+`technical_exit`, `exit_long` and `exit_short`. Unknown roles such as
+`limit_price`, `entry_limit`, `stop_loss` or `take_profit` now reject; they
+cannot silently produce market entries or omit requested protection. Column
+names remain caller selected, for example `{'take_profit_value': 'tp'}`.
+An explicit `intent` tape owns entry/protection and cannot be combined with
+`signal`, `signal_col` or `intent_cols` that it would otherwise shadow.
+
+Configure warning policy before constructing endpoints:
+
+```python
+import warnings
+from quantbt import ConditionalProtectionWarning, UnorderedOHLCVWarning
+
+warnings.simplefilter("error", UnorderedOHLCVWarning)
+warnings.simplefilter("error", ConditionalProtectionWarning)
+```
+
+The first catches legacy event/ladder risk and portfolio conditional-column or
+missing-range misuse. The second refuses static native DCA plans with safety
+orders and exits. Native-vectorized conditional-column notices retain their
+`RuntimeWarning` category and now occur before execution; an error filter can
+refuse them before an account runs. Feature columns are not protective orders.
+
+## Portfolio sizing and risk
+
+The `native_vectorized` portfolio alias implements `longshort` only. Other
+allocation modes now reject on both the public endpoint and direct engine
+facade; select `native_portfolio` for supported allocation transforms.
+Its `close_target_v2` kernel uses sequential symbol-order admission and can
+accept only some targets in a rebalance. With capital1000,leverage1,prices100
+and targets(8,8), it accepts(8,0); the audited portfolio rebalance owner refuses
+the whole request. This is a distinct account policy, now warned before
+execution and exposed as `target_admission` in report assumptions.
+
+`unit` is scaled: signal × allocation / (first close × contract size). With
+allocation100000 and first close100,signal1 means1000contracts,not1. The native
+portfolio `target_units` mode is literal units. Legacy/vectorized capabilities
+must be checked separately; do not change sizing names as a parity shortcut.
+The audit uses explicit allocation100 at first close100 for scale1 and retains
+the rejected original fixture that accidentally requested1000units.
+
+Portfolio risk combines carried positions with simultaneous adverse symbol
+extrema. One symbol's low and another's high need not occur together; this is
+a conservative joint stress convention, not observed portfolio chronology.
+A breach settles the account to zero under its declared model, not an observed
+exchange liquidation price. Newly opened close inventory must not be tested
+against earlier extrema from that entry bar.
+
+Supply explicit high/low ranges for every symbol. Missing/partial ranges may
+fall back to closes and now warn before execution: that does not qualify
+intrabar risk. Same-close filling of a close-derived target is an explicit
+execution assumption. Shared capital, accepted units, fees and slippage must
+reconcile on one account; per-symbol buying power is not separate capital.
+
+## Static DCA is not a complete cycle policy
+
+Base1buy100,safety1buy99,TP103,bar O100/H104/L98/C100:
+
+| Path | Static order sequence | End of candle |
+|---|---|---|
+| OHLC | Base100,TP1at103,safety99 | Long1,equity+4; exits retired |
+| OLHC | Base100,safety99,TP2at103 | Flat,equity+7 |
+
+V4 orders both sequences correctly. “TP ends the cycle and cancels remaining
+safety orders” requires an explicit on-fill cancellation/protection contract
+that this static plan does not supply. A later close callback cannot undo an
+earlier intrabar reopening. Refuse this plan when complete cycle protection is
+required; do not infer that policy from the chronological matcher.
+
+`conditional_protection_assumptions_v1` appears separately from
+`ohlcv_execution_assumptions_v1` in full/default text reports. Correct path
+order does not establish complete campaign protection. Legacy text reproduction
+remains available explicitly.
+
+## Matching and outcome accounting are separate gates
+
+`closed_outcomes_v1`/net-open lifecycle reporting reduces authoritative recorded
+inventory episodes. It does not select a path or repair a wrong fill. Correct
+PnL arithmetic can summarize an invalid execution sequence. Check eligibility,
+each retained fill/fee, every position/equity mark and actual outcome authority.
+Missing ledger/action support remains unavailable; profitable bars are not
+closed wins.
+
+See [chronological examples](ohlcv_execution.md), [intrabar policies](fast_intrabar.md),
+[outcome authority](outcome_accounting.md) and the
+[current matrix](upgrades/q121-16/OHLCV_EXECUTION_MATRIX.md).

@@ -1,8 +1,10 @@
 # Current OHLCV execution and reporting matrix
 
 25 November 2026. Scope: owner-prioritized P0–P3/EXM and outcome/accounting
-closure. The [latest successor](OUTCOME_ACCOUNTING_COMPLETION_REPORT.md) extends
-baseline228d9c1 with committed audit and explicit reporting authority. Rows below
+closure. The [latest successor](PORTFOLIO_CONDITIONAL_AUDIT_REPORT.md) qualifies
+the named conditional/portfolio profiles on core8a2f0507/native496e22f3; the
+[outcome successor](OUTCOME_ACCOUNTING_COMPLETION_REPORT.md) retains its own
+committed-audit and reporting-authority scope. Rows below
 separate a model's assumptions, actual retained proof and current artifact
 qualification. No legacy pending paragraph overrides a later named receipt.
 This is not whole-guide or arbitrage/book/FFI completion.
@@ -11,8 +13,20 @@ Latest [TP/limit audit](TP_LIMIT_MATCHER_AUDIT_REPORT.md): current V2/V3 can
 reuse pre-entry extrema for a same-bar TP,including parent/OCO. Treat those
 legacy routes as unsuitable for new intrabar-causality claims. The new warning
 can refuse them before execution; reports expose modeled/observed boundaries.
-Current core581887a7/native496e22f3 qualifies the named V4/caller/price/retention
-controls,not a numerical repair of V2/V3 or observed-history certification.
+Prior core581887a7/native496e22f3 qualified its named V4/caller/price/retention
+controls. Its120original returns are read on current reducers; this is not a
+numerical repair of V2/V3 or observed-history certification.
+
+Current979source nodes/351pure nodes and14exact original request preparations
+per current isolated target PASS. Current preflight-only source joins the two
+originalef42targets'14financial cohorts by restored endpoint AST/662identical
+members and unchanged actual request values; zero new financial calls.
+135API calls include132complete original returns/206fills/528mark rows and
+three pre-kernel refusals. Unused route inputs/clocks, unknown intrabar roles,
+shadowed intent sources and unsupported vectorized allocation modes reject
+before accounts. Complete high/low and conditional-column warnings precede
+execution. All26historical gate groups/8,558retained references re-read unchanged;
+their original scopes are not blanket-reissued on the new pair.
 
 ## Endpoint and model selection
 
@@ -26,18 +40,19 @@ is an explicit close-execution assumption, not a next-open causal certificate.
 | Public family/profile | Contract, owner/backend | Retention and outcome authority | Default/adoption and evidence |
 |---|---|---|---|
 | `pct_equity` | Legacy equity-rebalance engine; its declared close/shift convention | Legacy paths/state statistics; no inferred episode/action roster | Reproduction only; not replaced by a chronology claim |
-| `signal_notional`, portfolio targets | Existing target/portfolio owners; target contract, sizing/shift/netting remain explicit | Retained path/metric contract; a target path alone is not a closed-action ledger | No automatic change of target economics; use event chronology for explicit ordered fills |
-| Grid/DCA legacy adapters | Existing bar adapters and their limit/path assumptions | Original retained outputs; no invented campaign membership | Legacy reproduction; no universal ordered-bar certification |
+| `signal_notional`, portfolio targets | Close target owners; no conditional matcher; scaled `unit` differs from literal supported `target_units`; carried risk uses simultaneous adverse extrema | Target automatic episode/action authority unavailable; vectorized sequential admission differs from portfolio rebalance | Five backend entry-range controls, reversal/cost/shared-capital/risk controls; pre-account misuse/range notices; vectorized non-longshort refuses |
+| Grid/DCA legacy adapters | Close-entry unordered ladder; TP and post-entry liquidation can reuse pre-entry extrema | Original exact numeric diagnostics, no fill-based campaign authority | Confirmed unsafe chronology, including with same-bar TP disabled; pre-execution warning/report, use explicit ordered orders |
+| Static `native_event_dca_grid`, including V4 | Maximum planned exit quantity; pending safety orders survive TP/SL | Flat-then-reopen produces one closed and one open episode; protection does not follow reopened inventory | Confirmed unprotected reopening; ConditionalProtectionWarning/report; complete-cycle cancellation unsupported |
 | `orders`, `native_event_lifecycle`, reactive/event facade, V2 | Python/Rust event owners; next eligible close, unordered-OHLC legacy | Source8counterexamples confirm possible pre-entry-extrema TP; warning/refusal and explicit unordered notice; no inferred episode authority | Frozen reproduction; unsuitable for new intrabar-causality claims,not repaired by parent/OCO |
 | Same families, V3 next-open | Same owners; open fill with legacy risk ordering | Static and supplied object/numeric/sparse caller reproduce unsafe sequence; per-fill NONE is not joint chronology proof | Frozen reproduction with new warning; migrate explicitly to V4/object. Numeric V4 remains unsupported |
-| `event_driven_chronological`, static Python | Existing event facade and V4 owner, explicit opens and joint OHLC/OLHC | Audit default; committed fill/fee/funding source, every-mark reconciliation and shared automatic net episodes | Explicit local selection; current4fca core source/installed proof and prior chronology gates |
+| `event_driven_chronological`, static Python | Existing event facade and V4 owner, explicit opens and joint OHLC/OLHC | Audit default; committed fill/fee/funding source, every-mark reconciliation and shared automatic net episodes | Explicit local selection; current named conditional/clock controls and historical4fca outcome cohort retain distinct scopes |
 | Same factory, callback Python | Same V4 account; decisions after received completed-bar observations | Same automatic audit facts; callback policy is caller owned | Source and both installed targets; no bar-open future H/L/C/V access |
 | Same factory, static/callback Rust | Existing V4 native step/batch owner, capability gated | Audit/default net episode source; score does not manufacture omitted ledger | Explicit Rust only, no `auto` performance promotion; inherited scoped numeric joins, new496e artifact changes financial-audit namespace |
 | V4 prepared/dense/scalar | Existing immutable preparation/window/scalar contracts | Dense and scalar retain different information; original requested history stays explicit | Existing prepared/score proofs; no numeric/IR equivalence inferred |
 | `intrabar_bracket_reference`, legacy | Python oracle, `intrabar_bracket_v1` | Audit now records actual fill/fee/funding facts and automatic net episodes | Frozen matching/default policy; source and both installed terminal-close controls |
 | `intrabar_bracket`, legacy | Compiled Numba regular/session | Audit uses declared count/audit passes; actual emitted facts support automatic net episodes | Frozen matching policy; source/current installed proof, no position-only inference |
 | `intrabar_bracket_rust`, legacy | Existing Rust intrabar owner | Admitted audit facts support net episodes; multi-TP actions require native membership | Frozen legacy; default migration not silently applied |
-| `intrabar_bracket_chronological`, reference/Numba | Same respective owners; chronological_path_v1, post_entry_fee_v1, explicit path | Audit default, no implicit final flatten; actual fill/fee/funding facts and automatic shared net episodes | Explicit recommendation; clinical funding/path/margin/rounding/session/terminal checks, current4fca core |
+| `intrabar_bracket_chronological`, reference/Numba | Same respective owners; chronological_path_v1, post_entry_fee_v1, explicit path; market entry only; canonical intent roles validated | Audit default, no implicit final flatten; actual fill/fee/funding facts and automatic shared net episodes | Current long/short/path/dual/gap and80pure named-open checks; earlier funding/margin/session cohorts retain original scope |
 | Same factory, Rust single/multi-TP | Existing native intrabar owner; actual fill/Q0/target quotas/runner | Audit net episodes; synchronous MTP action roster only where admitted; no async completion guessed | Explicit Rust default for this new factory; both single-TP paths pass both installed targets; original multi-TP dependency proofs reused |
 | `fill_replay` | Original supplied fills and accounting owner, declared funding phase | Audit FillReplay V2 episodes with exact source/costs | Recorded fills are not an OHLC matcher; no policy-replay fidelity inference |
 | WFO evaluation/selected holdout | Original schedule and execution endpoint contract | Full versus sliced outcome scope checked; Mode5 retains retrospective role | Reuse original saved selections/27 request bindings; no optimizer or carried deployment recreated |
@@ -67,11 +82,13 @@ report; prior installed counts below are not new executions on the latest pair.
 | Recorded callback/cancel/retry | [Lifecycle](RECORDED_LIFECYCLE_PUBLIC_REPORT.md), [algorithm](RECORDED_ALGORITHM_PUBLIC_REPORT.md) | Original complete output/error witnesses joined; pending policy/debt is preserved even when money is flat |
 | Selected WFO policy/holdout | INTRABAR_POLICY_HANDOFF_REPORT: 27 saved requests, two holdout accounts, identical audit/minimal money | Named reset-flat handoff done; continuous carried deployment is not supplied by this fixture |
 | Official episode/action display/export | [FillReplay](EXECUTED_OUTCOMES_REPORTING_REPORT.md), [callback](EVENT_OUTCOMES_CALLBACK_REPORT.md), [scope](WFO_OUTCOME_SCOPE_REPORT.md), [older installed pair](INSTALLED_EXECUTION_REPORT.md) | Unchanged producers/reducers and original complete saved witnesses joined; new Rust factory net counts/PnL/win rates verified on both current targets |
-| Current artifacts/migration | [Prior checkpoint](OHLCV_EXECUTION_CLOSURE_REPORT.md), [outcome successor](OUTCOME_ACCOUNTING_COMPLETION_REPORT.md), [current TP/limit audit](TP_LIMIT_MATCHER_AUDIT_REPORT.md) | Preserve prior scoped cohorts; latest pair13target cells each,548pure tests and full source/RECORD/origin plus120financial-call readback. New diagnostics change report payloads; final host custody separate |
+| Current artifacts/migration | [Prior checkpoint](OHLCV_EXECUTION_CLOSURE_REPORT.md), [outcome successor](OUTCOME_ACCOUNTING_COMPLETION_REPORT.md), [TP/limit audit](TP_LIMIT_MATCHER_AUDIT_REPORT.md), [current conditional/portfolio audit](PORTFOLIO_CONDITIONAL_AUDIT_REPORT.md) | Latest8a2fpair351pure/14exact-request preflights each,979source nodes/full664member origin checks. Originalef42pair14financial cells each reused by exact preflight-only AST/662member proof;135API-call readback/prior120returns, zero financial replay. Final host custody separate |
 | Matched performance and broader continuity | Original 16.7 R04/R05 and per-record dispositions | Not closed by these tiny conformance controls. R05 stays numerical INCONCLUSIVE; no universal runtime, continuous carried deployment or arbitrary causal strategy claim |
 
 The 26 retained gate groups have two private join receipts:
-`saved-gate-joins.json` and `additional-gate-joins.json` in this lane. They bind
+`saved-gate-joins.json` and `additional-gate-joins.json` in the earlier
+`ohlcv-execution-closure-01` lane. The current conditional lane's
+`historical-gates-current-read.json` verifies their retained identities. They bind
 the original complete saved outputs/oracles and terminals; they are not 26 new
 financial studies. This supersedes only pending statements for the named
 completed controls. Historical reports and their broader OPEN obligations stay.
@@ -103,7 +120,7 @@ and included in the current530-distinct-node qualification.
 | Cost | Actual signed fees/funding once; slippage already in fills is not charged twice. Capital/principal excluded from profit, accrued interest/receivable settlement counted once. Void fees without episode ownership remain separately attributed to action/account. |
 
 These boundaries are acceptance conditions, not newly approved scope reductions.
-The successor has530 distinct current Python tests,899 engine/340 bridge units,
+The outcome/accounting successor recorded530 distinct Python tests,899 engine/340 bridge units,
 architecture and both installed targets PASS.126 public calls include58 bar and
 68 financial calls; source bar readback checks90fills/140marks. All failed work
 and native fixture constructor-count UNKNOWN remain. The separate terminal

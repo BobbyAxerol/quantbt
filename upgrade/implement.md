@@ -57354,6 +57354,33 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Owner wider conditional/portfolio audit /2026-11-25UTC, afterdf086b1.**
+[Admission](../docs/upgrades/q121-16/PORTFOLIO_CONDITIONAL_AUDIT_ADMISSION.md):
+audit conditional input ownership across public OHLCV facades,especially shared
+portfolio targets.11pure red failures reproduce silently ignored portfolio
+conditional inputs and ignored explicit V4 configuration,without an account.
+Repair fail-fast ownership, expose close-target/simultaneous-extrema risk and
+legacy DCA assumptions, then qualify finite literal event/intrabar/portfolio
+controls and installed artifacts. Reuse matching saved witnesses on unchanged
+numeric dependencies; never replace fill chronology with equity/win-rate PASS.
+Update public docs/matrix/migration/current status; exact host custody before
+local commit. No remote publication/CI/release, no unrelated arb/book/FFI or
+automatic default promotion.181/3/126,16.6,R05 and owner hunk remain unchanged.
+Result: [report](../docs/upgrades/q121-16/PORTFOLIO_CONDITIONAL_AUDIT_REPORT.md) /
+[evidence](../docs/upgrades/q121-16/portfolio_conditional_audit_result.json).
+979distinct source nodes/architecture PASS;351pure nodes and14exact request
+preparations per current isolated target PASS. Originalef42pair14financial cells
+each join by exact restored preflight-only AST/662unchanged members,0newaccounts.
+135physical API calls/132complete original
+returns/206fills/528marks independently read back; prior120returns/26gate groups
+joined without accounts. Core8a2f0507/native496e22f3 has664Python members,
+seven changed/one added/656unchanged. Ignored inputs/clocks/unknown roles/modes
+reject; sequential vectorized admission and static-DCA reopening are visible.
+Legacy V2/V3/DCA remain unsafe for chronology; static cycle protection and target
+automatic outcomes remain unsupported. All18FAILs and two supervision exceptions
+stay; no financial replay. Public docs/current joins updated. Exact final host
+two-read cleanup and terminal validation precede local commit; noCI/release.
+
 **Owner TP/limit counterexample audit /2026-11-25UTC, named local qualification.**
 [Admission](../docs/upgrades/q121-16/TP_LIMIT_MATCHER_AUDIT_ADMISSION.md) follows
 7ba6f33 and the supplied private strategy/report. Reproduce same-bar limit-entry/

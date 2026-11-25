@@ -5288,6 +5288,9 @@ class NativeEventBackend:
         _retain_account_attribution: bool = False,
     ) -> BacktestResultV2:
         self._reject_ambiguity_route("legacy OrderIntent execution")
+        if get_event_clock_contract(self.config.execution_contract).contract_id != EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE:
+            raise NotImplementedError("legacy OrderIntent execution does not implement the selected clock; "
+                "use the event_driven lifecycle facade with OrderCommand inputs for V3/V4")
         idx = validate_datetime(datetime_index)
         symbol_list = symbols or list(closes.keys())
 

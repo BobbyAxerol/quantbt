@@ -1,5 +1,18 @@
 # Build And Test Cleanup
 
+Current Q121-16.8 [conditional/portfolio audit](upgrades/q121-16/PORTFOLIO_CONDITIONAL_AUDIT_REPORT.md):
+979source nodes/architecture,351pure and14exact request preparations per current
+target PASS; originalef42pair14financial cells each joined by exact preflight-
+only AST/662member proof.135API calls/132complete returns/206fills/528marks read
+cold, all18guarded FAILs preserved. Finite224MiB successor budget includes both
+core/target generations, one worker, unchanged native;
+only reviewed inactive `portfolio-conditional-audit-01/scratch` and its exact
+`/tmp/quantbt-q121-portfolio-conditional-audit-01` targets are disposable.
+Required terminal under that lane's `closure` performs two full inherited
+protected SHA reads around host PID/FD/maps-reviewed unlinking. Source/data/
+private alpha/originals/FAILs/artifacts/current env/offline cache remain.
+This paragraph is not itself a cleanup receipt; noCI/release.
+
 Latest Q121-16.7 [remaining reactive source joins](upgrades/q121-16/REACTIVE_REMAINING_JOIN_SOURCE_REPORT.md):
 664current source/cold tests and architecture PASS,0native/account/optimizer/
 fit/build. Host149PIDs/81,273protected/fiveexact source-document preimages;

@@ -1,5 +1,10 @@
 # Choosing an OHLCV execution model
 
+See [conditional input and portfolio contracts](conditional_execution.md) for
+unsupported-input refusals, legacy V1 clock rejection, static DCA reopening,
+portfolio close/range assumptions and warning policies. V4 orders price events;
+it does not invent a strategy's missing cancellation/protection policy.
+
 Use the chronological constructors for a new ordered-bar experiment. They
 select the existing account owners with explicit path assumptions and audit
 retention. They do not infer ticks or order-book liquidity from candles.

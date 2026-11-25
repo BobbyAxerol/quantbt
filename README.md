@@ -27,6 +27,14 @@ venue-calibrated exchange simulator. See the
 from quantbt import QuantBTEndpoint
 ```
 
+For OHLCV TP/SL/limit experiments, read
+[conditional execution and portfolio assumptions](docs/conditional_execution.md).
+Legacy V2/V3 can reuse pre-entry extrema; V4 requires explicit clocks/path.
+Portfolio targets do not execute conditional orders, and static DCA exits do
+not automatically cancel pending safety orders. The candidate exposes warnings,
+input refusals and report assumptions; no version upgrade silently changes the
+selected model. These are local candidate changes, not a release receipt.
+
 ### APF Evidence And Returns (Unreleased Q121 Candidate)
 
 `QuantBTDiagnostics` / `APF` provide opt-in, read-only qualification of retained

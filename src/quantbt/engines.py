@@ -9,6 +9,7 @@ Nautilus validation runs.
 from __future__ import annotations
 
 from dataclasses import replace
+import warnings
 from typing import Dict, List, Optional, Sequence, Tuple, Union
 
 import pandas as pd
@@ -28,7 +29,7 @@ from .core.orders import OrderAction, OrderCommand, OrderIntent, order_intents_t
 from .core.instrument_registry_v2 import InstrumentRegistryV2
 from .core.market_calendar_v2 import PreparedMarketHandleV2
 from .core.preprocessor import validate_datetime
-from .core.portfolio_validation import validate_portfolio_configuration
+from .core.portfolio_validation import validate_portfolio_configuration, validate_portfolio_backend_mode
 from .core.results import BacktestResultV2, OptionBacktestResult
 from .core.runtime_governance import RuntimeBudgetV1
 from .core.schema import AccountConfig, BasketSpec, ExecutionConfig, InstrumentSpec, OrderSide, OrderType, TimeInForce
@@ -769,6 +770,7 @@ class PortfolioBacktestEngine:
 
     def run(self) -> BacktestResultV2:
         if self.backend in {"legacy", "legacy_portfolio", "portfolio", "native_portfolio", "native_vectorized"}:
+            validate_portfolio_backend_mode(self.mode,self.backend)
             validate_portfolio_configuration(self.account, self.execution)
         if self.backend in {"legacy", "legacy_portfolio", "portfolio"}:
             asset_type = self.asset_type.lower()
@@ -812,6 +814,12 @@ class PortfolioBacktestEngine:
             return self.result
 
         if self.backend == "native_vectorized":
+            warnings.warn(
+                "native_vectorized portfolio uses sequential symbol-order admission; "
+                "a rebalance can accept only some targets. Use native_portfolio for portfolio rebalance admission.",
+                RuntimeWarning,
+                stacklevel=2,
+            )
             engine = BacktestEngineV2(
                 positions=self.positions,
                 closes=self.closes,

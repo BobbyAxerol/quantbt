@@ -1,5 +1,17 @@
 # Portfolio Engine V3 Methodology
 
+## Conditional Execution Boundary (2026-11-25 candidate)
+
+See the [current execution guide](conditional_execution.md) for the audited
+contracts. Portfolio targets execute at close; TP/SL/limit/stop inputs do not
+create orders and unsupported common-endpoint arguments now reject. The
+`native_vectorized` portfolio alias supports `longshort` only; use
+`native_portfolio` for the other allocation transforms. `unit` uses the declared
+allocation/first-price scale, while `target_units` is literal units where
+supported. Carried-position risk uses simultaneous adverse symbol extrema as a
+conservative stress convention, not observed joint chronology. Missing ranges
+and ignored conditional feature columns now warn before an account runs.
+
 ## Account Correctness Repair (2026-10-21)
 
 The [account repair and migration report](portfolio_review/REPAIR_REPORT.md)

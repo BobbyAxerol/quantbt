@@ -1,5 +1,13 @@
 # QuantBT Endpoint Contract
 
+For the unreleased 1.2.1 candidate, read the
+[conditional execution guide](conditional_execution.md) before choosing an
+OHLCV route. Target/portfolio routes execute at close and have no conditional
+order matcher. Unsupported order inputs and ignored execution clocks now reject
+before dispatch. V4 orders an explicit OHLC/OLHC model; static DCA safety orders
+can still reopen inventory after TP without replacement protection. Legacy
+whole-bar matching remains explicitly unsafe for entry/TP chronology.
+
 `QuantBTEndpoint` is the public integration layer for notebooks, alpha services,
 and research jobs. Other services should import this class instead of choosing
 internal engines directly.
@@ -90,7 +98,7 @@ bt.metrics      # alias for bt.full_report()
 | `QuantBTEndpoint.intrabar_bracket_rust()` | `intrabar_bracket_rust` | `rust_intrabar` | explicit Rust | bounded single-symbol OHLC intrabar contract with typed whole-tape execution |
 | `QuantBTEndpoint.fill_replay()` | `fill_replay` | `native_intrabar` | Numba V1 default; explicit Rust V2 | explicit-fill accounting replay; V2 adds multi-symbol funding, margin, liquidation, and canonical audit trace |
 | `QuantBTEndpoint.dca_ladder()` | `dca_ladder` | `legacy` | Python | structural DCA/grid levels with high/low limit-touch simulation |
-| `QuantBTEndpoint.orders()` | `orders` | `native_event` | Python compatibility | explicit `OrderIntent` market/limit/stop simulation |
+| `QuantBTEndpoint.orders()` | `orders` | `native_event` | Python compatibility | V1 `OrderIntent` market-at-close/limit; unsupported stops reject; V3/V4 requires lifecycle commands |
 | `QuantBTEndpoint.event_driven()` | strategy or orders | `auto` | Python by auto; static command tapes remain explicit Rust only | stable facade for reactive strategies or explicit lifecycle commands |
 | `QuantBTEndpoint.basket()` | `basket` | `native_event` | Python package | pair/basket entry with frozen hedge-ratio units |
 | `QuantBTEndpoint.arbitrage()` | `arbitrage` | `native_event` | Python package | package-style arbitrage specs and validation |

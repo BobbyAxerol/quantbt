@@ -49,6 +49,7 @@ from importlib import import_module
 
 
 _LAZY_EXPORTS = {
+    "ConditionalProtectionWarning": (".core.ohlcv_sequence_notice", "ConditionalProtectionWarning"),
     "UnorderedOHLCVWarning": (".core.ohlcv_sequence_notice", "UnorderedOHLCVWarning"),
     "FinancialActionPlanV1": (".core.financial_action", "FinancialActionPlanV1"),
     "ChronologicalOHLCV1": (".core.event_chronology_contract", "ChronologicalOHLCV1"),

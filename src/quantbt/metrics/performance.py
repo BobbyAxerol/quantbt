@@ -623,4 +623,9 @@ def full_report(result: BacktestResult, trading_days: int = 365) -> Dict:
     assumptions = assumptions_from_result(result)
     if assumptions is not None:
         report["ohlcv_execution_assumptions_v1"] = assumptions
+    from collections.abc import Mapping
+    metadata=getattr(result,'metadata',None)
+    protection=metadata.get('conditional_protection_assumptions_v1') if isinstance(metadata,Mapping) else None
+    if isinstance(protection,Mapping) and protection.get('schema')=='quantbt.static-dca.protection-assumptions.v1':
+        report['conditional_protection_assumptions_v1']=dict(protection)
     return report

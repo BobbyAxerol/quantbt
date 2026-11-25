@@ -1,5 +1,11 @@
 # Fast Intrabar Bracket And Fill Replay
 
+Read [conditional execution and portfolio boundaries](conditional_execution.md)
+before treating an intrabar signal as a limit entry or portfolio protection.
+The bracket family enters at the eligible open. TP/SL order depends on its
+declared policy/path; accounting or net-episode win rate cannot establish
+observed intrabar chronology.
+
 For a new declared-path experiment, use
 [`QuantBTEndpoint.intrabar_bracket_chronological`](ohlcv_execution.md).
 It requires OHLC/OLHC, uses post-fee entry admission and ordered maintenance,

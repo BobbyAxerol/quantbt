@@ -1,5 +1,21 @@
 # Remaining Execution Acceptance Burndown
 
+**25 November: current conditional/portfolio boundary and installed successor.**
+[Report](PORTFOLIO_CONDITIONAL_AUDIT_REPORT.md) and
+[guide](../../conditional_execution.md) close the named ignored-input/clock/
+intrabar-role/allocation-mode refusal gaps and public documentation joins.
+979source nodes,351pure/14exact-request preparations per current isolated target;
+originalef42pair14financial cells each joined by exact preflight-only AST and
+662unchanged members, zero further financial calls.135API calls/
+132complete original returns/206fills/528marks pass declared contracts and cold
+accounting. Prior120returns and26gate groups are retained joins, not new studies.
+Legacy DCA TP/pre-entry liquidation and static DCA unprotected reopening are
+confirmed limitations, not repaired matchers. Portfolio has no conditional
+orders; vectorized sequential admission differs from portfolio rebalance.
+Broader carry/funding/action/venue/performance obligations remain at their
+original scope. Register181/3/126,16.6,R05 unchanged; host custody/local commit
+required, noCI/release or unrelated arb/book/FFI work.
+
 **25 November: current TP/limit counterexample disposition.**
 [Audit](TP_LIMIT_MATCHER_AUDIT_REPORT.md) confirms unsafe V2/V3 unordered
 same-bar entry/TP sequencing; both backends and parent/OCO are affected. This
