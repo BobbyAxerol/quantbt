@@ -1115,6 +1115,7 @@ class _NativeEventReactiveSession:
         self.total_fee = 0.0
         self.total_funding = 0.0
         self.total_turnover = 0.0
+        self._bar_outcome_journal = None
         self.children_by_parent_id: Dict[str, List[_ReactiveOrderState]] = {}
         self.members_by_oco_group: Dict[str, List[_ReactiveOrderState]] = {}
         self.expiry_by_bar: Dict[int, List[_ReactiveOrderState]] = {}
@@ -1576,6 +1577,10 @@ class _NativeEventReactiveSession:
                 self._terminalize_state(state)
                 continue
 
+            if self._bar_outcome_journal is not None:
+                self._bar_outcome_journal.fill(bar=bar, symbol=state.symbol_col,
+                    before=float(self.current_pos[state.symbol_col]), quantity=float(delta),
+                    price=float(exec_price), fee=float(fee_cost))
             self.equity += delta * (close - float(exec_price)) * cs - fee_cost
             self.current_pos[state.symbol_col] += delta
             self.margin_dirty = True
@@ -1894,6 +1899,9 @@ class _NativeEventReactiveSession:
         return worst_mm > 0.0 and worst_equity <= worst_mm
 
     def _liquidate(self, bar: int, reason: int) -> None:
+        if self._bar_outcome_journal is not None:
+            self._bar_outcome_journal.terminate(bar=bar, positions=self.current_pos,
+                prices=self._chronology_prices, pre_equity=self.equity)
         if self.chronology is not None:
             self._chronology_liquidation = dict(pre_liquidation_equity=float(self.equity),
                 maintenance_margin=float(self._refresh_close_margin(bar)[1]),
@@ -2963,7 +2971,10 @@ class NativeEventBackend:
                     size_bytes=self._reactive_market_bytes(kwargs),
                 )
             return session
-        return _NativeEventReactiveSession(**kwargs)
+        session = _NativeEventReactiveSession(**kwargs)
+        from .bar_outcome_binding import initialize_python_capture
+        initialize_python_capture(session, requested=capture_outcomes, currency=self.config.account.base_currency)
+        return session
 
     def _backend_selection_metadata(
         self,

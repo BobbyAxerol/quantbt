@@ -23,6 +23,26 @@ fn output(owner: &FinancialAccountV1) -> FinancialReplayOutputCore {
     FinancialReplayOutputCore::adapt(owner, None, owner.operation_count(), Some(0), "COMPLETE")
 }
 
+#[test]
+fn optional_revised_capture_failure_preserves_original_audit_contract() {
+    let (owner, _) = fixture::fixture();
+    let mut observation = plan().observe_account(&owner);
+    observation.revised = Some(Err("revised-only capacity".into()));
+    let mut root = output(&owner);
+    assert!(root.attach_audit(plan(), observation).is_ok(),
+        "optional revised capture must not fail an otherwise complete original audit");
+    Python::initialize();
+    Python::attach(|py| {
+        let root = Py::new(py, root).unwrap();
+        let original = root.call_method0(py, "financial_audit_metadata_v1").unwrap();
+        assert_eq!(field(original.bind(py), "capture_status").extract::<String>().unwrap(), "COMPLETE");
+        let revised = root.call_method0(py, "financial_revised_audit_metadata_v1").unwrap();
+        assert_eq!(field(revised.bind(py), "capture_status").extract::<String>().unwrap(), "PARTIAL");
+        assert!(root.call_method1(py, "financial_audit_page_v1", ("account.plan_accounts",0,1,64)).is_ok());
+        assert!(root.call_method1(py, "financial_revised_audit_page_v1", ("account.plan_accounts",0,1,64)).is_err());
+    });
+}
+
 fn field<'py>(value: &Bound<'py, PyAny>, name: &str) -> Bound<'py, PyAny> {
     value.get_item(name).unwrap()
 }

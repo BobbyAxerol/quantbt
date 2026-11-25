@@ -1,17 +1,21 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
-**25 November: owner-prioritized OHLCV entry points and reporting boundaries.**
-[Current matrix](OHLCV_EXECUTION_MATRIX.md), [report](OHLCV_EXECUTION_CLOSURE_REPORT.md)
-and [result](ohlcv_execution_closure_result.json) supersede stale pending wording
-only for the named profiles. 415 source tests/3 capture guards,28 complete public
-outputs across two exact targets and independent56-fill/84-mark readback PASS.
-One failed partial and two harness FAILs stay; one original preadaptation raw
-capture remains missing, with its complete public facts independently checked.
-General carry-in/corrected-fill/async native action authority remains OPEN;
-Python/reference/Numba automatic outcomes are unavailable without an admitted
-source, while named Rust episode reporting is qualified. Original181/3/126
-unchanged,16.6notreopened,R05INCONCLUSIVE. Final host custody required.
-Arb/book/FFI backlog remains deferred; no CI/release/default-router promotion.
+**25 November: automatic outcome/accounting successor qualified in named scope.**
+[Current matrix](OHLCV_EXECUTION_MATRIX.md),
+[report](OUTCOME_ACCOUNTING_COMPLETION_REPORT.md) and
+[result](outcome_accounting_completion_result.json) supersede the earlier
+Python/Numba and generic outcome-gap summary only for the implemented contracts.
+530 distinct Python tests,899 engine/340 bridge units and architecture PASS.
+126 physical public calls include58 bar/68 financial calls; both exact installed
+targets pass9 bar/21 financial cases. Independent full fill/mark/native-count
+oracles, scope and original/current cold joins PASS. Python/reference/Numba now
+have automatic audit outcomes; complete native lifetimes support carry intervals,
+linear revised-fill lineage and predeclared whole-request async completion.
+General imported-owner/funded/product composition, arbitrary action membership,
+durable restore and venue calibration remain explicit boundaries. Eleven guarded
+FAILs, cold-derived normalization case and native fixture-count UNKNOWN stay.
+Original181/3/126 unchanged,16.6notreopened,R05INCONCLUSIVE. Final host custody
+required. Arb/book/FFI backlog deferred; no CI/release/default-router promotion.
 
 24 November 2026, UTC. **PARTIAL_ACCEPTANCE / 16.5_SCOPED_COMPLETE / 16.6_SCOPED_COMPLETE / 16.7_AND_16.8_OPEN**.
 This is the current-status reconciliation under existing Q121-16.5--16.8 and

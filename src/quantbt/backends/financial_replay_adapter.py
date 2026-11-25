@@ -17,6 +17,19 @@ class NativeFinancialReplayResult:
     metadata: Mapping[str, Any]
     observation_history: "FinancialObservationHistory | None" = None
 
+    def with_outcome_history(self, *previous_results):
+        """Join certified prior native facts for imported carry-in lifetime metrics."""
+        from ..core.financial_outcome_history import with_financial_outcome_history
+        return with_financial_outcome_history(self, previous_results)
+
+    def closed_outcomes(self, *, start_ns=None, end_ns=None):
+        """Closed net episodes/actions, or lifetime-cost episodes in an explicit interval."""
+        if start_ns is None and end_ns is None:
+            from ._financial_outcome_reporting import financial_completed_outcome_metrics
+            return financial_completed_outcome_metrics(self)
+        from ..core.financial_outcome_scope import financial_outcomes_in_scope
+        return financial_outcomes_in_scope(self,start_ns=start_ns,end_ns=end_ns)
+
     @property
     def nav(self):
         return self.native.nav

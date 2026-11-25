@@ -37,7 +37,8 @@ The event constructor defaults to Python; Rust is an explicit capability-gated
 choice, not a speed promise. Existing legacy constructors/contract IDs retain
 their historical financial conventions.
 
-For automatic closed-position net reporting use the qualified Rust route:
+Audit retention now supplies automatic closed-position net reporting on the
+qualified Python event, reference/Numba bracket and Rust routes. For example:
 
 ```python
 from quantbt import ChronologicalOHLCV1, QuantBTEndpoint
@@ -53,18 +54,18 @@ bracket = QuantBTEndpoint.intrabar_bracket_chronological(
 
 `opening_times` is the immutable tuple of actual UTC nanosecond bar opens;
 event data timestamps are closes. Choose the scenario rather than assuming
-OLHC was the observed market path. Python event, reference bracket and Numba
-currently retain their original facts but have no admitted automatic completed-
-outcome source. Their automatic group is unavailable; select explicit complete
-ReportingRequest observations where supported rather than substituting bar hit
-rate. This boundary is tested and visible in the current matrix.
+OLHC was the observed market path. Python chronological event and reference/Numba
+bracket sources bind actual committed fill/fee/funding facts to every retained
+account mark. Missing, truncated or unsupported facts remain unavailable.
+The [accounting guide](outcome_accounting.md) describes scope, carry-in,
+correction and explicit asynchronous action authority.
 
 `closed_outcomes_v1` reports profitable completed **net position episodes**,
 not profitable bars, fill count or TP count. Partial exits with a runner remain
 open. Synchronous campaign metrics require the recorded action roster; pending
 settlement/repayment is not completion. Missing source/cost/scope authority is
-unavailable; zero closed support means undefined win rate. Numba's retained
-paths alone do not supply an automatic closed-outcome source.
+unavailable; zero closed support means undefined win rate. A path alone cannot
+supply this authority: audit facts and successful reconciliation are required.
 
 See the [current matrix](upgrades/q121-16/OHLCV_EXECUTION_MATRIX.md),
 [execution clocks](contracts/v1_1_execution_clock.md),

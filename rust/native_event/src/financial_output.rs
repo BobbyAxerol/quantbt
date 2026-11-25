@@ -308,6 +308,15 @@ impl FinancialReplayOutputCore {
 
 #[pymethods]
 impl FinancialReplayOutputCore {
+    fn financial_revised_audit_metadata_v1<'py>(&self, py: Python<'py>) -> PyResult<Option<Bound<'py, pyo3::types::PyDict>>> {
+        self.audit_facts.as_ref().and_then(|facts| facts.revised()).map(|facts| facts.metadata(py)).transpose()
+    }
+    fn financial_revised_audit_page_v1<'py>(&self, py: Python<'py>, section: &Bound<'py, PyAny>, start: &Bound<'py, PyAny>,
+        limit: &Bound<'py, PyAny>, maximum_cells: &Bound<'py, PyAny>) -> PyResult<Bound<'py, pyo3::types::PyDict>> {
+        self.audit_facts.as_ref().and_then(|facts| facts.revised())
+            .ok_or_else(|| pyo3::exceptions::PyValueError::new_err("revised financial audit unavailable"))?
+            .page(py, section, start, limit, maximum_cells)
+    }
     fn financial_audit_metadata_v1<'py>(&self, py: Python<'py>) -> PyResult<Option<Bound<'py, pyo3::types::PyDict>>> {
         self.audit_facts.as_ref().map(|facts| facts.metadata(py)).transpose()
     }

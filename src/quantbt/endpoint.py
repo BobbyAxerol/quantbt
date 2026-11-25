@@ -2535,6 +2535,7 @@ class QuantBTEndpoint:
         *,
         meta_history=None,
         financial_request=None,
+        outcome_plan=None,
         venue_binding=None,
         information_view=None,
     ):
@@ -2595,6 +2596,10 @@ class QuantBTEndpoint:
                 or self.config.metadata.get("financial_order_input_mode") != "strategy"):
             raise ValueError("information_view requires isolated native-currency strategy callbacks, not static/family/WFO/bar execution")
         if financial_orders:
+            if outcome_plan is not None and self.config.metadata.get("financial_family_spec") is not None:
+                raise ValueError("outcome_plan requires a single explicit native request")
+            from .core.financial_action import prepare_financial_action, bind_financial_action
+            action_before = prepare_financial_action(outcome_plan, financial_request)
             if any(value is not None for value in (data, signal, signal_col, positions, orders, order_commands,
                     basket, closes, highs, lows, hedge_ratios, datetime_index, symbols, params, param_ranges, chain,
                     instruments, packages, strategy_run, intent, intent_cols, session_tape, funding_event_timestamps,
@@ -2614,6 +2619,7 @@ class QuantBTEndpoint:
                     input_mode=self.config.metadata["financial_order_input_mode"], report_level=self.config.report_level,
                     venue_binding=venue_binding,
                     **({"information_view": information_view} if information_view is not None else {}))
+            self.result = bind_financial_action(self.result, action_before)
             return self.result
         if financial_request is not None or financial_backend:
             if mode != "fill_replay" or not financial_backend:
@@ -2625,9 +2631,14 @@ class QuantBTEndpoint:
                     settlement_events, conversion_rates, prepared_cache, prepared_market, prepared_instruments, meta_history)) or calendar_contract != "legacy_v1":
                 raise ValueError("financial_request is the sole native-currency execution input; mixed bar/strategy inputs are unsupported")
             from .backends.financial_replay_adapter import run_native_financial_replay
+            from .core.financial_action import prepare_financial_action, bind_financial_action
+            action_before = prepare_financial_action(outcome_plan, financial_request)
             self.result = None
             self.result = run_native_financial_replay(financial_request, report_level=self.config.report_level)
+            self.result = bind_financial_action(self.result, action_before)
             return self.result
+        if outcome_plan is not None:
+            raise ValueError("outcome_plan requires explicit native-currency financial execution")
         if meta_history is not None and mode != "walk_forward":
             raise ValueError("META_ROUTE_UNSUPPORTED: meta_history is a walk_forward runtime handle")
         if mode == "options":
@@ -3094,6 +3105,10 @@ class QuantBTEndpoint:
             metadata=metadata,
         )
         self.engine = oracle
+        if self.config.report_level == "audit":
+            from .backends.bar_outcome_binding import attach_intrabar_result
+            attach_intrabar_result(result, engine=oracle, tape=tape, account=self.config.account,
+                backend="reference", multiplier=_scalar_for_symbol(self.config.contract_size, symbol))
         self._store_result(result)
         return self.result
 
@@ -3165,6 +3180,10 @@ class QuantBTEndpoint:
             metadata=metadata,
         )
         self.engine = kernel
+        if self.config.report_level == "audit":
+            from .backends.bar_outcome_binding import attach_intrabar_result
+            attach_intrabar_result(result, engine=kernel, tape=tape, account=self.config.account,
+                backend="numba", multiplier=_scalar_for_symbol(self.config.contract_size, symbol))
         self._store_result(result)
         return self.result
 

@@ -72,7 +72,8 @@ def initialize_capture(owner, *, requested, capabilities, currency):
 def attach_outcome_source(result, *, session):
     from ._native_event_rust import RustReactiveSessionAdapter
     if not isinstance(session, RustReactiveSessionAdapter):
-        result.metadata["executed_outcome_unavailable_reason"] = "no admitted native event accounting authority"
+        from .bar_outcome_binding import attach_python_result
+        attach_python_result(result, session)
         return
     if not getattr(session, "_executed_outcome_capture", False):
         result.metadata["executed_outcome_unavailable_reason"] = getattr(session,

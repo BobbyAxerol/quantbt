@@ -110,6 +110,7 @@ fn capabilities(py: Python<'_>) -> PyResult<Bound<'_, PyDict>> {
         values.set_item(*capability, true)?;
     }
     values.set_item("native_wfo_signal_actual_work_v1", true)?;
+    values.set_item("financial_revised_audit_v1", true)?;
     values.set_item("financial_bar_controller_actual_work_v1", true)?;
     values.set_item("native_event_chronological_step_v1", true)?;
     values.set_item("native_event_cancel_creator_scope_v1", true)?;

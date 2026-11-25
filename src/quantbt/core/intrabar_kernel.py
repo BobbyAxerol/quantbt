@@ -247,6 +247,8 @@ def run_intrabar_kernel(
         _fill_price,
         _fill_fee,
         _fill_reason,
+        _outcome_fill_facts,
+        _outcome_event_facts,
     ) = arrays
 
     fills: tuple[IntrabarFill, ...] = ()
@@ -320,6 +322,11 @@ def run_intrabar_kernel(
             "tick_size": float(tick_size),
         },
     }
+    if level == "audit":
+        metadata["committed_bar_facts_v1"] = dict(
+            fills=tuple(tuple(map(float, row)) for row in audit[-2][:int(fill_count)]),
+            funding_before_fill_count=tuple(map(int, audit[-1][:, 0])),
+            account_adjustments=tuple(map(float, audit[-1][:, 1])))
     if contract.engine_id == "intrabar_bracket_chronological_v1":
         metadata["risk_order_policy"] = "chronological_path_v1"
     return NativeIntrabarKernelResult(
@@ -443,6 +450,8 @@ def run_intrabar_session_kernel(
         flat_only_blocked_count,
         stale_session_signal_count,
         reentry_suppressed_count,
+        _outcome_fill_facts,
+        _outcome_event_facts,
     ) = arrays
 
     fills: tuple[IntrabarFill, ...] = ()
@@ -530,6 +539,11 @@ def run_intrabar_session_kernel(
             "tick_size": float(tick_size),
         },
     }
+    if level == "audit":
+        metadata["committed_bar_facts_v1"] = dict(
+            fills=tuple(tuple(map(float, row)) for row in audit[-2][:int(fill_count)]),
+            funding_before_fill_count=tuple(map(int, audit[-1][:, 0])),
+            account_adjustments=tuple(map(float, audit[-1][:, 1])))
     if contract.engine_id == "intrabar_bracket_chronological_v1":
         metadata["risk_order_policy"] = "chronological_path_v1"
     return NativeIntrabarKernelResult(
@@ -636,7 +650,10 @@ def _run_intrabar_pass(
     fill_price = np.zeros(max(1, int(fill_capacity)), dtype=np.float64)
     fill_fee = np.zeros(max(1, int(fill_capacity)), dtype=np.float64)
     fill_reason = np.zeros(max(1, int(fill_capacity)), dtype=np.int16)
-    return _engine_intrabar_bracket_v1(
+    outcome_fills = np.zeros((max(1, int(fill_capacity)), 3), dtype=np.float64)
+    outcome_events = np.zeros((tape.n_bars if record_fills else 1, 2), dtype=np.float64)
+    outcome_events[:, 0] = -1
+    raw = _engine_intrabar_bracket_v1(
         tape.opens[:, 0],
         tape.highs[:, 0],
         tape.lows[:, 0],
@@ -680,8 +697,11 @@ def _run_intrabar_pass(
         fill_price,
         fill_fee,
         fill_reason,
+        outcome_fills,
+        outcome_events,
     )
 
+    return raw + (outcome_fills, outcome_events)
 
 def _run_intrabar_session_pass(
     *,
@@ -717,7 +737,10 @@ def _run_intrabar_session_pass(
     fill_price = np.zeros(max(1, int(fill_capacity)), dtype=np.float64)
     fill_fee = np.zeros(max(1, int(fill_capacity)), dtype=np.float64)
     fill_reason = np.zeros(max(1, int(fill_capacity)), dtype=np.int16)
-    return _engine_intrabar_session_bracket_v1(
+    outcome_fills = np.zeros((max(1, int(fill_capacity)), 3), dtype=np.float64)
+    outcome_events = np.zeros((tape.n_bars if record_fills else 1, 2), dtype=np.float64)
+    outcome_events[:, 0] = -1
+    raw = _engine_intrabar_session_bracket_v1(
         tape.opens[:, 0],
         tape.highs[:, 0],
         tape.lows[:, 0],
@@ -771,8 +794,11 @@ def _run_intrabar_session_pass(
         fill_price,
         fill_fee,
         fill_reason,
+        outcome_fills,
+        outcome_events,
     )
 
+    return raw + (outcome_fills, outcome_events)
 
 @njit(cache=True, nogil=True)
 def _engine_intrabar_bracket_v1(
@@ -819,6 +845,8 @@ def _engine_intrabar_bracket_v1(
     fill_price,
     fill_fee,
     fill_reason,
+    outcome_fills,
+    outcome_events,
 ):
     n = closes.shape[0]
     equity_arr = np.zeros(n, dtype=np.float64)
@@ -867,10 +895,12 @@ def _engine_intrabar_bracket_v1(
             fee = qty * price * contract_size * fee_rate
             equity += position * (price - open_ref) * contract_size - fee
             fee_arr[t] += fee
-            fill_count = _record_fill_numba(record_fills, fill_count, t, seq, side, qty, price, fee, FILL_LIQUIDATION, fill_bar, fill_seq, fill_side, fill_qty, fill_price, fill_fee, fill_reason)
+            fill_count = _record_fill_numba(record_fills, fill_count, t, seq, side, qty, price, fee, FILL_LIQUIDATION, fill_bar, fill_seq, fill_side, fill_qty, fill_price, fill_fee, fill_reason, outcome_fills, position, avg_entry, contract_size)
             flags_arr[t] |= FLAG_EXIT_FILLED | FLAG_LIQUIDATION
             liquidated = True
             liquidation_bar = t
+            if record_fills:
+                outcome_events[t, 1] = -equity
             equity = 0.0
             equity_arr[t] = 0.0
             continue
@@ -879,6 +909,8 @@ def _engine_intrabar_bracket_v1(
             funding_cost = position * open_ref * contract_size * funding_rates[t]
             equity -= funding_cost
             funding_arr[t] = funding_cost
+            if record_fills:
+                outcome_events[t, 0] = fill_count
             flags_arr[t] |= FLAG_FUNDING
 
         if ordered_risk and position != 0.0 and equity <= abs(position)*open_ref*contract_size*maintenance_ratio:
@@ -887,10 +919,12 @@ def _engine_intrabar_bracket_v1(
             qty = abs(position)
             fee = qty*price*contract_size*fee_rate
             fee_arr[t] += fee
-            fill_count = _record_fill_numba(record_fills, fill_count, t, seq, side, qty, price, fee, FILL_LIQUIDATION, fill_bar, fill_seq, fill_side, fill_qty, fill_price, fill_fee, fill_reason)
+            fill_count = _record_fill_numba(record_fills, fill_count, t, seq, side, qty, price, fee, FILL_LIQUIDATION, fill_bar, fill_seq, fill_side, fill_qty, fill_price, fill_fee, fill_reason, outcome_fills, position, avg_entry, contract_size)
             flags_arr[t] |= FLAG_EXIT_FILLED | FLAG_LIQUIDATION
             liquidated = True
             liquidation_bar = t
+            if record_fills:
+                outcome_events[t, 1] = -(equity + position*(price-open_ref)*contract_size-fee)
             equity = position = avg_entry = 0.0
             active_stop = active_tp = np.nan
             equity_arr[t] = 0.0
@@ -909,7 +943,7 @@ def _engine_intrabar_bracket_v1(
             fee = qty * price * contract_size * fee_rate
             equity += position * (price - open_ref) * contract_size - fee
             fee_arr[t] += fee
-            fill_count = _record_fill_numba(record_fills, fill_count, t, seq, side, qty, price, fee, reason, fill_bar, fill_seq, fill_side, fill_qty, fill_price, fill_fee, fill_reason)
+            fill_count = _record_fill_numba(record_fills, fill_count, t, seq, side, qty, price, fee, reason, fill_bar, fill_seq, fill_side, fill_qty, fill_price, fill_fee, fill_reason, outcome_fills, position, avg_entry, contract_size)
             seq += 1
             flags_arr[t] |= FLAG_EXIT_FILLED
             if reason == FILL_TECHNICAL_EXIT:
@@ -977,7 +1011,7 @@ def _engine_intrabar_bracket_v1(
             last_ref = price
             active_stop, active_tp = _initial_bracket_numba(stop_value[t - 1], tp_value[t - 1], trailing_value[t - 1], side, price, level_mode, tick_size)
             reason = FILL_REVERSAL_ENTRY if (flags_arr[t] & FLAG_REVERSAL) != 0 else FILL_ENTRY
-            fill_count = _record_fill_numba(record_fills, fill_count, t, seq, side, qty, price, fee, reason, fill_bar, fill_seq, fill_side, fill_qty, fill_price, fill_fee, fill_reason)
+            fill_count = _record_fill_numba(record_fills, fill_count, t, seq, side, qty, price, fee, reason, fill_bar, fill_seq, fill_side, fill_qty, fill_price, fill_fee, fill_reason, outcome_fills, position, avg_entry, contract_size)
             seq += 1
             flags_arr[t] |= FLAG_ENTRY_FILLED
 
@@ -990,6 +1024,8 @@ def _engine_intrabar_bracket_v1(
                     tp_gap_policy == TP_OPEN_PRICE_IMPROVEMENT)
                 funding_arr[t] += cost
                 if funded:
+                    if record_fills:
+                        outcome_events[t, 0] = fill_count
                     flags_arr[t] |= FLAG_FUNDING
                 if ambiguous:
                     flags_arr[t] |= FLAG_AMBIGUOUS
@@ -1008,13 +1044,15 @@ def _engine_intrabar_bracket_v1(
                 fee = qty * exit_price * contract_size * fee_rate
                 equity += position * (exit_price - last_ref) * contract_size - fee
                 fee_arr[t] += fee
-                fill_count = _record_fill_numba(record_fills, fill_count, t, seq, exit_side, qty, exit_price, fee, exit_reason, fill_bar, fill_seq, fill_side, fill_qty, fill_price, fill_fee, fill_reason)
+                fill_count = _record_fill_numba(record_fills, fill_count, t, seq, exit_side, qty, exit_price, fee, exit_reason, fill_bar, fill_seq, fill_side, fill_qty, fill_price, fill_fee, fill_reason, outcome_fills, position, avg_entry, contract_size)
                 seq += 1
                 flags_arr[t] |= FLAG_EXIT_FILLED
                 if exit_reason == FILL_LIQUIDATION:
                     flags_arr[t] |= FLAG_LIQUIDATION
                     liquidated = True
                     liquidation_bar = t
+                    if record_fills:
+                        outcome_events[t, 1] = -equity
                     equity = 0.0
                 elif exit_reason == FILL_STOP_LOSS:
                     flags_arr[t] |= FLAG_STOP_FILLED
@@ -1036,10 +1074,12 @@ def _engine_intrabar_bracket_v1(
                 fee = qty * price * contract_size * fee_rate
                 equity += position * (price - last_ref) * contract_size - fee
                 fee_arr[t] += fee
-                fill_count = _record_fill_numba(record_fills, fill_count, t, seq, side, qty, price, fee, FILL_LIQUIDATION, fill_bar, fill_seq, fill_side, fill_qty, fill_price, fill_fee, fill_reason)
+                fill_count = _record_fill_numba(record_fills, fill_count, t, seq, side, qty, price, fee, FILL_LIQUIDATION, fill_bar, fill_seq, fill_side, fill_qty, fill_price, fill_fee, fill_reason, outcome_fills, position, avg_entry, contract_size)
                 flags_arr[t] |= FLAG_EXIT_FILLED | FLAG_LIQUIDATION
                 liquidated = True
                 liquidation_bar = t
+                if record_fills:
+                    outcome_events[t, 1] = -equity
                 equity = 0.0
                 position = 0.0
                 avg_entry = 0.0
@@ -1061,6 +1101,8 @@ def _engine_intrabar_bracket_v1(
             funding_cost = position * close_ref * contract_size * funding_rates[t]
             equity -= funding_cost
             funding_arr[t] = funding_cost
+            if record_fills:
+                outcome_events[t, 0] = fill_count
             flags_arr[t] |= FLAG_FUNDING
 
         equity_arr[t] = equity
@@ -1079,7 +1121,7 @@ def _engine_intrabar_bracket_v1(
         fee = qty * price * contract_size * fee_rate
         equity += position * (price - closes[t]) * contract_size - fee
         fee_arr[t] += fee
-        fill_count = _record_fill_numba(record_fills, fill_count, t, 99, side, qty, price, fee, FILL_FINAL_CLOSE, fill_bar, fill_seq, fill_side, fill_qty, fill_price, fill_fee, fill_reason)
+        fill_count = _record_fill_numba(record_fills, fill_count, t, 99, side, qty, price, fee, FILL_FINAL_CLOSE, fill_bar, fill_seq, fill_side, fill_qty, fill_price, fill_fee, fill_reason, outcome_fills, position, avg_entry, contract_size)
         position = 0.0
         equity_arr[t] = equity
         pos_arr[t] = 0.0
@@ -1170,6 +1212,8 @@ def _engine_intrabar_session_bracket_v1(
     fill_price,
     fill_fee,
     fill_reason,
+    outcome_fills,
+    outcome_events,
 ):
     n = closes.shape[0]
     equity_arr = np.zeros(n, dtype=np.float64)
@@ -1242,10 +1286,12 @@ def _engine_intrabar_session_bracket_v1(
             fee = qty * price * contract_size * fee_rate
             equity += position * (price - open_ref) * contract_size - fee
             fee_arr[t] += fee
-            fill_count = _record_fill_numba(record_fills, fill_count, t, seq, side, qty, price, fee, FILL_LIQUIDATION, fill_bar, fill_seq, fill_side, fill_qty, fill_price, fill_fee, fill_reason)
+            fill_count = _record_fill_numba(record_fills, fill_count, t, seq, side, qty, price, fee, FILL_LIQUIDATION, fill_bar, fill_seq, fill_side, fill_qty, fill_price, fill_fee, fill_reason, outcome_fills, position, avg_entry, contract_size)
             flags_arr[t] |= FLAG_EXIT_FILLED | FLAG_LIQUIDATION
             liquidated = True
             liquidation_bar = t
+            if record_fills:
+                outcome_events[t, 1] = -equity
             equity = 0.0
             equity_arr[t] = 0.0
             continue
@@ -1254,6 +1300,8 @@ def _engine_intrabar_session_bracket_v1(
             funding_cost = position * open_ref * contract_size * funding_rates[t]
             equity -= funding_cost
             funding_arr[t] = funding_cost
+            if record_fills:
+                outcome_events[t, 0] = fill_count
             flags_arr[t] |= FLAG_FUNDING
 
         if ordered_risk and position != 0.0 and equity <= abs(position)*open_ref*contract_size*maintenance_ratio:
@@ -1262,10 +1310,12 @@ def _engine_intrabar_session_bracket_v1(
             qty = abs(position)
             fee = qty*price*contract_size*fee_rate
             fee_arr[t] += fee
-            fill_count = _record_fill_numba(record_fills, fill_count, t, seq, side, qty, price, fee, FILL_LIQUIDATION, fill_bar, fill_seq, fill_side, fill_qty, fill_price, fill_fee, fill_reason)
+            fill_count = _record_fill_numba(record_fills, fill_count, t, seq, side, qty, price, fee, FILL_LIQUIDATION, fill_bar, fill_seq, fill_side, fill_qty, fill_price, fill_fee, fill_reason, outcome_fills, position, avg_entry, contract_size)
             flags_arr[t] |= FLAG_EXIT_FILLED | FLAG_LIQUIDATION
             liquidated = True
             liquidation_bar = t
+            if record_fills:
+                outcome_events[t, 1] = -(equity + position*(price-open_ref)*contract_size-fee)
             equity = position = avg_entry = 0.0
             active_stop = active_tp = np.nan
             equity_arr[t] = 0.0
@@ -1279,7 +1329,7 @@ def _engine_intrabar_session_bracket_v1(
             fee = qty * price * contract_size * fee_rate
             equity += position * (price - open_ref) * contract_size - fee
             fee_arr[t] += fee
-            fill_count = _record_fill_numba(record_fills, fill_count, t, seq, side, qty, price, fee, FILL_SESSION_FORCED_EXIT, fill_bar, fill_seq, fill_side, fill_qty, fill_price, fill_fee, fill_reason)
+            fill_count = _record_fill_numba(record_fills, fill_count, t, seq, side, qty, price, fee, FILL_SESSION_FORCED_EXIT, fill_bar, fill_seq, fill_side, fill_qty, fill_price, fill_fee, fill_reason, outcome_fills, position, avg_entry, contract_size)
             seq += 1
             flags_arr[t] |= FLAG_EXIT_FILLED | FLAG_SESSION_FORCED_EXIT
             session_forced_exit_count += 1
@@ -1315,7 +1365,7 @@ def _engine_intrabar_session_bracket_v1(
             fee = qty * price * contract_size * fee_rate
             equity += position * (price - open_ref) * contract_size - fee
             fee_arr[t] += fee
-            fill_count = _record_fill_numba(record_fills, fill_count, t, seq, side, qty, price, fee, reason, fill_bar, fill_seq, fill_side, fill_qty, fill_price, fill_fee, fill_reason)
+            fill_count = _record_fill_numba(record_fills, fill_count, t, seq, side, qty, price, fee, reason, fill_bar, fill_seq, fill_side, fill_qty, fill_price, fill_fee, fill_reason, outcome_fills, position, avg_entry, contract_size)
             seq += 1
             flags_arr[t] |= FLAG_EXIT_FILLED
             if reason == FILL_TECHNICAL_EXIT:
@@ -1404,7 +1454,7 @@ def _engine_intrabar_session_bracket_v1(
             last_ref = price
             active_stop, active_tp = _initial_bracket_numba(stop_value[t - 1], tp_value[t - 1], trailing_value[t - 1], side, price, level_mode, tick_size)
             reason = FILL_REVERSAL_ENTRY if (flags_arr[t] & FLAG_REVERSAL) != 0 else FILL_ENTRY
-            fill_count = _record_fill_numba(record_fills, fill_count, t, seq, side, qty, price, fee, reason, fill_bar, fill_seq, fill_side, fill_qty, fill_price, fill_fee, fill_reason)
+            fill_count = _record_fill_numba(record_fills, fill_count, t, seq, side, qty, price, fee, reason, fill_bar, fill_seq, fill_side, fill_qty, fill_price, fill_fee, fill_reason, outcome_fills, position, avg_entry, contract_size)
             seq += 1
             flags_arr[t] |= FLAG_ENTRY_FILLED
             if side > 0:
@@ -1421,6 +1471,8 @@ def _engine_intrabar_session_bracket_v1(
                     tp_gap_policy == TP_OPEN_PRICE_IMPROVEMENT)
                 funding_arr[t] += cost
                 if funded:
+                    if record_fills:
+                        outcome_events[t, 0] = fill_count
                     flags_arr[t] |= FLAG_FUNDING
                 if ambiguous:
                     flags_arr[t] |= FLAG_AMBIGUOUS
@@ -1439,13 +1491,15 @@ def _engine_intrabar_session_bracket_v1(
                 fee = qty * exit_price * contract_size * fee_rate
                 equity += position * (exit_price - last_ref) * contract_size - fee
                 fee_arr[t] += fee
-                fill_count = _record_fill_numba(record_fills, fill_count, t, seq, exit_side, qty, exit_price, fee, exit_reason, fill_bar, fill_seq, fill_side, fill_qty, fill_price, fill_fee, fill_reason)
+                fill_count = _record_fill_numba(record_fills, fill_count, t, seq, exit_side, qty, exit_price, fee, exit_reason, fill_bar, fill_seq, fill_side, fill_qty, fill_price, fill_fee, fill_reason, outcome_fills, position, avg_entry, contract_size)
                 seq += 1
                 flags_arr[t] |= FLAG_EXIT_FILLED
                 if exit_reason == FILL_LIQUIDATION:
                     flags_arr[t] |= FLAG_LIQUIDATION
                     liquidated = True
                     liquidation_bar = t
+                    if record_fills:
+                        outcome_events[t, 1] = -equity
                     equity = 0.0
                 elif exit_reason == FILL_STOP_LOSS:
                     flags_arr[t] |= FLAG_STOP_FILLED
@@ -1469,10 +1523,12 @@ def _engine_intrabar_session_bracket_v1(
                 fee = qty * price * contract_size * fee_rate
                 equity += position * (price - last_ref) * contract_size - fee
                 fee_arr[t] += fee
-                fill_count = _record_fill_numba(record_fills, fill_count, t, seq, side, qty, price, fee, FILL_LIQUIDATION, fill_bar, fill_seq, fill_side, fill_qty, fill_price, fill_fee, fill_reason)
+                fill_count = _record_fill_numba(record_fills, fill_count, t, seq, side, qty, price, fee, FILL_LIQUIDATION, fill_bar, fill_seq, fill_side, fill_qty, fill_price, fill_fee, fill_reason, outcome_fills, position, avg_entry, contract_size)
                 flags_arr[t] |= FLAG_EXIT_FILLED | FLAG_LIQUIDATION
                 liquidated = True
                 liquidation_bar = t
+                if record_fills:
+                    outcome_events[t, 1] = -equity
                 equity = 0.0
                 position = 0.0
                 avg_entry = 0.0
@@ -1494,6 +1550,8 @@ def _engine_intrabar_session_bracket_v1(
             funding_cost = position * close_ref * contract_size * funding_rates[t]
             equity -= funding_cost
             funding_arr[t] = funding_cost
+            if record_fills:
+                outcome_events[t, 0] = fill_count
             flags_arr[t] |= FLAG_FUNDING
 
         equity_arr[t] = equity
@@ -1512,7 +1570,7 @@ def _engine_intrabar_session_bracket_v1(
         fee = qty * price * contract_size * fee_rate
         equity += position * (price - closes[t]) * contract_size - fee
         fee_arr[t] += fee
-        fill_count = _record_fill_numba(record_fills, fill_count, t, 99, side, qty, price, fee, FILL_FINAL_CLOSE, fill_bar, fill_seq, fill_side, fill_qty, fill_price, fill_fee, fill_reason)
+        fill_count = _record_fill_numba(record_fills, fill_count, t, 99, side, qty, price, fee, FILL_FINAL_CLOSE, fill_bar, fill_seq, fill_side, fill_qty, fill_price, fill_fee, fill_reason, outcome_fills, position, avg_entry, contract_size)
         position = 0.0
         equity_arr[t] = equity
         pos_arr[t] = 0.0
@@ -1766,7 +1824,7 @@ def _quantize_signed_quantity_numba(qty, price, contract_size, qty_step, min_qty
 
 
 @njit(cache=True, nogil=True)
-def _record_fill_numba(record, count, bar, seq, side, qty, price, fee, reason, fill_bar, fill_seq, fill_side, fill_qty, fill_price, fill_fee, fill_reason):
+def _record_fill_numba(record, count, bar, seq, side, qty, price, fee, reason, fill_bar, fill_seq, fill_side, fill_qty, fill_price, fill_fee, fill_reason, outcome_fills, position, average_entry, contract_size):
     if record and count < fill_bar.shape[0]:
         fill_bar[count] = bar
         fill_seq[count] = seq
@@ -1775,6 +1833,10 @@ def _record_fill_numba(record, count, bar, seq, side, qty, price, fee, reason, f
         fill_price[count] = price
         fill_fee[count] = fee
         fill_reason[count] = reason
+        before = 0.0 if reason == FILL_ENTRY or reason == FILL_REVERSAL_ENTRY else position
+        outcome_fills[count, 0] = before
+        outcome_fills[count, 1] = before + side*qty
+        outcome_fills[count, 2] = before*(price-average_entry)*contract_size
     return count + 1
 
 

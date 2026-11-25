@@ -182,6 +182,8 @@ def process_bar(owner, bar):
                                 * owner.market_arrays.funding[bar]))
             if not np.isfinite(cost) or not np.isfinite(owner.equity - cost):
                 raise ValueError("chronological funding arithmetic overflow")
+            from .bar_outcome_binding import capture_python_funding
+            capture_python_funding(owner, bar, cost)
             owner.equity -= cost
             owner.total_funding += cost
             owner._chronology_account_event(bar, "funding_settlement", dict(amount=cost,

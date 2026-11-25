@@ -14,6 +14,19 @@ from ..metrics.reporting.completed_outcomes import (
 
 
 def financial_completed_outcome_metrics(result):
+    group = _financial_episode_metrics(result)
+    if result.metadata.get("financial_action_binding_v1") is not None:
+        from ..core.financial_action import financial_action_metrics
+        try:
+            group["closed_action"] = financial_action_metrics(result)
+        except OutcomeUnavailable as error:
+            group["closed_action"].update(status="unavailable", reason=str(error), metrics=[])
+        except OutcomeInvalid as error:
+            group["closed_action"].update(status="invalid", reason=str(error), metrics=[])
+    return group
+
+
+def _financial_episode_metrics(result):
     metadata = getattr(result, "metadata", None)
     group = _empty_group()
     if (
@@ -27,6 +40,12 @@ def financial_completed_outcome_metrics(result):
         return group
     try:
         source = build_financial_outcome_source(result)
+        history = metadata.get("financial_outcome_history_v1")
+        if history is not None:
+            from ..core.financial_outcome_history import FinancialOutcomeHistoryV1
+            if type(history) is not FinancialOutcomeHistoryV1:
+                raise OutcomeInvalid("typed complete financial outcome history required")
+            source = history.append(source)
         # Same native owner/history, new immutable view; no account replay.
         view = replace(
             result,

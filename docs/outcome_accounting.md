@@ -1,0 +1,128 @@
+# Closed outcomes and recorded accounting
+
+Audit results from Python chronological event execution and reference/Numba
+intrabar execution now retain committed fill, realised PnL, signed fee, funding
+entitlement and liquidation facts. Automatic `closed_outcomes_v1` uses these
+facts and the shared Reporting V1 reducer. It validates every money/position
+mark against the account. It does not run another account for reporting.
+
+A net position episode begins from flat inventory and ends at flat inventory or
+reversal. Partial exits stay in the same episode; the residual reversal opens
+another episode. Entry/exit fees and funding belong to their actual inventory.
+Wins use **net** PnL. Breakevens remain in the closed denominator. Zero closed
+support produces a null win rate, not 0%. Positive equity bars and profitable
+partial fills are different populations.
+
+Score retention, missing facts, truncated capture or an unsupported scope cannot
+supply an automatic complete population. A non-fill liquidation can reconcile
+the account but does not invent a closing trade. Margin writeoffs remain
+separate from trading PnL. Slippage already in actual fills is not charged twice.
+The [execution guide](ohlcv_execution.md) still governs modeled OHLC/OLHC paths.
+
+## Native financial history and carry-in
+
+`NativeFinancialReplayResult.closed_outcomes()` returns the same official group
+as `summary()["closed_outcomes_v1"]`. A full recorded lifetime can also supply an
+explicit report interval:
+
+```python
+group = result.closed_outcomes(start_ns=report_start_ns, end_ns=report_end_ns)
+```
+
+The interval selects episodes closed in that interval and keeps their complete
+lifetime fees/funding, including an entry before `report_start_ns`. This works
+through the admitted static, order, paid-funded and commit-revised native linear
+sources. The baseline is the observed native Available balance before the scope
+boundary, not an inferred account NAV. Revised reports use the current known
+accounting vintage. They do not reconstruct historical strategy decisions.
+The knowledge cutoff stays at the original result horizon: selecting an earlier
+closure interval is a final-known lifetime report, not a historical as-of
+evaluation or permission to use later-known costs in an earlier decision.
+The shared reducer leaves unmatched earlier scope-end open valuations unavailable.
+An interval outside the retained lifetime is unavailable. This episode interval
+does not pretend to be an earlier asynchronous obligation snapshot.
+
+For an explicit imported-state continuation of the plain static linear profile:
+
+```python
+joined = continued_result.with_outcome_history(previous_result)
+group = joined.closed_outcomes()
+```
+
+The join requires complete original bound native results, globally stable
+operation IDs, matching cash, native currency quantum/rounding, instrument
+units, inventory, basis, cumulative realised counts and ordered horizons. It
+does not infer missing entry fees from an opening position. This import API is
+not durable account/WFO restoration; funded/order/corrected state composition
+across independently imported owners needs its own complete authority. Use a
+single complete native lifetime for the general scoped report above.
+
+## Corrected fills
+
+The current native artifact exposes `financial_revised_audit_metadata_v1` and
+`financial_revised_audit_page_v1`, capability `financial_revised_audit_v1`.
+At the original correction commit it retains the financial restatement already
+computed by the engine. Later committed facts append to that revised journal.
+It retains one current vintage, with transaction rollback/reset/checkpoint
+ownership. Report reads never replay the account.
+If optional revised capture exceeds capacity, the original required audit keeps
+its established completeness; the separate revised source is partial/unavailable.
+Missing revised authority cannot become an empty complete outcome population.
+
+The ordinary audit getters remain the original as-observed journal. The revised
+getter is a separate accounting lens and has its own journal identity/counters;
+it is not an original transaction or historical-decision vintage. The producer
+joins every original/replacement revision, price/quantity/fee identity and actual
+revised cash/position posting. It supports quantity changes, reversal, void,
+multiple revisions and discharged Reserve/Release bookkeeping for native
+single-currency linear fill/order profiles.
+
+A fee retained on a void is a real account/action cost. It is reported separately
+as `unallocated_void_fee_count` when no position episode owns it. It cannot become
+an invented trade or disappear from whole-action net PnL. This can legitimately
+make closed-episode net different from whole-action net. Both reconcile to
+their declared cost scope. Older native artifacts keep their explicit older
+same-quantity boundary and cannot supply this new authority.
+
+## Explicit asynchronous whole-request actions
+
+Action membership must be declared before execution:
+
+```python
+from quantbt import FinancialActionPlanV1, QuantBTEndpoint
+
+endpoint = QuantBTEndpoint.fill_replay(
+    accounting_backend="native_currency_v1", report_level="audit",
+)
+result = endpoint.simulate(
+    financial_request=audited_request,
+    outcome_plan=FinancialActionPlanV1(action_id="campaign-1"),
+)
+action = result.closed_outcomes()["closed_action"]
+```
+
+The same option applies to explicit native-currency static order execution.
+The plan defines one whole-request, single-account campaign at its declared
+horizon. It is not a way to infer several strategy actions from flat positions.
+Algorithm/package lifecycle plans and multi-currency conversion require their
+own authority; this API refuses unsupported membership.
+
+Closure requires discharged native positions, reservations, principal, interest,
+receivables/payables, locks, transfer/income/redemption/product claims, funding
+entitlements and future events. Static order closure additionally reads actual
+native working/pending/terminal state. A filled quantity ratio or flat inventory
+cannot supply that proof. Pending actions have zero closed support and null win
+rate. A rejected order with a future event remains pending at that cutoff.
+
+Net action PnL sums actual native cash-bucket postings once, with assets and
+liabilities signed correctly and external capital excluded. Borrow principal is
+not income; paying already accrued interest does not charge it again. Settling
+a receivable does not create a second income. The shared `ActionRosterV2` /
+`ActionCompletionV1` reducer classifies only completed actions. A mixed reversal
+can therefore have a 50% episode win rate and a 100% whole-action win rate.
+Unpriceable financial results keep unavailable outcomes, even if cash postings
+are retained. These contracts are modeled/recorded accounting, not a guarantee
+of venue calibration or arbitrary caller-strategy causality.
+
+See the [current matrix](upgrades/q121-16/OHLCV_EXECUTION_MATRIX.md) and
+[qualification report](upgrades/q121-16/OUTCOME_ACCOUNTING_COMPLETION_REPORT.md).

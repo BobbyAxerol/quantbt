@@ -25,6 +25,28 @@ package version alone does not select corrected chronology. Missing episode or
 async-action authority stays unavailable. Current installed qualification is
 scoped by the [matrix](OHLCV_EXECUTION_MATRIX.md), not a blanket artifact claim.
 
+The [outcome/accounting successor](OUTCOME_ACCOUNTING_COMPLETION_REPORT.md)
+qualifies core wheel/sdist-derived4fca78ba with native496e22f3 (actual ELF86ed2710)
+on local CPython3.12. Audit Python chronological event and reference/Numba
+brackets now use committed facts for automatic `closed_outcomes_v1`; score or
+incomplete capture stays unavailable. The native optional capability
+`financial_revised_audit_v1` adds separate revised metadata/page getters without
+changing the original as-observed getters. Older native artifacts keep their
+older correction boundary; the version label alone does not grant the capability.
+
+`NativeFinancialReplayResult.closed_outcomes(start_ns=..., end_ns=...)` selects
+closures from complete retained lifetime, at its original knowledge horizon.
+`with_outcome_history(...)` explicitly joins supported plain static imported
+segments after units/balances/basis/cost continuity checks. It is not durable
+financial restoration or generic funded/order/corrected owner composition.
+Declare `FinancialActionPlanV1` through `outcome_plan=` before financial execution
+to request one whole-request campaign's actual async completion/cost reporting.
+No plan means no invented action membership. See [usage](../../outcome_accounting.md)
+for unavailable boundaries. To reproduce earlier reporting select its retained
+exact artifact pair and contract explicitly; do not relabel old artifacts or
+mix new correction-authority claims with an older native. No global default
+router or public installation promotion accompanies this local adoption.
+
 The candidate adds read-only APF `sample_coverage()` / `research_warnings()`
 projections and `plot(view="coverage")`; existing plot routing stays unchanged.
 Normalized panels add bounded `worst_periods` and `drawdown_reporting` fields,

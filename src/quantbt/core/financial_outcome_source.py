@@ -407,6 +407,9 @@ def build_financial_outcome_source(
         binding=binding, pages=pages, currency_id=currency, limits=limits
     )
     validate_financial_profile(metadata, source)
+    if any(row["kind"] == "Correction" for row in source.pages.rows("account.operations")):
+        from .financial_revision_source import build_revision_source
+        return build_revision_source(result, source)
     return source
 
 

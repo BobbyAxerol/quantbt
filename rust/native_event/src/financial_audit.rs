@@ -20,10 +20,12 @@ type CarryCapture = Result<Arc<CarryAuditSnapshotV1>, String>;
 #[derive(Clone)]
 pub(crate) struct FinancialAuditObservationV1 {
     account: AccountCapture,
+    revised: Option<AccountCapture>,
     carry: Option<CarryCapture>,
 }
 
 pub(crate) struct FinancialAuditOutputV1 {
+    revised: Option<Box<FinancialAuditOutputV1>>,
     plan: FinancialAuditPlanV1,
     request_status: &'static str,
     observed: FinancialAuditObservationV1,
@@ -47,6 +49,11 @@ impl FinancialAuditPlanV1 {
             });
         FinancialAuditObservationV1 {
             account: captured,
+            revised: account.capture_revised_audit_snapshot_v1(self.as_of, self.budget)
+                .map_err(|e| e.to_string()).map(|capture| capture.map(|capture| match capture {
+                    FinancialAuditCaptureV1::Complete(snapshot) => Ok(Arc::new(snapshot)),
+                    FinancialAuditCaptureV1::Omitted { .. } => Err("revised audit omitted".into()),
+                })).unwrap_or_else(|e| Some(Err(e))),
             carry: None,
         }
     }
@@ -75,6 +82,8 @@ impl FinancialAuditOutputV1 {
         packages: Option<&[PackageExecutionOutputV1]>,
         request_status: &'static str,
     ) -> Self {
+        let revised = observed.revised.clone().map(|account| Box::new(Self::capture(plan,
+            FinancialAuditObservationV1 { account, revised: None, carry: None }, None, request_status)));
         let account = observed.account.clone().and_then(|snapshot| {
             FinancialAccountPagesV1::capture(snapshot).map_err(|e| e.to_string())
         });
@@ -85,6 +94,7 @@ impl FinancialAuditOutputV1 {
             FinancialCarryPagesV1::capture(snapshot, packages.unwrap_or(&[]), plan.maximum_auxiliary_rows).map_err(|e| e.to_string())
         }));
         Self {
+            revised,
             plan,
             observed,
             account,
@@ -97,9 +107,12 @@ impl FinancialAuditOutputV1 {
         self.account.is_ok() && self.carry.as_ref().is_none_or(Result::is_ok)
     }
 
+    pub(crate) fn revised(&self) -> Option<&Self> { self.revised.as_deref() }
+
     pub(crate) fn failure_reason(&self) -> String {
         [
             self.account.as_ref().err().map(|s| format!("account: {s}")),
+            self.revised.as_ref().filter(|r| !r.complete()).map(|r| format!("revised: {}", r.failure_reason())),
             self.carry
                 .as_ref()
                 .and_then(|c| c.as_ref().err())

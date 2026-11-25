@@ -24,6 +24,7 @@ from .execution_contract import (
     TakeProfitGapPolicy,
 )
 from .constraints import quantize_signed_quantity
+from .intrabar_primitives import _optional_float_array, _optional_bool_array, _market_price, _quantize_price
 from .intrabar_session import (
     EntryPositionPolicy,
     IntrabarSessionTape,
@@ -324,6 +325,15 @@ def run_intrabar_reference(
     stale_session_signal_count = 0
     reentry_suppressed_count = 0
 
+    outcome_fills = []
+    funding_cursor = np.full(n, -1, dtype=np.int64)
+    account_adjustments = np.zeros(n)
+
+    def captured_fill(bar, sequence, timestamp, side, qty, price, fee, reason):
+        before = 0. if reason in (IntrabarFillReason.ENTRY, IntrabarFillReason.REVERSAL_ENTRY) else position
+        outcome_fills.append((before, before+side*qty, before*(price-avg_entry)*contract_size))
+        return _fill(bar, sequence, timestamp, side, qty, price, fee, reason)
+
     equity_arr[0] = equity
     for t in range(1, n):
         if liquidated:
@@ -363,10 +373,11 @@ def run_intrabar_reference(
             fee = abs(position) * price * contract_size * fee_rate
             equity += position * (price - open_ref) * contract_size - fee
             fee_arr[t] += fee
-            fills.append(_fill(t, seq, idx[t], side, abs(position), price, fee, IntrabarFillReason.LIQUIDATION))
+            fills.append(captured_fill(t, seq, idx[t], side, abs(position), price, fee, IntrabarFillReason.LIQUIDATION))
             flags_arr[t] |= int(IntrabarEventFlag.EXIT_FILLED | IntrabarEventFlag.LIQUIDATION)
             liquidated = True
             liquidation_bar = t
+            account_adjustments[t] = -equity
             equity = 0.0
             position = 0.0
             avg_entry = 0.0
@@ -383,6 +394,7 @@ def run_intrabar_reference(
             funding_cost = position * open_ref * contract_size * funding_rates[t]
             equity -= funding_cost
             funding_arr[t] = funding_cost
+            funding_cursor[t] = len(fills)
             flags_arr[t] |= int(IntrabarEventFlag.FUNDING)
 
         if ordered_risk and position != 0.0 and (
@@ -392,9 +404,10 @@ def run_intrabar_reference(
             price = _market_price(open_ref, side, slippage_rate, tick_size=tick_size)
             fee = abs(position)*price*contract_size*fee_rate
             fee_arr[t] += fee
-            fills.append(_fill(t, seq, idx[t], side, abs(position), price, fee, IntrabarFillReason.LIQUIDATION))
+            fills.append(captured_fill(t, seq, idx[t], side, abs(position), price, fee, IntrabarFillReason.LIQUIDATION))
             flags_arr[t] |= int(IntrabarEventFlag.EXIT_FILLED | IntrabarEventFlag.LIQUIDATION)
             liquidated, liquidation_bar = True, t
+            account_adjustments[t] = -(equity + position*(price-open_ref)*contract_size-fee)
             equity = position = avg_entry = 0.0
             active_stop = active_tp = np.nan
             equity_arr[t] = 0.0
@@ -407,7 +420,7 @@ def run_intrabar_reference(
             fee = abs(position) * price * contract_size * fee_rate
             equity += position * (price - open_ref) * contract_size - fee
             fee_arr[t] += fee
-            fills.append(_fill(t, seq, idx[t], side, abs(position), price, fee, IntrabarFillReason.SESSION_FORCED_EXIT))
+            fills.append(captured_fill(t, seq, idx[t], side, abs(position), price, fee, IntrabarFillReason.SESSION_FORCED_EXIT))
             seq += 1
             flags_arr[t] |= int(IntrabarEventFlag.EXIT_FILLED | IntrabarEventFlag.SESSION_FORCED_EXIT)
             session_forced_exit_count += 1
@@ -454,7 +467,7 @@ def run_intrabar_reference(
             fee = abs(position) * price * contract_size * fee_rate
             equity += position * (price - open_ref) * contract_size - fee
             fee_arr[t] += fee
-            fills.append(_fill(t, seq, idx[t], side, abs(position), price, fee, reason))
+            fills.append(captured_fill(t, seq, idx[t], side, abs(position), price, fee, reason))
             seq += 1
             flags_arr[t] |= int(IntrabarEventFlag.EXIT_FILLED)
             if reason is IntrabarFillReason.TECHNICAL_EXIT:
@@ -555,7 +568,7 @@ def run_intrabar_reference(
             last_ref = price
             active_stop, active_tp = _initial_bracket(intent, t - 1, side, price, tick_size=tick_size)
             reason = IntrabarFillReason.REVERSAL_ENTRY if flags_arr[t] & int(IntrabarEventFlag.REVERSAL) else IntrabarFillReason.ENTRY
-            fills.append(_fill(t, seq, idx[t], side, qty, price, fee, reason))
+            fills.append(captured_fill(t, seq, idx[t], side, qty, price, fee, reason))
             seq += 1
             flags_arr[t] |= int(IntrabarEventFlag.ENTRY_FILLED)
             if session_enabled and session_policy.counter_basis in {SessionCounterBasis.FILLED_ENTRY, SessionCounterBasis.ACCEPTED_ENTRY}:
@@ -579,6 +592,7 @@ def run_intrabar_reference(
                 ambiguity_count += 1
             funding_arr[t] += boundary.funding
             if boundary.funding_applied:
+                funding_cursor[t] = len(fills)
                 flags_arr[t] |= int(IntrabarEventFlag.FUNDING)
             if boundary.reason is not None:
                 reason = IntrabarFillReason(boundary.reason)
@@ -593,11 +607,12 @@ def run_intrabar_reference(
                 fee = qty*price*contract_size*fee_rate
                 equity += position*(price-last_ref)*contract_size-fee
                 fee_arr[t] += fee
-                fills.append(_fill(t, seq, idx[t], side, qty, price, fee, reason))
+                fills.append(captured_fill(t, seq, idx[t], side, qty, price, fee, reason))
                 seq += 1
                 flags_arr[t] |= int(IntrabarEventFlag.EXIT_FILLED)
                 if reason is IntrabarFillReason.LIQUIDATION:
                     flags_arr[t] |= int(IntrabarEventFlag.LIQUIDATION)
+                    account_adjustments[t] = -equity
                     liquidated, liquidation_bar, equity = True, t, 0.0
                 else:
                     flags_arr[t] |= int(IntrabarEventFlag.STOP_FILLED if reason is IntrabarFillReason.STOP_LOSS else IntrabarEventFlag.TP_FILLED)
@@ -630,7 +645,7 @@ def run_intrabar_reference(
                 fee = qty * exit_price * contract_size * fee_rate
                 equity += position * (exit_price - last_ref) * contract_size - fee
                 fee_arr[t] += fee
-                fills.append(_fill(t, seq, idx[t], exit_side, qty, exit_price, fee, reason))
+                fills.append(captured_fill(t, seq, idx[t], exit_side, qty, exit_price, fee, reason))
                 seq += 1
                 flags_arr[t] |= int(IntrabarEventFlag.EXIT_FILLED)
                 if reason is IntrabarFillReason.STOP_LOSS:
@@ -662,10 +677,11 @@ def run_intrabar_reference(
                 fee = abs(position) * price * contract_size * fee_rate
                 equity += position * (price - last_ref) * contract_size - fee
                 fee_arr[t] += fee
-                fills.append(_fill(t, seq, idx[t], side, abs(position), price, fee, IntrabarFillReason.LIQUIDATION))
+                fills.append(captured_fill(t, seq, idx[t], side, abs(position), price, fee, IntrabarFillReason.LIQUIDATION))
                 flags_arr[t] |= int(IntrabarEventFlag.EXIT_FILLED | IntrabarEventFlag.LIQUIDATION)
                 liquidated = True
                 liquidation_bar = t
+                account_adjustments[t] = -equity
                 equity = 0.0
                 position = 0.0
                 avg_entry = 0.0
@@ -687,6 +703,7 @@ def run_intrabar_reference(
             funding_cost = position * close_ref * contract_size * funding_rates[t]
             equity -= funding_cost
             funding_arr[t] = funding_cost
+            funding_cursor[t] = len(fills)
             flags_arr[t] |= int(IntrabarEventFlag.FUNDING)
 
         equity_arr[t] = equity
@@ -702,7 +719,7 @@ def run_intrabar_reference(
         fee = abs(position) * price * contract_size * fee_rate
         equity += position * (price - float(closes[t])) * contract_size - fee
         fee_arr[t] += fee
-        fills.append(_fill(t, 99, idx[t], side, abs(position), price, fee, IntrabarFillReason.FINAL_CLOSE))
+        fills.append(captured_fill(t, 99, idx[t], side, abs(position), price, fee, IntrabarFillReason.FINAL_CLOSE))
         position = 0.0
         equity_arr[t] = equity
         pos_arr[t] = 0.0
@@ -725,6 +742,9 @@ def run_intrabar_reference(
         liquidated=bool(liquidated),
         liquidation_bar=int(liquidation_bar),
         metadata={
+            "committed_bar_facts_v1": dict(fills=tuple(outcome_fills),
+                funding_before_fill_count=tuple(map(int, funding_cursor)),
+                account_adjustments=tuple(map(float, account_adjustments))),
             "engine": "intrabar_reference_v1",
             "engine_id": "intrabar_reference_v1",
             "execution_contract": contract.to_metadata(),
@@ -767,18 +787,6 @@ def run_intrabar_reference(
     )
 
 
-def _optional_float_array(value) -> Optional[np.ndarray]:
-    if value is None:
-        return None
-    return np.ascontiguousarray(value, dtype=np.float64)
-
-
-def _optional_bool_array(value) -> Optional[np.ndarray]:
-    if value is None:
-        return None
-    return np.ascontiguousarray(value, dtype=np.bool_)
-
-
 def _fill(bar, seq, ts, side, qty, price, fee, reason) -> IntrabarFill:
     return IntrabarFill(
         bar_index=int(bar),
@@ -790,11 +798,6 @@ def _fill(bar, seq, ts, side, qty, price, fee, reason) -> IntrabarFill:
         fee=float(fee),
         reason=reason,
     )
-
-
-def _market_price(open_price: float, side: int, slippage_rate: float, *, tick_size: float = 0.0) -> float:
-    raw = float(open_price * (1.0 + slippage_rate if side > 0 else 1.0 - slippage_rate))
-    return _quantize_price(raw, side, tick_size)
 
 
 def _has_initial_margin(equity: float, qty: float, price: float, contract_size: float, leverage: float, margin_buffer: float) -> bool:
@@ -959,15 +962,6 @@ def _compile_entry_quantity(
         risk_budget = float(equity) * float(risk_fraction) * weight
         return risk_budget / (stop_distance * contract_size) if stop_distance > 0.0 and contract_size > 0.0 else 0.0
     raise NotImplementedError(f"unsupported intrabar sizing_mode={sizing_mode!r}")
-
-
-def _quantize_price(price: float, side: int, tick_size: float) -> float:
-    tick = float(tick_size)
-    if tick <= 0.0 or not np.isfinite(price):
-        return float(price)
-    if side > 0:
-        return float(np.ceil((float(price) / tick) - 1e-12) * tick)
-    return float(np.floor((float(price) / tick) + 1e-12) * tick)
 
 
 def _validate_intrabar_contract_supported(contract: ExecutionContract) -> None:

@@ -2,6 +2,7 @@
 //! accounts remain explicit contracts, never simultaneous shadow authorities.
 mod audit_snapshot;
 mod corrections;
+mod revised_audit;
 mod effects;
 mod fees;
 mod history;

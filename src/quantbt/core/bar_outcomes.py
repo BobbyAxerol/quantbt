@@ -1,0 +1,142 @@
+"""Validate every committed bar fact and account path, then reduce episodes."""
+from ..metrics.report_contracts import ReportingContractV1, ReportingCoverageV1
+from ..metrics.reporting.ledger_inputs import LedgerObservations
+from .bar_outcome_journal import BarOutcomeJournalV1
+from .bar_outcome_source import BarOutcomeSourceV1, bar_closes_identity, bar_fills_identity, digest
+from .event_outcome_source import event_calendar, fill_timestamp_ns
+from .outcome_source import OutcomeInvalid, OutcomeUnavailable, completed_paths_identity
+from .position_episodes import PositionEpisodesV1, near
+
+
+def _actual_fills(result, source):
+    if source.family == "event":
+        calendar = {clock: bar for bar, clock in enumerate(source.calendar_ns)}
+        return tuple((calendar[fill_timestamp_ns(fill)], source.symbols.index(fill.symbol),
+                      float(fill.signed_qty), float(fill.price), float(fill.fee)) for fill in result.fills)
+    return tuple((int(row.bar_index), 0, int(row.side) * float(row.qty), float(row.price), float(row.fee))
+                 for row in result.metadata["fills_report"].itertuples())
+
+
+def produce_bar_outcomes(result, source):
+    if type(source) is not BarOutcomeSourceV1:
+        raise OutcomeInvalid("typed committed bar outcome source required")
+    source.validate()
+    if source.dropped_rows:
+        raise OutcomeUnavailable("complete committed bar outcome journal is truncated")
+    if event_calendar(result) != source.calendar_ns:
+        raise OutcomeUnavailable("automatic bar outcomes require the exact full executed scope")
+    metadata = result.metadata
+    expected = {("event", "python"): "native_event", ("intrabar", "reference"): "intrabar_reference",
+                ("intrabar", "numba"): "native_intrabar"}[(source.family, source.backend)]
+    if metadata.get("backend") != expected or metadata.get("report_level") != "audit":
+        raise OutcomeInvalid("committed bar backend/audit authority mismatch")
+    if tuple(result.symbols) != source.symbols or bool(result.liquidated) != source.liquidated:
+        raise OutcomeInvalid("committed bar symbol/liquidation disposition mismatch")
+    if metadata.get("native_account_currency") != source.currency:
+        raise OutcomeInvalid("committed bar declared accounting currency mismatch")
+    if (source.family == "event" and (metadata.get("native_event_backend_resolved") != "python"
+            or metadata.get("execution_contract_id") != "event_lifecycle_v4_chronological")):
+        raise OutcomeInvalid("committed event source requires Python chronological V4")
+    if digest(metadata.get("bar_outcome_policy_v1")) != source.policy_identity:
+        raise OutcomeInvalid("committed bar execution policy identity mismatch")
+    if (completed_paths_identity(result, source.symbols) != source.paths_identity
+            or bar_closes_identity(result) != source.closes_identity or bar_fills_identity(result, source.family) != source.fills_identity):
+        raise OutcomeInvalid("committed bar account/fill/price paths differ from source")
+    near(float(result.initial_capital), source.initial_equity, "bar initial equity")
+    actual_fills = _actual_fills(result, source)
+    if len(actual_fills) != source.fill_count:
+        raise OutcomeInvalid("committed bar complete fill population mismatch")
+    episodes = PositionEpisodesV1(source)
+    basis = BarOutcomeJournalV1(source.symbols, source.multipliers)
+    cursor = fill_cursor = 0
+    gross_total = fee_total = funding_total = adjustment = terminated_unrealized = 0.
+    terminations = adjustments = 0
+    previous_bar = -1
+    for row in source.rows:
+        if row[0] < previous_bar:
+            raise OutcomeInvalid("committed bar fact chronology is not monotone")
+        previous_bar = row[0]
+    for bar in range(source.bar_count):
+        bar_fee = bar_funding = 0.
+        while cursor < len(source.rows) and source.rows[cursor][0] == bar:
+            row = source.rows[cursor]
+            _, kind, symbol, before, after, quantity, price, gross, fee, cost, writeoff, index, reason = row
+            if kind != "adjustment" and not 0 <= symbol < len(source.symbols):
+                raise OutcomeInvalid("committed bar fact symbol outside executed scope")
+            if kind == "fill":
+                if index != fill_cursor or index >= len(actual_fills):
+                    raise OutcomeInvalid("bar actual fill index continuity mismatch")
+                actual = actual_fills[index]
+                if (bar, symbol) != actual[:2] or not 0 <= symbol < len(source.symbols):
+                    raise OutcomeInvalid("bar actual fill symbol/calendar mismatch")
+                for left, right, label in ((quantity, actual[2], "quantity"), (price, actual[3], "price"), (fee, actual[4], "fee")):
+                    near(left, right, "bar actual fill " + label, quantity=label == "quantity")
+                near(cost, 0., "bar fill is not funding")
+                near(writeoff, 0., "bar fill is not adjustment")
+                basis.fill(bar=bar, symbol=symbol, before=before, quantity=quantity, price=price,
+                           fee=fee, recorded_gross=gross, reason=reason)
+                episodes.fill(symbol=symbol, before=before, after=after, quantity=quantity,
+                    realized=gross, fee=fee, sequence=cursor, bar=bar, timestamp=source.calendar_ns[bar],
+                    reason=reason, exact_opening_clock=False)
+                near(after, basis.positions[symbol], "bar actual after inventory", quantity=True)
+                gross_total += gross
+                bar_fee += fee
+                fill_cursor += 1
+            elif kind == "funding":
+                if index != -1:
+                    raise OutcomeInvalid("bar funding cannot name a fill")
+                for value in (quantity, gross, fee, writeoff):
+                    near(value, 0., "bar funding has no trade/fee/writeoff")
+                near(after, before, "bar funding preserves inventory", quantity=True)
+                basis.funding(bar=bar, symbol=symbol, position=before, cost=cost)
+                episodes.funding(symbol=symbol, position=before, cost=cost)
+                bar_funding += cost
+            elif kind == "termination":
+                if not source.liquidated or not 0 <= symbol < len(source.symbols) or not before or index != -1:
+                    raise OutcomeInvalid("actual non-fill liquidation authority required")
+                near(before, basis.positions[symbol], "bar terminated inventory", quantity=True)
+                for value in (after, quantity, gross, fee, cost, writeoff):
+                    near(value, 0., "bar termination cannot invent a fill")
+                terminated_unrealized += before * (price - basis.basis[symbol]) * source.multipliers[symbol]
+                basis.positions[symbol] = 0.
+                terminations += 1
+            else:
+                if (not source.liquidated or adjustments or symbol != -1 or index != -1
+                        or any(basis.positions) or not cursor or source.rows[cursor-1][0] != bar
+                        or source.rows[cursor-1][-1] not in ("liquidation", "non_fill_liquidation")):
+                    raise OutcomeInvalid("bar adjustment requires its actual liquidation boundary")
+                for value in (before, after, quantity, price, gross, fee, cost):
+                    near(value, 0., "bar account writeoff is not trading PnL")
+                adjustment += writeoff
+                adjustments += 1
+            cursor += 1
+        fee_total += bar_fee
+        funding_total += bar_funding
+        near(bar_fee, float(result.fees.iloc[bar]), "bar complete fee path")
+        near(bar_funding, float(result.funding.iloc[bar]), "bar complete funding path")
+        for symbol, position in enumerate(basis.positions):
+            near(position, float(result.positions.iloc[bar, symbol]), "bar complete position path", quantity=True)
+        unrealized = sum(basis.unrealized(result.closes.iloc[bar].to_numpy()))
+        near(source.initial_equity + gross_total - fee_total - funding_total + unrealized + terminated_unrealized + adjustment,
+             float(result.equity.iloc[bar]), "bar complete cash/realized/MTM equity path")
+    if fill_cursor != source.fill_count or adjustments != int(source.liquidated):
+        raise OutcomeInvalid("bar complete fill/liquidation population mismatch")
+    for left, right in zip(basis.unrealized(result.closes.iloc[-1].to_numpy()), source.terminal_unrealized):
+        near(left, right, "bar terminal unrealized")
+    if terminations:
+        raise OutcomeUnavailable("non-fill liquidation reconciled; no invented closed trade")
+    records = episodes.finish(final_sequence=len(source.rows), terminal_unrealized=dict(zip(source.symbols, source.terminal_unrealized)))
+    near(sum(row.net_pnl for row in records), gross_total-fee_total-funding_total, "bar episode net allocation")
+    coverage = ReportingCoverageV1(result_identity=source.result_identity, producer=source.producer,
+        profile="committed-bar-episodes-v1", ledger="complete", retained_rows=len(records), dropped_rows=0)
+    ledger = LedgerObservations(records=records, coverage=coverage, matching="position_episode", valuation_time_ns=source.closing_ns)
+    contract = ReportingContractV1(scope="full", unit="closed_trade", currency=source.currency,
+        baseline_equity=source.initial_equity, baseline_time_ns=source.opening_ns, scope_end_ns=source.closing_ns,
+        sampling="observed_bar", annual_periods=365., equity_clock="bar_close", matching="position_episode",
+        ledger_scope="closed_in_scope_lifetime")
+    from .executed_outcomes import ProducedOutcomesV1
+    return ProducedOutcomesV1(ledger, contract, source, tuple(dict(initial_equity=source.initial_equity,
+        all_episode_realized_net=gross_total-fee_total-funding_total, terminal_unrealized=sum(source.terminal_unrealized),
+        non_trading_account_adjustment=adjustment, terminal_equity=source.terminal_equity,
+        reconciliation_error=source.terminal_equity-(source.initial_equity+gross_total-fee_total-funding_total
+            +sum(source.terminal_unrealized)+adjustment), clock_policy="committed_bar_fact_order_v1").items()))

@@ -2,14 +2,17 @@
 
 **25 November owner priority: OHLCV before arb/book/FFI.**
 Use the [current route matrix](OHLCV_EXECUTION_MATRIX.md) and
-[named entry-point report](OHLCV_EXECUTION_CLOSURE_REPORT.md).
-Current installed financial/fill/mark proof covers the new chronological
-factories. General carry-in/correction/async native membership remains original
-OPEN work; no scope waiver or whole-phase closure. Two harness FAILs/one unknown
-partial stay; the original omitted raw capture is not reconstructed. No completed
-account/study replay or native build;181/3/126retained. Host terminal custody is
-separate. Do not resume other arb/book/FFI tasks before the owner's prioritized
-execution/reporting closure is resolved.
+[outcome/accounting successor](OUTCOME_ACCOUNTING_COMPLETION_REPORT.md).
+Named automatic Python/Numba audit outcomes, complete-lifetime carry intervals,
+linear native correction lineage and explicit whole-request async completion
+now have source and exact installed proof:530 Python tests,899/340 Rust units,
+126 physical public calls with independent money/fill/mark checks. Eleven guarded
+FAILs remain. General imported-owner/funded/product continuity, arbitrary action
+membership, durable restore and venue calibration stay explicit boundaries;
+no blanket scope waiver or whole-phase closure. Two native builds and one core
+producer were local/offline; no mature account/study replay.181/3/126 retained.
+Final host custody is separate. No CI/release; other arb/book/FFI work was not
+resumed during this owner-prioritized closure.
 
 24 November 2026. Current requirement/evidence reconciliation under approved
 P0--P3 and the continuing completion contract. New finite control results are

@@ -40,6 +40,18 @@ def produce_completed_outcomes(result):
         raise OutcomeUnavailable(metadata.get("executed_outcome_unavailable_reason",
             "complete admitted executed-outcome source is not retained"))
     if type(source) is not ExecutedOutcomeSourceV1:
+        from .financial_revision_source import FinancialRevisionSourceV1
+        if type(source) is FinancialRevisionSourceV1:
+            from .financial_outcomes import produce_financial_outcomes
+            return produce_financial_outcomes(result, source)
+        from .financial_outcome_history import FinancialOutcomeHistoryV1
+        if type(source) is FinancialOutcomeHistoryV1:
+            from .financial_outcome_history import produce_financial_history_outcomes
+            return produce_financial_history_outcomes(result, source)
+        from .bar_outcome_source import BarOutcomeSourceV1
+        if type(source) is BarOutcomeSourceV1:
+            from .bar_outcomes import produce_bar_outcomes
+            return produce_bar_outcomes(result, source)
         from .event_outcome_source import EventOutcomeSourceV1
         if type(source) is EventOutcomeSourceV1:
             from .event_outcomes import produce_event_outcomes

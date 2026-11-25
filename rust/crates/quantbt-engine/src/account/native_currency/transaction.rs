@@ -18,6 +18,7 @@ pub struct FinancialStateV1 {
 
 #[derive(Debug)]
 pub struct FinancialAccountV1 {
+    pub(crate) revised_audit: Option<Box<FinancialAccountV1>>,
     pub(crate) plan: SharedFinancialPlanV1,
     pub(crate) state: FinancialStateV1,
     pub(crate) opening: FinancialStateV1,
@@ -35,11 +36,12 @@ pub struct FinancialAccountV1 {
     pub(crate) last_available_at: Option<i64>,
     pub(crate) poisoned: bool,
     pub(crate) posting_count: u64,
-    original_nonzero_fill_count: Option<u64>,
+    pub(crate) original_nonzero_fill_count: Option<u64>,
     pub(crate) owner: u64,
 }
 
 pub(crate) struct FinancialJournalV1 {
+    pub revised_audit: Option<super::revised_audit::RevisedAuditStageV1>,
     pub balances: BTreeMap<BalanceKeyV1, NativeBalanceV1>,
     pub positions: BTreeMap<PositionKeyV1, FinancialPositionV1>,
     pub reservations: BTreeMap<u64, Option<FinancialReservationV1>>,
@@ -100,6 +102,7 @@ impl FinancialAccountV1 {
             .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |v| v.checked_add(1))
             .map_err(|_| FinancialErrorV1::Overflow)?;
         let account = Self {
+            revised_audit: None,
             plan,
             state: opening.clone(),
             opening,
@@ -291,7 +294,7 @@ impl FinancialAccountV1 {
         if fault == FinancialFaultV1::BeforeCommit {
             return Err(FinancialErrorV1::InjectedPrecommit);
         }
-        let journal = preview.journal;
+        let mut journal = preview.journal;
         let applied_operations = journal.operations.len();
         let new_count = self
             .posting_count
@@ -325,6 +328,18 @@ impl FinancialAccountV1 {
                 self.state.transfer_claims.remove(&id);
             }
         }
+        let staged = journal.revised_audit.take();
+        let (mut revised, starts) = if let Some(staged) = staged {
+            (Some(staged.account), staged.starts)
+        } else {
+            (self.revised_audit.take(), [0; 5])
+        };
+        if let Some(revised) = revised.as_mut() {
+            revised.append_revised_facts(&self.state, &journal.operations[starts[0]..],
+                &journal.postings[starts[1]..], &journal.position_postings[starts[2]..],
+                &journal.flows[starts[3]..], &journal.discrepancies[starts[4]..]);
+        }
+        self.revised_audit = revised;
         for operation in journal.operations {
             self.last_committed = Some(operation.operation_id);
             self.last_available_at = Some(operation.available_at);
@@ -393,6 +408,8 @@ impl FinancialAccountV1 {
         copy.last_available_at = self.last_available_at;
         copy.posting_count = self.posting_count;
         copy.original_nonzero_fill_count = self.original_nonzero_fill_count;
+        copy.revised_audit = self.revised_audit.as_ref()
+            .map(|value| value.fork_checkpoint().map(Box::new)).transpose()?;
         Ok(copy)
     }
     pub fn postings(&self) -> &[NativePostingV1] {
@@ -554,6 +571,7 @@ fn count_original_nonzero_fills(
 impl FinancialJournalV1 {
     fn new(retention: FinancialRetentionV1, fault: FinancialFaultV1) -> Self {
         Self {
+            revised_audit: None,
             balances: BTreeMap::new(),
             positions: BTreeMap::new(),
             reservations: BTreeMap::new(),

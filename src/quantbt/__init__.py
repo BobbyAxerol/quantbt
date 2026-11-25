@@ -49,6 +49,7 @@ from importlib import import_module
 
 
 _LAZY_EXPORTS = {
+    "FinancialActionPlanV1": (".core.financial_action", "FinancialActionPlanV1"),
     "ChronologicalOHLCV1": (".core.event_chronology_contract", "ChronologicalOHLCV1"),
     **{name: (".contracts", name) for name in (
         "ContractError", "AssetIdentityV1", "InstrumentIdentityV1", "AccountIdentityV1",

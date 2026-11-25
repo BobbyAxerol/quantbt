@@ -82,6 +82,65 @@ fn apply(account: &mut FinancialAccountV1, op: FinancialOperationV1) {
         .unwrap();
 }
 
+fn corrected(original: &FinancialOperationV1, lots: i64) -> FinancialOperationV1 {
+    let mut replacement = original.clone();
+    replacement.available_at = 30;
+    replacement.revision = 1;
+    replacement.kind = FinancialOperationKindV1::PositionFill { account:A, instrument:I, lots,
+        price:"100".parse().unwrap() };
+    FinancialOperationV1 { kind:FinancialOperationKindV1::Correction { target:original.operation_id,
+        replacement:Box::new(replacement) }, ..fill(3,30,0) }
+}
+
+fn revised(a: &FinancialAccountV1) -> FinancialAuditSnapshotV1 {
+    match a.capture_revised_audit_snapshot_v1(100, FinancialAuditBudgetV1::new(128,256,128,1024).unwrap()).unwrap().unwrap() {
+        FinancialAuditCaptureV1::Complete(snapshot) => snapshot,
+        _ => panic!("complete revised capture required"),
+    }
+}
+
+#[test]
+fn revised_audit_quantity_void_reversal_keep_original_lens_and_native_counts() {
+    for (lots, cash, terminal) in [(0,100000,-2),(1,101000,-1),(3,102000,1),(-2,100000,-4)] {
+        let mut a=account(0,FinancialRetentionV1::Audit);
+        let first=fill(1,10,2);
+        apply(&mut a,first.clone());
+        let mut close=fill(2,20,-2);
+        close.kind=FinancialOperationKindV1::PositionFill { account:A,instrument:I,lots:-2,price:"110".parse().unwrap() };
+        apply(&mut a,close);
+        let observed=a.position_postings.clone();
+        apply(&mut a,corrected(&first,lots));
+        let snap=revised(&a);
+        assert_eq!(snap.terminal_state(),a.state());
+        assert_eq!(snap.terminal_state().balances[&(A,CurrencyId(0))].available,cash);
+        assert_eq!(snap.terminal_state().positions[&(A,I)].lots,terminal);
+        assert_eq!(&a.position_postings[..2],observed.as_slice());
+        assert_eq!(snap.position_postings().len(),if lots==0 {1} else {2});
+        assert_eq!(snap.operations().len(),2);
+    }
+}
+
+#[test]
+fn revised_audit_rollback_batch_suffix_checkpoint_and_reset() {
+    let mut a=account(0,FinancialRetentionV1::Audit);
+    let first=fill(1,10,2);
+    apply(&mut a,first.clone());
+    let correction=corrected(&first,3);
+    let preview=a.preview_batch(&[correction.clone()],FinancialAdmissionV1::RecordedFact,FinancialFaultV1::None).unwrap();
+    assert!(a.commit(preview,FinancialFaultV1::BeforeCommit).is_err());
+    assert!(a.revised_audit.is_none());
+    a.apply(&[correction,fill(4,40,-1)],FinancialAdmissionV1::RecordedFact,FinancialFaultV1::None).unwrap();
+    assert_eq!(revised(&a).operations().len(),2);
+    assert_eq!(revised(&a).terminal_state().positions[&(A,I)].lots,2);
+    apply(&mut a,fill(5,50,-2));
+    assert_eq!(revised(&a).operations().len(),3);
+    let mut fork=a.fork_checkpoint().unwrap();
+    assert_eq!(revised(&fork).terminal_state(),a.state());
+    fork.reset().unwrap();
+    assert!(fork.revised_audit.is_none());
+    assert_eq!(revised(&a).terminal_state().positions[&(A,I)].lots,0);
+}
+
 #[test]
 fn historical_lots_exclude_boundary_fills_and_survive_all_retentions_and_checkpoint() {
     for retention in [

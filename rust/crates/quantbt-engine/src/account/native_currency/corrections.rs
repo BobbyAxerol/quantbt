@@ -51,7 +51,7 @@ impl FinancialAccountV1 {
         let mut restated = FinancialAccountV1::new(
             Arc::clone(&self.plan),
             self.opening.clone(),
-            FinancialRetentionV1::Score,
+            self.retention,
         )?;
         for original in &self.history {
             if matches!(original.kind, FinancialOperationKindV1::Correction { .. }) {
@@ -174,7 +174,14 @@ impl FinancialAccountV1 {
                 .transfer_claims
                 .insert(*id, restated.state.transfer_claims.get(id).cloned());
         }
-        journal.discrepancies.extend(restated.discrepancies);
+        journal.discrepancies.extend(restated.discrepancies.iter().cloned());
+        if self.retention == FinancialRetentionV1::Audit {
+            journal.revised_audit = Some(super::revised_audit::RevisedAuditStageV1 {
+                account: Box::new(restated),
+                starts: [journal.operations.len() + 1, journal.postings.len(),
+                    journal.position_postings.len(), journal.flows.len(), journal.discrepancies.len()],
+            });
+        }
         Ok(())
     }
 }

@@ -155,14 +155,14 @@ def _restore_recorded_projection(values):
     return FinancialRecordedProjectionV1(**values)
 
 
-def _position_rows(rows, account, instruments, *, opening=False):
+def _position_rows(rows, account, instruments, *, opening=False, allow_carry_in=False):
     result, seen = [], set()
     for row in rows:
         key = row["account"], row["instrument"]
         if key[0] != account or key[1] not in instruments or key in seen:
             raise OutcomeInvalid("unknown or duplicate native position key")
         seen.add(key)
-        if opening and row["lots"] != 0:
+        if opening and row["lots"] != 0 and not allow_carry_in:
             raise OutcomeUnavailable(
                 "carry-in position needs complete lifetime authority"
             )
@@ -319,7 +319,7 @@ def _cash(pages, operations, fills, opening, terminal, projection):
         )
 
 
-def _recorded_context(pages, *, reporting_currency):
+def _recorded_context(pages, *, reporting_currency, allow_carry_in=False, allow_bookkeeping=False):
     """Validate common scope/units without choosing a journal attribution lens."""
     if type(pages) is not FinancialAuditPagesV1:
         raise OutcomeInvalid("exact FinancialAuditPagesV1 required")
@@ -333,10 +333,13 @@ def _recorded_context(pages, *, reporting_currency):
             "complete capture and COMPLETE financial status required"
         )
     _unsigned(reporting_currency, "reporting currency", 16)
+    allowed = _PROFILE_SECTIONS | ({"account.resources", "account.opening_reservations",
+        "account.terminal_reservations", "account.opening_reservation_resources",
+        "account.terminal_reservation_resources"} if allow_bookkeeping else set())
     if any(
         count
         for name, count in metadata["sections"].items()
-        if name not in _PROFILE_SECTIONS
+        if name not in allowed
     ):
         raise OutcomeUnavailable(
             "carry/products/orders/flows/reservations are unsupported"
@@ -373,7 +376,7 @@ def _recorded_context(pages, *, reporting_currency):
     )
     instruments = _instruments(units, currency)
     opening_positions = _position_rows(
-        pages.rows("account.opening_positions"), account, instruments, opening=True
+        pages.rows("account.opening_positions"), account, instruments, opening=True, allow_carry_in=allow_carry_in
     )
     terminal_positions = _position_rows(
         pages.rows("account.terminal_positions"), account, instruments

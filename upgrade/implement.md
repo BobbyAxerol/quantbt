@@ -57354,6 +57354,29 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Owner continuation /2026-11-25UTC: finish outcome authority and accounting.**
+[Admission](../docs/upgrades/q121-16/OUTCOME_ACCOUNTING_COMPLETION_ADMISSION.md)
+continues from228d9c1: connect committed Python/Numba audit facts to automatic
+outcomes; finish carry-in/correction/async membership and cost authority through
+shared contracts. Require independent fill/position/basis/fee/funding/PnL
+oracles and affected installed proof. No equity/bar-hit-rate substitutes,
+blind financial replay, new engine or unrelated arb/book/FFI work. Register
+exact finite controls before accounts; all original failures/costs stay.
+Named successor: [report](../docs/upgrades/q121-16/OUTCOME_ACCOUNTING_COMPLETION_REPORT.md)
+and [result](../docs/upgrades/q121-16/outcome_accounting_completion_result.json).
+530 distinct Python/899 engine/340 bridge tests and architecture PASS;
+126 physical public calls include58 bar/68 financial, with independent
+fill/mark/native-count accounting oracles and both exact installed targets.
+Automatic Python/reference/Numba audit outcomes, complete-lifetime carry scope,
+linear revised-fill lineage and predeclared whole-request async action authority
+are implemented and qualified locally. Currency quantum/rounding join and
+optional revised-capture compatibility defects have retained red/green proof.
+Eleven guarded FAILs and native fixture constructor-count UNKNOWN remain explicit.
+General imported-owner/funded/product continuity, arbitrary action membership,
+durable restore and venue calibration are not certified. Exact4fca78ba core/
+496e22f3 native pair; final host two-read cleanup required at the lane's
+closure/final-validation.json. Original181/3/126,16.6,R05 unchanged; noCI/release.
+
 **Owner priority /2026-11-25UTC: OHLCV execution/reporting first.**
 [Bounded admission](../docs/upgrades/q121-16/OHLCV_EXECUTION_CLOSURE_ADMISSION.md)
 requires the current endpoint/contract/backend/retention/outcome/default/artifact
@@ -57372,8 +57395,9 @@ independent56fills/84marks,0optimizer/nativebuild/completedaccount replay.
 29actual public invocations include one uncertified partial; two harnessFAILs
 and the original omitted raw capture remain explicit. New chronological factory
 selection is available locally; existing owners/default IDs remain stable.
-Broader carry-in/correction/async native action authority staysOPEN,not silently
-waived. Current artifact/source joins and final host custody are required;
+The outcome/accounting successor above replaces this older broad gap summary
+only for its named contracts; unsupported broader composition is not waived.
+Current artifact/source joins and final host custody are required;
 remaining arb/book/FFI is not resumed by this scoped result.
 
 **APF reporting closure /2026-11-24UTC; current round, no new phase:**

@@ -42,7 +42,12 @@ def _amount(count, quantum):
 def produce_financial_outcomes(result, source):
     funded = False
     correction = None
-    if type(source) is not FinancialOutcomeSourceV1:
+    from .financial_revision_source import FinancialRevisionSourceV1, validate_revision
+    revised = type(source) is FinancialRevisionSourceV1
+    if revised:
+        recorded, correction = validate_revision(result, source)
+        order, funding = source.base.profile == "order_linear_position_episode_v1", None
+    elif type(source) is not FinancialOutcomeSourceV1:
         from .financial_funded_outcome_source import (
             FinancialFundedOutcomeSourceV1,
             validate_funded_native_facts,
@@ -52,7 +57,9 @@ def produce_financial_outcomes(result, source):
         if not funded:
             raise OutcomeInvalid("typed native financial outcome source required")
     source.validate()
-    if funded:
+    if revised:
+        pass
+    elif funded:
         metadata = validate_funded_native_facts(result, source)
         order = source.base.profile == "order_linear_position_episode_v1"
         from .financial_funded_outcome_projection import project_funded_financial_pages
@@ -68,7 +75,9 @@ def produce_financial_outcomes(result, source):
         validate_financial_profile(metadata, source)
         order = source.profile == "order_linear_position_episode_v1"
         funding = None
-    if not funded and order:
+    if revised:
+        pass
+    elif not funded and order:
         from .financial_order_outcome_projection import project_order_financial_pages
 
         recorded = project_order_financial_pages(
