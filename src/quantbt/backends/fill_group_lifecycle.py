@@ -20,3 +20,6 @@ def close_group_after_fill(owner, bar, state):
         if ((sibling.command.symbol,sibling.command.group_id)==key
                 and owner._is_pending(sibling)):
             owner._cancel_state(bar,sibling,'cancel',ORDER_STATUS_CANCELED,command)
+    lease=getattr(owner,'actual_fill_groups',{}).get(command.symbol)
+    if lease is not None and lease.group_id==command.group_id:
+        del owner.actual_fill_groups[command.symbol]

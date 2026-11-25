@@ -1,5 +1,23 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+**25 November: actual-fill Python V4 DCA final source/artifact successor.**
+[Report](ADAPTIVE_DCA_FINAL_ACCEPTANCE_REPORT.md) /
+[result](adaptive_dca_final_result.json) supersede the earlier resource stop.
+Core3edfeec4/sdist4676b507/native496e22f3 has668 source members,
+8changed/2added/658unchanged.1090source tests/architecture and431pure tests
+per exact target pass;18 new registered installed calls plus30 reused originals
+give48 complete returns/109 audited fills/192 position-NAV marks.26 source
+audit and4 source score returns retain different authority; score outcomes
+stay unavailable. All124 complete previous outcome/accounting public returns
+and42 previous DCA/portfolio returns also pass current cold reductions, with
+zero account replay. Literal funding/correction/carry/async/cost guards remain.
+The explicit actual-fill/full-quantity/exclusive-symbol option is qualified;
+general adaptive, native/Nautilus cycle, simultaneous strategy inventory,
+portfolio target-plus-TP and V2/V3 legacy numerics remain OPEN. Final exit proof
+is `adaptive-dca-final-01/closure/final-validation.json`; old source/artifacts/
+FAILs keep their original scope.181/3/126,16.6closed,R05INCONCLUSIVE and whole
+16.7/16.8OPEN remain; no CI/release/default promotion.
+
 **25 November: explicit DCA cycle and portfolio beta allocation successor.**
 [Report](DCA_CYCLE_PORTFOLIO_REPORT.md) /
 [result](dca_cycle_portfolio_result.json) /

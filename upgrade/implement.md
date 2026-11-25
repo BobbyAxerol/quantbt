@@ -57354,6 +57354,48 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Owner resource recovery and final actual-fill qualification /2026-11-25UTC.**
+[Docker/host audit](../docs/maintenance/Q121_16_8_HOST_CACHE_RECOVERY.md) finds
+zero Docker build cache, preserves service/data volumes and recovers3.180GiB
+from9 exact obsolete editor roots; recent session/editor growth is recorded
+without claiming mtime allocation as daily net growth. Original FAILs kept.
+[Final admission](../docs/upgrades/q121-16/ADAPTIVE_DCA_FINAL_ACCEPTANCE_ADMISSION.md),
+[report](../docs/upgrades/q121-16/ADAPTIVE_DCA_FINAL_ACCEPTANCE_REPORT.md) and
+[result](../docs/upgrades/q121-16/adaptive_dca_final_result.json) finish current
+1090source/architecture,431pure per exact target,30original cold reads and18new
+registered installed calls.48complete returns include42audit/6score,109actual
+audit fill facts/192position-NAV marks; score outcomes remain unavailable.
+124completed previous accounting/outcome public invocations and42cycle/portfolio
+returns also read cold with current reducers; zero account/JIT/native replay.
+Core3edfeec4/sdist4676b507/native496e22f3 has668members:8changed/2added/658same.
+Actual-fill VWAP/quantity/protection is qualified only for the explicit Python
+V4/full-quantity/exclusive-symbol option. All six broader workstreams,181/3/126,
+whole16.7/16.8remainOPEN;16.6closed/R05INCONCLUSIVE unchanged. Exact source/
+artifact joins, public migration and final host two-read custody are bound by
+`adaptive-dca-final-01/closure/final-validation.json` before the scoped commit.
+No CI/release/default promotion or unrelated arb/book/FFI work.
+
+**Owner actual-fill DCA continuation /2026-11-25UTC, after23d87c5.**
+IN_PROGRESS / RESOURCE_BLOCKED; no new acceptance/default promotion.
+[Admission](../docs/upgrades/q121-16/ADAPTIVE_DCA_ADMISSION.md) and
+[progress/resume](../docs/upgrades/q121-16/ADAPTIVE_DCA_PROGRESS.md): working-tree
+Python V4 `actual_fill_vwap_v1` uses accepted entry-fill VWAP/quantity and updates
+percentage TP/SL before the next matching frontier, with exclusive-symbol
+ownership and foreign/lifecycle refusal.30complete source returns match literal
+fills/fees/positions/cashNAV;32public invocations include two incomplete failures,
+one financial regeneration after adaptation failure.17completed originals reused,
+no completed public account replay. Earlier426/1086/428pure gates are image-scoped;
+final regression, cold full basis/PnL/margin/outcome check and scalar-normalization
+join are NOT_RUN after disk guard stop. Keep all FAILs, including oracle395vs393,
+missing original partial facts, two owner-busy observer failures and resource stops.
+Globalfree5,328,470,016B is below5GiBreserve;160MiBpackage phase and even8MiB
+source-only tail are blocked. No new wheel/sdist/native build, installed run,
+cleanup terminal or local commit. Exact renewed admission/readback/installed/
+custody order is in the progress report; do not replay the30saved accounts.
+V2/V3/legacyDCA, Rust/Nautilus cycle, general adaptiveDCA, simultaneous strategy
+inventory, portfolio-target+TP/limit and whole16.8remain OPEN. Register181/3/126,
+16.6closed,R05INCONCLUSIVE and unrelated owner hunk preserved. No CI/release.
+
 **Owner DCA cycle/general portfolio continuation /2026-11-25UTC, afterdd4b681.**
 [Cycle admission](../docs/upgrades/q121-16/DCA_CYCLE_PORTFOLIO_ADMISSION.md) and
 [reached beta repair](../docs/upgrades/q121-16/PORTFOLIO_BETA_REPAIR_ADMISSION.md)

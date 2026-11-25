@@ -1121,6 +1121,7 @@ class _NativeEventReactiveSession:
         self.children_by_parent_id: Dict[str, List[_ReactiveOrderState]] = {}
         self.members_by_oco_group: Dict[str, List[_ReactiveOrderState]] = {}
         self.closed_order_groups: set[tuple[str,str]] = set()
+        self.actual_fill_groups = {}
         self.expiry_by_bar: Dict[int, List[_ReactiveOrderState]] = {}
         self.processed_bar = self.window.start - 1
         self.generation = 0
@@ -1181,7 +1182,7 @@ class _NativeEventReactiveSession:
             return
         self.window.local(bar)
         from ..core.order_group_policy import validate_fill_group_commands
-        validate_fill_group_commands(commands,self.chronology,'python')
+        validate_fill_group_commands(commands,self.chronology,'python',complete_batch=False)
         if self.chronology is not None:
             if bar <= self.window.start or bar <= self.processed_bar:
                 raise ValueError("chronology commands require an unprocessed bar after opening observation")
@@ -1350,6 +1351,10 @@ class _NativeEventReactiveSession:
             self.online_score.last_observed_bar = int(bar)
 
     def _apply_command(self, bar: int, command: OrderCommand) -> None:
+        from .actual_fill_group import blocks_mutation,REJECT_ADAPTIVE_GROUP_CONFLICT
+        if blocks_mutation(self,command):
+            self._event(bar,command,'reject',ORDER_STATUS_REJECTED,reject_code=REJECT_ADAPTIVE_GROUP_CONFLICT)
+            return
         action = command.action
         if action is OrderAction.PLACE:
             self._place_order(bar, command, "place")
@@ -1454,11 +1459,16 @@ class _NativeEventReactiveSession:
         if group_is_closed(self,command):
             self._event(bar,command,'reject',ORDER_STATUS_REJECTED,reject_code=REJECT_CLOSED_ORDER_GROUP)
             return None
+        from .actual_fill_group import admits_place,REJECT_ADAPTIVE_GROUP_CONFLICT
+        if not admits_place(self,command):
+            self._event(bar,command,'reject',ORDER_STATUS_REJECTED,reject_code=REJECT_ADAPTIVE_GROUP_CONFLICT)
+            return None
         aliases = tuple(alias for alias in dict.fromkeys((*aliases, command.order_id)) if alias)
         if self._parent_attachment_rejected(command, aliases):
             self._event(bar, command, 'reject', ORDER_STATUS_REJECTED,
                         reject_code=REJECT_PARENT_OUTCOME_NOT_ELIGIBLE)
             return None
+        admits_place(self,command,commit=True)
         parent = self.parent_outcomes.lookup(command.parent_order_id)
         late_activation = (command.activation_policy is not OrderActivationPolicy.IMMEDIATE
                            and parent is not None and self._parent_eligible(command, parent))
@@ -1638,6 +1648,9 @@ class _NativeEventReactiveSession:
             self._terminalize_state(state)
             self._activate_children(bar, state, parent_fully_filled, matching_queue)
             self._cancel_oco_siblings(bar, state)
+            if command.actual_fill_group is not None:
+                from .actual_fill_group import after_fill
+                after_fill(self,bar,state)
             if command.close_group_on_flat_fill:
                 from .fill_group_lifecycle import close_group_after_fill
                 close_group_after_fill(self,bar,state)
@@ -1760,6 +1773,11 @@ class _NativeEventReactiveSession:
             from .fill_group_lifecycle import REJECT_CLOSED_ORDER_GROUP
             if reject_code == REJECT_CLOSED_ORDER_GROUP:
                 chronology_detail['reject_reason']='ORDER_GROUP_CLOSED_AFTER_FLAT_EXIT'
+            if reject_code == 10:
+                chronology_detail['reject_reason']='ADAPTIVE_GROUP_EXCLUSIVE_SYMBOL_CONFLICT'
+            if event_name=='actual_fill_reprice' and target is not None:
+                chronology_detail.update(working_qty=target.working_qty,
+                    working_price=target.working_price,working_trigger=target.working_trigger)
         event = None
         if self.emit_context_events or self.retain_event_ledger:
             event = NativeOrderEvent(
@@ -1932,6 +1950,7 @@ class _NativeEventReactiveSession:
         self.liquidation_reason = int(reason)
         self.equity = 0.0
         self.current_pos[:] = 0.0
+        self.actual_fill_groups.clear()
         self.margin_dirty = True
         self._active_snapshot_dirty = True
 
@@ -4656,6 +4675,9 @@ class NativeEventBackend:
                 emitted_order_ids=emitted_order_ids,
             )
             if scheduled:
+                from ..core.order_group_policy import validate_fill_group_commands
+                validate_fill_group_commands(scheduled,self.config.chronology,
+                    self.config.native_backend,self.config.reactive_runtime)
                 record_scheduled(scheduled)
                 session.schedule(effective_bar, quantize_reactive_schedule(scheduled))
             command_compile_ns += perf_counter_ns() - compile_started_ns

@@ -11,6 +11,7 @@ from enum import Enum
 from typing import Dict, Optional, Sequence, Tuple
 
 from .schema import LiquiditySide, OrderSide, OrderType, TimeInForce
+from .fill_group_policy import ActualFillGroupV1
 
 
 class OrderAction(str, Enum):
@@ -94,6 +95,7 @@ class OrderCommand:
     metadata: Dict = field(default_factory=dict)
     tag_prefix: Optional[str] = None
     close_group_on_flat_fill: bool = False
+    actual_fill_group: Optional["ActualFillGroupV1"] = None
 
     def __post_init__(self) -> None:
         action = _normalize_order_action(self.action)
@@ -101,6 +103,8 @@ class OrderCommand:
 
         activation = _normalize_activation_policy(self.activation_policy)
         object.__setattr__(self, "activation_policy", activation)
+        from .fill_group_policy import validate_actual_fill_command
+        validate_actual_fill_command(self)
 
         if type(self.close_group_on_flat_fill) is not bool:
             raise TypeError('close_group_on_flat_fill must be bool')
@@ -161,8 +165,8 @@ class OrderCommand:
         )
 
     def to_intent(self) -> OrderIntent:
-        if self.close_group_on_flat_fill:
-            raise ValueError('OrderIntent cannot represent close_group_on_flat_fill; retain OrderCommand')
+        if self.close_group_on_flat_fill or self.actual_fill_group is not None:
+            raise ValueError('OrderIntent cannot represent close_group_on_flat_fill/actual_fill_group; retain OrderCommand')
         if self.action is not OrderAction.PLACE:
             raise ValueError("only place commands can be converted to OrderIntent")
         if self.symbol is None or self.side is None or self.order_type is None or self.qty is None:
@@ -292,6 +296,10 @@ def order_intents_to_lifecycle_commands(
 
     for idx, order in enumerate(orders):
         metadata = dict(order.metadata)
+        policy=metadata.get('actual_fill_group')
+        if policy is not None:
+            policy=ActualFillGroupV1.from_metadata(policy)
+            metadata['actual_fill_group']=policy.to_metadata()
         order_id = order.order_id or order.tag or f"order-{idx}"
         parent_id = None
         oco_group_id = None
@@ -326,6 +334,7 @@ def order_intents_to_lifecycle_commands(
                 tag=order.tag,
                 metadata=metadata,
                 close_group_on_flat_fill=metadata.get('close_group_on_flat_fill',False),
+                actual_fill_group=policy,
             )
         )
     return tuple(commands)

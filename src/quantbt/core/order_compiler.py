@@ -116,6 +116,12 @@ def command_tape_fingerprint(compiled: CompiledOrderCommandArrays) -> str:
     if closure_rows:
         digest.update(b'close_group_on_flat_fill_v1')
         digest.update(repr(closure_rows).encode('ascii'))
+    adaptive_rows=tuple((i,command.actual_fill_group.to_metadata())
+                        for i,(_,command) in enumerate(compiled.sorted_commands)
+                        if command.actual_fill_group is not None)
+    if adaptive_rows:
+        digest.update(b'actual_fill_group_v1')
+        digest.update(repr(adaptive_rows).encode('ascii'))
     for name in (
         "command_ptr",
         "command_bar",

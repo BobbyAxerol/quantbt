@@ -212,6 +212,9 @@ def build_dca_grid_order_plan(spec: DcaGridSpec, close: pd.Series) -> Structured
         "reference_price_source": 'explicit_predeclared' if spec.entry_price is not None else 'entry_bar_close',
         "cycle_policy": spec.cycle_policy,
     }
+    if spec.cycle_policy=='actual_fill_vwap_v1':
+        from .fill_group_policy import ActualFillGroupV1
+        common['actual_fill_group']=ActualFillGroupV1(spec.take_profit_pct,spec.stop_loss_pct).to_metadata()
 
     orders = [
         OrderIntent(

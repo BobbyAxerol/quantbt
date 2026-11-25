@@ -1,5 +1,17 @@
 # Current OHLCV execution and reporting matrix
 
+**Latest named actual-fill successor: core3edfeec4/native496e22f3.**
+[Current report](ADAPTIVE_DCA_FINAL_ACCEPTANCE_REPORT.md) and
+[result](adaptive_dca_final_result.json) qualify explicit Python V4
+`actual_fill_vwap_v1`: actual entry-fill VWAP/quantity updates, exit-to-flat
+retirement and exclusive-symbol conflict refusal.1090source/431pure per exact
+target,30 reused source/18 new installed returns and full current accounting/
+outcome cold joins. Only42 of48 returns retain complete audit facts;6 score
+returns keep closed outcomes unavailable.8changed/2added/658unchanged source
+members, exact wheel/sdist/loaded-origin proofs. All older matrix entries keep
+their named artifact/retention scope; no blanket historical matcher promotion.
+The six broad workstreams remain OPEN; exit custody is separately indexed.
+
 **Current named successor: corecb0f14b2/native496e22f3.**
 [DCA/portfolio report](DCA_CYCLE_PORTFOLIO_REPORT.md) supersedes blanket static
 DCA unavailability only for explicit Python V4 `cancel_pending_on_exit_v1`:
@@ -55,7 +67,9 @@ is an explicit close-execution assumption, not a next-open causal certificate.
 | `pct_equity` | Legacy equity-rebalance engine; its declared close/shift convention | Legacy paths/state statistics; no inferred episode/action roster | Reproduction only; not replaced by a chronology claim |
 | `signal_notional`, portfolio targets | Close target owners; no conditional matcher; scaled `unit` differs from literal supported `target_units`; carried risk uses simultaneous adverse extrema | Target automatic episode/action authority unavailable; vectorized sequential admission differs from portfolio rebalance | Five backend entry-range controls, reversal/cost/shared-capital/risk controls; pre-account misuse/range notices; vectorized non-longshort refuses |
 | Grid/DCA legacy adapters | Close-entry unordered ladder; TP and post-entry liquidation can reuse pre-entry extrema | Original exact numeric diagnostics, no fill-based campaign authority | Confirmed unsafe chronology, including with same-bar TP disabled; pre-execution warning/report, use explicit ordered orders |
-| Static `native_event_dca_grid`, including V4 | Maximum planned exit quantity; pending safety orders survive TP/SL | Flat-then-reopen produces one closed and one open episode; protection does not follow reopened inventory | Confirmed unprotected reopening; ConditionalProtectionWarning/report; complete-cycle cancellation unsupported |
+| `native_event_dca_grid`, omitted/`static_legacy` cycle policy | Maximum planned exit quantity; pending safety orders survive TP/SL | Flat-then-reopen produces one closed and one open episode; protection does not follow reopened inventory | Confirmed unprotected reopening; warning/report; choose a qualified explicit cycle policy |
+| `native_event_dca_grid`, `cancel_pending_on_exit_v1` | Explicit Python V4; base-fill activation and flat-exit group retirement; planned-reference protection | Audit actual net episodes; score has no fabricated fill ledger | Earlier exact cycle pair and current pure/cold reuse retain scope; no actual-VWAP promise for this policy |
+| `native_event_dca_grid`, `actual_fill_vwap_v1` | Explicit Python V4; actual entry-fill VWAP and protective quantity before next frontier; full eligible fills, exclusive symbol |42 current audit returns verify109fill facts;6score returns keep outcomes unavailable; actual costs separate from gross anchor | Explicit local opt-in on3edfeec4/496e22f3; native/Nautilus/general adaptive/partial liquidity and simultaneous strategy inventory remain OPEN |
 | `orders`, `native_event_lifecycle`, reactive/event facade, V2 | Python/Rust event owners; next eligible close, unordered-OHLC legacy | Source8counterexamples confirm possible pre-entry-extrema TP; warning/refusal and explicit unordered notice; no inferred episode authority | Frozen reproduction; unsuitable for new intrabar-causality claims,not repaired by parent/OCO |
 | Same families, V3 next-open | Same owners; open fill with legacy risk ordering | Static and supplied object/numeric/sparse caller reproduce unsafe sequence; per-fill NONE is not joint chronology proof | Frozen reproduction with new warning; migrate explicitly to V4/object. Numeric V4 remains unsupported |
 | `event_driven_chronological`, static Python | Existing event facade and V4 owner, explicit opens and joint OHLC/OLHC | Audit default; committed fill/fee/funding source, every-mark reconciliation and shared automatic net episodes | Explicit local selection; current named conditional/clock controls and historical4fca outcome cohort retain distinct scopes |

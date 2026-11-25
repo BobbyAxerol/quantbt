@@ -123,6 +123,12 @@ def project_result(result, *, session, commands, report_level):
     metadata["chronology_journal_retained"] = bool(session.retain_event_ledger)
     metadata["chronology_timestamp_semantics"] = "bar_close_label_with_modeled_phase_not_observed_ticks"
     metadata["chronological_liquidation_v1"] = session._chronology_liquidation
+    if any(command.actual_fill_group is not None for command in commands):
+        metadata['actual_fill_groups_v1']=dict(schema='actual-fill-groups-result-v1',
+            inventory='exclusive_symbol',basis='actual_entry_fill_vwap',backend='python',
+            simultaneous_strategy_inventory=False,partial_liquidity=False,
+            active={symbol:dict(group_id=lease.group_id,quantity=lease.quantity,basis=lease.basis)
+                    for symbol,lease in session.actual_fill_groups.items()})
     if any(command.close_group_on_flat_fill for command in commands):
         metadata['fill_group_lifecycle_v1']=dict(
             policy='close_group_on_flat_fill',scope='symbol_and_group',
@@ -186,6 +192,7 @@ def project_result(result, *, session, commands, report_level):
                 order_type=None if command.order_type is None else command.order_type.value,
                 requested_qty=command.qty, reduce_only=command.reduce_only,
                 group_id=command.group_id,close_group_on_flat_fill=command.close_group_on_flat_fill,
+                actual_fill_group=None if command.actual_fill_group is None else command.actual_fill_group.to_metadata(),
                 working_qty=None if state is None else state.working_qty,
                 fill_qty=0.0 if state is None else state.executed_qty,
                 fill_price=0.0 if state is None else state.executed_price,
@@ -197,6 +204,8 @@ def project_result(result, *, session, commands, report_level):
                 rows[-1]["reject_reason"] = "MIN_NOTIONAL_AT_ELIGIBLE_FILL_PRICE"
             if rows[-1]['reject_code']==9:
                 rows[-1]['reject_reason']='ORDER_GROUP_CLOSED_AFTER_FLAT_EXIT'
+            if rows[-1]['reject_code']==10:
+                rows[-1]['reject_reason']='ADAPTIVE_GROUP_EXCLUSIVE_SYMBOL_CONFLICT'
         metadata["chronological_command_outcomes_v1"] = pd.DataFrame(rows)
         if report_level in {"standard", "audit"}:
             metadata["command_report"] = pd.DataFrame(rows)

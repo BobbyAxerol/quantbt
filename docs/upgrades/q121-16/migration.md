@@ -282,6 +282,23 @@ that earlier numerical source. Those receipts remain historical, not certificate
 for later execution/report changes. The [final producer admission](FINAL_CORE_ARTIFACT_ADMISSION.md)
 registers current-source wheel/sdist qualification without rewriting old receipts.
 
+## Actual-fill DCA protection
+
+Use `cycle_policy="actual_fill_vwap_v1"` with explicit Python V4, predeclared
+entry reference/quantities and percentage TP/SL to track accepted entry-fill
+VWAP and quantity. For1@100+1@99, protection is quantity2 and TP102.485 at3%,
+with fees separately deducted. Refused safety fills do not enter the anchor;
+flat exits retire pending safety orders. Audit retention supplies actual closed
+outcomes; score does not invent omitted episode facts.
+
+This option requires the [current qualified artifact pair](ADAPTIVE_DCA_FINAL_ACCEPTANCE_REPORT.md).
+Older1.2.1 version labels alone do not prove support. External lifecycle/foreign
+inventory conflicts refuse. Keep raw results before rendering; use a new
+group identity for a later cycle. It is not general adaptive/partial-liquidity
+execution, Rust/Nautilus support or per-strategy inventory segregation.
+Legacy/V2/V3/static defaults retain their declared risks, and portfolio targets
+still have no TP/limit matcher. No default router or release promotion occurs.
+
 ## Rollback And Limits
 
 Before using a newly selected artifact, rerun its exact-pair imports and

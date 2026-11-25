@@ -170,6 +170,19 @@ remain unsupported. `OrderCommand.close_group_on_flat_fill=True` declares the
 same reduce-only lifetime action with a nonempty `group_id`; it does not create
 independent inventory within the account's net symbol position.
 
+The explicit `actual_fill_vwap_v1` option is qualified on the
+[current exact artifact pair](upgrades/q121-16/ADAPTIVE_DCA_FINAL_ACCEPTANCE_REPORT.md).
+It updates percentage TP/SL and quantity from actual accepted entry fills on
+exclusive-symbol Python V4 cycles.1@100+1@99 has VWAP99.5, protective quantity2
+and TP102.485 at3%; fees remain separate posted costs. Refused safety fills
+do not enter the basis, and flat exits retire pending safety orders.
+1090source/431pure tests per exact target,30 original returns and18 new installed
+controls have full retention-aware accounting/outcome readback. Audit supplies
+actual closed-episode facts; score retains unavailable closed-outcome status.
+Final cleanup/custody is bound by the report's terminal pointer.
+Concurrent strategy inventory, partial liquidity and native/Nautilus support
+remain OPEN; do not treat exclusive ownership as separate strategy accounting.
+
 `conditional_protection_assumptions_v1` appears separately from
 `ohlcv_execution_assumptions_v1` in full/default text reports. Correct path
 order does not establish complete campaign protection. Legacy text reproduction
